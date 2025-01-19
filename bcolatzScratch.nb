@@ -1,0 +1,468 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 12.1' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     16759,        458]
+NotebookOptionsPosition[     15523,        428]
+NotebookOutlinePosition[     15919,        444]
+CellTagsIndexPosition[     15876,        441]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Simplify", "[", 
+  RowBox[{
+   RowBox[{"3", "x"}], " ", "-", " ", 
+   RowBox[{"2", 
+    RowBox[{"Mod", "[", 
+     RowBox[{"x", ",", "3"}], "]"}]}], " ", "+", " ", 
+   RowBox[{"If", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"Mod", "[", 
+        RowBox[{"x", ",", "3"}], "]"}], "\[Equal]", "0"}], " ", "&&", " ", 
+      RowBox[{
+       RowBox[{"Mod", "[", 
+        RowBox[{
+         RowBox[{"Floor", "[", 
+          RowBox[{"x", "/", "9"}], "]"}], ",", "3"}], "]"}], "\[Equal]", 
+       "1"}]}], " ", ",", "9", ",", "0"}], "]"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.803552716736377*^9, 3.803552732719507*^9}, {
+  3.8035527733319902`*^9, 3.803552931860424*^9}},
+ CellLabel->"In[9]:=",ExpressionUUID->"d6aa82b4-5dd3-4c5f-ad38-49dbc9f74c75"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"3", " ", "x"}], "+", 
+  RowBox[{"If", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"Mod", "[", 
+       RowBox[{"x", ",", "3"}], "]"}], "\[Equal]", "0"}], "&&", 
+     RowBox[{
+      RowBox[{"Mod", "[", 
+       RowBox[{
+        RowBox[{"Floor", "[", 
+         FractionBox["x", "9"], "]"}], ",", "3"}], "]"}], "\[Equal]", "1"}]}],
+     ",", "9", ",", "0"}], "]"}], "-", 
+  RowBox[{"2", " ", 
+   RowBox[{"Mod", "[", 
+    RowBox[{"x", ",", "3"}], "]"}]}]}]], "Output",
+ CellChangeTimes->{3.8035529329703693`*^9},
+ CellLabel->"Out[9]=",ExpressionUUID->"f10df6da-a0cb-4bd3-8c0c-f6814595c69c"]
+}, Open  ]],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"bcollatzTLogic", "[", "1", "]"}], ":=", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"{", "1", "}"}], ",", 
+    RowBox[{"{", "0", "}"}]}], "}"}]}], "\n", 
+ RowBox[{
+  RowBox[{"bcollatzTLogic", "[", "2", "]"}], ":=", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"{", "4", "}"}], ",", 
+    RowBox[{"{", "5", "}"}], ",", 
+    RowBox[{"{", "3", "}"}]}], "}"}]}], "\n", 
+ RowBox[{
+  RowBox[{"bcollatzTLogic", "[", "k_", "]"}], ":=", 
+  RowBox[{"Join", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"bh1", "[", "k", "]"}], ",", 
+      RowBox[{"bh2", "[", "k", "]"}], ",", 
+      RowBox[{"bh3", "[", "k", "]"}]}], "}"}], ",", 
+    RowBox[{"Drop", "[", 
+     RowBox[{
+      RowBox[{"bcollatzTLogic", "[", 
+       RowBox[{"k", "-", "1"}], "]"}], ",", "2"}], "]"}]}], "]"}]}]}], "Input",\
+
+ CellChangeTimes->{{3.803553182695095*^9, 3.803553188252634*^9}, {
+  3.803560733570032*^9, 3.803560733766054*^9}, {3.8035609434259644`*^9, 
+  3.8035610614898252`*^9}, {3.80356112035209*^9, 3.803561185641719*^9}},
+ CellLabel->"In[12]:=",ExpressionUUID->"be243ea0-8307-4824-beb4-4fa1ab11ff33"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"base3", "[", 
+  RowBox[{"xk", "[", 
+   RowBox[{"0", ",", "1"}], "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.8035610864034033`*^9, 3.803561110265901*^9}},
+ CellLabel->"In[11]:=",ExpressionUUID->"4941e0aa-6949-41dd-b42a-bbd35968057a"],
+
+Cell[BoxData["4"], "Output",
+ CellChangeTimes->{{3.8035610947245607`*^9, 3.803561111821958*^9}},
+ CellLabel->"Out[11]=",ExpressionUUID->"828475c9-fb4e-4e42-9d87-550cedc39b72"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"bcollatzTLogic", "[", "999", "]"}]], "Input",
+ CellChangeTimes->{{3.803561203926188*^9, 3.8035612056790323`*^9}, {
+   3.803561374935869*^9, 3.803561375851408*^9}, 3.803561451194428*^9},
+ CellLabel->"In[19]:=",ExpressionUUID->"9f6c05d1-a704-4de9-a996-c4146ba0da05"],
+
+Cell[BoxData[
+ InterpretationBox[
+  TagBox[
+   FrameBox[GridBox[{
+      {
+       ItemBox[
+        TagBox[
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"{", 
+            TemplateBox[{"1"},
+             "OutputSizeLimit`Skeleton"], "}"}], ",", 
+           RowBox[{"{", 
+            TemplateBox[{"1"},
+             "OutputSizeLimit`Skeleton"], "}"}], ",", 
+           RowBox[{"{", 
+            TemplateBox[{"1"},
+             "OutputSizeLimit`Skeleton"], "}"}], ",", 
+           RowBox[{"{", 
+            TemplateBox[{"1"},
+             "OutputSizeLimit`Skeleton"], "}"}], ",", 
+           RowBox[{"{", 
+            TemplateBox[{"1"},
+             "OutputSizeLimit`Skeleton"], "}"}], ",", 
+           RowBox[{"{", 
+            TemplateBox[{"1"},
+             "OutputSizeLimit`Skeleton"], "}"}], ",", 
+           RowBox[{"{", 
+            TemplateBox[{"1"},
+             "OutputSizeLimit`Skeleton"], "}"}], ",", 
+           TemplateBox[{"986"},
+            "OutputSizeLimit`Skeleton"], ",", 
+           RowBox[{"{", 
+            RowBox[{
+            "2189", ",", "2781", ",", "3159", ",", "4131", ",", "5752", ",", 
+             "6106", ",", "6157", ",", "2646", ",", "5662", ",", "2785", ",", 
+             "6112", ",", "2616"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{
+            "731", ",", "927", ",", "1053", ",", "1377", ",", "1918", ",", 
+             "2035", ",", "2053", ",", "882", ",", "1888", ",", "928"}], 
+            "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{
+            "245", ",", "306", ",", "351", ",", "459", ",", "640", ",", "679",
+              ",", "685", ",", "294"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{
+            "83", ",", "102", ",", "117", ",", "153", ",", "214", ",", 
+             "226"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"29", ",", "33", ",", "36", ",", "76"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"11", ",", "12", ",", "25"}], "}"}], ",", 
+           RowBox[{"{", "3", "}"}]}], "}"}],
+         Short[#, 5]& ],
+        BaseStyle->{Deployed -> False},
+        StripOnInput->False]},
+      {GridBox[{
+         {
+          PaneBox[
+           TagBox[
+            TooltipBox[
+             StyleBox[
+              StyleBox[
+               DynamicBox[ToBoxes[
+                 FEPrivate`FrontEndResource[
+                 "FEStrings", "sizeBriefExplanation"], StandardForm],
+                ImageSizeCache->{59., {2., 8.}}],
+               StripOnInput->False,
+               DynamicUpdating->True,
+               LineSpacing->{1, 2},
+               LineIndent->0,
+               LinebreakAdjustments->{1., 100, 0, 0, 0}], "OSLText",
+              StripOnInput->False],
+             StyleBox[
+              DynamicBox[
+               ToBoxes[
+                FEPrivate`FrontEndResource["FEStrings", "sizeExplanation"], 
+                StandardForm]], DynamicUpdating -> True, LineIndent -> 0, 
+              LinebreakAdjustments -> {1., 100, 0, 0, 0}, 
+              LineSpacing -> {1, 2}, StripOnInput -> False]],
+            Annotation[#, 
+             Style[
+              Dynamic[
+               FEPrivate`FrontEndResource["FEStrings", "sizeExplanation"]], 
+              DynamicUpdating -> True, LineIndent -> 0, 
+              LinebreakAdjustments -> {1., 100, 0, 0, 0}, 
+              LineSpacing -> {1, 2}], "Tooltip"]& ],
+           Alignment->Center,
+           BaselinePosition->Baseline,
+           ImageSize->{Automatic, {25, Full}}], 
+          ButtonBox[
+           PaneSelectorBox[{False->
+            StyleBox[
+             StyleBox[
+              DynamicBox[ToBoxes[
+                FEPrivate`FrontEndResource["FEStrings", "sizeShowLess"], 
+                StandardForm],
+               ImageSizeCache->{51., {0., 8.}}],
+              StripOnInput->False,
+              DynamicUpdating->True,
+              LineSpacing->{1, 2},
+              LineIndent->0,
+              LinebreakAdjustments->{1., 100, 0, 0, 0}], "OSLControl",
+             StripOnInput->False], True->
+            StyleBox[
+             StyleBox[
+              DynamicBox[ToBoxes[
+                FEPrivate`FrontEndResource["FEStrings", "sizeShowLess"], 
+                StandardForm]],
+              StripOnInput->False,
+              DynamicUpdating->True,
+              LineSpacing->{1, 2},
+              LineIndent->0,
+              LinebreakAdjustments->{1., 100, 0, 0, 0}], "OSLControlActive",
+             StripOnInput->False]}, Dynamic[
+             CurrentValue["MouseOver"]],
+            Alignment->Center,
+            FrameMargins->0,
+            ImageSize->{Automatic, {25, Full}}],
+           Appearance->None,
+           BaselinePosition->Baseline,
+           
+           ButtonFunction:>OutputSizeLimit`ButtonFunction[
+            OutputSizeLimit`Defer, 19, 32695849400906293953, 5/2],
+           Enabled->True,
+           Evaluator->Automatic,
+           Method->"Queued"], 
+          ButtonBox[
+           PaneSelectorBox[{False->
+            StyleBox[
+             StyleBox[
+              DynamicBox[ToBoxes[
+                FEPrivate`FrontEndResource["FEStrings", "sizeShowMore"], 
+                StandardForm],
+               ImageSizeCache->{56., {0., 8.}}],
+              StripOnInput->False,
+              DynamicUpdating->True,
+              LineSpacing->{1, 2},
+              LineIndent->0,
+              LinebreakAdjustments->{1., 100, 0, 0, 0}], "OSLControl",
+             StripOnInput->False], True->
+            StyleBox[
+             StyleBox[
+              DynamicBox[ToBoxes[
+                FEPrivate`FrontEndResource["FEStrings", "sizeShowMore"], 
+                StandardForm]],
+              StripOnInput->False,
+              DynamicUpdating->True,
+              LineSpacing->{1, 2},
+              LineIndent->0,
+              LinebreakAdjustments->{1., 100, 0, 0, 0}], "OSLControlActive",
+             StripOnInput->False]}, Dynamic[
+             CurrentValue["MouseOver"]],
+            Alignment->Center,
+            FrameMargins->0,
+            ImageSize->{Automatic, {25, Full}}],
+           Appearance->None,
+           BaselinePosition->Baseline,
+           
+           ButtonFunction:>OutputSizeLimit`ButtonFunction[
+            OutputSizeLimit`Defer, 19, 32695849400906293953, 5 2],
+           Enabled->True,
+           Evaluator->Automatic,
+           Method->"Queued"], 
+          ButtonBox[
+           PaneSelectorBox[{False->
+            StyleBox[
+             StyleBox[
+              DynamicBox[ToBoxes[
+                FEPrivate`FrontEndResource["FEStrings", "sizeShowAll"], 
+                StandardForm],
+               ImageSizeCache->{42., {0., 8.}}],
+              StripOnInput->False,
+              DynamicUpdating->True,
+              LineSpacing->{1, 2},
+              LineIndent->0,
+              LinebreakAdjustments->{1., 100, 0, 0, 0}], "OSLControl",
+             StripOnInput->False], True->
+            StyleBox[
+             StyleBox[
+              DynamicBox[ToBoxes[
+                FEPrivate`FrontEndResource["FEStrings", "sizeShowAll"], 
+                StandardForm]],
+              StripOnInput->False,
+              DynamicUpdating->True,
+              LineSpacing->{1, 2},
+              LineIndent->0,
+              LinebreakAdjustments->{1., 100, 0, 0, 0}], "OSLControlActive",
+             StripOnInput->False]}, Dynamic[
+             CurrentValue["MouseOver"]],
+            Alignment->Center,
+            FrameMargins->0,
+            ImageSize->{Automatic, {25, Full}}],
+           Appearance->None,
+           BaselinePosition->Baseline,
+           
+           ButtonFunction:>OutputSizeLimit`ButtonFunction[
+            OutputSizeLimit`Defer, 19, 32695849400906293953, Infinity],
+           Enabled->True,
+           Evaluator->Automatic,
+           Method->"Queued"], 
+          ButtonBox[
+           PaneSelectorBox[{False->
+            StyleBox[
+             StyleBox[
+              DynamicBox[ToBoxes[
+                FEPrivate`FrontEndResource["FEStrings", "sizeChangeLimit"], 
+                StandardForm],
+               ImageSizeCache->{77., {0., 8.}}],
+              StripOnInput->False,
+              DynamicUpdating->True,
+              LineSpacing->{1, 2},
+              LineIndent->0,
+              LinebreakAdjustments->{1., 100, 0, 0, 0}], "OSLControl",
+             StripOnInput->False], True->
+            StyleBox[
+             StyleBox[
+              DynamicBox[ToBoxes[
+                FEPrivate`FrontEndResource["FEStrings", "sizeChangeLimit"], 
+                StandardForm]],
+              StripOnInput->False,
+              DynamicUpdating->True,
+              LineSpacing->{1, 2},
+              LineIndent->0,
+              LinebreakAdjustments->{1., 100, 0, 0, 0}], "OSLControlActive",
+             StripOnInput->False]}, Dynamic[
+             CurrentValue["MouseOver"]],
+            Alignment->Center,
+            FrameMargins->0,
+            ImageSize->{Automatic, {25, Full}}],
+           Appearance->None,
+           BaselinePosition->Baseline,
+           ButtonFunction:>FrontEndExecute[{
+              FrontEnd`SetOptions[
+              FrontEnd`$FrontEnd, 
+               FrontEnd`PreferencesSettings -> {"Page" -> "Advanced"}], 
+              FrontEnd`FrontEndToken["PreferencesDialog"]}],
+           Evaluator->None,
+           Method->"Preemptive"]}
+        },
+        AutoDelete->False,
+        FrameStyle->GrayLevel[0.85],
+        GridBoxDividers->{"Columns" -> {False, {True}}},
+        GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+        GridBoxSpacings->{"Columns" -> {{2}}}]}
+     },
+     DefaultBaseStyle->"Column",
+     GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+     GridBoxDividers->{"Columns" -> {{False}}, "Rows" -> {{False}}},
+     GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{1.}}},
+     GridBoxSpacings->{"Columns" -> {
+         Offset[0.27999999999999997`], {
+          Offset[0.5599999999999999]}, 
+         Offset[0.27999999999999997`]}, "Rows" -> {
+         Offset[0.2], 
+         Offset[1.2], {
+          Offset[0.4]}, 
+         Offset[0.2]}}],
+    BaseStyle->"OutputSizeLimit",
+    FrameMargins->{{12, 12}, {0, 15}},
+    FrameStyle->GrayLevel[0.85],
+    RoundingRadius->5,
+    StripOnInput->False],
+   Deploy,
+   DefaultBaseStyle->"Deploy"],
+  If[32695849400906293953 === $SessionID, 
+   Out[19], Message[
+     MessageName[Syntax, "noinfoker"]]; Missing["NotAvailable"]; 
+   Null]]], "Output",
+ CellChangeTimes->{3.803561206420929*^9, 3.803561379034124*^9, 
+  3.8035639960410137`*^9},
+ CellLabel->"Out[19]=",ExpressionUUID->"4f0c73b2-a5af-4f88-959b-a52a6ff81538"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"List", "@@@", 
+  RowBox[{"base3", "[", 
+   RowBox[{"collatzTLogic", "[", "5", "]"}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.803561232155695*^9, 3.8035612405084047`*^9}, {
+  3.803561311763259*^9, 3.803561316373392*^9}},
+ CellLabel->"In[17]:=",ExpressionUUID->"e55ebc7e-6399-47a3-adee-09828ad765d4"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"91", ",", "109"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"154", ",", "193", ",", "199"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+    "214", ",", "226", ",", "83", ",", "102", ",", "117", ",", "153"}], "}"}],
+    ",", 
+   RowBox[{"{", 
+    RowBox[{"76", ",", "29", ",", "33", ",", "36"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"25", ",", "11", ",", "12"}], "}"}], ",", "3"}], "}"}]], "Output",\
+
+ CellChangeTimes->{3.803561241392043*^9, 3.803561317650687*^9},
+ CellLabel->"Out[17]=",ExpressionUUID->"bc708273-5dfb-4677-91c2-843f6d6b542b"]
+}, Open  ]]
+},
+WindowSize->{808, 755},
+WindowMargins->{{Automatic, 308}, {-203, Automatic}},
+FrontEndVersion->"12.1 for Mac OS X x86 (64-bit) (June 19, 2020)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"ada2668f-56cf-4173-a744-09fbac9b07fd"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 786, 21, 30, "Input",ExpressionUUID->"d6aa82b4-5dd3-4c5f-ad38-49dbc9f74c75"],
+Cell[1369, 45, 634, 19, 49, "Output",ExpressionUUID->"f10df6da-a0cb-4bd3-8c0c-f6814595c69c"]
+}, Open  ]],
+Cell[2018, 67, 1117, 31, 73, "Input",ExpressionUUID->"be243ea0-8307-4824-beb4-4fa1ab11ff33"],
+Cell[CellGroupData[{
+Cell[3160, 102, 258, 5, 30, "Input",ExpressionUUID->"4941e0aa-6949-41dd-b42a-bbd35968057a"],
+Cell[3421, 109, 175, 2, 34, "Output",ExpressionUUID->"828475c9-fb4e-4e42-9d87-550cedc39b72"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3633, 116, 288, 4, 30, "Input",ExpressionUUID->"9f6c05d1-a704-4de9-a996-c4146ba0da05"],
+Cell[3924, 122, 10601, 273, 232, "Output",ExpressionUUID->"4f0c73b2-a5af-4f88-959b-a52a6ff81538"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[14562, 400, 323, 6, 30, "Input",ExpressionUUID->"e55ebc7e-6399-47a3-adee-09828ad765d4"],
+Cell[14888, 408, 619, 17, 34, "Output",ExpressionUUID->"bc708273-5dfb-4677-91c2-843f6d6b542b"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+

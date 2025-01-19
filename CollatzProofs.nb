@@ -1,0 +1,4228 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 11.1' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[    139390,       4220]
+NotebookOptionsPosition[    124847,       3869]
+NotebookOutlinePosition[    125203,       3885]
+CellTagsIndexPosition[    125160,       3882]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Collatz N-Bit Proofs", "Title",
+ CellChangeTimes->{{3.7651431099683847`*^9, 
+  3.765143120678648*^9}},ExpressionUUID->"22fd5f41-6baf-4ac3-b280-\
+c5a748090142"],
+
+Cell[CellGroupData[{
+
+Cell["2 Bit Proof", "Section",
+ CellChangeTimes->{{3.765143132740213*^9, 3.7651431474249783`*^9}, 
+   3.765143856358512*^9},ExpressionUUID->"6f23f65f-aa44-4827-8d84-\
+7befe8b31eb7"],
+
+Cell["\<\
+Let us prove that all 2 bit numbers will cycle. A 2 bit number has the form \
+{x1, x0} but to be 2 bits, x1=1 or True.\
+\>", "Text",
+ CellChangeTimes->{{3.7651431548767347`*^9, 3.765143242230711*^9}, {
+  3.765143860893304*^9, 
+  3.765143873587584*^9}},ExpressionUUID->"6e2ce28a-7dce-49f4-9769-\
+2b0a85fb2fc7"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", " ", "x0"}], "}"}]], "Input",
+ CellChangeTimes->{{3.765143247031641*^9, 3.76514326370595*^9}, {
+  3.76514387961721*^9, 
+  3.765143884017481*^9}},ExpressionUUID->"27d1358c-56f9-492f-aa55-\
+170cc6692159"],
+
+Cell["\<\
+Now for such a number to escape it must transition to a 3 bit number. \
+\>", "Text",
+ CellChangeTimes->{{3.76514327723349*^9, 3.76514330348602*^9}, {
+  3.765143887567148*^9, 
+  3.765143898922268*^9}},ExpressionUUID->"fd7ab308-bf3e-4ff1-baa8-\
+caee033bc5f8"],
+
+Cell[TextData[{
+ "NOTE: Add proof that that for all k, for all integers ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["N", "k"], TraditionalForm]],ExpressionUUID->
+  "244fbac5-f737-4dd6-99fa-d027be50bfd2"],
+ ", T[",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["N", "k"], TraditionalForm]],
+  FormatType->"TraditionalForm",ExpressionUUID->
+  "45e24658-b829-4d8c-984d-e749da25a4e3"],
+ "] -> ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["M", 
+    RowBox[{"k", "+", "1"}]], TraditionalForm]],
+  FormatType->"TraditionalForm",ExpressionUUID->
+  "37541248-ea57-4e09-81f5-cea3a5d5c2e0"],
+ " at most in one step"
+}], "Item",
+ CellChangeTimes->{{3.765143324394841*^9, 3.765143471116487*^9}, {
+  3.7653815367196703`*^9, 
+  3.765381657633947*^9}},ExpressionUUID->"0c98b00e-533a-4069-8923-\
+903f461b1448"],
+
+Cell["The 3 bit transition rules are:", "Text",
+ CellChangeTimes->{{3.765143500436701*^9, 3.765143522711361*^9}, {
+  3.7651439026494637`*^9, 
+  3.765143903583021*^9}},ExpressionUUID->"690213fb-6b42-4aa4-a4a0-\
+a33753b9c21c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["rules2"], "Input",
+ CellChangeTimes->{{3.765143524490402*^9, 3.765143528531866*^9}, {
+  3.7651438336396437`*^9, 
+  3.765143834029696*^9}},ExpressionUUID->"167590f9-45b0-4605-999c-\
+6cef9b12d766"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"x2", "\[Rule]", 
+    RowBox[{"x0", "&&", "x1"}]}], ",", 
+   RowBox[{"x1", "\[Rule]", 
+    RowBox[{"x0", "&&", 
+     RowBox[{"!", "x1"}]}]}], ",", 
+   RowBox[{"x0", "\[Rule]", "x1"}]}], "}"}]], "Output",
+ CellChangeTimes->{3.765143529734189*^9, 3.765143834788986*^9, 
+  3.765143905858192*^9},ExpressionUUID->"4a4db533-4794-4be0-844e-\
+feee01e23cca"]
+}, Open  ]],
+
+Cell["\<\
+So a 2 bit number transitions to 3 bits only when x0 && x1 is True implying \
+x0 = True and x1 = True. This is the number 3. So we have proven 3 is the \
+only two bit number that transitions to 3 bits. This is easy to verify \
+numerically.\
+\>", "Text",
+ CellChangeTimes->{{3.7651436082866592`*^9, 3.7651436088951073`*^9}, {
+  3.76514391558319*^9, 
+  3.765144047988058*^9}},ExpressionUUID->"3d95ed84-60c1-4e0b-a379-\
+7fc8cf64c6cd"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"IntegerDigits", "[", 
+    RowBox[{"#", ",", "2"}], "]"}], "&"}], " ", "/@", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"collatzT", "[", "3", "]"}], ",", " ", 
+    RowBox[{"collatzT", "[", "2", "]"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.765144050773109*^9, 
+  3.765144119536021*^9}},ExpressionUUID->"a6793fd0-976c-4735-8985-\
+6d37924afb04"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"1", ",", "0", ",", "1"}], "}"}], ",", 
+   RowBox[{"{", "1", "}"}]}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.7651440726102047`*^9, {3.765144113397764*^9, 
+   3.76514412040092*^9}},ExpressionUUID->"c9ef80f6-ed4a-40bf-a4af-\
+81ffddc5b83d"]
+}, Open  ]],
+
+Cell["\<\
+However, our goal is to use logic rather than numeric evaluation. So we \
+proceed as follows using the T transition rules that map 2 bit numbers to 3 \
+and substitute for the only values that can result in a 3 bit number.\
+\>", "Text",
+ CellChangeTimes->{{3.76514417878714*^9, 
+  3.7651443313426113`*^9}},ExpressionUUID->"69e19047-0de6-4078-8750-\
+fc79195d3f74"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "&&", "x1"}], ",", " ", 
+    RowBox[{"x0", "&&", 
+     RowBox[{"!", "x1"}]}], ",", " ", "x1"}], "}"}], " ", "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.765144229492859*^9, 3.7651442466433973`*^9}, {
+  3.765144287933961*^9, 3.765144291853427*^9}, {3.765144337619877*^9, 
+  3.7651443600870028`*^9}},ExpressionUUID->"b54a343b-5cea-4f93-8e34-\
+b645841d6f24"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "False", ",", "True"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.765144363063692*^9},ExpressionUUID->"b7a45e4a-d874-4e41-887b-\
+a1386dcc8e54"]
+}, Open  ]],
+
+Cell["\<\
+We have thus demonstrated that a 2bit to 3 bit transition must be to the 3 \
+bit number {1,0,1} or 5 decimal.\
+\>", "Text",
+ CellChangeTimes->{{3.765144378710329*^9, 
+  3.765144433626421*^9}},ExpressionUUID->"502ff9b6-8322-4437-ba65-\
+624b91642bd1"],
+
+Cell["\<\
+Now we have reduced the question as to whether 3 can escape to the question \
+can 5 escape. Again, we proceed logically using the 3bit to 4bit transition \
+rules.\
+\>", "Text",
+ CellChangeTimes->{{3.765144451495206*^9, 
+  3.765144542889839*^9}},ExpressionUUID->"7480d830-b264-4d4b-8a9a-\
+63c9262bc96b"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["rules3"], "Input",
+ CellChangeTimes->{{3.765144545617442*^9, 
+  3.765144548886675*^9}},ExpressionUUID->"fae7c7bc-dc3b-4bbd-b9b9-\
+2ebd24386e8a"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"x3", "\[Rule]", 
+    RowBox[{"x0", "&&", "x2"}]}], ",", 
+   RowBox[{"x2", "\[Rule]", 
+    RowBox[{"x0", "&&", "x1", "&&", 
+     RowBox[{"!", "x2"}]}]}], ",", 
+   RowBox[{"x1", "\[Rule]", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}]}], ",", 
+   RowBox[{"x0", "\[Rule]", "x1"}]}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.765144551543845*^9},ExpressionUUID->"0da21f04-750b-45a6-828d-\
+ee1edc77839a"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "&&", "x2"}], ",", 
+    RowBox[{"x0", "&&", "x1", "&&", 
+     RowBox[{"!", "x2"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], " ", "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x2", "\[Rule]", " ", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", " ", "False"}], ",", " ", 
+    RowBox[{"x0", "\[Rule]", " ", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.765144603945032*^9, 
+  3.7651446488012733`*^9}},ExpressionUUID->"70b9eadf-072c-48bf-a823-\
+02606bd66d7b"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "False", ",", "False", ",", "False"}], "}"}]], "Output",\
+
+ CellChangeTimes->{
+  3.7651446511359797`*^9},ExpressionUUID->"b85b96d6-7ff5-4d01-a815-\
+6108b47aed3a"]
+}, Open  ]],
+
+Cell["\<\
+This leads to the 4 bit number {1,0,0,0} or 8. However we need not proceed \
+because it is clear that the Collatz function takes any power of 2 down to 1. \
+ Thus we have proven that no 3 bit number can escape to infinity. Hence \
+forth, when we are analyzing a k bit number we will stop when:\
+\>", "Text",
+ CellChangeTimes->{{3.7651446712243643`*^9, 
+  3.7651448838520308`*^9}},ExpressionUUID->"048ce9ef-e50a-41f7-8844-\
+e58955d30521"],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+It transitions to a k-1 bit number and we have proven k-1 bit numbers can\
+\[CloseCurlyQuote]t escape\
+\>", "Item",
+ CellChangeTimes->{{3.7651445721338787`*^9, 3.765144588706792*^9}, {
+  3.765144897881071*^9, 3.765144924938438*^9}, {3.765381742219445*^9, 
+  3.765381747069906*^9}},ExpressionUUID->"8bc94430-f15c-41de-af0a-\
+e612bfd72720"],
+
+Cell[TextData[{
+ "It transitions to ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["2", "n"], TraditionalForm]],
+  FormatType->"TraditionalForm",ExpressionUUID->
+  "ce451683-e919-4446-a5c0-38bb956eaef0"],
+ " as we know this number must transition to 1 in n-1 steps"
+}], "Item",
+ CellChangeTimes->{{3.7651445721338787`*^9, 3.765144588706792*^9}, {
+  3.765144897881071*^9, 3.765144938641583*^9}, {3.765144970903015*^9, 
+  3.765145026910359*^9}, {3.765381782568577*^9, 
+  3.765381787621113*^9}},ExpressionUUID->"a1d67e6d-6ea0-4437-8d3a-\
+3dc1cfb7d561"]
+}, Open  ]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.7651445939743347`*^9, 
+  3.765144593993079*^9}},ExpressionUUID->"586dcf3b-3695-435b-ba0f-\
+aa0d8d784021"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["3 Bit Proof", "Section",
+ CellChangeTimes->{{3.765143132740213*^9, 3.7651431474249783`*^9}, 
+   3.765143856358512*^9, 
+   3.765145049741105*^9},ExpressionUUID->"815d6f51-d043-46b9-b45c-\
+23286a442269"],
+
+Cell["\<\
+Let us prove that all 3 bit numbers will cycle. A 3 bit number has the form.\
+\>", "Text",
+ CellChangeTimes->{{3.765145069235468*^9, 
+  3.7651451229892387`*^9}},ExpressionUUID->"c2ba79de-eb24-4ea9-be59-\
+fa0f71f7cfce"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", " ", "x1", ",", " ", "x0"}], "}"}]], "Input",
+ CellChangeTimes->{{3.765145125512208*^9, 
+  3.76514513419133*^9}},ExpressionUUID->"ed5ba6d3-5fd4-4474-9652-\
+a2f39be487bd"],
+
+Cell["We use the 3 -> 4 bit transition rules.", "Text",
+ CellChangeTimes->{{3.765145147928583*^9, 
+  3.7651451816723423`*^9}},ExpressionUUID->"79a78ada-1edd-4142-ac58-\
+9aa19c1a9097"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"x0", "&&", "x2"}], ",", 
+   RowBox[{"x0", "&&", "x1", "&&", 
+    RowBox[{"!", "x2"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x1"}], "&&", 
+      RowBox[{"!", "x2"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}]], "Input",
+ CellChangeTimes->{{3.765145189589642*^9, 
+  3.765145211266696*^9}},ExpressionUUID->"c8134d7f-be4f-436b-9f48-\
+fb4c4c70920f"],
+
+Cell["\<\
+As before we note that a 3 bit number has x2=True and can only transition to \
+4 bits if x0=True as per above.\
+\>", "Text",
+ CellChangeTimes->{{3.765145235699147*^9, 
+  3.7651453092713633`*^9}},ExpressionUUID->"1cc41eaf-ef02-4aac-92b8-\
+c9d17e82b335"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "&&", "x2"}], ",", 
+    RowBox[{"x0", "&&", "x1", "&&", 
+     RowBox[{"!", "x2"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.7651453215356817`*^9, 
+  3.7651453519073763`*^9}},ExpressionUUID->"e90f4c10-72aa-4401-84aa-\
+69e987737de2"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "False", ",", "x1", ",", "x1"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.765145352882259*^9},ExpressionUUID->"08b9c5c2-e541-424d-9f28-\
+efed6330d148"]
+}, Open  ]],
+
+Cell["\<\
+Here we see that any 3 to 4 bit transition must result in the last two bits \
+being identical - both 0 or both 1. But we need not consider the case x1=0 as \
+we immediately see this would result in a power 2, namely 8. So we proceed \
+with x1=True. This is the number {1,0,1,1} or 11 decimal.\
+\>", "Text",
+ CellChangeTimes->{{3.7651453909742403`*^9, 
+  3.7651456555780573`*^9}},ExpressionUUID->"13016316-37ce-43fa-8c02-\
+1b111c4eab75"],
+
+Cell["\<\
+For a 4 bit number to escape it must transition to a 5 bit number so we use \
+the 4 -> 5 bit rules.\
+\>", "Text",
+ CellChangeTimes->{{3.765145677624215*^9, 
+  3.765145736054881*^9}},ExpressionUUID->"16bb60ac-1aa3-45de-ac4a-\
+b8fb13a1682b"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}]}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], " ", "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "->", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", " ", "False"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.765145770941702*^9, 
+  3.7651458432390614`*^9}},ExpressionUUID->"f6373190-7fac-49e5-8d7b-\
+37d94725f531"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "False", ",", "False", ",", "False", ",", "True"}], 
+  "}"}]], "Output",
+ CellChangeTimes->{
+  3.765145844632316*^9},ExpressionUUID->"38c56584-bd3a-40b1-bbbf-\
+b1f914788fff"]
+}, Open  ]],
+
+Cell["\<\
+We now know a 3 bit number can blow up to 5 bits but to do so it must arrive \
+a {1,0,0,0,1} or 17. The next step should be familiar. We need the 5->6 bit \
+transition rules.\
+\>", "Text",
+ CellChangeTimes->{{3.765145888874372*^9, 
+  3.765146007281581*^9}},ExpressionUUID->"cf691b75-37f9-4243-8c8b-\
+d4850def6fa7"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x2", "&&", "x4"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x3", "&&", "x4"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+      RowBox[{"!", "x4"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+      RowBox[{"!", "x4"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x1"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+      RowBox[{"!", "x4"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x2", "&&", 
+      RowBox[{"!", "x3"}], "&&", 
+      RowBox[{"!", "x4"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x1", "&&", 
+      RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x1", "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x3"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x1"}], "&&", 
+      RowBox[{"!", "x2"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}]], "Input",Express\
+ionUUID->"219e6c0b-4f16-4999-9779-9ac79cacaa5e"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.765146892483655*^9, 
+  3.765146892492141*^9}},ExpressionUUID->"85548137-c79e-42f6-aa0c-\
+49fa4d6baf5a"],
+
+Cell["\<\
+From these rules we can conclude that the high order bit can only be 1 if \
+(x0&&x2&&x4)||(x0&&x3&&x4) evaluates to true. But we got here with  x2=False \
+making the first clause False and x3=False making the second clause False. \
+Hence we will remain a 5 bits. Indeed:\
+\>", "Text",
+ CellChangeTimes->{{3.7651461041097183`*^9, 3.765146415427652*^9}, {
+  3.76514676459472*^9, 
+  3.765146900455673*^9}},ExpressionUUID->"76cfae29-06b9-4aba-be71-\
+4f7309ed5468"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], "  ", "/.", 
+  " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", " ", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x4", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.765146427234498*^9, 3.76514648449969*^9}, {
+  3.765146906484321*^9, 
+  3.765146914121483*^9}},ExpressionUUID->"c89ee178-f997-4a26-91f7-\
+ae45eb89667a"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "False", ",", "True", ",", "True", ",", "False", ",", "True", ",", 
+   "False"}], "}"}]], "Output",
+ CellChangeTimes->{3.765146485532189*^9, 
+  3.765146916104135*^9},ExpressionUUID->"fdd0263a-fc8e-41ce-ba2e-\
+47a57d540ed8"]
+}, Open  ]],
+
+Cell["\<\
+We now know a 3 bit number will reach the 5 bits number {1,1,0,1,0} or 26. \
+But this is even and will collapse to 4 bits on the next transition.\
+\>", "Text",
+ CellChangeTimes->{{3.765145888874372*^9, 3.765146007281581*^9}, {
+   3.765146521701696*^9, 3.7651465408342457`*^9}, {3.765146940775867*^9, 
+   3.7651470508379383`*^9}, 
+   3.765147133419936*^9},ExpressionUUID->"6e33150a-1216-4de2-9222-\
+73bb1392981f"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], "  ", "/.", 
+  " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", " ", "False"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x4", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.7651470890362797`*^9, 
+  3.7651471029236107`*^9}},ExpressionUUID->"243407ab-a2e4-410b-ab8f-\
+e38f7cdacde4"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "False", ",", "False", ",", "True", ",", "True", ",", "False", ",", 
+   "True"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.765147110582262*^9},ExpressionUUID->"11099f50-b705-4334-ad92-\
+4d1d7b7fea01"]
+}, Open  ]],
+
+Cell["\<\
+We now know a 3 bit number will reach the 5 bits but collapse to the 4 bit \
+number {1, 1, 0, 1} or 13. Now we revert to the 4->5 bit rules.\
+\>", "Text",
+ CellChangeTimes->{{3.765147145440778*^9, 
+  3.765147248365457*^9}},ExpressionUUID->"5cf0a39a-53b7-4e4a-84ba-\
+6bcccacf72c0"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}]}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], " ", "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "->", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", " ", "True"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.765147285985865*^9, 
+  3.7651472991012697`*^9}},ExpressionUUID->"fcb6df46-dca1-4773-b841-\
+98f1ff17d554"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "False", ",", "True", ",", "False", ",", "False"}], 
+  "}"}]], "Output",
+ CellChangeTimes->{
+  3.7651473153627653`*^9},ExpressionUUID->"028f80d3-985a-4b59-9c77-\
+52b434633271"]
+}, Open  ]],
+
+Cell["\<\
+But now we are almost done because this number {1,0,1,0,0} must collapse to 3 \
+bits on the next two transitions as it\[CloseCurlyQuote]s last two bits are \
+0. In fact, it transitions to {1,0,1} or 5. And by applying one more \
+transition we get 8.\
+\>", "Text",
+ CellChangeTimes->{{3.765147343478846*^9, 3.765147588187619*^9}, {
+  3.765148008239451*^9, 
+  3.765148009174876*^9}},ExpressionUUID->"c8413e85-3b1c-41e3-bf1d-\
+45ea754a2834"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "&&", "x2"}], ",", 
+    RowBox[{"x0", "&&", "x1", "&&", 
+     RowBox[{"!", "x2"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], " ", "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "->", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", " ", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.765147946284683*^9, 3.765147952624155*^9}, {
+  3.76514798702357*^9, 
+  3.765147993506493*^9}},ExpressionUUID->"2f017eea-82af-430c-a206-\
+d24054bb2e58"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "False", ",", "False", ",", "False"}], "}"}]], "Output",\
+
+ CellChangeTimes->{
+  3.76514799431804*^9},ExpressionUUID->"16e3fff5-0001-49dd-8506-cf974032192b"]
+}, Open  ]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.765147933550561*^9, 
+  3.765147933559784*^9}},ExpressionUUID->"fb5d8890-2207-4aac-aef9-\
+25b88bb7c2e5"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["4 Bit Proof", "Section",
+ CellChangeTimes->{{3.765143132740213*^9, 3.7651431474249783`*^9}, 
+   3.765143856358512*^9, 3.765145049741105*^9, 
+   3.765148030835416*^9},ExpressionUUID->"4101e7f6-85e2-44f6-8d7c-\
+ec21ad08ff1a"],
+
+Cell["\<\
+Let us prove that all 4 bit numbers will cycle. A 4 bit number has the form.\
+\>", "Text",
+ CellChangeTimes->{{3.765145069235468*^9, 3.7651451229892387`*^9}, {
+  3.765148117023037*^9, 
+  3.765148122640368*^9}},ExpressionUUID->"26bd5dd9-b119-4d0c-9705-\
+4156aac52a58"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", " ", "x2", ",", "x1", ",", " ", "x0"}], "}"}]], "Input",\
+
+ CellChangeTimes->{{3.765145125512208*^9, 3.76514513419133*^9}, {
+  3.7651481269675503`*^9, 
+  3.7651481279888678`*^9}},ExpressionUUID->"c938f1aa-e28c-4001-80ee-\
+ce6b6180cdcc"],
+
+Cell["\<\
+We use the 4 -> 5 bit transition rules. These rules imply that a 4 bit number \
+can transition to 5 bits only if x0 is True, and either x1 or x2 is True. We \
+already know x3 is true because this is a requirement for a 4 bit number\
+\>", "Text",
+ CellChangeTimes->{{3.765145147928583*^9, 3.7651451816723423`*^9}, {
+  3.765148133512212*^9, 3.7651481362604103`*^9}, {3.765148199852612*^9, 
+  3.7651483549413233`*^9}},ExpressionUUID->"9653cde7-b374-4912-947f-\
+1b4ae3fb5284"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}]}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], " "}]], "Input",\
+
+ CellChangeTimes->{
+  3.7651481880193157`*^9},ExpressionUUID->"cda6a196-67f0-4006-9032-\
+7939f58a484d"],
+
+Cell["\<\
+We now have the following cases to explore:
+\
+\>", "Text",
+ CellChangeTimes->{{3.765148398779644*^9, 
+  3.76514842071664*^9}},ExpressionUUID->"a5d75bea-5fa7-4a66-a45a-\
+d6ed09166360"],
+
+Cell[CellGroupData[{
+
+Cell["x1=True and x2=False", "Item",
+ CellChangeTimes->{{3.765148448357214*^9, 
+  3.765148475180087*^9}},ExpressionUUID->"5792b082-7b75-449c-9391-\
+7ef9328b1687"],
+
+Cell["x1=False and x2=True", "Item",
+ CellChangeTimes->{{3.765148448357214*^9, 
+  3.765148490511696*^9}},ExpressionUUID->"be15dbd6-ed2a-4a4c-a4ea-\
+a00ce6a8a60b"],
+
+Cell["x1=True and x2=True", "Item",
+ CellChangeTimes->{{3.765148448357214*^9, 
+  3.76514846285142*^9}},ExpressionUUID->"4f5c0c10-6c0c-4b2e-afcf-\
+75ce02229324"]
+}, Open  ]],
+
+Cell["\<\
+We can dispense with the first two cases quickly. Case 1 takes us to the 5 \
+bit number 17 but we already showed this to collapse in our 3 bit proof so no \
+need to repeat the steps here. Case 2 takes us to the 5 bit number \
+{1,0,1,0,0} which will collapse to 3 bits. \
+\>", "Text",
+ CellChangeTimes->{{3.765149089384737*^9, 
+  3.765149268625787*^9}},ExpressionUUID->"e4e1a1c9-87d9-4b09-ab1d-\
+29eaebee679f"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}]}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], " ", "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.765148921250873*^9, 
+  3.7651489225746326`*^9}},ExpressionUUID->"4acb1cde-379b-4408-887e-\
+ef23810d0f5f"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "False", ",", "False", ",", "False", ",", "True"}], 
+  "}"}]], "Output",
+ CellChangeTimes->{
+  3.765148923603294*^9},ExpressionUUID->"1b9da637-bbb9-4d36-adc2-\
+897379e78e78"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}]}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], " ", "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.765148996795973*^9, 
+  3.7651490038428507`*^9}},ExpressionUUID->"a16ec6a1-0a3b-4b40-aade-\
+30bca0cee9b3"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "False", ",", "True", ",", "False", ",", "False"}], 
+  "}"}]], "Output",
+ CellChangeTimes->{
+  3.765149005365921*^9},ExpressionUUID->"f6d84865-e356-4e7e-b4eb-\
+770eab1fb304"]
+}, Open  ]],
+
+Cell["The challenging case is 3, both x1 and x2 True.", "Text",
+ CellChangeTimes->{{3.765149291799945*^9, 
+  3.7651493213504333`*^9}},ExpressionUUID->"33a50236-1dc3-4ec6-a2ab-\
+3d5342185a57"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}]}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], " ", "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.765148508191078*^9, 
+  3.765148553086493*^9}},ExpressionUUID->"4ba7552f-32f9-4290-b04e-\
+0f3ad09e356b"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "False", ",", "True", ",", "True", ",", "True"}], 
+  "}"}]], "Output",
+ CellChangeTimes->{
+  3.765148553944036*^9},ExpressionUUID->"1b230177-0ada-4126-974b-\
+e3e2a0e29125"]
+}, Open  ]],
+
+Cell["Here we arrive at 5 bit number {1,0,1,1,1} or 23", "Text",
+ CellChangeTimes->{{3.76514860902102*^9, 3.765148660032391*^9}, {
+  3.765149342045074*^9, 
+  3.7651493467931757`*^9}},ExpressionUUID->"7b5b703c-7414-4ab4-a54d-\
+e5c3a9a8626a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], " ", "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x4", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.765149389326639*^9, 
+  3.7651494718306913`*^9}},ExpressionUUID->"c55e5579-1b89-49d4-895c-\
+3e6659fd9e54"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "True", ",", "False", ",", "False", ",", "False", ",", "True", ",", 
+   "True"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.765149473789507*^9},ExpressionUUID->"be49b9f0-4390-4b53-8c42-\
+938ef9d78930"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x4", "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x3", "&&", "x4", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], " ", "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", " ", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", " ", "True"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", " ", "False"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", " ", "False"}], ",", " ", 
+    RowBox[{"x4", "\[Rule]", " ", "False"}], ",", " ", 
+    RowBox[{"x5", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.7651495241171722`*^9, 
+  3.7651495956036263`*^9}},ExpressionUUID->"c6626239-ab9d-486f-8a8f-\
+3c35cf92a608"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "False", ",", "True", ",", "True", ",", "False", ",", "True", ",", "False", 
+   ",", "True"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.765149597772315*^9},ExpressionUUID->"666db475-0d70-4fc8-a3eb-\
+50ffac742604"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x4", "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x3", "&&", "x4", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], " ", "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", " ", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", " ", "False"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", " ", "True"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", " ", "False"}], ",", " ", 
+    RowBox[{"x4", "\[Rule]", " ", "True"}], ",", " ", 
+    RowBox[{"x5", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.76514962893828*^9, 
+  3.765149645607719*^9}},ExpressionUUID->"d0462a7c-2671-4c19-8ea5-\
+f35d656dc159"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "True", ",", "False", ",", "True", ",", "False", ",", "False", ",", "False",
+    ",", "False"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.765149651304809*^9},ExpressionUUID->"38923121-ea58-4681-9eb7-\
+e1c817231f57"]
+}, Open  ]],
+
+Cell["\<\
+Thus we arrive a 80 which ends in 4 0 bits and must collapse to 3 which we \
+already proved. \
+\>", "Text",
+ CellChangeTimes->{{3.765149717013462*^9, 
+  3.765149773226493*^9}},ExpressionUUID->"24f9f164-93e2-426a-a74e-\
+f4214c35d66f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["5 Bit Proof", "Section",
+ CellChangeTimes->{{3.765143132740213*^9, 3.7651431474249783`*^9}, 
+   3.765143856358512*^9, 3.765145049741105*^9, 3.765148030835416*^9, 
+   3.765150198979911*^9},ExpressionUUID->"1f239931-4328-4ca7-85e0-\
+8fb2d2590423"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x2", "&&", "x4"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x3", "&&", "x4"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+      RowBox[{"!", "x4"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+      RowBox[{"!", "x4"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x1"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+      RowBox[{"!", "x4"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x2", "&&", 
+      RowBox[{"!", "x3"}], "&&", 
+      RowBox[{"!", "x4"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x1", "&&", 
+      RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x1", "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x3"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x1"}], "&&", 
+      RowBox[{"!", "x2"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}]], "Input",
+ CellChangeTimes->{{3.7651502139211187`*^9, 
+  3.7651502468884172`*^9}},ExpressionUUID->"374aa386-5453-446e-b47b-\
+b60e9ae6c7a9"],
+
+Cell["x2=True and x3=False", "Item",
+ CellChangeTimes->{{3.765148448357214*^9, 3.765148475180087*^9}, {
+  3.7651502895345*^9, 
+  3.765150294468718*^9}},ExpressionUUID->"b54ea9ad-d7f0-4530-bca8-\
+32dc147a42d0"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "False"}], ",", 
+    RowBox[{"x4", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.7651503470331306`*^9, 
+  3.765150422160075*^9}},ExpressionUUID->"e4afed17-6be3-487d-a683-\
+e4727741d4d2"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "True", ",", "False", ",", "False", ",", "False", ",", "x1", ",", "x1"}], 
+  "}"}]], "Output",
+ CellChangeTimes->{3.7651503909442043`*^9, 
+  3.7651504251616163`*^9},ExpressionUUID->"f4fad1de-34d5-4fdf-b089-\
+cc9eb89cc4f6"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "False"}], ",", 
+    RowBox[{"x4", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.765150478922756*^9, 
+  3.765150489556735*^9}},ExpressionUUID->"ff1e4631-8cda-4122-94fb-\
+5b0bb3d058dc"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "True", ",", "False", ",", "False", ",", "False", ",", "True", ",", 
+   "True"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.765150491687468*^9},ExpressionUUID->"d6cefb99-9bf3-47a0-baa4-\
+460ae2bf9eec"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x4", "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x3", "&&", "x4", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], " ", "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", " ", "False"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x4", "\[Rule]", " ", "False"}], ",", " ", 
+    RowBox[{"x5", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.7651505744407673`*^9, 
+  3.7651506542289352`*^9}},ExpressionUUID->"43e34cc7-dadb-4d2d-80bf-\
+61b460d879b1"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "False", ",", "True", ",", "True", ",", "False", ",", "True", ",", "False", 
+   ",", "True"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.7651506588658533`*^9},ExpressionUUID->"9b2d32fe-7440-48fc-99fe-\
+483d4d40d770"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x4", "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x3", "&&", "x4", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], " ", "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", " ", "True"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x4", "\[Rule]", " ", "True"}], ",", " ", 
+    RowBox[{"x5", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.7651507073933697`*^9, 
+  3.765150727458523*^9}},ExpressionUUID->"ecd86516-3a10-4d77-991f-\
+44c5e92e6ded"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "True", ",", "False", ",", "True", ",", "False", ",", "False", ",", "False",
+    ",", "False"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.7651507321925077`*^9},ExpressionUUID->"89b54560-246a-4244-8153-\
+807a6e886505"]
+}, Open  ]],
+
+Cell["x2=False and x3=True", "Item",
+ CellChangeTimes->{{3.765148448357214*^9, 3.765148490511696*^9}, {
+  3.765150302920463*^9, 
+  3.765150306662599*^9}},ExpressionUUID->"33fc4ad2-2f9c-4768-b429-\
+e21cff443408"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "True"}], ",", 
+    RowBox[{"x4", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.765150799158763*^9, 
+  3.765150806083975*^9}},ExpressionUUID->"96dd20bc-7e5c-4e6b-8949-\
+71ba1e0c04d3"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "False", ",", "x1", ",", 
+   RowBox[{"!", "x1"}], ",", 
+   RowBox[{"!", "x1"}], ",", "x1"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.765150814434595*^9},ExpressionUUID->"d4f2b777-efe8-482b-b189-\
+7c22341fa740"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", "False"}], ",", 
+    RowBox[{"x2", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "True"}], ",", 
+    RowBox[{"x4", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.765150928204702*^9, 
+  3.76515094332137*^9}},ExpressionUUID->"2655cf43-0426-40ff-98ee-\
+9ed746337879"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "True", ",", "False", ",", "False", ",", "True", ",", "True", ",", 
+   "False"}], "}"}]], "Output",
+ CellChangeTimes->{{3.765150936286722*^9, 
+  3.7651509448101873`*^9}},ExpressionUUID->"d8882ebf-fa64-4375-9ed5-\
+a9aa0106ab0e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", "True"}], ",", 
+    RowBox[{"x2", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "False"}], ",", 
+    RowBox[{"x4", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.765151005646182*^9, 
+  3.765151020858898*^9}},ExpressionUUID->"70f4f4a0-882e-4f7c-831a-\
+0489a88ce104"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "False", ",", "True", ",", "True", ",", "True", ",", "False", ",", "True"}],
+   "}"}]], "Output",
+ CellChangeTimes->{
+  3.765151026124666*^9},ExpressionUUID->"cf8e5476-7958-4780-8e20-\
+001c576a5347"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", "False"}], ",", 
+    RowBox[{"x2", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "True"}], ",", 
+    RowBox[{"x4", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.7651510948291607`*^9, 
+  3.765151124006392*^9}},ExpressionUUID->"05691e84-5851-4fac-a4cc-\
+fadfeadc7177"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "True", ",", "False", ",", "True", ",", "True", ",", "False", ",", 
+   "False"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.7651511373623333`*^9},ExpressionUUID->"76c89bd7-c8b1-4cb6-8f14-\
+42d517845099"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", "True"}], ",", 
+    RowBox[{"x2", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "True"}], ",", 
+    RowBox[{"x4", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.765151180109294*^9, 
+  3.765151181378418*^9}},ExpressionUUID->"e2d14d57-5931-407c-8c98-\
+285fc7dbdd55"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "True", ",", "False", ",", "True", ",", "False", ",", "False", ",", 
+   "True"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.76515118536419*^9},ExpressionUUID->"54499d80-5dce-4284-8a8d-4de0f84fc7a4"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x4", "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x3", "&&", "x4", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], " ", "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", "False"}], ",", 
+    RowBox[{"x2", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "True"}], ",", 
+    RowBox[{"x4", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x5", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.7651512148385983`*^9, 
+  3.765151283899948*^9}},ExpressionUUID->"baed5393-fbbe-4b37-8d0b-\
+f53c77ae6e78"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "False", ",", "True", ",", "True", ",", "True", ",", "True", ",", "True", 
+   ",", "False"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.765151285396934*^9},ExpressionUUID->"92b1a1f5-5869-483d-9ab3-\
+8699c7323fb8"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "True"}], ",", 
+    RowBox[{"x4", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.7651513567506723`*^9, 
+  3.76515135793754*^9}},ExpressionUUID->"b21943ca-1d0b-4b86-9d1a-\
+f22dbf9035af"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "True", ",", "False", ",", "True", ",", "True", ",", "x1", ",", "x1"}], 
+  "}"}]], "Output",
+ CellChangeTimes->{
+  3.765151360936194*^9},ExpressionUUID->"64d0e67b-4fc2-4456-b538-\
+b9d96cbdd2d9"]
+}, Open  ]],
+
+Cell["We take x1 as True otherwise this would reduce to 4 bits", "Text",
+ CellChangeTimes->{{3.765206824234*^9, 
+  3.765206877769804*^9}},ExpressionUUID->"e5da81a9-3cc3-4573-9340-\
+be9bdd54d809"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", 
+    RowBox[{"x1", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "True"}], ",", 
+    RowBox[{"x4", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.765151411680048*^9, 
+  3.765151417699442*^9}},ExpressionUUID->"9f3c9446-00fc-4a06-ae8b-\
+08ec4116f67e"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "True", ",", "False", ",", "True", ",", "True", ",", "True", ",", "True"}], 
+  "}"}]], "Output",
+ CellChangeTimes->{
+  3.7652068812248*^9},ExpressionUUID->"5104d8d5-fdca-4660-bdda-30c0a802a272"]
+}, Open  ]],
+
+Cell["We now reached the 6bit number {1,0,1,1,1,1} or 47. ", "Text",
+ CellChangeTimes->{{3.7652069097444973`*^9, 3.765206965468321*^9}, {
+  3.765207020892639*^9, 
+  3.765207021684161*^9}},ExpressionUUID->"72da036a-5b12-4354-9929-\
+7fcb37083b87"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x4", "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x3", "&&", "x4", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], " ", "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", 
+    RowBox[{"x1", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "True"}], ",", 
+    RowBox[{"x4", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x5", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.765207063306518*^9, 
+  3.765207103617453*^9}},ExpressionUUID->"7d5bc7ae-7438-4b20-abca-\
+d6da38865746"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "True", ",", "False", ",", "False", ",", "False", ",", "True", ",", "True", 
+   ",", "True"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.765207106256547*^9},ExpressionUUID->"d4fda861-3f01-4f2a-8aa0-\
+954c5bb77949"]
+}, Open  ]],
+
+Cell[BoxData["71"], "Input",
+ CellChangeTimes->{{3.7652071678075457`*^9, 3.765207168004262*^9}, {
+  3.76520752181888*^9, 
+  3.765207522456291*^9}},ExpressionUUID->"b727367b-cbd4-451a-a060-\
+6755ca750735"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4", "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4", "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x5", "&&", "x6"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", "x5", "&&", 
+       RowBox[{"!", "x6"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", "x5", "&&", 
+       RowBox[{"!", "x6"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x5"}], "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x4", "&&", "x5", "&&", 
+       RowBox[{"!", "x6"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}], "&&", "x6"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5", "&&", 
+       RowBox[{"!", "x6"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}], "&&", 
+       RowBox[{"!", "x6"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}], "&&", 
+       RowBox[{"!", "x6"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5", "&&", 
+       RowBox[{"!", "x6"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4", "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x4", "&&", "x5", "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}], "&&", "x6"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x3", "&&", "x4", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], " ", "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", 
+    RowBox[{"x1", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "False"}], ",", 
+    RowBox[{"x4", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x5", "\[Rule]", "False"}], ",", 
+    RowBox[{"x6", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.7652072864236193`*^9, 
+  3.7652073202677298`*^9}},ExpressionUUID->"b087926d-4663-4a32-92b8-\
+0ec7affdd9bd"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "False", ",", "True", ",", "True", ",", "False", ",", "True", ",", "False", 
+   ",", "True", ",", "True"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.765207542191787*^9},ExpressionUUID->"58dc50a7-7ed3-4612-a472-\
+414b2fa7e087"]
+}, Open  ]],
+
+Cell[BoxData["107"], "Input",
+ CellChangeTimes->{{3.765207589515924*^9, 
+  3.765207590228425*^9}},ExpressionUUID->"67b884b7-b7ff-434c-8b4b-\
+ed99311c9660"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4", "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4", "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x5", "&&", "x6"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", "x5", "&&", 
+       RowBox[{"!", "x6"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", "x5", "&&", 
+       RowBox[{"!", "x6"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x5"}], "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x4", "&&", "x5", "&&", 
+       RowBox[{"!", "x6"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}], "&&", "x6"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5", "&&", 
+       RowBox[{"!", "x6"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}], "&&", 
+       RowBox[{"!", "x6"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}], "&&", 
+       RowBox[{"!", "x6"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5", "&&", 
+       RowBox[{"!", "x6"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4", "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x4", "&&", "x5", "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}], "&&", "x6"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x3", "&&", "x4", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], " ", "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", 
+    RowBox[{"x1", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "True"}], ",", 
+    RowBox[{"x4", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x5", "\[Rule]", "True"}], ",", 
+    RowBox[{"x6", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.765207618570593*^9, 
+  3.76520763733869*^9}},ExpressionUUID->"5a586946-c9fe-44b1-9d5e-\
+4372be031b65"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "True", ",", "False", ",", "True", ",", "False", ",", "False", ",", "False",
+    ",", "False", ",", "True"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.7652076433791647`*^9},ExpressionUUID->"51613b31-0f1d-412e-b501-\
+128d1a59924e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{" ", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", "x5", "&&", "x7"}], ")"}], 
+      "||", 
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", "x5", "&&", "x7"}], ")"}], 
+      "||", 
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", "x4", "&&", "x5", "&&", "x7"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", "x6", "&&", "x7"}], ")"}]}], ",", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", 
+        RowBox[{"!", "x1"}], "&&", 
+        RowBox[{"!", "x2"}], "&&", 
+        RowBox[{"!", "x4"}], "&&", 
+        RowBox[{"!", "x6"}], "&&", "x7"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", "x2", "&&", "x4", "&&", "x6", "&&", 
+        RowBox[{"!", "x7"}]}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", "x3", "&&", "x4", "&&", "x6", "&&", 
+        RowBox[{"!", "x7"}]}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", 
+        RowBox[{"!", "x3"}], "&&", 
+        RowBox[{"!", "x4"}], "&&", 
+        RowBox[{"!", "x6"}], "&&", "x7"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", "x5", "&&", "x6", "&&", 
+        RowBox[{"!", "x7"}]}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", 
+        RowBox[{"!", "x5"}], "&&", 
+        RowBox[{"!", "x6"}], "&&", "x7"}], ")"}]}], ",", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", "x5", "&&", 
+        RowBox[{"!", "x6"}], "&&", 
+        RowBox[{"!", "x7"}]}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", "x5", "&&", 
+        RowBox[{"!", "x6"}], "&&", 
+        RowBox[{"!", "x7"}]}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", 
+        RowBox[{"!", "x2"}], "&&", 
+        RowBox[{"!", "x3"}], "&&", 
+        RowBox[{"!", "x5"}], "&&", "x6", "&&", 
+        RowBox[{"!", "x7"}]}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", "x4", "&&", "x5", "&&", 
+        RowBox[{"!", "x6"}], "&&", 
+        RowBox[{"!", "x7"}]}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", 
+        RowBox[{"!", "x4"}], "&&", 
+        RowBox[{"!", "x5"}], "&&", "x6", "&&", 
+        RowBox[{"!", "x7"}]}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"!", "x0"}], "&&", "x7"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"!", "x1"}], "&&", 
+        RowBox[{"!", "x2"}], "&&", 
+        RowBox[{"!", "x4"}], "&&", "x5", "&&", "x7"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x2", "&&", "x4", "&&", 
+        RowBox[{"!", "x5"}], "&&", "x7"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x3", "&&", "x4", "&&", 
+        RowBox[{"!", "x5"}], "&&", "x7"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"!", "x3"}], "&&", 
+        RowBox[{"!", "x4"}], "&&", "x5", "&&", "x7"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x5", "&&", "x6", "&&", "x7"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"!", "x5"}], "&&", 
+        RowBox[{"!", "x6"}], "&&", "x7"}], ")"}]}], ",", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", 
+        RowBox[{"!", "x1"}], "&&", 
+        RowBox[{"!", "x2"}], "&&", 
+        RowBox[{"!", "x4"}], "&&", "x5", "&&", 
+        RowBox[{"!", "x6"}]}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", "x2", "&&", "x4", "&&", 
+        RowBox[{"!", "x5"}], "&&", 
+        RowBox[{"!", "x6"}]}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", "x3", "&&", "x4", "&&", 
+        RowBox[{"!", "x5"}], "&&", 
+        RowBox[{"!", "x6"}]}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", 
+        RowBox[{"!", "x3"}], "&&", 
+        RowBox[{"!", "x4"}], "&&", "x5", "&&", 
+        RowBox[{"!", "x6"}]}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"!", "x0"}], "&&", "x6"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x1", "&&", "x3", "&&", 
+        RowBox[{"!", "x4"}], "&&", "x6"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x2", "&&", "x3", "&&", 
+        RowBox[{"!", "x4"}], "&&", "x6"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"!", "x2"}], "&&", 
+        RowBox[{"!", "x3"}], "&&", "x4", "&&", "x6"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x4", "&&", "x5", "&&", "x6"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"!", "x4"}], "&&", 
+        RowBox[{"!", "x5"}], "&&", "x6"}], ")"}]}], ",", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+        RowBox[{"!", "x4"}], "&&", 
+        RowBox[{"!", "x5"}]}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+        RowBox[{"!", "x4"}], "&&", 
+        RowBox[{"!", "x5"}]}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", 
+        RowBox[{"!", "x2"}], "&&", 
+        RowBox[{"!", "x3"}], "&&", "x4", "&&", 
+        RowBox[{"!", "x5"}]}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"!", "x0"}], "&&", "x5"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"!", "x1"}], "&&", 
+        RowBox[{"!", "x2"}], "&&", "x3", "&&", "x5"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x2", "&&", 
+        RowBox[{"!", "x3"}], "&&", "x5"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x3", "&&", "x4", "&&", "x5"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"!", "x3"}], "&&", 
+        RowBox[{"!", "x4"}], "&&", "x5"}], ")"}]}], ",", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", 
+        RowBox[{"!", "x1"}], "&&", 
+        RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+        RowBox[{"!", "x4"}]}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", "x2", "&&", 
+        RowBox[{"!", "x3"}], "&&", 
+        RowBox[{"!", "x4"}]}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x1", "&&", 
+        RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"!", "x2"}], "&&", 
+        RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", "x1", "&&", 
+        RowBox[{"!", "x2"}], "&&", 
+        RowBox[{"!", "x3"}]}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"x0", "&&", 
+        RowBox[{"!", "x1"}], "&&", 
+        RowBox[{"!", "x2"}]}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], "/.", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"x0", "\[Rule]", "True"}], ",", 
+     RowBox[{"x1", "\[Rule]", "False"}], ",", " ", 
+     RowBox[{"x2", "\[Rule]", "False"}], ",", " ", 
+     RowBox[{"x3", "\[Rule]", "False"}], ",", 
+     RowBox[{"x4", "\[Rule]", "False"}], ",", " ", 
+     RowBox[{"x5", "\[Rule]", "True"}], ",", 
+     RowBox[{"x6", "\[Rule]", "False"}], ",", 
+     RowBox[{"x7", "\[Rule]", "True"}]}], "}"}]}]}]], "Input",
+ CellChangeTimes->{{3.7652090017010717`*^9, 3.765209069193623*^9}, 
+   3.7652091054252768`*^9},ExpressionUUID->"aa3f27fc-1a1f-4370-b897-\
+e7204ca1c818"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "False", ",", "True", ",", "True", ",", "True", ",", "True", ",", "False", 
+   ",", "False", ",", "True", ",", "False"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.765209118695353*^9},ExpressionUUID->"f41fc8e5-21d3-4de4-90cf-\
+98f8760a3157"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", "x5", "&&", "x7"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", "x5", "&&", "x7"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x4", "&&", "x5", "&&", "x7"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x6", "&&", "x7"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x6"}], "&&", "x7"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4", "&&", "x6", "&&", 
+       RowBox[{"!", "x7"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4", "&&", "x6", "&&", 
+       RowBox[{"!", "x7"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x6"}], "&&", "x7"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x5", "&&", "x6", "&&", 
+       RowBox[{"!", "x7"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x5"}], "&&", 
+       RowBox[{"!", "x6"}], "&&", "x7"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", "x5", "&&", 
+       RowBox[{"!", "x6"}], "&&", 
+       RowBox[{"!", "x7"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", "x5", "&&", 
+       RowBox[{"!", "x6"}], "&&", 
+       RowBox[{"!", "x7"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x5"}], "&&", "x6", "&&", 
+       RowBox[{"!", "x7"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x4", "&&", "x5", "&&", 
+       RowBox[{"!", "x6"}], "&&", 
+       RowBox[{"!", "x7"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}], "&&", "x6", "&&", 
+       RowBox[{"!", "x7"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x7"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5", "&&", "x7"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}], "&&", "x7"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x3", "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}], "&&", "x7"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5", "&&", "x7"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x5", "&&", "x6", "&&", "x7"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x5"}], "&&", 
+       RowBox[{"!", "x6"}], "&&", "x7"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5", "&&", 
+       RowBox[{"!", "x6"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}], "&&", 
+       RowBox[{"!", "x6"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}], "&&", 
+       RowBox[{"!", "x6"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5", "&&", 
+       RowBox[{"!", "x6"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4", "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x4", "&&", "x5", "&&", "x6"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}], "&&", "x6"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}], "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4", "&&", 
+       RowBox[{"!", "x5"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x3", "&&", "x4", "&&", "x5"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}], "&&", "x5"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "False"}], ",", 
+    RowBox[{"x1", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x2", "\[Rule]", "False"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "False"}], ",", 
+    RowBox[{"x4", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x5", "\[Rule]", "True"}], ",", 
+    RowBox[{"x6", "\[Rule]", "True"}], ",", 
+    RowBox[{"x7", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.7652092095772676`*^9, 
+  3.765209257173568*^9}},ExpressionUUID->"b0077105-0675-467d-b7e2-\
+c881850b88c8"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "False", ",", "False", ",", "True", ",", "True", ",", "True", ",", "True", 
+   ",", "False", ",", "False", ",", "True"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.765209265853682*^9},ExpressionUUID->"d9bae67e-4dd3-4f42-a295-\
+2f877126bb9f"]
+}, Open  ]],
+
+Cell["x2=True and x3=True", "Item",
+ CellChangeTimes->{{3.765148448357214*^9, 3.76514846285142*^9}, {
+  3.76515030983034*^9, 
+  3.76515031291038*^9}},ExpressionUUID->"1b1c8b75-b24c-44f4-b770-\
+e03ae40468ee"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x3", "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}], "&&", "x3", "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x2", "&&", 
+       RowBox[{"!", "x3"}], "&&", 
+       RowBox[{"!", "x4"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3", "&&", "x4"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}], "&&", "x4"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", "x1", "&&", 
+       RowBox[{"!", "x2"}], "&&", 
+       RowBox[{"!", "x3"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"x0", "&&", 
+       RowBox[{"!", "x1"}], "&&", 
+       RowBox[{"!", "x2"}]}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+     RowBox[{"(", 
+      RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}], "/.", " ", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"x0", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x1", "\[Rule]", "True"}], ",", 
+    RowBox[{"x2", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"x3", "\[Rule]", "True"}], ",", 
+    RowBox[{"x4", "\[Rule]", "True"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.7652095252519608`*^9, 
+  3.76520954365593*^9}},ExpressionUUID->"fc1fa4f3-1f2c-4c54-ab19-\
+82c77fe1c95d"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "True", ",", "False", ",", "True", ",", "True", ",", "True", ",", "True"}], 
+  "}"}]], "Output",
+ CellChangeTimes->{{3.7652095276547127`*^9, 
+  3.765209546554776*^9}},ExpressionUUID->"020c1fbc-c550-4580-a777-\
+16cd8b18eb01"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"collatzListT", "[", "47", "]"}]], "Input",
+ CellChangeTimes->{{3.765209568928027*^9, 
+  3.765209594573186*^9}},ExpressionUUID->"911a9fb3-bfeb-48e1-8384-\
+d77c17b34567"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "47", ",", "71", ",", "107", ",", "161", ",", "242", ",", "121", ",", "182",
+    ",", "91", ",", "137", ",", "206", ",", "103", ",", "155", ",", "233", 
+   ",", "350", ",", "175", ",", "263", ",", "395", ",", "593", ",", "890", 
+   ",", "445", ",", "668", ",", "334", ",", "167", ",", "251", ",", "377", 
+   ",", "566", ",", "283", ",", "425", ",", "638", ",", "319", ",", "479", 
+   ",", "719", ",", "1079", ",", "1619", ",", "2429", ",", "3644", ",", 
+   "1822", ",", "911", ",", "1367", ",", "2051", ",", "3077", ",", "4616", 
+   ",", "2308", ",", "1154", ",", "577", ",", "866", ",", "433", ",", "650", 
+   ",", "325", ",", "488", ",", "244", ",", "122", ",", "61", ",", "92", ",", 
+   "46", ",", "23", ",", "35", ",", "53", ",", "80", ",", "40", ",", "20", 
+   ",", "10", ",", "5", ",", "8", ",", "4", ",", "2", ",", "1"}], 
+  "}"}]], "Output",
+ CellChangeTimes->{{3.765209571577672*^9, 
+  3.765209595724489*^9}},ExpressionUUID->"82be760a-2a97-46e3-be57-\
+462512a1daf4"]
+}, Open  ]],
+
+Cell[BoxData["rules"], "Input",
+ CellChangeTimes->{{3.7654493357693043`*^9, 
+  3.7654493381303873`*^9}},ExpressionUUID->"4275c205-1181-46cf-89de-\
+06dbc4eca564"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{808, 755},
+WindowMargins->{{228, Automatic}, {16, Automatic}},
+FrontEndVersion->"11.1 for Mac OS X x86 (32-bit, 64-bit Kernel) (March 16, \
+2017)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 165, 3, 92, "Title", "ExpressionUUID" -> \
+"22fd5f41-6baf-4ac3-b280-c5a748090142"],
+Cell[CellGroupData[{
+Cell[770, 29, 181, 3, 64, "Section", "ExpressionUUID" -> \
+"6f23f65f-aa44-4827-8d84-7befe8b31eb7"],
+Cell[954, 34, 319, 7, 30, "Text", "ExpressionUUID" -> \
+"6e2ce28a-7dce-49f4-9769-2b0a85fb2fc7"],
+Cell[1276, 43, 254, 6, 32, "Input", "ExpressionUUID" -> \
+"27d1358c-56f9-492f-aa55-170cc6692159"],
+Cell[1533, 51, 267, 6, 30, "Text", "ExpressionUUID" -> \
+"fd7ab308-bf3e-4ff1-baa8-caee033bc5f8"],
+Cell[1803, 59, 790, 24, 30, "Item", "ExpressionUUID" -> \
+"0c98b00e-533a-4069-8923-903f461b1448"],
+Cell[2596, 85, 224, 4, 30, "Text", "ExpressionUUID" -> \
+"690213fb-6b42-4aa4-a4a0-a33753b9c21c"],
+Cell[CellGroupData[{
+Cell[2845, 93, 209, 4, 32, "Input", "ExpressionUUID" -> \
+"167590f9-45b0-4605-999c-6cef9b12d766"],
+Cell[3057, 99, 400, 11, 32, "Output", "ExpressionUUID" -> \
+"4a4db533-4794-4be0-844e-feee01e23cca"]
+}, Open  ]],
+Cell[3472, 113, 441, 9, 68, "Text", "ExpressionUUID" -> \
+"3d95ed84-60c1-4e0b-a379-7fc8cf64c6cd"],
+Cell[CellGroupData[{
+Cell[3938, 126, 396, 11, 32, "Input", "ExpressionUUID" -> \
+"a6793fd0-976c-4735-8985-6d37924afb04"],
+Cell[4337, 139, 309, 9, 32, "Output", "ExpressionUUID" -> \
+"c9ef80f6-ed4a-40bf-a4af-81ffddc5b83d"]
+}, Open  ]],
+Cell[4661, 151, 372, 7, 49, "Text", "ExpressionUUID" -> \
+"69e19047-0de6-4078-8750-fc79195d3f74"],
+Cell[CellGroupData[{
+Cell[5058, 162, 552, 14, 32, "Input", "ExpressionUUID" -> \
+"b54a343b-5cea-4f93-8e34-b645841d6f24"],
+Cell[5613, 178, 195, 5, 32, "Output", "ExpressionUUID" -> \
+"b7a45e4a-d874-4e41-887b-a1386dcc8e54"]
+}, Open  ]],
+Cell[5823, 186, 259, 6, 30, "Text", "ExpressionUUID" -> \
+"502ff9b6-8322-4437-ba65-624b91642bd1"],
+Cell[6085, 194, 312, 7, 49, "Text", "ExpressionUUID" -> \
+"7480d830-b264-4d4b-8a9a-63c9262bc96b"],
+Cell[CellGroupData[{
+Cell[6422, 205, 158, 3, 32, "Input", "ExpressionUUID" -> \
+"fae7c7bc-dc3b-4bbd-b9b9-2ebd24386e8a"],
+Cell[6583, 210, 695, 22, 54, "Output", "ExpressionUUID" -> \
+"0da21f04-750b-45a6-828d-ee1edc77839a"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[7315, 237, 819, 24, 54, "Input", "ExpressionUUID" -> \
+"70b9eadf-072c-48bf-a823-02606bd66d7b"],
+Cell[8137, 263, 214, 6, 32, "Output", "ExpressionUUID" -> \
+"b85b96d6-7ff5-4d01-a815-6108b47aed3a"]
+}, Open  ]],
+Cell[8366, 272, 447, 8, 68, "Text", "ExpressionUUID" -> \
+"048ce9ef-e50a-41f7-8844-e58955d30521"],
+Cell[CellGroupData[{
+Cell[8838, 284, 348, 7, 30, "Item", "ExpressionUUID" -> \
+"8bc94430-f15c-41de-af0a-e612bfd72720"],
+Cell[9189, 293, 549, 13, 30, "Item", "ExpressionUUID" -> \
+"a1d67e6d-6ea0-4437-8d3a-3dc1cfb7d561"]
+}, Open  ]],
+Cell[9753, 309, 154, 3, 32, InheritFromParent, "ExpressionUUID" -> \
+"586dcf3b-3695-435b-ba0f-aa0d8d784021"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[9944, 317, 207, 4, 64, "Section", "ExpressionUUID" -> \
+"815d6f51-d043-46b9-b45c-23286a442269"],
+Cell[10154, 323, 228, 5, 30, "Text", "ExpressionUUID" -> \
+"c2ba79de-eb24-4ea9-be59-fa0f71f7cfce"],
+Cell[10385, 330, 222, 5, 32, "Input", "ExpressionUUID" -> \
+"ed5ba6d3-5fd4-4474-9652-a2f39be487bd"],
+Cell[10610, 337, 183, 3, 30, "Text", "ExpressionUUID" -> \
+"79a78ada-1edd-4142-ac58-9aa19c1a9097"],
+Cell[10796, 342, 581, 18, 32, "Input", "ExpressionUUID" -> \
+"c8134d7f-be4f-436b-9f48-fb4c4c70920f"],
+Cell[11380, 362, 262, 6, 30, "Text", "ExpressionUUID" -> \
+"1cc41eaf-ef02-4aac-92b8-c9d17e82b335"],
+Cell[CellGroupData[{
+Cell[11667, 372, 750, 23, 54, "Input", "ExpressionUUID" -> \
+"e90f4c10-72aa-4401-84aa-69e987737de2"],
+Cell[12420, 397, 204, 5, 32, "Output", "ExpressionUUID" -> \
+"08b9c5c2-e541-424d-9f28-efed6330d148"]
+}, Open  ]],
+Cell[12639, 405, 446, 8, 68, "Text", "ExpressionUUID" -> \
+"13016316-37ce-43fa-8c02-1b111c4eab75"],
+Cell[13088, 415, 249, 6, 30, "Text", "ExpressionUUID" -> \
+"16bb60ac-1aa3-45de-ac4a-b8fb13a1682b"],
+Cell[CellGroupData[{
+Cell[13362, 425, 1568, 48, 96, "Input", "ExpressionUUID" -> \
+"f6373190-7fac-49e5-8d7b-37d94725f531"],
+Cell[14933, 475, 226, 6, 32, "Output", "ExpressionUUID" -> \
+"38c56584-bd3a-40b1-bbbf-b1f914788fff"]
+}, Open  ]],
+Cell[15174, 484, 324, 7, 49, "Text", "ExpressionUUID" -> \
+"cf691b75-37f9-4243-8c8b-d4850def6fa7"],
+Cell[15501, 493, 2023, 64, 138, "Input", "ExpressionUUID" -> \
+"219e6c0b-4f16-4999-9779-9ac79cacaa5e"],
+Cell[17527, 559, 152, 3, 32, InheritFromParent, "ExpressionUUID" -> \
+"85548137-c79e-42f6-aa0c-49fa4d6baf5a"],
+Cell[17682, 564, 470, 9, 68, "Text", "ExpressionUUID" -> \
+"76cfae29-06b9-4aba-be71-4f7309ed5468"],
+Cell[CellGroupData[{
+Cell[18177, 577, 2520, 76, 159, "Input", "ExpressionUUID" -> \
+"c89ee178-f997-4a26-91f7-ae45eb89667a"],
+Cell[20700, 655, 265, 7, 32, "Output", "ExpressionUUID" -> \
+"fdd0263a-fc8e-41ce-ba2e-47a57d540ed8"]
+}, Open  ]],
+Cell[20980, 665, 422, 8, 49, "Text", "ExpressionUUID" -> \
+"6e33150a-1216-4de2-9222-73bb1392981f"],
+Cell[CellGroupData[{
+Cell[21427, 677, 2475, 75, 159, "Input", "ExpressionUUID" -> \
+"243407ab-a2e4-410b-ab8f-e38f7cdacde4"],
+Cell[23905, 754, 243, 7, 32, "Output", "ExpressionUUID" -> \
+"11099f50-b705-4334-ad92-4d1d7b7fea01"]
+}, Open  ]],
+Cell[24163, 764, 290, 6, 49, "Text", "ExpressionUUID" -> \
+"5cf0a39a-53b7-4e4a-84ba-6bcccacf72c0"],
+Cell[CellGroupData[{
+Cell[24478, 774, 1568, 48, 96, "Input", "ExpressionUUID" -> \
+"fcb6df46-dca1-4773-b841-98f1ff17d554"],
+Cell[26049, 824, 228, 6, 32, "Output", "ExpressionUUID" -> \
+"028f80d3-985a-4b59-9c77-52b434633271"]
+}, Open  ]],
+Cell[26292, 833, 448, 9, 49, "Text", "ExpressionUUID" -> \
+"c8413e85-3b1c-41e3-bf1d-45ea754a2834"],
+Cell[CellGroupData[{
+Cell[26765, 846, 850, 25, 54, "Input", "ExpressionUUID" -> \
+"2f017eea-82af-430c-a206-d24054bb2e58"],
+Cell[27618, 873, 209, 5, 32, "Output", "ExpressionUUID" -> \
+"16e3fff5-0001-49dd-8506-cf974032192b"]
+}, Open  ]],
+Cell[27842, 881, 152, 3, 32, InheritFromParent, "ExpressionUUID" -> \
+"fb5d8890-2207-4aac-aef9-25b88bb7c2e5"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[28031, 889, 229, 4, 64, "Section", "ExpressionUUID" -> \
+"4101e7f6-85e2-44f6-8d7c-ec21ad08ff1a"],
+Cell[28263, 895, 277, 6, 30, "Text", "ExpressionUUID" -> \
+"26bd5dd9-b119-4d0c-9705-4156aac52a58"],
+Cell[28543, 903, 288, 7, 32, "Input", "ExpressionUUID" -> \
+"c938f1aa-e28c-4001-80ee-ce6b6180cdcc"],
+Cell[28834, 912, 482, 8, 49, "Text", "ExpressionUUID" -> \
+"9653cde7-b374-4912-947f-1b4ae3fb5284"],
+Cell[29319, 922, 1307, 43, 75, "Input", "ExpressionUUID" -> \
+"cda6a196-67f0-4006-9032-7939f58a484d"],
+Cell[30629, 967, 193, 6, 49, "Text", "ExpressionUUID" -> \
+"a5d75bea-5fa7-4a66-a45a-d6ed09166360"],
+Cell[CellGroupData[{
+Cell[30847, 977, 162, 3, 30, "Item", "ExpressionUUID" -> \
+"5792b082-7b75-449c-9391-7ef9328b1687"],
+Cell[31012, 982, 162, 3, 30, "Item", "ExpressionUUID" -> \
+"be15dbd6-ed2a-4a4c-a4ea-a00ce6a8a60b"],
+Cell[31177, 987, 160, 3, 30, "Item", "ExpressionUUID" -> \
+"4f5c0c10-6c0c-4b2e-afcf-75ce02229324"]
+}, Open  ]],
+Cell[31352, 993, 419, 8, 68, "Text", "ExpressionUUID" -> \
+"e4e1a1c9-87d9-4b09-ab1d-29eaebee679f"],
+Cell[CellGroupData[{
+Cell[31796, 1005, 1568, 48, 96, "Input", "ExpressionUUID" -> \
+"4acb1cde-379b-4408-887e-ef23810d0f5f"],
+Cell[33367, 1055, 226, 6, 32, "Output", "ExpressionUUID" -> \
+"1b9da637-bbb9-4d36-adc2-897379e78e78"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[33630, 1066, 1568, 48, 96, "Input", "ExpressionUUID" -> \
+"a16ec6a1-0a3b-4b40-aade-30bca0cee9b3"],
+Cell[35201, 1116, 226, 6, 32, "Output", "ExpressionUUID" -> \
+"f6d84865-e356-4e7e-b4eb-770eab1fb304"]
+}, Open  ]],
+Cell[35442, 1125, 191, 3, 30, "Text", "ExpressionUUID" -> \
+"33a50236-1dc3-4ec6-a2ab-3d5342185a57"],
+Cell[CellGroupData[{
+Cell[35658, 1132, 1565, 48, 96, "Input", "ExpressionUUID" -> \
+"4ba7552f-32f9-4290-b04e-0f3ad09e356b"],
+Cell[37226, 1182, 224, 6, 32, "Output", "ExpressionUUID" -> \
+"1b230177-0ada-4126-974b-e3e2a0e29125"]
+}, Open  ]],
+Cell[37465, 1191, 240, 4, 30, "Text", "ExpressionUUID" -> \
+"7b5b703c-7414-4ab4-a54d-e5c3a9a8626a"],
+Cell[CellGroupData[{
+Cell[37730, 1199, 2463, 74, 159, "Input", "ExpressionUUID" -> \
+"c55e5579-1b89-49d4-895c-3e6659fd9e54"],
+Cell[40196, 1275, 243, 7, 32, "Output", "ExpressionUUID" -> \
+"be49b9f0-4390-4b53-8c42-938ef9d78930"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[40476, 1287, 3834, 112, 222, "Input", "ExpressionUUID" -> \
+"c6626239-ab9d-486f-8a8f-3c35cf92a608"],
+Cell[44313, 1401, 256, 7, 32, "Output", "ExpressionUUID" -> \
+"666db475-0d70-4fc8-a3eb-50ffac742604"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[44606, 1413, 3828, 112, 222, "Input", "ExpressionUUID" -> \
+"d0462a7c-2671-4c19-8ea5-f35d656dc159"],
+Cell[48437, 1527, 258, 7, 32, "Output", "ExpressionUUID" -> \
+"38923121-ea58-4681-9eb7-e1c817231f57"]
+}, Open  ]],
+Cell[48710, 1537, 243, 6, 30, "Text", "ExpressionUUID" -> \
+"24f9f164-93e2-426a-a74e-f4214c35d66f"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[48990, 1548, 251, 4, 64, "Section", "ExpressionUUID" -> \
+"1f239931-4328-4ca7-85e0-8fb2d2590423"],
+Cell[49244, 1554, 2096, 66, 138, "Input", "ExpressionUUID" -> \
+"374aa386-5453-446e-b47b-b60e9ae6c7a9"],
+Cell[51343, 1622, 209, 4, 30, "Item", "ExpressionUUID" -> \
+"b54ea9ad-d7f0-4530-bca8-32dc147a42d0"],
+Cell[CellGroupData[{
+Cell[51577, 1630, 2403, 73, 159, "Input", "ExpressionUUID" -> \
+"e4afed17-6be3-487d-a683-e4727741d4d2"],
+Cell[53983, 1705, 264, 7, 32, "Output", "ExpressionUUID" -> \
+"f4fad1de-34d5-4fdf-b089-cc9eb89cc4f6"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[54284, 1717, 2451, 74, 159, "Input", "ExpressionUUID" -> \
+"ff1e4631-8cda-4122-94fb-5b0bb3d058dc"],
+Cell[56738, 1793, 243, 7, 32, "Output", "ExpressionUUID" -> \
+"d6cefb99-9bf3-47a0-baa4-460ae2bf9eec"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[57018, 1805, 3819, 112, 222, "Input", "ExpressionUUID" -> \
+"43e34cc7-dadb-4d2d-80bf-61b460d879b1"],
+Cell[60840, 1919, 258, 7, 32, "Output", "ExpressionUUID" -> \
+"9b2d32fe-7440-48fc-99fe-483d4d40d770"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[61135, 1931, 3816, 112, 222, "Input", "ExpressionUUID" -> \
+"ecd86516-3a10-4d77-991f-44c5e92e6ded"],
+Cell[64954, 2045, 260, 7, 32, "Output", "ExpressionUUID" -> \
+"89b54560-246a-4244-8153-807a6e886505"]
+}, Open  ]],
+Cell[65229, 2055, 211, 4, 30, "Item", "ExpressionUUID" -> \
+"33fc4ad2-2f9c-4768-b429-e21cff443408"],
+Cell[CellGroupData[{
+Cell[65465, 2063, 2401, 73, 159, "Input", "ExpressionUUID" -> \
+"96dd20bc-7e5c-4e6b-8949-71ba1e0c04d3"],
+Cell[67869, 2138, 264, 7, 32, "Output", "ExpressionUUID" -> \
+"d4f2b777-efe8-482b-b189-7c22341fa740"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[68170, 2150, 2446, 74, 159, "Input", "ExpressionUUID" -> \
+"2655cf43-0426-40ff-98ee-9ed746337879"],
+Cell[70619, 2226, 269, 7, 32, "Output", "ExpressionUUID" -> \
+"d8882ebf-fa64-4375-9ed5-a9aa0106ab0e"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[70925, 2238, 2447, 74, 159, "Input", "ExpressionUUID" -> \
+"70f4f4a0-882e-4f7c-831a-0489a88ce104"],
+Cell[73375, 2314, 241, 7, 32, "Output", "ExpressionUUID" -> \
+"cf8e5476-7958-4780-8e20-001c576a5347"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[73653, 2326, 2448, 74, 159, "Input", "ExpressionUUID" -> \
+"05691e84-5851-4fac-a4cc-fadfeadc7177"],
+Cell[76104, 2402, 245, 7, 32, "Output", "ExpressionUUID" -> \
+"76c89bd7-c8b1-4cb6-8f14-42d517845099"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[76386, 2414, 2446, 74, 159, "Input", "ExpressionUUID" -> \
+"e2d14d57-5931-407c-8c98-285fc7dbdd55"],
+Cell[78835, 2490, 240, 6, 32, "Output", "ExpressionUUID" -> \
+"54499d80-5dce-4284-8a8d-4de0f84fc7a4"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[79112, 2501, 3797, 112, 222, "Input", "ExpressionUUID" -> \
+"baed5393-fbbe-4b37-8d0b-f53c77ae6e78"],
+Cell[82912, 2615, 255, 7, 32, "Output", "ExpressionUUID" -> \
+"92b1a1f5-5869-483d-9ab3-8699c7323fb8"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[83204, 2627, 2401, 73, 159, "Input", "ExpressionUUID" -> \
+"b21943ca-1d0b-4b86-9d1a-f22dbf9035af"],
+Cell[85608, 2702, 236, 7, 32, "Output", "ExpressionUUID" -> \
+"64d0e67b-4fc2-4456-b538-b9d96cbdd2d9"]
+}, Open  ]],
+Cell[85859, 2712, 195, 3, 30, "Text", "ExpressionUUID" -> \
+"e5da81a9-3cc3-4573-9340-be9bdd54d809"],
+Cell[CellGroupData[{
+Cell[86079, 2719, 2445, 74, 159, "Input", "ExpressionUUID" -> \
+"9f3c9446-00fc-4a06-ae8b-08ec4116f67e"],
+Cell[88527, 2795, 236, 6, 32, "Output", "ExpressionUUID" -> \
+"5104d8d5-fdca-4660-bdda-30c0a802a272"]
+}, Open  ]],
+Cell[88778, 2804, 245, 4, 30, "Text", "ExpressionUUID" -> \
+"72da036a-5b12-4354-9929-7fcb37083b87"],
+Cell[CellGroupData[{
+Cell[89048, 2812, 3793, 112, 222, "Input", "ExpressionUUID" -> \
+"7d5bc7ae-7438-4b20-abca-d6da38865746"],
+Cell[92844, 2926, 256, 7, 32, "Output", "ExpressionUUID" -> \
+"d4fda861-3f01-4f2a-8aa0-954c5bb77949"]
+}, Open  ]],
+Cell[93115, 2936, 204, 4, 32, "Input", "ExpressionUUID" -> \
+"b727367b-cbd4-451a-a060-6755ca750735"],
+Cell[CellGroupData[{
+Cell[93344, 2944, 5332, 155, 327, "Input", "ExpressionUUID" -> \
+"b087926d-4663-4a32-92b8-0ec7affdd9bd"],
+Cell[98679, 3101, 269, 7, 32, "Output", "ExpressionUUID" -> \
+"58dc50a7-7ed3-4612-a472-414b2fa7e087"]
+}, Open  ]],
+Cell[98963, 3111, 155, 3, 32, "Input", "ExpressionUUID" -> \
+"67b884b7-b7ff-434c-8b4b-ed99311c9660"],
+Cell[CellGroupData[{
+Cell[99143, 3118, 5326, 155, 327, "Input", "ExpressionUUID" -> \
+"5a586946-c9fe-44b1-9d5e-4372be031b65"],
+Cell[104472, 3275, 273, 7, 32, "Output", "ExpressionUUID" -> \
+"51613b31-0f1d-412e-b501-128d1a59924e"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[104782, 3287, 7654, 215, 432, "Input", "ExpressionUUID" -> \
+"aa3f27fc-1a1f-4370-b897-e7204ca1c818"],
+Cell[112439, 3504, 283, 7, 32, "Output", "ExpressionUUID" -> \
+"f41fc8e5-21d3-4de4-90cf-98f8760a3157"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[112759, 3516, 7387, 212, 432, "Input", "ExpressionUUID" -> \
+"b0077105-0675-467d-b7e2-c881850b88c8"],
+Cell[120149, 3730, 283, 7, 32, "Output", "ExpressionUUID" -> \
+"d9bae67e-4dd3-4f42-a295-2f877126bb9f"]
+}, Open  ]],
+Cell[120447, 3740, 207, 4, 30, "Item", "ExpressionUUID" -> \
+"1b1c8b75-b24c-44f4-b770-e03ae40468ee"],
+Cell[CellGroupData[{
+Cell[120679, 3748, 2446, 74, 159, "Input", "ExpressionUUID" -> \
+"fc1fa4f3-1f2c-4c54-ab19-82c77fe1c95d"],
+Cell[123128, 3824, 266, 7, 32, "Output", "ExpressionUUID" -> \
+"020c1fbc-c550-4580-a777-16cd8b18eb01"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[123431, 3836, 192, 4, 32, "Input", "ExpressionUUID" -> \
+"911a9fb3-bfeb-48e1-8384-d77c17b34567"],
+Cell[123626, 3842, 1017, 17, 96, "Output", "ExpressionUUID" -> \
+"82be760a-2a97-46e3-be57-462512a1daf4"]
+}, Open  ]],
+Cell[124658, 3862, 161, 3, 32, "Input", "ExpressionUUID" -> \
+"4275c205-1181-46cf-89de-06dbc4eca564"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+

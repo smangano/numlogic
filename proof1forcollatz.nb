@@ -1,0 +1,169 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 11.1' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[      5279,        161]
+NotebookOptionsPosition[      4047,        126]
+NotebookOutlinePosition[      4403,        142]
+CellTagsIndexPosition[      4360,        139]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["\<\
+Prove for odd n, the binary number 3n+1 has at least 2 zero digits\
+\>", "Section",
+ CellChangeTimes->{{3.764169317071266*^9, 
+  3.764169387563841*^9}},ExpressionUUID->"08d83b83-87f9-4c1a-8804-\
+e0a9bd1295cb"],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Since n is odd 3n is odd and 3n+1 is even hence binary 3n+1 ends in zero. So \
+we know there is at least 1 zero\
+\>", "ItemNumbered",
+ CellChangeTimes->{{3.764169490692841*^9, 
+  3.7641695884791317`*^9}},ExpressionUUID->"40875df0-ca99-4fd4-ad07-\
+989b13180fb9"],
+
+Cell["As n is odd it takes the form 2m+1 for all integers m > 0 ", \
+"ItemNumbered",
+ CellChangeTimes->{{3.764169490692841*^9, 
+  3.76416964523875*^9}},ExpressionUUID->"7c904ff6-3c0d-4637-8661-\
+4285643786f3"],
+
+Cell["\<\
+Rewrite 3n+1 as 3(2m+1) + 1 = 6m+4 and divide by 2 to get 3m+2 \
+\>", "ItemNumbered",
+ CellChangeTimes->{{3.764169490692841*^9, 
+  3.764169753488327*^9}},ExpressionUUID->"f215debb-2984-4c2f-b228-\
+ef389ff787df"],
+
+Cell["Now we must show that 3m+2 contains at least 1 zero", "ItemNumbered",
+ CellChangeTimes->{{3.764169490692841*^9, 
+  3.764169788968688*^9}},ExpressionUUID->"fa62899d-33a6-4342-955a-\
+00406faf420a"],
+
+Cell[TextData[{
+ "Suppose by way of contradiction that 3m+2 did not contain a zero. Then 3m+2 \
+would contain all 1s and be of the form ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["2", "k"], TraditionalForm]],
+  FormatType->"TraditionalForm",ExpressionUUID->
+  "4cf91b9d-b370-4381-a3d7-2217fba55c2e"],
+ "-1 where k>0 is an integer "
+}], "ItemNumbered",
+ CellChangeTimes->{{3.764169490692841*^9, 3.7641699365434227`*^9}, {
+  3.7641917020285473`*^9, 
+  3.764191713612833*^9}},ExpressionUUID->"70354805-f1f0-435f-998a-\
+c6cd83eefac5"],
+
+Cell[TextData[{
+ "So ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["2", "k"], TraditionalForm]],
+  FormatType->"TraditionalForm",ExpressionUUID->
+  "ddccab3a-e339-40c7-863a-51c756bfef7f"],
+ "-1 = 3m+2 and ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["2", "k"], TraditionalForm]],ExpressionUUID->
+  "f06ee3d4-d928-49b7-bdcd-528f5146e80a"],
+ " = 3m+3 = 3(m+1) so ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["2", "k"], TraditionalForm]],
+  FormatType->"TraditionalForm",ExpressionUUID->
+  "7200f1a3-89d9-4277-af3e-b645bffa3823"],
+ " must be evenly divisible by 3. Contradiction"
+}], "ItemNumbered",
+ CellChangeTimes->{{3.764169490692841*^9, 
+  3.764170079601845*^9}},ExpressionUUID->"68b48547-1bae-4146-826e-\
+f7f79dc8cdc9"],
+
+Cell[TextData[{
+ "By the unique prime factorization theorem number ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["2", "k"], TraditionalForm]],
+  FormatType->"TraditionalForm",ExpressionUUID->
+  "ef6ccd23-4d37-4528-ac48-3090afe85ef5"],
+ " can not be divisible by 3 as 2 and 3 are both prime and this would violate \
+unique factorization of ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["2", "k"], TraditionalForm]],ExpressionUUID->
+  "2aae33ae-1537-4ee1-aa77-8e1121858c7f"]
+}], "ItemNumbered",
+ CellChangeTimes->{{3.764169490692841*^9, 3.7641701644000263`*^9}, {
+  3.76417022347227*^9, 3.7641702915029182`*^9}, {3.7641918005929337`*^9, 
+  3.764191821574744*^9}},ExpressionUUID->"6c95808c-fbad-4340-8182-\
+ec14da6f2d9f"],
+
+Cell["\<\
+Therefore, 3m+2 contains at least one zero and 6m+4 contains at least 2. \
+\[Square]\
+\>", "ItemNumbered",
+ CellChangeTimes->{{3.764169490692841*^9, 3.7641701644000263`*^9}, {
+  3.76417022347227*^9, 
+  3.76417035378651*^9}},ExpressionUUID->"23891456-4bea-4bba-a26c-\
+1dc95b8b038b"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{808, 755},
+WindowMargins->{{156, Automatic}, {Automatic, 24}},
+FrontEndVersion->"11.1 for Mac OS X x86 (32-bit, 64-bit Kernel) (March 16, \
+2017)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 219, 5, 99, "Section", "ExpressionUUID" -> \
+"08d83b83-87f9-4c1a-8804-e0a9bd1295cb"],
+Cell[CellGroupData[{
+Cell[824, 31, 271, 6, 49, "ItemNumbered", "ExpressionUUID" -> \
+"40875df0-ca99-4fd4-ad07-989b13180fb9"],
+Cell[1098, 39, 209, 4, 30, "ItemNumbered", "ExpressionUUID" -> \
+"7c904ff6-3c0d-4637-8661-4285643786f3"],
+Cell[1310, 45, 221, 5, 30, "ItemNumbered", "ExpressionUUID" -> \
+"f215debb-2984-4c2f-b228-ef389ff787df"],
+Cell[1534, 52, 201, 3, 30, "ItemNumbered", "ExpressionUUID" -> \
+"fa62899d-33a6-4342-955a-00406faf420a"],
+Cell[1738, 57, 534, 13, 51, "ItemNumbered", "ExpressionUUID" -> \
+"70354805-f1f0-435f-998a-c6cd83eefac5"],
+Cell[2275, 72, 727, 22, 32, "ItemNumbered", "ExpressionUUID" -> \
+"68b48547-1bae-4146-826e-f7f79dc8cdc9"],
+Cell[3005, 96, 720, 17, 53, "ItemNumbered", "ExpressionUUID" -> \
+"6c95808c-fbad-4340-8182-ec14da6f2d9f"],
+Cell[3728, 115, 291, 7, 30, "ItemNumbered", "ExpressionUUID" -> \
+"23891456-4bea-4bba-a26c-1dc95b8b038b"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+

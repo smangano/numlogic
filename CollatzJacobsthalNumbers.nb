@@ -1,0 +1,2880 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 12.1' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[    120151,       2872]
+NotebookOptionsPosition[    105571,       2624]
+NotebookOutlinePosition[    105970,       2640]
+CellTagsIndexPosition[    105927,       2637]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Collatz Function", "Section",
+ CellChangeTimes->{{3.807569401783412*^9, 
+  3.807569415670786*^9}},ExpressionUUID->"6a70c498-96d7-4c83-ada9-\
+9c00186c7f21"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"SetAttributes", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"fc", ",", "ft"}], "}"}], ",", "Listable"}], "]"}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"fc", "[", "n_", "]"}], " ", ":=", " ", 
+  RowBox[{"If", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Mod", "[", 
+      RowBox[{"n", ",", "2"}], "]"}], "\[Equal]", "0"}], ",", 
+    RowBox[{"n", "/", "2"}], ",", 
+    RowBox[{
+     RowBox[{"3", "n"}], "+", "1"}]}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"ft", "[", "n_", "]"}], " ", ":=", " ", 
+  RowBox[{"If", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Mod", "[", 
+      RowBox[{"n", ",", "2"}], "]"}], "\[Equal]", "0"}], ",", 
+    RowBox[{"n", "/", "2"}], ",", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"3", "n"}], "+", "1"}], ")"}], "/", "2"}]}], 
+   "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"ftList", "[", "n_", "]"}], " ", ":=", " ", 
+  RowBox[{"NestWhileList", "[", 
+   RowBox[{"ft", ",", " ", "n", ",", " ", 
+    RowBox[{
+     RowBox[{"#", " ", ">", " ", "1"}], "&"}]}], 
+   "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"ftStop", "[", "n_", "]"}], " ", ":=", " ", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"cnt", "=", "0"}], "}"}], ",", " ", 
+    RowBox[{
+     RowBox[{"NestWhile", "[", 
+      RowBox[{"ft", ",", "n", ",", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"cnt", "++"}], ";", 
+          RowBox[{"#", "\[GreaterEqual]", "n"}]}], ")"}], "&"}]}], "]"}], ";", 
+     RowBox[{"cnt", "-", "1"}]}]}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"fts", "[", "n_", "]"}], " ", ":=", " ", 
+  RowBox[{"N", "[", 
+   RowBox[{
+    RowBox[{"Max", "[", 
+     RowBox[{"ftList", "[", "n", "]"}], "]"}], "/", "n"}], 
+   "]"}]}], "\[IndentingNewLine]"}], "Input",
+ CellChangeTimes->{{3.807569432814908*^9, 3.8075694433440437`*^9}, {
+   3.8075694886751633`*^9, 3.807569520797254*^9}, {3.807570411601818*^9, 
+   3.807570427018436*^9}, {3.807743534939026*^9, 3.807743605631765*^9}, 
+   3.8082432654419737`*^9, {3.8082436666719007`*^9, 3.808243787707593*^9}, {
+   3.808243925500641*^9, 3.808243925828133*^9}, {3.808244372860362*^9, 
+   3.808244393432419*^9}},
+ CellLabel->"In[33]:=",ExpressionUUID->"52a4ac9a-e7c8-4ea4-9bdd-b5070e2b4385"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Buckets of ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["2", "n"], TraditionalForm]],
+  FormatType->"TraditionalForm",ExpressionUUID->
+  "de71cdc5-9d72-4d06-b3a0-8cc4d762a866"]
+}], "Section",
+ CellChangeTimes->{{3.807569570567971*^9, 
+  3.807569654520266*^9}},ExpressionUUID->"f7a09e6c-d363-41cb-ac84-\
+f3e145e898aa"],
+
+Cell[TextData[{
+ "We define a bucket n as the set of integers in the interval [",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["2", 
+    RowBox[{"n", "-", "1"}]], TraditionalForm]],
+  FormatType->"TraditionalForm",ExpressionUUID->
+  "1ad7175e-2bc4-4095-bda4-0dda8184b70b"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SuperscriptBox["2", "n"], ")"}], TraditionalForm]],
+  FormatType->"TraditionalForm",ExpressionUUID->
+  "00904e01-872e-4c37-9d50-31ba99a746ba"],
+ " in other words, the integers that require n binary digits to express."
+}], "Text",
+ CellChangeTimes->{{3.807569679823669*^9, 3.807569752502543*^9}, {
+  3.807569784143619*^9, 3.8075698041915627`*^9}, {3.807569844524448*^9, 
+  3.807569978074245*^9}},ExpressionUUID->"6e05cb99-8308-42dc-b6fe-\
+aa0754c5768d"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"b2n", "[", "n_", "]"}], " ", ":=", " ", 
+  RowBox[{"Table", "[", 
+   RowBox[{"i", ",", " ", 
+    RowBox[{"{", 
+     RowBox[{"i", ",", " ", 
+      RowBox[{"2", "^", 
+       RowBox[{"(", 
+        RowBox[{"n", "-", "1"}], ")"}]}], ",", 
+      RowBox[{
+       RowBox[{"2", "^", "n"}], " ", "-", "1"}]}], "}"}]}], "]"}]}]], "Input",\
+
+ CellChangeTimes->{{3.80756998710791*^9, 3.807570063718281*^9}},
+ CellLabel->"In[39]:=",ExpressionUUID->"690a40b2-917e-4c92-9def-24350e7eae9f"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"BaseForm", "[", 
+  RowBox[{
+   RowBox[{"b2n", "[", "1", "]"}], ",", "2"}], "]"}]], "Input",
+ CellChangeTimes->{3.8075701801199503`*^9},
+ CellLabel->"In[40]:=",ExpressionUUID->"2ab7c774-1a90-4fc2-be3d-132835fc923f"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"{", 
+   InterpretationBox[
+    StyleBox[
+     SubscriptBox["\<\"1\"\>", "\<\"2\"\>"],
+     ShowStringCharacters->False],
+    1,
+    Editable->False], "}"}],
+  BaseForm[#, 2]& ]], "Output",
+ CellChangeTimes->{3.807570181280519*^9, 3.8082484568526793`*^9},
+ CellLabel->
+  "Out[40]//BaseForm=",ExpressionUUID->"8e710eaf-7437-4105-b0aa-122c03906db2"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"BaseForm", "[", 
+  RowBox[{
+   RowBox[{"b2n", "[", "2", "]"}], ",", "2"}], "]"}]], "Input",
+ CellChangeTimes->{3.80757020707625*^9},
+ CellLabel->"In[41]:=",ExpressionUUID->"81f8db91-3cd7-4053-ad96-1962ffc1dd7e"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"{", 
+   RowBox[{
+    InterpretationBox[
+     StyleBox[
+      SubscriptBox["\<\"10\"\>", "\<\"2\"\>"],
+      ShowStringCharacters->False],
+     2,
+     Editable->False], ",", 
+    InterpretationBox[
+     StyleBox[
+      SubscriptBox["\<\"11\"\>", "\<\"2\"\>"],
+      ShowStringCharacters->False],
+     3,
+     Editable->False]}], "}"}],
+  BaseForm[#, 2]& ]], "Output",
+ CellChangeTimes->{3.807570207999468*^9, 3.808248456876442*^9},
+ CellLabel->
+  "Out[41]//BaseForm=",ExpressionUUID->"bd00e594-5ba0-4dd2-a897-b3a4052c3032"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"BaseForm", "[", 
+  RowBox[{
+   RowBox[{"b2n", "[", "3", "]"}], ",", "2"}], "]"}]], "Input",
+ CellChangeTimes->{{3.807570129112461*^9, 3.807570154341755*^9}},
+ CellLabel->"In[42]:=",ExpressionUUID->"8732cd8e-cf9c-4163-be2d-47725084eca7"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"{", 
+   RowBox[{
+    InterpretationBox[
+     StyleBox[
+      SubscriptBox["\<\"100\"\>", "\<\"2\"\>"],
+      ShowStringCharacters->False],
+     4,
+     Editable->False], ",", 
+    InterpretationBox[
+     StyleBox[
+      SubscriptBox["\<\"101\"\>", "\<\"2\"\>"],
+      ShowStringCharacters->False],
+     5,
+     Editable->False], ",", 
+    InterpretationBox[
+     StyleBox[
+      SubscriptBox["\<\"110\"\>", "\<\"2\"\>"],
+      ShowStringCharacters->False],
+     6,
+     Editable->False], ",", 
+    InterpretationBox[
+     StyleBox[
+      SubscriptBox["\<\"111\"\>", "\<\"2\"\>"],
+      ShowStringCharacters->False],
+     7,
+     Editable->False]}], "}"}],
+  BaseForm[#, 2]& ]], "Output",
+ CellChangeTimes->{{3.807570137543332*^9, 3.807570154948454*^9}, 
+   3.808248456882835*^9},
+ CellLabel->
+  "Out[42]//BaseForm=",ExpressionUUID->"8c4d35b3-c7c0-4b45-8e2d-d966528566ec"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Collatz Buckets", "Section",
+ CellChangeTimes->{{3.8075704640423193`*^9, 
+  3.807570477931136*^9}},ExpressionUUID->"ec3d0583-74c3-4ab5-87c2-\
+2681901f19f8"],
+
+Cell["\<\
+A Collatz Bucket n is the collection of numbers obtained by computing \
+ft[b2n[n]]\
+\>", "Text",
+ CellChangeTimes->{{3.80757049348659*^9, 
+  3.807570611582767*^9}},ExpressionUUID->"fbf06e46-8901-4262-bee1-\
+b283233976a9"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"ft", "[", 
+  RowBox[{"b2n", "[", "3", "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.807570617702711*^9, 3.807570631784569*^9}},
+ CellLabel->"In[43]:=",ExpressionUUID->"07462f86-eb55-4186-bd08-b52279645d67"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"2", ",", "8", ",", "3", ",", "11"}], "}"}]], "Output",
+ CellChangeTimes->{3.807570632810707*^9, 3.808248456906371*^9},
+ CellLabel->"Out[43]=",ExpressionUUID->"a2bc05ca-2520-462c-bca0-14b47e87f374"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"ft", "[", 
+  RowBox[{"b2n", "[", "5", "]"}], "]"}]], "Input",
+ CellChangeTimes->{3.807570650576509*^9},
+ CellLabel->"In[44]:=",ExpressionUUID->"b5f22e0d-0262-460e-9000-a5a21e3983f2"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "8", ",", "26", ",", "9", ",", "29", ",", "10", ",", "32", ",", "11", ",", 
+   "35", ",", "12", ",", "38", ",", "13", ",", "41", ",", "14", ",", "44", 
+   ",", "15", ",", "47"}], "}"}]], "Output",
+ CellChangeTimes->{3.807570652103072*^9, 3.8082484569122562`*^9},
+ CellLabel->"Out[44]=",ExpressionUUID->"ca63ca30-d8cc-404e-95e4-467b7c26086b"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["The Bucket Index Function ", "Section",
+ CellChangeTimes->{{3.807570877145299*^9, 
+  3.8075709090784597`*^9}},ExpressionUUID->"17f8a416-60fb-469a-8eb5-\
+3f3fbce5aa0b"],
+
+Cell["\<\
+The bucket index function maps an integer k back to its bucket number n. \
+\>", "Text",
+ CellChangeTimes->{{3.807570935410941*^9, 3.807570993377234*^9}, {
+  3.8075710321160316`*^9, 
+  3.807571032470416*^9}},ExpressionUUID->"3dc938ad-37ac-4dbf-9d15-\
+743935e153bd"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"SetAttributes", "[", 
+   RowBox[{
+    RowBox[{"{", "n2b", "}"}], ",", "Listable"}], "]"}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"n2b", "[", "k_", "]"}], " ", ":=", " ", 
+  RowBox[{
+   RowBox[{"Floor", "[", 
+    RowBox[{"Log", "[", 
+     RowBox[{"2", ",", "k"}], "]"}], "]"}], "+", "1"}]}]}], "Input",
+ CellChangeTimes->{{3.807570480345697*^9, 3.807570483411952*^9}, {
+  3.807571044160171*^9, 3.80757110819946*^9}, {3.807571139507118*^9, 
+  3.807571166322021*^9}, {3.807571227844223*^9, 3.807571229342609*^9}},
+ CellLabel->"In[45]:=",ExpressionUUID->"e276d1da-cbed-4417-853b-4bf5f98258e0"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"n2b", "[", "2", "]"}]], "Input",
+ CellChangeTimes->{{3.807571115055831*^9, 3.8075711204129543`*^9}},
+ CellLabel->"In[47]:=",ExpressionUUID->"5fc06435-18d7-4a24-a5e4-9548f82a7f6b"],
+
+Cell[BoxData["2"], "Output",
+ CellChangeTimes->{
+  3.80757112108104*^9, 3.807571169749777*^9, {3.807571233245137*^9, 
+   3.8075712352354193`*^9}, 3.8082484569402637`*^9},
+ CellLabel->"Out[47]=",ExpressionUUID->"0cb6d557-a0ab-4c4f-98a4-76ff9cba764a"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"n2b", "[", "7", "]"}]], "Input",
+ CellChangeTimes->{3.807571202826931*^9},
+ CellLabel->"In[48]:=",ExpressionUUID->"da248356-df85-4ef2-851d-1259519da2e1"],
+
+Cell[BoxData["3"], "Output",
+ CellChangeTimes->{3.807571203814295*^9, 3.807571237875696*^9, 
+  3.808248456946402*^9},
+ CellLabel->"Out[48]=",ExpressionUUID->"bf275a5f-7574-42dc-bd67-c9863ecfd31a"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"n2b", "[", "8", "]"}]], "Input",
+ CellChangeTimes->{{3.807571261743951*^9, 3.807571264640601*^9}},
+ CellLabel->"In[49]:=",ExpressionUUID->"cde64104-8c66-4b94-a35d-5d2ac3199b90"],
+
+Cell[BoxData["4"], "Output",
+ CellChangeTimes->{3.807571265368923*^9, 3.808248456952629*^9},
+ CellLabel->"Out[49]=",ExpressionUUID->"682ed78b-e2ed-448f-b8f7-cd6c064ed20d"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Indexing Collatz Buckets", "Section",
+ CellChangeTimes->{{3.807571302847213*^9, 
+  3.807571316555635*^9}},ExpressionUUID->"8804a23d-220c-46ac-9086-\
+8e127785c62d"],
+
+Cell["\<\
+We can apply the Bucket Index Function to Collatz Buckets to see how ft[n] \
+transfers a bucket of numbers into adjacent buckets. There are only 3 cases. \
+\
+\>", "Text",
+ CellChangeTimes->{{3.807571335911387*^9, 3.807571674873143*^9}, {
+  3.807577248520329*^9, 
+  3.807577250567007*^9}},ExpressionUUID->"ad3d75b9-bc14-4cc6-adb8-\
+4590d1e5545c"],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+ft[n] takes n from bucket b to bucket b - 1 (by taking an even n -> n/2)\
+\>", "ItemNumbered",
+ CellChangeTimes->{{3.8075716520108433`*^9, 
+  3.807571670891341*^9}},ExpressionUUID->"62be57b1-42b8-492f-b0db-\
+68aed5ea670b"],
+
+Cell["ft[n] takes n from bucket b back to bucket b", "ItemNumbered",
+ CellChangeTimes->{{3.8075716520108433`*^9, 
+  3.807571709979413*^9}},ExpressionUUID->"dd77cb7f-8d62-4e7f-8180-\
+cccfabc6e14d"],
+
+Cell["ft[n] takes n from bucket b to bucket b+1", "ItemNumbered",
+ CellChangeTimes->{{3.8075716520108433`*^9, 
+  3.8075717535230427`*^9}},ExpressionUUID->"36879d1c-f4e0-4e13-ac5d-\
+dba513177794"]
+}, Open  ]],
+
+Cell["\<\
+Clearly ft[n] can never take n to a lower bucket than b-1 because at most it \
+will divide it by 2. Likewise, (3n+1)/2 is always less than 4n for n>=1 so n \
+can\[CloseCurlyQuote]t jump past bucket b+1.\
+\>", "Text",
+ CellChangeTimes->{{3.807571778638215*^9, 3.8075719548981123`*^9}, {
+  3.8075719852451887`*^9, 
+  3.807572033502882*^9}},ExpressionUUID->"795723da-d71f-40c7-8add-\
+e8f05f3c0cdc"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"n2b", "[", 
+  RowBox[{"ft", "[", 
+   RowBox[{"b2n", "[", "5", "]"}], "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.807572044621058*^9, 3.807572068393209*^9}},
+ CellLabel->"In[50]:=",ExpressionUUID->"8095f798-8fe3-46c3-a821-1c67235d358b"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "4", ",", "5", ",", "4", ",", "5", ",", "4", ",", "6", ",", "4", ",", "6", 
+   ",", "4", ",", "6", ",", "4", ",", "6", ",", "4", ",", "6", ",", "4", ",", 
+   "6"}], "}"}]], "Output",
+ CellChangeTimes->{3.807572069125032*^9, 3.808248456961124*^9},
+ CellLabel->"Out[50]=",ExpressionUUID->"cc788490-3c3a-455c-89ab-e72f0da8deb2"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"n2b", "[", 
+  RowBox[{"ft", "[", 
+   RowBox[{"b2n", "[", "8", "]"}], "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.8075720925809393`*^9, 3.807572093152504*^9}, 
+   3.8075724558348083`*^9},
+ CellLabel->"In[51]:=",ExpressionUUID->"0a3259c3-bdc0-4563-bf96-ced841e55f0f"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "7", ",", "8", ",", "7", ",", "8", ",", "7", ",", "8", ",", "7", ",", "8", 
+   ",", "7", ",", "8", ",", "7", ",", "8", ",", "7", ",", "8", ",", "7", ",", 
+   "8", ",", "7", ",", "8", ",", "7", ",", "8", ",", "7", ",", "8", ",", "7", 
+   ",", "8", ",", "7", ",", "8", ",", "7", ",", "8", ",", "7", ",", "8", ",", 
+   "7", ",", "8", ",", "7", ",", "8", ",", "7", ",", "8", ",", "7", ",", "8", 
+   ",", "7", ",", "8", ",", "7", ",", "8", ",", "7", ",", "9", ",", "7", ",", 
+   "9", ",", "7", ",", "9", ",", "7", ",", "9", ",", "7", ",", "9", ",", "7", 
+   ",", "9", ",", "7", ",", "9", ",", "7", ",", "9", ",", "7", ",", "9", ",", 
+   "7", ",", "9", ",", "7", ",", "9", ",", "7", ",", "9", ",", "7", ",", "9", 
+   ",", "7", ",", "9", ",", "7", ",", "9", ",", "7", ",", "9", ",", "7", ",", 
+   "9", ",", "7", ",", "9", ",", "7", ",", "9", ",", "7", ",", "9", ",", "7", 
+   ",", "9", ",", "7", ",", "9", ",", "7", ",", "9", ",", "7", ",", "9", ",", 
+   "7", ",", "9", ",", "7", ",", "9", ",", "7", ",", "9", ",", "7", ",", "9", 
+   ",", "7", ",", "9", ",", "7", ",", "9", ",", "7", ",", "9", ",", "7", ",", 
+   "9", ",", "7", ",", "9", ",", "7", ",", "9", ",", "7", ",", "9", ",", "7", 
+   ",", "9", ",", "7", ",", "9", ",", "7", ",", "9", ",", "7", ",", "9", ",", 
+   "7", ",", "9", ",", "7", ",", "9", ",", "7", ",", "9", ",", "7", ",", 
+   "9"}], "}"}]], "Output",
+ CellChangeTimes->{3.807572107719751*^9, 3.8075724575223722`*^9, 
+  3.8082484569814377`*^9},
+ CellLabel->"Out[51]=",ExpressionUUID->"d8034cb6-ceca-4556-b36d-76b9d1f27889"]
+}, Open  ]],
+
+Cell["\<\
+We will be interested in counting how many instances of the 3 possible cases \
+occur for a given n2b[ft[b2n[n]]]. We use the Mathematica Tally function to \
+obtain the answer.\
+\>", "Text",
+ CellChangeTimes->{{3.807572576972787*^9, 
+  3.807572846871228*^9}},ExpressionUUID->"55ac7f3f-0630-4ff5-af08-\
+aea4dcc5f78b"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Tally", "[", 
+  RowBox[{"n2b", "[", 
+   RowBox[{"ft", "[", 
+    RowBox[{"b2n", "[", "8", "]"}], "]"}], "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.807572517834056*^9, 3.807572525355241*^9}, 
+   3.8075728579173937`*^9},
+ CellLabel->"In[52]:=",ExpressionUUID->"41544c0c-6255-4b27-bfa6-dce56d7c6b50"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"7", ",", "64"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"8", ",", "21"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"9", ",", "43"}], "}"}]}], "}"}]], "Output",
+ CellChangeTimes->{3.807572525990584*^9, 3.807572860648448*^9, 
+  3.8082484569882107`*^9},
+ CellLabel->"Out[52]=",ExpressionUUID->"fb93a520-ec03-469d-a995-ab604465cee2"]
+}, Open  ]],
+
+Cell["\<\
+This tells us that for the 8th bucket [2^7,2^8) ft[n] takes 64 members back \
+to bucket 7 (case 1), 21 back to the same bucket 8 (case 2), and 43 up to the \
+next bucket 9 (case 3). One may ask if there is some pattern to these bucket \
+transfers. We can sample the possibilities.\
+\>", "Text",
+ CellChangeTimes->{{3.807572884369358*^9, 
+  3.807573133196332*^9}},ExpressionUUID->"6322f83d-fc20-45aa-8313-\
+896904f1ab9d"],
+
+Cell["\<\
+For bucket 1 there is no way to go down because there is no bucket 0. There \
+is also only one value in this bucket {1} an ft[1] -> 2 so this produces one \
+instance of case 3. \
+\>", "Text",
+ CellChangeTimes->{{3.807573941803134*^9, 3.8075741201378927`*^9}, {
+  3.807574352044668*^9, 
+  3.807574353339279*^9}},ExpressionUUID->"cbf6b541-022c-4393-8cf8-\
+4dfc472facd5"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Tally", "[", 
+  RowBox[{"n2b", "[", 
+   RowBox[{"ft", "[", 
+    RowBox[{"b2n", "[", "1", "]"}], "]"}], "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.807573138646758*^9, 3.807573196494351*^9}, {
+  3.807573670553957*^9, 3.8075736851129627`*^9}},
+ CellLabel->"In[53]:=",ExpressionUUID->"dc0f8901-6ff4-4944-951f-d1d266af7c69"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"{", 
+   RowBox[{"2", ",", "1"}], "}"}], "}"}]], "Output",
+ CellChangeTimes->{{3.807573178414226*^9, 3.8075731971559563`*^9}, 
+   3.8075736870412407`*^9, 3.808248457015334*^9},
+ CellLabel->"Out[53]=",ExpressionUUID->"14be8d62-703f-4377-ba14-e8a7fb163251"]
+}, Open  ]],
+
+Cell["\<\
+There are 2 values in bucket 2 {2,3} and ft[2] -> 1 which is in bucket 1 and \
+ft[3] -> 5 which is in bucket  3 so one instance of  case 1 and one instance \
+of case 3.\
+\>", "Text",
+ CellChangeTimes->{{3.8075741304187307`*^9, 
+  3.807574363058516*^9}},ExpressionUUID->"4e2d1606-7826-45a6-ad72-\
+c35555833d74"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Tally", "[", 
+  RowBox[{"n2b", "[", 
+   RowBox[{"ft", "[", 
+    RowBox[{"b2n", "[", "2", "]"}], "]"}], "]"}], "]"}]], "Input",
+ CellChangeTimes->{3.8075737232748337`*^9},
+ CellLabel->"In[54]:=",ExpressionUUID->"48b84f40-3d27-4741-b6b7-6f2402a20dd8"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"1", ",", "1"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"3", ",", "1"}], "}"}]}], "}"}]], "Output",
+ CellChangeTimes->{3.8075737244306183`*^9, 3.8082484570240192`*^9},
+ CellLabel->"Out[54]=",ExpressionUUID->"b2f0cc2b-d53a-440f-baf2-e911972fc81b"]
+}, Open  ]],
+
+Cell["\<\
+There are 4 values in bucket 3 {4,5,6,7} but these produce two instance of \
+case 1, no instances of case 2 and two instances of case 3.\
+\>", "Text",
+ CellChangeTimes->{{3.807574401871944*^9, 
+  3.807574504981262*^9}},ExpressionUUID->"620e5398-0b50-4e7f-910e-\
+f0f6c58e848e"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Tally", "[", 
+  RowBox[{"n2b", "[", 
+   RowBox[{"ft", "[", 
+    RowBox[{"b2n", "[", "3", "]"}], "]"}], "]"}], "]"}]], "Input",
+ CellChangeTimes->{3.80757381216142*^9},
+ CellLabel->"In[55]:=",ExpressionUUID->"f980a72d-5e04-47e3-9778-3b206e4aeaf4"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"2", ",", "2"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"4", ",", "2"}], "}"}]}], "}"}]], "Output",
+ CellChangeTimes->{3.807573813348678*^9, 3.808248457051772*^9},
+ CellLabel->"Out[55]=",ExpressionUUID->"aa40c36d-ac7f-41b4-bdf2-f5bf89bc720f"]
+}, Open  ]],
+
+Cell["\<\
+Bucket 4 is the first time all cases are encountered - four case 1, one case \
+2 and three case 3.\
+\>", "Text",
+ CellChangeTimes->{{3.807574521011424*^9, 
+  3.807574618924412*^9}},ExpressionUUID->"a119caa4-30e9-4e20-b596-\
+82dd77e0a3d4"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Tally", "[", 
+  RowBox[{"n2b", "[", 
+   RowBox[{"ft", "[", 
+    RowBox[{"b2n", "[", "4", "]"}], "]"}], "]"}], "]"}]], "Input",
+ CellChangeTimes->{3.80757382379613*^9},
+ CellLabel->"In[56]:=",ExpressionUUID->"e5ed9ac4-f8ec-4bf6-9b90-bf37b355d45b"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"3", ",", "4"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"4", ",", "1"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"5", ",", "3"}], "}"}]}], "}"}]], "Output",
+ CellChangeTimes->{3.807573824745359*^9, 3.808248457059535*^9},
+ CellLabel->"Out[56]=",ExpressionUUID->"b43c98ba-ae0e-4e0b-b815-95b24b06ffc6"]
+}, Open  ]],
+
+Cell["\<\
+At this point we should state an obvious fact that instances of case 1 where \
+numbers from bucket b go back to b-1 is simple all the even numbers in the \
+bucket be the definition of ft[n] which maps even n to n/2. So for n>=2 the \
+number of instances of case 1 is trivial to compute.\
+\>", "Text",
+ CellChangeTimes->{{3.8075750299864197`*^9, 
+  3.8075752515761337`*^9}},ExpressionUUID->"67f4302e-3d89-4baa-9381-\
+cffbeab627a8"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"case1", "[", "1", "]"}], " ", ":=", " ", 
+  "0"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"case1", "[", "n_", "]"}], " ", ":=", " ", 
+  RowBox[{"2", "^", 
+   RowBox[{"(", 
+    RowBox[{"n", "-", "2"}], ")"}]}]}]}], "Input",
+ CellChangeTimes->{{3.807575260478178*^9, 3.807575323942936*^9}},
+ CellLabel->"In[57]:=",ExpressionUUID->"15120f2d-8152-49b0-a9f1-e8eeab00b353"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"case1", "[", "2", "]"}]], "Input",
+ CellChangeTimes->{{3.807575332068857*^9, 3.807575354661603*^9}},
+ CellLabel->"In[59]:=",ExpressionUUID->"3339b8bb-3863-46ef-804c-6d7e38539699"],
+
+Cell[BoxData["1"], "Output",
+ CellChangeTimes->{{3.807575338645197*^9, 3.8075753572187843`*^9}, 
+   3.808248457089527*^9},
+ CellLabel->"Out[59]=",ExpressionUUID->"be528fbe-c42f-450c-8d91-a99f7eceaf93"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"case1", "[", "8", "]"}]], "Input",
+ CellChangeTimes->{3.807575368961342*^9},
+ CellLabel->"In[60]:=",ExpressionUUID->"2822f8c4-4dcf-44bb-9ccf-de27f580b5af"],
+
+Cell[BoxData["64"], "Output",
+ CellChangeTimes->{3.80757537024205*^9, 3.8082484571146*^9},
+ CellLabel->"Out[60]=",ExpressionUUID->"9fc0b337-11b0-439c-8a61-44a799649cee"]
+}, Open  ]],
+
+Cell["\<\
+This trivial observation allows us to focus on case2 and case3. Let\
+\[CloseCurlyQuote]s start with case3 and here we want to take a \
+computationally more efficient approach that does not require us to first \
+produce all members of a bucket which clearly grows exponentially. Since we \
+are eliminating the even numbers we can only need to consider the odd case of \
+ft[n] which is (3n+1)/2. We ask for a give bucket b, how many odd numbers in \
+that bucket get mapped to bucket b+1 by ft[n].\
+\>", "Text",
+ CellChangeTimes->{{3.807575390030682*^9, 
+  3.807575846765996*^9}},ExpressionUUID->"f288ec4e-d553-4589-bf43-\
+5209f90d1d2c"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"case3", "[", "n_", "]"}], " ", ":=", " ", 
+  RowBox[{"Total", "[", 
+   RowBox[{"With", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"up", "=", 
+       RowBox[{"2", "^", "n"}]}], "}"}], ",", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"If", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"3", "k"}], " ", "+", "1"}], ")"}], "/", "2"}], ")"}], ">=",
+           "up"}], ",", "1", ",", "0"}], "]"}], " ", ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"k", ",", 
+         RowBox[{
+          RowBox[{"2", "^", 
+           RowBox[{"(", 
+            RowBox[{"n", "-", "1"}], ")"}]}], "+", "1"}], ",", 
+         RowBox[{
+          RowBox[{"2", "^", "n"}], "-", "1"}], ",", "2"}], "}"}]}], "]"}]}], 
+    "]"}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.807575853423634*^9, 3.807575924269339*^9}, {
+   3.807575996869643*^9, 3.80757612415773*^9}, {3.807576183092115*^9, 
+   3.8075762430198097`*^9}, 3.807576277705462*^9, {3.807576344468039*^9, 
+   3.8075763850229816`*^9}, {3.807576454184759*^9, 3.807576593002386*^9}, {
+   3.807576636176571*^9, 3.807576678039958*^9}, {3.807576765532238*^9, 
+   3.807576767022181*^9}, {3.807576836302516*^9, 3.8075768589383163`*^9}},
+ CellLabel->"In[61]:=",ExpressionUUID->"969b0644-ffca-4c6c-b645-3bbe845098d2"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"case3", "[", "4", "]"}]], "Input",
+ CellChangeTimes->{{3.807576132445673*^9, 3.807576140146717*^9}, 
+   3.807576298664362*^9, {3.807576334421574*^9, 3.8075763353324413`*^9}},
+ CellLabel->"In[62]:=",ExpressionUUID->"9b5d1577-2313-4cdc-8dce-e9a7517ad4a7"],
+
+Cell[BoxData["3"], "Output",
+ CellChangeTimes->{
+  3.807576140731844*^9, {3.807576212141467*^9, 3.807576248017136*^9}, {
+   3.8075762848416157`*^9, 3.807576299609378*^9}, {3.8075763396480427`*^9, 
+   3.807576389981735*^9}, {3.807576503154101*^9, 3.807576596574697*^9}, 
+   3.807576683911728*^9, 3.80757677071094*^9, {3.807576850755344*^9, 
+   3.80757686306458*^9}, 3.808248457152788*^9},
+ CellLabel->"Out[62]=",ExpressionUUID->"a45936f8-b167-47c8-9855-ec1c107cac65"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"case3", "[", "8", "]"}]], "Input",
+ CellChangeTimes->{3.8075770114394417`*^9},
+ CellLabel->"In[63]:=",ExpressionUUID->"cdac10f7-25f6-4bdd-9f5a-748403988c6c"],
+
+Cell[BoxData["43"], "Output",
+ CellChangeTimes->{3.807577012210616*^9, 3.808248457159597*^9},
+ CellLabel->"Out[63]=",ExpressionUUID->"d3115498-2928-4995-b523-2ecc6ad2d70b"]
+}, Open  ]],
+
+Cell["\<\
+This leaves case 2 which we can calculate similar to case 3 or in terms of \
+case 1 and 2.\
+\>", "Text",
+ CellChangeTimes->{{3.807577028541993*^9, 
+  3.8075770907540216`*^9}},ExpressionUUID->"a722bf88-63b3-43fb-a35e-\
+2cde5fd41b02"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"case2", "[", "n_", "]"}], " ", ":=", " ", 
+  RowBox[{
+   RowBox[{"2", "^", 
+    RowBox[{"(", 
+     RowBox[{"n", "-", "1"}], ")"}]}], " ", "-", " ", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"case1", "[", "n", "]"}], " ", "+", " ", 
+     RowBox[{"case3", "[", "n", "]"}]}], ")"}]}]}]], "Input",
+ CellChangeTimes->{{3.807576992392338*^9, 3.807576997052446*^9}, {
+  3.80757711133632*^9, 3.807577166630207*^9}, {3.807577197005999*^9, 
+  3.80757720217045*^9}},
+ CellLabel->"In[64]:=",ExpressionUUID->"49b9d998-49e0-4892-bc25-a912125ce415"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"case2", "[", "4", "]"}]], "Input",
+ CellChangeTimes->{{3.807577169184362*^9, 3.807577180776847*^9}},
+ CellLabel->"In[65]:=",ExpressionUUID->"2e0206e8-dcd9-4c3e-ba58-4bf1920c35dc"],
+
+Cell[BoxData["1"], "Output",
+ CellChangeTimes->{{3.807577181436226*^9, 3.807577204600998*^9}, 
+   3.808248457189831*^9},
+ CellLabel->"Out[65]=",ExpressionUUID->"88a6d536-7662-4d42-a598-6f3f6a370216"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"case2", "[", "8", "]"}]], "Input",
+ CellChangeTimes->{3.807577220465087*^9},
+ CellLabel->"In[66]:=",ExpressionUUID->"e0708368-a4a9-48ea-a7ad-6d5058b2fb62"],
+
+Cell[BoxData["21"], "Output",
+ CellChangeTimes->{3.807577221341591*^9, 3.808248457214685*^9},
+ CellLabel->"Out[66]=",ExpressionUUID->"bef901e5-070d-48ee-bb05-cc58045be69f"]
+}, Open  ]],
+
+Cell["Let\[CloseCurlyQuote]s observe how does case3 grows.", "Text",
+ CellChangeTimes->{{3.807577290293215*^9, 
+  3.80757735355134*^9}},ExpressionUUID->"fcb55921-021c-42dc-b477-\
+c37c65e045f8"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"case3", "[", "n", "]"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"n", ",", "1", ",", "20"}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.807577355734736*^9, 3.807577375755453*^9}},
+ CellLabel->"In[67]:=",ExpressionUUID->"65e37072-011f-4232-9c32-1d10d28bfd49"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "0", ",", "1", ",", "2", ",", "3", ",", "6", ",", "11", ",", "22", ",", 
+   "43", ",", "86", ",", "171", ",", "342", ",", "683", ",", "1366", ",", 
+   "2731", ",", "5462", ",", "10923", ",", "21846", ",", "43691", ",", 
+   "87382", ",", "174763"}], "}"}]], "Output",
+ CellChangeTimes->{3.807577377285331*^9, 3.8082484579354477`*^9},
+ CellLabel->"Out[67]=",ExpressionUUID->"5d3fc414-01eb-43c5-8f48-c1553610c6df"]
+}, Open  ]],
+
+Cell["Now case2.", "Text",
+ CellChangeTimes->{{3.8075774076843224`*^9, 
+  3.8075774387640533`*^9}},ExpressionUUID->"8e93dc63-e3c4-4962-85e5-\
+e4781b21cb8c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"case2", "[", "n", "]"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"n", ",", "1", ",", "20"}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{3.80757745217581*^9},
+ CellLabel->"In[68]:=",ExpressionUUID->"e4bfc107-12c9-4dfe-a7b3-a7b3896427fd"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "1", ",", "0", ",", "0", ",", "1", ",", "2", ",", "5", ",", "10", ",", "21",
+    ",", "42", ",", "85", ",", "170", ",", "341", ",", "682", ",", "1365", 
+   ",", "2730", ",", "5461", ",", "10922", ",", "21845", ",", "43690", ",", 
+   "87381"}], "}"}]], "Output",
+ CellChangeTimes->{3.807577453828023*^9, 3.808248458646983*^9},
+ CellLabel->"Out[68]=",ExpressionUUID->"e173722e-af4a-4703-828b-d6cf9e2c5724"]
+}, Open  ]],
+
+Cell[TextData[{
+ "The anomaly at the start of case2 where it decreases to zero and then \
+increases is directly related to the only known cycle in ft[n] which goes 1-> \
+2->1. For this reason and because we know how to compute case 2 from case 3 \
+and case 1, we will ignore case 23 and focus on case 3. What sort of sequence \
+is case3? It turns out that case3 is related to the ",
+ ButtonBox["Jacobsthal numbers",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://en.wikipedia.org/wiki/Jacobsthal_number"], None},
+  ButtonNote->"https://en.wikipedia.org/wiki/Jacobsthal_number"],
+ " (See ",
+ ButtonBox["A001045). ",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://oeis.org/A001045"], None},
+  ButtonNote->"https://oeis.org/A001045 "],
+ "Specifically case3[n] for even n is the n-1th Jacobsthal number and \
+case3[n] for odd n is 1 more than the n-1th Jacobsthal number. "
+}], "Text",
+ CellChangeTimes->{{3.807577575259624*^9, 3.807577709022046*^9}, {
+  3.807577764698077*^9, 3.80757790845509*^9}, {3.8075780250520973`*^9, 
+  3.807578029397176*^9}, {3.807578347695881*^9, 3.807578400541503*^9}, {
+  3.8075784477284822`*^9, 3.80757848957224*^9}, {3.807578648261343*^9, 
+  3.80757875185476*^9}, {3.8075793638680687`*^9, 3.807579364244192*^9}, {
+  3.807579445250578*^9, 
+  3.807579445493642*^9}},ExpressionUUID->"2f541eeb-03f7-497f-9842-\
+6a827c484acc"],
+
+Cell["The Jacobsthal numbers can be defined recursively as:", "Text",
+ CellChangeTimes->{{3.8075790739631433`*^9, 
+  3.807579132825962*^9}},ExpressionUUID->"6c596982-da93-4420-be6d-\
+ac260e283be2"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"j", "[", "0", "]"}], " ", ":=", " ", 
+  "0"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"j", "[", "1", "]"}], " ", ":=", " ", 
+  "1"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"j", "[", "n_", "]"}], " ", ":=", " ", 
+  RowBox[{
+   RowBox[{"j", "[", 
+    RowBox[{"n", "-", "1"}], "]"}], " ", "+", " ", 
+   RowBox[{"2", 
+    RowBox[{"j", "[", 
+     RowBox[{"n", "-", "2"}], "]"}]}]}]}]}], "Input",
+ CellChangeTimes->{{3.807579150224424*^9, 3.807579252138009*^9}},
+ CellLabel->"In[69]:=",ExpressionUUID->"ed8d7d74-51bb-403b-b30d-e545aa500813"],
+
+Cell[TextData[{
+ "However, there is an even simpler formula for obtaining case3 for n>1. This \
+sequence is documented at ",
+ ButtonBox["A005578",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://oeis.org/A005578"], None},
+  ButtonNote->"https://oeis.org/A005578"],
+ " "
+}], "Text",
+ CellChangeTimes->{{3.807579487138884*^9, 3.8075795324968367`*^9}, {
+  3.8075797413213177`*^9, 3.807579796211491*^9}, {3.807579856881023*^9, 
+  3.807579867250637*^9}, {3.807580020796631*^9, 
+  3.807580030946916*^9}},ExpressionUUID->"4a8451fd-1734-412d-aee6-\
+8f6a20586945"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"c3", "[", "n_", "]"}], ":=", 
+  RowBox[{"Ceiling", "[", 
+   RowBox[{
+    RowBox[{"2", "^", 
+     RowBox[{"(", 
+      RowBox[{"n", "-", "1"}], ")"}]}], "/", "3"}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.8075796114155207`*^9, 3.807579656771381*^9}, {
+  3.807579696659265*^9, 3.807579702128516*^9}},
+ CellLabel->"In[72]:=",ExpressionUUID->"ba62ef81-dc51-4cc5-9c05-f7e53eaffc40"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"c3", "[", "5", "]"}]], "Input",
+ CellChangeTimes->{{3.807579658780717*^9, 3.807579681049752*^9}, {
+  3.8075797116386623`*^9, 3.807579727702531*^9}},
+ CellLabel->"In[73]:=",ExpressionUUID->"328dc704-1bd9-41bb-b569-345d22d018bc"],
+
+Cell[BoxData["6"], "Output",
+ CellChangeTimes->{3.808248458684401*^9},
+ CellLabel->"Out[73]=",ExpressionUUID->"e5e5e59f-bb49-489b-8355-fc44a466d775"]
+}, Open  ]],
+
+Cell["\<\
+That c3[1] != case3[1] is again related to the cycle in ft[n].\
+\>", "Text",
+ CellChangeTimes->{{3.8075800526851273`*^9, 
+  3.807580122573127*^9}},ExpressionUUID->"2c3f2f77-3b43-4e2c-99b9-\
+c28d09871f75"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"c3", "[", "1", "]"}]], "Input",
+ CellChangeTimes->{{3.8075801340810966`*^9, 3.807580137461965*^9}},
+ CellLabel->"In[74]:=",ExpressionUUID->"ffabe77a-8004-4c93-979c-af93603f0d11"],
+
+Cell[BoxData["1"], "Output",
+ CellChangeTimes->{3.807580138407346*^9, 3.8082484586915693`*^9},
+ CellLabel->"Out[74]=",ExpressionUUID->"26cd8253-61a5-42bc-99d1-8ebbe7f56872"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"case3", "[", "1", "]"}]], "Input",
+ CellChangeTimes->{{3.80758014003764*^9, 3.807580143366128*^9}},
+ CellLabel->"In[75]:=",ExpressionUUID->"ea41fd7a-8af8-49ef-9b93-ba1f5ab5b9de"],
+
+Cell[BoxData["0"], "Output",
+ CellChangeTimes->{3.807580144049863*^9, 3.808248458720461*^9},
+ CellLabel->"Out[75]=",ExpressionUUID->"224340e0-2c30-4c0f-860b-b2f6bfe83385"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"c2", "[", "n_", "]"}], " ", ":=", " ", 
+  RowBox[{"Floor", "[", 
+   RowBox[{
+    RowBox[{"2", "^", 
+     RowBox[{"(", 
+      RowBox[{"n", "-", "3"}], ")"}]}], "/", "3"}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.8075804494272633`*^9, 3.807580450457309*^9}, {
+  3.8075806834191103`*^9, 3.8075807057496433`*^9}, {3.8075807429553423`*^9, 
+  3.80758074879655*^9}, {3.807580793255259*^9, 3.807580803571759*^9}, {
+  3.807580850049206*^9, 3.807580852211438*^9}},
+ CellLabel->"In[76]:=",ExpressionUUID->"c9ced5f1-589c-43fb-8cc6-4281cc843521"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"c2", "[", "1", "]"}]], "Input",
+ CellChangeTimes->{{3.8075807085493097`*^9, 3.807580712202293*^9}, {
+  3.807580753261634*^9, 3.807580754579298*^9}},
+ CellLabel->"In[77]:=",ExpressionUUID->"e007fcaf-19d7-48aa-ba55-65ba3d531645"],
+
+Cell[BoxData["0"], "Output",
+ CellChangeTimes->{
+  3.807580712860759*^9, {3.807580755327496*^9, 3.807580777535483*^9}, 
+   3.807580807573029*^9, 3.807580855794387*^9, 3.808248458754018*^9},
+ CellLabel->"Out[77]=",ExpressionUUID->"af05add4-fa61-46ce-8cee-3d09393785e8"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"c2", "[", "4", "]"}]], "Input",
+ CellChangeTimes->{{3.8075807158539743`*^9, 3.807580719250369*^9}, {
+  3.8075807641904593`*^9, 3.807580765592161*^9}},
+ CellLabel->"In[78]:=",ExpressionUUID->"7000c2a3-d04a-41bd-b2aa-805a28ed1334"],
+
+Cell[BoxData["0"], "Output",
+ CellChangeTimes->{
+  3.807580719930377*^9, {3.807580757915357*^9, 3.807580810494835*^9}, 
+   3.807580858252969*^9, 3.808248458760501*^9},
+ CellLabel->"Out[78]=",ExpressionUUID->"5e14ede0-f362-4df0-ae91-3085cacc1ac5"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"c2", "[", "7", "]"}]], "Input",
+ CellChangeTimes->{{3.807580724375581*^9, 3.8075807276586637`*^9}, {
+  3.80758082016043*^9, 3.807580838381996*^9}},
+ CellLabel->"In[79]:=",ExpressionUUID->"9399d60f-237a-499d-be18-f204b235b480"],
+
+Cell[BoxData["5"], "Output",
+ CellChangeTimes->{
+  3.807580728273739*^9, {3.807580772094198*^9, 3.807580861588853*^9}, 
+   3.808248458788512*^9},
+ CellLabel->"Out[79]=",ExpressionUUID->"b33aa288-6e0a-4d7d-bee2-1731993b9196"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"case2", "[", "7", "]"}]], "Input",
+ CellChangeTimes->{{3.807580824524147*^9, 3.807580831566413*^9}, {
+  3.807580870009438*^9, 3.8075808708202257`*^9}},
+ CellLabel->"In[80]:=",ExpressionUUID->"c448ffef-0c05-4053-8498-6b13e508b750"],
+
+Cell[BoxData["10"], "Output",
+ CellChangeTimes->{3.807580832289209*^9, 3.807580871875085*^9, 
+  3.8082484587960463`*^9},
+ CellLabel->"Out[80]=",ExpressionUUID->"91c887c4-bf91-46aa-99f2-7704e5d4a34e"]
+}, Open  ]],
+
+Cell["Case[x] tells us which case exists between x and ft[x]", "Text",
+ CellChangeTimes->{{3.807743685181302*^9, 
+  3.80774379174119*^9}},ExpressionUUID->"e89b2b54-c615-453c-be50-\
+4dd0190edb4d"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"case", "[", "x_", "]"}], " ", ":=", " ", 
+  RowBox[{"With", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"t1", "=", 
+       RowBox[{"Floor", "[", 
+        RowBox[{"Log", "[", 
+         RowBox[{"2", ",", "x"}], "]"}], "]"}]}], ",", " ", 
+      RowBox[{"t2", "=", " ", 
+       RowBox[{"Floor", "[", 
+        RowBox[{"Log", "[", 
+         RowBox[{"2", ",", 
+          RowBox[{"ft", "[", "x", "]"}]}], "]"}], "]"}]}]}], "}"}], ",", " ", 
+    
+    RowBox[{"Which", "[", 
+     RowBox[{
+      RowBox[{"t1", ">", "t2"}], ",", "1", ",", 
+      RowBox[{"t1", "<", "t2"}], ",", "3", ",", "True", ",", "2"}], "]"}]}], 
+   "]"}]}]], "Input",
+ CellChangeTimes->{{3.807728588409811*^9, 3.807728739311844*^9}, {
+  3.8077288325548363`*^9, 3.807728880134595*^9}},
+ CellLabel->"In[81]:=",ExpressionUUID->"b992e17c-015d-49b8-a3d0-89f62e7483e2"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ftbTrajectory", "[", "n_", "]"}], " ", ":=", " ", 
+  RowBox[{"Last", "@@@", 
+   RowBox[{"NestWhileList", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"ft", "[", 
+         RowBox[{"#", "[", 
+          RowBox[{"[", "1", "]"}], "]"}], "]"}], ",", 
+        RowBox[{"case", "[", 
+         RowBox[{"#", "[", 
+          RowBox[{"[", "1", "]"}], "]"}], "]"}]}], "}"}], "&"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"n", ",", "2"}], "}"}], ",", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"#", "[", 
+         RowBox[{"[", "1", "]"}], "]"}], ">", "1"}], ")"}], "&"}]}], 
+    "]"}]}]}]], "Input",
+ CellLabel->"In[82]:=",ExpressionUUID->"bce5cd09-c8ab-4608-95b4-77d5cd2a8dbf"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"case", "[", "1023", "]"}]], "Input",
+ CellChangeTimes->{{3.807728865041704*^9, 3.807728871701599*^9}},
+ CellLabel->"In[83]:=",ExpressionUUID->"7e25a2e9-c9fc-4dda-af76-84f28ee887e4"],
+
+Cell[BoxData["3"], "Output",
+ CellChangeTimes->{{3.807728872554386*^9, 3.807728888585642*^9}, 
+   3.808248458857629*^9},
+ CellLabel->"Out[83]=",ExpressionUUID->"4d15d7cb-6df0-478c-aee5-1089af50e004"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"case", "[", "19", "]"}]], "Input",
+ CellChangeTimes->{{3.807743928084065*^9, 3.807743951057313*^9}},
+ CellLabel->"In[84]:=",ExpressionUUID->"a0ceffea-2f22-41b6-a232-940afa400dca"],
+
+Cell[BoxData["2"], "Output",
+ CellChangeTimes->{{3.807743932304761*^9, 3.807743951764049*^9}, 
+   3.808248458866374*^9},
+ CellLabel->"Out[84]=",ExpressionUUID->"e6dc8d4e-abee-4d0b-a302-fb1fd82d7e1a"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"case", "[", "1023", "]"}]], "Input",
+ CellChangeTimes->{{3.80774387100482*^9, 3.807743875754838*^9}},
+ CellLabel->"In[85]:=",ExpressionUUID->"b75cfb5e-d16d-4c99-b440-492adabf2e35"],
+
+Cell[BoxData["3"], "Output",
+ CellChangeTimes->{3.8077438764626627`*^9, 3.808248458894868*^9},
+ CellLabel->"Out[85]=",ExpressionUUID->"75e70fab-f6b1-4003-9c56-9cc6729d038c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Log", "[", 
+  RowBox[{"2", ",", 
+   RowBox[{"1024.", " ", "/", 
+    RowBox[{"ft", "[", "1024", "]"}]}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.807744405801532*^9, 3.807744411113737*^9}},
+ CellLabel->"In[86]:=",ExpressionUUID->"408560fc-e863-4672-871c-6b13eaa1c6d0"],
+
+Cell[BoxData["1.`"], "Output",
+ CellChangeTimes->{3.8077444124334593`*^9, 3.808248458903096*^9},
+ CellLabel->"Out[86]=",ExpressionUUID->"d6f88e0d-b094-4cdd-93ea-5a369441e96c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Log", "[", 
+  RowBox[{"2", ",", 
+   RowBox[{"1023.", " ", "/", 
+    RowBox[{"ft", "[", "1023", "]"}]}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.8077443720728483`*^9, 3.807744379433462*^9}},
+ CellLabel->"In[87]:=",ExpressionUUID->"3a4bc04a-7bc5-4484-8905-dcd93a4d375a"],
+
+Cell[BoxData[
+ RowBox[{"-", "0.5854325105122131`"}]], "Output",
+ CellChangeTimes->{3.807744380285933*^9, 3.8082484589334297`*^9},
+ CellLabel->"Out[87]=",ExpressionUUID->"29a73650-0d35-4d7f-a60c-1d2616725328"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Log", "[", 
+  RowBox[{"2", ",", 
+   RowBox[{"19.", " ", "/", 
+    RowBox[{"ft", "[", "19", "]"}]}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.807743831455825*^9, 3.807743858331089*^9}, {
+  3.807743896121441*^9, 3.8077439119550667`*^9}, {3.807743957857176*^9, 
+  3.80774396291232*^9}, {3.8077441680915203`*^9, 3.807744223528751*^9}, {
+  3.807744303080226*^9, 3.80774433729631*^9}},
+ CellLabel->"In[88]:=",ExpressionUUID->"5104ce47-3926-4c0e-b195-dd1fe35bc525"],
+
+Cell[BoxData[
+ RowBox[{"-", "0.6100534816839867`"}]], "Output",
+ CellChangeTimes->{
+  3.807743859201192*^9, {3.807743896902199*^9, 3.8077439128898897`*^9}, 
+   3.807743963789542*^9, 3.80774416977627*^9, {3.807744204593202*^9, 
+   3.807744224210507*^9}, {3.807744325131505*^9, 3.807744337996943*^9}, 
+   3.808248458941928*^9},
+ CellLabel->"Out[88]=",ExpressionUUID->"5bb3e71e-a22b-4aa5-b1bd-a6e88cf858fa"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Mean", "[", 
+  RowBox[{"{", 
+   RowBox[{"1023", ",", 
+    RowBox[{"ft", "[", "1023", "]"}]}], "}"}], "]"}]], "Input",
+ CellChangeTimes->{{3.8077439970430202`*^9, 3.807744002514535*^9}, {
+  3.807744142991536*^9, 3.807744144330608*^9}, {3.807744245353805*^9, 
+  3.807744257097*^9}},
+ CellLabel->"In[89]:=",ExpressionUUID->"6ba13e66-baab-456f-9586-6b2c9bdaaf1c"],
+
+Cell[BoxData["1279"], "Output",
+ CellChangeTimes->{3.807744003452132*^9, 3.8077441452722178`*^9, 
+  3.807744257841717*^9, 3.808248458972567*^9},
+ CellLabel->"Out[89]=",ExpressionUUID->"c060dbf8-29bc-46c5-951c-3a523a2e295c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"n2b", "[", 
+  RowBox[{"ftList", "[", "7", "]"}], "]"}]], "Input",
+ CellLabel->"In[97]:=",ExpressionUUID->"c6f46cbb-ea84-4df5-8042-d65a7e9f85a8"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "3", ",", "4", ",", "5", ",", "5", ",", "4", ",", "5", ",", "4", ",", "3", 
+   ",", "4", ",", "3", ",", "2", ",", "1"}], "}"}]], "Output",
+ CellChangeTimes->{3.80824914409023*^9},
+ CellLabel->"Out[97]=",ExpressionUUID->"70ceef32-c781-43ce-aee0-7fc8dcb3b616"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"makeEdge", "[", 
+   RowBox[{"a_", ",", "t_"}], "]"}], " ", ":=", " ", 
+  RowBox[{"DirectedEdge", "[", 
+   RowBox[{
+    RowBox[{"a", "[", 
+     RowBox[{"[", "1", "]"}], "]"}], ",", 
+    RowBox[{"a", "[", 
+     RowBox[{"[", "2", "]"}], "]"}], ",", 
+    RowBox[{"t", "[", 
+     RowBox[{"[", "1", "]"}], "]"}]}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.808249971623477*^9, 3.8082500378813257`*^9}},
+ CellLabel->
+  "In[102]:=",ExpressionUUID->"fa780f7a-d54f-43ce-8b4c-00f9de265349"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"MapIndexed", "[", 
+  RowBox[{"makeEdge", ",", 
+   RowBox[{"Partition", "[", 
+    RowBox[{
+     RowBox[{"n2b", "[", 
+      RowBox[{"ftList", "[", "7", "]"}], "]"}], ",", "2", ",", "1"}], "]"}]}],
+   "]"}]], "Input",
+ CellChangeTimes->{{3.808249889036579*^9, 3.8082499179884357`*^9}, {
+   3.808249951914693*^9, 3.808249952826239*^9}, 3.808250048621573*^9},
+ CellLabel->
+  "In[103]:=",ExpressionUUID->"97274a12-2636-4d6d-b233-7cfbda70b11f"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   TemplateBox[{"3", "4", "1"},
+    "DirectedEdge",
+    DisplayFunction->(RowBox[{#, 
+       OverscriptBox["\[DirectedEdge]", 
+        StyleBox[#3, ScriptSizeMultipliers -> 0.1, 
+         ImageSizeMultipliers -> {0.02, 0.02}]], #2}]& )], ",", 
+   TemplateBox[{"4", "5", "2"},
+    "DirectedEdge",
+    DisplayFunction->(RowBox[{#, 
+       OverscriptBox["\[DirectedEdge]", 
+        StyleBox[#3, ScriptSizeMultipliers -> 0.1, 
+         ImageSizeMultipliers -> {0.02, 0.02}]], #2}]& )], ",", 
+   TemplateBox[{"5", "5", "3"},
+    "DirectedEdge",
+    DisplayFunction->(RowBox[{#, 
+       OverscriptBox["\[DirectedEdge]", 
+        StyleBox[#3, ScriptSizeMultipliers -> 0.1, 
+         ImageSizeMultipliers -> {0.02, 0.02}]], #2}]& )], ",", 
+   TemplateBox[{"5", "4", "4"},
+    "DirectedEdge",
+    DisplayFunction->(RowBox[{#, 
+       OverscriptBox["\[DirectedEdge]", 
+        StyleBox[#3, ScriptSizeMultipliers -> 0.1, 
+         ImageSizeMultipliers -> {0.02, 0.02}]], #2}]& )], ",", 
+   TemplateBox[{"4", "5", "5"},
+    "DirectedEdge",
+    DisplayFunction->(RowBox[{#, 
+       OverscriptBox["\[DirectedEdge]", 
+        StyleBox[#3, ScriptSizeMultipliers -> 0.1, 
+         ImageSizeMultipliers -> {0.02, 0.02}]], #2}]& )], ",", 
+   TemplateBox[{"5", "4", "6"},
+    "DirectedEdge",
+    DisplayFunction->(RowBox[{#, 
+       OverscriptBox["\[DirectedEdge]", 
+        StyleBox[#3, ScriptSizeMultipliers -> 0.1, 
+         ImageSizeMultipliers -> {0.02, 0.02}]], #2}]& )], ",", 
+   TemplateBox[{"4", "3", "7"},
+    "DirectedEdge",
+    DisplayFunction->(RowBox[{#, 
+       OverscriptBox["\[DirectedEdge]", 
+        StyleBox[#3, ScriptSizeMultipliers -> 0.1, 
+         ImageSizeMultipliers -> {0.02, 0.02}]], #2}]& )], ",", 
+   TemplateBox[{"3", "4", "8"},
+    "DirectedEdge",
+    DisplayFunction->(RowBox[{#, 
+       OverscriptBox["\[DirectedEdge]", 
+        StyleBox[#3, ScriptSizeMultipliers -> 0.1, 
+         ImageSizeMultipliers -> {0.02, 0.02}]], #2}]& )], ",", 
+   TemplateBox[{"4", "3", "9"},
+    "DirectedEdge",
+    DisplayFunction->(RowBox[{#, 
+       OverscriptBox["\[DirectedEdge]", 
+        StyleBox[#3, ScriptSizeMultipliers -> 0.1, 
+         ImageSizeMultipliers -> {0.02, 0.02}]], #2}]& )], ",", 
+   TemplateBox[{"3", "2", "10"},
+    "DirectedEdge",
+    DisplayFunction->(RowBox[{#, 
+       OverscriptBox["\[DirectedEdge]", 
+        StyleBox[#3, ScriptSizeMultipliers -> 0.1, 
+         ImageSizeMultipliers -> {0.02, 0.02}]], #2}]& )], ",", 
+   TemplateBox[{"2", "1", "11"},
+    "DirectedEdge",
+    DisplayFunction->(RowBox[{#, 
+       OverscriptBox["\[DirectedEdge]", 
+        StyleBox[#3, ScriptSizeMultipliers -> 0.1, 
+         ImageSizeMultipliers -> {0.02, 0.02}]], #2}]& )]}], "}"}]], "Output",\
+
+ CellChangeTimes->{{3.8082498720264673`*^9, 3.808249918822802*^9}, 
+   3.808249953337534*^9, 3.8082500513627377`*^9},
+ CellLabel->
+  "Out[103]=",ExpressionUUID->"d80e5712-d664-42ab-b7fd-2e8108368f89"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Graph", "[", 
+  RowBox[{
+   RowBox[{"MapIndexed", "[", 
+    RowBox[{"makeEdge", ",", 
+     RowBox[{"Partition", "[", 
+      RowBox[{
+       RowBox[{"n2b", "[", 
+        RowBox[{"ftList", "[", "7", "]"}], "]"}], ",", "2", ",", "1"}], 
+      "]"}]}], "]"}], ",", 
+   RowBox[{"VertexLabels", "\[Rule]", 
+    RowBox[{"Placed", "[", 
+     RowBox[{"Automatic", ",", "Center"}], "]"}]}], ",", 
+   RowBox[{"VertexLabelStyle", "\[Rule]", "Blue"}], ",", 
+   RowBox[{"EdgeLabels", "\[Rule]", "\"\<EdgeTag\>\""}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.8082500796993847`*^9, 3.808250109150816*^9}, {
+   3.80825014157318*^9, 3.8082501435248528`*^9}, 3.8082502083218822`*^9, {
+   3.808250326276599*^9, 3.8082503456069593`*^9}, {3.808250433334159*^9, 
+   3.808250446693619*^9}},
+ CellLabel->
+  "In[110]:=",ExpressionUUID->"123daac5-6694-4abc-bcc9-178dc4465ad9"],
+
+Cell[BoxData[
+ GraphicsBox[
+  NamespaceBox["NetworkGraphics",
+   DynamicModuleBox[{Typeset`graph = HoldComplete[
+     Graph[{3, 4, 5, 2, 
+      1}, {{{1, 2}, {2, 3}, {3, 3}, {3, 2}, {2, 3}, {3, 2}, {2, 1}, {1, 2}, {
+       2, 1}, {1, 4}, {4, 5}}, Null, Automatic}, {
+      EdgeLabels -> {"EdgeTag"}, VertexLabels -> {
+         Placed[Automatic, Center]}, VertexLabelStyle -> {
+         RGBColor[0, 0, 1]}}]]}, 
+    TagBox[GraphicsGroupBox[{
+       {Hue[0.6, 0.7, 0.5], Opacity[0.7], Arrowheads[
+        Medium], {
+         ArrowBox[BezierCurveBox[{{1.9930184697232902`, 
+          2.8848602942240284`*^-7}, {2.5257945413668956`, 
+          0.17522041014762335`}, {3.0585705720885166`, 
+          1.6405825880176804`*^-7}}], 0.03694045577660657], 
+         InsetBox["1", {2.5257945296158475, 0.07458887343770998}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{1.9930184697232902`, 
+          2.8848602942240284`*^-7}, {2.525794527746802, 
+          0.058582863300082305`}, {3.0585705720885166`, 
+          1.6405825880176804`*^-7}}], 0.03694045577660657], 
+         InsetBox["8", {2.525794523809218, 0.0248631086606661}, ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[{{1.9930184697232902`, 2.8848602942240284`*^-7}, {
+          0.9302388472042427, 1.633726479266757*^-7}}, 0.03694045577660657], 
+         InsetBox["10", {1.4616286584637663, 2.2592933867453929*^-7}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.0585705720885166`, 
+          1.6405825880176804`*^-7}, {
+          2.525794500444912, -0.17521995760333567`}, {1.9930184697232902`, 
+          2.8848602942240284`*^-7}}], 0.03694045577660657], 
+         InsetBox["7", {2.5257945121959593, -0.07458842089342183}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.0585705720885166`, 
+          1.6405825880176804`*^-7}, {
+          2.525794514065006, -0.0585824107557941}, {1.9930184697232902`, 
+          2.8848602942240284`*^-7}}], 0.03694045577660657], 
+         InsetBox["9", {2.5257945180025887, -0.024862656116377835}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.0585705720885166`, 
+          1.6405825880176804`*^-7}, {3.5241821049648467`, 
+          0.15313108988312957`}, {3.989793583885464, 0.}}], 
+          0.03694045577660657], 
+         InsetBox["2", {3.5241820894710685, 0.0651856928549158}, ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.0585705720885166`, 
+          1.6405825880176804`*^-7}, {3.5241820870067233`, 
+          0.05119748436268961}, {3.989793583885464, 0.}}], 
+          0.03694045577660657], 
+         InsetBox["5", {3.5241820818150167, 0.021728618971058267}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.989793583885464, 0.}, {
+          3.5241820510091353`, -0.1531309258248716}, {3.0585705720885166`, 
+          1.6405825880176804`*^-7}}], 0.03694045577660657], 
+         InsetBox["4", {3.524182066502912, -0.06518552879665698}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.989793583885464, 0.}, {
+          3.5241820689672605`, -0.05119732030443055}, {3.0585705720885166`, 
+          1.6405825880176804`*^-7}}], 0.03694045577660657], 
+         InsetBox["6", {3.5241820741589645, -0.02172845491279951}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.989793583885464, 0.}, {4.078272872964521,
+           0.19078351679746236`}, {4.27715136043772, 0.24717972422063048`}, {
+          4.404321974525409, 0.18822262304146742`}, {
+          4.404321908205125, -0.1882227691005729}, {
+          4.277151273343903, -0.24717982547115455`}, {
+          4.078272805741926, -0.19078354797313643`}, {3.989793583885464, 0.}},
+          
+          SplineDegree->7], 0.03694045577660657], 
+         InsetBox["3", {4.489793583885457, -8.808752318843626*^-8}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[{{0.9302388472042427, 1.633726479266757*^-7}, {0., 
+          1.9015049784454637`*^-10}}, 0.03694045577660657], 
+         InsetBox["11", {0.46511942360212133, 8.178139921226013*^-8}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}}, 
+       {Hue[0.6, 0.2, 0.8], EdgeForm[{GrayLevel[0], Opacity[
+        0.7]}], {
+         DiskBox[{1.9930184697232902, 2.8848602942240284*^-7}, 
+          0.03694045577660657], InsetBox[
+          StyleBox["3",
+           StripOnInput->False,
+           LineColor->RGBColor[0, 0, 1],
+           FrontFaceColor->RGBColor[0, 0, 1],
+           BackFaceColor->RGBColor[0, 0, 1],
+           GraphicsColor->RGBColor[0, 0, 1],
+           FontColor->RGBColor[0, 0, 1]], {1.9930184697232902, 2.8848602942240284*^-7},
+          
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{3.0585705720885166, 1.6405825880176804*^-7}, 
+          0.03694045577660657], InsetBox[
+          StyleBox["4",
+           StripOnInput->False,
+           LineColor->RGBColor[0, 0, 1],
+           FrontFaceColor->RGBColor[0, 0, 1],
+           BackFaceColor->RGBColor[0, 0, 1],
+           GraphicsColor->RGBColor[0, 0, 1],
+           FontColor->RGBColor[0, 0, 1]], {3.0585705720885166, 1.6405825880176804*^-7},
+          
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{3.989793583885464, 0.}, 0.03694045577660657], InsetBox[
+          StyleBox["5",
+           StripOnInput->False,
+           LineColor->RGBColor[0, 0, 1],
+           FrontFaceColor->RGBColor[0, 0, 1],
+           BackFaceColor->RGBColor[0, 0, 1],
+           GraphicsColor->RGBColor[0, 0, 1],
+           FontColor->RGBColor[0, 0, 1]], {3.989793583885464, 0.},
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{0.9302388472042427, 1.633726479266757*^-7}, 
+          0.03694045577660657], InsetBox[
+          StyleBox["2",
+           StripOnInput->False,
+           LineColor->RGBColor[0, 0, 1],
+           FrontFaceColor->RGBColor[0, 0, 1],
+           BackFaceColor->RGBColor[0, 0, 1],
+           GraphicsColor->RGBColor[0, 0, 1],
+           FontColor->RGBColor[0, 0, 1]], {0.9302388472042427, 1.633726479266757*^-7},
+          
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{0., 1.9015049784454637*^-10}, 0.03694045577660657], InsetBox[
+          StyleBox["1",
+           StripOnInput->False,
+           LineColor->RGBColor[0, 0, 1],
+           FrontFaceColor->RGBColor[0, 0, 1],
+           BackFaceColor->RGBColor[0, 0, 1],
+           GraphicsColor->RGBColor[0, 0, 1],
+           FontColor->RGBColor[0, 0, 1]], {0., 1.9015049784454637*^-10},
+          BaseStyle->"Graphics"]}}}],
+     MouseAppearanceTag["NetworkGraphics"]],
+    AllowKernelInitialization->False]],
+  DefaultBaseStyle->{
+   "NetworkGraphics", FrontEnd`GraphicsHighlightColor -> Hue[0.8, 1., 0.6]},
+  FormatType->TraditionalForm,
+  FrameTicks->None,
+  ImageSize->{1208.78125, Automatic}]], "Output",
+ CellChangeTimes->{{3.8082500937698812`*^9, 3.8082501097944603`*^9}, 
+   3.808250144764503*^9, 3.8082502095966387`*^9, 3.808250346798161*^9, {
+   3.80825043505486*^9, 3.8082504488983917`*^9}},
+ CellLabel->
+  "Out[110]=",ExpressionUUID->"0bd89cfd-0458-4ffd-9092-2b7b94d5182e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Graph", "[", 
+  RowBox[{
+   RowBox[{"MapIndexed", "[", 
+    RowBox[{"makeEdge", ",", 
+     RowBox[{"Partition", "[", 
+      RowBox[{
+       RowBox[{"n2b", "[", 
+        RowBox[{"ftList", "[", "31", "]"}], "]"}], ",", "2", ",", "1"}], 
+      "]"}]}], "]"}], ",", 
+   RowBox[{"VertexLabels", "\[Rule]", 
+    RowBox[{"Placed", "[", 
+     RowBox[{"Automatic", ",", "Center"}], "]"}]}], ",", 
+   RowBox[{"VertexLabelStyle", "\[Rule]", "Blue"}], ",", 
+   RowBox[{"EdgeLabels", "\[Rule]", "\"\<EdgeTag\>\""}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.808250504718772*^9, 3.808250506762434*^9}},
+ CellLabel->
+  "In[111]:=",ExpressionUUID->"79afed4a-014c-4576-8ed7-459e56cdd50f"],
+
+Cell[BoxData[
+ GraphicsBox[
+  NamespaceBox["NetworkGraphics",
+   DynamicModuleBox[{Typeset`graph = HoldComplete[
+     Graph[{5, 6, 7, 8, 9, 10, 11, 12, 13, 4, 3, 2, 
+      1}, {{{1, 2}, {2, 3}, {3, 3}, {3, 4}, {4, 4}, {4, 3}, {3, 4}, {4, 3}, {
+       3, 4}, {4, 4}, {4, 3}, {3, 4}, {4, 4}, {4, 5}, {5, 4}, {4, 5}, {5, 
+       5}, {5, 6}, {6, 6}, {6, 5}, {5, 6}, {6, 5}, {5, 4}, {4, 4}, {4, 5}, {5,
+        6}, {6, 5}, {5, 5}, {5, 6}, {6, 5}, {5, 5}, {5, 6}, {6, 7}, {7, 7}, {
+       7, 8}, {8, 8}, {8, 7}, {7, 6}, {6, 7}, {7, 8}, {8, 8}, {8, 9}, {9, 
+       8}, {8, 7}, {7, 6}, {6, 6}, {6, 5}, {5, 6}, {6, 5}, {5, 5}, {5, 4}, {4,
+        3}, {3, 2}, {2, 3}, {3, 2}, {2, 1}, {1, 2}, {2, 2}, {2, 3}, {3, 2}, {
+       2, 1}, {1, 10}, {10, 11}, {11, 10}, {10, 11}, {11, 12}, {12, 13}}, 
+       Null, Automatic}, {EdgeLabels -> {"EdgeTag"}, VertexLabels -> {
+         Placed[Automatic, Center]}, VertexLabelStyle -> {
+         RGBColor[0, 0, 1]}}]]}, 
+    TagBox[GraphicsGroupBox[{
+       {Hue[0.6, 0.7, 0.5], Opacity[0.7], Arrowheads[
+        Medium], {
+         ArrowBox[BezierCurveBox[{{8.074877075166981, 
+          0.0015097989685384878`}, {
+          7.5320434353649315`, -0.17762206474496847`}, {6.9888513288561445`, 
+          0.00041984190843357685`}}], 0.07149473044984396], 
+         InsetBox["1", {7.531940499005771, -0.07505698180327253}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{8.074877075166981, 
+          0.0015097989685384878`}, {
+          7.531924126400692, -0.05874343029641459}, {6.9888513288561445`, 
+          0.00041984190843357685`}}], 0.07149473044984396], 
+         InsetBox["57", {7.531889634342965, -0.024375780308766748}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[{{8.074877075166981, 0.0015097989685384878`}, {
+          9.128445507473188, 0.0031957352863799075`}}, 0.07149473044984396], 
+         InsetBox["62", {8.601661291320085, 0.0023527671274591977}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{6.9888513288561445`, 
+          0.00041984190843357685`}, {7.531684968658194, 
+          0.17955170562194045`}, {8.074877075166981, 
+          0.0015097989685384878`}}], 0.07149473044984396], 
+         InsetBox["56", {7.531787905017356, 0.07698662268024464}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{6.9888513288561445`, 
+          0.00041984190843357685`}, {7.531804277622433, 0.0606730711733866}, {
+          8.074877075166981, 0.0015097989685384878`}}], 0.07149473044984396], 
+         InsetBox["61", {7.53183876968016, 0.026305421185738753}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{6.9888513288561445`, 
+          0.00041984190843357685`}, {
+          7.204499851127873, -0.14190826863733183`}, {
+          7.222949562664949, -0.32432211429187907`}, {
+          7.159032252686736, -0.43050497213439975`}, {
+          6.819267288545474, -0.43074021591881106`}, {
+          6.755203003820753, -0.3246459689627865}, {
+          6.773400101272465, -0.14220675007985223`}, {6.9888513288561445`, 
+          0.00041984190843357685`}},
+          SplineDegree->7], 0.07149473044984396], 
+         InsetBox["58", {6.989197514827115, -0.4995800382468254}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{6.9888513288561445`, 
+          0.00041984190843357685`}, {
+          6.438126634023794, -0.18093594535464336`}, {5.88726386095719, 0.}}],
+           0.07149473044984396], 
+         InsetBox["2", {6.4380869838402575, -0.07690120179871007}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{6.9888513288561445`, 
+          0.00041984190843357685`}, {
+          6.438099107466506, -0.1087113533998055}, {5.88726386095719, 0.}}], 
+          0.07149473044984396], 
+         InsetBox["54", {6.438075228266822, -0.046056752697539505}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{6.9888513288561445`, 
+          0.00041984190843357685`}, {
+          6.438071447750531, -0.03613737767095173}, {5.88726386095719, 0.}}], 
+          0.07149473044984396], 
+         InsetBox["59", {6.4380634726933845, -0.015212303596368491}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{5.88726386095719, 0.}, {6.437988555789537, 
+          0.1813557872630771}, {6.9888513288561445`, 
+          0.00041984190843357685`}}], 0.07149473044984396], 
+         InsetBox["53", {6.438028205973076, 0.07732104370714366}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{5.88726386095719, 0.}, {6.438016082346831, 
+          0.10913119530823945`}, {6.9888513288561445`, 
+          0.00041984190843357685`}}], 0.07149473044984396], 
+         InsetBox["55", {6.438039961546513, 0.04647659460597309}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{5.88726386095719, 0.}, {
+          6.4380437420628045`, 0.036557219579385326`}, {6.9888513288561445`, 
+          0.00041984190843357685`}}], 0.07149473044984396], 
+         InsetBox["60", {6.438051717119949, 0.015632145504802075}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{5.88726386095719, 0.}, {
+          6.102831724266805, -0.14246043563299}, {
+          6.1211718191123285`, -0.324882051017225}, {
+          6.057192923488339, -0.43102518314725247`}, {
+          5.717433267918442, -0.43106399115206206`}, {
+          5.653430126216614, -0.32493547737780076`}, {
+          5.671728547484859, -0.14250967707141182`}, {5.88726386095719, 0.}},
+          SplineDegree->7], 0.07149473044984396], 
+         InsetBox["3", {5.887320971923604, -0.4999999967383373}, ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{5.88726386095719, 0.}, {
+          5.33634696895091, -0.1810931630384176}, {4.785485401438974, 
+          0.00016822015004531532`}}], 0.07149473044984396], 
+         InsetBox["4", {5.336362855787579, -0.07704038209125252}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{5.88726386095719, 0.}, {
+          5.336354840086963, -0.12954019418179516`}, {4.785485401438974, 
+          0.00016822015004531532`}}], 0.07149473044984396], 
+         InsetBox["7", {5.33636622019058, -0.05500481290088821}, ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{5.88726386095719, 0.}, {
+          5.3363627432377045`, -0.07777754139942925}, {4.785485401438974, 
+          0.00016822015004531532`}}], 0.07149473044984396], 
+         InsetBox["9", {5.33636958459358, -0.03296924371052379}, ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{5.88726386095719, 0.}, {
+          5.336370666292052, -0.025884526450495972`}, {4.785485401438974, 
+          0.00016822015004531532`}}], 0.07149473044984396], 
+         InsetBox["12", {5.336372948996582, -0.010933674520159364}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{4.785485401438974, 
+          0.00016822015004531532`}, {5.3364022934452535`, 
+          0.18126138318846222`}, {5.88726386095719, 0.}}], 
+          0.07149473044984396], 
+         InsetBox["6", {5.336386406608585, 0.07720860224129777}, ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{4.785485401438974, 
+          0.00016822015004531532`}, {5.336394422309197, 0.1297084143318389}, {
+          5.88726386095719, 0.}}], 0.07149473044984396], 
+         InsetBox["8", {5.3363830422055845, 0.05517303305093346}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{4.785485401438974, 
+          0.00016822015004531532`}, {5.336386519158462, 
+          0.07794576154947466}, {5.88726386095719, 0.}}], 
+          0.07149473044984396], 
+         InsetBox["11", {5.336379677802583, 0.03313746386056904}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{4.785485401438974, 
+          0.00016822015004531532`}, {5.3363785961041135`, 
+          0.026052746600541965`}, {5.88726386095719, 0.}}], 
+          0.07149473044984396], 
+         InsetBox["52", {5.336376313399582, 0.011101894670205503}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{4.785485401438974, 
+          0.00016822015004531532`}, {
+          5.204274858903554, -0.04817271125925689}, {
+          5.243897996407438, -0.09326491915748225}, {
+          5.255508626279009, -0.13181929158270422`}, {
+          5.211047267666312, -0.2390798376383809}, {
+          5.175565379419369, -0.2581135436765852}, {
+          5.115660586873959, -0.26194969655152106`}, {4.785485401438974, 
+          0.00016822015004531532`}},
+          SplineDegree->7], 0.07149473044984396], 
+         InsetBox["5", {5.247375540807104, -0.19129326201931734}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{4.785485401438974, 
+          0.00016822015004531532`}, {
+          5.047361637420543, -0.33019868551866993`}, {
+          5.043481649361045, -0.3901006548639813}, {
+          5.024421984026142, -0.4255686054171052}, {
+          4.9171289314363, -0.46995146264601884`}, {
+          4.87858306558253, -0.45831262315487853`}, {
+          4.833519864570022, -0.4186564993743733}, {4.785485401438974, 
+          0.00016822015004531532`}},
+          SplineDegree->7], 0.07149473044984396], 
+         InsetBox["10", {4.976608837454093, -0.46186190030291263}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{4.785485401438974, 
+          0.00016822015004531532`}, {
+          4.736965901082093, -0.4186005864940438}, {
+          4.691856801833786, -0.4582044929149361}, {
+          4.653297482098892, -0.46979868200687097`}, {
+          4.546055904278703, -0.42529159115063303`}, {
+          4.52703732957658, -0.3898015900881211}, {
+          4.523226720671011, -0.3298951672391706}, {4.785485401438974, 
+          0.00016822015004531532`}},
+          SplineDegree->7], 0.07149473044984396], 
+         InsetBox["13", {4.593826985046175, -0.46164023735783166}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{4.785485401438974, 
+          0.00016822015004531532`}, {
+          4.455006860827925, -0.26156712237860047`}, {
+          4.395106551369272, -0.25766159225503366`}, {
+          4.3596467311509075`, -0.23858680499020235`}, {
+          4.315309628103269, -0.13127483714321952`}, {
+          4.326964902633203, -0.09273393763699089}, {
+          4.3666402379207785`, -0.047687650236063917`}, {4.785485401438974, 
+          0.00016822015004531532`}},
+          SplineDegree->7], 0.07149473044984396], 
+         InsetBox["24", {4.323373827263486, -0.1907581871723899}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{4.785485401438974, 
+          0.00016822015004531532`}, {
+          4.242491957553838, -0.17780744748025754`}, {3.699857516101869, 
+          0.0012598061447634916`}}], 0.07149473044984396], 
+         InsetBox["14", {4.242595047750791, -0.075279938826193}, ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{4.785485401438974, 
+          0.00016822015004531532`}, {
+          4.2425635264081825`, -0.10662923120768325`}, {3.699857516101869, 
+          0.0012598061447634916`}}], 0.07149473044984396], 
+         InsetBox["16", {4.242625612158644, -0.04488235803675422}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{4.785485401438974, 
+          0.00016822015004531532`}, {
+          4.24263544147414, -0.035106692964493987`}, {3.699857516101869, 
+          0.0012598061447634916`}}], 0.07149473044984396], 
+         InsetBox["25", {4.242656176566495, -0.014484777247314895}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.699857516101869, 
+          0.0012598061447634916`}, {4.242850959987006, 
+          0.17923547377506396`}, {4.785485401438974, 
+          0.00016822015004531532`}}], 0.07149473044984396], 
+         InsetBox["15", {4.242747869790051, 0.07670796512100175}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.699857516101869, 
+          0.0012598061447634916`}, {4.2427793911326575`, 
+          0.10805725750249226`}, {4.785485401438974, 
+          0.00016822015004531532`}}], 0.07149473044984396], 
+         InsetBox["23", {4.2427173053822, 0.04631038433156298}, ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.699857516101869, 
+          0.0012598061447634916`}, {4.242707476066709, 0.03653471925930227}, {
+          4.785485401438974, 0.00016822015004531532`}}], 0.07149473044984396],
+          InsetBox["51", {4.242686740974348, 0.015912803542123655}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.699857516101869, 
+          0.0012598061447634916`}, {
+          4.118613804009788, -0.04743336083860762}, {
+          4.158195519540383, -0.09255386448454411}, {
+          4.169773296913762, -0.13111385734294276`}, {
+          4.12522964772365, -0.23832770914088441`}, {
+          4.08973621547617, -0.2573312415872704}, {
+          4.029834472393532, -0.2611198071825308}, {3.699857516101869, 
+          0.0012598061447634916`}},
+          SplineDegree->7], 0.07149473044984396], 
+         InsetBox["17", {4.161592653730671, -0.19057518200627965}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.699857516101869, 
+          0.0012598061447634916`}, {
+          3.9614902889363504`, -0.3293096197739553}, {
+          3.9575662785267727`, -0.38920264270579075`}, {
+          3.9384825341451095`, -0.42465301193549904`}, {
+          3.8311682308810804`, -0.46895410690479766`}, {
+          3.792634517183293, -0.45728916426437877`}, {
+          3.747603634163588, -0.4176055199247586}, {3.699857516101869, 
+          0.0012598061447634916`}},
+          SplineDegree->7], 0.07149473044984396], 
+         InsetBox["28", {3.8906479022294613, -0.4609079432290802}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.699857516101869, 
+          0.0012598061447634916`}, {
+          3.6510595341124077`, -0.4174842805323464}, {
+          3.6059291244033047`, -0.4570547009634755}, {
+          3.5673662347844974`, -0.4686228262392062}, {
+          3.46016353581548, -0.42405234234817085`}, {
+          3.441168888125822, -0.38855415454522696`}, {
+          3.4373953163176836`, -0.328651465044532}, {3.699857516101869, 
+          0.0012598061447634916`}},
+          SplineDegree->7], 0.07149473044984396], 
+         InsetBox["31", {3.507906959634644, -0.46042729988260045}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.699857516101869, 
+          0.0012598061447634916`}, {
+          3.3692226127105953`, -0.26029021551980036`}, {
+          3.3093305738519554`, -0.25635121374739783`}, {
+          3.273884982477505, -0.23725859658099596`}, {
+          3.229610750135733, -0.1299332079207649}, {
+          3.2412853375679074`, -0.0914024152162822}, {
+          3.2809802520914797`, -0.04638146659706577}, {3.699857516101869, 
+          0.0012598061447634916`}},
+          SplineDegree->7], 0.07149473044984396], 
+         InsetBox["50", {3.2376420255373572, -0.18941489139585743}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.699857516101869, 
+          0.0012598061447634916`}, {
+          3.1732338077154387`, -0.171058485250025}, {2.6471315436332072`, 
+          0.0028453143388246184`}}], 0.07149473044984396], 
+         InsetBox["18", {3.173383544293954, -0.07163825783101224}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.699857516101869, 
+          0.0012598061447634916`}, {
+          3.173280977129133, -0.13973952576452164`}, {2.6471315436332072`, 
+          0.0028453143388246184`}}], 0.07149473044984396], 
+         InsetBox["21", {3.173403723489151, -0.058239927272320136}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.699857516101869, 
+          0.0012598061447634916`}, {
+          3.1733282844929693`, -0.1083289718562402}, {2.6471315436332072`, 
+          0.0028453143388246184`}}], 0.07149473044984396], 
+         InsetBox["26", {3.1734239026843483, -0.04484159671362814}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.699857516101869, 
+          0.0012598061447634916`}, {
+          3.1733757022296936`, -0.07684513393445117}, {2.6471315436332072`, 
+          0.0028453143388246184`}}], 0.07149473044984396], 
+         InsetBox["29", {3.1734440818795453, -0.03144326615493609}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.699857516101869, 
+          0.0012598061447634916`}, {3.17342320054535, -0.04530779421510488}, {
+          2.6471315436332072`, 0.0028453143388246184`}}], 
+          0.07149473044984396], 
+         InsetBox["32", {3.1734642610747423, -0.018044935596243983}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.699857516101869, 
+          0.0012598061447634916`}, {
+          3.1734707479330075`, -0.013737872220183956`}, {2.6471315436332072`, 
+          0.0028453143388246184`}}], 0.07149473044984396], 
+         InsetBox["48", {3.1734844402699394, -0.004646605037553094}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{2.6471315436332072`, 
+          0.0028453143388246184`}, {3.173755252019639, 0.1751636057336136}, {
+          3.699857516101869, 0.0012598061447634916`}}], 0.07149473044984396], 
+         InsetBox["20", {3.173605515441122, 0.07574337831460037}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{2.6471315436332072`, 
+          0.0028453143388246184`}, {3.1737080826059443`, 
+          0.1438446462481097}, {3.699857516101869, 0.0012598061447634916`}}], 
+          0.07149473044984396], 
+         InsetBox["22", {3.1735853362459254, 0.06234504775590827}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{2.6471315436332072`, 
+          0.0028453143388246184`}, {3.173660775242107, 
+          0.11243409233982826`}, {3.699857516101869, 
+          0.0012598061447634916`}}], 0.07149473044984396], 
+         InsetBox["27", {3.1735651570507284, 0.04894671719721627}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{2.6471315436332072`, 
+          0.0028453143388246184`}, {3.1736133575053835`, 
+          0.08095025441803917}, {3.699857516101869, 0.0012598061447634916`}}],
+           0.07149473044984396], 
+         InsetBox["30", {3.1735449778555314, 0.03554838663852433}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{2.6471315436332072`, 
+          0.0028453143388246184`}, {3.173565859189727, 
+          0.049412914698692814`}, {3.699857516101869, 
+          0.0012598061447634916`}}], 0.07149473044984396], 
+         InsetBox["47", {3.173524798660334, 0.022150056079832003}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{2.6471315436332072`, 
+          0.0028453143388246184`}, {3.1735183118020673`, 
+          0.01784299270377156}, {3.699857516101869, 0.0012598061447634916`}}],
+           0.07149473044984396], 
+         InsetBox["49", {3.173504619465137, 0.008751725521140674}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{2.6471315436332072`, 
+          0.0028453143388246184`}, {
+          2.9967414184324896`, -0.08579600578424784}, {
+          3.0503728136445405`, -0.18111343157972312`}, {
+          3.0513059655077877`, -0.2546330397541433}, {
+          2.9032976228887315`, -0.40216210036234756`}, {
+          2.829781428061514, -0.4009904960576828}, {
+          2.7346384545139073`, -0.34705022541332503`}, {2.6471315436332072`, 
+          0.0028453143388246184`}},
+          SplineDegree->7], 0.07149473044984396], 
+         InsetBox["19", {3.0001111017518376, -0.3512809788820772}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{2.6471315436332072`, 
+          0.0028453143388246184`}, {
+          2.5584093733836966`, -0.34674405148420473`}, {
+          2.4630795470772906`, -0.4003534016859893}, {
+          2.3895597250636285`, -0.4012695510185821}, {
+          2.2420648975369084`, -0.25322709406233573`}, {
+          2.243253503526555, -0.17971117215203436`}, {
+          2.2972157759598426`, -0.0845806756406487}, {2.6471315436332072`, 
+          0.0028453143388246184`}},
+          SplineDegree->7], 0.07149473044984396], 
+         InsetBox["46", {2.2929236280958785, -0.3500523373545532}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{2.6471315436332072`, 
+          0.0028453143388246184`}, {
+          2.1483003895983637`, -0.1601234941376655}, {1.6501147497336053`, 
+          0.004808070471775377}}], 0.07149473044984396], 
+         InsetBox["33", {2.1484857537540996, -0.06596448316767217}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{2.6471315436332072`, 
+          0.0028453143388246184`}, {
+          2.1485152369623486`, -0.050987964539327815`}, {1.6501147497336053`, 
+          0.004808070471775377}}], 0.07149473044984396], 
+         InsetBox["39", {2.148577349040304, -0.019437032785690866}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{1.6501147497336053`, 
+          0.004808070471775377}, {2.1489459037684444`, 
+          0.16777687894826593`}, {2.6471315436332072`, 
+          0.0028453143388246184`}}], 0.07149473044984396], 
+         InsetBox["38", {2.148760539612713, 0.07361786797827224}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{1.6501147497336053`, 
+          0.004808070471775377}, {2.1487310564044604`, 0.05864134934992752}, {
+          2.6471315436332072`, 0.0028453143388246184`}}], 
+          0.07149473044984396], 
+         InsetBox["45", {2.1486689443265083, 0.027090417596290828}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{1.6501147497336053`, 
+          0.004808070471775377}, {1.8653551671606203`, -0.1381566544117202}, {
+          1.8832704688855453`, -0.320617231585422}, {
+          1.8190467893885482`, -0.4266098287184153}, {
+          1.4792932747278618`, -0.42586519482399254`}, {
+          1.415534815520022, -0.31959210070053984`}, {
+          1.4342497348143626`, -0.13721180556353263`}, {1.6501147497336053`, 
+          0.004808070471775377}},
+          SplineDegree->7], 0.07149473044984396], 
+         InsetBox["34", {1.649018908080946, -0.49519072865785463}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{1.6501147497336053`, 
+          0.004808070471775377}, {
+          1.1963687819795925`, -0.14320735029351295`}, {0.7433429416211252, 
+          0.0069976962424032575`}}], 0.07149473044984396], 
+         InsetBox["35", {1.1965755718734212, -0.05757114321078441}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{1.6501147497336053`, 
+          0.004808070471775377}, {
+          1.1966084629654379`, -0.043950224326622524`}, {0.7433429416211252, 
+          0.0069976962424032575`}}], 0.07149473044984396], 
+         InsetBox["40", {1.196677754409384, -0.01525512549886865}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{0.7433429416211252, 
+          0.0069976962424032575`}, {1.1970889093751398`, 
+          0.15501311700769133`}, {1.6501147497336053`, 
+          0.004808070471775377}}], 0.07149473044984396], 
+         InsetBox["37", {1.1968821194813093, 0.06937690992496301}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{0.7433429416211252, 
+          0.0069976962424032575`}, {1.1968492283892922`, 
+          0.05575599104080107}, {1.6501147497336053`, 0.004808070471775377}}],
+           0.07149473044984396], 
+         InsetBox["44", {1.1967799369453465, 0.027060892213047305}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{0.7433429416211252, 
+          0.0069976962424032575`}, {
+          1.0928739743184956`, -0.08196026326614028}, {
+          1.146418674995053, -0.17732498570961144`}, {
+          1.1472855817440135`, -0.25084456099901264`}, {
+          0.9991464916944706, -0.3982390615901892}, {
+          0.9256322180392831, -0.39700170675202906`}, {
+          0.8305385136358149, -0.3429771508529915}, {0.7433429416211252, 
+          0.0069976962424032575`}},
+          SplineDegree->7], 0.07149473044984396], 
+         InsetBox["36", {1.0960044440250027, -0.3474453382811146}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{0.7433429416211252, 
+          0.0069976962424032575`}, {
+          0.654311774197688, -0.34251469639287047`}, {
+          0.558935838817891, -0.39603942159245664`}, {
+          0.4854160835660568, -0.3968909295229658}, {
+          0.33805261419103416`, -0.24872097069532206`}, {
+          0.3393053666910523, -0.1752069578187349}, {
+          0.3933498389423419, -0.0801245710357876}, {0.7433429416211252, 
+          0.0069976962424032575`}},
+          SplineDegree->7], 0.07149473044984396], 
+         InsetBox["41", {0.38882604932395365, -0.3455895597325618}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{0.7433429416211252, 
+          0.0069976962424032575`}, {
+          0.37132509656961993`, -0.11418498389008158`}, {0., 
+          0.00910407344438034}}], 0.07149473044984396], 
+         InsetBox["42", {0.3715240244064242, -0.04398312107008703}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{0., 0.00910407344438034}, {
+          0.37201784505150526`, 0.13028675357686553`}, {0.7433429416211252, 
+          0.0069976962424032575`}}], 0.07149473044984396], 
+         InsetBox["43", {0.37181891721470106, 0.06008489075687065}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{9.128445507473188, 
+          0.0031957352863799075`}, {9.626906431889187, 
+          0.16820457902396752`}, {10.126005001708869`, 
+          0.005134565578099363}}], 0.07149473044984396], 
+         InsetBox["63", {9.627089536470608, 0.07399431502873732}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[{{9.128445507473188, 0.0031957352863799075`}, {
+          10.126005001708869`, 0.005134565578099363}}, 0.07149473044984396], 
+         InsetBox["65", {9.627225254591028, 0.004165150432239636}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{10.126005001708869`, 
+          0.005134565578099363}, {9.62754407729287, -0.15987427815948851`}, {
+          9.128445507473188, 0.0031957352863799075`}}], 0.07149473044984396], 
+         InsetBox["64", {9.627360972711449, -0.06566401416425804}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[{{10.126005001708869`, 0.005134565578099363}, {
+          11.032905565927894`, 0.006946180545286966}}, 0.07149473044984396], 
+         InsetBox["66", {10.579455283818382, 0.006040373061693164}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[{{11.032905565927894`, 0.006946180545286966}, {
+          11.775996852952975`, 0.008578993323287968}}, 0.07149473044984396], 
+         InsetBox["67", {11.404451209440435, 0.007762586934287467}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}}, 
+       {Hue[0.6, 0.2, 0.8], EdgeForm[{GrayLevel[0], Opacity[
+        0.7]}], {
+         DiskBox[{8.074877075166981, 0.0015097989685384878}, 
+          0.07149473044984396], InsetBox[
+          StyleBox["5",
+           StripOnInput->False,
+           LineColor->RGBColor[0, 0, 1],
+           FrontFaceColor->RGBColor[0, 0, 1],
+           BackFaceColor->RGBColor[0, 0, 1],
+           GraphicsColor->RGBColor[0, 0, 1],
+           FontColor->RGBColor[0, 0, 1]], {8.074877075166981, 0.0015097989685384878},
+          
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{6.9888513288561445, 0.00041984190843357685}, 
+          0.07149473044984396], InsetBox[
+          StyleBox["6",
+           StripOnInput->False,
+           LineColor->RGBColor[0, 0, 1],
+           FrontFaceColor->RGBColor[0, 0, 1],
+           BackFaceColor->RGBColor[0, 0, 1],
+           GraphicsColor->RGBColor[0, 0, 1],
+           FontColor->RGBColor[0, 0, 1]], {6.9888513288561445, 0.00041984190843357685},
+          
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{5.88726386095719, 0.}, 0.07149473044984396], InsetBox[
+          StyleBox["7",
+           StripOnInput->False,
+           LineColor->RGBColor[0, 0, 1],
+           FrontFaceColor->RGBColor[0, 0, 1],
+           BackFaceColor->RGBColor[0, 0, 1],
+           GraphicsColor->RGBColor[0, 0, 1],
+           FontColor->RGBColor[0, 0, 1]], {5.88726386095719, 0.},
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{4.785485401438974, 0.00016822015004531532}, 
+          0.07149473044984396], InsetBox[
+          StyleBox["8",
+           StripOnInput->False,
+           LineColor->RGBColor[0, 0, 1],
+           FrontFaceColor->RGBColor[0, 0, 1],
+           BackFaceColor->RGBColor[0, 0, 1],
+           GraphicsColor->RGBColor[0, 0, 1],
+           FontColor->RGBColor[0, 0, 1]], {4.785485401438974, 0.00016822015004531532},
+          
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{3.699857516101869, 0.0012598061447634916}, 
+          0.07149473044984396], InsetBox[
+          StyleBox["9",
+           StripOnInput->False,
+           LineColor->RGBColor[0, 0, 1],
+           FrontFaceColor->RGBColor[0, 0, 1],
+           BackFaceColor->RGBColor[0, 0, 1],
+           GraphicsColor->RGBColor[0, 0, 1],
+           FontColor->RGBColor[0, 0, 1]], {3.699857516101869, 0.0012598061447634916},
+          
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{2.6471315436332072, 0.0028453143388246184}, 
+          0.07149473044984396], InsetBox[
+          StyleBox["10",
+           StripOnInput->False,
+           LineColor->RGBColor[0, 0, 1],
+           FrontFaceColor->RGBColor[0, 0, 1],
+           BackFaceColor->RGBColor[0, 0, 1],
+           GraphicsColor->RGBColor[0, 0, 1],
+           FontColor->RGBColor[0, 0, 1]], {2.6471315436332072, 0.0028453143388246184},
+          
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{1.6501147497336053, 0.004808070471775377}, 
+          0.07149473044984396], InsetBox[
+          StyleBox["11",
+           StripOnInput->False,
+           LineColor->RGBColor[0, 0, 1],
+           FrontFaceColor->RGBColor[0, 0, 1],
+           BackFaceColor->RGBColor[0, 0, 1],
+           GraphicsColor->RGBColor[0, 0, 1],
+           FontColor->RGBColor[0, 0, 1]], {1.6501147497336053, 0.004808070471775377},
+          
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{0.7433429416211252, 0.0069976962424032575}, 
+          0.07149473044984396], InsetBox[
+          StyleBox["12",
+           StripOnInput->False,
+           LineColor->RGBColor[0, 0, 1],
+           FrontFaceColor->RGBColor[0, 0, 1],
+           BackFaceColor->RGBColor[0, 0, 1],
+           GraphicsColor->RGBColor[0, 0, 1],
+           FontColor->RGBColor[0, 0, 1]], {0.7433429416211252, 0.0069976962424032575},
+          
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{0., 0.00910407344438034}, 0.07149473044984396], InsetBox[
+          StyleBox["13",
+           StripOnInput->False,
+           LineColor->RGBColor[0, 0, 1],
+           FrontFaceColor->RGBColor[0, 0, 1],
+           BackFaceColor->RGBColor[0, 0, 1],
+           GraphicsColor->RGBColor[0, 0, 1],
+           FontColor->RGBColor[0, 0, 1]], {0., 0.00910407344438034},
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{9.128445507473188, 0.0031957352863799075}, 
+          0.07149473044984396], InsetBox[
+          StyleBox["4",
+           StripOnInput->False,
+           LineColor->RGBColor[0, 0, 1],
+           FrontFaceColor->RGBColor[0, 0, 1],
+           BackFaceColor->RGBColor[0, 0, 1],
+           GraphicsColor->RGBColor[0, 0, 1],
+           FontColor->RGBColor[0, 0, 1]], {9.128445507473188, 0.0031957352863799075},
+          
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{10.126005001708869, 0.005134565578099363}, 
+          0.07149473044984396], InsetBox[
+          StyleBox["3",
+           StripOnInput->False,
+           LineColor->RGBColor[0, 0, 1],
+           FrontFaceColor->RGBColor[0, 0, 1],
+           BackFaceColor->RGBColor[0, 0, 1],
+           GraphicsColor->RGBColor[0, 0, 1],
+           FontColor->RGBColor[0, 0, 1]], {10.126005001708869, 0.005134565578099363},
+          
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{11.032905565927894, 0.006946180545286966}, 
+          0.07149473044984396], InsetBox[
+          StyleBox["2",
+           StripOnInput->False,
+           LineColor->RGBColor[0, 0, 1],
+           FrontFaceColor->RGBColor[0, 0, 1],
+           BackFaceColor->RGBColor[0, 0, 1],
+           GraphicsColor->RGBColor[0, 0, 1],
+           FontColor->RGBColor[0, 0, 1]], {11.032905565927894, 0.006946180545286966},
+          
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{11.775996852952975, 0.008578993323287968}, 
+          0.07149473044984396], InsetBox[
+          StyleBox["1",
+           StripOnInput->False,
+           LineColor->RGBColor[0, 0, 1],
+           FrontFaceColor->RGBColor[0, 0, 1],
+           BackFaceColor->RGBColor[0, 0, 1],
+           GraphicsColor->RGBColor[0, 0, 1],
+           FontColor->RGBColor[0, 0, 1]], {11.775996852952975, 0.008578993323287968},
+          
+          BaseStyle->"Graphics"]}}}],
+     MouseAppearanceTag["NetworkGraphics"]],
+    AllowKernelInitialization->False]],
+  DefaultBaseStyle->{
+   "NetworkGraphics", FrontEnd`GraphicsHighlightColor -> Hue[0.8, 1., 0.6]},
+  FormatType->TraditionalForm,
+  FrameTicks->None,
+  ImageSize->{Automatic, 623.7308472922758}]], "Output",
+ CellChangeTimes->{3.8082505079551373`*^9},
+ CellLabel->
+  "Out[111]=",ExpressionUUID->"712ef108-fbbf-40a3-878c-a3ec46c0e8b6"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Graph", "[", 
+  RowBox[{
+   RowBox[{"DirectedEdge", "@@@", 
+    RowBox[{"Partition", "[", 
+     RowBox[{
+      RowBox[{"n2b", "[", 
+       RowBox[{"ftList", "[", "7", "]"}], "]"}], ",", "2", ",", "1"}], 
+     "]"}]}], ",", 
+   RowBox[{"VertexLabels", "\[Rule]", "All"}], ",", 
+   RowBox[{"EdgeLabels", "\[Rule]", "\"\<Index\>\""}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.808248550041037*^9, 3.808248611353273*^9}, {
+  3.80824871883985*^9, 3.8082487376076927`*^9}, {3.808248833199874*^9, 
+  3.808248840876802*^9}, {3.808248910642726*^9, 3.808248927469816*^9}},
+ CellLabel->"In[96]:=",ExpressionUUID->"4f93f8a3-3cda-477c-90ed-d81c68ba0a16"],
+
+Cell[BoxData[
+ GraphicsBox[
+  NamespaceBox["NetworkGraphics",
+   DynamicModuleBox[{Typeset`graph = HoldComplete[
+     Graph[{3, 4, 5, 2, 
+      1}, {{{1, 2}, {2, 3}, {3, 3}, {3, 2}, {2, 3}, {3, 2}, {2, 1}, {1, 2}, {
+       2, 1}, {1, 4}, {4, 5}}, Null}, {
+      EdgeLabels -> {"Index"}, VertexLabels -> {All}}]]}, 
+    TagBox[GraphicsGroupBox[{
+       {Hue[0.6, 0.7, 0.5], Opacity[0.7], Arrowheads[
+        Medium], {
+         ArrowBox[BezierCurveBox[{{1.9930184697232902`, 
+          2.8848602942240284`*^-7}, {2.5257945413668956`, 
+          0.17522041014762335`}, {3.0585705720885166`, 
+          1.6405825880176804`*^-7}}], 0.03694045577660657], 
+         InsetBox["1", {2.5257945296158475, 0.07458887343770998}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{1.9930184697232902`, 
+          2.8848602942240284`*^-7}, {2.525794527746802, 
+          0.058582863300082305`}, {3.0585705720885166`, 
+          1.6405825880176804`*^-7}}], 0.03694045577660657], 
+         InsetBox["1", {2.525794523809218, 0.0248631086606661}, ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[{{1.9930184697232902`, 2.8848602942240284`*^-7}, {
+          0.9302388472042427, 1.633726479266757*^-7}}, 0.03694045577660657], 
+         InsetBox["10", {1.4616286584637663, 2.2592933867453929*^-7}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.0585705720885166`, 
+          1.6405825880176804`*^-7}, {
+          2.525794500444912, -0.17521995760333567`}, {1.9930184697232902`, 
+          2.8848602942240284`*^-7}}], 0.03694045577660657], 
+         InsetBox["7", {2.5257945121959593, -0.07458842089342183}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.0585705720885166`, 
+          1.6405825880176804`*^-7}, {
+          2.525794514065006, -0.0585824107557941}, {1.9930184697232902`, 
+          2.8848602942240284`*^-7}}], 0.03694045577660657], 
+         InsetBox["7", {2.5257945180025887, -0.024862656116377835}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.0585705720885166`, 
+          1.6405825880176804`*^-7}, {3.5241821049648467`, 
+          0.15313108988312957`}, {3.989793583885464, 0.}}], 
+          0.03694045577660657], 
+         InsetBox["2", {3.5241820894710685, 0.0651856928549158}, ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.0585705720885166`, 
+          1.6405825880176804`*^-7}, {3.5241820870067233`, 
+          0.05119748436268961}, {3.989793583885464, 0.}}], 
+          0.03694045577660657], 
+         InsetBox["2", {3.5241820818150167, 0.021728618971058267}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.989793583885464, 0.}, {
+          3.5241820510091353`, -0.1531309258248716}, {3.0585705720885166`, 
+          1.6405825880176804`*^-7}}], 0.03694045577660657], 
+         InsetBox["4", {3.524182066502912, -0.06518552879665698}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.989793583885464, 0.}, {
+          3.5241820689672605`, -0.05119732030443055}, {3.0585705720885166`, 
+          1.6405825880176804`*^-7}}], 0.03694045577660657], 
+         InsetBox["4", {3.5241820741589645, -0.02172845491279951}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[BezierCurveBox[{{3.989793583885464, 0.}, {4.078272872964521,
+           0.19078351679746236`}, {4.27715136043772, 0.24717972422063048`}, {
+          4.404321974525409, 0.18822262304146742`}, {
+          4.404321908205125, -0.1882227691005729}, {
+          4.277151273343903, -0.24717982547115455`}, {
+          4.078272805741926, -0.19078354797313643`}, {3.989793583885464, 0.}},
+          
+          SplineDegree->7], 0.03694045577660657], 
+         InsetBox["3", {4.489793583885457, -8.808752318843626*^-8}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}, {
+         ArrowBox[{{0.9302388472042427, 1.633726479266757*^-7}, {0., 
+          1.9015049784454637`*^-10}}, 0.03694045577660657], 
+         InsetBox["11", {0.46511942360212133, 8.178139921226013*^-8}, 
+          ImageScaled[{0.5, 0.5}],
+          BaseStyle->"Graphics"]}}, 
+       {Hue[0.6, 0.2, 0.8], EdgeForm[{GrayLevel[0], Opacity[
+        0.7]}], {
+         DiskBox[{1.9930184697232902, 2.8848602942240284*^-7}, 
+          0.03694045577660657], 
+         InsetBox["3", 
+          Offset[{2, 2}, {2.029958925499897, 0.03694074426263599}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{3.0585705720885166, 1.6405825880176804*^-7}, 
+          0.03694045577660657], 
+         InsetBox["4", 
+          Offset[{2, 2}, {3.095511027865123, 0.03694061983486537}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{3.989793583885464, 0.}, 0.03694045577660657], 
+         InsetBox["5", 
+          Offset[{2, 2}, {4.02673403966207, 0.03694045577660657}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{0.9302388472042427, 1.633726479266757*^-7}, 
+          0.03694045577660657], 
+         InsetBox["2", 
+          Offset[{2, 2}, {0.9671793029808492, 0.03694061914925449}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{0., 1.9015049784454637*^-10}, 0.03694045577660657], 
+         InsetBox["1", 
+          Offset[{2, 2}, {0.03694045577660657, 0.03694045596675707}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}}}],
+     MouseAppearanceTag["NetworkGraphics"]],
+    AllowKernelInitialization->False]],
+  DefaultBaseStyle->{
+   "NetworkGraphics", FrontEnd`GraphicsHighlightColor -> Hue[0.8, 1., 0.6]},
+  FormatType->TraditionalForm,
+  FrameTicks->None,
+  ImageSize->{Automatic, 198.02865970477617`}]], "Output",
+ CellChangeTimes->{{3.808248562288085*^9, 3.808248571223268*^9}, 
+   3.8082486119502907`*^9, {3.808248725602882*^9, 3.8082487382799273`*^9}, 
+   3.8082488428827353`*^9, 3.808248928259685*^9},
+ CellLabel->"Out[96]=",ExpressionUUID->"d7608601-a19e-4dd7-a6b0-40d588628086"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"n", "=", "6"}], "}"}], ",", 
+   RowBox[{"Solve", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{"3", "x"}], "+", "1"}], "\[GreaterEqual]", " ", 
+       RowBox[{"2", "^", "n"}]}], " ", "&&", " ", 
+      RowBox[{"x", ">=", " ", 
+       RowBox[{"2", "^", 
+        RowBox[{"(", 
+         RowBox[{"n", "-", "1"}], ")"}]}]}]}], ",", "x", ",", "Integers"}], 
+    "]"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.808253929982913*^9, 3.8082539410697823`*^9}, {
+  3.8082542556845293`*^9, 3.808254350936977*^9}, {3.8082543878111553`*^9, 
+  3.8082544055062838`*^9}, {3.8082544372773247`*^9, 3.8082544580241423`*^9}, {
+  3.808254611431712*^9, 3.808254670328154*^9}, {3.808254799074471*^9, 
+  3.808254847399227*^9}, {3.808256302972857*^9, 3.808256348690545*^9}, {
+  3.8082566993566217`*^9, 3.8082567015189257`*^9}, {3.808256740825169*^9, 
+  3.808256747227826*^9}},
+ CellLabel->
+  "In[136]:=",ExpressionUUID->"93763770-b771-4677-9525-ba9f8b9a219d"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "Solve", "nsmet", 
+   "\"This system cannot be solved with the methods available to Solve.\"", 2,
+    136, 9, 32726603342031504254, "Local"},
+  "MessageTemplate"]], "Message", "MSG",
+ CellChangeTimes->{{3.8082567419061127`*^9, 3.808256748021783*^9}},
+ CellLabel->
+  "During evaluation of \
+In[136]:=",ExpressionUUID->"412a917f-933a-42b9-bd72-c42da53d5ca7"],
+
+Cell[BoxData[
+ RowBox[{"Solve", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"1", "+", 
+      RowBox[{"3", " ", "x"}]}], "\[GreaterEqual]", "64"}], "&&", 
+    RowBox[{"x", "\[GreaterEqual]", "32"}]}], ",", "x", ",", 
+   TemplateBox[{},
+    "Integers"]}], "]"}]], "Output",
+ CellChangeTimes->{
+  3.808254352056047*^9, 3.808254406566689*^9, 3.8082544448586273`*^9, {
+   3.8082546222165833`*^9, 3.808254670950626*^9}, {3.8082548003403788`*^9, 
+   3.808254848372374*^9}, {3.8082563062630873`*^9, 3.8082563497906*^9}, 
+   3.808256702554265*^9, {3.8082567419137707`*^9, 3.808256748028157*^9}},
+ CellLabel->
+  "Out[136]=",ExpressionUUID->"e16005f9-36ce-4b1c-9665-401f863c1dbb"]
+}, Open  ]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.808253935436473*^9, 
+  3.808253938209383*^9}},ExpressionUUID->"4f3f5871-f929-4133-b40e-\
+f51706a9318e"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Reduce", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"3", "x"}], "+", "1"}], "\[GreaterEqual]", " ", 
+     RowBox[{"2", "^", "n"}]}], " ", "&&", " ", 
+    RowBox[{"x", ">=", " ", 
+     RowBox[{"2", "^", 
+      RowBox[{"(", 
+       RowBox[{"n", "-", "1"}], ")"}]}]}], "&&", " ", 
+    RowBox[{"x", "<", 
+     RowBox[{"2", "^", "n"}]}]}], " ", ",", 
+   RowBox[{"{", "x", "}"}], ",", "Integers"}], "]"}]], "Input",
+ CellChangeTimes->{{3.808256406694421*^9, 3.8082564115974607`*^9}, {
+  3.808256447697983*^9, 3.8082564710616302`*^9}, {3.8082565651946373`*^9, 
+  3.808256594352034*^9}},
+ CellLabel->
+  "In[133]:=",ExpressionUUID->"5999e8a7-ce2c-43fa-86bf-ec2904b40373"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{
+     TemplateBox[{"1"},
+      "C"], "|", 
+     TemplateBox[{"2"},
+      "C"], "|", 
+     TemplateBox[{"3"},
+      "C"], "|", 
+     TemplateBox[{"4"},
+      "C"], "|", 
+     TemplateBox[{"5"},
+      "C"], "|", 
+     TemplateBox[{"6"},
+      "C"], "|", 
+     TemplateBox[{"7"},
+      "C"]}], ")"}], "\[Element]", 
+   TemplateBox[{},
+    "Integers"]}], "&&", 
+  RowBox[{
+   TemplateBox[{"1"},
+    "C"], "\[GreaterEqual]", "0"}], "&&", 
+  RowBox[{
+   TemplateBox[{"2"},
+    "C"], "\[GreaterEqual]", "0"}], "&&", 
+  RowBox[{
+   TemplateBox[{"3"},
+    "C"], "\[GreaterEqual]", "0"}], "&&", 
+  RowBox[{
+   TemplateBox[{"4"},
+    "C"], "\[GreaterEqual]", "0"}], "&&", 
+  RowBox[{
+   TemplateBox[{"5"},
+    "C"], "\[GreaterEqual]", "0"}], "&&", 
+  RowBox[{
+   TemplateBox[{"6"},
+    "C"], "\[GreaterEqual]", "0"}], "&&", 
+  RowBox[{
+   TemplateBox[{"7"},
+    "C"], "\[GreaterEqual]", "0"}], "&&", 
+  RowBox[{
+   SuperscriptBox["2", "n"], "\[Equal]", 
+   RowBox[{"1", "+", 
+    RowBox[{"2", " ", 
+     TemplateBox[{"1"},
+      "C"]}], "+", 
+    RowBox[{"3", " ", 
+     TemplateBox[{"2"},
+      "C"]}], "+", 
+    RowBox[{"2", " ", 
+     TemplateBox[{"3"},
+      "C"]}], "+", 
+    RowBox[{"3", " ", 
+     TemplateBox[{"4"},
+      "C"]}], "+", 
+    TemplateBox[{"5"},
+     "C"], "+", 
+    TemplateBox[{"6"},
+     "C"]}]}], "&&", 
+  RowBox[{"x", "\[Equal]", 
+   RowBox[{
+    TemplateBox[{"1"},
+     "C"], "+", 
+    TemplateBox[{"2"},
+     "C"], "+", 
+    TemplateBox[{"3"},
+     "C"], "+", 
+    TemplateBox[{"4"},
+     "C"], "+", 
+    TemplateBox[{"5"},
+     "C"], "+", 
+    TemplateBox[{"6"},
+     "C"]}]}], "&&", 
+  RowBox[{
+   SuperscriptBox["2", 
+    RowBox[{
+     RowBox[{"-", "1"}], "+", "n"}]], "\[Equal]", 
+   RowBox[{
+    TemplateBox[{"1"},
+     "C"], "+", 
+    TemplateBox[{"2"},
+     "C"], "+", 
+    TemplateBox[{"5"},
+     "C"], "-", 
+    TemplateBox[{"7"},
+     "C"]}]}]}]], "Output",
+ CellChangeTimes->{
+  3.808256373202022*^9, 3.808256413031816*^9, {3.8082564569399433`*^9, 
+   3.808256472427155*^9}, {3.808256569586389*^9, 3.808256595569058*^9}},
+ CellLabel->
+  "Out[133]=",ExpressionUUID->"d66706c4-db8e-48c2-a420-8eda1a8373ea"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Reduce", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"3", "x"}], "+", "1"}], "\[GreaterEqual]", " ", 
+      RowBox[{"2", "^", "n"}]}], " ", "&&", " ", 
+     RowBox[{"x", ">=", " ", 
+      RowBox[{"2", "^", 
+       RowBox[{"(", 
+        RowBox[{"n", "-", "1"}], ")"}]}]}], "&&", " ", 
+     RowBox[{"x", "<", 
+      RowBox[{"2", "^", "n"}]}]}], " ", ",", 
+    RowBox[{"{", 
+     RowBox[{"x", ",", "n"}], "}"}], ",", "Integers"}], "]"}], " "}]], "Input",\
+
+ CellChangeTimes->{{3.808256840473583*^9, 3.8082568503588333`*^9}, {
+   3.808256895078024*^9, 3.808256917725719*^9}, 
+   3.808257098724873*^9},ExpressionUUID->"95792f9f-25ad-43bb-8aee-\
+be126488c0db"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{"n", "|", "x"}], ")"}], "\[Element]", 
+   TemplateBox[{},
+    "Integers"]}], "&&", 
+  RowBox[{"x", "\[GreaterEqual]", "1"}], "&&", 
+  RowBox[{
+   FractionBox[
+    RowBox[{"Log", "[", "x", "]"}], 
+    RowBox[{"Log", "[", "2", "]"}]], "<", "n", "\[LessEqual]", 
+   FractionBox[
+    RowBox[{"Log", "[", 
+     RowBox[{"2", " ", "x"}], "]"}], 
+    RowBox[{"Log", "[", "2", "]"}]]}]}]], "Output",
+ CellChangeTimes->{
+  3.808256851751131*^9, {3.808256898911512*^9, 3.80825691992692*^9}},
+ CellLabel->
+  "Out[139]=",ExpressionUUID->"6ce42bf2-6c38-42ee-8a3d-c9cf353f57fc"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1408, 715},
+WindowMargins->{{-1368, Automatic}, {-683, Automatic}},
+FrontEndVersion->"12.1 for Mac OS X x86 (64-bit) (June 19, 2020)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"39acca12-3e93-4e56-85f7-06ae12f404db"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 161, 3, 67, "Section",ExpressionUUID->"6a70c498-96d7-4c83-ada9-9c00186c7f21"],
+Cell[744, 27, 2312, 65, 157, "Input",ExpressionUUID->"52a4ac9a-e7c8-4ea4-9bdd-b5070e2b4385"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3093, 97, 337, 10, 68, "Section",ExpressionUUID->"f7a09e6c-d363-41cb-ac84-f3e145e898aa"],
+Cell[3433, 109, 774, 20, 35, "Text",ExpressionUUID->"6e05cb99-8308-42dc-b6fe-aa0754c5768d"],
+Cell[4210, 131, 508, 14, 30, "Input",ExpressionUUID->"690a40b2-917e-4c92-9def-24350e7eae9f"],
+Cell[CellGroupData[{
+Cell[4743, 149, 238, 5, 30, "Input",ExpressionUUID->"2ab7c774-1a90-4fc2-be3d-132835fc923f"],
+Cell[4984, 156, 380, 12, 45, "Output",ExpressionUUID->"8e710eaf-7437-4105-b0aa-122c03906db2"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5401, 173, 235, 5, 30, "Input",ExpressionUUID->"81f8db91-3cd7-4053-ad96-1962ffc1dd7e"],
+Cell[5639, 180, 557, 19, 45, "Output",ExpressionUUID->"bd00e594-5ba0-4dd2-a897-b3a4052c3032"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[6233, 204, 260, 5, 30, "Input",ExpressionUUID->"8732cd8e-cf9c-4163-be2d-47725084eca7"],
+Cell[6496, 211, 905, 32, 45, "Output",ExpressionUUID->"8c4d35b3-c7c0-4b45-8e2d-d966528566ec"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[7450, 249, 162, 3, 67, "Section",ExpressionUUID->"ec3d0583-74c3-4ab5-87c2-2681901f19f8"],
+Cell[7615, 254, 231, 6, 35, "Text",ExpressionUUID->"fbf06e46-8901-4262-bee1-b283233976a9"],
+Cell[CellGroupData[{
+Cell[7871, 264, 230, 4, 30, "Input",ExpressionUUID->"07462f86-eb55-4186-bd08-b52279645d67"],
+Cell[8104, 270, 237, 4, 34, "Output",ExpressionUUID->"a2bc05ca-2520-462c-bca0-14b47e87f374"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8378, 279, 206, 4, 30, "Input",ExpressionUUID->"b5f22e0d-0262-460e-9000-a5a21e3983f2"],
+Cell[8587, 285, 383, 7, 34, "Output",ExpressionUUID->"ca63ca30-d8cc-404e-95e4-467b7c26086b"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[9019, 298, 173, 3, 67, "Section",ExpressionUUID->"17f8a416-60fb-469a-8eb5-3f3fbce5aa0b"],
+Cell[9195, 303, 274, 6, 35, "Text",ExpressionUUID->"3dc938ad-37ac-4dbf-9d15-743935e153bd"],
+Cell[9472, 311, 641, 15, 52, "Input",ExpressionUUID->"e276d1da-cbed-4417-853b-4bf5f98258e0"],
+Cell[CellGroupData[{
+Cell[10138, 330, 203, 3, 30, "Input",ExpressionUUID->"5fc06435-18d7-4a24-a5e4-9548f82a7f6b"],
+Cell[10344, 335, 249, 4, 34, "Output",ExpressionUUID->"0cb6d557-a0ab-4c4f-98a4-76ff9cba764a"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[10630, 344, 177, 3, 30, "Input",ExpressionUUID->"da248356-df85-4ef2-851d-1259519da2e1"],
+Cell[10810, 349, 196, 3, 34, "Output",ExpressionUUID->"bf275a5f-7574-42dc-bd67-c9863ecfd31a"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[11043, 357, 201, 3, 30, "Input",ExpressionUUID->"cde64104-8c66-4b94-a35d-5d2ac3199b90"],
+Cell[11247, 362, 171, 2, 34, "Output",ExpressionUUID->"682ed78b-e2ed-448f-b8f7-cd6c064ed20d"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[11467, 370, 169, 3, 67, "Section",ExpressionUUID->"8804a23d-220c-46ac-9086-8e127785c62d"],
+Cell[11639, 375, 355, 8, 35, "Text",ExpressionUUID->"ad3d75b9-bc14-4cc6-adb8-4590d1e5545c"],
+Cell[CellGroupData[{
+Cell[12019, 387, 232, 5, 32, "ItemNumbered",ExpressionUUID->"62be57b1-42b8-492f-b0db-68aed5ea670b"],
+Cell[12254, 394, 196, 3, 32, "ItemNumbered",ExpressionUUID->"dd77cb7f-8d62-4e7f-8180-cccfabc6e14d"],
+Cell[12453, 399, 195, 3, 32, "ItemNumbered",ExpressionUUID->"36879d1c-f4e0-4e13-ac5d-dba513177794"]
+}, Open  ]],
+Cell[12663, 405, 405, 8, 35, "Text",ExpressionUUID->"795723da-d71f-40c7-8add-e8f05f3c0cdc"],
+Cell[CellGroupData[{
+Cell[13093, 417, 261, 5, 30, "Input",ExpressionUUID->"8095f798-8fe3-46c3-a821-1c67235d358b"],
+Cell[13357, 424, 367, 7, 34, "Output",ExpressionUUID->"cc788490-3c3a-455c-89ab-e72f0da8deb2"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[13761, 436, 291, 6, 30, "Input",ExpressionUUID->"0a3259c3-bdc0-4563-bf96-ced841e55f0f"],
+Cell[14055, 444, 1576, 23, 77, "Output",ExpressionUUID->"d8034cb6-ceca-4556-b36d-76b9d1f27889"]
+}, Open  ]],
+Cell[15646, 470, 325, 7, 35, "Text",ExpressionUUID->"55ac7f3f-0630-4ff5-af08-aea4dcc5f78b"],
+Cell[CellGroupData[{
+Cell[15996, 481, 323, 7, 30, "Input",ExpressionUUID->"41544c0c-6255-4b27-bfa6-dce56d7c6b50"],
+Cell[16322, 490, 403, 11, 34, "Output",ExpressionUUID->"fb93a520-ec03-469d-a995-ab604465cee2"]
+}, Open  ]],
+Cell[16740, 504, 430, 8, 58, "Text",ExpressionUUID->"6322f83d-fc20-45aa-8313-896904f1ab9d"],
+Cell[17173, 514, 378, 8, 35, "Text",ExpressionUUID->"cbf6b541-022c-4393-8cf8-4dfc472facd5"],
+Cell[CellGroupData[{
+Cell[17576, 526, 346, 7, 30, "Input",ExpressionUUID->"dc0f8901-6ff4-4944-951f-d1d266af7c69"],
+Cell[17925, 535, 294, 6, 34, "Output",ExpressionUUID->"14be8d62-703f-4377-ba14-e8a7fb163251"]
+}, Open  ]],
+Cell[18234, 544, 320, 7, 35, "Text",ExpressionUUID->"4e2d1606-7826-45a6-ad72-c35555833d74"],
+Cell[CellGroupData[{
+Cell[18579, 555, 273, 6, 30, "Input",ExpressionUUID->"48b84f40-3d27-4741-b6b7-6f2402a20dd8"],
+Cell[18855, 563, 318, 8, 34, "Output",ExpressionUUID->"b2f0cc2b-d53a-440f-baf2-e911972fc81b"]
+}, Open  ]],
+Cell[19188, 574, 286, 6, 35, "Text",ExpressionUUID->"620e5398-0b50-4e7f-910e-f0f6c58e848e"],
+Cell[CellGroupData[{
+Cell[19499, 584, 270, 6, 30, "Input",ExpressionUUID->"f980a72d-5e04-47e3-9778-3b206e4aeaf4"],
+Cell[19772, 592, 314, 8, 34, "Output",ExpressionUUID->"aa40c36d-ac7f-41b4-bdf2-f5bf89bc720f"]
+}, Open  ]],
+Cell[20101, 603, 248, 6, 35, "Text",ExpressionUUID->"a119caa4-30e9-4e20-b596-82dd77e0a3d4"],
+Cell[CellGroupData[{
+Cell[20374, 613, 270, 6, 30, "Input",ExpressionUUID->"e5ed9ac4-f8ec-4bf6-9b90-bf37b355d45b"],
+Cell[20647, 621, 373, 10, 34, "Output",ExpressionUUID->"b43c98ba-ae0e-4e0b-b815-95b24b06ffc6"]
+}, Open  ]],
+Cell[21035, 634, 440, 8, 58, "Text",ExpressionUUID->"67f4302e-3d89-4baa-9381-cffbeab627a8"],
+Cell[21478, 644, 408, 10, 52, "Input",ExpressionUUID->"15120f2d-8152-49b0-a9f1-e8eeab00b353"],
+Cell[CellGroupData[{
+Cell[21911, 658, 203, 3, 30, "Input",ExpressionUUID->"3339b8bb-3863-46ef-804c-6d7e38539699"],
+Cell[22117, 663, 201, 3, 34, "Output",ExpressionUUID->"be528fbe-c42f-450c-8d91-a99f7eceaf93"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[22355, 671, 179, 3, 30, "Input",ExpressionUUID->"2822f8c4-4dcf-44bb-9ccf-de27f580b5af"],
+Cell[22537, 676, 169, 2, 34, "Output",ExpressionUUID->"9fc0b337-11b0-439c-8a61-44a799649cee"]
+}, Open  ]],
+Cell[22721, 681, 644, 11, 81, "Text",ExpressionUUID->"f288ec4e-d553-4589-bf43-5209f90d1d2c"],
+Cell[23368, 694, 1400, 35, 30, "Input",ExpressionUUID->"969b0644-ffca-4c6c-b645-3bbe845098d2"],
+Cell[CellGroupData[{
+Cell[24793, 733, 277, 4, 30, "Input",ExpressionUUID->"9b5d1577-2313-4cdc-8dce-e9a7517ad4a7"],
+Cell[25073, 739, 466, 7, 34, "Output",ExpressionUUID->"a45936f8-b167-47c8-9855-ec1c107cac65"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[25576, 751, 181, 3, 30, "Input",ExpressionUUID->"cdac10f7-25f6-4bdd-9f5a-748403988c6c"],
+Cell[25760, 756, 172, 2, 34, "Output",ExpressionUUID->"d3115498-2928-4995-b523-2ecc6ad2d70b"]
+}, Open  ]],
+Cell[25947, 761, 242, 6, 35, "Text",ExpressionUUID->"a722bf88-63b3-43fb-a35e-2cde5fd41b02"],
+Cell[26192, 769, 571, 14, 30, "Input",ExpressionUUID->"49b9d998-49e0-4892-bc25-a912125ce415"],
+Cell[CellGroupData[{
+Cell[26788, 787, 203, 3, 30, "Input",ExpressionUUID->"2e0206e8-dcd9-4c3e-ba58-4bf1920c35dc"],
+Cell[26994, 792, 199, 3, 34, "Output",ExpressionUUID->"88a6d536-7662-4d42-a598-6f3f6a370216"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[27230, 800, 179, 3, 30, "Input",ExpressionUUID->"e0708368-a4a9-48ea-a7ad-6d5058b2fb62"],
+Cell[27412, 805, 172, 2, 34, "Output",ExpressionUUID->"bef901e5-070d-48ee-bb05-cc58045be69f"]
+}, Open  ]],
+Cell[27599, 810, 193, 3, 35, "Text",ExpressionUUID->"fcb55921-021c-42dc-b477-c37c65e045f8"],
+Cell[CellGroupData[{
+Cell[27817, 817, 324, 7, 30, "Input",ExpressionUUID->"65e37072-011f-4232-9c32-1d10d28bfd49"],
+Cell[28144, 826, 453, 8, 34, "Output",ExpressionUUID->"5d3fc414-01eb-43c5-8f48-c1553610c6df"]
+}, Open  ]],
+Cell[28612, 837, 156, 3, 35, "Text",ExpressionUUID->"8e93dc63-e3c4-4962-85e5-e4781b21cb8c"],
+Cell[CellGroupData[{
+Cell[28793, 844, 299, 7, 30, "Input",ExpressionUUID->"e4bfc107-12c9-4dfe-a7b3-a7b3896427fd"],
+Cell[29095, 853, 446, 8, 34, "Output",ExpressionUUID->"e173722e-af4a-4703-828b-d6cf9e2c5724"]
+}, Open  ]],
+Cell[29556, 864, 1371, 27, 81, "Text",ExpressionUUID->"2f541eeb-03f7-497f-9842-6a827c484acc"],
+Cell[30930, 893, 197, 3, 35, "Text",ExpressionUUID->"6c596982-da93-4420-be6d-ac260e283be2"],
+Cell[31130, 898, 582, 16, 73, "Input",ExpressionUUID->"ed8d7d74-51bb-403b-b30d-e545aa500813"],
+Cell[31715, 916, 566, 14, 35, "Text",ExpressionUUID->"4a8451fd-1734-412d-aee6-8f6a20586945"],
+Cell[32284, 932, 412, 10, 30, "Input",ExpressionUUID->"ba62ef81-dc51-4cc5-9c05-f7e53eaffc40"],
+Cell[CellGroupData[{
+Cell[32721, 946, 251, 4, 30, "Input",ExpressionUUID->"328dc704-1bd9-41bb-b569-345d22d018bc"],
+Cell[32975, 952, 149, 2, 34, "Output",ExpressionUUID->"e5e5e59f-bb49-489b-8355-fc44a466d775"]
+}, Open  ]],
+Cell[33139, 957, 214, 5, 35, "Text",ExpressionUUID->"2c3f2f77-3b43-4e2c-99b9-c28d09871f75"],
+Cell[CellGroupData[{
+Cell[33378, 966, 202, 3, 30, "Input",ExpressionUUID->"ffabe77a-8004-4c93-979c-af93603f0d11"],
+Cell[33583, 971, 173, 2, 34, "Output",ExpressionUUID->"26cd8253-61a5-42bc-99d1-8ebbe7f56872"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[33793, 978, 202, 3, 30, "Input",ExpressionUUID->"ea41fd7a-8af8-49ef-9b93-ba1f5ab5b9de"],
+Cell[33998, 983, 171, 2, 34, "Output",ExpressionUUID->"224340e0-2c30-4c0f-860b-b2f6bfe83385"]
+}, Open  ]],
+Cell[34184, 988, 569, 12, 30, "Input",ExpressionUUID->"c9ced5f1-589c-43fb-8cc6-4281cc843521"],
+Cell[CellGroupData[{
+Cell[34778, 1004, 251, 4, 30, "Input",ExpressionUUID->"e007fcaf-19d7-48aa-ba55-65ba3d531645"],
+Cell[35032, 1010, 268, 4, 34, "Output",ExpressionUUID->"af05add4-fa61-46ce-8cee-3d09393785e8"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[35337, 1019, 253, 4, 30, "Input",ExpressionUUID->"7000c2a3-d04a-41bd-b2aa-805a28ed1334"],
+Cell[35593, 1025, 246, 4, 34, "Output",ExpressionUUID->"5e14ede0-f362-4df0-ae91-3085cacc1ac5"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[35876, 1034, 250, 4, 30, "Input",ExpressionUUID->"9399d60f-237a-499d-be18-f204b235b480"],
+Cell[36129, 1040, 224, 4, 34, "Output",ExpressionUUID->"b33aa288-6e0a-4d7d-bee2-1731993b9196"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[36390, 1049, 254, 4, 30, "Input",ExpressionUUID->"c448ffef-0c05-4053-8498-6b13e508b750"],
+Cell[36647, 1055, 199, 3, 34, "Output",ExpressionUUID->"91c887c4-bf91-46aa-99f2-7704e5d4a34e"]
+}, Open  ]],
+Cell[36861, 1061, 195, 3, 35, "Text",ExpressionUUID->"e89b2b54-c615-453c-be50-4dd0190edb4d"],
+Cell[37059, 1066, 878, 24, 30, "Input",ExpressionUUID->"b992e17c-015d-49b8-a3d0-89f62e7483e2"],
+Cell[37940, 1092, 762, 23, 30, "Input",ExpressionUUID->"bce5cd09-c8ab-4608-95b4-77d5cd2a8dbf"],
+Cell[CellGroupData[{
+Cell[38727, 1119, 205, 3, 30, "Input",ExpressionUUID->"7e25a2e9-c9fc-4dda-af76-84f28ee887e4"],
+Cell[38935, 1124, 199, 3, 34, "Output",ExpressionUUID->"4d15d7cb-6df0-478c-aee5-1089af50e004"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[39171, 1132, 203, 3, 30, "Input",ExpressionUUID->"a0ceffea-2f22-41b6-a232-940afa400dca"],
+Cell[39377, 1137, 199, 3, 34, "Output",ExpressionUUID->"e6dc8d4e-abee-4d0b-a302-fb1fd82d7e1a"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[39613, 1145, 204, 3, 30, "Input",ExpressionUUID->"b75cfb5e-d16d-4c99-b440-492adabf2e35"],
+Cell[39820, 1150, 173, 2, 34, "Output",ExpressionUUID->"75e70fab-f6b1-4003-9c56-9cc6729d038c"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[40030, 1157, 291, 6, 30, "Input",ExpressionUUID->"408560fc-e863-4672-871c-6b13eaa1c6d0"],
+Cell[40324, 1165, 175, 2, 34, "Output",ExpressionUUID->"d6f88e0d-b094-4cdd-93ea-5a369441e96c"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[40536, 1172, 293, 6, 30, "Input",ExpressionUUID->"3a4bc04a-7bc5-4484-8905-dcd93a4d375a"],
+Cell[40832, 1180, 208, 3, 34, "Output",ExpressionUUID->"29a73650-0d35-4d7f-a60c-1d2616725328"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[41077, 1188, 482, 9, 30, "Input",ExpressionUUID->"5104ce47-3926-4c0e-b195-dd1fe35bc525"],
+Cell[41562, 1199, 404, 7, 34, "Output",ExpressionUUID->"5bb3e71e-a22b-4aa5-b1bd-a6e88cf858fa"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[42003, 1211, 383, 8, 30, "Input",ExpressionUUID->"6ba13e66-baab-456f-9586-6b2c9bdaaf1c"],
+Cell[42389, 1221, 223, 3, 34, "Output",ExpressionUUID->"c060dbf8-29bc-46c5-951c-3a523a2e295c"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[42649, 1229, 168, 3, 30, "Input",ExpressionUUID->"c6f46cbb-ea84-4df5-8042-d65a7e9f85a8"],
+Cell[42820, 1234, 300, 6, 34, "Output",ExpressionUUID->"70ceef32-c781-43ce-aee0-7fc8dcb3b616"]
+}, Open  ]],
+Cell[43135, 1243, 513, 14, 30, "Input",ExpressionUUID->"fa780f7a-d54f-43ce-8b4c-00f9de265349"],
+Cell[CellGroupData[{
+Cell[43673, 1261, 461, 11, 30, "Input",ExpressionUUID->"97274a12-2636-4d6d-b233-7cfbda70b11f"],
+Cell[44137, 1274, 2942, 73, 44, "Output",ExpressionUUID->"d80e5712-d664-42ab-b7fd-2e8108368f89"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[47116, 1352, 872, 20, 30, "Input",ExpressionUUID->"123daac5-6694-4abc-bcc9-178dc4465ad9"],
+Cell[47991, 1374, 7411, 150, 191, "Output",ExpressionUUID->"0bd89cfd-0458-4ffd-9092-2b7b94d5182e"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[55439, 1529, 694, 17, 30, "Input",ExpressionUUID->"79afed4a-014c-4576-8ed7-459e56cdd50f"],
+Cell[56136, 1548, 35764, 698, 641, "Output",ExpressionUUID->"712ef108-fbbf-40a3-878c-a3ec46c0e8b6"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[91937, 2251, 664, 14, 30, "Input",ExpressionUUID->"4f93f8a3-3cda-477c-90ed-d81c68ba0a16"],
+Cell[92604, 2267, 6295, 124, 215, "Output",ExpressionUUID->"d7608601-a19e-4dd7-a6b0-40d588628086"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[98936, 2396, 1043, 25, 30, "Input",ExpressionUUID->"93763770-b771-4677-9525-ba9f8b9a219d"],
+Cell[99982, 2423, 387, 9, 24, "Message",ExpressionUUID->"412a917f-933a-42b9-bd72-c42da53d5ca7"],
+Cell[100372, 2434, 680, 16, 34, "Output",ExpressionUUID->"e16005f9-36ce-4b1c-9665-401f863c1dbb"]
+}, Open  ]],
+Cell[101067, 2453, 152, 3, 30, "Input",ExpressionUUID->"4f3f5871-f929-4133-b40e-f51706a9318e"],
+Cell[CellGroupData[{
+Cell[101244, 2460, 713, 19, 30, "Input",ExpressionUUID->"5999e8a7-ce2c-43fa-86bf-ec2904b40373"],
+Cell[101960, 2481, 2196, 92, 56, "Output",ExpressionUUID->"d66706c4-db8e-48c2-a420-8eda1a8373ea"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[104193, 2578, 720, 21, 30, "Input",ExpressionUUID->"95792f9f-25ad-43bb-8aee-be126488c0db"],
+Cell[104916, 2601, 627, 19, 53, "Output",ExpressionUUID->"6ce42bf2-6c38-42ee-8a3d-c9cf353f57fc"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+

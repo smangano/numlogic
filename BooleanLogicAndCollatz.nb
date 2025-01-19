@@ -1,0 +1,1081 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 12.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     46597,       1071]
+NotebookOptionsPosition[     36740,        911]
+NotebookOutlinePosition[     37200,        928]
+CellTagsIndexPosition[     37157,        925]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Boolean Logic and the Collatz Conjecture", "Title",
+ CellChangeTimes->{{3.76877131188721*^9, 
+  3.768771357803485*^9}},ExpressionUUID->"60cd264f-7cbb-46f7-b7fd-\
+0e859ee63ef5"],
+
+Cell["Salvatore R. Mangano", "Author",
+ CellChangeTimes->{{3.768771363925358*^9, 
+  3.768771372909133*^9}},ExpressionUUID->"749433de-af86-4704-b9b4-\
+1e540f57d0b0"],
+
+Cell[CellGroupData[{
+
+Cell[" ", "AbstractSection",
+ CellChangeTimes->{{3.7687713935937853`*^9, 3.768771857175665*^9}, 
+   3.7687718904146757`*^9},ExpressionUUID->"1645a531-1c59-4a1a-855e-\
+6e5830bae2e1"],
+
+Cell["\<\
+I explore the Collatz Conjecture through by looking at its successive n-bit \
+Boolean logic representations for n in {1,2, ...} and demonstrating a \
+relationship between the n bit solution and the n+1 bit solution. I then \
+explore how the proof of the n bit solution relates to the proof of the n+1 \
+bit solution. \
+\>", "Abstract",
+ CellChangeTimes->{3.768771894491781*^9, 
+  3.768777241101026*^9},ExpressionUUID->"0aa70b61-bce8-4634-bc5e-\
+a8c7359d8d1d"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   RowBox[{"\[Integral]", 
+    RowBox[{"x", 
+     RowBox[{"\[DifferentialD]", "x"}]}]}], "+", 
+   SqrtBox["z"]}], TraditionalForm]], "AbstractMath",ExpressionUUID->\
+"77b5bb83-4caa-4fc5-bf38-b632afe36db1"],
+
+Cell["Enter continued abstract text here.", "AbstractContinuation",ExpressionUUID->"5142cb9c-4682-4679-bd06-6705aa15a2c0"],
+
+Cell["June 5, 2019", "Date",
+ CellChangeTimes->{{3.768771909276993*^9, 
+  3.768771916693346*^9}},ExpressionUUID->"9986d794-3232-43ae-b1ca-\
+c1ed4f7ad95e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["The Collatz Conjecture", "Section",
+ CellChangeTimes->{{3.768771928654334*^9, 
+  3.7687719397161503`*^9}},ExpressionUUID->"7415b166-7e2e-4669-a79e-\
+c60493fe37d9"],
+
+Cell[CellGroupData[{
+
+Cell["The Problem", "Subsection",
+ CellChangeTimes->{{3.768777011037094*^9, 
+  3.7687770206657667`*^9}},ExpressionUUID->"d0321d1d-82fc-4f1b-92bb-\
+804ca6892a38"],
+
+Cell["\<\
+Enter text here. Enter equation for display in a separate cell below:\
+\>", "Text",ExpressionUUID->"86014769-09dc-4287-9527-6b914e5c7adf"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   RowBox[{"\[Integral]", 
+    RowBox[{"x", 
+     RowBox[{"\[DifferentialD]", "x"}]}]}], "+", 
+   SqrtBox["z"]}], TraditionalForm]], "Equation",ExpressionUUID->"c2532332-\
+bfc6-489e-8d05-3c344dd8ee4a"],
+
+Cell[CellGroupData[{
+
+Cell["Enter item1numbered text here.", "Item1Numbered",ExpressionUUID->"4fe373e5-a578-4287-acd6-b8c14d433104"],
+
+Cell[CellGroupData[{
+
+Cell["Enter item1paragraph text here.", "Item1Paragraph",ExpressionUUID->"4a25eb73-e5e3-4488-bec1-57e84a035619"],
+
+Cell[CellGroupData[{
+
+Cell["Enter item2numbered text here.", "Item2Numbered",ExpressionUUID->"c55c665d-0ca9-47a2-b606-7412c317ebfe"],
+
+Cell[CellGroupData[{
+
+Cell["Enter item2paragraph text here.", "Item2Paragraph",ExpressionUUID->"ee8ebfb0-ae59-430c-9c4c-077b75a0d7ec"],
+
+Cell[CellGroupData[{
+
+Cell["Enter item3numbered text here.", "Item3Numbered",ExpressionUUID->"03f17799-05b5-46cd-ae6c-96a03faea723"],
+
+Cell["Enter item3paragraph text here.", "Item3Paragraph",ExpressionUUID->"e736ceb2-16fa-425d-a473-bb9cfb5d9a10"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell["\<\
+Enter text here. Enter numbered equation for display in a separate cell below:\
+\>", "Text",ExpressionUUID->"0b76a60b-ec9d-4a76-979a-1c39a341813d"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   RowBox[{"\[Integral]", 
+    RowBox[{"x", 
+     RowBox[{"\[DifferentialD]", "x"}]}]}], "+", 
+   SqrtBox["z"]}], TraditionalForm]], "EquationNumbered",ExpressionUUID->\
+"fade37d9-e940-43eb-987e-0be5d3d83802"],
+
+Cell[CellGroupData[{
+
+Cell["Enter item1 text here.", "Item1",ExpressionUUID->"bc2a3673-cb04-4fe2-b512-bc16d2f90e9f"],
+
+Cell[CellGroupData[{
+
+Cell["Enter item1paragraph text here.", "Item1Paragraph",ExpressionUUID->"09decbda-087e-4157-ac0b-7bcf3230208b"],
+
+Cell[CellGroupData[{
+
+Cell["Enter item2 text here.", "Item2",ExpressionUUID->"ed5238e3-b658-44a0-aaa8-78e84dcf56e5"],
+
+Cell[CellGroupData[{
+
+Cell["Enter item2paragraph text here.", "Item2Paragraph",ExpressionUUID->"f4cab8a8-6fdc-4b98-b3fd-69cb79079d7e"],
+
+Cell[CellGroupData[{
+
+Cell["Enter item3 text here.", "Item3",ExpressionUUID->"5bee4162-5b0e-412b-9b09-9828a64123c0"],
+
+Cell["Enter item3paragraph text here.", "Item3Paragraph",ExpressionUUID->"154a3814-1283-43b4-a8e8-fe81318b6387"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Known Results on the Collatz Problem", "Subsection",
+ CellChangeTimes->{{3.768777034798505*^9, 3.768777059800722*^9}, {
+  3.768777131939019*^9, 3.768777141566766*^9}, {3.768777178770092*^9, 
+  3.768777197353671*^9}},ExpressionUUID->"15aea821-da53-4fad-bca7-\
+865674141bc1"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ GraphicsBox[
+  TagBox[RasterBox[CompressedData["
+1:eJzt2LFr1GAch/Gii6P/gv+Fqzi5nrgKLdbqckIrFSdxc3DooHTQSV0cBBEE
+cdFFwUXo4CLiIg4iOIiIW/3qD17iXXunFk0eeD6kJZfk3ivvk+RCDy2dG53e
+t7CwsHYgv0aLF46sri5ePH4wL06M186ujJdPHRufX15ZXj28tD8br+VnIz8/
+1reFsnl03YW19H3K6HfZi8VeLPZisReLvVjsxWIvFnux2IvFXiz2YrEXi71Y
+7MViLxZ7sdiLxV4s9mKxF4u9WOzFYi8We7HYi8VeLPZisReLvVjsxWIvFnux
+2IvFXiz2YrEXi71Y7MViLxZ7sdiLxV4s9mKxF4u9WOzFYi8We7HYi8VeLPZi
+sReLvVjsxWIvFnux2IvFXiz2YrEXi71Y7MViLxZ7sdiLpcde10frbbm7tvHx
+7fu2fe8j//Vhe//0f6rfXm391eMXDy7fmN6+95H/9DB77WZiZtpLe80wkF4v
+7z99dPVOd3tuj7nisn77zJU3z7Zq17cvX5/felgbc0nWlieb926evJQlI+Rl
+jZC92dJ9b95Yh2Wl+0FthBpzYuOOw/6P2dnFEL6/ak4mvr/yjfZu6/X2z3Bt
+ijKHWdrGzx8+5WVa196s1N6MUFFyWMZpuzLtFaLeUh/UxqxdbeOOw+bvrL+q
+LwO5vqa3Z/ZyMmeu6oKqXbkE6lRvUq373FJls9IOq/d235iVvGy78pa2KydA
+2zh72L4MtlduhimVk7nN4favc5trJ+u5fLpzWCd/d+S5vSZ2tat79rB9GWyv
+pKk7ZC6xdmS7TdX9MFPabnS1t74Ep3vNuB/mrJi+H84dti+D7ZWbYc78egbI
+tVYz1h4D2rdbPYHU7av7YDD9KXOfN7K0c2PusH3x/xss9mKxF4u9WOzFYi8W
+e7HYi8VeLPZisReLvVjsxWIvFnux2IvFXiz2YrEXi71Y7MViLxZ7sdiLxV4s
+9mKxF4u9WOzFYi8We7HYi8VeLPZisReLvVjsxWIvFnux2IvFXiz2YrEXi71Y
+7MViLxZ7sdiLxV4s9mKxF4u9WOzFYi8We7HYi8VeLPZisReLvVjsxWIvFnux
+2IvFXiz2YrEXS/VyAS19nzKSNBTfASHlGWk=
+    "], {{0, 148}, {144, 0}}, {0, 255},
+    ColorFunction->RGBColor],
+   BoxForm`ImageTag["Byte", ColorSpace -> "RGB", Interleaving -> True],
+   Selectable->False],
+  BaseStyle->"ImageGraphics",
+  ImageSize->{144., 148.},
+  ImageSizeRaw->{144, 148},
+  PlotRange->{{0, 144}, {0, 148}}]], "Figure",ExpressionUUID->"99e83c58-a94e-\
+4f56-9bc5-8634c8e1e65b"],
+
+Cell[TextData[{
+ StyleBox["Figure ", "FigureCaptionLabel"],
+ StyleBox[
+ CounterBox["FigureCaption"], "FigureCaptionLabel"],
+ StyleBox[".\[ThickSpace]\[ThickSpace]\[ThickSpace]", "FigureCaptionLabel"],
+ "Figure caption."
+}], "FigureCaption",ExpressionUUID->"9a17c8e0-2b28-4c95-971c-55f13a33e23b"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ GraphicsBox[
+  TagBox[RasterBox[CompressedData["
+1:eJzt2LFr1GAch/Gii6P/gv+Fqzi5nrgKLdbqckIrFSdxc3DooHTQSV0cBBEE
+cdFFwUXo4CLiIg4iOIiIW/3qD17iXXunFk0eeD6kJZfk3ivvk+RCDy2dG53e
+t7CwsHYgv0aLF46sri5ePH4wL06M186ujJdPHRufX15ZXj28tD8br+VnIz8/
+1reFsnl03YW19H3K6HfZi8VeLPZisReLvVjsxWIvFnux2IvFXiz2YrEXi71Y
+7MViLxZ7sdiLxV4s9mKxF4u9WOzFYi8We7HYi8VeLPZisReLvVjsxWIvFnux
+2IvFXiz2YrEXi71Y7MViLxZ7sdiLxV4s9mKxF4u9WOzFYi8We7HYi8VeLPZi
+sReLvVjsxWIvFnux2IvFXiz2YrEXi71Y7MViLxZ7sdiLpcde10frbbm7tvHx
+7fu2fe8j//Vhe//0f6rfXm391eMXDy7fmN6+95H/9DB77WZiZtpLe80wkF4v
+7z99dPVOd3tuj7nisn77zJU3z7Zq17cvX5/felgbc0nWlieb926evJQlI+Rl
+jZC92dJ9b95Yh2Wl+0FthBpzYuOOw/6P2dnFEL6/ak4mvr/yjfZu6/X2z3Bt
+ijKHWdrGzx8+5WVa196s1N6MUFFyWMZpuzLtFaLeUh/UxqxdbeOOw+bvrL+q
+LwO5vqa3Z/ZyMmeu6oKqXbkE6lRvUq373FJls9IOq/d235iVvGy78pa2KydA
+2zh72L4MtlduhimVk7nN4favc5trJ+u5fLpzWCd/d+S5vSZ2tat79rB9GWyv
+pKk7ZC6xdmS7TdX9MFPabnS1t74Ep3vNuB/mrJi+H84dti+D7ZWbYc78egbI
+tVYz1h4D2rdbPYHU7av7YDD9KXOfN7K0c2PusH3x/xss9mKxF4u9WOzFYi8W
+e7HYi8VeLPZisReLvVjsxWIvFnux2IvFXiz2YrEXi71Y7MViLxZ7sdiLxV4s
+9mKxF4u9WOzFYi8We7HYi8VeLPZisReLvVjsxWIvFnux2IvFXiz2YrEXi71Y
+7MViLxZ7sdiLxV4s9mKxF4u9WOzFYi8We7HYi8VeLPZisReLvVjsxWIvFnux
+2IvFXiz2YrEXS/VyAS19nzKSNBTfASHlGWk=
+    "], {{0, 148}, {144, 0}}, {0, 255},
+    ColorFunction->RGBColor],
+   BoxForm`ImageTag["Byte", ColorSpace -> "RGB", Interleaving -> True],
+   Selectable->False],
+  BaseStyle->"ImageGraphics",
+  ImageSize->{144., 148.},
+  ImageSizeRaw->{144, 148},
+  PlotRange->{{0, 144}, {0, 148}}]], "Picture",ExpressionUUID->"fd2f00d3-7338-\
+4f83-b0ab-4b30c935c41f"],
+
+Cell[TextData[{
+ StyleBox["Picture ", "PictureCaptionLabel"],
+ StyleBox[
+ CounterBox["PictureCaption"], "PictureCaptionLabel"],
+ StyleBox[".\[ThickSpace]\[ThickSpace]\[ThickSpace]", "PictureCaptionLabel"],
+ "Picture caption."
+}], "PictureCaption",ExpressionUUID->"55f97de3-55fb-4f7b-9c6d-bbb4f0ac36d4"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Boolean Logic, Circuits and Computation", "Section",
+ CellChangeTimes->{{3.7687770657728233`*^9, 
+  3.7687771128652067`*^9}},ExpressionUUID->"1750366a-c8bb-4de4-9119-\
+34e9b14720c4"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ Cell[TextData[{
+  "Table ",
+  
+  CounterBox["TableTitle"],
+  ". "
+ }], "TableTitleLabel",ExpressionUUID->"b037299b-6904-4fcc-9f10-8dfcdd2db226"],
+ "Enter table title here"
+}], "TableTitle",ExpressionUUID->"a9838235-2916-403c-8dac-b0f8f8f7b660"],
+
+Cell[BoxData[
+ FormBox[
+  TagBox[GridBox[{
+     {
+      InterpretationBox[Cell["Enter column head here",
+        Editable->True,
+        FontSlant->Italic,ExpressionUUID->
+        "b88b2bad-fd0b-4365-abc5-bb18f976494b"],
+       TextCell["Enter column head here", Italic, Editable -> True]], 
+      InterpretationBox[Cell["Enter column head here",
+        Editable->True,
+        FontSlant->Italic,ExpressionUUID->
+        "7df7f1ad-b1c4-4d65-8aeb-cd8974f69f53"],
+       TextCell["Enter column head here", Italic, Editable -> True]]},
+     {
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"5e2f0fd5-61eb-472f-b4a0-c3a425ea323e"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"8b305668-441e-4b0c-926c-e44b07e247ac"],
+       TextCell["Enter data here", Editable -> True]]},
+     {
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"2283ec6a-e058-4c1c-a897-c44b0957f682"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"4e5e620b-9cd9-4000-b913-66740d184061"],
+       TextCell["Enter data here", Editable -> True]]},
+     {
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"a733e450-ec28-488c-8907-776662a02ea6"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"193aaad2-5925-4ab5-a177-6ab59047674a"],
+       TextCell["Enter data here", Editable -> True]]},
+     {
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"1f6c75bb-51b0-4767-97ae-db2411e1f068"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"d3105793-2fa0-4628-8fa5-428e168f5504"],
+       TextCell["Enter data here", Editable -> True]]}
+    },
+    AutoDelete->False,
+    BaseStyle->{TextJustification -> 0, ParagraphIndent -> 0},
+    GridBoxAlignment->{"Columns" -> {Left, Center}, "Rows" -> {Bottom, Top}},
+    GridBoxDividers->{
+     "Columns" -> {False}, 
+      "RowsIndexed" -> {
+       1 -> AbsoluteThickness[2.], 2 -> AbsoluteThickness[0.5], -1 -> 
+        AbsoluteThickness[0.5]}},
+    GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+    GridBoxSpacings->{"Columns" -> {{10.}}, "Rows" -> {1, 0.5}}],
+   "Grid"], TraditionalForm]], "Table",ExpressionUUID->"b6b85ed1-5008-4027-\
+a57d-705a7cf240c7"],
+
+Cell["Enter table note here.", "TableNote",ExpressionUUID->"68d15edb-8a47-4c32-8801-94d4a1de6c88"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ StyleBox["Table ", "TableTitleLabel"],
+ StyleBox[
+ CounterBox["TableTitle"], "TableTitleLabel"],
+ StyleBox[".\[ThickSpace]\[ThickSpace]\[ThickSpace]", "TableTitleLabel"],
+ "Enter table title here"
+}], "TableTitle",ExpressionUUID->"8d8edc54-3cef-4249-800c-b5b3ec59cbe3"],
+
+Cell[BoxData[
+ FormBox[
+  TagBox[GridBox[{
+     {
+      InterpretationBox[Cell["Enter column head here",
+        Editable->True,
+        FontSlant->Italic,ExpressionUUID->
+        "05c27509-6c4b-43f5-9280-2a7b14f6754b"],
+       TextCell["Enter column head here", Italic, Editable -> True]], 
+      InterpretationBox[Cell["Enter column head here",
+        Editable->True,
+        FontSlant->Italic,ExpressionUUID->
+        "c5f347f8-9f3d-4ff5-ad58-1d32ab2a37df"],
+       TextCell["Enter column head here", Italic, Editable -> True]], 
+      InterpretationBox[Cell["Enter column head here",
+        Editable->True,
+        FontSlant->Italic,ExpressionUUID->
+        "01949790-4280-411f-b83f-da960ac98de1"],
+       TextCell["Enter column head here", Italic, Editable -> True]]},
+     {
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"5c327f41-a1d6-4a76-9e00-8645d7b1d046"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"85f7801e-e5a5-4caf-ba43-b12655a89c16"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"06f35654-c9b6-4d77-bb3c-8b1b997a717c"],
+       TextCell["Enter data here", Editable -> True]]},
+     {
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"454d79d3-0da9-4db1-bba5-7163913e88ef"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"c7987b9c-e2cb-452c-95bf-3d66ffa9b7d7"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"161b010b-4c00-4ed8-9f89-7837be806db4"],
+       TextCell["Enter data here", Editable -> True]]},
+     {
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"eeb85be7-ece7-49de-8751-84c3c3a40b39"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"e03e9ce4-9a68-448e-8281-c2250b777867"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"be890c81-ff87-49b7-8712-045863333754"],
+       TextCell["Enter data here", Editable -> True]]},
+     {
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"19bf33b3-7e3d-4fae-a1dd-7b0993843910"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"4b1272d0-58c1-4c26-8c3d-ccda021802a9"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"6e72feda-528f-4d0a-8bae-4f80375a0f88"],
+       TextCell["Enter data here", Editable -> True]]}
+    },
+    AutoDelete->False,
+    BaseStyle->{TextJustification -> 0, ParagraphIndent -> 0},
+    GridBoxAlignment->{"Columns" -> {Left, Center}, "Rows" -> {Bottom, Top}},
+    GridBoxDividers->{
+     "Columns" -> {False}, 
+      "RowsIndexed" -> {
+       1 -> AbsoluteThickness[2.], 2 -> AbsoluteThickness[0.5], -1 -> 
+        AbsoluteThickness[0.5]}},
+    GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+    GridBoxSpacings->{"Columns" -> {{6.666666666666666}}, "Rows" -> {1, 0.5}}],
+   "Grid"], TraditionalForm]], "Table",ExpressionUUID->"0b2bebad-6f26-4945-\
+ba6a-ba477fe4e632"],
+
+Cell["Enter table note here.", "TableNote",ExpressionUUID->"51d793f5-64fe-40e4-b6bd-8bd37b53d19b"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ StyleBox["Table ", "TableTitleLabel"],
+ StyleBox[
+ CounterBox["TableTitle"], "TableTitleLabel"],
+ StyleBox[".\[ThickSpace]\[ThickSpace]\[ThickSpace]", "TableTitleLabel"],
+ "Enter table title here"
+}], "TableTitle",ExpressionUUID->"03078fe5-84f5-4e56-94ce-2c492e6f7df3"],
+
+Cell[BoxData[
+ FormBox[
+  TagBox[GridBox[{
+     {
+      InterpretationBox[Cell["Enter column head here",
+        Editable->True,
+        FontSlant->Italic,ExpressionUUID->
+        "99a2a8d2-afdf-4325-b1cc-67ae379fbd01"],
+       TextCell["Enter column head here", Italic, Editable -> True]], 
+      InterpretationBox[Cell["Enter column head here",
+        Editable->True,
+        FontSlant->Italic,ExpressionUUID->
+        "cd8e96f1-b9a0-46ee-9ab1-120d8a9ae996"],
+       TextCell["Enter column head here", Italic, Editable -> True]], 
+      InterpretationBox[Cell["Enter column head here",
+        Editable->True,
+        FontSlant->Italic,ExpressionUUID->
+        "b97a0ef5-ee7e-44c7-8cbe-18e7b187e252"],
+       TextCell["Enter column head here", Italic, Editable -> True]], 
+      InterpretationBox[Cell["Enter column head here",
+        Editable->True,
+        FontSlant->Italic,ExpressionUUID->
+        "3e58df03-51b7-4c65-8ae7-82d279ddcbf0"],
+       TextCell["Enter column head here", Italic, Editable -> True]]},
+     {
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"e67e1ad3-fe9a-41ea-b277-034c45bb2089"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"3b0c2e0d-c167-4f3a-a40e-c28fdcff95fa"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"1141b908-9c5f-47b2-aa5a-81e322c398e9"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"37ed2823-d8f4-450e-aa0f-0e3e94af8fb4"],
+       TextCell["Enter data here", Editable -> True]]},
+     {
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"4c9f8c89-115d-4d48-97d4-778cdb55255d"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"1edc9e67-1766-451a-83cc-fb2e452792ec"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"20a12856-93cd-4c64-ae01-6b432eac752c"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"a77ed844-a19d-49de-9c85-2372ebaeac0c"],
+       TextCell["Enter data here", Editable -> True]]},
+     {
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"1fdecc9e-8b17-4a9b-bf1e-438fb0e7ab09"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"6a32e712-3ffb-4bd3-af09-351683b2f2a0"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"452eba9e-82f5-4ded-a734-35c7091313ff"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"7d76543e-fa8d-4098-9bf0-63c02e297e7b"],
+       TextCell["Enter data here", Editable -> True]]},
+     {
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"4acdd7f5-bb48-4b69-8a28-50ec338198c5"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"0776dc25-2cf2-49ca-94ff-437ddd0c9437"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"9937e78e-f16b-440e-9686-2a3647c07ffb"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"20d014a5-1a74-424d-9410-866f9551975a"],
+       TextCell["Enter data here", Editable -> True]]}
+    },
+    AutoDelete->False,
+    BaseStyle->{TextJustification -> 0, ParagraphIndent -> 0},
+    GridBoxAlignment->{"Columns" -> {Left, Center}, "Rows" -> {Bottom, Top}},
+    GridBoxDividers->{
+     "Columns" -> {False}, 
+      "RowsIndexed" -> {
+       1 -> AbsoluteThickness[2.], 2 -> AbsoluteThickness[0.5], -1 -> 
+        AbsoluteThickness[0.5]}},
+    GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+    GridBoxSpacings->{"Columns" -> {{5.}}, "Rows" -> {1, 0.5}}],
+   "Grid"], TraditionalForm]], "Table",ExpressionUUID->"b8b1c24e-9348-4633-\
+86ab-21c80dd2cb88"],
+
+Cell["Enter table note here.", "TableNote",ExpressionUUID->"995df6bd-f425-4e45-addf-a106aad1dc5c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ StyleBox["Table ", "TableTitleLabel"],
+ StyleBox[
+ CounterBox["TableTitle"], "TableTitleLabel"],
+ StyleBox[".\[ThickSpace]\[ThickSpace]\[ThickSpace]", "TableTitleLabel"],
+ "Enter table title here"
+}], "TableTitle",ExpressionUUID->"939f5c04-c4ec-41e0-8562-2923ea56208e"],
+
+Cell[BoxData[
+ FormBox[
+  TagBox[GridBox[{
+     {
+      InterpretationBox[Cell["Enter column head here",
+        Editable->True,
+        FontSlant->Italic,ExpressionUUID->
+        "27165dd0-ded5-40d8-a323-3a391504eb9c"],
+       TextCell["Enter column head here", Italic, Editable -> True]], 
+      InterpretationBox[Cell["Enter column head here",
+        Editable->True,
+        FontSlant->Italic,ExpressionUUID->
+        "7454115b-c8df-45b9-9eb2-2e2356b2cefd"],
+       TextCell["Enter column head here", Italic, Editable -> True]], 
+      InterpretationBox[Cell["Enter column head here",
+        Editable->True,
+        FontSlant->Italic,ExpressionUUID->
+        "1ebc4403-e500-4548-96cf-2c56b0f5a4a7"],
+       TextCell["Enter column head here", Italic, Editable -> True]], 
+      InterpretationBox[Cell["Enter column head here",
+        Editable->True,
+        FontSlant->Italic,ExpressionUUID->
+        "0ad69226-9a8b-4826-af35-fcc632d8eca3"],
+       TextCell["Enter column head here", Italic, Editable -> True]], 
+      InterpretationBox[Cell["Enter column head here",
+        Editable->True,
+        FontSlant->Italic,ExpressionUUID->
+        "52852711-c965-41b6-b664-8ce9db99f387"],
+       TextCell["Enter column head here", Italic, Editable -> True]]},
+     {
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"cc566fa8-c6f1-417a-8c28-eeaa31aaec05"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"093308f0-d899-47dc-a918-f9d26ade319a"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"c1e61323-373d-4144-84ea-de07b915ab24"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"55c20a49-4aef-4d8a-bc57-d6172d59698e"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"9deff17e-99a4-4968-b3c9-f19fb2ef9618"],
+       TextCell["Enter data here", Editable -> True]]},
+     {
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"ad971124-1835-4133-9907-1e19cf104653"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"f7ee25aa-df2a-4af4-b8c2-db4d9daefdc5"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"ca0a8d98-e641-4476-a6b5-4620400e74a6"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"c4013e78-11b2-423b-85cc-cd2e2996d733"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"8db7a94b-7920-4dce-a516-83fc747142f5"],
+       TextCell["Enter data here", Editable -> True]]},
+     {
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"3d784e84-1843-4d7f-b8d3-2d5912d1a718"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"70045099-2a6e-4198-ad67-79b64f28c1b6"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"f75af553-ca94-4ab2-bfd4-6a66a4e5a6b7"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"cfd6410d-0e70-4768-9513-be14e3535f4a"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"373b04ff-810d-4990-bd9c-763c8025ee8b"],
+       TextCell["Enter data here", Editable -> True]]},
+     {
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"94d47e42-a723-41b6-ac0a-5dd119238fb0"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"f69b9a91-8b31-4dd9-8854-a529d6924b4b"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"173d01d9-380e-4558-83c3-36279237d7c0"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"cec23a1d-ddf1-4e91-a209-25425cb5a3bf"],
+       TextCell["Enter data here", Editable -> True]], 
+      InterpretationBox[Cell["Enter data here",
+        Editable->True,ExpressionUUID->"0e0118e1-0b31-4aa1-9257-7dc881b0df33"],
+       TextCell["Enter data here", Editable -> True]]}
+    },
+    AutoDelete->False,
+    BaseStyle->{TextJustification -> 0, ParagraphIndent -> 0},
+    GridBoxAlignment->{"Columns" -> {Left, Center}, "Rows" -> {Bottom, Top}},
+    GridBoxDividers->{
+     "Columns" -> {False}, 
+      "RowsIndexed" -> {
+       1 -> AbsoluteThickness[2.], 2 -> AbsoluteThickness[0.5], -1 -> 
+        AbsoluteThickness[0.5]}},
+    GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+    GridBoxSpacings->{"Columns" -> {{4.}}, "Rows" -> {1, 0.5}}],
+   "Grid"], TraditionalForm]], "Table",ExpressionUUID->"a5cc4d2b-e60f-4563-\
+b936-257964010db9"],
+
+Cell["Enter table note here.", "TableNote",ExpressionUUID->"14486a6b-82f0-47c6-8b5c-95a6ecb68676"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Enter subsection title here", "Subsection",ExpressionUUID->"82c01f52-09c0-4544-a991-6e9247e8f5c8"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ StyleBox["Theorem\[MediumSpace]\[ThinSpace]", "TheoremLabel"],
+ StyleBox[
+ CounterBox["Theorem"], "TheoremLabel"],
+ StyleBox[". ", "TheoremLabel"],
+ "Enter theorem text here."
+}], "Theorem",ExpressionUUID->"39cf16f7-0273-44cc-a8b8-40339e5f34b9"],
+
+Cell["Enter continued theorem text here.", "TheoremContinuation",ExpressionUUID->"4cc03f50-fd93-455b-bbc3-a085d2006b4a"],
+
+Cell[TextData[{
+ StyleBox["Corollary\[MediumSpace]\[ThinSpace]", "CorollaryLabel"],
+ StyleBox[
+ CounterBox["Corollary"], "CorollaryLabel"],
+ StyleBox[". ", "CorollaryLabel"],
+ "Enter corollary text here."
+}], "Corollary",ExpressionUUID->"61a4c7ac-ff5b-41c0-8a79-c387f1c79a30"],
+
+Cell["Enter continued corollary text here.", "CorollaryContinuation",ExpressionUUID->"102035ae-d120-458d-bb9b-a1578efc90c0"],
+
+Cell[TextData[{
+ StyleBox["Definition\[MediumSpace]", "DefinitionLabel"],
+ StyleBox[
+ CounterBox["Definition"], "DefinitionLabel"],
+ StyleBox[". ", "DefinitionLabel"],
+ "Enter definition text here."
+}], "Definition",ExpressionUUID->"ffeeac32-bd3a-4705-9a7a-85c440134da4"],
+
+Cell["Enter continued definition text here.", "DefinitionContinuation",ExpressionUUID->"c8a2aac8-0404-4aeb-b9b1-e09be87eba1c"],
+
+Cell[TextData[{
+ StyleBox["Proposition\[MediumSpace]\[ThinSpace]", "PropositionLabel"],
+ StyleBox[
+ CounterBox["Proposition"], "PropositionLabel"],
+ StyleBox[". ", "PropositionLabel"],
+ "Enter proposition text here."
+}], "Proposition",ExpressionUUID->"d446a37f-9164-4681-9956-69af9f8511bd"],
+
+Cell["Enter continued proposition text here.", "PropositionContinuation",ExpressionUUID->"3e2c6c48-6fff-4b69-9706-1ce13a7ecd5e"],
+
+Cell[TextData[{
+ StyleBox["Conjecture\[MediumSpace]\[ThinSpace]", "ConjectureLabel"],
+ StyleBox[
+ CounterBox["Conjecture"], "ConjectureLabel"],
+ StyleBox[". ", "ConjectureLabel"],
+ "Enter conjecture text here."
+}], "Conjecture",ExpressionUUID->"1512f469-0576-4ad2-a908-b2c1795e5625"],
+
+Cell["Enter continued conjecture text here.", "ConjectureContinuation",ExpressionUUID->"bf5e80e7-16e3-4437-badd-106d64f04be8"],
+
+Cell[TextData[{
+ StyleBox["Axiom\[MediumSpace]\[ThinSpace]", "AxiomLabel"],
+ StyleBox[
+ CounterBox["Axiom"], "AxiomLabel"],
+ StyleBox[". ", "AxiomLabel"],
+ "Enter axiom text here."
+}], "Axiom",ExpressionUUID->"9a93772d-defd-4046-b2aa-de7494549e37"],
+
+Cell["Enter continued axiom text here.", "AxiomContinuation",ExpressionUUID->"d7e15457-b5dc-4bbc-9eed-abe869c3d48f"],
+
+Cell[TextData[{
+ StyleBox["Rule\[MediumSpace]\[ThinSpace]", "RuleLabel"],
+ StyleBox[
+ CounterBox["Rule"], "RuleLabel"],
+ StyleBox[". ", "RuleLabel"],
+ "Enter rule text here."
+}], "Rule",ExpressionUUID->"25171a61-33eb-48b1-bc32-a3887e237b82"],
+
+Cell["Enter continued rule text here.", "RuleContinuation",ExpressionUUID->"f25acdd8-d664-42f8-a09d-604e0bb11d21"],
+
+Cell[TextData[{
+ StyleBox["Example\[MediumSpace]\[ThinSpace]", "ExampleLabel"],
+ StyleBox[
+ CounterBox["Example"], "ExampleLabel"],
+ StyleBox[". ", "ExampleLabel"],
+ "Enter example text here."
+}], "Example",ExpressionUUID->"f7a20f37-57d7-44d1-8aba-917fbb498a17"],
+
+Cell["Enter continued example text here.", "ExampleContinuation",ExpressionUUID->"c03a5124-d44e-41c7-a64f-0a28b2a9fd90"],
+
+Cell[TextData[{
+ StyleBox["Remark\[MediumSpace]\[ThinSpace]", "RemarkLabel"],
+ StyleBox[
+ CounterBox["Remark"], "RemarkLabel"],
+ StyleBox[". ", "RemarkLabel"],
+ "Enter remark text here."
+}], "Remark",ExpressionUUID->"62504524-31dd-480b-a490-76468cb69167"],
+
+Cell["Enter continued remark text here.", "RemarkContinuation",ExpressionUUID->"72cf0103-1a6c-4c1b-b0c3-79df62f06d74"],
+
+Cell[TextData[{
+ StyleBox["Solution\[MediumSpace]\[ThinSpace]", "SolutionLabel"],
+ StyleBox[
+ CounterBox["Remark"], "SolutionLabel"],
+ StyleBox[". ", "SolutionLabel"],
+ "Enter solution text here."
+}], "Solution",ExpressionUUID->"8b8ba7bb-5391-4461-ac94-1a1b6888397b"],
+
+Cell["Enter continued solution text here.", "SolutionContinuation",ExpressionUUID->"898ae141-3dfc-4264-988b-75ae98f1e7a2"],
+
+Cell[TextData[{
+ StyleBox["Proof\[MediumSpace]\[ThinSpace]", "ProofLabel"],
+ StyleBox[
+ CounterBox["Remark"], "ProofLabel"],
+ StyleBox[". ", "ProofLabel"],
+ "Enter proof text here."
+}], "Proof",ExpressionUUID->"058dc669-a356-43f6-b9d3-4c98743a623d"],
+
+Cell["Enter continued proof text here.", "ProofContinuation",ExpressionUUID->"1d2622d1-1490-4711-9468-c2baea6bfd14"],
+
+Cell["\[EmptySquare]", "QED",ExpressionUUID->"ea44ca92-ad56-42a3-abfb-4bae3947a3ac"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Enter appendix title here", "AppendixSection",ExpressionUUID->"5dec23ba-b0ea-4178-b8d8-3455d957dceb"],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Enter appendix text here. Enter appendix equation for display in a separate \
+cell below:\
+\>", "Appendix",ExpressionUUID->"af776201-d3e4-4fdd-9cbb-8c59ea2429b3"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   RowBox[{"\[Integral]", 
+    RowBox[{"x", 
+     RowBox[{"\[DifferentialD]", "x"}]}]}], "+", 
+   SqrtBox["z"]}], TraditionalForm]], "AppendixEquation",ExpressionUUID->\
+"c7a5161e-847c-489b-be69-f1b4c6f87955"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Enter acknowledgments title here", "AcknowledgmentsSection",ExpressionUUID->"25b0b648-4232-42a5-8740-423e37cde50b"],
+
+Cell["Enter acknowledgment text here.", "Acknowledgments",ExpressionUUID->"4ddac49c-66e8-4d12-8f98-e31d36ade4d7"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Enter endnote title here", "EndnoteSection",ExpressionUUID->"2c55b2ba-4e44-4f4e-90a4-5579491a6ef0"],
+
+Cell["Enter endnote text here.", "Endnote",ExpressionUUID->"6b71fe72-3bab-4ab0-aae4-bed7f0215f31"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Enter reference title here", "ReferenceSection",ExpressionUUID->"75372d43-35ba-4618-bf22-a0fe56204639"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Authorlast, \[OpenCurlyDoubleQuote]Article Title,\[CloseCurlyDoubleQuote] \
+",
+ StyleBox["Journal Title",
+  FontSlant->"Italic"],
+ ", ",
+ StyleBox["Volume",
+  FontWeight->"Bold"],
+ "(Issue), 2005 pp. #\[Dash]#."
+}], "Reference",ExpressionUUID->"9f8e0647-19cb-498d-a03e-65106d79cbf9"],
+
+Cell[TextData[{
+ "Authorlast1 and B. Authorlast2, \[OpenCurlyDoubleQuote]Article Title,\
+\[CloseCurlyDoubleQuote] ",
+ StyleBox["Journal Title",
+  FontSlant->"Italic"],
+ ", ",
+ StyleBox["Volume",
+  FontWeight->"Bold"],
+ "(Issue), 2005 pp. #\[Dash]#."
+}], "Reference",ExpressionUUID->"b1d99fe9-c612-4464-a058-26f8fded83a5"],
+
+Cell[TextData[{
+ "Authorlast1, B. Authorlast2, and C. Authorlast3, \
+\[OpenCurlyDoubleQuote]Article Title,\[CloseCurlyDoubleQuote] ",
+ StyleBox["Journal Title",
+  FontSlant->"Italic"],
+ ", ",
+ StyleBox["Volume",
+  FontWeight->"Bold"],
+ "(Issue), 2005 pp. #\[Dash]#."
+}], "Reference",ExpressionUUID->"e57ad71b-b6a1-4a03-bdcb-5da0be2c3abe"],
+
+Cell[TextData[{
+ "Authorlast, ",
+ StyleBox["Book Title",
+  FontSlant->"Italic"],
+ ", ",
+ StyleBox["n",
+  FontSlant->"Italic"],
+ "th ed., Publisher Location: Publisher Name, 2005."
+}], "Reference",ExpressionUUID->"67de2eb8-c302-40f5-8ebe-107b70c58d09"],
+
+Cell[TextData[{
+ "Authorlast1 and B. Authorlast2, ",
+ StyleBox["Book Title",
+  FontSlant->"Italic"],
+ ", ",
+ StyleBox["n",
+  FontSlant->"Italic"],
+ "th ed., Publisher Location: Publisher Name, 2005."
+}], "Reference",ExpressionUUID->"8db5a067-9c02-4d9d-aab2-471d71bfe5d7"],
+
+Cell[TextData[{
+ "Authorlast1, B. Authorlast2, and C. Authorlast3, ",
+ StyleBox["Book Title",
+  FontSlant->"Italic"],
+ ", ",
+ StyleBox["n",
+  FontSlant->"Italic"],
+ "th ed., Publisher Location: Publisher Name, 2005."
+}], "Reference",ExpressionUUID->"69d3354f-3ec5-4f2d-af98-eca2db4a63f9"],
+
+Cell[TextData[{
+ "Authorlast, \[OpenCurlyDoubleQuote]Paper Title,\[CloseCurlyDoubleQuote] in ",
+ StyleBox["Conference Proceedings Title (Conference Acronym and Year)",
+  FontSlant->"Italic"],
+ ", Conference Location (A. Authorlast, ed.), Publisher Location: Publisher \
+Name, Publication Date pp. #\[Dash]#."
+}], "Reference",ExpressionUUID->"83c4bf66-004f-4626-b281-f304824b5350"],
+
+Cell[TextData[{
+ "Authorlast1, B. Authorlast2, and C. Authorlast3, \
+\[OpenCurlyDoubleQuote]Paper Title,\[CloseCurlyDoubleQuote] in ",
+ StyleBox["Conference Proceedings Title (Conference Acronym and Year)",
+  FontSlant->"Italic"],
+ ", Conference Location (A. Authorlast, ed.), Publisher Location: Publisher \
+Name, Publication Date pp. #\[Dash]#."
+}], "Reference",ExpressionUUID->"3d9f3920-d026-4185-a402-8fa2c437eba5"],
+
+Cell[TextData[{
+ "Authorlast1, B. Authorlast2, and C. Authorlast3, \
+\[OpenCurlyDoubleQuote]Paper Title,\[CloseCurlyDoubleQuote] in ",
+ StyleBox["Conference Proceedings Title (Conference Acronym and Year)",
+  FontSlant->"Italic"],
+ ", Conference Location (A. Authorlast, ed.), Publisher Location: Publisher \
+Name, Publication Date pp. #\[Dash]#."
+}], "Reference",ExpressionUUID->"7d7b686c-e3dd-409f-9ffe-4b822f6c0094"],
+
+Cell["\<\
+Authorlast. \[OpenCurlyDoubleQuote]Website Title.\[CloseCurlyDoubleQuote] \
+(Last updated date or date visited in three-character Month Day, Year format) \
+URL.\
+\>", "Reference",ExpressionUUID->"7e59ed23-1ad0-4eea-8262-9d6b3de90713"],
+
+Cell["\<\
+B. Authorlast. \[OpenCurlyDoubleQuote]Entry Title\[CloseCurlyDoubleQuote] \
+from CompanyN\[LongDash]A CompanyN Web Resource. URL.\
+\>", "Reference",ExpressionUUID->"b8192e17-a1a4-4c00-9718-eaa60a099338"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{808, 855},
+WindowMargins->{{36, Automatic}, {Automatic, 0}},
+FrontEndVersion->"12.0 for Mac OS X x86 (64-bit) (April 8, 2019)",
+StyleDefinitions->FrontEnd`FileName[{"Article"}, "JournalArticle.nb", 
+  CharacterEncoding -> "UTF-8"],
+PrivateNotebookOptions -> {"NotebookAuthor" -> ""}
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 182, 3, 72, "Title",ExpressionUUID->"60cd264f-7cbb-46f7-b7fd-0e859ee63ef5"],
+Cell[765, 27, 164, 3, 41, "Author",ExpressionUUID->"749433de-af86-4704-b9b4-1e540f57d0b0"],
+Cell[CellGroupData[{
+Cell[954, 34, 181, 3, 26, "AbstractSection",ExpressionUUID->"1645a531-1c59-4a1a-855e-6e5830bae2e1"],
+Cell[1138, 39, 469, 9, 111, "Abstract",ExpressionUUID->"0aa70b61-bce8-4634-bc5e-a8c7359d8d1d"],
+Cell[1610, 50, 240, 7, 41, "AbstractMath",ExpressionUUID->"77b5bb83-4caa-4fc5-bf38-b632afe36db1"],
+Cell[1853, 59, 122, 0, 16, "AbstractContinuation",ExpressionUUID->"5142cb9c-4682-4679-bd06-6705aa15a2c0"],
+Cell[1978, 61, 154, 3, 28, "Date",ExpressionUUID->"9986d794-3232-43ae-b1ca-c1ed4f7ad95e"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2169, 69, 169, 3, 47, "Section",ExpressionUUID->"7415b166-7e2e-4669-a79e-c60493fe37d9"],
+Cell[CellGroupData[{
+Cell[2363, 76, 161, 3, 33, "Subsection",ExpressionUUID->"d0321d1d-82fc-4f1b-92bb-804ca6892a38"],
+Cell[2527, 81, 148, 2, 20, "Text",ExpressionUUID->"86014769-09dc-4287-9527-6b914e5c7adf"],
+Cell[2678, 85, 236, 7, 41, "Equation",ExpressionUUID->"c2532332-bfc6-489e-8d05-3c344dd8ee4a"],
+Cell[CellGroupData[{
+Cell[2939, 96, 110, 0, 15, "Item1Numbered",ExpressionUUID->"4fe373e5-a578-4287-acd6-b8c14d433104"],
+Cell[CellGroupData[{
+Cell[3074, 100, 112, 0, 14, "Item1Paragraph",ExpressionUUID->"4a25eb73-e5e3-4488-bec1-57e84a035619"],
+Cell[CellGroupData[{
+Cell[3211, 104, 110, 0, 15, "Item2Numbered",ExpressionUUID->"c55c665d-0ca9-47a2-b606-7412c317ebfe"],
+Cell[CellGroupData[{
+Cell[3346, 108, 112, 0, 14, "Item2Paragraph",ExpressionUUID->"ee8ebfb0-ae59-430c-9c4c-077b75a0d7ec"],
+Cell[CellGroupData[{
+Cell[3483, 112, 110, 0, 15, "Item3Numbered",ExpressionUUID->"03f17799-05b5-46cd-ae6c-96a03faea723"],
+Cell[3596, 114, 112, 0, 14, "Item3Paragraph",ExpressionUUID->"e736ceb2-16fa-425d-a473-bb9cfb5d9a10"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[3771, 121, 157, 2, 20, "Text",ExpressionUUID->"0b76a60b-ec9d-4a76-979a-1c39a341813d"],
+Cell[3931, 125, 244, 7, 41, "EquationNumbered",ExpressionUUID->"fade37d9-e940-43eb-987e-0be5d3d83802"],
+Cell[CellGroupData[{
+Cell[4200, 136, 94, 0, 15, "Item1",ExpressionUUID->"bc2a3673-cb04-4fe2-b512-bc16d2f90e9f"],
+Cell[CellGroupData[{
+Cell[4319, 140, 112, 0, 14, "Item1Paragraph",ExpressionUUID->"09decbda-087e-4157-ac0b-7bcf3230208b"],
+Cell[CellGroupData[{
+Cell[4456, 144, 94, 0, 15, "Item2",ExpressionUUID->"ed5238e3-b658-44a0-aaa8-78e84dcf56e5"],
+Cell[CellGroupData[{
+Cell[4575, 148, 112, 0, 14, "Item2Paragraph",ExpressionUUID->"f4cab8a8-6fdc-4b98-b3fd-69cb79079d7e"],
+Cell[CellGroupData[{
+Cell[4712, 152, 94, 0, 15, "Item3",ExpressionUUID->"5bee4162-5b0e-412b-9b09-9828a64123c0"],
+Cell[4809, 154, 112, 0, 14, "Item3Paragraph",ExpressionUUID->"154a3814-1283-43b4-a8e8-fe81318b6387"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5018, 164, 279, 4, 33, "Subsection",ExpressionUUID->"15aea821-da53-4fad-bca7-865674141bc1"],
+Cell[CellGroupData[{
+Cell[5322, 172, 1554, 30, 162, "Figure",ExpressionUUID->"99e83c58-a94e-4f56-9bc5-8634c8e1e65b"],
+Cell[6879, 204, 295, 6, 20, "FigureCaption",ExpressionUUID->"9a17c8e0-2b28-4c95-971c-55f13a33e23b"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[7211, 215, 1555, 30, 162, "Picture",ExpressionUUID->"fd2f00d3-7338-4f83-b0ab-4b30c935c41f"],
+Cell[8769, 247, 302, 6, 20, "PictureCaption",ExpressionUUID->"55f97de3-55fb-4f7b-9c6d-bbb4f0ac36d4"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[9132, 260, 188, 3, 47, "Section",ExpressionUUID->"1750366a-c8bb-4de4-9119-34e9b14720c4"],
+Cell[CellGroupData[{
+Cell[9345, 267, 261, 8, 20, "TableTitle",ExpressionUUID->"a9838235-2916-403c-8dac-b0f8f8f7b660"],
+Cell[9609, 277, 2623, 54, 100, "Table",ExpressionUUID->"b6b85ed1-5008-4027-a57d-705a7cf240c7"],
+Cell[12235, 333, 98, 0, 16, "TableNote",ExpressionUUID->"68d15edb-8a47-4c32-8801-94d4a1de6c88"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[12370, 338, 286, 6, 20, "TableTitle",ExpressionUUID->"8d8edc54-3cef-4249-800c-b5b3ec59cbe3"],
+Cell[12659, 346, 3615, 71, 100, "Table",ExpressionUUID->"0b2bebad-6f26-4945-ba6a-ba477fe4e632"],
+Cell[16277, 419, 98, 0, 16, "TableNote",ExpressionUUID->"51d793f5-64fe-40e4-b6bd-8bd37b53d19b"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[16412, 424, 286, 6, 20, "TableTitle",ExpressionUUID->"03078fe5-84f5-4e56-94ce-2c492e6f7df3"],
+Cell[16701, 432, 4578, 88, 100, "Table",ExpressionUUID->"b8b1c24e-9348-4633-86ab-21c80dd2cb88"],
+Cell[21282, 522, 98, 0, 16, "TableNote",ExpressionUUID->"995df6bd-f425-4e45-addf-a106aad1dc5c"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[21417, 527, 286, 6, 20, "TableTitle",ExpressionUUID->"939f5c04-c4ec-41e0-8562-2923ea56208e"],
+Cell[21706, 535, 5556, 105, 115, "Table",ExpressionUUID->"a5cc4d2b-e60f-4563-b936-257964010db9"],
+Cell[27265, 642, 98, 0, 16, "TableNote",ExpressionUUID->"14486a6b-82f0-47c6-8b5c-95a6ecb68676"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[27400, 647, 104, 0, 33, "Subsection",ExpressionUUID->"82c01f52-09c0-4544-a991-6e9247e8f5c8"],
+Cell[CellGroupData[{
+Cell[27529, 651, 262, 6, 20, "Theorem",ExpressionUUID->"39cf16f7-0273-44cc-a8b8-40339e5f34b9"],
+Cell[27794, 659, 120, 0, 20, "TheoremContinuation",ExpressionUUID->"4cc03f50-fd93-455b-bbc3-a085d2006b4a"],
+Cell[27917, 661, 276, 6, 20, "Corollary",ExpressionUUID->"61a4c7ac-ff5b-41c0-8a79-c387f1c79a30"],
+Cell[28196, 669, 124, 0, 20, "CorollaryContinuation",ExpressionUUID->"102035ae-d120-458d-bb9b-a1578efc90c0"],
+Cell[28323, 671, 271, 6, 20, "Definition",ExpressionUUID->"ffeeac32-bd3a-4705-9a7a-85c440134da4"],
+Cell[28597, 679, 126, 0, 20, "DefinitionContinuation",ExpressionUUID->"c8a2aac8-0404-4aeb-b9b1-e09be87eba1c"],
+Cell[28726, 681, 290, 6, 20, "Proposition",ExpressionUUID->"d446a37f-9164-4681-9956-69af9f8511bd"],
+Cell[29019, 689, 128, 0, 20, "PropositionContinuation",ExpressionUUID->"3e2c6c48-6fff-4b69-9706-1ce13a7ecd5e"],
+Cell[29150, 691, 283, 6, 20, "Conjecture",ExpressionUUID->"1512f469-0576-4ad2-a908-b2c1795e5625"],
+Cell[29436, 699, 126, 0, 20, "ConjectureContinuation",ExpressionUUID->"bf5e80e7-16e3-4437-badd-106d64f04be8"],
+Cell[29565, 701, 248, 6, 20, "Axiom",ExpressionUUID->"9a93772d-defd-4046-b2aa-de7494549e37"],
+Cell[29816, 709, 116, 0, 20, "AxiomContinuation",ExpressionUUID->"d7e15457-b5dc-4bbc-9eed-abe869c3d48f"],
+Cell[29935, 711, 241, 6, 20, "Rule",ExpressionUUID->"25171a61-33eb-48b1-bc32-a3887e237b82"],
+Cell[30179, 719, 114, 0, 20, "RuleContinuation",ExpressionUUID->"f25acdd8-d664-42f8-a09d-604e0bb11d21"],
+Cell[30296, 721, 262, 6, 20, "Example",ExpressionUUID->"f7a20f37-57d7-44d1-8aba-917fbb498a17"],
+Cell[30561, 729, 120, 0, 20, "ExampleContinuation",ExpressionUUID->"c03a5124-d44e-41c7-a64f-0a28b2a9fd90"],
+Cell[30684, 731, 255, 6, 20, "Remark",ExpressionUUID->"62504524-31dd-480b-a490-76468cb69167"],
+Cell[30942, 739, 118, 0, 20, "RemarkContinuation",ExpressionUUID->"72cf0103-1a6c-4c1b-b0c3-79df62f06d74"],
+Cell[31063, 741, 267, 6, 20, "Solution",ExpressionUUID->"8b8ba7bb-5391-4461-ac94-1a1b6888397b"],
+Cell[31333, 749, 122, 0, 20, "SolutionContinuation",ExpressionUUID->"898ae141-3dfc-4264-988b-75ae98f1e7a2"],
+Cell[31458, 751, 249, 6, 20, "Proof",ExpressionUUID->"058dc669-a356-43f6-b9d3-4c98743a623d"],
+Cell[31710, 759, 116, 0, 20, "ProofContinuation",ExpressionUUID->"1d2622d1-1490-4711-9468-c2baea6bfd14"],
+Cell[31829, 761, 84, 0, 23, "QED",ExpressionUUID->"ea44ca92-ad56-42a3-abfb-4bae3947a3ac"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[31974, 768, 107, 0, 47, "AppendixSection",ExpressionUUID->"5dec23ba-b0ea-4178-b8d8-3455d957dceb"],
+Cell[CellGroupData[{
+Cell[32106, 772, 172, 3, 20, "Appendix",ExpressionUUID->"af776201-d3e4-4fdd-9cbb-8c59ea2429b3"],
+Cell[32281, 777, 244, 7, 41, "AppendixEquation",ExpressionUUID->"c7a5161e-847c-489b-be69-f1b4c6f87955"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[32574, 790, 121, 0, 47, "AcknowledgmentsSection",ExpressionUUID->"25b0b648-4232-42a5-8740-423e37cde50b"],
+Cell[32698, 792, 113, 0, 20, "Acknowledgments",ExpressionUUID->"4ddac49c-66e8-4d12-8f98-e31d36ade4d7"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[32848, 797, 105, 0, 47, "EndnoteSection",ExpressionUUID->"2c55b2ba-4e44-4f4e-90a4-5579491a6ef0"],
+Cell[32956, 799, 98, 0, 16, "Endnote",ExpressionUUID->"6b71fe72-3bab-4ab0-aae4-bed7f0215f31"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[33091, 804, 109, 0, 47, "ReferenceSection",ExpressionUUID->"75372d43-35ba-4618-bf22-a0fe56204639"],
+Cell[CellGroupData[{
+Cell[33225, 808, 301, 9, 16, "Reference",ExpressionUUID->"9f8e0647-19cb-498d-a03e-65106d79cbf9"],
+Cell[33529, 819, 321, 9, 16, "Reference",ExpressionUUID->"b1d99fe9-c612-4464-a058-26f8fded83a5"],
+Cell[33853, 830, 338, 9, 16, "Reference",ExpressionUUID->"e57ad71b-b6a1-4a03-bdcb-5da0be2c3abe"],
+Cell[34194, 841, 251, 8, 16, "Reference",ExpressionUUID->"67de2eb8-c302-40f5-8ebe-107b70c58d09"],
+Cell[34448, 851, 271, 8, 16, "Reference",ExpressionUUID->"8db5a067-9c02-4d9d-aab2-471d71bfe5d7"],
+Cell[34722, 861, 288, 8, 16, "Reference",ExpressionUUID->"69d3354f-3ec5-4f2d-af98-eca2db4a63f9"],
+Cell[35013, 871, 380, 6, 30, "Reference",ExpressionUUID->"83c4bf66-004f-4626-b281-f304824b5350"],
+Cell[35396, 879, 419, 7, 30, "Reference",ExpressionUUID->"3d9f3920-d026-4185-a402-8fa2c437eba5"],
+Cell[35818, 888, 419, 7, 30, "Reference",ExpressionUUID->"7d7b686c-e3dd-409f-9ffe-4b822f6c0094"],
+Cell[36240, 897, 244, 4, 16, "Reference",ExpressionUUID->"7e59ed23-1ad0-4eea-8262-9d6b3de90713"],
+Cell[36487, 903, 213, 3, 16, "Reference",ExpressionUUID->"b8192e17-a1a4-4c00-9718-eaa60a099338"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+

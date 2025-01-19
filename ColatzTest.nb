@@ -1,0 +1,1257 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 12.1' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     50970,       1249]
+NotebookOptionsPosition[     32646,        871]
+NotebookOutlinePosition[     48356,       1196]
+CellTagsIndexPosition[     48313,       1193]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"AppendTo", "[", 
+   RowBox[{"$Path", ",", " ", 
+    RowBox[{"FileNameJoin", "[", 
+     RowBox[{"{", 
+      RowBox[{
+      "$HomeDirectory", ",", "\"\<git\>\"", ",", " ", "\"\<repository\>\"", 
+       ",", "\"\<CollatzBinary\>\""}], "}"}], "]"}]}], "]"}], ";"}]], "Input",\
+
+ CellChangeTimes->{3.8034987041173058`*^9},
+ CellLabel->"In[1]:=",
+ CellID->1471284237,ExpressionUUID->"15c3ec29-24c5-460f-9e97-c51302aba40a"],
+
+Cell[BoxData[{
+ RowBox[{"ClearAll", "[", "\"\<CollatzBinary`*\>\"", 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Get", "[", "\"\<CollatzBinary/CollatzBinary.m\>\"", "]"}]}], "Input",\
+
+ CellChangeTimes->{{3.786797989905087*^9, 3.7867980091578283`*^9}, {
+  3.786798186429365*^9, 3.7867981898305197`*^9}, {3.786877433936913*^9, 
+  3.786877521846019*^9}, {3.8034983273499603`*^9, 3.803498353315032*^9}, {
+  3.803498694320136*^9, 3.8034986970938473`*^9}},
+ CellLabel->"In[5]:=",
+ CellID->1839908567,ExpressionUUID->"bdccf4ca-8ada-438f-b566-0bda284e55a6"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"eval", "[", 
+  RowBox[{
+   RowBox[{"collatzTLogic", "[", "7", "]"}], ",", "63"}], 
+  "]"}]], "VerificationTest",
+ CellChangeTimes->{{3.803498772913911*^9, 3.803498820439776*^9}, {
+  3.803498862344726*^9, 3.8034988783192*^9}, {3.803499203610018*^9, 
+  3.803499207496685*^9}, {3.8034993434755898`*^9, 3.803499344170146*^9}},
+ CellLabel->"In[5]:=",
+ CellID->1271949122,ExpressionUUID->"a4ae9c1c-45c5-448c-b145-b192d51bf1ca"],
+
+Cell[BoxData[
+ RowBox[{"collatzT", "[", "63", "]"}]], "ExpectedOutput",
+ CellChangeTimes->{{3.80349925378522*^9, 3.803499286665463*^9}, {
+  3.803499330714293*^9, 3.803499341138212*^9}},
+ CellID->1596671216,ExpressionUUID->"6059733e-fb5c-4e39-b102-6d725ee5e102"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"TestID", "\[Rule]", "\"\<test1\>\""}], "}"}]], "TestOptions",
+ CellChangeTimes->{{3.803499353919488*^9, 3.8034993759539967`*^9}},
+ CellID->1075869336,ExpressionUUID->"197c0dfe-7422-4c4c-b98b-7c90f0ff6ae7"],
+
+Cell[BoxData[
+ PaneBox[
+  TagBox[GridBox[{
+     {
+      DynamicModuleBox[{MUnit`Palette`Private`hover$$ = False}, 
+       DynamicWrapperBox[
+        TagBox[
+         TooltipBox[
+          ButtonBox[
+           TagBox[GridBox[{
+              {
+               PaneBox[
+                
+                DynamicBox[FEPrivate`FrontEndResource[
+                 "MUnitExpressions", "Add"],
+                 ImageSizeCache->{12., {3., 9.}}],
+                BaselinePosition->(Center -> Scaled[0.5])], 
+               StyleBox[
+                
+                DynamicBox[FEPrivate`FrontEndResource[
+                 "MUnitStrings", "AddMessages-Label"],
+                 ImageSizeCache->{81., {3., 9.}}], "ButtonText",
+                StripOnInput->False,
+                FontColor->Dynamic[
+                  If[MUnit`Palette`Private`hover$$, 
+                   RGBColor[0.9059, 0.3451, 0.102], Inherited]]]}
+             },
+             AutoDelete->False,
+             
+             GridBoxItemSize->{
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+             GridBoxSpacings->{"Columns" -> {{0.4}}, "Rows" -> {{Automatic}}}],
+            "Grid"],
+           
+           Appearance->FEPrivate`FrontEndResource[
+            "MUnitExpressions", "ButtonAppearances"],
+           
+           ButtonFunction:>
+            Block[{$ContextPath}, Needs["MUnit`"]; MUnit`addMessages[]],
+           Evaluator->Automatic,
+           FrameMargins->{{10, 10}, {0, 0}},
+           ImageSize->Automatic,
+           Method->"Queued"],
+          DynamicBox[
+           FEPrivate`FrontEndResource["MUnitStrings", "AddMessages-Tooltip"]],
+          
+          TooltipDelay->0.5],
+         Annotation[#, 
+          Dynamic[
+           RawBoxes[
+            FEPrivate`FrontEndResource[
+            "MUnitStrings", "AddMessages-Tooltip"]]], "Tooltip"]& ], 
+        MUnit`Palette`Private`hover$$ = CurrentValue["MouseOver"],
+        ImageSizeCache->{120., {9., 17.}}],
+       DynamicModuleValues:>{}], 
+      TagBox[GridBox[{
+         {
+          DynamicModuleBox[{MUnit`Palette`Private`hover$$ = False}, 
+           DynamicWrapperBox[
+            TagBox[
+             TooltipBox[
+              ButtonBox[
+               TagBox[GridBox[{
+                  {
+                   PaneBox[
+                    
+                    DynamicBox[FEPrivate`FrontEndResource[
+                    "MUnitExpressions", "Add"],
+                    ImageSizeCache->{12., {3., 9.}}],
+                    BaselinePosition->(Center -> Scaled[0.5])], 
+                   StyleBox[
+                    
+                    DynamicBox[FEPrivate`FrontEndResource[
+                    "MUnitStrings", "AddOptions-Label"],
+                    ImageSizeCache->{69., {2., 9.}}], "ButtonText",
+                    StripOnInput->False,
+                    FontColor->Dynamic[
+                    If[MUnit`Palette`Private`hover$$, 
+                    RGBColor[0.9059, 0.3451, 0.102], Inherited]]]}
+                 },
+                 AutoDelete->False,
+                 
+                 GridBoxItemSize->{
+                  "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+                 
+                 GridBoxSpacings->{
+                  "Columns" -> {{0.4}}, "Rows" -> {{Automatic}}}],
+                "Grid"],
+               
+               Appearance->FEPrivate`FrontEndResource[
+                "MUnitExpressions", "ButtonAppearances"],
+               
+               ButtonFunction:>
+                Block[{$ContextPath}, Needs["MUnit`"]; MUnit`addOptions[]],
+               Evaluator->Automatic,
+               FrameMargins->{{10, 10}, {0, 0}},
+               ImageSize->Automatic,
+               Method->"Queued"],
+              DynamicBox[
+               FEPrivate`FrontEndResource[
+               "MUnitStrings", "AddOptions-Tooltip"]],
+              TooltipDelay->0.5],
+             Annotation[#, 
+              Dynamic[
+               RawBoxes[
+                FEPrivate`FrontEndResource[
+                "MUnitStrings", "AddOptions-Tooltip"]]], "Tooltip"]& ], 
+            MUnit`Palette`Private`hover$$ = CurrentValue["MouseOver"],
+            ImageSizeCache->{108., {9., 17.}}],
+           DynamicModuleValues:>{}], 
+          ActionMenuBox[
+           ButtonBox["\<\"\"\>",
+            
+            Appearance->FEPrivate`FrontEndResource[
+             "MUnitExpressions", "ButtonAppearancesNoLeftBorder"],
+            ButtonFunction:>{},
+            ContentPadding->False,
+            Evaluator->None,
+            Method->"Preemptive"], {
+           
+           DynamicBox[FEPrivate`FrontEndResource[
+            "MUnitStrings", "MemoryConstraint-Label"]]:>
+           Block[{$ContextPath}, Needs["MUnit`"]; 
+            MUnit`InsertOptionRule["MemoryConstraint"]], 
+           
+           DynamicBox[FEPrivate`FrontEndResource[
+            "MUnitStrings", "SameTest-Label"]]:>
+           Block[{$ContextPath}, Needs["MUnit`"]; 
+            MUnit`InsertOptionRule["SameTest"]], 
+           
+           DynamicBox[FEPrivate`FrontEndResource[
+            "MUnitStrings", "TestID-Label"]]:>
+           Block[{$ContextPath}, Needs["MUnit`"]; 
+            MUnit`InsertOptionRule["TestID"]], 
+           
+           DynamicBox[FEPrivate`FrontEndResource[
+            "MUnitStrings", "TimeConstraint-Label"]]:>
+           Block[{$ContextPath}, Needs["MUnit`"]; 
+            MUnit`InsertOptionRule["TimeConstraint"]]},
+           Appearance->None,
+           Method->"Queued"]}
+        },
+        AutoDelete->False,
+        GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+        GridBoxSpacings->{"Columns" -> {{0}}, "Rows" -> {{Automatic}}}],
+       "Grid"]}
+    },
+    AutoDelete->False,
+    GridBoxAlignment->{"Columns" -> {{Automatic}}, "Rows" -> {{Center}}},
+    GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{2}}},
+    GridBoxSpacings->{
+     "ColumnsIndexed" -> {2 -> 0.5, 3 -> 2, 4 -> 0.5}, 
+      "Rows" -> {{Automatic}}}],
+   "Grid"],
+  Alignment->{Left, Center},
+  ImageSize->Full]], "BottomCell",
+ CellID->768085495,ExpressionUUID->"c106165e-cfdd-4dae-a386-0e2fb9332b38"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"eval", "[", 
+    RowBox[{
+     RowBox[{"collatzTLogic", "[", "5", "]"}], ",", "i"}], "]"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "1", ",", 
+     RowBox[{
+      RowBox[{"2", "^", "5"}], "-", "1"}]}], "}"}]}], 
+  "]"}]], "VerificationTest",
+ CellChangeTimes->{{3.803499391146968*^9, 3.803499437538617*^9}, {
+  3.8035058814424257`*^9, 3.803505886316503*^9}, {3.803549501473338*^9, 
+  3.80354950953808*^9}},
+ CellLabel->"In[7]:=",
+ CellID->130833930,ExpressionUUID->"046ddf74-7dce-4dde-a742-67e0b719381c"],
+
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"collatzT", "[", "i", "]"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", " ", "1", ",", 
+     RowBox[{
+      RowBox[{"2", "^", "5"}], "-", "1"}]}], "}"}]}], "]"}]], "ExpectedOutput",\
+
+ CellChangeTimes->{{3.8034994411385717`*^9, 3.803499463954443*^9}, {
+  3.803505892809669*^9, 3.803505893462699*^9}, {3.8035495129944477`*^9, 
+  3.803549513619793*^9}},
+ CellID->2050090629,ExpressionUUID->"2e013ff7-b289-480c-bd3e-3f7f5fb11e14"],
+
+Cell[BoxData[
+ PaneBox[
+  TagBox[GridBox[{
+     {
+      DynamicModuleBox[{MUnit`Palette`Private`hover$$ = False}, 
+       DynamicWrapperBox[
+        TagBox[
+         TooltipBox[
+          ButtonBox[
+           TagBox[GridBox[{
+              {
+               PaneBox[
+                
+                DynamicBox[FEPrivate`FrontEndResource[
+                 "MUnitExpressions", "Add"],
+                 ImageSizeCache->{12., {3., 9.}}],
+                BaselinePosition->(Center -> Scaled[0.5])], 
+               StyleBox[
+                
+                DynamicBox[FEPrivate`FrontEndResource[
+                 "MUnitStrings", "AddMessages-Label"],
+                 ImageSizeCache->{81., {3., 9.}}], "ButtonText",
+                StripOnInput->False,
+                FontColor->Dynamic[
+                  If[MUnit`Palette`Private`hover$$, 
+                   RGBColor[0.9059, 0.3451, 0.102], Inherited]]]}
+             },
+             AutoDelete->False,
+             
+             GridBoxItemSize->{
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+             GridBoxSpacings->{"Columns" -> {{0.4}}, "Rows" -> {{Automatic}}}],
+            "Grid"],
+           
+           Appearance->FEPrivate`FrontEndResource[
+            "MUnitExpressions", "ButtonAppearances"],
+           
+           ButtonFunction:>
+            Block[{$ContextPath}, Needs["MUnit`"]; MUnit`addMessages[]],
+           Evaluator->Automatic,
+           FrameMargins->{{10, 10}, {0, 0}},
+           ImageSize->Automatic,
+           Method->"Queued"],
+          DynamicBox[
+           FEPrivate`FrontEndResource["MUnitStrings", "AddMessages-Tooltip"]],
+          
+          TooltipDelay->0.5],
+         Annotation[#, 
+          Dynamic[
+           RawBoxes[
+            FEPrivate`FrontEndResource[
+            "MUnitStrings", "AddMessages-Tooltip"]]], "Tooltip"]& ], 
+        MUnit`Palette`Private`hover$$ = CurrentValue["MouseOver"],
+        ImageSizeCache->{120., {9., 17.}}],
+       DynamicModuleValues:>{}], 
+      TagBox[GridBox[{
+         {
+          DynamicModuleBox[{MUnit`Palette`Private`hover$$ = False}, 
+           DynamicWrapperBox[
+            TagBox[
+             TooltipBox[
+              ButtonBox[
+               TagBox[GridBox[{
+                  {
+                   PaneBox[
+                    
+                    DynamicBox[FEPrivate`FrontEndResource[
+                    "MUnitExpressions", "Add"],
+                    ImageSizeCache->{12., {3., 9.}}],
+                    BaselinePosition->(Center -> Scaled[0.5])], 
+                   StyleBox[
+                    
+                    DynamicBox[FEPrivate`FrontEndResource[
+                    "MUnitStrings", "AddOptions-Label"],
+                    ImageSizeCache->{69., {2., 9.}}], "ButtonText",
+                    StripOnInput->False,
+                    FontColor->Dynamic[
+                    If[MUnit`Palette`Private`hover$$, 
+                    RGBColor[0.9059, 0.3451, 0.102], Inherited]]]}
+                 },
+                 AutoDelete->False,
+                 
+                 GridBoxItemSize->{
+                  "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+                 
+                 GridBoxSpacings->{
+                  "Columns" -> {{0.4}}, "Rows" -> {{Automatic}}}],
+                "Grid"],
+               
+               Appearance->FEPrivate`FrontEndResource[
+                "MUnitExpressions", "ButtonAppearances"],
+               
+               ButtonFunction:>
+                Block[{$ContextPath}, Needs["MUnit`"]; MUnit`addOptions[]],
+               Evaluator->Automatic,
+               FrameMargins->{{10, 10}, {0, 0}},
+               ImageSize->Automatic,
+               Method->"Queued"],
+              DynamicBox[
+               FEPrivate`FrontEndResource[
+               "MUnitStrings", "AddOptions-Tooltip"]],
+              TooltipDelay->0.5],
+             Annotation[#, 
+              Dynamic[
+               RawBoxes[
+                FEPrivate`FrontEndResource[
+                "MUnitStrings", "AddOptions-Tooltip"]]], "Tooltip"]& ], 
+            MUnit`Palette`Private`hover$$ = CurrentValue["MouseOver"],
+            ImageSizeCache->{108., {9., 17.}}],
+           DynamicModuleValues:>{}], 
+          ActionMenuBox[
+           ButtonBox["\<\"\"\>",
+            
+            Appearance->FEPrivate`FrontEndResource[
+             "MUnitExpressions", "ButtonAppearancesNoLeftBorder"],
+            ButtonFunction:>{},
+            ContentPadding->False,
+            Evaluator->None,
+            Method->"Preemptive"], {
+           
+           DynamicBox[FEPrivate`FrontEndResource[
+            "MUnitStrings", "MemoryConstraint-Label"]]:>
+           Block[{$ContextPath}, Needs["MUnit`"]; 
+            MUnit`InsertOptionRule["MemoryConstraint"]], 
+           
+           DynamicBox[FEPrivate`FrontEndResource[
+            "MUnitStrings", "SameTest-Label"]]:>
+           Block[{$ContextPath}, Needs["MUnit`"]; 
+            MUnit`InsertOptionRule["SameTest"]], 
+           
+           DynamicBox[FEPrivate`FrontEndResource[
+            "MUnitStrings", "TestID-Label"]]:>
+           Block[{$ContextPath}, Needs["MUnit`"]; 
+            MUnit`InsertOptionRule["TestID"]], 
+           
+           DynamicBox[FEPrivate`FrontEndResource[
+            "MUnitStrings", "TimeConstraint-Label"]]:>
+           Block[{$ContextPath}, Needs["MUnit`"]; 
+            MUnit`InsertOptionRule["TimeConstraint"]]},
+           Appearance->None,
+           Method->"Queued"]}
+        },
+        AutoDelete->False,
+        GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+        GridBoxSpacings->{"Columns" -> {{0}}, "Rows" -> {{Automatic}}}],
+       "Grid"]}
+    },
+    AutoDelete->False,
+    GridBoxAlignment->{"Columns" -> {{Automatic}}, "Rows" -> {{Center}}},
+    GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{2}}},
+    GridBoxSpacings->{
+     "ColumnsIndexed" -> {2 -> 0.5, 3 -> 2, 4 -> 0.5}, 
+      "Rows" -> {{Automatic}}}],
+   "Grid"],
+  Alignment->{Left, Center},
+  ImageSize->Full]], "BottomCell",
+ CellID->688712348,ExpressionUUID->"38ea74e8-c8e9-4952-9ccb-02030b8522a0"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Table", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"eval", "[", 
+      RowBox[{
+       RowBox[{"collatzTLogic", "[", "5", "]"}], ",", "i"}], "]"}], " ", 
+     "\[Equal]", " ", 
+     RowBox[{"collatzT", "[", "i", "]"}]}], ",", " ", 
+    RowBox[{"{", 
+     RowBox[{"i", ",", "1", ",", 
+      RowBox[{
+       RowBox[{"2", "^", "5"}], "-", "1"}]}], "}"}]}], "]"}], " "}]], "Input",\
+
+ CellChangeTimes->{{3.8035499811166687`*^9, 3.803550003843709*^9}},
+ CellLabel->"In[15]:=",
+ CellID->538520547,ExpressionUUID->"6eab16c2-e513-4210-98ea-1549148616fb"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "True", ",", "True", ",", "True", ",", "True", ",", "True", ",", "True", 
+   ",", "True", ",", "True", ",", "True", ",", "True", ",", "True", ",", 
+   "True", ",", "True", ",", "True", ",", "True", ",", "True", ",", "True", 
+   ",", "True", ",", "True", ",", "True", ",", "True", ",", "True", ",", 
+   "True", ",", "True", ",", "False", ",", "True", ",", "True", ",", "True", 
+   ",", "True", ",", "True", ",", "True"}], "}"}]], "Output",
+ CellChangeTimes->{3.803550008120545*^9},
+ CellLabel->"Out[15]=",
+ CellID->1873020197,ExpressionUUID->"dc86b3a0-3ad7-49f0-8497-3ed915e9b3b3"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"eval", "[", 
+    RowBox[{
+     RowBox[{"collatzTLogic", "[", "9", "]"}], ",", "i"}], "]"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "1", ",", 
+     RowBox[{
+      RowBox[{"2", "^", "9"}], "-", "1"}]}], "}"}]}], 
+  "]"}]], "VerificationTest",
+ CellChangeTimes->{{3.803499391146968*^9, 3.803499437538617*^9}, {
+  3.8035058814424257`*^9, 3.803505886316503*^9}, {3.803505929741888*^9, 
+  3.8035059353903723`*^9}},
+ CellLabel->"In[8]:=",
+ CellID->414605087,ExpressionUUID->"e48d4d7d-cca2-4bba-9eb2-ab14ac713dea"],
+
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"collatzT", "[", "i", "]"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", " ", "1", ",", 
+     RowBox[{
+      RowBox[{"2", "^", "9"}], "-", "1"}]}], "}"}]}], "]"}]], "ExpectedOutput",\
+
+ CellChangeTimes->{{3.8034994411385717`*^9, 3.803499463954443*^9}, {
+  3.803505892809669*^9, 3.803505893462699*^9}, {3.803505939590518*^9, 
+  3.8035059403461037`*^9}},
+ CellID->1830746341,ExpressionUUID->"1975c0fb-c9b6-4352-8000-de3d973e3f25"],
+
+Cell[BoxData[
+ PaneBox[
+  TagBox[GridBox[{
+     {
+      DynamicModuleBox[{MUnit`Palette`Private`hover$$ = False}, 
+       DynamicWrapperBox[
+        TagBox[
+         TooltipBox[
+          ButtonBox[
+           TagBox[GridBox[{
+              {
+               PaneBox[
+                
+                DynamicBox[FEPrivate`FrontEndResource[
+                 "MUnitExpressions", "Add"],
+                 ImageSizeCache->{12., {3., 9.}}],
+                BaselinePosition->(Center -> Scaled[0.5])], 
+               StyleBox[
+                
+                DynamicBox[FEPrivate`FrontEndResource[
+                 "MUnitStrings", "AddMessages-Label"],
+                 ImageSizeCache->{81., {3., 9.}}], "ButtonText",
+                StripOnInput->False,
+                FontColor->Dynamic[
+                  If[MUnit`Palette`Private`hover$$, 
+                   RGBColor[0.9059, 0.3451, 0.102], Inherited]]]}
+             },
+             AutoDelete->False,
+             
+             GridBoxItemSize->{
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+             GridBoxSpacings->{"Columns" -> {{0.4}}, "Rows" -> {{Automatic}}}],
+            "Grid"],
+           
+           Appearance->FEPrivate`FrontEndResource[
+            "MUnitExpressions", "ButtonAppearances"],
+           
+           ButtonFunction:>
+            Block[{$ContextPath}, Needs["MUnit`"]; MUnit`addMessages[]],
+           Evaluator->Automatic,
+           FrameMargins->{{10, 10}, {0, 0}},
+           ImageSize->Automatic,
+           Method->"Queued"],
+          DynamicBox[
+           FEPrivate`FrontEndResource["MUnitStrings", "AddMessages-Tooltip"]],
+          
+          TooltipDelay->0.5],
+         Annotation[#, 
+          Dynamic[
+           RawBoxes[
+            FEPrivate`FrontEndResource[
+            "MUnitStrings", "AddMessages-Tooltip"]]], "Tooltip"]& ], 
+        MUnit`Palette`Private`hover$$ = CurrentValue["MouseOver"],
+        ImageSizeCache->{120., {9., 17.}}],
+       DynamicModuleValues:>{}], 
+      TagBox[GridBox[{
+         {
+          DynamicModuleBox[{MUnit`Palette`Private`hover$$ = False}, 
+           DynamicWrapperBox[
+            TagBox[
+             TooltipBox[
+              ButtonBox[
+               TagBox[GridBox[{
+                  {
+                   PaneBox[
+                    
+                    DynamicBox[FEPrivate`FrontEndResource[
+                    "MUnitExpressions", "Add"],
+                    ImageSizeCache->{12., {3., 9.}}],
+                    BaselinePosition->(Center -> Scaled[0.5])], 
+                   StyleBox[
+                    
+                    DynamicBox[FEPrivate`FrontEndResource[
+                    "MUnitStrings", "AddOptions-Label"],
+                    ImageSizeCache->{69., {2., 9.}}], "ButtonText",
+                    StripOnInput->False,
+                    FontColor->Dynamic[
+                    If[MUnit`Palette`Private`hover$$, 
+                    RGBColor[0.9059, 0.3451, 0.102], Inherited]]]}
+                 },
+                 AutoDelete->False,
+                 
+                 GridBoxItemSize->{
+                  "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+                 
+                 GridBoxSpacings->{
+                  "Columns" -> {{0.4}}, "Rows" -> {{Automatic}}}],
+                "Grid"],
+               
+               Appearance->FEPrivate`FrontEndResource[
+                "MUnitExpressions", "ButtonAppearances"],
+               
+               ButtonFunction:>
+                Block[{$ContextPath}, Needs["MUnit`"]; MUnit`addOptions[]],
+               Evaluator->Automatic,
+               FrameMargins->{{10, 10}, {0, 0}},
+               ImageSize->Automatic,
+               Method->"Queued"],
+              DynamicBox[
+               FEPrivate`FrontEndResource[
+               "MUnitStrings", "AddOptions-Tooltip"]],
+              TooltipDelay->0.5],
+             Annotation[#, 
+              Dynamic[
+               RawBoxes[
+                FEPrivate`FrontEndResource[
+                "MUnitStrings", "AddOptions-Tooltip"]]], "Tooltip"]& ], 
+            MUnit`Palette`Private`hover$$ = CurrentValue["MouseOver"],
+            ImageSizeCache->{108., {9., 17.}}],
+           DynamicModuleValues:>{}], 
+          ActionMenuBox[
+           ButtonBox["\<\"\"\>",
+            
+            Appearance->FEPrivate`FrontEndResource[
+             "MUnitExpressions", "ButtonAppearancesNoLeftBorder"],
+            ButtonFunction:>{},
+            ContentPadding->False,
+            Evaluator->None,
+            Method->"Preemptive"], {
+           
+           DynamicBox[FEPrivate`FrontEndResource[
+            "MUnitStrings", "MemoryConstraint-Label"]]:>
+           Block[{$ContextPath}, Needs["MUnit`"]; 
+            MUnit`InsertOptionRule["MemoryConstraint"]], 
+           
+           DynamicBox[FEPrivate`FrontEndResource[
+            "MUnitStrings", "SameTest-Label"]]:>
+           Block[{$ContextPath}, Needs["MUnit`"]; 
+            MUnit`InsertOptionRule["SameTest"]], 
+           
+           DynamicBox[FEPrivate`FrontEndResource[
+            "MUnitStrings", "TestID-Label"]]:>
+           Block[{$ContextPath}, Needs["MUnit`"]; 
+            MUnit`InsertOptionRule["TestID"]], 
+           
+           DynamicBox[FEPrivate`FrontEndResource[
+            "MUnitStrings", "TimeConstraint-Label"]]:>
+           Block[{$ContextPath}, Needs["MUnit`"]; 
+            MUnit`InsertOptionRule["TimeConstraint"]]},
+           Appearance->None,
+           Method->"Queued"]}
+        },
+        AutoDelete->False,
+        GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+        GridBoxSpacings->{"Columns" -> {{0}}, "Rows" -> {{Automatic}}}],
+       "Grid"]}
+    },
+    AutoDelete->False,
+    GridBoxAlignment->{"Columns" -> {{Automatic}}, "Rows" -> {{Center}}},
+    GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{2}}},
+    GridBoxSpacings->{
+     "ColumnsIndexed" -> {2 -> 0.5, 3 -> 2, 4 -> 0.5}, 
+      "Rows" -> {{Automatic}}}],
+   "Grid"],
+  Alignment->{Left, Center},
+  ImageSize->Full]], "BottomCell",
+ CellID->251575506,ExpressionUUID->"6d7c509e-62b4-418f-9ba9-03bd5a7fa7fc"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"eval", "[", 
+    RowBox[{
+     RowBox[{"collatzTLogic", "[", "12", "]"}], ",", "i"}], "]"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "1", ",", 
+     RowBox[{
+      RowBox[{"2", "^", "12"}], "-", "1"}]}], "}"}]}], 
+  "]"}]], "VerificationTest",
+ CellChangeTimes->{{3.803499391146968*^9, 3.803499437538617*^9}, {
+  3.8035058814424257`*^9, 3.803505886316503*^9}, {3.803505929741888*^9, 
+  3.8035059353903723`*^9}, {3.803506009761376*^9, 3.803506017410125*^9}},
+ CellLabel->"In[9]:=",
+ CellID->1506798487,ExpressionUUID->"8086bdcf-1bb0-4264-bdef-8758b6d225b0"],
+
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"collatzT", "[", "i", "]"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", " ", "1", ",", 
+     RowBox[{
+      RowBox[{"2", "^", "12"}], "-", "1"}]}], "}"}]}], 
+  "]"}]], "ExpectedOutput",
+ CellChangeTimes->{{3.8034994411385717`*^9, 3.803499463954443*^9}, {
+  3.803505892809669*^9, 3.803505893462699*^9}, {3.803505939590518*^9, 
+  3.8035059403461037`*^9}, {3.8035060206508617`*^9, 3.803506021907743*^9}},
+ CellID->1635005585,ExpressionUUID->"4a85dd92-2226-41d6-bb09-47689f347526"],
+
+Cell[BoxData[
+ PaneBox[
+  TagBox[GridBox[{
+     {
+      DynamicModuleBox[{MUnit`Palette`Private`hover$$ = False}, 
+       DynamicWrapperBox[
+        TagBox[
+         TooltipBox[
+          ButtonBox[
+           TagBox[GridBox[{
+              {
+               PaneBox[
+                
+                DynamicBox[FEPrivate`FrontEndResource[
+                 "MUnitExpressions", "Add"],
+                 ImageSizeCache->{12., {3., 9.}}],
+                BaselinePosition->(Center -> Scaled[0.5])], 
+               StyleBox[
+                
+                DynamicBox[FEPrivate`FrontEndResource[
+                 "MUnitStrings", "AddMessages-Label"],
+                 ImageSizeCache->{81., {3., 9.}}], "ButtonText",
+                StripOnInput->False,
+                FontColor->Dynamic[
+                  If[MUnit`Palette`Private`hover$$, 
+                   RGBColor[0.9059, 0.3451, 0.102], Inherited]]]}
+             },
+             AutoDelete->False,
+             
+             GridBoxItemSize->{
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+             GridBoxSpacings->{"Columns" -> {{0.4}}, "Rows" -> {{Automatic}}}],
+            "Grid"],
+           
+           Appearance->FEPrivate`FrontEndResource[
+            "MUnitExpressions", "ButtonAppearances"],
+           
+           ButtonFunction:>
+            Block[{$ContextPath}, Needs["MUnit`"]; MUnit`addMessages[]],
+           Evaluator->Automatic,
+           FrameMargins->{{10, 10}, {0, 0}},
+           ImageSize->Automatic,
+           Method->"Queued"],
+          DynamicBox[
+           FEPrivate`FrontEndResource["MUnitStrings", "AddMessages-Tooltip"]],
+          
+          TooltipDelay->0.5],
+         Annotation[#, 
+          Dynamic[
+           RawBoxes[
+            FEPrivate`FrontEndResource[
+            "MUnitStrings", "AddMessages-Tooltip"]]], "Tooltip"]& ], 
+        MUnit`Palette`Private`hover$$ = CurrentValue["MouseOver"],
+        ImageSizeCache->{120., {9., 17.}}],
+       DynamicModuleValues:>{}], 
+      TagBox[GridBox[{
+         {
+          DynamicModuleBox[{MUnit`Palette`Private`hover$$ = False}, 
+           DynamicWrapperBox[
+            TagBox[
+             TooltipBox[
+              ButtonBox[
+               TagBox[GridBox[{
+                  {
+                   PaneBox[
+                    
+                    DynamicBox[FEPrivate`FrontEndResource[
+                    "MUnitExpressions", "Add"],
+                    ImageSizeCache->{12., {3., 9.}}],
+                    BaselinePosition->(Center -> Scaled[0.5])], 
+                   StyleBox[
+                    
+                    DynamicBox[FEPrivate`FrontEndResource[
+                    "MUnitStrings", "AddOptions-Label"],
+                    ImageSizeCache->{69., {2., 9.}}], "ButtonText",
+                    StripOnInput->False,
+                    FontColor->Dynamic[
+                    If[MUnit`Palette`Private`hover$$, 
+                    RGBColor[0.9059, 0.3451, 0.102], Inherited]]]}
+                 },
+                 AutoDelete->False,
+                 
+                 GridBoxItemSize->{
+                  "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+                 
+                 GridBoxSpacings->{
+                  "Columns" -> {{0.4}}, "Rows" -> {{Automatic}}}],
+                "Grid"],
+               
+               Appearance->FEPrivate`FrontEndResource[
+                "MUnitExpressions", "ButtonAppearances"],
+               
+               ButtonFunction:>
+                Block[{$ContextPath}, Needs["MUnit`"]; MUnit`addOptions[]],
+               Evaluator->Automatic,
+               FrameMargins->{{10, 10}, {0, 0}},
+               ImageSize->Automatic,
+               Method->"Queued"],
+              DynamicBox[
+               FEPrivate`FrontEndResource[
+               "MUnitStrings", "AddOptions-Tooltip"]],
+              TooltipDelay->0.5],
+             Annotation[#, 
+              Dynamic[
+               RawBoxes[
+                FEPrivate`FrontEndResource[
+                "MUnitStrings", "AddOptions-Tooltip"]]], "Tooltip"]& ], 
+            MUnit`Palette`Private`hover$$ = CurrentValue["MouseOver"],
+            ImageSizeCache->{108., {9., 17.}}],
+           DynamicModuleValues:>{}], 
+          ActionMenuBox[
+           ButtonBox["\<\"\"\>",
+            
+            Appearance->FEPrivate`FrontEndResource[
+             "MUnitExpressions", "ButtonAppearancesNoLeftBorder"],
+            ButtonFunction:>{},
+            ContentPadding->False,
+            Evaluator->None,
+            Method->"Preemptive"], {
+           
+           DynamicBox[FEPrivate`FrontEndResource[
+            "MUnitStrings", "MemoryConstraint-Label"]]:>
+           Block[{$ContextPath}, Needs["MUnit`"]; 
+            MUnit`InsertOptionRule["MemoryConstraint"]], 
+           
+           DynamicBox[FEPrivate`FrontEndResource[
+            "MUnitStrings", "SameTest-Label"]]:>
+           Block[{$ContextPath}, Needs["MUnit`"]; 
+            MUnit`InsertOptionRule["SameTest"]], 
+           
+           DynamicBox[FEPrivate`FrontEndResource[
+            "MUnitStrings", "TestID-Label"]]:>
+           Block[{$ContextPath}, Needs["MUnit`"]; 
+            MUnit`InsertOptionRule["TestID"]], 
+           
+           DynamicBox[FEPrivate`FrontEndResource[
+            "MUnitStrings", "TimeConstraint-Label"]]:>
+           Block[{$ContextPath}, Needs["MUnit`"]; 
+            MUnit`InsertOptionRule["TimeConstraint"]]},
+           Appearance->None,
+           Method->"Queued"]}
+        },
+        AutoDelete->False,
+        GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+        GridBoxSpacings->{"Columns" -> {{0}}, "Rows" -> {{Automatic}}}],
+       "Grid"]}
+    },
+    AutoDelete->False,
+    GridBoxAlignment->{"Columns" -> {{Automatic}}, "Rows" -> {{Center}}},
+    GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{2}}},
+    GridBoxSpacings->{
+     "ColumnsIndexed" -> {2 -> 0.5, 3 -> 2, 4 -> 0.5}, 
+      "Rows" -> {{Automatic}}}],
+   "Grid"],
+  Alignment->{Left, Center},
+  ImageSize->Full]], "BottomCell",
+ CellID->1981712046,ExpressionUUID->"d8545f53-59c2-4d7d-ab55-cdc16c5c608d"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"collatzT", "[", "25", "]"}]], "Input",
+ CellChangeTimes->{{3.8035500479098053`*^9, 3.803550069429975*^9}},
+ CellLabel->"In[17]:=",
+ CellID->2089258845,ExpressionUUID->"9ef0419c-8340-4070-a37c-c0f0e7c0455b"],
+
+Cell[BoxData["38"], "Output",
+ CellChangeTimes->{{3.803550059505951*^9, 3.803550070102132*^9}},
+ CellLabel->"Out[17]=",
+ CellID->1389817474,ExpressionUUID->"cbc657bf-e789-4270-bedb-8d8abfde86a9"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"eval", "[", 
+  RowBox[{
+   RowBox[{"collatzTLogic", "[", "5", "]"}], ",", "25"}], "]"}]], "Input",
+ CellChangeTimes->{{3.803550096349626*^9, 3.803550097253579*^9}},
+ CellLabel->"In[18]:=",
+ CellID->1840649444,ExpressionUUID->"ab7a9909-62c8-4827-9b93-63b0fef6a0e2"],
+
+Cell[BoxData["46"], "Output",
+ CellChangeTimes->{3.8035500984366703`*^9},
+ CellLabel->"Out[18]=",
+ CellID->1456825574,ExpressionUUID->"681d30d0-5307-4bb1-89ac-99d707ac4ef7"]
+}, Open  ]]
+},
+WindowSize->{975, 855},
+WindowMargins->{{193, Automatic}, {Automatic, 180}},
+DockedCells->Cell[
+  BoxData[
+   PanelBox[
+    PaneBox[
+     TagBox[
+      GridBox[{{
+         StyleBox[
+          DynamicBox[
+           FEPrivate`FrontEndResource[
+           "MUnitStrings", "TestingNotebook-Title"], 
+           ImageSizeCache -> {100., {3., 9.}}], StripOnInput -> False, 
+          FontSize -> 12, FontColor -> GrayLevel[0.4]], "\[SpanFromLeft]", 
+         "\[SpanFromLeft]", "\[SpanFromLeft]", "\[SpanFromLeft]", 
+         "\[SpanFromLeft]"}, {
+         DynamicModuleBox[{$CellContext`hover$$ = False}, 
+          DynamicWrapperBox[
+           TagBox[
+            TooltipBox[
+             ButtonBox[
+              PaneBox[
+               TagBox[
+                GridBox[{{
+                   PaneBox[
+                    DynamicBox[
+                    FEPrivate`FrontEndResource["MUnitExpressions", "New"], 
+                    ImageSizeCache -> {15., {5., 10.}}], 
+                    BaselinePosition -> (Center -> Scaled[0.5])], 
+                   StyleBox[
+                    DynamicBox[
+                    FEPrivate`FrontEndResource["MUnitStrings", "New-Label"], 
+                    ImageSizeCache -> {26., {0., 9.}}], "ButtonText", 
+                    StripOnInput -> False, FontColor -> Dynamic[
+                    If[$CellContext`hover$$, 
+                    RGBColor[0.9059, 0.3451, 0.102], Inherited]]]}}, 
+                 AutoDelete -> False, 
+                 GridBoxItemSize -> {
+                  "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+                 GridBoxSpacings -> {
+                  "Columns" -> {{0.4}}, "Rows" -> {{Automatic}}}], "Grid"], 
+               ImageMargins -> {{0, 0}, {2, 0}}], Appearance -> 
+              FEPrivate`FrontEndResource[
+               "MUnitExpressions", "ButtonAppearances"], ButtonFunction :> 
+              Block[{$ContextPath}, Needs["MUnit`"]; MUnit`PaletteInsertTest[
+                  InputNotebook[]]], Evaluator -> Automatic, 
+              FrameMargins -> {{10, 10}, {0, 0}}, 
+              ImageSize -> {Automatic, 28}, Method -> "Queued"], 
+             DynamicBox[
+              FEPrivate`FrontEndResource["MUnitStrings", "New-Tooltip"]], 
+             TooltipDelay -> 0.5], Annotation[#, 
+             Dynamic[
+              RawBoxes[
+               FEPrivate`FrontEndResource["MUnitStrings", "New-Tooltip"]]], 
+             "Tooltip"]& ], $CellContext`hover$$ = CurrentValue["MouseOver"], 
+           ImageSizeCache -> {68., {11., 17.}}], DynamicModuleValues :> {}], 
+         DynamicModuleBox[{$CellContext`hover$$ = False}, 
+          DynamicWrapperBox[
+           TagBox[
+            TooltipBox[
+             ButtonBox[
+              PaneBox[
+               TagBox[
+                GridBox[{{
+                   PaneBox[
+                    DynamicBox[
+                    FEPrivate`FrontEndResource[
+                    "MUnitExpressions", "ConvertSelection"], 
+                    ImageSizeCache -> {15., {5., 10.}}], 
+                    BaselinePosition -> (Center -> Scaled[0.5])], 
+                   StyleBox[
+                    DynamicBox[
+                    FEPrivate`FrontEndResource[
+                    "MUnitStrings", "ConvertSelectiontoTest-Label"], 
+                    ImageSizeCache -> {99., {1., 9.}}], "ButtonText", 
+                    StripOnInput -> False, FontColor -> Dynamic[
+                    If[$CellContext`hover$$, 
+                    RGBColor[0.9059, 0.3451, 0.102], Inherited]]]}}, 
+                 AutoDelete -> False, 
+                 GridBoxItemSize -> {
+                  "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+                 GridBoxSpacings -> {
+                  "Columns" -> {{0.4}}, "Rows" -> {{Automatic}}}], "Grid"], 
+               ImageMargins -> {{0, 0}, {2, 0}}], Appearance -> 
+              FEPrivate`FrontEndResource[
+               "MUnitExpressions", "ButtonAppearances"], ButtonFunction :> 
+              Block[{$ContextPath}, Needs["MUnit`"]; 
+                MUnit`buttonConvertCellGroup[
+                  InputNotebook[]]], Evaluator -> Automatic, 
+              FrameMargins -> {{10, 10}, {0, 0}}, 
+              ImageSize -> {Automatic, 28}, Method -> "Queued"], 
+             DynamicBox[
+              FEPrivate`FrontEndResource[
+              "MUnitStrings", "ConvertSelectiontoTest-Tooltip"]], 
+             TooltipDelay -> 0.5], Annotation[#, 
+             Dynamic[
+              RawBoxes[
+               FEPrivate`FrontEndResource[
+               "MUnitStrings", "ConvertSelectiontoTest-Tooltip"]]], 
+             "Tooltip"]& ], $CellContext`hover$$ = CurrentValue["MouseOver"], 
+           ImageSizeCache -> {141., {11., 17.}}], DynamicModuleValues :> {}], 
+         
+         DynamicModuleBox[{$CellContext`hover$$ = False}, 
+          DynamicWrapperBox[
+           TagBox[
+            TooltipBox[
+             ButtonBox[
+              PaneBox[
+               TagBox[
+                GridBox[{{
+                   PaneBox[
+                    DynamicBox[
+                    FEPrivate`FrontEndResource["MUnitExpressions", "Run"], 
+                    ImageSizeCache -> {15., {5., 10.}}], 
+                    BaselinePosition -> (Center -> Scaled[0.5])], 
+                   StyleBox[
+                    DynamicBox[
+                    FEPrivate`FrontEndResource["MUnitStrings", "Run-Label"], 
+                    ImageSizeCache -> {22., {0., 9.}}], "ButtonText", 
+                    StripOnInput -> False, FontColor -> Dynamic[
+                    If[$CellContext`hover$$, 
+                    RGBColor[0.9059, 0.3451, 0.102], Inherited]]]}}, 
+                 AutoDelete -> False, 
+                 GridBoxItemSize -> {
+                  "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+                 GridBoxSpacings -> {
+                  "Columns" -> {{0.3}}, "Rows" -> {{Automatic}}}], "Grid"], 
+               ImageMargins -> {{0, 0}, {2, 0}}], Appearance -> 
+              FEPrivate`FrontEndResource[
+               "MUnitExpressions", "ButtonAppearances"], ButtonFunction :> 
+              Block[{$ContextPath}, Needs["MUnit`"]; MUnit`PaletteRun[
+                  InputNotebook[]]], Evaluator -> Automatic, 
+              FrameMargins -> {{10, 10}, {0, 0}}, 
+              ImageSize -> {Automatic, 28}, Method -> "Queued"], 
+             DynamicBox[
+              FEPrivate`FrontEndResource["MUnitStrings", "Run-Tooltip"]], 
+             TooltipDelay -> 0.5], Annotation[#, 
+             Dynamic[
+              RawBoxes[
+               FEPrivate`FrontEndResource["MUnitStrings", "Run-Tooltip"]]], 
+             "Tooltip"]& ], $CellContext`hover$$ = CurrentValue["MouseOver"], 
+           ImageSizeCache -> {63., {11., 17.}}], DynamicModuleValues :> {}], 
+         DynamicModuleBox[{$CellContext`hover$$ = False}, 
+          DynamicWrapperBox[
+           ActionMenuBox[
+            ButtonBox[
+             PaneBox[
+              TagBox[
+               GridBox[{{
+                  StyleBox[
+                   DynamicBox[
+                    FEPrivate`FrontEndResource["MUnitStrings", "More-Label"], 
+                    ImageSizeCache -> {30., {0., 9.}}], "ButtonText", 
+                   StripOnInput -> False, FontColor -> Dynamic[
+                    If[$CellContext`hover$$, 
+                    RGBColor[0.9059, 0.3451, 0.102], Inherited]]], 
+                  PaneSelectorBox[{True -> DynamicBox[
+                    FEPrivate`FrontEndResource[
+                    "MUnitExpressions", "Arrow-Hover"], 
+                    ImageSizeCache -> {9., {2., 7.}}], False -> DynamicBox[
+                    FEPrivate`FrontEndResource[
+                    "MUnitExpressions", "Arrow-Off"], 
+                    ImageSizeCache -> {9., {2., 7.}}]}, 
+                   Dynamic[$CellContext`hover$$], 
+                   BaselinePosition -> (Center -> Scaled[0.5])]}}, AutoDelete -> 
+                False, GridBoxItemSize -> {
+                 "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+                GridBoxSpacings -> {
+                 "Columns" -> {{0.5}}, "Rows" -> {{Automatic}}}], "Grid"], 
+              ImageMargins -> {{0, 0}, {0, 0}}], Appearance -> 
+             FEPrivate`FrontEndResource[
+              "MUnitExpressions", "ButtonAppearances"], ButtonFunction :> {}, 
+             ContentPadding -> True, Evaluator -> None, 
+             FrameMargins -> {{10, 10}, {0, 0}}, ImageSize -> {Automatic, 28},
+              Method -> "Preemptive"], {TagBox[
+               GridBox[{{
+                  PaneBox[
+                   DynamicBox[
+                    FEPrivate`FrontEndResource[
+                    "MUnitExpressions", "AssignTestIDs"]], 
+                   BaselinePosition -> (Center -> Scaled[0.55])], 
+                  DynamicBox[
+                   FEPrivate`FrontEndResource[
+                   "MUnitStrings", "AssignTestIDs-Label"]]}}, AutoDelete -> 
+                False, GridBoxItemSize -> {
+                 "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}], 
+               "Grid"] :> 
+             Block[{$ContextPath}, Needs["MUnit`"]; MUnit`PaletteAddTestIDs[
+                 InputNotebook[]]], TagBox[
+               GridBox[{{
+                  PaneBox[
+                   DynamicBox[
+                    FEPrivate`FrontEndResource[
+                    "MUnitExpressions", "SaveAsDotwlt"]], 
+                   BaselinePosition -> (Center -> Scaled[0.55])], 
+                  DynamicBox[
+                   FEPrivate`FrontEndResource[
+                   "MUnitStrings", "SaveAsDotwlt-Label"]]}}, AutoDelete -> 
+                False, GridBoxItemSize -> {
+                 "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}], 
+               "Grid"] :> 
+             Block[{$ContextPath}, Needs["MUnit`"]; MUnit`PaletteSaveAs[
+                 InputNotebook[]]], TagBox[
+               GridBox[{{
+                  PaneBox[
+                   DynamicBox[
+                    FEPrivate`FrontEndResource["MUnitExpressions", "Help"]], 
+                   BaselinePosition -> (Center -> Scaled[0.55])], 
+                  DynamicBox[
+                   FEPrivate`FrontEndResource[
+                   "MUnitStrings", "Help-Label"]]}}, AutoDelete -> False, 
+                GridBoxItemSize -> {
+                 "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}], 
+               "Grid"] :> 
+             SystemOpen["paclet:tutorial/UsingTheTestingFramework"]}, 
+            Appearance -> None, Method -> "Queued"], $CellContext`hover$$ = 
+           CurrentValue["MouseOver"], ImageSizeCache -> {67., {10., 18.}}], 
+          DynamicModuleValues :> {}], 
+         ItemBox["\"\"", ItemSize -> Fit, StripOnInput -> False], 
+         DynamicModuleBox[{$CellContext`hover$$ = False}, 
+          DynamicWrapperBox[
+           TagBox[
+            TooltipBox[
+             PaneSelectorBox[{True -> ButtonBox[
+                 TagBox[
+                  GridBox[{{
+                    PaneBox[
+                    DynamicBox[
+                    FEPrivate`FrontEndResource[
+                    "MUnitExpressions", "ClearTestResults-on"], 
+                    ImageSizeCache -> {15., {5., 10.}}], 
+                    BaselinePosition -> (Center -> Scaled[0.5])], 
+                    StyleBox[
+                    DynamicBox[
+                    FEPrivate`FrontEndResource[
+                    "MUnitStrings", "ClearTestResults-Label"], 
+                    ImageSizeCache -> {96., {1., 9.}}], "ButtonText", 
+                    StripOnInput -> False, FontColor -> Dynamic[
+                    If[$CellContext`hover$$, 
+                    RGBColor[0.9059, 0.3451, 0.102], Inherited]]]}}, 
+                   AutoDelete -> False, 
+                   GridBoxItemSize -> {
+                    "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+                   GridBoxSpacings -> {
+                    "Columns" -> {{0.4}}, "Rows" -> {{Automatic}}}], "Grid"], 
+                 Appearance -> 
+                 FEPrivate`FrontEndResource[
+                  "MUnitExpressions", "ButtonAppearances"], ButtonFunction :> 
+                 Block[{$ContextPath}, Needs["MUnit`"]; 
+                   MUnit`clearTestResults[]], Evaluator -> Automatic, 
+                 FrameMargins -> {{10, 10}, {0, 0}}, 
+                 ImageSize -> {Automatic, 28}, Method -> "Queued"], False -> 
+               ButtonBox[
+                 TagBox[
+                  GridBox[{{
+                    PaneBox[
+                    DynamicBox[
+                    FEPrivate`FrontEndResource[
+                    "MUnitExpressions", "ClearTestResults-off"], 
+                    ImageSizeCache -> {15., {5., 10.}}], 
+                    BaselinePosition -> (Center -> Scaled[0.5])], 
+                    StyleBox[
+                    DynamicBox[
+                    FEPrivate`FrontEndResource[
+                    "MUnitStrings", "ClearTestResults-Label"], 
+                    ImageSizeCache -> {96., {1., 9.}}], "ButtonText", 
+                    StripOnInput -> False, LineColor -> GrayLevel[0.7], 
+                    FrontFaceColor -> 
+                    GrayLevel[0.7], $CellContext`BackFaceColor -> 
+                    GrayLevel[0.7], GraphicsColor -> GrayLevel[0.7], 
+                    FontColor -> GrayLevel[0.7]]}}, AutoDelete -> False, 
+                   GridBoxItemSize -> {
+                    "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+                   GridBoxSpacings -> {
+                    "Columns" -> {{0.4}}, "Rows" -> {{Automatic}}}], "Grid"], 
+                 Appearance -> 
+                 FEPrivate`FrontEndResource[
+                  "MUnitExpressions", "ButtonAppearances"], ButtonFunction :> 
+                 Null, Enabled -> False, Evaluator -> Automatic, 
+                 FrameMargins -> {{10, 10}, {0, 0}}, 
+                 ImageSize -> {Automatic, 28}, Method -> "Queued"]}, 
+              Dynamic[CurrentValue[
+                 ButtonNotebook[], {TaggingRules, "$testsRun"}, False] === 
+               True]], 
+             DynamicBox[
+              FEPrivate`FrontEndResource[
+              "MUnitStrings", "ClearTestResults-Tooltip"]], TooltipDelay -> 
+             0.5], Annotation[#, 
+             Dynamic[
+              RawBoxes[
+               FEPrivate`FrontEndResource[
+               "MUnitStrings", "ClearTestResults-Tooltip"]]], 
+             "Tooltip"]& ], $CellContext`hover$$ = CurrentValue["MouseOver"], 
+           ImageSizeCache -> {138., {10., 18.}}], 
+          DynamicModuleValues :> {}]}}, AutoDelete -> False, 
+       BaseStyle -> {
+        "DialogStyle", Bold, FontColor -> 
+         RGBColor[
+          0.33333333333333337`, 0.33333333333333337`, 0.33333333333333337`]}, 
+       GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Bottom}}}, 
+       GridBoxDividers -> {"Columns" -> {{False}}}, 
+       GridBoxItemSize -> {
+        "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+       GridBoxSpacings -> {"Columns" -> {{Automatic}}, "Rows" -> {{1}}}], 
+      "Grid"], ImageMargins -> {{5, 5}, {Automatic, Automatic}}], Appearance -> 
+    FEPrivate`FrontEndResource["MUnitExpressions", "StaticToolbarNinePatch"], 
+    FrameMargins -> {{26, 12}, {8, 12}}, ImageMargins -> -1]], "DockedCell", 
+  CellFrameMargins -> 0, ShowCellTags -> False, CellTags -> 
+  "MUnitStaticToolbar"],
+TaggingRules->{"$testsRun" -> False},
+FrontEndVersion->"12.1 for Mac OS X x86 (64-bit) (June 19, 2020)",
+StyleDefinitions->FrontEnd`FileName[{"MUnit"}, "MUnit.nb", CharacterEncoding -> 
+  "UTF-8"],
+ExpressionUUID->"7ec4088c-8395-475b-843a-801bd4e1f6d1"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 451, 12, 30, "Input",ExpressionUUID->"15c3ec29-24c5-460f-9e97-c51302aba40a",
+ CellID->1471284237],
+Cell[1012, 34, 549, 10, 52, "Input",ExpressionUUID->"bdccf4ca-8ada-438f-b566-0bda284e55a6",
+ CellID->1839908567],
+Cell[CellGroupData[{
+Cell[1586, 48, 445, 9, 49, "VerificationTest",ExpressionUUID->"a4ae9c1c-45c5-448c-b145-b192d51bf1ca",
+ CellID->1271949122],
+Cell[2034, 59, 261, 4, 41, "ExpectedOutput",ExpressionUUID->"6059733e-fb5c-4e39-b102-6d725ee5e102",
+ CellID->1596671216],
+Cell[2298, 65, 245, 4, 41, "TestOptions",ExpressionUUID->"197c0dfe-7422-4c4c-b98b-7c90f0ff6ae7",
+ CellID->1075869336],
+Cell[2546, 71, 6108, 156, 42, "BottomCell",ExpressionUUID->"c106165e-cfdd-4dae-a386-0e2fb9332b38",
+ CellID->768085495]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8691, 232, 575, 15, 49, "VerificationTest",ExpressionUUID->"046ddf74-7dce-4dde-a742-67e0b719381c",
+ CellID->130833930],
+Cell[9269, 249, 494, 12, 41, "ExpectedOutput",ExpressionUUID->"2e013ff7-b289-480c-bd3e-3f7f5fb11e14",
+ CellID->2050090629],
+Cell[9766, 263, 6108, 156, 42, "BottomCell",ExpressionUUID->"38ea74e8-c8e9-4952-9ccb-02030b8522a0",
+ CellID->688712348]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[15911, 424, 582, 17, 30, "Input",ExpressionUUID->"6eab16c2-e513-4210-98ea-1549148616fb",
+ CellID->538520547],
+Cell[16496, 443, 622, 11, 56, "Output",ExpressionUUID->"dc86b3a0-3ad7-49f0-8497-3ed915e9b3b3",
+ CellID->1873020197]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[17155, 459, 578, 15, 49, "VerificationTest",ExpressionUUID->"e48d4d7d-cca2-4bba-9eb2-ab14ac713dea",
+ CellID->414605087],
+Cell[17736, 476, 494, 12, 41, "ExpectedOutput",ExpressionUUID->"1975c0fb-c9b6-4352-8000-de3d973e3f25",
+ CellID->1830746341],
+Cell[18233, 490, 6108, 156, 42, "BottomCell",ExpressionUUID->"6d7c509e-62b4-418f-9ba9-03bd5a7fa7fc",
+ CellID->251575506]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[24378, 651, 627, 15, 49, "VerificationTest",ExpressionUUID->"8086bdcf-1bb0-4264-bdef-8758b6d225b0",
+ CellID->1506798487],
+Cell[25008, 668, 544, 12, 41, "ExpectedOutput",ExpressionUUID->"4a85dd92-2226-41d6-bb09-47689f347526",
+ CellID->1635005585],
+Cell[25555, 682, 6109, 156, 42, "BottomCell",ExpressionUUID->"d8545f53-59c2-4d7d-ab55-cdc16c5c608d",
+ CellID->1981712046]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[31701, 843, 230, 4, 30, "Input",ExpressionUUID->"9ef0419c-8340-4070-a37c-c0f0e7c0455b",
+ CellID->2089258845],
+Cell[31934, 849, 195, 3, 34, "Output",ExpressionUUID->"cbc657bf-e789-4270-bedb-8d8abfde86a9",
+ CellID->1389817474]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[32166, 857, 288, 6, 30, "Input",ExpressionUUID->"ab7a9909-62c8-4827-9b93-63b0fef6a0e2",
+ CellID->1840649444],
+Cell[32457, 865, 173, 3, 34, "Output",ExpressionUUID->"681d30d0-5307-4bb1-89ac-99d707ac4ef7",
+ CellID->1456825574]
+}, Open  ]]
+}
+]
+*)
+

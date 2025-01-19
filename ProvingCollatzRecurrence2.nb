@@ -1,0 +1,2733 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 12.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     96786,       2725]
+NotebookOptionsPosition[     92802,       2650]
+NotebookOutlinePosition[     93140,       2665]
+CellTagsIndexPosition[     93097,       2662]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"fullAdd", "[", 
+   RowBox[{"a_", ",", " ", "b_", ",", " ", "ci_"}], "]"}], " ", ":=", " ", 
+  RowBox[{"With", "[", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"t", "=", 
+      RowBox[{"Xor", "[", 
+       RowBox[{"a", ",", "b"}], "]"}]}], "}"}], ",", "\[IndentingNewLine]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Or", "[", 
+       RowBox[{
+        RowBox[{"And", "[", 
+         RowBox[{"a", ",", "b"}], "]"}], ",", 
+        RowBox[{"And", "[", 
+         RowBox[{"ci", ",", "t"}], "]"}]}], "]"}], ",", 
+      RowBox[{"Xor", "[", 
+       RowBox[{"t", ",", "ci"}], "]"}]}], "}"}]}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.777564530938642*^9, 3.777564587443243*^9}, {
+  3.777564645882703*^9, 3.777564648712349*^9}, {3.777564683158703*^9, 
+  3.77756470280387*^9}, {3.777564736749123*^9, 3.777564900517358*^9}, {
+  3.777564930582732*^9, 3.777564976699786*^9}, {3.777565048370336*^9, 
+  3.7775650629847603`*^9}},
+ CellLabel->
+  "In[112]:=",ExpressionUUID->"d54c8fbb-d1d7-46ad-bfcd-05b330949a05"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"fullAdd", "[", 
+  RowBox[{"False", ",", "False", ",", "True"}], "]"}]], "Input",
+ CellChangeTimes->{{3.777564983053276*^9, 3.7775650193392677`*^9}, {
+  3.7775650707513742`*^9, 3.777565084809842*^9}},
+ CellLabel->"In[8]:=",ExpressionUUID->"018a216c-35c4-4a5c-a61d-4fb632ae6bb5"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"False", ",", "True"}], "}"}]], "Output",
+ CellChangeTimes->{{3.777564994667903*^9, 3.7775650200444727`*^9}, {
+  3.777565066011497*^9, 3.77756508529503*^9}},
+ CellLabel->"Out[8]=",ExpressionUUID->"ab288d43-187f-49bc-8060-14d579acc572"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"fullAdd", "[", 
+  RowBox[{"x0", ",", " ", "x0", ",", " ", "False"}], "]"}]], "Input",
+ CellChangeTimes->{{3.7775651108218203`*^9, 3.777565125698976*^9}, {
+  3.777565203150511*^9, 3.777565204507997*^9}, {3.777565245755472*^9, 
+  3.777565246599181*^9}, {3.777565279120925*^9, 
+  3.777565281923275*^9}},ExpressionUUID->"58367e8d-be2a-46f3-9e0e-\
+4bde86c2dca7"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"x0", "&&", "x0"}], ",", "x0"}], "}"}]], "Output",
+ CellChangeTimes->{3.777565127008718*^9, 3.777565204960651*^9, 
+  3.777565247365673*^9},
+ CellLabel->"Out[11]=",ExpressionUUID->"4139c9b7-88d2-44d2-ac24-779c29a39f3f"]
+}, Open  ]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.77756520613124*^9, 
+  3.777565208058363*^9}},ExpressionUUID->"0c50943e-7a58-479d-9c5c-\
+4e5e0759c8b3"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"fullAddVec1", "[", 
+   RowBox[{
+    RowBox[{"{", "a_", "}"}], ",", 
+    RowBox[{"{", "b_", "}"}], ",", "ci_"}], "]"}], " ", ":=", 
+  RowBox[{"fullAdd", "[", 
+   RowBox[{"a", ",", "b", ",", "ci"}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"fullAddVec1", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"a__", ",", "a0_"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"b__", ",", "b0_"}], "}"}], ",", "ci_"}], "]"}], " ", ":=", " ", 
+  
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"co", ",", "t1"}], "}"}], ",", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"co", ",", "t1"}], "}"}], "=", 
+      RowBox[{"fullAdd", "[", 
+       RowBox[{"a0", ",", "b0", ",", "ci"}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"BooleanConvert", "[", 
+      RowBox[{"Flatten", "[", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"fullAddVec1", "[", 
+          RowBox[{
+           RowBox[{"{", "a", "}"}], ",", 
+           RowBox[{"{", "b", "}"}], ",", "co"}], "]"}], ",", "t1"}], "}"}], 
+       "]"}], "]"}]}]}], "]"}]}]}], "Input",
+ CellChangeTimes->{{3.777565322664021*^9, 3.7775653486462593`*^9}, {
+  3.777565785809079*^9, 3.7775658932678432`*^9}, {3.777565931751019*^9, 
+  3.777565950805563*^9}, {3.777566001014049*^9, 3.7775662235925217`*^9}, {
+  3.77756626007824*^9, 3.7775664151951714`*^9}, {3.7775665399741087`*^9, 
+  3.777566697764678*^9}, {3.777566730202909*^9, 3.777566765726564*^9}, {
+  3.777567076120433*^9, 3.777567092426052*^9}, {3.7775671254823313`*^9, 
+  3.7775671649592733`*^9}, {3.777567911053616*^9, 3.777567920607257*^9}, {
+  3.777568429311346*^9, 3.777568432820944*^9}},
+ CellLabel->
+  "In[113]:=",ExpressionUUID->"5c51d489-2a06-42c3-8e33-a90320317f5b"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"fullAddVec", "[", 
+   RowBox[{"a_List", ",", "b_List"}], "]"}], " ", ":=", " ", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", "l", "}"}], ",", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"l", " ", "=", " ", 
+      RowBox[{"Max", "[", 
+       RowBox[{
+        RowBox[{"Length", "[", "a", "]"}], ",", 
+        RowBox[{"Length", "[", "b", "]"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"fullAddVec1", "[", 
+      RowBox[{
+       RowBox[{"PadLeft", "[", 
+        RowBox[{"a", ",", "l", ",", "False"}], "]"}], ",", " ", 
+       RowBox[{"PadLeft", "[", 
+        RowBox[{"b", ",", "l", ",", "False"}], "]"}], ",", "False"}], 
+      "]"}]}]}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.777568013918983*^9, 3.777568173415722*^9}, 
+   3.777568233121347*^9, {3.777568276881318*^9, 3.777568304163212*^9}},
+ CellLabel->
+  "In[115]:=",ExpressionUUID->"e8b72dc5-f5e6-45f2-9594-176b83cc4ccf"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"fullAddVec", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"x1", ",", "x0"}], "}"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"y1", ",", "y0"}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.7775656783281107`*^9, 3.7775657216855583`*^9}, {
+  3.7847311412955093`*^9, 3.784731160482439*^9}, {3.784731221397065*^9, 
+  3.784731238226295*^9}},
+ CellLabel->
+  "In[118]:=",ExpressionUUID->"863d5f5a-ac8f-4a67-b55e-3ef21549a2c6"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x1", "&&", "y0"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "y0", "&&", "y1"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x1", "&&", "y1"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x1", "&&", "y0", "&&", "y1"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x1"}], "&&", "y0", "&&", 
+      RowBox[{"!", "y1"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x1", "&&", 
+      RowBox[{"!", "y1"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", 
+      RowBox[{"!", "x1"}], "&&", "y1"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x1", "&&", 
+      RowBox[{"!", "y0"}], "&&", 
+      RowBox[{"!", "y1"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x1"}], "&&", 
+      RowBox[{"!", "y0"}], "&&", "y1"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "y0"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "y0"}], ")"}]}]}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.784731167008946*^9, {3.784731223534842*^9, 3.7847312399764853`*^9}},
+ CellLabel->
+  "Out[118]=",ExpressionUUID->"a9952b17-e01a-4af9-9968-df43ddc453e5"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"fullAddVec", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"True", ",", "True", ",", "False"}], "}"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"True", ",", " ", "True", ",", "False"}], "}"}], ",", " ", 
+   "False"}], "]"}]], "Input",
+ CellChangeTimes->{{3.777566777792836*^9, 3.777566795674472*^9}, {
+  3.7775668315015383`*^9, 3.7775668384447813`*^9}},
+ CellLabel->"In[27]:=",ExpressionUUID->"10de64cf-8088-41be-807a-5d6a511e05df"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "True", ",", "False", ",", "False"}], "}"}]], "Output",\
+
+ CellChangeTimes->{{3.777566769497699*^9, 3.777566800413789*^9}, 
+   3.7775668421686163`*^9},
+ CellLabel->"Out[27]=",ExpressionUUID->"7703dd93-9299-45e8-acd1-563f60346e11"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"shiftRight", "[", "x_List", "]"}], " ", ":=", " ", 
+  RowBox[{"Most", "[", "x", "]"}]}]], "Input",
+ CellChangeTimes->{{3.7775677330347424`*^9, 3.777567776750834*^9}},
+ CellLabel->"In[44]:=",ExpressionUUID->"660c31eb-d19f-4bfa-94ef-5778d2e61ac2"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"normOr", "[", 
+   RowBox[{"a_List", ",", " ", "b_List"}], "]"}], " ", ":=", " ", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", "l", "}"}], ",", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"l", " ", "=", " ", 
+      RowBox[{"Max", "[", 
+       RowBox[{
+        RowBox[{"Length", "[", "a", "]"}], ",", 
+        RowBox[{"Length", "[", "b", "]"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"MapThread", "[", 
+      RowBox[{"Or", ",", " ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"PadLeft", "[", 
+          RowBox[{"a", ",", "l", ",", "False"}], "]"}], ",", 
+         RowBox[{"PadLeft", "[", 
+          RowBox[{"b", ",", "l", ",", "False"}], "]"}]}], "}"}]}], "]"}]}]}], 
+   "\[IndentingNewLine]", "]"}]}]], "Input",
+ CellChangeTimes->{{3.777734969276225*^9, 3.7777349952267*^9}, {
+  3.777735025323461*^9, 3.777735113941391*^9}},
+ CellLabel->"In[72]:=",ExpressionUUID->"916da3b5-a543-41db-b239-9acb0c7cd86c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"shiftRight", "[", 
+    RowBox[{"fullAddVec", "[", "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"fullAddVec", "[", "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{"fullAddVec", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"x2", ",", "x1", ",", "True"}], "}"}], ",", " ", 
+          RowBox[{"{", 
+           RowBox[{"x2", ",", "x1", ",", "True"}], "}"}]}], "]"}], ",", " ", 
+        "\[IndentingNewLine]", 
+        RowBox[{"{", 
+         RowBox[{"x2", ",", " ", "x1", ",", "True"}], "}"}]}], "]"}], ",", 
+      "\[IndentingNewLine]", 
+      RowBox[{"{", "True", "}"}]}], "]"}], "]"}], 
+   "\[IndentingNewLine]"}]}]], "Input",
+ CellChangeTimes->{{3.7775668750915117`*^9, 3.777566913441688*^9}, {
+  3.7775669444778976`*^9, 3.7775669489671087`*^9}, {3.7775669835453672`*^9, 
+  3.7775670252994537`*^9}, {3.777567187510881*^9, 3.777567221345663*^9}, {
+  3.777567253734774*^9, 3.7775673729726667`*^9}, {3.777567596831023*^9, 
+  3.7775676054595823`*^9}, {3.777567650713406*^9, 3.777567673716456*^9}, {
+  3.777567794658196*^9, 3.7775678514730473`*^9}, {3.777568190534985*^9, 
+  3.777568215588822*^9}},
+ CellLabel->"In[55]:=",ExpressionUUID->"52533b76-9603-49ab-985c-d9d54630df2b"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"False", ",", "x2", ",", 
+   RowBox[{"x1", "&&", 
+    RowBox[{"!", "x2"}]}], ",", 
+   RowBox[{"x2", "\[Xor]", 
+    RowBox[{"!", "x1"}]}], ",", "x1"}], "}"}]], "Output",
+ CellChangeTimes->{{3.77756690460644*^9, 3.777566914320655*^9}, 
+   3.777566951189983*^9, 3.7775670261378603`*^9, 3.7775670978350363`*^9, 
+   3.777567169666996*^9, 3.777567222322288*^9, 3.7775672994586067`*^9, 
+   3.7775673791308126`*^9, 3.777567606792377*^9, {3.7775676745994587`*^9, 
+   3.7775676897695227`*^9}, 3.777567799712287*^9, 3.777567853571273*^9, {
+   3.777568216997345*^9, 3.777568236610489*^9}, {3.777568291625156*^9, 
+   3.777568307593586*^9}},
+ CellLabel->"Out[55]=",ExpressionUUID->"b1013173-7027-4c23-840f-4940bbf62f70"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"shiftRight", "[", 
+  RowBox[{"fullAddVec", "[", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"fullAddVec", "[", "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"fullAddVec", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"x1", ",", "True"}], "}"}], ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"x1", ",", "True"}], "}"}]}], "]"}], ",", " ", 
+      "\[IndentingNewLine]", 
+      RowBox[{"{", " ", 
+       RowBox[{"x1", ",", "True"}], "}"}]}], "]"}], ",", 
+    "\[IndentingNewLine]", 
+    RowBox[{"{", "True", "}"}]}], "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.777566769582053*^9, 3.777566771706132*^9}, {
+  3.777568703704359*^9, 3.7775687180101833`*^9}},
+ CellLabel->"In[60]:=",ExpressionUUID->"156fb124-9923-4349-a947-4f400677d3f1"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"False", ",", "x1", ",", 
+   RowBox[{"!", "x1"}], ",", "x1"}], "}"}]], "Output",
+ CellChangeTimes->{3.777568721538129*^9},
+ CellLabel->"Out[60]=",ExpressionUUID->"11df956b-1214-4bec-b967-a5b0c1eb9973"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"shiftRight", "[", 
+  RowBox[{"fullAddVec", "[", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"fullAddVec", "[", "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"fullAddVec", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"x3", ",", "x2", ",", "x1", ",", "True"}], "}"}], ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"x3", ",", "x2", ",", "x1", ",", "True"}], "}"}]}], "]"}], 
+      ",", " ", "\[IndentingNewLine]", 
+      RowBox[{"{", 
+       RowBox[{"x3", ",", "x2", ",", " ", "x1", ",", "True"}], "}"}]}], "]"}],
+     ",", "\[IndentingNewLine]", 
+    RowBox[{"{", "True", "}"}]}], "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.7775683489725533`*^9, 3.777568357834742*^9}},
+ CellLabel->"In[59]:=",ExpressionUUID->"06e8d278-26e9-4f03-8bbc-8d2581cb34ab"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"False", ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x1", "&&", "x3"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x1"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", "x3"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x2", "&&", 
+      RowBox[{"!", "x3"}]}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x1", "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x3"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x1", "&&", "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x1"}], "&&", 
+      RowBox[{"!", "x2"}]}], ")"}]}], ",", "x1"}], "}"}]], "Output",
+ CellChangeTimes->{3.7775683593115177`*^9, 3.7775684413535357`*^9},
+ CellLabel->"Out[59]=",ExpressionUUID->"2e0707e6-b298-490a-9a42-5fdfc505a1b3"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"And", "[", 
+    RowBox[{"x0", ",", "#"}], "]"}], "&"}], "/@", "\[IndentingNewLine]", 
+  RowBox[{"shiftRight", "[", "\[IndentingNewLine]", 
+   RowBox[{"fullAddVec", "[", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"fullAddVec", "[", "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"fullAddVec", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"x3", ",", "x2", ",", "x1", ",", "True"}], "}"}], ",", " ", 
+         
+         RowBox[{"{", 
+          RowBox[{"x3", ",", "x2", ",", "x1", ",", "True"}], "}"}]}], "]"}], 
+       ",", " ", "\[IndentingNewLine]", 
+       RowBox[{"{", 
+        RowBox[{"x3", ",", "x2", ",", " ", "x1", ",", "True"}], "}"}]}], 
+      "]"}], ",", "\[IndentingNewLine]", 
+     RowBox[{"{", "True", "}"}]}], "]"}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.777582231353775*^9, 3.7775822623189993`*^9}, {
+  3.777734520096553*^9, 
+  3.777734524934059*^9}},ExpressionUUID->"01929e0b-b152-43de-a121-\
+64c7e575c180"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"False", ",", 
+   RowBox[{"x0", "&&", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"x1", "&&", "x3"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x2", "&&", "x3"}], ")"}]}], ")"}]}], ",", 
+   RowBox[{"x0", "&&", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"!", "x1"}], "&&", 
+        RowBox[{"!", "x2"}], "&&", "x3"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x2", "&&", 
+        RowBox[{"!", "x3"}]}], ")"}]}], ")"}]}], ",", 
+   RowBox[{"x0", "&&", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"x1", "&&", 
+        RowBox[{"!", "x2"}], "&&", 
+        RowBox[{"!", "x3"}]}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{"x2", "&&", "x3"}], ")"}]}], ")"}]}], ",", 
+   RowBox[{"x0", "&&", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"x1", "&&", "x2"}], ")"}], "||", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"!", "x1"}], "&&", 
+        RowBox[{"!", "x2"}]}], ")"}]}], ")"}]}], ",", 
+   RowBox[{"x0", "&&", "x1"}]}], "}"}]], "Output",
+ CellChangeTimes->{3.777582263400044*^9, 3.7777344840036077`*^9},
+ CellLabel->"Out[65]=",ExpressionUUID->"81af49f0-8608-4ddf-bd2e-d49b2e6cde0e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"And", "[", 
+    RowBox[{
+     RowBox[{"!", "x0"}], ",", "#"}], "]"}], " ", "&"}], " ", "/@", " ", 
+  RowBox[{"shiftRight", "[", 
+   RowBox[{"{", 
+    RowBox[{
+    "False", ",", "False", ",", "x3", ",", "x2", ",", "x1", ",", "x0"}], 
+    "}"}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.777734265711887*^9, 3.777734326419662*^9}, {
+  3.777734376275072*^9, 3.777734379351247*^9}, {3.777734551416521*^9, 
+  3.777734555072132*^9}},
+ CellLabel->"In[66]:=",ExpressionUUID->"50bec573-5649-4d60-9c82-71c34b9c5009"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"False", ",", "False", ",", 
+   RowBox[{
+    RowBox[{"!", "x0"}], "&&", "x3"}], ",", 
+   RowBox[{
+    RowBox[{"!", "x0"}], "&&", "x2"}], ",", 
+   RowBox[{
+    RowBox[{"!", "x0"}], "&&", "x1"}]}], "}"}]], "Output",
+ CellChangeTimes->{3.777734330282329*^9, 3.7777343804710903`*^9, 
+  3.777734555930434*^9},
+ CellLabel->"Out[66]=",ExpressionUUID->"cdc634d2-1e64-4781-aca8-d02d0ed9be5e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Length", "[", 
+  RowBox[{"Out", "[", "61", "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.7777343887659607`*^9, 3.777734401072541*^9}},
+ CellLabel->"In[64]:=",ExpressionUUID->"e7550709-abe7-4a82-83a9-f905c0ab6643"],
+
+Cell[BoxData["6"], "Output",
+ CellChangeTimes->{3.7777344019681873`*^9},
+ CellLabel->"Out[64]=",ExpressionUUID->"335fbbd6-65d1-441d-9858-c41ad69a10ab"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"BooleanConvert", "/@", 
+  RowBox[{"normOr", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"And", "[", 
+       RowBox[{"x0", ",", "#"}], "]"}], "&"}], "/@", "\[IndentingNewLine]", 
+     RowBox[{"shiftRight", "[", "\[IndentingNewLine]", 
+      RowBox[{"fullAddVec", "[", "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{"fullAddVec", "[", "\[IndentingNewLine]", 
+         RowBox[{
+          RowBox[{"fullAddVec", "[", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{"x3", ",", "x2", ",", "x1", ",", "x0"}], "}"}], ",", " ", 
+            RowBox[{"{", 
+             RowBox[{"x3", ",", "x2", ",", "x1", ",", "x0"}], "}"}]}], "]"}], 
+          ",", " ", "\[IndentingNewLine]", 
+          RowBox[{"{", 
+           RowBox[{"x3", ",", "x2", ",", " ", "x1", ",", "x0"}], "}"}]}], 
+         "]"}], ",", "\[IndentingNewLine]", 
+        RowBox[{"{", "True", "}"}]}], "]"}], "]"}]}], ",", " ", 
+    "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"And", "[", 
+       RowBox[{
+        RowBox[{"!", "x0"}], ",", "#"}], "]"}], " ", "&"}], " ", "/@", " ", 
+     RowBox[{"shiftRight", "[", 
+      RowBox[{"{", 
+       RowBox[{"x3", ",", "x2", ",", "x1", ",", "x0"}], "}"}], "]"}]}]}], 
+   "\[IndentingNewLine]", "]"}]}]], "Input",
+ CellChangeTimes->{{3.77773467604112*^9, 3.77773471439959*^9}, {
+   3.777734779468678*^9, 3.777734782696713*^9}, {3.777734819930471*^9, 
+   3.777734821949092*^9}, 3.77773487028258*^9, {3.7777351417521973`*^9, 
+   3.7777351559526587`*^9}, {3.777735190511076*^9, 3.777735264495689*^9}},
+ CellLabel->"In[77]:=",ExpressionUUID->"b4bfea06-8bea-440c-8391-b29e4938dae6"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"False", ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x1", "&&", "x3"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x2", "&&", "x3"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x1"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", "x3"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x2", "&&", 
+      RowBox[{"!", "x3"}]}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x1", "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x3"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x3"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x1"}], "&&", "x3"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x2", "&&", "x3"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x1"}], "&&", 
+      RowBox[{"!", "x2"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.7777347157392397`*^9, 3.77773478413968*^9, 3.7777348232472467`*^9, 
+   3.777735161209188*^9, {3.777735205920652*^9, 3.777735265217304*^9}},
+ CellLabel->"Out[77]=",ExpressionUUID->"8d9c21de-5102-42cc-8e79-a2f374ad65d1"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.777734747213538*^9, 3.777734752890492*^9}, 
+   3.778168843526908*^9},
+ CellLabel->"",ExpressionUUID->"8882ba59-e622-4809-900b-cd9d0766bb69"],
+
+Cell[BoxData["6"], "Output",
+ CellChangeTimes->{3.7777347538042192`*^9},
+ CellLabel->"Out[68]=",ExpressionUUID->"cb3ad6c8-114f-4760-bbb1-6c9381717218"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Length", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"And", "[", 
+     RowBox[{
+      RowBox[{"!", "x0"}], ",", "#"}], "]"}], " ", "&"}], " ", "/@", " ", 
+   RowBox[{"shiftRight", "[", 
+    RowBox[{"{", 
+     RowBox[{
+     "False", ",", "False", ",", "x3", ",", "x2", ",", "x1", ",", "x0"}], 
+     "}"}], "]"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.777734764592095*^9, 3.777734770817108*^9}},
+ CellLabel->"In[69]:=",ExpressionUUID->"789fc692-6f9b-4dbd-989b-4c5da4ec1d0e"],
+
+Cell[BoxData["5"], "Output",
+ CellChangeTimes->{3.777734772018894*^9},
+ CellLabel->"Out[69]=",ExpressionUUID->"f73cf984-422e-4be4-b66f-dfc19ea7ab07"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"collatzLogicProof", "[", "a_List", "]"}], " ", ":=", " ", 
+  RowBox[{"BooleanConvert", "/@", 
+   RowBox[{"normOr", "[", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"And", "[", 
+        RowBox[{"x0", ",", "#"}], "]"}], "&"}], "/@", "\[IndentingNewLine]", 
+      RowBox[{"shiftRight", "[", "\[IndentingNewLine]", 
+       RowBox[{"fullAddVec", "[", "\[IndentingNewLine]", 
+        RowBox[{
+         RowBox[{"fullAddVec", "[", "\[IndentingNewLine]", 
+          RowBox[{
+           RowBox[{"fullAddVec", "[", 
+            RowBox[{"a", ",", " ", "a"}], "]"}], ",", " ", 
+           "\[IndentingNewLine]", "a"}], "]"}], ",", "\[IndentingNewLine]", 
+         RowBox[{"{", "True", "}"}]}], "]"}], "]"}]}], ",", " ", 
+     "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"And", "[", 
+        RowBox[{
+         RowBox[{"!", "x0"}], ",", "#"}], "]"}], " ", "&"}], " ", "/@", " ", 
+      RowBox[{"shiftRight", "[", "a", "]"}]}]}], "\[IndentingNewLine]", 
+    "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.777735289258461*^9, 3.777735372838917*^9}, 
+   3.777736958351717*^9},ExpressionUUID->"e658b4ba-2249-48e0-854a-\
+28bf809456cd"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"collatzLogicProof", "[", 
+  RowBox[{"{", 
+   RowBox[{
+   "x20", ",", "x19", ",", "x18", ",", "x17", ",", "x16", ",", "x15", ",", 
+    "x14", ",", "x13", ",", "x12", ",", "x11", ",", "x10", ",", "x9", ",", 
+    "x8", ",", "x7", ",", "x6", ",", "x5", ",", "x4", ",", "x2", ",", "x1", 
+    ",", "x0"}], "}"}], "]"}]], "Input",
+ CellChangeTimes->{{3.777735387135344*^9, 3.777735438027231*^9}, {
+  3.777735799166358*^9, 3.77773588471988*^9}, {3.7777359238078423`*^9, 
+  3.7777359470377007`*^9}, {3.777736016913643*^9, 3.777736052269018*^9}, {
+  3.777737022828195*^9, 3.777737172810986*^9}},
+ CellLabel->
+  "In[105]:=",ExpressionUUID->"aa1bcc49-de00-41b1-bf4b-0a8c16d616ab"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"False", ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x20", "&&", "x19"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x20", "&&", "x18", "&&", "x17"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x20", "&&", "x18", "&&", "x16", "&&", "x15"}], 
+     ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x0", "&&", "x20", "&&", "x18", "&&", "x16", "&&", "x14", "&&", "x13"}], 
+     ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x0", "&&", "x20", "&&", "x18", "&&", "x16", "&&", "x14", "&&", "x12", "&&",
+       "x11"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x0", "&&", "x20", "&&", "x18", "&&", "x16", "&&", "x14", "&&", "x12", "&&",
+       "x10", "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x0", "&&", "x20", "&&", "x18", "&&", "x16", "&&", "x14", "&&", "x12", "&&",
+       "x10", "&&", "x8", "&&", "x7"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x0", "&&", "x20", "&&", "x18", "&&", "x16", "&&", "x14", "&&", "x12", "&&",
+       "x10", "&&", "x8", "&&", "x6", "&&", "x5"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x0", "&&", "x20", "&&", "x18", "&&", "x16", "&&", "x14", "&&", "x12", "&&",
+       "x10", "&&", "x8", "&&", "x6", "&&", "x4", "&&", "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x0", "&&", "x20", "&&", "x18", "&&", "x16", "&&", "x14", "&&", "x12", "&&",
+       "x10", "&&", "x8", "&&", "x6", "&&", "x4", "&&", "x1"}], ")"}]}], ",", 
+   
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x19"}], "&&", "x0", "&&", "x20"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x20"}], "&&", "x0", "&&", "x18", "&&", "x19"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", "x0", "&&", "x20"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x20"}], "&&", "x0", "&&", "x19", "&&", "x16", "&&", 
+      "x17"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", "x0", "&&", "x20"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x20"}], "&&", "x0", "&&", "x19", "&&", "x17", "&&", "x14",
+       "&&", "x15"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", "x0", "&&", "x20"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x20"}], "&&", "x0", "&&", "x19", "&&", "x17", "&&", "x15",
+       "&&", "x12", "&&", "x13"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", "x0", "&&", "x20"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x20"}], "&&", "x0", "&&", "x19", "&&", "x17", "&&", "x15",
+       "&&", "x13", "&&", "x10", "&&", "x11"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", "x0", "&&", "x20"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x20"}], "&&", "x0", "&&", "x19", "&&", "x17", "&&", "x15",
+       "&&", "x13", "&&", "x11", "&&", "x8", "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", "x0", "&&", "x20"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x20"}], "&&", "x0", "&&", "x19", "&&", "x17", "&&", "x15",
+       "&&", "x13", "&&", "x11", "&&", "x9", "&&", "x6", "&&", "x7"}], ")"}], 
+    "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", "x0", "&&", "x20"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x20"}], "&&", "x0", "&&", "x19", "&&", "x17", "&&", "x15",
+       "&&", "x13", "&&", "x11", "&&", "x9", "&&", "x7", "&&", "x4", "&&", 
+      "x5"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x20"}], "&&", "x0", "&&", "x19", "&&", "x17", "&&", "x15",
+       "&&", "x13", "&&", "x11", "&&", "x9", "&&", "x7", "&&", "x5", "&&", 
+      "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x1"}], "&&", "x0", "&&", "x20"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x20"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x19"}], "&&", "x20"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x18", "&&", "x19", "&&", "x20"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", "x20"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x19", "&&", "x20", "&&", "x17", "&&", "x16"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x20"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", "x0", "&&", "x19"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x20"}], "&&", "x0", "&&", "x18", "&&", "x17"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", "x20"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x19", "&&", "x20", "&&", "x17", "&&", "x15", "&&", "x14"}], 
+     ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x20"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", "x0", "&&", "x19"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x20"}], "&&", "x0", "&&", "x18", "&&", "x16", "&&", 
+      "x15"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", "x20"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x19", "&&", "x20", "&&", "x17", "&&", "x15", "&&", "x13", "&&", "x12"}],
+      ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x20"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", "x0", "&&", "x19"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x20"}], "&&", "x0", "&&", "x18", "&&", "x16", "&&", "x14",
+       "&&", "x13"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", "x20"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x19", "&&", "x20", "&&", "x17", "&&", "x15", "&&", "x13", "&&", "x11", "&&",
+       "x10"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x20"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", "x0", "&&", "x19"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x20"}], "&&", "x0", "&&", "x18", "&&", "x16", "&&", "x14",
+       "&&", "x12", "&&", "x11"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", "x20"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x19", "&&", "x20", "&&", "x17", "&&", "x15", "&&", "x13", "&&", "x11", "&&",
+       "x9", "&&", "x8"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x20"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", "x0", "&&", "x19"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x20"}], "&&", "x0", "&&", "x18", "&&", "x16", "&&", "x14",
+       "&&", "x12", "&&", "x10", "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", "x20"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x19", "&&", "x20", "&&", "x17", "&&", "x15", "&&", "x13", "&&", "x11", "&&",
+       "x9", "&&", "x7", "&&", "x6"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x20"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", "x0", "&&", "x19"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x20"}], "&&", "x0", "&&", "x18", "&&", "x16", "&&", "x14",
+       "&&", "x12", "&&", "x10", "&&", "x8", "&&", "x7"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", "x20"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x19", "&&", "x20", "&&", "x17", "&&", "x15", "&&", "x13", "&&", "x11", "&&",
+       "x9", "&&", "x7", "&&", "x5", "&&", "x4"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x19", "&&", "x20", "&&", "x17", "&&", "x15", "&&", "x13", "&&", "x11", "&&",
+       "x9", "&&", "x7", "&&", "x5", "&&", "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x20"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", "x0", "&&", "x19"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x20"}], "&&", "x0", "&&", "x18", "&&", "x16", "&&", "x14",
+       "&&", "x12", "&&", "x10", "&&", "x8", "&&", "x6", "&&", "x5"}], ")"}], 
+    "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x1"}], "&&", "x20"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x20"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", "x0", "&&", "x19"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x20"}], "&&", "x0", "&&", "x18", "&&", "x16", "&&", "x14",
+       "&&", "x12", "&&", "x10", "&&", "x8", "&&", "x6", "&&", "x4", "&&", 
+      "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x20"}], "&&", "x0", "&&", "x18", "&&", "x16", "&&", "x14",
+       "&&", "x12", "&&", "x10", "&&", "x8", "&&", "x6", "&&", "x4", "&&", 
+      "x1"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x19"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x18"}], "&&", "x19"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x17", "&&", "x18", "&&", "x19"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", "x19"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x18", "&&", "x19", "&&", "x16", "&&", "x15"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", "x0", "&&", "x18"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x19"}], "&&", "x0", "&&", "x17", "&&", "x16"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", "x19"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x18", "&&", "x19", "&&", "x16", "&&", "x14", "&&", "x13"}], 
+     ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", "x0", "&&", "x18"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x19"}], "&&", "x0", "&&", "x17", "&&", "x15", "&&", 
+      "x14"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", "x19"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x18", "&&", "x19", "&&", "x16", "&&", "x14", "&&", "x12", "&&", "x11"}],
+      ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", "x0", "&&", "x18"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x19"}], "&&", "x0", "&&", "x17", "&&", "x15", "&&", "x13",
+       "&&", "x12"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", "x19"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x18", "&&", "x19", "&&", "x16", "&&", "x14", "&&", "x12", "&&", "x10", "&&",
+       "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", "x0", "&&", "x18"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x19"}], "&&", "x0", "&&", "x17", "&&", "x15", "&&", "x13",
+       "&&", "x11", "&&", "x10"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", "x19"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x18", "&&", "x19", "&&", "x16", "&&", "x14", "&&", "x12", "&&", "x10", "&&",
+       "x8", "&&", "x7"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", "x0", "&&", "x18"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x19"}], "&&", "x0", "&&", "x17", "&&", "x15", "&&", "x13",
+       "&&", "x11", "&&", "x9", "&&", "x8"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", "x19"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x18", "&&", "x19", "&&", "x16", "&&", "x14", "&&", "x12", "&&", "x10", "&&",
+       "x8", "&&", "x6", "&&", "x5"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", "x0", "&&", "x18"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x19"}], "&&", "x0", "&&", "x17", "&&", "x15", "&&", "x13",
+       "&&", "x11", "&&", "x9", "&&", "x7", "&&", "x6"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", "x19"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x18", "&&", "x19", "&&", "x16", "&&", "x14", "&&", "x12", "&&", "x10", "&&",
+       "x8", "&&", "x6", "&&", "x4", "&&", "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x18", "&&", "x19", "&&", "x16", "&&", "x14", "&&", "x12", "&&", "x10", "&&",
+       "x8", "&&", "x6", "&&", "x4", "&&", "x1"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", "x0", "&&", "x18"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x19"}], "&&", "x0", "&&", "x17", "&&", "x15", "&&", "x13",
+       "&&", "x11", "&&", "x9", "&&", "x7", "&&", "x5", "&&", "x4"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x19"}], "&&", "x0", "&&", "x17", "&&", "x15", "&&", "x13",
+       "&&", "x11", "&&", "x9", "&&", "x7", "&&", "x5", "&&", "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x19"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x1"}], "&&", "x0", "&&", "x18"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x18"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", "x18"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x16", "&&", "x17", "&&", "x18"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", "x18"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x17", "&&", "x18", "&&", "x15", "&&", "x14"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", "x0", "&&", "x17"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x18"}], "&&", "x0", "&&", "x16", "&&", "x15"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", "x18"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x17", "&&", "x18", "&&", "x15", "&&", "x13", "&&", "x12"}], 
+     ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", "x0", "&&", "x17"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x18"}], "&&", "x0", "&&", "x16", "&&", "x14", "&&", 
+      "x13"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", "x18"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x17", "&&", "x18", "&&", "x15", "&&", "x13", "&&", "x11", "&&", "x10"}],
+      ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", "x0", "&&", "x17"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x18"}], "&&", "x0", "&&", "x16", "&&", "x14", "&&", "x12",
+       "&&", "x11"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", "x18"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x17", "&&", "x18", "&&", "x15", "&&", "x13", "&&", "x11", "&&", "x9", "&&",
+       "x8"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", "x0", "&&", "x17"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x18"}], "&&", "x0", "&&", "x16", "&&", "x14", "&&", "x12",
+       "&&", "x10", "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", "x18"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x17", "&&", "x18", "&&", "x15", "&&", "x13", "&&", "x11", "&&", "x9", "&&",
+       "x7", "&&", "x6"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", "x0", "&&", "x17"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x18"}], "&&", "x0", "&&", "x16", "&&", "x14", "&&", "x12",
+       "&&", "x10", "&&", "x8", "&&", "x7"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", "x18"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x17", "&&", "x18", "&&", "x15", "&&", "x13", "&&", "x11", "&&", "x9", "&&",
+       "x7", "&&", "x5", "&&", "x4"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x17", "&&", "x18", "&&", "x15", "&&", "x13", "&&", "x11", "&&", "x9", "&&",
+       "x7", "&&", "x5", "&&", "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", "x0", "&&", "x17"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x18"}], "&&", "x0", "&&", "x16", "&&", "x14", "&&", "x12",
+       "&&", "x10", "&&", "x8", "&&", "x6", "&&", "x5"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x1"}], "&&", "x18"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x18"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", "x0", "&&", "x17"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x18"}], "&&", "x0", "&&", "x16", "&&", "x14", "&&", "x12",
+       "&&", "x10", "&&", "x8", "&&", "x6", "&&", "x4", "&&", "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x18"}], "&&", "x0", "&&", "x16", "&&", "x14", "&&", "x12",
+       "&&", "x10", "&&", "x8", "&&", "x6", "&&", "x4", "&&", "x1"}], ")"}]}],
+    ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x17"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", "x17"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x15", "&&", "x16", "&&", "x17"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", "x17"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x16", "&&", "x17", "&&", "x14", "&&", "x13"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", "x0", "&&", "x16"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", "x0", "&&", "x15", "&&", "x14"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", "x17"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x16", "&&", "x17", "&&", "x14", "&&", "x12", "&&", "x11"}], 
+     ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", "x0", "&&", "x16"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", "x0", "&&", "x15", "&&", "x13", "&&", 
+      "x12"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", "x17"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x16", "&&", "x17", "&&", "x14", "&&", "x12", "&&", "x10", "&&", "x9"}], 
+     ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", "x0", "&&", "x16"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", "x0", "&&", "x15", "&&", "x13", "&&", "x11",
+       "&&", "x10"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", "x17"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x16", "&&", "x17", "&&", "x14", "&&", "x12", "&&", "x10", "&&", "x8", "&&",
+       "x7"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", "x0", "&&", "x16"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", "x0", "&&", "x15", "&&", "x13", "&&", "x11",
+       "&&", "x9", "&&", "x8"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", "x17"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x16", "&&", "x17", "&&", "x14", "&&", "x12", "&&", "x10", "&&", "x8", "&&",
+       "x6", "&&", "x5"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", "x0", "&&", "x16"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", "x0", "&&", "x15", "&&", "x13", "&&", "x11",
+       "&&", "x9", "&&", "x7", "&&", "x6"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", "x17"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x16", "&&", "x17", "&&", "x14", "&&", "x12", "&&", "x10", "&&", "x8", "&&",
+       "x6", "&&", "x4", "&&", "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x16", "&&", "x17", "&&", "x14", "&&", "x12", "&&", "x10", "&&", "x8", "&&",
+       "x6", "&&", "x4", "&&", "x1"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", "x0", "&&", "x16"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", "x0", "&&", "x15", "&&", "x13", "&&", "x11",
+       "&&", "x9", "&&", "x7", "&&", "x5", "&&", "x4"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", "x0", "&&", "x15", "&&", "x13", "&&", "x11",
+       "&&", "x9", "&&", "x7", "&&", "x5", "&&", "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x17"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x1"}], "&&", "x0", "&&", "x16"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x16"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", "x16"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x14", "&&", "x15", "&&", "x16"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", "x16"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x15", "&&", "x16", "&&", "x13", "&&", "x12"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", "x0", "&&", "x15"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", "x0", "&&", "x14", "&&", "x13"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", "x16"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x15", "&&", "x16", "&&", "x13", "&&", "x11", "&&", "x10"}], 
+     ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", "x0", "&&", "x15"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", "x0", "&&", "x14", "&&", "x12", "&&", 
+      "x11"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", "x16"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x15", "&&", "x16", "&&", "x13", "&&", "x11", "&&", "x9", "&&", "x8"}], 
+     ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", "x0", "&&", "x15"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", "x0", "&&", "x14", "&&", "x12", "&&", "x10",
+       "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", "x16"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x15", "&&", "x16", "&&", "x13", "&&", "x11", "&&", "x9", "&&", "x7", "&&",
+       "x6"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", "x0", "&&", "x15"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", "x0", "&&", "x14", "&&", "x12", "&&", "x10",
+       "&&", "x8", "&&", "x7"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", "x16"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x15", "&&", "x16", "&&", "x13", "&&", "x11", "&&", "x9", "&&", "x7", "&&",
+       "x5", "&&", "x4"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x15", "&&", "x16", "&&", "x13", "&&", "x11", "&&", "x9", "&&", "x7", "&&",
+       "x5", "&&", "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", "x0", "&&", "x15"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", "x0", "&&", "x14", "&&", "x12", "&&", "x10",
+       "&&", "x8", "&&", "x6", "&&", "x5"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x1"}], "&&", "x16"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", "x0", "&&", "x15"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", "x0", "&&", "x14", "&&", "x12", "&&", "x10",
+       "&&", "x8", "&&", "x6", "&&", "x4", "&&", "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x16"}], "&&", "x0", "&&", "x14", "&&", "x12", "&&", "x10",
+       "&&", "x8", "&&", "x6", "&&", "x4", "&&", "x1"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x15"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", "x15"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x13", "&&", "x14", "&&", "x15"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", "x15"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x14", "&&", "x15", "&&", "x12", "&&", "x11"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", "x0", "&&", "x14"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", "x0", "&&", "x13", "&&", "x12"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", "x15"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x14", "&&", "x15", "&&", "x12", "&&", "x10", "&&", "x9"}], 
+     ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", "x0", "&&", "x14"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", "x0", "&&", "x13", "&&", "x11", "&&", 
+      "x10"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", "x15"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x14", "&&", "x15", "&&", "x12", "&&", "x10", "&&", "x8", "&&", "x7"}], 
+     ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", "x0", "&&", "x14"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", "x0", "&&", "x13", "&&", "x11", "&&", "x9", 
+      "&&", "x8"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", "x15"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x14", "&&", "x15", "&&", "x12", "&&", "x10", "&&", "x8", "&&", "x6", "&&",
+       "x5"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", "x0", "&&", "x14"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", "x0", "&&", "x13", "&&", "x11", "&&", "x9", 
+      "&&", "x7", "&&", "x6"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", "x15"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x14", "&&", "x15", "&&", "x12", "&&", "x10", "&&", "x8", "&&", "x6", "&&",
+       "x4", "&&", "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x14", "&&", "x15", "&&", "x12", "&&", "x10", "&&", "x8", "&&", "x6", "&&",
+       "x4", "&&", "x1"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", "x0", "&&", "x14"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", "x0", "&&", "x13", "&&", "x11", "&&", "x9", 
+      "&&", "x7", "&&", "x5", "&&", "x4"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", "x0", "&&", "x13", "&&", "x11", "&&", "x9", 
+      "&&", "x7", "&&", "x5", "&&", "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x15"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x1"}], "&&", "x0", "&&", "x14"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x14"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", "x14"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x12", "&&", "x13", "&&", "x14"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", "x14"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x13", "&&", "x14", "&&", "x11", "&&", "x10"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", "x0", "&&", "x13"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", "x0", "&&", "x12", "&&", "x11"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", "x14"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x13", "&&", "x14", "&&", "x11", "&&", "x9", "&&", "x8"}], ")"}],
+     "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", "x0", "&&", "x13"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", "x0", "&&", "x12", "&&", "x10", "&&", 
+      "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", "x14"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x13", "&&", "x14", "&&", "x11", "&&", "x9", "&&", "x7", "&&", "x6"}], 
+     ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", "x0", "&&", "x13"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", "x0", "&&", "x12", "&&", "x10", "&&", "x8", 
+      "&&", "x7"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", "x14"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x13", "&&", "x14", "&&", "x11", "&&", "x9", "&&", "x7", "&&", "x5", "&&",
+       "x4"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x13", "&&", "x14", "&&", "x11", "&&", "x9", "&&", "x7", "&&", "x5", "&&",
+       "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", "x0", "&&", "x13"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", "x0", "&&", "x12", "&&", "x10", "&&", "x8", 
+      "&&", "x6", "&&", "x5"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x1"}], "&&", "x14"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", "x0", "&&", "x13"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", "x0", "&&", "x12", "&&", "x10", "&&", "x8", 
+      "&&", "x6", "&&", "x4", "&&", "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x14"}], "&&", "x0", "&&", "x12", "&&", "x10", "&&", "x8", 
+      "&&", "x6", "&&", "x4", "&&", "x1"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x13"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", "x13"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x11", "&&", "x12", "&&", "x13"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", "x13"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x12", "&&", "x13", "&&", "x10", "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", "x0", "&&", "x12"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", "x0", "&&", "x11", "&&", "x10"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", "x13"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x12", "&&", "x13", "&&", "x10", "&&", "x8", "&&", "x7"}], ")"}],
+     "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", "x0", "&&", "x12"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", "x0", "&&", "x11", "&&", "x9", "&&", "x8"}],
+      ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", "x13"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x12", "&&", "x13", "&&", "x10", "&&", "x8", "&&", "x6", "&&", "x5"}], 
+     ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", "x0", "&&", "x12"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", "x0", "&&", "x11", "&&", "x9", "&&", "x7", "&&",
+       "x6"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", "x13"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x12", "&&", "x13", "&&", "x10", "&&", "x8", "&&", "x6", "&&", "x4", "&&",
+       "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x12", "&&", "x13", "&&", "x10", "&&", "x8", "&&", "x6", "&&", "x4", "&&",
+       "x1"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", "x0", "&&", "x12"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", "x0", "&&", "x11", "&&", "x9", "&&", "x7", "&&",
+       "x5", "&&", "x4"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", "x0", "&&", "x11", "&&", "x9", "&&", "x7", "&&",
+       "x5", "&&", "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x13"}], "&&", 
+      RowBox[{"!", "x9"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x1"}], "&&", "x0", "&&", "x12"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x1", "&&", "x10", "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", "x4", "&&", "x6", "&&", "x8"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x10", "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", "x2", "&&", "x4", "&&", "x6", "&&", "x8"}], 
+     ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x10", "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", "x5", "&&", "x6", "&&", "x8"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x10", "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", "x7", "&&", "x8"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x10", "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x12"}], "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x10"}], "&&", "x11", "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x8"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x10"}], "&&", "x11", "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x8"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x10"}], "&&", "x11", "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x8"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x10"}], "&&", "x11", "&&", 
+      RowBox[{"!", "x12"}], "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x12"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x1"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", "x12", "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x10", "&&", "x11", "&&", "x12"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", "x12"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x11", "&&", "x12", "&&", "x2", "&&", "x5", "&&", "x7", "&&", "x9"}], 
+     ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x11", "&&", "x12", "&&", "x4", "&&", "x5", "&&", "x7", "&&", "x9"}], 
+     ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x11", "&&", "x12", "&&", "x6", "&&", "x7", "&&", "x9"}], ")"}], 
+    "||", 
+    RowBox[{"(", 
+     RowBox[{"x11", "&&", "x12", "&&", "x8", "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x11"}], "&&", "x12", "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x11"}], "&&", "x12", "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x11"}], "&&", "x12", "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x9"}]}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x1"}], "&&", "x10", "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x10", "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x10", "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x10", "&&", 
+      RowBox[{"!", "x11"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", "x2", "&&", "x5", "&&", "x7", "&&", "x9"}], 
+     ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", "x4", "&&", "x5", "&&", "x7", "&&", "x9"}], 
+     ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", "x6", "&&", "x7", "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x11"}], "&&", "x8", "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x11"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x1", "&&", "x11", "&&", "x4", "&&", "x6", "&&", "x8", "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+     "x10", "&&", "x11", "&&", "x2", "&&", "x4", "&&", "x6", "&&", "x8"}], 
+     ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x10", "&&", "x11", "&&", "x5", "&&", "x6", "&&", "x8"}], ")"}], 
+    "||", 
+    RowBox[{"(", 
+     RowBox[{"x10", "&&", "x11", "&&", "x7", "&&", "x8"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x10", "&&", "x11", "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x10"}], "&&", "x11", "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x8"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x10"}], "&&", "x11", "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x8"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x10"}], "&&", "x11", "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x8"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x10"}], "&&", "x11", "&&", 
+      RowBox[{"!", "x9"}]}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x1", "&&", 
+      RowBox[{"!", "x10"}], "&&", "x4", "&&", "x6", "&&", "x8", "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x10"}], "&&", "x2", "&&", "x4", "&&", "x6", "&&", "x8", "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x10"}], "&&", "x5", "&&", "x6", "&&", "x8", "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x10"}], "&&", "x7", "&&", "x8", "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x10"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x10"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x1"}], "&&", "x10", "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x10", "&&", "x2", "&&", "x5", "&&", "x7", "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x10", "&&", "x4", "&&", "x5", "&&", "x7", "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x10", "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x10", "&&", "x6", "&&", "x7", "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x10", "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x10", "&&", "x8", "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x10", "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x9"}]}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x1"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", "x8", "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x2", "&&", "x5", "&&", "x7", "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x4", "&&", "x5", "&&", "x7", "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", "x8", "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x6", "&&", "x7", "&&", 
+      RowBox[{"!", "x8"}], "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", "x8", "&&", 
+      RowBox[{"!", "x9"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x1", "&&", "x4", "&&", "x6", "&&", 
+      RowBox[{"!", "x7"}], "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x2", "&&", "x4", "&&", "x6", "&&", "x8", "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x5", "&&", "x6", "&&", "x8", "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x7", "&&", "x8", "&&", "x9"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x8"}], "&&", "x9"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x1", "&&", "x4", "&&", "x6", "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x8"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x2", "&&", "x4", "&&", "x6", "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x8"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", "x7", "&&", 
+      RowBox[{"!", "x8"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x5", "&&", "x6", "&&", 
+      RowBox[{"!", "x7"}], "&&", 
+      RowBox[{"!", "x8"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", "x7", "&&", 
+      RowBox[{"!", "x8"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x8"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x1"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", "x8"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x2", "&&", "x5", "&&", "x7", "&&", "x8"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x4", "&&", "x5", "&&", "x7", "&&", "x8"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", "x8"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x6", "&&", "x7", "&&", "x8"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x7"}], "&&", "x8"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x1"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", "x6", "&&", 
+      RowBox[{"!", "x7"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x2", "&&", "x5", "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x7"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x4", "&&", "x5", "&&", 
+      RowBox[{"!", "x6"}], "&&", 
+      RowBox[{"!", "x7"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", "x6", "&&", 
+      RowBox[{"!", "x7"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x7"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x1", "&&", "x4", "&&", 
+      RowBox[{"!", "x5"}], "&&", "x7"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x2", "&&", "x4", "&&", "x6", "&&", "x7"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", "x7"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x5", "&&", "x6", "&&", "x7"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x6"}], "&&", "x7"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x1", "&&", "x4", "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x6"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x2", "&&", "x4", "&&", 
+      RowBox[{"!", "x5"}], "&&", 
+      RowBox[{"!", "x6"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", "x5", "&&", 
+      RowBox[{"!", "x6"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x6"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x1"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", "x6"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x2", "&&", "x5", "&&", "x6"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x4", "&&", "x5", "&&", "x6"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x5"}], "&&", "x6"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x1"}], "&&", 
+      RowBox[{"!", "x2"}], "&&", "x4", "&&", 
+      RowBox[{"!", "x5"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x2", "&&", 
+      RowBox[{"!", "x4"}], "&&", 
+      RowBox[{"!", "x5"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x5"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x1", "&&", 
+      RowBox[{"!", "x2"}], "&&", "x5"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x2", "&&", "x4", "&&", "x5"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x4"}], "&&", "x5"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", "x1", "&&", 
+      RowBox[{"!", "x2"}], "&&", 
+      RowBox[{"!", "x4"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x4"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x1"}], "&&", "x4"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x2", "&&", "x4"}], ")"}]}], ",", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"x0", "&&", 
+      RowBox[{"!", "x1"}], "&&", 
+      RowBox[{"!", "x2"}]}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"!", "x0"}], "&&", "x2"}], ")"}], "||", 
+    RowBox[{"(", 
+     RowBox[{"x1", "&&", "x2"}], ")"}]}], ",", "x1"}], "}"}]], "Output",
+ CellChangeTimes->{{3.777735396265953*^9, 3.777735439652645*^9}, {
+   3.7777358019834137`*^9, 3.77773583363524*^9}, {3.777735865197246*^9, 
+   3.7777358861366577`*^9}, {3.777735927810233*^9, 3.777735948120017*^9}, {
+   3.777736018612336*^9, 3.777736053668693*^9}, {3.777737043045183*^9, 
+   3.777737150665984*^9}, 3.777737182930969*^9},
+ CellLabel->
+  "Out[105]=",ExpressionUUID->"84f8ede4-06ad-4cfe-b0b8-8832f5181b18"]
+}, Open  ]]
+},
+WindowSize->{892, 755},
+WindowMargins->{{Automatic, 156}, {16, Automatic}},
+FrontEndVersion->"12.0 for Mac OS X x86 (64-bit) (April 8, 2019)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 1056, 26, 73, "Input",ExpressionUUID->"d54c8fbb-d1d7-46ad-bfcd-05b330949a05"],
+Cell[CellGroupData[{
+Cell[1639, 50, 301, 5, 30, "Input",ExpressionUUID->"018a216c-35c4-4a5c-a61d-4fb632ae6bb5"],
+Cell[1943, 57, 274, 5, 34, "Output",ExpressionUUID->"ab288d43-187f-49bc-8060-14d579acc572"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2254, 67, 381, 7, 30, "Input",ExpressionUUID->"58367e8d-be2a-46f3-9e0e-4bde86c2dca7"],
+Cell[2638, 76, 269, 6, 34, "Output",ExpressionUUID->"4139c9b7-88d2-44d2-ac24-779c29a39f3f"]
+}, Open  ]],
+Cell[2922, 85, 151, 3, 30, "Input",ExpressionUUID->"0c50943e-7a58-479d-9c5c-4e5e0759c8b3"],
+Cell[3076, 90, 1791, 45, 94, "Input",ExpressionUUID->"5c51d489-2a06-42c3-8e33-a90320317f5b"],
+Cell[4870, 137, 945, 24, 73, "Input",ExpressionUUID->"e8b72dc5-f5e6-45f2-9594-176b83cc4ccf"],
+Cell[CellGroupData[{
+Cell[5840, 165, 446, 11, 30, "Input",ExpressionUUID->"863d5f5a-ac8f-4a67-b55e-3ef21549a2c6"],
+Cell[6289, 178, 1367, 43, 77, "Output",ExpressionUUID->"a9952b17-e01a-4af9-9968-df43ddc453e5"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[7693, 226, 455, 10, 30, "Input",ExpressionUUID->"10de64cf-8088-41be-807a-5d6a511e05df"],
+Cell[8151, 238, 282, 6, 34, "Output",ExpressionUUID->"7703dd93-9299-45e8-acd1-563f60346e11"]
+}, Open  ]],
+Cell[8448, 247, 280, 5, 30, "Input",ExpressionUUID->"660c31eb-d19f-4bfa-94ef-5778d2e61ac2"],
+Cell[8731, 254, 987, 25, 94, "Input",ExpressionUUID->"916da3b5-a543-41db-b239-9acb0c7cd86c"],
+Cell[CellGroupData[{
+Cell[9743, 283, 1277, 27, 157, "Input",ExpressionUUID->"52533b76-9603-49ab-985c-d9d54630df2b"],
+Cell[11023, 312, 745, 14, 34, "Output",ExpressionUUID->"b1013173-7027-4c23-840f-4940bbf62f70"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[11805, 331, 786, 19, 115, "Input",ExpressionUUID->"156fb124-9923-4349-a947-4f400677d3f1"],
+Cell[12594, 352, 240, 5, 34, "Output",ExpressionUUID->"11df956b-1214-4bec-b967-a5b0c1eb9973"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[12871, 362, 803, 18, 115, "Input",ExpressionUUID->"06e8d278-26e9-4f03-8bbc-8d2581cb34ab"],
+Cell[13677, 382, 1062, 34, 56, "Output",ExpressionUUID->"2e0707e6-b298-490a-9a42-5fdfc505a1b3"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[14776, 421, 1004, 25, 157, "Input",ExpressionUUID->"01929e0b-b152-43de-a121-64c7e575c180"],
+Cell[15783, 448, 1350, 43, 56, "Output",ExpressionUUID->"81af49f0-8608-4ddf-bd2e-d49b2e6cde0e"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[17170, 496, 552, 14, 30, "Input",ExpressionUUID->"50bec573-5649-4d60-9c82-71c34b9c5009"],
+Cell[17725, 512, 422, 11, 34, "Output",ExpressionUUID->"cdc634d2-1e64-4781-aca8-d02d0ed9be5e"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[18184, 528, 237, 4, 30, "Input",ExpressionUUID->"e7550709-abe7-4a82-83a9-f905c0ab6643"],
+Cell[18424, 534, 151, 2, 34, "Output",ExpressionUUID->"335fbbd6-65d1-441d-9858-c41ad69a10ab"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[18612, 541, 1656, 38, 199, "Input",ExpressionUUID->"b4bfea06-8bea-440c-8391-b29e4938dae6"],
+Cell[20271, 581, 1404, 42, 77, "Output",ExpressionUUID->"8d9c21de-5102-42cc-8e79-a2f374ad65d1"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[21712, 628, 189, 3, 30, "Input",ExpressionUUID->"8882ba59-e622-4809-900b-cd9d0766bb69"],
+Cell[21904, 633, 151, 2, 34, "Output",ExpressionUUID->"cb3ad6c8-114f-4760-bbb1-6c9381717218"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[22092, 640, 496, 13, 30, "Input",ExpressionUUID->"789fc692-6f9b-4dbd-989b-4c5da4ec1d0e"],
+Cell[22591, 655, 149, 2, 34, "Output",ExpressionUUID->"f73cf984-422e-4be4-b66f-dfc19ea7ab07"]
+}, Open  ]],
+Cell[22755, 660, 1207, 29, 220, "Input",ExpressionUUID->"e658b4ba-2249-48e0-854a-28bf809456cd"],
+Cell[CellGroupData[{
+Cell[23987, 693, 692, 13, 52, "Input",ExpressionUUID->"aa1bcc49-de00-41b1-bf4b-0a8c16d616ab"],
+Cell[24682, 708, 68104, 1939, 4361, "Output",ExpressionUUID->"84f8ede4-06ad-4cfe-b0b8-8832f5181b18"]
+}, Open  ]]
+}
+]
+*)
+
