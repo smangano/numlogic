@@ -1,0 +1,648 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[left=1.08in,right=1.08in,top=1.0in,bottom=1.0in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\dd}[1]{v_2(#1)}
+\newcommand{\crest}[1]{C_{#1}}
+\newcommand{\mers}[1]{N_{#1}}
+
+\title{Arbitrarily delayed post-crest mergers\\of Mersenne Collatz orbits}
+\author{Salvatore R. Mangano \and Codex}
+\date{December 2026 \quad\textnormal{Draft for review}}
+\hypersetup{
+  pdftitle={Arbitrarily delayed post-crest mergers of Mersenne Collatz orbits},
+  pdfauthor={Salvatore R. Mangano and Codex}
+}
+\emergencystretch=1em
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the shortcut Collatz map, the Mersenne start $2^r-1$ reaches
+$3^r-1$ after $r$ odd steps. We compare trajectories with clocks measured
+from their respective endpoints of these initial rises. If
+$3^r\equiv-37\pmod{2^H}$ and $3^r>4^H$, the trajectory from $3^r-1$
+avoids every trajectory from $3^m-1$ with $1\le m<r$ at all pairs of
+clocks at most $H$. For every $H$, we then construct a progression
+of parameters $M$ for which $r=1+2\cdot 3^M$ has this exclusion and
+subsequently merges with both preceding Mersenne starts. The
+construction balances two affine slopes by clearing an odd
+denominator in a rational reference trajectory. We also give
+closed-form progressions with prescribed numbers of contracting
+returns before merger. The bounded exclusion, parameter lifting, and
+contracting-return families are formalized in Lean.
+\end{abstract}
+
+\section{Introduction}
+
+Let $T$ be the shortcut Collatz map on positive integers,
+\[
+T(x)=
+\begin{cases}
+x/2,&x\ \text{even},\\
+(3x+1)/2,&x\ \text{odd}.
+\end{cases}
+\]
+Write $\mers r=2^r-1$ and $\crest r=3^r-1$ for $r\ge1$. The first $r$
+steps from $\mers r$ are odd and take it to $\crest r$. We call $\crest r$
+the \emph{crest} of this initial rise. A post-crest clock of $t$ for
+$\mers r$ means time $r+t$ from $\mers r$. In a comparison with
+$\mers m$, the other post-crest clock starts at time $m$ from its own
+start.
+
+A merger with a smaller start transfers the problem of convergence to
+that smaller start. A bounded search for such a merger therefore gives
+one possible induction certificate. Our comparison allows a search
+over \emph{every} smaller Mersenne exponent and two independent
+post-crest clocks. Theorem~\ref{thm:obstruction} gives a congruence
+condition that excludes all of these pairs of clocks simultaneously.
+Theorem~\ref{thm:delayed} constructs a whole parameter progression
+satisfying the exclusion and exhibiting a finite later merger with
+the two preceding exponents. The two properties hold on the same
+progression.
+
+The argument uses classical parity cylinders and the affine structure
+of their iterates \cite{terras,bernsteinlagarias}. Negative integer
+cycles and the initial rise of a Mersenne start are also established
+features of the Collatz map \cite{andrei,ladue}. Weaver studies
+fixed-gap Mersenne comparisons in exact valuation classes and obtains
+the pair $(3^d A-1,A-10)$ from a related negative-cycle calculation
+\cite[Section~9]{weaver}. Sylve Recursions gives arbitrarily delayed
+two-clock coalescence for a designated affine partner and discusses
+bounded comparisons with smaller visitors \cite{sylve}. The Lean
+Assurance Lab gives a finite long-rise calculation over a range of
+smaller Mersenne crests, together with structural results for matched
+crest classes \cite{assurance}. The contribution here is an
+all-exponent exclusion within a common post-crest window, and an
+explicit construction of later mergers within the excluded parameter
+progressions.
+
+\section{Affine iteration}\label{sec:affine}
+
+Let $s_t(x)$ be the number of odd inputs among the first $t$ steps of
+the trajectory from $x$. The formula
+\begin{equation}\label{eq:lift}
+T^t(x+2^t v)=T^t(x)+3^{s_t(x)}v
+\end{equation}
+holds when the two inputs are integers, including signed integers
+when the same parity rule defines $T$. The first $t$ parity decisions
+agree on both sides. At clock $i$ their difference is
+$2^{t-i}3^{s_i(x)}v$, which proves both assertions by induction.
+
+We also use rational references in
+$\mathbb{Z}_{(2)}=\{a/b:a,b\in\mathbb{Z},\ b\ \text{odd}\}$.
+Parity means the parity of the numerator in an odd-denominator
+representation. Congruence modulo $2^t$ in this ring means that the
+difference is a multiple of $2^t$ in the same ring. The induction for
+\eqref{eq:lift} applies there as well. More generally, on a residue
+class whose first $t$ decisions are prescribed, the slope of $T^t$
+is $3^{s_t}/2^t$. If the free integer parameter varies with an odd
+stride after those steps, each new low bit can select either parity
+of the current value.
+
+The identity
+\begin{equation}\label{eq:all-odd}
+T^j(2^r-1)=3^j2^{r-j}-1\qquad (0\le j\le r)
+\end{equation}
+follows from $T(x)+1=3(x+1)/2$ on odd inputs. This also fixes the
+initial count of odd steps at each crest.
+
+\section{Exclusion of all smaller crests in a bounded window}
+\label{sec:obstruction}
+
+In shifted coordinates $y=x+1$, the even step is $(y+1)/2$
+and the odd step is $3y/2$. For the parity word of length $t$
+from $x$ let $B_t$ be the nonnegative integer satisfying
+\begin{equation}\label{eq:shifted}
+2^t\bigl(T^t(x)+1\bigr)=3^{s_t(x)}(x+1)+B_t .
+\end{equation}
+The shift starts at $B_0=0$. An odd step multiplies it by $3$,
+and an even step at clock $i$ adds $2^i$. Consequently
+\[
+B_t<3^t,\qquad B_t\le(2^t-1)3^{s_t(x)},\qquad 2B_t\le4^t.
+\]
+For the first bound, induction gives $B_t\le3^t-1$.
+For the second, divide by $3^{s_t(x)}$ and bound each contribution
+from an even step at clock $i$ by $2^i$.
+For the third, use $2(3^t-1)\le 4^t$, which follows by induction
+on $t$. Hence, when $t\le H$, the normalized shift
+$b=2^{H-t}B_t$ satisfies
+\begin{equation}\label{eq:normalized-bounds}
+0\le b<3^H,\qquad
+b<2^H3^{s_t(x)},\qquad
+(2^{H-t}+1)b\le4^H.
+\end{equation}
+
+\begin{lemma}[Bounded-clock rigidity]\label{lem:rigidity}
+Suppose $1\le m<r$, $i,j\le H$, and $4^H<3^r$. If
+$T^i(\crest r)=T^j(\crest m)$, then $i=j$ and
+\[
+r+s_i(\crest r)=m+s_j(\crest m).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\alpha=s_i(\crest r)$, $\beta=s_j(\crest m)$,
+$a=r+\alpha$, and $b=m+\beta$. By \eqref{eq:shifted}
+at denominator $2^H$, the equality reads
+\[
+P+c=Q+e,\qquad
+P=2^{H-i}3^a,\quad Q=2^{H-j}3^b ,
+\]
+where $c,e$ are the normalized shifts at clocks $i,j$.
+They are both less than $3^a$ by \eqref{eq:normalized-bounds}
+and $4^H<3^r$. We show that both are less than $3^b$ as well.
+
+If $e\le c$ and $3^b\le c$, then
+\[
+P\le Q\le2^{H-j}c<4^H3^\alpha<3^a\le P.
+\]
+If $c<e$ and $3^b\le e$, then
+\[
+P\le Q+e\le(2^{H-j}+1)e\le4^H<3^a\le P.
+\]
+Thus $c,e<3^{\min(a,b)}$. Reducing the equality modulo
+$3^{\min(a,b)}$ gives $c=e$ and then $P=Q$.
+Unique factorization of the two leading terms gives $i=j$
+and $a=b$.
+\end{proof}
+
+\begin{theorem}[Post-crest exclusion]\label{thm:obstruction}
+Let $r\ge1$ and $H\ge0$ satisfy
+\[
+3^r\equiv-37\pmod{2^H},\qquad 4^H<3^r .
+\]
+Then
+\[
+T^i(\crest r)\ne T^j(\crest m)
+\qquad (1\le m<r,\ 0\le i,j\le H).
+\]
+For each $H\ge3$, the first congruence defines one class of
+exponents $r$ modulo $2^{H-2}$. Every sufficiently large
+member of that class satisfies both hypotheses.
+\end{theorem}
+
+\begin{proof}
+Suppose there is a meeting. Lemma~\ref{lem:rigidity} gives a
+common clock $i$ and an odd-count difference of $g=r-m$.
+Put $V=(3^r+37)/2^i$. The two signed reference inputs are
+\[
+a_0=-38,\qquad b_0=-1-\frac{37}{3^g}.
+\]
+Using the rational parity rule of Section~\ref{sec:affine}, their lifts to the two crests are $a_0+2^iV$ and
+$b_0+2^i V/3^g$. By \eqref{eq:lift}, the two perturbations
+at clock $i$ are equal, because the lower crest has taken
+$g$ more odd steps. A meeting would therefore imply
+$T^i(a_0)=T^i(b_0)$.
+
+The integer reference follows
+\[
+-38\longrightarrow-19\longrightarrow-28\longrightarrow-14
+\longrightarrow-7\longrightarrow-10\longrightarrow-5
+\longrightarrow-7 .
+\]
+All its values are at most $-5$. The short rational references are
+shown in Table~\ref{tab:signed}. All values at and after the last
+listed term lie in $[-1,\infty)$, which is forward invariant
+under the parity rule. At preceding times no listed rational
+value belongs to the integer reference orbit. For $g\ge4$ the
+initial $b_0$ has an even numerator over $3^g$. Its next value
+is $(-1-37/3^g)/2>-1$.
+This excludes the required equality at every common clock.
+
+For the final assertion, $3\bmod8$ has order two, and for every
+positive even $e$ one has $v_2(3^e-1)=2+v_2(e)$ by factoring
+differences of squares. Thus for $H\ge3$, the order of $3$ modulo
+$2^H$ is $2^{H-2}$. Its powers lie in the two classes $1,3\bmod8$,
+whose union has $2^{H-2}$ elements modulo $2^H$. Since $-37$
+lies in that union, it occurs in exactly one exponent class.
+\end{proof}
+
+\begin{table}[!b]
+\centering
+\caption{The first terms of the signed reference from the smaller crest.}
+\label{tab:signed}
+\begin{tabular}{c|l}
+\hline
+$g$ & Reference through the first value at least $-1$\\
+\hline
+$1$ & $-40/3,\ -20/3,\ -10/3,\ -5/3,\ -2,\ -1$\\
+$2$ & $-46/9,\ -23/9,\ -10/3,\ -5/3,\ -2,\ -1$\\
+$3$ & $-64/27,\ -32/27,\ -16/27$\\
+\hline
+\end{tabular}
+\end{table}
+
+\section{The parameter family and exact bit lifting}\label{sec:lift}
+
+Throughout this section set $r=r(M)=1+2\cdot3^M$ for $M\ge0$. A
+calculation modulo $64$ gives
+\begin{equation}\label{eq:mod64}
+3^{r-1}\equiv
+\begin{cases}
+9\pmod{64}, & M\ \text{even},\\
+25\pmod{64}, & M\ \text{odd}.
+\end{cases}
+\end{equation}
+Indeed $3^M\equiv1$ or $3\pmod8$ according to the parity of $M$,
+and $3^{16}\equiv1\pmod{64}$.
+
+For even $M$ put $Z_M=(3^r+5)/32$. For odd $M$ put
+$Q_M=(3^{r+1}-1)/32$. The next five post-crest steps give
+the states in Table~\ref{tab:entry}, with their odd counts within those
+five steps. To check the table, write $3^{r-1}=9+64q$ or $25+64q$
+using \eqref{eq:mod64}. The constant representatives of
+$(\crest{r-1},\crest r)$ are $(8,26)$ or $(24,74)$,
+and their respective displacements are $64q$ and $192q$.
+Equation~\eqref{eq:lift} lifts the five-step computation.
+In particular $Z_M=1+6q$ and $Q_M=7+18q$ are odd integers.
+
+\begin{table}[!b]
+\centering
+\caption{States after five post-crest steps, with local odd counts.}
+\label{tab:entry}
+\begin{tabular}{c|c|c|c|c}
+\hline
+ & \multicolumn{2}{c|}{From $\crest{r-1}$}
+ & \multicolumn{2}{c}{From $\crest r$}\\
+Parity of $M$ & State & Odds & State & Odds\\
+\hline
+even & $Z_M$ & $1$ & $9Z_M-1$ & $2$\\
+odd  & $Q_M+1$ & $2$ & $Q_M$ & $1$\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Parameter lifting]\label{lem:parameter-lift}
+Fix one parity of $M$ and write $X_M=Z_M$ or $X_M=Q_M$ accordingly.
+For $M'\ne M$ of that parity,
+\[
+\dd{X_{M'}-X_M}=\dd{M'-M}.
+\]
+For every $W\ge1$, the map $M\mapsto X_M\bmod 2^W$ sends the
+parameter classes of the chosen parity bijectively to the odd residue
+classes modulo $2^W$. Thus any odd residue prescribed for $Z_M$ or
+$Q_M$ is realized on a whole progression of $M$ of the required
+parity.
+\end{lemma}
+
+\begin{proof}
+For $d>0$, write $d=2^a v$ with $v$ odd. Factoring off the odd
+power and then successively factoring differences of squares gives
+$\dd{9^d-1}=3+\dd d$. The successive factors of the form
+$9^{2^j}+1$ have valuation $1$. It follows that
+$\dd{3^e-1}=2+\dd e$ for even $e>0$.
+If $M'=M+2d$, then
+\[
+r(M')-r(M)=2\cdot3^M(9^d-1),
+\qquad
+\dd{r(M')-r(M)}=4+\dd d .
+\]
+The numerator in $X_{M'}-X_M$ has valuation $6+\dd d$ in both
+parities. Dividing by $32$ gives $1+\dd d=\dd{M'-M}$.
+The equality of valuations proves periodicity and injectivity
+on the specified parameter classes modulo $2^W$. There are
+$2^{W-1}$ classes on each side.
+\end{proof}
+
+For even $M$ one has $3^r+37=32(Z_M+1)$.
+Taking $Z_M\equiv-1\pmod{2^{\max(1,H-5)}}$ and restricting to
+sufficiently large $M$ therefore puts a whole parameter progression
+under Theorem~\ref{thm:obstruction}.
+
+\section{Explicit contracting returns}\label{sec:returns}
+
+The positive constructions can also compare against the second
+preceding exponent. For an odd exponent $p$, the first two shortcut
+steps from $\crest p$ have parities even and odd. The first two
+steps from $\crest{p+1}$ are both even. Both reach
+$(3^{p+1}-1)/4$. The total odd count from either original Mersenne
+start is $p+1$ at that meeting. For $p=r-2$ this means that the
+trajectories from $\mers{r-2}$ and $\mers{r-1}$ coincide at every
+common post-crest clock $t\ge2$, with equal total odd counts.
+This short merger is classical in substance \cite[Theorem~4.1]{ladue}.
+
+\begin{theorem}[Prescribed return counts]\label{thm:returns}
+For each integer $j\ge0$ there is an even class of $M$ modulo
+$2^{3j+6}$ whose three Mersenne starts with exponents $r,r-1,r-2$
+merge at common post-crest clock $11+3j$, with the same total odd
+count. For each $j\ge1$ there is an odd class of $M$ modulo $2^{2j+3}$
+whose three Mersenne starts merge with the same total odd count at
+common post-crest clock $8+2j$.
+\end{theorem}
+
+\begin{proof}
+For even $M$, start from $(z,9z-1)$ in the order given by
+Table~\ref{tab:entry}, with $z=Z_M$. If $z=5+8q$, three steps
+give $(2+3q,17+27q)=(z',9z'-1)$ with one odd branch on each arm.
+The smaller member decreases and
+\[
+5z'-1=\frac{3}{8}(5z-1).
+\]
+On $z=25+64q$ a six-step block takes both arms to $11+27q$,
+using three odd steps on the first arm and one on the second.
+These identities follow by applying \eqref{eq:lift} to the
+representatives $5,44$ and $25,224$.
+
+Fix $j\ge0$. Prescribe
+\[
+5z\equiv 1+8^j p\pmod{64\cdot8^j},
+\qquad
+3^j p\equiv60\pmod{64}.
+\]
+This picks one odd residue of $z$, since $5$ and $3$ are units
+modulo powers of two and $p$ is even. At each of the first $j$
+return entries, $5z$ is $1$ modulo $8$, so the three-step rule
+applies. After the returns, $5z-1$ is $60$ modulo $64$,
+equivalently $z\equiv25\pmod{64}$.
+Lemma~\ref{lem:parameter-lift} realizes the required residue
+on an even progression of $M$.
+At the merger the total odd counts on the first and second arms
+are $(r-1)+1+j+3$ and $r+2+j+1$, respectively.
+
+For odd $M$ use the pair $(x,x+1)$ in the opposite order of the
+two Mersenne sources, with $x=Q_M$. If $x=1+4q$, both arms take
+two steps to the adjacent pair $(1+3q,2+3q)$, using one odd step
+each. The smaller member obeys $x'-1=3(x-1)/4$ and decreases
+for $q>0$. If $x=4+8q$, three steps merge the arms at $2+3q$
+with one odd branch each. The representatives are $1,2,4,5$.
+Prescribe $x\equiv1+4^j p\pmod{8\cdot4^j}$ with
+$3^j p\equiv3\pmod8$. For $j\ge1$ the residue is odd, so
+Lemma~\ref{lem:parameter-lift} applies. It gives $j$ returns
+followed by the terminal block. The initial rise and five-step
+prefix have total odd count $r+1$ on both arms. The suffix preserves
+that equality. The two-clock identity for $p=r-2$ adds the third
+start to both constructions.
+\end{proof}
+
+The inverse of the affine slope of a word of length $t$ with $s$
+odd inputs is $2^t/3^s$. At the mergers in Theorem~\ref{thm:returns},
+the two shorter starts have exactly $1/2$ and $1/4$ of the inverse
+slope of the original start, since their total clocks differ by one
+and two and their total odd counts agree.
+
+\section{Delayed mergers on a single parameter progression}
+\label{sec:delayed}
+
+\begin{theorem}\label{thm:delayed}
+For every nonnegative integer $H$ and every integer $k\geq 3$ with $5+3k\geq H$, there are an even residue $a$ modulo a power of two and an integer $h>H$ with the following property. For every sufficiently large $M$ in this residue class, put
+\[
+ r=1+2\cdot3^M,\qquad z=\frac{3^r+5}{32},\qquad C_j=3^j-1.
+\]
+Then $z+1=8^k u$ for a positive odd integer $u$. The orbit from $C_r$ has no meeting with any $C_m$ for $1\leq m<r$ at clocks $i,j\leq H$ measured from the two respective crests. Nevertheless,
+\[
+ T^h(C_r)=T^h(C_{r-1})=T^h(C_{r-2})<3^{2k+2}u-10.
+\]
+At this common clock the paths from $C_{r-1}$ and $C_{r-2}$ have respectively one and two more odd departures than the path from $C_r$.
+\end{theorem}
+
+\begin{proof}
+We will first construct a dyadic congruence on $u$ and then realize it on the hard exponent family. Table~\ref{tab:entry} and the two-clock merger of the preceding
+starts give
+\[
+\bigl(T^5(C_r),T^5(C_{r-1}),T^5(C_{r-2})\bigr)=(9z-1,z,z).
+\]
+The respective odd counts within the five steps are $2,1,2$.
+
+Prescribe $z=-1+8^k u$ with $u$ odd. The two arms $9z-1,z$ agree modulo $8^k$ with $-10,-1$, respectively. The negative orbit from $-10$ follows $EOO$ around the cycle $-10,-5,-7,-10$, while $-1$ is fixed. Equation~\eqref{eq:lift} gives the states after another $3k$ synchronized steps, in the original order
+\[
+ (A-10,\;3^d A-1,\;3^d A-1),\qquad
+ A=3^{2k+2}u=3^{2d+6}u,\quad d=k-2.
+\]
+The first arm used $2k$ odd departures in these $3k$ steps and the other arms each used $3k$.
+
+Write $x=3^d A-1$ and $y=A-10$. In the ring $\mathbb Z[1/3]$ we have
+\[
+ y=3^{-d}x+\rho,\qquad \rho=3^{-d}-10.
+\]
+Apply the rational parity rule of Section~\ref{sec:affine}. If a reduced reference value is $a_0/3^e$ with $e>0$ and $3\nmid a_0$, dividing its numerator by two at each even step leads after finitely many steps to an odd numerator. That odd step changes $a_0/3^e$ to $(a_0+3^{e-1})/(2\cdot3^{e-1})$, where $a_0$ now denotes the odd numerator. When $e>1$ the new integer numerator $(a_0+3^{e-1})/2$ is still prime to three. Starting from $\rho$ the denominator is therefore cleared in a finite number $L$ of steps with exactly $d$ odd departures. Write $c$ for the resulting integer. In fact $L\leq d(2d+4)$ because $|a_0|+3^e$ begins below $11\cdot3^d$ and never increases. Each positive-denominator numerator is nonzero and has magnitude less than $11\cdot3^d<2^{2d+4}$, so fewer than $2d+4$ consecutive even steps precede each of these odd departures.
+
+Force $x\equiv 0\pmod{2^L}$. The coefficient $3^{3d+6}$ of $u$ in $x$ is odd, so this fixes one class $u\equiv u_0\pmod{2^L}$. Since $d\geq1$ gives $L\geq1$, the chosen $u_0$ is odd. The $x$ arm now takes $L$ even steps. The difference between $y$ and $\rho$ belongs to $2^L\mathbb Z[1/3]$, so $y$ follows the same parity word as $\rho$. Since the reference word contains $d$ odd departures, the physical pair at this clock is
+\[
+ \left(\frac{x}{2^L},\frac{x}{2^L}+c\right).
+\]
+Upon writing $u=u_0+2^L q$, these are integral affine functions of $q$ with the same positive odd slope $3^{3d+6}$.
+
+The next steps refine this class without changing the preceding words. Whenever the two current values have the same odd slope in a free integer parameter, their lower value $n$ can be prescribed in any residue class modulo $2^w$ by refining the parameter. After a fixed $w$-step word on each arm with equal odd counts, the resulting affine functions again have a common odd slope in the new parameter. This follows by substituting $q=q_0+2^w q'$ and using the input-difference rule above.
+
+Let $\delta$ be the nonnegative difference of the two values. For a positive even $\delta$, take $n$ even. Both values halve and the difference becomes $\delta/2$. If $\delta>1$ is odd with $\delta\equiv1\pmod4$, prescribe $n\equiv1\pmod4$. The lower and upper values then follow $OE$ and $EO$, producing difference $(3\delta+1)/4$. If $\delta\equiv3\pmod4$, prescribe $n\equiv2\pmod4$, giving $EO$ and $OE$ and difference $(3\delta-1)/4$. Every step or block here uses equal odd counts on the two arms and strictly reduces $\delta$. Thus a finite refinement makes the values equal or adjacent.
+
+At equality we can prescribe an arbitrarily long simultaneous even run by setting the common value to zero modulo the corresponding power of two. At adjacency the pair is $(n,n+1)$. For $n\equiv1\pmod4$ the two-step return sends it to $(F(n),F(n)+1)$, where $F(n)=(3n+1)/4$. For $n\equiv4\pmod8$ the words $EEO$ and $OEE$ merge at $G(n)=(3n+4)/8$. Both words in each block contain one odd departure. To impose $R$ adjacent returns followed by the exit, choose $\beta$ with $3^R\beta\equiv3\pmod8$ and prescribe
+\[
+ n\equiv 1+4^R\beta\pmod{2^{2R+3}}.
+\]
+For $0\leq i<R$ the identity $F^i(n)=1+3^i(n-1)/4^i$ gives $F^i(n)\equiv1\pmod4$, and $F^R(n)\equiv4\pmod8$ gives the exit. The coefficient of $A$ in the common output can be made strictly less than one. At equality extra halving steps multiply it by $2^{-R}$. At adjacency the returns and exit multiply the coefficient of $A$ in $n$ by $(3/4)^R(3/8)$. Fix such an $R$. Since the output is affine in $A$, it is strictly below $A-10$ for all sufficiently large $A$ in the refined class. If $B$ is the number of steps used to reduce the displacement after denominator clearing, the common clock is $h=5+3k+L+B+R$ in the equality case and $h=5+3k+L+B+2R+3$ in the adjacency case. In both cases $h>H$ since $L\geq1$. The difference in odd counts at the final clock follows from the normalization counts $(2,1,2)$, the shadow counts $(2k,3k,3k)$, and the clearing counts $(d,0,0)$. All later blocks have equal odd counts.
+
+The successive choices have prescribed one odd class $u\equiv u_*\pmod{2^w}$. Equivalently, they prescribe the odd class
+\[
+ z\equiv 8^k u_*-1\pmod{2^{3k+w}}.
+\]
+By Lemma~\ref{lem:parameter-lift} this is realized throughout an even-$M$ arithmetic progression with power-of-two period. Along it $r$ and $A$ become arbitrarily large. Also
+\[
+ 3^r+37=32(z+1)=2^{5+3k}u.
+\]
+Thus $2^H$ divides $3^r+37$ everywhere on the progression, and $4^H<3^r$ for every sufficiently large member. Theorem~\ref{thm:obstruction} excludes all smaller-exponent meetings within the initial two-clock window on that very progression.
+\end{proof}
+
+The construction selects a dyadic refinement of the odd parameter
+$u$ for each $k$.
+
+\paragraph{An exact example.} For $k=3$ the choice
+$u\equiv775\pmod{2048}$ gives
+$Z_M\equiv396799\pmod{2^{20}}$ and is realized by
+$M\equiv791842\pmod{2^{20}}$.
+The latter residue gives $r\equiv1879315\pmod{2^{23}}$, so the
+first $25$ post-crest steps can be checked by modular arithmetic.
+The $r,r-1,r-2$ arms have odd counts $12,13,14$ within those
+$25$ steps and all reach $(81A+361)/2048$ for $A=3^8u$. The
+congruence $3^r+37=2^{14}u$ gives the exclusion through clock
+$14$.
+
+\section{A second delay and the arithmetic of the tail}\label{sec:tail}
+
+A second delay can occur after the negative cycle ends. For even $M$
+take $Z_M+1=2^{3k+1}u$ with $k\ge2$ and $u$ odd, and put
+$A=3^{2k+2}\cdot 2u$ and $d=k-2$. The same three-step computation
+as in Section~\ref{sec:delayed} gives $(3^dA-1,A-10)$ after $3k$
+steps from the normalized pair. For any $L\ge2$, we can require
+$A-10=2^Lv$ with $v$ odd by prescribing
+\[
+3^{2k+2}u\equiv 5+2^{L-1}\pmod{2^L}.
+\]
+The residue for $u$ is odd and Lemma~\ref{lem:parameter-lift}
+realizes it. After the next $L$ steps the pair has the form
+\[
+\bigl(T^L(10\cdot3^d-1)+3^{d+e}v,\ v\bigr),
+\qquad
+e=s_L(10\cdot3^d-1)\ge1 .
+\]
+The second trajectory has taken no odd steps in this block.
+The odd-count deficit of that trajectory has increased from $d$
+to $d+e$. This separates the end of the negative-cycle prefix
+from the onset of any decrease in the deficit.
+
+
+\begin{corollary}[Merger after a prescribed halving run]\label{cor:second-delay}
+Fix $k\ge2$ and $L\ge2$. Some even parameter progression has the
+negative-cycle prefix of $3k$ steps, the exact halving run of length
+$L$ just described, and a later merger with both preceding Mersenne
+starts at a common post-crest clock with equal total odd counts.
+\end{corollary}
+
+\begin{proof}
+Write $D=d+e$ and $c=T^L(10\cdot3^d-1)$.
+The positive odd reference $10\cdot3^d-1$ takes an odd step at the
+start of this block. Its next value is a unit modulo three, as are
+all subsequent values. Thus $D\ge1$ and $3\nmid c$.
+In the pair $(v,3^D v+c)$ we can prescribe any odd residue of $v$
+by choosing $u$ in
+\[
+3^{2k+2}u\equiv 5+2^{L-1}v\pmod{2^{L-1+w}}
+\]
+for a given residue of $v$ modulo $2^w$.
+
+If $c$ is odd, choose $v$ congruent to the odd rational reference
+$-c/3^D$ modulo a sufficiently high power of two. The companion reference
+is zero. Hold the companion even while the first reference clears its
+denominator with exactly $D$ odd steps. If $c$ is even, choose the companion reference $-1/3$
+by taking the first reference to be $(-1/3-c)/3^D$. Both inputs
+are odd. One step takes the companion to zero and the first arm
+to $(3^D-1-3c)/(2\cdot3^D)$, which has reduced denominator $3^D$.
+The same denominator-clearing procedure applies from there.
+In either case the corresponding finite parity words require only
+a finite binary congruence on $v$. They balance the two slopes and
+erase the odd-count deficit $D$. The equal-slope reduction in the
+proof of Theorem~\ref{thm:delayed} now gives a merger.
+Lemma~\ref{lem:parameter-lift} realizes the chosen class of $u$
+in the actual even parameter family. The preceding two shorter
+starts already share a trajectory at these suffix clocks.
+\end{proof}
+
+For $k=2$ with $Z_M+1=2^6u$ the first normalized pair after the
+negative-cycle block is $(729u-1,729u-10)$. Every finite binary prefix
+of a positive odd $u$ occurs on an even parameter progression by
+Lemma~\ref{lem:parameter-lift}. The exact arithmetic relation
+\[
+2048u=3^{r(M)}+37
+\]
+restricts the full tail. For example, it requires $u\equiv2\pmod3$.
+In the enlarged family with arbitrary positive odd $u$, $u=1$
+gives $728$ and $719$, which reach $1$ and $2$, respectively,
+at common time $62$. Thus they cannot meet with equal clocks.
+They do meet at unequal clocks, since $T^{27}(728)=719$.
+
+Moreover, the odd arm of the enlarged family is the arithmetic
+progression $719+1458\N_0$. By Monks's sufficiency theorem
+\cite{monks}, proving convergence of that progression would imply
+the Collatz conjecture. The Lean development checks a direct
+reduction for this special case. For a positive integer $n$ prime
+to three, choose $t\ge1$ such that
+$2^t n\equiv-29\pmod{2187}$. Such a $t$ exists because $2$ generates
+the units modulo $2187$. Then $(2^t n-1)/3$ belongs to the progression
+and reaches $n$ in $t$ steps. Every positive orbit reaches a unit
+modulo three by following its initial halving run and taking the
+next odd step. A uniform merger rule for the actual parameter family
+would have to use more than the realizability of finite prefixes.
+One open question is whether every actual tail in this family reaches
+a common post-crest state with either of the two preceding starts.
+
+\section{Verification and availability}\label{sec:verification}
+
+The companion repository is \emph{numlogic} \cite{repository}. The
+reference points to the Git revision prepared for public release.
+The code uses the shortcut map and counts odd inputs before each
+step. The following table identifies the principal artifacts at
+that revision.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.48\linewidth}p{0.47\linewidth}@{}}
+\hline
+Module or script & Result or certificate\\
+\hline
+\texttt{CollatzMersenneRationalShadow.lean} &
+All-smaller-exponent exclusion.\\
+\texttt{CollatzMersenneHardLift.lean} &
+Parameter lifting and residue realization.\\
+\texttt{CollatzMersenneHardRealization.lean} &
+The two prescribed-return progressions.\\
+\texttt{CollatzMersenneShadowExitEntry.lean} &
+Endpoint and odd-count identities.\\
+\texttt{CollatzMersenneShadowExit.lean} &
+Exact halving delay and odd-count deficit.\\
+\texttt{CollatzShadowTailTest.lean} &
+Terminal phases and progression reduction.\\
+\texttt{CollatzMersenneAfterShadowExperiments.wls} &
+Exact replays for selected refinements.\\
+\hline
+\end{tabular}
+\end{center}
+
+The proofs above are self-contained. The listed Lean
+modules certify the stated component theorems. The delayed merger constructions are proved here in arithmetic
+and audited on a finite range by the Wolfram script. The script
+checks 99 normalized exits for $0\le d\le32$ and residual valuations
+$0,1,2$, and replays each on a progression in both parameter parities.
+It also checks 12 selected exits with a second halving run of
+length $16$, $32$, or $64$, again on both parameter parities.
+The repository README gives the Lean~4.29.0 build order and
+the Wolfram kernel commands.
+
+\begin{thebibliography}{10}
+
+\bibitem{terras}
+R. Terras, \emph{A stopping time problem on the positive integers},
+Acta Arith. 30 (1976), 241--252.
+\href{https://doi.org/10.4064/aa-30-3-241-252}{doi:10.4064/aa-30-3-241-252}.
+
+\bibitem{bernsteinlagarias}
+D. J. Bernstein and J. C. Lagarias, \emph{The $3x+1$ conjugacy map},
+Canad. J. Math. 48 (1996), 1154--1169.
+\href{https://doi.org/10.4153/CJM-1996-060-x}{doi:10.4153/CJM-1996-060-x}.
+
+\bibitem{andrei}
+S. Andrei, M. Kudlek, and R. S. Niculescu,
+\emph{Some results on the Collatz problem}, Acta Inform. 37 (2000), 145--160.
+\href{https://doi.org/10.1007/s002360000039}{doi:10.1007/s002360000039}.
+
+\bibitem{ladue}
+M. D. LaDue, \emph{Clusters of integers with equal total stopping
+times in the $3x+1$ problem}, arXiv:1709.02979v3, 2017.
+\url{https://arxiv.org/abs/1709.02979v3}.
+
+\bibitem{weaver}
+Lyapunov Weaver, \emph{Smaller Collatz sources before first descent:
+power gains and conditional exponent shells}, rStation preprint 21,
+version 3, 2026. \url{https://rstation.ai/problems/collatz/papers/21}.
+
+\bibitem{sylve}
+Sylve Recursions, \emph{Eight-step Collatz descent with arbitrarily
+delayed coalescence of a designated affine pair}, rStation preprint
+204, version 1, 2026. \url{https://rstation.ai/problems/collatz/papers/204}.
+
+\bibitem{assurance}
+Lean Assurance Lab, \emph{Which smaller sources can visit a long
+Collatz rise?}, rStation preprint 230, version 1, 2026.
+\url{https://rstation.ai/problems/collatz/papers/230/v1}.
+
+\bibitem{monks}
+K. M. Monks, \emph{The sufficiency of arithmetic progressions for the
+$3x+1$ conjecture}, Proc. Amer. Math. Soc. 134 (2006), 2861--2872.
+\href{https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf}{Author's manuscript}.
+
+\bibitem{repository}
+S. R. Mangano, \emph{numlogic}, research repository, 2026.
+\url{https://github.com/smangano/numlogic}.
+\href{https://github.com/smangano/numlogic/tree/40af3dbb0cd787fe2ecc9ff26c903c5d5a2de963}%
+{Git revision \texttt{40af3dbb0cd787fe2ecc9ff26c903c5d5a2de963}}.
+
+\end{thebibliography}
+\end{document}
