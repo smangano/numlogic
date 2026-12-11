@@ -1,0 +1,619 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\def\ps@research{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\small Second-block parity statistics \enspace / \enspace Research note\hfil\thepage}
+\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{research}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\lgx}{\log_2}
+\newcommand{\ord}{v_2}
+\newcommand{\e}[1]{e\left(#1\right)}
+\newcommand{\pr}{\mathop{\rm Pr}}
+\newcommand{\urlref}[2]{\href{#1}{#2}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\hypersetup{pdftitle={Parity balance beyond the first block of Mersenne Collatz trajectories},
+pdfauthor={Salvatore R. Mangano and Codex}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Parity balance beyond the first block\\[3pt]
+of Mersenne Collatz trajectories\par}
+\medskip
+Salvatore R. Mangano \quad and \quad Codex\\[2pt]
+{\small Draft for review \enspace / \enspace 11 December 2026}
+\end{center}
+
+\noindent
+Let $T$ send even $x$ to $x/2$ and odd $x$ to $(3x+1)/2$.
+The first $r$ steps from $2^r-1$ end at $3^r-1$. We start the clock
+there. Put $N=2^k$ and sample an integer $n$ uniformly from $[N,2N)$.
+We consider two families, always specifying which parameter is sampled.
+\[
+\begin{array}{lll}
+\text{Ordinary} & r=n, & x_0=3^n-1,\\
+\text{Sparse} & r=1+2\cdot3^n, & x_0=3^{1+2\cdot3^n}-1.
+\end{array}
+\]
+Write $x_t=T^t(x_0)$ and $s_t=\#\{0\le j<t:x_j\text{ odd}\}$.
+The first $k$ parities are controlled by low input bits. Our question is
+what happens in the \emph{next} $k$ parities, once the sampled parameter
+has no more free bits.
+
+\begin{theorem}[Second-block balance]\label{balance}
+In either family, for any fixed $\varepsilon>0$ there is $c_\varepsilon>0$
+such that
+\[
+ \pr\left(\left|\frac{s_{2k}-s_k}{k}-\frac12\right|>\varepsilon\right)
+ \ll_\varepsilon 2^{-c_\varepsilon k}.
+\]
+\end{theorem}
+\noindent
+This remains true, with a possibly smaller exponent, after prescribing
+any one residue $n\bmod 2^{h(k)}$ with $h(k)=o(k)$. Indeed each such
+class has probability $2^{-h(k)}$, so conditioning costs at most
+$2^{h(k)}$. The residue can change with $k$. This includes increasingly
+long low-bit constraints on the sparse parameter, but it cannot
+establish a guarantee for a single prescribed infinite continuation.
+
+For the ordinary family this examines clocks up to about $2\lgx r$.
+For the sparse family the clocks reach about $2\lgx n$, much shorter
+than $\lgx r$. Section 7 extends both horizons, still well short of a time proportional to $r$.
+
+\subsection*{The stronger collision question}
+Let $N_a=\#\{n:x_k\equiv a\bmod N\}$, and write
+$\EE_k=\sum_{a=0}^{N-1}N_a^2$. This counts ordered pairs, including the
+diagonal, with identical second parity blocks. The proposed estimate
+$\EE_k=N^{1+o(1)}$ remains open here. It would imply
+Theorem~\ref{balance} by Cauchy--Schwarz and the binomial tail bound.
+
+We instead prove the theorem by controlling shorter windows wherever
+they start. We also obtain the expected collision exponent for the first
+third of the second block, a mean bound over translated exponent intervals,
+and $\EE_k\le N^{57/40+o(1)}$ on the specified ordinary interval.
+The arithmetic proofs and the exact finite census are separate.
+
+\newpage
+\section{Distribution of selected bits of powers}
+Let $A=x_0+1$. We first control integer quotients of $A$ without applying
+any Collatz steps. Implicit constants are absolute unless a dependence is indicated.
+\begin{lemma}\label{raw}
+For either family, any odd $c$, $1\le w\le k/18$ and $0\le t\le2k-w$,
+\[
+ \sup_b\pr\left(\left\lfloor\frac{cA}{2^t}\right\rfloor
+                 \equiv b\pmod{2^w}\right)\ll 2^{-w}.
+\]
+\end{lemma}
+\noindent
+We give a differencing proof, including the sparse family so that its
+exceptional set is measured in its own parameter.
+
+\subsection*{An exact valuation identity}
+Split $n=2u+e$ by parity $e=0,1$, leaving intervals of $N/2$ consecutive
+$u$. As a function of $u$, $A$ has one of the forms
+\[
+ f(u)=3^e9^u\quad(\sigma=0),\qquad
+ f(u)=3\cdot9^{3^e9^u}\quad(\sigma=3).
+\]
+For $\Delta_h f(u)=f(u+h)-f(u)$, positive integer shifts and $d\ge1$,
+\begin{equation}\label{diff}
+ \ord(\Delta_{h_d}\cdots\Delta_{h_1} f(u))
+    =\sigma+3d+\sum_{i=1}^d\ord(h_i).
+\end{equation}
+For the first form this follows from $\ord(9^h-1)=3+\ord(h)$,
+obtained by successive squaring. For the second, expand
+\[
+ 3\sum_{j\ge0}8^j\binom{3^e9^u}{j}.
+\]
+Only finitely many terms contribute at the corners of each difference.
+The constant vanishes and $j=1$ gives exactly \eqref{diff}. After clearing
+$j!$, every nonconstant monomial in the binomial coefficient is an integer
+multiple of $9^{a u}$ for some $a\ge1$. Differencing this monomial gives
+a factor $\prod_i(9^{a h_i}-1)$, contributing at least
+$3d+\sum_i\ord(h_i)$ powers of two. For $j\ge2$, $3j-\ord(j!)>3$,
+so the $j=1$ term determines the valuation.
+
+\subsection*{Complete periods}
+If $g$ is a $d$-fold difference with $d\ge1$ divided by the exact
+power of two in \eqref{diff}, then $\ord(g(u+h)-g(u))=3+\ord(h)$.
+Modulo $2^b$ for $b\ge4$, any $2^{b-3}$ consecutive values therefore
+run through one residue class modulo eight exactly once. The corresponding
+additive character sum with odd numerator is zero. For $f$ itself the
+corresponding statement requires $b\ge4+\sigma$. There the period is
+$2^{b-3-\sigma}$, covering one class modulo $2^{3+\sigma}$. At lower
+precision the value of $f$ is constant on that parity branch.
+
+\newpage
+\section{Two differences suffice at the second block}
+Put $e(z)=\exp(2\pi i z)$, using $e$ as a function only in this notation.
+For $9k/10\le m\le2k$ and odd $b$, we claim
+\begin{equation}\label{exp}
+ \left|\sum_{u\in I}\e{\frac{b f(u)}{2^m}}\right|\ll N^{1-1/16}
+\end{equation}
+on any interval $I$ of at most $N/2$ nonnegative integers. It suffices to
+prove this for large $k$. Use
+\[
+ a=\left\lfloor (m-3k/4)/2\right\rfloor,\quad
+ P=2^a,\quad H=2^{\lfloor k/4\rfloor}.
+\]
+We have $PH\le2^{7k/8}$. For $j=0,1,2$, write $M_j$ for the supremum
+of the absolute sums divided by $N$ over such intervals, with the phase
+replaced by its $j$-fold difference with shifts $Ph$, $1\le h<H$.
+
+For $j=0,1$, averaging $H$ translations of the zero-extended summand
+$z_u$ and applying Cauchy--Schwarz gives $M_j^2\ll H^{-1}+M_{j+1}$.
+Indeed the translated sums have joint support of size at most $N$,
+and
+\[
+ H^2\left|\sum_u z_u\right|^2
+ \le N\sum_u\left|\sum_{h=0}^{H-1}z_{u+Ph}\right|^2
+ \le N\bigl(HN+H(H-1)NM_{j+1}\bigr).
+\]
+Each off-diagonal overlap is an interval, and reversing the order of the
+two shifts only conjugates its sum.
+
+By \eqref{diff} the modulus after two differences has exponent
+\[
+ b'=m-2a-6-\sigma-\ord(h_1)-\ord(h_2),
+ \qquad k/4-9\le b'\le3k/4+2.
+\]
+For large $k$, $b'\ge4$. Complete periods cancel, leaving at most
+$2^{b'-3}$ terms. Hence $M_2\ll N^{-1/4}$, and two applications of
+the inequality give \eqref{exp}.
+
+\begin{proof}[Proof of Lemma~\ref{raw}]
+For $t+w\le k$, complete periods of $f$ give domination by $64$ times
+the uniform probability on $t+w$ bits, including when some low bits
+are fixed. An odd multiplier preserves this bound.
+
+Otherwise the event is an interval of $2^t$ consecutive residues modulo
+$Q=2^{t+w}$. The normalized Fourier coefficients of its indicator
+have constant term $2^{-w}$ and sum of absolute values $O(k)$, by
+the geometric sum bound $1/(2\min(h,Q-h))$ for $0<h<Q$.
+Nonzero frequencies divisible by $2^w$ vanish. All remaining frequencies
+reduce to an odd numerator modulo $2^m$, where $m>t\ge k-w$.
+Thus \eqref{exp} bounds the probability by
+$2^{-w}+O(k2^{-k/16})\ll2^{-w}$.
+\end{proof}
+
+\newpage
+\section{Returning to the actual trajectory}
+In the shifted coordinate $y=x+1$, an odd input gives $3y/2$ and an
+even one gives $(y+1)/2$. Write
+\begin{equation}\label{aff}
+ 2^t(x_t+1)=3^{s_t}A+B_t,\qquad
+ \frac{B_t}{2^t}=\frac12\sum_{\substack{i<t\\x_i\ {\rm even}}}
+       \frac{3^{s_t-s_{i+1}}}{2^{t-i-1}} .
+\end{equation}
+The identity follows by expanding the two steps. Call $t$ a record if
+$3^{s_t}/2^t$ is at most all its earlier values. At a record every term
+inside the sum is at most one. Consequently
+\[
+ x_t+1=\left\lfloor3^{s_t}A/2^t\right\rfloor+j,\qquad 0\le j\le t+1.
+\]
+This small integer uncertainty is the reason to work at records.
+
+Each length-$w$ parity word corresponds to exactly one input class
+modulo $2^w$. Indeed, a common parity step reduces the valuation of a
+nonzero difference by exactly one. Applying Lemma~\ref{raw} with
+$c=3^s$ for every $0\le s\le t$, and summing over $j$, proves
+\begin{equation}\label{transfer}
+ \pr(t\text{ is a record and the next }w\text{ parities lie in }D)
+ \ll k^2 |D|\,2^{-w}
+\end{equation}
+for any set of words $D$, $w\le k/18$, $t+w\le2k$.
+This is an unconditional union bound. No independence of $s_t$, the
+carry and the quotient is required.
+
+\begin{proof}[Proof of Theorem~\ref{balance}]
+Put $d=\lfloor k/20\rfloor$. If $u$ is a record followed by $d$ steps
+without another record, the multiplier on those steps exceeds one.
+Their odd fraction exceeds $1/\lgx3>5/8$. Under uniform words the
+fraction of such words is at most $e^{-d/32}$ by Hoeffding's inequality.
+By \eqref{transfer}, the probability of any such gap ending by $2k$
+is $O(k^3 e^{-d/32})$.
+
+Now fix $k\le t$, $1\le w\le k/512$, $t+w\le2k$, and a specific
+word $v$ of length $w$. Outside those gaps the last record $u\le t$
+satisfies $t-u<d$. The length-$(t-u+w)$ word from $u$ ends in $v$,
+leaving $2^{t-u}$ choices. Its length is at most $k/18$. Summing
+\eqref{transfer} over $u$ and adding the gap probability gives
+\begin{equation}\label{uniform}
+ \pr(v\text{ starts at }t)\ll k^3(2^{-w}+e^{-d/32})\ll k^3 2^{-w}.
+\end{equation}
+Partition $[k,2k)$ into $1024$ intervals with lengths differing by at
+most one. For large $k$ these lengths lie between $k/2048$ and $k/512$.
+A deviation of the whole block forces one piece to deviate by at least
+as much. Summing \eqref{uniform} over the biased words in each piece
+and using the two-sided bound $2e^{-2\varepsilon^2 w}$ proves the claim.
+\end{proof}
+
+\newpage
+\section{Collision estimates for shorter projections}
+For $w\le k$ write $M=2^w$ and
+$\EE_{k,w}=\sum_{a\bmod M}\#\{n:x_k\equiv a\bmod M\}^2$.
+The lower bound $N^2/M$ follows from Cauchy--Schwarz. Equation
+\eqref{uniform} gives an upper bound within a polynomial in $k$ for
+any such short window inside the second block. At its start we can do
+better.
+
+\begin{theorem}\label{third}
+For both families and $1\le w\le k/3$,
+$\EE_{k,w}\ll k^4 N^2/M$.
+\end{theorem}
+\begin{proof}
+We first show that the raw variable
+$\lfloor c A/N\rfloor\bmod M$ has at most $O(k^2 N/M)$ occurrences of
+any one value for odd $c$. Use the interval Fourier expansion of Section 2,
+now with $Q=NM$. For each reduced modulus $2^m$, $k<m\le k+w$,
+the complete period for $f$ is $L=2^{m-3-\sigma}$.
+
+Every Fourier sum of $e(bf(u)/2^m)$ over that period, with any additional
+linear phase $ju/L$, is $O(\sqrt{L})$ for odd $b$. To see this, square
+the sum and group by lag $h$ modulo $L$. At $1\le h<L$ the normalized
+first difference in \eqref{diff} has remaining precision
+$m-3-\sigma-\ord(h)$. When this is at least four the inner sum vanishes
+by complete periods. There are at most eight exceptional lags, including
+zero. Each contributes at most $L$ in absolute value. The zero-frequency
+complete sum itself vanishes. Completing a remaining partial interval by
+its Fourier series therefore gives $O(k\sqrt Q)$ for each frequency.
+The raw bin count is $O(N/M+k^2\sqrt Q)$, as required since $M^3\le N$.
+
+Let $b_n=\lfloor 3^{s_k}A/N\rfloor\bmod M$. Its maximum multiplicity
+$U$ is $O(k^3N/M)$ after summing over $s_k$. By \eqref{aff} each point
+moves from $b_n$ to $(x_k+1)\bmod M$ by a nonnegative integer
+$j_n\le 1+B_k/N$. For a uniform parity word the mean of $B_k/N$ is
+$k/4$, since each suffix multiplier in \eqref{aff} has expectation one
+independently of the preceding parity. The actual first $k$ bits have
+probability at most $64/N$ per word by the complete-period count.
+Thus $\sum_n j_n=O(kN)$.
+
+In a destination bin of size $m_0$, each shift value can occur at most
+$U$ times, as it specifies the source bin. Ordering shifts increasingly,
+the $i$th shift plus one is at least $i/U$. Hence
+$m_0^2\le 2U\sum_{\rm bin}(1+j_n)$. Summing over the bins proves the
+bound, since translation by one preserves the sum of squares.
+\end{proof}
+
+\noindent
+Control of each third separately would still allow correlations across
+thirds. For example, repeating one uniformly chosen third three times
+gives uniform individual thirds and only $2^{k/3}$ possible words when
+$3\mid k$. For the present orbits a full collision implies a collision
+on the first $\lfloor k/3\rfloor$ letters, so Theorem~\ref{third} yields
+$\EE_k\ll k^4N^{5/3}$ in both families. We improve the ordinary case next.
+
+\newpage
+\section{Full collisions on the ordinary interval}
+We now restrict to $r=n\in[N,2N)$. The following bound works on the
+specified interval without averaging its position.
+\begin{theorem}\label{full}
+For the ordinary family, $\EE_k\le N^{57/40+o(1)}$.
+\end{theorem}
+\noindent
+Write $\gamma=17/40$. For a set of rows $R\subset[N,2N)$ use
+$\EE(R)$ for the collision count restricted to those rows.
+Suppose $|R|\le N^{1-\theta+o(1)}$ with $0\le\theta\le23/80$. Put
+\[
+ a=\gamma+\theta,\quad b=\lfloor ak\rfloor,\quad P=2^b,\qquad
+ \alpha=\gamma-\tfrac23+\tfrac23a=\tfrac1{24}+\tfrac23\theta,\quad
+ D=N^\alpha .
+\]
+Split each trajectory at $b$. Let $C$ be the shifted carry of the
+remaining $k-b$ steps divided by $2^{k-b}$, starting that carry at zero.
+Let $G=\{r\in R:C\le D\}$.
+
+\subsection*{Counting the rows with bounded suffix carry}
+Group $G$ by $r\bmod P$ and by $s_k=s$. Cauchy--Schwarz bounds $\EE(G)$
+by $P(k+1)$ times the sum of within-group energies. The diagonal then
+costs at most $N^{1+\gamma+o(1)}$. Two rows in the same group have
+the same first $b$ parities, since $3^P\equiv1\bmod P$, and the same
+number of odd steps in the suffix. Indeed
+\[
+ B_k=3^{s_k-s_b}B_b+NC.
+\]
+The first term cancels from their difference in \eqref{aff}. The
+two values of $C$ are both in $[0,D]$.
+
+For a positive lag $h<N$ divisible by $P$, a within-group collision
+requires
+\[
+ 3^{r+s}(3^h-1)\equiv z\pmod{N^2},\qquad |z|\le ND.
+\]
+Fix $h,s$ and count all possible $r$, across the residue groups.
+Write $d=2^{\ord(3^h-1)}$, so $4P\le d\le2N$ by successive squaring
+for large $k$. Upon division, $v=z/d$ satisfies
+\[
+ 0<|v|\le ND/d,\qquad v\equiv u3^{r+s}\pmod{Q},\quad
+ u=(3^h-1)/d,\quad Q=N^2/d .
+\]
+The odd $u$ is invertible. The order of three modulo $Q$ is $Q/4\ge N/8$,
+so each $v$ accounts for at most eight rows.
+
+Products of three such $v$ have at most $3N$ possible residues modulo
+$Q$, since only the sum of the three exponents varies. Their absolute
+size is at most $(ND/d)^3$. Hence at most $O(N(1+ND^3/d^2))$
+different integer products occur. Each nonzero product has $N^{o(1)}$
+ordered signed factorizations by the elementary divisor bound.
+
+\newpage
+Indeed for an absolute product $\prod p^{e_p}$ the unsigned count is
+$\prod_p \binom{e_p+2}{2}$. For each $\delta>0$, bound each factor by
+$p^{\delta e_p}$ for all sufficiently large primes, and absorb one constant
+for each smaller prime. The products here have polynomial size in $N$.
+Taking cube roots, the number of rows for fixed $h,s$ is at most
+\[
+ N^{o(1)}\bigl(N^{1/3}+N^{2/3}D/P^{2/3}\bigr)
+ \ll N^{\gamma+o(1)}.
+\]
+There are at most $N/P$ positive lags, two orders and $k+1$ choices of
+$s$. Including the Cauchy--Schwarz factor $P(k+1)$ and the diagonal gives
+$\EE(G)\le N^{1+\gamma+o(1)}$.
+
+\subsection*{Repeating the split on the remaining rows}
+For a uniformly random first word, a suffix multiplier of length $\ell$
+has $p$th moment $M_p^\ell$, where
+\[
+ M_p=\tfrac12\bigl((1/2)^p+(3/2)^p\bigr)\ge1\qquad(p\ge1).
+\]
+By \eqref{aff}, $C$ is bounded by $k/2$ times the largest such multiplier
+for $0\le\ell\le k-b$. Use Markov's inequality on each suffix and the
+$64/N$ bound per word on the \emph{whole} sample. No conditional
+estimate on $R$ is needed. We obtain
+\[
+ |R\setminus G|\ll N k^{p+1} D^{-p} M_p^{k-b}
+ \le N^{1-\theta'+o(1)},\qquad
+ \theta'=p\alpha-(1-a)\lgx M_p .
+\]
+Use $R\setminus G$ for the next round, increasing $\theta$ to the
+lower bound in the last column as long as the stopping threshold has
+not been crossed.
+\[
+\begin{array}{ccl}
+ p & \text{continue until} &\text{lower bound for }\theta'\\ \hline
+ 1   &\theta>17/160 & 1/24+2\theta/3\\
+ 3/2 &\theta>13/80 & -17/1200+17\theta/15\\
+ 2   &\theta>23/80 & -13/120+5\theta/3
+\end{array}
+\]
+Here $M_{3/2}^2=(14+3\sqrt3)/16<6/5$ and $(6/5)^{15}<16$, so
+$\lgx M_{3/2}<2/15$. Also $\lgx M_2=\lgx(5/4)<1/3$.
+
+Starting at zero, the first recursion tends to $1/8$. Each later
+recursion expands the distance above its fixed point, respectively
+$17/160$ and $13/80$. The number of rounds is finite and independent of
+$k$. The final remainder has energy bounded by its squared size, at most
+$N^{2(1-23/80)+o(1)}=N^{1+\gamma+o(1)}$. The triangle inequality for
+the Euclidean norms of the bin counts combines all the pieces, proving
+Theorem~\ref{full}. \hfill$\square$
+
+\newpage
+\section{Averaging the position of the interval}
+For $0\le j<N$ sample $n=i+jN$, with $N\le i<2N$. Let $\EE_k(j)$
+denote the corresponding full collision count. In particular
+$\EE_k(0)=\EE_k$.
+\begin{theorem}\label{average}
+For both families, $\displaystyle\frac1N\sum_{j=0}^{N-1}\EE_k(j)
+\ll k^{3/2}N$.
+\end{theorem}
+\begin{proof}
+Write $F(i)=x_k(i)\bmod N$, $s(i)=s_k(i)$ and $r(i)$ for the exponent
+at parameter $i$. Put $u=(3^N-1)/(4N)$, an odd integer. We have
+$3^{jN}\equiv 1+4Nuj\bmod N^2$. In the sparse case this gives
+\[
+ \Delta r=r(i+jN)-r(i)\equiv 8Nuj3^i\pmod{N^2},\qquad
+ 3^{\Delta r}=(3^N)^{\Delta r/N}\equiv 1+32Nu^2j3^i\pmod{N^2}.
+\]
+Thus $A$ is unchanged modulo $N$ in both families. The first $k$
+parities and $B_k$ stay fixed. Subtracting \eqref{aff} and dividing by
+$N$ gives
+\[
+ F(i+jN)\equiv F(i)+j\,c\,3^{g(i)+s(i)}\pmod N,\qquad
+ (c,g(i))=\begin{cases}
+ (4u,i)&\text{ordinary},\\
+ (32u^2,i+r(i))&\text{sparse}.
+ \end{cases}
+\]
+In each case $g$ preserves the valuation of differences. In the sparse
+case this follows because $2(3^i-3^{i'})$ has strictly higher valuation
+than $i-i'$ for $i\ne i'$. Hence $g$ permutes the residues modulo $N$.
+
+Put $m_i=g(i)+s(i)$. For a fixed pair $i,i'$, the fraction of translations
+giving a collision is bounded by
+$\gcd(N,c(3^{m_i}-3^{m_{i'}}))/N$, by solving a linear congruence.
+Since $\ord(3^z-1)\le 2+\ord(z)$ for $z>0$, this is at most
+\[
+ \frac{128}{N}\sum_{t=0}^k 2^t\,
+   \mathbb{I}_{m_i\equiv m_{i'}\bmod 2^t}.
+\]
+This also covers $m_i=m_{i'}$. Group rows into sets $R_q$ by
+$q=\lfloor(s(i)-k/2)/\lceil\sqrt k\rceil\rfloor$. For fixed $i,t$,
+at most $\lceil\sqrt k\rceil N/2^t$ choices $i'\in R_q$ satisfy the
+congruence, by allowing each possible $s(i')$ in that group. Summing over
+$i,i'\in R_q$ and $t$ gives mean within-group energy $O(k^{3/2}|R_q|)$.
+
+The first $k$ parities have mass at most $64/N$ per word, so the binomial
+tail gives $|R_q|\ll N\exp(-c_0 q^2)$ for an absolute $c_0>0$.
+Hence $\sum_q\sqrt{|R_q|}\ll\sqrt N$. Apply the triangle inequality to
+the count vectors indexed by translation and output, with squared norm
+averaged over translations. This proves the claim.
+\end{proof}
+
+\noindent
+In particular, all but an $O(1/k)$ fraction of these intervals have
+energy at most $k^{5/2}N$. This averaging cannot identify the original
+interval as one of them.
+
+\newpage
+\section{How far can balance be carried?}
+\begin{theorem}\label{long}
+In both families take $L=\lfloor k\lgx k\rfloor$. In the ordinary family
+one may also take $L=\lfloor k^{3/2}/\lgx k\rfloor$. For fixed
+$\varepsilon>0$ and every $A_0>0$,
+\[
+ \pr\left(\left|s_L/L-\tfrac12\right|>\varepsilon\right)
+ \ll_{\varepsilon,A_0} k^{-A_0}.
+\]
+\end{theorem}
+\noindent
+We first give the common elementary argument. For sufficiently large $k$ set
+\[
+ d=\lfloor\lgx k-3\lgx\lgx k\rfloor,\quad
+ H=2^{\lfloor k/(4d)\rfloor},\quad W=\left\lfloor\frac{k}{8d\,2^d}\right\rfloor .
+\]
+In Section 2 apply $d$ differences for $9k/10\le m\le dk$, now with
+$a=\lfloor(m-3k/4)/d\rfloor$. We have $2^a H\le2^{k-k/(2d)}$.
+After $d$ differences the remaining exponent is
+\[
+ m-da-3d-\sigma-\sum_i\ord(h_i)
+ \ \in\ [k/2-3d-3,\,3k/4].
+\]
+Complete periods give $M_d\le 2^{-k/4}$ and the same recurrence
+$M_j^2\le H^{-1}+M_{j+1}$ gives $M_0\le 2H^{-1/2^d}$ by induction.
+Since $W\gg(\lgx k)^2$, the Fourier cost $O(dk)$ is absorbed, giving
+Lemma~\ref{raw} for $w\le W$ and $t+w\le dk$.
+
+For clarity, whenever this raw bound holds through $L'$ with
+$W/\log k\to\infty$, $W\le k/2$ and $k\le L'\le k^2$, use record gaps
+of length $\lfloor W/2\rfloor$ and partition $[0,L')$ into nearly equal
+pieces of lengths between $W/8$ and $W/3$. Count the probability of
+any long gap once, at cost $k^{O(1)}e^{-\lfloor W/2\rfloor/32}$.
+On its complement, the most recent record and the piece together
+require fewer than $W$ parities. As in Section 3, sum \eqref{transfer}
+over all prefixes and biased endings. This gives a total exception
+bound $k^{O(1)}\exp(-c_\varepsilon W)$. Here $L'=dk$.
+The extra $L-dk=o(L)$ decisions change the frequency by $o(1)$.
+
+\subsection*{A longer interval for ordinary exponents}
+Use Korobov's estimate as stated in Fuchs, Lemma 7 (reference below).
+For $L'=L=\lfloor k^{3/2}/\lgx k\rfloor$, set $W=\lfloor(\lgx k)^{3/2}\rfloor$.
+When $t+w>k$ each surviving frequency has reduced modulus $2^m$ with
+$k-W<m\le L$. For $m\le k+2$ the sum over $n$ vanishes by complete
+periods. Otherwise the order of three exceeds $N$, and Korobov gives
+\[
+ N^{-1}\left|\sum_{n=N}^{2N-1}\e{b3^n/2^m}\right|
+ \ll \exp(-c k^3/m^2)\le \exp(-c(\lgx k)^2)
+\]
+for odd $b$, absorbing the starting shift into $b$. This absorbs the
+Fourier cost $O(L)$ and gives the same raw bound, completing the proof.
+\hfill$\square$
+
+\newpage
+\section{What the census measures}
+The exact census covers $1\le k\le28$ in both families. Call a collision
+\emph{aligned} if $r+s_k$ agrees for the two rows, and let $U$ count
+the other ordered collisions. An aligned collision is an exact merger.
+Indeed $0\le B_k<3^k$ by induction in \eqref{aff}, and the difference
+of the carries would have to be divisible by $N^2>3^k$. Conversely,
+distinct leading powers differ by at least $2\cdot3^N$, so an exact
+merger is aligned. The sparse family has only the diagonal aligned.
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\hline
+Family & $k$ & $\EE_k/N$ & $U/N$ & Mean odd fraction & Max.\ bin\\
+\hline
+Ordinary & 8 & 3.085938 & 0.968750 & 0.498535 & 6\\
+ & 12 & 3.315918 & 0.988281 & 0.495626 & 10\\
+ & 16 & 3.479156 & 1.041687 & 0.499136 & 14\\
+ & 20 & 3.532934 & 0.999184 & 0.500224 & 18\\
+ & 24 & 3.622820 & 0.999039 & 0.499992 & 22\\
+ & 28 & 3.712816 & 0.999510 & 0.499978 & 22\\
+\hline
+Sparse & 8 & 1.898438 & 0.898438 & 0.506836 & 5\\
+ & 12 & 1.989746 & 0.989746 & 0.498535 & 6\\
+ & 16 & 1.996002 & 0.996002 & 0.499852 & 7\\
+ & 20 & 1.999668 & 0.999668 & 0.500044 & 9\\
+ & 24 & 1.999853 & 0.999853 & 0.499998 & 10\\
+ & 28 & 2.000032 & 1.000032 & 0.499995 & 11\\
+\hline
+\end{tabular}
+\end{center}
+At $k=28$, exact mergers account for $63.16\%$ of ordinary
+off-diagonal collisions. In each family $U$ is within $0.06\%$ of $N$.
+The near-half means conceal considerable variation among rows.
+The fractions above $55\%$ odd in the second block are $28.5709\%$
+and $28.5775\%$, respectively. A fair word gives $28.5794\%$ by
+summing the binomial probabilities from 16 to 28. These comparisons
+neither certify independence nor bound the asymptotic collision count.
+
+\subsection*{Reproducing the counts}
+In the \urlref{https://github.com/smangano/numlogic}{numlogic repository},
+compile and run the following commands from the project root.
+\begin{verbatim}
+clang++ -O3 -std=c++17 CollatzSecondBlock.cpp -o /tmp/second-block
+/tmp/second-block 1 28
+\end{verbatim}
+The output matches \texttt{CollatzSecondBlock.csv}, where \texttt{hard}
+denotes the sparse family. The histogram uses 512 MiB at $k=28$.
+Arithmetic modulo $2^{64}$ suffices because each shortcut consumes
+one bit of precision. The sparse generator cubes $9^{3^n}$ to advance
+$n$. An independent Python replay checked all columns through $k=15$.
+The included \texttt{CollatzSecondBlockCheck.wls} verifies them through
+$k=12$ using the full exponents and individual shortcut steps.
+
+\newpage
+\section{Implications and limits}
+For the times $L$ in Theorem~\ref{long}, the carry satisfies $B_L<3^L$
+and $L=o(r)$. Thus \eqref{aff} implies, uniformly in the sample,
+\[
+ \frac1L\lgx\frac{x_L+1}{x_0+1}
+ =\frac{s_L}{L}\lgx 3-1+o(1).
+\]
+In probability this tends to $\tfrac12\lgx3-1=-0.207518\ldots$.
+In particular, for every fixed $D>0$, the orbit falls below
+$(x_0+1)/n^D$ by time $L$ for a proportion tending to one of the
+sampled parameters. The divisor is a power of the sampled parameter
+$n$, which is the Mersenne exponent only in the ordinary family.
+
+Undoing the initial rise would require a reduction by
+a factor of roughly $(3/2)^r$ to get back below $2^r-1$. Even $L$
+consecutive halvings would be insufficient at these horizons. For $r\ge6$ the repository proves descent if the first $5r$ post-crest
+parities have odd fraction at most $55\%$.
+Here both the much longer time scale and the exclusion of every exceptional
+input remain open.
+
+There is a concrete obstruction to extending Lemma~\ref{raw} unchanged.
+In the ordinary sample, take $t=4N$ and $c=1$. This is before every
+deadline $5r$, yet $3^r<2^{4N}$ for the entire sample. The quotient is
+identically zero. The bound fails for any growing $w$. A longer-time
+argument must use the restrictions on the multiplier $3^{s_t}$ imposed
+by the trajectory, or find a different source of information. A union
+over every clock up to $5r$ would also cost exponentially much in $k$.
+
+\subsection*{What has been checked}
+\texttt{CollatzSecondBlock.lean} proves the shifted affine recurrence,
+the record-low error and floor bounds, and the expanding multiplier
+forced by a gap after a record. The distribution estimates, collision
+bounds and longer-time conclusions are mathematical arguments in this
+draft. They have not been formalized in Lean. No part uses the $abc$
+conjecture.
+
+\subsection*{Related work}
+\noindent
+M. Fuchs, \urlref{https://web.math.nccu.edu.tw/mfuchs/exdigits2.pdf}
+{\emph{Digital expansion of exponential sequences}}, Lemmas 5--7,
+gives the exponential sum estimates for ordinary powers, including
+\urlref{https://www.mathnet.ru/eng/sm3253}{N. M. Korobov's bound}
+used in Section 7. The elementary difference argument here also treats
+the iterated exponent in the sparse family.
+
+\noindent
+Lean Assurance Lab, \urlref{https://rstation.ai/problems/collatz/papers/298}
+{\emph{Polylogarithmic Collatz minima on each periodic missing-digit shell}}
+(rStation 298), uses Fourier estimates and restarts at contracting
+suffixes for a different distribution of inputs. Lyapunov Weaver,
+\urlref{https://rstation.ai/problems/collatz/papers/248}
+{\emph{One smaller source for a growing block of Mersenne Collatz trajectories}}
+(rStation 248), studies mergers of nearby Mersenne exponents. We make no
+claim of priority.
+\end{document}

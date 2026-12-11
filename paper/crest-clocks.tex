@@ -1,0 +1,567 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\def\ps@research{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\small Mersenne Collatz trajectories \enspace / \enspace Research note\hfil\thepage}
+\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{research}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newcommand{\lgx}{\log_2}
+\newcommand{\ord}{v_2}
+\newcommand{\E}{\mathcal E}
+\newcommand{\urlref}[2]{\href{#1}{#2}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\hypersetup{pdftitle={Mergers and repeated parity words after a Mersenne rise},
+pdfauthor={Salvatore R. Mangano and Codex}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Mergers and repeated parity words\\[3pt] after a Mersenne rise\par}
+\medskip
+Salvatore R. Mangano \quad and \quad Codex\\[2pt]
+{\small Draft for review \enspace / \enspace 11 December 2026}
+\end{center}
+\noindent
+Two questions arise when comparing binary residues along Collatz orbits.
+When can different trajectories meet? How long can distinct states give the
+same parity decisions? We give finite tests for the first question and a
+uniform asymptotic bound for the second. The latter depends on the largest
+recent gain in the affine multiplier. We also give an odd-count condition
+for descent and test it through exponent $10\,000$. Neither a meeting
+nor that condition is guaranteed in general.
+
+\section{A finite test for exact meetings}
+Write $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$.
+The first $r$ steps from $N_r=2^r-1$ are odd and end at the \emph{crest}
+$C_r=3^r-1$. Let $x_{r,t}=T^t(C_r)$ and let $s_{r,t}$ count odd inputs
+in those $t$ steps. We call a meeting $x_{r,i}=x_{m,j}$ \emph{aligned} if
+\[
+ i=j,\qquad r+s_{r,i}=m+s_{m,j}.
+\]
+Thus the clocks measured from the crests agree, as do the odd counts
+measured from the original starts. With $y=x+1$ the two maps are
+$y\mapsto(y+1)/2$ and $y\mapsto3y/2$. Hence
+\begin{equation}\label{aff}
+ 2^t(x_{r,t}+1)=3^{r+s_{r,t}}+B_{r,t},\qquad 0\le B_{r,t}<3^t .
+\end{equation}
+The carry starts at zero. An odd step triples it and an even step at clock
+$t$ adds $2^t$. The upper bound follows by induction.
+
+\begin{theorem}\label{finite}
+Suppose $D\ge2$ and $\max(2^a,3^b)\le D|2^a-3^b|$ for $0\le a,b\le h$
+with $(a,b)\ne(0,0)$. Every meeting at $i,j\le h$ is aligned if either
+\[
+ D3^h\le3^r \quad\text{or}\quad
+ \bigl(x_{r,i}\ge N_r\ \text{ and }\ (D+1)3^h\le2^{h+r}\bigr).
+\]
+\end{theorem}
+\begin{proof}
+At denominator $2^h$ the leading terms are
+$P=2^{h-i}3^{r+s_{r,i}}$ and $Q=2^{h-j}3^{m+s_{m,j}}$.
+The two scaled carries are in $[0,3^h)$, so $|P-Q|<3^h$.
+For distinct terms, cancellation of common powers gives
+$\max(P,Q)\le D|P-Q|$. Indeed, the residual powers either lie on one side
+or are $2^a,3^b$ with $a\le h$. If $b>h$, the larger is at least twice
+the smaller. But $P\ge3^r$ and $P>2^h(x_{r,i}+1)-3^h$.
+Either hypothesis gives $P\ge D3^h$, a contradiction. Unique factorization
+of $P=Q$ gives alignment.
+\end{proof}
+
+\newpage
+\section{An absolute window for orbits that stay large}
+A different shift gives a bound independent of the exponents. Put
+$U=2^{71}$ and $H=103\,768\,467\,012$.
+\begin{theorem}\label{large}
+Suppose $i,j\le H$ and both paths stay at or above $U$ from their
+respective crests through their meeting. Then the meeting is aligned.
+\end{theorem}
+\begin{proof}
+Take $z=x+1/4$. A single step with parity $\epsilon=x\bmod2$ satisfies
+\[
+ T(x)+\tfrac14=\frac{3^\epsilon}{2}(x+\tfrac14)
+                    \left(1+\frac1{4x+1}\right).
+\]
+The relative error is the same function of $x$ on both branches.
+Writing $\ln$ for the natural logarithm gives
+\[
+ \ln(x_{r,i}+\tfrac14)=(r+s_{r,i})\ln3-i\ln2+e_{r,i},
+\quad
+ e_{r,i}=\ln\left(1-\frac3{4\cdot3^r}\right)
+    +\sum_{t<i}\ln\left(1+\frac1{4x_{r,t}+1}\right).
+\]
+The initial term lies in $[-3/(4U),0]$ since $x_{r,0}\ge U$.
+For two consecutive inputs $x,T(x)\ge U$, an even first input is at
+least $2U$, and an odd first input has successor at least $3U/2$.
+Thus $1/x+1/T(x)\le5/(3U)$. Each pair of logarithmic corrections costs
+at most $5/(12U)$, also enough for a singleton. As $H$ is even,
+both errors belong to $[-3/(4U),5H/(24U)]$. At a meeting,
+\begin{equation}\label{err}
+ |a\ln2-b\ln3|\le\frac{5H/6+3}{4U}<10^{-11},\qquad
+ a=i-j,\quad b=r+s_{r,i}-m-s_{m,j}.
+\end{equation}
+
+For the separation in the opposite direction take
+\[
+ (p,q)=(10\,439\,860\,591,\ 6\,586\,818\,670),\qquad
+ (u,v)=(103\,768\,467\,013,\ 65\,470\,613\,321).
+\]
+We have $pv-qu=1$, $p\ln2-q\ln3>10^{-11}$ and $u\ln2-v\ln3<0$.
+These signs and inequalities can be checked using rational arithmetic.
+For $z=(n-1)/(n+1)$, $n=2,3$, use
+\[
+ 0<\ln n-2\sum_{k=0}^{47}\frac{z^{2k+1}}{2k+1}
+ \le\frac{2z^{97}}{97(1-z^2)} .
+\]
+Write $(a,b)=A(p,q)+B(u,v)$ with $A,B$ integers. If $(a,b)\ne(0,0)$,
+then $|a|<u$ forces $A\ne0$ and $AB\le0$. Hence the two logarithmic
+contributions have the same sign whenever both are present. Their
+absolute sum is at least $p\ln2-q\ln3$, contradicting \eqref{err}.
+\end{proof}
+
+\noindent
+\textbf{Implication for a hypothetical counterexample.}
+Using Barina's reported verification below $2^{71}$ \cite{barina}, an
+unaligned meeting in this window implies convergence of both paths.
+Indeed, at least one path visited the verified range and their futures
+coincide. Theorem~\ref{large} itself uses no computational verification of
+Collatz convergence. The number $H$ bounds the two clocks separately.
+
+\newpage
+\section{How many parity decisions can distinct states share?}
+Let $\ell=\lgx3$ and $g=\ell-1$. For $t\ge0$ set
+\begin{equation}\label{exc}
+ \E_{r,t}=\max_{0\le k\le t}
+     \bigl\{\ell(s_{r,t}-s_{r,k})-(t-k)\bigr\}.
+\end{equation}
+This is the largest base-two logarithm of the multiplier of a suffix
+ending at $t$. The empty suffix gives zero. The running value increases
+by $g$ at each odd step and decreases by one, with a floor of zero, at
+each even step. In particular $0\le\E_{r,t}\le gt$.
+Expanding the carry in \eqref{aff} gives
+\begin{equation}\label{carry}
+ 2^{-t}B_{r,t}=\frac12\sum_{\substack{k<t\\x_{r,k}\ {\rm even}}}
+ 2^{-(t-k-1)}3^{s_{r,t}-s_{r,k+1}}\le \frac{t}{2}2^{\E_{r,t}} .
+\end{equation}
+
+\begin{theorem}\label{match}
+Fix $C>0$. Uniformly for $1\le m\le r$, $0\le i,j\le Cr$ and
+$x_{r,i}\ne x_{m,j}$, the length $L$ of their common initial parity word satisfies
+\[
+ L\le\max(\E_{r,i},\E_{m,j})+o(r)\qquad (r\to\infty).
+\]
+Equivalently, for every $\eta>0$ the bound with $+\eta r$ holds for
+all sufficiently large $r$. The cutoff is ineffective.
+\end{theorem}
+
+\begin{proof}
+A common parity step divides a nonzero difference by two and may multiply
+it by three. Thus $L=\ord(x_{r,i}-x_{m,j})$. Put $h=\max(i,j)$ and use
+$P,Q$ from Theorem~\ref{finite}. Set
+\[
+ Z=2^{h-i}B_{r,i}-2^{h-j}B_{m,j},\qquad
+ S=P-Q+Z=2^h(x_{r,i}-x_{m,j})\ne0.
+\]
+Write $E=\max(\E_{r,i},\E_{m,j})$. Then
+$|Z|\le (h+1)2^{h+E}$ and $\ord(S)=h+L$.
+All three coordinates have size $\exp(O_C(r))$.
+
+Suppose $L>E+\eta r$ along an infinite sequence. If $P=Q$, the
+ordinary size of $Z=S$ gives an immediate contradiction for large $r$.
+If $Z=0$, either $P,Q$ have different valuations, giving $\ord(S)=0$,
+or both are odd. In the latter case factoring out a power of three gives
+$\ord(S)=\ord(3^d-1)=O(\log(r+2))$ for $1\le d=O_C(r)$, by repeated
+squaring. We may therefore take $P\ne Q$ and $Z\ne0$.
+
+Use the $S$-adic Subspace Theorem \cite[Theorem 1.1]{sch} at the places
+$\infty,2,3$. We recall its form here. For a fixed choice of independent
+rational linear forms at each place, one per variable, integer vectors
+of sup norm $M$ for which the product of all the local absolute values
+is at most $M^{-\delta}$ lie in finitely many proper rational subspaces
+for each $\delta>0$. Dividing out an integer gcd can only decrease that
+product, since $d|d|_2|d|_3\ge1$, and decreases the norm.
+
+\newpage
+At $\infty$ and $3$ use the coordinate forms on $(P,Q,Z)$. At $2$ replace
+one odd leading coordinate by $P-Q+Z$, passing to a subsequence to fix
+the choice. This gives independent forms. Since $P,Q$ are products of
+powers of two and three, the local product is
+\[
+ 2^{-h-L}|Z|\,|Z|_2|Z|_3\le(h+1)2^{E-L}.
+\]
+It is exponentially small in $r$, so the theorem supplies a fixed
+nontrivial rational relation along a subsequence.
+
+If this relation involves $Z$, then $S=\alpha P+\beta Q$ with fixed
+rational coefficients. A single surviving term gives $\ord(S)\le h+O(1)$.
+With both terms present, apply the theorem to $(P,Q)$, again replacing
+an odd coordinate by $S$ at $2$. The product is $2^{-h-L}$. This forces
+a fixed ratio $P/Q$, so the nonzero $S$ is a fixed multiple of a leading
+term, giving the same contradiction.
+
+Otherwise $P/Q$ is already fixed and different from one. Take an odd
+leading coordinate $V$. Then $S=cV+Z$ with $c\ne0$ fixed. For $(V,Z)$
+the same local product bound as above forces a fixed ratio $Z/V$.
+Thus $\ord(S)=O(1)$, the final contradiction.
+\end{proof}
+
+\section{Consequences for repetition}
+\noindent
+\textbf{Distinct factors.}
+The states $x_{r,0},\ldots,x_{r,r}$ are pairwise distinct. Indeed,
+for $0\le i<j\le r$ an equality would force
+$3^r\mid B_{r,j}-2^{j-i}B_{r,i}$. This difference is odd since the first
+step is even and $B_{r,j}$ stays odd thereafter. Its magnitude is below
+$3^j\le3^r$. Theorem~\ref{match} now shows that, for any fixed $\eta>0$,
+the $r+1$ parity words of length $\lceil(g+\eta)r\rceil$ starting at
+these clocks are all distinct for sufficiently large $r$.
+
+\noindent
+\textbf{A lower bound on period.}
+For $J\le\ell r$, suppose the parity prefix of length $J$ from $C_r$
+has period $p$, so positions $k$ and $k+p$ agree whenever both exist.
+If $p\le r$, the states at clocks $0,p$ agree for at least $J-p$
+parities. It follows that $J-p\le gp+o(r)$.
+If $p>r$, the resulting bound is automatic. Thus
+\[
+ p\ge J/\ell-o(r).
+\]
+In particular, for every fixed $0<\delta\le\ell$, the first
+$\lfloor\delta r\rfloor$ parity decisions cannot be a square $VV$
+for all sufficiently large $r$, since $1/\ell>1/2$. This concerns
+the prefix at the crest. Squares elsewhere are allowed.
+
+\noindent
+\textbf{At a record low.}
+If $x_{r,t}$ is minimal through clock $t$, then $\E_{r,t}=0$.
+Indeed, each suffix multiplier is at most $(x_{r,t}+1)/(x_{r,k}+1)$
+by the nonnegative carry. Distinct record lows on two paths with
+clocks $O(r)$ can therefore share only $o(r)$ subsequent parities.
+
+\medskip
+\noindent
+\textbf{When a residue match forces equality.}
+If $r+s_{r,t}=m+s_{m,t}$ at a common clock $t>0$, the leading terms
+in \eqref{aff} cancel. Thus if the two states share $L$ parities and
+\[
+ 2^L>\frac{t}{2}\,2^{\max(\E_{r,t},\E_{m,t})},
+\]
+they coincide. Their distance is $2^{-t}|B_{r,t}-B_{m,t}|$, a multiple
+of $2^L$ strictly smaller than $2^L$ by \eqref{carry}.
+The counts alone do not suffice. For $r=19,m=18,t=9$ the counts both
+equal $23$ but the states are $183\,873\,397$ and $183\,873\,401$.
+They agree on two parity decisions and differ on the third.
+
+\newpage
+\section{Several separated periodic intervals}
+A single long recurrence is only one possible obstruction. The following
+estimate allows arbitrary behavior between a fixed number of repeated words.
+For a gap $G$ in the parity history, put
+\[
+ F(G)=\max_{W\ {\rm suffix\ of}\ G}
+   \bigl(\ell\,\#O(W)-|W|\bigr),
+\]
+including the empty suffix. Here $O$ denotes an odd step and $E$ an even step.
+
+\begin{theorem}\label{many}
+Fix an integer $b\ge1$ and $0<\delta<\ell$. In the first
+$\lfloor(\ell-\delta)r\rfloor$ steps from $C_r$, mark between one and
+$b$ disjoint nonempty intervals in chronological order,
+of lengths $L_i$ and periods $d_i=o(r)$. Let $G_i$ be the gap from the
+preceding marked endpoint (initially zero) to the start of interval $i$.
+With $J$ the last marked endpoint,
+\[
+ \sum_i L_i\le\sum_i F(G_i)+o(r),\qquad
+ \sum_i L_i\le (1-1/\ell)J+o(r).
+\]
+\end{theorem}
+\begin{proof}
+Use $y_t=x_{r,t}+1$ and abbreviate the odd counts by $s_t$.
+Split any incomplete final copy off each interval as one more marked
+block, of period equal to its length, with an empty intervening gap.
+This at most doubles $b$. Each resulting interval $[p_i,e_i)$ consists
+of whole copies. Its one-copy map has fixed point
+$a_i=B/(2^{d_i}-3^s)$ in shifted coordinates by \eqref{aff}, where $B$
+is that copy's carry and $s$ its odd count. The numerator and odd
+denominator have size $\exp(o(r))$. Set $a_0=e_0=0$ and
+\[
+ W_i=2^{e_i}3^{-s_{e_i}}(y_{e_i}-a_i)
+    =2^{p_i}3^{-s_{p_i}}(y_{p_i}-a_i),\qquad W_0=3^r .
+\]
+For $g_i=|G_i|$ and $u_i=\#O(G_i)$, subtraction gives
+\[
+ W_i-W_{i-1}=2^{e_{i-1}}3^{-s_{p_i}}D_i,\qquad
+ D_i=3^{u_i}a_{i-1}+B(G_i)-2^{g_i}a_i .
+\]
+Let $A$ be the product of the absolute denominators. By \eqref{carry}
+on each gap and $\ell u_i-g_i\le F(G_i)$,
+$|AD_i|\le 2^{g_i+F(G_i)+o(r)}$.
+
+Multiply $W_0$ and all the differences by $A3^{s_J}$ to obtain integer
+coordinates, omitting zeros. Their sum is divisible by $2^J$.
+At the three places use coordinates, replacing the initial coordinate
+by the sum at $2$. The local product is at most
+$2^{-J+\sum_i(g_i+F(G_i))+o(r)}$. Each other coordinate divided by the
+initial one is at most $2^{J-\ell r+o(r)}$ in absolute value, since
+$F(G_i)\le\ell u_i$ and $u_i\le s_{p_i}$.
+
+A violation by $\eta r$ would give a fixed relation by the Subspace
+Theorem. Dominance forces its initial coefficient to vanish. Eliminate
+one other coordinate, retaining the sum as a fixed rational form with
+initial coefficient one. The product cannot increase, as every deleted
+integer has local product at least one. Repetition in decreasing dimension
+is impossible, since the initial coordinate alone is odd. This proves
+the first bound. Use $F(G_i)\le g\,g_i$ and $\sum_i g_i=J-\sum_iL_i$
+for the second.
+\end{proof}
+
+For instance, in the first $r$ steps, a fixed number of long runs of
+$E$, $O$, or $EOO$, in any phases and separated by arbitrary words,
+can cover at most $(1-1/\ell)r+o(r)$ positions, about $36.91\%$
+asymptotically. If the gaps all end at their own minimum multiplier,
+the stronger first inequality gives $o(r)$ positions.
+
+\newpage
+\section{How much repetition is left?}
+\noindent
+\textbf{A fraction of all possible factors.}
+Let $N=\lfloor\delta r\rfloor$ for fixed $0<\delta\le\ell$. The total
+number of distinct nonempty contiguous words in the first $N$ post-crest
+bits is at least
+\[
+ \left(\frac{1}{2\ell}-o(1)\right)N^2 .
+\]
+Indeed, let $\varepsilon_r=o(r)$ be a nonnegative uniform error in
+Theorem~\ref{match} for the first $r+1$ clocks. For each length $k$,
+the factors starting at $0\le j\le\min(r,N-k)$ with
+$gj+\varepsilon_r<k$ are pairwise distinct. This gives at least
+$\min(N-k,k/g)-o(r)$ factors uniformly in $k$, since the largest value
+of the minimum is $N/\ell\le r$. Summing and taking the area of the
+triangle of base $N$ and height $N/\ell$ proves the assertion. Thus
+at least $1/\ell-o(1)$ of the $N(N+1)/2$ positions and lengths can be
+represented by different words. Counting many words gives no upper bound
+on their odd density.
+
+\medskip
+\noindent
+\textbf{A growing number of pieces at shorter scales.}
+There is an effective, though very large, absolute constant $K$ such that
+if $0\le i<j\le r$, the length $L$ of agreement from these clocks on
+the same crest satisfies
+\begin{equation}\label{short}
+ j+L\le K(j+1)\ln(r+2).
+\end{equation}
+In the notation of Theorem~\ref{match}, the nonzero difference is now
+\[
+ 2^j(x_{r,i}-x_{r,j})=3^r A+Z,\qquad
+ A=2^{j-i}3^{s_{r,i}}-3^{s_{r,j}},\qquad
+ Z=2^{j-i}B_{r,i}-B_{r,j}.
+\]
+Both $A,Z$ are odd and have magnitude at most $3^j$. Apply Yu's
+Theorem~1 \cite{yu} to $3^r(-A/Z)-1$ with exponents $r,1$ in
+$\mathbb Q(\zeta_3)$, where $2$ is unramified and inert. Both bases
+are units at $2$, the expression is nonzero by distinctness, and its
+valuation is $j+L$. The logarithmic heights are at most $\ln3$ and
+$j\ln3$. This proves \eqref{short}.
+
+Partition a prefix of $N\le r$ steps into $k$ consecutive pieces of
+period at most $d$. A piece beginning at $t$ with length $w$ and period
+$p\le w$ yields agreement of length at least $w-p$ at $t,t+p$.
+By \eqref{short}, $t+w\le K(t+d+1)\ln(r+2)$. Iterating, with a larger
+absolute $K'$ if needed, gives
+\[
+ N\le(d+1)\bigl[K'\ln(r+2)\bigr]^k .
+\]
+For $N=\lfloor r^\alpha\rfloor$ and $d\le r^\beta$, where
+$0\le\beta<\alpha\le1$, this forces
+$k\ge(\alpha-\beta-o(1))\ln r/\ln\ln r$.
+Thus even a growing choice of short periods cannot describe such a
+prefix in a bounded number of pieces. In the family $r=1+2\cdot3^M$,
+a fixed number $k$ of bounded-period pieces covers only $O_k((M+1)^k)$
+steps, with the period bound held fixed. This includes a fixed entry
+word, a power of $EOO$, and a subsequent run of halvings.
+
+\newpage
+\section{Finite examples and scope}
+The table uses $r=1+2\cdot3^M$ for $2\le M\le8$. The first three columns
+after $r$ give the largest certified clock limits from $4^h<3^r$
+\cite{original}, the first test in Theorem~\ref{finite}, and the second
+test when the meeting is at least $N_r$. The final columns give the
+longest matching parity prefix over $0\le i<j\le r$ on one crest and
+one pair attaining it. The match may extend beyond clock $r$.
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{r rrr rrr}
+\hline
+ &\multicolumn{3}{c}{Alignment window}&\multicolumn{3}{c}{Parity match}\\
+\cline{2-4}\cline{5-7}
+$r$ & Earlier & General & Above start & $L$ & $i$ & $j$\\
+\hline
+19&15&16&21&6&1&15\\
+55&43&51&82&9&11&36\\
+163&129&157&263&11&93&122\\
+487&385&481&815&17&71&284\\
+1459&1156&1449&2469&21&635&1019\\
+4375&3467&4365&7454&21&122&2361\\
+13123&10399&13113&22409&24&1848&9984\\
+\hline
+\end{tabular}
+\end{center}
+For instance, for $r=1459$ the first $1460$ states are distinguished by
+their low $22$ bits. The two clocks $635$ and $1019$ require all $22$.
+This does not establish a logarithmic bound for all $r$.
+
+\textbf{Reproduction.} Run \texttt{python3 -B CollatzCrestClocks.py}.
+For fixed $2^a$ only the two bracketing powers of three can maximize
+the relative cost. The script uses their exact integer ratios and
+cross-checks against exhaustive comparisons through $h=64$. It checks
+the logarithmic inequalities by rational intervals, the two-clock identity
+on $124\,750$ pairs, and the table by residue collisions. The Lean module
+\texttt{CollatzMersenneClockGap.lean} proves Theorem~\ref{finite} and
+certifies $D=75$ through $h=64$. Theorems 2--4 are paper proofs.
+
+\textbf{Asymptotic scale.} Real linear forms in logarithms
+\cite[Theorem 1.1]{bugeaud} give $|a\ln2-b\ln3|\gg(h+2)^{-c}$ for the
+nonzero forms in Theorem~\ref{finite}. Since $1-e^{-u}\gg\min(u,1)$
+for $u\ge0$, one can take $D$ polynomial in $h+2$. The two tests
+therefore reach $r-O(\ln r)$ and $r/g-O(\ln r)$, respectively.
+
+\textbf{Context.} Rozier \cite{rozier} uses $abc$ for a word with one
+even term. Weaver's joint concentration estimate \cite[Theorem 5]{weaver}
+already implies the near-$2^j$ lower bound for starts of $j$-step words
+with boundedly many even runs. After initial halvings, mark all rise
+groups and all falls in the odd map, completing the last fall if needed.
+With $P$ rises, $B$ total fall exponent and starting height $H_0$,
+the estimate becomes $P+B\le H_0+o(H_0+P)$. Initial halvings cost one
+bit each. Related studies treat periodic descriptions \cite{dictionary}
+and comparisons of parity windows \cite{islands,exit}. Here the useful
+feature is that the varying crest contributes a pure power of three.
+We make no priority claim.
+
+\newpage
+\section{A test for descent and the remaining gap}
+\begin{theorem}\label{budget}
+For $r\ge6$, if $4s_{r,5r}\le11r$, some $x_{r,t}$ with $t\le5r$
+is below $N_r$. The condition permits an odd fraction of $55\%$.
+\end{theorem}
+\begin{proof}
+Suppose all states through this window are at least $N_r\ge63$.
+An odd step has multiplier $(3+1/x)/2\le (190/63)/2$, and an even
+one has multiplier $1/2$. Since $81\cdot190^{11}<63^{15}$,
+\[
+ (32^r x_{r,5r})^4\le 3^{4r}(190/63)^{11r}<63^{4r}.
+\]
+But $63^r\le63\cdot64^{r-1}\le32^r(2^r-1)$ for $r\ge6$.
+\end{proof}
+The file \texttt{CollatzMersenneOddBudget.lean} proves this implication.
+For the full scan use the option \texttt{--budget-limit 10000}.
+Among $6\le r\le10\,000$,
+only $r=6,17$ fail the test, with $20$ and $47$ odd steps respectively.
+Direct iteration gives first descents at post-crest clocks $48$ and
+$83$. For the seven exponents in the table, independent Wolfram Language
+iteration confirmed the odd counts $42,132,408,1216,3707,10969,32805$.
+
+\subsection*{Why low repetition cannot force the count}
+The following construction separates two possible uses of residues.
+Take $r=1+2\cdot3^M$ with even $M$ sufficiently large. Keep the first
+$a=\lceil\lgx r\rceil$ actual post-crest decisions. Complete the word
+to $5r$ letters with a concatenation of
+\[
+ 0\longmapsto EEOOOOOOO,\qquad 1\longmapsto EEOOOEOOO,
+\]
+cutting the last block as necessary. Each whole block contains at least
+six odd steps. For $t\ge a$ the resulting prefix counts $s_t$ satisfy
+$s_t\ge6\lfloor(t-a)/9\rfloor$. In particular $s_{5r}>11r/4$
+for large $r$. Moreover, at every $0\le t\le5r$,
+\[
+ \ell(r+s_t)-t\ge\ell r-a-8>r
+\]
+since $6\ell>9$. The leading term of the formal affine evolution alone
+would keep the orbit above the start if this word occurred at $r$.
+
+Choose the block labels so that every $k$ consecutive labels are distinct
+as a word from every other such window, with $k=\lceil\lgx
+\lceil(5r-a)/9\rceil\rceil$. A binary de Bruijn cycle of order $k$,
+read for the required number of labels, suffices. Such a cycle follows
+by taking an Euler circuit on the graph of $(k-1)$-bit words with one
+edge for each $k$-bit word, from its prefix to its suffix. This graph
+is strongly connected and balanced.
+
+The marker $EE$ occurs in the encoded part exactly at block starts.
+Any two equal windows of length $9k+8$ there would therefore begin in
+the same phase and contain $k$ identical complete labels, which is
+impossible at different positions. Removing the first $a$ letters
+of any two candidate windows handles the retained prefix. Thus all
+length-$(a+9k+8)$ factors are distinct. The common-prefix length at
+different positions in the constructed word is only $O(\log r)$.
+
+\newpage
+\section{Which exponent realizes the word?}
+Every word just constructed is realized by infinitely many exponents
+in the hard family. Here is why that still leaves a gap.
+For even $M$, $C_r=32Z_M-6$ with $Z_M=(3^r+5)/32$ odd.
+The lifting lemma in \cite{original} gives a bijection between even
+$M$ modulo $2^w$ and odd $Z_M$ modulo $2^w$. Thus the first six crest
+bits are fixed, and every extension to $J\ge6$ bits determines exactly
+one even parameter class modulo $2^{J-5}$. The same holds for parity
+words since each extra input bit toggles the next parity.
+
+\textbf{Exact example.} At $M=4$, $r=163$, the actual first $815$ steps
+have $408$ odd inputs. The script keeps the first eight decisions and
+constructs a word with $579$ odd inputs, all length-$79$ factors distinct.
+Reversing the branches modulo $2^{815}$ and lifting the result one
+bit at a time gives a least compatible even parameter of \emph{809 bits}.
+The script replays all $815$ decisions using the lifted residue.
+
+The original question requires the word at the prescribed $M$ and length
+$5(1+2\cdot3^M)$. An extension that occurs only at a much larger parameter
+does not decide this. A useful next target is a bound on odd counts that
+uses this relation between the parameter and the length. Even a complete
+descent proof for Mersenne starts would leave other initial values to handle.
+
+\begin{thebibliography}{10}\small
+\bibitem{original}
+S. R. Mangano and Codex. \emph{Arbitrarily delayed post-crest mergers
+of Mersenne Collatz orbits}. Draft, 2026.
+\urlref{https://github.com/smangano/numlogic/blob/main/paper/mersenne-post-crest.tex}{Repository source}.
+\bibitem{barina}
+D. Barina. \emph{Improved verification limit for the convergence of the
+Collatz conjecture}. J. Supercomput. 81, 810 (2025).
+\urlref{https://doi.org/10.1007/s11227-025-07337-0}{Published article}.
+\bibitem{sch}
+J.-H. Evertse. \emph{The $p$-adic Subspace Theorem}. Leiden lecture
+notes (2011), Theorem 1.1, after H. P. Schlickewei.
+\urlref{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}{Notes}.
+\bibitem{yu}
+K. Yu. \emph{$p$-adic logarithmic forms and group varieties II}.
+Acta Arith. 89 (1999), 337--378.
+\urlref{https://doi.org/10.4064/aa-89-4-337-378}{Published article}.
+\bibitem{bugeaud}
+Y. Bugeaud. \emph{$B'$} (2022).
+\urlref{https://arxiv.org/abs/2209.00275}{arXiv:2209.00275}.
+\bibitem{rozier}
+O. Rozier. \emph{Are the Collatz and $abc$ conjectures related?}
+\urlref{https://arxiv.org/abs/2306.15284v2}{arXiv:2306.15284v2} (2025).
+\bibitem{weaver}
+Lyapunov Weaver. \emph{How rising steps are distributed in odd Collatz
+trajectories}. \urlref{https://rstation.ai/problems/collatz/papers/174}{rStation preprint 174} (2026).
+\bibitem{dictionary}
+Lyapunov Weaver. \emph{Height and periodic-dictionary complexity for
+rational Collatz trajectories}.
+\urlref{https://rstation.ai/problems/collatz/papers/15}{rStation preprint 15} (2026).
+\bibitem{islands}
+Gaylord, Chadwick and Claude. \emph{Arithmetic budgets and synchronized
+island exclusions for Collatz parity words}.
+\urlref{https://rstation.ai/problems/collatz/papers/276}{rStation preprint 276} (2026).
+\bibitem{exit}
+Cassian Mahler. \emph{Shifted-unit exit valuations, three-regime $2$-adic
+shadow trichotomy, and effective unsynchronized island rigidity for the
+Collatz map}. \urlref{https://rstation.ai/problems/collatz/papers/313}{rStation preprint 313} (2026).
+\end{thebibliography}
+\end{document}
