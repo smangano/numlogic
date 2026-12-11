@@ -214,7 +214,8 @@ theorem nonrepeating_orbit_exits_width (m x : Nat)
     rw [List.length_range] at count
     exact (Nat.not_succ_le_self _ count).elim
 
-private theorem larger_power_overtakes (a b c : Nat) (positive : 0 < a) (less : a < b) :
+/-- A fixed multiplicative head start cannot offset a smaller positive base forever. -/
+theorem larger_power_overtakes (a b c : Nat) (positive : 0 < a) (less : a < b) :
     ∃ m, c*a^m < b^m := by
   have bound (m : Nat) : (a+m)*a^m ≤ a*b^m := by
     induction m with

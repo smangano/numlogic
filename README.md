@@ -7,6 +7,7 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 ## Main results
 
 - [The universal 7/13 return test](CollatzUniversalReturn.lean) is equivalent to Collatz. For every integer $n>1$, require a positive time $j$ at which at most $7j/13$ of the first $j$ shortcut inputs were odd. There is no deadline. A deadline equal to the bit length fails in every width $w\ge2$ at $2^w-1$.
+- [What a finite input forces](#what-a-finite-input-forces) separates escape from cycles. An escaping orbit would contain an integer of every sufficiently large bit length whose odd fraction exceeds $41/65$ at **every** positive time measured from that integer. A weaker multiplier test on arbitrarily large bands is equivalent to eventual periodicity of all positive orbits.
 - [What an adaptive Collatz search must remember](output/pdf/adaptive-rule.pdf) proves that the unrestricted parameter search has an infinite branch. Two distinct surviving prefixes always admit a common continuation that separates their return answers. The note also gives a number-theoretic restriction on the parity sequence of an individual seed. [TeX source](paper/adaptive-rule.tex)
 - [The 7/13 test for exponents congruent to five modulo eight](#the-713-return-test) holds for a density-one subset and for an explicit infinite family with unrestricted higher bits. Lean proves both results and two small exceptions. The assertion for all sufficiently large exponents in this progression remains open.
 - [The unrestricted truncation bound would prove Collatz](#why-the-unrestricted-truncation-bound-would-prove-collatz). Lean proves that even a weaker version, testing only the endpoint with a separate threshold for each fixed cap on the cut value, is equivalent to the conjecture. For the Mersenne problem a height constraint cuts the required exponent range from $m\le13r/4$ to $m<41r/17$.
@@ -20,6 +21,25 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 - After leaving a negative-cycle prefix, the original orbit can take an arbitrarily long halving run at a fixed first-shadow depth. The extra odd steps required for an equal-slope merger can increase during this run. Exact experiments construct later mergers on selected refinements. [Second delay proof](CollatzMersenneShadowExit.lean) · [Refinement experiments](CollatzMersenneAfterShadowExperiments.wls)
 - In the normalized pair $(729u-1,729u-10)$, each finite odd-tail prefix can occur for some actual hard-family parameter. The full collection of odd $u$ is a larger domain. Convergence of its second coordinate is equivalent to the full Collatz conjecture. [Tail test](CollatzShadowTailTest.lean)
 - A $5m$-bit input range has at most $27^m+29^m$ distinct images after $5m$ shortcuts. This bounds how long a nonrepeating orbit can stay in that width. It can exit upward. [Width bounds](CollatzWidthGrowth.lean)
+
+### What a finite input forces
+
+Let $s_t(y)$ count the odd inputs in the first $t$ shortcut steps from $y$, and let $M_t(y)=3^{s_t(y)}/2^t$. [CollatzZeroTail.lean](CollatzZeroTail.lean) proves the following statements for an individual orbit from $x$ with no repeated state.
+
+* $M_t(x)$ tends to infinity. This holds even along arbitrarily sparse subsequences of times.
+* For **each** $w\ge485$ with $2x<2^w$, the orbit visits a $w$-bit integer $y$ such that, with $m=\lceil w/5\rceil$ and $C_m=27^m+29^m$,
+
+$$M_t(y)>1+\frac{1}{9C_m}\qquad\text{for every }t>0.$$
+
+  The same $y$ works for all $t$. Every later value exceeds $y+y/(9C_m)$. Since $3^{41}<2^{65}$, every such prefix also satisfies $65s_t(y)>41t$. The witness may change with the bit length. The cutoff 485 is a sufficient width for the estimates, with no limit on the time to reach that width or to find a return.
+
+**How the proof uses finite inputs.** Once a value fits in $5m$ bits, all higher input bits are zero. The [width bound](CollatzWidthGrowth.lean) then allows at most $C_m$ visits below $32^m$ on a nonrepeating orbit. Advancing each visit by $5m$ clocks gives distinct outputs from the same finite set. Summing the resulting bounds over successive size ranges controls the accumulated contribution of the odd-step $+1$. On any nonrepeating segment whose inputs stay above or at $32^{96}$, the actual growth factor is at most $9/8$ times the parity multiplier, for any segment length.
+
+Consider a band $[W/2,W)$ with $32^{97}\le W\le32^m$ and $2x<W$. At its last upward crossing of $W/2$ the orbit lands at or below $3W/4$. If each visited point in the band admitted a positive time with $M_t\le1+1/(9C_m)$, concatenate $C_m$ such segments. Their combined multiplier stays at most $9/8$. Including the additive correction, each endpoint is at most $(3W/4)(9/8)^2<W$. This gives $C_m+1$ distinct visits below $32^m$, a contradiction. Intermediate values may leave the band.
+
+**What remains open.** Lean proves that every positive orbit eventually repeats if and only if there are arbitrarily large $W$ for which some $m$ with $W\le32^m$ gives a successful relaxed test for **every** integer in $[W/2,W)$. Each integer may take its own time. Establishing those bands remains open. Any positive cycle passes the relaxed test over a full lap, so one must also prove that every positive cycle contains 1 to obtain the universal 7/13 conclusion.
+
+**A check on the binary argument.** [CollatzTailControl.lean](CollatzTailControl.lean) proves the same affine lifting rule for the shortcut maps with odd branch $(3n+c)/2$ for odd $c$. With $c=5$, the finite seed $19$ follows $19\to31\to49\to76\to38\to19$. Its repeating parity block $11100$ never gives a positive prefix at or below $7/13$. The zero tail and the lifting rule alone therefore leave room for failure. This example concerns a different map.
 
 ### The 7/13 return test
 
@@ -116,6 +136,8 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 | [CollatzBalancedRecord.lean](CollatzBalancedRecord.lean) | Bounds the shifted carry by less than two units at a minimum of the parity balance, recovers the exact odd state, and gives a conditional descent test for the full $5r$ window. |
 | [CollatzCutObstruction.lean](CollatzCutObstruction.lean) | Proves the odd-step surplus for any seed at least three that never descends and the two directions of the bounded-cut test given prefix occurrence. |
 | [CollatzUniversalReturn.lean](CollatzUniversalReturn.lean) | Proves the equivalence of the unrestricted 7/13 return test and convergence, and gives a counterexample to the bit-length deadline in each width. |
+| [CollatzZeroTail.lean](CollatzZeroTail.lean) | Bounds the additive correction on high, nonrepeating orbits. Proves a multiplier obstruction in every sufficiently large bit length and an equivalent test for eventual periodicity on arbitrarily large bands. |
+| [CollatzTailControl.lean](CollatzTailControl.lean) | Proves affine lifting with a variable additive constant and exhibits a finite-input 7/13 failure for the shortcut $3n+5$ map. |
 | [CollatzPowerPrefixes.lean](CollatzPowerPrefixes.lean) | Proves bounded gaps between occurrences of any fixed binary prefix, completes the equivalence, and derives Collatz from arbitrarily long runs of successful endpoint tests. |
 | [CollatzReachableCut.lean](CollatzReachableCut.lean) | Narrows the conditional descent test using the original start, the residue modulo three, the deficit, and the resulting exponent bound. |
 | [CollatzTiltedCarry.lean](CollatzTiltedCarry.lean) | Bounds the ordinary carry at a minimum of the 7/13 balance using a potential with thirteen initial values. |
@@ -180,7 +202,7 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzParityWords CollatzRewriteBarrier CollatzMersenneShadow \
     CollatzMersenneShadowExitEntry CollatzMersenneShadowExit \
     CollatzMersenneRationalShadow CollatzMersenneSecondary CollatzMersenneShells \
-    CollatzShadowTailTest CollatzWidthGrowth
+    CollatzShadowTailTest CollatzWidthGrowth CollatzZeroTail CollatzTailControl
   do
     lean -o "$build_dir/$module.olean" "$module.lean"
   done
