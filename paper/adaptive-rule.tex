@@ -1,0 +1,326 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\def\ps@research{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\small Collatz trajectories \enspace / \enspace Adaptive binary search\hfil\thepage}
+\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{research}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\lgx}{\log_2}
+\newcommand{\ord}{v_2}
+\newcommand{\la}{\lambda}
+\newcommand{\pr}{\mathop{\rm Pr}}
+\newcommand{\e}[1]{e\left(#1\right)}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\Live}{\operatorname{Live}}
+\newcommand{\repo}[1]{\texttt{#1.lean}}
+\hypersetup{pdftitle={What an adaptive Collatz search must remember},
+pdfauthor={Salvatore R. Mangano and Codex}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries What an adaptive Collatz search must remember\par}
+\medskip
+Salvatore R. Mangano \quad and \quad Codex\\[2pt]
+{\small Research note for review \enspace / \enspace 11 December 2026}
+\end{center}
+
+\noindent
+Consider the shortcut map $T(x)=x/2$ on even inputs and $(3x+1)/2$ on
+odd inputs. For $r=8k+5$ the first three inputs from $3^r-1$ have
+parities even, odd, even. Start a new clock at
+\[
+ X(k)=T^3(3^r-1)=\frac{3^{8k+6}-1}{8}.
+\]
+Let $s_j$ count odd inputs in the first $j$ steps from $X(k)$ and put
+$D_j=13s_j-7j$. The first $j>0$ with $D_j\le0$ is $\tau(k)$, possibly
+infinite. We seek $\tau(k)\le\bits(X(k))$ for all sufficiently large $k$.
+A return excludes clock three as the last minimum of the same score
+measured from the crest through $5r$ steps, assuming no earlier
+descent and $r\ge13$. Other clocks remain possible.
+
+\section{Why the unrestricted search cannot terminate}
+Write $\Live(t,k)$ if $\tau(k)>t+2$. Adding $2^t$ to $k$ changes
+$X(k)$ by an odd multiple of $2^{t+2}$, since
+$v_2(3^{8\cdot2^t}-1)=t+5$ by successive squaring. It preserves the
+first $t+2$ parities and flips the next one. Thus a return at $j$
+certifies a whole class modulo $2^{j-2}$. The search starts at zero
+and adds a highest bit $i$ whenever $k<2^i$ and $\Live(i,k)$.
+
+\begin{theorem}
+The search has a strictly increasing infinite branch. For $t\ge0$ and
+$0\le a<2^t$, the node $2^t+a$ is visited exactly when $\Live(t,a)$.
+Every positive parameter missing its width deadline is visited.
+\end{theorem}
+\begin{proof}
+Start at $k=0$. Put $h=v_2(X(k)+1)$, initially two. The first $h$
+inputs are odd, since an odd step multiplies $x+1$ by $3/2$. Whenever
+$k<2^{h-2}$ we may add bit $h-2$. The flip increases $h$ by at least
+one, preserving the inequality for the next parameter.
+
+The highest set bit gives the unique possible parent. Liveness at that
+parent implies liveness at every earlier truncation by preservation of
+parities. This proves the equivalence by induction. Finally
+$\bits(X(2^t+a))\ge t+2$, so a missed deadline implies liveness there.
+\end{proof}
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\hline
+Successive $k$ & 0&1&5&21&149&32917&98453\\
+Initial odd run $h$&2&4&6&9&17&18&21\\
+First return $\tau(k)$&91&23&51&23&277&561&132\\
+\hline
+\end{tabular}
+\end{center}
+For example, at $k=149$, $X(k)+1$ has exactly 17 factors of two.
+Setting bit 15 changes $k$ to $32917$, and the odd run grows to 18.
+The return times can fall as well as rise. Each displayed parameter
+returns. An infinite search does not give a single nonreturning trajectory.
+
+\newpage
+\section{An exact test cannot merge surviving prefixes}
+
+Read the parameter bits from least to most significant. A machine is
+asked only whether the current prefix is live. It may use the current
+depth for free. Two $t$-bit prefixes $a,b$ agree through horizon $H$
+if every $0\le n\le H$ and $0\le q<2^n$ give equal answers for
+\[
+ \Live(t+n,a+2^tq)\quad\text{and}\quad\Live(t+n,b+2^tq).
+\]
+Leading zero bits count toward the depth. Bits of $q$ above position
+$n-1$ have no effect, so one can equally allow arbitrary $q\ge0$.
+
+\begin{theorem}
+Two distinct live $t$-bit prefixes disagree on some common extension
+of length at most $3t+20$.
+\end{theorem}
+\begin{proof}
+Suppose they agree. We first show how to recover more information
+from yes/no answers. At depth $d$, let the live score be $S>0$.
+A continuation of $\lceil S/7\rceil$ even steps exists by the bit flip.
+This is the shortest possible continuation causing a return, and its
+length is at most $d+2$. At fixed depth any two distinct scores differ
+by at least 13. Applying the shorter test to both would separate them.
+Consequently agreement through $d+2$ more bits forces equal odd counts.
+
+Choose two further bits that give two odd steps on the first path.
+Both paths remain live and have equal counts. Write $s=t+2$ for this
+new depth and $a<b<2^s$ for the enlarged prefixes. Their score exceeds
+seven. Both choices for the next parameter bit therefore stay live.
+Choose two extensions $q<p$ of length $u=s+5$ with opposite low bits,
+following each first choice by odd steps on the first path. The second
+path stays live under both extensions by agreement. At each intervening
+node we can probe its score. The total length beyond the original depth
+is at most $2+u+(s+u+2)=3t+20$. Taking differences of the counts
+recovers identical parity words along each matching pair of extensions.
+
+Equal words of length $u$ force equal starting states modulo $2^u$.
+Indeed, on a fixed word the difference after $u$ steps is the initial
+difference times a power of three divided by $2^u$.
+The final difference is integral.
+Through the first $s+2$ steps each side has a fixed additive carry
+and both have the same multiplier $3^c/2^{s+2}$. Subtract the two
+congruences, one for each extension, and cancel the odd factor $3^c$.
+The old carries disappear because both extensions preserved the old
+words on their respective sides. With $x=a+2^s q$,
+$d=b-a$, $e=2^s(p-q)$, this gives
+\[
+ 2^{s+2+u}\mid X(x)+X(x+d+e)-X(x+d)-X(x+e).
+\]
+But the right side equals $3^{8x+6}(3^{8d}-1)(3^{8e}-1)/8$.
+Its valuation is $s+7+v_2(d)<s+7+s=s+2+u$, a contradiction.
+\end{proof}
+
+The conclusion concerns exact survival answers at arbitrary requested
+depths. A proof using only the final width of an integer, or a one-sided
+sufficient condition, need not reproduce all of those answers.
+
+\newpage
+\section{How many states are necessary?}
+
+At depth $13n$, choose the first $7n$ parameter bits to force $7n+2$
+odd inputs. Even $6n$ further even steps would leave a positive score.
+Thus $2^{6n}$ distinct live states are necessary. Lean checks this bound.
+A counting argument gives the sharp asymptotic below.
+
+\begin{theorem}
+Let $L_t$ denote the number of live prefixes at depth $t$, and let
+$H(p)=-p\lgx p-(1-p)\lgx(1-p)$. Then
+\[
+ L_t=\Theta\!\left(\frac{2^{H(7/13)t}}{t^{3/2}}\right).
+\]
+The same count gives the number of visited parameters in
+$[2^t,2^{t+1})$. A deterministic streaming test correct on all
+continuations needs at least
+$0.99572745\ldots\,t-\tfrac32\lgx t-O(1)$ bits of state at depth $t$.
+\end{theorem}
+\begin{proof}
+Put $N=t+2$. The first two decisions are always odd. Each lift gives
+both choices for the next decision, hence a bijection onto the words
+of length $N$ beginning with two odds. Every strictly positive word
+begins this way, since an odd followed by an even scores $-1$.
+
+Fix the number $b$ of odds, with total score $\delta=13b-7N>0$.
+Every circular word has at least one positive rotation, starting after
+the last minimum of its partial sums. It has at most $\delta$ positive
+rotations, counting positions even for a periodic word. Indeed, the
+partial sums at successive good starting positions strictly increase,
+and all are below the first such sum plus $\delta$ by wrapping around.
+Double counting words with a marked rotation bounds the positive count
+between $\binom Nb/N$ and $\delta\binom Nb/N$.
+
+Starting at $b_0=\lfloor7N/13\rfloor+1$, successive binomial coefficients
+have ratio at most $6/7$. At $b_0+i$ the score is at most $13(i+1)$.
+Summing therefore gives $\Theta(\binom N{b_0}/N)$. Stirling's formula
+proves the claim. Theorems 1 and 2 give the search and memory statements.
+\end{proof}
+
+\subsection*{How far can the all-odd branch go?}
+The initial odd run of each individual seed is
+\[
+ h=v_2(3^{8k+6}+7)-3=O(\log(k+2)).
+\]
+Apply K.~C.~Chim, \href{https://doi.org/10.1016/j.jnt.2024.07.012}{\emph{Lower bounds
+for linear forms in two $p$-adic logarithms}}, Theorem~2.1, with
+$p=2$, bases $3,-7$ and exponents $8k+6,1$. These fixed rational
+units are multiplicatively independent. The theorem's height parameters
+can be fixed, leaving only logarithmic growth in the exponent. Along
+the branch of Theorem~1 the order is sharp since $k<2^{h-2}$.
+Thus even this infinite branch forces only logarithmically many
+initial odds at each node, far short of the linear width.
+
+\subsection*{What termination would still require}
+At each depth the fraction alive tends to zero, even while the number
+alive grows exponentially. For a fixed integer the unread bits eventually
+become zero. The outstanding question concerns this one continuation
+of each visited node, up to the width of its actual state. Theorems 1
+and 2 rule out exhausting the whole tree or identifying exact future
+tests of distinct live prefixes. They leave room for an arithmetic
+argument specific to the zero continuation.
+
+\newpage
+\section{A constraint on single trajectories}
+
+This section and the next give an analytic argument for review. Write
+$M=8k+6$, $X=(3^M-1)/8$, $w=\bits(X)$, and
+$\epsilon_i=T^i(X)\bmod 2$. Define the rational sequence
+\[
+ b_i=\epsilon_i\,3^{-s_{i+1}},\qquad
+ B(z)=\sum_{i=0}^{w-1} b_i z^i .
+\]
+Dividing the iterate formula by $3^{s_w}$ gives
+$X+B(2)=2^wT^w(X)/3^{s_w}$. In particular $X+B(2)$ vanishes modulo
+$2^w$, where odd denominators are invertible. This ties even an
+irregular parity word to a power of three.
+
+\begin{lemma}
+Suppose $0\le s\le w$ and integers $A,C$, not both zero, satisfy
+$2^w\mid A3^{M+s}+C$. Uniformly as $k$ grows,
+\[
+ \max(1,|A|)\max(1,|C|)\ge 2^{w-o(w)}.
+\]
+\end{lemma}
+\begin{proof}
+A zero coefficient makes the assertion immediate. Otherwise suppose
+the product is below $2^{(1-\eta)w}$ infinitely often for fixed
+$\eta>0$. Apply the $S$-adic Subspace Theorem to
+$(U,V)=(A3^{M+s},C)$, with coordinate forms at infinity and at three,
+and forms $U,U+V$ at two. The product of the local absolute values is
+at most $|AC|2^{-w}$, since the factor $3^{M+s}$ cancels at three.
+The maximum coordinate is $2^{O(w)}$, so the points lie on finitely
+many rational lines. But $0<|V/U|\to0$ because $3^M>2^w$.
+This contradicts membership in any such finite union.
+\end{proof}
+
+\begin{theorem}
+Let $R$ be the least order of a homogeneous rational linear recurrence
+valid throughout $b_0,\ldots,b_{w-1}$, starting at its order. Then
+\[
+ R\ge\left(\frac{1}{(3+2\sqrt2)\lgx 3}-o(1)\right)w
+       =(0.10825043\ldots-o(1))w .
+\]
+\end{theorem}
+Here order $R$ means $b_i=\sum_{j=1}^R a_j b_{i-j}$ for every
+$R\le i<w$, with $a_j\in\mathbb Q$. The coefficients may depend on $k$. The assertion is about
+the \emph{weighted} sequence $b_i$. It imposes no assumption of periodic
+behavior or of a failed return. The proof continues on the next page.
+
+A useful way to read Lemma~4 is as a restriction on approximations.
+If a rational $a/b$ with odd $b$ matches the first $w$ parities, then
+$bX\equiv a\bmod 2^w$. Consequently
+$|b|\,|8a+b|\ge 2^{w-o(w)}$. A short description by a rational
+trajectory must pay for that agreement in its numerator or denominator.
+The next argument constructs just such a congruence from a recurrence.
+
+\subsection*{Source for the Diophantine input}
+We use Schlickewei's integer form of the Subspace Theorem as stated
+in Y.~Bugeaud, \href{https://arxiv.org/pdf/2608.23017\#page=4}
+{\emph{On the binary representation of powers of 3}}, Theorem~2.1.
+The application and the recurrence estimate here are our own argument.
+
+\newpage
+\section{Proof of the recurrence bound}
+\begin{proof}[Proof of Theorem 5]
+Put $\lambda=\lgx 3$, $\rho=1+1/\sqrt2$, and $d=\lceil\rho R\rceil$.
+The result is immediate if $d\ge w$. Otherwise the rows
+$(b_i,\ldots,b_{i-d})$, $d\le i<w$, have rank at most $R$.
+Indeed the recurrence expresses each of the first $d+1-R$ columns
+in terms of later columns. Multiply row $i$ by $3^{s_{i+1}}$. Its
+entry in column $j$, indexed from zero, is now an integer between
+zero and $3^j$.
+
+There is a nonzero integer vector $(c_0,\ldots,c_d)$ annihilating
+these rows with $|c_j|\le K/3^j$, where
+\[
+ \lgx K=\frac{\lambda d(d+1)}{2(d+1-R)}+O(\log w).
+\]
+To see this, take integer vectors in the box $[0,K/3^j]$ in each
+coordinate. Their number exceeds $K^{d+1}3^{-d(d+1)/2}$.
+On a basis of rows there are at most $((d+2)K)^R$ images.
+Multiplying $K$ by a suitable power of $w$ makes the former larger because
+$d+1-R$ is a fixed positive fraction of $d+1$. Subtract a colliding pair.
+
+Write $P(z)=\sum c_jz^j$ and let $Q$ be the terms of degree below $d$
+in $PB$. Thus $PB=Q\bmod z^w$. Cancel all common $z-2$ factors of
+$P,Q$. This preserves the identity over rational power series, and the
+bound on the integer coefficients of $P$ survives each division since
+the new coefficient at $j$ is $\sum_{h\ge1}2^{h-1}c_{j+h}$.
+After each cancellation $Q$ is still the truncation below degree $d$
+of the new $PB$, so its denominators are powers of three. We may
+therefore evaluate the congruence at two modulo $2^w$.
+
+Take $A=P(2)$ and $C=3^{s_d}(8Q(2)-A)$. They are integers, not both
+zero. The congruence for $B(2)$ gives $2^{w+3}\mid A3^{M+s_d}+C$.
+We have $|A|\le3K$ and $|C|\ll K3^d$. Indeed for $j\le i<d$ each term
+of $3^{s_d}Q(2)$ has magnitude at most
+$2^i(K/3^j)3^{d-i+j-1}$, and $\sum_{i\ge0}(i+1)(2/3)^i$ converges.
+Lemma~4 now gives
+\[
+ w\le 2\lgx K+\lambda d+o(w)
+   =\lambda\left(\frac{\rho^2}{\rho-1}+\rho\right)R+o(w).
+\]
+The coefficient in parentheses is $3+2\sqrt2$.
+\end{proof}
+
+\noindent\textbf{Limit of this approach.}
+Even a word of $w-1$ odds followed by one even survives for $w\ge3$.
+Its weighted sequence is geometric until the last term. Any recurrence
+of order at most $w-2$ would continue that geometric pattern, so this
+abstract word has order $w-1$. High order alone cannot force a return.
+
+\smallskip
+\noindent\small
+\href{https://github.com/smangano/numlogic}{\textbf{Repository: smangano/numlogic}}.
+Lean checks Theorems 1 and 2 and the $2^{6n}$ bound in Section 3 in
+the four \texttt{CollatzAdaptive} modules. The sharp count and the
+Diophantine argument are paper proofs.
+\end{document}

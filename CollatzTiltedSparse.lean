@@ -70,7 +70,7 @@ private theorem lower_bits (x a q T j : Nat) (shift : x = a + 2^T * q) (le : j �
     exact shift
   rw [decomp, oddCount_add_pow_mul]
 
-private theorem seed_shift (a t q : Nat) :
+theorem seed_shift (a t q : Nat) :
     ∃ z, seed (a+2^t*q) = seed a + 2^(t+2)*z := by
   induction q with
   | zero => exact ⟨0, by simp⟩

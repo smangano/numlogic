@@ -6,6 +6,7 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 
 ## Main results
 
+- [What an adaptive Collatz search must remember](output/pdf/adaptive-rule.pdf) proves that the unrestricted parameter search has an infinite branch. Two distinct surviving prefixes always admit a common continuation that separates their return answers. The note also gives a number-theoretic restriction on the parity sequence of an individual seed. [TeX source](paper/adaptive-rule.tex)
 - [The 7/13 test for exponents congruent to five modulo eight](#the-713-return-test) holds for a density-one subset and for an explicit infinite family with unrestricted higher bits. Lean proves both results and two small exceptions. The assertion for all sufficiently large exponents in this progression remains open.
 - [The unrestricted truncation bound would prove Collatz](#why-the-unrestricted-truncation-bound-would-prove-collatz). Lean proves that even a weaker version, testing only the endpoint with a separate threshold for each fixed cap on the cut value, is equivalent to the conjecture. For the Mersenne problem a height constraint cuts the required exponent range from $m\le13r/4$ to $m<41r/17$.
 - [A 5r-step test for Mersenne descent](output/pdf/balanced-record.pdf) recovers the exact state at the last minimum of twice the odd count minus elapsed time. Lean shows that a failed 55% test forces a long segment with excess odd steps from a binary truncation of a power of three. The note reaches the full deadline for almost all members of two related families and proves an obstruction to transferring the result by mergers. The unperturbed Mersenne case remains open. [TeX source](paper/balanced-record.tex) · [Finite scan](CollatzBalancedRecord.csv)
@@ -42,6 +43,14 @@ The key identity is that changing $k$ to $k+2^t$ changes $X$ by an odd multiple 
 **What the finite calculations establish.** The [Python certificate](CollatzTiltedSparse.py) extends the argument to at most three ones in the low 3,729 bits, or at most three zeros in the low 3,349 bits. The respective return bounds are 3,731 and 3,351. Only $k=0,1$ miss the deadline in the first family and none do in the second. The three-bit certificates use exact Python arithmetic and are separate from the Lean proof. An independent [scan](CollatzTiltedFamily.py) of $0\le k<2^{20}$ found just two misses. At $r=5$ the width is 7 and the first return is 91. At $r=13$ the width is 20 and the first return is 23. Both misses are also proved in Lean.
 
 **The remaining gap.** The same pairing [forces a delay](CollatzTiltedDelay.lean) in every block of $2^t$ parameters. Some member begins with $t+2$ consecutive odd steps, hence cannot return before $\lceil13(t+2)/7\rceil$. No fixed lookahead suffices. The density estimate still permits infinitely many exceptions. A proof for the entire progression would have to control the continuation once all free binary digits of the individual parameter have been consumed.
+
+### Can the adaptive search terminate?
+
+Call a $t$-bit prefix $a$ **live** when $\tau(a)>t+2$. The search adds a new highest set bit $i$ to $k$ if $k<2^i$ and $k$ is live at depth $i$. [Lean proves](CollatzAdaptiveBranch.lean) that the visited parameters in $[2^t,2^{t+1})$ are exactly $2^t+a$ for live $a<2^t$. Every positive parameter missing the width deadline must be visited.
+
+The unrestricted search has an infinite branch beginning $0,1,5,21,149,32917,\ldots$. At each node let $h=v_2(X(k)+1)$ and set bit $h-2$. The initial odd run grows by at least one. Each step changes the integer, so this leaves open whether every sufficiently large fixed $k$ returns by its own width.
+
+**Exact streaming tests.** [Lean proves](CollatzAdaptiveMemory.lean) that any two distinct live $t$-bit prefixes give different answers on some common extension of at most $3t+20$ bits. A deterministic machine reading from low to high and reporting survival at each depth needs at least $2^{6n}$ states at depth $13n$. The [research note](output/pdf/adaptive-rule.pdf) gives a sharper counting argument and a separate application of the Subspace Theorem to recurrences for the weighted parity digits. Those two arguments have not been formalized. The machine bound concerns exact answers at every depth. An argument specific to the final zero continuation of an integer could avoid this requirement.
 
 ### Why the unrestricted truncation bound would prove Collatz
 
@@ -115,6 +124,10 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 | [CollatzTiltedChecks.lean](CollatzTiltedChecks.lean) | Checks the finite sparse-digit certificate in the Lean kernel. This step took about 94 seconds on the development machine. |
 | [CollatzTiltedSparse.lean](CollatzTiltedSparse.lean) | Proves correctness and coverage of the certificate, including the two initial exceptions. |
 | [CollatzTiltedDelay.lean](CollatzTiltedDelay.lean) | Forces a delay in every dyadic interval and shows that a failed descent on the certified family requires a record at time seven or later. |
+| [CollatzAdaptiveProbe.lean](CollatzAdaptiveProbe.lean) | Recovers the current odd count of a live prefix from its Boolean return answers on finite continuations. |
+| [CollatzAdaptiveSeparation.lean](CollatzAdaptiveSeparation.lean) | Calculates the exact power of two in the difference of two diagonal sums of four seeds. |
+| [CollatzAdaptiveBranch.lean](CollatzAdaptiveBranch.lean) | Constructs an infinite branch, characterizes the visited nodes, and proves that all positive width misses are visited. |
+| [CollatzAdaptiveMemory.lean](CollatzAdaptiveMemory.lean) | Distinguishes every pair of live prefixes by a bounded common extension and exhibits exponentially many necessary states. |
 | [CollatzDigitEnvelope.lean](CollatzDigitEnvelope.lean) | Proves the sharp bound $T^k(a)+1\leq 3^s$ for $a<2^k$ with $s$ odd steps. Develops quotient bounds and width-extension cutoffs. |
 | [CollatzWidthGrowth.lean](CollatzWidthGrowth.lean) | Counts parity weights and bounds the image of the $5m$-bit range. Derives width escape and polynomial-growth repetition bounds. |
 | [CollatzOddMersenneBasics.lean](CollatzOddMersenneBasics.lean) | Proves exact early steps for odd-exponent Mersenne starts and a smaller-ancestor construction for exponents congruent to $5$ modulo $6$. |
@@ -161,6 +174,7 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzMersenneHardLift CollatzMersenneHardRealization CollatzMersenneAncestors \
     CollatzTiltedCarry CollatzTiltedWidth CollatzTiltedRecord CollatzTiltedFamily \
     CollatzTiltedDensity CollatzTiltedChecks CollatzTiltedSparse CollatzTiltedDelay \
+    CollatzAdaptiveProbe CollatzAdaptiveSeparation CollatzAdaptiveBranch CollatzAdaptiveMemory \
     CollatzParityWords CollatzRewriteBarrier CollatzMersenneShadow \
     CollatzMersenneShadowExitEntry CollatzMersenneShadowExit \
     CollatzMersenneRationalShadow CollatzMersenneSecondary CollatzMersenneShells \
