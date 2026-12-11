@@ -6,6 +6,7 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 
 ## Main results
 
+- [A 5r-step test for Mersenne descent](output/pdf/balanced-record.pdf) recovers the exact state at the last minimum of twice the odd count minus elapsed time. Lean shows that a failed 55% test forces a long segment with excess odd steps from a binary truncation of a power of three. The note reaches the full deadline for almost all members of two related families and proves an obstruction to transferring the result by mergers. The unperturbed Mersenne case remains open. [TeX source](paper/balanced-record.tex) · [Finite scan](CollatzBalancedRecord.csv)
 - [Parity balance beyond the first block of Mersenne Collatz trajectories](output/pdf/second-block.pdf) gives a proof that almost all sampled parameters have odd fraction approaching one half in the second block of $k$ steps from $3^r-1$. It treats $r=n$ and $r=1+2\cdot3^n$ separately, with $2^k\le n<2^{k+1}$. It also gives longer time bounds and partial collision estimates. The proposed $N^{1+o(1)}$ collision bound on the original interval and descent for every input remain open. Lean checks the carry reduction. [TeX source](paper/second-block.tex) · [Exact counts](CollatzSecondBlock.csv)
 - [Mergers and repeated parity words after a Mersenne rise](output/pdf/crest-clocks.pdf) gives two finite tests for aligning merger clocks, bounds how long distinct states can share parity decisions, and studies repeated blocks separated by arbitrary gaps. The note distinguishes the Lean proofs, the arguments using Diophantine approximation, and the finite experiments. [TeX source](paper/crest-clocks.tex)
 - For $r\ge6$, at most 55% odd steps in the first $5r$ steps from $3^r-1$ guarantee a drop below $2^r-1$ within that window. The count condition is sufficient. In the scan through exponent 10,000 it failed at 6 and 17, which both descend by direct iteration. [Lean proof](CollatzMersenneOddBudget.lean) · [Reproduction script](CollatzCrestClocks.py)
@@ -58,6 +59,7 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 | [CollatzCoalescence.lean](CollatzCoalescence.lean) | Gives exact mergers for neighboring or related inputs and transfers convergence through a common future. |
 | [CollatzCoefficient.lean](CollatzCoefficient.lean) | Gives the affine carry formula, bounds runs of expanding parity blocks, and compares inverse costs after a common future. |
 | [CollatzSecondBlock.lean](CollatzSecondBlock.lean) | Proves the shifted carry identity, its error and floor bounds at a record low of the multiplier, and the odd-step surplus forced by an interval without a new record. |
+| [CollatzBalancedRecord.lean](CollatzBalancedRecord.lean) | Bounds the shifted carry by less than two units at a minimum of the parity balance, recovers the exact odd state, and gives a conditional descent test for the full $5r$ window. |
 | [CollatzDigitEnvelope.lean](CollatzDigitEnvelope.lean) | Proves the sharp bound $T^k(a)+1\leq 3^s$ for $a<2^k$ with $s$ odd steps. Develops quotient bounds and width-extension cutoffs. |
 | [CollatzWidthGrowth.lean](CollatzWidthGrowth.lean) | Counts parity weights and bounds the image of the $5m$-bit range. Derives width escape and polynomial-growth repetition bounds. |
 | [CollatzOddMersenneBasics.lean](CollatzOddMersenneBasics.lean) | Proves exact early steps for odd-exponent Mersenne starts and a smaller-ancestor construction for exponents congruent to $5$ modulo $6$. |
@@ -98,6 +100,7 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzCoefficient CollatzDigitEnvelope CollatzOddMersenneBasics \
     CollatzMersenneGapTwo CollatzMersenneObstacle CollatzMersenneRigidity \
     CollatzMersenneClockGap CollatzMersenneOddBudget CollatzSecondBlock \
+    CollatzBalancedRecord \
     CollatzMersenneAfterShadowRigidity CollatzMersenneMerges CollatzMersenneHard \
     CollatzMersenneHardLift CollatzMersenneHardRealization CollatzMersenneAncestors \
     CollatzParityWords CollatzRewriteBarrier CollatzMersenneShadow \
@@ -147,6 +150,7 @@ The Python scripts use the standard library. For example, `python3 -B CollatzPar
 | File | Contents |
 | --- | --- |
 | [CollatzParityWords.py](CollatzParityWords.py) | Constructs a dyadic refinement and two merging parity words for a pair of the form $(x,3^d x+c)$, optionally preserving a prescribed prefix. |
+| [CollatzBalancedRecord.py](CollatzBalancedRecord.py) | Scans the odd states made by cutting low bits from powers of three and appending a one. Reproduce [the table](CollatzBalancedRecord.csv) with `python3 -B CollatzBalancedRecord.py --limit 4095 --jobs 4`. The scan includes candidate histories that cannot occur at the proposed starting exponent. |
 | [CollatzCrestClocks.py](CollatzCrestClocks.py) | Reproduces the clock bounds and longest common parity words, checks the logarithmic inequalities using rational arithmetic, and scans the 55% criterion. Run `python3 -B CollatzCrestClocks.py --budget-limit 10000` for the full range in the note. |
 | [CollatzMersenneShadowSearch.py](CollatzMersenneShadowSearch.py) | Searches for modular mergers, secondary continuations, and nested or expanding return patterns after a rational reference prefix. Run it without arguments for its usage. |
 | [CollatzMersenneShellSearch.py](CollatzMersenneShellSearch.py) | Lifts exact valuation classes, checks finite absorption bounds, and replays a fixed gap-two example. An optional integer argument sets a finite odd-exponent verification limit. |

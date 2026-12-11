@@ -1,0 +1,566 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\def\ps@research{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\small Collatz trajectories \enspace / \enspace Mersenne descent\hfil\thepage}
+\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{research}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\lgx}{\log_2}
+\newcommand{\ord}{v_2}
+\newcommand{\la}{\lambda}
+\newcommand{\pr}{\mathop{\rm Pr}}
+\newcommand{\e}[1]{e\left(#1\right)}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\hypersetup{pdftitle={A 5r-step test for Mersenne descent},
+pdfauthor={Salvatore R. Mangano and Codex}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A 5r-step test for Mersenne descent\par}
+\medskip
+Salvatore R. Mangano \quad and \quad Codex\\[2pt]
+{\small Draft for review \enspace / \enspace 11 December 2026}
+\end{center}
+
+\noindent
+Let $T(x)$ be $x/2$ for even $x$ and $(3x+1)/2$ for odd $x$.
+Starting at $2^r-1$, the first $r$ steps reach $3^r-1$. Set the clock
+to zero there. Write $x_t=T^t(3^r-1)$ and let $s_t$ count odd inputs
+before time $t$. For $r\ge6$ we have the following sufficient condition
+for descent, proved in \texttt{CollatzMersenneOddBudget.lean}.
+\[
+ 4s_{5r}\le 11r\quad\Longrightarrow\quad
+ \min_{0\le t\le5r}x_t<2^r-1 .
+\]
+The question is whether the dependence between $s_t$ and the state
+can take us from logarithmic times to this linear deadline.
+
+\subsection*{What changes at the last minimum}
+If the count test fails, take the last minimum $u$ of $2s_t-t$ and
+put $m=r+s_u$. The entire past affects the new state only through two
+integers. In fact
+\[
+ \boxed{\displaystyle x_u=2\left\lfloor\frac{3^m}{2^{u+1}}\right\rfloor+1.}
+\]
+There is no remaining choice of carry. Starting here, every prefix of
+a segment longer than $r/2$ contains more odd than even inputs. Section 1
+gives the stronger quantitative conclusion checked in Lean.
+
+\subsection*{Where the averaging argument stops}
+We can control $5r$ steps for almost every member of certain families
+$2^r q-1$ sharing the first $r+\lfloor r/8\rfloor$ decisions of the
+Mersenne start. In the larger family, exponentially many members miss
+the descent deadline even though their fraction is exponentially small.
+Distinct members cannot meet before their respective descents within
+this time window, for sufficiently large $r$.
+
+Thus both outcomes occur with an identical long prefix. The distinguished
+row $q=1$ is the only one whose shifted crest is a pure power of three.
+An average alone cannot decide it. Section~7 quantifies the much shorter
+time that a distribution estimate reaches for the true powers. Whether
+the inequality of Section~2 holds for all sufficiently large exponents
+remains open, as does the Collatz conjecture.
+
+\newpage
+\section{An exact restart at a balanced record}
+Write $y_t=x_t+1$. For an even input $x_t$ the update is
+$y_{t+1}=(y_t+1)/2$, and for an odd input it is $y_{t+1}=3y_t/2$.
+Consequently
+\[
+ y_t=3^{r+s_t}/2^t+E_t,\qquad
+ E_0=0,\qquad E_{t+1}=
+ \begin{cases}
+ (E_t+1)/2 & (x_t\text{ even}),\\
+ 3E_t/2 & (x_t\text{ odd}).
+ \end{cases}
+\]
+Call $u$ a balanced record if $D_u=\min_{0\le j\le u}D_j$, where
+$D_j=2s_j-j$. For such a record put $h_j=D_j-D_u\ge0$. Then
+\[
+ E_j<2(3/2)^{h_j}\qquad(0\le j\le u).
+\]
+Induct from $j=0$. An odd step increases $h$ by one. For an even step
+$h_j\ge1$, and $(3/2)^{h_j}+1/2\le 2(3/2)^{h_j-1}$.
+In particular $0\le E_u<2$. When $x_u$ is odd, $y_u$ is the unique
+even integer in $[3^{r+s_u}/2^u,3^{r+s_u}/2^u+2)$.
+This proves the formula on page one.
+
+\begin{theorem}\label{restart}
+If $r\ge6$ and $4s_{5r}>11r$, there are integers $m,u,L,d$ with
+\[
+ r\le m\le13r/4,\quad u,d\ge1,\quad
+ u+L=5r,\quad u+2r=2m+d,\quad 2L>r+2d.
+\]
+For $Z(m,u)=2\lfloor 3^m/2^{u+1}\rfloor+1$ let $b_j$ count the odd
+inputs in its first $j$ steps. Then
+\[
+ 2b_j>j\quad(1\le j\le L),\qquad
+ 28b_L-15L>2m+15d .
+\]
+\end{theorem}
+\begin{proof}
+Take the last minimizer $u$ of $D_t$ for $0\le t\le5r$. The first
+step is even and $D_{5r}>r/2$, so $1\le u<5r$, $d=-D_u\ge1$, and the
+next input $x_u$ is odd. Put $m=r+s_u$, $L=5r-u$. The formula gives
+$x_u=Z(m,u)$. Last minimality gives $2b_j>j$. Since $D$ can increase
+by at most one per step, $L>r/2+d$, whence $m=r+(u-d)/2\le13r/4$.
+Finally $s_{5r}=m-r+b_L$ and $7r=L+2m+d$. Substitution gives the
+score inequality.
+\end{proof}
+
+\noindent
+The file \texttt{CollatzBalancedRecord.lean} checks the error bound,
+exact recovery, this theorem and the conditional descent implication.
+
+\newpage
+\section{A test on the binary digits of individual powers}
+For each $m$ discard $u+1$ low bits of $3^m$ and append a one to get
+$Z(m,u)$. Define
+\[
+ P(m)=\max_{u\ge1,\ 1\le j\le5m}
+ \bigl\{28b_j-15j:\ 2b_i>i\ \text{for all }1\le i\le j\bigr\}.
+\]
+Only finitely many cuts matter. Once the quotient is zero, the candidate
+is $1$ and its only admissible length is one. Theorem~\ref{restart}
+shows that
+\[
+ \boxed{\quad P(m)\le 2m+15\ \text{for }r\le m\le13r/4
+ \ \Longrightarrow\ \text{descent by }5r\quad}
+\]
+for $r\ge6$. This stronger test ignores whether a past history can reach
+the candidate. Even $\limsup_{m\to\infty} P(m)/m<2$ would suffice for
+eventual descent. A finite scan cannot establish this limit.
+
+\subsection*{An exhaustive finite check}
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\hline
+Range of $m$ & Cuts & Failing $m$ & Largest $P(m)$ & Worst $P(m)/(2m+15)$\\
+\hline
+6--63 & 3\,085 & 57 & 328 & $168/27$\\
+64--127 & 9\,592 & 60 & 532 & $532/147$\\
+128--255 & 38\,658 & 80 & 645 & $629/309$\\
+256--511 & 155\,221 & 21 & 930 & $647/529$\\
+512--1023 & 622\,059 & 0 & 888 & $843/1399$\\
+1024--2047 & 2\,490\,584 & 0 & 944 & $816/2141$\\
+2048--4095 & 9\,967\,028 & 0 & 1\,248 & $1007/4961$\\
+\hline
+\end{tabular}
+\end{center}
+The 13\,286\,227 cuts have nonzero quotient. The last failure was
+$m=437$, with score $891$ against $889$. The full interval of $m$
+needed by the test is therefore covered for $438\le r\le1260$.
+This checks a stronger inequality over many more states than the
+earlier direct scan through $r=10\,000$.
+
+For a concrete false alarm take $(r,m,u,L,d)=(78,174,193,197,1)$.
+The candidate has $119$ odd inputs in $197$ steps and never ties the
+balance. Its score is $377>363$. However, the true orbit has only $91$
+odd steps before $u$, while the candidate requires $96$. Its true count
+at $5r$ is $188$. Reachability matters even after the carry is eliminated.
+
+Run \texttt{python3 -B CollatzBalancedRecord.py --limit 4095 --jobs 4}.
+The script checks all intermediate prefix minima inside each twelve-step
+block and compares with direct iteration through $m=96$. The saved
+output is \texttt{CollatzBalancedRecord.csv}. A separate Wolfram Kernel
+calculation replayed the seven peak witnesses and the examples at
+$m=437$ and $r=78$.
+
+\newpage
+\section{A linear-time result with the true prefix fixed}
+Now vary the original input, keeping a long part of its actual orbit.
+Set $a=\lfloor r/8\rfloor$, $q=1+2^a v$ and
+\[
+ N(q)=2^r q-1,\qquad x_t(q)=T^t(3^r q-1),\qquad
+ y_t(q)=x_t(q)+1 .
+\]
+For large $r$, $q$ is odd. The first $r$ steps from $N(q)$ reach
+$x_0(q)$. All the rows have the same next $a$ parities as $q=1$.
+This follows by congruence modulo $2^a$ at the crest. The actual
+multipliers and shifted carries agree through that prefix.
+
+\begin{theorem}\label{grid}
+Let $v$ be uniform on $0\le v<2^D$, with $D=a$ or $D=6a$.
+For some absolute $c>0$ and all sufficiently large $r$, except for
+a fraction $O(2^{-cr})$,
+\[
+ y_t(q)/q\ge2^{0.4r}\quad(0\le t\le5r),\qquad
+ y_{5r}(q)/q\le 2^{0.66r}.
+\]
+In particular these rows descend below their own $N(q)$. For $D=a$
+they even descend below the original $2^r-1$.
+
+For $D=6a$ there are also at least $2^{r/32-O(1)}$ distinct rows
+that stay at or above their own $N(q)$ through all $5r$ post-crest
+steps.
+\end{theorem}
+
+\noindent
+Two points are important. The exceptional fraction decays exponentially
+in $r$, but the exceptional \emph{count} can grow exponentially.
+Also $q$ is a true cofactor in the original rise. Varying it changes
+the input, so this theorem alone says nothing about which alternative
+holds for $q=1$.
+
+\subsection*{A common setup for the two outcomes}
+To count the exceptional rows we shall prescribe another
+$b=\lfloor23r/32\rfloor$ odd steps immediately after time $a$ in
+the larger family. Write $s_a$ for the common initial odd count.
+The states at $a$ have the form
+\[
+ y_a(q)=y_a(1)+3^{r+s_a}v .
+\]
+The stride is odd. A length-$b$ parity word specifies exactly one
+residue of its starting state modulo $2^b$, since a common step lowers
+the valuation of a difference by one. Thus exactly one residue
+$v\bmod 2^b$ gives this all-odd word. It leaves $6a-b=r/32+O(1)$
+free binary digits. The next section treats both the original rows
+and this subfamily.
+
+\newpage
+\section{Why the additional digits last through the deadline}
+In the full samples let $\ell=a$, $J=D$. In the prescribed subfamily
+let $\ell=a+b$, $J=6a-b$. In both cases there is a common prefix with
+$s_\ell$ odd inputs, $J\ge r/32-O(1)$ and
+\[
+ q=q_0+2^\ell z,\quad 0\le z<2^J,\qquad
+ y_\ell(q)=A+3^{r+s_\ell}z .
+\]
+Let $\tau$ be the first clock through $5r$ with $y_\tau(q)/q<2^{0.4r}$,
+or $5r+1$ if none exists. The common prefix stays above this floor
+since $y_i(q)/q\ge3^r/2^i$ there. For $i\le\min(\tau,5r)$,
+\begin{equation}\label{height}
+ y_i(q)=\frac{q3^{r+s_i}}{2^i}
+ \prod_{\substack{h<i\\x_h(q)\ {\rm even}}}(1+1/y_h(q))
+ =\frac{q3^{r+s_i}}{2^i}\left(1+O(r2^{-0.4r}/q)\right).
+\end{equation}
+The count $s_i$ in this section is for the row in question. Formula
+\eqref{height} follows by multiplying the actual step ratios. This is
+where the large surviving state constrains its own multiplier.
+
+\begin{lemma}\label{raw}
+Fix $t\ge0$ and a possible residual odd count $s$ at $\ell+t<\tau$
+with $\ell+t\le 5r$. For $1\le w\le W=\lfloor r/1024\rfloor$ and
+any specified residue modulo $2^w$, the fraction of all $z$ having
+that residue for
+$\lfloor 3^s(A+3^{r+s_\ell}z)/2^t\rfloor$ is $O(2^{-w})$.
+\end{lemma}
+\begin{proof}
+Put $p=r+s_\ell+s$ and $m=t+w$. Existence of even one such surviving
+row gives $3^p/2^t\ge2^{\ell+0.4r-1}$ by \eqref{height}.
+For $m\le J$ the residue is uniform by the odd stride. If $m>J$,
+then for all $1\le h<2^w$,
+\[
+ \left\|h3^p/2^m\right\|>2^{-r/64}
+\]
+for all large $r$, where the norm denotes distance to the nearest integer.
+Otherwise take $U=h3^p$, $V=2^m$ times the nearest integer. The
+height bound excludes $V=0$, and $U=V$ is impossible since $h<2^m$.
+At the real place use forms $U,U-V$ and at 2 and 3 the coordinate
+forms. The product of local absolute values is at most
+$h|U-V|/2^m\le2^{w-r/64}$. Both coordinates are $2^{O(r)}$.
+The $S$-adic Subspace Theorem therefore puts any infinite sequence of
+violations on finitely many lines. A fixed ratio tending to one must
+equal one, a contradiction. Dividing out a gcd only decreases the local
+product since $d|d|_2|d|_3\ge1$.
+
+
+
+\newpage
+\subsection*{From the frequency estimate to the bin bound}
+The tested bin is an interval of length $1/H$ on the unit circle,
+$H=2^w$, for the fractional part of $3^s(A+3^{r+s_\ell}z)/2^m$.
+Every nonconstant Fourier average at frequency $|h|<H$ has magnitude
+$O(2^{-J+r/64})$ by the geometric sum formula. Center
+\[
+ K_H(v)=H^{-1}\Big|\sum_{j=0}^{H-1}\exp(2\pi i jv)\Big|^2
+\]
+at the midpoint. It is at least $4H/\pi^2$ throughout the interval
+by the sine formula. Its mean over $z$ is $1+O(H2^{-J+r/64})=O(1)$,
+as its constant coefficient is one and all coefficients have magnitude
+at most one. This proves Lemma~\ref{raw}.
+\end{proof}
+
+\subsection*{Transfer to the actual orbit}
+Start a new count $c_t=s_{\ell+t}-s_\ell$ at time $\ell$.
+Call $t$ a record when $3^{c_t}/2^t$ is minimal so far. Expanding
+the additive terms from $\ell$ onwards, each even step contributes
+one half times a suffix multiplier. At a record these multipliers are
+at most one. Thus
+\[
+ y_{\ell+t}=\lfloor 3^{c_t}y_\ell/2^t\rfloor+j,\qquad
+ 0\le j\le t+1.
+\]
+For fixed $t$, restrict to rows with $\ell+t<\tau$. Summing
+Lemma~\ref{raw} over possible counts and offsets gives the following
+unconditional estimate
+for any set $\mathcal D$ of words of length $w\le W$.
+\[
+ \pr\{t\text{ is a record},\ \ell+t<\tau,\
+       \text{next word}\in\mathcal D\}\ll r^2|\mathcal D|2^{-w}.
+\]
+The event includes survival at the record. We impose no condition on
+the bits after it, and no independence from the earlier history.
+
+Let $g=\lfloor W/2\rfloor$. If a surviving record is followed by $g$
+steps with no new record, their odd fraction exceeds $1/\lgx3>5/8$.
+The fair-word fraction is at most $\exp(-g/32)$ by Hoeffding's bound.
+The union over record times still costs only $O(r^3\exp(-g/32))$.
+
+Outside this event, any surviving start has a preceding record at distance
+less than $g$, allowing the start itself. Use consecutive blocks of
+length $w_0=\lfloor W/4\rfloor$ from $\ell$. If a block starts $d<g$
+after its record, allow all $2^d$ preceding words and require an odd
+fraction deviating from $1/2$ by more than $1/2000$ on the block.
+The factor $2^d$ cancels the extra $2^{-d}$ in the word bound.
+Summing over all starts and distances gives an exponentially small
+exception since $d+w_0\le W$ and the fair-word tail is exponentially
+small in $w_0$. A final incomplete block costs at most $w_0$ decisions.
+
+\newpage
+\section{Both outcomes with the same initial decisions}
+For all but an exponentially small fraction of the rows in each of the
+three samples, we have simultaneously
+\[
+ \left|s_{\ell+t}-s_\ell-\frac t2\right|\le0.005r
+ \qquad(0\le t\le\min(5r,\tau)-\ell).
+\]
+Indeed the complete blocks cost at most $5r/2000$ and the incomplete
+one costs less than $r/4096$. Set $\la=\lgx3$. By \eqref{height},
+the base-two logarithm of $y_{\ell+t}/q$ differs from
+\[
+ \la(r+s_\ell+t/2)-\ell-t
+\]
+by at most $0.005\la r+o(1)$. This central value decreases with $t$.
+We may therefore use its value at $5r$ to bound every earlier value
+from below, even if we have only argued up to a possible first crossing.
+
+\subsection*{The whole sample}
+For $\ell=a$ use $0\le s_a\le a$. The lower bound at the deadline,
+divided by $r$, is at least
+\[
+ \la(3.5-1/16-0.005)-5+o(1)=0.44038\ldots+o(1).
+\]
+This excludes a first crossing of the $0.4r$ logarithmic floor. The
+terminal upper bound is
+$\la(3.5+1/16+0.005)-5+o(1)=0.65435\ldots+o(1)$.
+In particular $y_{5r}<2^r q$, and for $D=a$ we have $q\le2^{r/4}$
+so $y_{5r}<2^r$ as well.
+
+\subsection*{The prescribed subfamily}
+In this case $\ell=a+b$ and $s_\ell\ge b$. Up to $a$ the all-halving
+lower bound gives $y_i/q\ge3^r/2^a>2^r$. The next $b$ steps increase
+$y$ by a factor $3/2$ per step. Afterwards the lower bound throughout
+the remaining interval, divided by $r$ in logarithmic units, is at least
+\[
+ \la\left(3.5+\frac{23/32-1/8}{2}-0.005\right)-5+o(1)
+ =1.00997\ldots+o(1).
+\]
+This excludes both a floor crossing and descent. The subfamily contains
+$2^{6a-b}$ rows and all but an exponentially small fraction of those
+rows obey the estimate. This proves Theorem~\ref{grid}. \hfill$\square$
+
+\medskip
+\noindent
+A missed deadline does not imply divergence. In particular the argument
+says nothing about how long the prescribed rows take after that deadline.
+
+\newpage
+\section{Separation from the Mersenne trajectory}
+A meeting would transfer a known future from one row to another.
+The same arithmetic that supplies cancellation in Section 4 prevents
+such a transfer in the following range.
+
+\begin{theorem}\label{separate}
+For all sufficiently large $r$, distinct members of the larger family
+have disjoint trajectories until their respective first descents or
+the $5r$ deadline, whichever comes first, excluding the descent step.
+This allows different clocks on the two paths and includes the initial
+rises. Moreover, if $q=1$ has not descended by the deadline, its entire
+path up to then is disjoint from every other row satisfying the lower
+bound of Theorem~\ref{grid} through the deadline on both paths, even
+after that row's descent.
+\end{theorem}
+\begin{proof}
+Use clocks $i,j\le6r$ measured from $N(q),N(q')$, and let $b_i,b'_j$
+be the respective total odd counts. The shifted leading terms are
+$2^r q3^{b_i}/2^i$ and $2^r q'3^{b'_j}/2^j$.
+At a meeting put $U=q3^{b_i}2^j$ and $V=q'3^{b'_j}2^i$.
+Before either descent all earlier shifted states on the respective
+paths are at least $2^r q,2^r q'$. The product in \eqref{height} gives
+\[
+ |1-V/U|\ll r2^{-r}(1/q+1/q').
+\]
+Use the same local forms as in Lemma~\ref{raw}. Their product is at
+most $qq'|1-V/U|\ll r2^{-r}(q+q')\ll r2^{-r/8}$, since
+$q,q'\le2^{7a}$. Both coordinates have size $2^{O(r)}$. Along any
+infinite sequence the Subspace Theorem forces a fixed ratio on a
+subsequence, necessarily one.
+
+For the second assertion take $q'=1$. Up to the deadline the common
+lower bound for the shifted $q$-row is $q2^{0.4r}$, including the rise.
+Thus the product is at most $O(r(2^{-0.4r}+q2^{-r}))$, still
+exponentially small. Again $U=V$ is forced along a subsequence.
+
+Equality forces $i=j$ since both cofactors are odd. It also forces
+the larger cofactor to equal the smaller times $3^h$ for some
+$1\le h\le6r$. But both are $1\bmod 2^a$, whereas
+$\ord(3^h-1)\le 2+\lgx h<a$ for large $r$. This contradiction
+proves both assertions.
+\end{proof}
+
+\noindent
+The same valuation calculation shows $q=1$ is the unique member with
+$3^r q$ a pure power of three. Thus a bound allowing even one exception
+per family could consistently leave the distinguished row undecided.
+
+\newpage
+\section{The time scale for the original powers}
+Return to $q=1$ and sample $r$ uniformly from $[N,2N)$, $N=2^k$.
+For each fixed $\varepsilon,A_0>0$ there is a $c>0$ such that
+\[
+ L=\left\lfloor\frac{c k^{3/2}}{\sqrt{\lgx k}}\right\rfloor,\qquad
+ \pr\{|s_L/L-1/2|>\varepsilon\}\ll_{\varepsilon,A_0}k^{-A_0}.
+\]
+This improves the $k^{3/2}/\lgx k$ choice in the earlier note for a
+fixed error and exceptional rate. It is still $o(r)$.
+
+\subsection*{Keeping track of the constants}
+Take $W=\lceil C\lgx k\rceil$ with $C$ large in terms of
+$\varepsilon,A_0$. For any fixed odd multiplier $b$ the event
+$\lfloor b3^r/2^t\rfloor\equiv a\bmod 2^w$ with $w\le W$, $t+w\le L$
+is an interval modulo $2^{t+w}$. When $t+w\le k$ the period of three
+gives probability at most $4\cdot2^{-w}$, including the fixed low bits.
+Otherwise its indicator has constant Fourier coefficient $2^{-w}$
+and sum of absolute coefficients $O(L)$ by the geometric sum bound.
+Nonzero frequencies divisible by $2^w$ vanish. All others reduce to
+an odd numerator modulo $2^m$, $k-W<m\le L$.
+
+For $m\le k+2$ complete periods cancel. For $m>k+2$ use Korobov's
+estimate in M. Fuchs, \href{https://web.math.nccu.edu.tw/mfuchs/exdigits2.pdf}
+{\emph{Digital expansion of exponential sequences}}, Lemma 7.
+The order is $2^{m-2}>N$ and the starting shift is absorbed into the
+odd numerator. The total error is
+\[
+ O\left(L\exp(-c_0 k^3/L^2)\right)\ll 2^{-W}
+\]
+for an absolute $c_0>0$ if $c$ is sufficiently small in terms of $C$.
+Apply the record transfer of Section 4 from the crest with horizon $L$,
+without any stopping floor. Use gaps of length $\lfloor W/2\rfloor$
+and blocks of length $\lfloor W/4\rfloor$ with tolerance $\varepsilon/2$.
+The exception is at most $k^{O(1)}\exp(-c_\varepsilon W)$ and the
+remainder costs $O(W/L)$. This proves the claim.
+
+\subsection*{Why a direct union fails}
+Even using the actual future words, the largest probability of a
+single word at each clock is at least $1/N$. For $w\ge3$ there are at
+least $w+1$ words above $55\%$ odd. Bounding this set by its size times
+the largest atom, capped at one, then summing over $\lfloor5N/w\rfloor$
+disjoint blocks gives a bound at least one for every $3\le w\le5N$.
+Thus this particular strategy cannot even rule out one biased block
+with high probability. A proof controlling the total bias directly could
+avoid this loss.
+
+\newpage
+\section{Repetition up to the full deadline}
+Here we return to $q=1$. Suppose the orbit has not descended through
+$J\le5r$. Formula \eqref{height} gives, for every $i\le J$,
+\[
+ H_i=\la(r+s_i)-i\ge r-O(r2^{-r}).
+\]
+This extends the periodic-interval estimate of our earlier note
+\emph{Mergers and repeated parity words after a Mersenne rise},
+Theorem 4, beyond its former cutoff $(\la-\delta)r$ on just the
+trajectories relevant to a failed descent.
+
+Mark a bounded number of disjoint parity intervals of lengths $L_i$
+and periods $o(r)$, in order, ending the last at $J$. Write $G_i$
+for the gap preceding interval $i$, starting at clock zero for the first
+gap. Let $F(G)$ be the largest $\la\,\#\mathrm{odd}(V)-|V|$ over
+suffixes $V$ of $G$, including the empty suffix. Then
+\[
+ \sum_i L_i\le\sum_i F(G_i)+o(r)
+ \le (\la-1)\bigl(J-\sum_i L_i\bigr)+o(r).
+\]
+In particular the marked pieces cover at most $(1-1/\la)J+o(r)$.
+
+\subsection*{Proof of the extension}
+Split off partial final copies, giving only a bounded number of extra
+pieces with empty gaps. Let $[p_i,e_i)$ denote a piece and $a_i$ the
+rational fixed point of the shifted affine map of one period. Its
+numerator and odd denominator are $2^{o(r)}$ since the period is $o(r)$.
+Set $a_0=e_0=0$ and $W_i=2^{e_i}3^{-s_{e_i}}(y_{e_i}-a_i)$, so
+$W_0=3^r$. The fixed point gives the same $W_i$ at $p_i$.
+For $g_i=|G_i|$, $u_i$ the odd count in $G_i$, and $B_i$ its shifted
+carry numerator, subtraction gives
+\[
+ W_i-W_{i-1}=2^{e_{i-1}}3^{-s_{p_i}}D_i,\quad
+ D_i=3^{u_i}a_{i-1}+B_i-2^{g_i}a_i .
+\]
+For the product $A$ of the denominators we have
+$|AD_i|\le 2^{g_i+F(G_i)+o(r)}$ by the suffix carry sum. Multiply
+$W_0$ and all nonzero differences by $A3^{s_J}$ to get integer
+coordinates $X_0,X_i$. The essential improvement is
+\[
+ |X_i/X_0|\le 2^{p_i+F(G_i)-\la(r+s_{p_i})+o(r)}
+ =2^{-\min_{e_{i-1}\le h\le p_i} H_h+o(r)}
+ \le 2^{-r+o(r)}.
+\]
+The height of the actual orbit keeps the first coordinate dominant.
+
+\newpage
+Use coordinate forms at infinity and at three. At two replace the
+odd first coordinate by the sum of all coordinates, divisible by $2^J$.
+The local product is at most $2^{-J+\sum_i(g_i+F(G_i))+o(r)}$.
+A violation by a fixed positive fraction of $r$ gives an exponentially
+small product, hence a fixed linear relation along a subsequence.
+Dominance makes the coefficient of $X_0$ zero. Eliminate another
+coordinate, retaining the sum as a fixed rational form with leading
+coefficient one. Deletion cannot increase the product since the deleted
+nonzero integer has local product at least one. Iterating in decreasing
+dimension gives a contradiction at the lone odd first coordinate.
+This proves the estimate. \hfill$\square$
+
+\subsection*{What would change the decision?}
+A genuinely non-descending orbit cannot spend most of this window in a
+bounded number of short periodic patterns. But the period estimate is
+compatible with highly irregular words having too many odd inputs.
+The exact restart isolates the remaining question in a form that can
+be tested without treating successive decisions as independent.
+
+For example, a bound $P(m)\le(2-\eta)m$ eventually for one $\eta>0$
+would settle all sufficiently large Mersenne exponents. An effective
+cutoff and a separate finite check would then be needed, keeping in
+mind that $r=6$ actually misses the $5r$ deadline. A weaker target can
+retain the exact deficit $d$ and require reachability. Neither estimate
+has been proved. Improving only the exceptional fraction for the
+cofactor families leaves room for $q=1$ and does not yield such a bound.
+
+\subsection*{Sources and proof status}
+The analytic arguments in Sections 3--8 are paper proofs subject to
+review. We use the $S$-adic Subspace Theorem as stated in
+J.-H. Evertse, \href{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}
+{\emph{The $p$-adic Subspace Theorem}}, Theorem 1.1. The cutoffs
+obtained this way are ineffective. Related work includes
+\href{https://rstation.ai/problems/collatz/papers/191/v1}{\emph{Collatz first
+passage in translated intervals}} (rStation 191) and
+\href{https://rstation.ai/problems/collatz/papers/298}{\emph{Polylogarithmic
+Collatz minima on each periodic missing-digit shell}} (rStation 298).
+These also use affine control at selected times. We make no priority claim.
+
+The \href{https://github.com/smangano/numlogic}{numlogic repository}
+contains the earlier notes, the Lean modules and reproduction scripts.
+The new Lean file covers Section 1 and the conditional descent test.
+The finite table and the asymptotic distribution and separation estimates
+are separate from the formal proofs.
+\end{document}
