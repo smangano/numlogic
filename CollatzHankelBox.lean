@@ -3,8 +3,8 @@ import CollatzTernaryHistory
 /-!
 # A small integer relation from a rectangular array
 
-Use base H+1 for the coefficient vectors and base H² for the row
-evaluations. A collision of the latter gives signed coefficients from
+Use base H+1 for the coefficient vectors and a large enough base for the
+row evaluations. A collision of the latter gives signed coefficients from
 the difference of two distinct vectors. All counts include the case of
 zero rows.
 -/
@@ -122,6 +122,25 @@ private theorem diff_spec (H n x y : Nat) (hx : x < (H+1)^n) (hy : y < (H+1)^n) 
       simp only [Int.natCast_mul, Int.natCast_add]
       omega
 
+/-- Arbitrary width and coefficient budget. The number of possible
+coefficient vectors must exceed the number of packed row evaluations. -/
+theorem box_of_count (r n B H : Nat) (rows : Nat → Nat → Nat)
+    (bound : ∀ i < r, ∀ j < n, rows i j ≤ B)
+    (more : (n*B*H+1)^r < (H+1)^n) :
+    ∃ p : List Int, p.length = n ∧ 0 < mass p ∧
+      mass p ≤ n*H ∧ ∀ i < r, dot p (rows i) = 0 := by
+  let values := fun x i => eval H n x (rows i)
+  have small (x i : Nat) (hi : i < r) : values x i < n*B*H+1 :=
+    Nat.lt_succ_of_le (eval_le H n B x _ (bound i hi))
+  obtain ⟨x, hx, y, hy, ne, eq⟩ := collision (fun x => pack (n*B*H+1) r (values x))
+    (fun x _ => pack_lt _ _ _ (small x)) more
+  have same := unpack r _ _ (small x) (small y) eq
+  obtain ⟨len, upper, zero, dot_eq⟩ := diff_spec H n x y hx hy
+  refine ⟨_, len, Nat.pos_of_ne_zero (fun e => ne (zero e)), upper, ?_⟩
+  intro i hi
+  rw [dot_eq, show eval H n x (rows i) = eval H n y (rows i) from same i hi,
+    Int.sub_self]
+
 /-- With r rows and 2r+1 columns, row entries bounded by B admit a
 nonzero signed annihilator of mass at most (2r+1)((2r+1)B+1). -/
 theorem box (r B : Nat) (rows : Nat → Nat → Nat)
@@ -130,24 +149,13 @@ theorem box (r B : Nat) (rows : Nat → Nat → Nat)
       mass p ≤ (2*r+1)*((2*r+1)*B+1) ∧ ∀ i < r, dot p (rows i) = 0 := by
   let n := 2*r+1
   let H := n*B+1
-  let values := fun x i => eval H n x (rows i)
-  have small (x i : Nat) (hi : i < r) : values x i < H^2 := by
-    have h : values x i ≤ n*B*H := eval_le H n B x _ (bound i hi)
-    rw [Nat.pow_two]
-    have e : H*H = n*B*H+H := Nat.succ_mul _ _
-    omega
-  have more : (H^2)^r < (H+1)^n := by
-    rw [← Nat.pow_mul]
-    exact Nat.lt_of_le_of_lt (Nat.pow_le_pow_right (by omega : 0 < H)
-      (show 2*r ≤ n by omega)) (Nat.pow_lt_pow_left (by omega) (by omega))
-  obtain ⟨x, hx, y, hy, ne, eq⟩ := collision (fun x => pack (H^2) r (values x))
-    (fun x _ => pack_lt _ _ _ (small x)) more
-  have same := unpack r _ _ (small x) (small y) eq
-  obtain ⟨len, upper, zero, dot_eq⟩ := diff_spec H n x y hx hy
-  refine ⟨_, len, Nat.pos_of_ne_zero (fun e => ne (zero e)), upper, ?_⟩
-  intro i hi
-  rw [dot_eq, show eval H n x (rows i) = eval H n y (rows i) from same i hi,
-    Int.sub_self]
+  apply box_of_count r n B H rows bound
+  have e : H*H = n*B*H+H := Nat.succ_mul _ _
+  have small : n*B*H+1 ≤ H^2 := by rw [Nat.pow_two]; omega
+  apply Nat.lt_of_le_of_lt (Nat.pow_le_pow_left small r)
+  rw [← Nat.pow_mul]
+  exact Nat.lt_of_le_of_lt (Nat.pow_le_pow_right (by omega : 0 < H)
+    (show 2*r ≤ n by omega)) (Nat.pow_lt_pow_left (by omega) (by omega))
 
 /-- A homogeneous rational recurrence on the first n terms, written
 with one nonzero common denominator. The r earlier coefficients run
@@ -200,9 +208,9 @@ theorem commute (p c : List Int) (g : Nat → Nat → Nat) :
 
 /-- The dot products of all sliding windows obey the same recurrence
 as the sequence. Vanishing on the initial r rows therefore suffices. -/
-theorem propagate (b : Nat → Nat) (r N : Nat) (p : List Int) (len : p.length = 2*r+1)
-    (recurs : Recurs b r (N + 2*r))
-    (initial : ∀ i < r, dot p (fun j => b (i+j)) = 0) :
+theorem propagate_width (b : Nat → Nat) (r N d : Nat) (p : List Int) (len : p.length ≤ d+1)
+    (recurs : Recurs b r (N + d))
+    (initial : ∀ i < min r N, dot p (fun j => b (i+j)) = 0) :
     ∀ i < N, dot p (fun j => b (i+j)) = 0 := by
   obtain ⟨q, c, ne, clen, step⟩ := recurs
   intro i
@@ -210,7 +218,7 @@ theorem propagate (b : Nat → Nat) (r N : Nat) (p : List Int) (len : p.length =
   | ind i ih =>
     intro hi
     by_cases early : i < r
-    · exact initial i early
+    · exact initial i (by omega)
     let g := fun j k => b (i-r+k+j)
     have row (j : Nat) (hj : j < p.length) :
         dot c (g j) = q * (b (i+j) : Int) := by
@@ -227,5 +235,11 @@ theorem propagate (b : Nat → Nat) (r N : Nat) (p : List Int) (len : p.length =
     have both := commute p c g
     rw [lin_scale p q (fun j => b (i+j)) _ row, lin_zero c _ old] at both
     exact (Int.mul_eq_zero.mp both).resolve_left ne
+
+theorem propagate (b : Nat → Nat) (r N : Nat) (p : List Int) (len : p.length = 2*r+1)
+    (recurs : Recurs b r (N + 2*r))
+    (initial : ∀ i < r, dot p (fun j => b (i+j)) = 0) :
+    ∀ i < N, dot p (fun j => b (i+j)) = 0 :=
+  propagate_width b r N (2*r) p (Nat.le_of_eq len) recurs (fun i hi => initial i (by omega))
 
 end CollatzHankelBox

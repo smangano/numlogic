@@ -6,6 +6,7 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 
 ## Main results
 
+- [Five Pascal rows and two radices](#five-pascal-rows-and-two-radices) characterizes when one positive integer realizes an infinite word of aligned gap pairs. Lean proves a common carry law, a finite seed bound and a lower bound on the recurrence order of the pair choices. The existence of such an infinite word remains open.
 - [What a finite seed forces on a growing Collatz orbit](output/pdf/zero-tail-growth.pdf) shows that sublinear rational recurrence order is equivalent to eventual repetition. For ordinary Collatz, one prefix meeting an explicit square-root test certifies that its recurrence works forever. Whether every positive seed passes remains open. [TeX source](paper/zero-tail-growth.tex) · [Lean results and limits](#finite-seeds-and-exponential-growth)
 - [Minimum seeds and ternary histories](#minimum-seeds-and-ternary-histories) gives a growing seed bound for both surviving machines under a condition on prefix multipliers. A two-state correspondence covers an infinite family of long-gap blocks. The general bound still leaves cycles and fast growth open.
 - [Arithmetic rules near the Collatz map](output/pdf/nearby-tables.pdf) classifies the five rules within two units preserving binary refinement, gives an infinite family of five-cycles in finite truncations, and proves convergence for a family of one-unit changes. A separate paper proof establishes independence for some finite tables within one part per million of the shortcut. It uses simulation and leaves independence of the explicit simple rules open. [TeX source](paper/nearby-tables.tex) · [Verification](#arithmetic-rules-near-collatz)
@@ -59,7 +60,82 @@ Thus $y_n\ge2^{\lfloor n/k\rfloor}$ implies $n<(18r+5)k+w$ for every positive in
 
 **Outside Lean.** The [research note](output/pdf/zero-tail-growth.pdf) uses the Subspace Theorem to show that at most a fixed number of even inputs in $n$ steps forces $x\ge2^{(1-\epsilon)n}$ for each $\epsilon>0$ and large enough $n$. [Lean checks](CollatzSparseEvens.lean) the two-machine identity and the deductions from the explicit number-theoretic hypothesis `Separation`. Every fixed seed has a growing number of even inputs in $[a,2a)$. A separate paper proof covers arbitrary gaps between periodic intervals. On a nonrepeating orbit, a fixed number of disjoint periodic intervals with total period length $o(n)$ can cover at most $(1-1/\log_2 3)n+o(n)$ of the first $n$ parities. For constant-parity intervals the result permits repeated states, so the number of parity changes in $[a,2a)$ also tends to infinity.
 
-**An unresolved special case.** Require each aligned pair of consecutive odd gaps to be $(1,2)$ or $(2,1)$. At the pair boundaries write $w=(y+5)/2$ on $T$. [Lean checks the correspondence](CollatzBalancedPairs.lean) with $8w'=9w+e$, $e\in\{0,1\}$, including a realization on $G$. An infinite path would grow exponentially and every sum of at most seven $w_i$ would determine its index multiset. This forces $w_0\ge121464$ by counting, with no upper limit on the remaining candidates.
+**An unresolved special case.** Require each aligned pair of consecutive odd gaps to be $(1,2)$ or $(2,1)$. Every sum of at most seven boundary states $w_i$ on an infinite path determines its index multiset. The paper's counting argument gives $w_0\ge121464$. The [two-radix analysis](#five-pascal-rows-and-two-radices) below strengthens this through an ordering constraint.
+
+### Five Pascal rows and two radices
+
+Start at an odd $x$ and group consecutive odd-to-odd gaps in pairs. Write $e_i=0$ for $(1,2)$ and $e_i=1$ for $(2,1)$. Each pair uses three shortcut steps. With $w_i=(T^{3i}(x)+5)/2$, the [exact rule](CollatzBalancedPairs.lean) is
+
+$$
+8w_{i+1}=9w_i+e_i,\qquad w_0\ge3.
+$$
+
+An infinite path would grow at least as fast as $(9/8)^i$. In the coordinate $u=w-3$ the two rows send $8k+5$ to $9k+6$ and $8k+4$ to $9k+5$. The [opposite-base tests](CollatzPairDigits.lean) follow from $9\equiv1\bmod 8$ and $8\equiv-1\bmod 9$. The sum of the base-9 digits detects the outgoing pair. The alternating sum of the base-8 digits, starting with a plus at the low end, detects the incoming pair within this family.
+
+Tristan Stérin and Damien Woods previously connected the binary input and ternary endpoint for an arbitrary finite Collatz parity word. In Lemma 35, their automaton reconstructs the least nonnegative input realizing the word in binary and the resulting endpoint in a ternary encoding. The five-row criterion below concerns infinite words restricted to the two aligned gap pairs. [Stérin and Woods, *The Collatz process embeds a base conversion algorithm* (2020 preprint), Lemma 35](https://arxiv.org/pdf/2007.06979#page=18).
+
+**What survives both extensions?** Fix any word of $n$ pairs. At each cut $i$, the [normalized path](CollatzPairWindows.lean) has a unique representative $0\le r_i<M_i=9^i8^{n-i}$. All realizations have
+
+$$
+w_i=r_i+kM_i
+$$
+
+with the **same** integer $k\ge0$ at every cut. Exclude the all-zero path for a physical input. Adding a future pair selects a digit $a<8$ of the free quotient. Adding a past pair selects $b<9$. Extending both ways, in either order, selects $q<72$ with $q\bmod8=a$ and $q\bmod9=b$. Every finite pair word is realizable. What matters is whether successive refinements can keep the same finite seed.
+
+**A carry computed from the word alone.** Let $\Delta f_i=f_{i+1}-f_i$ and $C(i,0)=0$. The two formulas below give [exactly the same signed integer](CollatzPairCarry.lean) for every Boolean word.
+
+$$
+C(i,k+1)=
+\left\lceil\frac{C(i,k)+\Delta^k e_i}{8}\right\rceil
+=\left\lceil\frac{C(i+1,k)+\Delta^k e_i}{9}\right\rceil .
+$$
+
+Indeed, $\Delta^k w_i=C(i,k)+\lfloor w_i/8^k\rfloor$. The rounding remainders, defined as denominator times ceiling minus numerator, are the $k$th base-8 digit of $w_i$ and the $k$th base-9 digit of $w_{i+k+1}$, counting from zero. For example the word $01$ gives $56\to63\to71$. The two calculations of $C(0,2)$ give $\lceil1/8\rceil=\lceil2/9\rceil=1$. Both remainders are 7. Agreement at one place permits nonzero digits.
+
+**The [five-row theorem](CollatzPairPascal.lean).** An infinite Boolean word containing a 1 comes from a single positive integer in this family **if and only if** for every sufficiently large $k$ and each $i=0,1,2,3,4$,
+
+$$
+C(i+1,k)=C(i,k)+C(i,k+1).
+$$
+
+For the forward implication, once $w_i,w_{i+1}<8^k$, the identity follows from forward differences. In fact if $w_0+1\le8^b$, it holds at width $k=b+j$ for every $i+1\le17j$, since $9^{17}<8^{18}$. For the converse write $a(i,k)$ for the base-8 rounding remainder. The same Pascal identity propagates to $a$ at adjacent widths. Five rows give
+
+$$
+a(5,k)=\sum_{j=0}^5\binom{5}{j}a(0,k+j).
+$$
+
+Every digit lies in $[0,7]$. The middle coefficients are both 10, forcing $a(0,k+2)=a(0,k+3)=0$. Eventually all new high digits vanish, so the normalized starts stabilize. The nonzero label rules out the algebraic zero path. Whether the five rows can persist for any such word is open.
+
+**A finite obstruction.** For $P(X)=\sum p_j X^j$ with integer coefficients put $a=\sum\max(p_j,0)$ and $D_t=\sum p_jw_{t+j}$. Then $8(D_{t+1}+a)\le9(D_t+a)$. Integrality makes $D_t+a\le7$ forward invariant. If $P(9/8)>0$, growth of the states eventually contradicts that inequality on any infinite path. Thus [Lean proves](CollatzPairGap.lean) $D_t\ge8-a$ at every cut, with no restriction on the negative coefficients. In particular, sums of up to seven terms preserve the strict order of the corresponding sums of powers of $9/8$.
+
+The [finite certificate](CollatzPairCertificate.lean) uses three differences of seven-term sums with small positive values at $9/8$. By cut 242 the comparisons must be positive if 39 more pairs are available. They were therefore positive at cut zero. Combining them with weights $3,2,3$ before bounding each digit's contribution gives
+
+$$
+n\ge281 \ \Longrightarrow\ w_0\ge752178107438
+\ \Longrightarrow\ x\ge1504356214871.
+$$
+
+The [word-only tests](CollatzPairTests.lean) give a related obstruction. If the first 281 labels include a 1, at least one Pascal equality fails among the triangles beginning at widths 11 through 278. A triangle uses five rows of lengths $6,5,4,3,2$. Agreement throughout would force $w_0<8^{13}$.
+
+**Why larger sums alone may stall.** The following argument is outside Lean. If later states are allowed to be real, even *all* the inequalities $D_t+a\ge8$ for $P(9/8)>0$ can hold with an integer start. Put $\rho=9/8$, take $e=0101\ldots$, let $s_i$ alternate between $8/17$ and $9/17$, and set $w_i=(M+s_0)\rho^i-s_i$ for a large integer $M$. The pair equation holds. Now $D_t+a\ge(M+s_0)\rho^tP(\rho)+(8/17)\sum|p_j|$, enough whenever the coefficient mass is at least 17. For mass at most 16, nonzero values $|P(\rho)|$ have a uniform positive lower bound. Otherwise take a sequence tending to zero with a minimal fixed number of signed powers. Divide by the largest power and pass to a subsequence where each exponent offset is fixed or tends to minus infinity. The terms at fixed offsets must cancel exactly. Deleting them contradicts minimality. Thus one $M$ works for every comparison. This argument isolates the need to use integrality again at later cuts.
+
+**Complexity of the raw choices.** Let $r$ be the order of any homogeneous rational recurrence on the first $n$ labels $e_i$. If a signed combination of labels vanishes for $N$ shifts, the corresponding state combinations at the two ends equal $8^N h$ and $9^N h$ for one integer $h$. Using this divisibility and a counting argument, [Lean proves](CollatzPairOrder.lean) for $r\le d$ and $r\le k(d+1-r)$
+
+$$
+9^n\le8^n 9^d(d+1)^{k+1}(w_0+1).
+$$
+
+For a fixed seed, take the least order $r=L_e(n)\le n$, fix $k\ge1$ and put $d=r+\lfloor r/k\rfloor$. Taking logarithms, then letting $k$ grow, gives $\liminf L_e(n)/n\ge\log_9(9/8)\approx0.053605$. This limiting step is outside Lean. The finite inequality applies directly to the unweighted pair choices.
+
+**Exact search.** Run `python3 -B CollatzPairChecks.py`. At a cut after $m$ pairs, match $z+9^m k$ to a future start $s\bmod8^{n-m}$. Multiplication by the inverse of $9^m$ reduces the minimum $k$ to a cyclic successor search. A second computation splits the explicit seed sum by even and odd positions. The two methods agree.
+
+| Pairs | Least odd input $x$ |
+| ---: | ---: |
+| 21 | 8,562,453,384,969 |
+| 30 | 3,521,247,447,034,519,433 |
+| 40 | 2,234,473,420,525,041,492,608,891 |
+
+The minima are computational. [Lean verifies](CollatzPairTests.lean) the 40-pair witness, its endpoint after 120 shortcuts and its failure to admit a 41st pair. The computational exclusion is stronger numerically than the three-comparison certificate. Neither bound excludes arbitrarily large seeds.
 
 ### What a sublinear recurrence bound would prove
 
@@ -304,6 +380,14 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 | [CollatzRankExample.lean](CollatzRankExample.lean) | Proves an exponential lower envelope and high recurrence order for finite Mersenne prefixes. |
 | [CollatzSparseEvens.lean](CollatzSparseEvens.lean) | Expands the shifted orbit into a positive sum. Deduces superlogarithmic growth of the even count from an explicit Diophantine hypothesis. |
 | [CollatzBalancedPairs.lean](CollatzBalancedPairs.lean) | Realizes a two-digit base-9/8 rule on both maps and proves uniqueness of sums of up to seven terms on an infinite path. |
+| [CollatzPairDigits.lean](CollatzPairDigits.lean) | Tests the next pair in ternary and the previous pair in binary. Verifies the update on appending a digit group. |
+| [CollatzPairWindows.lean](CollatzPairWindows.lean) | Classifies every mixed past and future window, proves conservation of its quotient and shows that the two extensions commute. |
+| [CollatzPairCarry.lean](CollatzPairCarry.lean) | Computes the same signed carry from either end of a Boolean word and identifies the two rounding remainders with actual digits. |
+| [CollatzPairPascal.lean](CollatzPairPascal.lean) | Characterizes fixed positive seeds by five eventual Pascal identities and proves a wider region of agreement on a physical path. |
+| [CollatzPairGap.lean](CollatzPairGap.lean) | Transports signed comparisons along a path and proves an integer lower bound for every polynomial positive at 9/8. |
+| [CollatzPairCertificate.lean](CollatzPairCertificate.lean) | Combines three power-sum comparisons into a kernel-checked seed bound for 281 aligned pairs. |
+| [CollatzPairOrder.lean](CollatzPairOrder.lean) | Bounds rational recurrence order of the raw pair bits using divisibility at both ends of a window. |
+| [CollatzPairTests.lean](CollatzPairTests.lean) | Forces a Pascal defect, bounds the complexity of a band of agreement and checks the 40-pair witness. |
 | [CollatzGapLanguage.lean](CollatzGapLanguage.lean) | Counts visits on two-gap paths and paths admitted by the paired automaton. |
 | [CollatzBalancedGaps.lean](CollatzBalancedGaps.lean) | Proves a linear seed bound in the multiplier band from one to two and a growing bound in widening bands, allowing repeated states. |
 | [CollatzGapCorrection.lean](CollatzGapCorrection.lean) | Controls additive corrections using sparse visits and a product over distinct odd values. |
@@ -389,6 +473,8 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzSpanBound CollatzQuadratic CollatzLinearContinuation \
     CollatzBitRealize CollatzIntegerRigidity CollatzOrderBounds CollatzOrderExamples \
     CollatzSparseEvens CollatzBalancedPairs \
+    CollatzPairDigits CollatzPairWindows CollatzPairCarry CollatzPairPascal \
+    CollatzPairGap CollatzPairCertificate CollatzPairOrder CollatzPairTests \
     CollatzGapLanguage CollatzGapCorrection CollatzSeedBound CollatzGapWeight \
     CollatzGapOccupancy CollatzBalancedGaps CollatzMinimumSeed \
     CollatzParityBudget CollatzNaturalApprox CollatzThreeExit CollatzBoundedError
@@ -443,5 +529,6 @@ The Python scripts use the standard library. For example, `python3 -B CollatzPar
 | [CollatzMersenneShellSearch.py](CollatzMersenneShellSearch.py) | Lifts exact valuation classes, checks finite absorption bounds, and replays a fixed gap-two example. An optional integer argument sets a finite odd-exponent verification limit. |
 | [CollatzOrderChecks.py](CollatzOrderChecks.py) | Computes exact rational recurrence orders with integer arithmetic, checks the first-entry formula and tests delayed failures of the Boolean constraint. |
 | [CollatzGrowthChecks.py](CollatzGrowthChecks.py) | Checks the weighted and shifted identities on both machines, certifies Hankel ranks for seed 27 modulo 1009 and constructs all 4,096 words of 12 aligned gap pairs. |
+| [CollatzPairChecks.py](CollatzPairChecks.py) | Checks all carry triangles through 11 pairs, reproduces the three-comparison bound and computes the least inputs for 21, 30 and 40 pairs in two ways. |
 | [CollatzNearbyChecks.py](CollatzNearbyChecks.py) | Run `python3 -B CollatzNearbyChecks.py` to reproduce both million-input scans and the first six predicted five-cycles. |
 | [CollatzRefinementCertificates.csv](CollatzRefinementCertificates.csv) | Saved table of 810 refinement certificates with parameters, source and target values, parity words, and affine offsets. |
