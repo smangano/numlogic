@@ -38,7 +38,7 @@ theorem division_bound (p : List Int) :
     simp only [weight, quotient, value]
     omega
 
-private theorem division_zero (p : List Int) (root : value p = 0)
+theorem division_zero (p : List Int) (root : value p = 0)
     (zero : weight (quotient p) = 0) : weight p = 0 := by
   induction p with
   | nil => rfl
@@ -69,7 +69,7 @@ theorem weight_bounds (p : List Int) (d : Nat) (len : p.length ≤ d+1) :
 def applyAt (p : List Int) (f : Nat → Nat) (i : Nat) : Int :=
   dot p (fun j => f (i+j))
 
-private theorem cons_at (c : Int) (p : List Int) (f : Nat → Nat) (i : Nat) :
+theorem cons_at (c : Int) (p : List Int) (f : Nat → Nat) (i : Nat) :
     applyAt (c :: p) f i = c * (f i : Int) + applyAt p f (i+1) := by
   simp only [applyAt, dot, Nat.add_zero, Nat.add_succ, Nat.succ_add]
 
@@ -91,7 +91,7 @@ theorem at_bound (p : List Int) (f : Nat → Nat) (i L : Nat)
 
 variable {v b : Nat → Nat}
 
-private theorem at_step (link : ∀ i, v (i+1) = 3*v i + b i)
+theorem at_step (link : ∀ i, v (i+1) = 3*v i + b i)
     (p : List Int) (i : Nat) :
     applyAt p v (i+1) = 3 * applyAt p v i + applyAt p b i := by
   induction p generalizing i with
@@ -102,7 +102,7 @@ private theorem at_step (link : ∀ i, v (i+1) = 3*v i + b i)
         Int.mul_add 3]
     omega
 
-private theorem at_division (link : ∀ i, v (i+1) = 3*v i + b i)
+theorem at_division (link : ∀ i, v (i+1) = 3*v i + b i)
     (p : List Int) (i : Nat) :
     applyAt p v i = value p * (v i : Int) + applyAt (quotient p) b i := by
   induction p generalizing i with
@@ -113,7 +113,7 @@ private theorem at_division (link : ∀ i, v (i+1) = 3*v i + b i)
         quotient, cons_at, value, Int.add_mul, Int.mul_assoc]
     omega
 
-private theorem at_dvd (p : List Int) (f : Nat → Nat) (i k : Nat)
+theorem at_dvd (p : List Int) (f : Nat → Nat) (i k : Nat)
     (divides : ∀ j, k ∣ f (i+j)) :
     (k : Int) ∣ applyAt p f i := by
   induction p generalizing i with
@@ -226,7 +226,7 @@ theorem lifted_step (g : Bool) (x i : Nat) :
   rw [scale, next, Nat.mul_comm (factor _), Nat.mul_assoc, one_step, Nat.mul_add,
       Nat.mul_left_comm _ 3]
 
-private theorem initial_bound (g : Bool) (x j : Nat) : lifted g x (0+j) ≤ 6^j*x := by
+theorem initial_bound (g : Bool) (x j : Nat) : lifted g x (0+j) ≤ 6^j*x := by
   rw [Nat.zero_add]
   induction j with
   | zero => simp [lifted, scale, state, run]

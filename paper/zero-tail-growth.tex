@@ -75,7 +75,10 @@ lower bound for half again as many clocks as their bit length.
 The proof on page 2 uses the same integer $x$ at every precision.
 Pages 3--6 apply the Subspace Theorem to sparse even steps and to
 disjoint periodic stretches. Pages 6--7 test their limits and give a two-digit growth problem shared by both machines.
-The \href{\repo}{project repository} contains the proofs and checks.
+Pages 8--10 show that sublinear order at all large horizons is equivalent
+to eventual repetition. For $T$ even one sufficiently low order can
+certify repetition. The \href{\repo}{project repository} contains the
+proofs and checks.
 
 \newpage
 \section{Divisibility at one end and size at the other}
@@ -359,7 +362,7 @@ including the empty one. They lie in $[0,7w_{55}]$. Thus
 This fixed cutoff leaves open arbitrarily large starts.
 
 \subsection*{Proof status and related work}
-\raggedright
+\begingroup\raggedright
 \code{CollatzBalancedPairs.lean} checks the pair correspondence,
 growth and uniqueness of sums. The Mersenne proof is in
 \code{CollatzRankExample.lean}. The last count and the modular
@@ -380,4 +383,144 @@ corrections. We make no priority claim.
 
 \textbf{Open step.} A positive rate can coexist with frequent parity
 changes and high recurrence order at finite horizons. To rule out sustained growth one still needs to show why every fixed positive seed must eventually violate a necessary condition.
+\par\endgroup
+
+\newpage
+\section{Can a finite input force sublinear order?}
+Write $L(n)$ for the minimum rational recurrence order on the first $n$
+weighted corrections. A zero prefix has order zero. Taking order $n$
+always works, since there is then nothing to predict.
+
+\begin{theorem}[Lean, both maps]\label{thm:half}
+For each fixed seed the following four assertions are equivalent.
+\begin{enumerate}
+\item $L(n)=o(n)$.
+\item $2L(n)\le n$ for all sufficiently large $n$.
+\item $L(n)$ is bounded.
+\item Two states on the integer orbit coincide.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The first assertion implies the second. At any strict increase the
+\href{https://crypto.stanford.edu/~mironov/cs359/massey.pdf#page=3}
+{Berlekamp--Massey update rule} gives
+\[
+ L(n)+L(n+1)=n+1 .
+\]
+Both orders cannot be at most half their respective lengths.
+Thus the second assertion implies the third. A fixed order bound $r$
+also gives an order-$r$ recurrence at shorter orders by padding with
+zeros. Theorem \ref{thm:rec} now bounds every sufficiently late state
+by $2^{18r+5}$, forcing a repeat.
+
+Conversely suppose $y_i=y_j$ with $i<j$. For every $k\ge0$,
+$z_i b_{k+j}=z_j b_{k+i}$ since all later factors and digits agree.
+This gives order at most $j$ forever, proving the first assertion.
+\end{proof}
+
+\noindent
+For a nonrepeating orbit, $L(n)/n$ has liminf zero if and only if its
+limsup is one. Indeed, after any low order, the next strict increase
+has new order equal to the new length minus the old order. Conversely,
+trace an order close to the full length back to its most recent jump.
+The preceding order was a vanishing fraction of that jump length.
+
+Such low points would be widely separated. For any fixed positive
+integer $D$, if every sufficiently late $[N,DN]$ contains $m$ with
+$L(m)\le m/(2D)$, monotonicity gives $L(N)\le N/2$. This already
+forces repetition. In contrast, every sequence has at least one point
+with $2L(m)\le m$ in each $[N,2N]$. Otherwise the order cannot increase
+in that interval and it starts at most $N$.
+
+\newpage
+\section{A finite certificate for ordinary Collatz}
+\begin{theorem}[Lean, $T$]\label{thm:square}
+Let $x<2^w$. Any rational recurrence of order $r$ fitting a prefix of
+length
+\[
+ n\ \ge\ \max\{(r+1)^2,\ 16r+3+w\}
+\]
+predicts all subsequent weighted corrections with the same coefficients.
+The integer orbit eventually repeats.
+\end{theorem}
+
+\begin{proof}
+First assume $r>0$. Continue the sequence by its recurrence over
+$\mathbb Q$ and adjoin a coordinate $z$ with $z_0=1$,
+$z_{i+1}=6z_i-4b_i$. The vector
+$(z_i,b_i,\ldots,b_{i+r-1})$ evolves linearly in dimension $d=r+1$.
+Its first $d^2$ states satisfy $b_i(b_i-z_i)=0$.
+This test is linear on the $d^2$ pairwise products of coordinates,
+which themselves evolve linearly. A first failure at $k$ would make
+the first $k+1$ product vectors independent. For each $j\le k$, test
+after a further $k-j$ steps to separate vector $j$ from all its
+predecessors. Thus failure is impossible. The continuation has
+$b_i\in\{0,z_i\}$, $z_{i+1}/z_i\in\{6,2\}$ and $\ord(z_i)=i$.
+For $r=0$ use the all-zero continuation of $b$.
+
+It remains to recover the seed. Form $v_0=x$, $v_{i+1}=3v_i+b_i$
+on the continuation. The polynomial from page 2 annihilates $b$
+forever by propagation. Since the actual prefix is long enough,
+the divisibility argument of Lemma \ref{lem:relation} gives
+$(P(E)v)_0=0$, hence $P(E)v=0$ everywhere. Divide out roots at $3$
+as in that lemma, reapplying the finite argument at each division.
+The final polynomial gives $2^i\mid |P(3)|v_i$ for every $i$.
+
+A fixed multiplier can be removed. If $2^i\mid2K v_i$ for all $i$,
+use clock $i+1$ to obtain $2^i\mid K(3v_i+b_i)$, hence
+$2^i\mid K v_i$. Cancel odd factors directly. Now $2^{i+1}\mid v_{i+1}$
+selects exactly one of $0,z_i$ because $\ord(z_i)=i$. Starting at
+$x$, these are the actual $T$ choices forever. Apply
+Theorem \ref{thm:half}.
+\end{proof}
+
+\noindent
+Lean clears the common denominator at every linear step. The test is
+homogeneous, so this scaling preserves its zero set.
+
+\newpage
+\section{Upper bounds and a test of the quadratic length}
+Write $r=L(n)$ and $a=n-r$. For $T$, Lean proves the unconditional bound
+\[
+ n\le\max\{(a+1)^2,\ 16a+3+w\}.
+\]
+At a jump to order $r$ the previous order is $a$. If the length $n-1$
+had met both thresholds of Theorem \ref{thm:square} with that order,
+no jump could have occurred. Between jumps $a$ increases by one at
+each clock. For $n\ge 2(515+w)$ the resulting bounds are
+\[
+ L(n)\le n+1-\sqrt n,\qquad
+ L(n)>\sqrt n-1\quad\text{if the orbit never repeats}.
+\]
+The upper bound is still linear. The lower bound makes sublinear
+order along a subsequence a narrower target than it first appears.
+
+\textbf{Exact orders on known orbits.} If $t$ is the first entry
+into $\{1,2\}$, both machines have $L(n)=t+2$ for every $n\ge2t+3$.
+The recurrence $b_{i+2}=12b_i$ begins at $t$, with a discrepancy at
+$t-1$ if $t>0$. Comparing a proposed shorter recurrence on windows
+two clocks apart forces its oldest coefficient to vanish. Stripping
+off the transient this way leaves an alternating zero and nonzero
+sequence, which needs order two. For seed 27, Lean verifies order 71
+from length 141 on $T$, and 49 from length 97 on $G$.
+
+\textbf{Why checking the Boolean rule can take quadratic time.}
+For coprime $1<p<q$, put $e_j=[p\mid j+1]+[q\mid j+1]$ and define
+\[
+ (z_{3j},z_{3j+1},z_{3j+2})=24^j(1,2,4(1+2e_j)),
+ \qquad b_i=(6z_i-z_{i+1})/4 .
+\]
+Both sequences are killed by $(E^{3p}-24^p)(E^{3q}-24^q)$.
+Yet the Boolean test first fails at $3pq-2$, where the two pulses
+overlap. Until then these are legal bits, realizable by lifting a
+finite parity word. For $p=24,q=25$, the positive seed constructed
+by \code{CollatzOrderChecks.py} has 1798 bits. Its actual order jumps
+from 144 at length 1798 to 1655 at length 1799. The seed varies here,
+so this tests the local rule alone.
+
+\smallskip\noindent
+\textbf{Scope.} The order bounds and the two examples at 27 are
+formalized in Lean. The pulse construction is an algebraic example
+with exact computational checks. Whether every positive integer orbit
+repeats, or even has $\liminf L(n)/n=0$, remains open.
 \end{document}

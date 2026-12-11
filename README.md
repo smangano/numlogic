@@ -6,7 +6,7 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 
 ## Main results
 
-- [What a finite seed forces on a growing Collatz orbit](output/pdf/zero-tail-growth.pdf) proves a linear lower bound on recurrence order at exponentially high endpoints. A separate argument bounds the fraction of a nonrepeating orbit that can be covered by a fixed number of short-period stretches. Sustained exponential growth remains open. [TeX source](paper/zero-tail-growth.tex) · [Lean results and limits](#finite-seeds-and-exponential-growth)
+- [What a finite seed forces on a growing Collatz orbit](output/pdf/zero-tail-growth.pdf) shows that sublinear rational recurrence order is equivalent to eventual repetition. For ordinary Collatz, one prefix meeting an explicit square-root test certifies that its recurrence works forever. Whether every positive seed passes remains open. [TeX source](paper/zero-tail-growth.tex) · [Lean results and limits](#finite-seeds-and-exponential-growth)
 - [Minimum seeds and ternary histories](#minimum-seeds-and-ternary-histories) gives a growing seed bound for both surviving machines under a condition on prefix multipliers. A two-state correspondence covers an infinite family of long-gap blocks. The general bound still leaves cycles and fast growth open.
 - [Arithmetic rules near the Collatz map](output/pdf/nearby-tables.pdf) classifies the five rules within two units preserving binary refinement, gives an infinite family of five-cycles in finite truncations, and proves convergence for a family of one-unit changes. A separate paper proof establishes independence for some finite tables within one part per million of the shortcut. It uses simulation and leaves independence of the explicit simple rules open. [TeX source](paper/nearby-tables.tex) · [Verification](#arithmetic-rules-near-collatz)
 - [How close can a PA-independent machine come to Collatz?](output/pdf/pa-machines.pdf) gives three constructions assuming Peano arithmetic is consistent. One changes outputs by at most one on a set of density zero. Another preserves binary parity refinement. A third uses a fixed finite table on which PA can prove that every orbit repeats while universal arrival at 1 is independent. [TeX source](paper/pa-machines.tex) · [Lean results and assumptions](#independence-for-nearby-machines)
@@ -55,11 +55,36 @@ $$
  n<16r+3+w\quad\text{or}\quad y_n<2^{18r+5}.
 $$
 
-Thus $y_n\ge2^{\lfloor n/k\rfloor}$ implies $n<(18r+5)k+w$ for every positive integer $k$. The coefficients may change with $n$. Sublinear order along any unbounded subsequence of horizons excludes sustained exponential growth. **The missing implication is that every fixed positive seed admits such a subsequence, or some other restriction that prevents fast growth.** High order can persist well past the last input bit. For example, [Lean proves](CollatzRankExample.lean) that $x=2^{2k}-1$ on $T$ has order at least $2k$ through $3k$ clocks for $k>0$, with $y_i^3\ge x^3(9/8)^i$ throughout. The seed varies in this construction.
+Thus $y_n\ge2^{\lfloor n/k\rfloor}$ implies $n<(18r+5)k+w$ for every positive integer $k$. The coefficients may change with $n$. Sublinear order along any unbounded subsequence of horizons excludes sustained exponential growth. It remains open whether every positive seed admits such a subsequence. High order can persist well past the last input bit. For example, [Lean proves](CollatzRankExample.lean) that $x=2^{2k}-1$ on $T$ has order at least $2k$ through $3k$ clocks for $k>0$, with $y_i^3\ge x^3(9/8)^i$ throughout. The seed varies in this construction.
 
 **Outside Lean.** The [research note](output/pdf/zero-tail-growth.pdf) uses the Subspace Theorem to show that at most a fixed number of even inputs in $n$ steps forces $x\ge2^{(1-\epsilon)n}$ for each $\epsilon>0$ and large enough $n$. [Lean checks](CollatzSparseEvens.lean) the two-machine identity and the deductions from the explicit number-theoretic hypothesis `Separation`. Every fixed seed has a growing number of even inputs in $[a,2a)$. A separate paper proof covers arbitrary gaps between periodic intervals. On a nonrepeating orbit, a fixed number of disjoint periodic intervals with total period length $o(n)$ can cover at most $(1-1/\log_2 3)n+o(n)$ of the first $n$ parities. For constant-parity intervals the result permits repeated states, so the number of parity changes in $[a,2a)$ also tends to infinity.
 
 **An unresolved special case.** Require each aligned pair of consecutive odd gaps to be $(1,2)$ or $(2,1)$. At the pair boundaries write $w=(y+5)/2$ on $T$. [Lean checks the correspondence](CollatzBalancedPairs.lean) with $8w'=9w+e$, $e\in\{0,1\}$, including a realization on $G$. An infinite path would grow exponentially and every sum of at most seven $w_i$ would determine its index multiset. This forces $w_0\ge121464$ by counting, with no upper limit on the remaining candidates.
+
+### What a sublinear recurrence bound would prove
+
+Let $L(n)$ denote the **least** order of a homogeneous rational recurrence valid on the first $n$ terms of $b$. Coefficients can vary with $n$. For each seed of either map [Lean proves the equivalence](CollatzOrderDichotomy.lean)
+
+$$
+ L(n)=o(n)
+ \quad\Longleftrightarrow\quad 2L(n)\le n\ \text{eventually}
+ \quad\Longleftrightarrow\quad L(n)\ \text{is bounded}
+ \quad\Longleftrightarrow\quad \exists i<j,\ y_i=y_j.
+$$
+
+The [Berlekamp–Massey jump rule](https://crypto.stanford.edu/~mironov/cs359/massey.pdf#page=3) gives $L(n)+L(n+1)=n+1$ whenever the order increases. Thus an eventual half-length bound freezes the order. The earlier endpoint estimate then bounds the orbit, forcing a repeat. Conversely, a repeat gives $z_i b_{k+j}=z_j b_{k+i}$ for every $k\ge0$. This rules out divergence if proved for every input, while permitting cycles other than $1,2$.
+
+**A single prefix can suffice for ordinary Collatz.** For $x<2^w$, [Lean proves](CollatzOrderBounds.lean) that an order-$r$ recurrence matching $n$ terms predicts the entire sequence with its original coefficients whenever
+
+$$
+ n\ge\max\{(r+1)^2,\ 16r+3+w\}.
+$$
+
+The extra coordinate $z$ obeys $z_{i+1}=6z_i-4b_i$. The Boolean condition $b_i(b_i-z_i)=0$ is linear in the pairwise products of the $r+1$ register coordinates. The quadratic length guarantees that this constraint continues forever. The second threshold uses the finite seed to recover every later bit of the actual orbit.
+
+For $n\ge2(515+w)$ every ordinary Collatz seed satisfies $L(n)\le n+1-\sqrt n$. A nonrepeating orbit also satisfies $L(n)>\sqrt n-1$. The upper bound remains linear. For either map, on a nonrepeating orbit, $\liminf L(n)/n=0$ is equivalent to $\limsup L(n)/n=1$. Sublinear order on a subsequence with bounded ratios of successive lengths would already force a repeat.
+
+**Exact checks.** If the orbit first enters $\{1,2\}$ at time $t$, [Lean proves](CollatzRepeatOrder.lean) $L(n)=t+2$ for every $n\ge2t+3$. For [seed 27](CollatzOrderExamples.lean) this gives 71 from length 141 on $T$ and 49 from length 97 on $G$. Run [the exact rational checks](CollatzOrderChecks.py) with `python3 -B CollatzOrderChecks.py`. The script also builds a family of finite words that delay the first failure of the Boolean test for quadratically many clocks in the register size. The seed changes with the word. See pages 8–10 of the [note](output/pdf/zero-tail-growth.pdf) for the proofs and the distinction between finite examples and a fixed input.
 
 ### Minimum seeds and ternary histories
 
@@ -266,6 +291,16 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 | [CollatzTernaryHistory.lean](CollatzTernaryHistory.lean) | Recovers ternary digits from gap histories and proves exact decoding for short Collatz gaps. |
 | [CollatzHankelBox.lean](CollatzHankelBox.lean) | Finds a small nonzero integer relation on a rectangular array and propagates it along a rational recurrence. |
 | [CollatzHankelGrowth.lean](CollatzHankelGrowth.lean) | Turns the dyadic divisibility of the scaled orbit into an endpoint bound and a linear lower bound on recurrence order. |
+| [CollatzOrderJump.lean](CollatzOrderJump.lean) | Proves the rational Berlekamp–Massey jump rule, extension with fixed coefficients and the consequences of an eventual half-length bound. |
+| [CollatzRepeatOrder.lean](CollatzRepeatOrder.lean) | Converts an orbit repeat to a recurrence and proves the exact eventual order for trajectories entering the usual cycle. |
+| [CollatzOrderDichotomy.lean](CollatzOrderDichotomy.lean) | Equates sublinear order with orbit repetition and characterizes low-order subsequences through later jumps. |
+| [CollatzSpanBound.lean](CollatzSpanBound.lean) | Proves a dimension bound by integer elimination for vectors separated by linear forms. |
+| [CollatzQuadratic.lean](CollatzQuadratic.lean) | Proves that a homogeneous Boolean identity on two coordinates of a linear system propagates after a quadratic number of tests. |
+| [CollatzLinearContinuation.lean](CollatzLinearContinuation.lean) | Extends a finite recurrence to an infinite sequence obeying the two allowed ordinary Collatz corrections. |
+| [CollatzBitRealize.lean](CollatzBitRealize.lean) | Removes a fixed multiplier from dyadic tests and proves the tests uniquely select the ordinary Collatz trajectory. |
+| [CollatzIntegerRigidity.lean](CollatzIntegerRigidity.lean) | Identifies a legal recurrent continuation with the actual integer orbit via a small polynomial relation. |
+| [CollatzOrderBounds.lean](CollatzOrderBounds.lean) | Certifies repetition from a single prefix, bounds both ends of the order range and proves a half-order point exists in each doubling interval. |
+| [CollatzOrderExamples.lean](CollatzOrderExamples.lean) | Checks first entry and derives the exact eventual order for seed 27 under both rules. |
 | [CollatzRankExample.lean](CollatzRankExample.lean) | Proves an exponential lower envelope and high recurrence order for finite Mersenne prefixes. |
 | [CollatzSparseEvens.lean](CollatzSparseEvens.lean) | Expands the shifted orbit into a positive sum. Deduces superlogarithmic growth of the even count from an explicit Diophantine hypothesis. |
 | [CollatzBalancedPairs.lean](CollatzBalancedPairs.lean) | Realizes a two-digit base-9/8 rule on both maps and proves uniqueness of sums of up to seven terms on an infinite path. |
@@ -350,6 +385,9 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzSparseMachine CollatzIndependence CollatzTwoUnit CollatzReturnDensity \
     CollatzShortConjugacy CollatzPairedCollision CollatzTernaryHistory \
     CollatzHankelBox CollatzHankelGrowth CollatzRankExample \
+    CollatzOrderJump CollatzRepeatOrder CollatzOrderDichotomy \
+    CollatzSpanBound CollatzQuadratic CollatzLinearContinuation \
+    CollatzBitRealize CollatzIntegerRigidity CollatzOrderBounds CollatzOrderExamples \
     CollatzSparseEvens CollatzBalancedPairs \
     CollatzGapLanguage CollatzGapCorrection CollatzSeedBound CollatzGapWeight \
     CollatzGapOccupancy CollatzBalancedGaps CollatzMinimumSeed \
@@ -403,6 +441,7 @@ The Python scripts use the standard library. For example, `python3 -B CollatzPar
 | [CollatzCrestClocks.py](CollatzCrestClocks.py) | Reproduces the clock bounds and longest common parity words, checks the logarithmic inequalities using rational arithmetic, and scans the 55% criterion. Run `python3 -B CollatzCrestClocks.py --budget-limit 10000` for the full range in the note. |
 | [CollatzMersenneShadowSearch.py](CollatzMersenneShadowSearch.py) | Searches for modular mergers, secondary continuations, and nested or expanding return patterns after a rational reference prefix. Run it without arguments for its usage. |
 | [CollatzMersenneShellSearch.py](CollatzMersenneShellSearch.py) | Lifts exact valuation classes, checks finite absorption bounds, and replays a fixed gap-two example. An optional integer argument sets a finite odd-exponent verification limit. |
+| [CollatzOrderChecks.py](CollatzOrderChecks.py) | Computes exact rational recurrence orders with integer arithmetic, checks the first-entry formula and tests delayed failures of the Boolean constraint. |
 | [CollatzGrowthChecks.py](CollatzGrowthChecks.py) | Checks the weighted and shifted identities on both machines, certifies Hankel ranks for seed 27 modulo 1009 and constructs all 4,096 words of 12 aligned gap pairs. |
 | [CollatzNearbyChecks.py](CollatzNearbyChecks.py) | Run `python3 -B CollatzNearbyChecks.py` to reproduce both million-input scans and the first six predicted five-cycles. |
 | [CollatzRefinementCertificates.csv](CollatzRefinementCertificates.csv) | Saved table of 810 refinement certificates with parameters, source and target values, parity words, and affine offsets. |

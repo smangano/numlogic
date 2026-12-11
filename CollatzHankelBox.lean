@@ -156,7 +156,8 @@ def Recurs (b : Nat → Nat) (r n : Nat) : Prop :=
   ∃ (q : Int) (c : List Int), q ≠ 0 ∧ c.length = r ∧
     ∀ i, i+r < n → q * (b (i+r) : Int) = dot c (fun j => b (i+j))
 
-private def lin : List Int → (Nat → Int) → Int
+/-- Signed dot product for intermediate row and column evaluations. -/
+def lin : List Int → (Nat → Int) → Int
   | [], _ => 0
   | c :: cs, f => c * f 0 + lin cs (fun j => f (j+1))
 
@@ -169,7 +170,7 @@ private theorem lin_zero (p : List Int) (g : Nat → Int)
     rw [lin, h 0 (by omega), ih _ (fun j hj => h _ (by omega))]
     simp
 
-private theorem lin_scale (p : List Int) (a : Int) (f : Nat → Nat) (g : Nat → Int)
+theorem lin_scale (p : List Int) (a : Int) (f : Nat → Nat) (g : Nat → Int)
     (h : ∀ j < p.length, g j = a * (f j : Int)) :
     lin p g = a * dot p f := by
   induction p generalizing f g with
@@ -188,7 +189,7 @@ private theorem lin_add (p : List Int) (a : Int) (f : Nat → Nat) (g : Nat → 
       ih (fun j => f (j+1)) (fun j => g (j+1))]
     omega
 
-private theorem commute (p c : List Int) (g : Nat → Nat → Nat) :
+theorem commute (p c : List Int) (g : Nat → Nat → Nat) :
     lin p (fun j => dot c (g j)) = lin c (fun k => dot p (fun j => g j k)) := by
   induction p generalizing g with
   | nil => exact (lin_zero c _ (fun _ _ => rfl)).symm
