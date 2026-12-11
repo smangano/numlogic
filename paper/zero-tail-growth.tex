@@ -1,0 +1,383 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=0.95in,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\def\ps@research{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\small Collatz trajectories \enspace / \enspace Finite seeds and growth\hfil\thepage}
+\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{research}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\lgx}{\log_2}
+\newcommand{\ord}{v_2}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\repo}{https://github.com/smangano/numlogic}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.10}
+\raggedbottom
+\hypersetup{pdftitle={What a finite seed forces on a growing Collatz orbit},
+pdfauthor={Salvatore R. Mangano and Codex}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries What a finite seed forces on a\\[3pt] growing Collatz orbit\par}
+\medskip
+Salvatore R. Mangano \quad and \quad Codex\\[2pt]
+{\small Research note for review \enspace / \enspace 11 December 2026}
+\end{center}
+
+\noindent
+An integer has only finitely many nonzero binary digits. Could that
+alone prevent its Collatz orbit from growing exponentially? We obtain
+three restrictions on such growth. The possibility of a sufficiently
+irregular growing orbit remains open.
+
+Write $y_0=x>0$, $y_{i+1}=F(y_i)$. Both maps halve an even input.
+For odd $y$, $T(y)=(3y+1)/2$. The second map $G$ replaces $1$ by $5$
+when $y\equiv3\bmod4$. All clocks in this note are shortcut clocks.
+Sustained growth means $y_n\ge 2^{\lfloor n/k\rfloor}$ eventually
+for some positive integer $k$. This allows any fixed positive
+exponential rate.
+
+\section{What the zero tail buys}
+Let $s_i$ count odd inputs before clock $i$. Set $c_i=0$ on even
+inputs and use the actual additive numerator $1$ or $5$ on odd inputs.
+Define
+\[
+ z_i=2^i3^{i-s_i},\qquad v_i=z_i y_i,\qquad b_i=z_i c_i.
+\]
+Then $v_{i+1}=3v_i+b_i$, $2^i\mid v_i$, and $z_{i+1}/z_i$ is $2$ or $6$.
+The sequence $b$ records the weighted corrections. Its order $r$ on a
+prefix of length $n$ is the least $r$ for which each $b_{i+r}$,
+$i+r<n$, is the same rational linear combination of the preceding
+$r$ entries. The coefficients may change with $n$.
+
+\begin{theorem}[Lean, both maps]\label{thm:rec}
+If $x<2^w$ and the prefix admits order $r$, then
+\[
+ n<16r+3+w \qquad\text{or}\qquad y_n<2^{18r+5}.
+\]
+In particular, $y_n\ge 2^{\lfloor n/k\rfloor}$ implies
+$n<(18r+5)k+w$. Even one high endpoint costs linear order.
+\end{theorem}
+
+\noindent
+The useful distinction is between a \emph{fixed} finite input and a
+sequence of larger inputs. For a fixed $x$, the term $w/n$ tends to
+zero. Taking larger seeds as $n$ grows can keep this term large.
+For example, the Mersenne starts on page 6 sustain an exponential
+lower bound for half again as many clocks as their bit length.
+
+The proof on page 2 uses the same integer $x$ at every precision.
+Pages 3--6 apply the Subspace Theorem to sparse even steps and to
+disjoint periodic stretches. Pages 6--7 test their limits and give a two-digit growth problem shared by both machines.
+The \href{\repo}{project repository} contains the proofs and checks.
+
+\newpage
+\section{Divisibility at one end and size at the other}
+For an integer polynomial $P=\sum p_j X^j$ use
+$W(P)=\sum |p_j|6^j$ and write $E$ for the forward shift.
+
+\begin{lemma}\label{lem:relation}
+Suppose $P\ne0$, $(P(E)b)_i=0$ for $0\le i<N$, and
+$W(P)x<2^N$. Then $3y_N\le5W(P)$.
+\end{lemma}
+\begin{proof}
+Put $A_i=(P(E)v)_i$. On this interval $A_{i+1}=3A_i$.
+Every $v_{N+j}$ is divisible by $2^N$, so $2^N\mid 3^N A_0$ and
+$2^N\mid A_0$. Since $c_i\le3y_i$, we have $v_j\le6^jx$.
+Thus $|A_0|\le W(P)x<2^N$, forcing $A_i=0$ through $N$.
+
+Write $P=P(3)+(X-3)Q$. Synthetic division gives
+\[
+ |P(3)|+3W(Q)\le W(P).
+\]
+Indeed, for $P=p_0+XR$ the quotient is $R(3)+XQ_R$, where
+$Q_R$ is the quotient for $R$. The estimate follows by induction.
+At clock $N$,
+\[
+ 0=P(3)v_N+(Q(E)b)_N,\qquad |(Q(E)b)_N|\le5z_N W(Q).
+\]
+If $P(3)\ne0$ this proves the claim. Otherwise $Q\ne0$ and
+$(Q(E)b)_i=A_i=0$ through $N$. Repeat with strictly smaller weight.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:rec}]
+Assume $n\ge16r+3+w$. Set $N=n-2r$, $m=2r+1$, $B=5\cdot6^{2r}$
+and $H=mB+1$. Divide each of the first $r$ rows of
+$(b_{i+j})_{0\le i<N,\,0\le j<m}$ by $z_i$. The entries are integers
+in $[0,B]$. Each row takes at most $H^2$ values on
+$\{0,\ldots,H\}^m$ since $mBH<H^2$. As $(H+1)^m>H^{2r}$, two
+vectors agree on every row. Their difference gives a nonzero $P$
+with $W(P)\le6^{2r}mH\le2^{14r+3}$, using $m\le3^r$.
+
+The row evaluations before division obey the given recurrence by
+linearity, so vanishing on the first $r$ propagates through all $N$
+rows. Also $W(P)x<2^N$. Lemma \ref{lem:relation} bounds $y_N$,
+and $y_n\le4^{2r}y_N$ gives the stated bound. The last implication
+follows by comparing exponents.
+\end{proof}
+
+\noindent
+\textbf{Formal scope.} \code{CollatzHankelBox.lean} proves the counting
+and propagation steps.\\
+The module \code{CollatzHankelGrowth.lean} proves the
+inequalities and excludes sustained growth if $r/n$ has liminf zero.
+
+\newpage
+\section{How rarely can an even input occur?}
+Use $Y(y)=y+1$ for $T$. For $G$ use $y+5$ on odd inputs and $y+7$
+on even inputs. This change makes every odd step homogeneous. With
+$Y_i=Y(y_i)$ the four residue classes give
+\[
+ 2Y_{i+1}=\begin{cases}
+ 3Y_i & y_i\text{ odd},\\
+ Y_i+d_i & y_i\text{ even},
+ \end{cases}
+\]
+where $d_i=1$ for $T$, and $d_i=7$ or $3$ for $G$ according as
+$y_i\equiv0$ or $2\bmod4$. In particular $Y_n\le(3/2)^nY_0$ and
+\[
+ 2^nY_n=3^{s_n}Y_0+\sum_{\substack{0\le i<n\\ y_i\ \mathrm{even}}}
+ d_i2^i3^{s_n-s_i}.
+\]
+
+For example, from $159$ on $T$ the sole even input among the first
+ten is $1214$ at clock 5. The identity reads
+$2^{10}\cdot3078=3^9\cdot160+2^5\cdot3^4$.
+
+\begin{theorem}[Paper proof]\label{thm:sparse}
+Fix $L$ and $\epsilon>0$. Uniformly over positive seeds with at most
+$L$ even inputs in the first $n$ clocks, $x\ge2^{(1-\epsilon)n}$
+for sufficiently large $n$. For each fixed seed the number of even
+inputs in $[a,2a)$ tends to infinity. Their prefix count divided by
+$\lgx n$ tends to infinity as well.
+\end{theorem}
+\begin{proof}
+We prove the more general input \code{Separation} of
+\code{CollatzSparseEvens.lean}. Let $U=3^sY$ and
+$V_j=d_j2^{i_j}3^{h_j}$, with $Y>0$ integral, exponents in $[0,n]$,
+$1\le d_j\le7$, and at most $L$ such terms. Suppose $2^n$ divides
+$U+\sum V_j$ but $Y<2^{(1-\eta)n}$ for fixed $\eta>0$ along an
+unbounded sequence of $n$. Fix the number of terms on a subsequence.
+
+Apply the Subspace Theorem as on page 4. At 2 replace the $U$
+coordinate by the sum. The product is at most $Y7^L2^{-n}$, since
+powers of 2 and 3 cancel on the other coordinates. Hence a fixed
+rational dependence holds on a subsequence. Orient it to have
+nonpositive coefficient at $U$ and some positive coefficient elsewhere.
+Subtract the largest multiple keeping all sum coefficients nonnegative.
+This preserves the sum, keeps the coefficient of $U$ positive and
+removes at least one $V_j$. Explicitly, if the current weights are
+$a_j>0$ and the relation has coefficients $b_j$, subtract
+$\min_{b_j>0}a_j/b_j$ times the relation. The same product estimate
+holds on the remaining coordinates up to a fixed factor. With only $U$ left,
+$n\le\ord(Y)+O(1)$, a contradiction.
+
+Take $\eta<\epsilon$ to absorb $Y_0-x\le7$. At clock $a$, $Y_a$
+is eventually below $2^{3a/4}$. Apply the result with exponent $3/4$
+to the next $a$ steps. Summing over disjoint dyadic intervals proves
+the final assertion.
+\end{proof}
+
+\newpage
+\section{How much of an orbit can be periodic?}
+We use \href{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}
+{Schlickewei's Subspace Theorem, in Evertse's notes, Theorem 1.1}.
+In dimension $d\ge2$, take $d$ independent rational forms at each
+of $\infty,2,3$. Integer vectors of height $H=\max |x_j|$ for which
+the product of all local absolute values of these forms is
+$\le H^{-\delta}$, $\delta>0$, lie in finitely many proper rational
+subspaces. Dividing out a common factor $h$ only decreases the product,
+by the factor $(h|h|_2|h|_3)^d\ge1$, and does not increase the height.
+In both applications $H\le2^{O(n)}$, so an exponentially small product
+suffices. The resulting cutoffs are ineffective.
+
+\begin{theorem}[Paper proof]\label{thm:marks}
+For either map take a segment of $n$ clocks from $x$ with pairwise
+distinct states. Mark at most a fixed number of disjoint intervals on
+which the parity sequence is periodic. Allow the periods to vary, with
+their sum $o(n)$. Write $R$ for the total marked length and
+$\rho=\lgx(3/2)$. Then
+\[
+ R\le\lgx x+\rho(n-R)+o(n).
+\]
+This also holds with repeated states if all the marked intervals have
+constant parity.
+\end{theorem}
+
+\noindent
+For a fixed seed without repeats, this allows at most
+$\rho/(1+\rho)=0.36907\ldots$ of a long prefix. Applied to a segment
+$[a,2a)$, the upper fraction is $2\rho/(1+\rho)=0.73814\ldots$ since
+$\lgx y_a\le\rho a+O_x(1)$. Marking every constant run shows that even
+a bounded number of parity changes forces $x\ge2^{n-o(n)}$. In
+particular the parity changes in $[a,2a)$ tend to infinity for
+\emph{every} fixed seed.
+
+\subsection*{Rational periodic orbits}
+Extend each period of length $p$ indefinitely. It determines a rational
+orbit with odd denominators. Indeed, for $G$ an odd input uses $+5$
+exactly when the following input is odd. The prescribed branches over
+a period give $(3^h y+B)/2^p$ with $0\le B\le5\cdot3^p$ and fixed
+point $B/(2^p-3^h)$. The denominator is odd. At each cyclic rotation
+the same formula gives the corresponding state. These states satisfy
+the affine equations by composition. Reduction modulo 2 gives the
+prescribed parities, and reduction modulo 4 verifies the $G$ branch.
+The numerator and denominator have $O(p)$ bits at every phase.
+For example, the periodic all-odd word gives $-1$ on $T$ and $-5$
+on $G$. An all-even word gives zero. In these cases a positive
+integer can agree with the reference orbit only for finitely many
+initial parity decisions.
+
+\newpage
+\section{Proof of Theorem \ref{thm:marks}}
+On rationals with odd denominator the valuation of the difference of
+two distinct states equals the length of their common parity prefix.
+Indeed, while the parities agree, a step decreases the valuation by one.
+If the two odd offsets differ for $G$, the input difference has valuation
+one and the offsets differ by four. This gives the same conclusion.
+
+Suppose the bound fails by $\delta n$ on a subsequence. Fix the number
+of intervals and pass to limits of their lengths divided by $n$. Discard
+the intervals of length $o(n)$, losing $o(n)$ in the inequality. The
+remaining marks $[u_i,v_i)$, $1\le i\le m$, have lengths $\Omega(n)$.
+Crop the trailing gap, writing $l=v_m$. Set $u_0=v_0=0$ and use the
+constant zero orbit as reference at mark 0. Write $r_i$ for the rational
+periodic reference at $u_i$. Let $D$ be the product of the odd absolute
+denominators of these $r_i$, so $D=2^{o(n)}$. Define
+\[
+ A_i=2^{u_i}3^{s_l-s_{u_i}}D(y_{u_i}-r_i),\qquad
+ V_i=A_{i+1}-A_i\quad(0\le i<m).
+\]
+These are integers. No $A_i$ vanishes, since equality with the reference
+would give a repeated state within the mark. For constant parity the
+references are $0$ and either $-1$ or $-5$, so positivity suffices.
+Put $d_i=\ord(A_i)\ge v_i$.
+
+If $d_i\ge u_{i+1}+\tau_n$ for a suitable $\tau_n=o(n)$, the propagated
+reference and the next reference share at least $\tau_n$ parities
+starting at $u_{i+1}$. Choose $\tau_n$ greater than the bit length of
+every cross-multiplied difference of reference states, plus two.
+Indeed their difference has odd denominator and a numerator
+divisible by $2^{\tau_n}$, hence is zero. Through the intervening steps the
+actual and reference offsets agree, since the following parity agrees
+too. Thus $V_i=0$. Otherwise $d_i<u_{i+1}+\tau_n<d_{i+1}$, so
+$\ord(V_i)=d_i$. The nonzero $V_i$ therefore have valuations separated
+from one another and from $d_m$ by $\Omega(n)$.
+
+Put $g_i=u_{i+1}-v_i$. On $[u_i,v_i-1)$ the offsets agree. In the
+remaining $g_i+1$ steps the cleared affine constant has size at most
+$5\cdot3^{g_i+1}$. Consequently
+\[
+ V_i=2^{\max(0,v_i-1)}3^{s_l-s_{u_{i+1}}} C_i,
+ \qquad |C_i|\le 3^{g_i}2^{o(n)}.
+\]
+In detail, put $t=\max(0,v_i-1)$, $q=u_{i+1}-t$, and write the
+actual $q$ steps as $(3^h y+B)/2^q$. If $r'_i$ is the reference at
+$t$, subtraction gives
+\[
+ C_i=D(3^h r'_i+B-2^q r_{i+1}).
+\]
+This is integral since each reference denominator at a later phase
+divides its initial odd denominator. Also $q\le g_i+1$, $h\le q$
+and $B\le 5\sum_{j<q}2^j3^{q-1-j}\le5\cdot3^q$.
+
+\newpage
+\section*{Finishing the divisibility argument}
+Use the coordinates $A_0$ and the nonzero $V_i$. At 2 replace $A_0$
+by their total $A_m$. Elsewhere use coordinate forms. The local product
+is at most
+\[
+ xD\,2^{-l}\prod_i 3^{g_i}2^{o(n)}
+ =2^{\lgx x-R+\rho\sum_i g_i+o(n)}.
+\]
+Here $l=R+\sum_i g_i$ for the retained marks. This is exponentially
+small by the assumed violation. Since $\lgx x=O(n)$, the height is
+$2^{O(n)}$. In dimension one the product formula already contradicts
+this estimate. Otherwise a fixed nontrivial integer relation holds on
+a subsequence. Substitute $A_0=A_m-\sum V_i$ in that relation. The
+nonzero terms have distinct valuations for large $n$, even after
+multiplication by the fixed coefficients. A sum with a unique smallest
+valuation cannot vanish. This proves Theorem \ref{thm:marks}.
+\hfill$\square$
+
+\section{Two tests of the remaining gap}
+\textbf{High order occurs after the seed bits end.} For $T$ at
+$x=2^{2k}-1$ the first $2k$ terms of $b$ equal $2^i$ and the next is
+zero. A recurrence of smaller order would have to continue the doubling
+at that step. Yet $y_i^3\ge x^3(9/8)^i$ through $3k$ clocks, since
+$s_i\ge\min(i,2k)$. The seed varies here. For the single seed 27,
+the first $54$ clocks of $T$ and $34$ of $G$ both have $3s_i\ge2i$
+at every prefix. The square matrices $(b_{i+j})_{0\le i,j<r}$ with
+$r=27,17$ have determinants $528,532$ modulo $1009$, respectively.
+Thus even a five-bit seed can support high order well past five clocks.
+
+\textbf{Exact exponential subcase.} On $T$ pair consecutive odd-to-odd
+gaps, choosing $(1,2)$ or $(2,1)$ for every pair. At pair boundaries
+put $w=(y+5)/2$. Direct substitution gives
+\[
+ 8w'=9w+e,\qquad e\in\{0,1\},\qquad
+ w\bmod8\in\{0,7\},\qquad w'=\lceil9w/8\rceil .
+\]
+Conversely every such path with $w_0\ge3$ gives both a $T$ orbit and
+a $G$ orbit from $3y_0-2$ at the same three-clock boundaries.
+An infinite path grows by at least $9/8$ per pair in $w$. Whether
+one exists is unresolved. The base-$9/8$ minimal-word normality
+conjecture of \href{https://arxiv.org/abs/2510.11723}{Andrieu, Eliahou
+and Vivion} would exclude it, since these digits omit $2$ through $7$.
+
+\newpage
+\section{An additive restriction and the scope of the proofs}
+On an infinite path of the last section, sums of at most seven $w_i$
+determine the multiset of indices uniquely. Indeed, reduce an equality
+of two sums modulo 8 using $8w_{i+1}=9w_i+e_i$. The digit sums on
+both sides agree modulo 8 and both lie between 0 and 7. Thus they
+agree exactly and the original equality persists under every shift.
+
+For fixed $i$, the recurrence gives
+\[
+ 9^i w_t\le8^i w_{t+i}\le9^i(w_t+1)-8^i .
+\]
+Divide the shifted equality by $w_t$ and send $t$ to infinity.
+The sums of $(9/8)^i$ agree. After canceling common indices, clear
+denominators by $8^m$ for the largest remaining index $m$. Modulo 8
+only the contributions of that index survive. Its multiplicity between
+one and seven gives a contradiction. Lean uses the same bounds at a
+sufficiently large finite shift.
+
+Taking indices $0,\ldots,55$ gives $\binom{63}{7}$ distinct sums
+including the empty one. They lie in $[0,7w_{55}]$. Thus
+\[
+ w_0\ge (8/9)^{55}\frac{\binom{63}{7}+6}{7}-1,
+ \qquad w_0\ge121464,\qquad y_0\ge242923 .
+\]
+This fixed cutoff leaves open arbitrarily large starts.
+
+\subsection*{Proof status and related work}
+\raggedright
+\code{CollatzBalancedPairs.lean} checks the pair correspondence,
+growth and uniqueness of sums. The Mersenne proof is in
+\code{CollatzRankExample.lean}. The last count and the modular
+determinants are reproduced by \code{CollatzGrowthChecks.py}.
+\code{CollatzSparseEvens.lean} checks the expansion and the deductions
+from \code{Separation}. The proof of that input and the periodic
+interval theorem are mathematical arguments for review outside Lean.
+
+\href{https://arxiv.org/abs/2306.15284}{Rozier, Theorem 2.1}, derives
+the one-even bound for $T$ under $abc$. The argument here uses the
+Subspace Theorem. Theorem 2 of
+\href{https://rstation.ai/problems/collatz/papers/15}{Lyapunov Weaver's
+online manuscript on periodic dictionaries} also leads to the
+bounded-even exponent for $T$, by charging each gap longer than one.
+A \href{https://rstation.ai/problems/collatz/papers/106}{second manuscript}
+studies recurrences for actual states. Our finite bound concerns weighted
+corrections. We make no priority claim.
+
+\textbf{Open step.} A positive rate can coexist with frequent parity
+changes and high recurrence order at finite horizons. To rule out sustained growth one still needs to show why every fixed positive seed must eventually violate a necessary condition.
+\end{document}
