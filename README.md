@@ -2,6 +2,8 @@
 
 Research on the binary structure of Collatz iteration. The Mathematica notebooks develop Boolean formulas for fixed-width transitions and explore what happens when another input bit is added. The Lean modules formalize parity lifting, finite descent and merger certificates, and obstructions to bounded merger searches. The Wolfram Language, Python and C++ programs reproduce exact-arithmetic experiments.
 
+For an illustrated history of the project, from the first Mathematica experiments to the five-row criterion, see [From Binary Digits to Five Pascal Rows (PDF)](output/pdf/collatz-research-history.pdf). It includes worked examples, a glossary, and references to prior research.
+
 The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)/2$ on odd inputs. One shortcut step combines an ordinary odd step with its forced division by two. Some notebooks use other clocks or compress longer runs of even steps, so check the local map before comparing stopping times. The Collatz conjecture remains open. Notebook titles containing “proof” refer to exploratory arguments, conjectures, or claims at particular widths.
 
 ## Main results
