@@ -1,0 +1,369 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\def\ps@research{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\small Collatz machines \enspace / \enspace Independence from PA\hfil\thepage}
+\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{research}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PA}{\mathrm{PA}}
+\newcommand{\bad}{\mathrm{Bad}}
+\newcommand{\prf}{\mathrm{Prf}}
+\newcommand{\bits}{\ell}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\git}[2]{\href{https://github.com/smangano/numlogic/blob/main/#1.lean}{\texttt{#2}}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\hypersetup{pdftitle={How close can a PA-independent machine come to Collatz?},
+pdfauthor={Salvatore R. Mangano and Codex}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries How close can a PA-independent machine\\[3pt] come to Collatz?\par}
+\medskip
+Salvatore R. Mangano \quad and \quad Codex\\[2pt]
+{\small Research note for review \enspace / \enspace 11 December 2026}
+\end{center}
+
+\noindent
+Write $T(n)=n/2$ on even inputs and $T(n)=(3n+1)/2$ on odd inputs.
+For a map $F$ on natural numbers, let $H(F)$ say that every positive
+integer eventually reaches 1. Time zero is allowed. Independence means
+that Peano arithmetic (PA) proves neither the stated sentence nor its
+negation. We assume that PA is consistent.
+
+\begin{theorem}
+Each of the following requirements can be met by a machine whose
+universal termination sentence is true and independent of PA. All three
+machines keep exact halving and the cycle $1,2$.
+\begin{enumerate}
+\item On odd inputs the output is $(3n+1)/2$ or $(3n-1)/2$. The set
+of changed inputs has natural density zero. Every $n>0$ reaches 1
+within $2n\bits(n)$ steps, where $\bits(n)=1+\lfloor\log_2 n\rfloor$.
+\item The next input bit flips exactly the next parity decision and
+preserves every earlier decision. The machine agrees with $T$ on
+thirteen out of sixteen residue classes modulo 16.
+\item For any prescribed $\varepsilon>0$, a single finite table of
+affine formulas suffices. The machine agrees with $T$ outside residue
+classes of combined density less than $\varepsilon$. PA proves that
+every positive orbit eventually repeats. Whether every positive cycle
+contains 1 is independent of PA.
+\end{enumerate}
+\end{theorem}
+
+\noindent
+These are separate constructions. The first two put a bounded
+proof check in the definition of a step. The third performs individual
+register instructions using a fixed table. Section 5 proves two limits
+on combining the requirements.
+
+\paragraph{What this says about Collatz.}
+No independence or convergence claim for $T$ follows. The precise
+description of the machine matters. Two programs can compute the
+same function on all standard inputs even though PA cannot prove their
+equivalence. In the first construction, removing the proof check gives
+a program whose termination PA can prove. In the third construction the
+program actually carries out the checking computation on encoded inputs.
+
+\paragraph{Verification.}
+The Lean development checks the arithmetic reductions, two rigidity
+results and an abstract Rosser argument. The specialization to PA and
+compilation of a proof checker to a register program are mathematical
+arguments in this note. Section 6 lists the exact boundary.
+
+\newpage
+\section{A finite test with an independent universal closure}
+
+Fix conventional primitive recursive Gödel coding, with
+$\prf(p,S)$ the PA proof checker for the sentence with code $S$.
+By the diagonal lemma choose a Rosser sentence $R$ such that
+\[
+ \PA\vdash R\ \longleftrightarrow\
+ \forall p\,\big(\prf(p,\ulcorner R\urcorner)\ \longrightarrow\
+ \exists q\le p\ \prf(q,\ulcorner\neg R\urcorner)\big).
+\]
+Let $\bad(p)$ say that $p$ passes the first check and that every
+check in the bounded search on the right fails. Put
+$A=\forall p\,\neg\bad(p)$. All the tests at fixed $p$ are finite.
+
+For completeness, suppose there were a proof of $R$ numbered $p$.
+Consistency excludes all proofs of $\neg R$, in particular the finitely
+many candidates through $p$. PA verifies these finite facts and the
+proof at $p$, giving a contradiction to $R$. Conversely, given a proof
+of $\neg R$ numbered $q$, PA can verify that no number below $q$ proves
+$R$. For every number at least $q$, the same $q$ witnesses the required
+implication. This gives a PA proof of $R$, another contradiction.
+Thus $R$ and $A$ are independent, and $A$ is true because no standard
+number proves $R$. This is the usual Rosser argument [1].
+
+For each construction we prove the equivalence to $A$ by elementary
+arithmetic inside PA, treating the finite checker as a primitive recursive
+predicate. Consistency is used externally to conclude truth and
+independence. No step asks PA to prove its own consistency.
+
+\section{Changing the output by at most one}
+
+For odd $n>1$, two adjacent candidates $T(n)$ and $T(n)-1$ have
+opposite parity. Define $F$ by the following ordered rules, with
+$b(n)=2\bits(n)$ for $n>0$.
+\begin{enumerate}
+\item Keep $T$ on even inputs and at 1.
+\item If $\bad(p)$ holds for some $p\le\bits(n)$, choose the odd candidate.
+\item Otherwise, if $T^j(n)<n$ for some $j\le b(n)$, keep $T(n)$.
+\item In the remaining case choose the even candidate.
+\end{enumerate}
+
+For example, with the checker clear, the ordinary orbit from 7 first
+descends on step 7. The budget is 6. The machine sends 7 to 10,
+then to 5. It leaves the step $5\mapsto8$ unchanged.
+
+If $\bad(p)$ holds, start at any odd $n>1$ with $\bits(n)\ge p$.
+Both candidates exceed $n$. The machine stays odd, the bit length
+never decreases, and the same witness remains available forever.
+This proves $H(F)\Rightarrow A$ in PA.
+
+\newpage
+\subsection*{Why a local lookahead suffices}
+
+Assume $A$. If the last rule applies at $n>1$, the next halving
+gives a value at most $(3n+1)/4<n$. If a descent under $T$ is
+certified, follow the ordinary orbit up to its first drop below $n$.
+At each preceding value $y\ge n$ the same endpoint is smaller than
+$y$, and the remaining time is at most $b(n)\le b(y)$. Thus $F$
+follows every step of the certificate. Even inputs descend immediately.
+
+Strong induction now gives the bound $n b(n)$ on the time to 1.
+Every drop costs at most $b(n)$ steps and subsequent budgets can
+only decrease when measured at the successively smaller starting values.
+This proves in PA that $A$ implies the bounded assertion, which in turn
+implies $H(F)$. Both termination sentences are therefore independent.
+
+\paragraph{The Boolean machines at width $w$.}
+For $w\ge2$ the single input $2^w-1$ can reach 1 only if every
+code through $w$ is clear. Conversely, clearing all codes through
+$3w$ suffices for every positive input below $2^w$. Indeed a step
+increases bit length by at most one, and the first drop takes at most
+$2w$ steps under those checks. Induction restarts the argument at
+a smaller input. Each fixed width therefore has a finite PA proof.
+
+\paragraph{The $7/13$ question.}
+Let $s_j$ count odd inputs before step $j$ under $F$. If 1 is reached
+at $t$, append $6t+1$ laps of $1,2$. At $j=13t+2$ we have
+$s_j\le7t+1$, so $13s_j\le7j$. A bad code instead gives an all-odd
+orbit. Thus universal $7/13$ return, with or without the bound
+$j\le26n\bits(n)+2$, is also PA-equivalent to $A$.
+
+\paragraph{Counting edits.}
+Put $Q=32^m$. Among the $a<Q$ at most $29^m$ have more than
+$3m$ odd inputs through $5m$ steps. Indeed, the weight
+$3^s2^{5m-s}$ sums to $5^{5m}$ by parity lifting, and each such
+input weighs at least $108^m$. The digit bound
+$T^{5m}(a)<3^s$ follows by induction on the input width [4].
+Consequently, outside the first $27^m$ inputs and the high-weight
+set, $T^{5m}(a)<27^m\le a$. Here $5m\le b(a)$ because $a\ge16^m$.
+Under $A$, at most $27^m+29^m$ inputs below $Q$ change. For
+$32^m\le N<32^{m+1}$, the fraction of edits below $N$ is at most
+$58(29/32)^m$, which tends to zero.
+
+\newpage
+\section{Keeping the binary refinement rule}
+
+A different baseline $B$ agrees with $T$ except for
+\[
+ B(n)=
+ \begin{cases}
+ (n-1)/2 & n\equiv7\pmod 8,\\
+ (n-1)/2+4 & n\equiv11\pmod {16}.
+ \end{cases}
+\]
+Both replacements immediately decrease $n$. A start $n>1$ congruent
+to 1 modulo 4 descends in two steps. The only remaining odd case
+is $n=16u+3$, whose next four states are
+$24u+5,36u+8,18u+4,9u+2$. Thus $B$ terminates by strong induction.
+
+For $k\ge0$ put $e=2k+3$ and $z_k=(2^{e+1}-1)/3$. An input is
+selected by $k$ if
+\[
+ 3n+1\equiv2^{e+1}\pmod {2^{e+2}}.
+\]
+At most one $k$ qualifies, and a search through the bit length of
+$3n+1$ suffices. If selected and $\bad(k)$ holds, add
+$2^e(z_k-1)$ to $B(n)$. Otherwise keep $B(n)$. All selected inputs
+are 1 modulo 4. In particular $z_k$ maps to $2^e z_k$, and $e$
+ordinary halvings close a cycle strictly above 1. For a test checker
+flagging code zero this reads $5\to40\to20\to10\to5$.
+If $A$ holds there is no change. This proves equivalence to $A$.
+
+\paragraph{Why the next bit still flips the next parity.}
+For this guarded map $F$, every $k\ge0$ and every $q$,
+\[
+ F(n+2^{k+1}q)\equiv F(n)+2^kq\pmod {2^{k+1}}.
+\]
+The baseline preserves the low three output bits of $T$. For higher
+precisions each branch is fixed by the low four input bits and has
+odd numerator slope. Each correction is divisible by $2^{e+2}$
+since $z_k\equiv1\bmod 4$. Thus it vanishes at precisions too low to
+decide its selection. At higher precisions its selection is unchanged.
+Iterating the congruence shows that adding $2^t$ preserves the first
+$t$ parities and flips parity $t$. Every finite parity word occurs.
+
+\paragraph{The exact baseline.}
+Using $T$ itself instead of $B$ leaves the selected seeds and traps
+intact. For the resulting program $F_T$, PA proves
+$H(F_T)\leftrightarrow H(T)\land A$. Under consistency, $F_T$ agrees
+with $T$ on every standard input and PA cannot prove $H(F_T)$.
+Nonrefutability needs a separate argument. The construction gives
+no independence result for the familiar two formulas defining $T$.
+
+\newpage
+\section{A fixed finite table with arbitrarily few exceptions}
+
+A residue table of period $d$ specifies $g(a+dq)=b_a+c_aq$ for
+$0\le a<d$ with nonnegative integer coefficients. Fix $m\ge1$,
+$w=5m$, $Q=2^w$ and $E(q)=1+Qq$. Call a residue $a<Q$ safe when
+some $T^t(a)<a$ with $t\le w$. For $n=a+Qq$ define
+\[
+ F(n)=\begin{cases}
+ T(n)& n\ \text{even},\\
+ 2E(g(q)) & a=1,\\
+ T(n)& a\ \text{safe and } n\ \text{odd},\\
+ 2E(q)&\text{otherwise}.
+ \end{cases}
+\]
+The order of these cases is part of the definition. Residue 1 is
+unsafe. The safety test is computed once for each of the $Q$ residues.
+If $g$ has period $d$ in the table sense, then $F$ has a table of
+period $Qd$. No search for a proof occurs in a single table lookup.
+
+\paragraph{Simulation.}
+We have $F^2(E(q))=E(g(q))$, and every intermediate state is even.
+If $g(0)=0$ then $1\to2\to1$. Every positive start eventually reaches
+some $E(q)$. Indeed, an altered branch enters the code class after
+halving. An even input decreases. For a safe residue, the ordinary
+descent lifts to every higher quotient because
+\[
+ T^t(a+Qq)=T^t(a)+3^{s_t(a)}2^{w-t}q,\qquad
+ 3^{s_t(a)}a\le 2^tT^t(a)<2^t a .
+\]
+Thus either a code intervenes, a modified branch intervenes, or the
+input decreases. Strong induction proves the claim. It follows that
+$H(F)$ is equivalent to every input of $g$ reaching zero. Repetition
+of every $g$-orbit likewise implies repetition of every positive
+$F$-orbit, independently of whether they reach their targets.
+
+\paragraph{Size of the exceptional set.}
+The count in Section 2 allows at most $27^m+29^m$ unsafe residues
+out of $32^m$. All disagreements lie above them, even when the table
+has the larger period $Qd$. For example, $m=50$ gives an upper bound
+below $0.75\%$. This is an existence construction. The size of the
+resulting table makes literal enumeration impractical.
+
+\paragraph{Source of the computation.}
+The all-input problem for generalized Collatz functions is known to
+be undecidable [2]. For independence of a particular sentence we need
+an additional argument. We build a terminating pass through a finite
+register program and allow it to restart only when it finds a bad code.
+
+\newpage
+\subsection*{Compiling the checker and controlling arbitrary entry}
+
+Choose $R$ before compilation. Hardwire the two sentence codes in
+$\bad$. The predicate is primitive recursive, so a finite bounded-loop
+program computes it [3]. Use a register for $p$ and finitely many
+scratch registers. Clear scratch before the distinguished test label.
+Preserve $p$ by copying it, restoring the original during the copy.
+After a clean result halt. After a bad result clear all scratch again
+and return to the same test label with $p$ unchanged.
+
+An arbitrary initial program state matters here. Inline all subroutines,
+and implement each bounded loop by copying its bound to a fresh counter,
+decremented by the loop test and unavailable to the body. Clearing and
+copying use loops that exhaust a source counter. From an arbitrary
+label inside a body the remaining fragment finishes by induction on
+loop nesting. On reaching a loop test, the current counter bounds the
+remaining iterations, even if its initial value was arbitrary. Thus from
+any entry the program either halts or reaches the test label with
+scratch clear. The test label itself can be entered with garbage. In
+that case the first pass still ends at halt or at a clean restart.
+
+Use labels $0,\ldots,D-1$, reserve label 0 for halt and use positive
+labels for all other instructions. A state with label $r$ and payload
+$v>0$ is the integer $D(v-1)+r$. Register $i$ is the exponent of a
+distinct prime $p_i$ in $v$. Multiplication by $p_i$ increments it.
+Divisibility tests and exact division implement a conditional decrement.
+Unused factors of $v$ remain unchanged. A halt instruction sends every
+payload to zero. Each row is affine in the high quotient after refining
+the modulus to $D$ times the product of the tested primes [2,4].
+
+Every bad $p$ yields a cycle at a clean restart, for instance with
+payload $p_0^p$. All its labels are positive. Conversely, if $A$ holds
+every clean pass halts. Even without $A$, a clean restart always halts
+or returns to exactly the same state, including any unused factors.
+Therefore PA proves eventual repetition for every input of $g$ and
+every positive input of $F$. For this fixed table, the assertion that
+every positive cycle contains 1 is itself equivalent over PA to $A$.
+
+\paragraph{Why this works inside PA.}
+For each fixed checker, induction on primitive recursion supplies a
+bounded-loop implementation, with termination and correctness proved
+by arithmetic induction on each loop counter. The label and residue
+cases are finite. PA proves the encoding identities and the simulation
+by induction on time. This requires no uniform soundness assertion for
+all PA proofs or all compilers. Choosing a larger $m$ produces another
+fixed presentation of the same reduction.
+
+\newpage
+\section{Two limits on closeness}
+
+\paragraph{Unit distance and parity.}
+If $F(0)$ and $F(1)$ are both even and adding two to the input always
+flips the output parity, then $F(n)$ and $T(n)$ have the same parity
+for all $n$, by induction in steps of two. If their difference is at
+most one, they coincide. Our first construction illustrates the loss
+of the parity split at 5 and 7, which give 8 and 10.
+
+\paragraph{Density one and low bits.}
+Suppose $F$ agrees with $T$ on a set of natural density one. Then
+each infinite arithmetic progression contains arbitrarily late
+agreements. If the low $k$ output bits of $F$ at $x$ are fixed by
+some finite number of low input bits, choose a progression
+$x+2^h q$ preserving those bits and the corresponding bits of $T$.
+An agreement gives $F(x)\equiv T(x)\bmod 2^k$. If this holds for
+every $k$, then $F=T$. The same conclusion holds for any fixed
+finite affine table, even one with an odd factor in its period.
+On each progression of step twice the period, two agreements
+determine the two affine formulas. The third construction can make
+the exceptional density arbitrarily small by changing the table.
+
+\section{What Lean checks}
+
+The \href{https://github.com/smangano/numlogic}{\textbf{numlogic repository}}
+uses Lean 4.29 and its bundled \code{Std} library.
+\code{CollatzUnitGuard} proves the finite tests and time bounds.
+\code{CollatzDyadicGuard} verifies the parity lift and cycle traps.
+\code{CollatzSparseMachine} proves the sparse simulation and bounds.
+\code{CollatzRegisterTable} verifies the register identities and finite
+affine form. \code{CollatzRosser} derives independence from explicit
+hypotheses on sentence codes, proofs, arithmetic and a fixed point.
+\code{CollatzIndependence} connects the results and proves both density
+rigidity theorems. Its restart results require the stated program contract.
+
+The Lean development does not implement the syntax of PA, instantiate
+its diagonal lemma, produce PA proof codes for the reductions, or compile
+a concrete Rosser checker. These steps are external to the Lean verification.
+
+\smallskip
+\noindent\textbf{References and code}\par
+\small
+\noindent [1] Open Logic Project, \href{https://builds.openlogicproject.org/content/incompleteness/incompleteness-provability/rosser-thm.pdf}{\emph{Rosser's Theorem}}.\\
+{[2]} S. A. Kurtz and J. Simon, \href{https://people.cs.uchicago.edu/~simon/RES/collatz.pdf}{\emph{The Undecidability of the Generalized Collatz Problem}} (2007).\\
+{[3]} A. R. Meyer and D. M. Ritchie, \href{https://people.csail.mit.edu/meyer/meyer-ritchie.pdf}{\emph{The Complexity of Loop Programs}} (1967).\\
+{[4]} S. R. Mangano and Codex, \git{CollatzDigitEnvelope}{CollatzDigitEnvelope.lean} and
+\git{CollatzWidthGrowth}{CollatzWidthGrowth.lean}.
+\end{document}

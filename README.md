@@ -6,6 +6,7 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 
 ## Main results
 
+- [How close can a PA-independent machine come to Collatz?](output/pdf/pa-machines.pdf) gives three constructions assuming Peano arithmetic is consistent. One changes outputs by at most one on a set of density zero. Another preserves binary parity refinement. A third uses a fixed finite table on which PA can prove that every orbit repeats while universal arrival at 1 is independent. [TeX source](paper/pa-machines.tex) · [Lean results and assumptions](#independence-for-nearby-machines)
 - [The universal 7/13 return test](CollatzUniversalReturn.lean) is equivalent to Collatz. For every integer $n>1$, require a positive time $j$ at which at most $7j/13$ of the first $j$ shortcut inputs were odd. There is no deadline. A deadline equal to the bit length fails in every width $w\ge2$ at $2^w-1$.
 - [What a finite input forces](#what-a-finite-input-forces) separates escape from cycles. An escaping orbit would contain an integer of every sufficiently large bit length whose odd fraction exceeds $41/65$ at **every** positive time measured from that integer. A weaker multiplier test on arbitrarily large bands is equivalent to eventual periodicity of all positive orbits.
 - [What an adaptive Collatz search must remember](output/pdf/adaptive-rule.pdf) proves that the unrestricted parameter search has an infinite branch. Two distinct surviving prefixes always admit a common continuation that separates their return answers. The note also gives a number-theoretic restriction on the parity sequence of an individual seed. [TeX source](paper/adaptive-rule.tex)
@@ -21,6 +22,22 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 - After leaving a negative-cycle prefix, the original orbit can take an arbitrarily long halving run at a fixed first-shadow depth. The extra odd steps required for an equal-slope merger can increase during this run. Exact experiments construct later mergers on selected refinements. [Second delay proof](CollatzMersenneShadowExit.lean) · [Refinement experiments](CollatzMersenneAfterShadowExperiments.wls)
 - In the normalized pair $(729u-1,729u-10)$, each finite odd-tail prefix can occur for some actual hard-family parameter. The full collection of odd $u$ is a larger domain. Convergence of its second coordinate is equivalent to the full Collatz conjecture. [Tail test](CollatzShadowTailTest.lean)
 - A $5m$-bit input range has at most $27^m+29^m$ distinct images after $5m$ shortcuts. This bounds how long a nonrepeating orbit can stay in that width. It can exit upward. [Width bounds](CollatzWidthGrowth.lean)
+
+### Independence for nearby machines
+
+These constructions use a Rosser sentence $R$ for Peano arithmetic (PA). A code $p$ is bad when it proves $R$ and no $q\le p$ proves its negation. Each test is finite. Under consistency, there are no bad codes, yet PA can neither prove nor refute the universal claim. The [research note](output/pdf/pa-machines.pdf) explains how to make termination equivalent to that claim.
+
+| Construction | What it preserves | What changes |
+| --- | --- | --- |
+| [One-unit changes](CollatzUnitGuard.lean) | Every even step, the $1,2$ cycle and the ordinary map on a density-one set | Some odd steps use $(3n-1)/2$. The next-bit parity split fails at 5 and 7. |
+| [Parity refinement](CollatzDyadicGuard.lean) | Every even step, every parity split, and the original map on 13 of 16 classes under consistency | Three classes change in the terminating baseline. An activated check would create an explicit nontrivial cycle. |
+| [Fixed affine table](CollatzSparseMachine.lean) | Every even step, the $1,2$ cycle and agreement outside a set of residue classes of arbitrarily small positive density | Each desired tolerance uses its own finite table. The exceptional classes can simulate a register program. |
+
+The one-unit program looks ahead twice the input bit length $\ell(n)$. With no bad codes it reaches 1 in at most $2n\ell(n)$ steps. For $w\ge2$, verifying the codes through $3w$ suffices for all positive inputs below $2^w$. Termination of the single input $2^w-1$ rules out bad codes through $w$. The same independence argument applies to the universal 7/13 return even with the deadline $26n\ell(n)+2$.
+
+Two limits explain why the examples differ. Agreement on a density-one set forces exact equality for any fixed finite affine table, and for any map whose low output bits are locally determined by finitely many low input bits. Also, an output change of at most one cannot preserve all the first parity splits with the same output parities at 0 and 1.
+
+**Verification boundary.** [Lean](CollatzIndependence.lean) checks the dynamics, counts, rigidity statements and the reduction from a register program satisfying an explicit restart specification. The [Rosser argument](CollatzRosser.lean) works with abstract sentence codes, a proof checker, arithmetic rules and a diagonal fixed point. The PA instantiation, internal PA proofs of the reductions, and compilation of the proof checker into a concrete register program are paper arguments. The original two-branch Collatz conjecture remains open. The results do not establish its independence.
 
 ### What a finite input forces
 
@@ -138,6 +155,12 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 | [CollatzUniversalReturn.lean](CollatzUniversalReturn.lean) | Proves the equivalence of the unrestricted 7/13 return test and convergence, and gives a counterexample to the bit-length deadline in each width. |
 | [CollatzZeroTail.lean](CollatzZeroTail.lean) | Bounds the additive correction on high, nonrepeating orbits. Proves a multiplier obstruction in every sufficiently large bit length and an equivalent test for eventual periodicity on arbitrarily large bands. |
 | [CollatzTailControl.lean](CollatzTailControl.lean) | Proves affine lifting with a variable additive constant and exhibits a finite-input 7/13 failure for the shortcut $3n+5$ map. |
+| [CollatzRosser.lean](CollatzRosser.lean) | Derives both Rosser unprovability conclusions and transfers them along internally proved equivalences in an abstract proof system. |
+| [CollatzUnitGuard.lean](CollatzUnitGuard.lean) | Proves the one-unit rule, time and width bounds, an increasing odd orbit for a bad code, and rigidity under the first parity split. |
+| [CollatzDyadicGuard.lean](CollatzDyadicGuard.lean) | Constructs cycle traps preserving binary refinement. Proves halting equivalences for a terminating baseline and the exact Collatz baseline. |
+| [CollatzRegisterTable.lean](CollatzRegisterTable.lean) | Verifies a finite affine representation of register instructions and checks register updates using coprime factors. |
+| [CollatzSparseMachine.lean](CollatzSparseMachine.lean) | Embeds a source map in sparse exceptional classes. Proves entry from every positive start, simulation, repetition transfer and finite table preservation. |
+| [CollatzIndependence.lean](CollatzIndependence.lean) | Proves density zero, the bounded and unbounded 7/13 equivalences, and two rigidity results. Combines the Rosser and register constructions with explicit hypotheses. |
 | [CollatzPowerPrefixes.lean](CollatzPowerPrefixes.lean) | Proves bounded gaps between occurrences of any fixed binary prefix, completes the equivalence, and derives Collatz from arbitrarily long runs of successful endpoint tests. |
 | [CollatzReachableCut.lean](CollatzReachableCut.lean) | Narrows the conditional descent test using the original start, the residue modulo three, the deficit, and the resulting exponent bound. |
 | [CollatzTiltedCarry.lean](CollatzTiltedCarry.lean) | Bounds the ordinary carry at a minimum of the 7/13 balance using a potential with thirteen initial values. |
@@ -202,7 +225,9 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzParityWords CollatzRewriteBarrier CollatzMersenneShadow \
     CollatzMersenneShadowExitEntry CollatzMersenneShadowExit \
     CollatzMersenneRationalShadow CollatzMersenneSecondary CollatzMersenneShells \
-    CollatzShadowTailTest CollatzWidthGrowth CollatzZeroTail CollatzTailControl
+    CollatzShadowTailTest CollatzWidthGrowth CollatzZeroTail CollatzTailControl \
+    CollatzRosser CollatzUnitGuard CollatzDyadicGuard CollatzRegisterTable \
+    CollatzSparseMachine CollatzIndependence
   do
     lean -o "$build_dir/$module.olean" "$module.lean"
   done
