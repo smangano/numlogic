@@ -6,6 +6,7 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 
 ## Main results
 
+- [The 7/13 test for exponents congruent to five modulo eight](#the-713-return-test) holds for a density-one subset and for an explicit infinite family with unrestricted higher bits. Lean proves both results and two small exceptions. The assertion for all sufficiently large exponents in this progression remains open.
 - [The unrestricted truncation bound would prove Collatz](#why-the-unrestricted-truncation-bound-would-prove-collatz). Lean proves that even a weaker version, testing only the endpoint with a separate threshold for each fixed cap on the cut value, is equivalent to the conjecture. For the Mersenne problem a height constraint cuts the required exponent range from $m\le13r/4$ to $m<41r/17$.
 - [A 5r-step test for Mersenne descent](output/pdf/balanced-record.pdf) recovers the exact state at the last minimum of twice the odd count minus elapsed time. Lean shows that a failed 55% test forces a long segment with excess odd steps from a binary truncation of a power of three. The note reaches the full deadline for almost all members of two related families and proves an obstruction to transferring the result by mergers. The unperturbed Mersenne case remains open. [TeX source](paper/balanced-record.tex) · [Finite scan](CollatzBalancedRecord.csv)
 - [Parity balance beyond the first block of Mersenne Collatz trajectories](output/pdf/second-block.pdf) gives a proof that almost all sampled parameters have odd fraction approaching one half in the second block of $k$ steps from $3^r-1$. It treats $r=n$ and $r=1+2\cdot3^n$ separately, with $2^k\le n<2^{k+1}$. It also gives longer time bounds and partial collision estimates. The proposed $N^{1+o(1)}$ collision bound on the original interval and descent for every input remain open. Lean checks the carry reduction. [TeX source](paper/second-block.tex) · [Exact counts](CollatzSecondBlock.csv)
@@ -17,6 +18,30 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 - After leaving a negative-cycle prefix, the original orbit can take an arbitrarily long halving run at a fixed first-shadow depth. The extra odd steps required for an equal-slope merger can increase during this run. Exact experiments construct later mergers on selected refinements. [Second delay proof](CollatzMersenneShadowExit.lean) · [Refinement experiments](CollatzMersenneAfterShadowExperiments.wls)
 - In the normalized pair $(729u-1,729u-10)$, each finite odd-tail prefix can occur for some actual hard-family parameter. The full collection of odd $u$ is a larger domain. Convergence of its second coordinate is equivalent to the full Collatz conjecture. [Tail test](CollatzShadowTailTest.lean)
 - A $5m$-bit input range has at most $27^m+29^m$ distinct images after $5m$ shortcuts. This bounds how long a nonrepeating orbit can stay in that width. It can exit upward. [Width bounds](CollatzWidthGrowth.lean)
+
+### The 7/13 return test
+
+Put $r=8k+5$. Starting at the crest $3^r-1$, the first three shortcut inputs are even, odd, even. The next state is
+
+$$X(k)=(3^{8k+6}-1)/8.$$
+
+Write $b_j$ for the number of odd inputs in the first $j$ shortcuts from $X(k)$ and $w$ for its bit length. The question is whether some $1\le j\le w$ has $13b_j\le7j$. Equality counts as a return. Write $\tau(k)$ for the first such positive time without the width restriction, or infinity if none exists.
+
+**Why this matters for descent.** The [tilted record theorem](CollatzTiltedRecord.lean) applies to every $r\ge13$. If the crest stays at least $2^r-1$ for $5r$ steps, take the last minimum $t$ of $13s_t-7t$ in that window, with $s_t$ counting odd inputs from the crest. The state there is the odd integer
+
+$$x=2\left\lfloor\frac{4\cdot3^m+2^t}{8\cdot2^t}\right\rfloor+1,\qquad m=r+s_t.$$
+
+The [carry proof](CollatzTiltedCarry.lean) bounds the ordinary normalized error by $7463/6005<5/4$. Comparing the record with the first even step bounds the contribution of the initial minus one by $1/2$. These estimates force the displayed rounding. The [width proof](CollatzTiltedWidth.lean) gives $t<4r$ and $r\le\operatorname{bits}(x)\le5r-t$. Every positive prefix up to that width must have odd fraction strictly greater than $7/13$. When $t=3$ in our progression, $x=X(k)$. A return excludes this choice of record. Later records still need separate control.
+
+**A uniform bound on exceptions.** In any $8192^n$ consecutive parameters starting at $a\ge2n$, at most $7883^n$ miss the width deadline. For arbitrary $a$ the allowance increases by at most $2n$. These [Lean bounds](CollatzTiltedDensity.lean) imply density zero for misses, uniformly in the interval start, by covering arbitrary intervals with blocks of the next larger size.
+
+The key identity is that changing $k$ to $k+2^t$ changes $X$ by an odd multiple of $2^{t+2}$. The two trajectories have the same first $t+2$ decisions and opposite next decisions. The first two decisions are always odd. Weighting each odd step by seven and each even step by six gives total weight $49\cdot13^t$ at time $t+2$ across any $2^t$ consecutive parameters. For $t=13n$, a miss with $k\ge2n$ must have at least $7n+2$ odds by that time. Each costs at least $49(7^7 6^6)^n$, and $13^{13}/(7^7 6^6)<7883$.
+
+**An infinite family with a pointwise guarantee.** For every $k\ge2$ having at most two ones in its lowest 2,290 binary positions, [Lean proves](CollatzTiltedSparse.lean) $\tau(k)\le\min(w,2292)$. All higher bits are free. The [kernel-checked certificate](CollatzTiltedChecks.lean) uses the fact that a return at $j$ survives every change to the parameter above its lowest $j-2$ bits. Since $\tau(0)=91$, only 89 choices for the first set bit can change this return. For each choice the next search stops at its own return time minus two. This leaves 4,892 pairs to check. Small parameters have their own deadline check.
+
+**What the finite calculations establish.** The [Python certificate](CollatzTiltedSparse.py) extends the argument to at most three ones in the low 3,729 bits, or at most three zeros in the low 3,349 bits. The respective return bounds are 3,731 and 3,351. Only $k=0,1$ miss the deadline in the first family and none do in the second. The three-bit certificates use exact Python arithmetic and are separate from the Lean proof. An independent [scan](CollatzTiltedFamily.py) of $0\le k<2^{20}$ found just two misses. At $r=5$ the width is 7 and the first return is 91. At $r=13$ the width is 20 and the first return is 23. Both misses are also proved in Lean.
+
+**The remaining gap.** The same pairing [forces a delay](CollatzTiltedDelay.lean) in every block of $2^t$ parameters. Some member begins with $t+2$ consecutive odd steps, hence cannot return before $\lceil13(t+2)/7\rceil$. No fixed lookahead suffices. The density estimate still permits infinitely many exceptions. A proof for the entire progression would have to control the continuation once all free binary digits of the individual parameter have been consumed.
 
 ### Why the unrestricted truncation bound would prove Collatz
 
@@ -82,6 +107,14 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 | [CollatzCutObstruction.lean](CollatzCutObstruction.lean) | Proves the odd-step surplus for any seed at least three that never descends and the two directions of the bounded-cut test given prefix occurrence. |
 | [CollatzPowerPrefixes.lean](CollatzPowerPrefixes.lean) | Proves bounded gaps between occurrences of any fixed binary prefix, completes the equivalence, and derives Collatz from arbitrarily long runs of successful endpoint tests. |
 | [CollatzReachableCut.lean](CollatzReachableCut.lean) | Narrows the conditional descent test using the original start, the residue modulo three, the deficit, and the resulting exponent bound. |
+| [CollatzTiltedCarry.lean](CollatzTiltedCarry.lean) | Bounds the ordinary carry at a minimum of the 7/13 balance using a potential with thirteen initial values. |
+| [CollatzTiltedWidth.lean](CollatzTiltedWidth.lean) | Bounds the record time and the binary width using the actual height and the inequality $100\cdot3^{41}\le99\cdot2^{65}$. |
+| [CollatzTiltedRecord.lean](CollatzTiltedRecord.lean) | Recovers the rounded odd state and derives the necessary full-width surplus from a failed descent. |
+| [CollatzTiltedFamily.lean](CollatzTiltedFamily.lean) | Proves the first three shortcuts, the parameter lift, and arbitrarily long prescribed odd runs even for $r\equiv13\pmod{24}$. |
+| [CollatzTiltedDensity.lean](CollatzTiltedDensity.lean) | Computes an exact weighted sum over consecutive parameters and bounds the number of missed deadlines. |
+| [CollatzTiltedChecks.lean](CollatzTiltedChecks.lean) | Checks the finite sparse-digit certificate in the Lean kernel. This step took about 94 seconds on the development machine. |
+| [CollatzTiltedSparse.lean](CollatzTiltedSparse.lean) | Proves correctness and coverage of the certificate, including the two initial exceptions. |
+| [CollatzTiltedDelay.lean](CollatzTiltedDelay.lean) | Forces a delay in every dyadic interval and shows that a failed descent on the certified family requires a record at time seven or later. |
 | [CollatzDigitEnvelope.lean](CollatzDigitEnvelope.lean) | Proves the sharp bound $T^k(a)+1\leq 3^s$ for $a<2^k$ with $s$ odd steps. Develops quotient bounds and width-extension cutoffs. |
 | [CollatzWidthGrowth.lean](CollatzWidthGrowth.lean) | Counts parity weights and bounds the image of the $5m$-bit range. Derives width escape and polynomial-growth repetition bounds. |
 | [CollatzOddMersenneBasics.lean](CollatzOddMersenneBasics.lean) | Proves exact early steps for odd-exponent Mersenne starts and a smaller-ancestor construction for exponents congruent to $5$ modulo $6$. |
@@ -126,6 +159,8 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzReachableCut \
     CollatzMersenneAfterShadowRigidity CollatzMersenneMerges CollatzMersenneHard \
     CollatzMersenneHardLift CollatzMersenneHardRealization CollatzMersenneAncestors \
+    CollatzTiltedCarry CollatzTiltedWidth CollatzTiltedRecord CollatzTiltedFamily \
+    CollatzTiltedDensity CollatzTiltedChecks CollatzTiltedSparse CollatzTiltedDelay \
     CollatzParityWords CollatzRewriteBarrier CollatzMersenneShadow \
     CollatzMersenneShadowExitEntry CollatzMersenneShadowExit \
     CollatzMersenneRationalShadow CollatzMersenneSecondary CollatzMersenneShells \
@@ -174,6 +209,8 @@ The Python scripts use the standard library. For example, `python3 -B CollatzPar
 | --- | --- |
 | [CollatzParityWords.py](CollatzParityWords.py) | Constructs a dyadic refinement and two merging parity words for a pair of the form $(x,3^d x+c)$, optionally preserving a prescribed prefix. |
 | [CollatzBalancedRecord.py](CollatzBalancedRecord.py) | Scans the odd states made by cutting low bits from powers of three and appending a one. Reproduce [the table](CollatzBalancedRecord.csv) with `python3 -B CollatzBalancedRecord.py --limit 4095 --jobs 4`. The scan includes candidate histories that cannot occur at the proposed starting exponent. |
+| [CollatzTiltedFamily.py](CollatzTiltedFamily.py) | Scans the first $2^{20}$ parameters with `python3 -B CollatzTiltedFamily.py --bits 20` and compares the observed short-prefix counts to exact parity-word counts. |
+| [CollatzTiltedSparse.py](CollatzTiltedSparse.py) | Run `python3 -B CollatzTiltedSparse.py` to verify the two three-bit families. Add `--weight 2 --family ones --audit-all` to replay every node of the two-bit certificate one step at a time. |
 | [CollatzCrestClocks.py](CollatzCrestClocks.py) | Reproduces the clock bounds and longest common parity words, checks the logarithmic inequalities using rational arithmetic, and scans the 55% criterion. Run `python3 -B CollatzCrestClocks.py --budget-limit 10000` for the full range in the note. |
 | [CollatzMersenneShadowSearch.py](CollatzMersenneShadowSearch.py) | Searches for modular mergers, secondary continuations, and nested or expanding return patterns after a rational reference prefix. Run it without arguments for its usage. |
 | [CollatzMersenneShellSearch.py](CollatzMersenneShellSearch.py) | Lifts exact valuation classes, checks finite absorption bounds, and replays a fixed gap-two example. An optional integer argument sets a finite odd-exponent verification limit. |
