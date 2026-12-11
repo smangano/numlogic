@@ -6,6 +6,8 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 
 ## Main results
 
+- [Minimum seeds and ternary histories](#minimum-seeds-and-ternary-histories) gives a growing seed bound for both surviving machines under a condition on prefix multipliers. A two-state correspondence covers an infinite family of long-gap blocks. The general bound still leaves cycles and fast growth open.
+- [Arithmetic rules near the Collatz map](output/pdf/nearby-tables.pdf) classifies the five rules within two units preserving binary refinement, gives an infinite family of five-cycles in finite truncations, and proves convergence for a family of one-unit changes. A separate paper proof establishes independence for some finite tables within one part per million of the shortcut. It uses simulation and leaves independence of the explicit simple rules open. [TeX source](paper/nearby-tables.tex) · [Verification](#arithmetic-rules-near-collatz)
 - [How close can a PA-independent machine come to Collatz?](output/pdf/pa-machines.pdf) gives three constructions assuming Peano arithmetic is consistent. One changes outputs by at most one on a set of density zero. Another preserves binary parity refinement. A third uses a fixed finite table on which PA can prove that every orbit repeats while universal arrival at 1 is independent. [TeX source](paper/pa-machines.tex) · [Lean results and assumptions](#independence-for-nearby-machines)
 - [The universal 7/13 return test](CollatzUniversalReturn.lean) is equivalent to Collatz. For every integer $n>1$, require a positive time $j$ at which at most $7j/13$ of the first $j$ shortcut inputs were odd. There is no deadline. A deadline equal to the bit length fails in every width $w\ge2$ at $2^w-1$.
 - [What a finite input forces](#what-a-finite-input-forces) separates escape from cycles. An escaping orbit would contain an integer of every sufficiently large bit length whose odd fraction exceeds $41/65$ at **every** positive time measured from that integer. A weaker multiplier test on arbitrarily large bands is equivalent to eventual periodicity of all positive orbits.
@@ -22,6 +24,80 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 - After leaving a negative-cycle prefix, the original orbit can take an arbitrarily long halving run at a fixed first-shadow depth. The extra odd steps required for an equal-slope merger can increase during this run. Exact experiments construct later mergers on selected refinements. [Second delay proof](CollatzMersenneShadowExit.lean) · [Refinement experiments](CollatzMersenneAfterShadowExperiments.wls)
 - In the normalized pair $(729u-1,729u-10)$, each finite odd-tail prefix can occur for some actual hard-family parameter. The full collection of odd $u$ is a larger domain. Convergence of its second coordinate is equivalent to the full Collatz conjecture. [Tail test](CollatzShadowTailTest.lean)
 - A $5m$-bit input range has at most $27^m+29^m$ distinct images after $5m$ shortcuts. This bounds how long a nonrepeating orbit can stay in that width. It can exit upward. [Width bounds](CollatzWidthGrowth.lean)
+
+### Arithmetic rules near Collatz
+
+With exact halving and $F(1)=2$, suppose that adding $2^t$ to any input flips its parity at time $t$. Of the five maps satisfying this condition and $|F(n)-T(n)|\le2$, three have explicit cycles disjoint from 1. The candidates left are $T$ and the map $G$ using $(3n+5)/2$ for $n\equiv3\bmod4$ and $T$ elsewhere. The [finite scan](CollatzNearbyChecks.py) checked descent of $G$ through one million inputs. Neither universal convergence nor independence is established for either map.
+
+Two families isolate what can go wrong when extending a Boolean machine to more bits.
+
+- The [parity window](CollatzParityBudget.lean) uses $T(n)-1$ when no prefix within $w$ shortcuts passes the $7/13$ test. For $w\ge2$ every positive input reaches 1 within $(n-1)w$ steps. The edited sets decrease with width. Their intersection is empty exactly if Collatz is true.
+- The [arithmetic truncation](CollatzNaturalApprox.lean) keeps full binary refinement, matches arbitrarily many ordinary trajectories through any prescribed finite time and can change an arbitrarily small fraction of residue classes. Every width $10\bmod21$ has a five-cycle. At width 10 it is $667\to1001\to1502\to751\to1127\to667$.
+
+For ordinary Collatz, Section 2 gives a proof-theoretic criterion. PA plus all true $\Pi^0_1$ sentences proves Collatz exactly when some algorithm provably total in PA supplies a sufficient $7/13$ window for every bit width. Correctness of that bound need only hold in the standard integers. Ruling out every such bound would give a stronger obstruction than PA unprovability alone.
+
+Section 4 of the [note](output/pdf/nearby-tables.pdf) proves an existence result for a broader class. Convergence is $\Pi^0_2$-complete for finite tables with exact halving, strictly increasing odd steps and arbitrarily small exceptional density. In the one-part-per-million specialization, $0\le T(n)-F(n)\le10^{-6}n$ for every input and the rules agree through $10^6$. Some true cases are independent even of PA plus all true $\Pi^0_1$ sentences. **The compiler and independence argument are paper proofs.** They use general computation on odd multiples of three. No particular independent table is enumerated. The Lean files check the arithmetic families and restrictions on this simulation.
+
+### Minimum seeds and ternary histories
+
+For either surviving map $F$, let $m_F(t)$ be the least integer $x>1$ with $F^j(x)\ge x$ through shortcut clock $t$. [Lean proves](CollatzMinimumSeed.lean) that escaping every fixed seed cap is equivalent to convergence of every positive input. **The unrestricted bound remains open.** The following results use individual finite segments, with no random trajectory assumption.
+
+**A longer correspondence.** A gap counts shortcut clocks from one odd input to the next. Pair odd inputs by $\phi(x)=3x-2$. As long as the gaps are 1 and 2, the two paths keep that pairing at odd inputs. The minimum-seed bounds for this short-gap subsystem are equivalent, including all ternary residue classes on the $G$ side. A way to include starts outside the image of the pairing is $G(2x-3)=\phi(x)$ for odd $x>1$. In [the exact transfer](CollatzShortConjugacy.lean), survival from $2x-3$ for $t+1$ short clocks means that $T$ from $x$ avoids the long-gap row for $t$ input clocks and $3T^i(x)\ge2x-1$ for $0\le i\le t$.
+
+At the first long gap, the paired paths have opposite parity after three clocks. Some return to the pairing. For every $k\ge0$, the following gap blocks have the same total duration $3k+5$.
+
+$$
+ T:\ (4,\underbrace{3,\ldots,3}_{k},1)
+ \qquad\longleftrightarrow\qquad
+ G:\ (3,\underbrace{3,\ldots,3}_{k},2).
+$$
+
+Inside this block the corresponding odd values satisfy $Y=6x-1$. At its end they satisfy $Y=3x-2$ again. The two machines can have different minima inside a block.
+
+**Ternary information on a single path.** Write $y_i$ for the odd states, $a_i$ for the gaps, $S_i=\sum_{j<i}a_j$ and $M_i=3^i/2^{S_i}$. Each step satisfies $2^{a_i}y_{i+1}=3y_i+c_i$, with $c_i=5$ for $G$ at gap 1 and $c_i=1$ otherwise. The last $k$ gaps determine the endpoint modulo $3^k$. For short $T$ gaps, [the converse holds](CollatzTernaryHistory.lean). The last trit gives the last gap, then division by 3 reveals the preceding state one trit less precisely. At paired endpoints one extra trit on $G$ conveys exactly the same information.
+
+For a segment of distinct odd states, let $N(H)$ count visits below $H$. A visit below $3^k$ is determined by its $k$-gap history, apart from the first $k$ indices. Counting possible histories bounds the logarithm of the support, also called order-zero Rényi entropy. In the paired family the two states of the gap automaton have transition counts $((2,1),(1,1))$. Squaring this matrix sends $(8,5)$ to $(55,34)\le7(8,5)$, including room to count partial blocks. For arbitrary gaps, [a second proof](CollatzGapOccupancy.lean) weights binary parities by 3 and 2. Each visit below $2^w$ either completes $k$ gaps quickly, maps to a smaller visit below $6\cdot3^k$, or lies in the last $k$ positions. Recursing on the smaller visits gives the third row.
+
+| Allowed gaps | Lean bound $N(B^m)\le 2A^m$ | Critical exponent $\log_A B$ |
+| --- | --- | ---: |
+| Any two fixed positive gap sizes | $A=2,\ B=3$ | 1.58496 |
+| Short gaps and the paired blocks above, including partial blocks | $A=7,\ B=9$ | 1.12915 |
+| All positive gaps on either machine | $A=2^{491},\ B=2^{512}$ | 1.04277 |
+
+**The growing lower bound.** Suppose all odd states are distinct and stay at least as high as $x=y_0$. Select any $r$ different indices with $M_i\le U$. [The finite inequality](CollatzSeedBound.lean) gives, for $2A^m<r$,
+
+$$
+ B^m \le 2U\max\{x,B^L+1\}, \qquad L=10,\ 22,\ 24
+$$
+
+respectively. Indeed, one selected state must reach $B^m$. The [reciprocal-sum proof](CollatzGapCorrection.lean) controls the accumulated additive error at every index. High states cost a convergent geometric series. At low states the factors are at most $(y_i+2)/y_i$ and telescope when the distinct odd inputs are sorted. The constants are conservative, especially $B^L=2^{12288}$ for arbitrary gaps.
+
+It follows that **the minimum seed over such segments tends to infinity with $r$** if $U=K r^\beta$ for fixed $K$ and nonnegative rational $\beta<\log_A B$. The Lean version clears denominators by raising to an integer power. The selected indices can be arbitrarily far apart. In particular, if the unrestricted bound fails, [remaining_cases](CollatzMinimumSeed.lean) produces a no-drop path above 1 that either repeats or, for every $\beta<512/491$ as above and every fixed $K$, eventually has fewer than $r$ indices anywhere with $M_i\le K r^\beta$.
+
+**A linear bound that permits repeats.** If $1\le M_i\le2$ for **every** prefix through $n\ge26{,}244$ complete gaps, then [Lean proves](CollatzBalancedGaps.lean) $n<108x$ on either machine. No distinctness or initial height assumption is needed. The normalized height $y_i/M_i$ increases by $c_i/(3M_i)$ per gap, giving $x+i/6\le y_i\le 2x+10i/3$. The band forces all gaps to be 1 or 2. For $k=3^m$, $m\ge6$, and $n\ge36k$, suppose $x\le k$. The first $k+1$ odd states are below $6k$ and the last reaches at least $6k$. A repeat in the initial part would trap the orbit there. Distinctness would put $k+1$ visits below $3^{m+2}$, where the ternary bound allows at most $2\cdot 2^{m+2}\le k$. Thus $x>k$. Choosing the largest such $k$ gives the result for every $n$ in range.
+
+This band selects exactly one gap word at each length, with $S_i=\lfloor\log_2(3^i)\rfloor$. Every finite word of that form occurs. With $C_0=0$ and $C_{i+1}=3C_i+2^{S_i}$, solve $3^n x+C_n\equiv2^{S_n}\pmod{2^{S_n+1}}$ for the least positive $T$ seed. The congruence makes the endpoint odd. Working back through the powers of two forces all the specified gaps. Pairing by $3x-2$ gives a $G$ realization. At $n=26{,}244$ the exact check found a 41,595-bit least $T$ seed. This construction and the next counting comparison are arguments outside Lean.
+
+**A widening band, also allowing repeats.** [The widening theorem](CollatzBalancedGaps.lean) allows arbitrary positive gaps. For every $U=16^m$ with $m\ge9$ it gives
+
+$$
+ n\ge9U^{26},\qquad 1\le M_i\le U\quad(0\le i\le n)
+ \quad\Longrightarrow\quad x>U^{24}.
+$$
+
+Indeed, $x+i/(3U)\le y_i\le U(x+5i/3)$. If $x\le U^{24}$, the first $U^{24}+1$ odd states are below $3U^{25}$ and the final one reaches that height. Thus the initial states are all distinct. The unrestricted visit estimate with $w=100m+2$ and $k=63m-1$ allows at most $U^{24}$ distinct visits below $2^w=4U^{25}$, a contradiction. This gives a growing seed bound even for many different gap words at each length. The starting scale $U=16^9$ makes the theorem asymptotic in practice.
+
+**Why counting alone leaves a gap.** Consider $2h$ short gaps with exactly $h$ of each kind and at least as many ones as twos in every prefix. There are $\binom{2h}{h}/(h+1)$ such words, giving one bit per gap in the limit. Every prefix has $S_i\le3i/2$ and hence $M_i\ge(3/\sqrt8)^i$. Among any $r$ distinct indices one is at least $r-1$. Thus $r$ is bounded whenever all selected multipliers are at most $K r^\beta$, for any fixed $K,\beta$. Every finite word here is realizable by the parity bijection, including a final odd bit. Each has arbitrarily high lifts with distinct odd states since the affine functions for different indices have different slopes. These words have the full exponential rate of the binary gap language and are distinguishable in ternary. Whether a **fixed small positive integer** can continue indefinitely remains the missing arithmetic question.
+
+Long blocks introduce an additional obstruction. Put $x=49{,}617{,}665{,}019+2^{36}h$. [A simultaneous merger](CollatzPairedCollision.lean) sends $x,x+4$ to the same $T$ endpoint after 35 shortcuts and sends $\phi(x),\phi(x+4)$ to the same $G$ endpoint. All four paths stay strictly above their starts through the merger. The larger member of either pair can never be the minimum survivor at any horizon. The same exclusion holds for the larger of the two $G$ predecessors $2x-3,2x+5$.
+
+Run [the exact checks](CollatzMinimumSeed.py) with `python3 CollatzMinimumSeed.py`. The table uses **complete odd gaps**, which differ from the shortcut horizon in $m_F(t)$. Rank is the largest $r$ for which at least $r$ of the multipliers $M_1,\ldots,M_n$ are at most $r^{26/25}$. It can fall when the minimizing seed changes.
+
+| Gaps $n$ | Least $T$ seed | Rank | Least $G$ seed | Rank |
+| ---: | ---: | ---: | ---: | ---: |
+| 50 | 703 | 46 | 3,915 | 49 |
+| 100 | 270,271 | 16 | 36,219 | 17 |
+| 140 | 1,126,015 | 28 | 1,703,675 | 96 |
 
 ### Independence for nearby machines
 
@@ -161,6 +237,22 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 | [CollatzRegisterTable.lean](CollatzRegisterTable.lean) | Verifies a finite affine representation of register instructions and checks register updates using coprime factors. |
 | [CollatzSparseMachine.lean](CollatzSparseMachine.lean) | Embeds a source map in sparse exceptional classes. Proves entry from every positive start, simulation, repetition transfer and finite table preservation. |
 | [CollatzIndependence.lean](CollatzIndependence.lean) | Proves density zero, the bounded and unbounded 7/13 equivalences, and two rigidity results. Combines the Rosser and register constructions with explicit hypotheses. |
+| [CollatzTwoUnit.lean](CollatzTwoUnit.lean) | Derives periodicity of bounded changes from binary refinement, proves a sharp density lower bound and classifies the five rules within two units. Proves that no injective relabeling embeds the ordinary map in the surviving alternative. |
+| [CollatzShortConjugacy.lean](CollatzShortConjugacy.lean) | Transfers short-gap minimum bounds and verifies a family of returns through long gaps. |
+| [CollatzPairedCollision.lean](CollatzPairedCollision.lean) | Certifies simultaneous 35-clock mergers and excludes the larger starts at every horizon. |
+| [CollatzTernaryHistory.lean](CollatzTernaryHistory.lean) | Recovers ternary digits from gap histories and proves exact decoding for short Collatz gaps. |
+| [CollatzGapLanguage.lean](CollatzGapLanguage.lean) | Counts visits on two-gap paths and paths admitted by the paired automaton. |
+| [CollatzBalancedGaps.lean](CollatzBalancedGaps.lean) | Proves a linear seed bound in the multiplier band from one to two and a growing bound in widening bands, allowing repeated states. |
+| [CollatzGapCorrection.lean](CollatzGapCorrection.lean) | Controls additive corrections using sparse visits and a product over distinct odd values. |
+| [CollatzSeedBound.lean](CollatzSeedBound.lean) | Derives a finite seed inequality and uniform growth with the number of moderate multipliers. |
+| [CollatzGapWeight.lean](CollatzGapWeight.lean) | Bounds the number of fast gap windows by weighted parity counting. |
+| [CollatzGapOccupancy.lean](CollatzGapOccupancy.lean) | Removes restrictions on gap sizes by mapping long windows to smaller states. |
+| [CollatzMinimumSeed.lean](CollatzMinimumSeed.lean) | Proves the equivalence with convergence and isolates the cycle and fast-growth cases. |
+| [CollatzReturnDensity.lean](CollatzReturnDensity.lean) | Bounds the number of high odd counts at width $13m$ by $7883^m$ out of $8192^m$ residues. |
+| [CollatzParityBudget.lean](CollatzParityBudget.lean) | Proves convergence of the one-unit parity-window rule and the equivalence between eventual agreement at every input and Collatz. |
+| [CollatzNaturalApprox.lean](CollatzNaturalApprox.lean) | Proves parity refinement, the finite test, the five-cycle family and failure despite arbitrary finite agreement. |
+| [CollatzThreeExit.lean](CollatzThreeExit.lean) | Separates exit from multiples of 3 from convergence on the remaining inputs. Proves rigidity under binary refinement. |
+| [CollatzBoundedError.lean](CollatzBoundedError.lean) | Proves that sublinear error on a finite table is bounded and limits fixed-time multiplication along all trajectories. |
 | [CollatzPowerPrefixes.lean](CollatzPowerPrefixes.lean) | Proves bounded gaps between occurrences of any fixed binary prefix, completes the equivalence, and derives Collatz from arbitrarily long runs of successful endpoint tests. |
 | [CollatzReachableCut.lean](CollatzReachableCut.lean) | Narrows the conditional descent test using the original start, the residue modulo three, the deficit, and the resulting exponent bound. |
 | [CollatzTiltedCarry.lean](CollatzTiltedCarry.lean) | Bounds the ordinary carry at a minimum of the 7/13 balance using a potential with thirteen initial values. |
@@ -227,7 +319,11 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzMersenneRationalShadow CollatzMersenneSecondary CollatzMersenneShells \
     CollatzShadowTailTest CollatzWidthGrowth CollatzZeroTail CollatzTailControl \
     CollatzRosser CollatzUnitGuard CollatzDyadicGuard CollatzRegisterTable \
-    CollatzSparseMachine CollatzIndependence
+    CollatzSparseMachine CollatzIndependence CollatzTwoUnit CollatzReturnDensity \
+    CollatzShortConjugacy CollatzPairedCollision CollatzTernaryHistory \
+    CollatzGapLanguage CollatzGapCorrection CollatzSeedBound CollatzGapWeight \
+    CollatzGapOccupancy CollatzBalancedGaps CollatzMinimumSeed \
+    CollatzParityBudget CollatzNaturalApprox CollatzThreeExit CollatzBoundedError
   do
     lean -o "$build_dir/$module.olean" "$module.lean"
   done
@@ -277,4 +373,5 @@ The Python scripts use the standard library. For example, `python3 -B CollatzPar
 | [CollatzCrestClocks.py](CollatzCrestClocks.py) | Reproduces the clock bounds and longest common parity words, checks the logarithmic inequalities using rational arithmetic, and scans the 55% criterion. Run `python3 -B CollatzCrestClocks.py --budget-limit 10000` for the full range in the note. |
 | [CollatzMersenneShadowSearch.py](CollatzMersenneShadowSearch.py) | Searches for modular mergers, secondary continuations, and nested or expanding return patterns after a rational reference prefix. Run it without arguments for its usage. |
 | [CollatzMersenneShellSearch.py](CollatzMersenneShellSearch.py) | Lifts exact valuation classes, checks finite absorption bounds, and replays a fixed gap-two example. An optional integer argument sets a finite odd-exponent verification limit. |
+| [CollatzNearbyChecks.py](CollatzNearbyChecks.py) | Run `python3 -B CollatzNearbyChecks.py` to reproduce both million-input scans and the first six predicted five-cycles. |
 | [CollatzRefinementCertificates.csv](CollatzRefinementCertificates.csv) | Saved table of 810 refinement certificates with parameters, source and target values, parity words, and affine offsets. |

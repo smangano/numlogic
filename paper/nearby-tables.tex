@@ -1,0 +1,488 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\def\ps@research{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\small Nearby arithmetic tables \enspace / \enspace Collatz iteration\hfil\thepage}
+\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{research}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PA}{\mathrm{PA}}
+\newcommand{\ThP}{\PA+\mathrm{True}\text{-}\Pi^0_1}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\hypersetup{pdftitle={Arithmetic rules near the Collatz map},
+pdfauthor={Salvatore R. Mangano and Codex}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Arithmetic rules near the Collatz map\par}
+\medskip
+Salvatore R. Mangano \quad and \quad Codex\\[2pt]
+{\small Research note for review \enspace / \enspace 11 December 2026}
+\end{center}
+
+\noindent
+Let $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$.
+Write $H(F)$ for the assertion that every positive input eventually
+reaches 1 under $F$. We ask how near a map can be to $T$ while
+$H(F)$ is true and independent of Peano arithmetic (PA).
+Our previous examples used a proof predicate [1]. Here we study
+rules specified by parity, size and ordinary arithmetic.
+
+\paragraph{The closest explicit candidate.}
+Require exact halving, $F(1)=2$ and the binary refinement property
+that adding $2^t$ to an input flips the parity at time $t$ for every
+$t\ge0$. Under the additional constraint $|F(n)-T(n)|\le2$, exactly
+five maps are possible. Three have immediate counterexamples. The two
+remaining candidates are $T$ and
+\[
+ G(n)=\begin{cases}(3n+5)/2&n\equiv3\pmod4,\\ T(n)&\text{otherwise}.\end{cases}
+\]
+We do not know whether either convergence statement is independent.
+
+\paragraph{What happens as the machines grow.}
+Two explicit families show different limits of finite evidence.
+One converges for every window size. Its eventual agreement with
+$T$ at every integer is equivalent to Collatz. The other preserves
+binary refinement and reproduces every prescribed finite experiment
+for all sufficiently large widths, yet has a five-cycle at every
+width $10\bmod 21$.
+
+\paragraph{An existence theorem.}
+For every rational $0<\varepsilon<1/4$ there are finite residue tables
+whose convergence is true and independent even of PA extended by
+all true universal computable tests. They halve evens, strictly
+increase odds, agree with $T$ outside a set of density below
+$\varepsilon$, and satisfy
+\[
+                 0\le T(n)-F(n)\le\max(1,\varepsilon n).
+\]
+For $\varepsilon=10^{-6}$ a finite computation removes the one-unit
+allowance everywhere. Section 4 proves existence by simulating arbitrary
+computations. It supplies no named, naturally occurring independent
+example. The constructed tables need not preserve binary refinement.
+
+\newpage
+\section{The exact two-unit classification}
+
+For a map $F$ let $p_t(x)=F^t(x)\bmod2$. Suppose
+$p_t(x+2^t)=1-p_t(x)$ for all $x,t\ge0$. Repeating this shift shows
+that adding $2^t$ preserves every earlier parity. Conversely the first
+$k$ parities recover $x\bmod2^k$, one bit at a time. These observations
+give the equivalent one-step law
+\[
+ F(x+2^{k+1}q)\equiv F(x)+2^k q\pmod {2^{k+1}}\qquad(k,q\ge0).
+\]
+Indeed the two sides have the same parities through time $k$ by the
+shift hypothesis. In the other direction, successive applications of
+the law move the changed bit down by one place at a time.
+
+Since $T$ obeys the same law, $D=F-T$ satisfies
+$D(x+2^h q)\equiv D(x)\bmod 2^h$ for $h\ge1$. When $|D|\le B$,
+the error is periodic for every such modulus exceeding $2B$.
+Its support is already periodic for every modulus exceeding $B$.
+In particular, for $2^r\le B<2^{r+1}$, $r\ge1$, a nonzero error
+must affect at least one in every $2^{r+1}$ consecutive inputs.
+The bound is attained by adding $2^r$ on the last residue modulo
+$2^{r+1}$. This is sharpness for the local conditions alone.
+
+\paragraph{Five possibilities.}
+Take $B=2$ and impose $F(1)=2$ and exact halving. The error vanishes
+on $1\bmod4$ and is even on all odd inputs. On $3\bmod4$ it is either
+identically zero or everywhere nonzero. In the latter case the signs of
+the two errors $\pm2$ can be chosen independently on 3 and 7 modulo 8.
+Each choice satisfies the congruence. Either choice with $D(3)=-2$
+fixes 3. The choice $D(3)=2$, $D(7)=-2$ gives
+$7\to9\to14\to7$. Only $G$ remains besides $T$.
+
+\paragraph{What changes in the odd runs.}
+If $n$ is odd, write $n+5=2^r u$ with $u$ odd. While the current value
+is 3 modulo 4, adding 5 conjugates the odd rule to multiplication by
+$3/2$. At the last odd input the rule changes. Thus
+\[
+ G^i(n)=3^i2^{r-i}u-5\ (0\le i<r),\qquad G^r(n)=3^r u-7.
+\]
+This also holds for $r=1$. In a scan of $2\le n\le10^6$,
+every $G$-orbit fell below $n$. The longest first drop took 192
+steps, first attained at 753147. This is a finite check only.
+
+\paragraph{No relabeling of the integers.}
+There is no injection $c$ on the natural numbers with $G(c(n))=c(T(n))$.
+The only two-cycle of $G$ is $1,2$, as substitution in its three
+branches shows. Its orientation cannot reverse under $c$, since 1
+has only one predecessor and 2 has the two predecessors 1 and 4
+under $T$. Thus $c$ fixes 1, 2, 4 and 8. The predecessors of 8 under
+$G$ are 5 and 16, so $c(5)$ is one of them. Each has only its even
+predecessor under $G$. This contradicts the two distinct predecessors
+3 and 10 of 5 under $T$.
+
+\newpage
+\section{A terminating family with a difficult limit}
+
+Let $s_j(n)$ count odd inputs at times $0,\ldots,j-1$ under $T$.
+For $w\ge2$, use the rule
+\[
+ B_w(n)=
+ \begin{cases}
+ T(n)& \text{if some }1\le j\le w\text{ satisfies }13s_j(n)\le7j,\\
+ T(n)-1 & \text{otherwise}.
+ \end{cases}
+\]
+The decision depends only on $n\bmod 2^w$. Even inputs pass at time
+1 and $1\bmod4$ inputs at time 2. Thus edits occur only at $3\bmod4$.
+The new value $(3n-1)/2$ is then even, and the following halving gives
+a strict drop below $n$.
+
+\paragraph{Why the ordinary steps suffice on a passing row.}
+Suppose $n\ge3$ and $T^i(n)\ge n$ through time $j>0$. Each odd
+step contributes a factor at most $(10/3)/2$. Hence
+$2^j\le(10/3)^{s_j(n)}$, and $(10/3)^4<2^7$ gives $4j<7s_j(n)$.
+This excludes a passing endpoint. If the endpoint passes, a drop
+therefore occurs at or before it. Until the first drop each consumed
+nonempty prefix has strictly positive surplus $13s_i(n)-7i$.
+Subtracting this from the passing endpoint leaves a passing suffix.
+Consequently $B_w$ follows $T$ all the way to the first drop.
+
+Every $n>1$ drops in at most $w$ steps. Strong induction gives
+arrival at 1 in at most $(n-1)w$ steps. This is uniform in $w$.
+
+\paragraph{How often a row changes.}
+For $w=13m$ an edited residue has $s_w>7m$. Since all binary
+parity words occur once, the sum of $7^{s_w}6^{w-s_w}$ over
+the $2^w$ residues is $13^w$. Every edited row contributes at least
+$(7^7 6^6)^m$. There are at most $7883^m$ such rows out of $8192^m$.
+
+\paragraph{The missing quantifier.}
+The sets of edited integers decrease with $w$, and $2^w-1$ always
+needs an edit at width $w$. In fact
+\[
+ H(T)\quad\Longleftrightarrow\quad
+ \forall n\ \exists v\ \forall w\ge v,\ B_w(n)=T(n).
+\]
+If every input reaches 1, appending laps of $1,2$ eventually brings
+the odd fraction below $7/13$. In reverse, a passing window gives
+ordinary descent, so strong induction applies. Vanishing density
+alone does not tell us whether an integer survives every window.
+
+\paragraph{A criterion for the actual Collatz machine.}
+Let $S=\ThP$, where the extra axioms are all true $\Pi^0_1$
+sentences. Then $S$ proves $H(T)$ exactly when there exists an
+algorithm $f$, provably total in PA, such that in the standard integers
+\[
+       \forall b\ \forall n<2^b,\qquad B_{f(b)+2}(n)=T(n).
+\]
+Indeed, a proof in $S$ uses finitely many extra axioms. Write their
+conjunction as $\forall s\, A(s)$ with a primitive recursive test.
+At stage $s$ check the whole width $b$ with window $s+2$, and also
+check for failure of $A(s)$. Stop at the first success of either search.
+PA proves termination by cases on the conjunction, using monotonicity
+and finite collection in the true case. Externally $A$ never fails.
+Conversely, correctness of each completed computation of $f$ on
+its finite width is a true $\Pi^0_1$ sentence. With that axiom and
+PA totality, the equivalence above applies. Failure of every such
+bound would be stronger than unprovability in PA alone.
+
+\newpage
+\section{A five-cycle at arbitrarily high precision}
+
+Let $Q=2^w$, $w\ge2$, and $a=n\bmod Q$. Call $a$ safe if
+$T^j(a)<a$ for some $j\le w$. Define
+\[
+ L_w(n)=\begin{cases}
+ T(n)& n\text{ even or }a\text{ safe},\\
+ \lfloor n/2\rfloor+((n+1)\bmod Q)&\text{otherwise}.
+ \end{cases}
+\]
+This simply truncates the second addend of the odd rule.
+It preserves binary refinement. The edit is a multiple of $Q$,
+and above the decision width the numerator slope is always 1 or 3.
+The first $w+1$ parities agree with $T$ everywhere. All orbit values
+agree through time $t$ from $n<2^\ell$ when $\ell+t\le w$.
+
+For $n\ge Q$ a changed first step drops immediately. On a safe row
+the certificate lifts by the affine formula for $T^j(a+Qq)$.
+Through time $w$ a truncated trajectory is bounded above by its
+ordinary counterpart since the parities match. Thus every $n\ge Q$
+drops within $w$ steps. The remaining starts $0<n<Q$ stay below
+$3^w$ [2]. A finite test through $3^w$ clocks therefore decides $H(L_w)$.
+
+\paragraph{The cycle.}
+For $w=21k+10$ write $Q=49b+44$, possible since $2^{21}\equiv1$
+and $2^{10}\equiv44\bmod49$. The five successive states are
+\[
+ 32b+27\ \to\ 48b+41\ \to\ 72b+62\ \to\ 36b+31\
+ \to\ 54b+47\ \to\ 32b+27 .
+\]
+Only the last step changes. Its low residue $a=5b+3$ satisfies
+$49a+73=5Q$. Whenever $2^t\mid49a+73$ for $t\ge5$, we have
+$a\equiv7\bmod32$ and
+\[
+ 32 T^5(a)=81a+73,\qquad 32(49T^5(a)+73)=81(49a+73).
+\]
+The block increases the input and preserves the divisibility with
+$t$ reduced by five. The shorter prefixes follow from
+$a\equiv7\bmod2^t$ for $t<5$. Induction gives $T^j(a)\ge a$ for
+$j\le w$, so the final truncation is forced. For $w=10$ this reads
+$667\to1001\to1502\to751\to1127\to667$.
+
+At $w=5m$ at most $27^m+29^m$ of $32^m$ rows can change [1].
+Taking $w=105r+10$ simultaneously makes this fraction arbitrarily
+small, copies any prescribed finite test and retains the five-cycle.
+
+\newpage
+\section{Existence of independent arithmetic tables}
+
+A finite residue table selects a rational affine formula by $n\bmod d$,
+integral and nonnegative throughout its row. Fix a rational
+$0<\varepsilon<1/4$. Consider tables that halve evens, map 1 to 2,
+strictly increase odds and differ from $T$ on a set of natural density
+less than $\varepsilon$. On odd inputs allow only
+\[
+ (3n+1)/2,\qquad (3n-1)/2,\qquad
+ \rho n\quad\text{with}\quad 3/2-\varepsilon/2<\rho<3/2 .
+\]
+The last type is allowed only on multiples of 3. Require $d$ even,
+so each row has fixed parity. These are decidable restrictions on
+a finite table. Distinct affine formulas on a row agree at most once.
+The distance bound on page 1 follows from
+$1/2+\varepsilon n/2\le\max(1,\varepsilon n)$.
+
+\begin{theorem}
+For each such $\varepsilon$, deciding $H(F)$ on this class is
+$\Pi^0_2$-complete. Some members have true convergence independent
+of $\ThP$. They can be chosen so that PA proves that every positive
+cycle contains 1.
+\end{theorem}
+
+\paragraph{Proof strategy.}
+We reduce totality of an arbitrary partial computable function
+$\varphi_e$ to $H(F)$. The register-machine approach to generalized
+Collatz problems goes back to Conway and Kurtz--Simon [3].
+The extra requirements here concern the sign and size of each step,
+the density of changed rows, and the absence of extra cycles.
+
+\paragraph{A program with arbitrary entry.}
+Use a finite register program with a distinguished label and input
+registers $x,t$. On a clean visit test whether $\varphi_e(x)$ halts
+within $t$ steps. If yes, halt. Otherwise retain $x$, increment $t$,
+clear scratch and return to the distinguished label. The bounded test
+is primitive recursive and has a bounded-loop implementation [4].
+The compiler receives no axioms or proof predicate. The construction
+is uniform in $e$.
+
+Inline the loops with fresh countdown registers unavailable to their
+bodies. Copies and clears drain a source counter. From any label,
+even with arbitrary register contents, the remaining fragment finishes
+or reaches a clean restart. This follows by induction on loop nesting,
+then on the current counter at each test. An arbitrary first pass can
+give a wrong answer but cleans scratch before any restart. Clean
+restarts are distinct because $t$ increases. The program halts from
+every configuration exactly when $\varphi_e$ is total, and no infinite
+computation can repeat a configuration.
+
+\newpage
+\subsection*{Fitting the individual steps below the Collatz slope}
+
+Choose $w=13m$ so that $B_w$ changes fewer than an $\varepsilon/2$
+fraction of rows. Use it everywhere except on selected odd multiples
+of 3. At any odd input $B_w$ leaves the multiples of 3, since neither
+$3n+1$ nor $3n-1$ is divisible by 3. Halving cannot reintroduce
+that factor. Thus one ordinary $B_w$ step from an odd input suffices
+to leave the simulation permanently.
+
+\paragraph{Arithmetic states.}
+Choose distinct register primes $p_i>3$. Encode the contents as their
+exponents in a positive integer $v$ coprime to 6. Unused factors
+are harmless. At label $i$ the actual state is $A_i v$, where $A_i$
+is odd and the valuations $\nu_3(A_i)$ are positive and pairwise
+distinct. These sets are disjoint. Membership and a test $p\mid v$
+are residue conditions with moduli dividing $6A_i p$. Every branch
+has a target label $j$ and updates $v$ to $rv$ for
+$r\in\{1,p,1/p\}$, with exact division only on the divisible branch.
+
+\paragraph{Interpolation.}
+For an edge choose $k\ge2$, $l\ge0$ such that
+\[
+  3/2-\varepsilon/2 < \alpha=(2^l r)^{1/k} < 3/2 .
+\]
+For large $k$ the open interval of allowed $l$ has length
+$k\log_2((3/2)/(3/2-\varepsilon/2))>1$ and positive lower endpoint.
+Take $k-1$ private intermediate labels. Give original labels ideal
+scale 1 and intermediate labels ideal scales
+$\alpha,\ldots,\alpha^{k-1}$. An ordinary transition between these
+labels multiplies by $A_{\rm next}/A_{\rm current}$. The final one
+multiplies by $2^l r A_j/A_{\rm last}$, followed by $l$ exact halvings.
+At ideal scales all $k$ odd-step ratios are $\alpha$.
+
+Multiply all ideal scales by one large common factor. Round each
+to a nearby odd integer of its assigned 3-adic valuation $h$. Such
+integers include $3^h(6z+1)$, a progression of fixed gap.
+The relative rounding errors tend to zero, so all strict inequalities
+survive simultaneously. The sum of $1/A_i$ can also be made less
+than $\varepsilon/2$, bounding the density of all selected rows.
+This is effective. One may simply search finite integer tuples and
+check the finitely many strict rational inequalities.
+
+\newpage
+\subsection*{Convergence, cycles and independence}
+
+The payload stays unchanged along an intermediate chain until its
+last edge. Restrict intermediate states to the branch condition on
+$v$, so invalid entries fall through to $B_w$. A halt label also
+uses $B_w$. The common multiple of all the decision moduli and $2^w$
+gives one finite table. An arbitrary positive input either follows
+$B_w$ to 1 or enters an active row. An intermediate entry completes
+its finite chain. Full entries faithfully execute the register program.
+An infinite computation stays divisible by 3, including all forced
+halvings, and never reaches 1. Therefore
+\[
+             H(F_e)\quad\Longleftrightarrow\quad
+             \forall x\ \exists t\;[\varphi_e(x)\text{ halts by }t].
+\]
+Even when the right side is false, a nonterminating computation
+visits infinitely many distinct clean restart states. A finite cycle
+cannot contain them. Off the simulation, $B_w$ terminates. All these
+cycle arguments use finite case distinctions and ordinary induction
+available in PA for each constructed table.
+
+\paragraph{Why some true cases escape PA.}
+Totality on the right is $\Pi^0_2$-complete and is not $\Sigma^0_2$
+[5]. The table property is $\Pi^0_2$ by direct iteration.
+The theorems of $\ThP$ form a $\Sigma^0_2$ set. A proof is a finite
+existential witness, with a universal check for truth of the finitely
+many extra $\Pi^0_1$ axioms it cites. This extension is sound in
+the standard natural numbers. If it proved all the true $H(F_e)$,
+pulling back theoremhood along the effective construction would put
+totality in $\Sigma^0_2$. Thus some true $H(F_e)$ is unprovable, and
+soundness excludes a proof of its negation. \hfill$\square$
+
+\paragraph{A consequence for stopping times.}
+For such an independent true instance no algorithm provably total
+in PA can bound all its stopping times, even if we ask only that the
+bound be valid in the standard integers. Otherwise the assertion that
+every completed bound computation supplies enough time is a true
+$\Pi^0_1$ sentence. A finite computation trace and a failed bounded
+orbit test would witness its falsity. Adding that sentence to PA
+would prove convergence. Even finitely many exceptions to a bound
+could be patched with constants.
+
+\paragraph{A numerical specialization.}
+Take $\varepsilon=10^{-6}$ and $w=5200$. The baseline fraction is
+at most $(7883/8192)^{400}<\varepsilon/2$. Exact integer enumeration
+through $10^6$ found a maximum first $7/13$ return of 793, attained
+at 837799. Choose every $A_i>10^6$. The table is now identical to
+$T$ through $10^6$, and $0\le T(n)-F(n)\le10^{-6}n$ everywhere.
+The enumeration is reproducible in \code{CollatzNearbyChecks.py}.
+
+\paragraph{Conditional strengthening.}
+If $H(T)$ is true, the same reduction can use $T$ as its baseline.
+For any $\varepsilon$ all edits can then be confined to odd multiples
+of 3 above $1/\varepsilon$, with $T(n)-F(n)\le\varepsilon n$.
+This version makes no assertion that PA proves the cycle claim.
+
+\newpage
+\section{Why the simulation stops short of the original rule}
+
+\paragraph{Multiples of three.}
+If $F$ agrees with $T$ off the multiples of 3, then
+\[
+ H(F)\ \Longleftrightarrow\ H(T)\ \land\
+  \bigl(\forall n>0\ \exists t\quad 3\nmid F^t(n)\bigr).
+\]
+Every ordinary orbit leaves the multiples of 3 after removing its
+initial factors of 2 and taking one odd step. The exterior is invariant.
+In particular, changing the sign of the 1 only on odd multiples of 3
+preserves the exact convergence question. Requiring full parity
+refinement forces $F=T$ even with unlimited error on multiples of 3.
+Each low-bit progression contains a nonmultiple, which determines
+the same low output bits for both maps at every precision.
+
+\paragraph{Bounded additive changes.}
+For a fixed finite table, $|F(n)-T(n)|=o(n)$ forces bounded additive
+error. On each row of the doubled period the two formulas are affine.
+Unequal slopes would give a positive limiting relative discrepancy
+on that row. Write $B$ for the resulting uniform bound.
+
+For any map with this bound, even without a table, the one-step error
+after doubling is at most $2B+1$. Iteration gives an odd $a\le3^t$
+such that
+\[
+ \left|2^t F^t(n)-an\right|\le(2B+1)(3^t-2^t).
+\]
+Indeed multiplying the previous error by at most 3 and adding
+$2^t(2B+1)$ gives the next bound. For integer $p\ge0$ and $t>0$,
+$2^tp$ is even, so $|2^tp-a|\ge1$. Consequently
+\[
+ |F^t(n)-pn|\le C\quad\Longrightarrow\quad
+ n\le(2B+1)(3^t-2^t)+2^t C .
+\]
+A fixed number of clocks cannot implement integer multiplication
+on an unbounded set in the same linear encoding. In particular the
+construction of Section 4 cannot implement a fixed-length return to
+one label multiplying its payload by an integer in this regime.
+The bound allows variable-length computations. It does not decide
+the logical strength of the bounded-error class.
+
+\paragraph{Interpretation.}
+No proof checker or independent mathematical assertion is specified
+in the table class. Its hardness proof still uses universal computation.
+The arithmetic examples of Sections 1--3 use neither. We have no
+independence proof for $G$, for $T$, or for a specific simple rule
+whose complexity arises without such a simulation.
+
+\newpage
+\section{Verification and sources}
+
+The \href{https://github.com/smangano/numlogic}{\textbf{numlogic repository}}
+uses Lean 4.29 and the bundled \code{Std} library. The files below
+separate the arithmetic theorems from the external arguments.
+
+\begin{itemize}
+\item \code{CollatzTwoUnit.lean} proves the parity criterion, both
+periodicity statements, the sharp support bound, the enumeration of
+five rules, the cycle exclusions, the odd-run endpoint and the
+impossibility of an injective relabeling.
+\item \code{CollatzCutObstruction.lean} proves the growth estimate
+for finite prefixes. The count is in \code{CollatzReturnDensity.lean}.
+\item \code{CollatzParityBudget.lean} proves termination, the time
+bound, affine rows, monotonicity of agreement and the equivalence
+to Collatz.
+\item \code{CollatzNaturalApprox.lean} proves the binary refinement
+law, the finite test and the infinite five-cycle family. Its theorem
+\code{close\_failures} combines finite trajectory matching, arbitrarily
+small exceptional density and failure of convergence.
+\item \code{CollatzThreeExit.lean} proves the split at multiples of 3,
+the equivalence for sign changes and rigidity under binary refinement.
+\code{CollatzBoundedError.lean} proves the sublinear and integer-gain
+obstructions.
+\end{itemize}
+
+The general compiler, its PA formalizability, the hierarchy argument
+and the resulting independence theorem in Section 4 are paper proofs.
+Lean does not implement this compiler or PA. The finite numerical scans
+are independent Python checks. The criterion for $S$ in Section 2
+is a metamathematical argument.
+
+\paragraph{References.}\mbox{}\\[-3pt]
+\small
+[1] S. R. Mangano and Codex,
+\href{https://github.com/smangano/numlogic/blob/8394369/output/pdf/pa-machines.pdf}{\emph{How close can a PA-independent machine come to Collatz?}}
+(2026), Sections 1 and 4.\\[3pt]
+[2] S. R. Mangano and Codex, \emph{numlogic}, Lean development listed above.
+For the finite orbit bound, use $L_w(x)+1\le3(x+1)/2$ for fewer than $w$
+steps from $2(x+1)\le3Q$. At a higher start in this band restart at its
+first drop within $w$ steps. From below $Q$, one step stays in the band.\\[3pt]
+[3] S. A. Kurtz and J. Simon,
+\href{https://people.cs.uchicago.edu/~simon/RES/collatz.pdf}{\emph{The Undecidability of the Generalized Collatz Problem}},
+TAMC 2007, pp. 542--553.\\[3pt]
+[4] A. R. Meyer and D. M. Ritchie,
+\href{https://people.csail.mit.edu/meyer/meyer-ritchie.pdf}{\emph{The Complexity of Loop Programs}} (1967).\\[3pt]
+[5] A. Marks, \href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf}{\emph{Computability theory}}, Section 16, on the arithmetical hierarchy.
+\end{document}

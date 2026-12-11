@@ -13,13 +13,13 @@ namespace CollatzCutObstruction
 
 open CollatzDescent CollatzRunDescent
 
-private theorem growth (n j : Nat) (high : ∀ t, 3 ≤ iterate n t) :
+private theorem growth (n j : Nat) (high : ∀ t ≤ j, 3 ≤ iterate n t) :
     2^j * 3^(oddCount n j) * iterate n j ≤ 10^(oddCount n j) * n := by
   induction j generalizing n with
   | zero => simp
   | succ j ih =>
-    have start : 3 ≤ n := high 0
-    have tail := ih (step n) (fun t => high (t+1))
+    have start : 3 ≤ n := high 0 (by omega)
+    have tail := ih (step n) (fun t ht => high (t+1) (by omega))
     let b := oddCount (step n) j
     rw [iterate_succ, oddCount_succ, Nat.pow_succ 2]
     by_cases even : n % 2 = 0
@@ -43,13 +43,13 @@ private theorem growth (n j : Nat) (high : ∀ t, 3 ≤ iterate n t) :
         _ = _ := by dsimp [b]; ac_rfl
 
 /-- The inequality (10/3)^4 < 2^7 gives a strict odd surplus. -/
-theorem odd_surplus (n : Nat) (large : 3 ≤ n) (stays : ∀ t, n ≤ iterate n t)
-    (j : Nat) (hj : 0 < j) : 4*j < 7*oddCount n j := by
+theorem odd_surplus_prefix (n j : Nat) (large : 3 ≤ n)
+    (stays : ∀ t ≤ j, n ≤ iterate n t) (hj : 0 < j) : 4*j < 7*oddCount n j := by
   let b := oddCount n j
   have estimate : 2^j * 3^b ≤ 10^b :=
     Nat.le_of_mul_le_mul_right
-      (Nat.le_trans (Nat.mul_le_mul_left _ (stays j))
-        (growth n j (fun t => Nat.le_trans large (stays t)))) (by omega)
+      (Nat.le_trans (Nat.mul_le_mul_left _ (stays j (Nat.le_refl _)))
+        (growth n j (fun t ht => Nat.le_trans large (stays t ht)))) (by omega)
   have positive : b ≠ 0 := by
     intro zero
     simp only [zero, Nat.pow_zero, Nat.mul_one] at estimate
@@ -63,6 +63,10 @@ theorem odd_surplus (n : Nat) (large : 3 ≤ n) (stays : ∀ t, n ≤ iterate n 
   rw [Nat.mul_pow, ← Nat.pow_mul, ← Nat.pow_mul] at strict
   exact (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp
     (Nat.lt_of_mul_lt_mul_right strict)
+
+theorem odd_surplus (n : Nat) (large : 3 ≤ n) (stays : ∀ t, n ≤ iterate n t)
+    (j : Nat) (hj : 0 < j) : 4*j < 7*oddCount n j :=
+  odd_surplus_prefix n j large (fun t _ => stays t) hj
 
 /-- An arbitrarily large but *fixed* cap on the numerical cut value.
 The exponent cutoff can depend on the cap. Only the endpoint is tested. -/
