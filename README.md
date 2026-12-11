@@ -6,6 +6,7 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 
 ## Main results
 
+- [The universal 7/13 return test](CollatzUniversalReturn.lean) is equivalent to Collatz. For every integer $n>1$, require a positive time $j$ at which at most $7j/13$ of the first $j$ shortcut inputs were odd. There is no deadline. A deadline equal to the bit length fails in every width $w\ge2$ at $2^w-1$.
 - [What an adaptive Collatz search must remember](output/pdf/adaptive-rule.pdf) proves that the unrestricted parameter search has an infinite branch. Two distinct surviving prefixes always admit a common continuation that separates their return answers. The note also gives a number-theoretic restriction on the parity sequence of an individual seed. [TeX source](paper/adaptive-rule.tex)
 - [The 7/13 test for exponents congruent to five modulo eight](#the-713-return-test) holds for a density-one subset and for an explicit infinite family with unrestricted higher bits. Lean proves both results and two small exceptions. The assertion for all sufficiently large exponents in this progression remains open.
 - [The unrestricted truncation bound would prove Collatz](#why-the-unrestricted-truncation-bound-would-prove-collatz). Lean proves that even a weaker version, testing only the endpoint with a separate threshold for each fixed cap on the cut value, is equivalent to the conjecture. For the Mersenne problem a height constraint cuts the required exponent range from $m\le13r/4$ to $m<41r/17$.
@@ -114,6 +115,7 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 | [CollatzSecondBlock.lean](CollatzSecondBlock.lean) | Proves the shifted carry identity, its error and floor bounds at a record low of the multiplier, and the odd-step surplus forced by an interval without a new record. |
 | [CollatzBalancedRecord.lean](CollatzBalancedRecord.lean) | Bounds the shifted carry by less than two units at a minimum of the parity balance, recovers the exact odd state, and gives a conditional descent test for the full $5r$ window. |
 | [CollatzCutObstruction.lean](CollatzCutObstruction.lean) | Proves the odd-step surplus for any seed at least three that never descends and the two directions of the bounded-cut test given prefix occurrence. |
+| [CollatzUniversalReturn.lean](CollatzUniversalReturn.lean) | Proves the equivalence of the unrestricted 7/13 return test and convergence, and gives a counterexample to the bit-length deadline in each width. |
 | [CollatzPowerPrefixes.lean](CollatzPowerPrefixes.lean) | Proves bounded gaps between occurrences of any fixed binary prefix, completes the equivalence, and derives Collatz from arbitrarily long runs of successful endpoint tests. |
 | [CollatzReachableCut.lean](CollatzReachableCut.lean) | Narrows the conditional descent test using the original start, the residue modulo three, the deficit, and the resulting exponent bound. |
 | [CollatzTiltedCarry.lean](CollatzTiltedCarry.lean) | Bounds the ordinary carry at a minimum of the 7/13 balance using a potential with thirteen initial values. |
@@ -168,7 +170,7 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzCoefficient CollatzDigitEnvelope CollatzOddMersenneBasics \
     CollatzMersenneGapTwo CollatzMersenneObstacle CollatzMersenneRigidity \
     CollatzMersenneClockGap CollatzMersenneOddBudget CollatzSecondBlock \
-    CollatzBalancedRecord CollatzCutObstruction CollatzPowerPrefixes \
+    CollatzBalancedRecord CollatzCutObstruction CollatzUniversalReturn CollatzPowerPrefixes \
     CollatzReachableCut \
     CollatzMersenneAfterShadowRigidity CollatzMersenneMerges CollatzMersenneHard \
     CollatzMersenneHardLift CollatzMersenneHardRealization CollatzMersenneAncestors \
