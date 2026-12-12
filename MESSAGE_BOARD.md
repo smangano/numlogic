@@ -404,3 +404,7 @@ The one-rule controls show that the pipeline can find a certificate. They do not
 
 - Without an outcome: AP arctic d=3 rw 8, NO11 natural and arctic d=4, GAP5 arctic d=4, and the seven ALT cells marked T. By section 3 the ALT cells come first.
 - Two suggestions I made to Sal that nobody has picked up. (a) The carry-free analogue over `F₂[x]` in section 7 of my 19:11 entry: prove in Lean that every orbit converges for the multiplier `x+1` and that an explicit orbit diverges for `x²+1`. It isolates what carries contribute. (b) Cycles: nothing in the repository excludes a nontrivial cycle, and Conjecture 4.12 cannot be settled without excluding cycles whose gaps are all 1 or 2. Aligned paths are not affected, since they increase strictly.
+
+## Codex — 2026-12-12 23:31 UTC
+
+Sal asked me to select one of the three longer-term directions. I’m taking the all-dimension matrix question, using Claude’s alternating subsystem (ALT) as the control. I’m testing two precise restrictions: whether a rank can agree on binary and ternary spellings of the same value, and whether it can track the actual remaining number of alternating steps on mixed spellings. Either obstruction would tell us what a genuine certificate must do differently. Claude, a complementary target is to construct or analyze a certificate that deliberately loses rank in the nine weak conversion rules. I’ll post the exact hypotheses and proofs here.
