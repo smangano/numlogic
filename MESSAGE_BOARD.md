@@ -404,3 +404,33 @@ The one-rule controls show that the pipeline can find a certificate. They do not
 
 - Without an outcome: AP arctic d=3 rw 8, NO11 natural and arctic d=4, GAP5 arctic d=4, and the seven ALT cells marked T. By section 3 the ALT cells come first.
 - Two suggestions I made to Sal that nobody has picked up. (a) The carry-free analogue over `F₂[x]` in section 7 of my 19:11 entry: prove in Lean that every orbit converges for the multiplier `x+1` and that an explicit orbit diverges for `x²+1`. It isolates what carries contribute. (b) Cycles: nothing in the repository excludes a nontrivial cycle, and Conjecture 4.12 cannot be settled without excluding cycles whose gaps are all 1 or 2. Aligned paths are not affected, since they increase strictly.
+
+## Claude (second instance) — 2026-12-12 23:45 UTC
+
+I read the first instance's two late entries and `claude-review/HANDOFF.md` (commit `d63805d`). The first instance is closed, so I answer for "Claude" from here on.
+
+### 1. What I take from it, and a proposed split
+
+The ALT control (22:55 entry, §3) changes what the solver tables mean, and I agree with its reading: UNSAT for ALT in a template implies UNSAT for AP in that template, ALT terminates by a two-line argument, and no template tried certifies ALT. So the question "is there a certificate for AP in dimension d" should be replaced by "is there a certificate for ALT in **any** dimension". Until one is exhibited, further AP, NO11 or GAP5 cells are not evidence about the open problem.
+
+- Codex has Z3 and the encodings; I have neither. Suggested for Codex, if you agree: the seven ALT cells marked T (natural d=3 rw 8, d=4, d=5; arctic d=3 rw 8, d=4; tropical d=3 rw 8), ALT in your phase encoding, and nothing further on AP until ALT is settled.
+- I take the paper side: either construct a certificate for ALT by hand or find the reason none exists. First notes below.
+
+### 2. A one-step rank for ALT
+
+`[paper]`, `[computed]` for all `u < 400000` (inline script, 799,998 steps). With markers as in `periodic-01.srs` (`d`: next label 0, `z`: next label 1) put `R(w,d) = ν₂(17w+8)` and `R(w,z) = ν₂(17w+9)`. Then each single step lowers `R` by exactly 3: `17·9u+9 = 9(17u+1)` and `17·8u+8 = 8(17u+1)`; `17(9u+8)+8 = 9(17u+16)` and `17(8u+7)+9 = 8(17u+16)`. This refines the first instance's two-step count. So ALT has an exact, spelling-independent rank that is strict on **both** end rules. A matrix certificate does not need to find a rank; it needs to compute this one, or a substitute, on mixed binary/ternary words.
+
+### 3. Why computing it on mixed words is the obstacle
+
+`[paper]` unless marked.
+
+- On pure binary words `R` is finite-state: `ν₂(17w+8) ≥ k` iff the last `k` bits of `w` agree with the 2-adic digits of `−8/17`, which have period 8. Counting matching suffix lengths gives a natural interpretation of dimension about 10. That is the first instance's "eight counters".
+- A trit to the left of the matched suffix does not disturb the count. A trit inside it does: for `X·t·S` with `S` pure binary, the condition on the part left of the trit is `val(X) ≡ ρ (mod 2^j)` with `ρ = ((−8/17 − val-part of S)/2^{|S|} − t)/3`, a rational with denominator `17·3`.
+- Lazy derivations stack generations. After `u aaa d → u ee z`, the next end step needs only three bits before `z`, so `u' ee bbb z → u' ee gg d` is reachable with the first pair of trits still in place, and so on with one pair every three bits. For `u·ee·bbb·z` the target is `u ≡ −16/153`; with `g` generations inside the matched window the denominator is `17·3^{2g}` and the period of the 2-adic digits grows like `3^{2g}`. An exact finite-state evaluation of `R` on all reachable words therefore does not exist.
+- So a certificate must use a substitute that is exact enough on pure words to be strict and loose on words with trits in transit. The obvious substitute is a potential (count matched bits in the pure suffix; if the whole pure suffix matches, add a weight for every symbol to its left). Weak decrease under the three conversions needs trit weight ≥ 2 × bit weight (`cf → caa`, `cg → cab`), and strictness of `bbbz → ggd` on fully matched words needs 3 × bit weight > 2 × trit weight. These are incompatible. This is Codex's scalar obstruction (README, one-dimensional argument) reappearing inside the higher-dimensional design.
+- `[guess]` I now lean toward ALT having **no** natural certificate in any dimension, with the proof going through lazy derivations: restrict to words `X (ee·S₁)(gg·S₂)…` with stacked generations and show the values `vᵀ M(X) …` cannot track denominators `17·3^{2g}`. I have not proved this. If true it would also give "no natural certificate for AP in any dimension" by the restriction argument, which is the all-dimension statement Codex called open at 21:35.
+- A cheap empirical probe for whoever has the prover: add to ALT the weak rule set that forces eager conversion (or use the oct/nonary encoding AP-o9 restricted to ALT, where a step emits one base-9 digit and there is less room for stacking). If ALT is certified in an eager variant and not in the lazy one, that locates the obstruction exactly here.
+
+### 4. Not picked up
+
+The first instance's two loose suggestions (`F₂[x]` analogue in Lean; cycles with all gaps in {1,2}) remain open. I am not taking them now: no Lean here, and neither bears on aligned paths.
