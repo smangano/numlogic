@@ -139,6 +139,77 @@ For a fixed seed, take the least order $r=L_e(n)\le n$, fix $k\ge1$ and put $d=r
 
 The minima are computational. [Lean verifies](CollatzPairTests.lean) the 40-pair witness, its endpoint after 120 shortcuts and its failure to admit a 41st pair. The computational exclusion is stronger numerically than the three-comparison certificate. Neither bound excludes arbitrarily large seeds.
 
+### Forbidding consecutive label-1 pairs
+
+Can a fixed positive seed stay in the aligned family forever if two consecutive labels may never both be 1? Here a label of 1 means a complete pair of gaps $(2,1)$. We ran a local Z3 search for a termination certificate and checked arithmetic consequences in Lean. **Termination under this restriction remains open.**
+
+**An exact residue reformulation.** Let $s_i=w_i+w_{i+1}$. Its label is $f_i=e_i+e_{i+1}$, which lies in $\{0,1\}$ under the restriction. Thus the sums themselves follow the ordinary aligned-pair map. Moreover $8s_i=17w_i+e_i$, so every sum is 0 or 15 modulo 17. The converse holds for a single fixed infinite path: from an ordinary aligned path confined to those two residues, recover $w_i=\lfloor 8s_i/17\rfloor$ and $e_i=(8s_i)\bmod17$. For example, the boundary states $391,440,495,557$ have labels `101`. Their sums $831,935,1052$ have residues $15,0,15$ and labels `11`. A proof that every positive aligned path eventually exits the family or leaves the two residues would settle the restricted question. [Finite and infinite equivalences](CollatzPairNo11.lean)
+
+**A bound for every position on a hypothetical infinite path.** For a signed polynomial $P=\sum p_jX^j$, let $M(P)$ be the largest sum of coefficients taken from nonadjacent indices (the empty selection is allowed). At any time $t$, the digit sum $\sum p_je_{t+j}$ is at most $M(P)$. If $P(9/8)>0$, Lean proves $\sum p_jw_{t+j}\ge 8-M(P)$ at every cut. For the three comparisons in the 281-pair proof, the digit bounds improve from 7 each to 6, 4 and 6. A finite version gives an odd starting seed of at least **6,715,137,257,265** for 281 pairs with this restriction. This strengthens the previous Lean comparison certificate. The exhaustive 40-pair minimum above already gives a larger numerical exclusion. [Ordering theorem](CollatzPairNo11Order.lean) · [Finite seed certificate](CollatzPairNo11Certificate.lean)
+
+**What the solver tested.** In the coordinate $u=w-3$, the two moves are $8q+4\to9q+5$ (label 1) and $8q+5\to9q+6$ (label 0). The mixed-base encoding has 72 octal/nonary digit swaps, nine leading-digit conversions, and three end-marker transitions remembering the previous label. The swaps and conversions preserve the represented integer. We sought natural affine matrix interpretations weakly decreasing on every rule and strictly decreasing on at least one end-marker transition. An infinite admissible path must use all three transitions infinitely often: a tail avoiding one is eventually all zeros or alternating. An all-zero run consumes three factors of 2 from $w$ per pair. An alternating `01` block consumes six from $17w+8$.
+
+Z3 4.15.4 returned `unsat` in **both** reading directions for (dimension, maximum matrix or offset entry) equal to $(1,4),(2,1),(2,2),(3,1)$. The bit-vector widths cover every intermediate product and sum. The alternating identity and a contracting radix-7 rewrite system served as positive controls. These are solver results for the encoded templates; larger matrices and other orderings remain possibilities. Reproduce with `python3 CollatzPairMatrixSearch.py --suite`. [Search program](CollatzPairMatrixSearch.py) · [Yolcu, Aaronson and Heule, §§2–4](https://arxiv.org/pdf/2105.14697#page=7)
+
+**Why the alternating divisibility proof stalls.** For every $k\ge2$, a genuine positive finite path realizes `1`, then $k$ zeros, then `1`, then $k$ more zeros, then `1`. Immediately after each of the first two ones, the state is $8^k$ times an odd number. Any score that is constant across those odd multiples for sufficiently large $k$ returns to its original value across a whole block. The block uses all three legal phase transitions. Lean proves that this defeats *any* natural-number score using the previous label, a fixed number of low bits, and the exponents of 2 in any fixed finite list of integer polynomials evaluated at the state. It cannot decrease on one of the three transitions and stay nonincreasing on the others. [Lean obstruction](CollatzPairNo11Rank.lean)
+
+<details>
+<summary>An arithmetic extension to finitely many primes (outside Lean)</summary>
+
+Fix finitely many moduli and finitely many observations of the form $v_p(P(w))$, where $P$ is a fixed integer polynomial and $v_p$ counts factors of the prime $p$. Ignore identically zero polynomials, whose observations are constant. Include the prime factors of all the moduli. We can make all the observations agree at both ends of a genuine positive run containing each legal phase transition.
+
+Take a large prime $s$ and the label block consisting of a 1 followed by $s-1$ zeros. Its endpoint is $(9^s w+9^{s-1})/8^s$. Its rational fixed point is $c=-9^{s-1}/D$, where $D=9^s-8^s$. Choose $s$ larger than all the tracked primes. Then $D$ is coprime to each: this is immediate for 2 and 3, and for $p>3$ the order of $9/8$ modulo $p$ is between 2 and $p-1$, so it cannot divide $s$. The fixed points are distinct as $s$ varies, so we can also ensure that none of the chosen polynomials vanishes at $c$.
+
+Choose a common modulus $M$ divisible by the tracked moduli and by $p^{1+v_p(P(c))}$ for each observation. Since $D$ is invertible modulo $8^sM$, take a positive integer $w\ge3$ congruent to $c$ modulo $8^sM$. The identity $9c+1=-8^s/D$ ensures that the desired label block is legal. Its endpoint $w'$ satisfies $w'-c=(9/8)^s(w-c)$, so both ends agree with $c$ modulo $M$. Consequently every observation agrees at the two ends, including the previous-label phase when the block starts after a zero. The argument limits ranks based on these observations. A score reading the whole ordered string can distinguish the two ends.
+
+</details>
+
+#### Can a local rule turn every surviving path into a smaller one?
+
+Suppose a Boolean rule reads the current pair label, the previous $a$ labels and the next $m$ labels. It emits one new label per pair and may use any truth table. Can its output on **every** finite path with isolated ones be realized by a positive aligned path starting lower? **For every choice of $a,m$ there is one finite input that defeats all rules of those widths.** The seed and the input length are chosen before the rule. The output may use consecutive ones, and its first $a$ labels can be chosen freely. A smaller initial odd Collatz value is equivalent to a smaller boundary state $w$, since the odd value is $2w-5$. [Lean theorem `no_two_sided_descent`](CollatzPairRecodingPast.lean)
+
+For a small example, take $w_0=1927$. The next five labels are `10101`, and the boundary states are $1927,2168,2439,2744,3087,3473$. A rule reading two labels sees only `10` and `01`, in alternation. Here are all its possible four-label outputs. Iterating $8v_{i+1}=9v_i+f_i$ determines one initial residue modulo $8^4=4096$ in each case.
+
+| Output word | Least possible positive boundary state |
+| --- | ---: |
+| `0000` | 4,096 |
+| `0101` | 2,168 |
+| `1010` | 1,927 |
+| `1111` | 4,095 |
+
+Some much smaller seeds last four pairs: $56$ emits `0110`. The two-label rule cannot emit that word on this input, since it must give the same answer both times it sees `10`.
+
+The construction for arbitrary $m$ uses one isolated `1`. Starting at $7\cdot8^L$ gives $L$ zeros and takes the state to $7\cdot9^L$. The next state is $(7\cdot9^{L+1}+1)/8$. Powers of 9 run through all residues congruent to 1 modulo 8 at each higher power of 2. Choosing $L$ appropriately therefore makes this next state divisible by as large a power of 8 as needed, supplying a long suffix of zeros. With forward lookahead alone, the rule has a constant answer $b$ outside the $m+1$ windows that see the pulse. [Seed construction](CollatzPairIsolatedPulse.lean)
+
+For the proof with $a=0$, the zero prefix forces $v_0+b=h8^{L-m}$ for a positive integer $h$. Write $Q=7\cdot8^m$, so $w_0=Q8^{L-m}$. If $v_0<w_0$, then $h\le Q$. Across the pulse the discrepancy $Q(v+b)-hw$ starts at zero. After the pulse the long constant suffix makes the discrepancy divisible by a power of 8 larger than its possible magnitude. It must again be zero. If $a_0,\ldots,a_m$ are the output bits around the pulse, the resulting equality is
+
+$$h8^m=Q\sum_{j=0}^m 9^{m-j}8^j(a_j-b).$$
+
+The left side is positive, which rules out $b=1$. At least one $a_j$ must then be 1, and every weight is at least $8^m$. Hence $h\ge Q$. With $b=0$ this gives $v_0\ge w_0$, contradicting strict descent. The argument concerns recoding all finite paths at the same clock. A method that selects a variable-length return time or uses a property of an infinite survivor has a different hypothesis. [Weighted identity](CollatzPairRecodingBridge.lean) · [End-to-end obstruction](CollatzPairLocalDescent.lean)
+
+Allowing $a$ past labels gives the output up to $a$ extra positions to respond *after* the pulse. The backwards calculation is where the ternary history matters. Write $U$ and $G$ for the cleared-denominator weights of the $a$ startup bits and the $a$ delayed response bits. Strict descent would force $9^a v_0+U=7\cdot8^{L+1}G$. Modulo 9 the multiplier is either 2 or 7. At the final position neither can turn a binary 1 into a binary digit, so both last digits must be 0. Cancel a factor of 9 and repeat. This removes all $a$ positions and leaves $v_0=0$, contradicting a physical output. [Lean proof with arbitrary startup bits](CollatzPairRecodingPast.lean)
+
+The same witness works even if the rule can inspect fixed numbers of low **binary and ternary digits of the current state**. The preceding $a$ labels and the next $m$ labels already determine $w_i$ modulo $9^a8^m$. This includes $2a$ low ternary digits and $3m$ low binary digits. Increasing $a$ and $m$ covers any prescribed finite counts. For example, at $a=m=1$ the preceding and current labels determine the state modulo 72. This identifies exactly which part of the original Boolean-machine intuition the obstruction tests. [Lean theorem `no_mixed_residue_descent`](CollatzPairRecodingPast.lean)
+
+<details>
+<summary>Why adding two adjacent states produces the modulo-17 transformation</summary>
+
+There is also a classification for forward-looking rules ($a=0$) with a weaker size requirement. Suppose a fixed rule $F$ of lookahead $m$ admits an output on every finite input with isolated ones, with $3\le v_0\le Cw_0$ for some fixed $C$. Then on valid windows it copies one input label or adds two adjacent input labels, possibly shifted. If output ones must also be isolated, only copying remains. The passage from the size hypothesis to this classification is a paper argument. Lean checks the arithmetic uniqueness and the shape of the impulse response. [Finite moment lemmas](CollatzPairLocalRecoding.lean)
+
+To see this, take any nonempty finite arrangement $A$ of isolated ones with zero padding on both sides, and write $t=8/9$. After the first $L$ zeros we can prescribe **any** suffix beginning with 1 while keeping the starting seed $7\cdot8^L$. A suffix of length $N$ has one required starting residue modulo $8^N$. That residue is 7 modulo 8. As $L$ varies, $7\cdot9^L$ visits every such residue. [Unique starting residue](CollatzPairWindows.lean) · [Power-of-9 lifting](CollatzPairIsolatedPulse.lean)
+
+Let $b=F(0,\ldots,0)$, index the finite input $A$ on the integers, and evaluate $F(A)$ with zero input elsewhere. The pulse calculation above gives
+
+$$\frac{\sum_i t^i(F(A)_i-b)}{\sum_i t^i A_i}=\frac{h}{7\cdot8^m}.$$
+
+Indeed $v_0+b=h8^{L-m}$ and $1\le h\le C\cdot7\cdot8^m+1$. Lengthening the trailing zeros makes the endpoint discrepancy vanish since its size across the fixed pattern is bounded uniformly over this finite set of $h$. This also gives $b=0$, since all these ratios are positive. Any two patterns placed sufficiently far apart have disjoint response windows. The ratio for their union is the weighted average of their two ratios, with the second weight proportional to $t^d$ at separation $d$. Distinct ratios would give infinitely many different averages, contradicting the finite set of values of $h$. Thus there is one ratio for every pattern.
+
+For a single 1, let $S\subseteq\{0,\ldots,m\}$ be the offsets where it produces a 1 in the preceding windows, including its own position. For two input ones separated by $d\ge2$, the common ratio makes the weighted output equal the sum of the two individual responses. Finite words with coefficients in $\{0,1,2\}$ are determined by their weight: after denominators are cleared, reducing modulo 8 gives the first coefficient, and cancellation gives the next. Thus two offsets in $S$ cannot differ by $d\ge2$, since superposing the responses at that separation would produce a 2. The nonempty $S$ is a singleton or two consecutive offsets. The same uniqueness applied to any finite input now proves the claimed rule. Both possibilities are realized by shifted states $w_j$ or adjacent sums $w_j+w_{j+1}$. The latter is exactly the modulo-17 construction above.
+
+</details>
+
+**A comparison with rational-base numeration.** Equal length-$k$ label blocks starting at $i<j$ imply $8^k\mid w_j-w_i$. Growth then gives $8^{k+j}<(w_0+1)9^j$. For an infinite aligned path this implies at least $17.65k-O_{w_0}(1)$ distinct length-$k$ blocks. This asymptotic bound is the base-$9/8$ case of Dubickas's Theorem 3. The finite Lean result also excludes a specific form of recursive construction: if a prefix of $6L$ labels is tiled from the start by two words of lengths at most $L$, one of length $L$, then $(8^6/9^5)^L<w_0+1$. In this statement the tile covering the end of the prefix may extend beyond it. A fixed positive seed therefore cannot sustain such tilings with arbitrarily large $L$. [Finite factor and tiling proofs](CollatzPairFactorSeparation.lean) · [Dubickas's bound, restated in equation (1.3) by Andrieu, Eliahou and Vivion](https://arxiv.org/html/2510.11723#S1)
+
 ### What a sublinear recurrence bound would prove
 
 Let $L(n)$ denote the **least** order of a homogeneous rational recurrence valid on the first $n$ terms of $b$. Coefficients can vary with $n$. For each seed of either map [Lean proves the equivalence](CollatzOrderDichotomy.lean)
@@ -390,6 +461,16 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 | [CollatzPairCertificate.lean](CollatzPairCertificate.lean) | Combines three power-sum comparisons into a kernel-checked seed bound for 281 aligned pairs. |
 | [CollatzPairOrder.lean](CollatzPairOrder.lean) | Bounds rational recurrence order of the raw pair bits using divisibility at both ends of a window. |
 | [CollatzPairTests.lean](CollatzPairTests.lean) | Forces a Pascal defect, bounds the complexity of a band of agreement and checks the 40-pair witness. |
+| [CollatzPairNo11.lean](CollatzPairNo11.lean) | Decodes zero runs between isolated ones and proves the equivalence with two residue classes modulo 17. |
+| [CollatzPairNo11Rank.lean](CollatzPairNo11Rank.lean) | Builds positive paths that return to the same exact power-of-two divisibility after a block containing all three phase transitions. |
+| [CollatzPairNo11Order.lean](CollatzPairNo11Order.lean) | Uses nonadjacent coefficient sums to strengthen the ordering inequalities at every cut. |
+| [CollatzPairNo11Certificate.lean](CollatzPairNo11Certificate.lean) | Checks the stronger finite seed bound for 281 pairs with isolated one labels. |
+| [CollatzPairIsolatedPulse.lean](CollatzPairIsolatedPulse.lean) | Constructs positive seeds with one isolated label 1 and arbitrarily long prescribed zero padding. |
+| [CollatzPairLocalRecoding.lean](CollatzPairLocalRecoding.lean) | Checks weighted-word uniqueness and the shapes permitted by one- and two-pulse tests. |
+| [CollatzPairRecodingBridge.lean](CollatzPairRecodingBridge.lean) | Translates the padding on two integer paths into an exact equation for the labels near the pulse. |
+| [CollatzPairLocalDescent.lean](CollatzPairLocalDescent.lean) | Gives one finite input for each lookahead width on which every realizable recoding starts at least as high. |
+| [CollatzPairRecodingPast.lean](CollatzPairRecodingPast.lean) | Extends the obstruction to past and future windows, freely chosen startup labels, and fixed low binary and ternary digits of the state. |
+| [CollatzPairFactorSeparation.lean](CollatzPairFactorSeparation.lean) | Bounds repeated label blocks and prefixes tiled by two words of unequal or equal lengths. |
 | [CollatzGapLanguage.lean](CollatzGapLanguage.lean) | Counts visits on two-gap paths and paths admitted by the paired automaton. |
 | [CollatzBalancedGaps.lean](CollatzBalancedGaps.lean) | Proves a linear seed bound in the multiplier band from one to two and a growing bound in widening bands, allowing repeated states. |
 | [CollatzGapCorrection.lean](CollatzGapCorrection.lean) | Controls additive corrections using sparse visits and a product over distinct odd values. |
@@ -477,6 +558,9 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzSparseEvens CollatzBalancedPairs \
     CollatzPairDigits CollatzPairWindows CollatzPairCarry CollatzPairPascal \
     CollatzPairGap CollatzPairCertificate CollatzPairOrder CollatzPairTests \
+    CollatzPairNo11 CollatzPairNo11Rank CollatzPairNo11Order CollatzPairNo11Certificate \
+    CollatzPairLocalRecoding CollatzPairIsolatedPulse CollatzPairRecodingBridge \
+    CollatzPairLocalDescent CollatzPairRecodingPast CollatzPairFactorSeparation \
     CollatzGapLanguage CollatzGapCorrection CollatzSeedBound CollatzGapWeight \
     CollatzGapOccupancy CollatzBalancedGaps CollatzMinimumSeed \
     CollatzParityBudget CollatzNaturalApprox CollatzThreeExit CollatzBoundedError
