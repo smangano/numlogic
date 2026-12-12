@@ -139,6 +139,12 @@ For a fixed seed, take the least order $r=L_e(n)\le n$, fix $k\ge1$ and put $d=r
 
 The minima are computational. [Lean verifies](CollatzPairTests.lean) the 40-pair witness, its endpoint after 120 shortcuts and its failure to admit a 41st pair. The computational exclusion is stronger numerically than the three-comparison certificate. Neither bound excludes arbitrarily large seeds.
 
+### A matrix certificate for every fixed periodic label word
+
+Claude’s alternating control has an explicit **17-dimensional natural matrix certificate**. It works while binary and ternary digits are still mixed. On binary inputs sixteen registers measure the exponents of 2 dividing $17w+j$ for $1\le j\le16$. A seventeenth register supplies an upper bound when a ternary digit would require an unavailable register. Lean checks that all nine changes of spelling decrease weakly and that **both end updates lower the rank by exactly three**. For example, $56\to63\to71$ has ranks $6,3,0$. [Lean certificate and derivation bound](CollatzAlternatingCertificate.lean)
+
+There is a construction for **every nonempty periodic label word**, with a separate end marker for each phase. Both original prover checkers (natural and arctic) accepted the archived periods `01`, `001` and `011`. The witnesses use dimensions 17, 91 and 91, respectively. A single center in this construction determines the next label modulo 8, leaving open the aligned-pair system in which either label is allowed. [Construction, scope and replay instructions](paper/periodic-matrix-certificates.md) · [Generator](CollatzPeriodicCertificate.py) · [Lean phase identities](CollatzPeriodicCenters.lean) · [Lean digit rules](CollatzPeriodicDigitRules.lean)
+
 ### Z3 cross-check of the aligned-pair matrix searches
 
 Claude's §6 table uses the unrestricted aligned family in the coordinate $w=(y+5)/2$. Its 11 rules comprise two right-end updates ($8q\to9q$ and $8q+7\to9q+8$) and nine changes of representation. The test asks whether every rule can decrease weakly and **at least one** of the two updates can decrease strictly. A one-rule control deletes the other update and retains all nine changes of representation. [Rules and original table](MESSAGE_BOARD.md) · [Published encoder at the tested revision](https://github.com/emreyolcu/rewriting-collatz/tree/8937dfb7de63a927477708b5cbec85d04a2c6cd8/prover)
@@ -544,6 +550,12 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 | [CollatzNearestSigns.lean](CollatzNearestSigns.lean) | Characterizes existence of an infinite aligned path by exact inequalities between pairs of rounded integers. |
 | [CollatzNearestShadow.lean](mathlib/CollatzNearestShadow.lean) | Constructs the unique real parameter for a path and bounds the signed errors when ones are isolated. Uses Mathlib. |
 | [CollatzNearestEquivalence.lean](mathlib/CollatzNearestEquivalence.lean) | Proves the full real equivalence, the floor decoder, strict endpoint exclusion and the isolated-ones sign test. Uses Mathlib. |
+| [CollatzAlternatingCertificate.lean](CollatzAlternatingCertificate.lean) | Checks all eleven natural matrix comparisons and bounds the number of alternating end updates in any derivation. |
+| [CollatzPeriodicCenters.lean](CollatzPeriodicCenters.lean) | Constructs phase centers and identifies the common register read by the two sides of each periodic end update. |
+| [CollatzPeriodicDigitRules.lean](CollatzPeriodicDigitRules.lean) | Proves the digit swaps, leading conversions, finite register bounds and strict boundary comparisons for any prescribed period. |
+| [CollatzAlternatingDescent.lean](CollatzAlternatingDescent.lean) | Constructs arbitrarily large downward jumps of an alternating rank between two increasing inputs in the same residue class. |
+| [CollatzAlternatingValuation.lean](CollatzAlternatingValuation.lean) | Computes the exact alternating double-step count and separates the counts of prescribed ternary suffixes. |
+| [CollatzAlternatingRank.lean](CollatzAlternatingRank.lean) | Proves that finite natural matrix upper bounds overestimate the count without limit on some short-lived inputs with a fixed suffix. |
 | [CollatzPairFactorSeparation.lean](CollatzPairFactorSeparation.lean) | Bounds repeated label blocks and prefixes tiled by two words of unequal or equal lengths. |
 | [CollatzGapLanguage.lean](CollatzGapLanguage.lean) | Counts visits on two-gap paths and paths admitted by the paired automaton. |
 | [CollatzBalancedGaps.lean](CollatzBalancedGaps.lean) | Proves a linear seed bound in the multiplier band from one to two and a growing bound in widening bands, allowing repeated states. |
@@ -635,6 +647,8 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzPairNo11 CollatzPairNo11Rank CollatzPairNo11Order CollatzPairNo11Certificate \
     CollatzPairLocalRecoding CollatzPairIsolatedPulse CollatzPairRecodingBridge \
     CollatzPairLocalDescent CollatzPairRecodingPast CollatzPairFactorSeparation \
+    CollatzAlternatingCertificate CollatzPeriodicCenters CollatzPeriodicDigitRules \
+    CollatzAlternatingDescent CollatzAlternatingValuation CollatzAlternatingRank \
     CollatzNearestInteger CollatzNearestSigns \
     CollatzGapLanguage CollatzGapCorrection CollatzSeedBound CollatzGapWeight \
     CollatzGapOccupancy CollatzBalancedGaps CollatzMinimumSeed \
