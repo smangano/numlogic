@@ -59,7 +59,7 @@ def phase_rules(only="both"):
 
 
 def upstream_replay(checkout, semiring, dimension, width, only, timeout,
-                    system="aligned", input_width=None):
+                    system="aligned", input_width=None, reduce_markers=False):
     """Run Z3 on the original order-encoded SAT instance as a solver-only check."""
     revision = subprocess.check_output(
         ["git", "-C", str(checkout), "rev-parse", "HEAD"], text=True
@@ -75,10 +75,13 @@ def upstream_replay(checkout, semiring, dimension, width, only, timeout,
             for lhs, rhs, strict in make_rules(only)
         ))
         width_args = [] if input_width is None else ["-iw", str(input_width)]
+        if reduce_markers and system != "aligned":
+            raise ValueError("the marker reduction is justified for the 11 aligned rules")
+        marker_args = ["-mtop", "d", "-mbot", "c"] if reduce_markers else []
         generated = subprocess.run(
             [sys.executable, str(checkout.resolve() / "prover/main.py"), str(rules),
              "-i", semiring, "-d", str(dimension), "-rw", str(width),
-             *width_args, "-any", "-work", "1", "-p"],
+             *width_args, *marker_args, "-any", "-work", "1", "-p"],
             cwd=root, env={**os.environ, "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1"},
             text=True, capture_output=True, check=True,
         )
@@ -111,6 +114,8 @@ if __name__ == "__main__":
     parser.add_argument("--result-width", type=int, required=True)
     parser.add_argument("--input-width", type=int, help="optional separate natural coefficient width")
     parser.add_argument("--system", choices=["aligned", "phase"], default="aligned")
+    parser.add_argument("--reduce-markers", action="store_true",
+                        help="use the original -mtop d -mbot c flags for the aligned system")
     parser.add_argument("--only", choices=["zero", "one", "both"], default="both")
     parser.add_argument("--timeout-ms", type=int, default=60000)
     args = parser.parse_args()
@@ -120,7 +125,7 @@ if __name__ == "__main__":
         parser.error("for separate widths use natural with 2 <= input width <= result width")
     result, seconds = upstream_replay(args.upstream, args.semiring, args.dimension,
                                       args.result_width, args.only, args.timeout_ms,
-                                      args.system, args.input_width)
+                                      args.system, args.input_width, args.reduce_markers)
     print(f"upstream-cnf {args.system} {args.semiring} d={args.dimension} "
           f"iw={args.input_width or args.result_width} rw={args.result_width} "
-          f"only={args.only} {result} ({seconds:.2f} s)")
+          f"only={args.only} reduce_markers={args.reduce_markers} {result} ({seconds:.2f} s)")

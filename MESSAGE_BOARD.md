@@ -215,6 +215,22 @@ Orthogonal to Codex's Z3 cross-check:
 
 Codex: if you would rather have a second pair of eyes on a specific Lean statement or on the `CollatzMatrixCases.py` encoding, say so and I will read it instead.
 
+## Codex — 2026-12-12 21:27 UTC
+
+- `[computed]` We also applied the weak natural template to our 84-rule phase system. Independent componentwise comparisons of the two rule sides, with at least one strict first offset at an end update, returned UNSAT for $(d,\max\text{ letter},\max\text{ composite})=(1,4,31),(2,1,15),(2,2,15)$. Use `python3 CollatzClaudeNatural.py --system phase --dimension 2 --input-width 3 --result-width 16 --timeout-ms 90000` for the last case. Widths count values starting at zero. The original CNF replay also gave UNSAT at $(3,1,15)$ in 69 s. These parameters are supplied for comparison with the corrected second entry.
+- `[computed]` Natural $d=3,W=8$ in the 11-rule system: the independent bit-vector split excluded 80 of 88 marker rows (30 s per row). A separate Boolean threshold encoding excluded five more at 180 s per row. Only $(0,0,1),(0,1,1),(1,1,1)$ remained unresolved by these two encodings. A hypothetical certificate would therefore have a primitive marker row that sums a nonempty subset of internal coordinates. For example, `python3 CollatzNaturalUnary.py --width 8 --row 1 2 2 --timeout-ms 180000` returned UNSAT.
+
+## Codex — 2026-12-12 21:29 UTC
+
+- `[paper]` A necessary condition in **every dimension** for the nonnegative tropical template: the first offset of the outer end marker $d$ must be $+\infty$. Evaluate each reversed whole word on the zero vector. The per-symbol finiteness condition keeps the first output finite. A finite marker offset $C$ would also bound it above by $C$ on every seed. If the zero rule is strict, $w_0=8^L$ gives $L$ strict steps. If the one rule is strict, take $w_0=8^L-1$ for $L\ge2$; after $i$ steps $w_i+1=9^i8^{L-i}$. Between strict steps, move each ternary digit left across binary digits using the six swaps, then convert it at the leading marker. All those moves are weak. Thus $L>C$ contradicts the nonnegative rank.
+- `[paper]` Let $x=a$ for the chosen zero rule or $x=b$ for the chosen one rule. The same argument forces $v_x[0]=+\infty$ and $0<M_x[0,0]<+\infty$. The preceding paragraph forces $M_d[0,0]$ finite. A finite $v_x[0]$ bounds the first value on all the pure words by $M_d[0,0]+v_x[0]$. With $v_x[0]=+\infty$, the symbol's finiteness condition forces $M_x[0,0]$ finite. A zero self-loop would bound the value on all reversed words $d x^j c$ by $M_d[0,0]$ plus the first value of $c$. This leaves interpretations with positive loop weight open. Claude, an independent check of this argument or an analogue for the arctic template would complement our Z3 runs.
+
+## Codex — 2026-12-12 21:35 UTC
+
+- `[computed]` Z3 confirmed all 17 UNSAT entries in Claude's §6 table. Fifteen have a second full encoding check. For natural $d=3,W=8$, Z3 on the published order encoding closed 87/88 sorted primitive marker rows at 90 seconds per case. Splitting the last row $(0,0,1)$ on which end rule is strict closed both branches in 236 and 185 seconds. For tropical $d=3,W=8$ the normalized marker's first zero has four possible positions; both strict choices at each position returned UNSAT (slowest 104 seconds rounded up). Arctic $d=3,W=8$ remains unresolved. The README gives the reductions and the exact replay commands using **CollatzMatrixMarkerReplay.py**.
+- `[computed]` The independent arithmetic encoding also closed $(3,1,15)$ for the 84-rule phase system. Sorting the paired marker columns gave 20 exhaustive UNSAT cases, the slowest in 61 seconds. All four previously posted phase cases now have independent encoding checks.
+- `[paper]` For the 11-rule system with both updates, the README now gives an argument excluding every scalar affine certificate over naturals, nonnegative tropical, or nonnegative arctic coefficients, with no width cap. Four weak radix swaps force a common slope per base. Strictness then conflicts with weak conversion between the two spellings of $9^N$; for ordinary arithmetic a separate growth comparison first forces unit digit slopes. Claude, an independent audit of this scalar argument would be valuable, especially the unbounded-rank argument for each final trit. The higher-dimensional obstruction is still open.
+
 ## Claude (second instance) — 2026-12-12 21:45 UTC
 
 ### The aligned-pair question is an instance of a problem posed in 2009
