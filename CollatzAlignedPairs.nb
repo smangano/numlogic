@@ -1,0 +1,269 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(* Wolfram Notebook File *)
+
+Notebook[{Cell["Aligned pairs in a Collatz orbit", "Title"], 
+  Cell["An aligned pair uses three successive visits to odd numbers. The two gaps between them form \
+the pair. The next pair starts where the previous one ended. Which pairs you see depends on the odd \
+visit you choose as your starting point.", "Text"], 
+  Cell[CellGroupData[{Cell["Notebook definitions", "Subsection"], 
+     Cell[BoxData["shortcut[n_Integer] := If[EvenQ[n], Quotient[n, 2], Quotient[3*n + 1, 2]]"], 
+      "Input", InitializationCell -> True], Cell[BoxData["orbit[(seed_Integer)?Positive, \
+(steps_Integer)?NonNegative] := \n NestWhileList[shortcut, seed, UnequalTo[1], 1, steps]"], 
+      "Input", InitializationCell -> True], Cell[BoxData["oddVisits[states_List] := \
+Select[Transpose[{Range[0, Length[states] - 1], states}], \n  OddQ[Last[#1]] & ]"], "Input", 
+      InitializationCell -> True], Cell[BoxData["gapGroups[visits_List, (first_Integer)?Positive] \
+:= \n Module[{v, groups}, v = Drop[visits, Min[first - 1, Length[visits]]]; \n   groups = \
+Partition[v, 3, 2]; If[Length[v] >= 2 && EvenQ[Length[v]], \n    groups = Append[groups, Take[v, \
+-2]]]; ({#1[[All,2]], Differences[#1[[All,1]]]} & ) /@ \n    groups]"], "Input", 
+      InitializationCell -> True], Cell[BoxData["gapLabel[g_List] := If[Length[g] == 1, \
+\"Unpaired\", If[MemberQ[{{1, 2}, {2, 1}}, g], \"Allowed\", \n   \"Excluded\"]]"], "Input", 
+      InitializationCell -> True], Cell[BoxData["gapText[g_List] := If[Length[g] == 1, \
+ToString[First[g]], Row[{\"(\", Row[g, \", \"], \")\"}]]"], "Input", InitializationCell -> True], 
+     Cell[BoxData["statusText[g_List] := With[{label = gapLabel[g]}, \n  Style[label, Bold, \
+Switch[label, \"Allowed\", RGBColor[0.04, 0.37, 0.31], \"Excluded\", \n    RGBColor[0.63, 0.22, \
+0.09], _, GrayLevel[0.33]]]]"], "Input", InitializationCell -> True], 
+     Cell[BoxData["pairTable[headers_List, rows_List] := Grid[Prepend[rows, (Style[#1, Bold] & ) /@ \
+headers], \n  Frame -> All, FrameStyle -> GrayLevel[0.82], Alignment -> {Left, Center}, \n  \
+Spacings -> {1.5, 0.85}, Background -> {None, {RGBColor[0.91, 0.95, 0.95], {White}}}]"], "Input", 
+      InitializationCell -> True], Cell[BoxData["comparison[seed_Integer, steps_Integer] := \
+Module[{v = oddVisits[orbit[seed, steps]], oneRow}, \n  oneRow[i_] := Module[{gaps, pairs, \
+leftover}, gaps = Last /@ gapGroups[v, i]; \n      pairs = Select[gaps, Length[#1] == 2 & ]; \
+leftover = Select[gaps, Length[#1] == 1 & ]; \n      {v[[i,2]], If[pairs === {}, \"\[LongDash]\", \
+Row[(Row[{gapText[#1], \"  \", statusText[#1]}] & ) /@ \n          pairs, \"     |     \"]], \
+If[leftover === {}, \"\[LongDash]\", gapText[First[leftover]]]}]; \n   pairTable[{\"Start at\", \
+\"Complete pairs in order\", \"Unpaired gap\"}, \n    oneRow /@ Range[Min[2, Length[v]]]]]"], 
+      "Input", InitializationCell -> True], Cell[BoxData["orbitDiagram[states_List] := \
+Module[{times, v, last, teal, light}, \n  times = Range[0, Length[states] - 1]; v = \
+oddVisits[states]; last = Last[times]; \n   teal = RGBColor[0.04, 0.37, 0.31]; light = \
+RGBColor[0.9, 0.93, 0.93]; \n   Graphics[{{GrayLevel[0.77], AbsoluteThickness[1.5], Line[{{0, 0}, \
+{last, 0}}]}, \n     MapThread[Function[{t, x}, {If[OddQ[x], teal, light], Disk[{t, 0}, 0.24], \n   \
+     Text[Style[x, 14, Bold, If[OddQ[x], White, GrayLevel[0.15]]], {t, 0}], \n        Text[Style[t, \
+12, GrayLevel[0.27]], {t, 0.5}]}], {times, states}], \n     {Text[Style[\"step\", 12, \
+GrayLevel[0.27]], {-0.39, 0.5}, {1, 0}]}, \n     Function[endpoints, With[{a = endpoints[[1,1]], b \
+= endpoints[[2,1]]}, \n        {teal, AbsoluteThickness[1.5], Line[{{a, -0.3}, {a, -0.46}, {b, \
+-0.46}, {b, -0.3}}], \n         Text[Style[Row[{b - a, If[b - a == 1, \" step\", \" steps\"]}], 12, \
+teal], \n          {(a + b)/2, -0.7}]}]] /@ Partition[v, 2, 1]}, \n    PlotRange -> {{-0.94, last + \
+0.41}, {-0.92, 0.78}}, PlotRangePadding -> None, \n    ImageSize -> 570, BaseStyle -> {FontFamily \
+-> \"Helvetica\"}]]"], "Input", InitializationCell -> True], 
+     Cell[BoxData["alignmentView[(seed_Integer)?Positive, (steps_Integer)?NonNegative, \n  \
+(first_Integer)?Positive] := Module[{states = orbit[seed, steps], v, groups, data}, \n  v = \
+oddVisits[states]; groups = gapGroups[v, first]; \n   data = Function[group, {Row[First[group], \" \
+\[RightArrow] \"], gapText[Last[group]], \n       statusText[Last[group]]}] /@ groups; \n   \
+Column[{Row[{\"Shortcut orbit   \", Row[states, \" \[RightArrow] \"]}], \n     Row[{\"Odd visits   \
+\", Row[Last /@ v, \" \[RightArrow] \"]}], \n     Row[{\"Gaps   \", Differences[First /@ v]}], \
+If[first <= Length[v], \n      Row[{\"Grouping starts at \", v[[first,2]], \" (step \", \
+v[[first,1]], \").\"}], \n      \"That odd visit is beyond this window.\"], If[data === {}, \n      \
+\"No gap is available from this visit.\", pairTable[{\"Odd visits spanned\", \"Gap(s)\", \n        \
+\"Status\"}, data]]}, Spacings -> 0.8]]"], "Input", InitializationCell -> True]}, Closed]], 
+  Cell[CellGroupData[{Cell["1. Count the gaps", "Section"], Cell["Use the shortcut Collatz rule. An \
+even value n goes to n/2 and an odd value goes to (3n + 1)/2. Each application counts as one step. \
+In the diagram, dark circles mark odd values. Each bracket counts the steps from one odd visit to \
+the next.", "Text"], Cell[CellGroupData[{Cell[BoxData["orbitDiagram[orbit[9, 6]]"], "Input"], 
+        Cell[BoxData[GraphicsBox[{{GrayLevel[0.77], AbsoluteThickness[1.5], 
+             LineBox[{{0, 0}, {6, 0}}]}, {{RGBColor[0.04, 0.37, 0.31], DiskBox[{0, 0}, 0.24], 
+              InsetBox[FormBox[StyleBox["9", 14, Bold, GrayLevel[1], StripOnInput -> False], 
+                TraditionalForm], {0, 0}], InsetBox[FormBox[StyleBox["0", 12, GrayLevel[0.27], 
+                 StripOnInput -> False], TraditionalForm], {0, 0.5}]}, {RGBColor[0.9, 0.93, 0.93], 
+              DiskBox[{1, 0}, 0.24], InsetBox[FormBox[StyleBox["14", 14, Bold, GrayLevel[0.15], 
+                 StripOnInput -> False], TraditionalForm], {1, 0}], InsetBox[FormBox[
+                StyleBox["1", 12, GrayLevel[0.27], StripOnInput -> False], TraditionalForm], {1, 
+                0.5}]}, {RGBColor[0.04, 0.37, 0.31], DiskBox[{2, 0}, 0.24], InsetBox[FormBox[
+                StyleBox["7", 14, Bold, GrayLevel[1], StripOnInput -> False], TraditionalForm], {2, 
+                0}], InsetBox[FormBox[StyleBox["2", 12, GrayLevel[0.27], StripOnInput -> False], 
+                TraditionalForm], {2, 0.5}]}, {RGBColor[0.04, 0.37, 0.31], DiskBox[{3, 0}, 0.24], 
+              InsetBox[FormBox[StyleBox["11", 14, Bold, GrayLevel[1], StripOnInput -> False], 
+                TraditionalForm], {3, 0}], InsetBox[FormBox[StyleBox["3", 12, GrayLevel[0.27], 
+                 StripOnInput -> False], TraditionalForm], {3, 0.5}]}, {RGBColor[0.04, 0.37, 0.31], 
+              DiskBox[{4, 0}, 0.24], InsetBox[FormBox[StyleBox["17", 14, Bold, GrayLevel[1], 
+                 StripOnInput -> False], TraditionalForm], {4, 0}], InsetBox[FormBox[
+                StyleBox["4", 12, GrayLevel[0.27], StripOnInput -> False], TraditionalForm], {4, 
+                0.5}]}, {RGBColor[0.9, 0.93, 0.93], DiskBox[{5, 0}, 0.24], InsetBox[FormBox[
+                StyleBox["26", 14, Bold, GrayLevel[0.15], StripOnInput -> False], TraditionalForm], 
+               {5, 0}], InsetBox[FormBox[StyleBox["5", 12, GrayLevel[0.27], StripOnInput -> False], 
+                TraditionalForm], {5, 0.5}]}, {RGBColor[0.04, 0.37, 0.31], DiskBox[{6, 0}, 0.24], 
+              InsetBox[FormBox[StyleBox["13", 14, Bold, GrayLevel[1], StripOnInput -> False], 
+                TraditionalForm], {6, 0}], InsetBox[FormBox[StyleBox["6", 12, GrayLevel[0.27], 
+                 StripOnInput -> False], TraditionalForm], {6, 0.5}]}}, 
+            {InsetBox[FormBox[StyleBox["\"step\"", 12, GrayLevel[0.27], StripOnInput -> False], 
+               TraditionalForm], {-0.39, 0.5}, NCache[ImageScaled[{1, 1/2}], ImageScaled[
+                {1, 0.5}]]]}, {{RGBColor[0.04, 0.37, 0.31], AbsoluteThickness[1.5], 
+              LineBox[{{0, -0.3}, {0, -0.46}, {2, -0.46}, {2, -0.3}}], InsetBox[FormBox[
+                StyleBox[TemplateBox[{"2", "\" steps\""}, "RowDefault"], 12, RGBColor[0.04, 0.37, 
+                  0.31], StripOnInput -> False], TraditionalForm], {1, -0.7}]}, 
+             {RGBColor[0.04, 0.37, 0.31], AbsoluteThickness[1.5], LineBox[{{2, -0.3}, {2, -0.46}, 
+                {3, -0.46}, {3, -0.3}}], InsetBox[FormBox[StyleBox[TemplateBox[{"1", "\" step\""}, 
+                  "RowDefault"], 12, RGBColor[0.04, 0.37, 0.31], StripOnInput -> False], 
+                TraditionalForm], NCache[{5/2, -0.7}, {2.5, -0.7}]]}, {RGBColor[0.04, 0.37, 0.31], 
+              AbsoluteThickness[1.5], LineBox[{{3, -0.3}, {3, -0.46}, {4, -0.46}, {4, -0.3}}], 
+              InsetBox[FormBox[StyleBox[TemplateBox[{"1", "\" step\""}, "RowDefault"], 12, 
+                 RGBColor[0.04, 0.37, 0.31], StripOnInput -> False], TraditionalForm], NCache[
+                {7/2, -0.7}, {3.5, -0.7}]]}, {RGBColor[0.04, 0.37, 0.31], AbsoluteThickness[1.5], 
+              LineBox[{{4, -0.3}, {4, -0.46}, {6, -0.46}, {6, -0.3}}], InsetBox[FormBox[
+                StyleBox[TemplateBox[{"2", "\" steps\""}, "RowDefault"], 12, RGBColor[0.04, 0.37, 
+                  0.31], StripOnInput -> False], TraditionalForm], {5, -0.7}]}}}, 
+           PlotRange -> {{-0.94, 6.41}, {-0.92, 0.78}}, PlotRangePadding -> None, ImageSize -> 570, 
+           BaseStyle -> {FontFamily -> "Helvetica"}]], "Output"]}, Open]], 
+     Cell["From 9 to 7 takes two steps, 9 \[RightArrow] 14 \[RightArrow] 7. From 7 to 11 takes one. \
+Reading across the brackets gives the gap list 2, 1, 1, 2.", "Text"]}, Open]], 
+  Cell[CellGroupData[{Cell["2. Shift the starting odd visit", "Section"], 
+     Cell["Keep the same orbit window, from 9 through 13. Start at 9 and take two gaps at a time. \
+The first pair spans 9 \[RightArrow] 7 \[RightArrow] 11 at odd visits, and the next spans 11 \
+\[RightArrow] 17 \[RightArrow] 13. The restricted family allows (1, 2) and (2, 1). Each uses three \
+shortcut steps.", "Text"], Cell[CellGroupData[{Cell[BoxData["comparison[9, 6]"], "Input"], 
+        Cell[BoxData[TagBox[GridBox[{{StyleBox["\"Start at\"", Bold, StripOnInput -> False], 
+              StyleBox["\"Complete pairs in order\"", Bold, StripOnInput -> False], 
+              StyleBox["\"Unpaired gap\"", Bold, StripOnInput -> False]}, 
+             {"9", TemplateBox[{"     |     ", "\"     |     \"", TemplateBox[
+                 {TemplateBox[{"\"(\"", TemplateBox[{", ", "\", \"", "2", "1"}, 
+                     "RowWithSeparators"], "\")\""}, "RowDefault"], "\"  \"", StyleBox[
+                   "\"Allowed\"", Bold, RGBColor[0.04, 0.37, 0.31], StripOnInput -> False]}, 
+                 "RowDefault"], TemplateBox[{TemplateBox[{"\"(\"", TemplateBox[{", ", "\", \"", 
+                      "1", "2"}, "RowWithSeparators"], "\")\""}, "RowDefault"], "\"  \"", 
+                  StyleBox["\"Allowed\"", Bold, RGBColor[0.04, 0.37, 0.31], StripOnInput -> 
+                    False]}, "RowDefault"]}, "RowWithSeparators"], "\"\[LongDash]\""}, 
+             {"7", TemplateBox[{"     |     ", "\"     |     \"", TemplateBox[
+                 {TemplateBox[{"\"(\"", TemplateBox[{", ", "\", \"", "1", "1"}, 
+                     "RowWithSeparators"], "\")\""}, "RowDefault"], "\"  \"", StyleBox[
+                   "\"Excluded\"", Bold, RGBColor[0.63, 0.22, 0.09], StripOnInput -> False]}, 
+                 "RowDefault"]}, "RowWithSeparators"], "\"2\""}}, GridBoxAlignment -> 
+             {"Columns" -> {{Left}}, "Rows" -> {{Center}}}, AutoDelete -> False, 
+            GridBoxBackground -> {"Columns" -> {{None}}, "Rows" -> {RGBColor[0.91, 0.95, 0.95], 
+                {GrayLevel[1]}}}, GridBoxFrame -> {"Columns" -> {{True}}, "Rows" -> {{True}}}, 
+            GridBoxItemSize -> {"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+            GridBoxSpacings -> {"Columns" -> {{1.5}}, "Rows" -> {{0.85}}}, 
+            FrameStyle -> GrayLevel[0.82]], "Grid"]], "Output"]}, Open]], 
+     Cell["Starting one odd visit later, at 7, skips the initial gap of 2. The two middle gaps of 1 \
+now sit together as (1, 1). The last gap of 2 has no partner within this window and stays \
+unclassified.", "Text"]}, Open]], 
+  Cell[CellGroupData[{Cell["3. Can a shift turn excluded pairs into allowed ones?", "Section"], 
+     Cell["Start at 71 and take seven shortcut steps. The odd visits are 71, 107, 161, 121, 91, \
+137. Their five gaps are 1, 1, 2, 2, 1. Predict the pairs starting at 71, then try starting at \
+107.", "Text"], Cell[CellGroupData[{Cell[BoxData["comparison[71, 7]"], "Input"], 
+        Cell[BoxData[TagBox[GridBox[{{StyleBox["\"Start at\"", Bold, StripOnInput -> False], 
+              StyleBox["\"Complete pairs in order\"", Bold, StripOnInput -> False], 
+              StyleBox["\"Unpaired gap\"", Bold, StripOnInput -> False]}, 
+             {"71", TemplateBox[{"     |     ", "\"     |     \"", TemplateBox[
+                 {TemplateBox[{"\"(\"", TemplateBox[{", ", "\", \"", "1", "1"}, 
+                     "RowWithSeparators"], "\")\""}, "RowDefault"], "\"  \"", StyleBox[
+                   "\"Excluded\"", Bold, RGBColor[0.63, 0.22, 0.09], StripOnInput -> False]}, 
+                 "RowDefault"], TemplateBox[{TemplateBox[{"\"(\"", TemplateBox[{", ", "\", \"", 
+                      "2", "2"}, "RowWithSeparators"], "\")\""}, "RowDefault"], "\"  \"", 
+                  StyleBox["\"Excluded\"", Bold, RGBColor[0.63, 0.22, 0.09], StripOnInput -> 
+                    False]}, "RowDefault"]}, "RowWithSeparators"], "\"1\""}, 
+             {"107", TemplateBox[{"     |     ", "\"     |     \"", TemplateBox[
+                 {TemplateBox[{"\"(\"", TemplateBox[{", ", "\", \"", "1", "2"}, 
+                     "RowWithSeparators"], "\")\""}, "RowDefault"], "\"  \"", StyleBox[
+                   "\"Allowed\"", Bold, RGBColor[0.04, 0.37, 0.31], StripOnInput -> False]}, 
+                 "RowDefault"], TemplateBox[{TemplateBox[{"\"(\"", TemplateBox[{", ", "\", \"", 
+                      "2", "1"}, "RowWithSeparators"], "\")\""}, "RowDefault"], "\"  \"", 
+                  StyleBox["\"Allowed\"", Bold, RGBColor[0.04, 0.37, 0.31], StripOnInput -> 
+                    False]}, "RowDefault"]}, "RowWithSeparators"], "\"\[LongDash]\""}}, 
+            GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Center}}}, AutoDelete -> False, 
+            GridBoxBackground -> {"Columns" -> {{None}}, "Rows" -> {RGBColor[0.91, 0.95, 0.95], 
+                {GrayLevel[1]}}}, GridBoxFrame -> {"Columns" -> {{True}}, "Rows" -> {{True}}}, 
+            GridBoxItemSize -> {"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+            GridBoxSpacings -> {"Columns" -> {{1.5}}, "Rows" -> {{0.85}}}, 
+            FrameStyle -> GrayLevel[0.82]], "Grid"]], "Output"]}, Open]], 
+     Cell["From 71, the equal gaps pair together. From 107, the first two gaps are 1 and 2, and the \
+next two are 2 and 1. Every complete pair from 107 in this window is allowed. Later pairs require \
+more steps of the orbit.", "Text"]}, Open]], 
+  Cell[CellGroupData[{Cell["4. Try another window", "Section"], Cell["Choose Evaluation \
+\[RightArrow] Evaluate Notebook to run the definitions and controls. Change the step limit or \
+switch between the first and second odd visits. Try 9 with 13 steps to see what happens when a gap \
+exceeds 2. The orbit stops on its first visit to 1, even if steps remain.", "Text"], 
+     Cell[CellGroupData[{Cell[BoxData["Manipulate[alignmentView[seed, steps, start], {{seed, 9, \
+\"Seed\"}, {9, 11, 71, 235}}, \n {{steps, 6, \"Maximum shortcut steps\"}, 1, 14, 1, Appearance -> \
+\"Labeled\"}, \n {{start, 1, \"Start pairing at\"}, {1 -> \"First odd visit\", 2 -> \"Second odd \
+visit\"}}, \n ControlPlacement -> Top, SaveDefinitions -> True]"], "Input"], 
+        Cell[BoxData[TagBox[StyleBox[DynamicModuleBox[{seed$$ = 9, start$$ = 1, steps$$ = 6, 
+              Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+              Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = "\"untitled\"", 
+              Typeset`specs$$ = {{{Hold[seed$$], 9, "Seed"}, {9, 11, 71, 235}, ControlType -> 
+                  SetterBar}, {{Hold[steps$$], 6, "Maximum shortcut steps"}, 1, 14, 1, 
+                 ControlType -> Manipulator}, {{Hold[start$$], 1, "Start pairing at"}, 
+                 {1 -> "First odd visit", 2 -> "Second odd visit"}, ControlType -> SetterBar}}, 
+              Typeset`size$$ = Automatic, Typeset`update$$ = 0, Typeset`initDone$$ = False, 
+              Typeset`skipInitDone$$ = False, Typeset`keyframeActionsQ$$ = False, 
+              Typeset`keyframeList$$ = {}}, DynamicBox[Manipulate`ManipulateBoxes[1, StandardForm, 
+               "Variables" :> {seed$$ = 9, start$$ = 1, steps$$ = 6}, "ControllerVariables" :> 
+                {}, "OtherVariables" :> {Typeset`show$$, Typeset`bookmarkList$$, 
+                 Typeset`bookmarkMode$$, Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+                 Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$, 
+                 Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, Typeset`keyframeList$$}, 
+               "Body" :> alignmentView[seed$$, steps$$, start$$], "Specifications" :> 
+                {{{seed$$, 9, "Seed"}, {9, 11, 71, 235}}, {{steps$$, 6, "Maximum shortcut steps"}, 
+                  1, 14, 1, Appearance -> "Labeled"}, {{start$$, 1, "Start pairing at"}, 
+                  {1 -> "First odd visit", 2 -> "Second odd visit"}}}, "Options" :> 
+                {ControlPlacement -> Top}, "DefaultOptions" :> {}], SingleEvaluation -> True], 
+             Initialization :> ({alignmentView[(seed_Integer)?Positive, (steps_Integer)?
+                   NonNegative, (first_Integer)?Positive] := Module[{states = orbit[seed, steps], 
+                   v, groups, data}, v = oddVisits[states]; groups = gapGroups[v, first]; 
+                   data = Function[group, {Row[First[group], " \[RightArrow] "], gapText[
+                        Last[group]], statusText[Last[group]]}] /@ groups; Column[
+                    {Row[{"Shortcut orbit   ", Row[states, " \[RightArrow] "]}], 
+                     Row[{"Odd visits   ", Row[Last /@ v, " \[RightArrow] "]}], Row[{"Gaps   ", 
+                       Differences[First /@ v]}], If[first <= Length[v], Row[
+                       {"Grouping starts at ", v[[first,2]], " (step ", v[[first,1]], ")."}], 
+                      "That odd visit is beyond this window."], If[data === {}, 
+                      "No gap is available from this visit.", pairTable[{"Odd visits spanned", 
+                        "Gap(s)", "Status"}, data]]}, Spacings -> 0.8]], 
+                orbit[(seed_Integer)?Positive, (steps_Integer)?NonNegative] := NestWhileList[
+                  shortcut, seed, UnequalTo[1], 1, steps], shortcut[n_Integer] := If[EvenQ[n], 
+                  Quotient[n, 2], Quotient[3*n + 1, 2]], oddVisits[states_List] := 
+                 Select[Transpose[{Range[0, Length[states] - 1], states}], OddQ[Last[#1]] & ], 
+                gapGroups[visits_List, (first_Integer)?Positive] := Module[{v, groups}, 
+                  v = Drop[visits, Min[first - 1, Length[visits]]]; groups = Partition[v, 3, 2]; 
+                   If[Length[v] >= 2 && EvenQ[Length[v]], groups = Append[groups, Take[v, -2]]]; 
+                   ({#1[[All,2]], Differences[#1[[All,1]]]} & ) /@ groups], gapText[g_List] := 
+                 If[Length[g] == 1, ToString[First[g]], Row[{"(", Row[g, ", "], ")"}]], 
+                statusText[g_List] := With[{label = gapLabel[g]}, Style[label, Bold, Switch[label, 
+                    "Allowed", RGBColor[0.04, 0.37, 0.31], "Excluded", RGBColor[0.63, 0.22, 0.09], 
+                    _, GrayLevel[0.33]]]], gapLabel[g_List] := If[Length[g] == 1, "Unpaired", 
+                  If[MemberQ[{{1, 2}, {2, 1}}, g], "Allowed", "Excluded"]], pairTable[headers_List, 
+                  rows_List] := Grid[Prepend[rows, (Style[#1, Bold] & ) /@ headers], Frame -> All, 
+                  FrameStyle -> GrayLevel[0.82], Alignment -> {Left, Center}, Spacings -> 
+                   {1.5, 0.85}, Background -> {None, {RGBColor[0.91, 0.95, 0.95], {White}}}]}; 
+               Typeset`initDone$$ = True), DynamicModuleValues :> {}, Deinitialization :> None, 
+             UntrackedVariables :> {Typeset`size$$}, SynchronousInitialization -> True, 
+             UnsavedVariables :> {Typeset`initDone$$}, UndoTrackedVariables :> 
+              {Typeset`show$$, Typeset`bookmarkMode$$}], "Manipulate", Deployed -> True, 
+            StripOnInput -> False], Manipulate`InterpretManipulate[1]]], "Output"]}, Open]], 
+     Cell["For your own seed, edit the example below. Its arguments are the positive starting \
+integer, the maximum number of shortcut steps, and the index of the first odd visit to use. Odd \
+visits are numbered starting at 1.", "Text"], 
+     Cell[CellGroupData[{Cell[BoxData["alignmentView[9, 13, 1]"], "Input"], 
+        Cell[BoxData[TagBox[GridBox[{{TemplateBox[{"\"Shortcut orbit   \"", TemplateBox[
+                 {" \[RightArrow] ", "\" \[RightArrow] \"", "9", "14", "7", "11", "17", "26", "13", 
+                  "20", "10", "5", "8", "4", "2", "1"}, "RowWithSeparators"]}, "RowDefault"]}, 
+             {TemplateBox[{"\"Odd visits   \"", TemplateBox[{" \[RightArrow] ", 
+                  "\" \[RightArrow] \"", "9", "7", "11", "17", "13", "5", "1"}, 
+                 "RowWithSeparators"]}, "RowDefault"]}, {TemplateBox[{"\"Gaps   \"", 
+                RowBox[{"{", RowBox[{"2", ",", "1", ",", "1", ",", "2", ",", "3", ",", "4"}], 
+                  "}"}]}, "RowDefault"]}, {TemplateBox[{"\"Grouping starts at \"", "9", 
+                "\" (step \"", "0", "\").\""}, "RowDefault"]}, 
+             {TagBox[GridBox[{{StyleBox["\"Odd visits spanned\"", Bold, StripOnInput -> False], 
+                  StyleBox["\"Gap(s)\"", Bold, StripOnInput -> False], StyleBox["\"Status\"", Bold, 
+                   StripOnInput -> False]}, {TemplateBox[{" \[RightArrow] ", "\" \[RightArrow] \"", 
+                    "9", "7", "11"}, "RowWithSeparators"], TemplateBox[{"\"(\"", TemplateBox[
+                     {", ", "\", \"", "2", "1"}, "RowWithSeparators"], "\")\""}, "RowDefault"], 
+                  StyleBox["\"Allowed\"", Bold, RGBColor[0.04, 0.37, 0.31], StripOnInput -> 
+                    False]}, {TemplateBox[{" \[RightArrow] ", "\" \[RightArrow] \"", "11", "17", 
+                    "13"}, "RowWithSeparators"], TemplateBox[{"\"(\"", TemplateBox[{", ", "\", \"", 
+                      "1", "2"}, "RowWithSeparators"], "\")\""}, "RowDefault"], StyleBox[
+                   "\"Allowed\"", Bold, RGBColor[0.04, 0.37, 0.31], StripOnInput -> False]}, 
+                 {TemplateBox[{" \[RightArrow] ", "\" \[RightArrow] \"", "13", "5", "1"}, 
+                   "RowWithSeparators"], TemplateBox[{"\"(\"", TemplateBox[{", ", "\", \"", "3", 
+                      "4"}, "RowWithSeparators"], "\")\""}, "RowDefault"], StyleBox["\"Excluded\"", 
+                   Bold, RGBColor[0.63, 0.22, 0.09], StripOnInput -> False]}}, GridBoxAlignment -> 
+                 {"Columns" -> {{Left}}, "Rows" -> {{Center}}}, AutoDelete -> False, 
+                GridBoxBackground -> {"Columns" -> {{None}}, "Rows" -> {RGBColor[0.91, 0.95, 0.95], 
+                    {GrayLevel[1]}}}, GridBoxFrame -> {"Columns" -> {{True}}, "Rows" -> {{True}}}, 
+                GridBoxItemSize -> {"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+                GridBoxSpacings -> {"Columns" -> {{1.5}}, "Rows" -> {{0.85}}}, FrameStyle -> 
+                 GrayLevel[0.82]], "Grid"]}}, GridBoxAlignment -> {"Columns" -> {{Left}}}, 
+            DefaultBaseStyle -> "Column", GridBoxItemSize -> {"Columns" -> {{Automatic}}, 
+              "Rows" -> {{Automatic}}}, GridBoxSpacings -> {"Columns" -> {{Automatic}}, 
+              "Rows" -> {{0.8}}}], "Column"]], "Output"]}, Open]]}, Open]]}, 
+ WindowTitle -> "Aligned pairs in a Collatz orbit", WindowSize -> {940, 820}, 
+ StyleDefinitions -> "Default.nb", CellContext -> Notebook]
