@@ -1,0 +1,8 @@
+'CollatzNearestInteger.to_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNearestInteger.decode' depends on axioms: [propext, Quot.sound]
+'CollatzNearestInteger.of_signed' depends on axioms: [propext, Quot.sound]
+'CollatzNearestInteger.defects_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNearestSigns.signs_of_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNearestSigns.shadow_of_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNearestSigns.path_of_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNearestSigns.integer_shadow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

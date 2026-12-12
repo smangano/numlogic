@@ -1,0 +1,23 @@
+import CollatzPairNo11
+import CollatzPairNo11Rank
+import CollatzPairNo11Order
+import CollatzPairNo11Certificate
+import CollatzPairLocalRecoding
+import CollatzPairIsolatedPulse
+import CollatzPairRecodingBridge
+import CollatzPairLocalDescent
+import CollatzPairRecodingPast
+import CollatzPairFactorSeparation
+
+#print axioms CollatzPairNo11.infinite_sumClasses_iff
+#print axioms CollatzPairNo11.adjacentSum_path
+#print axioms CollatzPairNo11Rank.no_polynomial_rank
+#print axioms CollatzPairNo11Rank.shell_return
+#print axioms CollatzPairNo11Order.gap_no11
+#print axioms CollatzPairNo11Certificate.odd_seed_no11
+#print axioms CollatzPairLocalDescent.no_local_descent
+#print axioms CollatzPairRecodingPast.no_two_sided_descent
+#print axioms CollatzPairRecodingPast.no_mixed_residue_descent
+#print axioms CollatzPairFactorSeparation.seventeen_blocks
+#print axioms CollatzPairFactorSeparation.TwoTiles.four_pow_le_seed
+#print axioms CollatzPairIsolatedPulse.isolated_pulse

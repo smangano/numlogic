@@ -1,0 +1,85 @@
+bin9-natural-d1-rw4                        UNSAT        0.4s  CNF: 764 variables, 4339 clauses
+bin9-natural-d1-rw8                        UNSAT        0.4s  CNF: 1780 variables, 14107 clauses
+bin9-arctic-d1-rw4                         UNSAT        0.4s  CNF: 764 variables, 3368 clauses
+bin9-arctic-d1-rw8                         UNSAT        0.4s  CNF: 1780 variables, 12232 clauses
+bin9-natural-d2-rw4                        UNSAT        0.6s  CNF: 4796 variables, 29263 clauses
+bin9-arctic-d2-rw4                         UNSAT        0.6s  CNF: 4796 variables, 21096 clauses
+bin9-tropical-d1-rw4                       UNSAT        0.4s  CNF: 764 variables, 3824 clauses
+bin9-tropical-d1-rw8                       UNSAT        0.4s  CNF: 1780 variables, 15424 clauses
+bin9-tropical-d2-rw4                       UNSAT        0.4s  CNF: 4796 variables, 23832 clauses
+oct9-natural-d1-rw4                        UNSAT        0.4s  CNF: 2690 variables, 16159 clauses
+oct9-natural-d1-rw8                        UNSAT        0.6s  CNF: 6274 variables, 52431 clauses
+oct9-arctic-d1-rw4                         UNSAT        0.4s  CNF: 2690 variables, 12522 clauses
+oct9-arctic-d1-rw8                         UNSAT        0.6s  CNF: 6274 variables, 45418 clauses
+oct9-tropical-d1-rw4                       UNSAT        0.4s  CNF: 2690 variables, 14214 clauses
+oct9-arctic-d2-rw4                         UNSAT        1.0s  CNF: 17372 variables, 78404 clauses
+oct9-natural-d2-rw4                        UNSAT        1.8s  CNF: 17372 variables, 108807 clauses
+oct9-tropical-d1-rw8                       UNSAT        0.6s  CNF: 6274 variables, 57262 clauses
+oct9-tropical-d2-rw4                       UNSAT        0.8s  CNF: 17372 variables, 88556 clauses
+gap5-natural-d1-rw4                        UNSAT        0.4s  CNF: 325 variables, 1797 clauses
+gap5-natural-d1-rw8                        UNSAT        0.4s  CNF: 753 variables, 5817 clauses
+gap5-natural-d2-rw4                        UNSAT        0.4s  CNF: 1990 variables, 11991 clauses
+bin9-natural-d2-rw8                        UNSAT        3.8s  CNF: 11188 variables, 96551 clauses
+bin9-tropical-d2-rw8                       UNSAT        3.4s  CNF: 11188 variables, 94808 clauses
+gap5-arctic-d1-rw4                         UNSAT        0.4s  CNF: 325 variables, 1409 clauses
+gap5-arctic-d1-rw8                         UNSAT        0.4s  CNF: 753 variables, 5073 clauses
+gap5-arctic-d2-rw4                         UNSAT        0.4s  CNF: 1990 variables, 8706 clauses
+gap5-natural-d2-rw8                        UNSAT        1.0s  CNF: 4638 variables, 39519 clauses
+gap5-tropical-d1-rw4                       UNSAT        0.4s  CNF: 325 variables, 1595 clauses
+gap5-tropical-d1-rw8                       UNSAT        0.4s  CNF: 753 variables, 6375 clauses
+gap5-tropical-d2-rw4                       UNSAT        0.4s  CNF: 1990 variables, 9822 clauses
+gap5-tropical-d2-rw8                       UNSAT        1.8s  CNF: 4638 variables, 38918 clauses
+gap5-arctic-d2-rw8                         UNSAT        3.6s  CNF: 4638 variables, 31106 clauses
+ap-tile-natural-d1-rw4                     UNSAT        3.2s  CNF: 10999 variables, 67387 clauses  removed: (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>)
+bin9-arctic-d2-rw8                         UNSAT        8.1s  CNF: 11188 variables, 75656 clauses
+ap-tile-arctic-d1-rw4                      UNSAT        2.4s  CNF: 10999 variables, 52067 clauses  removed: (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>)
+ap-tile-tropical-d1-rw4                    UNSAT        2.4s  CNF: 10999 variables, 59177 clauses  removed: (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d)
+oct9-tropical-d2-rw8                       UNSAT       14.7s  CNF: 40532 variables, 351932 clauses
+ap-tile-arctic-d1-rw8                      UNSAT       15.4s  CNF: 25643 variables, 189499 clauses  removed: (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>)
+ap-arcneg-d1-rw4-nw3                       QED          0.4s  CNF: 336 variables, 1224 clauses  removed: daaa -> dee; dbbb -> dgg
+gap5-arcneg-d1-rw4-nw3                     QED          0.4s  CNF: 346 variables, 1285 clauses  removed: da -> d; dbaa -> dabe; dbba -> dbaf; dbbb -> dbbg
+ap-arcneg-d2-rw4-nw3                       QED          0.4s  CNF: 2001 variables, 7646 clauses  removed: daaa -> dee; dbbb -> dgg
+gap5-arcneg-d2-rw4-nw3                     QED          0.4s  CNF: 2059 variables, 7962 clauses  removed: da -> d; dbaa -> dabe; dbba -> dbaf; dbbb -> dbbg
+ap-arcneg-d2-rw8-nw4                       UNSAT        1.0s  CNF: 4496 variables, 37166 clauses
+ap-tile-natural-d1-rw8                     UNSAT       21.5s  CNF: 25643 variables, 218975 clauses  removed: (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d)
+ap-arcneg-d3-rw4-nw3                       QED          0.4s  CNF: 6078 variables, 23594 clauses  removed: daaa -> dee; dbbb -> dgg
+gap5-arcneg-d2-rw8-nw4                     UNSAT        1.0s  CNF: 4638 variables, 38546 clauses
+gap5-arcneg-d3-rw4-nw3                     QED          0.4s  CNF: 6260 variables, 24503 clauses  removed: da -> d; dbaa -> dabe; dbba -> dbaf; dbbb -> dbbg
+bin9-arctic-d3-rw4                         UNSAT        5.8s  CNF: 14834 variables, 65054 clauses
+bin9-tropical-d3-rw4                       UNSAT        1.2s  CNF: 14834 variables, 73262 clauses
+ap-tile-tropical-d1-rw8                    UNSAT       23.3s  CNF: 25643 variables, 239269 clauses  removed: (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,a) (a,a) (a,a) (a,c) -> (d,e) (e,e) (e,c)
+oct9-arctic-d2-rw8                         UNSAT       37.4s  CNF: 40532 variables, 280868 clauses
+gap5-tropical-d3-rw4                       UNSAT        1.0s  CNF: 6115 variables, 30083 clauses
+gap5-natural-d3-rw4                        UNSAT        9.8s  CNF: 6115 variables, 38039 clauses
+oct9-natural-d2-rw8                        UNSAT       46.2s  CNF: 40532 variables, 358607 clauses
+gap5-arctic-d3-rw4                         UNSAT       16.6s  CNF: 6115 variables, 26735 clauses
+bin9-natural-d3-rw4                        UNSAT       26.3s  CNF: 14834 variables, 93021 clauses
+oct9-tropical-d3-rw4                       UNSAT        7.4s  CNF: 54200 variables, 272120 clauses
+oct9-arctic-d3-rw4                         UNSAT       27.5s  CNF: 54200 variables, 241664 clauses
+ap-tile-tropical-d2-rw4                    UNSAT      146.7s  CNF: 72070 variables, 370578 clauses  removed: (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,b) (b,b) (b,b) (b,e) -> (d,g) (g,g) (g,e); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,a) (a,a) (a,a) (a,g) -> (d,e) (e,e) (e,g); (d,a) (a,a) (a,a) (a,c) -> (d,e) (e,e) (e,c); (d,b) (b,b) (b,b) (b,c) -> (d,g) (g,g) (g,c)
+oct9-natural-d3-rw4                        UNSAT      572.3s  CNF: 54200 variables, 345633 clauses
+ap-tile-natural-d2-rw4                     TIMEOUT   1200.1s  CNF: 72070 variables, 455621 clauses  removed: (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,b) (b,b) (b,b) (b,e) -> (d,g) (g,g) (g,e); (d,a) (a,a) (a,a) (a,g) -> (d,e) (e,e) (e,g); (d,a) (a,a) (a,a) (a,c) -> (d,e) (e,e) (e,c)
+ap-tile-arctic-d2-rw4                      TIMEOUT   1200.1s  CNF: 72070 variables, 327918 clauses  removed: (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,b) (b,b) (b,b) (b,e) -> (d,g) (g,g) (g,e); (d,a) (a,a) (a,a) (a,g) -> (d,e) (e,e) (e,g); (d,a) (a,a) (a,a) (a,c) -> (d,e) (e,e) (e,c); (d,b) (b,b) (b,b) (b,c) -> (d,g) (g,g) (g,c)
+ap-tile-natural-d2-rw8                     TIMEOUT   1200.1s  CNF: 168142 variables, 1502757 clauses  removed: (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,a) (a,a) (a,a) (a,g) -> (d,e) (e,e) (e,g); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,b) (b,b) (b,b) (b,e) -> (d,g) (g,g) (g,e); (d,a) (a,a) (a,a) (a,c) -> (d,e) (e,e) (e,c)
+ap-tile-natural-d3-rw4                     TIMEOUT   1200.2s  CNF: 225889 variables, 1449167 clauses  removed: (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,b) (b,b) (b,b) (b,e) -> (d,g) (g,g) (g,e); (d,a) (a,a) (a,a) (a,g) -> (d,e) (e,e) (e,g); (d,a) (a,a) (a,a) (a,c) -> (d,e) (e,e) (e,c); (d,b) (b,b) (b,b) (b,c) -> (d,g) (g,g) (g,c)
+ap-tile-arctic-d2-rw8                      TIMEOUT   1200.2s  CNF: 168142 variables, 1176294 clauses  removed: (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,a) (a,a) (a,a) (a,g) -> (d,e) (e,e) (e,g); (d,a) (a,a) (a,a) (a,c) -> (d,e) (e,e) (e,c); (d,b) (b,b) (b,b) (b,e) -> (d,g) (g,g) (g,e); (d,b) (b,b) (b,b) (b,c) -> (d,g) (g,g) (g,c)
+ap-tile-arctic-d3-rw4                      TIMEOUT   1200.0s  CNF: 225889 variables, 1012467 clauses  removed: (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,a) (a,a) (a,a) (a,g) -> (d,e) (e,e) (e,g); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,b) (b,b) (b,b) (b,e) -> (d,g) (g,g) (g,e); (d,a) (a,a) (a,a) (a,c) -> (d,e) (e,e) (e,c); (d,b) (b,b) (b,b) (b,c) -> (d,g) (g,g) (g,c)
+ap-tile-tropical-d2-rw8                    TIMEOUT   1200.1s  CNF: 168142 variables, 1474914 clauses  removed: (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,b) (b,b) (b,b) (b,e) -> (d,g) (g,g) (g,e); (d,a) (a,a) (a,a) (a,g) -> (d,e) (e,e) (e,g); (d,a) (a,a) (a,a) (a,c) -> (d,e) (e,e) (e,c); (d,b) (b,b) (b,b) (b,c) -> (d,g) (g,g) (g,c)
+ap-tile-tropical-d3-rw4                    TIMEOUT   1200.2s  CNF: 225889 variables, 1140447 clauses  removed: (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,a) (a,a) (a,a) (a,c) -> (d,e) (e,e) (e,c); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,a) (a,a) (a,a) (a,g) -> (d,e) (e,e) (e,g); (d,b) (b,b) (b,b) (b,e) -> (d,g) (g,g) (g,e); (d,b) (b,b) (b,b) (b,c) -> (d,g) (g,g) (g,c)
+ap-arctic-d3-rw8-long                      TIMEOUT   1200.2s  CNF: 13820 variables, 91514 clauses
+ap-natural-d4-iw2-rw6                      TIMEOUT   1200.1s  CNF: 22302 variables, 172693 clauses
+ap-natural-d4-rw4                          TIMEOUT   1200.1s  CNF: 13382 variables, 84469 clauses
+ap-natural-d5-iw2-rw4                      TIMEOUT   1200.1s  CNF: 25382 variables, 162129 clauses
+ap-natural-d5-iw2-rw6                      TIMEOUT   1200.0s  CNF: 42302 variables, 331213 clauses
+ap-tropical-d4-rw4                         UNSAT       61.0s  CNF: 13382 variables, 65388 clauses
+ap-natural-d6-iw2-rw4                      TIMEOUT   1200.0s  CNF: 43004 variables, 276597 clauses
+ap-arctic-d4-rw4                           TIMEOUT   1200.1s  CNF: 13382 variables, 58188 clauses
+gap5-natural-d3-rw8                        UNSAT      261.7s  CNF: 14263 variables, 126063 clauses
+ap-arctic-d4-iw3-rw6                       TIMEOUT   1200.1s  CNF: 22302 variables, 122488 clauses
+bin9-arctic-d4-rw4                         UNSAT     1045.3s  CNF: 33614 variables, 147098 clauses
+bin9-natural-d4-iw2-rw6                    UNSAT     1073.9s  CNF: 56022 variables, 437109 clauses
+ap-arctic-d5-rw4                           TIMEOUT   1200.2s  CNF: 25382 variables, 110348 clauses
+ap-tropical-d5-rw4                         TIMEOUT   1200.1s  CNF: 25382 variables, 123848 clauses
+bin9-natural-d3-rw8                        TIMEOUT   1200.1s  CNF: 34610 variables, 308453 clauses
+gap5-natural-d4-iw2-rw6                    TIMEOUT   1200.2s  CNF: 23024 variables, 178601 clauses
+gap5-arctic-d4-rw4                         TIMEOUT   1200.1s  CNF: 13816 variables, 60332 clauses

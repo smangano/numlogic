@@ -1,0 +1,15 @@
+Rewriting system:
+  aaad -> eed
+  ae ->= ea
+  af ->= eb
+  ag ->= fa
+  be ->= fb
+  bf ->= ga
+  bg ->= gb
+  ce ->= cb
+  cf ->= caa
+  cg ->= cab
+CNF: 603 variables, 4512 clauses (0.017 s)
+Timeout: None
+Workers: 1
+UNSAT (0.009 s)

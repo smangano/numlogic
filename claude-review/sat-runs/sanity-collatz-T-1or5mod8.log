@@ -1,0 +1,46 @@
+Rewriting system (reversed):
+  da |-> d
+  dbba |-> dbaf
+  dbbb |-> dbbg
+  ea ->= ae
+  fa ->= be
+  ga ->= af
+  eb ->= bf
+  fb ->= ag
+  gb ->= bg
+  ec ->= bc
+  fc ->= aac
+  gc ->= bac
+CNF: 1809 variables, 10841 clauses (0.019 s)
+Timeout: None
+Workers: 4
+SAT (Attempt 1, 0.007 s)
+
+Natural: dimension 2, input width 4, result width 4
+Relatively top-terminating rules:
+  da -> d
+
+Remaining strict rules:
+  dbba |-> dbaf
+  dbbb |-> dbbg
+CNF: 1748 variables, 10443 clauses (0.010 s)
+Timeout: None
+Workers: 4
+SAT (Attempt 1, 0.003 s)
+
+Natural: dimension 2, input width 4, result width 4
+Relatively top-terminating rules:
+  dbba -> dbaf
+
+Remaining strict rules:
+  dbbb |-> dbbg
+CNF: 1567 variables, 9293 clauses (0.009 s)
+Timeout: None
+Workers: 4
+SAT (Attempt 1, 0.007 s)
+
+Natural: dimension 2, input width 4, result width 4
+Relatively top-terminating rules:
+  dbbb -> dbbg
+
+QED

@@ -1,0 +1,12 @@
+calib-aligned-only-12-natural-d1-rw4	/home/coder/review-work/srs/aligned-only-12.srs -i natural -d 1 -rw 4 -any -work 1
+calib-aligned-only-12-natural-d2-rw4	/home/coder/review-work/srs/aligned-only-12.srs -i natural -d 2 -rw 4 -any -work 1
+calib-aligned-only-12-natural-d3-rw4	/home/coder/review-work/srs/aligned-only-12.srs -i natural -d 3 -rw 4 -any -work 1
+calib-aligned-only-12-arctic-d1-rw4	/home/coder/review-work/srs/aligned-only-12.srs -i arctic -d 1 -rw 4 -any -work 1
+calib-aligned-only-12-arctic-d2-rw4	/home/coder/review-work/srs/aligned-only-12.srs -i arctic -d 2 -rw 4 -any -work 1
+calib-aligned-only-12-arctic-d3-rw4	/home/coder/review-work/srs/aligned-only-12.srs -i arctic -d 3 -rw 4 -any -work 1
+calib-aligned-only-21-natural-d1-rw4	/home/coder/review-work/srs/aligned-only-21.srs -i natural -d 1 -rw 4 -any -work 1
+calib-aligned-only-21-natural-d2-rw4	/home/coder/review-work/srs/aligned-only-21.srs -i natural -d 2 -rw 4 -any -work 1
+calib-aligned-only-21-natural-d3-rw4	/home/coder/review-work/srs/aligned-only-21.srs -i natural -d 3 -rw 4 -any -work 1
+calib-aligned-only-21-arctic-d1-rw4	/home/coder/review-work/srs/aligned-only-21.srs -i arctic -d 1 -rw 4 -any -work 1
+calib-aligned-only-21-arctic-d2-rw4	/home/coder/review-work/srs/aligned-only-21.srs -i arctic -d 2 -rw 4 -any -work 1
+calib-aligned-only-21-arctic-d3-rw4	/home/coder/review-work/srs/aligned-only-21.srs -i arctic -d 3 -rw 4 -any -work 1

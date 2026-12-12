@@ -1,0 +1,95 @@
+Rewriting system (reversed):
+  daaa |-> dee
+  dbbb |-> dgg
+  ea ->= ae
+  fa ->= be
+  ga ->= af
+  eb ->= bf
+  fb ->= ag
+  gb ->= bg
+  ec ->= bc
+  fc ->= aac
+  gc ->= bac
+CNF: 6078 variables, 23594 clauses (0.043 s)
+Timeout: None
+Workers: 1
+SAT (Attempt 1, 0.011 s)
+
+Arctic: dimension 3, input width 4, result width 4, negative width 3
+[a]: /        \       /  \
+     |        | x  +  |  |
+     \        /       \  /
+
+[b]: /        \       /  \
+     |        | x  +  |  |
+     \        /       \  /
+
+[c]: /        \       /  \
+     |        | x  +  |  |
+     \        /       \  /
+
+[d]: /        \       /  \
+     |        | x  +  |  |
+     \        /       \  /
+
+[e]: /        \       /  \
+     |        | x  +  |  |
+     \        /       \  /
+
+[f]: /        \       /  \
+     |        | x  +  |  |
+     \        /       \  /
+
+[g]: /        \       /  \
+     |        | x  +  |  |
+     \        /       \  /
+
+[daaa]  >  [dee]: /        \       /  \         /        \       /  \
+                  |        | x  +  |  |    >    |        | x  +  |  |
+                  \        /       \  /         \        /       \  /
+
+[dbbb]  >  [dgg]: /        \       /  \         /        \       /  \
+                  |        | x  +  |  |    >    |        | x  +  |  |
+                  \        /       \  /         \        /       \  /
+
+[ea]  >  [ae]:    /        \       /  \         /        \       /  \
+                  |        | x  +  |  |    >    |        | x  +  |  |
+                  \        /       \  /         \        /       \  /
+
+[fa]  >  [be]:    /        \       /  \         /        \       /  \
+                  |        | x  +  |  |    >    |        | x  +  |  |
+                  \        /       \  /         \        /       \  /
+
+[ga]  >  [af]:    /        \       /  \         /        \       /  \
+                  |        | x  +  |  |    >    |        | x  +  |  |
+                  \        /       \  /         \        /       \  /
+
+[eb]  >  [bf]:    /        \       /  \         /        \       /  \
+                  |        | x  +  |  |    >    |        | x  +  |  |
+                  \        /       \  /         \        /       \  /
+
+[fb]  >  [ag]:    /        \       /  \         /        \       /  \
+                  |        | x  +  |  |    >    |        | x  +  |  |
+                  \        /       \  /         \        /       \  /
+
+[gb]  >  [bg]:    /        \       /  \         /        \       /  \
+                  |        | x  +  |  |    >    |        | x  +  |  |
+                  \        /       \  /         \        /       \  /
+
+[ec]  >  [bc]:    /        \       /  \         /        \       /  \
+                  |        | x  +  |  |    >    |        | x  +  |  |
+                  \        /       \  /         \        /       \  /
+
+[fc]  >  [aac]:   /        \       /  \         /        \       /  \
+                  |        | x  +  |  |    >    |        | x  +  |  |
+                  \        /       \  /         \        /       \  /
+
+[gc]  >  [bac]:   /        \       /  \         /        \       /  \
+                  |        | x  +  |  |    >    |        | x  +  |  |
+                  \        /       \  /         \        /       \  /
+
+Relatively top-terminating rules:
+  daaa -> dee
+  dbbb -> dgg
+
+QED

@@ -1,0 +1,12 @@
+calib2-aligned-only-12-arctic-d1-rw8       UNSAT        0.4s  CNF: 624 variables, 4071 clauses
+calib2-aligned-only-12-arcneg-d1-rw8-nw3   UNSAT        0.6s  CNF: 624 variables, 5121 clauses
+calib2-aligned-only-12-arctic-d2-rw8       QED          0.6s  CNF: 3795 variables, 25022 clauses  removed: daaa -> dee
+calib2-aligned-only-12-arcneg-d2-rw8-nw3   QED          0.6s  CNF: 3795 variables, 31322 clauses  removed: daaa -> dee
+calib2-aligned-only-12-arctic-d3-rw8       QED          1.4s  CNF: 11614 variables, 76361 clauses  removed: daaa -> dee
+calib2-aligned-only-12-arcneg-d3-rw8-nw3   QED          1.6s  CNF: 11614 variables, 95261 clauses  removed: daaa -> dee
+calib2-aligned-only-21-arctic-d1-rw8       UNSAT        0.4s  CNF: 624 variables, 4071 clauses
+calib2-aligned-only-21-arcneg-d1-rw8-nw3   UNSAT        0.4s  CNF: 624 variables, 5121 clauses
+calib2-aligned-only-21-arctic-d2-rw8       QED          0.6s  CNF: 3795 variables, 25022 clauses  removed: dbbb -> dgg
+calib2-aligned-only-21-arcneg-d2-rw8-nw3   QED          1.0s  CNF: 3795 variables, 31322 clauses  removed: dbbb -> dgg
+calib2-aligned-only-21-arctic-d3-rw8       QED          1.8s  CNF: 11614 variables, 76361 clauses  removed: dbbb -> dgg
+calib2-aligned-only-21-arcneg-d3-rw8-nw3   QED          1.8s  CNF: 11614 variables, 95261 clauses  removed: dbbb -> dgg

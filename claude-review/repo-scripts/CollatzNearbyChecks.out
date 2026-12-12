@@ -1,0 +1,10 @@
+Checked all starts 1 through 1,000,000.
+Longest first 7/13 return under T was 793 at 837799.
+Longest first drop under G for n > 1 was 192 at 753147.
+Width 10 has the predicted five-cycle starting at 667.
+Width 31 has the predicted five-cycle starting at 1402438299.
+Width 52 has the predicted five-cycle starting at 2941126287262363.
+Width 73 has the predicted five-cycle starting at 6167988875584842728091.
+Width 94 has the predicted five-cycle starting at 12935210206410504096905134747.
+Width 115 has the predicted five-cycle starting at 27127101954794201487832797148578459.
+rc=0 secs=1

@@ -1,0 +1,39 @@
+import CollatzZeroTail
+import CollatzPairPascal
+import CollatzMinimumSeed
+import CollatzPowerPrefixes
+import CollatzOrderBounds
+import CollatzOrderDichotomy
+import CollatzWidthGrowth
+import CollatzIndependence
+import CollatzRosser
+import CollatzTiltedSparse
+import CollatzBalancedGaps
+import CollatzPairTests
+import CollatzPairCertificate
+import CollatzAdaptiveMemory
+import CollatzMersenneRationalShadow
+import CollatzUniversalReturn
+import CollatzBucketBounds
+import CollatzTiltedChecks
+
+#print axioms CollatzUniversalReturn.unrestricted_return_iff_collatz
+#print axioms CollatzZeroTail.barrier_in_every_width
+#print axioms CollatzZeroTail.sparse_iff_repetition
+#print axioms CollatzZeroTail.universal_return_iff_sparse_and_cycles
+#print axioms CollatzPairPascal.five_rows
+#print axioms CollatzMinimumSeed.cap_iff_halts
+#print axioms CollatzMinimumSeed.remaining_cases
+#print axioms CollatzPowerPrefixes.bounded_cut_tests_iff_collatz
+#print axioms CollatzOrderBounds.finite_repeat
+#print axioms CollatzOrderDichotomy.sublinear_iff_repeat
+#print axioms CollatzWidthGrowth.five_bit_output_cover
+#print axioms CollatzWidthGrowth.polynomial_orbit_bound_forces_repeat
+#print axioms CollatzIndependence.finite_table_reduction
+#print axioms CollatzRosser.independent
+#print axioms CollatzTiltedSparse.sparse_returns
+#print axioms CollatzBalancedGaps.widening
+#print axioms CollatzPairTests.forty
+#print axioms CollatzPairCertificate.odd_seed
+#print axioms CollatzAdaptiveMemory.distinguish
+#print axioms CollatzMersenneRationalShadow.no_bounded_post_crest_merger

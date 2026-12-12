@@ -1,0 +1,8 @@
+long-n11b-natural-d4-iw2-rw6	/home/coder/review-work/srs/no11-bin3.srs -i natural -d 4 -iw 2 -rw 6 -any -work 1
+long-n11b-natural-d4-rw4	/home/coder/review-work/srs/no11-bin3.srs -i natural -d 4 -rw 4 -any -work 1
+long-n11b-arctic-d4-rw4	/home/coder/review-work/srs/no11-bin3.srs -i arctic -d 4 -rw 4 -any -work 1
+long-n11b-tropical-d4-rw4	/home/coder/review-work/srs/no11-bin3.srs -i tropical -d 4 -rw 4 -any -work 1
+long-ap-natural-d4-iw2-rw6	/home/coder/review-work/srs/aligned-pairs.srs -i natural -d 4 -iw 2 -rw 6 -any -work 1
+long-ap-arctic-d3-rw8	/home/coder/review-work/srs/aligned-pairs.srs -i arctic -d 3 -rw 8 -any -work 1
+long-gap5-natural-d4-iw2-rw6	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i natural -d 4 -iw 2 -rw 6 -any -work 1
+long-gap5-arctic-d4-rw4	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i arctic -d 4 -rw 4 -any -work 1

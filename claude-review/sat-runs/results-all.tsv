@@ -1,0 +1,249 @@
+job	rule file	flags	status	wall s	solver s	note
+alt-natural-d1-rw4	periodic-01.srs	-i natural -d 1 -rw 4 -any -work 1	UNSAT	0.4	0.003	-
+alt-natural-d1-rw8	periodic-01.srs	-i natural -d 1 -rw 8 -any -work 1	UNSAT	0.4	0.054	-
+alt-natural-d2-rw4	periodic-01.srs	-i natural -d 2 -rw 4 -any -work 1	UNSAT	0.6	0.175	-
+alt-natural-d2-rw8	periodic-01.srs	-i natural -d 2 -rw 8 -any -work 1	UNSAT	6.2	5.788	-
+alt-natural-d2-iw3-rw16	periodic-01.srs	-i natural -d 2 -iw 3 -rw 16 -any -work 1	UNSAT	4.2	3.244	-
+alt-arctic-d1-rw4	periodic-01.srs	-i arctic -d 1 -rw 4 -any -work 1	UNSAT	0.4	0.003	-
+alt-arctic-d1-rw8	periodic-01.srs	-i arctic -d 1 -rw 8 -any -work 1	UNSAT	0.4	0.018	-
+alt-arctic-d2-rw4	periodic-01.srs	-i arctic -d 2 -rw 4 -any -work 1	UNSAT	1.0	0.546	-
+alt-arctic-d2-rw8	periodic-01.srs	-i arctic -d 2 -rw 8 -any -work 1	UNSAT	12.2	11.734	-
+alt-arcneg-d1-rw8-nw3	periodic-01.srs	-i arctic -d 1 -rw 8 -nw 3 -any -work 1	UNSAT	0.4	0.008	-
+alt-arcneg-d2-rw8-nw3	periodic-01.srs	-i arctic -d 2 -rw 8 -nw 3 -any -work 1	UNSAT	12.2	11.717	-
+alt-tropical-d1-rw4	periodic-01.srs	-i tropical -d 1 -rw 4 -any -work 1	UNSAT	0.2	0.002	-
+alt-tropical-d1-rw8	periodic-01.srs	-i tropical -d 1 -rw 8 -any -work 1	UNSAT	0.4	0.019	-
+alt-tropical-d2-rw4	periodic-01.srs	-i tropical -d 2 -rw 4 -any -work 1	UNSAT	0.4	0.064	-
+alt-tropical-d2-rw8	periodic-01.srs	-i tropical -d 2 -rw 8 -any -work 1	UNSAT	5.2	4.780	-
+alt-natural-d3-rw4	periodic-01.srs	-i natural -d 3 -rw 4 -any -work 1	UNSAT	113.6	113.063	-
+alt-arctic-d3-rw4	periodic-01.srs	-i arctic -d 3 -rw 4 -any -work 1	UNSAT	156.8	156.335	-
+alt-tropical-d3-rw4	periodic-01.srs	-i tropical -d 3 -rw 4 -any -work 1	UNSAT	5.2	4.808	-
+alt-natural-d3-iw2-rw8	periodic-01.srs	-i natural -d 3 -iw 2 -rw 8 -any -work 1	UNSAT	20.0	19.329	-
+alt-natural-d3-rw8	periodic-01.srs	-i natural -d 3 -rw 8 -any -work 1	TIMEOUT	1800.2	-	-
+alt-arctic-d3-rw8	periodic-01.srs	-i arctic -d 3 -rw 8 -any -work 1	TIMEOUT	1800.0	-	-
+alt-tropical-d3-rw8	periodic-01.srs	-i tropical -d 3 -rw 8 -any -work 1	TIMEOUT	1800.0	-	-
+alt-natural-d4-iw2-rw6	periodic-01.srs	-i natural -d 4 -iw 2 -rw 6 -any -work 1	TIMEOUT	1800.0	-	-
+alt-natural-d4-rw4	periodic-01.srs	-i natural -d 4 -rw 4 -any -work 1	TIMEOUT	1800.0	-	-
+alt-arctic-d4-rw4	periodic-01.srs	-i arctic -d 4 -rw 4 -any -work 1	TIMEOUT	1800.2	-	-
+alt-tropical-d4-rw4	periodic-01.srs	-i tropical -d 4 -rw 4 -any -work 1	UNSAT	404.9	404.244	-
+alt-natural-d5-iw2-rw4	periodic-01.srs	-i natural -d 5 -iw 2 -rw 4 -any -work 1	TIMEOUT	1800.1	-	-
+ap-natural-d1-rw4	aligned-pairs.srs	-i natural -d 1 -rw 4 -any -work 1	UNSAT	0.4	0.002	-
+ap-natural-d1-rw8	aligned-pairs.srs	-i natural -d 1 -rw 8 -any -work 1	UNSAT	0.4	0.008	-
+ap-natural-d2-rw4	aligned-pairs.srs	-i natural -d 2 -rw 4 -any -work 1	UNSAT	0.4	0.065	-
+ap-natural-d2-rw8	aligned-pairs.srs	-i natural -d 2 -rw 8 -any -work 1	UNSAT	2.4	2.041	-
+ap-natural-d3-rw4	aligned-pairs.srs	-i natural -d 3 -rw 4 -any -work 1	UNSAT	19.4	18.967	-
+ap-natural-d3-rw8	aligned-pairs.srs	-i natural -d 3 -rw 8 -any -work 1	UNSAT	686.6	685.832	-
+ap-arctic-d1-rw4	aligned-pairs.srs	-i arctic -d 1 -rw 4 -any -work 1	UNSAT	0.4	0.001	-
+ap-arctic-d1-rw8	aligned-pairs.srs	-i arctic -d 1 -rw 8 -any -work 1	UNSAT	0.4	0.007	-
+ap-arctic-d2-rw4	aligned-pairs.srs	-i arctic -d 2 -rw 4 -any -work 1	UNSAT	0.4	0.059	-
+ap-arctic-d2-rw8	aligned-pairs.srs	-i arctic -d 2 -rw 8 -any -work 1	UNSAT	3.6	3.163	-
+ap-arctic-d3-rw4	aligned-pairs.srs	-i arctic -d 3 -rw 4 -any -work 1	UNSAT	7.2	6.889	-
+ap-arctic-d3-rw8	aligned-pairs.srs	-i arctic -d 3 -rw 8 -any -work 1	TIMEOUT	900.1	-	-
+ap-tropical-d1-rw4	aligned-pairs.srs	-i tropical -d 1 -rw 4 -any -work 1	UNSAT	0.4	0.001	-
+ap-tropical-d1-rw8	aligned-pairs.srs	-i tropical -d 1 -rw 8 -any -work 1	UNSAT	0.4	0.007	-
+ap-tropical-d2-rw4	aligned-pairs.srs	-i tropical -d 2 -rw 4 -any -work 1	UNSAT	0.4	0.018	-
+ap-tropical-d2-rw8	aligned-pairs.srs	-i tropical -d 2 -rw 8 -any -work 1	UNSAT	1.8	1.329	-
+ap-tropical-d3-rw4	aligned-pairs.srs	-i tropical -d 3 -rw 4 -any -work 1	UNSAT	1.2	0.803	-
+ap-tropical-d3-rw8	aligned-pairs.srs	-i tropical -d 3 -rw 8 -any -work 1	UNSAT	218.7	217.997	-
+calib-aligned-only-12-natural-d1-rw4	aligned-only-12.srs	-i natural -d 1 -rw 4 -any -work 1	UNSAT	-	0.001	-
+calib-aligned-only-12-natural-d2-rw4	aligned-only-12.srs	-i natural -d 2 -rw 4 -any -work 1	QED	-	0.011	removed: daaa -> dee
+calib-aligned-only-12-natural-d3-rw4	aligned-only-12.srs	-i natural -d 3 -rw 4 -any -work 1	QED	-	0.034	removed: daaa -> dee
+calib-aligned-only-12-arctic-d1-rw4	aligned-only-12.srs	-i arctic -d 1 -rw 4 -any -work 1	UNSAT	-	0.001	-
+calib-aligned-only-12-arctic-d2-rw4	aligned-only-12.srs	-i arctic -d 2 -rw 4 -any -work 1	UNSAT	-	0.029	-
+calib-aligned-only-12-arctic-d3-rw4	aligned-only-12.srs	-i arctic -d 3 -rw 4 -any -work 1	UNSAT	-	2.249	-
+calib-aligned-only-21-natural-d1-rw4	aligned-only-21.srs	-i natural -d 1 -rw 4 -any -work 1	UNSAT	-	0.001	-
+calib-aligned-only-21-natural-d2-rw4	aligned-only-21.srs	-i natural -d 2 -rw 4 -any -work 1	QED	-	0.014	removed: dbbb -> dgg
+calib-aligned-only-21-natural-d3-rw4	aligned-only-21.srs	-i natural -d 3 -rw 4 -any -work 1	QED	-	0.069	removed: dbbb -> dgg
+calib-aligned-only-21-arctic-d1-rw4	aligned-only-21.srs	-i arctic -d 1 -rw 4 -any -work 1	UNSAT	-	0.001	-
+calib-aligned-only-21-arctic-d2-rw4	aligned-only-21.srs	-i arctic -d 2 -rw 4 -any -work 1	UNSAT	-	0.043	-
+calib-aligned-only-21-arctic-d3-rw4	aligned-only-21.srs	-i arctic -d 3 -rw 4 -any -work 1	UNSAT	-	2.955	-
+calib2-aligned-only-12-arctic-d1-rw8	aligned-only-12.srs	-i arctic -d 1 -rw 8 -any -work 1	UNSAT	0.4	0.004	-
+calib2-aligned-only-12-arcneg-d1-rw8-nw3	aligned-only-12.srs	-i arctic -d 1 -rw 8 -nw 3 -any -work 1	UNSAT	0.6	0.003	-
+calib2-aligned-only-12-arctic-d2-rw8	aligned-only-12.srs	-i arctic -d 2 -rw 8 -any -work 1	QED	0.6	0.078	removed: daaa -> dee
+calib2-aligned-only-12-arcneg-d2-rw8-nw3	aligned-only-12.srs	-i arctic -d 2 -rw 8 -nw 3 -any -work 1	QED	0.6	0.163	removed: daaa -> dee
+calib2-aligned-only-12-arctic-d3-rw8	aligned-only-12.srs	-i arctic -d 3 -rw 8 -any -work 1	QED	1.4	0.765	removed: daaa -> dee
+calib2-aligned-only-12-arcneg-d3-rw8-nw3	aligned-only-12.srs	-i arctic -d 3 -rw 8 -nw 3 -any -work 1	QED	1.6	0.797	removed: daaa -> dee
+calib2-aligned-only-21-arctic-d1-rw8	aligned-only-21.srs	-i arctic -d 1 -rw 8 -any -work 1	UNSAT	0.4	0.005	-
+calib2-aligned-only-21-arcneg-d1-rw8-nw3	aligned-only-21.srs	-i arctic -d 1 -rw 8 -nw 3 -any -work 1	UNSAT	0.4	0.005	-
+calib2-aligned-only-21-arctic-d2-rw8	aligned-only-21.srs	-i arctic -d 2 -rw 8 -any -work 1	QED	0.6	0.090	removed: dbbb -> dgg
+calib2-aligned-only-21-arcneg-d2-rw8-nw3	aligned-only-21.srs	-i arctic -d 2 -rw 8 -nw 3 -any -work 1	QED	1.0	0.594	removed: dbbb -> dgg
+calib2-aligned-only-21-arctic-d3-rw8	aligned-only-21.srs	-i arctic -d 3 -rw 8 -any -work 1	QED	1.8	1.082	removed: dbbb -> dgg
+calib2-aligned-only-21-arcneg-d3-rw8-nw3	aligned-only-21.srs	-i arctic -d 3 -rw 8 -nw 3 -any -work 1	QED	1.8	1.204	removed: dbbb -> dgg
+mono-fwd-aligned-only-12-full-d1-rw4	aligned-only-12-full.srs	-i natural -d 1 -rw 4 -any -work 1	UNSAT	-	0.018	-
+mono-rev-aligned-only-12-full-d1-rw4	aligned-only-12-full.srs	-i natural -d 1 -rw 4 -any -work 1 -rev	UNSAT	-	0.001	-
+mono-fwd-aligned-only-12-full-d1-rw8	aligned-only-12-full.srs	-i natural -d 1 -rw 8 -any -work 1	UNSAT	-	0.009	-
+mono-rev-aligned-only-12-full-d1-rw8	aligned-only-12-full.srs	-i natural -d 1 -rw 8 -any -work 1 -rev	UNSAT	-	0.014	-
+mono-fwd-aligned-only-12-full-d2-rw4	aligned-only-12-full.srs	-i natural -d 2 -rw 4 -any -work 1	UNSAT	-	0.024	-
+mono-rev-aligned-only-12-full-d2-rw4	aligned-only-12-full.srs	-i natural -d 2 -rw 4 -any -work 1 -rev	UNSAT	-	0.021	-
+mono-fwd-aligned-only-12-full-d2-rw8	aligned-only-12-full.srs	-i natural -d 2 -rw 8 -any -work 1	UNSAT	-	0.364	-
+mono-rev-aligned-only-12-full-d2-rw8	aligned-only-12-full.srs	-i natural -d 2 -rw 8 -any -work 1 -rev	QED	-	0.037	removed: daaa -> dee; ec -> bc
+mono-fwd-aligned-only-12-full-d3-rw4	aligned-only-12-full.srs	-i natural -d 3 -rw 4 -any -work 1	UNSAT	-	1.604	-
+mono-rev-aligned-only-12-full-d3-rw4	aligned-only-12-full.srs	-i natural -d 3 -rw 4 -any -work 1 -rev	QED	-	0.069	removed: daaa -> dee
+mono-fwd-aligned-only-12-full-d3-rw8	aligned-only-12-full.srs	-i natural -d 3 -rw 8 -any -work 1	QED	-	0.384	removed: aaad -> eed
+mono-rev-aligned-only-12-full-d3-rw8	aligned-only-12-full.srs	-i natural -d 3 -rw 8 -any -work 1 -rev	QED	-	0.075	removed: daaa -> dee
+mono-fwd-aligned-only-21-full-d1-rw4	aligned-only-21-full.srs	-i natural -d 1 -rw 4 -any -work 1	UNSAT	-	0.001	-
+mono-rev-aligned-only-21-full-d1-rw4	aligned-only-21-full.srs	-i natural -d 1 -rw 4 -any -work 1 -rev	UNSAT	-	0.007	-
+mono-fwd-aligned-only-21-full-d1-rw8	aligned-only-21-full.srs	-i natural -d 1 -rw 8 -any -work 1	UNSAT	-	0.003	-
+mono-rev-aligned-only-21-full-d1-rw8	aligned-only-21-full.srs	-i natural -d 1 -rw 8 -any -work 1 -rev	UNSAT	-	0.007	-
+mono-fwd-aligned-only-21-full-d2-rw4	aligned-only-21-full.srs	-i natural -d 2 -rw 4 -any -work 1	UNSAT	-	0.022	-
+mono-rev-aligned-only-21-full-d2-rw4	aligned-only-21-full.srs	-i natural -d 2 -rw 4 -any -work 1 -rev	UNSAT	-	0.025	-
+mono-fwd-aligned-only-21-full-d2-rw8	aligned-only-21-full.srs	-i natural -d 2 -rw 8 -any -work 1	UNSAT	-	0.260	-
+mono-rev-aligned-only-21-full-d2-rw8	aligned-only-21-full.srs	-i natural -d 2 -rw 8 -any -work 1 -rev	QED	-	0.064	removed: dbbb -> dgg; ec -> bc
+mono-fwd-aligned-only-21-full-d3-rw4	aligned-only-21-full.srs	-i natural -d 3 -rw 4 -any -work 1	UNSAT	-	1.803	-
+mono-rev-aligned-only-21-full-d3-rw4	aligned-only-21-full.srs	-i natural -d 3 -rw 4 -any -work 1 -rev	QED	-	0.105	removed: dbbb -> dgg
+mono-fwd-aligned-only-21-full-d3-rw8	aligned-only-21-full.srs	-i natural -d 3 -rw 8 -any -work 1	QED	-	0.143	removed: bbbd -> ggd
+mono-rev-aligned-only-21-full-d3-rw8	aligned-only-21-full.srs	-i natural -d 3 -rw 8 -any -work 1 -rev	QED	-	0.597	removed: dbbb -> dgg
+mono2-fwd-d2-iw2-rw16	aligned-only-12-full.srs	-i natural -d 2 -iw 2 -rw 16 -any -work 1	UNSAT	-	0.013	-
+mono2-rev-d2-iw2-rw16	aligned-only-12-full.srs	-i natural -d 2 -iw 2 -rw 16 -any -work 1 -rev	UNSAT	-	0.021	-
+mono2-fwd-d2-iw3-rw16	aligned-only-12-full.srs	-i natural -d 2 -iw 3 -rw 16 -any -work 1	UNSAT	-	0.139	-
+mono2-rev-d2-iw3-rw16	aligned-only-12-full.srs	-i natural -d 2 -iw 3 -rw 16 -any -work 1 -rev	QED	-	0.080	removed: daaa -> dee; ec -> bc
+mono2-fwd-d2-iw3-rw32	aligned-only-12-full.srs	-i natural -d 2 -iw 3 -rw 32 -any -work 1	UNSAT	-	0.188	-
+mono2-rev-d2-iw3-rw32	aligned-only-12-full.srs	-i natural -d 2 -iw 3 -rw 32 -any -work 1 -rev	QED	-	0.203	removed: daaa -> dee; ec -> bc
+mono2-fwd-d3-iw2-rw16	aligned-only-12-full.srs	-i natural -d 3 -iw 2 -rw 16 -any -work 1	UNSAT	-	0.258	-
+mono2-rev-d3-iw2-rw16	aligned-only-12-full.srs	-i natural -d 3 -iw 2 -rw 16 -any -work 1 -rev	QED	-	0.274	removed: daaa -> dee
+mono2-fwd-d3-iw3-rw16	aligned-only-12-full.srs	-i natural -d 3 -iw 3 -rw 16 -any -work 1	QED	-	0.465	removed: aaad -> eed
+mono2-rev-d3-iw3-rw16	aligned-only-12-full.srs	-i natural -d 3 -iw 3 -rw 16 -any -work 1 -rev	QED	-	0.375	removed: daaa -> dee
+mono3-fwd-d1-iw5-rw32	no11-oct9-u-only00-full.srs	-i natural -d 1 -iw 5 -rw 32 -any -work 1	UNSAT	-	0.193	-
+mono3-rev-d1-iw5-rw32	no11-oct9-u-only00-full.srs	-i natural -d 1 -iw 5 -rw 32 -any -work 1 -rev	UNSAT	-	0.141	-
+mono3-fwd-d2-iw2-rw16	no11-oct9-u-only00-full.srs	-i natural -d 2 -iw 2 -rw 16 -any -work 1	UNSAT	-	0.134	-
+mono3-rev-d2-iw2-rw16	no11-oct9-u-only00-full.srs	-i natural -d 2 -iw 2 -rw 16 -any -work 1 -rev	UNSAT	-	0.132	-
+mono3-fwd-d2-iw3-rw16	no11-oct9-u-only00-full.srs	-i natural -d 2 -iw 3 -rw 16 -any -work 1	UNSAT	-	4.958	-
+mono3-rev-d2-iw3-rw16	no11-oct9-u-only00-full.srs	-i natural -d 2 -iw 3 -rw 16 -any -work 1 -rev	UNSAT	-	5.089	-
+mono3-fwd-d3-iw2-rw16	no11-oct9-u-only00-full.srs	-i natural -d 3 -iw 2 -rw 16 -any -work 1	UNSAT	-	9.829	-
+mono3-rev-d3-iw2-rw16	no11-oct9-u-only00-full.srs	-i natural -d 3 -iw 2 -rw 16 -any -work 1 -rev	UNSAT	-	12.486	-
+bin9-natural-d1-rw4	aligned-pairs-bin9.srs	-i natural -d 1 -rw 4 -any -work 1	UNSAT	0.4	0.003	-
+bin9-natural-d1-rw8	aligned-pairs-bin9.srs	-i natural -d 1 -rw 8 -any -work 1	UNSAT	0.4	0.013	-
+bin9-natural-d2-rw4	aligned-pairs-bin9.srs	-i natural -d 2 -rw 4 -any -work 1	UNSAT	0.6	0.148	-
+bin9-natural-d2-rw8	aligned-pairs-bin9.srs	-i natural -d 2 -rw 8 -any -work 1	UNSAT	3.8	3.016	-
+bin9-arctic-d1-rw4	aligned-pairs-bin9.srs	-i arctic -d 1 -rw 4 -any -work 1	UNSAT	0.4	0.014	-
+bin9-arctic-d1-rw8	aligned-pairs-bin9.srs	-i arctic -d 1 -rw 8 -any -work 1	UNSAT	0.4	0.015	-
+bin9-arctic-d2-rw4	aligned-pairs-bin9.srs	-i arctic -d 2 -rw 4 -any -work 1	UNSAT	0.6	0.050	-
+bin9-arctic-d2-rw8	aligned-pairs-bin9.srs	-i arctic -d 2 -rw 8 -any -work 1	UNSAT	8.1	7.383	-
+bin9-tropical-d1-rw4	aligned-pairs-bin9.srs	-i tropical -d 1 -rw 4 -any -work 1	UNSAT	0.4	0.003	-
+bin9-tropical-d1-rw8	aligned-pairs-bin9.srs	-i tropical -d 1 -rw 8 -any -work 1	UNSAT	0.4	0.014	-
+bin9-tropical-d2-rw4	aligned-pairs-bin9.srs	-i tropical -d 2 -rw 4 -any -work 1	UNSAT	0.4	0.021	-
+bin9-tropical-d2-rw8	aligned-pairs-bin9.srs	-i tropical -d 2 -rw 8 -any -work 1	UNSAT	3.4	2.686	-
+oct9-natural-d1-rw4	aligned-pairs-oct9.srs	-i natural -d 1 -rw 4 -any -work 1	UNSAT	0.4	0.018	-
+oct9-natural-d1-rw8	aligned-pairs-oct9.srs	-i natural -d 1 -rw 8 -any -work 1	UNSAT	0.6	0.043	-
+oct9-natural-d2-rw4	aligned-pairs-oct9.srs	-i natural -d 2 -rw 4 -any -work 1	UNSAT	1.8	0.876	-
+oct9-natural-d2-rw8	aligned-pairs-oct9.srs	-i natural -d 2 -rw 8 -any -work 1	UNSAT	46.2	44.006	-
+oct9-arctic-d1-rw4	aligned-pairs-oct9.srs	-i arctic -d 1 -rw 4 -any -work 1	UNSAT	0.4	0.008	-
+oct9-arctic-d1-rw8	aligned-pairs-oct9.srs	-i arctic -d 1 -rw 8 -any -work 1	UNSAT	0.6	0.028	-
+oct9-arctic-d2-rw4	aligned-pairs-oct9.srs	-i arctic -d 2 -rw 4 -any -work 1	UNSAT	1.0	0.257	-
+oct9-arctic-d2-rw8	aligned-pairs-oct9.srs	-i arctic -d 2 -rw 8 -any -work 1	UNSAT	37.4	35.744	-
+oct9-tropical-d1-rw4	aligned-pairs-oct9.srs	-i tropical -d 1 -rw 4 -any -work 1	UNSAT	0.4	0.007	-
+oct9-tropical-d1-rw8	aligned-pairs-oct9.srs	-i tropical -d 1 -rw 8 -any -work 1	UNSAT	0.6	0.037	-
+oct9-tropical-d2-rw4	aligned-pairs-oct9.srs	-i tropical -d 2 -rw 4 -any -work 1	UNSAT	0.8	0.092	-
+oct9-tropical-d2-rw8	aligned-pairs-oct9.srs	-i tropical -d 2 -rw 8 -any -work 1	UNSAT	14.7	12.659	-
+gap5-natural-d1-rw4	short-gaps-avoid-5mod8.srs	-i natural -d 1 -rw 4 -any -work 1	UNSAT	0.4	0.002	-
+gap5-natural-d1-rw8	short-gaps-avoid-5mod8.srs	-i natural -d 1 -rw 8 -any -work 1	UNSAT	0.4	0.005	-
+gap5-natural-d2-rw4	short-gaps-avoid-5mod8.srs	-i natural -d 2 -rw 4 -any -work 1	UNSAT	0.4	0.057	-
+gap5-natural-d2-rw8	short-gaps-avoid-5mod8.srs	-i natural -d 2 -rw 8 -any -work 1	UNSAT	1.0	0.515	-
+gap5-arctic-d1-rw4	short-gaps-avoid-5mod8.srs	-i arctic -d 1 -rw 4 -any -work 1	UNSAT	0.4	0.002	-
+gap5-arctic-d1-rw8	short-gaps-avoid-5mod8.srs	-i arctic -d 1 -rw 8 -any -work 1	UNSAT	0.4	0.005	-
+gap5-arctic-d2-rw4	short-gaps-avoid-5mod8.srs	-i arctic -d 2 -rw 4 -any -work 1	UNSAT	0.4	0.072	-
+gap5-arctic-d2-rw8	short-gaps-avoid-5mod8.srs	-i arctic -d 2 -rw 8 -any -work 1	UNSAT	3.6	3.171	-
+gap5-tropical-d1-rw4	short-gaps-avoid-5mod8.srs	-i tropical -d 1 -rw 4 -any -work 1	UNSAT	0.4	0.002	-
+gap5-tropical-d1-rw8	short-gaps-avoid-5mod8.srs	-i tropical -d 1 -rw 8 -any -work 1	UNSAT	0.4	0.008	-
+gap5-tropical-d2-rw4	short-gaps-avoid-5mod8.srs	-i tropical -d 2 -rw 4 -any -work 1	UNSAT	0.4	0.016	-
+gap5-tropical-d2-rw8	short-gaps-avoid-5mod8.srs	-i tropical -d 2 -rw 8 -any -work 1	UNSAT	1.8	1.394	-
+ap-tile-natural-d1-rw4	aligned-pairs.srs	-i natural -d 1 -rw 4 -tile -any -work 1	PARTIAL	3.2	0.763	after the removals: UNSAT | removed: (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>)
+ap-tile-natural-d1-rw8	aligned-pairs.srs	-i natural -d 1 -rw 8 -tile -any -work 1	PARTIAL	21.5	15.588	after the removals: UNSAT | removed: (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d)
+ap-tile-natural-d2-rw4	aligned-pairs.srs	-i natural -d 2 -rw 4 -tile -any -work 1	PARTIAL	1200.1	48.452	after the removals: TIMEOUT | removed: (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,b) (b,b) (b,b) (b,e) -> (d,g) (g,g) (g,e); (d,a) (a,a) (a,a) (a,g) -> (d,e) (e,e) (e,g); (d,a) (a,a) (a,a) (a,c) -> (d,e) (e,e) (e,c)
+ap-tile-arctic-d1-rw4	aligned-pairs.srs	-i arctic -d 1 -rw 4 -tile -any -work 1	PARTIAL	2.4	0.440	after the removals: UNSAT | removed: (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>)
+ap-tile-arctic-d1-rw8	aligned-pairs.srs	-i arctic -d 1 -rw 8 -tile -any -work 1	PARTIAL	15.4	9.922	after the removals: UNSAT | removed: (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>)
+ap-tile-arctic-d2-rw4	aligned-pairs.srs	-i arctic -d 2 -rw 4 -tile -any -work 1	PARTIAL	1200.1	38.549	after the removals: TIMEOUT | removed: (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,b) (b,b) (b,b) (b,e) -> (d,g) (g,g) (g,e); (d,a) (a,a) (a,a) (a,g) -> (d,e) (e,e) (e,g); (d,a) (a,a) (a,a) (a,c) -> (d,e) (e,e) (e,c); (d,b) (b,b) (b,b) (b,c) -> (d,g) (g,g) (g,c)
+ap-tile-tropical-d1-rw4	aligned-pairs.srs	-i tropical -d 1 -rw 4 -tile -any -work 1	PARTIAL	2.4	0.319	after the removals: UNSAT | removed: (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d)
+ap-tile-tropical-d1-rw8	aligned-pairs.srs	-i tropical -d 1 -rw 8 -tile -any -work 1	PARTIAL	23.3	13.822	after the removals: UNSAT | removed: (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,a) (a,a) (a,a) (a,c) -> (d,e) (e,e) (e,c)
+ap-tile-tropical-d2-rw4	aligned-pairs.srs	-i tropical -d 2 -rw 4 -tile -any -work 1	PARTIAL	146.7	101.175	after the removals: UNSAT | removed: (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,b) (b,b) (b,b) (b,e) -> (d,g) (g,g) (g,e); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,a) (a,a) (a,a) (a,g) -> (d,e) (e,e) (e,g); (d,a) (a,a) (a,a) (a,c) -> (d,e) (e,e) (e,c); (d,b) (b,b) (b,b) (b,c) -> (d,g) (g,g) (g,c)
+ap-arcneg-d1-rw4-nw3	aligned-pairs.srs	-i arctic -d 1 -rw 4 -nw 3 -any -work 1	INVALID	0.4	0.001	printed QED is not a proof: with -rw 4 -nw 3 no non-negative value is representable (board, 20:00 entry, section 3)
+gap5-arcneg-d1-rw4-nw3	short-gaps-avoid-5mod8.srs	-i arctic -d 1 -rw 4 -nw 3 -any -work 1	INVALID	0.4	0.002	printed QED is not a proof: with -rw 4 -nw 3 no non-negative value is representable (board, 20:00 entry, section 3)
+ap-arcneg-d2-rw4-nw3	aligned-pairs.srs	-i arctic -d 2 -rw 4 -nw 3 -any -work 1	INVALID	0.4	0.004	printed QED is not a proof: with -rw 4 -nw 3 no non-negative value is representable (board, 20:00 entry, section 3)
+gap5-arcneg-d2-rw4-nw3	short-gaps-avoid-5mod8.srs	-i arctic -d 2 -rw 4 -nw 3 -any -work 1	INVALID	0.4	0.005	printed QED is not a proof: with -rw 4 -nw 3 no non-negative value is representable (board, 20:00 entry, section 3)
+ap-arcneg-d2-rw8-nw4	aligned-pairs.srs	-i arctic -d 2 -rw 8 -nw 4 -any -work 1	UNSAT	1.0	0.598	-
+gap5-arcneg-d2-rw8-nw4	short-gaps-avoid-5mod8.srs	-i arctic -d 2 -rw 8 -nw 4 -any -work 1	UNSAT	1.0	0.527	-
+ap-arcneg-d3-rw4-nw3	aligned-pairs.srs	-i arctic -d 3 -rw 4 -nw 3 -any -work 1	INVALID	0.4	0.011	printed QED is not a proof: with -rw 4 -nw 3 no non-negative value is representable (board, 20:00 entry, section 3)
+gap5-arcneg-d3-rw4-nw3	short-gaps-avoid-5mod8.srs	-i arctic -d 3 -rw 4 -nw 3 -any -work 1	INVALID	0.4	0.010	printed QED is not a proof: with -rw 4 -nw 3 no non-negative value is representable (board, 20:00 entry, section 3)
+bin9-natural-d3-rw4	aligned-pairs-bin9.srs	-i natural -d 3 -rw 4 -any -work 1	UNSAT	26.3	25.621	-
+bin9-arctic-d3-rw4	aligned-pairs-bin9.srs	-i arctic -d 3 -rw 4 -any -work 1	UNSAT	5.8	5.102	-
+bin9-tropical-d3-rw4	aligned-pairs-bin9.srs	-i tropical -d 3 -rw 4 -any -work 1	UNSAT	1.2	0.489	-
+gap5-natural-d3-rw4	short-gaps-avoid-5mod8.srs	-i natural -d 3 -rw 4 -any -work 1	UNSAT	9.8	9.384	-
+gap5-arctic-d3-rw4	short-gaps-avoid-5mod8.srs	-i arctic -d 3 -rw 4 -any -work 1	UNSAT	16.6	16.095	-
+gap5-tropical-d3-rw4	short-gaps-avoid-5mod8.srs	-i tropical -d 3 -rw 4 -any -work 1	UNSAT	1.0	0.465	-
+oct9-natural-d3-rw4	aligned-pairs-oct9.srs	-i natural -d 3 -rw 4 -any -work 1	UNSAT	572.3	570.305	-
+oct9-arctic-d3-rw4	aligned-pairs-oct9.srs	-i arctic -d 3 -rw 4 -any -work 1	UNSAT	27.5	25.865	-
+oct9-tropical-d3-rw4	aligned-pairs-oct9.srs	-i tropical -d 3 -rw 4 -any -work 1	UNSAT	7.4	5.803	-
+ap-tile-natural-d2-rw8	aligned-pairs.srs	-i natural -d 2 -rw 8 -tile -any -work 1	PARTIAL	1200.1	254.018	after the removals: TIMEOUT | removed: (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,a) (a,a) (a,a) (a,g) -> (d,e) (e,e) (e,g); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,b) (b,b) (b,b) (b,e) -> (d,g) (g,g) (g,e); (d,a) (a,a) (a,a) (a,c) -> (d,e) (e,e) (e,c)
+ap-tile-natural-d3-rw4	aligned-pairs.srs	-i natural -d 3 -rw 4 -tile -any -work 1	PARTIAL	1200.2	43.907	after the removals: TIMEOUT | removed: (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,b) (b,b) (b,b) (b,e) -> (d,g) (g,g) (g,e); (d,a) (a,a) (a,a) (a,g) -> (d,e) (e,e) (e,g); (d,a) (a,a) (a,a) (a,c) -> (d,e) (e,e) (e,c); (d,b) (b,b) (b,b) (b,c) -> (d,g) (g,g) (g,c)
+ap-tile-arctic-d2-rw8	aligned-pairs.srs	-i arctic -d 2 -rw 8 -tile -any -work 1	PARTIAL	1200.2	168.012	after the removals: TIMEOUT | removed: (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,a) (a,a) (a,a) (a,g) -> (d,e) (e,e) (e,g); (d,a) (a,a) (a,a) (a,c) -> (d,e) (e,e) (e,c); (d,b) (b,b) (b,b) (b,e) -> (d,g) (g,g) (g,e); (d,b) (b,b) (b,b) (b,c) -> (d,g) (g,g) (g,c)
+ap-tile-arctic-d3-rw4	aligned-pairs.srs	-i arctic -d 3 -rw 4 -tile -any -work 1	PARTIAL	1200.0	8.690	after the removals: TIMEOUT | removed: (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,a) (a,a) (a,a) (a,g) -> (d,e) (e,e) (e,g); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,b) (b,b) (b,b) (b,e) -> (d,g) (g,g) (g,e); (d,a) (a,a) (a,a) (a,c) -> (d,e) (e,e) (e,c); (d,b) (b,b) (b,b) (b,c) -> (d,g) (g,g) (g,c)
+ap-tile-tropical-d2-rw8	aligned-pairs.srs	-i tropical -d 2 -rw 8 -tile -any -work 1	PARTIAL	1200.1	166.037	after the removals: TIMEOUT | removed: (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,b) (b,b) (b,b) (b,e) -> (d,g) (g,g) (g,e); (d,a) (a,a) (a,a) (a,g) -> (d,e) (e,e) (e,g); (d,a) (a,a) (a,a) (a,c) -> (d,e) (e,e) (e,c); (d,b) (b,b) (b,b) (b,c) -> (d,g) (g,g) (g,c)
+ap-tile-tropical-d3-rw4	aligned-pairs.srs	-i tropical -d 3 -rw 4 -tile -any -work 1	PARTIAL	1200.2	16.228	after the removals: TIMEOUT | removed: (d,a) (a,a) (a,a) (a,d) -> (d,e) (e,e) (e,d); (d,a) (a,a) (a,a) (a,c) -> (d,e) (e,e) (e,c); (d,a) (a,a) (a,a) (a,>) -> (d,e) (e,e) (e,>); (d,b) (b,b) (b,b) (b,d) -> (d,g) (g,g) (g,d); (d,b) (b,b) (b,b) (b,>) -> (d,g) (g,g) (g,>); (d,a) (a,a) (a,a) (a,g) -> (d,e) (e,e) (e,g); (d,b) (b,b) (b,b) (b,e) -> (d,g) (g,g) (g,e); (d,b) (b,b) (b,b) (b,c) -> (d,g) (g,g) (g,c)
+ap-arctic-d3-rw8-long	aligned-pairs.srs	-i arctic -d 3 -rw 8 -any -work 1	TIMEOUT	1200.2	-	-
+ap-natural-d4-iw2-rw6	aligned-pairs.srs	-i natural -d 4 -iw 2 -rw 6 -any -work 1	TIMEOUT	1200.1	-	-
+ap-natural-d4-rw4	aligned-pairs.srs	-i natural -d 4 -rw 4 -any -work 1	TIMEOUT	1200.1	-	-
+ap-natural-d5-iw2-rw4	aligned-pairs.srs	-i natural -d 5 -iw 2 -rw 4 -any -work 1	TIMEOUT	1200.1	-	-
+ap-natural-d5-iw2-rw6	aligned-pairs.srs	-i natural -d 5 -iw 2 -rw 6 -any -work 1	TIMEOUT	1200.0	-	-
+ap-natural-d6-iw2-rw4	aligned-pairs.srs	-i natural -d 6 -iw 2 -rw 4 -any -work 1	TIMEOUT	1200.0	-	-
+ap-arctic-d4-rw4	aligned-pairs.srs	-i arctic -d 4 -rw 4 -any -work 1	TIMEOUT	1200.1	-	-
+ap-arctic-d4-iw3-rw6	aligned-pairs.srs	-i arctic -d 4 -iw 3 -rw 6 -any -work 1	TIMEOUT	1200.1	-	-
+ap-arctic-d5-rw4	aligned-pairs.srs	-i arctic -d 5 -rw 4 -any -work 1	TIMEOUT	1200.2	-	-
+ap-tropical-d4-rw4	aligned-pairs.srs	-i tropical -d 4 -rw 4 -any -work 1	UNSAT	61.0	60.272	-
+ap-tropical-d5-rw4	aligned-pairs.srs	-i tropical -d 5 -rw 4 -any -work 1	TIMEOUT	1200.1	-	-
+bin9-natural-d3-rw8	aligned-pairs-bin9.srs	-i natural -d 3 -rw 8 -any -work 1	TIMEOUT	1200.1	-	-
+bin9-natural-d4-iw2-rw6	aligned-pairs-bin9.srs	-i natural -d 4 -iw 2 -rw 6 -any -work 1	UNSAT	1073.9	1071.489	-
+bin9-arctic-d4-rw4	aligned-pairs-bin9.srs	-i arctic -d 4 -rw 4 -any -work 1	UNSAT	1045.3	1044.193	-
+gap5-natural-d3-rw8	short-gaps-avoid-5mod8.srs	-i natural -d 3 -rw 8 -any -work 1	UNSAT	261.7	260.868	-
+gap5-natural-d4-iw2-rw6	short-gaps-avoid-5mod8.srs	-i natural -d 4 -iw 2 -rw 6 -any -work 1	TIMEOUT	1200.2	-	-
+gap5-arctic-d4-rw4	short-gaps-avoid-5mod8.srs	-i arctic -d 4 -rw 4 -any -work 1	TIMEOUT	1200.1	-	-
+n11b-natural-d1-rw4	no11-bin3.srs	-i natural -d 1 -rw 4 -any -work 1	UNSAT	0.6	0.003	-
+n11b-natural-d1-rw8	no11-bin3.srs	-i natural -d 1 -rw 8 -any -work 1	UNSAT	0.6	0.027	-
+n11b-natural-d2-rw4	no11-bin3.srs	-i natural -d 2 -rw 4 -any -work 1	UNSAT	1.2	0.645	-
+n11b-natural-d2-rw8	no11-bin3.srs	-i natural -d 2 -rw 8 -any -work 1	UNSAT	8.9	8.310	-
+n11b-natural-d3-rw4	no11-bin3.srs	-i natural -d 3 -rw 4 -any -work 1	UNSAT	104.9	104.305	-
+n11b-arctic-d1-rw4	no11-bin3.srs	-i arctic -d 1 -rw 4 -any -work 1	UNSAT	0.6	0.002	-
+n11b-arctic-d1-rw8	no11-bin3.srs	-i arctic -d 1 -rw 8 -any -work 1	UNSAT	0.6	0.063	-
+n11b-arctic-d2-rw4	no11-bin3.srs	-i arctic -d 2 -rw 4 -any -work 1	UNSAT	1.4	0.759	-
+n11b-arctic-d2-rw8	no11-bin3.srs	-i arctic -d 2 -rw 8 -any -work 1	UNSAT	16.2	15.706	-
+n11b-arctic-d3-rw4	no11-bin3.srs	-i arctic -d 3 -rw 4 -any -work 1	UNSAT	202.4	201.829	-
+n11b-tropical-d1-rw4	no11-bin3.srs	-i tropical -d 1 -rw 4 -any -work 1	UNSAT	0.4	0.002	-
+n11b-tropical-d1-rw8	no11-bin3.srs	-i tropical -d 1 -rw 8 -any -work 1	UNSAT	0.4	0.034	-
+n11b-tropical-d2-rw4	no11-bin3.srs	-i tropical -d 2 -rw 4 -any -work 1	UNSAT	0.6	0.176	-
+n11b-tropical-d2-rw8	no11-bin3.srs	-i tropical -d 2 -rw 8 -any -work 1	UNSAT	7.0	6.286	-
+n11b-tropical-d3-rw4	no11-bin3.srs	-i tropical -d 3 -rw 4 -any -work 1	UNSAT	6.6	6.084	-
+n11b-arcneg-d1-rw8-nw3	no11-bin3.srs	-i arctic -d 1 -rw 8 -nw 3 -any -work 1	UNSAT	0.4	0.010	-
+n11b-arcneg-d2-rw8-nw3	no11-bin3.srs	-i arctic -d 2 -rw 8 -nw 3 -any -work 1	UNSAT	17.6	16.836	-
+n11b-natural-d2-iw2-rw16	no11-bin3.srs	-i natural -d 2 -iw 2 -rw 16 -any -work 1	UNSAT	1.4	0.100	-
+n11b-natural-d2-iw3-rw16	no11-bin3.srs	-i natural -d 2 -iw 3 -rw 16 -any -work 1	UNSAT	5.8	4.420	-
+n11b-natural-d3-iw2-rw8	no11-bin3.srs	-i natural -d 3 -iw 2 -rw 8 -any -work 1	UNSAT	22.2	21.014	-
+n11o-natural-d1-rw4	no11-oct9-u.srs	-i natural -d 1 -rw 4 -any -work 1	UNSAT	0.6	0.011	-
+n11o-natural-d1-rw8	no11-oct9-u.srs	-i natural -d 1 -rw 8 -any -work 1	UNSAT	0.6	0.064	-
+n11o-natural-d2-rw4	no11-oct9-u.srs	-i natural -d 2 -rw 4 -any -work 1	UNSAT	4.0	3.152	-
+n11o-natural-d2-rw8	no11-oct9-u.srs	-i natural -d 2 -rw 8 -any -work 1	UNSAT	187.6	186.090	-
+n11o-natural-d3-rw4	no11-oct9-u.srs	-i natural -d 3 -rw 4 -any -work 1	TIMEOUT	900.2	-	-
+n11o-arctic-d1-rw4	no11-oct9-u.srs	-i arctic -d 1 -rw 4 -any -work 1	UNSAT	0.6	0.010	-
+n11o-arctic-d1-rw8	no11-oct9-u.srs	-i arctic -d 1 -rw 8 -any -work 1	UNSAT	0.8	0.112	-
+n11o-arctic-d2-rw4	no11-oct9-u.srs	-i arctic -d 2 -rw 4 -any -work 1	UNSAT	3.8	3.066	-
+n11o-arctic-d2-rw8	no11-oct9-u.srs	-i arctic -d 2 -rw 8 -any -work 1	UNSAT	290.1	288.653	-
+n11o-arctic-d3-rw4	no11-oct9-u.srs	-i arctic -d 3 -rw 4 -any -work 1	TIMEOUT	900.1	-	-
+n11o-tropical-d1-rw4	no11-oct9-u.srs	-i tropical -d 1 -rw 4 -any -work 1	UNSAT	0.6	0.009	-
+n11o-tropical-d1-rw8	no11-oct9-u.srs	-i tropical -d 1 -rw 8 -any -work 1	UNSAT	0.6	0.081	-
+n11o-tropical-d2-rw4	no11-oct9-u.srs	-i tropical -d 2 -rw 4 -any -work 1	UNSAT	1.4	0.625	-
+n11o-tropical-d2-rw8	no11-oct9-u.srs	-i tropical -d 2 -rw 8 -any -work 1	UNSAT	43.1	41.746	-
+n11o-tropical-d3-rw4	no11-oct9-u.srs	-i tropical -d 3 -rw 4 -any -work 1	UNSAT	55.9	54.425	-
+n11o-arcneg-d1-rw8-nw3	no11-oct9-u.srs	-i arctic -d 1 -rw 8 -nw 3 -any -work 1	UNSAT	0.8	0.113	-
+n11o-arcneg-d2-rw8-nw3	no11-oct9-u.srs	-i arctic -d 2 -rw 8 -nw 3 -any -work 1	UNSAT	213.9	212.589	-
+n11o-natural-d2-iw2-rw16	no11-oct9-u.srs	-i natural -d 2 -iw 2 -rw 16 -any -work 1	UNSAT	3.8	0.395	-
+n11o-natural-d2-iw3-rw16	no11-oct9-u.srs	-i natural -d 2 -iw 3 -rw 16 -any -work 1	UNSAT	20.8	17.500	-
+n11o-natural-d3-iw2-rw8	no11-oct9-u.srs	-i natural -d 3 -iw 2 -rw 8 -any -work 1	UNSAT	87.7	84.329	-
+ap-arcneg-d1-rw8-nw3	aligned-pairs.srs	-i arctic -d 1 -rw 8 -nw 3 -any -work 1	UNSAT	0.2	0.004	-
+ap-arcneg-d2-rw8-nw3	aligned-pairs.srs	-i arctic -d 2 -rw 8 -nw 3 -any -work 1	UNSAT	1.6	1.160	-
+gap5-arcneg-d1-rw8-nw3	short-gaps-avoid-5mod8.srs	-i arctic -d 1 -rw 8 -nw 3 -any -work 1	UNSAT	0.4	0.007	-
+gap5-arcneg-d2-rw8-nw3	short-gaps-avoid-5mod8.srs	-i arctic -d 2 -rw 8 -nw 3 -any -work 1	UNSAT	2.4	1.903	-
+long-n11b-natural-d4-iw2-rw6	no11-bin3.srs	-i natural -d 4 -iw 2 -rw 6 -any -work 1	TIMEOUT	7200.0	-	-
+long-n11b-natural-d4-rw4	no11-bin3.srs	-i natural -d 4 -rw 4 -any -work 1	TIMEOUT	7200.0	-	-
+long-n11b-arctic-d4-rw4	no11-bin3.srs	-i arctic -d 4 -rw 4 -any -work 1	TIMEOUT	7200.0	-	-
+long-n11b-tropical-d4-rw4	no11-bin3.srs	-i tropical -d 4 -rw 4 -any -work 1	UNSAT	379.6	378.859	-
+long-ap-natural-d4-iw2-rw6	aligned-pairs.srs	-i natural -d 4 -iw 2 -rw 6 -any -work 1	UNSAT	2871.0	2869.762	-
+long-ap-arctic-d3-rw8	aligned-pairs.srs	-i arctic -d 3 -rw 8 -any -work 1	TIMEOUT	7200.0	-	-
+long-gap5-natural-d4-iw2-rw6	short-gaps-avoid-5mod8.srs	-i natural -d 4 -iw 2 -rw 6 -any -work 1	UNSAT	2241.9	2240.797	-
+long-gap5-arctic-d4-rw4	short-gaps-avoid-5mod8.srs	-i arctic -d 4 -rw 4 -any -work 1	TIMEOUT	7200.0	-	-

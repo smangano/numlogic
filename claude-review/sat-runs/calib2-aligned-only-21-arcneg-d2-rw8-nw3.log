@@ -1,0 +1,72 @@
+Rewriting system (reversed):
+  dbbb |-> dgg
+  ea ->= ae
+  fa ->= be
+  ga ->= af
+  eb ->= bf
+  fb ->= ag
+  gb ->= bg
+  ec ->= bc
+  fc ->= aac
+  gc ->= bac
+CNF: 3795 variables, 31322 clauses (0.051 s)
+Timeout: None
+Workers: 1
+SAT (Attempt 1, 0.594 s)
+
+Arctic: dimension 2, input width 8, result width 8, negative width 3
+[a]: /     \       / 0\
+     \    1/ x  +  \ 0/
+
+[b]: / 1   \       /  \
+     \    1/ x  +  \  /
+
+[c]: /     \       / 1\
+     \     / x  +  \ 0/
+
+[d]: / 0   \       /  \
+     \     / x  +  \  /
+
+[e]: /    2\       / 1\
+     \    2/ x  +  \ 1/
+
+[f]: /    2\       / 0\
+     \    2/ x  +  \ 0/
+
+[g]: / 0   \       /  \
+     \    2/ x  +  \  /
+
+[dbbb]  >  [dgg]: / 3   \       /  \         / 0   \       /  \
+                  \     / x  +  \  /    >    \     / x  +  \  /
+
+[ea]  >= [ae]:    /    3\       / 2\         /     \       / 0\
+                  \    3/ x  +  \ 2/    >=   \    3/ x  +  \ 2/
+
+[fa]  >= [be]:    /    3\       / 2\         /    3\       / 2\
+                  \    3/ x  +  \ 2/    >=   \    3/ x  +  \ 2/
+
+[ga]  >= [af]:    /     \       / 0\         /     \       / 0\
+                  \    3/ x  +  \ 2/    >=   \    3/ x  +  \ 1/
+
+[eb]  >= [bf]:    /    3\       / 1\         /    3\       / 1\
+                  \    3/ x  +  \ 1/    >=   \    3/ x  +  \ 1/
+
+[fb]  >= [ag]:    /    3\       / 0\         /     \       / 0\
+                  \    3/ x  +  \ 0/    >=   \    3/ x  +  \ 0/
+
+[gb]  >= [bg]:    / 1   \       /  \         / 1   \       /  \
+                  \    3/ x  +  \  /    >=   \    3/ x  +  \  /
+
+[ec]  >= [bc]:    /     \       / 2\         /     \       / 2\
+                  \     / x  +  \ 2/    >=   \     / x  +  \ 1/
+
+[fc]  >= [aac]:   /     \       / 2\         /     \       / 0\
+                  \     / x  +  \ 2/    >=   \     / x  +  \ 2/
+
+[gc]  >= [bac]:   /     \       / 1\         /     \       / 1\
+                  \     / x  +  \ 2/    >=   \     / x  +  \ 2/
+
+Relatively top-terminating rules:
+  dbbb -> dgg
+
+QED

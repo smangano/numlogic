@@ -1,0 +1,67 @@
+Rewriting system (reversed):
+  da |-> d
+  dbaa |-> dabe
+  dbba |-> dbaf
+  dbbb |-> dbbg
+  ea ->= ae
+  fa ->= be
+  ga ->= af
+  eb ->= bf
+  fb ->= ag
+  gb ->= bg
+  ec ->= bc
+  fc ->= aac
+  gc ->= bac
+CNF: 346 variables, 1285 clauses (0.003 s)
+Timeout: None
+Workers: 1
+SAT (Attempt 1, 0.002 s)
+
+Arctic: dimension 1, input width 4, result width 4, negative width 3
+[a]: [  ] x  +  [  ]
+
+[b]: [  ] x  +  [  ]
+
+[c]: [  ] x  +  [  ]
+
+[d]: [  ] x  +  [  ]
+
+[e]: [  ] x  +  [  ]
+
+[f]: [  ] x  +  [  ]
+
+[g]: [  ] x  +  [  ]
+
+[da]  >  [d]:      [  ] x  +  [  ]    >    [  ] x  +  [  ]
+
+[dbaa]  >  [dabe]: [  ] x  +  [  ]    >    [  ] x  +  [  ]
+
+[dbba]  >  [dbaf]: [  ] x  +  [  ]    >    [  ] x  +  [  ]
+
+[dbbb]  >  [dbbg]: [  ] x  +  [  ]    >    [  ] x  +  [  ]
+
+[ea]  >  [ae]:     [  ] x  +  [  ]    >    [  ] x  +  [  ]
+
+[fa]  >  [be]:     [  ] x  +  [  ]    >    [  ] x  +  [  ]
+
+[ga]  >  [af]:     [  ] x  +  [  ]    >    [  ] x  +  [  ]
+
+[eb]  >  [bf]:     [  ] x  +  [  ]    >    [  ] x  +  [  ]
+
+[fb]  >  [ag]:     [  ] x  +  [  ]    >    [  ] x  +  [  ]
+
+[gb]  >  [bg]:     [  ] x  +  [  ]    >    [  ] x  +  [  ]
+
+[ec]  >  [bc]:     [  ] x  +  [  ]    >    [  ] x  +  [  ]
+
+[fc]  >  [aac]:    [  ] x  +  [  ]    >    [  ] x  +  [  ]
+
+[gc]  >  [bac]:    [  ] x  +  [  ]    >    [  ] x  +  [  ]
+
+Relatively top-terminating rules:
+  da -> d
+  dbaa -> dabe
+  dbba -> dbaf
+  dbbb -> dbbg
+
+QED

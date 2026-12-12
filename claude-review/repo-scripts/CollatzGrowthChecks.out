@@ -1,0 +1,6 @@
+T  x=27  n=54  odds=36  endpoint=244  order>=27  det mod 1009=528
+G  x=27  n=34  odds=23  endpoint=188  order>=17  det mod 1009=532
+Both scaled identities hold through 64 clocks for seeds 1 through 4096.
+Least w at 12 aligned pairs: 5545023
+Counting bound on an infinite aligned path: w >= 121464
+rc=0 secs=0

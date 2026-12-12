@@ -1,0 +1,20 @@
+T  x=   1  entry=  0  n>=  3  order=  2
+G  x=   1  entry=  0  n>=  3  order=  2
+T  x=   2  entry=  0  n>=  3  order=  2
+G  x=   2  entry=  0  n>=  3  order=  2
+T  x=   3  entry=  4  n>= 11  order=  6
+G  x=   3  entry=  8  n>= 19  order= 10
+T  x=   7  entry= 10  n>= 23  order= 12
+G  x=   7  entry=  7  n>= 17  order=  9
+T  x=  27  entry= 69  n>=141  order= 71
+G  x=  27  entry= 47  n>= 97  order= 49
+T  x=  97  entry= 74  n>=151  order= 76
+G  x=  97  entry= 12  n>= 27  order= 14
+T  x= 703  entry=107  n>=217  order=109
+G  x= 703  entry= 36  n>= 75  order= 38
+p= 5 q= 6  first failure=  88  order= 30 ->   59  seed bits=  85
+p= 8 q= 9  first failure= 214  order= 48 ->  167  seed bits= 214
+p=12 q=13  first failure= 466  order= 72 ->  395  seed bits= 462
+p=16 q=17  first failure= 814  order= 96 ->  719  seed bits= 814
+p=24 q=25  first failure=1798  order=144 -> 1655  seed bits=1798
+rc=0 secs=0

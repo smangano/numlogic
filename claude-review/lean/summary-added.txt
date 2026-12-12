@@ -1,0 +1,13 @@
+CollatzPairNo11 rc=0 secs=3 loglines=0
+CollatzPairNo11Rank rc=0 secs=2 loglines=0
+CollatzPairNo11Order rc=0 secs=0 loglines=0
+CollatzPairNo11Certificate rc=0 secs=3 loglines=0
+CollatzPairLocalRecoding rc=0 secs=1 loglines=0
+CollatzPairIsolatedPulse rc=0 secs=2 loglines=0
+CollatzPairRecodingBridge rc=0 secs=2 loglines=0
+CollatzPairLocalDescent rc=0 secs=1 loglines=0
+CollatzPairRecodingPast rc=0 secs=5 loglines=0
+CollatzPairFactorSeparation rc=0 secs=2 loglines=0
+CollatzNearestInteger rc=0 secs=1 loglines=0
+CollatzNearestSigns rc=0 secs=1 loglines=0
+DONE

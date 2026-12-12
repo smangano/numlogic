@@ -1,0 +1,72 @@
+Rewriting system (reversed):
+  daaa |-> dee
+  ea ->= ae
+  fa ->= be
+  ga ->= af
+  eb ->= bf
+  fb ->= ag
+  gb ->= bg
+  ec ->= bc
+  fc ->= aac
+  gc ->= bac
+CNF: 3795 variables, 25022 clauses (0.038 s)
+Timeout: None
+Workers: 1
+SAT (Attempt 1, 0.078 s)
+
+Arctic: dimension 2, input width 8, result width 8
+[a]: /1  \       / \
+     \  1/ x  +  \ /
+
+[b]: /   \       /0\
+     \3 1/ x  +  \4/
+
+[c]: /   \       /0\
+     \   / x  +  \ /
+
+[d]: /0  \       / \
+     \   / x  +  \ /
+
+[e]: /0  \       / \
+     \4 2/ x  +  \ /
+
+[f]: /  0\       /2\
+     \4 2/ x  +  \4/
+
+[g]: /  0\       /3\
+     \4 2/ x  +  \5/
+
+[daaa]  >  [dee]: /3  \       / \         /0  \       / \
+                  \   / x  +  \ /    >    \   / x  +  \ /
+
+[ea]  >= [ae]:    /1  \       / \         /1  \       / \
+                  \5 3/ x  +  \ /    >=   \5 3/ x  +  \ /
+
+[fa]  >= [be]:    /  1\       /2\         /   \       /0\
+                  \5 3/ x  +  \4/    >=   \5 3/ x  +  \4/
+
+[ga]  >= [af]:    /  1\       /3\         /  1\       /3\
+                  \5 3/ x  +  \5/    >=   \5 3/ x  +  \5/
+
+[eb]  >= [bf]:    /   \       /0\         /   \       /0\
+                  \5 3/ x  +  \6/    >=   \5 3/ x  +  \5/
+
+[fb]  >= [ag]:    /3 1\       /4\         /  1\       /4\
+                  \5 3/ x  +  \6/    >=   \5 3/ x  +  \6/
+
+[gb]  >= [bg]:    /3 1\       /4\         /   \       /0\
+                  \5 3/ x  +  \6/    >=   \5 3/ x  +  \6/
+
+[ec]  >= [bc]:    /   \       /0\         /   \       /0\
+                  \   / x  +  \4/    >=   \   / x  +  \4/
+
+[fc]  >= [aac]:   /   \       /2\         /   \       /2\
+                  \   / x  +  \4/    >=   \   / x  +  \ /
+
+[gc]  >  [bac]:   /   \       /3\         /   \       /0\
+                  \   / x  +  \5/    >    \   / x  +  \4/
+
+Relatively top-terminating rules:
+  daaa -> dee
+
+QED

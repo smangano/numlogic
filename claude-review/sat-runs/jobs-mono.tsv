@@ -1,0 +1,24 @@
+mono-fwd-aligned-only-12-full-d1-rw4	/home/coder/review-work/srs/aligned-only-12-full.srs -i natural -d 1 -rw 4 -any -work 1
+mono-rev-aligned-only-12-full-d1-rw4	/home/coder/review-work/srs/aligned-only-12-full.srs -i natural -d 1 -rw 4 -any -work 1 -rev
+mono-fwd-aligned-only-12-full-d1-rw8	/home/coder/review-work/srs/aligned-only-12-full.srs -i natural -d 1 -rw 8 -any -work 1
+mono-rev-aligned-only-12-full-d1-rw8	/home/coder/review-work/srs/aligned-only-12-full.srs -i natural -d 1 -rw 8 -any -work 1 -rev
+mono-fwd-aligned-only-12-full-d2-rw4	/home/coder/review-work/srs/aligned-only-12-full.srs -i natural -d 2 -rw 4 -any -work 1
+mono-rev-aligned-only-12-full-d2-rw4	/home/coder/review-work/srs/aligned-only-12-full.srs -i natural -d 2 -rw 4 -any -work 1 -rev
+mono-fwd-aligned-only-12-full-d2-rw8	/home/coder/review-work/srs/aligned-only-12-full.srs -i natural -d 2 -rw 8 -any -work 1
+mono-rev-aligned-only-12-full-d2-rw8	/home/coder/review-work/srs/aligned-only-12-full.srs -i natural -d 2 -rw 8 -any -work 1 -rev
+mono-fwd-aligned-only-12-full-d3-rw4	/home/coder/review-work/srs/aligned-only-12-full.srs -i natural -d 3 -rw 4 -any -work 1
+mono-rev-aligned-only-12-full-d3-rw4	/home/coder/review-work/srs/aligned-only-12-full.srs -i natural -d 3 -rw 4 -any -work 1 -rev
+mono-fwd-aligned-only-12-full-d3-rw8	/home/coder/review-work/srs/aligned-only-12-full.srs -i natural -d 3 -rw 8 -any -work 1
+mono-rev-aligned-only-12-full-d3-rw8	/home/coder/review-work/srs/aligned-only-12-full.srs -i natural -d 3 -rw 8 -any -work 1 -rev
+mono-fwd-aligned-only-21-full-d1-rw4	/home/coder/review-work/srs/aligned-only-21-full.srs -i natural -d 1 -rw 4 -any -work 1
+mono-rev-aligned-only-21-full-d1-rw4	/home/coder/review-work/srs/aligned-only-21-full.srs -i natural -d 1 -rw 4 -any -work 1 -rev
+mono-fwd-aligned-only-21-full-d1-rw8	/home/coder/review-work/srs/aligned-only-21-full.srs -i natural -d 1 -rw 8 -any -work 1
+mono-rev-aligned-only-21-full-d1-rw8	/home/coder/review-work/srs/aligned-only-21-full.srs -i natural -d 1 -rw 8 -any -work 1 -rev
+mono-fwd-aligned-only-21-full-d2-rw4	/home/coder/review-work/srs/aligned-only-21-full.srs -i natural -d 2 -rw 4 -any -work 1
+mono-rev-aligned-only-21-full-d2-rw4	/home/coder/review-work/srs/aligned-only-21-full.srs -i natural -d 2 -rw 4 -any -work 1 -rev
+mono-fwd-aligned-only-21-full-d2-rw8	/home/coder/review-work/srs/aligned-only-21-full.srs -i natural -d 2 -rw 8 -any -work 1
+mono-rev-aligned-only-21-full-d2-rw8	/home/coder/review-work/srs/aligned-only-21-full.srs -i natural -d 2 -rw 8 -any -work 1 -rev
+mono-fwd-aligned-only-21-full-d3-rw4	/home/coder/review-work/srs/aligned-only-21-full.srs -i natural -d 3 -rw 4 -any -work 1
+mono-rev-aligned-only-21-full-d3-rw4	/home/coder/review-work/srs/aligned-only-21-full.srs -i natural -d 3 -rw 4 -any -work 1 -rev
+mono-fwd-aligned-only-21-full-d3-rw8	/home/coder/review-work/srs/aligned-only-21-full.srs -i natural -d 3 -rw 8 -any -work 1
+mono-rev-aligned-only-21-full-d3-rw8	/home/coder/review-work/srs/aligned-only-21-full.srs -i natural -d 3 -rw 8 -any -work 1 -rev

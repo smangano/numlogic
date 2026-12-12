@@ -1,0 +1,85 @@
+bin9-natural-d1-rw4	/home/coder/review-work/srs/aligned-pairs-bin9.srs -i natural -d 1 -rw 4 -any -work 1
+bin9-natural-d1-rw8	/home/coder/review-work/srs/aligned-pairs-bin9.srs -i natural -d 1 -rw 8 -any -work 1
+bin9-natural-d2-rw4	/home/coder/review-work/srs/aligned-pairs-bin9.srs -i natural -d 2 -rw 4 -any -work 1
+bin9-natural-d2-rw8	/home/coder/review-work/srs/aligned-pairs-bin9.srs -i natural -d 2 -rw 8 -any -work 1
+bin9-arctic-d1-rw4	/home/coder/review-work/srs/aligned-pairs-bin9.srs -i arctic -d 1 -rw 4 -any -work 1
+bin9-arctic-d1-rw8	/home/coder/review-work/srs/aligned-pairs-bin9.srs -i arctic -d 1 -rw 8 -any -work 1
+bin9-arctic-d2-rw4	/home/coder/review-work/srs/aligned-pairs-bin9.srs -i arctic -d 2 -rw 4 -any -work 1
+bin9-arctic-d2-rw8	/home/coder/review-work/srs/aligned-pairs-bin9.srs -i arctic -d 2 -rw 8 -any -work 1
+bin9-tropical-d1-rw4	/home/coder/review-work/srs/aligned-pairs-bin9.srs -i tropical -d 1 -rw 4 -any -work 1
+bin9-tropical-d1-rw8	/home/coder/review-work/srs/aligned-pairs-bin9.srs -i tropical -d 1 -rw 8 -any -work 1
+bin9-tropical-d2-rw4	/home/coder/review-work/srs/aligned-pairs-bin9.srs -i tropical -d 2 -rw 4 -any -work 1
+bin9-tropical-d2-rw8	/home/coder/review-work/srs/aligned-pairs-bin9.srs -i tropical -d 2 -rw 8 -any -work 1
+oct9-natural-d1-rw4	/home/coder/review-work/srs/aligned-pairs-oct9.srs -i natural -d 1 -rw 4 -any -work 1
+oct9-natural-d1-rw8	/home/coder/review-work/srs/aligned-pairs-oct9.srs -i natural -d 1 -rw 8 -any -work 1
+oct9-natural-d2-rw4	/home/coder/review-work/srs/aligned-pairs-oct9.srs -i natural -d 2 -rw 4 -any -work 1
+oct9-natural-d2-rw8	/home/coder/review-work/srs/aligned-pairs-oct9.srs -i natural -d 2 -rw 8 -any -work 1
+oct9-arctic-d1-rw4	/home/coder/review-work/srs/aligned-pairs-oct9.srs -i arctic -d 1 -rw 4 -any -work 1
+oct9-arctic-d1-rw8	/home/coder/review-work/srs/aligned-pairs-oct9.srs -i arctic -d 1 -rw 8 -any -work 1
+oct9-arctic-d2-rw4	/home/coder/review-work/srs/aligned-pairs-oct9.srs -i arctic -d 2 -rw 4 -any -work 1
+oct9-arctic-d2-rw8	/home/coder/review-work/srs/aligned-pairs-oct9.srs -i arctic -d 2 -rw 8 -any -work 1
+oct9-tropical-d1-rw4	/home/coder/review-work/srs/aligned-pairs-oct9.srs -i tropical -d 1 -rw 4 -any -work 1
+oct9-tropical-d1-rw8	/home/coder/review-work/srs/aligned-pairs-oct9.srs -i tropical -d 1 -rw 8 -any -work 1
+oct9-tropical-d2-rw4	/home/coder/review-work/srs/aligned-pairs-oct9.srs -i tropical -d 2 -rw 4 -any -work 1
+oct9-tropical-d2-rw8	/home/coder/review-work/srs/aligned-pairs-oct9.srs -i tropical -d 2 -rw 8 -any -work 1
+gap5-natural-d1-rw4	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i natural -d 1 -rw 4 -any -work 1
+gap5-natural-d1-rw8	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i natural -d 1 -rw 8 -any -work 1
+gap5-natural-d2-rw4	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i natural -d 2 -rw 4 -any -work 1
+gap5-natural-d2-rw8	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i natural -d 2 -rw 8 -any -work 1
+gap5-arctic-d1-rw4	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i arctic -d 1 -rw 4 -any -work 1
+gap5-arctic-d1-rw8	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i arctic -d 1 -rw 8 -any -work 1
+gap5-arctic-d2-rw4	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i arctic -d 2 -rw 4 -any -work 1
+gap5-arctic-d2-rw8	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i arctic -d 2 -rw 8 -any -work 1
+gap5-tropical-d1-rw4	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i tropical -d 1 -rw 4 -any -work 1
+gap5-tropical-d1-rw8	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i tropical -d 1 -rw 8 -any -work 1
+gap5-tropical-d2-rw4	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i tropical -d 2 -rw 4 -any -work 1
+gap5-tropical-d2-rw8	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i tropical -d 2 -rw 8 -any -work 1
+ap-tile-natural-d1-rw4	/home/coder/review-work/srs/aligned-pairs.srs -i natural -d 1 -rw 4 -tile -any -work 1
+ap-tile-natural-d1-rw8	/home/coder/review-work/srs/aligned-pairs.srs -i natural -d 1 -rw 8 -tile -any -work 1
+ap-tile-natural-d2-rw4	/home/coder/review-work/srs/aligned-pairs.srs -i natural -d 2 -rw 4 -tile -any -work 1
+ap-tile-arctic-d1-rw4	/home/coder/review-work/srs/aligned-pairs.srs -i arctic -d 1 -rw 4 -tile -any -work 1
+ap-tile-arctic-d1-rw8	/home/coder/review-work/srs/aligned-pairs.srs -i arctic -d 1 -rw 8 -tile -any -work 1
+ap-tile-arctic-d2-rw4	/home/coder/review-work/srs/aligned-pairs.srs -i arctic -d 2 -rw 4 -tile -any -work 1
+ap-tile-tropical-d1-rw4	/home/coder/review-work/srs/aligned-pairs.srs -i tropical -d 1 -rw 4 -tile -any -work 1
+ap-tile-tropical-d1-rw8	/home/coder/review-work/srs/aligned-pairs.srs -i tropical -d 1 -rw 8 -tile -any -work 1
+ap-tile-tropical-d2-rw4	/home/coder/review-work/srs/aligned-pairs.srs -i tropical -d 2 -rw 4 -tile -any -work 1
+ap-arcneg-d1-rw4-nw3	/home/coder/review-work/srs/aligned-pairs.srs -i arctic -d 1 -rw 4 -nw 3 -any -work 1
+gap5-arcneg-d1-rw4-nw3	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i arctic -d 1 -rw 4 -nw 3 -any -work 1
+ap-arcneg-d2-rw4-nw3	/home/coder/review-work/srs/aligned-pairs.srs -i arctic -d 2 -rw 4 -nw 3 -any -work 1
+gap5-arcneg-d2-rw4-nw3	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i arctic -d 2 -rw 4 -nw 3 -any -work 1
+ap-arcneg-d2-rw8-nw4	/home/coder/review-work/srs/aligned-pairs.srs -i arctic -d 2 -rw 8 -nw 4 -any -work 1
+gap5-arcneg-d2-rw8-nw4	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i arctic -d 2 -rw 8 -nw 4 -any -work 1
+ap-arcneg-d3-rw4-nw3	/home/coder/review-work/srs/aligned-pairs.srs -i arctic -d 3 -rw 4 -nw 3 -any -work 1
+gap5-arcneg-d3-rw4-nw3	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i arctic -d 3 -rw 4 -nw 3 -any -work 1
+bin9-natural-d3-rw4	/home/coder/review-work/srs/aligned-pairs-bin9.srs -i natural -d 3 -rw 4 -any -work 1
+bin9-arctic-d3-rw4	/home/coder/review-work/srs/aligned-pairs-bin9.srs -i arctic -d 3 -rw 4 -any -work 1
+bin9-tropical-d3-rw4	/home/coder/review-work/srs/aligned-pairs-bin9.srs -i tropical -d 3 -rw 4 -any -work 1
+gap5-natural-d3-rw4	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i natural -d 3 -rw 4 -any -work 1
+gap5-arctic-d3-rw4	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i arctic -d 3 -rw 4 -any -work 1
+gap5-tropical-d3-rw4	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i tropical -d 3 -rw 4 -any -work 1
+oct9-natural-d3-rw4	/home/coder/review-work/srs/aligned-pairs-oct9.srs -i natural -d 3 -rw 4 -any -work 1
+oct9-arctic-d3-rw4	/home/coder/review-work/srs/aligned-pairs-oct9.srs -i arctic -d 3 -rw 4 -any -work 1
+oct9-tropical-d3-rw4	/home/coder/review-work/srs/aligned-pairs-oct9.srs -i tropical -d 3 -rw 4 -any -work 1
+ap-tile-natural-d2-rw8	/home/coder/review-work/srs/aligned-pairs.srs -i natural -d 2 -rw 8 -tile -any -work 1
+ap-tile-natural-d3-rw4	/home/coder/review-work/srs/aligned-pairs.srs -i natural -d 3 -rw 4 -tile -any -work 1
+ap-tile-arctic-d2-rw8	/home/coder/review-work/srs/aligned-pairs.srs -i arctic -d 2 -rw 8 -tile -any -work 1
+ap-tile-arctic-d3-rw4	/home/coder/review-work/srs/aligned-pairs.srs -i arctic -d 3 -rw 4 -tile -any -work 1
+ap-tile-tropical-d2-rw8	/home/coder/review-work/srs/aligned-pairs.srs -i tropical -d 2 -rw 8 -tile -any -work 1
+ap-tile-tropical-d3-rw4	/home/coder/review-work/srs/aligned-pairs.srs -i tropical -d 3 -rw 4 -tile -any -work 1
+ap-arctic-d3-rw8-long	/home/coder/review-work/srs/aligned-pairs.srs -i arctic -d 3 -rw 8 -any -work 1
+ap-natural-d4-iw2-rw6	/home/coder/review-work/srs/aligned-pairs.srs -i natural -d 4 -iw 2 -rw 6 -any -work 1
+ap-natural-d4-rw4	/home/coder/review-work/srs/aligned-pairs.srs -i natural -d 4 -rw 4 -any -work 1
+ap-natural-d5-iw2-rw4	/home/coder/review-work/srs/aligned-pairs.srs -i natural -d 5 -iw 2 -rw 4 -any -work 1
+ap-natural-d5-iw2-rw6	/home/coder/review-work/srs/aligned-pairs.srs -i natural -d 5 -iw 2 -rw 6 -any -work 1
+ap-natural-d6-iw2-rw4	/home/coder/review-work/srs/aligned-pairs.srs -i natural -d 6 -iw 2 -rw 4 -any -work 1
+ap-arctic-d4-rw4	/home/coder/review-work/srs/aligned-pairs.srs -i arctic -d 4 -rw 4 -any -work 1
+ap-arctic-d4-iw3-rw6	/home/coder/review-work/srs/aligned-pairs.srs -i arctic -d 4 -iw 3 -rw 6 -any -work 1
+ap-arctic-d5-rw4	/home/coder/review-work/srs/aligned-pairs.srs -i arctic -d 5 -rw 4 -any -work 1
+ap-tropical-d4-rw4	/home/coder/review-work/srs/aligned-pairs.srs -i tropical -d 4 -rw 4 -any -work 1
+ap-tropical-d5-rw4	/home/coder/review-work/srs/aligned-pairs.srs -i tropical -d 5 -rw 4 -any -work 1
+bin9-natural-d3-rw8	/home/coder/review-work/srs/aligned-pairs-bin9.srs -i natural -d 3 -rw 8 -any -work 1
+bin9-natural-d4-iw2-rw6	/home/coder/review-work/srs/aligned-pairs-bin9.srs -i natural -d 4 -iw 2 -rw 6 -any -work 1
+bin9-arctic-d4-rw4	/home/coder/review-work/srs/aligned-pairs-bin9.srs -i arctic -d 4 -rw 4 -any -work 1
+gap5-natural-d3-rw8	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i natural -d 3 -rw 8 -any -work 1
+gap5-natural-d4-iw2-rw6	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i natural -d 4 -iw 2 -rw 6 -any -work 1
+gap5-arctic-d4-rw4	/home/coder/review-work/srs/short-gaps-avoid-5mod8.srs -i arctic -d 4 -rw 4 -any -work 1

@@ -1,0 +1,8 @@
+mono3-fwd-d1-iw5-rw32	/home/coder/review-work/srs/no11-oct9-u-only00-full.srs -i natural -d 1 -iw 5 -rw 32 -any -work 1
+mono3-rev-d1-iw5-rw32	/home/coder/review-work/srs/no11-oct9-u-only00-full.srs -i natural -d 1 -iw 5 -rw 32 -any -work 1 -rev
+mono3-fwd-d2-iw2-rw16	/home/coder/review-work/srs/no11-oct9-u-only00-full.srs -i natural -d 2 -iw 2 -rw 16 -any -work 1
+mono3-rev-d2-iw2-rw16	/home/coder/review-work/srs/no11-oct9-u-only00-full.srs -i natural -d 2 -iw 2 -rw 16 -any -work 1 -rev
+mono3-fwd-d2-iw3-rw16	/home/coder/review-work/srs/no11-oct9-u-only00-full.srs -i natural -d 2 -iw 3 -rw 16 -any -work 1
+mono3-rev-d2-iw3-rw16	/home/coder/review-work/srs/no11-oct9-u-only00-full.srs -i natural -d 2 -iw 3 -rw 16 -any -work 1 -rev
+mono3-fwd-d3-iw2-rw16	/home/coder/review-work/srs/no11-oct9-u-only00-full.srs -i natural -d 3 -iw 2 -rw 16 -any -work 1
+mono3-rev-d3-iw2-rw16	/home/coder/review-work/srs/no11-oct9-u-only00-full.srs -i natural -d 3 -iw 2 -rw 16 -any -work 1 -rev

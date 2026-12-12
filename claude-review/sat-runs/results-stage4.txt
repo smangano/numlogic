@@ -1,0 +1,8 @@
+long-n11b-tropical-d4-rw4                  UNSAT      379.6s  CNF: 14739 variables, 71981 clauses
+long-gap5-natural-d4-iw2-rw6               UNSAT     2241.9s  CNF: 23024 variables, 178601 clauses
+long-ap-natural-d4-iw2-rw6                 UNSAT     2871.0s  CNF: 22302 variables, 172693 clauses
+long-n11b-natural-d4-iw2-rw6               TIMEOUT   7200.0s  CNF: 24563 variables, 189987 clauses
+long-n11b-natural-d4-rw4                   TIMEOUT   7200.0s  CNF: 14739 variables, 92925 clauses
+long-n11b-arctic-d4-rw4                    TIMEOUT   7200.0s  CNF: 14739 variables, 64061 clauses
+long-ap-arctic-d3-rw8                      TIMEOUT   7200.0s  CNF: 13820 variables, 91514 clauses
+long-gap5-arctic-d4-rw4                    TIMEOUT   7200.0s  CNF: 13816 variables, 60332 clauses

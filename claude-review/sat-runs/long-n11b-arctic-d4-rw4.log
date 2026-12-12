@@ -1,0 +1,16 @@
+Rewriting system (reversed):
+  daaa |-> dee
+  zaaa |-> dee
+  dbbb |-> zgg
+  ea ->= ae
+  fa ->= be
+  ga ->= af
+  eb ->= bf
+  fb ->= ag
+  gb ->= bg
+  ec ->= bc
+  fc ->= aac
+  gc ->= bac
+CNF: 14739 variables, 64061 clauses (0.125 s)
+Timeout: None
+Workers: 1

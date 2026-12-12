@@ -1,0 +1,34 @@
+Rewriting system (reversed):
+  daaa |-> dp
+  dbbb |-> dx
+  pa ->= ap
+  pb ->= bt
+  qa ->= bp
+  qb ->= au
+  ra ->= aq
+  rb ->= bu
+  sa ->= bq
+  sb ->= av
+  ta ->= ar
+  tb ->= bv
+  ua ->= br
+  ub ->= aw
+  va ->= as
+  vb ->= bw
+  wa ->= bs
+  wb ->= ax
+  xa ->= at
+  xb ->= bx
+  pc ->= baac
+  qc ->= abac
+  rc ->= bbac
+  sc ->= aabc
+  tc ->= babc
+  uc ->= abbc
+  vc ->= bbbc
+  wc ->= aaaac
+  xc ->= baaac
+CNF: 11188 variables, 94808 clauses (0.152 s)
+Timeout: None
+Workers: 1
+UNSAT (2.686 s)
