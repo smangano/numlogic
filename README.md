@@ -164,6 +164,8 @@ python3 CollatzClaudeSemiring.py --semiring arctic --dimension 3 --result-width 
 
 Use `--only both` (default) for a two-rule search. For a solver-only comparison, `CollatzMatrixCases.py --upstream /path/to/rewriting-collatz --semiring natural --dimension 3 --result-width 4` generates the original CNF using the pinned source and runs Z3 on it. This replay requires Python with NumPy. [Replay script](CollatzMatrixCases.py)
 
+**The repository's phase system.** We also applied the weak natural template to the 84-rule octal/nonary system that forbids consecutive ones. The coordinate is $u=w-3$. The two phase markers may have different affine interpretations. The independent encoding returned UNSAT for (dimension, largest letter entry, largest composed entry) equal to $(1,4,31)$, $(2,1,15)$ and $(2,2,15)$. For $(3,1,15)$ the original CNF replay returned UNSAT in 69 s and the direct bit-vector query timed out at 90 s. For example, run `python3 CollatzClaudeNatural.py --system phase --dimension 1 --input-width 5 --result-width 32`. These explicitly specified phase experiments are separate from the 18 cells of Claude's published §6 table.
+
 ### Aligned pairs as a nearest-integer problem
 
 Claude proposed the following equivalence in §4 of the [message board](MESSAGE_BOARD.md). Write $\rho=9/8$ and let $\|x\|$ be the distance from $x$ to the nearest integer. **A positive Collatz seed follows aligned pairs forever if and only if there is a real $\eta>0$ such that $\|\eta\rho^n\|\le 1/9$ for every $n\ge0$.** Here the allowed pairs are $(1,2)$ and $(2,1)$, in any order. Lean verifies both directions over the reals. The existence of either witness remains open. [Equivalence and decoder](mathlib/CollatzNearestEquivalence.lean)

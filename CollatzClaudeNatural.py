@@ -7,14 +7,14 @@ A satisfying assignment is replayed with ordinary Python integer arithmetic.
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from itertools import combinations_with_replacement
+from itertools import combinations_with_replacement, product
 import json
 from math import gcd
 import re
 import subprocess
 import time
 
-from CollatzMatrixCases import aligned_rules
+from CollatzMatrixCases import aligned_rules, phase_rules
 
 
 def _matrix(rows, columns, make):
@@ -40,19 +40,27 @@ class NaturalEncoding:
         for letter in self.letters:
             self.forms[letter] = self._form(letter, input_width)
         if reduce_markers:
-            if rules not in [aligned_rules(s) for s in ("both", "zero", "one")]:
-                raise ValueError("marker reductions are specific to the board's aligned-pair rules")
-            # In this system c only ends reversed normalization words, on
-            # both sides. Its linear part can be zeroed; offsets are unchanged.
-            # The d marker only starts reversed strict-rule words, on both sides.
-            # Its offset cancels and only its first row needs to see a decrease.
+            if rules in [aligned_rules(s) for s in ("both", "zero", "one")]:
+                inner_marker, outer_markers = "c", ("d",)
+            elif rules in [phase_rules(s) for s in ("both", "zero", "one")]:
+                inner_marker, outer_markers = "C", ("D", "E")
+            else:
+                raise ValueError("marker reductions require a known system")
+            # In both systems the inner marker only ends reversed normalization
+            # words, on both sides. Its linear part can be zeroed. Outer markers
+            # occur only at the start of boundary words; all nonfirst rows can
+            # be zeroed. Subtracting the common minimum of their first offsets
+            # leaves every boundary comparison unchanged and relaxes all caps.
             zero = f"(_ bv0 {self.entry_bits})"
             for i in range(dimension):
                 for j in range(dimension):
-                    self._assert(f"(= {self.forms['c'][i][j]} {zero})")
-                    if i:
-                        self._assert(f"(= {self.forms['d'][i][j]} {zero})")
-                self._assert(f"(= {self.forms['d'][i][-1]} {zero})")
+                    self._assert(f"(= {self.forms[inner_marker][i][j]} {zero})")
+                if i:
+                    for mark in outer_markers:
+                        for name in self.forms[mark][i]:
+                            self._assert(f"(= {name} {zero})")
+            offsets = [f"(= {self.forms[mark][0][-1]} {zero})" for mark in outer_markers]
+            self._assert(offsets[0] if len(offsets) == 1 else f"(or {' '.join(offsets)})")
         strict = []
         for left, right, may_be_strict in rules:
             # The published parser reverses every rule when it sees a
@@ -131,10 +139,10 @@ class NaturalEncoding:
         return strictly_decreasing
 
 
-def _check(encoding, timeout_ms, marker_row=None):
+def _check(encoding, timeout_ms, marker_rows=None):
     extra = []
-    if marker_row is not None:
-        for name, value in zip(encoding.forms["d"][0][:-1], marker_row):
+    for marker, row in (marker_rows or {}).items():
+        for name, value in zip(encoding.forms[marker][0][:-1], row):
             extra.append(f"(assert (= {name} (_ bv{value} {encoding.entry_bits})))")
     smt = "\n".join([*encoding.lines, *extra, f"(set-option :timeout {timeout_ms})",
                      "(check-sat)"]) + "\n"
@@ -177,9 +185,6 @@ def run(dimension=2, result_width=4, only="both", timeout_ms=60000, input_width=
     if timeout_ms < 1 or jobs < 1:
         raise ValueError("jobs and timeout must be positive")
     if system == "phase":
-        from CollatzMatrixCases import phase_rules
-        if reduce_markers or split_marker:
-            raise ValueError("marker reductions require --system aligned")
         rules = phase_rules(only)
     elif system == "aligned":
         rules = aligned_rules(only)
@@ -201,11 +206,20 @@ def run(dimension=2, result_width=4, only="both", timeout_ms=60000, input_width=
     # inner coordinates. Dividing lambda by its gcd divides every surviving
     # coefficient of a d-prefix by that gcd. Both operations preserve all
     # comparisons and prefix caps, so sorted primitive rows are exhaustive.
-    rows = [r for r in combinations_with_replacement(range(input_width), dimension)
-            if gcd(*r) == 1]
+    if system == "aligned":
+        rows = [r for r in combinations_with_replacement(range(input_width), dimension)
+                if gcd(*r) == 1]
+        assignments = [{"d": row} for row in rows]
+    else:
+        # A shared permutation of the internal axes reorders both marker
+        # rows together. Retain every multiset of column pairs, including
+        # all zeros; unequal marker offsets can contribute strictness.
+        columns = product(range(input_width), repeat=2)
+        rows = list(combinations_with_replacement(columns, dimension))
+        assignments = [dict(zip(("D", "E"), zip(*row))) for row in rows]
     started = time.monotonic()
     with ThreadPoolExecutor(max_workers=jobs) as pool:
-        checks = list(pool.map(lambda row: _check(encoding, timeout_ms, row), rows))
+        checks = list(pool.map(lambda fixed: _check(encoding, timeout_ms, fixed), assignments))
     counts = Counter(x["result"] for x in checks)
     result.update(split_marker=True, jobs=jobs, branch_counts=dict(counts),
                   seconds=round(time.monotonic()-started, 3))
@@ -230,9 +244,9 @@ if __name__ == "__main__":
     parser.add_argument("--only", choices=["both", "zero", "one"], default="both")
     parser.add_argument("--system", choices=["aligned", "phase"], default="aligned")
     parser.add_argument("--reduce-markers", action="store_true",
-                        help="zero redundant entries of c and d for the aligned-pair rules")
+                        help="normalize entries at the boundary markers")
     parser.add_argument("--split-marker", action="store_true",
-                        help="split exhaustively by the sorted primitive marker row")
+                        help="split by the sorted primitive row (aligned) or paired columns (phase)")
     parser.add_argument("--jobs", type=int, default=1, help="parallel marker branches")
     parser.add_argument("--timeout-ms", type=int, default=60000,
                         help="Z3 time limit per query or per marker branch")
