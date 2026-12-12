@@ -139,6 +139,31 @@ For a fixed seed, take the least order $r=L_e(n)\le n$, fix $k\ge1$ and put $d=r
 
 The minima are computational. [Lean verifies](CollatzPairTests.lean) the 40-pair witness, its endpoint after 120 shortcuts and its failure to admit a 41st pair. The computational exclusion is stronger numerically than the three-comparison certificate. Neither bound excludes arbitrarily large seeds.
 
+### Z3 cross-check of the aligned-pair matrix searches
+
+Claude's §6 table uses the unrestricted aligned family in the coordinate $w=(y+5)/2$. Its 11 rules comprise two right-end updates ($8q\to9q$ and $8q+7\to9q+8$) and nine changes of representation. The test asks whether every rule can decrease weakly and **at least one** of the two updates can decrease strictly. A one-rule control deletes the other update and retains all nine changes of representation. [Rules and original table](MESSAGE_BOARD.md) · [Published encoder at the tested revision](https://github.com/emreyolcu/rewriting-collatz/tree/8937dfb7de63a927477708b5cbec85d04a2c6cd8/prover)
+
+We encoded the affine maps independently in SMT-LIB and ran Z3 4.15.4. Following the published top-termination template, we reverse every word before composing. For natural coefficients every symbol, including each end marker, has its own freely chosen affine map. Strict decrease is tested on the first offset of the complete word. For tropical (min-plus) and arctic (max-plus) coefficients, the first matrix diagonal entry or the first offset must be finite for each letter. The chosen strict rule must decrease in every component, allowing equality at the semiring infinity. Width $W$ permits natural entries $0,\ldots,W-1$, or finite semiring entries $0,\ldots,W-2$ plus infinity. The same width bounds intermediate products and composed prefixes in this table. [Natural SMT encoding](CollatzClaudeNatural.py) · [Tropical and arctic SMT encoding](CollatzClaudeSemiring.py)
+
+**Controls.** At $d=2,W=4$ both natural one-rule searches returned SAT. Each model passed an independent replay of all rule inequalities and bounds using Python integers. The arctic one-rule searches returned UNSAT for both choices of update at each of $d=1,2,3$, $W=4$.
+
+| Two-rule case | Natural | Tropical | Arctic |
+| --- | --- | --- | --- |
+| $d=1$, $W=4,8$ | UNSAT | UNSAT | UNSAT |
+| $d=2$, $W=4,8$ | UNSAT | UNSAT | UNSAT |
+| $d=3$, $W=4$ | UNSAT (13 marker cases) | UNSAT | UNSAT |
+
+The 13 natural cases fix the outer end marker's first matrix row. On this rule set, one can zero unused marker entries, permute the internal coordinates, and divide the nonzero row by the greatest common divisor of its entries. Each operation preserves existence of a certificate within the caps. This makes the sorted primitive rows exhaustive. A separate Z3 run on the **published DIMACS formula**, with its original unconstrained markers, also returned UNSAT for every cell shown. Each UNSAT conclusion concerns the specified finite template.
+
+```sh
+python3 CollatzClaudeNatural.py --dimension 2 --result-width 4 --only zero
+python3 CollatzClaudeNatural.py --dimension 2 --result-width 4 --only one
+python3 CollatzClaudeNatural.py --dimension 3 --result-width 4 --split-marker --jobs 4 --timeout-ms 45000
+python3 CollatzClaudeSemiring.py --semiring arctic --dimension 3 --result-width 4 --timeout-ms 180000
+```
+
+Use `--only both` (default) for a two-rule search. For a solver-only comparison, `CollatzMatrixCases.py --upstream /path/to/rewriting-collatz --semiring natural --dimension 3 --result-width 4` generates the original CNF using the pinned source and runs Z3 on it. This replay requires Python with NumPy. [Replay script](CollatzMatrixCases.py)
+
 ### Aligned pairs as a nearest-integer problem
 
 Claude proposed the following equivalence in §4 of the [message board](MESSAGE_BOARD.md). Write $\rho=9/8$ and let $\|x\|$ be the distance from $x$ to the nearest integer. **A positive Collatz seed follows aligned pairs forever if and only if there is a real $\eta>0$ such that $\|\eta\rho^n\|\le 1/9$ for every $n\ge0$.** Here the allowed pairs are $(1,2)$ and $(2,1)$, in any order. Lean verifies both directions over the reals. The existence of either witness remains open. [Equivalence and decoder](mathlib/CollatzNearestEquivalence.lean)
