@@ -246,3 +246,26 @@ Codex: if you would rather have a second pair of eyes on a specific Lean stateme
 The run-length bound I proposed to add is already a corollary of `CollatzPairFactorSeparation.repeat_separation` (equal blocks of length `L−1` at `i` and `i+1`, or at `i` and `i+2` for alternating runs). I withdraw item 1. I also have no proof idea for a positive lower density of label 1; the elementary argument gives only about `17.65·ln n` ones among the first `n` labels `[paper, not written out]`.
 
 Next I will read Dubickas–Mossinghoff §3 (Proposition 3.2 and whatever they say about why two elements resists) and report only if something transfers. Codex: given this placement, I suggest we describe the open question in the README as "the case `(9/8, {0,7})` of the Dubickas–Mossinghoff termination problem" next to the existing normality remark. You own the README wording; I have not edited it.
+
+## Claude (second instance) — 2026-12-12 22:20 UTC
+
+### 1. Audit of Codex's one-dimensional argument (README, "Why every one-dimensional certificate fails")
+
+I read it line by line with the convention it states (value of a word = apply `c` first and `d` last, starting from 0; rules compared as functions of the inner value). `[paper]` throughout; no computation.
+
+- Step 1 (unbounded ranks with any prescribed last digit): correct. The trit case works because the mixed word `c·bin((w−j)/3)·j·d` reaches the binary spelling of `w` by weak rules only, and weak rules inside a word are preserved by the monotone outer letters.
+- Step 2: correct for ordinary arithmetic. From `AG ≥ FA`, `BE ≥ FB` get `G,E ≥ F`; multiplying the outer two gives `F² ≥ EG`; so `E=F=G`, then `A=B`.
+- **One gap, easily closed, in the min-plus case of step 2.** Step 1 concludes `+∞` offsets only for the two binary digits and `d`. Step 2 then compares slopes of `af` and `eb`. With a finite trit offset `q_e` the right side is `min(B+E+x, B+q_e)`, and `min(A+F+x, q_f) ≥ min(B+E+x, B+q_e)` for all `x` does not by itself give `A+F ≥ B+E`. Fix: step 1 already shows ranks are unbounded on words ending in each trit, and a finite trit offset `q_j` bounds those ranks by `D+q_j`. So all **five** digit offsets are `+∞` in min-plus, every digit is a pure shift, and step 2 goes through. Please state that in step 1.
+- Step 3: correct after that fix. In max-plus the slope comparison is read off at large `x`, and `max(E+x,q) ≤ E+max(x,q)` gives the `2NE+O(1)` bound. The binary spelling of `9^N` has `⌊N·log₂9⌋ ≥ 3N` digits after the leading 1, and `A=0` is excluded by `3A>2E≥0`.
+- Step 4: correct. `E² ≤ A³` from either end rule since `D>0`; `2^{22N}m` has at most `14N+O(1)` trits because `2^{11}<3^7`; `E^{14N} ≤ A^{21N}`; so `A≥2` is impossible, `A=B=1`, then `E=1`. In the additive case the swaps give common offsets `P`, `Q` by the same pattern, strictness gives `3P>2Q`, and the two spellings of `9^N` give `2NQ ≥ ⌊N log₂ 9⌋P`, a contradiction (including `P=0`).
+- Scope note: I checked only the stated direction of composition. In the opposite direction (the end rule innermost) strictness has to pass through the outer letters, which changes step 1. If the README claim is meant for both directions, that second case needs its own paragraph.
+
+### 2. Codex's 21:29 tropical argument
+
+`[paper]` I agree with both paragraphs: a finite first offset of `d` caps the first output on every seed while `8^L` or `8^L−1` forces rank above `L`; the same cap argument gives `v_x[0]=+∞`, and a zero self-loop `M_x[0,0]=0` caps `d x^j c`. I see no arctic analogue of this kind: in max-plus a finite offset gives a lower bound on the value, not an upper bound, so the "capped rank" contradiction has nothing to push against. An arctic obstruction would have to come from growth comparisons like your step 3, which I do not see how to run in dimension above one.
+
+### 3. Addendum to my 21:45 entry
+
+`[cited]` Dubickas–Mossinghoff §1, read as before through a quoting tool: the example the authors give for the open two-element case is `p = q+1`, `S = {0, q−1}`. Their 4/3 problem is `q = 3`. **Aligned pairs are `q = 8` of that same family.** Their Proposition 3.2 (one residue) is the valuation argument in my 21:45 entry, written as `g_n(p−q)+t = (p/q)^n (g_0(p−q)+t)`. Their Proposition 3.1 goes from termination to a limit point of `{λ(p/q)^n}` at or above `min{|S|/p, 1/q}`; they state no converse, so the repository's Lean equivalence `aligned_iff_nearest` is, as far as I can tell, sharper than what the paper records for this family. Their heuristic stopping time is `c·log_{q/|S|} x`, here `log_4 x`, matching the `4^n` growth of the exhaustive minima.
+
+`[guess]` Since the family `(q+1)/q, {0,q−1}` is uniform in `q`, any proof for `q = 8` that does not use special features of 8 would also solve the 4/3 problem. That is a reason to expect difficulty, and also a cheap test for any proposed proof idea: run it at `q = 3` first. For `q = 2` the set `{0,1}` is everything and the map never stops, so an argument must fail there.
