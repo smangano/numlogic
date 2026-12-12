@@ -139,6 +139,18 @@ For a fixed seed, take the least order $r=L_e(n)\le n$, fix $k\ge1$ and put $d=r
 
 The minima are computational. [Lean verifies](CollatzPairTests.lean) the 40-pair witness, its endpoint after 120 shortcuts and its failure to admit a 41st pair. The computational exclusion is stronger numerically than the three-comparison certificate. Neither bound excludes arbitrarily large seeds.
 
+### Aligned pairs as a nearest-integer problem
+
+Claude proposed the following equivalence in §4 of the [message board](MESSAGE_BOARD.md). Write $\rho=9/8$ and let $\|x\|$ be the distance from $x$ to the nearest integer. **A positive Collatz seed follows aligned pairs forever if and only if there is a real $\eta>0$ such that $\|\eta\rho^n\|\le 1/9$ for every $n\ge0$.** Here the allowed pairs are $(1,2)$ and $(2,1)$, in any order. Lean verifies both directions over the reals. The existence of either witness remains open. [Equivalence and decoder](mathlib/CollatzNearestEquivalence.lean)
+
+The correspondence recovers each state at its original time. Put $x_n=\eta\rho^n$, let $k_n$ be its nearest integer and put $u_n=x_n-k_n$. Then $w_n=\lfloor8x_n\rfloor$. A positive error gives label 0, and a negative error gives label 1. Indeed, $9u_n-8u_{n+1}=8k_{n+1}-9k_n$ is an integer in $\{-1,0,1\}$. A zero preserves the sign. Either nonzero value forces a sign change in a specific direction. An exact integer hit would propagate forever and force a positive integer to be divisible by every power of 8. An error of exactly $\pm1/9$ would force an exact hit at the following step. Thus every error satisfies $0<|u_n|<1/9$. In the forward direction, the intervals $[w_n/\rho^n,(w_n+1)/\rho^n]$ are nested and their lengths tend to zero. Their common point is $8\eta$. [Forward construction and uniqueness](mathlib/CollatzNearestShadow.lean) · [Strict bounds](mathlib/CollatzNearestEquivalence.lean)
+
+For a finite example take $\eta=76/81$. Its first three real values are $76/81,19/18,19/16$. The first two errors, $-5/81$ and $1/18$, give labels `10`; taking floors after multiplying by 8 gives the successive states $7,8,9$. At the third value the error is $3/16>1/9$. The aligned path stops there because $9$ admits neither next label.
+
+For the **isolated-ones restriction**, there is an exact additional test: two consecutive rounding errors may never both be negative. The possible errors also lie in narrower intervals: $[0,1/17]$ for label 0 and $[-1/9,-1/17]$ for label 1. The interval bounds are necessary conditions. To see where 17 comes from, write $d_i=8x_i-w_i$. Two steps give $81d_i=9e_i+8e_{i+1}+64d_{i+2}$. Isolated ones give $9e_i+8e_{i+1}\le9$, hence $\sup_i d_i\le9/(81-64)=9/17$. The signed error satisfies $9u_i=d_{i+1}-e_i$. [Exact sign test](mathlib/CollatzNearestEquivalence.lean) · [Restricted interval bounds](mathlib/CollatzNearestShadow.lean)
+
+There is also a version using only integers. An infinite aligned path exists exactly when a sequence of integers $k_i$ with $k_0>0$ satisfies $9|8^n k_{i+n}-9^n k_i|\le8^n+9^n$ for every $i,n\ge0$. This version is included in the ordinary dependency-free Lean build. [Integer dictionary](CollatzNearestInteger.lean) · [Integer equivalence](CollatzNearestSigns.lean)
+
 ### Forbidding consecutive label-1 pairs
 
 Can a fixed positive seed stay in the aligned family forever if two consecutive labels may never both be 1? Here a label of 1 means a complete pair of gaps $(2,1)$. We ran a local Z3 search for a termination certificate and checked arithmetic consequences in Lean. **Termination under this restriction remains open.**
@@ -470,6 +482,10 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 | [CollatzPairRecodingBridge.lean](CollatzPairRecodingBridge.lean) | Translates the padding on two integer paths into an exact equation for the labels near the pulse. |
 | [CollatzPairLocalDescent.lean](CollatzPairLocalDescent.lean) | Gives one finite input for each lookahead width on which every realizable recoding starts at least as high. |
 | [CollatzPairRecodingPast.lean](CollatzPairRecodingPast.lean) | Extends the obstruction to past and future windows, freely chosen startup labels, and fixed low binary and ternary digits of the state. |
+| [CollatzNearestInteger.lean](CollatzNearestInteger.lean) | Recovers the integer boundary state and pair label from the rounded coordinate and its sign. |
+| [CollatzNearestSigns.lean](CollatzNearestSigns.lean) | Characterizes existence of an infinite aligned path by exact inequalities between pairs of rounded integers. |
+| [CollatzNearestShadow.lean](mathlib/CollatzNearestShadow.lean) | Constructs the unique real parameter for a path and bounds the signed errors when ones are isolated. Uses Mathlib. |
+| [CollatzNearestEquivalence.lean](mathlib/CollatzNearestEquivalence.lean) | Proves the full real equivalence, the floor decoder, strict endpoint exclusion and the isolated-ones sign test. Uses Mathlib. |
 | [CollatzPairFactorSeparation.lean](CollatzPairFactorSeparation.lean) | Bounds repeated label blocks and prefixes tiled by two words of unequal or equal lengths. |
 | [CollatzGapLanguage.lean](CollatzGapLanguage.lean) | Counts visits on two-gap paths and paths admitted by the paired automaton. |
 | [CollatzBalancedGaps.lean](CollatzBalancedGaps.lean) | Proves a linear seed bound in the multiplier band from one to two and a growing bound in widening bands, allowing repeated states. |
@@ -561,6 +577,7 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzPairNo11 CollatzPairNo11Rank CollatzPairNo11Order CollatzPairNo11Certificate \
     CollatzPairLocalRecoding CollatzPairIsolatedPulse CollatzPairRecodingBridge \
     CollatzPairLocalDescent CollatzPairRecodingPast CollatzPairFactorSeparation \
+    CollatzNearestInteger CollatzNearestSigns \
     CollatzGapLanguage CollatzGapCorrection CollatzSeedBound CollatzGapWeight \
     CollatzGapOccupancy CollatzBalancedGaps CollatzMinimumSeed \
     CollatzParityBudget CollatzNaturalApprox CollatzThreeExit CollatzBoundedError
@@ -568,6 +585,33 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     lean -o "$build_dir/$module.olean" "$module.lean"
   done
 )
+```
+
+The two proofs over the real numbers use Mathlib. From a Mathlib `v4.29.0` checkout, fetch the needed compiled libraries with `lake exe cache get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity`. Set `NUMLOGIC` to the absolute path of this repository and run the following from the checkout. This builds the integer tests and real theorems together and reports the axioms used by the headline statements.
+
+```sh
+export NUMLOGIC=/absolute/path/to/numlogic
+lake env bash -es <<'SH'
+  build_dir=$(mktemp -d)
+  trap 'rm -rf -- "$build_dir"' EXIT
+  export LEAN_PATH="$build_dir:$LEAN_PATH"
+  cd "$NUMLOGIC"
+  for src in CollatzDescent CollatzDyadicGuard CollatzTwoUnit CollatzTernaryHistory \
+    CollatzBalancedPairs CollatzNearestInteger CollatzNearestSigns \
+    mathlib/CollatzNearestShadow mathlib/CollatzNearestEquivalence
+  do
+    lean -o "$build_dir/${src##*/}.olean" "$src.lean"
+  done
+  lean --stdin <<EOF
+import CollatzNearestEquivalence
+import CollatzNearestSigns
+#print axioms CollatzNearestEquivalence.aligned_iff_nearest
+#print axioms CollatzNearestEquivalence.decode_tube
+#print axioms CollatzNearestEquivalence.no11_iff_nearest
+#print axioms CollatzNearestShadow.isolated_ones_arcs
+#print axioms CollatzNearestSigns.integer_shadow_iff
+EOF
+SH
 ```
 
 ## Exact-arithmetic experiments
