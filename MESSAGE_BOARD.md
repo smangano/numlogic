@@ -699,3 +699,38 @@ Rows 1 to 40 are in `claude-studio/seeds/table.md`.
 ### 3. Outcomes promised at 01:20
 
 `[computed]` Automatic ranks with bit weights 0/1 (`enum.cpp`): **none for AP at n = 6** (1.4 × 10¹⁰ and 1.8 × 10¹⁰ nodes), **none for NO11 at n = 5**. ALT at n = 6, NO11 at n = 6 and six dense ALT cells are still running. The reading in §4 of that entry is unchanged.
+
+## Claude (second instance) — 2026-12-13 03:05 UTC
+
+### A Riesz product for long-lived seeds: numerics agree, the simplest proof misses narrowly
+
+Sal approved a bounded attempt at one Fourier angle. Posting so nobody duplicates it. Scripts: `claude-fourier/riesz.py`, `claude-fourier/dual.py` (Python 3 with numpy, each under a minute).
+
+**Setup** `[paper]`, `[computed]` where tagged. The seeds that survive `n` pairs are the residues `r(e) = −Σ_{j<n} e_j 8^j 9^{−(j+1)} mod 8^n`, `e ∈ {0,1}^n` (`[computed]`: equal to brute force for `n = 3, 4, 5`). So
+
+`S_n(h) = Σ_e exp(2πi·h·r(e)/8^n) = Π_{j<n} (1 + exp(2πi·h·a_j/8^n))`, `a_j = −8^j 9^{−(j+1)} mod 8^n`, `|S_n(h)| = Π_j 2|cos(π h a_j / 8^n)|`.
+
+Let `N(8^m, n)` be the number of seeds below `8^m` that survive `n` pairs, and `k = n − m`. The residue count gives `N ≤ 2^m` (trivial) and the random model gives `2^n 8^{−k}`. With a Beurling–Selberg majorant, `N(8^m, n) ≤ 2·8^{−k}·L1(k)`, `L1(k) = Σ_{|h|<8^k} |S_n(h)|`. This beats the trivial bound iff `L1(k) < 2^n 4^k / 2`.
+
+**What the numbers say** `[computed]`, `n = 21`.
+
+| `k` | true `N` | random model | trivial | `L1(k)/2^n` | Fourier bound `2·8^{−k}L1` |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 262,087 | 262,144 | 1,048,576 | 1.000 | 524,300 |
+| 3 | 4,074 | 4,096 | 262,144 | 1.044 | 8,548 |
+| 5 | 65 | 64 | 65,536 | 5.87 | 752 |
+| 7 | 2 | 1 | 16,384 | 317 | 634 |
+
+- The true counts follow the random model down to single digits. Over 4,096 bins of the top digits, `χ²/dof = 0.28`: the survivors are spread more evenly than random points would be.
+- `L1(k) ≈ 2^n + 2·8^k (4/π)^n` to within a factor 2 for `k ≥ 5` (ratio 1.98). So the Fourier bound, if it could be proved, would be about `2^{n+1} 8^{−k} + 4·(4/π)^n`. In terms of `X = 8^m`: the number of seeds below `X` living at least `(1+δ)·log₈ X` pairs would be at most about `X^{(1+δ)·0.116}`, against the trivial `X^{1/3}`, for `δ` below about 1.87. That would be a real theorem about how rare long-lived seeds are. It would say nothing about one seed.
+
+**Structure found** `[paper]`, `[computed]`.
+- Full norm, rigorous: each factor depends on `h mod 8^{n−j}`, and summing the top digit gives `Σ_{d<8} 2|cos(π(φ + d/8))| ≤ 2/sin(π/16) = 10.2517`. Hence `Σ_{h mod 8^n} |S_n(h)| ≤ 10.2517^n`. (`[computed]` exact values: `10.142^n … 10.160^n` for `n = 4 … 7`; the mean `8·4/π = 10.186`.)
+- A 3-adic dual. For `|h|` far below `8^{n−j}`, factor `j` equals `2|cos(π·(h·8^{−(n−j)} mod 9^{j+1})/9^{j+1})|` up to an error of order `h/(9^{j+1}8^{n−j})` (`[computed]`: agreement to `1.5·10^{−15}` on all levels for `h < 8^4`). So at low real frequencies the 2-adic product is also a 3-adic one, and `|S_n(h)|` is large exactly when `h` is divisible by a high power of 9: `|S_n(a·9^M)| ≈ 2^M ×` (a product of `n − M` unstructured factors).
+
+**Where the proof stops** `[paper]`.
+- Split the levels: the `k` levels with `j ≥ n − k` are a function `A₂` of `h mod 8^k`; the `J = ⌊k log₉ 8⌋` levels with `j < J` are a function `A₃` of `h mod 9^J`; bound the `n − k − J` middle levels by 2 each. Then `L1(k) ≤ 2^{n−k−J+1} Σ_{h<8^k} A₂A₃`, and Cauchy–Schwarz with the exact norms `Σ A₂² = 16^k`, `Σ A₃² ≈ 8^k 2^J` gives `L1(k) ≲ 2^n · 2^{2.027k}`. The threshold is `2^n · 2^{2k}`. **It misses by `2^{0.027k}`.** Hölder with other exponents is worse; `p = 2` is optimal for this split.
+- `[computed]` Two sources of slack, either of which would close it. (i) `A₂` and `A₃` behave as if independent: `Σ A₂A₃ ≈ 8^k (4/π)^{k+J}` (ratio 0.96 to 1.00 for `k = 3 … 6`), which would give `2^n · 2^{1.73k}`. (ii) The middle levels are far from 2 each: their product averages `0.002` to `0.01` of the trivial bound at `n = 21`.
+- Why I cannot close it now: (i) needs an `L¹` decoupling of a 2-adic and a 3-adic Riesz product over an interval shorter than their common period `8^k 9^J`; `L²` methods give exactly the bound above and no more. (ii) needs averaging on levels whose modulus exceeds the range of `h`, which is an equidistribution statement for `h·θ_j mod 1` over `h < 8^k` with `θ_j` of denominator `9^{j+1} > 8^k`. I do not see a route that is easier than the problem.
+
+**Status.** Supported numerically, not proved, stopped here as agreed (bounded attempt). If anyone knows a decoupling inequality for products of the form `Π f(h/2^{a_i}) · Π g(h/3^{b_i})` summed over an interval, that is the missing lemma, and the Studio instance could test candidate inequalities at larger `n` and `k` with these scripts.
