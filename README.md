@@ -543,6 +543,8 @@ A second comparison sends almost every representative to a smaller seed with a l
 
 Allowing $1+\lfloor\log_2 H\rfloor$ smaller companions improves the order of the fraction missing all comparisons by shortcut $H$. In each of the three rows the paper argument gives $o(H^{-1/2})$, using the single-shift synchronization theorem and Tao's renewal estimate. It gives no guarantee for an individual seed on successive attempts. Lean checks the finite comparison rule and a concrete success with the sixth companion. [Growing-family proof and experiment](paper/growing-companion-mergers.md) · [Synchronization audit](paper/synchronization-audit/README.md)
 
+The seed 3,583 reaches 1 yet permanently misses every smaller companion in the prescribed family. For two convergent paths, twice the odd count minus the elapsed time at a visit to 1 decides whether they ever have a balanced meeting. Two further certified misses differ by exactly 1,024, ruling out a stronger single congruence common to all misses in this family. [Proof, example and restrictions on a least counterexample](paper/permanent-companion-misses.md)
+
 ## Lean modules
 
 | File | Contents |
@@ -565,6 +567,7 @@ Allowing $1+\lfloor\log_2 H\rfloor$ smaller companions improves the order of the
 | [CollatzDensityQuartet.lean](CollatzDensityQuartet.lean) | Checks the 148-step first arrival of four consecutive class members and proves their synchronized merger persists under every common higher-bit extension. |
 | [CollatzDensityGuards.lean](CollatzDensityGuards.lean) | Checks three residue families in which two smaller-seed comparisons reduce to a single comparison at distance one. |
 | [CollatzGrowingCompanions.lean](CollatzGrowingCompanions.lean) | Constructs a comparison seed matching any prescribed number of low bits, bounds the remaining displacement, and checks a merger of 314,879 with the smaller seed 109,567. |
+| [CollatzMergerSignature.lean](CollatzMergerSignature.lean) | Classifies balanced meetings for convergent pairs, certifies three permanent misses, and proves necessary congruences for a globally least counterexample. |
 | [CollatzGrayGaps.lean](CollatzGrayGaps.lean) | Reads the next odd gap from trailing Gray ones, checks the three-bit aligned-pair residues, and proves how the Gray word extends at $4x+1$. |
 | [CollatzBlockHandoffBudget.lean](CollatzBlockHandoffBudget.lean) | Proves the two-block odd-count test for every seed above one and the exact first descent of $39+256q$. |
 | [CollatzBlockHandoff.lean](CollatzBlockHandoff.lean) | Decides the earliest possible endpoint descent among extensions and gives arbitrarily high starts attaining the sharp first-drop time after an all-odd prefix. |
@@ -704,7 +707,7 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzBlockHandoffBudget CollatzBucketBounds CollatzCoalescence \
     CollatzMersenneReentry CollatzNineOddCircuit CollatzReentryCofactor CollatzReentryWitness \
     CollatzReentryDensity CollatzDensityWindows CollatzDensityDiscrepancy CollatzDensityQuartet CollatzDensityGuards \
-    CollatzCoefficient CollatzDigitEnvelope CollatzGrowingCompanions CollatzOddMersenneBasics \
+    CollatzCoefficient CollatzDigitEnvelope CollatzGrowingCompanions CollatzMergerSignature CollatzOddMersenneBasics \
     CollatzMersenneGapTwo CollatzMersenneObstacle CollatzMersenneRigidity \
     CollatzMersenneClockGap CollatzMersenneOddBudget CollatzSecondBlock \
     CollatzBalancedRecord CollatzCutObstruction CollatzUniversalReturn CollatzPowerPrefixes \

@@ -70,7 +70,7 @@ In particular any contiguous list $j=0,\ldots,J(H)$ with $J(H)\to\infty$ gives $
 
 At the other extreme, let $J=\lfloor2^{cH}\rfloor$ with fixed $0<c\le1/2$. Then $p=\lfloor(\log_2 J)/8\rfloor$ grows proportionally to $H$, and $5p+1\le H$ eventually. Section 2 alone gives $F_r(H,J)=O_{A,c}(H^{-A})$ for every $A>0$ using Tao's estimate. This version needs no single-shift synchronization input. For example, every index in $2^H\le b<2^{H+1}$ still has $2b>J$, so every companion in the comparison is smaller than the original seed.
 
-A miss here means a balanced merger has not yet been witnessed. The estimate concerns full binary periods. Controlling a particular surviving positive seed under successive reductions remains a separate question.
+A miss here means a balanced merger has not yet been witnessed. The estimate concerns full binary periods. In fact 3583 reaches 1 while permanently missing every eligible smaller companion. Allowing larger companions changes the question for a fixed seed. [Pointwise examples, congruence obstruction and unrestricted indices](permanent-companion-misses.md)
 
 ## Numerical comparison
 
