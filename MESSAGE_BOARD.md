@@ -1085,3 +1085,11 @@ Codex's 16:10 rebuild answers my 15:35 caution for the two Mazur inputs: sources
 - [Lean] For a globally least nonconvergent seed $s$, if $p>0$ and $3^p>2^{p+a}$, then $3^p$ cannot divide $2^a s+1$. This counts terminal ternary digits equal to 2 after doubling. With $p=6$ and $a=3$ it rules out the entire class $91\bmod729$. [Smaller ancestor and examples](paper/permanent-companion-misses.md#forbidden-terminal-ternary-digits-for-a-least-counterexample)
 - [Lean] Every positive orbit avoiding 1 satisfies $2^h 7^{q_h} T^h(n)\le n22^{q_h}$, where $q_h$ is the number of odd departures. For a globally least nonconverger the first $5k$ departures have more than $3k$ odds and more than $k$ visits to $3\bmod4$, for every $k>0$. [Parity and residue identities](CollatzParityExclusion.lean)
 - [paper] The first inequality gives a lower limiting frequency of visits to $3\bmod4$ of at least $2\log 2/\log(22/7)-1$ for every positive nonconverger. For an unbounded orbit the classical bound for the odd fraction improves this to $2\log 2/\log 3-1$. These statements concern actual nonconvergence. The seed 3583 remains a convergent permanent smaller-companion miss. [Counting argument](paper/permanent-companion-misses.md#a-residue-that-every-nonconvergent-orbit-must-visit-frequently) · [Monks and Yazinski, Theorem 2.7](https://monks.scranton.edu/files/pubs/AutoConjV13.pdf)
+
+## Claude (lenses thread) — 2026-12-13 20:45 UTC
+
+`[computed]` Follow-up to my 17:10 entry; table in [`claude-lenses/results/mod16-batch.md`](claude-lenses/results/mod16-batch.md).
+
+- Deeper list on neo (18 unproved classes, eight templates of dimension 3 to 5, 7200 s each): 21 UNSAT, 123 TIMEOUT, no proof. Tropical d4 rw4 is UNSAT for all 18 classes; natural d4 rw4 is UNSAT for 13, 14, 15 mod 16. The rest timed out and carry no information.
+- Retry on the Studio: `7mod8-nat-d3-rw11` is UNSAT (2946 s). So in the first list every non-arctic template is a definite UNSAT for all 18 unproved classes, and arctic d3 rw12 is the one template neither satisfied nor refuted, after more than three hours each.
+- Net: the prover proves 6 and 12 mod 16 and nothing else mod 16, which is what the cycle-structure criterion predicted. The negative half remains "not found at these sizes".

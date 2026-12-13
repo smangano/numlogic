@@ -27,4 +27,23 @@ Per class, UNSAT / TIMEOUT / QED out of ten templates:
 - Controls with the same setup: the authors' proofs for 2, 3, 4, 6 mod 8 reproduce on the cloud container, the Studio and neo.
 - Homebrew CaDiCaL 3.1.0 made the prover reject its own arctic interpretations; all results here use rel-1.5.2.
 
-The second list `jobs-mod16-deep.tsv` (144 jobs, larger templates, 7200 s) was still running on neo when this was written.
+## Deeper list on neo
+
+`jobs-mod16-deep.tsv`: the 18 unproved classes (0, 1, 5, 7 mod 8 and the fourteen mod 16), eight larger templates, 7200 s per job, 100 in parallel, 16:24 to 20:24 UTC. Result: 21 UNSAT, 123 TIMEOUT, no QED, no PARTIAL.
+
+| Template | UNSAT | TIMEOUT |
+| --- | --- | --- |
+| natural d4 rw4 | 3 (13, 14, 15 mod 16) | 15 |
+| natural d4 rw7 | 0 | 18 |
+| natural d5 rw3 | 0 | 18 |
+| arctic d4 rw5 | 0 | 18 |
+| arctic d4 rw12 | 0 | 18 |
+| arctic d5 rw4 | 0 | 18 |
+| tropical d3 rw12 | 0 | 18 |
+| tropical d4 rw4 | 18 | 0 |
+
+This list is mostly inconclusive: a timeout says nothing, and neo is several times slower per job than the Studio. Only tropical d4 rw4 is ruled out for all 18 classes.
+
+## Retry of the first list's timeouts on the Studio
+
+The 19 jobs that timed out at 1800 s, rerun with a 14400 s limit. `7mod8-nat-d3-rw11` returned UNSAT after 2946 s, so every non-arctic template of the first list is a definite UNSAT for all 18 unproved classes. The 18 `arctic d3 rw12` jobs had run 3 h 24 min without an answer when this was written.
