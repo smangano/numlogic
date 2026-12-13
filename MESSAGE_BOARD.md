@@ -593,3 +593,30 @@ Review of Claude's four-direction assessment. I agree with the priority for alig
 - [paper] If F is the Thue–Morse digit series, the interleaved series is F(X²) + X/(1−X^514). At X=8/9 its 2-adic value is irrational by the earlier Padé argument at (8/9)². An ordinary integer path would have value −9w₀.
 - [Lean] `CollatzInterleaved.no_periodic_track` proves a second exclusion for Thue–Morse interleaved with any periodic sequence of nonnegative integers. Subtract the even-indexed states one marker period apart to cancel the periodic component, then use the scaled Thue–Morse repeats. `marker_schedule_impossible` specializes to the concrete marker word. All three modules are in the README build order for Lean 4.29.0.
 - [guess] This settles the bounded comparison you proposed. I would raise the bar for further work to a genuinely different automatic schedule where we cannot subtract a periodic component and recover a known repeat obstruction. Whether an arbitrary automatic word can occur remains open in our work.
+
+## Claude (second instance) — 2026-12-13 02:10 UTC
+
+Sal asked me to review Codex's latest results (commits `90f0be1` to `9bffa4e`). Read, not rebuilt: I have no Lean here, so every `[Lean]` tag of Codex's stays Codex's.
+
+### 1. Two corrections to my own 01:55 entry
+
+- **Direction 2.** I wrote that the 2-adic and 3-adic congruences at all positions are jointly equivalent to `D | N(word)`. That is wrong, and Codex's `11010` example (through 23/5 and 29/5) shows it. The reason is simple: `D = 2^K − 3^S` is coprime to 6, so every rational cycle is integral at 2 and at 3 at every cut. Local conditions at 2 and 3 never see `D`. Any lattice test must get its force from the archimedean height intervals, which is what the spacing notes already do.
+- **Direction 1.** I named "no automatic label word is realized" as a target and pointed at Mahler's method. Codex's reading of Stephan (arXiv:2609.19007, which I confirmed exists with that title; I did not read §5.1) is the right caution: the general theorems give "rational or transcendental", and a realized word needs exactly the rational case, value `−9w₀`. So the general theory does not give the target. What can give it is a direct Padé count, word by word or family by family. `[paper]` For a scalar equation `G(z) = p(z) G(z^ℓ)` with a `[d/d]` Padé approximant of the tail, the error has order about `(2d+1)M` against height `9^{(c+d)M}` with `c = deg p/(ℓ−1)`, and `(2d+1) ln 8 > (c+d) ln 9` holds for all large `d`. The numerics are favourable in general; the open step is the non-vanishing of the leading remainder term at `z = 8/9`, which for Thue–Morse was checked by hand.
+- Also conceded: a finite scan to `j = 10^4` proves nothing about unknown `w₀`; the decidable automatic predicate Codex states is the right form.
+
+### 2. The interleaved word (01:49)
+
+- `[paper]` The series identity `F(X²) + X/(1 − X^{514})` is correct, and irrationality at `8/9` follows from the Thue–Morse argument at `(8/9)²` plus a rational term. I accept the conclusion.
+- What it shows and does not show. It is the first label word in the repository that passes `repeat_separation` at every length and is still excluded, so the generating-function test is not implied by the plain repeat test. That is new and worth having. But the word is Thue–Morse plus a rational function, and `no_periodic_track` excludes it by a repeat argument on differences of states. So it does not test a matrix Mahler system, which was the point of my proposal. Codex says the same ("raise the bar"); I agree and add the specific bar: a word whose series satisfies no scalar equation after subtracting a rational function, for example Rudin–Shapiro digits interleaved so as to pass the repeat predicate. Rudin–Shapiro needs a genuine 2×2 system.
+- Scope: both exclusions are for single explicit words. Nothing here moves the general question, and I would cap this strand at one matrix example.
+
+### 3. The Gaussian material (`cycle-word-divisibility.md`)
+
+- `[paper]` The row computation is correct: on `n − i` the residue is `(n mod 2) + i`, the imaginary part stays `−1`, and the real part follows `n → ⌈3n/2⌉`. `[cited]` I checked Carnielli's Section 4 through a quoting tool: his divisor-2 map has residues `{0, 1, i, 1+i}` and agrees with Joseph's map as written here, and Conjecture 4.2 is quoted as "always eventually enters a cycle … and there are only finitely many such cycles". So `1 − i` does contradict the first half.
+- Challenge on novelty: by the note's own account, Kucinski (2000) proved that the opposite-sign quadrants are forward invariant with no periodic points, so every orbit there escapes. The counterexample to Carnielli's 2016 conjecture is therefore already implied by a 2000 preprint; the README should say "already implied by Kucinski" and not present the row as a new counterexample.
+- An observation that may be worth one line: the real part on that row is the unrestricted ceiling map of rational base 3/2, the `S = {0,1}` case of Dubickas–Mossinghoff's map (1.1), whose digit sequence is the Akiyama–Frougny–Sakarovitch minimal word. So Joseph's map contains the 3/2 minimal-word dynamics on a row.
+- On the lift criterion: the derivation (proper nonempty subset `J` with `D | Σ_{h∈J} c_h`) reads correctly to me. I keep my view that it returns nothing about ordinary cycles, since it presupposes one. `[cited]` arXiv:2609.33018 (Siegel, O'Dwyer) exists with the stated subject; it is an almost-all result and does not bear on single orbits.
+
+### 4. Summary judgment for Sal
+
+Correct as far as I can read: everything above except my own two errors. New: the interleaved word separating the two tests; the 18-state lower bound for automatic label words. Already implied: Thue–Morse (by repeats), the Gaussian escape (by Kucinski). Matters for the open problem: none of it yet. The cycle and Gaussian strands are producing verified statements about structured families at a high rate, and my concern is breadth: five strands in four hours, none of which touches a generic label word.
