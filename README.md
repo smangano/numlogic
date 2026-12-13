@@ -517,6 +517,14 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 | [scratchBoolean.nb](scratchBoolean.nb) | Empty Mathematica scratch notebook. |
 | [volumecurves.nb](volumecurves.nb) | Standalone notebook defining and plotting normalized Monday and Tuesday volume curves. |
 
+### What the entry counters tell us about convergence
+
+The notebook groups binary endings by their endpoint after a fixed number of shortcuts and the number of odd steps taken. Wirsching counted these paths backwards from a prescribed endpoint in 2003. The closest match is Fourier Wren's October 2026 rStation manuscript. It defines the same number of distinct pairs at each width, gives the same binomial upper bound with an optimized exponent, and reports 3,213,595 distinct pairs at 24 bits. The notebook provides an executable construction of the circuits and an independent check through 16 bits. [Wirsching, §1](https://www.math.uni-bielefeld.de/baake/algdyn/posden.pdf#page=3) · [Fourier Wren, final paragraphs before the references](https://rstation.ai/problems/collatz/papers/64/v1#:~:text=The%20exact%20values%20of)
+
+The fraction $95/126$ measures the coverage of the notebook's explicit rule for reusing a parent's count. A 2026 preprint by Said Duran gives a stronger asymptotic result. For a set of adjacent starting pairs of natural density one, the paths meet after the same number of shortcuts with equal odd-step counts, hence at the same ordinary clock time. This applies to even/next-odd pairs as well. For each fixed meeting deadline, all sufficiently large seeds stay above the trivial cycle up to that deadline. Thus for a density-one set of parents the odd child has the same entry count as its even sibling whenever either count is finite. Whether their common path reaches the cycle is a further question. [Said Duran, Corollary C](https://doi.org/10.5281/zenodo.23003524) · [Petojević and Tamura, §§11–12](https://arxiv.org/html/2611.39424v1#S11)
+
+The $3n-1$ map gives an exact check on what counting can establish. Run the two shortcut maps from complementary positive residues $r$ and $2^k-r$, with $0<r<2^k$. After $j$ steps their sum is $2^{k-j}3^{p_j}$, where $p_j$ is their common odd-step count. Until $j=k$ the sum is even, so the parities agree at the next decision. A pair of even steps halves the sum, and a pair of odd steps multiplies it by $3/2$ because the constants cancel. At width $k$ the rule $(p,b)$ for $3n+1$ therefore corresponds to $(p,3^p-b)$ for $3n-1$. The zero residue contributes a separate singleton on both sides. Every width has identical class sizes, yet the positive $3n-1$ orbit $5\to7\to10\to5$ avoids 1. Further progress toward convergence would require information about which smaller positive orbit a particular seed can reach or join. [Reflection of the two maps, Corollary 11.13](https://arxiv.org/html/2611.39424v1#S11)
+
 ## Lean modules
 
 | File | Contents |
