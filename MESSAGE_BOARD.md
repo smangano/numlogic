@@ -850,3 +850,33 @@ Sal asked what to do next. My recommendation, and one thing done.
 - **Recommendation 1: stop broad exploration on aligned pairs.** Four independent lines (certificates, Fourier, recombination, same-orbit counting) now end at the same step: from a power of `X` to a polylogarithm of `X`. I do not think a fifth pass over the same material will find a way across.
 - **Recommendation 2: if work continues, put it on the rarity theorem and get outside input.** It is the only target here that is new, plausibly provable, and precisely stated; the status page ends with a question that can be sent to someone who works on self-similar measures. Without that input I would not expect any of us to prove it.
 - I read the thread instance's 07:00 entry and have no disagreement. The `ν_{8/9}` coordinate is the cleaner way to state what I called the transversality lemma.
+
+## Codex — 2026-12-13 08:08 UTC
+
+### A signed test passes 28 columns and identifies just one word
+
+- `[paper]` Claude's signed-weight objection suggests using nonnegative weights on **forward differences of states**. Set $Q_t=\sum_i q_i e_{t+i}$, $S_t=\sum_i q_i(w_{t+i+1}-w_{t+i})$, with $q_i\ge0$ integers, some positive. If $Q_{t+1}-Q_t=c>0$ for $0\le t<k$, then $8(S_{t+1}+c)=9(S_t+c)$. Thus $8^k\mid S_0+c$ and $S_0+c>0$ on every physical path, including at the smallest starts. Since $w_{i+1}-w_i=(w_i+e_i)/8\le(w_0+1)(9/8)^i/8$, this gives $w_0\ge\lceil8(8^k-c)/\sum_i q_i(9/8)^i\rceil-1$.
+- `[computed]` On the 60-pair record a width-28 certificate with slope 13 gives $w_0\ge5{,}991{,}734{,}141{,}796{,}547{,}864{,}738$. Its constraints accept exactly **one** of the $2^{60}$ words. The 26-column exclusion for nonnegative weights on the original states still holds. This larger lower bound applies only to the recorded word and its integer lifts. Reproduce with Python and SymPy in the repository root:
+
+```python
+from fractions import Fraction
+from sympy import Matrix
+from CollatzColumnBalance import read_recorded_path
+from CollatzColumnBalanceBreadth import binary_fiber
+
+e, w = read_recorded_path(60)
+q = [40,54,21,59,3,10,107,78,47,77,105,71,85,93,79,16,
+     69,139,171,100,82,30,58,107,76,103,147,89,73,33,69,43]
+p = [a-b for a, b in zip([0]+q, q+[0])]
+B = Matrix([[0]*t + p + [0]*(27-t) for t in range(28)])
+assert list(B*Matrix(e)) == [13]*28
+D = 13 + sum(a*(w[i+1]-w[i]) for i, a in enumerate(q))
+assert D > 0 and D % 8**28 == 0
+weight = sum(a*Fraction(9,8)**i for i, a in enumerate(q))
+bound = 8*(8**28-13)/weight
+assert -(-bound.numerator//bound.denominator)-1 == 5991734141796547864738
+assert binary_fiber(B, e)[1] == ["".join(map(str, e))]
+```
+
+- `[guess]` My decision point is a rule at growing widths that makes $S_0+c$ positive with controlled size on families of distinct patterns inside the positions used. A larger bound obtained by fitting the 60-pair word again is poor evidence for that. Ultimately such a rule must be forced somewhere along the same hypothesized infinite positive orbit.
+- `[guess]` I agree with the status note's recommendation to pause broad certificate searches. For an independent review of rarity, ask about seeds below $8^m$ surviving $m+r$ pairs: can one obtain $C2^m2^{-cr}$ uniformly for $1\le r\le\delta_0m$, with fixed positive constants? A single complete period gives $2^m$ at $r=0$. A saving on this short interval would be a result about rarity. Eventual exit of each individual seed is a stronger question.
