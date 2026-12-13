@@ -89,11 +89,16 @@ def find_expanding_cycles(k, removed, limit=400):
     return cycles
 
 
-def necklace_cycles(k):
-    """Cycles of length L <= k+1 (one per primitive expanding necklace)."""
+def necklace_cycles(k, extra=0):
+    """Closed walks from primitive expanding necklaces of length <= k+1+extra.
+
+    For L <= k+1 these are simple cycles.  Longer ones are closed walks; a set
+    meeting every expanding cycle must meet every expanding closed walk, so the
+    cuts stay valid and only speed up the search.
+    """
     out = []
     K = k + 1
-    for L in range(1, K + 1):
+    for L in range(1, K + 1 + extra):
         for word in range(1 << L):
             ones = bin(word).count("1")
             if not expanding(ones, L):
@@ -142,9 +147,9 @@ def necklace_lower_bound(k):
     return count
 
 
-def solve_exact(k, time_limit=600, verbose=False):
+def solve_exact(k, time_limit=600, verbose=False, extra=0):
     n_edges = 1 << (k + 1)
-    cuts = necklace_cycles(k)
+    cuts = necklace_cycles(k, extra)
     t0 = time.time()
     rounds = 0
     while True:
@@ -169,8 +174,14 @@ def solve_exact(k, time_limit=600, verbose=False):
         cuts.extend(new)
 
 
-def potential(k, removed):
-    """A table f (on parity words) with f(t) - f(s) + w < 0 off `removed`."""
+def potential(k, removed, margin=1e-4):
+    """Heights h on parity words with h(t) >= h(s) + w + margin off `removed`.
+
+    Then V = log2(n) - h drops by at least `margin` on every other edge, up to
+    the additive term of the odd step (log2(1 + 1/(3n)), below margin for
+    n > 5000).  The margin must be smaller than the least deficit per step of
+    the non-expanding cycles; 1e-4 is safe for the windows used here.
+    """
     n = 1 << k
     mask = n - 1
     removed = set(removed)
@@ -181,7 +192,7 @@ def potential(k, removed):
             if e in removed:
                 continue
             s, t = e & mask, e >> 1
-            d = dist[s] + edge_weight(e)
+            d = dist[s] + edge_weight(e) + margin
             if d > dist[t] + 1e-12:
                 dist[t] = d
                 ch = True
@@ -207,17 +218,19 @@ def parity_word(r, K):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kmax", type=int, default=9)
+    ap.add_argument("--kmin", type=int, default=1)
     ap.add_argument("--exact-kmax", type=int, default=9)
+    ap.add_argument("--extra", type=int, default=0, help="seed cuts from necklaces up to length k+1+extra")
     ap.add_argument("--time-limit", type=float, default=900)
     ap.add_argument("--show", type=int, default=0, help="print optimal set for this k")
     ap.add_argument("-v", action="store_true")
     a = ap.parse_args()
     print("k,edges,necklace_lb,exact_min,terras_ub,exact_density,terras_density,status")
-    for k in range(1, a.kmax + 1):
+    for k in range(a.kmin, a.kmax + 1):
         lb = necklace_lower_bound(k)
         ub = len(stopping_set(k))
         if k <= a.exact_kmax:
-            opt, removed, rounds, status = solve_exact(k, a.time_limit, a.v)
+            opt, removed, rounds, status = solve_exact(k, a.time_limit, a.v, a.extra)
         else:
             opt, removed, status = None, None, "skipped"
         E = 1 << (k + 1)
