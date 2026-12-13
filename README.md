@@ -537,6 +537,8 @@ The seed 37,375 visits this class twice. At the two visits it still needs 261 an
 
 The convergence fraction in $511\bmod1024$ has the same limit as the full population, using the cited density results. Its value is open. Lean proves the class subsequence criterion is equivalent to Collatz given Mazur's fixed-target theorem. In each large binary interval, a positive fraction of the class belongs to growing blocks of consecutive representatives that merge together and reach 1 within $11\ln n$ ordinary steps. Four explicit neighbors all first reach 1 in 148 ordinary steps. The note gives the block count and the covering estimate that would be needed for 100%. [Proofs, example, and sources](paper/density-of-the-exact-nine-class.md)
 
+A second comparison sends almost every representative to a smaller seed with a long suffix of binary ones, assuming the cited merger estimate. Lean checks three families explaining why a second fixed companion cannot improve the exponent in the merger failure bound. [Smaller seeds and the two-companion obstruction](paper/density-of-the-exact-nine-class.md#comparing-with-a-smaller-seed)
+
 ## Lean modules
 
 | File | Contents |
@@ -557,6 +559,7 @@ The convergence fraction in $511\bmod1024$ has the same limit as the full popula
 | [CollatzDensityWindows.lean](CollatzDensityWindows.lean) | Bounds the number of blocks disrupted by failed mergers and checks the one-per-block and bounded-binary-suffix covering inequalities. |
 | [CollatzDensityDiscrepancy.lean](CollatzDensityDiscrepancy.lean) | Compares a residue-class count with the global count at the same cutoff by counting adjacent label changes. |
 | [CollatzDensityQuartet.lean](CollatzDensityQuartet.lean) | Checks the 148-step first arrival of four consecutive class members and proves their synchronized merger persists under every common higher-bit extension. |
+| [CollatzDensityGuards.lean](CollatzDensityGuards.lean) | Checks three residue families in which two smaller-seed comparisons reduce to a single comparison at distance one. |
 | [CollatzGrayGaps.lean](CollatzGrayGaps.lean) | Reads the next odd gap from trailing Gray ones, checks the three-bit aligned-pair residues, and proves how the Gray word extends at $4x+1$. |
 | [CollatzBlockHandoffBudget.lean](CollatzBlockHandoffBudget.lean) | Proves the two-block odd-count test for every seed above one and the exact first descent of $39+256q$. |
 | [CollatzBlockHandoff.lean](CollatzBlockHandoff.lean) | Decides the earliest possible endpoint descent among extensions and gives arbitrarily high starts attaining the sharp first-drop time after an all-odd prefix. |
@@ -695,7 +698,7 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzDescent CollatzGrayGaps CollatzRunDescent CollatzBlockHandoff \
     CollatzBlockHandoffBudget CollatzBucketBounds CollatzCoalescence \
     CollatzMersenneReentry CollatzNineOddCircuit CollatzReentryCofactor CollatzReentryWitness \
-    CollatzReentryDensity CollatzDensityWindows CollatzDensityDiscrepancy CollatzDensityQuartet \
+    CollatzReentryDensity CollatzDensityWindows CollatzDensityDiscrepancy CollatzDensityQuartet CollatzDensityGuards \
     CollatzCoefficient CollatzDigitEnvelope CollatzOddMersenneBasics \
     CollatzMersenneGapTwo CollatzMersenneObstacle CollatzMersenneRigidity \
     CollatzMersenneClockGap CollatzMersenneOddBudget CollatzSecondBlock \

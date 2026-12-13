@@ -18,7 +18,7 @@ With Mazur's fixed-target predecessor theorem as an **explicit hypothesis**, Lea
 
 ## Growing blocks reach 1 together
 
-Put $N=2^w$ and use the $N$ representatives with $N\le i<2N$. There are absolute constants $b,c>0$ such that for all sufficiently large $w$, at least $bN$ representatives belong to disjoint blocks of $L=\lfloor c\sqrt w\rfloor$ consecutive class members.
+This result uses Mazur’s positive-density time estimate and the Petojević–Tamura merger estimate as external inputs. We checked their statements and have not rebuilt their underlying proofs here. Put $N=2^w$ and use the $N$ representatives with $N\le i<2N$. There are absolute constants $b,c>0$ such that for all sufficiently large $w$, at least $bN$ representatives belong to disjoint blocks of $L=\lfloor c\sqrt w\rfloor$ consecutive class members.
 
 **Every orbit in the block merges at the same ordinary clock, and every member reaches 1 within $11\ln n_i$ ordinary steps.** The fraction $b$ and the block-size coefficient $c$ come from the analytic estimates. The result supplies no practical numerical values for them.
 
@@ -41,3 +41,29 @@ $$|A(X)-1024A_S(X)|\le1023V(X)+1024.$$
 The final term vanishes at complete blocks of 1,024. The adjacent merger estimate gives $V(X)=o(X)$. The inequality shows explicitly how much freedom a cutoff can give the class fraction. [Lean finite discrepancy and limiting comparison](../CollatzDensityDiscrepancy.lean)
 
 **A binary version of the missing cover.** Suppose there were a fixed $s$ such that every $u$ in $[2^k,2^{k+1})$ at arbitrarily large $k$ could acquire a certified convergent descendant by appending at most $s$ binary digits. Appending $r$ digits builds the integer $2^r u+b$ for some $0\le b<2^r$. Pad the resulting value with trailing zeros to exactly $s$ appended bits. Halving removes the padding, so the new value is still convergent. If $u$ itself is bad then $2^s u$ is bad, yet its length-$2^s$ block contains the certified seed. This forces one adjacent disagreement in each bad parent's disjoint block. Lean checks this bound. Since $V(X)=o(X)$, the bad fraction of the chosen intervals would tend to zero. Existence of the global density would then give $d=1$. We have no such suffix rule. Wren's automatic-set results give a related obstruction for dense families recognized by finite automata. [Lean suffix inequality](../CollatzDensityWindows.lean) · [Wren on automatic sets and fixed targets](https://rstation.ai/problems/collatz/papers/66/v1)
+
+## Comparing with a smaller seed
+
+The following comparison uses Petojević–Tamura's balanced merger estimates. It requires no lower bound on the density of seeds reaching 1. A balanced meeting means the two endpoints coincide after the same number of shortcuts and the two paths have used the same number of odd shortcuts.
+
+Write the index $i=3^k b+r$ with $0\le r<3^k$. Compare the actual seed $n_i=1024i+511$ with $m_b=2^{9+k}b-1$ for $b\ge1$. Their endpoints after their respective initial runs are
+
+$$y=T^{10}(n_i)=9841+3^9i,\qquad z=T^{9+k}(m_b)=3^{9+k}b-1.$$
+
+The second identity follows by iterating $T(2^a b-1)=3\cdot 2^{a-1}b-1$ for $a\ge1$. The two endpoints differ by $y-z=9842+3^9r$, independent of $b$. Fix $r$ and restrict to $2^w\le i<2^{w+1}$. The allowed $b$ form an interval of length $M=2^w/3^k+O(1)$. Since the stride $3^{9+k}$ of $z$ is odd, each complete stretch of $2^h$ indices $b$ samples all residues modulo $2^h$ exactly once. With $h=\lfloor\log_2 M\rfloor$, at most two such stretches cover the interval. Theorem 13.19 therefore bounds the fraction of pairs failing to merge by $O(\sqrt{(k+1)/(h+1)})$, uniformly in $r$. This test compares the orbits *after* their initial runs. The original seeds may have spent different times to reach the meeting point. [Merger estimate](https://arxiv.org/html/2611.39424v1#S13.SS7)
+
+For example, take $k=\lfloor\sqrt w\rfloor$. Then $h=w-O(\sqrt w)$, so all but an $O(w^{-1/4})$ fraction of the original seeds share a future with their prescribed smaller companion. The ratio $n_i/m_b$ is asymptotic to $2(3/2)^k$ uniformly on the interval. All the companions end in at least $9+k$ binary ones. To iterate this size reduction one would need to control failures on those particular smaller seeds. A statement averaged over the original row gives no such estimate.
+
+### Why two fixed companions still share a failure
+
+Take $k=1$ and compare with both neighboring companions $1024b-1$ and $1024(b+1)-1$. Both are smaller than $n_i$ for $b\ge1$. After their ten odd shortcuts they stand at $x=59049b-1$ and $x+59049$. The original seed after its own ten shortcuts stands at $x+\Delta$, where $\Delta=9842+19683r$. For each of the three remainders there is a binary residue $x\equiv a\pmod{2^t}$ on which both companions have reached a common state while the original still differs. The table gives the states at time $t$ for the representative $x=a$. Earlier balanced mergers with the middle seed are impossible since they would persist at time $t$.
+
+| $r$ | $\Delta$ | $a$ | $t$ | Odd steps on each path | Both outer states | Middle state |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 9,842 | 10,467 | 36 | 13 | 2 | 1 |
+| 1 | 29,525 | 5,720 | 39 | 15 | 2 | 1 |
+| 2 | 49,208 | 11,400 | 37 | 13 | 1 | 2 |
+
+For $x=a+2^t q$, all three states gain exactly $3^p q$, where $p$ is the common odd-step count. Their remaining separation is always one. Because $59049$ is odd, the specified residue for $x$ selects one residue for $b$ modulo $2^t$. As $b$ runs through the lifts of that residue, the states at time $t$ have odd stride and sample all the next binary residues uniformly. Thus, over a full period modulo $2^H$ for any $H>t$, this one residue contributes $2^{-t} f_{H-t}(\pm1)$ to the fraction for which *both* balanced merger tests fail. Here $f_j(c)$ is the failure probability at horizon $j$ for displacement $c$. Theorem 13.49 bounds this contribution below by $2^{-t}\sqrt{2/(\pi(H-t+1))}$. The single-comparison upper bound gives the matching order $O(H^{-1/2})$. The second comparison can improve the constant, but for these fixed companions the joint failure still has order $H^{-1/2}$ separately for each $r$. This concerns failure to witness a balanced merger by a deadline. Both orbits could eventually reach 1. [Finite Lean certificates and all their lifts](../CollatzDensityGuards.lean) · [Lower bound, Theorem 13.49](https://arxiv.org/html/2611.39424v1#S13.SS15)
+
+A bounded next question is whether allowing a growing number of smaller companions improves the exponent. For example take $1024(b+j)-1$ for $0\le j\le\lfloor\log_2 H\rfloor$ with $b$ large enough that all are smaller than $n_i$. For each $r$, measure over a full binary period the fraction for which every comparison fails by shortcut $H$. The target is a proof that this fraction is $o(H^{-1/2})$, or a lower bound of order $H^{-1/2}$ uniform in the growing family. The finite tests can distinguish candidate rules. Even a better exponent on full periods would leave the distribution of failures under repeated reductions open.
