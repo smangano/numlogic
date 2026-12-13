@@ -46,7 +46,7 @@ In particular $a\equiv511\bmod1024$. Removing the initial factors of two and tak
 
 ## A density target that would suffice
 
-There is a quantitative consequence if one imports Mazur's fixed-target predecessor theorem. It states that each positive target prime to three has a set of predecessors of positive lower density, whether or not the target reaches 1. We use the theorem statement in the linked proof release as an external input. The counting deduction here is on paper. [Mazur, statement and formal artifact](https://www.proofatlas.ai/proofs/artifact.collatz.predecessors_positive_lower_density.v001.html)
+There is a quantitative consequence if one imports Mazur's fixed-target predecessor theorem. It states that each positive target prime to three has a set of predecessors of positive lower density, whether or not the target reaches 1. The local audit rebuilt the released proof and checked its implication for our exact-nine density criterion in Lean. [Reproduction and statement comparison](mazur-audit/README.md) · [Mazur, statement and formal artifact](https://www.proofatlas.ai/proofs/artifact.collatz.predecessors_positive_lower_density.v001.html)
 
 Suppose a counterexample exists and take a target prime to three on its orbit. All its predecessors fail to reach 1. Thus some $d>0$ works for all sufficiently large $X$, with at least $dX$ nonconverging integers below $X$. Fix $H$ with $2^{-H}<d/2$ and discard multiples of $2^H$. For each remaining bad integer $n=2^h u$, with $u$ odd and $0\le h<H$, the next shortcut from $u$ gives the bad unit $y=(3u+1)/2<2X$. Each $y$ accounts for at most $H$ of the original integers, since $u$ is determined by $y$.
 

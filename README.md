@@ -535,7 +535,9 @@ The seed 37,375 visits this class twice. At the two visits it still needs 261 an
 
 ### Can the exact-nine class reach 100% along selected cutoffs?
 
-The convergence fraction in $511\bmod1024$ has the same limit as the full population, using the cited density results. Its value is open. Lean proves the class subsequence criterion is equivalent to Collatz given Mazur's fixed-target theorem. In each large binary interval, a positive fraction of the class belongs to growing blocks of consecutive representatives that merge together and reach 1 within $11\ln n$ ordinary steps. Four explicit neighbors all first reach 1 in 148 ordinary steps. The note gives the block count and the covering estimate that would be needed for 100%. [Proofs, example, and sources](paper/density-of-the-exact-nine-class.md)
+The convergence fraction in $511\bmod1024$ has the same limit as the full population, using the cited density results. Its value is open. Lean proves the class subsequence criterion is equivalent to Collatz, using Mazur’s rebuilt fixed-target theorem. The density-one premise remains open. In each large binary interval, a positive fraction of the class belongs to growing blocks of consecutive representatives that merge together and reach 1 within $11\ln n$ ordinary steps. Four explicit neighbors all first reach 1 in 148 ordinary steps. The note gives the block count and the covering estimate that would be needed for 100%. [Proofs, example, and sources](paper/density-of-the-exact-nine-class.md)
+
+Both Mazur density proofs were rebuilt from their pinned sources. Lean verified the precise hypotheses used here and the axioms for all seven published declarations. [Audit, reproduction commands, and Lean bridge](paper/mazur-audit/README.md)
 
 A second comparison sends almost every representative to a smaller seed with a long suffix of binary ones, assuming the cited merger estimate. Lean checks three families explaining why a second fixed companion cannot improve the exponent in the merger failure bound. [Smaller seeds and the two-companion obstruction](paper/density-of-the-exact-nine-class.md#comparing-with-a-smaller-seed)
 

@@ -1,0 +1,20 @@
+Local reproduction on 2026-12-13, macOS arm64
+Lean 4.30.0-rc2 (3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc)
+Mathlib 5450b53e5ddc75d46418fabb605edbf36bd0beb6; published third-party cache reused.
+Both original archive hashes matched. All nine locked external Git revisions matched.
+Fresh first-party build: 397 object modules, 377 shared.
+Kernel replay: leanchecker exit 0; replay log names exactly the 397 rebuilt modules.
+Combined Lake output: Build completed successfully (3959 jobs).
+Public theorem closure: 4877 project declarations, 386 source modules.
+Fixed-target harness: 4717 first-party declarations traversed.
+
+'CollatzPositiveDensity.densityConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPositiveDensity.cutoff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPositiveDensity.positive_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPositiveDensity.positive_density_ten48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPredecessorDensity.predecessors_positive_lower_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPredecessorDensity.nonconvergence_positive_lower_density_of_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPredecessorDensity.universal_reaches_one_of_arbitrarily_dense_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MazurStatementBridge.positive_density_ordinary_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MazurStatementBridge.fixed_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MazurStatementBridge.exact_nine_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
