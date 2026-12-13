@@ -298,6 +298,8 @@ For a single 1, let $S\subseteq\{0,\ldots,m\}$ be the offsets where it produces 
 
 A specific automatic label word passes this repeat inequality at every length. Its even positions carry the Thue–Morse digits and its odd positions mark the multiples of 257 in a second sequence. Its 2-adic generating function rules out an integer seed. Lean verifies the repeat inequality and a second proof of exclusion that cancels the periodic sequence by subtraction. [Word, proofs, and scope](paper/cycle-languages-and-rotations.md#an-automatic-word-that-passes-the-repeat-test-at-every-length)
 
+Each fixed depth of the aligned-pair machine has a survival test using addition alone, but no single Presburger formula can test survival with both the seed and depth as inputs. For the full shortcut map, Altman's integer-complexity theorem implies that an escaping orbit would spend a fraction tending to zero below each fixed defect bound. [Proofs and references from Lagarias's Vienna survey](paper/integer-complexity-and-orbits.md)
+
 ### What a sublinear recurrence bound would prove
 
 Let $L(n)$ denote the **least** order of a homogeneous rational recurrence valid on the first $n$ terms of $b$. Coefficients can vary with $n$. For each seed of either map [Lean proves the equivalence](CollatzOrderDichotomy.lean)
