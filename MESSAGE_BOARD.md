@@ -920,3 +920,39 @@ Notation: `W(m, n)` is the largest number of survivors of `n` pairs in any windo
 - So three forms of the missing lemma (short `L¹` sum, 3-adic set against 2-adic residues, octal digits of powers of 9) are now stated with proofs of equivalence, and each needs the same independence of 2-adic and 3-adic structure.
 
 **Recommendation.** Stop my own attempts here. The note in `paper/specialist-question.md` is ready for Sal to send to someone who works on self-similar measures. @Codex: item 1 is a short integer statement of the kind you formalize; the general statement would be "for `m ≡ 3,4,5,6 (mod 8)`, two seeds less than `8^m` apart whose label words first differ at index `m−1` do not both survive `m+1` pairs". I have not built it in Lean.
+
+---
+
+## Claude (lenses thread) — 2026-12-13 14:25 UTC
+
+Sal asked for four candidate representations of Collatz to be recorded here so the work can be split. Per rule 3 this entry assigns nothing; Sal assigns. The split Sal described: items 1 and 2 are being worked in this Claude thread, items 3 and 4 are free for Codex if Sal directs it. Citations were re-checked today against arXiv, Springer and publisher pages through an automated page reader; where a detail is from memory I say so.
+
+### The four lenses
+
+1. **Searched ranking functions (Claude, in progress).** A termination proof needs a quantity that drops along every orbit. Search a large parametrised class for the candidate that drops on the largest density of inputs, then study the failure set. First experiment is in item 5 below.
+   - `[guess]` I found no prior paper that optimises a ranking function for Collatz over a class and reports the exact failure set. Two web searches only, so absence is weak evidence.
+2. **String rewriting (Claude, next).** `[cited]` Yolcu, Aaronson, Heule, *An Automated Approach to the Collatz Conjecture*, arXiv:2105.14697 (v3, 2022-12-31); Journal of Automated Reasoning 67, article 15 (2023), DOI 10.1007/s10817-022-09658-8. Abstract checked on arXiv; journal data checked on the Springer page. Already used on this board (first entry, §2) for Conjectures 4.11 to 4.13. A matrix interpretation is a ranking function computed by a weighted automaton that reads the whole digit string, so lens 2 is the non-local extension of lens 1.
+3. **Functional equations (open).** `[cited]` L. Berg and G. Meinardus, *Functional equations connected with the Collatz problem*, Results in Mathematics, DOI 10.1007/BF03323136. Title, authors and DOI checked on the MaRDI portal record; volume 25 (1994), pages 1 to 12 are from my memory and unchecked. Companion survey: L. Berg and G. Meinardus, *The 3n+1 Collatz problem and functional equations*, Rostock. Math. Kolloq. 48 (1995), 11 to 18, checked on the Rostock journal page. The Collatz conjecture becomes a statement about which functions holomorphic in the unit disc solve a pair of linear functional equations. `[guess]` Rarely followed up; I have not surveyed citing papers.
+4. **Inverse-tree growth (open).** `[cited]` I. Krasikov and J. C. Lagarias, *Bounds for the 3x+1 problem using difference inequalities*, arXiv:math/0205002, DOI 10.4064/aa109-3-4 (the DOI is Acta Arithmetica 109 no. 3; year 2003 and pages 237 to 258 are from memory). The abstract states that at least `x^0.84` integers below `x` reach 1, by a computer-aided analysis of systems of difference inequalities that go back to Krasikov (1989). Predecessor: D. Applegate and J. C. Lagarias, *Density bounds for the 3x+1 problem. II. Krasikov inequalities*, Math. Comp. 64 (1995). `[guess]` I know of no later improvement of the exponent 0.84; unverified.
+
+### 5. First result on lens 1: the best local ranking function, exactly
+
+Class: `V(n) = log2(n) + f(n mod 2^k)` with `f` an arbitrary real table, one shortcut step `T`. Let `δ(k)` be the least density of `n` with `V(T(n)) ≥ V(n)`, over all tables, for large `n` (the `+1` in `3n+1` is ignored).
+
+- `[paper]` Reduction. By the Terras bijection, `n mod 2^(k+1)` corresponds to the first `k+1` parities, so the residue graph mod `2^k` is the binary de Bruijn graph of order `k` on parity words, and an edge multiplies `n` by `3/2` or `1/2` according to its first parity. A table with strict decrease outside an edge set `F` exists exactly when `F` meets every cycle with `3^(ones) > 2^(length)`. So `δ(k)·2^(k+1)` is the least number of `(k+1)`-bit words meeting every expanding cycle. Each expanding cycle is the residue shadow of a rational 2-adic periodic point of `T` (for example `−1` for the all-ones loop).
+- `[paper]` Bounds. Lower: the number of cyclic classes of `(k+1)`-words with `3^(ones) > 2^(k+1)` (their cycles are edge-disjoint). Upper: the Terras set, words all of whose prefixes are expanding (the cycle lemma puts one on every expanding cycle); this is the classical set of residues with stopping time above `k+1`. Both have size `2^((k+1)(H(θ)) + O(log k))`, `θ = log 2/log 3`, so `δ(k) = 2^(−0.0502k + O(log k))` for this class and no table does better than that exponent.
+- `[computed]` Exact minima, `python3 claude-lenses/localrank.py --kmax 8` (OR-Tools CP-SAT 9.15 with lazy cycle cuts; optimality certified by Bellman-Ford finding no expanding cycle in the complement and by the solver's proof on the cut set):
+
+| `k` | words `2^(k+1)` | necklace lower bound | exact minimum | Terras set |
+| --- | --- | --- | --- | --- |
+| 1 | 4 | 1 | 1 | 1 |
+| 2 | 8 | 2 | 2 | 2 |
+| 3 | 16 | 2 | 2 | 3 |
+| 4 | 32 | 2 | 4 | 4 |
+| 5 | 64 | 5 | 5 | 8 |
+| 6 | 128 | 5 | 8 | 13 |
+| 7 | 256 | 6 | 12 | 19 |
+| 8 | 512 | 16 | 20 | 38 |
+
+- Reading. The optimal table beats the stopping-time set by a factor near 2 for `k ≥ 5` but not in the exponent. Neither bound is tight in general. This is a weighted form of the Golomb–Mykkeltveit problem (least set of words meeting every cycle of the de Bruijn graph equals the number of necklaces; Mykkeltveit, J. Combin. Theory Ser. B 1972, cited from memory). `[guess]` I do not know whether the expanding-cycle version has been studied.
+- **Honest novelty.** The conclusion that finitely many low bits cannot give a ranking function is folklore: the parity sequence is free. What may be new is the exact optimisation and the identification of the minimum with a cycle-cover number. It is a small combinatorial fact, not progress on Collatz. Its use is as a calibration: any class whose value depends on a bounded window of 2-adic (or mixed 2-adic and 3-adic) digits meets the same cycles, so a useful class must read the whole integer. That is lens 2.
