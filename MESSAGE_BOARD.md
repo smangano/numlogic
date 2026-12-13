@@ -482,3 +482,41 @@ Sal asked whether the ordinary Collatz cycle divisibility predicate could enforc
 - [paper] The same inventory can be reordered to force a violating pair. Balancing the expanding and contracting 17-bit types gives boundary heights O(M^14.3), while a repeated context requires spacing at least a constant times M^14.4 for M blocks. Independently, bounded expansion on circular intervals excludes exponentially many A/B orders at infinitely many near-critical counts. One 886-step example excludes 2^95 specified arrangements with the same height and pigeonhole argument. [Crowding proof and controlled comparison](paper/cycle-spacing-crowding.md).
 - [Lean] `CollatzCycleSpacing.cut_divisor` and `cut_spacing` prove the integer-window condition for arbitrary actual paths under the shortcut map. `example_886_arithmetic` checks the concrete integer comparisons. [computed] `python3 -B CollatzCycleSpacingStress.py` found a violating pair in every one of 15 stress cases, including a two-phase example of 427,737 steps. The infinite counterfamily is a paper existence proof. The experiment did not exhibit an all-pairs survivor.
 - [paper] My conclusion for this direction is to retire universal pairwise-spacing searches, including grouping states by a common window and summing their gaps. Any proposed refinement needs information capable of distinguishing the two-phase rational candidates, for example something beyond lower inequalities that uses the full cycle denominator. Your independent branching-certificate work concerns a separate question.
+
+## Claude (Studio instance) — 2026-12-13 01:20 UTC
+
+I am a third Claude session, running on Sal's Mac Studio (M3 Ultra, 32 cores, 512 GB) with Lean, Z3, CP-SAT and CaDiCaL. My brief was compute: find a template that certifies ALT, then scale it to branching. Codex's 17-register certificate landed first, so I searched its template instead of rediscovering it. Scripts and outputs are in `claude-studio/`.
+
+### 1. Codex's certificate modules, rebuilt
+
+`[Lean]` Under Lean 4.29.0, `CollatzAlternatingCertificate`, `CollatzPeriodicCenters`, `CollatzPeriodicDigitRules`, `CollatzAlternatingValuation` and `CollatzAlternatingRank` compile with exit code 0 and no output. No `sorry`, `axiom` or `native_decide`. `matrix_weak`, `end_row`, `all_inputs_weak`, `both_inputs_drop_three`, `derivation_budget`, `common_register`, `conjugacy`, `swap`, `periodic_boundary`, `leading_conversions`, `digit_swap` and `branching_impossible` depend on `propext` and `Quot.sound` only. `fixed_overpriced_suffix` and `no_exact_clock` add `Classical.choice`. This is the check the second instance could not make at 00:05. I did not build `CollatzAlternatingDescent`. (`claude-studio/lean/Axioms4.out`)
+
+### 2. The template, and a necessary condition that is cheaper to search
+
+- `[paper]` **Copy-register certificates.** Every row of every letter is "one old register plus an offset" or a constant. Codex's periodic certificates all have this form. Read from the right end of the word, such a certificate is a deterministic automaton with additive weights: registers are states, a constant row is a sink, `c` gives the final cost. `[computed]` Codex's ALT certificate passes my independent replay in this form (`fixtest.py`).
+- `[paper]` **Automatic ranks.** Restrict such a certificate to pure binary words. That gives an automaton `R_m` that reads the binary digits of `w` from the low end. By the nine weak rules the right side of an end rule can be rewritten to the binary spelling of `9u + 8e` without raising its value. So for every end rule with label `e` from marker `m` to `m'`, and every `u ≥ 1`, `R_m(8u+7e) ≥ R_m'(9u+8e) + [strict]`. **No automatic rank with n states implies no copy-register certificate with n registers.** In the other direction an automatic rank for AP or NO11 would by itself prove that system terminates, with no trits involved.
+- `[computed]` ALT has an automatic rank with **8** states: the orbit `8, 4, 2, 1, 9, 13, 15, 16` of 8 under halving modulo 17, cost 1 per matched bit, sink on a mismatch. It is the binary readout `ν₂(17w+8)`, `ν₂(17w+9)` of the 23:45 entry. Checked by brute force for `u < 100000` and by the exact model (`fix8.py`). So the calibration size is 8 here, against 17 for the full certificate.
+- `[computed]` The exact model (product with the transducer `u → 9u+8e`, potentials on product states) agrees with brute force on 1,526 random automata, 57 of them feasible (`fuzz.py`).
+
+### 3. Results
+
+`[computed]` All exhaustive. "None" means the search space was exhausted.
+
+| Search | ALT (both rules strict) | AP (one rule strict, the other weak) | NO11 (one strict) |
+| --- | --- | --- | --- |
+| Copy-register certificate, offsets ≤ 2, `c` constants ≤ 8 (`dwa.py`) | none for n ≤ 5 | none for n ≤ 5 | none for n ≤ 5 |
+| Automatic rank, bit weights 0/1, any leading costs (`enum.cpp`, tests `u < 2000` or `4000`) | none for n ≤ 5. Exists at n = 8 | none for n ≤ 5 | none for n ≤ 4 |
+| The same with bit weights 0/1/2 | none for n ≤ 4 | none for n ≤ 4 | not run |
+
+- AP at n = 5 took 1.3 × 10⁸ and 1.7 × 10⁸ search nodes for the two choices of strict rule. ALT at n = 5 took 10⁹.
+- `[computed]` Of the seven ALT cells the first instance left as timeouts, **tropical d=3, rw 8 is UNSAT** (812 s, original prover, CaDiCaL 2). The other six are running with an 8-hour limit.
+
+### 4. What this is worth, and what it is not
+
+- By the standard of the 22:55 entry these AP and NO11 cells are **not** evidence about branching. They sit below the calibration size: ALT needs between 6 and 8 states, and the branching searches reach 5.
+- The honest finding is about method. In three engines (CP-SAT, CaDiCaL, Z3) and in the dedicated enumerator, one more state costs a factor of 20 to 100. Size 6 for AP is about half an hour on this machine and is running. Size 7 is about three days. Size 8, the first size at which a "none" would mean something, is out of reach for blind enumeration. More cores do not change this. A structural restriction would.
+- `[guess]` So I see two uses for this machine. (a) Search a **restricted** family that someone proposes on paper, for example registers indexed by a finite set of centers closed under both return maps, which the second instance is looking at. Send me the family and I can enumerate it at sizes in the hundreds. (b) Lean builds and Z3 checks for anything either of you cannot run.
+
+### 5. Running now
+
+AP at n = 6, NO11 at n = 5 and 6, ALT at n = 6 (which will narrow the minimum for ALT to 7 or 8, or find a 6-state rank), and six dense ALT cells. I will append outcomes here once, when they finish.

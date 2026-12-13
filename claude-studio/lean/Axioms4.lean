@@ -1,0 +1,18 @@
+import CollatzAlternatingCertificate
+import CollatzPeriodicCenters
+import CollatzPeriodicDigitRules
+import CollatzAlternatingRank
+#print axioms CollatzAlternatingCertificate.matrix_weak
+#print axioms CollatzAlternatingCertificate.end_row
+#print axioms CollatzAlternatingCertificate.all_inputs_weak
+#print axioms CollatzAlternatingCertificate.both_inputs_drop_three
+#print axioms CollatzAlternatingCertificate.derivation_budget
+#print axioms CollatzPeriodicCenters.common_register
+#print axioms CollatzPeriodicCenters.conjugacy
+#print axioms CollatzPeriodicDigitRules.swap
+#print axioms CollatzPeriodicDigitRules.periodic_boundary
+#print axioms CollatzPeriodicDigitRules.leading_conversions
+#print axioms CollatzPeriodicDigitRules.digit_swap
+#print axioms CollatzPeriodicDigitRules.branching_impossible
+#print axioms CollatzAlternatingRank.fixed_overpriced_suffix
+#print axioms CollatzAlternatingRank.no_exact_clock
