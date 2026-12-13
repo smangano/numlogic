@@ -499,6 +499,7 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 | [CollatzConsise.nb](CollatzConsise.nb) | Builds and iterates the Boolean Collatz generator. Includes formula-construction tools, high-bit experiments, and cycle questions. |
 | [CollatzCycles.nb](CollatzCycles.nb) | Iterates Boolean formulas at fixed widths and inspects the resulting expressions and cross terms in a cycle investigation. |
 | [CollatzData.nb](CollatzData.nb) | Collects sample trajectories and counts or groups their lengths and binary-digit behavior. |
+| [CollatzEntryCounters.nb](CollatzEntryCounters.nb) | Builds and verifies Boolean cycle-entry counters at three, four, and five input bits. Shows the gates added at each width, why 27 and 31 share both high output bits, and when adjacent seeds can ignore their last bit. Includes ordinary and shortcut clocks. |
 | [CollatzFinal.nb](CollatzFinal.nb) | Develops symbolic rules for the highest three output bits and checks their width-by-width recurrence. |
 | [CollatzJacobsthalNumbers-scratch.nb](CollatzJacobsthalNumbers-scratch.nb) | Scratch calculations for classifying bucket transitions and indexing their inverse or related sequences. |
 | [CollatzJacobsthalNumbers.nb](CollatzJacobsthalNumbers.nb) | Defines bit-width buckets and their transition indices. Studies the three cases, their Jacobsthal boundary formulas, and example bucket graphs. |

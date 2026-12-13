@@ -1,0 +1,728 @@
+Notebook[{Cell["Boolean counters for entry into the Collatz cycle", "Title"],
+  Cell["At three, four, and five input bits the counter needs four, five, and \
+seven output bits. Read the saved gate tables below or use Evaluation \
+\[FilledRightTriangle] Evaluate Notebook to regenerate them. Each gate takes \
+only the bits of the original seed as input.", "Text"],
+  Cell["What the counter measures", "Section"],
+  Cell["One ordinary step sends an even n to n/2 and an odd n to 3n+1. Stop \
+at the first visit to 1, 2, or 4. A seed already on the cycle takes zero \
+steps. Input width allows leading zeros and never truncates intermediate \
+values. Zero stays at zero outside the cycle: its valid wire is False and its \
+data wires are set to zero. The decoder displays Missing for this input.",
+   "Text"], Cell["An odd 3n+1 operation and the halving that follows count as \
+two separate steps. A comparison with the project's shortcut clock appears at \
+the end.", "Text"],
+  Cell[BoxData[RowBox[{"ClearAll", "[", RowBox[{"cmVars", ",", "cmCycle",
+        ",", "cmStep", ",", "cmTime", ",", "cmData", ",", "cmGate", ",",
+        "cmGates", ",", "cmMachine", ",", "cmRead", ",", "cmUpperCount", ",",
+        "cmExtension", ",", "cmGateTable", ",", "cmGuard", ",",
+        "cmReverseCounts", ",", "b0", ",", "b1", ",", "b2", ",", "b3", ",",
+        "b4"}], "]"}]], "Input", InitializationCell -> True],
+  Cell[BoxData[RowBox[{RowBox[{"cmVars", "[", RowBox[{"w_Integer", "?",
+          "Positive"}], "]"}], ":=", RowBox[{"Table", "[",
+        RowBox[{RowBox[{"Symbol", "[", RowBox[{RowBox[{"Context", "[",
+                "cmVars", "]"}], "<>", "\"b\"", "<>", RowBox[{
+                "IntegerString", "[", "i", "]"}]}], "]"}], ",",
+          RowBox[{"{", RowBox[{"i", ",", RowBox[{"w", "-", "1"}], ",", "0",
+              ",", RowBox[{"-", "1"}]}], "}"}]}], "]"}]}]], "Input",
+   InitializationCell -> True],
+  Cell[BoxData[RowBox[{RowBox[{"cmCycle", "[", "\"Ordinary\"", "]"}], "=",
+      RowBox[{"{", RowBox[{"1", ",", "2", ",", "4"}], "}"}]}]], "Input",
+   InitializationCell -> True],
+  Cell[BoxData[RowBox[{RowBox[{"cmCycle", "[", "\"Shortcut\"", "]"}], "=",
+      RowBox[{"{", RowBox[{"1", ",", "2"}], "}"}]}]], "Input",
+   InitializationCell -> True],
+  Cell[BoxData[RowBox[{RowBox[{"cmStep", "[", RowBox[{"x_Integer", ",",
+          "mode_"}], "]"}], ":=", RowBox[{"If", "[",
+        RowBox[{RowBox[{"EvenQ", "[", "x", "]"}], ",",
+          RowBox[{"Quotient", "[", RowBox[{"x", ",", "2"}], "]"}], ",",
+          RowBox[{"If", "[", RowBox[{RowBox[{"mode", "===", "\"Ordinary\""}],
+              ",", RowBox[{RowBox[{"3", " ", "x"}], "+", "1"}], ",",
+              RowBox[{"Quotient", "[", RowBox[{RowBox[{RowBox[{"3", " ",
+                      "x"}], "+", "1"}], ",", "2"}], "]"}]}], "]"}]}],
+        "]"}]}]], "Input", InitializationCell -> True],
+  Cell[BoxData[RowBox[{RowBox[{"cmTime", "[",
+        RowBox[{"0", ",", RowBox[{"mode_", ":", "\"Ordinary\""}]}], "]"}],
+      ":=", RowBox[{"Missing", "[", "\"NeverEntersCycle\"", "]"}]}]],
+   "Input", InitializationCell -> True],
+  Cell[BoxData[RowBox[
+     {RowBox[{RowBox[{"cmTime", "[", RowBox[{RowBox[{"n_Integer", "?",
+              "Positive"}], ",", RowBox[{"mode_", ":", "\"Ordinary\""}]}],
+          "]"}], "/;", RowBox[{"MemberQ", "[",
+          RowBox[{RowBox[{"{", RowBox[{"\"Ordinary\"", ",", "\"Shortcut\""}],
+              "}"}], ",", "mode"}], "]"}]}], ":=",
+      RowBox[{"Module", "[", RowBox[
+         {RowBox[{"{", RowBox[{RowBox[{"x", "=", "n"}], ",", RowBox[{"t",
+                "=", "0"}]}], "}"}], ",", RowBox[
+           {RowBox[{"While", "[", RowBox[{RowBox[{"!", RowBox[{"MemberQ",
+                    "[", RowBox[{RowBox[{"cmCycle", "[", "mode", "]"}], ",",
+                      "x"}], "]"}]}], ",", RowBox[{RowBox[{"x", "=",
+                    RowBox[{"cmStep", "[", RowBox[{"x", ",", "mode"}],
+                      "]"}]}], ";", RowBox[{"t", "++"}]}]}], "]"}], ";",
+            "t"}]}], "]"}]}]], "Input", InitializationCell -> True],
+  Cell["From entry times to Boolean gates", "Section"],
+  Cell["b0 is the units bit. The generator builds one Boolean expression per \
+binary output place. It ORs the input patterns where that place is 1, then \
+calls BooleanMinimize in disjunctive normal form. The resulting expressions \
+can be evaluated without running a trajectory. Place 1 is listed first in \
+each table.", "Text"],
+  Cell[BoxData[RowBox[{RowBox[{"cmData", "[",
+        RowBox[{RowBox[{"w_Integer", "?", "Positive"}], ",", "mode_"}],
+        "]"}], ":=", RowBox[{"Prepend", "[",
+        RowBox[{RowBox[{"Table", "[", RowBox[{RowBox[{"cmTime", "[",
+                RowBox[{"n", ",", "mode"}], "]"}], ",", RowBox[{"{",
+                RowBox[{"n", ",", "1", ",", RowBox[{SuperscriptBox["2", "w"],
+                    "-", "1"}]}], "}"}]}], "]"}], ",", "0"}], "]"}]}]],
+   "Input", InitializationCell -> True],
+  Cell[BoxData[RowBox[{RowBox[{"cmGate", "[", RowBox[{"vars_List", ",",
+          "on_List"}], "]"}], ":=", RowBox[{"BooleanMinimize", "[",
+        RowBox[{RowBox[{"Or", "@@", RowBox[{RowBox[{"Function", "[",
+                RowBox[{"n", ",", RowBox[{"And", "@@", RowBox[{"MapThread",
+                      "[", RowBox[{RowBox[{RowBox[{"If", "[", RowBox[
+                          {RowBox[{"#2", "\[Equal]", "1"}], ",", "#1", ",",
+                          RowBox[{"!", "#1"}]}], "]"}], "&"}], ",", RowBox[
+                         {"{", RowBox[{"vars", ",", RowBox[{"IntegerDigits",
+                          "[", RowBox[{"n", ",", "2", ",", RowBox[{"Length",
+                          "[", "vars", "]"}]}], "]"}]}], "}"}]}], "]"}]}]}],
+                "]"}], "/@", "on"}]}], ",", "\"DNF\""}], "]"}]}]], "Input",
+   InitializationCell -> True],
+  Cell[BoxData[RowBox[{RowBox[{"cmGates", "[",
+        RowBox[{"vars_List", ",", "vals_List", ",", "places_Integer"}],
+        "]"}], ":=", RowBox[{"Table", "[",
+        RowBox[{RowBox[{"cmGate", "[", RowBox[{"vars", ",", RowBox[{"Pick",
+                "[", RowBox[{RowBox[{"Range", "[", RowBox[{"0", ",",
+                      RowBox[{RowBox[{"Length", "[", "vals", "]"}], "-",
+                        "1"}]}], "]"}], ",", RowBox[{RowBox[{"(", RowBox[
+                       {RowBox[{"BitGet", "[", RowBox[{"#1", ",", "j"}],
+                          "]"}], "&"}], ")"}], "/@", "vals"}], ",", "1"}],
+                "]"}]}], "]"}], ",", RowBox[{"{", RowBox[{"j", ",", "0", ",",
+              RowBox[{"places", "-", "1"}]}], "}"}]}], "]"}]}]], "Input",
+   InitializationCell -> True],
+  Cell[BoxData[RowBox[
+     {RowBox[{RowBox[{"cmMachine", "[", RowBox[
+           {RowBox[{"w_Integer", "?", "Positive"}], ",",
+            RowBox[{"mode_", ":", "\"Ordinary\""}]}], "]"}], "/;",
+        RowBox[{"MemberQ", "[", RowBox[{RowBox[{"{", RowBox[{"\"Ordinary\"",
+                ",", "\"Shortcut\""}], "}"}], ",", "mode"}], "]"}]}], ":=",
+      RowBox[{"Module", "[", RowBox[
+         {RowBox[{"{", RowBox[{RowBox[{"vars", "=", RowBox[{"cmVars", "[",
+                  "w", "]"}]}], ",", RowBox[{"vals", "=", RowBox[{"cmData",
+                  "[", RowBox[{"w", ",", "mode"}], "]"}]}]}], "}"}], ",",
+          RowBox[{"Association", "[", RowBox[{RowBox[{"\"Clock\"", "\[Rule]",
+                "mode"}], ",", RowBox[{"\"Inputs\"", "\[Rule]", "vars"}],
+              ",", RowBox[{"\"Valid\"", "\[Rule]", RowBox[{"Or", "@@",
+                  "vars"}]}], ",", RowBox[{"\"Gates\"", "\[Rule]",
+                RowBox[{"cmGates", "[", RowBox[{"vars", ",", "vals", ",",
+                    RowBox[{"IntegerLength", "[", RowBox[{RowBox[{"Max", "[",
+                          "vals", "]"}], ",", "2"}], "]"}]}], "]"}]}]}],
+            "]"}]}], "]"}]}]], "Input", InitializationCell -> True],
+  Cell[BoxData[RowBox[{RowBox[{"cmRead", "[", RowBox[{"m_Association", ",",
+          "n_Integer"}], "]"}], ":=", RowBox[{"Module", "[",
+        RowBox[{RowBox[{"{", RowBox[{RowBox[{"vars", "=", RowBox[{"m", "[",
+                  "\"Inputs\"", "]"}]}], ",", "rules"}], "}"}], ",",
+          RowBox[{RowBox[{"If", "[", RowBox[{RowBox[{RowBox[{"n", "<", "0"}],
+                  "||", RowBox[{"n", "\[GreaterEqual]", SuperscriptBox["2",
+                     RowBox[{"Length", "[", "vars", "]"}]]}]}], ",",
+                RowBox[{"Return", "[", RowBox[{"Missing", "[",
+                    "\"OutsideInputWidth\"", "]"}], "]"}]}], "]"}], ";",
+            RowBox[{"rules", "=", RowBox[{"Thread", "[", RowBox[{"vars",
+                  "\[Rule]", RowBox[{RowBox[{"(", RowBox[{RowBox[{"TrueQ",
+                          "[", RowBox[{"#1", "\[Equal]", "1"}], "]"}], "&"}],
+                      ")"}], "/@", RowBox[{"IntegerDigits", "[", RowBox[
+                       {"n", ",", "2", ",", RowBox[{"Length", "[", "vars",
+                          "]"}]}], "]"}]}]}], "]"}]}], ";",
+            RowBox[{"If", "[", RowBox[{RowBox[{"TrueQ", "[", RowBox[
+                   {RowBox[{"m", "[", "\"Valid\"", "]"}], "/.",
+                    "\[VeryThinSpace]", "rules"}], "]"}], ",",
+                RowBox[{"FromDigits", "[", RowBox[{RowBox[{"Reverse", "[",
+                      RowBox[{"Boole", "/@", RowBox[{"(", RowBox[{RowBox[
+                          {"m", "[", "\"Gates\"", "]"}], "/.",
+                          "\[VeryThinSpace]", "rules"}], ")"}]}], "]"}], ",",
+                    "2"}], "]"}], ",", RowBox[{"Missing", "[",
+                  "\"NeverEntersCycle\"", "]"}]}], "]"}]}]}], "]"}]}]],
+   "Input", InitializationCell -> True],
+  Cell[BoxData[RowBox[{RowBox[{"cmGateTable", "[", "gates_List", "]"}], ":=",
+      RowBox[{"Grid", "[", RowBox[{RowBox[{"Prepend", "[",
+            RowBox[{RowBox[{"MapIndexed", "[", RowBox[{RowBox[
+                   {RowBox[{"{", RowBox[{SuperscriptBox["2", RowBox[
+                          {RowBox[{"First", "[", "#2", "]"}], "-", "1"}]],
+                        ",", "#1"}], "}"}], "&"}], ",", "gates"}], "]"}],
+              ",", RowBox[{"{", RowBox[{"\"Output place\"", ",",
+                  "\"Boolean expression\""}], "}"}]}], "]"}], ",",
+          RowBox[{"Alignment", "\[Rule]", "Left"}], ",",
+          RowBox[{"Frame", "\[Rule]", "All"}], ",",
+          RowBox[{"Background", "\[Rule]", RowBox[{"{", RowBox[{"None", ",",
+                RowBox[{"{", RowBox[{"LightGray", ",", "None"}], "}"}]}],
+              "}"}]}]}], "]"}]}]], "Input", InitializationCell -> True],
+  Cell["Three input bits", "Subsection"],
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"cmGateTable", "[",
+         RowBox[{RowBox[{"cmMachine", "[", "3", "]"}], "[", "\"Gates\"",
+           "]"}], "]"}]], "Input"],
+     Cell[BoxData[TagBox[GridBox[{{"\"Output place\"",
+           "\"Boolean expression\""}, {"1", RowBox[
+            {RowBox[{"(", RowBox[{"b0", "&&", "b1", "&&", RowBox[
+                  {"!", "b2"}]}], ")"}], "||", RowBox[{"(", RowBox[
+                {"b0", "&&", RowBox[{"!", "b1"}], "&&", "b2"}], ")"}]}]},
+          {"2", RowBox[{RowBox[{"(", RowBox[{"b0", "&&", "b2"}], ")"}], "||",
+             RowBox[{"(", RowBox[{"b1", "&&", "b2"}], ")"}]}]},
+          {"4", RowBox[{RowBox[{"(", RowBox[{"b0", "&&", "b1"}], ")"}], "||",
+             RowBox[{"(", RowBox[{"b1", "&&", "b2"}], ")"}]}]},
+          {"8", RowBox[{"b0", "&&", "b1", "&&", "b2"}]}},
+         GridBoxAlignment -> {"Columns" -> {{Left}}}, AutoDelete -> False,
+         GridBoxBackground -> {"Columns" -> {{None}},
+           "Rows" -> {GrayLevel[0.85], None}}, GridBoxFrame ->
+          {"Columns" -> {{True}}, "Rows" -> {{True}}}, GridBoxItemSize ->
+          {"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}], "Grid"]],
+      "Output"]}, Open]], Cell["Four input bits", "Subsection"],
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"cmGateTable", "[",
+         RowBox[{RowBox[{"cmMachine", "[", "4", "]"}], "[", "\"Gates\"",
+           "]"}], "]"}]], "Input"],
+     Cell[BoxData[TagBox[GridBox[{{"\"Output place\"",
+           "\"Boolean expression\""}, {"1", RowBox[
+            {RowBox[{"(", RowBox[{"b0", "&&", "b1", "&&", RowBox[
+                  {"!", "b2"}], "&&", RowBox[{"!", "b3"}]}], ")"}], "||",
+             RowBox[{"(", RowBox[{"b0", "&&", RowBox[{"!", "b1"}], "&&",
+                 "b2"}], ")"}], "||", RowBox[{"(", RowBox[
+                {RowBox[{"!", "b1"}], "&&", "b3"}], ")"}], "||",
+             RowBox[{"(", RowBox[{"b2", "&&", "b3"}], ")"}]}]},
+          {"2", RowBox[{RowBox[{"(", RowBox[{"b0", "&&", "b2"}], ")"}], "||",
+             RowBox[{"(", RowBox[{"b1", "&&", "b2"}], ")"}], "||",
+             RowBox[{"(", RowBox[{"b2", "&&", "b3"}], ")"}]}]},
+          {"4", RowBox[{RowBox[{"(", RowBox[{"b0", "&&", "b1"}], ")"}], "||",
+             RowBox[{"(", RowBox[{"b1", "&&", "b2"}], ")"}], "||",
+             RowBox[{"(", RowBox[{"b1", "&&", "b3"}], ")"}], "||",
+             RowBox[{"(", RowBox[{"b2", "&&", "b3"}], ")"}]}]},
+          {"8", RowBox[{RowBox[{"(", RowBox[{"b0", "&&", "b1", "&&", "b2"}],
+               ")"}], "||", RowBox[{"(", RowBox[{"b0", "&&", "b1", "&&",
+                 "b3"}], ")"}], "||", RowBox[{"(", RowBox[{"b1", "&&", "b2",
+                 "&&", "b3"}], ")"}]}]}, {"16", RowBox[{"b0", "&&",
+             RowBox[{"!", "b1"}], "&&", RowBox[{"!", "b2"}], "&&", "b3"}]}},
+         GridBoxAlignment -> {"Columns" -> {{Left}}}, AutoDelete -> False,
+         GridBoxBackground -> {"Columns" -> {{None}},
+           "Rows" -> {GrayLevel[0.85], None}}, GridBoxFrame ->
+          {"Columns" -> {{True}}, "Rows" -> {{True}}}, GridBoxItemSize ->
+          {"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}], "Grid"]],
+      "Output"]}, Open]], Cell["Five input bits", "Subsection"],
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"cmGateTable", "[",
+         RowBox[{RowBox[{"cmMachine", "[", "5", "]"}], "[", "\"Gates\"",
+           "]"}], "]"}]], "Input"],
+     Cell[BoxData[TagBox[GridBox[{{"\"Output place\"",
+           "\"Boolean expression\""}, {"1", RowBox[
+            {RowBox[{"(", RowBox[{"b0", "&&", "b1", "&&", RowBox[
+                  {"!", "b2"}], "&&", RowBox[{"!", "b3"}], "&&",
+                 RowBox[{"!", "b4"}]}], ")"}], "||", RowBox[{"(", RowBox[
+                {"b0", "&&", RowBox[{"!", "b1"}], "&&", "b2", "&&",
+                 RowBox[{"!", "b4"}]}], ")"}], "||", RowBox[{"(", RowBox[
+                {"b0", "&&", RowBox[{"!", "b2"}], "&&", "b3", "&&", "b4"}],
+               ")"}], "||", RowBox[{"(", RowBox[{RowBox[{"!", "b1"}], "&&",
+                 "b3", "&&", RowBox[{"!", "b4"}]}], ")"}], "||",
+             RowBox[{"(", RowBox[{"b2", "&&", "b3", "&&", RowBox[
+                  {"!", "b4"}]}], ")"}], "||", RowBox[{"(", RowBox[
+                {"b2", "&&", RowBox[{"!", "b3"}], "&&", "b4"}], ")"}]}]},
+          {"2", RowBox[{RowBox[{"(", RowBox[{"b0", "&&", "b2", "&&",
+                 RowBox[{"!", "b4"}]}], ")"}], "||", RowBox[{"(", RowBox[
+                {"b1", "&&", "b2", "&&", RowBox[{"!", "b4"}]}], ")"}], "||",
+             RowBox[{"(", RowBox[{"b2", "&&", "b3", "&&", RowBox[
+                  {"!", "b4"}]}], ")"}], "||", RowBox[{"(", RowBox[
+                {RowBox[{"!", "b2"}], "&&", RowBox[{"!", "b3"}], "&&",
+                 "b4"}], ")"}]}]}, {"4", RowBox[
+            {RowBox[{"(", RowBox[{"b0", "&&", "b1", "&&", RowBox[
+                  {"!", "b4"}]}], ")"}], "||", RowBox[{"(", RowBox[
+                {"b0", "&&", RowBox[{"!", "b2"}], "&&", "b3", "&&", "b4"}],
+               ")"}], "||", RowBox[{"(", RowBox[{"b1", "&&", "b2", "&&",
+                 RowBox[{"!", "b4"}]}], ")"}], "||", RowBox[{"(", RowBox[
+                {"b1", "&&", "b3", "&&", RowBox[{"!", "b4"}]}], ")"}], "||",
+             RowBox[{"(", RowBox[{"b2", "&&", "b3", "&&", RowBox[
+                  {"!", "b4"}]}], ")"}], "||", RowBox[{"(", RowBox[
+                {"b2", "&&", RowBox[{"!", "b3"}], "&&", "b4"}], ")"}]}]},
+          {"8", RowBox[{RowBox[{"(", RowBox[{"b0", "&&", "b1", "&&", "b2"}],
+               ")"}], "||", RowBox[{"(", RowBox[{"b0", "&&", "b1", "&&",
+                 "b3"}], ")"}], "||", RowBox[{"(", RowBox[{"b0", "&&",
+                 RowBox[{"!", "b1"}], "&&", RowBox[{"!", "b2"}], "&&",
+                 RowBox[{"!", "b3"}], "&&", "b4"}], ")"}], "||",
+             RowBox[{"(", RowBox[{RowBox[{"!", "b0"}], "&&", RowBox[
+                  {"!", "b2"}], "&&", "b3", "&&", "b4"}], ")"}], "||",
+             RowBox[{"(", RowBox[{"b1", "&&", "b2", "&&", "b3", "&&",
+                 RowBox[{"!", "b4"}]}], ")"}], "||", RowBox[{"(", RowBox[
+                {"b1", "&&", "b2", "&&", RowBox[{"!", "b3"}], "&&", "b4"}],
+               ")"}]}]}, {"16", RowBox[{RowBox[{"(", RowBox[{"b0", "&&",
+                 RowBox[{"!", "b1"}], "&&", RowBox[{"!", "b2"}], "&&",
+                 "b3"}], ")"}], "||", RowBox[{"(", RowBox[{"b0", "&&",
+                 RowBox[{"!", "b1"}], "&&", "b3", "&&", "b4"}], ")"}], "||",
+             RowBox[{"(", RowBox[{RowBox[{"!", "b0"}], "&&", "b2", "&&",
+                 "b3", "&&", "b4"}], ")"}], "||", RowBox[{"(", RowBox[
+                {"b1", "&&", RowBox[{"!", "b2"}], "&&", RowBox[{"!", "b3"}],
+                 "&&", "b4"}], ")"}]}]}, {"32", RowBox[{"b0", "&&", "b1",
+             "&&", "b3", "&&", "b4"}]}, {"64", RowBox[{"b0", "&&", "b1",
+             "&&", "b3", "&&", "b4"}]}}, GridBoxAlignment ->
+          {"Columns" -> {{Left}}}, AutoDelete -> False, GridBoxBackground ->
+          {"Columns" -> {{None}}, "Rows" -> {GrayLevel[0.85], None}},
+         GridBoxFrame -> {"Columns" -> {{True}}, "Rows" -> {{True}}},
+         GridBoxItemSize -> {"Columns" -> {{Automatic}},
+           "Rows" -> {{Automatic}}}], "Grid"]], "Output"]}, Open]],
+  Cell["The validity expression at each width is the OR of all its input \
+bits. For instance 00111, 01001, 11011, and 11111 give the following ordinary \
+step counts.", "Text"],
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{RowBox[{"(", RowBox[{RowBox[{"cmRead", "[", RowBox[
+                {RowBox[{"cmMachine", "[", "5", "]"}], ",", "#1"}], "]"}],
+             "&"}], ")"}], "/@", RowBox[{"{", RowBox[{"7", ",", "9", ",",
+             "27", ",", "31"}], "}"}]}]], "Input"],
+     Cell[BoxData[RowBox[{"{", RowBox[{"14", ",", "17", ",", "109", ",",
+           "104"}], "}"}]], "Output"]}, Open]],
+  Cell["The truth table at a glance", "Section"],
+  Cell["Each row fixes the two high bits of the five-bit seed. The column is \
+its last three bits. The first row contains the entire three-bit machine, the \
+first two rows contain the four-bit machine, and all four rows form the \
+five-bit machine.", "Text"],
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"With", "[", RowBox[
+          {RowBox[{"{", RowBox[{"m", "=", RowBox[{"cmMachine", "[", "5",
+                 "]"}]}], "}"}], ",", RowBox[{"Grid", "[",
+             RowBox[{RowBox[{"Prepend", "[", RowBox[{RowBox[{"Table", "[",
+                     RowBox[{RowBox[{"Prepend", "[", RowBox[{RowBox[{"Table",
+                          "[", RowBox[{RowBox[{"If", "[", RowBox[{RowBox[
+                          {"n", "\[Equal]", "0"}], ",", "\"\[LongDash]\"",
+                          ",", RowBox[{"cmRead", "[", RowBox[{"m", ",",
+                          "n"}], "]"}]}], "]"}], ",", RowBox[{"{", RowBox[
+                          {"n", ",", RowBox[{"8", " ", "r"}], ",", RowBox[
+                          {RowBox[{"8", " ", "r"}], "+", "7"}]}], "}"}]}],
+                          "]"}], ",", RowBox[{"IntegerString", "[", RowBox[
+                          {"r", ",", "2", ",", "2"}], "]"}]}], "]"}], ",",
+                       RowBox[{"{", RowBox[{"r", ",", "0", ",", "3"}],
+                         "}"}]}], "]"}], ",", RowBox[{"Prepend", "[",
+                     RowBox[{RowBox[{"Table", "[", RowBox[{RowBox[
+                          {"IntegerString", "[", RowBox[{"c", ",", "2", ",",
+                          "3"}], "]"}], ",", RowBox[{"{", RowBox[{"c", ",",
+                          "0", ",", "7"}], "}"}]}], "]"}], ",",
+                       "\"high / low\""}], "]"}]}], "]"}], ",", RowBox[
+                {"Frame", "\[Rule]", "All"}], ",", RowBox[{"Alignment",
+                 "\[Rule]", "Center"}], ",", RowBox[{"Background", "\[Rule]",
+                 RowBox[{"{", RowBox[{"None", ",", RowBox[{"{", RowBox[
+                        {"LightGray", ",", "None"}], "}"}]}], "}"}]}]}],
+             "]"}]}], "]"}]], "Input"],
+     Cell[BoxData[TagBox[GridBox[{{"\"high / low\"", "\"000\"", "\"001\"",
+           "\"010\"", "\"011\"", "\"100\"", "\"101\"", "\"110\"", "\"111\""},
+          {"\"00\"", "\"\[LongDash]\"", "0", "0", "5", "0", "3", "6", "14"},
+          {"\"01\"", "1", "17", "4", "12", "7", "7", "15", "15"},
+          {"\"10\"", "2", "10", "18", "18", "5", "5", "13", "13"},
+          {"\"11\"", "8", "21", "8", "109", "16", "16", "16", "104"}},
+         GridBoxAlignment -> {"Columns" -> {{Center}}}, AutoDelete -> False,
+         GridBoxBackground -> {"Columns" -> {{None}},
+           "Rows" -> {GrayLevel[0.85], None}}, GridBoxFrame ->
+          {"Columns" -> {{True}}, "Rows" -> {{True}}}, GridBoxItemSize ->
+          {"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}], "Grid"]],
+      "Output"]}, Open]], Cell["Adding one high input bit", "Section"],
+  Cell["The old machine remains a subcircuit. Pad its outputs with False at \
+the high end. Form a correction word by taking the bitwise XOR of the counts \
+for each pair r and 2^w+r. Each new output gate is old XOR (new high input \
+AND correction). A zero high bit copies the old answer. A one high bit \
+activates a Boolean correction on the old inputs. The new half requires \
+actual entry-time data.", "Text"], Cell["To build the new upper half, run \
+each new seed only until it returns below the previous width or reaches the \
+cycle. The old Boolean circuit supplies its remaining count. This constructs \
+the 4-bit gates from the 3-bit gates and the 5-bit gates from that result. \
+Returning below the old width is verified here for these inputs; a guarantee \
+at all widths would require a further theorem.", "Text"],
+  Cell[BoxData[RowBox[{RowBox[{"cmUpperCount", "[",
+        RowBox[{"m_Association", ",", RowBox[{"n_Integer", "?",
+            "Positive"}]}], "]"}], ":=",
+      RowBox[{"Module", "[", RowBox[
+         {RowBox[{"{", RowBox[{RowBox[{"x", "=", "n"}], ",", RowBox[{"t",
+                "=", "0"}], ",", RowBox[{"cut", "=", SuperscriptBox["2",
+                 RowBox[{"Length", "[", RowBox[{"m", "[", "\"Inputs\"",
+                     "]"}], "]"}]]}], ",", RowBox[{"mode", "=",
+                RowBox[{"m", "[", "\"Clock\"", "]"}]}]}], "}"}], ",",
+          RowBox[{RowBox[{"While", "[", RowBox[{RowBox[{RowBox[{"x",
+                    "\[GreaterEqual]", "cut"}], "&&", RowBox[{"!",
+                    RowBox[{"MemberQ", "[", RowBox[{RowBox[{"cmCycle", "[",
+                          "mode", "]"}], ",", "x"}], "]"}]}]}], ",",
+                RowBox[{RowBox[{"x", "=", RowBox[{"cmStep", "[", RowBox[
+                       {"x", ",", "mode"}], "]"}]}], ";", RowBox[
+                   {"t", "++"}]}]}], "]"}], ";", RowBox[{"t", "+",
+              RowBox[{"If", "[", RowBox[{RowBox[{"MemberQ", "[", RowBox[
+                     {RowBox[{"cmCycle", "[", "mode", "]"}], ",", "x"}],
+                    "]"}], ",", "0", ",", RowBox[{"cmRead", "[", RowBox[
+                     {"m", ",", "x"}], "]"}]}], "]"}]}]}]}], "]"}]}]],
+   "Input", InitializationCell -> True],
+  Cell[BoxData[RowBox[{RowBox[{"cmExtension", "[", "m_Association", "]"}],
+      ":=", RowBox[{"Module", "[", RowBox[
+         {RowBox[{"{", RowBox[{RowBox[{"w", "=", RowBox[{"Length", "[",
+                  RowBox[{"m", "[", "\"Inputs\"", "]"}], "]"}]}], ",", "low",
+              ",", "high", ",", "old", ",", "correction", ",", "places", ",",
+              "top"}], "}"}], ",", RowBox[{RowBox[{"low", "=",
+              RowBox[{"Prepend", "[", RowBox[{RowBox[{RowBox[{"(", RowBox[
+                       {RowBox[{"cmRead", "[", RowBox[{"m", ",", "#1"}],
+                          "]"}], "&"}], ")"}], "/@", RowBox[{"Range", "[",
+                      RowBox[{SuperscriptBox["2", "w"], "-", "1"}], "]"}]}],
+                  ",", "0"}], "]"}]}], ";", RowBox[{"high", "=",
+              RowBox[{RowBox[{"(", RowBox[{RowBox[{"cmUpperCount", "[",
+                      RowBox[{"m", ",", "#1"}], "]"}], "&"}], ")"}], "/@",
+                RowBox[{"Range", "[", RowBox[{SuperscriptBox["2", "w"], ",",
+                    RowBox[{SuperscriptBox["2", RowBox[{"w", "+", "1"}]],
+                      "-", "1"}]}], "]"}]}]}], ";",
+            RowBox[{"places", "=", RowBox[{"IntegerLength", "[",
+                RowBox[{RowBox[{"Max", "[", RowBox[{"low", ",", "high"}],
+                    "]"}], ",", "2"}], "]"}]}], ";",
+            RowBox[{"top", "=", RowBox[{"First", "[", RowBox[{"cmVars", "[",
+                  RowBox[{"w", "+", "1"}], "]"}], "]"}]}], ";",
+            RowBox[{"old", "=", RowBox[{"PadRight", "[", RowBox[
+                 {RowBox[{"m", "[", "\"Gates\"", "]"}], ",", "places", ",",
+                  "False"}], "]"}]}], ";", RowBox[{"correction", "=",
+              RowBox[{"cmGates", "[", RowBox[{RowBox[{"m", "[", "\"Inputs\"",
+                    "]"}], ",", RowBox[{"MapThread", "[", RowBox[{"BitXor",
+                      ",", RowBox[{"{", RowBox[{"low", ",", "high"}],
+                        "}"}]}], "]"}], ",", "places"}], "]"}]}], ";",
+            RowBox[{"Association", "[", RowBox[{RowBox[{"\"Clock\"",
+                  "\[Rule]", RowBox[{"m", "[", "\"Clock\"", "]"}]}], ",",
+                RowBox[{"\"Inputs\"", "\[Rule]", RowBox[{"Prepend", "[",
+                    RowBox[{RowBox[{"m", "[", "\"Inputs\"", "]"}], ",",
+                      "top"}], "]"}]}], ",", RowBox[{"\"Valid\"", "\[Rule]",
+                  RowBox[{"top", "||", RowBox[{"m", "[", "\"Valid\"",
+                      "]"}]}]}], ",", RowBox[{"\"Gates\"", "\[Rule]",
+                  RowBox[{"MapThread", "[", RowBox[{RowBox[{RowBox[{"#1",
+                          "\[Xor]", RowBox[{"(", RowBox[{"top", "&&", "#2"}],
+                          ")"}]}], "&"}], ",", RowBox[{"{", RowBox[{"old",
+                          ",", "correction"}], "}"}]}], "]"}]}], ",",
+                RowBox[{"\"Corrections\"", "\[Rule]", "correction"}]}],
+              "]"}]}]}], "]"}]}]], "Input", InitializationCell -> True],
+  Cell["Three to four bits: correction gates on b2, b1, b0", "Subsection"],
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"cmGateTable", "[",
+         RowBox[{RowBox[{"cmExtension", "[", RowBox[{"cmMachine", "[", "3",
+               "]"}], "]"}], "[", "\"Corrections\"", "]"}], "]"}]], "Input"],
+     Cell[BoxData[TagBox[GridBox[{{"\"Output place\"",
+           "\"Boolean expression\""}, {"1", RowBox[
+            {RowBox[{"(", RowBox[{"b0", "&&", "b1"}], ")"}], "||",
+             RowBox[{"(", RowBox[{RowBox[{"!", "b0"}], "&&", "b2"}], ")"}],
+             "||", RowBox[{"(", RowBox[{RowBox[{"!", "b1"}], "&&",
+                 RowBox[{"!", "b2"}]}], ")"}]}]},
+          {"2", RowBox[{RowBox[{"!", "b0"}], "&&", RowBox[{"!", "b1"}], "&&",
+             "b2"}]}, {"4", RowBox[{RowBox[{"(", RowBox[{RowBox[{"!", "b0"}],
+                 "&&", "b1", "&&", RowBox[{"!", "b2"}]}], ")"}], "||",
+             RowBox[{"(", RowBox[{RowBox[{"!", "b1"}], "&&", "b2"}],
+               ")"}]}]}, {"8", RowBox[{RowBox[{"(", RowBox[{"b0", "&&", "b1",
+                 "&&", RowBox[{"!", "b2"}]}], ")"}], "||",
+             RowBox[{"(", RowBox[{RowBox[{"!", "b0"}], "&&", "b1", "&&",
+                 "b2"}], ")"}]}]}, {"16", RowBox[{"b0", "&&",
+             RowBox[{"!", "b1"}], "&&", RowBox[{"!", "b2"}]}]}},
+         GridBoxAlignment -> {"Columns" -> {{Left}}}, AutoDelete -> False,
+         GridBoxBackground -> {"Columns" -> {{None}},
+           "Rows" -> {GrayLevel[0.85], None}}, GridBoxFrame ->
+          {"Columns" -> {{True}}, "Rows" -> {{True}}}, GridBoxItemSize ->
+          {"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}], "Grid"]],
+      "Output"]}, Open]],
+  Cell["Four to five bits: correction gates on b3, b2, b1, b0",
+   "Subsection"], Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"cmGateTable", "[",
+         RowBox[{RowBox[{"cmExtension", "[", RowBox[{"cmExtension", "[",
+               RowBox[{"cmMachine", "[", "3", "]"}], "]"}], "]"}], "[",
+           "\"Corrections\"", "]"}], "]"}]], "Input"],
+     Cell[BoxData[TagBox[GridBox[{{"\"Output place\"",
+           "\"Boolean expression\""}, {"1", RowBox[
+            {RowBox[{"(", RowBox[{"b0", "&&", "b1"}], ")"}], "||",
+             RowBox[{"(", RowBox[{RowBox[{"!", "b0"}], "&&", RowBox[
+                  {"!", "b1"}], "&&", "b3"}], ")"}], "||",
+             RowBox[{"(", RowBox[{RowBox[{"!", "b0"}], "&&", "b2"}], ")"}],
+             "||", RowBox[{"(", RowBox[{"b2", "&&", "b3"}], ")"}]}]},
+          {"2", RowBox[{RowBox[{"(", RowBox[{"b0", "&&", RowBox[
+                  {"!", "b3"}]}], ")"}], "||", RowBox[{"(", RowBox[
+                {"b1", "&&", RowBox[{"!", "b3"}]}], ")"}], "||",
+             RowBox[{"(", RowBox[{"b2", "&&", "b3"}], ")"}], "||",
+             RowBox[{"(", RowBox[{RowBox[{"!", "b2"}], "&&", RowBox[
+                  {"!", "b3"}]}], ")"}]}]},
+          {"4", RowBox[{RowBox[{"(", RowBox[{"b0", "&&", "b1", "&&",
+                 RowBox[{"!", "b2"}], "&&", RowBox[{"!", "b3"}]}], ")"}],
+             "||", RowBox[{"(", RowBox[{"b0", "&&", RowBox[{"!", "b1"}],
+                 "&&", "b3"}], ")"}], "||", RowBox[{"(", RowBox[
+                {RowBox[{"!", "b0"}], "&&", "b1", "&&", "b3"}], ")"}], "||",
+             RowBox[{"(", RowBox[{RowBox[{"!", "b1"}], "&&", "b2"}], ")"}],
+             "||", RowBox[{"(", RowBox[{"b2", "&&", "b3"}], ")"}]}]},
+          {"8", RowBox[{RowBox[{"(", RowBox[{"b0", "&&", RowBox[{"!", "b1"}],
+                 "&&", RowBox[{"!", "b2"}], "&&", RowBox[{"!", "b3"}]}],
+               ")"}], "||", RowBox[{"(", RowBox[{RowBox[{"!", "b0"}], "&&",
+                 "b1", "&&", "b2"}], ")"}], "||", RowBox[{"(", RowBox[
+                {RowBox[{"!", "b0"}], "&&", RowBox[{"!", "b2"}], "&&",
+                 "b3"}], ")"}]}]}, {"16", RowBox[
+            {RowBox[{"(", RowBox[{RowBox[{"!", "b0"}], "&&", "b2", "&&",
+                 "b3"}], ")"}], "||", RowBox[{"(", RowBox[{"b1", "&&",
+                 RowBox[{"!", "b2"}], "&&", RowBox[{"!", "b3"}]}], ")"}],
+             "||", RowBox[{"(", RowBox[{RowBox[{"!", "b1"}], "&&", "b2",
+                 "&&", "b3"}], ")"}]}]}, {"32", RowBox[{"b0", "&&", "b1",
+             "&&", "b3"}]}, {"64", RowBox[{"b0", "&&", "b1", "&&", "b3"}]}},
+         GridBoxAlignment -> {"Columns" -> {{Left}}}, AutoDelete -> False,
+         GridBoxBackground -> {"Columns" -> {{None}},
+           "Rows" -> {GrayLevel[0.85], None}}, GridBoxFrame ->
+          {"Columns" -> {{True}}, "Rows" -> {{True}}}, GridBoxItemSize ->
+          {"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}], "Grid"]],
+      "Output"]}, Open]], Cell["One small change is visible directly in \
+output place 2. At three bits its gate is b2 AND (b1 OR b0). At four bits it \
+is b2 AND (b3 OR b1 OR b0). The five-bit gate needs a different correction: \
+changing 00101 (5, count 3) to 10101 (21, count 5) turns this output off.",
+   "Text"], Cell["The 32 and 64 output places in the five-bit machine share a \
+gate: b4 AND b3 AND b1 AND b0. The omitted bit b2 distinguishes 27 from 31. \
+Follow the first five steps from 27 and the two exceptional counts have the \
+same explanation.", "Text"],
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"NestList", "[",
+         RowBox[{RowBox[{RowBox[{"cmStep", "[", RowBox[{"#1", ",",
+                 "\"Ordinary\""}], "]"}], "&"}], ",", "27", ",", "5"}],
+         "]"}]], "Input"],
+     Cell[BoxData[RowBox[{"{", RowBox[{"27", ",", "82", ",", "41", ",",
+           "124", ",", "62", ",", "31"}], "}"}]], "Output"]}, Open]],
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"{", RowBox[{RowBox[{"cmTime", "[", "27", "]"}],
+           ",", RowBox[{"cmTime", "[", "31", "]"}], ",",
+           RowBox[{"Max", "[", RowBox[{"NestList", "[", RowBox[
+                {RowBox[{RowBox[{"cmStep", "[", RowBox[{"#1", ",",
+                       "\"Ordinary\""}], "]"}], "&"}], ",", "27", ",",
+                 RowBox[{"cmTime", "[", "27", "]"}]}], "]"}], "]"}]}],
+         "}"}]], "Input"],
+     Cell[BoxData[RowBox[{"{", RowBox[{"109", ",", "104", ",", "9232"}],
+         "}"}]], "Output"]}, Open]], Cell["The outputs above give the two \
+entry times and the peak of the trajectory from 27. The peak, 9232, needs \
+fourteen bits. The run from 27 first falls below 16 at step 105, at 10. The \
+run from 31 reaches 10 at step 100. The old four-bit machine then supplies \
+the final four steps. Even seeds n=2m greater than 4 always reuse the answer \
+for m after one halving.", "Text"],
+  Cell["When an output can ignore the last input bit", "Section"],
+  Cell["For even n \[GreaterEqual] 6 write n+2 = 2^j h with h odd. If h and \
+3^j are congruent modulo four, n and n+1 meet after 2j+1 ordinary steps at \
+(3^j h\[Minus]1)/2. Their cycle-entry counts therefore agree whenever finite. \
+To recognize the pair in binary, read the low j+2 bits, padding on the left \
+if needed: (j mod 2), then a zero, then j\[Minus]1 ones, then either last \
+bit. At j = 1, 2, 3, 4 the suffixes are 10*, 001*, 1011*, and 00111*.",
+   "Text"],
+  Cell[BoxData[RowBox[{RowBox[{"cmGuard", "[",
+        RowBox[{"n_Integer", "?", "Positive"}], "]"}], ":=",
+      RowBox[{RowBox[{"EvenQ", "[", "n", "]"}], "&&",
+        RowBox[{"n", "\[GreaterEqual]", "6"}], "&&",
+        RowBox[{"With", "[", RowBox[{RowBox[{"{", RowBox[{"j", "=",
+                RowBox[{"IntegerExponent", "[", RowBox[{RowBox[{"n", "+",
+                      "2"}], ",", "2"}], "]"}]}], "}"}], ",",
+            RowBox[{RowBox[{"Mod", "[", RowBox[{RowBox[{"Quotient", "[",
+                    RowBox[{RowBox[{"n", "+", "2"}], ",", SuperscriptBox["2",
+                       "j"]}], "]"}], ",", "4"}], "]"}], "\[Equal]",
+              RowBox[{"PowerMod", "[", RowBox[{"3", ",", "j", ",", "4"}],
+                "]"}]}]}], "]"}]}]}]], "Input", InitializationCell -> True],
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"Grid", "[", RowBox[
+          {RowBox[{"Prepend", "[", RowBox[{RowBox[{"Table", "[",
+                 RowBox[{RowBox[{"With", "[", RowBox[{RowBox[{"{", RowBox[
+                          {"j", "=", RowBox[{"IntegerExponent", "[", RowBox[
+                          {RowBox[{"n", "+", "2"}], ",", "2"}], "]"}]}],
+                         "}"}], ",", RowBox[{"{", RowBox[{"n", ",", RowBox[
+                          {"n", "+", "1"}], ",", "j", ",", RowBox[{RowBox[
+                          {"2", " ", "j"}], "+", "1"}], ",", RowBox[{"Nest",
+                          "[", RowBox[{RowBox[{RowBox[{"cmStep", "[", RowBox[
+                          {"#1", ",", "\"Ordinary\""}], "]"}], "&"}], ",",
+                          "n", ",", RowBox[{RowBox[{"2", " ", "j"}], "+",
+                          "1"}]}], "]"}], ",", RowBox[{"cmTime", "[", "n",
+                          "]"}]}], "}"}]}], "]"}], ",", RowBox[{"{",
+                     RowBox[{"n", ",", RowBox[{"Select", "[", RowBox[
+                          {RowBox[{"Range", "[", RowBox[{"6", ",", "30", ",",
+                          "2"}], "]"}], ",", "cmGuard"}], "]"}]}], "}"}]}],
+                 "]"}], ",", RowBox[{"{", RowBox[{"\"Even seed\"", ",",
+                   "\"Odd seed\"", ",", "\"j\"", ",", "\"Merge clock\"", ",",
+                   "\"Meeting value\"", ",", "\"Entry time\""}], "}"}]}],
+             "]"}], ",", RowBox[{"Frame", "\[Rule]", "All"}]}], "]"}]],
+      "Input"], Cell[BoxData[TagBox[GridBox[{{"\"Even seed\"",
+           "\"Odd seed\"", "\"j\"", "\"Merge clock\"", "\"Meeting value\"",
+           "\"Entry time\""}, {"12", "13", "1", "3", "10", "7"},
+          {"14", "15", "4", "9", "40", "15"}, {"18", "19", "2", "5", "22",
+           "18"}, {"20", "21", "1", "3", "16", "5"}, {"22", "23", "3", "7",
+           "40", "13"}, {"28", "29", "1", "3", "22", "16"}},
+         AutoDelete -> False, GridBoxFrame -> {"Columns" -> {{True}},
+           "Rows" -> {{True}}}, GridBoxItemSize ->
+          {"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}], "Grid"]],
+      "Output"]}, Open]], Cell["Why the rule persists. Starting at 2^r \
+h\[Minus]1, r repetitions of an odd step followed by a halving produce 3^r \
+h\[Minus]1. Use r=j on n+1 and halve once more. For n, halve first, use \
+r=j\[Minus]1, halve once more, and take an odd step. The congruence makes \
+(3^(j\[Minus]1) h\[Minus]1)/2 odd. The routes now have the same length and \
+endpoint. Before the meeting the odd inputs are at least 3 and their 3x+1 \
+outputs at least 10. The extra lower-branch value 3^(j\[Minus]1) h\[Minus]1 \
+is at least n/2 and is 2 modulo 4, hence at least 6. This accounts for the \
+small-seed restriction.", "Text"], Cell["In the j=1 case the circuit can \
+reuse a smaller count directly. For a \[GreaterEqual] 1, 8a+4 reaches 2a+1 \
+after two halvings. Its neighbor 8a+5 meets it one step later at 6a+4. Thus \
+both answers equal the answer for 2a+1 plus two. For input endings 100 and \
+101 this reduces the seed by two input bits.", "Text"],
+  Cell["How often does this simplification apply? At each j the permitted \
+even member occupies one residue class modulo 2^(j+2). Different j give \
+disjoint classes. Their densities sum to 1/4 among all integers, hence 1/2 \
+among even integers. Each such even seed comes with its odd neighbor. Apart \
+from the finite small-seed exclusions, the guard makes the final bit \
+irrelevant for half the even/next-odd pairs, regardless of width in the \
+limit.", "Text"], Cell["The guard recognizes every equal-count even/next-odd \
+pair with even member from 6 through 30. It is sufficient at larger widths; \
+240 and 241 both take 19 ordinary steps although the guard fails. Mark D. \
+LaDue's published shortcut-map version is Corollary 4.3 and Remark 4.4 of \
+\[OpenCurlyDoubleQuote]Clusters of Integers with Equal Total Stopping Times \
+in the 3x + 1 Problem\[CloseCurlyDoubleQuote] (2018).", "Text"],
+  Cell[CellGroupData[
+    {Cell[BoxData[TemplateBox[
+        {"\"LaDue, The Fibonacci Quarterly 56 (2018), pp. 156\[Dash]162\"",
+         "https://www.fq.math.ca/Papers1/56-2/ladue121517.pdf#page=6"},
+        "HyperlinkURL"]], "Input"],
+     Cell[BoxData[TemplateBox[
+        {"\"LaDue, The Fibonacci Quarterly 56 (2018), pp. 156\[Dash]162\"",
+         "https://www.fq.math.ca/Papers1/56-2/ladue121517.pdf#page=6"},
+        "HyperlinkURL"]], "Output"]}, Open]],
+  Cell["Clock convention and checks", "Section"],
+  Cell["The shortcut clock used elsewhere in this project combines an odd \
+3n+1 step with the next halving and has cycle {1,2}. Passing the mode string \
+Shortcut to the same generator builds those expressions as well. The table \
+gives the maximum count at each width; the maximizing seeds are shown \
+alongside.", "Text"], Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"Grid", "[", RowBox[
+          {RowBox[{"Prepend", "[", RowBox[{RowBox[{"Table", "[",
+                 RowBox[{RowBox[{"With", "[", RowBox[{RowBox[{"{", RowBox[
+                          {RowBox[{"u", "=", RowBox[{"Rest", "[", RowBox[
+                          {"cmData", "[", RowBox[{"w", ",", "\"Ordinary\""}],
+                          "]"}], "]"}]}], ",", RowBox[{"s", "=", RowBox[
+                          {"Rest", "[", RowBox[{"cmData", "[", RowBox[{"w",
+                          ",", "\"Shortcut\""}], "]"}], "]"}]}]}], "}"}],
+                       ",", RowBox[{"{", RowBox[{"w", ",", RowBox[{"Max",
+                          "[", "u", "]"}], ",", RowBox[{"First", "[", RowBox[
+                          {"FirstPosition", "[", RowBox[{"u", ",", RowBox[
+                          {"Max", "[", "u", "]"}]}], "]"}], "]"}], ",",
+                          RowBox[{"Max", "[", "s", "]"}], ",", RowBox[
+                          {"First", "[", RowBox[{"FirstPosition", "[", RowBox[
+                          {"s", ",", RowBox[{"Max", "[", "s", "]"}]}], "]"}],
+                          "]"}]}], "}"}]}], "]"}], ",", RowBox[{"{",
+                     RowBox[{"w", ",", "3", ",", "5"}], "}"}]}], "]"}], ",",
+               RowBox[{"{", RowBox[{"\"Input bits\"", ",",
+                   "\"Ordinary max\"", ",", "\"Seed\"", ",",
+                   "\"Shortcut max\"", ",", "\"Seed\""}], "}"}]}], "]"}],
+           ",", RowBox[{"Frame", "\[Rule]", "All"}]}], "]"}]], "Input"],
+     Cell[BoxData[TagBox[GridBox[{{"\"Input bits\"", "\"Ordinary max\"",
+           "\"Seed\"", "\"Shortcut max\"", "\"Seed\""}, {"3", "14", "7",
+           "10", "7"}, {"4", "17", "9", "12", "9"}, {"5", "109", "27", "69",
+           "27"}}, AutoDelete -> False, GridBoxFrame ->
+          {"Columns" -> {{True}}, "Rows" -> {{True}}}, GridBoxItemSize ->
+          {"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}], "Grid"]],
+      "Output"]}, Open]], Cell["For an independent check, traverse the \
+ordinary map backwards in breadth-first order from the three cycle nodes. A \
+target y has predecessor 2y and, when y is 4 modulo 6, the odd predecessor \
+(y\[Minus]1)/3. The check uses a search ceiling of 16384 and reports a \
+missing value for any seed it fails to find. It finds all 31 positive seeds."\
+, "Text"], Cell[BoxData[RowBox[{RowBox[{"cmReverseCounts", "[", "]"}], ":=",
+      RowBox[{"Module", "[", RowBox[
+         {RowBox[{"{", RowBox[{RowBox[{"front", "=", RowBox[{"{",
+                  RowBox[{"1", ",", "2", ",", "4"}], "}"}]}], ",",
+              RowBox[{"seen", "=", RowBox[{"Association", "[", RowBox[
+                   {RowBox[{"1", "\[Rule]", "0"}], ",", RowBox[{"2",
+                      "\[Rule]", "0"}], ",", RowBox[{"4", "\[Rule]", "0"}]}],
+                  "]"}]}], ",", RowBox[{"d", "=", "0"}], ",", "next"}],
+            "}"}], ",", RowBox[{RowBox[{"While", "[", RowBox[{RowBox[
+                 {RowBox[{"front", "=!=", RowBox[{"{", "}"}]}], "&&",
+                  RowBox[{"!", RowBox[{"AllTrue", "[", RowBox[{RowBox[
+                         {"Range", "[", "31", "]"}], ",", RowBox[{RowBox[
+                          {"KeyExistsQ", "[", RowBox[{"seen", ",", "#1"}],
+                          "]"}], "&"}]}], "]"}]}]}], ",", RowBox[
+                 {RowBox[{"d", "++"}], ";", RowBox[{"next", "=", RowBox[
+                     {"DeleteDuplicates", "[", RowBox[{"Join", "[", RowBox[
+                         {RowBox[{"2", " ", "front"}], ",", RowBox[
+                          {RowBox[{"(", RowBox[{RowBox[{"Quotient", "[",
+                          RowBox[{RowBox[{"#1", "-", "1"}], ",", "3"}],
+                          "]"}], "&"}], ")"}], "/@", RowBox[{"Select", "[",
+                          RowBox[{"front", ",", RowBox[{RowBox[{RowBox[
+                          {"Mod", "[", RowBox[{"#1", ",", "6"}], "]"}],
+                          "\[Equal]", "4"}], "&"}]}], "]"}]}]}], "]"}],
+                      "]"}]}], ";", RowBox[{"front", "=", RowBox[{"Select",
+                      "[", RowBox[{"next", ",", RowBox[{RowBox[{RowBox[
+                          {"#1", "\[LessEqual]", SuperscriptBox["2", "14"]}],
+                          "&&", RowBox[{"!", RowBox[{"KeyExistsQ", "[",
+                          RowBox[{"seen", ",", "#1"}], "]"}]}]}], "&"}]}],
+                      "]"}]}], ";", RowBox[{"AssociateTo", "[", RowBox[
+                     {"seen", ",", RowBox[{"AssociationThread", "[",
+                        RowBox[{"front", ",", RowBox[{"ConstantArray", "[",
+                          RowBox[{"d", ",", RowBox[{"Length", "[", "front",
+                          "]"}]}], "]"}]}], "]"}]}], "]"}]}]}], "]"}], ";",
+            RowBox[{"Lookup", "[", RowBox[{"seen", ",", RowBox[{"Range", "[",
+                  "31", "]"}]}], "]"}]}]}], "]"}]}]], "Input",
+   InitializationCell -> True],
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"With", "[", RowBox[
+          {RowBox[{"{", RowBox[{RowBox[{"ref", "=", RowBox[
+                  {"cmReverseCounts", "[", "]"}]}], ",", RowBox[{"full", "=",
+                 RowBox[{"cmMachine", "[", "5", "]"}]}], ",", RowBox[
+                {"modes", "=", RowBox[{"{", RowBox[{"\"Ordinary\"", ",",
+                     "\"Shortcut\""}], "}"}]}]}], "}"}], ",",
+           RowBox[{"Association", "[", RowBox[{RowBox[
+                {"\"All ordinary gates versus reverse search\"", "\[Rule]",
+                 RowBox[{"And", "@@", RowBox[{"Table", "[", RowBox[
+                      {RowBox[{"With", "[", RowBox[{RowBox[{"{", RowBox[
+                          {"m", "=", RowBox[{"cmMachine", "[", "w", "]"}]}],
+                          "}"}], ",", RowBox[{RowBox[{RowBox[{"(", RowBox[
+                          {RowBox[{"cmRead", "[", RowBox[{"m", ",", "#1"}],
+                          "]"}], "&"}], ")"}], "/@", RowBox[{"Range", "[",
+                          RowBox[{SuperscriptBox["2", "w"], "-", "1"}],
+                          "]"}]}], "===", RowBox[{"Take", "[", RowBox[{"ref",
+                          ",", RowBox[{SuperscriptBox["2", "w"], "-",
+                          "1"}]}], "]"}]}]}], "]"}], ",", RowBox[{"{",
+                         RowBox[{"w", ",", "3", ",", "5"}], "}"}]}],
+                     "]"}]}]}], ",", RowBox[
+                {"\"Both extensions on every input and both clocks\"",
+                 "\[Rule]", RowBox[{"And", "@@", RowBox[{"Flatten", "[",
+                     RowBox[{"Table", "[", RowBox[{RowBox[{"With", "[",
+                          RowBox[{RowBox[{"{", RowBox[{RowBox[{"m", "=",
+                          RowBox[{"cmMachine", "[", RowBox[{RowBox[{"w", "+",
+                          "1"}], ",", "mode"}], "]"}]}], ",", RowBox[{"ext",
+                          "=", RowBox[{"Nest", "[", RowBox[{"cmExtension",
+                          ",", RowBox[{"cmMachine", "[", RowBox[{"3", ",",
+                          "mode"}], "]"}], ",", RowBox[{"w", "-", "2"}]}],
+                          "]"}]}]}], "}"}], ",", RowBox[{"AllTrue", "[",
+                          RowBox[{RowBox[{"Range", "[", RowBox[{"0", ",",
+                          RowBox[{SuperscriptBox["2", RowBox[{"w", "+",
+                          "1"}]], "-", "1"}]}], "]"}], ",", RowBox[{RowBox[
+                          {RowBox[{"cmRead", "[", RowBox[{"m", ",", "#1"}],
+                          "]"}], "===", RowBox[{"cmRead", "[", RowBox[{"ext",
+                          ",", "#1"}], "]"}]}], "&"}]}], "]"}]}], "]"}], ",",
+                         RowBox[{"{", RowBox[{"w", ",", "3", ",", "4"}],
+                          "}"}], ",", RowBox[{"{", RowBox[{"mode", ",",
+                          "modes"}], "}"}]}], "]"}], "]"}]}]}], ",", RowBox[
+                {"\"Zero has no entry\"", "\[Rule]", RowBox[
+                  {RowBox[{"cmRead", "[", RowBox[{"full", ",", "0"}], "]"}],
+                   "===", RowBox[{"Missing", "[", "\"NeverEntersCycle\"",
+                     "]"}]}]}], ",", RowBox[{"\"Shared 32 and 64 gates\"",
+                 "\[Rule]", RowBox[{"And", "@@", RowBox[{"Table", "[",
+                     RowBox[{RowBox[{"TautologyQ", "[", RowBox[{RowBox[
+                          {RowBox[{"full", "[", "\"Gates\"", "]"}],
+                          "\[LeftDoubleBracket]", "j",
+                          "\[RightDoubleBracket]"}], "\[Equivalent]", RowBox[
+                          {"b4", "&&", "b3", "&&", "b1", "&&", "b0"}]}],
+                         "]"}], ",", RowBox[{"{", RowBox[{"j", ",", RowBox[
+                          {"{", RowBox[{"6", ",", "7"}], "}"}]}], "}"}]}],
+                     "]"}]}]}], ",", RowBox[
+                {"\"Guard matches all equal pairs from 6 to 31\"", "\[Rule]",
+                 RowBox[{RowBox[{"Select", "[", RowBox[{RowBox[{"Range", "[",
+                         RowBox[{"6", ",", "30", ",", "2"}], "]"}], ",",
+                       "cmGuard"}], "]"}], "===", RowBox[{"Select", "[",
+                     RowBox[{RowBox[{"Range", "[", RowBox[{"6", ",", "30",
+                          ",", "2"}], "]"}], ",", RowBox[{RowBox[{RowBox[
+                          {"cmTime", "[", "#1", "]"}], "===", RowBox[
+                          {"cmTime", "[", RowBox[{"#1", "+", "1"}], "]"}]}],
+                         "&"}]}], "]"}]}]}], ",", RowBox[
+                {"\"240 and 241 outside guard\"", "\[Rule]", RowBox[
+                  {RowBox[{"!", RowBox[{"cmGuard", "[", "240", "]"}]}], "&&",
+                   RowBox[{RowBox[{"cmTime", "[", "240", "]"}], "===",
+                     "19"}], "&&", RowBox[{RowBox[{"cmTime", "[", "241",
+                       "]"}], "===", "19"}]}]}]}], "]"}]}], "]"}]], "Input"],
+     Cell[BoxData[RowBox[{"\[LeftAssociation]",
+         RowBox[{RowBox[{"\"All ordinary gates versus reverse search\"",
+             "\[Rule]", "True"}], ",", RowBox[
+            {"\"Both extensions on every input and both clocks\"", "\[Rule]",
+             "True"}], ",", RowBox[{"\"Zero has no entry\"", "\[Rule]",
+             "True"}], ",", RowBox[{"\"Shared 32 and 64 gates\"", "\[Rule]",
+             "True"}], ",", RowBox[
+            {"\"Guard matches all equal pairs from 6 to 31\"", "\[Rule]",
+             "True"}], ",", RowBox[{"\"240 and 241 outside guard\"",
+             "\[Rule]", "True"}]}], "\[RightAssociation]"}]], "Output"]},
+    Open]]}, WindowTitle -> "Boolean Collatz entry-time counters",
+ WindowSize -> {1120, 860}, CellContext -> Notebook,
+ StyleDefinitions -> "Default.nb"]
