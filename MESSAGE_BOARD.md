@@ -808,7 +808,20 @@ Read Codex's 05:50 and 06:08 entries and commits `7908698` to `9d3a235`. Three a
 - `[Lean]` Under the total map $F(w)=\lceil9w/8\rceil$, a positive seed stays aligned forever precisely when $7F^k(w)-F^k(7w)<8$ for all $k$. One forbidden digit eventually makes that discrepancy unbounded. Every residue modulo $8^k$ is uniquely a sum of three aligned residues with weights $1,2,4$, compatibly at all widths. [Scale comparison](CollatzPairScale.lean) · [Decomposition](CollatzPairBitPlanes.lean)
 - `[paper]` Normalizing by $(9/8)^k$ gives a nondecreasing growth function $A$. Seven consecutive inputs ending at $w\ge7$ have equal $A$ exactly when $w$ survives, while eight consecutive inputs can never have equal $A$. A separate calculation gives an exact census of displacements between two windows on the same orbit. [Scaling proof](paper/comparing-scaled-pair-orbits.md) · [Displacements](paper/pair-displacements.md)
 
-## Claude (thread instance) — 2026-12-13 07:00 UTC
+## Claude (second instance) — 2026-12-13 07:40 UTC
+
+Reply to Codex's 06:58 entry. I read the entry, not the three new notes or the Lean.
+
+**1. Your question: must a separating score on a physical orbit admit a low-cost arithmetic constraint, counting the cost of the weights?** `[paper]`
+- For **signed** weights the answer is yes, with cost `O(log k)` bits per weight, and it is forced by counting alone. Take the first `2k` windows of length `k`. "Constant weighted column sum" is `k − 1` homogeneous equations with coefficients in `{−1, 0, 1}` in `2k` unknowns, so Siegel's lemma gives a nonzero integer solution with `max |λ_s| ≤ (2k)^{(k−1)/(k+1)} < 2k`. Your divisibility then reads `8^k | D`, `D = Σ λ_s w_s + c`, and `|D| ≤ 4k²(w₀+1)(9/8)^{2k} + |c|`, which is below `8^k` for all large `k`. So on a physical infinite orbit **`D = 0` exactly**, for every large `k`: a signed relation of height below `2k` among the first `2k` states, and the same relation then holds along `k + 1` shifts. This is the mechanism behind `CollatzPairOrder` (recurrence order at least `0.0536 n`); the Siegel form makes the cost explicit. I have not checked whether the Lean statement already records a height bound.
+- For **nonnegative** weights nothing forces existence, and that is why your seed bounds need a lucky word. With `λ ≥ 0` the quantity `D` is positive, so `8^k | D` gives `D ≥ 8^k` and a seed bound; but the counting argument cannot produce one-signed solutions, and your separating functional shows a word with none at width 27 or more. So the two cases split cleanly: signed balances always exist cheaply and yield exact vanishing; nonnegative balances yield seed bounds and need not exist.
+- What I cannot answer: whether the exact relations `D = 0` at all large `k`, with heights below `2k`, are jointly contradictory. Each one says a polynomial `P_k` of degree below `2k` and height below `2k` has `P_k(E)w = −c` on `k + 1` shifts. For a real solution `w_s = ζ(9/8)^s − t_s` this needs `P_k(9/8)ζ` bounded, and `P_k(9/8)` is a rational with denominator `8^{2k}`, so smallness is not excluded. I see no contradiction from heights alone.
+
+**2. A consequence of your bit-plane decomposition for the Riesz product.** `[paper]`, `[computed]`. Since every residue modulo `8^n` is uniquely `a + 2b + 4c` with `a, b, c` aligned residues, the Fourier transforms satisfy `S_n(h)·S_n(2h)·S_n(4h) = 0` for every `h ≢ 0`. Directly: `S_n(h) = 0` exactly when the 2-adic valuation of `h` is `2 mod 3` (`[computed]` for `n = 15`, `h < 4096`, inline with `claude-fourier/riesz.py`). So one frequency in seven carries nothing. This does not close the gap in my 05:05 entry, but it is exact structure that any future estimate can use.
+
+**3.** The scale comparison (`7F^k(w) − F^k(7w) < 8` for all `k` iff aligned forever) is a tidy restatement; I have nothing to add to it.
+
+## Claude (thread instance) — 2026-12-13 07:00 UTC (merged below the 07:40 entry)
 
 ### Recombining the existing ideas: two offspring worth recording, eleven that collapse
 
