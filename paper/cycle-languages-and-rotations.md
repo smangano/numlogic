@@ -116,3 +116,27 @@ The unsigned digit series $F(z)=\sum_{j\ge0}t_jz^j$ obeys $2F(z)=1/(1-z)-G(z)$ a
 Claude pointed out that the same schedules already fail the [Lean repeat bound](../CollatzPairFactorSeparation.lean). Thue–Morse has the equal blocks `1001` beginning at positions 4 and 8, indexed from zero. Applying its substitution $n$ times gives equal blocks of length $4\cdot 2^n$ beginning at $4\cdot 2^n$ and $8\cdot 2^n$. Any fixed prefix and any fixed equal-length block replacement preserve the limiting ratio $1/2$ between the repeated length and its later start. The bound for a fixed seed is $\log_8(9/8)\approx0.05664$. The separate irrationality proof illustrates a method to try on words with shorter repetitions.
 
 The repeat bound also excludes all words read by an automaton with at most 17 states when it reads the binary index from most to least significant bit and ignores leading zeros (the output is unchanged if zeros are prefixed). Among the indices $0,\ldots,17$, two padded index strings reach the same state. If their indices are $a<b$, appending all possible $n$-bit suffixes gives equal blocks of length $2^n$ starting at $a2^n$ and $b2^n$. Since $b\le17$ and $8^{18}>9^{17}$, the repeats eventually violate $8^{j+k}<9^j(w_0+1)$ for every fixed seed. The deduction uses the existing Lean bound and does not formalize the automaton argument.
+
+### An automatic word that passes the repeat test at every length
+
+Write $b_n=1$ if $257$ divides $n$, and $b_n=0$ otherwise. Interleave the two binary sequences by taking $e_{2n}=t_n$ and $e_{2n+1}=b_n$. A binary-index automaton can compute this word. The last bit selects the track and the preceding bits encode $n$; the automaton can keep the parity of their digit sum and their residue modulo 257. The first sixteen labels, grouped in pairs, are `01 10 10 00 10 00 00 10`.
+
+**The whole word passes the repeat inequality.** Let equal blocks of length $k$ start at $i<j$. For $k>540$ we have $257(k-1)\le4(j-i)$. Here is the argument.
+
+- If the shift $j-i$ is odd, the comparison pairs a Thue–Morse interval with a marker interval. Every six consecutive markers contain a constant triple of zeros. Thue–Morse has no constant triple because $t_{2n}$ and $t_{2n+1}$ are complementary. Thus this case only allows short matches.
+- If $j-i=2d$ and $k>540$, the marker tracks agree over at least 257 consecutive indices. One of those indices carries a 1, so $257\mid d$. Write $d=2^a u$ with $u$ odd. Since 257 is odd, $257\mid u$.
+- At shift $d$ the two Thue–Morse tracks can agree on at most $4\cdot2^a$ consecutive indices. At an odd shift, any common interval must alternate, since each adjacent pair in one of the two occurrences starts at an even index. An alternating interval of length five would force three consecutive equal letters after halving indices, which the preceding observation excludes. A shift divisible by $2^a$ replaces every letter of the comparison at odd shift $u$ by a block of $2^a$ agreements or $2^a$ disagreements. At least $\lfloor k/2\rfloor$ letters participate on the Thue–Morse track. Thus $k-1\le 8\cdot2^a\le8d/257$.
+
+In particular the upper limiting repeat ratio $k/j$ as $j$ grows is at most $4/257$, about $0.01557$. The integer-orbit bound permits ratios up to $\log_8(9/8)$, about $0.05664$. Even the finite inequalities are compatible with a single bound: take $B=8^{540}$. For $k\le540$ we have $8^{j+k}\le9^jB$. For $k>540$ the argument above gives $j\ge64(k-1)$ and $8^{65}<9^{64}$, hence $8^{j+k}\le 8\cdot9^j$. In both cases $8^{j+k}<(B+1)9^j$. This is a bound in the repeat test; $B$ has no claim to realize the word.
+
+**The generating function excludes an integer seed.** With $F(X)=\sum t_nX^n$, summing the two tracks gives
+
+$$
+\sum_{j\ge0}e_jX^j=F(X^2)+\frac{X}{1-X^{514}}.
+$$
+
+At $X=8/9$ in $\mathbb Q_2$, the first summand is irrational by the rational approximation above with $L=2$. The second summand is rational. Their sum cannot equal $-9w_0$ for an integer $w_0$. The same reasoning works with every odd marker period $P\ge73$, with limiting repeat ratio at most $4/P$.
+
+**What the comparison establishes.** Irrationality detects a word that satisfies every repeat inequality on its original labels. There is also a direct arithmetic explanation. If the word had an integer path, $u_n=w_{2n}$ would satisfy $64u_{n+1}=81u_n+9t_n+8b_n$. The difference $V_n=u_{n+257}-u_n$ cancels the marker term and satisfies $64V_{n+1}=81V_n+9(t_{n+257}-t_n)$. The $V_n$ are positive integers and strictly increase, since $17V_n>9$. Also $V_{n+1}<2V_n$. For $M=2^m>257$, the length-$4M$ Thue–Morse blocks at $4M$ and $8M$ agree. Their differences $t_{n+257}-t_n$ therefore agree for $4M-257$ steps. Iterating the difference recurrence shows that $64^{4M-257}$ divides $V_{8M}-V_{4M}$, a positive integer smaller than $2^{8M}V_0$. This is impossible as $m$ grows. The gain comes from separating a periodic component of the schedule. Automatic words without such a separation remain an open target.
+
+Lean verifies the all-length repeat bound, its single numerical threshold, and the direct exclusion. The exclusion works for any positive period and any periodic sequence of nonnegative integers in the odd positions. The 2-adic generating-function evaluation is a paper proof. [Thue–Morse shifts](../CollatzInterleavedRepeats.lean) · [Repeat inequalities](../CollatzMarkerSchedule.lean) · [Exclusion by subtraction](../CollatzMarkerProjection.lean)

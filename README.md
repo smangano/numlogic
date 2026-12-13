@@ -296,6 +296,8 @@ For a single 1, let $S\subseteq\{0,\ldots,m\}$ be the offsets where it produces 
 
 **A comparison with rational-base numeration.** Equal length-$k$ label blocks starting at $i<j$ imply $8^k\mid w_j-w_i$. Growth then gives $8^{k+j}<(w_0+1)9^j$. For an infinite aligned path this implies at least $17.65k-O_{w_0}(1)$ distinct length-$k$ blocks. This asymptotic bound is the base-$9/8$ case of Dubickas's Theorem 3. The finite Lean result also excludes a specific form of recursive construction: if a prefix of $6L$ labels is tiled from the start by two words of lengths at most $L$, one of length $L$, then $(8^6/9^5)^L<w_0+1$. In this statement the tile covering the end of the prefix may extend beyond it. A fixed positive seed therefore cannot sustain such tilings with arbitrarily large $L$. [Finite factor and tiling proofs](CollatzPairFactorSeparation.lean) · [Dubickas's bound, restated in equation (1.3) by Andrieu, Eliahou and Vivion](https://arxiv.org/html/2510.11723#S1)
 
+A specific automatic label word passes this repeat inequality at every length. Its even positions carry the Thue–Morse digits and its odd positions mark the multiples of 257 in a second sequence. Its 2-adic generating function rules out an integer seed. Lean verifies the repeat inequality and a second proof of exclusion that cancels the periodic sequence by subtraction. [Word, proofs, and scope](paper/cycle-languages-and-rotations.md#an-automatic-word-that-passes-the-repeat-test-at-every-length)
+
 ### What a sublinear recurrence bound would prove
 
 Let $L(n)$ denote the **least** order of a homogeneous rational recurrence valid on the first $n$ terms of $b$. Coefficients can vary with $n$. For each seed of either map [Lean proves the equivalence](CollatzOrderDichotomy.lean)
@@ -574,6 +576,9 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 | [CollatzAlternatingValuation.lean](CollatzAlternatingValuation.lean) | Computes the exact alternating double-step count and separates the counts of prescribed ternary suffixes. |
 | [CollatzAlternatingRank.lean](CollatzAlternatingRank.lean) | Proves that finite natural matrix upper bounds overestimate the count without limit on some short-lived inputs with a fixed suffix. |
 | [CollatzPairFactorSeparation.lean](CollatzPairFactorSeparation.lean) | Bounds repeated label blocks and prefixes tiled by two words of unequal or equal lengths. |
+| [CollatzInterleavedRepeats.lean](CollatzInterleavedRepeats.lean) | Bounds Thue–Morse matches at every shift and proves the scaled repetitions at positions four and eight times a power of two. |
+| [CollatzMarkerSchedule.lean](CollatzMarkerSchedule.lean) | Interleaves Thue–Morse with a marker of period 257 and proves that all repeated blocks pass the aligned-pair seed inequality with a single bound. |
+| [CollatzMarkerProjection.lean](CollatzMarkerProjection.lean) | Excludes a Thue–Morse sequence interleaved with any periodic sequence of nonnegative integers in the aligned recurrence from a positive seed. |
 | [CollatzGapLanguage.lean](CollatzGapLanguage.lean) | Counts visits on two-gap paths and paths admitted by the paired automaton. |
 | [CollatzBalancedGaps.lean](CollatzBalancedGaps.lean) | Proves a linear seed bound in the multiplier band from one to two and a growing bound in widening bands, allowing repeated states. |
 | [CollatzGapCorrection.lean](CollatzGapCorrection.lean) | Controls additive corrections using sparse visits and a product over distinct odd values. |
@@ -664,6 +669,7 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzPairNo11 CollatzPairNo11Rank CollatzPairNo11Order CollatzPairNo11Certificate \
     CollatzPairLocalRecoding CollatzPairIsolatedPulse CollatzPairRecodingBridge \
     CollatzPairLocalDescent CollatzPairRecodingPast CollatzPairFactorSeparation \
+    CollatzInterleavedRepeats CollatzMarkerSchedule CollatzMarkerProjection \
     CollatzCycleWords CollatzCycleSpacing CollatzCycleSplit CollatzCycleComparators \
     CollatzCycleSyndromes CollatzCycleModuli CollatzCycleHull \
     CollatzAlternatingCertificate CollatzPeriodicCenters CollatzPeriodicDigitRules \
