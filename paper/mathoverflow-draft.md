@@ -24,7 +24,7 @@ For $n\ge m$ one has the trivial bound $N(8^m,n)\le 2^m$, because survival of $m
 $$N(8^m,\,m+k)\le A\,2^{\,m-ck}\qquad\text{for all }1\le k\le\delta m\,?$$
 Is this known, or within reach of current methods for self-similar measures or $\times p,\times q$ problems? A reason why it should be as hard as the conjecture below would also be a useful answer.
 
-**Motivation.** The statement that no positive integer lies in $C$ is the case $p/q=9/8$, $S=\{0,7\}$ of a termination problem of Dubickas and Mossinghoff (*Applications of the 3x+1 problem to Mahler's Z-numbers*, Math. Comp. 78 (2009)); it is of the same type as Mahler's $3/2$ problem, and it arises from the Collatz map by grouping odd steps in pairs. I am **not** asking about that conjecture. The question above only asks that integers which stay close to $C$ slightly longer than the trivial range are rare.
+**Motivation.** The statement that no positive integer lies in $C$ is the case $p/q=9/8$, $S=\{0,7\}$ of a termination problem of Dubickas and Mossinghoff (*Lower bounds for Z-numbers*, Math. Comp. 78 (2009), 1837–1851, §1); it is of the same type as Mahler's $3/2$ problem, and it arises from the Collatz map by grouping odd steps in pairs. I am **not** asking about that conjecture. The question above only asks that integers which stay close to $C$ slightly longer than the trivial range are rare.
 
 **What I know.**
 
