@@ -220,6 +220,12 @@ All five digits now add fixed offsets. Applying the four swap comparisons to the
 
 ### Aligned pairs as a nearest-integer problem
 
+Three other ways to extract order information from this same subsystem are now available.
+
+- Align several windows from **one** trajectory as rows. If the number of ones down each column is a constant $c$ over $k$ columns, then $8^k$ divides the sum of their initial states plus $c$. On the recorded 60-pair orbit, three windows force $w_0\ge584{,}494{,}450$ for more than 13 trillion possible words. The best forward equality or complement comparison of two windows gives $44{,}645{,}918$ on this record. Weights found by lattice reduction give $w_0\ge132{,}524{,}199{,}861{,}298{,}443{,}249$ but select just two 60-letter words. [Proofs and scope](paper/pair-column-balance.md) · [Exact verification](CollatzColumnBalance.py)
+- Compare the full rounding orbit from $w$ with the one from $7w$. Their normalized growth constants obey $A(7w)=7A(w)$ precisely when the original $w>0$ survives all aligned pairs. At scale eight strict separation holds for every positive seed. Every residue modulo $8^k$ decomposes uniquely into three allowed residues with weights $1,2,4$, compatibly at every width. [Scaling and decomposition](paper/comparing-scaled-pair-orbits.md)
+- Knowing the displacement between two states $\ell$ pairs apart determines the intervening pair orders except for an ambiguity between the two constant words. Accounting for $k$ more pairs gives exactly $2^{\ell+k}-1$ possible displacements modulo $(9^\ell-8^\ell)8^k$. [Proof and examples](paper/pair-displacements.md)
+
 Claude proposed the following equivalence in §4 of the [message board](MESSAGE_BOARD.md). Write $\rho=9/8$ and let $\|x\|$ be the distance from $x$ to the nearest integer. **A positive Collatz seed follows aligned pairs forever if and only if there is a real $\eta>0$ such that $\|\eta\rho^n\|\le 1/9$ for every $n\ge0$.** Here the allowed pairs are $(1,2)$ and $(2,1)$, in any order. Lean verifies both directions over the reals. The existence of either witness remains open. [Equivalence and decoder](mathlib/CollatzNearestEquivalence.lean)
 
 The correspondence recovers each state at its original time. Put $x_n=\eta\rho^n$, let $k_n$ be its nearest integer and put $u_n=x_n-k_n$. Then $w_n=\lfloor8x_n\rfloor$. A positive error gives label 0, and a negative error gives label 1. Indeed, $9u_n-8u_{n+1}=8k_{n+1}-9k_n$ is an integer in $\{-1,0,1\}$. A zero preserves the sign. Either nonzero value forces a sign change in a specific direction. An exact integer hit would propagate forever and force a positive integer to be divisible by every power of 8. An error of exactly $\pm1/9$ would force an exact hit at the following step. Thus every error satisfies $0<|u_n|<1/9$. In the forward direction, the intervals $[w_n/\rho^n,(w_n+1)/\rho^n]$ are nested and their lengths tend to zero. Their common point is $8\eta$. [Forward construction and uniqueness](mathlib/CollatzNearestShadow.lean) · [Strict bounds](mathlib/CollatzNearestEquivalence.lean)
@@ -563,6 +569,9 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 | [CollatzBalancedPairs.lean](CollatzBalancedPairs.lean) | Realizes a two-digit base-9/8 rule on both maps and proves uniqueness of sums of up to seven terms on an infinite path. |
 | [CollatzPairDigits.lean](CollatzPairDigits.lean) | Tests the next pair in ternary and the previous pair in binary. Verifies the update on appending a digit group. |
 | [CollatzPairWindows.lean](CollatzPairWindows.lean) | Classifies every mixed past and future window, proves conservation of its quotient and shows that the two extensions commute. |
+| [CollatzPairScale.lean](CollatzPairScale.lean) | Compares two rounding orbits at scale seven and proves that $w$ and $7w$ both survive $k$ pairs exactly when $8^k$ divides $w$. |
+| [CollatzPairBitPlanes.lean](CollatzPairBitPlanes.lean) | Decomposes every residue into three weighted aligned-pair residues and proves uniqueness and consistency at shorter widths. |
+| [CollatzPairColumnBalance.lean](CollatzPairColumnBalance.lean) | Proves the constant-column divisibility test for any list of windows and verifies the three-window and weighted seed bounds. |
 | [CollatzPairCarry.lean](CollatzPairCarry.lean) | Computes the same signed carry from either end of a Boolean word and identifies the two rounding remainders with actual digits. |
 | [CollatzPairPascal.lean](CollatzPairPascal.lean) | Characterizes fixed positive seeds by five eventual Pascal identities and proves a wider region of agreement on a physical path. |
 | [CollatzPairGap.lean](CollatzPairGap.lean) | Transports signed comparisons along a path and proves an integer lower bound for every polynomial positive at 9/8. |
@@ -679,6 +688,7 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzBitRealize CollatzIntegerRigidity CollatzOrderBounds CollatzOrderExamples \
     CollatzSparseEvens CollatzBalancedPairs \
     CollatzPairDigits CollatzPairWindows CollatzPairCarry CollatzPairPascal \
+    CollatzPairScale CollatzPairBitPlanes CollatzPairColumnBalance \
     CollatzPairGap CollatzPairCertificate CollatzPairOrder CollatzPairTests \
     CollatzPairNo11 CollatzPairNo11Rank CollatzPairNo11Order CollatzPairNo11Certificate \
     CollatzPairLocalRecoding CollatzPairIsolatedPulse CollatzPairRecodingBridge \
@@ -771,5 +781,8 @@ The Python scripts use the standard library. For example, `python3 -B CollatzPar
 | [CollatzOrderChecks.py](CollatzOrderChecks.py) | Computes exact rational recurrence orders with integer arithmetic, checks the first-entry formula and tests delayed failures of the Boolean constraint. |
 | [CollatzGrowthChecks.py](CollatzGrowthChecks.py) | Checks the weighted and shifted identities on both machines, certifies Hankel ranks for seed 27 modulo 1009 and constructs all 4,096 words of 12 aligned gap pairs. |
 | [CollatzPairChecks.py](CollatzPairChecks.py) | Checks all carry triangles through 11 pairs, reproduces the three-comparison bound and computes the least inputs for 21, 30 and 40 pairs in two ways. |
+| [CollatzColumnBalance.py](CollatzColumnBalance.py) | Searches every pair, triple, and quadruple of distinct starts in a recorded aligned-pair word and verifies each strongest bound against the integer orbit. |
+| [CollatzColumnBalanceSearch.py](CollatzColumnBalanceSearch.py) | Uses lattice reduction and integer optimization to discover nonnegative window weights. Requires NumPy, SciPy, and SymPy. |
+| [CollatzColumnBalanceBreadth.py](CollatzColumnBalanceBreadth.py) | Counts how many distinct words satisfy the weighted tests and checks the scope of the resulting bounds. Requires SymPy. |
 | [CollatzNearbyChecks.py](CollatzNearbyChecks.py) | Run `python3 -B CollatzNearbyChecks.py` to reproduce both million-input scans and the first six predicted five-cycles. |
 | [CollatzRefinementCertificates.csv](CollatzRefinementCertificates.csv) | Saved table of 810 refinement certificates with parameters, source and target values, parity words, and affine offsets. |
