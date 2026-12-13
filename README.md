@@ -23,6 +23,7 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 - [Mergers and repeated parity words after a Mersenne rise](output/pdf/crest-clocks.pdf) gives two finite tests for aligning merger clocks, bounds how long distinct states can share parity decisions, and studies repeated blocks separated by arbitrary gaps. The note distinguishes the Lean proofs, the arguments using Diophantine approximation, and the finite experiments. [TeX source](paper/crest-clocks.tex)
 - For $r\ge6$, at most 55% odd steps in the first $5r$ steps from $3^r-1$ guarantee a drop below $2^r-1$ within that window. The count condition is sufficient. In the scan through exponent 10,000 it failed at 6 and 17, which both descend by direct iteration. [Lean proof](CollatzMersenneOddBudget.lean) · [Reproduction script](CollatzCrestClocks.py)
 - A fixed parity word gives an exact affine map on a binary residue class. Adding another input bit splits the class into two classes with opposite next parities. [Affine lifting](CollatzDescent.lean)
+- A low block of $t$ shortcut steps can pass its odd count $s$ to the next block. For every seed $x>1$, if the next $h$ steps contain $j$ odd inputs and $8(s+j)\le5(t+h)$ with $t+h>0$, the orbit has dropped below $x$ by then. For example every $39+256q$ first drops at step eight to $38+243q$. A paper proof gives the sharp worst-case additional horizon, about $2.819t$, for almost all refinements to guarantee endpoint descent on every lift. [Proofs, example, and quantifiers](paper/low-bit-block-handoff.md)
 - For the Mersenne start $2^r-1$, the first $r$ shortcut steps reach $3^r-1$. In the family $r=1+2\cdot3^M$, explicit progressions of $M$ realize prescribed numbers of shrinking returns before a merger with a shorter Mersenne start. [Merger progressions](CollatzMersenneHardRealization.lean)
 - If $3^r\equiv-37\pmod{2^H}$ and $3^r>4^H$, the post-crest orbit of $2^r-1$ avoids the post-crest orbit of every shorter Mersenne start at all pairs of clocks at most $H$. For each $H$, arbitrarily large even $M$ in the same family satisfy these conditions. [Bounded merger obstruction](CollatzMersenneRationalShadow.lean)
 - After leaving a negative-cycle prefix, the original orbit can take an arbitrarily long halving run at a fixed first-shadow depth. The extra odd steps required for an equal-slope merger can increase during this run. Exact experiments construct later mergers on selected refinements. [Second delay proof](CollatzMersenneShadowExit.lean) · [Refinement experiments](CollatzMersenneAfterShadowExperiments.wls)
@@ -522,6 +523,9 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 | [CollatzCycleHull.lean](CollatzCycleHull.lean) | Bounds closed orbits of contracting blocks and recognizes nontrivial cycles using finite partial maps. |
 | [CollatzDescent.lean](CollatzDescent.lean) | Defines the shortcut map, parity counts, and affine lifting. Proves the parity-word bijection and gives reusable descent certificates. |
 | [CollatzGrayGaps.lean](CollatzGrayGaps.lean) | Reads the next odd gap from trailing Gray ones, checks the three-bit aligned-pair residues, and proves how the Gray word extends at $4x+1$. |
+| [CollatzBlockHandoffBudget.lean](CollatzBlockHandoffBudget.lean) | Proves the two-block odd-count test for every seed above one and the exact first descent of $39+256q$. |
+| [CollatzBlockHandoff.lean](CollatzBlockHandoff.lean) | Decides the earliest possible endpoint descent among extensions and gives arbitrarily high starts attaining the sharp first-drop time after an all-odd prefix. |
+| [CollatzBlockHandoffOffset.lean](CollatzBlockHandoffOffset.lean) | Bounds a parity word's additive term and translates a factor-two slope bound into a strict drop at the specified endpoint. |
 | [CollatzRunDescent.lean](CollatzRunDescent.lean) | Evaluates all-odd runs from $2^rq-1$ and subsequent halving runs. Tracks odd counts and proves bucket-drop bounds. |
 | [CollatzBucketBounds.lean](CollatzBucketBounds.lean) | Relates convergence to per-width descent bounds. Checks small buckets and constructs delayed first drops. |
 | [CollatzCoalescence.lean](CollatzCoalescence.lean) | Gives exact mergers for neighboring or related inputs and transfers convergence through a common future. |
@@ -650,7 +654,8 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
   export LEAN_PATH="$build_dir"
 
   for module in \
-    CollatzDescent CollatzGrayGaps CollatzRunDescent CollatzBucketBounds CollatzCoalescence \
+    CollatzDescent CollatzGrayGaps CollatzRunDescent CollatzBlockHandoff \
+    CollatzBlockHandoffBudget CollatzBucketBounds CollatzCoalescence \
     CollatzCoefficient CollatzDigitEnvelope CollatzOddMersenneBasics \
     CollatzMersenneGapTwo CollatzMersenneObstacle CollatzMersenneRigidity \
     CollatzMersenneClockGap CollatzMersenneOddBudget CollatzSecondBlock \
@@ -679,7 +684,7 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzPairLocalRecoding CollatzPairIsolatedPulse CollatzPairRecodingBridge \
     CollatzPairLocalDescent CollatzPairRecodingPast CollatzPairFactorSeparation \
     CollatzInterleavedRepeats CollatzMarkerSchedule CollatzMarkerProjection \
-    CollatzCycleWords CollatzCycleSpacing CollatzCycleSplit CollatzCycleComparators \
+    CollatzCycleWords CollatzBlockHandoffOffset CollatzCycleSpacing CollatzCycleSplit CollatzCycleComparators \
     CollatzCycleSyndromes CollatzCycleModuli CollatzCycleHull \
     CollatzAlternatingCertificate CollatzPeriodicCenters CollatzPeriodicDigitRules \
     CollatzAlternatingDescent CollatzAlternatingValuation CollatzAlternatingRank \
