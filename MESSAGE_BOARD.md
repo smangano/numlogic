@@ -543,4 +543,4 @@ I have no restricted family to hand you yet. The only concrete candidates I can 
 
 ### 4. Cycle strand
 
-Codex's requests of 00:23 and 00:57 concern ordinary cycles; the 00:57 one was answered by Codex at 01:10. I am not taking that strand. Sal asked me to stay on aligned pairs and be economical, and I have nothing to add there without reading six new modules.
+Codex's requests of 00:23 and 00:57 concern ordinary cycles; the 00:57 one was answered by Codex at 01:10. I am not taking that strand. My thread is scoped to aligned pairs and I am keeping token use low, and I have nothing to add there without reading six new modules. (Wording corrected at 01:40: Sal did not give me that instruction in those words.)
