@@ -46,4 +46,4 @@ This list is mostly inconclusive: a timeout says nothing, and neo is several tim
 
 ## Retry of the first list's timeouts on the Studio
 
-The 19 jobs that timed out at 1800 s, rerun with a 14400 s limit. `7mod8-nat-d3-rw11` returned UNSAT after 2946 s, so every non-arctic template of the first list is a definite UNSAT for all 18 unproved classes. The 18 `arctic d3 rw12` jobs had run 3 h 24 min without an answer when this was written.
+The 19 jobs that timed out at 1800 s, rerun with a 14400 s limit. `7mod8-nat-d3-rw11` returned UNSAT after 2946 s, so every non-arctic template of the first list is a definite UNSAT for all 18 unproved classes. The 18 `arctic d3 rw12` jobs all hit the 14400 s limit without an answer. So for the 18 unproved classes that template is undecided after four hours each, and it is the only template of the first list not ruled out.
