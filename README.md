@@ -529,6 +529,10 @@ The $3n-1$ map gives an exact check on what counting can establish. Run the two 
 
 Claude's optimal eight-bit local ranking table can fail to decrease on 20 of 512 nine-step parity words. Each of the twenty classes contains a positive fraction of seeds that reach 1 within $10.46\ln n$ ordinary steps in every sufficiently large interval $[2^w,2^{w+1})$. The bound holds simultaneously in every refinement fixing up to $\eta w$ low bits, for some $\eta>0$. The proof combines recent inverse-tree and equal-time merger estimates. Prescribing even shortcuts after one of the twenty words lets us go deeper. With only $\lceil\log_2 w\rceil$ bits free, a positive fraction of that refinement reach 1 in $w+O(\log w)$ ordinary steps. The note includes a worked merger starting from 511, the earlier result on hitting times in residue classes, and an exact finite census. [Proof and counts](paper/fast-entry-residue-classes.md) · [Reproducible checker](claude-lenses/inverse_rank8.py)
 
+### What happens to one orbit in 511 modulo 512?
+
+The seed 37,375 visits this class twice. At the two visits it still needs 261 and 229 ordinary steps to reach 1, missing the logarithmic deadline both times. If a fast representative may lie anywhere, forcing every orbit from this class to reach one is equivalent to Collatz. Lean checks an explicit inverse construction even for seeds whose odd run ends after exactly nine shortcuts. It also checks a finite countdown on repetitions of nine odd shortcuts and one halving, and a descent test when the run lengths change. The note explains why, under Mazur's fixed-target density theorem, any counterexample would give a positive lower density of nonconverging representatives in the exact-nine class. [Re-entry proofs and density criterion](paper/reentry-at-511.md)
+
 ## Lean modules
 
 | File | Contents |
@@ -541,6 +545,10 @@ Claude's optimal eight-bit local ranking table can fail to decrease on 20 of 512
 | [CollatzCycleModuli.lean](CollatzCycleModuli.lean) | Uses chosen moduli to test the two input bit counts independently and bounds the required slot size. |
 | [CollatzCycleHull.lean](CollatzCycleHull.lean) | Bounds closed orbits of contracting blocks and recognizes nontrivial cycles using finite partial maps. |
 | [CollatzDescent.lean](CollatzDescent.lean) | Defines the shortcut map, parity counts, and affine lifting. Proves the parity-word bijection and gives reusable descent certificates. |
+| [CollatzMersenneReentry.lean](CollatzMersenneReentry.lean) | Constructs exact-nine ancestors of every target prime to three, concatenates genuine excursions, and proves the equivalence between eventual entry into a fast set and Collatz. |
+| [CollatzNineOddCircuit.lean](CollatzNineOddCircuit.lean) | Gives the exact number of consecutive nine-odd, one-even blocks a particular positive seed can follow. |
+| [CollatzReentryCofactor.lean](CollatzReentryCofactor.lean) | Proves an exact cofactor descent test and bounds how many consecutive variable-length runs can satisfy its length criterion. |
+| [CollatzReentryWitness.lean](CollatzReentryWitness.lean) | Checks the complete list of visits to 511 modulo 512 from 37,375 and their ordinary hitting times. |
 | [CollatzGrayGaps.lean](CollatzGrayGaps.lean) | Reads the next odd gap from trailing Gray ones, checks the three-bit aligned-pair residues, and proves how the Gray word extends at $4x+1$. |
 | [CollatzBlockHandoffBudget.lean](CollatzBlockHandoffBudget.lean) | Proves the two-block odd-count test for every seed above one and the exact first descent of $39+256q$. |
 | [CollatzBlockHandoff.lean](CollatzBlockHandoff.lean) | Decides the earliest possible endpoint descent among extensions and gives arbitrarily high starts attaining the sharp first-drop time after an all-odd prefix. |
@@ -678,6 +686,7 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
   for module in \
     CollatzDescent CollatzGrayGaps CollatzRunDescent CollatzBlockHandoff \
     CollatzBlockHandoffBudget CollatzBucketBounds CollatzCoalescence \
+    CollatzMersenneReentry CollatzNineOddCircuit CollatzReentryCofactor CollatzReentryWitness \
     CollatzCoefficient CollatzDigitEnvelope CollatzOddMersenneBasics \
     CollatzMersenneGapTwo CollatzMersenneObstacle CollatzMersenneRigidity \
     CollatzMersenneClockGap CollatzMersenneOddBudget CollatzSecondBlock \
