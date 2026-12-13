@@ -545,6 +545,8 @@ Allowing $1+\lfloor\log_2 H\rfloor$ smaller companions improves the order of the
 
 The seed 3,583 reaches 1 yet permanently misses every smaller companion in the prescribed family. For two convergent paths, twice the odd count minus the elapsed time at a visit to 1 decides whether they ever have a balanced meeting. Two further certified misses differ by exactly 1,024, ruling out a stronger single congruence common to all misses in this family. [Proof, example and restrictions on a least counterexample](paper/permanent-companion-misses.md)
 
+One explicit binary suffix in each row forces a balanced meeting with a smaller candidate. A globally least Collatz counterexample would also have a bound on the terminal ternary 2s after each doubling, and in every prefix of $5k$ shortcuts it must visit $3\bmod4$ more than $k$ times. [Congruence and parity exclusions](paper/permanent-companion-misses.md#forbidden-terminal-ternary-digits-for-a-least-counterexample)
+
 ## Lean modules
 
 | File | Contents |
@@ -568,6 +570,8 @@ The seed 3,583 reaches 1 yet permanently misses every smaller companion in the p
 | [CollatzDensityGuards.lean](CollatzDensityGuards.lean) | Checks three residue families in which two smaller-seed comparisons reduce to a single comparison at distance one. |
 | [CollatzGrowingCompanions.lean](CollatzGrowingCompanions.lean) | Constructs a comparison seed matching any prescribed number of low bits, bounds the remaining displacement, and checks a merger of 314,879 with the smaller seed 109,567. |
 | [CollatzMergerSignature.lean](CollatzMergerSignature.lean) | Classifies balanced meetings for convergent pairs, certifies three permanent misses, and proves necessary congruences for a globally least counterexample. |
+| [CollatzCompanionExclusions.lean](CollatzCompanionExclusions.lean) | Checks three binary suffixes forcing smaller-companion mergers and the ternary divisibility restriction on a globally least counterexample. |
+| [CollatzParityExclusion.lean](CollatzParityExclusion.lean) | Bounds the endpoint of an orbit avoiding 1 and relates its odd count to the number of visits to 3 modulo 4. |
 | [CollatzGrayGaps.lean](CollatzGrayGaps.lean) | Reads the next odd gap from trailing Gray ones, checks the three-bit aligned-pair residues, and proves how the Gray word extends at $4x+1$. |
 | [CollatzBlockHandoffBudget.lean](CollatzBlockHandoffBudget.lean) | Proves the two-block odd-count test for every seed above one and the exact first descent of $39+256q$. |
 | [CollatzBlockHandoff.lean](CollatzBlockHandoff.lean) | Decides the earliest possible endpoint descent among extensions and gives arbitrarily high starts attaining the sharp first-drop time after an all-odd prefix. |
@@ -708,6 +712,7 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzMersenneReentry CollatzNineOddCircuit CollatzReentryCofactor CollatzReentryWitness \
     CollatzReentryDensity CollatzDensityWindows CollatzDensityDiscrepancy CollatzDensityQuartet CollatzDensityGuards \
     CollatzCoefficient CollatzDigitEnvelope CollatzGrowingCompanions CollatzMergerSignature CollatzOddMersenneBasics \
+    CollatzCompanionExclusions CollatzParityExclusion \
     CollatzMersenneGapTwo CollatzMersenneObstacle CollatzMersenneRigidity \
     CollatzMersenneClockGap CollatzMersenneOddBudget CollatzSecondBlock \
     CollatzBalancedRecord CollatzCutObstruction CollatzUniversalReturn CollatzPowerPrefixes \

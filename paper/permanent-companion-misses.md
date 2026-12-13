@@ -27,6 +27,16 @@ Lean checks two more convergent permanent misses, $5631$ and $6655$. Their diffe
 
 There is also a logical restriction. For each finite horizon one can compute whether all eligible candidates have missed, and a single success rules out permanent escape. Permanent escape is the assertion that these computable tests report a miss at every horizon. In the usual terminology it is a $\Pi^0_1$ property of $b,r$. This logical form alone leaves its decidability open. When all the paths reach 1, the finite table of $I$ values decides the question.
 
+Here are three explicit **forbidden suffixes** for a permanent miss. Each is a condition on the row index $b$ for $n=511+1024(3b+r)$. Every choice of the higher bits gives a balanced meeting with the indicated strictly smaller companion. Times and odd counts start after the two ten-step prefixes.
+
+| Row $r$ | Forbidden congruence for $b$ | Companion index $j$ | Meeting time | Odd departures on both paths |
+| ---: | --- | ---: | ---: | ---: |
+| 0 | $b\equiv254977\pmod{2^{19}}$ | 0 | 19 | 4 |
+| 1 | $b\equiv155033\pmod{2^{19}}$ | 0 | 19 | 3 |
+| 2 | $b\equiv144417\pmod{2^{18}}$ | 1 | 18 | 3 |
+
+For example, in row 2 the post-prefix states have low 18-bit representatives 184320 and 194161, with the same quotient above those bits. Both representatives reach 20 after 18 shortcuts with three odd departures. Every common high-bit increment therefore adds exactly the same multiple of $3^3$ to the two endpoints. [Lean certificates for all three rows and every lift](../CollatzCompanionExclusions.lean)
+
 In fact the permanent misses are sparse. For each fixed $r$ and $A>0$ their number among $B\le b<2B$ is $O_A(B/(\log B)^A)$. To see this, use $h=\lfloor\log_2 B\rfloor$ and the first $1+\lfloor2^{h/2}\rfloor$ candidates. For large $B$ these are all smaller throughout the interval. A permanent miss must fail all these comparisons by $h$. The interval can be covered by two full periods of $2^h$ consecutive indices. The exponential-list estimate from the growing-family proof bounds the fraction of failures in each by $O_A(h^{-A})$. In particular, no whole arithmetic progression of indices can consist of permanent misses. These are paper deductions. [Exponential-list estimate](growing-companion-mergers.md#3-extending-the-early-cover-to-horizon-h)
 
 ## Allowing arbitrarily large companions changes the implication
@@ -46,3 +56,19 @@ $$1\le\frac{T^k(s)}s\le\frac{(3+1/s)^{q_k}}{2^k},\qquad q_k\ge\left\lceil\frac{k
 For large $s$, the coefficient approaches $\log 2/\log 3\approx0.63093$. This is a test on the **trajectory's parity bits** at every prefix length. The count of ones in the binary expansion of the starting seed measures a different quantity.
 
 Lean checks the forward decrease, smaller-predecessor exclusion and middle-row consequence. Minimality matters here. Monks proved that every nonconstant arithmetic progression is sufficient for Collatz. Consequently if **any** positive seed fails to reach 1, there is a nonconvergent seed in **every** arithmetic progression of positive starts, including each row above. [Local minimality proofs](../CollatzMergerSignature.lean) · [Monks, Theorem 1.1](https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf)
+
+### Forbidden terminal ternary digits for a least counterexample
+
+Double the least counterexample $s$ exactly $a$ times. If the ternary representation of $2^a s$ ends in $p\ge1$ consecutive digits equal to 2, then $3^p$ divides $2^a s+1$. **This is impossible whenever $3^p>2^{p+a}$.** In particular $s$ cannot be $4\bmod9$ because then $2s$ ends in $22$ in ternary. Also $s$ cannot be $91\bmod729$ because then $8s$ ends in six ternary 2s. For $s=91+729k$ the smaller predecessor is explicitly $63+512k$. Six odd shortcuts take it to $8s$ and three halvings reach $s$. In the exact-nine row $r=0$, the first exclusion rules out every $b\equiv2\pmod3$ as a globally least counterexample.
+
+To see why, write $2^a s+1=3^p u$. The positive integer $m=2^p u-1$ takes $p$ odd shortcuts to reach $3^p u-1=2^a s$, and $a$ halvings then take it to $s$. If $3^p>2^{p+a}$, then $m+1=2^p(2^a s+1)/3^p<s+1$, contradicting minimality. Thus the number of terminal ternary 2s in $2^a s$ is at most $\lfloor a\log 2/\log(3/2)\rfloor$, even though $a$ is arbitrary. This restriction concerns the least positive counterexample. [Smaller-ancestor argument in Lean](../CollatzCompanionExclusions.lean)
+
+### A residue that every nonconvergent orbit must visit frequently
+
+For **any** positive seed $n$ whose orbit avoids 1, let $q_h$ count odd departures in its first $h$ shortcut steps and let $V_h$ count states congruent to $3\bmod4$ among those $h$ departures. The small odd values 1, 3 and 5 all reach 1. Hence every odd state on the orbit is at least 7. Multiplying the step factors gives
+
+$$2^hT^h(n)\le n(22/7)^{q_h}.$$
+
+Since $T^h(n)\ge1$, the lower limiting odd fraction is at least $\alpha=\log 2/\log(22/7)\approx0.60530$. Two consecutive odd departures start exactly at a state congruent to $3\bmod4$. A binary word with $q_h$ ones has at least $2q_h-h-1$ adjacent pairs of ones. It follows that $\liminf V_h/h\ge2\alpha-1\approx0.21060$. Thus visiting $3\bmod4$ on only one fifth of the trajectory, even along an unbounded subsequence of prefix lengths, is impossible. For the globally least counterexample the restrictions hold at each horizon $5k$. Its first $5k$ departures include more than $3k$ odd departures and more than $k$ visits to $3\bmod4$ for **every** $k\ge1$. This uses $(22/7)^3<2^5$ and $T^{5k}(n)\ge n$. [Finite prefix and residue-count identities in Lean](../CollatzParityExclusion.lean)
+
+For an unbounded positive orbit the odd fraction has lower limit at least $\log 2/\log 3$, giving a lower limiting frequency of at least $2\log 2/\log 3-1\approx0.26186$ for visits to $3\bmod4$. The sharper odd bound is classical. Such an orbit repeats no state and eventually stays above each fixed $M$. Apply the same product bound on that tail with $3+1/M$ in place of $22/7$, then let $M$ grow. A hypothetical nontrivial cycle has odd fraction strictly below $\log 2/\log 3$, since the multiplier product over a complete lap is one and every odd correction $1+1/(3v)$ is strictly greater than one. [Monks and Yazinski, Theorem 2.7 and its proof](https://monks.scranton.edu/files/pubs/AutoConjV13.pdf)
