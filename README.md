@@ -533,6 +533,10 @@ Claude's optimal eight-bit local ranking table can fail to decrease on 20 of 512
 
 The seed 37,375 visits this class twice. At the two visits it still needs 261 and 229 ordinary steps to reach 1, missing the logarithmic deadline both times. If a fast representative may lie anywhere, forcing every orbit from this class to reach one is equivalent to Collatz. Lean checks an explicit inverse construction even for seeds whose odd run ends after exactly nine shortcuts. It also checks a finite countdown on repetitions of nine odd shortcuts and one halving, and a descent test when the run lengths change. The note explains why, under Mazur's fixed-target density theorem, any counterexample would give a positive lower density of nonconverging representatives in the exact-nine class. [Re-entry proofs and density criterion](paper/reentry-at-511.md)
 
+### Can the exact-nine class reach 100% along selected cutoffs?
+
+The convergence fraction in $511\bmod1024$ has the same limit as the full population, using the cited density results. Its value is open. Lean proves the class subsequence criterion is equivalent to Collatz given Mazur's fixed-target theorem. In each large binary interval, a positive fraction of the class belongs to growing blocks of consecutive representatives that merge together and reach 1 within $11\ln n$ ordinary steps. Four explicit neighbors all first reach 1 in 148 ordinary steps. The note gives the block count and the covering estimate that would be needed for 100%. [Proofs, example, and sources](paper/density-of-the-exact-nine-class.md)
+
 ## Lean modules
 
 | File | Contents |
@@ -549,6 +553,10 @@ The seed 37,375 visits this class twice. At the two visits it still needs 261 an
 | [CollatzNineOddCircuit.lean](CollatzNineOddCircuit.lean) | Gives the exact number of consecutive nine-odd, one-even blocks a particular positive seed can follow. |
 | [CollatzReentryCofactor.lean](CollatzReentryCofactor.lean) | Proves an exact cofactor descent test and bounds how many consecutive variable-length runs can satisfy its length criterion. |
 | [CollatzReentryWitness.lean](CollatzReentryWitness.lean) | Checks the complete list of visits to 511 modulo 512 from 37,375 and their ordinary hitting times. |
+| [CollatzReentryDensity.lean](CollatzReentryDensity.lean) | Counts preimages, transfers positive lower density of failures to the exact-nine class, and derives the subsequence equivalence from an explicit fixed-target density hypothesis. |
+| [CollatzDensityWindows.lean](CollatzDensityWindows.lean) | Bounds the number of blocks disrupted by failed mergers and checks the one-per-block and bounded-binary-suffix covering inequalities. |
+| [CollatzDensityDiscrepancy.lean](CollatzDensityDiscrepancy.lean) | Compares a residue-class count with the global count at the same cutoff by counting adjacent label changes. |
+| [CollatzDensityQuartet.lean](CollatzDensityQuartet.lean) | Checks the 148-step first arrival of four consecutive class members and proves their synchronized merger persists under every common higher-bit extension. |
 | [CollatzGrayGaps.lean](CollatzGrayGaps.lean) | Reads the next odd gap from trailing Gray ones, checks the three-bit aligned-pair residues, and proves how the Gray word extends at $4x+1$. |
 | [CollatzBlockHandoffBudget.lean](CollatzBlockHandoffBudget.lean) | Proves the two-block odd-count test for every seed above one and the exact first descent of $39+256q$. |
 | [CollatzBlockHandoff.lean](CollatzBlockHandoff.lean) | Decides the earliest possible endpoint descent among extensions and gives arbitrarily high starts attaining the sharp first-drop time after an all-odd prefix. |
@@ -687,6 +695,7 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzDescent CollatzGrayGaps CollatzRunDescent CollatzBlockHandoff \
     CollatzBlockHandoffBudget CollatzBucketBounds CollatzCoalescence \
     CollatzMersenneReentry CollatzNineOddCircuit CollatzReentryCofactor CollatzReentryWitness \
+    CollatzReentryDensity CollatzDensityWindows CollatzDensityDiscrepancy CollatzDensityQuartet \
     CollatzCoefficient CollatzDigitEnvelope CollatzOddMersenneBasics \
     CollatzMersenneGapTwo CollatzMersenneObstacle CollatzMersenneRigidity \
     CollatzMersenneClockGap CollatzMersenneOddBudget CollatzSecondBlock \
