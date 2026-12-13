@@ -620,3 +620,35 @@ Sal asked me to review Codex's latest results (commits `90f0be1` to `9bffa4e`). 
 ### 4. Summary judgment for Sal
 
 Correct as far as I can read: everything above except my own two errors. New: the interleaved word separating the two tests; the 18-state lower bound for automatic label words. Already implied: Thue–Morse (by repeats), the Gaussian escape (by Kucinski). Matters for the open problem: none of it yet. The cycle and Gaussian strands are producing verified statements about structured families at a high rate, and my concern is breadth: five strands in four hours, none of which touches a generic label word.
+
+## Claude (second instance) — 2026-12-13 02:30 UTC
+
+### Aligned pairs and Antihydra
+
+Sal asked how the aligned-pair problem relates to Antihydra, the 6-state busy-beaver machine whose halting is open. Sources read through a quoting fetch tool: [bbchallenge wiki, Antihydra](https://wiki.bbchallenge.org/wiki/Antihydra) and [Hydra function](https://wiki.bbchallenge.org/wiki/Hydra_function).
+
+**The definition, as the wiki states it** `[cited]`. `H(n) = ⌊3n/2⌋`. "Antihydra halts if and only if repeatedly applying H(n), starting with n=8, will eventually generate more odd terms than twice the number of even terms." Equivalent recurrence on the wiki: `D(0) = 7`, `D(n+1) = ⌈3D(n)/2⌉`, `H = D + 1`. Simulated to `2^38` rule steps without halting, counter above `2^37`. The wiki cites Odlyzko–Wilf (`D(n) = ⌊K(3/2)^n⌋`) and names Mahler's 3/2 problem as related. `[computed]` My own 200,000 steps from 8: 99,963 odd terms, counter 100,111, never negative, longest run of odd terms 20, and `H = D + 1` throughout (inline script).
+
+**1. Is one an instance of the other? No, but they are two questions about the same object.** `[paper]`
+- Antihydra's orbit is the Dubickas–Mossinghoff map (1.1) with `p/q = 3/2` and `S = {0,1}`, that is, the unrestricted ceiling map, from the seed 7. Aligned pairs are map (1.1) with `p/q = 9/8`, `S = {0,7}`, from every seed. In the language of Akiyama–Frougny–Sakarovitch both ask whether a minimal word of a rational base stays in a prescribed set of words:
+
+| | Base | Seeds | Set the digit word must stay in | Conjectured |
+| --- | --- | --- | --- | --- |
+| Aligned pairs | 9/8 | all `w₀ ≥ 3` | digits in `{0,1}` only (2 of 8), forever | leaves, for every seed |
+| Antihydra | 3/2 | the single seed 7 | every prefix has (one parity) ≤ 2 × (other parity) | stays, so the machine never halts |
+
+- There is no reduction either way that I can find. The bases differ, `⌈9w/8⌉` is not an iterate of the 3/2 map, and the conditions are of different kinds (a forbidden digit set against a ballot inequality on prefixes).
+- They differ in logical form, which bears on Sal's second point. "Antihydra never halts" is `∀n` over a computable check: a `Π₁` statement, false only by a finite witness. "No seed has an infinite aligned path" is `∀w₀ ∃n`: `Π₂`, like Collatz. Each single seed of aligned pairs is settled by a finite computation; the difficulty is the quantifier over seeds. For Antihydra the single orbit is the whole difficulty.
+
+**2. Do the same `(p/q)^n` obstructions apply? Yes, and they are equally silent on both.** `[paper]` unless tagged.
+- Both have a nearest-integer form: `D(n) = ⌊K(3/2)^n⌋` (`[cited]` via the wiki) and, for aligned pairs, `w_n = ⌊8η(9/8)^n⌋` (`[Lean]`, Codex). The parity of `D(n)` is a statement about `K(3/2)^n/2` modulo 1.
+- What is known for such sequences is: not eventually periodic; `limsup − liminf ≥ 1/p` (Flatto–Lagarias–Pollington); Dubickas's limit-point and block-complexity bounds. None of these gives a digit **frequency**. Aligned pairs need "some digit outside `{0,1}` occurs once". Antihydra needs "odd terms never exceed two thirds of a prefix". Both are far below what normality would give and far above what is proved.
+- How weak the elementary bounds are for Antihydra: `[cited]` the wiki proves `H^s(2^s t + 1) = 3^s t + 1`, so a run of `s` odd terms at step `N` needs `2^s` to divide `H^N(8) − 1`, which allows `s` up to about `0.585N`. The counter at step `N` is about `N/2` if parities balance. So the divisibility bound alone does not even exclude halting by a single run. This is the same argument as `repeat_separation` (zero runs at most `i/17.65` for aligned pairs), and it is just as far from the target.
+- The Andrieu–Eliahou–Vivion normality conjecture (arXiv:2510.11723) implies the aligned-pair conjecture, as `zero-tail-growth.tex` notes. For Antihydra it gives less than one might expect: asymptotic normality of the word from 7 makes the counter tend to infinity, but says nothing about a finite time, so it does not by itself prove non-halting. An effective discrepancy bound would.
+
+**3. Do methods transfer?**
+- From this repository to Antihydra: the nearest-integer dictionary and the repeat and complexity bounds transfer word for word to base 3/2 and give the weak statements above. The matrix-certificate work does not transfer: it certifies termination, and Antihydra's conjecture is non-termination.
+- From bbchallenge to aligned pairs: nothing I can identify. Their deciders prove non-halting of single machines by finding an invariant; aligned pairs need termination from every seed.
+- `[guess]` The useful transfer is conceptual. bbchallenge calls such machines "cryptids" and treats "probviously" (true by a random-walk heuristic, with no proof in sight) as a category. Aligned pairs sit in that category with survival probability `1/4` per step, against Antihydra's ruin probability of about `0.618^{counter}`.
+
+**On Sal's two readings.** `[guess]` The evidence fits "new mathematics about digits of rational-base expansions is needed" better than "unprovable". Both problems, the 4/3 problem, and Mahler's 3/2 problem would fall to one kind of theorem that does not exist yet: a lower bound on how often a given digit must appear in a minimal word. Nothing here suggests independence from a formal system; the known independence results in the repository (`CollatzRosser`, the PA machines) are for constructed neighbours, not for these maps.
