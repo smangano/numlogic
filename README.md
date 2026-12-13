@@ -42,6 +42,10 @@ For ordinary Collatz, Section 2 gives a proof-theoretic criterion. PA plus all t
 
 Section 4 of the [note](output/pdf/nearby-tables.pdf) proves an existence result for a broader class. Convergence is $\Pi^0_2$-complete for finite tables with exact halving, strictly increasing odd steps and arbitrarily small exceptional density. In the one-part-per-million specialization, $0\le T(n)-F(n)\le10^{-6}n$ for every input and the rules agree through $10^6$. Some true cases are independent even of PA plus all true $\Pi^0_1$ sentences. **The compiler and independence argument are paper proofs.** They use general computation on odd multiples of three. No particular independent table is enumerated. The Lean files check the arithmetic families and restrictions on this simulation.
 
+### Two independent tests in the ordinary cycle denominator
+
+Lean verifies an arbitrary-length parity-word construction for the original shortcut map. Two factors of the complete cycle denominator test whether two separately supplied ternary strings agree at every position or are negatives at every position, respectively. The two outcomes can be prescribed independently. Both pass together only on the known cycle through 1. A second construction programs divisibility by any two prescribed coprime moduli relatively prime to 6. A structural bound explains the limit for PA independence: over any fixed finite collection of individually contracting parity blocks, the complete cycle test reduces to a finite graph. [Proofs, four worked cases, and the PA consequence](paper/cycle-word-divisibility.md)
+
 ### Finite seeds and exponential growth
 
 Take either of the two maps above. Let $y_i=F^i(x)$ and let $s_i$ count the odd inputs before clock $i$. Write $c_i=0$ on even inputs and $1$ or $5$ for the additive numerator on odd inputs. Define
@@ -493,6 +497,12 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 
 | File | Contents |
 | --- | --- |
+| [CollatzCycleWords.lean](CollatzCycleWords.lean) | Proves that the affine endpoint equation forces the prescribed parities and gives an exact nontrivial-cycle test. |
+| [CollatzCycleSplit.lean](CollatzCycleSplit.lean) | Factors the complete denominator for matched half lengths and odd counts and realizes all four factor outcomes. |
+| [CollatzCycleComparators.lean](CollatzCycleComparators.lean) | Compares two arbitrary symbol strings through divisibility and proves the unique jointly accepted seed is 1. |
+| [CollatzCycleSyndromes.lean](CollatzCycleSyndromes.lean) | Constructs a local inverse that lets the two factor tests read independently prescribed streams of residues modulo three. |
+| [CollatzCycleModuli.lean](CollatzCycleModuli.lean) | Uses chosen moduli to test the two input bit counts independently and bounds the required slot size. |
+| [CollatzCycleHull.lean](CollatzCycleHull.lean) | Bounds closed orbits of contracting blocks and recognizes nontrivial cycles using finite partial maps. |
 | [CollatzDescent.lean](CollatzDescent.lean) | Defines the shortcut map, parity counts, and affine lifting. Proves the parity-word bijection and gives reusable descent certificates. |
 | [CollatzRunDescent.lean](CollatzRunDescent.lean) | Evaluates all-odd runs from $2^rq-1$ and subsequent halving runs. Tracks odd counts and proves bucket-drop bounds. |
 | [CollatzBucketBounds.lean](CollatzBucketBounds.lean) | Relates convergence to per-width descent bounds. Checks small buckets and constructs delayed first drops. |
@@ -647,6 +657,8 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzPairNo11 CollatzPairNo11Rank CollatzPairNo11Order CollatzPairNo11Certificate \
     CollatzPairLocalRecoding CollatzPairIsolatedPulse CollatzPairRecodingBridge \
     CollatzPairLocalDescent CollatzPairRecodingPast CollatzPairFactorSeparation \
+    CollatzCycleWords CollatzCycleSplit CollatzCycleComparators \
+    CollatzCycleSyndromes CollatzCycleModuli CollatzCycleHull \
     CollatzAlternatingCertificate CollatzPeriodicCenters CollatzPeriodicDigitRules \
     CollatzAlternatingDescent CollatzAlternatingValuation CollatzAlternatingRank \
     CollatzNearestInteger CollatzNearestSigns \
