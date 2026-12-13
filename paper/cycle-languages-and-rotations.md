@@ -86,3 +86,29 @@ For **all 56**, at least one pair violated this inequality. We checked all 15,45
 **Keep the logical question precise.** Nieuwveld's 2026 preprint proves that existential questions in integer addition, order and the two valuation functions for bases 2 and 3 are decidable. The full first-order theory admits a known undecidability result. The ordinary cycle test includes divisibility of a word-dependent numerator by $2^K-3^S$. An encoding in either fragment requires a separate argument. Cadilhac, Chistikov and Zetzsche's published decision procedure for rational subsets of $BS(1,q)$ works with powers of one multiplicative base. Neither source supplies a reduction from PA consistency to ordinary Collatz. [Nieuwveld, theorem and scope](https://arxiv.org/html/2608.24410v1#S1) · [Cadilhac, Chistikov and Zetzsche, ICALP 2020, Dagstuhl](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2020.116)
 
 The search compared the repository's cited sources with results from formal-language theory, combinatorics on words, Diophantine approximation and affine reachability. It included TU Munich's publication archive, ETH Zürich's author archive, Dagstuhl's DROPS proceedings, aiXiv, rStation and a GitHub Lean project, alongside journal sites and arXiv. The search establishes no claim of priority for these deductions.
+
+## A rational approximation test for substitution words
+
+For the aligned-pair rule $8w_{j+1}=9w_j+e_j$, with $e_j\in\{0,1\}$, iterating backwards yields
+
+$$
+\sum_{j\ge0} e_j(8/9)^j=-9w_0 \qquad\text{in }\mathbb Q_2 .
+$$
+
+The remainder after $N$ terms is $-9(8/9)^N w_N$. Its 2-adic absolute value tends to zero if the states are integers. Thus an irrational value of the digit series rules out the proposed schedule. For example, this test excludes the Thue–Morse word $01101001\ldots$, any word with that tail after a finite prefix, and schedules formed by replacing its two symbols with any two distinct binary blocks of equal positive length. This is a direct argument at the rational evaluation point $8/9$. Bugeaud and Yao use related approximations for Thue–Morse series evaluated at integer powers of a prime. [Bugeaud and Yao, Theorem 1.1](https://irma.math.unistra.fr/~bugeaud/travaux/p-adic18.pdf#page=3)
+
+Let $t_j$ be the parity of the number of ones in the binary spelling of $j$. The signed series
+
+$$
+G(z)=\sum_{j\ge0}(-1)^{t_j}z^j=\prod_{i\ge0}(1-z^{2^i})
+$$
+
+has initial terms $1-z-z^2+z^3$. The rational function $R(u)=(1-2u)/(1-u)$ matches through degree two, and $G(u)-R(u)=2u^3+O(u^4)$ with integral power-series coefficients. Take $z=(8/9)^L$ for any positive block length $L$, and put $M=2^m$. Approximate $G(z)$ by
+
+$$
+A_m=\prod_{i=0}^{m-1}(1-z^{2^i})\,R(z^M).
+$$
+
+The difference has 2-adic valuation exactly $9LM+1$. The product preceding $R$ is a 2-adic unit, and the degree-three term of the error has strictly smaller valuation than every higher term. Before reduction the approximation has odd denominator $9^{L(M-1)}(9^{LM}-8^{LM})$. Both its numerator and denominator have ordinary absolute value at most $9^{2LM}$. If $G(z)$ were rational, clearing its fixed denominator and the denominator of $A_m$ would give a nonzero integer divisible by $8^{3LM}$ with absolute value at most a fixed constant times $9^{2LM}$. Since $8^3>9^2$, this fails for large $m$.
+
+The unsigned digit series $F(z)=\sum_{j\ge0}t_jz^j$ obeys $2F(z)=1/(1-z)-G(z)$ and is therefore also irrational at $z=(8/9)^L$. For an equal-length block replacement, let $P_0(X),P_1(X)$ be the digit polynomials of the two blocks, read in time order from the constant term. Its series at $q=8/9$ is $P_0(q)/(1-q^L)+(P_1(q)-P_0(q))F(q^L)$. The coefficient of $F(q^L)$ is nonzero by the rational-root theorem, since the leading coefficient of the nonzero difference polynomial is $1$ or $-1$. A finite prefix likewise changes the value only by a rational offset and nonzero rational scaling. The argument is a paper proof and excludes these particular substitution schedules.
