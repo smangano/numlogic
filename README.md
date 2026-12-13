@@ -304,6 +304,8 @@ A specific automatic label word passes this repeat inequality at every length. I
 
 Each fixed depth of the aligned-pair machine has a survival test using addition alone, but no single Presburger formula can test survival with both the seed and depth as inputs. For the full shortcut map, Altman's integer-complexity theorem implies that an escaping orbit would spend a fraction tending to zero below each fixed defect bound. [Proofs and references from Lagarias's Vienna survey](paper/integer-complexity-and-orbits.md)
 
+Kolmogorov complexity gives a finite first-descent estimate for seeds with incompressible binary digits. For the aligned-pair machine, most long label words require large seeds, but the *least* seed surviving a given number of pairs always has a fixed-size program when that number is supplied. [Program length, parity, and the smallest surviving seed](paper/program-length-and-collatz.md)
+
 ### What a sublinear recurrence bound would prove
 
 Let $L(n)$ denote the **least** order of a homogeneous rational recurrence valid on the first $n$ terms of $b$. Coefficients can vary with $n$. For each seed of either map [Lean proves the equivalence](CollatzOrderDichotomy.lean)
