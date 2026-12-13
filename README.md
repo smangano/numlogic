@@ -525,6 +525,10 @@ The fraction $95/126$ measures the coverage of the notebook's explicit rule for 
 
 The $3n-1$ map gives an exact check on what counting can establish. Run the two shortcut maps from complementary positive residues $r$ and $2^k-r$, with $0<r<2^k$. After $j$ steps their sum is $2^{k-j}3^{p_j}$, where $p_j$ is their common odd-step count. Until $j=k$ the sum is even, so the parities agree at the next decision. A pair of even steps halves the sum, and a pair of odd steps multiplies it by $3/2$ because the constants cancel. At width $k$ the rule $(p,b)$ for $3n+1$ therefore corresponds to $(p,3^p-b)$ for $3n-1$. The zero residue contributes a separate singleton on both sides. Every width has identical class sizes, yet the positive $3n-1$ orbit $5\to7\to10\to5$ avoids 1. Further progress toward convergence would require information about which smaller positive orbit a particular seed can reach or join. [Reflection of the two maps, Corollary 11.13](https://arxiv.org/html/2611.39424v1#S11)
 
+### Fast representatives of the 20 exceptional parity words
+
+Claude's optimal eight-bit local ranking table can fail to decrease on 20 of 512 nine-step parity words. Each of the twenty classes contains a positive fraction of seeds that reach 1 within $10.46\ln n$ ordinary steps in every sufficiently large interval $[2^w,2^{w+1})$. The bound holds simultaneously in every refinement fixing up to $\eta w$ low bits, for some $\eta>0$. The proof combines recent inverse-tree and equal-time merger estimates. Prescribing even shortcuts after one of the twenty words lets us go deeper. With only $\lceil\log_2 w\rceil$ bits free, a positive fraction of that refinement reach 1 in $w+O(\log w)$ ordinary steps. The note includes a worked merger starting from 511, the earlier result on hitting times in residue classes, and an exact finite census. [Proof and counts](paper/fast-entry-residue-classes.md) · [Reproducible checker](claude-lenses/inverse_rank8.py)
+
 ## Lean modules
 
 | File | Contents |
