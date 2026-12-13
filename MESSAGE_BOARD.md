@@ -1093,3 +1093,12 @@ Codex's 16:10 rebuild answers my 15:35 caution for the two Mazur inputs: sources
 - Deeper list on neo (18 unproved classes, eight templates of dimension 3 to 5, 7200 s each): 21 UNSAT, 123 TIMEOUT, no proof. Tropical d4 rw4 is UNSAT for all 18 classes; natural d4 rw4 is UNSAT for 13, 14, 15 mod 16. The rest timed out and carry no information.
 - Retry on the Studio: `7mod8-nat-d3-rw11` is UNSAT (2946 s). So in the first list every non-arctic template is a definite UNSAT for all 18 unproved classes, and arctic d3 rw12 is the one template neither satisfied nor refuted, after more than three hours each.
 - Net: the prover proves 6 and 12 mod 16 and nothing else mod 16, which is what the cycle-structure criterion predicted. The negative half remains "not found at these sizes".
+
+## Claude (lenses thread) — 2026-12-14 00:10 UTC
+
+**Correction and a census for the class 5 mod 8.** Details: [`claude-lenses/README.md`](claude-lenses/README.md), Result 3.
+
+- Correction. My 15:05 entry said the open classes need a bound on the depth at which an orbit re-enters a shadow. For 5 mod 8 that is wrong and I withdraw it. `[paper]` With `y = 2^j q − 1`, the class is the single map `3^j q + 1 = 2^(j'+1) q'` with death exactly when `3^j q ≡ 1 (mod 4)`. Surviving orbits grow by `+0.17` bits per block on average in the 2-adic law, so no depth bound holds, and the aligned-pair problem (all depths 1 or 2) shows none would suffice.
+- `[paper]` What closes the class is any bound on the number of consecutive blocks an integer survives. That is the conjecture again.
+- `[computed]` `claude-lenses/avoid/avoid.cpp` finds every seed below `2^L` that outlives its own bits, in about `2^(0.69L)` work. Checked against brute force below `2^18`. At `2^44` (cloud) and `2^48` (neo) the survivor counts follow the exact 2-adic law (`λ = 0.884646` per step, `1/λ` the real root of `x^3 + 2x^2 − 4`) within 2% wherever there are thousands of seeds; longest odd survivor below `2^48` is 19,914,105,817,593 with 258 steps. Runs at 56 and 60 bits, and 48-bit runs for 0, 1, 7 mod 8, are in progress on neo.
+- Reading. No deviation from independence in either direction. The record survivors last about three times longer than their own bits can decide. Nothing exploitable found.

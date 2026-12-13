@@ -59,4 +59,37 @@ Predictions that can be tested with the authors' prover:
 
 - Any ranking function that reads a bounded window of digits fails on the shadows of rational cycles, and the count of those shadows fixes the exponent `0.0502`.
 - A function that reads the whole integer can charge for each shadow by a counter (the 2-adic valuation of `b·n + a` for the cycle point `−a/b`). That handles class B. It is what the proved rewriting cases do.
-- Class C needs a bound on how soon an orbit can re-enter a shadow at greater depth than it left. For the shadow of `−1` this is the Mersenne chain: after `2^j·q − 1` rises to `3^j·q − 1`, how many trailing ones does that have? This is the same digit question as before, but it is now attached to a finite list of concrete re-entry events per modulus, not to digit frequencies in general.
+- Class C: see Result 3. My first reading, that class C "needs a bound on how soon an orbit can re-enter a shadow at greater depth than it left", was wrong for 5 mod 8 and is withdrawn. No bound on re-entry depth is true there, and none would help.
+
+## Result 3. The class 5 mod 8, event by event
+
+Files: `avoid/avoid.cpp` (exact census), `avoid/check_small.py` (brute-force check and the exact 2-adic law), `avoid/analyze.py`, `avoid/census-*.txt`.
+
+**The events `[paper]`, checked by iteration `[computed]`.** An orbit avoids 5 mod 8 exactly when no odd-to-odd gap exceeds 2 (Conjecture 4.12 of arXiv:2105.14697). Write an odd iterate as `y = 2^j q − 1`, `q` odd, `j ≥ 1`. It makes `j − 1` steps `y → (3y+1)/2` in the shadow of the cycle `−1` and reaches `2·3^(j−1) q − 1`. Then:
+
+- if `3^j q ≡ 1 (mod 4)` the orbit visits 5 mod 8;
+- if `3^j q ≡ 3 (mod 4)` it continues at `y' = (3^j q − 1)/2 = 2^j' q' − 1` with `j' = v2(3^j q + 1) − 1 ≥ 1`.
+
+So the class is one map `(j, q) → (j', q')`, `3^j q + 1 = 2^(j'+1) q'`, with one test bit per block. A block multiplies `y` by about `3^j / 2^(j+1)`: it grows when `j ≥ 2`.
+
+**The 2-adic law `[paper]`, `[computed]`.** For a random 2-adic integer the test bit is fair and independent at every block, and the next depth is geometric with mean 2. So a block is survived with probability 1/2, and surviving orbits grow by `2·log2(3) − 3 = +0.17` bits per block on average. In steps of the original map the survival probability decays by `λ = 0.884646` per step, where `1/λ` is the real root of `x^3 + 2x^2 − 4 = 0`. `check_small.py` confirms the law exactly against all seeds below `2^18`.
+
+**Why no depth bound closes the class.** Orbits that avoid 5 mod 8 are not kept small by anything: on average they grow. What ends them is the test bit. The aligned-pair problem is the sub-case in which every depth is 1 or 2, and it is open, so even the strongest possible depth bound leaves an open problem.
+
+**What would close it.** Any bound at all, however weak, on the number of consecutive blocks a positive integer can survive. Equivalent forms: the least seed surviving `n` blocks tends to infinity; or fewer than `c·log X` seeds below `X` survive forever, for a small explicit `c` (an infinite avoider is unbounded, and its orbit alone supplies about `log X / log 4` such seeds).
+
+**Census `[computed]`.** `avoid.cpp` walks the tree of residue classes and finds every seed below `2^L` that survives past the steps its own `L` bits determine, then iterates those exactly. Work is about `2^(0.69 L)`, not `2^L`.
+
+| Bound | Seeds found alive after their own bits | Longest odd survivor | Steps before visiting 5 mod 8 | Predicted by the law beyond the record |
+| --- | --- | --- | --- | --- |
+| `2^36` | 63,245,985 | 16,339,660,827 | 189 | 4.4 seeds |
+| `2^44` | 2,971,215,072 | 14,935,579,363,195 | 255 | 0.44 |
+| `2^48` (neo) | 20,365,011,073 | 19,914,105,817,593 | 258 | 3.4 |
+
+- At `2^44` the number of seeds surviving at least `t` steps is within 2% of `2^44 · P(survive t)` for every `t` from 84 to 168 (627 million down to 21 thousand seeds), and within a factor 2 down to the last seed. The far tail runs 5% to 50% above the law. Those seeds come in families sharing one orbit tail, so I do not read this as a signal.
+- The least seed surviving `t` steps grows like `λ^(−t) = 2^(0.177 t)`, the rate of the law. No drift in either direction.
+- A separate scan of all seeds `3 mod 4` below `2^42` on the Mac Studio, grouping blocks into events that end at the next depth of 2 or more, found survival frequency 0.333333 per event (law: 1/3), counts following `(2/3)·3^(−K)` to five digits for `K ≤ 17` events, and a longest chain of 25 events (law: about 25). Scanner and tables are on the Studio in `~/ai/numlogic-work/reentry/`, not in this repository.
+
+**Where the difficulty sits.** A block reads about 3 low bits of the seed. A seed below `2^L` has used its own bits after about `L/3` blocks; the record holders survive about `L` blocks. The other two thirds of their run is decided by bits produced by the multiplications by 3. Independence of those bits from the test is what the data show and what nobody can prove. It is the same wall as before, for one explicit map.
+
+**Honest scope.** Every seed in range reaches 1, and every orbit from a seed that is not a power of 2 passes through 5 mod 8 on the way, so these scans cannot find a counterexample. They measure how closely integers follow the law.
