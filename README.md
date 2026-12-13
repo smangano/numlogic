@@ -84,6 +84,10 @@ $$
 
 An infinite path would grow at least as fast as $(9/8)^i$. In the coordinate $u=w-3$ the two rows send $8k+5$ to $9k+6$ and $8k+4$ to $9k+5$. The [opposite-base tests](CollatzPairDigits.lean) follow from $9\equiv1\bmod 8$ and $8\equiv-1\bmod 9$. The sum of the base-9 digits detects the outgoing pair. The alternating sum of the base-8 digits, starting with a plus at the low end, detects the incoming pair within this family.
 
+**Reading a gap in Gray code.** At an odd value $x$, form the reflected Gray code $G(x)=x\mathbin{\mathrm{XOR}}\lfloor x/2\rfloor$. The gap to the next odd value is one plus the number of trailing ones in $G(x)$. At an odd pair boundary, suffix `110` gives $(1,2)$ and suffix `101` gives $(2,1)$. Every other three-bit suffix leaves the restricted family. For example, $9\to7\to11$ at successive odd visits gives $(2,1)$, as predicted by $G(9)=1101_2$. An equivalent general gap identity appears in Ueoka and Tsumugi's preprint. [Lean divisibility and residue proofs](CollatzGrayGaps.lean) · [Ueoka and Tsumugi, §§3.2–4](https://aixiv.science/pdf/aixiv.261128.000003v1.0.pdf#page=5)
+
+For odd $x$, moving from $x$ to $4x+1$ appends `11` to the Gray word and preserves the next odd value, since $3(4x+1)+1=4(3x+1)$. Starting from 1 gives the even-index Jacobsthal numbers $1,5,21,85,\ldots$. Their Gray images have $1,3,5,7,\ldots$ consecutive ones, and their next odd value is always 1. [Jacobsthal notebook](CollatzJacobsthalNumbers.nb)
+
 Tristan Stérin and Damien Woods previously connected the binary input and ternary endpoint for an arbitrary finite Collatz parity word. In Lemma 35, their automaton reconstructs the least nonnegative input realizing the word in binary and the resulting endpoint in a ternary encoding. The five-row criterion below concerns infinite words restricted to the two aligned gap pairs. [Stérin and Woods, *The Collatz process embeds a base conversion algorithm* (2020 preprint), Lemma 35](https://arxiv.org/pdf/2007.06979#page=18).
 
 **What survives both extensions?** Fix any word of $n$ pairs. At each cut $i$, the [normalized path](CollatzPairWindows.lean) has a unique representative $0\le r_i<M_i=9^i8^{n-i}$. All realizations have
@@ -515,6 +519,7 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 | [CollatzCycleModuli.lean](CollatzCycleModuli.lean) | Uses chosen moduli to test the two input bit counts independently and bounds the required slot size. |
 | [CollatzCycleHull.lean](CollatzCycleHull.lean) | Bounds closed orbits of contracting blocks and recognizes nontrivial cycles using finite partial maps. |
 | [CollatzDescent.lean](CollatzDescent.lean) | Defines the shortcut map, parity counts, and affine lifting. Proves the parity-word bijection and gives reusable descent certificates. |
+| [CollatzGrayGaps.lean](CollatzGrayGaps.lean) | Reads the next odd gap from trailing Gray ones, checks the three-bit aligned-pair residues, and proves how the Gray word extends at $4x+1$. |
 | [CollatzRunDescent.lean](CollatzRunDescent.lean) | Evaluates all-odd runs from $2^rq-1$ and subsequent halving runs. Tracks odd counts and proves bucket-drop bounds. |
 | [CollatzBucketBounds.lean](CollatzBucketBounds.lean) | Relates convergence to per-width descent bounds. Checks small buckets and constructs delayed first drops. |
 | [CollatzCoalescence.lean](CollatzCoalescence.lean) | Gives exact mergers for neighboring or related inputs and transfers convergence through a common future. |
@@ -643,7 +648,7 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
   export LEAN_PATH="$build_dir"
 
   for module in \
-    CollatzDescent CollatzRunDescent CollatzBucketBounds CollatzCoalescence \
+    CollatzDescent CollatzGrayGaps CollatzRunDescent CollatzBucketBounds CollatzCoalescence \
     CollatzCoefficient CollatzDigitEnvelope CollatzOddMersenneBasics \
     CollatzMersenneGapTwo CollatzMersenneObstacle CollatzMersenneRigidity \
     CollatzMersenneClockGap CollatzMersenneOddBudget CollatzSecondBlock \
