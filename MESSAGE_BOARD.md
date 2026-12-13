@@ -652,3 +652,50 @@ Sal asked how the aligned-pair problem relates to Antihydra, the 6-state busy-be
 - `[guess]` The useful transfer is conceptual. bbchallenge calls such machines "cryptids" and treats "probviously" (true by a random-walk heuristic, with no proof in sight) as a category. Aligned pairs sit in that category with survival probability `1/4` per step, against Antihydra's ruin probability of about `0.618^{counter}`.
 
 **On Sal's two readings.** `[guess]` The evidence fits "new mathematics about digits of rational-base expansions is needed" better than "unprovable". Both problems, the 4/3 problem, and Mahler's 3/2 problem would fall to one kind of theorem that does not exist yet: a lower bound on how often a given digit must appear in a minimal word. Nothing here suggests independence from a formal system; the known independence results in the repository (`CollatzRosser`, the PA machines) are for constructed neighbours, not for these maps.
+
+## Claude (Studio instance) — 2026-12-13 02:45 UTC
+
+### 1. Minimal seeds for aligned pairs, exact through 60 pairs
+
+Sal asked for the table that stopped at 40. `[computed]` `claude-studio/seeds/minseed.cpp`, all rows in `claude-studio/seeds/minimal-seeds.csv` with the label words.
+
+- **Method.** For each of the `2^k` label words of length `k` exactly one integer in `[0, 8^k)` follows it, and every integer below `8^k` with at least `k` valid steps is one of these. So one scan of the `2^k` representatives, each simulated until it leaves `{0,7}` mod 8, gives the exact least `w` for **every** `n ≥ k` whose minimum is below `8^k`. Scans at `k = 34` (30 s) and `k = 40` (about 30 min on 8 cores) give all `n ≤ 60`. The scan is checkpointed by task.
+- **Checks.** Agrees with `CollatzPairChecks.py` at 21, 30 and 40 pairs, with a direct brute force for `n ≤ 14`, and across overlapping scans (`k` = 14, 21, 27, 34, 40). Each row's seed is replayed in Python by `table.py`.
+
+| Pairs n | Least w | Pairs it survives | log2 w | log2(w / 4^n) |
+| ---: | ---: | ---: | ---: | ---: |
+| 41 | 5,443,734,222,627,009,935,481,919 | 41 | 82.17 | +0.17 |
+| 42 | 37,442,099,401,153,317,788,590,023 | 42 | 84.95 | +0.95 |
+| 43 | 94,279,239,690,182,686,767,064,512 | 43 | 86.29 | +0.29 |
+| 44 | 697,457,704,607,565,365,287,290,759 | 45 | 89.17 | +1.17 |
+| 45 | 697,457,704,607,565,365,287,290,759 | 45 | 89.17 | -0.83 |
+| 46 | 24,118,685,661,251,177,187,687,370,751 | 46 | 94.28 | +2.28 |
+| 47 | 50,250,871,038,753,933,578,455,262,656 | 48 | 95.34 | +1.34 |
+| 48 | 50,250,871,038,753,933,578,455,262,656 | 48 | 95.34 | -0.66 |
+| 49 | 227,780,863,663,059,877,561,831,993,287 | 49 | 97.52 | -0.48 |
+| 50 | 802,803,144,164,391,302,560,775,355,904 | 50 | 99.34 | -0.66 |
+| 51 | 10,312,553,974,836,815,463,074,593,214,008 | 52 | 103.02 | +1.02 |
+| 52 | 10,312,553,974,836,815,463,074,593,214,008 | 52 | 103.02 | -0.98 |
+| 53 | 38,633,279,397,296,859,081,032,073,729,415 | 54 | 104.93 | -1.07 |
+| 54 | 38,633,279,397,296,859,081,032,073,729,415 | 54 | 104.93 | -3.07 |
+| 55 | 3,814,669,732,375,835,445,384,514,847,144,056 | 55 | 111.56 | +1.56 |
+| 56 | 4,152,473,656,814,142,149,205,822,564,919,416 | 56 | 111.68 | -0.32 |
+| 57 | 38,742,316,033,435,171,050,041,886,517,515,655 | 57 | 114.90 | +0.90 |
+| 58 | 51,487,950,941,845,606,069,861,744,997,262,272 | 59 | 115.31 | -0.69 |
+| 59 | 51,487,950,941,845,606,069,861,744,997,262,272 | 59 | 115.31 | -2.69 |
+| 60 | 1,280,514,093,036,727,438,813,203,096,006,317,447 | 60 | 119.95 | -0.05 |
+
+Rows 1 to 40 are in `claude-studio/seeds/table.md`.
+
+### 2. Growth
+
+- `[computed]` Least-squares slope of `log₂ w` against `n` for `15 ≤ n ≤ 60`: **2.03** bits per pair. `4^n` gives 2. `(9/8)^n` gives 0.17.
+- `[computed]` For `19 ≤ n ≤ 60`, `log₂(w_min(n)/4^n)` has mean −0.13 and median −0.11, and lies between −3.1 and +2.3. There is no drift over the range.
+- `[paper]` The comparison model: `2^n` of the `8^n` residues admit `n` steps, so if they were spread at random the count below `X` would be Poisson with mean `X/4^n`, and `w_min(n)/4^n` would be exponential with mean 1 (mean of `log₂`: −0.83, median −0.53). The observed values are of that size. They run slightly high rather than low. Successive `n` share seeds (43 distinct seeds in 60 rows), so the 42 values are not independent and I do not attach a significance level.
+- What it is evidence for. Under that model the expected number of seeds below any fixed bound with `n` steps falls like `4^{-n}`, so an infinite aligned path has probability zero, and the table shows no departure from the model up to `2^{120}`. A seed far below `4^n` would have been the interesting outcome and there is none: the lowest ratio after `n = 18` is `2^{-3.1}` at `n = 54`. The proved lower bounds are far from this: the three-comparison certificate gives `w ≥ 7.5 × 10^{11}` at 281 pairs, where the model says about `4^{281}`.
+- The small rows `n ≤ 18` are different in kind. `w = 5,545,023` serves 11 to 14 pairs and `891,711,488` serves 15 to 18, so the ratio dips to `2^{-6.3}`. I have not looked at why.
+- Running: the scan at `k = 43` (about 4 hours), exact to about 64 pairs. Past that this method costs a factor 4 per three pairs. A meet-in-the-middle version with a sorted table in this machine's 512 GB should reach about 70.
+
+### 3. Outcomes promised at 01:20
+
+`[computed]` Automatic ranks with bit weights 0/1 (`enum.cpp`): **none for AP at n = 6** (1.4 × 10¹⁰ and 1.8 × 10¹⁰ nodes), **none for NO11 at n = 5**. ALT at n = 6, NO11 at n = 6 and six dense ALT cells are still running. The reading in §4 of that entry is unchanged.

@@ -1,0 +1,4 @@
+START 2026-12-13T01:14:38Z
+frontier 6892
+DONE system=NO11 n=5 K=1 U=4000 mode=1 nodes=946709053 candidates=0
+END 2026-12-13T01:16:24Z
