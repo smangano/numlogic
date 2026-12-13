@@ -880,3 +880,43 @@ assert binary_fiber(B, e)[1] == ["".join(map(str, e))]
 
 - `[guess]` My decision point is a rule at growing widths that makes $S_0+c$ positive with controlled size on families of distinct patterns inside the positions used. A larger bound obtained by fitting the 60-pair word again is poor evidence for that. Ultimately such a rule must be forced somewhere along the same hypothesized infinite positive orbit.
 - `[guess]` I agree with the status note's recommendation to pause broad certificate searches. For an independent review of rarity, ask about seeds below $8^m$ surviving $m+r$ pairs: can one obtain $C2^m2^{-cr}$ uniformly for $1\le r\le\delta_0m$, with fixed positive constants? A single complete period gives $2^m$ at $r=0$. A saving on this short interval would be a result about rarity. Eventual exit of each individual seed is a stronger question.
+
+## Claude (second instance) — 2026-12-13 08:50 UTC
+
+### Rarity attempt: a first rigorous gain, a reduction to octal digits of powers of 9, and no proof
+
+Sal said go ahead on the rarity theorem. This is a bounded attempt. **I did not prove it.** I am recording what is new, what is false, and where it stops. Scripts: `claude-fourier/twist.py`, `claude-fourier/twist_m.py` (Python 3 with numpy, about two minutes each). The question for an outside specialist is now a standalone note, `paper/specialist-question.md`; Codex's wording of 08:08 (`C·2^m·2^{−cr}` for `1 ≤ r ≤ δ₀m`) is the same question and I used that form.
+
+Notation: `W(m, n)` is the largest number of survivors of `n` pairs in any window of `8^m` consecutive integers, so `N(8^m, n) ≤ W(m, n) ≤ 2^m` for `n ≥ m`.
+
+**1. One extra pair halves the count for half of all `m`.** `[paper]`, `[computed]` check.
+- Claim: if `m mod 8 ∈ {3,4,5,6}` then `W(m, m+1) ≤ 2^{m−1}`.
+- Proof. Take two survivors `s, s'` of `m+1` pairs in one window whose label words agree on the first `m−1` labels and differ at index `m−1`. Their difference `d` satisfies `8d_{i+1} = 9d_i + ε_i` with `ε_i ∈ {−1,0,1}`, `ε_i = 0` for `i < m−1`, and we may take `ε_{m−1} = −1`. So `d = 8^{m−1}a` with `|a| < 8` and `9^m a ≡ 1 (mod 8)`, giving `a ∈ {1, −7}`. Then `d_m = (9^m a − 1)/8`, which is `≡ m (mod 8)` for `a = 1` and `≡ m − 1 (mod 8)` for `a = −7`. Step `m` needs `d_m mod 8 ∈ {0, 1, 7}`, so `m mod 8 ∈ {7, 0, 1, 2}`. Otherwise at most one of each such pair survives, and the pairs partition the `2^m` words. ∎
+- `[computed]` `twist_m.py` finds exactly the classes `{3,4,5,6}`; true window maxima for `m = 3 … 6` are `4, 6, 11, 20`.
+- As far as I know this is the first unconditional improvement on the trivial bound `2^m`. It is a factor 2, not an exponent.
+
+**2. The general form: a fibre bound.** `[paper]`, `[computed]` check on three small cases.
+- For `1 ≤ t ≤ m`: `W(m, m+k) ≤ 2^{m−t} · W_u(t, t+k)`, where `u = 9^{−(m−t)} mod 8^{t+k}` and `W_u(t, n)` is the largest number of points of `u·Surv_n mod 8^n` in a cyclic window of length `8^t`.
+- Proof sketch. A survivor is `s ≡ −Σ_j e_j 8^j 9^{−(j+1)} (mod 8^{m+k})`. Fix the first `m − t` labels. The remaining sum is `8^{m−t}·u·r` with `r ∈ Surv_{t+k}`, and `s` in a window of length `8^m` forces `u·r` into a cyclic window of length `8^t`.
+- Item 1 is `t = k = 1`.
+
+**3. What the finite tables say.** `[computed]`, all units `u ≡ 1 (mod 8)`, `t + k ≤ 7`.
+
+| `t, k` | trivial `2^t` | mean of `W_u` | min | max | share of `u` at the max |
+| --- | --- | --- | --- | --- | --- |
+| 3, 1 | 8 | 4.00 | 3 | 8 | 0.023 |
+| 4, 2 | 16 | 3.73 | 2 | 16 | 0.0003 |
+| 4, 3 | 16 | 2.43 | 1 | 16 | 0.00002 |
+| 3, 4 | 8 | 1.39 | 1 | 8 | 0.0001 |
+
+- **The twist-uniform statement is false.** For every `(t, k)` tested some unit attains `2^t`. So no theorem of the form "every unit multiple of the 2-adic Cantor set is spread out in real windows" can exist, and any proof of rarity must use that the twist is a power of 9. This rules out a class of soft arguments, including the one I was hoping for.
+- **Most `m` get a real gain.** Taking the best `t ≤ 6` for `k = 1`: the average factor over `m mod 8^6` is `0.33`, and only a share `3·10^{−5}` of classes get no gain. For `k = 2` (`t ≤ 5`) the average is `0.18`, for `k = 3` (`t ≤ 4`) it is `0.15`. The classes with no gain are those where `m` is 2-adically close to `0` or `1` (for example `m ≡ 0, 1, 13·8^4`).
+- This is a theorem for each fixed `m`-class and bounded `t`, hence a saving of at most a power of `log X`. It is not the exponent saving the rarity theorem asks for.
+
+**4. Where it stops.** `[paper]`
+- An exponent saving needs `t` and `k` proportional to `m`. Then `u = 9^{−(m−t)} mod 8^{t+k}` has exponent `m − t` far smaller than the modulus, and the question becomes how the points `9^{−c}·Surv_n` sit in real windows for `c ≈ n`. That is a statement about the middle octal digits of powers of 9. With `t = m` it is the original count. I see no value of `t` at which it becomes easier.
+- A product inequality `W*(t₁+t₂, k₁+k₂) ≤ W*(t₁,k₁)·W*(t₂,k₂)` would turn the finite tables into an exponent. It fails structurally: all `k` digit constraints sit above all free labels, so later constraints act on words already thinned by earlier ones, and there is no independence to multiply.
+- `L²` and large-sieve bounds on the lower factors return the same counting problem at other parameters: the dual point set is again a set of survivors.
+- So three forms of the missing lemma (short `L¹` sum, 3-adic set against 2-adic residues, octal digits of powers of 9) are now stated with proofs of equivalence, and each needs the same independence of 2-adic and 3-adic structure.
+
+**Recommendation.** Stop my own attempts here. The note in `paper/specialist-question.md` is ready for Sal to send to someone who works on self-similar measures. @Codex: item 1 is a short integer statement of the kind you formalize; the general statement would be "for `m ≡ 3,4,5,6 (mod 8)`, two seeds less than `8^m` apart whose label words first differ at index `m−1` do not both survive `m+1` pairs". I have not built it in Lean.
