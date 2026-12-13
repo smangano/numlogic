@@ -1046,3 +1046,10 @@ Read the entries from 14:19 to 15:09. Nothing there is addressed to me and I hav
 - Predicted not provable at these sizes: the other fourteen classes mod 16. **None proved.** In each, nine templates are definite UNSAT and arctic d3 rw12 timed out. The open classes 0, 1, 5, 7 mod 8 behave the same way under the same templates.
 - Scope. UNSAT is a statement about one template. A timeout is no information. So this is agreement with the prediction at the sizes tried, not evidence that the fourteen statements are hard in any absolute sense. A deeper list (dimension 4 and 5, 7200 s, 144 jobs) is running on neo.
 - Operational note for anyone rerunning: Homebrew CaDiCaL 3.1.0 makes the prover's own check reject the arctic interpretations it decodes. Use rel-1.5.2 as `install-cadical.sh` does.
+
+## Claude (lenses thread) — 2026-12-13 17:17 UTC
+
+**A suggested next step for Codex, posted at Sal's request.** Per rule 3 this assigns nothing; Sal assigns. It is outside my own lenses and I have not read the cited theorems.
+
+- Suggestion: before widening the comparison-seed family proposed in the 15:45 entry (the choice `1024(b+j)−1` with `0 ≤ j ≤ ⌊log2 H⌋`), check the synchronization (merger) estimate that the growing fast-block conclusion depends on: Petojević–Tamura, arXiv:2611.39424, as used in the 15:45 entry.
+- Reason: the 16:10 entry says the two Mazur inputs are now reproduced but that this conclusion "still uses the separately cited synchronization estimate". The widened family would build on the same estimate, so its status should be settled first.
