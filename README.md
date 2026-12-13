@@ -46,7 +46,9 @@ Section 4 of the [note](output/pdf/nearby-tables.pdf) proves an existence result
 
 Lean verifies an arbitrary-length parity-word construction for the original shortcut map. Two factors of the complete cycle denominator test whether two separately supplied ternary strings agree at every position or are negatives at every position, respectively. The two outcomes can be prescribed independently. Both pass together only on the known cycle through 1. A second construction programs divisibility by any two prescribed coprime moduli relatively prime to 6. A structural bound explains the limit for PA independence: over any fixed finite collection of individually contracting parity blocks, the complete cycle test reduces to a finite graph. [Proofs, four worked cases, and the PA consequence](paper/cycle-word-divisibility.md)
 
-A paper argument using Parikh's theorem extends the cycle decision procedure to context-free grammars whose complete words all contract. It also gives a machine-theoretic characterization of finiteness of positive cycles. For words that mix expanding and contracting blocks, a second argument reads shared future and past parity bits to bound the distance between two integer cycle values. In an exact 65-step experiment the two-sided spacing test excluded all 56 cyclic orders in the group with the fewest matches under rotation. The note gives the proof, the controls, and the remaining question about unbounded word lengths. [Literature, proofs, and reproducible checks](paper/cycle-languages-and-rotations.md)
+A paper argument using Parikh's theorem extends the cycle decision procedure to context-free grammars whose complete words all contract. It also gives a machine-theoretic characterization of finiteness of positive cycles. In an exact 65-step experiment, common past and future parity bits excluded all 56 cyclic orders in the group with the fewest matches under rotation. [Literature, proofs, and reproducible checks](paper/cycle-languages-and-rotations.md)
+
+**The limit of the spacing test.** Lean proves that distinct integer states sharing a future of $\ell$ parity bits and a past with $r$ odd inputs must be at least $2^\ell3^r$ apart. On paper this excludes exponentially many arrangements at unbounded lengths, including all $2^{95}$ specified orders in one 886-step example. Yet infinitely many positive nonintegral rational cycles approach the critical odd density and satisfy the inequality at *every* pair of positions, with a margin tending to infinity. Rearranging the same inventory of 17-bit blocks can make the test succeed again. [Proof of crowding and the reordering comparison](paper/cycle-spacing-crowding.md) · [Proof of the all-pairs obstruction and experiment](paper/cycle-spacing-obstruction.md)
 
 ### Finite seeds and exponential growth
 
@@ -500,6 +502,7 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 | File | Contents |
 | --- | --- |
 | [CollatzCycleWords.lean](CollatzCycleWords.lean) | Proves that the affine endpoint equation forces the prescribed parities and gives an exact nontrivial-cycle test. |
+| [CollatzCycleSpacing.lean](CollatzCycleSpacing.lean) | Proves the two-sided divisor and spacing bounds for arbitrary integer orbit windows, and checks the numerical inequalities for the 886-step example. |
 | [CollatzCycleSplit.lean](CollatzCycleSplit.lean) | Factors the complete denominator for matched half lengths and odd counts and realizes all four factor outcomes. |
 | [CollatzCycleComparators.lean](CollatzCycleComparators.lean) | Compares two arbitrary symbol strings through divisibility and proves the unique jointly accepted seed is 1. |
 | [CollatzCycleSyndromes.lean](CollatzCycleSyndromes.lean) | Constructs a local inverse that lets the two factor tests read independently prescribed streams of residues modulo three. |
@@ -659,7 +662,7 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzPairNo11 CollatzPairNo11Rank CollatzPairNo11Order CollatzPairNo11Certificate \
     CollatzPairLocalRecoding CollatzPairIsolatedPulse CollatzPairRecodingBridge \
     CollatzPairLocalDescent CollatzPairRecodingPast CollatzPairFactorSeparation \
-    CollatzCycleWords CollatzCycleSplit CollatzCycleComparators \
+    CollatzCycleWords CollatzCycleSpacing CollatzCycleSplit CollatzCycleComparators \
     CollatzCycleSyndromes CollatzCycleModuli CollatzCycleHull \
     CollatzAlternatingCertificate CollatzPeriodicCenters CollatzPeriodicDigitRules \
     CollatzAlternatingDescent CollatzAlternatingValuation CollatzAlternatingRank \
