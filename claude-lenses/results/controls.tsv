@@ -1,0 +1,8 @@
+c-4mod8	QED	1.2
+c-2mod8	QED	1.4
+p-6mod16-nat-d3-rw4	UNSAT	7.4
+c-3mod8	QED	8.8
+p-12mod16-nat-d3-rw4	UNSAT	6.8
+c-6mod8	QED	61.5
+p-6mod16-arc-d3-rw12	QED	79.1
+p-12mod16-arc-d3-rw12	QED	398.5

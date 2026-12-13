@@ -1,0 +1,8 @@
+c-2mod8	srs/avoid-2mod8.srs -i natural -d 3 -rw 4 -any -work 1
+c-4mod8	srs/avoid-4mod8.srs -i natural -d 3 -rw 4 -any -work 1
+c-6mod8	srs/avoid-6mod8.srs -i arctic -d 3 -rw 12 -any -work 1
+c-3mod8	srs/avoid-3mod8.srs -i natural -d 3 -rw 11 -any -work 1
+p-6mod16-nat-d3-rw4	srs/avoid-6mod16.srs -i natural -d 3 -rw 4 -any -work 1
+p-6mod16-arc-d3-rw12	srs/avoid-6mod16.srs -i arctic -d 3 -rw 12 -any -work 1
+p-12mod16-nat-d3-rw4	srs/avoid-12mod16.srs -i natural -d 3 -rw 4 -any -work 1
+p-12mod16-arc-d3-rw12	srs/avoid-12mod16.srs -i arctic -d 3 -rw 12 -any -work 1
