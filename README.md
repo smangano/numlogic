@@ -539,7 +539,9 @@ The convergence fraction in $511\bmod1024$ has the same limit as the full popula
 
 Both Mazur density proofs were rebuilt from their pinned sources. Lean verified the precise hypotheses used here and the axioms for all seven published declarations. [Audit, reproduction commands, and Lean bridge](paper/mazur-audit/README.md)
 
-A second comparison sends almost every representative to a smaller seed with a long suffix of binary ones, assuming the cited merger estimate. Lean checks three families explaining why a second fixed companion cannot improve the exponent in the merger failure bound. [Smaller seeds and the two-companion obstruction](paper/density-of-the-exact-nine-class.md#comparing-with-a-smaller-seed)
+A second comparison sends almost every representative to a smaller seed with a long suffix of binary ones, using the rebuilt synchronization upper bound. Lean checks three families explaining why a second fixed companion cannot improve the exponent in the merger failure bound. [Smaller seeds and the two-companion obstruction](paper/density-of-the-exact-nine-class.md#comparing-with-a-smaller-seed)
+
+Allowing $1+\lfloor\log_2 H\rfloor$ smaller companions improves the order of the fraction missing all comparisons by shortcut $H$. In each of the three rows the paper argument gives $o(H^{-1/2})$, using the single-shift synchronization theorem and Tao's renewal estimate. It gives no guarantee for an individual seed on successive attempts. Lean checks the finite comparison rule and a concrete success with the sixth companion. [Growing-family proof and experiment](paper/growing-companion-mergers.md) · [Synchronization audit](paper/synchronization-audit/README.md)
 
 ## Lean modules
 
@@ -562,6 +564,7 @@ A second comparison sends almost every representative to a smaller seed with a l
 | [CollatzDensityDiscrepancy.lean](CollatzDensityDiscrepancy.lean) | Compares a residue-class count with the global count at the same cutoff by counting adjacent label changes. |
 | [CollatzDensityQuartet.lean](CollatzDensityQuartet.lean) | Checks the 148-step first arrival of four consecutive class members and proves their synchronized merger persists under every common higher-bit extension. |
 | [CollatzDensityGuards.lean](CollatzDensityGuards.lean) | Checks three residue families in which two smaller-seed comparisons reduce to a single comparison at distance one. |
+| [CollatzGrowingCompanions.lean](CollatzGrowingCompanions.lean) | Constructs a comparison seed matching any prescribed number of low bits, bounds the remaining displacement, and checks a merger of 314,879 with the smaller seed 109,567. |
 | [CollatzGrayGaps.lean](CollatzGrayGaps.lean) | Reads the next odd gap from trailing Gray ones, checks the three-bit aligned-pair residues, and proves how the Gray word extends at $4x+1$. |
 | [CollatzBlockHandoffBudget.lean](CollatzBlockHandoffBudget.lean) | Proves the two-block odd-count test for every seed above one and the exact first descent of $39+256q$. |
 | [CollatzBlockHandoff.lean](CollatzBlockHandoff.lean) | Decides the earliest possible endpoint descent among extensions and gives arbitrarily high starts attaining the sharp first-drop time after an all-odd prefix. |
@@ -701,7 +704,7 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzBlockHandoffBudget CollatzBucketBounds CollatzCoalescence \
     CollatzMersenneReentry CollatzNineOddCircuit CollatzReentryCofactor CollatzReentryWitness \
     CollatzReentryDensity CollatzDensityWindows CollatzDensityDiscrepancy CollatzDensityQuartet CollatzDensityGuards \
-    CollatzCoefficient CollatzDigitEnvelope CollatzOddMersenneBasics \
+    CollatzCoefficient CollatzDigitEnvelope CollatzGrowingCompanions CollatzOddMersenneBasics \
     CollatzMersenneGapTwo CollatzMersenneObstacle CollatzMersenneRigidity \
     CollatzMersenneClockGap CollatzMersenneOddBudget CollatzSecondBlock \
     CollatzBalancedRecord CollatzCutObstruction CollatzUniversalReturn CollatzPowerPrefixes \

@@ -1,0 +1,19 @@
+$ lake env lean -o .lake/build/lib/lean/SynchronizationAudit.olean SynchronizationAudit.lean
+'PetojevicTamura.OriginalBridge.state_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetojevicTamura.ResidueCorrespondence.mem_exceptionalResidues_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Numlogic.SynchronizationAudit.fixedShift19683' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Numlogic.SynchronizationAudit.allShiftsExplicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Numlogic.SynchronizationAudit.allHorizons' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lake env leanchecker --verbose D5.S3.Analytic.PetojevicTamura.Dynamics SynchronizationAudit
+replaying SynchronizationAudit
+replaying D5.S3.Analytic.PetojevicTamura.Dynamics.CollatzInvariant
+replaying D5.S3.Analytic.PetojevicTamura.Dynamics.UniformCoalescence
+replaying D5.S3.Analytic.PetojevicTamura.Dynamics.OriginalBridge.Transitions
+replaying D5.S3.Analytic.PetojevicTamura.Dynamics.ResidueCorrespondence
+replaying D5.S3.Analytic.PetojevicTamura.Dynamics.OriginalBridge
+
+$ lake env leanchecker --fresh --verbose SynchronizationAudit
+replaying SynchronizationAudit with --fresh

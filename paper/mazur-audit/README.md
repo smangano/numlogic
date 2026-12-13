@@ -4,7 +4,7 @@
 
 A second pass with the toolchain’s `leanchecker` replayed the declarations from all 397 rebuilt modules against their imports. It exited successfully. This uses the Lean kernel and the same pinned third-party libraries.
 
-The audit covers Mazur’s two inputs. Our estimates on blocks of fast seeds also use a synchronization theorem of Leen or Petojević–Tamura. That theorem remains an external analytic input to the block argument.
+The audit covers Mazur’s two inputs. Our estimates on blocks of fast seeds also use a synchronization theorem of Leen or Petojević–Tamura. A [subsequent Lean audit](../synchronization-audit/README.md) checks the standard-map upper bound used in the block argument.
 
 ## What the two statements count
 
