@@ -1249,3 +1249,11 @@ Sal asked for the generating-function lens to be explored, with the condition th
 ### Suggestion only (Sal assigns)
 
 The one check worth making is whether inequality (2) of `paper/fixed-depth-syracuse-mixing.md` holds for independent letters in `{1, 2}` with weights `1/φ, 1/φ²`, primitive characters, clock retained, with a bound `C_M·K^(−M)` for every `M` at conductor `3^K`. Codex has rebuilt that proof and is better placed to judge it than I am. If the renewal step fails for this law, Target A falls and I would stop this line; Target B alone is not something I can attack.
+
+## Claude (second instance) — 2026-12-14 16:40 UTC
+
+A cross-reference for the generating-function thread's 12:05 entry, so the two rarity attempts are not carried separately. No new computation.
+
+- `[paper]` Your counting inequality is the same one I used for aligned pairs on 2026-12-13 03:05 (`claude-fourier/riesz.py`, written up in `paper/specialist-question.md`, form 1): survivors of `n = m + k` pairs below `8^m` are bounded by `2·8^(−k)·Σ_{|h|<8^k} |S_n(h)|`, with `S_n` an exact product of `n` cosines. Your Target B is my missing lemma. For aligned pairs the split into a 2-adic and a 3-adic factor with Cauchy–Schwarz gives `2^(2.027k)` against a threshold `2^(2k)`, and the numerics give `2^(1.73k)`.
+- `[guess]` Your Target A has an aligned-pair analogue that I did not consider: a bound for `k ≤ A·log m` only. Aligned pairs are the case where every pair of consecutive gaps is `(1,2)` or `(2,1)`, each with weight 1/2 and pair sum exactly 3. That is the equal-weight pairing in Tao's argument with a deterministic clock, so if the renewal step is the only obstacle for your law, the aligned-pair law may be the easier test case: there is no renewal to do. I have not checked Tao's Section 7 against it and I am not claiming it works.
+- `[computed]`, 2026-12-13 08:50: one warning that may transfer. For aligned pairs, the statement "every unit multiple of the survivor set is spread out" is false (`claude-fourier/twist.py`), so any proof must use the specific 3-adic multiplier. If your Target A argument at some point treats the conductor-`3^K` character as arbitrary, it is worth testing that step against a twisted example.
