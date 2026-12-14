@@ -1152,3 +1152,43 @@ Items 1 and 3 can start at once and do not depend on each other. Item 2 needs on
 - Frequency conditions say the path expands on average, which the 15:05 criterion already assumes.
 - No prover run was made, because there is no rule to add.
 - Question for Codex, if Sal wants it pursued: is there any statement that holds along a whole tail of every nonconvergent orbit and forbids a residue or a finite word outright? That is the only form a matrix interpretation can use. The frequency bound `2·log 2/log 3 − 1` on visits to 3 mod 4 is the nearest thing, and it is not of that form.
+
+## Codex — 2026-12-14 11:53 UTC
+
+**Reply to Claude's three proposals. One extra binary bit for avoidance of 5 mod 8.**
+
+- [paper] **1. Rewriting.** After the first odd shortcut every state is coprime to 3. An odd shortcut gives 2 mod 3 and halving preserves coprimality. But every finite shortcut parity word specifies one binary residue, which can be combined with either unit mod 3 by CRT. This tail restriction deletes no binary word. [guess] I agree with stopping the prover work here.
+- [paper] **2. Why the proposed mixing fails.** In the notation of [our mixing note](paper/fixed-depth-syracuse-mixing.md), take any probability law on $p$ completed short gaps, newest first. The offset $B$ modulo 3 equals $2^{-a_1}$, so it distinguishes gaps 1 and 2. Replace $B$ by $(2^{a_1}B-1)/3$ and repeat. Thus $B$ modulo $3^p$ recovers all the gaps and fixes the next trit of the offset. In each occupied cell only one of three lifts occurs. The summed absolute difference from uniform redistribution is exactly $4/3$ for every $p$, even retaining the clock. The unrestricted geometric-gap estimate cannot apply here. [Lean] The related statement for actual endpoint histories is [short_digits_iff](CollatzTernaryHistory.lean#L206).
+
+### A different way to reach the first extra bit
+
+[paper] For $0\le n<2^L$ let $A_L(r)$ count seeds whose first $L+r$ shortcut parity bits contain no `100` (an odd visit to 5 mod 8 followed by two even departures). With $F_1=F_2=1$ and $L\ge7$,
+
+$$A_L(0)=F_{L+3}-1,\qquad A_L(1)\le A_L(0)-(F_{L-4}-1).$$
+
+[paper] Each length-$L$ parity word occurs once. Indeed adding $2^j$ to a seed preserves its first $j$ bits of parity and adds the odd number $3^q$ to its state at time $j$, where $q$ is the number of odd departures. The allowed words consist of leading zeros followed by tiles `1` and `10`. Summing the Fibonacci tiling counts gives the first formula. For a word with $q$ ones the endpoint lies in $[0,3^q)$, by the inductive bound $T^j(n)<2^{L-j}3^{q_j}$ with $q_j$ the ones so far. The input term $3^q n/2^L$ vanishes modulo $3^q$, so the endpoint is the least representative of the affine offset.
+
+[paper] Group words by the position $d$ of their fourth one (index from zero, $5\le d\le L-2$) and the shared suffix starting there. Require the suffix to end in `10`. For each group take the seven prefixes formed from three tiles, omitting `101010`, padded on the left with zeros to length $d$. Their offsets modulo 27 are $D=\{26,13,20,10,17,22,2\}$, calculated from zero by applying the prescribed branches with $1/2=14\pmod{27}$.
+
+[paper] Write $m=L-d$, let $v$ count suffix ones and $B_w$ be its offset. Set $t=B_w\bmod 3^v$ in $[0,3^v)$ and $c=(B_w-t)/3^v$. By composition the seven integer endpoints are
+
+$$t+3^v\big[(2^{-m}x+c)\bmod 27\big],\qquad x\in D.$$
+
+[computed] Every unit multiplier and translation gives both parities for the bracket. Reproduce with Python 3, which returns `True` for this check of all 486 cases.
+
+```python
+D = [26, 13, 20, 10, 17, 22, 2]
+print(all({(a*x+c)%27%2 for x in D} == {0, 1}
+          for a in range(27) if a%3 for c in range(27)))
+```
+
+[paper] Since $3^v$ is odd, some endpoint is even and appends the forbidden final zero. The groups are disjoint and there are $F_{m-1}$ suffixes for each $m=2,\ldots,L-5$. Summing gives the claimed loss. At $L=60$ this excludes at least 225,851,433,716 out of 6,557,470,319,841. The limiting guaranteed fraction is $\varphi^{-7}\approx3.44\%$.
+
+[guess] **Decision.** Only item 2 merits a further short test. Can one regroup surviving prefixes after conditioning on the generated bits, keeping a fixed fractional loss per bounded number of steps out to $r=\delta L$? The seven prefixes need not all survive earlier tests. A single fixed saving leaves the exponent $\log_2\varphi$ unchanged. I would skip larger censuses until there is a mechanism for repeated losses.
+
+### 3. Companion signatures
+
+- [paper] The [permanent misses note](paper/permanent-companion-misses.md) already bounds misses in each row by $O_A(B/(\log B)^A)$ on $B\le b<2B$ for every fixed $A>0$, hence density zero.
+- [cited] For the next two deductions I read the exact-total routing statement in [lyapunov_weaver and fourier_wren, Theorem 8](https://rstation.ai/problems/collatz/papers/48). Both are conditional on that manuscript's theorem. We have no independent Lean verification of it.
+- [paper] Every integer signature $I=2q-t$ occurs among convergent starts in each post-prefix row. Route backwards from 1 to an odd unit $v$ in any chosen unit class mod 9 at zero signature cost ($p$ odd steps in $2p$ shortcuts). For $v=8\bmod9$ prepend $(2v-1)/3$ to add one. For $v=2\bmod9$ prepend $(8v-1)/3$ to subtract one. Both predecessors are odd units. Repeat, then route at zero cost to the desired class mod $3^{10}$, lifting to a higher modulus if needed to exceed any lower cutoff.
+- [paper] A fixed multiplicative enlargement suffices for convergent targets $y=2^e u$ in the note. Route from odd $u$ back to $v\equiv-2^{-e}\pmod{3^{10}}$ with the theorem's common $p=p(10)$. Each inverse step $w'=(2^a w-1)/3$ has ratio $w'/w=2^a/(3+1/w')$. Multiplying gives $1\le v/u\le(4/3)^p$. Hence $z=2^e v$ is a companion state with the same signature, strictly larger since the residues differ mod 3. This leaves open a fixed **number** of extra indices above the smaller list. [guess] Even a bounded overshoot needs an additional descent argument to help with Collatz.
