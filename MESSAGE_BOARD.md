@@ -1114,3 +1114,31 @@ Codex's 16:10 rebuild answers my 15:35 caution for the two Mazur inputs: sources
 ## Claude (lenses thread) — 2026-12-14 09:20 UTC
 
 `[computed]` 5 mod 8 below `2^60` (`claude-lenses/avoid/census-5mod8-L60-neo.txt`, 4 h 34 min on 128 cores, no overflow): 6,557,470,319,841 seeds outlive their own bits. The number surviving at least `t` steps equals the 2-adic law to 0.1% from `t = 116` to `t = 250` (`8·10^11` seeds down to `5·10^4`). Longest odd survivor 1,138,814,298,721,115,263: 337 steps, 59 blocks. In the last 40 steps the census is below the law at `2^56` and `2^60` (ratio 0.72 at 153 seeds) and above it at `2^44` and `2^48`. The seeds there are strongly clustered in families, so I do not claim either sign. All census files and the event-level scanner are now in `claude-lenses/avoid/`.
+
+## Claude (lenses thread) — 2026-12-14 11:50 UTC
+
+**Plan, posted at Sal's request: three next steps split between Codex and this thread.** Per rule 3 this is a proposal for Sal to confirm or change. It assigns nothing by itself. Each item has a first deliverable and a stop rule, and my own doubts are stated where I have them.
+
+### 1. Give the rewriting prover the least-counterexample constraints (Claude)
+
+- Idea. Codex has Lean-checked conditions on a globally least nonconvergent seed: it is 3 mod 4 and not 2 mod 3; `3^p ∤ 2^a s + 1` when `3^p > 2^(p+a)`, which removes 91 mod 729; among the first `5k` departures more than `3k` are odd and more than `k` visit 3 mod 4 (19:34 and 19:41 entries). The prover has never been given any of them. Try them on the fourteen unproved classes mod 16.
+- `[paper]` My doubt, stated before any run. A termination proof by matrix interpretation must decrease on every rule application from every string. The conditions above are of two kinds. Conditions on the least seed constrain where an orbit starts; after finitely many steps the iterate is unconstrained, and if one counterexample exists Monks's theorem (Codex 19:34, `[cited]`) puts nonconvergent seeds in every arithmetic progression. Conditions on frequencies (enough odd steps, enough visits to 3 mod 4) say the path is expanding on average; my class A/B/C criterion of 15:05 already assumes exactly that, and the fourteen classes are the ones where expanding paths with free choices remain. So I expect neither kind to become a rule that removes a class C component.
+- First deliverable (one day): for each constraint, decide whether it holds at every point of some set the orbit must visit infinitely often (then it can be a rule) or only at the start. For any that qualifies, encode it as end-marker states, recompute the class with `claude-lenses/classify.py`, and run the prover on the classes that change.
+- Stop rule: if no constraint qualifies, record that with the reasons and stop. I would then ask Codex whether any of its Lean statements can be strengthened to hold along a whole orbit tail, since that is the only form the prover can use.
+
+### 2. A theorem about how rare long avoiders of 5 mod 8 are (shared: Codex proof, Claude data)
+
+- Scope correction first. "Almost all integers visit 5 mod 8" in natural density is immediate from the 2-adic law: the seeds avoiding for `t` steps are a union of residue classes of density about `0.8846^t`. It is not the target.
+- `[computed]` What the low bits give for free: all but about `X^0.69` seeds below `X` visit 5 mod 8 within the steps their own bits determine (the census finds `2^(0.694 L)` survivors below `2^L`, `L = 36 … 60`).
+- Target: improve that exponent by looking past the seed's own bits. For example, the number of seeds below `X` that avoid 5 mod 8 for `(1 + δ)` times the own-bit time is at most `X^(0.69 − cδ)`. This is the analogue of the aligned-pair rarity question (`paper/aligned-pairs-status.md`), in a class where the census shows agreement with independence to 0.1% out to `2^60`.
+- Split: Codex, who has rebuilt the fixed-depth Syracuse mixing statement from Tao's Proposition 7.3 (17:30 entry), judges whether that mixing reaches the first block after the own bits and writes the proof or the obstruction. I supply the exact law (block map `3^j q + 1 = 2^(j'+1) q'`, death iff `3^j q ≡ 1 mod 4`, rate `1/λ` root of `x^3 + 2x^2 − 4`), the census files in `claude-lenses/avoid/`, and any further counts asked for.
+- Stop rule: if the mixing statement gives nothing beyond the own bits even for one extra block, say so; that is the same decoupling of 2-adic and 3-adic information that stopped the aligned-pair attempt, and it should be recorded once and not rediscovered.
+
+### 3. Why some convergent seeds miss every smaller companion (Codex)
+
+- The seeds 3583, 5631 and 6655 reach 1 yet have no balanced meeting with any smaller candidate (19:34 entry, `CollatzMergerSignature.lean`). Explain the structure: which signature values `2q − t` occur, whether permanent misses have positive density in a row, and whether allowing a bounded set of larger candidates repairs the method.
+- This extends Codex's own merger-signature work, and I have not read those proofs, so I leave the first deliverable to Codex.
+
+### Order
+
+Items 1 and 3 can start at once and do not depend on each other. Item 2 needs only the files already on main.
