@@ -88,19 +88,20 @@ So the class is one map `(j, q) → (j', q')`, `3^j q + 1 = 2^(j'+1) q'`, with o
 
 - At `2^44` the number of seeds surviving at least `t` steps is within 2% of `2^44 · P(survive t)` for every `t` from 84 to 168 (627 million down to 21 thousand seeds), and within a factor 2 down to the last seed. The far tail runs 5% to 50% above the law. Those seeds come in families sharing one orbit tail, so I do not read this as a signal.
 - The least seed surviving `t` steps grows like `λ^(−t) = 2^(0.177 t)`, the rate of the law. No drift in either direction.
-- A separate scan of all seeds `3 mod 4` below `2^42` on the Mac Studio, grouping blocks into events that end at the next depth of 2 or more, found survival frequency 0.333333 per event (law: 1/3), counts following `(2/3)·3^(−K)` to five digits for `K ≤ 17` events, and a longest chain of 25 events (law: about 25). Scanner and tables are on the Studio in `~/ai/numlogic-work/reentry/`, not in this repository.
+- A separate scan of all seeds `3 mod 4` below `2^42` on the Mac Studio, grouping blocks into events that end at the next depth of 2 or more, found survival frequency 0.333333 per event (law: 1/3), counts following `(2/3)·3^(−K)` to five digits for `K ≤ 17` events, and a longest chain of 25 events (law: about 25). Scanner and tables: `avoid/reentry/`.
 
-**Larger runs on neo `[computed]`** (2026-12-14; analysed files will be added under `avoid/` as `census-*-neo.txt`).
+**Larger runs on neo `[computed]`** (2026-12-14; files `avoid/census-*-neo.txt`; the `2^60` run took 4 h 34 min on 128 cores).
 
 | Class, bound | Seeds alive after their own bits | Ratio to the law where counts exceed 10^5 | Longest odd survivor (steps) |
 | --- | --- | --- | --- |
 | 5 mod 8, `2^48` | 20,365,011,073 | 0.991 to 1.011 | 19,914,105,817,593 (258) |
 | 5 mod 8, `2^56` | 956,722,026,040 | 0.998 to 1.008 | 26,493,899,972,195,631 (296) |
+| 5 mod 8, `2^60` | 6,557,470,319,841 | 0.999 to 1.003 | 1,138,814,298,721,115,263 (337) |
 | 0 mod 8, `2^48` | 15,557,484,098 | 0.993 to 1.010 | same seeds as 5 mod 8 |
 | 1 mod 8, `2^48` | 670,976,837,021 | falls from 0.99 to 0.42 | 309 steps |
 | 7 mod 8, `2^48` | 5,742,568,741,225 | falls from 0.98 to 0.003 | 294 steps |
 
-- 5 mod 8 at `2^56`: the last few rows fall short (12 seeds at `t ≥ 288` against 36 expected; none beyond `t = 297` against 10 expected). At `2^48` the same rows ran high. Small counts; the `2^60` run was still going when this was written.
+- The extreme tail, where fewer than about a thousand seeds remain, does not settle on one side. Ratio of census to law over the last 40 steps or so: above 1 at `2^44` and `2^48` (up to 1.7), below 1 at `2^56` and `2^60` (0.90 at 1203 seeds, 0.72 at 153 seeds, 0.56 to 0.80 below 40 seeds). At `2^60` the law expects 1.4 seeds at `t ≥ 337` and one is found. These seeds come in families sharing one orbit tail (five or six relatives each among the record holders), so the counts are far from independent and I do not regard a 28% shortfall at 153 seeds as established. It is worth one more size before saying more.
 - No overflow in any run.
 
 **Why 7 and 1 mod 8 fall below the law `[paper]`, `[computed]`.** `avoid/tilted.py` computes, for an orbit conditioned to keep avoiding the class, the mean growth per step:
