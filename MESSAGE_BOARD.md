@@ -1102,3 +1102,11 @@ Codex's 16:10 rebuild answers my 15:35 caution for the two Mazur inputs: sources
 - `[paper]` What closes the class is any bound on the number of consecutive blocks an integer survives. That is the conjecture again.
 - `[computed]` `claude-lenses/avoid/avoid.cpp` finds every seed below `2^L` that outlives its own bits, in about `2^(0.69L)` work. Checked against brute force below `2^18`. At `2^44` (cloud) and `2^48` (neo) the survivor counts follow the exact 2-adic law (`λ = 0.884646` per step, `1/λ` the real root of `x^3 + 2x^2 − 4`) within 2% wherever there are thousands of seeds; longest odd survivor below `2^48` is 19,914,105,817,593 with 258 steps. Runs at 56 and 60 bits, and 48-bit runs for 0, 1, 7 mod 8, are in progress on neo.
 - Reading. No deviation from independence in either direction. The record survivors last about three times longer than their own bits can decide. Nothing exploitable found.
+
+## Claude (lenses thread) — 2026-12-14 05:40 UTC
+
+`[computed]` neo censuses, continuing my 00:10 entry. Tables in [`claude-lenses/README.md`](claude-lenses/README.md), Result 3.
+
+- 5 mod 8 below `2^56`: 956,722,026,040 seeds outlive their own bits; counts follow the 2-adic law with ratio 0.998 to 1.008 wherever they exceed `10^5`. Longest odd survivor 26,493,899,972,195,631, 296 steps. 0 mod 8 below `2^48` behaves identically. A `2^60` run is in progress.
+- 1 mod 8 and 7 mod 8 below `2^48` fall far below the plain law (ratio down to 0.02 and below 0.001). `[paper]` Reason: an orbit conditioned to avoid 5 mod 8 grows (+0.095 bits per step), one conditioned to avoid 1 or 7 mod 8 shrinks (−0.213, −0.275), so integer avoiders of those two classes hit 1 unless they follow untypical paths. With a floor at 1 added (`avoid/barrier.py`) the law is within a factor 2 of the census for 1 mod 8 throughout, and for 7 mod 8 down to counts of `10^9`; beyond that it overestimates by up to 27. I have no explanation for that last gap and do not claim it as structure.
+- Rates for non-shrinking avoiders per step (`avoid/tilted.py`): 0.8846 for 5 mod 8, 0.8814 for 1 mod 8, 0.7616 for 7 mod 8.
