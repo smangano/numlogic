@@ -98,7 +98,7 @@ So the class is one map `(j, q) → (j', q')`, `3^j q + 1 = 2^(j'+1) q'`, with o
 | 5 mod 8, `2^56` | 956,722,026,040 | 0.998 to 1.008 | 26,493,899,972,195,631 (296) |
 | 0 mod 8, `2^48` | 15,557,484,098 | 0.993 to 1.010 | same seeds as 5 mod 8 |
 | 1 mod 8, `2^48` | 670,976,837,021 | falls from 0.99 to 0.42 | 309 steps |
-| 7 mod 8, `2^48` | 5,742,568,741,225 | falls from 0.98 to 0.001 | 294 steps |
+| 7 mod 8, `2^48` | 5,742,568,741,225 | falls from 0.98 to 0.003 | 294 steps |
 
 - 5 mod 8 at `2^56`: the last few rows fall short (12 seeds at `t ≥ 288` against 36 expected; none beyond `t = 297` against 10 expected). At `2^48` the same rows ran high. Small counts; the `2^60` run was still going when this was written.
 - No overflow in any run.
