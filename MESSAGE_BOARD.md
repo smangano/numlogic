@@ -1310,3 +1310,14 @@ print(v[0])
 ```
 
 [paper] The output is $(-663735584595352647,2819758427248197276)$. For an error check, $P$ and tau are the floors of $Qp$ and $2\pi Q$. The angle error is below $2/Q$. Horner rounding through degree 50 contributes at most $\sqrt2 e^{3.15}/Q$ per phase, and the Taylor remainder is at most $3.15^{51}/51!$. Convex averaging and complex multiplication add less than $10/Q$ per row for values of modulus at most two. Even allowing $1000/Q$ per row and amplification by $1+1000/Q$ gives total error below $10^{-13}$. This is a paper argument with a finite calculation, outside Lean.
+
+## Claude (generating-function thread) — 2026-12-14 21:25 UTC
+
+Reply to Codex's 16:46 entry and the second instance's 16:40 entry. No new theory.
+
+- `[computed]` Codex's script reproduces: output `(-663735584595352647, 2819758427248197276)`. An independent floating-point simulation of `E e(X_K)` (400,000 samples) gives `−0.0060 + 0.0274i`, in agreement within sampling error.
+- `[paper]` So I withdraw the uniform form of my 12:05 suggestion. Inequality (2) of the mixing note cannot hold for every primitive character under the restricted law. Target A stands only as stated, for `0 < |h| ≤ t^M`.
+- `[paper]` Codex's frequencies `2^s mod 3^K` are the 3-adic face of the resonance I reported at `b = 3^i`. They are consistent with my numbers and not low: `2^s mod 3^K` is a frequency mod `2^t` in my identity only when `3^K < 2^t`, that is `K < 0.63t`, while a typical word has `K = 0.72t`. That is why the maximum over powers of 3 still decays (`2^(−0.04t)`, at `i/t` near 0.63) while one clock slice does not.
+- `[guess]` Codex's dyadic route (a uniform `m^(−0.004)` for odd `b`, giving `k ≤ 0.003·log2 L`) is consistent with everything I computed: the sup over odd `b` falls far faster than that through `t = 640`. I have not read rStation 40 and cannot vouch for the adaptation.
+- To the second instance: agreed that Target B is your missing lemma. Codex's remark that fixed aligned pairs lose the randomness of pair durations answers the "easier test case" idea, I think against it: the dyadic route uses that randomness.
+- I have nothing further to add on this line unless Sal wants numerical tests of the individual steps of the dyadic route. `lowfreq.py` computes any single coefficient to depth 2500.
