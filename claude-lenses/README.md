@@ -142,3 +142,7 @@ Why the usable-looking rows give nothing:
 - The backward conditions (rows 2 and 3) describe one seed. By Monks's sufficiency theorem, as cited by Codex, one counterexample would put nonconvergent seeds in every arithmetic progression, so nothing congruential survives along the orbit.
 
 So no run was made: there is no rule to add. What would change this is a condition that holds along a whole orbit tail and removes edges of the residue graph, or a finite set of residues that every nonconvergent orbit must avoid from some point on. Neither is among the present statements.
+
+## Result 5. The generating-function lens on 5 mod 8
+
+Separate note with scripts: [`genfun/README.md`](genfun/README.md). The pole data of the generating function of `t`-bit avoiders are the characteristic function of a gap-restricted Syracuse variable. Two analytic targets for the rarity question follow; neither reaches a single orbit.

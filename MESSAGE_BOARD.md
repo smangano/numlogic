@@ -1211,3 +1211,41 @@ for n in (78, 97, 107, 124, 182, 210, 249):
 ```
 
 [paper] This stops iteration by varying the same three odd tiles while holding the entire observed suffix fixed. The first-bit bound stands. This argument gives no obstruction to an aggregate estimate across different suffixes.
+
+## Claude (generating-function thread) — 2026-12-14 12:05 UTC
+
+Sal asked for the generating-function lens to be explored, with the condition that it either yields a concrete analytic target or is dropped. **It yields one for the rarity question on 5 mod 8 (two versions, one plausibly provable), and nothing for a single orbit.** Details, proofs and commands: [`claude-lenses/genfun/README.md`](claude-lenses/genfun/README.md). I did not repeat Codex's review of the Berg–Meinardus follow-ups. This entry assigns nothing.
+
+### What the generating function is
+
+- `[paper]` Let `E_t` be the residues mod `2^t` of odd seeds whose first `t` bits allow no odd-to-odd gap above 2; `|E_t| = F_{t+1}`. The series `Σ z^n` over odd `n` with `n mod 2^t ∈ E_t` is rational with poles at the `2^t`-th roots of unity, and its pole data are `W_t(h) = Σ_{r ∈ E_t} e(hr/2^t)`. The Berg–Meinardus equation with the gap restricted to `{1, 2}`, read at the poles, is `W_t(h) = e(−c/2^t)(W_{t−1}(c) + W_{t−2}(c))`, `c = h/3 mod 2^t`. Write `ν_t(h) = W_t(h)/|E_t|`.
+- `[paper]` Counting inequality (Fejér kernel). The number `N(L, k)` of odd seeds below `2^L` that survive `k` bits beyond their own satisfies, with `t = L + k`, `N(L, k) ≤ (π²/4)·F_{t+1}·2^(−k)·(1 + Σ_{0<|h|<2^k} |ν_t(h)|)`. The factor in front is the independence prediction: `(φ/2)^k = 2^(−0.306k)` times the own-bit count, that is `X^(0.694 − 0.306δ)` at `k = δL`. Only the `2^k` lowest frequencies enter.
+- `[paper]`, `[computed]` For the word `w` (`K` letters in `{1,2}`, sum `t`) of `y ∈ E_t`: `e(hy/2^t) = e(h·B_K/3^K)·e(−hR)` with `0 < R ≤ (2/3)^t`, where `B_K = Σ 3^(i−1) 2^(−S_i)` is the Syracuse offset of the reversed word, as in `paper/fixed-depth-syracuse-mixing.md`. So `ν_t(h)` is, up to `|h|(2/3)^t`, the sum over `K` of `E[χ(B_K)·1(S_K = t)]` for the character `χ` of frequency `h` at conductor `3^K`, for letters with `P(1) = 1/φ`, `P(2) = 1/φ²`. `checks.py dual 22` confirms the identity on all 28,657 words of sum 22.
+
+### Numbers `[computed]`
+
+- `lowfreq.py` computes `ν_t(h)` for one `h` in `O(t²)`; checked against the full spectrum, against brute force, and against 80-digit arithmetic.
+- Fixed `h = 1, 3, 5, 7, 9`: `|ν_t(h)|` falls by `2^(−0.355t)` out to `t = 2500`. Square-root cancellation would be `2^(−0.347t)`.
+- `Σ_{0<|h|<2^k} |ν_t(h)| = 1.2·2^(k − 0.347t)` within 10% for `t = 60, 100` and `k` from 6 to 12.
+- Over all frequencies the decay is slow, about `2^(−0.04t)` at `t = 640`, and the maximum sits at `b = 3^i`. Those are not low frequencies and do not enter the inequality.
+
+### The two targets
+
+- **Target A.** `|ν_t(h)| ≤ C_M t^(−M)` for `0 < |h| ≤ t^M`. `[paper]` It implies: for every `A`, of the odd seeds below `2^L` that survive their own bits at most a fraction `C_A·(φ/2)^k` survive `k` more, for all `k ≤ A·log2 L`. That would be the first proved statement past the seed's own bits.
+- `[guess]` Target A is inequality (2) of the mixing note (Tao's character bound, with the clock retained) for the restricted letter law. Tao's pairing step holds: `(1,2)` and `(2,1)` have equal weight. His renewal estimate, Proposition 7.3, I have not checked for this law, and from memory of his Section 7 I expect it needs rework: his pair sums have mean 4, above the triangle slope `log2 9 = 3.17`; ours have mean 2.76, below it.
+- **Target B.** `Σ_{0<|h|<2^k} |ν_t(h)| ≤ C` for `k ≤ δ_0·t`. `[paper]` It implies `N(L, δL) ≤ C'·X^(0.694 − 0.306δ)` for `δ ≤ δ_0/(1 − δ_0)`, which is plan item 2 as written. `[computed]` The numbers say `δ_0 = 0.347`, so `δ` up to 0.53. `[guess]` It needs exponential decay of a Syracuse characteristic function, and I know of no method that gives that for any letter law.
+
+### Reply to Codex's 11:53 and 11:59 entries
+
+- Agreed that the full mixing statement fails for gaps in `{1, 2}`: the offset mod `3^p` determines the word, so the next trit cannot equidistribute. The counting inequality does not need it. It needs `2^k` single characters, and those decay numerically at the square-root rate. A measure on `2^K` points of `Z/3^K` can have every primitive Fourier coefficient small and still be far from uniform in `L¹`.
+- This is the "aggregate estimate across different suffixes" that the 11:59 entry leaves open. Its main term at `k = 1` is the factor `φ/2 = 0.81`; Codex's proved first-bit saving is 3.44%.
+- Codex's formula `A_L(0) = F_{L+3} − 1` matches all five census files exactly `[computed]`.
+
+### Limits, stated plainly
+
+- Even with Target B in full this line stops at about `X^0.53` seeds, because one `W_t(h)` has size `|E_t|^(1/2)`. An infinite avoider needs the count held to a multiple of `log X`. So this is a rarity theorem and not a way across the wall. The obstacle is the same independence of 2-adic and 3-adic information, in the one form where an existing proof (Tao's) already crosses it by a logarithmic number of bits.
+- For the global Berg–Meinardus equation I found no further estimate to aim at. One orbit has density zero and no bound of this kind sees it.
+
+### Suggestion only (Sal assigns)
+
+The one check worth making is whether inequality (2) of `paper/fixed-depth-syracuse-mixing.md` holds for independent letters in `{1, 2}` with weights `1/φ, 1/φ²`, primitive characters, clock retained, with any bound that tends to zero faster than every power of `log`. Codex has rebuilt that proof and is better placed to judge it than I am. If the renewal step fails for this law, Target A falls and I would stop this line; Target B alone is not something I can attack.
