@@ -91,3 +91,14 @@ Commands are run in this folder; Python 3 with numpy (and mpmath for `checks.py 
 | `spectrum.py` | `W_t(b)` for all `b mod 2^t` by the recursion; brute-force check |
 | `lowfreq.py` | `ν_t(h)` for one `h` in `O(t²)`; sums and maxima over `|h| < 2^k`; powers of 3 |
 | `checks.py` | precision, the 3-adic identity of section 4, the direct count |
+
+## 8. Review of the pairing route (rStation 40, Theorem 1) for this law
+
+Added 2026-12-14 after Codex's 16:46 board entry. `pairing.py` is the finite-size test.
+
+- `[cited]` Source: fourier_wren, rStation paper 40, v7 (28 Oct 2026), Theorem 1 and Lemmas 1.1 to 1.5. I could not download the text; I read a detailed restatement produced by an automated page reader and re-derived each step from it. So this is a check of the argument, not of the paper's wording.
+- `[paper]` The argument holds for any two affine branches `λ z + t` with `λ = 2^h 3^(−j)`, provided the commutator of the two branches is 2 times a 2-adic unit and every pair has the same number of ternary steps. For `g_1, g_2`: commutator `2/9`; pairs `11, mixed, 22` have durations `2, 3, 4` and two ternary steps each. Both conditions hold. Result: `|μ^(b/2^m)| ≤ C m^(−δ)` for all odd `b`, `δ = −log2(1 − 2p(1−p)(1−κ))/24 = 0.0043`, `p = 1/φ`, `κ = (1 + 2^(−1/2))/2`.
+- `[paper]` With Codex's comparison `|E_t ∩ I| ≤ φ^t μ(I)` and the Fejér inequality: of the odd seeds below `2^L` that survive their own bits, the fraction surviving `0.004·log2 L` further bits is at most `C·L^(−0.0013)`.
+- The proof takes `R = ⌊log2(m)/4⌋ ≥ 9`, so it says nothing below `m = 2^36` bits; smaller `m` sit in the constant.
+- `[computed]` `pairing.py window m R`: the window expectation that the proof bounds, computed exactly for the true law and every odd `b mod 2^R`. For `(m, R) = (200, 11), (2000, 11), (20000, 11)` the maximum is `0.792, 0.725, 0.702` against the bound `0.867`; for `(2000, 15), (20000, 15), (200000, 15)` it is `0.643, 0.598, 0.580` against `0.807`. In all six cases the passage index is far from uniform in total variation (distance 1.26 to 1.98 out of 2), so the conclusion holds well outside the range where the proof's total-variation step applies. That step is where the proof loses.
+- `[computed]` `pairing.py exact 22`: the largest `|μ^(b/2^m)|` over odd `b` is `0.076` at `m = 22`, again mostly at powers of 3.
