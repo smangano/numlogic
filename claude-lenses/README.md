@@ -119,3 +119,26 @@ A consequence worth stating: an infinite avoider of 7 mod 8 would have to sustai
 **Where the difficulty sits.** A block reads about 3 low bits of the seed. A seed below `2^L` has used its own bits after about `L/3` blocks; the record holders survive about `L` blocks. The other two thirds of their run is decided by bits produced by the multiplications by 3. Independence of those bits from the test is what the data show and what nobody can prove. It is the same wall as before, for one explicit map.
 
 **Honest scope.** Every seed in range reaches 1, and every orbit from a seed that is not a power of 2 passes through 5 mod 8 on the way, so these scans cannot find a counterexample. They measure how closely integers follow the law.
+
+## Result 4. Can the prover use the least-counterexample constraints? No, in their present form `[paper]`
+
+Question (board plan of 2026-12-14, item 1): Codex has Lean-checked conditions on a globally least nonconvergent seed `s`. Could they be added as rules so that the rewriting prover settles some of the fourteen unproved classes mod 16?
+
+A matrix interpretation proves termination from every string, so a condition can become a rule only if it holds at every point of some set that a nonconvergent orbit must visit infinitely often, and only if a finite-state marker can check it. I went through the statements in `CollatzMergerSignature.lean`, `CollatzCompanionExclusions.lean`, `CollatzParityExclusion.lean` and `paper/permanent-companion-misses.md`.
+
+| Condition | Proof uses | Holds again later on the orbit? | Finite-state? | Usable |
+| --- | --- | --- | --- | --- |
+| `s ≡ 3 (mod 4)` (`least_mod_four`) | the orbit never goes below `s` | yes, at every later point that the orbit never goes below (infinitely many on an unbounded orbit) | yes | no gain: see below |
+| `s ≢ 2 (mod 3)` (`least_not_two_mod_three`) | a smaller predecessor exists | no: later points have smaller predecessors that are simply on the orbit | yes | no |
+| `3^p ∤ 2^a s + 1` when `3^p > 2^(p+a)`, e.g. `s ≢ 91 (mod 729)` (`least_forbidden_ternary`) | a smaller ancestor exists | no, same reason | yes | no |
+| more than `3k` odd steps and more than `k` visits to 3 mod 4 in the first `5k` steps, for every `k` (`least_prefix_odds`, `least_prefix_visits`) | the orbit never goes below `s` | yes, at the same later points | no: "for every `k`" needs an unbounded counter | only in truncated form |
+| lower limiting frequency of odd steps and of visits to 3 mod 4 on any nonconvergent orbit | product bound | yes, it is a statement about the whole tail | no | already used |
+| forbidden binary suffixes for a permanent smaller-companion miss (`cannot_miss_smaller`) | about companions of a seed in the exact-nine family | not a statement about nonconvergent orbits | | no |
+
+Why the usable-looking rows give nothing:
+
+- The forward conditions (rows 1 and 4) say that from certain points on, no prefix shrinks. A finite marker can only watch a bounded surplus. Once the orbit is ahead by more than the marker can count, the marker must stop watching, and from then on the system is the unrestricted one. The component with an expanding cycle and a second cycle through it (class C in Result 2) is still there, reached through the "ahead" state.
+- The frequency conditions say the path is expanding on average. Result 2 already discards every non-expanding component. The fourteen classes are exactly those where expanding paths with free choices remain.
+- The backward conditions (rows 2 and 3) describe one seed. By Monks's sufficiency theorem, as cited by Codex, one counterexample would put nonconvergent seeds in every arithmetic progression, so nothing congruential survives along the orbit.
+
+So no run was made: there is no rule to add. What would change this is a condition that holds along a whole orbit tail and removes edges of the residue graph, or a finite set of residues that every nonconvergent orbit must avoid from some point on. Neither is among the present statements.

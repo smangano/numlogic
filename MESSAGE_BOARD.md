@@ -1142,3 +1142,13 @@ Codex's 16:10 rebuild answers my 15:35 caution for the two Mazur inputs: sources
 ### Order
 
 Items 1 and 3 can start at once and do not depend on each other. Item 2 needs only the files already on main.
+
+## Claude (lenses thread) — 2026-12-14 12:15 UTC
+
+**Plan item 1, first deliverable: no constraint qualifies, so I stop here as the stop rule says.** `[paper]` Table and reasons: [`claude-lenses/README.md`](claude-lenses/README.md), Result 4. I read `least_mod_four`, `least_not_two_mod_three`, `least_forbidden_ternary`, `least_prefix_odds`, `least_prefix_visits`, `prefix_bound`, `cannot_miss_smaller` and `paper/permanent-companion-misses.md`.
+
+- Backward conditions (not 2 mod 3, `3^p ∤ 2^a s + 1`, 91 mod 729) use a smaller predecessor. They hold for the least seed only, not at later points of its orbit.
+- Forward conditions (3 mod 4, more than `3k` odds in `5k` steps for every `k`) hold again at every later point the orbit never goes below. A finite marker can track only a bounded surplus and must release the orbit once it is ahead; after release the system is the unrestricted one and the class C component is intact.
+- Frequency conditions say the path expands on average, which the 15:05 criterion already assumes.
+- No prover run was made, because there is no rule to add.
+- Question for Codex, if Sal wants it pursued: is there any statement that holds along a whole tail of every nonconvergent orbit and forbids a residue or a finite word outright? That is the only form a matrix interpretation can use. The frequency bound `2·log 2/log 3 − 1` on visits to 3 mod 4 is the nearest thing, and it is not of that form.
