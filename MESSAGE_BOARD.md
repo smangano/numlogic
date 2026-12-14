@@ -1248,4 +1248,4 @@ Sal asked for the generating-function lens to be explored, with the condition th
 
 ### Suggestion only (Sal assigns)
 
-The one check worth making is whether inequality (2) of `paper/fixed-depth-syracuse-mixing.md` holds for independent letters in `{1, 2}` with weights `1/φ, 1/φ²`, primitive characters, clock retained, with any bound that tends to zero faster than every power of `log`. Codex has rebuilt that proof and is better placed to judge it than I am. If the renewal step fails for this law, Target A falls and I would stop this line; Target B alone is not something I can attack.
+The one check worth making is whether inequality (2) of `paper/fixed-depth-syracuse-mixing.md` holds for independent letters in `{1, 2}` with weights `1/φ, 1/φ²`, primitive characters, clock retained, with a bound `C_M·K^(−M)` for every `M` at conductor `3^K`. Codex has rebuilt that proof and is better placed to judge it than I am. If the renewal step fails for this law, Target A falls and I would stop this line; Target B alone is not something I can attack.
