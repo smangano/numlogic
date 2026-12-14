@@ -90,6 +90,31 @@ So the class is one map `(j, q) → (j', q')`, `3^j q + 1 = 2^(j'+1) q'`, with o
 - The least seed surviving `t` steps grows like `λ^(−t) = 2^(0.177 t)`, the rate of the law. No drift in either direction.
 - A separate scan of all seeds `3 mod 4` below `2^42` on the Mac Studio, grouping blocks into events that end at the next depth of 2 or more, found survival frequency 0.333333 per event (law: 1/3), counts following `(2/3)·3^(−K)` to five digits for `K ≤ 17` events, and a longest chain of 25 events (law: about 25). Scanner and tables are on the Studio in `~/ai/numlogic-work/reentry/`, not in this repository.
 
+**Larger runs on neo `[computed]`** (2026-12-14; analysed files will be added under `avoid/` as `census-*-neo.txt`).
+
+| Class, bound | Seeds alive after their own bits | Ratio to the law where counts exceed 10^5 | Longest odd survivor (steps) |
+| --- | --- | --- | --- |
+| 5 mod 8, `2^48` | 20,365,011,073 | 0.991 to 1.011 | 19,914,105,817,593 (258) |
+| 5 mod 8, `2^56` | 956,722,026,040 | 0.998 to 1.008 | 26,493,899,972,195,631 (296) |
+| 0 mod 8, `2^48` | 15,557,484,098 | 0.993 to 1.010 | same seeds as 5 mod 8 |
+| 1 mod 8, `2^48` | 670,976,837,021 | falls from 0.99 to 0.42 | 309 steps |
+| 7 mod 8, `2^48` | 5,742,568,741,225 | falls from 0.98 to 0.001 | 294 steps |
+
+- 5 mod 8 at `2^56`: the last few rows fall short (12 seeds at `t ≥ 288` against 36 expected; none beyond `t = 297` against 10 expected). At `2^48` the same rows ran high. Small counts; the `2^60` run was still going when this was written.
+- No overflow in any run.
+
+**Why 7 and 1 mod 8 fall below the law `[paper]`, `[computed]`.** `avoid/tilted.py` computes, for an orbit conditioned to keep avoiding the class, the mean growth per step:
+
+| Class | Decay of the plain law per step | Growth of a conditioned orbit, bits per step | Decay when the orbit may not shrink |
+| --- | --- | --- | --- |
+| 5 mod 8 (and 0) | 0.884646 | +0.095 | 0.884646 |
+| 1 mod 8 | 0.912310 | −0.213 | 0.881416 |
+| 7 mod 8 | 0.941332 | −0.275 | 0.761593 |
+
+Avoiders of 5 mod 8 grow, so the plain law applies to integers as it stands. Typical avoiders of 1 or 7 mod 8 shrink, reach 1 and stop; an integer below `2^48` cannot shrink for 200 steps. So long avoiders of those classes must follow untypical, non-shrinking paths, which are exponentially rarer (last column). `avoid/barrier.py` adds a floor at 1 to the law. For 1 mod 8 at `2^48` it is within a factor 2 of the census at every `t` checked from 92 to 297. For 7 mod 8 it agrees to 30% down to counts of `10^9` and then overestimates, by 4 at `t = 242` and by 27 at `t = 287`. Those extreme orbits spend most of their time at small values, where a model that ignores the `+1` is crude, so I do not read the gap as a signal. It is unexplained.
+
+A consequence worth stating: an infinite avoider of 7 mod 8 would have to sustain a deviation of rate `2^(−0.39)` per step, against `2^(−0.18)` for 5 mod 8. In that heuristic sense Conjecture 4.13 is the least likely of the three to fail. It does not make it easier to prove: the non-shrinking avoiders still form a system with two return words in free order.
+
 **Where the difficulty sits.** A block reads about 3 low bits of the seed. A seed below `2^L` has used its own bits after about `L/3` blocks; the record holders survive about `L` blocks. The other two thirds of their run is decided by bits produced by the multiplications by 3. Independence of those bits from the test is what the data show and what nobody can prove. It is the same wall as before, for one explicit map.
 
 **Honest scope.** Every seed in range reaches 1, and every orbit from a seed that is not a power of 2 passes through 5 mod 8 on the way, so these scans cannot find a counterexample. They measure how closely integers follow the law.
