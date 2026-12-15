@@ -115,20 +115,124 @@ weaker than exact control of a path, because it is an average over all
 control words, and averages are where exponential-sum methods work.
 I have not attempted it.
 
-## 5. Literature pointers (found by search, not yet read for this note)
+## 5. Literature check (read 15 December 2026, 22:30 UTC)
 
-* Akiyama, Frougny and Sakarovitch, *Powers of rationals modulo 1 and
-  rational base number systems*, Israel J. Math. 2008. Expansions in base
-  3/2, the setting of our outward words, and their link to Mahler's
-  problem on $(3/2)^n$.
-* Chung, Diaconis and Graham on $x\mapsto ax+b$ modulo $p$, and
-  Eberhard and Varjú, *Mixing time of the Chung–Diaconis–Graham random
-  process* (arXiv 2003.08117). The model for the mixing route. Ours
-  differs in that the multiplier depends on the state.
-* Kari, *Universal pattern generation by cellular automata* (2012) and
-  *Pattern generation by cellular automata* (RTA 2013). Multiplication by
-  3 and by 3/2 as cellular automata in base 6.
+I read the papers below through fetched copies, so statements are as
+reported from the text, not checked line by line. Theorem numbers are
+theirs.
 
-If the first or third shows the exact-hit question is equivalent to a
-known open problem, that would settle how much more effort the
-all-width theorem deserves.
+### 5.1 The exact frame: a subgraph of a De Bruijn graph
+
+Laarhoven and de Weger, *The Collatz conjecture and De Bruijn graphs*
+(arXiv 1209.3495), Theorem 2.1: the graph $C(k)$ on residues modulo $2^k$
+with edges $x\to (T(x)+cQ/2)\bmod Q$, $c\in\{0,1\}$, is isomorphic to the
+binary De Bruijn graph $B(2,k)$ through the parity word. Its adjacency
+matrix satisfies $A^k=J$, the all-ones matrix: **exactly one walk of $k$
+ticks joins any two residues**, and $A^\ell=2^{\ell-k}J$ for $\ell\ge k$.
+[computed] I confirmed $A^k=J$ at $k=6,9$.
+
+Our low pair graph is the subgraph of $C(k)^2$ in which the bit inserted
+at the second tick of every pair is 0 (and the guard removes some edges).
+So, ignoring the guard:
+
+* A vertex $y$ is reachable from $x$ in exactly $k/2$ pairs if and only if
+  the unique De Bruijn walk from $x$ to $y$ inserts 0 at every odd tick.
+  This explains why walks from one vertex stay distinct for $k/2$ pairs.
+* For $2N\ge k$ ticks there are $2^{2N-k}$ De Bruijn walks from $x$ to
+  $y$, and ours are those whose $N$ odd-tick insertions vanish. If the
+  insertions were independent of the endpoints there would be $2^{N-k}$.
+  This is the second instance's counting model, now with an exact
+  ambient count.
+
+**The question in one line.** Let $S$ be the set of integers
+$H<4^N$ whose binary digits at odd positions are 0. For fixed $x$, is
+$T^{2N}(x+2^kH)\bmod 2^k$, $H\in S$, spread evenly over the residues
+once $N$ exceeds $k$ by a constant factor? Equivalently: does the
+Collatz map push the Cantor measure on base-4 digits $\{0,1\}$ forward
+to something close to uniform, at scale $2^{-k}$, in about $2k$ steps?
+Over all $4^N$ values of $H$ the answer is exactly uniform. The whole
+difficulty is the restriction to $S$.
+
+### 5.2 Is it a known open problem?
+
+**I found no equivalence with a named open problem, and no paper that
+treats it.** It belongs to a family whose hard member is Mahler's
+3/2 problem, but it sits on the easy side of that family.
+
+* Akiyama, Frougny, Sakarovitch (Israel J. Math. 2008): in base 3/2 every
+  digit word of length $k$ is the suffix of the expansion of exactly one
+  residue class modulo $3^k$ (Proposition 10). That is the unrestricted
+  statement, the analogue of $A^k=J$. Mahler's question, whether some
+  $\xi$ keeps $\{\xi(3/2)^n\}$ in $[0,1/2)$ forever, is left open. They
+  prove existence for a set of measure $2/3$ of allowed fractional parts
+  (Corollary 4).
+* Kari and Kopra, *Cellular automata and powers of p/q* (RAIRO 2017,
+  arXiv 1710.05737): multiplication by 3/2 is a cellular automaton in
+  base 6, the fractional part of $\xi(3/2)^i$ is the time trace of one
+  column, and a restriction on fractional parts is a restriction on that
+  trace. They prove orbits exist whose trace stays in a set of
+  arbitrarily small measure (Corollary 3.11), by counting admissible
+  trace words, and that the automaton is strongly mixing for the uniform
+  measure (Theorem 4.8).
+
+Our inserted bit is bit $k$ of the current value, which is the time
+trace of column $k$ under $T$. "Zero at every odd tick" is a trace
+restriction of exactly their kind. Two differences matter.
+
+1. *Entropy.* Mahler keeps half the options per step against expansion
+   3/2, so admissible orbits thin out. We keep 2 of 4 extensions per
+   pair, so walks multiply by 2 per pair. The counting methods of these
+   papers prove existence in such supercritical cases.
+2. *What is asked.* They ask for one infinite restricted orbit. We ask
+   that a restricted orbit start at a given $k$-bit state and end at
+   another. Existence of restricted walks is trivial for us. Hitting a
+   target is not addressed there.
+
+So the literature says our restriction is of a mild kind, and gives no
+theorem about targets.
+
+### 5.3 Do existing tools prove the equidistribution?
+
+* **Tao**, *Almost all orbits of the Collatz map attain almost bounded
+  values* (arXiv 1909.03562). The closest tool. Proposition 1.17 bounds
+  the characteristic function of the Syracuse variable
+  $2^{-a_1}+3\cdot2^{-a_1-a_2}+\dots$ modulo $3^n$ by $O_A(n^{-A})$, by
+  a renewal-process argument. Two obstacles. It is modulo powers of 3
+  with random exponents of 2, and ours is modulo powers of 2 with a
+  digit-restricted input. And the decay is polynomial in $n$, while
+  hitting one residue among $2^k$ needs error below $2^{-k}$, which is
+  exponential. Tao remarks that exponential decay is expected and not
+  proved. With polynomial decay one gets statements for almost all
+  targets, not all.
+* **Eberhard and Varjú** (arXiv 2003.08117), after Chung, Diaconis and
+  Graham: $X\mapsto 2X+b$ modulo $q$ mixes in $(1.01136\ldots+o(1))
+  \log_2 q$ steps for almost all odd $q$, via the entropy of
+  Bernoulli-convolution-like measures. Fixed multiplier, odd modulus,
+  almost all moduli. Not applicable as stated: our modulus is $2^k$ and
+  our multiplier depends on the state. The idea that transfers is the
+  reduction of mixing to the entropy of a self-similar measure, which is
+  what the Cantor measure on $S$ is.
+* **Equidistribution of fractal measures** (Host; Hochman and Shmerkin).
+  These push a measure invariant under one base by multiplication in an
+  independent base. They give almost-everywhere normality, with no rate,
+  for real numbers. I did not read them for this note and cite them
+  from memory as the general theory behind 5.1's one-line question.
+
+### 5.4 Assessment
+
+* The collision question is **not known to be equivalent to an open
+  problem**. Its natural statement, equidistribution of the Collatz
+  pushforward of a missing-digit Cantor measure at an exponentially fine
+  scale, is stronger than what the best current method (Tao's) delivers
+  in the neighbouring setting.
+* What existing tools plausibly give: **almost all targets** at each
+  width, or all targets at a coarser scale ($2^{-c\log k}$ in place of
+  $2^{-k}$). Neither yields the theorem at every width, since the
+  construction needs the specific targets 0 and a loop.
+* What they do suggest: the result is true and of "mixing" type, and the
+  right formal object is the De Bruijn frame of 5.1. Any future attempt
+  should be written there, where the unrestricted count is exact.
+* A realistic provable statement by these methods: for every $k$, the
+  number of $x\to y$ walks of $N$ pairs is $2^{N-k}(1+o(1))$ for all but
+  a small fraction of pairs $(x,y)$, for $N\ge Ck$. That would be new,
+  and it would not finish the construction.
