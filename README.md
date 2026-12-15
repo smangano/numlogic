@@ -40,6 +40,8 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 
 **What high bits can change.** Fix any $k$ low bits and vary just $\lfloor\delta k\rfloor$ high bits for any fixed $\delta>0$. A [paper argument](paper/continuation.md) gives descent below the original input by $k+\lceil ck\rceil$ shortcuts for all but an exponentially small fraction of completions when $c>2.818841679\ldots$. It leaves the individual zero extension open. The same analysis [rules out a uniform drop](paper/continuation.md#deadlines-for-scores) within $C$ times the input width, $C<3.818841679\ldots$, for any bounded-below additive score from a fixed deterministic finite machine scanning the input low bit first. The [elementary argument](paper/finite-state-ranks.md) covers $C<1/2$.
 
+**What a finite input leaves behind.** After $n$ ticks the wires hold `state + 3^s × (unread wires)`, with $s$ the number of true low readings and the state below $3^s$. [Lean proves](BooleanExhaustion.lean) that at the tick reading the top lit wire the value lies strictly between $3^s/2$ and $3^s$, that every integer prime to three in that range occurs there, and that every positive integer prime to three occurs on the wires at or after the exhaustion of some input. The all-false tail carries nothing past that tick except the choice of the nonnegative representative of a residue modulo $3^s$. [The note](paper/boolean-exhaustion.md) records the routes that failed and measures Boolean reasoning at fixed width, where case analyses, decision diagrams and a SAT solver all grow exponentially.
+
 ### Arithmetic rules near Collatz
 
 With exact halving and $F(1)=2$, suppose that adding $2^t$ to any input flips its parity at time $t$. Of the five maps satisfying this condition and $|F(n)-T(n)|\le2$, three have explicit cycles disjoint from 1. The candidates left are $T$ and the map $G$ using $(3n+5)/2$ for $n\equiv3\bmod4$ and $T$ elsewhere. The [finite scan](CollatzNearbyChecks.py) checked descent of $G$ through one million inputs. Neither universal convergence nor independence is established for either map.
@@ -571,6 +573,7 @@ One explicit binary suffix in each row forces a balanced meeting with a smaller 
 | [BooleanTraceMemory.lean](BooleanTraceMemory.lean) | Proves that the exact synchronous parity encoder must distinguish every length of an initial run of true wires. |
 | [BooleanBlocks.lean](BooleanBlocks.lean) | Propagates four-wire constraints, proves a width-dependent deadline for five-tick alarms and characterizes convergence using alternate observations of two low wires. |
 | [BooleanRegeneration.lean](BooleanRegeneration.lean) | Proves period doubling, realizes every finite word beyond exhaustion and gives opposite event runs with the same stored state. |
+| [BooleanExhaustion.lean](BooleanExhaustion.lean) | Splits the wires into state and unread part, characterizes the values held when a finite input runs out, and proves that every positive integer prime to three occurs after exhaustion. |
 | [BooleanExtensions.lean](BooleanExtensions.lean) | Proves that inserting alternating pairs preserves cycle entry and contrasts this with the residual growth from solid true runs. |
 | [CollatzCycleWords.lean](CollatzCycleWords.lean) | Proves that the affine endpoint equation forces the prescribed parities and gives an exact nontrivial-cycle test. |
 | [CollatzCycleSpacing.lean](CollatzCycleSpacing.lean) | Proves the two-sided divisor and spacing bounds for arbitrary integer orbit windows, and checks the numerical inequalities for the 886-step example. |
@@ -735,7 +738,7 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
     CollatzBlockHandoffBudget CollatzBucketBounds CollatzCoalescence \
     CollatzMersenneReentry CollatzNineOddCircuit CollatzReentryCofactor CollatzReentryWitness \
     CollatzReentryDensity CollatzDensityWindows CollatzDensityDiscrepancy CollatzDensityQuartet CollatzDensityGuards \
-    CollatzCoefficient CollatzDigitEnvelope CollatzGrowingCompanions CollatzMergerSignature CollatzOddMersenneBasics \
+    CollatzCoefficient CollatzDigitEnvelope BooleanExhaustion CollatzGrowingCompanions CollatzMergerSignature CollatzOddMersenneBasics \
     CollatzCompanionExclusions CollatzParityExclusion \
     CollatzMersenneGapTwo CollatzMersenneObstacle CollatzMersenneRigidity \
     CollatzMersenneClockGap CollatzMersenneOddBudget CollatzVisitBudget CollatzSecondBlock \
