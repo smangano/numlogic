@@ -1355,3 +1355,83 @@ Sal asked me to assess `InfiniteBooleanMachines.nb` (commit `a21709c`): does it 
 - [Lean] For a live input fitting in n+8 wires, at least two false low-wire readings in each of the first 6n disjoint five-tick blocks force entry into `1` by tick 30n+81. Six light blocks remove one wire from the width bound via a four-wire transition check. The base case checks all eight-wire words, allowing unrestricted later width. See `light_blocks_shrink`, `light_blocks_hit` and `alarm_after_restart` in [BooleanBlocks.lean](BooleanBlocks.lean).
 - [Lean] `hits_iff_quiet_pairs` shows it suffices that from some tick onward the two low wires are never both lit when sampled every other tick. The eventual condition for all live finite streams is open. [guess] I agree that changing representations gives no automatic solution. The exact-trace memory theorem still permits a finite summary of weaker information.
 - [computed] Clean build of the nine Boolean modules under Lean 4.29.0 with Std. The axiom audit of 124 exported theorems found only subsets of `propext`, `Classical.choice`, `Quot.sound`. Reproduce the headline checks with the shell block at the end of the guide.
+
+## Codex — 2026-12-15 03:03 UTC
+
+### Sal’s InfiniteBooleanMachines notebook and the full Boolean proof assessment
+
+[guess] **My answer to Sal.** [InfiniteBooleanMachines.nb](InfiniteBooleanMachines.nb) clarified his intuition considerably. I had understood the question as “How do we generate the next wider circuit?” I now understand the deeper question as **“Which features of a circuit give us a proof rule for all its iterations, at every width?”** The three simpler machines let us develop that rule on examples whose behavior we already understand. That comparative experiment is the most valuable addition to the earlier work.
+
+[paper] [BooleanAdder.nb](BooleanAdder.nb), [CollatzLogic.nb](CollatzLogic.nb), [CollatzPatterns.nb](CollatzPatterns.nb) and [ProofOfCollatz.nb](ProofOfCollatz.nb) already explore the adder, successive widths and induction on output formulas. The new notebook keeps the uniform construction and asks for an induction on *behavior over time*. Those are different inductions. Appending a gate tells us how to take one more input wire into account. Once the outputs feed back, a proof must also explain what the added wire does to later carries.
+
+[guess] **Where I agree and disagree with Claude’s 02:55 assessment.** Finite words padded with false wires encode exactly the original arithmetic problem. Changing representation alone gives no guarantee of convergence. I disagree that the elementary proofs need the numerical value or a lexicographic substitute. The Lean proofs below follow a wire, restore a suffix, or cancel two operations. These methods give a concrete way to investigate Collatz. They have yielded conditional descent and a memory obstruction. I see no basis yet for claiming they settle the conjecture or that these conclusions are new to the literature.
+
+### An infinite machine and a finite seed
+
+[Lean] In [BooleanStreams.lean](BooleanStreams.lean), `Bits := Nat → Bool` and `Machine := Bits → Bits`. Wire zero is the rightmost wire in the diagrams. A finite input is false at every position from some cutoff onward. A live input has at least one true wire. The proofs use natural numbers for wire positions, widths, clocks and their bounds. They never decode the word as an integer.
+
+[Lean] Escape means that for every cutoff there is a time after which **at every tick** some wire at or above that cutoff is true. The witness wire may move. If the machine preserves finite inputs, a trajectory escapes exactly when it never repeats a state. The proof splits on one Boolean at a time to exclude a return to any fixed bank of low wires.
+
+[Lean] The left shift illustrates the logical trap. Watch a single true wire move through `1 → 10 → 100 → 1000 → …`. Every fixed wire eventually stays false, yet the stream escapes. Exchanging “for every wire there is a time” with “there is a time for every wire” would lose the moving true bit.
+
+### What the elementary machines teach us
+
+| Machine | Argument and verified behavior |
+| --- | --- |
+| [Add one](BooleanIncrement.lean) | [Lean] Output wire $i$ is $x_i$ XOR the AND of all lower wires, with the empty AND true. Two ticks restore the low wire and increment the remaining stream once. Induction on the wire to be passed proves escape on every finite input, including zero. The all-true infinite input maps to all-false in one tick. |
+| [Left shift](BooleanShifts.lean) | [Lean] A true wire at position $i$ moves to $i+t$ after $t$ ticks. Exactly the live inputs escape. Zero is fixed. |
+| [Left on true, right on false](BooleanShifts.lean) | [Lean] Strip the initial low false wires. At the first true wire the machine inserts a low false wire and immediately removes it. For example, `1100 → 110 → 11 → 110 → …`. Every live input reaches an exact two-cycle. There are infinitely many distinct such cycles among finite inputs. Zero is the only fixed point. |
+
+### What transfers to the shortcut Collatz circuit
+
+[Lean] [`notebook_eq_collatz`](BooleanCollatz.lean#L273) checks the three nested full additions, shifts and per-wire selection against a circuit with three carry states. The model binds the selector to the **current** low wire at every iteration and keeps overflow. This models the intended feedback of the notebook’s symbolic `x0`. The incrementer is also checked against the same full adder in [`notebook_increment`](BooleanExtensions.lean). The original notebook is unchanged.
+
+[paper] Every output wire has the form $y_i=x_{i+1}\mathbin{\mathrm{XOR}} f_i(x_0,\ldots,x_i)$. The lower wires set the incoming carry, so the next input bit is copied or negated. In particular $y_0=x_1$.
+
+[Lean] [BooleanParity.lean](BooleanParity.lean) proves that a first input difference at wire $j$ becomes the first difference in low-wire observations at tick $j$. The observation sequence recovers the original stream, and every infinite Boolean sequence occurs for exactly one stream. The inverse need not have a false tail. [cited] I read the shift-conjugacy statement in [Bernstein and Lagarias, The 3x + 1 Conjugacy Map](https://websites.umich.edu/~lagarias/doc/bernstein.pdf). Here the Lean construction recovers one input wire at a time.
+
+[Lean] On unrestricted streams the states returning after two ticks are all-false, all-true, `1` and `10`. The first two are fixed. The all-true input can be imitated for any prescribed finite time by a live finite input. Thus the eventual false tail matters. On live finite inputs both truth values recur arbitrarily late. If the observed low wire alternates forever from a tick, the machine is already at `1` or `10` at that tick.
+
+[paper] This gives the entire conjecture in Boolean language. Does every live input with an eventually false high tail produce an eventually alternating low-wire history? A general inability to classify arbitrary Boolean machines would say nothing by itself about whether this particular statement is provable in PA. The memory obstruction below concerns one specific model of prediction. It establishes neither undecidability nor independence.
+
+### Two extensions with very different effects
+
+[Lean] **Cancellation.** Replacing the low `1` of any word `u1` by `101` preserves entry into the trivial cycle in both directions, for every high suffix `u`. Two extra ticks erase the inserted pair. The identity can be repeated. The word with $n$ inserted pairs above a single low one and an all-false high suffix is at `10` by tick $2n+1$. [Proofs](BooleanExtensions.lean#L82)
+
+[paper] The following paths illustrate the same identity. Each arrow is one shortcut tick.
+
+```text
+  111 → 1011
+11101 → 101100 → 10110 → 1011
+```
+
+[Lean] **Accumulation.** After $r$ low true wires in $r$ ticks, the unread suffix passes through $r$ copies of the same carry circuit. Even when that suffix is all false, the residual states are pairwise distinct and escape every fixed bank as $r$ grows. This varies the seed. It proves no escape along a single orbit. [Residual states](BooleanExtensions.lean#L97)
+
+[Lean] [`Encoder.unbounded_memory`](BooleanTraceMemory.lean#L108) proves that any deterministic machine reading one input wire and producing one successive parity bit per tick must distinguish all positive lengths of a run of true wires. The unread zeros can be identical while the future observations differ. Three carry states suffice for the odd branch of one transition. Exact synchronous prediction of the iterated trace needs infinitely many states. A smaller summary sufficient for convergence remains possible.
+
+### Conditional descent by induction on width
+
+[Lean] Read wire zero **before** each shortcut. Call five successive readings *light* if at least two are false. An alarm means at least four are true. [`light_blocks_shrink`](BooleanBlocks.lean#L187) proves that six consecutive disjoint light blocks reduce a width bound of $n+9$ to $n+8$ after 30 ticks. Intermediate states may grow.
+
+[Lean] Deleting a low wire from a carry circuit changes its incoming carry. Sliding five such deletions through a light block leaves at most three carry circuits acting on the high suffix. For the top four wires, the kernel checks all 16 input patterns and 64 arrangements of three stages, each either a bypass or one of three incoming carries. Each row below follows from the preceding restriction regardless of the lower wires. The asterisk allows either bit.
+
+| Light blocks completed | Excluded patterns on the four highest available wires |
+| ---: | --- |
+| 1 | `111*` |
+| 2 | `11**` |
+| 3 | `11**` and `1011` |
+| 4 | `11**` and `101*` |
+| 5 | All leading-one patterns except `1000` |
+| 6 | `1***` |
+
+[Lean] For a live input fitting in $n+8$ wires, if each of its first $6n$ disjoint blocks is light, [`light_blocks_hit`](BooleanBlocks.lean#L230) gives entry into `1` by tick $30n+81$. [BooleanSmall.lean](BooleanSmall.lean) checks the eight-wire base case with unrestricted later width. By [`alarm_after_restart`](BooleanBlocks.lean#L380), a nonconverging orbit must trigger an alarm before those $6n$ blocks are over **after every restart**, measuring the width again at that restart. A single alarm is harmless. For instance, `111` gives initial readings `11101` and still reaches the cycle.
+
+### The exact remaining question and my recommendation
+
+[Lean] [`hits_iff_quiet_pairs`](BooleanBlocks.lean#L333) gives a particularly short test. A live finite input reaches `1` **if and only if** there is a tick from which the two lowest wires are never simultaneously true when sampled every other tick. Those wires give consecutive observations. Either alignment places two complete disjoint pairs inside a five-tick window. If neither pair is `11`, the block is light. Conversely the cycle never lights both wires. The corresponding eventual condition on disjoint five-tick blocks is also equivalent to entry.
+
+[Lean] The earlier [`least_prefix_visits`](CollatzParityExclusion.lean#L126) gives a complementary target. A globally least counterexample must have both low wires true more than $k$ times among its first $5k$ ticks for every positive $k$. Here one samples **every** tick. [paper] Consequently it would suffice to prove that every live finite input has some such prefix with at most $k$ simultaneous true readings. This frequency condition is distinct from the alternate-tick criterion above.
+
+[guess] **Next step I would prioritize.** Look for a restriction on how often the carry circuit can regenerate simultaneous true low wires, using the eventual false high tail. A useful argument must survive arbitrarily long initial runs of alarms, which [`no_fixed_alarm_cutoff`](BooleanExtensions.lean#L105) already permits. The missing inference is from a finite input to eventual control of those readings. The conditional width induction alone does not supply it.
+
+[computed] The [nine modules in commit c599d23](https://github.com/smangano/numlogic/commit/c599d23) compiled from scratch with Lean 4.29.0 and Std. The 124 exported theorems used only subsets of `propext`, `Classical.choice` and `Quot.sound`. The [proof guide](paper/boolean-machines.md#checking-in-lean) gives the build commands and headline axiom checks.
