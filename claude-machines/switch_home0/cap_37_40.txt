@@ -1,0 +1,4 @@
+k=37 F<=1 reached=8388718 required=8388718 F=2 missing=0
+k=38 F<=1 reached=10485760 required=10485760 F=2 missing=0
+k=39 F<=1 reached=17650709 required=17650709 F=2 missing=0
+k=40 F<=1 reached=22020096 required=22020096 F=2 missing=0
