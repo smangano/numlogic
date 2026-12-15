@@ -50,6 +50,10 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 
 **Three-state divergence.** [Six escape arguments](paper/small-machine-divergence.md) cover all 334 earlier escape results and 64 of Claude’s remaining 70 growth cases. [Lean proves](SmallMachineDivergence.lean) escape for 398 distinct codes. Combined with the original cycling results, this settles 4,070 of 4,176 tables at the [handoff](https://github.com/smangano/numlogic/commit/1ee9749). The [six outstanding growth cases](SmallMachineRemainder.lean) use two rules with three starting states each. A separate group of 100 tables passed finite cycling tests without a general proof at that snapshot. Run `python3 claude-machines/audit_escape.py` for a clean build and comparison against the archived lists.
 
+**Three-state cycling.** [Lean proves](SmallMachineCycling.lean) that every finite input eventually repeats for **66 of those 100 tables**. Weighted bit patterns cover 46, a finite correction to width covers 17, and [induction across wires](SmallMachineColumn.lean) keeps three more within one extra bit for all time. [Examples and the updated census](paper/small-machine-cycling.md) bring the combined count to **4,136 of 4,176**, including Claude’s 3,672 earlier computational certificates. The remaining 40 comprise 34 cycling candidates and six apparent growers. Run `python3 -B claude-machines/audit_cycles.py` to regenerate the witnesses and check the new results.
+
+**How this compares with Collatz.** For three of the apparent growers [Lean proves bijectivity](SmallMachinePermutation.lean) on finite inputs. The other three have [exact 16-cycles](SmallMachineWideCycles.lean) at widths 328–331. A [paper argument](paper/small-machine-windows.md) shows a limitation shared by all six and shortcut Collatz. Any fixed-window additive score that never increases at a fixed comparison on sufficiently large inputs equals a multiple of width up to bounded error. Lean checks the [local induction](SmallMachineWindows.lean). Whether any of the six has an escaping input remains open.
+
 **What a finite input leaves behind.** After $n$ ticks the wires hold `state + 3^s × (unread wires)`, with $s$ the number of true low readings and the state below $3^s$. [Lean proves](BooleanExhaustion.lean) that at the tick reading the top lit wire the value lies strictly between $3^s/2$ and $3^s$, that every integer prime to three in that range occurs there, and that every positive integer prime to three occurs on the wires at or after the exhaustion of some input. The all-false tail carries nothing past that tick except the choice of the nonnegative representative of a residue modulo $3^s$. [The note](paper/boolean-exhaustion.md) records the routes that failed and measures Boolean reasoning at fixed width, where case analyses, decision diagrams and a SAT solver all grow exponentially.
 
 ### Arithmetic rules near Collatz
@@ -747,6 +751,9 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineSlow SmallMachineInjective SmallMachinePump SmallMachinePumpCases \
     SmallMachineGrowth SmallMachineGrowthCases SmallMachineRegular SmallMachineRegularCases \
     SmallMachinePrefix SmallMachineSweep SmallMachineDivergence SmallMachineRemainder \
+    SmallMachineBound SmallMachineCost SmallMachineCostCases SmallMachineCredit \
+    SmallMachineCreditCases SmallMachineColumn SmallMachineCycling SmallMachineWindows \
+    SmallMachinePermutation SmallMachineWideCycles \
     CollatzDescent CollatzGrayGaps CollatzRunDescent CollatzBlockHandoff \
     CollatzBlockHandoffBudget CollatzBucketBounds CollatzCoalescence \
     CollatzMersenneReentry CollatzNineOddCircuit CollatzReentryCofactor CollatzReentryWitness \
