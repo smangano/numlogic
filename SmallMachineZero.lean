@@ -254,17 +254,18 @@ private theorem four_ticks (d : Nat) :
 
 def anchor (Q : Nat) := (3*Q-19)/11
 
+theorem anchor_shape (j : Nat) : ∃ d : Nat, 2^(5+10*j) = 44*d+32 := by
+  induction j with
+  | zero => exact ⟨0,rfl⟩
+  | succ j ih =>
+    obtain ⟨d,hd⟩ := ih
+    rw [Nat.mul_succ,← Nat.add_assoc,Nat.pow_add,hd,show (2:Nat)^10=1024 by decide]
+    exact ⟨1024*d+744,by omega⟩
+
 theorem positive_loop (j : Nat) :
     let Q := 2^(5+10*j)
     Path Q (anchor Q) (anchor Q) 1 := by
-  have shape : ∃ d : Nat, 2^(5+10*j) = 44*d+32 := by
-    induction j with
-    | zero => exact ⟨0,rfl⟩
-    | succ j ih =>
-      obtain ⟨d,hd⟩ := ih
-      rw [Nat.mul_succ,← Nat.add_assoc,Nat.pow_add,hd,show (2:Nat)^10=1024 by decide]
-      exact ⟨1024*d+744,by omega⟩
-  obtain ⟨d,hd⟩ := shape
+  obtain ⟨d,hd⟩ := anchor_shape j
   dsimp only
   rw [hd,show anchor (44*d+32) = 12*d+7 by unfold anchor; omega]
   exact four_ticks d

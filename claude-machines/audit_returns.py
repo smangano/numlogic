@@ -7,7 +7,7 @@ from audit_alternative import ROOT, build
 
 MODULES = """
 Slow Pump Regular Toy ToyMinimal Five FiveArithmetic
-Switch U UCell USparse PairCarry Returns Zero
+Switch U UCell USparse PairCarry Returns Zero Tail FiveSamples Approach
 """.split()
 THEOREMS = ["SmallMachinePairCarry." + t for t in """
 low_step high high_low high_cell first_support_iff allowed_iff second_support
@@ -19,10 +19,20 @@ Path.copies join detour even_exit odd_exit exit_zero negative_of_hits_zero
 THEOREMS += ["SmallMachineZero." + t for t in """
 records idle one_odd blocks positive_suffices via_detour
 certified five_positive eight_positive six_joined
-positive_loop connected_suffices connected_examples
+anchor_shape positive_loop connected_suffices connected_examples
+""".split()]
+THEOREMS += ["SmallMachineTail." + t for t in """
+odd_le affine Walk.append Walk.path of_path
+""".split()]
+THEOREMS += ["SmallMachineFiveSamples." + t for t in """
+impossible_stride impossible impossible_short
+""".split()]
+THEOREMS += ["SmallMachineApproach." + t for t in """
+Sparse.extend even_prefix approach_bound no_bounded_tail connectors_25 connectors_35
 """.split()]
 
 if __name__ == "__main__":
-    build(MODULES, THEOREMS, ("Zero",))
-    subprocess.run([sys.executable, "-B", "claude-machines/switch_zero.py"],
-                   check=True, cwd=ROOT)
+    build(MODULES, THEOREMS, ("Approach",))
+    for name in ("switch_zero.py", "switch_approach.py"):
+        subprocess.run([sys.executable, "-B", "claude-machines/" + name],
+                       check=True, cwd=ROOT)

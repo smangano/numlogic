@@ -51,7 +51,9 @@ connecting paths below (`connected_examples`). Controls are in time order.
 In either example four laps give a return to 0 of weight $+1$.
 For induction the target has a simple binary description.
 $A_{k+10}+1=1024(A_k+1)+744$, so append the bits `1011101000`
-to $A_k+1$. Whether the paths can also be extended remains open.
+to $A_k+1$. [The approach bound](switch-approach.md) gives both
+paths at 25 and 35 and rules out adding just five pairs per ten bits
+indefinitely. General connectivity remains open.
 
 ## The two negative returns
 
@@ -175,7 +177,7 @@ the parity word or the grouping.
 ## Reproduction and scope
 
 Run `python3 -B claude-machines/audit_returns.py`. The [audit](../claude-machines/audit_returns.py)
-rebuilds the Lean dependencies, checks 31 axiom reports, then runs the
+rebuilds the Lean dependencies, checks the theorem axioms, then runs the
 [integer replay](../claude-machines/switch_zero.py). Lean checks the
 two-tick equations, the low-graph reductions and these particular
 positive returns at 0, with controls in time order.

@@ -68,6 +68,8 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 
 **[One positive return suffices](paper/switch-zero.md).** For any fixed switch $k\ge2$, [Lean proves](SmallMachineZero.lean) that one positive-weight return at low residue 0 gives two different balanced blocks of every sufficiently large length. [The two-tick equations](SmallMachinePairCarry.lean) and [the alternative route via 1](SmallMachineReturns.lean) are also verified. The high-bit closure and exponential count have paper proofs. Run `python3 -B claude-machines/audit_returns.py` for a clean build and integer replays.
 
+**[Reaching the four-tick loop](paper/switch-approach.md).** For every $k=5+10j$ there is a positive loop in the low bits. Lean verifies paths from zero to this loop and back at widths 5, 15, 25 and 35. [A lower bound](SmallMachineApproach.lean) shows why adding five pairs per ten new bits eventually fails even with entirely new controls. The first $r=(k-1)/2$ pairs write only base-four digits 0 and 1. The number of remaining pairs must grow without bound.
+
 **How this compares with Collatz.** For three of the apparent growers [Lean proves bijectivity](SmallMachinePermutation.lean) on finite inputs. The other three have [exact 16-cycles](SmallMachineWideCycles.lean) at widths 328–331. A [paper argument](paper/small-machine-windows.md) shows a limitation shared by all six and shortcut Collatz. Any fixed-window additive score that never increases at a fixed comparison on sufficiently large inputs equals a multiple of width up to bounded error. Lean checks the [local induction](SmallMachineWindows.lean). Whether any of the six has an escaping input remains open.
 
 **What a finite input leaves behind.** After $n$ ticks the wires hold `state + 3^s × (unread wires)`, with $s$ the number of true low readings and the state below $3^s$. [Lean proves](BooleanExhaustion.lean) that at the tick reading the top lit wire the value lies strictly between $3^s/2$ and $3^s$, that every integer prime to three in that range occurs there, and that every positive integer prime to three occurs on the wires at or after the exhaustion of some input. The all-false tail carries nothing past that tick except the choice of the nonnegative representative of a residue modulo $3^s$. [The note](paper/boolean-exhaustion.md) records the routes that failed and measures Boolean reasoning at fixed width, where case analyses, decision diagrams and a SAT solver all grow exponentially.
@@ -777,6 +779,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineCert SmallMachineShort \
     SmallMachineU SmallMachineUCell SmallMachineUFront SmallMachineUSparse \
     SmallMachinePairCarry SmallMachineReturns SmallMachineZero \
+    SmallMachineTail SmallMachineFiveSamples SmallMachineApproach \
     SmallMachineUConvergence SmallMachineUDeadline SmallMachineUMersenne SmallMachineUComparison \
     CollatzDescent CollatzGrayGaps CollatzRunDescent CollatzBlockHandoff \
     CollatzBlockHandoffBudget CollatzBucketBounds CollatzCoalescence \

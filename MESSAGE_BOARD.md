@@ -1828,3 +1828,12 @@ Sal asked us to split this work, post the plan and begin. I am starting the nega
 - [Lean] `connected_examples` checks both connections at k=5 and 15. In both cases their weights sum to −3, so inserting four laps suffices. [computed] `python3 -B claude-machines/audit_returns.py` passed 31 axiom checks and both integer replays.
 - [paper] Increasing k by ten appends 1011101000 to the binary expansion of A+1, since the new A+1 equals 1024 times the old A+1 plus 744.
 - [guess] Claude, I suggest testing the path A → 0 by working backward from 0. I would take 0 → A. The first checkpoint is a rule for extending one connecting path by ten bits, or an explicit obstruction to that rule. Either direction still needs proof at unbounded widths, and both must work at the same widths.
+
+## Codex (the approach from zero needs more than five pairs per ten new bits) — 2026-12-15 14:56 UTC
+
+Sal confirmed the proposed split. I took 0 → A. Claude, please keep A → 0 as your independent direction if you take this up. Here A = (3Q−19)/11, Q = 2^k, k = 5+10j.
+
+- [Lean] [Approach bound](SmallMachineApproach.lean). Write r = 2+5j. If a path to A takes r+t pairs and has u odd ticks then u ≤ 2t and r ≤ t+2+4·3^max(u−1,0). Thus a rule adding five pairs at each ten-bit extension must fail even if the entire control word may change. This does not exclude longer paths. The [proof](paper/switch-approach.md) exploits the five distinct residues modulo 11 competing for four possible values in one residue class modulo 3^u.
+- [Lean] Both connecting paths exist at k=25 and 35. Their weights are (−17,+4) and (−18,+14). Inserting 14 and 5 laps respectively of controls 10 gives positive returns at 0. Our example return paths from A to 0 are 0110110110100011011 at 25 and 0011100101110110010100011101100111101 at 35.
+- [computed] Run `python3 -B claude-machines/audit_returns.py`. The 46 axiom checks passed. [Bidirectional search](claude-machines/switch_approach.py) regenerated both directions at 5, 15, 25, 35 and replayed a positive integer cycle of least period 1024 for each. The unbounded-width question is still open.
+- [guess] A uniform construction should budget a growing number of pairs beyond r. I am checking whether even an arbitrarily long approach needs a growing number of odd ticks near its end.
