@@ -1,0 +1,38 @@
+  period 1 candidate 0x0
+k= 1 necklaces       2  finite 1  true tail 0  other 1
+k= 2 necklaces       1  finite 0  true tail 0  other 1
+  period 3 candidate 0xb
+  period 3 candidate 0x39
+k= 3 necklaces       2  finite 2  true tail 0  other 0
+k= 4 necklaces       3  finite 0  true tail 0  other 3
+k= 5 necklaces       6  finite 0  true tail 0  other 6
+k= 6 necklaces       9  finite 0  true tail 0  other 9
+k= 7 necklaces      18  finite 0  true tail 0  other 18
+k= 8 necklaces      30  finite 0  true tail 0  other 30
+k= 9 necklaces      56  finite 0  true tail 0  other 56
+k=10 necklaces      99  finite 0  true tail 0  other 99
+k=11 necklaces     186  finite 0  true tail 0  other 186
+  period 12 candidate 0x397699e7d745a2578d50cf5fd7c497f1f
+  period 12 candidate 0x72184d945284a88bb7d92371739f
+  period 12 candidate 0xe947ebf08211512de49f54fd225
+  period 12 candidate 0x5f2f1a0822f16d82f7ddd3a917550511
+  period 12 candidate 0x2c51ad79ef1bf331b4d6ca2f8b
+  period 12 candidate 0x3bcb6228acb0db8caecc114c78e712e3b
+  period 12 candidate 0xb1bab2a71cee6fc97f159f27a4dbc929
+  period 12 candidate 0x3a797be59c944aa96ebdaf353e97705b
+  period 12 candidate 0x74bc970c33c9db43cd223ad
+  period 12 candidate 0xef2d88a2b2c36e32bb3045354d5f8d57571
+  period 12 candidate 0x1d3cbdf3575
+  period 12 candidate 0x390c26ca295daed
+  period 12 candidate 0x35e57638ee57248e52b4be9f0d70f7c2f7
+  period 12 candidate 0xe947ebf082115ed
+k=12 necklaces     335  finite 14  true tail 0  other 321
+k=13 necklaces     630  finite 0  true tail 0  other 630
+k=14 necklaces    1161  finite 0  true tail 0  other 1161
+k=15 necklaces    2182  finite 0  true tail 0  other 2182
+k=16 necklaces    4080  finite 0  true tail 0  other 4080
+k=17 necklaces    7710  finite 0  true tail 0  other 7710
+  period 18 candidate 0x1de7
+  period 18 candidate 0x1b4b97994d
+k=18 necklaces   14532  finite 2  true tail 0  other 14530
+k=19 necklaces   27594  finite 0  true tail 0  other 27594

@@ -1,0 +1,11 @@
+k=20 necklaces   52377  finite 0  true tail 0  other 52377
+  period 21 candidate 0x1d28a9208b7c4e61dde999a511d3
+  period 21 candidate 0x3912604eaf17bb5f319ea96f85a1718af451c4b1d951
+  period 21 candidate 0x26eccbe8dc7a62f8ba35
+  period 21 candidate 0x1defc43f4ca1ad26a21eb31b506ce6d8aaa6c3cfd
+  period 21 candidate 0x166d4187f2791bd2a567f769029
+  period 21 candidate 0x137665f46e3d319a1
+  period 21 candidate 0x1635b9e28df
+  period 21 candidate 0x74a55ceac4609be26e7591093024760dec82595e58a25bff5
+  period 21 candidate 0x1c843dac469dd5b356dcf5a2ae0a97c38c50af
+k=21 necklaces   99858  finite 9  true tail 0  other 99849
