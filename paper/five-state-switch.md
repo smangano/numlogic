@@ -11,6 +11,10 @@ least period seven. Each machine needs a counter up to the switch
 position in this construction. The five-state classification still
 applies to the two endpoints.
 
+The [literature review](five-state-prior-art.md#the-seven-cycle-has-a-known-rational-counterpart)
+identifies the rational Collatz cycle behind these integers and compares
+the switch with earlier experiments that limited how far a carry travels.
+
 ## Where the rule changes
 
 Number bits from the right starting at zero. Halve even inputs. On an

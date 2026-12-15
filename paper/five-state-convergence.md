@@ -18,6 +18,11 @@ The proof uses the eventually zero high wires of an integer exactly
 where it sets up the initial condition for induction. It applies to
 arbitrarily wide words.
 
+The [literature review](five-state-prior-art.md) compares the marker
+with the known invariant for the Boolean map $\chi$ and identifies
+the packed dynamics with polynomial Collatz. The latter identification
+also rules out a linear worst-case time bound.
+
 ## The one transition that matters
 
 Both $U$ and shortcut Collatz $T$ halve even inputs. On an odd input,

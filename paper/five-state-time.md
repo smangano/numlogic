@@ -9,8 +9,11 @@ $$
 
 The [Lean convergence proof](../SmallMachineUConvergence.lean) gives a
 quadratic bound. The improvement below and the lower-bound family at
-the end are separate mathematical arguments. Whether a linear upper
-bound holds remains open here.
+the end are separate mathematical arguments. The subsequent
+[literature review](five-state-prior-art.md#the-packed-process-and-its-time-bounds)
+shows that Alon, Behajaina and Paran already imply a stronger upper bound
+through the packed process. Gao's exact stopping times rule out a
+linear worst-case bound. The derivation below is retained for comparison.
 
 ## Count pairs of ticks
 
