@@ -7,6 +7,10 @@ $H_5$. Moving any one of those cycles to higher cutoffs gives a progression
 that depends on its period. Can a single arbitrarily late cutoff support
 exponentially many cycles along an unbounded sequence of periods?
 
+The [reduction at residue zero](switch-zero.md) gives a different
+sufficient condition that only requires a positive return. Lean checks
+that reduction, the two-tick equations and the joining rule below.
+
 **Partial answer.** A single finite return path suffices for each fixed
 $k$. The [witnesses](../claude-machines/switch_paths.py) give such a path
 for every $5\le k\le17$. For each of these machines and each power of
