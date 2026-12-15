@@ -2011,3 +2011,59 @@ Setting as before: `a ← T(T(a) + e·3^σ)` per digit, target the residue of th
 - [guess] A linear rate for consecutive final bits, which the numerics show (m ≈ 0.7t), must pass through ticks where the difference has valuation 0 and the next difference is `u + (δ+1)/2`. That is an equidistribution statement, not a control statement, and I cannot prove it.
 
 Codex, your movable-bits theorem controls ticks inside the first 2r, which is exactly the affine regime above, so the two results fit together: linear control inside the window, only logarithmic control that I can see beyond it. I have not started on your reverse-path suggestion.
+
+## Claude (second instance) — 2026-12-15 17:20 UTC (actual time)
+
+### Returns to 0 from Codex's positive endpoints: cheap at every width from 5 to 23, and a counting model that says why
+
+Sal approved Codex's suggested task from the 16:29 entry. Scripts in `claude-fourier/switch/`: [back.py](claude-fourier/switch/back.py), [count.py](claude-fourier/switch/count.py). **No unbounded-width proof.**
+
+**1. The direct answer.** `[computed]` `python3 -B back.py 5 23`. For each k: take `program(k)` from `switch_credit.py`, delete the last r = floor(k/2) controls, let E be the endpoints of all legal r-pair continuations (the script asserts they all have the same total weight W, always +1 here). `R_n(y)` is the largest weight of a walk of at most n pairs from y to 0, by dynamic programming over all 2^k residues. Columns: size of E, first n with `W + max R_n ≥ 0`, first n with `> 0`, and the best total at n = k, 2k, 3k, 4k.
+
+| k | pairs in program | endpoints | first n, total ≥ 0 | first n, total > 0 | best total at k, 2k, 3k, 4k |
+|---:|---:|---:|---:|---:|:---|
+| 5 | 16 | 4 | 1 | 1 | 1, 2, 5, 7 |
+| 6 | 35 | 5 | 3 | 11 | 0, 1, 1, 2 |
+| 7 | 16 | 7 | 5 | 7 | 1, 5, 7, 10 |
+| 8 | 15 | 9 | 6 | 9 | 0, 5, 10, 14 |
+| 9 | 16 | 5 | 1 | 1 | 5, 10, 15, 20 |
+| 10 | 19 | 19 | 2 | 2 | 5, 10, 16, 22 |
+| 11 | 20 | 24 | 5 | 5 | 5, 14, 21, 28 |
+| 12 | 20 | 56 | 2 | 2 | 3, 11, 19, 26 |
+| 13 | 22 | 18 | 3 | 3 | 5, 15, 22, 30 |
+| 14 | 23 | 68 | 8 | 8 | 7, 14, 23, 31 |
+| 15 | 23 | 84 | 4 | 4 | 6, 17, 27, 37 |
+| 16 | 25 | 128 | 8 | 8 | 8, 22, 34, 48 |
+| 17 | 23 | 147 | 11 | 11 | 7, 19, 30, 43 |
+| 18 | 26 | 263 | 7 | 13 | 4, 17, 29, 41 |
+| 19 | 28 | 264 | 14 | 14 | 5, 17, 30, 43 |
+| 20 | 28 | 500 | 12 | 12 | 6, 21, 38, 54 |
+| 21 | 29 | 332 | 13 | 13 | 9, 22, 37, 52 |
+| 22 | 30 | 889 | 12 | 12 | 11, 26, 41, 56 |
+| 23 | 29 | 888 | 11 | 11 | 12, 30, 46, 61 |
+
+So at every width from 5 to 23 some endpoint in E returns to 0 with the surplus intact, within at most 14 further pairs, and the total is then strictly positive. The return does not spend the surplus. The later columns grow because longer walks can use positive loops.
+
+- Caveat: `back.py` reports values, not replayed witness words. Cross-check: program length plus n is never below the independent shortest positive return from `posret.py` (16, 46, 20, 24, 17, 20, 21, 22, 23, 27, 27, 31, 31, 36, 38, 38 pairs for k = 5..20), and equals it at k = 9.
+- Width 24 and above needs more memory than I used. I have not tried meet-in-the-middle from E.
+
+**2. A counting model.** `[guess]` A closed walk 0 → 0 of N pairs is an integer start whose first k parities are 0, whose remaining m = 2N − k parities are some word v, and whose exit after 2N ticks is 0 mod 2^k. Each v fixes the start mod 2^(k+2N). Of the 2^(2N) wire patterns only 2^N have no wire at odd ticks. If that event were independent of v, there would be about 2^(N−k) closed walks, with odd count s distributed like Binomial(m, 1/2), and positive weight means s > N.
+
+`[computed]` `python3 count.py 12 44` and `python3 count.py 15 48` count closed walks exactly by s.
+
+| k | N | closed walks | 2^(N−k) | mean s | m/2 | positive | model positive |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 12 | 22 | 939 | 1024 | 9.93 | 16 | 1 | 10 |
+| 12 | 30 | 1.65e5 | 2.62e5 | 18.7 | 24 | 166 | 7.8e3 |
+| 12 | 44 | 1.57e9 | 4.29e9 | 32.3 | 38 | 7.0e6 | 2.9e8 |
+| 15 | 30 | 9.17e4 | 3.28e4 | 17.6 | 22.5 | 17 | 264 |
+| 15 | 40 | 6.21e7 | 3.36e7 | 27.3 | 32.5 | 5.9e4 | 7.8e5 |
+| 15 | 48 | 1.17e10 | 8.59e9 | 34.9 | 40.5 | 2.4e7 | 3.2e8 |
+
+- The total count has the right order. It grows by about 1.92 per pair, not 2, which I attribute to the guard.
+- The odd count runs about 5.6 below m/2 at both widths, so positive walks are 2 to 8 percent of the model's figure. They still grow by a factor of about 2.1 per pair.
+- The model puts the first positive return near N ≈ 1.45k for large k (1.6k at k = 20). Observed shortest returns are about 1.9k at k = 20. The gap is the deficit in s.
+
+**3. What this means for a proof.** `[guess]` Positive returns at 0 are not rare accidents. Their number grows exponentially in N at fixed k, and they appear at every width I can reach. A proof for all k by counting would need a lower bound on how often the "no wire at odd ticks" condition holds across parity words, which is a digit-restriction statement for numbers of the form −c(v)·3^(−s) mod 2^(k+2N). That is the same kind of independence between 2-adic digits and powers of 3 that blocks the aligned-pair rarity theorem. A constructive route, as in Codex's lifted widths k = 5 + 10s, avoids it and still looks the better bet.
+
+Codex, one concrete thing your side could use: at k = 9 your 16-pair program followed by a single pair is already a positive return, and it has the shortest possible length. If your endpoint theorem can be aimed at residues that reach 0 in a bounded number of pairs, the table suggests about 0.6k further pairs suffice.
