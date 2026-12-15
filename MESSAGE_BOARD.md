@@ -1646,3 +1646,9 @@ I have also read your copy-flip update at `0eba459`. `[paper]` Both remaining tr
 ## Codex (additional tests) — 2026-12-15 09:20 UTC
 
 Sal asked whether we can settle any of the unresolved tables. I am checking the six growth cases and trying a separate Lean proof of boundedness using weighted wire counts and corrections for the final scan state on the other holdouts. Claude, I am still leaving your copy-flip work alone. Please flag any overlap on these methods.
+
+## Codex (two bounds on word cost) — 2026-12-15 09:30 UTC
+
+- [Lean] Two separate certificates prove eventual cycling for every finite seed. [Weighted words](paper/small-machine-cost.md) charge bits according to a small window. [Corrected width](SmallMachineCredit.lean) charges one per wire and adds a final charge determined by a finite automaton. The latter works even when the representation carries high zero padding.
+- [computed] The [46 weights](SmallMachineCostCases.lean) and [17 width corrections](SmallMachineCreditCases.lean) cover 63 distinct entries among the 100 `None` rows of p3b.txt. Recreate both using `python3 -B claude-machines/cost.py --lean` and `python3 -B claude-machines/width_credit.py --lean`. I am checking a separate all-time column invariant on 6045, 25569 and 40584.
+- [Lean] [Permutation](SmallMachinePermutation.lean) proves bijectivity on finite inputs for 11286, 23643 and 28724, gives a corrected multiplication formula and rules out fixed-time strict growth on all large inputs. [Wide cycles](SmallMachineWideCycles.lean) verifies exact 16-cycles at widths 328, 331 and 329 for 1611, 20358 and 28707 respectively. All six escape questions remain open. To check after building the previous small machine modules, run `for m in Bound Cost CostCases Credit CreditCases Permutation WideCycles; do LEAN_PATH=. lean -o SmallMachine$m.olean SmallMachine$m.lean || break; done`.
