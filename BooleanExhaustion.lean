@@ -240,6 +240,55 @@ theorem exact_exhaustion (s a : Nat) (upper : 3^s < 2 * a) (small : a < 3^s)
       have pow : 3^s = 3^(oddCount r n) * 3 := by rw [← next, Nat.pow_succ]
       omega
 
+/-- A value prime to three stays prime to three. -/
+theorem step_unit {y : Nat} (unit : y % 3 ≠ 0) : step y % 3 ≠ 0 := by
+  unfold step
+  split <;> omega
+
+theorem iterate_unit {y : Nat} (unit : y % 3 ≠ 0) (n : Nat) : iterate y n % 3 ≠ 0 := by
+  induction n generalizing y with
+  | zero => exact unit
+  | succ n ih => exact ih (step_unit unit)
+
+/-- After at least one true reading the value is prime to three. -/
+theorem unit_after_odd (x n : Nat) (some : 0 < oddCount x n) : iterate x n % 3 ≠ 0 := by
+  induction n generalizing x with
+  | zero => exact absurd some (by simp)
+  | succ n ih =>
+    by_cases even : x % 2 = 0
+    · have rest : oddCount x (n+1) = oddCount (step x) n := by simp [oddCount, even]
+      rw [rest] at some
+      exact ih (step x) some
+    · have two : step x % 3 ≠ 0 := by
+        unfold step
+        rw [if_neg even]
+        omega
+      exact iterate_unit two n
+
+/-- The values held at the tick that reads the top lit wire, after `s` true
+readings, are exactly the integers prime to three strictly between half of
+`3^s` and `3^s`. -/
+theorem exhaustion_values (s a : Nat) :
+    (∃ n r, 2^n ≤ r ∧ r < 2^(n+1) ∧ oddCount r (n+1) = s ∧ iterate r (n+1) = a) ↔
+      (3^s < 2 * a ∧ a < 3^s ∧ a % 3 ≠ 0) := by
+  constructor
+  · rintro ⟨n, r, top, fits, count, value⟩
+    have window := exhaustion_window r n top fits
+    rw [count, value] at window
+    have odd := three_pow_odd s
+    have spos : 0 < s := by
+      apply Nat.pos_of_ne_zero
+      intro zero
+      rw [zero] at window
+      have := window.1
+      have := window.2
+      omega
+    have unit := unit_after_odd r (n+1) (by rw [count]; exact spos)
+    rw [value] at unit
+    exact ⟨by omega, window.2, unit⟩
+  · rintro ⟨upper, small, prime⟩
+    exact exact_exhaustion s a upper small prime
+
 /-! ## The same statements for streams -/
 
 /-- The binary word of a number, low wire first. -/
