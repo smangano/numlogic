@@ -95,14 +95,44 @@ classified by specifying the steps where a carry changes. Each proposed
 pattern gives an affine equation for the seed, followed by tests that the
 bits actually produce those carries.
 
-**Can the largest relative error on a cycle tend to zero?** The example
-above adds a correction comparable to the output. Suppose instead that
-along a sequence of cycles the minimum member tends to infinity and
-$\max_x |H_k(x)-T(x)|/T(x)$ over each cycle tends to zero. The periods
-must then tend to infinity. Otherwise take a subsequence of fixed period
-$p$ and fixed odd count $s$. Multiplying the successive ratios around
-each cycle gives exactly 1. Yet these products tend to $3^s/2^p$, which
-cannot equal 1. This observation leaves the growing-period case open.
+## How large must the change be?
+
+**Paper proof.** For $k\ge3$, every positive cycle of $H_k$ that uses a
+changed step contains an odd $x$ with $H_k(x)>\tfrac43 T(x)$.
+
+Write $D(x)=H_k(x)-T(x)$. It is zero on even inputs. On odd inputs
+its ones are a subset of the ones of $x$ at positions $k$ and higher,
+by the mask formula. For an odd $x\ge Q$, reading its top one resets
+the carry to 2. Two more zero inputs then emit 0 and 1, so its binary
+length increases by exactly one. Put $R(x)=x/2^{\lfloor\log_2 x\rfloor}$,
+so $1\le R(x)<2$.
+Halving an even input leaves $R$ unchanged. An odd step at or above the
+cutoff multiplies $R$ by $H_k(x)/(2x)$.
+
+**A cycle staying at or above the cutoff.** Some odd step must have
+$H_k(x)\ge 2x$, since $R$ returns to its initial value and there is at
+least one odd step. Equality would give $x=2D(x)+1$. But $D(x)$ is
+positive and even, and its lowest set bit is absent from $2D(x)+1$.
+This contradicts the subset property. Thus $H_k(x)>2x$, so
+$D(x)\ge(x+1)/2>T(x)/3$.
+
+**A cycle crossing the cutoff.** Choose a stretch at or above $Q$
+that contains a change. It enters from below at a value $y<3Q/2$,
+so $R(y)<3/2$. Before the first change each odd step on this stretch
+multiplies $R$ by
+
+$$\frac{3x+1}{4x}\le\frac{25}{32},$$
+
+since $x\ge Q\ge8$. Two such steps would give $R<1$. There is thus
+at most one unchanged odd step before the first change. Its input is
+at most $3Q/2-1$, so its output is below $9Q/4$. Halvings only reduce
+the value. Hence the first changed input $x$ is below $9Q/4$.
+If $x<2Q$, its correction is at least $Q$. Otherwise bit $k$ of $x$
+is zero, so its correction is at least $2Q$. In both cases
+$D(x)>T(x)/3$, as required.
+
+Cycles entirely below $Q$ use only shortcut Collatz steps. The argument
+places no restriction on such cycles.
 
 ## Verification
 
