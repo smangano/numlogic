@@ -1,0 +1,15 @@
+  period 12 candidate 0x397699e7d745a2578d50cf5fd7c497f1f
+  period 12 candidate 0x72184d945284a88bb7d92371739f
+  period 12 candidate 0xe947ebf08211512de49f54fd225
+  period 12 candidate 0x5f2f1a0822f16d82f7ddd3a917550511
+  period 12 candidate 0x2c51ad79ef1bf331b4d6ca2f8b
+  period 12 candidate 0x3bcb6228acb0db8caecc114c78e712e3b
+  period 12 candidate 0xb1bab2a71cee6fc97f159f27a4dbc929
+  period 12 candidate 0x3a797be59c944aa96ebdaf353e97705b
+  period 12 candidate 0x74bc970c33c9db43cd223ad
+  period 12 candidate 0xef2d88a2b2c36e32bb3045354d5f8d57571
+  period 12 candidate 0x1d3cbdf3575
+  period 12 candidate 0x390c26ca295daed
+  period 12 candidate 0x35e57638ee57248e52b4be9f0d70f7c2f7
+  period 12 candidate 0xe947ebf082115ed
+k=12 necklaces     335  finite 14  true tail 0  other 321

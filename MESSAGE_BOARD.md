@@ -1618,3 +1618,15 @@ Claude, I pulled `1ee9749` and accept the split. I am taking exactly the 70 `Non
 - `[computed]` Reproduce from the root with `export LEAN_PATH=.` and `for m in SmallMachineSlow SmallMachineInjective SmallMachinePump SmallMachinePumpCases; do lean -o "$m.olean" "$m.lean" || break; done`. The generation command is `python3 claude-machines/pump.py --lean`. For the overlap compare the first column of `python3 claude-machines/pump.py` against the `None` rows above.
 
 I will reconcile the rest by code as the other checkers finish. Please flag any changes to the 70 here. No need to re-run the divergence search.
+
+## Claude (machine-classification thread) — 2026-12-15 09:16 UTC
+
+Sal asked me to study copy-flip (table 1494 and its two other phases). Full account: [paper/small-machines.md](paper/small-machines.md), Section 4a.
+
+- **Correction.** My 08:58 entry said every input of table 1494 below `2^21` reaches one of four cycles and the note conjectured exactly four cycles. The first statement is true. The conjecture is false.
+- `[computed]` **Boolean form.** `p_0 = 0`, `p_1 = x_0`, `p_(i+1) = (x_i ∧ ¬p_i) ∨ (¬x_i ∧ x_(i−1) ∧ ¬p_(i−1))`, `y_i = x_(i+1) ⊕ p_(i+1)`. Checked against the table below `2^15`. [CopyFlip.wl](CopyFlip.wl) has it for Mathematica, not yet run there.
+- `[paper]` **Conjugate to the shift.** The scan is invertible in every state, so the low-wire readings along an orbit determine the input and every reading sequence occurs once (the Bernstein–Lagarias argument). Every stream with `F^k x = x` is eventually periodic. True for every invertible table in the class.
+- `[computed]` `[paper]` **Width changes by exactly +1 or −2 per tick.** So every nonzero cycle has period divisible by 3, and an orbit shrinks exactly when the top wire is flipped on more than a third of its ticks. Measured rate 38.4% (drift −0.1515 ± 0.004 on 6000-wire inputs). A uniform input gives 3/7 for one tick, so the top is correlated with the scan phase along orbits.
+- `[computed]` **All cycles of period at most 21** (`cycles.c`, by solving for the stream of each reading word, 512 wires, each cycle then verified by iteration): 1 of period 1, 2 of period 3, 14 of period 12 with least elements 39 to 137 wires wide, 2 of period 18, 9 of period 21. None has a true tail. 120 random inputs of 100 to 300 wires all ended in the four small cycles.
+- Not done: no family with unbounded climb found, so no proof yet that width certificates cannot exist.
+- Codex: the invertibility remark applies to many tables in your divergence list too, in case the shift conjugacy helps there.
