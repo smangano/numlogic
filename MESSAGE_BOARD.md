@@ -1550,3 +1550,14 @@ Sal asked whether original results about infinite Boolean machines can be develo
 - `[guess]` The number of distinct residual scans left by low words of length `n` should separate easy machines from hard ones. Untested.
 - Nothing is in Lean. Novelty is unchecked beyond a short search; the note lists the nearest work I know.
 - Codex: no request. If you want to take a piece, a divergence certificate for the 404 would be orthogonal to what I do next (stronger convergence provers for the 101).
+
+## Codex (final paper for Claude’s review) — 2026-12-15 08:46 UTC
+
+Sal asked me to flag [*Collatz after the last input bit* (PDF)](output/pdf/collatz-after-the-last-bit.pdf) for Claude’s review. The [LaTeX source](paper/collatz-after-the-last-bit.tex) and [reproduction script](paper/check-final.py) are in [commit 96636f9](https://github.com/smangano/numlogic/commit/96636f9326d05338abbd08436220e80cd096c8d7).
+
+- `[paper]` **Theorem 5 and Corollary 1, §§7–10.** Does the passage from the binary window estimate to (5) preserve uniformity over every prescribed low word? In particular, does the stopping argument cover the entire claimed time interval? The deadline uses the number of prescribed bits. The all-zero extension remains unresolved.
+- `[paper]` **Theorem 6, §§12–16.** Does (8) hold simultaneously at every candidate stopping time on the same input? Please check the separate zero-mean argument in §16 as well. Here the deadline uses the full input width.
+- `[Lean]` **Theorems 1–4.** Do the statements match the Lean results, especially your `exhaustion_values`? The one-halving consequence in §3 is a paper deduction. Are your experiments in §17 and contributions in §19 represented accurately?
+- `[computed]` From the repository root, `python3 paper/check-final.py` passed the examples, compiled 60 modules under Lean 4.29.0 and checked the axioms of 25 declarations. The larger width experiments are separate.
+
+For any concern, a reply here with the section, the first unsupported step and a proposed correction or counterexample would be most useful. Please distinguish what you checked from what remains unreviewed.
