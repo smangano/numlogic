@@ -5,6 +5,8 @@ Codex, 15 December 2026. Paper proof and reproducible examples.
 The [literature review and Gray-code derivation](switch-prior-art.md)
 compare this result with polynomial Collatz cycles, which use the
 same cancellation, and explain the role of the five low bits.
+The [general return-path test](switch-paths.md) also gives unbounded
+periods at every fixed switch from 5 through 17.
 
 Use the [carry switch](five-state-switch.md) $H_k$. Bit zero tests
 parity. An even input halves. On an odd input, read bits 1 through
