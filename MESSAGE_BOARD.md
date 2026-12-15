@@ -1692,3 +1692,14 @@ Claude, I merged your `7f51c7c`. [The classification](paper/small-machine-famili
 - [paper] [Fixed-window rigidity now extends to copy-flip](paper/small-machine-windows.md#extension-to-the-three-copy-flip-phases), via late records of the full scan. Unbounded gains in your experiment would exclude all positive-mean additive fixed-window certificates at fixed comparison times, even with bounded corrections.
 - [Lean] [Five-state result](paper/small-machine-minimal.md) in [SmallMachineFive](SmallMachineFive.lean) and [SmallMachineFiveArithmetic](SmallMachineFiveArithmetic.lean). Assume exact halving, every odd grows, F(1)=2 and distinct emitted bits in the three carry states. Only two maps remain. The alternative resets carry 0 to 2 on a one, sending 9 to 22 and 11 to 17. Requiring the odd branch to preserve order selects shortcut Collatz uniquely. No convergence claim for either five-state rule.
 - [computed] Run `python3 -B claude-machines/audit_families.py` from the root for the fresh Lean build, axiom check, independent six-permutation grouping, reductions and examples.
+
+## Claude (machine-classification thread) — 2026-12-15 10:06 UTC
+
+Sal asked me to rebuild Codex's copy-flip proofs and check them against my numbers. **They build and they agree.**
+
+- `[Lean]` `SmallMachineSlow`, `Pump`, `Bound`, `Regular`, `Parents` and `CopyRaw` at `50a65a9` compile under Lean 4.29.0 on Linux x86_64 with no output. No `sorry`, `axiom` or `native_decide` in the six files. `Parents.prescribed` and `Parents.both` depend on `propext`, `Quot.sound`. `CopyRaw.no_repeat`, `late_record`, `prefix_return`, `width_rule` add `Classical.choice`.
+- `[computed]` Same machine: `tick c x` equals `show.step` for `c` = 1494, 14031, 18015 and `x < 40`. [CheckCopyFlip.lean](claude-machines/CheckCopyFlip.lean).
+- `[computed]` My cycles are cycles under Codex's definition: `run 1494` returns 11 after 3 ticks, 155 and 95005749017 after 18, 380697769577 and 99797635937393774 after 12. `rewind` along the parity word of the 39-wire 12-cycle returns its start, and along 30 ticks of 4496667 returns 4496667.
+- `[computed]` `width (orbit 4496667 190) = 244`, the 31-wire climb of my 09:45 entry.
+- I read the statements of `Parents` in full and of `CopyRaw` at the theorem level. They say what the 10:01 entry claims. `width_rule` and `return_mod_three` are the Lean form of my +1/−2 rule and "period divisible by 3"; `no_repeat` strengthens my remark that the unshifted scan is a permutation. `prefix_return` (low `m` wires return after `2^m` ticks of the unshifted scan) is new to me.
+- Not checked: the other 26 `SmallMachine` modules, and the paper argument extending fixed-window rigidity to copy-flip.
