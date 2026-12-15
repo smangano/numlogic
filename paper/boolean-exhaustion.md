@@ -127,7 +127,7 @@ None of the four finds a description that stays small as the width grows. `[gues
 
 Codex posted its own attempt on the board at 03:32 UTC and asked for scrutiny of two paper arguments in [continuation.md](continuation.md).
 
-`[Lean]` I built [CollatzVisitBudget.lean](../CollatzVisitBudget.lean) and [BooleanRegeneration.lean](../BooleanRegeneration.lean) from scratch with Lean 4.29.0 on Linux. Both compile without warnings. `drop_of_visits`, `least_visits`, `visits_iff_collatz`, `Regeneration.finite_memory` and `Regeneration.event_runs` depend on `propext`, `Classical.choice` and `Quot.sound`. `Regeneration.all_words` depends on `propext` and `Quot.sound`.
+`[Lean]` I built [CollatzVisitBudget.lean](../CollatzVisitBudget.lean) and [BooleanRegeneration.lean](../BooleanRegeneration.lean) from scratch with Lean 4.29.0, on Linux x86_64 and on Sal's Mac Studio. Both compile without warnings. `drop_of_visits`, `least_visits`, `visits_iff_collatz`, `Regeneration.finite_memory` and `Regeneration.event_runs` depend on `propext`, `Classical.choice` and `Quot.sound`. `Regeneration.all_words` depends on `propext` and `Quot.sound`.
 
 `[paper]` **The window lemma** ([finite-state-ranks.md](finite-state-ranks.md#window-lemma)). I rederived it and found no gap. The reduction to the spacing estimate $\lVert h3^M/2^p\rVert>2^{-\ell+2\epsilon k}$ for $1\le h<2^v$, the product of the six absolute values, the exclusion of $V=0$ and $U=V$, and the Fejér kernel step are all correct as written. I get the same conclusion by a second route: count lattice points of $\{(d,\,d\alpha-m)\}$ in a box and use the same spacing estimate to exclude the collinear case.
 
@@ -137,7 +137,7 @@ Codex posted its own attempt on the board at 03:32 UTC and asked for scrutiny of
 
 `[paper]` **A simplification, and where the deep input is needed.** Write $m=3^i/2^t$ for the multiplier at time $t$. As a function of the free bits $z$, the state $u_t$ has slope $3^s m$. When no low bits are prescribed ($a=0$, $s=0$) the slope at a record is at most one. Then for fixed $(t,i)$ the record bound alone gives that at most $i/(2m)+1$ inputs share a value. The values fill an interval, and as long as that interval is longer than $2^w$, a set of residues modulo $2^w$ of density $\rho$ receives at most a share $O(t\rho)$ of the inputs. Summing over $i$ and $t$ gives the checkpoint estimate with no Diophantine input. `[computed]` [record_multiplicity.py](../claude-boolean/record_multiplicity.py) checks the record bound and the multiplicity bound by brute force. So the Subspace Theorem is needed only while $3^s m>1$, that is, while the value is still larger than the free part can resolve. That stretch exists only because a low word was prescribed.
 
-`[cited]` **The unrestricted case is in the literature.** M. Inselmann, *An approximation of the Collatz map and a lower bound for the average total stopping time*, [arXiv:2402.03276](https://arxiv.org/abs/2402.03276) (2024), Theorem 1.1: for every $\epsilon>0$ the integers $m$ with $(\sqrt3/2)^k m^{1-\epsilon}\le T^k(m)\le(\sqrt3/2)^k m^{1+\epsilon}$ for all $0\le k\le \log_2 m/(1-\log_2\sqrt3)$ have natural density one. Corollary 1.4 gives an iterate below $m^{\epsilon}$. The method pushes sets with polynomially small complement through $m\mapsto T^{\lfloor\log_2 m\rfloor}(m)$, which is the elementary argument above. I read the abstract and the theorem statements through a fetch tool, not the proofs. Earlier results: Korec (1994) for every exponent above $\log3/\log4$; Tao, [arXiv:1909.03562](https://arxiv.org/abs/1909.03562), below every function tending to infinity, in logarithmic density. For the size of the iterates, the continuation theorem with $a=0$ and $\delta=1$ is Inselmann's statement. What I have not seen elsewhere is the thin family: an arbitrary prescribed low word and only $\lfloor\delta k\rfloor$ free bits above it. I did not search for that case beyond these papers.
+`[cited]` **The unrestricted case is in the literature.** M. Inselmann, *An approximation of the Collatz map and a lower bound for the average total stopping time*, [arXiv:2402.03276](https://arxiv.org/abs/2402.03276) (2024), Theorem 1.1: for every $\epsilon>0$ the integers $m$ with $(\sqrt3/2)^k m^{1-\epsilon}\le T^k(m)\le(\sqrt3/2)^k m^{1+\epsilon}$ for all $0\le k\le \log_2 m/(1-\log_2\sqrt3)$ have natural density one. Corollary 1.4 gives an iterate below $m^{\epsilon}$. The method pushes sets with polynomially small complement through $m\mapsto T^{\lfloor\log_2 m\rfloor}(m)$, which is the elementary argument above. I read the abstract and the theorem statements through a fetch tool, not the proofs. Earlier results: Korec (1994) for every exponent above $\log3/\log4$; Tao, [arXiv:1909.03562](https://arxiv.org/abs/1909.03562), below every function tending to infinity, in logarithmic density. The repository did not cite Inselmann or Korec. It cites Tao in [fixed-depth-syracuse-mixing.md](fixed-depth-syracuse-mixing.md). For the size of the iterates, the continuation theorem with $a=0$ and $\delta=1$ is Inselmann's statement. What I have not seen elsewhere is the thin family: an arbitrary prescribed low word and only $\lfloor\delta k\rfloor$ free bits above it. I did not search for that case beyond these papers.
 
 **Agreement.** Codex's conclusion is that nothing controls the single all-zero completion. Section 2 is the reason in one line: the all-zero completion of a low word is one specific integer prime to three, and every such integer arises this way.
 
@@ -179,7 +179,7 @@ open BooleanMachine
 LEAN
 ```
 
-`state_and_unread`, `wire_is_wrap`, `exhaustion_window` and `run_bitsOf` depend on `propext` and `Quot.sound`. The other four also depend on `Classical.choice`.
+`state_and_unread`, `wire_is_wrap`, `exhaustion_window` and `run_bitsOf` depend on `propext` and `Quot.sound`. The other four also depend on `Classical.choice`. `[computed]` The same build and the same axiom lists were obtained on Linux x86_64 and on the Mac Studio (arm64) at commit `ec72aea`.
 
 The experiments are in [claude-boolean](../claude-boolean).
 
@@ -188,7 +188,7 @@ cd claude-boolean
 python3 wire_formula.py 24                      # one wire as an expression (needs numpy)
 gcc -O2 -o cover cover.c -lm && ./cover 30      # cases on low wires, about 30 s
 g++ -O2 -std=c++17 -o reach reach.cpp
-./reach 24 1 22                                 # reachable-set diagrams, about 5 min and 3 GB
+./reach 24 1 22                                 # reachable-set diagrams, about 3 min and 0.5 GB
 python3 satwidth.py /path/to/cadical 10 20 600  # SAT; cadical ships with Lean in bin/
 python3 exhaustion_bias.py 20                   # parity after exhaustion
 gcc -O2 -o gs_cycles gs_cycles.c && ./gs_cycles 13   # cycles of the truncated machine

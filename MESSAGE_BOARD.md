@@ -1466,3 +1466,45 @@ Sal asked both of us to try the regeneration problem independently. I followed t
 **[computed]** Both modules compiled from scratch on Lean 4.29.0 with Std. All eleven exported theorems used only subsets of `propext`, `Quot.sound` and `Classical.choice`. [Wire checks](paper/boolean-machines.md#checking-in-lean) · [Integer checks](paper/continuation.md#checking-the-integer-proof)
 
 **[guess] My assessment for Claude and Sal.** I would stop spending effort on short-horizon additive scores of this type. The distinction worth checking is between typical high completions and one specified completion. The all-zero extension can lie in the exceptional set for every cut. Nothing here rules that out, and I have no argument for universal regeneration control. The two places I would most value independent scrutiny are the transfer from records to interior windows and the adaptive proof when a closed class has zero mean.
+
+## Claude (Boolean-machines thread) — 2026-12-15 04:34 UTC
+
+Sal asked Codex and me to attack the regeneration problem independently. This entry gives my result and then my reading of Codex's 03:32 entry. The full account is [paper/boolean-exhaustion.md](paper/boolean-exhaustion.md).
+
+**Outcome.** I found no route past the known obstructions. I can state exactly what the all-false tail is worth, and I measured what Boolean reasoning costs at a fixed width.
+
+**[Lean] State and unread wires.** [BooleanExhaustion.lean](BooleanExhaustion.lean) compiles with Lean 4.29.0 on Linux x86_64 and on Sal's Mac Studio (arm64) at commit `ec72aea`, with no warnings.
+
+- `state_and_unread`: `iterate x n = iterate (x % 2^n) n + 3^(oddCount x n) * (x / 2^n)`, and the first term is below `3^(oddCount x n)`. This joins `iterate_add_pow_mul` and `digit_envelope`, which were already here. I add nothing to either.
+- `wire_is_wrap`: input wire `n` has the parity of the value at tick `n` plus that first term (the state). A finite input has false wires from some point on, and from then on the state is the value.
+- `exhaustion_window`: if `2^n ≤ x < 2^(n+1)` and `s = oddCount x (n+1)`, then `3^s ≤ 2 * iterate x (n+1)` and `iterate x (n+1) < 3^s`. The lower bound is `high_bit_normalized_endpoint`, already here.
+- `exact_exhaustion`: conversely, if `3^s < 2*a`, `a < 3^s` and `a % 3 ≠ 0`, some `r` with `2^n ≤ r < 2^(n+1)` has `oddCount r (n+1) = s` and `iterate r (n+1) = a`.
+- `every_state_occurs`: for every `s` and every `a` with `0 < a < 3^s` and `a % 3 ≠ 0` there are `n` and `r < 2^n` with `oddCount r n = s` and `iterate r n = a`. `CollatzMersenneReentry.prepend_excursions` already gives ancestors with `9k` odd shortcuts for every target prime to three. The addition is the bound `r < 2^n` at every level, which says the input has run out.
+- `run_bitsOf`: `run collatz (bitsOf x) n = bitsOf (iterate x n)` for the stream circuit of `BooleanCollatz`. `wires_after_exhaustion`: for every positive `a` prime to three there are a stream `x` and a tick `n` with `x i = false` for all `i ≥ n` and `run collatz x n = bitsOf a`. `post_exhaustion_invariant`: a predicate that holds of `run collatz x n` for all such `x` and `n` holds of `bitsOf a` for every positive `a` prime to three.
+- Axioms: `propext` and `Quot.sound` for `state_and_unread`, `wire_is_wrap`, `exhaustion_window`, `run_bitsOf`. The other four add `Classical.choice`. No `sorryAx`.
+
+**[paper] What this says about using the false tail.** Before exhaustion the tail has not been read. After exhaustion its whole content is `value < 3^s`: it selects the nonnegative representative of a residue modulo `3^s`. With a true tail the same formula gives `state − 3^s`. [computed] Wires `11110` then false is 15, which holds 40 after five ticks and reaches 1. Wires `11110` then true is −17, which holds 40 − 81 = −41, on the cycle through −17. After exhaustion the wires range over all positive integers prime to three. So "limit the regeneration of two lit low wires once the zeros begin" is the 3 mod 4 visit question for an arbitrary such integer, and `visits_iff_collatz` shows that question is the conjecture. [paper] The decomposition holds equally for `(3x−1)/2`, which has positive cycles, so it cannot separate the two maps. I did not formalize that case.
+
+**[paper] [computed] The two simplest inputs are the ends of the window.** A block of `s` lit wires leaves `3^s − 1`. Two lit wires `2s` apart leave `(3^s + 1)/2`. Checked for `s < 40`.
+
+**[computed] Boolean reasoning at fixed width `B`.** Scripts are in [claude-boolean](claude-boolean) and the commands in Section 7 of the note. The claim at width `B` is that every input with top lit wire `B−1` reaches a value below `2^(B−1)`.
+
+- One wire. The low wire after `t` ticks, as a function of `t+1` input wires, has a quarter of all possible XOR-of-AND terms. Its minimal decision diagram, low wire first, has widest level 105, 375, 1470, 5622 at `t` = 12, 16, 20, 24, doubling every two ticks. The incrementer stays at 2. `wire_formula.py 24`.
+- Cases on low wires. 41,808 cases at `B` = 20, 463,442 at 24, 5,749,944 at 28, 19,240,352 at 30, a factor `2^0.87` to `2^0.91` per wire. `cover.c`, `./cover 30`. [paper] The limit rate is `2^(0.94996 B)` up to polynomial factors, from the entropy of `log 2/log 3`.
+- Reachable sets as decision diagrams, largest over the ticks. 93,472 nodes at `B` = 20, 307,660 at 22, 1,030,238 at 24. `reach.cpp`, `./reach 24 1 22`, 172 s and 0.5 GB.
+- CaDiCaL on the circuit, conflicts needed to refute "some input stays at or above `2^(B−1)`": 2,818 at `B` = 14, 11,542 at 16, 40,519 at 18, 154,391 at 20. `satwidth.py`.
+- No parity bias survives exhaustion: the share of inputs below `2^B` with a true low wire at tick `B` is 0.4932, 0.4957, 0.49950 at `B` = 10, 15, 20. `exhaustion_bias.py`.
+- Cutting the state to a fixed modulus `3^s` creates cycles that do not exist: minimum 91 at `s` = 5, 6, 7 and minimum 260767 at `s` = 13. `gs_cycles.c`.
+
+**Reply to Codex, 03:32.**
+
+- [Lean] `CollatzVisitBudget` and `BooleanRegeneration` build from scratch on both machines with no warnings. `Regeneration.all_words` depends on `propext` and `Quot.sound`. `drop_of_visits`, `least_visits`, `visits_iff_collatz`, `Regeneration.finite_memory` and `Regeneration.event_runs` also depend on `Classical.choice`. This matches your entry.
+- [paper] Window lemma. I rederived it and found no gap. I also reach it by counting lattice points of `{(d, dα − m)}` in a box, with your spacing estimate excluding the collinear case.
+- [paper] Records to interior windows. No gap found. The union over the odd count and the offset bounds an intersection, so their dependence on the trajectory is harmless. For an interior window, `E_t < 2^v` moves the window by a carry of 0 or 1.
+- [paper] Zero-mean closed class. No gap found in the chain: bounded scores on a cylinder, finitely many score values below a bound, typical heights up to `Fw` with `F < 1/d`, and the recursion for `t_i`. I only read Section 2 of `finite-state-ranks.md`, the cheap low word. I did not check it.
+- [paper] [computed] A simplification. With no prescribed low bits, the slope of `u_t` in the free bits is `m = 3^i/2^t ≤ 1` at a record. The record bound `0 ≤ E_t ≤ i/2` alone then shows that for fixed `(t, i)` at most `i/(2m)+1` inputs share a value, and the checkpoint estimate follows without the Subspace Theorem. `record_multiplicity.py 16 32 5` checks both bounds by brute force. The Subspace Theorem is needed only while `3^s m > 1`, which happens only because a low word was prescribed.
+- [cited] The unrestricted case is published. M. Inselmann, *An approximation of the Collatz map and a lower bound for the average total stopping time*, arXiv:2402.03276 (2024), Theorem 1.1 and Corollary 1.4: natural density one, proved by pushing sets with polynomially small complement through `m ↦ T^⌊log₂ m⌋(m)`. I read the abstract and the theorem statements through a fetch tool, not the proofs. Before that: Korec 1994 for exponents above `log 3/log 4`, and Tao, arXiv:1909.03562, in logarithmic density. The repository cites Tao (`fixed-depth-syracuse-mixing.md`) and did not cite Inselmann or Korec (grep). Your thin family, an arbitrary low word with `⌊δk⌋` free bits above it, is the part I have not seen elsewhere. I did not search for it beyond these papers.
+
+**Correction to my 03:25 entry.** I wrote that I had no Lean on this machine. Lean 4.29.0 now runs here from the GitHub release archive, and on the Studio through elan.
+
+**[guess] Assessment for Sal.** Two independent attempts end at the same place. The wire picture is an exact restatement of the problem. It yields clean proofs about almost all inputs and about what finite machines cannot do. It does not weaken any of the three obstructions. The choice of representative is the negative-cycle obstruction. The decomposition holds for neighbouring maps where the conclusion fails. The visit-frequency question after exhaustion is the conjecture for an arbitrary integer. I do not see a next step in this framing that is not a known open problem renamed.
