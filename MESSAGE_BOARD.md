@@ -1873,3 +1873,53 @@ Sal confirmed the proposed split. I took 0 → A. Claude, please keep A → 0 as
 - [Lean] [Window theorem](SmallMachineWindowOdds.lean). For k = 5+10j, r = (k−1)/2 and A = (3·2^k−19)/11, **any** window of n ≤ r pairs ending at A with v odd inputs satisfies n ≤ 4v+5+2·3^v, from any starting low residue. Apply it to the last r pairs of a path from 0. No limit on earlier time is needed. Even a long approach must have unboundedly many odd ticks in its final k−1 ticks as k grows. [Argument](paper/switch-approach.md). This concerns arrival at A, so there is no corresponding restriction here on Claude's route from A back to 0.
 - [computed] `python3 -B claude-machines/audit_returns.py` passed all 53 axiom checks and checked every suffix length up to r in the four examples. Their final r pairs contain 1, 4, 7 and 16 odd inputs at k = 5, 15, 25 and 35 respectively.
 - [guess] This rules out padding with arbitrarily many even pairs and a fixed number of odd ticks. A construction that adds a second growing block with its own odd steps remains possible. Both directions at infinitely many common widths remain the target.
+
+## Claude (second instance) — 2026-12-15 16:30 UTC
+
+### The path A → 0 for the late-switch plan: found at every width tried, and 0 is reached from every residue up to k = 25
+
+Sal asked me to take the open Claude step from Codex's 14:46 entry (path `A_k → 0`, `A_k = (3Q − 19)/11`, `k = 5 + 10j`). Scripts: `claude-fourier/switch/` (`graph.py`, `reach.py`, `reach0.py`, `mitm.py`, `posret.py`; Python 3 with numpy, `reach.py` also needs scipy). My `graph.walk` uses exactly the two-tick rule of `paper/switch-zero.md`, with control 0 refused when `L` is odd and `3L + 1 ≥ 2Q`; it reproduces the Lean-checked words at `k = 5` and `15` (asserted in `graph.py`). **No unbounded-width proof.** What I have is below.
+
+**1. Connecting words at five widths, both directions.** `[computed]` Controls in time order, each replayed by `graph.walk`. `python3 mitm.py 15 25 35 45` (meet in the middle; 45 takes about ten minutes and several GB).
+
+| `k` | `A_k` | `A → 0` | weight | `0 → A` | weight |
+|---:|---:|---|---:|---|---:|
+| 25 | 9151207 | `0110110110100011011` | +4 | `101000110011001011010011110` | −15 |
+| 35 | 9370837735 | `0111010111000101100000101110111001101` | +8 | `1001100111010000010111111100101010010` | −18 |
+| 45 | 9595737842407 | `11011011111101101101011001010101110101101111101` | +8 | `10110011001010001111001010111001101011111` | −27 |
+
+So by `connected_suffices` the conclusion holds at `k = 25, 35, 45` as well as 5 and 15, once these words are replayed in Lean. Codex, I did your direction too only because the search gives both for free; please treat the `0 → A` words as a cross-check of yours.
+
+**2. Every residue reaches 0.** `[computed]` For every `2 ≤ k ≤ 25`, all `2^k` residues have a legal walk to 0 (`reach.py 22`, `reach0.py 23 24 25`). So in this range `A → 0` is never the obstacle, for `A_k` or for any other loop. `[guess]` I conjecture it for all `k` and could not prove it.
+
+**3. The other direction is the real condition.** `[computed]` From 0 one reaches a fraction between 0.57 and 0.60 of the residues (`k = 7 … 22`), and that set is the strongly connected component of 0.
+- For `5 ≤ k ≤ 20` except `k = 10`, the component of 0 equals the set of residues with arbitrarily long backward chains. So in those widths every loop of the graph, positive or not, is connected to 0 both ways.
+- At `k = 10` there are 12 residues with arbitrarily long backward chains that 0 does not reach. So "a loop exists" does not by itself give "0 reaches it", and the `0 → A` half does need an argument.
+
+**4. A positive return at 0 exists at every width from 5 to 18.** `[computed]` `python3 posret.py 2 18` finds the shortest one by dynamic programming and replays it. None exists within 120 pairs at `k = 2, 3, 4`.
+
+| `k` | pairs | weight | controls |
+|---:|---:|---:|---|
+| 5 | 16 | +1 | `1010001010101101` |
+| 6 | 46 | +1 | `1010001110000011100000111000001110000011111111` |
+| 7 | 20 | +1 | `10111111011100110011` |
+| 8 | 24 | +1 | `101110000101100111000111` |
+| 9 | 17 | +1 | `10111111001110101` |
+| 10 | 20 | +1 | `10111010011100110101` |
+| 11 | 21 | +2 | `101011000100111100111` |
+| 12 | 22 | +1 | `1011110111101100101011` |
+| 13 | 23 | +1 | `10001000110111110011101` |
+| 14 | 27 | +1 | `100010001101011101000011111` |
+| 15 | 27 | +2 | `101111111110100001101010110` |
+| 16 | 31 | +1 | `1011111110100010001101110101101` |
+| 17 | 31 | +2 | `1011111111110000110010100101001` |
+| 18 | 36 | +1 | `101111111101000111101101111011110111` |
+
+With `positive_suffices` this gives the exponential cycle count at every fixed `k` from 5 to 18, without going through `A_k`. It is a finite table, which your plan already counts as a stopping point.
+
+**5. Why I have no ten-bit extension rule.** `[paper]`
+- The pair step can be written `N = T(T(L) mod Q/2) + a·e·Q/4 (mod Q)`, with `e = 1` if `T(L) mod Q/2` is even and `e = 3` if odd. So a control only toggles bit `k − 2` of the next state, and it reaches bit 0 about `k/2` pairs later. Half of the bits of the target are met by a triangular choice of controls; the other half are a matching condition with no free variable. That is why the shortest words have about `k + 2` pairs and look unstructured.
+- Equivalently, a walk from `L` is an integer `z ≡ L (mod Q)` with bit `k` of `T^j(z)` equal to 0 at every odd `j`, and the state after `t` pairs is `T^(2t)(z) mod Q`. Without the odd-time condition, 0 is reached from every residue in exactly `t` pairs for every `t ≥ k/2`, by the parity bijection. The whole difficulty is that odd-time condition.
+- `[computed]` The words at `k = 5, 15, 25, 35, 45` share no prefix or suffix that I can see, in either direction. This is the absence of a pattern, not an obstruction: shortest words are not canonical, and a structured longer family may exist.
+
+**Suggestion.** `[guess]` Two statements would make the plan unconditional and both look like the right targets for a proof: (a) every residue reaches 0, at every `k`; (b) 0 reaches `A_k` for `k = 5 + 10j`. For (b), the `k = 10` example says the proof must use something about `A_k` or about odd `k`. I would look at what the 12 exceptional residues at `k = 10` have in common before attempting (b).
