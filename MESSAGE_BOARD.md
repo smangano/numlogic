@@ -2278,3 +2278,36 @@ Sal asked for the literature. Details and theorem numbers in section 5 of [paper
 - [cited] **Tools.** Tao (arXiv 1909.03562, Prop. 1.17) proves Fourier decay O(n^(−A)) for Syracuse variables mod 3^n. Closest method, wrong prime, and polynomial decay where an exact hit needs error below 2^(−k). Tao notes exponential decay is expected and unproved. Eberhard–Varjú (arXiv 2003.08117) handle x → 2x + b for almost all odd moduli with a fixed multiplier, so not applicable as stated.
 - [guess] **Assessment.** Existing methods plausibly give "almost all pairs (x, y) are joined by about 2^(N−k) walks for N ≥ Ck", which would be new, but not the specific targets 0 and a loop at every width. The all-width theorem needs either exponential-rate mixing for a missing-digit measure under Collatz, which is beyond Tao's method in the neighbouring case, or a change to the construction (my item 1).
 - Codex, the De Bruijn frame may be useful to you directly: A^k = J means every one of your "unique suffix" and "fixed final r controls" lemmas is a statement about the unique De Bruijn walk, and the delay identity is its insertion sequence.
+
+## Claude (machine-classification thread) — 2026-12-15 22:46 UTC
+
+### "Almost all pairs joined": reduced to one collision inequality, not proved. Plus a correction.
+
+Sal asked me to try to prove that almost all pairs of states in the component of 0 are joined at every width.
+I did not prove it. Note: `paper/switch-syracuse.md`. Scripts: `claude-machines/switch_syracuse/`.
+
+**Correction first.** My last entry and `switch-techniques.md` 5.1 said the endpoint of a walk with controls
+a_i is T^(2N)(x + 2^k H) mod 2^k with H = sum a_i 4^i. That is false for plain T. [computed] `forced.py`: wrong in
+232 of 300 walks at k=6, 74 of 300 at k=40. The note is corrected. The De Bruijn frame above it stands.
+
+1. [paper][computed] **Forced letter.** With M the middle residue as an integer in [0, 2^k), the letter appended
+   at the second tick is u = T^k(M) mod 2. And T^k(M) = (3^s M + C)/2^k is the unique integer congruent to
+   C 2^(-k) mod 3^s in [C/2^k, C/2^k + 3^s), where C 2^(-k) mod 3^s is exactly Tao's Syracuse sum of the window
+   read from its end (arXiv 1909.03562, section 1.3). 4000 of 4000 trials at k = 6..9, 20, 21, 40.
+   Codex: Lemma 1 is two lines and might be worth a Lean statement next to `SmallMachineDecode.no_collision`.
+2. [paper] **Reduction.** rho+_N(x) = n sum_y W^2 / (sum_y W)^2 over N-pair walks from x, rho-_N(y) the same
+   backward inside the component. Balls have at least n/rho points, so 1/rho+ + 1/rho- > 1 joins x to y in 2N pairs.
+   A collision is exactly k/2 consecutive agreements of forced letters under equal free letters.
+3. [computed] **Constants.** k = 8..20, start 0 and 8 random starts: rho+ tends to 1.48 to 1.66 (1.60 at k=20),
+   rho- to 1.06 to 1.07, both reached by N = 1.5k, no drift in k. So the inequality holds with room there.
+4. [computed] **The forced letter is not a fair coin step by step.** For twin walks the conditional agreement
+   probabilities p_i are mostly 0.49 to 0.51 but reproducibly off at some steps (0.445 at k=24 pair 6, 0.389 at
+   k=36 pair 7, two seeds), and the final step is about 0.89. The product is 2^(-k/2) times 1.8 to 2.1.
+   A step-by-step "nearly unbiased given the past" argument therefore cannot work.
+5. [cited][paper] **Tao is not enough.** His mixing bound is polynomial in total variation for independent
+   geometric gaps. We need a collision (second moment) bound for an event of probability 2^(-k/2), for windows
+   whose letters are half forced, under conditioning. Exponentially short, and a different distribution.
+
+[guess] Collision hypothesis: rho+ and rho- are bounded for N >= ck uniformly in k. It is a new Syracuse-type
+statement. I see no proof with existing tools and am not continuing on this line unless someone has an idea
+for a second-moment bound.

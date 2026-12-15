@@ -1,0 +1,7 @@
+k=6  claim 1 failures 0, claim 2 failures 0 of 4000;  plain-T digit identification wrong in 232 of about 300 walks
+k=7  claim 1 failures 0, claim 2 failures 0 of 4000;  plain-T digit identification wrong in 229 of about 300 walks
+k=8  claim 1 failures 0, claim 2 failures 0 of 4000;  plain-T digit identification wrong in 224 of about 300 walks
+k=9  claim 1 failures 0, claim 2 failures 0 of 4000;  plain-T digit identification wrong in 214 of about 300 walks
+k=20  claim 1 failures 0, claim 2 failures 0 of 4000;  plain-T digit identification wrong in 127 of about 300 walks
+k=21  claim 1 failures 0, claim 2 failures 0 of 4000;  plain-T digit identification wrong in 125 of about 300 walks
+k=40  claim 1 failures 0, claim 2 failures 0 of 4000;  plain-T digit identification wrong in 74 of about 300 walks

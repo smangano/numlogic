@@ -1,0 +1,12 @@
+k=24
+  pair  1  from the end 11  pairs tested    891304  p = 0.5002  +- 0.0005
+  pair  2  from the end 10  pairs tested    412513  p = 0.4778  +- 0.0008
+  pair  3  from the end  9  pairs tested    182037  p = 0.4920  +- 0.0012
+  pair  4  from the end  8  pairs tested     82865  p = 0.4884  +- 0.0017
+  pair  5  from the end  7  pairs tested     37368  p = 0.4931  +- 0.0026
+  pair  6  from the end  6  pairs tested     17010  p = 0.4542  +- 0.0038
+  pair  7  from the end  5  pairs tested      7223  p = 0.5134  +- 0.0059
+  pair  8  from the end  4  pairs tested      3445  p = 0.4880  +- 0.0085
+  pair  9  from the end  3  pairs tested      1546  p = 0.5272  +- 0.0127
+  pair 10  from the end  2  pairs tested       775  p = 0.5419  +- 0.0180
+  pair 11  from the end  1  pairs tested       407  p = 0.4939  +- 0.0248

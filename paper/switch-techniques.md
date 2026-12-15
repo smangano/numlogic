@@ -144,14 +144,17 @@ So, ignoring the guard:
   This is the second instance's counting model, now with an exact
   ambient count.
 
-**The question in one line.** Let $S$ be the set of integers
-$H<4^N$ whose binary digits at odd positions are 0. For fixed $x$, is
-$T^{2N}(x+2^kH)\bmod 2^k$, $H\in S$, spread evenly over the residues
-once $N$ exceeds $k$ by a constant factor? Equivalently: does the
-Collatz map push the Cantor measure on base-4 digits $\{0,1\}$ forward
-to something close to uniform, at scale $2^{-k}$, in about $2k$ steps?
-Over all $4^N$ values of $H$ the answer is exactly uniform. The whole
-difficulty is the restriction to $S$.
+**Correction (15 December 2026, later).** An earlier version of this
+section put the question "in one line" as the spread of
+$T^{2N}(x+2^kH)\bmod 2^k$ over integers $H$ with zero odd binary digits.
+That identification is false: the high part is multiplied by 3 on odd
+ticks, so the control bits do not stay in place. [computed]
+`claude-machines/switch_syracuse/forced.py` finds it wrong in 232 of 300
+walks at $k=6$ and 74 of 300 at $k=40$. The correct form of the
+constraint is that the letter appended at the second tick of each pair
+equals the parity of $T^k(M)$, where $M$ is the middle residue taken in
+$[0,2^k)$. See `switch-syracuse.md`, which also links that letter to
+Tao's Syracuse variables.
 
 ### 5.2 Is it a known open problem?
 
@@ -216,7 +219,7 @@ theorem about targets.
   These push a measure invariant under one base by multiplication in an
   independent base. They give almost-everywhere normality, with no rate,
   for real numbers. I did not read them for this note and cite them
-  from memory as the general theory behind 5.1's one-line question.
+  from memory as the general theory behind the question in 5.1.
 
 ### 5.4 Assessment
 

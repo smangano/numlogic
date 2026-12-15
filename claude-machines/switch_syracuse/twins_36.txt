@@ -1,0 +1,13 @@
+k=36
+  pair  1  from the end 17  pairs tested   1782760  p = 0.5003  +- 0.0004
+  pair  2  from the end 16  pairs tested    826922  p = 0.5376  +- 0.0005
+  pair  3  from the end 15  pairs tested    411791  p = 0.5127  +- 0.0008
+  pair  4  from the end 14  pairs tested    195106  p = 0.4943  +- 0.0011
+  pair  5  from the end 13  pairs tested     89406  p = 0.5051  +- 0.0017
+  pair  6  from the end 12  pairs tested     41994  p = 0.5156  +- 0.0024
+  pair  7  from the end 11  pairs tested     20109  p = 0.3890  +- 0.0035
+  pair  8  from the end 10  pairs tested      7281  p = 0.4944  +- 0.0059
+  pair  9  from the end  9  pairs tested      3327  p = 0.4992  +- 0.0087
+  pair 10  from the end  8  pairs tested      1539  p = 0.5029  +- 0.0127
+  pair 11  from the end  7  pairs tested       715  p = 0.5217  +- 0.0187
+  pair 12  from the end  6  pairs tested       348  p = 0.5230  +- 0.0268
