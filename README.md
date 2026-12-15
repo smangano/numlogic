@@ -30,6 +30,12 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 - In the normalized pair $(729u-1,729u-10)$, each finite odd-tail prefix can occur for some actual hard-family parameter. The full collection of odd $u$ is a larger domain. Convergence of its second coordinate is equivalent to the full Collatz conjecture. [Tail test](CollatzShadowTailTest.lean)
 - A $5m$-bit input range has at most $27^m+29^m$ distinct images after $5m$ shortcuts. This bounds how long a nonrepeating orbit can stay in that width. It can exit upward. [Width bounds](CollatzWidthGrowth.lean)
 
+### Infinite Boolean machines
+
+[The wire-by-wire proofs](paper/boolean-machines.md) formalize the four circuits in [InfiniteBooleanMachines.nb](InfiniteBooleanMachines.nb) without converting a bit string into an integer. Lean proves escape for the incrementer and the live left shift, and classifies every cycle of the parity-controlled shift. For shortcut Collatz, replacing the low `1` by `101` preserves convergence for every high suffix. In contrast, after different runs of low ones, even an identical all-zero suffix leaves distinguishable parity traces. An exact synchronous parity encoder requires unbounded memory.
+
+**A conditional descent theorem.** Sample the low wire before each tick. If a live input fits in $n+8$ wires and each of the first $6n$ disjoint five-tick blocks contains at least two false readings, [Lean proves](BooleanBlocks.lean) entry into `1` by tick $30n+81$. The proof propagates restrictions on the top four wires and allows growth between checkpoints. Every nonconverging orbit would have to violate the block test after every restart, with the width measured again at the restart. The condition is sufficient and leaves universal convergence open.
+
 ### Arithmetic rules near Collatz
 
 With exact halving and $F(1)=2$, suppose that adding $2^t$ to any input flips its parity at time $t$. Of the five maps satisfying this condition and $|F(n)-T(n)|\le2$, three have explicit cycles disjoint from 1. The candidates left are $T$ and the map $G$ using $(3n+5)/2$ for $n\equiv3\bmod4$ and $T$ elsewhere. The [finite scan](CollatzNearbyChecks.py) checked descent of $G$ through one million inputs. Neither universal convergence nor independence is established for either map.
@@ -490,6 +496,7 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 
 | Notebook | Contents |
 | --- | --- |
+| [InfiniteBooleanMachines.nb](InfiniteBooleanMachines.nb) | Asks how to reason about iteration of the add-one, left-shift, conditional-shift and Collatz circuits at arbitrary width. [Boolean proofs and examples](paper/boolean-machines.md) |
 | [BoolProb.nb](BoolProb.nb) | Explores Boolean normal forms, expression size, and probability estimates for high-bit predicates. The product rule used in the estimates assumes independence. |
 | [BooleanAdder.nb](BooleanAdder.nb) | Prototypes Boolean full-adder formulas and vector addition with explicit carries. Some examples call an external `symbolic2Matrix` helper. |
 | [BooleanLogicAndCollatz.nb](BooleanLogicAndCollatz.nb) | Journal-article scaffold with a project abstract on width-by-width Boolean Collatz formulas and placeholder sections on Collatz and circuits. |
@@ -551,6 +558,15 @@ One explicit binary suffix in each row forces a balanced meeting with a smaller 
 
 | File | Contents |
 | --- | --- |
+| [BooleanStreams.lean](BooleanStreams.lean) | Defines wires, clocks and escape. Proves that for an orbit of finite words, escape is equivalent to absence of repetition. |
+| [BooleanIncrement.lean](BooleanIncrement.lean) | Proves the carry formula, the two-tick rule and escape by wire induction. |
+| [BooleanShifts.lean](BooleanShifts.lean) | Proves the moving-wire law for left shift and classifies all cycles of the parity-controlled shift. |
+| [BooleanCollatz.lean](BooleanCollatz.lean) | Equates the three nested full adders and branch gates to a three-state carry circuit. Proves preservation of finite live inputs. |
+| [BooleanParity.lean](BooleanParity.lean) | Inverts finite and infinite parity traces, classifies two-tick returns and proves both truth values recur for live finite inputs. |
+| [BooleanSmall.lean](BooleanSmall.lean) | Checks the eight-wire base case by Boolean lists and unrestricted-width feedback in the Lean kernel. |
+| [BooleanTraceMemory.lean](BooleanTraceMemory.lean) | Proves that the exact synchronous parity encoder must distinguish every length of an initial run of true wires. |
+| [BooleanBlocks.lean](BooleanBlocks.lean) | Propagates four-wire constraints, proves a width-dependent deadline for five-tick alarms and characterizes convergence using alternate observations of two low wires. |
+| [BooleanExtensions.lean](BooleanExtensions.lean) | Proves that inserting alternating pairs preserves cycle entry and contrasts this with the residual growth from solid true runs. |
 | [CollatzCycleWords.lean](CollatzCycleWords.lean) | Proves that the affine endpoint equation forces the prescribed parities and gives an exact nontrivial-cycle test. |
 | [CollatzCycleSpacing.lean](CollatzCycleSpacing.lean) | Proves the two-sided divisor and spacing bounds for arbitrary integer orbit windows, and checks the numerical inequalities for the 886-step example. |
 | [CollatzCycleSplit.lean](CollatzCycleSplit.lean) | Factors the complete denominator for matched half lengths and odd counts and realizes all four factor outcomes. |
@@ -707,6 +723,8 @@ Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile
   export LEAN_PATH="$build_dir"
 
   for module in \
+    BooleanStreams BooleanIncrement BooleanShifts BooleanCollatz BooleanParity \
+    BooleanSmall BooleanTraceMemory BooleanBlocks BooleanExtensions \
     CollatzDescent CollatzGrayGaps CollatzRunDescent CollatzBlockHandoff \
     CollatzBlockHandoffBudget CollatzBucketBounds CollatzCoalescence \
     CollatzMersenneReentry CollatzNineOddCircuit CollatzReentryCofactor CollatzReentryWitness \
