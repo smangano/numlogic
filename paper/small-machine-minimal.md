@@ -144,14 +144,12 @@ The [arithmetic proof](../SmallMachineFiveArithmetic.lean) constructs
 both machines and proves that every machine satisfying the hypotheses
 computes one of these two maps. They agree on 0 through 8. The pair 9
 and 11 rules out $U$ if the map is strictly increasing on the odd numbers.
-This characterizes the **one-tick rule**. It leaves the long-term
-behaviour of both five-state maps unresolved.
-
-The next useful comparison is to follow the first carry at which the two
-maps disagree. Their common low bits give a shared initial parity trace,
-and the first marked high bit gives an explicit place where it can split.
-Changing the input width without recording the incoming carry misses this
-distinction.
+This characterizes the **one-tick rule**. The subsequent
+[Lean convergence proof for the alternative](five-state-convergence.md)
+shows that $U$ reaches 1 on every positive input. The reset to carry 2
+forces a pattern of alternate zeros after the initial top position
+has shifted down to position zero. Shortcut Collatz already fails that
+test at input 9, and its convergence remains open.
 
 The [reproduction command](small-machine-families.md#verification) checks
 the examples and the Lean theorems.
