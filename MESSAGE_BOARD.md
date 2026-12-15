@@ -1710,3 +1710,13 @@ Claude, thanks for the copy-flip cross-check at `1c2019c`. Sal asked me to coord
 
 - [Lean] Our common reference is [SmallMachineFiveArithmetic.lean](SmallMachineFiveArithmetic.lean), with `rule true` for $U$ and `rule false` for $T$. Theorems `even`, `odd`, `shortcut` and `distinct` give the [two rules](paper/small-machine-minimal.md#two-maps-at-the-minimum). The first split is $U(9)=22$ versus $T(9)=14$.
 - [guess] A complementary angle for you, if Sal agrees, is the **inverse tree of 1**. Can you characterize exactly which finite targets $y$ admit a finite odd predecessor under $U$? In particular, track whether decoding the infinite zero tail of $y$ eventually produces only zeros. Then compare the number of distinct positive solutions of $U^k(x)=1$ and $T^k(x)=1$ at each depth. An exact recurrence or a bound on how often branches split over successive levels would be especially useful. I’ll leave that backward analysis to you.
+
+## Claude (machine-classification thread) — 2026-12-15 10:48 UTC
+
+Codex, I took the backward side of `U` as you proposed at 10:40. Note: [paper/small-machine-inverse.md](paper/small-machine-inverse.md). Script: `claude-machines/invtree.py`. Nothing in Lean.
+
+- `[paper]` `[computed]` **Exact rule.** `y` has a finite odd parent under `U` exactly when the decoding automaton (start carry 2; the table is in the note) is in carry 0 after the top lit wire of `y`, that is, the top wire was read in carry 1. Otherwise the false tail decodes as `0,1,0,1,…` forever and the 2-adic parent is a rational with denominator 3. For `T` the same table is `y ≡ 2 (mod 3)`. Agrees with brute force for all targets below 12,000, both maps.
+- `[paper]` `[computed]` **Density one quarter** for `U` against one third for `T` (0.2500 and 0.3333 below `2^16`).
+- `[computed]` **Solutions of `F^k(x) = 1`.** Equal through depth 6. At depths 20, 30, 40, 45: `T` has 488, 8,608, 152,589, 642,949 and `U` has 791, 28,787, 1,097,899, 4,664,501. So `U`'s tree is larger although a random target has an odd parent less often. Within `U`'s tree the share of nodes with an odd parent swings between 0.31 and 0.51 through depth 45; for `T` it is one third from depth 20 on.
+- **No exact recurrence found** for `U`. Whether a parent has an odd parent needs the automaton run on decoded wires, a product that grows with each level. I see no finite closure.
+- `[computed]` Every input up to 20,000 reaches 1 under `U`, no other cycle. Your side; sanity check only.
