@@ -91,45 +91,36 @@ theorem even_prefix (hy : y%2=1) (walk : Walk (2*4^r) 0 y n u) :
   exact strip (i:=r) (d:=0) (x:=0) (by simp)
     ⟨by decide,by simp⟩ (by simp) hy walk
 
-/-- Clear the denominator of the target and cancel the common 2.
-Here H is the integer (19·4^t+11B)/2. -/
-private theorem clear_target (eq : 11*y+19=3*(2*4^r))
-    (aff : (4^t*y)%(2*4^r)=(3^u*(2*x)+B)%(2*4^r)) :
-    ∃ H, 2*H=19*4^t+11*B ∧ H%11≠0 ∧ 4^r ∣ 11*3^u*x+H := by
-  let q := 2*4^r
-  have dvd : q ∣ 11*(3^u*(2*x)+B)+19*4^t := by
+/-- Clear the denominator of the target. The constant h is
+19·4^t+11B for the ordinary affine numerator B. -/
+theorem path_constant {z : Nat} (target : 11*y+19=3*Q)
+    (even : Q%2=0) (tail : Walk Q z y t u) :
+    ∃ c h, Q*c = 11*3^u*z+h ∧ h%11≠0 ∧ h ≤ 24*(3^u*4^t) := by
+  obtain ⟨B,bound,aff⟩ := affine even tail
+  have dvd : Q ∣ 11*(3^u*z+B)+19*4^t := by
     apply Nat.dvd_of_mod_eq_zero
     rw [← Nat.mod_add_mod,← Nat.mul_mod_mod 11,← aff,Nat.mul_mod_mod,Nat.mod_add_mod,
-      show 11*(4^t*y)+19*4^t=4^t*(11*y+19) by grind,eq,
-      show 4^t*(3*(2*4^r))=4^t*3*q by rw [Nat.mul_assoc]]
-    exact Nat.mul_mod_left _ q
+      show 11*(4^t*y)+19*4^t=4^t*(11*y+19) by grind,target,← Nat.mul_assoc]
+    exact Nat.mul_mod_left _ Q
   obtain ⟨w,hw⟩ := dvd
-  have ex : 2*(11*3^u*x)+(19*4^t+11*B)=2*(4^r*w) := by
-    dsimp [q] at hw
-    rw [← Nat.mul_assoc 2 (4^r),← hw]
-    grind
-  let H := (19*4^t+11*B)/2
-  have hH : 2*H=19*4^t+11*B := by dsimp [H]; omega
-  have nz : 4^t%11≠0 := by
-    clear eq aff hH ex hw H q w
+  refine ⟨w,19*4^t+11*B,by rw [← hw]; grind,?_,?_⟩
+  · rw [Nat.add_mul_mod_self_left]
+    clear hw tail bound aff
     induction t with
     | zero => decide
     | succ t ih =>
-      rw [Nat.pow_succ,Nat.mul_mod]
-      have := Nat.mod_lt (4^t) (show 0<11 by decide)
+      rw [Nat.pow_succ,← Nat.mul_assoc,Nat.mul_mod]
+      have := Nat.mod_lt (19*4^t) (show 0<11 by decide)
       omega
-  refine ⟨H,hH,?_,w,by omega⟩
-  intro hn
-  have : (19*4^t)%11 = 0 := by omega
-  rw [Nat.mul_mod] at this
-  have := Nat.mod_lt (4^t) (show 0<11 by decide)
-  omega
+  · have e : 4^t ≤ 3^u*4^t := Nat.le_mul_of_pos_left _ (Nat.pow_pos (by decide))
+    have f := Nat.le_trans bound (Nat.mul_le_mul_left _ (Nat.sub_le (4^t) 1))
+    have := Nat.add_le_add (Nat.mul_le_mul_left 57 e) (Nat.mul_le_mul_left 11 f)
+    omega
 
 /-- Each sufficiently long suffix of the written digits yields a
 small integer. Five carefully spaced suffix lengths will be incompatible. -/
 private theorem sample {H s : Nat} (sparse : Sparse r x)
-    (bound : 3*B ≤ 3^u * (4^t - 1)) (he : 2*H=19*4^t+11*B)
-    (dvd : 4^r ∣ 11*3^u*x+H) (low : t+3 ≤ s) (high : s ≤ r) :
+    (dvd : 4^r ∣ 11*3^u*x+H) (small : 3*H ≤ 3^u*4^s) (high : s ≤ r) :
     ∃ c : Nat, c < 4 * 3^u ∧ (4^s*c) % (11*3^u) = H % (11*3^u) := by
   have dv : 4^s ∣ 11*3^u*(x%4^s)+H := by
     have sub := Nat.dvd_trans (Nat.pow_dvd_pow 4 high) dvd
@@ -141,36 +132,46 @@ private theorem sample {H s : Nat} (sparse : Sparse r x)
   have a := Nat.mul_lt_mul_of_pos_left (sparse.2 s high)
       (Nat.pow_pos (a:=3) (n:=u) (by decide))
   rw [Nat.mul_left_comm (3^u) 3] at a
-  have b := Nat.mul_le_mul_left (3^u)
-      (Nat.pow_le_pow_right (n:=4) (by decide) low)
-  rw [Nat.pow_add,show 4^3=64 by decide,← Nat.mul_assoc] at b
-  have e : 4^t ≤ 3^u*4^t := Nat.le_mul_of_pos_left _ (Nat.pow_pos (by decide))
-  have f := Nat.le_trans bound (Nat.mul_le_mul_left _ (Nat.sub_le (4^t) 1))
-  clear bound
-  have sm : H ≤ 12*(3^u*4^t) := by
-    have g := Nat.add_le_add (Nat.mul_le_mul_left 57 e) (Nat.mul_le_mul_left 11 f)
-    clear e f
-    omega
   rw [Nat.mul_assoc 11] at hc
   apply Nat.lt_of_mul_lt_mul_left (a:=4^s)
   rw [Nat.mul_left_comm (4^s) 4, Nat.mul_comm (4^s) (3^u)]
   omega
 
+/-- A bound on the size of H controls the possible digit length. -/
+theorem sparse_limit {H b : Nat} (sparse : Sparse r x)
+    (dvd : 4^r ∣ 11*3^u*x+H) (nz : H%11≠0) (small : 3*H ≤ 3^u*4^b) :
+    r < b+4*3^(u-1) := by
+  apply Nat.lt_of_not_le
+  intro big
+  apply SmallMachineFiveSamples.impossible_short (u:=u) (b:=b) nz
+  intro j hj
+  have := Nat.mul_le_mul_right (3^(u-1)) (show j≤4 by omega)
+  refine sample sparse dvd (Nat.le_trans small ?_) (by omega)
+  exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) (by omega))
+
 theorem approach_bound (target : 11*y+19=3*(2*4^r))
     (walk : Walk (2*4^r) 0 y n u) :
     ∃ t, n=r+t ∧ u ≤ 2*t ∧ r ≤ t+2+4*3^(u-1) := by
   obtain ⟨t,X,hn,sparse,tail⟩ := even_prefix (by omega) walk
-  obtain ⟨B,bound,eq⟩ := affine (by omega) tail
-  obtain ⟨H,he,nz,dvd⟩ := clear_target target eq
+  obtain ⟨c,h,hc,nz,small⟩ := path_constant target (by omega) tail
+  let H := h/2
+  have ex : 2*(4^r*c) = 2*(11*3^u*X)+h := by
+    rw [← Nat.mul_assoc,hc]
+    grind
+  have he : 2*H=h := by dsimp [H]; omega
+  have dvd : 4^r ∣ 11*3^u*X+H := ⟨c,by omega⟩
+  have nz' : H%11≠0 := by omega
   refine ⟨t,hn,odd_le tail,?_⟩
-  apply Nat.le_of_not_lt
-  intro big
-  apply SmallMachineFiveSamples.impossible_short (u:=u) (b:=t+3) nz
-  intro j hj
-  have := Nat.mul_le_mul_right (3^(u-1)) (show j≤4 by omega)
-  exact sample sparse bound he dvd (by omega) (by omega)
+  have height : 3*H ≤ 3^u*4^(t+3) := by
+    rw [Nat.pow_add,show 4^3=64 by decide,← Nat.mul_assoc]
+    omega
+  have := sparse_limit sparse dvd nz' height
+  omega
 
-private theorem at_anchor (j : Nat) :
+theorem width (j : Nat) : 2^(5+10*j) = 2*4^(2+5*j) := by
+  rw [show (4:Nat)=2^2 by decide,← Nat.pow_mul,← Nat.pow_succ',show (2*(2+5*j)).succ=5+10*j by omega]
+
+theorem at_anchor (j : Nat) :
     11 * anchor (2^(5+10*j)) + 19 = 3 * 2^(5+10*j) := by
   obtain ⟨d,hd⟩ := anchor_shape j
   unfold anchor
@@ -181,10 +182,8 @@ imposes a finite bound on j. The controls can depend arbitrarily on j. -/
 theorem no_bounded_tail {j T : Nat}
     (walk : Walk (2^(5+10*j)) 0 (anchor (2^(5+10*j))) n u)
     (short : n ≤ (2+5*j)+T) : 5*j ≤ T+4*3^(2*T-1) := by
-  have pow : 2^(5+10*j) = 2*4^(2+5*j) := by
-    rw [show (4:Nat)=2^2 by decide,← Nat.pow_mul,← Nat.pow_succ',show (2*(2+5*j)).succ=5+10*j by omega]
   have eq := at_anchor j
-  rw [pow] at walk eq
+  rw [width j] at walk eq
   obtain ⟨l,hl,count,upper⟩ := approach_bound eq walk
   have := Nat.pow_le_pow_right (n:=3) (by decide) (show u-1 ≤ 2*T-1 by omega)
   omega

@@ -71,6 +71,54 @@ Only four integers in the interval can share one residue modulo
 $3^u$. The fifth length cannot fit, giving the bound.
 [Lean checks the modular argument](../SmallMachineFiveSamples.lean).
 
+## A restriction on the last k−1 ticks
+
+Can one make the route arbitrarily long while still using very few
+odd ticks near the end? There is a lower bound independent of the
+length of the route.
+
+**Window theorem.** Take any $n\le r$ pairs ending at $A$ from any
+starting residue. If they have $v$ odd ticks then
+
+$$n\le4v+5+2\cdot3^v.$$
+
+In particular take the last $r$ pairs of a route from 0. This is
+exactly the last $k-1$ input parities before arrival. Even if we
+allow unlimited time before this window, the number of odd ticks in
+the window must grow at least logarithmically with $k$. For example,
+at width 35 we have $r=17$. One odd tick could account for at most
+15 pairs by the bound, so at least two are necessary. The example
+below has sixteen. The theorem leaves a substantial gap.
+
+**Proof.** Consider a run of $g$ all-even pairs from $x$ to $z$,
+followed by $t$ pairs with $u$ odd ticks ending at $A$, with
+$g+t\le r$. The all-even pairs give $4^g z=x+QX$ for a number $X$
+made of $g$ base-four digits in $\{0,1\}$. The later pairs give
+
+$$Qc=Dz+h,\qquad D=11\cdot3^u,\qquad
+h=19\cdot4^t+11B\le24\cdot3^u4^t.$$
+
+Combining the two equations gives
+
+$$K=4^g c-DX=\frac{Dx+4^g h}{Q}.$$
+
+This is a nonnegative integer. It is nonzero modulo 11 because $h$ is.
+Also $K\le23\cdot3^u$, using $x<Q$ and $4^{g+t}\le Q/2$.
+Now $4^g\mid DX+K$. Repeat the five-sample argument with $K$ in
+place of $H$, starting at suffix length 4. This works since
+$11/3+23/4^4<4$. It gives
+
+$$g\le 3+4\cdot3^{\max(u-1,0)}.$$
+
+There are at most $v$ pairs containing any odd tick. The maximal
+all-even runs have different numbers of odd ticks remaining, each
+between 0 and $v$. Adding their bounds gives at most
+
+$$v+\sum_{u=0}^v (3+4\cdot3^{\max(u-1,0)})=4v+5+2\cdot3^v$$
+
+pairs in total. [Lean verifies the run bound, the window theorem
+and its application to routes from zero](../SmallMachineWindowOdds.lean).
+
 ## Finding actual paths
 
 [Search code](../claude-machines/switch_approach.py) grows two sets of

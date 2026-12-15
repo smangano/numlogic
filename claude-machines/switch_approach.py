@@ -72,8 +72,14 @@ def check(k):
     assert [x % 2 for x in rows[i:i+4]] == [1, 1, 1, 0]
     u = sum(x % 2 for x in rows[:i])
     v = sum(x % 2 for x in rows[i+4:])
+    r = k // 2
+    assert i >= 2*r and all(x % 2 == 0 for x in rows[:2*r])
+    assert r <= len(into) - r + 2 + 4*3**max(u-1, 0)
+    for n in range(1, r+1):
+        odds = sum(x % 2 for x in rows[i-2*n:i])
+        assert n <= 4*odds + 5 + 2*3**odds
     print(f"k={k}, A={A}, into {into} ({u-len(into):+d}), "
-          f"back {back} ({v-len(back):+d})")
+          f"back {back} ({v-len(back):+d}), {odds} odds in last {2*r} approach ticks")
     # Pick a block length that leaves at least one idle pair. Each
     # extra lap supplies three odds and one unit of positive weight.
     m = 256

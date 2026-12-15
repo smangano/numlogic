@@ -68,7 +68,7 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 
 **[One positive return suffices](paper/switch-zero.md).** For any fixed switch $k\ge2$, [Lean proves](SmallMachineZero.lean) that one positive-weight return at low residue 0 gives two different balanced blocks of every sufficiently large length. [The two-tick equations](SmallMachinePairCarry.lean) and [the alternative route via 1](SmallMachineReturns.lean) are also verified. The high-bit closure and exponential count have paper proofs. Run `python3 -B claude-machines/audit_returns.py` for a clean build and integer replays.
 
-**[Reaching the four-tick loop](paper/switch-approach.md).** For every $k=5+10j$ there is a positive loop in the low bits. Lean verifies paths from zero to this loop and back at widths 5, 15, 25 and 35. [A lower bound](SmallMachineApproach.lean) shows why adding five pairs per ten new bits eventually fails even with entirely new controls. The first $r=(k-1)/2$ pairs write only base-four digits 0 and 1. The number of remaining pairs must grow without bound.
+**[Reaching the four-tick loop](paper/switch-approach.md).** For every $k=5+10j$ there is a positive loop in the low bits. Lean verifies paths from zero to this loop and back at widths 5, 15, 25 and 35. [A lower bound](SmallMachineApproach.lean) shows why adding five pairs per ten new bits eventually fails even with entirely new controls. The first $r=(k-1)/2$ pairs write only base-four digits 0 and 1. The number of remaining pairs must grow without bound. [Lean also shows](SmallMachineWindowOdds.lean) that the last $k-1$ ticks before arrival must contain a growing number of odd inputs, even if we allow arbitrarily long approaches.
 
 **How this compares with Collatz.** For three of the apparent growers [Lean proves bijectivity](SmallMachinePermutation.lean) on finite inputs. The other three have [exact 16-cycles](SmallMachineWideCycles.lean) at widths 328–331. A [paper argument](paper/small-machine-windows.md) shows a limitation shared by all six and shortcut Collatz. Any fixed-window additive score that never increases at a fixed comparison on sufficiently large inputs equals a multiple of width up to bounded error. Lean checks the [local induction](SmallMachineWindows.lean). Whether any of the six has an escaping input remains open.
 
@@ -779,7 +779,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineCert SmallMachineShort \
     SmallMachineU SmallMachineUCell SmallMachineUFront SmallMachineUSparse \
     SmallMachinePairCarry SmallMachineReturns SmallMachineZero \
-    SmallMachineTail SmallMachineFiveSamples SmallMachineApproach \
+    SmallMachineTail SmallMachineFiveSamples SmallMachineApproach SmallMachineWindowOdds \
     SmallMachineUConvergence SmallMachineUDeadline SmallMachineUMersenne SmallMachineUComparison \
     CollatzDescent CollatzGrayGaps CollatzRunDescent CollatzBlockHandoff \
     CollatzBlockHandoffBudget CollatzBucketBounds CollatzCoalescence \
