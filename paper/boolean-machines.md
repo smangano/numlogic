@@ -96,6 +96,31 @@ An asterisk allows either bit. Each row follows from the previous one for every 
 
 What remains is to force the eventual condition on every finite input. Arbitrarily long runs of initial alarms occur on finite inputs. The memory obstruction concerns exact traces, and the width theorem is conditional. Neither settles the conjecture or establishes independence from a proof system.
 
+## What the all-zero suffix allows
+
+The memory result above concerns a machine that must predict every next bit exactly. What if it only has to rule out a single dangerous pattern? [BooleanRegeneration.lean](../BooleanRegeneration.lean) proves that even this can fail, with a precise clock and a finite family of test inputs.
+
+Take a word of $2a$ ones and no other lit wires. After $2a$ ticks it has consumed every input wire. Its next three low readings are false. After those three ticks, increasing $a$ by one acts on the remaining state by the same pair of carry circuits, first C0 and then C1. Both are the circuits in the table above with the indicated initial state. The new cascade flips wire zero. If a state and its image after $p$ applications first differ at wire $j$, the state and its image after $2p$ applications first differ at wire $j+1$. This is the two-wire calculation in `double_firstDiff`. The proof propagates the discrepancy through the gates without decoding the stream.
+
+Adding $2^j$ to $a$ therefore preserves the first $j$ future decisions and flips the next one. Choose the decisions in order. **Every group of $2^k$ consecutive positive values of $a$ gives all $k$-bit continuations** starting at tick $2a+3$. Each occurs once since there are just as many inputs as words.
+
+For illustration only, the numerical value at that tick is $(9^a-1)/8$. Reading from left to right in time gives the following example.
+
+| Original width | State after width + 3 ticks | Next three low readings |
+| ---: | ---: | :---: |
+| 2 | 1 | `101` |
+| 4 | 10 | `010` |
+| 6 | 91 | `110` |
+| 8 | 820 | `001` |
+| 10 | 7381 | `100` |
+| 12 | 66430 | `011` |
+| 14 | 597871 | `111` |
+| 16 | 5380840 | `000` |
+
+A finite machine that reads the original run of ones can remember its length modulo a period, with a finite initial exception. Fix any recurring state of this machine. For some **single additional delay** $s$ depending on the machine, every finite continuation remains possible from that same summary at width $+3+s$. To see why, restrict $a$ to a progression of stride $p$ preserving the summary. The first discrepancy for stride $p$ lies at a wire $s$ with $2^s\le p$. Doubling the stride then gives the same lifting argument. See `periodic_summary`, `finite_memory` and `event_runs`. The last theorem gives arbitrarily long intervals on which both low wires are always true and arbitrarily long intervals with no simultaneous true readings.
+
+Different continuations can require **different inputs**. A machine examining the regenerated state itself has information beyond a finite summary of the original run. The [companion note](continuation.md) studies such a scan, gives a stronger event-count test for descent, and distinguishes typical completions from the one prescribed all-zero extension. Those arguments use arithmetic separately from the Boolean formalization.
+
 ## Checking in Lean
 
 From the repository root with Lean 4.29.0 and its bundled Std library, run the following in a fresh shell.
@@ -104,13 +129,15 @@ From the repository root with Lean 4.29.0 and its bundled Std library, run the f
 set -e
 export LEAN_PATH="$(mktemp -d)"
 for module in BooleanStreams BooleanIncrement BooleanShifts BooleanCollatz \
-  BooleanParity BooleanSmall BooleanTraceMemory BooleanBlocks BooleanExtensions
+  BooleanParity BooleanSmall BooleanTraceMemory BooleanBlocks BooleanExtensions \
+  BooleanRegeneration
 do
   lean +v4.29.0 -o "$LEAN_PATH/$module.olean" "$module.lean"
 done
 lean +v4.29.0 --stdin <<'LEAN'
 import BooleanShifts
 import BooleanExtensions
+import BooleanRegeneration
 open BooleanMachine
 #print axioms increment_escapes
 #print axioms shiftLeft_escapes_iff
@@ -122,5 +149,8 @@ open BooleanMachine
 #print axioms hits_iff_quiet_pairs
 #print axioms alarm_after_restart
 #print axioms alternating_extension_iff
+#print axioms Regeneration.all_words
+#print axioms Regeneration.finite_memory
+#print axioms Regeneration.event_runs
 LEAN
 ```
