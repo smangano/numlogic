@@ -104,26 +104,32 @@ The width $2^{t/2}$ is what Section 1 predicts: after $j$ wires the rest of the 
 | 24 | 8,388,608 | 96,937 | 366,505 | 463,442 | 5.5% |
 | 28 | 134,217,728 | 891,235 | 4,858,709 | 5,749,944 | 4.3% |
 | 30 | 536,870,912 | 3,465,568 | 15,774,784 | 19,240,352 | 3.6% |
+| 32 | 2,147,483,648 | 12,844,142 | 54,202,042 | 67,046,184 | 3.1% |
+| 34 | 8,589,934,592 | 38,517,648 | 197,870,214 | 236,387,862 | 2.8% |
+| 36 | 34,359,738,368 | 117,398,792 | 711,796,184 | 829,194,976 | 2.4% |
+| 38 | 137,438,953,472 | 487,604,971 | 2,395,754,075 | 2,883,359,046 | 2.1% |
 
-The number of cases grows by a factor $2^{0.87}$ to $2^{0.91}$ per wire. `[paper]` The limit rate is known. A class of depth $j$ with $s$ true readings is settled when $3^s$ is below about $2^{j-1}$. An input is followed singly when its readings keep $3^s$ above that at every depth $j<B$. The number of such words is $2^{hB}$ up to polynomial factors, with $h=0.94996$ the binary entropy of $\log 2/\log 3$.
+From $B=20$ to $B=38$ the number of cases grows by a factor $2^{0.89}$ per wire on average, and by $2^{0.90}$ over the last eight wires. Single steps vary between $2^{0.82}$ and $2^{0.99}$. Among the inputs followed singly, one of width 34 needs 554 ticks to fall below $2^{33}$, and one of width 38 reaches 74 wires on the way down. `[paper]` The limit rate is known. The state of a class is at least 0 and below $3^s$, where $s$ counts its true readings. So a class of depth $j$ is open if $3^s\ge2^{j}$, and only if $3^s>2^{j-1}$. The inputs followed singly therefore lie between the reading words that keep the first condition at every depth $j<B$ and those that keep the second. Both kinds number $2^{hB}$ up to polynomial factors, with $h=0.94996$ the binary entropy of $\log 2/\log 3$.
+
+`[computed]` Counting both kinds of words exactly, at every depth, bounds the number of cases from both sides. The measured total equals the upper bound at $B=20$, 30, 32 and 38, and is at least 92% of it at every width checked from 7 on (all widths to 28 and the even ones to 38). The lower bound is about 40% of the measured total. Both counts are $c\,2^{hj}j^{-3/2}$ for words of length $j$: from $j=640$ to $j=3840$ the quantity $\log_2(\text{count})-hj+\tfrac32\log_2 j$ stays between 4.76 and 4.95 for the upper count and between 3.29 and 3.48 for the lower one. Between $j=20$ and $j=40$ the upper count grows by $2^{0.90}$ per wire and the lower one by $2^{0.89}$. So the measured rate is the limit rate 0.95 with its polynomial factor still large.
 
 **Reachable sets as formulas.** `[computed]` Let $S_t$ be the set of values on the wires at tick $t$ over all inputs below $2^B$. A symbolic argument carries $S_t$ as a formula. The table gives the largest minimal decision diagram over $t$, reading the low wire first.
 
-| $B$ | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Peak nodes | 363 | 1,014 | 3,015 | 9,119 | 29,578 | 93,472 | 307,660 | 1,030,238 |
+| $B$ | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 26 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Peak nodes | 363 | 1,014 | 3,015 | 9,119 | 29,578 | 93,472 | 307,660 | 1,030,238 | 3,452,752 |
 
-The growth is a factor 2.8 to 3.35 per two wires and still rising at $B=24$. Reading the high wire first gives 1,168,183 at $B=24$. A random set with as many elements needs about four times as many nodes, so there is some structure, at a constant factor.
+The growth per two wires rises from a factor 2.8 to 3.35 and has stayed at 3.35 over the last two steps, which is $2^{0.87}$ per wire. Reading the high wire first gives 3,917,246 at $B=26$. A random set with as many elements needs about four times as many nodes, so there is some structure, at a constant factor.
 
 **A SAT solver on the circuit.** `[computed]` The formula says that some input with top wire $B-1$ keeps a lit wire at or above $B-1$ for $N$ ticks, with $N$ taken from an exhaustive run so that the statement is false. CaDiCaL proves each one unsatisfiable. The encoding is checked against direct iteration on three inputs before each run.
 
-| $B$ | 10 | 12 | 14 | 16 | 18 | 20 |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Conflicts | 1,214 | 1,490 | 2,818 | 11,542 | 40,519 | 154,391 |
+| $B$ | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Conflicts | 1,214 | 1,490 | 2,818 | 11,542 | 40,519 | 154,391 | 594,684 | 2,199,993 |
 
-From $B=14$ the work roughly doubles with each wire. At $B=20$ the solver needs more conflicts than the case analysis needs cases.
+From $B=14$ to $B=24$ the conflicts grow by a factor $2^{0.96}$ per wire on average. The odd widths 21 and 23 need 215,652 and 719,907. At $B=24$ the solver needs 2.2 million conflicts where the case analysis needs 463,442 cases.
 
-None of the four finds a description that stays small as the width grows. `[guess]` The case analysis has the rate 0.95 in the limit. I expect the same of the diagrams and the solver, and read the measured rates as that rate seen through polynomial factors at small widths.
+None of the four finds a description that stays small as the width grows. The case analysis has the rate 0.95 in the limit. The solver's conflicts grow by $2^{0.96}$ per wire over the widths reached. The diagrams grow by $2^{0.87}$ per wire over the last four wires, up from $2^{0.74}$ at the start. Neither shows a slowdown. `[guess]` I see no reason for either to slow down at larger widths, and nothing here points to a Boolean argument whose size grows polynomially with the width.
 
 ## 5. Codex's attempt, read independently
 
@@ -184,15 +190,18 @@ LEAN
 
 `state_and_unread`, `wire_is_wrap`, `exhaustion_window` and `run_bitsOf` depend on `propext` and `Quot.sound`. The other five also depend on `Classical.choice`. `[computed]` The same build and the same axiom lists were obtained on Linux x86_64 and on the Mac Studio (arm64) at commit `ec72aea`. `exhaustion_values` was added after that commit and has been built on Linux only.
 
-The experiments are in [claude-boolean](../claude-boolean).
+The experiments are in [claude-boolean](../claude-boolean). Widths up to 30 for the case analysis, 24 for the diagrams and 20 for the solver were run in a Linux container. The wider ones were run on the Mac Studio, where the timings quoted for them were taken.
 
 ```sh
 cd claude-boolean
 python3 wire_formula.py 24                      # one wire as an expression (needs numpy)
-gcc -O2 -o cover cover.c -lm && ./cover 30      # cases on low wires, about 30 s
+gcc -O2 -o cover cover.c -lm && ./cover 30      # cases on low wires, about 30 s (./cover 38: 9 min)
+./cover 28 > cover_28.txt
+python3 case_count_model.py 4000 cover_28.txt   # the bound on the cases and its growth, 2 s
 g++ -O2 -std=c++17 -o reach reach.cpp
 ./reach 24 1 22                                 # reachable-set diagrams, about 3 min and 0.5 GB
-python3 satwidth.py /path/to/cadical 10 20 600  # SAT; cadical ships with Lean in bin/
+./reach 26 1 24                                 # 6 min and 2.1 GB
+python3 satwidth.py /path/to/cadical 10 24 3600 # SAT; cadical ships with Lean in bin/; width 24 takes 8 min
 python3 exhaustion_bias.py 20                   # parity after exhaustion
 gcc -O2 -o gs_cycles gs_cycles.c && ./gs_cycles 13   # cycles of the truncated machine
 python3 record_multiplicity.py 16 32 5          # record bound behind Section 5
