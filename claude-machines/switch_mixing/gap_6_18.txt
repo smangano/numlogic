@@ -1,0 +1,13 @@
+k= 6 n=     31  A: 1.9660 1.4445 ratio 0.7347 | random walk: 1.0000 0.7331 | tilted top at -1, +1: 3.5181 1.7765
+k= 7 n=     76  A: 1.9633 1.4627 ratio 0.7450 | random walk: 1.0000 0.7589 | tilted top at -1, +1: 3.4411 2.0567
+k= 8 n=    151  A: 1.9444 1.6066 ratio 0.8263 | random walk: 1.0000 0.8227 | tilted top at -1, +1: 3.4432 2.3424
+k= 9 n=    293  A: 1.9420 1.4331 ratio 0.7380 | random walk: 1.0000 0.7328 | tilted top at -1, +1: 3.3230 2.3785
+k=10 n=    586  A: 1.9238 1.4323 ratio 0.7445 | random walk: 1.0000 0.7717 | tilted top at -1, +1: 3.3195 2.3308
+k=11 n=   1220  A: 1.9298 1.3937 ratio 0.7222 | random walk: 1.0000 0.7633 | tilted top at -1, +1: 3.2342 2.3381
+k=12 n=   2410  A: 1.9234 1.3863 ratio 0.7208 | random walk: 1.0000 0.7338 | tilted top at -1, +1: 3.2264 2.3438
+k=13 n=   4870  A: 1.9293 1.3951 ratio 0.7231 | random walk: 1.0000 0.7452 | tilted top at -1, +1: 3.1834 2.3040
+k=14 n=   9790  A: 1.9224 1.4148 ratio 0.7359 | random walk: 1.0000 0.7459 | tilted top at -1, +1: 3.1848 2.3177
+k=15 n=  19133  A: 1.9251 1.4197 ratio 0.7375 | random walk: 1.0000 0.7372 | tilted top at -1, +1: 3.1503 2.3292
+k=16 n=  37934  A: 1.9222 1.3958 ratio 0.7262 | random walk: 1.0000 0.7414 | tilted top at -1, +1: 3.1497 2.3793
+k=17 n=  78420  A: 1.9231 1.3907 ratio 0.7232 | random walk: 1.0000 0.7353 | tilted top at -1, +1: 3.1121 2.3572
+k=18 n= 153294  A: 1.9219 1.3900 ratio 0.7233 | random walk: 1.0000 0.7366 | tilted top at -1, +1: 3.1142 2.3427

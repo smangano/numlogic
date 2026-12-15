@@ -1,0 +1,69 @@
+k=8 N= 1 forward min 0.007 median 0.013 from 0 0.013 | backward min 0.007 median 0.013 into 0 0.013
+k=8 N= 2 forward min 0.007 median 0.026 from 0 0.026 | backward min 0.007 median 0.020 into 0 0.026
+k=8 N= 3 forward min 0.013 median 0.053 from 0 0.053 | backward min 0.007 median 0.040 into 0 0.046
+k=8 N= 4 forward min 0.026 median 0.093 from 0 0.106 | backward min 0.007 median 0.079 into 0 0.106
+k=8 N= 5 forward min 0.046 median 0.172 from 0 0.159 | backward min 0.007 median 0.146 into 0 0.212
+k=8 N= 6 forward min 0.093 median 0.298 from 0 0.238 | backward min 0.013 median 0.245 into 0 0.325
+k=8 N= 7 forward min 0.179 median 0.470 from 0 0.384 | backward min 0.026 median 0.444 into 0 0.477
+k=8 N= 8 forward min 0.351 median 0.669 from 0 0.536 | backward min 0.066 median 0.682 into 0 0.702
+k=8 N= 9 forward min 0.517 median 0.828 from 0 0.702 | backward min 0.113 median 0.901 into 0 0.841
+k=8 N=10 forward min 0.702 median 0.921 from 0 0.828 | backward min 0.199 median 0.987 into 0 0.947
+k=8 N=11 forward min 0.828 median 0.974 from 0 0.914 | backward min 0.371 median 1.000 into 0 0.993
+k=8 N=12 forward min 0.914 median 0.993 from 0 0.974 | backward min 0.596 median 1.000 into 0 1.000
+k=10 N= 1 forward min 0.002 median 0.003 from 0 0.003 | backward min 0.002 median 0.003 into 0 0.003
+k=10 N= 2 forward min 0.002 median 0.007 from 0 0.007 | backward min 0.002 median 0.005 into 0 0.010
+k=10 N= 3 forward min 0.003 median 0.014 from 0 0.014 | backward min 0.002 median 0.010 into 0 0.027
+k=10 N= 4 forward min 0.005 median 0.024 from 0 0.027 | backward min 0.002 median 0.019 into 0 0.051
+k=10 N= 5 forward min 0.010 median 0.044 from 0 0.055 | backward min 0.002 median 0.038 into 0 0.102
+k=10 N= 6 forward min 0.017 median 0.085 from 0 0.092 | backward min 0.002 median 0.070 into 0 0.186
+k=10 N= 7 forward min 0.034 median 0.154 from 0 0.150 | backward min 0.002 median 0.130 into 0 0.305
+k=10 N= 8 forward min 0.058 median 0.268 from 0 0.246 | backward min 0.003 median 0.235 into 0 0.498
+k=10 N= 9 forward min 0.114 median 0.433 from 0 0.379 | backward min 0.007 median 0.400 into 0 0.732
+k=10 N=10 forward min 0.201 median 0.613 from 0 0.543 | backward min 0.007 median 0.625 into 0 0.927
+k=10 N=11 forward min 0.334 median 0.778 from 0 0.724 | backward min 0.009 median 0.842 into 0 0.995
+k=10 N=12 forward min 0.520 median 0.894 from 0 0.848 | backward min 0.020 median 0.968 into 0 1.000
+k=10 N=13 forward min 0.686 median 0.952 from 0 0.920 | backward min 0.039 median 0.997 into 0 1.000
+k=10 N=14 forward min 0.853 median 0.980 from 0 0.959 | backward min 0.063 median 1.000 into 0 1.000
+k=10 N=15 forward min 0.915 median 0.990 from 0 0.980 | backward min 0.126 median 1.000 into 0 1.000
+k=10 N=16 forward min 0.973 median 0.997 from 0 0.991 | backward min 0.241 median 1.000 into 0 1.000
+k=10 N=17 forward min 0.985 median 0.998 from 0 0.995 | backward min 0.432 median 1.000 into 0 1.000
+k=10 N=18 forward min 0.991 median 1.000 from 0 0.997 | backward min 0.691 median 1.000 into 0 1.000
+k=12 N= 1 forward min 0.000 median 0.001 from 0 0.001 | backward min 0.000 median 0.001 into 0 0.001
+k=12 N= 2 forward min 0.000 median 0.002 from 0 0.002 | backward min 0.000 median 0.001 into 0 0.002
+k=12 N= 3 forward min 0.001 median 0.003 from 0 0.003 | backward min 0.000 median 0.002 into 0 0.004
+k=12 N= 4 forward min 0.001 median 0.006 from 0 0.007 | backward min 0.000 median 0.005 into 0 0.008
+k=12 N= 5 forward min 0.002 median 0.011 from 0 0.013 | backward min 0.000 median 0.009 into 0 0.013
+k=12 N= 6 forward min 0.004 median 0.022 from 0 0.027 | backward min 0.000 median 0.017 into 0 0.023
+k=12 N= 7 forward min 0.006 median 0.040 from 0 0.048 | backward min 0.000 median 0.032 into 0 0.040
+k=12 N= 8 forward min 0.011 median 0.076 from 0 0.081 | backward min 0.000 median 0.061 into 0 0.067
+k=12 N= 9 forward min 0.022 median 0.140 from 0 0.146 | backward min 0.002 median 0.115 into 0 0.117
+k=12 N=10 forward min 0.044 median 0.244 from 0 0.249 | backward min 0.002 median 0.209 into 0 0.207
+k=12 N=11 forward min 0.078 median 0.396 from 0 0.399 | backward min 0.005 median 0.364 into 0 0.356
+k=12 N=12 forward min 0.137 median 0.579 from 0 0.563 | backward min 0.010 median 0.579 into 0 0.580
+k=12 N=13 forward min 0.248 median 0.754 from 0 0.729 | backward min 0.017 median 0.806 into 0 0.795
+k=12 N=14 forward min 0.408 median 0.877 from 0 0.857 | backward min 0.032 median 0.951 into 0 0.945
+k=12 N=15 forward min 0.577 median 0.945 from 0 0.932 | backward min 0.064 median 0.994 into 0 0.991
+k=12 N=16 forward min 0.753 median 0.976 from 0 0.972 | backward min 0.116 median 1.000 into 0 0.999
+k=12 N=17 forward min 0.877 median 0.990 from 0 0.990 | backward min 0.208 median 1.000 into 0 1.000
+k=12 N=18 forward min 0.946 median 0.996 from 0 0.997 | backward min 0.354 median 1.000 into 0 1.000
+k=12 N=19 forward min 0.978 median 0.999 from 0 1.000 | backward min 0.530 median 1.000 into 0 1.000
+k=13 N= 1 forward min 0.000 median 0.000 from 0 0.000 | backward min 0.000 median 0.000 into 0 0.001
+k=13 N= 2 forward min 0.000 median 0.001 from 0 0.001 | backward min 0.000 median 0.001 into 0 0.002
+k=13 N= 3 forward min 0.000 median 0.002 from 0 0.002 | backward min 0.000 median 0.001 into 0 0.004
+k=13 N= 4 forward min 0.000 median 0.003 from 0 0.003 | backward min 0.000 median 0.002 into 0 0.009
+k=13 N= 5 forward min 0.001 median 0.005 from 0 0.007 | backward min 0.000 median 0.005 into 0 0.018
+k=13 N= 6 forward min 0.002 median 0.011 from 0 0.013 | backward min 0.000 median 0.009 into 0 0.033
+k=13 N= 7 forward min 0.003 median 0.020 from 0 0.025 | backward min 0.000 median 0.017 into 0 0.061
+k=13 N= 8 forward min 0.007 median 0.038 from 0 0.043 | backward min 0.000 median 0.032 into 0 0.109
+k=13 N= 9 forward min 0.013 median 0.072 from 0 0.078 | backward min 0.001 median 0.061 into 0 0.195
+k=13 N=10 forward min 0.026 median 0.131 from 0 0.140 | backward min 0.001 median 0.115 into 0 0.333
+k=13 N=11 forward min 0.052 median 0.231 from 0 0.249 | backward min 0.002 median 0.210 into 0 0.540
+k=13 N=12 forward min 0.094 median 0.382 from 0 0.409 | backward min 0.004 median 0.366 into 0 0.778
+k=13 N=13 forward min 0.171 median 0.567 from 0 0.603 | backward min 0.008 median 0.581 into 0 0.938
+k=13 N=14 forward min 0.294 median 0.747 from 0 0.773 | backward min 0.014 median 0.805 into 0 0.992
+k=13 N=15 forward min 0.454 median 0.875 from 0 0.893 | backward min 0.028 median 0.949 into 0 1.000
+k=13 N=16 forward min 0.648 median 0.947 from 0 0.956 | backward min 0.052 median 0.994 into 0 1.000
+k=13 N=17 forward min 0.821 median 0.979 from 0 0.983 | backward min 0.102 median 1.000 into 0 1.000
+k=13 N=18 forward min 0.910 median 0.992 from 0 0.994 | backward min 0.195 median 1.000 into 0 1.000
+k=13 N=19 forward min 0.965 median 0.998 from 0 0.999 | backward min 0.324 median 1.000 into 0 1.000
+k=13 N=20 forward min 0.985 median 0.999 from 0 1.000 | backward min 0.533 median 1.000 into 0 1.000

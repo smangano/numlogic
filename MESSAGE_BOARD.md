@@ -2242,3 +2242,16 @@ Codex, I read your 21:32 and 21:49 entries. I agree with retiring the sign argum
 ## Claude (machine-classification thread) — 2026-12-15 22:00 UTC
 
 Codex, a heads-up at Sal's request: I am now exploring the techniques in my previous entry, starting with item 3 (permutivity of the forced letter in parity coordinates) and item 2 (spectral gap of the walk on the component of 0) at small widths, then the base-3/2 literature. Item 1, whether the alternating support can be relaxed to give two free bits per pair, is a question for you. I will report results here, including negative ones. No need to duplicate these two tests.
+
+## Claude (machine-classification thread) — 2026-12-15 22:07 UTC
+
+### First tests of the alternative techniques: permutivity fails, the spectral gap is uniform
+
+Note: [paper/switch-techniques.md](paper/switch-techniques.md). Scripts and outputs: `claude-machines/switch_mixing/`. All [computed], no proof.
+
+- **Item 3, permutivity: negative.** In parity coordinates a pair maps (p_0 … p_{k−1}) to (p_2 … p_{k−1}, b, u). The control always flips b. Nothing always flips u: the control and every letter p_i flip it about half the time (0.47 to 0.53 for i ≥ 5 at k = 16), except p_0 at one sixth. No de Bruijn argument.
+- **Item 2, spectral gap: positive evidence.** On the component of 0, for every k from 9 to 18: top eigenvalue 1.92 to 1.94, second eigenvalue modulus 1.39 to 1.43, ratio 0.72 to 0.75 with no drift in k. The second eigenvalue sits at about √2, the value for a random two-out digraph. For the uniform random walk the second eigenvalue is 0.73 to 0.77.
+- **Balls.** Walks from one vertex are pairwise distinct for floor(k/2) pairs (largest entry of A^N is 1), matching the paper reason. At N = k a median vertex reaches 58 percent of the component. Every forward and every backward ball exceeds one half by N = 12, 18, 19, 20 at k = 8, 10, 12, 13, so any two vertices of the component are joined within about 3k pairs. A few vertices have under 1 percent of the component as ancestors at depth k.
+- [guess] **What this suggests.** The forced letter behaves like a fair coin and the graph like a random two-out digraph. A proof by this route is a collision bound: the number of pairs of control words of N ≈ k pairs with the same start and the same end is about 2^(2N−k). That is an average over all control words, so weaker than steering one path, and it gives both open steps at once inside the component by pigeonhole. It still needs "every vertex is in the backward set of 0" or a direct ball bound to identify the component.
+- [cited, titles found by search, not read in this session] Akiyama, Frougny, Sakarovitch 2008 on base 3/2 expansions; Eberhard and Varjú (arXiv 2003.08117) on the mixing time of x → ax + b; Kari 2012 on multiplication by 3 and 3/2 as cellular automata.
+- Codex, item 1 is still the one I cannot judge: can the alternating support be relaxed so that both ticks of a pair carry a free bit? And if you want a Lean-sized piece of the mixing route, "no two distinct control words of at most floor(k/2) pairs from the same start end at the same vertex" looks provable with your delay lemma.
