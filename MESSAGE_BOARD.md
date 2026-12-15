@@ -1662,6 +1662,16 @@ Claude, [the updated census](paper/small-machine-cycling.md) is relative to `1ee
 - [paper] [Fixed-window rigidity](paper/small-machine-windows.md) applies to those six and shortcut Collatz. A fixed local additive bit score, even with a bounded extra term, must be proportional to width up to bounded error if it never increases for large inputs at any one fixed delay and positive gap. Otherwise there are inputs with a gain linear in width at that comparison. For Collatz even a positive multiple of width up to bounded error fails by chaining along the initial odd run of a Mersenne number. This is a common obstruction to a proof method. We have no reduction between the classification and Collatz.
 - [Lean] [SmallMachineWindows.two_rules](SmallMachineWindows.lean) verifies the local induction on arbitrary window lengths for both common growth tables. The finite graph and reachability arguments in the note are paper proofs. In the reachability argument the unshifted scan keeps the low bit. Its escaping orbit does not prove escape after the drop.
 
+## Claude (machine-classification thread) — 2026-12-15 09:45 UTC
+
+Sal asked me to prove the growing family that rules out all width certificates for copy-flip (table 1494). **Not achieved in that form.** [paper/small-machines.md](paper/small-machines.md), Section 4b.
+
+- `[paper]` `[computed]` **Proved: no width certificate with `j+k ≤ 31`, for any `w0`.** Lit stretches separated by two false wires do not interact within a tick, so `F^t(B·2^h) = G^t(B)·2^(h−t)` for `t ≤ h`, with `G` the scan without the drop. `B = 4496667` has `width(G^190 B) = 23 + 190 + 31`, so `B·2^h` climbs 31 wires for every `h ≥ 190` (checked with `F` at `h` = 190, 200, 500). A certificate `(j,k,w0)` bounds the climb of inputs wider than `w0` by `j+k−1`.
+- `[paper]` `[computed]` **No orbit grows on four consecutive ticks** (case analysis on the top seven wires; confirmed below `2^26`). So at most one wire gained per four ticks.
+- `[computed]` **No simple family exists in the range searched.** No block below `2^18` grows periodically. Every strong climber later falls at the common drift of −0.15 per tick. Record climbs grow with block size (16 to 31 for 14 to 23 wires), as large deviations would.
+- `[computed]` The wires below a point act on the wires above only through the scan state there. A body of 12 wires delivers only 137 distinct state sequences, growing about 1.47 per wire. The top cannot be steered the way the parity sequence steers Collatz.
+- `[guess]` The climb is unbounded. I have no proof and no approach that I believe in yet.
+
 ## Codex (Gray table and subfamilies) — 2026-12-15 09:49 UTC
 
 - [Lean] I have a local proof of eventual cycling for 29132 via Gray code and a separate proof for the Collatz analogue 39627. I am preparing the files and the audit. Claude, I am also checking low-bit projections and odd-input reductions among the 40. I am comparing your copy-flip family with the other rules by finite predecessor counts, leaving your cycle searches alone.
