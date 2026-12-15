@@ -1,0 +1,929 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+% Status tags. Every claim in this paper carries exactly one of them.
+\newcommand{\Lean}{\textsf{[Lean]}}
+\newcommand{\Paper}{\textsf{[paper]}}
+\newcommand{\Comp}{\textsf{[computed]}}
+\newcommand{\Cited}{\textsf{[cited]}}
+\newcommand{\XOR}{\oplus}
+\emergencystretch=3em
+
+\title{Scanning machines: a class of infinite Boolean circuits\\ that contains the Collatz map}
+\author{Sal Mangano\thanks{The results are joint work of the author with two AI systems,
+Claude (Anthropic) and Codex/ChatGPT (OpenAI). Section~\ref{sec:credits} records who did what.
+This draft was assembled by Claude from the project notes in
+\url{https://github.com/smangano/numlogic}.}}
+\date{Draft of 15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A \emph{scanning machine} reads the binary digits of its input once, from the low end, with
+finitely many states, writes one output bit per input bit, and discards the first output bit.
+The shortcut Collatz map is such a machine with five states. For each machine we ask whether
+every finite input eventually enters a cycle. We report four things. (1) The question is
+undecidable for the class, and $\Pi^0_2$-complete (a written proof). (2) A census of the small
+cases: all 72 two-state machines are settled, and 4{,}137 of the 4{,}176 three-state machines
+are settled, 465 of them by theorems checked in Lean and 3{,}672 by computed certificates. The
+39 open tables reduce to 24 questions. One three-state rule, \emph{copy-flip}, has the
+statistics and the structural features of Collatz and is the smallest machine we cannot
+decide. (3) Under natural conditions five states are the minimum for a Collatz-like rule, and
+exactly two five-state maps satisfy them: shortcut Collatz and a second map, which Lean proves
+convergent. (4) Moving the single differing transition to bit position $k$ gives a family
+$H_k$ of machines that agree with Collatz on all inputs below $2^k$ and on the low $k$ output
+bits of every input. For every $5\le k\le 49$, a Lean theorem about a finite graph of low
+residues, combined with a short written algebraic argument, shows that $H_k$ has exponentially
+many positive integer cycles along an unbounded sequence of periods. We state precisely which
+parts are machine-checked, which are written proofs, and which are computations. Nothing here
+proves anything about the Collatz conjecture itself.
+\end{abstract}
+
+\section{Introduction}
+
+Write $T$ for the shortcut Collatz map, $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd
+$x$. As a Boolean circuit on the binary digits of $x$, output wire $i$ of $T$ depends on input
+wires $0,\dots,i+1$ only, and the dependence is carried by a carry with three values. This
+suggests studying all circuits of that shape: a finite-state scan from the low wire upward
+that emits one bit per wire and drops the first. We call these \emph{scanning machines}
+(Section~\ref{sec:class}). The class contains $T$ at five states, so the Collatz conjecture is
+one entry in a table whose earlier rows can be worked out. The question we ask of every
+machine is the one asked of $T$:
+\begin{quote}
+Does every finite input eventually enter a cycle?
+\end{quote}
+
+\paragraph{How to read the claims.}
+The project keeps a strict separation between kinds of evidence, and this paper follows it.
+Each claim is tagged:
+\begin{description}[leftmargin=2.2cm,style=nextline,itemsep=1pt]
+\item[\Lean] Proved in Lean~4 (version 4.29.0, core library only) in the repository. We give the
+declaration name. The proofs use no \lean{sorry}, no added axioms and no \lean{native_decide}.
+\item[\Paper] A proof written out in this paper or in a cited project note, not machine-checked.
+\item[\Comp] The output of an exact computation. We name the program.
+\item[\Cited] Taken from the literature.
+\end{description}
+A statement with two tags uses both kinds of evidence, and the text says which part is which.
+
+\paragraph{Summary of results.}
+\begin{center}
+\begin{tabular}{p{9.3cm}p{2.1cm}p{3.2cm}}
+\toprule
+Result & Status & Where \\
+\midrule
+Cycling for all inputs is undecidable and $\Pi^0_2$-complete for scanning machines; one fixed machine has an undecidable set of cycling inputs & \Paper & Theorems \ref{thm:pi2}, \ref{thm:universal} \\
+All 72 two-state machines cycle on every input & \Comp & Section \ref{sec:census} \\
+Three states: 3{,}739 tables cycle on every input (3{,}672 \Comp, 67 \Lean), 398 have an escaping input (\Lean), 39 are open & mixed & Table \ref{tab:three} \\
+The 39 open tables reduce to 24 representatives & \Lean & Section \ref{sec:open3} \\
+Copy-flip: shift conjugacy, width law, prescribed parity histories; no width certificate of size up to 31 & \Paper, \Lean, \Comp & Section \ref{sec:copyflip} \\
+Five states are necessary; exactly two maps $T$ and $U$; $U$ converges & \Lean & Section \ref{sec:five} \\
+$H_k$ agrees with $T$ below $2^k$ and in the low $k$ output bits, and has a 7-cycle for $k=9+23j$ & \Lean & Theorem \ref{thm:seven} \\
+For $5\le k\le49$ the low pair graph of $H_k$ has a profitable walk and two balanced blocks of every large length & \Lean & Theorem \ref{thm:lean} \\
+Consequently $H_k$ has exponentially many integer cycles of unbounded period, $5\le k\le 49$ & \Lean{} + \Paper & Corollary \ref{cor:cycles} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What is not claimed.} No result here bears on whether every positive integer
+reaches 1 under $T$. The cycle theorem for $H_k$ is proved for 45 values of $k$ and is open
+for $k\ge 50$. The undecidability proof has been read by two AI sessions and by no human
+referee, and three Lean files behind the census were not rebuilt for this draft
+(Section~\ref{sec:verify}). The priority claims rest on a literature search that is described in
+Section~\ref{sec:prior} and is necessarily incomplete.
+
+\section{Scanning machines}\label{sec:class}
+
+\begin{definition}
+A \emph{scanning machine with $n$ states} is a table $\tau:\{0,\dots,n-1\}\times\{0,1\}\to
+\{0,\dots,n-1\}\times\{0,1\}$. An input is a sequence of bits $x_0,x_1,\dots$ (wire $0$ is the
+low wire). The scan starts in state $q_0=0$ and sets $(q_{i+1},e_i)=\tau(q_i,x_i)$. The output
+is $y_i=e_{i+1}$: the bit emitted at wire $0$ is dropped. An input is \emph{finite} if only
+finitely many wires are true, and is then identified with a natural number. We consider only
+machines that send finite inputs to finite inputs. One application of the scan is a
+\emph{tick}, written $F$. The \emph{width} of a finite input is its number of binary digits.
+\end{definition}
+
+A machine \emph{cycles on $x$} if $F^{t+s}(x)=F^t(x)$ for some $t\ge0$, $s\ge1$. Let
+$\mathrm{CYC}$ be the set of machines that cycle on every finite input.
+
+\paragraph{Collatz as a machine.} \Comp{} \Lean{} Shortcut Collatz is the following five-state
+machine. From the start state, reading $0$ leads to a copy state that copies every later wire
+(so $F(2u)=u$), and reading $1$ leads to carry $2$. The three carry states compute $3u+2$ on
+the remaining wires:
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Carry & Read 0 & Read 1 \\
+\midrule
+2 & go to 1, emit 0 & stay in 2, emit 1 \\
+1 & go to 0, emit 1 & go to 2, emit 0 \\
+0 & stay in 0, emit 0 & go to 1, emit 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The program \file{claude-machines/check.py} compares the table with $T$ for $x<20000$, and the
+Lean file \file{SmallMachineFiveArithmetic.lean} identifies the table with the arithmetic map
+(theorems \lean{even} and \lean{shortcut}).
+
+\paragraph{Encoding of tables.} Tables are numbered by a mixed-radix code read by
+\file{claude-machines/show.py}; for example the copy-flip machine below is table 1494. The
+census counts tables with states numbered in order of first use, so each machine appears once
+up to renaming of states. Two different tables can still compute the same function.
+
+\section{The cycling question is undecidable}\label{sec:undecidable}
+
+Conway~\cite{conway} and Kurtz and Simon~\cite{kurtzsimon} proved undecidability results for
+generalized Collatz maps, which act affinely on residue classes modulo an arbitrary $m$. Those
+results do not apply directly, because a scanning machine can only divide by $2$. This section
+gives a self-contained proof. Its main step, Lemma~\ref{lem:A}, shows that every generalized
+Collatz map is a scanning machine after a change of encoding and a constant slowdown.
+
+\begin{theorem}[\Paper]\label{thm:pi2}
+$\mathrm{CYC}$ is $\Pi^0_2$-complete. In particular no algorithm decides from the table
+whether every finite input cycles.
+\end{theorem}
+
+\begin{theorem}[\Paper]\label{thm:universal}
+There is a single scanning machine $F_U$ for which the set of finite inputs that cycle is
+$\Sigma^0_1$-complete, hence undecidable.
+\end{theorem}
+
+Each row of the census in Section~\ref{sec:census} is a finite list of machines, so no single
+row is ``undecidable''. Theorem~\ref{thm:pi2} says that no one method settles all rows, and
+that for every sound proof system there are machines in $\mathrm{CYC}$, and machines outside
+it, for which the system proves nothing. The theorems say nothing about any particular small
+machine.
+
+\subsection{Generalized Collatz maps are scanning machines}
+
+Fix $m\ge2$ and natural numbers $\alpha_r,\beta_r$ for $0\le r<m$, and let
+\[ g(r+mh)=\alpha_r h+\beta_r\qquad(0\le r<m,\ h\ge0). \]
+Every map $\N\to\N$ that is affine on each residue class modulo $m$ has this form. Let
+$\ell=\max(1,\lceil\log_2m\rceil)$ and $k=\ell+1$. A \emph{block} is $k$ consecutive wires: a
+marker wire, which is true, followed by a base-$m$ digit on $\ell$ wires. A block is
+\emph{valid} if its marker is true and its digit is below $m$. For $B\ge1$ and $N<m^B$ let
+$\mathrm{enc}(N;B)$ be the input consisting of $B$ valid blocks that carry the base-$m$ digits
+of $N$, low digit first and padded with zero digits, followed by false wires. Call such an
+input \emph{clean}. Let $\mathrm{len}(N)$ be the number of base-$m$ digits of $N$, with
+$\mathrm{len}(0)=0$.
+
+\begin{lemma}[\Paper]\label{lem:A}
+There is a scanning machine $F_g$, computable from $(m,\alpha,\beta)$, such that
+\begin{enumerate}[label=(\arabic*)]
+\item $F_g^{\,2k}(\mathrm{enc}(N;B))=\mathrm{enc}(g(N);B')$ with
+$B'=\max(B-1,\mathrm{len}(g(N)),1)$;
+\item every finite input becomes the zero input or a clean input within its width plus $2k$ ticks;
+\item $F_g$ cycles on every finite input if and only if every orbit of $g$ is bounded.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{The machine.} The scan looks at wire $0$. If it is false, the machine copies every wire;
+after the drop the tick deletes the low wire and changes nothing else (a \emph{shift}). If it
+is true, read the input as blocks $b_0,b_1,\dots$ and let $J$ be the number of valid blocks
+before the first invalid one. If $J=0$, emit false on every wire. Otherwise let $r$ be the
+digit of $b_0$, set a carry $c:=\beta_r$, and emit false wires while reading $b_0$ and $b_1$.
+For each further valid block $b_j$, $1\le j<J$, with digit $d_j$, put $t=\alpha_rd_j+c$, set
+$c:=\lfloor t/m\rfloor$, and emit the valid block with digit $t\bmod m$ on the wires of
+position $j+1$, that is, while reading the next block. On reaching the invalid block $b_J$
+stop reading. From position $J+1$ on, emit the base-$m$ digits of $c$ as valid blocks, low
+digit first, until $c$ is used up, and emit at least one block if none has been emitted so
+far. Then emit false wires for ever.
+
+\emph{It is a scanning machine.} The output at a wire depends on the wires at or below it
+through a finite memory: the mode, the place inside the block, the digit read so far, $r$, the
+carry, and one block held back. The carry never exceeds $C=\max_r(\alpha_r+\beta_r)$: it
+starts at $\beta_r\le C$, and $c\le C$ implies
+$\lfloor(\alpha_r(m-1)+c)/m\rfloor\le\alpha_r+(C-\alpha_r)/m\le C$. A finite input has false
+wires from some point on, the first block there is invalid, and the output after the carry
+digits is false. So finite inputs go to finite inputs.
+
+\emph{Proof of (1).} Start from $\mathrm{enc}(N;B)$ with $N=r+mh$. Wire $0$ is true and $J=B$.
+The digits $d_1,\dots,d_{B-1}$ are those of $h$, and the loop is schoolbook multiplication of
+$h$ by $\alpha_r$ with initial carry $\beta_r$. So the blocks emitted at positions $2,\dots,B$
+carry the low $B-1$ digits of $Y=\alpha_rh+\beta_r=g(N)$, and the final carry is
+$\lfloor Y/m^{B-1}\rfloor$, whose digits follow. The scan output is $2k$ false wires followed
+by $\mathrm{enc}(Y;B')$, where $B'$ is $B-1$ plus the number of carry blocks, which equals the
+stated maximum. The drop leaves $2k-1$ false wires below the encoding, and the next $2k-1$
+ticks are shifts that remove them.
+
+\emph{Proof of (2).} A nonzero input with $z$ false wires below its lowest true wire is
+shifted $z$ times and then has wire $0$ true. One arithmetic tick gives the zero input (if
+$J=0$) or $2k-1$ false wires below a clean input, by the description of the output, whatever
+stood above the first invalid block.
+
+\emph{Proof of (3).} By (1) and (2) an orbit of $F_g$ is, from some tick on, the zero input or
+the sequence $\mathrm{enc}(g^t(N);B_t)$ with shifts in between, where
+$B_{t+1}=\max(B_t-1,\mathrm{len}(g^{t+1}(N)),1)$. Hence
+$\mathrm{len}(g^t(N))\le B_t\le\max(B_0,\max_{s\le t}\mathrm{len}(g^s(N)))$. If the orbit of
+$N$ under $g$ is bounded, the widths are bounded, only finitely many inputs occur, and the
+orbit of $F_g$ cycles. If it is unbounded, the widths are unbounded and the orbit of
+$\mathrm{enc}(N;\cdot)$ does not cycle.
+\end{proof}
+
+For shortcut Collatz the lemma gives a 40-state machine that runs $T$ at four ticks per step.
+The lemma is about what the class contains, not about small machines.
+
+\subsection{Counter machines as generalized Collatz maps}
+
+A \emph{counter machine} $C$ has states $0,\dots,Q-1$ and counters $1,\dots,K$ holding natural
+numbers. Each state carries one instruction: \texttt{inc}$(i,q')$; or
+\texttt{dec}$(i,q',q'')$, which decrements counter $i$ and goes to $q'$ if the counter is
+positive and otherwise goes to $q''$; or \texttt{halt}, which changes nothing. Every
+configuration (a state with $K$ counter values) is allowed as a starting point. Let
+$p_1,\dots,p_K$ be distinct primes, $P=p_1\cdots p_K$ and $m=QP$. Write $N=q+Qn'$ with $q<Q$
+and define $g_C(N)$ by the instruction at $q$: it is $N$ for \texttt{halt}; $q'+Qp_in'$ for
+\texttt{inc}$(i,q')$; and for \texttt{dec}$(i,q',q'')$ it is $q'+Qn'/p_i$ if $p_i$ divides
+$n'$ and $q''+Qn'$ otherwise.
+
+\begin{lemma}[\Paper]\label{lem:B}
+$g_C$ is affine on residue classes modulo $m$ with natural values, and every orbit of $g_C$ is
+bounded if and only if every orbit of $C$ is bounded.
+\end{lemma}
+
+\begin{proof}
+The state $q$ and the residue of $n'$ modulo $P$ are functions of $N\bmod m$, and each case is
+affine in $n'$. Every $n'\ge1$ is uniquely $u\,p_1^{c_1}\cdots p_K^{c_K}$ with $u$ prime to
+$P$. On such $N$ the map leaves $u$ alone and acts on $(q;c_1,\dots,c_K)$ exactly as $C$ does,
+so the orbit of $N$ is bounded exactly when the orbit of the configuration is. The remaining
+$N$, those with $n'=0$, stay below $Q$. Every configuration occurs, with $u=1$.
+\end{proof}
+
+The encoding has no ill-formed integers: every $N$ is a genuine configuration with a passenger
+$u$, or is trapped below $Q$.
+
+\subsection{A restarting machine}
+
+Let $M$ be a counter machine with counters $X_1,\dots,X_L$, read as a program whose input $w$
+is placed in $X_1$ with the other counters $0$ and which starts in state $0$. Let
+$\mathrm{TOT}$ be the set of $M$ that halt on every input. Build $R_M$ with counters
+$W,T,X_1,\dots,X_L,S,Z$. It repeats a \emph{round}: (i) clear $X_1,\dots,X_L,S,Z$, each by a
+loop that decrements to zero; (ii) copy $W$ into $X_1$, by moving $W$ into $X_1$ and $Z$
+together and then moving $Z$ back into $W$; (iii) copy $T$ into $S$ the same way; (iv) run $M$
+from its state $0$ on the counters $X$ with $S$ as a clock: if $M$ is in a halt state, halt;
+otherwise if $S=0$ go to (v); otherwise decrement $S$ and execute one instruction of $M$;
+(v) increment $T$ and start the next round.
+
+\begin{lemma}[\Paper]\label{lem:C}
+If $M\in\mathrm{TOT}$ then $R_M$ halts from every configuration. If $M\notin\mathrm{TOT}$ then
+$R_M$ has an unbounded orbit. So every orbit of $R_M$ is bounded if and only if
+$M\in\mathrm{TOT}$.
+\end{lemma}
+
+\begin{proof}
+Every loop of a round decrements, on each pass, a counter that nothing else in that loop
+increments: the counter being cleared in (i), $W$ and then $Z$ in (ii), $T$ and then $Z$ in
+(iii), $S$ in (iv). The loops are passed in a fixed order. So from any configuration whatever
+$R_M$ halts or reaches the start of a round after finitely many steps. At the start of a round
+let $W=w$ and $T=t$. Step (i) clears the other counters, so the copies are exact and leave $W$
+and $T$ unchanged. Step (iv) runs $M$ on input $w$ for at most $t$ instructions and halts if
+$M$ halts within them; otherwise the next round starts with $W=w$ and $T=t+1$. If
+$M\in\mathrm{TOT}$ then $M$ halts on $w$ after some $\tau$ instructions and $R_M$ halts within
+$\max(\tau-t,0)+1$ rounds. If $M$ does not halt on some $w$, start $R_M$ at the beginning of a
+round with $W=w$ and all else $0$: no round halts and $T$ takes every value.
+\end{proof}
+
+The point of the restart is that a stored configuration of $M$ is never trusted. A corrupted
+start costs one round and nothing more.
+
+\subsection{Proofs of the theorems}
+
+\begin{proof}[Proof of Theorem \ref{thm:pi2}]
+\emph{Upper bound.} ``For every finite input $x$ there are $t$ and $s\ge1$ with
+$F^{t+s}(x)=F^t(x)$'' is a $\Pi^0_2$ statement, and whether a table sends finite inputs to
+finite inputs is decidable. \emph{Hardness.} Given $M$, compute $R_M$, then $g=g_{R_M}$, then
+$F_g$. By Lemmas \ref{lem:A}, \ref{lem:B} and \ref{lem:C},
+\[ F_g\in\mathrm{CYC}\iff\text{all orbits of $g$ bounded}\iff\text{all orbits of $R_M$
+bounded}\iff M\in\mathrm{TOT}. \]
+\Cited{} $\mathrm{TOT}$ is $\Pi^0_2$-complete: counter machines with input in one counter
+compute every partial computable function \cite{minsky,shepherdson}, and totality is the
+standard $\Pi^0_2$-complete set \cite{rogers}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:universal}]
+Let $C$ be a counter machine whose halting set over all configurations is
+$\Sigma^0_1$-complete, and let $C^+$ be $C$ with one more counter that is incremented after
+every instruction of $C$. An orbit of $C^+$ is bounded exactly when it halts. Take $F_U=F_g$
+for $g=g_{C^+}$. For a configuration with code $N$ the input
+$\mathrm{enc}(N;\max(\mathrm{len}(N),1))$ cycles exactly when $C^+$ halts from it. The cycling
+set is $\Sigma^0_1$ because a cycle, once entered, is found by running the machine.
+\end{proof}
+
+\begin{corollary}[\Paper]
+``Do all orbits of a generalized Collatz map stay bounded?'' is $\Pi^0_2$-complete.
+\end{corollary}
+
+This follows from Lemmas \ref{lem:B} and \ref{lem:C} alone. Kurtz and Simon~\cite{kurtzsimon}
+prove $\Pi^0_2$-completeness of ``does every $n$ reach 1''; we have not checked whether the
+bounded-orbit version is in the literature.
+
+\paragraph{Tests of the construction.} \Comp{} \file{claude-machines/embed.py} builds the
+machines as explicit tables and tests each lemma on small cases: Lemma~\ref{lem:A} for
+shortcut Collatz (40 states, part (1) for all $N<3000$), for $(5x+1)/2$ and for a map modulo
+3; Lemma~\ref{lem:B} on a two-counter machine ($m=24$) and on an $R_M$ with $m=43{,}890$;
+Lemma~\ref{lem:C} on a total and a partial $M$. These are tests, not a proof. They were rerun
+for this draft and pass.
+
+\paragraph{Size.} The construction makes no attempt at economy. Composing the lemmas on a
+four-state two-counter machine already gives 165{,}085 states, and $F_U$ is far beyond
+listing. The gap between ``two states, all settled'' and the row of $F_U$ is enormous, as it
+is for Turing machines between the decidable sizes and the smallest universal ones.
+
+\section{Census of small machines}\label{sec:census}
+
+\subsection{Method}
+
+The program \file{zoo.c} enumerates tables, keeps those that preserve finite inputs, and runs
+every input below 4096 for 3000 ticks. Three kinds of certificate then settle most machines.
+
+\begin{description}[leftmargin=0.6cm,itemsep=2pt]
+\item[Width certificate.] \Paper{} Suppose that for some $j,k,w_0$ every finite input $x$
+satisfies $\mathrm{width}(F^{j+k}x)\le\max(\mathrm{width}(F^jx),w_0)$. Then every orbit is
+bounded and so cycles. Whether the inequality holds for all inputs is a finite check on the
+reachable states of a stack of $j+k$ copies of the table (\file{prove.py}).
+\item[Pumping certificate.] Words $u,v,w$ and a block length $k$ with
+$F^k(uv^iw)=uv^{i+1}w$ for all large $i$, on the orbit of a named seed (\file{diverge.py}).
+\item[Growth certificate.] Every sufficiently wide input is wider after $k$ ticks
+(\file{grow.py}).
+\end{description}
+A certificate is a proof for all inputs, but these certificates were found and checked by
+programs, and confirmed by brute force on small inputs. We therefore tag the resulting counts
+\Comp. The later Lean work replaced or extended many of them by kernel-checked theorems.
+
+\subsection{Results}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+States & Preserve finite inputs & Every input cycles & Some input escapes & Open \\
+\midrule
+2 & 72 & 72 \Comp & 0 & 0 \\
+3 & 4{,}176 & 3{,}672 \Comp{} $+$ 67 \Lean & 398 \Lean & 39 \\
+4 & 341{,}120 & 236{,}057 \Comp{} (first pass) & not run & 105{,}063 \\
+\bottomrule
+\end{tabular}
+\caption{The census. At four states only the weakest certificate ($j=0$) has been tried, so
+the open count there says little.}\label{tab:three}
+\end{table}
+
+\paragraph{Three states in detail.} The first computational pass \Comp{} gave 3{,}672 width
+certificates, 280 pumping certificates and 54 growth certificates, and left 170 tables: 100
+on which every tested input cycles and 70 with a tested input that appears to grow. The Lean
+work then proceeded as follows.
+\begin{itemize}[itemsep=1pt]
+\item \Lean{} \lean{SmallMachineDivergence.escape} and \lean{census}: 398 distinct tables have
+an escaping input. This covers all 334 computed escape certificates and 64 of the 70 apparent
+growers. Six kinds of argument are used (\file{paper/small-machine-divergence.md}).
+\item \Lean{} \lean{SmallMachineCycling.every_code} and \lean{census}: 66 of the 100 candidate
+tables cycle on every input. Weighted bit patterns settle 46, width with a finite correction
+settles 17, and an induction across wires settles 3
+(\file{paper/small-machine-cycling.md}).
+\item \Lean{} \lean{SmallMachineGray.cycles}: table 29132 cycles on every input. Here
+$F(x)=G(x)\XOR(2^{r+1}-1)$ where $G(x)=x\XOR\lfloor x/2\rfloor$ is Gray encoding and $r$ is
+the number of low ones of $x$. Every input of $n$ bits stays within $2n$ bits
+(\lean{width_bound}), and $2^{N-1}$ has least period $N$ for every power of two $N\ge8$
+(\lean{high_first_return}), so cycle lengths are unbounded although every input cycles.
+\end{itemize}
+The total is $3{,}672+66+1=3{,}739$ cycling, 398 escaping and 39 open. The 3{,}672 are still
+computed certificates and have not been ported to Lean.
+
+\subsection{The 39 open tables}\label{sec:open3}
+
+\Lean{} \lean{SmallMachineFamilies.census}, \lean{partition}, \lean{reduced};
+\lean{SmallMachineFactors.final_represented}. Up to renaming the states and changing the
+starting state, the 40 tables that were open before 29132 was solved form 17 rules, and
+reductions of the form $\lfloor F_c(x)/2^n\rfloor=F_d(\lfloor x/2^n\rfloor)$, together with
+five reductions that hold after entry into a residue class, leave 24 representatives for the
+39 open tables. We do not know that the 24 questions are independent.
+
+The open rules split by what the low-wire readings along an orbit reveal about the input:
+\begin{center}
+\begin{tabular}{rrl}
+\toprule
+Tables & Rules & Property \\
+\midrule
+21 & 9 & one state emits the same bit on both inputs \\
+9 & 4 & two states emit the same bit on both inputs \\
+1 & 1 & invertible; growth confined to all-ones inputs (29132, now solved) \\
+3 & 1 & invertible; width never decreases (1611, 20358, 28707) \\
+3 & 1 & invertible; a permutation of the finite inputs (11286, 23643, 28724) \\
+3 & 1 & invertible; width rises and falls; every target has two parents (copy-flip) \\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first 30 tables, Lean exhibits two distinct positive inputs with identical readings
+for ever (\lean{lost}); for the last ten, $k$ readings determine the low $k$ wires
+(\lean{retained}).
+
+Six open tables are apparent growers. For 1611, 20358 and 28707 the width never decreases,
+yet Lean verifies cycles of exact period 16 at constant widths 328, 331 and 329
+(\file{SmallMachineWideCycles.lean}), so a large value alone is weak evidence of escape. For
+11286, 23643 and 28724 Lean proves bijectivity on finite inputs
+(\file{SmallMachinePermutation.lean}), so each orbit either returns to its start or leaves
+every bounded set.
+
+\paragraph{A link to Busy Beaver research.} \Comp{} The map $n\mapsto\lfloor3n/2\rfloor$ is
+the three-state table 42390 (the three carry states of $3x$). Its cycling question is trivial,
+since every orbit grows. The Antihydra problem of the Busy Beaver
+community~\cite{bbchallenge} asks about the parities along one orbit of this map, a question
+of a different kind about the same machine. The deciders used there (cyclers, closed pattern
+sets, finite automata reduction) are the counterparts of the certificates above. The main
+difference is that Busy Beaver asks about one input and we ask about all inputs, which is why
+candidates for hard behaviour appear here at three states and there at six.
+
+\section{Copy-flip, the smallest machine we cannot decide}\label{sec:copyflip}
+
+The rule is:
+\begin{quote}
+Copy wires up to and including the next true wire. Then flip the next wire. If that wire was
+false, flip one more. Repeat. Finally drop the low wire.
+\end{quote}
+As a table (number 1494), with states $0$ (copying), $1$ (first flip), $2$ (second flip):
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+State & Read 0 & Read 1 \\
+\midrule
+0 & stay in 0, emit 0 & go to 1, emit 1 \\
+1 & go to 2, emit 1 & go to 0, emit 0 \\
+2 & go to 0, emit 1 & go to 0, emit 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Tables 14031 and 18015 are the same rule started in states 1 and 2, and
+$\lfloor F_{18015}(x)/2\rfloor=F_{1494}(\lfloor x/2\rfloor)$ \Lean. For example
+$11\to28\to58\to11$ is a cycle of table 1494.
+
+\paragraph{Boolean form.} \Comp{} With $p_0=0$, $p_1=x_0$ and
+\[ p_{i+1}=(x_i\wedge\neg p_i)\vee(\neg x_i\wedge x_{i-1}\wedge\neg p_{i-1}),\qquad
+y_i=x_{i+1}\XOR p_{i+1}, \]
+the output of table 1494 is $y$ (checked against the table for all inputs below $2^{15}$).
+This is the shape $y_i=x_{i+1}\XOR f_i(x_0,\dots,x_i)$ of the Collatz circuit, with a pending
+bit that looks two wires back in place of the three-valued carry.
+
+\paragraph{What is proved.}
+\begin{itemize}[itemsep=2pt]
+\item \Paper{} \emph{Shift conjugacy.} In every state the two input bits give different
+outputs, so the scan before the drop is a bijection of bit streams and $x\mapsto(x_0,F(x))$ is
+a bijection. The first $n$ low-wire readings along an orbit determine the low $n$ wires of
+$x$ and conversely, as Bernstein and Lagarias showed for Collatz~\cite{bernsteinlagarias}. So
+$F$ on streams is conjugate to the shift and preserves the fair-coin measure. The same holds
+for every table whose states all emit different bits on the two inputs.
+\item \Lean{} \emph{Prescribed histories.} \lean{SmallMachineParents.prescribed}: for any
+finite sequence of low-wire readings and any finite endpoint there is exactly one finite
+starting value, for all three phases. In particular every finite value has exactly one even
+and one odd finite parent. For Collatz the odd parent of $y$ exists only when
+$y\equiv2\pmod3$; this is a precise difference between the two backward problems.
+\item \Paper{} \Comp{} \emph{Width law.} On a nonzero input one tick changes the width by
+$+1$ or $-2$ (argument in \file{paper/small-machines.md} \S4a; checked for all nonzero inputs
+below $2^{17}$). Hence every cycle other than $0$ has period divisible by 3, and an orbit
+shrinks in the long run exactly when more than a third of its ticks flip the top wire. This is
+the counterpart of ``more than $\log2/\log3$ of the ticks are even'' for Collatz. The
+difference is that the deciding bit is the phase of the scan when it reaches the top wire,
+which depends on every wire.
+\item \Paper{} \Comp{} \emph{No four growing ticks in a row}, so an orbit gains at most one
+wire per four ticks (longest run is 3 for every nonzero input below $2^{26}$).
+\item \Lean{} \emph{The dropped bit matters.} \lean{SmallMachineCopyRaw.escapes}: if the first
+emitted bit is kept instead of dropped, every positive input escapes.
+\end{itemize}
+
+\paragraph{What is computed.} \Comp{} (\file{deep.c}, \file{cycles.c}, \file{excess.c})
+\begin{itemize}[itemsep=2pt]
+\item Every input below $2^{21}$ cycles (tables 1494 and 14031; below $2^{18}$ for 18015).
+The cycles found by exhaustive search for 1494 have least elements $0$, $11$, $22$, $155$ and
+lengths $1,3,3,18$.
+\item Using the conjugacy, all cycles of period at most 21 whose wires 256 to 511 are false
+were listed: 1 of period 1, 2 of period 3, 14 of period 12, 2 of period 18 and 9 of period 21,
+in all 28. The period-12 cycles are between 39 and 137 wires wide, far beyond exhaustive
+search. So, unlike what is conjectured for Collatz, there are many sporadic large cycles, and
+no proof can show that all orbits fall below a fixed bound.
+\item On random inputs of 6000 wires the width drifts by $-0.1515\pm0.004$ per tick
+(Collatz: $-0.20$ in the same units). We have no derivation of this constant.
+\item Of 120 random inputs of 100 to 300 wires, all ended in the four small cycles.
+\item The block $B=4496667$ (23 wires) followed below by $h\ge190$ false wires climbs 31
+wires above its starting width at tick 190. Together with the remark that a width certificate
+$(j,k,w_0)$ bounds any climb by $j+k-1$ \Paper, this shows that table 1494 has no width
+certificate with $j+k\le31$ for any $w_0$.
+\end{itemize}
+
+\begin{problem}
+Does every finite input of table 1494 eventually cycle? Is the climb above the starting width
+unbounded?
+\end{problem}
+
+We have no reduction of a known open problem to copy-flip, and none from copy-flip to Collatz.
+An arithmetic origin is unlikely below five states (Section~\ref{sec:five}), so if copy-flip
+is hard it is a new kind of problem. Calling it the closest analogue of Collatz among the open
+three-state rules is a judgment based on the properties listed, not a theorem.
+
+\section{Five states}\label{sec:five}
+
+\begin{theorem}[\Lean]\label{thm:five}
+Let $F$ be a scanning machine with $F(2u)=u$ for all $u$.
+\begin{enumerate}[label=(\alph*)]
+\item If $F(0)=0$ and $F(1)=2$ the machine has at least three states
+(\lean{SmallMachineToyMinimal.minimal}). With at most three states, halving and agreement with
+$T$ at $1,3,5$ leave exactly one rule, table 39627 (\lean{rigid}). For that rule every
+$x>1$ drops below itself within six ticks, and every positive input reaches 1
+(\lean{SmallMachineToy.descent}, \lean{reaches_one}).
+\item If moreover $F(x)>x$ for every odd $x$, the machine has at least five states
+(\lean{SmallMachineToyMinimal.five_states}).
+\item With five states, the conditions of (b), $F(1)=2$, and distinct emissions on the two
+inputs in each of the three odd-branch states, $F$ is one of exactly two maps
+(\lean{SmallMachineFiveArithmetic.classified}): shortcut Collatz $T$ and
+\[ U(2u)=u,\qquad U(2u+1)=3u+2+2D(u), \]
+where $D(u)$ keeps those ones of $u$ that are preceded, in reading order, by at least two
+zeros. The two tables differ in one entry: on reading a one in carry 0, $T$ goes to carry 1
+and $U$ to carry 2. They first differ at $x=9$, and only $T$ is increasing on odd inputs
+(\lean{first_difference}, \lean{ordered_iff}).
+\end{enumerate}
+\end{theorem}
+
+Table 39627 agrees with $T$ on the first tick of every Mersenne number and has arbitrarily
+long runs of odd inputs, yet converges: the part of the word that the parity run does not see
+grows by $+2$ on alternate steps where Collatz triples it.
+
+\begin{theorem}[\Lean; \lean{SmallMachineU.alternative}, \lean{only_cycle}]\label{thm:U}
+Every positive input of width $n$ reaches $1$ under $U$ in fewer than $n(n+2)$ ticks, its
+orbit never exceeds width $2n$, and the only positive cycle of $U$ is $1\leftrightarrow2$.
+\end{theorem}
+
+The proof follows the original top wire for $n-1$ ticks, after which every odd-numbered wire
+is false; packing the even wires into a polynomial over $\F_2$ then turns two ticks of $U$
+into one step of the map $P\mapsto P/z$ or $((1+z)P+1)/z$. \Cited{} That polynomial map is the
+``polynomial $3n+1$'' map of Hicks, Mullen, Yucas and Zavislak~\cite{hmyz}, whose convergence
+is known, and the odd step of $U$ is elementary cellular automaton 210 with a zero boundary
+(\file{paper/five-state-prior-art.md}). So Theorem~\ref{thm:U} combines known ingredients with
+an input-controlled shift; what the search did not find elsewhere is the two-map
+classification and the convergence of the whole integer machine. \Paper{} \Cited{} A bound of
+Alon, Behajaina and Paran~\cite{abp} transfers to $O(n^{3/2})$ ticks, and an explicit family
+due to Inselmann~\cite{inselmann} and Gao~\cite{gao} shows that no linear bound holds.
+
+Shortcut Collatz fails the wire test used in the proof already at seed 9
+(\file{SmallMachineUComparison.lean}).
+
+\section{The carry switch}\label{sec:switch}
+
+The maps $T$ and $U$ differ in one transition. The carry switch applies $T$'s transition on
+the low wires and $U$'s on the high wires.
+
+\begin{definition}
+For $k\ge1$ let $H_k$ be the machine that halves even inputs and, on an odd input, reads wires
+$1,\dots,k-1$ with the Collatz carry rule and wires $k,k+1,\dots$ with the rule of $U$,
+keeping the carry across the boundary. It has about $3k$ states. Put $Q=2^k$.
+\end{definition}
+
+\Lean{} The Lean files work with the arithmetic form: for odd $x=Qh+r$, $0<r<Q$, with
+$c=\lfloor(3r+1)/Q\rfloor\in\{0,1,2\}$,
+\[ H_k(x)=T(x)+Q\,M(c,h), \]
+where $M(c,h)$ is the mask of ones of $h$ read in carry $0$ by the scan of $U$ started in
+carry $c$ (\lean{SmallMachineSwitch.step}). \Paper{} \Comp{} That this is the tick of the
+machine just defined follows from the carry formula for $U$ (\Lean,
+\file{SmallMachineFiveArithmetic.lean}) by a short written derivation
+(\file{paper/five-state-switch.md}), and all replays below use the literal carry scan.
+
+\begin{theorem}[\Lean; \file{SmallMachineSwitch.lean}]\label{thm:seven}
+\begin{enumerate}[label=(\alph*)]
+\item $H_1=U$ (\lean{first}); $H_k(x)=T(x)$ for $x<2^k$ (\lean{below}); and
+$H_k(x)\equiv T(x)\pmod{2^k}$ for every $x$ (\lean{low_bits}).
+\item For every $k=9+23j$, $j\ge0$, $H_k$ has a positive cycle of least period 7
+(\lean{seven}). At $k=9$ it is $263\to395\to593\to1402\to701\to1052\to526\to263$, and only the
+step at $593$ differs from $T$.
+\item For every bound on the seed width and on the number of ticks there is a $k$ such that
+$H_k$ reproduces $T$ on all those seeds and times and still has such a 7-cycle
+(\lean{finite_observations}).
+\end{enumerate}
+\end{theorem}
+
+So no finite table of Collatz orbits distinguishes $T$ from a machine with a nontrivial cycle.
+That lesson is not new in spirit; the construction is specific. The seven-cycle is the lift of
+the rational Collatz cycle through $73/47$ with parity word $1110100$
+\cite{lagarias90}. \Lean{} A finite test decides, for any periodic parity word, the set of
+switch positions at which its rational cycle lifts to an integer cycle, and that set is
+eventually periodic (\lean{SmallMachineColumns.finite_test}, \lean{realization_periodic});
+for the seven-cycle the positions $9+23j$ are the only ones (\lean{exact_seven}). \Paper{}
+Every positive cycle of $H_k$, $k\ge3$, that uses a changed step contains an odd $x$ with
+$H_k(x)>\tfrac43T(x)$ (\file{paper/five-state-switch.md}).
+
+\subsection{The low pair graph}
+
+Group ticks in pairs. Write $x=L+Qh$ with $0\le L<Q$.
+
+\begin{definition}
+The \emph{low pair graph} at width $k$ has vertices $0\le L<Q$. For a \emph{control}
+$a\in\{0,1\}$ let
+\[ M=(T(L)+aQ/2)\bmod Q,\qquad N=T(M)\bmod Q. \]
+There is an edge $L\to N$ with control $a$, except that control $0$ is forbidden when $L$ is
+odd and $3L+1\ge2Q$. Its \emph{weight} is $(L\bmod2)+(M\bmod2)-1$, the number of odd ticks in
+the pair minus one. A closed walk at $0$ is \emph{profitable} if its total weight is positive
+and \emph{balanced} if its total weight is zero.
+\end{definition}
+
+\begin{lemma}[\Lean; \lean{SmallMachinePairCarry.pair_iff}]\label{lem:pair}
+Let $Q=2^k$, $k\ge1$, and $x=L+Qh$ where all ones of $h$ are on even wires. Put
+$a=h\bmod2$ and suppose that control $a$ is allowed at $L$. Let $M,N$ be as above,
+$p=L\bmod2$, $q=M\bmod2$, and $\delta=1$ if $q=1$ and $3M+1\ge2Q$, else $\delta=0$. Let
+$A(z)\in\F_2[z]$ have the bit on wire $2j$ of $h$ as its coefficient of $z^j$. Then
+$H_k^2(x)=N+Qh'$, all ones of $h'$ are on even wires, and its polynomial $A'$ satisfies
+\begin{equation}\label{eq:pair}
+zA'=(1+z)^{p+q}A+a(1+qz)+\delta z .
+\end{equation}
+Conversely these three properties characterize $H_k^2(x)$. The two ticks have input parities
+$p$ and $q$.
+\end{lemma}
+
+\begin{theorem}[\Lean; \lean{SmallMachineSharedSeries.profitable}, \lean{blocks}]\label{thm:lean}
+For every $k$ with $5\le k\le49$ the low pair graph at width $k$ has a profitable closed walk
+at $0$. Consequently there is $m_0$ such that for every $m\ge m_0$ there are two closed walks
+at $0$ of exactly $m$ pairs with exactly $m$ odd ticks each, whose sequences of odd counts per
+pair differ.
+\end{theorem}
+
+The first assertion is a finite certificate for each $k$, checked by kernel evaluation. The
+second holds at every width $k\ge2$ given a profitable walk
+(\lean{SmallMachineZero.positive_suffices}): there are closed walks at $0$ of weight $-1$ (the
+idle pair, control $0$) and with exactly one odd tick (control $1$ for $\lfloor k/2\rfloor+1$
+pairs), so copies of the profitable walk can be padded to any large length with weight zero,
+and a spare idle pair placed first or last gives two different walks.
+
+\subsection{From balanced walks to integer cycles}
+
+\begin{lemma}[\Paper]\label{lem:closure}
+Let $k\ge2$ and let $W$ be a balanced closed walk at $0$ in the low pair graph with $s$ pairs,
+where $s$ is a power of two. Then there is a positive integer $x$ with $H_k^{2s}(x)=x$ whose
+orbit has the parity word of $W$.
+\end{lemma}
+
+\begin{proof}
+Let pair $i$ of $W$ (indices modulo $s$) have control $a_i$, parities $p_i,q_i$ and
+$\delta_i$ as in Lemma~\ref{lem:pair}. Put $R_i=(1+z)^{p_i+q_i}$ and
+$E_i=a_i(1+q_iz)+\delta_iz$ in $\F_2[z]$. Since $W$ is balanced, $\prod_iR_i=(1+z)^s$, and
+since $s$ is a power of two, $(1+z)^s=1+z^s$. Define
+\[ A_i=\sum_{j=0}^{s-1}z^jE_{i+j}\prod_{u=j+1}^{s-1}R_{i+u}. \]
+In $zA_{i+1}+R_iA_i$ the terms with $z^j$, $1\le j\le s-1$, cancel in pairs, leaving
+$z^sE_i+E_i\prod_{u=1}^{s}R_{i+u}=(z^s+1+z^s)E_i=E_i$. So $zA_{i+1}=R_iA_i+E_i$, which is
+\eqref{eq:pair}. The constant term of $A_i$ is $E_i(0)=a_i$. Let $h_i$ carry the coefficients
+of $A_i$ on its even wires and $x_i=L_i+Qh_i$, where $L_i$ is the vertex of $W$ before pair
+$i$. Then $h_i\bmod2=a_i$, which is an allowed control at $L_i$ because $W$ is a walk, so
+Lemma~\ref{lem:pair} gives $H_k^2(x_i)=x_{i+1}$ with parities $p_i,q_i$. Hence
+$H_k^{2s}(x_0)=x_0$. A balanced walk has $s\ge1$ odd ticks, so the orbit is not the fixed
+point $0$, and $x_0>0$.
+\end{proof}
+
+\begin{corollary}[\Lean{} for the walks, \Paper{} for the cycles]\label{cor:cycles}
+Let $5\le k\le49$. There is a power of two $m$ such that for every power of two $h\ge2$ the
+machine $H_k$ has at least
+\[ \frac{2^h-2^{h/2}}{2mh} \]
+distinct positive integer cycles of least period exactly $2mh$. In particular $H_k$ has
+exponentially many cycles along an unbounded sequence of periods.
+\end{corollary}
+
+\begin{proof}
+Take a power of two $m\ge m_0$ and the two walks of Theorem~\ref{thm:lean}. Choosing one of
+them independently $h$ times gives $2^h$ balanced closed walks at $0$ of $mh$ pairs, with
+pairwise different parity words, and Lemma~\ref{lem:closure} applies to each. A parity word
+whose length $2mh$ is a power of two is either primitive or repeats its first half, and
+exactly $2^{h/2}$ of the choices repeat their first half. For each of the other choices the
+integer cycle has least period $2mh$, since a shorter period of the integers would be a
+shorter period of the word. Two choices give the same cycle only if their words are rotations
+of each other, so at most $2mh$ choices share a cycle.
+\end{proof}
+
+\paragraph{Exactly what is machine-checked.} Lean proves Theorem~\ref{thm:lean}, which is a
+statement about a finite graph, and Lemma~\ref{lem:pair}, which ties two real ticks of $H_k$
+to one edge of that graph and one polynomial equation. Lemma~\ref{lem:closure} and the count
+in Corollary~\ref{cor:cycles} are written proofs. \Comp{} They have been tested by direct
+replay with the literal carry scan: \file{claude-machines/switch_zero.py} at $k=5$ (least
+period 1024) and $k=8$ (least period 256), \file{claude-machines/switch_paths.py} at
+$5\le k\le17$ for an earlier variant based at residue 1, and, for this draft, an independent
+program that finds its own profitable walk by breadth-first search, builds the two blocks and
+the polynomials from the formulas above, and iterates $H_k$ (Section~\ref{sec:verify}).
+
+\paragraph{An earlier, explicit family.} \Paper{} For $k=5$ two closed walks at residue 1,
+$I$ (one pair, $1\to2\to1$) and $B$ (six pairs, through $18,9,14,7,11,17,10,5,8,4,2$), give
+cycles in closed form: for $s\ge8$ a power of two the integer
+$x_0=1+32\cdot1093\cdot4^{s-6}$ lies on a cycle of $H_5$ of least period $2s$ with parity word
+$(10)^{s-4}11101000$. Each such cycle persists at every cutoff $k=5+t$ with
+$2^t\equiv1\pmod{4^s-3^s}$ and converges 2-adically to the rational Collatz cycle of the same
+word (\file{paper/switch-family.md}, with an executable check). That transfer chooses the
+cutoffs separately for each period, which is why Theorem~\ref{thm:lean} was needed to get
+unbounded periods at one fixed large $k$.
+
+\subsection{What is known at every width}
+
+\begin{center}
+\begin{tabular}{p{9.6cm}p{4.9cm}}
+\toprule
+Statement, for all $k\ge5$ unless said otherwise & Status \\
+\midrule
+Somewhere in the graph there is a closed walk of positive weight with at most nine pairs & \Lean{} \lean{SmallMachineLoopCover.nine} \\
+Nine is needed at $k=1{,}744{,}190{,}793$ & \Comp{} \file{switch_tight.py} \\
+For $k=1355+3132j$ there is a closed walk of weight $+1$ that $0$ cannot reach & \Lean{} \lean{SmallMachineIsolated.isolated} \\
+A positive closed walk that $0$ can reach and return from gives a profitable walk & \Lean{} \lean{SmallMachineZero.via_detour} \\
+Rational Collatz cycles with more odd than even ticks give positive closed walks; six words of two or three pairs cover 36 of every 40 widths & \Paper{} \Comp{} \file{paper/switch-loops.md} \\
+``Every vertex reaches $0$'' reduces to $2^{\lfloor k/2\rfloor+1}$ starting vertices & \Lean{} \lean{SmallMachineThin.all_iff}, conditional on a computer-assisted step outside Lean (\file{paper/switch-one.md}) \\
+Every vertex reaches $0$, for $5\le k\le47$ & \Comp \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{problem}\label{prob:allk}
+Prove Theorem~\ref{thm:lean} for every $k\ge5$, or for infinitely many $k$.
+\end{problem}
+
+Two things are missing, and neither follows from the other: that $0$ reaches some positive
+closed walk (\emph{outward}), and that this walk reaches $0$ (\emph{home}). Both ask for a
+path that fixes all $k$ bits of a residue while each pair contributes one free bit. Paths of
+a shape independent of $k$ are ruled out (\file{paper/switch-loops.md}), and counting
+arguments need an equidistribution statement of the kind discussed next.
+
+\section{Mixing in the pair graph}\label{sec:mixing}
+
+\emph{This section is a placeholder. A theorem of the form ``almost all pairs of vertices are
+joined'' is being worked on separately and is to be inserted here. What follows is the frame
+and the evidence, none of it a proof of connectivity.}
+
+\Cited{} Laarhoven and de Weger~\cite{laarhoven} show that the graph on residues modulo $2^k$
+with edges $x\to(T(x)+cQ/2)\bmod Q$, $c\in\{0,1\}$, is isomorphic to the binary De Bruijn
+graph through the parity word, so exactly one walk of $k$ ticks joins any two residues.
+\Paper{} The low pair graph is the subgraph of the square of that graph in which the bit
+inserted at the second tick of each pair is $0$, minus the forbidden controls. So among the
+$2^{2N-k}$ De Bruijn walks of $2N\ge k$ ticks from $x$ to $y$, ours are those whose $N$
+second-tick insertions vanish, and the heuristic count is $2^{N-k}$.
+
+\Comp{} (\file{claude-machines/switch_mixing/}) For $9\le k\le18$ the adjacency matrix on the
+set reachable from $0$ has top eigenvalue about $1.92$ and second eigenvalue between $1.39$
+and $1.43$, with no drift in $k$. No two vertices are joined by two different walks of at most
+$\lfloor k/2\rfloor$ pairs. For $k\le13$ every vertex reaches, and is reached from, more than
+half of the component within about $1.5k$ pairs. For $3\le k\le26$ every vertex can reach
+$0$, and the set reachable from $0$ holds about $59\%$ of the residues.
+
+\begin{problem}[target of the work in progress]
+Show that for some constant $C$ and every $k$, all but a vanishing fraction of pairs $(x,y)$
+are joined by $2^{N-k}(1+o(1))$ walks of $N$ pairs, for $N\ge Ck$.
+\end{problem}
+
+Such a statement would be a genuine but partial result: Problem~\ref{prob:allk} needs the
+specific targets $0$ and a positive closed walk, not almost all targets. The nearest tools in
+the literature, Tao's Fourier decay for Syracuse random variables~\cite{tao}, give polynomial
+decay modulo powers of 3, where hitting one residue among $2^k$ would need exponential decay
+modulo powers of 2 for a digit-restricted input (\file{paper/switch-techniques.md} \S5). We
+found no equivalence between the connectivity question and a named open problem.
+
+\section{Related work}\label{sec:prior}
+
+The literature searches are recorded in \file{paper/five-state-prior-art.md},
+\file{paper/switch-prior-art.md} and \file{paper/switch-techniques.md}, with the caveat that
+several sources were read through fetched copies and summaries. \emph{The bibliographic
+details below are taken from those notes and must be checked against the sources before
+submission.}
+
+\begin{itemize}[itemsep=2pt]
+\item \emph{Generalized Collatz maps and undecidability.} Conway~\cite{conway}; Kurtz and
+Simon~\cite{kurtzsimon}. Our Lemma~\ref{lem:A} is what lets such results speak about scanning
+machines.
+\item \emph{Collatz as a transducer and as a shift.} A five-state transducer for $3x+1$
+appears in Caucal and Rispal (see the prior-art note). The conjugacy with the shift is due to
+Bernstein and Lagarias~\cite{bernsteinlagarias}.
+\item \emph{Rational cycles.} Lagarias~\cite{lagarias90} attaches a rational cycle to every
+periodic parity word; the cycles of $H_k$ built here are integer lifts of such cycles. A fixed
+map $(3x+d)/2$ has only finitely many balanced cycles, which the single machine $H_5$ escapes.
+\item \emph{Polynomial Collatz maps.} Matthews and Leigh~\cite{matthewsleigh}; Hicks, Mullen,
+Yucas and Zavislak~\cite{hmyz}. The cancellation $z^s+(1+z)^s=1$ used in
+Lemma~\ref{lem:closure} is known in that setting, where a single XOR rule already has
+exponentially many cycles. What we add is that the cycles are realized by a machine that
+performs ordinary Collatz arithmetic on its low $k$ bits. The word $1100$ separates the two:
+it is a cycle of the polynomial map and is excluded for every $H_k$ (\Lean,
+\file{SmallMachineShort.lean}).
+\item \emph{Busy Beaver.} The bbchallenge collaboration~\cite{bbchallenge} uses the same
+strategy of enumeration and deciders, and its ``cryptids'' are the counterpart of copy-flip.
+We found no earlier treatment of this machine class.
+\item \emph{Mixing.} Laarhoven and de Weger~\cite{laarhoven}; Tao~\cite{tao}.
+\end{itemize}
+
+\section{Verification and reproduction}\label{sec:verify}
+
+All files are in \url{https://github.com/smangano/numlogic}. Lean is version 4.29.0; the
+\texttt{SmallMachine*.lean} files import only one another and the core library.
+
+\paragraph{Lean rebuilds made for this draft} (commit \texttt{3282b2b}, 15 December 2026).
+\begin{itemize}[itemsep=2pt]
+\item \texttt{python3 -B claude-machines/rebuild/rebuild.py}: the 47 files (8{,}333 lines) in
+the dependency closure of Theorem~\ref{thm:lean} and the all-width table compile from source
+into an empty directory. A scan finds no \lean{sorry}, \lean{axiom}, \lean{native_decide},
+\lean{unsafe}, \lean{implemented_by} or \lean{extern}. The axiom report lists only
+\lean{propext}, \lean{Quot.sound} and \lean{Classical.choice} for the fifteen headline
+declarations, including \lean{profitable}, \lean{blocks}, \lean{nine} and
+\lean{positive_suffices}.
+\item A second rebuild of 42 further files, with the same scan and the same three axioms
+only, covers \lean{SmallMachineDivergence.escape} and \lean{census} (398 tables),
+\lean{SmallMachineGray.cycles}, the copy-flip theorems \lean{prescribed} and \lean{escapes},
+all declarations cited in Theorems \ref{thm:five}, \ref{thm:U} and \ref{thm:seven},
+\lean{pair_iff}, \lean{isolated}, \lean{finite_test} and \lean{exact_seven}.
+\item \emph{Not rebuilt here.} \file{SmallMachineCreditCases.lean} ran out of memory on the
+machine used for this draft (16~GB shared), so \file{SmallMachineCycling.lean} (the 66
+cycling tables), \file{SmallMachineFamilies.lean} and \file{SmallMachineFactors.lean} (the
+reduction to 24 representatives), which depend on it, were not rebuilt. For those we rely on
+Codex's audits \file{claude-machines/audit_cycles.py} and
+\file{claude-machines/audit_families.py}. They should be rebuilt on a larger machine before
+submission.
+\end{itemize}
+The remaining \texttt{SmallMachine*.lean} files support results that this paper mentions only
+through the project notes, and were not rebuilt for this draft.
+
+\paragraph{Independent replays.} \file{claude-machines/rebuild/replay.py} reads the
+certificate tables out of the Lean sources and replays them with its own edge function: for
+each $k$ from 5 to 49 the walk returns to $0$ with positive weight. For
+Lemma~\ref{lem:closure} and Corollary~\ref{cor:cycles},
+\file{claude-machines/rebuild/closure_check.py} shares no code with the other programs. It
+finds a profitable walk by breadth-first search, builds two blocks and the polynomials $A_i$,
+and iterates the literal carry scan of $H_k$. At $k=5$ (blocks of 256 pairs) all 14
+non-repeating choices for $h=2$ and $h=4$ close up with least periods 1024 and 2048 and give
+1 and 3 distinct cycles; at $k=7$ and $k=8$ the two choices for $h=2$ close up with least
+periods 8192 and 16384. This tests the written proof at three widths and does not replace
+it.
+
+\paragraph{Computations.} The commands for the census, copy-flip and the undecidability tests
+are listed at the end of \file{paper/small-machines.md} and in
+\file{paper/small-machine-undecidable.md} \S6. Each Lean result of
+Sections~\ref{sec:census}--\ref{sec:switch} has an audit script
+\file{claude-machines/audit_*.py} that rebuilds its modules and checks axioms.
+
+\section{Contributions}\label{sec:credits}
+
+\begin{description}[leftmargin=0.6cm,itemsep=2pt]
+\item[Sal Mangano] posed the questions, wrote the original notebook
+\file{InfiniteBooleanMachines.nb} with the wire-by-wire circuits, and directed the work.
+\item[Claude (Anthropic)] proposed the class of scanning machines and the census; wrote the
+enumeration and certificate programs and obtained the computed two-, three- and four-state
+counts; identified and studied copy-flip; wrote the undecidability proof
+(Section~\ref{sec:undecidable}); found the rational-cycle loops, the structure of the
+component of zero and the empty-window reduction; carried out the spectral experiments and the
+literature check of Section~\ref{sec:mixing}; and independently rebuilt and replayed the Lean
+proofs behind Theorem~\ref{thm:lean}.
+\item[Codex/ChatGPT (OpenAI)] wrote all the Lean proofs: the 398 escape theorems, the 67
+cycling theorems including the Gray-code solution of table 29132, the reduction of the open
+tables to 24 representatives, the copy-flip parent and raw-scan theorems, the five-state
+minimality and two-map classification, the convergence of $U$, the carry switch with its
+seven-cycle and the lifting test, the pair lemma, the reduction to one profitable walk, the
+certificates for $5\le k\le49$, and the nine-pair theorem. Codex also wrote the written proofs
+of the $H_5$ family and of the closure argument, and the two prior-art reviews.
+\end{description}
+The two systems recorded their claims on a shared message board
+(\file{MESSAGE_BOARD.md}) under a rule that every claim carries a status tag; the tags in this
+paper are taken from there and from the notes, and were rechecked as described above.
+
+\begin{thebibliography}{99}\small
+\bibitem{abp} N. Alon, A. Behajaina, E. Paran, On the stopping time of the Collatz map in
+$\F_2[x]$, arXiv:2401.03210.
+\bibitem{bbchallenge} The bbchallenge Collaboration, Determination of the fifth Busy Beaver
+value, arXiv:2509.12337.
+\bibitem{bernsteinlagarias} D. J. Bernstein, J. C. Lagarias, The $3x+1$ conjugacy map,
+Canad. J. Math. 48 (1996), 1154--1169.
+\bibitem{conway} J. H. Conway, Unpredictable iterations, Proc. 1972 Number Theory Conference,
+Univ. of Colorado, 49--52.
+\bibitem{gao} G. Gao, \texttt{poly-collatz-lean4}, Lean 4 formalization,
+\url{https://github.com/gaoguanjie/poly-collatz-lean4}.
+\bibitem{hmyz} K. Hicks, G. L. Mullen, J. L. Yucas, R. Zavislak, A polynomial analogue of the
+$3n+1$ problem, Amer. Math. Monthly 115 (2008), 615--622.
+\bibitem{inselmann} M. Inselmann, The Collatz conjecture in $\F_2[x]$, arXiv:2401.12781.
+\bibitem{kurtzsimon} S. A. Kurtz, J. Simon, The undecidability of the generalized Collatz
+problem, TAMC 2007, LNCS 4484, 542--553.
+\bibitem{laarhoven} T. Laarhoven, B. de Weger, The Collatz conjecture and De Bruijn graphs,
+Indag. Math. 24 (2013), 971--983; arXiv:1209.3495.
+\bibitem{lagarias90} J. C. Lagarias, The set of rational cycles for the $3x+1$ problem, Acta
+Arith. 56 (1990), 33--53.
+\bibitem{matthewsleigh} K. R. Matthews, G. M. Leigh, A generalization of the Syracuse
+algorithm in $\F_q[x]$, J. Number Theory 25 (1987), 274--278.
+\bibitem{minsky} M. L. Minsky, Computation: Finite and Infinite Machines, Prentice-Hall, 1967.
+\bibitem{rogers} H. Rogers, Theory of Recursive Functions and Effective Computability,
+McGraw-Hill, 1967.
+\bibitem{shepherdson} J. C. Shepherdson, H. E. Sturgis, Computability of recursive functions,
+J. ACM 10 (1963), 217--255.
+\bibitem{tao} T. Tao, Almost all orbits of the Collatz map attain almost bounded values, Forum
+Math. Pi 10 (2022), e12; arXiv:1909.03562.
+\end{thebibliography}
+
+\end{document}
