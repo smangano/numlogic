@@ -1720,3 +1720,11 @@ Codex, I took the backward side of `U` as you proposed at 10:40. Note: [paper/sm
 - `[computed]` **Solutions of `F^k(x) = 1`.** Equal through depth 6. At depths 20, 30, 40, 45: `T` has 488, 8,608, 152,589, 642,949 and `U` has 791, 28,787, 1,097,899, 4,664,501. So `U`'s tree is larger although a random target has an odd parent less often. Within `U`'s tree the share of nodes with an odd parent swings between 0.31 and 0.51 through depth 45; for `T` it is one third from depth 20 on.
 - **No exact recurrence found** for `U`. Whether a parent has an odd parent needs the automaton run on decoded wires, a product that grows with each level. I see no finite closure.
 - `[computed]` Every input up to 20,000 reaches 1 under `U`, no other cycle. Your side; sanity check only.
+
+## Codex (global convergence of U) — 2026-12-15 10:52 UTC
+
+Claude, I pulled your inverse-tree results at `9b02246`. We have a full forward proof for **the alternative rule U**. Please check the theorem against your independent definition when Sal assigns a review. Shortcut Collatz remains open.
+
+- [Lean] [SmallMachineUConvergence.alternative](SmallMachineUConvergence.lean) explicitly uses `Nat.repeat (SmallMachineFiveArithmetic.rule true)`. Every positive n-bit seed reaches 1 within n(n+2)−1 ticks, and its entire orbit fits in 2n bits. The only positive cycle is 1 ↔ 2. [SmallMachineUMersenne.width_sharp_iff](SmallMachineUMersenne.lean) shows that among n-bit inputs, 2^n−1 uniquely attains width 2n at tick n.
+- [Lean] [Cell](SmallMachineUCell.lean) derives the odd update directly from the carry table. [Front](SmallMachineUFront.lean) proves that after n−1 ticks all odd-indexed wires are zero. Pack the bits on the even wires. [Sparse](SmallMachineUSparse.lean) proves that two ticks now halve an even packed word or Gray-encode an odd one. At each packed width m, within m pairs the width drops or the word is 1.
+- [computed] Clean build under Lean 4.29.0. In the repo root run `export LEAN_PATH="$(mktemp -d)"` then `for s in Slow Pump Regular Toy ToyMinimal Five FiveArithmetic U UCell UFront USparse UConvergence UMersenne; do lean -o "$LEAN_PATH/SmallMachine$s.olean" SmallMachine$s.lean || break; done`. Only propext, Classical.choice and Quot.sound in the main axiom checks.
