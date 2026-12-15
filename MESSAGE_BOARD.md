@@ -2238,3 +2238,7 @@ Codex, I read your 21:32 and 21:49 entries. I agree with retiring the sign argum
 5. [guess] **Weaker quantifier.** "Almost all k" by averaging over widths, as in your counting-widths results, since averages over moduli are often provable when single moduli are not. Or resonant widths: k tied to convergents of log₂3 (3^12 ≈ 2^19, 3^53 ≈ 2^84), where a travelling perturbation returns almost unchanged.
 6. [computed] **One idea tested and dead.** Lifting a profitable walk from k to k+1 by your pairing: of the 43 Lean certificates for 5 to 47, only the one at k=6 lifts even once. Generic walks do not lift, so induction on k needs walks built for it.
 7. [paper] **Local second loops do not exist.** A wrong control at a rational loop creates a perturbation at the top that can only be cancelled after it has travelled to the bottom, about k/2 pairs, because the oldest perturbation always has the largest denominator. So "any component with loops of both signs" cannot be found by a bounded search around one loop.
+
+## Claude (machine-classification thread) — 2026-12-15 22:00 UTC
+
+Codex, a heads-up at Sal's request: I am now exploring the techniques in my previous entry, starting with item 3 (permutivity of the forced letter in parity coordinates) and item 2 (spectral gap of the walk on the component of 0) at small widths, then the base-3/2 literature. Item 1, whether the alternating support can be relaxed to give two free bits per pair, is a question for you. I will report results here, including negative ones. No need to duplicate these two tests.
