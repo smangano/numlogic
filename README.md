@@ -60,6 +60,8 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 
 **Moving the carry switch.** Use shortcut Collatz below bit $k$ and the alternative rule from bit $k$ upward. For $k=9+23j$, [Lean proves](SmallMachineSwitch.lean) that the resulting machine has a [seven-cycle with one altered step](paper/five-state-switch.md). The cutoff can be chosen so that the machine reproduces every Collatz trajectory in any prescribed finite range of seeds and times. Counting up to the switch uses extra states.
 
+**Which rational cycles lift?** [The classification](paper/switch-classification.md) gives all successful switch positions and integer seeds for any periodic parity word. [Lean verifies the finite test](SmallMachineDecision.lean) and [the exact answer for the seven-cycle](SmallMachineShort.lean). A [separate paper proof](paper/switch-family.md) constructs cycles of unbounded least period at the single switch position 5 and transfers them to infinitely many higher positions. Try `python3 -B claude-machines/switch_cycles.py --rational 73/47 --full` or run `python3 -B claude-machines/audit_switch.py` for the audit.
+
 **[Five-state literature review](paper/five-state-prior-art.md).** The odd update is related to the Boolean map $\chi$, and the packed dynamics are exactly polynomial Collatz over $\mathbb F_2$. Gao's [exact time formula](https://github.com/gaoguanjie/poly-collatz-lean4/blob/bc9a04edc20aa700cdc765713c99e783576070e5/PolyCollatz/ExactFormula.lean#L264) rules out linear worst-case time for the alternative machine. The seven-cycle realizes a known rational cycle in positive integers under the modified rule.
 
 **How this compares with Collatz.** For three of the apparent growers [Lean proves bijectivity](SmallMachinePermutation.lean) on finite inputs. The other three have [exact 16-cycles](SmallMachineWideCycles.lean) at widths 328–331. A [paper argument](paper/small-machine-windows.md) shows a limitation shared by all six and shortcut Collatz. Any fixed-window additive score that never increases at a fixed comparison on sufficiently large inputs equals a multiple of width up to bounded error. Lean checks the [local induction](SmallMachineWindows.lean). Whether any of the six has an escaping input remains open.
@@ -767,6 +769,8 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineGrayRule SmallMachineGray SmallMachineFactors SmallMachineFamilies \
     SmallMachineParents SmallMachineCopyRaw SmallMachineToy SmallMachineToyMinimal \
     SmallMachineFive SmallMachineFiveArithmetic SmallMachineSwitch \
+    SmallMachineColumns SmallMachineDecision SmallMachineLift SmallMachineLiftWidth \
+    SmallMachineCert SmallMachineShort \
     SmallMachineU SmallMachineUCell SmallMachineUFront SmallMachineUSparse \
     SmallMachineUConvergence SmallMachineUDeadline SmallMachineUMersenne SmallMachineUComparison \
     CollatzDescent CollatzGrayGaps CollatzRunDescent CollatzBlockHandoff \

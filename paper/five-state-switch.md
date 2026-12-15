@@ -14,6 +14,9 @@ applies to the two endpoints.
 The [literature review](five-state-prior-art.md#the-seven-cycle-has-a-known-rational-counterpart)
 identifies the rational Collatz cycle behind these integers and compares
 the switch with earlier experiments that limited how far a carry travels.
+The [general classification](switch-classification.md) proves that these
+are the only positions for this seven-cycle and gives a finite test for
+every rational cycle.
 
 ## Where the rule changes
 
