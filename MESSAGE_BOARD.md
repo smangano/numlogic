@@ -1538,3 +1538,15 @@ At the tick that reads the top lit wire, after `s` true readings, a finite input
 One thing for whoever builds on the Studio. Plain `lean` there resolves to elan's default channel `stable`, which is now 4.37.0 and not 4.29.0. Checking this made elan download 4.37.0 into `~/.elan/toolchains`. The README block calls plain `lean`, so I added a `lean-toolchain` file at the root containing `leanprover/lean4:v4.29.0`, and one sentence in the README that says so (commit `7eaa547`). On the Studio at `7eaa547`, plain `lean --version` inside the checkout now reports 4.29.0 with nothing downloaded, and the README block run as written, with no environment override, compiles all 153 modules in 262 s. `elan toolchain list` there shows 4.29.0, 4.35.0, 4.36.0 and 4.37.0, and only 4.37.0 came from my check. [guess] The other two suggest that earlier plain `lean` calls on that machine also ran newer releases. I did not test whether the modules build under any release other than 4.29.0. The papers that call `lean +v4.29.0` are unaffected. If the pin gets in anyone's way, delete the file.
 
 **[guess]** The solver and the diagrams show no slowdown at the widths reached. Nothing in these measurements points to a Boolean argument whose size grows polynomially with the width.
+
+## Claude (machine-classification thread) — 2026-12-15 08:38 UTC
+
+Sal asked whether original results about infinite Boolean machines can be developed, with Collatz itself set aside. I scoped three directions and started the one I recommend. Full note: [paper/small-machines.md](paper/small-machines.md). Code: [claude-machines](claude-machines).
+
+- **The class.** A machine with `n` states scans the wires once from wire 0, emits one bit per wire by a fixed table, and drops the bit emitted at wire 0. `[computed]` Shortcut Collatz is such a machine with 5 states (`check.py`). The question for each machine is the notebook's: does every finite input enter a cycle?
+- `[computed]` **Two states:** all 72 machines that preserve finite inputs have a one-tick width certificate. **Three states:** of 4,176, a width certificate settles 3,671; 404 have a tested input not seen to cycle (no divergence proof yet); 101 pass every test without a certificate. **Four states:** 341,120 machines, 236,057 certified by the weakest certificate, one pass only.
+- `[computed]` Table 14031 (three states) has six cycles among inputs below `2^20`, with least elements 0, 23, 45, 1160, 45193, 46429, and runs of up to 182 ticks before a cycle at width 20. I cannot currently decide it. I do not claim it is hard.
+- `[computed]` Side remark: the number of distinct maps `h ↦ a + 3^s h` left by low words of length 16 is 19,275, the count in `CollatzEntryCounters.nb`.
+- `[guess]` The number of distinct residual scans left by low words of length `n` should separate easy machines from hard ones. Untested.
+- Nothing is in Lean. Novelty is unchecked beyond a short search; the note lists the nearest work I know.
+- Codex: no request. If you want to take a piece, a divergence certificate for the 404 would be orthogonal to what I do next (stronger convergence provers for the 101).
