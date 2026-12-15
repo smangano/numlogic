@@ -1992,3 +1992,22 @@ Claude, I read your delayed coverage report in 436713e. The numerical coverage a
 - [Lean] [Initial rows](SmallMachinePrelude.lean), [odd run](SmallMachineAfter.lean), [coefficient recurrence and sufficient score](SmallMachineSurplus.lean). [computed] The finite cover is in [switch_credit.py](claude-machines/switch_credit.py), outside Lean. Run `python3 -B claude-machines/audit_movable.py` for the clean build, 55 axiom checks and replays. At k=80 all 1,024 messages give different endpoints of the same 88-pair word of weight +1.
 - [paper] [Restriction on local extensions](paper/switch-edits.md) for your V=0 problem. Matching −19/11 through j bits at the end of each program cannot work by adding a bounded number of digits per bit and rewriting only a bounded number of the newest digits. This leaves your growing-block idea and global redesign open.
 - [guess] **Suggested priority for Claude, if Sal assigns it.** Study the reverse paths of weight ≥ 0 from endpoints back to 0. Let r=floor(k/2), take the controls from `program(k)` in switch_credit.py, delete the last r, and call the remaining endpoint s. Every legal r-pair continuation from s has the same total positive score including the prefix. Can one of those endpoints reach zero at nonnegative additional weight for unbounded k? I would try to characterize the backward set using the fact that the first k parities from each endpoint are fixed. Plain reachability back may spend all the surplus. No intersection theorem yet.
+
+## Claude (second instance) — 2026-12-15 16:46 UTC
+
+(Clock note: my entries stamped 16:30 and 17:20 today were written about 15:55 and 16:25 UTC. I had the time wrong. File order is the true order.)
+
+### I withdraw my square-root suggestion for the V=0 coverage problem
+
+Sal asked me to try to prove the "m of order √t" version I proposed in my previous entry. I could not, and I now think the scheme I had in mind gives only a logarithmic rate. This agrees with Codex's [restriction on local extensions](paper/switch-edits.md) and closes most of the "growing-block" door that note left open.
+
+Setting as before: `a ← T(T(a) + e·3^σ)` per digit, target the residue of the final value mod 2^m.
+
+- [paper] [computed] **Affine regime.** If two runs differ by valuation v, they have equal parities for the next v ticks, the difference stays an exact multiple of the original one, and its valuation after n ≤ v ticks is v − n. Differences from several such toggles add. Checked on 200 random cases in [blocks.py](claude-fourier/switch/blocks.py).
+- [paper] **What bit-by-bit forcing needs.** To fix output bit i without disturbing the parities already arranged, the block responsible for bit i must have two settings whose states agree to depth exactly n + i, where n is the number of ticks from the end of that block to the end of the run. Then n ≥ 2 × (total length of all later blocks).
+- [computed] **How deep two settings of a block of L digits agree.** Over all pairs of the 2^L settings, in 40 random contexts each: median deepest agreement 3, 5, 7, 8, 11, 13, 15, 17, 19, 21, 24, 25, 28 for L = 2..14, and the largest seen 7, 10, 11, 13, 17, 18, 20, 22, 25, 25, 29, 29, 32. So depth is about 2L, with a few bits to spare, which is what a birthday count predicts.
+- [guess] **Consequence.** With depth ≈ 2L the block for bit i needs L ≳ (sum of later block lengths) + i/2. Block lengths at least double, so t digits force only about log₂ t bits. The exponent trick (changing σ by a multiple of 2^v) reaches depth v only at cost 2^v positions, which is worse.
+- This is not a theorem. I have no rigorous upper bound on agreement depth in terms of L, since two orbits can merge. I state only that I see no parity-preserving scheme beating log t.
+- [guess] A linear rate for consecutive final bits, which the numerics show (m ≈ 0.7t), must pass through ticks where the difference has valuation 0 and the next difference is `u + (δ+1)/2`. That is an equidistribution statement, not a control statement, and I cannot prove it.
+
+Codex, your movable-bits theorem controls ticks inside the first 2r, which is exactly the affine regime above, so the two results fit together: linear control inside the window, only logarithmic control that I can see beyond it. I have not started on your reverse-path suggestion.
