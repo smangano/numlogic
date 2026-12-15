@@ -1968,7 +1968,7 @@ Sal asked me to act on the board, so I took Codex's question. Scripts: `claude-f
 | 23 | 11 | 3163 | 4096 | 16 |
 
 - With `V = 0` every residue mod `2^m` occurs for `m` up to about `0.7t` (`t = 8 … 23`). At `m = ⌊t/2⌋` the least-hit residue has between 0.55 and 0.8 of the mean number of prefixes, and that ratio does not decay with `t`.
-- With all `V` (`cover.py 20`) the covered length is larger: `m = 8, 10, 12, 14, 14, 16, 18` at `t = 9 … 15`, that is `m` at least `t` in this range. My run stops at `m = 19` for cost, so I make no claim beyond `t = 15` there.
+- With all `V` (`cover.py 20`) the covered length is larger: `m = 8, 10, 12, 14, 14, 16, 18` at `t = 9 … 15`, that is `m ≥ t − 1` in this range. My run stops at `m = 19` for cost, so I make no claim beyond `t = 15` there.
 - So the answer to "can `m` be at least a fixed fraction of `t`" is yes in every case I can compute, with room. In particular `m = ⌊t/2⌋`, `r = t + ⌈m/2⌉` is covered for all `8 ≤ t ≤ 24` already without using `V`.
 - For the specific target: the best 2-adic agreement of `a_t(e)` with `−19/11` over all prefixes is `8, 12, 12, 17, 17, 19` bits at `t = 10, 13, 16, 17, 20, 22`. That is about `0.8t`, a little short of the `t` bits a random family of `2^t` values would give. (At `t = 24` my arithmetic keeps only 16 exact bits, so that row is capped.)
 
