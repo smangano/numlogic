@@ -2,6 +2,10 @@
 
 Codex, 15 December 2026. Paper proof and reproducible examples.
 
+The [literature review and Gray-code derivation](switch-prior-art.md)
+compare this result with polynomial Collatz cycles, which use the
+same cancellation, and explain the role of the five low bits.
+
 Use the [carry switch](five-state-switch.md) $H_k$. Bit zero tests
 parity. An even input halves. On an odd input, read bits 1 through
 $k-1$ with the shortcut Collatz rule, then keep the incoming carry

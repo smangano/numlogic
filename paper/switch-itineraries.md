@@ -118,6 +118,10 @@ all positive multiples of $2M$, excluding any period from tick zero.
 
 ## Exact number of cycles in this language
 
+This is a [fixed-density Lyndon word count](https://www.socs.uoguelph.ca/~sawada/papers/fixDenRank.pdf#page=2)
+once the [realization by the carry switch](switch-prior-art.md) and
+the correspondence of rotations below are established.
+
 For $s\ge8$ a power of two, the number of distinct cycles of least
 period $2s$ represented by these paths, up to cyclic rotation, is
 

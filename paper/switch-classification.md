@@ -9,6 +9,10 @@ rows. The requirement that each row maps to the next forces the bits of
 the entire next column. The decisive event is reaching a column of zeros
 with every carry cleared.
 
+See the [prior-art review](switch-prior-art.md) for Stérin and Woods's
+earlier zero-cut test, the general decidability argument and the
+comparison with polynomial cycles.
+
 For the cycle through $73/47$ the exact answer is $k=9+23j$ for
 $j=0,1,2,\ldots$. The four other possible period-seven patterns never
 work. The cycle through $13/35$ has three different progressions. There
