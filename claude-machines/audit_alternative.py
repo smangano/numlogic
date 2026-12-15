@@ -31,31 +31,29 @@ def require(condition, detail):
         raise RuntimeError(detail)
 
 
-def build():
+def build(modules=MODULES, theorems=THEOREMS,
+          imports=('UDeadline', 'UMersenne', 'UComparison')):
     with tempfile.TemporaryDirectory() as directory:
         env = dict(os.environ, LEAN_PATH=directory)
-        for suffix in MODULES:
+        for suffix in modules:
             module = 'SmallMachine' + suffix
             print('Checking', module, flush=True)
             subprocess.run(['lean', '-o', Path(directory) / (module + '.olean'),
                             module + '.lean'], env=env, cwd=ROOT, check=True)
-        query = """import SmallMachineUDeadline
-import SmallMachineUMersenne
-import SmallMachineUComparison
-"""
-        query += ''.join('#print axioms ' + theorem + '\n' for theorem in THEOREMS)
+        query = ''.join('import SmallMachine' + suffix + '\n' for suffix in imports)
+        query += ''.join('#print axioms ' + theorem + '\n' for theorem in theorems)
         result = subprocess.run(['lean', '--stdin'], input=query, cwd=ROOT, env=env,
                                 capture_output=True, text=True)
         require(result.returncode == 0, result.stdout + result.stderr)
         reports = result.stdout.splitlines()
-        require(len(reports) == len(THEOREMS), result.stdout)
-        for name, line in zip(THEOREMS, reports):
+        require(len(reports) == len(theorems), result.stdout)
+        for name, line in zip(theorems, reports):
             prefix = f"'{name}' depends on axioms: ["
             require(line == f"'{name}' does not depend on any axioms" or
                     (line.startswith(prefix) and line.endswith(']') and
                      set(line[len(prefix):-1].split(', ')) <=
                      {'propext', 'Classical.choice', 'Quot.sound'}), line)
-        print(len(THEOREMS), 'theorems passed the axiom check.')
+        print(len(theorems), 'theorems passed the axiom check.')
 
 
 def cell(x):
