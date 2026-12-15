@@ -106,15 +106,40 @@ For period 12 the count is still 14 when 2048 wires are computed. No cycle has a
 
 `[computed]` The big cycles do not attract typical inputs. Of 120 random inputs of 100 to 300 wires, all ended in the four small cycles (33 at 0, 66 and 7 at the two 3-cycles, 14 at the 18-cycle), after at most 4113 ticks.
 
-**What I could not do.** I found no family of inputs that climbs without bound: powers of two, all-true words and a dozen periodic patterns all climb by at most 9 wires at widths up to 384. Exhaustively the best climb is 13 wires at width 21. So I cannot yet prove that no width certificate exists.
+**Climbing.** See Section 4b.
 
 **Where this leaves the question.** Every finite input below $2^{21}$ cycles, and random wide inputs do too. Whether all do is open, and the machine has the three features that make Collatz resist: it is conjugate to the shift, its typical orbit shrinks by a drift argument that says nothing about exceptional orbits, and the quantity that decides shrinking is not a finite-state function of the low wires. Unlike Collatz it has many sporadic large cycles, which rules out any proof that would show "all orbits fall below a fixed bound".
+
+## 4b. How far can an input climb?
+
+Sal asked for a proof of the growing family that rules out all width certificates. **There is no such family of the simple kind I had assumed, and I could not prove that the climb is unbounded. What I can prove rules out every width certificate with $j+k\le31$, for inputs of every width.** Scripts: `excess.c`.
+
+**What a climb rules out.** `[paper]` If the certificate $(j,k,w_0)$ of Section 2 holds, then an input of width at least $w_0$ never rises more than $j+k-1$ wires above its starting width: its width at tick $j$ is at most $j$ more, the widths at ticks $j, j+k, j+2k,\dots$ never increase, and between them it gains at most one wire per tick. So one input of width at least $w_0$ that climbs $c$ wires refutes every certificate with $j+k\le c$ and that $w_0$.
+
+**Blocks.** `[paper]` Two false wires in a row put the scan in the copy state whatever came before. So lit stretches separated by at least two false wires do not influence each other during a tick. In particular, for a word $B$ with $h$ false wires below it,
+
+$$F^t(B\cdot 2^h)=G^t(B)\cdot 2^{h-t}\qquad(t\le h),$$
+
+where $G$ is the scan without the drop. The low lit wire of a block never moves under $G$, and $G$ is a permutation of the finite words (its inverse scan also preserves finite inputs). `[computed]` Checked for $B<2^{10}$, $h\le 40$ as part of the witness check below.
+
+**A witness at every width.** `[computed]` $B=4496667$ (23 wires). $G^{190}(B)$ has 244 wires, which is $23+190+31$. So for every $h\ge190$ the input $B\cdot2^h$ climbs 31 wires above its own width, at tick 190. Checked directly with $F$ for $h=190, 200, 500$. With the first paragraph: **no width certificate with $j+k\le31$ exists, for any $w_0$.** A stack of 31 tables has $3^{31}$ states, so this also shows that the certificate search could never have succeeded in practice.
+
+**No four growing ticks in a row.** `[paper]` After a growing tick the top wires are `111`, the lowest of them read in the copy state. A second growing tick needs the copy state at that wire again and leaves `10111` (low wire first). A third needs the first of these five flipped, and leaves `0010111`. A fourth would need the copy state at the fifth of the seven wires, which requires the third to be flipped, which requires the second or the first to have been lit and copied. Both are false. `[computed]` The longest run is 3 for every nonzero input below $2^{26}$. So an orbit gains at most one wire per four ticks, and a climb of $c$ wires takes at least $4c-2$ ticks.
+
+**Why there is no simple family.** `[computed]`
+
+- No block below $2^{18}$ has a width that grows by a fixed amount every $p$ ticks, for any $p\le60$, over ticks 200 to 400.
+- The best climbers are not special in the long run. $B=4496667$ is 23 wires above the break-even line at tick 200 and 200 below it at tick 1600. Every block I followed ends up losing about 0.15 wires per tick, the same drift as random inputs.
+- The largest climb found grows with the size of the block searched: 16, 20, 22, 24, 25, 31 for blocks of 14, 15, 18, 20, 21, 23 wires. This is what rare runs of luck in a random walk with negative drift look like.
+- The wires below a point reach the wires above it only through the scan state at that point, once per tick. A body of $m$ wires can deliver only 137 different state sequences at $m=12$ out of $3^{12}$, growing by a factor near 1.47 per wire. So the top cannot be steered freely by choosing the wires below, which is how long growth is forced in Collatz (by choosing the parity sequence).
+
+**Status.** That the climb is unbounded is `[guess]`, supported by the growth of the records. A proof would have to produce rare events of a deterministic system without a handle like the parity sequence, and I do not have one. The same missing handle is what a proof of "every input cycles" would need in the other direction.
 
 ## 5. What "hard" can be proved to mean
 
 No theorem can say that one fixed machine is hard. Three weaker statements can be made precise, and they are the ones the Busy Beaver community uses.
 
-1. **It survives every decider.** `[computed]` The copy-flip machines have no width certificate among those tried ($j+k\le8$), and their orbits climb further above the start as the width grows (8 wires at width 12, 13 at width 21). `[guess]` So no width certificate of any size exists, as for Collatz, where the all-true inputs show it. I have not exhibited the growing family.
+1. **It survives every decider.** `[paper]` `[computed]` Copy-flip has no width certificate with $j+k\le31$ (Section 4b). `[guess]` None of any size, as for Collatz, where the all-true inputs show it.
 2. **It has the statistics of a known hard problem.** Shown above for the drift. It is evidence and not proof.
 3. **A known open problem reduces to it.** This is the only real hardness proof for a single machine. I have none for copy-flip. `[paper]` It cannot come from arithmetic below five states: a conditional affine map with a shrinking branch needs a start state, a copy state for the halving branch, and carry states for the multiplier, and $3x+c$ already needs three carry states. So shortcut Collatz and its relatives $(3x+c)/2$ are the smallest arithmetic machines with a cycle question, and anything hard below five states is a new kind of problem. This is an argument about one way of building machines, not a classification.
 
@@ -133,7 +158,7 @@ No theorem can say that one fixed machine is hard. Three weaker statements can b
 
 ## 7. Next steps
 
-1. Prove the growing family that rules out all width certificates for copy-flip.
+1. Prove that the climb of copy-flip is unbounded (Section 4b explains why no simple family does it).
 2. A closed-pattern prover, to clear the drift −1 holdouts and the structured cycle families.
 3. Counter and nested-pumping provers for the 70 growers.
 4. Decide the two zero-drift machines, by testing far wider inputs first.
@@ -144,7 +169,7 @@ No theorem can say that one fixed machine is hard. Three weaker statements can b
 
 ```sh
 cd claude-machines
-gcc -O2 -o zoo zoo.c && gcc -O2 -o deep deep.c
+gcc -O2 -o zoo zoo.c && gcc -O2 -o deep deep.c && gcc -O2 -o cycles cycles.c && gcc -O2 -o excess excess.c
 ./zoo 2 8 && ./zoo 3 8 list > z3.txt      # table rows 2 and 3, 7 s
 python3 prove.py 3 z3.txt 3 4 > p3.txt    # stronger certificates, 8 s
 python3 check.py 3 p3.txt                 # brute-force check, Collatz table
@@ -153,5 +178,7 @@ python3 diverge.py 3 z3.txt > d3.txt      # pumping certificates, 2 min
 python3 grow.py 3 d3.txt 7 > g3.txt       # uniform growth certificates
 gcc -O2 -o resid resid.c && awk '$2=="None"{print $1}' p3.txt | ./resid 3 12   # leftover counts, 3 min
 ./deep 3 1494 21                          # 1 min
+./cycles 3 1494 21 > cyc1494.txt          # all cycles to period 21, 4 min
+./excess 23                               # best climbing blocks, 100 s
 ./zoo 4 6                                 # about 25 minutes
 ```
