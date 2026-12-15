@@ -2,6 +2,12 @@
 
 Research on the binary structure of Collatz iteration. The Mathematica notebooks develop Boolean formulas for fixed-width transitions and explore what happens when another input bit is added. The Lean modules formalize parity lifting, finite descent and merger certificates, and obstructions to bounded merger searches. The Wolfram Language, Python and C++ programs reproduce exact-arithmetic experiments.
 
+**Final paper · [Collatz after the last input bit (PDF)](output/pdf/collatz-after-the-last-bit.pdf)**
+
+What can happen after a Collatz machine has read the last nonzero input bit? The paper summarizes the Lean proofs, gives written arguments for a sharp first-descent threshold for most completions and a limitation on finite-state scores, and explains why the zero extension of a particular seed remains unresolved. [LaTeX source](paper/collatz-after-the-last-bit.tex) · [Reproduction script](paper/check-final.py)
+
+Run `python3 paper/check-final.py` from the repository root for the numerical examples, a clean build of the selected Lean modules and an axiom check of 25 declarations. Use `--examples-only` to skip Lean. Build the PDF with `tectonic --outdir output/pdf paper/collatz-after-the-last-bit.tex`.
+
 For an illustrated history of the project, from the first Mathematica experiments to the five-row criterion, see [From Binary Digits to Five Pascal Rows (PDF)](output/pdf/collatz-research-history.pdf). It includes worked examples, a glossary, and references to prior research.
 
 The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)/2$ on odd inputs. One shortcut step combines an ordinary odd step with its forced division by two. Some notebooks use other clocks or compress longer runs of even steps, so check the local map before comparing stopping times. The Collatz conjecture remains open. Notebook titles containing “proof” refer to exploratory arguments, conjectures, or claims at particular widths.

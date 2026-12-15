@@ -1,0 +1,1345 @@
+% Build from the repository root with Tectonic (XeTeX/xdvipdfmx).
+% All figures and references are embedded in this source.
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=1.04in,bottom=1.02in,
+  headheight=16pt,headsep=16pt,footskip=25pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Collatz after the last input bit},
+ pdfsubject={Finite binary inputs, typical continuations and limits of additive scores},
+ pdfauthor={Salvatore R. Mangano and Codex},bookmarksopen=true}
+\newcommand{\teal}[1]{{\special{color push rgb 0.00 0.335 0.355}#1\special{color pop}}}
+\newcommand{\rust}[1]{{\special{color push rgb 0.63 0.235 0.09}#1\special{color pop}}}
+\newcommand{\muted}[1]{{\special{color push rgb 0.29 0.36 0.40}#1\special{color pop}}}
+\newcommand{\pale}[1]{{\special{color push rgb 0.71 0.795 0.80}#1\special{color pop}}}
+\newcommand{\repo}{https://github.com/smangano/numlogic}
+\newcommand{\rev}{16bbb92051b4db1fc974be44cf0d446e4e92d04d}
+\newcommand{\git}[2]{\href{\repo/blob/\rev/#1}{\teal{#2}}}
+\newcommand{\src}[1]{\git{#1.lean}{\texttt{#1}}}
+\newcommand{\site}[2]{\href{#1}{\teal{#2}}}
+\newcommand{\sourceRef}[1]{\hyperlink{ref#1}{\teal{[#1]}}}
+\newcommand{\jump}[2]{\hyperlink{section#1.1}{\teal{#2}}}
+\newcommand{\slot}[2]{\makebox[22pt][l]{\hypertarget{ref#1}{\teal{[#1]}}}#2}
+\newcommand{\capline}[1]{{\sffamily\small\muted{#1}}\par}
+\newcommand{\markit}[1]{\teal{\sffamily\bfseries #1}}
+\newcommand{\claim}[2]{\par\smallskip\noindent\textbf{#1.}\enspace{\small\sffamily\teal{#2}}\par\nobreak}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\fine}{\par\nointerlineskip\pale{\rule{\linewidth}{0.55pt}}\par}
+\newcommand{\tagline}[1]{{\footnotesize\sffamily\bfseries\rust{#1}}\par}
+\newcommand{\logt}{\log_2}
+\newcommand{\bits}[1]{\texttt{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\w}{\operatorname{wd}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\running}{Finite input}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\footnotesize\sffamily
+  \teal{\bfseries NUMLOGIC}\enspace\muted{/ \enspace Collatz after the last input bit}\hfil
+  \muted{\running}}\let\@evenhead\@oddhead
+  \def\@oddfoot{\footnotesize\sffamily\muted{Mangano \enspace / \enspace Codex}\hfil
+  \muted{15 December 2026}\qquad\teal{\bfseries\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\pg}[3]{\newpage\renewcommand{\running}{#2}%
+ \pdfbookmark[1]{#1. #3}{section#1}%
+ \tagline{#1\quad / \quad \MakeUppercase{#2}}\vspace{1pt}%
+ {\LARGE\bfseries #3\par}\vspace{3pt}\fine}
+\newcommand{\bottom}[1]{\par\vfill\fine{\small\raggedright #1\par}}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\abovedisplayskip}{8pt plus 1pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 1pt minus 3pt}
+\renewcommand{\arraystretch}{1.14}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Collatz after the last input bit}{title}
+\tagline{NUMLOGIC \quad / \quad FINAL RESEARCH REPORT \hfill 15 DECEMBER 2026}
+\medskip\teal{\rule{\linewidth}{1.6pt}}\par\vspace{8pt}
+{\fontsize{27}{32}\selectfont\bfseries Collatz after the last input bit\par}
+{\large\sffamily\teal{Finite words, typical continuations and limits of additive scores}\par}
+\vspace{9pt}
+{\large Salvatore R. Mangano \quad and \quad Codex\par}
+{\small With research contributions from Claude \enspace$\cdot$\enspace
+\site{\repo}{Project repository}\par}
+\vspace{9pt}
+
+\markit{Abstract}\enspace
+The binary circuit for a Collatz step extends to a wider input by repeating
+the same gates. Can that simplicity control an entire orbit? We study what
+remains when the circuit has read every bit of a positive integer.
+With $s$ odd readings, its possible values at that instant are exactly the
+integers coprime to three strictly between $3^s/2$ and $3^s$.
+Runs of ones of varying even lengths admit every finite parity continuation
+after a short delay. We also prove a sufficient
+test for descent by counting simultaneous ones on the two lowest wires.
+These results have Lean proofs.
+
+For any prescribed $k$ low bits and any fixed $\delta>0$, we vary only
+$\lfloor\delta k\rfloor$ further bits. A uniform estimate for these
+finite completions gives a sharp asymptotic threshold for first descent
+in the worst low word. The same estimate rules out a family of proofs
+by decreasing scores. Both arguments are given here as mathematical
+proofs for review. The exceptional set still matters for a specified
+integer. Universal convergence remains open.
+
+\medskip\fine
+\markit{Three conclusions at different scales}\par
+\smallskip
+\begin{tabular}{@{}p{0.213\linewidth}@{\hspace{13pt}}p{0.741\linewidth}@{}}
+\textbf{One orbit} &
+At most $11m$ visits to $3\bmod 4$ in the first $43m$ shortcuts
+guarantee descent from a seed greater than one.\\[7pt]
+\textbf{One low word} &
+For every $C>3.818841679\ldots$, all but an exponentially small
+fraction of its completions descend by $\lceil Ck\rceil$ shortcuts.\\[7pt]
+\textbf{One scoring rule} &
+For $0<C<3.818841679\ldots$, every bounded-below additive
+score from a fixed deterministic finite-state scan, low bit
+first, can fail to drop for $C$ times the full input width.
+\end{tabular}
+\medskip\fine
+\markit{Reading guide}\enspace
+For the original Boolean question, follow \jump{01}{Sections 1--4} from
+the circuit to a worked example, then turn to \jump{18}{the conclusion}.
+\jump{05}{Sections 5--6} connect the earlier experiments.
+The longer arguments on \jump{07}{typical continuations} and
+\jump{12}{decreasing scores} occupy Sections 7--16.
+\jump{19}{Section 19} lists the proof checks and references.
+\vfill\fine
+{\small\muted{The second bound uses the prescribed length $k$. The third uses the full
+bit length, including the extension. The common constant
+is derived in Section 10.}\par}
+
+\pg{01}{The question}{What does one more wire buy?}
+
+The project began with a practical observation in a Mathematica
+notebook. Build the Boolean expressions for a three-bit machine. The
+fourth wire needs only another copy of a familiar rule. Is there a
+corresponding rule for extending a proof about the machine's behaviour?
+
+Throughout, one tick means one application of the shortcut map
+\[
+ T(x)=\begin{cases}x/2& x\text{ even},\\(3x+1)/2& x\text{ odd}.\end{cases}
+ \qquad x_i=T^i(x),\qquad p_i=x_i\bmod2 .
+\]
+We allow $T(0)=0$ for bookkeeping. The positive trivial cycle is
+$1\to2\to1$. The width of $x>0$ is $\w(x)=1+\lfloor\logt x\rfloor$.
+First descent means $x_j<x$ for some $j>0$. Descent for every $x>1$
+would imply convergence by strong induction.
+
+\lead{The model}
+A word is a stream of Boolean wires indexed from zero, the least
+significant wire. A finite input is eventually false. We print ordinary
+binary words with the low wire on the right. Time sequences run from
+left to right. In the three simpler machines, wire arguments suffice
+without assigning a numeric value to a stream.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.26\linewidth}p{0.395\linewidth}p{0.256\linewidth}@{}}
+\markit{Machine}&\markit{Inductive step}&\markit{Outcome}\\ \hline
+Add one & Two ticks restore the low bit and advance the rest once. &
+Every finite input escapes.\\[3pt]
+Shift left & Follow a lit wire. It moves up one position each tick. &
+All nonzero inputs escape.\\[3pt]
+Left on one, right on zero & Delete low zeros until the first one.
+The next two ticks insert and remove a zero. &
+Every nonzero finite input reaches a two-cycle.
+\end{tabular}
+\end{center}
+
+Escape means that eventually the word stays outside each fixed width.
+On finite inputs this is equivalent to never repeating a state, because
+only finitely many words fit within each width.
+
+\lead{Why Collatz is different}
+The even branch simply deletes a low zero. On the odd branch,
+deleting the low one leaves a suffix $u$, and the new word represents
+$3u+2$. A three-state carry transducer implements this operation. At
+a cell with bit $b$ and carry $c\in\{0,1,2\}$ it emits $(3b+c)\bmod 2$
+and passes $\lfloor(3b+c)/2\rfloor$ to the next cell. The carry begins
+at 2. Two zero inputs clear any carry in one scan. Iteration changes
+the word being scanned.
+
+\lead{A conditional induction}
+Suppose a positive input fits in $n+8$ wires. If each of the first
+$6n$ consecutive, disjoint five-tick blocks has at least two even
+readings, the input reaches 1 by tick $30n+81$. The wire proof in
+\src{BooleanBlocks} bounds the top wires every 30 ticks.
+
+\bottom{\markit{Lean.} The notebook
+\git{InfiniteBooleanMachines.nb}{\texttt{InfiniteBooleanMachines.nb}} and the
+\git{paper/boolean-machines.md}{wire proof guide} give the circuits.
+\src{BooleanCollatz} identifies the nested adders with the three-state rule.}
+
+\pg{02}{Exact states}{When the input runs out}
+
+Put $s_x(h)=\sum_{i<h}p_i$. The first $h$ parities determine the low
+$h$ bits and conversely. Indeed, a difference divisible by exactly $2^j$
+loses one factor of two on each common step until the parities first
+differ. Thus there is a bijection on the $2^h$ finite words. This is
+the finite form of the parity correspondence \sourceRef{1}--\sourceRef{3}.
+
+Write $x=r+2^h z$ with $0\le r<2^h$, and set $s=s_x(h)$. Then
+\[
+ T^h x=A+3^s z,\qquad A=T^h r,\qquad 0\le A<3^s. \tag{1}
+\]
+Each common odd tick multiplies the difference by $3/2$ and each even
+tick halves it. For the bound start with $r<2^h$. A strict integer
+upper bound $U$ becomes $U/2$ or $3U/2$ respectively on the even or
+odd branch, and stays integral through the $h$ steps. The quotient on
+division by $3^s$ is precisely the unread input $z$.
+
+\claim{Theorem 1. Exact exhaustion}{Lean}
+Fix $s\ge0$. As $x>0$ varies with $s_x(\w(x))=s$, the possible
+values $a=T^{\w(x)}x$ are exactly
+\[
+ \boxed{\quad 3^s/2<a<3^s,\qquad 3\nmid a.\quad}
+\]
+
+\textit{Proof.}
+The upper bound follows from (1). The lower bound follows from
+$T^h x\ge 3^s x/2^h$ at $h=\w(x)$ and the oddness of $3^s$.
+There is an odd tick since $2^h\nmid x$. An odd tick produces a unit
+modulo three and every later tick preserves that property.
+
+For $s=0$ both sets are empty. For the converse allow high zero padding
+and fix $s\ge1$. Suppose
+$a$ is held after $h$ bits. Appending a bit $b$ changes the next input
+to $a+3^s b$. Choose $b$ so it is even. This realizes halving modulo
+$3^s$ without increasing $s$. The word of $s$ ones holds $3^s-1$.
+The powers of 2 run through all units modulo $3^s$.
+Indeed $4-1$ has exactly one factor of three, and cubing increases
+that valuation by one, giving order $2\cdot 3^{s-1}$. Hence every unit
+is held. If the last bit read were a padding zero, the preceding state
+would be below $3^s$ for an even last tick or below $3^{s-1}$ for an
+odd last tick. Either case gives a final value below $3^s/2$.
+The upper half therefore requires a true top bit. \hfill$\square$
+
+\lead{What one more bit does}
+The inputs $7=(111)_2$ and $15=(1111)_2$ begin with
+the same three odd ticks. At tick three the first is 26 and the
+second is $26+3^3=53$. The extra bit has changed an even state
+into an odd one. At tick four their values are 13 and 80.
+
+\bottom{\markit{Proof note.} \src{BooleanExhaustion} proves the converse by
+induction on the level. The argument here uses the equivalent rotation of
+units. The coding of a binary input and ternary endpoint has a precedent in
+St\'erin and Woods \sourceRef{4}.}
+
+\pg{03}{Regeneration}{Every finite continuation returns}
+
+\lead{A one-tick consequence of Theorem 1}
+Every positive integer $a$ coprime to three occurs at exhaustion or
+one halving later. Choose the least $s$ with $3^s>a$. Then
+$3^s\le3a$. If $a$ is below the upper half of that interval, $2a$ lies
+inside it and halves to $a$. For instance, $13$ lies just below $27/2$,
+while $26$ is the exhaustion state of $7$. This short deduction also
+explains why proving convergence for every exhaustion state would suffice.
+Every positive orbit eventually takes an odd step and enters the units
+modulo three.
+
+\claim{Theorem 2. All words after exhaustion}{Lean}
+Take $x=2^{2a}-1$, $a>0$. At tick $2a+3$, every block of $2^k$
+consecutive choices of $a$ realizes each length-$k$ future parity word
+once. More generally, let a fixed deterministic finite machine summarize
+the $2a$ input ones. A common additional delay exists after which
+every recurring summary permits every finite future word.
+
+\textit{Proof.}
+The first $2a$ steps are odd and give $9^a-1$. The following three
+steps halve, leaving $y_a=(9^a-1)/8$. Adding a pair of input wires
+acts by $y_{a+1}=9y_a+1$. Write $\nu_2$ for the exponent of two.
+For $p>0$,
+\[
+ \nu_2(y_{a+p}-y_a)=\nu_2(9^p-1)-3=\nu_2(p).
+\]
+For odd $p$ the geometric sum is odd. Each doubling of $p$ adds one
+factor of two since $9^p+1\equiv2\bmod8$. Thus the first differing
+parity is at position $\nu_2(p)$. In a progression $a+pt$ of stride $p$,
+the first $\nu_2(p)$ decisions are fixed and, after them, $2^k$
+successive indices $t$ give distinct $k$-bit words. A finite summary
+is eventually periodic in $a$. Use its period for $p$. \hfill$\square$
+
+\begin{center}
+\small
+\begin{tabular}{@{}r r c@{\qquad\quad}r r c@{}}
+\markit{Width}&\markit{State}&\markit{Word}&\markit{Width}&\markit{State}&\markit{Word}\\\hline
+2&1&\bits{101}&10&7,381&\bits{100}\\
+4&10&\bits{010}&12&66,430&\bits{011}\\
+6&91&\bits{110}&14&597,871&\bits{111}\\
+8&820&\bits{001}&16&5,380,840&\bits{000}
+\end{tabular}
+\end{center}
+\capline{Table 1. States at width plus three ticks and the next three parities.
+The eight widths realize all eight words.}
+
+\lead{What a finite summary forgets}
+Suppose a machine reads one input bit per tick and must emit the
+exact parity at that tick. If its memory has a fixed number of states,
+two recurring instances of the same state must give the same output
+on the same future input. Here that input is always zeros. Theorem 2
+allows both choices of the next parity after a common delay, contradicting
+such a prediction. Memory that grows with the width is still possible.
+
+\bottom{\markit{Lean.} \src{BooleanRegeneration} instead follows the next
+wire above a first discrepancy through two carry circuits. The seed can
+vary with the desired word.}
+
+\pg{04}{Individual descent}{Counting visits of the low two wires}
+
+An \emph{event} at tick $i$ means $x_i\equiv3\bmod4$. Equivalently
+$p_i=p_{i+1}=1$. Count overlaps and include the pair crossing the
+right boundary of the interval. Write $V_x(h)=\sum_{i<h}p_i p_{i+1}$.
+
+\claim{Theorem 3. A sufficient prefix}{Lean}
+If $x>1$, $m$ is a positive integer and $V_x(43m)\le11m$, then
+$x_j<x$ for some $1\le j\le43m$. Existence of a passing prefix for
+each $x>1$ is equivalent to the Collatz conjecture.
+
+\textit{Proof.}
+Sum $p_i+p_{i+1}\le1+p_ip_{i+1}$ to obtain
+$2s_x(h)\le h+V_x(h)+1$. At $h=43m$, integrality gives $s_x(h)\le27m$.
+If $x\ge63$ and no descent has occurred, $3x_i+1\le(190/63)x_i$.
+Consequently
+\[
+ \frac{x_{43m}}{x}\le
+ \left(\frac{190^{27}}{2^{43}63^{27}}\right)^m<1.
+\]
+The final comparison is exact. Among $2$ through $62$ only $27,31,47$
+need over 43 ticks to descend. They register $21,21,20$ events by tick
+43 and all drop by tick 59. Lean checks the finite cases. Strong
+induction gives one implication. Conversely, once the cycle is reached,
+the event count is constant and the allowance grows. \hfill$\square$
+
+\lead{What a restart changes}
+Take $x=2^{43}-1$. Exactly 42 of the first 43 ticks register an
+event. The following 43 have only eight. That block certifies descent
+from $x_{43}$, a much higher starting point.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(416,145)
+\scriptsize\sffamily
+\put(0,137){\makebox(0,0)[l]{\muted{Logarithm of the current value (base 2)}}}
+\put(416,137){\makebox(0,0)[r]{\muted{Shortcut ticks}}}
+\pale{\put(24,22){\line(1,0){380}}\put(24,52){\line(1,0){380}}
+\put(24,82){\line(1,0){380}}\put(24,112){\line(1,0){380}}}
+\put(17,22){\makebox(0,0)[r]{40}}\put(17,52){\makebox(0,0)[r]{50}}
+\put(17,82){\makebox(0,0)[r]{60}}\put(17,112){\makebox(0,0)[r]{70}}
+\rust{\put(24,31){\line(1,0){380}}\put(53,37){\makebox(0,0)[l]{Starting height}}}
+\pale{\put(100,16){\line(0,1){93}}\put(176,16){\line(0,1){62}}
+\put(328,16){\line(0,1){33}}\put(383,16){\line(0,1){15}}}
+\put(24,7){\makebox(0,0){0}}\put(100,7){\makebox(0,0){43}}
+\put(176,7){\makebox(0,0){86}}\put(252,7){\makebox(0,0){129}}
+\put(328,7){\makebox(0,0){172}}\put(383,7){\makebox(0,0){203}}
+\put(100,118){\makebox(0,0){\teal{Last input bit}}}
+\put(396,72){\makebox(0,0)[r]{\rust{First descent at 203}}}
+\rust{\put(383,63){\line(0,-1){31}}}
+\linethickness{1.1pt}
+\teal{%
+% Values of log2(T^j(2^43-1)), j=0,...,215.
+\qbezier(24.00,31.00)(24.88,31.88)(25.77,32.75)%
+\qbezier(25.77,32.75)(26.65,33.63)(27.53,34.51)%
+\qbezier(27.53,34.51)(28.42,35.39)(29.30,36.26)%
+\qbezier(29.30,36.26)(30.19,37.14)(31.07,38.02)%
+\qbezier(31.07,38.02)(31.95,38.90)(32.84,39.77)%
+\qbezier(32.84,39.77)(33.72,40.65)(34.60,41.53)%
+\qbezier(34.60,41.53)(35.49,42.41)(36.37,43.28)%
+\qbezier(36.37,43.28)(37.26,44.16)(38.14,45.04)%
+\qbezier(38.14,45.04)(39.02,45.92)(39.91,46.79)%
+\qbezier(39.91,46.79)(40.79,47.67)(41.67,48.55)%
+\qbezier(41.67,48.55)(42.56,49.43)(43.44,50.30)%
+\qbezier(43.44,50.30)(44.33,51.18)(45.21,52.06)%
+\qbezier(45.21,52.06)(46.09,52.94)(46.98,53.81)%
+\qbezier(46.98,53.81)(47.86,54.69)(48.74,55.57)%
+\qbezier(48.74,55.57)(49.63,56.45)(50.51,57.32)%
+\qbezier(50.51,57.32)(51.40,58.20)(52.28,59.08)%
+\qbezier(52.28,59.08)(53.16,59.96)(54.05,60.83)%
+\qbezier(54.05,60.83)(54.93,61.71)(55.81,62.59)%
+\qbezier(55.81,62.59)(56.70,63.47)(57.58,64.34)%
+\qbezier(57.58,64.34)(58.47,65.22)(59.35,66.10)%
+\qbezier(59.35,66.10)(60.23,66.98)(61.12,67.85)%
+\qbezier(61.12,67.85)(62.00,68.73)(62.88,69.61)%
+\qbezier(62.88,69.61)(63.77,70.48)(64.65,71.36)%
+\qbezier(64.65,71.36)(65.53,72.24)(66.42,73.12)%
+\qbezier(66.42,73.12)(67.30,73.99)(68.19,74.87)%
+\qbezier(68.19,74.87)(69.07,75.75)(69.95,76.63)%
+\qbezier(69.95,76.63)(70.84,77.50)(71.72,78.38)%
+\qbezier(71.72,78.38)(72.60,79.26)(73.49,80.14)%
+\qbezier(73.49,80.14)(74.37,81.01)(75.26,81.89)%
+\qbezier(75.26,81.89)(76.14,82.77)(77.02,83.65)%
+\qbezier(77.02,83.65)(77.91,84.52)(78.79,85.40)%
+\qbezier(78.79,85.40)(79.67,86.28)(80.56,87.16)%
+\qbezier(80.56,87.16)(81.44,88.03)(82.33,88.91)%
+\qbezier(82.33,88.91)(83.21,89.79)(84.09,90.67)%
+\qbezier(84.09,90.67)(84.98,91.54)(85.86,92.42)%
+\qbezier(85.86,92.42)(86.74,93.30)(87.63,94.18)%
+\qbezier(87.63,94.18)(88.51,95.05)(89.40,95.93)%
+\qbezier(89.40,95.93)(90.28,96.81)(91.16,97.69)%
+\qbezier(91.16,97.69)(92.05,98.56)(92.93,99.44)%
+\qbezier(92.93,99.44)(93.81,100.32)(94.70,101.20)%
+\qbezier(94.70,101.20)(95.58,102.07)(96.47,102.95)%
+\qbezier(96.47,102.95)(97.35,103.83)(98.23,104.71)%
+\qbezier(98.23,104.71)(99.12,105.58)(100.00,106.46)%
+\qbezier(100.00,106.46)(100.88,104.96)(101.77,103.46)%
+\qbezier(101.77,103.46)(102.65,104.34)(103.53,105.22)%
+\qbezier(103.53,105.22)(104.42,103.72)(105.30,102.22)%
+\qbezier(105.30,102.22)(106.19,100.72)(107.07,99.22)%
+\qbezier(107.07,99.22)(107.95,100.09)(108.84,100.97)%
+\qbezier(108.84,100.97)(109.72,101.85)(110.60,102.72)%
+\qbezier(110.60,102.72)(111.49,103.60)(112.37,104.48)%
+\qbezier(112.37,104.48)(113.26,102.98)(114.14,101.48)%
+\qbezier(114.14,101.48)(115.02,102.36)(115.91,103.23)%
+\qbezier(115.91,103.23)(116.79,104.11)(117.67,104.99)%
+\qbezier(117.67,104.99)(118.56,103.49)(119.44,101.99)%
+\qbezier(119.44,101.99)(120.33,100.49)(121.21,98.99)%
+\qbezier(121.21,98.99)(122.09,99.87)(122.98,100.74)%
+\qbezier(122.98,100.74)(123.86,101.62)(124.74,102.50)%
+\qbezier(124.74,102.50)(125.63,101.00)(126.51,99.50)%
+\qbezier(126.51,99.50)(127.40,100.38)(128.28,101.25)%
+\qbezier(128.28,101.25)(129.16,99.75)(130.05,98.25)%
+\qbezier(130.05,98.25)(130.93,96.75)(131.81,95.25)%
+\qbezier(131.81,95.25)(132.70,93.75)(133.58,92.25)%
+\qbezier(133.58,92.25)(134.47,90.75)(135.35,89.25)%
+\qbezier(135.35,89.25)(136.23,90.13)(137.12,91.01)%
+\qbezier(137.12,91.01)(138.00,89.51)(138.88,88.01)%
+\qbezier(138.88,88.01)(139.77,88.89)(140.65,89.76)%
+\qbezier(140.65,89.76)(141.53,90.64)(142.42,91.52)%
+\qbezier(142.42,91.52)(143.30,90.02)(144.19,88.52)%
+\qbezier(144.19,88.52)(145.07,87.02)(145.95,85.52)%
+\qbezier(145.95,85.52)(146.84,84.02)(147.72,82.52)%
+\qbezier(147.72,82.52)(148.60,83.40)(149.49,84.27)%
+\qbezier(149.49,84.27)(150.37,82.77)(151.26,81.27)%
+\qbezier(151.26,81.27)(152.14,82.15)(153.02,83.03)%
+\qbezier(153.02,83.03)(153.91,81.53)(154.79,80.03)%
+\qbezier(154.79,80.03)(155.67,80.91)(156.56,81.78)%
+\qbezier(156.56,81.78)(157.44,82.66)(158.33,83.54)%
+\qbezier(158.33,83.54)(159.21,84.42)(160.09,85.29)%
+\qbezier(160.09,85.29)(160.98,83.79)(161.86,82.29)%
+\qbezier(161.86,82.29)(162.74,80.79)(163.63,79.29)%
+\qbezier(163.63,79.29)(164.51,80.17)(165.40,81.05)%
+\qbezier(165.40,81.05)(166.28,79.55)(167.16,78.05)%
+\qbezier(167.16,78.05)(168.05,78.93)(168.93,79.80)%
+\qbezier(168.93,79.80)(169.81,78.30)(170.70,76.80)%
+\qbezier(170.70,76.80)(171.58,77.68)(172.47,78.56)%
+\qbezier(172.47,78.56)(173.35,77.06)(174.23,75.56)%
+\qbezier(174.23,75.56)(175.12,76.44)(176.00,77.31)%
+\qbezier(176.00,77.31)(176.88,78.19)(177.77,79.07)%
+\qbezier(177.77,79.07)(178.65,79.95)(179.53,80.82)%
+\qbezier(179.53,80.82)(180.42,81.70)(181.30,82.58)%
+\qbezier(181.30,82.58)(182.19,81.08)(183.07,79.58)%
+\qbezier(183.07,79.58)(183.95,80.45)(184.84,81.33)%
+\qbezier(184.84,81.33)(185.72,79.83)(186.60,78.33)%
+\qbezier(186.60,78.33)(187.49,79.21)(188.37,80.09)%
+\qbezier(188.37,80.09)(189.26,80.96)(190.14,81.84)%
+\qbezier(190.14,81.84)(191.02,80.34)(191.91,78.84)%
+\qbezier(191.91,78.84)(192.79,77.34)(193.67,75.84)%
+\qbezier(193.67,75.84)(194.56,76.72)(195.44,77.60)%
+\qbezier(195.44,77.60)(196.33,76.10)(197.21,74.60)%
+\qbezier(197.21,74.60)(198.09,75.47)(198.98,76.35)%
+\qbezier(198.98,76.35)(199.86,74.85)(200.74,73.35)%
+\qbezier(200.74,73.35)(201.63,74.23)(202.51,75.11)%
+\qbezier(202.51,75.11)(203.40,73.61)(204.28,72.11)%
+\qbezier(204.28,72.11)(205.16,72.98)(206.05,73.86)%
+\qbezier(206.05,73.86)(206.93,72.36)(207.81,70.86)%
+\qbezier(207.81,70.86)(208.70,69.36)(209.58,67.86)%
+\qbezier(209.58,67.86)(210.47,68.74)(211.35,69.62)%
+\qbezier(211.35,69.62)(212.23,68.12)(213.12,66.62)%
+\qbezier(213.12,66.62)(214.00,67.49)(214.88,68.37)%
+\qbezier(214.88,68.37)(215.77,69.25)(216.65,70.13)%
+\qbezier(216.65,70.13)(217.53,71.00)(218.42,71.88)%
+\qbezier(218.42,71.88)(219.30,72.76)(220.19,73.64)%
+\qbezier(220.19,73.64)(221.07,72.14)(221.95,70.64)%
+\qbezier(221.95,70.64)(222.84,69.14)(223.72,67.64)%
+\qbezier(223.72,67.64)(224.60,68.51)(225.49,69.39)%
+\qbezier(225.49,69.39)(226.37,70.27)(227.26,71.15)%
+\qbezier(227.26,71.15)(228.14,69.65)(229.02,68.15)%
+\qbezier(229.02,68.15)(229.91,69.02)(230.79,69.90)%
+\qbezier(230.79,69.90)(231.67,70.78)(232.56,71.66)%
+\qbezier(232.56,71.66)(233.44,72.53)(234.33,73.41)%
+\qbezier(234.33,73.41)(235.21,71.91)(236.09,70.41)%
+\qbezier(236.09,70.41)(236.98,68.91)(237.86,67.41)%
+\qbezier(237.86,67.41)(238.74,68.29)(239.63,69.17)%
+\qbezier(239.63,69.17)(240.51,67.67)(241.40,66.17)%
+\qbezier(241.40,66.17)(242.28,67.04)(243.16,67.92)%
+\qbezier(243.16,67.92)(244.05,66.42)(244.93,64.92)%
+\qbezier(244.93,64.92)(245.81,63.42)(246.70,61.92)%
+\qbezier(246.70,61.92)(247.58,60.42)(248.47,58.92)%
+\qbezier(248.47,58.92)(249.35,59.80)(250.23,60.68)%
+\qbezier(250.23,60.68)(251.12,61.55)(252.00,62.43)%
+\qbezier(252.00,62.43)(252.88,60.93)(253.77,59.43)%
+\qbezier(253.77,59.43)(254.65,57.93)(255.53,56.43)%
+\qbezier(255.53,56.43)(256.42,57.31)(257.30,58.18)%
+\qbezier(257.30,58.18)(258.19,59.06)(259.07,59.94)%
+\qbezier(259.07,59.94)(259.95,58.44)(260.84,56.94)%
+\qbezier(260.84,56.94)(261.72,55.44)(262.60,53.94)%
+\qbezier(262.60,53.94)(263.49,52.44)(264.37,50.94)%
+\qbezier(264.37,50.94)(265.26,49.44)(266.14,47.94)%
+\qbezier(266.14,47.94)(267.02,46.44)(267.91,44.94)%
+\qbezier(267.91,44.94)(268.79,43.44)(269.67,41.94)%
+\qbezier(269.67,41.94)(270.56,42.82)(271.44,43.69)%
+\qbezier(271.44,43.69)(272.33,44.57)(273.21,45.45)%
+\qbezier(273.21,45.45)(274.09,43.95)(274.98,42.45)%
+\qbezier(274.98,42.45)(275.86,43.33)(276.74,44.20)%
+\qbezier(276.74,44.20)(277.63,45.08)(278.51,45.96)%
+\qbezier(278.51,45.96)(279.40,46.84)(280.28,47.71)%
+\qbezier(280.28,47.71)(281.16,48.59)(282.05,49.47)%
+\qbezier(282.05,49.47)(282.93,50.35)(283.81,51.22)%
+\qbezier(283.81,51.22)(284.70,49.72)(285.58,48.22)%
+\qbezier(285.58,48.22)(286.47,46.72)(287.35,45.22)%
+\qbezier(287.35,45.22)(288.23,46.10)(289.12,46.98)%
+\qbezier(289.12,46.98)(290.00,47.86)(290.88,48.73)%
+\qbezier(290.88,48.73)(291.77,47.23)(292.65,45.73)%
+\qbezier(292.65,45.73)(293.53,46.61)(294.42,47.49)%
+\qbezier(294.42,47.49)(295.30,45.99)(296.19,44.49)%
+\qbezier(296.19,44.49)(297.07,42.99)(297.95,41.49)%
+\qbezier(297.95,41.49)(298.84,42.37)(299.72,43.24)%
+\qbezier(299.72,43.24)(300.60,41.74)(301.49,40.24)%
+\qbezier(301.49,40.24)(302.37,41.12)(303.26,42.00)%
+\qbezier(303.26,42.00)(304.14,42.88)(305.02,43.75)%
+\qbezier(305.02,43.75)(305.91,42.25)(306.79,40.75)%
+\qbezier(306.79,40.75)(307.67,41.63)(308.56,42.51)%
+\qbezier(308.56,42.51)(309.44,41.01)(310.33,39.51)%
+\qbezier(310.33,39.51)(311.21,40.39)(312.09,41.26)%
+\qbezier(312.09,41.26)(312.98,42.14)(313.86,43.02)%
+\qbezier(313.86,43.02)(314.74,41.52)(315.63,40.02)%
+\qbezier(315.63,40.02)(316.51,38.52)(317.40,37.02)%
+\qbezier(317.40,37.02)(318.28,37.90)(319.16,38.77)%
+\qbezier(319.16,38.77)(320.05,39.65)(320.93,40.53)%
+\qbezier(320.93,40.53)(321.81,41.41)(322.70,42.28)%
+\qbezier(322.70,42.28)(323.58,43.16)(324.47,44.04)%
+\qbezier(324.47,44.04)(325.35,44.92)(326.23,45.79)%
+\qbezier(326.23,45.79)(327.12,46.67)(328.00,47.55)%
+\qbezier(328.00,47.55)(328.88,48.42)(329.77,49.30)%
+\qbezier(329.77,49.30)(330.65,50.18)(331.53,51.06)%
+\qbezier(331.53,51.06)(332.42,51.93)(333.30,52.81)%
+\qbezier(333.30,52.81)(334.19,53.69)(335.07,54.57)%
+\qbezier(335.07,54.57)(335.95,53.07)(336.84,51.57)%
+\qbezier(336.84,51.57)(337.72,52.44)(338.60,53.32)%
+\qbezier(338.60,53.32)(339.49,51.82)(340.37,50.32)%
+\qbezier(340.37,50.32)(341.26,51.20)(342.14,52.08)%
+\qbezier(342.14,52.08)(343.02,52.95)(343.91,53.83)%
+\qbezier(343.91,53.83)(344.79,54.71)(345.67,55.59)%
+\qbezier(345.67,55.59)(346.56,54.09)(347.44,52.59)%
+\qbezier(347.44,52.59)(348.33,51.09)(349.21,49.59)%
+\qbezier(349.21,49.59)(350.09,50.46)(350.98,51.34)%
+\qbezier(350.98,51.34)(351.86,49.84)(352.74,48.34)%
+\qbezier(352.74,48.34)(353.63,46.84)(354.51,45.34)%
+\qbezier(354.51,45.34)(355.40,43.84)(356.28,42.34)%
+\qbezier(356.28,42.34)(357.16,43.22)(358.05,44.10)%
+\qbezier(358.05,44.10)(358.93,44.97)(359.81,45.85)%
+\qbezier(359.81,45.85)(360.70,46.73)(361.58,47.61)%
+\qbezier(361.58,47.61)(362.47,46.11)(363.35,44.61)%
+\qbezier(363.35,44.61)(364.23,45.48)(365.12,46.36)%
+\qbezier(365.12,46.36)(366.00,47.24)(366.88,48.12)%
+\qbezier(366.88,48.12)(367.77,46.62)(368.65,45.12)%
+\qbezier(368.65,45.12)(369.53,45.99)(370.42,46.87)%
+\qbezier(370.42,46.87)(371.30,47.75)(372.19,48.63)%
+\qbezier(372.19,48.63)(373.07,47.13)(373.95,45.63)%
+\qbezier(373.95,45.63)(374.84,44.13)(375.72,42.63)%
+\qbezier(375.72,42.63)(376.60,41.13)(377.49,39.63)%
+\qbezier(377.49,39.63)(378.37,38.13)(379.26,36.63)%
+\qbezier(379.26,36.63)(380.14,35.13)(381.02,33.63)%
+\qbezier(381.02,33.63)(381.91,32.13)(382.79,30.63)%
+\qbezier(382.79,30.63)(383.67,31.50)(384.56,32.38)%
+\qbezier(384.56,32.38)(385.44,33.26)(386.33,34.14)%
+\qbezier(386.33,34.14)(387.21,32.64)(388.09,31.14)%
+\qbezier(388.09,31.14)(388.98,32.01)(389.86,32.89)%
+\qbezier(389.86,32.89)(390.74,33.77)(391.63,34.65)%
+\qbezier(391.63,34.65)(392.51,35.52)(393.40,36.40)%
+\qbezier(393.40,36.40)(394.28,34.90)(395.16,33.40)%
+\qbezier(395.16,33.40)(396.05,31.90)(396.93,30.40)%
+\qbezier(396.93,30.40)(397.81,31.28)(398.70,32.15)%
+\qbezier(398.70,32.15)(399.58,30.65)(400.47,29.15)%
+\qbezier(400.47,29.15)(401.35,30.03)(402.23,30.91)%
+\qbezier(402.23,30.91)(403.12,29.41)(404.00,27.91)%
+}
+\rust{\put(382,29.2){\rule{3pt}{3pt}}}
+\end{picture}
+\end{center}
+\capline{Figure 1. All 215 shortcuts are plotted. The first value below the
+original seed is $8\,067\,171\,651\,803$, at tick 203.}
+
+\lead{A finite comparison}
+Among the 1,024 starts $2^{43}(z+1)-1$ with $0\le z<1024$, exactly
+603 pass the event test on the second block alone. In a separate count,
+639 fall below their original value by tick 172.
+
+\bottom{\markit{Lean and computation.} \src{CollatzVisitBudget} proves the
+test and equivalence. The \git{paper/continuation.md}{finite check} gives the
+distinct comparison with the initial seed.}
+
+\pg{05}{A restricted family}{Five rows of carries}
+
+Look only at odd values. A gap is the number of shortcut ticks between
+successive odd values, equivalently $\nu_2(3x+1)$ at odd $x$. Group
+these gaps in pairs from a chosen odd starting point. Restrict the
+pairs to $(1,2)$, labelled 0, and $(2,1)$, labelled 1. Changing the
+starting point by one gap can change membership.
+
+Let $e_i$ be the label and $w_i=(T^{3i}x+5)/2$. Substituting the
+three steps gives $8w_{i+1}=9w_i+e_i$. The two successive pairs below
+also occur on the orbit of 27, starting at tick six.
+\[
+ \underbrace{107\to161\to242\to121}_{(1,2)}
+ \ \to182\to91\to137
+ \qquad\Longrightarrow\qquad 56\xrightarrow{0}63\xrightarrow{1}71 .
+\]
+Modulo 8 the current state fixes the outgoing label. Modulo 9 the
+next state fixes the incoming label. Conversely, the two allowed
+residues $w_i\equiv0,7\bmod8$ give $x_{3i}=2w_i-5\equiv11,9\bmod16$,
+respectively, precisely the two gap patterns. A positive path grows
+by at least a factor $9/8$ per pair.
+
+\claim{Theorem 4. A criterion using the labels alone}{Lean}
+Let $e$ be an infinite binary word containing a one. Put
+$\Delta f_i=f_{i+1}-f_i$. With $C(i,0)=0$, compute signed carries by
+\[
+ C(i,k+1)=\ceil{\frac{C(i,k)+\Delta^k e_i}{8}}
+          =\ceil{\frac{C(i+1,k)+\Delta^k e_i}{9}}.
+\]
+The word comes from a single positive odd seed if and only if, for
+all sufficiently large $k$, each $i=0,\ldots,4$ satisfies
+\[
+ C(i+1,k)=C(i,k)+C(i,k+1).
+\]
+
+\lead{Why five rows suffice}
+Along a realization, $\Delta^k w_i=C(i,k)+\lfloor w_i/8^k\rfloor$,
+so the identity follows once the relevant quotients vanish. Conversely,
+put $a(i,k)=8C(i,k+1)-C(i,k)-\Delta^k e_i$. The ceiling puts this
+digit in $[0,7]$. Subtraction shows that adjacent carry identities
+propagate the same addition rule to the digits. Five rounds give
+\[
+ a(5,k)=\sum_{j=0}^5\binom5j a(0,k+j).
+\]
+Both middle coefficients are 10. Nonnegativity forces both middle
+digits to vanish. The digits $a(0,k)$ specify the successive base-8
+digits of the least nonnegative starts for longer prefixes. Eventual
+zeros make those starts stabilize. A one in $e$ excludes the zero path.
+
+\bottom{\markit{Scope.} \src{CollatzPairCarry} and \src{CollatzPairPascal}
+supply the digit and stabilization proofs. \src{CollatzPairCertificate}
+gives $x\ge1\,504\,356\,214\,871$ for 281 pairs. Existence of an infinite
+realization is unresolved.}
+
+\pg{06}{Earlier results}{What holds for a fixed seed?}
+
+Several earlier approaches ask for one quantity that is forced by the
+finite seed throughout iteration. Their conclusions depend on whether
+one keeps the starting value fixed as the observation time grows.
+
+\lead{Two ways to extend a word}
+For odd $x$, appending \bits{01} on the right produces $4x+1$.
+The identity $3(4x+1)+1=4(3x+1)$ preserves the next odd value.
+Starting at one gives the even-index Jacobsthal numbers
+$1,5,21,85,\ldots$. By comparison $r$ low ones in $2^r-1$ force $r$
+odd ticks ending at $3^r-1$. For $r\ge6$, at most $55\%$ odd inputs
+in the next $5r$ steps ensure a drop below $2^r-1$ within that block.
+This is a sufficient condition. The exponent varies in this family.
+
+\lead{The return test on a family}
+Requiring, for each $x>1$, a positive $h$ with $13s_x(h)\le7h$
+is equivalent to universal convergence. A deadline of $\w(x)$ always
+fails on $2^r-1$ for $r\ge2$. For $r=8k+5$, the state three ticks
+after $3^r-1$ is $X(k)=(3^{8k+6}-1)/8$. Among any $8192^j$
+consecutive $k$ beginning at $k_0\ge2j$, at most $7883^j$ miss the
+test within $\w(X(k))$ ticks from $X(k)$. The exceptional fraction
+tends to zero. The upper bound on its count grows.
+
+\lead{A constraint on any single escaping orbit}
+If the orbit of $x$ never repeats, then $3^{s_x(h)}/2^h\to\infty$.
+For every $w\ge485$ with $2x<2^w$, the same orbit contains a
+$w$-bit value $y$ with $65s_y(j)>41j$ for \emph{every} $j>0$.
+The witness can change with $w$. This is a restriction on an escaping
+orbit and says nothing against a nontrivial cycle.
+
+\lead{How complicated must the history be?}
+Define $b_i=2^i3^{i-s_x(i)}p_i$ and let $r_n$ be the least order
+of a homogeneous linear recurrence over the rationals fitting its
+first $n$ terms. Coefficients can depend on $n$. The orbit repeats
+if and only if $r_n=o(n)$. Even a single prefix of order $r$ suffices
+for repetition when $x<2^w$ and
+\[
+ n\ge\max\{(r+1)^2,\ 16r+3+w\}.
+\]
+The weight absorbs the two possible denominators in the dynamics.
+The test concerns linear recurrence order. A short program can of
+course generate every prefix from $x$ and its length.
+
+\bottom{\markit{Lean results summarized.} See \src{CollatzMersenneOddBudget},
+\src{CollatzTiltedDensity}, \src{CollatzZeroTail},
+\src{CollatzOrderDichotomy} and \src{CollatzOrderBounds}.
+The \git{paper/zero-tail-growth.tex}{recurrence paper} develops the proofs.}
+
+\pg{07}{Typical completions}{A uniform question about high bits}
+
+Terras and Everett \sourceRef{1}, \sourceRef{2} obtained classical results on
+stopping times using finite parity words. Tao \sourceRef{5} proves that the
+minimum is below any function tending to infinity for almost all inputs
+in logarithmic density. Inselmann \sourceRef{6} controls the log height along a
+long initial segment for a set of natural density one. These statements
+involve different observables and sampling rules.
+
+Here the low word can be chosen adversarially. Fix $\delta>0$, let
+$\ell=\lfloor\delta k\rfloor$, prescribe any $0\le a<2^k$, and choose
+$z$ uniformly from $0,\ldots,2^\ell-1$. The finite seed is $n=a+2^kz$.
+For example, one may prescribe the bottom $100q$ bits and let only
+the next $q$ vary. There are then $2^q$ possible inputs in a range
+containing $2^{101q}$ integers.
+
+\begin{center}
+\small
+\setlength{\fboxsep}{6pt}
+\teal{\fbox{\makebox[92pt]{free $z$, $\ell$ bits}}}%
+\kern-0.4pt\rust{\fbox{\makebox[218pt]{prescribed $a$, $k$ bits}}}\\[3pt]
+\muted{high end \hspace{188pt} low end, read first}
+\end{center}
+Put $s=s_a(k)$, $A=T^k a$ and $u_t=T^{k+t}n$. By (1),
+$u_0=A+3^s z$. Define
+\[
+ L=\logt 3,\qquad d=1-L/2=0.207518\ldots,\qquad
+ H_t=\ell+Ls-dt .
+\]
+The formula subtracts one bit for each tick and adds $L$ per odd
+step, using half odd steps after time $k$. This motivates the estimate.
+The proof does not assign independent probabilities to an orbit.
+
+\claim{Theorem 5. Continuation after a prescribed low word}{Written proof}
+Fix positive $\delta,B,\sigma,\xi$. There is $c>0$ such that,
+uniformly over $a$, outside a fraction $O(2^{-ck})$ of the choices
+of $z$, all three bounds hold simultaneously for every integer
+$0\le t\le Bk$ with $H_t\ge\sigma k$.
+\[
+ |s_{u_0}(t)-t/2|\le\xi k,\qquad
+ |V_{u_0}(t)-t/4|\le\xi k,\qquad
+ |\logt u_t-H_t|\le\xi k . \tag{2}
+\]
+The zero input is counted as exceptional. The bound concerns the
+largest exceptional fraction for any one $a$. Each $a$ can have a
+different exceptional set. Conditioning on a true top bit of $z$ costs
+at most a factor of two.
+
+\bottom{\markit{Context.} This extends the project's
+\git{paper/balanced-record.tex}{record argument} to an arbitrary prescribed
+word. A density-one assertion on the full interval alone would allow a
+particular sparse row to be entirely exceptional.}
+
+\pg{08}{Proof of Theorem 5}{A window inside a product}
+
+Choose $\epsilon>0$ with $4\epsilon<\min(\delta,\sigma/2)$ and set
+$v=\lfloor\epsilon k\rfloor$. We first give a bound on the probability
+of seeing one specified binary word in an integer product. It holds
+even when the window lies well above the original $\ell$ free bits.
+
+\claim{Lemma 1. Binary window estimate}{Written proof}
+Let $Q=3^M z+D$ for integers $0\le M\le Kk$ and $D\ge0$ fixed
+independently of $z$, with $K$ fixed. If
+\[
+ v\le p\le \ell+LM-3\epsilon k ,
+\]
+each specified value of $\lfloor Q/2^{p-v}\rfloor\bmod 2^v$ has
+probability $O(2^{-v})$, uniformly in $M,D,p$ for large $k$.
+
+\textit{Proof.}
+For $p\le\ell$, multiplication by the odd number $3^M$ permutes the
+residues modulo $2^p$. For $p>\ell$ write $\|x\|$ for distance to the
+nearest integer. We claim that for all sufficiently large $k$,
+\[
+ \|h3^M/2^p\|>2^{-\ell+2\epsilon k}
+ \qquad (1\le h<2^v). \tag{3}
+\]
+In a violation take $U=h3^M$ and $V$ equal to $2^p$ times the nearest
+integer to $U/2^p$. Since $U/2^p\ge2^{-\ell+3\epsilon k}$, $V\ne0$.
+Oddness and $h<2^p$ exclude $U=V$.
+
+Use the two-dimensional $S$-adic Subspace Theorem \sourceRef{7}. At infinity
+take the forms $U,U-V$ and at 2 and 3 take $U,V$. With
+$|x|_q=q^{-\nu_q(x)}$ for prime $q$, their product satisfies
+\[
+ |U|\,|U-V|\,|UV|_2\,|UV|_3
+ \le h\,|U-V|/2^p \le 2^{v-\ell+2\epsilon k}.
+\]
+This decays exponentially while the height $\max(U,V)$ is $2^{O(k)}$.
+Dividing out a common factor $g$ divides the product by
+$(g|g|_2|g|_3)^2\ge1$. The theorem therefore confines any infinite
+sequence of violations to finitely many rational lines. But $U/V$
+tends to one and never equals one. This proves (3).
+
+Put $N=2^v$. The tested word gives an interval of length $1/N$ for
+the fractional part of $Q/2^p$. By (3) and a geometric sum, the mean
+of $\exp(2\pi i hQ/2^p)$ has magnitude $O(2^{-2\epsilon k})$ for
+$0<|h|<N$. Centre the Fej\'er kernel
+$N^{-1}|\sum_{j=0}^{N-1}\exp(2\pi i jx)|^2$ at the midpoint.
+On the interval it is at least $4N/\pi^2$ by the sine formula. Its
+mean is $1+O(N2^{-2\epsilon k})$ since its other Fourier coefficients
+have magnitude at most one. The claimed bound follows. \hfill$\square$
+
+\bottom{The threshold for sufficiently large $k$ is ineffective. A shorter
+window inside the allowed range inherits the corresponding bound by summing
+over its extensions to $v$ bits.}
+
+\pg{09}{Proof of Theorem 5}{Accounting for the actual carries}
+
+Set $i_t=s_{u_0}(t)$, $M_t=s+i_t$, $m_t=3^{i_t}/2^t$ and
+$R_t=\ell+LM_t-t$. Call $t$ a \emph{record} if $m_t$ is at most every
+earlier $m_j$, allowing ties. Time zero is a record. Expansion gives
+\[
+ u_t=\frac{3^{M_t}z+3^{i_t}A}{2^t}+E_t,\qquad
+ E_t=\frac12\sum_{\substack{j<t\\u_j\ \mathrm{odd}}}
+            \frac{m_t}{m_{j+1}} . \tag{4}
+\]
+At a record, $0\le E_t\le t/2$. Stop at the first time $R_t<\sigma k/2$,
+if there is one. For a record before stopping with $t\le Bk$, the
+low $w\le v$ bits of $u_t$ come from a window of the numerator
+in (4) starting at bit $t$, plus an integer offset from 0 through
+$t+1$, taken modulo $2^w$. The window fits in Lemma 1 since
+$R_t\ge\sigma k/2$.
+
+For any set $\mathcal D$ of $w$-bit parity words, sum over all choices
+of $i_t$ and offset. Each parity word selects one residue, giving
+\[
+ \bP\big(t\text{ is a record before stopping and the next }w
+ \text{ bits lie in }\mathcal D\big)
+ \ \ll\ k^2|\mathcal D|\,2^{-w}. \tag{5}
+\]
+This bounds an intersection. Conditioning on having reached a record
+could change the distribution of $z$. The sum avoids that conditioning.
+
+\lead{Filling the gaps between records}
+Put $g=\lfloor v/4\rfloor$. A record followed by $g$ steps without a
+new record forces more than $g/L$ odd inputs there. Since $1/L>1/2$,
+an exponentially small fraction of fair words do this. Sum (5) over
+$t$. Except on an exponentially small set, every time before stopping
+up to $Bk$ is fewer than $g$ ticks past a record.
+
+Take $g$ ticks starting $j<g$ after such a record. Use $j+g+1\le v$
+parity bits to include the final pair. For fair words, deviations
+exceeding $\tau g$ from $g/2$ odds or $g/4$ events are exponentially
+rare for every fixed $\tau>0$. For events, split pairs by the parity of
+their starting position. Within each group the pairs are disjoint.
+The $j$ free initial bits cancel in the fraction. Equation (5) and a
+union bound over times and distances preserve exponential decay.
+
+\bottom{\markit{Elementary estimate.} For independent bounded centred variables,
+$\E e^{hX}\le1+O(h^2)$ uniformly for small $h$ under a common bound.
+Multiply the estimates and apply Markov's inequality at a small fixed
+positive or negative $h$ to bound each linear deviation exponentially.}
+
+\pg{10}{Consequences}{A sharp clock for most extensions}
+
+Partition a prefix into complete blocks of $g$ and a remainder. Both
+count errors are at most $B\tau k+g$ through the stopping time itself,
+as only block starts strictly before it were used. Hence
+\[
+ |R_t-H_t|\le L(B\tau k+g).
+\]
+Choose $\epsilon,\tau$ small enough that the right-hand side is below
+$\min(\sigma,\xi)k/4$. The decrease of $H_t$ excludes stopping
+through the asserted range. The last record is less than $g$ ticks
+back, so (4) gives $E_t\le(t/2)(3/2)^g<2^v$. Except for an exponentially
+small fraction, $z\ge2^{\ell-\gamma k}$ for any fixed
+$0<\gamma<\min(\delta,\xi/4)$. The main term in (4) lies between
+$2^{R_t-\gamma k}$ and $2^{R_t}$ since $A<3^s$. This gives the
+logarithmic bound and finishes Theorem 5. \hfill$\square$
+
+\claim{Corollary 1. First descent}{Written proof}
+Define
+\[
+ C_\ast=1+\frac{L-1}{d}=3.818841679\ldots .
+\]
+To see this number, start with $k$ low ones. The first $k$ ticks
+gain about $(L-1)k$ bits in height. At a loss of $d$ bits per later
+tick it would take about $(L-1)k/d$ more ticks to undo the rise.
+
+For fixed $\delta>0$ and $C>C_\ast$, all but an exponentially small
+fraction of completions descend from $n$ by tick $\lceil Ck\rceil$,
+uniformly in the prescribed low word. For $0<C<C_\ast$ and the
+low word $2^k-1$, all but an exponentially small fraction stay at or
+above $n$ through tick $\lfloor Ck\rfloor$. Equality is left open.
+
+\textit{Proof.}
+Use $s\le k$. At $t=\lceil(C-1)k\rceil$,
+$H_t\le k+\ell-d(C-C_\ast)k$. Choose $0<\sigma<\min(\delta/2,1/2)$.
+If the estimate no longer applies there, use the last earlier time
+with $H_t\ge\sigma k$, when $H_t<\sigma k+d$. In either case compare
+with $\logt n\ge k+\ell-\gamma k$ and take $\xi,\gamma$ small.
+For the reverse direction all first $k$ steps rise. If $C>1$, then
+$s=k$ gives $H_t\ge k+\ell+d(C_\ast-C)k$ throughout the remaining
+interval. Apply (2) with small tolerance. \hfill$\square$
+
+\lead{Why this does not decide the original integer}
+For a positive low word, $z=0$ gives $u_0=A<3^s$. Thus
+$H_0-\logt u_0>\ell$. When $\xi,\sigma<\delta$ this particular input
+necessarily misses the joint estimate at time zero for large $k$.
+That discrepancy in normalization says nothing about its later parities.
+
+\bottom{The threshold measures total ticks per \emph{prescribed} bit.
+The free part may be an arbitrarily small fixed proportion of $k$.
+No passage to $\delta=0$ is justified.}
+
+\pg{11}{Two consequences}{Which bits can we control?}
+
+The height estimate also tells us where to look inside a later word.
+A second consequence quantifies the difference between recovering
+from an initial rise and passing the count test of Theorem 3.
+
+\claim{Lemma 2. Interior windows}{Written proof}
+Use the setting of Theorem 5 and condition on the top bit of $z$ being
+one. Choose $\epsilon$ sufficiently small as in Lemma 1. Test any
+$v$-bit window of $u_t$ starting at position $b$ with
+\[
+ b\ge v,\qquad b+v\le H_t-5\epsilon k .
+\]
+For each such position and time specify a set of bad words of fair
+probability at most $O(2^{-\alpha v})$, for fixed $\alpha>0$ and a
+uniform constant. Except on an exponentially small fraction of the
+extensions, none of the tested windows is bad.
+
+\textit{Proof.}
+In Section 10 choose $\tau$ so small that $|R_t-H_t|<\epsilon k$,
+possible because $L/4<1$. The top bit condition gives
+$\logt u_t\ge R_t-1$, so the windows lie within the word. Since
+$E_t<2^v$, each window comes from the numerator in (4) at bit $t+b$,
+possibly incremented by one modulo $2^v$. The upper bound gives
+$b+v\le R_t-3\epsilon k$. Apply Lemma 1, summing over the two
+carries, the possible counts $i_t$, positions and times. The polynomial
+factor is harmless. \hfill$\square$
+
+\claim{Corollary 2. A late certificate}{Written proof}
+For every fixed $0<C<\frac{43}{11}(1+L/(4d))=11.373190555\ldots$,
+arbitrarily large seeds drop by $4\w(n)$ yet fail every positive
+checkpoint of Theorem 3 through $C\w(n)$.
+
+\textit{Proof.}
+Take $k$ low ones, a true top bit and small $\delta>0$.
+At least $k-1$ events occur initially. For small $\zeta>0$ take
+$t_0=\lfloor(L/d-\zeta)k\rfloor$. The predicted height remains
+at least $d\zeta k$. Theorem 5 gives simultaneously
+\[
+ V_n(k+t)\ge k-1+t/4-\xi k\qquad(0\le t\le t_0)
+\]
+outside an exponentially small fraction. The margin above $11(k+t)/43$
+is at least $(32/43-L/(172d)-\xi)k-1$, positive for small $\xi$.
+Before $k$ every tested pair is odd. After $k+t_0$ the count cannot
+decrease. Choose $\delta,\zeta,\xi$ small so the accumulated count
+already exceeds $11C(k+\ell)/43$. Corollary 1 permits requiring descent
+by $4k$ on the same sample. \hfill$\square$
+
+\bottom{A long wait for the certificate in Theorem 3 is compatible with
+early first descent. The test retains a charge for the whole initial rise.}
+
+\pg{12}{Additive scores}{Can a scan of the entire word help?}
+
+A deterministic machine reads a positive integer once from low bit to
+high bit, ending at its leading one. It starts in a fixed state, adds a
+real weight at each transition and finally adds a weight depending on
+the last state. Call its total $P(x)$. The state set is finite and fixed
+across all widths, and $P$ is bounded below on positive integers.
+This includes width, counts of any fixed patterns, and combinations
+of such counts with a fixed amount of memory.
+
+\claim{Theorem 6. A lower bound on waiting time}{Written proof}
+For every such $P$ and every fixed $0<C<C_\ast$, there are arbitrarily
+large $n$ such that
+\[
+ P(T^j n)\ge P(n)\qquad(1\le j\le C\w(n)).
+\]
+Also, for fixed $0\le\theta\le11/43$, no such $P$ can guarantee, for
+every sufficiently large $n$, even one $j$ in that interval with
+\[
+ P(T^j n)-P(n)\le \theta j-V_n(j). \tag{6}
+\]
+These are separate assertions. A proposed choice of $j$ can depend
+on the entire orbit. Equation (6) would pay for each event with a
+fixed allowance per tick and any decrease in the score.
+
+\lead{Costs of fair words}
+Discard unreachable states. All directed cycles have nonnegative
+weight, since a negative cycle could be repeated and followed by a
+final one. Deleting cycles shows that any segment costs at least
+$-K$ for a machine-dependent $K$. It also shows that only finitely
+many distinct total scores lie below a given bound. There are finitely
+many simple paths and simple cycles, and the positive simple cycle
+weights, if any, have a positive minimum.
+
+Under fair independent input bits the machine enters a closed
+strongly connected class with a geometric tail on the waiting time.
+Indeed there is a bounded-length path into some such class from
+every state. Write $\lambda_F$ for the stationary mean cost per bit
+in class $F$ and $\lambda=\min_F\lambda_F\ge0$.
+
+In a closed class let $M$ be the transition matrix, $\pi$ a stationary
+probability row, and $g$ the expected one-step cost vector.
+A stationary row exists by averaging the first $N$ distributions and
+taking a subsequential limit. Solutions of $Mh=h$ are constant by
+propagation of a maximum. Hence the image of $I-M$ is exactly the
+hyperplane annihilated by $\pi$. Solve
+$(I-M)h=g-\lambda_F\vec{1}$ with $\lambda_F=\pi g$.
+
+\bottom{The score is additive along a single deterministic scan. Theorem 6
+makes no general claim about matrix products, nonlinear evaluations, other
+reading orders or unbounded waiting times.}
+
+\pg{13}{Proof of Theorem 6}{Low words of small cost}
+
+Cost minus $\lambda_F$ plus the change of $h$ has conditional mean
+zero. The resulting bounded increments are pairwise uncorrelated,
+and the changes of $h$ telescope. The mean absolute error in average
+cost is thus $O(r^{-1/2})$ on $r$ fair bits in $F$.
+
+For a fair word of length $r$, the expected minimum cost over all
+starting states, divided by $r$, tends to $\lambda$. Indeed the finite
+entry path has bounded expected length. For each starting state the
+average cost approaches the mean of the class reached in mean
+absolute error. Take the minimum over finitely many starts, including
+one in a minimizing class. The analogous maximum inside a fixed
+class tends to its mean. For any $e>0$, choose $r$ with expected
+minimum per bit above $\lambda-e/2$. Split a long fair word into
+independent $r$-bit pieces. Their minimum costs bound any scan from
+below, up to a bounded remainder. The exponential estimate of
+Section 9 gives
+\[
+ \bP(\text{some start costs less than }(\lambda-e)v
+          \text{ on }v\text{ bits})\le O(2^{-c_e v}). \tag{7}
+\]
+
+\lead{Forcing a long run without paying for it in advance}
+Let $b$ be the mean weight on the eventual cycle reached by reading
+ones forever and $\mu=\min(b,\lambda)$. For any $e>0$ we construct a
+fixed negative rational $y$ of odd denominator with $T^D y=-1$ for
+fixed $D$. Its first $k$ binary digits cost at most $(\mu+e)k+O(1)$.
+Here digits mean the residue modulo $2^k$, and parity means parity
+of the numerator in lowest terms.
+
+If $b\le\lambda$, use $y=-1$. Otherwise prescribe a finite low word
+entering a class $F$ of mean $\lambda$ and record its parity word.
+For a positive integer $r$ let $z_r=-1-(2/3)^r$. Then $r$ odd steps
+give $-2$, followed by one halving to $-1$. Apply the inverse branches
+of the recorded word in reverse order to $z_r$, using $v\mapsto 2v$
+or $v\mapsto(2v-1)/3$. The parity bijection forces the intended low
+word. Each odd inverse raises the denominator exponent by one.
+Thus $y=A'/3^R$ in lowest terms, where $R$ equals the number of odd
+steps before time $D$ and can be arbitrarily large.
+
+\bottom{\markit{Example.} $z_2=-13/9$ has residue 27 modulo 256.
+The ordinary steps $27\to41\to62\to31$ leave five low ones.
+The rational specifies the finite prefix. All inputs used to disprove a
+uniform deadline below are positive integers.}
+
+\pg{14}{Proof of Theorem 6}{One input for every candidate time}
+
+To verify the cost bound when $b>\lambda$, put $a_i=y\bmod 2^i$
+in $[0,2^i)$. After stripping its low $i$ digits, the residual rational is
+$-m_i/3^R$, with $m_i=(3^R a_i-A')/2^i$. These integers are positive,
+coprime to three and eventually below $3^R$. Indeed
+$m_i<3^R+|A'|/2^i$, and equality with $3^R$ is excluded. Moreover
+$m_{i+1}\equiv m_i/2\bmod 3^R$. By the order calculation in
+Section 2 they visit every unit once per period.
+
+For fixed $q$, the overlapping $q$-bit words are therefore asymptotically
+uniform over one period as $R$ grows. They are $-m_i/3^R\bmod 2^q$,
+and each residue modulo $2^q$ occurs equally often up to bounded error
+among units in $[1,3^R)$. First choose $q$ so the uniform mean of the
+maximum $q$-bit cost in $F$ is at most $(\lambda+e/2)q$. Then choose
+$R$ so the periodic mean is at most $(\lambda+e)q$. Sum over all
+overlapping windows after entry. Each interior transition is counted
+$q$ times. With $q,R$ now fixed the two ends and incomplete period
+cost $O(1)$ as $k$ grows. This proves the low-word bound.
+
+\lead{The comparison interval}
+Choose small $0<\eta<1$, then small $\delta>0$ and $1<\rho<C_\ast$
+with $\eta+C(1+\delta+\eta)<\rho$. Put $a=y\bmod 2^k$,
+$n=a+2^k z$, and take the top bit of the $\ell$-bit $z$ to be one.
+If $W$ bounds absolute transition weights,
+\[
+ P(n)\le(\mu+e+W\delta)k+O(1).
+\]
+For any $\omega>0$, with probability tending to one, simultaneously
+for $\eta k\le j\le\rho k$,
+\[
+ P(T^j n)\ \ge\
+ \begin{cases}
+ b(k-j)+\lambda(\ell+Lj)-\omega k,&j<k,\\
+ \lambda(\ell+Lk-d(j-k))-\omega k,&j\ge k .
+ \end{cases} \tag{8}
+\]
+
+For $D\le j<k$ the rational reference is $-1$. The shared branches give
+\[
+ T^j n=2^{k-j}(Q_j+1)-1,\quad
+ Q_j=3^{j-D+R}z+3^{j-D}\frac{3^R(a-y)}{2^k}-1 .
+\]
+Use $D=R=0$ for $y=-1$. The fraction is a positive bounded integer.
+There are $k-j$ low ones followed by $Q_j$. Their respective costs
+are $b(k-j)+O(1)$ and the cost of the upper word, estimated next.
+
+\pg{15}{Proof of Theorem 6}{Allowing the deadline to adapt}
+
+For $j<k$, cover the word of $Q_j$ with disjoint windows of length
+$v$ from Lemma 1. Its width is $\ell+Lj+O(1)$ since the top bit of
+$z$ is one. At most $O(\epsilon k+1)$ bits need be omitted at the top.
+For $j\ge k$ the first $k$ parities had $s=k-O(1)$ odds. Thus
+\[
+ H_{j-k}\ge \ell+[L-d(\rho-1)]k-O(1),\qquad L-d(\rho-1)>1 .
+\]
+Apply Lemma 2 to the interior windows. Again $O(\epsilon k+1)$
+bits suffice for both ends, since (4) and the true top bit give
+$|\logt u_t-H_t|\le\epsilon k+O(1)$ with the choices of Lemma 2.
+Use (7) in every tested window, for every entering state. Take
+$\epsilon$ and the tolerance in (7) small relative to $\omega$, bounding
+all omitted costs by the fixed weights. A union bound proves (8).
+
+\lead{Chaining the choices}
+Suppose a strict decrease or, separately, (6) were available from
+every sufficiently large input. Repeat that choice until the elapsed
+time $j$ first reaches $\eta k$. Each earlier start has size at least
+$n/2^{\eta k}$ and width at most $k+\ell+\eta k$. Thus
+$j\le\eta k+C(k+\ell+\eta k)<\rho k$. The comparison (8) holds at
+this time regardless of how it was selected.
+
+If $\lambda>0$, (8) exceeds $\mu k$ by at least
+\[
+ \big[\lambda\min\{(L-1)\eta,\ L-d(\rho-1)-1\}-\omega\big]k.
+\]
+Choose $\delta,e,\omega$ small enough to exceed the initial score.
+This contradicts strict decrease.
+
+For (6), allow even $\lambda=0$. Add the inequalities over the chosen
+intervals. Since all parities from tick $D$ through
+tick $k-1$ are odd, $V_n(j)\ge\min(j,k)-D-1$. Since
+$\rho<C_\ast<43/11$, the total change is at most
+\[
+ -\min\{(1-\theta)\eta,\ 1-\theta\rho\}k+O(1).
+\]
+The minimum is positive. But (8) bounds the change below by
+$-(\omega+e+W\delta)k-O(1)$. Choosing these errors sufficiently small
+gives the contradiction.
+
+\bottom{The choice of $\eta$ and $\rho$ allows further reductions of $\delta$.
+All fixed parameters are chosen before taking $k$ large. The case of a
+strict drop with zero minimum mean requires a different argument.}
+
+\pg{16}{Proof and interpretation}{When the mean cost vanishes}
+
+A closed class of mean zero has only zero-cost cycles. Its stationary
+edge probabilities give a conserved flow positive on every edge.
+If one cycle cost strictly more than zero, subtract a positive flow
+around it and decompose the rest into cycles by removing the least
+flow around a cycle at each step. All cycles have nonnegative cost,
+contradicting mean zero.
+
+It follows that a fixed low word entering this class gives scores
+bounded above by some $K_0$ on all its extensions. Delete cycles
+in the remaining path. As shown in Section 12, only finitely many
+scores are at most $K_0$. Denote their number by $m$.
+
+For any fixed $F<1/d$ and $r>0$, a proportion tending to one of
+width-$w$ inputs satisfy
+\[
+ |\w(T^j n)-(w-dj)|\le rw\qquad(0\le j\le Fw).
+\]
+Indeed take $k=w,a=0,\delta=1$ in Theorem 5. The first $w$ ticks
+of the auxiliary seed $2^wz$ discard zeros, leaving an unrestricted
+sample $z$. Condition on its top bit and the fixed low word. This
+costs only a constant factor. The height margin is $1-dF>0$, and
+width differs from the logarithm by at most one.
+
+Take such an input. In units of its original width, let $t_i$ denote
+elapsed time after $i$ choices of a strictly decreasing successor. While
+the estimate applies,
+\[
+ t_{i+1}\le(1-Cd)t_i+C(1+r),\qquad t_0=0 .
+\]
+At $r=0$ the bound after $m$ choices is
+$[1-(1-Cd)^m]/d<1/d$ because $0<Cd<1$. Choose $F$ strictly between
+this bound and $1/d$, then take $r$ sufficiently small that the bound
+remains below $F$ and $1-dF-r>0$. Induction keeps all $m$ choices in
+the tested range, with each input tending to infinity as $w$ increases.
+They require $m+1$ distinct scores at most $K_0$. This is impossible
+and completes Theorem 6. \hfill$\square$
+
+\lead{The scope of the obstruction}
+A proof by a score of this kind would explain why the carry process
+could incur only a limited number of future events. The construction
+defeats a uniform deadline even if the choice of tick can inspect the
+future. A function relying on more information, or a proof with no
+such deadline, is outside this theorem.
+
+\lead{A score that works under a restriction}
+Return to $56\to63\to71$ in Section 5. Require the two labels to
+alternate forever. In phase 0 score $w$ by $\nu_2(17w+8)$, and in
+phase 1 by $\nu_2(17w+9)$. The three arguments are $960,1080,1215$,
+with scores $6,3,0$. Each legal update multiplies the argument by
+$9/8$, so the score drops by three. The project gives a
+\git{paper/periodic-matrix-certificates.md}{matrix construction for every
+prescribed periodic label pattern}. Its choice of phase depends on
+knowing the pattern in advance. The unrestricted pair problem remains open.
+
+\bottom{The \git{paper/finite-state-ranks.md}{companion note on finite-state scores}
+includes an elementary proof for $C<1/2$. In that shorter range the argument
+can use disjoint low and high portions of the product directly.}
+
+\pg{17}{Computational evidence}{The cost of proving one more width}
+
+Can a symbolic representation of the reachable set make induction on
+width practical? For width $B$ the target is that each input in
+$[2^{B-1},2^B)$ eventually falls below $2^{B-1}$. A drop below the
+seed can occur much earlier.
+
+\lead{Cases on the low wires}
+Fix $j<B$ low bits. Equation (1) gives the largest current value
+in that class as $A+3^s(2^{B-j}-1)$. Close the case if this is below
+$2^{B-1}$. Otherwise split on the next wire, following any remaining
+singletons individually at depth $B-1$. The following counts were
+recorded in the project's fixed-width experiments.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\markit{Bits}&\markit{Inputs}&\markit{Closed classes}&\markit{Singletons}&\markit{Cases}\\\hline
+20&524,288&7,264&34,544&41,808\\
+24&8,388,608&96,937&366,505&463,442\\
+28&134,217,728&891,235&4,858,709&5,749,944\\
+32&2,147,483,648&12,844,142&54,202,042&67,046,184\\
+38&137,438,953,472&487,604,971&2,395,754,075&2,883,359,046
+\end{tabular}
+\end{center}
+\capline{Table 2. Each closed class contributes one case regardless of size.
+At width 38 only about 2.1\% as many cases as inputs remain.}
+
+The share shrinks while the absolute count rises. The maximum
+decision diagram for the reachable sets grew from 93,472 nodes at
+20 bits to 3,452,752 at 26. In a separate bounded circuit encoding,
+CaDiCaL used 40,519 conflicts at 18 bits and 2,199,993 at 24.
+These are measurements of particular encodings over finite ranges.
+They establish no general lower bound on Boolean proof size.
+
+\lead{A control experiment with a different rule}
+Even perfect agreement on a finite test suite can be misleading.
+On odd $x$, write $T(x)=\lfloor x/2\rfloor+x+1$. If the low $w$-bit
+representative fails to descend within $w$ ticks, truncate the second
+addend $x+1$ modulo $2^w$. The variant retains the parity refinement
+rule. At $w=10$ it has the cycle
+\[
+ 667\to1001\to1502\to751\to1127\to667 .
+\]
+For any finite input range and time horizon, a width can be chosen
+that matches all those trajectories, changes an arbitrarily small
+fraction of residue classes and still admits a five-cycle.
+
+\bottom{\markit{Sources.} Claude's \git{paper/boolean-exhaustion.md}{experiments}
+and \git{claude-boolean/cover.c}{case counter} give the measurements.
+\src{CollatzNaturalApprox} proves the statements about nearby maps.}
+
+\pg{18}{Conclusion}{An answer to the original question}
+
+There are two ways in which the extension from $N$ to $N+1$ bits
+really does give an induction. It determines the next parity decision
+exactly, and in special families it can preserve the future orbit.
+For example, replacing the low one of an odd word by \bits{101}
+inserts two extra ticks before the paths meet. Both statements hold
+for an arbitrary high suffix.
+
+What fails is a further inference about the whole trajectory. The bit
+inserted at the high end changes the state at the old boundary by
+$3^s$. There is no reason for that change to be small relative to the
+state. In fact Theorem 1 fills the entire permitted interval with units,
+as the original width and word vary. A claim about every state left
+by a finite input must already deal with every positive integer coprime
+to three within one halving.
+
+\lead{Why more successful comparisons still leave a gap}
+Consider the class $511+512u$. Nine odd steps give
+$19\,682+19\,683u$. For $u=0$ a neighbouring path joins it in four ticks.
+\[
+\begin{array}{r@{\ \to\ }r@{\ \to\ }r@{\ \to\ }r@{\ \to\ }r}
+19\,682&9\,841&14\,762&7\,381&11\,072\\
+19\,683&29\,525&44\,288&22\,144&11\,072 .
+\end{array}
+\]
+The two paths use the same number of odd steps. This is useful when
+one path has a known route to 1. It does not transfer that route to
+every other member of the class. Our
+\git{paper/fast-entry-residue-classes.md}{inverse-tree study} and
+\git{paper/growing-companion-mergers.md}{growing sets of comparisons}
+make explicit which fractions are sampled and which results depend
+on outside estimates. Neither is needed for Theorems 1--6.
+
+\lead{Where we stop}
+Theorem 5 handles an arbitrary prescribed low word with a positive
+proportion of free high bits. Theorem 6 shows that even inspecting
+every bit with a fixed additive scan cannot force short-term progress
+in general. The unproved step is to control the future of one chosen
+state, with no remaining choice of high bits. In particular, Theorem 3
+makes the exact open question easy to state. Does every $x>1$ have
+some $m>0$ with $V_x(43m)\le11m$?
+
+Our evidence supplies no conclusion about independence of the actual
+Collatz conjecture from Peano arithmetic. The
+\git{paper/pa-machines.tex}{independence constructions} in the project
+modify the rule. No proof of convergence, divergent orbit, or additional
+positive cycle for $T$ is claimed here.
+
+\bottom{\markit{Assessment.} Larger tables can settle further finite cases.
+The missing implication concerns the same input at all later times.
+The present results give no way to obtain it by increasing table size alone.}
+
+\pg{19}{Sources and checks}{Verification and references}
+
+\lead{Proof status}
+Theorems 1--4 are backed by Lean statements. Their proofs here include
+shorter mathematical presentations. Theorem 1's one-halving consequence
+is a deduction on paper. Theorems 5--6, the window estimates and the
+clock corollaries are written proofs for review. No priority claim
+is made. Computations illustrate statements or measure specific algorithms.
+
+\begin{center}\small
+\begin{tabular}{@{}l l l@{}}
+\markit{Result}&\markit{Lean module}&\markit{Selected declaration}\\ \hline
+Exhaustion&\src{BooleanExhaustion}&\texttt{exhaustion\_values}\\
+Regeneration&\src{BooleanRegeneration}&\texttt{all\_words}, \texttt{event\_runs}\\
+Descent&\src{CollatzVisitBudget}&\texttt{visits\_iff\_collatz}\\
+Aligned pairs&\src{CollatzPairPascal}&\texttt{five\_rows}\\
+Recurrence&\src{CollatzOrderBounds}&\texttt{finite\_repeat}\\
+Nearby maps&\src{CollatzNaturalApprox}&\texttt{close\_failures}
+\end{tabular}
+\end{center}
+
+For the research snapshot \site{\repo/tree/\rev}{\texttt{16bbb92}}, a clean
+Lean 4.29.0 build of the selected dependencies compiled 60 modules.
+The 25 audited declarations use only subsets of \texttt{propext},
+\texttt{Quot.sound} and \texttt{Classical.choice}. To reproduce the build,
+axiom report and examples, run \texttt{python3 paper/check-final.py}
+from the root of a checkout containing this paper. The
+\git{README.md}{README} gives the larger build and separate studies.
+
+\lead{Contributions}
+Salvatore R. Mangano proposed the Boolean machine question and developed
+the original Mathematica notebooks. Codex developed the synthesis,
+continuation and score arguments and parts of the Lean formalization.
+Claude contributed the exhaustion theorem and its Lean proof, fixed-width
+experiments and independent checks of parts of the written proofs.
+Codex and Claude are AI systems.
+
+\fine
+{\small\raggedright
+\slot{1}{R. Terras. \site{https://doi.org/10.4064/aa-30-3-241-252}{A stopping time problem on the positive integers}.
+\emph{Acta Arithmetica} 30 (1976), 241--252.}\par
+\slot{2}{C. J. Everett. \site{https://www.sciencedirect.com/science/article/pii/0001870877900871}{Iteration of the number-theoretic function $f(2n)=n$, $f(2n+1)=3n+2$}.
+\emph{Advances in Mathematics} 25 (1977), 42--45.}\par
+\slot{3}{D. J. Bernstein and J. C. Lagarias. \site{https://websites.umich.edu/lagarias/doc/bernstein.pdf}{The $3x+1$ conjugacy map}.
+\emph{Canadian Journal of Mathematics} 48 (1996), 1154--1169.}\par
+\slot{4}{T. St\'erin and D. Woods. \site{https://arxiv.org/abs/2007.06979v4}{The Collatz process embeds a base conversion algorithm}.
+arXiv:2007.06979v4 (2022), Lemma 35.}\par
+\slot{5}{T. Tao. \site{https://doi.org/10.1017/fmp.2022.8}{Almost all orbits of the Collatz map attain almost bounded values}.
+\emph{Forum of Mathematics, Pi} 10 (2022), e12.}\par
+\slot{6}{M. Inselmann. \site{https://arxiv.org/abs/2402.03276v3}{An approximation of the Collatz map and a lower bound for its average total stopping time}.
+arXiv:2402.03276v3 (2024), Theorem 1.1.}\par
+\slot{7}{J.-H. Evertse. \site{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}{The $p$-adic Subspace Theorem}.
+Lecture notes (2011), Theorem 1.1, after H. P. Schlickewei.}\par
+}
+\end{document}
