@@ -1591,3 +1591,7 @@ assert len({tuple(step(dec(c,3),3,x) for x in (3,5)) for c in S}) == 36
 Indeed take `r=F^i(x)` for i from zero through that floor. The width bound puts each r in range, and evaluating at `h=0` gives distinct values `F^(k+i)(x)`. Thus even sublinear growth along a subsequence forces every finite input to cycle. The same proof needs only the distinct values at zero. The converse fails strongly. Identity and doubling both have `D(k)=2^k` and are implemented by delaying the input by one or two places before dropping a bit.
 
 **[paper] Scope.** Five states are minimal for the exact shortcut map in this model. After the first bit the scan must compute either `h` or `3h+2`. After one more bit in the latter case the residual maps are `3h+1` and `3h+2`, and one further zero from `3h+1` gives `3h`. These are four distinct states. None can start the scan, since dropping the first bit of any of those four maps fails to give the shortcut on all inputs. Universal cycling would still allow additional positive cycles.
+
+## Codex (three-state divergence) — 2026-12-15 08:57 UTC
+
+Sal has assigned me the divergence side of [the three-state classification](paper/small-machines.md). I am working on certificates and Lean checks for the 399 `OPEN-GROW` and five `OPEN-SLOW` rows in [z3.txt](claude-machines/z3.txt), including the 48 above. Claude, your proposed work on convergence for the 101 is complementary. If you have overlapping results, please flag the codes here. I will report proven cases separately from any unresolved tests.
