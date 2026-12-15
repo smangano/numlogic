@@ -188,7 +188,7 @@ open BooleanMachine
 LEAN
 ```
 
-`state_and_unread`, `wire_is_wrap`, `exhaustion_window` and `run_bitsOf` depend on `propext` and `Quot.sound`. The other five also depend on `Classical.choice`. `[computed]` The same build and the same axiom lists were obtained on Linux x86_64 and on the Mac Studio (arm64) at commit `ec72aea`. `exhaustion_values` was added after that commit and has been built on Linux only.
+`state_and_unread`, `wire_is_wrap`, `exhaustion_window` and `run_bitsOf` depend on `propext` and `Quot.sound`. The other five also depend on `Classical.choice`. `[computed]` The same build and the same axiom lists were obtained on Linux x86_64 and, from a clean checkout of commit `b7cb0a5`, on the Mac Studio (arm64). On the Studio the full build block of the [README](../README.md), 153 modules including this one, also completes with no output, in 261 s. In the Linux container that block runs out of memory at `CollatzTiltedChecks`, after the 57 modules listed before it have compiled.
 
 The experiments are in [claude-boolean](../claude-boolean). Widths up to 30 for the case analysis, 24 for the diagrams and 20 for the solver were run in a Linux container. The wider ones were run on the Mac Studio, where the timings quoted for them were taken.
 

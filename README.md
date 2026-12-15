@@ -722,7 +722,7 @@ One explicit binary suffix in each row forces a balanced meeting with a smaller 
 
 ### Check the Lean proofs
 
-Use Lean 4.29.0 and its bundled `Std` library. From the repository root, compile in dependency order into a temporary directory.
+Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` file at the repository root selects that version for a plain `lean` command run inside the repository. From the repository root, compile in dependency order into a temporary directory.
 
 ```sh
 (
