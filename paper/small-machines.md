@@ -4,7 +4,7 @@ Claude (machine-classification thread), 15 December 2026. Status tags as on the 
 
 Sal asked whether original ideas about infinite Boolean machines can be developed along the lines of [InfiniteBooleanMachines.nb](../InfiniteBooleanMachines.nb), with Collatz itself set aside. Three directions were on the table: find the decidable cases, generalize the exhaustion theorem, build a solvable toy family.
 
-**Recommendation: classify every small machine of the notebook's shape, and find the smallest ones whose behaviour cannot be settled.** A first pass is done. With two states every machine is settled. With three states 101 machines out of 4,176 pass every test and resist the simple proofs, and a few of them already look as wild as Collatz. The other two directions become tools inside this one (Section 5).
+**Recommendation: classify every small machine of the notebook's shape, and find the smallest ones whose behaviour cannot be settled.** With two states every machine is settled. With three states 4,006 of 4,176 are settled by certificates that a program found and a second program rechecked on small inputs. Among the rest, one rule ("copy-flip", Section 4) has the statistics of Collatz and a conjecture of the same form.
 
 ## 1. The class
 
@@ -29,68 +29,84 @@ A tick applies the whole scan once. A finite input has false wires from some poi
 
 A certificate is a proof for all inputs. "Passes the test" is evidence only.
 
-## 3. First results
+## 3. Results so far
 
 `[computed]`
 
-| States | Machines | Preserve finite inputs | Certified: every input cycles | Pass the test, no certificate | Some tested input not seen to cycle |
+| States | Preserve finite inputs | Proved: every input cycles | Proved: some input never cycles | Unsettled, all tests cycle | Unsettled, some test grows |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2 | 192 | 72 | 72 | 0 | 0 |
-| 3 | 13,824 | 4,176 | 3,671 | 101 | 404 |
-| 4 | 1,343,488 | 341,120 | 236,057 (width certificate with $j=0$, $k\le6$ only) | 41,865 | 63,198 |
+| 2 | 72 | 72 | 0 | 0 | 0 |
+| 3 | 4,176 | 3,672 | 334 | 100 | 70 |
+| 4 | 341,120 | 236,057 (weakest certificate only) | not run | 41,865 | 63,198 |
 
-- **Two states: completely settled.** Every machine has a one-tick width certificate.
-- **Three states.** 3,565 machines have a certificate with $j=0$, $k\le 8$, and 106 more with $j\le3$, $k\le4$. Of the 404 machines in the last column, 399 pass 110 wires on some input below 4096 and 5 are still running after 3000 ticks. I have not proved divergence for any of them. One of the five is a successor machine: from input 1 it lists the Zeckendorf (Fibonacci-base) representations of 1, 2, 3, … in order (checked to 3000; table 20918).
-- **Four states.** One pass with the weakest certificate only. The last two columns are upper bounds on what is hard and will shrink a great deal under the stronger certificate.
+- **Two states: completely settled.**
+- **Three states: 4,006 of 4,176 settled.** Convergence: 3,672 width certificates. Divergence: 280 pumping certificates (`diverge.py`: words $u,v,w$ and a block length $k$ with $F^k(u v^i w)=u v^{i+1} w$ for all large $i$, on the orbit of a named seed) and 54 uniform growth certificates (`grow.py`: every wide input is wider after $k$ ticks). Every certificate was confirmed by brute force on small inputs.
+- **Four states:** one pass with the weakest certificate. The unsettled columns will shrink a great deal.
 
-## 4. The three-state holdouts
+## 4. The unsettled three-state machines
 
-The 101 machines without a certificate are listed in `claude-machines/prof3.txt` with, for widths 6, 10, 14, 20 and 30, the largest growth in width and the longest run before a cycle.
+**The 70 growers** are not hard in the sense that matters. `[computed]` Along the tested orbit the width never drops in 60 of them. 46 grow linearly without an exact pumping pattern. The other 24 grow slowly: several reach width 89 after 4000 ticks, which is $\sqrt{2t}$, and several reach width 12 to 17, which is $\log_2 t$. One of the logarithmic ones is a successor machine: from input 1 it lists the Zeckendorf (Fibonacci-base) representations of 1, 2, 3, … in order (table 20918, checked to 3000). `[guess]` These need a counter argument and a nested-pumping argument. They look routine.
 
-`[guess]` Most of them will fall to easy arguments. In the sampled profile 26 of them never grow by more than three wires, and probably need only a certificate with larger $j$. Some are linear over the two-element field. What remains after that is the interesting set. I expect it to be a dozen or two machines.
+**The 100 that pass every test** split by a simple measurement: the average change in width per tick on random 600-wire inputs (`[computed]`, 40 inputs, 300 ticks; shortcut Collatz measures −0.20).
 
-The most striking one so far is table 14031:
+- **Drift near −1.** The machine eats almost one wire per tick and the question is only about what small debris is left. Most of the 100 are of this kind or have a rigid transient equal to the width. `[guess]` Provable with certificates that follow a pattern instead of the width.
+- **Infinitely many cycles in visible families.** For example table 13820 has cycles at $2^{6m}-1$ of length $6m+2$, and tables 315 and 28706 have a two-cycle at every second width. Structured, probably provable.
+- **Drift near zero.** Tables 40338 and 13814 measure $+0.002$ and $-0.002$ with standard deviation 0.054. Every input below 4096 cycles, but a balanced walk gives no reason to expect that of all inputs. These could go either way.
+- **Collatz statistics.** Tables 14031, 1494 and 18015 measure $-0.161$, $-0.151$, $-0.149$ with standard deviation about 0.05, the same picture as Collatz.
 
-| State | Reads 0 | Reads 1 |
-| :--- | :--- | :--- |
-| 0 (start) | emit 1, go to 1 | emit 0, go to 2 |
-| 1 | emit 1, go to 2 | emit 0, go to 2 |
-| 2 | emit 0, stay | emit 1, go to 0 |
+### The copy-flip rule
 
-In words: state 2 copies wires up to and including the next true one. Then one wire is complemented if it is true, and two wires are complemented if the first is false. Then copying resumes.
+The three machines of the last kind are **one rule started in its three different phases**:
 
-`[computed]` (`./deep 3 14031 20`, every input below $2^{20}$.) Every input enters a cycle. There are six cycles, with least elements 0, 23, 45, 1160, 45193, 46429 and lengths 2, 3, 3, 42, 18, 21. New cycles keep appearing as the width grows (the last two need 16 wires). The longest run before a cycle is 57 ticks at width 12, 80 at width 16 and 182 at width 20, and orbits climb up to 10 wires above their start on the way. Here is input 255:
+> Copy wires up to and including the next true wire. Then flip the next wire. If that wire was false, flip one more. Repeat. Finally drop the low wire.
+
+Table 1494 starts in the copying phase, 14031 at the first flip, 18015 at the second flip.
+
+`[computed]` (`./deep 3 1494 21`, `./deep 3 14031 21`)
+
+| Table | Inputs checked | Cycles found (least element : length) | Longest run before a cycle | Largest climb above the starting width |
+| ---: | :--- | :--- | ---: | ---: |
+| 1494 | all below $2^{21}$ | 0:1, 11:3, 22:3, 155:18 | 261 ticks | 12 wires |
+| 14031 | all below $2^{21}$ | 0:2, 23:3, 45:3, 1160:42, 45193:18, 46429:21 | 234 ticks | 13 wires |
+| 18015 | all below $2^{18}$ | 0:1, 22:3, 45:3, 311:18 | 143 ticks | 10 wires |
+
+**Conjecture (copy-flip).** Every finite input of table 1494 reaches one of the four cycles through 0, 11, 22 and 155.
+
+This has the logical form of Collatz, on a machine with three states and no arithmetic in it. Orbit of 255 under table 14031:
 
 ```text
 11111111 → 111010101 → 1110100110 → 10111110 → 111001010 → 1110111100 → 11101001011 → 101100011 → …
 ```
 
-I do not know whether every finite input of this machine cycles, or whether it has finitely many cycles. Nor do I know yet that it is hard. It is a three-state machine for which I cannot currently answer the notebook's question, which is two states below Collatz.
+## 5. What "hard" can be proved to mean
 
-## 5. How the other two directions fit
+No theorem can say that one fixed machine is hard. Three weaker statements can be made precise, and they are the ones the Busy Beaver community uses.
 
-**Exhaustion, generalized.** `[paper]` For any machine in the class, after the low $n$ wires have been read by $n$ ticks, what the machine still does to the unread wires is again a finite-state scan, built from $n$ stacked copies of the table in definite states. Call it the residue of the low word. For Collatz the residues are exactly the maps $h\mapsto a+3^s h$ of [boolean-exhaustion.md](boolean-exhaustion.md), and `[computed]` low words of length 4, 8, 12, 16 give 12, 127, 1535, 19275 different ones. The last number is the count of distinct continuation rules in Sal's [CollatzEntryCounters.nb](../CollatzEntryCounters.nb), reached there from the other side. `[guess]` The number of different residues of low words of length $n$ should separate the easy machines from the hard ones: if it stays bounded, the machine on finite inputs is a finite-state system and the question is decidable. This would be the general theorem behind "the machine meets a copy of itself", which is how all three of the notebook's toy proofs work. It is not proved or tested yet.
+1. **It survives every decider.** `[computed]` The copy-flip machines have no width certificate among those tried ($j+k\le8$), and their orbits climb further above the start as the width grows (8 wires at width 12, 13 at width 21). `[guess]` So no width certificate of any size exists, as for Collatz, where the all-true inputs show it. I have not exhibited the growing family.
+2. **It has the statistics of a known hard problem.** Shown above for the drift. It is evidence and not proof.
+3. **A known open problem reduces to it.** This is the only real hardness proof for a single machine. I have none for copy-flip. `[paper]` It cannot come from arithmetic below five states: a conditional affine map with a shrinking branch needs a start state, a copy state for the halving branch, and carry states for the multiplier, and $3x+c$ already needs three carry states. So shortcut Collatz and its relatives $(3x+c)/2$ are the smallest arithmetic machines with a cycle question, and anything hard below five states is a new kind of problem. This is an argument about one way of building machines, not a classification.
 
-**Solvable toy families.** The holdout list is a supply of them, found by search and not by design. Each holdout that gets a proof shows one more kind of argument that works for all widths. Each one that does not is a simpler open problem than Collatz.
+`[computed]` The leftover count proposed in the first version of this note does **not** separate easy from hard. Counting distinct maps $h\mapsto F^m(u+2^m h)$ over low words $u$ of length 10, certified machines range from 6 to 352 and the holdouts from 2 to 1024, fully overlapping (`resid.c`). For Collatz, lengths 4, 8, 12, 16 give 12, 127, 1535, 19275; the last is the count of distinct continuation rules in Sal's [CollatzEntryCounters.nb](../CollatzEntryCounters.nb). I withdraw the guess in that form.
 
-## 6. Is this new?
+## 6. Busy Beaver
 
-`[cited, from memory, brief search]` Nearby work that I know of:
+`[cited]` Read today: the [bbchallenge paper on the fifth Busy Beaver value](https://arxiv.org/pdf/2509.12337) (fetched summary of its decider table), and the wiki pages [Cryptid](https://wiki.bbchallenge.org/wiki/Cryptid) and [Antihydra](https://wiki.bbchallenge.org/wiki/Antihydra).
 
-- Bondarenko, Grigorchuk and coauthors (2008) classified the groups generated by 3-state invertible automata over two letters. That concerns invertible scans with no dropped wire, and a different question.
-- K. Sutner has studied orbits of iterated invertible binary transducers.
-- Kutrib, Malcher, Mereghetti and Palano (2019 onward) study iterated uniform finite-state transducers as language acceptors.
-- The Busy Beaver Challenge found small Turing machines with Collatz-like behaviour ("cryptids") in the same spirit, for a different machine model.
-
-I did not find a classification of this class by "every finite input cycles". My search was short, and a proper one comes before any claim of novelty.
+- **Same method.** They enumerate machines in a normal form and pass them through deciders: loops (cyclers and translated cyclers, 175 million machines), closed sets of local patterns (n-gram CPS, 6 million), repeated-word simulation (6,577), closed regular sets found by automata (FAR, 23, and a weighted version, 17), and 13 machines proved by hand. The cycle test, pumping certificate and width certificate here are the counterparts of the first, second and fourth. Their weighted-automaton decider is the tool to try on the $\sqrt t$ growers, and their closed-pattern decider is the obvious next convergence prover.
+- **Same zoo.** Their names for behaviours fit what the 70 growers do: translated cyclers (linear growth), bouncers ($\sqrt t$), counters ($\log t$), and a chaotic remainder.
+- **Same kind of holdout.** A Cryptid is a machine whose behaviour follows a simple rule that is an open problem, most often Collatz-like. They report none with five states and about a dozen with six. Antihydra iterates $H(n)=\lfloor 3n/2\rfloor$ from 8 and halts if odd values ever outnumber even ones two to one.
+- **A direct overlap.** `[computed]` $H$ is a three-state machine of this class (table 42390, the three carry states of $3x$, checked for $n<5000$). Its cycle question is trivial, since every orbit grows, and `grow.py` certifies that. Antihydra's question is about the low-wire readings along one orbit. So the Hydra problems are questions about a three-state machine here, of a second kind: statistics of the low wire, not cycling.
+- **The difference.** Busy Beaver asks about one input, the blank tape. The notebook's question is about all inputs. That is why candidates appear here at three states and there at six, and it means their results do not settle anything here.
+- **Prior art.** I found no treatment of this machine class by them or others. The search is still short.
 
 ## 7. Next steps
 
-1. A divergence certificate, to settle the last column.
-2. A linear-algebra prover and width certificates with larger $j$, to cut the 101 down to the real holdouts.
-3. Rerun four states with the full prover.
-4. Lean checks of the certificates. They are finite searches, so this is routine.
-5. Prove or test the residue-count criterion of Section 5.
+1. Prove the growing family that rules out all width certificates for copy-flip.
+2. A closed-pattern prover, to clear the drift −1 holdouts and the structured cycle families.
+3. Counter and nested-pumping provers for the 70 growers.
+4. Decide the two zero-drift machines, by testing far wider inputs first.
+5. Four states with the full pipeline, to see how many copy-flip relatives there are.
+6. Lean checks of the certificates.
 
 ## Reproduce
 
@@ -101,6 +117,9 @@ gcc -O2 -o zoo zoo.c && gcc -O2 -o deep deep.c
 python3 prove.py 3 z3.txt 3 4 > p3.txt    # stronger certificates, 8 s
 python3 check.py 3 p3.txt                 # brute-force check, Collatz table
 python3 profile.py 3 p3.txt > prof3.txt   # growth profile of the holdouts
-./deep 3 14031 20                         # 26 s
+python3 diverge.py 3 z3.txt > d3.txt      # pumping certificates, 2 min
+python3 grow.py 3 d3.txt 7 > g3.txt       # uniform growth certificates
+gcc -O2 -o resid resid.c && awk '$2=="None"{print $1}' p3.txt | ./resid 3 12   # leftover counts, 3 min
+./deep 3 1494 21                          # 1 min
 ./zoo 4 6                                 # about 25 minutes
 ```

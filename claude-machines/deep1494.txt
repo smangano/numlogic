@@ -1,0 +1,22 @@
+w= 1 longest transient      2 (from 1) max extra width  0 cycles so far 1
+w= 2 longest transient      7 (from 2) max extra width  3 cycles so far 1
+w= 3 longest transient      6 (from 4) max extra width  2 cycles so far 1
+w= 4 longest transient      8 (from 12) max extra width  2 cycles so far 2
+w= 5 longest transient      7 (from 24) max extra width  2 cycles so far 3
+w= 6 longest transient     11 (from 32) max extra width  3 cycles so far 3
+w= 7 longest transient     15 (from 64) max extra width  7 cycles so far 4
+w= 8 longest transient     17 (from 144) max extra width  6 cycles so far 4
+w= 9 longest transient     17 (from 304) max extra width  5 cycles so far 4
+w=10 longest transient     18 (from 604) max extra width  4 cycles so far 4
+w=11 longest transient     58 (from 1040) max extra width  7 cycles so far 4
+w=12 longest transient     57 (from 2316) max extra width  6 cycles so far 4
+w=13 longest transient     71 (from 4872) max extra width  5 cycles so far 4
+w=14 longest transient     79 (from 13424) max extra width  5 cycles so far 4
+w=15 longest transient     81 (from 17008) max extra width  6 cycles so far 4
+w=16 longest transient    143 (from 33372) max extra width 11 cycles so far 4
+w=17 longest transient    142 (from 66160) max extra width 10 cycles so far 4
+w=18 longest transient    153 (from 149804) max extra width  9 cycles so far 4
+w=19 longest transient    152 (from 264448) max extra width  9 cycles so far 4
+w=20 longest transient    154 (from 795484) max extra width 10 cycles so far 4
+w=21 longest transient    261 (from 1067074) max extra width 12 cycles so far 4
+cycles (least element:length): 0:1 11:3 22:3 155:18
