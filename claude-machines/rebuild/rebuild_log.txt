@@ -1,0 +1,46 @@
+modules in the closure: 47  lines: 8333  missing targets: []
+source scan (sorry, axiom, native_decide, unsafe, implemented_by, extern): none found
+built 2 of 47
+built 4 of 47
+built 5 of 47
+built 6 of 47
+built 7 of 47
+built 8 of 47
+built 10 of 47
+built 11 of 47
+built 12 of 47
+built 13 of 47
+built 14 of 47
+built 18 of 47
+built 22 of 47
+built 27 of 47
+built 31 of 47
+built 34 of 47
+built 37 of 47
+built 38 of 47
+built 40 of 47
+built 41 of 47
+built 42 of 47
+built 43 of 47
+built 44 of 47
+built 45 of 47
+built 46 of 47
+built 47 of 47
+compiled: 47 failed: {} blocked: []
+slowest: [(48, 'SmallMachineIsolated'), (37, 'SmallMachineFiveSamples'), (32, 'SmallMachineSlow'), (23, 'SmallMachineOriginal'), (19, 'SmallMachineClosed'), (11, 'SmallMachineFive')]
+'SmallMachineZero.positive_suffices' depends on axioms: [propext, Quot.sound]
+'SmallMachineZero.via_detour' depends on axioms: [propext, Quot.sound]
+'SmallMachineZero.positive_loop' depends on axioms: [propext, Quot.sound]
+'SmallMachineZero.connected_suffices' depends on axioms: [propext, Quot.sound]
+'SmallMachineRepay.split' depends on axioms: [propext, Quot.sound]
+'SmallMachineLoopCover.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallMachineOriginal.first' depends on axioms: [propext, Quot.sound]
+'SmallMachineHome.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallMachineHome.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallMachineSharedSeries.profitable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallMachineSharedSeries.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallMachineSharedSeries.bridges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallMachineThin.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallMachineDelayed.update' depends on axioms: [propext, Quot.sound]
+'SmallMachineTrap.sharp' depends on axioms: [propext, Quot.sound]
+
