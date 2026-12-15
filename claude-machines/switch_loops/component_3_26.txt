@@ -1,0 +1,151 @@
+k= 3  from 0: 2  to 0: 8 of 8  component of 0: 2 (0.2500)  by class mod 4: 1 0 1 0  outside vertices on or after an outside cycle: 2
+k= 4  from 0: 4  to 0: 16 of 16  component of 0: 4 (0.2500)  by class mod 4: 2 2 0 0  outside vertices on or after an outside cycle: 4
+k= 5  from 0: 17  to 0: 32 of 32  component of 0: 17 (0.5312)  by class mod 4: 5 5 3 4  outside vertices on or after an outside cycle: 0
+reach 5 9 1
+k= 6  from 0: 31  to 0: 64 of 64  component of 0: 31 (0.4844)  by class mod 4: 7 7 11 6  outside vertices on or after an outside cycle: 0
+k= 7  from 0: 76  to 0: 128 of 128  component of 0: 76 (0.5938)  by class mod 4: 20 21 18 17  outside vertices on or after an outside cycle: 0
+reach 7 18 1
+reach 7 60 1
+reach 7 60 1
+k= 8  from 0: 151  to 0: 256 of 256  component of 0: 151 (0.5898)  by class mod 4: 35 38 41 37  outside vertices on or after an outside cycle: 0
+reach 8 206 1
+reach 8 97 1
+reach 8 248 1
+reach 8 188 1
+reach 8 94 1
+k= 9  from 0: 293  to 0: 512 of 512  component of 0: 293 (0.5723)  by class mod 4: 72 76 72 73  outside vertices on or after an outside cycle: 0
+reach 9 137 1
+reach 9 222 1
+reach 9 129 1
+reach 9 440 1
+reach 9 242 1
+k=10  from 0: 586  to 0: 1024 of 1024  component of 0: 586 (0.5723)  by class mod 4: 150 143 153 140  outside vertices on or after an outside cycle: 12
+reach 10 414 1
+reach 10 548 0
+reach 10 668 1
+reach 10 484 1
+reach 10 412 1
+reach 10 94 1
+reach 10 382 1
+k=11  from 0: 1220  to 0: 2048 of 2048  component of 0: 1220 (0.5957)  by class mod 4: 308 304 301 307  outside vertices on or after an outside cycle: 0
+reach 11 1673 1
+reach 11 1700 1
+reach 11 786 1
+reach 11 1574 1
+reach 11 566 1
+reach 11 188 1
+reach 11 206 1
+reach 11 225 1
+k=12  from 0: 2410  to 0: 4096 of 4096  component of 0: 2410 (0.5884)  by class mod 4: 602 597 608 603  outside vertices on or after an outside cycle: 0
+reach 12 1486 1
+reach 12 3602 1
+reach 12 1468 1
+reach 12 1190 1
+reach 12 1918 1
+reach 12 2564 1
+k=13  from 0: 4870  to 0: 8192 of 8192  component of 0: 4870 (0.5945)  by class mod 4: 1216 1218 1219 1217  outside vertices on or after an outside cycle: 0
+reach 13 1438 1
+reach 13 2936 1
+reach 13 206 1
+k=14  from 0: 9790  to 0: 16384 of 16384  component of 0: 9790 (0.5975)  by class mod 4: 2444 2451 2447 2448  outside vertices on or after an outside cycle: 0
+reach 14 1486 1
+reach 14 2876 1
+reach 14 8414 1
+reach 14 2296 1
+reach 14 7788 1
+reach 14 13814 1
+reach 14 6862 1
+reach 14 14204 1
+reach 14 11474 1
+k=15  from 0: 19133  to 0: 32768 of 32768  component of 0: 19133 (0.5839)  by class mod 4: 4782 4789 4780 4782  outside vertices on or after an outside cycle: 0
+reach 15 11913 1
+reach 15 7698 1
+reach 15 5673 1
+reach 15 7478 1
+reach 15 11256 1
+reach 15 26276 1
+reach 15 15497 1
+reach 15 27044 1
+reach 15 13596 1
+reach 15 18386 1
+reach 15 13270 1
+k=16  from 0: 37934  to 0: 65536 of 65536  component of 0: 37934 (0.5788)  by class mod 4: 9486 9483 9480 9485  outside vertices on or after an outside cycle: 0
+reach 16 26977 1
+reach 16 9124 1
+reach 16 62204 1
+reach 16 20466 1
+reach 16 29906 1
+reach 16 7262 1
+reach 16 53246 1
+k=17  from 0: 78420  to 0: 131072 of 131072  component of 0: 78420 (0.5983)  by class mod 4: 19616 19599 19603 19602  outside vertices on or after an outside cycle: 0
+reach 17 7478 1
+reach 17 25214 1
+reach 17 111980 1
+reach 17 31102 1
+reach 17 34808 1
+reach 17 48004 1
+reach 17 40932 1
+reach 17 13596 1
+reach 17 13122 1
+k=18  from 0: 153294  to 0: 262144 of 262144  component of 0: 153294 (0.5848)  by class mod 4: 38331 38323 38326 38314  outside vertices on or after an outside cycle: 0
+reach 18 214478 1
+reach 18 107934 1
+reach 18 50428 1
+reach 18 90334 1
+reach 18 91052 1
+k=19  from 0: 311741  to 0: 524288 of 524288  component of 0: 311741 (0.5946)  by class mod 4: 77925 77941 77937 77938  outside vertices on or after an outside cycle: 0
+reach 19 142985 1
+reach 19 222192 1
+reach 19 283292 1
+reach 19 252668 1
+reach 19 411602 1
+k=20  from 0: 620001  to 0: 1048576 of 1048576  component of 0: 620001 (0.5913)  by class mod 4: 154994 155011 154992 155004  outside vertices on or after an outside cycle: 0
+reach 20 925202 1
+reach 20 373240 1
+reach 20 497644 1
+reach 20 130726 1
+reach 20 74168 1
+reach 20 25828 1
+reach 20 420046 1
+k=21  from 0: 1223882  to 0: 2097152 of 2097152  component of 0: 1223882 (0.5836)  by class mod 4: 305997 305968 305958 305959  outside vertices on or after an outside cycle: 0
+reach 21 1715849 1
+reach 21 370078 1
+reach 21 1563902 1
+reach 21 142200 1
+reach 21 2056520 1
+reach 21 549300 1
+reach 21 1470116 1
+reach 21 561372 1
+reach 21 1370582 1
+reach 21 603273 1
+k=22  from 0: 2447585  to 0: 4194304 of 4194304  component of 0: 2447585 (0.5835)  by class mod 4: 611873 611896 611950 611866  outside vertices on or after an outside cycle: 0
+reach 22 1525198 1
+reach 22 740156 1
+reach 22 1335614 1
+reach 22 71100 1
+reach 22 1864530 1
+reach 22 2047732 1
+k=23  from 0: 4977635  to 0: 8388608 of 8388608  component of 0: 4977635 (0.5934)  by class mod 4: 1244412 1244411 1244400 1244412  outside vertices on or after an outside cycle: 0
+reach 23 1973778 1
+reach 23 890409 1
+reach 23 8104268 1
+reach 23 8381768 1
+reach 23 1470116 1
+k=24  from 0: 9797389  to 0: 16777216 of 16777216  component of 0: 9797389 (0.5840)  by class mod 4: 2449372 2449306 2449339 2449372  outside vertices on or after an outside cycle: 9
+reach 24 1525198 1
+reach 24 6908257 1
+reach 24 5971564 1
+reach 24 8246438 1
+reach 24 14331734 0
+reach 24 1441324 1
+reach 24 7153276 1
+k=25  from 0: 19930668  to 0: 33554432 of 33554432  component of 0: 19930668 (0.5940)  by class mod 4: 4982626 4982674 4982676 4982692  outside vertices on or after an outside cycle: 0
+reach 25 12201609 1
+reach 25 31902212 1
+reach 25 26787308 1
+k=26  from 0: 39761115  to 0: 67108864 of 67108864  component of 0: 39761115 (0.5925)  by class mod 4: 9940276 9940258 9940296 9940285  outside vertices on or after an outside cycle: 0
+reach 26 27633054 1
+reach 26 34805636 1
+reach 26 55914428 1
+reach 26 7793206 1
+reach 26 33513580 1

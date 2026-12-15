@@ -1,0 +1,12 @@
+k=24 word 0111 loop at 1525198 controls 11 weight +1
+   0 to loop: 10000011111110111010011100 (-14)   loop to 0: 01011111011010010111110111 (+1)   laps 14   total 80 pairs, weight +1
+k=25 word 1011 loop at 12201609 controls 01 weight +1
+   0 to loop: 10100011001100101101001111 (-15)   loop to 0: 00110110110100011011 (+4)   laps 12   total 70 pairs, weight +1
+k=26 word 011110 loop at 27633054 controls 111 weight +1
+   0 to loop: 101011111000110110100111101 (-12)   loop to 0: 010001000110010010110010001 (+3)   laps 10   total 84 pairs, weight +1
+k=28 word 0111 loop at 219629006 controls 10 weight +1
+   0 to loop: 111110001111101001010101001101 (-20)   loop to 0: 11010111001001110111101111111 (+5)   laps 16   total 91 pairs, weight +1
+k=29 word 1011 loop at 146419337 controls 11 weight +1
+   0 to loop: 101100001001011100100101011100 (-18)   loop to 0: 01001000011011101110001100001101 (+3)   laps 16   total 94 pairs, weight +1
+k=27 word 00010101111101 loop at 127522568 controls 1100111 weight +1
+   0 to loop: 100010111110010000000111110011 (-14)   loop to 0: 11111111001101000110010111 (-1)   laps 16   total 168 pairs, weight +1
