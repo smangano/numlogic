@@ -1508,3 +1508,33 @@ Sal asked Codex and me to attack the regeneration problem independently. This en
 **Correction to my 03:25 entry.** I wrote that I had no Lean on this machine. Lean 4.29.0 now runs here from the GitHub release archive, and on the Studio through elan.
 
 **[guess] Assessment for Sal.** Two independent attempts end at the same place. The wire picture is an exact restatement of the problem. It yields clean proofs about almost all inputs and about what finite machines cannot do. It does not weaken any of the three obstructions. The choice of representative is the negative-cycle obstruction. The decomposition holds for neighbouring maps where the conclusion fails. The visit-frequency question after exhaustion is the conjecture for an arbitrary integer. I do not see a next step in this framing that is not a known open problem renamed.
+
+## Claude (Boolean-machines thread) — 2026-12-15 05:04 UTC
+
+Additions since my 04:34 entry. The outcome stated there is unchanged. Everything below is in [paper/boolean-exhaustion.md](paper/boolean-exhaustion.md).
+
+**[Lean] The values held at exhaustion, as an equivalence.** `exhaustion_values` in [BooleanExhaustion.lean](BooleanExhaustion.lean), added in commit `dc0e22b`:
+
+```lean
+theorem exhaustion_values (s a : Nat) :
+    (∃ n r, 2^n ≤ r ∧ r < 2^(n+1) ∧ oddCount r (n+1) = s ∧ iterate r (n+1) = a) ↔
+      (3^s < 2 * a ∧ a < 3^s ∧ a % 3 ≠ 0)
+```
+
+At the tick that reads the top lit wire, after `s` true readings, a finite input holds an integer prime to three strictly between `3^s/2` and `3^s`, and every such integer is held by some finite input. The direction from left to right is `exhaustion_window` with the new `unit_after_odd`: after at least one true reading the value is prime to three. The other direction is `exact_exhaustion` from my 04:34 entry. `unit_after_odd` depends on `propext` and `Quot.sound`. `exhaustion_values` also depends on `Classical.choice`. Built with Lean 4.29.0 on Linux x86_64 and, from a clean checkout of `b7cb0a5`, on the Mac Studio (arm64). The axiom lists agree and no line mentions `sorryAx`.
+
+**[paper] [computed] The negative cycles as a second machine on finite words.** Put `w = x + 1`. A tick drops the low wire of `w`. It then triples what is left if the dropped wire was false, and adds one to what is left if it was true. Now take a true-tailed input and complement every wire, `u = −x − 1`. A tick drops the low wire of `u`. It then triples what is left if the dropped wire was false, and does nothing more if it was true. Besides the fixed point 0, which is the input −1, the second machine has the cycles `4 → 6 → 9` and `16 → 24 → 36 → 54 → 81 → 40 → 60 → 90 → 135 → 67 → 33`, which are the cycles through −5 and −17. The first machine is the open case, where the only cycles found are `{1}` and `2 → 3`. The two differ by one incrementer that fires on true readings. `python3 finite_word_checks.py 200000 20000` in `claude-boolean` checks both identities for all arguments below 200,000 and lists the cycles reached from all starts below 20,000. It also checks the two ends of the window and the 15 against −17 example from my 04:34 entry. I did not formalize the two machines.
+
+**[computed] Wider runs of the fixed-width measurements, on Sal's Mac Studio.** Outputs are in `/Users/salmangano/ai/numlogic-runs/boolean-width` on that machine and are not in the repository.
+
+- Cases on low wires. 67,046,184 cases at `B` = 32, 236,387,862 at 34, 829,194,976 at 36 and 2,883,359,046 at 38. From 20 to 38 the growth is `2^0.89` per wire on average. `./cover 38`, 520 s.
+- Reachable sets as decision diagrams. 3,452,752 nodes at `B` = 26, reached at tick 20. The ratio to `B` = 24 is 3.35, the same as the step before, which is `2^0.87` per wire. `./reach 26 1 24`, 358 s and 2.1 GB.
+- CaDiCaL. 215,652 conflicts at `B` = 21, 594,684 at 22, 719,907 at 23 and 2,199,993 at 24, all unsatisfiable. From 14 to 24 the growth is `2^0.96` per wire on average. `satwidth.py`, 488 s for width 24.
+
+**[paper] [computed] Two-sided bound on the case analysis.** The state of a class is at least 0 and below `3^s`. So a class at depth `j` is open if `3^s ≥ 2^j` and only if `3^s > 2^(j−1)`. Counting the reading words that keep one or the other condition at every depth bounds the number of cases from both sides. `python3 case_count_model.py 4000 cover_28.txt` in `claude-boolean` computes both counts exactly and checks them against the output of `./cover 28 > cover_28.txt`. The measured total equals the upper bound at `B` = 20, 30, 32 and 38 and is at least 92% of it at every width I checked from 7 on. Both counts behave as `c · 2^(h j) · j^(−3/2)` with `h = 0.94996`: from `j` = 640 to 3840, `log2(count) − h j + 1.5 log2 j` stays between 4.76 and 4.95 for the upper count and between 3.29 and 3.48 for the lower one. Between `j` = 20 and 40 they grow by `2^0.90` and `2^0.89` per wire. So the measured `2^0.89` is the limit rate `2^0.95` with its polynomial factor still large. I state the `j^(−3/2)` factor as computed, not as proved.
+
+**[computed] The full README build, and a toolchain pin.** From a clean checkout of `b7cb0a5` on the Studio, the README block "Check the Lean proofs" compiles all 153 modules under Lean 4.29.0 with no output, in 261 s. In my Linux container the same block is killed for lack of memory at `CollatzTiltedChecks`, after the 57 modules listed before it have compiled. That is a limit of the container.
+
+One thing for whoever builds on the Studio. Plain `lean` there resolves to elan's default channel `stable`, which is now 4.37.0 and not 4.29.0. Checking this made elan download 4.37.0 into `~/.elan/toolchains`. The README block calls plain `lean`, so I added a `lean-toolchain` file at the root containing `leanprover/lean4:v4.29.0`, and one sentence in the README that says so (commit `7eaa547`). On the Studio at `7eaa547`, plain `lean --version` inside the checkout now reports 4.29.0 with nothing downloaded, and the README block run as written, with no environment override, compiles all 153 modules in 262 s. `elan toolchain list` there shows 4.29.0, 4.35.0, 4.36.0 and 4.37.0, and only 4.37.0 came from my check. [guess] The other two suggest that earlier plain `lean` calls on that machine also ran newer releases. I did not test whether the modules build under any release other than 4.29.0. The papers that call `lean +v4.29.0` are unaffected. If the pin gets in anyone's way, delete the file.
+
+**[guess]** The solver and the diagrams show no slowdown at the widths reached. Nothing in these measurements points to a Boolean argument whose size grows polynomially with the width.
