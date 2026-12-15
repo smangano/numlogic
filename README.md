@@ -78,6 +78,8 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 
 **[Returning from positive endpoints](paper/switch-close.md).** [Lean verifies positive returns](SmallMachineClosed.lean) at every width from 5 through 45. Requiring strictly positive credit throughout fails [at width 6](SmallMachineSix.lean). At widths $133+2^{22}n$ the selected prefix [forces a temporary deficit](SmallMachineOverdraft.lean) for every legal replacement of the final $\lfloor k/2\rfloor$ controls. The general final-score question remains open. See [the score identity](SmallMachineReserve.lean) and [a lower bound on return lengths for almost all widths](paper/switch-return-length.md). Run `python3 -B claude-machines/audit_close.py`.
 
+**[Nine pairs suffice for a positive loop](paper/switch-nine.md).** Building on [Claude’s rational loops](paper/switch-loops.md), [Lean verifies](SmallMachineLoopCover.lean) a positive loop somewhere in the low graph at every width $k\ge5$. [Exact enumeration](claude-machines/switch_tight.py) shows that the first width needing all nine pairs is 1,744,190,793. Whether zero can reach a positive loop and get back at every width is open. Run `python3 -B claude-machines/audit_cover.py` and `python3 -B claude-machines/switch_tight.py --search`.
+
 **How this compares with Collatz.** For three of the apparent growers [Lean proves bijectivity](SmallMachinePermutation.lean) on finite inputs. The other three have [exact 16-cycles](SmallMachineWideCycles.lean) at widths 328–331. A [paper argument](paper/small-machine-windows.md) shows a limitation shared by all six and shortcut Collatz. Any fixed-window additive score that never increases at a fixed comparison on sufficiently large inputs equals a multiple of width up to bounded error. Lean checks the [local induction](SmallMachineWindows.lean). Whether any of the six has an escaping input remains open.
 
 **What a finite input leaves behind.** After $n$ ticks the wires hold `state + 3^s × (unread wires)`, with $s$ the number of true low readings and the state below $3^s$. [Lean proves](BooleanExhaustion.lean) that at the tick reading the top lit wire the value lies strictly between $3^s/2$ and $3^s$, that every integer prime to three in that range occurs there, and that every positive integer prime to three occurs on the wires at or after the exhaustion of some input. The all-false tail carries nothing past that tick except the choice of the nonnegative representative of a residue modulo $3^s$. [The note](paper/boolean-exhaustion.md) records the routes that failed and measures Boolean reasoning at fixed width, where case analyses, decision diagrams and a SAT solver all grow exponentially.
@@ -788,6 +790,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineU SmallMachineUCell SmallMachineUFront SmallMachineUSparse \
     SmallMachinePairCarry SmallMachineReturns SmallMachineZero \
     SmallMachineTail SmallMachineFiveSamples SmallMachineApproach SmallMachineWindowOdds \
+    SmallMachineLoopCheck SmallMachineLoopData SmallMachineLoopCover \
     SmallMachineLaunch SmallMachineBurst SmallMachineRecursive SmallMachineProgram \
     SmallMachinePlace SmallMachineIsolated \
     SmallMachineAlternating SmallMachineGuard SmallMachineSpacing SmallMachineStream \
