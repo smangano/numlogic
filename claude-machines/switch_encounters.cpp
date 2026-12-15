@@ -1,5 +1,7 @@
 // c++ -std=c++17 -O3 switch_encounters.cpp -o /tmp/encounters
-// /tmp/encounters 5 52
+// /tmp/encounters 5 54
+// /tmp/encounters 5 54 --words 10
+// /tmp/encounters 55 60 --probe AAAAAAB
 //
 // An encounter has F=1 with its only one at index 1 (indices start at 0).
 // Let L=ceil(k/2). The greedy policy chooses delayed zero whenever free.
@@ -18,6 +20,8 @@
 #include <cstdlib>
 #include <iostream>
 #include <stdexcept>
+#include <string>
+#include <vector>
 
 using U = std::uint64_t;
 constexpr U inv3 = 0xAAAAAAAAAAAAAAABULL;
@@ -42,6 +46,22 @@ struct Shortcuts {
     }
 };
 const Shortcuts table;
+
+// In word mode the root is 1. Appending A or B adds binary digit 0 or 1.
+// Count the starts passing the initial test and all later tests along
+// this word, including the one at the resulting encounter.
+struct Word {
+    U count=0, start=0;
+    int width=0;
+};
+static std::vector<Word> words;
+static std::string probe;
+static std::string spelling(unsigned index) {
+    std::string s;
+    while (index>1) { s+=(index%2 ? 'B':'A'); index/=2; }
+    std::reverse(s.begin(),s.end());
+    return s.empty() ? "-" : s;
+}
 
 struct Graph {
     int k, length;
@@ -103,9 +123,29 @@ struct Graph {
         int a=depth(move(x,0),cap-1);
         return 1+(a ? depth(move(x,1),a) : 0);
     }
+    void visit(U x, unsigned index, U start) const {
+        Word& w=words[index];
+        ++w.count;
+        if (!w.width) { w.width=k; w.start=start; }
+        if (2*index >= words.size()) return;
+        for (int alt=0; alt<2; ++alt) {
+            U y=move(x,alt);
+            if (survives(y)) visit(y,2*index+alt,start);
+        }
+    }
     void check(U x) {
         x&=mask;
         if (!survives(x)) return;
+        if (!probe.empty()) {
+            U y=x;
+            for (char letter:probe) {
+                y=move(y,letter=='B');
+                if (!survives(y)) return;
+            }
+            std::cout<<"Survives "<<probe<<" width="<<k<<" start="<<x<<" end="<<y<<std::endl;
+            std::exit(0);
+        }
+        if (!words.empty()) { visit(x,1,x); return; }
         ++survivors;
         int d=depth(x,limit);
         if (d==limit) throw std::runtime_error("increase the depth limit");
@@ -139,6 +179,11 @@ struct Graph {
         } else {
             enumerate((invpow[0]<<1)+(invpow[1]<<2),2,3);            // 011
         }
+        if (!probe.empty()) {
+            std::cout<<"No survivors of "<<probe<<" at width "<<k<<std::endl;
+            return;
+        }
+        if (!words.empty()) return;
         std::cout<<"k="<<k<<" survivors="<<survivors
                  <<" cyclic_A="<<cycles[0]<<" cyclic_B="<<cycles[1];
         for (int i=1; i<limit; ++i) if (counts[i]) {
@@ -153,5 +198,18 @@ int main(int argc,char** argv) {
     int lo=argc>1 ? std::atoi(argv[1]) : 5;
     int hi=argc>2 ? std::atoi(argv[2]) : 52;
     if (lo<5 || hi>60 || hi<lo) return 2;
+    if (argc==5 && std::string(argv[3])=="--probe") {
+        probe=argv[4];
+        if (probe.empty() || probe.find_first_not_of("AB")!=std::string::npos) return 2;
+    } else if (argc>3) {
+        if (argc!=5 || std::string(argv[3])!="--words") return 2;
+        int depth=std::atoi(argv[4]);
+        if (depth<1 || depth>18) return 2;
+        words.resize(1u<<(depth+1));
+    }
     for (int k=lo; k<=hi; ++k) Graph(k).run();
+    for (unsigned j=1; j<words.size(); ++j) {
+        const auto& w=words[j];
+        std::cout<<spelling(j)<<" "<<w.count<<" "<<w.width<<" "<<w.start<<"\n";
+    }
 }

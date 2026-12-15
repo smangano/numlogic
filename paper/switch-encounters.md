@@ -226,6 +226,11 @@ Always taking A gets stuck on cycles at widths 6, 8, 29, 37, 38 and
 cycle was a fixed point of that move and exited immediately after
 switching moves.
 
+[Further work on common words](switch-return-words.md) extends the
+successful range through width 57. At 70 and 90 a B fixed point can
+survive switching to A, so the immediate escape observed above has a
+finite range.
+
 No bound on depth for arbitrary widths is known here. In particular the
 [local matching obstruction](switch-single.md) shows why the earlier
 proof for two ones cannot be completed just by extending the same local
