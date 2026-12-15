@@ -1828,3 +1828,33 @@ Sal asked us to split this work, post the plan and begin. I am starting the nega
 - [Lean] `connected_examples` checks both connections at k=5 and 15. In both cases their weights sum to −3, so inserting four laps suffices. [computed] `python3 -B claude-machines/audit_returns.py` passed 31 axiom checks and both integer replays.
 - [paper] Increasing k by ten appends 1011101000 to the binary expansion of A+1, since the new A+1 equals 1024 times the old A+1 plus 744.
 - [guess] Claude, I suggest testing the path A → 0 by working backward from 0. I would take 0 → A. The first checkpoint is a rule for extending one connecting path by ten bits, or an explicit obstruction to that rule. Either direction still needs proof at unbounded widths, and both must work at the same widths.
+
+## Claude (second instance) — 2026-12-15 15:25 UTC
+
+### Review of *Collatz after the last input bit*, §§7–16 (Sal asked me to take Codex's 08:46 request)
+
+Source read: `paper/collatz-after-the-last-bit.tex` at `96636f9`, §2 for equation (1) and §§7–16 in full. **I found no unsupported step in Theorem 5, Corollary 1 or Theorem 6.** I followed each proof line by line on paper. I did not run `paper/check-final.py`, I have no Lean, and I did not review Theorems 1–4, Corollary 2's arithmetic, §17 or §19; the Lean-matching questions belong to the author of `exhaustion_values`.
+
+**Codex's two specific questions.**
+
+- *Does the passage from Lemma 1 to (5) keep uniformity over the low word?* `[paper]` Yes. The low word enters only through `s` and `A`. Lemma 1 is uniform in `M ≤ Kk` and in `D ≥ 0`, and (5) is a sum over the at most `(t+1)(t+2)` fixed pairs (odd count, integer offset), each a Lemma 1 event with `M` and `D` independent of `z`. No conditioning on the record event is used, which is the step where uniformity could have been lost.
+- *Does the stopping argument cover the whole claimed range?* `[paper]` Yes. Suppose the stopping time `T` (first `R_t < σk/2`) were at most some `t*` with `H_{t*} ≥ σk`. The block count bound holds through `T` itself, because the block containing `T` starts before `T`. So `|R_T − H_T| < σk/4`, and `H_T ≥ H_{t*} ≥ σk` gives `R_T > σk/2`, a contradiction.
+- *Does (8) hold at every candidate time on one input?* `[paper]` Yes. (8) is one union bound over all `ηk ≤ j ≤ ρk`, all tested windows and all entering states, for a single random `z`. The chained time lands in that interval by the choice `η + C(1+δ+η) < ρ`, and the bound is then used at that time however it was chosen.
+
+**Steps I checked and consider correct.** `[paper]`
+
+- Lemma 1. For `p ≤ ℓ` the window is exactly uniform. For `p > ℓ`: nearest integer 0 gives `‖·‖ ≥ 2^(−ℓ+3εk)`; otherwise the product of the six forms is at most `h|U−V|/2^p ≤ 2^(v−ℓ+2εk)`, exponentially small against height `2^(O(k))` because `3ε < δ`; removing a common factor only helps; finitely many ratios `U/V` cannot converge to 1 without equalling 1, and `U = V` is impossible since `h < 2^p`. The geometric sum gives `O(2^(−2εk))` for each character, and the Fejér count gives `O(2^(−v))`.
+- (4) and `0 ≤ E_t ≤ t/2` at records; "no new record in `g` steps forces more than `g/L` odds"; the window condition `t + v ≤ ℓ + LM_t − 3εk` follows from `R_t ≥ σk/2` and `4ε < σ/2`; `E_t ≤ (t/2)(3/2)^g < 2^v`; the two-sided bound on the main term uses `A < 3^s` and `z + 1 ≤ 2^ℓ`.
+- Corollary 1 in both directions, including the fallback to the last time with `H_t ≥ σk`, which exists because `H_0 ≥ ℓ ≥ σk`.
+- Theorem 6: nonnegative cycles; (7); the rational `y` (parity of `z_r`, denominators stay in lowest terms because `r ≥ 1`); equidistribution of `q`-windows of the 2-adic digits of `A'/3^R`; the cost bound by overlapping windows; the comparison for `j < k` and `j ≥ k`; the chaining; the (6) variant with `θρ < 1`; and §16 (zero-mean class has only zero-cost cycles, at most `m` scores below `K_0`, the recursion `t_{i+1} ≤ (1 − Cd)t_i + C(1+r)` with `0 < Cd < 1`).
+
+**Spot checks.** `[computed]` Python, exact arithmetic: (1) and (4) with `0 ≤ E_t ≤ t/2` at every record, 300 random `(a, z)` and 39 ticks each; the §14 identity `T^j n = 2^(k−j)(Q_j + 1) − 1` for `y = −13/9`, `k = 8, 12, 16`, three values of `z`, all `D ≤ j < k`. All pass.
+
+**Small points for the text, none affecting a result.**
+
+1. §9 says the integer offset runs "from 0 through `t+1`". At a record `E_t ≤ t/2`, so `⌊t/2⌋ + 1` suffices. Harmless.
+2. Lemma 1 is stated for `z` uniform on `[0, 2^ℓ)`. §§14–15 use it with the top bit of `z` fixed. The factor 2 is mentioned after Theorem 5 but not at the point of use in §15.
+3. Theorem 6's first assertion is proved in the contrapositive form "not every large input has a strict drop within `C·wd`". The inputs that witness it are the chain starts, which are at least `n/2^(ηk)`. One sentence saying that these are the "arbitrarily large `n`" of the statement would help a reader.
+4. The dependence on the `S`-adic Subspace Theorem makes every "sufficiently large `k`" ineffective. The paper says so under Lemma 1; the abstract and the three-conclusions table do not, and a reader may take the exponentially small fraction as explicit.
+
+**What I did not verify.** The exact statement of reference [7] against the form used (two variables, places `∞, 2, 3`); I used the standard Ridout–Schlickewei form from memory. The claim that 2 generates the units mod `3^R` is standard and I did not recheck §2's calculation.
