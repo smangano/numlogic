@@ -178,3 +178,41 @@ on $1v$ gives agreement on $B(v)$ and $C(v)$. Repeat down to length zero.
 [Lean proves this induction](../SmallMachineWindows.lean) for arbitrary
 length and arbitrary values of the function. The conditional mean again
 forces the constant to be zero, completing the paper proof.
+
+## Extension to the three copy-flip phases
+
+The same theorem also holds for 1494, 14031 and 18015. Here is the change
+to the proof. Use the 1494 state names, so A copies, B is the first flip
+and C is the optional second flip. The finite graph and centering
+arguments apply unchanged. Two successive zeros clear a full scan.
+The full scan A now has finite predecessors, so the earlier missing-value
+argument for reaching a record does not apply.
+
+Instead [Lean supplies arbitrarily late records](../SmallMachineCopyRaw.lean)
+for the unshifted orbit of 1. Width moves by $+2$ or $-1$, so any return
+requires a multiple of three ticks. Yet the low $m$ wires return after
+$2^m$ ticks. A bounded orbit would force a full return at such a time.
+
+As above, the record gives a reachable stack whose first $d-1$ stages
+are in A and whose last is B or C. Compare with the all-A stack. If the
+last states are A and B, feeding a zero changes them to A and C. If
+they are A and C, feeding a one changes them to B and A. In either
+case the first $d-1$ stages remain identical between the two stacks
+and act by a permutation on any fixed block. Hence absence of a positive
+cycle forces $f(Aw)=f(Bw)=f(Cw)$.
+
+For this table A and C take $0v$ to $0A(v)$ and $1A(v)$ respectively,
+so $f$ ignores its first bit. Comparing A and B on $0v$ gives agreement
+on $A(v)$ and $C(v)$ after that deletion. Comparing A and B on $1v$
+gives agreement on $B(v)$ and $A(v)$. Induction again forces constancy.
+This extension is a paper argument. The three-state local Lean lemma
+above covers the other two rules.
+
+Thus for copy-flip a fixed-window score with positive mean that guaranteed
+nonincrease at a fixed comparison on all large inputs would also give a
+uniform bound on the number of extra wires any orbit can gain. Indeed
+the bounded correction controls the gain at the comparison times, each
+tick adds at most one bit, and the finitely many small inputs have bounded
+images over any fixed number of ticks. [Claude's experiments](small-machines.md)
+give lower bounds on that possible allowance. Proving unbounded gains
+would exclude this whole class of scores.
