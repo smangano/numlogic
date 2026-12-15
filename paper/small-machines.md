@@ -18,7 +18,7 @@ A tick applies the whole scan once. A finite input has false wires from some poi
 
 `[computed]` Shortcut Collatz is the 5-state machine with states start, copy, and the three carry states of $3x+1$ (`check.py` compares the table with $T$ for $x<20000$). So the class contains the problem at $n=5$, and the conjecture is one entry of a table whose smaller rows can be worked out completely. The incrementer and the left shift are scans without the dropped wire.
 
-`[cited, from memory]` By Conway and Kurtz–Simon the question is undecidable for large enough $n$, because conditional affine maps are in the class. So the table has a first hard row. Where it is, and what the first hard machines look like, is the question.
+`[paper]` The question is undecidable over the whole class, and $\Pi^0_2$-complete: see [small-machine-undecidable.md](small-machine-undecidable.md). (An earlier version cited Conway and Kurtz–Simon for this. Their maps divide by an arbitrary modulus and a scan can only halve, so the citation alone did not give it; the new note shows every generalized Collatz map is in the class after re-encoding.) So the table has a hard end. Where it is, and what the first hard machines look like, is the question.
 
 ## 2. Tools
 
