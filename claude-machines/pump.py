@@ -74,9 +74,14 @@ def find(table, x, start=12, period=20, cut=15):
 
 
 def discover():
+    # Longer periods observed on the named seeds in Claude's remaining 70.
+    # Only the finite edge identities matter to Lean.
+    longer = {12582: 12, 3726: 42, 15873: 42, 28934: 42, 19062: 208}
     for code, seed in flagged():
         table = dec(code, 3)
         phases = find(table, seed)
+        if not phases and code in longer:
+            phases = find(table, seed, 90, longer[code], 12)
         if not phases:
             for x in range(65):
                 if x != seed:
@@ -105,7 +110,8 @@ def witnesses : List (Nat × Phase × List Phase) := [""")
     rows = []
     for code, phases in data:
         first, *rest = map(lean_phase, phases)
-        rows.append(f"  ({code}, {first}, [{', '.join(rest)}])")
+        phases = (", " if len(rest) < 4 else ",\n    ").join(rest)
+        rows.append(f"  ({code}, {first}, [{phases}])")
     print(",\n".join(rows) + "]")
     print("""
 set_option maxHeartbeats 0 in
