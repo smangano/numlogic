@@ -73,7 +73,7 @@ private theorem slot (p n i : Nat) (hi : i<n) : bit x (2*i+p) ≤ count x p n :=
     have := ih (by omega)
     omega
 
-private theorem blank (_hk : 5≤k) (c : candidate k x) (i : Nat)
+theorem blank (_hk : 5≤k) (c : candidate k x) (i : Nat)
     (hi : i<k/2) (le : 3≤2*i+k%2) : bit x (2*i+k%2)=0 := by
   let j := 1-k%2
   have e : j<i := by unfold j; omega

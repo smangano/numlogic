@@ -45,7 +45,7 @@ theorem exactCharge (hk : 5≤k) (room : 2*n≤k) (x a : Nat) :
     rw [charge,show 2*(n+1)=2+2*n by omega,two hk (by omega) x a]
     simp only [ih (by omega)]
 
-private theorem free (hk : 5≤k) (c : candidate k x) :
+theorem free (hk : 5≤k) (c : candidate k x) :
     delta (2^k) x=false ∧ (k%2=0 → x%2=0) := by
   have h := c.2.1
   have g := forced_le k x

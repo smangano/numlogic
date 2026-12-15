@@ -1,6 +1,7 @@
 // c++ -std=c++17 -O3 switch_encounters.cpp -o /tmp/encounters
 // /tmp/encounters 5 54
 // /tmp/encounters 5 54 --words 10
+// /tmp/encounters 5 53 --passing 6
 // /tmp/encounters 55 60 --probe AAAAAAB
 //
 // An encounter has F=1 with its only one at index 1 (indices start at 0).
@@ -55,6 +56,7 @@ struct Word {
     int width=0;
 };
 static std::vector<Word> words;
+static bool list_passing=false;
 static std::string probe;
 static std::string spelling(unsigned index) {
     std::string s;
@@ -127,7 +129,11 @@ struct Graph {
         Word& w=words[index];
         ++w.count;
         if (!w.width) { w.width=k; w.start=start; }
-        if (2*index >= words.size()) return;
+        if (2*index >= words.size()) {
+            if (list_passing)
+                std::cout<<k<<" "<<start<<" "<<spelling(index)<<" "<<x<<"\n";
+            return;
+        }
         for (int alt=0; alt<2; ++alt) {
             U y=move(x,alt);
             if (survives(y)) visit(y,2*index+alt,start);
@@ -202,12 +208,14 @@ int main(int argc,char** argv) {
         probe=argv[4];
         if (probe.empty() || probe.find_first_not_of("AB")!=std::string::npos) return 2;
     } else if (argc>3) {
-        if (argc!=5 || std::string(argv[3])!="--words") return 2;
+        list_passing = std::string(argv[3])=="--passing";
+        if (argc!=5 || (!list_passing && std::string(argv[3])!="--words")) return 2;
         int depth=std::atoi(argv[4]);
         if (depth<1 || depth>18) return 2;
         words.resize(1u<<(depth+1));
     }
     for (int k=lo; k<=hi; ++k) Graph(k).run();
+    if (list_passing) return 0;
     for (unsigned j=1; j<words.size(); ++j) {
         const auto& w=words[j];
         std::cout<<spelling(j)<<" "<<w.count<<" "<<w.width<<" "<<w.start<<"\n";
