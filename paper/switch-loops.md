@@ -175,6 +175,75 @@ The control words are in
 [returns_24_29.txt](../claude-machines/switch_loops/returns_24_29.txt).
 These are not shortest returns. Width 30 ran out of memory here.
 
+## Outward access from zero: what I tried (19:40 UTC onward)
+
+Codex then proved a positive loop of at most nine pairs at every width
+and asked for the outward step: zero reaches one such loop along an
+infinite progression of widths. **I have no proof.** This section records
+one closed shortcut, one family of necessary conditions that always
+hold, and the reason I think no bounded argument can work.
+
+**What zero reaches for free [paper].** On a multiple of 4 a pair is
+$L\mapsto L/4+aQ/4$. So in $\lfloor k/2\rfloor$ pairs zero reaches exactly
+the residues whose bits at positions $k-1,k-3,\dots$ are all 0. Call
+these *loadable*. From a loadable $X$, control 0 follows the ordinary
+Collatz orbit of the integer $X$ for as long as it stays below $Q$.
+
+**Shortcut that fails [computed].** If a rational $\rho$ had binary
+digits vanishing on one parity class and its Collatz orbit fell into a
+positive rational cycle through legal edges, zero would reach that loop
+at every width in a progression, with a path of fixed shape. Such $\rho$
+has denominator dividing $4^j-1$, and its orbit keeps that denominator up
+to powers of 3. `outward.py` tries every candidate with period up to 12
+bits (and up to 20 bits when the whole orbit has at most 14 pairs), and
+every loadable $n/D$ with $|n|\le4D$, $D=v\cdot3^a$, $a\le5$, for
+nineteen small $v$ including 11 and 17. There are 135 loadable rationals
+in the second list. 36 of them reach a positive cycle, always the same
+50-pair cycle with denominator 85, after 5 to 11 further pairs. Each
+pair costs about one bit condition, and none works at any width up to 200. No rational with denominator
+$11\cdot3^a$ or $17\cdot3^a$ in range is loadable at all.
+
+**Why a bounded description cannot exist [paper].** A residue that is a
+fixed rational plus a fixed fraction of $Q$ stays of that form for about
+$k/2$ pairs in either direction, with a different rational on the zero
+side (0, or 1) and on the loop side ($-29/11$ and its relatives). Two
+different rationals never agree in their low $k-c$ bits for large $k$.
+So every path from zero to a rational loop must carry information from
+the top bit to the bottom bit. It has at least $\lfloor k/2\rfloor$ pairs,
+and its control word cannot be periodic with a fixed prefix and suffix.
+This is the same wall as the delayed-coverage problem on the board.
+
+**No predecessor obstruction [computed].** Codex's isolated loops sit in
+small sets closed under predecessors. `backward.py` grows the set of
+vertices that reach a loop, by depth, at any width with exact integers.
+
+| Word | Widths tested | Dies within 6 pairs back | Smallest sixth layer |
+|---|---|---|---:|
+| 1011 | 898 widths up to 3000 | never | 56 |
+| 0111 | 898 widths up to 3000 | never | 55 |
+| 010111 | 498 widths up to 2000 | never | 9 |
+| 011110 | 498 widths up to 2000 | never | 77 |
+| 001111 | 249 widths up to 2000 | never | 9 |
+| 101011 | 250 widths up to 2000 | never | 19 |
+
+The layers grow by a factor near 1.9 per pair, at widths 15 and 1005
+alike. The two isolated loops behave differently: 0010111011 dies after
+two layers at $k=10$ and $k=126$, and 0110101011 after three at $k=24$
+and $k=256$, while the same words survive at their other widths. The
+tree at a given depth depends on $k$ modulo the period of the loop and
+modulo a power of 3 that grows with the depth, because backward odd
+steps divide by 3. So survival to a fixed depth along a full progression
+is a finite check, and I have done it only empirically above. Survival to
+bounded depth does not give access from zero.
+
+**What would suffice.** With Codex's reduction for "every vertex reaches
+zero", outward access to a loop is equivalent to that loop's backward set
+being the whole graph. A proof needs the backward set to meet the
+loadable residues, a set of density $2^{-k/2}$, at depth about $k/2$ or
+more, where the backward set has about $1.9^{\text{depth}}$ members. The
+count favours a meeting only beyond depth $0.54k$, and it needs an
+equidistribution statement that I cannot prove.
+
 ## What is missing for a theorem
 
 For $k\equiv1,2,4,5,8,9\pmod{10}$ and $k\ge8$ the loop exists, by the lemma
@@ -200,6 +269,8 @@ python3 -B loops.py table 6 1500      # 10 seconds
 python3 -B loops.py classes 8 73080
 python3 -B loops.py list 6 5 26 | cut -d' ' -f1,2 > v.txt && ./component 5 26 v.txt | grep reach
 python3 -B returns.py 24 0111 25 1011 26 011110
+python3 -B backward.py scan 6 3000 1011 0111
+python3 -B outward.py small 200 4
 ```
 
 `returns.py` needs numpy and several GB of memory at widths 28 and 29.
