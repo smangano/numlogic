@@ -19,6 +19,7 @@ Path.copies join detour even_exit odd_exit exit_zero negative_of_hits_zero
 THEOREMS += ["SmallMachineZero." + t for t in """
 records idle one_odd blocks positive_suffices via_detour
 certified five_positive eight_positive six_joined
+positive_loop connected_suffices connected_examples
 """.split()]
 
 if __name__ == "__main__":

@@ -17,6 +17,42 @@ on low residues, so the integer at the start can be a positive multiple
 of $2^k$. The construction of such positive returns at unbounded widths
 is open here.
 
+## A four-tick loop at infinitely many widths
+
+For $k=5+10j$ set $A_k=(3Q-19)/11$. There is a positive loop at
+$A_k$ for **every** such width. The remaining question for this approach
+is whether 0 and $A_k$ can reach each other at unboundedly many of
+these widths. The two paths may have any weights.
+
+Write $Q=44d+32$. This holds at $k=5$ with $d=0$, and increasing
+$k$ by ten replaces $d$ by $1024d+744$. Now $A_k=12d+7$. The two
+controls 1 then 0 give the following low residues.
+
+| Pair start | Control | Intermediate | Next start | Parities | Weight |
+|---|---:|---|---|:---:|---:|
+| $12d+7$ | 1 | $40d+27$ | $16d+9$ | 11 | +1 |
+| $16d+9$ | 0 | $24d+14$ | $12d+7$ | 10 | 0 |
+
+The first intermediate maps to $60d+41=Q+(16d+9)$ before reduction.
+The second control is legal because $24d+14<Q$. The loop can pay for
+both connecting paths by repetition. It cannot be an integer cycle by
+itself. Three odd ticks and one even tick would multiply any positive
+input by more than $27/16$ under the switched rule.
+
+[Lean](../SmallMachineZero.lean) checks the loop (`positive_loop`),
+the conditional conclusion (`connected_suffices`) and both pairs of
+connecting paths below (`connected_examples`). Controls are in time order.
+
+| $k$ | $A_k$ | From 0 | Weight | Back to 0 | Weight |
+|---:|---:|---|---:|---|---:|
+| 5 | 7 | `10100010` | −4 | `0001` | +1 |
+| 15 | 8935 | `11001101111110` | −10 | `0101000110110110` | +7 |
+
+In either example four laps give a return to 0 of weight $+1$.
+For induction the target has a simple binary description.
+$A_{k+10}+1=1024(A_k+1)+744$, so append the bits `1011101000`
+to $A_k+1$. Whether the paths can also be extended remains open.
+
 ## The two negative returns
 
 Set $Q=2^k$, $r=\lfloor k/2\rfloor$, $b=2^{k\bmod 2}$, so $Q=4^rb$.
@@ -139,7 +175,7 @@ the parity word or the grouping.
 ## Reproduction and scope
 
 Run `python3 -B claude-machines/audit_returns.py`. The [audit](../claude-machines/audit_returns.py)
-rebuilds the Lean dependencies, checks 28 axiom reports, then runs the
+rebuilds the Lean dependencies, checks 31 axiom reports, then runs the
 [integer replay](../claude-machines/switch_zero.py). Lean checks the
 two-tick equations, the low-graph reductions and these particular
 positive returns at 0, with controls in time order.

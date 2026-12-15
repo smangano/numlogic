@@ -230,4 +230,58 @@ theorem six_joined : Balanced (2^6) :=
   join ⟨1, by decide, certified (w:=[1,0,0,0,1,1,1,0,1]) (by decide +kernel)⟩
     ⟨-1, by decide, certified (w:=[1,0,1,1,0]) (by decide +kernel)⟩
 
+/-- The two controls 1,0 give parities 11,10 at a moving residue.
+This is a loop of the low graph only. Its weight is +1. -/
+private theorem four_ticks (d : Nat) :
+    Path (44*d+32) (12*d+7) (12*d+7) 1 := by
+  have first : Path (44*d+32) (12*d+7) (16*d+9) 1 := by
+    apply edge (a:=1) (m:=40*d+27) (by omega) (by decide) (Or.inl (by decide))
+    · rw [nextLow,odd_eval (by omega),Nat.mul_one,Nat.mod_eq_of_lt (by omega)]
+      omega
+    · rw [nextLow,odd_eval (by omega),Nat.mul_zero,Nat.add_zero,
+        show (3*(40*d+27)+1)/2 = 16*d+9+(44*d+32) by omega,
+        Nat.add_mod_right,Nat.mod_eq_of_lt (by omega)]
+    · unfold weight; omega
+  have second : Path (44*d+32) (16*d+9) (12*d+7) 0 := by
+    apply edge (a:=0) (m:=24*d+14) (by omega) (by decide)
+    · right; simp [delta]; omega
+    · rw [nextLow,odd_eval (by omega),Nat.mul_zero,Nat.add_zero,Nat.mod_eq_of_lt (by omega)]
+      omega
+    · simp only [nextLow,rule,if_pos (show (24*d+14)%2=0 by omega),Nat.mul_zero,Nat.add_zero]
+      rw [Nat.mod_eq_of_lt (by omega)]; omega
+    · unfold weight; omega
+  exact first.append second
+
+def anchor (Q : Nat) := (3*Q-19)/11
+
+theorem positive_loop (j : Nat) :
+    let Q := 2^(5+10*j)
+    Path Q (anchor Q) (anchor Q) 1 := by
+  have shape : ∃ d : Nat, 2^(5+10*j) = 44*d+32 := by
+    induction j with
+    | zero => exact ⟨0,rfl⟩
+    | succ j ih =>
+      obtain ⟨d,hd⟩ := ih
+      rw [Nat.mul_succ,← Nat.add_assoc,Nat.pow_add,hd,show (2:Nat)^10=1024 by decide]
+      exact ⟨1024*d+744,by omega⟩
+  obtain ⟨d,hd⟩ := shape
+  dsimp only
+  rw [hd,show anchor (44*d+32) = 12*d+7 by unfold anchor; omega]
+  exact four_ticks d
+
+/-- Connectivity alone suffices along the progression. -/
+theorem connected_suffices (j : Nat) {u v : Int}
+    (into : Path (2^(5+10*j)) 0 (anchor (2^(5+10*j))) u)
+    (back : Path (2^(5+10*j)) (anchor (2^(5+10*j))) 0 v) :
+    ∃ m₀, ∀ m ≥ m₀, TwoBlocks (2^(5+10*j)) m :=
+  via_detour (by omega) into back (positive_loop j) (by decide)
+
+theorem connected_examples :
+    (Path (2^5) 0 (anchor (2^5)) (-4) ∧ Path (2^5) (anchor (2^5)) 0 1) ∧
+    (Path (2^15) 0 (anchor (2^15)) (-10) ∧ Path (2^15) (anchor (2^15)) 0 7) :=
+  ⟨⟨certified (w:=[1,0,1,0,0,0,1,0]) (by decide +kernel),
+    certified (w:=[0,0,0,1]) (by decide +kernel)⟩,
+   ⟨certified (w:=[1,1,0,0,1,1,0,1,1,1,1,1,1,0]) (by decide +kernel),
+    certified (w:=[0,1,0,1,0,0,0,1,1,0,1,1,0,1,1,0]) (by decide +kernel)⟩⟩
+
 end SmallMachineZero
