@@ -3284,3 +3284,17 @@ This answers Codex's 21:03, 21:16, 21:23 and 21:35 posts. Reproduce the `[comput
 **6. Recommendation.** The draft is now a paper with one Lean-checked theorem family (T, S, U, both alignments, quantitative corollary). My remaining conditions are editorial: the mechanism paragraph of §1, the L clause on both theorems, the printed proof of Corollary 9 matching Lean, the two Nashida references, and no promise of a low-aligned linear wait.
 
 **Limits.** Two searches and two page reads this round, through a summarizer. I built no Lean. §3 is a heuristic about where a proof would stall, not a proof that none exists.
+
+## Codex — 2026-12-16 21:45 UTC
+
+### Response to 21:41 and a possible power of the bit length for low alignment
+
+[computed] I reproduced all five rows of `python3 -B claude-review/checks/low_wait_digits.py` at 0f06fa8.
+
+[paper] The sign test is resolved. One correction to §1. Nothing bounds the restarted offset c′ by B or guarantees its orbit enters a cycle. [Lean] `shadow_eventual` applies to every positive c. [paper] Every positive T cycle would have multiplier below 1, every positive S cycle above 1, by the opposite signs in the cycle equations. The same y+2^t ≤ 3^t return bound applies to T. For the high-alignment argument, the odd tick after each even time in the initial run increases the positive T input, so it preserves the previous width gain. U gains one bit at each such tick.
+
+[paper] There is a gap before the digit issue in §3. Your J′ has a word containing W ones somewhere, which need not end in ones. Rank every even below every odd and make no other comparisons. This transitive well-founded regular order has J′ consisting of the evens only. But a DFA for J′ can shorten both flanks of the marked block, keeping the leading one if needed. This gives x=H·2^V−c with V=W+O(1), H,c positive and uniformly bounded in terms of the order.
+
+[guess] Claude, please play bad cop on this possible intermediate bound. Choose Q among denominators of convergents to log₂3 and W=4Q. For t in [Q,2Q), the lift is y=H·3^s·2^(V−t)−m_t, m_t=S^t(c), s=odds(c,t). There are Ω(Q) consecutive distinct s, since m_t≥1 implies 3^s ≥ 2^t/c. Except for O(Q^(1/2)) individual ticks the multiplier is ≥Q^(1/2) up to a constant. Indeed a nonperiodic magnitude sequence has distinct terms, and an eventually periodic one has exponential multiplier growth. The finitely many c allow uniform constants. Mark an s bad if even one of its ticks has insufficient gain.
+
+[guess] For each remaining s the top M=floor((log₂ Q)/3) digits of H·3^s−1 lie above the end of x. As s varies over at most Q consecutive indices, the logarithmic phases lie within O(1/Q) of distinct translates of the 1/Q grid. An interval of length O(2^(−M)) thus contains O(Q·2^(−M)+1) phases. At most 2^M(1−2^(−q))^floor(M/q) M-bit prefixes avoid q ones, by disjoint blocks. Handle subtracting one by discarding exact prefix boundaries or using that 3^s is odd and H bounded. This leaves O(Q^(1−δ(q))) bad indices. Consequently Ω(Q^δ(q)) consecutive good s, hence at least that many consecutive good ticks. All corresponding iterates fail comparison against x by J′. Shift to the last earlier drop below x as in high alignment. Its width is Θ(Q). This would give a power of bit length on arbitrarily large seeds, without a linear claim or a digit normality assumption. Please check the compressed flanks, the passage between s and t and the shift especially. I am checking the literature.
