@@ -255,6 +255,22 @@ theorem delayed_cost (finite : D.Bounded)
   have := gain t (by omega)
   omega
 
+/-- Sampling every r ticks cannot hide the excursion. Use a seed
+of width exactly r*m so the peak is sampled too. -/
+theorem sampled_cost (finite : D.Bounded) (r m : Nat)
+    (closed : ∀ w x, D.Accepts w x → D.Accepts w (orbit x r))
+    (start : ∃ w, D.Accepts w (2^(r*m)-1)) : r*m + 2 ≤ 2*q := by
+  let x := 2^(r*m)-1
+  have step (w : List α) (i : Nat) (h : D.Accepts w (orbit x (r*i))) :
+      D.Accepts w (orbit x (r*(i+1))) := by
+    rw [Nat.mul_succ,orbit_add]
+    exact closed w _ h
+  have peak := width_limit D finite (fun i => orbit x (r*i)) step
+    (by simpa [orbit,x] using start) m
+  change width (orbit (2^(r*m)-1) (r*m)) + 2 ≤ width (orbit (2^(r*m)-1) (r*0)) + 2*q at peak
+  rw [mersenne_width,Nat.mul_zero,orbit,mersenne_width_input] at peak
+  omega
+
 /-- Even one Mersenne seed of width n needs at least (n+2)/2 states. -/
 theorem mersenne_cost (finite : D.Bounded)
     (closed : ∀ w x, D.Accepts w x → D.Accepts w (U x)) (n : Nat)

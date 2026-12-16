@@ -17,14 +17,16 @@ SmallMachineUCell SmallMachineUFront SmallMachineUSparse SmallMachineUMersenne
 CollatzRecodingMath SmallMachineUTrace SmallMachineUAlarm
 SmallMachineUEnvelopeLower SmallMachineUEnvelope SmallMachineUEnvelopeRun
 SmallMachineUPeriodic SmallMachineUFromEnvelope SmallMachineUCounter
-SmallMachineUProgress
+SmallMachineUProgress SmallMachineUEnvelopeNFA
 """.split()
 
 THEOREMS = """
 trace_iff trace_representative trace_realize_small Monitor.short_path
-Monitor.excess_cost Monitor.mersenne_cost Monitor.defeat_advice
+Monitor.excess_cost Monitor.mersenne_cost Monitor.defeat_advice Monitor.promised_cost
 EnvelopeLower.fiber_bound EnvelopeLower.width_limit EnvelopeLower.delayed_cost
-EnvelopeLower.impossible Envelope.eleven_controls Envelope.machine_iff
+EnvelopeLower.sampled_cost EnvelopeLower.impossible
+EnvelopeLower.NFA.subset_iff EnvelopeLower.NFA.impossible
+Envelope.eleven_controls Envelope.machine_iff
 Envelope.cover_all Envelope.cover_step Envelope.cover_lt
 Envelope.separation Envelope.mersenne_name Sparse.periodic_one
 repetition_hits_one Certifies.terminates from_envelope
@@ -36,6 +38,8 @@ EXAMPLES = """
 open SmallMachineU SmallMachineRegular
 example : width 31 = 5 := by decide +kernel
 example : width (orbit 31 5) = 10 := by decide +kernel
+example : (trace 31 16).foldl counterStep (some 0) = some 0 := by decide +kernel
+example : (trace 31 17).foldl counterStep (some 0) = none := by decide +kernel
 example : (trace 31 20).foldl (capStep 5) (capStart 5) = capRing 5 := by decide +kernel
 example : (trace 31 20).foldl (capStep 4) (capStart 4) = capDead 4 := by decide +kernel
 """
@@ -61,7 +65,7 @@ def main():
             if messages.strip():
                 raise SystemExit(messages)
         (out / "Audit.lean").write_text(
-            "import SmallMachineUProgress\n" + EXAMPLES +
+            "import SmallMachineUProgress\nimport SmallMachineUEnvelopeNFA\n" + EXAMPLES +
             "".join(f"#print axioms SmallMachineU.{name}\n" for name in THEOREMS))
         report = lean("Audit.lean")
         print(report, end="")
@@ -77,7 +81,8 @@ def main():
                 raise SystemExit("Unexpected axiom report for " + decl)
             if set(line[len(prefix):-1].split(", ")) - {"propext", "Classical.choice", "Quot.sound"}:
                 raise SystemExit("Unexpected axiom in " + decl)
-        print(f"Verified {len(MODULES)} modules, {len(THEOREMS)} declarations and 4 examples.")
+        print(f"Verified {len(MODULES)} modules, {len(THEOREMS)} declarations "
+              f"and {EXAMPLES.count('example :')} examples.")
 
 
 if __name__ == "__main__":

@@ -226,6 +226,46 @@ theorem mersenne_cost {s : Fin q} (sound : ∀ x, 1 < x → D.safe s x)
   apply D.rise_cost sound _ (mersenne_odd n) hit
   omega
 
+/-- Design anew for each N and ignore every error outside the promise
+1 < x < 2^N. The number of states still grows at least linearly. -/
+theorem promised_cost {s : Fin q} {N : Nat}
+    (works : ∀ x : Nat, 1 < x → x < 2^N → D.safe s x ∧ D.live s x) :
+    N ≤ 2*q := by
+  apply Nat.le_of_not_gt
+  intro small
+  let x := 2^(q+1)-1
+  have qpos : 0 < q := Nat.zero_lt_of_lt s.isLt
+  have mx : 1 < x := by
+    have := Nat.pow_le_pow_right (n := 2) (by decide) (show 2 ≤ q+1 by omega)
+    unfold x
+    omega
+  have below : x < 2^N := by
+    have := Nat.pow_le_pow_right (n := 2) (by decide) (show q+1 ≤ N by omega)
+    unfold x
+    omega
+  obtain ⟨safe,t,hit⟩ := works x mx below
+  have rise (i : Nat) (hi : i < q) : orbit x i % 2 = 1 :=
+    mersenne_odd (q+1) i (by omega)
+  have lt : q < t := by
+    obtain ⟨i,le,drop⟩ := safe t hit
+    have eq : trace x (q+([] : List Bool).length) =
+        List.replicate q true ++ ([] : List Bool) := by simpa using trace_rise rise
+    have high := no_drop (by omega) (by simp) eq i
+    simp only [List.length_nil,Nat.add_zero] at high
+    omega
+  have path : ∃ u, D.alarms (D.read s (List.replicate q true)) u := by
+    refine ⟨(trace x t).drop q,?_⟩
+    rw [← trace_rise rise,alarms,← read_append,← trace_take x t q (by omega),
+        List.take_append_drop]
+    exact hit
+  obtain ⟨u,a,short⟩ := D.short_path path
+  obtain ⟨y,hy,bound,eq⟩ := trace_realize_small (List.replicate q true ++ u)
+  rw [List.length_append,List.length_replicate] at eq bound
+  have sy := (works y hy (Nat.lt_of_lt_of_le bound
+    (Nat.pow_le_pow_right (by decide) (by omega)))).1
+  obtain ⟨i,le,drop⟩ := sy (q+u.length) (by rw [eq,alarms,read_append];exact a)
+  exact Nat.not_le_of_lt drop (no_drop (by omega) (by omega) eq i le)
+
 /-- Either force an alarm while extending the word, or leave a state
 from which no continuation can trigger one. -/
 private theorem exhaust (states : List (Fin q)) (p : List Bool) :
