@@ -73,6 +73,8 @@ Run `python3 -B SmallMachineRankAudit.py` for the comparison, convergence and im
 
 **How far must a finite test look?** [Lean proves Corollary 9 and a sharper bound](SmallMachineRankBand.lean) for either alignment. Fix a $q$-state order as above, a positive cutoff $B$, a horizon $r\ge1$ and a width $K$ above the bit length of $B$. Some seed fails to show a drop below its initial rank for $r$ ticks, with all $r+1$ values between $K$ and $K+r+(6q)^r-1$ bits. [Pages 9–10](output/pdf/synchronous-rankings.pdf#page=9) explain how six possible arithmetic values replace the original factor of 160. [Lean also checks the waiting-time bounds](SmallMachineRankWait.lean).
 
+**Does the sign matter?** [Theorem 10](output/pdf/synchronous-rankings.pdf#page=11) proves the same bounded-wait obstruction for the positive shortcut $3x-1$ map with either end aligned. For any period limit $L$, [Lean verifies](SmallMachineRankMinus.lean) that all terms of the failing segment can be distinct and outside every cycle of period at most $L$. The seed may depend on $L$. The [low-aligned proof](SmallMachineRankMinusBarrier.lean) extends a block of zeros that forms beyond the original seed. [The high-aligned proof](SmallMachineRankMinusHigh.lean) extends zeros before a final one.
+
 Run `python3 -B paper/check-synchronous.py` for the examples and finite checks of the two graph automata. To rebuild the PDF and its diagram, run `python3 -B paper/build-synchronous.py` with ReportLab and Tectonic installed.
 
 **[How much of the future survives the last input bit?](paper/exhaustion-languages.md)** After $s\ge2$ odd ticks by exhaustion, shortcut Collatz has $3^{s-1}$ possible states and the alternative five-state map has $2^{s-2}$. [Lean checks the exact alternative image](SmallMachineUImageWords.lean) and the [Collatz word realization](BooleanExhaustionWords.lean). Both Collatz and the packed Gray map admit every next $h$-bit parity word for $s\ge h+2$. Yet every packed input greater than one loses width by exhaustion. The note derives the counts for growing observation lengths. Run `python3 -B claude-machines/audit_exhaustion.py` for the checks.
@@ -907,6 +909,8 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineRankHigh SmallMachineRankSeparation \
     SmallMachineRankCut SmallMachineRankCutWords SmallMachineRankCutScan \
     SmallMachineRankCutEdge SmallMachineRankCutCollision SmallMachineRankBand SmallMachineRankWait \
+    SmallMachineRankZeros SmallMachineRankMinusLift SmallMachineRankMinusRise \
+    SmallMachineRankMinusBarrier SmallMachineRankMinusHigh SmallMachineRankMinus \
     CollatzReachableCut \
     CollatzMersenneAfterShadowRigidity CollatzMersenneMerges CollatzMersenneHard \
     CollatzMersenneHardLift CollatzMersenneHardRealization CollatzMersenneAncestors \

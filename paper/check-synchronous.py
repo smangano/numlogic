@@ -130,6 +130,32 @@ def orbit(step, x, ticks):
     return path
 
 
+def minus(x):
+    return (3*x-1)//2 if x % 2 else x//2
+
+
+def check_minus():
+    # The six zeros must face padding on the seed, followed by a leading 1.
+    x = 2**12 + 1
+    y = orbit(minus, x, 12)[-1]
+    assert y == 3**12 + 1 == 531442
+    assert f"{x:->20b}" == "-------1000000000001"
+    assert f"{y:b}" == "1" + "000000" + "1101111110010"
+    # Independent checks of the affine identity and the return bound.
+    for x in range(1, 4097):
+        y, mult, error = x, 1, 0
+        for t in range(1, 21):
+            if y % 2:
+                mult *= 3
+                error = 3*error + 2**(t-1)
+            y = minus(y)
+            assert 2**t*y == mult*x - error
+            assert 0 <= error <= 3**t - 2**t
+            if y == x:
+                assert x + 2**t <= 3**t
+    print("3x-1: aligned example and 4096 positive seeds through 20 ticks")
+
+
 def examples():
     path = orbit(tick, 4095, 101)
     assert path[:6] == [4095, 6143, 9215, 13823, 20735, 31103]
@@ -156,5 +182,6 @@ if __name__ == "__main__":
         raise RuntimeError("Run without -O to enable the checks")
     check_graph(low, low_final, False)
     check_graph(high, high_final, True)
+    check_minus()
     examples()
     print("All checks passed.")

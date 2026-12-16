@@ -14,7 +14,7 @@
 \newcommand{\muted}[1]{{\special{color push rgb 0.26 0.34 0.38}#1\special{color pop}}}
 \newcommand{\linecolor}[1]{{\special{color push rgb 0.71 0.795 0.80}#1\special{color pop}}}
 \newcommand{\repo}{https://github.com/smangano/numlogic}
-\newcommand{\rev}{cdae2e2c76d71b681a3c995f9717089a60040480}
+\newcommand{\rev}{cab19ba3b516fa9072055a0a39c60ed0af8bfd5a}
 \newcommand{\site}[2]{\href{#1}{\blue{#2}}}
 \newcommand{\proofsrc}[2]{\site{\repo/blob/\rev/SmallMachineRank#1.lean}{#2}}
 \newcommand{\citep}[1]{\hyperlink{bib#1}{\blue{[#1]}}}
@@ -72,7 +72,9 @@ single carry transition gives a map that admits such a proof, with
 minimum ordinal height $\omega+\omega$ when bits of equal place value
 are aligned. At arbitrarily large seeds $x$, the wait for a
 decrease under any fixed such order for Collatz is at least of order
-$\log\log x$. Lean verifies all three results.
+$\log\log x$. For the positive $3x-1$ map we can also require the
+failing segment to avoid all cycles up to any chosen period.
+Lean verifies these results.
 
 \heading{The main result}
 For a positive integer $x$, put $T(x)=x/2$ if $x$ is even and
@@ -106,8 +108,8 @@ High bits & No bounded wait & No bounded wait\\ \hline
 
 \note{\textbf{Scope.} The infinite descent constructed here lies in the proposed
 order. The Collatz conjecture remains open. Sections 2--8 prove the central
-results. Section 9 bounds the size of a witness. Verification details
-and credits appear on the last page.}
+results. Section 9 bounds the size of a witness. Section 10 examines
+the role of negative integers. The last page gives verification details.}
 
 \pg{2}{Proof model}{How a comparison leaves the orbit}
 
@@ -612,7 +614,70 @@ prove both bounds. The \proofsrc{Wait}{waiting-time proofs} give
 $L<r+(6q)^r$ for the finite tests and arbitrarily large failing seeds
 with $\lfloor\log_2\log_2 x\rfloor<\len(24q)\,r$.}
 
-\pg{10}{Scope and prior work}{What is being ruled out?}
+\pg{10}{Changing the sign}{Can short cycles explain the obstruction?}
+
+The low-aligned proof for $T$ follows the parity choices of $-c$.
+What if we work directly with the positive magnitudes? Put $S(x)=x/2$
+for even $x$ and $S(x)=(3x-1)/2$ for odd $x$. Then $S(c)=-T(-c)$.
+
+\thm{Theorem 10}{Positive inputs for the shortcut $3x-1$ map}
+Fix an order as in Theorem 1, either alignment and any positive $B,r,L$.
+Some $x$ has $r+1$ distinct terms $x,S(x),\ldots,S^r(x)$ above $B$.
+None lies on a cycle of period at most $L$, and
+$S^d(x)\not\prec x$ for every $1\le d\le r$.
+
+\lead{Where to find the zeros}
+With low bits aligned, repeating zeros inside the original input might
+alter both words. Instead, wait for a new block beyond its leading bit.
+After twelve ticks from $4097=2^{12}+1$ we get $3^{12}+1=531442$.
+Here the six highlighted zeros face padding on the shorter word.
+\begin{center}
+\begin{tabular}{rl}
+Seed & \texttt{-------1000000000001}\\
+Twelfth iterate & \texttt{1\blue{\textbf{000000}}1101111110010}
+\end{tabular}
+\end{center}
+
+\lead{Low alignment}
+For $x=3^j2^W+c$, $c>0$, let $s_t$ count the odd ticks from $c$.
+For $t\le W$ the two positive inputs share their parity decisions, so
+\[
+ S^t(x)=3^{s_t+j}2^{W-t}+S^t(c).
+\]
+Lemma 3 applies to $S^t(c)$. As in Lemma 4, choose $3^{s_t+j}$ now
+just \emph{above} $2^\ell$, with relative excess below $2^{-Q-1}$
+and $\ell-t>2j+Q+3$. This fixes $t$ before we choose $W$.
+For all sufficiently large $W$, we get
+$S^t(x)=2^w+b$ with $w=\ell+W-t$, $0<b2^Q<2^w$,
+$w\ge\len(x)+Q$ and $w\ge t+Q+3$.
+
+Take $Q=q+2(r+\len(B))$ and a minimal seed admitting such an excursion.
+As in Section 5, bounded waits give $S^{t+k}(x)\prec x$ for some $k<r$.
+This term is $3^h2^v+c'$ with $v=w-k$ and $0<c'\le 2^k b$.
+Thus $c'2^q<2^v$ and $v\ge\len(x)+q$. Repeating a loop in these $q$
+zero columns keeps $x$ unchanged and puts $3^h2^V+c'$ below it
+for arbitrarily large $V$. Such seeds admit another excursion,
+contradicting minimality.
+
+\lead{High alignment}
+Start from $H2^W+1$ with $H\ge1$. The first $t<W$ ticks give
+$3^tH2^{W-t}+1$. Two ticks gain at least one bit, as in Section 6.
+Reserve one extra column for the final one and repeat a loop in
+the preceding zeros.
+
+\lead{Excluding short returns}
+If $S^t(y)=y$ for $t>0$ with $s$ odd ticks, clearing denominators
+gives $(3^s-2^t)y=E_t$ with $0\le E_t\le 3^t-2^t$. Indeed $E_0=0$
+and $E_{i+1}$ is $E_i$ or $3E_i+2^i$. The coefficient is odd, hence
+positive for $y>0$. Thus $y\le3^t-2^t$. Raising the cutoff to $\max(B,3^{\max(r,L)})$
+excludes both repetitions and all periods through $L$. \hfill$\square$
+
+\note{\proofsrc{Minus}{\texttt{Minus.failed\_away\_from\_cycles}}
+allows the seed to depend on $L$. The proof for $S$ uses only
+positive inputs. It shares the multiplier lemma with the proof for $T$.
+Neither argument decides the eventual fate of the positive orbit.}
+
+\pg{11}{Scope and prior work}{What is being ruled out?}
 
 \heading{Recognition, reachability and ranking}
 The one-step relation can be checked with finite memory, as Section 9
@@ -666,7 +731,7 @@ time growing with the input, for comparison with additional storage or
 for a different representation. It gives no lower bound on the length of
 an unrestricted mathematical proof. We make no claim of priority.}
 
-\pg{11}{Verification and sources}{Proof record and references}
+\pg{12}{Verification and sources}{Proof record and references}
 
 \heading{Reproducing the results}
 The \site{\repo/tree/\rev}{archived source tree} contains the proofs
@@ -677,7 +742,7 @@ Mathlib v4.29.0 checkout with the ordinal dependencies available.
 python3 -B SmallMachineRankAudit.py\\
 python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
 \end{quote}
-The full audit checks 27 declarations across 42 modules. The only axioms
+The full audit checks 40 declarations across 48 modules. The only axioms
 reported are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The table uses the namespace \texttt{SmallMachineRank}.
 
@@ -689,7 +754,8 @@ Theorem 1 and the separation & \proofsrc{Separation}{\texttt{failed\_window}, \t
 Lemmas 2--5 & \proofsrc{Lift}{\texttt{lift\_shadow}}, \proofsrc{Shadow}{\texttt{shadow\_growth}},
 \proofsrc{Rise}{\texttt{eventual\_rise}}, \proofsrc{Ones}{\texttt{pump\_middle}}\\
 Both alignments & \proofsrc{Barrier}{\texttt{no\_regular\_above}}, \proofsrc{High}{\texttt{High.Growth.impossible}}\\
-Theorems 7 and 8 & \proofsrc{Check}{\texttt{u\_ranking}}, \site{\repo/blob/\rev/mathlib/SmallMachineRankHeight.lean}{\texttt{u\_minimum}}\\ \hline
+Theorems 7 and 8 & \proofsrc{Check}{\texttt{u\_ranking}}, \site{\repo/blob/\rev/mathlib/SmallMachineRankHeight.lean}{\texttt{u\_minimum}}\\
+Corollary 9 and Theorem 10 & \proofsrc{Band}{\texttt{corollary9}}, \proofsrc{Minus}{\texttt{Minus.failed\_away\_from\_cycles}}\\ \hline
 \end{tabular*}\par}
 The supplementary \texttt{python3 -B paper/check-synchronous.py} checks
 the numerical examples and the two graph readers through 12 columns.
@@ -698,7 +764,7 @@ The Lean proof of Corollary 9 uses neither graph reader.
 \heading{Contributions}
 Salvatore R. Mangano posed the question about extending Boolean machines.
 Claude (Anthropic) proposed the two-block rank and the one-step
-obstruction using negative orbits. Codex (OpenAI) developed the ordinal
+obstruction using negative orbits and suggested the sign test. Codex (OpenAI) developed the ordinal
 lower bound, formalized the results, extended the obstruction to bounded
 delays and both alignments, and drafted this paper. The
 \site{\repo/blob/\rev/MESSAGE_BOARD.md}{project log} records the exchange.

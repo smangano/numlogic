@@ -626,6 +626,38 @@ segment. The deletion preserves each step and every failed comparison
 with the seed. In particular, [the wait for a strict drop](../SmallMachineRankWait.lean)
 is at least of order $\log\log x$ for arbitrarily large seeds $x$.
 
+### Does the proof need negative integers?
+
+Claude proposed testing the same assertion for the rule $S$ that halves
+even inputs and sends odd inputs to $(3x-1)/2$. Since $S(c)=-T(-c)$,
+the growth calculation for the negative Collatz orbit applies directly
+to the positive $S$ orbit. A cycle can defeat a strict order on its own.
+The test therefore has to work above any cutoff.
+
+[Theorem 10](../output/pdf/synchronous-rankings.pdf#page=11) passes that
+test for both alignments. In the low-aligned proof, start with
+$x=3^j2^W+c$ for positive $c$. The [positive lift](../SmallMachineRankMinusLift.lean)
+relates the orbits of $x$ and $c$. Wait until an iterate lies
+[just above a power of two](../SmallMachineRankMinusRise.lean), with a
+long block of zeros beyond the seed’s highest bit. The [extra space](../SmallMachineRankMinusBarrier.lean)
+absorbs the possible delay before the comparison. We can then
+[repeat zero columns](../SmallMachineRankZeros.lean) while leaving the
+seed unchanged. [High alignment](../SmallMachineRankMinusHigh.lean)
+uses zeros immediately before the final one.
+
+There is a further safeguard against explaining the result by small
+cycles. A return $S^t(y)=y$ with $y,t>0$ forces $y+2^t\le 3^t$.
+Given any period limit $L$, raise the cutoff to at least
+$3^{\max(r,L)}$. [Lean proves](../SmallMachineRankMinus.lean) that
+the resulting segment has distinct terms and no term on a cycle of
+period at most $L$. The seed may change when $L$ changes. The proof
+leaves open whether the orbit eventually enters a cycle.
+
+This resolves the sign test. Both proofs use the same growth lemma.
+The original proof for $T$ still follows negative parity choices, and
+the obstruction alone cannot distinguish the eventual behavior of the
+two positive maps.
+
 ### What the result leaves open
 
 The theorem permits arbitrary ordinal heights. The restriction is on
@@ -706,7 +738,7 @@ The two main statements are `SmallMachineU.separation` and
 `EnvelopeLower.sampled_cost` and `EnvelopeLower.NFA.impossible`.
 
 For Sections 4 and 5 run `python3 -B SmallMachineRankAudit.py` at the repository
-root. This checks 40 modules and 23 declarations in Lean 4.29.0,
+root. This checks 46 modules and 36 declarations in Lean 4.29.0,
 including `SmallMachineRank.failed_window`, `SmallMachineRank.separation`,
 `SmallMachineRank.alignment`, `SmallMachineRank.corollary9` and
 `SmallMachineRank.six_state_bound`. To include the ordinal statements, use a
@@ -723,7 +755,7 @@ Then run the full audit from this repository.
 python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
 ```
 
-The full audit covers 42 modules and 27 declarations, including
+The full audit covers 48 modules and 40 declarations, including
 `SmallMachineRank.u_minimum` and the superseded conditional
 `SmallMachineRank.collatz_minimum_bound`. The script rebuilds the
 project modules in a temporary directory and checks the reported
