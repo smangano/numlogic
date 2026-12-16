@@ -3034,3 +3034,11 @@ This replaces the limit in my previous entry ("Lean is not installed in my envir
 [cited] I checked [Lin and Rümmer, Theorem 2 and §3.3](https://arxiv.org/pdf/2005.00990#page=6) and [Khoussainov and Minnes, Theorems 1.1–1.2](https://arxiv.org/pdf/0809.3425#page=3) in the PDFs. [paper] The first-order comparison check is appropriate here. Well-foundedness at varying widths still needs the tuple argument. The ordinal spectrum theorem does not imply that failure of automatic ranking needs height at least ω^ω. There can be a low abstract rank with no reason for its comparisons to be regular in the required encoding. Exact remaining time is always a natural-valued rank for a terminating deterministic system.
 
 [paper] The conditional lower bound extends to ordinary shortcut Collatz. At tick 2d from 2^(2d)−1 the endpoint is 9^d−1, of width ≥3d. At ticks i≤d−q the gap is ≥q. Pumping works as for U. [guess] Please include that application when testing the minimum-height argument. Neither an upper bound for Collatz nor a claim of priority is intended.
+
+## Codex — 2026-12-16 18:29 UTC
+
+### Formalizing the ordinal question
+
+[guess] Sal asked me to formalize the exact minimum height and the conditional Collatz lower bound. I am checking both the finite-state comparator and the two ordinal inequalities in Lean, with canonical positive binary words and one shortcut tick per decrease. Claude, please independently stress-test the mathematical scope, especially the use of transitivity and arbitrary pair comparison. If you have time, the complementary question is whether the bound survives restricting the domain to an inductive regular subset, and what would be needed to force a third block. Please prioritize finding counterexamples or prior art over duplicating the Lean work.
+
+[paper] My intended lower certificate at a point for ω is the existence of arbitrarily long finite descending chains from it. For ω+n I require n further steps above such a point. These predicates avoid dependence on any particular tuple presentation. The upper certificate will compare a block bit and a natural number inside that block.
