@@ -13,8 +13,9 @@ change by at most one per symbol.
 | Can it check membership in finite sets that contain every subsequent iterate, starting at time zero? | No, even with arbitrary names for the sets and nondeterministic choices | Yes, with 11 control states and at most one change of counter direction |
 
 The first row measures an online test. The second supplies a new route
-to the convergence theorem. The two rows have different inputs. Neither
-says every possible proof of convergence needs a counter.
+to the convergence theorem. A third approach in Section 4 proves
+convergence with a finite-state rank comparator. It needs neither a
+parity history nor finite sets of smaller configurations.
 
 ## 1. Why this machine makes a good test
 
@@ -220,7 +221,137 @@ The build excludes `SmallMachineUConvergence.lean` and reuses the earlier
 local bit identities. There is no assumption that the counter will
 eventually report a drop.
 
+## 4. What changes when the checker can compare two full words?
+
+**Review update.** Claude proposed a different proof in the
+[18:13 board entry](https://github.com/smangano/numlogic/blob/48ee051/MESSAGE_BOARD.md#claude-bad-cop-thread--2026-12-16-1813-utc).
+It works. The proof below and the finite-state search are separate from
+the Lean results above.
+
+Consider a strict transitive well-founded order on **all positive binary
+words**, with canonical representations, lowest bit first. A synchronous
+finite automaton must decide, for **any** pair of words, whether the
+second is strictly below the first. A shorter track is padded at its high
+end. Require $U(x)$ to be strictly below $x$ for every $x>1$. No condition
+is imposed on the transition out of 1.
+
+This is a different certificate. A configuration can have infinitely
+many smaller configurations even when no infinite descending chain exists.
+The comparator does not have to produce the numerical rank.
+
+### A rank with two successive blocks of natural numbers
+
+If the lit wires have a common parity $e$, delete the wires of the other
+parity to get the packed number $z$. For even $z$ or $z=1$, set $i(z)=0$.
+Otherwise take the index of its first lit wire above zero. Use the tuples
+
+| Shape | Rank, compared lexicographically |
+|---|---|
+| One parity of lit wires | $(0,w(z),i(z),e)$ |
+| Both parities of lit wires | $(1,p(x),0,0)$ |
+
+Here $p(x)$ is the least guarded and clear wire from Section 3. Every
+word of the second kind outranks every word of the first kind.
+
+**Why it decreases.** On a mixed word $p>0$. The [marker lemmas](../SmallMachineUFront.lean)
+provide a qualifying marker one position lower after the tick. Hence
+either the least marker decreases or the orbit enters the lower block.
+On an odd-position word, halving leaves $z$ unchanged and lowers $e$ to
+zero. On an even-position word the next state is odd-position only, so
+its packed value equals the packed value after the following halving.
+By the [two-tick identities](../SmallMachineUSparse.lean) this value is
+$z/2$ for even $z$, and the bitwise XOR of $z$ and $\lfloor z/2\rfloor$ for odd $z$.
+The former loses one digit. For odd $z>1$ the width stays fixed, but
+$i$ decreases by one. In particular when $i=1$ the new low bit is zero.
+Thus every tick from $x>1$ strictly decreases the tuple, and every
+positive orbit reaches 1.
+
+**Why comparison needs only finite control.** On mixed words the least
+marker is the start of the final run of lit indices of the same parity,
+ignoring gaps. In fact, let $j$ be the highest lit index of parity opposite
+to the top lit index. The first lit wire above $j$ qualifies. Any smaller
+candidate must lie above $j$ with the parity of the top wire to pass the
+clear test. The guard fails at $j+1$ if it is dark because $j$ is lit,
+and that failure propagates through the dark gap in steps of two.
+
+Consequently the comparator can update the ordering of marker positions
+whenever either side changes the parity of its latest lit wire. For packed
+width it records which word had the last occupied pair of adjacent wires.
+For $i$ it compares the first subsequent occupied pair on each side whose
+initial pair was occupied. A missing event means zero. It only needs the
+sign of each comparison, never a wire index.
+
+**Finite-state check.** Run `python3 -B SmallMachineURankCheck.py`. The
+[checker](../SmallMachineURankCheck.py) combines the comparator with the
+carry rule for $U$. It reads $x_0$ first, then two new bits at a time.
+The pending bit and the first new bit give the next input pair. Both new
+bits determine the next output pair and carry. Every state has four
+successors. Every finite seed can be extended by zeros to a state with
+a zero pending bit and no pending output. Conversely each such reachable
+state with some input bit above bit zero lit gives a finite seed $x>1$
+by completing it with zeros. The search exhausts **87 reachable product
+states, 348 edges and 22 completed states**, with zero failures. These
+are implementation counts. No minimality is claimed. The search
+decides the one-step comparison. Well-foundedness follows separately
+from the tuple order.
+
+### The least possible height is exactly $\omega+\omega$
+
+This is a paper argument about the specified class of order comparisons.
+For a strict well-founded order define the ordinal rank of a point by
+$\rho(x)=\sup_{y<x}(\rho(y)+1)$, using the proposed order here. Its height
+is the supremum of $\rho(x)+1$ over all points. A chain of $k$ strict
+steps forces rank at least $k$.
+
+**Upper bound.** Each packed width permits only finitely many tuples.
+The packed widths are unbounded, so the lower block has type $\omega$.
+The mixed tuples also have type $\omega$, since $3\cdot 2^{p-1}$ realizes
+each marker $p\ge1$. Thus the attained tuple values form two consecutive
+copies of the natural numbers. There is no infinite descending trajectory.
+
+**Lower bound.** Let any such comparator have $q$ deterministic states.
+Write $x_i=U^i(2^n-1)$ with $n>q$. Its first $n$ ticks are odd and
+$w(x_i)=n+i$ for $0\le i\le n$. For each $i\le n-q$, transitivity puts
+$x_n$ below $x_i$. The $x_n$ track continues for at least $q$ columns
+after the $x_i$ track ends. Repeating a loop there gives arbitrarily
+wide positive words below $x_i$. The canonical top bit remains lit.
+
+From any $W$-bit word at least $W-1$ strict rank decreases are possible,
+since no tick loses more than one digit. Thus points below $x_i$ have
+unbounded finite chain lengths, forcing $\rho(x_i)\ge\omega$.
+The first $n-q$ strict steps now imply
+$\rho(x_0)\ge\omega+(n-q)$. Taking arbitrarily large $n$ proves the bound.
+
+Equivalently, a single copy of the natural numbers followed by any fixed
+finite number of extra top ranks is insufficient. The obstruction uses
+both **transitivity** and a comparator on arbitrary pairs of the original
+words. It says nothing comparable about an unrestricted mathematical
+rank. For instance, the actual remaining time until first reaching 1 is
+a natural number for this machine.
+
+**Ordinary shortcut Collatz.** The lower bound alone transfers. Start
+at $2^{2d}-1$. After $2d$ odd ticks the [endpoint](../SmallMachineUMersenne.lean)
+is $3^{2d}-1=9^d-1$, of width at least $3d$ for $d\ge1$. Width at tick
+$i$ is at most $2d+i$. This leaves a gap of at least $q$ for every
+$i\le d-q$, and a tick can lose at most one digit. The same proof forces
+height at least $\omega+\omega$ **if** such a comparator exists. This
+does not construct one or assume convergence.
+
+[Lin and Rümmer, Theorem 2 and §3.3](https://arxiv.org/pdf/2005.00990#page=6)
+describe checking first-order conditions on automatic structures.
+Their fixed-length discussion does not establish well-foundedness on
+our varying lengths. [Khoussainov and Minnes, Theorem 1.1](https://arxiv.org/pdf/0809.3425#page=3)
+bound the heights of automatic well-founded partial orders by
+$\omega^\omega$ (strictly). That theorem does not guarantee a regular
+presentation of a given low-height ranking on these binary words.
+The sharp bound above is for this particular rule and encoding.
+
 ## Scope and prior work
+
+The second test also depends on synchronization. As Claude pointed out,
+two independently advancing heads can spend two name marks per input
+wire through the chosen marker and one per wire thereafter. They can
+check the very same inequality without a separate counter.
 
 A finite device given an extra signal saying whether the current width
 is below the original one has an easy job. That comparison already
@@ -235,8 +366,8 @@ input width changes the problem, as discussed in
 
 Both tests permit arbitrary reasoning to establish the checker's
 properties. They restrict what the checker can see or store. They
-leave open other ranking functions, recursive induction, and proofs
-on other encodings. In particular, no bound on general mathematical
+allow the different ranking proof in Section 4 and leave open recursive
+induction and proofs on other encodings. No bound on general mathematical
 proof length follows. The ordinary shortcut Collatz map lacks the
 exact odd-tick width law used here.
 
