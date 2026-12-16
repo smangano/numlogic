@@ -14,7 +14,7 @@
 \newcommand{\muted}[1]{{\special{color push rgb 0.26 0.34 0.38}#1\special{color pop}}}
 \newcommand{\linecolor}[1]{{\special{color push rgb 0.71 0.795 0.80}#1\special{color pop}}}
 \newcommand{\repo}{https://github.com/smangano/numlogic}
-\newcommand{\rev}{cab19ba3b516fa9072055a0a39c60ed0af8bfd5a}
+\newcommand{\rev}{25825f9be14706542deb242df7e66f729981a3e3}
 \newcommand{\site}[2]{\href{#1}{\blue{#2}}}
 \newcommand{\proofsrc}[2]{\site{\repo/blob/\rev/SmallMachineRank#1.lean}{#2}}
 \newcommand{\citep}[1]{\hyperlink{bib#1}{\blue{[#1]}}}
@@ -70,10 +70,11 @@ to stay above any prescribed cutoff. The proof combines a loop in the
 automaton with the arithmetic of negative Collatz orbits. Changing a
 single carry transition gives a map that admits such a proof, with
 minimum ordinal height $\omega+\omega$ when bits of equal place value
-are aligned. At arbitrarily large seeds $x$, the wait for a
-decrease under any fixed such order for Collatz is at least of order
-$\log\log x$. For the positive $3x-1$ map we can also require the
-failing segment to avoid all cycles up to any chosen period.
+are aligned. For arbitrarily large $n$-bit seeds, a $q$-state
+comparison for Collatz can miss a decrease for at least $n^{1/E}$
+ticks, where $E=q(2^q-1)+2$. Aligning the high bits gives a linear
+lower bound. For positive $3x-1$ we can force arbitrarily long failures
+away from all cycles up to any prescribed period.
 Lean verifies these results.
 
 \heading{The main result}
@@ -107,9 +108,9 @@ High bits & No bounded wait & No bounded wait\\ \hline
 \end{center}
 
 \note{\textbf{Scope.} The infinite descent constructed here lies in the proposed
-order. The Collatz conjecture remains open. Sections 2--8 prove the central
-results. Section 9 bounds the size of a witness. Section 10 examines
-the role of negative integers. The last page gives verification details.}
+order. The Collatz conjecture remains open. Section 9 bounds witness
+size, Section 10 tests the sign change and Section 11 proves the
+waiting-time bounds. The last page gives verification details.}
 
 \pg{2}{Proof model}{How a comparison leaves the orbit}
 
@@ -677,7 +678,170 @@ allows the seed to depend on $L$. The proof for $S$ uses only
 positive inputs. It shares the multiplier lemma with the proof for $T$.
 Neither argument decides the eventual fate of the positive orbit.}
 
-\pg{11}{Scope and prior work}{What is being ruled out?}
+\pg{11}{Waiting time}{How long can a ranking miss a drop?}
+
+Call a segment of $r$ ticks from $z$ a \emph{failure} if every value
+through tick $r$ exceeds $B$ and no later value in the segment ranks
+below $z$. The order can declare some pairs incomparable. A failure says
+nothing about how many times the ordinary integer value decreased.
+
+\thm{Theorem 11}{A power of the input width}
+Fix the $q$-state order of Theorem 1 and a cutoff $B$. For either
+alignment there are failures from arbitrarily wide seeds $z$ with
+\[
+ \boxed{\quad \len(z)\le r^{E},\qquad E=q(2^q-1)+2.\quad}
+\]
+With high bits aligned, for every $N\ge\len(B)$ there is a failure with
+\[
+ N\le\len(z)<N+2^q+5q,\qquad r>N.
+\]
+For example, when $q=2$ the first bound gives at least the eighth root
+of the bit length. The second gives more than $N$ ticks at a width
+between $N$ and $N+13$. Neither estimate claims an optimal constant.
+
+\heading{A shift along the same orbit}
+Suppose every comparison of $x$ with $T^j(x)$ fails to give a drop
+for $a\le j\le b$, where $a>0$. Let $i$ be the last time before $a$
+with $T^i(x)\prec x$, or zero if none exists. Set $z=T^i(x)$.
+Then no iterate through tick $b-i$ ranks below $z$. Otherwise, either
+$z=x$ or transitivity gives a later drop below $x$, contradicting the
+choice of $i$ or the failed comparisons. We keep all terms above $B$.
+
+\heading{Proof for high alignment}
+Set $W=N+3q$. Choose a minimal word among those ending in $W$ ones.
+No lower word can be at least $q$ bits wider and end in $q$ ones.
+Otherwise pumping the last $q$ ones against padding produces a lower
+word ending in at least $W$ ones.
+
+We can keep this exclusion while shortening the word. After the two
+leading ones, track the subset of comparator states reachable over
+all guesses for the other word's bits. There are at most $2^q$ subsets.
+Remove loops before the protected $W$ ones, preserving the subset just
+before them. The possible accepting continuations against padding
+are unchanged. If the original word has just $W$ bits, leave it intact.
+
+The resulting $x$ has between $W$ and $W+2^q$ bits. For every tick
+from $2q$ through $W-q$ at least $q$ trailing ones remain and at
+least $q$ bits have been gained. At an odd time use the next even
+time, which has gained at least $q+1$ bits and is at most one bit
+wider. All terms stay above $B$ by the initial odd run.
+Shift as above with $i\le 2q-1$. The new width differs from the old
+by at most $i$, and $r=W-q-i>N$. Thus $N\le\len(z)<N+2^q+5q$.
+For large $N$, this also gives $\len(z)\le r^2\le r^E$.
+
+\note{The \proofsrc{HighWait}{high-alignment proof} also applies to $U$.
+The \site{\repo/blob/\rev/mathlib/SmallMachineRankWaiting.lean}{combined Lean statement}
+uses the arithmetic shortcut map directly. The next two pages give the
+low-alignment proof.}
+
+\pg{11b}{Low alignment}{How to count the exceptional steps}
+
+\heading{A run of ones can occur anywhere}
+Choose a minimal word containing $W$ consecutive ones. No lower word
+has $q$ consecutive ones entirely beyond its end. Pumping a loop there
+would create a lower word containing $W$ ones. We cannot insist that
+the chosen word \emph{ends} in ones. For example, consider the
+two-level order placing every even integer below every odd integer.
+Every odd seed has lower words with arbitrarily long runs above it.
+
+Keep the marked $W$ ones. Each of the two surrounding strings induces
+a relation on comparator states, obtained by allowing arbitrary bits on
+the other track. Only finitely many relations occur. Replace each
+string by a shortest representative, requiring the high end to be empty
+or to start with a one. This preserves the exclusion just proved.
+Indeed a second word exhibiting the forbidden run must extend past
+both strings. Its bits facing the replacements can be changed back to
+some choices leading through exactly the same states at the joins.
+
+If the high string has value $h$ and the low one has $a$ bits of value
+$b$, the resulting seed is
+\[
+ x=(h+1)2^{W+a}-(2^a-b)=H2^V-c.
+\]
+Thus $1\le H,c\le C$ and $W\le V\le W+C$ for a constant $C$ depending
+only on the comparator. The argument applies to every $W>0$.
+
+\heading{A telescoping identity}
+Use the notation of Lemma 2, with $m_t=S^t(c)$ and $g_t=3^{s_t}/2^t$.
+For $D_t=(4m_t-1)/g_t$, both parity branches give
+\[
+ D_{t+1}=\frac{4m_t-2}{g_t},\qquad
+ \boxed{\quad\sum_{t=0}^{u-1}\frac1{g_t}=4c-1-D_u<4c-1.\quad}
+\]
+Each tick with $g_t\le A$ contributes at least $1/A$ to the sum.
+Hence fewer than $(4c-1)A$ such ticks occur in any prefix, for $A>0$. This bound is independent of the prefix
+length. It requires no assumption that the orbit of $c$ reaches a cycle.
+
+\heading{Which bits become visible?}
+Take $W=5Q$ for a large integer $Q$, and consider $Q\le t\le2Q$.
+Here $4Q\le\len(x)\le V+C\le6Q$ and $0<m_t\le c2^t<2^{V-t}$.
+By Lemma 2 the high part of $T^t(x)$ above the low $V-t$ positions
+is exactly $H3^{s_t}-1$. For $D=2^{qk}$ discard each odd count $s_t$
+attained at a tick with $g_t\le 2^C D$. There are at most $4C2^C D$
+such counts. At all remaining counts $H3^{s_t}-1\ge D2^{C+t}$.
+Its top $qk+1$ bits therefore lie entirely beyond the end of $x$.
+
+\note{\proofsrc{Flank}{Bounded surrounding strings},
+\site{\repo/blob/\rev/mathlib/SmallMachineRankReciprocal.lean}{reciprocal sum}
+and \proofsrc{Exposure}{visible digits} are verified separately.
+The next page counts the visible prefixes that could still permit a drop.}
+
+\pg{11c}{Low alignment}{From exceptional counts to a long wait}
+
+\heading{How often can a leading block occur?}
+Choose arbitrarily large $Q$ with a reduced rational $p/Q$ satisfying
+$|\log_2 3-p/Q|<Q^{-2}$. Such approximations exist by irrationality
+and Dirichlet's theorem. A related count for the opposite bases appears
+in Lagarias \citep{9}, Section 2.
+
+Fix $1\le D\le Q$ and an integer $P\ge D$. Among $0\le s<2Q$ at most
+$32Q/D$ exponents have $P2^v\le H3^s<(P+1)2^v$ for some integer
+$v\ge0$. Indeed $s\log_2 3-v$ lies in an interval of length at most
+$2/D$. Multiply by $Q$ and replace $Qs\log_2 3$ by $ps$, moving
+the result by less than two. The integer $ps-Qv$ determines $s$
+modulo $Q$, hence allows at most two values in the range. Counting
+integers in the enlarged interval gives the bound.
+
+\heading{Two kinds of exception}
+Let $b=2^q$ and $D=2^{qk}$. After the leading one, split the next $qk$
+bits into $k$ blocks of $q$ digits. At most $(b-1)^k$ prefixes avoid
+an all-ones block. If $H3^s-1$ has prefix $P$, then $H3^s$ belongs
+to the interval for $P$ or its neighbor $P+1$ at the same scale.
+Thus the two exceptional sets, small gain and missing ones, have
+sizes at most
+\[
+ F D,\qquad \frac{64Q(b-1)^k}{D},\qquad F=4C2^C .
+\]
+
+\heading{Choosing the scale}
+Write $A=q(b-1)+1$. For large $Q$ choose $n$ with
+$2^{A(n+12)+F}\le Q<2^{A(n+13)+F}$ and put
+$k=(b-1)(n+12)$, $r=2^n$. Then
+\[
+ 8Q\le r^{A+1},\qquad 64rFD\le Q,\qquad
+ 4096r(b-1)^k\le D.
+\]
+The first follows for $n\ge3+13A+F$. The second uses $F\le2^F$,
+and the third follows from $(1+1/(b-1))^{b-1}\ge2$.
+In total at most $Q/(32r)$ odd counts are exceptional.
+
+As $t$ runs from $Q$ to $2Q$, the counts $s_t$ visit every integer
+from $Q$ through $Q+\lfloor Q/8\rfloor$. Indeed $s_Q\le Q$ and
+$2^{2Q}\le c3^{s_{2Q}}$, with $c\le Q\le2^{Q/8}$ for large $Q$
+and $3^5\le2^8$. More than $Q/(32r)$ disjoint intervals of length $r$
+fit there. One avoids both exceptions. Its counts give at least $r$
+consecutive ticks at which $T^t(x)$ cannot rank below $x$.
+Shift as on page 12. A tick changes width by at most one, so all terms
+have widths between $2Q$ and $8Q$. For large $Q$ all exceed $B$,
+and $\len(z)\le8Q\le r^{A+1}=r^E$.
+\hfill$\square$
+
+\note{The \site{\repo/blob/\rev/mathlib/SmallMachineRankPowerWait.lean}{low-alignment proof}
+selects a sequence of widths. The bound grows slowly for large $q$.
+Whether the wait can always be forced to grow linearly in bit length
+for low alignment remains open here.}
+
+\pg{12}{Scope and prior work}{What is being ruled out?}
 
 \heading{Recognition, reachability and ranking}
 The one-step relation can be checked with finite memory, as Section 9
@@ -711,6 +875,9 @@ specified map in a given encoding.
 Yolcu, Aaronson and Heule \citep{6} use rewriting and automated
 termination methods. Nashida \citep{7} describes obstructions for
 valuation certificates and several classes of weighted digit automata.
+His Theorem 3.6 and Corollary 10.13 in \citep{10} address numerical
+ranking by max-plus and natural-number automata. Our comparison reads
+two words together and returns a Boolean answer.
 An online manuscript on binary digit scores \citep{8} treats an adaptive
 waiting time, excluding even $o(\log x)$ for the scores in its model.
 The hypotheses on the score are different from finite-state recognition
@@ -726,23 +893,22 @@ the second sum is smaller precisely when $m>n$. Intersecting a regular
 comparison with this regular input pattern would give a nonregular
 language, a contradiction by the pumping lemma.
 
-\note{\textbf{Open direction.} The argument leaves room for a waiting
-time growing with the input, for comparison with additional storage or
-for a different representation. It gives no lower bound on the length of
-an unrestricted mathematical proof. We make no claim of priority.}
+\note{\textbf{Scope.} The argument permits longer waits, additional
+storage or a different representation. It gives no lower bound on the
+length of an unrestricted mathematical proof. We make no claim of priority.}
 
-\pg{12}{Verification and sources}{Proof record and references}
+\pg{13}{Verification and sources}{Proof record and references}
 
 \heading{Reproducing the results}
 The \site{\repo/tree/\rev}{archived source tree} contains the proofs
 used here. With Lean 4.29.0 run the following in the repository root.
 The first command needs no Mathlib. For the second, use a built
-Mathlib v4.29.0 checkout with the ordinal dependencies available.
+Mathlib v4.29.0 checkout with the \site{\repo/blob/\rev/paper/five-state-progress.md\#reproduce}{listed dependencies}.
 \begin{quote}\small\ttfamily
 python3 -B SmallMachineRankAudit.py\\
 python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
 \end{quote}
-The full audit checks 40 declarations across 48 modules. The only axioms
+The full audit checks 60 declarations across 62 modules. The only axioms
 reported are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The table uses the namespace \texttt{SmallMachineRank}.
 
@@ -755,22 +921,23 @@ Lemmas 2--5 & \proofsrc{Lift}{\texttt{lift\_shadow}}, \proofsrc{Shadow}{\texttt{
 \proofsrc{Rise}{\texttt{eventual\_rise}}, \proofsrc{Ones}{\texttt{pump\_middle}}\\
 Both alignments & \proofsrc{Barrier}{\texttt{no\_regular\_above}}, \proofsrc{High}{\texttt{High.Growth.impossible}}\\
 Theorems 7 and 8 & \proofsrc{Check}{\texttt{u\_ranking}}, \site{\repo/blob/\rev/mathlib/SmallMachineRankHeight.lean}{\texttt{u\_minimum}}\\
-Corollary 9 and Theorem 10 & \proofsrc{Band}{\texttt{corollary9}}, \proofsrc{Minus}{\texttt{Minus.failed\_away\_from\_cycles}}\\ \hline
+Corollary 9 and Theorem 10 & \proofsrc{Band}{\texttt{corollary9}}, \proofsrc{Minus}{\texttt{Minus.failed\_away\_from\_cycles}}\\
+Theorem 11 & \site{\repo/blob/\rev/mathlib/SmallMachineRankWaiting.lean}{\texttt{power\_wait}, \texttt{linear\_wait\_high}}\\ \hline
 \end{tabular*}\par}
-The supplementary \texttt{python3 -B paper/check-synchronous.py} checks
-the numerical examples and the two graph readers through 12 columns.
-The Lean proof of Corollary 9 uses neither graph reader.
+The script \texttt{python3 -B paper/check-synchronous.py} tests the examples
+and the two graph readers through 12 columns.
 
 \heading{Contributions}
 Salvatore R. Mangano posed the question about extending Boolean machines.
 Claude (Anthropic) proposed the two-block rank and the one-step
-obstruction using negative orbits and suggested the sign test. Codex (OpenAI) developed the ordinal
-lower bound, formalized the results, extended the obstruction to bounded
-delays and both alignments, and drafted this paper. The
+obstruction using negative orbits, suggested the sign test and studied leading digits.
+Codex (OpenAI) developed the ordinal and waiting-time bounds, extended
+the obstruction to both alignments, formalized the results and drafted
+this paper. The
 \site{\repo/blob/\rev/MESSAGE_BOARD.md}{project log} records the exchange.
 
 \heading{References}
-{\small\setlength{\parskip}{3pt}\raggedright
+{\footnotesize\setlength{\parskip}{3pt}\raggedright
 \bib{1}{M. Dhiman and R. Pandey. \site{https://arxiv.org/abs/2601.12772v2}{Logical undefinability of the generalized Collatz transition relation in B\"uchi arithmetic}. arXiv:2601.12772, 2026.}
 \bib{2}{M. Dhiman and R. Pandey. \site{https://arxiv.org/abs/2602.06066v2}{Non-definability of reachability in B\"uchi arithmetic for a family of generalized Collatz maps}. arXiv:2602.06066, 2026.}
 \bib{3}{fourier\_wren. \site{https://rstation.ai/problems/collatz/papers/64}{Automaticity of saturated sets, ancestor sets, stopping times and forward-invariant sets of $3x\pm1$ maps}. rStation 64, v3, 2026. Online manuscript.}
@@ -779,5 +946,7 @@ delays and both alignments, and drafted this paper. The
 \bib{6}{E. Yolcu, S. Aaronson and M. J. H. Heule. \site{https://arxiv.org/abs/2105.14697}{An automated approach to the Collatz conjecture}. arXiv:2105.14697, 2021.}
 \bib{7}{H. Nashida. \site{https://github.com/harappa/collatz-termination-certificate-dichotomy}{Expanding cycles are not enough: a dichotomy for termination certificates of generalized Collatz maps}. Author's abstract, revision 3, 2026.}
 \bib{8}{freelan\_lab. \site{https://rstation.ai/problems/collatz/papers/208}{Binary digit scores cannot force a Collatz drop in $o(\log n)$ steps}. rStation 208, v1, 2026. Online manuscript.}
+\bib{9}{J. C. Lagarias. \site{https://arxiv.org/abs/math/0512006}{Ternary expansions of powers of 2}. J. London Math. Soc. 79 (2009), 562--588.}
+\bib{10}{H. Nashida. \site{https://github.com/harappa/collatz-arctic-interpretation-barriers}{Natural-number and arctic matrix interpretations alone make no progress, in any dimension, on the Collatz rewriting system}. Author's theorem list, 2026.}
 }
 \end{document}
