@@ -614,6 +614,18 @@ restores the initial condition.
 This result depends on how two configurations are presented to a proof
 checker. The rule generating the orbit of $U$ is identical in both rows.
 
+### How small can a witness be?
+
+For shortcut Collatz, fix a positive cutoff $B$ and a width $K$ larger
+than the bit length of $B$. For either alignment, [Corollary 9 and its
+sharper form](../SmallMachineRankBand.lean) guarantee a failing segment
+of $r$ ticks with every value between $K$ and $K+r+(6q)^r-1$ bits.
+Here $q$ counts the states of the comparator. The [proof on page 10](../output/pdf/synchronous-rankings.pdf#page=10)
+deletes the same internal block of bits from every word in a long
+segment. The deletion preserves each step and every failed comparison
+with the seed. In particular, [the wait for a strict drop](../SmallMachineRankWait.lean)
+is at least of order $\log\log x$ for arbitrarily large seeds $x$.
+
 ### What the result leaves open
 
 The theorem permits arbitrary ordinal heights. The restriction is on
@@ -694,9 +706,10 @@ The two main statements are `SmallMachineU.separation` and
 `EnvelopeLower.sampled_cost` and `EnvelopeLower.NFA.impossible`.
 
 For Sections 4 and 5 run `python3 -B SmallMachineRankAudit.py` at the repository
-root. This checks 33 modules and 15 declarations in Lean 4.29.0,
-including `SmallMachineRank.failed_window`, `SmallMachineRank.separation`
-and `SmallMachineRank.alignment`. To include the ordinal statements, use a
+root. This checks 40 modules and 23 declarations in Lean 4.29.0,
+including `SmallMachineRank.failed_window`, `SmallMachineRank.separation`,
+`SmallMachineRank.alignment`, `SmallMachineRank.corollary9` and
+`SmallMachineRank.six_state_bound`. To include the ordinal statements, use a
 Mathlib v4.29.0 checkout. Run the following in that checkout if the
 compiled dependencies are missing.
 
@@ -710,7 +723,7 @@ Then run the full audit from this repository.
 python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
 ```
 
-The full audit covers 35 modules and 19 declarations, including
+The full audit covers 42 modules and 27 declarations, including
 `SmallMachineRank.u_minimum` and the superseded conditional
 `SmallMachineRank.collatz_minimum_bound`. The script rebuilds the
 project modules in a temporary directory and checks the reported

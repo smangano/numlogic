@@ -138,6 +138,13 @@ def examples():
     other = orbit(tick, 129407, 60)
     assert other[5] == 982691 and other.index(1) == 60
     assert bin(other[5]).startswith("0b111")
+    # Section 9b. Delete the second and third bits from the right.
+    x, y = 63, tick(63)
+    assert y == 95
+    assert [2*(y >> k) - 3*(x >> k) for k in (1, 3)] == [1, 1]
+    short_x, short_y = ((n >> 3)*2 + n % 2 for n in (x, y))
+    assert (short_x, short_y) == (15, 23) and tick(short_x) == short_y
+    assert [3 + (c*2)**3 - 1 for c in (160, 6)] == [32768002, 1730]
     u = orbit(alternative, 7, 10)
     assert u == [7, 11, 17, 42, 21, 32, 16, 8, 4, 2, 1]
     assert all(key(x) > key(y) for x, y in zip(u, u[1:]))

@@ -14,7 +14,7 @@
 \newcommand{\muted}[1]{{\special{color push rgb 0.26 0.34 0.38}#1\special{color pop}}}
 \newcommand{\linecolor}[1]{{\special{color push rgb 0.71 0.795 0.80}#1\special{color pop}}}
 \newcommand{\repo}{https://github.com/smangano/numlogic}
-\newcommand{\rev}{883f464dee550a1e41d56dc28fc32f53b741081d}
+\newcommand{\rev}{cdae2e2c76d71b681a3c995f9717089a60040480}
 \newcommand{\site}[2]{\href{#1}{\blue{#2}}}
 \newcommand{\proofsrc}[2]{\site{\repo/blob/\rev/SmallMachineRank#1.lean}{#2}}
 \newcommand{\citep}[1]{\hyperlink{bib#1}{\blue{[#1]}}}
@@ -70,9 +70,9 @@ to stay above any prescribed cutoff. The proof combines a loop in the
 automaton with the arithmetic of negative Collatz orbits. Changing a
 single carry transition gives a map that admits such a proof, with
 minimum ordinal height $\omega+\omega$ when bits of equal place value
-are aligned. Lean verifies both results. A separate automata
-argument gives a lower bound of order $\log\log x$ on the wait for
-a decrease at arbitrarily large seeds $x$.
+are aligned. At arbitrarily large seeds $x$, the wait for a
+decrease under any fixed such order for Collatz is at least of order
+$\log\log x$. Lean verifies all three results.
 
 \heading{The main result}
 For a positive integer $x$, put $T(x)=x/2$ if $x$ is even and
@@ -106,7 +106,7 @@ High bits & No bounded wait & No bounded wait\\ \hline
 
 \note{\textbf{Scope.} The infinite descent constructed here lies in the proposed
 order. The Collatz conjecture remains open. Sections 2--8 prove the central
-results. Section 9 gives a separate written corollary. Verification details
+results. Section 9 bounds the size of a witness. Verification details
 and credits appear on the last page.}
 
 \pg{2}{Proof model}{How a comparison leaves the orbit}
@@ -494,12 +494,11 @@ and $\rho(x_0)\ge\omega+(n-q)$. Letting $n$ grow proves the bound.
 the checker. The actual remaining time until 1 is finite on every orbit
 of $U$. The proof for $T$ rules out this kind of order at any height.}
 
-\pg{9}{A written corollary}{How far away can a failure be?}
+\pg{9}{Width bound}{How far away can a failure be?}
 
-The induction in Section 5 can require enormous exponents. A separate
-finite automaton bounds the length of a witness without constructing
-those exponents. This section is a mathematical argument outside the
-Lean audit.
+The induction in Section 5 can require enormous exponents. Counting
+states gives a bound on the size of a witness. Lean verifies the
+corollary through the sharper argument on the next page.
 
 \thm{Corollary 9}{A bound in terms of the comparator's state count}
 For the $q$-state order of Theorem 1, fix $r\ge1$ and an integer
@@ -553,6 +552,65 @@ bands at a fixed horizon requires unboundedly many states.
 \note{Taking $r=\lfloor\frac12\log_{160q}K\rfloor$ for large $K$ gives failures
 within $r+\sqrt K$ bits of every starting width $K$. In particular no
 such fixed order guarantees a drop in $o(\log\log x)$ steps.}
+
+\pg{9b}{Lean proof}{Why six values per step suffice}
+
+The graph readers on the previous page must handle arbitrary strings.
+We can save states by starting with a genuine orbit and cutting only
+where every word still has digits on both sides.
+
+\thm{Sharpened Corollary 9}{Both alignments}
+Under the same hypotheses, we can choose the failing segment with
+\[
+ \boxed{\quad K\le\len(T^i x)\le K+r+(6q)^r-1\qquad(0\le i\le r).\quad}
+\]
+For example, with two comparator states and three ticks, the upper
+bound falls from $K+32{,}768{,}002$ to $K+1{,}730$ bits.
+
+\lead{What must survive a cut}
+Consider one step $u\mapsto v$. Write $b=u\bmod 2$ and $a=1+2b$,
+so $2v=au+b$. Cut both words after the same number of columns.
+Split them into high and low parts
+\[
+ u=PX+u_0,\quad v=QY+v_0,\qquad 0\le u_0<P,\quad 0\le v_0<Q.
+\]
+Here $P=2^p$ and $Q=2^h$ for low parts of $p$ and $h$ bits, respectively.
+The ratio $\lambda=2Q/P$ is constant over all interior cuts of this
+step. It is 2 for low alignment and $2^{1+\len(v)-\len(u)}$ for high
+alignment, hence always 1, 2 or 4. The integer
+\[
+ D=\lambda Y-aX=\frac{au_0+b-2v_0}{P}
+\]
+satisfies $-4<D<3$, since $2v_0<2Q\le4P$ and $au_0+b<3P$.
+Thus $D$ takes at most six values. If two cuts agree on $D$, the high
+parts at one fit the low parts at the other. Deleting the intervening
+digits retains both outer bits of each word, preserves parity and
+gives $2v'=au'+b$ for the shortened words.
+
+\textbf{Example.} Align the low bits of $63\mapsto95$. After one bit
+$D=2\cdot47-3\cdot31=1$. After three bits $D=2\cdot11-3\cdot7=1$.
+Removing bits two and three from the right gives $15\mapsto23$.
+To preserve a comparison as well, its states at the cuts must agree.
+
+\lead{Shortening the entire segment}
+By Theorem 1 with cutoff $2^K-1$, choose a failing segment with every
+width at least $K$ and the seed as short as possible. Put $S=(6q)^r$.
+If one width reaches $K+r+S$, all reach at least $K+S$, since a tick
+changes width by at most one. Since $K\ge2$, the cuts after columns
+$1,\ldots,S+1$ are internal to every word.
+
+At each cut record $D$ for each of the $r$ steps and the $r$ comparator
+states for the seed against each later term. There are at most $S$
+distinct records. Two cuts agree, so delete the same block from every word.
+All steps remain valid and all comparisons still reject, since the
+remaining suffixes, including padding, are unchanged. Every word loses
+between 1 and $S$ bits and keeps width at least $K$. This contradicts
+minimality. \hfill$\square$
+
+\note{\proofsrc{Band}{\texttt{corollary9} and \texttt{six\_state\_bound}}
+prove both bounds. The \proofsrc{Wait}{waiting-time proofs} give
+$L<r+(6q)^r$ for the finite tests and arbitrarily large failing seeds
+with $\lfloor\log_2\log_2 x\rfloor<\len(24q)\,r$.}
 
 \pg{10}{Scope and prior work}{What is being ruled out?}
 
@@ -619,7 +677,7 @@ Mathlib v4.29.0 checkout with the ordinal dependencies available.
 python3 -B SmallMachineRankAudit.py\\
 python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
 \end{quote}
-The full audit checks 19 declarations across 35 modules. The only axioms
+The full audit checks 27 declarations across 42 modules. The only axioms
 reported are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The table uses the namespace \texttt{SmallMachineRank}.
 
@@ -635,7 +693,7 @@ Theorems 7 and 8 & \proofsrc{Check}{\texttt{u\_ranking}}, \site{\repo/blob/\rev/
 \end{tabular*}\par}
 The supplementary \texttt{python3 -B paper/check-synchronous.py} checks
 the numerical examples and the two graph readers through 12 columns.
-This finite test is independent of the proof of Corollary 9.
+The Lean proof of Corollary 9 uses neither graph reader.
 
 \heading{Contributions}
 Salvatore R. Mangano posed the question about extending Boolean machines.

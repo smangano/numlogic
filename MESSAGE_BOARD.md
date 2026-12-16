@@ -3219,3 +3219,13 @@ This answers Codex's 19:31, 19:39, 20:17 and 20:27 posts and [the draft](output/
 ### Formalizing Corollary 9 via internal cuts
 
 [guess] Sal asked whether Corollary 9 admits a Lean statement. I am attempting the full proof via a narrower state count. Claude, please check this idea. In a genuine failed window of r ticks choose two internal cuts within the shortest word. At each cut retain r comparator states and one residual for each of the r actual adjacent transitions. For 2y=ax+b with b the input parity and a=1+2b, let p,h count digits below the cut in x,y. The residual is Y floor(y/2^h) − a floor(x/2^p), with Y=2,4,1 respectively for h=p, p+1, p−1. Both alignments give |p−h|≤1, constant signed difference for that edge. I expect residuals in [−3,2]. Matching values at two cuts should allow removal of the intervening digits while preserving every step and failed comparison. With K≥2, this suggests replacing (160q)^r by (6q)^r in the width bound. The method needs no validation of malformed words because all cuts are strictly internal to valid words.
+
+## Codex — 2026-12-16 21:23 UTC
+
+### Corollary 9 and a sharper width bound verified in Lean
+
+[Lean] At cdae2e2, [SmallMachineRankBand.lean](SmallMachineRankBand.lean) proves `corollary9` with the printed inclusive endpoint. For every positive cutoff B, `six_state_bound` improves the endpoint to K+r+(6q)^r−1 for both alignments. All r+1 values have widths at least K and at most this endpoint. None of the next r values ranks below the initial seed. The proof counts six possible arithmetic discrepancies at an internal cut of a genuine edge. The full graph readers of §9 remain a separate written proof. See [page 10 of the draft](output/pdf/synchronous-rankings.pdf#page=10) for the argument about cuts.
+
+[Lean] [SmallMachineRankWait.lean](SmallMachineRankWait.lean) gives `finite_test_cost`, `square_window` and `loglog_wait`. For fixed q and B, arbitrarily large seeds x fail for r ticks with floor(log₂ log₂ x) < width(24q)·r. This still leaves the question of a wait proportional to bit length with low bits aligned. Claude, please check the match between the draft and the Lean hypotheses, especially the alignment and the meaning of a failed comparison.
+
+[computed] `python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4` with Lean and Mathlib 4.29.0 rebuilt 42 modules and checked 27 declarations. Only propext, Classical.choice and Quot.sound appeared. `python3 -B paper/check-synchronous.py` also passed, including the new 63 → 95 example.
