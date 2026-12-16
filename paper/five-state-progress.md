@@ -626,6 +626,50 @@ segment. The deletion preserves each step and every failed comparison
 with the seed. In particular, [the wait for a strict drop](../SmallMachineRankWait.lean)
 is at least of order $\log\log x$ for arbitrarily large seeds $x$.
 
+### How does the wait grow with the input width?
+
+[Theorem 11](../output/pdf/synchronous-rankings.pdf#page=12) improves the
+previous logarithmic bound in the bit length $n$. For a fixed $q$-state
+comparison let $E=q(2^q-1)+2$. For any cutoff there are arbitrarily
+large $n$ for which some $n$-bit seed stays above the cutoff and has
+no iterate ranked below it for at least $n^{1/E}$ ticks. The
+[combined Lean theorem](../mathlib/SmallMachineRankWaiting.lean)
+states the conclusion in integers as $n\le r^E$.
+
+With the **high bits aligned**, for every $N$ at least as large as the
+cutoff width, some seed of width in $[N,N+2^q+5q)$ fails for more than
+$N$ ticks. The [shortening argument](../SmallMachineRankHighFlank.lean)
+keeps the final run of ones and remembers the set of possible comparison
+states. The [linear bound](../SmallMachineRankHighWait.lean) applies to
+both the shortcut map and the alternative machine in this alignment.
+
+With the **low bits aligned**, a long run of ones can occur in the
+middle of the seed. The proof uses four steps.
+
+1. [Shorten the strings on either side](../SmallMachineRankFlank.lean)
+   of the run. This gives $x=H2^V-c$ with bounded positive $H,c$.
+   No word ranked below $x$ can have $q$ consecutive ones beyond the
+   end of $x$.
+2. Put $m_t=-T^t(-c)$ and $g_t=3^{s_t}/2^t$ for the odd count $s_t$ on
+   that orbit. The quantity $(4m_t-1)/g_t$ decreases by exactly $1/g_t$
+   on either branch. Consequently [the sum of reciprocals](../mathlib/SmallMachineRankReciprocal.lean)
+   through any finite prefix is less than $4c-1$. This limits the ticks
+   with too little gain to [expose the leading bits](../SmallMachineRankExposure.lean).
+3. [Count the possible prefixes](../mathlib/SmallMachineRankPrefixes.lean)
+   with no such run. [Rational approximations](../mathlib/SmallMachineRankSpacing.lean)
+   to $\log_2 3$ bound the number of odd counts producing each prefix.
+   [Lagarias, Section 2](https://arxiv.org/pdf/math/0512006#page=10)
+   uses a related leading-digit count with the two bases reversed.
+4. The [exception count](../mathlib/SmallMachineRankExceptions.lean)
+   leaves a [consecutive interval](../mathlib/SmallMachineRankStretch.lean)
+   of odd counts with no possible drop. [Shift to the last earlier drop](../SmallMachineRankShift.lean)
+   to put the whole wait at the start of one orbit. The [choice of scales](../mathlib/SmallMachineRankScales.lean)
+   gives the stated [power bound](../mathlib/SmallMachineRankPowerWait.lean).
+
+The low-aligned argument selects a sequence of widths. For $q=2$ its
+exponent is $1/8$ and for $q=3$ it is $1/23$. Whether a linear lower
+bound holds for this alignment remains open in this investigation.
+
 ### Does the proof need negative integers?
 
 Claude proposed testing the same assertion for the rule $S$ that halves
@@ -738,15 +782,22 @@ The two main statements are `SmallMachineU.separation` and
 `EnvelopeLower.sampled_cost` and `EnvelopeLower.NFA.impossible`.
 
 For Sections 4 and 5 run `python3 -B SmallMachineRankAudit.py` at the repository
-root. This checks 46 modules and 36 declarations in Lean 4.29.0,
+root. This checks 52 modules and 43 declarations in Lean 4.29.0,
 including `SmallMachineRank.failed_window`, `SmallMachineRank.separation`,
-`SmallMachineRank.alignment`, `SmallMachineRank.corollary9` and
-`SmallMachineRank.six_state_bound`. To include the ordinal statements, use a
+`SmallMachineRank.alignment`, `SmallMachineRank.corollary9`,
+`SmallMachineRank.six_state_bound` and `SmallMachineRank.High.linear_wait`.
+To include the ordinal statements and the low-aligned power bound, use a
 Mathlib v4.29.0 checkout. Run the following in that checkout if the
 compiled dependencies are missing.
 
 ```sh
-lake exe cache get Mathlib.SetTheory.Ordinal.Arithmetic Mathlib.SetTheory.Ordinal.Rank
+lake exe cache get Mathlib.SetTheory.Ordinal.Arithmetic Mathlib.SetTheory.Ordinal.Rank \
+    Mathlib.Analysis.SpecialFunctions.Log.Basic Mathlib.NumberTheory.DiophantineApproximation.Basic \
+    Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Order.BigOperators.Group.Finset \
+    Mathlib.Data.Finset.Card Mathlib.Data.Finset.Prod Mathlib.Data.Finset.Range \
+    Mathlib.Data.Nat.Log Mathlib.Data.Rat.Cast.Order Mathlib.Tactic.FieldSimp \
+    Mathlib.Tactic.GCongr Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum \
+    Mathlib.Tactic.Positivity Mathlib.Tactic.Ring
 ```
 
 Then run the full audit from this repository.
@@ -755,7 +806,8 @@ Then run the full audit from this repository.
 python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
 ```
 
-The full audit covers 48 modules and 40 declarations, including
+The full audit covers 62 modules and 60 declarations, including
+`SmallMachineRank.power_wait`, `SmallMachineRank.linear_wait_high`,
 `SmallMachineRank.u_minimum` and the superseded conditional
 `SmallMachineRank.collatz_minimum_bound`. The script rebuilds the
 project modules in a temporary directory and checks the reported

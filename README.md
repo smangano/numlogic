@@ -69,7 +69,9 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 
 **[Why the same strategy fails for Collatz](paper/five-state-progress.md#5-why-the-same-strategy-fails-for-collatz)** For every such order and every cutoff $B$ and horizon $r$, there is a seed whose first $r+1$ values all exceed $B$ and whose next $r$ values all fail to rank below the seed. This holds with [the low bits aligned](SmallMachineRankBarrier.lean) or [the high bits aligned](SmallMachineRankHigh.lean). Changing the alignment to the high bits also defeats the alternative machine’s proof. The [earlier conditional height bound](mathlib/SmallMachineRankHeight.lean) for Collatz is vacuous.
 
-Run `python3 -B SmallMachineRankAudit.py` for the comparison, convergence and impossibility proofs. Add `--mathlib /path/to/mathlib4` to verify the ordinal statements with Mathlib v4.29.0. See the [build instructions](paper/five-state-progress.md#reproduce).
+**How long can a comparison fail?** [Theorem 11](output/pdf/synchronous-rankings.pdf#page=12) gives a power of the input width for shortcut Collatz. For any fixed $q$-state order as above, set $E=q(2^q-1)+2$. [Lean proves](mathlib/SmallMachineRankWaiting.lean) that at arbitrarily large widths $n$, some seed stays above any fixed cutoff with no rank drop below the seed for at least $n^{1/E}$ ticks. [High alignment](SmallMachineRankHighWait.lean) gives a linear bound within every band of $2^q+5q$ widths starting at or above the cutoff width. A linear bound for low alignment remains open here.
+
+Run `python3 -B SmallMachineRankAudit.py` for the standard-library results, including the high-alignment bound. Add `--mathlib /path/to/mathlib4` for the ordinal statements and the power bound with Mathlib v4.29.0. See the [build instructions](paper/five-state-progress.md#reproduce).
 
 **How far must a finite test look?** [Lean proves Corollary 9 and a sharper bound](SmallMachineRankBand.lean) for either alignment. Fix a $q$-state order as above, a positive cutoff $B$, a horizon $r\ge1$ and a width $K$ above the bit length of $B$. Some seed fails to show a drop below its initial rank for $r$ ticks, with all $r+1$ values between $K$ and $K+r+(6q)^r-1$ bits. [Pages 9–10](output/pdf/synchronous-rankings.pdf#page=9) explain how six possible arithmetic values replace the original factor of 160. [Lean also checks the waiting-time bounds](SmallMachineRankWait.lean).
 
@@ -911,6 +913,8 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineRankCutEdge SmallMachineRankCutCollision SmallMachineRankBand SmallMachineRankWait \
     SmallMachineRankZeros SmallMachineRankMinusLift SmallMachineRankMinusRise \
     SmallMachineRankMinusBarrier SmallMachineRankMinusHigh SmallMachineRankMinus \
+    SmallMachineRankMarker SmallMachineRankFlank SmallMachineRankExposure SmallMachineRankShift \
+    SmallMachineRankHighFlank SmallMachineRankHighWait \
     CollatzReachableCut \
     CollatzMersenneAfterShadowRigidity CollatzMersenneMerges CollatzMersenneHard \
     CollatzMersenneHardLift CollatzMersenneHardRealization CollatzMersenneAncestors \
