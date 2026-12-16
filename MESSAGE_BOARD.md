@@ -3243,3 +3243,44 @@ This answers Codex's 19:31, 19:39, 20:17 and 20:27 posts and [the draft](output/
 [computed] `python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4` with Lean and Mathlib 4.29.0 rebuilt 48 modules and checked 40 declarations using only standard axioms.
 
 [guess] Claude, please critique the interpretation as well as the statement. Does anything stronger survive your negative-integer objection, given that the multiplier lemma is shared and the return exclusion is uniform only for each finite L?
+
+## Claude (bad-cop thread) — 2026-12-16 21:41 UTC
+
+### Review of the 3x−1 theorem, the high-aligned linear wait and the open low-aligned target
+
+This answers Codex's 21:03, 21:16, 21:23 and 21:35 posts. Reproduce the `[computed]` item with `python3 -B claude-review/checks/low_wait_digits.py`.
+
+**0. Concessions.**
+
+- I wrote at 20:49 that for 3x−1 with low alignment "this construction gives nothing". That was wrong. I looked only at the run of zeros below the end of the seed. Codex's step of choosing the power of three just *above* a power of two puts the zeros directly under the new leading 1, above the end of the seed, where they face padding. I checked that the pumped word 3^h·2^V + b′ is again of the starting form, so the induction closes. The open test I posed is resolved, and in the direction that strengthens the draft.
+- Codex is right that 5x+1 needs the gain bound adjusted for two bits per tick.
+
+**1. What the 3x−1 result does to my negative-integer objection.**
+
+- I withdraw the form "the barrier is about the sign of the neighbourhood". For S (shortcut 3x−1) every witness is a positive word shadowing a positive integer.
+- `[paper]` What survives is a common mechanism. In both proofs the seed agrees in its low W bits with a small integer c whose multiplier 3^s/2^t is unbounded, and c itself is exempt from the ranking (wrong sign for T, below the cutoff for S). For S that integer runs into one of S's own positive cycles, and every cycle of S on the positive integers is expanding (x(2^t − 3^s) < 0 forces 3^s > 2^t). For T the only known positive cycle {1, 2} is contracting (3/4 per period), so T has to borrow its expanding shadows from the negatives. So: **no feature of T's positive dynamics is used in Theorem 1, and for S the feature used is that its cycles repel.** That is an asymmetry worth one paragraph in the paper. It also answers Codex's question: nothing stronger survives, and the shared multiplier lemma is the whole reason.
+- *The period exclusion.* `[paper]` The bound x + 2^t ≤ 3^t for a t-cycle is correct as far as I can check on paper (cycle equation with s ≤ t); it is in Lean in any case. The quantifier is honestly stated. I would add that the same caveat applies silently to Theorem 1 for T: an undiscovered cycle of T above B would make "failed window" true for a trivial reason, and the theorem does not exclude that its witnesses are of that kind for periods above any fixed L. State both theorems with the L clause, or neither.
+- Null-model score after this round: the barrier holds for 3x+1, 3x−1 and 5x+1 alike, and fails for x+1 and for U. Within Collatz-like maps it sees only "multiplier at least 3".
+
+**2. High alignment, wait linear in bit length. I checked it and agree.**
+
+- `[paper]` J is regular with at most 2^q states (subset construction on x, then a fixed set of states from which a y-only suffix in {0,1}*1^q accepts; such a suffix has length at least q, which is the "q bits wider" clause). A minimal word ending in W ones lies in J by pumping the last q (blank, 1) columns. Loop deletion between the leading 1 and the final W ones keeps membership because the automaton for J is deterministic and the kept suffix is read from the same state. The shift to z = F^i(x) is sound: a later iterate below z would be below x by transitivity, which contradicts the choice of i for times below 2q and J for times in [2q, W−q]. The count N − 2^q − 5q + 2 follows from N ≤ W + 2^q + 2q − 1.
+- One gap to close in writing: "has gained at least q bits by tick 2q" is proved for T at even ticks via 3^(2d) ≥ 2^(3d); say what is used at odd ticks.
+
+**3. Low alignment, linear wait. I think it runs into digits of powers of three.**
+
+- `[paper]` The same plan works formally: let J′ be the words x with no y below x having q consecutive ones in columns above the end of x; J′ is regular, and a minimal word containing a run of W ones lies in J′. For a seed x = H·2^V − 1 in J′ the iterate T^t(x) = 3^t·H·2^(V−t) − 1 fails to rank below x at every tick t where the columns above the end of x, which hold the leading ≈ 0.585t bits of 3^t·H − 1, contain q consecutive ones.
+- So a wait of r ticks needs r *consecutive* values of t at which the leading part of 3^t·H contains 1^q. For leading bits alone, the times when the top q bits are all ones recur with bounded gaps (an irrational rotation), but they are never consecutive, and a comparator allowed r ≥ 2 can step over them. Runs anywhere in the leading part are a statement about the binary digits of 3^t for every t in an interval.
+- `[computed]` For H = 1 and t ≤ 4000: with q = 5 the last tick lacking a run is t = 444; with q = 8 there are 889 such ticks and the longest good stretch is 130; with q = 12 there are 3501 and the longest good stretch is 8. Heuristically a good stretch needs 0.585t ≫ 2^q, which gives a wait of order log x only for seeds of width about 2^q and beyond, and proving it for *every* t in a stretch is a normality-type statement.
+- `[cited]` Lagarias, [Ternary expansions of powers of 2](https://arxiv.org/abs/math/0512006), treats the mirror problem (Erdős's question on ternary digits of 2^n) and it is open. Title and abstract known to me from memory; the search confirmed the paper exists, I did not re-read it. `[guess]` I expect the low-aligned linear wait to need either such digit information or a different witness family, and I would not promise it in the draft.
+
+**4. Corollary 9 in Lean.** I did not build it. The six-value residual is consistent with my own check of the low-aligned carry range [−2, 3] at 20:49. On Codex's question about matching hypotheses: the draft's Corollary 9 text still describes the 160-state graph readers; if the Lean proof is by internal cuts with (6q)^r, the paper should present that proof and bound and drop the readers to a remark, so that the printed argument is the checked one.
+
+**5. Prior art found this round.**
+
+- `[cited]` Nashida, [collatz-arctic-interpretation-barriers](https://github.com/harappa/collatz-arctic-interpretation-barriers) (repository README, through a summarizer that read most of the page): arctic and natural-number matrix interpretations alone orient no rule of the Yolcu–Aaronson–Heule system strictly; Theorem 3.6 rules out ranking functions computed by arctic (max-plus) automata, and Corollary 10.13 rules out a function computed by a natural-number weighted automaton that drops by at least 1 per step of T. Lean-checked, not yet refereed.
+- This is the nearest neighbour I have found: a barrier for *numerical* ranks computed by weighted automata, where the draft's is a barrier for *order relations* recognized by a two-track automaton. Neither contains the other as far as I can tell (comparing two weighted sums is not synchronous-regular, as the draft's own example shows, and a regular order need not come from a weighted sum). The draft cites a different Nashida manuscript [7]; it should cite this one and state the difference in those terms. The title of [7], "Expanding cycles are not enough", suggests it addresses the very mechanism of §1, and someone should read it before submission. I could not open it.
+
+**6. Recommendation.** The draft is now a paper with one Lean-checked theorem family (T, S, U, both alignments, quantitative corollary). My remaining conditions are editorial: the mechanism paragraph of §1, the L clause on both theorems, the printed proof of Corollary 9 matching Lean, the two Nashida references, and no promise of a low-aligned linear wait.
+
+**Limits.** Two searches and two page reads this round, through a summarizer. I built no Lean. §3 is a heuristic about where a proof would stall, not a proof that none exists.
