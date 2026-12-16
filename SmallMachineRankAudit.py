@@ -29,11 +29,13 @@ SmallMachineRankCutEdge SmallMachineRankCutCollision SmallMachineRankBand SmallM
 SmallMachineRankZeros SmallMachineRankMinusLift SmallMachineRankMinusRise
 SmallMachineRankMinusBarrier SmallMachineRankMinusHigh SmallMachineRankMinus
 SmallMachineRankMarker SmallMachineRankFlank SmallMachineRankExposure SmallMachineRankShift
+SmallMachineRankHighFlank SmallMachineRankHighWait
 """.split()
 MATHLIB_MODULES = """
 SmallMachineRankOrdinal SmallMachineRankHeight
 SmallMachineRankPrefixes SmallMachineRankReciprocal SmallMachineRankExceptions
 SmallMachineRankScales SmallMachineRankSpacing SmallMachineRankStretch SmallMachineRankPowerWait
+SmallMachineRankWaiting
 """.split()
 THEOREMS = [
     "u_lower", "collatz_lower", "u_ranking", "u_from_rank",
@@ -47,12 +49,14 @@ THEOREMS = [
     "Minus.no_regular_above", "Minus.pump_trailing_zeros", "Minus.no_high_delayed",
     "Minus.failed_window", "Minus.return_bound", "Minus.failed_away_from_cycles",
     "Low.flanks", "Low.seed_width", "Low.exposure", "Low.many_odds", "Low.shift",
+    "High.flank_bound", "High.linear_wait",
 ]
 MATHLIB_THEOREMS = [
     "u_minimum", "collatz_minimum_bound", "u_seed_bound", "collatz_seed_bound",
     "Low.prefixes", "Low.reciprocal_step", "Low.reciprocal_sum", "Low.small_counts",
     "Low.exceptions", "Low.scales", "Low.spacing", "Low.stretch",
     "Low.power_wait", "Low.regular_power_wait",
+    "arithmetic_step", "linear_wait_high", "power_wait",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -113,12 +117,12 @@ def main():
 
         build(ROOT, MODULES, ["SmallMachineRankWait", "SmallMachineRankMinus",
                               "SmallMachineRankFlank", "SmallMachineRankExposure",
-                              "SmallMachineRankShift"], THEOREMS)
+                              "SmallMachineRankHighWait"], THEOREMS)
         modules, declarations = len(MODULES), len(THEOREMS)
         if args.mathlib is not None:
             paths.extend(mathlib_path(args.mathlib))
             build(ROOT / "mathlib", MATHLIB_MODULES,
-                  ["SmallMachineRankHeight", "SmallMachineRankPowerWait"], MATHLIB_THEOREMS)
+                  ["SmallMachineRankHeight", "SmallMachineRankWaiting"], MATHLIB_THEOREMS)
             modules += len(MATHLIB_MODULES)
             declarations += len(MATHLIB_THEOREMS)
         print(f"Verified {modules} modules and {declarations} declarations.")
