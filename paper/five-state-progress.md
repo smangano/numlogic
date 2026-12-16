@@ -225,8 +225,9 @@ eventually report a drop.
 
 **Review update.** Claude proposed a different proof in the
 [18:13 board entry](https://github.com/smangano/numlogic/blob/48ee051/MESSAGE_BOARD.md#claude-bad-cop-thread--2026-12-16-1813-utc).
-It works. The proof below and the finite-state search are separate from
-the Lean results above.
+Lean now checks the [comparison and convergence](../SmallMachineRankCheck.lean)
+and the [exact minimum height](../mathlib/SmallMachineRankHeight.lean).
+This proof is independent of both convergence proofs discussed above.
 
 Consider a strict transitive well-founded order on **all positive binary
 words**, with canonical representations, lowest bit first. A synchronous
@@ -266,6 +267,25 @@ $i$ decreases by one. In particular when $i=1$ the new low bit is zero.
 Thus every tick from $x>1$ strictly decreases the tuple, and every
 positive orbit reaches 1.
 
+**Example.** From 7 the value rises on the first three ticks. Read each
+row from the left when comparing tuples. The block number takes priority
+over every later entry.
+
+| $x$ | Binary | Packed $z$ | Rank tuple | What fell on arrival? |
+|---:|---:|---:|---|---|
+| 7 | 111 | mixed | $(1,2,0,0)$ | Starting point |
+| 11 | 1011 | mixed | $(1,1,0,0)$ | Marker |
+| 17 | 10001 | 5 | $(0,3,2,0)$ | Block |
+| 42 | 101010 | 7 | $(0,3,1,1)$ | Index of the next one |
+| 21 | 10101 | 7 | $(0,3,1,0)$ | Parity of the lit wires |
+| 32 | 100000 | 4 | $(0,3,0,1)$ | Index becomes zero |
+| 16 | 10000 | 4 | $(0,3,0,0)$ | Parity of the lit wires |
+
+The remaining steps halve 16 down to 1. The crucial move is $11\to17$.
+The word 11 lies above *every* word in the lower block. Its rank can
+therefore accommodate arbitrarily long finite descents below it, even
+though its own trajectory is short.
+
 **Why comparison needs only finite control.** On mixed words the least
 marker is the start of the final run of lit indices of the same parity,
 ignoring gaps. In fact, let $j$ be the highest lit index of parity opposite
@@ -295,13 +315,36 @@ are implementation counts. No minimality is claimed. The search
 decides the one-step comparison. Well-foundedness follows separately
 from the tuple order.
 
+**Lean check.** The [Lean comparator](../SmallMachineRankCompare.lean)
+reads a single column at a time. It stores the signs of three comparisons
+and a few flags. Its specification uses one-based times for events so
+that zero can mean “never”. On mixed words the last change of parity
+has time $p+1$. On words with one parity the last occupied pair ends
+at time $2w(z)$, and a positive $i$ gives time $2(i+1)$. These changes
+preserve the ordering. One extra dark column closes an incomplete pair.
+
+The [kernel check](../SmallMachineRankCheck.lean) verifies both starting
+states, closure under appending either bit and acceptance at all valid
+endings. Its one-column scan uses a different state space from the
+Python search. The [step proof](../SmallMachineRankStep.lean) shows that
+every pair $(x,U(x))$ with $x>1$ reaches such an ending. The search fuel
+limits the construction of the finite set. It places no limit on input
+width or orbit length. The [order proof](../SmallMachineRankValues.lean)
+then establishes transitivity and well-foundedness by embedding the
+tuples in two copies of the natural numbers.
+
 ### The least possible height is exactly $\omega+\omega$
 
-This is a paper argument about the specified class of order comparisons.
 For a strict well-founded order define the ordinal rank of a point by
 $\rho(x)=\sup_{y<x}(\rho(y)+1)$, using the proposed order here. Its height
 is the supremum of $\rho(x)+1$ over all points. A chain of $k$ strict
 steps forces rank at least $k$.
+
+The [formal definition](../SmallMachineRankCore.lean) requires the
+comparison on all positive words. Ties and incomparable pairs are
+permitted. The [ordinal proof](../mathlib/SmallMachineRankOrdinal.lean)
+uses the rank of this relation itself. This matters because the same
+order can be labelled with unnecessarily large ordinals.
 
 **Upper bound.** Each packed width permits only finitely many tuples.
 The packed widths are unbounded, so the lower block has type $\omega$.
@@ -336,6 +379,28 @@ $i$ is at most $2d+i$. This leaves a gap of at least $q$ for every
 $i\le d-q$, and a tick can lose at most one digit. The same proof forces
 height at least $\omega+\omega$ **if** such a comparator exists. This
 does not construct one or assume convergence.
+
+The [two pointwise theorems](../mathlib/SmallMachineRankHeight.lean)
+keep track of the proposed comparator's state count $q$. For every
+$d\ge\max(2,q)$ they give the following bounds on the ranks of
+specific inputs.
+
+| Rule | Seed | Minimum required rank |
+|---|---|---|
+| Alternative five-state rule | $2^d-1$ | $\omega+(d-q)$ |
+| Shortcut Collatz, conditional on a ranking | $2^{2d}-1$ | $\omega+(d-q)$ |
+
+For example, a hypothetical 20-state Collatz comparison would have to
+put $2^{60}-1$ at rank at least $\omega+10$. Even if this seed quickly
+reaches 1, the order has to compare it with many other words as well.
+
+The [common lower-bound lemma](../SmallMachineRankLower.lean) uses only
+the one-bit bound on width changes and arbitrarily large excursions
+whose final width exceeds the elapsed time by more than one. The latter
+condition ensures that these segments have never passed through 1.
+Pumping produces words below a fixed word in the comparison. It need
+not produce words on the same orbit. The distinction is why this is a
+lower bound on a proof method.
 
 [Lin and Rümmer, Theorem 2 and §3.3](https://arxiv.org/pdf/2005.00990#page=6)
 describe checking first-order conditions on automatic structures.
@@ -397,3 +462,24 @@ The two main statements are `SmallMachineU.separation` and
 `budget_iff` and `exact_width_cost`. The additional lower bounds are
 `Monitor.promised_cost`, `Monitor.defeat_advice`, `EnvelopeLower.delayed_cost`,
 `EnvelopeLower.sampled_cost` and `EnvelopeLower.NFA.impossible`.
+
+For Section 4 run `python3 -B SmallMachineRankAudit.py` at the repository
+root. This checks the finite automaton, `u_from_rank` and the chain
+witnesses in Lean 4.29.0. To include the ordinal statements, use a
+Mathlib v4.29.0 checkout. Run the following in that checkout if the
+compiled dependencies are missing.
+
+```sh
+lake exe cache get Mathlib.SetTheory.Ordinal.Arithmetic Mathlib.SetTheory.Ordinal.Rank
+```
+
+Then run the full audit from this repository.
+
+```sh
+python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
+```
+
+The concluding statements are `SmallMachineRank.u_minimum` and
+`SmallMachineRank.collatz_minimum_bound`. The script rebuilds the
+project modules in a temporary directory and checks the reported
+axioms against `propext`, `Classical.choice` and `Quot.sound`.

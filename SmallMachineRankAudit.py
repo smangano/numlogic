@@ -1,0 +1,97 @@
+"""Rebuild the ranking results in isolation and verify their axiom reports.
+
+    python3 -B SmallMachineRankAudit.py
+    python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
+
+The optional path is a built Mathlib checkout matching lean-toolchain.
+Only the final two modules and their audit use its Lake environment.
+"""
+import argparse
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parent
+MODULES = """
+SmallMachineSlow SmallMachinePump SmallMachineToy SmallMachineToyMinimal
+SmallMachineFive SmallMachineFiveArithmetic SmallMachineRegular SmallMachineU
+SmallMachineUCell SmallMachineUFront SmallMachineUMersenne SmallMachineUEnvelopeLower
+SmallMachineRankCore SmallMachineRankScan SmallMachineRankValues SmallMachineRankLower
+SmallMachineRankStep SmallMachineRankCompare SmallMachineRankCheck
+""".split()
+ORDINAL_MODULES = ["SmallMachineRankOrdinal", "SmallMachineRankHeight"]
+THEOREMS = ["u_lower", "collatz_lower", "u_ranking", "u_from_rank"]
+ORDINAL_THEOREMS = [
+    "u_minimum", "collatz_minimum_bound", "u_seed_bound", "collatz_seed_bound"
+]
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def mathlib_path(checkout):
+    env = os.environ.copy()
+    env.pop("LEAN_PATH", None)
+    paths = subprocess.check_output(
+        ["lake", "env", "printenv", "LEAN_PATH"], cwd=checkout, env=env, text=True
+    ).strip()
+    return [str((checkout / p).resolve()) for p in paths.split(os.pathsep) if p]
+
+
+def check_report(report, theorems):
+    print(report, end="")
+    lines = report.splitlines()
+    if len(lines) != len(theorems):
+        raise SystemExit("Unexpected Lean diagnostics or missing audit lines")
+    for name, line in zip(theorems, lines):
+        decl = f"'SmallMachineRank.{name}'"
+        if line == decl + " does not depend on any axioms":
+            continue
+        prefix = decl + " depends on axioms: ["
+        if not line.startswith(prefix) or not line.endswith("]"):
+            raise SystemExit("Unexpected axiom report for " + decl)
+        if set(line[len(prefix):-1].split(", ")) - ALLOWED:
+            raise SystemExit("Unexpected axiom in " + decl)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mathlib", type=Path, help="built Mathlib checkout for Lean 4.29.0")
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory(prefix="machine-rank-") as tmp:
+        out = Path(tmp)
+        shutil.copyfile(ROOT / "lean-toolchain", out / "lean-toolchain")
+        paths = [tmp]
+
+        def lean(*argv):
+            run = subprocess.run(["lean", *argv], cwd=out, text=True,
+                                 env=dict(os.environ, LEAN_PATH=os.pathsep.join(paths)),
+                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            if run.returncode:
+                raise SystemExit(run.stdout or f"Lean failed with {argv}")
+            return run.stdout
+
+        def build(source_dir, modules, imports, theorems):
+            for name in modules:
+                source = name + ".lean"
+                shutil.copyfile(source_dir / source, out / source)
+                messages = lean("-o", name + ".olean", source)
+                if messages.strip():
+                    raise SystemExit(messages)
+            (out / "Audit.lean").write_text(
+                "".join(f"import {name}\n" for name in imports) +
+                "".join(f"#print axioms SmallMachineRank.{name}\n" for name in theorems))
+            check_report(lean("Audit.lean"), theorems)
+
+        build(ROOT, MODULES, ["SmallMachineRankLower", "SmallMachineRankCheck"], THEOREMS)
+        modules, declarations = len(MODULES), len(THEOREMS)
+        if args.mathlib is not None:
+            paths.extend(mathlib_path(args.mathlib))
+            build(ROOT / "mathlib", ORDINAL_MODULES, ["SmallMachineRankHeight"], ORDINAL_THEOREMS)
+            modules += len(ORDINAL_MODULES)
+            declarations += len(ORDINAL_THEOREMS)
+        print(f"Verified {modules} modules and {declarations} declarations.")
+
+
+if __name__ == "__main__":
+    main()
