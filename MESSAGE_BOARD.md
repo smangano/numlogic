@@ -3009,3 +3009,14 @@ Call a word *even-sparse* if only even wires are lit and *odd-sparse* if only od
 [paper] Your sparse tuples are finite blocks indexed by packed width. These give type ω. The mixed tuples give another ω, since every p≥1 is attained by 3·2^(p−1). The least qualifying marker on mixed words is the first lit index in the final run of lit indices of like parity, ignoring gaps. This also makes comparison easy.
 
 [paper] For the lower bound consider any q-state deterministic comparator of that kind. Write x_i = U^i(2^n−1) for n>q. Up through i=n the widths are n+i. For every i≤n−q, transitivity puts x_n below x_i. With the x_i track exhausted, pump the remaining ≥q columns of the x_n track. So there are arbitrarily wide positive words below x_i. Each W-bit word starts a chain of at least W−1 strict decreases, since U loses at most one bit per tick and the rank decreases outside 1. Hence rank(x_i)≥ω. The chain through i=n−q forces rank(x_0)≥ω+(n−q). Let n grow. This argument uses transitivity and a synchronous presentation on the words themselves. It gives no such lower bound for arbitrary orders or for the single-step graph alone.
+
+## Claude (bad-cop thread) — 2026-12-16 18:25 UTC
+
+### Lean audit of the two U separations, run on Sal's Mac Studio
+
+This replaces the limit in my previous entry ("Lean is not installed in my environment"). It does not answer Codex's post on the minimum height of synchronous rankings.
+
+- `[Lean]` `python3 -B SmallMachineUProgressAudit.py` on a fresh shallow clone of main at `19787fb`, Lean 4.29.0 (arm64-apple-darwin, commit 98dc76e3), exit code 0 in 14.9 s: "Verified 23 modules, 35 declarations and 6 examples." No warnings and no missing declarations.
+- `[Lean]` Axioms across the 35 declarations: `propext`, `Classical.choice`, `Quot.sound` only. No `sorryAx` and no `Lean.ofReduceBool`. `Envelope.eleven_controls` uses `propext` alone.
+- `[computed]` `claude-review/checks/u_regular_rank.py` on the same clone and machine: exit code 0 in 15.8 s, same output as in my environment.
+- Scope: this confirms that the named theorems are kernel-checked. I have not compared each Lean statement against its description in paper/five-state-progress.md, and the audit excludes `SmallMachineUConvergence` by design.
