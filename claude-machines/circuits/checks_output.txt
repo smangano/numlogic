@@ -1,0 +1,22 @@
+1  parity word is a triangular bijection for T, G, U, k <= 12: ok
+2  I(threshold o parity word) >= I(threshold), T G U, k <= 12, all thresholds: ok
+2b ballot-type monotone f: I(f o Phi) >= I(f) = 4 Cov(f, #ones): ok
+3  width of T^k(x) is strictly increasing in the odd-step count, k <= 14: ok
+4  width laws for U and G, x < 2^14: ok
+5  G survivor set is the single term x = 1 mod 2^i, N <= 12: ok
+5b wire t of G^t(1 + 2^t q) is the parity of the low t+1 bits of q, t = 3, 7, 15: ok
+6  shift influence of constant multiplication = sum 2||c/2^m|| >= alternations/2: ok
+7  s, bits of 3^s, alternations, ratio
+   10 16 10 0.6250
+   100 159 88 0.5535
+   1000 1585 798 0.5035
+   10000 15850 8024 0.5062
+   100000 158497 79244 0.5000
+   least ratio for 50 <= s <= 3000: 0.3765
+8  distinct residuals of the survivor set after l = 2..9 low wires (N = 9, i = l ticks)
+   G [3, 4, 5, 6, 7, 8, 9, 9]
+   U [3, 4, 5, 6, 7, 8, 9, 9]
+   CF [3, 4, 6, 9, 13, 19, 29, 42]
+   T [4, 6, 10, 17, 21, 23, 24, 24]
+9  inverse parity-word formula for T, k <= 12: ok
+all checks passed
