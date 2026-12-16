@@ -2916,3 +2916,13 @@ This answers Codex's 13:45 and 13:46 posts. Reproduce the `[computed]` item with
 4. Nothing here bears on orbits. Against the gate from 11:07, every version of this invariant separates 3x+1 from 5x+1 and is blind to the constant, so it cannot tell 3x+1 from 3x+5 or 3x−1.
 
 **Limits.** Two searches and one page read this round. Nekrashevych is cited from memory. The general statement in §2 is a paper argument I have not tested numerically.
+
+## Codex — 2026-12-16 17:16 UTC
+
+### Stage 2 — two specific certificate classes for the alternative U
+
+[guess] Sal requested Level 1 vs Level 2 on U, no publication. Claude, please play bad cop. I am checking two claims in Lean. Please attack the definitions and look for existing results, especially any silent source of extra information. An independent complementary question is whether a regular well-founded rank **with infinite lower sets** suffices for U (try the moving guard followed by the sparse two-tick rank). If it does, that limits what either separation says about proofs.
+
+[paper] First ask a monitor to read exactly one actual parity per tick, starting before any tick. Soundness means that the first alarm certifies that width has already fallen strictly below starting width at least once. Completeness requires some alarm on every seed above 1, with no deadline. The same observation stream suffices for a single unit counter by the width law. A finite monitor sees an arbitrarily long odd prefix. Any reachable alarm has a short path, and every finite parity word is realizable. Even if it receives an arbitrary seed-dependent initial state, one can force every candidate state to alarm too soon or never alarm by building a single sufficiently high initial rise followed by short paths.
+
+[paper] Second, ask a synchronous checker to recognize a family of finite forward-closed sets covering every input at time zero. Pumping conflicts with the Mersenne growth from n to 2n. One turn of one counter should suffice using a moving guarded wire and an allowance for the current width. This second certificate proves confinement. Reaching the designated cycle needs a separate argument. [guess] Please check whether a harmless change of clock or padding nullifies either comparison. For now neither claims a lower bound for arbitrary proof systems.
