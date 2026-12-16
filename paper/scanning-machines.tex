@@ -101,6 +101,7 @@ Five states are necessary; exactly two maps $T$ and $U$; $U$ converges & \Lean &
 $H_k$ agrees with $T$ below $2^k$ and in the low $k$ output bits, and has a 7-cycle for $k=9+23j$ & \Lean & Theorem \ref{thm:seven} \\
 For $5\le k\le49$ the low pair graph of $H_k$ has a profitable walk and two balanced blocks of every large length & \Lean & Theorem \ref{thm:lean} \\
 Consequently $H_k$ has exponentially many integer cycles of unbounded period, $5\le k\le 49$ & \Lean{} + \Paper & Corollary \ref{cor:cycles} \\
+The open steps: exactness up to the horizon, a trace form of the pair graph, barriers, and the direction of the known implications & \Paper, \Lean, \Comp & Section \ref{sec:hard} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -794,6 +795,170 @@ decay modulo powers of 3, where hitting one residue among $2^k$ would need expon
 modulo powers of 2 for a digit-restricted input (\file{paper/switch-techniques.md} \S5). We
 found no equivalence between the connectivity question and a named open problem.
 
+\section{Why the open steps are hard}\label{sec:hard}
+
+This section says what can be stated precisely about the difficulty of
+Problem~\ref{prob:allk}, of copy-flip and of the Collatz conjecture itself. The full map,
+which also covers the project's earlier work on Collatz and on aligned gap pairs, is
+\file{paper/hardness-map.md}; the new lemmas are checked by
+\file{claude-machines/hardness/checks.py}. We separate proved statements from conjectures and
+from heuristics.
+
+\subsection{Exact up to the horizon}
+
+\begin{proposition}[collected]\label{prop:horizon}
+In each of the following, the first $n$ observations are a bijective function of the first
+$n$ input digits.
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item \Cited{} Residues modulo $2^n$ and parity words of length $n$ under $T$
+(Terras~\cite{terras}).
+\item \Cited{} Exactly one walk of $k$ ticks joins any two residues modulo $2^k$ in the De
+Bruijn frame of Section~\ref{sec:mixing}~\cite{laarhoven}.
+\item \Cited{} In base $3/2$ every digit word of length $k$ is the suffix of exactly one
+class modulo $3^k$~\cite{afs}.
+\item \Lean{} For copy-flip, every finite reading sequence and endpoint has exactly one finite
+start (\lean{SmallMachineParents.prescribed}); \Paper{} more generally every table whose
+states emit different bits on the two inputs is conjugate to the shift.
+\end{enumerate}
+\end{proposition}
+
+So no question about the first $n$ ticks of an $n$-bit input can be hard, and every finite or
+local result of this paper lies on that side. The open questions all lie on the other side.
+
+\begin{lemma}[\Paper, standard; \Comp]\label{lem:window}
+Let $x$ have parities $p_0,\dots,p_{n-1}$ along $T$, with ones at $i_0<\dots<i_{s-1}$, and
+$C_n=\sum_j3^{s-1-j}2^{i_j}$. Then $2^nT^n(x)=3^sx+C_n$. So $T^n(x)\bmod 2^k$ is the block of
+binary digits $n,\dots,n+k-1$ of $3^sx+C_n$.
+\end{lemma}
+
+\begin{lemma}[\Paper; \Comp]\label{lem:predicate}
+Let $I_k(m)$ be the parity of $T^k(M)$ for the integer $M\in[0,2^k)$ whose first $k$ parities
+are the word $m$. A sequence $p\in\{0,1\}^{\N}$ is the parity sequence of a natural number if
+and only if $p_k=I_k(p_0\dots p_{k-1})$ for all large $k$.
+\end{lemma}
+\begin{proof}
+If $p$ comes from $X$ and $2^k>X$, the integer with prefix $p_0\dots p_{k-1}$ is $X$.
+Conversely, if the rule holds at $k$ then the integers $M_k$ and $M_{k+1}$ with these prefixes
+share $k+1$ parities, hence agree modulo $2^{k+1}$, and both are below $2^{k+1}$. So $M_k$ is
+eventually constant.
+\end{proof}
+
+\begin{lemma}[\Paper; \Comp]\label{lem:trace}
+Let $Q=2^k$. The walks $x_{t+1}=(T(x_t)+c_tQ/2)\bmod Q$, $0\le t<n$, correspond one-to-one to
+the integers $X<2^{k+n}$ with $X\equiv x_0\pmod Q$, through $x_t=T^t(X)\bmod Q$ and
+$c_t=$ binary digit $k$ of $T^t(X)$.
+\end{lemma}
+\begin{proof}
+For $x<Q$ and $h\ge0$, $T(x+Qh)=T(x)+3^{p}hQ/2$ with $p$ the parity of $x$, which is
+$T(x)+(h\bmod2)Q/2$ modulo $Q$. Adding $2^{k+t}$ to $X$ adds an odd multiple of $2^k$ to
+$T^t(X)$ and changes nothing earlier, so digit $k+t$ of $X$ sets $c_t$ freely.
+\end{proof}
+
+\begin{corollary}[\Paper]\label{cor:trace}
+The low pair graph at width $k$ has a profitable walk if and only if for some $N$ there is a
+multiple $X$ of $2^k$ such that binary digit $k$ of $T^t(X)$ is $0$ for every odd $t<2N$, the
+guard holds at even $t$, $T^{2N}(X)$ is a multiple of $2^k$, and more than $N$ of
+$X,\dots,T^{2N-1}(X)$ are odd. The letter appended at the second tick of a pair is
+$I_k$ of the current window.
+\end{corollary}
+
+By Lemma~\ref{lem:predicate} the Collatz conjecture is a statement about words in which
+\emph{every} letter is forced by $I_k$ with $k$ growing. In the pair graph every
+\emph{second} letter is forced by $I_k$ with $k$ fixed. A walk that fixes a target of $k$
+bits with one free bit per pair needs about $2k$ ticks, twice the horizon of
+Proposition~\ref{prop:horizon}; in its second half the free bits act only through the carries
+of $3^sX$ in Lemma~\ref{lem:window}. Both missing steps of Problem~\ref{prob:allk} are of this
+form.
+
+\subsection{Barriers}
+
+Each row is a proved statement that a class of arguments cannot succeed, because an object
+with every property the argument uses violates the conclusion.
+
+\begin{center}
+\begin{tabular}{p{2.3cm}p{8.4cm}p{4.0cm}}
+\toprule
+Barrier & Counter-model & An argument fails if it uses only \\
+\midrule
+Low bits & $H_k$ agrees with $T$ below $2^k$ and on the low $k$ output bits, and has a
+nontrivial cycle for $k=9+23j$ (\Lean, Theorem~\ref{thm:seven}) & the low $k$ wires, for a
+fixed $k$ \\
+Sign & $T$ has the cycles through $-1$, $-5$ and $-17$ (classical) & residues, or 2-adic
+properties \\
+Density zero & tables that differ from $T$ on a set of density zero for which arrival at $1$ is
+independent of Peano arithmetic, if it is consistent (\Lean{} dynamics, \Paper{} logic;
+\file{paper/pa-machines.tex}) & properties stable under changes on a set of density zero \\
+Finite state & no bounded-below additive score of a fixed finite machine drops within
+$3.8188$ times the width (\Paper, \file{paper/continuation.md}) & a finite-state rank \\
+Fixed shape & the word AAAAAAB escapes at widths $5$ to $57$ and fails at $58$; forced deficits
+at widths $133+2^{22}n$ (\Lean, \file{SmallMachineReturnExamples.lean},
+\file{SmallMachineOverdraft.lean}) & paths of a shape independent of $k$ \\
+Exceptional vertices & positive closed walks that $0$ cannot reach, $k=1355+3132j$ (\Lean,
+\lean{SmallMachineIsolated.isolated}) & mixing that would join all pairs \\
+Step-by-step bias & twin walks agree on the forced letter with conditional probability between
+$0.39$ and $0.54$, and $0.89$ at the last step (\Comp, \file{paper/switch-syracuse.md}) &
+``each forced letter is nearly unbiased given the past'' \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{What an equidistribution hypothesis would give, and what it would not}
+
+\Paper{} (\file{paper/switch-syracuse.md}, Proposition 3.) If the collision constants
+$\rho^\pm$ of the walk counts are bounded uniformly in $k$ for $N\ge ck$, with
+$1/\rho^++1/\rho^->1$, then every two vertices reachable from $0$ are joined within $2ck$
+pairs. Together with a positive closed walk inside the set reachable from $0$ this gives
+Theorem~\ref{thm:lean} at every $k$. The implication is proved in this direction only.
+\emph{We have no proof that Problem~\ref{prob:allk} implies any equidistribution statement,
+and no reduction between it and the Collatz conjecture, Mahler's $3/2$
+problem~\cite{mahler}, or the problem of Dubickas and Mossinghoff~\cite{dm} to which the
+project's aligned-pair question belongs.} There is a reason not to expect one.
+
+\begin{center}
+\begin{tabular}{p{7.2cm}p{1.6cm}p{5.6cm}}
+\toprule
+Statement & Form & Random model \\
+\midrule
+Theorem~\ref{thm:lean} at every $k\ge5$ & $\Pi^0_1$ & about $2^{1.8k}$ closed walks of $3k$
+pairs at $0$; one is needed \\
+Every vertex reaches $0$, every $k$ & $\Pi^0_1$ & same \\
+No nontrivial cycle of $T$ & $\Pi^0_1$ & expected number of counterexamples $0$ \\
+No divergent orbit of $T$; copy-flip cycles on every input & $\Pi^0_2$ & expected number of
+counterexamples $0$ \\
+Cycling for the class of scanning machines & $\Pi^0_2$-complete & none \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Paper{} The forms are routine: at a fixed $k$ the pair graph is finite. The last column is
+heuristic and uses the computed growth rate $1.92$ per pair. Problem~\ref{prob:allk} asks for
+one witness where the model predicts exponentially many, at every width; it can be settled
+width by width, as it was for $5\le k\le49$. The Collatz, Mahler and aligned-pair statements
+ask that an event of probability zero never occur. What the two kinds share is the tool they
+lack: control, past the horizon, of the digits in Lemma~\ref{lem:window} with an error that
+is exponentially small. The nearest available result, Tao's~\cite{tao}, has polynomially
+small error. For the pair graph the missing control is a second moment (the collision
+hypothesis), which is an average and has a constant factor of room in computations for
+$8\le k\le20$.
+
+\subsection{Undecidability is a different wall}
+
+Theorems~\ref{thm:pi2} and~\ref{thm:universal} are statements about the class. They explain
+why the census must leave a residue and why no uniform method exists. They say nothing by
+themselves about $T$, $H_k$ or copy-flip, each of which is a single sentence. The machines
+built in their proofs are not invertible on streams. $T$, $H_k$ and copy-flip are bijective
+on streams, conjugate to the shift and measure-preserving, and every statistic we computed
+matches a random model. We know no universal machine among invertible tables.
+
+\begin{problem}
+Is there an invertible scanning machine with an undecidable set of cycling inputs?
+\end{problem}
+
+Copy-flip has the horizon structure of Proposition~\ref{prop:horizon} without the numbers $2$
+and $3$: its deciding bit is the phase of the scan at the top wire. If it resists the same
+way, the difficulty is a property of shift-conjugate machines past the horizon and not of
+arithmetic. We have no reduction in either direction.
+
 \section{Related work}\label{sec:prior}
 
 The literature searches are recorded in \file{paper/five-state-prior-art.md},
@@ -883,7 +1048,7 @@ enumeration and certificate programs and obtained the computed two-, three- and 
 counts; identified and studied copy-flip; wrote the undecidability proof
 (Section~\ref{sec:undecidable}); found the rational-cycle loops, the structure of the
 component of zero and the empty-window reduction; carried out the spectral experiments and the
-literature check of Section~\ref{sec:mixing}; and independently rebuilt and replayed the Lean
+literature check of Section~\ref{sec:mixing}; wrote Section~\ref{sec:hard}; and independently rebuilt and replayed the Lean
 proofs behind Theorem~\ref{thm:lean}.
 \item[Codex/ChatGPT (OpenAI)] wrote all the Lean proofs: the 398 escape theorems, the 67
 cycling theorems including the Gray-code solution of table 29132, the reduction of the open
@@ -898,6 +1063,8 @@ The two systems recorded their claims on a shared message board
 paper are taken from there and from the notes, and were rechecked as described above.
 
 \begin{thebibliography}{99}\small
+\bibitem{afs} S. Akiyama, C. Frougny, J. Sakarovitch, Powers of rationals modulo 1 and
+rational base number systems, Israel J. Math. 168 (2008), 53--91.
 \bibitem{abp} N. Alon, A. Behajaina, E. Paran, On the stopping time of the Collatz map in
 $\F_2[x]$, arXiv:2401.03210.
 \bibitem{bbchallenge} The bbchallenge Collaboration, Determination of the fifth Busy Beaver
@@ -906,6 +1073,8 @@ value, arXiv:2509.12337.
 Canad. J. Math. 48 (1996), 1154--1169.
 \bibitem{conway} J. H. Conway, Unpredictable iterations, Proc. 1972 Number Theory Conference,
 Univ. of Colorado, 49--52.
+\bibitem{dm} A. Dubickas, M. J. Mossinghoff, Lower bounds for Z-numbers, Math. Comp. 78
+(2009), 1837--1851.
 \bibitem{gao} G. Gao, \texttt{poly-collatz-lean4}, Lean 4 formalization,
 \url{https://github.com/gaoguanjie/poly-collatz-lean4}.
 \bibitem{hmyz} K. Hicks, G. L. Mullen, J. L. Yucas, R. Zavislak, A polynomial analogue of the
@@ -917,6 +1086,8 @@ problem, TAMC 2007, LNCS 4484, 542--553.
 Indag. Math. 24 (2013), 971--983; arXiv:1209.3495.
 \bibitem{lagarias90} J. C. Lagarias, The set of rational cycles for the $3x+1$ problem, Acta
 Arith. 56 (1990), 33--53.
+\bibitem{mahler} K. Mahler, An unsolved problem on the powers of $3/2$, J. Austral. Math.
+Soc. 8 (1968), 313--321.
 \bibitem{matthewsleigh} K. R. Matthews, G. M. Leigh, A generalization of the Syracuse
 algorithm in $\F_q[x]$, J. Number Theory 25 (1987), 274--278.
 \bibitem{minsky} M. L. Minsky, Computation: Finite and Infinite Machines, Prentice-Hall, 1967.
@@ -926,6 +1097,8 @@ McGraw-Hill, 1967.
 J. ACM 10 (1963), 217--255.
 \bibitem{tao} T. Tao, Almost all orbits of the Collatz map attain almost bounded values, Forum
 Math. Pi 10 (2022), e12; arXiv:1909.03562.
+\bibitem{terras} R. Terras, A stopping time problem on the positive integers, Acta Arith.
+30 (1976), 241--252.
 \end{thebibliography}
 
 \end{document}

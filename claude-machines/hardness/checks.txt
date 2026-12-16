@@ -1,0 +1,6 @@
+1. sign barrier: w=0,-1 fixed; -7 -> -5 -> -7; longest life of a seed 3 <= w < 8^5: 7
+2. trace lemma: x_t = T^t(X) mod 2^k and c_t = bit k of T^t(X) in 4000 random walks
+3. integrality predicate: rule holds from k > log2 X on for 300 integers; the word 1(10)^40 breaks it at 30 of 59 places
+4. window form: T^n(X) mod 2^k = digits n..n+k-1 of 3^s X + C_n in 3000 trials
+5. Mahler: admissible interval dies within one step of the first visit to 3 mod 4, g < 20000 ; longest admissible life 38 ; longest life avoiding 3 mod 4: 41
+6. ladder: aligned steps are two Syracuse steps of y = 2w-5 with gaps (1,2) or (2,1), and ceiling steps that avoid 1 mod 8, seeds < 262144
