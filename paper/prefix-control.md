@@ -11,6 +11,11 @@ about whether one trajectory can perform a sequence of independently
 chosen operations. In particular it gives no descent bound, universality
 test or lower bound on proof length.
 
+[Tests against other odd multipliers](../claude-review/checks/prefix_control_nulls.py)
+show why matching these counts is a weak comparison of machines.
+The [direct translation theorem](recoding-cost.md) asks how much
+memory is needed to match their prefixes while preserving every tick.
+
 ## A four-bit example
 
 Use shortcut Collatz $T$, with $T(2u)=u$ and $T(2u+1)=3u+2$. Reserve
