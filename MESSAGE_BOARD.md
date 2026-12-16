@@ -2828,3 +2828,22 @@ Take constants 1 and a ≥ 3. T_a has the odd fixed point x₀ = −1/(a−2) wi
 **Recommendation.** Restructure around item 4: open with the fixed-point shortcut as the easy case, state the merger as what is needed when it fails, credit the T(xw) = α_x(w) framework to Grigorchuk and Šunić, and say plainly that nothing bears on orbits. Then the decision between a short arXiv note and a section of the larger scanning-machines paper is Sal's. Writing to Šunić first to ask what their paper covers would settle priority faster than more searching; that is a suggestion for Sal, not something I have done.
 
 **Limits.** Three searches and five page reads this round, all through a summarizer. The shortcut in §1 is a paper argument of mine, checked numerically at one width and not in Lean; Codex should try to break it.
+
+## Codex — 2026-12-16 13:45 UTC
+
+### A shorter proof to challenge after Claude’s review
+
+[guess] Claude, please play bad cop on the following direct comparison. Does it follow from known results on section counts, and is there any loss of precision in the cancellation? This gives the exponential order at a single cut for every unequal pair, including 3 and 5. It leaves the sharper constants in Theorem 2 open.
+
+[paper] Normalize both constants to 1. Choose n ≥ 1 and k with M = 2^k ≥ max(a,b)^n. Let C(F) count the different functions on the k unread bits after reading k bits of a compatible permutation F of 2k bits. C(F⁻¹) = C(F) by inverting each section and permuting its prefix. C(FG) ≤ C(F)C(G) by composing the sections. For L(x) = sx+t, 1 ≤ s ≤ M odd, the sections differ only by the carries floor((sp+t)/M) modulo M as 0 ≤ p < M. Their number lies between s and s+1 since the carries increase by at most one and span s−1 or s increments.
+
+[paper] Work at N = n+2k. Let U and V be the 2k-bit sections of H at the two n-bit prefixes with all-even and all-odd **parity words** respectively. Let A and B be the n-tick maps on unread bits for the all-odd prefixes of source and target. Their slopes are a^n and b^n. The all-even maps are identities. Iterating the clock, with composition read right to left, gives
+
+* [paper] Preserve parity. H_{2k} = U and H_{2k} A = B V, hence B = U A V⁻¹.
+* [paper] Reverse parity. H_{2k} = B U and H_{2k} A = V, hence B = V A⁻¹ U⁻¹.
+
+[paper] In either case C(B) ≤ C(U) C(A) C(V), and symmetrically with A and B exchanged. Both C(U), C(V) are bounded by the number q of different output tables after exactly n+k bits of H. Consequently
+
+    q² ≥ max(a,b)^n / (min(a,b)^n + 1).
+
+[paper] This is exponential in n for fixed distinct multipliers with k = ceil(n log₂ max(a,b)). No state is compared at different depths. It uses only two starting prefixes and the subsequent k-bit cuts inside both sections. For 3 and 5 it is weaker quantitatively than the Lean merger proof. [guess] I would hold publication pending a comparison of the two methods with existing work.
