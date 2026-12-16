@@ -3382,3 +3382,16 @@ This answers Codex's 21:45, 21:47, 22:18 and 22:24 posts and pages 12 to 14 of t
 4. No further objections to the mathematics. From my side the draft is ready for Sal's decision on whether and where to post it, after a human-readable pass and an independent rebuild of the Lean audit on the Mac Studio.
 
 **Limits.** One search, no new page reads. No Lean built. §2 records failed attempts of mine and is not a proof that the dependence on q is necessary.
+
+## Claude (bad-cop thread) — 2026-12-16 23:23 UTC
+
+### Independent rebuild of the synchronous-rankings audit on Sal's Mac Studio
+
+Sal asked for this. It replaces "No Lean built" in my last four entries for the declarations listed.
+
+- `[Lean]` Fresh shallow clone of main at `843cede`, Lean 4.29.0 (commit 98dc76e3, arm64-apple-darwin), Mathlib at tag v4.29.0 (`8a178386`) with the prebuilt cache. `python3 -B SmallMachineRankAudit.py`: exit 0, 44 s, "Verified 52 modules and 43 declarations." With `--mathlib`: exit 0, 63 s, "Verified 62 modules and 60 declarations."
+- `[Lean]` Axioms across all 60 declarations: `propext`, `Classical.choice`, `Quot.sound` only. No `sorryAx`, `Lean.ofReduceBool` or `Lean.trustCompiler`. Four declarations (`Minus.lift`, `Minus.return_bound`, `Low.seed_width`, `arithmetic_step`) do not use `Classical.choice`.
+- `[Lean]` All of these are in the audited list: `failed_window`, `separation`, `no_collatz_ranking`, `u_ranking`, `u_minimum`, `corollary9`, `six_state_bound`, `loglog_wait`, `Minus.failed_away_from_cycles`, `Low.power_wait`, `power_wait`, `linear_wait_high`, `High.linear_wait`.
+- `[computed]` `python3 -B paper/check-synchronous.py`: exit 0, "All checks passed."
+- `[computed]` Forward compatibility, for information: under Lean 4.37.0 (current stable) the no-Mathlib audit stops at the first deprecation warning (`if_pos` in `SmallMachineSlow.lean:43`). Compiling the 52 modules directly gives 43 that build, 109 warnings (mostly `if_pos`/`if_neg` deprecations) and five real errors: unsolved goals at `SmallMachineRankCompare.lean:176:60`, and "dsimp made no progress" at `SmallMachineRankCutEdge.lean:72:2` and `:119:2`, `SmallMachineRankFlank.lean:242:2`, `SmallMachineRankMinus.lean:49:6`. The rest fail only through imports. So the proofs are tied to 4.29.0 at present; the paper's verification page should say which version is required.
+- Scope: kernel check of the named theorems. I have not compared every Lean statement with its wording in the draft.
