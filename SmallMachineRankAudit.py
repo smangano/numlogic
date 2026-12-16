@@ -4,7 +4,7 @@
     python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
 
 The optional path is a built Mathlib checkout matching lean-toolchain.
-Only the final two modules and their audit use its Lake environment.
+The ordinal results and the power-of-width waiting bound use its Lake environment.
 """
 import argparse
 import os
@@ -28,8 +28,13 @@ SmallMachineRankCut SmallMachineRankCutWords SmallMachineRankCutScan
 SmallMachineRankCutEdge SmallMachineRankCutCollision SmallMachineRankBand SmallMachineRankWait
 SmallMachineRankZeros SmallMachineRankMinusLift SmallMachineRankMinusRise
 SmallMachineRankMinusBarrier SmallMachineRankMinusHigh SmallMachineRankMinus
+SmallMachineRankMarker SmallMachineRankFlank SmallMachineRankExposure SmallMachineRankShift
 """.split()
-ORDINAL_MODULES = ["SmallMachineRankOrdinal", "SmallMachineRankHeight"]
+MATHLIB_MODULES = """
+SmallMachineRankOrdinal SmallMachineRankHeight
+SmallMachineRankPrefixes SmallMachineRankReciprocal SmallMachineRankExceptions
+SmallMachineRankScales SmallMachineRankSpacing SmallMachineRankStretch SmallMachineRankPowerWait
+""".split()
 THEOREMS = [
     "u_lower", "collatz_lower", "u_ranking", "u_from_rank",
     "shadow_growth", "near_power", "eventual_rise", "rise_successor",
@@ -41,9 +46,13 @@ THEOREMS = [
     "Minus.eventual_rise", "Minus.overshoot", "Minus.rise_successor",
     "Minus.no_regular_above", "Minus.pump_trailing_zeros", "Minus.no_high_delayed",
     "Minus.failed_window", "Minus.return_bound", "Minus.failed_away_from_cycles",
+    "Low.flanks", "Low.seed_width", "Low.exposure", "Low.many_odds", "Low.shift",
 ]
-ORDINAL_THEOREMS = [
-    "u_minimum", "collatz_minimum_bound", "u_seed_bound", "collatz_seed_bound"
+MATHLIB_THEOREMS = [
+    "u_minimum", "collatz_minimum_bound", "u_seed_bound", "collatz_seed_bound",
+    "Low.prefixes", "Low.reciprocal_step", "Low.reciprocal_sum", "Low.small_counts",
+    "Low.exceptions", "Low.scales", "Low.spacing", "Low.stretch",
+    "Low.power_wait", "Low.regular_power_wait",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -102,13 +111,16 @@ def main():
                 "".join(f"#print axioms SmallMachineRank.{name}\n" for name in theorems))
             check_report(lean("Audit.lean"), theorems)
 
-        build(ROOT, MODULES, ["SmallMachineRankWait", "SmallMachineRankMinus"], THEOREMS)
+        build(ROOT, MODULES, ["SmallMachineRankWait", "SmallMachineRankMinus",
+                              "SmallMachineRankFlank", "SmallMachineRankExposure",
+                              "SmallMachineRankShift"], THEOREMS)
         modules, declarations = len(MODULES), len(THEOREMS)
         if args.mathlib is not None:
             paths.extend(mathlib_path(args.mathlib))
-            build(ROOT / "mathlib", ORDINAL_MODULES, ["SmallMachineRankHeight"], ORDINAL_THEOREMS)
-            modules += len(ORDINAL_MODULES)
-            declarations += len(ORDINAL_THEOREMS)
+            build(ROOT / "mathlib", MATHLIB_MODULES,
+                  ["SmallMachineRankHeight", "SmallMachineRankPowerWait"], MATHLIB_THEOREMS)
+            modules += len(MATHLIB_MODULES)
+            declarations += len(MATHLIB_THEOREMS)
         print(f"Verified {modules} modules and {declarations} declarations.")
 
 
