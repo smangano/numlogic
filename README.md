@@ -66,7 +66,7 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 
 **[What can the low bits do to unknown high bits?](paper/prefix-control.md)** Varying the low block selects exactly $2^{2h-2}$ operations on $h\ge3$ higher bits when the block has been consumed. The least common block length is $2^{h-2}+\Theta(h)$. Reading just parity after $d\ge2$ additional ticks gives exactly $4^d$ distinct truth tables on the next $d+1$ bits. [Lean checks the cost bounds](CollatzPrefixControl.lean) and [the delayed output characterization](CollatzDelayedControl.lean). The note compares the Gray map and a single tape head, with explicit limits on the clock comparison. Run `python3 -B CollatzPrefixControl.py` for finite tests.
 
-**[The memory cost of translating between machines](paper/recoding-cost.md)** A reversible translator reads and writes one low bit at a time and preserves one shortcut tick per tick. At width $4m+2$, every translator from $3x+1$ to $5x+1$ must remember at least $m$ bits after reading $2m$ bits. Lean proves [the bound](CollatzRecodingCost.lean) and [existence and uniqueness for each parity orientation](CollatzRecodingExists.lean). A paper argument classifies finite-state translation on all binary streams by the odd multiplier. The example of $3x-1$ shows the limit for positive integer orbits. Run `python3 -B CollatzRecodingChecks.py` to reproduce the tables.
+**[The memory cost of translating between machines](paper/recoding-cost.md)** A reversible translator reads and writes one low bit at a time and preserves one shortcut tick per tick. At width $4m+2$, every translator from $3x+1$ to $5x+1$ must remember at least $m$ bits after reading $2m$ bits. Lean proves [the bound](CollatzRecodingCost.lean) and [existence and uniqueness for each parity orientation](CollatzRecodingExists.lean). The [general Lean classification](CollatzMultiplierClassification.lean) covers all positive odd multipliers and signed odd constants. A translator exists at each finite width. A bounded number of states suffices across widths exactly when the multipliers agree, even with a fresh design at every width. Run `python3 -B CollatzMultiplierAudit.py` to rebuild and audit the proofs. The example of $3x-1$ shows the limit for positive integer orbits. Run `python3 -B CollatzRecodingChecks.py` to reproduce the tables.
 
 **[When does checking small widths suffice?](paper/induction-cutoff.md)** A finite-state induction over the wires gives a computable cutoff for its own proof obligations. A family of finite forward-closed sets recognized by a synchronized $q$-state automaton allows at most $2q-2$ extra bits after entry. The alternative five-state rule admits this kind of bound by exhaustion. Collatz defeats every such fixed checker even with a fixed extra delay. The earlier record estimate extends this obstruction through eight times the width. Slowing the alternative by a factor of two separates two entry deadlines. These are paper deductions using the Lean results above.
 
@@ -775,6 +775,18 @@ One explicit binary suffix in each row forces a balanced meeting with a smaller 
 | [CollatzPrefixControl.lean](CollatzPrefixControl.lean) | Bounds the length of a low word selecting an affine operation on every possible high word at once. |
 | [CollatzControlSymmetry.lean](CollatzControlSymmetry.lean) | Proves that a Boolean function flipping at half its period has no nonidentity affine symmetry with slope a power of three. |
 | [CollatzDelayedControl.lean](CollatzDelayedControl.lean) | Encodes, distinguishes and realizes the parity response functions after a fixed extra delay. |
+| [CollatzRecodingMath.lean](CollatzRecodingMath.lean) | Proves shared facts about odd slopes and finite injections. |
+| [CollatzMultiplierCore.lean](CollatzMultiplierCore.lean) | Defines the normalized shortcut and one-tick conjugacies through a finite width. |
+| [CollatzMultiplierWitness.lean](CollatzMultiplierWitness.lean) | Proves the balanced endpoint construction for all odd multipliers at least three. |
+| [CollatzMultiplierBound.lean](CollatzMultiplierBound.lean) | Uses two mergers to distinguish exponentially many tables at one cut. |
+| [CollatzMultiplierMachine.lean](CollatzMultiplierMachine.lean) | Defines a reversible binary transducer with an explicit finite state budget. |
+| [CollatzMultiplierRun.lean](CollatzMultiplierRun.lean) | Proves truncation, composition, inversion and the decomposition at a cut. |
+| [CollatzMultiplierScale.lean](CollatzMultiplierScale.lean) | Implements scaling by a ratio of odd signed integers with a bounded carry. |
+| [CollatzMultiplierClock.lean](CollatzMultiplierClock.lean) | Checks that scaling preserves each tick for a common multiplier. |
+| [CollatzMultiplierExists.lean](CollatzMultiplierExists.lean) | Proves existence and uniqueness by parity orientation at finite precision for normalized rules. |
+| [CollatzMultiplierTrie.lean](CollatzMultiplierTrie.lean) | Realizes a finite binary isometry using states indexed by prefixes. |
+| [CollatzMultiplierClassification.lean](CollatzMultiplierClassification.lean) | Proves finite-width existence, a quantitative bound for signed constants and both versions of the classification. |
+| [CollatzMultiplierAudit.py](CollatzMultiplierAudit.py) | Builds the general and specialized proofs in a temporary directory and checks their axioms. |
 | [CollatzRecodingWitness.lean](CollatzRecodingWitness.lean) | Constructs $2^m$ different endpoints with $m$ odd and $m$ even ticks. |
 | [CollatzRecodingLift.lean](CollatzRecodingLift.lean) | Carries a balanced parity prefix through a finite-width translator to $5x+1$. |
 | [CollatzRecodingCost.lean](CollatzRecodingCost.lean) | Uses the merger of 1 and 4 to prove the memory lower bound at the cut. |
@@ -862,6 +874,9 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     CollatzReentryDensity CollatzDensityWindows CollatzDensityDiscrepancy CollatzDensityQuartet CollatzDensityGuards \
     CollatzCoefficient CollatzDigitEnvelope BooleanExhaustion BooleanExhaustionWords CollatzGrowingCompanions CollatzMergerSignature CollatzOddMersenneBasics \
     CollatzControlInverse CollatzControlOrder CollatzPrefixControl CollatzControlSymmetry CollatzDelayedControl \
+    CollatzRecodingMath CollatzMultiplierCore CollatzMultiplierWitness CollatzMultiplierBound \
+    CollatzMultiplierMachine CollatzMultiplierRun CollatzMultiplierScale CollatzMultiplierClock \
+    CollatzMultiplierExists CollatzMultiplierTrie CollatzMultiplierClassification \
     CollatzRecodingWitness CollatzRecodingLift CollatzRecodingCost CollatzRecodingExists \
     CollatzCompanionExclusions CollatzParityExclusion \
     CollatzMersenneGapTwo CollatzMersenneObstacle CollatzMersenneRigidity \

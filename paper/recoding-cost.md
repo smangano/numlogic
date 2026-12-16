@@ -14,7 +14,7 @@ and build a different device for each width.
 Storing the entire input prefix gives the elementary upper bound of
 $2m$ bits at that cut. Thus the minimum memory there grows linearly.
 
-**Paper result.** For the whole family with positive odd multiplier
+**General Lean-checked result.** For the whole family with positive odd multiplier
 and odd integer constant, a single finite-state device works on all
 binary streams exactly when the multipliers agree. The arithmetic of
 a one-step merger explains why. The result has a sharp limitation.
@@ -142,7 +142,8 @@ either function.
 
 ## General classification on streams
 
-The general classification below has a paper proof only. A stream is a compatible sequence of
+[Lean checks the classification](../CollatzMultiplierClassification.lean)
+using compatible finite residues. A stream is a compatible sequence of
 residues at all binary widths, equivalently a 2-adic integer. All choices
 of the positive odd multiplier and odd constant have the two possible
 parity orientations by the same inversion argument.
@@ -185,7 +186,27 @@ number of states cannot accommodate $2^m$ choices for every $m$.
 For equal $a=b\ge3$, the second coefficient alone also rules out a
 finite-state parity reversal.
 
-**What changes on positive integers?** For $a=b\ge3$, parity preservation
+**Uniformity and cost.** [The formal proof](../CollatzMultiplierClassification.lean)
+distinguishes three claims for any signed odd constants $c,d$.
+
+* `at_width` gives a machine for each prescribed $N$, using a
+  [finite tree of prefixes](../CollatzMultiplierTrie.lean) between the two scalings.
+* `bounded_designs` says that a common state budget for all $N$ exists
+  exactly when $a=b$, even if the transition table may change with $N$.
+* `classification` proves the same equivalence for one machine doing all widths.
+
+For $a\ne b$, let $B(t)=2|t|+3$. At width
+$N=(2+a+b)m+ab+1$, `signed_cost` proves that every such machine
+with $q$ states satisfies $B(c)qB(d)\ge 2^m$. Each factor $B$ pays
+for a normalization machine. This convenient symmetric bound leaves
+slack. When $a\ge3$, `cost_at` gives the same inequality at
+$N=2m+n+v+1$ if $a^m\le2^n$ and both coefficients above are nonzero
+modulo $2^{v+1}$. For constants 1 the [direct bound](../CollatzMultiplierBound.lean)
+needs neither factor. The bits of memory required grow linearly with
+width for fixed unequal multipliers. The count of states grows exponentially.
+
+**What changes on positive integers?** The following deduction is on paper.
+For $a=b\ge3$, parity preservation
 therefore forces the unique map $x\mapsto dx/c$. If it must also take
 the positive integers onto the positive integers, the ratio must be
 1, by considering the image and preimage of 1. For example, negation
@@ -294,31 +315,15 @@ powers of $q$ from differences between two lifted trajectories. Here
 the one-step mergers constrain a translation between two rules, even
 when the multipliers are powers of the same integer, as with 3 and 9.
 
-Run the following from the repository root with Lean 4.29.0 and Python 3.
-The [test](../CollatzRecodingChecks.py) enumerates all inputs at the four
-displayed widths and checks the clock and low-bit conditions. The Lean
-files prove the 3-to-5 results for arbitrary widths satisfying the bounds.
+The [audit](../CollatzMultiplierAudit.py) builds the classification
+and the 3-to-5 specialization in an empty directory and checks the
+axioms of the listed results. The [finite tests](../CollatzRecodingChecks.py)
+and [independent counts](../claude-review/checks/recoding_cost_nulls.py)
+reproduce the tables. Run from the repository root with Lean 4.29.0
+and Python 3.
 
 ~~~sh
-set -eu
-export LEAN_PATH="$(mktemp -d /tmp/numlogic-recode.XXXXXX)"
-for module in CollatzDescent CollatzRunDescent CollatzDigitEnvelope CollatzRecodingWitness CollatzRecodingLift CollatzRecodingCost CollatzRecodingExists
-do
-  lean -o "$LEAN_PATH/$module.olean" "$module.lean"
-done
-cat > "$LEAN_PATH/Audit.lean" <<'LEAN'
-import CollatzRecodingExists
-open BooleanMachine
-#print axioms recoding_witness
-#print axioms recoding_lift
-#print axioms recoding_translation
-#print axioms recoding_separates
-#print axioms recoding_memory
-#print axioms recoding_bits
-#print axioms recoding_exists
-#print axioms recoding_unique
-LEAN
-lean "$LEAN_PATH/Audit.lean"
+python3 -B CollatzMultiplierAudit.py
 python3 -B CollatzRecodingChecks.py
 python3 -B claude-review/checks/recoding_cost_nulls.py
 ~~~
