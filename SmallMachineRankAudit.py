@@ -20,9 +20,18 @@ SmallMachineFive SmallMachineFiveArithmetic SmallMachineRegular SmallMachineU
 SmallMachineUCell SmallMachineUFront SmallMachineUMersenne SmallMachineUEnvelopeLower
 SmallMachineRankCore SmallMachineRankScan SmallMachineRankValues SmallMachineRankLower
 SmallMachineRankStep SmallMachineRankCompare SmallMachineRankCheck
+CollatzDescent CollatzRunDescent CollatzCutObstruction CollatzPowerPrefixes
+SmallMachineRankShadow SmallMachineRankLift SmallMachineRankNear SmallMachineRankDelay
+SmallMachineRankOnes SmallMachineRankRise SmallMachineRankBarrier
+SmallMachineRankTrailing SmallMachineRankHigh SmallMachineRankSeparation
 """.split()
 ORDINAL_MODULES = ["SmallMachineRankOrdinal", "SmallMachineRankHeight"]
-THEOREMS = ["u_lower", "collatz_lower", "u_ranking", "u_from_rank"]
+THEOREMS = [
+    "u_lower", "collatz_lower", "u_ranking", "u_from_rank",
+    "shadow_growth", "near_power", "eventual_rise", "rise_successor",
+    "no_regular_above", "no_collatz_ranking", "no_high_delayed",
+    "no_high_u_delayed", "failed_window", "separation", "alignment",
+]
 ORDINAL_THEOREMS = [
     "u_minimum", "collatz_minimum_bound", "u_seed_bound", "collatz_seed_bound"
 ]
@@ -83,7 +92,7 @@ def main():
                 "".join(f"#print axioms SmallMachineRank.{name}\n" for name in theorems))
             check_report(lean("Audit.lean"), theorems)
 
-        build(ROOT, MODULES, ["SmallMachineRankLower", "SmallMachineRankCheck"], THEOREMS)
+        build(ROOT, MODULES, ["SmallMachineRankSeparation"], THEOREMS)
         modules, declarations = len(MODULES), len(THEOREMS)
         if args.mathlib is not None:
             paths.extend(mathlib_path(args.mathlib))

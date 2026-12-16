@@ -149,7 +149,7 @@ theorem u_lower (reg : Regular R) (tr : Trans R) (drop : Drops U R) : Lower R :=
   rw [u_excursion,mersenne_width_input]
   omega
 
-private theorem width_mono {x y : Nat} (le : x ≤ y) : width x ≤ width y := by
+theorem width_mono {x y : Nat} (le : x ≤ y) : width x ≤ width y := by
   induction y using Nat.strongRecOn generalizing x with
   | ind y ih =>
     by_cases z : x = 0
