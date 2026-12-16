@@ -95,7 +95,7 @@ private theorem count_bound (x n : Nat) :
     · intro h
       rw [ih.2.mpr (fun i hi => h i (by omega)), h n (by omega)]
 
-private theorem mersenne_width_input (n : Nat) : width (2^n-1) = n := by
+theorem mersenne_width_input (n : Nat) : width (2^n-1) = n := by
   induction n with
   | zero => decide +kernel
   | succ n ih =>
