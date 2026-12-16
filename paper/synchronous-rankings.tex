@@ -1,0 +1,659 @@
+% From the project root: python3 paper/build-synchronous.py
+% The script draws the comparison in Figure 1, then compiles with Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=1.03in,bottom=1.02in,
+  headheight=16pt,headsep=16pt,footskip=25pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A limit on finite-state ranking proofs for Collatz},
+ pdfauthor={Salvatore R. Mangano and Codex},
+ pdfsubject={Synchronous comparisons, bounded waiting and a one-transition separation},
+ bookmarksopen=true}
+\newcommand{\blue}[1]{{\special{color push rgb 0.00 0.335 0.355}#1\special{color pop}}}
+\newcommand{\rust}[1]{{\special{color push rgb 0.63 0.235 0.09}#1\special{color pop}}}
+\newcommand{\muted}[1]{{\special{color push rgb 0.26 0.34 0.38}#1\special{color pop}}}
+\newcommand{\linecolor}[1]{{\special{color push rgb 0.71 0.795 0.80}#1\special{color pop}}}
+\newcommand{\repo}{https://github.com/smangano/numlogic}
+\newcommand{\rev}{883f464dee550a1e41d56dc28fc32f53b741081d}
+\newcommand{\site}[2]{\href{#1}{\blue{#2}}}
+\newcommand{\proofsrc}[2]{\site{\repo/blob/\rev/SmallMachineRank#1.lean}{#2}}
+\newcommand{\citep}[1]{\hyperlink{bib#1}{\blue{[#1]}}}
+\newcommand{\bib}[2]{\par\hangindent=21pt\noindent\makebox[21pt][l]{\hypertarget{bib#1}{\blue{[#1]}}}#2\par}
+\newcommand{\barline}{\par\nointerlineskip\linecolor{\rule{\linewidth}{0.55pt}}\par}
+\newcommand{\tagline}[1]{{\footnotesize\sffamily\bfseries\rust{#1}}\par}
+\newcommand{\heading}[1]{\par\smallskip{\sffamily\bfseries\blue{#1}}\par\nobreak}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\thm}[2]{\par\smallskip\noindent\blue{\bfseries #1.}\enspace\textbf{#2}\par\nobreak}
+\newcommand{\note}[1]{\par\vfill\barline{\small\raggedright #1\par}}
+\newcommand{\bits}[1]{\texttt{#1}}
+\newcommand{\len}{\ell}
+\newcommand{\blank}{\square}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\runname}{Rankings}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\footnotesize\sffamily
+  \blue{\bfseries NUMLOGIC}\enspace\muted{/ \enspace Finite-state ranking proofs for Collatz}\hfil
+  \muted{\runname}}\let\@evenhead\@oddhead
+  \def\@oddfoot{\footnotesize\sffamily\muted{Mangano \enspace / \enspace Codex}\hfil
+  \muted{Research draft \enspace / \enspace 16 December 2026}\qquad\blue{\bfseries\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draft}
+\newcommand{\pg}[3]{\newpage\renewcommand{\runname}{#2}%
+ \pdfbookmark[1]{#1. #3}{sec#1}%
+ \tagline{#1\quad / \quad \MakeUppercase{#2}}\vspace{1pt}%
+ {\LARGE\bfseries #3\par}\vspace{3pt}\barline}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 3pt}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{A limit on finite-state ranking proofs for Collatz}{title}
+\tagline{1 \quad / \quad NUMLOGIC RESEARCH DRAFT \hfill 16 DECEMBER 2026}
+\medskip\blue{\rule{\linewidth}{1.6pt}}\par\vspace{6pt}
+{\fontsize{26}{30}\selectfont\bfseries A limit on finite-state ranking proofs\\for Collatz\par}
+\vspace{5pt}
+{\large Salvatore R. Mangano \quad and \quad Codex\par}
+{\small With mathematical contributions from Claude \enspace$\cdot$\enspace
+\site{\repo}{Project repository}\par}
+\vspace{6pt}
+
+\heading{Abstract}
+Can a finite automaton compare two binary integers well enough to certify
+that every orbit reaches 1? For shortcut Collatz we prove that every
+transitive, well-founded comparison recognized in this way fails for
+arbitrarily many consecutive steps. The entire segment can be required
+to stay above any prescribed cutoff. The proof combines a loop in the
+automaton with the arithmetic of negative Collatz orbits. Changing a
+single carry transition gives a map that admits such a proof, with
+minimum ordinal height $\omega+\omega$ when bits of equal place value
+are aligned. Lean verifies both results. A separate automata
+argument gives a lower bound of order $\log\log x$ on the wait for
+a decrease at arbitrarily large seeds $x$.
+
+\heading{The main result}
+For a positive integer $x$, put $T(x)=x/2$ if $x$ is even and
+$T(x)=(3x+1)/2$ otherwise. A comparison reads two canonical binary words
+in lockstep. We allow either end to be aligned, padding at the other.
+Write $y\prec x$ if the comparison ranks $y$ below $x$.
+
+\thm{Theorem 1}{Failure of every bounded waiting rule for shortcut Collatz}
+For any such finite-state strict partial order that is well founded, and
+any integers $B\ge 1$ and $r\ge 1$, some positive integer $x$ satisfies
+\[
+ \boxed{\quad T^i(x)>B\quad(0\le i\le r),\qquad
+             T^d(x)\not\prec x\quad(1\le d\le r).\quad}
+\]
+One may choose a different waiting time on each input. Even so, no
+uniform bound suffices. Incomparability counts as failure. The seed may
+depend on the order, the cutoff and the horizon.
+
+\heading{A comparison with a neighboring rule}
+The alternative five-state map $U$ of Section 5 and $T$ differ in one
+entry of a binary scanning machine. The table summarizes the results.
+
+\begin{center}\small
+\begin{tabular*}{0.97\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\hline
+\textbf{Aligned ends} & \textbf{Shortcut Collatz $T$} & \textbf{Alternative map $U$}\\ \hline
+Low bits & No bounded wait & One step suffices\\
+High bits & No bounded wait & No bounded wait\\ \hline
+\end{tabular*}
+\end{center}
+
+\note{\textbf{Scope.} The infinite descent constructed here lies in the proposed
+order. The Collatz conjecture remains open. Sections 2--8 prove the central
+results. Section 9 gives a separate written corollary. Verification details
+and credits appear on the last page.}
+
+\pg{2}{Proof model}{How a comparison leaves the orbit}
+
+Write $\len(x)=1+\lfloor\log_2 x\rfloor$ for $x>0$, and set $\len(0)=0$.
+A word contains the significant binary digits only. A missing symbol
+$\blank$ is distinct from the digit zero. With \emph{low alignment} we
+read from the units bit upward, padding the shorter input at the high
+end. With \emph{high alignment} we begin at the two leading ones and
+pad at the low end. Reversing the sequence of already paired columns
+preserves regularity. Changing which positions are paired can change
+the result.
+
+A deterministic finite automaton with $q\ge 1$ states must decide
+$y\prec x$ on \emph{all} pairs $(x,y)$ of positive integers. Transitivity
+means $z\prec y\prec x$ implies $z\prec x$. Well-foundedness precludes
+an infinite strictly descending chain. If each $x>1$ has $F(x)\prec x$,
+every positive orbit of $F$ reaches 1. More generally, for a fixed
+cutoff $B$, progress within $r$ steps suffices to reach $[1,B]$.
+An orbit avoiding the interval would give an infinite descending chain
+by repeatedly taking a permitted decrease.
+
+\heading{A two-state example}
+Five shortcut steps give
+\[
+4095\to6143\to9215\to13823\to20735\to31103.
+\]
+Transitivity would put $31103$ below $4095$ in a one-step proof.
+Consider any two-state automaton accepting this pair. The last three
+columns in a low-aligned scan are $(\blank,1)$. Among the states
+before, after one and after two of these columns, two agree. The loop
+has length one or two. Repeating it adds exactly two columns if we
+traverse a length-one loop twice or a length-two loop once more.
+
+\begin{center}\includegraphics[width=\linewidth]{comparison.pdf}\end{center}
+{\small\muted{\textbf{Figure 1.} The rows show the two pairs with the same seed.
+The fifth iterate and the additional accepted word lie exactly 1665 below
+$2^{15}$ and $2^{17}$, respectively. Dashes denote padding.}\par}
+
+The orbit of 4095 first reaches 1 at tick 101 and never visits 129407.
+Yet the comparison accepts $(4095,129407)$. Five steps from this
+second starting point give 982691, another word with three leading
+ones. To obtain a contradiction for general $q$, we must be able to
+repeat the construction indefinitely. That requires control of the
+arithmetic after inserting bits.
+
+\note{\textbf{Quantifiers.} We will assume that every segment staying above
+$B$ admits a decrease within $r$ ticks. Lean obtains the endpoint convention in Theorem 1 by ruling out
+a wait of up to $r+1$ on inputs with $T^i(x)>B$ for $0\le i\le r$.
+The resulting witness also works for every wait up to $r$.}
+
+\pg{3}{Arithmetic of the lift}{What survives insertion of a block of ones}
+
+We first prove Theorem 1 for low alignment. If $1\le c\le 2^W$, then
+\[
+ H2^W-c=(H-1)2^W+(2^W-c).
+\]
+Increasing $W$ inserts ones below the high part $H-1$. The new word
+retains a fixed difference $c$ from a multiple of $2^W$. Its first $W$
+parity decisions are those of $-c$.
+
+\thm{Lemma 2}{An exact lift from the negative integers}
+Extend $T$ to all integers by the same formulas. Let
+$m_i=-T^i(-c)>0$ and let $s_t$ count the odd values among
+$m_0,\ldots,m_{t-1}$. For $H\ge1$, $0<c<2^W$ and $0\le t\le W$,
+\begin{equation}
+ T^t(H2^W-c)=3^{s_t}H2^{W-t}-m_t.
+\end{equation}
+
+\begin{proof}
+The starting difference is $H2^W$. At each time $i<W$ the difference
+is even by induction. The two states therefore select the same branch,
+which multiplies their difference by $1/2$ or $3/2$ according to parity.
+This proves (1). The magnitude stays positive since an odd magnitude
+$m$ becomes $(3m-1)/2$ and an even magnitude halves.
+\end{proof}
+
+\thm{Lemma 3}{Growth of the multiplier on every negative orbit}
+For every $c\ge1$ the ratio $3^{s_t}/2^t$ tends to infinity, and $s_t$
+takes every nonnegative integer value.
+
+\begin{proof}
+Put $A_t=3^{s_t}/(2^t m_t)$. An even tick preserves $A_t$ and an odd
+tick gives
+\[
+ \frac{A_{t+1}}{A_t}=\frac{3m_t}{3m_t-1}>1 .
+\]
+Thus $A_t\ge1/c$. If $3^{s_t}/2^t\le K$ at arbitrarily late times,
+then at those times $m_t\le cK$ and $A_t\le K$. At the next odd input
+(possibly the current one), the magnitude is still at most $cK$,
+since all intervening steps halve it. Such an input always exists
+because a positive integer cannot keep halving exactly.
+
+There would consequently be infinitely many odd ticks multiplying
+$A_t$ by at least $1+1/(3cK)$. Monotonicity would force $A_t$ above
+$K$ permanently, a contradiction. The existence of a next odd input
+also proves that $s_t$ increases without bound, one unit at a time.
+\end{proof}
+
+\heading{Why negative cycles cause no exception}
+For $c=1$ the negative orbit stays at $-1$, while the multiplier equals
+$(3/2)^t$. The multiplier measures separation of two trajectories with
+matching initial parity decisions. Its growth is compatible with a
+constant negative trajectory.
+
+\note{\textbf{Formalization.} \proofsrc{Lift}{The lift} and
+\proofsrc{Shadow}{multiplier growth} use only natural numbers.
+Lean represents the negative orbit by its positive magnitude and
+uses integer inequalities after clearing denominators.}
+
+\pg{4}{Low alignment}{A repeatable excursion}
+
+\thm{Lemma 4}{Every sufficiently long extension works}
+Fix $j\ge0$, $c\ge1$ and $Q\ge1$. There are a time $t>0$ and a
+threshold $W_0$ such that, for every $W\ge W_0$, the seed
+$x=3^j2^W-c$ has an iterate $T^t(x)=2^w-b$ satisfying
+\begin{equation}
+ 0<b,\quad b2^Q\le2^w,\quad w\ge\len(x)+Q,\quad w\ge t+Q+3.
+\end{equation}
+In particular the endpoint has width $w$ and begins with at least $Q$ ones.
+
+\begin{proof}
+Arbitrarily late powers $3^s$ satisfy
+\[
+ (1-2^{-(Q+1)})2^l\le 3^s<2^l
+\]
+for an integer $l$. Indeed $\log_2 3$ is irrational by unique factorization,
+so the fractional parts of its positive multiples visit every open interval
+ending at 1 infinitely often. Equivalently one may use the project's
+elementary prefix theorem.
+
+Choose $s>j$ and $t$ with $s_t=s-j$. Taking $s$ late enough, Lemma 3
+ensures $3^{s_t}/2^t\ge 2^{2j+Q+3}$. Hence $l>t+2j+Q+3$.
+For $W\ge t$ put
+\[
+ w=l+W-t,\qquad b=(2^l-3^s)2^{W-t}+m_t .
+\]
+Equation (1) gives the required endpoint whenever $c<2^W$. The first
+term of $b$ is at most $2^{w-Q-1}$. Since $m_t$ is fixed, the second
+is as small relative to $2^w$ as desired for all sufficiently large $W$.
+Finally $\len(x)\le W+2j$ since $3^j\le 2^{2j}$ and $c>0$.
+These estimates give all four conditions in (2).
+\end{proof}
+
+\thm{Lemma 5}{Pumping with a fixed high part}
+Suppose a low-aligned $q$-state automaton accepts $(x,H2^v-c)$, where
+$H,c\ge1$, $\len(x)+q\le v$ and $c2^q\le2^v$. It accepts
+$(x,H2^V-c)$ for arbitrarily large $V$.
+
+\begin{proof}
+Write $a=v-q$. The $v$ low bits comprise $a$ bits representing
+$2^a-c$ with zeros supplied as necessary, followed in reading order
+by $q$ ones. The first word has ended by column $a$. The next $q$
+identical columns visit $q+1$ states counting the initial one.
+Repeat a loop there before finishing with the unchanged bits of $H-1$.
+For $H=1$ that last part is empty. Each repetition lengthens the run
+of ones and preserves acceptance as well as the exact deficit $c$.
+\end{proof}
+
+\note{\textbf{Order of choices.} The loop need only supply an unbounded
+sequence of exponents. Lemma 4 works for \emph{all} sufficiently large
+exponents, so no congruence condition on $W$ is needed.}
+
+\pg{5}{Both machines}{From an excursion to a contradiction}
+
+\heading{Proof of Theorem 1 for low alignment}
+Assume Theorem 1 fails for an order with $q$ states. Whenever
+$x,T(x),\ldots,T^r(x)$ all exceed $B$, at least one of the last $r$
+values ranks below $x$. Choose $Q=q+2(r+\len(B))+1$.
+Call a positive $x$ good if
+some $t>0$ gives $T^t(x)=2^w-b$ satisfying (2). Good seeds exist by
+Lemma 4 with $j=0,c=1$. By well-foundedness choose a minimal good $x$.
+
+A tick of $T$ changes width by at most one. At time $t$ the width
+is at least $t+Q+3$, so all inputs through time $t+r$ have width
+greater than $\len(B)$. From time zero repeatedly select a permitted
+decrease until first reaching or passing $t$. Each wait is in $[1,r]$.
+By transitivity,
+\[
+ y=T^{t+k}(x)\prec x\qquad\text{for some }0\le k<r .
+\]
+Apply (1) to the last $k$ ticks starting at $2^w-b$. We get
+$y=3^{j'}2^v-c'$ where $v=w-k$, $0\le j'\le k$ and $0<c'\le b2^k$,
+since each negative magnitude at most doubles. Consequently
+\[
+ v\ge\len(x)+q,\qquad
+ c'2^q\le b2^{k+q}\le 2^{w-k}=2^v .
+\]
+Lemma 5 puts $3^{j'}2^V-c'$ below $x$ for arbitrarily large $V$.
+By Lemma 4 one of these is good, contradicting minimality.
+\hfill$\square$
+
+\heading{The alternative map and its one changed entry}
+Both machines start with a selector state. On an even input they drop
+the units bit and copy the rest through a copy state. On an odd input
+they drop the units bit and start in carry state $a=2$. For each
+remaining bit $b$, from low to high, emit $(a+b)\bmod 2$ and update
+the carry as below. Supply zeros after the word ends until the carry
+vanishes. This gives five states in all.
+
+\begin{center}\small
+\begin{tabular*}{0.94\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\hline
+ & $b=0$ & $b=1,\ a=0$ & $b=1,\ a\in\{1,2\}$\\ \hline
+Shortcut $T$ & $\max(a-1,0)$ & \blue{\bfseries 1} & 2\\
+Alternative $U$ & $\max(a-1,0)$ & \rust{\bfseries 2} & 2\\ \hline
+\end{tabular*}
+\end{center}
+
+For $T$ the new carry is $\lfloor(a+3b)/2\rfloor$, so the odd
+branch on $2u+1$ outputs $3u+2$. For $U$ the last one read resets
+the carry to 2. Two zero inputs then write 0 and 1. Thus an odd tick
+of $U$ gains one bit, including the case $U(1)=2$.
+
+For example, after dropping the units bit of $9=(1001)_2$, the
+machines read $0,0,1$ in that order. The first two zeros take the
+carry from 2 to 0. The next one activates the changed entry. Thus
+$T(9)=14$ while $U(9)=22$.
+
+\note{\textbf{The critical distinction.} The assumed order must compare
+the seed with an actual later state. Pumping that comparison can
+introduce a different starting point. Only the proposed order would
+contain the resulting infinite descent.}
+
+\pg{6}{High alignment}{Why lining up the leading bits matters}
+
+High alignment changes where the spare columns occur. In a comparison
+with a longer second word they are now at its \emph{low} end. Inserting
+ones there creates a longer sequence of odd inputs. This argument works
+for both machines.
+
+\begin{center}
+\begin{tabular*}{0.94\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\textbf{Equal place values aligned}&\textbf{Leading bits aligned}\\
+\bits{---111111111111}&\bits{111111111111---}\\
+\bits{\blue{111}100101111111}&\bits{111100101111\blue{111}}\\
+\small Read from right to left&\small Read from left to right
+\end{tabular*}
+\end{center}
+
+\thm{Theorem 6}{High alignment excludes both rules}
+The conclusion of Theorem 1 holds with high alignment for either
+$F=T$ or $F=U$.
+
+\begin{proof}
+Integers of the form $H2^W-1$ with $H\ge1$ end in at least $W$ ones.
+Each of the first $W$ ticks is odd and removes at most one of these
+low ones. For $T$, while $i\le W$ we have
+\[
+ T^i(H2^W-1)=3^i H2^{W-i}-1.
+\]
+For $U$, each remaining low one read with carry 2 emits a one and
+retains that carry.
+
+After $2d\le W$ ticks either rule has gained at least $d$ bits.
+For $U$ it gains $2d$. For $T$, use $3^{2d}\ge 2^{3d}$ and the
+identity $\len(H2^W-1)=\len(H-1)+W$. The latter follows by writing
+out the last $W$ ones.
+
+Assume a $q$-state comparison succeeds within $r$ ticks above $B$.
+Set $d=q+r+2$ and $L=2d+r+q+\len(B)$. Choose a minimal seed in
+the nonempty set of words ending in at least $L$ ones. With $W=L$,
+its orbit through $2d+r$ stays above $B$ since no tick loses more than
+one bit. As in Section 5, some iterate at time $2d+k$ with $0\le k<r$
+must rank below it. This iterate gains at least $d-k\ge q$ bits
+relative to the seed and retains at least $W-2d-k\ge q$ trailing ones.
+
+The last $q$ columns are therefore $(\blank,1)$. Repeating a loop
+there appends ones to the low end of the second word. The resulting
+word still ranks below the seed and can have at least $L$ trailing
+ones. This contradicts minimality.
+\end{proof}
+
+\note{\textbf{Alignment and direction.} Reading an entire paired word in reverse
+preserves recognition by a finite automaton. The two displays above have
+different pairings. The next section shows that this distinction decides
+whether $U$ admits a proof in this model.}
+
+\pg{7}{The positive result}{A decreasing comparison for the alternative map}
+
+\thm{Theorem 7}{With low alignment, $U$ admits a one-step ranking}
+Number bits from zero at the low end. List the positions of the ones
+in increasing order. A word is \emph{sparse} if those positions have
+one parity $e$, and \emph{mixed} otherwise.
+
+For a sparse word, delete the positions of the unused parity and read the
+remaining bits as a positive integer $z$. Put $i(z)=0$ for even $z$
+and $z=1$. For odd $z>1$ let $i(z)$ be the least positive position
+containing a one. For a mixed word let $p$ start the last run of one
+parity in the list of positions, ignoring intervening zeros. Compare
+the following keys lexicographically, with smaller keys lower.
+\[
+ K(x)=
+ \begin{cases}
+ (0,\len(z),i(z),e), & x\text{ sparse},\\
+ (1,p,0,0), & x\text{ mixed}.
+ \end{cases}
+\]
+\lead{Mixed words}
+Write $y=U(x)$. Halving shifts the marker $p$ down by one when $x$
+is even. For odd $x$ the carry table gives, with $\oplus$ denoting XOR,
+\[
+ y_0=x_1,\qquad
+ y_i=x_{i+1}\oplus (x_{i-1}(1-x_i))\quad(i\ge1).
+\]
+Indeed the carry before reading $x_{i+1}$ is 1 exactly when $x_i=0$
+and $x_{i-1}=1$, treating $x_0=1$ as the initial reset.
+
+We have $p\ge1$ and $y_{p-1}=1$. For $p=1$ this is immediate.
+Otherwise cancellation would require $x_{p-2}=1$ and $x_{p-1}=0$,
+placing $p-2$ in the same final run, a contradiction. For
+$i=p,p+2,\ldots$, we have $x_{i+1}=0$ and either $x_i=1$ at $p$
+or $x_{i-1}=0$ thereafter. Hence $y_i=0$ at all such indices. The
+result is sparse or its marker is at most $p-1$.
+
+\lead{Sparse words}
+If $e=1$, halving preserves $z$ and changes $e$ to zero. If $e=0$,
+the output uses odd positions. For even $z$ its packed value is $z/2$.
+For odd $z>1$, the displayed bit formula gives
+$z'=z\oplus\lfloor z/2\rfloor$. The highest bit is unchanged. If
+$i(z)=1$, the low bit cancels and $i(z')=0$. Otherwise the low bit
+survives and the next one shifts down one position. Thus every tick
+above 1 strictly decreases the key.
+
+\heading{Reading the key on a rising step}
+For $17=(10001)_2$ the ones occupy positions 0 and 4. Packing gives
+$z=(101)_2$ and $i(z)=2$. The next value is $42=(101010)_2$, whose
+ones occupy positions 1, 3 and 5. Now $z'=(111)_2$ and $i(z')=1$.
+Both packed widths are three. The index decrease outweighs the change
+of parity from zero to one.
+
+\note{\textbf{Well-foundedness.} The first coordinate can fall only once.
+Within either block the remaining coordinates lie in a finite lexicographic
+product of natural numbers. No infinite descent is possible.}
+
+\pg{8}{Optimality}{Why exactly two blocks are required}
+
+\heading{Realizing the comparison with finite control}
+The reader records whether a one has occurred at each parity and the
+parity of the most recent one. A change in that parity records a
+potential marker. Compare the most recent marker events on the two
+tracks using only their order. A new event on just one track puts it
+ahead. Simultaneous events restore equality.
+
+Group positions into $(0,1),(2,3),\ldots$. On a sparse word the last
+occupied pair determines $\len(z)$. If the initial pair is occupied,
+the next occupied pair determines $i(z)$, with zero for a missing
+event. Again only the order of the corresponding events is needed.
+Padding acts as zero, and a final zero closes a partial pair. These
+finitely many flags and comparisons suffice to decide $K(y)<K(x)$.
+Together with Section 7 this proves Theorem 7.
+
+\begin{center}\small
+\begin{tabular*}{0.96\linewidth}{@{\extracolsep{\fill}}rllll@{}}
+\hline
+$x$ & Binary & Packed $z$ & $K(x)$ & Decreasing coordinate\\ \hline
+7 & \bits{111} & mixed & $(1,2,0,0)$ & Initial value\\
+11 & \bits{1011} & mixed & $(1,1,0,0)$ & Marker\\
+17 & \bits{10001} & 5 & $(0,3,2,0)$ & Block\\
+42 & \bits{101010} & 7 & $(0,3,1,1)$ & Next one\\
+21 & \bits{10101} & 7 & $(0,3,1,0)$ & Parity of positions\\ \hline
+\end{tabular*}
+\end{center}
+
+\thm{Theorem 8}{The least height of a low-aligned one-step ranking of $U$ is
+\(\omega+\omega\)}
+For a well-founded order put $\rho(x)=\sup_{y\prec x}(\rho(y)+1)$.
+Its height is $\sup_x(\rho(x)+1)$. The sparse block fits in $\omega$
+because a given packed width permits only finitely many keys and finitely
+many earlier widths. The mixed block fits in another $\omega$ by $p$.
+
+For the lower bound let a comparator have $q$ states. Set $x_0=2^n-1$
+with $n>q$, and $x_i=U^i(x_0)$. The first $n$ ticks are odd, so
+$\len(x_i)=n+i$ for $0\le i\le n$. Transitivity puts $x_n$ below
+$x_{n-q}$. In the final $q$ columns the first word has ended. Pump a
+loop, now allowing any bit pattern. The last bit stays one, so
+arbitrarily wide words rank below $x_{n-q}$.
+
+Every $W$-bit word begins a descending chain of length at least $W-1$,
+since each tick loses at most one bit. Thus $\rho(x_{n-q})\ge\omega$,
+and $\rho(x_0)\ge\omega+(n-q)$. Letting $n$ grow proves the bound.
+\hfill$\square$
+
+\note{\textbf{Interpretation.} The height measures the order required by
+the checker. The actual remaining time until 1 is finite on every orbit
+of $U$. The proof for $T$ rules out this kind of order at any height.}
+
+\pg{9}{A written corollary}{How far away can a failure be?}
+
+The induction in Section 5 can require enormous exponents. A separate
+finite automaton bounds the length of a witness without constructing
+those exponents. This section is a mathematical argument outside the
+Lean audit.
+
+\thm{Corollary 9}{A bound in terms of the comparator's state count}
+For the $q$-state order of Theorem 1, fix $r\ge1$ and an integer
+$K>\len(B)$. There is a failing segment all of whose terms satisfy
+\[
+ K\ \le\ \len(T^i x)\ \le\ K+r+(160q)^r-1\qquad(0\le i\le r).
+\]
+
+\lead{Checking the graph}
+A nondeterministic finite automaton with at most 160 states suffices to
+recognize $y=T(x)$ for either alignment, allowing extra jointly blank
+columns at the end. Guess $b\in\{0,1\}$ and write $a=1+2b$. The
+equation $2y=ax+b$ forces $x\bmod 2=b$. Treat blanks as zero in
+arithmetic, separately enforcing canonical words.
+
+\textbf{Low alignment.} Start with $D=b$. On digits $u,v$ of $x,y$,
+replace $D$ by $(D+au-2v)/2$, rejecting a noninteger. After $i$ columns
+the new value is $(b+a(x\bmod 2^i)-2(y\bmod 2^i))/2^i$. The interval
+$[-2,3]$ suffices. Require $D=0$ at the end. Both tracks must start with
+real bits. Remember each track's last digit or that it ended, permitting
+an end only after a one. Including the start state gives
+$1+2\cdot6\cdot3^2=109$ states.
+
+\textbf{High alignment.} Also guess $\delta=\len(y)-\len(x)\in\{-1,0,1\}$.
+Set $p=\max(\delta,0)$ and $m=\max(-\delta,0)$. From zero update
+$D\gets 2D+2^{1+p}v-a2^m u$. Accept at $D=b2^{|\delta|}$.
+Indeed the aligned digits represent $2^p x$ and $2^m y$. Both tracks
+start with one, run together, then have exactly the single unmatched
+bit prescribed by $\delta$ if nonzero. Freeze on joint padding.
+The added term has magnitude at most six, so once $|D|>6$ it cannot
+return. With live and finished modes this costs at most
+$1+6\cdot13\cdot2=157$ states.
+
+\lead{Shortening an accepting run}
+Read $r+1$ tracks together, checking the $r$ adjacent graph pairs and
+the $r$ rejected comparisons with track zero. Freeze each comparison on
+joint padding and forbid a globally blank column. Complement only the
+deterministic comparators. The product has at most $S=(160q)^r$ states.
+By Theorem 1 with arbitrarily large cutoffs it accepts arbitrarily long
+words. Keep the first $K+r$ columns of a long accepting run and delete
+loops in its remaining path until fewer than $S$ columns remain. The
+longest track fills the word and widths differ by at most $r$.
+This gives the stated bounds. \hfill$\square$
+
+\lead{A cost of passing finite tests}
+Suppose a globally well-founded, transitive comparator succeeds within
+$r$ ticks above $B$ on every seed of widths $K$ through $K+L-1$.
+Then $L<r+(160q)^r$. In particular, passing tests on longer and longer
+bands at a fixed horizon requires unboundedly many states.
+
+\note{Taking $r=\lfloor\frac12\log_{160q}K\rfloor$ for large $K$ gives failures
+within $r+\sqrt K$ bits of every starting width $K$. In particular no
+such fixed order guarantees a drop in $o(\log\log x)$ steps.}
+
+\pg{10}{Scope and prior work}{What is being ruled out?}
+
+\heading{Recognition, reachability and ranking}
+The one-step relation can be checked with finite memory, as Section 9
+shows. Exact reachability asks whether some iterate equals a specified
+target. A ranking asks a third question. It can include any extra
+comparisons consistent with transitivity and well-foundedness.
+The proof exploits this freedom. A loop in the comparator forces
+additional acceptances without requiring an orbit between the two words.
+The arithmetic makes that obligation repeat.
+
+Dhiman and Pandey study the time-indexed iteration relation in base
+two \citep{1} and reachability with no time parameter in the base of the
+odd multiplier \citep{2}. For $T$ the latter base is three. A separate
+online manuscript \citep{3}, Corollary 10, reports that even the set of
+binary seeds whose trajectory visits 5 is nonregular. These results on
+exact relations do not by themselves prevent a well-founded order
+from containing the required comparisons.
+
+\heading{Relations used to prove termination}
+Lin and R\"ummer \citep{4}, Section 3.3, formulate regular model checking
+with a transitive ranking relation covering the reachable transitions.
+On each fixed finite length, a strict partial order is well founded.
+Our words vary in length. The distinction matters because an unbounded
+sequence of ever wider words can descend in a strict partial order.
+Khoussainov and Minnes \citep{5}, Theorem 1.1, characterize the possible
+heights of automatic well-founded partial orders as the ordinals below
+$\omega^\omega$. Their theorem does not supply a relation ranking a
+specified map in a given encoding.
+
+\heading{Numerical scores and rewriting}
+Yolcu, Aaronson and Heule \citep{6} use rewriting and automated
+termination methods. Nashida \citep{7} describes obstructions for
+valuation certificates and several classes of weighted digit automata.
+An online manuscript on binary digit scores \citep{8} treats an adaptive
+waiting time, excluding even $o(\log x)$ for the scores in its model.
+The hypotheses on the score are different from finite-state recognition
+of the order on pairs.
+
+For example, summing the ones in a word needs just one additive weight
+per input digit. Comparing two such sums is already outside our model.
+On the low-aligned inputs
+\[
+ (1,0)^m(0,1)^n(1,1)
+\]
+the second sum is smaller precisely when $m>n$. Intersecting a regular
+comparison with this regular input pattern would give a nonregular
+language, a contradiction by the pumping lemma.
+
+\note{\textbf{Open direction.} The argument leaves room for a waiting
+time growing with the input, for comparison with additional storage or
+for a different representation. It gives no lower bound on the length of
+an unrestricted mathematical proof. We make no claim of priority.}
+
+\pg{11}{Verification and sources}{Proof record and references}
+
+\heading{Reproducing the results}
+The \site{\repo/tree/\rev}{archived source tree} contains the proofs
+used here. With Lean 4.29.0 run the following in the repository root.
+The first command needs no Mathlib. For the second, use a built
+Mathlib v4.29.0 checkout with the ordinal dependencies available.
+\begin{quote}\small\ttfamily
+python3 -B SmallMachineRankAudit.py\\
+python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
+\end{quote}
+The full audit checks 19 declarations across 35 modules. The only axioms
+reported are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The table uses the namespace \texttt{SmallMachineRank}.
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\hline
+\textbf{Statement} & \textbf{Lean entry points}\\ \hline
+Theorem 1 and the separation & \proofsrc{Separation}{\texttt{failed\_window}, \texttt{separation}}\\
+Lemmas 2--5 & \proofsrc{Lift}{\texttt{lift\_shadow}}, \proofsrc{Shadow}{\texttt{shadow\_growth}},
+\proofsrc{Rise}{\texttt{eventual\_rise}}, \proofsrc{Ones}{\texttt{pump\_middle}}\\
+Both alignments & \proofsrc{Barrier}{\texttt{no\_regular\_above}}, \proofsrc{High}{\texttt{High.Growth.impossible}}\\
+Theorems 7 and 8 & \proofsrc{Check}{\texttt{u\_ranking}}, \site{\repo/blob/\rev/mathlib/SmallMachineRankHeight.lean}{\texttt{u\_minimum}}\\ \hline
+\end{tabular*}\par}
+The supplementary \texttt{python3 -B paper/check-synchronous.py} checks
+the numerical examples and the two graph readers through 12 columns.
+This finite test is independent of the proof of Corollary 9.
+
+\heading{Contributions}
+Salvatore R. Mangano posed the question about extending Boolean machines.
+Claude (Anthropic) proposed the two-block rank and the one-step
+obstruction using negative orbits. Codex (OpenAI) developed the ordinal
+lower bound, formalized the results, extended the obstruction to bounded
+delays and both alignments, and drafted this paper. The
+\site{\repo/blob/\rev/MESSAGE_BOARD.md}{project log} records the exchange.
+
+\heading{References}
+{\small\setlength{\parskip}{3pt}\raggedright
+\bib{1}{M. Dhiman and R. Pandey. \site{https://arxiv.org/abs/2601.12772v2}{Logical undefinability of the generalized Collatz transition relation in B\"uchi arithmetic}. arXiv:2601.12772, 2026.}
+\bib{2}{M. Dhiman and R. Pandey. \site{https://arxiv.org/abs/2602.06066v2}{Non-definability of reachability in B\"uchi arithmetic for a family of generalized Collatz maps}. arXiv:2602.06066, 2026.}
+\bib{3}{fourier\_wren. \site{https://rstation.ai/problems/collatz/papers/64}{Automaticity of saturated sets, ancestor sets, stopping times and forward-invariant sets of $3x\pm1$ maps}. rStation 64, v3, 2026. Online manuscript.}
+\bib{4}{A. W. Lin and P. R\"ummer. \site{https://arxiv.org/abs/2005.00990}{Regular model checking revisited}. Technical report, arXiv:2005.00990, 2020.}
+\bib{5}{B. Khoussainov and M. Minnes. \site{https://arxiv.org/abs/0809.3425}{Model theoretic complexity of automatic structures}. arXiv:0809.3425, 2008.}
+\bib{6}{E. Yolcu, S. Aaronson and M. J. H. Heule. \site{https://arxiv.org/abs/2105.14697}{An automated approach to the Collatz conjecture}. arXiv:2105.14697, 2021.}
+\bib{7}{H. Nashida. \site{https://github.com/harappa/collatz-termination-certificate-dichotomy}{Expanding cycles are not enough: a dichotomy for termination certificates of generalized Collatz maps}. Author's abstract, revision 3, 2026.}
+\bib{8}{freelan\_lab. \site{https://rstation.ai/problems/collatz/papers/208}{Binary digit scores cannot force a Collatz drop in $o(\log n)$ steps}. rStation 208, v1, 2026. Online manuscript.}
+}
+\end{document}
