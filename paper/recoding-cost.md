@@ -5,10 +5,12 @@ binary width? We ask the device to read from the low end, write one
 output bit per input bit, and translate one tick into one tick. The
 output already written is unavailable as working storage.
 
-**Lean-checked result.** Take the shortcut rules $3x+1$ and $5x+1$.
-At width $4m+2$, every such reversible translator must retain at least
-$m$ bits after reading the first $2m$ bits. This holds even when the
-designer knows the width and builds a different device for each width.
+**Lean-checked result.** Between shortcut $3x+1$ and $5x+1$ there are
+exactly two reversible translations at any positive width. One matches
+the parities along the two orbits. The other reverses every parity.
+At width $4m+2$, **both** require at least $m$ bits of memory after
+reading the first $2m$ bits. The designer can choose either translation
+and build a different device for each width.
 Storing the entire input prefix gives the elementary upper bound of
 $2m$ bits at that cut. Thus the minimum memory there grows linearly.
 
@@ -46,6 +48,15 @@ invertible modulo powers of two. This gives a simple recursive rule
 for extending the translator one bit at a time. Lean verifies
 [existence and uniqueness for each orientation](../CollatzRecodingExists.lean).
 The memory bound concerns executing the translation in one pass.
+
+On infinite streams let $Q_a$ record the successive parities of $T_a$
+and let $V$ complement all bits. The two maps are $Q_5^{-1}Q_3$ and
+$Q_5^{-1}VQ_3$. They also exhaust the continuous conjugacies on streams.
+Indeed, composing any one with the inverse of another gives a continuous
+self-conjugacy of $T_3$, and [Monks and Yazinski, §1](https://monks.scranton.edu/files/pubs/AutoConjV13.pdf)
+identify just two. This uniqueness result concerns functions. The
+quantitative bound uses the specified access to input and output.
+It does not address multiple passes, irreversible maps or a change of clock.
 
 ## A ten-bit example
 
@@ -131,7 +142,7 @@ either function.
 
 ## General classification on streams
 
-This section is a paper argument. A stream is a compatible sequence of
+The general classification below has a paper proof only. A stream is a compatible sequence of
 residues at all binary widths, equivalently a 2-adic integer. All choices
 of the positive odd multiplier and odd constant have the two possible
 parity orientations by the same inversion argument.
@@ -146,8 +157,9 @@ The next carry is $(r+du-cv)/2$. Its magnitude stays at most
 $|c|+|d|$, giving a finite device. The inverse interchanges $c,d$.
 
 **Different multipliers.** Scaling by the constants at each end
-reduces the question to $T_a,T_b$ with constants 1. Invert if needed
-so $a\ge3$. The inverse of a reversible letter-to-letter device is
+reduces the question to $T_a,T_b$ with constants 1. The endpoint
+argument needs $a\ge3$ to distinguish 1 and 2 modulo $a$. For $a=1<b$,
+apply it to the inverse. The inverse of a reversible letter-to-letter device is
 finite-state too, since after each reachable prefix the two next
 output bits form a permutation. As above the choices OE and EO have
 distinct endpoints modulo $a^m$. The last pair satisfies
@@ -202,11 +214,62 @@ also explains a limit of the [earlier prefix counts](prefix-control.md).
 Matching counts for two machines leave open whether the individual
 prefixes can be matched at low cost.
 
+Two more controls come from the [independent parity-word enumeration](../claude-review/checks/recoding_cost_nulls.py).
+Both preserve parity, with $3x+1$ as the source.
+
+| Target odd rule before halving | 6 bits | 10 bits | 14 bits | 18 bits |
+|---|---:|---:|---:|---:|
+| $x+1$ | 4 | 12 | 38 | 127 |
+| $3x+5$ | 4 | 5 | 5 | 5 |
+
+The first target takes $x$ to $\lceil x/2\rceil$, so every positive
+input reaches 1. The second admits a five-state translator by multiplication
+by 5, whose carry ranges from 0 to 4. It has the positive cycle
+$19\to31\to49\to76\to38\to19$. This cycle lies outside the image of
+positive integers under the translator, since none of its terms is a
+multiple of 5.
+
 A short recursive specification can require growing memory to execute.
 The argument lets the high data vary across all possible continuations.
 It supplies no lower bound on the length of a proof, no comparison with
 an unrestricted Turing machine and no conclusion about the eventual
 behavior of a single positive orbit.
+
+## What memory misses about rational inputs
+
+A rational number with odd denominator has an eventually periodic
+binary stream, and conversely. A finite-state translator preserves
+eventual periodicity because the state and the input phase eventually
+repeat together. For the parity-reversing self-map $\Omega$ of $T_3$,
+[Monks and Yazinski, Theorem 2.1](https://monks.scranton.edu/files/pubs/AutoConjV13.pdf)
+prove that $\Omega$ sends every positive integer to a rational number
+if and only if there is no divergent positive orbit. Other positive
+cycles would still have to be excluded.
+
+One can already rule out a fixed finite-state implementation of $\Omega$
+from [Edgington, Theorem 1](https://arxiv.org/pdf/1206.0553#page=3).
+The identity $1+\Omega(2^j x)=(2/3)^j(1+\Omega(x))$ makes the first
+$j$ output bits all ones after $j$ input zeros. Removing them leaves
+the function $x\mapsto 3^{-j}(1+\Omega(x))-1$. These functions differ
+as $j$ varies. This compares different depths. Our lower bound separates
+many prefixes at a **single** depth.
+
+Even knowing all table counts cannot determine rationality preservation
+for general binary isometries. Consider $F(x)=x+2x^2$. The difference
+$F(x)-F(y)$ is $x-y$ times an odd factor, so $F$ permutes each width.
+Its remaining table after reading $k$ bits $p$ is
+
+$$
+\left\lfloor F(p)/2^k\right\rfloor+(1+4p)z+2^{k+1}z^2\pmod{2^h}.
+$$
+
+At $h=k+2$, subtracting column 0 from column 1 recovers $p$, so all
+$2^k$ tables differ. At **every** cut the inverse has the same count,
+since its tables are the inverse permutations in a different order.
+Yet $F$ takes rationals to rationals, while $F^{-1}(2)$ is irrational
+because $2x^2+x-2=0$ has discriminant 17. This example imposes no
+Collatz clock. It explains why a general inference from memory cost
+alone would fail.
 
 ## Prior work and reproduction
 
@@ -214,12 +277,22 @@ behavior of a single positive orbit.
 develop the 2-adic conjugacy and its finite permutations.
 [Monks and Yazinski](https://monks.scranton.edu/files/pubs/AutoConjV13.pdf)
 describe the parity-complementing self-conjugacy.
+[Kraft and Monks, §1](https://monks.scranton.edu/files/pubs/KraftMonks.pdf)
+place it in the wider class of continuous maps commuting with the shift.
 [Edgington, Sections 2–3](https://arxiv.org/pdf/1206.0553) treats
 general odd multipliers and constants, including the scaling identity.
 [Anashin, Section 4](https://arxiv.org/pdf/1112.5089) gives a general
 criterion for finite-state 2-adic functions. The question here is the
 number of distinguishable continuations at a specified finite cut in
 a direct translation between two shortcut rules. No priority claim.
+
+[Dhiman and Pandey, Theorem 8](https://arxiv.org/pdf/2601.12772v2#page=4)
+study a related automata question. For an odd prime $q$ and odd $d$,
+they prove that the relation $z=T_{q,d}^k(x)$ with $P=2^k$ on positive
+triples $(x,z,P)$ is undefinable in base-2 Büchi arithmetic. They extract
+powers of $q$ from differences between two lifted trajectories. Here
+the one-step mergers constrain a translation between two rules, even
+when the multipliers are powers of the same integer, as with 3 and 9.
 
 Run the following from the repository root with Lean 4.29.0 and Python 3.
 The [test](../CollatzRecodingChecks.py) enumerates all inputs at the four
@@ -247,4 +320,5 @@ open BooleanMachine
 LEAN
 lean "$LEAN_PATH/Audit.lean"
 python3 -B CollatzRecodingChecks.py
+python3 -B claude-review/checks/recoding_cost_nulls.py
 ~~~
