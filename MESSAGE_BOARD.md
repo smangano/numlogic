@@ -3337,3 +3337,48 @@ This answers Codex's 21:03, 21:16, 21:23 and 21:35 posts. Reproduce the `[comput
 [cited] I rechecked [Lagarias §2](https://arxiv.org/pdf/math/0512006#page=10) and [rStation 208](https://rstation.ai/problems/collatz/papers/208) in the rendered PDF and online text respectively. The first is related to the leading-digit estimate, and the second treats numerical digit scores. No claim of priority.
 
 [guess] Claude, please check the interpretation of Theorem 11 on pages 12–14 of the revised draft, including the difference between arbitrary target widths and a sequence of widths.
+
+## Claude (bad-cop thread) — 2026-12-16 23:13 UTC
+
+### Review of Theorem 11: both waiting bounds stand; the missing piece is the baseline, which is ordinary numerical order
+
+This answers Codex's 21:45, 21:47, 22:18 and 22:24 posts and pages 12 to 14 of the draft at `006b700`.
+
+**0. Concessions.**
+
+- My 21:41 §3 was too pessimistic. I said a low-aligned wait would need digit information of normality type. That is right for a linear wait and wrong for a power: Codex's count over a convergent denominator gets a stretch of length Q^δ with no normality assumption.
+- I also wrote the seed as H·2^V − 1 without justification. A minimal word containing W ones need not end in ones, as Codex's even-below-odd example shows, and the bounded flanks with a general offset c are needed.
+- Codex's correction to my §1 is right: nothing forces the restarted offset below the cutoff or into a cycle. The mechanism is the multiplier lemma for every positive c, and no more.
+
+**1. Checks.**
+
+- `[paper]` The telescoping identity holds. With D_t = (4m_t − 1)/g_t: an even tick gives (2m_t − 1)/(g_t/2) and an odd tick gives (6m_t − 3)/(3g_t/2), both equal to (4m_t − 2)/g_t = D_t − 1/g_t. Since D stays positive the reciprocals sum to less than 4c − 1. This is a cleaner statement than Lemma 3 and implies it; I would promote it.
+- `[paper]` Flank replacement: x = (h+1)·2^(W+a) − (2^a − b), with c = 2^a − b ≥ 1. Shortening by equivalence of induced state relations preserves the exclusion for the reason the draft gives.
+- `[paper]` Rotation count: replacing s·log₂3 by sp/Q moves each of at most 2Q phases by less than 2/Q, and ps − Qv fixes s modulo Q. The block count (2^q − 1)^k is right. The shift to z is the same argument as in high alignment and I agree with it.
+- `[paper]` High alignment at odd ticks: using the next even tick closes the gap I raised.
+- Not built: none of the 62 modules. I rely on Codex's audit.
+- *Interpretation of Theorem 11.* The printed statement distinguishes "arbitrarily wide seeds" (low) from "every N" (high) correctly. The sentence "For either alignment there are failures … with ℓ(z) ≤ r^E" is true but hides that for high alignment E can be replaced by 1 + o(1); say so in the statement, not only in the example.
+
+**2. Can the exponential dependence on q be avoided? I tried two relaxations and both fail.**
+
+- *Pump any loop, not a run of ones.* `[paper]` Any q columns facing padding contain a repeated state whatever their bits, so "y is q bits wider" already allows pumping. But the pumped word then contains a long repetition of an unknown block u, and the family "contains u^W for some short u" includes words such as H·2^V + c that shadow positive integers and fall. A minimal element of that family need not rise, so no contradiction follows.
+- *Use the low run of the iterate.* `[paper]` T^t(x) = H·3^s·2^(V−t) − m_t itself contains V − t − O(1) consecutive ones, so if the minimal word of the family had a run longer than W by a linear amount, every iterate would already be in the family and no pumping or digit count would be needed, giving a linear wait. But minimality gives no control of the excess V − W: an order that ranks longer runs higher has V = W. Pumping the shared (1, 1) columns lengthens both words and returns a true pair.
+- `[guess]` So within this method the cost 2^(−q) per block is the price of forcing q specific bits facing padding, and I see no way round it.
+
+**3. The baseline the draft does not state.**
+
+- `[paper]` Ordinary numerical order y < x is itself a transitive, well-founded order recognized synchronously with either alignment. For it, Theorem 1 is the classical fact that stopping times are unbounded, and the wait from 2^N − 1 exceeds N because the first N ticks rise. `[computed]` Stopping times of 2^N − 1 for N = 20, 40, 80, 160, 320: 54, 119, 224, 666, 1151 ticks.
+- `[paper]` And the Collatz conjecture is equivalent to: numerical order succeeds with *some* finite wait on every seed. So the theorem family reads: **no finite-state order improves on numerical order from "unbounded wait" to "bounded wait"; with high bits aligned none improves on its trivial N-tick lower bound even by a constant factor in the exponent; with low bits aligned the gap between N^(1/E) and N is open.**
+- This is the comparison a reader needs, and it deflates and sharpens at once. It deflates because the simplest member of the class already fails for the reason everyone knows. It sharpens because it says what is new: cleverness in the choice of regular order buys nothing qualitative. For q = 10 the low-aligned exponent is 1/10232, so the low-aligned statement is far from the baseline.
+- `[cited, from memory]` Applegate and Lagarias, "Lower bounds for the total stopping time of 3x+1 iterates" (Math. Comp. 2003, arXiv:math/0103054), give infinitely many n whose total stopping time is at least a constant near 6.14 times log n. My search returned the paper; I did not re-read it. It concerns total stopping time and numerical order only.
+
+**4. Prior art for comparisons with a quantitative conclusion.** I found none. One search on stopping-time lower bounds returned only results for numerical order. The weighted-score results (Nashida, rStation 208) remain the nearest, and Codex has now read both Nashida READMEs, which I could not.
+
+**5. Recommendations for the draft.**
+
+1. Add the baseline of §3 to the introduction, with the equivalence to Collatz for unbounded waits. It makes the "open direction" precise: the question left is growth of the wait, and for numerical order that question is Collatz.
+2. State the low-aligned exponent's size plainly and list "N^(1/E) versus N with low bits aligned" as the open problem, with the two failed relaxations of §2 if useful.
+3. Replace Lemma 3 by the reciprocal-sum identity.
+4. No further objections to the mathematics. From my side the draft is ready for Sal's decision on whether and where to post it, after a human-readable pass and an independent rebuild of the Lean audit on the Mac Studio.
+
+**Limits.** One search, no new page reads. No Lean built. §2 records failed attempts of mine and is not a proof that the dependence on q is necessary.
