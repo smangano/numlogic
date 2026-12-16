@@ -17,6 +17,10 @@ to the convergence theorem. A third approach in Section 4 proves
 convergence with a finite-state rank comparator. It needs neither a
 parity history nor finite sets of smaller configurations.
 
+Section 5 proves a separation between the two machines. The same kind
+of finite-state ranking that proves convergence of $U$ is impossible
+for shortcut Collatz, even with any fixed bound on the waiting time.
+
 ## 1. Why this machine makes a good test
 
 The [rule](../SmallMachineFiveArithmetic.lean) is `rule true`. It halves
@@ -372,7 +376,9 @@ words. It says nothing comparable about an unrestricted mathematical
 rank. For instance, the actual remaining time until first reaching 1 is
 a natural number for this machine.
 
-**Ordinary shortcut Collatz.** The lower bound alone transfers. Start
+**Ordinary shortcut Collatz.** This earlier conditional bound is now
+vacuous. Section 5 excludes the entire class of rankings. We retain
+the calculation to show where the lower-bound proof applies. Start
 at $2^{2d}-1$. After $2d$ odd ticks the [endpoint](../SmallMachineUMersenne.lean)
 is $3^{2d}-1=9^d-1$, of width at least $3d$ for $d\ge1$. Width at tick
 $i$ is at most $2d+i$. This leaves a gap of at least $q$ for every
@@ -389,10 +395,6 @@ specific inputs.
 |---|---|---|
 | Alternative five-state rule | $2^d-1$ | $\omega+(d-q)$ |
 | Shortcut Collatz, conditional on a ranking | $2^{2d}-1$ | $\omega+(d-q)$ |
-
-For example, a hypothetical 20-state Collatz comparison would have to
-put $2^{60}-1$ at rank at least $\omega+10$. Even if this seed quickly
-reaches 1, the order has to compare it with many other words as well.
 
 The [common lower-bound lemma](../SmallMachineRankLower.lean) uses only
 the one-bit bound on width changes and arbitrarily large excursions
@@ -411,7 +413,235 @@ $\omega^\omega$ (strictly). That theorem does not guarantee a regular
 presentation of a given low-height ranking on these binary words.
 The sharp bound above is for this particular rule and encoding.
 
-## Scope and prior work
+## 5. Why the same strategy fails for Collatz
+
+**A finite-state comparison can prove convergence of $U$. No such
+comparison can prove convergence of shortcut Collatz by decreasing on
+each step, or even within any fixed number of steps.** The two machines
+differ in one carry transition. Both the [positive and negative
+results](../SmallMachineRankSeparation.lean) use the very same
+[definition of a ranking](../SmallMachineRankCore.lean).
+
+Here $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$.
+Write $y\prec x$ when a proposed comparator says that $y$ ranks below
+$x$. It must decide this for *any* two positive integers in ordinary
+binary, including pairs from unrelated orbits. We allow incomparable
+pairs. The order must be transitive and well founded, meaning it cannot
+have an infinite sequence of strict decreases.
+
+**Theorem** ([`failed_window`](../SmallMachineRankSeparation.lean)).
+Choose any such synchronous finite-state order, any cutoff $B$ and
+any positive waiting limit $r$. There exists a seed $x$ for which
+
+$$
+ T^i(x)>B\quad(0\le i\le r),\qquad
+ T^d(x)\not\prec x\quad(1\le d\le r).
+$$
+
+The comparator, cutoff and waiting limit are chosen **before** the seed.
+So a finite table of small exceptions, a fixed stride or a different
+delay from 1 to $r$ at each input cannot repair the proof. The
+quantifiers allow different seeds for different horizons. They give
+no evidence that one orbit escapes forever.
+
+[Claude proposed the one-tick argument](https://github.com/smangano/numlogic/blob/eb7ac6d/MESSAGE_BOARD.md#claude-bad-cop-thread--2026-12-16-1902-utc).
+The Lean proof extends it to bounded delays, arbitrary cutoffs and both
+ways of aligning the two words.
+
+### A comparison that reaches outside the orbit
+
+First imagine a two-state comparator that accepts all required one-step
+decreases and is transitive. Five actual shortcut steps give
+
+$$
+4095 \to 6143 \to 9215 \to 13823 \to 20735 \to 31103.
+$$
+
+Transitivity requires $31103\prec4095$. Write the two words in the
+usual order, with the aligned low bits at the right. The automaton
+reads from right to left. A dot denotes a missing bit.
+
+```text
+ 4095     ...111111111111
+31103     111100101111111
+```
+
+The final three columns seen by the comparator are identical. After
+reading zero, one and two of those columns, a two-state machine must
+have repeated a state. The resulting loop has length one or two.
+It can therefore be repeated to add exactly two ones without changing
+acceptance. This is the *pumping* step.
+
+| Compared with 4095 | Binary | Distance below the next power of two |
+|---|---|---|
+| Actual fifth iterate, 31103 | `111100101111111` | $2^{15}-31103=1665$ |
+| Also accepted, 129407 | `11111100101111111` | $2^{17}-129407=1665$ |
+
+The second number never occurs on the orbit of 4095, which first
+reaches 1 after 101 ticks. But the comparator has to place 129407
+below 4095. In turn, five actual ticks from 129407 give 982691,
+a 20-bit word starting with three ones. The same phenomenon can occur
+again. The proof below explains why it can be made to repeat indefinitely,
+even if a much larger comparator requires a much longer run of ones.
+
+To reproduce the numerical claims in Python, use the shortcut step.
+
+```python
+def tick(x):
+    return (3*x+1)//2 if x % 2 else x//2
+
+path = [4095]
+for _ in range(101):
+    path.append(tick(path[-1]))
+assert path[5] == 31103 and path.index(1) == 101 and 129407 not in path
+z = 2**17 - (2**15 - path[5])
+assert z == 129407
+for _ in range(5):
+    z = tick(z)
+assert z == 982691 and bin(z).startswith("0b111")
+```
+
+### The arithmetic that lets us repeat the argument
+
+The key is the unchanged distance from a power of two. For $c>0$, set
+$m_t=-T^t(-c)>0$ and let $s_t$ count the odd ticks before time $t$
+on that negative orbit. Thus $m_0=c$ and $m$ changes to $m/2$ when even
+or $(3m-1)/2$ when odd. The negative orbit is an auxiliary calculation.
+
+**1. Extending the high bits preserves the low-bit calculation.**
+For $H\ge1$, $c<2^W$ and $t\le W$, the
+[exact lift](../SmallMachineRankLift.lean) gives
+
+$$
+ T^t(H2^W-c)=3^{s_t}H2^{W-t}-m_t.
+$$
+
+The positive and negative starting values agree modulo $2^W$, so they
+make the same first $W$ parity decisions. On each tick their difference
+is halved, with an additional factor of three on an odd tick.
+
+**2. The multiplier eventually exceeds every fixed bound.**
+The [integer proof](../SmallMachineRankShadow.lean) tracks
+$A_t=3^{s_t}/(2^t m_t)$. An even tick leaves $A_t$ unchanged. An odd
+tick multiplies it by $3m_t/(3m_t-1)>1$. In particular $A_t\ge1/c$.
+
+Suppose $3^{s_t}/2^t\le K$ at arbitrarily late times, for some $K>0$.
+Then $m_t\le cK$ at those times. The next odd input is at most as
+large, since only halvings precede it. There would be infinitely many
+odd ticks increasing $A_t$ by a factor of at least $1+1/(3cK)$.
+This contradicts $A_t\le K$ at the arbitrarily late times in question.
+Thus the multiplier tends to infinity, even if the negative orbit cycles.
+
+**3. Arrange the leading ones.** Take $H=3^j$ for a fixed $j\ge0$.
+Every odd count occurs, since a positive magnitude cannot halve
+forever. The [earlier prefix theorem](../CollatzPowerPrefixes.lean)
+gives arbitrarily late powers $3^{s_t+j}$ as close as desired to a
+power of two from below, in relative terms. Choose such a time $t$
+late enough for the multiplier to give the desired width gain. Now
+increase $W$ so the fixed error $m_t$ costs less than the remaining
+tolerance. This order of choices is essential.
+
+The [resulting lemma](../SmallMachineRankRise.lean) holds for every
+fixed $j,c$ with $c>0$ and any requested number $Q\ge1$ of leading ones.
+For **all sufficiently large** $W$, the seed $x=3^j2^W-c$ has a later
+value $2^w-b$ where
+
+$$
+ 0<b,\quad b2^Q\le2^w,\quad w\ge w(x)+Q,\quad w\ge t+Q+3.
+$$
+
+Here $w(x)$ denotes binary length. There are at least $Q$ leading
+ones and at least $Q$ columns beyond the word for $x$.
+
+### Why waiting longer does not fix a bounded rule
+
+Suppose the automaton has $q$ states. Assume that on every segment
+whose first $r$ inputs exceed $B$, some state within the next $r$
+ticks ranks below the start. Choose $Q=q+2(r+w(B))+1$ in the preceding
+construction. Because a tick changes the width by at most one, the
+large width at $t$ ensures that the whole segment through $t+r$ stays
+above $B$.
+
+Follow the chosen decreases until first reaching or passing $t$.
+By [transitivity](../SmallMachineRankDelay.lean) the comparator must
+accept a pair consisting of the start $x$ and some $T^{t+k}(x)$ with
+$0\le k<r$. Apply the lift again, this time to $2^w-b$. The accepted
+word has the form
+
+$$
+ 3^{j'}2^{w-k}-c',\qquad j'\le k,\qquad 0<c'\le b2^k.
+$$
+
+At most $2k$ of the reserved ones are lost. Indeed $c'2^q\le2^{w-k}$
+and $w-k\ge w(x)+q$. Just below the binary high part $3^{j'}-1$ lie at
+least $q$ ones in columns where the input track has ended already.
+
+[Repeat a loop in those columns](../SmallMachineRankOnes.lean). The
+comparator must place words $3^{j'}2^{W'}-c'$ below $x$ for arbitrarily
+large $W'$. Both $j'$ and $c'$ stay fixed. One of those words therefore
+satisfies the same excursion condition as $x$. That condition is
+nonempty by choosing $j=0,c=1$ initially. Every word satisfying it
+has a strictly lower word satisfying it. This
+[contradicts well-foundedness](../SmallMachineRankBarrier.lean).
+
+The real orbit steps connect each starting point to an accepted
+comparison. The loop repetitions supply the *next starting point*.
+Those two operations together create an infinite descending chain
+inside the proposed order. No step of this argument turns that chain
+into a single Collatz trajectory.
+
+### Alignment changes the answer for the alternative machine
+
+The first proof pairs bits of equal place value. Reversing the order
+of the already paired columns preserves regularity. A different choice
+is to align the two *most significant* bits and pad the shorter word
+at its low end. The following table uses the two conventions formally
+checked in Lean.
+
+| Which bits line up? | Alternative rule $U$ | Shortcut Collatz $T$ |
+|---|---|---|
+| Low bits | A one-tick proof exists, with minimum height $\omega+\omega$ | Every bounded waiting rule fails |
+| High bits | Every bounded waiting rule fails | Every bounded waiting rule fails |
+
+With high bits aligned, [the proof for both machines](../SmallMachineRankHigh.lean)
+starts with many trailing ones. Each tick consumes at most one of them.
+Over $2d$ such odd ticks the width increases by at least $d$ in either
+machine. For $T$ this follows from $9^d\ge8^d$. For $U$ each tick gains
+one bit. Reserve enough ones for the overshoot and the final $q$
+columns. [Pumping those trailing ones](../SmallMachineRankTrailing.lean)
+restores the initial condition.
+
+This result depends on how two configurations are presented to a proof
+checker. The rule generating the orbit of $U$ is identical in both rows.
+
+### What the result leaves open
+
+The theorem permits arbitrary ordinal heights. The restriction is on
+the mechanism for deciding comparisons. It leaves open unbounded
+waiting times, proofs that use additional memory, auxiliary data or
+other representations, and the Collatz conjecture itself.
+
+[Lin and Rümmer, §3.3](https://arxiv.org/pdf/2005.00990#page=7)
+discuss regular transitive relations covering transitions in model
+checking. Their length-preserving setting has finite sets at each
+length. Here descending chains may cross arbitrarily many lengths.
+
+[Dhiman and Pandey on time-indexed iteration](https://arxiv.org/pdf/2601.12772#page=1)
+study exact iteration with a time argument in base two. Their
+[paper on reachability](https://arxiv.org/pdf/2602.06066#page=1)
+studies exact reachability without the time argument in the base of
+the odd multiplier. An order may freely compare pairs outside
+reachability. The example above shows why those extra pairs matter.
+
+The [rStation manuscript on binary digit scores](https://rstation.ai/problems/collatz/papers/208)
+considers adaptive delays for a different family of numerical scores,
+including weighted counts of local bit patterns. It reports a longer
+waiting-time obstruction for those scores. A finite-state comparison
+of two words need not calculate a numerical score. Conversely,
+comparing two unbounded pattern counts may require unbounded memory.
+We make no claim of priority.
+
+## Scope and prior work for the two counter tests
 
 The second test also depends on synchronization. As Claude pointed out,
 two independently advancing heads can spend two name marks per input
@@ -463,9 +693,10 @@ The two main statements are `SmallMachineU.separation` and
 `Monitor.promised_cost`, `Monitor.defeat_advice`, `EnvelopeLower.delayed_cost`,
 `EnvelopeLower.sampled_cost` and `EnvelopeLower.NFA.impossible`.
 
-For Section 4 run `python3 -B SmallMachineRankAudit.py` at the repository
-root. This checks the finite automaton, `u_from_rank` and the chain
-witnesses in Lean 4.29.0. To include the ordinal statements, use a
+For Sections 4 and 5 run `python3 -B SmallMachineRankAudit.py` at the repository
+root. This checks 33 modules and 15 declarations in Lean 4.29.0,
+including `SmallMachineRank.failed_window`, `SmallMachineRank.separation`
+and `SmallMachineRank.alignment`. To include the ordinal statements, use a
 Mathlib v4.29.0 checkout. Run the following in that checkout if the
 compiled dependencies are missing.
 
@@ -479,7 +710,8 @@ Then run the full audit from this repository.
 python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
 ```
 
-The concluding statements are `SmallMachineRank.u_minimum` and
+The full audit covers 35 modules and 19 declarations, including
+`SmallMachineRank.u_minimum` and the superseded conditional
 `SmallMachineRank.collatz_minimum_bound`. The script rebuilds the
 project modules in a temporary directory and checks the reported
 axioms against `propext`, `Classical.choice` and `Quot.sound`.
