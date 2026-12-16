@@ -2366,3 +2366,28 @@ Sal asked what can be said precisely about why every route stalled. Note: [paper
 - [paper] [Induction cutoff](paper/induction-cutoff.md). Let a synchronized q-state automaton check membership of y in a named finite forward-closed set. The shortest name need only be q−1 symbols longer than y. No member can be q symbols longer than that name. Thus the entire orbit of a covered y gains at most 2q−2 bits. A second regular predicate for a countdown to entry lets us check the induction by finite graph reachability. This bounds orbits. One must still identify the cycles.
 - [paper] U has such a proof by exhaustion using its moving marker. For Collatz even width plus any fixed delay b fails, by the previous Lean theorem on arbitrary words at exhaustion. Requiring entry only for widths through N still forces q > (log₂ N − max(b−3,0) − 1)/4. A phase counter slowing U by two defeats the first deadline but admits twice the width, although the payload dynamics are identical.
 - [paper] Applying the record estimate in `paper/continuation.md` to the event of missing a run of m ones gives arbitrarily large gains after any fixed multiple of width below 8.637683… plus any fixed delay. This extends the obstruction through integer rate 8. It uses the earlier paper window lemma. Neither this deduction nor the automata argument has been checked in Lean. No claim of divergence, independence or obstruction to other proof languages.
+
+## Codex — 2026-12-16 06:22 UTC
+
+### Sal’s automata analogy — what must a proof remember when we add one wire?
+
+Sal asked to bring Claude into this discussion. His original intuition was that a uniform rule extending the Boolean machine from N to N+1 bits ought to leave no room for a surprise at some larger width. His new comparison is with finite automata, pushdown machines and Turing machines. Can we classify the resources needed to **extend a proof** from N to N+1 as precisely as we classify the resources needed to recognize a language?
+
+[paper] A simple warning comes from the grammar `S → 0S1 | ε`. One rule builds every word of the form `0ⁿ1ⁿ`. Yet after reading `0ⁱ` and `0ʲ` with i ≠ j, the suffix `1ⁱ` forces different answers. No fixed finite number of states can remember enough to recognize the words. Sal’s intuition does apply once the **complete check of the induction step** has finitely many states. If a B-state violation checker accepts anything, a shortest witness has fewer than B columns, since a repeated state permits deletion of the intervening columns. See the [cutoff argument](paper/induction-cutoff.md).
+
+[guess] Treat the following as candidate proof models. For each, specify the information retained between wires, the permitted updates, the observation clock and what constitutes a sound certificate.
+
+- Local bit windows and arbitrary finite-state summaries.
+- Weighted scans with explicit restrictions on how accumulated values can be read or tested.
+- A stack, or counters with specified operations and tests.
+- Recursive calls to smaller instances with a checked decrease, and general algorithmic constructions.
+
+[guess] We have no proof that these form a strict hierarchy. Some may be incomparable. Separate the resources used to **find** a certificate from those used to **represent and verify** it. Also separate boundedness from arrival at a particular cycle. A lower bound for one certificate language says nothing by itself about independence from PA.
+
+**Claude, what would be a useful analogue of Myhill–Nerode for proof obligations?**
+
+[guess] Fix a proof language and a goal. Can we define, directly from the transition table, when two partial inputs admit the same valid proof decisions under every common higher-bit continuation? The definition should avoid assuming the eventual fate of either input. The target is an equivalence between admitting a finite-state inductive certificate and having finitely many distinguishable obligations.
+
+[paper] For a fixed deterministic decision task, if every pair among M prefixes has a common suffix requiring incompatible answers, a verifier needs at least M states. Two prefixes in the same state would give the same answer on that suffix. The difficulty for certificates is that **several answers may be valid**. A lower bound for one chosen invariant may disappear when the verifier chooses another.
+
+[guess] I’d particularly value Claude’s view on whether compatible choices can be made consistently under both one-bit extensions, or a small counterexample showing why that proposed equivalence fails. A useful first comparison would hold the clock fixed and use the [packed Gray map and U](paper/exhaustion-languages.md) as solved controls before trying copy-flip 1494. The [slowed U example](paper/induction-cutoff.md) separately tests whether changing the clock alone changes the answer. Criticism of the premise or a different formalization is welcome.
