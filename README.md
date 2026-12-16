@@ -64,6 +64,8 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 
 **[How much of the future survives the last input bit?](paper/exhaustion-languages.md)** After $s\ge2$ odd ticks by exhaustion, shortcut Collatz has $3^{s-1}$ possible states and the alternative five-state map has $2^{s-2}$. [Lean checks the exact alternative image](SmallMachineUImageWords.lean) and the [Collatz word realization](BooleanExhaustionWords.lean). Both Collatz and the packed Gray map admit every next $h$-bit parity word for $s\ge h+2$. Yet every packed input greater than one loses width by exhaustion. The note derives the counts for growing observation lengths. Run `python3 -B claude-machines/audit_exhaustion.py` for the checks.
 
+**[What can the low bits do to unknown high bits?](paper/prefix-control.md)** Varying the low block selects exactly $2^{2h-2}$ operations on $h\ge3$ higher bits when the block has been consumed. The least common block length is $2^{h-2}+\Theta(h)$. Reading just parity after $d\ge2$ additional ticks gives exactly $4^d$ distinct truth tables on the next $d+1$ bits. [Lean checks the cost bounds](CollatzPrefixControl.lean) and [the delayed output characterization](CollatzDelayedControl.lean). The note compares the Gray map and a single tape head, with explicit limits on the clock comparison. Run `python3 -B CollatzPrefixControl.py` for finite tests.
+
 **[When does checking small widths suffice?](paper/induction-cutoff.md)** A finite-state induction over the wires gives a computable cutoff for its own proof obligations. A family of finite forward-closed sets recognized by a synchronized $q$-state automaton allows at most $2q-2$ extra bits after entry. The alternative five-state rule admits this kind of bound by exhaustion. Collatz defeats every such fixed checker even with a fixed extra delay. The earlier record estimate extends this obstruction through eight times the width. Slowing the alternative by a factor of two separates two entry deadlines. These are paper deductions using the Lean results above.
 
 **Moving the carry switch.** Use shortcut Collatz below bit $k$ and the alternative rule from bit $k$ upward. For $k=9+23j$, [Lean proves](SmallMachineSwitch.lean) that the resulting machine has a [seven-cycle with one altered step](paper/five-state-switch.md). The cutoff can be chosen so that the machine reproduces every Collatz trajectory in any prescribed finite range of seeds and times. Counting up to the switch uses extra states.
@@ -766,6 +768,11 @@ One explicit binary suffix in each row forces a balanced meeting with a smaller 
 | [CollatzAdaptiveSeparation.lean](CollatzAdaptiveSeparation.lean) | Calculates the exact power of two in the difference of two diagonal sums of four seeds. |
 | [CollatzAdaptiveBranch.lean](CollatzAdaptiveBranch.lean) | Constructs an infinite branch, characterizes the visited nodes, and proves that all positive width misses are visited. |
 | [CollatzAdaptiveMemory.lean](CollatzAdaptiveMemory.lean) | Distinguishes every pair of live prefixes by a bounded common extension and exhibits exponentially many necessary states. |
+| [CollatzControlInverse.lean](CollatzControlInverse.lean) | Constructs a preimage with $m$ odd ticks in at most $4m$ steps for a positive target prime to three. |
+| [CollatzControlOrder.lean](CollatzControlOrder.lean) | Identifies exactly when two powers of three agree on $h\ge3$ low bits. |
+| [CollatzPrefixControl.lean](CollatzPrefixControl.lean) | Bounds the length of a low word selecting an affine operation on every possible high word at once. |
+| [CollatzControlSymmetry.lean](CollatzControlSymmetry.lean) | Proves that a Boolean function flipping at half its period has no nonidentity affine symmetry with slope a power of three. |
+| [CollatzDelayedControl.lean](CollatzDelayedControl.lean) | Encodes, distinguishes and realizes the parity response functions after a fixed extra delay. |
 | [CollatzDigitEnvelope.lean](CollatzDigitEnvelope.lean) | Proves the sharp bound $T^k(a)+1\leq 3^s$ for $a<2^k$ with $s$ odd steps. Develops quotient bounds and width-extension cutoffs. |
 | [CollatzWidthGrowth.lean](CollatzWidthGrowth.lean) | Counts parity weights and bounds the image of the $5m$-bit range. Derives width escape and polynomial-growth repetition bounds. |
 | [CollatzOddMersenneBasics.lean](CollatzOddMersenneBasics.lean) | Proves exact early steps for odd-exponent Mersenne starts and a smaller-ancestor construction for exponents congruent to $5$ modulo $6$. |
@@ -847,6 +854,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     CollatzMersenneReentry CollatzNineOddCircuit CollatzReentryCofactor CollatzReentryWitness \
     CollatzReentryDensity CollatzDensityWindows CollatzDensityDiscrepancy CollatzDensityQuartet CollatzDensityGuards \
     CollatzCoefficient CollatzDigitEnvelope BooleanExhaustion BooleanExhaustionWords CollatzGrowingCompanions CollatzMergerSignature CollatzOddMersenneBasics \
+    CollatzControlInverse CollatzControlOrder CollatzPrefixControl CollatzControlSymmetry CollatzDelayedControl \
     CollatzCompanionExclusions CollatzParityExclusion \
     CollatzMersenneGapTwo CollatzMersenneObstacle CollatzMersenneRigidity \
     CollatzMersenneClockGap CollatzMersenneOddBudget CollatzVisitBudget CollatzSecondBlock \

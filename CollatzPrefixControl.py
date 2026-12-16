@@ -101,6 +101,12 @@ def delayed(d):
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError("Run without -O so the checks execute.")
+    # The four program wires, read low first, are 1,1,1,0.
+    example = [run(T, 7 + (z << 4), 4) for z in range(8)]
+    assert example == [13+27*z for z in range(8)]
+    print("Low four bits 0111, outputs mod 8:", [x % 8 for x in example])
     print("h    T bounds    T minimum    G minimum")
     for h in range(3, 6):
         t, m, period = bounds(h)
@@ -113,7 +119,7 @@ def main():
             for step, k, size in [(T, t_min, 16), (G, g_min, 32)]:
                 assert len(signatures(step, h, k-1)) < size
                 assert len(signatures(step, h, k)) == size
-    print("Program construction checked for every exponent class, offset and datum")
+    print("Checking every exponent class, offset and datum at these widths")
     for h in range(3, 8):
         H = 1 << h
         for t in range(H//4):
@@ -134,8 +140,6 @@ def main():
         size = delayed(d)
         assert size == 4**d
         print(f"d={d}: {size:,} different parity truth tables")
-    p, k = program(3, 1, 5)
-    print("Example p, k, outputs:", p, k, [run(T, p+(z << k), k) % 8 for z in range(8)])
 
 
 if __name__ == "__main__":
