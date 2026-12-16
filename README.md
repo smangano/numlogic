@@ -62,6 +62,8 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 
 **The alternative five-state map converges.** [Lean proves](SmallMachineUConvergence.lean) that every positive $n$-bit input reaches 1 within $n(n+2)-1$ ticks, the orbit never exceeds $2n$ bits, and the only positive cycle is $1\leftrightarrow2$. The [proof with an example](paper/five-state-convergence.md) follows the original top wire for $n-1$ ticks. At that point every odd-indexed bit is zero, and packing the remaining wires reduces pairs of ticks to Gray encoding or halving. [Mersenne inputs attain the width bound](SmallMachineUMersenne.lean). A [separate paper argument](paper/five-state-time.md) improves the time bound to $O(n^{3/2})$. [Shortcut Collatz fails the same wire test](SmallMachineUComparison.lean) at seed 9 and remains open. Run `python3 -B claude-machines/audit_alternative.py` for a clean build, axiom check and independent examples.
 
+**[How much of the future survives the last input bit?](paper/exhaustion-languages.md)** After $s\ge2$ odd ticks by exhaustion, shortcut Collatz has $3^{s-1}$ possible states and the alternative five-state map has $2^{s-2}$. [Lean checks the exact alternative image](SmallMachineUImageWords.lean) and the [Collatz word realization](BooleanExhaustionWords.lean). Both Collatz and the packed Gray map admit every next $h$-bit parity word for $s\ge h+2$. Yet every packed input greater than one loses width by exhaustion. The note derives the counts for growing observation lengths. Run `python3 -B claude-machines/audit_exhaustion.py` for the checks.
+
 **Moving the carry switch.** Use shortcut Collatz below bit $k$ and the alternative rule from bit $k$ upward. For $k=9+23j$, [Lean proves](SmallMachineSwitch.lean) that the resulting machine has a [seven-cycle with one altered step](paper/five-state-switch.md). The cutoff can be chosen so that the machine reproduces every Collatz trajectory in any prescribed finite range of seeds and times. Counting up to the switch uses extra states.
 
 **Which rational cycles lift?** [The classification](paper/switch-classification.md) gives all successful switch positions and integer seeds for any periodic parity word. [Lean verifies the finite test](SmallMachineDecision.lean) and [the exact answer for the seven-cycle](SmallMachineShort.lean). A [separate paper proof](paper/switch-family.md) constructs cycles of unbounded least period at the single switch position 5 and transfers them to infinitely many higher positions. Try `python3 -B claude-machines/switch_cycles.py --rational 73/47 --full` or run `python3 -B claude-machines/audit_switch.py` for the audit.
@@ -837,11 +839,12 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineSilentCharge SmallMachineForkCost SmallMachineSparseFork \
     SmallMachineLaunch133 SmallMachineOverdraft SmallMachineReverse \
     SmallMachineUConvergence SmallMachineUDeadline SmallMachineUMersenne SmallMachineUComparison \
+    SmallMachineUImage SmallMachineUImageUpper SmallMachineUImageLower SmallMachineUImageWords \
     CollatzDescent CollatzGrayGaps CollatzRunDescent CollatzBlockHandoff \
     CollatzBlockHandoffBudget CollatzBucketBounds CollatzCoalescence \
     CollatzMersenneReentry CollatzNineOddCircuit CollatzReentryCofactor CollatzReentryWitness \
     CollatzReentryDensity CollatzDensityWindows CollatzDensityDiscrepancy CollatzDensityQuartet CollatzDensityGuards \
-    CollatzCoefficient CollatzDigitEnvelope BooleanExhaustion CollatzGrowingCompanions CollatzMergerSignature CollatzOddMersenneBasics \
+    CollatzCoefficient CollatzDigitEnvelope BooleanExhaustion BooleanExhaustionWords CollatzGrowingCompanions CollatzMergerSignature CollatzOddMersenneBasics \
     CollatzCompanionExclusions CollatzParityExclusion \
     CollatzMersenneGapTwo CollatzMersenneObstacle CollatzMersenneRigidity \
     CollatzMersenneClockGap CollatzMersenneOddBudget CollatzVisitBudget CollatzSecondBlock \
