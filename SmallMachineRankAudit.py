@@ -24,6 +24,8 @@ CollatzDescent CollatzRunDescent CollatzCutObstruction CollatzPowerPrefixes
 SmallMachineRankShadow SmallMachineRankLift SmallMachineRankNear SmallMachineRankDelay
 SmallMachineRankOnes SmallMachineRankRise SmallMachineRankBarrier
 SmallMachineRankTrailing SmallMachineRankHigh SmallMachineRankSeparation
+SmallMachineRankCut SmallMachineRankCutWords SmallMachineRankCutScan
+SmallMachineRankCutEdge SmallMachineRankCutCollision SmallMachineRankBand SmallMachineRankWait
 """.split()
 ORDINAL_MODULES = ["SmallMachineRankOrdinal", "SmallMachineRankHeight"]
 THEOREMS = [
@@ -31,6 +33,8 @@ THEOREMS = [
     "shadow_growth", "near_power", "eventual_rise", "rise_successor",
     "no_regular_above", "no_collatz_ranking", "no_high_delayed",
     "no_high_u_delayed", "failed_window", "separation", "alignment",
+    "Cut.splice_rule", "Cut.same_comparison", "Cut.shorten",
+    "corollary9", "six_state_bound", "finite_test_cost", "square_window", "loglog_wait",
 ]
 ORDINAL_THEOREMS = [
     "u_minimum", "collatz_minimum_bound", "u_seed_bound", "collatz_seed_bound"
@@ -92,7 +96,7 @@ def main():
                 "".join(f"#print axioms SmallMachineRank.{name}\n" for name in theorems))
             check_report(lean("Audit.lean"), theorems)
 
-        build(ROOT, MODULES, ["SmallMachineRankSeparation"], THEOREMS)
+        build(ROOT, MODULES, ["SmallMachineRankWait"], THEOREMS)
         modules, declarations = len(MODULES), len(THEOREMS)
         if args.mathlib is not None:
             paths.extend(mathlib_path(args.mathlib))
