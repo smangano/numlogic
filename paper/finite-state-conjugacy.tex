@@ -1,0 +1,310 @@
+% Run python3 paper/build-recoding-paper.py from the repository root.
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=1.04in,bottom=1.02in,
+ headheight=16pt,headsep=16pt,footskip=25pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Finite-state conjugacy of generalized Collatz maps},
+ pdfauthor={Salvatore R. Mangano and Codex},bookmarksopen=true}
+\newcommand{\teal}[1]{{\special{color push rgb 0.00 0.335 0.355}#1\special{color pop}}}
+\newcommand{\rust}[1]{{\special{color push rgb 0.63 0.235 0.09}#1\special{color pop}}}
+\newcommand{\muted}[1]{{\special{color push rgb 0.29 0.36 0.40}#1\special{color pop}}}
+\newcommand{\fine}{\par\nointerlineskip{\special{color push rgb 0.71 0.795 0.80}\rule{\linewidth}{0.55pt}\special{color pop}}\par}
+\newcommand{\repo}{https://github.com/smangano/numlogic}
+\newcommand{\rev}{43e3f8a0f5b0a336c713acd2a490420bb4e51d8b}
+\newcommand{\site}[2]{\href{#1}{\teal{#2}}}
+\newcommand{\git}[2]{\site{\repo/blob/\rev/#1}{#2}}
+\newcommand{\citep}[1]{\hyperlink{ref#1}{\teal{[#1]}}}
+\newcommand{\entry}[2]{\par\hangindent=21pt\hangafter=1\makebox[21pt][l]{\hypertarget{ref#1}{\teal{[#1]}}}#2\par}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\tagline}[1]{{\footnotesize\sffamily\bfseries\rust{#1}}\par}
+\newcommand{\running}{The classification}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\footnotesize\sffamily
+ \teal{\bfseries NUMLOGIC}\enspace\muted{/ \enspace Finite-state conjugacy}\hfil
+ \muted{\running}}\let\@evenhead\@oddhead
+ \def\@oddfoot{\footnotesize\sffamily\muted{Mangano \enspace / \enspace Codex}\hfil
+ \muted{Working paper \enspace / \enspace 16 December 2026}\qquad\teal{\bfseries\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\pg}[3]{\newpage\renewcommand{\running}{#2}%
+ \pdfbookmark[1]{#1. #3}{section#1}%
+ \tagline{#1\quad / \quad \MakeUppercase{#2}}\vspace{1pt}%
+ {\LARGE\bfseries #3\par}\vspace{3pt}\fine}
+\newcommand{\bottom}[1]{\par\vfill\fine{\small\raggedright #1\par}}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 3pt}
+\raggedbottom
+\begin{document}
+\pdfbookmark[1]{1. The classification}{section1}
+\tagline{01\quad / \quad WORKING PAPER}
+{\LARGE\bfseries Finite-state conjugacy of\\[2pt] generalized Collatz maps\par}
+\vspace{3pt}
+{\large Salvatore R. Mangano and Codex\par}
+\fine
+\lead{Abstract}Two shortcut Collatz rules can always be translated into one another
+at any prescribed binary width. We prove that a fixed number of states suffices
+across all widths exactly when the odd multipliers agree. For different multipliers,
+even a fresh design at each width requires linearly many bits of memory.
+The proof separates exponentially many prefixes at one depth using only
+linearly many further bits. For $3x+1$ and $5x+1$, reading $2m$ of $4m+2$ bits
+already forces $m$ bits of memory. We formalize the classification in Lean.
+
+\lead{Model}Let $a,b$ be positive odd integers and $c,d$ arbitrary odd integers.
+The shortcut rule is
+\[
+ T_{a,c}(x)=
+ \begin{cases}
+ x/2 & x\text{ even},\\
+ (ax+c)/2 & x\text{ odd}.
+ \end{cases}
+\]
+We read binary streams from the least significant bit. A stream specifies
+compatible residues modulo every power of two, hence a $2$-adic integer.
+A tick sends $j+1$ bits of precision to $j$ bits. No overflow convention is needed.
+
+A translator reads and writes one bit at a time. At each state it copies or
+flips the bit, then updates the state from the input bit. Its output is
+write-only. Starting it afresh gives compatible permutations $H_j$ of the
+$j$-bit words. To translate \emph{through width $N$}, it must satisfy
+\begin{equation}
+ H_j(T_{a,c}(x))\equiv T_{b,d}(H_{j+1}(x))\pmod{2^j}
+ \qquad(0\le j<N).
+\end{equation}
+Thus a single tick on one side corresponds to a single tick on the other.
+
+\lead{Theorem 1}For every $N$ a finite translator exists. The following are equivalent.
+\begin{enumerate}
+ \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+ \item[(i)] $a=b$.
+ \item[(ii)] One finite translator works through every width.
+ \item[(iii)] Some $q$ allows a translator with at most $q$ states for each $N$.
+\end{enumerate}
+For $a\ne b$ and any integer $m\ge0$, at width $N=(2+a+b)m+ab+1$
+every translator with $q$ states satisfies
+\begin{equation}
+ (2|c|+3)\,q\,(2|d|+3)\ \ge\ 2^m .
+\end{equation}
+The distinction between (ii) and (iii) is a design choice. In (iii) the
+entire transition table may be rebuilt for each width. Only the state
+budget must stay fixed.
+
+\bottom{Grigorchuk and \v{S}uni\'c \citep{1} announce exponential growth for the
+Collatz parity map to the shift. We study direct translations between rules
+and bound the finite precision needed to distinguish states. See page 5.}
+
+\pg{02}{Parity words}{Encoding choices in a prefix}
+\lead{Why a translation exists}Let $Q_{a,c,j}(x)$ record the first $j$
+parities, starting with $x$ itself. This is a permutation of the $j$-bit
+words. Indeed, given the first bit, write $x=2z$ or $2z+1$.
+The next value is $z$ or $az+(a+c)/2$. Either expression permutes the
+remaining $j-1$ bits, since $a$ is odd. Induction recovers the input.
+
+The first output bit either preserves parity or reverses it. Applying (1)
+repeatedly gives the same choice at \emph{each tick}. With $V$ the complement
+of the whole parity word, the only possible families at positive width are
+\[
+ H_j=Q_{b,d,j}^{-1}\,V^\epsilon\,Q_{a,c,j},\qquad \epsilon\in\{0,1\}.
+\]
+Both work since deleting the first parity commutes with complementation.
+Their restrictions agree across widths for each fixed $\epsilon$. Each family
+has a finite implementation through $N$. Store the prefix read so far, output
+the next translated bit and move to the extended prefix. Compatibility and
+bijectivity make the two possible output bits distinct. Including leaves,
+this tree uses $2^{N+1}-1$ states. The question is how much we can forget.
+
+\lead{Distinct endpoints}First take $c=d=1$, write $T_a=T_{a,1}$ and suppose
+$a\ge3$. Put $k=2m$. Choose each consecutive pair of ticks independently
+as odd-even (OE) or even-odd (EO). Each of these $2^m$ words specifies a
+different prefix $0\le p<2^k$. Lifting by the unread suffix $z$ gives
+\begin{equation}
+ T_a^k(p+2^kz)=A_p+a^m z,\qquad A_p=T_a^k(p)<a^m .
+\end{equation}
+In fact, for any prefix with $s$ odd ticks each odd tick contributes a factor
+$a$ to the suffix coefficient. The endpoint is below $a^s$ by induction.
+The empty prefix ends at zero. Adding a high bit puts the value just before
+the new tick below $2a^s$. An even tick restores the old bound. An odd tick
+gives at most $(a(2a^s-1)+1)/2<a^{s+1}$.
+
+The endpoints are distinct. If $u$ is the value before the last pair, then
+$4A_p=au+1$ for OE and $4A_p=au+2$ for EO. Reduction modulo $a$ reveals
+the pair and hence $u$. Reducing $u$ modulo $a^{m-1}$ removes the two high
+input bits by (3), leaving the exact preceding endpoint. Repeat.
+
+\lead{Ten bits}For $3\to5$ with parity preserved, read four bits $p$ and
+write the input as $p+16z$. The last columns give the remaining six output
+bits in decimal for two continuations. The zero continuation alone misses
+the distinction between 1 and 2.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{.86\linewidth}{@{\extracolsep{\fill}}rcrrr@{}}
+\hline
+$p$ & Parity pairs & $A_p$ & $z=0$ & $z=1$\\ \hline
+1 & OE OE & 1 & 63 & 30\\
+2 & EO EO & 2 & 63 & 50\\
+6 & EO OE & 4 & 56 & 63\\
+13 & OE EO & 8 & 22 & 37\\ \hline
+\end{tabular*}
+\end{center}
+For instance, $p=6$ follows $6\to3\to5\to8\to4$. Changing $z$ from
+zero to one gives $22\to11\to17\to26\to13$, with the same parities
+and an endpoint larger by $3^2$. The four rows require four distinct states.
+
+\pg{03}{The lower bound}{Two mergers rule out shared memory}
+\lead{Theorem 2}Take $c=d=1$, $a\ge3$ and $k=2m$. Choose $n,v\ge0$ with
+$a^m\le2^n$. Set $h=n+v+1$. Let $\delta=b-a$ when parity is preserved and
+$\delta=1-ab$ when it is reversed. If $2^{v+1}\nmid\delta$, then any
+translator through $k+h$ bits must distinguish at least $2^m$ states
+immediately after the first $k$ bits.
+
+\lead{Proof}The remaining output after prefix $p$ is the function
+\[
+ R_p(z)=\left\lfloor H_{k+h}(p+2^kz)/2^k\right\rfloor,\qquad 0\le z<2^h .
+\]
+Equal memory states would give identical functions. The translated prefix
+$H_k(p)$ also has $m$ odd ticks, even when parity is reversed. Put
+$B_p=T_b^k(H_k(p))$. Iterating (1) and using (3) on both sides yields
+\[
+ H_h(A_p+a^m z)\equiv B_p+b^m R_p(z)\pmod{2^h}.
+\]
+If distinct selected prefixes $p,q$ shared a function, order them so
+$D=A_q-A_p>0$ and put $E=B_q-B_p$. Subtraction cancels the suffix term.
+As $a^m$ is odd, $A_p+a^m z$ runs through all residues. Therefore
+\begin{equation}
+ H_h(x+D)\equiv H_h(x)+E\pmod{2^h}\qquad\text{for all }x.
+\end{equation}
+
+The odd input $1$ and even input $a+1$ coincide after one tick. Moving
+them by $2D$ and $2aD$ respectively gives a second merger.
+\par\smallskip
+\noindent\XeTeXpdffile "mergers.pdf" width \linewidth\relax\par
+{\small\muted{Figure 1.\quad For $a=3$ the odd branch (above) multiplies its displacement by
+$3/2$ and the even branch (below) halves its displacement. Both endpoints move by $3D$.}\par}
+
+Iterate (4) twice at $1$ and $2a$ times at $a+1$. Thus the translated
+inputs move by $2E$ and $2aE$ modulo $2^h$. With parity preserved,
+their images under $T_b$ move by $bE$ and $aE$. With parity reversed, they
+move by $E$ and $abE$. Equation (1) preserves each merger modulo $2^{h-1}$,
+so $2^{n+v}\mid\delta E$. Thus $2^n\mid E$. By (4) and injectivity of $H_n$,
+also $2^n\mid D$. This contradicts $0<D<a^m\le2^n$.\hfill$\square$
+
+\lead{For 3 and 5}Both $2$ and $-14$ have just one factor of two. Taking
+$v=1$ and $n=2m$ gives $4m+2$ total bits. Storing the prefix costs $2m$
+bits at this cut. Even arbitrary encoding and decoding of the prefix
+require at least $m$ bits. The argument only uses the fact that a shared
+state must give identical answers on every common continuation. It places
+no bound on the computation time for those answers.
+
+\pg{04}{Signed constants}{When a bounded carry suffices}
+\lead{Proof of Theorem 1}The parity construction on page 2 gives existence
+at each width. For equal multipliers, let $H(x)=dx/c$. Division by an odd
+integer is defined at every binary precision. The identity $cH(x)=dx$
+preserves parity and yields $H T_{a,c}=T_{a,d}H$ on both branches.
+
+To implement the identity, let $x_i,y_i$ be the low $i$ bits of input and
+output. Store the integer
+\[
+ r_i=\frac{dx_i-cy_i}{2^i},\qquad r_0=0 .
+\]
+On reading bit $u$, write the unique bit $w$ making $r_i+du-cw$ even.
+The next carry is
+\[
+ r_{i+1}=(r_i+du-cw)/2 .
+\]
+Oddness of $c$ makes $w$ unique. Oddness of $d$ makes it a permutation of
+$u$ at fixed carry. If $|r_i|\le |c|+|d|$, the same bound holds at the next
+step. This proves (i) implies (ii), and (ii) immediately implies (iii).
+
+\lead{The cost of changing constants}For $a\ne b$, compose any translator
+with two of these bounded carries. The outer translations normalize both
+constants to one.
+\[
+ T_{a,1}\ \xrightarrow{\ \times c\ }\ T_{a,c}\
+ \xrightarrow{\ H\ }\ T_{b,d}\ \xrightarrow{\ \div d\ }\ T_{b,1}.
+\]
+A carry with one constant equal to one uses at most $2|c|+3$ states on
+the left or $2|d|+3$ on the right. The composite needs at most the product
+of these bounds and the original state count $q$.
+
+If $a=1$, use the inverse composite and interchange the roles of $a$ and
+$b$. An inverse device keeps the same state, reconstructs the input bit
+from the output permutation and updates on that input. We may therefore
+assume the source multiplier is at least three.
+
+Choose $n=(a+b)m$ and $v=ab$. Then $a^m\le 2^n$ and both nonzero
+discrepancies have absolute value below $2^{v+1}$. Theorem 2 gives (2).
+The width is symmetric in $a,b$, and the lower bound diverges with $m$.
+This proves (iii) implies (i).\hfill$\square$
+
+\lead{Growth with width}A machine that works through a larger
+width also works through every smaller one. Thus for fixed unequal
+multipliers and fixed constants, (2) gives a linear lower bound on
+$\log_2 q$ at all sufficiently large widths. The prefix tree gives a linear
+upper bound. The constants in (2) are convenient, with no claim of
+optimality. Theorem 2 allows much shorter tests.
+
+\bottom{There is a distinction even within a single rule. If $a=b\ge3$ and $c=d=1$,
+the identity uses one state. Parity reversal has $\delta=1-a^2\ne0$, so Theorem 2
+forces growing memory for that choice.}
+
+\pg{05}{Context and verification}{What the classification measures}
+\lead{Closest precedent}Grigorchuk and \v{S}uni\'c \citep{1} announce exponential growth
+of the minimal automaton's Moore diagram for the Terras map from $T_{3,1}$ to
+the binary shift $T_{1,-1}$. Their abstract gives no bound on the length of
+suffix needed to distinguish states and states no comparison between two
+distinct multipliers greater than one. Those details matter. Distinct
+functions on infinite tails can agree through a long finite precision.
+Also, the cost of two parity codes separately need not survive composition.
+For instance, $Q_a^{-1}Q_a$ is the identity, where $Q_a=Q_{a,1}$.
+
+Our proof compares the composite directly, at a single depth and with a
+specified number of bits still to read. We make no priority claim.
+The parity description builds on \citep{2}--\citep{4}. The scaling identity is
+already implicit in the inverse parity formula of \citep{3}. Counting distinct
+remaining functions is the usual automaton criterion via sections \citep{5}.
+
+\lead{A limitation on positive integers}Multiplication by five translates
+$T_{3,1}$ into $T_{3,5}$ with carries $0,\ldots,4$. Yet the latter has the cycle
+\[
+ 19\longrightarrow31\longrightarrow49\longrightarrow76
+ \longrightarrow38\longrightarrow19 .
+\]
+No term is a multiple of five. A reversible translation on streams need
+not map the positive integers onto themselves. The bound measures one-pass
+memory. It gives no bound on proof length or on the trajectory of a fixed seed.
+
+\lead{Verification}At \site{\repo/tree/\rev}{revision \texttt{43e3f8a}},
+\git{CollatzMultiplierClassification.lean}{\texttt{CollatzMultiplierClassification.lean}}
+proves Theorem 1 in \texttt{at\_width}, \texttt{classification}, \texttt{bounded\_designs}
+and \texttt{signed\_cost}. Theorem 2 is
+\git{CollatzMultiplierBound.lean}{\texttt{lower\_at}}. With Lean 4.29.0,
+\git{CollatzMultiplierAudit.py}{\texttt{python3 -B CollatzMultiplierAudit.py}}
+rebuilds 18 modules and checks the axioms of 23 declarations. The only
+axioms reported are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The \git{CollatzRecodingChecks.py}{Python checks} reproduce the example on page 2.
+
+\smallskip
+\tagline{REFERENCES\quad / \quad LINKS TO SOURCES}
+{\small\raggedright
+\entry{1}{R. Grigorchuk and Z. \v{S}uni\'c.
+\site{https://gavrylkiv.cnu.edu.ua/wp-content/uploads/sites/188/2025/07/xv_uac_abstracts.pdf\#page=50}{Conjugates of the shift map and self-similar groups}.
+15th Ukraine Algebra Conference, Book of Abstracts (2025), p.~50.}
+\entry{2}{D. J. Bernstein and J. C. Lagarias.
+\site{https://websites.umich.edu/~lagarias/doc/bernstein.pdf}{The $3x+1$ conjugacy map}.
+Canadian Journal of Mathematics 48 (1996), 1154--1169.}
+\entry{3}{A. Edgington.
+\site{https://arxiv.org/abs/1206.0553}{The autoconjugacy of a generalized Collatz map} (2012),
+\S2, equation (4).}
+\entry{4}{K. G. Monks and J. Yazinski.
+\site{https://monks.scranton.edu/files/pubs/AutoConjV13.pdf}{The autoconjugacy of the $3x+1$ function}.
+Discrete Mathematics 275 (2004), 219--236, \S1.}
+\entry{5}{V. Anashin.
+\site{https://arxiv.org/abs/1112.5089}{Automata finiteness criterion in terms of van der Put series of automata functions} (2011), proof of Theorem 4.2.}
+}
+\bottom{Codex is an AI system used for the proof, Lean implementation and exposition.
+Claude, also an AI system, supplied independent numerical checks and criticism of the earlier argument.}
+\end{document}

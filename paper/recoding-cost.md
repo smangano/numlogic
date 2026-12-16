@@ -1,5 +1,7 @@
 # The memory cost of translating one Collatz machine into another
 
+[Five-page working paper with the general proof](../output/pdf/finite-state-conjugacy.pdf)
+
 Can the same small device translate between two machines at every
 binary width? We ask the device to read from the low end, write one
 output bit per input bit, and translate one tick into one tick. The
@@ -294,6 +296,17 @@ alone would fail.
 
 ## Prior work and reproduction
 
+The closest precedent I found is [Grigorchuk and Šunić, *Conjugates of the
+shift map and self-similar groups*, p. 50](https://gavrylkiv.cnu.edu.ua/wp-content/uploads/sites/188/2025/07/xv_uac_abstracts.pdf#page=50).
+Their 2025 conference abstract announces exponential growth of the Moore
+diagram of the minimal automaton for the Terras parity map from $T_{3,1}$
+to the shift $T_{1,-1}$. We make no claim of priority for this growth.
+The abstract does not specify the number of additional bits needed to
+distinguish the states or compare two distinct multipliers greater than one.
+Knowing that two parity maps separately require many states does not settle
+the cost of their composition with one inverted. The maps can cancel,
+as in $Q_a^{-1}Q_a$. The merger argument tests the composite itself.
+
 [Bernstein and Lagarias](https://websites.umich.edu/~lagarias/doc/bernstein.pdf)
 develop the 2-adic conjugacy and its finite permutations.
 [Monks and Yazinski](https://monks.scranton.edu/files/pubs/AutoConjV13.pdf)
@@ -327,3 +340,7 @@ python3 -B CollatzMultiplierAudit.py
 python3 -B CollatzRecodingChecks.py
 python3 -B claude-review/checks/recoding_cost_nulls.py
 ~~~
+
+To rebuild the [paper](finite-state-conjugacy.tex) with its merger diagram,
+install Tectonic and Python's ReportLab and run
+`python3 -B paper/build-recoding-paper.py` from the repository root.
