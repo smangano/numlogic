@@ -26,6 +26,8 @@ SmallMachineRankOnes SmallMachineRankRise SmallMachineRankBarrier
 SmallMachineRankTrailing SmallMachineRankHigh SmallMachineRankSeparation
 SmallMachineRankCut SmallMachineRankCutWords SmallMachineRankCutScan
 SmallMachineRankCutEdge SmallMachineRankCutCollision SmallMachineRankBand SmallMachineRankWait
+SmallMachineRankZeros SmallMachineRankMinusLift SmallMachineRankMinusRise
+SmallMachineRankMinusBarrier SmallMachineRankMinusHigh SmallMachineRankMinus
 """.split()
 ORDINAL_MODULES = ["SmallMachineRankOrdinal", "SmallMachineRankHeight"]
 THEOREMS = [
@@ -35,6 +37,10 @@ THEOREMS = [
     "no_high_u_delayed", "failed_window", "separation", "alignment",
     "Cut.splice_rule", "Cut.same_comparison", "Cut.shorten",
     "corollary9", "six_state_bound", "finite_test_cost", "square_window", "loglog_wait",
+    "pump_zeros", "Minus.unit", "Minus.lift", "Minus.near_power_above",
+    "Minus.eventual_rise", "Minus.overshoot", "Minus.rise_successor",
+    "Minus.no_regular_above", "Minus.pump_trailing_zeros", "Minus.no_high_delayed",
+    "Minus.failed_window", "Minus.return_bound", "Minus.failed_away_from_cycles",
 ]
 ORDINAL_THEOREMS = [
     "u_minimum", "collatz_minimum_bound", "u_seed_bound", "collatz_seed_bound"
@@ -96,7 +102,7 @@ def main():
                 "".join(f"#print axioms SmallMachineRank.{name}\n" for name in theorems))
             check_report(lean("Audit.lean"), theorems)
 
-        build(ROOT, MODULES, ["SmallMachineRankWait"], THEOREMS)
+        build(ROOT, MODULES, ["SmallMachineRankWait", "SmallMachineRankMinus"], THEOREMS)
         modules, declarations = len(MODULES), len(THEOREMS)
         if args.mathlib is not None:
             paths.extend(mathlib_path(args.mathlib))
