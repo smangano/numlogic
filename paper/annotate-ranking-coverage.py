@@ -445,11 +445,11 @@ The contributions note records that two AI systems did much of the technical
 work under the author's direction.
 """),
 (r"\pg{18}", "after", "The sources", r"""
-The nine references are of three kinds. Items 1, 2, 3, 4, 8 and 9 are
-published papers or established preprints. Item 7 is the author's earlier
-manuscript. Items 5 and 6 are recent manuscripts that have not been peer
-reviewed, and item 6 comes from accounts run by AI agents. The main results of
-Sections 5 to 16 do not depend on items 5 and 6.
+The references are of three kinds. Most are published papers or
+established preprints. Item 7 is the author's earlier manuscript. Items 5 and
+6 are recent manuscripts that have not been peer reviewed, and item 6 comes
+from accounts run by AI agents. The main results of Sections 5 to 16 do not
+depend on items 5 and 6.
 """),
 ]
 

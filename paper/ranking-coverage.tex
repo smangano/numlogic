@@ -81,7 +81,7 @@ We give an explicit family of 18 readers with 588 states in total covering
 depth $232{,}792{,}559$. Nevertheless, for any bound on the states per reader,
 there are depths with bounded gaps at which \emph{one pair escapes every
 eligible reader}. Such pairs occur above every cutoff. Their endpoints agree
-in every original bit.
+in every original bit. Transitivity is essential to this obstruction.
 
 If comparisons of unequal widths see only the widths, or also fixed windows
 at both ends, the greatest covered depth is exponential in the state budget
@@ -105,7 +105,8 @@ decrease can elude the prescribed comparisons.
 
 \bottom{\key{Scope.} These results measure the power of a proof method.
 They neither settle Collatz nor give a lower bound on the length of arbitrary
-proofs. The main finite-state theorems are verified in Lean. The sharper
+proofs. The obstruction concerns rational relations on words. Collatz enters
+through the orbit pairs that realize it. The main finite-state theorems are verified in Lean. The sharper
 unrestricted depth estimate uses a published logarithm bound outside Lean.}
 
 \pg{2}{Definitions}{What must a ranking certify?}
@@ -126,7 +127,7 @@ Inputs are the two canonical binary words, without leading zeros, scanned
 The two heads never retreat and their separation is unbounded. A path
 accepts if it ends in a final state after consuming both words. One accepting
 path suffices. This is a rational relation in the automata sense
-\refn{2}. There is no restriction to numerical scores or to computable
+\refn{10}, \refn{2}. There is no restriction to numerical scores or to computable
 ordinal labels. We count control states, including the start state.
 
 \lead{Two different tests}
@@ -152,7 +153,7 @@ cycles possible, yet even this test will fail for any fixed family.
 
 \bottom{\key{Model boundary.} Podelski and Rybalchenko \refn{1} allow
 nontransitive components. Our general independent-head theorem requires
-transitivity. The comparisons are defined on all positive inputs, including
+transitivity, so it limits a restricted form of their method. The comparisons are defined on all positive inputs, including
 pairs that are never on the same orbit.}
 
 \pg{3}{A comparison case}{One carry changes the available proof}
@@ -169,7 +170,7 @@ Continue on zero bits until the carry vanishes. For $U$ change one entry.
 \end{array}
 \]
 Both rules extend by applying the very same transition table to the next
-bit. For each rule, the first $n$ parities are in bijection with input
+bit. For finite automata and the $3x+1$ map see \refn{12}. For each rule, the first $n$ parities are in bijection with input
 residues modulo $2^n$. Consequently every finite parity pattern occurs.
 For $U$, see the \git{SmallMachineUTrace.lean}{parity lifting proof}.
 
@@ -177,7 +178,8 @@ For $U$, see the \git{SmallMachineUTrace.lean}{parity lifting proof}.
 Restrict for now to a synchronous reader aligning bits of equal place value,
 padding the shorter word with blanks. Among the strict well-founded orders
 recognized this way and satisfying $R(x,U(x))$ for every $x>1$, the minimum
-ordinal height is $\omega+\omega$ \refn{7}. Think of two consecutive
+ordinal height is $\omega+\omega$ \refn{7}. Automatic well-founded partial
+orders have height at most $\omega^\omega$ \refn{11}. Think of two consecutive
 copies of the natural numbers. Each element of the second copy stands above
 every element of the first.
 
@@ -237,7 +239,9 @@ This quantifier is why the formula uses a limit superior.
 \thm{Prior result C}{Independent heads still fail at every fixed deadline}
 For every rational ranking, fixed $B,r$ and $\eta>0$, at least $X^{1-\eta}$
 positive seeds through $X$ fail for all sufficiently large $X$. The deadline
-is fixed before $X$ grows. The fraction of failures could tend to zero.
+is fixed before $X$ grows. The fraction of failures could tend to zero. This statement is reported from
+\refn{7}. Its proof depends on the unrefereed sources \refn{5} and \refn{6}.
+Nothing in Sections 5--16 uses it.
 
 \lead{Why changing the heads changes the proof}
 For $D_x=\{x\}\cup\{y:R(x,y)\}$, transitivity gives
@@ -532,6 +536,7 @@ $2^M\le (M+1)L_M$ and $\pi(M)=O(M/\log M)$ gives
 \[
  \log(1+\sumd(Q))=\Omega(\sqrt{Q\log Q}).
 \]
+This is the scale of Landau's function, familiar from unary automata \refn{14}.
 Indeed take $M=\lfloor c\sqrt{Q\log Q}\rfloor$ with $c$ sufficiently
 small. Then $M^2/\log M=O(c^2Q)$ for large $Q$. Under a per-reader budget
 we can take $M=\lfloor Q/3\rfloor$, giving the lower bound in Theorem 1.
@@ -590,8 +595,8 @@ $L$ and now exceeds $qkL$.
 \lead{Fill the other high window}
 At the last $q$ ones on the mixed tape, both remaining tapes contain only
 ones. Among the states before those $q$ reading moves and just after the
-last, two coincide. Keep a designated reading move and shorten the return
-path by deleting cycles. The resulting loop of at most $q$ moves can be
+last, two coincide. Keep a designated reading move and shorten the path
+from its end back to its start by deleting cycles. The resulting loop of at most $q$ moves can be
 inserted $kL$ times. The mixed track now has at least $k$ high ones and
 the gain stays positive and divisible by $L$. Replacing both tracks by
 ones contradicts Lemma 3.
@@ -629,9 +634,10 @@ $(1+1/A)^{2D}\le(1-2D/A)^{-1}$ by the geometric series. With
 $s=2Dm$ and $e=D(n-m)$, condition (1) holds and $s+e\le3DAJ$.
 
 \lead{A published input}
-For $\alpha=\log 2/\log 3$, Fan, Queff\'elec and Queff\'elec
-\refn{4}, Theorem 2.1, give $\|d\alpha\|\ge c d^{-4.117}$, where the norm
-is distance to the nearest integer. Thus some integer $C\ge1$ satisfies
+For $\beta=\log 2/\log 3$, Fan, Queff\'elec and Queff\'elec
+\refn{4}, Theorem 2.1, give $\|d\beta\|\ge c d^{-4.117}$, where the norm
+is distance to the nearest integer. The exponent is due to Wu and Wang
+\refn{16}, improving Rhin \refn{15}. Thus some integer $C\ge1$ satisfies
 \[
  C d^5(d\log2-b\log3)\ge1 \quad\text{whenever } d\log2>b\log3,\ d>0.
 \]
@@ -647,7 +653,7 @@ bound claimed here for $W$ in Theorem 4.
 \lean{DepthWindow}{Construction}\enspace$\cdot$\enspace\lean{DepthLog}{Logarithmic bound}.}
 
 \pg{13}{Sharpness}{The universal run threshold is quadratic}
-Define $A(Q)$ as the least $a$ such that every actual orbit pair of the
+Define $a^\ast(Q)$ as the least $a$ such that every actual orbit pair of the
 form $(P1^j,P1^{j+e})$, $j\ge a$, $e>0$ and $L_Q\mid e$, is missed by
 all eligible readers of at most $Q$ states. Here $P$ is shared. Lemma 3
 gives the upper bound in the following result.
@@ -655,7 +661,7 @@ gives the upper bound in the following result.
 \thm{Theorem 5}{Sharp order, even on actual orbits}
 For $Q\ge300$,
 \[
-                  Q^2/100<A(Q)\le2Q^2 .
+                  Q^2/100<a^\ast(Q)\le2Q^2 .
 \]
 
 \lead{Prescribe a pattern}
@@ -745,12 +751,12 @@ $C$ and an even tick adds $2^j$. Seek a word $v$ of length $g$ with
                   C(v)=2^{g+1}-2^b-1. \tag{3}
 \]
 Appending $b+h$ even ticks gives offset $A$. Prepending $z$ odd ticks
-now gives offset $2^z A$ and time $t=z+L$, $L=g+b+h$.
+now gives offset $2^z A$ and time $t=z+\lambda$, $\lambda=g+b+h$.
 Let $p$ count the odd ticks of $v$ and put $K=3^{z+p}-2^t$.
 Whenever $K>0$ and $2^t A/K\in I$, take arbitrarily large $k$ with
-$2^{k+L}\equiv1\bmod K$ and set
+$2^{k+\lambda}\equiv1\bmod K$ and set
 \[
-             x+1=2^z A(2^{k+L}-1)/K.
+             x+1=2^z A(2^{k+\lambda}-1)/K.
 \]
 Then $x/2^k\to2^t A/K$ and substitution gives the integral endpoint
 $x+2^k A$. The parities must be correct. After a first wrong branch
@@ -788,7 +794,7 @@ The distinction can be written without asymptotic notation.
 \md(Q)<r
   &\exists\,x,\ 1\le t\le r\ \text{with }T^t x\ne x,\quad
     \forall R\ \neg R(x,T^t x),\\[3pt]
-A(Q)>a
+a^\ast(Q)>a
   &\exists\,\text{aligned orbit extension with }j\ge a,\quad
     \exists R\ R(P1^j,P1^{j+e}).
 \end{array}
@@ -800,13 +806,19 @@ open the possibility that $\md(Q)=2^{\Theta(Q)}$.
 
 \lead{What a test on individual words can show}
 A $k$-state deterministic automaton separating two words gives a ranking
-with $2k$ states. Orient its language $L$ to contain the first word alone
-of the two. Recognize $L\times\overline L$ by reading the first tape then
+with $2k$ states. Orient its language $\mathcal L$ to contain the first word alone
+of the two. Recognize $\mathcal L\times\overline{\mathcal L}$ by reading the first tape then
 the second, switching on the first bit of tape two. No two edges compose.
 Thus a common miss must resist these tests \refn{9} for $2k\le Q$.
 Every pair of Section 15 resists even the tests with $k\le Q$. Each sufficiently long run has reached a
 cycle whose length divides the increment. Theorem 5 illustrates how
 independent heads can nevertheless make use of a shared word.
+
+\lead{What is specific to Collatz}
+Lemma 3 and the caps at Levels 1 and 2 need only an orbit pair that gains
+an aligned number of bits or appends an aligned run. They hold for any map
+with such pairs. Specific to $T$ are the realization in Section 9, the timing
+in Section 12 and the constructions in Sections 13--15.
 
 \lead{Why we stopped at two runs}
 At fixed $g,b,v$ satisfying (3), one can prescribe still more bits below
@@ -877,10 +889,13 @@ The general termination framework in \refn{1} motivates our quantifiers.
 The work on asynchronous automata in \refn{2} explains the reader model.
 Comparisons on canonical numerals differ from interpretations of individual
 string-rewriting rules \refn{8}. The present paper builds on the project's
-synchronous results \refn{7}. It makes no claim of priority.
+synchronous results \refn{7}. Rational relations go back to \refn{10}.
+Synchronous orders over a unary alphabet are studied in \refn{13}, and the
+size of rankings for size-change termination in \refn{17}. Reader states
+are not a measure of formal proof length. We make no claim of priority.
 
 \Hsec{Literature}
-{\small
+{\footnotesize\raggedright\setlength{\parskip}{0.5pt}\linespread{1.02}\selectfont
 \bib{1}{A. Podelski and A. Rybalchenko.
 \site{https://lics.siglog.org/2004/PodelskiRybalchenko-TransitionInvariant.html}{Transition invariants}.
 19th Annual IEEE Symposium on Logic in Computer Science, 2004, pp. 32--41.}
@@ -912,6 +927,21 @@ Numlogic project manuscript, 2026. See also the
 \site{https://arxiv.org/abs/1103.4513}{Remarks on separating words}. 2011.
 See also A. A. Bulatov, O. Karpova, A. M. Shur and K. Startsev,
 \site{https://arxiv.org/abs/1609.03199}{Lower bounds on words separation: are there short identities in transformation semigroups?} 2016.}
+\bib{10}{C. C. Elgot and J. E. Mezei. On relations defined by generalized finite automata.
+\emph{IBM Journal of Research and Development} 9 (1965), 47--68.}
+\bib{11}{B. Khoussainov and M. Minnes. \site{https://arxiv.org/abs/0809.3425}{Model theoretic complexity of automatic structures}.
+\emph{Annals of Pure and Applied Logic} 161 (2009), 416--426.}
+\bib{12}{J. Shallit and D. Wilson. \site{https://cs.uwaterloo.ca/~shallit/Papers/wilson.pdf}{The ``$3x+1$'' problem and finite automata}.
+\emph{Bulletin of the EATCS} 46 (1992), 182--185.}
+\bib{13}{C. Choffrut. \site{https://arxiv.org/abs/2309.09566}{Synchronous orders on the set of integers}. arXiv:2309.09566, 2023.}
+\bib{14}{M. Chrobak. Finite automata and unary languages.
+\emph{Theoretical Computer Science} 47 (1986), 149--158.}
+\bib{15}{G. Rhin. Approximants de Pad\'e et mesures effectives d'irrationalit\'e.
+S\'eminaire de Th\'eorie des Nombres, Paris 1985--86, Progress in Mathematics 71, Birkh\"auser, 1987, pp. 155--164.}
+\bib{16}{Q. Wu and L. Wang. On the irrationality measure of $\log 3$.
+\emph{Journal of Number Theory} 142 (2014), 264--273.}
+\bib{17}{A. M. Ben-Amram and C. S. Lee. \site{https://arxiv.org/abs/0903.4382}{Ranking functions for size-change termination II}.
+\emph{Logical Methods in Computer Science} 5 (2009), issue 2, paper 8.}
 }
 \bottom{\key{Further project notes.}
 \git{paper/finite-ranking-cover.md}{Common misses}\enspace$\cdot$\enspace
