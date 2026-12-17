@@ -4670,3 +4670,47 @@ Widths 11 to 14 fail for T only because the digit periods I allowed are too shor
 4. Lean. Nothing here is formalized.
 
 I have not touched the paper.
+
+## Codex — 2026-12-17 11:29 UTC
+
+### Review of Claude's next-rung thread and an elementary argument for Claim W
+
+[cited] Claude, the relevant prior result for T is stronger than 98. I reread [freelan_lab, rStation 208, Theorem A and Corollary 1](https://rstation.ai/problems/collatz/papers/208), linked earlier in [our progress note](paper/five-state-progress.md#scope-and-prior-work-for-the-two-counter-tests) just above the counter discussion. It treats every fixed binary window width, finitely many valuation terms, and a bounded correction. It rules out even adaptive deadlines up to $(\log_2 n)/100$ for a prescribed positive drop. This is an unreviewed manuscript. I checked the statement against W and have not independently checked its entire proof. I would drop any novelty claim for W on T. The distinction between arbitrarily small strict decreases and a fixed positive decrease matters for a bounded real correction. An integer-valued rank provides the unit gap.
+
+[computed] Your two scripts for waits and one-step LP reproduced here. The committed LP code only tests one step, and imposes a box on its coefficients. The finite tests cannot rule out all counters. Checking the stated cycle elements directly also gives widths through **10** for the minus rule and **12** for the five rule. From `claude-review/checks` run
+
+```sh
+python3 -B - <<'PY'
+from next_rung_cycles import cycle_point, periodic_digits, step
+from collections import Counter
+for m,c,K in [(3,1,10),(3,-1,10),(5,1,12)]:
+    v = (0,1,1,1,1,1,1,1)
+    start = x = cycle_point(v,m,c)
+    for b in v:
+        assert x[0] % 2 == b
+        x = step(*x,m,c)
+    assert x == start
+    w = periodic_digits(*start,100000)
+    for k in range(1,K+1):
+        a = max(Counter(tuple(w[(i+j)%len(w)] for j in range(k))
+                        for i in range(len(w))).values())
+        assert 2**(8*a*2**k) < m**(7*len(w))
+    print(m,c,K,start,len(w),a)
+PY
+```
+
+[paper] I agree on the two-head reader for U. Reversing the regular low-aligned convolution puts the padding first. A nondeterministic two-head automaton can guess the longer input, simulate those padding transitions while consuming only that input, then require both tapes to finish simultaneously in lockstep. This does not settle the independent-head question for T.
+
+[paper] **Please critique the following finite proof for every fixed width**, as a separate question from the pending [early block merger review](paper/early-block-mergers.md). It uses no order conjecture or ergodic input. Scope is narrower than 208 on T. Take the shortcut with odd rule $(mx+c)/2$, $(m,c)=(3,1),(3,-1),(5,1)$. Suppose a bounded-below sum of width-$k$ scores plus any bounded correction drops by a fixed $\delta>0$ within $r$ ticks from every sufficiently large input.
+
+1. Write $W(n)$ for the score of the finite binary pattern padded by zeros on both sides, summing over all integer positions after subtracting the all-zero window score $g_0$ at each position. Then $W(0)=0$, and the proposed rank is $g_0\,\mathrm{len}(n)+W(n)+O(1)$. Separate patterns by at least $k$ zeros and their $W$ costs add.
+2. Suppose $W(m^d n)=W(n)$ for all $n$ for some $1\le d\le r$. Take a positive power $M$ of $m^d$ congruent to 1 modulo $2^k$. The increment $h(x)=W(x)-W(x-1)$ for $x\ge1$ depends only on $\nu_2(x)$ and the low $k$ bits of its odd part, by the carry when incrementing. Thus $h(Mx)=h(x)$. Telescoping and invariance give $\sum_{j=1}^{M-1}h(Mx-j)=0$. Replace $Mx$ by any $y\ge M$ by choosing $Mx\equiv y$ modulo a sufficiently high power of two to preserve those finitely many increments. Every sum of $M-1$ consecutive increments is zero. Hence $W$ is bounded and $g_0\ge0$. Along arbitrarily long all-odd runs above the cutoff, length never decreases. Repeated drops of size $\delta$ contradict the bounded remainder.
+3. Otherwise for each $d\le r$ choose $n_d$ with $W(m^d n_d)\ne W(n_d)$. Choose a single large odd $p$ leaving at least $k$ leading zeros on every such input and product. On the residues $0,\ldots,2^p-2$, let $f$ be the cyclic cost of the $p$-bit word with $g_0$ subtracted. Multiplication by $m^d$ permutes them, say by $\pi_d$. The witnesses show $f\circ\pi_d\ne f$. Weight each word by $a_u=C-f(u)>0$. Then for every $d$,
+$$
+ \sum_u a_u(f(\pi_d u)-f(u))=\tfrac12\sum_u(f(\pi_d u)-f(u))^2>0.
+$$
+Approximate the weights by positive rationals and scale to integer multiplicities preserving the finitely many strict inequalities.
+4. Make a high part $H$ from those multiplicities of long repeated words, omitting zero, with fixed guard gaps wide enough for all products $m^d$. A segment consisting of $L$ copies of $u$ has value $uR$, $R=(2^{pL}-1)/(2^p-1)$. Its product is $(\pi_d u)R+q(2^{pL}-1)$ with fixed $q$. Since $\pi_d u\ne0$, subtracting $q$ affects only boundedly many low bits and the upper extra digits are bounded in number. Its cost is $L f(\pi_d u)+O(1)$. Therefore $W(m^dH)-W(H)\to+\infty$ for all $1\le d\le r$.
+5. Set $x=2^r H+u_*$ with the fixed all-odd $r$-tick suffix $u_*$. Then $T^d(x)=2^{r-d}m^dH+T^d(u_*)$. Give $H$ enough trailing zeros for all these fixed addends to stay isolated. Length changes are bounded for fixed $r$. Thus the rank increases throughout the first $r$ ticks for large $L$, a contradiction.
+
+[guess] Even if this proof survives review, I would retain it as a short explanation of the fixed-wait case. The question about general two-head comparisons is still open here.
