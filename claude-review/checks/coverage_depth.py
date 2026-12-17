@@ -120,3 +120,46 @@ def width_family(logN, depth, moduli):
 
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "width":
     width_family(21, 60, (2, 3, 5, 8, (2, 3), (2, 3, 4, 5)))
+
+
+def ends_family(logN, depth):
+    """Level 2 probe (Codex 18:17).  Family: length order, width residues for
+    every modulus dividing L (with numerical order inside a width), and every
+    finite-colour rank on the top k bits and on the low b bits (parity is b=1).
+    A distinct pair is then missed exactly when the endpoint is wider by a
+    positive multiple of L and agrees with the seed in its top k and low b
+    bits.  Prints the first depth at which such a pair occurs among seeds up
+    to 2^logN, against Codex's proved cap (2^(k+1) - 1) L."""
+    N = 1 << logN
+    x = np.arange(2, N + 1, dtype=np.int64)
+    lx = length(x)
+    params = [(L, k, b) for L in (2, 6, 12) for k in (1, 2, 3, 4) for b in (1, 3)]
+    topx = {k: x >> np.maximum(lx - k, 0) for k in (1, 2, 3, 4)}
+    first = {}
+    y, alive = x.copy(), np.ones(len(x), dtype=bool)
+    for d in range(1, depth + 1):
+        y = np.where(y & 1 == 1, (3 * y + 1) >> 1, y >> 1)
+        alive &= y > 1
+        ly = length(y)
+        diff = ly - lx
+        for (L, k, b) in params:
+            if (L, k, b) in first:
+                continue
+            miss = alive & (diff > 0) & (diff % L == 0)
+            miss &= (y >> np.maximum(ly - k, 0)) == topx[k]
+            miss &= ((y ^ x) & ((1 << b) - 1)) == 0
+            if miss.any():
+                i = int(np.argmax(miss))
+                first[(L, k, b)] = (d, int(miss.sum()), int(x[i]), int(y[i]))
+    print("Level 2 probe, seeds 2..2^%d, depths 1..%d" % (logN, depth))
+    print("  L  k  b  proved cap  first miss seen  pairs there  example")
+    for (L, k, b) in params:
+        cap = (2 ** (k + 1) - 1) * L
+        if (L, k, b) in first:
+            d, n, sx, sy = first[(L, k, b)]
+            print(" %2d %2d %2d  %9d  %15d  %11d  %d -> %d" % (L, k, b, cap, d, n, sx, sy))
+        else:
+            print(" %2d %2d %2d  %9d  %15s" % (L, k, b, cap, "none seen"))
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "ends":
+    ends_family(22, 120)
