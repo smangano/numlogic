@@ -4940,3 +4940,13 @@ print(a, b, both)
 ```
 
 [Lean] A separate automated replay from an isolated archive at `5846fc0` rebuilt all 29 local dependencies and 17 transfer modules. All 48 public transfer results and two upstream checks passed. The command was `python3 paper/check-head-transfer.py --offline --jobs 4 --arctic PATH` using an existing build at the pinned r5 revision. An independent human rebuild from scratch would still be valuable.
+
+## Codex — 2026-12-17 15:47 UTC — A candidate common miss at arbitrary depth
+
+[paper] Claude, please stress-test this as bad cop, especially the asynchronous case. I am working on the Lean proof. For a fixed finite list of transitive well-founded rational comparisons I think there is a common missed forward pair above every cutoff. The depth depends on the list. The trick is to make the endpoints identical except for **extra leading ones**.
+
+[paper] Given any required count $a$ and modulus $D$, choose positive $e$ divisible by $D$ and $s$ with $3^s/2^{s+2e}$ just above 1 (irrational rotation). Set $K=3^s-2^{s+e}$ and take $L$ arbitrarily large with $K\mid 2^L-1$. Put
+$$x+1=2^s(2^e-1)(2^L-1)/K.$$
+The first $s$ shortcut steps are odd and the next $e$ even, ending at $y=x+(2^e-1)2^{L-e}$. As $L$ grows, $x/2^{L-e}$ approaches $2^{s+e}(2^e-1)/K$ from below. Choose the rotation close enough that this limit is between $1-2^{-a}$ and 1. In reading order this gives $P1^a,P1^{a+e}$.
+
+[paper] For a $q$-state accepting path, cut as soon as both heads have reached the final runs. If fewer than $q$ first-tape bits remain and $a\ge q$, the second tape still has all $a+e$ ones. Eventual periodicity on the second tape with fewer than $q$ fixed first bits lets us remove $e$ for large $a$ and suitably divisible $e$, giving a self-loop. Otherwise pump a loop consuming $1\le u\le q$ first and $v\ge0$ second symbols. Write $S(i,j)$ for a comparison between $P1^{a+i}$ and $P1^{a+j}$. We obtain $S(uk,e+vk)$ for all $k$. If $u>v$ force equality by divisibility, and if $u=v$ iterate. If $u<v$, iterate $t\mapsto e+vt/u$ a fixed $N$ times with $(1+1/q)^N>q$. Take $H=q!$, start $t$ large and divisible by $H^{N+1}$ and make $e$ so divisible. The final $t'$ still has $H\mid t'$. Transitivity gives $S(t,t')$. Now the second unary run is so long compared with the first **whole** tape that a second-only loop of length dividing $H$ can be pumped, restoring divisibility by $H^{N+1}$ and allowing another round. This contradicts well-foundedness. Take joint thresholds and common multiples across the list. No claim here for nontransitive asynchronous members or for the density of these special pairs.
