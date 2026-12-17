@@ -88,5 +88,35 @@ def main(logN, depth, rs):
         sys.stdout.flush()
     print("first depth with a missed pair:", first)
 
-if __name__ == "__main__":
+if __name__ == "__main__" and len(sys.argv) == 1:
     main(21, 20, (1, 2, 3, 4, 5))
+
+
+def width_family(logN, depth, moduli):
+    """Codex's width-residue cover (16:27): two ranks per modulus m, by width
+    mod m in either orientation, each united with numerical order inside one
+    width.  A distinct pair is missed exactly when the width difference is a
+    nonzero multiple of m.  W(m1,m2,..) uses several moduli at once."""
+    N = 1 << logN
+    x = np.arange(2, N + 1, dtype=np.int64)
+    lx = length(x)
+    y, alive = x.copy(), np.ones(len(x), dtype=bool)
+    print("width-residue families, seeds 2..2^%d" % logN)
+    print("depth  " + "  ".join("%-12s" % ("W" + str(m)) for m in moduli))
+    for d in range(1, depth + 1):
+        y = np.where(y & 1 == 1, (3 * y + 1) >> 1, y >> 1)
+        alive &= y > 1
+        ok = alive & (y != x)
+        diff = length(y[ok]) - lx[ok]
+        row = []
+        for m in moduli:
+            ms = m if isinstance(m, tuple) else (m,)
+            miss = diff != 0
+            for mm in ms:
+                miss &= diff % mm == 0
+            row.append(miss.mean())
+        if d in (1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 30, 40, 60):
+            print("%5d  " % d + "  ".join("%-12.3e" % v for v in row))
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "width":
+    width_family(21, 60, (2, 3, 5, 8, (2, 3), (2, 3, 4, 5)))
