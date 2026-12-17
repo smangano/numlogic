@@ -143,4 +143,20 @@ theorem family_exact (M r : ℕ) : Covers (family M) r ↔ r < Nat.lcmUpto M := 
   · intro lt x t hx ht cap ne
     exact family_covers M x t hx ht (by omega) ne
 
+/-- On unequal widths the comparison depends only on the two widths.
+Comparisons of equal-width words are unrestricted. -/
+def WidthBased (R : Rank) : Prop :=
+  ∀ x y u v : ℕ, 0 < x → 0 < y → 0 < u → 0 < v → width x ≠ width y →
+    width x = width u → width y = width v → R.cmp x y → R.cmp u v
+
+/-- Each of the readers only uses width information between different widths. -/
+theorem family_based (M : ℕ) : ∀ R ∈ family M, WidthBased R := by
+  intro R mem x y u v _ _ _ _ ne xu yv hit
+  rcases List.mem_append.mp mem with eq | mod
+  · exact False.elim (ne (equal_iff.mp ⟨R,eq,hit⟩).1)
+  obtain ⟨d,hd,inside⟩ := List.mem_flatMap.mp mod
+  have pos := (powers_mem M d hd).1
+  simp [block,pos] at inside
+  rcases inside with rfl | rfl <;> simpa only [widthOrder,xu,yv] using hit
+
 end SmallMachineRank.Depth

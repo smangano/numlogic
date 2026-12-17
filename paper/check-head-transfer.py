@@ -115,7 +115,9 @@ def build(tmp, env, jobs, finite_cover=False):
                 deps.append(dep)
         graph.add(mod, *deps)
 
-    for mod in (["FiniteCover", "SyncCover", "DepthBounds"] if finite_cover else sorted(targets)):
+    finite_roots = ["FiniteCover", "SyncCover", "DepthExample", "DepthFirst", "DepthLog",
+                    "DepthWidthCap"]
+    for mod in (finite_roots if finite_cover else sorted(targets)):
         add(mod)
     targets.intersection_update(copied)
     if not targets or not names:

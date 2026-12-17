@@ -23,6 +23,8 @@ There is a real distinction between the following two experiments.
 | Fix a finite horizon $r$ before designing the rankings. | [Two opposite orders on a finite coloring](independent-heads.md#what-two-ranks-can-cover) suffice for every **distinct** forward pair through $r$. This is a hand proof. |
 | Fix the rankings before choosing the depth. | At arbitrarily late depths, a single distinct pair defeats the whole family. This is proved in Lean. |
 
+The [depth bounds](ranking-depth.md) quantify the difference in states and prove that the common high run need only have quadratic length.
+
 ## How often do failures occur?
 
 [`misses_budget`](heads434/FiniteCover.lean) lets us fix just a state budget $Q$ and a positive sampling stride $k$. There is a finite $W$ such that, for **every** $N\ge0$, some multiple $t$ of $k$ in $(N,N+W]$ has the following property. For every cutoff $B$ there exists $x$ with
@@ -56,7 +58,7 @@ All ten low bits are unchanged. The endpoint gained two high ones. In reading or
 
 This pair defeats all **two-state** transitive well-founded readers. Two states and two rankings are different restrictions. The general theorem for two rankings allows arbitrarily many states in each.
 
-The example uses a small extra calculation. The general Lean argument below asks for $q^2+q^3=12$ common high ones when $q=2$. It needs that many only in the case where fewer than two first-tape symbols remain. [This Python check](check-leading-ones.py) verifies that three suffice here. It checks all 16 possible relations on two states for moves reading just an output one. With one input one left, it also checks each possible edge reading that one, with or without a simultaneous output one. In all 128 cases, every path on five output ones can be replaced by one on three with the same endpoints. The rest follows from the general proof. The numerical example is separate from the Lean theorem.
+The example uses a small extra calculation. The general Lean argument below asks for $2q^2=8$ common high ones when $q=2$. It needs that many only in the case where fewer than two first-tape symbols remain. [This Python check](check-leading-ones.py) verifies that three suffice here. It checks all 16 possible relations on two states for moves reading just an output one. With one input one left, it also checks each possible edge reading that one, with or without a simultaneous output one. In all 128 cases, every path on five output ones can be replaced by one on three with the same endpoints. The rest follows from the general proof. The numerical example is separate from the Lean theorem.
 
 ## Making the two endpoints agree on every low bit
 
@@ -95,19 +97,21 @@ So $y$ consists of $e$ new high ones followed by the entire spelling of $x$. We 
 
 ## Why every reader misses the same pair
 
-Here is the reader lemma, independent of Collatz. Fix $q\ge1$. Let $P$ be **any** binary word, $a\ge q^2+q^3$, and $e>0$ divisible by every integer from 1 to $q$. Then a transitive well-founded $q$-state comparison cannot accept
+Here is the reader lemma, independent of Collatz. Fix $q\ge1$. Let $P$ be **any** binary word, $a\ge 2q^2$, and $e>0$ divisible by every integer from 1 to $q$. Then a transitive well-founded $q$-state comparison cannot accept
 
 $$
 (P1^a,\;P1^{a+e})
 $$
 
-in low-first order. The formal statement is [Tail.rejects](heads434/TailReject.lean). For all readers with at most $Q$ states at stride $k$, the orbit construction uses $a=1+Q^2+Q^3$ and $D=kQ!$.
+in low-first order. The formal statement is [Tail.rejects_quadratic](heads434/TailReject.lean). For all readers with at most $Q$ states at stride $k$, the orbit construction uses $a=1+2Q^2$ and $D=kQ!$.
 
 ### First locate both heads
 
 [Cut an accepting path](heads434/TailCut.lean) the instant both heads have passed their copies of $P$. At least one run of ones is still untouched.
 
-If fewer than $q$ ones remain on the first tape, all $a+e$ remain on the second. We can [shorten the second run](heads434/TailPeriod.lean) to $a$, accepting a self-comparison. To see why, reserve the first $q^2$ output ones after the cut. Since fewer than $q$ input symbols remain, there is a loop of length $1\le d\le q$ reading only output ones in that reserved part. In the rest of the path, record the machine state, input position and output count modulo $d$ at each output boundary. There are at most $q^3$ such triples. Repeated triples allow deletion until fewer than $q^3$ output ones remain there. We preserved the output length modulo $d$. Since $d\mid e$, the reserved loop can restore the total to exactly $a$.
+If fewer than $q$ ones remain on the first tape, all $a+e$ remain on the second. We can [shorten the second run](heads434/TailPeriod.lean) to $a$, accepting a self-comparison. Divide the output into blocks of $q$ bits. Each block that consumes any input uses up at least one of the fewer than $q$ input bits. Reserve the first block consuming no input. It contains a loop of length $1\le d\le q$.
+
+While the output is still longer than $a\ge2q^2$, there are at least $2q$ full blocks. At least $q$ further blocks consume no input. Each provides a loop that can be removed independently. Among the first $d$ such loop lengths, two of the $d+1$ partial sums agree modulo $d$. Remove the intervening loops. Repeat on the shortened path, leaving the reserved block intact. Once the total is at most $a$, the length agrees with $a$ modulo $d$ since $d\mid e$. Pump the reserved loop to restore the length to exactly $a$.
 
 Otherwise at least $q$ input ones remain. Sample a state at each of $q+1$ successive input positions. [Repeating the loop](heads434/TailPump.lean) between two equal states gives, for all $j\ge0$,
 
@@ -147,6 +151,6 @@ python3 paper/check-head-transfer.py --finite-cover
 python3 paper/check-leading-ones.py
 ```
 
-The first command checks the eight modules using Lean 4.34.1 and Mathlib v4.34.1. It needs network access for a fresh Mathlib checkout and cache. The second uses only Python. To reuse the already built package cache of the [earlier project](independent-heads.md#7-what-can-be-replayed-in-lean), add `--offline --arctic PATH` to the first command. That mode trusts the cached packages. It excludes the Arctic library from the Lean search path. Omitting `--finite-cover` checks both proof families together.
+The first command checks the finite-family and [state-budget](ranking-depth.md) modules using Lean 4.34.1 and Mathlib v4.34.1. It needs network access for a fresh Mathlib checkout and cache. The second uses only Python. To reuse the already built package cache of the [earlier project](independent-heads.md#7-what-can-be-replayed-in-lean), add `--offline --arctic PATH` to the first command. That mode trusts the cached packages. It excludes the Arctic library from the Lean search path. Omitting `--finite-cover` checks both proof families together.
 
-The standalone replay with cached packages rebuilt 21 local dependencies and eight modules and checked the axioms of 16 public results. Only `propext`, `Classical.choice` and `Quot.sound` occurred. The two hand observations above and the short numerical example are outside the Lean claim.
+The original standalone replay with cached packages rebuilt 21 local dependencies and eight modules and checked the axioms of 16 public results. The expanded check now includes the depth bounds. Only `propext`, `Classical.choice` and `Quot.sound` occurred. The two hand observations above and the short numerical example are outside the Lean claim.
