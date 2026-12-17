@@ -334,6 +334,50 @@ $$
 
 If $b(w)=o(w)$ then $M_n=o(n)$ even when the budgets oscillate. This proves the matching exponent. More quantitatively, suppose $\log_2(1+F_{L_b,B}(n))\le n(h-\varepsilon)$ eventually for some fixed $\varepsilon>0$. Set $c=\min(1/16,\varepsilon\log 2/(2\log 3))$. [Lean proves](../mathlib/SmallMachineRankWindowLimit.lean) that every sufficiently late $[n,2n]$ contains a $w$ with $b(w)\ge cw/2$. For nondecreasing $b$ it gives $b(n)\ge cn/3$ eventually.
 
+### Can adaptive scans concentrate the work on a few inputs?
+
+Allow the whole bit pattern of $y$ to determine the scan length $d(y)$. Many starting values can merge at $y$ and share one long scan. How much does that help?
+
+**[Lean theorem, independent of Nashida](../mathlib/SmallMachineRankTargets.lean).** Suppose a comparison $Q$ has a fixed improvement over $h$. In other words, for some $\varepsilon>0$ and all sufficiently large $n$,
+
+$$
+ \log_2(1+F_{Q,B}(n))\le n(h-\varepsilon).
+$$
+
+For **every** $0<s<h$ there is a constant $c>0$ so that, for each sufficiently large $n$, there are at least $2^{sn}$ **distinct values** $y$ with the following properties.
+
+* Some $n$-bit seed $x>B$ reaches $y$ in one to $n$ ticks, and $Q$ ranks $y$ below $x$.
+* Starting from $y$, the next $\lfloor cn\rfloor$ ticks all remain at or above the **original** $x$, including time zero.
+* The width of $y$ lies between $n$ and $2n$.
+
+The constants can depend on the saving and on $s$. For instance, $s=0.94$ is permitted. The comparison can be any relation. Neither its implementation nor well-foundedness is used in `many_targets`. The theorem applies whenever the stated saving holds. It leaves open which inexpensive comparisons achieve one.
+
+**Consequence for adaptive scans.** For an earliest-minimum comparison, accepting $y$ as progress from $x$ requires a value below $x$ somewhere in the scan from $y$. Indeed, the rank of $x$ is at most $(x,0)$ and even a tie at $(x,0)$ cannot count as progress. Thus $d(y)>\lfloor cn\rfloor$ for all the values above. Since $w(y)\le2n$, the scan length exceeds $(c/2)w(y)$. This is `adaptive_cost`. The more general `many_costly` applies whenever a comparison promises such a numerical witness.
+
+**How many seeds can share one value?** Fix an $n$-bit $x$ that has stayed at or above its start. Let $y=T^i x$ with $i\le n$ and let $k$ be the number of odd ticks before reaching $y$. [Lean checks](../mathlib/SmallMachineRankSurvivorFibers.lean) that
+
+$$
+ 3^k x\ \le\ 2^i y\ \le\ 3^k(x+i).
+$$
+
+To see the upper bound, write $2^i y=3^k x+E_i$. An even tick leaves $E_i$ unchanged. An odd tick replaces it by $3E_i+2^i$. Assuming $E_i\le3^k i$, survival gives $2^i x\le 3^k(x+i)\le3^{k+1}x$, since $i\le n\le x$. Thus $2^i\le3^{k+1}$, enough for the next induction step.
+
+For fixed $n,i,y$, the odd count $k$ is **unique** among these seeds. The intervals $3^k[2^{n-1},2^n-1+i]$ are disjoint because $2^n-1+i<3\cdot2^{n-1}$. Once $k$ is known, $x$ is within $i$ of the integer $\lfloor2^iy/3^k\rfloor$ on its lower side. At most $i+1$ seeds qualify.
+
+For example, $27\to41\to62\to31\to47\to71$ stays above 27. Given just $n=5$, $i=5$ and $y=71$, the number $2^5\cdot71=2272$ fits only the interval for $k=4$. The inverse estimate is $\lfloor2272/81\rfloor=28$, so the only candidates are 23 through 28. Direct iteration leaves just 27.
+
+**Counting the distinct accepted values.** Let $Y$ be all values credited as progress in the first $n$ ticks from seeds counted by $A_n(n+t)$. Any such seed either fails the comparison or visits $Y$. Summing over all possible visit times gives the exact finite inequality
+
+$$
+ A_n(n+t)\le F_{Q,B}(n)+(n+1)^2 |Y|.
+$$
+
+The time of the visit and the small correction to the inverse estimate are enough to recover the seed. The resulting polynomial factor costs only $O(\log n)$ bits. The earlier lower bound on $A_n(n+t)$ loses at most $t\log_2 3+O(\log n)$ bits relative to $hn$. Choose $t=\lfloor cn\rfloor$ with $c$ small enough that both the assumed saving $\varepsilon$ and the margin $h-s$ exceed $c\log_2 3$. This gives the claimed count.
+
+**Scope and prior work.** [Applegate and Lagarias, Theorem 1.1](https://websites.umich.edu/lagarias/doc/applegateI.pdf#page=3) study unrestricted predecessor trees. [Rees, Lemma 3.5](https://arxiv.org/pdf/2404.12279#page=15) and [rStation 28, around equation (26)](https://rstation.ai/problems/collatz/papers/28) already exploit affine offsets to limit mergers under other prefix constraints. Here the conditions are exact input width and ordinary numerical survival, and the application concerns arbitrary comparisons. We use no stopping-time estimate in this argument.
+
+There can be exponentially many such values and still be a vanishing fraction of all integers in the width range. The bound concerns how far away a numerical witness lies. It leaves open the cost of finding or proving that witness by a shortcut, the average computational cost and the length of a proof of convergence.
+
 ### How a linear scan could improve the exponent
 
 **Conditional on Nashida's numerical stopping-time bound.** The [posted r6 statement `CollatzND.m1_sigma`](https://github.com/harappa/collatz-terras-bound-improvement/blob/master/README.md#main-results-in-lean) would supply, for each $1/2<\alpha\le0.659$, some $\varepsilon>0$ such that for all sufficiently large $K$,

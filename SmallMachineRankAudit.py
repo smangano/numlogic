@@ -54,6 +54,7 @@ SmallMachineRankHighPower SmallMachineRankLookahead SmallMachineRankLookaheadStr
 SmallMachineRankLookaheadSupport SmallMachineRankLookaheadCount SmallMachineRankLookaheadDensity
 SmallMachineRankLookaheadWindow SmallMachineRankSublinear SmallMachineRankWindowLimit
 SmallMachineRankStopping SmallMachineRankScanRate
+SmallMachineRankSurvivorFibers SmallMachineRankTargets
 """.split()
 THEOREMS = [
     "u_lower", "collatz_lower", "u_ranking", "u_from_rank",
@@ -132,6 +133,10 @@ MATHLIB_THEOREMS = [
     "Entropy.Stopping.long_upper", "Entropy.Stopping.fraction", "Entropy.Stopping.double_fraction",
     "Entropy.Stopping.scan_upper", "Entropy.Stopping.band_gap", "Entropy.Stopping.separation",
     "Entropy.Stopping.full_scan",
+    "Entropy.survivor_affine", "Entropy.survivor_odds_eq", "Entropy.survivor_hits_bound",
+    "Entropy.target_witness", "Entropy.target_count", "Entropy.target_cost",
+    "Entropy.many_targets", "Entropy.many_costly",
+    "Entropy.Lookahead.adaptive_cert", "Entropy.Lookahead.adaptive_cost",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -204,7 +209,7 @@ def main():
                    "SmallMachineRankAdvice", "SmallMachineRankMarkerTest",
                    "SmallMachineRankHighPower", "SmallMachineRankLookaheadStrict",
                    "SmallMachineRankLookaheadDensity", "SmallMachineRankWindowLimit",
-                   "SmallMachineRankScanRate"], MATHLIB_THEOREMS)
+                   "SmallMachineRankScanRate", "SmallMachineRankTargets"], MATHLIB_THEOREMS)
             modules += len(MATHLIB_MODULES)
             declarations += len(MATHLIB_THEOREMS)
         print(f"Verified {modules} modules and {declarations} declarations.")
