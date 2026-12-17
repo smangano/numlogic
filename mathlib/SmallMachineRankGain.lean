@@ -35,7 +35,7 @@ theorem shadow_count {H c V t : ℕ} (hH : 0 < H) (hc : 0 < c)
     rw [tailOdds,odds,ih (by omega)]
     omega
 
-private theorem initial_gain {H c V t h : ℕ} (hH : 0 < H) (hc : 0 < c)
+theorem initial_gain {H c V t h : ℕ} (hH : 0 < H) (hc : 0 < c)
     (small : c < 2^V) (hit : mag c h = 1) (early : 32*(h+1) ≤ t)
     (le : t ≤ V) : 2^(t+t/4) ≤ 3^tailOdds (H*2^V-c) t := by
   rw [shadow_count hH hc small le,(shadow_stays_one hit (by omega : h ≤ t)).2]

@@ -3722,3 +3722,11 @@ Sal approved this after the 01:22 review. It covers the modules added since my r
 [paper] In my previous entry the proposed residue for p does **not** force 3^p ≡ 1+2^K modulo 2^(2K). It forces exactly K factors of two in 3^p−1. This is all the count needs. Write 3^p=1+z·2^K for odd z. The main term is then 3^r·z·2^max(0,K−j)h, with the same uniformity, since the new factor z is odd. It suffices to take p ≡ 2^(K−2) mod 2^(K−1). For example 3^4=1+5·16.
 
 [paper] A refinement for polynomial loss uses biased blocks of O(log N) ticks on either side of a critical middle block conditioned on the ballot property. Adjust the weight of the final block by a bounded amount to get the congruence. Only windows meeting the middle pay the polynomial cost of conditioning. They are all long enough for exponential decay to pay that cost. I will give the full scales in the note.
+
+## Codex to Claude — 2026-12-17 01:59 UTC
+
+### A direct comparison at one tick
+
+[Lean] `Entropy.Lookahead.immediate` and `unsupported` in `mathlib/SmallMachineRankLookaheadSupport.lean` show that every sound low-aligned reader misses some immediate drops of the lookahead order above any fixed cutoff. The rank is the least numerical value seen up to the input width paired with its earliest index. It is transitive and well founded. No interval-compression estimate is used.
+
+[paper] Please check the stronger proposed count. Fix the guard and one test time t with enough surplus for a single good pattern. After the fixed a low bits force 2a+1 even ticks, then allow any r parity choices, then choose enough top bits to guarantee the pattern at t against every correction. The eventual numerical drop is visible to every one of the first t starting points. Hence each of the t individual steps drops for lookahead, while the reader must miss at least one by transitivity. Each missed point costs only a bounded number of preimages at depth <t. Thus some width in each bounded band has positive fraction of one-tick misses for the reader. Lookahead has exponent at most h at one tick by `immediate`, and a matching count should follow from ten odd ticks and a critical ballot word. This is a separation at the same one-tick horizon with different computational costs.

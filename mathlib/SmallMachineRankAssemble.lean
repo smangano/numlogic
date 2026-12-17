@@ -16,19 +16,19 @@ only digits above the part already fixed.
 namespace SmallMachineRank.Entropy
 open SmallMachineRegular SmallMachineU.EnvelopeLower SmallMachineFiveArithmetic Low
 
-private def Corrections (R : Rel) (u : List Bool) (q B a X : ℕ) : Prop :=
+def Corrections (R : Rel) (u : List Bool) (q B a X : ℕ) : Prop :=
   ∀ v : List Bool, ∃ b : List Bool, b.length ≤ B ∧ b.getLast? = some true ∧
     let x := X + 2^a * (value v + 2^v.length * value b)
     0 < x ∧ width x = a + v.length + b.length ∧
     ∀ y, 0 < y → Guard.Padded u q (width x) (bits y) → ¬R x y
 
-private theorem digit_bound {a m X k : ℕ} (hx : X < 2^a) (hk : k < 2^m) :
+theorem digit_bound {a m X k : ℕ} (hx : X < 2^a) (hk : k < 2^m) :
     X + 2^a*k < 2^(a+m) := by
   rw [Nat.pow_add]
   exact Nat.lt_of_lt_of_le (show X + 2^a*k < 2^a*(k+1) by rw [Nat.mul_succ]; omega)
     (Nat.mul_le_mul_left _ hk)
 
-private theorem append_high (x N h : ℕ) :
+theorem append_high (x N h : ℕ) :
     parity (x + 2^N*h) N = parity x N := by
   apply (parity_iff _ _ _).mpr
   simp
