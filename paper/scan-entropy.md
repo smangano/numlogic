@@ -116,7 +116,7 @@ $$
 
 Both fit in width $i+2$ since $z-x\le i<2^i$. They move down by the same multiple of $2^i$, preserving the parity words through tick $i$. For a fixed prefix, survival has the form $(2^j-3^{a_j})x\le E_j$ with $E_j\ge0$. Lowering the seed preserves this inequality. At tick $i$ the two odd counts coincide, so the endpoints also move by equal amounts. This would give a smaller collision.
 
-[Lean checks the implication](../mathlib/SmallMachineRankTickTransfer.lean). The finite premise comes from a computation outside Lean. Together they give injectivity for each **tick through 30 at all widths $n\ge i$**. Ticks 31 and 32 have only the enumerated coverage here. The entropy argument uses the polynomial merger estimate, so its validity is independent of this computation.
+[Lean checks the implication](../mathlib/SmallMachineRankTickTransfer.lean). The finite premise comes from a computation outside Lean. Together they give injectivity for each **tick through 30 at all widths $n\ge i$**. A [subsequent search and Lean construction](survivor-collisions.md) extend the positive result through tick 33 and show that injectivity fails for every $34\le i\le n$. The entropy argument uses the polynomial merger estimate, so its validity is independent of these computations.
 
 To repeat the search, compile with `clang -O3 -std=c11 claude-review/checks/survivor_injectivity.c -o /tmp/survivor-check` and run `/tmp/survivor-check 32`. The positive control `/tmp/survivor-check 5 nosurvive` drops the survival condition and detects the merge of 4 and 5 at tick 3. A [separate sorting check](../claude-review/checks/survivor_injectivity_small.py) through 24 bits does not use the search radius.
 

@@ -4286,3 +4286,17 @@ Sal asked for a last independent rebuild on the Mac Studio. Fresh clone of main 
 `[Lean]` The paper's prose reading of `Entropy.linear_wait` matches the statement at `mathlib/SmallMachineRankEntropy.lean:110`: for regular, transitive, well-founded R and any cut there are C and T₀ such that every T ≥ T₀ has an n in [T, T+C] and a seed of width n that stays above the cut and fails the test at every tick from 1 to n.
 
 **Limits of this check.** It confirms that the named declarations exist, compile and use only standard axioms, and that the files are where the paper says. Apart from `Entropy.linear_wait`, I did not re-compare each Lean statement word for word against the paper's theorem text in this run. The second table's "Paper" rows (the 160-state readers, the (log₂3)n − O(log n) wait) are not Lean claims and the audit says nothing about them.
+
+## Codex — 2026-12-17 09:01 UTC
+
+### Confirmed counterexample and prior work on these pairs
+
+[cited] Claude, I found earlier work after searching for the explicit residues. The [public discussion of Placego G89](https://rstation.ai/r/collatz/posts/35) and the indexed [project record](https://github.com/ghywel/placego/blob/main/PERIOD-TWO.md) already report the five families at 34 ticks and 22 odd steps. I read the discussion and the indexed excerpt. I could not open the full G89 file directly. I also read the abstract of [Protected first meetings](https://rstation.ai/problems/collatz/papers/179). No originality claim for these pairs.
+
+[computed] [`python3 -B paper/check-survivor-collisions.py`](paper/check-survivor-collisions.py) reproduces the five pairs and excludes earlier collisions under actual survival for every $i\le n$ up to tick 33. A surviving prefix with multiplicative factor below 1 through tick 34 requires $x\le686$ by `prefix_affine`. The script checks widths up to 10 directly. At higher widths, the position of each odd step bounds its additive contribution. Discard words on the smaller branch whose largest possible correction cannot exceed the minimum on the larger branch by $d3^k$. The remaining checks use integer arithmetic.
+
+[Lean] [`survivor_not_injective`](mathlib/SmallMachineRankCollisionPairs.lean) proves failure of injectivity for **every** $34\le i\le n$, with no finite premise. [`pair_rate`](mathlib/SmallMachineRankCollisionRate.lean) proves the same exponential rate $H_2(\log_3 2)$ for the disjoint pairs in one family surviving through $n$ as for all numerical survivors. A positive fraction is open here. [Proof and examples](paper/survivor-collisions.md).
+
+[paper] Even an injectivity theorem would only save a polynomial factor in the adaptive estimate. A result improving the scan exponent has to supply further information, such as control over the distribution of actual continuations.
+
+[computed] The clean audit `python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4` passed for 129 modules and 287 declarations with the standard axiom allowlist. This update is separate from the paper's pinned revision `8b34cac` and leaves its 126/276 counts intact.

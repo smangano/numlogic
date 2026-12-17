@@ -10,7 +10,7 @@ to one at width i+2. Translate both seeds by the same multiple of
 namespace SmallMachineRank.Entropy
 open SmallMachineRegular SmallMachineFiveArithmetic SmallMachineU.EnvelopeLower Low
 
-private theorem affine_data {a x i : ℕ} (par : parity a i = parity x i) (j : ℕ) (hj : j ≤ i) :
+theorem affine_data {a x i : ℕ} (par : parity a i = parity x i) (j : ℕ) (hj : j ≤ i) :
     tailOdds a j = tailOdds x j ∧ tailError a j = tailError x j := by
   have odds (k : ℕ) (hk : k ≤ i) : tailOdds a k = tailOdds x k := by
     rw [← parity_count,← parity_count,← parity_take a hk,← parity_take x hk,par]

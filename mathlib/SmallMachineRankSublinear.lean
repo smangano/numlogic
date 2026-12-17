@@ -33,7 +33,7 @@ def Sublinear (g : ℕ → ℕ) : Prop :=
 
 /-- Sufficient odd weight in a prefix-safe word already pays for every
 possible continuation through time K. -/
-private theorem paid_ticks {x m K : ℕ} {w : List Bool}
+theorem paid_ticks {x m K : ℕ} {w : List Bool}
     (par : parity x m = w) (cnt : w.count true = threshold K)
     (rise : ∀ j ≤ m, 2^j ≤ 3^((w.take j).count true)) (j : ℕ) (hj : j ≤ K) :
     x ≤ Nat.repeat (rule false) j x := by

@@ -59,6 +59,7 @@ SmallMachineRankEntropyRate SmallMachineRankEntropySlope SmallMachineRankBudgetE
 SmallMachineRankSurvivalCurve SmallMachineRankBallotBlocks SmallMachineRankBoundedOrbits
 SmallMachineRankPacked SmallMachineRankConfinedRate SmallMachineRankRescale
 SmallMachineRankScanCurve SmallMachineRankTargetCurve SmallMachineRankTickTransfer
+SmallMachineRankCollision SmallMachineRankCollisionPairs SmallMachineRankCollisionRate
 """.split()
 THEOREMS = [
     "u_lower", "collatz_lower", "u_ranking", "u_from_rank",
@@ -154,6 +155,9 @@ MATHLIB_THEOREMS = [
     "Entropy.target_cover", "Entropy.target_log", "Entropy.target_curve",
     "Entropy.Lookahead.adaptive_curve",
     "Entropy.prefix_affine", "Entropy.survivor_collision_gap", "Entropy.collision_transfer",
+    "Entropy.affine_data", "Entropy.paid_ticks", "Entropy.collision_lift", "Entropy.coll_width",
+    "Entropy.mem_pairStarts", "Entropy.pair_disjoint", "Entropy.pair_count",
+    "Entropy.pair_exists", "Entropy.survivor_not_injective", "Entropy.pair_log", "Entropy.pair_rate",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -228,7 +232,8 @@ def main():
                    "SmallMachineRankLookaheadDensity", "SmallMachineRankWindowLimit",
                    "SmallMachineRankScanRate", "SmallMachineRankTargets",
                    "SmallMachineRankSurvivalCurve", "SmallMachineRankScanCurve",
-                   "SmallMachineRankTargetCurve", "SmallMachineRankTickTransfer"], MATHLIB_THEOREMS)
+                   "SmallMachineRankTargetCurve", "SmallMachineRankTickTransfer",
+                   "SmallMachineRankCollisionRate"], MATHLIB_THEOREMS)
             modules += len(MATHLIB_MODULES)
             declarations += len(MATHLIB_THEOREMS)
         print(f"Verified {modules} modules and {declarations} declarations.")

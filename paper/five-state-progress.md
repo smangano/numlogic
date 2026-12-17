@@ -829,7 +829,7 @@ Then run the full audit from this repository.
 python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
 ```
 
-The full audit covers 126 modules and 276 declarations, including
+The full audit covers 129 modules and 287 declarations, including
 `SmallMachineRank.Entropy.optimal`, `SmallMachineRank.Entropy.memory`,
 `SmallMachineRank.Entropy.Lookahead.missed_density`,
 `SmallMachineRank.Entropy.Lookahead.oneStep_count`,
@@ -841,6 +841,8 @@ The full audit covers 126 modules and 276 declarations, including
 `SmallMachineRank.Entropy.Lookahead.adaptive_curve`,
 `SmallMachineRank.Entropy.survivor_collision_gap`,
 the [finite reduction](scan-entropy.md#separate-check-on-merging-before-a-first-drop) `SmallMachineRank.Entropy.collision_transfer`,
+the [counterexample](survivor-collisions.md) `SmallMachineRank.Entropy.survivor_not_injective`,
+`SmallMachineRank.Entropy.pair_rate`,
 `SmallMachineRank.Entropy.survivor_hits_bound`,
 `SmallMachineRank.Entropy.many_targets`,
 `SmallMachineRank.Entropy.Lookahead.adaptive_cost`,
