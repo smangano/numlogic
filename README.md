@@ -622,7 +622,7 @@ Open the `.nb` files in Mathematica. They are working notebooks with saved input
 | [CollatzFinal.nb](CollatzFinal.nb) | Develops symbolic rules for the highest three output bits and checks their width-by-width recurrence. |
 | [CollatzJacobsthalNumbers-scratch.nb](CollatzJacobsthalNumbers-scratch.nb) | Scratch calculations for classifying bucket transitions and indexing their inverse or related sequences. |
 | [CollatzJacobsthalNumbers.nb](CollatzJacobsthalNumbers.nb) | Defines bit-width buckets and their transition indices. Studies the three cases, their Jacobsthal boundary formulas, and example bucket graphs. |
-| [CollatzCircuitStatistics.wls](CollatzCircuitStatistics.wls) | Compares literal counts and input-bit influence for the two shortcut signs. [Results and derivation](paper/circuit-statistics.md) explain the Jacobsthal counts for flipping the units bit. |
+| [CollatzCircuitStatistics.wls](CollatzCircuitStatistics.wls) | Compares literal counts and input-bit influence for the two shortcut signs. [Results and derivation](paper/circuit-statistics.md) explain the Jacobsthal counts for flipping the units bit. The [literature review](paper/statistical-literature.md) compares bit frequencies, reflected inputs and descent after the first block of ticks. |
 | [CollatzLogic.nb](CollatzLogic.nb) | Tabulates Boolean transition formulas for successive input and output widths up to eleven and twelve bits. |
 | [CollatzLogicGenerator.nb](CollatzLogicGenerator.nb) | Implements a recursive generator for low and high output-bit formulas across input widths. |
 | [CollatzPatterns.nb](CollatzPatterns.nb) | Looks for recurring high-bit terms and for the way new variables enter Boolean formulas when the width increases. |

@@ -302,6 +302,8 @@ This suggests a focused statistic. Among the seeds with no numerical drop by $n$
 
 An exponential upper bound $O(2^{-\delta n})$ on the fraction for a fixed $\delta>0$ would give a strict improvement on $h$. These small samples do not distinguish exponential from polynomial decay. The script checks the identity against direct rank comparisons for both signs through width 12 and enumerates both signs through width 20.
 
+**A conditional route for the plus sign.** [Nashida's posted stopping-time theorems](https://github.com/harappa/collatz-terras-bound-improvement/blob/master/README.md#main-results-in-lean) count actual seeds that have never gone below their start. Taking $K=\lceil 5n/3\rceil\le 2n$ would give the desired saving for our comparison. The [literature review and calculation](statistical-literature.md#4-a-conditional-answer-for-actual-survivors-of-the-plus-map) separate the two external hypotheses and explain why the weaker estimate suffices. We have not independently rebuilt this preprint's formalization.
+
 [Lean proves](../mathlib/SmallMachineRankLookahead.lean) that if the lookahead order still fails after $n$ ticks, there is **no numerical drop for $2n$ ticks**. Otherwise a first drop within $n$ already works, or $T^n x\ge x$ has width at least $n$ and can see the later drop itself. In particular
 
 $$
