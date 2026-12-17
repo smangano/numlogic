@@ -37,6 +37,10 @@ private lemma atTime_eq (x t : ℕ) : atTime x t = CollatzDescent.iterate x t :=
   | zero => rfl
   | succ t ih => rw [Nat.repeat, ih, Function.iterate_succ_apply']
 
+/-- The orbit in the ranking definitions agrees with Nashida's shortcut map. -/
+theorem atTime_shortcut (x t : ℕ) : atTime x t = T^[t] x :=
+  (atTime_eq x t).trans (iter_eq x t)
+
 /-- The number of odd steps is fixed by the slope of the full lift.
 Compare the two affine identities at high parts zero and one. -/
 theorem oddCount_terras (σ : List Bool) : oddCount (terrasR σ) σ.length = terrasA σ := by

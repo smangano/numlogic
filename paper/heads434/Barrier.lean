@@ -31,4 +31,27 @@ theorem independent_head_misses {R : Rel} (rat : Rational R)
   obtain ⟨p,ne,profile,_⟩ := reduction rat wf
   exact batch_asymptotic tr (fun n hn => batches R p ne profile r B n hn) η hη
 
+open Classical Collatz.Arctic
+
+/-- The quantitative conclusion with the map, interval and failed comparisons
+visible. T halves even numbers and maps odd x to (3*x+1)/2. R x y means y
+ranks strictly below x. No auxiliary score or analytic premise occurs here. -/
+theorem shortcut_misses {R : ℕ → ℕ → Prop} (rat : Rational R)
+    (wf : WellFounded (Edge R)) (tr : Trans R) (r B : ℕ) (η : ℝ) (hη : 0 < η) :
+    ∃ X₀ : ℕ, ∀ X ≥ X₀, (X : ℝ)^(1-η) ≤
+      (((Finset.Icc 1 X).filter (fun x =>
+        (∀ i ≤ r, B < T^[i] x) ∧ (∀ i, 0 < i → i ≤ r → ¬R x (T^[i] x)))).card : ℝ) := by
+  obtain ⟨X₀,large⟩ := independent_head_misses rat wf tr r B η hη
+  refine ⟨X₀,?_⟩
+  intro X hX
+  apply (large X hX).trans
+  apply Nat.cast_le.mpr
+  apply Finset.card_le_card
+  intro x hx
+  obtain ⟨mem,miss⟩ := Finset.mem_filter.mp hx
+  have pos : B < x := miss.1 0 (Nat.zero_le _)
+  have le := Finset.mem_range.mp mem
+  refine Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨by omega,by omega⟩,?_⟩
+  simpa only [HeadCount.Miss,atTime_shortcut] using miss
+
 end SmallMachineRank.Heads

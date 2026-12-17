@@ -1,10 +1,10 @@
 # When two binary readers can move independently
 
-*Research note, 17 December 2026. Written argument for review. The finite reduction is verified in Lean. The application of the growth estimates is a paper proof.*
+*Research note, 17 December 2026. The fixed-horizon obstruction and the quantitative count are [verified in Lean](heads434/Barrier.lean). Section 7 explains how the formal proof obtains the estimates used below.*
 
 ## Question and result
 
-Suppose a device compares two positive integers written in binary. It has finitely many states and a head on each word. At each step it consumes the next bit on either tape or both. It may guess a path, but it accepts only if some path finishes both words in an accepting state. Either head can get arbitrarily far ahead. This is the standard one-way **rational relation** model. We use canonical numerals and read both in the same direction. Reversing both tapes preserves the class by reversing paths. The model has no rewinding or extra work tape.
+Suppose a device compares two positive integers written in binary. It has finitely many states and a head on each word. At each step it consumes the next bit on either tape or both. It may guess a path, but it accepts only if some path finishes both words in an accepting state. Either head can get arbitrarily far ahead. This is the standard one-way **rational relation** model. We use canonical numerals and read both in the same direction. The Lean statement uses low bits first. The usual reversal of accepting paths shows that reversing both tapes preserves the class. The model has no rewinding or extra work tape.
 
 Write $y\prec x$ when the device accepts $(x,y)$. We require transitivity and well-foundedness on the positive integers. In particular, no infinite chain $x_0\succ x_1\succ\cdots$ is possible. We do not require any two numbers to be comparable.
 
@@ -15,9 +15,9 @@ T^i x>B \quad(0\le i\le r),\qquad
 T^i x\not\prec x \quad(1\le i\le r).
 $$
 
-**Proposed theorem.** For every such reader, every fixed $r,B$ and every $\eta>0$, there are at least $X^{1-\eta}$ distinct misses up to $X$ for all sufficiently large $X$.
+**Theorem.** For every such reader, every fixed $r,B$ and every $\eta>0$, there are at least $X^{1-\eta}$ distinct misses up to $X$ for all sufficiently large integer cutoffs $X$.
 
-Thus a proof requiring a strict comparison within a fixed number of ticks would fail even with freely moving one-way heads. The count has logarithmic exponent one. It gives no positive lower density, no specified rate for a growing horizon and no information about whether a missed seed eventually reaches 1. This note treats the positive $3x+1$ map only.
+Thus a proof requiring a strict comparison within a fixed number of ticks fails even with freely moving one-way heads. The count has logarithmic exponent one. It gives no positive lower density, no specified rate for a growing horizon and no information about whether a missed seed eventually reaches 1. This note treats the positive $3x+1$ map only.
 
 The new step in the argument is to change **what is measured**. The reader may compare numbers in ways a single numerical ranking cannot express. But if $y\prec x$, every number at or below $y$ also lies below $x$. We extract a numerical quantity from that inclusion. It only needs to be nonincreasing. The arithmetic will force an increase over a longer interval.
 
@@ -68,7 +68,7 @@ Only the two digit matrices are used. Any additional letters of the rewriting al
 * **Upper estimate.** For fixed $z$ and arbitrarily small $\epsilon>0$, the score of a sufficiently long word of length $N$ with that ending is at most $(\alpha(X,z)+C_1\epsilon)N+O(1)$ if it has the required partition. This means at most $\epsilon^{-2}$ intervals of length at most $\epsilon N$, exceptional intervals of total length at most $\epsilon N$, and on each other interval a fixed window length $J$ with overlapping window frequencies within $\delta$ of uniform in total variation. The estimate supplies $J,\delta>0$ for the chosen tolerance. The exact bound uses $N-|z|$ and requires $N\le2(N-|z|)$, automatic here for large $N$. See Lemma 6.5 and `CoreUpperApp.lean`, `upper_value`.
 * **Lower estimate.** Fix words $y,z$ with $y$ ending in $u_*$, and a constant bound on the lengths of $g_0,g_1$. Consider a finite uniform sample of words $g_0 B_1 g_1 B_2 y z$. Suppose the two blocks $B_i$ have fixed lengths tending to infinity and marginal total variation distances $\delta_i$ from uniform. For any $\epsilon>0$, outside a fraction at most $\delta_1+\delta_2+\epsilon$, the score is at least $(\alpha-\epsilon)N-O(1)$, using the actual visible rate at the indicated marker. The two blocks may depend on the same random bits. The short words may vary. We will always arrange that $y$ ends in $w_*u_*$. See Lemma 6.6, Corollary B.4 and `CoreLowerApp.lean`, `lower_value`.
 
-The named lemmas and the expanding block estimate below are exposed in [Paper3.lean](https://github.com/harappa/collatz-arctic-interpretation-barriers/blob/de961be6671b2084ae0189a3572b674c60788456/CollatzProof/Arctic/Paper3.lean). I inspected the statements and their application lemmas. This project's audit uses Lean 4.29.0 and does not rebuild or import Nashida's separate Lean 4.34.1 project.
+The named lemmas and the expanding block estimate below are exposed in [Paper3.lean](https://github.com/harappa/collatz-arctic-interpretation-barriers/blob/de961be6671b2084ae0189a3572b674c60788456/CollatzProof/Arctic/Paper3.lean). The original finite reduction uses Lean 4.29.0. The full proof recompiles it with Lean 4.34.1, imports Nashida’s results and proves the application in the same Lean environment.
 
 ## 3. Choosing the rate and the expanding part of the orbit
 
@@ -206,11 +206,21 @@ All iterates through time $t+r$ are above $B$ for large $b$, since $T(n)\ge n/2$
 
 There are at least $\rho 2^F/2$ choices of the original seed giving (1). Different choices are still distinct at time $t$ by the lift formula with $j=0$. A given missed integer at a given earlier time determines that terminal value, so at most one choice can charge the same integer at the same time. There are only $t$ times. We obtain at least $\rho 2^F/(2t)$ distinct missed integers.
 
-For positive $n$, $T(n)\le2n$. Thus every integer charged is bounded by $2^t x<2^{(A+22)b+O(1)}$, using $t=a+S\le a+11b$. Given a large real cutoff $X$, take $b=\lfloor\log_2(X)/(A+25)\rfloor$. All the misses just counted lie below $X$. The lower limit of the logarithm of their count divided by $\log X$ is at least $A/(A+25)$. For any fixed $\eta>0$, choose $A$ first with $A/(A+25)>1-\eta$ and then let $X$ grow. This proves the proposed count.
+For positive $n$, $T(n)\le2n$. Thus every integer charged is bounded by $2^t x<2^{(A+22)b+O(1)}$, using $t=a+S\le a+11b$. Given a large integer cutoff $X$, take $b=\lfloor\log_2(X)/(A+25)\rfloor$. All the misses just counted lie below $X$. The lower limit of the logarithm of their count divided by $\log X$ is at least $A/(A+25)$. For any fixed $\eta>0$, choose $A$ first with $A/(A+25)>1-\eta$ and then let $X$ grow. This proves the count.
 
 ## 7. What can be replayed in Lean
 
-Run `python3 paper/check-independent-heads.py` from the repository root. It rebuilds 29 modules in a temporary directory, treats warnings as errors and checks the axioms of 53 public theorems. Only `propext`, `Classical.choice` and `Quot.sound` are allowed.
+Start with [Barrier.lean](heads434/Barrier.lean). The theorem `shortcut_misses` writes out the interval $[1,X]$, the shortcut iterates and both conditions on each counted seed. The theorem `rate_estimate` discharges the analytic premise of the earlier reduction. The resulting `independent_head_barrier` has only the three hypotheses on the relation from the opening paragraph.
+
+With Python 3, Git and Elan available, run the following from the repository root.
+
+```sh
+python3 paper/check-head-transfer.py
+```
+
+[The full runner](check-head-transfer.py) checks out Nashida's r5 commit `de961be6671b2084ae0189a3572b674c60788456`, obtains its pinned Mathlib cache, builds the upstream proof modules, then compiles the local dependencies and transfer files with Lean 4.34.1. The first run needs network access and space for Lean and Mathlib. To reuse a clean checkout of that revision, pass `--arctic /path/to/checkout`. Adding `--offline` trusts the existing upstream build products and rebuilds all local modules. The audit checks the public transfer results and two named upstream results, allowing only `propext`, `Classical.choice` and `Quot.sound`.
+
+The smaller [Lean 4.29.0 runner](check-independent-heads.py), `python3 paper/check-independent-heads.py`, checks the 53 public theorems of the finite reduction separately. It stops at the implication from `RateEstimate`.
 
 | Part | Source |
 |---|---|
@@ -222,7 +232,23 @@ Run `python3 paper/check-independent-heads.py` from the repository root. It rebu
 | Input lifting, simultaneous markers and all endpoint formulas | [Lift](../SmallMachineRankHeadLift.lean), [Buffer](../SmallMachineRankHeadBuffer.lean) |
 | Finite rate inequalities, locating a miss and counting distinct charges | [Rate](../SmallMachineRankHeadRate.lean), [Count](../SmallMachineRankHeadCount.lean) |
 | Unconditional reduction and conditional Collatz theorem | [Reduction](../SmallMachineRankHeadReduction.lean) |
+| Reversal, score table and regular domain in arctic matrices | [ScoreBridge](heads434/ScoreBridge.lean) |
+| Minimum among actual marked words, prescribed low bits | [Minimum](heads434/Minimum.lean), [Markers](heads434/Markers.lean) |
+| Window frequencies after the affine change, source upper bound | [AffineWindows](heads434/AffineWindows.lean), [Source](heads434/Source.lean) |
+| One seed and all its endpoint formulas | [Input](heads434/Input.lean), [Orbit](heads434/Orbit.lean) |
+| Two dependent digit blocks and simultaneous lower estimates | [Endpoint](heads434/Endpoint.lean), [Scale](heads434/Scale.lean), [Select](heads434/Select.lean) |
+| Packing density and intersection on a common sample | [FreeCopies](heads434/FreeCopies.lean), [Sample](heads434/Sample.lean) |
+| Real rates to finite integer tests, with all parameters fixed in order | [Endgame](heads434/Endgame.lean), [Assembly](heads434/Assembly.lean) |
+| Counting distinct failures and interpolating to every cutoff | [Count](heads434/Count.lean), [Asymptotic](heads434/Asymptotic.lean) |
+| Final statements | [Barrier](heads434/Barrier.lean) |
 
-**Exact boundary.** `Heads.reduction` needs only a rational presentation and well-foundedness. `Heads.barrier_of_estimate` additionally needs transitivity and the explicit proposition `RateEstimate r B`. The latter asks for one finite instance of the inequalities in `HeadRate.Test` for a regular domain and one-tape score as in `Profile`. It assumes nothing about which orbit comparisons succeed. For this implication, the only properties used before Section 6 are factor coverage, regularity, the finite score realization and the elementary bound $P_p(x)\le L(x)$ on $G$. The last holds by the inclusion of the diagonal for any relation. Sections 2–5 supply the written argument for it, with a positive fraction of the high extensions for the counting version.
+### How the Lean proof obtains the same conclusion
 
-To translate, use $S$ in `Test` for time $t$ here, and a gain $g$ there of $\lfloor0.01b\rfloor$ bits. Approximate the positive $\alpha$ by a positive rational $a'/d'$ and absorb the rounding on all lengths, the leading digit and both additive constants into a common error $E/d'$. The strict slack in Section 5 allows $2E<a'g$ by making $\epsilon$ and the approximation error sufficiently small before increasing $b$. The required size inequality $t+r+\operatorname{width}(B)<\operatorname{width}(T^t x)$ follows from $F\ge24b$ and $t\le11b+a$. A zero rate is excluded by the source alone in `impossible_zero`. The denominators and integer errors may be chosen separately for different starts in `count_lifts`. Its common base is $R_0$ and its distinct quotients are $2^g H$. The analytic transfer, the existence of the large family satisfying these inequalities and the asymptotic limit have not been verified in this repository's Lean development.
+The formal argument makes four choices that simplify the estimates in Sections 3–6.
+
+1. **Minimize over actual words.** Consider words in $G$ containing the full marker $w_0w_*u_*$. Each occurrence gives a candidate rate and a suffix. There is at least one such word, and the rates form a finite set. The minimizing word itself supplies the source header, with a recurrent support after $w_0$. The label $u_*$ may be empty in this construction. The proof pads the fixed input suffix at its high end so that its length matches the endpoint buffer. The alignment step absorbs the padding.
+2. **Use the swap formula directly.** Let $R_\beta$ be the Terras residue for a block list and let $H_\beta$ be the input field after fixing a prefix with $s_0$ odd ticks and endpoint $e$. Then $H_\beta\equiv3^{-s_0}(R_\beta-e)$ modulo the corresponding power of two. Interchanging two adjacent blocks preserves length. The translation cancels when subtracting the two lifted residues, and their difference acquires a factor $3^{-s_0}$. Thus Nashida's swap parameters $(9,7)$ become $(9,7+s_0)$. His [general swap theorem](https://github.com/harappa/collatz-arctic-interpretation-barriers/blob/de961be6671b2084ae0189a3572b674c60788456/CollatzProof/Arctic/Gen/KeyMain4.lean#L261-L264) allows that change. [The window theorem](https://github.com/harappa/collatz-arctic-interpretation-barriers/blob/de961be6671b2084ae0189a3572b674c60788456/CollatzProof/Arctic/Gen/HTWFromKey.lean#L136-L138) now applies directly to $H_\beta$. The formal proof uses a strictly positive expansion constant supplied by Nashida's estimate and only the finitely many window tests needed for each partition.
+3. **Use the free digits for the pattern count.** The lower bound on copies comes from the random $F$-bit block. The estimate discards words with too few occurrences, then greedily selects disjoint copies. At each endpoint the two digit blocks are functions of the same free integer. The checked bound on the top block's total variation distance is $3/2^{\Delta+1}+2Q/2^{F+K}$. It suffices to take $\Delta$ large and then the block count large. Intersecting all the events retains at least a quarter of the guaranteed steering fraction.
+4. **Round after selecting the family.** The real estimates leave a strict margin for the increase in score. Rounding the rate down helps the endpoint inequality, so the rounding error can be charged entirely to the source. For each integer $A\ge24$ the proof obtains some $c_A>0$ such that the number of misses through $2^{(A+25)b}$ is at least $c_A2^{Ab}/b$ for every sufficiently large $b$. Monotonicity gives the claimed exponent at all large integer cutoffs.
+
+These are proofs of the same final claim. The numerical choices and the alternative carry argument in the exposition are not additional assertions of the Lean theorem.
