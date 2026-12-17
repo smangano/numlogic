@@ -84,7 +84,7 @@ $$
 
 The upper bound uses a genuine Collatz orbit. Write $L=L_Q$ and start with enough ones that the first $2L$ ticks are odd. Since $3^2>2^3$, the orbit gains at least $L$ bits. Width changes by at most one, so at some tick through $2L$ it gains exactly $L$ bits. Any eligible reader accepting this pair has to accept the pair of all-ones words of the very same widths. The [leading-ones lemma](heads434/TailReject.lean) forbids that, since the extension length is divisible by every integer through $Q$. We can choose both widths as large as needed.
 
-Consequently $\log(1+D_{\rm width}(Q))=\Theta(Q)$. A faster rate than exponential in the per-reader budget would require using information **inside** unequal-width words.
+Consequently $\log(1+D_{\rm width}(Q))=\Theta(Q)$. The [Level 2 result](ranking-ends.md) extends this exponential order to readers using any fixed number of bits at both ends of unequal-width words. The upper bound is independent of both window sizes.
 
 ## Upper bound for arbitrary rational rankings
 
@@ -152,4 +152,4 @@ Run from the repository root with Python 3, Git and Elan.
 python3 paper/check-head-transfer.py --finite-cover
 ```
 
-This checks the finite-family results and the depth modules with Lean and Mathlib 4.34.1. For an already built checkout used in [the earlier verification](independent-heads.md#7-what-can-be-replayed-in-lean), add `--arctic PATH --offline --jobs 4` to reuse its package cache. This excludes the Arctic library from the Lean search path. The standalone offline rebuild compiled 23 modules and 21 local dependencies and audited 77 public theorems. Only `propext`, `Classical.choice` and `Quot.sound` occurred. A successful audit of a theorem with an explicit hypothesis checks the implication, leaving that hypothesis visible.
+This checks the finite-family results and the depth modules with Lean and Mathlib 4.34.1. For an already built checkout used in [the earlier verification](independent-heads.md#7-what-can-be-replayed-in-lean), add `--arctic PATH --offline --jobs 4` to reuse its package cache. This excludes the Arctic library from the Lean search path. The standalone offline rebuild, including [Level 2](ranking-ends.md), compiled 39 modules and 21 local dependencies and audited 123 public theorems. Only `propext`, `Classical.choice` and `Quot.sound` occurred. A successful audit of a theorem with an explicit hypothesis checks the implication, leaving that hypothesis visible.

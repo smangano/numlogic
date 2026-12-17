@@ -35,22 +35,13 @@ private lemma trailing_ones {u j t : ℕ} (hu : 0 < u) (hj : j ≤ t) :
   rw [hz,Nat.succ_mul,Nat.add_sub_assoc (Nat.two_pow_pos j),Nat.add_comm,
     Nat.add_mul_mod_self_right,Nat.mod_eq_of_lt (Nat.sub_lt (Nat.two_pow_pos j) (by decide))]
 
-/-- A near power of two gives an orbit gaining e bits in s ticks.
-Only k+1+s of the seed's bits need be reserved when choosing the
-length of the common low suffix. -/
-theorem window_orbit_all {k s e : ℕ} (hk : 0 < k)
-    (lo : (2^(k+1)-1-1)*2^(s+e) < (2^(k+1)-1)*3^s)
-    (hi : (2^(k+1)-1)*3^s < (2^(k+1)-1+1)*2^(s+e)) (b B : ℕ) :
-    ∃ (x a : ℕ), B ≤ a ∧ k ≤ a ∧ b ≤ a-(k+1+s) ∧
-      (∀ i ≤ s, B < iterate x i) ∧
-      (2^k-1)*2^(a-k) ≤ x ∧ x < 2^a ∧
-      (2^k-1)*2^(a+e-k) ≤ iterate x s ∧ iterate x s < 2^(a+e) ∧
-      ∀ j ≤ a-(k+1+s), x % 2^j = 2^j-1 ∧ iterate x s % 2^j = 2^j-1 := by
-  let H := 2^(k+1)-1
-  let t := b+B+1
-  let a := k+1+s+t
-  let x := H*2^s*2^t-1
-  have hH : 0 < H := Nat.sub_pos_of_lt (Nat.one_lt_two_pow (by omega))
+/-- An odd run consumes s powers of two while preserving the last t
+ones at both endpoints. -/
+theorem odd_window_run {H t B : ℕ} (hH : 0 < H) (s : ℕ) (ht : B < t) :
+    let x := H*2^s*2^t-1
+    (∀ i ≤ s, B < iterate x i) ∧ iterate x s = H*3^s*2^t-1 ∧
+      ∀ j ≤ t, x % 2^j = 2^j-1 ∧ iterate x s % 2^j = 2^j-1 := by
+  intro x
   have orbit (i : ℕ) (le : i ≤ s) :
       iterate x i = H*3^i*2^(s-i)*2^t-1 := by
     have eq : H*2^s*2^t = 2^i*(H*2^(s-i)*2^t) := by
@@ -68,6 +59,29 @@ theorem window_orbit_all {k s e : ℕ} (hk : 0 < k)
     omega
   have finish : iterate x s = H*3^s*2^t-1 := by
     rw [orbit s le_rfl,Nat.sub_self,pow_zero,Nat.mul_one]
+  refine ⟨above,finish,?_⟩
+  intro j hj
+  rw [finish]
+  unfold x
+  exact ⟨trailing_ones (by positivity) hj,trailing_ones (by positivity) hj⟩
+
+/-- A near power of two gives an orbit gaining e bits in s ticks.
+Only k+1+s of the seed's bits need be reserved when choosing the
+length of the common low suffix. -/
+theorem window_orbit_all {k s e : ℕ} (hk : 0 < k)
+    (lo : (2^(k+1)-1-1)*2^(s+e) < (2^(k+1)-1)*3^s)
+    (hi : (2^(k+1)-1)*3^s < (2^(k+1)-1+1)*2^(s+e)) (b B : ℕ) :
+    ∃ (x a : ℕ), B ≤ a ∧ k ≤ a ∧ b ≤ a-(k+1+s) ∧
+      (∀ i ≤ s, B < iterate x i) ∧
+      (2^k-1)*2^(a-k) ≤ x ∧ x < 2^a ∧
+      (2^k-1)*2^(a+e-k) ≤ iterate x s ∧ iterate x s < 2^(a+e) ∧
+      ∀ j ≤ a-(k+1+s), x % 2^j = 2^j-1 ∧ iterate x s % 2^j = 2^j-1 := by
+  let H := 2^(k+1)-1
+  let t := b+B+1
+  let a := k+1+s+t
+  let x := H*2^s*2^t-1
+  have hH : 0 < H := Nat.sub_pos_of_lt (Nat.one_lt_two_pow (by omega))
+  obtain ⟨above,finish,low⟩ := odd_window_run hH s (show B < t by omega)
   have start := leading_ones (k := k) (m := s) (u := H*2^s)
     (Nat.mul_lt_mul_of_pos_right (show H-1 < H by omega) (Nat.two_pow_pos _))
     (Nat.mul_lt_mul_of_pos_right (Nat.lt_succ_self H) (Nat.two_pow_pos _)) t
@@ -79,9 +93,6 @@ theorem window_orbit_all {k s e : ℕ} (hk : 0 < k)
     exact stop.1
   · rw [finish,show a+e = k+1+(s+e)+t by omega]
     exact stop.2
-  · intro j hj
-    rw [finish]
-    unfold x
-    exact ⟨trailing_ones (by positivity) (by omega),trailing_ones (by positivity) (by omega)⟩
+  · exact fun j hj => low j (by omega)
 
 end SmallMachineRank.Depth
