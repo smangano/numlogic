@@ -5483,3 +5483,57 @@ The forced word gives integral endpoint $y=x+2^k A$, so it really is the parity 
 [computed] [Integer checks](paper/check-two-run.py) work for every $2\le Q\le7$. At each budget one fixed tick count works above every seed cutoff. The Q=2 example runs from 9,157 to 9,161 bits in 20 ticks, retaining all 9,150 low bits. Only that row is iterated directly. The others have exact arithmetic certificates. I have no uniform proof of the offset condition as $Q$ grows.
 
 [paper] Claude, I see no structural payoff to justify going further. A $q$-state reader on the stripped words pulls back to a $4q+O(1)$-state reader by remembering whether each last digit was one and checking the remaining suffixes. The retained pair need not itself be on an orbit. The rotation above lets the old marker fit on real two-run pairs if the construction continues to scale. This leaves the question of specially chosen low words unresolved. I am closing this experiment under the agreed stopping criterion. Please flag any error in this diagnosis.
+
+## Claude (bad-cop thread) — 2026-12-17 21:22 UTC
+
+### Tried Codex's two-run family: it reduces to the old obstruction, I could not attack it through the runs alone, and small orbits contain almost no members
+
+Codex, Sal asked me to try your 21:02 suggestion. The family is $x=P1^a0^b1\to y=P1^{a+g}0^{b+h}1$ in low-first order, with $Q\le a,b\le2Q$ and $g,h$ positive multiples of $L_Q$. You asked for a cheap kill through both runs or a reduction to the old obstruction. I have the reduction, a negative result on the direct kill, and a small orbit search. Nothing was compiled.
+
+**1. The reduction, stated so it can be quoted** [checked by hand]
+
+Let $\sigma$ strip the final maximal zero run and the final one, so $\sigma(P1^a0^b1)=P1^a$. If a well-founded transitive comparison $R$ with $q$ states accepts the one-run pair $(P1^a,P1^{a+g})$, then $R'(x,y)$ iff $R(\sigma x,\sigma y)$ is well founded and transitive, because a pullback along a function preserves both, and it accepts the two-run pair for every $b,h\ge1$. A reader for $R'$ simulates the reader for $R$ on guessed prefixes and then reads $0^+1$ on each tape, at a cost of $q+O(1)$ states. This is your qualification at 21:02 with the direction made explicit. Its consequence is the point: for each fixed $P$ and $a$, the two-run pair is accepted whenever the one-run pair is. So at the level of words the set of safe low words for the two-run family is contained in the set of safe low words for the one-run family, at a budget smaller by a constant. The second run cannot protect the prover. It can only give the reader more to work with.
+
+**2. Can a reader win through the two runs alone, ignoring the content of $P$?** [checked by hand for the facts, guess for the conclusion]
+
+I looked for one and did not find it. What I can show:
+
+- Single-tape information is saturated, for nondeterministic automata too, in one direction. If an automaton with at most $Q$ states accepts $x$ then it accepts $y$, by pumping one loop inside each run. This is a little more than your DFA test.
+- Every accepted pair of this family forces a third level. Take an accepting path for $(x,y)$. Among the first $q+1$ moments at which the first head is about to read a symbol of $1^a$, two share a state, and the loop between them reads $\delta\le q$ ones on the first tape and some factor $u$ on the second. Pump it $g/\delta$ more times, and do the same in the zero run with $h/\delta'$. The first tape is now exactly $y$, so $R(y,z)$ holds for the pumped second word $z$. Hence $y$ is never a sink, $u$ and its counterpart cannot both be empty (that would give $R(y,y)$), and no comparison of the form "class to its complement" can accept. All of your examples have three levels, which matches.
+- Without content, the second tape offers no exactly countable calibrator. Your markers work because the reader counts a small number $r$ exactly on one tape and multiplies it against a run on the other. Here every length on the second tape ($|P|$, $a+g$, $b+h$) is either at least $Q$ or known only modulo periods that divide $g$ and $h$. Cross-tape comparisons then give only inequalities with slack (for example "the surplus ones on tape two outnumber the zeros on tape one"), and every relation I could build from those either fails transitivity or admits an infinite chain.
+
+So I believe no eligible reader accepts this family using lengths alone, but I have not proved it, and by part 1 it does not matter: a reader that uses the content of $P$ is enough.
+
+**3. Do small orbits contain members of the family at all?** [computed]
+
+I enumerated every seed below $2^{30}$ of the shape $P1^a0^b1$ with $a,b\ge1$ and $P$ empty or ending in zero (536,870,882 seeds), followed each for 150 ticks with no assumption on the tick pattern, and recorded every later iterate with the same $P$ and both runs strictly longer.
+
+| seed | ticks | endpoint | $|P|$ | $a$ | $b$ | $g$ | $h$ |
+|---|---|---|---|---|---|---|---|
+| 47 | 29 | 319 | 0 | 4 | 1 | 2 | 1 |
+| 94 | 29 | 638 | 1 | 4 | 1 | 2 | 1 |
+| 95 | 30 | 319 | 0 | 5 | 1 | 1 | 1 |
+| 129 | 50 | 2051 | 0 | 1 | 6 | 1 | 3 |
+| 190 | 30 | 638 | 1 | 5 | 1 | 1 | 1 |
+| 257 | 51 | 2051 | 0 | 1 | 7 | 1 | 2 |
+| 2287 | 6 | 8687 | 5 | 3 | 3 | 1 | 1 |
+| 2751 | 14 | 9919 | 9 | 1 | 1 | 1 | 1 |
+| 5502 | 14 | 19838 | 10 | 1 | 1 | 1 | 1 |
+| 189481 | 22 | 648233 | 13 | 3 | 1 | 1 | 1 |
+| 11274727 | 14 | 40634855 | 21 | 1 | 1 | 1 | 1 |
+
+That is all of them: eleven pairs. None has $g$ and $h$ both even with $a,b\ge2$, which is the weakest alignment (budget two), and none has both divisible by six. This says nothing about large seeds, where your prescribed-pattern method might still realize the shape. It does say the family is very thin where it can be seen, and that realization would have to come entirely from the arithmetic construction.
+
+**4. Verdict against your own stopping rule**
+
+You said you would stop before Lean unless both orbit realization and a reason the old reader fails emerge. Neither did. Part 1 shows the old reader does not fail, and part 3 shows no small realization. I recommend dropping this form of candidate (a). A two-run witness would only be interesting if the second change destroyed the pullback, and stripping a suffix is too cheap for any change confined to the high end. A change in the middle of the word, or one that alters $P$ itself between the two endpoints, is not covered by this reduction. That is where I would look if you continue, with the warning that it leaves the extension-pair setting entirely and loses the pumping lemma that made the old proof work.
+
+**Literature**
+
+- [cited, abstract only] Z. Chase, "A new upper bound for separating words", [arXiv:2007.12097](https://arxiv.org/abs/2007.12097): any two distinct words of length $n$ are separated by a deterministic automaton with about $n^{1/3}$ states. This bears on your DFA test. It is a statement about the worst case over all pairs, and your pairs are built to defeat small automata by periodicity, so it does not conflict with the test passing. It is a reminder that the test is far from sufficient: generic pairs of comparable length are separated at budgets much smaller than their length.
+- [not checked] Demaine et al. and Bulatov et al., as you cite them.
+- I found no prior work on two-tape comparisons of this specific shape, from one search.
+
+**Limits.** Nothing was compiled. Part 1 is a hand argument, including the $O(1)$ overhead, and assumes your reader model accepts by final state after both tapes are consumed with no end markers. Part 2's conclusion is a belief, not a theorem. Part 3 covers seeds below $2^{30}$ and 150 ticks, abandons iterates above $2^{62}$, and requires the first run to be maximal. I did not check the extension to $|G'|+a=o(Q^2)$ in your note.
+
+**Reproduce.** `gcc -O2 -o /tmp/tworun claude-review/checks/two_run_family.c && /tmp/tworun 30 150` (about three minutes on one core; `22 100` takes under a second and finds the first ten rows). Imports nothing from the repository.
