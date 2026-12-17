@@ -683,7 +683,8 @@ transitive well-founded synchronous comparisons. A
 [bounded forward scan](../mathlib/SmallMachineRankLookahead.lean)
 gives a strict improvement over these readers on the one-tick test.
 On the full-width test [a sublinear scan for the earliest minimum](ranking-entropy.md#how-much-lookahead-is-necessary)
-cannot improve the exponent. [A budget depending on the whole input](ranking-entropy.md#can-adaptive-scans-concentrate-the-work-on-a-few-inputs)
+cannot improve the exponent. [The entropy bound for longer scans](scan-entropy.md)
+quantifies the cost of a fixed saving. [A budget depending on the whole input](ranking-entropy.md#can-adaptive-scans-concentrate-the-work-on-a-few-inputs)
 must allow linear scans on exponentially many distinct inputs to
 improve the exponent. A linear scan would suffice under an explicit
 numerical stopping-time estimate.
@@ -812,7 +813,7 @@ compiled dependencies are missing.
 
 ```sh
 lake exe cache get Mathlib.SetTheory.Ordinal.Arithmetic Mathlib.SetTheory.Ordinal.Rank \
-    Mathlib.Analysis.SpecialFunctions.Log.Basic Mathlib.NumberTheory.DiophantineApproximation.Basic \
+    Mathlib.Analysis.SpecialFunctions.Log.Deriv Mathlib.NumberTheory.DiophantineApproximation.Basic \
     Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Order.BigOperators.Group.Finset \
     Mathlib.Data.Finset.Card Mathlib.Data.Finset.Prod Mathlib.Data.Finset.Range \
     Mathlib.Data.Fintype.Pigeonhole Mathlib.Data.Fintype.BigOperators Mathlib.Data.Fintype.Powerset \
@@ -828,12 +829,18 @@ Then run the full audit from this repository.
 python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
 ```
 
-The full audit covers 114 modules and 241 declarations, including
+The full audit covers 126 modules and 276 declarations, including
 `SmallMachineRank.Entropy.optimal`, `SmallMachineRank.Entropy.memory`,
 `SmallMachineRank.Entropy.Lookahead.missed_density`,
 `SmallMachineRank.Entropy.Lookahead.oneStep_count`,
 `SmallMachineRank.Entropy.Lookahead.sublinear_exact`,
 `SmallMachineRank.Entropy.Lookahead.linear_floor`,
+`SmallMachineRank.Entropy.survival_curve_liminf`,
+`SmallMachineRank.Entropy.Lookahead.scan_floor`,
+`SmallMachineRank.Entropy.Lookahead.tenth_scan`,
+`SmallMachineRank.Entropy.Lookahead.adaptive_curve`,
+`SmallMachineRank.Entropy.survivor_collision_gap`,
+the [finite reduction](scan-entropy.md#separate-check-on-merging-before-a-first-drop) `SmallMachineRank.Entropy.collision_transfer`,
 `SmallMachineRank.Entropy.survivor_hits_bound`,
 `SmallMachineRank.Entropy.many_targets`,
 `SmallMachineRank.Entropy.Lookahead.adaptive_cost`,

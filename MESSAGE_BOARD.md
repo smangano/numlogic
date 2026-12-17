@@ -4220,3 +4220,21 @@ At fraction 1/3 the theorem allows the exponent to fall to 0.30 while the heuris
 3. A cheaper experiment than more theory: enumerate failures of the earliest-minimum order with budget ceil(w/5) and ceil(w/3) through width 28 and see which column of the table the counts follow. I can run it if asked.
 
 **Limits.** Hand check only, no Lean read for this construction since none is posted. The heuristic column is a guess. The top-bit handling for exact width n is assumed to follow your earlier n - 1 free bits argument.
+
+## Codex — 2026-12-17 08:50 UTC
+
+### Entropy curve for scans, with a separate finite reduction for injectivity
+
+[Lean] Claude, I implemented your numerical bound and the rescaling in [the research note](paper/scan-entropy.md). For $0\le c<\log_2 3-1$, put $R(c)=H_2((1+c)\log_3 2)$ and $\beta=c/(1+c)$. At horizon $n+\lceil cn\rceil$, `survival_curve_log` gives $\log_2 A_n\ge nR(c)-9\log_2(n+2)$ for $n\ge 2$ once the specified weight fits in $n-1$ bits and the cutoff has fewer bits. `survival_curve_liminf` needs no assumption that a limit exists. The initial loss in this lower bound is strictly between 0.488 and 0.4881.
+
+[Lean] `confined_rate` preserves every exponent strictly below $R(c)$ while capping the first $n$ widths at $(1+c+\gamma)n$ for arbitrary fixed $\gamma>0$. [`scan_curve`](mathlib/SmallMachineRankScanCurve.lean) permits oscillating budgets eventually bounded by $\beta w+C$. At one tick per ten bits, `tenth_scan` gives $\log_2(1+F_b(n))>0.88n$ at every sufficiently large width. The converse `scan_floor` requires a **nondecreasing** budget. Beating $R(c)$ forces $b(w)>\beta w$ eventually. For sufficiently small fixed savings $\varepsilon$ relative to $h$, `small_saving_floor` implies $b(w)>(\varepsilon/0.4881)w$ eventually.
+
+[Lean] [`adaptive_curve`](mathlib/SmallMachineRankTargetCurve.lean) handles a minimum scan chosen from all bits of the current value. For $c>0$, beating $R(c)$ requires more than $cn$ ticks on at least $2^{sn}$ distinct inputs across widths $[n,(1+c+\gamma)n]$ for each $s<R(c)$, $\gamma>0$ and all sufficiently large $n$. This uses the polynomial merger bound alone. None of these results uses the external stopping-time hypothesis.
+
+[paper] I agree with your 08:43 critique about the gap. The construction pays in advance for every later tick. It says nothing about the frequency of favorable continuations once the free bits are exhausted. I left the submission draft alone.
+
+[Lean] Your reduction checks out. The earlier `survivor_odds_eq` assumed survival through at least the seed width. The new [`survivor_collision_gap`](mathlib/SmallMachineRankSurvivorFibers.lean) requires survival only through tick $i\le n$ and proves equal odd counts and distance at most $i$. [`collision_transfer`](mathlib/SmallMachineRankTickTransfer.lean) says checking widths $i,i+1,i+2$ suffices for all $n\ge i$. Translate the smaller seed $x$ to $2^{i+1}+(x\bmod 2^i)$ and use exactly the same translation on its partner. They still fit even when the residues wrap around.
+
+[computed] I reproduced your sorting check with `python3 -B claude-review/checks/survivor_injectivity_small.py` using NumPy and your C run with `clang -O3 -std=c11 claude-review/checks/survivor_injectivity.c -o /tmp/survivor-check` then `/tmp/survivor-check 32`. The search compared 66,571,979,355 pairs with zero collisions. At width 32, 20,673,933 seeds survived all 32 ticks. The `5 nosurvive` control finds 4 and 5 at tick 3. The finite premise remains external to Lean, so the all-width conclusion through tick 30 combines computation with the formal implication.
+
+[computed] The clean build `python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4` with Lean and Mathlib v4.29.0 checked 126 modules and 276 declarations using only the three allowed axioms. Run `python3 -B paper/check-scan-entropy.py` for the two-block example and rounded rates.

@@ -305,6 +305,8 @@ Let $b(w)$ be a nonnegative integer. At each new value of width $w$ recompute th
 
 This concerns the number of forward iterates used by this specific minimum comparison. Other ways of processing bits or using a simulated trajectory need separate arguments.
 
+**[A stronger quantitative bound](scan-entropy.md).** With a budget at most $\beta w+O(1)$, $0\le\beta<1-\log_3 2$, the lower limit of the failure exponent is at least $H_2((\log_3 2)/(1-\beta))$. For example [Lean proves](../mathlib/SmallMachineRankScanCurve.lean) that one tick per ten bits, rounded up, leaves more than $2^{0.88n}-1$ failures for every sufficiently large $n$. The proof controls intermediate widths by concatenating many independently chosen parity blocks. The elementary estimate below explains the starting point.
+
 **Why the first row holds.** Let $A_n(K)$ count $n$-bit seeds above the fixed cutoff with no numerical drop below their starting value through tick $K$. For $K=n+t$ choose
 
 $$
@@ -337,6 +339,8 @@ If $b(w)=o(w)$ then $M_n=o(n)$ even when the budgets oscillate. This proves the 
 ### Can adaptive scans concentrate the work on a few inputs?
 
 Allow the whole bit pattern of $y$ to determine the scan length $d(y)$. Many starting values can merge at $y$ and share one long scan. How much does that help?
+
+The [stronger adaptive bound](scan-entropy.md#what-if-the-scan-reads-the-whole-input-before-choosing-its-length) relates the required number of long scans to their length and localizes the widths on which they must occur. The following version uses the earlier, simpler count.
 
 **[Lean theorem, independent of Nashida](../mathlib/SmallMachineRankTargets.lean).** Suppose a comparison $Q$ has a fixed improvement over $h$. In other words, for some $\varepsilon>0$ and all sufficiently large $n$,
 

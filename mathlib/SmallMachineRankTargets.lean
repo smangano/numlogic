@@ -37,16 +37,17 @@ theorem target_witness {Q : Rel} {cut n t y : ℕ} (h : y ∈ targets Q cut n t)
   rw [← repeat_add]
   exact safe _ (by omega)
 
-/-- A finite inequality for every comparison, without regularity,
-transitivity, well-foundedness or any external stopping estimate. -/
-theorem target_count (Q : Rel) (cut n t : ℕ) :
-    (survivors cut n (n+t)).card ≤ (failures Q cut n).card +
-      (n+1)^2*(targets Q cut n t).card := by
+/-- Restrict the source set and retain any set of credited values
+that covers the accepted visits from those sources. -/
+theorem target_cover {Q : Rel} {cut n t : ℕ} (X Y : Finset ℕ)
+    (safe : X ⊆ survivors cut n (n+t))
+    (keep : ∀ x ∈ X, ∀ i ≤ n, Nat.repeat (rule false) i x ∈ targets Q cut n t →
+      Nat.repeat (rule false) i x ∈ Y) :
+    X.card ≤ (failures Q cut n).card + (n+1)^2*Y.card := by
   classical
-  let X := survivors cut n (n+t)
   let F := failures Q cut n
-  have sub : X \ F ⊆ survivors cut n (n+t) := Finset.sdiff_subset
-  have bound := survivor_hits_bound (X \ F) (targets Q cut n t) n sub
+  have sub : X \ F ⊆ survivors cut n (n+t) := Finset.sdiff_subset.trans safe
+  have bound := survivor_hits_bound (X \ F) Y n sub
   have cover : X ⊆ F ∪ (X \ F) := by
     intro x hx
     by_cases mem : x ∈ F
@@ -56,16 +57,24 @@ theorem target_count (Q : Rel) (cut n t : ℕ) :
     (Nat.add_le_add_left (bound ?_) _))
   intro x h
   obtain ⟨hx,miss⟩ := Finset.mem_sdiff.mp h
-  obtain ⟨size,pos,safe⟩ := mem_survivors.mp hx
+  have surv := safe hx
+  obtain ⟨size,pos,rise⟩ := mem_survivors.mp surv
   have exists_drop : ∃ i, 0 < i ∧ i ≤ n ∧ Q x (Nat.repeat (rule false) i x) := by
     by_contra! no
-    exact miss (mem_failures.mpr ⟨size,fun i hi => pos.trans_le (safe i (by omega)),no⟩)
+    exact miss (mem_failures.mpr ⟨size,fun i hi => pos.trans_le (rise i (by omega)),no⟩)
   obtain ⟨i,hi,hn,drop⟩ := exists_drop
   have len := width_ceiling collatz_unit x i
   have small := value_bound (bits (Nat.repeat (rule false) i x))
   rw [value_bits,bits_length] at small
-  exact ⟨i,hn,Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (small.trans_le
-    (Nat.pow_le_pow_right (by decide) (by omega))),x,hx,drop,i,hi,hn,rfl⟩⟩
+  exact ⟨i,hn,keep x hx i hn (Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (small.trans_le
+    (Nat.pow_le_pow_right (by decide) (by omega))),x,surv,drop,i,hi,hn,rfl⟩)⟩
+
+/-- A finite inequality for every comparison, without regularity,
+transitivity, well-foundedness or any external stopping estimate. -/
+theorem target_count (Q : Rel) (cut n t : ℕ) :
+    (survivors cut n (n+t)).card ≤ (failures Q cut n).card +
+      (n+1)^2*(targets Q cut n t).card :=
+  target_cover _ _ (Finset.Subset.refl _) (fun _ _ _ _ h => h)
 
 /-- An input-dependent certificate that demonstrates a numerical drop
 from x by continuing from y must spend more than t ticks on each target. -/
@@ -77,24 +86,26 @@ theorem target_cost {Q : Rel} {cut n t : ℕ} (d : ℕ → ℕ)
   by_contra! le
   exact lt.not_ge (safe j (budget.trans le))
 
-private theorem many_log {Q : Rel} {cut n t : ℕ} (hn : 1 ≤ n)
-    (larger : log 2 + log (1+((failures Q cut n).card:ℝ)) <
-      log (1+((survivors cut n (n+t)).card:ℝ))) :
-    0 < ((targets Q cut n t).card:ℝ) ∧
-    log (1+((survivors cut n (n+t)).card:ℝ)) ≤
-      log ((targets Q cut n t).card:ℝ) + 3*log ((n:ℝ)+2) := by
+/-- A source count more than twice the failure count absorbs the
+failure term at a cost of only three logarithmic factors. -/
+theorem target_log {N F Y n : ℕ} (hn : 1 ≤ n) (count : N ≤ F + (n+1)^2*Y)
+    (larger : log 2 + log (1+(F:ℝ)) <
+      log (1+(N:ℝ))) :
+    0 < (Y:ℝ) ∧
+    log (1+(N:ℝ)) ≤
+      log (Y:ℝ) + 3*log ((n:ℝ)+2) := by
   rw [← log_mul (by norm_num) (by positivity),log_lt_log_iff (by positivity)
     (by positivity)] at larger
-  have cnt : ((survivors cut n (n+t)).card:ℝ) ≤ ((failures Q cut n).card:ℝ) +
-      (n+1:ℝ)^2*((targets Q cut n t).card:ℝ) := by
-    exact_mod_cast target_count Q cut n t
-  have cmp : 1+((survivors cut n (n+t)).card:ℝ) ≤
-      2*((n:ℝ)+1)^2*((targets Q cut n t).card:ℝ) := by linarith
-  have pos : 0 < ((targets Q cut n t).card:ℝ) := by
+  have cnt : (N:ℝ) ≤ (F:ℝ) +
+      (n+1:ℝ)^2*(Y:ℝ) := by
+    exact_mod_cast count
+  have cmp : 1+(N:ℝ) ≤
+      2*((n:ℝ)+1)^2*(Y:ℝ) := by linarith
+  have pos : 0 < (Y:ℝ) := by
     by_contra! h
     have := mul_nonpos_of_nonneg_of_nonpos
       (by positivity : (0:ℝ) ≤ 2*((n:ℝ)+1)^2) h
-    linarith [Nat.cast_nonneg (α:=ℝ) (survivors cut n (n+t)).card]
+    linarith [Nat.cast_nonneg (α:=ℝ) N]
   refine ⟨pos,?_⟩
   have logs := log_le_log (by positivity) cmp
   rw [log_mul (by positivity) pos.ne',log_mul (by norm_num) (by positivity),log_pow] at logs
@@ -137,7 +148,7 @@ theorem many_targets {Q : Rel} {cut : ℕ} {ε : ℝ} (pos : 0 < ε)
     unfold δ
     linarith [mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right le l₂.le) np.le]
   have extra := log_le_log (by norm_num : (0:ℝ) < 2) (show 2 ≤ (n:ℝ)+2 by simp)
-  obtain ⟨many,logs⟩ := many_log (Q:=Q) (cut:=cut) (n:=n) (t:=t) (by omega)
+  obtain ⟨many,logs⟩ := target_log (by omega) (target_count Q cut n t)
     (by linarith [room ε (min_le_left _ _),mul_pos np pd])
   refine ⟨by exact_mod_cast many,?_⟩
   rw [le_div_iff₀ l₂,exponent,mul_assoc,sub_mul,div_mul_cancel₀ _ l₂.ne']

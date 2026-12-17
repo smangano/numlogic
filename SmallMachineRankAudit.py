@@ -55,6 +55,10 @@ SmallMachineRankLookaheadSupport SmallMachineRankLookaheadCount SmallMachineRank
 SmallMachineRankLookaheadWindow SmallMachineRankSublinear SmallMachineRankWindowLimit
 SmallMachineRankStopping SmallMachineRankScanRate
 SmallMachineRankSurvivorFibers SmallMachineRankTargets
+SmallMachineRankEntropyRate SmallMachineRankEntropySlope SmallMachineRankBudgetEntropy
+SmallMachineRankSurvivalCurve SmallMachineRankBallotBlocks SmallMachineRankBoundedOrbits
+SmallMachineRankPacked SmallMachineRankConfinedRate SmallMachineRankRescale
+SmallMachineRankScanCurve SmallMachineRankTargetCurve SmallMachineRankTickTransfer
 """.split()
 THEOREMS = [
     "u_lower", "collatz_lower", "u_ranking", "u_from_rank",
@@ -137,6 +141,19 @@ MATHLIB_THEOREMS = [
     "Entropy.target_witness", "Entropy.target_count", "Entropy.target_cost",
     "Entropy.many_targets", "Entropy.many_costly",
     "Entropy.Lookahead.adaptive_cert", "Entropy.Lookahead.adaptive_cost",
+    "Entropy.rate_zero", "Entropy.rate_deriv", "Entropy.rate_continuous",
+    "Entropy.rate_strict", "Entropy.rate_deriv_zero", "Entropy.rate_loss_limit",
+    "Entropy.rate_scan_limit", "Entropy.lossSlope_bounds", "Entropy.small_saving",
+    "Entropy.horizon_bounds", "Entropy.horizon_weight", "Entropy.horizon_room",
+    "Entropy.horizon_log", "Entropy.survival_curve_log", "Entropy.survival_curve_eventually",
+    "Entropy.survival_curve_liminf", "Entropy.ballot_blocks", "Entropy.mem_confined",
+    "Entropy.confined_count", "Entropy.confined_miss", "Entropy.packed",
+    "Entropy.confined_rate", "Entropy.budget_rescale", "Entropy.Lookahead.scan_floor",
+    "Entropy.Lookahead.small_saving_floor", "Entropy.Lookahead.scan_curve",
+    "Entropy.Lookahead.tenth_rate", "Entropy.Lookahead.tenth_scan",
+    "Entropy.target_cover", "Entropy.target_log", "Entropy.target_curve",
+    "Entropy.Lookahead.adaptive_curve",
+    "Entropy.prefix_affine", "Entropy.survivor_collision_gap", "Entropy.collision_transfer",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -209,7 +226,9 @@ def main():
                    "SmallMachineRankAdvice", "SmallMachineRankMarkerTest",
                    "SmallMachineRankHighPower", "SmallMachineRankLookaheadStrict",
                    "SmallMachineRankLookaheadDensity", "SmallMachineRankWindowLimit",
-                   "SmallMachineRankScanRate", "SmallMachineRankTargets"], MATHLIB_THEOREMS)
+                   "SmallMachineRankScanRate", "SmallMachineRankTargets",
+                   "SmallMachineRankSurvivalCurve", "SmallMachineRankScanCurve",
+                   "SmallMachineRankTargetCurve", "SmallMachineRankTickTransfer"], MATHLIB_THEOREMS)
             modules += len(MATHLIB_MODULES)
             declarations += len(MATHLIB_THEOREMS)
         print(f"Verified {modules} modules and {declarations} declarations.")

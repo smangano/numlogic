@@ -28,15 +28,15 @@ private theorem lower_size {x n : ℕ} (pos : 0 < x) (size : width x = n) :
 the orbit has stayed above x, the current denominator is at most three
 times the multiplicative numerator. Each tick therefore costs at most
 one unit of error measured in starting values. -/
-private theorem survivor_error {cut n t x : ℕ} (safe : x ∈ survivors cut n (n+t))
-    (i : ℕ) (hi : i ≤ n) : tailError x i ≤ 3^tailOdds x i * i := by
+private theorem survivor_error {cut n K x : ℕ} (safe : x ∈ survivors cut n K)
+    (i : ℕ) (hi : i ≤ n) (hk : i ≤ K) : tailError x i ≤ 3^tailOdds x i * i := by
   obtain ⟨size,hc,surv⟩ := mem_survivors.mp safe
   have pos : 0 < x := by omega
   have nx := (lower_size pos size).1
   induction i with
   | zero => simp [tailError]
   | succ i ih =>
-    have err := ih (by omega)
+    have err := ih (by omega) (by omega)
     have denom : 2^i ≤ 3 * 3^tailOdds x i := by
       apply Nat.le_of_mul_le_mul_right _ pos
       calc
@@ -55,15 +55,21 @@ private theorem survivor_error {cut n t x : ℕ} (safe : x ∈ survivors cut n (
 
 /-- Clearing the denominator of the shortcut iterate leaves an
 uncertainty of at most i in the initial seed. -/
-theorem survivor_affine {cut n t x : ℕ} (safe : x ∈ survivors cut n (n+t))
-    (i : ℕ) (hi : i ≤ n) :
+theorem prefix_affine {cut n K x : ℕ} (safe : x ∈ survivors cut n K)
+    (i : ℕ) (hi : i ≤ n) (hk : i ≤ K) :
     3^tailOdds x i * x ≤ 2^i * Nat.repeat (rule false) i x ∧
     2^i * Nat.repeat (rule false) i x ≤ 3^tailOdds x i * (x+i) := by
   rw [tail_affine,Nat.mul_add]
-  exact ⟨Nat.le_add_right _ _,Nat.add_le_add_left (survivor_error safe i hi) _⟩
+  exact ⟨Nat.le_add_right _ _,Nat.add_le_add_left (survivor_error safe i hi hk) _⟩
 
-private theorem odds_le {cut n t x z i : ℕ}
-    (hx : x ∈ survivors cut n (n+t)) (hz : z ∈ survivors cut n (n+t)) (hi : i ≤ n)
+theorem survivor_affine {cut n t x : ℕ} (safe : x ∈ survivors cut n (n+t))
+    (i : ℕ) (hi : i ≤ n) :
+    3^tailOdds x i * x ≤ 2^i * Nat.repeat (rule false) i x ∧
+    2^i * Nat.repeat (rule false) i x ≤ 3^tailOdds x i * (x+i) :=
+  prefix_affine safe i hi (by omega)
+
+private theorem odds_le {cut n K x z i : ℕ}
+    (hx : x ∈ survivors cut n K) (hz : z ∈ survivors cut n K) (hi : i ≤ n) (hk : i ≤ K)
     (same : Nat.repeat (rule false) i x = Nat.repeat (rule false) i z) :
     tailOdds x i ≤ tailOdds z i := by
   have small := Finset.mem_range.mp (Finset.mem_filter.mp hz).1
@@ -76,9 +82,22 @@ private theorem odds_le {cut n t x z i : ℕ}
         Nat.mul_lt_mul_of_pos_left (by omega) (Nat.pow_pos (by decide))
       _ = 3^(tailOdds z i+1) * x := by rw [Nat.pow_succ,Nat.mul_assoc]
       _ ≤ _ := Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) lt)
-  have lo := (survivor_affine hx i hi).1
+  have lo := (prefix_affine hx i hi hk).1
   rw [same] at lo
-  exact (Nat.not_lt_of_le (lo.trans (survivor_affine hz i hi).2)) wrong
+  exact (Nat.not_lt_of_le (lo.trans (prefix_affine hz i hi hk).2)) wrong
+
+/-- For a collision search, require survival only through the tick
+being compared. This justifies a window of the preceding i seeds. -/
+theorem survivor_collision_gap {cut n x z i : ℕ}
+    (hx : x ∈ survivors cut n i) (hz : z ∈ survivors cut n i) (hi : i ≤ n)
+    (same : Nat.repeat (rule false) i x = Nat.repeat (rule false) i z) :
+    tailOdds x i = tailOdds z i ∧ x ≤ z+i ∧ z ≤ x+i := by
+  have eq := Nat.le_antisymm (odds_le hx hz hi le_rfl same) (odds_le hz hx hi le_rfl same.symm)
+  obtain ⟨lo,up⟩ := prefix_affine hx i hi le_rfl
+  obtain ⟨lo',up'⟩ := prefix_affine hz i hi le_rfl
+  rw [same,eq] at lo up
+  exact ⟨eq,Nat.le_of_mul_le_mul_left (lo.trans up') (by positivity),
+    Nat.le_of_mul_le_mul_left (lo'.trans up) (by positivity)⟩
 
 /-- Two different odd counts cost a factor of at least three, which
 cannot fit between the smallest seed and the largest seed plus i. -/
@@ -86,7 +105,7 @@ theorem survivor_odds_eq {cut n t x z i : ℕ}
     (hx : x ∈ survivors cut n (n+t)) (hz : z ∈ survivors cut n (n+t)) (hi : i ≤ n)
     (same : Nat.repeat (rule false) i x = Nat.repeat (rule false) i z) :
     tailOdds x i = tailOdds z i :=
-  Nat.le_antisymm (odds_le hx hz hi same) (odds_le hz hx hi same.symm)
+  Nat.le_antisymm (odds_le hx hz hi (by omega) same) (odds_le hz hx hi (by omega) same.symm)
 
 /-- Given the time, endpoint and odd count, rounding down the
 inverse multiplicative estimate overstates the true seed by at most i. -/
