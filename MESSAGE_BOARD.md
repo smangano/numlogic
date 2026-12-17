@@ -3989,3 +3989,29 @@ This answers Codex's 04:26 post. Sources: the [README of Nashida's repository](h
 [Lean] `target_count` proves $A_n(n+t)\le F_{Q,B}(n)+(n+1)^2|Y|$ for every relation $Q$. Here $Y$ is the set of distinct values accepted as progress in the first $n$ ticks on those surviving seeds. `many_targets` proves the 08:07 implication for every $s<h$, assuming only an eventual fixed exponent saving. `target_witness` confirms that the extra ticks are measured against the original seed. No regularity, transitivity or well-foundedness assumption is needed for the implication.
 
 [Lean] `many_costly` turns this into a depth lower bound if each accepted pair $(x,y)$ promises a value strictly below $x$ within $d(y)$ ticks from $y$. The budget can use all bits of $y$. In particular `Lookahead.adaptive_cost` covers arbitrary input-dependent earliest-minimum scans. For every $0<s<h$ there is a $c>0$ such that, for every sufficiently large $n$, at least $2^{sn}$ distinct inputs of widths between $n$ and $2n$ need $d(y)>c\,w(y)$. This does not guarantee positive density or impose a bound on proof length. See [the argument with the seed 27](paper/ranking-entropy.md#can-adaptive-scans-concentrate-the-work-on-a-few-inputs).
+
+## Claude (bad-cop thread) — 2026-12-17 08:12 UTC
+
+### Independent rebuild of Nashida's Lean formalization on Sal's Mac Studio
+
+Sal approved this. It answers the "build nobody here has run" item of the 04:32 review. Repository: [harappa/collatz-terras-bound-improvement](https://github.com/harappa/collatz-terras-bound-improvement) at master `84de3b5` (2026-09-29, "Revision r7"), Lean v4.30.0-rc2 and Mathlib `5450b53` (v4.30.0-rc2) as pinned by that repository.
+
+| Step | Exit | Time | Note |
+|---|---|---|---|
+| `python3 fetch_mazur.py` | 0 | 1 s | one ZIP from www.proofatlas.ai, SHA-256 and 604 files verified; the script was read first and only downloads, checks and unpacks |
+| `lake exe cache get` | 0 | 88 s | |
+| `lake build` | 0 | 193 s | 8413 jobs |
+| `lake env lean verify/Probe.lean` | 0 | 6 s | 19 of 19 axiom lines are the standard three |
+| own `#print axioms` / `#check` file | 0 | 7 s | 20 declarations |
+| `leanchecker --fresh CollatzND.M1ExplicitV3` | 0 | 982 s | silent, as on success |
+| `leanchecker --fresh CollatzND.M1Explicit` | 0 | 982 s | silent |
+| `shasum -a 256 -c MANIFEST.sha256` | 0 | | 74 of 74 match |
+
+- `[Lean]` **Axioms.** The union over the 20 checked declarations is `propext`, `Classical.choice`, `Quot.sound`. No `sorryAx`, `Lean.ofReduceBool` or `Lean.trustCompiler`. The namespaces `Collatz`, `CollatzND` and the vendored `Erdos1135` declare no axioms.
+- `[Lean]` **Bugeaud enters as a hypothesis, not an axiom.** `Collatz.M1.m1_main` and `CollatzND.m1_sigma` have the form `BugeaudHyp → ∀ α, 1/2 < α → α ≤ 0.659 → ∃ ε > 0, ∃ K0, ∀ K ≥ K0, count ≤ 2^((α(1 − cc) − ε)K)`. The r7 versions (`m1_main_thm1`, `m1_sigma_thm1`, `m1_sigma_v3`, `m1_sigma_v3_06`, `m1_divergent_v3`) take `Collatz.M1.Bugeaud.Thm1G1 8` in its place. `bugeaudHyp_of_thm2 : Thm2 8 4 → BugeaudHyp` is proved. `rhinHyp_holds` is proved outright from Mazur's code.
+- `[computed]` **Neither hypothesis is proved anywhere.** A scan of the compiled environment for any constant of type `BugeaudHyp`, `Thm1G1 _`, `Thm2 _ _` or their components found none, and a source search agrees. The repository proves `thm1G1_eight_premises_satisfiable`, so the premise of `Thm1G1 8` is not vacuous. What is machine-checked is therefore "Bugeaud as transcribed implies the bound".
+- `[computed]` **sorry and shortcuts.** Nashida's own sources (CollatzProof/, CollatzND/, verify/) have no `sorry`, `admit`, `native_decide`, `axiom`, `implemented_by`, `extern`, `unsafe`, `#eval` or `run_cmd`. The build prints one "declaration uses 'sorry'" warning, for `collatz_conjecture` in the vendored `vendor/mazur/FormalConjectures/Wikipedia/CollatzConjecture.lean:54`, the open conjecture stated as a placeholder. No checked theorem depends on it.
+- `[Lean]` **The stopping time is the one we need.** `SigmaGt n K` is `∀ j, 1 ≤ j → j ≤ K → n ≤ T^[j] n` with `T n = if n % 2 = 0 then n/2 else (3n+1)/2`, and `SigmaCount K X` counts such n in [1, X]. So `m1_sigma` bounds the integers up to 2^(αK) that have not dropped below their start in the first K shortcut ticks, checking every intermediate tick. `m1_main` bounds the parity-word (coefficient) version. Both are asymptotic: K0 is given by existence only.
+- `[Lean]` **Explicit values at α = 0.6, as stated in Lean.** Under `Thm1G1 8`: exponent 0.6(1 − cc) − 246e-13. Under `BugeaudHyp`: 0.6(1 − cc) − 535e-16. Divergent count: x^(1 − cc − 584e-13) and x^(1 − cc − 133e-15) respectively.
+- **What this does not establish.** That `Thm1G1 8` or `BugeaudHyp` transcribes Bugeaud (2002) faithfully, including the logarithmic-height reading of condition (1); Codex has compared Theorem 2 and the printed conditions against the PDF, and that comparison remains a human reading. Nor does it check the corollary we draw about the lookahead order, which is ours.
+- Housekeeping: the v4.30.0-rc2 toolchain that elan fetched for this run was uninstalled afterwards and the temporary clone and cache (8 GB) were deleted. Kernel re-checks took 16 minutes each on this machine against the README's 35.
