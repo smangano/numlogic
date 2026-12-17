@@ -673,7 +673,17 @@ at some width in each sufficiently late constant-length band. It is
 under review. Lean now verifies the [density lemma](../mathlib/SmallMachineRankBasin.lean),
 [its application to the low word](../mathlib/SmallMachineRankBasinGuard.lean) and
 [two concrete waits for ordinary order](../SmallMachineRankNumericWait.lean).
-The general count over high words remains on paper.
+The count at this longer horizon remains on paper.
+
+At exactly $n$ ticks, [the new count](ranking-entropy.md) gives a
+stronger conclusion about the number of failures. For low alignment,
+[Lean proves](../mathlib/SmallMachineRankOptimal.lean) that ordinary
+order attains the optimum exponent $H_2(\log_3 2)$ over all fixed
+transitive well-founded synchronous comparisons. A
+[bounded forward scan](../mathlib/SmallMachineRankLookahead.lean)
+gives a strict improvement over these readers on the one-tick test.
+The [marker construction](ranking-markers.md) treats the full-width
+test with more computational work.
 
 ### Does the proof need negative integers?
 
@@ -813,7 +823,11 @@ Then run the full audit from this repository.
 python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
 ```
 
-The full audit covers 76 modules and 108 declarations, including
+The full audit covers 107 modules and 198 declarations, including
+`SmallMachineRank.Entropy.optimal`, `SmallMachineRank.Entropy.memory`,
+`SmallMachineRank.Entropy.Lookahead.missed_density`,
+`SmallMachineRank.Entropy.Lookahead.oneStep_count`,
+`SmallMachineRank.Entropy.orderTest_correct`,
 `SmallMachineRank.Basin.regular_meets_one`, `SmallMachineRank.Basin.guarded_family`,
 `SmallMachineRank.power_wait`, `SmallMachineRank.linear_wait_high`,
 `SmallMachineRank.u_minimum` and the superseded conditional

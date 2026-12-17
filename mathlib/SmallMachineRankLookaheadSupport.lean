@@ -121,25 +121,26 @@ private theorem mark_at {u : List Bool} {q B L t N z p : ℕ}
   by_contra absent
   exact out (mem_image.mpr ⟨h,mem_filter.mpr ⟨mem_range.mpr hh,absent⟩,eq⟩)
 
-private theorem build {u : List Bool} {q B L t a X : ℕ} {S : Rel}
+theorem build_word {u : List Bool} {q B L t a X : ℕ} {S : Rel}
     (hu : u.getLast? = some true) (hx : X < 2^a)
     (correct : Corrections S u q B a X)
     (ht : t ≤ a) (room : L = stride (Guard.block u q).length * (B+4))
-    (gain : 2^(t+L) ≤ 3^tailOdds X t) :
-    ∃ x : ℕ, 3*a < width x ∧
+    (gain : 2^(t+L) ≤ 3^tailOdds X t) {r : ℕ} (w : List Bool) (lenw : w.length = r) :
+    ∃ x : ℕ, 3*a+r < width x ∧ width x ≤ 3*a+1+r+L+B ∧
+      (parity x (3*a+1+r)).drop (3*a+1) = w ∧
       (∀ i ≤ a, R (Nat.repeat (rule false) i x) (Nat.repeat (rule false) (i+1) x)) ∧
       ¬ S x (Nat.repeat (rule false) t x) := by
   let m := 2*a+1
-  let N := a+m
-  obtain ⟨k,hk,par⟩ := realize X a hx (parity 0 m)
-  rw [parity_length] at hk par
+  let N := a+(m+r)
+  obtain ⟨k,hk,par⟩ := realize X a hx (parity 0 m ++ w)
+  rw [List.length_append,parity_length,lenw] at hk par
   let z := X + 2^a*k
   have count : tailOdds z t = tailOdds X t := by
     have e := congrArg (List.take t) (append_high X a k)
     rw [parity_take _ ht,parity_take _ ht] at e
     rw [← parity_count,← parity_count]
     exact congrArg (List.count true) e
-  obtain ⟨j,hj,mark⟩ := mark_at (q:=q) hu (digit_bound hx hk) (by omega : t ≤ a+m)
+  obtain ⟨j,hj,mark⟩ := mark_at (q:=q) hu (digit_bound hx hk) (by omega : t ≤ a+(m+r))
     room count gain
   obtain ⟨p,lp,vp⟩ := word_value hk
   obtain ⟨s,ls,vs⟩ := word_value hj
@@ -152,16 +153,24 @@ private theorem build {u : List Bool} {q B L t a X : ℕ} {S : Rel}
   have eq : x = X + 2^a*k + 2^N*h := by
     unfold x h N
     rw [value_append,lp,vp,vs,List.length_append,lp,ls,
-        Nat.pow_add 2 a m,Nat.pow_add 2 m L,Nat.add_assoc k,
-        Nat.mul_assoc (2^m),← Nat.mul_add,Nat.mul_add (2^a) k,
+        Nat.pow_add 2 a (m+r),Nat.pow_add 2 (m+r) L,Nat.add_assoc k,
+        Nat.mul_assoc (2^(m+r)),← Nat.mul_add,Nat.mul_add (2^a) k,
         ← Nat.mul_assoc,← Nat.add_assoc]
   change width x = _ at len
   rw [List.length_append,lp,ls] at len
-  have big : 3*a < width x := by unfold m at len; omega
-  refine ⟨x,big,?_,?_⟩
-  · apply chain (m:=m) (by omega) (by unfold m; omega)
+  have big : 3*a+r < width x := by unfold m at len; omega
+  have e : parity x (a+m+r) = (parity X a ++ parity 0 m) ++ w := by
     unfold N at eq
-    rw [eq,append_high,par,List.drop_append,parity_length,Nat.sub_self,
+    rw [eq,Nat.add_assoc a m r,append_high,par,List.append_assoc]
+  refine ⟨x,big,by unfold m at len; omega,?_,?_,?_⟩
+  · rw [show 3*a+1=a+m by unfold m; omega,e,List.drop_append,
+        List.length_append,parity_length,parity_length,Nat.sub_self,
+        List.drop_eq_nil_of_le (by simp),List.nil_append,List.drop_zero]
+  · apply chain (m:=m) (by unfold m; omega) (by unfold m; omega)
+    have pfx := congrArg (List.take (a+m)) e
+    rw [parity_take _ (by omega),List.take_append_of_le_length (by simp),
+        List.take_of_length_le (by simp)] at pfx
+    rw [pfx,List.drop_append,parity_length,Nat.sub_self,
         List.drop_eq_nil_of_le (by simp),List.nil_append,List.drop_zero]
   · apply exclude
     · apply width_pos.mp
@@ -188,8 +197,8 @@ theorem unsupported {S : Rel} (reg : Regular S) (tr : Trans S) (wf : WellFounded
     apply Nat.le_trans _ (initial_gain (H:=value u + 1) (by omega) hc small hit
       (by unfold t; omega : 32*(j+1) ≤ t) (by omega))
     exact Nat.pow_le_pow_right (by decide) (by unfold t; omega)
-  obtain ⟨x,big,steps,miss⟩ := build (a:=a) (X:=X) (q:=q) (B:=B) hu hx correct
-    (by unfold a; omega) rfl gain
+  obtain ⟨x,big,_,_,steps,miss⟩ := build_word (a:=a) (X:=X) (q:=q) (B:=B) hu hx correct
+    (by unfold a; omega) rfl gain [] (r:=0) rfl
   let f := fun i => Nat.repeat (rule false) i x
   have above (i : ℕ) (hi : i ≤ t) : cut < f i := by
     by_contra! le

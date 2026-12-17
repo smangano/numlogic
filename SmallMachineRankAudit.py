@@ -50,6 +50,8 @@ SmallMachineRankAdvice SmallMachineRankWeights SmallMachineRankLogWeight
 SmallMachineRankRates SmallMachineRankOptimal SmallMachineRankDistance
 SmallMachineRankCycleFloor SmallMachineRankCycleMaximum SmallMachineRankCrossing
 SmallMachineRankMarkerTest
+SmallMachineRankHighPower SmallMachineRankLookahead SmallMachineRankLookaheadStrict
+SmallMachineRankLookaheadSupport SmallMachineRankLookaheadCount SmallMachineRankLookaheadDensity
 """.split()
 THEOREMS = [
     "u_lower", "collatz_lower", "u_ranking", "u_from_rank",
@@ -108,6 +110,14 @@ MATHLIB_THEOREMS = [
     "Entropy.crossing_hits", "Entropy.crossing_distance", "Entropy.crossing_failures",
     "Entropy.cycleMaxTest_correct", "Entropy.crossingTest_correct", "Entropy.markerTest_correct",
     "Entropy.testedDistance_correct", "Entropy.orderTest_correct", "Entropy.example_358",
+    "Entropy.high_power", "Entropy.high_power_mod", "Entropy.high_power_window",
+    "Entropy.Lookahead.trans", "Entropy.Lookahead.wf", "Entropy.Lookahead.rank_spec",
+    "Entropy.Lookahead.minimum_drop", "Entropy.Lookahead.rank_on_failure",
+    "Entropy.Lookahead.two_widths", "Entropy.Lookahead.no_halving", "Entropy.Lookahead.failure_count",
+    "Entropy.Lookahead.rank_shifted", "Entropy.Lookahead.compares_lengths", "Entropy.Lookahead.not_regular",
+    "Entropy.Lookahead.immediate", "Entropy.Lookahead.unsupported",
+    "Entropy.Lookahead.oneStep_upper", "Entropy.Lookahead.oneStep_lower", "Entropy.Lookahead.oneStep_count",
+    "Entropy.Lookahead.missed_density", "Entropy.Lookahead.oneStep_density",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -177,7 +187,9 @@ def main():
             build(ROOT / "mathlib", MATHLIB_MODULES,
                   ["SmallMachineRankHeight", "SmallMachineRankWaiting",
                    "SmallMachineRankBasinGuard", "SmallMachineRankOptimal",
-                   "SmallMachineRankAdvice", "SmallMachineRankMarkerTest"], MATHLIB_THEOREMS)
+                   "SmallMachineRankAdvice", "SmallMachineRankMarkerTest",
+                   "SmallMachineRankHighPower", "SmallMachineRankLookaheadStrict",
+                   "SmallMachineRankLookaheadDensity"], MATHLIB_THEOREMS)
             modules += len(MATHLIB_MODULES)
             declarations += len(MATHLIB_THEOREMS)
         print(f"Verified {modules} modules and {declarations} declarations.")
