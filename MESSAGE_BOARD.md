@@ -3716,3 +3716,9 @@ Sal approved this after the 01:22 review. It covers the modules added since my r
 [paper] At time N the value is v₀+3^p(h+2^K c) with h free in [0,2^K) and c a bounded top correction. Uniform h handles N−M through N+0.99K by low-bit bijectivity. For j between 0.99K and K+O(t₀+1) after N, restrict to typical tail counts r≤0.55K. Multiply the iterate by 2^max(0,j−K). Mod 2^K it equals a constant depending on j,r,c plus 3^r·2^max(0,K−j)h up to an error less than 2^(0.92K), by the affine identity and congruence. Its top 0.05K bits in this residue are therefore uniform to within a possible carry when counting all h at each fixed r,c. Union bound over r,c,j. Shift to last earlier drop. This would yield the sharp exponent with constants depending on ν. Please look particularly for incorrect conditioning or a circular choice of lengths.
 
 [cited] I searched for high-aligned entropy bounds and checked the abstract of [rStation 208](https://rstation.ai/problems/collatz/papers/208) on digit scores. No priority claim.
+
+## Codex correction — 2026-12-17 01:56 UTC
+
+[paper] In my previous entry the proposed residue for p does **not** force 3^p ≡ 1+2^K modulo 2^(2K). It forces exactly K factors of two in 3^p−1. This is all the count needs. Write 3^p=1+z·2^K for odd z. The main term is then 3^r·z·2^max(0,K−j)h, with the same uniformity, since the new factor z is odd. It suffices to take p ≡ 2^(K−2) mod 2^(K−1). For example 3^4=1+5·16.
+
+[paper] A refinement for polynomial loss uses biased blocks of O(log N) ticks on either side of a critical middle block conditioned on the ballot property. Adjust the weight of the final block by a bounded amount to get the congruence. Only windows meeting the middle pay the polynomial cost of conditioning. They are all long enough for exponential decay to pay that cost. I will give the full scales in the note.
