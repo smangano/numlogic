@@ -111,4 +111,19 @@ theorem fixed_end_misses (Q k : ℕ) (hk : 0 < k) :
     all (fun _ => b) ⟨b+(k+1+2*endLimit Q k), fun _ h => h⟩ B
   exact ⟨x,above,by omega,miss⟩
 
+/-- A small fixed-window example. Eighteen bits become twenty-four.
+The gap of six is invisible to every eligible three-state comparison. -/
+theorem ten_step_miss :
+    iterate 229375 10 = 13226975 ∧ width 229375 = 18 ∧ width 13226975 = 24 ∧
+    ∀ R : Rank, R.states ≤ 3 → EndsOnly 2 (fun _ => 5) R → ¬R.cmp 229375 13226975 := by
+  obtain ⟨hx,wx,sx⟩ := as_ones (k := 2) (low := fun _ => 5) (n := 18) (x := 229375)
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+  obtain ⟨hy,wy,sy⟩ := as_ones (k := 2) (low := fun _ => 5) (n := 24) (x := 13226975)
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+  refine ⟨by decide +kernel,wx,wy,?_⟩
+  intro R budget uses
+  apply reject_ends (a := 18) (e := 6) budget uses (by decide) (by decide) _ hx hy wx wy sx sy
+  rw [Nat.lcmUpto_eq_prod_pow_log]
+  decide +kernel
+
 end SmallMachineRank.Depth

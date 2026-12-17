@@ -87,7 +87,7 @@ theorem width_range (M : ℕ) (hm : 0 < M) :
   exact ⟨le_csSup b lower, width_cap (by omega) h.1 h.2 c⟩
 
 /-- Chebyshev's elementary estimate suffices for the exponential scale. -/
-private lemma lcm_exp (n : ℕ) : Nat.lcmUpto n ≤ 2^(8*n) := by
+lemma lcm_exp (n : ℕ) : Nat.lcmUpto n ≤ 2^(8*n) := by
   have cheb := Chebyshev.psi_le_const_mul_self (x := (n:ℝ)) (by positivity)
   rw [Chebyshev.psi_eq_log_lcmUpto] at cheb
   have h : Real.log 4 + 4 ≤ 8 * Real.log 2 := by
