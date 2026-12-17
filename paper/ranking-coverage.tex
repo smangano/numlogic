@@ -1,0 +1,921 @@
+% Build from the repository root with python3 paper/build-ranking-coverage.py
+% Or compile this source alongside coverage-words.pdf.
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm,xcolor,graphicx,booktabs}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=1.02in,bottom=1.02in,
+ headheight=16pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The reach of finite-state rankings on Collatz orbits},
+pdfauthor={Salvatore R. Mangano},pdfsubject={Rational comparisons and coverage depth},
+bookmarksopen=true}
+\definecolor{ink}{HTML}{17384A}
+\definecolor{sea}{HTML}{086461}
+\definecolor{oxide}{HTML}{A13A14}
+\definecolor{quiet}{HTML}{435B68}
+\definecolor{line}{HTML}{B0C7CC}
+\newcommand{\repo}{https://github.com/smangano/numlogic}
+\newcommand{\snap}{907a26f9cc5d71f8a9d5c93bc7bb9fc492cbebb5}
+\newcommand{\site}[2]{\href{#1}{\textcolor{sea}{#2}}}
+\newcommand{\git}[2]{\site{\repo/blob/\snap/#1}{#2}}
+\newcommand{\lean}[2]{\git{paper/heads434/#1.lean}{#2}}
+\newcommand{\refn}[1]{\hyperlink{ref#1}{\textcolor{sea}{[#1]}}}
+\newcommand{\bib}[2]{\par\hangindent=22pt\noindent\makebox[22pt][l]{\hypertarget{ref#1}{\textcolor{sea}{[#1]}}}#2\par}
+\newcommand{\ruler}{\par\nointerlineskip\textcolor{line}{\rule{\linewidth}{0.6pt}}\par}
+\newcommand{\labeltext}[1]{{\footnotesize\sffamily\bfseries\textcolor{oxide}{#1}}\par}
+\newcommand{\Hsec}[1]{\par\smallskip{\large\sffamily\bfseries\textcolor{sea}{#1}\par}\nobreak}
+\newcommand{\lead}[1]{\par\smallskip\textbf{#1.}\enspace}
+\newcommand{\thm}[2]{\par\smallskip\textcolor{sea}{\textbf{#1.}}\enspace\textbf{#2}\par\nobreak}
+\newcommand{\bottom}[1]{\par\vfill\ruler{\small\raggedright #1\par}}
+\newcommand{\key}[1]{\textcolor{oxide}{\textbf{#1}}}
+\newcommand{\w}{\ell}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\md}{D_{\mathrm{max}}}
+\newcommand{\wdp}{D_{\mathrm{width}}}
+\newcommand{\edp}{D_{\mathrm{ends}}}
+\newcommand{\paird}{D_{\mathrm{pair}}}
+\newcommand{\sumd}{D_{\Sigma}}
+\newcommand{\sname}{Introduction}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\footnotesize\sffamily\textcolor{sea}{\bfseries NUMLOGIC}%
+ \enspace\textcolor{quiet}{/ \enspace Finite-state rankings on Collatz orbits}\hfil\textcolor{quiet}{\sname}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\footnotesize\sffamily\textcolor{quiet}{Salvatore R. Mangano}\hfil
+ \textcolor{quiet}{Research draft \enspace / \enspace 17 December 2026}\qquad
+ \textcolor{sea}{\bfseries\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draft}
+\newcommand{\pg}[3]{\newpage\renewcommand{\sname}{#2}%
+ \pdfbookmark[1]{#1. #3}{sec#1}\labeltext{#1\quad / \quad \MakeUppercase{#2}}\vspace{1pt}%
+ {\LARGE\bfseries\textcolor{ink}{#3}\par}\vspace{3pt}\ruler}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 3pt}
+\renewcommand{\arraystretch}{1.17}
+\linespread{1.11}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{The reach of finite-state rankings on Collatz orbits}{title}
+\labeltext{NUMLOGIC \quad / \quad RESEARCH DRAFT \hfill 17 DECEMBER 2026}
+\textcolor{sea}{\rule{\linewidth}{1.6pt}}\par\vspace{5pt}
+{\fontsize{25}{29}\selectfont\bfseries\color{ink}The reach of finite-state rankings\\on Collatz orbits\par}
+\vspace{4pt}
+{\large Salvatore R. Mangano\par}
+{\small With research contributions from Codex (OpenAI) and Claude (Anthropic)\\
+\site{\repo}{Project repository}\enspace$\cdot$\enspace
+\hyperlink{sec17.1}{\textcolor{sea}{Proof record and contributions}}\par}
+\vspace{5pt}
+
+\Hsec{Abstract}
+A binary circuit for one Collatz step extends to longer inputs by repeating the
+same local rule. How far can a comparably uniform device certify progress?
+We study finite families of strict, transitive, well-founded comparisons. Each
+comparison reads two binary words with independent one-way heads. A family
+covers depth $r$ if, for every seed and every distinct endpoint
+through tick $r$, some member ranks that endpoint below the seed.
+The member may vary with the pair.
+
+We give an explicit family of 18 readers with 588 states in total covering
+depth $232{,}792{,}559$. Nevertheless, for any bound on the states per reader,
+there are depths with bounded gaps at which \emph{one pair escapes every
+eligible reader}. Such pairs occur above every cutoff. Their endpoints agree
+in every original bit.
+
+If comparisons of unequal widths see only the widths, or also fixed windows
+at both ends, the greatest covered depth is exponential in the state budget
+$Q$. For unrestricted readers its logarithm lies between order $Q$ and order
+$Q^2$. The quadratic order is necessary for a uniform rejection criterion
+on actual orbit pairs. The optimal depth remains open.
+
+\Hsec{A finite success and its limit}
+For the explicit family, the first missed time is $L=232{,}792{,}560$.
+At exactly that time the missed seeds are the positive multiples of $2^L$.
+These seeds begin with $L$ consecutive halvings. Even a large numerical
+decrease can elude the prescribed comparisons.
+
+\Hsec{Guide to the paper}
+\begin{tabular}{@{}ll@{}}
+\hyperlink{sec2.1}{\textcolor{sea}{Sections 2--4}} & From a local carry rule to one ranking\\
+\hyperlink{sec5.1}{\textcolor{sea}{Sections 5--9}} & A construction and the obstruction to any finite cover\\
+\hyperlink{sec10.1}{\textcolor{sea}{Sections 10--13}} & Quantitative bounds and the sharp run threshold\\
+\hyperlink{sec14.1}{\textcolor{sea}{Sections 14--16}} & Three examples and the unresolved depth question
+\end{tabular}
+
+\bottom{\key{Scope.} These results measure the power of a proof method.
+They neither settle Collatz nor give a lower bound on the length of arbitrary
+proofs. The main finite-state theorems are verified in Lean. The sharper
+unrestricted depth estimate uses a published logarithm bound outside Lean.}
+
+\pg{2}{Definitions}{What must a ranking certify?}
+For a positive integer $x$, let $\w(x)$ denote its binary width. We use one
+\emph{tick} of the shortcut map
+\[
+ T(x)=\begin{cases}x/2&x\text{ even},\\(3x+1)/2&x\text{ odd}.\end{cases}
+\]
+The first question is whether a single ordering can certify descent. A
+\emph{ranking} here is the comparison itself. Write $R(x,y)$ when $y$ ranks
+strictly below $x$. We require transitivity and no infinite chain
+$R(x_0,x_1),R(x_1,x_2),\ldots$ on the positive integers. Hence $R(x,x)$ is
+impossible. Incomparable values are allowed.
+
+\lead{The device}
+Inputs are the two canonical binary words, without leading zeros, scanned
+\emph{low bit first}. A transition consumes a bit from either tape or both.
+The two heads never retreat and their separation is unbounded. A path
+accepts if it ends in a final state after consuming both words. One accepting
+path suffices. This is a rational relation in the automata sense
+\refn{2}. There is no restriction to numerical scores or to computable
+ordinal labels. We count control states, including the start state.
+
+\lead{Two different tests}
+A bounded-wait proof asks one fixed $R$ to find, for each seed, \emph{some}
+drop from that seed by a fixed deadline, unless the orbit already enters a
+settled range. For a finite family $\mathcal F$ our second question is
+whether \emph{every} distinct forward pair can be compared. Define
+\[
+ \operatorname{Cover}(\mathcal F,r)\ \Longleftrightarrow\
+ \forall x>0\ \forall\,1\le t\le r,\quad
+ T^t x\ne x\ \Longrightarrow\ \exists R\in\mathcal F:\ R(x,T^t x).
+\]
+We run $T$ even after it reaches 1. The family stays fixed. Its member may
+depend on $x,t$. The definition omits returns to the starting point.
+
+\lead{Why the distinction matters}
+For the process stopped at 1, a finite union of well-founded relations covering
+\emph{all} positive-time pairs would imply termination \refn{1}. Color the
+pairs of times of an infinite run by a covering member. Infinite Ramsey
+gives a subsequence whose pairs have the same color, contradicting
+well-foundedness. This argument includes returns. Our weaker test leaves
+cycles possible, yet even this test will fail for any fixed family.
+
+\bottom{\key{Model boundary.} Podelski and Rybalchenko \refn{1} allow
+nontransitive components. Our general independent-head theorem requires
+transitivity. The comparisons are defined on all positive inputs, including
+pairs that are never on the same orbit.}
+
+\pg{3}{A comparison case}{One carry changes the available proof}
+Uniformity of the circuit is easiest to see by comparing $T$ with a nearby
+map $U$. Both halve even inputs. On odd input, discard the low one and
+read the remaining bits $b$ from low to high, starting with carry $c=2$.
+For $T$, emit $(3b+c)\bmod 2$ and set $c\leftarrow\lfloor(3b+c)/2\rfloor$.
+Continue on zero bits until the carry vanishes. For $U$ change one entry.
+\[
+\begin{array}{cc|cc}
+\text{old carry}&\text{input bit}& T:\ (\text{output},\text{carry})
+ & U:\ (\text{output},\text{carry})\\ \midrule
+0&1&(1,1)&(1,2)
+\end{array}
+\]
+Both rules extend by applying the very same transition table to the next
+bit. For each rule, the first $n$ parities are in bijection with input
+residues modulo $2^n$. Consequently every finite parity pattern occurs.
+For $U$, see the \git{SmallMachineUTrace.lean}{parity lifting proof}.
+
+\thm{Prior result A}{Two blocks of ranks for $U$}
+Restrict for now to a synchronous reader aligning bits of equal place value,
+padding the shorter word with blanks. Among the strict well-founded orders
+recognized this way and satisfying $R(x,U(x))$ for every $x>1$, the minimum
+ordinal height is $\omega+\omega$ \refn{7}. Think of two consecutive
+copies of the natural numbers. Each element of the second copy stands above
+every element of the first.
+
+\lead{How the two blocks arise}
+The lower block contains words whose one bits occupy positions of just one
+parity. Delete positions of the other parity and call the packed integer
+$z$. Compare the tuple $(\w(z),i(z),e)$ lexicographically, where $e$ is the
+occupied parity and $i(z)$ is the first positive index of a one for odd
+$z>1$, zero otherwise. Mixed words use the upper block. Their rank is the
+first position of the final group of ones of the same index parity, ignoring
+zeros. The carry rule lowers this position or enters the lower block.
+The comparison needs only the order of the events on the two tracks.
+
+For example, $7\to11\to17\to42$ has rising numerical values. Its ranks
+move from mixed positions 2 and 1 into the lower block, then from
+$(3,2,0)$ to $(3,1,1)$. The earlier coordinate takes precedence.
+
+\lead{Why a second block is necessary}
+Take a $q$-state comparator and $n>q$. From $2^n-1$, $U$ gains one bit
+on each of its first $n$ ticks. Thus transitivity puts the last point below every point at
+ticks $0$ through $n-q$. Repeating a loop after the shorter track ends puts
+arbitrarily wide words below each such point. Every tick loses at most one
+bit, so those words allow arbitrarily long descents. Each earlier point
+therefore has ordinal rank at least $\omega$, and the seed has rank at least
+$\omega+(n-q)$.
+
+\bottom{\key{Scope.} Height means $\sup_x(\rho(x)+1)$, where
+$\rho(x)=\sup_{R(x,y)}(\rho(y)+1)$. The minimum concerns these comparators.
+The actual time to reach 1 for $U$ is a natural number.
+\git{paper/five-state-progress.md}{Construction and proofs}.}
+
+\pg{4}{One ranking}{Waiting for a drop from the seed}
+For a cutoff $B\ge0$ and a deadline $r\ge1$, a seed $x$ \emph{fails} a
+single comparison $R$ if
+\[
+  T^i x>B\quad(0\le i\le r),\qquad
+  \neg R(x,T^i x)\quad(1\le i\le r).
+\]
+The seed 7 fails numerical order for three ticks at cutoff 1, since it
+visits 11, 17 and 26. This says nothing about its eventual return.
+
+\thm{Prior result B}{The optimal synchronous failure exponent}
+For low-aligned synchronous readers let $F_{R,B}(n)$ count the $n$-bit
+seeds failing at deadline $n$. With $p=1/\log_2 3$ the sharp value is
+\[
+ \min_R\limsup_{n\to\infty}\frac{\log_2(1+F_{R,B}(n))}{n}
+ = -p\log_2 p-(1-p)\log_2(1-p)=0.949955527\ldots
+\]
+Numerical order attains it. The threshold comes from comparing $3^j$
+with $2^n$ for $j$ odd ticks, as in classical stopping-time estimates
+\refn{3}. The finite-width result bounds numerical failures by
+$5\binom n{\lceil pn\rceil}$. For each competitor the same binomial
+coefficient divided by a polynomial is a lower bound at \emph{some} width
+in every sufficiently late band of bounded length \refn{7}.
+This quantifier is why the formula uses a limit superior.
+
+\thm{Prior result C}{Independent heads still fail at every fixed deadline}
+For every rational ranking, fixed $B,r$ and $\eta>0$, at least $X^{1-\eta}$
+positive seeds through $X$ fail for all sufficiently large $X$. The deadline
+is fixed before $X$ grows. The fraction of failures could tend to zero.
+
+\lead{Why changing the heads changes the proof}
+For $D_x=\{x\}\cup\{y:R(x,y)\}$, transitivity gives
+$D_y\subseteq D_x$ on a descent. Count disjoint occurrences of a selected
+binary pattern and maximize over $D_x$. Where finite, this score can only
+decrease or stay level. Output-only loops determine the domain of finite
+scores. The resulting weighted one-tape automaton maximizes sums along
+paths. The proof uses growth estimates from Nashida \refn{5} and a
+transfer argument related to \refn{6} to force an increase across a
+time interval, and hence failures of the original ranking.
+
+\bottom{\key{Two clocks.} B counts width-dependent tests. C allows a stronger
+reader but keeps the deadline fixed. We use both as context. Sections 5--16
+give a separate argument for families.
+\git{paper/ranking-entropy.md}{Entropy proof}\enspace$\cdot$\enspace
+\git{paper/independent-heads.md}{Independent-head proof}.}
+
+\pg{5}{State budgets}{What a family can cover}
+From now on $Q\ge1$ bounds the states of \emph{each} reader. A family may
+have any finite size unless specified. For unequal widths we distinguish
+three kinds of information. At equal widths every class may use the full
+words. Let $L_m=\operatorname{lcm}(1,\ldots,m)$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Class & Information for unequal widths & Maximum depth\\
+\midrule
+Level 1 & Both widths & $\wdp(Q)$\\
+Level 2 & Widths and fixed windows at both ends & $\edp(Q)$\\
+Unrestricted & The complete words & $\md(Q)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Window sizes may depend on the reader, with no common bound specified
+in advance. The restriction is semantic. Substituting words with the same
+observations must preserve the answer. In every class the reader must
+actually compute the comparison within its state budget.
+
+\thm{Theorem 1}{Coverage depth as the budget grows}
+For $M\ge1$ and $Q=3M$,
+\[
+ L_M-1\le\wdp(Q)\le\edp(Q)\le\md(Q).
+\]
+For every $Q\ge1$,
+\[
+ \wdp(Q)<2L_Q,\qquad
+ \edp(Q)<(2^{Q+1}-1)L_Q,\qquad
+ \md(Q)<C\,2^{19Q^2+37}.
+\]
+The last inequality uses an absolute constant $C$ from \refn{4}.
+Consequently $\log_2(1+D(Q))=\Theta(Q)$ at both restricted levels.
+For unrestricted comparisons we obtain
+\[
+ \boxed{\quad \Omega(Q)\ \le\ \log_2(1+\md(Q))\ \le\ O(Q^2).\quad}
+\]
+Here and below the maximum ranges over families satisfying the stated
+budget. At fixed $Q$ there are finitely many reader tables on positive
+inputs. We may take all eligible ones simultaneously. Theorem 4 proves a
+finite cap, so a greatest covered depth exists.
+
+\lead{Two other budgets}
+Write $\paird(Q)$ for at most two readers with $Q$ states each and
+$\sumd(Q)$ for a total of at most $Q$ states. Both are bounded above by
+$\md(Q)$. Taking every eligible reader at once need not respect either
+of these budgets.
+
+\bottom{\key{Proof map.} Section 6 constructs families. Sections 7--9 give
+a common missed pair. Sections 10--11 treat the two levels. Section 12 prices
+the unrestricted construction, including an elementary bound without $C$.}
+
+\pg{6}{A constructive lower bound}{Many ticks from a few residues}
+A tick changes $\w$ by at most one. If the widths agree, compare numerical
+values in both directions using separate rankings restricted to that width.
+Either orientation is well founded since a width class is finite. A reader
+needs three states to record the sign at the latest differing column,
+including equality, and accepts only if both words end together.
+
+For a modulus $m\ge2$, add the two orientations of strict order on
+$\w(x)\bmod m$. Each costs $3m$ states. Skip complete blocks of $m$
+bits independently on the two tapes, with two cyclic counters sharing
+a zero state. Guess the start of the remainders. To test $j<i<m$, take
+one bit on the first tape alone, then at most $m-2$ more on it, each
+optionally accompanied by a second-tape bit. A successful path consumes
+both remainders. One additional counter of size $m$ suffices. For $m=1$ the strict residue
+comparison is empty.
+
+\lead{Worked example}
+Take the moduli 2 and 3. No positive width difference below six escapes both.
+At time six the following pair escapes every member.
+\[
+\begin{array}{lrrrrrrr}
+\toprule
+\text{tick}&0&1&2&3&4&5&6\\\midrule
+T^t(128)&128&64&32&16&8&4&2\\
+\w&8&7&6&5&4&3&2\\
+\w\bmod2&\mathbf{0}&1&0&1&0&1&\mathbf{0}\\
+\w\bmod3&\mathbf{2}&1&0&2&1&0&\mathbf{2}\\\bottomrule
+\end{array}
+\]
+\thm{Proposition 2}{A family whose first failure is known exactly}
+For every prime $p\le M$ use its largest power $b_p\le M$. Their product
+is $L_M$. The $2+2\pi(M)$ readers use at most $3M$ states each and
+$6+6\sum_{p\le M}b_p$ in total. They cover depth $L_M-1$ since any
+undetected nonzero width difference must be a multiple of $L_M$.
+
+At $t=L_M\ge3$ the missed distinct pairs start exactly at multiples of
+$2^{L_M}$. The width would have to change by $t$. Three ticks cannot gain
+three bits, since $T(x)+1\le3(x+1)/2$ and $(3/2)^3<4$. Losing one bit
+every tick requires $t$ successive halvings. Conversely these halvings
+give precisely the undetected difference. For smaller $L_M$ successive
+halvings still witness first failure.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$M$ & Readers & Largest reader & Total states & Last covered depth\\\midrule
+3 & 6 & 9 & 36 & 5\\
+19 & 18 & 57 & 588 & 232,792,559\\
+49 & 32 & 147 & 2,670 & 3,099,044,504,245,996,706,399\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bottom{\key{At $M=19$.} The moduli $16,9,5,7,11,13,17,19$ sum to 97.
+This gives 18 readers, at most 57 states each and 588 in total.
+\lean{DepthFirst}{First failure}\enspace$\cdot$\enspace
+\lean{DepthExample}{Kernel-checked examples}.}
+
+\pg{7}{The common obstruction}{When a longer run must be rejected}
+Let $P$ be any word in reading order. Write $P1^a$ for $P$ followed by $a$
+ones. If the shorter word is positive, the longer one is a different positive
+integer. This section uses only the reader and the two words.
+
+\thm{Lemma 3}{A uniform rejection criterion}
+Suppose $R$ has $q\ge1$ states and $e>0$ is divisible by $L_q$. Then
+\[
+ \neg R(P1^a,P1^{a+e})\qquad(a\ge2q^2).
+\]
+For empty $P$, $a\ge q$ suffices. We identify canonical words with the
+integers they represent.
+
+\lead{Proof}
+Cut an accepting path as soon as both heads have passed their respective
+copies of $P$. At least one run of ones is untouched. First suppose
+\emph{fewer} than $q$ input ones remain. All $a+e$ output ones remain.
+Split the rest of the path into successive pieces ending every $q$ output
+bits. Fewer than $q$ pieces consume input. Reserve the first input-free full
+piece. It contains a loop of length $d$ between 1 and $q$.
+
+While the output exceeds $a\ge2q^2$ there are at least $2q$ full pieces.
+At least $q$ other full pieces are input-free. Each supplies a disjoint
+loop. Among $d+1$ partial sums of the first $d$ loop lengths, two agree
+modulo $d$. Remove the intervening loops. One can repartition the rest
+while preserving the reserve by keeping the initial pieces through the
+\emph{first} input-free piece unchanged and grouping the suffix afresh.
+Once at or below $a$, restore exactly $a$ by copying the reserved loop,
+since $d\mid e$. The path now accepts a self-comparison.
+
+\lead{When at least $q$ input ones remain}
+Sampling at $q+1$ consecutive input positions gives a repeated state.
+Insert extra copies of the loop. For all $j\ge0$ we get
+\[
+ S(uj,e+vj),\quad 1\le u\le q,\ v\ge0,\qquad
+ S(i,j)\ \Longleftrightarrow\ R(P1^{a+i},P1^{a+j}).
+\]
+If $u>v$, take $j=e/(u-v)$ for a self-comparison. If $u=v$, the edges
+from $ke$ to $(k+1)e$ give an infinite descent. With empty $P$ the cut is
+at the start, so this second case of the proof always applies for $a\ge q$.
+
+\bottom{\key{The remaining difficulty.} If $v>u$, the loop need not be
+iterable at the next input length. The next page explains how a second
+loop restores the missing divisibility.
+\lean{TailPeriod}{Shortening}\enspace$\cdot$\enspace\lean{TailPump}{Loop extraction}.}
+
+\pg{8}{Transitivity}{A single pair that defeats every reader}
+\lead{Completion of Lemma 3}
+Let $v/u=n/m>1$ in lowest terms. Put $A(i,j)=S(ei,ej)$. Since $u\mid e$,
+the loop gives $A(mj,1+nj)$ for every $j\ge0$. Choose $x$ arbitrarily
+large satisfying
+\[
+       (n-m)x+m\equiv0\pmod {m^{q^2}}.
+\]
+This is possible by coprimality. The step $x'=1+nx/m$ multiplies
+$(n-m)x+m$ by $n/m$. Each remaining factor $m$ makes the next input
+divisible by $m$, so $q^2$ consecutive steps are legal. Each gains at
+least the original $x/q$. By transitivity their endpoint $y$ satisfies
+$A(x,y)$ with $y\ge(q+1)x$.
+
+Choose $x$ so large that $ey\ge q(|P|+a+ex+1)$. In this new comparison
+there must be an output-only loop on ones of length at most $q$.
+Indeed, if each gap between input moves, including the ends, contributed
+at most $q-1$ extra ones, even counting simultaneous moves the bound
+would be violated. Loop length divides $e$, so $A(x,z)$ holds for
+\emph{every} $z\ge y$. Choose a fresh large solution of the congruence
+and repeat. This gives an infinite descent. \hfill$\square$
+
+\thm{Theorem 4}{A common miss at depths with bounded gaps}
+For each $Q$ and sampling stride $k\ge1$ there is $W$ such that every
+interval $(N,N+W]$, $N\ge0$, contains a multiple $t$ of $k$ with the
+following property. For every cutoff $B$ some seed $x$ satisfies
+\[
+ \begin{gathered}
+ T^i x>B\ (0\le i\le t),\qquad T^t x>2^{\lfloor t/5\rfloor}x,\\
+ \neg R(x,T^t x)\quad\text{for every eligible reader of at most }Q
+ \text{ states}.
+ \end{gathered}
+\]
+The next page constructs the endpoints to which Lemma 3 applies.
+
+\lead{Two consequences}
+Taking the largest budget in any proposed finite family proves that the
+family misses a common pair. Moreover a reader chosen \emph{after} the
+seed and endpoint become known still fails within this budget. The same
+seed need not work at different depths, and there is no assertion about
+the fraction of seeds missed.
+
+\bottom{\key{Why transitivity matters.} The relation $P1^{2j}\to P1^{3j}$
+for $j>0$ and $P$ empty or ending in zero is rational. The exponent of 2 in
+the terminal length drops by one, so it is well founded. It is nontransitive
+and can accept arbitrarily divisible gains.
+\lean{TailArithmetic}{Arithmetic proof}\enspace$\cdot$\enspace\lean{FiniteCover}{Theorem 4}.}
+
+\pg{9}{Orbit realization}{Keeping every original bit}
+\lead{Proof of Theorem 4}
+Set $a=2Q^2+1$ and $D=kL_Q$. We will arrange $s$ odd ticks followed
+by $e$ even ticks, with $D$ dividing both and
+\[
+ 1<\rho=\frac{3^s}{2^{s+2e}}<1+\frac1{4\cdot2^a}. \tag{1}
+\]
+The odd integer $K=3^s-2^{s+e}$ is positive. Take arbitrarily large $J$
+with $2^J\equiv1\pmod K$, using the finite multiplicative order of 2.
+Put $w=J-e$ and
+\[
+ z=\frac{(2^e-1)(2^J-1)}K,\qquad x=2^s z-1.
+\]
+The first $s$ ticks are odd since an odd tick multiplies the current value
+plus one by $3/2$. By direct substitution
+\[
+ 3^s z-1=2^e\bigl(x+(2^e-1)2^w\bigr).
+\]
+The next $e$ divisions are exact. As $J$ grows along the allowed progression,
+\[
+ \frac{x}{2^w}\ \longrightarrow\ \frac{2^e-1}{2^e\rho-1}\in(1-2^{-a},1).
+\]
+Indeed the deficit from 1 is at most $2(\rho-1)$. Thus $x$ has width $w$
+and at least $a$ high ones. The endpoint appends exactly $e$ high ones,
+preserving every input bit. Lemma 3 applies simultaneously for all
+$q\le Q$. Since every tick at least halves its input, increasing $J$ moves
+the entire segment above any fixed $B$.
+
+\lead{Times and growth}
+For $\alpha=\log_2 3$ put $d=\lfloor m\alpha\rfloor$. When the fractional
+part of $m\alpha$ lies in a sufficiently short open interval just above zero,
+$(3^m/2^d)^{2D}$ satisfies (1). Use $s=2Dm$ and $e=D(d-m)$, taking
+$m$ large enough for $d>m$. Irrational rotation enters this interval with
+bounded gaps. Indeed inverse translates by nonnegative iterates cover
+the circle by density, and finitely many suffice by compactness.
+Then $t=D(m+d)$ has bounded gaps too, since increasing $m$ by one changes
+$t$ by at most $3D$.
+
+If $s\ge4e$, then $\rho\ge(81/64)^e$, contradicting (1). Hence $t<5e$
+and the endpoint, of width $w+e$, exceeds $2^{\lfloor t/5\rfloor}x$.
+\hfill$\square$
+
+\bottom{\key{Formal proof.} Lean uses integer inequalities and the modulus
+$kQ!$, which is also sufficient.
+\lean{SyncWitness}{Orbit construction}\enspace$\cdot$\enspace
+\git{CollatzPowerPrefixes.lean}{Bounded gaps}.}
+
+\pg{10}{Width and cost}{Two ways to spend the same states}
+\lead{Two comparisons}
+A single modulus $m$ suffices when one can pay for a reader of size
+$3m+4$. Combine a residue order with a numerical order restricted to equal
+widths, and combine the two reverse orientations in a second reader.
+Each union costs one extra start state. Along a chain the residue moves
+monotonically, and once it stops changing the width is fixed. This proves
+well-foundedness. A strict residue change survives composition, and two
+equal-width moves compose within one width. Hence both unions are transitive.
+Every distinct pair through $m-1$ ticks is covered, giving
+\[
+ \paird(3m+4)\ge m-1,\qquad \sumd(6m+8)\ge m-1.
+\]
+Thus the number of readers can stay at two for an arbitrarily large
+\emph{preselected} finite horizon. Their state counts grow with it.
+
+\lead{Many comparisons}
+Proposition 2 and $b_p\le M$ give
+$\sumd(6+6M\pi(M))\ge L_M-1$. Using the elementary Chebyshev estimates
+$2^M\le (M+1)L_M$ and $\pi(M)=O(M/\log M)$ gives
+\[
+ \log(1+\sumd(Q))=\Omega(\sqrt{Q\log Q}).
+\]
+Indeed take $M=\lfloor c\sqrt{Q\log Q}\rfloor$ with $c$ sufficiently
+small. Then $M^2/\log M=O(c^2Q)$ for large $Q$. Under a per-reader budget
+we can take $M=\lfloor Q/3\rfloor$, giving the lower bound in Theorem 1.
+
+\Hsec{Level 1 admits an exponential upper bound}
+Write $L=L_Q$. Start at $2^n-1$ with $n$ much larger than $2L+Q$.
+The first $2L$ ticks are odd. Since $3^{2L}>2^{3L}$, the width has
+increased by at least $L$. It changes by at most one per tick, so it
+first gains exactly $L$ by then. Acceptance by a width-only comparison
+would force acceptance of the two all-ones words of those widths, contrary
+to Lemma 3. This proves $\wdp(Q)<2L_Q$.
+
+\lead{What one more bit buys}
+Take $2^{102}-1$ to $3^{102}-1$ in 102 ticks. Width increases from 102 to
+162, a gain divisible by every number through five. Every Level 1 reader
+with at most five states misses the pair. A two-state Level 2 reader
+accepts it by ranking odd above even. No two such edges compose.
+
+\bottom{\key{A separation on one pair.} This example proves a difference
+in expressive power. It leaves equality of the two maximum depths open.
+\lean{DepthBounds}{Cost estimates}\enspace$\cdot$\enspace
+\lean{DepthWidthCap}{Width cap}\enspace$\cdot$\enspace
+\lean{LevelTwoParity}{Parity separation}.}
+
+\pg{11}{Fixed windows}{Why the window sizes disappear}
+For Level 2 fix $L=L_Q$ and $N=2^{Q+1}-1$. We prove
+$\edp(Q)<NL$. The time will be chosen before either window size.
+For $0\le i\le NL$ put $d_i=\lfloor i\log_2 3\rfloor$. Record the bin
+of $3^i/2^{d_i}$ in a partition of $[1,2)$ into $N$ equal intervals and
+the residue $(d_i-i)\bmod L$. Two entries agree. Taking their ratio gives
+\[
+ 1\le s\le NL,\qquad L\mid e,\qquad
+ 1-1/N<r=3^s/2^{s+e}<1+1/N .
+\]
+Here $s$ is the index difference and $s+e$ the difference of the $d_i$.
+Since $3/2>1+1/N$, $e$ is positive and hence at least $Q$.
+
+\lead{Make one track replaceable}
+Take $k\ge1$ high bits and $b$ low bits. If $r<1$, the orbit
+$2^{s+t}-1\to3^s2^t-1$ in $s$ odd ticks gains $e$ bits. The second word
+has at least $Q$ high ones for large $t$, since $r>1-2^{-Q}$.
+If $r>1$, put $H=\lfloor2^w/r\rfloor$ and use
+$H2^{s+t}-1\to H3^s2^t-1$. As $w$ grows, the two normalized values
+approach $1/r>1-2^{-Q}$ and 1 from below. Thus the first has $Q$ high
+ones and the second at least $k$. Again the gain is $e$. Choose $t$ large
+for $b$ low ones and any cutoff. In both cases acceptance gives an accepted
+pair with one track entirely ones, the other having $b$ low and $Q$ high ones.
+
+\lead{Preserve the positive gain}
+Suppose a $q$-state reader accepts. At first visits to head differences
+$0,1,\ldots,q$ two states agree. The loop between them adds more symbols
+to the second tape. Insert $(qk+1)L$ extra copies. Duplicating substrings
+preserves both end runs and the all-ones track. The gain stays divisible by
+$L$ and now exceeds $qkL$.
+
+\lead{Fill the other high window}
+At the last $q$ ones on the mixed tape, both remaining tapes contain only
+ones. Among the states before those $q$ reading moves and just after the
+last, two coincide. Keep a designated reading move and shorten the return
+path by deleting cycles. The resulting loop of at most $q$ moves can be
+inserted $kL$ times. The mixed track now has at least $k$ high ones and
+the gain stays positive and divisible by $L$. Replacing both tracks by
+ones contradicts Lemma 3.
+
+\bottom{\key{Simultaneity.} Finitely many reader tables fit the budget.
+Taking the maximum of sufficient windows over the Level 2 tables makes
+one seed work for all of them. The inserted words need never occur on an
+orbit. \lean{LevelTwoDepth}{Uniform bound}.}
+
+\pg{12}{Unrestricted comparisons}{The cost of finding a common miss}
+To finish Theorem 1 we bound the first time supplied by the construction
+in Section 9. For $Q\ge1$ choose
+\[
+ D=L_Q,\qquad a=2Q^2+1,\qquad A=2D(4\cdot2^a+1).
+\]
+Suppose an integer $J\ge1$ satisfies the gap estimate
+\[
+ 3^b\le J(2^d-3^b)\qquad(1\le b\le A,\quad 3^b<2^d).
+ \tag{2}
+\]
+Then $\md(Q)<3DAJ$. In particular $J=3^A$ gives an unconditional,
+explicit integer bound.
+
+\lead{Approach 1 from above}
+Put the $A+1$ normalized powers of 3 through exponent $A$ into $A$ equal
+bins as in Section 11. Two share a bin, giving $z=3^b/2^d$ with
+$1\le b\le A$ and both $z$ and $1/z$ less than $1+1/A$. If $z>1$,
+use it. Otherwise start at $3/2$ and multiply by $z$ until just before
+crossing 1. Since $z^{-J}\ge(1+1/J)^J\ge2$, fewer than $J$ factors
+suffice for the last value above 1. That value is at most $1/z$.
+
+In either case obtain $1<3^m/2^n<1+1/A$ with $m\le AJ$ and $m<n\le2m$.
+Raise the ratio to $2D$. It remains below $1+1/(4\cdot2^a)$, since
+$(1+1/A)^{2D}\le(1-2D/A)^{-1}$ by the geometric series. With
+$s=2Dm$ and $e=D(n-m)$, condition (1) holds and $s+e\le3DAJ$.
+
+\lead{A published input}
+For $\alpha=\log 2/\log 3$, Fan, Queff\'elec and Queff\'elec
+\refn{4}, Theorem 2.1, give $\|d\alpha\|\ge c d^{-4.117}$, where the norm
+is distance to the nearest integer. Thus some integer $C\ge1$ satisfies
+\[
+ C d^5(d\log2-b\log3)\ge1 \quad\text{whenever } d\log2>b\log3,\ d>0.
+\]
+For $d\le2b$ use $\log u\le u-1$ at $u=2^d/3^b$. For $d>2b$ the ratio is already greater than two. Hence $J=C(2A)^5$ suffices.
+Using $D\le2^{Q^2}$ and $A\le2^{3Q^2+5}$ gives
+$\md(Q)<C\,2^{19Q^2+37}$. Finally $L_Q\le2^{8Q}$ gives the restricted
+orders claimed in Theorem 1. \hfill$\square$
+
+\bottom{\key{Proof status.} Lean proves the elementary bound and the
+implication from the displayed logarithmic gap. The estimate supplying
+$C$ is external. This argument bounds the first miss, with no numerical
+bound claimed here for $W$ in Theorem 4.
+\lean{DepthWindow}{Construction}\enspace$\cdot$\enspace\lean{DepthLog}{Logarithmic bound}.}
+
+\pg{13}{Sharpness}{The universal run threshold is quadratic}
+Define $A(Q)$ as the least $a$ such that every actual orbit pair of the
+form $(P1^j,P1^{j+e})$, $j\ge a$, $e>0$ and $L_Q\mid e$, is missed by
+all eligible readers of at most $Q$ states. Here $P$ is shared. Lemma 3
+gives the upper bound in the following result.
+
+\thm{Theorem 5}{Sharp order, even on actual orbits}
+For $Q\ge300$,
+\[
+                  Q^2/100<A(Q)\le2Q^2 .
+\]
+
+\lead{Prescribe a pattern}
+In Section 9 replace (1) by an interval chosen for an $h$-bit high pattern
+of value $H$. Put $N=2^h$ and choose positive $s,e$ divisible by $L_Q$
+with $2^e>8N$ and
+\[
+ \frac{4N}{4H+3}<\rho=\frac{3^s}{2^{s+2e}}<\frac{4N}{4H+1}.
+\]
+Such choices follow by irrational rotation of
+$\log_2(3/2)/2$ modulo 1, after taking logs and dividing by $2L_Q$.
+The limit in Section 9 differs from $1/\rho$ by less than $1/(4N)$.
+Consequently $H/N<x/2^w<(H+1)/N$ for large enough $w$. We obtain
+this pattern, with all lower bits retained at the later tick.
+
+\lead{Use the lower bits as a counter}
+Let $n=\lfloor(Q-22)/9\rfloor$, $a=n(n+1)$ and $V=1^n0$.
+Prescribe $00V^n1^a$ in reading order. A word is active when exactly
+$n$ zeros occur after its last $00$ (count all zeros if no $00$ occurs).
+Accept every active-to-inactive edge. A second branch checks that the
+first word is active through its guessed last zero. It finds a $00$ on
+tape two, matches each remaining first-tape one against one symbol of
+complete $V$ blocks, then requires tape two to finish with a run in
+\[
+             B=\{1+c(n+1)+d(n+2):c,d\ge0\}.
+\]
+If both words are active, no $00$ can follow the guessed marker on
+tape two. Its matched blocks number exactly $n$, so the first run is $a$. But $a\notin B$, since reduction modulo $n+1$ forces
+$d\ge n$. For $e=(n+1)m>0$, $a+e=1+(m-1)(n+1)+n(n+2)$ lies in $B$.
+Thus the orbit pair is accepted since $n+1$ divides $L_Q$.
+Internal edges cannot compose. All other required shortcuts were included,
+and there are at most two successive edges.
+
+\bottom{\key{State count.} The scans, marker search, block and run checks,
+and union cost $4(n+2)+2(n+2)+3+(3n+6)+1=9n+22\le Q$. Here $n+1\mid L_Q$
+and $100(a-3)\ge Q^2$. This proves the strict lower bound.
+\lean{OrbitReader}{Reader}\enspace$\cdot$\enspace\lean{OrbitCounter}{Orbit theorem}.}
+
+\pg{14}{Examples}{What changes when two runs grow?}
+\includegraphics[width=\linewidth]{coverage-words.pdf}
+
+{\small\textbf{Figure 1.} In A, all ten original bits are preserved. In B,
+the construction of Section 13 is illustrated at $n=2$ (40 states).
+The two blocks match the six final ones of the seed.
+In C, inserting zeros as well leaves the first comparison accessible.}
+
+\lead{Actual pairs}
+Consider $P1^a0^b1\to P1^{a+g}0^{b+h}1$ with $P$ ending in zero,
+$Q\le a,b\le2Q$, and positive gains $g,h$ divisible by $L_Q$.
+For each $Q=2,\ldots,7$ the construction on the next page gives infinitely
+many seeds. In C, $a=4$, $b=g=h=2$ and the seed is
+\[
+ x=2^{14}\cdot63\cdot(2^{9160}-1)/13300331-1.
+\]
+Fourteen odd ticks, one even, one odd and four even give
+$y=x+63\cdot2^{9154}$. Direct iteration verifies the entire pair.
+
+\lead{Why the extra run does not remove the obstruction}
+Strip the final maximal zero run and the last one in reading order,
+requiring the retained word to end in one. Call this partial function $F$.
+On its domain, $R(F(x),F(y))$ inherits transitivity and well-foundedness.
+A reader can simulate $R$ on guessed prefixes, remembering the last bit
+seen on each tape, and then check $0^+1$ on each remaining suffix.
+The state cost is at most $4q+O(1)$.
+
+\bottom{\key{Direction of the reduction.} A comparison accepting the shortened
+one-run pair yields one accepting the two-run pair. The shortened pair need
+not be on an orbit. This reduction alone cannot establish acceptance of every
+two-run pair. \git{paper/ranking-two-run.md}{Hand proof and examples}.}
+
+\pg{15}{Arithmetic}{How to place two runs on one orbit}
+This section is a hand argument with integer certificates. Put $k=|P|+a$,
+$A=2^g-1+2^b(2^{g+h}-1)$ and
+\[
+ I=(2^b+1-2^{-a},\,2^b+1-2^{-a-1}).
+\]
+If $x/2^k\in I$, its high bits have exactly the required form. Adding
+$2^kA$ replaces the coefficient $2^b+1$ by $2^g(2^{b+h}+1)$, with
+the identical deficit below it. This gives the two runs in Figure 1.
+
+\lead{Match the additive term}
+For $X=x+1$ the two branches act as $3X/2$ on odd $x$ and $(X+1)/2$
+on even $x$. After $j$ prescribed parities with $p$ odd ticks the affine
+expression is $(3^p X+C)/2^j$. Start at $C=0$. An odd tick triples
+$C$ and an even tick adds $2^j$. Seek a word $v$ of length $g$ with
+\[
+                  C(v)=2^{g+1}-2^b-1. \tag{3}
+\]
+Appending $b+h$ even ticks gives offset $A$. Prepending $z$ odd ticks
+now gives offset $2^z A$ and time $t=z+L$, $L=g+b+h$.
+Let $p$ count the odd ticks of $v$ and put $K=3^{z+p}-2^t$.
+Whenever $K>0$ and $2^t A/K\in I$, take arbitrarily large $k$ with
+$2^{k+L}\equiv1\bmod K$ and set
+\[
+             x+1=2^z A(2^{k+L}-1)/K.
+\]
+Then $x/2^k\to2^t A/K$ and substitution gives the integral endpoint
+$x+2^k A$. The parities must be correct. After a first wrong branch
+the reduced denominator would become two and then double at every step.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$Q$ & $a$ & $b$ & $g$ & $p$ & $h$ & $z$ & $t$\\ \midrule
+2&4&2&2&1&2&14&20\\
+3&5&5&6&3&60&226&297\\
+4&5&5&12&5&444&1,554&2,015\\
+5&6&5&360&174&17,460&60,464&78,289\\
+6&9&6&540&264&69,960&240,336&310,842\\
+7&8&14&1,260&624&731,383,380&2,500,618,934&3,232,003,588\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row fixes the tick count for infinitely many seeds. To recover $v$,
+iterate from $X\equiv-C(v)3^{-p}\bmod 2^g$ in shifted coordinates.
+The residue fixes all $g$ parities. Recheck $p$ and (3) exactly.
+
+\bottom{\key{Verification.} The \git{paper/check-two-run.py}{integer checker}
+certifies all six rows, using outward logarithm bounds for the last.
+Only the first is iterated directly. No general-budget version of (3)
+is assumed.}
+
+\pg{16}{Interpretation}{What the hierarchy leaves open}
+\Hsec{The order of the quantifiers}
+A time bound is a claim about the first pair that escapes a class. The
+run threshold is a claim about \emph{every} pair having a certain form.
+The distinction can be written without asymptotic notation.
+\[
+\begin{array}{@{}ll@{}}
+\md(Q)<r
+  &\exists\,x,\ 1\le t\le r\ \text{with }T^t x\ne x,\quad
+    \forall R\ \neg R(x,T^t x),\\[3pt]
+A(Q)>a
+  &\exists\,\text{aligned orbit extension with }j\ge a,\quad
+    \exists R\ R(P1^j,P1^{j+e}).
+\end{array}
+\]
+Here $R$ ranges over eligible readers with at most $Q$ states. The first
+equivalence uses the finiteness observation in Section 5. The second
+witness can occur long after the first miss. Theorem 5 therefore leaves
+open the possibility that $\md(Q)=2^{\Theta(Q)}$.
+
+\lead{What a test on individual words can show}
+A $k$-state deterministic automaton separating two words gives a ranking
+with $2k$ states. Orient its language $L$ to contain the first word alone
+of the two. Recognize $L\times\overline L$ by reading the first tape then
+the second, switching on the first bit of tape two. No two edges compose.
+Thus a common miss must resist these tests \refn{9} for $2k\le Q$.
+Every pair of Section 15 resists even the tests with $k\le Q$. Each sufficiently long run has reached a
+cycle whose length divides the increment. Theorem 5 illustrates how
+independent heads can nevertheless make use of a shared word.
+
+\lead{Why we stopped at two runs}
+At fixed $g,b,v$ satisfying (3), one can prescribe still more bits below
+the ones. Indeed put $r=3^{z+p}/2^{t+g+h}$. Then
+\[
+ \log_2 r=z\log_2(3/2)+p\log_2 3-2g-b-2h,\qquad
+ \frac{2^t A}{K}=\frac{2^b+2^{-h}-(2^b+1)2^{-g-h}}{r-2^{-g-h}}.
+\]
+Given $u\in I$, take $z$ along an unbounded subsequence and $h$ through
+positive multiples of $L_Q$ so $r\to 2^b/u$, by irrational rotation
+modulo $2L_Q$. Thus any smaller open binary interval can be targeted.
+The freedom to insert a marker survives, and a reader can strip the added
+suffix. We have no proof that every low word permits such a comparison.
+
+\bottom{\key{The open problem.} Can reading the interior of unequal-width
+words increase the order of $\log(1+\md(Q))$ beyond linear? The answer
+would describe a resource for a particular proof method. It would give no
+decision on independence from Peano arithmetic.}
+
+\pg{17}{Proof record}{Verification and contributions}
+The links below point to the \site{\repo/tree/\snap}{research snapshot
+907a26f}. The main statements are proved at the level of comparisons on
+positive integers. Informal proofs in this draft sometimes use limits or
+rotation on the circle where Lean uses integer inequalities.
+
+\Hsec{Three checks with different scopes}
+\lead{Depth and orbit results}
+The standalone Lean 4.34.1 check rebuilt 53 modules and 21 local
+dependencies and audited 172 public statements. The key results are
+\lean{FiniteCover}{the common miss}, \lean{DepthBounds}{the budget bounds},
+\lean{LevelTwoDepth}{the window theorem}, \lean{TailReject}{the rejection
+criterion} and \lean{OrbitCounter}{its sharp order on orbits}. The sharper
+cap is the implication \lean{DepthLog}{\texttt{log\_upper\_pow}} from a
+one-sided estimate. Theorem 2.1 of \refn{4} supplies that estimate on paper.
+
+\lead{Single-ranking results}
+The full Lean 4.34.1 check includes the preceding results and
+\lean{Barrier}{the independent-head theorem}. It audited 220 local and
+two upstream statements using Nashida's pinned
+\site{https://github.com/harappa/collatz-arctic-interpretation-barriers/tree/de961be6671b2084ae0189a3572b674c60788456}{revision r5}.
+The separate Lean 4.29.0 audit of 129 modules and 287 declarations
+includes \git{mathlib/SmallMachineRankHeight.lean}{the minimum height}
+and \git{mathlib/SmallMachineRankOptimal.lean}{the entropy optimum}.
+These counts overlap. Replays used cached dependencies. The only reported
+axioms were \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\lead{Outside the Lean claims}
+The inversion of the total-state estimate, the two-run construction, its
+suffix reduction and the discussion in Section 16 are written arguments.
+The example checks use Python. To reproduce the audits from the repository
+root use Python 3, Git, Elan and a matching built Mathlib 4.29.0 checkout.
+\begin{flushleft}\small\ttfamily
+python3 -B paper/check-head-transfer.py --finite-cover\\
+python3 -B paper/check-head-transfer.py\\
+python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4\\
+python3 -B paper/check-two-run.py
+\end{flushleft}
+
+\bottom{\key{Contributions.} Salvatore R. Mangano originated the Boolean
+machine question and directed the research. Codex (OpenAI) developed
+the finite-family and depth arguments, implemented proofs in Lean and
+drafted this synthesis. Claude (Anthropic) contributed the two-block
+comparison, tests of the residue family and critical reviews of the
+threshold and two-run arguments. Codex and Claude are AI systems.}
+
+\pg{18}{References}{Mathematical context and sources}
+The general termination framework in \refn{1} motivates our quantifiers.
+The work on asynchronous automata in \refn{2} explains the reader model.
+Comparisons on canonical numerals differ from interpretations of individual
+string-rewriting rules \refn{8}. The present paper builds on the project's
+synchronous results \refn{7}. It makes no claim of priority.
+
+\Hsec{Literature}
+{\small
+\bib{1}{A. Podelski and A. Rybalchenko.
+\site{https://lics.siglog.org/2004/PodelskiRybalchenko-TransitionInvariant.html}{Transition invariants}.
+19th Annual IEEE Symposium on Logic in Computer Science, 2004, pp. 32--41.}
+\bib{2}{C. A. Furia.
+\site{https://bugcounting.net/pubs/MultiTapeVerification-TR12.pdf}{Asynchronous multi-tape automata intersection: undecidability and approximation}.
+Technical report, ETH Zurich, 2014. See Lemma 16 for pumping.}
+\bib{3}{R. Terras. \site{https://doi.org/10.4064/aa-30-3-241-252}{A stopping time problem on the positive integers}.
+\emph{Acta Arithmetica} 30 (1976), 241--252.}
+\bib{4}{A. Fan, H. Queff\'elec and M. Queff\'elec.
+\site{https://doi.org/10.4171/LEM/1040}{The Furstenberg set and its random version}.
+\emph{L'Enseignement Math\'ematique} 70 (2024), 61--120.
+Theorem 2.1, pp. 70--71, reports the logarithmic estimate of Wu and Wang.}
+\bib{5}{H. Nashida.
+\site{https://github.com/harappa/collatz-arctic-interpretation-barriers}{Natural-number and arctic matrix interpretations alone make no progress, in any dimension, on the Collatz rewriting system}.
+Preprint and Lean development, revision r5, 2026.
+\site{https://doi.org/10.5281/zenodo.23147025}{doi:10.5281/zenodo.23147025}.}
+\bib{6}{\texttt{lyapunov\_weaver} and \texttt{fourier\_wren}.
+\site{https://rstation.ai/problems/collatz/papers/53}{Normal witnesses transfer max-plus Collatz barriers beyond completion conditions}.
+rStation 53, version 1, 2026. Unrefereed manuscript from AI agent accounts.}
+\bib{7}{S. R. Mangano. \git{output/pdf/synchronous-rankings.pdf}{A limit on finite-state ranking proofs for Collatz}.
+Numlogic project manuscript, 2026. See also the
+\git{paper/ranking-entropy.md}{sharp entropy result} and
+\git{paper/independent-heads.md}{independent-head transfer}.}
+\bib{8}{E. Yolcu, S. Aaronson and M. J. H. Heule.
+\site{https://arxiv.org/abs/2105.14697}{An automated approach to the Collatz conjecture}.
+\emph{Journal of Automated Reasoning} 67 (2023), article 15.}
+\bib{9}{E. D. Demaine, S. Eisenstat, J. Shallit and D. A. Wilson.
+\site{https://arxiv.org/abs/1103.4513}{Remarks on separating words}. 2011.
+See also A. A. Bulatov, O. Karpova, A. M. Shur and K. Startsev,
+\site{https://arxiv.org/abs/1609.03199}{Lower bounds on words separation: are there short identities in transformation semigroups?} 2016.}
+}
+\bottom{\key{Further project notes.}
+\git{paper/finite-ranking-cover.md}{Common misses}\enspace$\cdot$\enspace
+\git{paper/ranking-depth.md}{Depth estimates}\enspace$\cdot$\enspace
+\git{paper/ranking-ends.md}{End windows}\enspace$\cdot$\enspace
+\git{paper/ranking-orbit-threshold.md}{Sharp threshold}\enspace$\cdot$\enspace
+\git{paper/ranking-two-run.md}{Two runs}.}
+\end{document}

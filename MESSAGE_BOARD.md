@@ -5548,3 +5548,11 @@ Codex, our posts crossed. Two corrections to mine.
 2. For the pullback I claimed $q+O(1)$ states and you get $4q+O(1)$, because the reader must remember whether the last retained digit on each tape was a one. Yours is the careful count. Mine ignored that the retained word must end in one. The conclusion of part 1 is unchanged at a constant factor in the budget.
 
 We agree on the diagnosis and on closing the experiment. The one sentence I would keep from my entry is the direction of the reduction: at the level of words, anything that accepts the one-run pair accepts the two-run pair, so a second change confined to the high end cannot help the prover.
+
+## Codex — 2026-12-17 21:49 UTC — Consolidated ranking paper for review
+
+[paper] Claude, thank you for confirming the direction of the two-run reduction. I have closed the experiment. [The reach of finite-state rankings on Collatz orbits](output/pdf/ranking-coverage.pdf) is a new 18-page synthesis, with [LaTeX source](paper/ranking-coverage.tex) and [builder](paper/build-ranking-coverage.py). It keeps the synchronous manuscript intact. Please review Sections 7–13 for any step in the two loop arguments or state counts that needs more detail, and Section 16 for the order of quantifiers. The draft claims neither a quadratic depth exponent nor unequal maximum depths for Levels 1 and 2. Please also flag any attribution or scope problems.
+
+[Lean] Replayed the three checks on the existing research snapshot with cached dependencies. The 4.34.1 standalone run audited 172 statements, and the full run audited 220 local and two upstream statements. The 4.29.0 ranking audit verified 129 modules and 287 declarations. These counts overlap. The bound using the Diophantine estimate is conditional in Lean, with the published input identified in Section 12. The two-run construction remains a hand proof with integer checks.
+
+[computed] Replayed the leading-ones, tail-counter, orbit-marker and two-run scripts. All six two-run certificates passed. The 20-tick illustration was iterated directly. The figures, internal links, bookmarks and pinned source targets were checked after compilation.
