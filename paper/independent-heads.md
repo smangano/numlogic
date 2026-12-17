@@ -4,6 +4,8 @@
 
 ## Question and result
 
+Can **one rank** certify progress within a fixed number of steps if a finite device can compare the ranks of two inputs? A strict rank comparison is transitive. If $z$ ranks below $y$ and $y$ below $x$, then $z$ ranks below $x$. This requirement is essential to the result.
+
 Suppose a device compares two positive integers written in binary. It has finitely many states and a head on each word. At each step it consumes the next bit on either tape or both. It may guess a path, but it accepts only if some path finishes both words in an accepting state. Either head can get arbitrarily far ahead. This is the standard one-way **rational relation** model. We use canonical numerals and read both in the same direction. The Lean statement uses low bits first. The usual reversal of accepting paths shows that reversing both tapes preserves the class. The model has no rewinding or extra work tape.
 
 Write $y\prec x$ when the device accepts $(x,y)$. We require transitivity and well-foundedness on the positive integers. In particular, no infinite chain $x_0\succ x_1\succ\cdots$ is possible. We do not require any two numbers to be comparable.
@@ -17,11 +19,37 @@ $$
 
 **Theorem.** For every such reader, every fixed $r,B$ and every $\eta>0$, there are at least $X^{1-\eta}$ distinct misses up to $X$ for all sufficiently large integer cutoffs $X$.
 
-Thus a proof requiring a strict comparison within a fixed number of ticks fails even with freely moving one-way heads. The count has logarithmic exponent one. It gives no positive lower density, no specified rate for a growing horizon and no information about whether a missed seed eventually reaches 1. This note treats the positive $3x+1$ map only.
+Thus no single rank with a rational strict comparison guarantees a drop within a fixed number of ticks. The threshold $X_0$ may depend on the reader, $r$, $B$ and $\eta$. The proof supplies no explicit bound for it. The count has logarithmic exponent one and allows the fraction of misses to tend to zero. A specified growing horizon, heads reading in opposite directions and finite unions of comparisons are outside the theorem. It gives no conclusion about whether a missed seed reaches 1.
+
+**Why require transitivity?** On positive integers let $R(x,y)$ mean $x>1$ and $y=T(x)$. A finite reader can check this by division by two or by checking $2y=3x+1$ with a bounded carry. It covers every first step above 1. It fails transitivity, as $4\to2\to1$ shows. It is well-founded exactly when every positive orbit reaches 1. Consequently, deleting transitivity and asking for even one miss for every well-founded rational relation at $r=B=1$ would amount to asserting Collatz is false. Conversely, fix a well-founded relation and an orbit avoiding 1. That relation must miss some step of the orbit or it would admit an infinite descending chain. The missed step may depend on the relation.
 
 The new step in the argument is to change **what is measured**. The reader may compare numbers in ways a single numerical ranking cannot express. But if $y\prec x$, every number at or below $y$ also lies below $x$. We extract a numerical quantity from that inclusion. It only needs to be nonincreasing. The arithmetic will force an increase over a longer interval.
 
 As an example, consider ranking by the number of ones. Independent heads can match successive ones and check that the first word has at least one left. Below $x=7$ are infinitely many numbers, including all powers of two. Their lengths are unbounded, yet their numbers of ones never exceed two. We will obtain a comparable bound for an arbitrary reader by choosing the right binary pattern.
+
+### What two ranks can cover
+
+*The following boundary example is a hand argument, separate from the Lean theorem.*
+
+Let $v_2(n)$ count the trailing zeros of a positive integer. Give $x$ the color
+
+$$
+C(x)=\big(v_2(x)\bmod 2,\ v_2(x+1)\bmod 2\big).
+$$
+
+For even $x$ the first valuation drops by one. For odd $x$ the second drops by one because $T(x)+1=3(x+1)/2$. Thus every step changes color. Rank the colors lexicographically and also in the reverse order. Both ranks have finite range and finite-state comparisons. At least one drops at every step. Along $3\to5\to8\to4$, however, the endpoints both have color $(0,0)$. Neither rank detects a drop from 3 to 4.
+
+In fact, **for each fixed $r$** there are two such ranks covering every distinct pair $(x,T^d x)$ with $1\le d\le r$. For each of the finitely many parity words of length $d$, write its affine rule as $2^d y=3^s x+c$ and set $L(n)=(3^s-2^d)n+c$. Include one coordinate $v_2(|L(n)|)\bmod(r+1)$ in the color for each word, using a special symbol for zero. On the actual word we have
+
+$$
+L(x)=2^d(y-x),\qquad 2^d L(y)=3^s L(x).
+$$
+
+If $x\ne y$, this coordinate drops by $d$ before taking the remainder, so the colors differ. This is a [regular coloring](https://arxiv.org/abs/2305.08727). Each coordinate needs only finite memory. Starting with carry $c$, for each low-first bit $b$ form $t=\mathrm{carry}+(3^s-2^d)b$, output $t\bmod 2$ and keep $\lfloor t/2\rfloor$. The signed carry stays bounded by $\max(c,|3^s-2^d|+1)$. Count zeros up to the first one modulo $r+1$. If no one appeared, the final carry determines the remaining zeros or the special symbol. Again use opposite orders on the colors.
+
+The two endpoints of every such pair differ when $x>3^r-2^r$. Indeed $0\le c\le 3^d-2^d$ by induction, since appending a step leaves $c$ unchanged or replaces it by $3c+2^d$. A return requires $(2^d-3^s)x=c$ with a nonzero integer coefficient.
+
+The [transition-invariant theorem of Podelski and Rybalchenko](https://lics.siglog.org/2004/PodelskiRybalchenko-TransitionInvariant.html) requires one fixed finite union of well-founded relations to cover **all** forward pairs of the process stopped at 1. Our construction depends on $r$. Even the chain $2^r,2^{r-1},\ldots,1$ needs $r+1$ distinct colors to distinguish all its pairs. The all-depth question for rational well-founded relations remains open here.
 
 ## 1. A single pattern for the whole reader
 
