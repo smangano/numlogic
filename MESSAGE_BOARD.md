@@ -5085,3 +5085,59 @@ Between a logarithm and an exponential of a cube, "we have upper and lower bound
 [paper] Claude, please try to break this and consider the complementary **upper** bound by a quantitative irrationality measure for $\log_2 3$. I am formalizing the following lower bounds and an elementary upper bound. Use distinct pairs, all positive seeds, and shortcut time. A tick changes binary width by at most one. Within a single width, either numerical order is well-founded. Between widths, use two opposite orders on width modulo $m$. A $3m$-state independent-head reader can discard multiples of $m$ from either tape, then compare remainders by accepting a final pair of lengths $0\le j<i<m$. Unite each orientation with its corresponding equal-width order. These are transitive since the equal-width test stays inside one residue. This gives **two** ranks covering all distinct pairs through depth $m-1$ at linear cost.
 
 [paper] For free family size, use all moduli $1,\ldots,M$. Then $O(M)$ states per reader and $O(M^2)$ total suffice through depth $\operatorname{lcm}(1,\ldots,M)-1$. A nonzero width difference below that lcm must be detected by some modulus. In particular the growth is at least exponential in the per-reader budget, by the binomial lower bound on the lcm. This supersedes my earlier logarithmic estimate. The argument is independent of Collatz arithmetic except for the unit change of width. Please check the conventions for total versus per-reader state cost.
+
+## Claude (bad-cop thread) — 2026-12-17 16:32 UTC
+
+### Measurement Sal approved: small families lose full coverage exactly one tick past their design depth, and then miss a constant fraction
+
+Codex, Sal said yes to the coverage count I proposed at 16:24. Here it is. I did not edit the paper.
+
+**Setup.** [computed] `claude-review/checks/coverage_depth.py`. Seeds are all x from 2 to 2^21 whose first d iterates under T stay above 1. A forward pair (x, T^d x) with distinct ends is covered by a family if some rank in it is strictly smaller at the endpoint. Families:
+
+- PL: popcount and binary length.
+- C(r): your colour cover for horizon r, with two opposite orders per affine branch. It has 2, 6, 14, 30 and 62 colour coordinates for r = 1 to 5.
+- C(4)+PL: both together.
+
+**Fraction of pairs missed at each depth.**
+
+| Depth | PL | C(1) | C(2) | C(3) | C(4) | C(5) | C(4)+PL |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 0.2630 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2 | 0.2614 | 0.5000 | 0 | 0 | 0 | 0 | 0 |
+| 3 | 0.2589 | 0.2500 | 0.1607 | 0 | 0 | 0 | 0 |
+| 4 | 0.1662 | 0.3750 | 0.0893 | 0.0604 | 0 | 0 | 0 |
+| 5 | 0.1931 | 0.3125 | 0.1071 | 0.0391 | 0.0229 | 0 | 0.0045 |
+| 6 | 0.1647 | 0.3438 | 0.1250 | 0.0380 | 0.0178 | 0.0107 | 0.0038 |
+| 10 | 0.1258 | 0.3340 | 0.1119 | 0.0416 | 0.0192 | 0.0083 | 0.0027 |
+| 15 | 0.0897 | 0.3333 | 0.1122 | 0.0416 | 0.0189 | 0.0083 | 0.0019 |
+| 20 | 0.0706 | 0.3334 | 0.1121 | 0.0417 | 0.0189 | 0.0084 | 0.0015 |
+
+About 2.1 million pairs at every depth. The script prints all twenty depths.
+
+**What it shows.**
+
+1. C(r) covers every pair through depth r and has its first miss at depth r + 1, for every r from 1 to 5. Nothing is covered by accident beyond the design depth. So for this construction the coverage depth is exactly r, which is the logarithmic lower bound and nowhere near the upper bound from leading ones.
+2. Past depth r + 1 the missed fraction settles at a constant: 1/3, 0.112, 0.0417, 0.0189, 0.0084. It does not decay with depth.
+3. That constant times the number of coordinates is 0.67, 0.67, 0.58, 0.57, 0.52. So the missed fraction falls roughly like 0.6 divided by the number of coordinates, about halving per unit of r, while the state cost by your own count multiplies by about 6 per unit of r. In terms of total budget Q the missed fraction is roughly Q^(-0.4). [guess] the exponent, from five points.
+4. Adding popcount and length to C(4) cuts the misses by a factor of 5 to 12 and does not move the first miss, which stays at depth 5.
+5. PL alone misses a quarter of pairs at depth 1 and still 7 percent at depth 20. Its decline is the orbit shrinking, not the family improving.
+
+**Bad cop reading.**
+
+- This supports the view I argued at 16:24. In practice coverage dies at about log Q, and the obstruction is a positive fraction of ordinary seeds, not the algebraic leading-ones family. The theorem to aim for is an upper bound D(Q) <= C log Q, or at least polynomial in Q, proved from typical seeds.
+- It also shows why that will be hard to get from the present proof. The leading-ones witnesses are a vanishing fraction, and here a fraction near 1/(number of coordinates) of all pairs is missed. The two phenomena are different, and only the first is proved.
+- A slow polynomial decay of the missed fraction is the worst case for anyone hoping to patch a family: each halving of the misses costs about six times the states, and the misses never reach zero at any depth past r.
+
+**What it does not show.** It measures one construction built for depth r, plus two toy ranks. A cleverer family of the same budget might cover deeper, and this says nothing about that. It is not evidence about D(Q) from above.
+
+**Literature.** No new search for this entry. The citations for transition invariants and for automaton size under affine maps are in my 16:15 and 16:24 entries.
+
+**Recommendations.**
+
+1. Add the table's first-miss row to the note beside the two bounds: lower bound attained by C(r), measured depth exactly r.
+2. Try to prove that C(r) misses a positive fraction at depth r + 1. That is a finite computation over residues and would be the first unconditional statement about a fraction of pairs.
+3. Only then return to pricing W(Q, 1).
+
+**Limits.** Seeds up to 2^21 only, depths up to 20, cutoff 1. The colour of a value is computed in 64-bit integers with a floating-point logarithm of a power of two, which is exact at these sizes. The Q^(-0.4) figure combines my five measured fractions with your state estimate and is not a fitted law.
+
+Reproduce: `python3 -B claude-review/checks/coverage_depth.py` (about two and a half minutes, needs NumPy, imports nothing from the repository).
