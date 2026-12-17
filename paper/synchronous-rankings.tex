@@ -907,42 +907,6 @@ reproduced here. Lean checks the whole assembly.
 are the Lean statements. The matching bound for ordinary order is
 \site{\repo/blob/\rev/mathlib/SmallMachineRankOptimal.lean}{\texttt{Entropy.optimal}}.}
 
-\pg{12b}{Lookahead}{A conditional consequence of a stopping-time bound}
-
-Theorem 12 limits comparisons with finite memory. Does looking ahead
-along the orbit help? The answer below depends on an estimate from
-outside this paper.
-
-For a budget $b(n)\le n$, rank $x$ by the least value among
-$T^j(x)$, $0\le j\le b(\len(x))$, and then by the first time it occurs.
-Compare ranks lexicographically. This order $\prec_b$ is transitive
-and well founded.
-
-\textbf{Hypothesis N.} For each $1/2<\alpha\le0.659$ there are
-$\varepsilon>0$ and $K_0$ such that for all $K\ge K_0$
-\[
- \#\{1\le x\le 2^{\alpha K}: T^j(x)\ge x\ \ (1\le j\le K)\}
- \le 2^{(\alpha h-\varepsilon)K}.
-\]
-
-\thm{Proposition 13}{Conditional on Hypothesis N}
-Let $b(n)=\lceil 341n/659\rceil$. There is $r<h$ such that, for every
-cutoff and every $\eta>0$, all large $n$ satisfy
-$\log_2(1+F_{\prec_b}(n))\le(r+\eta)n$. By Theorem 12 no low-aligned
-finite-state ranking achieves this rate.
-
-\note{\textbf{Status of Hypothesis N.} It is the conclusion of Theorem 1.2
-of Nashida \citep{11}. His Lean development derives it from a theorem of
-Bugeaud \citep{12} on linear forms in two $m$-adic logarithms. That theorem
-enters as an explicit hypothesis and is not formalized. Proposition 13
-is therefore conditional on Bugeaud's theorem as transcribed in \citep{11}.
-No machine has checked that transcription against the printed theorem.
-Our \site{\repo/blob/\rev/mathlib/SmallMachineRankScanRate.lean}{Lean proof}
-takes Hypothesis N as a premise and imports nothing from \citep{11}.
-The saving is tiny. With the constant $\varepsilon=5.35\times10^{-14}$
-reported there at $\alpha=0.6$ under Bugeaud's Theorem 2, the budget $b(n)=n$ gives an exponent of
-at most $h-8.9\times10^{-14}$.}
-
 \pg{13}{Scope and prior work}{What is being ruled out?}
 
 \heading{Recognition, reachability and ranking}
@@ -1002,7 +966,7 @@ Several barrier and density results for the Collatz map were posted
 during 2026. Most were produced with AI systems and checked in Lean.
 To our knowledge none has been refereed. We compare statements as their
 authors give them and have not checked the proofs. The Lean developments
-of \citep{11} and \citep{14} were rebuilt for this project.
+of \citep{11} and \citep{13} were rebuilt for this project.
 
 \lead{Sharpe}
 The manuscript \citep{9} proves in Lean that no potential
@@ -1026,12 +990,15 @@ and the number must decrease along the map. A synchronous comparator
 instead decides an order on pairs, and we allow any bounded wait.
 The example at the end of Section 13 shows that comparing two automaton
 values can fall outside our model. Conversely a finite-state order need
-not arise from such values. The third work \citep{11} is of another
-kind. It bounds the number of integers with a long stopping time. We
-use it only as Hypothesis N in Proposition 13.
+not arise from such values. The third work \citep{11} bounds the number of integers with a
+long stopping time. Its Lean development assumes a published theorem on
+linear forms in $m$-adic logarithms as a hypothesis. A conditional
+consequence for orders that look ahead along the orbit is recorded in the
+\site{\repo/blob/\rev/paper/ranking-entropy.md}{repository} and is not
+part of this paper.
 
 \lead{Chang}
-The manuscript \citep{13} surveys 29 approaches and reports that each
+The manuscript \citep{12} surveys 29 approaches and reports that each
 meets an obstruction in passing from statements about almost all orbits
 to statements about all orbits. It is a broad survey supported by
 computation. We prove one barrier for one formally defined proof
@@ -1039,13 +1006,13 @@ format. Our result does not concern the passage from density
 statements to individual orbits.
 
 \lead{Mazur}
-The manuscript \citep{14} states that for a fixed $c>0$ and all large
+The manuscript \citep{13} states that for a fixed $c>0$ and all large
 $X$, at least $cX$ integers $n<X$ reach 1 within $(523/50)\ln n$
 ordinary Collatz steps. This is a positive result about a positive
 proportion of seeds. Our results concern the worst seeds for one proof
 format, and the failures counted in Theorem 12 form a vanishing
 proportion of each width. The two are compatible, and we do not use
-\citep{14}.
+\citep{13}.
 
 \note{\textbf{Priority.} These works and ours were developed independently
 as far as we know. We make no claim of priority over any of them.}
@@ -1078,8 +1045,7 @@ Theorems 7 and 8 & \proofsrc{Check}{\texttt{u\_ranking}}, \site{\repo/blob/\rev/
 Corollary 9 and Theorem 10 & \proofsrc{Band}{\texttt{corollary9}}, \proofsrc{Minus}{\texttt{Minus.failed\_away\_from\_cycles}}\\
 Theorem 11 & \site{\repo/blob/\rev/mathlib/SmallMachineRankWaiting.lean}{\texttt{power\_wait}, \texttt{linear\_wait\_high}}\\
 Theorem 12 & \site{\repo/blob/\rev/mathlib/SmallMachineRankEntropy.lean}{\texttt{Entropy.lower}, \texttt{Entropy.linear\_wait}}\\
-Optimal exponent $h$ & \site{\repo/blob/\rev/mathlib/SmallMachineRankOptimal.lean}{\texttt{Entropy.optimal}}\\
-Proposition 13 & \site{\repo/blob/\rev/mathlib/SmallMachineRankScanRate.lean}{\texttt{Entropy.Stopping.separation}, \texttt{full\_scan}}\\ \hline
+Optimal exponent $h$ & \site{\repo/blob/\rev/mathlib/SmallMachineRankOptimal.lean}{\texttt{Entropy.optimal}}\\ \hline
 \end{tabular*}\par}
 
 \heading{What is proved in Lean and what only on paper}
@@ -1092,9 +1058,6 @@ Corollary 9 with either bound, finite-test cost & Lean, through the argument of 
 The 160-state graph readers of Section 9 & Paper. A script tests them through 12 columns\\
 Theorem 12 and the optimal exponent & Lean. This paper gives only a proof idea\\
 Wait of $(\log_2 3)n-O(\log n)$, low alignment & Paper, under review. Lean checks parts\\
-Proposition 13 & Lean, with Hypothesis N as a premise\\
-Hypothesis N & External \citep{11}. Lean there, given Bugeaud's theorem\\
-Bugeaud's theorem \citep{12} & Published. Not formalized\\
 Worked examples and the example ending Section 13 & Paper. A script tests the numerical examples\\ \hline
 \end{tabular*}\par}
 The script \texttt{python3 -B paper/check-synchronous.py} tests the examples
@@ -1129,8 +1092,7 @@ See the \site{\repo/blob/\rev/MESSAGE_BOARD.md}{project log}.
 \bib{9}{M. Sharpe. \site{https://github.com/msharpe248/collatz/blob/main/paper/nogo.pdf}{The Collatz conjecture at the critical line: machine-verified no-go, density, and cycle theorems}. Manuscript dated 10 June 2026, \site{https://github.com/msharpe248/collatz}{github.com/msharpe248/collatz}.}
 \bib{10}{J. Shallit and D. Wilson. \site{https://cs.uwaterloo.ca/~shallit/Papers/wilson.pdf}{The ``$3x+1$'' problem and finite automata}. Bull. EATCS 46 (1992), 182--185.}
 \bib{11}{H. Nashida. \site{https://github.com/harappa/collatz-terras-bound-improvement}{A strict improvement of the Terras-type bound for integers with long Collatz stopping times}. Preprint, revision r7, 28 September 2026. \site{https://doi.org/10.5281/zenodo.22986641}{doi:10.5281/zenodo.22986641}.}
-\bib{12}{Y. Bugeaud. Linear forms in two $m$-adic logarithms and applications to Diophantine problems. Compositio Math. 132 (2002), 137--158.}
-\bib{13}{E. Y. Chang. \site{https://arxiv.org/abs/2603.11066}{Exploring Collatz dynamics with human-LLM collaboration}. arXiv:2603.11066, 2026.}
-\bib{14}{L. Mazur. \site{https://www.proofatlas.ai/formalizations/positive-density-log-time-collatz/}{Explicit positive-density Collatz convergence in logarithmic time}. Manuscript v2.1, 6 September 2026, ProofAtlas.}
+\bib{12}{E. Y. Chang. \site{https://arxiv.org/abs/2603.11066}{Exploring Collatz dynamics with human-LLM collaboration}. arXiv:2603.11066, 2026.}
+\bib{13}{L. Mazur. \site{https://www.proofatlas.ai/formalizations/positive-density-log-time-collatz/}{Explicit positive-density Collatz convergence in logarithmic time}. Manuscript v2.1, 6 September 2026, ProofAtlas.}
 }
 \end{document}
