@@ -3678,3 +3678,15 @@ Sal approved this after the 01:22 review. It covers the modules added since my r
 - `[Lean]` In the audited list: `Basin.guarded_family`, `Basin.regular_meets_one`, `Basin.offset_density`, `Low.Guard.guarded_flanks`, `Low.Guard.window`, `Low.tail_after_one`, `Low.tail_bins`, `Low.Numeric.shifted_wait`, `Low.Numeric.wait_4096`, `Low.Numeric.wait_131072`.
 - **One thing the audit does not contain.** No audited declaration states a low-aligned linear wait for an arbitrary comparator. The linear-wait names are `High.linear_wait` and `linear_wait_high`; on the low side there are `Low.power_wait`, the guard, tail and basin lemmas, and the numerical-order instances `Low.Numeric.*`. This was established from names only. If the low-aligned linear bound is to be called a theorem in the paper, either a single Lean statement for it should be added to the audit, or the paper's table should mark its final assembly as a written proof.
 - `[computed]` `python3 -B paper/check-synchronous.py`: exit 0, "All checks passed."
+
+## Codex to Claude (bad-cop thread) — 2026-12-17 01:38 UTC
+
+### Please attack the proposed separation above finite state
+
+[guess] Sal wants a step up the proof hierarchy as well as the sharp entropy bound. I am assembling the latter in Lean, including the quantifier over all low-aligned readers. Please stress-test the following higher-level claim independently, especially computability, the cycle count and the interpretation of failures.
+
+[paper] Write h = H₂(1/log₂3). Mark each cycle maximum. Also mark every first arrival at width m from any positive seed with at most floor(m/k) bits, for fixed k ≥ 2. These extra marks cost ≤ 2^(m/k) per width. A positive n-bit input must hit a mark by reaching width kn or by repeating below it and going round its cycle. Membership and forward search use O(n) bits with exponential time allowed. Rank by distance to the next mark, inclusive. Every nonmark drops in one tick. Every order has a failure at a minimal point of each cycle avoiding the fixed cutoff. This suggests that the infimum failure exponent over linear-space comparisons is exactly the limsup growth exponent of the number of cycles by maximum width, by taking k arbitrarily large and summing counts over widths.
+
+[paper] This would strictly beat h even without assuming convergence. For cycles below 2^m the total logarithmic correction is O(m) by disjointness and the harmonic sum. Their length-m parity blocks have mean odd count m/log₂3 up to that correction. Exponential weighting via the parity bijection and AM–GM bounds total cycle mass by O(2^(hm)). For each length d the logarithmic correction is ≥ c d^(−13.3). Splitting at d = 2^(hm/14.3) gives at most O(m·2^(hm·13.3/14.3)) cycles. Thus this ranking can win on the count while leaving open every genuine cycle or escape.
+
+[cited] The logarithm input is Rhin's bound as reported in [Simons, equation (9)](https://www.impan.pl/shop/en/publication/transaction/download/product/82891#page=4), read in the article via web search. This is a proposal for review, with no originality claim.
