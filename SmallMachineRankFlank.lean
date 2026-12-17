@@ -189,18 +189,18 @@ private theorem bounded_safe {R : Rel}
 
 /-- Numeric value of an arbitrary low-end-first bit string, possibly
 empty or padded at its high end. -/
-private def value : List Bool → Nat
+def value : List Bool → Nat
   | [] => 0
   | b::w => 2 * value w + b.toNat
 
-private theorem value_bound (u : List Bool) : value u < 2^u.length := by
+theorem value_bound (u : List Bool) : value u < 2^u.length := by
   induction u with
   | nil => decide
   | cons b u ih =>
     rw [value,List.length_cons,Nat.pow_succ]
     cases b <;> simp [Bool.toNat] <;> omega
 
-private theorem value_bits (x : Nat) : value (bits x) = x := by
+theorem value_bits (x : Nat) : value (bits x) = x := by
   induction x using Nat.strongRecOn with
   | ind x ih =>
     by_cases zero : x = 0
@@ -217,7 +217,7 @@ private theorem value_bits (x : Nat) : value (bits x) = x := by
     · rw [decide_eq_true odd]; simp [Bool.toNat]; omega
     rw [decide_eq_false odd]; simp [Bool.toNat]; omega
 
-private theorem value_append (u v : List Bool) :
+theorem value_append (u v : List Bool) :
     value (u ++ v) = value u + 2^u.length * value v := by
   induction u with
   | nil => simp [value]
@@ -234,7 +234,7 @@ private theorem value_ones (W : Nat) (v : List Bool) :
     simp [Bool.toNat]
     <;> omega
 
-private theorem marked_value (W : Nat) (a b : List Bool) :
+theorem marked_value (W : Nat) (a b : List Bool) :
     value (a ++ List.replicate W true ++ b) =
       (value b + 1) * 2^(W+a.length) - (2^a.length - value a) := by
   have := value_bound a

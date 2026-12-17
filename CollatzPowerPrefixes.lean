@@ -143,7 +143,9 @@ private theorem cross_by (a b c x y : Nat) (hb : 0 < b) (start : b ≤ c)
           Nat.mul_lt_mul_of_pos_left close (Nat.mul_pos (by omega) (Nat.pow_pos hy))
         _ = _ := by rw [Nat.pow_succ]; ac_rfl
 
-private theorem cross (a b c x y : Nat) (hb : 0 < b) (start : b ≤ c)
+/-- Crossing a threshold by repeated multiplication by a close ratio.
+At the first crossing, the overshoot is less than one bin. -/
+theorem cross (a b c x y : Nat) (hb : 0 < b) (start : b ≤ c)
     (hy : 0 < y) (lt : y < x) (close : a*x < (a+1)*y) :
     ∃ k, c*y^k < b*x^k ∧ a*(b*x^k) < (a+1)*(c*y^k) := by
   obtain ⟨k, hk⟩ := overtake x y c hy lt
