@@ -48,7 +48,9 @@ $$
 \frac{Q^2}{100}<A(Q)\le 2Q^2\qquad(Q\ge300).
 $$
 
-This settles the **order of the universal rejection threshold**. The constants may admit improvement.
+This settles the **order of the universal rejection threshold**. The constant $1/100$ uses the Lean reader with $9n+22$ states. The [earlier hand count](ranking-tail-threshold.md) of $4n+6$ was for fixed words without arbitrary lower digits.
+
+**How long does this example take?** For $Q=9n+22$ the first aligned hit in the [specific interval used below](#time-to-reach-this-interval) takes $2^{\Theta(Q^2)}$ ticks by a separate hand argument. A different pair could defeat every reader much earlier. The upper bound on the first common miss for [Levels 1 and 2](ranking-ends.md) still uses a linear run length.
 
 ## How the orbit carries a chosen pattern
 
@@ -122,12 +124,49 @@ The orbit pair passes the test. An active-to-active edge cannot be followed by a
 | [Combine the paths](heads434/OrbitCost.lean) | $1$ |
 | **Total** | **$9n+22$** |
 
+## Time to reach this interval
+
+This section is a hand proof. Let $T_G$ be the minimum $s+e$ over positive multiples of $D=L_Q$ satisfying the displayed ratio interval for the chosen pattern $G$ and $e>h+3$. These conditions suffice for the construction. A seed might have the same pattern under other conditions.
+
+For $G=00W^n1^a$ in reading order, $h=2a+2$. The width of a small interval alone cannot give a lower bound on how long a sequence takes to hit it. We use its position near 1. Write $R=3^s/2^{s+2e}$, $\alpha=\log 2/\log 3$ and $b=(s+2e)/D$. By [Fan, Queffélec and Queffélec, Theorem 2.1, pp. 70–71](https://ems.press/content/serial-article-files/47663?nt=1#page=11), the distance $\lVert b\alpha\rVert$ to the nearest integer is at least $c b^{-\rho}$ for some $c>0$ and $\rho=4.117$. Since $H/N\ge 1-2^{-a}$ and $s/D$ is integral,
+
+$$
+2^{1-a} \ge -\log(1-2^{-a}) > \log R
+= D\log 3\,(s/D-b\alpha)
+\ge cD\log 3\, b^{-\rho}.
+$$
+
+Thus $s+e\ge Db/2$ grows at least exponentially in $a$. This estimate gives no specific lower bound of $2^h$.
+
+For the upper bound, put $\theta=\log(3/2)/(2\log 2)$, $s=Du$ and $e=Dv$. Take logarithms of the ratio interval and divide by $2D\log 2$. We want $u\theta-v$ in the resulting interval $J$. For any canonical pattern of length $h$ with $D>h+3$,
+
+$$
+J\subset(0,1/(2D))\subset(0,\theta),\qquad
+|J|=\frac{\log((4H+3)/(4H+1))}{2D\log 2}>\frac1{4ND}.
+$$
+
+The width estimate uses $\log(1+x)\ge x/(1+x)$. Set $M=16ND$. Two of the $M+1$ fractional parts of $0,\theta,\ldots,M\theta$ fall in the same one of $M$ equal bins. Hence some $1\le f\le M$ has $\delta=\lVert f\theta\rVert\le1/M$. For the nearest integer $j$ to $f\theta$, we have $1\le f+2j\le3f$. The same published estimate gives
+
+$$
+2\log 2\,\delta
+= |f\log 3-(f+2j)\log 2|
+\ge c\log 3\,(3M)^{-\rho}.
+$$
+
+Start at zero and take steps of size $\delta$ into $J$, or into its reflection $1-J$ if $f\theta-j<0$. The first step strictly past the lower endpoint lands inside since $\delta<|J|$. It takes $k\le1/\delta$ steps. With $u=kf$ and $v=\lfloor u\theta\rfloor$, we have $v\ge1$ because $J$ lies below $\theta$. Thus $e\ge D>h+3$ and $T_G=O(DM^{1+\rho})$.
+
+For $Q=9n+22$ we have $Q(Q-1)\le D\le 2^{8Q}$ by coprimality and the [LCM bound](heads434/DepthWidthCap.lean). This gives $T_G=2^{\Theta(Q^2)}$ for the quadratic pattern. The same upper argument gives $2^{O(Q)}$ ticks for **any** prescribed pattern of $O(Q)$ bits for large $Q$. It says nothing about which of those patterns the readers accept.
+
 ## What remains open
 
 The result distinguishes two questions with different choices of time.
 
 * **Must every sufficiently long aligned extension on an actual orbit defeat every small reader?** A linear threshold fails. We proved that even all sufficiently wide solutions at some selected run lengths are accepted by one reader.
 * **Can we choose other run lengths to produce a common miss by depth $2^{O(Q)}$?** This remains open. The counterexample gives no lower bound of that order on the time required for a common miss. A single accepted pair cannot certify coverage of all other pairs.
+
+Counting readers alone is inconclusive. By time $T$ at most $\lfloor T/D\rfloor$ positive pairs of aligned lengths have $1<R<2$, because each $s$ permits at most one $e$. This counts lengths, leaving many possible seeds. In the [reader model](../SmallMachineRankHeads.lean), ignoring rewards leaves eight possible input labels per transition. Hence there are at most $\sum_{q=1}^Q q\,2^{8q^2+q}$ tables. Even the number of distinct eligible comparisons on positive inputs is $2^{\Theta(Q^2)}$. To see the lower bound, allow any subset of edges from $0^i1$ to $0^j11$ with $0\le i,j<m$. Count $i$ in $m$ states, guess an allowed $j$ upon reading the first tape's one, count down the second tape's zeros in $m$ states and finish its two ones in two more states. No two edges compose. All $2^{m^2}$ choices are valid rankings, and none help with long runs of high ones.
+
+For the per-reader budget $D_{\max}$, one may take the finite family of **all** eligible comparisons on positives. Thus a lower bound really does require an accepting reader for every distinct orbit pair through the proposed depth. A different reader can serve each pair. The argument does not apply under a cap on total states or on the number of readers.
 
 The [earlier shared-word example](ranking-tail-threshold.md) used the classical two-generator Frobenius gap. Here the additional ingredient is the ability to prescribe a high pattern **and** return to every original bit on the same orbit. For broader context on leading digits of Collatz iterates, [Lagarias and Soundararajan](https://arxiv.org/abs/math/0509175) study approximate Benford behavior for most seeds. Our assertion is an existence theorem with an exact relation between two iterates. We make no priority claim.
 
@@ -138,4 +177,11 @@ python3 paper/check-head-transfer.py --finite-cover
 python3 -B paper/check-orbit-marker.py
 ```
 
-The standalone Lean verification covers the full counterexample, including the reader budget. The separate [integer calculation](check-orbit-marker.py) runs the five-step example and gives certified choices of $s,e$ for $n=2$ and $n=22$. For the latter, $Q=220$ and $a=506$. The tick count has 491 decimal digits. For $n=2$ it certifies $s=36208243851827849074647106490910952800$ and $e=10590232435143323518829124933169888800$. These are choices of run lengths for the illustrated marker. The script bounds logarithms by summing a series with explicit rounding and remainder bounds. It checks the run-length inequalities without constructing the enormous seeds or simulating those long orbits.
+Lean verifies the orbit construction and reader budget. The separate [integer calculation](check-orbit-marker.py) runs the five-step example and finds the **minimum** $s+e$ for each of two specified intervals with full divisibility by $L_Q$.
+
+| $Q$ | $a$ | Pattern length | Minimum ticks in this interval | Binary digits in tick count |
+|---:|---:|---:|---:|---:|
+| 40 | 6 | 14 | 474270092176009907300657319788803200 | 119 |
+| 220 | 506 | 1014 | approximately $5.4794\times 10^{488}$ | 1624 |
+
+The script prints the full integers. It bounds logarithms using a series with outward rounding and a remainder bound. To check minimality it picks a coprime approximation $p/q$ to $\theta$ and searches $u,v>0$ with $u+v<q$. The log bounds constrain the integer $j=pu-qv$ to a short interval. Each $j$ determines $u$ modulo $q$, hence at most one pair in the search region. The script checks every candidate and stops with an error on ambiguous comparisons. Since it finds a hit inside the region, all excluded times are larger. This computation needs neither the huge seeds nor iteration of their orbits.
