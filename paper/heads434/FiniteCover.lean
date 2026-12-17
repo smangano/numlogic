@@ -22,7 +22,7 @@ theorem misses_budget (Q k : ℕ) (hk : 0 < k) :
       x * 2^(t/5) < iterate x t ∧ (∀ i ≤ t, B < iterate x i) ∧
       ∀ q ≤ Q, ∀ (D : Reader q) (R : Rel), Presents D R →
         WellFounded (Edge R) → Trans R → ¬R x (iterate x t) := by
-  let a := Q^2 + Q^3 + 1
+  let a := 2*Q^2 + 1
   let d := Q.factorial
   have ha : 0 < a := Nat.succ_pos _
   have hd : 0 < d := Nat.factorial_pos _
@@ -43,9 +43,9 @@ theorem misses_budget (Q k : ℕ) (hk : 0 < k) :
     simp only [List.length_append,List.length_replicate] at h
     omega
   intro q hq D R ok wf tr
-  have long : q^2 + q^3 ≤ a := Nat.le_succ_of_le
-    (Nat.add_le_add (Nat.pow_le_pow_left hq 2) (Nat.pow_le_pow_left hq 3))
-  apply Tail.rejects D ok wf tr long he _ hx hy bx by'
+  have long : 2*q^2 ≤ a := Nat.le_succ_of_le
+    (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hq 2))
+  apply Tail.rejects_quadratic D ok wf tr long he _ hx hy bx by'
   intro m hm mq
   exact dvd_trans (Nat.dvd_factorial hm (mq.trans hq)) (dvd_trans (dvd_mul_right _ _) de)
 

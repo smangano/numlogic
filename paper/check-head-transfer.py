@@ -4,7 +4,7 @@ Run python3 paper/check-head-transfer.py to fetch the external sources,
 Mathlib cache and build products in a temporary directory. To reuse a
 clean checkout, supply --arctic PATH. With --arctic PATH --offline the
 existing external build is trusted and no clone or Lake build is run.
-With --finite-cover only the common-miss proof and its local dependencies
+With --finite-cover only the common-miss and depth proofs and their local dependencies
 are built. This needs Mathlib alone and excludes the Arctic library path.
 All selected local modules are built afresh.
 """
@@ -115,7 +115,7 @@ def build(tmp, env, jobs, finite_cover=False):
                 deps.append(dep)
         graph.add(mod, *deps)
 
-    for mod in (["FiniteCover", "SyncCover"] if finite_cover else sorted(targets)):
+    for mod in (["FiniteCover", "SyncCover", "DepthBounds"] if finite_cover else sorted(targets)):
         add(mod)
     targets.intersection_update(copied)
     if not targets or not names:

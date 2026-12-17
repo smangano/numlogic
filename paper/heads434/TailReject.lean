@@ -60,9 +60,9 @@ private theorem pump_at_cut {q : ℕ} {D : Reader q} {p l r : List Bool}
 
 /-- Once the common high run is sufficiently long, no comparison can accept
 an aligned extension, independently of the remaining bits of the input. -/
-theorem rejects {q a e x y : ℕ} {R : Rel} {p : List Bool}
+theorem rejects_quadratic {q a e x y : ℕ} {R : Rel} {p : List Bool}
     (D : Reader q) (ok : Presents D R) (wf : WellFounded (Edge R)) (tr : Trans R)
-    (long : q^2 + q^3 ≤ a) (he : 0 < e)
+    (long : 2*q^2 ≤ a) (he : 0 < e)
     (aligned : ∀ d, 0 < d → d ≤ q → d ∣ e)
     (hx : 0 < x) (hy : 0 < y)
     (bx : bits x = p ++ List.replicate a true)
@@ -101,7 +101,7 @@ theorem rejects {q a e x y : ℕ} {R : Rel} {p : List Bool}
     subst j
     have rp : r = p := List.append_cancel_right Y.symm
     subst r
-    obtain ⟨_,short⟩ := uniform_period D a e i long aligned (by omega) s t n right
+    obtain ⟨_,short⟩ := quadratic_period D a e i long aligned (by omega) s t n right
     have loop : R x x := by
       rw [ok x x hx hx,bx]
       have path := Heads.append left short
@@ -112,5 +112,16 @@ theorem rejects {q a e x y : ℕ} {R : Rel} {p : List Bool}
       induction z using wf.induction with
       | h z ih => exact fun hz => ih z hz hz
     exact irrefl x ⟨hx,hx,loop⟩
+
+/-- Compatibility with the original cubic threshold. -/
+theorem rejects {q a e x y : ℕ} {R : Rel} {p : List Bool}
+    (D : Reader q) (ok : Presents D R) (wf : WellFounded (Edge R)) (tr : Trans R)
+    (long : q^2 + q^3 ≤ a) (he : 0 < e)
+    (aligned : ∀ d, 0 < d → d ≤ q → d ∣ e)
+    (hx : 0 < x) (hy : 0 < y)
+    (bx : bits x = p ++ List.replicate a true)
+    (by' : bits y = p ++ List.replicate (a+e) true) : ¬ R x y := by
+  have := Nat.pow_le_pow_right (Nat.zero_lt_of_lt D.init.isLt) (by decide : 2 ≤ 3)
+  exact rejects_quadratic D ok wf tr (by omega) he aligned hx hy bx by'
 
 end SmallMachineRank.Tail

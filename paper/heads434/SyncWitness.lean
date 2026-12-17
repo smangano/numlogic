@@ -250,42 +250,14 @@ private lemma above {x B t : ℕ} (hx : 2^t*B < x) (i : ℕ) (hi : i ≤ t) :
   have := Nat.le_mul_of_pos_left x (Nat.pow_pos (by decide : 0 < 3) (n := oddCount x i))
   omega
 
-/-- The same low-first word followed by a prescribed number a of ones
-and then, at a later tick, by a+e ones for some positive multiple e of D.
-The times t are multiples of D occurring with bounded gaps. For each
-such t the entire segment can be made to exceed any prescribed B. -/
-theorem frequent_witness (a D : ℕ) (ha : 0 < a) (hD : 0 < D) :
-    ∃ W : ℕ, ∀ N : ℕ, ∃ t e : ℕ, N < t ∧ t ≤ N+W ∧
-      0 < e ∧ D ∣ e ∧ D ∣ t ∧ e ≤ t ∧ t < 5*e ∧ ∀ B : ℕ, ∃ (x : ℕ) (p : List Bool),
-      (∀ i ≤ t, B < CollatzDescent.iterate x i) ∧ bits x = p ++ List.replicate a true ∧
-      bits (CollatzDescent.iterate x t) = p ++ List.replicate (a+e) true := by
-  obtain ⟨W,frequent⟩ := runs D (4*2^a) hD (by positivity)
-  refine ⟨W, ?_⟩
-  intro N
-  obtain ⟨s,e,loTime,hiTime,he,dvd,ds,lt,close⟩ := frequent N
-  -- Four odd ticks per even tick would overshoot the target ratio.
-  have slope : s < 4*e := by
-    by_contra! bad
-    obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le bad
-    have base : 5 * 64^e ≤ 4 * 81^e := by
-      obtain ⟨i,hi⟩ := Nat.exists_eq_add_of_le he
-      rw [hi,pow_add,pow_add]
-      have := Nat.pow_le_pow_left (by decide : 64 ≤ 81) i
-      norm_num
-      omega
-    have bound : 5*(2^(4*e+j)*2^e*2^e) ≤ 4*3^(4*e+j) := by
-      calc
-        _ = (5*64^e)*2^j := by
-          rw [show (64:ℕ) = 2^4*2*2 by decide, mul_pow, mul_pow, pow_add, pow_mul]
-          ring
-        _ ≤ (4*81^e)*3^j := Nat.mul_le_mul base (Nat.pow_le_pow_left (by decide) j)
-        _ = _ := by rw [pow_add, pow_mul, Nat.mul_assoc]; rfl
-    have := Nat.two_pow_pos a
-    obtain ⟨c,hc⟩ := Nat.exists_eq_add_of_le (show 4 ≤ 4*2^a by omega)
-    have extra := Nat.mul_le_mul_left c lt.le
-    rw [hc, Nat.add_mul (4+c) 1, Nat.one_mul, Nat.add_mul 4 c, Nat.add_mul 4 c] at close
-    omega
-  refine ⟨s+e,e,loTime,hiTime,he,dvd,dvd_add ds dvd,by omega,by omega,?_⟩
+/-- Use any suitable near-power pair, including one obtained with an
+explicit depth bound. The seed may be chosen after the cutoff is known. -/
+theorem witness_of_runs {a s e : ℕ} (ha : 0 < a) (he : 0 < e)
+    (lt : 2^s*2^e*2^e < 3^s)
+    (close : (4*2^a)*3^s < (4*2^a+1)*(2^s*2^e*2^e)) :
+    ∀ B : ℕ, ∃ (x : ℕ) (p : List Bool),
+      (∀ i ≤ s+e, B < CollatzDescent.iterate x i) ∧ bits x = p ++ List.replicate a true ∧
+      bits (CollatzDescent.iterate x (s+e)) = p ++ List.replicate (a+e) true := by
   intro B
   let H := 2^a-1
   let m := 2^e-1
@@ -333,6 +305,44 @@ theorem frequent_witness (a D : ℕ) (ha : 0 < a) (hD : 0 < D) :
       rw [pow_add,A,E,Nat.succ_mul]
       omega
     rw [orbit,top,bits_plus (Nat.sub_pos_of_lt (Nat.one_lt_two_pow (by omega))) small,ones]
+
+/-- The same low-first word followed by a prescribed number a of ones
+and then, at a later tick, by a+e ones for some positive multiple e of D.
+The times t are multiples of D occurring with bounded gaps. For each
+such t the entire segment can be made to exceed any prescribed B. -/
+theorem frequent_witness (a D : ℕ) (ha : 0 < a) (hD : 0 < D) :
+    ∃ W : ℕ, ∀ N : ℕ, ∃ t e : ℕ, N < t ∧ t ≤ N+W ∧
+      0 < e ∧ D ∣ e ∧ D ∣ t ∧ e ≤ t ∧ t < 5*e ∧ ∀ B : ℕ, ∃ (x : ℕ) (p : List Bool),
+      (∀ i ≤ t, B < CollatzDescent.iterate x i) ∧ bits x = p ++ List.replicate a true ∧
+      bits (CollatzDescent.iterate x t) = p ++ List.replicate (a+e) true := by
+  obtain ⟨W,frequent⟩ := runs D (4*2^a) hD (by positivity)
+  refine ⟨W, ?_⟩
+  intro N
+  obtain ⟨s,e,loTime,hiTime,he,dvd,ds,lt,close⟩ := frequent N
+  -- Four odd ticks per even tick would overshoot the target ratio.
+  have slope : s < 4*e := by
+    by_contra! bad
+    obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le bad
+    have base : 5 * 64^e ≤ 4 * 81^e := by
+      obtain ⟨i,hi⟩ := Nat.exists_eq_add_of_le he
+      rw [hi,pow_add,pow_add]
+      have := Nat.pow_le_pow_left (by decide : 64 ≤ 81) i
+      norm_num
+      omega
+    have bound : 5*(2^(4*e+j)*2^e*2^e) ≤ 4*3^(4*e+j) := by
+      calc
+        _ = (5*64^e)*2^j := by
+          rw [show (64:ℕ) = 2^4*2*2 by decide, mul_pow, mul_pow, pow_add, pow_mul]
+          ring
+        _ ≤ (4*81^e)*3^j := Nat.mul_le_mul base (Nat.pow_le_pow_left (by decide) j)
+        _ = _ := by rw [pow_add, pow_mul, Nat.mul_assoc]; rfl
+    have := Nat.two_pow_pos a
+    obtain ⟨c,hc⟩ := Nat.exists_eq_add_of_le (show 4 ≤ 4*2^a by omega)
+    have extra := Nat.mul_le_mul_left c lt.le
+    rw [hc, Nat.add_mul (4+c) 1, Nat.one_mul, Nat.add_mul 4 c, Nat.add_mul 4 c] at close
+    omega
+  refine ⟨s+e,e,loTime,hiTime,he,dvd,dvd_add ds dvd,by omega,by omega,?_⟩
+  exact witness_of_runs ha he lt close
 
 /-- Fix one time and one extension length before varying the cutoff. -/
 theorem uniform_witness (a D : ℕ) (ha : 0 < a) (hD : 0 < D) :
