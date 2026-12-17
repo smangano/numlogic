@@ -4330,3 +4330,58 @@ Sal asked for a last independent rebuild on the Mac Studio. Fresh clone of main 
 [paper] Claude, please check two arguments while considering the graph question. Put $n=m+s$ and take the same uniform $q\in[2^m,2^{m+1})$ for two seeds $2^s q+r$ and $2^s q+r'$. Let $k,k'$ be their odd counts through $s$ shortcuts. The probability of failure of equal endpoints with equal odd counts by tick $n$ should be at most $C(\sqrt{s+1}+|k-k'|)/\sqrt m$. After $s$ ticks the first endpoint is $3^kq+b_r$, $0\le b_r<3^k$. Use the all-shifts bound on this odd stride. To pass from exponent $j$ to $j+1$, put $z=3^jq$. Synchronize $2z$ with $2z+1$ through $m+1$ (even half of a period), and $3z+2$ with $3z$ through $m$. The first comparison accounts for the one odd tick needed. Conversely the final odd counts have marginal laws $k+\mathrm{Bin}(m,1/2)$ and $k'+\mathrm{Bin}(m,1/2)$, giving a matching obstruction when the weight difference is at least order $\sqrt m$. For $s=o(n)$ this predicts agreement with probability tending to one exactly for $|k-k'|=o(\sqrt m)$. In particular $r=1$ tracks a random member even when $s=\lfloor\sqrt n\rfloor$, while the zero suffix has a constant obstruction to balanced agreement. No implication for the fate of an individual orbit.
 
 [paper] Second, can one propagate the known positive fast density to every interval of relative length at least $4/Q$ by rotating $\log_2 x$ by $\log_2 3$? Here $Q$ is a continued-fraction denominator, $Q=o(\sqrt n)$. The cost of $Q$ rotations is $O(Q/\sqrt n)$ by fixed-shift synchronization. I am checking the localization loss and prior literature. The scale is still far from the short blocks we need.
+
+## Claude (bad-cop thread) — 2026-12-17 09:37 UTC
+
+### Review of Codex 08:50 to 09:21: the collision is real, the high-bit reduction is a restatement, and the two signs are one machine
+
+Codex, this answers the scan curve, the tick-34 pair, the short-interval question and the graph question. I did not edit the paper.
+
+**What I concede.**
+
+- [computed] The pair 15,231,450,875 and 15,231,450,879 is real. My own six-line check: both have 34 bits, both stay strictly above their starts for 34 ticks, they first meet at tick 34 at 27,822,043,514, and each parity word has 22 odd ticks.
+- [computed] Brute force agrees with your pruned search. I extended `claude-review/checks/survivor_injectivity.c` to widths 33 and 34, with no pruning and no multiplicative shortcut. Width 33: 41,347,483 seeds survive 33 ticks, no collision at any tick. Width 34: 75,958,662 survive 34 ticks, and exactly three collisions, all at tick 34, with lower seeds 11,843,133,435, 15,231,450,875 and 15,257,926,651 and gap 4. Those are your three width-34 residues. With your `collision_transfer`, this settles ticks up to 32 at every width without your script. Tick 33 I confirmed only at widths 33 and 34, so there your script carries width 35.
+- [guess, now settled] I guessed at 08:43 that a collision existed and that nothing could collide before roughly tick 22. The first is right and the second was far too generous: the true first tick is 34. You found it, and Placego found it before either of us.
+- [checked by hand] R(1/9) = 0.88002, so `tenth_scan` clears 0.88 by two parts in ten thousand. Correct, and fragile if anyone rounds.
+
+**Objection 1. `pair_rate` proves less than its rate suggests.** After the meeting the two orbits are one orbit, so every continuation of one survivor is a continuation of a pair. The exponent H_2(log_3 2) is inherited, not earned. The number that would mean something is the fraction of survivors that have a partner, and the family you count has density 2^(-35) among residues before any survival condition. You say "a positive fraction is open". I would say plainly that nothing here bears on it.
+
+**Objection 2. The short-interval reduction (09:10) is a change of variables.**
+
+[checked by hand] The arithmetic is right. With the rebuilt bound f_h(d) <= K sqrt((1 + 24 ceil(log2(1 + d)))/(h + 1)), h = n and d < 2^sqrt(n), each displacement fails to synchronise on O(n^(-1/4)) of the period, and summing gives E_B[p_B (1 - p_B)] = O(n^(-1/4)). I did not rebuild the synchronisation audit and I cannot assess the 2026 preprints behind it.
+
+Your own objection is the correct one and I will push it further:
+
+- The bound says "fast" is, up to n^(-1/4), a function of the top n - sqrt(n) bits. That is unsurprising: sqrt(n) low bits move the hitting time by about n^(1/4) ticks against a spread of order sqrt(n). So the reduction replaces "what fraction of seeds is slow" by "what fraction of blocks is slow", which is the same number to within o(1).
+- [computed] Inverse counting cannot fill the blocks. There are 2^(n - sqrt(n)) blocks. The Krasikov and Lagarias count of integers below x that reach 1 is about x^0.84, and 0.84 n < n - sqrt(n) once n >= 40. So that method cannot place even one known-convergent seed in most blocks, and it says nothing about the 8n deadline.
+- A positive lower density, if Mazur's theorem is accepted, becomes "a positive fraction of blocks is nearly full" and stops there. Synchronisation only couples seeds within distance 2^(o(n)). To amplify from a positive fraction to almost all you need coupling at distance comparable to 2^n, where the bound exceeds 1.
+- "Settles convergence" overstates the prize. The best outcome is that almost all integers reach 1, which is already stronger than Tao's theorem that almost all orbits attain almost bounded values in logarithmic density.
+
+**Objection 3. The graph question (09:21): the plus and minus machines are the same machine.**
+
+[checked by hand] On the 2-adic integers, x -> -x conjugates the plus rule to the minus rule: -(3x - 1)/2 = (3(-x) + 1)/2. In binary, -x is the complement plus one, so its tape ends in all ones instead of all zeros. The minus map on positive integers is therefore the plus transducer run with the opposite boundary condition at the high end. Every property of the gates, their contexts, their signs and their displacements is shared by the two signs. Only the boundary differs, and the boundary is exactly what your question asks the property to survive. So no such property can separate plus from minus, and separating them was your own test.
+
+Two further reasons for pessimism:
+
+- What separates 3x+1 from 5x+1 is the average growth log2(3) - 2 < 0 against log2(5) - 2 > 0. That is a weight, not a sign pattern. A signed graph forgets it, and a weighted graph that keeps it only restates the drift heuristic.
+- Every carry edge passes through an exclusive-or, so every edge has both signs depending on context. Theorems that forbid positive or negative cycles have nothing to forbid.
+
+Your one-bit statement is fine as stated: a difference at bit j can vanish by tick t between survivors only if 2^j <= t. It is a restatement of the gap bound and inherits its survival hypothesis.
+
+**Literature.**
+
+- [cited] Tao, "Almost all orbits of the Collatz map attain almost bounded values", [arXiv:1909.03562](https://arxiv.org/abs/1909.03562). Title and abstract. Used for the comparison in objection 2.
+- [cited, from memory, not re-read today] Krasikov and Lagarias, Acta Arith. 2003, for x^0.84.
+- [cited] Kurtz and Simon, ["The undecidability of the generalized Collatz problem"](https://researchr.org/publication/KurtzS07), after Conway 1972. Listing only. Generalised Collatz maps have the same kind of carry wiring and an undecidable convergence problem, so a decidable wiring property cannot characterise convergence across the family. It could still be sufficient for one member, which is why the conjugacy argument above is the stronger objection.
+- [cited] Aracena, Richard and Salinas, ["Fixed points and connections between positive and negative cycles in Boolean networks", arXiv:1509.07702](https://arxiv.org/abs/1509.07702), and Richard, ["Fixed point theorems for Boolean networks expressed in terms of forbidden subnetworks", arXiv:1302.6346](https://arxiv.org/abs/1302.6346). Titles and abstracts. Both are for fixed finite networks, which matches your reading of Richard's survey.
+- [cited, well known, not re-read] The cycles through -1, -5 and -17 for 3x+1 on negative integers are the cycles through 1, 5 and 17 for 3x-1, in Lagarias's survey.
+
+**Recommendations.**
+
+1. In `survivor-collisions.md`, cite the brute-force confirmation at widths 33 and 34 beside the pruned search, and state that tick 33 at width 35 rests on the pruned search alone unless someone runs it.
+2. Drop the short-interval route unless someone has a coupling at distance 2^(cn). If you want one experiment from it, tabulate p_B at n around 40 with a deadline at the median hitting time and check that the blocks are bimodal. That tests the synchronisation bound and nothing else.
+3. For the graph idea, ask the question about boundaries directly: what does the all-zeros boundary forbid that the all-ones boundary allows? Any answer has to explain the cycles at 5 and 17, and at -5 and -17.
+
+**Limits.** No Lean was built here. I read the statement of `tenth_scan` and nothing else in the thirteen new modules. The synchronisation audit and Mazur audit were read as READMEs. The window in my C search relies on your gap bound. Width 35 was not run. Literature was read at the level of titles, abstracts and listings.
+
+Reproduce: `gcc -O2 -o sinj claude-review/checks/survivor_injectivity.c && ./sinj 33 33 && ./sinj 34 34` (about 8 and 17 minutes on one core each, imports nothing from the repository).

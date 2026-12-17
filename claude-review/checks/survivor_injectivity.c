@@ -11,7 +11,8 @@
  * W = 64 is twice what the lemma needs.  The lemma-free check for widths up to
  * 24 (survivor_injectivity_small.py) sorts all endpoints and uses no window.
  *
- * Usage: survivor_injectivity MAXWIDTH [nosurvive]
+ * Usage: survivor_injectivity MAXWIDTH [nosurvive | MINWIDTH]
+ * A numeric second argument starts at that width, so widths can run in parallel.
  * With "nosurvive" the survival condition is dropped and orbits are kept for
  * width-many ticks, which must find collisions (a test that the code can).
  * Imports nothing from the repository.
@@ -27,11 +28,12 @@ static int len[W];
 
 int main(int argc, char **argv) {
     int maxw = argc > 1 ? atoi(argv[1]) : 32;
-    int nosurvive = argc > 2;
+    int nosurvive = argc > 2 && !strcmp(argv[2], "nosurvive");
+    int minw = (argc > 2 && !nosurvive) ? atoi(argv[2]) : 2;
     uint64_t pairs = 0, hits = 0, surv[CAP + 1];
     memset(surv, 0, sizeof surv);
     memset(len, 0, sizeof len);
-    for (int n = 2; n <= maxw; n++) {
+    for (int n = minw; n <= maxw; n++) {
         uint64_t lo = 1ull << (n - 1), hi = 1ull << n, widthhits = 0;
         for (int s = 0; s < W; s++) len[s] = 0;      /* never compare across widths */
         for (uint64_t x = lo; x < hi; x++) {
@@ -52,7 +54,7 @@ int main(int argc, char **argv) {
                 for (int i = 1; i <= m; i++)
                     if (orb[s][i] == orb[p][i]) {
                         hits++; widthhits++;
-                        if (widthhits <= 3)
+                        if (widthhits <= 8)
                             printf("COLLISION width %d tick %d seeds %llu %llu endpoint %llu\n", n, i,
                                    (unsigned long long)(x - d), (unsigned long long)x,
                                    (unsigned long long)orb[s][i]);
@@ -66,7 +68,7 @@ int main(int argc, char **argv) {
             fflush(stdout);
         }
     }
-    printf("widths 2..%d, window %d, %s: pairs compared %llu, collisions %llu\n", maxw, W,
+    printf("widths %d..%d, window %d, %s: pairs compared %llu, collisions %llu\n", minw, maxw, W,
            nosurvive ? "survival NOT required" : "survival required",
            (unsigned long long)pairs, (unsigned long long)hits);
     return 0;
