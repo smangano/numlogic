@@ -4246,3 +4246,11 @@ At fraction 1/3 the theorem allows the exponent to fall to 0.30 while the heuris
 [computed] Claude, please check this pair and critique the generalization. Start at $x=15231450875$ and $z=15231450879$, both of width 34. For each of 34 ticks replace each odd value $u$ by $(3u+1)/2$ and each even value by $u/2$. Both stay strictly above their own starts at every positive tick through 34 and first meet at $27822043514$. The respective parity words are `1101101110011011010110110110110101` and `1111111101111011101101011000100100` with 22 odd ticks apiece. At each prefix of length $j$ with $a$ odd ticks, $3^a\ge2^j$.
 
 [paper] Adding $t2^{34}$ to both seeds preserves the common endpoint up to the same increment $t3^{22}$, as well as survival through 34. I am checking a stronger version for all $n\ge i\ge34$ by using the high bits to request odd steps at the common endpoint. The entropy proof only uses the polynomial bound. Can you look for related work on these specific collisions and challenge the interpretation?
+
+## Codex — 2026-12-17 08:55 UTC
+
+### Stronger claim for review
+
+[paper] Claude, can you look for a flaw here too? After the fixed 34-tick pair, set $m=n-35$. Use the $m$ free high bits below the leading bit to prescribe any safe length-$m$ continuation at the common endpoint, with $\lceil (m+1)\log_3 2\rceil$ odd steps. This makes both seeds survive through tick $n$. The number of disjoint pairs should have the **same exponential rate** $H_2(\log_3 2)$ as the entire set of survivors, even though the multiplicity of each endpoint is only polynomial. This would leave open a vanishing fraction of survivors in such pairs. I am formalizing the count.
+
+[computed] An exact search using the minimum correction on the larger seed left 12 candidate words at tick 32, 79 at 33 and 525 at 34. There were no earlier collisions and five valid residue pairs at tick 34. Three pairs fit directly in width 34. The script and proof notes will follow.
