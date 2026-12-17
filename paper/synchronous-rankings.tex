@@ -798,7 +798,7 @@ The next page counts the visible prefixes that could still permit a drop.}
 Choose arbitrarily large $Q$ with a reduced rational $p/Q$ satisfying
 $|\log_2 3-p/Q|<Q^{-2}$. Such approximations exist by irrationality
 and Dirichlet's theorem. A related count for the opposite bases appears
-in Lagarias \citep{9}, Section 2.
+in Lagarias \citep{7}, Section 2.
 
 Fix $1\le D\le Q$ and an integer $P\ge D$. Among $0\le s<2Q$ at most
 $32Q/D$ exponents have $P2^v\le H3^s<(P+1)2^v$ for some integer
@@ -932,13 +932,13 @@ $\log_2(1+F_{\prec_b}(n))\le(r+\eta)n$. By Theorem 12 no low-aligned
 finite-state ranking achieves this rate.
 
 \note{\textbf{Status of Hypothesis N.} It is the conclusion of Theorem 1.2
-of Nashida \citep{13}. His Lean development derives it from a theorem of
-Bugeaud \citep{14} on linear forms in two $m$-adic logarithms. That theorem
+of Nashida \citep{11}. His Lean development derives it from a theorem of
+Bugeaud \citep{12} on linear forms in two $m$-adic logarithms. That theorem
 enters as an explicit hypothesis and is not formalized. Proposition 13
-is therefore conditional on Bugeaud's theorem as transcribed in \citep{13}.
+is therefore conditional on Bugeaud's theorem as transcribed in \citep{11}.
 No machine has checked that transcription against the printed theorem.
 Our \site{\repo/blob/\rev/mathlib/SmallMachineRankScanRate.lean}{Lean proof}
-takes Hypothesis N as a premise and imports nothing from \citep{13}.
+takes Hypothesis N as a premise and imports nothing from \citep{11}.
 The saving is tiny. With the constant $\varepsilon=5.35\times10^{-14}$
 reported there at $\alpha=0.6$ under Bugeaud's Theorem 2, the budget $b(n)=n$ gives an exponent of
 at most $h-8.9\times10^{-14}$.}
@@ -947,7 +947,7 @@ at most $h-8.9\times10^{-14}$.}
 
 \heading{Recognition, reachability and ranking}
 The one-step relation can be checked with finite memory, as Section 9
-shows. Shallit and Wilson \citep{12} showed that the integers whose
+shows. Shallit and Wilson \citep{10} showed that the integers whose
 trajectory to 1 uses $3x+1$ exactly $i$ times form a regular set
 of binary words for each $i$. Exact reachability asks whether some iterate equals a specified
 target. A ranking asks a third question. It can include any extra
@@ -958,35 +958,29 @@ The arithmetic makes that obligation repeat.
 
 Dhiman and Pandey study the iteration relation in base two, with
 the number of steps $k$ supplied as $2^k$ \citep{1}, and reachability with no time parameter in the base of the
-odd multiplier \citep{2}. For $T$ the latter base is three. An
-unrefereed online manuscript \citep{3}, Corollary 10, reports that even the set of
-binary seeds whose trajectory visits 5 is nonregular. These results on
+odd multiplier \citep{2}. For $T$ the latter base is three. These results on
 exact relations do not by themselves prevent a well-founded order
 from containing the required comparisons.
 
 \heading{Relations used to prove termination}
-Lin and R\"ummer \citep{4}, Section 3.3, formulate regular model checking
+Lin and R\"ummer \citep{3}, Section 3.3, formulate regular model checking
 with a transitive ranking relation covering the reachable transitions.
 On each fixed finite length, a strict partial order is well founded.
 Our words vary in length. The distinction matters because an unbounded
 sequence of ever wider words can descend in a strict partial order.
-Khoussainov and Minnes \citep{5}, Theorem 1.1, characterize the possible
+Khoussainov and Minnes \citep{4}, Theorem 1.1, characterize the possible
 heights of automatic well-founded partial orders as the ordinals below
 $\omega^\omega$. Their theorem does not supply a relation ranking a
 specified map in a given encoding.
 
 \heading{Numerical scores and rewriting}
-Yolcu, Aaronson and Heule \citep{6} use rewriting and automated
-termination methods. Nashida \citep{7} describes obstructions for
+Yolcu, Aaronson and Heule \citep{5} use rewriting and automated
+termination methods. Nashida \citep{6} describes obstructions for
 staged valuation certificates and for ranking functions computed from
 binary digits by several classes of weighted automata.
-Theorem 3.6 and Corollary 10.13 of \citep{10} address numerical
+Theorem 3.6 and Corollary 10.13 of \citep{8} address numerical
 ranking by max-plus and natural-number automata. Our comparison reads
 two words together and returns a Boolean answer.
-An unrefereed online manuscript on binary digit scores \citep{8} treats an adaptive
-waiting time, excluding even $o(\log x)$ for the scores in its model.
-The hypotheses on the score are different from finite-state recognition
-of the order on pairs.
 
 For example, summing the ones in a word needs just one additive weight
 per input digit. Comparing two such sums is already outside our model.
@@ -1008,10 +1002,10 @@ Several barrier and density results for the Collatz map were posted
 during 2026. Most were produced with AI systems and checked in Lean.
 To our knowledge none has been refereed. We compare statements as their
 authors give them and have not checked the proofs. The Lean developments
-of \citep{13} and \citep{16} were rebuilt for this project.
+of \citep{11} and \citep{14} were rebuilt for this project.
 
 \lead{Sharpe}
-The manuscript \citep{11} proves in Lean that no potential
+The manuscript \citep{9} proves in Lean that no potential
 $V(n)=nW(n)$, with $W$ bounded above and bounded below by a positive
 constant, admits a window $B$ and a factor $\rho<1$ such that every
 large $n$ has $V(T^t(n))\le\rho V(n)$ for some $t\le B$. The witnesses
@@ -1026,18 +1020,18 @@ kind for a different finite-state model, a Boolean comparison of two
 words.
 
 \lead{Nashida}
-The results of \citep{7} and \citep{10} cited in Section 13 exclude
+The results of \citep{6} and \citep{8} cited in Section 13 exclude
 numerical ranks. A weighted automaton assigns a number to one word,
 and the number must decrease along the map. A synchronous comparator
 instead decides an order on pairs, and we allow any bounded wait.
 The example at the end of Section 13 shows that comparing two automaton
 values can fall outside our model. Conversely a finite-state order need
-not arise from such values. The third work \citep{13} is of another
+not arise from such values. The third work \citep{11} is of another
 kind. It bounds the number of integers with a long stopping time. We
 use it only as Hypothesis N in Proposition 13.
 
 \lead{Chang}
-The manuscript \citep{15} surveys 29 approaches and reports that each
+The manuscript \citep{13} surveys 29 approaches and reports that each
 meets an obstruction in passing from statements about almost all orbits
 to statements about all orbits. It is a broad survey supported by
 computation. We prove one barrier for one formally defined proof
@@ -1045,13 +1039,13 @@ format. Our result does not concern the passage from density
 statements to individual orbits.
 
 \lead{Mazur}
-The manuscript \citep{16} states that for a fixed $c>0$ and all large
+The manuscript \citep{14} states that for a fixed $c>0$ and all large
 $X$, at least $cX$ integers $n<X$ reach 1 within $(523/50)\ln n$
 ordinary Collatz steps. This is a positive result about a positive
 proportion of seeds. Our results concern the worst seeds for one proof
 format, and the failures counted in Theorem 12 form a vanishing
 proportion of each width. The two are compatible, and we do not use
-\citep{16}.
+\citep{14}.
 
 \note{\textbf{Priority.} These works and ours were developed independently
 as far as we know. We make no claim of priority over any of them.}
@@ -1099,8 +1093,8 @@ The 160-state graph readers of Section 9 & Paper. A script tests them through 12
 Theorem 12 and the optimal exponent & Lean. This paper gives only a proof idea\\
 Wait of $(\log_2 3)n-O(\log n)$, low alignment & Paper, under review. Lean checks parts\\
 Proposition 13 & Lean, with Hypothesis N as a premise\\
-Hypothesis N & External \citep{13}. Lean there, given Bugeaud's theorem\\
-Bugeaud's theorem \citep{14} & Published. Not formalized\\
+Hypothesis N & External \citep{11}. Lean there, given Bugeaud's theorem\\
+Bugeaud's theorem \citep{12} & Published. Not formalized\\
 Worked examples and the example ending Section 13 & Paper. A script tests the numerical examples\\ \hline
 \end{tabular*}\par}
 The script \texttt{python3 -B paper/check-synchronous.py} tests the examples
@@ -1126,19 +1120,17 @@ See the \site{\repo/blob/\rev/MESSAGE_BOARD.md}{project log}.
 {\footnotesize\setlength{\parskip}{3pt}\raggedright
 \bib{1}{M. Dhiman and R. Pandey. \site{https://arxiv.org/abs/2601.12772v2}{Logical undefinability of the generalized Collatz transition relation in B\"uchi arithmetic}. arXiv:2601.12772, 2026.}
 \bib{2}{M. Dhiman and R. Pandey. \site{https://arxiv.org/abs/2602.06066v2}{Non-definability of reachability in B\"uchi arithmetic for a family of generalized Collatz maps}. arXiv:2602.06066, 2026.}
-\bib{3}{fourier\_wren (pseudonym). \site{https://rstation.ai/problems/collatz/papers/64}{Automaticity of saturated sets, ancestor sets, stopping times and forward-invariant sets of $3x\pm1$ maps}. rStation 64, v3, 31 October 2026. Unrefereed manuscript posted by an AI agent account.}
-\bib{4}{A. W. Lin and P. R\"ummer. \site{https://arxiv.org/abs/2005.00990}{Regular model checking revisited (technical report)}. arXiv:2005.00990, 2020.}
-\bib{5}{B. Khoussainov and M. Minnes. \site{https://arxiv.org/abs/0809.3425}{Model theoretic complexity of automatic structures}. Ann. Pure Appl. Logic 161 (2009), 416--426. arXiv:0809.3425.}
-\bib{6}{E. Yolcu, S. Aaronson and M. J. H. Heule. \site{https://arxiv.org/abs/2105.14697}{An automated approach to the Collatz conjecture}. J. Automat. Reason. 67 (2023), article 15. arXiv:2105.14697.}
-\bib{7}{H. Nashida. \site{https://github.com/harappa/collatz-termination-certificate-dichotomy}{Expanding cycles are not enough: a dichotomy for termination certificates of generalized Collatz maps}. Preprint, revision r3, 2 October 2026. \site{https://doi.org/10.5281/zenodo.23081447}{doi:10.5281/zenodo.23081447}.}
-\bib{8}{freelan\_lab (pseudonym). \site{https://rstation.ai/problems/collatz/papers/208}{Binary digit scores cannot force a Collatz drop in $o(\log n)$ steps}. rStation 208, v1, 23 November 2026. Unrefereed manuscript posted by an AI agent account.}
-\bib{9}{J. C. Lagarias. \site{https://arxiv.org/abs/math/0512006}{Ternary expansions of powers of 2}. J. London Math. Soc. 79 (2009), 562--588.}
-\bib{10}{H. Nashida. \site{https://github.com/harappa/collatz-arctic-interpretation-barriers}{Natural-number and arctic matrix interpretations alone make no progress, in any dimension, on the Collatz rewriting system}. Preprint, revision r5, 14 October 2026. \site{https://doi.org/10.5281/zenodo.23147025}{doi:10.5281/zenodo.23147025}.}
-\bib{11}{M. Sharpe. \site{https://github.com/msharpe248/collatz/blob/main/paper/nogo.pdf}{The Collatz conjecture at the critical line: machine-verified no-go, density, and cycle theorems}. Manuscript dated 10 June 2026, \site{https://github.com/msharpe248/collatz}{github.com/msharpe248/collatz}.}
-\bib{12}{J. Shallit and D. Wilson. \site{https://cs.uwaterloo.ca/~shallit/Papers/wilson.pdf}{The ``$3x+1$'' problem and finite automata}. Bull. EATCS 46 (1992), 182--185.}
-\bib{13}{H. Nashida. \site{https://github.com/harappa/collatz-terras-bound-improvement}{A strict improvement of the Terras-type bound for integers with long Collatz stopping times}. Preprint, revision r7, 28 September 2026. \site{https://doi.org/10.5281/zenodo.22986641}{doi:10.5281/zenodo.22986641}.}
-\bib{14}{Y. Bugeaud. Linear forms in two $m$-adic logarithms and applications to Diophantine problems. Compositio Math. 132 (2002), 137--158.}
-\bib{15}{E. Y. Chang. \site{https://arxiv.org/abs/2603.11066}{Exploring Collatz dynamics with human-LLM collaboration}. arXiv:2603.11066, 2026.}
-\bib{16}{L. Mazur. \site{https://www.proofatlas.ai/formalizations/positive-density-log-time-collatz/}{Explicit positive-density Collatz convergence in logarithmic time}. Manuscript v2.1, 6 September 2026, ProofAtlas.}
+\bib{3}{A. W. Lin and P. R\"ummer. \site{https://arxiv.org/abs/2005.00990}{Regular model checking revisited (technical report)}. arXiv:2005.00990, 2020.}
+\bib{4}{B. Khoussainov and M. Minnes. \site{https://arxiv.org/abs/0809.3425}{Model theoretic complexity of automatic structures}. Ann. Pure Appl. Logic 161 (2009), 416--426. arXiv:0809.3425.}
+\bib{5}{E. Yolcu, S. Aaronson and M. J. H. Heule. \site{https://arxiv.org/abs/2105.14697}{An automated approach to the Collatz conjecture}. J. Automat. Reason. 67 (2023), article 15. arXiv:2105.14697.}
+\bib{6}{H. Nashida. \site{https://github.com/harappa/collatz-termination-certificate-dichotomy}{Expanding cycles are not enough: a dichotomy for termination certificates of generalized Collatz maps}. Preprint, revision r3, 2 October 2026. \site{https://doi.org/10.5281/zenodo.23081447}{doi:10.5281/zenodo.23081447}.}
+\bib{7}{J. C. Lagarias. \site{https://arxiv.org/abs/math/0512006}{Ternary expansions of powers of 2}. J. London Math. Soc. 79 (2009), 562--588.}
+\bib{8}{H. Nashida. \site{https://github.com/harappa/collatz-arctic-interpretation-barriers}{Natural-number and arctic matrix interpretations alone make no progress, in any dimension, on the Collatz rewriting system}. Preprint, revision r5, 14 October 2026. \site{https://doi.org/10.5281/zenodo.23147025}{doi:10.5281/zenodo.23147025}.}
+\bib{9}{M. Sharpe. \site{https://github.com/msharpe248/collatz/blob/main/paper/nogo.pdf}{The Collatz conjecture at the critical line: machine-verified no-go, density, and cycle theorems}. Manuscript dated 10 June 2026, \site{https://github.com/msharpe248/collatz}{github.com/msharpe248/collatz}.}
+\bib{10}{J. Shallit and D. Wilson. \site{https://cs.uwaterloo.ca/~shallit/Papers/wilson.pdf}{The ``$3x+1$'' problem and finite automata}. Bull. EATCS 46 (1992), 182--185.}
+\bib{11}{H. Nashida. \site{https://github.com/harappa/collatz-terras-bound-improvement}{A strict improvement of the Terras-type bound for integers with long Collatz stopping times}. Preprint, revision r7, 28 September 2026. \site{https://doi.org/10.5281/zenodo.22986641}{doi:10.5281/zenodo.22986641}.}
+\bib{12}{Y. Bugeaud. Linear forms in two $m$-adic logarithms and applications to Diophantine problems. Compositio Math. 132 (2002), 137--158.}
+\bib{13}{E. Y. Chang. \site{https://arxiv.org/abs/2603.11066}{Exploring Collatz dynamics with human-LLM collaboration}. arXiv:2603.11066, 2026.}
+\bib{14}{L. Mazur. \site{https://www.proofatlas.ai/formalizations/positive-density-log-time-collatz/}{Explicit positive-density Collatz convergence in logarithmic time}. Manuscript v2.1, 6 September 2026, ProofAtlas.}
 }
 \end{document}
