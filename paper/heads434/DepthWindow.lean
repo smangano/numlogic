@@ -1,5 +1,4 @@
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Finset.Card
+import LevelTwoAlign
 import Mathlib.Tactic.Ring
 
 /-!
@@ -13,81 +12,6 @@ the power 2D, spending at most one unit of precision per factor.
 -/
 
 namespace SmallMachineRank.Depth
-
-private lemma tighten {a k x y : ℕ} (ha : a ≤ k) (h : k*x < (k+1)*y) :
-    a*x < (a+1)*y := by
-  obtain ⟨d,rfl⟩ := Nat.exists_eq_add_of_le ha
-  by_cases xy : y ≤ x
-  · have := Nat.mul_le_mul_left d xy
-    simp only [Nat.add_mul,Nat.one_mul] at h ⊢
-    omega
-  · have := Nat.mul_le_mul_left a (show x ≤ y by omega)
-    rw [Nat.succ_mul]
-    omega
-
-/-- Finite version of the normalized-bin argument in CollatzPowerPrefixes. -/
-private lemma near_powers (A : ℕ) (hA : 0 < A) :
-    ∃ b d : ℕ, 0 < b ∧ b ≤ A ∧ 3^b ≠ 2^d ∧
-      A*3^b < (A+1)*2^d ∧ A*2^d < (A+1)*3^b := by
-  let l (i : ℕ) := (3^i : ℕ).log2
-  let f (i : ℕ) := A*3^i / 2^l i
-  have pos (i : ℕ) : 0 < 2^l i := Nat.two_pow_pos _
-  have lo (i : ℕ) : A ≤ f i :=
-    (Nat.le_div_iff_mul_le (pos i)).mpr
-      (Nat.mul_le_mul_left A (Nat.log2_self_le (Nat.ne_of_gt (Nat.pow_pos (by decide)))))
-  have hi (i : ℕ) : f i < A*2 := by
-    apply (Nat.div_lt_iff_lt_mul (pos i)).mpr
-    have h : 3^i < 2^(l i+1) := Nat.lt_log2_self
-    rw [Nat.pow_succ,Nat.mul_comm] at h
-    rw [Nat.mul_assoc]
-    exact Nat.mul_lt_mul_of_pos_left h hA
-  have repeat_bin : ∃ i j, i < j ∧ j ≤ A ∧ f i = f j := by
-    have card : (Finset.Ico A (A*2)).card < (Finset.range (A+1)).card := by
-      rw [Nat.card_Ico,Finset.card_range]
-      omega
-    obtain ⟨i,hi',j,hj',ne,eq⟩ := Finset.exists_ne_map_eq_of_card_lt_of_maps_to
-      (f := f) card (fun n _ => Finset.mem_Ico.mpr ⟨lo n,hi n⟩)
-    rw [Finset.mem_range] at hi' hj'
-    rcases Nat.lt_or_gt_of_ne ne with less | more
-    · exact ⟨i,j,less,by omega,eq⟩
-    · exact ⟨j,i,more,by omega,eq.symm⟩
-  obtain ⟨i,j,ij,hj,eq⟩ := repeat_bin
-  have lij : l i ≤ l j := by
-    have h : 2^l i < 2^(l j+1) :=
-      Nat.lt_of_le_of_lt (Nat.log2_self_le (Nat.ne_of_gt (Nat.pow_pos (by decide) : 0 < 3^i)))
-        (Nat.lt_trans (Nat.pow_lt_pow_right (by decide : 1 < 3) ij) Nat.lt_log2_self)
-    exact Nat.le_of_lt_succ ((Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp h)
-  obtain ⟨b,ib⟩ := Nat.exists_eq_add_of_le ij.le
-  obtain ⟨d,id⟩ := Nat.exists_eq_add_of_le lij
-  have scale : 2^l j = 2^l i * 2^d := by rw [id,Nat.pow_add]
-  have scale3 : A*3^j = A*3^i * 3^b := by rw [ib,Nat.pow_add,Nat.mul_assoc]
-  have bin (n : ℕ) : f n * 2^l n ≤ A*3^n ∧ A*3^n < (f n+1)*2^l n :=
-    ⟨Nat.div_mul_le_self _ _, (Nat.div_lt_iff_lt_mul (pos n)).mp (Nat.lt_succ_self (f n))⟩
-  obtain ⟨li,ui⟩ := bin i
-  obtain ⟨lj,uj⟩ := bin j
-  rw [← eq,scale,scale3,← Nat.mul_assoc] at lj uj
-  refine ⟨b,d,by omega,by omega,?_,tighten (lo i) ?_,tighten (lo i) ?_⟩
-  · intro he
-    have h3 : 3^b % 2 = 1 := by rw [Nat.pow_mod,show 3%2 = 1 by decide,Nat.one_pow]
-    cases d with
-    | zero =>
-      have := Nat.pow_lt_pow_right (by decide : 1 < 3) (show 0 < b by omega)
-      simp at he
-      omega
-    | succ d =>
-      rw [he,Nat.pow_succ,Nat.mul_mod_left] at h3
-      omega
-  · apply Nat.lt_of_mul_lt_mul_right (a := 2^l i)
-    calc
-      _ = f i * 2^l i * 3^b := by ac_rfl
-      _ < (f i+1) * 2^l i * 2^d := Nat.lt_of_le_of_lt (Nat.mul_le_mul_right _ li) uj
-      _ = _ := by ac_rfl
-  · apply Nat.lt_of_mul_lt_mul_right (a := 2^l i)
-    calc
-      _ = f i * 2^l i * 2^d := by ac_rfl
-      _ < (f i+1) * 2^l i * 3^b :=
-        Nat.lt_of_le_of_lt lj (Nat.mul_lt_mul_of_pos_right ui (Nat.pow_pos (by decide)))
-      _ = _ := by ac_rfl
 
 /-- The last step at which (3/2)(x/y)^k is strictly above one.
 Bernoulli's inequality gives (y/x)^K ≥ 2 if K(y-x) ≥ x. -/
@@ -193,16 +117,7 @@ theorem runs_param (a D K : ℕ) (ha : 0 < a) (hD : 0 < D)
       _ ≤ C+1 := by dsimp [C]; omega
       _ ≤ A := Nat.le_mul_of_pos_left _ (by omega : 0 < 2*D)
   obtain ⟨m,n,hm,cap,lt,close⟩ := above_one A K (by omega) hK
-  have lower : m < n := by
-    by_contra! le
-    have over : 3*2^m ≤ 2*3^m := by
-      obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le hm
-      rw [pow_add,pow_add,pow_one,pow_one]
-      have := Nat.pow_le_pow_left (by decide : 2 ≤ 3) j
-      omega
-    have := Nat.pow_le_pow_right (by decide : 0 < 2) le
-    have := tighten hA close
-    omega
+  have lower : m < n := more_twos hA hm close
   have upper : n ≤ 2*m := by
     apply (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp
     rw [pow_mul]
