@@ -118,7 +118,9 @@ $$
        = O\!\left(n^{3/2}2^{-\delta n}\right).}
 $$
 
-For the [polynomial-time lookahead comparison](ranking-entropy.md#what-happens-over-a-full-width-of-ticks), [`two_widths`](../mathlib/SmallMachineRankLookahead.lean) puts every failure of the $n$-tick ranking test inside $A_n(2n)$. Either row therefore gives a strictly smaller upper failure exponent than the [optimal fixed low-aligned synchronous finite-state exponent](../mathlib/SmallMachineRankOptimal.lean), at the same $n$-tick horizon.
+[Lean now checks the transfer](../mathlib/SmallMachineRankStopping.lean) with the stopping estimate as an explicit premise. The theorem `fraction` absorbs the polynomial factor by taking any strictly smaller positive saving. For instance, `double_fraction` gives $A_n(2n)\le 2^{-8.9\times10^{-14}n}A_n(n)$ eventually under the first row. It also works through `fraction` if the denominator requires another $o(n)$ ticks.
+
+For the [polynomial-time lookahead comparison](ranking-entropy.md#what-happens-over-a-full-width-of-ticks), [`two_widths`](../mathlib/SmallMachineRankLookahead.lean) puts every failure of the $n$-tick ranking test inside $A_n(2n)$. Either row therefore gives a strictly smaller upper failure exponent than the [optimal fixed low-aligned synchronous finite-state exponent](../mathlib/SmallMachineRankOptimal.lean), at the same $n$-tick horizon. [The qualitative theorem at $\alpha=0.659$](../mathlib/SmallMachineRankScanRate.lean) would already suffice for a shorter scan.
 
 Claude pointed out a small optimization under the same disputed reading as the second row. Take $\alpha=0.5114$ and $K=\lceil n/\alpha\rceil\le2n$. The general theorem `m1_sigma_v3` allows any saving per bit strictly below $2.18(5.3116\times10^{-6})^2(1-\alpha)/\alpha=5.8762\ldots\times10^{-11}$. In particular $5.87\times10^{-11}$ would work.
 

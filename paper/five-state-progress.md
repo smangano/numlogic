@@ -682,6 +682,9 @@ order attains the optimum exponent $H_2(\log_3 2)$ over all fixed
 transitive well-founded synchronous comparisons. A
 [bounded forward scan](../mathlib/SmallMachineRankLookahead.lean)
 gives a strict improvement over these readers on the one-tick test.
+On the full-width test [a sublinear scan for the earliest minimum](ranking-entropy.md#how-much-lookahead-is-necessary)
+cannot improve the exponent. A linear scan would suffice under an
+explicit numerical stopping-time estimate.
 The [marker construction](ranking-markers.md) treats the full-width
 test with more computational work.
 
@@ -823,10 +826,13 @@ Then run the full audit from this repository.
 python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
 ```
 
-The full audit covers 107 modules and 198 declarations, including
+The full audit covers 112 modules and 231 declarations, including
 `SmallMachineRank.Entropy.optimal`, `SmallMachineRank.Entropy.memory`,
 `SmallMachineRank.Entropy.Lookahead.missed_density`,
 `SmallMachineRank.Entropy.Lookahead.oneStep_count`,
+`SmallMachineRank.Entropy.Lookahead.sublinear_exact`,
+`SmallMachineRank.Entropy.Lookahead.linear_floor`,
+the conditional `SmallMachineRank.Entropy.Stopping.separation`,
 `SmallMachineRank.Entropy.orderTest_correct`,
 `SmallMachineRank.Basin.regular_meets_one`, `SmallMachineRank.Basin.guarded_family`,
 `SmallMachineRank.power_wait`, `SmallMachineRank.linear_wait_high`,

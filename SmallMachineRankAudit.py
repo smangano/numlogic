@@ -52,6 +52,8 @@ SmallMachineRankCycleFloor SmallMachineRankCycleMaximum SmallMachineRankCrossing
 SmallMachineRankMarkerTest
 SmallMachineRankHighPower SmallMachineRankLookahead SmallMachineRankLookaheadStrict
 SmallMachineRankLookaheadSupport SmallMachineRankLookaheadCount SmallMachineRankLookaheadDensity
+SmallMachineRankLookaheadWindow SmallMachineRankSublinear SmallMachineRankWindowLimit
+SmallMachineRankStopping SmallMachineRankScanRate
 """.split()
 THEOREMS = [
     "u_lower", "collatz_lower", "u_ranking", "u_from_rank",
@@ -118,6 +120,18 @@ MATHLIB_THEOREMS = [
     "Entropy.Lookahead.immediate", "Entropy.Lookahead.unsupported",
     "Entropy.Lookahead.oneStep_upper", "Entropy.Lookahead.oneStep_lower", "Entropy.Lookahead.oneStep_count",
     "Entropy.Lookahead.missed_density", "Entropy.Lookahead.oneStep_density",
+    "Entropy.Lookahead.window_spec", "Entropy.Lookahead.order_trans", "Entropy.Lookahead.order_wf",
+    "Entropy.Lookahead.window_safe_at", "Entropy.Lookahead.window_safe", "Entropy.Lookahead.window_cover",
+    "Entropy.Lookahead.window_miss", "Entropy.Lookahead.window_iff", "Entropy.Lookahead.failure_iff",
+    "Entropy.mem_survivors", "Entropy.survivor_ballot", "Entropy.survivor_count",
+    "Entropy.survivor_log", "Entropy.survivor_lower", "Entropy.log_count_mono", "Entropy.survivor_upper",
+    "Entropy.Lookahead.windowMax_sublinear", "Entropy.Lookahead.survivors_miss",
+    "Entropy.Lookahead.miss_survives", "Entropy.Lookahead.sublinear_exact",
+    "Entropy.Lookahead.sublinear_minimal", "Entropy.Lookahead.linear_band", "Entropy.Lookahead.linear_floor",
+    "Entropy.Stopping.entropy_eq", "Entropy.Stopping.step_eq", "Entropy.Stopping.interval_count",
+    "Entropy.Stopping.long_upper", "Entropy.Stopping.fraction", "Entropy.Stopping.double_fraction",
+    "Entropy.Stopping.scan_upper", "Entropy.Stopping.band_gap", "Entropy.Stopping.separation",
+    "Entropy.Stopping.full_scan",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -189,7 +203,8 @@ def main():
                    "SmallMachineRankBasinGuard", "SmallMachineRankOptimal",
                    "SmallMachineRankAdvice", "SmallMachineRankMarkerTest",
                    "SmallMachineRankHighPower", "SmallMachineRankLookaheadStrict",
-                   "SmallMachineRankLookaheadDensity"], MATHLIB_THEOREMS)
+                   "SmallMachineRankLookaheadDensity", "SmallMachineRankWindowLimit",
+                   "SmallMachineRankScanRate"], MATHLIB_THEOREMS)
             modules += len(MATHLIB_MODULES)
             declarations += len(MATHLIB_THEOREMS)
         print(f"Verified {modules} modules and {declarations} declarations.")

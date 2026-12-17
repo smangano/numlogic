@@ -21,7 +21,11 @@ private def scan : ℕ → ℕ → ℕ → ℕ × ℕ → ℕ × ℕ
     let z := rule false y
     scan t z (i+1) (if z < best.1 then (z,i+1) else best)
 
-def rank (x : ℕ) : ℕ × ℕ := scan (width x) x 0 (x,0)
+/-- The least orbit value through the specified scan length and its
+first time of occurrence. The budget depends only on input width. -/
+def window (b : ℕ → ℕ) (x : ℕ) : ℕ × ℕ := scan (b (width x)) x 0 (x,0)
+
+def rank (x : ℕ) : ℕ × ℕ := window id x
 
 /-- The second argument is ranked below the first. -/
 def R (x y : ℕ) : Prop := Prod.Lex (· < ·) (· < ·) (rank y) (rank x)
@@ -67,15 +71,17 @@ private theorem best_scan (x t i : ℕ) (b : ℕ × ℕ) (h : Best x i b) :
     rw [scan,show i+(t+1) = (i+1)+t by omega]
     exact ih _ _ (best_step h)
 
-theorem rank_spec (x : ℕ) : Best x (width x) (rank x) := by
+theorem window_spec (b : ℕ → ℕ) (x : ℕ) : Best x (b (width x)) (window b x) := by
   have h : Best x 0 (x,0) := by
     refine ⟨le_rfl,rfl,?_⟩
     intro j hj
     rw [show j = 0 by omega]
     exact ⟨le_rfl,fun _ => le_rfl⟩
-  have := best_scan x (width x) 0 (x,0) h
+  have := best_scan x (b (width x)) 0 (x,0) h
   rw [Nat.zero_add] at this
   exact this
+
+theorem rank_spec (x : ℕ) : Best x (width x) (rank x) := window_spec id x
 
 private theorem start (x : ℕ) :
     (rank x).1 ≤ x ∧ (x = (rank x).1 → (rank x).2 ≤ 0) :=

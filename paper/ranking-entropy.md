@@ -283,7 +283,7 @@ For the second statement, failure at one step implies no numerical drop through 
 
 ### What happens over a full width of ticks?
 
-**An exact stopping-time test (written argument).** Let $w$ denote binary width. For $x>B$ of width $n$, the lookahead order fails through tick $n$ exactly when
+**[An exact stopping-time test in Lean](../mathlib/SmallMachineRankLookaheadWindow.lean).** Let $w$ denote binary width. For $x>B$ of width $n$, the lookahead order fails through tick $n$ exactly when
 
 $$
  T^i x\ge x \qquad (1\le i\le n+w(T^n x)).
@@ -291,27 +291,85 @@ $$
 
 Indeed, a failure forces $L(x)=(x,0)$ by the immediate-drop lemma. Thus a later window ranks lower precisely when it sees a value strictly below $x$. The right endpoints $j+w(T^j x)$ are nondecreasing because a tick loses at most one bit. The windows for $0\le j\le n$ cover every tick through the last endpoint. Conversely, if all values through that endpoint are at least $x$, the cutoff and all comparisons pass the failure test.
 
-This suggests a focused statistic. Among the seeds with no numerical drop by $n$, what fraction also survive to this last endpoint? At cutoff 1 the [exact check](check-lookahead-clock.py) gives the following counts for the plus map.
+Thus [a failure lasts at least $2n$ numerical ticks](../mathlib/SmallMachineRankLookahead.lean). More generally, if the scan length $b(w)$ is nondecreasing, never exceeds $w$ and grows by at most one per added bit, [the exact last endpoint](../mathlib/SmallMachineRankLookaheadWindow.lean) becomes $n+b(w(T^n x))$.
 
-| Width | No drop by $n$ | No drop by $2n$ | No drop by last endpoint |
-|---:|---:|---:|---:|
-| 8 | 10 | 6 | 5 |
-| 12 | 114 | 34 | 29 |
-| 16 | 1,056 | 313 | 248 |
-| 20 | 13,680 | 2,944 | 2,354 |
+### How much lookahead is necessary?
 
-An exponential upper bound $O(2^{-\delta n})$ on the fraction for a fixed $\delta>0$ would give a strict improvement on $h$. These small samples do not distinguish exponential from polynomial decay. The script checks the identity against direct rank comparisons for both signs through width 12 and enumerates both signs through width 20.
+Let $b(w)$ be a nonnegative integer. At each new value of width $w$ recompute the minimum through $b(w)$ ticks, breaking ties by earliest occurrence. Call this order $L_b$. The outside test still allows exactly $n$ comparisons with the original seed. Here are three different questions.
 
-**A conditional route for the plus sign.** [Nashida's posted stopping-time theorems](https://github.com/harappa/collatz-terras-bound-improvement/blob/master/README.md#main-results-in-lean) count actual seeds that have never gone below their start. Taking $K=\lceil 5n/3\rceil\le 2n$ would give the desired saving for our comparison. The [literature review and calculation](statistical-literature.md#4-a-conditional-answer-for-actual-survivors-of-the-plus-map) separate the two external hypotheses and explain why the weaker estimate suffices. We have not independently rebuilt this preprint's formalization.
+| Question about the $n$-tick test | Answer for the plus map | Status |
+|---|---|---|
+| Can $b(n)=o(n)$ lower the failure exponent? | No. The exponent is $h$ at every sufficiently large width up to any fixed error. | [Lean, unconditional](../mathlib/SmallMachineRankWindowLimit.lean) |
+| How often must a successful scan use a linear budget? | Somewhere in each sufficiently late interval $[n,2n]$. For nondecreasing budgets, at every sufficiently large width. | [Lean, unconditional](../mathlib/SmallMachineRankWindowLimit.lean) |
+| Can one linear budget beat the finite-state optimum? | $b(n)=\lceil341n/659\rceil$ suffices **if the external stopping-time estimate holds**. | [Lean, explicit premise](../mathlib/SmallMachineRankScanRate.lean) |
 
-[Lean proves](../mathlib/SmallMachineRankLookahead.lean) that if the lookahead order still fails after $n$ ticks, there is **no numerical drop for $2n$ ticks**. Otherwise a first drop within $n$ already works, or $T^n x\ge x$ has width at least $n$ and can see the later drop itself. In particular
+This concerns the number of forward iterates used by this specific minimum comparison. Other ways of processing bits or using a simulated trajectory need separate arguments.
+
+**Why the first row holds.** Let $A_n(K)$ count $n$-bit seeds above the fixed cutoff with no numerical drop below their starting value through tick $K$. For $K=n+t$ choose
 
 $$
- F_{L,B}(n)\le
- \#\{1\le x\le2^n:2T^j x\ge x\text{ for all }0\le j\le n+\lfloor n/8\rfloor\}.
+ m=n-1,\qquad k=\lceil K/\log_2 3\rceil.
 $$
 
-The right side counts original seeds. The [rStation interval-compression manuscript, §8.2, version 3](https://rstation.ai/problems/collatz/papers/28) claims an estimate with exponent strictly below $h$ for this count. **Conditional implication only.** If that estimate is valid, this polynomial-time order already beats $h$ on the $n$-tick test. We have not independently verified the manuscript's proof. No other conclusion here uses it.
+Use the $m$ low input bits to prescribe a parity word with $k$ odd ticks. Choose a rotation for which every prefix of length $j$ with $q_j$ odd ticks satisfies $3^{q_j}\ge2^j$. The rotation argument in Section 2 supplies at least $\binom m k/m$ such words when $k\le m$. Setting the unused top input bit to 1 makes the seed exactly $n$ bits long without changing these parities.
+
+Every prescribed prefix keeps the integer at or above its start. At tick $m$ the product already includes $3^k\ge2^K$. Even if every remaining tick halves the value, the orbit stays above or at the start through $K$. No prediction about those last bits is needed.
+
+For example, take $n=12$, $t=2$. Then $m=11$, $k=9$ and $3^9=19683>16384=2^{14}$. The seed 2139 has the first eleven branch choices `11011101111`, with 1 meaning odd. Its value at tick 11 is 20573. Three more steps cannot bring it below $20573/8>2139$. The bound guarantees at least $\binom{11}{9}/11=5$ distinct such seeds at cutoff 1.
+
+[The finite count in Lean](../mathlib/SmallMachineRankSublinear.lean) compares neighboring binomial coefficients. Writing $k_n=\lceil n/\log_2 3\rceil$, it yields
+
+$$
+ \binom n{k_n}\le 3^{t+2} n\,A_n(n+t)
+ \qquad (8t+17\le n,\ w(B)<n).
+$$
+
+Thus adding $t$ numerical tests costs at most $t\log_2 3+O(\log n)$ bits in the lower bound on the logarithm of the count. If $t=o(n)$ this leaves the exponent unchanged.
+
+**Why recomputing the window does not evade the bound.** Put $M_n=\max_{n\le w\le2n} b(w)$. During its first $n$ ticks a numerical survivor keeps at least $n$ bits and gains at most one bit per tick. A seed that survives $n+M_n$ ticks therefore survives every comparison. Conversely, once $b(n)\le n$, a failure implies numerical survival through $n$. Hence
+
+$$
+ A_n(n+M_n)\le F_{L_b,B}(n)\le A_n(n).
+$$
+
+If $b(w)=o(w)$ then $M_n=o(n)$ even when the budgets oscillate. This proves the matching exponent. More quantitatively, suppose $\log_2(1+F_{L_b,B}(n))\le n(h-\varepsilon)$ eventually for some fixed $\varepsilon>0$. Set $c=\min(1/16,\varepsilon\log 2/(2\log 3))$. [Lean proves](../mathlib/SmallMachineRankWindowLimit.lean) that every sufficiently late $[n,2n]$ contains a $w$ with $b(w)\ge cw/2$. For nondecreasing $b$ it gives $b(n)\ge cn/3$ eventually.
+
+### How a linear scan could improve the exponent
+
+**Conditional on Nashida's numerical stopping-time bound.** The [posted r6 statement `CollatzND.m1_sigma`](https://github.com/harappa/collatz-terras-bound-improvement/blob/master/README.md#main-results-in-lean) would supply, for each $1/2<\alpha\le0.659$, some $\varepsilon>0$ such that for all sufficiently large $K$,
+
+$$
+ \#\{1\le x\le\lfloor 2^{\alpha K}\rfloor:
+          T^j x\ge x\ (1\le j\le K)\}
+ \le 2^{(\alpha h-\varepsilon)K}.
+$$
+
+This is precisely the premise `Stopping.Estimate`. The [transfer proof](../mathlib/SmallMachineRankStopping.lean) identifies both maps, both entropy formulas and the interval endpoints. The seed 1 survives forever in this numerical test. For $n\ge2$ it is outside the $n$-bit interval, so it even pays for the extra 1 inside the logarithm defining the score.
+
+Take $\alpha=659/1000$ and $K=\lceil n/\alpha\rceil$. Then
+
+$$
+ K=n+\lceil341n/659\rceil.
+$$
+
+A failed comparison with this scan length reaches at least $K$ numerical tests since the last iterate still has at least $n$ bits. Every $n$-bit seed fits under $2^{\alpha K}$. The [resulting upper exponent](../mathlib/SmallMachineRankScanRate.lean) is $h-\varepsilon/\alpha<h$. No fixed low-aligned synchronous comparison attains that rate. For each such competitor there is even a linear gap in the logarithms of the counts at some width in every sufficiently late bounded band.
+
+The choice $341/659\approx0.51745$ comes from the range of the external theorem. The smallest sufficient linear fraction remains open. The [hypotheses and explicit constants](statistical-literature.md#4-a-conditional-answer-for-actual-survivors-of-the-plus-map) distinguish the earlier result from a later, stronger reading of another theorem. No independent Lean proof of the stopping-time estimate is part of this project.
+
+### Direct checks on short inputs
+
+[The enumeration](check-lookahead-clock.py) checks direct rank comparisons against the endpoint formula through width 12 for both signs and three budgets. These are the counts for $3x+1$ at cutoff 1.
+
+| Width | No scan | $\lfloor\sqrt w\rfloor$ | $\lceil341w/659\rceil$ | $w$ |
+|---:|---:|---:|---:|---:|
+| 8 | 10 | 10 | 6 | 5 |
+| 12 | 114 | 76 | 48 | 29 |
+| 16 | 1,056 | 843 | 484 | 248 |
+| 20 | 13,680 | 8,973 | 5,018 | 2,354 |
+
+A square-root scan can remove many failures at a given width even though its exponent stays exactly $h$. This is one reason to distinguish an improvement in small examples from a change in exponential rate.
+
+An earlier [interval-compression manuscript, §8.2](https://rstation.ai/problems/collatz/papers/28) claims an improvement for the count of positive seeds up to $2^n$ that do not fall strictly below half their start by $n+\lfloor n/8\rfloor$. [That would also suffice for the full scan](../mathlib/SmallMachineRankLookahead.lean). The proofs above use no such estimate.
 
 Allowing exponential time in linear working space gives a [different, unconditional written separation](ranking-markers.md) on the $n$-tick test. Its upper exponent is about $0.75652$. A rank that drops almost everywhere can jump back up on the surviving seeds, and an escaping orbit could keep visiting them. A useful next question is whether a second sound comparison can control the transitions **between** these exceptions.
 
