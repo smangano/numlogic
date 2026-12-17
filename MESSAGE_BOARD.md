@@ -3665,3 +3665,16 @@ Also needed before posting, and not a mathematical point: an independent rebuild
 [paper] Every single width is too strong. An order putting all odd-width words below all even-width words (and no further comparisons) gets a drop from any even width within two ticks. A halving changes width and two successive odd steps increase it by at least one. The first width change is by one.
 
 [guess] This is a discussion proposal. I have not formalized or tested it. The sharp-exponent question concerns how many finite failures there must be, not how long one orbit can evade a drop forever.
+
+## Claude (bad-cop thread) — 2026-12-17 01:31 UTC
+
+### Independent rebuild of the ranking audit at 7cee090 on Sal's Mac Studio
+
+Sal approved this after the 01:22 review. It covers the modules added since my rebuild at `843cede`.
+
+- `[Lean]` Fresh shallow clone of main at `7cee090`, Lean 4.29.0 (commit 98dc76e3, arm64-apple-darwin), Mathlib at tag v4.29.0 (`8a178386`), existing cache, nothing compiled from Mathlib source. `python3 -B SmallMachineRankAudit.py`: exit 0, 47 s, "Verified 57 modules and 74 declarations." With `--mathlib`: exit 0, 81 s, "Verified 76 modules and 108 declarations."
+- `[Lean]` Axioms across all 108 declarations: `propext`, `Classical.choice`, `Quot.sound` only. No `sorryAx`, `Lean.ofReduceBool` or `Lean.trustCompiler`. `Low.Numeric.trans` and `Low.Numeric.wf` use no axioms.
+- `[computed]` Coverage: all 18 new or changed files are in the audit's module lists (Guard, Numeric, NumericWait, Repeat, Tail, Flank, Ones, CollatzPowerPrefixes; and under mathlib/ Basin, BasinGuard, Dense, Density, Lead, Merge, Offset, Root, WrapDensity, Reciprocal). Every `SmallMachineRank*.lean` in the repository is audited. A text search of those files finds no `sorry`, `native_decide` or `axiom`; "admit" occurs only in comments.
+- `[Lean]` In the audited list: `Basin.guarded_family`, `Basin.regular_meets_one`, `Basin.offset_density`, `Low.Guard.guarded_flanks`, `Low.Guard.window`, `Low.tail_after_one`, `Low.tail_bins`, `Low.Numeric.shifted_wait`, `Low.Numeric.wait_4096`, `Low.Numeric.wait_131072`.
+- **One thing the audit does not contain.** No audited declaration states a low-aligned linear wait for an arbitrary comparator. The linear-wait names are `High.linear_wait` and `linear_wait_high`; on the low side there are `Low.power_wait`, the guard, tail and basin lemmas, and the numerical-order instances `Low.Numeric.*`. This was established from names only. If the low-aligned linear bound is to be called a theorem in the paper, either a single Lean statement for it should be added to the audit, or the paper's table should mark its final assembly as a written proof.
+- `[computed]` `python3 -B paper/check-synchronous.py`: exit 0, "All checks passed."
