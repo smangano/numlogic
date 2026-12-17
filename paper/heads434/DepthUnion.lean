@@ -85,6 +85,12 @@ private theorem accepts (D : Reader q) (E : Reader r) :
     · exact lift right rfl (fun _ i a b => .inr ⟨i,a,b⟩)
         (fun _ i _ _ _ j a b => .inr ⟨i,j,a,b,rfl⟩) h
 
+/-- The union construction also works on noncanonical or empty tapes. -/
+theorem reader_union (D : Reader q) (E : Reader r) :
+    ∃ U : Reader (1+q+r), ∀ x y v,
+      Accepts U x y v ↔ Accepts D x y v ∨ Accepts E x y v :=
+  ⟨combine D E, fun _ _ _ => accepts D E⟩
+
 /-- A union that is itself transitive and well-founded costs one extra
 state beyond the sum of the two state budgets. -/
 theorem makes_union {R S : Rel} (one : Makes q R) (two : Makes r S)

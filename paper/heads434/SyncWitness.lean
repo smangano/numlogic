@@ -104,7 +104,7 @@ private lemma time_window (D N B : ℕ) (hD : 0 < D) :
 
 /-- Choose the odd and even run lengths. Taking the 2D-th power
 forces the excess of the denominator exponent over s to be 2e. -/
-private lemma runs (D C : ℕ) (hD : 0 < D) (hC : 0 < C) :
+lemma runs (D C : ℕ) (hD : 0 < D) (hC : 0 < C) :
     ∃ W : ℕ, ∀ N : ℕ, ∃ s e : ℕ, N < s+e ∧ s+e ≤ N+W ∧ 0 < e ∧ D ∣ e ∧ D ∣ s ∧
       2^s*2^e*2^e < 3^s ∧ C*3^s < (C+1)*(2^s*2^e*2^e) := by
   obtain ⟨K,hK⟩ := power_error (2*D) C hC
@@ -174,7 +174,7 @@ private lemma runs (D C : ℕ) (hD : 0 < D) (hC : 0 < C) :
 
 /-- For odd k, the equation k*n + 1 = 2^(e+a+w) admits arbitrarily
 large w. -/
-private lemma large_width {k : ℕ} (hk : Odd k) (e a N : ℕ) :
+lemma large_width {k : ℕ} (hk : Odd k) (e a N : ℕ) :
     ∃ w n : ℕ, N ≤ w ∧ k*n+1 = 2^e*2^a*2^w := by
   let M := e+a+N
   have large : M ≤ k.totient*M :=
@@ -217,7 +217,7 @@ private lemma window {u m H J h k n : ℕ}
 
 /-- The divisibility identity accounts for all the low bits of the
 endpoint, including the additive constant of the odd rule. -/
-private lemma exact_end {u m H J k n z c : ℕ}
+lemma exact_end {u m H J k n z c : ℕ}
     (hz : z = k+u*(m+1)) (eq : k*n+1 = (m+1)*(H+1)*J)
     (seed : u*(m*n) = H*J+c+1) :
     z*(m*n)-1 = (m+1)*((H*(m+1)+m)*J+c) := by
@@ -242,7 +242,7 @@ private lemma ones (a : ℕ) : bits (2^a-1) = List.replicate a true := by
       rw [eq,bits_plus m (by decide),ih,List.replicate_succ (n:=a+1)]
       rfl
 
-private lemma above {x B t : ℕ} (hx : 2^t*B < x) (i : ℕ) (hi : i ≤ t) :
+lemma above {x B t : ℕ} (hx : 2^t*B < x) (i : ℕ) (hi : i ≤ t) :
     B < CollatzDescent.iterate x i := by
   by_contra! le
   have b := Nat.mul_le_mul (Nat.pow_le_pow_right (by decide : 0 < 2) hi) le
