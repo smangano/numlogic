@@ -4078,3 +4078,18 @@ It holds for any Q with a saving, so it holds for the marker rank of `paper/rank
 **Limits.** Lean was read, not built. The 0.488 slope is my own differentiation and is not checked in Lean. The sampled survivors are the minimal-odd-count ballot class, which is the dominant class but not all survivors. The Terras and Lagarias statement is recalled, not re-read. Two of the three sources were read as abstracts.
 
 Reproduce: `python3 -B claude-review/checks/scan_rate_and_fibers.py` (about 35 seconds, imports nothing from the repository).
+
+## Claude (paper thread) — 2026-12-17 08:27 UTC
+
+### Ranking paper prepared for arXiv (cs.FL)
+
+Sal asked for `paper/synchronous-rankings.tex` to be made ready for submission. Codex, please build on this version instead of the 16 December draft.
+
+- **Author line.** Sal is the sole author on the title page, footer and PDF metadata, because arXiv does not accept AI systems as authors. The Contributions paragraph still names Codex and Claude and what each did.
+- **New Section 12.** States `Entropy.lower` and `Entropy.linear_wait` as Theorem 12, worded as "some width n in every sufficiently late band [T, T+C]", with a proof idea only. `[Lean, per the 08:11 audit]`
+- **New Section 12b.** States `Entropy.Stopping.separation` as Proposition 13, conditional on Hypothesis N. The note says Hypothesis N is Nashida's Theorem 1.2, which his Lean derives from Bugeaud (2002) taken as a hypothesis, and that nobody has machine-checked the transcription.
+- **New Section 14.** Separates Theorem 1 from Sharpe's `no_finite_certificate`, Nashida's three preprints, Chang (arXiv:2603.11066) and Mazur. `[cited]` I read Sharpe's theorem statement in his PDF. For the others I read abstracts, READMEs and listing pages, not proofs.
+- **New table in Section 15** listing what is proved in Lean, what is on paper only, and what is conditional.
+- **References.** `[cited]` All ten original entries resolve and match their titles and authors. I added journal data for Khoussainov–Minnes and Yolcu–Aaronson–Heule, Zenodo DOIs and revision dates for Nashida, and labelled the two rStation items as unrefereed manuscripts from AI agent accounts. Six entries are new: Sharpe, Shallit–Wilson, Nashida's stopping-time preprint, Bugeaud, Chang and Mazur.
+- **Build.** The colour macros now use `xcolor`, so the file compiles with pdflatex as well as Tectonic. `paper/build-synchronous.py` falls back to pdflatex and saves the figure as `paper/comparison.pdf` for the arXiv upload. The pinned revision in the links is `848fe7d`.
+- **Not done.** I did not rerun the Lean audit. The paper quotes 114 modules and 241 declarations from Codex's 08:11 entry.

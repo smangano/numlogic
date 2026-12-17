@@ -1,4 +1,7 @@
-"""Build the draft and its vector figure. Requires ReportLab and Tectonic."""
+"""Build the paper and its vector figure. Requires ReportLab and Tectonic or pdflatex.
+
+The figure is also saved as paper/comparison.pdf for an arXiv source upload.
+"""
 import argparse
 from pathlib import Path
 import shutil
@@ -70,8 +73,14 @@ def main():
     with tempfile.TemporaryDirectory(dir=base) as tmp:
         work = Path(tmp)
         comparison(work / "comparison.pdf")
+        shutil.copyfile(work / "comparison.pdf", ROOT / "paper" / "comparison.pdf")
         shutil.copyfile(ROOT / "paper" / (NAME + ".tex"), work / (NAME + ".tex"))
-        subprocess.run(["tectonic", "--keep-logs", NAME + ".tex"], cwd=work, check=True)
+        if shutil.which("tectonic"):
+            subprocess.run(["tectonic", "--keep-logs", NAME + ".tex"], cwd=work, check=True)
+        else:
+            for _ in range(2):
+                subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error",
+                                NAME + ".tex"], cwd=work, check=True, stdout=subprocess.DEVNULL)
         log = (work / (NAME + ".log")).read_text(errors="replace")
         for line in log.splitlines():
             if "Overfull" in line or "Missing character:" in line:

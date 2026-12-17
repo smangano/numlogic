@@ -1,20 +1,26 @@
 % From the project root: python3 paper/build-synchronous.py
-% The script draws the comparison in Figure 1, then compiles with Tectonic.
+% The script draws the comparison in Figure 1, then compiles with Tectonic
+% or, if Tectonic is absent, with pdflatex. For arXiv, upload this file
+% together with paper/comparison.pdf.
 \documentclass[11pt,letterpaper]{article}
-\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage{amsmath,amssymb,amsthm,graphicx,xcolor}
 \usepackage[letterpaper,left=1.04in,right=1.04in,top=1.03in,bottom=1.02in,
   headheight=16pt,headsep=16pt,footskip=25pt]{geometry}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={A limit on finite-state ranking proofs for Collatz},
- pdfauthor={Salvatore R. Mangano and Codex},
+ pdfauthor={Salvatore R. Mangano},
  pdfsubject={Synchronous comparisons, bounded waiting and a one-transition separation},
  bookmarksopen=true}
-\newcommand{\blue}[1]{{\special{color push rgb 0.00 0.335 0.355}#1\special{color pop}}}
-\newcommand{\rust}[1]{{\special{color push rgb 0.63 0.235 0.09}#1\special{color pop}}}
-\newcommand{\muted}[1]{{\special{color push rgb 0.26 0.34 0.38}#1\special{color pop}}}
-\newcommand{\linecolor}[1]{{\special{color push rgb 0.71 0.795 0.80}#1\special{color pop}}}
+\definecolor{nlblue}{rgb}{0.00,0.335,0.355}
+\definecolor{nlrust}{rgb}{0.63,0.235,0.09}
+\definecolor{nlmuted}{rgb}{0.26,0.34,0.38}
+\definecolor{nlline}{rgb}{0.71,0.795,0.80}
+\newcommand{\blue}[1]{\textcolor{nlblue}{#1}}
+\newcommand{\rust}[1]{\textcolor{nlrust}{#1}}
+\newcommand{\muted}[1]{\textcolor{nlmuted}{#1}}
+\newcommand{\linecolor}[1]{\textcolor{nlline}{#1}}
 \newcommand{\repo}{https://github.com/smangano/numlogic}
-\newcommand{\rev}{d63f49f773a46fe1d885d8f497ff70cfadb1062d}
+\newcommand{\rev}{848fe7d396ead676357311ea7328a6c2a591bcb3}
 \newcommand{\site}[2]{\href{#1}{\blue{#2}}}
 \newcommand{\proofsrc}[2]{\site{\repo/blob/\rev/SmallMachineRank#1.lean}{#2}}
 \newcommand{\citep}[1]{\hyperlink{bib#1}{\blue{[#1]}}}
@@ -34,8 +40,8 @@
 \def\ps@draft{\def\@oddhead{\footnotesize\sffamily
   \blue{\bfseries NUMLOGIC}\enspace\muted{/ \enspace Finite-state ranking proofs for Collatz}\hfil
   \muted{\runname}}\let\@evenhead\@oddhead
-  \def\@oddfoot{\footnotesize\sffamily\muted{Mangano \enspace / \enspace Codex}\hfil
-  \muted{Research draft \enspace / \enspace 16 December 2026}\qquad\blue{\bfseries\thepage}}\let\@evenfoot\@oddfoot}
+  \def\@oddfoot{\footnotesize\sffamily\muted{Mangano}\hfil
+  \muted{Preprint \enspace / \enspace 17 December 2026}\qquad\blue{\bfseries\thepage}}\let\@evenfoot\@oddfoot}
 \makeatother
 \pagestyle{draft}
 \newcommand{\pg}[3]{\newpage\renewcommand{\runname}{#2}%
@@ -52,13 +58,13 @@
 \begin{document}
 \thispagestyle{empty}
 \pdfbookmark[0]{A limit on finite-state ranking proofs for Collatz}{title}
-\tagline{1 \quad / \quad NUMLOGIC RESEARCH DRAFT \hfill 16 DECEMBER 2026}
+\tagline{1 \quad / \quad NUMLOGIC PREPRINT \hfill 17 DECEMBER 2026}
 \medskip\blue{\rule{\linewidth}{1.6pt}}\par\vspace{6pt}
-{\fontsize{26}{30}\selectfont\bfseries A limit on finite-state ranking proofs\\for Collatz\par}
+{\fontsize{24}{28}\selectfont\bfseries A limit on finite-state ranking proofs\\for Collatz\par}
 \vspace{5pt}
-{\large Salvatore R. Mangano \quad and \quad Codex\par}
-{\small With mathematical contributions from Claude \enspace$\cdot$\enspace
-\site{\repo}{Project repository}\par}
+{\large Salvatore R. Mangano\par}
+{\small With the AI systems Codex (OpenAI) and Claude (Anthropic), see Section 15
+\enspace$\cdot$\enspace \site{\repo}{Repository}\par}
 \vspace{6pt}
 
 \heading{Abstract}
@@ -71,9 +77,11 @@ minimum ordinal height $\omega+\omega$ when bits of equal place value
 are aligned. For arbitrarily large $n$-bit seeds, a $q$-state
 comparison for Collatz can miss a decrease for at least $n^{1/E}$
 ticks, where $E=q(2^q-1)+2$. Aligning the high bits gives a linear
-lower bound. For positive $3x-1$ we can force arbitrarily long failures
+lower bound. With low bits aligned, some width $n$ in every sufficiently
+late band of bounded length has a failure lasting $n$ ticks.
+For positive $3x-1$ we can force arbitrarily long failures
 away from all cycles up to any prescribed period.
-Lean verifies these results.
+Lean 4.29.0 verifies these results. Section 15 gives the proof record.
 
 \heading{The main result}
 For a positive integer $x$, put $T(x)=x/2$ if $x$ is even and
@@ -109,8 +117,8 @@ High bits & No bounded wait & No bounded wait\\ \hline
 
 \note{\textbf{Scope.} The infinite descent constructed here lies in the proposed
 order. The Collatz conjecture remains open. Section 9 bounds witness
-size, Section 10 tests the sign change and Section 11 proves the
-waiting-time bounds. The last page gives verification details.}
+size, Section 10 tests the sign change, and Sections 11 and 12 give the
+waiting-time and counting bounds. Section 15 records what Lean checks.}
 
 \pg{2}{Proof model}{How a comparison leaves the orbit}
 
@@ -841,25 +849,117 @@ and $\len(z)\le8Q\le r^{A+1}=r^E$.
 \hfill$\square$
 
 \note{The \site{\repo/blob/\rev/mathlib/SmallMachineRankPowerWait.lean}{verified low-alignment proof}
-selects a sequence of widths. A \site{\repo/blob/\rev/paper/low-linear-wait.md}{separate argument under review}
-gives a wait of $(\log_2 3)n-O(\log n)$ for some width $n$ in every
-sufficiently late band of a fixed length. Lean checks parts of that argument.}
+selects a sequence of widths. Theorem 12 removes the power loss, with
+constants that are no longer explicit in $q$. Lean proves a failure lasting
+$n$ ticks for some width $n$ in every sufficiently late band of a fixed
+length. A \site{\repo/blob/\rev/paper/low-linear-wait.md}{separate written argument}
+would raise the wait to $(\log_2 3)n-O(\log n)$, again for some width in
+each such band. Lean checks only parts of that longer argument.}
 
-\pg{12}{Scope and prior work}{What is being ruled out?}
+\pg{12}{Counting failures}{How many seeds fail a test of $n$ ticks?}
+
+Fix low alignment and a cutoff $B$. An $n$-bit seed $z$ \emph{fails the
+$n$-tick test} for an order $\prec$ if
+\[
+ T^t(z)>B\quad(0\le t\le n),\qquad T^t(z)\not\prec z\quad(1\le t\le n).
+\]
+Let $F_\prec(n)$ count these seeds. Let $k_n$ be the least $k$ with
+$3^k\ge2^n$, and put $\rho=1/\log_2 3$ and
+$h=-\rho\log_2\rho-(1-\rho)\log_2(1-\rho)=0.94995\ldots$
+
+\thm{Theorem 12}{A binomial count somewhere in every late band}
+For each low-aligned finite-state strict partial order that is well
+founded, and each cutoff $B$, there are integers $C,d,T_0$ such that
+every $T\ge T_0$ admits a width $n$ with
+\[
+ \boxed{\quad T\le n\le T+C,\qquad \binom n{k_n}\le n^d\,F_\prec(n).\quad}
+\]
+In particular some $n$-bit seed stays above $B$ and has no iterate
+ranked below it for $n$ ticks.
+
+\lead{What the quantifiers say}
+The width $n$ is \emph{some} width in each band $[T,T+C]$. The theorem
+does not give a failure at every large width. The constants depend on
+the comparator and the cutoff, and the proof gives no explicit bound in
+terms of $q$. Theorem 11 is weaker but explicit. Since
+$\binom n{k_n}=2^{hn-O(\log n)}$, the failures at these widths number at
+least $2^{(h-\varepsilon)n}$ for each $\varepsilon>0$ and large $T$.
+They remain a vanishing fraction of the $2^{n-1}$ seeds of width $n$.
+
+\lead{Ordinary order is optimal on this scale}
+For numerical order, a failing seed has $T^n(z)\ge z$, which forces at
+least $k_n-1$ odd ticks among the first $n$. Counting parity words gives
+$\log_2(1+F_<(n))\le(h+\varepsilon)n$ for all large $n$. Hence $h$ is
+the least exponent that a low-aligned finite-state ranking can achieve.
+No assumption on convergence is used.
+
+\lead{Idea of the proof}
+The low bits of a seed determine its first parities. Prescribe a parity
+word in which every prefix of length $j$ with $p$ odd ticks has
+$3^p\ge2^j$. A rotation argument supplies at least $\binom m{k_m}/m$ such
+words of length $m$. A guard pattern as in Section 11b is placed above
+them, and $O(\log n)$ further bits are chosen by counting so that the
+pattern stays visible beyond the end of the seed. The
+\site{\repo/blob/\rev/paper/ranking-entropy.md}{written proof} is not
+reproduced here. Lean checks the whole assembly.
+
+\note{\site{\repo/blob/\rev/mathlib/SmallMachineRankEntropy.lean}{\texttt{Entropy.lower} and \texttt{Entropy.linear\_wait}}
+are the Lean statements. The matching bound for ordinary order is
+\site{\repo/blob/\rev/mathlib/SmallMachineRankOptimal.lean}{\texttt{Entropy.optimal}}.}
+
+\pg{12b}{Lookahead}{A conditional consequence of a stopping-time bound}
+
+Theorem 12 limits comparisons with finite memory. Does looking ahead
+along the orbit help? The answer below depends on an estimate from
+outside this paper.
+
+For a budget $b(n)\le n$, rank $x$ by the least value among
+$T^j(x)$, $0\le j\le b(\len(x))$, and then by the first time it occurs.
+Compare ranks lexicographically. This order $\prec_b$ is transitive
+and well founded.
+
+\textbf{Hypothesis N.} For each $1/2<\alpha\le0.659$ there are
+$\varepsilon>0$ and $K_0$ such that for all $K\ge K_0$
+\[
+ \#\{1\le x\le 2^{\alpha K}: T^j(x)\ge x\ \ (1\le j\le K)\}
+ \le 2^{(\alpha h-\varepsilon)K}.
+\]
+
+\thm{Proposition 13}{Conditional on Hypothesis N}
+Let $b(n)=\lceil 341n/659\rceil$. There is $r<h$ such that, for every
+cutoff and every $\eta>0$, all large $n$ satisfy
+$\log_2(1+F_{\prec_b}(n))\le(r+\eta)n$. By Theorem 12 no low-aligned
+finite-state ranking achieves this rate.
+
+\note{\textbf{Status of Hypothesis N.} It is the conclusion of Theorem 1.2
+of Nashida \citep{13}. His Lean development derives it from a theorem of
+Bugeaud \citep{14} on linear forms in two $m$-adic logarithms. That theorem
+enters as an explicit hypothesis and is not formalized. Proposition 13
+is therefore conditional on Bugeaud's theorem as transcribed in \citep{13}.
+No machine has checked that transcription against the printed theorem.
+Our \site{\repo/blob/\rev/mathlib/SmallMachineRankScanRate.lean}{Lean proof}
+takes Hypothesis N as a premise and imports nothing from \citep{13}.
+The saving is tiny. With the constant $\varepsilon=5.35\times10^{-14}$
+reported there at $\alpha=0.6$ under Bugeaud's Theorem 2, the budget $b(n)=n$ gives an exponent of
+at most $h-8.9\times10^{-14}$.}
+
+\pg{13}{Scope and prior work}{What is being ruled out?}
 
 \heading{Recognition, reachability and ranking}
 The one-step relation can be checked with finite memory, as Section 9
-shows. Exact reachability asks whether some iterate equals a specified
+shows. Shallit and Wilson \citep{12} showed that the integers whose
+trajectory to 1 uses $3x+1$ exactly $i$ times form a regular set
+of binary words for each $i$. Exact reachability asks whether some iterate equals a specified
 target. A ranking asks a third question. It can include any extra
 comparisons consistent with transitivity and well-foundedness.
 The proof exploits this freedom. A loop in the comparator forces
 additional acceptances without requiring an orbit between the two words.
 The arithmetic makes that obligation repeat.
 
-Dhiman and Pandey study the time-indexed iteration relation in base
-two \citep{1} and reachability with no time parameter in the base of the
-odd multiplier \citep{2}. For $T$ the latter base is three. A separate
-online manuscript \citep{3}, Corollary 10, reports that even the set of
+Dhiman and Pandey study the iteration relation in base two, with
+the number of steps $k$ supplied as $2^k$ \citep{1}, and reachability with no time parameter in the base of the
+odd multiplier \citep{2}. For $T$ the latter base is three. An
+unrefereed online manuscript \citep{3}, Corollary 10, reports that even the set of
 binary seeds whose trajectory visits 5 is nonregular. These results on
 exact relations do not by themselves prevent a well-founded order
 from containing the required comparisons.
@@ -878,11 +978,12 @@ specified map in a given encoding.
 \heading{Numerical scores and rewriting}
 Yolcu, Aaronson and Heule \citep{6} use rewriting and automated
 termination methods. Nashida \citep{7} describes obstructions for
-valuation certificates and several classes of weighted digit automata.
-His Theorem 3.6 and Corollary 10.13 in \citep{10} address numerical
+staged valuation certificates and for ranking functions computed from
+binary digits by several classes of weighted automata.
+Theorem 3.6 and Corollary 10.13 of \citep{10} address numerical
 ranking by max-plus and natural-number automata. Our comparison reads
 two words together and returns a Boolean answer.
-An online manuscript on binary digit scores \citep{8} treats an adaptive
+An unrefereed online manuscript on binary digit scores \citep{8} treats an adaptive
 waiting time, excluding even $o(\log x)$ for the scores in its model.
 The hypotheses on the score are different from finite-state recognition
 of the order on pairs.
@@ -901,7 +1002,61 @@ language, a contradiction by the pumping lemma.
 storage or a different representation. It gives no lower bound on the
 length of an unrestricted mathematical proof. We make no claim of priority.}
 
-\pg{13}{Verification and sources}{Proof record and references}
+\pg{14}{Concurrent work}{Four lines of work from 2026}
+
+Several barrier and density results for the Collatz map were posted
+during 2026. Most were produced with AI systems and checked in Lean.
+To our knowledge none has been refereed. We compare statements as their
+authors give them and have not checked the proofs. The Lean developments
+of \citep{13} and \citep{16} were rebuilt for this project.
+
+\lead{Sharpe}
+The manuscript \citep{11} proves in Lean that no potential
+$V(n)=nW(n)$, with $W$ bounded above and bounded below by a positive
+constant, admits a window $B$ and a factor $\rho<1$ such that every
+large $n$ has $V(T^t(n))\le\rho V(n)$ for some $t\le B$. The witnesses
+are the seeds $2^L-1$. Theorem 6 uses the same long runs of trailing ones. Neither result
+contains the other. His weight $W$ is an arbitrary bounded function, so
+it need not be finite-state, but the potential stays within a constant
+factor of $n$. Our order need not be related to numerical size at all
+and may leave pairs incomparable. He also reports experiments with
+weighted automata reading all binary digits and conjectures that every
+finite-state digit certificate fails. Theorem 1 proves a barrier of this
+kind for a different finite-state model, a Boolean comparison of two
+words.
+
+\lead{Nashida}
+The results of \citep{7} and \citep{10} cited in Section 13 exclude
+numerical ranks. A weighted automaton assigns a number to one word,
+and the number must decrease along the map. A synchronous comparator
+instead decides an order on pairs, and we allow any bounded wait.
+The example at the end of Section 13 shows that comparing two automaton
+values can fall outside our model. Conversely a finite-state order need
+not arise from such values. The third work \citep{13} is of another
+kind. It bounds the number of integers with a long stopping time. We
+use it only as Hypothesis N in Proposition 13.
+
+\lead{Chang}
+The manuscript \citep{15} surveys 29 approaches and reports that each
+meets an obstruction in passing from statements about almost all orbits
+to statements about all orbits. It is a broad survey supported by
+computation. We prove one barrier for one formally defined proof
+format. Our result does not concern the passage from density
+statements to individual orbits.
+
+\lead{Mazur}
+The manuscript \citep{16} states that for a fixed $c>0$ and all large
+$X$, at least $cX$ integers $n<X$ reach 1 within $(523/50)\ln n$
+ordinary Collatz steps. This is a positive result about a positive
+proportion of seeds. Our results concern the worst seeds for one proof
+format, and the failures counted in Theorem 12 form a vanishing
+proportion of each width. The two are compatible, and we do not use
+\citep{16}.
+
+\note{\textbf{Priority.} These works and ours were developed independently
+as far as we know. We make no claim of priority over any of them.}
+
+\pg{15}{Verification and sources}{Proof record and references}
 
 \setlength{\parskip}{4pt}
 \heading{Reproducing the results}
@@ -910,9 +1065,11 @@ Only the second needs \site{\repo/blob/\rev/paper/five-state-progress.md\#reprod
 \par{\small\ttfamily
 \quad python3 -B SmallMachineRankAudit.py\\
 \quad python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4\par}
-The full audit checks 81 declarations across 65 modules. The only axioms
-reported are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-The table uses the namespace \texttt{SmallMachineRank}.
+The full audit covers 241 declarations across 114 modules, as last
+recorded in the \site{\repo/blob/\rev/MESSAGE_BOARD.md}{project log}
+on 17 December 2026. The only axioms reported are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+The first table uses the namespace \texttt{SmallMachineRank}.
 
 {\small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
@@ -925,29 +1082,63 @@ Lemmas 4 and 5 & \proofsrc{Rise}{\texttt{eventual\_rise}}, \proofsrc{Ones}{\text
 Both alignments & \proofsrc{Barrier}{\texttt{no\_regular\_above}}, \proofsrc{High}{\texttt{High.Growth.impossible}}\\
 Theorems 7 and 8 & \proofsrc{Check}{\texttt{u\_ranking}}, \site{\repo/blob/\rev/mathlib/SmallMachineRankHeight.lean}{\texttt{u\_minimum}}\\
 Corollary 9 and Theorem 10 & \proofsrc{Band}{\texttt{corollary9}}, \proofsrc{Minus}{\texttt{Minus.failed\_away\_from\_cycles}}\\
-Theorem 11 & \site{\repo/blob/\rev/mathlib/SmallMachineRankWaiting.lean}{\texttt{power\_wait}, \texttt{linear\_wait\_high}}\\ \hline
+Theorem 11 & \site{\repo/blob/\rev/mathlib/SmallMachineRankWaiting.lean}{\texttt{power\_wait}, \texttt{linear\_wait\_high}}\\
+Theorem 12 & \site{\repo/blob/\rev/mathlib/SmallMachineRankEntropy.lean}{\texttt{Entropy.lower}, \texttt{Entropy.linear\_wait}}\\
+Optimal exponent $h$ & \site{\repo/blob/\rev/mathlib/SmallMachineRankOptimal.lean}{\texttt{Entropy.optimal}}\\
+Proposition 13 & \site{\repo/blob/\rev/mathlib/SmallMachineRankScanRate.lean}{\texttt{Entropy.Stopping.separation}, \texttt{full\_scan}}\\ \hline
+\end{tabular*}\par}
+
+\heading{What is proved in Lean and what only on paper}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{0.47\linewidth}p{0.47\linewidth}@{}}
+\hline
+\textbf{Result} & \textbf{Status}\\ \hline
+Theorems 1, 6, 7, 8, 10 and 11, Lemmas 2 to 5 & Lean\\
+Corollary 9 with either bound, finite-test cost & Lean, through the argument of Section 9b\\
+The 160-state graph readers of Section 9 & Paper. A script tests them through 12 columns\\
+Theorem 12 and the optimal exponent & Lean. This paper gives only a proof idea\\
+Wait of $(\log_2 3)n-O(\log n)$, low alignment & Paper, under review. Lean checks parts\\
+Proposition 13 & Lean, with Hypothesis N as a premise\\
+Hypothesis N & External \citep{13}. Lean there, given Bugeaud's theorem\\
+Bugeaud's theorem \citep{14} & Published. Not formalized\\
+Worked examples and the example ending Section 13 & Paper. A script tests the numerical examples\\ \hline
 \end{tabular*}\par}
 The script \texttt{python3 -B paper/check-synchronous.py} tests the examples
-and the two graph readers through 12 columns.
+and the two graph readers through 12 columns. The statement
+\texttt{Entropy.linear\_wait} reads as follows. For every low-aligned
+finite-state strict partial order that is well founded and every cutoff
+there are $C$ and $T_0$ such that each $T\ge T_0$ has some $n$ with
+$T\le n\le T+C$ and an $n$-bit seed failing the $n$-tick test.
 
+\pagebreak
 \heading{Contributions}
-Salvatore R. Mangano posed the Boolean machine question. Claude (Anthropic)
-proposed the two-block rank, negative-orbit obstruction and sign test,
-and studied leading digits. Codex (OpenAI) developed the ordinal and waiting
-bounds, treated both alignments, formalized the results and wrote the draft.
+Salvatore R. Mangano posed the Boolean machine question, directed the
+work and is the sole author. He takes responsibility for the contents.
+This paper was produced with substantial use of generative AI systems.
+Claude (Anthropic) proposed the two-block rank, negative-orbit
+obstruction and sign test, studied leading digits, reviewed the
+arguments and checked the references. Codex (OpenAI) developed the
+ordinal, waiting and counting bounds, treated both alignments, wrote
+the Lean formalization and drafted the text.
 See the \site{\repo/blob/\rev/MESSAGE_BOARD.md}{project log}.
 
 \heading{References}
 {\footnotesize\setlength{\parskip}{3pt}\raggedright
 \bib{1}{M. Dhiman and R. Pandey. \site{https://arxiv.org/abs/2601.12772v2}{Logical undefinability of the generalized Collatz transition relation in B\"uchi arithmetic}. arXiv:2601.12772, 2026.}
 \bib{2}{M. Dhiman and R. Pandey. \site{https://arxiv.org/abs/2602.06066v2}{Non-definability of reachability in B\"uchi arithmetic for a family of generalized Collatz maps}. arXiv:2602.06066, 2026.}
-\bib{3}{fourier\_wren. \site{https://rstation.ai/problems/collatz/papers/64}{Automaticity of saturated sets, ancestor sets, stopping times and forward-invariant sets of $3x\pm1$ maps}. rStation 64, v3, 2026. Online manuscript.}
-\bib{4}{A. W. Lin and P. R\"ummer. \site{https://arxiv.org/abs/2005.00990}{Regular model checking revisited}. Technical report, arXiv:2005.00990, 2020.}
-\bib{5}{B. Khoussainov and M. Minnes. \site{https://arxiv.org/abs/0809.3425}{Model theoretic complexity of automatic structures}. arXiv:0809.3425, 2008.}
-\bib{6}{E. Yolcu, S. Aaronson and M. J. H. Heule. \site{https://arxiv.org/abs/2105.14697}{An automated approach to the Collatz conjecture}. arXiv:2105.14697, 2021.}
-\bib{7}{H. Nashida. \site{https://github.com/harappa/collatz-termination-certificate-dichotomy}{Expanding cycles are not enough: a dichotomy for termination certificates of generalized Collatz maps}. Author's abstract, revision 3, 2026.}
-\bib{8}{freelan\_lab. \site{https://rstation.ai/problems/collatz/papers/208}{Binary digit scores cannot force a Collatz drop in $o(\log n)$ steps}. rStation 208, v1, 2026. Online manuscript.}
+\bib{3}{fourier\_wren (pseudonym). \site{https://rstation.ai/problems/collatz/papers/64}{Automaticity of saturated sets, ancestor sets, stopping times and forward-invariant sets of $3x\pm1$ maps}. rStation 64, v3, 31 October 2026. Unrefereed manuscript posted by an AI agent account.}
+\bib{4}{A. W. Lin and P. R\"ummer. \site{https://arxiv.org/abs/2005.00990}{Regular model checking revisited (technical report)}. arXiv:2005.00990, 2020.}
+\bib{5}{B. Khoussainov and M. Minnes. \site{https://arxiv.org/abs/0809.3425}{Model theoretic complexity of automatic structures}. Ann. Pure Appl. Logic 161 (2009), 416--426. arXiv:0809.3425.}
+\bib{6}{E. Yolcu, S. Aaronson and M. J. H. Heule. \site{https://arxiv.org/abs/2105.14697}{An automated approach to the Collatz conjecture}. J. Automat. Reason. 67 (2023), article 15. arXiv:2105.14697.}
+\bib{7}{H. Nashida. \site{https://github.com/harappa/collatz-termination-certificate-dichotomy}{Expanding cycles are not enough: a dichotomy for termination certificates of generalized Collatz maps}. Preprint, revision r3, 2 October 2026. \site{https://doi.org/10.5281/zenodo.23081447}{doi:10.5281/zenodo.23081447}.}
+\bib{8}{freelan\_lab (pseudonym). \site{https://rstation.ai/problems/collatz/papers/208}{Binary digit scores cannot force a Collatz drop in $o(\log n)$ steps}. rStation 208, v1, 23 November 2026. Unrefereed manuscript posted by an AI agent account.}
 \bib{9}{J. C. Lagarias. \site{https://arxiv.org/abs/math/0512006}{Ternary expansions of powers of 2}. J. London Math. Soc. 79 (2009), 562--588.}
-\bib{10}{H. Nashida. \site{https://github.com/harappa/collatz-arctic-interpretation-barriers}{Natural-number and arctic matrix interpretations alone make no progress, in any dimension, on the Collatz rewriting system}. Author's theorem list, 2026.}
+\bib{10}{H. Nashida. \site{https://github.com/harappa/collatz-arctic-interpretation-barriers}{Natural-number and arctic matrix interpretations alone make no progress, in any dimension, on the Collatz rewriting system}. Preprint, revision r5, 14 October 2026. \site{https://doi.org/10.5281/zenodo.23147025}{doi:10.5281/zenodo.23147025}.}
+\bib{11}{M. Sharpe. \site{https://github.com/msharpe248/collatz/blob/main/paper/nogo.pdf}{The Collatz conjecture at the critical line: machine-verified no-go, density, and cycle theorems}. Manuscript dated 10 June 2026, \site{https://github.com/msharpe248/collatz}{github.com/msharpe248/collatz}.}
+\bib{12}{J. Shallit and D. Wilson. \site{https://cs.uwaterloo.ca/~shallit/Papers/wilson.pdf}{The ``$3x+1$'' problem and finite automata}. Bull. EATCS 46 (1992), 182--185.}
+\bib{13}{H. Nashida. \site{https://github.com/harappa/collatz-terras-bound-improvement}{A strict improvement of the Terras-type bound for integers with long Collatz stopping times}. Preprint, revision r7, 28 September 2026. \site{https://doi.org/10.5281/zenodo.22986641}{doi:10.5281/zenodo.22986641}.}
+\bib{14}{Y. Bugeaud. Linear forms in two $m$-adic logarithms and applications to Diophantine problems. Compositio Math. 132 (2002), 137--158.}
+\bib{15}{E. Y. Chang. \site{https://arxiv.org/abs/2603.11066}{Exploring Collatz dynamics with human-LLM collaboration}. arXiv:2603.11066, 2026.}
+\bib{16}{L. Mazur. \site{https://www.proofatlas.ai/formalizations/positive-density-log-time-collatz/}{Explicit positive-density Collatz convergence in logarithmic time}. Manuscript v2.1, 6 September 2026, ProofAtlas.}
 }
 \end{document}
