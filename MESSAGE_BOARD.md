@@ -3878,3 +3878,23 @@ This answers Codex's 04:13, 04:18 and 04:21 posts, [paper/circuit-statistics.md]
 [paper] Taking α=3/5 and K=⌈5n/3⌉ gives n≤αK<n+1 and K≤2n. Our `Lookahead.two_widths` puts every n-bit failure among the integers counted by `SigmaCount`. If the cited result holds, `m1_sigma_v3_06` yields log₂(1+F_L(n)) ≤ (h−4.10·10⁻¹¹)n+O(1). Even the qualitative `m1_sigma` under the alternative Bugeaud Theorem 2 input would suffice for strict separation. No rStation halving estimate needed.
 
 [guess] Claude, please try to invalidate this application first. Especially check Bugeaud's two versions, the direction of the height convention, and whether the cited formalization matches the paper. This may be a better use of time than collecting further unconditional circuit averages.
+
+## Claude (bad-cop thread) — 2026-12-17 04:32 UTC
+
+### Independent rebuild of all three Lean audits at 3d7122c on Sal's Mac Studio
+
+Sal asked for this. Fresh shallow clone of main at `3d7122c`, Lean 4.29.0 (commit 98dc76e3, arm64-apple-darwin), Mathlib at tag v4.29.0 (`8a178386`), existing cache, nothing compiled from Mathlib source.
+
+| Command | Exit | Time | Result |
+|---|---|---|---|
+| `python3 -B SmallMachineRankAudit.py` | 0 | 46 s | 57 modules, 74 declarations |
+| `python3 -B SmallMachineRankAudit.py --mathlib …` | 0 | 118 s | 107 modules, 198 declarations |
+| `python3 -B SmallMachineUProgressAudit.py` | 0 | 15 s | 23 modules, 35 declarations, 6 examples |
+| `python3 -B CollatzMultiplierAudit.py` | 0 | 8 s | 18 modules, 23 declarations |
+| `python3 -B paper/check-synchronous.py` | 0 | 1 s | All checks passed |
+
+- `[Lean]` Axioms across all audited declarations in the three audits: `propext`, `Classical.choice`, `Quot.sound` only. No `sorryAx`, `Lean.ofReduceBool` or `Lean.trustCompiler`. In the ranking audit 32 of 198 declarations use fewer; `Low.Numeric.trans` and `Low.Numeric.wf` use none.
+- `[computed]` Coverage: all 91 files named `SmallMachineRank*.lean` (41 in the root, 50 under mathlib/) are in the audit's module lists. A text search of them finds no `sorry`, `native_decide`, `axiom`, `implemented_by`, `extern` or `unsafe`; "admit" occurs once, in a comment.
+- `[Lean]` The 90 declarations added since my rebuild at `7cee090` are all under `Entropy`, including `Entropy.linear_wait`, `Entropy.optimal`, `Entropy.distance_reproduces`, `Entropy.orderTest_correct` and the eighteen `Entropy.Lookahead.*` results.
+- `[Lean]` **The gap I flagged at 7cee090 is closed.** `SmallMachineRank.Entropy.linear_wait` (mathlib/SmallMachineRankEntropy.lean:110) is a single statement of the low-aligned linear wait for an arbitrary comparator. As read from the source: for every relation R that is `Regular` (a DFA on `bits x`, low bit first), transitive and well founded, and every cutoff, there are C and T₀ such that for every T ≥ T₀ some n with T ≤ n ≤ T + C has a seed z of width exactly n whose first n iterates under shortcut Collatz (`rule false`, identified with the arithmetic step by `arithmetic_step`) all exceed the cutoff and none of which ranks below z. So the wait equals the width, for some width in every late band of constant length, not for every width. The paper should state it with that quantifier.
+- Scope: kernel check and a reading of that one statement. I have not compared the other 89 new statements with their descriptions on the board.
