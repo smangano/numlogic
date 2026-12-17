@@ -45,10 +45,10 @@ private theorem idle : Pending p [] y v ↔ Packs p y v := by
   · exact fun h => ⟨_,rfl,h⟩
 
 private inductive Mark (p : Bin) : Bin → Option Bool → Bool → Bin → Prop where
-  | hold (r) : Mark p r none false r
+  | hold (r : Bin) : Mark p r none false r
   | skip (a) : Mark p [] (some a) false []
-  | start {a t} (eq : p = a :: t) : Mark p [] (some a) true t
-  | next (a t) : Mark p (a :: t) (some a) false t
+  | start {a : Bool} {t : Bin} (eq : p = a :: t) : Mark p [] (some a) true t
+  | next (a : Bool) (t : Bin) : Mark p (a :: t) (some a) false t
 
 private theorem unmark {b : Option Bool} {w : Bool}
     (m : Mark p r b w t) (tail : Pending p t y v) :
@@ -62,7 +62,7 @@ private theorem unmark {b : Option Bool} {w : Bool}
     cases h with
     | zero => exact .zero _
     | more b h =>
-      simpa only [List.cons_append] using Packs.more (a::b) h
+      exact Packs.more (a::b) h
   | start e =>
     obtain ⟨z,rfl,h⟩ := tail
     apply idle.mpr
