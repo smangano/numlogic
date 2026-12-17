@@ -667,8 +667,10 @@ middle of the seed. The proof uses four steps.
    gives the stated [power bound](../mathlib/SmallMachineRankPowerWait.lean).
 
 The low-aligned argument selects a sequence of widths. For $q=2$ its
-exponent is $1/8$ and for $q=3$ it is $1/23$. Whether a linear lower
-bound holds for this alignment remains open in this investigation.
+exponent is $1/8$ and for $q=3$ it is $1/23$. A [separate written argument](low-linear-wait.md)
+uses flexible end words to obtain a wait of $(\log_2 3)n-O(\log n)$
+at some width in each sufficiently late constant-length band. It is
+under review. The complete Lean result here is the power bound.
 
 ### Does the proof need negative integers?
 
@@ -782,7 +784,7 @@ The two main statements are `SmallMachineU.separation` and
 `EnvelopeLower.sampled_cost` and `EnvelopeLower.NFA.impossible`.
 
 For Sections 4 and 5 run `python3 -B SmallMachineRankAudit.py` at the repository
-root. This checks 52 modules and 43 declarations in Lean 4.29.0,
+root. This checks 55 modules and 63 declarations in Lean 4.29.0,
 including `SmallMachineRank.failed_window`, `SmallMachineRank.separation`,
 `SmallMachineRank.alignment`, `SmallMachineRank.corollary9`,
 `SmallMachineRank.six_state_bound` and `SmallMachineRank.High.linear_wait`.
@@ -806,7 +808,7 @@ Then run the full audit from this repository.
 python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
 ```
 
-The full audit covers 62 modules and 60 declarations, including
+The full audit covers 65 modules and 81 declarations, including
 `SmallMachineRank.power_wait`, `SmallMachineRank.linear_wait_high`,
 `SmallMachineRank.u_minimum` and the superseded conditional
 `SmallMachineRank.collatz_minimum_bound`. The script rebuilds the

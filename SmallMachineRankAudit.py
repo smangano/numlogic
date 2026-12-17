@@ -54,7 +54,7 @@ THEOREMS = [
     "lift_shadow", "shadow_eventual", "shadow_time", "pump_middle", "High.Growth.impossible",
     "expandable_ones", "Low.period_pos", "Low.repeat_table",
     "Low.Guard.exclusion", "Low.Guard.exclusion_of_link", "Low.Guard.bounded_exclusion",
-    "Low.Guard.universal_guard", "Low.Guard.minimal_ideal", "Low.Guard.guarded_flanks",
+    "Low.Guard.universal_guard", "Low.Guard.minimal_ideal", "Low.Guard.guarded_flanks", "Low.Guard.window",
     "Low.tail_affine", "Low.tail_error_sharp", "Low.tail_error_bounds",
     "Low.tail_after_one", "Low.tail_bins",
 ]

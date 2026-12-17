@@ -1,4 +1,5 @@
 import SmallMachineRankFlank
+import SmallMachineRankShift
 
 /-!
 # A run of ones between two copies of a guard
@@ -284,5 +285,46 @@ theorem guarded_flanks {R : Rel}
     simp only [block,List.append_assoc]]
   funext i k
   simp only [link_append,el,eh]
+
+/-- A pattern in the padding supplies both the cutoff and the rejected
+comparison. Shift to the last earlier drop. There is no restriction on
+the size of T relative to the input width or the lift length. -/
+theorem window {R : Rel} {F : Nat → Nat} (tr : Trans R) (unit : UnitChange F)
+    {x B a T : Nat} {u : List Bool} (start : 0 < a) (le : a ≤ T)
+    (big : width B + a ≤ width x)
+    (exclude : ∀ y, 0 < y → Padded u q (width x) (bits y) → ¬R x y)
+    (marker : ∀ t, a ≤ t → t ≤ T → Padded u q (width x) (bits (Nat.repeat F t x))) :
+    ∃ i, i < a ∧
+      let z := Nat.repeat F i x
+      width x ≤ width z + i ∧ width z ≤ width x + i ∧
+      (∀ t, t ≤ T-i → B < Nat.repeat F t z) ∧
+      (∀ d, 0 < d → d ≤ T-i → ¬R z (Nat.repeat F d z)) := by
+  let f := fun t => Nat.repeat F t x
+  have safe (j : Nat) (hj : j ≤ T) : B < f j := by
+    have wide : width B < width (f j) := by
+      by_cases early : j < a
+      · have lo : width x ≤ width (f j) + j := width_floor unit x j
+        omega
+      obtain ⟨v,w,e,lv⟩ := marker j (by omega) hj
+      unfold f
+      rw [← bits_length (Nat.repeat F j x),e,List.length_append,List.length_append]
+      omega
+    exact Nat.lt_of_not_ge (fun h => Nat.not_le_of_lt wide (width_mono h))
+  obtain ⟨i,hi,drop,last⟩ := last_before (fun j => R x (f j)) (a-1)
+  refine ⟨i,by omega,width_floor unit x i,width_ceiling unit x i,?_,?_⟩
+  · intro t ht
+    rw [← repeat_add]
+    exact safe _ (by omega)
+  intro d hd cap below
+  rw [← repeat_add] at below
+  have pos (j : Nat) (hj : j ≤ T) : 0 < f j :=
+    Nat.lt_of_le_of_lt (Nat.zero_le B) (safe j hj)
+  have reject : R x (f (i+d)) := by
+    rcases drop with rfl | less
+    · exact below
+    exact tr _ _ _ (pos 0 (by omega)) (pos i (by omega)) (pos (i+d) (by omega)) less below
+  by_cases early : i+d < a
+  · exact last _ (by omega) (by omega) reject
+  exact exclude _ (pos (i+d) (by omega)) (marker _ (by omega) (by omega)) reject
 
 end SmallMachineRank.Low.Guard
