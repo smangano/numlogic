@@ -56,7 +56,7 @@ theorem three_state_miss (B : ℕ) :
   obtain ⟨m,hm,common⟩ := finite_windows 3
   have div : Nat.lcmUpto 3 ∣ 6 := by rw [Nat.lcmUpto_eq_prod_pow_log]; decide +kernel
   obtain ⟨x,a,large,above,fx,fy⟩ := below_orbit (s := 10) (e := 6) (h := 3)
-    (by decide) (by decide) m m (B+2*3^2+m+m)
+    (by decide) (by decide) m m (B+3+m+m)
   obtain ⟨stay,gain,miss⟩ := framed_miss (by decide : 0 < 3) hm (by decide : 0 < 6)
     div large above (Or.inr ⟨fx,fy⟩)
   exact ⟨x,stay,gain,fun R ok localR => miss R ok (common R ok localR)⟩

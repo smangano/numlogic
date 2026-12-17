@@ -17,7 +17,7 @@ open SmallMachineU.EnvelopeLower SmallMachineRank.Heads CollatzDescent
 Q ones in reading order, even for much larger high windows. -/
 theorem reject_mixed {Q k b u v a e : ℕ} {R : Rank} (hq : 0 < Q) (hk : 0 < k)
     (budget : R.states ≤ Q) (uses : EndsOnly k (fun _ => b) R)
-    (long : 2*Q^2 ≤ a) (room : b+k ≤ a) (gain : 0 < e) (div : Nat.lcmUpto Q ∣ e)
+    (long : Q ≤ a) (room : b+k ≤ a) (gain : 0 < e) (div : Nat.lcmUpto Q ∣ e)
     (hu : 0 < u) (hv : 0 < v) (wu : width u = a) (wv : width v = a+e)
     (mixed : Mixed b Q (bits u) (bits v)) : ¬ R.cmp u v := by
   intro hit
@@ -38,8 +38,8 @@ theorem reject_mixed {Q k b u v a e : ℕ} {R : Rank} (hq : 0 < Q) (hk : 0 < k)
 
 /-- Convert a framed orbit into an actual miss without changing the time. -/
 theorem framed_miss {Q k b B s e x a : ℕ} (hq : 0 < Q) (hk : 0 < k)
-    (he : 0 < e) (div : Nat.lcmUpto Q ∣ e) (large : B+2*Q^2+b+k ≤ a)
-    (above : ∀ i ≤ s, B+2*Q^2+b+k < iterate x i)
+    (he : 0 < e) (div : Nat.lcmUpto Q ∣ e) (large : B+Q+b+k ≤ a)
+    (above : ∀ i ≤ s, B+Q+b+k < iterate x i)
     (frame : (Framed a Q b x ∧ Framed (a+e) k b (iterate x s)) ∨
              (Framed a k b x ∧ Framed (a+e) Q b (iterate x s))) :
     (∀ i ≤ s, B < iterate x i) ∧ width (iterate x s) = width x + e ∧
@@ -59,7 +59,7 @@ theorem uniform_miss (Q : ℕ) (hq : 0 < Q) :
   obtain ⟨s,e,hs,cap,he,div,each⟩ := either_orbit Q _ hq (Nat.lcmUpto_pos Q)
   refine ⟨s,e,hs,cap,he,div,?_⟩
   intro k b B hk
-  obtain ⟨x,a,large,above,frame⟩ := each k b (B+2*Q^2+b+k) hk
+  obtain ⟨x,a,large,above,frame⟩ := each k b (B+Q+b+k) hk
   exact ⟨x,framed_miss hq hk he div large above frame⟩
 
 end SmallMachineRank.Depth

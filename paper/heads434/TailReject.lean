@@ -58,6 +58,54 @@ private theorem pump_at_cut {q : ℕ} {D : Reader q} {p l r : List Bool}
   simp only [word, List.replicate_add, List.append_assoc] at full ⊢
   exact full
 
+/-- At any cut of an accepting path where only ones remain on both tapes,
+fewer than q ones can remain on the first tape. This is the linear part
+of the obstruction and needs no bound on the length of the common prefix. -/
+theorem few_ones_left {q a e i j m n : ℕ} {R : Rel} {p l r : List Bool}
+    {D : Reader q} {s t : Fin q} (ok : Presents D R) (wf : WellFounded (Edge R))
+    (tr : Trans R) (ha : q ≤ a) (he : 0 < e)
+    (aligned : ∀ d, 0 < d → d ≤ q → d ∣ e)
+    (left : Path D D.init l r m s) (right : Path D s (List.replicate i true)
+      (List.replicate j true) n t) (done : D.final t)
+    (X : p ++ List.replicate a true = l ++ List.replicate i true)
+    (Y : p ++ List.replicate (a+e) true = r ++ List.replicate j true) : i < q := by
+  have hq : 0 < q := Nat.zero_lt_of_lt D.init.isLt
+  by_contra! big
+  obtain ⟨u,w,hu,uq,pump⟩ := pump_at_cut left right done X Y big
+  have words (d : ℕ) : ∃ z, 0 < z ∧ bits z = word p a d := by
+    apply of_bits
+    unfold word
+    rw [List.getLast?_append, List.getLast?_replicate, ite_eq_right (by omega)]
+    rfl
+  choose z pos spell using words
+  let S (i j : ℕ) := R (z i) (z j)
+  have iffS (i j : ℕ) : S i j ↔ ∃ v, Accepts D (word p a i) (word p a j) v := by
+    rw [show S i j = R (z i) (z j) from rfl, ok _ _ (pos i) (pos j), spell, spell]
+  have well : WellFounded (fun j i => S i j) :=
+    Subrelation.wf (fun {j i} r => show Edge R (z j) (z i) from ⟨pos _,pos _,r⟩)
+      (InvImage.wf z wf)
+  have trans (i j k : ℕ) := tr (z i) (z j) (z k) (pos i) (pos j) (pos k)
+  apply no_ray S trans well q (q * (p.length+a+1)) e
+    hq (Nat.mul_pos hq (by omega)) he aligned
+    _ e he (dvd_refl e) u w hu uq
+  · exact fun k => (iffS _ _).mpr (pump k)
+  · intro i j large hij k
+    exact (iffS _ _).mpr (extend aligned large ((iffS _ _).mp hij) k)
+
+/-- For two all-ones inputs one can cut at the start, even if the reader
+has unbounded lag. A linear threshold therefore suffices. -/
+theorem rejects_unary {q a e x y : ℕ} {R : Rel}
+    (D : Reader q) (ok : Presents D R) (wf : WellFounded (Edge R)) (tr : Trans R)
+    (ha : q ≤ a) (he : 0 < e) (aligned : ∀ d, 0 < d → d ≤ q → d ∣ e)
+    (hx : 0 < x) (hy : 0 < y)
+    (bx : bits x = List.replicate a true)
+    (by' : bits y = List.replicate (a+e) true) : ¬ R x y := by
+  intro rel
+  obtain ⟨v,t,done,run⟩ := (ok x y hx hy).mp rel
+  rw [bx,by'] at run
+  exact ha.not_gt (few_ones_left (p := []) ok wf tr ha he aligned
+    (.nil D.init) run done rfl rfl)
+
 /-- Once the common high run is sufficiently long, no comparison can accept
 an aligned extension, independently of the remaining bits of the input. -/
 theorem rejects_quadratic {q a e x y : ℕ} {R : Rel} {p : List Bool}
@@ -76,42 +124,22 @@ theorem rejects_quadratic {q a e x y : ℕ} {R : Rel} {p : List Bool}
   obtain ⟨v,t,done,run⟩ := (ok x y hx hy).mp rel
   rw [bx,by'] at run
   obtain ⟨l,r,s,i,j,m,n,X,Y,full,left,right⟩ := cut run
-  by_cases big : q ≤ i
-  · obtain ⟨u,w,hu,uq,pump⟩ := pump_at_cut left right done X Y big
-    have words (d : ℕ) : ∃ z, 0 < z ∧ bits z = word p a d := by
-      apply of_bits
-      unfold word
-      rw [List.getLast?_append, List.getLast?_replicate, ite_eq_right (by omega)]
-      rfl
-    choose z pos spell using words
-    let S (i j : ℕ) := R (z i) (z j)
-    have iffS (i j : ℕ) : S i j ↔ ∃ v, Accepts D (word p a i) (word p a j) v := by
-      rw [show S i j = R (z i) (z j) from rfl, ok _ _ (pos i) (pos j), spell, spell]
-    have well : WellFounded (fun j i => S i j) :=
-      Subrelation.wf (fun {j i} r => show Edge R (z j) (z i) from ⟨pos _,pos _,r⟩)
-        (InvImage.wf z wf)
-    have trans (i j k : ℕ) := tr (z i) (z j) (z k) (pos i) (pos j) (pos k)
-    apply no_ray S trans well q (q * (p.length+a+1)) e
-      hq (Nat.mul_pos hq (by omega)) he aligned
-      _ e he (dvd_refl e) u w hu uq
-    · exact fun k => (iffS _ _).mpr (pump k)
-    · intro i j large hij k
-      exact (iffS _ _).mpr (extend aligned large ((iffS _ _).mp hij) k)
-  · have eq : j = a+e := by omega
-    subst j
-    have rp : r = p := List.append_cancel_right Y.symm
-    subst r
-    obtain ⟨_,short⟩ := quadratic_period D a e i long aligned (by omega) s t n right
-    have loop : R x x := by
-      rw [ok x x hx hx,bx]
-      have path := Heads.append left short
-      rw [← X] at path
-      exact ⟨_,t,done,path⟩
-    have irrefl : ∀ z, ¬ Edge R z z := by
-      intro z
-      induction z using wf.induction with
-      | h z ih => exact fun hz => ih z hz hz
-    exact irrefl x ⟨hx,hx,loop⟩
+  have small := few_ones_left ok wf tr ha he aligned left right done X Y
+  have eq : j = a+e := by omega
+  subst j
+  have rp : r = p := List.append_cancel_right Y.symm
+  subst r
+  obtain ⟨_,short⟩ := quadratic_period D a e i long aligned (by omega) s t n right
+  have loop : R x x := by
+    rw [ok x x hx hx,bx]
+    have path := Heads.append left short
+    rw [← X] at path
+    exact ⟨_,t,done,path⟩
+  have irrefl : ∀ z, ¬ Edge R z z := by
+    intro z
+    induction z using wf.induction with
+    | h z ih => exact fun hz => ih z hz hz
+  exact irrefl x ⟨hx,hx,loop⟩
 
 /-- Compatibility with the original cubic threshold. -/
 theorem rejects {q a e x y : ℕ} {R : Rel} {p : List Bool}

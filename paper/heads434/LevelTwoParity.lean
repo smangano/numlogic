@@ -72,7 +72,7 @@ private theorem low_bit {x : ℕ} (hx : 0 < x) :
 
 /-- An aligned width gain forces rejection on the all-ones surrogate pair.
 The actual endpoint, on the other hand, has low bit zero. -/
-private theorem parity_pair {Q s e : ℕ} (hs : 0 < s) (long : 2*Q^2 ≤ s)
+private theorem parity_pair {Q s e : ℕ} (hs : 0 < s) (long : Q ≤ s)
     (he : 0 < e) (aligned : ∀ d, 0 < d → d ≤ Q → d ∣ e)
     (wy : width (3^s-1) = s+e) :
     iterate (2^s-1) s = 3^s-1 ∧ oddEven (2^s-1) (3^s-1) ∧
@@ -91,8 +91,8 @@ private theorem parity_pair {Q s e : ℕ} (hs : 0 < s) (long : 2*Q^2 ≤ s)
   have diff : width (2^s-1) ≠ width (3^s-1) := by rw [mersenne_width_input,wy]; omega
   have cmp := based _ _ _ _ hx hy hx hz diff rfl (wy.trans (mersenne_width_input _).symm) hit
   obtain ⟨⟨reader,ok⟩,wf,tr⟩ := R.ok
-  exact Tail.rejects_quadratic (p := []) reader ok wf tr
-    ((Nat.mul_le_mul_left 2 (Nat.pow_le_pow_left bound 2)).trans long) he
+  exact Tail.rejects_unary reader ok wf tr
+    (bound.trans long) he
     (fun d hd le => aligned d hd (le.trans bound)) hx hz (unary_bits s) (unary_bits (s+e)) cmp
 
 /-- The two-state comparison detects this orbit pair. Replacing the endpoint
@@ -147,8 +147,8 @@ theorem parity_separation (Q B : ℕ) :
     ∃ x s : ℕ, B < x ∧ B < s ∧ (∀ i ≤ s, B < iterate x i) ∧
       width x < width (iterate x s) ∧ oddEven x (iterate x s) ∧
       ∀ R : Rank, R.states ≤ Q → WidthBased R → ¬R.cmp x (iterate x s) := by
-  let e := Nat.lcmUpto Q * (2*Q^2+B+1)
-  have large : 2*Q^2+B+1 ≤ e := Nat.le_mul_of_pos_left _ (Nat.lcmUpto_pos Q)
+  let e := Nat.lcmUpto Q * (Q+B+1)
+  have large : Q+B+1 ≤ e := Nat.le_mul_of_pos_left _ (Nat.lcmUpto_pos Q)
   have he : 0 < e := by omega
   obtain ⟨s,le,wy⟩ := exact_gain he
   have aligned (d : ℕ) (hd : 0 < d) (bound : d ≤ Q) : d ∣ e :=

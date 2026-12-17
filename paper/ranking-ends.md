@@ -8,7 +8,7 @@
 
 Use the shortcut Collatz map $T$, which halves even numbers and sends odd $x$ to $(3x+1)/2$. A ranking answers whether the second number ranks strictly below the first. The comparison must be transitive and well-founded, so following its decreases forever is impossible. A [finite reader](../SmallMachineRankHeads.lean) checks the two binary words, low bit first. The reader may make guesses and move its two heads independently.
 
-A family covers depth $r$ if for **every** positive $x$ and every $1\le t\le r$ with $T^t(x)\ne x$, some member certifies a decrease from $x$ to $T^t(x)$. Different pairs may use different members. We allow any finite number of readers, each with at most $Q$ states.
+A family covers depth $r$ if for **every** positive $x$ and every $1\le t\le r$ with $T^t(x)\ne x$, some member certifies a decrease from $x$ to $T^t(x)$. This is the direction used by [`Covers`](heads434/DepthBudget.lean). A miss rules out $R(x,T^t(x))$ for each member, leaving the reverse comparison unrestricted. Different pairs may use different members. We allow any finite number of readers, each with at most $Q$ states.
 
 | Level | Information allowed when the widths differ |
 |---|---|
@@ -37,7 +37,7 @@ Take three states, two high bits and five low bits. Ten odd steps give this [Lea
 
 The seed is $7\cdot 2^{15}-1$. An odd step multiplies the number **plus one** by $3/2$, so the endpoint is $7\cdot3^{10}\cdot2^5-1$. Each word looks exactly like the all-ones word of its own width. Acceptance would therefore force acceptance of $2^{18}-1$ paired with $2^{24}-1$.
 
-The earlier [all-ones rejection theorem](heads434/TailReject.lean) forbids that. It applies once the shorter run has at least $2Q^2$ ones and the positive length difference is divisible by every integer through $Q$. Here $18=2\cdot3^2$ and $24-18=6$. The theorem uses both transitivity and well-foundedness.
+The [all-ones rejection theorem](heads434/TailReject.lean) forbids that. For all-ones inputs, the shorter run need only have at least $Q$ ones and the positive length difference must be divisible by every integer through $Q$. Here $18\ge3$ and $24-18=6$. The [quadratic threshold](ranking-tail-threshold.md) arises when an arbitrary shared word precedes the runs in reading order. The theorem uses both transitivity and well-foundedness.
 
 A larger window can expose the hidden digits in this example. [A second theorem](heads434/LevelTwoDepth.lean) shows that **tick 10 still works for all three-state Level 2 readers at once**, with a potentially different seed. For arbitrarily large $t$, the pair
 

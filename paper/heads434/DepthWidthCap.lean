@@ -48,13 +48,13 @@ private theorem unary {n : ℕ} (hn : 0 < n) :
 theorem width_cap {rs : List Rank} {Q r : ℕ} (hq : 0 < Q) (budget : per Q rs)
     (w : ∀ R ∈ rs, WidthBased R) (cover : Covers rs r) : r < 2 * Nat.lcmUpto Q := by
   let L := Nat.lcmUpto Q
-  let a := 2*L + 2*Q^2
+  let a := 2*L + Q
   let x := 2^a-1
   have pos : 0 < L := Nat.lcmUpto_pos Q
-  have large : 2*Q^2 ≤ a := Nat.le_add_left _ _
+  have large : Q ≤ a := Nat.le_add_left _ _
   have ha : 0 < a := lt_of_lt_of_le (by positivity) large
   have wx : width x = a := mersenne_width_input a
-  obtain ⟨t,ht,le,wy⟩ := crosses (show width x < a+L by omega) (gain L (2*Q^2))
+  obtain ⟨t,ht,le,wy⟩ := crosses (show width x < a+L by omega) (gain L Q)
   have hx : 0 < x := width_pos.mp (by omega)
   have hy : 0 < iterate x t := width_pos.mp (by omega)
   have diff : width x ≠ width (iterate x t) := by omega
@@ -66,8 +66,8 @@ theorem width_cap {rs : List Rank} {Q r : ℕ} (hq : 0 < Q) (budget : per Q rs)
   have cmp := w R mem x _ u v hx hy hu hv diff (wx.trans wu.symm) (wy.trans wv.symm) hit
   obtain ⟨⟨reader,ok⟩,wf,tr⟩ := R.ok
   have bound := budget R mem
-  exact Tail.rejects_quadratic (p := []) reader ok wf tr
-    ((Nat.mul_le_mul_left 2 (Nat.pow_le_pow_left bound 2)).trans large) pos
+  exact Tail.rejects_unary reader ok wf tr
+    (bound.trans large) pos
     (fun d hd cap => divides_lcm hd (cap.trans bound)) hu hv bu bv cmp
 
 def byWidth (Q : ℕ) (rs : List Rank) : Prop :=

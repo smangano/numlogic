@@ -52,7 +52,7 @@ private theorem as_ones {low : ℕ → ℕ} {n k x : ℕ} (hk : 0 < k) (kn : k �
 all-ones words of their respective lengths. -/
 theorem reject_ends {x y Q k a e : ℕ} {low : ℕ → ℕ} {R : Rank}
     (budget : R.states ≤ Q) (uses : EndsOnly k low R)
-    (long : 2*Q^2 ≤ a) (gain : 0 < e) (div : Nat.lcmUpto Q ∣ e)
+    (long : Q ≤ a) (gain : 0 < e) (div : Nat.lcmUpto Q ∣ e)
     (hx : 0 < x) (hy : 0 < y) (wx : width x = a) (wy : width y = a+e)
     (sx : SameEnds k low x (2^a-1)) (sy : SameEnds k low y (2^(a+e)-1)) :
     ¬R.cmp x y := by
@@ -61,8 +61,8 @@ theorem reject_ends {x y Q k a e : ℕ} {low : ℕ → ℕ} {R : Rank}
   have wv : 0 < 2^(a+e)-1 := width_pos.mp (by rw [mersenne_width_input]; omega)
   have seen := uses x y _ _ hx hy wu wv (by omega) sx sy hit
   obtain ⟨⟨reader,ok⟩,wf,tr⟩ := R.ok
-  exact Tail.rejects_quadratic (p := []) reader ok wf tr
-    ((Nat.mul_le_mul_left 2 (Nat.pow_le_pow_left budget 2)).trans long)
+  exact Tail.rejects_unary reader ok wf tr
+    (budget.trans long)
     gain (fun d hd cap => dvd_trans (divides_lcm hd (cap.trans budget)) div)
     wu wv (unary_bits a) (unary_bits (a+e)) seen
 
@@ -82,7 +82,7 @@ theorem end_misses (Q k : ℕ) (hk : 0 < k) :
   change s ≤ endLimit Q k at cap
   refine ⟨s,e,hs,cap,he,div,?_⟩
   rintro low ⟨n₀,room⟩ B
-  let C := B+n₀+2*Q^2
+  let C := B+n₀+Q
   obtain ⟨x,a,large,kn,_,above,xl,xh,yl,yh,bot⟩ :=
     window_orbit_all hk lo hi 0 C
   have first := room a (by unfold C at large; omega)

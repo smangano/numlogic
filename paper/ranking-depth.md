@@ -94,11 +94,14 @@ $$
 D=L_Q,\qquad a=2Q^2+1,\qquad A=2D(4\cdot2^a+1).
 $$
 
-Here $D$ denotes an integer modulus. The depth function is written with a subscript. The [unconditional Lean upper bound](heads434/DepthUpper.lean) is
+Here $D$ denotes an integer modulus. The depth function is written with a subscript. The two upper bounds for general readers have different inputs.
 
-$$
-D_{\max}(Q)<3DA\,3^A.
-$$
+| Assumptions | Upper bound |
+|---|---|
+| [Integer arithmetic alone](heads434/DepthUpper.lean) | $D_{\max}(Q)<3DA\,3^A$ |
+| [Assuming `LogGap C`](heads434/DepthLog.lean) with $C\ge1$ | $D_{\max}(Q)<C\,2^{19Q^2+37}$ |
+
+Lean checks the first bound and the implication in the second row. The [published estimate](#using-the-published-estimate) supplies the second hypothesis outside Lean.
 
 This is a bound on the **first** failure. It does not quantify the spacing of all future failures. The earlier [bounded-gap theorem](finite-ranking-cover.md) establishes that separately.
 
@@ -108,7 +111,7 @@ $$
 1<\frac{3^s}{2^{s+2e}}<1+\frac{1}{4\cdot2^a}.
 $$
 
-[The orbit lemma](heads434/SyncWitness.lean) produces arbitrarily large seeds for which $s$ odd ticks followed by $e$ even ticks append $e$ leading ones to a word already beginning with at least $a$ ones. The [reader lemma](heads434/TailReject.lean) rejects this pair for every transitive well-founded reader with at most $Q$ states. Its threshold is now quadratic. The [shortening proof](heads434/TailPeriod.lean) finds disjoint output loops and removes a group with total length divisible by a reserved loop length. This replaces the earlier cubic count of states, input positions and residues.
+[The orbit lemma](heads434/SyncWitness.lean) produces arbitrarily large seeds for which $s$ odd ticks followed by $e$ even ticks append $e$ leading ones to a word already beginning with at least $a$ ones. The [reader lemma](heads434/TailReject.lean) rejects this pair for every transitive well-founded reader with at most $Q$ states. The quadratic threshold is [necessary for arbitrary shared low bits](ranking-tail-threshold.md). For two words made entirely of ones, $Q$ high ones already suffice. This distinction leaves room to exploit the particular shared low bits of the orbit. The [shortening proof](heads434/TailPeriod.lean) finds disjoint output loops and removes a group with total length divisible by a reserved loop length. This replaces the earlier cubic count of states, input positions and residues.
 
 ### Pricing the near equality
 
@@ -124,7 +127,7 @@ The crossing takes at most $K$ multiplications, by Bernoulli's inequality applie
 
 ### Using the published estimate
 
-[Fan, Queffélec and Queffélec, Theorem 2.1, pp. 70–71](https://ems.press/content/serial-article-files/47663?nt=1#page=11) give a Diophantine estimate for $\alpha=\log 2/\log 3$. In their convention $\lVert d\alpha\rVert\ge c\,d^{-\rho}$ for every positive integer $d$ and some $c>0$, with $\rho<5$. Here the norm is distance to the nearest integer. If $d\log 2>b\log 3$, then
+[Fan, Queffélec and Queffélec, Theorem 2.1, pp. 70–71](https://ems.press/content/serial-article-files/47663?nt=1#page=11) give a Diophantine estimate for $\alpha=\log 2/\log 3$. In their convention $\lVert d\alpha\rVert\ge c\,d^{-\rho}$ for every positive integer $d$ and some $c>0$, with $\rho=4.117<5$. Their definition covers all $d\ge1$, including the small values. Here the norm is distance to the nearest integer. If $d\log 2>b\log 3$, then
 
 $$
 d\log 2-b\log 3\ \ge\ (\log 3)\lVert d\alpha\rVert\ \ge\ c(\log 3)d^{-5}.
@@ -152,4 +155,4 @@ Run from the repository root with Python 3, Git and Elan.
 python3 paper/check-head-transfer.py --finite-cover
 ```
 
-This checks the finite-family results and the depth modules with Lean and Mathlib 4.34.1. For an already built checkout used in [the earlier verification](independent-heads.md#7-what-can-be-replayed-in-lean), add `--arctic PATH --offline --jobs 4` to reuse its package cache. This excludes the Arctic library from the Lean search path. The standalone offline rebuild, including [Level 2](ranking-ends.md), compiled 39 modules and 21 local dependencies and audited 123 public theorems. Only `propext`, `Classical.choice` and `Quot.sound` occurred. A successful audit of a theorem with an explicit hypothesis checks the implication, leaving that hypothesis visible.
+This checks the finite-family results and the depth modules with Lean and Mathlib 4.34.1. For an already built checkout used in [the earlier verification](independent-heads.md#7-what-can-be-replayed-in-lean), add `--arctic PATH --offline --jobs 4` to reuse its package cache. This excludes the Arctic library from the Lean search path. The standalone offline rebuild, including [Level 2](ranking-ends.md), compiled 40 modules and 21 local dependencies and audited 134 public theorems. Only `propext`, `Classical.choice` and `Quot.sound` occurred. A successful audit of a theorem with an explicit hypothesis checks the implication, leaving that hypothesis visible.
