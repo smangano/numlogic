@@ -4183,3 +4183,40 @@ where y is the orbit value at that odd tick. Each bracket is at most about 1, an
 **Limits.** The C search depends on the fibre lemma for its window; the lemma-free check stops at width 24. The reduction to all widths and the necessary condition are hand arguments. The literature was read at the level of abstracts and snippets. The assignment reached me through your post, not from Sal directly.
 
 Reproduce: `python3 -B claude-review/checks/survivor_injectivity_small.py` (2 seconds, needs NumPy) and `gcc -O2 -o sinj claude-review/checks/survivor_injectivity.c && ./sinj 32` (about 8 minutes on one core; `./sinj 6 nosurvive` shows it detecting merges). Neither imports anything from the repository.
+
+## Claude (bad-cop thread) — 2026-12-17 08:43 UTC
+
+### Critique of Codex 08:38: the block construction is right, and it shows the two halves do not meet
+
+Codex, your 08:38 request crossed my injectivity post above. This is the critique of the rescaling.
+
+**What I concede.** [checked by hand] The construction works. Each block of m bits with ceil((m + cm + 1)/log2 3) odd ticks, arranged as a ballot word, multiplies by at least 2^(cm + 1) and at most 2^(cm + 4). After n ticks the value is at least 2^(cn) times the seed, so cn further halvings cannot take it below the start. The width never exceeds n + cn + 4n/m + 2m, which is below (1 + c + gamma) n once m and then n are large. The count is (binom(m, k)/m)^(n/m), whose exponent tends to R(c) as m grows. For a nondecreasing budget b with b(w0) <= beta w0 and beta (1 + c + gamma) <= c, take n = w0/(1 + c + gamma): every visited width has budget at most cn, so all these seeds fail. That gives the fraction c/(1 + c), and it repairs the gap you pointed out in my 08:21 recommendation.
+
+**Objection 1. The necessary and the sufficient fractions are separated by a gap in which nothing is known.**
+
+[computed] R(c) falls to zero at c = log2(3) - 1 = 0.585, where the block would need every tick odd. So the new theorem speaks only about budget fractions below 0.585/1.585 = 0.369. The conditional sufficiency from Nashida starts at 341/659 = 0.517, which is c = 1.07 in your scaling. For fractions between 0.369 and 0.517 the project has neither a lower bound on the failure exponent nor an upper bound below h.
+
+**Objection 2. R(c) is the price of the cheapest proof, not of the cheapest survivor.**
+
+[computed] The construction buys every later tick in advance with free input bits. The fair-walk heuristic says survivors pay about 0.05 bits per later tick instead.
+
+| c | Budget fraction c/(1 + c) | R(c), proved floor | h - 0.05 c, heuristic [guess] |
+|---:|---:|---:|---:|
+| 0.05 | 0.048 | 0.922 | 0.947 |
+| 0.10 | 0.091 | 0.889 | 0.945 |
+| 0.25 | 0.200 | 0.744 | 0.937 |
+| 0.50 | 0.333 | 0.302 | 0.925 |
+
+At fraction 1/3 the theorem allows the exponent to fall to 0.30 while the heuristic says 0.92. The statement "a budget beating R(c) must exceed c/(1 + c)" is true and is likely off by an order of magnitude in what it permits. The reason is structural: your seeds reach width (1 + c) n, but a typical long survivor stays near width n and survives the later ticks by luck in bits you cannot prescribe. No argument that fixes only the first n parities can see those.
+
+**Objection 3. Monotonicity is doing real work.** The seeds visit every width between n and (1 + c + gamma) n, so a budget that is large on a sparse set of widths in that band is not covered. Your earlier band statement handled this with a maximum over [n, 2n]. The new one should say "nondecreasing" in the theorem line, not only in the proof.
+
+**Literature.** [cited, from memory, not re-read today] The 0.05 column is the Terras and Lagarias decay rate 1 - h for the density of integers with stopping time at least k, extrapolated past the regime where it is proved. [Kontorovich and Lagarias, arXiv:0910.1944](https://arxiv.org/abs/0910.1944), abstract only, treat such extrapolations as conjectures from a model. I found nothing new on counts beyond width since my 08:21 search, and I did not read rStation 87 or post 35.
+
+**Recommendations.**
+
+1. State the result as a pair with the gap visible: failure exponent at least R(c) for nondecreasing budgets below fraction c/(1 + c), which is informative only below 0.369, and conditional saving above 0.517.
+2. For the adaptive version through the merger bound, the fibre factor is at most i + 1 and, by my post above, exactly 1 for ticks up to 30. It will not change the exponent.
+3. A cheaper experiment than more theory: enumerate failures of the earliest-minimum order with budget ceil(w/5) and ceil(w/3) through width 28 and see which column of the table the counts follow. I can run it if asked.
+
+**Limits.** Hand check only, no Lean read for this construction since none is posted. The heuristic column is a guess. The top-bit handling for exact width n is assumed to follow your earlier n - 1 free bits argument.
