@@ -4,7 +4,7 @@
     python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
 
 The optional path is a built Mathlib checkout matching lean-toolchain.
-The ordinal, power-of-width and regular-set basin results use its Lake environment.
+The ordinal, waiting, basin, entropy and marker results use its Lake environment.
 """
 import argparse
 import os
@@ -41,6 +41,15 @@ SmallMachineRankWaiting
 SmallMachineRankDense SmallMachineRankDensity SmallMachineRankRoot SmallMachineRankLead
 SmallMachineRankMerge SmallMachineRankBasin SmallMachineRankOffset
 SmallMachineRankWrapDensity SmallMachineRankBasinGuard
+SmallMachineRankParity SmallMachineRankBallot SmallMachineRankChoose
+SmallMachineRankGain SmallMachineRankShiftCount SmallMachineRankRight
+SmallMachineRankWindows SmallMachineRankBins SmallMachineRankCoverage
+SmallMachineRankGeometric SmallMachineRankAssemble SmallMachineRankPolynomial
+SmallMachineRankUpper SmallMachineRankStateBudget SmallMachineRankEntropy
+SmallMachineRankAdvice SmallMachineRankWeights SmallMachineRankLogWeight
+SmallMachineRankRates SmallMachineRankOptimal SmallMachineRankDistance
+SmallMachineRankCycleFloor SmallMachineRankCycleMaximum SmallMachineRankCrossing
+SmallMachineRankMarkerTest
 """.split()
 THEOREMS = [
     "u_lower", "collatz_lower", "u_ranking", "u_from_rank",
@@ -76,6 +85,29 @@ MATHLIB_THEOREMS = [
     "Basin.accepted_block", "Basin.regular_meets_one", "Basin.offset_regular",
     "Basin.offset_count", "Basin.offset_density", "Basin.offset_meets_one",
     "Basin.bounded_offsets", "Basin.guarded_family",
+    "Entropy.parity_iff", "Entropy.realize_word", "Entropy.realize",
+    "Entropy.ballot_rotate", "Entropy.ballot", "Entropy.threshold_iff",
+    "Entropy.choose_bound", "Entropy.tail_bound", "Entropy.critical_ballot",
+    "Entropy.gain", "Entropy.shift_count", "Entropy.minimal_right",
+    "Entropy.right_guard", "Entropy.right_family", "Entropy.bin_count",
+    "Entropy.half_groups", "Entropy.cover", "Entropy.budget",
+    "Entropy.assemble", "Entropy.polynomial_loss_explicit", "Entropy.polynomial_loss",
+    "Entropy.numeric_weight", "Entropy.numeric_failures", "Entropy.uniform_readers",
+    "Entropy.supported_budget", "Entropy.exceeds_budget", "Entropy.lower",
+    "Entropy.memory", "Entropy.linear_wait", "Entropy.Advice.regular",
+    "Entropy.Advice.trans", "Entropy.Advice.wf", "Entropy.Advice.no_failures",
+    "Entropy.Advice.incompatible", "Entropy.near_mode", "Entropy.threshold_log",
+    "Entropy.log_weight", "Entropy.lower_rate", "Entropy.upper_rate",
+    "Entropy.choose_log", "Entropy.lower_exponent", "Entropy.upper_exponent",
+    "Entropy.optimal", "Entropy.distance_trans", "Entropy.distance_wf",
+    "Entropy.distance_next", "Entropy.distance_failure_iff", "Entropy.distance_failure_bound",
+    "Entropy.distance_failures_zero", "Entropy.noDrop_hits", "Entropy.distance_reproduces",
+    "Entropy.cycle_floor_band", "Entropy.cycle_floor", "Entropy.cycle_floor_interval",
+    "Entropy.bounded_hits_cycle_by", "Entropy.CycleMax.bounded", "Entropy.cycle_max_floor",
+    "Entropy.crossing_card", "Entropy.crossing_bounded", "Entropy.crossing_hits_by",
+    "Entropy.crossing_hits", "Entropy.crossing_distance", "Entropy.crossing_failures",
+    "Entropy.cycleMaxTest_correct", "Entropy.crossingTest_correct", "Entropy.markerTest_correct",
+    "Entropy.testedDistance_correct", "Entropy.orderTest_correct", "Entropy.example_358",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -144,7 +176,8 @@ def main():
             paths.extend(mathlib_path(args.mathlib))
             build(ROOT / "mathlib", MATHLIB_MODULES,
                   ["SmallMachineRankHeight", "SmallMachineRankWaiting",
-                   "SmallMachineRankBasinGuard"], MATHLIB_THEOREMS)
+                   "SmallMachineRankBasinGuard", "SmallMachineRankOptimal",
+                   "SmallMachineRankAdvice", "SmallMachineRankMarkerTest"], MATHLIB_THEOREMS)
             modules += len(MATHLIB_MODULES)
             declarations += len(MATHLIB_THEOREMS)
         print(f"Verified {modules} modules and {declarations} declarations.")

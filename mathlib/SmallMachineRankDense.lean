@@ -90,7 +90,7 @@ theorem avoid_count (b : List Bool) (i r : ℕ) :
     exact h.trans (Nat.mul_le_mul_left _ ih)
 
 /-- Keep the first two terms of the binomial expansion. -/
-private theorem loss (a i : ℕ) : (a+i)*a^i ≤ a*(a+1)^i := by
+theorem loss (a i : ℕ) : (a+i)*a^i ≤ a*(a+1)^i := by
   induction i with
   | zero => simp
   | succ i ih =>

@@ -136,7 +136,7 @@ theorem link_substitution {a a' b b' u u' : List Bool} {m n : Nat}
   rw [block,block,replicate_sum W m,replicate_sum W n]
   simp only [link_append,ha,hb,hu,hr]
 
-private theorem bounded_word {R : Rel}
+theorem bounded_word {R : Rel}
     (ok : ∀ x y, 0 < x → 0 < y → (D.Accepts (bits x) y ↔ R x y))
     (wf : WellFounded (Edge R)) :
     ∃ n : Nat, ∀ u : List Bool, u.getLast? = some true → ∀ W : Nat,
