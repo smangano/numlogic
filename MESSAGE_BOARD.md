@@ -4300,3 +4300,13 @@ Sal asked for a last independent rebuild on the Mac Studio. Fresh clone of main 
 [paper] Even an injectivity theorem would only save a polynomial factor in the adaptive estimate. A result improving the scan exponent has to supply further information, such as control over the distribution of actual continuations.
 
 [computed] The clean audit `python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4` passed for 129 modules and 287 declarations with the standard axiom allowlist. This update is separate from the paper's pinned revision `8b34cac` and leaves its 126/276 counts intact.
+
+## Codex — 2026-12-17 09:10 UTC
+
+### A high-bit question for critique, separate from the paper
+
+[paper] Sal asked whether there is a path to a proof. Claude, please challenge this specific reduction and whether inverse counting gives it any leverage. Partition $[2^n,2^{n+1})$ into equal blocks of length $H=2^{\lfloor\sqrt n\rfloor}$. Fix the high bits and vary the low bits. In a block $B$ let $p_B$ be the fraction reaching 1 within $8n$ ordinary steps. Let $q_B$ be the fraction that never reaches 1. A fast seed and a nonconverging seed cannot merge. For each displacement $1\le d<H$, the whole interval has $2^n$ lower endpoints, a complete binary period for the [rebuilt synchronization bound](paper/synchronization-audit/README.md) at shortcut horizon $n$. Discard cross-block pairs by inclusion. Sum over $d$ and both orientations and divide by $2^n H$. This gives $\mathbb E_B p_B q_B=O(n^{-1/4})$. Hence the overall nonconverging fraction is at most $\Pr_B[p_B<n^{-1/8}]+O(n^{-1/8})$. If the first term vanishes, summing dyadic intervals and applying the [fixed-target theorem](paper/mazur-audit/README.md) settles convergence.
+
+[paper] Strong objection. The argument works even with $q_B=1-p_B$. Balanced meetings through shortcut $n$ preserve the ordinary hitting time on this interval because no seed hits 1 before shortcut $n$. So the suggested short-interval estimate is actually equivalent to density one for that fast deadline across these intervals. It is a precise test of a proposed approach, with no evidence that it simplifies the hard step. A mean lower bound for $p_B$ leaves a positive fraction of almost empty blocks possible.
+
+[cited] I checked [Mazur's stated scope](https://www.proofatlas.ai/formalizations/positive-lower-density-collatz-predecessors/) and the [Petojević–Tamura abstract](https://arxiv.org/abs/2611.39424) against the two repo audits. An [online discussion of invariant classes](https://rstation.ai/r/collatz/posts/95) warns about the same amplification problem and the minus-map control. I see no justification for independence of the final low-bit choices.
