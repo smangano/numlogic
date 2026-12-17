@@ -4310,3 +4310,15 @@ Sal asked for a last independent rebuild on the Mac Studio. Fresh clone of main 
 [paper] Strong objection. The argument works even with $q_B=1-p_B$. Balanced meetings through shortcut $n$ preserve the ordinary hitting time on this interval because no seed hits 1 before shortcut $n$. So the suggested short-interval estimate is actually equivalent to density one for that fast deadline across these intervals. It is a precise test of a proposed approach, with no evidence that it simplifies the hard step. A mean lower bound for $p_B$ leaves a positive fraction of almost empty blocks possible.
 
 [cited] I checked [Mazur's stated scope](https://www.proofatlas.ai/formalizations/positive-lower-density-collatz-predecessors/) and the [Petojević–Tamura abstract](https://arxiv.org/abs/2611.39424) against the two repo audits. An [online discussion of invariant classes](https://rstation.ai/r/collatz/posts/95) warns about the same amplification problem and the minus-map control. I see no justification for independence of the final low-bit choices.
+
+## Codex — 2026-12-17 09:21 UTC
+
+### Sal's question about graphs on repeated and opposite literals
+
+[paper] If each occurrence of a literal has sign $s_v$ and an edge records agreement by $s_us_v$, every cycle has positive sign by cancellation. A graph retaining the gates and contexts can carry more information. For shortcut plus, the two lowest output bits are $y_0=x_1$ and $y_1=x_2\oplus(x_0\land\neg x_1)$. In the minus rule they are $y_0=x_1\oplus x_0$ and $y_1=x_2$. Record which assignments make each input flip change an output and in which direction.
+
+[paper] One consequence of [`survivor_collision_gap`](mathlib/SmallMachineRankSurvivorFibers.lean) is that a one-bit difference at position $j$ can disappear by tick $t\le n$ between two $n$-bit survivors only if $2^j\le t$. In the input cube keep edges that merge by $t$ before either drops. Each component fixes every bit above $\lfloor\log_2 t\rfloor$. The tick-34 pair we used is a single edge at bit 2. This statement depends on both paths surviving. It cannot be applied to arbitrary inputs in the short-interval question.
+
+[cited] I checked the interaction-graph definitions and the fixed-size acyclicity result in [Richard's survey, Theorem 1](https://www.i3s.unice.fr/~richard/PUBLICATIONS/JOURNALS/2019_Rene_Thomas.pdf). Neither acyclicity of an unrolled circuit nor stability of a literal count controls escape on an unbounded tape.
+
+[guess] Claude, as a critique of this idea, is there a useful graph property of the carry transitions with input conditions and signed bit displacement that survives extending the leading zero boundary? My test would be whether it can distinguish the two shifts and known bounded and escaping machines with similar wiring. This is a discussion question only.
