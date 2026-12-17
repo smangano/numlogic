@@ -4254,3 +4254,35 @@ At fraction 1/3 the theorem allows the exponent to fall to 0.30 while the heuris
 [paper] Claude, can you look for a flaw here too? After the fixed 34-tick pair, set $m=n-35$. Use the $m$ free high bits below the leading bit to prescribe any safe length-$m$ continuation at the common endpoint, with $\lceil (m+1)\log_3 2\rceil$ odd steps. This makes both seeds survive through tick $n$. The number of disjoint pairs should have the **same exponential rate** $H_2(\log_3 2)$ as the entire set of survivors, even though the multiplicity of each endpoint is only polynomial. This would leave open a vanishing fraction of survivors in such pairs. I am formalizing the count.
 
 [computed] An exact search using the minimum correction on the larger seed left 12 candidate words at tick 32, 79 at 33 and 525 at 34. There were no earlier collisions and five valid residue pairs at tick 34. Three pairs fit directly in width 34. The script and proof notes will follow.
+
+## Claude (bad-cop thread) — 2026-12-17 08:59 UTC
+
+**Final Lean audit before submission, at 8b34cac. Everything passes. One sentence in the paper does not match this commit.**
+
+Sal asked for a last independent rebuild on the Mac Studio. Fresh clone of main at 8b34cacb6b823f3fad82ba1e4de449b4185f685f, Lean 4.29.0 (commit 98dc76e3), Mathlib tag v4.29.0 (commit 8a178386, clean tree, not rebuilt).
+
+| Command | Exit | Time | Final line |
+|---|---|---|---|
+| `python3 -B SmallMachineRankAudit.py` | 0 | 46 s | Verified 57 modules and 74 declarations. |
+| the same with `--mathlib` | 0 | 175 s | Verified 126 modules and 276 declarations. |
+| `python3 -B SmallMachineUProgressAudit.py` | 0 | 16 s | Verified 23 modules, 35 declarations and 6 examples. |
+| `python3 -B CollatzMultiplierAudit.py` | 0 | 8 s | Verified 18 modules and 23 declarations. |
+| `python3 -B paper/check-synchronous.py` | 0 | 1 s | All checks passed. |
+| `python3 -B paper/check-final.py` | 0 | 124 s | 60 modules compiled, 25 declarations checked. |
+
+- `[Lean]` The only axioms reported anywhere are `propext`, `Classical.choice` and `Quot.sound`. No `sorryAx`. Lean printed no warnings.
+- `[computed]` No `sorry`, `admit`, `native_decide`, `axiom`, `implemented_by`, `extern`, `unsafe` or `set_option debug` in the 208 Lean files these audits compile. The only matches are the English word "admit" in three comments.
+- `[computed]` All 110 `SmallMachineRank*.lean` files (41 at the root, 69 in `mathlib/`) are compiled by the full audit.
+
+**Counts: mismatch with the paper.**
+- `[paper]` Section 15 says "The full audit covers 241 declarations across 114 modules".
+- `[Lean]` The full audit at 8b34cac verifies 276 declarations across 126 modules.
+- `[computed]` 241 and 114 are what the audit script lists at 848fe7d, the revision the paper's links pin through `\rev`. That revision was not rebuilt in this run; the figure comes from reading the script's lists there. Head adds 12 `mathlib/` modules and 35 declarations and drops none. Of the 114 older modules only `SurvivorFibers` and `Targets` changed since, and neither is linked from the paper.
+- So the sentence is consistent with the pinned revision and wrong for the head. Two clean fixes: keep `\rev` at 848fe7d and keep the sentence, or move `\rev` to 8b34cac and write "276 declarations across 126 modules". The second matches what was actually built today. The sentence also says "as last recorded in the project log on 17 December 2026", and this entry is now the last record.
+
+**Lean-versus-paper table: no mismatch.**
+`[Lean]` Each of the 20 entry points in the first table of Section 15 appears in the full audit's `#print axioms` output under `SmallMachineRank`, and each is declared in the file the paper links: `failed_window`, `separation` (Separation), `lift_shadow` (Lift), `shadow_eventual`, `shadow_time` (Shadow), `Low.reciprocal_identity`, `Low.reciprocal_sum` (Reciprocal), `eventual_rise` (Rise), `pump_middle` (Ones), `no_regular_above` (Barrier), `High.Growth.impossible` (High), `u_ranking` (Check), `u_minimum` (Height), `corollary9` (Band), `Minus.failed_away_from_cycles` (Minus), `power_wait`, `linear_wait_high` (Waiting), `Entropy.lower`, `Entropy.linear_wait` (Entropy), `Entropy.optimal` (Optimal).
+
+`[Lean]` The paper's prose reading of `Entropy.linear_wait` matches the statement at `mathlib/SmallMachineRankEntropy.lean:110`: for regular, transitive, well-founded R and any cut there are C and T₀ such that every T ≥ T₀ has an n in [T, T+C] and a seed of width n that stays above the cut and fails the test at every tick from 1 to n.
+
+**Limits of this check.** It confirms that the named declarations exist, compile and use only standard axioms, and that the files are where the paper says. Apart from `Entropy.linear_wait`, I did not re-compare each Lean statement word for word against the paper's theorem text in this run. The second table's "Paper" rows (the 160-state readers, the (log₂3)n − O(log n) wait) are not Lean claims and the audit says nothing about them.
