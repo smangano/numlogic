@@ -20,10 +20,10 @@ variable {q : Nat} (D : DFA Bool q)
 
 /-- An empty high flank leaves the last one of the marked block
 at the leading end. A nonempty high flank must supply its own one. -/
-private def Valid (b : List Bool) : Prop :=
+def Valid (b : List Bool) : Prop :=
   b = [] ∨ b.getLast? = some true
 
-private theorem valid_tail {a b : List Bool} (h : (a ++ b).getLast? = some true) :
+theorem valid_tail {a b : List Bool} (h : (a ++ b).getLast? = some true) :
     Valid b := by
   rw [List.getLast?_append] at h
   cases hb : b.getLast? with
@@ -127,10 +127,10 @@ private theorem representatives {ι : Type}
     · exact iff_of_false h h'
     exact same _ t
 
-private def Link (u : List Bool) (s t : Fin q) : Prop :=
+def Link (u : List Bool) (s t : Fin q) : Prop :=
   ∃ v : List Bool, u.length = v.length ∧ scan D s u v = t
 
-private theorem shorten (good : List Bool → Prop) :
+theorem shorten (good : List Bool → Prop) :
     ∃ n : Nat, ∀ u, good u → ∃ v, good v ∧ v.length ≤ n ∧ Link D u = Link D v := by
   let pairs := (List.finRange q).flatMap fun s => (List.finRange q).map fun t => (s,t)
   obtain ⟨n,small⟩ := representatives (fun p u => Link D u p.1 p.2) pairs good
@@ -143,7 +143,7 @@ private theorem shorten (good : List Bool → Prop) :
   exact same (s,t) (List.mem_flatMap.mpr ⟨s,List.mem_finRange _,
     List.mem_map.mpr ⟨t,List.mem_finRange _,rfl⟩⟩)
 
-private theorem link_append (u w : List Bool) (s t : Fin q) :
+theorem link_append (u w : List Bool) (s t : Fin q) :
     Link D (u ++ w) s t ↔ ∃ z, Link D u s z ∧ Link D w z t := by
   constructor
   · rintro ⟨v,e,h⟩

@@ -30,6 +30,7 @@ SmallMachineRankZeros SmallMachineRankMinusLift SmallMachineRankMinusRise
 SmallMachineRankMinusBarrier SmallMachineRankMinusHigh SmallMachineRankMinus
 SmallMachineRankMarker SmallMachineRankFlank SmallMachineRankExposure SmallMachineRankShift
 SmallMachineRankHighFlank SmallMachineRankHighWait
+SmallMachineRankRepeat SmallMachineRankGuard SmallMachineRankTail
 """.split()
 MATHLIB_MODULES = """
 SmallMachineRankOrdinal SmallMachineRankHeight
@@ -50,10 +51,16 @@ THEOREMS = [
     "Minus.failed_window", "Minus.return_bound", "Minus.failed_away_from_cycles",
     "Low.flanks", "Low.seed_width", "Low.exposure", "Low.many_odds", "Low.shift",
     "High.flank_bound", "High.linear_wait",
+    "lift_shadow", "shadow_eventual", "shadow_time", "pump_middle", "High.Growth.impossible",
+    "expandable_ones", "Low.period_pos", "Low.repeat_table",
+    "Low.Guard.exclusion", "Low.Guard.exclusion_of_link", "Low.Guard.bounded_exclusion",
+    "Low.Guard.universal_guard", "Low.Guard.minimal_ideal", "Low.Guard.guarded_flanks",
+    "Low.tail_affine", "Low.tail_error_sharp", "Low.tail_error_bounds",
+    "Low.tail_after_one", "Low.tail_bins",
 ]
 MATHLIB_THEOREMS = [
     "u_minimum", "collatz_minimum_bound", "u_seed_bound", "collatz_seed_bound",
-    "Low.prefixes", "Low.reciprocal_step", "Low.reciprocal_sum", "Low.small_counts",
+    "Low.prefixes", "Low.reciprocal_step", "Low.reciprocal_identity", "Low.reciprocal_sum", "Low.small_counts",
     "Low.exceptions", "Low.scales", "Low.spacing", "Low.stretch",
     "Low.power_wait", "Low.regular_power_wait",
     "arithmetic_step", "linear_wait_high", "power_wait",
@@ -117,7 +124,8 @@ def main():
 
         build(ROOT, MODULES, ["SmallMachineRankWait", "SmallMachineRankMinus",
                               "SmallMachineRankFlank", "SmallMachineRankExposure",
-                              "SmallMachineRankHighWait"], THEOREMS)
+                              "SmallMachineRankHighWait", "SmallMachineRankRepeat",
+                              "SmallMachineRankGuard", "SmallMachineRankTail"], THEOREMS)
         modules, declarations = len(MODULES), len(THEOREMS)
         if args.mathlib is not None:
             paths.extend(mathlib_path(args.mathlib))

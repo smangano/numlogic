@@ -41,13 +41,18 @@ theorem reciprocal_step {c : ℕ} (hc : 0 < c) (t : ℕ) :
     field_simp
     linarith
 
-theorem reciprocal_sum {c : ℕ} (hc : 0 < c) (T : ℕ) :
-    ∑ t ∈ range T, inverseGain c t < 4 * (c : ℚ) - 1 := by
+theorem reciprocal_identity {c : ℕ} (hc : 0 < c) (T : ℕ) :
+    ∑ t ∈ range T, inverseGain c t = 4 * (c : ℚ) - 1 - credit c T := by
   simp_rw [← reciprocal_step hc]
   rw [sum_range_sub']
+  have start : credit c 0 = 4 * (c : ℚ) - 1 := by simp [credit,inverseGain,mag,Nat.repeat,odds]
+  rw [start]
+
+theorem reciprocal_sum {c : ℕ} (hc : 0 < c) (T : ℕ) :
+    ∑ t ∈ range T, inverseGain c t < 4 * (c : ℚ) - 1 := by
+  rw [reciprocal_identity hc]
   have m : (1 : ℚ) ≤ mag c T := by exact_mod_cast mag_pos hc T
   have pos : 0 < credit c T := mul_pos (by linarith) (by unfold inverseGain; exact div_pos (by positivity) (by positivity))
-  have start : credit c 0 = 4 * (c : ℚ) - 1 := by simp [credit,inverseGain,mag,Nat.repeat,odds]
   linarith
 
 /-- Replace the exceptional ticks by their odd counts. Any number of

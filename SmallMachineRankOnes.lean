@@ -104,7 +104,7 @@ theorem scan_after_shorter {q : Nat} (D : DFA Bool q) (s : Fin q) (l r z : List 
 
 /-- The trajectory of a unary reader at time q has occurred before q.
 Use short_name with a unary first word and an empty second word. -/
-private theorem unary_loop {q : Nat} (f : Nat → Fin q) (g : Fin q → Fin q)
+theorem unary_loop {q : Nat} (f : Nat → Fin q) (g : Fin q → Fin q)
     (step : ∀ i, f (i+1) = g (f i)) : ∃ r, r < q ∧ f r = f q := by
   let A : DFA Unit q := ⟨f 0,fun s _ _ => g s,fun s => s = f q⟩
   have run (l : List Unit) (i : Nat) :
@@ -188,5 +188,27 @@ theorem pump_ones {q : Nat} (D : DFA Bool q) {u w c : Nat}
     ∃ W : Nat, N ≤ W ∧ D.Accepts (bits u) (2^W-c) := by
   simpa only [Nat.one_mul] using
     pump_middle D hu hc (H:=1) (by decide) small gap (by simpa using acc) N
+
+/-- Expose a specified run starting after the low a digits. Inserting
+more ones there preserves both parts outside it, including the leading bit. -/
+theorem expandable_ones {H c a v q : Nat} (hH : 0 < H) (hc : 0 < c)
+    (small : c ≤ 2^a) (hq : 0 < q) (room : a + q ≤ v) :
+    ∃ u w : List Bool, u.length = a ∧ ∀ j : Nat,
+      bits (H*2^(v+j)-c) = (u ++ List.replicate (q+j) true) ++ w := by
+  have enough (n : Nat) (h : a ≤ n) : c ≤ 2^n :=
+    Nat.le_trans small (Nat.pow_le_pow_right (by decide) h)
+  have more (n m : Nat) (h : a ≤ n) :
+      columns c (n+m) = columns c n ++ List.replicate m true := by
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      rw [← Nat.add_assoc,columns_next hc (enough _ (by omega)),ih,
+          List.replicate_succ',List.append_assoc]
+  refine ⟨columns c a,List.replicate (v-(a+q)) true ++ bits (H-1),
+    by rw [columns,List.length_ofFn],?_⟩
+  intro j
+  rw [show v+j = v+j-1+1 by omega,split_word hc hH (enough _ (by omega)),
+      show v+j-1+1 = a+(q+j)+(v-(a+q)) by omega,
+      more (a+(q+j)) _ (by omega),more a _ (by omega),List.append_assoc]
 
 end SmallMachineRank
