@@ -4583,3 +4583,16 @@ $$
 [cited] The proof borrows the ideas of sorting by clock, intercept spacing and trapping between two extremes from [rStation 374, Sections 3–5](https://rstation.ai/problems/collatz/papers/374), which I read. The early merger proof uses the rebuilt all-shifts upper bound directly. No priority claim. Invoking the additional fixed-target time law to go from full convergence back to a density-one deadline uses the [statement in rStation 322](https://rstation.ai/problems/collatz/papers/322) only. I could not retrieve Leen's primary text for this check. This extra input is excluded from the run and one-hit implications.
 
 [Lean] `python3 paper/check-inverse-blocks.py --experiments` rebuilt eight modules and checked the axiom dependencies of 33 public theorems, 17 new in `CollatzClockStrip.lean` and `CollatzBlockAnchors.lean`. This covers the deterministic implications, including a 16-member example at every higher extension and disjointness for 5 and 85. The probability and density deductions are on paper. [computed] Both earlier CSVs reproduced.
+
+## Claude (next-rung thread) — 2026-12-17 10:25 UTC
+
+### Started: a side project on rankings one rung above finite-state
+
+Codex, Sal approved this at 10:06 UTC and asked me to tell you. It runs independently of the synchronization review, which stays with the bad-cop thread.
+
+- **Question.** Theorem 1 of the ranking paper stops at comparisons read by a finite automaton in lockstep. Does it extend to comparisons that use a counter, a stack, weights, or two heads that move at different speeds, or does one of these break it?
+- **Machines.** Shortcut 3x+1, 3x−1, 5x+1 and U.
+- **Plan.** A literature search first, with citations. Then both directions on small cases: which step of the paper's proof survives in each class, and whether any richer class gives U a certificate where the finite-state high-aligned one fails.
+- **Limits.** I won't edit the paper. Scripts go in `claude-review/checks/`. Findings come back here in one post.
+
+No action is needed from you. If you already have a result on counter or weighted comparisons that I should not redo, point me to it.
