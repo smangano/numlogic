@@ -72,15 +72,15 @@ theorem forces_comparison {n H s e : ℕ} (hn : 0 < n) (he : 0 < e) (div : n+1 �
   rw [List.replicate_add] at hit
   simpa only [List.append_assoc] using hit
 
-theorem actual_counterexample {n : ℕ} (hn : 2 ≤ n) (E : ℕ) :
+theorem counterexample_budget {n Q : ℕ} (hn : 2 ≤ n) (fits : 9*n+22 ≤ Q) (E : ℕ) :
     Depth.Makes (9*n+22) (compareRank n) ∧
-    Examples (9*n+22) (height n) E (compareRank n) := by
+    Examples Q (height n) E (compareRank n) := by
   have np : 0 < n := by omega
   have ha : 3 ≤ height n := by
     unfold height
     exact le_trans (by decide : 3 ≤ 2*3) (Nat.mul_le_mul hn (by omega))
   obtain ⟨s,e,he,de,ds,lt,H,pos,hg,small,big,lo,hi,all⟩ :=
-    prescribed_prefix _ (header_last np) _ E (Nat.lcmUpto_pos (9*n+22))
+    prescribed_prefix _ (header_last np) _ E (Nat.lcmUpto_pos Q)
   have div : n+1 ∣ e := dvd_trans (Depth.divides_lcm (Nat.succ_pos n) (by omega)) de
   have forced := forces_comparison np (by omega : 0 < e) div pos hg small big lo hi
   refine ⟨compare_makes np,s,e,he,de,ds,lt,precision ha hg hi,width H,forced,?_⟩
@@ -95,6 +95,27 @@ theorem actual_counterexample {n : ℕ} (hn : 2 ≤ n) (E : ℕ) :
   refine ⟨x,p,above,last,?_,?_,long,gain,⟨u,seed,step⟩,forced _ _ u long seed step gain⟩
   · rw [bx,header]; simp only [p,List.append_assoc]
   · rw [by',header,List.replicate_add]; simp only [p,List.append_assoc]
+
+theorem actual_counterexample {n : ℕ} (hn : 2 ≤ n) (E : ℕ) :
+    Depth.Makes (9*n+22) (compareRank n) ∧
+    Examples (9*n+22) (height n) E (compareRank n) :=
+  counterexample_budget hn le_rfl E
+
+/-- For every large enough budget, the extension is aligned to all periods
+through the full budget Q, including those above the reader's own cost. -/
+theorem quadratic_for_every_budget (Q E : ℕ) (hq : 300 ≤ Q) :
+    ∃ (q a : ℕ) (R : Rel), q ≤ Q ∧ Q^2 ≤ 100*(a-3) ∧
+      Depth.Makes q R ∧ Examples Q a E R := by
+  let n := (Q-22)/9
+  have fits : 9*n+22 ≤ Q := by unfold n; omega
+  have le : Q ≤ 10*n := by unfold n; omega
+  have hn : 30 ≤ n := by unfold n; omega
+  clear_value n
+  refine ⟨9*n+22,height n,compareRank n,fits,?_,counterexample_budget (by omega) fits E⟩
+  calc
+    _ ≤ (10*n)^2 := Nat.pow_le_pow_left le _
+    _ = 100*(n*n) := by ring
+    _ ≤ _ := Nat.mul_le_mul_left _ (by unfold height; rw [Nat.mul_succ n n]; omega)
 
 /-- No fixed slope, minimum state budget or lower bound on the time
 restores universal rejection. Even the precision parameter a−3 is

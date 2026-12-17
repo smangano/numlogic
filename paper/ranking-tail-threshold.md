@@ -71,7 +71,9 @@ python3 -B paper/check-tail-counter.py
 
 The arithmetic of two cycle lengths is classical. See also [To on unary automata and arithmetic progressions](https://arxiv.org/abs/0812.1291). The key feature here is how the two heads verify a quadratic length while the ranking still has chains of at most two edges. We make no priority claim.
 
-## What remains for Collatz
+## Extension to actual Collatz orbits
+
+**Update.** [A second construction](ranking-orbit-threshold.md) now realizes the quadratic obstruction on actual orbits. It puts a marker before the blocks and uses a reader with $9n+22$ states. Its equivalence and size bound are verified in Lean. The discussion below explains why the original example needed modification.
 
 The [orbit construction](heads434/SyncWitness.lean) produces special shared words. In fact, its seed is $2^s u-1$ with $3^s>2^{s+2e}$, hence $s>2e$. Its low end starts with at least $s$ ones. The specific word $W^n$ above starts with just $n$ ones before the first zero. The example therefore does not directly realize those orbit pairs.
 

@@ -217,7 +217,7 @@ private lemma window {u m H J h k n : ℕ}
 
 /-- The divisibility identity accounts for all the low bits of the
 endpoint, including the additive constant of the odd rule. -/
-lemma exact_end {u m H J k n z c : ℕ}
+private lemma exact_end {u m H J k n z c : ℕ}
     (hz : z = k+u*(m+1)) (eq : k*n+1 = (m+1)*(H+1)*J)
     (seed : u*(m*n) = H*J+c+1) :
     z*(m*n)-1 = (m+1)*((H*(m+1)+m)*J+c) := by
