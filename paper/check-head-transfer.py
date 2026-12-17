@@ -4,7 +4,9 @@ Run python3 paper/check-head-transfer.py to fetch the external sources,
 Mathlib cache and build products in a temporary directory. To reuse a
 clean checkout, supply --arctic PATH. With --arctic PATH --offline the
 existing external build is trusted and no clone or Lake build is run.
-In both modes all local dependencies and transfer modules are built afresh.
+With --finite-cover only the common-miss proof and its local dependencies
+are built. This needs Mathlib alone and excludes the Arctic library path.
+All selected local modules are built afresh.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
@@ -21,9 +23,29 @@ TRANSFER = ROOT / "paper/heads434"
 URL = "https://github.com/harappa/collatz-arctic-interpretation-barriers.git"
 REV = "de961be6671b2084ae0189a3572b674c60788456"
 TOOLCHAIN = "leanprover/lean4:v4.34.1"
+MATHLIB_REV = "d13f23b723b8a846827a245b89c10fc7d3f11612"
 UPSTREAM = ["CollatzProof.Arctic.Paper3", "CollatzProof.Arctic.CoreGoodPoint"]
 DECLS = ["Collatz.Arctic.Paper.paper_cor_B_4", "Collatz.Arctic.Paper.paper_thm_B_8"]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def prepare_mathlib(arctic, tmp, env, offline):
+    if arctic is None:
+        path = tmp / "mathlib"
+        subprocess.run(["git", "clone", "--depth", "1", "--branch", "v4.34.1",
+                        "https://github.com/leanprover-community/mathlib4.git", path], check=True)
+        packages = path / ".lake/packages"
+    else:
+        packages = arctic.resolve() / ".lake/packages"
+        path = packages / "mathlib"
+    rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=path, text=True).strip()
+    if rev != MATHLIB_REV or subprocess.check_output(["git", "status", "--porcelain"], cwd=path):
+        raise RuntimeError(f"Expected a clean checkout of Mathlib {MATHLIB_REV} in {path}")
+    if not offline:
+        subprocess.run(["lake", "exe", "cache", "get"], cwd=path if arctic is None else arctic,
+                       env=env, check=True)
+    print(f"{TOOLCHAIN}, Mathlib {rev}, no Arctic imports", flush=True)
+    return [path / ".lake/build/lib/lean", *sorted(packages.glob("*/.lake/build/lib/lean"))]
 
 
 def prepare(path, tmp, env, offline):
@@ -70,7 +92,7 @@ def public_theorems(source):
             yield ".".join([s for s in stack if s] + [decl[1]])
 
 
-def build(tmp, env, jobs):
+def build(tmp, env, jobs, finite_cover=False):
     graph = TopologicalSorter()
     targets = {p.stem for p in TRANSFER.glob("*.lean")}
     copied = set()
@@ -93,8 +115,9 @@ def build(tmp, env, jobs):
                 deps.append(dep)
         graph.add(mod, *deps)
 
-    for mod in sorted(targets):
+    for mod in (["FiniteCover", "SyncCover"] if finite_cover else sorted(targets)):
         add(mod)
+    targets.intersection_update(copied)
     if not targets or not names:
         raise RuntimeError(f"No transfer theorems found in {TRANSFER}")
 
@@ -122,9 +145,10 @@ def build(tmp, env, jobs):
     return sorted(targets), names
 
 
-def audit(tmp, env, targets, names):
-    expected = [*DECLS, *names]
-    source = "".join(f"import {m}\n" for m in [*UPSTREAM, *targets])
+def audit(tmp, env, targets, names, finite_cover=False):
+    expected = names if finite_cover else [*DECLS, *names]
+    modules = targets if finite_cover else [*UPSTREAM, *targets]
+    source = "".join(f"import {m}\n" for m in modules)
     source += "".join(f"#print axioms {d}\n" for d in expected)
     (tmp / "Audit.lean").write_text(source)
     run = subprocess.run(["lean", "-DwarningAsError=true", "Audit.lean"], cwd=tmp, env=env,
@@ -145,13 +169,14 @@ def audit(tmp, env, targets, names):
         rest = rest[entry.end():].lstrip()
     if rest:
         raise RuntimeError(f"Unexpected trailing Lean output: {rest}")
-    print(f"Checked {len(names)} public transfer theorems and {len(DECLS)} upstream theorems.")
+    print(f"Checked {len(names)} public local theorems and {len(expected)-len(names)} upstream theorems.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--arctic", type=Path, help="existing clean checkout at the pinned revision")
     parser.add_argument("--offline", action="store_true", help="reuse already built upstream oleans")
+    parser.add_argument("--finite-cover", action="store_true", help="check the finite-cover results using Mathlib alone")
     parser.add_argument("--jobs", type=int, default=3, help="parallel local Lean processes (default 3)")
     args = parser.parse_args()
     if args.offline and not args.arctic:
@@ -162,7 +187,8 @@ if __name__ == "__main__":
         tmp = Path(folder)
         env = dict(os.environ, ELAN_TOOLCHAIN=TOOLCHAIN)
         env.pop("LEAN_PATH", None)
-        libraries = prepare(args.arctic, tmp, env, args.offline)
+        setup = prepare_mathlib if args.finite_cover else prepare
+        libraries = setup(args.arctic, tmp, env, args.offline)
         env["LEAN_PATH"] = os.pathsep.join(map(str, [tmp, *libraries]))
         env["LEAN_NUM_THREADS"] = "2"
-        audit(tmp, env, *build(tmp, env, args.jobs))
+        audit(tmp, env, *build(tmp, env, args.jobs, args.finite_cover), args.finite_cover)
