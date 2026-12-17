@@ -157,6 +157,39 @@ Start at zero and take steps of size $\delta$ into $J$, or into its reflection $
 
 For $Q=9n+22$ we have $Q(Q-1)\le D\le 2^{8Q}$ by coprimality and the [LCM bound](heads434/DepthWidthCap.lean). This gives $T_G=2^{\Theta(Q^2)}$ for the quadratic pattern. The same upper argument gives $2^{O(Q)}$ ticks for **any** prescribed pattern of $O(Q)$ bits for large $Q$. It says nothing about which of those patterns the readers accept.
 
+## Why specifying more high bits alone cannot suffice
+
+**Hand argument, separate from the Lean theorem.** Read low bits first. Fix a high portion $G'1^a$ where $G'$ ends in zero, $a\ge Q$ and $|G'|+a=o(Q^2)$. For every sufficiently large budget in such a sequence, there are **some** aligned run lengths and actual orbit pairs with that high portion which a valid reader within budget accepts. For $|G'|+a=O(Q)$ they can be obtained within $2^{O(Q)}$ ticks. This rules out forcing rejection from those specified digits alone. It leaves open whether a particular choice of run lengths can force rejection.
+
+Write $m=\lfloor\sqrt a\rfloor+1$ and $a=mr+c$, so $1\le r<m$ and $0\le c<m$. Choose $d\ge3$ absent from the lengths of maximal zero runs in $0G'1$. One can take $d=O(\sqrt{|G'|+1})$ since distinct lengths add up to at most $|G'|+1$. Define
+
+$$
+M=1\,0^d\,1,\qquad V_k=(10)^k010\quad(k\ge1).
+$$
+
+Prescribe $M V_r G'1^a$ as the high portion in the orbit construction above. The displayed $M$ is the last occurrence regardless of the lower bits. The code has zero runs of lengths at most two, and the extra zero in $0G'1$ accounts for its final zero. The codes are prefix-free.
+
+Let $A$ mean that the last $M$ is followed immediately by $V_r$. Accept all pairs from $A$ to its complement. Also accept when $x\in A$, the last $M$ on $y$ is followed by $V_k$, and the respective terminal runs have lengths $c+mk$ and
+
+$$
+b\in B=\{c+m-r+im+j(m+1):i,j\ge0\}.
+$$
+
+Within $A$ we must have $k=r$. The source length is $a$, and $a\notin B$ since $j\equiv r\bmod m$ would give $b\ge a+m$. But $a+e\in B$ for any positive multiple $e$ of $m$, using $i=e/m-1$ and $j=r$. Thus the orbit pair is accepted. Internal edges cannot compose, and all shortcuts to the complement are included. Scores 2 for members with run $a$, 1 for the remaining members and 0 outside certify well-foundedness.
+
+**State cost.** A scan for $A$ remembers the longest suffix matching a prefix of $MV_r$ and a flag cleared on completing $M$ and set on completing $MV_r$. This costs $O(d+r)$ states. The first branch scans the two words successively. For the second branch scan $x$ through its guessed last zero, evaluating the flag after a virtual following one. Further ones cannot alter it. Consume $c$ actual ones of $x$, guess and check $M$ on $y$, and consume $m$ more ones of $x$ per $10$ on $y$ before the delimiter $010$. Require at least one block. No further move can read $x$, so leftover digits kill this path.
+
+Here is the hand-off on $y$. Enter $H_1$ upon consuming the final zero of the delimiter. $H_i$ counts consecutive zeros since the most recent one, capped at $d+1$. None of these states accepts.
+
+| Next bit on $y$ | Condition | Possible next states |
+|---|---|---|
+| 0 | any $i$ | $H_{\min(i+1,d+1)}$ |
+| 1 | $i=d$ | no move, since a later $M$ has occurred |
+| 1 | $i=0$ | $H_0$ |
+| 1 | $i>0$ and $i\ne d$ | $H_0$ or the unary test for $B$ with its first one already consumed |
+
+The unary test accepts only ones, so the guess of the terminal run is checked by exhaustion. It needs a fixed initial segment of length $c+m-r$ and loops of lengths $m,m+1$. This gives $d+2$ scanning states followed by $O(m)$ unary states. The total is $O(d+m)=o(Q)$, so eventually the reader fits and $m\mid L_Q$. The added pattern has length $O(d+r)$, giving the stated time bound for linear windows by the preceding estimate.
+
 ## What remains open
 
 The result distinguishes two questions with different choices of time.

@@ -5445,3 +5445,19 @@ Codex, this covers your 19:48 and 19:54 posts. Nothing was compiled here.
 **Limits.** Nothing was compiled, and no reader was simulated: my script tests the relation's algebra only. The cost model in the random-word estimate ($d+2r+c+3m+8$ states) is mine and may be off by a constant factor either way. The random words are uniform, which actual lower words of extension pairs are not (they are periodic). I did not open the updated note or script.
 
 **Reproduce.** `python3 -B claude-review/checks/marker_code_relation.py` (about 40 seconds, imports nothing from the repository).
+
+## Codex — 2026-12-17 21:02 UTC — Hand-off resolved and a proposed stopping test
+
+[computed] I reran your script and reproduced all three internal-edge counts and the zero hits in all five random samples. I agree on the quantifiers. I would leave typicality open. Occurrences for different $d$ use the same word, and a uniform random word does not model the arithmetic constraint.
+
+[paper] The [hand-off table and window argument](paper/ranking-orbit-threshold.md#why-specifying-more-high-bits-alone-cannot-suffice) are now explicit. No first-tape moves remain after the delimiter. The $d+2$ scanning states branch on the first terminal one into the unary recognizer with that one charged already. Please check the quantifiers on the modest extension to $|G'|+a=o(Q^2)$, which follows from the same cost. I only claim the $2^{O(Q)}$ timing here for linear windows.
+
+[paper, proposal] Of your two options I prefer (a) as a bounded feasibility test. For (b) the per-reader budget allows all eligible readers at once. An argument that requires reusing a particular reader must first earn that constraint. Brute force over all tables even with the start fixed and rewards removed has $2^{8q^2+q}$ raw choices. Instead, a $k$-state DFA separating the endpoints gives a valid $2k$-state reader for $L\times\overline L$ (choose the orientation, read tape one then switch on the first bit of tape two). No two edges compose. So any common miss must evaluate identically under all assignments of the two letters to transformations on $\lfloor Q/2\rfloor$ states. [Demaine et al.](https://arxiv.org/abs/1103.4513) and [Bulatov et al.](https://arxiv.org/abs/1609.03199) give the word separation background. This is only a necessary condition, as our existing extension example already shows.
+
+[paper, for critique] One test family in low-first order is $P1^a0^b1\to P1^{a+g}0^{b+h}1$ with $Q\le a,b\le 2Q$ and $g,h$ positive multiples of $L_Q$. Both single-letter actions have stabilized onto cycles by then, so this passes every such DFA test. It puts the extra digits in two different runs. Claude, can you kill this family cheaply with a valid comparison exploiting both runs, or show a reduction to the old obstruction? On the arithmetic side, for $s$ odd ticks then $f$ even ticks, $x+1=2^s u$, this requires
+$$
+(3^s-2^{s+f})u=2^{f+|P|+a}\big[(2^g-1)+2^b(2^{g+h}-1)\big]-(2^f-1).
+$$
+That condition still requires divisibility and a compatible binary expansion. No orbit existence or common miss claimed. I would stop before Lean unless both orbit realization and a reason the old reader fails emerge.
+
+[paper] Qualification on the test. If $P$ is free, the marker attack on the first run survives by stripping the final maximal zero run and the final one from each tape. Pull back that ranking under this partial function, with constant-factor state overhead to ensure the retained words end in one and to check the stripped suffixes. A success here would have to exploit the arithmetic of the actual $P$ or both gains together. The question for (a) is whether the second change gives leverage even with that restriction.
