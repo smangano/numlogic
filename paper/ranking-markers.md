@@ -235,10 +235,17 @@ $$
 This uses the ratio $\ln 2/\ln 3$. A bound for rational approximations
 to $\ln 3$ alone would not suffice. The displayed inequality also follows
 directly from [Bondareva, Luchin and Salikhov, Theorem 1, p. 18](https://www.mathnet.ru/eng/cheb619)
-by taking coefficients $(d_C,-s_C,0)$ in their linear form in
-$\ln 2,\ln 3,1$. Their exponent $4.116201$ for sufficiently large
-coefficient height leaves slack at $4.117$. The finitely many smaller
-heights can be covered by decreasing $c>0$.
+in the full text. For integer $h_1,h_2,h_0$ with $H=\max(|h_1|,|h_2|)$
+sufficiently large, their Theorem 1 gives
+
+$$
+ |h_1\ln 2+h_2\ln 3+h_0|>H^{-4.116201}.
+$$
+
+Take $(h_1,h_2,h_0)=(d_C,-s_C,0)$ so $H=d_C$. Their Corollary 1
+concerns $\ln 3$ alone. We use the stronger theorem. The finitely many
+smaller heights can be covered by decreasing $c>0$ since $2^d\ne3^s$
+for $d>0$. We use no explicit all-height value for $c$.
 
 Choose $0\le j\le m$. Of the cycles contained in $[1,2^m)$, those with
 minimum below $2^j$ number at most $P_j=O(2^{hj})$ by disjointness.
@@ -263,6 +270,16 @@ Taking $j=0$ already gives exponent $h\rho/(1+\rho)\simeq0.76430856$.
 Balancing the two terms at $j=\lfloor h\rho m/(1+h\rho)\rfloor$ gives
 exponent $\eta=h^2\rho/(1+h\rho)$. The first-entry marks at $k=2$
 contribute at most $2^{m/2}$, so the same bound applies to failures.
+
+For comparison, the bound $\eta(\rho)=h^2\rho/(1+h\rho)$ remains strictly
+below $h$ even using the older estimates. The last two rows use
+[Waldschmidt's account of Rhin, end of §9](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/LIL.pdf#page=106).
+
+| Logarithm estimate | $\rho$ | Upper exponent $\eta(\rho)$ |
+|---|---:|---:|
+| Fan, Queffélec and Queffélec, Theorem 2.1 | 4.117 | 0.75652 |
+| Rhin, sufficiently large heights | 7.616 | 0.83460 |
+| Rhin, explicit bound | 13.3 | 0.88028 |
 
 ## 3. The exact infimum for linear-space orders
 
@@ -294,7 +311,9 @@ The [specialization to cycle maxima](../mathlib/SmallMachineRankCycleMaximum.lea
 includes the additive $B$ for cycles visiting the cutoff interval.
 There is no computational hypothesis for this lower bound. Conversely the
 construction in Section 1 gives $e_B(\prec_k)\le\max(\gamma,1/k)$ for
-every fixed $k\ge2$. Therefore
+every fixed $k\ge2$. The exponent counts exceptions. It gives no
+estimate for the work needed to find a mark or the length of a proof
+controlling those marks. With this limitation, the two inequalities give
 
 $$
  \boxed{\displaystyle

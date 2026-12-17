@@ -39,7 +39,9 @@ $$
 Consequently the **minimum** over these comparisons of
 $\limsup_{n\to\infty} n^{-1}\log_2(1+F_{\prec,B}(n))$ is $h$. Some orders do worse. The empty comparison at cutoff zero has exponent 1. A bounded band is necessary. A four-state reader putting odd widths below even widths sees a drop from every even width within two ticks. Halving loses a bit, and two successive odd ticks more than double the input. [Lean also checks](../mathlib/SmallMachineRankAdvice.lean) why switching between the two opposite orders according to the current width is unsound. Their union would put 3 below 4 and 4 below 3.
 
-This sharpens the [Boolean exhaustion count](boolean-exhaustion.md#4-literal-boolean-reasoning-at-a-fixed-width). The same entropy now bounds every order in the specified class. The count does not bound the size of an arbitrary proof of Collatz. It also addresses a different question from the [longest wait for a single seed](low-linear-wait.md).
+**The benchmark is classical.** [Terras, Theorem 1.17 and equation (12)](https://matwbn.icm.edu.pl/ksiazki/aa/aa30/aa3034.pdf#page=4) gives the binomial-tail argument for numerical stopping. [Everett](https://www.sciencedirect.com/science/article/pii/0001870877900871) independently proved density one for finite stopping time. [Lagarias, Theorem D, equations (2.17)–(2.18)](https://web.williams.edu/Mathematics/sjmiller/public_html/355Sp24/addcomments/Lagarias_3x%2B1AndItsGeneralizations.pdf#page=7) gives the bound $2^{-(1-h)k}$ on the natural density with stopping time above $k$. That density first takes the input range to infinity at fixed $k$. Our finite upper estimate uses the same threshold with the clock equal to the width, and accounts for the additive error directly.
+
+The key extension beyond the [Boolean exhaustion count](boolean-exhaustion.md#4-literal-boolean-reasoning-at-a-fixed-width) is the matching lower bound for **every** fixed comparison in the class. The count does not bound the size of an arbitrary proof of Collatz. It also addresses a different question from the [longest wait for a single seed](low-linear-wait.md).
 
 ## 2. Why this entropy?
 
@@ -280,6 +282,25 @@ There are $2^s$ different choices. For a fixed time of the missed step, its star
 For the second statement, failure at one step implies no numerical drop through $n$ ticks, giving the upper bound. Conversely prescribe ten odd ticks followed by any critical prefix-safe word of length $m$, then set bit $m+10$ to 1. This gives width $n=m+11$. The opening factor $(3/2)^{10}>8$ pays even for three final halvings. No iterate falls below the start through $n+2$, covering the windows of both the seed and its successor. The seed's own rank is $(x,0)$ and the successor cannot beat it. Counting the middle words gives the matching lower exponent.
 
 ### What happens over a full width of ticks?
+
+**An exact stopping-time test (written argument).** Let $w$ denote binary width. For $x>B$ of width $n$, the lookahead order fails through tick $n$ exactly when
+
+$$
+ T^i x\ge x \qquad (1\le i\le n+w(T^n x)).
+$$
+
+Indeed, a failure forces $L(x)=(x,0)$ by the immediate-drop lemma. Thus a later window ranks lower precisely when it sees a value strictly below $x$. The right endpoints $j+w(T^j x)$ are nondecreasing because a tick loses at most one bit. The windows for $0\le j\le n$ cover every tick through the last endpoint. Conversely, if all values through that endpoint are at least $x$, the cutoff and all comparisons pass the failure test.
+
+This suggests a focused statistic. Among the seeds with no numerical drop by $n$, what fraction also survive to this last endpoint? At cutoff 1 the [exact check](check-lookahead-clock.py) gives the following counts for the plus map.
+
+| Width | No drop by $n$ | No drop by $2n$ | No drop by last endpoint |
+|---:|---:|---:|---:|
+| 8 | 10 | 6 | 5 |
+| 12 | 114 | 34 | 29 |
+| 16 | 1,056 | 313 | 248 |
+| 20 | 13,680 | 2,944 | 2,354 |
+
+An exponential upper bound $O(2^{-\delta n})$ on the fraction for a fixed $\delta>0$ would give a strict improvement on $h$. These small samples do not distinguish exponential from polynomial decay. The script checks the identity against direct rank comparisons for both signs through width 12 and enumerates both signs through width 20.
 
 [Lean proves](../mathlib/SmallMachineRankLookahead.lean) that if the lookahead order still fails after $n$ ticks, there is **no numerical drop for $2n$ ticks**. Otherwise a first drop within $n$ already works, or $T^n x\ge x$ has width at least $n$ and can see the later drop itself. In particular
 
