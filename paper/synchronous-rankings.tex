@@ -14,7 +14,7 @@
 \newcommand{\muted}[1]{{\special{color push rgb 0.26 0.34 0.38}#1\special{color pop}}}
 \newcommand{\linecolor}[1]{{\special{color push rgb 0.71 0.795 0.80}#1\special{color pop}}}
 \newcommand{\repo}{https://github.com/smangano/numlogic}
-\newcommand{\rev}{25825f9be14706542deb242df7e66f729981a3e3}
+\newcommand{\rev}{d63f49f773a46fe1d885d8f497ff70cfadb1062d}
 \newcommand{\site}[2]{\href{#1}{\blue{#2}}}
 \newcommand{\proofsrc}[2]{\site{\repo/blob/\rev/SmallMachineRank#1.lean}{#2}}
 \newcommand{\citep}[1]{\hyperlink{bib#1}{\blue{[#1]}}}
@@ -62,13 +62,11 @@
 \vspace{6pt}
 
 \heading{Abstract}
-Can a finite automaton compare two binary integers well enough to certify
-that every orbit reaches 1? For shortcut Collatz we prove that every
-transitive, well-founded comparison recognized in this way fails for
-arbitrarily many consecutive steps. The entire segment can be required
-to stay above any prescribed cutoff. The proof combines a loop in the
-automaton with the arithmetic of negative Collatz orbits. Changing a
-single carry transition gives a map that admits such a proof, with
+For every transitive, well-founded finite-state comparison of binary
+integers, shortcut Collatz has arbitrarily long segments above any
+cutoff on which no iterate ranks below the seed. The proof combines
+an automaton loop with the arithmetic of negative Collatz orbits.
+Changing one carry transition gives a map admitting a one-step ranking of
 minimum ordinal height $\omega+\omega$ when bits of equal place value
 are aligned. For arbitrarily large $n$-bit seeds, a $q$-state
 comparison for Collatz can miss a decrease for at least $n^{1/E}$
@@ -90,13 +88,15 @@ any integers $B\ge 1$ and $r\ge 1$, some positive integer $x$ satisfies
  \boxed{\quad T^i(x)>B\quad(0\le i\le r),\qquad
              T^d(x)\not\prec x\quad(1\le d\le r).\quad}
 \]
-One may choose a different waiting time on each input. Even so, no
-uniform bound suffices. Incomparability counts as failure. The seed may
-depend on the order, the cutoff and the horizon.
+A drop from the previous iterate need not be a drop below the seed.
+Incomparability with the seed counts as failure.
 
-\heading{A comparison with a neighboring rule}
-The alternative five-state map $U$ of Section 5 and $T$ differ in one
-entry of a binary scanning machine. The table summarizes the results.
+Ordinary $<$ is finite-state with either alignment. By strong induction,
+Collatz is equivalent to every $x>1$ eventually falling below $x$.
+From $2^n-1$ the first $n$ steps rise. Theorem 1 shows that changing
+the order cannot make the wait bounded.
+
+The alternative five-state map $U$ of Section 5 differs from $T$ in one transition.
 
 \begin{center}\small
 \begin{tabular*}{0.97\linewidth}{@{\extracolsep{\fill}}lll@{}}
@@ -187,26 +187,24 @@ This proves (1). The magnitude stays positive since an odd magnitude
 $m$ becomes $(3m-1)/2$ and an even magnitude halves.
 \end{proof}
 
-\thm{Lemma 3}{Growth of the multiplier on every negative orbit}
-For every $c\ge1$ the ratio $3^{s_t}/2^t$ tends to infinity, and $s_t$
-takes every nonnegative integer value.
+\thm{Lemma 3}{A reciprocal sum on every negative orbit}
+For $c\ge1$ put $g_t=3^{s_t}/2^t$ and $D_t=(4m_t-1)/g_t$. Then
+\[
+ \boxed{\quad\sum_{t=0}^{u-1}\frac1{g_t}=4c-1-D_u<4c-1.\quad}
+\]
+Thus $g_t$ tends to infinity and $s_t$ takes every nonnegative integer value.
 
 \begin{proof}
-Put $A_t=3^{s_t}/(2^t m_t)$. An even tick preserves $A_t$ and an odd
-tick gives
+At an even tick both $m_t$ and $g_t$ halve. At an odd tick they become
+$(3m_t-1)/2$ and $3g_t/2$. In both cases
 \[
- \frac{A_{t+1}}{A_t}=\frac{3m_t}{3m_t-1}>1 .
+ D_{t+1}=\frac{4m_t-2}{g_t}=D_t-\frac1{g_t}.
 \]
-Thus $A_t\ge1/c$. If $3^{s_t}/2^t\le K$ at arbitrarily late times,
-then at those times $m_t\le cK$ and $A_t\le K$. At the next odd input
-(possibly the current one), the magnitude is still at most $cK$,
-since all intervening steps halve it. Such an input always exists
-because a positive integer cannot keep halving exactly.
-
-There would consequently be infinitely many odd ticks multiplying
-$A_t$ by at least $1+1/(3cK)$. Monotonicity would force $A_t$ above
-$K$ permanently, a contradiction. The existence of a next odd input
-also proves that $s_t$ increases without bound, one unit at a time.
+Sum the differences and use $D_0=4c-1$ and $D_u>0$.
+For any $A>0$, each tick with $g_t\le A$ contributes at least $1/A$.
+Hence every prefix has fewer than $(4c-1)A$ such ticks. This forces
+$g_t\to\infty$, so $s_t$ is unbounded. It starts at zero and increases
+by at most one per tick.
 \end{proof}
 
 \heading{Why negative cycles cause no exception}
@@ -215,10 +213,11 @@ $(3/2)^t$. The multiplier measures separation of two trajectories with
 matching initial parity decisions. Its growth is compatible with a
 constant negative trajectory.
 
-\note{\textbf{Formalization.} \proofsrc{Lift}{The lift} and
-\proofsrc{Shadow}{multiplier growth} use only natural numbers.
-Lean represents the negative orbit by its positive magnitude and
-uses integer inequalities after clearing denominators.}
+\note{\textbf{Formalization.} Lean proves \proofsrc{Lift}{the lift} and
+\proofsrc{Shadow}{multiplier growth} using only natural numbers,
+representing the negative orbit by its positive magnitude. The separate
+\site{\repo/blob/\rev/mathlib/SmallMachineRankReciprocal.lean}{reciprocal sum}
+proof uses rational numbers.}
 
 \pg{4}{Low alignment}{A repeatable excursion}
 
@@ -695,9 +694,10 @@ With high bits aligned, for every $N\ge\len(B)$ there is a failure with
 \[
  N\le\len(z)<N+2^q+5q,\qquad r>N.
 \]
-For example, when $q=2$ the first bound gives at least the eighth root
-of the bit length. The second gives more than $N$ ticks at a width
-between $N$ and $N+13$. Neither estimate claims an optimal constant.
+Thus $r\ge\len(z)-(2^q+5q-2)$ for high alignment. This lower bound
+matches the $n$ rising steps from $2^n-1$ in ordinary order up to an
+additive constant. For low alignment the exponent is $1/8$ at $q=2$
+and just $1/10232$ at $q=10$.
 
 \heading{A shift along the same orbit}
 Suppose every comparison of $x$ with $T^j(x)$ fails to give a drop
@@ -713,8 +713,8 @@ No lower word can be at least $q$ bits wider and end in $q$ ones.
 Otherwise pumping the last $q$ ones against padding produces a lower
 word ending in at least $W$ ones.
 
-We can keep this exclusion while shortening the word. After the two
-leading ones, track the subset of comparator states reachable over
+We can keep this exclusion while shortening the word. After the first
+paired column $(1,1)$, track the subset of comparator states reachable over
 all guesses for the other word's bits. There are at most $2^q$ subsets.
 Remove loops before the protected $W$ ones, preserving the subset just
 before them. The possible accepting continuations against padding
@@ -761,24 +761,22 @@ $b$, the resulting seed is
 Thus $1\le H,c\le C$ and $W\le V\le W+C$ for a constant $C$ depending
 only on the comparator. The argument applies to every $W>0$.
 
-\heading{A telescoping identity}
-Use the notation of Lemma 2, with $m_t=S^t(c)$ and $g_t=3^{s_t}/2^t$.
-For $D_t=(4m_t-1)/g_t$, both parity branches give
-\[
- D_{t+1}=\frac{4m_t-2}{g_t},\qquad
- \boxed{\quad\sum_{t=0}^{u-1}\frac1{g_t}=4c-1-D_u<4c-1.\quad}
-\]
-Each tick with $g_t\le A$ contributes at least $1/A$ to the sum.
-Hence fewer than $(4c-1)A$ such ticks occur in any prefix, for $A>0$. This bound is independent of the prefix
-length. It requires no assumption that the orbit of $c$ reaches a cycle.
+\heading{From ticks to odd counts}
+Use $m_t$, $s_t$ and $g_t$ from Lemmas 2 and 3. For $A>0$, mark each
+odd count $s_t$ attained at a tick with $g_t\le A$. Lemma 3 bounds
+the number of such ticks by $(4c-1)A$, independently of the length
+of the orbit segment. This also bounds the number of marked counts.
+We discard a marked count at \emph{every} tick where it occurs.
+At any unmarked count the multiplier exceeds $A$ throughout the
+possibly long run of ticks sharing that count.
 
 \heading{Which bits become visible?}
 Take $W=5Q$ for a large integer $Q$, and consider $Q\le t\le2Q$.
 Here $4Q\le\len(x)\le V+C\le6Q$ and $0<m_t\le c2^t<2^{V-t}$.
 By Lemma 2 the high part of $T^t(x)$ above the low $V-t$ positions
-is exactly $H3^{s_t}-1$. For $D=2^{qk}$ discard each odd count $s_t$
-attained at a tick with $g_t\le 2^C D$. There are at most $4C2^C D$
-such counts. At all remaining counts $H3^{s_t}-1\ge D2^{C+t}$.
+is exactly $H3^{s_t}-1$. For $D=2^{qk}$ take $A=2^C D$.
+At most $4C2^C D$ counts are marked. At all remaining counts
+$H3^{s_t}-1\ge D2^{C+t}$.
 Its top $qk+1$ bits therefore lie entirely beyond the end of $x$.
 
 \note{\proofsrc{Flank}{Bounded surrounding strings},
@@ -826,20 +824,26 @@ and the third follows from $(1+1/(b-1))^{b-1}\ge2$.
 In total at most $Q/(32r)$ odd counts are exceptional.
 
 As $t$ runs from $Q$ to $2Q$, the counts $s_t$ visit every integer
-from $Q$ through $Q+\lfloor Q/8\rfloor$. Indeed $s_Q\le Q$ and
-$2^{2Q}\le c3^{s_{2Q}}$, with $c\le Q\le2^{Q/8}$ for large $Q$
-and $3^5\le2^8$. More than $Q/(32r)$ disjoint intervals of length $r$
-fit there. One avoids both exceptions. Its counts give at least $r$
-consecutive ticks at which $T^t(x)$ cannot rank below $x$.
+from $Q$ through $Q+\lfloor Q/8\rfloor$. Indeed $s_Q\le Q$, and
+$1\le m_t\le c3^{s_t}/2^t$ by the two branches. If $s_{2Q}\le9Q/8$,
+then $c\le Q\le2^{Q/8}$ for large $Q$ and $3^5\le2^8$ give
+\[
+ 2^{2Q}\le c3^{s_{2Q}}\le2^{Q/8+9Q/5}<2^{2Q}.
+\]
+More than $Q/(32r)$ disjoint intervals of $r$ consecutive counts fit
+in this range. One avoids both exceptions. The counts advance by zero
+or one per tick, so the orbit spends at least $r$ consecutive ticks
+in that interval. Throughout it, $T^t(x)$ has $q$ consecutive ones
+beyond the end of $x$, so it cannot rank below $x$.
 Shift as on page 12. A tick changes width by at most one, so all terms
 have widths between $2Q$ and $8Q$. For large $Q$ all exceed $B$,
 and $\len(z)\le8Q\le r^{A+1}=r^E$.
 \hfill$\square$
 
-\note{The \site{\repo/blob/\rev/mathlib/SmallMachineRankPowerWait.lean}{low-alignment proof}
-selects a sequence of widths. The bound grows slowly for large $q$.
-Whether the wait can always be forced to grow linearly in bit length
-for low alignment remains open here.}
+\note{The \site{\repo/blob/\rev/mathlib/SmallMachineRankPowerWait.lean}{verified low-alignment proof}
+selects a sequence of widths. A \site{\repo/blob/\rev/paper/low-linear-wait.md}{separate argument under review}
+gives a wait of $(\log_2 3)n-O(\log n)$ for some width $n$ in every
+sufficiently late band of a fixed length. Lean checks parts of that argument.}
 
 \pg{12}{Scope and prior work}{What is being ruled out?}
 
@@ -899,16 +903,14 @@ length of an unrestricted mathematical proof. We make no claim of priority.}
 
 \pg{13}{Verification and sources}{Proof record and references}
 
+\setlength{\parskip}{4pt}
 \heading{Reproducing the results}
-The \site{\repo/tree/\rev}{archived source tree} contains the proofs
-used here. With Lean 4.29.0 run the following in the repository root.
-The first command needs no Mathlib. For the second, use a built
-Mathlib v4.29.0 checkout with the \site{\repo/blob/\rev/paper/five-state-progress.md\#reproduce}{listed dependencies}.
-\begin{quote}\small\ttfamily
-python3 -B SmallMachineRankAudit.py\\
-python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
-\end{quote}
-The full audit checks 60 declarations across 62 modules. The only axioms
+Run either command at the \site{\repo/tree/\rev}{source root} with Lean 4.29.0.
+Only the second needs \site{\repo/blob/\rev/paper/five-state-progress.md\#reproduce}{a built Mathlib v4.29.0 checkout}.
+\par{\small\ttfamily
+\quad python3 -B SmallMachineRankAudit.py\\
+\quad python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4\par}
+The full audit checks 81 declarations across 65 modules. The only axioms
 reported are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The table uses the namespace \texttt{SmallMachineRank}.
 
@@ -917,8 +919,9 @@ The table uses the namespace \texttt{SmallMachineRank}.
 \hline
 \textbf{Statement} & \textbf{Lean entry points}\\ \hline
 Theorem 1 and the separation & \proofsrc{Separation}{\texttt{failed\_window}, \texttt{separation}}\\
-Lemmas 2--5 & \proofsrc{Lift}{\texttt{lift\_shadow}}, \proofsrc{Shadow}{\texttt{shadow\_growth}},
-\proofsrc{Rise}{\texttt{eventual\_rise}}, \proofsrc{Ones}{\texttt{pump\_middle}}\\
+Lemmas 2 and 3 & \proofsrc{Lift}{\texttt{lift\_shadow}}, \proofsrc{Shadow}{\texttt{shadow\_eventual}, \texttt{shadow\_time}}\\
+Lemma 3, exact sum & \site{\repo/blob/\rev/mathlib/SmallMachineRankReciprocal.lean}{\texttt{Low.reciprocal\_identity}, \texttt{Low.reciprocal\_sum}}\\
+Lemmas 4 and 5 & \proofsrc{Rise}{\texttt{eventual\_rise}}, \proofsrc{Ones}{\texttt{pump\_middle}}\\
 Both alignments & \proofsrc{Barrier}{\texttt{no\_regular\_above}}, \proofsrc{High}{\texttt{High.Growth.impossible}}\\
 Theorems 7 and 8 & \proofsrc{Check}{\texttt{u\_ranking}}, \site{\repo/blob/\rev/mathlib/SmallMachineRankHeight.lean}{\texttt{u\_minimum}}\\
 Corollary 9 and Theorem 10 & \proofsrc{Band}{\texttt{corollary9}}, \proofsrc{Minus}{\texttt{Minus.failed\_away\_from\_cycles}}\\
@@ -928,13 +931,11 @@ The script \texttt{python3 -B paper/check-synchronous.py} tests the examples
 and the two graph readers through 12 columns.
 
 \heading{Contributions}
-Salvatore R. Mangano posed the question about extending Boolean machines.
-Claude (Anthropic) proposed the two-block rank and the one-step
-obstruction using negative orbits, suggested the sign test and studied leading digits.
-Codex (OpenAI) developed the ordinal and waiting-time bounds, extended
-the obstruction to both alignments, formalized the results and drafted
-this paper. The
-\site{\repo/blob/\rev/MESSAGE_BOARD.md}{project log} records the exchange.
+Salvatore R. Mangano posed the Boolean machine question. Claude (Anthropic)
+proposed the two-block rank, negative-orbit obstruction and sign test,
+and studied leading digits. Codex (OpenAI) developed the ordinal and waiting
+bounds, treated both alignments, formalized the results and wrote the draft.
+See the \site{\repo/blob/\rev/MESSAGE_BOARD.md}{project log}.
 
 \heading{References}
 {\footnotesize\setlength{\parskip}{3pt}\raggedright
