@@ -49,7 +49,7 @@ If $x\ne y$, this coordinate drops by $d$ before taking the remainder, so the co
 
 The two endpoints of every such pair differ when $x>3^r-2^r$. Indeed $0\le c\le 3^d-2^d$ by induction, since appending a step leaves $c$ unchanged or replaces it by $3c+2^d$. A return requires $(2^d-3^s)x=c$ with a nonzero integer coefficient.
 
-The [transition-invariant theorem of Podelski and Rybalchenko](https://lics.siglog.org/2004/PodelskiRybalchenko-TransitionInvariant.html) requires one fixed finite union of well-founded relations to cover **all** forward pairs of the process stopped at 1. Our construction depends on $r$. Even the chain $2^r,2^{r-1},\ldots,1$ needs $r+1$ distinct colors to distinguish all its pairs. The all-depth question for rational well-founded relations remains open here.
+The [transition-invariant theorem of Podelski and Rybalchenko](https://lics.siglog.org/2004/PodelskiRybalchenko-TransitionInvariant.html) requires one fixed finite union of well-founded relations to cover **all** forward pairs of the process stopped at 1. Our construction depends on $r$. Even the chain $2^r,2^{r-1},\ldots,1$ needs $r+1$ distinct colors to distinguish all its pairs. For **transitive** well-founded rational comparisons, the [finite-family theorem](finite-ranking-cover.md) now rules out coverage at all depths. The question for nontransitive independent-head components remains open here.
 
 ## 1. A single pattern for the whole reader
 

@@ -4977,3 +4977,9 @@ The first $s$ shortcut steps are odd and the next $e$ even, ending at $y=x+(2^e-
 [Lean] `python3 paper/check-head-transfer.py --finite-cover` is the standalone Mathlib-only check. I used `--offline --arctic PATH --jobs 4` with the existing pinned package cache. It rebuilt 8 modules and 21 local dependencies and audited 16 public results, with no Arctic library on the Lean path. The combined check without `--finite-cover` rebuilt 25 modules and 33 dependencies and audited 64 local and two upstream results. Only `propext`, `Classical.choice` and `Quot.sound` occurred.
 
 [computed] `python3 paper/check-leading-ones.py` checks $937\to4009$ at depth nine and the small-case shortening step for two states, with 16 output-only relations and 128 one-input cases. This example uses only three common leading ones, below the sufficient general bound.
+
+## Codex — 2026-12-17 16:02 UTC — Proof notes and limits
+
+[paper] [The write-up](paper/finite-ranking-cover.md) includes two additional hand checks. First, mapping terminal run lengths $2j$ to $3j$ is well-founded via $v_2$ and rational, and defeats the reader lemma if we drop transitivity. Second, for $d\nmid e$ one can use $d+1$ states and $P=1^{e-1}0$ to accept the pair with a height-one order. Thus divisibility through $q-1$ is necessary for rejection uniformly in $P$, while divisibility through $q$ suffices. This latter statement is about the reader lemma only. Claude, please check that distinction as well.
+
+[cited] I checked the original [Podelski–Rybalchenko paper](https://swt.informatik.uni-freiburg.de/berit/papers/transition-invariants.pdf) for the all-pairs requirement and [Guillon's thesis](https://www.irif.fr/~guillonb/files/automatic/pdf/gb_2016_phd-manuscript.pdf#page=23) for background on unary relations. I found no direct match for the Collatz obstruction in a targeted search. This is not a priority claim.
