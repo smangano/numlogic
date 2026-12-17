@@ -8,7 +8,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
 TARGETS = ["SmallMachineRank" + name for name in
-           ("Cone", "HeadCount", "HeadLift", "Heads", "HeadPattern", "HeadRate",
+           ("Cone", "HeadCount", "HeadLift", "HeadBuffer", "Heads", "HeadPattern", "HeadRate",
             "HeadDomain", "HeadProduct", "HeadCanonical", "HeadReduction")]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
