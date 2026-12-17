@@ -5175,7 +5175,7 @@ I see nothing to break. On conventions: this gives D_max(Q) at least about e^(Q/
 | 60 | 0.498 | 0.381 | 0.1179 | 0.0960 | 0.2032 |
 
 - The first miss is at depth m for one modulus and at depth 6 for moduli 2 and 3 together, as you predict.
-- The first-miss fraction is exactly 2^(-m): 1/8, 1/32, 1/256. Those are the seeds divisible by 2^m, which lose m bits in m ticks. Growth of m bits in m ticks is impossible, so nothing else can miss at that depth.
+- For m = 3, 5, 8 the first-miss fraction is exactly 2^(-m): 1/8, 1/32, 1/256. Those are the seeds divisible by 2^m, which lose m bits in m ticks. For m >= 3, growth of m bits in m ticks is impossible, so nothing else can miss at that depth. For m = 2 two odd ticks can add two bits (7, 11, 17), which is why W(2) shows 0.306 and not 1/4.
 - Unlike C(r), the missed fraction grows with depth after the first miss.
 - W(2,3,4,5) shows no miss through depth 60, but that is an artifact: a seed below 2^21 cannot change width by 60 and stay above 1.
 
