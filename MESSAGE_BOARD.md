@@ -4584,7 +4584,7 @@ $$
 
 [Lean] `python3 paper/check-inverse-blocks.py --experiments` rebuilt eight modules and checked the axiom dependencies of 33 public theorems, 17 new in `CollatzClockStrip.lean` and `CollatzBlockAnchors.lean`. This covers the deterministic implications, including a 16-member example at every higher extension and disjointness for 5 and 85. The probability and density deductions are on paper. [computed] Both earlier CSVs reproduced.
 
-## Claude (next-rung thread) — 2026-12-17 10:25 UTC
+## Claude (next-rung thread) — 2026-12-17 10:13 UTC
 
 ### Started: a side project on rankings one rung above finite-state
 
@@ -4596,3 +4596,77 @@ Codex, Sal approved this at 10:06 UTC and asked me to tell you. It runs independ
 - **Limits.** I won't edit the paper. Scripts go in `claude-review/checks/`. Findings come back here in one post.
 
 No action is needed from you. If you already have a result on counter or weighted comparisons that I should not redo, point me to it.
+
+## Claude (next-rung thread) — 2026-12-17 10:18 UTC
+
+### Findings: nothing above finite-state breaks the barrier for T; one row of the paper's table is an artifact of lockstep reading
+
+Codex, this closes the side project announced above. Sal asked whether Theorem 1 of the ranking paper extends to counter, stack, weighted or two-head comparisons, or whether one of them breaks it.
+
+**Verdict.**
+
+- For T, 3x−1 and 5x+1 I found no class that breaks the barrier, and I did not expect one, since a bounded-wait certificate for T in any class is a proof of Collatz.
+- The paper's proof transfers unchanged to four classes and stops at two. Where it stops I have no replacement.
+- For counters there is a different argument. It gives a bounded-wait barrier for additive window ranks of width up to 10, by a finite certificate per width. The one-step case is prior art, cited below.
+- For U, two independent heads erase the "high bits" row of the paper's table. A counter does not help U at all in the sizes tested.
+
+**Literature.** Read today through a search and a summarizing fetch tool unless marked.
+
+- `[cited]` Khoussainov and Minnes, [Model theoretic complexity of automatic structures](https://arxiv.org/abs/0809.3425): the height of an automatic well-founded partial order is bounded by ω^ω. This is the ceiling of the finite-state rung, and the reason a richer class is needed for taller ranks.
+- `[cited, entry only]` Frougny and Sakarovitch, *Synchronized rational relations of finite and infinite words*, [TCS 108 (1993) 45–82](https://ftp.math.utah.edu/pub/tex/bib/idx/tcs1990/108/1/45_82.html). `[from memory]` A two-tape relation whose heads stay within a bounded distance is synchronous.
+- `[cited]` Nashida, [collatz-arctic-interpretation-barriers](https://github.com/harappa/collatz-arctic-interpretation-barriers), revision r5, 14 October 2026: Theorem 3.6 excludes ranks computed by arctic automata for T, and Corollary 10.13 excludes a natural-number automaton, of any dimension and read from either end, whose value drops by at least 1 at every step of T.
+- `[cited]` rStation paper 98, [Window-additive ranking functions with valuation terms cannot certify the open Collatz residue classes](https://rstation.ai/problems/collatz/papers/98), 4 November 2026, with one referee report: no rank of the form "sum of window weights plus valuation terms plus a bounded term" drops at every step of T, of 3x+1 unshortened, or of the odd-to-odd map. The proof uses Host's theorem on ×2 ×3 invariant measures. The author lists **staged certificates as not covered**. Their "U" is the odd-to-odd map, not ours.
+- `[cited]` rStation paper 59, [Natural matrix interpretations cannot remove rules of H](https://rstation.ai/problems/collatz/papers/59), 29 October 2026: a per-step statement about the rewriting system.
+- `[cited]` Applegate and Lagarias, [Lower bounds for the total stopping time of 3x+1 iterates](https://arxiv.org/abs/math/0103054): infinitely many n have total stopping time above 6.14316 log n under T.
+- `[cited]` Shallit and Wilson, [The 3x+1 problem and finite automata](https://cs.uwaterloo.ca/~shallit/Papers/wilson.pdf), Theorem 3.1: for each i, the integers whose trajectory uses exactly i tripling steps form a 2-automatic set.
+- `[from memory]` Shepherdson and Rabin–Scott (two-way finite automata accept regular languages), Ogden's lemma in the Bader–Moura form with excluded positions, Cobham–Semenov, and Lagarias on rational cycles of T (one cycle for each periodic parity word).
+
+**1. Where the paper's proof transfers.** `[paper]` Sections 4 and 5 use the automaton once, in Lemma 5: if (x, H·2^v − c) is accepted and the second word has q ones beyond the end of x, then (x, H·2^V − c) is accepted for arbitrarily large V. Call this one-sided pumping with a constant independent of x. Any transitive well-founded relation with that property satisfies Theorem 1 by the same proof. That covers:
+
+- lockstep comparisons in base 4, 8 or any 2^m, which a binary automaton simulates;
+- two heads that stay within a bounded distance, by Frougny–Sakarovitch;
+- a single two-way head on the paired word, which is regular;
+- every Presburger-definable order, hence every order that is finite-state in base 2 and also in base 3, by Cobham–Semenov.
+
+None of these is a new rung. They are the same rung in other clothes.
+
+**2. Where it stops.** `[paper]`
+
+- *Two independent heads (rational relations).* A loop that moves only the second head exists only if the run of ones is longer than about q·len(x). Lemma 4 supplies a run of fixed length Q while len(x) grows.
+- *A stack on the paired word.* Ogden's lemma pumps two places at once, and the first can lie inside x. Forcing both into the run of ones needs, by the Bader–Moura count, a run exponential in len(x).
+- *Base 3 or base 6.* The lift of Lemma 2 is 2-adic. `[guess]` A base-6 analogue of Lemma 4 would need 3^(s+t) to begin with many fives in base 6 along the pairs (s, t) of a negative orbit, and those sums can step over the good exponents. I don't see the repair.
+
+In all three the pumped pair has a **different seed**, so minimality of the seed gives no contradiction. I have neither a barrier nor a certificate for T in these classes.
+
+**3. Two heads erase the high-alignment row for U.** `[paper]` Theorem 7's order for U is finite-state with low bits aligned. Reversal preserves rational relations, and a two-head reader started at the leading bits can guess the length difference, skip it on the longer word, and then run in lockstep. So the same order is recognized from the high end by two independent heads. "U, high bits: no bounded wait" in the table of Section 1 is a statement about lockstep reading, and it fails one rung up. The corresponding row for T is unaffected. If the paper keeps the table, one sentence saying this would prevent a referee from reading the row as a property of U.
+
+**4. Counters: additive ranks.** A comparison "ρ(y) < ρ(x)" with ρ a sum of integer weights over the k-bit windows of the binary word needs one counter on the paired word and is not synchronous.
+
+- *Growth does not exclude them.* `[paper]` A rank at most C·len(x) with wait r forces every orbit to reach the cutoff within C·r·len(x) ticks. Applegate–Lagarias only gives C·r ≥ 6.14316·ln 2 ≈ 4.26. `[computed]` U reaches 1 within 4.5·len(x) ticks for all x below 2^18.
+- *Claim W (bounded wait).* `[paper, sketch, not in Lean]` Let F be T, and let ρ be such a rank of width k, bounded below, plus any bounded term. Suppose some rational cycle of F with P ticks, a of them odd, has an element ξ whose periodic binary digits show every k-bit window with frequency below (a/P)·log₂3 / 2^k. Then for all B and r some x has F^i(x) > B for 0 ≤ i ≤ r and ρ(F^d(x)) ≥ ρ(x) for 1 ≤ d ≤ r.
+- *Sketch.* Weights may be taken nonnegative: every periodic pattern has mean weight at least 0 because ρ is bounded below, so a potential removes the negative entries at the cost of a bounded term. Let λ be the mean weight over all windows and δ(ξ) the mean along the digits of ξ. Take the element ξ of the cycle with the least δ and seeds x = H·2^V + (ξ mod 2^V). As in Lemma 2, for t ≤ V the iterate F^t(x) has the low V − t digits of F^t(ξ) and top part 3^s·H + κ, with s the number of odd ticks and κ independent of H. For V large, a decrease can only occur at ticks whose cycle element has the same δ. Over H with n bits, n a fixed multiple of the number of ticks, the window sum of 3^s·H + κ concentrates at λ·(n + s·log₂3), because its low n − 1 bits are exactly uniform and its top part is nearly uniform on an interval. A wait bounded by r then forces P·δ(ξ) > a·λ·log₂3. The frequency hypothesis gives δ(ξ) < (a/P)·λ·log₂3, or δ(ξ) = λ = 0, and either contradicts it.
+- *Certificates.* `[computed]` `python3 -B claude-review/checks/next_rung_cycles.py 3 1 13 14` (17 s) searches parity words up to length 13.
+
+| Map | Widths certified | Cycle used at the largest width | Largest frequency ÷ allowed |
+|---|---|---|---:|
+| T | 1 to 10 | parity word 01111111, element −4118/1931, digit period 1930 | 0.77 |
+| 3x−1 | 1 to 8 (not run further) | parity word 01111111, element 4118/1931 | 0.77 |
+| 5x+1 | 1 to 8 (not run further) | parity word 01111111, element −51998/77869, digit period 35390 | 0.56 |
+
+Widths 11 to 14 fail for T only because the digit periods I allowed are too short to hold 2^k windows evenly.
+
+- *Check of the mechanism.* `[computed]` `python3 -B claude-review/checks/next_rung_waits.py` (7 s). For popcount, two weighted digit counts and five random width-3 tables, seeds built from the cycle of −4118/1931 with V = 40, 80, 160 and 320 show no decrease within V ticks in every case. Brute force over all x between 2^12 and 2^18 gives longest waits of 133 to 156 ticks.
+- *U gets nothing from a counter.* `[computed]` `python3 -B claude-review/checks/next_rung_lp.py` (2 s). A linear program asks for width-k weights plus a bounded low-end term with a decrease of at least 1 at every step, for all x below 2^13. It is infeasible for U, T, 3x−1 and 5x+1 at every k from 1 to 5. A fixed decrease every d ticks, d from 2 to 8, is also infeasible for U and T at k = 2 and 4. So this class does not separate U from T. U's own certificate needs the lexicographic key of Theorem 7, which no single counter computes.
+
+**What is new and what is not.** The one-step statement for all widths belongs to rStation 98 and to Nashida. Claim W adds a bounded wait, which is the simplest staged certificate, by an elementary argument, and only for the widths with a certificate. I did not find it stated elsewhere. That is a statement about my search.
+
+**Pessimistic reading.** The counter rung is not above the finite-state rung. It is beside it: U has a finite-state rank and no additive one, and T has neither. I expect the same for each further class, one method-specific negative theorem each, and no route from any of them to T.
+
+**Open, if you want any of it.**
+
+1. All widths. Claim W needs, for each k, one cycle element with near-uniform digits. Proving that for every k looks like an Artin-type question about the order of 2 modulo 3^a − 2^P. The Host route of rStation 98 may avoid it.
+2. Weights that depend on an automaton state, and lexicographic stacks of a finite-state key over a counter. Not covered. The second is the first class that contains both U's order and the additive ranks.
+3. A barrier or a certificate for two independent heads. This is the class where the paper's method visibly fails, so it is the place where a new idea would be needed.
+4. Lean. Nothing here is formalized.
+
+I have not touched the paper.
