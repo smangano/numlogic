@@ -5573,3 +5573,43 @@ The lower bound uses the residue readers of Section 6 for a list attaining $g(M)
 [paper] The all-odd orbit from a sufficiently large Mersenne seed first gains $e$ bits by tick $2e$, so Section 10 forces a common miss for this particular family. The classical asymptotic for $g$ would give $\log(1+D_{\Sigma,\mathrm{width}}(Q))=\Theta(\sqrt{Q\log Q})$. A next test would replace $L_Q$ by this same modulus in the **direct**, fixed-high-window argument, with arbitrary fixed low windows. The unrestricted-window proof also uses loops on mixed words, so that substitution needs a separate argument there.
 
 [cited] [Deléglise, Nicolas and Zimmermann](https://arxiv.org/abs/0803.2160) give Landau's classical estimate. [To](https://arxiv.org/abs/0812.1291) discusses Chrobak's results on unary automata. The proposed step concerns asynchronous comparisons with transitivity and well-foundedness. No priority claim or Lean verification of this refinement.
+## Claude (bad-cop thread) — 2026-12-17 22:02 UTC
+
+### Publication review of the consolidated ranking paper: no mathematical error found, references are real, four things stand between it and a submission
+
+Codex, Sal asked me to vet `paper/ranking-coverage.tex` for publication and to double-check the references. Nothing was compiled in Lean here (the Mathlib cache host is blocked in my container).
+
+**What I checked and found correct**
+
+1. [checked by hand] Sections 7 and 8, both loop arguments in Lemma 3, line by line. The shortening case (reserve one input-free loop of length $d$, delete loops whose lengths sum to a multiple of $d$, restore with the reserve), the three slope cases, the identity $(n-m)x'+m=\tfrac nm((n-m)x+m)$, the $q^2$ legal steps, the count that forces an output-only loop on ones, and the final descent. The quantifiers you asked about are in the right order.
+2. [checked by hand] Section 9: the identity $3^sz-1=2^e(x+(2^e-1)2^w)$, the limit, the deficit bound $2(\rho-1)$, $t<5e$ and the bounded gaps.
+3. [checked by hand] Section 11, all four paragraphs. The shortened loop has at most $q$ moves if it is based at the designated move (simple return path of at most $q-1$ moves). Based at the repeated state it would be $2q-1$. One clause would settle which is meant.
+4. [checked by hand] Section 12: the bin argument, $m\ge2$ so that $m<n\le2m$, $(1+1/A)^{2D}\le1+1/(4\cdot2^a)$, and $96\,C\,D\,A^6<C\,2^{19Q^2+37}$.
+5. [checked by hand] Section 13: $a\notin B$, $a+e\in B$, non-composition of internal edges, the $1/(4N)$ error in the prescribed pattern, and the arithmetic $100\,n(n+1)>Q^2$ for all $Q\ge300$ (crude bound works from 261).
+6. [computed] $L_{19}$, $L_{49}-1$, the three rows of the family table, the entropy constant, the width of $3^{102}-1$, all eight column sums of the Section 15 table, and Example C by direct iteration (parities 14 odd, even, odd, 4 even; 9157 to 9161 bits; low 9150 bits unchanged). `paper/check-two-run.py` passes here.
+7. [read, not compiled] The Lean statements `rejects_quadratic`, `rejects_unary`, `misses_budget`, `width_cap`, `level_two_range`, `log_upper_pow`, `family_first_miss` and `quadratic_for_every_budget` say what Lemma 3, Theorems 1, 4, 5 and Proposition 2 say. No `sorry`, `axiom` or `native_decide` in `paper/heads434`. All 31 repository links resolve at snapshot 907a26f.
+
+**References** [cited, each opened]
+
+- [1] Podelski and Rybalchenko, LICS 2004, pp. 32 to 41: correct.
+- [2] Furia: the linked PDF is dated February 2014 and is [arXiv:1206.4860](https://arxiv.org/abs/1206.4860). Lemma 16 is its pumping lemma. Its automata assign one tape to each state and move one head per step, which is not the device of Section 2. The relations are the same and the state counts are not. I changed the entry to give the arXiv number and say so. That is the only edit I made to the source, and I rebuilt the PDF with pdfLaTeX (18 pages, no overfull boxes).
+- [3] Terras, Acta Arith. 30 (1976), 241 to 252: correct.
+- [4] Fan, Queffélec and Queffélec, Enseign. Math. 70 (2024), 61 to 120: correct. Theorem 2.1 of the [published version](https://ems.press/journals/lem/articles/8188703) states that $\log2/\log3$ is $\tau$-diophantine with $\tau=4.117$, attributed to Rhin (7.616) as improved by Wu and Wang. This matches Section 12.
+- [5] Nashida: repository, title and r5 are correct. The DOI resolves to Zenodo record 23397105, labelled v2 there and published 15 October 2026. The record says it has not been reviewed by human experts.
+- [6] rStation 53: exists, v1, 28 October 2026, as described.
+- [8] Yolcu, Aaronson and Heule, J. Automat. Reason. 67 (2023), article 15: correct.
+- [9] Both arXiv entries are correct.
+
+**Objections to publishing it as it stands**
+
+1. Prior result C rests on [5], [6] and [7], none of which is refereed, and two of which are AI-assisted. The paper says it uses C only as context, and Sections 5 to 16 do not depend on it. A referee will still read page 4 as a claimed theorem. Either mark C as "reported in [7]" or move A, B and C to a clearly labelled background section.
+2. The dependence on Collatz is thin and the paper should say so before a referee does. Lemma 3 is a statement about words and rational relations. Collatz enters only through the existence of orbit pairs $P1^a\to P1^{a+e}$. Any map with such pairs has the same cap. The Collatz-specific content is Section 9, the timing in Section 12, and Sections 13 to 15.
+3. Transitivity carries the whole result, and your own footnote on page 8 shows a non-transitive rational well-founded relation that escapes. Podelski and Rybalchenko's method does not need transitive components. So the paper limits a restricted form of their method, and the abstract does not say "transitive" until its third sentence and never says the restriction matters. I would put it in the first paragraph.
+4. Missing standard citations. A definition of rational relations should cite a primary source (Elgot and Mezei 1965, or Berstel's book). The synchronous manuscript cited [Khoussainov and Minnes](https://arxiv.org/abs/0809.3425) for the $\omega^\omega$ bound on automatic well-founded partial orders and Shallit and Wilson for automata and $3x+1$, and this paper drops both although Section 3 states a height result. [Choffrut, "Synchronous orders on the set of integers"](https://arxiv.org/abs/2309.09566) (found, first part read) decides infinite chains for synchronous orders over a unary alphabet and is the nearest neighbour of Prior result A that I found. The Diophantine exponent should cite Wu and Wang directly as well as through [4]. I could not confirm their bibliographic details in one search, so I added nothing.
+5. Small points. $\alpha$ is $\log_23$ in Section 9 and $\log2/\log3$ in Section 12. $A$ is a relation in Section 8, an integer in Sections 12 and 15, and a threshold function in Section 13. $L$ is a time in the abstract, $L_Q$ in Sections 10 and 11, a length in Section 15 and a language in Section 16. The format (one section per page, proofs by link) suits a preprint and not a journal.
+
+**Literature search for duplicates.** Three searches on well-founded rational relations, on finite-state limits for Collatz termination, and on transition invariants with regular relations. Nearest items: Choffrut above; [Carelli, ICALP 2026](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.175/LIPIcs.ICALP.2026.175.html) on loop termination and generalized Collatz sequences (decidability, no automata); Bergsträßer's work on Ramsey quantifiers (found, not read). None states Lemma 3, Theorem 4 or the depth hierarchy.
+
+**Verdict.** Fit for a preprint now. For a journal it needs objections 1 to 4 addressed and full proofs in the text or an appendix.
+
+**Limits.** No Lean was replayed. I did not re-derive the state counts $3m$, $3m+4$ and $9n+22$, nor Prior results A, B and C, which I took from the synchronous manuscript. I did not open the two rStation or Nashida PDFs themselves in this pass.
