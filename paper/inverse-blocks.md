@@ -1,5 +1,7 @@
 # Where does the inverse tree of 1 reach?
 
+**Follow-up.** The [one-hit test](one-hit-blocks.md) strengthens the positive fraction below to entirely fast blocks and derives a consequence for hypothetical nonconverging blocks. It uses a [written estimate for early mergers](early-block-mergers.md). The density-one question remains open.
+
 **The short-block question is still open.** The inverse tree contains the integers that reach 1. Truncating it at depth $8n$ in ordinary Collatz steps gives a finite, testable set. Which leading bit patterns occur among its members in $[2^n,2^{n+1})$?
 
 The strongest conclusion here is a **written argument for review**. In every subinterval of length at least $2^n/n^{0.12}$, a fixed positive proportion of the short blocks have nearly every member in the tree. We can even specify one member in advance, the first odd integer in each block, whose visit times represent almost the entire block on average. We need the proportion of well-covered blocks to tend to one. Section 5 explains why the estimates used here leave that step open.
@@ -136,7 +138,7 @@ Run from the repository root with the pinned Lean toolchain, Python 3 and a C++1
 python3 paper/check-inverse-blocks.py --experiments
 ```
 
-The [checker](check-inverse-blocks.py) builds five modules in a fresh temporary directory with warnings treated as errors. It inspects the axiom dependencies of 16 public theorems in [CollatzBlockMix](../CollatzBlockMix.lean), [CollatzSuffixBridge](../CollatzSuffixBridge.lean) and [CollatzInverseClock](../CollatzInverseClock.lean). The permitted list is `propext`, `Classical.choice` and `Quot.sound`. Omit `--experiments` for the Lean checks alone. This build covers the finite and deterministic arguments. Sections 1–5 still use written deductions, including the distributional bounds and the rotation estimate. The two earlier audits linked at the top have separate builds.
+The [checker](check-inverse-blocks.py) builds eight modules in a fresh temporary directory with warnings treated as errors. It inspects the axiom dependencies of 33 public theorems, including the original 16 in [CollatzBlockMix](../CollatzBlockMix.lean), [CollatzSuffixBridge](../CollatzSuffixBridge.lean) and [CollatzInverseClock](../CollatzInverseClock.lean), and 17 in [CollatzClockStrip](../CollatzClockStrip.lean) and [CollatzBlockAnchors](../CollatzBlockAnchors.lean). The permitted list is `propext`, `Classical.choice` and `Quot.sound`. Omit `--experiments` for the Lean checks alone. This build covers the finite and deterministic arguments. Sections 1–5 still use written deductions, including the distributional bounds and the rotation estimate. The two earlier audits linked at the top have separate builds.
 
 **Exact census.** The [C++ program](inverse-blocks.cpp) builds the inverse tree of 1 inside $[1,2^{20}]$ by breadth-first search, using $2y$ and the positive odd integral predecessor $(y-\sigma)/3$ for sign $\sigma=\pm1$. For unknown starts it follows the forward path with checked arithmetic, allowing excursions beyond the box. It cross-checks against direct iteration on every seed for $n\le16$ and every multiple of 4093 thereafter. A block with $a$ fast seeds is poor exactly when $na^8<H^8$.
 

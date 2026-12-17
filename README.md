@@ -660,6 +660,8 @@ Claude's optimal eight-bit local ranking table can fail to decrease on 20 of 512
 
 ### Which leading bits occur in the inverse tree of 1?
 
+**[A one-hit test for convergence](paper/one-hit-blocks.md)**. The follow-up argument gives a positive fraction of completely fast blocks of length $2^{\lfloor\sqrt n\rfloor}$. A single counterexample would force a positive fraction of completely nonconverging blocks at the same widths. Thus it would suffice to find one converging seed per block in all but a vanishing fraction along a sequence of widths. The [early merger estimate](paper/early-block-mergers.md) also gives runs of length at least $X^\gamma$ for some $\gamma>0$, where $X=2^n$. These are written arguments for review. Lean checks the deterministic comparisons and an [example with 16 consecutive seeds](paper/one-hit-blocks.md#2-a-block-that-survives-adding-every-high-part). The one-hit premise and Collatz remain open.
+
 For $X=2^n$, a [rotation argument](paper/inverse-rotation.md) gives a uniform positive fraction of fast seeds in every interval of length at least $X/n^{0.12}$ inside $[X,2X)$ for all sufficiently large $n$. The [short-block analysis](paper/inverse-blocks.md) shows how the first odd member represents a block of $2^{\lfloor\sqrt n\rfloor}$ consecutive seeds. A positive fraction of these aligned blocks in each long interval are nearly full of seeds reaching 1 by ordinary step $8n$. Proving that almost every block is well covered remains open. The note includes a counterexample to inferring this from the estimates alone. Lean checks the finite implications. The asymptotic arguments are written proofs for review. [Rebuild and reproduce both experiments](paper/inverse-blocks.md#6-reproduction-and-scope)
 
 ### What happens to one orbit in 511 modulo 512?
@@ -712,6 +714,8 @@ One explicit binary suffix in each row forces a balanced meeting with a smaller 
 | [CollatzBlockMix.lean](CollatzBlockMix.lean) | Relates the total number of misses to the number of poorly covered blocks and counts of disagreements at short shifts. |
 | [CollatzSuffixBridge.lean](CollatzSuffixBridge.lean) | Compares two low-bit patterns on the same high part through a chain of balanced meetings, accounting for the difference in odd counts. |
 | [CollatzInverseClock.lean](CollatzInverseClock.lean) | Transfers visits to 1 across balanced meetings and proves the exact saving in ordinary steps for a successful rotation. |
+| [CollatzClockStrip.lean](CollatzClockStrip.lean) | Shows how crossing of odd-step counts constrains an entire family when contacts with either extreme lead to mergers. |
+| [CollatzBlockAnchors.lean](CollatzBlockAnchors.lean) | Lifts synchronized blocks to arbitrary high bits, transfers visits, counts whole aligned blocks and proves that the predecessor sets of 5 and 85 are disjoint. |
 | [CollatzDensityDiscrepancy.lean](CollatzDensityDiscrepancy.lean) | Compares a residue-class count with the global count at the same cutoff by counting adjacent label changes. |
 | [CollatzDensityQuartet.lean](CollatzDensityQuartet.lean) | Checks the 148-step first arrival of four consecutive class members and proves their synchronized merger persists under every common higher-bit extension. |
 | [CollatzDensityGuards.lean](CollatzDensityGuards.lean) | Checks three residue families in which two smaller-seed comparisons reduce to a single comparison at distance one. |

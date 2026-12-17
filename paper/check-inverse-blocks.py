@@ -10,8 +10,9 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
 PAPER = ROOT / "paper"
-BASE = ["CollatzDescent", "CollatzRunDescent"]
-NEW = ["CollatzSuffixBridge", "CollatzInverseClock", "CollatzBlockMix"]
+BASE = ["CollatzDescent", "CollatzRunDescent", "CollatzDensityWindows"]
+NEW = ["CollatzSuffixBridge", "CollatzInverseClock", "CollatzBlockMix",
+       "CollatzClockStrip", "CollatzBlockAnchors"]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -26,8 +27,8 @@ def check_lean(tmp):
                        cwd=tmp, env=env, check=True)
         if mod in NEW:
             declarations += [mod+"."+s for s in re.findall(r"^theorem (\w+)", path.read_text(), re.M)]
-    if len(declarations) != 16:
-        raise RuntimeError("Expected 16 new theorem declarations")
+    if len(declarations) != 33:
+        raise RuntimeError("Expected 33 theorem declarations in the five inverse-block files")
     (tmp / "Audit.lean").write_text("".join(f"import {mod}\n" for mod in NEW)
                                    + "".join(f"#print axioms {d}\n" for d in declarations))
     report = subprocess.check_output(["lean", "Audit.lean"], cwd=tmp, env=env, text=True)
@@ -41,7 +42,7 @@ def check_lean(tmp):
         match = re.fullmatch(re.escape(f"'{d}' depends on axioms: ") + r"\[(.*)\]", line)
         if not match or set(match[1].split(", ")) - ALLOWED:
             raise RuntimeError("Unexpected axiom output: " + line)
-    print("5 Lean modules rebuilt, 16 public theorems checked.", flush=True)
+    print(f"{len(BASE + NEW)} Lean modules rebuilt, {len(declarations)} public theorems checked.", flush=True)
 
 
 def compare(cmd, file):
