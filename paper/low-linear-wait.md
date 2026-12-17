@@ -49,7 +49,7 @@ The same exclusion holds for **every canonical replacement of the seed of the sa
 
 Write the original seed as $(A u)1^j(u D)$ in reading order. The final $D$ is empty or ends in 1. We can shorten the run to $j'=W+O(1)$, keeping its type, by replacing $1^{j-W}$ by a shortest unary word of the same type. We may also replace each parenthesized word independently by any word of the same type.
 
-**Many representatives.** For each $L$ choose a most frequent type among all $2^L$ words $v$ of length $L$. At least $2^L/|M|$ of them give distinct words $avb$ of one common length $L+O(1)$ and type $\mu(u)$. Prepending a bounded representative of $A$, or appending a bounded representative of $D$ that is empty or ends in 1, gives the same conclusion for the two parenthesized types. All bounds are uniform because there are only finitely many types. In particular, for the high word we have at least $\eta 2^\ell$ canonical choices of a single length $\ell=L+O(1)$ with $\ell\ge L$, for a fixed $\eta>0$.
+**Many representatives.** For each $L$ choose a most frequent type among all $2^L$ words $v$ of length $L$. At least $2^L/|M|$ of them give distinct words $avb$ of one common length $L+O(1)$ and type $\mu(u)$. For $A$ prepend a bounded representative of its type. For $D$ append the empty word if $D$ is empty. Otherwise write $D=D'1$, shorten $D'$ within its type and append the final 1 again. This keeps the result canonical and gives the same count for both parenthesized types. All bounds are uniform because there are only finitely many types. In particular, for the high word we have at least $\eta 2^\ell$ canonical choices of a single length $\ell=L+O(1)$ with $\ell\ge L$, for a fixed $\eta>0$.
 
 ## 3. Choosing the low word once per type
 
@@ -57,7 +57,7 @@ We need the following result for $S$.
 
 > Every regular set of canonical binary positive integers of positive upper natural density contains a number whose $S$-orbit reaches 1.
 
-This is the minus-sign case of Corollary 21 in [fourier_wren, rStation 64, v3, §10.4](https://rstation.ai/problems/collatz/papers/64). That online manuscript proves a stronger automaton criterion in Theorem 20. Section 6 below gives a self-contained argument for the density statement we use.
+This is the minus-sign case of Corollary 21 in [fourier_wren, rStation 64, v3, §10.4](https://rstation.ai/problems/collatz/papers/64). That online manuscript proves a stronger automaton criterion in Theorem 20. Section 6 gives a self-contained argument. [Lean verifies the density lemma](../mathlib/SmallMachineRankBasin.lean) and [its application to the required low words](../mathlib/SmallMachineRankBasinGuard.lean).
 
 For a required low type, consider the set of integers $c$ obtained from nonzero words $d$ of that type by
 $$
@@ -228,13 +228,92 @@ Every preimage in $Q$ of a member of the right side must belong to $Q_i$.
 
 Pick $r\in I$ and a nonempty word $z$ sending $r$ to acceptance within $Q$. Such a path exists even if $r$ itself accepts, by using a positive return loop. The word $z$ must end in 1 since only canonical words are accepted. Use Section 6.2 to prescribe the final symbols $wz$ in reading order and the total length $n$ so that $i+n-a-|z|$ is the class of $r$ modulo $D$. The common continuation after the first $a$ bits has form $vwz$. By the identity, at least one of the chosen prefixes reaches $r$ just before $z$. This input is accepted and reaches 1, proving the density step.
 
-## 7. A finite example and verification limits
+### 6.4 What Lean proves
 
-Take $c=3$, so $S$ follows $3\to4\to2\to1$. With $V=96$ and $L=\ell=9$ the test horizon is $R=134$. Use the illustrative pattern 111. Of the 256 possible high words, two give this pattern somewhere above position 104 at **every** tick from 40 through 134. One is $H=332$, giving the 105-bit seed $332\cdot2^{96}-3$. At tick 40 the portion above the seed, in ordinary high-first notation, is **11000010011111111001**. The same pattern remains present past tick 96 even though the prescribed parity block has ended.
+[`Basin.regular_meets_one`](../mathlib/SmallMachineRankBasin.lean) proves the density statement of Section 3 with an arbitrary lower bound on the witness. The input predicate $P$ can be any predicate on natural numbers recognized by a finite deterministic reader on the units-first binary digits of **positive** inputs. No behavior is required on noncanonical words. Positive upper natural density means there is a fixed integer $e>0$ such that for every $N$ some $X\ge N$ satisfies
 
-This example tests the arithmetic only. The pattern is chosen for illustration and the high words are unrestricted. In fact none of these 256 choices keeps the pattern in just the narrower bins of Section 4 at every tick after 96 through 134. The asymptotic argument needs a sufficiently large coefficient in front of $\log_2 N$.
+$$
+ X\le e\cdot\#\{x:0<x<X,\ P(x)\}.
+$$
 
-Run `python3 -B paper/check-low-linear.py` to check 2,667 pairs of prefixes through six bits, two simultaneous mergers and 11,520 high-word choices across twelve settings.
+For every $N$ the conclusion supplies $c>N$ and $t$ with $P(c)$ and $S^t(c)=1$. The Lean proof does not assume the statement of the online manuscript. Its main steps are as follows.
+
+1. [Counting exact lengths](../mathlib/SmallMachineRankDensity.lean) gives a fixed positive fraction of all binary words at arbitrarily large lengths. The reader also remembers the last bit so it accepts only canonical strings.
+2. [`dense_prefix`](../mathlib/SmallMachineRankDense.lean) finds a low prefix length $a$, a period $D>0$ and a fixed high word $z$. For every middle of length divisible by $D$, some $a$-bit low prefix makes the whole word acceptable. Instead of using the graph period from Section 6.3, Lean repeats a set of states reachable in exactly the same number of steps, then minimizes the size of its image.
+3. [`common`](../mathlib/SmallMachineRankMerge.lean) merges all $2^a$ low prefixes using the same further bits. In the unequal-count case it forces the larger-count input even, halving the absolute difference of the two appropriately scaled inputs until their parity differs. This is a variant of Section 6.1.
+4. [`power_unit` and `period_large`](../mathlib/SmallMachineRankRoot.lean) supply the required powers of two modulo powers of three. [`lead`](../mathlib/SmallMachineRankLead.lean) gets the high digits and length class using integer inequalities. It takes a ratio of powers close to 1 and bounds its first crossing of the target interval. This replaces the irrational rotation in Section 6.2.
+
+The intermediate theorem [`accepted_block`](../mathlib/SmallMachineRankBasin.lean) gives a stronger description. For arbitrarily large $a$ there is an $H>0$ such that the block
+
+$$
+ [H2^a,(H+1)2^a)
+$$
+
+contains an accepted integer and **every integer in the block is at 1 at one common time under $S$**. The proof enlarges the low prefix length in multiples of the period before merging. The automaton can choose an acceptable low prefix after the high digits are fixed. This does not assert that every member of the block is accepted.
+
+**Application to the reader.** [`offset_regular`](../mathlib/SmallMachineRankOffset.lean) builds the finite reader for the offsets in Section 3. If the two surrounding pieces together cost at most $C$ bits, [`offset_count`](../mathlib/SmallMachineRankWrapDensity.lean) gets at least $2^j/(C+1)$ distinct offsets below $2^{C+j}$ for every $j$. The offset and the length of the left piece recover the $j$ middle bits. [`guarded_family`](../mathlib/SmallMachineRankBasinGuard.lean) then gives one bound for the offset, its hitting time and $V-W$ before $W$ is chosen. The high word is still free to vary within its type.
+
+## 7. Two actual ranking examples
+
+Use the [two-state reader for ordinary numerical order](../SmallMachineRankNumeric.lean). Start in state 0. At equal digits keep the current state. At unequal digits replace it by the digit on the seed track, treating a blank as 0. Accept state 1. The last unequal column is the most significant difference, so acceptance means $y<x$.
+
+Take $u=01$ in **reading order**. For any middle $v$, the word $0v1$ has the same type as $u$. To reach either final state from any initial state, reply with a 1 to the first 0, copy the middle, then reply with 1 or 0 to the final 1. The guard has both required properties without needing the longer general construction. The actual marker is
+
+$$
+ u1^2u=011101\quad\text{in reading order, or}\quad101110\quad\text{in ordinary binary notation}.
+$$
+
+The unique shortest qualifying seed is $u1^Wu$, so it is the numerical minimum. Keep $d=u$ and $j'=W$. Thus $c=4-2=2$, $S(2)=1$, $d_0=1$ and $V=W+2$. For the high part take $0v1$ with $v$ any mixed $L$-bit word, meaning it contains both digits. Mixed words all have full type, since replies of all zeros and all ones reach opposite states. There are $2^L-2$ choices. The allowed multipliers are precisely
+
+$$
+ H=2^{L+1}+2i+1,\qquad 1\le i\le 2^L-2.
+$$
+
+Choose $i=1$. Then $x=H2^V-2$. Only ticks 1 and 2 fall below $x$ through the tested horizon. The shifted seed from Section 5 is
+
+$$
+ z=T^2(x)=3H\,2^{V-2}-1.
+$$
+
+| Quantity | Smaller example | Larger example |
+| --- | ---: | ---: |
+| $V$ | 4,096 | 131,072 |
+| $L$ | 768 | 17,408 |
+| $H$ | $2^{769}+3$ | $2^{17409}+3$ |
+| First protected tick $t_0$ | 766 | 17,406 |
+| Last tested tick $R$ | 4,956 | 172,928 |
+| Required windows displaying the marker | 4,191 of 4,191 | 155,523 of 155,523 |
+| Of these, ticks strictly after $V$ | 860 | 41,856 |
+| Width of $z$ | 4,865 | 148,481 |
+| Ticks with no drop below $z$ | 4,954 | 172,926 |
+
+The [integer replay](check-guarded-reader.py) checks the marker inside the **specific $b$-bit window of Section 4** at every tick from $t_0$ to $R$, even after the initial parity block ends. The last miss is at tick 695 in both cases. A second check uses the actual comparator on each iterate. [Lean independently verifies](../SmallMachineRankNumericWait.lean) both widths, the cutoff $2^{256}-1$ and the absence of a drop below $z$ over the stated intervals, by the initial growth and maximum subsequent width loss. The marker locations themselves are checked by Python. Ordinary order allows this shorter proof of the wait. The marker test checks the more demanding construction used for arbitrary readers.
+
+### A finite count before choosing the high word
+
+The larger example also makes the Section 4 count nonvacuous. Here $N=2^{17}$, $L=1024\log_2 N$, $\ell=L+2$, and the fixed choice $t_0=17406$ gives $W=N-L+t_0$. The coincidence $t_0=L-2$ in these examples is only for the two displayed sizes. The proof for growing $N$ keeps $t_0$ constant.
+
+Put $p=63/64$. At early ticks $b\ge\min(\ell,\lfloor t/2\rfloor)$ by $3^2>2^3$, giving at least 1,450 disjoint six-bit slots. At late ticks $b=\ell$, giving 2,901 slots. The $41,856$ late times have $876,025,152$ possible pairs of time and odd count in total. The fraction of allowed high words discarded is at most
+
+$$
+ \frac{13\cdot 2^\ell}{2^L-2}
+ \left((V-t_0+1)p^{1450}+876025152\,p^{2901}\right)<\frac1{1000}.
+$$
+
+The script checks the inequality using exact fractions. Thus the count certifies a large set of choices, and the orbit replay supplies a specific one. The smaller example illustrates the marker test alone without relying on this estimate.
+
+## 8. Verification and limits
+
+Run the following from the repository root with Lean 4.29.0 and a [built Mathlib v4.29.0 checkout](five-state-progress.md#reproduce).
+
+```sh
+python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
+python3 -B paper/check-guarded-reader.py
+python3 -B paper/check-low-linear.py
+```
+
+The last script retains the earlier arithmetic controls with unrestricted high words, including the 105-bit example with pattern 111. Those tests are separate from the two ranking examples above.
+
 
 | Step | What is checked |
 | --- | --- |
@@ -243,6 +322,6 @@ Run `python3 -B paper/check-low-linear.py` to check 2,667 pairs of prefixes thro
 | Initial shift | [`Low.Guard.window`](../SmallMachineRankGuard.lean) converts the marker interval to a shifted failure, including the cutoff and width bounds. |
 | A related extension rule | [`Low.repeat_table`](../SmallMachineRankRepeat.lean) preserves every comparison within a lifted orbit segment under a common insertion of ones of length divisible by $\operatorname{lcm}(1,\ldots,q)$, under explicit size hypotheses. This result is independent of the count here. |
 
-Run `python3 -B SmallMachineRankAudit.py` from the repository root to rebuild these Lean components. The regular-language density argument, the count over $H$, the asymptotic choice of scales and the complete stronger bound remain **written mathematics**. The [finite checks](check-low-linear.py) exercise examples and do not establish the asymptotic statement.
+**What remains on paper.** The regular-language density lemma and its application to the low word are verified. The general high-word count, the asymptotic choice of scales and their combination into the uniform linear waiting bound have yet to be formalized. The finite examples verify particular waits and do not supply those universal quantifiers.
 
 The proof can require an enormous pattern $P$, and the wait may become visible only at enormous widths. It neither gives a useful small value of $N_0$ nor shows that any one orbit avoids a drop forever. It does isolate a restriction of the proof method. A reader forced to compare two words in lockstep cannot guarantee an early drop by choosing a more ingenious ordering, even when it is free to choose the comparison time separately for each seed.

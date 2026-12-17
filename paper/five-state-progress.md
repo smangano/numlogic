@@ -670,7 +670,10 @@ The low-aligned argument selects a sequence of widths. For $q=2$ its
 exponent is $1/8$ and for $q=3$ it is $1/23$. A [separate written argument](low-linear-wait.md)
 uses flexible end words to obtain a wait of $(\log_2 3)n-O(\log n)$
 at some width in each sufficiently late constant-length band. It is
-under review. The complete Lean result here is the power bound.
+under review. Lean now verifies the [density lemma](../mathlib/SmallMachineRankBasin.lean),
+[its application to the low word](../mathlib/SmallMachineRankBasinGuard.lean) and
+[two concrete waits for ordinary order](../SmallMachineRankNumericWait.lean).
+The general count over high words remains on paper.
 
 ### Does the proof need negative integers?
 
@@ -784,11 +787,11 @@ The two main statements are `SmallMachineU.separation` and
 `EnvelopeLower.sampled_cost` and `EnvelopeLower.NFA.impossible`.
 
 For Sections 4 and 5 run `python3 -B SmallMachineRankAudit.py` at the repository
-root. This checks 55 modules and 63 declarations in Lean 4.29.0,
+root. This checks 57 modules and 74 declarations in Lean 4.29.0,
 including `SmallMachineRank.failed_window`, `SmallMachineRank.separation`,
 `SmallMachineRank.alignment`, `SmallMachineRank.corollary9`,
 `SmallMachineRank.six_state_bound` and `SmallMachineRank.High.linear_wait`.
-To include the ordinal statements and the low-aligned power bound, use a
+To include the ordinal statements, the power bound and the density lemma, use a
 Mathlib v4.29.0 checkout. Run the following in that checkout if the
 compiled dependencies are missing.
 
@@ -797,6 +800,8 @@ lake exe cache get Mathlib.SetTheory.Ordinal.Arithmetic Mathlib.SetTheory.Ordina
     Mathlib.Analysis.SpecialFunctions.Log.Basic Mathlib.NumberTheory.DiophantineApproximation.Basic \
     Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Order.BigOperators.Group.Finset \
     Mathlib.Data.Finset.Card Mathlib.Data.Finset.Prod Mathlib.Data.Finset.Range \
+    Mathlib.Data.Fintype.Pigeonhole Mathlib.Data.Fintype.BigOperators Mathlib.Data.Fintype.Powerset \
+    Mathlib.Data.Fintype.Prod Mathlib.Data.Fintype.Pi Mathlib.Data.Nat.Find \
     Mathlib.Data.Nat.Log Mathlib.Data.Rat.Cast.Order Mathlib.Tactic.FieldSimp \
     Mathlib.Tactic.GCongr Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum \
     Mathlib.Tactic.Positivity Mathlib.Tactic.Ring
@@ -808,7 +813,8 @@ Then run the full audit from this repository.
 python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
 ```
 
-The full audit covers 65 modules and 81 declarations, including
+The full audit covers 76 modules and 108 declarations, including
+`SmallMachineRank.Basin.regular_meets_one`, `SmallMachineRank.Basin.guarded_family`,
 `SmallMachineRank.power_wait`, `SmallMachineRank.linear_wait_high`,
 `SmallMachineRank.u_minimum` and the superseded conditional
 `SmallMachineRank.collatz_minimum_bound`. The script rebuilds the

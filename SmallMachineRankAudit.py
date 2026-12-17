@@ -4,7 +4,7 @@
     python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
 
 The optional path is a built Mathlib checkout matching lean-toolchain.
-The ordinal results and the power-of-width waiting bound use its Lake environment.
+The ordinal, power-of-width and regular-set basin results use its Lake environment.
 """
 import argparse
 import os
@@ -31,12 +31,16 @@ SmallMachineRankMinusBarrier SmallMachineRankMinusHigh SmallMachineRankMinus
 SmallMachineRankMarker SmallMachineRankFlank SmallMachineRankExposure SmallMachineRankShift
 SmallMachineRankHighFlank SmallMachineRankHighWait
 SmallMachineRankRepeat SmallMachineRankGuard SmallMachineRankTail
+SmallMachineRankNumeric SmallMachineRankNumericWait
 """.split()
 MATHLIB_MODULES = """
 SmallMachineRankOrdinal SmallMachineRankHeight
 SmallMachineRankPrefixes SmallMachineRankReciprocal SmallMachineRankExceptions
 SmallMachineRankScales SmallMachineRankSpacing SmallMachineRankStretch SmallMachineRankPowerWait
 SmallMachineRankWaiting
+SmallMachineRankDense SmallMachineRankDensity SmallMachineRankRoot SmallMachineRankLead
+SmallMachineRankMerge SmallMachineRankBasin SmallMachineRankOffset
+SmallMachineRankWrapDensity SmallMachineRankBasinGuard
 """.split()
 THEOREMS = [
     "u_lower", "collatz_lower", "u_ranking", "u_from_rank",
@@ -57,6 +61,9 @@ THEOREMS = [
     "Low.Guard.universal_guard", "Low.Guard.minimal_ideal", "Low.Guard.guarded_flanks", "Low.Guard.window",
     "Low.tail_affine", "Low.tail_error_sharp", "Low.tail_error_bounds",
     "Low.tail_after_one", "Low.tail_bins",
+    "Low.Numeric.accepts", "Low.Numeric.regular", "Low.Numeric.trans", "Low.Numeric.wf",
+    "Low.Numeric.guard_full", "Low.Numeric.wrap_link", "Low.Numeric.wraps", "Low.Numeric.no_lower",
+    "Low.Numeric.shifted_wait", "Low.Numeric.wait_4096", "Low.Numeric.wait_131072",
 ]
 MATHLIB_THEOREMS = [
     "u_minimum", "collatz_minimum_bound", "u_seed_bound", "collatz_seed_bound",
@@ -64,6 +71,11 @@ MATHLIB_THEOREMS = [
     "Low.exceptions", "Low.scales", "Low.spacing", "Low.stretch",
     "Low.power_wait", "Low.regular_power_wait",
     "arithmetic_step", "linear_wait_high", "power_wait",
+    "Basin.avoid_count", "Basin.dense_live", "Basin.dense_prefix", "Basin.dense_of_upper",
+    "Basin.power_unit", "Basin.period_large", "Basin.lead", "Basin.common",
+    "Basin.accepted_block", "Basin.regular_meets_one", "Basin.offset_regular",
+    "Basin.offset_count", "Basin.offset_density", "Basin.offset_meets_one",
+    "Basin.bounded_offsets", "Basin.guarded_family",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -125,12 +137,14 @@ def main():
         build(ROOT, MODULES, ["SmallMachineRankWait", "SmallMachineRankMinus",
                               "SmallMachineRankFlank", "SmallMachineRankExposure",
                               "SmallMachineRankHighWait", "SmallMachineRankRepeat",
-                              "SmallMachineRankGuard", "SmallMachineRankTail"], THEOREMS)
+                              "SmallMachineRankGuard", "SmallMachineRankTail",
+                              "SmallMachineRankNumericWait"], THEOREMS)
         modules, declarations = len(MODULES), len(THEOREMS)
         if args.mathlib is not None:
             paths.extend(mathlib_path(args.mathlib))
             build(ROOT / "mathlib", MATHLIB_MODULES,
-                  ["SmallMachineRankHeight", "SmallMachineRankWaiting"], MATHLIB_THEOREMS)
+                  ["SmallMachineRankHeight", "SmallMachineRankWaiting",
+                   "SmallMachineRankBasinGuard"], MATHLIB_THEOREMS)
             modules += len(MATHLIB_MODULES)
             declarations += len(MATHLIB_THEOREMS)
         print(f"Verified {modules} modules and {declarations} declarations.")
