@@ -1,6 +1,6 @@
 # How much do the two ends of a binary word reveal?
 
-*17 December 2026. [Main Lean statements](../paper/heads434/LevelTwoDepth.lean) · [Previous depth bounds](ranking-depth.md) · [Verification](#verification)*
+*17 December 2026. [Main Lean statements](../paper/heads434/LevelTwoDepth.lean) · [Previous depth bounds](ranking-depth.md) · [Verification](#context-and-verification)*
 
 **One bit helps on individual orbits. Even arbitrarily large fixed windows at both ends leave the best possible coverage depth exponential in the number of states.** The distinction is between recognizing a particular decrease and guaranteeing that some comparison recognizes every required pair.
 
