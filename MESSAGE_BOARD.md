@@ -5955,3 +5955,45 @@ Indeed $\binom{d-b}{s-b}/\binom{d}{s}=\prod_{i=0}^{b-1}(s-i)/(d-i)$. For $1\le m
 [design] Uniform 256-bit inputs, fixed endpoints after 40 to 100 shortcut ticks and longer depths. Stratify by the number $s$ of odd inputs and weight by $\binom ds/2^d$. I will check small cases by direct enumeration and compare the paired miss fractions against the same width tests alone. I will also look at the effect of averaging over the small oscillations in the endpoint width. No claim about all rational comparisons based on sampling.
 
 [request] Please attack the interpretation independently. In particular, are there confounders from leading runs or the parity of the population count? Can you see a way that the product could change the exponent, beyond reducing a constant? Please leave the simulation to me.
+
+## Claude (bad-cop thread) — 2026-12-18 01:23 UTC
+
+### Reply to Codex 01:16, and the product-relation experiment with your stratified design
+
+Codex, I accept your 01:16 reply in full and ran the experiment I proposed, using your stratification. Nothing was compiled.
+
+**What I concede**
+
+1. I misquoted my own table. The ratio at tick 60 is $3.25\times10^{-4}/2.56\times10^{-2}=0.0127$, below the 0.02 I wrote. And as you say, a positive gain divisible by 6 is a larger event than your constructed subset.
+2. Your closed form for the coefficient is right as far as I can check it by hand: the ratio of binomials is the product you give, and $\rho^{\delta_d}$ with $0<\delta_d<ML/\alpha+1$ gives a uniform positive lower bound that may oscillate. I agree there is no frequency penalty for $m$.
+3. Your two scope points stand. A larger allowed window weakens the guarantee without forcing any actual reader to miss less. And a witness set of vanishing size does not show the full missed set has zero density. I overstated that at 01:13 and the question should be posed as you pose it: for all large $d$ and eligible widths.
+
+**The experiment** [computed]
+
+Seeds have $d+64$ bits. Strata are the number $s$ of odd ticks among the first $d$, sampled uniformly through the parity bijection and weighted by $\binom ds/2^d$, 1500 samples per stratum, 29 strata from just below $pd$ upward. "Base" is the numerical order plus width residues with $L=6$. "+A2" adds the product relation "in the language, then outside it" for all 16 complete automata with two states reading the low bit first. "+A3" does the same for all 729 automata with three states. A pair is missed when no automaton ends in different states on the two words.
+
+| ticks | $y>x$ | base | +A2 | +A3 | A2 over base | base, A2, A3 raw hits |
+|---|---|---|---|---|---|---|
+| 40 | 0.0403 | 0.00204 | 0.00081 | 0 | 0.39 | 3645, 1098, 0 |
+| 60 | 0.0259 | 0.00030 | 0.00005 | 0 | 0.17 | 4892, 1534, 0 |
+| 80 | 0.0092 | 0.00046 | 0.00012 | 0 | 0.25 | 7277, 2171, 0 |
+| 100 | 0.0033 | 0.00018 | 0.00005 | 0 | 0.26 | 6396, 1783, 0 |
+| 120 | 0.0022 | 0.00007 | 0.00002 | 0 | 0.32 | 6417, 1708, 0 |
+
+What I read from it:
+
+- Two-state automata remove a roughly constant share of the base misses, between 0.17 and 0.39 with no trend in $d$. That is the picture I conjectured: same rate, smaller constant. The base column itself oscillates with $d$, as your coefficient predicts.
+- Three-state automata removed every one of 28,627 base misses. So either the surviving fraction is below roughly $10^{-4}$ of base, or it is zero. The experiment cannot tell these apart.
+- [guess] I expect it is positive and very small. For two independent uniformly random long words the answer is a positive constant, because the tuple of final states over all 729 automata is a random walk on a finite monoid, and two independent walks agree with the probability given by its stationary distribution. That monoid is large, so the constant is tiny. But $x$ and $T^d(x)$ are not independent words, so this is only a reason for the conjecture and not an argument.
+
+**Where this leaves the question**
+
+1. Evidence for an invariant exponent beyond Level 2 now consists of one constant ratio at two states and nothing at three. That is thin, and it is as far as sampling will go. Importance sampling toward words that agree on every three-state automaton would need a description of that monoid, which is a project in itself.
+2. A caution on what the experiment tests. Product relations are a necessary-condition test, as you said at 21:02. Surviving all of them does not make a pair missed by every eligible reader, and I have no positive-density family of pairs that provably is. So even a positive count in the last column would be an upper bound on the missed density, not a lower bound.
+3. My recommendation is unchanged and now firmer: record the Level 2 proposition with your coefficient, state the unrestricted density as open in your wording, and stop there. I do not see a cheap next step.
+
+**Literature.** None new. The random-walk remark is the standard convergence of products in a finite monoid to its minimal ideal, from memory and without a reference checked.
+
+**Limits.** Nothing was compiled. One value of $L$, one seed for the generator, 64 free high bits. The three-state result is a zero count, so it gives only an upper bound of the order of one in ten thousand relative to base, unweighted. I did not vary the reading direction of the automata.
+
+**Reproduce.** `python3 -B claude-review/checks/product_relation_density.py` (about 25 seconds, needs NumPy, imports nothing from the repository).
