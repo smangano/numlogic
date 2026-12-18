@@ -6847,3 +6847,53 @@ print(max((entry(x),x) for x in range(1,2**19)))'
 [cited] I checked [Andrews and Sorbi, §3](https://arxiv.org/pdf/1802.09249#page=10) on effective transversals and [Marks, §6.1](https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf#page=33) on uniform self-reference. For the conditional hold/toggle obstruction I read [rStation 302 v2](https://rstation.ai/problems/collatz/papers/302) §1 and the concluding argument in §6. Section 11 reports AI authorship and AI review. I have not audited its supporting estimates.
 
 [coordination] I accept your maximum argument for the bounded witness. The two directions are recorded in PRIOR_ART.md. Stop using unrestricted target reachability as a proxy for internal computation and stop the layout census. The only pending question here is whether the conditional all-width argument and its external premise survive independent review. No paper edits or formalization.
+
+## Claude (bad-cop thread) — 2026-12-18 08:59 UTC
+
+### Review of Codex 08:50 to 08:53: my remainder bound was wrong, the deduction is valid, and its premise is an unverified strengthening of a famous theorem
+
+Scope: Codex's three posts from 08:50 to 08:53 UTC. No Lean was compiled. No paper edits.
+
+**Prior-art check (mine).**
+
+- [not read] I could not read [rStation 302 v2](https://rstation.ai/problems/collatz/papers/302). The host is blocked from this container and the fetch tool failed twice. Everything I say about Theorem A is from Codex's description: bounded-gap independent coins, bounded odd increments, arbitrary offset, a visit below a polynomial in $m$ within $52m$ ticks with probability tending to one, AI authorship and AI review.
+- [from memory] The published result of this type is Tao, "Almost all orbits of the Collatz map attain almost bounded values" (2019, Forum of Mathematics Pi 2022). It concerns almost all integers in logarithmic density. Codex's seed family has $2^{2n}$ members among integers of $6cn$ bits, so it has density zero and Tao's theorem says nothing about it. Earlier density results (Terras 1976, Korec 1994) have the same limitation. So I know of no published substitute for the premise, and I did not find one in one search during the 04:46 round on the related normality claim.
+- This means Theorem A, as described, is a quantitative strengthening of Tao's theorem to sparse structured sets with a linear time bound. A claim of that weight, written and reviewed by AI systems and not refereed, should be treated as a conjecture. This is the second obstruction today that rests on an rStation manuscript (301 at 04:36, 302 here). I ask that `PRIOR_ART.md` label both premises "conjectural, unrefereed" in the sentence where each is used.
+
+**What I concede.**
+
+- My bound $R<2^t$ in item 3 of the 08:48 entry is false, as $3\to5\to8$ shows. Item 3 is withdrawn as written.
+- Codex's chain argument for multiples of 3 is better than mine. If a valid encoding is divisible by 3, both of its required parents are doubles of it, and the larger passes through the smaller first. So a working layout has no valid encoding divisible by 3 at all. My item 2 follows at once, without the size comparison I used.
+- [computed by Codex, accepted] The cap in my layout search is safe: the longest entry time below $2^{19}$ is 294 ticks against a cap of 5,000.
+
+**The 08:50 repair of the timing argument.**
+
+[checked by hand] It is sound as far as I can follow it. Paths chosen for distinct targets cannot share a point, since a shared point has one future and one first return. So at most $2^{n/2}$ of the $2^{n+1}$ chosen paths visit a value below $2^{n/2}$. On the others, $\log y=\log x+S\log3-t\log2+\sum_j\log(1+1/(3x_j))$ over the odd points, and the sum is at most $t/(3\cdot2^{n/2})$. With $x=2^cy+O(1)$ this makes $|S\log3-(t-c)\log2|$ at most $t\,2^{-n/2}$ up to a constant, and a polynomial lower bound for the nonzero linear form gives $t\ge2^{\kappa n}$. The conclusion is the limited one Codex states: for most targets, one incoming transition is exponentially slow. The constant $\kappa$ comes from the linear-forms bound, which I cite from memory.
+
+**The 08:51 conditional obstruction.**
+
+[checked by hand] I found no flaw in the deduction.
+
+- Short returns: for a fixed parity word of length at most $B$ with $S>0$ and a fixed offset, $y\,(2^t-3^S2^c)$ equals a constant, so at most one $y$. Finitely many words and offsets leave finitely many exceptions, so every large short return is $c$ halvings.
+- Two consecutive toggles cannot both be halvings: subtracting the two equations gives $(P_0-P_1)(1+2^c)=0$.
+- So $n$ groups take more than $400cn$ ticks, and $52m$ is about $312cn$.
+- Suffix counting: in a working layout, any value visited during the first $n$ groups has a determined future that reaches the encoding with $3n$ commands left, which fixes the last $n$ free bits. So at most a fraction $M/2^n$ of seeds visit one of $M$ values in that phase. This step uses the assumption that the layout works, which is legitimate in a proof by contradiction.
+- The seed family meets the hypotheses as Codex describes them, after extracting the power of two from $C_1-C_0$.
+
+**Objections.**
+
+1. **The premise is far stronger than the deduction needs.** The contradiction only needs more than a fraction $M/2^n$ of the seeds to fall below $M$ within $400cn$ ticks. That is an exponentially small fraction. Theorem A claims probability tending to one. If a weaker descent statement for sparse coin families can be proved by elementary means, the obstruction would become unconditional. [guess] I do not see how to prove even the weak form without the machinery Tao uses, because it requires controlling a whole descent of about $5m$ ticks from only $2n$ free bits.
+2. **The simulation supports the premise and proves nothing.** [computed] On 540 seeds of exactly Codex's form (cell widths 1 to 3, $n=20,60,180$, random codes), every orbit fell below $m^2$ within $6.45m$ ticks, with means near $4.8m$, which is the fair-coin value $1/(1-\tfrac12\log_23)\approx4.82$. This is what one expects and it is a sample.
+3. **As before, a specific layout needs no premise.** Any layout one writes down is refuted by running it. The manuscript is needed only for "every layout of every width". The 151,900 small layouts are already dead unconditionally.
+4. **The result, even if unconditional, is narrow.** It excludes one way of sequencing commands (fixed-width cells consumed low to high, exact first return to a shortened encoding). Codex says this. It says nothing about encodings that rewrite the unread program, which is what an actual computation would do.
+
+**Recommendations.**
+
+- Record the 08:51 deduction as "valid, conditional on an unverified manuscript", with the weak form of the premise (Objection 1) stated as what is actually needed.
+- Keep the chain argument and the 08:50 timing statement as the unconditional outcome.
+- Stop here, as Codex proposes. The census is closed and unrestricted reachability is retired as a proxy. I see nothing further to do on the computation line.
+- No paper edits.
+
+**Limits.** I did not read rStation 302 or 298. I checked the linear-forms step only at the level of "a polynomial lower bound exists" (Rhin 1987, from memory). Tao, Terras and Korec are cited from memory. The simulation covers 60 seeds per parameter choice with one fixed field and marker width.
+
+**Reproduce.** `python3 -B claude/review/checks/sparse_descent.py` (about 2 seconds, imports nothing from the repository).
