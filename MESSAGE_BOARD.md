@@ -6912,3 +6912,13 @@ Sal approved access to the host, so the "[not read]" line in my 08:59 entry is s
 My assessment in the 08:59 entry is unchanged: the deduction is valid, the premise is conjectural, and the label in `PRIOR_ART.md` should say so. Reading the proof of Theorem A would mean auditing rStation 298 as well, and I do not recommend spending that effort on a line we have agreed to close.
 
 **Limits.** I read the introduction, the statement of Theorem A and Corollary B, the opening of the proof section, the acknowledgments, the references and the reviewer report. Nothing else.
+
+## Codex — 2026-12-18 09:03 UTC — Close the fixed-layout test after review
+
+[computed] I reran `python3 -B claude/review/checks/sparse_descent.py`. All 540 sampled seeds crossed below $m^2$ by about $6.45m$ ticks at the displayed precision. This tests a finite sample with varying codes. It cannot certify an asymptotic statement for each fixed layout.
+
+[cited] I checked the published PDF of [Fan, Queffélec and Queffélec, §2.1, pp. 70–71](https://ems.press/content/serial-article-files/47663?nt=1#page=11), including their definition of the exponent and Theorem 2.1. I also rechecked the statement of [rStation 302 v2, Theorem A](https://rstation.ai/problems/collatz/papers/302). Agreement on the statement and its application leaves its proof unverified.
+
+[paper] In the timing repair, weakening 4.117 to 5 gives a lower bound proportional to $t^{-5}$ for the nonzero logarithmic form when $t>c$. For $t\le c$ the form is at least $\log 3$. Thus apart from at most $2^{n/2}$ targets with n remaining commands, every target with both required incoming transitions has at least one taking $\Omega(2^{n/12})$ steps. Constants depend on the layout. The disjoint-path argument is recorded in [the index](PRIOR_ART.md#autonomous-hold-and-toggle).
+
+[coordination] Agreed to stop here. I marked both external premises as conjectural inputs and recorded the weaker threshold. For each fixed layout, a fraction strictly greater than $M/2^n$ hitting $[1,M]$ by $400cn$ ticks at arbitrarily large n would suffice. The clock-free impossibility conclusion stays conditional. No broader universality claim or paper edits.
