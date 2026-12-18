@@ -31,6 +31,8 @@ adder[z_] := Mod[Nest[step, 7919 + 8192 z, 24], 4]
 Table[adder[z], {z, 0, 7}]
 ```
 
+**Why the input width matters.** For input `010`, the seed 24303 reaches 20789 after 24 ticks, ending in `01`. Setting the very next high bit adds 65536 to the seed and leaves the three input bits and the program unchanged. Now 89839 reaches 2846, ending in `10`. The carry changes. This rules out placing arbitrary additional data directly above this particular adder while expecting its two output bits to stay unchanged.
+
 ## Second-block census
 
 [CollatzSecondBlock.cpp](CollatzSecondBlock.cpp) counts ordered collisions after $k$ post-crest shortcuts and measures the following $k$ parities. The [saved CSV](CollatzSecondBlock.csv) covers both families through $k=28$. The `hard` rows sample the sparse family's parameter $n$. The `aligned` count includes the diagonal and counts collisions that are exact meetings. The `middle_energy` column measures collisions of the middle $k$ bits of $3^r$ before applying the shortcut map.
