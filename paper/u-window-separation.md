@@ -1,6 +1,6 @@
-# When the middle bits are necessary for a termination proof
+# When finite-state rankings need the middle bits
 
-18 December 2026 · [Lean theorem](heads434/UWindowSeparation.lean) · [Four earlier controls](ranking-controls.md) · [How the ranking works](five-state-progress.md#4-what-changes-when-the-checker-can-compare-two-full-words)
+18 December 2026 · [Lean separation](heads434/UWindowSeparation.lean) · [Linear waiting time](#can-a-ranking-wait-for-a-better-moment) · [Four earlier controls](ranking-controls.md) · [How the ranking works](five-state-progress.md#4-what-changes-when-the-checker-can-compare-two-full-words)
 
 **One finite-state comparison that reads the entire word proves convergence of the five-state machine $U$. No finite collection of comparisons confined to fixed windows at the two ends covers all its forward pairs.** Lean verifies both statements for the same machine, the same stopping rule and the same kind of comparison.
 
@@ -82,11 +82,49 @@ Suppose an accepting path has $q\le Q$ states available. Cut it just when the se
 
 This [initial-run version of the rejection lemma](heads434/HeadReject.lean) handles any common high window ending in a 1. It does not require an automaton to store $T$.
 
+## Can a ranking wait for a better moment?
+
+A missed pair alone leaves a loophole. Perhaps the ranking can always certify **some** decrease within ten ticks, even if it misses the pair six ticks apart. Let the ranking choose a different delay at each start and allow the orbit to reach a fixed settled range instead.
+
+[Lean rules this out](heads434/UWindowWait.lean#L153) for every **single** ranking with fixed end windows. In fact, the worst-case wait grows at least linearly in the input width. Write $w(x)$ for the number of bits in $x$ and keep $D=2^k L$ from above. For each cutoff $B$ and each integer $r$ with
+
+$$
+r\ge b+k+2Q^2,\qquad r>w(B),
+$$
+
+there is a seed $x$ such that
+
+$$
+Dr\le w(x)\le 2Dr,\qquad U^t(x)>B\ (0\le t\le r),\qquad
+\neg R(x,U^t(x))\ (1\le t\le r).
+$$
+
+So the ranking fails to certify a decrease throughout at least $w(x)/(2D)$ ticks on arbitrarily wide inputs. The machine itself still converges. The [full-word comparison](heads434/UWindowSeparation.lean#L55) certifies a decrease on the very first tick from every input above 1.
+
+### Follow the decreases the ranking chooses
+
+Begin with $n=b+Dr$ ones. The first $Dr$ ticks each gain one bit. The bottom $b$ bits remain ones throughout. Give each time $i$ a label consisting of the high $k$ bits at that time and the remainder of $i$ upon division by $L$. There are at most $D$ labels.
+
+Suppose that from every time through $(D-1)r$ we can choose a later point within $r$ ticks that ranks lower. Follow those choices $D$ times.
+
+$$
+0=t_0<t_1<\cdots<t_D\le Dr,\qquad 1\le t_{i+1}-t_i\le r.
+$$
+
+The $D+1$ selected times force a repeated label. **Transitivity** says the later point in that repeated pair ranks below the earlier one, even if the choices skipped many ticks. The repeated label gives equal high bits and a width gain divisible by $L$, so [the rejection lemma](heads434/UWindow.lean#L34) forbids exactly that comparison.
+
+Consequently some time $i\le(D-1)r$ offers no decrease within the next $r$ ticks. Restart there. The seed has width $b+Dr+i$, which gives the stated bounds since $b\le r$. Lean verifies the [finite counting argument](heads434/UWindowWait.lean#L19), [the restart on the actual orbit](heads434/UWindowWait.lean#L68) and [the linear bound](heads434/UWindowWait.lean#L121).
+
+**Example.** Allow three states, two high bits and three low bits. Then $L=6$ and $D=24$. For a requested wait of 24 ticks and a cutoff of 1, begin with 579 ones. For each eligible ranking there is a restart within the first 552 ticks, giving an input of 579 to 1,131 bits with no certified decrease in the next 24 ticks. The restart can depend on the ranking.
+
+This lower bound on a ranking's wait differs from an upper bound on the program's running time, a question studied by [Schmitz](https://arxiv.org/abs/1407.5896). For $U$ the [earlier convergence proof](../SmallMachineUConvergence.lean#L35) supplies an upper bound on actual time to reach 1.
+
 ## Quantifiers and limits
 
 * [Specified windows](heads434/UWindow.lean) give the explicit upper bound $D$ on the time to a missed pair from the restarted seed. For a low window of size $b(w)$ growing with width $w$, the same proof works if eventually $b(w)+k+2D\le w$. At sample time $t$ the low run has length $w-2t$. Thus even a reader permitted to see all but a sufficiently large **constant** band can fail.
 * [A fixed state budget](heads434/LevelTwoFinite.lean) admits only finitely many reader tables. Each table admitting any fixed windows has a finite witness, and the maximum gives common windows. The resulting bound for all such readers at once is finite. This argument does not give a numerical estimate of that maximum in terms of $Q$.
-* For one end-window ranking, even a decrease at every tick is impossible, since transitivity would imply all-pair coverage. The family result concerns all forward pairs. It does not rule out a family whose members divide up just the individual steps.
+* For a fixed budget, [one linear factor works for every single eligible ranking](heads434/UWindowWait.lean#L165). Each ranking can have a different witness. The adaptive proof needs the same order throughout a chain. The family result concerns all forward pairs. It does not rule out a family whose members divide up just the individual steps.
+* The bound $D$ is sufficient. We have no optimality claim. In the worked example, increasing the high window to five bits gives `11111`, `10001` and `10000` at times 0, 6 and 12. The first three samples need not repeat. A different argument might still improve the bound.
 * The result is about a specified form of proof for $U$. It supplies no lower bound on the length of an arbitrary mathematical proof, no test for convergence in general, and no inference that Collatz diverges. The observer's limitation can be real even when the underlying machine provably converges.
 
 ## Prior work and verification
@@ -95,4 +133,4 @@ This [initial-run version of the rejection lemma](heads434/HeadReject.lean) hand
 
 This is a project result building on [the ranking for $U$](five-state-progress.md), [our earlier Collatz window methods](ranking-ends.md) and [Claude's exploratory check](../claude-review/checks/hidden_progress_u.py). No priority claim is made.
 
-From the repository root run `python3 -B paper/check-head-transfer.py --finite-cover`. It rebuilds the local proofs with Lean 4.34.1 and Mathlib and checks the axioms. The principal statements are `UWindow.separation`, `UWindow.window_miss`, `UWindow.budget_miss` and `UWindow.example_pair` in the namespace `SmallMachineRank.Depth`.
+From the repository root run `python3 -B paper/check-head-transfer.py --finite-cover`. It rebuilds the local proofs with Lean 4.34.1 and Mathlib and checks the axioms. The principal statements are `UWindow.separation`, `UWindow.window_miss`, `UWindow.budget_miss`, `UWindow.example_pair`, `UWindow.linear_delay` and `UWindow.no_bounded_wait` in the namespace `SmallMachineRank.Depth`.
