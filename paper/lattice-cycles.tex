@@ -28,7 +28,7 @@
 \title{Cycles of the lattice Collatz map in every dimension:\\
 answers to two open problems of Albertin, Bradshaw and Nguyen}
 \author{Salvatore R. Mangano\\{\normalsize\texttt{smangano@into-technology.com}}}
-\date{Draft of 18 December 2026}
+\date{Draft of 18 December 2026 (revised)}
 
 \begin{document}
 \maketitle
@@ -39,14 +39,14 @@ extension $C_n$ to $\Z^n$, in which all coordinates are halved when all are
 even and otherwise every coordinate $x$ is sent to $(3x+(x\bmod 2))/2$.
 They ask (Open Problem~1) whether for some $n$ the map $C_n$ has a cycle on
 which exactly $24/65$ of the points have all coordinates even, and
-(Open Problem~2) how many cycles of each of the ten lengths in their
-table of planar cycles $C_n$ has, as a function of $n$. We answer both.
+(Open Problem~2) for each of the ten lengths in their table of planar
+cycles, how many cycles $C_n$ has, as a function of $n$. We answer both.
 No cycle of $C_n$ has that ratio, for any $n$ and any cycle length. For
 each of the ten lengths the number of cycles, up to permutation of
 coordinates, is an explicit integer combination of the binomial
 coefficients $\binom nk$ with $k\le5$; at $n=2$ the formulas give the
 authors' 41 cycles and, counted without the permutation symmetry, the
-77 cycles of Kucinski's census of the equivalent map on the Gaussian
+77 cycles in Kucinski's census of the equivalent map on the Gaussian
 integers. The proofs are computer-assisted: short reductions bring each
 statement to a finite search, which was run by independent programs and
 re-evaluated inside the Lean~4 proof assistant. \textbf{This work was
@@ -68,20 +68,27 @@ C_n(z_1,\dots,z_n)=
 where $x\bmod2\in\{0,1\}$ for every integer $x$. For $n=1$ this is the usual
 accelerated Collatz map on $\Z$. For $n=2$ it is the map of Albertin,
 Bradshaw and Nguyen~\cite[Eq.~(2)]{ABN}, which is Joseph's extension of
-the $3x+1$ map to the Gaussian integers~\cite{Joseph} written in
-coordinates; Kucinski~\cite{Kucinski} studied the cycles of that map and
+the $3x+1$ map~\cite{Joseph}, restricted to the Gaussian integers and
+written in coordinates; Kucinski~\cite{Kucinski} studied the cycles of that map and
 listed all of them with period at most 400. The general $C_n$ is defined
 in \cite[\S5]{ABN}.
 
-A \emph{cycle} is a finite orbit $\Omega$ of $C_n$, and $|\Omega|$ is its
-length, that is, its least period. Write $\Omega_{\E}$ for the set of points
+A \emph{cycle} is the orbit $\Omega$ of a periodic point $z$ of $C_n$.
+Its \emph{length} $|\Omega|$ is the least $L\ge1$ with $C_n^L(z)=z$, and
+its points are $z,C_n(z),\dots,C_n^{L-1}(z)$. Write $\Omega_{\E}$ for the set of points
 of $\Omega$ all of whose coordinates are even (for $n=2$ this is the set
-$\Omega_{ee}$ of~\cite{ABN}). The main observation of~\cite{ABN} is that
-for every planar cycle they found, $|\Omega_{ee}|/|\Omega|$ is a
-semiconvergent of the continued fraction of $1-\log_32$. The
-semiconvergent $24/65$ is the first one that no known cycle attains, and
-\cite[Proposition~8]{ABN} states that no planar cycle attains it. The
-authors then pose the following problems \cite[\S5]{ABN}.
+$\Omega_{ee}$ of~\cite{ABN}). The ratios $|\Omega_{ee}|/|\Omega|$ of the planar cycles in
+\cite[Table~1]{ABN} are close to $\alpha=1-\log_32$, and \cite{ABN}
+relates them to the continued fraction of~$\alpha$. Call $p/q$ a
+\emph{best approximation} of $\alpha$ if it is closer to $\alpha$ than
+every other fraction with denominator at most $q$. Apart from the zero
+tuple, whose ratio is $1$, and the cycle of length $103$, whose ratio is
+$38/103$, each ratio in \cite[Table~1]{ABN} is a best approximation of
+$\alpha$. The fraction $24/65$ is the first best approximation, and the
+first entry of \cite[Table~2]{ABN}, that no cycle in their Table~1
+attains, and \cite[Proposition~8]{ABN} states that no planar cycle
+attains it. The authors then pose the following problems
+\cite[\S5]{ABN}.
 
 \begin{itemize}
 \item \textbf{Open Problem 1.} Is there an $n$ for which $C_n$ has a cycle
@@ -129,10 +136,12 @@ a cycle of length~1, as in \cite[Table~1]{ABN}. At $n=2$ the ten values
 sum to $41$, the number of cycles in \cite[Table~1]{ABN}. Counting instead
 every cycle of $C_2$ separately, a cycle whose two coordinates differ is
 counted twice, and the ten values become $4,3,9,2,10,5,30,2,10,2$, which
-is Kucinski's count for every period and sums to his 77
-cycles~\cite[Table~1]{Kucinski}. So the convention of
-Theorem~\ref{thm:op2} agrees with both earlier tables, and the theorem
-shows that both planar tables are complete at these ten lengths, with no
+is Kucinski's count for every period and sums to the 77 cycles in
+Kucinski's census~\cite[Table~1]{Kucinski}. So the two earlier tables
+agree with each other and with Theorem~\ref{thm:op2} once ordered
+coordinates are converted to classes under permutation. Kucinski's
+census is complete in the plane for periods up to $400$; the theorem
+adds that the planar lists at these ten lengths are complete with no
 bound on the size of the entries.
 
 The search behind Theorem~\ref{thm:op1} also gives the following.
@@ -149,8 +158,8 @@ $|\Omega|\in\{2,5,8,46\}$.
 
 \paragraph{What is new and what is not.}
 The tools are classical. The product identity around a cycle and the
-resulting bound on a small element go back to the earliest work on
-Collatz cycles~\cite{Steiner,Eliahou}. For the planar map the bounds we
+resulting bound on its smallest element are standard in the study of
+Collatz cycles; see \cite[Lemma~2.2 and Theorem~2.1]{Eliahou}. For the planar map the bounds we
 use are those of Kucinski~\cite[Theorem~1, Corollary~2]{Kucinski} and of
 \cite[Proposition~8]{ABN}, whose proof already contains the numerical
 cutoff $1193$ that appears in Lemma~\ref{lem:phase}. Our contribution is
@@ -265,8 +274,10 @@ and every coordinate is nonpositive, or the tuple is zero.
 
 \begin{proof}
 Unroll $x\mapsto(3x+\epsilon)/2$ and $x\mapsto x/2$ over the $L$ ticks.
-If $x\ne0$ then the sum is not zero, and its sign gives the sign of
-$2^L-3^a$, which is the same for all coordinates.
+Since $L\ge1$, the integer $2^L-3^a$ is not zero. For a nonzero
+coordinate $x$ the sum in \eqref{eq:closure} is therefore not zero, hence
+positive, so $x$ has the same sign as $2^L-3^a$. That sign is the same
+for all coordinates.
 \end{proof}
 
 So a nonzero cycle is either \emph{positive} (all coordinates
@@ -300,7 +311,9 @@ orbit can be started at a point of the cycle such that
 $(3m+1)^{q}\ge2^{p}m^{q}$;
 \item for every $t\ge0$,\quad $x_t^{\,q}\,2^{qt}\ \ge\ m^{q}\,2^{p\,a_t}$.
 \end{enumerate}
-For $(p,q)=(65,41)$ condition~1 holds exactly for the odd $m\le1191$.
+For $(p,q)=(65,41)$ an integer $m\ge1$ passes the test in condition~1
+(odd, with the stated inequality) exactly when it is one of the $596$ odd
+numbers $m\le1191$.
 \end{lemma}
 
 \begin{proof}
@@ -323,7 +336,8 @@ Condition~2 is what the choice of starting point adds.
 
 \subsection{One search for all dimensions}
 
-Fix an odd $m\le1191$. The unknown support $S_0$ is a subset of
+Throughout this subsection and the next, $(p,q)=(65,41)$. Fix an odd
+$m\le1191$. The unknown support $S_0$ is a subset of
 $\{1,\dots,m\}$ that contains $m$. We do not enumerate subsets. Instead
 we follow all the \emph{labels} $1,\dots,m$ at once along each possible
 word. A node of the search tree is a word $w$ of length $t$, together
@@ -394,7 +408,7 @@ By Lemmas~\ref{lem:phase} and~\ref{lem:exact}, a cycle with ratio $24/65$
 reaches a repeat leaf in the tree of some odd $m\le1191$, and the
 segment at that leaf satisfies $65(a_t-a_s)=41(t-s)$. The 596 trees were
 searched exhaustively. They have $39{,}735{,}883$ expanded nodes in all, the largest
-tree ($m=31$) has $710{,}997$ nodes and the deepest node is at depth
+tree ($m=31$) has $710{,}997$ and the deepest expanded node is at depth
 $2{,}293$ ($m=57$). There are $1{,}136$ repeat leaves. None of them
 satisfies $65(a_t-a_s)=41(t-s)$.
 \end{proof}
@@ -453,6 +467,8 @@ $c_5$ &   &   &   &   & 1 &   & 1 &   &   &  \\
 \bottomrule
 \end{tabular}
 \end{center}
+For $L=1$ the rows ``sign'' and ``$\A$ ticks'' describe the nonzero fixed
+point $\{-1\}$; the empty support has one $\E$ tick and no $\A$ tick.
 The supports are listed in the Appendix. The one-element supports are
 the cycles of the accelerated Collatz map on $\Z$ through $-1$, $1$, $-5$
 and $-17$; the fifth known cycle of that map, $0$, is the empty support.
@@ -467,8 +483,11 @@ For lengths $2,5,8,46$, the proof of Theorem~\ref{thm:gap}(1) shows that
 every positive cycle of these lengths passes through a repeat leaf, where
 its support is the set of values at time $s$ of a subset of the surviving
 labels. At each of the $1{,}136$ repeat leaves, every nonempty subset of
-the surviving labels was iterated directly under the map, and the cycles
-found were collected up to rotation. This gives the columns $L=2,5,8,46$
+the surviving labels was iterated from the definition of the map, on its
+own, so that a subset which does not follow the word of the leaf is
+judged by the branches it actually takes. Each subset on a cycle of the
+required length was recorded by the least point of its lap, which
+identifies cycles up to rotation. This gives the columns $L=2,5,8,46$
 of the table.
 
 \subsection{A box for negative cycles}
@@ -488,8 +507,8 @@ $\mu=\min_ty_t$ then $2^L\ge(3-1/\mu)^a$, so $\mu\le M$.
 
 This is the argument of \cite[Theorem~1, Corollary~2]{Kucinski} applied
 to the largest magnitude. For a negative cycle $3^a>2^L$, and $M$
-decreases as $a$ grows, so the least such $a$ gives a box valid for all
-$a$. The values are
+does not increase as $a$ grows, so the least such $a$ gives a box valid
+for all $a$. The values are
 \begin{center}
 \begin{tabular}{rcccccccccc}
 \toprule
@@ -513,14 +532,15 @@ $\emptyset$ and $\{-1\}$, and $N_n(1)=n+1$.
 \emph{Lengths $3,11,19$.} For length $19$ the $2^{295}$ supports in the box are
 too many to enumerate, but every element of the support must return to itself after
 one lap along the word of the cycle. For each word with $a$ letters $\A$
-and $L-a$ letters $\E$, where $3^a>2^L$, one computes the magnitudes in
-$\{1,\dots,M\}$ that return along that word, then iterates every nonempty
-subset of those under the map itself and keeps the ones whose first return
-is at $L$. Two programs did this, one following the labels forward in a
-tree as in Section~\ref{sec:op1} and one running each word backwards
-(the inverse of $\A$ on magnitudes sends $y\not\equiv2\pmod3$ to
-$\lfloor(2y+1)/3\rfloor$, and $y\equiv2$ has no preimage). They agree
-with the table.
+and $L-a$ letters $\E$, where $3^a>2^L$, only the magnitudes in $\{1,\dots,M\}$ that return along that word can
+belong to the support. Two programs used this. The first runs each word
+backwards to find the returning magnitudes (the inverse of $\A$ on
+magnitudes sends $y\not\equiv2\pmod3$ to $\lfloor(2y+1)/3\rfloor$, and
+$y\equiv2$ has no preimage), then iterates every nonempty subset of them
+under the map itself and keeps those that follow the word and first
+return at $L$. The second follows the labels forward, groups the words
+by rotation, and counts the subsets of returning labels that supply an
+odd element at every $\A$ tick. They agree with the table.
 
 \subsection{Lengths 84 and 103}
 
@@ -529,7 +549,8 @@ negative. Let $a_0=53$ for $q=84$ and $a_0=65$ for $q=103$; this is the
 least $a$ with $3^a>2^q$.
 
 \emph{The number of $\A$ ticks is $a_0$.} If $a\ge a_0+1$,
-Lemma~\ref{lem:neg} gives $M=16$ for $q=84$ and $M=19$ for $q=103$.
+Lemma~\ref{lem:neg} gives $M\le16$ for $q=84$ and $M\le19$ for $q=103$,
+with equality at $a=a_0+1$.
 All $65{,}535$ nonempty supports in $\{-16,\dots,-1\}$ and all
 $524{,}287$ in $\{-19,\dots,-1\}$ were iterated; none first returns at
 tick $84$, respectively $103$.
@@ -545,12 +566,13 @@ for $q=103$, and
 \begin{equation}\label{eq:negprefix}
 y_t^{\,a}\,2^{at}\ \le\ y_0^{\,a}\,2^{q\,b_t}\qquad\text{for all }t\ge0 .
 \end{equation}
-The search starts with the labels $1,\dots,y_0^{\max}$ and extends a word
-one tick at a time, for at most $q$ ticks with at most $a$ letters $\A$,
-using these rules.
+Let $y_0^{\max}$ be $8459$ or $1385$. The search starts with the labels
+$1,\dots,y_0^{\max}$ and extends a word one tick at a time. The first
+tick is $\A$, and a word has at most $a$ letters $\A$ and at most $q-a$
+letters $\E$. The rules are as follows.
 \begin{itemize}
-\item At an $\E$ tick, labels with odd value are deleted.
-\item At an $\A$ tick, an odd label with value $y$ is deleted if
+\item At an $\E$ tick, labels whose current value is odd are deleted.
+\item At an $\A$ tick, a label whose current value $y$ is odd is deleted if
 $(3^a-2^q)\,y<3^{a-1}$. Indeed, by \eqref{eq:closure} read from that tick,
 $(3^a-2^q)y$ is a sum whose first term is $3^{a-1}$. This removes odd
 values below $160$ for $q=84$ and below $22$ for $q=103$.
@@ -561,13 +583,19 @@ always eligible. A node with no eligible label is discarded.
 \item A node at which some earlier $\A$ tick has lost all its odd labels
 is discarded.
 \item When at most six labels remain, or the lap is complete, each
-nonempty subset of the remaining labels is iterated directly under the
-map for the rest of the lap, and kept if it has least period $q$.
+nonempty subset of the remaining labels that has supplied an odd element
+at every $\A$ tick so far is a candidate. A candidate that returns after
+$q$ ticks is replayed from its starting values under the map itself and
+kept if its least period is $q$.
 \end{itemize}
 As in Lemma~\ref{lem:exact}, the elements of a real cycle at the chosen
 starting point are never deleted along the cycle's own word, so the cycle
-is among the subsets tried at a leaf; and every reported cycle is
-replayed from the definition of the map. The tree has depth at most $q$,
+is among the candidates at a leaf; and every reported cycle is
+replayed from the definition of the map. The two programs implement the
+last rule differently (one continues candidates from the leaf using
+recorded witnesses, the other replays each from the start), and one uses
+a floating-point filter with an exact integer fallback where the other
+uses integer thresholds throughout. The tree has depth at most $q$,
 so it is finite.
 
 \begin{center}
@@ -593,7 +621,12 @@ Theorem~\ref{thm:op2}, given the computations.
 Each exhaustive step was computed more than once. The table lists, for
 each step, the two independently written programs and the Lean module that
 re-evaluates the step from its own definitions. Paths are in the
-repository at the pinned commit.
+repository at the pinned commit. The node counts quoted in
+Sections~\ref{sec:op1} and~\ref{sec:op2} belong to the external
+programs. The Lean searches are organised differently (for instance, the
+Lean search for Theorem~\ref{thm:op1} also starts from even $m$ and
+detects repeats against one saved state), so Lean certifies the
+conclusions, not those statistics.
 
 \begin{center}
 \small
@@ -655,48 +688,54 @@ for \src{no_24_65} and five times for \src{table_counts} (the positive
 catalogue, the negative search at length $19$, the small boxes for the
 number of $\A$ ticks, and the two long replays). These steps trust
 compiled code, including arbitrary-precision integer arithmetic.
-The command
+The commands
 {\small
 \begin{verbatim}
-python3 -B paper/check-lattice-2465.py --only classification --long both --compile-replay
+python3 -B paper/check-lattice-2465.py --only exclusion --jobs 8
+python3 -B paper/check-lattice-2465.py --only classification --jobs 120 \
+        --compile-replay --long both
 \end{verbatim}
 }\noindent
-rebuilds everything from clean sources and audits the axioms; it took
-about 34 minutes on a 120-core machine. The two long searches themselves
+rebuild Theorem~\ref{thm:op1} and Theorem~\ref{thm:op2} respectively from
+clean sources and audit the axioms. The second took about 34 minutes
+with 120 workers on a Linux machine; its compiled replay needs Linux. The two long searches themselves
 take under two minutes in C on four cores.
 
 \paragraph{A direct census.}
 As a check that uses none of the reductions, the program
-\src{experiments/LatticePaperChecks.c} iterates every tuple in a box
-until it closes a cycle or grows past $4\cdot10^{12}$, and counts the
-cycles reached. In dimension~2 with entries in $[-3000,3000]$ it finds
+\src{experiments/LatticePaperChecks.c} iterates one sorted representative of every
+tuple in a box until it closes a cycle, has an entry larger than
+$4\cdot10^{12}$ in absolute value, or has run $20{,}000$ steps, and counts
+the cycles detected. In dimension~2 with entries in $[-3000,3000]$ it finds
 exactly the $41$ cycles, with the counts of Theorem~\ref{thm:op2}.
 In dimension~3 with entries in $[-600,600]$ it finds $4,3,13,3,26,6,58,3$
 cycles of the eight shorter lengths and $3$ of length $103$, as in the
 theorem, and $12$ of the $15$ cycles of length $84$. In dimension~4 with
 entries in $[-90,90]$ it finds the predicted $5,4,26,6,80,10,6$ and $6$
 cycles of lengths $1,2,3,5,8,11,46$ and $103$, and $118$ of the $146$
-cycles of length $19$; no start in that small box reaches a cycle of
-length $84$.
+cycles of length $19$; no cycle of length $84$ was detected in that
+small box.
 A census gives lower bounds only, since a cycle is seen only if some
-start in the box reaches it. No cycle of any other length was reached in
-these runs. The same program performs the two enumerations in the
+start in the box reaches it within the limits. No cycle of any other
+length was detected in these runs. The same program performs the two enumerations in the
 paragraph on the number of $\A$ ticks.
 
 \section{Remarks and open questions}
 
 \begin{enumerate}
-\item \textbf{The ratios.} For the ten lengths the ratio
-$|\Omega_{\E}|/|\Omega|$ takes the values $1$ (the zero tuple) and
+\item \textbf{The ratios.} For $n\ge2$ the ratio
+$|\Omega_{\E}|/|\Omega|$ at the ten lengths takes the values $1$ (the
+zero tuple) and
 $0,\frac12,\frac13,\frac25,\frac38,\frac4{11},\frac7{19},\frac{17}{46},
-\frac{31}{84},\frac{38}{103}$ in every dimension, because the number of
-$\A$ ticks is forced at each length. This is consistent with the
-semiconvergent observation of~\cite{ABN}. Whether every cycle of $C_n$
-has a semiconvergent ratio remains open, and so does the existence of
-cycles of other lengths. By Theorem~\ref{thm:gap}, a further cycle would
-have ratio below $24/65$, and if positive it would have length at least
-$149$.
-\item \textbf{More coordinates do not help.} At lengths
+\frac{31}{84},\frac{38}{103}$, the same in every dimension, because the
+number of $\A$ ticks is forced at each length. For $n=1$ only the lengths
+$1,2,3,11$ occur, with ratios $1,0,\frac12,\frac13,\frac4{11}$. All
+of these except $1$ and $38/103$ are best approximations of
+$1-\log_32$ in the sense of the Introduction; $38/103$ is not, since
+$38/103<31/84<1-\log_32$. Whether $C_n$ has cycles of other lengths
+remains open. By Theorem~\ref{thm:gap}, a further cycle would have ratio
+below $24/65$, and if positive it would have length at least $149$.
+\item \textbf{Support sizes at these ten lengths.} At lengths
 $5,46,84$ and $103$ every cycle has exactly two distinct nonzero values
 and at length $11$ at most two, while lengths $8$ and $19$ admit
 supports of up to five elements and none larger. We have no conceptual
@@ -705,11 +744,12 @@ explanation for the bound five.
 mixed parity, is not addressed here. The method needs every coordinate to
 follow one common branch, so it does not apply directly to rules in which
 coordinates branch separately.
-\item \textbf{The classical problem.} Nothing here bears on the Collatz
-conjecture itself. For $n=1$ the results say only that the accelerated
-map on $\Z$ has no cycle with ratio $24/65$ and has exactly the known
-cycles at these ten lengths, which is consistent with what is known
-about cycles of that map.
+\item \textbf{The classical problem.} For $n=1$ the results say that
+the accelerated map on $\Z$ has no cycle with ratio $24/65$, has exactly
+the known cycles at these ten lengths, and has no other positive cycle
+of length below $149$, which is consistent with what is known about
+cycles of that map. They leave the Collatz conjecture untouched: both
+convergence and the existence of longer positive cycles remain open.
 \end{enumerate}
 
 \section*{Acknowledgements}
@@ -766,11 +806,11 @@ $\{-1012,-1033\}$, $\{-1134,-1511\}$.
 \item[$L=103$:] $\{-187,-234\}$.
 \end{description}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{9}\raggedright
 \bibitem{ABN} E.~T. Albertin, Z.~P. Bradshaw and A.~Nguyen,
 \emph{On a lattice Collatz function with nontrivial cycles}, preprint,
-ResearchGate, 2025.
-\url{https://www.researchgate.net/publication/391700765}
+ResearchGate, 2025, DOI 10.13140/RG.2.2.28335.65446.
+\url{https://www.researchgate.net/publication/391700765_On_a_Lattice_Collatz_Function_with_Nontrivial_Cycles}
 
 \bibitem{Eliahou} S.~Eliahou, The $3x+1$ problem: new lower bounds on
 nontrivial cycle lengths, \emph{Discrete Math.} \textbf{118} (1993),
@@ -787,9 +827,6 @@ Gaussian integers}, manuscript, University of Scranton, 2000.
 programming language, in \emph{Automated Deduction -- CADE 28}, Lecture
 Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
 
-\bibitem{Steiner} R.~P. Steiner, A theorem on the Syracuse problem, in
-\emph{Proc. 7th Manitoba Conference on Numerical Mathematics and
-Computing}, 1977, 553--559.
 \end{thebibliography}
 
 \end{document}
