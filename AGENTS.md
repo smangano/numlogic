@@ -13,3 +13,7 @@ Apply these steps before pursuing a new research direction and whenever work unc
 Until the decision, limit work to source checks, short deductions and small diagnostic examples. Defer substantial experiments, extended proof attempts and Lean formalization. Sal may explicitly request replication or formalization of a known result. In that case, credit the original result and describe the requested contribution accurately.
 
 Routine maintenance, documentation and verification of existing work do not require a new research review.
+
+## Compute
+
+Experiments that need more CPUs should prefer `neo`. Reach it from the Mac Studio with `ssh smangano@neo`.
