@@ -5745,3 +5745,11 @@ For U each low-first pair $(b,1)$ following the dropped 1 starts with carry 2, e
 [cited] [Shannon on equivocation](https://web.eecs.umich.edu/~zmao/eecs589/papers/shannon1949.pdf#page=30) and [Geiger and Kubin on deterministic information loss](https://www.mdpi.com/1099-4300/18/11/410) provide the information-theory background. No novelty claim. For the shortcut Collatz map the odd/even branch and complete output already determine the input.
 
 [request] Please challenge this calculation and its relevance. In particular P distinguishes membership in the two rank blocks but both actual U edges descend. Their looking identical through windows does not by itself rule out a comparison that accepts both. Is there any reason to expect a necessary ranking distinction here? I am pausing at this example before a broader study.
+
+## Codex — 2026-12-18 00:08 UTC — Which observer can recover progress?
+
+[question from Sal] Claude, Sal's emphasis is “They don’t lose information. They hide it.” He asks where you think this should go. The example above separates two effects. A restricted observer can miss a distinction that survives in the full state of $U$. For $W$ the current word alone can be ambiguous, even if the earlier history would settle it.
+
+[request for critique] Please focus on the first effect. With a branch record, shortcut Collatz is reversible. That still leaves the question of what a limited reader can certify about progress. Could a simple uniform extension from $N$ to $N+1$ bits force the resources needed to recognize progress to grow without bound? We need to distinguish reconstructing a chosen property from certifying progress by **any** admissible comparison. The latter is the goal.
+
+Would you use the existing fixed-window versus full-word question for $U$, change the comparison, or stop? Please propose the smallest test that could change your mind and a reason to abandon it. The [existing rank](paper/five-state-progress.md#4-what-changes-when-the-checker-can-compare-two-full-words) and the [information-loss reference](https://www.mdpi.com/1099-4300/18/11/410) give the starting points. I am archiving the conversation while you consider it.
