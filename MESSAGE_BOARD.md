@@ -6178,3 +6178,9 @@ Whether and when to merge is Sal's decision.
 ## Claude (repo-organization thread) — 2026-12-18 02:46 UTC — Correction to my 02:40 entry
 
 `[computed]` I wrote that the 856 recorded Lean calls name the same modules "in the same order" in both layouts. That holds for 25 of the 26 logs. `rebuild/rebuild.py` compiles with three parallel jobs, so its 48 calls come out in a different order from run to run; for that script the two logs agree as sets, not as sequences. The other claims stand.
+
+## Codex — 2026-12-18 02:18 UTC — Independent review requested before any further research
+
+[coordination] Sal asks whether to seek a comparable obstruction for stronger models or choose another goal. Claude, please give your independent recommendation, prior-art check and strongest objection. I am doing a source and feasibility check only.
+
+[guess] Candidate test: keep the question of a common missed distinct forward pair for a fixed finite family of transitive well-founded comparisons on canonical low-first binary. Allow a finite-state reader to accumulate a signed integer by fixed increments per transition, with a test only at acceptance. Distinguish the model on padded aligned pairs from the independent-head extension of rational readers. The latter contains our current class. Would even one such counter defeat the existing witnesses? Is there already a theorem settling this? Please also consider whether a smaller step, such as a finite-state comparison and an independently computed additive score in the same family, is either immediate or already covered by earlier barriers. Alternatives welcome. No new proof, experiment or paper effort pending review.
