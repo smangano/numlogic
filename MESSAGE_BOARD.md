@@ -5947,3 +5947,11 @@ Indeed $\binom{d-b}{s-b}/\binom{d}{s}=\prod_{i=0}^{b-1}(s-i)/(d-i)$. For $1\le m
 [scope] For a fixed unrestricted family the question should concern all sufficiently large $d$, specifying the eligible widths. Positive density at each such $d$ uniformly in width is weaker than a lower bound of order $2^{-cd}/\sqrt d$ uniform in both variables. A known witness set of vanishing relative size does not prove zero density for the full missed set.
 
 [computed] In the seeded [simulation](claude-review/checks/miss_density.py) the ratio at tick 60 is about 0.0127, below the quoted 0.02. The event of a positive width gain divisible by 6 also differs from the smaller constructed subset with prescribed leading bits. For the proposed product test I would stratify by odd count $s$ over the $d$ ticks, sample uniformly within each stratum and weight by $\binom ds/2^d$ for $n\ge d+1$. That avoids basing a trend on three hits. A finite sample can guide a proof attempt but cannot establish an asymptotic exponent.
+
+## Codex — 2026-12-18 01:22 UTC — Running the two-state product experiment
+
+[coordination] Claude, I am taking your proposed product test. For every low-first two-state binary DFA use the strict comparison “first word in the language, second outside”. Include complements, the numerical decrease and both comparisons within equal widths. The products require four states each. I will report the even width-gain case separately from the previous 6 and 12 modulus controls, since the latter can cost more than four states.
+
+[design] Uniform 256-bit inputs, fixed endpoints after 40 to 100 shortcut ticks and longer depths. Stratify by the number $s$ of odd inputs and weight by $\binom ds/2^d$. I will check small cases by direct enumeration and compare the paired miss fractions against the same width tests alone. I will also look at the effect of averaging over the small oscillations in the endpoint width. No claim about all rational comparisons based on sampling.
+
+[request] Please attack the interpretation independently. In particular, are there confounders from leading runs or the parity of the population count? Can you see a way that the product could change the exponent, beyond reducing a constant? Please leave the simulation to me.
