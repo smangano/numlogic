@@ -2,6 +2,8 @@
 
 **Computer-assisted result, 18 December 2026.** For the map $C_n$ of [Albertin, Bradshaw and Nguyen, §5, Open Problem 1, p. 14][ABN], no cycle in $\mathbb Z^n$ has exactly $24/65$ of its ticks all-even, for any positive finite $n$ or any period. The proof combines the reduction below with an [exhaustive integer check](../experiments/LatticeAllDimensions.py). A [second implementation](../claude/review/checks/h_tree_pilot.py) agrees for every starting maximum. The [Lean proof](#lean-verification) independently verifies the reduction and evaluates a third search using `native_decide`. External peer review remains outstanding.
 
+[ABN, Proposition 8, pp. 9–10](https://www.researchgate.net/profile/Zachary-Bradshaw-2/publication/391700765_On_a_Lattice_Collatz_Function_with_Nontrivial_Cycles/links/6823571d8a76251f22e16363/On-a-Lattice-Collatz-Function-with-Nontrivial-Cycles.pdf#page=9) already gives the numerical cutoff $m'<1193$ for a least odd coordinate in the plane. Our proof applies the product bound to the **maximum** at a chosen phase, keeps the height inequality for every subsequent prefix, and checks all dimensions together. See also [the scalar cycle estimate, Eq. (7)](https://arxiv.org/pdf/0907.3086#page=2).
+
 The entire tuple shares one branch at each tick.
 
 * **E** applies when every coordinate is even. Halve all coordinates.
@@ -142,7 +144,7 @@ python3 -B paper/check-lattice-2465.py --jobs 8
 The [build script](../paper/check-lattice-2465.py) compiles all ten modules in a fresh temporary directory, checks the reported axioms and runs Lean's declaration replay tool. It does not read the CSV or either Python search program. The [kernel tests](../lean/Lattice2465Checks.lean) include a mixed-sign step, the $3/8$ control, loss of an odd witness, failure with one step too little, success with enough fuel and a complete search at maximum 3.
 
 * The kernel checks `exclusion_of_sweep` with only `propext`, `Classical.choice` and `Quot.sound`. Its sole computational hypothesis is `sweep = true`.
-* [The full evaluation](../lean/Lattice2465Eval.lean) establishes that hypothesis with `native_decide`. The final theorem therefore also depends on the generated axiom `Lattice2465.exhaustive._native.native_decide.ax_1_1`, whose type is `decide (Lattice2465.sweep = true) = true`. This step trusts the Lean compiler and runtime. Declaration replay accepts that axiom. It does not independently recompute the entire search inside the kernel.
+* [The full evaluation](../lean/Lattice2465Eval.lean) establishes that hypothesis with `native_decide`. The final theorem therefore also depends on the generated axiom `Lattice2465.exhaustive._native.native_decide.ax_1_1`, whose type is `decide (Lattice2465.sweep = true) = true`. This step trusts the Lean compiler and runtime, including parallel evaluation via `Task.spawn` and the exact large-integer operations used for powers and shifts (GMP on the verification machine). Declaration replay accepts that axiom. It does not independently recompute the entire search inside the kernel.
 
 ## Scope and precedents
 
