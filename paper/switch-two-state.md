@@ -370,7 +370,7 @@ $$
 
 Each of the $2^h$ choices leaves at most one starting value. Follow
 each valid candidate until it stops, keeping $h$ as a bound for
-shorter stretches. Run `python3 -B claude-machines/switch_silent.py`
+shorter stretches. Run `python3 -B claude/machines/switch_silent.py`
 to reproduce the table and compare with direct enumeration of all
 initial values through $s=12$.
 
@@ -385,14 +385,14 @@ w(22d-C)\le204(2C-3d),\qquad
 $$
 
 At $w\ge290$ this exceeds ten. Width 585 gives $n=292$, and $b\le2$.
-[Lean checks the summation and threshold](../SmallMachineSilentCharge.lean)
+[Lean checks the summation and threshold](../lean/SmallMachineSilentCharge.lean)
 given the group charges, total cell count, conserved exponents and
 group count. The grouping argument is on paper and the enumeration
 of starting values is in Python.
 
 ## Reproduction
 
-Run from the repository root. The [checker](../claude-machines/switch_two_state.cpp)
+Run from the repository root. The [checker](../claude/machines/switch_two_state.cpp)
 uses signed 64-bit arithmetic with overflow traps. It aborts the
 entire computation on an unresolved progression at a possible return,
 more than four digit subclasses, a B stride not divisible by 4,
@@ -406,7 +406,7 @@ with **empty candidate output** through $S_0+S_1=36$ for cases
 
 ~~~sh
 set -e
-clang++ -std=c++17 -O3 -Wall -Wextra -ftrapv claude-machines/switch_two_state.cpp -o /tmp/two
+clang++ -std=c++17 -O3 -Wall -Wextra -ftrapv claude/machines/switch_two_state.cpp -o /tmp/two
 /tmp/two 36 0 5 > /tmp/two.out
 /tmp/two 26 6 11 > /tmp/fork.out
 test ! -s /tmp/two.out
@@ -415,13 +415,13 @@ test ! -s /tmp/fork.out
 
 The positive control uses a separate build. It compares all surviving
 states at column four when $S_0=S_1=9$ with an independent
-[scalar calculation](../claude-machines/audit_two_state.py). The
+[scalar calculation](../claude/machines/audit_two_state.py). The
 scalar code moves the powers of three directly and enumerates
 individual initial values. The full multisets agree on 266,122 tuples,
 with nonempty results for both width parities in every case.
 
 ~~~sh
-clang++ -std=c++17 -O3 -ftrapv -DCHECK_PREFIX claude-machines/switch_two_state.cpp -o /tmp/two-prefix
+clang++ -std=c++17 -O3 -ftrapv -DCHECK_PREFIX claude/machines/switch_two_state.cpp -o /tmp/two-prefix
 /tmp/two-prefix 18 0 11 > /tmp/two-prefix.txt
-python3 -B claude-machines/audit_two_state.py /tmp/two-prefix.txt
+python3 -B claude/machines/audit_two_state.py /tmp/two-prefix.txt
 ~~~

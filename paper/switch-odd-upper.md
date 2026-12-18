@@ -53,7 +53,7 @@ Thus $f$ is exactly the number of zeros in those positions.
 A takes $r+e$ ordinary pairs. B flips the first control and takes
 $r+e-2$ more ordinary pairs. A trap is a nonempty set of passing
 encounters closed under A and B. See the
-[all-words equivalence](../SmallMachineReturnWord.lean).
+[all-words equivalence](../lean/SmallMachineReturnWord.lean).
 
 ## Recovering the cost of a move
 
@@ -78,14 +78,14 @@ $$
 $$
 
 The terms involving the initial bits cancel when added around a
-cycle. [Lean](../SmallMachineOddBudget.lean) counts these inputs
+cycle. [Lean](../lean/SmallMachineOddBudget.lean) counts these inputs
 directly in the guarded machine and proves the table identities
 and inequality in the lemmas for ordinary and shorter moves and
 their common accounting rule.
 
 ## Why a maximum costs the next move two missing ones
 
-**Lemma ([Lean](../SmallMachineTop.lean)).** At odd width $s(x)\le r$.
+**Lemma ([Lean](../lean/SmallMachineTop.lean)).** At odd width $s(x)\le r$.
 At even width, if $s(x)=r+1$ and both children pass, at least one
 child has score at most $r-1$.
 
@@ -158,7 +158,7 @@ on a longer path never needs to know the eventual cycle.
 A pointwise decrease of $s$ would be stronger and is false.
 At width 54 the score of $17314854067393198$ is 20 and **both**
 surviving children have score 21. See the kernel-checked example
-in [SmallMachineOddBudget](../SmallMachineOddBudget.lean).
+in [SmallMachineOddBudget](../lean/SmallMachineOddBudget.lean).
 
 ## A stronger bound for most widths
 
@@ -199,8 +199,8 @@ modulo $4^d$.
 
 For fixed $\Delta$ and these words, (2) determines $t$ modulo
 $4^{d-1}$. Indeed 3 has order $4^{d-1}$ modulo $4^d$ for $d\ge2$,
-and $\Delta$ is odd. The [Lean proof of the exponent implication](../SmallMachinePowerOrder.lean)
-uses repeated squaring. [The comparison of the arms](../SmallMachineForkOrder.lean)
+and $\Delta$ is odd. The [Lean proof of the exponent implication](../lean/SmallMachinePowerOrder.lean)
+uses repeated squaring. [The comparison of the arms](../lean/SmallMachineForkOrder.lean)
 uses the positive gap after sorting the arms. The sign tells us
 which word to use first.
 
@@ -267,8 +267,8 @@ even width because of the initial control difference. The final
 coordinate difference determines the desired residue difference.
 Iterating the weight estimate gives at most $3\cdot5\rho^n/4$ outputs.
 
-[Lean checks the transitions](../SmallMachineClean.lean) and
-[the weighted count](../SmallMachineBranch.lean) in integer units.
+[Lean checks the transitions](../lean/SmallMachineClean.lean) and
+[the weighted count](../lean/SmallMachineBranch.lean) in integer units.
 For the even case the next first tick is even throughout the prefix
 where we use the lemma, including just after the last clean pair.
 To put a finite collection of widths into common integer units,
@@ -331,7 +331,7 @@ $$
 
 The numerical step uses
 $\rho(1025/1024)^3(21\cdot1024^3)^{1/1024}<3.91<4^{0.99}$,
-checked by integer powers in the [audit](../claude-machines/audit_upper.py). The strict inequalities
+checked by integer powers in the [audit](../claude/machines/audit_upper.py). The strict inequalities
 absorb the linear factor, and summing the intervals gives
 $O(X^{0.99})$ exceptions through $X$.
 
@@ -348,7 +348,7 @@ $$
 $$
 
 One can repeat an odd-length cycle twice. The
-[Lean proof](../SmallMachineOddBudget.lean) establishes this implication
+[Lean proof](../lean/SmallMachineOddBudget.lean) establishes this implication
 for any threshold $m$ satisfying the stated triple condition.
 Since $P\le 2N(k+1)$, for $b\ge1$ we have
 $kS/P\le k/2-(b-1)k/(2(k+1))$. This proves the claimed logarithmic
@@ -379,13 +379,13 @@ Collatz.
 Run the following from the repository root.
 
 ~~~sh
-python3 -B claude-machines/audit_upper.py
+python3 -B claude/machines/audit_upper.py
 ~~~
 
 The audit rebuilds the Lean modules in an empty directory, checks
 the axioms of 45 declarations, and independently replays both arms
 for all 88 passing encounters at widths 5–17 and for selected
 larger examples. It also checks the numerical growth inequalities.
-The all-width result is in Lean. See [the half bound, multiplier and reachability theorems](../SmallMachineOddBudget.lean#L308).
+The all-width result is in Lean. See [the half bound, multiplier and reachability theorems](../lean/SmallMachineOddBudget.lean#L308).
 For the density result the passage from the individual lemmas to
 the count of widths and the asymptotic estimates are paper arguments.

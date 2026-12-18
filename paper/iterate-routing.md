@@ -139,7 +139,7 @@ $\Omega(r\sqrt{\log\lfloor\log_2 m\rfloor})$, proving the proposed rate.
 ## 4. The parity word and its inverse
 
 Let $P_n$ send an $n$-bit residue to its first $n$ parities, first tick
-in the units bit. [BooleanParity.lean](../BooleanParity.lean) proves
+in the units bit. [BooleanParity.lean](../lean/BooleanParity.lean) proves
 the prefix property and unique recovery. For $n\ge2m+1$ the $m+1$
 bits starting at position $m$ in $P_n(x)$ equal
 $P_{m+1}(T^m(x)\bmod 2^{m+1})$. Use a second copy of the graph of $P_n$

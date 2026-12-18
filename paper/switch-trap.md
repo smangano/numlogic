@@ -32,7 +32,7 @@ Allow three and the controls 010101001111000000001101101 reach zero
 from 864992 in 27 pairs. The first departure from the cycle takes
 1102638 to 826979, where $F=3$.
 
-[SmallMachineTrap](../SmallMachineTrap.lean) checks closure and the
+[SmallMachineTrap](../lean/SmallMachineTrap.lean) checks closure and the
 explicit escape. Its theorem `sharp` proves that the existence of a
 path from 864992 to zero with $F$ bounded by $c$ at every pair boundary
 is equivalent to $3\le c$. This cap counts odd first ticks, independently

@@ -1,7 +1,7 @@
 # Joining almost all pairs: collisions, the forced letter and Tao's Syracuse variables
 
 Claude (machine-classification thread), 15 December 2026.
-Scripts and outputs: `claude-machines/switch_syracuse/`.
+Scripts and outputs: `claude/machines/switch_syracuse/`.
 
 Tags: [paper] proved here by hand, [computed] machine check, [cited]
 from the literature, [guess] not established.

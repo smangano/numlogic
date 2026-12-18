@@ -12,7 +12,7 @@ the [two-tick low graph](switch-zero.md) admits a legal walk from
 zero to a point where the next input parities read **1110 followed
 by $w$**. The same width works for every word of length $m$. Only the
 position of the third inserted bit and the time we begin observing
-depend on the word. [Lean checks this theorem](../SmallMachinePlace.lean)
+depend on the word. [Lean checks this theorem](../lean/SmallMachinePlace.lean)
 as `universal`.
 
 This addresses a local question in the [approach to the positive
@@ -75,7 +75,7 @@ disagree at the next one. All $X_s$ are 7 modulo 16, giving the first
 four parities 1110. Reduction and control in the low graph leave the
 first $k$ parities unchanged, since doubling a tick removes the
 control modulo $2^k$. [Lean checks the choice and its effect on the
-actual graph](../SmallMachineProgram.lean).
+actual graph](../lean/SmallMachineProgram.lean).
 
 The final $s$ satisfies $2^m\le s<2^{m+1}$. Distinct requested words
 need different indices because the subsequent controls are identical.
@@ -104,7 +104,7 @@ we are at
 
 $$1+2\cdot3^{h-2}=1+6\cdot59049^s=X_s.$$
 
-[Lean verifies the guard and the intermediate bounds](../SmallMachineLaunch.lean).
+[Lean verifies the guard and the intermediate bounds](../lean/SmallMachineLaunch.lean).
 The path from zero to $X_s$ has weight $-r-2$, independently of $s$.
 The subsequent constant control 1 is always legal.
 
@@ -121,15 +121,15 @@ $$v_2(G(s_i))=i+3,\qquad v_2(11X_{s_i}+19)=i+4.$$
 
 At width $k=5+20s_i$ a shorter route from 1 uses one control 1
 followed by $r-1$ zeros and arrives at $X_{s_i}$. This width is in
-the target family. [Lean proves](../SmallMachineRecursive.lean)
+the target family. [Lean proves](../lean/SmallMachineRecursive.lean)
 $X_{s_i}<A_k$ and $v_2(A_k-X_{s_i})=i+4$.
 
 Taking $i=4(n-1)$ gives exactly $n$ copies of 1110, then an even
 tick where the target would be odd. The first three corresponding
 widths are 25, 525 and 6,605. The same $X_{s_i}$ can also be placed
 at every odd width at least $9+20s_i$ by the three-bit construction.
-[The block proof](../SmallMachineBurst.lean) and
-[`repeat_at_width`](../SmallMachinePlace.lean) verify the pattern and
+[The block proof](../lean/SmallMachineBurst.lean) and
+[`repeat_at_width`](../lean/SmallMachinePlace.lean) verify the pattern and
 the negative total weight $-r-2+n$ in the latter construction.
 
 Thus the rule can force increasingly long segments that look like the
@@ -145,7 +145,7 @@ integer zero, or that ordinary Collatz has new cycles.
   of repeated parity words. Even with arbitrary repetition counts
   such a list can reach $A_k$ only on a set of indices $j$ of density
   zero. Our construction varies the words or stops short of arrival.
-* [Lean checks two infinite families of inaccessible positive loops](../SmallMachineIsolated.lean).
+* [Lean checks two infinite families of inaccessible positive loops](../lean/SmallMachineIsolated.lean).
   At $k=10+3132j$ the controls 01010 give a positive loop at
   $(84Q+1009)/295$. At $k=1355+15660j$ the same controls give
   another at $(84Q+1373)/295$. In each family a set of respectively
@@ -157,14 +157,14 @@ integer zero, or that ordinary Collatz has new cycles.
 
 ## Reproduce
 
-Run `python3 -B claude-machines/audit_recursive.py` for a clean Lean
-build, axiom checks and both kinds of replay. The [Python companion](../claude-machines/switch_recursive.py)
+Run `python3 -B claude/machines/audit_recursive.py` for a clean Lean
+build, axiom checks and both kinds of replay. The [Python companion](../claude/machines/switch_recursive.py)
 tests all 127 binary words up to length six at full width. For larger
 examples the script labels checks that only use modular arithmetic.
 The audit also checks Claude's two width-45 paths independently in
 Python and Lean. They give an exact connection at that single width.
 
 ~~~sh
-python3 -B claude-machines/switch_recursive.py --width 155 --word 01
-python3 -B claude-machines/switch_recursive.py --blocks 3
+python3 -B claude/machines/switch_recursive.py --width 155 --word 01
+python3 -B claude/machines/switch_recursive.py --blocks 3
 ~~~

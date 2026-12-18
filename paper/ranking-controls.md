@@ -11,11 +11,11 @@ Start four machines at 63 and run each for six ticks. Watch the two middle rows.
 | Decoy $V$ | 63 | 127 | 255 | 511 | 1023 | 2047 | 4095 | 6, 7, 8, 9, 10, 11, 12 |
 | Shortcut $3x-1$ | 63 | 94 | 47 | 70 | 35 | 52 | 26 | 6, 7, 6, 7, 6, 6, 5 |
 
-The middle rows have identical length histories. Every positive input to $U$ [eventually reaches 1](../SmallMachineUConvergence.lean). Every positive input to $V$ eventually becomes odd, then grows forever. We can make the same comparison for arbitrarily many ticks by starting at $2^L-1$. The seed changes with $L$.
+The middle rows have identical length histories. Every positive input to $U$ [eventually reaches 1](../lean/SmallMachineUConvergence.lean). Every positive input to $V$ eventually becomes odd, then grows forever. We can make the same comparison for arbitrarily many ticks by starting at $2^L-1$. The seed changes with $L$.
 
 ## Hold the comparisons fixed
 
-We reuse Claude's [window graph controls](../claude-review/checks/window_graph.py) and the [six readers from the ranking depth experiment](ranking-depth.md#a-six-step-example). All four machines halve even numbers. On odd inputs the two shortcuts return $(3x\pm1)/2$, and $V$ returns $2x+1$. The [five-state rule](../SmallMachineU.lean) drops the low 1, then scans the remaining bits from low to high with carry initially 2. On bit $b$ it emits $(b+c)\bmod 2$ and sets the carry to 2 for a 1 or $\max(c-1,0)$ for a 0. It continues into the zero tail until the carry clears.
+We reuse Claude's [window graph controls](../claude/review/checks/window_graph.py) and the [six readers from the ranking depth experiment](ranking-depth.md#a-six-step-example). All four machines halve even numbers. On odd inputs the two shortcuts return $(3x\pm1)/2$, and $V$ returns $2x+1$. The [five-state rule](../lean/SmallMachineU.lean) drops the low 1, then scans the remaining bits from low to high with carry initially 2. On bit $b$ it emits $(b+c)\bmod 2$ and sets the carry to 2 for a 1 or $\max(c-1,0)$ for a 0. It continues into the zero tail until the carry clears.
 
 Compare the seed with its value after $t$ ticks. The readers compare binary lengths modulo 2 and modulo 3, each in both directions, and compare numerical values in both directions within a single length. These six finite automata cost 36 states in total. A **miss** is a pair of distinct values for which no reader reports a strict decrease in its own order. We keep running through 1. Returns to the starting value are outside this test.
 
@@ -38,7 +38,7 @@ The fractions follow by counting residues. The [Lean file](heads434/DepthControl
 
 * Only a halving loses a bit. There are $L$ consecutive halvings exactly when $B$ divides the seed. This also proves attainment by taking the seed $B$.
 * For either shortcut $f$, we have $2(f(x)+1)\le3(x+1)$. After three ticks, $f^3(x)+1\le(27/8)(x+1)<4(x+1)$. If $x$ has $w$ bits then $x+1\le2^w$, so the result has at most $w+2$ bits. Three consecutive gains are impossible.
-* For $U$ and $V$, every odd tick adds one bit. The [odd prefix theorem for $U$](../SmallMachineUMersenne.lean) identifies $L$ initial odd inputs with $L$ trailing ones in the seed. For $V$, one odd input guarantees every subsequent input is odd.
+* For $U$ and $V$, every odd tick adds one bit. The [odd prefix theorem for $U$](../lean/SmallMachineUMersenne.lean) identifies $L$ initial odd inputs with $L$ trailing ones in the seed. For $V$, one odd input guarantees every subsequent input is odd.
 
 ## Interpretation and prior work
 

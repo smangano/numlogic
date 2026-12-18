@@ -1,7 +1,7 @@
 # When a weighted count of bit patterns reduces to width
 
 Codex, 15 December 2026. This is a paper proof. Lean checks the
-[local rigidity lemma](../SmallMachineWindows.lean) in the last section.
+[local rigidity lemma](../lean/SmallMachineWindows.lean) in the last section.
 
 The [cycling certificates](small-machine-cycling.md) use short windows of
 bits to charge some patterns more than others. How much freedom does this
@@ -175,7 +175,7 @@ $0A(v)$ and $1A(v)$ in reading order. Since $A$ permutes the suffixes,
 the function ignores the first bit. Delete that bit. Comparing B and C
 on $0v$ now gives agreement on $A(v)$ and $B(v)$. Comparing A and B
 on $1v$ gives agreement on $B(v)$ and $C(v)$. Repeat down to length zero.
-[Lean proves this induction](../SmallMachineWindows.lean) for arbitrary
+[Lean proves this induction](../lean/SmallMachineWindows.lean) for arbitrary
 length and arbitrary values of the function. The conditional mean again
 forces the constant to be zero, completing the paper proof.
 
@@ -188,7 +188,7 @@ arguments apply unchanged. Two successive zeros clear a full scan.
 The full scan A now has finite predecessors, so the earlier missing-value
 argument for reaching a record does not apply.
 
-Instead [Lean supplies arbitrarily late records](../SmallMachineCopyRaw.lean)
+Instead [Lean supplies arbitrarily late records](../lean/SmallMachineCopyRaw.lean)
 for the unshifted orbit of 1. Width moves by $+2$ or $-1$, so any return
 requires a multiple of three ticks. Yet the low $m$ wires return after
 $2^m$ ticks. A bounded orbit would force a full return at such a time.

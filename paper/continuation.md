@@ -4,7 +4,7 @@ Starting with a positive integer, take one shortcut tick by halving it if it is 
 
 Here are three different questions about these events.
 
-1. How few suffice for descent on **one input**? [Lean](../CollatzVisitBudget.lean) gives a cutoff slightly above one quarter.
+1. How few suffice for descent on **one input**? [Lean](../lean/CollatzVisitBudget.lean) gives a cutoff slightly above one quarter.
 2. Fix any $k$ low bits and vary only $\lfloor\delta k\rfloor$ high bits, for any fixed $\delta>0$. What happens after tick $k$, even long after the high bits have been consumed? For almost all these completions the event frequency is close to one quarter on long intervals while the predicted width remains large. A paper proof below gives a uniform exception bound and a descent deadline.
 3. Can a score obtained by scanning the entire binary word certify progress on **every** completion? The same estimate rules out a class of such proofs even with adaptive deadlines approaching $3.818841679\ldots$ times the input width from below. The precise constant is given below.
 
@@ -23,7 +23,7 @@ Count adjacent pairs of observations. An odd bit is counted twice except for the
 
 $$190^{27}<2^{43}63^{27}$$
 
-would put the final value strictly below $x$. Lean checks the small starts separately. See [the pair count](../CollatzParityExclusion.lean), [the product estimate](../CollatzMersenneOddBudget.lean) and [the assembled proof](../CollatzVisitBudget.lean). In particular a least counterexample would have **more than** $11m$ events in every such prefix. For example 27 registers 21 events in its first 43 ticks and first drops at tick 59. Failing one test is harmless.
+would put the final value strictly below $x$. Lean checks the small starts separately. See [the pair count](../lean/CollatzParityExclusion.lean), [the product estimate](../lean/CollatzMersenneOddBudget.lean) and [the assembled proof](../lean/CollatzVisitBudget.lean). In particular a least counterexample would have **more than** $11m$ events in every such prefix. For example 27 registers 21 events in its first 43 ticks and first drops at tick 59. Failing one test is harmless.
 
 The proof of `visits_iff_collatz` in the same file shows that requiring **one** such prefix for each $x>1$ is equivalent to Collatz. A drop allows strong induction. Conversely the trivial cycle contributes no events, so once reached, a sufficiently long prefix passes.
 
@@ -43,7 +43,7 @@ $$
 u_0=T^k n=A+3^s z,\qquad A=T^k a,\qquad 0\le A<3^s.
 $$
 
-This is [affine lifting](../CollatzDescent.lean). For the last bound, a strict integer upper bound $U$ changes to a strict upper bound $U/2$ on an even step or $3U/2$ on an odd one. Start with $2^k$. Set $u_t=T^t u_0$ and
+This is [affine lifting](../lean/CollatzDescent.lean). For the last bound, a strict integer upper bound $U$ changes to a strict upper bound $U/2$ on an even step or $3U/2$ on an odd one. Start with $2^k$. Set $u_t=T^t u_0$ and
 
 $$H_t=\ell+Ls-dt.$$
 
@@ -87,7 +87,7 @@ $$
 \text{ parities belong to }D)\ \ll\ k^2 |D|\,2^{-w}.
 $$
 
-Indeed, sum the window bound over all possible $i_t$ and integer offsets. Each word specifies exactly one residue by the [parity bijection](../BooleanParity.lean). This is an unconditional upper bound on the intersection, so the multiplier and offset can depend on the full trajectory.
+Indeed, sum the window bound over all possible $i_t$ and integer offsets. Each word specifies exactly one residue by the [parity bijection](../lean/BooleanParity.lean). This is an unconditional upper bound on the intersection, so the multiplier and offset can depend on the full trajectory.
 
 ### From checkpoints to all times
 

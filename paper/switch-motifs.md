@@ -119,7 +119,7 @@ and $V$ fixed. If $P$ consists entirely of zeros, all the odd ticks
 in this suffix lie in $V$. For any fixed $M$ and $m\ge M$ take
 $n=\lfloor(M\ell+|V|)/2\rfloor$ final pairs. At sufficiently large
 widths $n\le(k-1)/2$, so the
-[window theorem](../SmallMachineWindowOdds.lean) gives
+[window theorem](../lean/SmallMachineWindowOdds.lean) gives
 $n\le4|V|+5+2\cdot3^{|V|}$. Choosing $M$ large enough rules out this
 case apart from finitely many indices.
 
@@ -162,7 +162,7 @@ therefore tends to zero as $M$ increases.
 Induct on the number of repeated words. Without repetitions the
 length is fixed, whereas the mandatory all-even prefix from 0 has
 at least $(k-1)/2$ pairs by
-[the prefix lemma](../SmallMachineApproach.lean), and $A$ is odd.
+[the prefix lemma](../lean/SmallMachineApproach.lean), and $A$ is odd.
 For the induction step split the final repetition count at $M$.
 The finitely many counts below $M$ each leave one fewer repeated word
 and have upper density zero by induction. All larger counts share the

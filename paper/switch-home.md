@@ -7,16 +7,16 @@ one. There are three different results here.
 
 | Question | Result | Evidence |
 |---|---|---|
-| Which starts suffice to test whether everyone reaches zero? | At most $3\cdot 2^{\lfloor k/2\rfloor}$ specified starts at every width | [Lean](../SmallMachineHome.lean) |
-| Does every start reach zero, ignoring cost? | Yes at widths 5 through 47 | Lean reduction and [exact finite computation](../claude-machines/switch_home.cpp) |
-| Can the original positive endpoints finish with arbitrarily high credit at the first return? | Yes at widths 5 through 47 | [Lean certificates](../SmallMachineOriginal.lean) with [Python comparison](../claude-machines/audit_home.py) to the original generator |
+| Which starts suffice to test whether everyone reaches zero? | At most $3\cdot 2^{\lfloor k/2\rfloor}$ specified starts at every width | [Lean](../lean/SmallMachineHome.lean) |
+| Does every start reach zero, ignoring cost? | Yes at widths 5 through 47 | Lean reduction and [exact finite computation](../claude/machines/switch_home.cpp) |
+| Can the original positive endpoints finish with arbitrarily high credit at the first return? | Yes at widths 5 through 47 | [Lean certificates](../lean/SmallMachineOriginal.lean) with [Python comparison](../claude/machines/audit_home.py) to the original generator |
 
 These are results for the carry switch. Ordinary Collatz convergence and
 the all-width return problem remain open.
 
 ## Example of a first return
 
-At width six, the [original program](../claude-machines/switch_credit.py)
+At width six, the [original program](../claude/machines/switch_credit.py)
 reaches residue 5 with credit 1. The following controls read left to right,
 one per pair.
 
@@ -32,7 +32,7 @@ finish. More laps can beat any fixed target. The balance already reaches
 zero on the way to 8, so this example illustrates the difference between
 a positive finish and protecting the balance throughout.
 
-[SmallMachineFirst](../SmallMachineFirst.lean) proves the general rule.
+[SmallMachineFirst](../lean/SmallMachineFirst.lean) proves the general rule.
 Its walk type requires every edge to start at a nonzero vertex. If the
 two connecting paths have weights $u,v$, credit starts at $c$, and a lap
 gains $g>0$, the first arrival has credit $c+u+ng+v$. At width 46 the
@@ -91,20 +91,20 @@ $4y<3Q$ at the first of three. The preceding entrance must be free.
 Changing its control gives the other successor $y'=y-Q/4$. The exchange
 argument still demands two consecutive forced entrances after $y'$.
 Neither possible control there satisfies the required bounds. See
-[the common calculation and odd case](../SmallMachineMinimize.lean) and
-[the even case](../SmallMachineMinimizeEven.lean). Width six is checked
+[the common calculation and odd case](../lean/SmallMachineMinimize.lean) and
+[the even case](../lean/SmallMachineMinimizeEven.lean). Width six is checked
 directly in at most two pairs.
 
 At odd width a packed window with two ones begins with a forced flag,
 so the actual first input is odd too. This gives exactly the restriction
 in the table. There are three choices for the first two restricted bits
-and $r$ free bits. [Lean proves injectivity](../SmallMachineHome.lean)
+and $r$ free bits. [Lean proves injectivity](../lean/SmallMachineHome.lean)
 using the fact that the first differing binary digit of two integers
 also gives their first differing trajectory parity.
 
 ## The finite check and its limitation
 
-The [checker](../claude-machines/switch_home.cpp) inverts each permitted
+The [checker](../claude/machines/switch_home.cpp) inverts each permitted
 parity word and independently recomputes the word. From each resulting
 vertex it chooses the future parity zero whenever free and follows the
 resulting deterministic walk until it joins a known path or repeats.
@@ -122,7 +122,7 @@ excludes the separate search for that connection. Across widths 5 to
 
 ### What happens when the width grows by one?
 
-[SmallMachinePhase.adjacent](../SmallMachinePhase.lean) gives an exact
+[SmallMachinePhase.adjacent](../lean/SmallMachinePhase.lean) gives an exact
 correspondence for one restricted family of cycles. At modulus $Q$,
 suppose all pair starts are even. Record just the middle values. At
 modulus $2Q$, suppose all middle values are even. Record just the pair
@@ -151,10 +151,10 @@ takes 512 MiB. Omitting the two width arguments gives a shorter run
 through 39.
 
 ```sh
-python3 -B claude-machines/audit_home.py
-c++ -O3 -std=c++17 claude-machines/switch_home.cpp -o /tmp/switch-home
+python3 -B claude/machines/audit_home.py
+c++ -O3 -std=c++17 claude/machines/switch_home.cpp -o /tmp/switch-home
 /tmp/switch-home 5 47 > /tmp/switch-home.log
-python3 -B claude-machines/audit_home.py --replay --bridges /tmp/switch-home.log
+python3 -B claude/machines/audit_home.py --replay --bridges /tmp/switch-home.log
 ```
 
 The C++ check is outside Lean. The first-return certificates do not rely

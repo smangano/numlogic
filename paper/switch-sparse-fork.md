@@ -40,7 +40,7 @@ count of occupied slots in a controlled window. There are two cases.
   other choice fails at once or every continuation of that choice
   fails one move later. It cannot start a passing return.
 
-[Lean checks the cost reduction](../SmallMachineForkCost.lean) in
+[Lean checks the cost reduction](../lean/SmallMachineForkCost.lean) in
 `charge` and `alternatives`. There is also a consequence inside any
 closed recurrent set. Every state there has a fork. Choose the child
 with higher $s$, then take B. The sum of the two charges is at least
@@ -78,7 +78,7 @@ AABAAA still passes, then **both** extensions fail. A test of just
 the immediate children would have missed the reason this start
 cannot return.
 
-[Lean](../SmallMachineSparseFork.lean) checks the 23 starts in the
+[Lean](../lean/SmallMachineSparseFork.lean) checks the 23 starts in the
 first row individually and proves that none has **any** nonempty
 passing return. Indeed a single return could be repeated to survive
 every finite depth. The second row uses Python for the final path
@@ -116,7 +116,7 @@ $$
 
 The exponent on the last correction is the **new** odd count.
 It changes as the observation moves from the parent into a child.
-[Lean](../SmallMachineLookahead.lean) proves these updates, the
+[Lean](../lean/SmallMachineLookahead.lean) proves these updates, the
 observation length and the interpretation of $s(x)$ in
 `advance`, `shift`, `window` and `cost`. The theorem `observation`
 also gives the forced letter from a middle as the parity of its
@@ -207,7 +207,7 @@ Over a further $3^j$ transitions, repeated cubing gives
 $4^{3^j}=1+Mu$ with $u\equiv1\pmod3$. The two ends agree modulo $M$
 and lie in $[1,M]$, hence are equal. The same equation modulo $3M$
 would then force this value to be divisible by three, impossible.
-[Lean verifies the arithmetic](../SmallMachineSilent.lean) in `limit`.
+[Lean verifies the arithmetic](../lean/SmallMachineSilent.lean) in `limit`.
 Thus the run has at most $s+2+3^{s-2}$ columns. At fixed budgets
 there are only finitely many columns containing a one and finitely
 many exponents. The implementation aborts the entire calculation
@@ -219,13 +219,13 @@ either main run was 48.
 Run from the repository root with Lean 4.29, Python 3 and a C++17 compiler.
 
 ~~~sh
-python3 -B claude-machines/audit_sparse_fork.py
-clang++ -O3 -std=c++17 -ftrapv claude-machines/switch_sparse_fork.cpp -o /tmp/sparse
-python3 -B claude-machines/audit_sparse_fork.py --binary /tmp/sparse
+python3 -B claude/machines/audit_sparse_fork.py
+clang++ -O3 -std=c++17 -ftrapv claude/machines/switch_sparse_fork.cpp -o /tmp/sparse
+python3 -B claude/machines/audit_sparse_fork.py --binary /tmp/sparse
 ~~~
 
-The [Lean audit](../claude-machines/audit_sparse_fork.py) builds
-from source and checks 61 declarations. The [enumerator](../claude-machines/switch_sparse_fork.cpp)
+The [Lean audit](../claude/machines/audit_sparse_fork.py) builds
+from source and checks 61 declarations. The [enumerator](../claude/machines/switch_sparse_fork.cpp)
 takes the minimum width and either a maximum (2 through 10) or a
 combined budget (11 through 38). The audit also compares a separate
 direct parity enumeration through width 36 at maximum 8 and through

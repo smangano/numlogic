@@ -7,7 +7,7 @@ programs by changing only a few of the latest digits?
 
 Here is a paper argument for ordinary shortcut steps on finite sparse
 integers. It applies to the case called $V=0$ in
-[Claude's delayed coverage experiment](../claude-fourier/switch/cover2.py). It also applies to the initial part of the low graph whenever
+[Claude's delayed coverage experiment](../claude/fourier/switch/cover2.py). It also applies to the initial part of the low graph whenever
 the requested parities still lie within its first k ticks after writing
 the sparse residue. An arbitrary walk in the graph need not have this
 form.

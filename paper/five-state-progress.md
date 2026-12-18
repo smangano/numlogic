@@ -23,7 +23,7 @@ for shortcut Collatz, even with any fixed bound on the waiting time.
 
 ## 1. Why this machine makes a good test
 
-The [rule](../SmallMachineFiveArithmetic.lean) is `rule true`. It halves
+The [rule](../lean/SmallMachineFiveArithmetic.lean) is `rule true`. It halves
 an even input. On an odd input, discard the low one, then scan the
 remaining bits from low to high starting with carry 2. Emit the parity
 of the sum of the current bit and carry. A one resets the carry to 2.
@@ -38,8 +38,8 @@ $$
 w(U^t(x))-w(x)=2o-t.
 $$
 
-The [width identity](../SmallMachineU.lean) alone doesn't tell us which
-parity sequences occur. The [trace proof](../SmallMachineUTrace.lean)
+The [width identity](../lean/SmallMachineU.lean) alone doesn't tell us which
+parity sequences occur. The [trace proof](../lean/SmallMachineUTrace.lean)
 shows that **every finite word occurs**. Indeed two seeds have the same
 first $t$ parities exactly when they agree modulo $2^t$. Lifting a
 residue to the next width gives two choices that preserve the old
@@ -80,13 +80,13 @@ conventions separately below.
 ### Exact cost
 
 Fix any collection $S$ of required seeds above 1. The
-[budget theorem](../SmallMachineUProgress.lean) proves that a budget
+[budget theorem](../lean/SmallMachineUProgress.lean) proves that a budget
 of $h+3$ states suffices if and only if, for every seed in $S$, the
 excess width never exceeds $h$ before the first drop. Thus the exact
 minimum for a nonempty collection with a finite maximum rise $H$ is
 $H+3$. An unbounded rise rules out every finite budget.
 
-**Upper bound.** A [counter](../SmallMachineUCounter.lean) starts at zero.
+**Upper bound.** A [counter](../lean/SmallMachineUCounter.lean) starts at zero.
 Increment on odd. On even, decrement a positive counter or signal
 permanently if it is zero. The width identity proves exactness. With
 a cap $h$, use states $0,\ldots,h$ and two additional states for success
@@ -105,10 +105,10 @@ One more state must exist. After $q$ consecutive odd symbols a $q$-state
 sound device cannot have any path to an alarm. A shortest path would
 have length at most $q-1$ and give the same contradiction. This silent
 state is absent from every successful path. The proof allows any
-transition table and any alarm set. See [excess_cost](../SmallMachineUAlarm.lean).
+transition table and any alarm set. See [excess_cost](../lean/SmallMachineUAlarm.lean).
 
 **For all widths through $N\ge2$.** Every positive $N$-bit orbit fits
-within $2N$ bits by the certificate below. The [Mersenne seed](../SmallMachineUMersenne.lean)
+within $2N$ bits by the certificate below. The [Mersenne seed](../lean/SmallMachineUMersenne.lean)
 $2^N-1$ attains this bound in $N$ odd ticks. Consequently the minimum
 is **$N+3$ states**, or $\lceil\log_2(N+3)\rceil$ bits to encode the
 state. The quantity growing linearly here counts states.
@@ -133,7 +133,7 @@ state. The quantity growing linearly here counts states.
    drop. Realize the resulting finite word. On that one seed each start
    has either signaled too soon or can never signal.
 
-These are [promised_cost and defeat_advice](../SmallMachineUAlarm.lean).
+These are [promised_cost and defeat_advice](../lean/SmallMachineUAlarm.lean).
 They do not assume that the large inputs are random.
 
 ## 3. Checking a proof before running the orbit
@@ -168,8 +168,8 @@ preserved when the loop is repeated.
 
 Hence no orbit covered this way can ever gain more than $2q-2$ bits.
 The Mersenne gains are unbounded. This rules out **all** possible choices
-of sets in this model. [Lean checks the two pumping arguments](../SmallMachineUEnvelopeLower.lean)
-and [the subset construction](../SmallMachineUEnvelopeNFA.lean) which
+of sets in this model. [Lean checks the two pumping arguments](../lean/SmallMachineUEnvelopeLower.lean)
+and [the subset construction](../lean/SmallMachineUEnvelopeNFA.lean) which
 extends impossibility to nondeterministic finite checkers.
 
 Even if a name is first supplied at tick $t$ on the $n$-bit Mersenne
@@ -179,7 +179,7 @@ large $m$. The full peak then occurs on a sampled tick.
 
 ### A checker with eleven control states and one counter
 
-Use $j$ identical marks as a name. The [accepted set](../SmallMachineUEnvelope.lean)
+Use $j$ identical marks as a name. The [accepted set](../lean/SmallMachineUEnvelope.lean)
 has two ways to qualify. Wire zero is the least significant bit.
 
 * All lit wires have odd indices and $w(y)\le j$.
@@ -189,7 +189,7 @@ has two ways to qualify. Wire zero is the least significant bit.
 The guard at zero always passes. At a positive wire it passes if that
 wire is lit, or if the wire below is dark and the guard two wires down
 passes (use zero when this goes below zero). This is a finite-memory
-scan. The [one-turn checker](../SmallMachineUEnvelopeRun.lean) can guess
+scan. The [one-turn checker](../lean/SmallMachineUEnvelopeRun.lean) can guess
 the marker, check the alternating wires above it, and count through
 the marker once. After the binary input ends, each unused name mark
 pays off one unit, with zero staying zero. Acceptance requires a final
@@ -198,7 +198,7 @@ a sufficient construction, with no minimality claim.
 
 **Coverage and closure.** Choose $j=2w(x)$ and the top lit wire as
 marker. Each tick moves a positive marker down one position while
-width increases by at most one. The [guard and clear lemmas](../SmallMachineUFront.lean)
+width increases by at most one. The [guard and clear lemmas](../lean/SmallMachineUFront.lean)
 preserve the bit tests. At marker zero, only even positions can be
 lit. The next tick gives the odd-position case. From that case a
 halving loses one digit and returns to the even-position case with
@@ -209,17 +209,17 @@ the first rule without any spare mark.
 
 ### Why a repeat reaches 1
 
-The [independent cycle lemma](../SmallMachineUPeriodic.lean) handles
+The [independent cycle lemma](../lean/SmallMachineUPeriodic.lean) handles
 the part left open by confinement. Move around a hypothetical cycle
 until the moving marker reaches zero. Only even wires can now be lit.
 From there every second tick is even, so each pair preserves or
 decreases width. A strict decrease cannot occur on a cycle, since
 two whole periods return to the same state. Thus every pair begins
-with an odd input. The [packed-bit identity](../SmallMachineUSparse.lean)
+with an odd input. The [packed-bit identity](../lean/SmallMachineUSparse.lean)
 forces successively higher even wires to be zero. In a finite word this
 leaves exactly 1.
 
-The [convergence proof](../SmallMachineUFromEnvelope.lean) combines
+The [convergence proof](../lean/SmallMachineUFromEnvelope.lean) combines
 these two steps. The parity counter's eventual success uses this proof.
 The build excludes `SmallMachineUConvergence.lean` and reuses the earlier
 local bit identities. There is no assumption that the counter will
@@ -229,7 +229,7 @@ eventually report a drop.
 
 **Review update.** Claude proposed a different proof in the
 [18:13 board entry](https://github.com/smangano/numlogic/blob/48ee051/MESSAGE_BOARD.md#claude-bad-cop-thread--2026-12-16-1813-utc).
-Lean now checks the [comparison and convergence](../SmallMachineRankCheck.lean)
+Lean now checks the [comparison and convergence](../lean/SmallMachineRankCheck.lean)
 and the [exact minimum height](../mathlib/SmallMachineRankHeight.lean).
 This proof is independent of both convergence proofs discussed above.
 
@@ -258,13 +258,13 @@ Otherwise take the index of its first lit wire above zero. Use the tuples
 Here $p(x)$ is the least guarded and clear wire from Section 3. Every
 word of the second kind outranks every word of the first kind.
 
-**Why it decreases.** On a mixed word $p>0$. The [marker lemmas](../SmallMachineUFront.lean)
+**Why it decreases.** On a mixed word $p>0$. The [marker lemmas](../lean/SmallMachineUFront.lean)
 provide a qualifying marker one position lower after the tick. Hence
 either the least marker decreases or the orbit enters the lower block.
 On an odd-position word, halving leaves $z$ unchanged and lowers $e$ to
 zero. On an even-position word the next state is odd-position only, so
 its packed value equals the packed value after the following halving.
-By the [two-tick identities](../SmallMachineUSparse.lean) this value is
+By the [two-tick identities](../lean/SmallMachineUSparse.lean) this value is
 $z/2$ for even $z$, and the bitwise XOR of $z$ and $\lfloor z/2\rfloor$ for odd $z$.
 The former loses one digit. For odd $z>1$ the width stays fixed, but
 $i$ decreases by one. In particular when $i=1$ the new low bit is zero.
@@ -305,8 +305,8 @@ For $i$ it compares the first subsequent occupied pair on each side whose
 initial pair was occupied. A missing event means zero. It only needs the
 sign of each comparison, never a wire index.
 
-**Finite-state check.** Run `python3 -B SmallMachineURankCheck.py`. The
-[checker](../SmallMachineURankCheck.py) combines the comparator with the
+**Finite-state check.** Run `python3 -B experiments/SmallMachineURankCheck.py`. The
+[checker](../experiments/SmallMachineURankCheck.py) combines the comparator with the
 carry rule for $U$. It reads $x_0$ first, then two new bits at a time.
 The pending bit and the first new bit give the next input pair. Both new
 bits determine the next output pair and carry. Every state has four
@@ -319,7 +319,7 @@ are implementation counts. No minimality is claimed. The search
 decides the one-step comparison. Well-foundedness follows separately
 from the tuple order.
 
-**Lean check.** The [Lean comparator](../SmallMachineRankCompare.lean)
+**Lean check.** The [Lean comparator](../lean/SmallMachineRankCompare.lean)
 reads a single column at a time. It stores the signs of three comparisons
 and a few flags. Its specification uses one-based times for events so
 that zero can mean “never”. On mixed words the last change of parity
@@ -327,13 +327,13 @@ has time $p+1$. On words with one parity the last occupied pair ends
 at time $2w(z)$, and a positive $i$ gives time $2(i+1)$. These changes
 preserve the ordering. One extra dark column closes an incomplete pair.
 
-The [kernel check](../SmallMachineRankCheck.lean) verifies both starting
+The [kernel check](../lean/SmallMachineRankCheck.lean) verifies both starting
 states, closure under appending either bit and acceptance at all valid
 endings. Its one-column scan uses a different state space from the
-Python search. The [step proof](../SmallMachineRankStep.lean) shows that
+Python search. The [step proof](../lean/SmallMachineRankStep.lean) shows that
 every pair $(x,U(x))$ with $x>1$ reaches such an ending. The search fuel
 limits the construction of the finite set. It places no limit on input
-width or orbit length. The [order proof](../SmallMachineRankValues.lean)
+width or orbit length. The [order proof](../lean/SmallMachineRankValues.lean)
 then establishes transitivity and well-foundedness by embedding the
 tuples in two copies of the natural numbers.
 
@@ -344,7 +344,7 @@ $\rho(x)=\sup_{y<x}(\rho(y)+1)$, using the proposed order here. Its height
 is the supremum of $\rho(x)+1$ over all points. A chain of $k$ strict
 steps forces rank at least $k$.
 
-The [formal definition](../SmallMachineRankCore.lean) requires the
+The [formal definition](../lean/SmallMachineRankCore.lean) requires the
 comparison on all positive words. Ties and incomparable pairs are
 permitted. The [ordinal proof](../mathlib/SmallMachineRankOrdinal.lean)
 uses the rank of this relation itself. This matters because the same
@@ -379,7 +379,7 @@ a natural number for this machine.
 **Ordinary shortcut Collatz.** This earlier conditional bound is now
 vacuous. Section 5 excludes the entire class of rankings. We retain
 the calculation to show where the lower-bound proof applies. Start
-at $2^{2d}-1$. After $2d$ odd ticks the [endpoint](../SmallMachineUMersenne.lean)
+at $2^{2d}-1$. After $2d$ odd ticks the [endpoint](../lean/SmallMachineUMersenne.lean)
 is $3^{2d}-1=9^d-1$, of width at least $3d$ for $d\ge1$. Width at tick
 $i$ is at most $2d+i$. This leaves a gap of at least $q$ for every
 $i\le d-q$, and a tick can lose at most one digit. The same proof forces
@@ -396,7 +396,7 @@ specific inputs.
 | Alternative five-state rule | $2^d-1$ | $\omega+(d-q)$ |
 | Shortcut Collatz, conditional on a ranking | $2^{2d}-1$ | $\omega+(d-q)$ |
 
-The [common lower-bound lemma](../SmallMachineRankLower.lean) uses only
+The [common lower-bound lemma](../lean/SmallMachineRankLower.lean) uses only
 the one-bit bound on width changes and arbitrarily large excursions
 whose final width exceeds the elapsed time by more than one. The latter
 condition ensures that these segments have never passed through 1.
@@ -419,8 +419,8 @@ The sharp bound above is for this particular rule and encoding.
 comparison can prove convergence of shortcut Collatz by decreasing on
 each step, or even within any fixed number of steps.** The two machines
 differ in one carry transition. Both the [positive and negative
-results](../SmallMachineRankSeparation.lean) use the very same
-[definition of a ranking](../SmallMachineRankCore.lean).
+results](../lean/SmallMachineRankSeparation.lean) use the very same
+[definition of a ranking](../lean/SmallMachineRankCore.lean).
 
 Here $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$.
 Write $y\prec x$ when a proposed comparator says that $y$ ranks below
@@ -429,7 +429,7 @@ binary, including pairs from unrelated orbits. We allow incomparable
 pairs. The order must be transitive and well founded, meaning it cannot
 have an infinite sequence of strict decreases.
 
-**Theorem** ([`failed_window`](../SmallMachineRankSeparation.lean)).
+**Theorem** ([`failed_window`](../lean/SmallMachineRankSeparation.lean)).
 Choose any such synchronous finite-state order, any cutoff $B$ and
 any positive waiting limit $r$. There exists a seed $x$ for which
 
@@ -510,7 +510,7 @@ or $(3m-1)/2$ when odd. The negative orbit is an auxiliary calculation.
 
 **1. Extending the high bits preserves the low-bit calculation.**
 For $H\ge1$, $c<2^W$ and $t\le W$, the
-[exact lift](../SmallMachineRankLift.lean) gives
+[exact lift](../lean/SmallMachineRankLift.lean) gives
 
 $$
  T^t(H2^W-c)=3^{s_t}H2^{W-t}-m_t.
@@ -521,7 +521,7 @@ make the same first $W$ parity decisions. On each tick their difference
 is halved, with an additional factor of three on an odd tick.
 
 **2. The multiplier eventually exceeds every fixed bound.**
-The [integer proof](../SmallMachineRankShadow.lean) tracks
+The [integer proof](../lean/SmallMachineRankShadow.lean) tracks
 $A_t=3^{s_t}/(2^t m_t)$. An even tick leaves $A_t$ unchanged. An odd
 tick multiplies it by $3m_t/(3m_t-1)>1$. In particular $A_t\ge1/c$.
 
@@ -534,14 +534,14 @@ Thus the multiplier tends to infinity, even if the negative orbit cycles.
 
 **3. Arrange the leading ones.** Take $H=3^j$ for a fixed $j\ge0$.
 Every odd count occurs, since a positive magnitude cannot halve
-forever. The [earlier prefix theorem](../CollatzPowerPrefixes.lean)
+forever. The [earlier prefix theorem](../lean/CollatzPowerPrefixes.lean)
 gives arbitrarily late powers $3^{s_t+j}$ as close as desired to a
 power of two from below, in relative terms. Choose such a time $t$
 late enough for the multiplier to give the desired width gain. Now
 increase $W$ so the fixed error $m_t$ costs less than the remaining
 tolerance. This order of choices is essential.
 
-The [resulting lemma](../SmallMachineRankRise.lean) holds for every
+The [resulting lemma](../lean/SmallMachineRankRise.lean) holds for every
 fixed $j,c$ with $c>0$ and any requested number $Q\ge1$ of leading ones.
 For **all sufficiently large** $W$, the seed $x=3^j2^W-c$ has a later
 value $2^w-b$ where
@@ -563,7 +563,7 @@ large width at $t$ ensures that the whole segment through $t+r$ stays
 above $B$.
 
 Follow the chosen decreases until first reaching or passing $t$.
-By [transitivity](../SmallMachineRankDelay.lean) the comparator must
+By [transitivity](../lean/SmallMachineRankDelay.lean) the comparator must
 accept a pair consisting of the start $x$ and some $T^{t+k}(x)$ with
 $0\le k<r$. Apply the lift again, this time to $2^w-b$. The accepted
 word has the form
@@ -576,13 +576,13 @@ At most $2k$ of the reserved ones are lost. Indeed $c'2^q\le2^{w-k}$
 and $w-k\ge w(x)+q$. Just below the binary high part $3^{j'}-1$ lie at
 least $q$ ones in columns where the input track has ended already.
 
-[Repeat a loop in those columns](../SmallMachineRankOnes.lean). The
+[Repeat a loop in those columns](../lean/SmallMachineRankOnes.lean). The
 comparator must place words $3^{j'}2^{W'}-c'$ below $x$ for arbitrarily
 large $W'$. Both $j'$ and $c'$ stay fixed. One of those words therefore
 satisfies the same excursion condition as $x$. That condition is
 nonempty by choosing $j=0,c=1$ initially. Every word satisfying it
 has a strictly lower word satisfying it. This
-[contradicts well-foundedness](../SmallMachineRankBarrier.lean).
+[contradicts well-foundedness](../lean/SmallMachineRankBarrier.lean).
 
 The real orbit steps connect each starting point to an accepted
 comparison. The loop repetitions supply the *next starting point*.
@@ -603,12 +603,12 @@ checked in Lean.
 | Low bits | A one-tick proof exists, with minimum height $\omega+\omega$ | Every bounded waiting rule fails |
 | High bits | Every bounded waiting rule fails | Every bounded waiting rule fails |
 
-With high bits aligned, [the proof for both machines](../SmallMachineRankHigh.lean)
+With high bits aligned, [the proof for both machines](../lean/SmallMachineRankHigh.lean)
 starts with many trailing ones. Each tick consumes at most one of them.
 Over $2d$ such odd ticks the width increases by at least $d$ in either
 machine. For $T$ this follows from $9^d\ge8^d$. For $U$ each tick gains
 one bit. Reserve enough ones for the overshoot and the final $q$
-columns. [Pumping those trailing ones](../SmallMachineRankTrailing.lean)
+columns. [Pumping those trailing ones](../lean/SmallMachineRankTrailing.lean)
 restores the initial condition.
 
 This result depends on how two configurations are presented to a proof
@@ -618,12 +618,12 @@ checker. The rule generating the orbit of $U$ is identical in both rows.
 
 For shortcut Collatz, fix a positive cutoff $B$ and a width $K$ larger
 than the bit length of $B$. For either alignment, [Corollary 9 and its
-sharper form](../SmallMachineRankBand.lean) guarantee a failing segment
+sharper form](../lean/SmallMachineRankBand.lean) guarantee a failing segment
 of $r$ ticks with every value between $K$ and $K+r+(6q)^r-1$ bits.
 Here $q$ counts the states of the comparator. The [proof on page 10](../output/pdf/synchronous-rankings.pdf#page=10)
 deletes the same internal block of bits from every word in a long
 segment. The deletion preserves each step and every failed comparison
-with the seed. In particular, [the wait for a strict drop](../SmallMachineRankWait.lean)
+with the seed. In particular, [the wait for a strict drop](../lean/SmallMachineRankWait.lean)
 is at least of order $\log\log x$ for arbitrarily large seeds $x$.
 
 ### How does the wait grow with the input width?
@@ -638,15 +638,15 @@ states the conclusion in integers as $n\le r^E$.
 
 With the **high bits aligned**, for every $N$ at least as large as the
 cutoff width, some seed of width in $[N,N+2^q+5q)$ fails for more than
-$N$ ticks. The [shortening argument](../SmallMachineRankHighFlank.lean)
+$N$ ticks. The [shortening argument](../lean/SmallMachineRankHighFlank.lean)
 keeps the final run of ones and remembers the set of possible comparison
-states. The [linear bound](../SmallMachineRankHighWait.lean) applies to
+states. The [linear bound](../lean/SmallMachineRankHighWait.lean) applies to
 both the shortcut map and the alternative machine in this alignment.
 
 With the **low bits aligned**, a long run of ones can occur in the
 middle of the seed. The proof uses four steps.
 
-1. [Shorten the strings on either side](../SmallMachineRankFlank.lean)
+1. [Shorten the strings on either side](../lean/SmallMachineRankFlank.lean)
    of the run. This gives $x=H2^V-c$ with bounded positive $H,c$.
    No word ranked below $x$ can have $q$ consecutive ones beyond the
    end of $x$.
@@ -654,7 +654,7 @@ middle of the seed. The proof uses four steps.
    that orbit. The quantity $(4m_t-1)/g_t$ decreases by exactly $1/g_t$
    on either branch. Consequently [the sum of reciprocals](../mathlib/SmallMachineRankReciprocal.lean)
    through any finite prefix is less than $4c-1$. This limits the ticks
-   with too little gain to [expose the leading bits](../SmallMachineRankExposure.lean).
+   with too little gain to [expose the leading bits](../lean/SmallMachineRankExposure.lean).
 3. [Count the possible prefixes](../mathlib/SmallMachineRankPrefixes.lean)
    with no such run. [Rational approximations](../mathlib/SmallMachineRankSpacing.lean)
    to $\log_2 3$ bound the number of odd counts producing each prefix.
@@ -662,7 +662,7 @@ middle of the seed. The proof uses four steps.
    uses a related leading-digit count with the two bases reversed.
 4. The [exception count](../mathlib/SmallMachineRankExceptions.lean)
    leaves a [consecutive interval](../mathlib/SmallMachineRankStretch.lean)
-   of odd counts with no possible drop. [Shift to the last earlier drop](../SmallMachineRankShift.lean)
+   of odd counts with no possible drop. [Shift to the last earlier drop](../lean/SmallMachineRankShift.lean)
    to put the whole wait at the start of one orbit. The [choice of scales](../mathlib/SmallMachineRankScales.lean)
    gives the stated [power bound](../mathlib/SmallMachineRankPowerWait.lean).
 
@@ -672,7 +672,7 @@ uses flexible end words to obtain a wait of $(\log_2 3)n-O(\log n)$
 at some width in each sufficiently late constant-length band. It is
 under review. Lean now verifies the [density lemma](../mathlib/SmallMachineRankBasin.lean),
 [its application to the low word](../mathlib/SmallMachineRankBasinGuard.lean) and
-[two concrete waits for ordinary order](../SmallMachineRankNumericWait.lean).
+[two concrete waits for ordinary order](../lean/SmallMachineRankNumericWait.lean).
 The count at this longer horizon remains on paper.
 
 At exactly $n$ ticks, [the new count](ranking-entropy.md) gives a
@@ -701,19 +701,19 @@ The test therefore has to work above any cutoff.
 
 [Theorem 10](../output/pdf/synchronous-rankings.pdf#page=11) passes that
 test for both alignments. In the low-aligned proof, start with
-$x=3^j2^W+c$ for positive $c$. The [positive lift](../SmallMachineRankMinusLift.lean)
+$x=3^j2^W+c$ for positive $c$. The [positive lift](../lean/SmallMachineRankMinusLift.lean)
 relates the orbits of $x$ and $c$. Wait until an iterate lies
-[just above a power of two](../SmallMachineRankMinusRise.lean), with a
-long block of zeros beyond the seed’s highest bit. The [extra space](../SmallMachineRankMinusBarrier.lean)
+[just above a power of two](../lean/SmallMachineRankMinusRise.lean), with a
+long block of zeros beyond the seed’s highest bit. The [extra space](../lean/SmallMachineRankMinusBarrier.lean)
 absorbs the possible delay before the comparison. We can then
-[repeat zero columns](../SmallMachineRankZeros.lean) while leaving the
-seed unchanged. [High alignment](../SmallMachineRankMinusHigh.lean)
+[repeat zero columns](../lean/SmallMachineRankZeros.lean) while leaving the
+seed unchanged. [High alignment](../lean/SmallMachineRankMinusHigh.lean)
 uses zeros immediately before the final one.
 
 There is a further safeguard against explaining the result by small
 cycles. A return $S^t(y)=y$ with $y,t>0$ forces $y+2^t\le 3^t$.
 Given any period limit $L$, raise the cutoff to at least
-$3^{\max(r,L)}$. [Lean proves](../SmallMachineRankMinus.lean) that
+$3^{\max(r,L)}$. [Lean proves](../lean/SmallMachineRankMinus.lean) that
 the resulting segment has distinct terms and no term on a cycle of
 period at most $L$. The seed may change when $L$ changes. The proof
 leaves open whether the orbit eventually enters a cycle.
@@ -793,7 +793,7 @@ These are related techniques. No claim of priority is made.
 
 ## Reproduce
 
-Run `python3 -B SmallMachineUProgressAudit.py` from the repository root
+Run `python3 -B experiments/SmallMachineUProgressAudit.py` from the repository root
 with Lean 4.29.0. It rebuilds 23 modules from source in a fresh directory,
 checks the axiom lists for 35 declarations and runs six concrete tests.
 The two main statements are `SmallMachineU.separation` and
@@ -802,7 +802,7 @@ The two main statements are `SmallMachineU.separation` and
 `Monitor.promised_cost`, `Monitor.defeat_advice`, `EnvelopeLower.delayed_cost`,
 `EnvelopeLower.sampled_cost` and `EnvelopeLower.NFA.impossible`.
 
-For Sections 4 and 5 run `python3 -B SmallMachineRankAudit.py` at the repository
+For Sections 4 and 5 run `python3 -B experiments/SmallMachineRankAudit.py` at the repository
 root. This checks 57 modules and 74 declarations in Lean 4.29.0,
 including `SmallMachineRank.failed_window`, `SmallMachineRank.separation`,
 `SmallMachineRank.alignment`, `SmallMachineRank.corollary9`,
@@ -826,7 +826,7 @@ lake exe cache get Mathlib.SetTheory.Ordinal.Arithmetic Mathlib.SetTheory.Ordina
 Then run the full audit from this repository.
 
 ```sh
-python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
+python3 -B experiments/SmallMachineRankAudit.py --mathlib /path/to/mathlib4
 ```
 
 The full audit covers 129 modules and 287 declarations, including

@@ -169,7 +169,7 @@ balance. Its score is $377>363$. However, the true orbit has only $91$
 odd steps before $u$, while the candidate requires $96$. Its true count
 at $5r$ is $188$. Reachability matters even after the carry is eliminated.
 
-Run \texttt{python3 -B CollatzBalancedRecord.py --limit 4095 --jobs 4}.
+Run \texttt{python3 -B experiments/CollatzBalancedRecord.py --limit 4095 --jobs 4}.
 The script checks all intermediate prefix minima inside each twelve-step
 block and compares with direct iteration through $m=96$. The saved
 output is \texttt{CollatzBalancedRecord.csv}. A separate Wolfram Kernel

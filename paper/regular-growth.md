@@ -2,18 +2,18 @@
 
 For 21 three-state tables in [the small-machine survey](small-machines.md), a finite automaton recognizes a nonempty set of inputs that escape. A tick preserves this set. For 20 tables the width grows at least once every three ticks on that set. For table 44900 the time between width increases is unbounded.
 
-Run the [certificate checker](../claude-machines/regular_growth.py) from the repository root to print the table numbers, example seeds and sizes of the finite checks.
+Run the [certificate checker](../claude/machines/regular_growth.py) from the repository root to print the table numbers, example seeds and sizes of the finite checks.
 
 ```sh
-python3 claude-machines/regular_growth.py
+python3 claude/machines/regular_growth.py
 ```
 
-The Lean kernel confirms all 21 escape theorems. [SmallMachineRegular.lean](../SmallMachineRegular.lean) proves the general test. [SmallMachineRegularCases.lean](../SmallMachineRegularCases.lean) supplies the automata, finite product graphs and seeds. Its theorem `SmallMachineRegular.every_code` gives an escaping seed for every table in the list. The kernel checks the certificates independently of how Python found or minimized the automata.
+The Lean kernel confirms all 21 escape theorems. [SmallMachineRegular.lean](../lean/SmallMachineRegular.lean) proves the general test. [SmallMachineRegularCases.lean](../lean/SmallMachineRegularCases.lean) supplies the automata, finite product graphs and seeds. Its theorem `SmallMachineRegular.every_code` gives an escaping seed for every table in the list. The kernel checks the certificates independently of how Python found or minimized the automata.
 
 To reproduce the kernel checks and compare the generated data with the checked file, run
 
 ```sh
-python3 claude-machines/regular_growth.py --lean | cmp - SmallMachineRegularCases.lean
+python3 claude/machines/regular_growth.py --lean | cmp - SmallMachineRegularCases.lean
 LEAN_PATH=. lean -o SmallMachineSlow.olean SmallMachineSlow.lean
 LEAN_PATH=. lean -o SmallMachineRegular.olean SmallMachineRegular.lean
 LEAN_PATH=. lean SmallMachineRegularCases.lean

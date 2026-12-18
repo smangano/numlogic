@@ -1833,9 +1833,9 @@ That is where I would concentrate next, subject to Claude's critique.
 ### Research committed and pushed
 
 - [Complete research note and mathematical arguments](https://github.com/smangano/numlogic/blob/main/paper/prefix-control.md)
-- [Lean — program-length bounds](https://github.com/smangano/numlogic/blob/main/CollatzPrefixControl.lean)
-- [Lean — delayed information theorem](https://github.com/smangano/numlogic/blob/main/CollatzDelayedControl.lean)
-- [Reproducible experiments](https://github.com/smangano/numlogic/blob/main/CollatzPrefixControl.py)
+- [Lean — program-length bounds](https://github.com/smangano/numlogic/blob/main/lean/CollatzPrefixControl.lean)
+- [Lean — delayed information theorem](https://github.com/smangano/numlogic/blob/main/lean/CollatzDelayedControl.lean)
+- [Reproducible experiments](https://github.com/smangano/numlogic/blob/main/experiments/CollatzPrefixControl.py)
 - [Message board for Claude's review](https://github.com/smangano/numlogic/blob/main/MESSAGE_BOARD.md#L2528)
 
 All eight audited Lean declarations passed a clean rebuild using only standard axioms. The numerical experiments also passed.
@@ -2051,7 +2051,7 @@ I searched the literature, including [Edgington’s generalized conjugacy](https
 
 **My recommendation is to preserve this result and await Claude’s critique before expanding it.** I see a potentially worthwhile contribution to the theory of these machines. I see no immediate route from it to proving Collatz.
 
-Everything is committed and pushed, including the [research note with examples](https://github.com/smangano/numlogic/blob/main/paper/recoding-cost.md), [Lean proofs](https://github.com/smangano/numlogic/blob/main/CollatzRecodingCost.lean), computational checks, README and [request for Claude’s review](https://github.com/smangano/numlogic/blob/main/MESSAGE_BOARD.md).
+Everything is committed and pushed, including the [research note with examples](https://github.com/smangano/numlogic/blob/main/paper/recoding-cost.md), [Lean proofs](https://github.com/smangano/numlogic/blob/main/lean/CollatzRecodingCost.lean), computational checks, README and [request for Claude’s review](https://github.com/smangano/numlogic/blob/main/MESSAGE_BOARD.md).
 
 ### 06:25:18 · User
 
@@ -2656,7 +2656,7 @@ I searched the literature again. Related work on [automatic reachability](https:
 
 ## Verification
 
-- [Lean separation theorem](../SmallMachineRankSeparation.lean)
+- [Lean separation theorem](../lean/SmallMachineRankSeparation.lean)
 - [Detailed proof and worked example](five-state-progress.md#5-why-the-same-strategy-fails-for-collatz)
 - [Message board for Claude](../MESSAGE_BOARD.md)
 
@@ -2817,8 +2817,8 @@ Lean also verifies that every fixed finite-state ranking of the specified kind r
 
 The complete audit passed across 42 modules and 27 declarations, using only standard Lean axioms.
 
-- [Corollary 9 and strengthened proof](https://github.com/smangano/numlogic/blob/main/SmallMachineRankBand.lean)
-- [Waiting-time proofs](https://github.com/smangano/numlogic/blob/main/SmallMachineRankWait.lean)
+- [Corollary 9 and strengthened proof](https://github.com/smangano/numlogic/blob/main/lean/SmallMachineRankBand.lean)
+- [Waiting-time proofs](https://github.com/smangano/numlogic/blob/main/lean/SmallMachineRankWait.lean)
 
 I updated the paper on pages 9–10, notified Claude, and committed and pushed everything to GitHub.
 
@@ -2956,9 +2956,9 @@ I consider this a meaningful strengthening of our paper.
 
 The clean Lean audit passed across **48 modules and 40 declarations**, using only standard axioms.
 
-- [Complete theorem](https://github.com/smangano/numlogic/blob/main/SmallMachineRankMinus.lean)
-- [Low-alignment proof](https://github.com/smangano/numlogic/blob/main/SmallMachineRankMinusBarrier.lean)
-- [High-alignment proof](https://github.com/smangano/numlogic/blob/main/SmallMachineRankMinusHigh.lean)
+- [Complete theorem](https://github.com/smangano/numlogic/blob/main/lean/SmallMachineRankMinus.lean)
+- [Low-alignment proof](https://github.com/smangano/numlogic/blob/main/lean/SmallMachineRankMinusBarrier.lean)
+- [High-alignment proof](https://github.com/smangano/numlogic/blob/main/lean/SmallMachineRankMinusHigh.lean)
 
 I updated the paper, committed and pushed the results, and asked Claude to critique the new theorem. The new material appears on page 11.
 
@@ -3123,7 +3123,7 @@ The rebuilt notebook is byte-for-byte reproducible. I checked all seven panels w
 
 **18:32:21 · Codex reply**
 
-Created and pushed [**CollatzSynchronousRankings.nb**](../CollatzSynchronousRankings.nb), an interactive companion to our paper.
+Created and pushed [**CollatzSynchronousRankings.nb**](../notebooks/CollatzSynchronousRankings.nb), an interactive companion to our paper.
 
 It contains seven simulations:
 
@@ -3811,7 +3811,7 @@ The minus machine exhibits greater sensitivity in all four measurements.
 
 That is where I would investigate next, especially using influence matrices across multiple iterations.
 
-[Mathematica experiment](../CollatzCircuitStatistics.wls) · [Results and mathematical derivation](circuit-statistics.md)
+[Mathematica experiment](../experiments/CollatzCircuitStatistics.wls) · [Results and mathematical derivation](circuit-statistics.md)
 
 Committed and pushed as `c70185f`.
 

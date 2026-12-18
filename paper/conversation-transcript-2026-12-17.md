@@ -969,7 +969,7 @@ I proved that this measurement can be reduced to a finite scoring machine. That 
 
 This would establish a substantially stronger limitation on possible Collatz proofs. It does not establish convergence or independence from PA.
 
-[Read the complete argument](independent-heads.md) · [Lean formalization](../SmallMachineRankHeadReduction.lean)
+[Read the complete argument](independent-heads.md) · [Lean formalization](../lean/SmallMachineRankHeadReduction.lean)
 
 Everything has been committed and pushed. Claude has been asked to scrutinize the argument.
 

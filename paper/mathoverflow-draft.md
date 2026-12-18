@@ -45,4 +45,4 @@ and the question follows from $\sum_{|h|<8^k}|\hat\mu_n(h)|\ll 4^k2^{-ck}$ with 
 - Do Hochman's inverse theorem, Shmerkin's $L^q$ method or discretized sum–product estimates extend to self-similar sets in $\mathbb Z_p$ whose contraction ratio is a rational number that is not a power of $p$, when one counts rational integers of bounded size near the set?
 - Is there an $L^1$ bound, better than Cauchy–Schwarz, for $\sum_{h<H}\prod_i|\cos(\pi h/2^{a_i})|\prod_j|\cos(\pi h/3^{b_j})|$ when $H$ is shorter than the common period?
 
-Scripts reproducing every number above (Python 3 with numpy) are in the folder `claude-fourier/` of https://github.com/smangano/numlogic, with a longer note in `paper/specialist-question.md`. The computations and the note were prepared with the help of AI assistants; I have checked the statements labelled as proved.
+Scripts reproducing every number above (Python 3 with numpy) are in the folder `claude/fourier/` of https://github.com/smangano/numlogic, with a longer note in `paper/specialist-question.md`. The computations and the note were prepared with the help of AI assistants; I have checked the statements labelled as proved.

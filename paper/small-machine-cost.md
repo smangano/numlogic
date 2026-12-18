@@ -10,7 +10,7 @@ a bound on cost gives a bound on width.
 
 Read the bits of a finite word from low to high. Each bit incurs a positive
 integer charge that can depend on the preceding bits. A final nonnegative
-charge may depend on the last window. In the [Python tables](../claude-machines/cost.py)
+charge may depend on the last window. In the [Python tables](../claude/machines/cost.py)
 a window has $m=2^h$ possible values. The oldest bit is the most significant
 one in the window index. For each bit $b$ form $v=2s+b$ from history $s$,
 charge the entry at $v\bmod m$, then retain $v$ if $v<m$ and $m+(v\bmod m)$
@@ -63,15 +63,15 @@ fit that bound, so the orbit repeats.
 
 ## Verification
 
-[SmallMachineCost.lean](../SmallMachineCost.lean) proves the criterion.
-[SmallMachineCostCases.lean](../SmallMachineCostCases.lean) checks the
+[SmallMachineCost.lean](../lean/SmallMachineCost.lean) proves the criterion.
+[SmallMachineCostCases.lean](../lean/SmallMachineCostCases.lean) checks the
 witnesses with Lean's kernel. The weights were found by solving linear
 inequalities on the scan graph. Regeneration uses the stored weights and
 computes the minimum credit over paths to each row. It requires only
 standard Python. After building the imported Lean modules, run
 
 ```sh
-python3 claude-machines/cost.py --lean > SmallMachineCostCases.lean
+python3 claude/machines/cost.py --lean > lean/SmallMachineCostCases.lean
 LEAN_PATH=. lean -o SmallMachineCost.olean SmallMachineCost.lean
 LEAN_PATH=. lean -o SmallMachineCostCases.olean SmallMachineCostCases.lean
 ```

@@ -110,7 +110,7 @@ $$F_g\in\mathrm{CYC}\iff\text{all orbits of } g \text{ bounded}\iff\text{all orb
 
 ## 6. Checks and sizes
 
-`[computed]` `python3 -B claude-machines/embed.py` (3 seconds) builds the machines as explicit tables in the convention of `show.py` and tests the lemmas on small cases. These are tests of the construction, not a proof.
+`[computed]` `python3 -B claude/machines/embed.py` (3 seconds) builds the machines as explicit tables in the convention of `show.py` and tests the lemmas on small cases. These are tests of the construction, not a proof.
 
 | Test | Result |
 |---|---|

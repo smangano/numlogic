@@ -35,7 +35,7 @@ def check(name, step, moduli, limit):
 
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
-    source = run_path(str(root / "claude-review/checks/window_graph.py"))
+    source = run_path(str(root / "claude/review/checks/window_graph.py"))
     maps = {name: step for name, step, _ in source["MACHINES"]}
     names = ("Collatz plus", "Collatz minus", "machine U", "decoy V")
     print("depth", "seeds", *names, sep="\t")

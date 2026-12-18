@@ -10,7 +10,7 @@ For $k\ne6$ it takes at most $k+13-(k\bmod2)$ pairs. At $k=6$ the
 first possible length is 35. At each width the same length and parity
 word give at least $2^{\lfloor k/8\rfloor}$ distinct endpoints.
 
-The last claim uses the [Lean endpoint theorem](../SmallMachineEndpoints.lean)
+The last claim uses the [Lean endpoint theorem](../lean/SmallMachineEndpoints.lean)
 for $k\ge6$ and is trivial at 5. A single **return** to zero of positive
 weight would have [stronger consequences](switch-zero.md). We have
 no general proof that any of these endpoints can return at affordable
@@ -35,7 +35,7 @@ All three entrances are free. Direct substitution gives
 | 0 | 10100 | $3+3a+4u+16v-8au$ |
 | 1 | 010100 | $3+9a+12u+16v-16au$ |
 
-[Lean checks both rows with all guards](../SmallMachinePrelude.lean).
+[Lean checks both rows with all guards](../lean/SmallMachinePrelude.lean).
 At an odd tick the ordinary step multiplies $x+1$ by $3/2$.
 The wire and reduction change that result by multiples of $Q/2$.
 It follows that every tick from $b$ to $k-1$ is odd, under any
@@ -44,7 +44,7 @@ Counting the initial loading phase, the path still needs a few more
 odd inputs to get ahead.
 
 At odd widths $k\ge7$, $a=u=v=0$ gives exactly $k-6$ consecutive odd
-inputs then an even input. [Lean also checks](../SmallMachineLongOdd.lean)
+inputs then an even input. [Lean also checks](../lean/SmallMachineLongOdd.lean)
 that, over all possible loading digits, at most three of the first
 seven read inputs are odd and ticks 5 and 6 cannot both be odd.
 Thus $k-4$ is the maximum number of odd inputs among the first $k$
@@ -62,7 +62,7 @@ At an odd index $t$ the wire $a_t$ is zero. At an even index it must be
 1 if $3c_t>2H$ and is otherwise free. Indeed
 $3x_t+1=3c_t2^{k-t}-2$ and $2^{k-t}\ge2$. The representative from
 1 through $2H$ handles a wrap at the boundary exactly.
-[Lean checks the guard and recurrence](../SmallMachineSurplus.lean).
+[Lean checks the guard and recurrence](../lean/SmallMachineSurplus.lean).
 
 Choose $5\le j\le13$ and put $m=2j-p$. We have $b\le m\le k$.
 After choosing the wires through read tick $m-1$, the next $k-m$
@@ -71,7 +71,7 @@ odd steps imply
 $$x_k+1\equiv c_m3^{k-m}\equiv c_m3^{b-m}d\pmod{2^m},
 \qquad d=3^{k-b}.$$
 
-[Lean checks this loss of precision](../SmallMachineAfter.lean).
+[Lean checks this loss of precision](../lean/SmallMachineAfter.lean).
 Use the inverse of 3 modulo $2^m$ for negative powers. The next $m$
 parities starting at $x_k$ now follow ordinary shortcut Collatz on
 $z=(c_m3^{b-m}d-1)\bmod 2^m$. They are independent of all later
@@ -85,7 +85,7 @@ $$\text{pairs}=r+(k+m)/2=k+j-p,\qquad
 \text{weight}=(k-3-p)+s-(k+j-p)=s-j-3.$$
 
 Thus $s\ge j+4$ suffices. The Lean theorem
-[`SmallMachineSurplus.positive`](../SmallMachineSurplus.lean)
+[`SmallMachineSurplus.positive`](../lean/SmallMachineSurplus.lean)
 checks the implication from the two coefficient rows, legality, and
 this finite score test to a positive path.
 
@@ -104,7 +104,7 @@ more bits. The table gives the number of failures after each round.
 | Even width | 128 | 479 | 1,528 | 3,572 | 4,949 | 2,922 | 457 | 9 | 0 |
 | Odd width | 64 | 256 | 886 | 2,252 | 3,417 | 2,010 | 453 | 95 | 0 |
 
-[The exact check](../claude-machines/switch_credit.py) scores candidates
+[The exact check](../claude/machines/switch_credit.py) scores candidates
 by splitting the $m$ steps into two short tables. For the first $n$
 steps, adding $2^n h$ to the input adds $3^s h$ to the exit if $s$
 inputs were odd. Each successful witness is separately checked by
@@ -136,7 +136,7 @@ $$c_m3^{5-m}(3^{10})^s\equiv-7\pmod{2^m}.$$
 The congruence holds modulo 8 for every $s$. To extend a solution
 modulo $2^i$ by one bit, either keep $s$ or add $2^{i-3}$. Exactly
 one works because $v_2(59049^{2^{i-3}}-1)=i$ by
-[repeated squaring](../SmallMachineRecursive.lean). Adding any
+[repeated squaring](../lean/SmallMachineRecursive.lean). Adding any
 multiple of $2^{m-3}$ then preserves the result, giving arbitrarily
 large widths.
 
@@ -158,5 +158,5 @@ widths would suffice. Even for the tuned construction the count of
 endpoints alone gives no such intersection. A negative-weight path
 back could also work if its loss is strictly less than the surplus.
 
-Run `python3 -B claude-machines/switch_credit.py` for the finite test
-or `python3 -B claude-machines/audit_movable.py` for the full audit.
+Run `python3 -B claude/machines/switch_credit.py` for the finite test
+or `python3 -B claude/machines/audit_movable.py` for the full audit.

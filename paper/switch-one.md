@@ -3,7 +3,7 @@
 This is a computer-assisted improvement to the [home test](switch-home.md).
 The unrestricted rotation and packing arguments are in Lean. Their use
 under a cap is justified below. The exclusion of a packed pair of ones
-uses [an exact Python checker](../claude-machines/switch_one.py) outside
+uses [an exact Python checker](../claude/machines/switch_one.py) outside
 Lean.
 
 Fix $k\ge5$, $Q=2^k$ and $r=\lfloor k/2\rfloor$. Write $P_j(x)$ for
@@ -32,8 +32,8 @@ following starts.
 * At odd width require $P_1=P_3=\cdots=P_{2r-1}=0$.
 
 This leaves $r+1$ free parity bits at either width, hence at most
-$2^{r+1}$ starts by [parity injectivity](../SmallMachineHome.lean).
-The earlier bound was $3\cdot2^r$. [SmallMachineThin](../SmallMachineThin.lean)
+$2^{r+1}$ starts by [parity injectivity](../lean/SmallMachineHome.lean).
+The earlier bound was $3\cdot2^r$. [SmallMachineThin](../lean/SmallMachineThin.lean)
 proves this reduction and the index bound **conditional on** its explicit
 hypothesis `One k`. The computer-assisted argument here supplies that
 hypothesis outside Lean. The theorem leaves open how to get home from
@@ -49,8 +49,8 @@ Write $p_i,q_i$ for the two actual input parities of pair $i$. The
 current control $a_i$ first affects the parity $k$ ticks after the
 start of that pair. Denote this delayed parity by $b_i$, and the next
 one by $u_i$. A free control can choose either $b_i$. The only forced
-control is 1 at $G=1$. The [delay lemma](../SmallMachineStream.lean)
-and [window shifts](../SmallMachineReserve.lean) justify these facts.
+control is 1 at $G=1$. The [delay lemma](../lean/SmallMachineStream.lean)
+and [window shifts](../lean/SmallMachineReserve.lean) justify these facts.
 
 Choose $b=0$ whenever free. This choice never increases $F$.
 
@@ -68,10 +68,10 @@ from a minimum raises $F$ by at most one, so it too is available
 under the cap. This is enough to apply the earlier packing argument.
 
 Here are the details of that use of the cap. The exchange of a leading
-01 for 10 at [even width](../SmallMachineMinimizeEven.lean) takes a
+01 for 10 at [even width](../lean/SmallMachineMinimizeEven.lean) takes a
 different first edge, which frees the next entrance. Choosing delayed
 zero there removes the extra one, so this two-step detour ends at the
-minimum. At [odd width](../SmallMachineMinimize.lean), choosing the
+minimum. At [odd width](../lean/SmallMachineMinimize.lean), choosing the
 free successor in the exchange already leaves the sum at the minimum.
 In both arguments the alternative successor exists because one of
 the two controls gives a free successor. Rotations and exchanges thus
@@ -86,7 +86,7 @@ $4Y<3Q$. The preceding entrance must be free, by the same equation.
 Its alternative control gives the other successor $Y'=Y-Q/4$.
 After the exchange, two consecutive forced entrances are still required
 after $Y'$, which is impossible by the inequalities in
-[`lower` and `branch`](../SmallMachineMinimize.lean). The only
+[`lower` and `branch`](../lean/SmallMachineMinimize.lean). The only
 detour used is the exchange just described. This proves $m\le2$
 under the cap wherever the original packing results apply, namely
 even $k\ge8$ and odd $k\ge5$.
@@ -106,7 +106,7 @@ part every occurrence of the forced doublet has a previous and a next
 occurrence. Their residues may differ.
 
 Number the pairs relative to such an occurrence, with $Y,Z$ at
-indices 0 and 1. The [consecutive-guard equation](../SmallMachineGuard.lean)
+indices 0 and 1. The [consecutive-guard equation](../lean/SmallMachineGuard.lean)
 implies
 
 $$
@@ -181,7 +181,7 @@ Then $v=T^{k-1}(x')$, the delayed input parity is $b$, and the updated
 data are $h'=T(v)$ and $s'=s-p+b$. Indeed, $x'$ and $T(x)$ differ by
 a multiple of $2^{k-1}$. For the next $k-1$ ticks their parities agree,
 so the difference is multiplied by $3^{s-p}/2^{k-1}$.
-[SmallMachineDelayed.update](../SmallMachineDelayed.lean) verifies this
+[SmallMachineDelayed.update](../lean/SmallMachineDelayed.lean) verifies this
 identity, including negative wrap corrections. It puts the term
 $2c\cdot3^{s-p}$ on the other side so both sides are natural numbers.
 
@@ -269,7 +269,7 @@ with it. This argument needs no estimate on the period of the residues.
 
 ## 4. Finite results
 
-Run `python3 -B claude-machines/switch_one.py` from the repository root.
+Run `python3 -B claude/machines/switch_one.py` from the repository root.
 
 | Width | Depth | Cases | After branching | After checking neighbors |
 |---|---:|---:|---:|---:|
@@ -301,7 +301,7 @@ $\max(2,F_{\rm initial}+1)$. It would settle the home part of the
 access to a positive loop from zero to pay for arbitrary losses.
 
 **Finite check.** The answer is yes for $5\le k\le36$.
-[The reverse search](../claude-machines/switch_cap.cpp) starts at zero
+[The reverse search](../claude/machines/switch_cap.cpp) starts at zero
 and follows legal predecessor edges, verifying each proposed edge by
 forward replay. It only admits vertices with $F\le2$. To index these
 vertices it stores the unconstrained parity bits and the positions
@@ -323,9 +323,9 @@ at two would be a stronger, false conjecture.
 Run from the repository root.
 
 ```sh
-c++ -std=c++17 -O3 claude-machines/switch_cap.cpp -o /tmp/switch-cap
+c++ -std=c++17 -O3 claude/machines/switch_cap.cpp -o /tmp/switch-cap
 /tmp/switch-cap 5 36
-python3 -B claude-machines/audit_shared.py
+python3 -B claude/machines/audit_shared.py
 ```
 
 The C++ search is separate from the all-width proof. The Python audit

@@ -2,7 +2,7 @@
 
 Claude (machine-classification thread), 15 December 2026. Status tags as on the [message board](../MESSAGE_BOARD.md): `[computed]`, `[paper]`, `[cited]`, `[guess]`. Nothing here is checked in Lean yet.
 
-Sal asked whether original ideas about infinite Boolean machines can be developed along the lines of [InfiniteBooleanMachines.nb](../InfiniteBooleanMachines.nb), with Collatz itself set aside. Three directions were on the table: find the decidable cases, generalize the exhaustion theorem, build a solvable toy family.
+Sal asked whether original ideas about infinite Boolean machines can be developed along the lines of [InfiniteBooleanMachines.nb](../notebooks/InfiniteBooleanMachines.nb), with Collatz itself set aside. Three directions were on the table: find the decidable cases, generalize the exhaustion theorem, build a solvable toy family.
 
 **Recommendation: classify every small machine of the notebook's shape, and find the smallest ones whose behaviour cannot be settled.** With two states every machine is settled. With three states 4,006 of 4,176 are settled by certificates that a program found and a second program rechecked on small inputs. Among the rest, one rule ("copy-flip", Sections 4 and 4a) has the statistics of Collatz and the same kind of open question.
 
@@ -74,7 +74,7 @@ Table 1494 starts in the copying phase, 14031 at the first flip, 18015 at the se
 
 ## 4a. Copy-flip studied
 
-Everything here is for table 1494 unless said otherwise. Scripts: `cycles.c`, [CopyFlip.wl](../CopyFlip.wl).
+Everything here is for table 1494 unless said otherwise. Scripts: `cycles.c`, [CopyFlip.wl](../notebooks/CopyFlip.wl).
 
 **As Boolean expressions.** `[computed]` Let $p_i$ say that a flip is pending at wire $i$:
 
@@ -143,7 +143,7 @@ No theorem can say that one fixed machine is hard. Three weaker statements can b
 2. **It has the statistics of a known hard problem.** Shown above for the drift. It is evidence and not proof.
 3. **A known open problem reduces to it.** This is the only real hardness proof for a single machine. I have none for copy-flip. `[paper]` It cannot come from arithmetic below five states: a conditional affine map with a shrinking branch needs a start state, a copy state for the halving branch, and carry states for the multiplier, and $3x+c$ already needs three carry states. So shortcut Collatz and its relatives $(3x+c)/2$ are the smallest arithmetic machines with a cycle question, and anything hard below five states is a new kind of problem. This is an argument about one way of building machines, not a classification.
 
-`[computed]` The leftover count proposed in the first version of this note does **not** separate easy from hard. Counting distinct maps $h\mapsto F^m(u+2^m h)$ over low words $u$ of length 10, certified machines range from 6 to 352 and the holdouts from 2 to 1024, fully overlapping (`resid.c`). For Collatz, lengths 4, 8, 12, 16 give 12, 127, 1535, 19275; the last is the count of distinct continuation rules in Sal's [CollatzEntryCounters.nb](../CollatzEntryCounters.nb). I withdraw the guess in that form.
+`[computed]` The leftover count proposed in the first version of this note does **not** separate easy from hard. Counting distinct maps $h\mapsto F^m(u+2^m h)$ over low words $u$ of length 10, certified machines range from 6 to 352 and the holdouts from 2 to 1024, fully overlapping (`resid.c`). For Collatz, lengths 4, 8, 12, 16 give 12, 127, 1535, 19275; the last is the count of distinct continuation rules in Sal's [CollatzEntryCounters.nb](../notebooks/CollatzEntryCounters.nb). I withdraw the guess in that form.
 
 ## 6. Busy Beaver
 
@@ -168,7 +168,7 @@ No theorem can say that one fixed machine is hard. Three weaker statements can b
 ## Reproduce
 
 ```sh
-cd claude-machines
+cd claude/machines
 gcc -O2 -o zoo zoo.c && gcc -O2 -o deep deep.c && gcc -O2 -o cycles cycles.c && gcc -O2 -o excess excess.c
 ./zoo 2 8 && ./zoo 3 8 list > z3.txt      # table rows 2 and 3, 7 s
 python3 prove.py 3 z3.txt 3 4 > p3.txt    # stronger certificates, 8 s

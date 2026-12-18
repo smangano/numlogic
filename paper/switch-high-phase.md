@@ -1,6 +1,6 @@
 # Why two free control bits per pair fail for the fixed switch
 
-The [Lean proof](../SmallMachineHighPhase.lean) shows that **alternating
+The [Lean proof](../lean/SmallMachineHighPhase.lean) shows that **alternating
 support is forced by periodicity and a one-phase carry condition**. It
 also checks a balanced closed walk through zero that cannot lift, and
 a cycle showing what can change when the carry condition is dropped.
@@ -9,7 +9,7 @@ a cycle showing what can change when the carry condition is dropped.
 
 Temporarily allow any control $a=0,1$ at each tick of the low
 transition below. Write $P_i(x)$ for the parity after $i$ ordinary
-shortcut ticks from $x$. The [decoder](../SmallMachineDecode.lean)
+shortcut ticks from $x$. The [decoder](../lean/SmallMachineDecode.lean)
 proves that for $0\le n\le k$ and $0\le x,y<2^k$, there is a
 length-$n$ control sequence from $x$ to $y$ exactly when
 
@@ -66,7 +66,7 @@ highest bit, independent of any chosen starting pair.
 Align each high word at its highest one as in [the width bound](switch-width.md).
 Depth $d$ means wire $t_i-d$ if $d\le t_i$, and an absent bit counts as
 dark. Write $b_d$ for its value. On even ticks a surviving column is
-copied. On odd ticks the [wire rule](../SmallMachinePairCarry.lean)
+copied. On odd ticks the [wire rule](../lean/SmallMachinePairCarry.lean)
 gives, for output depths $1\le d\le t_i$,
 
 $$
@@ -145,5 +145,5 @@ switch and leaves a moving switch or a changed rule open.
 Rebuild both Lean files and check the axiom reports from the repository root.
 
 ~~~sh
-python3 -B claude-machines/audit_two_loops.py
+python3 -B claude/machines/audit_two_loops.py
 ~~~

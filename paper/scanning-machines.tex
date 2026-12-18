@@ -143,12 +143,12 @@ Carry & Read 0 & Read 1 \\
 \bottomrule
 \end{tabular}
 \end{center}
-The program \file{claude-machines/check.py} compares the table with $T$ for $x<20000$, and the
+The program \file{claude/machines/check.py} compares the table with $T$ for $x<20000$, and the
 Lean file \file{SmallMachineFiveArithmetic.lean} identifies the table with the arithmetic map
 (theorems \lean{even} and \lean{shortcut}).
 
 \paragraph{Encoding of tables.} Tables are numbered by a mixed-radix code read by
-\file{claude-machines/show.py}; for example the copy-flip machine below is table 1494. The
+\file{claude/machines/show.py}; for example the copy-flip machine below is table 1494. The
 census counts tables with states numbered in order of first use, so each machine appears once
 up to renaming of states. Two different tables can still compute the same function.
 
@@ -339,7 +339,7 @@ This follows from Lemmas \ref{lem:B} and \ref{lem:C} alone. Kurtz and Simon~\cit
 prove $\Pi^0_2$-completeness of ``does every $n$ reach 1''; we have not checked whether the
 bounded-orbit version is in the literature.
 
-\paragraph{Tests of the construction.} \Comp{} \file{claude-machines/embed.py} builds the
+\paragraph{Tests of the construction.} \Comp{} \file{claude/machines/embed.py} builds the
 machines as explicit tables and tests each lemma on small cases: Lemma~\ref{lem:A} for
 shortcut Collatz (40 states, part (1) for all $N<3000$), for $(5x+1)/2$ and for a map modulo
 3; Lemma~\ref{lem:B} on a two-counter machine ($m=24$) and on an $R_M$ with $m=43{,}890$;
@@ -716,8 +716,8 @@ of each other, so at most $2mh$ choices share a cycle.
 statement about a finite graph, and Lemma~\ref{lem:pair}, which ties two real ticks of $H_k$
 to one edge of that graph and one polynomial equation. Lemma~\ref{lem:closure} and the count
 in Corollary~\ref{cor:cycles} are written proofs. \Comp{} They have been tested by direct
-replay with the literal carry scan: \file{claude-machines/switch_zero.py} at $k=5$ (least
-period 1024) and $k=8$ (least period 256), \file{claude-machines/switch_paths.py} at
+replay with the literal carry scan: \file{claude/machines/switch_zero.py} at $k=5$ (least
+period 1024) and $k=8$ (least period 256), \file{claude/machines/switch_paths.py} at
 $5\le k\le17$ for an earlier variant based at residue 1, and, for this draft, an independent
 program that finds its own profitable walk by breadth-first search, builds the two blocks and
 the polynomials from the formulas above, and iterates $H_k$ (Section~\ref{sec:verify}).
@@ -776,7 +776,7 @@ inserted at the second tick of each pair is $0$, minus the forbidden controls. S
 $2^{2N-k}$ De Bruijn walks of $2N\ge k$ ticks from $x$ to $y$, ours are those whose $N$
 second-tick insertions vanish, and the heuristic count is $2^{N-k}$.
 
-\Comp{} (\file{claude-machines/switch_mixing/}) For $9\le k\le18$ the adjacency matrix on the
+\Comp{} (\file{claude/machines/switch_mixing/}) For $9\le k\le18$ the adjacency matrix on the
 set reachable from $0$ has top eigenvalue about $1.92$ and second eigenvalue between $1.39$
 and $1.43$, with no drift in $k$. No two vertices are joined by two different walks of at most
 $\lfloor k/2\rfloor$ pairs. For $k\le13$ every vertex reaches, and is reached from, more than
@@ -801,7 +801,7 @@ This section says what can be stated precisely about the difficulty of
 Problem~\ref{prob:allk}, of copy-flip and of the Collatz conjecture itself. The full map,
 which also covers the project's earlier work on Collatz and on aligned gap pairs, is
 \file{paper/hardness-map.md}; the new lemmas are checked by
-\file{claude-machines/hardness/checks.py}. We separate proved statements from conjectures and
+\file{claude/machines/hardness/checks.py}. We separate proved statements from conjectures and
 from heuristics.
 
 \subsection{Exact up to the horizon}
@@ -997,7 +997,7 @@ All files are in \url{https://github.com/smangano/numlogic}. Lean is version 4.2
 
 \paragraph{Lean rebuilds made for this draft} (commit \texttt{3282b2b}, 15 December 2026).
 \begin{itemize}[itemsep=2pt]
-\item \texttt{python3 -B claude-machines/rebuild/rebuild.py}: the 47 files (8{,}333 lines) in
+\item \texttt{python3 -B claude/machines/rebuild/rebuild.py}: the 47 files (8{,}333 lines) in
 the dependency closure of Theorem~\ref{thm:lean} and the all-width table compile from source
 into an empty directory. A scan finds no \lean{sorry}, \lean{axiom}, \lean{native_decide},
 \lean{unsafe}, \lean{implemented_by} or \lean{extern}. The axiom report lists only
@@ -1013,18 +1013,18 @@ all declarations cited in Theorems \ref{thm:five}, \ref{thm:U} and \ref{thm:seve
 machine used for this draft (16~GB shared), so \file{SmallMachineCycling.lean} (the 66
 cycling tables), \file{SmallMachineFamilies.lean} and \file{SmallMachineFactors.lean} (the
 reduction to 24 representatives), which depend on it, were not rebuilt. For those we rely on
-Codex's audits \file{claude-machines/audit_cycles.py} and
-\file{claude-machines/audit_families.py}. They should be rebuilt on a larger machine before
+Codex's audits \file{claude/machines/audit_cycles.py} and
+\file{claude/machines/audit_families.py}. They should be rebuilt on a larger machine before
 submission.
 \end{itemize}
 The remaining \texttt{SmallMachine*.lean} files support results that this paper mentions only
 through the project notes, and were not rebuilt for this draft.
 
-\paragraph{Independent replays.} \file{claude-machines/rebuild/replay.py} reads the
+\paragraph{Independent replays.} \file{claude/machines/rebuild/replay.py} reads the
 certificate tables out of the Lean sources and replays them with its own edge function: for
 each $k$ from 5 to 49 the walk returns to $0$ with positive weight. For
 Lemma~\ref{lem:closure} and Corollary~\ref{cor:cycles},
-\file{claude-machines/rebuild/closure_check.py} shares no code with the other programs. It
+\file{claude/machines/rebuild/closure_check.py} shares no code with the other programs. It
 finds a profitable walk by breadth-first search, builds two blocks and the polynomials $A_i$,
 and iterates the literal carry scan of $H_k$. At $k=5$ (blocks of 256 pairs) all 14
 non-repeating choices for $h=2$ and $h=4$ close up with least periods 1024 and 2048 and give
@@ -1036,7 +1036,7 @@ it.
 are listed at the end of \file{paper/small-machines.md} and in
 \file{paper/small-machine-undecidable.md} \S6. Each Lean result of
 Sections~\ref{sec:census}--\ref{sec:switch} has an audit script
-\file{claude-machines/audit_*.py} that rebuilds its modules and checks axioms.
+\file{claude/machines/audit_*.py} that rebuilds its modules and checks axioms.
 
 \section{Contributions}\label{sec:credits}
 

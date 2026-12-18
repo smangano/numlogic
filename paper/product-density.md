@@ -60,7 +60,7 @@ In a separate run at $n=2d+256$, $d=40,60,\ldots,480$, we fitted a straight line
 
 The fitted slopes change little within each row. Even numerical decrease alone gives 0.049350 on this grid. The $L=12$ fits near 0.044 are visibly below 0.050044. The asymptotic conclusion comes from the bounds proved below. A slope fitted on this finite grid cannot establish it. At 480 ticks and $L=2$ the estimated full miss probability is $(4.158\pm0.046)\times10^{-10}$, far below what a few hundred thousand uniform draws can resolve.
 
-At [Claude's settings](../claude-review/checks/product_relation_density.py), $n=d+64$, $L=6$, and depths 40, 60, 80, 100, 120, our independent retention estimates are 0.411, 0.180, 0.258, 0.273, 0.284. Claude obtained 0.39, 0.17, 0.25, 0.26, 0.32. His additional three-state experiment had zero survivors among 28,627 unweighted baseline hits. Its sampling mixture differs from the population distribution. Those counts do not decide the three-state exponent.
+At [Claude's settings](../claude/review/checks/product_relation_density.py), $n=d+64$, $L=6$, and depths 40, 60, 80, 100, 120, our independent retention estimates are 0.411, 0.180, 0.258, 0.273, 0.284. Claude obtained 0.39, 0.17, 0.25, 0.26, 0.32. His additional three-state experiment had zero survivors among 28,627 unweighted baseline hits. Its sampling mixture differs from the population distribution. Those counts do not decide the three-state exponent.
 
 ### Reconstructing a seed from its odd ticks
 

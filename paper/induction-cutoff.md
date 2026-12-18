@@ -98,7 +98,7 @@ $$
 never increases. Use unary names of length $j$ and accept precisely
 those phase words whose displayed score is at most $j$. This is a
 synchronous relation. The moving marker in
-[SmallMachineUFront](../SmallMachineUFront.lean) supplies the required
+[SmallMachineUFront](../lean/SmallMachineUFront.lean) supplies the required
 countdown. At $i>0$ put the marker at $i-1$, impose the guard there
 and clear the odd distances above it, and require positivity. At zero
 require a positive word supported on odd positions. The guard and clear
@@ -109,7 +109,7 @@ establishes arrival at 1.
 
 For **shortcut Collatz** no such family exists for any fixed $q,b$,
 even allowing an unrestricted proof of entry in place of $P$.
-[The immediate word theorem](../BooleanExhaustionWords.lean) supplies
+[The immediate word theorem](../lean/BooleanExhaustionWords.lean) supplies
 a finite seed whose next $b+4q$ inputs after exhaustion are all odd.
 Take $s=b+4q+2$ in that theorem. The last $4q$ odd ticks start at a
 covered state. They multiply the value by more than
@@ -131,7 +131,7 @@ N=2^{4q+d+1}.
 $$
 Indeed, for $x=2^{2a}-1$ the state three ticks after exhaustion is
 $(9^a-1)/8$. Among $1\le a\le2^{4q+d}$ every word of length $4q+d$
-occurs at that clock, by [regeneration](../BooleanRegeneration.lean).
+occurs at that clock, by [regeneration](../lean/BooleanRegeneration.lean).
 Choose all ones. The last $4q$ odd ticks start at or after the entry
 deadline and force the same contradiction. Thus every successful
 checker for widths through $N$ must satisfy
@@ -174,7 +174,7 @@ payloads are allowed at every stage.
 **At every smaller positive rate $a<d$ no certificate exists, even
 with arbitrary fixed delay $b$.** Use $p=2^n-1$ and phase zero.
 The first $n$ updates of $U$ all add one wire, by the
-[Mersenne proof](../SmallMachineUMersenne.lean). By the entry deadline
+[Mersenne proof](../lean/SmallMachineUMersenne.lean). By the entry deadline
 only $j=\lfloor(a(n+r)+b)/d\rfloor$ such updates have occurred.
 For large $n$, $j<n$, leaving $n-j$ more bits to gain after entry.
 This tends to infinity, contradicting the bound $2q-2$.

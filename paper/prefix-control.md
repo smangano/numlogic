@@ -11,7 +11,7 @@ about whether one trajectory can perform a sequence of independently
 chosen operations. In particular it gives no descent bound, universality
 test or lower bound on proof length.
 
-[Tests against other odd multipliers](../claude-review/checks/prefix_control_nulls.py)
+[Tests against other odd multipliers](../claude/review/checks/prefix_control_nulls.py)
 show why matching these counts is a weak comparison of machines.
 The [direct translation theorem](recoding-cost.md) asks how much
 memory is needed to match their prefixes while preserving every tick.
@@ -66,14 +66,14 @@ and 16,427 bits**. This is the cost of making every choice available.
 Some individual choices are cheap.
 
 **Necessity.** Let $s$ count the odd ticks among the first $k$ from
-$p$. The standard [affine lift](../CollatzDescent.lean) gives
+$p$. The standard [affine lift](../lean/CollatzDescent.lean) gives
 
 $$
 T^k(p+2^k z)=A+3^s z,\qquad A=T^k(p)<3^s.
 $$
 
-The [offset bound](../CollatzDigitEnvelope.lean) uses $p<2^k$.
-The [order of three](../CollatzControlOrder.lean) modulo $H$ is $P$.
+The [offset bound](../lean/CollatzDigitEnvelope.lean) uses $p<2^k$.
+The [order of three](../lean/CollatzControlOrder.lean) modulo $H$ is $P$.
 Values at 0 and 1 recover the offset and slope. For the particular
 target $3^{t_0}z+H-1$, the offset must be at least $H-1$, forcing
 $s>t_0$. The slope forces $s\equiv t_0\bmod P$, so $k\ge s\ge t_0+P$.
@@ -104,8 +104,8 @@ $$
 So $p$ really fits in the $n+r$ bits it uses. The final odd run supplies
 the target offset and exponent. Prepending zero ticks by multiplying
 $p$ by $2^{K-n-r}$ works for any $K\ge4m+P-1$ and preserves the action
-on every $z$. See [the inverse blocks](../CollatzControlInverse.lean)
-and [the formal bounds](../CollatzPrefixControl.lean).
+on every $z$. See [the inverse blocks](../lean/CollatzControlInverse.lean)
+and [the formal bounds](../lean/CollatzPrefixControl.lean).
 
 ## Reading just one bit later
 
@@ -157,8 +157,8 @@ Then $a^2=1$ and $(a+1)b=0$ modulo $M$.
 
 Each possibility contradicts preservation of $f$. This last argument
 works for **any** Boolean observable with the half-period flip.
-[Lean checks the symmetry lemma](../CollatzControlSymmetry.lean)
-and [its application to the delayed output](../CollatzDelayedControl.lean).
+[Lean checks the symmetry lemma](../lean/CollatzControlSymmetry.lean)
+and [its application to the delayed output](../lean/CollatzDelayedControl.lean).
 The counts and communication interpretation follow on paper by counting
 the two finite indices.
 
@@ -267,7 +267,7 @@ bounds and delayed table count remains unverified.
 
 ## Reproduction
 
-Run **python3 -B CollatzPrefixControl.py** from the repository root.
+Run **python3 -B experiments/CollatzPrefixControl.py** from the repository root.
 The script enumerates exact offset states before modular reduction for
 the following minima. It cross-checks the three-bit minima directly
 against all data words at the last failing and first successful lengths.

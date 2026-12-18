@@ -93,7 +93,7 @@ So $y$ consists of $e$ new high ones followed by the entire spelling of $x$. We 
 
 **Why exponential growth on these segments?** If $s\ge4e$, then $\rho\ge(81/64)^e$, too large for the chosen interval. Hence $t=s+e<5e$. The added $e$ bits already imply $y>2^{\lfloor t/5\rfloor}x$.
 
-**Why bounded gaps in time?** The [binary prefix lemma](../CollatzPowerPrefixes.lean) supplies exponents $m$ with bounded gaps for which $3^m/2^d$ is just above 1, where $d=\lfloor m\log_2 3\rfloor$. Ask for enough initial zeros after the first one that raising this ratio to the power $2D$ keeps it in the desired interval. Set $s=2Dm$ and $e=D(d-m)$. Then $t=D(m+d)=D\lfloor m\log_2 6\rfloor$. Increasing $m$ by one increases this last expression by at most $3D$. The bounded gaps carry over.
+**Why bounded gaps in time?** The [binary prefix lemma](../lean/CollatzPowerPrefixes.lean) supplies exponents $m$ with bounded gaps for which $3^m/2^d$ is just above 1, where $d=\lfloor m\log_2 3\rfloor$. Ask for enough initial zeros after the first one that raising this ratio to the power $2D$ keeps it in the desired interval. Set $s=2Dm$ and $e=D(d-m)$. Then $t=D(m+d)=D\lfloor m\log_2 6\rfloor$. Increasing $m$ by one increases this last expression by at most $3D$. The bounded gaps carry over.
 
 ## Why every reader misses the same pair
 

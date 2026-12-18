@@ -102,7 +102,7 @@ out a broad claim based on exponential growth or the cancellation alone.
 
 A concrete separator is the word 1100. With coefficient bits read as
 integers, the polynomial orbit is $7\to13\to28\to14\to7$.
-[Our rejection theorem](../SmallMachineShort.lean) excludes this word
+[Our rejection theorem](../lean/SmallMachineShort.lean) excludes this word
 for **every** $H_k$. The old polynomial map realizes more balanced
 words. It does not implement the ordinary low arithmetic of the switch.
 
@@ -176,8 +176,8 @@ $2^t\equiv1\pmod{4^s-3^s}$. This last condition is sufficient.
   zeros to flush the carries. Projecting away the rows gives a regular
   language of marker positions, hence eventual periodicity by repetition
   of states. This is an application of [automatic structures, Theorem 7](https://pi.math.cornell.edu/~minnes/LCsurvey.pdf#page=14).
-  Our [Lean test](../SmallMachineDecision.lean) gives an explicit bound
-  and the [arithmetic proof](../SmallMachineLift.lean) relates the eventual
+  Our [Lean test](../lean/SmallMachineDecision.lean) gives an explicit bound
+  and the [arithmetic proof](../lean/SmallMachineLift.lean) relates the eventual
   period to the rational denominator.
 
 ## Scope and limitations
@@ -202,7 +202,7 @@ uses the literal carry scan and independently reads the Gray trace.
 
 ~~~python
 import sys
-sys.path.insert(0, "claude-machines")
+sys.path.insert(0, "claude/machines")
 from switch_cycles import tick, classify
 
 def expand(p):

@@ -105,7 +105,7 @@ Their parities are fixed by the original first $k$ ticks.
 
 ## Why the delayed parities agree
 
-Use the [delayed update](../SmallMachineDelayed.lean) with ordinary
+Use the [delayed update](../lean/SmallMachineDelayed.lean) with ordinary
 exit $h$ and ordinary odd count $S$ over $k$ ticks. The initial value
 of $S$ is $D+2+J$. During the first $D-1$ pairs the ordinary exit
 $H=2+4^{D-1}s$ produces exactly $D-1$ pairs 01. Thus $S$ is unchanged
@@ -146,9 +146,9 @@ one is at step $r+1$. This proves the time bound.
 
 ## Reproduce
 
-Run `python3 -B claude-machines/switch_single.py` for direct integer
+Run `python3 -B claude/machines/switch_single.py` for direct integer
 replay at widths 4096, 8206 and 12176, including all legal branches
 through the indicated blocks. With two arguments $d,e$ it computes
 parameters using only modular arithmetic. For instance,
-`python3 -B claude-machines/switch_single.py 8 8` gives
+`python3 -B claude/machines/switch_single.py 8 8` gives
 $k=10{,}723{,}115{,}196$ without constructing $2^k$.

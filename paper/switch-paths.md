@@ -12,7 +12,7 @@ sufficient condition that only requires a positive return. Lean checks
 that reduction, the two-tick equations and the joining rule below.
 
 **Partial answer.** A single finite return path suffices for each fixed
-$k$. The [witnesses](../claude-machines/switch_paths.py) give such a path
+$k$. The [witnesses](../claude/machines/switch_paths.py) give such a path
 for every $5\le k\le17$. For each of these machines and each power of
 two $b\ge2$, there are at least
 
@@ -112,7 +112,7 @@ $2^{b/2}$ such choices. Each remaining word forces least period $2mb$
 and at most $2mb$ choices represent the same cycle up to rotation.
 Taking $m=32$ works for all the listed witnesses.
 
-Run `python3 -B claude-machines/switch_paths.py` from the repository
+Run `python3 -B claude/machines/switch_paths.py` from the repository
 root. The script verifies each witness and constructs the starting
 integer by expanding the polynomial recurrence. It replays the literal
 carry rule for every primitive block choice with $b=2,4,8$. The count

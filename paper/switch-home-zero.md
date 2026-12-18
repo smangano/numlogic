@@ -78,9 +78,9 @@ converse holds because cycle vertices are $F=0$ states. $\square$
 ## Census of cycles
 
 `python3 -B census.py 5 40` in
-[claude-machines/switch_home0](../claude-machines/switch_home0/census.py).
+[claude/machines/switch_home0](../claude/machines/switch_home0/census.py).
 Each entry is (length, least element, number of $F=0$ states that run
-into it). [Full output](../claude-machines/switch_home0/census_5_40.txt).
+into it). [Full output](../claude/machines/switch_home0/census_5_40.txt).
 
 | $k$ | $F=0$ states | Cycles other than $\{0\}$ |
 |---:|---:|---|
@@ -107,7 +107,7 @@ orbit under the rule until the correction bit fires.
 
 `python3 -B exits.py 5 33` finds a shortest exit from the least element
 of each cycle by breadth-first search with exact replay.
-[Words](../claude-machines/switch_home0/exits_5_33.txt).
+[Words](../claude/machines/switch_home0/exits_5_33.txt).
 
 | $k$ | Cap needed | Pairs in the exits |
 |---:|---:|---|
@@ -149,7 +149,7 @@ Two things might still be provable and I have not done either.
 ## Reproduce
 
 ```
-cd claude-machines/switch_home0
+cd claude/machines/switch_home0
 python3 -B census.py 5 40          # 3 seconds, needs numpy
 python3 -B exits.py 5 27           # 5 seconds
 python3 -B exits.py 28 33 3000000  # about a minute

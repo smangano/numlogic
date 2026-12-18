@@ -19,6 +19,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
+LEAN = ROOT / "lean"
 TRANSFER = ROOT / "paper/heads434"
 URL = "https://github.com/harappa/collatz-arctic-interpretation-barriers.git"
 REV = "de961be6671b2084ae0189a3572b674c60788456"
@@ -102,7 +103,7 @@ def build(tmp, env, jobs, finite_cover=False):
         if mod in copied:
             return
         copied.add(mod)
-        origin = TRANSFER if mod in targets else ROOT
+        origin = TRANSFER if mod in targets else LEAN
         file = tmp / (mod + ".lean")
         shutil.copyfile(origin / file.name, file)
         source = file.read_text()
@@ -110,7 +111,7 @@ def build(tmp, env, jobs, finite_cover=False):
             names.extend(public_theorems(source))
         deps = []
         for dep in re.findall(r"^import ([\w.]+)", source, re.M):
-            if dep in targets or (ROOT / (dep + ".lean")).is_file():
+            if dep in targets or (LEAN / (dep + ".lean")).is_file():
                 add(dep)
                 deps.append(dep)
         graph.add(mod, *deps)

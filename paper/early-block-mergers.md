@@ -165,7 +165,7 @@ $$
  a-\ell+\ell/8 \ \le\ g-3\ell/4 .
 $$
 
-See [the Lean crossing and agreement lemmas](../CollatzClockStrip.lean) for the deterministic order argument.
+See [the Lean crossing and agreement lemmas](../lean/CollatzClockStrip.lean) for the deterministic order argument.
 
 ### 4.5. Preparing to repeat
 
@@ -204,4 +204,4 @@ If $S\le t$ for some block, agreement holds after adding a common $2^t v$ to its
 
 ## 8. Scope and reproduction
 
-[CollatzClockStrip.lean](../CollatzClockStrip.lean) proves the deterministic order and contact consequences, including the extreme suffixes of an aligned block. [CollatzBlockAnchors.lean](../CollatzBlockAnchors.lean) proves lifting, visit transfer and an aligned counting inequality, with an example. The [checker](check-inverse-blocks.py) rebuilds these with their dependencies and prints the axiom lists. Run `python3 paper/check-inverse-blocks.py` at the repository root. This build does not check the stochastic estimates, the real inequalities or the analytic deductions in the [application](one-hit-blocks.md).
+[CollatzClockStrip.lean](../lean/CollatzClockStrip.lean) proves the deterministic order and contact consequences, including the extreme suffixes of an aligned block. [CollatzBlockAnchors.lean](../lean/CollatzBlockAnchors.lean) proves lifting, visit transfer and an aligned counting inequality, with an example. The [checker](check-inverse-blocks.py) rebuilds these with their dependencies and prints the axiom lists. Run `python3 paper/check-inverse-blocks.py` at the repository root. This build does not check the stochastic estimates, the real inequalities or the analytic deductions in the [application](one-hit-blocks.md).

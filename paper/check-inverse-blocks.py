@@ -9,6 +9,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
+LEAN = ROOT / "lean"
 PAPER = ROOT / "paper"
 BASE = ["CollatzDescent", "CollatzRunDescent", "CollatzDensityWindows"]
 NEW = ["CollatzSuffixBridge", "CollatzInverseClock", "CollatzBlockMix",
@@ -22,7 +23,7 @@ def check_lean(tmp):
     declarations = []
     for mod in BASE + NEW:
         path = tmp / (mod + ".lean")
-        shutil.copyfile(ROOT / path.name, path)
+        shutil.copyfile(LEAN / path.name, path)
         subprocess.run(["lean", "-DwarningAsError=true", "-o", mod + ".olean", path.name],
                        cwd=tmp, env=env, check=True)
         if mod in NEW:

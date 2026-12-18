@@ -25,11 +25,11 @@ Here is what a full scan reveals. Number positions from zero at the right. Read 
 | 6 | 0, 1, 2, 3, 4, 5, 6, 7, 8, **9**, 13, 17, 21 | 8 → 9 |
 | 12 | 0, 1, 2, **3**, 11, 19, 27 | 2 → 3 |
 
-The marker falls from 9 to 3. Both numbers have ones on positions of both parities. On such words the [existing ranking](../SmallMachineRankCompare.lean) compares precisely these markers. It needs only to track which tape most recently changed parity. [Lean checks the orbit, the two markers, the full comparison and rejection by every eligible three-state comparison](heads434/UWindowSeparation.lean#L68). The implementation labels positions starting at one, giving 10 and 4. The full comparison has its own finite state count. There is no claim that three states suffice for it.
+The marker falls from 9 to 3. Both numbers have ones on positions of both parities. On such words the [existing ranking](../lean/SmallMachineRankCompare.lean) compares precisely these markers. It needs only to track which tape most recently changed parity. [Lean checks the orbit, the two markers, the full comparison and rejection by every eligible three-state comparison](heads434/UWindowSeparation.lean#L68). The implementation labels positions starting at one, giving 10 and 4. The full comparison has its own finite state count. There is no claim that three states suffice for it.
 
 ## What is being compared?
 
-[Machine $U$](../SmallMachineU.lean) halves even inputs. On odd inputs drop the low 1 and read the remaining bits from right to left, starting with carry 2. For each bit $b$ emit $(b+c)\bmod 2$. Reset the carry to 2 for a 1 and reduce it by one, down to zero, for a 0. Continue through the zero tail until the carry clears. We stop at the first 1.
+[Machine $U$](../lean/SmallMachineU.lean) halves even inputs. On odd inputs drop the low 1 and read the remaining bits from right to left, starting with carry 2. For each bit $b$ emit $(b+c)\bmod 2$. Reset the carry to 2 for a 1 and reduce it by one, down to zero, for a 0. Continue through the zero tail until the carry clears. We stop at the first 1.
 
 A **ranking** is a strict comparison $R(x,y)$ meaning that $y$ ranks lower than $x$. It is transitive and well founded, so an infinite succession of decreases is impossible. A finite automaton reads two canonical binary words from low to high. It can guess moves, advancing either head or both. A successful path must finish both words.
 
@@ -37,7 +37,7 @@ A **ranking** is a strict comparison $R(x,y)$ meaning that $y$ ranks lower than 
 * An [end-window ranking](heads434/LevelTwo.lean) may use the two exact widths and fixed high and low windows whenever widths differ. Changing interior bits while preserving those observations must leave its verdict unchanged. At **equal** widths it may use every bit.
 * A family covers a run if, for **every** pair of distinct states in forward order through the first visit to 1, at least one member certifies a decrease. Different pairs may use different members.
 
-The [known order for $U$](../SmallMachineRankCheck.lean#L90) decreases at every step above 1. Transitivity then covers every forward pair up to stopping. For the negative result we allow any finite number of orders, any finite state counts, and different fixed window sizes for different orders.
+The [known order for $U$](../lean/SmallMachineRankCheck.lean#L90) decreases at every step above 1. Transitivity then covers every forward pair up to stopping. For the negative result we allow any finite number of orders, any finite state counts, and different fixed window sizes for different orders.
 
 ## Why the example scales
 
@@ -51,7 +51,7 @@ For any cutoff $B$, there is a segment of at most $D$ ticks entirely above $B$ w
 
 ### 1. Let the orbit choose the repeated window
 
-Begin with $2^n-1$, choosing $n$ sufficiently large. The [Mersenne lemmas](../SmallMachineUMersenne.lean) give $n$ initial odd ticks. At time $t\le n$ the width is $n+t$, and the low $n-t$ bits are ones. Choose $n$ so that $n-D\ge b$, $n\ge k+2Q^2$ and the starting width exceeds the width of $B$.
+Begin with $2^n-1$, choosing $n$ sufficiently large. The [Mersenne lemmas](../lean/SmallMachineUMersenne.lean) give $n$ initial odd ticks. At time $t\le n$ the width is $n+t$, and the low $n-t$ bits are ones. Choose $n$ so that $n-D\ge b$, $n\ge k+2Q^2$ and the starting width exceeds the width of $B$.
 
 Sample the orbit at
 
@@ -117,7 +117,7 @@ Consequently some time $i\le(D-1)r$ offers no decrease within the next $r$ ticks
 
 **Example.** Allow three states, two high bits and three low bits. Then $L=6$ and $D=24$. For a requested wait of 24 ticks and a cutoff of 1, begin with 579 ones. For each eligible ranking there is a restart within the first 552 ticks, giving an input of 579 to 1,131 bits with no certified decrease in the next 24 ticks. The restart can depend on the ranking.
 
-This lower bound on a ranking's wait differs from an upper bound on the program's running time, a question studied by [Schmitz](https://arxiv.org/abs/1407.5896). For $U$ the [earlier convergence proof](../SmallMachineUConvergence.lean#L35) supplies an upper bound on actual time to reach 1.
+This lower bound on a ranking's wait differs from an upper bound on the program's running time, a question studied by [Schmitz](https://arxiv.org/abs/1407.5896). For $U$ the [earlier convergence proof](../lean/SmallMachineUConvergence.lean#L35) supplies an upper bound on actual time to reach 1.
 
 ## Quantifiers and limits
 
@@ -131,6 +131,6 @@ This lower bound on a ranking's wait differs from an upper bound on the program'
 
 [Iván and Nagy-György](https://arxiv.org/abs/1304.5714) study languages decided by fixed prefixes and suffixes. Our readers compare two words, retain both widths and may read the full interior on equal widths. The argument has to defeat **every admissible order** on one actual orbit segment. Exhibiting a particular property that depends on middle bits would not suffice. [Choffrut](https://arxiv.org/abs/2309.09566) examines synchronous orders over a one-letter alphabet. Our two heads move independently. [Podelski and Rybalchenko](https://swt.informatik.uni-freiburg.de/berit/papers/transition-invariants.pdf) give the wider termination framework using a finite union of well-founded relations. Their components need not be transitive. The negative result here uses transitivity.
 
-This is a project result building on [the ranking for $U$](five-state-progress.md), [our earlier Collatz window methods](ranking-ends.md) and [Claude's exploratory check](../claude-review/checks/hidden_progress_u.py). No priority claim is made.
+This is a project result building on [the ranking for $U$](five-state-progress.md), [our earlier Collatz window methods](ranking-ends.md) and [Claude's exploratory check](../claude/review/checks/hidden_progress_u.py). No priority claim is made.
 
 From the repository root run `python3 -B paper/check-head-transfer.py --finite-cover`. It rebuilds the local proofs with Lean 4.34.1 and Mathlib and checks the axioms. The principal statements are `UWindow.separation`, `UWindow.window_miss`, `UWindow.budget_miss`, `UWindow.example_pair`, `UWindow.linear_delay` and `UWindow.no_bounded_wait` in the namespace `SmallMachineRank.Depth`.

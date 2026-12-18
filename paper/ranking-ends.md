@@ -6,7 +6,7 @@
 
 ## What counts as coverage?
 
-Use the shortcut Collatz map $T$, which halves even numbers and sends odd $x$ to $(3x+1)/2$. A ranking answers whether the second number ranks strictly below the first. The comparison must be transitive and well-founded, so following its decreases forever is impossible. A [finite reader](../SmallMachineRankHeads.lean) checks the two binary words, low bit first. The reader may make guesses and move its two heads independently.
+Use the shortcut Collatz map $T$, which halves even numbers and sends odd $x$ to $(3x+1)/2$. A ranking answers whether the second number ranks strictly below the first. The comparison must be transitive and well-founded, so following its decreases forever is impossible. A [finite reader](../lean/SmallMachineRankHeads.lean) checks the two binary words, low bit first. The reader may make guesses and move its two heads independently.
 
 A family covers depth $r$ if for **every** positive $x$ and every $1\le t\le r$ with $T^t(x)\ne x$, some member certifies a decrease from $x$ to $T^t(x)$. This is the direction used by [`Covers`](heads434/DepthBudget.lean). A miss rules out $R(x,T^t(x))$ for each member, leaving the reverse comparison unrestricted. Different pairs may use different members. We allow any finite number of readers, each with at most $Q$ states.
 

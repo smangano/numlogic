@@ -1,6 +1,6 @@
 # Reading a passing return backwards
 
-The [Lean proof](../SmallMachineInverse.lean) gives necessary conditions
+The [Lean proof](../lean/SmallMachineInverse.lean) gives necessary conditions
 on [A and B returns](switch-return-words.md) at every width. At even
 widths A's endpoint determines its last pair entrance when both
 children pass. At odd widths one extra bit from B suffices to

@@ -3,13 +3,13 @@
 15 December 2026. This is a counting argument on paper. It uses the
 [low graph](switch-zero.md), the [long odd run](switch-credit.md)
 and the intermediate-row idea from [the parity motif argument](switch-motifs.md).
-[Lean checks the backward divisibility and lower-half test](../SmallMachineReverse.lean).
+[Lean checks the backward divisibility and lower-half test](../lean/SmallMachineReverse.lean).
 The counting argument below is outside Lean.
 
 ## Statement
 
 Take the positive open walk produced by `program(k)` in
-[switch_credit.py](../claude-machines/switch_credit.py). Allow **every**
+[switch_credit.py](../claude/machines/switch_credit.py). Allow **every**
 legal replacement of its last $r=\lfloor k/2\rfloor$ controls. Let
 $L(k)$ be the minimum number of further pairs needed to reach zero
 from any of these endpoints, regardless of weight. Set $L(k)=\infty$
@@ -58,7 +58,7 @@ $Q\mid Dx+N$. This follows backwards from the endpoint, since
 doubling the transition removes the control modulo $Q$. At an odd
 tick the outgoing wire is zero, so in fact $2Q\mid Dx+N$ there.
 These are the statements `backward` and `unwired` in
-[SmallMachineReverse.lean](../SmallMachineReverse.lean).
+[SmallMachineReverse.lean](../lean/SmallMachineReverse.lean).
 
 Choose $a=1,3,5,\ldots$ for even $k$ and $a=2,4,6,\ldots$ for odd
 $k$. Then tick $k-a$ is odd. As long as $N_a<Q$, an actual row

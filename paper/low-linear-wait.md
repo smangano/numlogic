@@ -255,7 +255,7 @@ contains an accepted integer and **every integer in the block is at 1 at one com
 
 ## 7. Two actual ranking examples
 
-Use the [two-state reader for ordinary numerical order](../SmallMachineRankNumeric.lean). Start in state 0. At equal digits keep the current state. At unequal digits replace it by the digit on the seed track, treating a blank as 0. Accept state 1. The last unequal column is the most significant difference, so acceptance means $y<x$.
+Use the [two-state reader for ordinary numerical order](../lean/SmallMachineRankNumeric.lean). Start in state 0. At equal digits keep the current state. At unequal digits replace it by the digit on the seed track, treating a blank as 0. Accept state 1. The last unequal column is the most significant difference, so acceptance means $y<x$.
 
 Take $u=01$ in **reading order**. For any middle $v$, the word $0v1$ has the same type as $u$. To reach either final state from any initial state, reply with a 1 to the first 0, copy the middle, then reply with 1 or 0 to the final 1. The guard has both required properties without needing the longer general construction. The actual marker is
 
@@ -287,7 +287,7 @@ $$
 | Width of $z$ | 4,865 | 148,481 |
 | Ticks with no drop below $z$ | 4,954 | 172,926 |
 
-The [integer replay](check-guarded-reader.py) checks the marker inside the **specific $b$-bit window of Section 4** at every tick from $t_0$ to $R$, even after the initial parity block ends. The last miss is at tick 695 in both cases. A second check uses the actual comparator on each iterate. [Lean independently verifies](../SmallMachineRankNumericWait.lean) both widths, the cutoff $2^{256}-1$ and the absence of a drop below $z$ over the stated intervals, by the initial growth and maximum subsequent width loss. The marker locations themselves are checked by Python. Ordinary order allows this shorter proof of the wait. The marker test checks the more demanding construction used for arbitrary readers.
+The [integer replay](check-guarded-reader.py) checks the marker inside the **specific $b$-bit window of Section 4** at every tick from $t_0$ to $R$, even after the initial parity block ends. The last miss is at tick 695 in both cases. A second check uses the actual comparator on each iterate. [Lean independently verifies](../lean/SmallMachineRankNumericWait.lean) both widths, the cutoff $2^{256}-1$ and the absence of a drop below $z$ over the stated intervals, by the initial growth and maximum subsequent width loss. The marker locations themselves are checked by Python. Ordinary order allows this shorter proof of the wait. The marker test checks the more demanding construction used for arbitrary readers.
 
 ### A finite count before choosing the high word
 
@@ -307,7 +307,7 @@ The script checks the inequality using exact fractions. Thus the count certifies
 Run the following from the repository root with Lean 4.29.0 and a [built Mathlib v4.29.0 checkout](five-state-progress.md#reproduce).
 
 ```sh
-python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4
+python3 -B experiments/SmallMachineRankAudit.py --mathlib /path/to/mathlib4
 python3 -B paper/check-guarded-reader.py
 python3 -B paper/check-low-linear.py
 ```
@@ -317,10 +317,10 @@ The last script retains the earlier arithmetic controls with unrestricted high w
 
 | Step | What is checked |
 | --- | --- |
-| Flexible end words | [`Low.Guard.guarded_flanks`](../SmallMachineRankGuard.lean) proves the existence of one fixed guard, bounded extra bits on arbitrary words on both sides, and exclusion for every compatible canonical seed. |
-| Arithmetic after time $V$ | [`Low.tail_after_one` and `Low.tail_bins`](../SmallMachineRankTail.lean) give the exact identity, the sharper $E+2^k\le3^p2^{k-p}$, and a bound of one bin after discarding enough low bits. |
-| Initial shift | [`Low.Guard.window`](../SmallMachineRankGuard.lean) converts the marker interval to a shifted failure, including the cutoff and width bounds. |
-| A related extension rule | [`Low.repeat_table`](../SmallMachineRankRepeat.lean) preserves every comparison within a lifted orbit segment under a common insertion of ones of length divisible by $\operatorname{lcm}(1,\ldots,q)$, under explicit size hypotheses. This result is independent of the count here. |
+| Flexible end words | [`Low.Guard.guarded_flanks`](../lean/SmallMachineRankGuard.lean) proves the existence of one fixed guard, bounded extra bits on arbitrary words on both sides, and exclusion for every compatible canonical seed. |
+| Arithmetic after time $V$ | [`Low.tail_after_one` and `Low.tail_bins`](../lean/SmallMachineRankTail.lean) give the exact identity, the sharper $E+2^k\le3^p2^{k-p}$, and a bound of one bin after discarding enough low bits. |
+| Initial shift | [`Low.Guard.window`](../lean/SmallMachineRankGuard.lean) converts the marker interval to a shifted failure, including the cutoff and width bounds. |
+| A related extension rule | [`Low.repeat_table`](../lean/SmallMachineRankRepeat.lean) preserves every comparison within a lifted orbit segment under a common insertion of ones of length divisible by $\operatorname{lcm}(1,\ldots,q)$, under explicit size hypotheses. This result is independent of the count here. |
 
 **What remains on paper.** The regular-language density lemma and its application to the low word are verified. For the longer horizon $(\log_2 3)n-O(\log n)$, the general high-word count, the asymptotic choice of scales and their combination remain on paper. For the shorter horizon of exactly $n$ ticks, [Lean now verifies the whole assembly](../mathlib/SmallMachineRankEntropy.lean), including an [optimal exponential count of failures](ranking-entropy.md). The two results address different horizons.
 

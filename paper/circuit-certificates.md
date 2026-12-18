@@ -81,7 +81,7 @@ up next to the finite-state framework of
 | Finite-state certificate? | yes, a few states `[paper]` | confinement yes (Codex); descent open, ≥ 8 states at N = 14 `[computed]` | confinement needs rate ≥ d (Codex) | open, ≥ 4 `[computed]` | confinement no (Codex); descent open, ≥ 6 at N = 12 `[computed]` |
 | In TC0? | certificate yes; orbit open | open | as U | open | each branch yes; orbit iff parity word is |
 
-Scripts are in [claude-machines/circuits](../claude-machines/circuits).
+Scripts are in [claude/machines/circuits](../claude/machines/circuits).
 
 ## 1. Setup
 
@@ -566,7 +566,7 @@ case over inputs of width N.
 ## Reproduce
 
 ```sh
-cd claude-machines/circuits
+cd claude/machines/circuits
 python3 -B machines.py                 # self-test of the five machines
 python3 -B checks.py                   # items 1 to 9, about 3 minutes
 python3 -B sensitivity.py 14           # influence table, about 2 minutes

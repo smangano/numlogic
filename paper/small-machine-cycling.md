@@ -10,8 +10,8 @@ orbit may repeat without ever visiting zero or one.
 
 ## Results
 
-The [Lean theorem](../SmallMachineCycling.lean) covers 66 of the 100 tables
-marked `None` in [the archived list](../claude-machines/p3b.txt). It proves
+The [Lean theorem](../lean/SmallMachineCycling.lean) covers 66 of the 100 tables
+marked `None` in [the archived list](../claude/machines/p3b.txt). It proves
 the claim for each input, with no limit on width or time. A bounded orbit
 in the nonnegative integers must repeat. Determinism then makes it periodic
 from that point on.
@@ -20,8 +20,8 @@ from that point on.
 |---|---:|
 | [Earlier width certificates](small-machines.md) from Claude's enumeration | 3,672 |
 | [Weighted words](small-machine-cost.md), checked in Lean | 46 |
-| [Width with a final correction](../SmallMachineCredit.lean), checked in Lean | 17 |
-| [Induction across wires](../SmallMachineColumn.lean), checked in Lean | 3 |
+| [Width with a final correction](../lean/SmallMachineCredit.lean), checked in Lean | 17 |
+| [Induction across wires](../lean/SmallMachineColumn.lean), checked in Lean | 3 |
 | [An escaping input](small-machine-divergence.md), checked in Lean | 398 |
 | Cycling candidates still open in this audit | 34 |
 | Apparent growers still open in this audit | 6 |
@@ -72,9 +72,9 @@ length plus its charge. **High zero padding is allowed.** The argument
 passes the actual output representation to the next tick. Stripping zeros
 could change the charge. If the representation becomes empty the value
 is zero, whose successor has a fixed finite cost. This gives one bound
-for the entire orbit. [The generator](../claude-machines/width_credit.py)
+for the entire orbit. [The generator](../claude/machines/width_credit.py)
 uses up to eight stacked scans to construct the state and then merges
-states with identical future charges. The [Lean checker](../SmallMachineCreditCases.lean)
+states with identical future charges. The [Lean checker](../lean/SmallMachineCreditCases.lean)
 needs only the resulting finite tables and their closed sets of triples.
 
 **Follow one wire through all time.** This works on 6045, 25569 and
@@ -112,12 +112,12 @@ each have three choices of initial state. These observations leave the
 existence of an escaping input open for each code.
 
 * For **1611, 20358, 28707**, width cannot decrease. Lean verifies
-  [cycles of exact period 16](../SmallMachineWideCycles.lean) at constant
+  [cycles of exact period 16](../lean/SmallMachineWideCycles.lean) at constant
   widths 328, 331 and 329 respectively. A large value alone is weak
   evidence for escape. These are separate witnesses, without any claim
   that a particular small input grows into one of them.
 * For **11286, 23643, 28724**, [Lean proves bijectivity on the finite
-  inputs](../SmallMachinePermutation.lean). Each orbit returns to its
+  inputs](../lean/SmallMachinePermutation.lean). Each orbit returns to its
   starting value or eventually leaves every bounded interval. For any
   fixed delay $j$ and gap $k$, arbitrarily large inputs satisfy
   $F^{j+k}(x)\le F^j(x)$. This blocks one of the earlier growth proofs.
@@ -145,10 +145,10 @@ for Collatz would still leave the uniqueness of its positive cycle open.
 From the repository root with Python 3 and the pinned Lean toolchain run
 
 ~~~sh
-python3 -B claude-machines/audit_cycles.py
+python3 -B claude/machines/audit_cycles.py
 ~~~
 
 This regenerates both certificate files, builds the modules in a temporary
 directory, checks the axioms of the main theorems, and compares the Lean
 partition with all 100 rows. It prints the 34 remaining codes. The
-[earlier audit](../claude-machines/audit_escape.py) covers escape.
+[earlier audit](../claude/machines/audit_escape.py) covers escape.

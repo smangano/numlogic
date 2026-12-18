@@ -10,7 +10,7 @@ $$
 $$
 The constants work for all three remainders. The two fixed companions $j=0,1$ have joint failure of order $H^{-1/2}$. Thus the growing choice gives a factor tending to zero. The estimate allows the exponent of $H$ to remain $-1/2$. To realize a full period with positive smaller seeds, take $2b>J$, for example. Balanced merger status is periodic: adding $2^H$ to both starts preserves their first $H$ parities, and at any common time $h\le H$ with equal odd counts the two states receive the same increment. Multiplication by the odd number $D$ permutes the residues. Hence we may work with a uniformly random binary integer in the sense that all strings of $h$ low bits have probability $2^{-h}$.
 
-**A concrete merger.** Take $H=64$, $b=102$, $r=1$. The original seed is $314879$. The first two candidates miss the balanced deadline. Choosing $j=5$ instead gives the smaller seed $109567$. After the prescribed ten shortcuts the two states are $6052522$ and $6318242$. After 63 further shortcuts they both stand at 425, each having taken 31 odd shortcuts since the comparison began. The original ten-step prefixes used nine and ten odd shortcuts respectively. Thus the two seeds share their future even though their total ordinary step counts to the meeting differ by one. [Lean certificate](../CollatzGrowingCompanions.lean)
+**A concrete merger.** Take $H=64$, $b=102$, $r=1$. The original seed is $314879$. The first two candidates miss the balanced deadline. Choosing $j=5$ instead gives the smaller seed $109567$. After the prescribed ten shortcuts the two states are $6052522$ and $6318242$. After 63 further shortcuts they both stand at 425, each having taken 31 odd shortcuts since the comparison began. The original ten-step prefixes used nine and ten odd shortcuts respectively. Thus the two seeds share their future even though their total ordinary step counts to the meeting differ by one. [Lean certificate](../lean/CollatzGrowingCompanions.lean)
 
 A related paper uses parity words of equal length and odd count to find a nearby coalescing start by selecting an extreme numerator. Our list requires the displacement to land in one particular nonzero class modulo $3^{10}$ as well as lie on the prescribed side. This is the reason for retaining ten additional ternary digits below. [Earlier unrestricted sibling construction, Lemma 3 and the stopped-prefix count](https://rstation.ai/problems/collatz/papers/124/v1)
 
@@ -82,12 +82,12 @@ The table counts misses in 40,000 pseudorandom residues per row at $H=16384$. Al
 | 1 | 3,098 (7.75%) | 257 (0.64%) |
 | 2 | 3,115 (7.79%) | 237 (0.59%) |
 
-The CSV also gives complete-period counts at $H=16,20,24,28,32$ and samples at nine larger horizons, including one-, four- and eight-candidate controls wherever available. These finite frequencies give no estimate of the asymptotic constants. The separate check enumerates the full $H=20$ period by single shortcuts and compares 180 arbitrary-precision paths with their accelerated endpoints and odd counts. [Counts](../claude-lenses/results/growing-companions.csv) · [C++17 source](../claude-lenses/growing_companions.cpp)
+The CSV also gives complete-period counts at $H=16,20,24,28,32$ and samples at nine larger horizons, including one-, four- and eight-candidate controls wherever available. These finite frequencies give no estimate of the asymptotic constants. The separate check enumerates the full $H=20$ period by single shortcuts and compares 180 arbitrary-precision paths with their accelerated endpoints and odd counts. [Counts](../claude/lenses/results/growing-companions.csv) · [C++17 source](../claude/lenses/growing_companions.cpp)
 
 With the GMP development library installed, run these commands from the repository root. On Homebrew, add `-I"$(brew --prefix gmp)/include" -L"$(brew --prefix gmp)/lib"` to the compiler command.
 
 ```sh
-c++ -O3 -std=c++17 claude-lenses/growing_companions.cpp -lgmpxx -lgmp -o /tmp/numlogic-guards
+c++ -O3 -std=c++17 claude/lenses/growing_companions.cpp -lgmpxx -lgmp -o /tmp/numlogic-guards
 /tmp/numlogic-guards check
 /tmp/numlogic-guards exact 16 20 24 28 32
 /tmp/numlogic-guards sample 40000 20261213 64 128 256 512 1024 2048 4096 8192 16384

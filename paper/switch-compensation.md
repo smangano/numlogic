@@ -4,11 +4,11 @@ The [half bound](switch-odd-upper.md) gives a contracting walk inside a
 hypothetical trap. Could the controls and reductions be too small to
 restore the start? Two observations delimit that approach.
 
-* [Lean, width 67](../SmallMachineAffineExample.lean). The very policy
+* [Lean, width 67](../lean/SmallMachineAffineExample.lean). The very policy
   that proves the half bound can repeat forever with exact compensation,
   even when the other immediate choice also passes. That choice then
   allows escape.
-* [Lean, arbitrary widths above a threshold](../SmallMachineOrdinaryBound.lean).
+* [Lean, arbitrary widths above a threshold](../lean/SmallMachineOrdinaryBound.lean).
   At $k\ge54$ the net contribution of controls and wraps is **positive
   along every passing word of at least six moves**, and differs from its
   endpoint by less than four units. This applies before imposing any
@@ -40,7 +40,7 @@ $$
 C\gets3^p C+2^i p,\qquad M\gets3^p M+2^i(a-2c).
 $$
 
-The [exact equation in Lean](../SmallMachineAffineCycle.lean) is
+The [exact equation in Lean](../lean/SmallMachineAffineCycle.lean) is
 
 $$
 2^P y=3^S x+C+QM. \tag{1}
@@ -64,7 +64,7 @@ $$
 x=2961864581021047958,\quad y=11845674966493524422.
 $$
 
-The [kernel-checked equalities](../SmallMachineAffineExample.lean) give
+The [kernel-checked equalities](../lean/SmallMachineAffineExample.lean) give
 
 | Word | Result |
 |---|---|
@@ -123,7 +123,7 @@ $$
 The strict inequality holds at $n=15$ and improves by a factor
 $3/4$ each pair. Consequently $F(3)<3$ and $F(0)\ge0$.
 The same inequalities hold under any nonempty composition.
-In the [Lean proof](../SmallMachineOrdinaryBound.lean#L219),
+In the [Lean proof](../lean/SmallMachineOrdinaryBound.lean#L219),
 the first $k$ inputs come from the ordinary trajectory. At odd
 width A has one more input, the appended zero.
 
@@ -175,7 +175,7 @@ y=8\left\lfloor\frac{QM}{8\cdot2^P}\right\rfloor+6.
 $$
 
 At odd width the two possible residues differ by one.
-[Lean checks the six-move estimate and rounding](../SmallMachineOrdinaryBound.lean#L305).
+[Lean checks the six-move estimate and rounding](../lean/SmallMachineOrdinaryBound.lean#L305).
 The input to this calculation includes the realized parities and wraps
 through $M$. The letters A and B alone do not specify $M$.
 
@@ -189,7 +189,7 @@ quantifies how many of them a sparse cycle needs.
 
 ## The remaining widths
 
-**Computer-assisted proof.** The [encounter enumerator](../claude-machines/switch_encounters.cpp)
+**Computer-assisted proof.** The [encounter enumerator](../claude/machines/switch_encounters.cpp)
 lists every passing word of a given length, with its start and end.
 As in the [earlier search](switch-encounters.md#computation-through-width-54),
 it fixes the required parities and enumerates all free positions.
@@ -221,14 +221,14 @@ upper bounds on the required lengths. No minimality is claimed.
 Run from the repository root.
 
 ~~~sh
-python3 -B claude-machines/audit_compensation.py
-c++ -O3 -std=c++17 claude-machines/switch_encounters.cpp -o /tmp/encounters
+python3 -B claude/machines/audit_compensation.py
+c++ -O3 -std=c++17 claude/machines/switch_encounters.cpp -o /tmp/encounters
 /tmp/encounters 5 31 --passing 1 > /tmp/pass1
 /tmp/encounters 5 53 --passing 6 > /tmp/pass6
-python3 -B claude-machines/audit_compensation.py --passing /tmp/pass1 /tmp/pass6
+python3 -B claude/machines/audit_compensation.py --passing /tmp/pass1 /tmp/pass6
 ~~~
 
-The [audit](../claude-machines/audit_compensation.py) separates wires
+The [audit](../claude/machines/audit_compensation.py) separates wires
 and reductions, replays the identities at widths 67, 70 and 90,
 rebuilds from Lean source and checks the axioms of 32 declarations.
 The second invocation replays the finite tables outside Lean.

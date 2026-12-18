@@ -27,9 +27,9 @@ eventually fails**, even if we rewrite every control. The extra number
 of pairs beyond $r$ must grow at least logarithmically. The estimate is
 a necessary condition and can be quite weak at small widths.
 
-[Lean proofs](../SmallMachineApproach.lean) are named
+[Lean proofs](../lean/SmallMachineApproach.lean) are named
 `approach_bound` and `no_bounded_tail`. The auxiliary
-[walk definition](../SmallMachineTail.lean) records both counts and
+[walk definition](../lean/SmallMachineTail.lean) records both counts and
 is equivalent to the previous low graph with weight $u-(r+t)$.
 
 ### Why the number 11 matters
@@ -69,7 +69,7 @@ If all five fit, their $C_s$ are
 
 Only four integers in the interval can share one residue modulo
 $3^u$. The fifth length cannot fit, giving the bound.
-[Lean checks the modular argument](../SmallMachineFiveSamples.lean).
+[Lean checks the modular argument](../lean/SmallMachineFiveSamples.lean).
 
 ## A restriction on the last k−1 ticks
 
@@ -117,11 +117,11 @@ between 0 and $v$. Adding their bounds gives at most
 $$v+\sum_{u=0}^v (3+4\cdot3^{\max(u-1,0)})=4v+5+2\cdot3^v$$
 
 pairs in total. [Lean verifies the run bound, the window theorem
-and its application to routes from zero](../SmallMachineWindowOdds.lean).
+and its application to routes from zero](../lean/SmallMachineWindowOdds.lean).
 
 ## Finding actual paths
 
-[Search code](../claude-machines/switch_approach.py) grows two sets of
+[Search code](../claude/machines/switch_approach.py) grows two sets of
 paths, starting from opposite ends. For the backward step from $y$,
 the intermediate value $M$ can be $2y$, $(2y-1)/3$ or
 $(2y+2Q-1)/3$ when integral and in range. For each such $M$ there
@@ -138,8 +138,8 @@ gives the control bit.
 | 25 | 9,151,207 | 27 | 19 | −17, +4 | 14 |
 | 35 | 9,370,837,735 | 37 | 37 | −18, +14 | 5 |
 
-[Lean checks both directions at 5 and 15](../SmallMachineZero.lean)
-and [at 25 and 35](../SmallMachineApproach.lean). The displayed
+[Lean checks both directions at 5 and 15](../lean/SmallMachineZero.lean)
+and [at 25 and 35](../lean/SmallMachineApproach.lean). The displayed
 lengths are from the executable witnesses. No minimality is required.
 The two new pairs of control words in chronological order are
 
@@ -148,7 +148,7 @@ The two new pairs of control words in chronological order are
 | 25 | `100000011110101111000111001` | `0110110110100011011` |
 | 35 | `1001100111010000010111111100101010010` | `0011100101110110010100011101100111101` |
 
-Run `python3 -B claude-machines/audit_returns.py` for a clean Lean
+Run `python3 -B claude/machines/audit_returns.py` for a clean Lean
 build and the integer replays. The search script also compares every
 forward and backward edge at widths 2 through 11. At each of the four
 widths it chooses extra laps to fit two distinct blocks of 256 pairs,

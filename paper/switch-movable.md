@@ -37,8 +37,8 @@ step can discard just one low bit of agreement. The parity at tick $k$
 is $P_k(x+aQ)$, where $a$ is the current wire. Indeed the next low row
 is $T(x+aQ)\bmod Q$ on both branches. So the two wire choices toggle
 exactly this first undecided parity. Lean verifies
-[the first difference](../SmallMachineProgram.lean) and
-[the delay for arbitrary later wires](../SmallMachineStream.lean).
+[the first difference](../lean/SmallMachineProgram.lean) and
+[the delay for arbitrary later wires](../lean/SmallMachineStream.lean).
 
 ## A fixed number of movable ones
 
@@ -75,7 +75,7 @@ during reading.
 
 The eight loading pairs come first. They produce
 $2(1+4^2+4^4+4^7)=33314$. All four read groups follow the loading
-phase. [Lean](../SmallMachineAlternating.lean) checks both constructions,
+phase. [Lean](../lean/SmallMachineAlternating.lean) checks both constructions,
 the forced intervening parities and uniqueness for the unrestricted digits.
 
 ## A stream at fixed width
@@ -91,16 +91,16 @@ facts make this work.
 1. Four consecutive forced entrances are impossible. Consecutive
    forced entrances $x,y$ satisfy $4y+3Q=9x+5$. The first forced
    entrance has $3x+1\ge2Q$. Substitution three times would take
-   the fourth outside the graph. [Lean proof](../SmallMachineGuard.lean).
+   the fourth outside the graph. [Lean proof](../lean/SmallMachineGuard.lean).
 2. From a free entrance we can keep the next entrance free. The two
    possible intermediate residues differ by $Q/2$ and have the same
    parity. If even, the smaller gives a free successor. If odd and the
    smaller would give a forced successor, the larger adds $3Q/4$ before
-   reduction, wrapping to a free successor. [Lean proof](../SmallMachineSpacing.lean).
+   reduction, wrapping to a free successor. [Lean proof](../lean/SmallMachineSpacing.lean).
 
 Choose 1 when forced. Otherwise choose 0 if its successor is free and 1
 if needed. This works even if all three recovery pairs start forced.
-[The stream theorem](../SmallMachineStream.lean) checks legality and
+[The stream theorem](../lean/SmallMachineStream.lean) checks legality and
 all prescribed parities on one recursively defined path. This spacing
 is a guarantee. For example at $Q=8192$ the free entrance 2431 with
 control 0 leads to three forced entrances 5471, 6167 and 7733 before
@@ -122,14 +122,14 @@ Different messages must give different endpoints.
 
 Thus there are at least $2^{\lfloor k/8\rfloor}$ distinct endpoints
 of the same length and weight. [Lean proves the decoding property and
-preservation of weight](../SmallMachineEndpoints.lean).
-[The replay](../claude-machines/switch_movable.py) checks all 1,024
+preservation of weight](../lean/SmallMachineEndpoints.lean).
+[The replay](../claude/machines/switch_movable.py) checks all 1,024
 messages at $k=80$ on an 88-pair walk from zero. All 176 input
 parities agree, with 89 odd inputs and weight $+1$.
 
 ## An alternative when some loading digits are already fixed
 
-[An exact Python check](../claude-machines/switch_gain.py) gives a
+[An exact Python check](../claude/machines/switch_gain.py) gives a
 uniform local bound. Given any $x\ge0$ and positive odd $d$, choose
 nine base-four digits of $A$, each 0 or 1, so that $x+2dA$ has at
 least ten odd inputs in its first 18 ordinary ticks. The script
@@ -150,7 +150,7 @@ The initial all-even pairs cost more than this construction recovers.
 
 ## Reproduce
 
-Run `python3 -B claude-machines/audit_movable.py` from the repository
+Run `python3 -B claude/machines/audit_movable.py` from the repository
 root. It builds Lean in a fresh directory, audits the theorem axioms
 and runs the three exact Python scripts. The [positive-weight proof](switch-credit.md)
 identifies the part that still relies on a finite computation outside Lean.

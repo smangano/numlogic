@@ -57,14 +57,14 @@ words of the form $0a0b0c$.
 
 ## Collatz
 
-[The exhaustion theorem](../BooleanExhaustion.lean) gives
+[The exhaustion theorem](../lean/BooleanExhaustion.lean) gives
 $E_T(s)=\{a:3^s/2<a<3^s,\ 3\nmid a\}$. Exactly half the units
 modulo $3^s$ lie in this upper half, by pairing $a$ with $3^s-a$.
 
 Each desired length-$h$ parity word determines one residue modulo
 $2^h$. If $4\cdot2^h<3^s$, the upper half contains two consecutive
 representatives of this residue. At least one is prime to three.
-[Lean](../BooleanExhaustionWords.lean) proves the corresponding word
+[Lean](../lean/BooleanExhaustionWords.lean) proves the corresponding word
 realization with no delay after exhaustion. The inequality holds
 in particular for $s\ge h+2$.
 
@@ -83,7 +83,7 @@ not fix the original width.
 ## The alternative machine
 
 Put $D(p)=\sum_i p_i 2^{2i}$ for the operation spacing out the bits
-of $p$ on even wires. The [two-tick identity](../SmallMachineUSparse.lean)
+of $p$ on even wires. The [two-tick identity](../lean/SmallMachineUSparse.lean)
 is $U^2(D(p))=D(G(p))$. The second tick always reads an even input.
 
 The exact state descriptions are
@@ -98,8 +98,8 @@ $$
 The top bit is fixed. For $s\ge2$ the total XOR fixes one more bit,
 leaving $s-2$ free. Here are both directions of the argument.
 
-**Necessity for $U$.** The [width law](../SmallMachineU.lean) gives
-width $2s$ at exhaustion, while the [marker argument](../SmallMachineUFront.lean)
+**Necessity for $U$.** The [width law](../lean/SmallMachineU.lean) gives
+width $2s$ at exhaustion, while the [marker argument](../lean/SmallMachineUFront.lean)
 forces the even-indexed wires to be zero there. To check the extra
 XOR constraint, take the last odd tick before exhaustion. The marker
 is at position $j$ before that tick. It must be lit. Indeed the new
@@ -110,7 +110,7 @@ above a lit bit violates the marker invariant. Above the marker,
 alternate wires are zero. The odd update forms adjacent XORs on the
 remaining wires. Their sum modulo two telescopes to the marker bit,
 which is one. The remaining halvings preserve this sum.
-[Lean proof](../SmallMachineUImageUpper.lean).
+[Lean proof](../lean/SmallMachineUImageUpper.lean).
 
 **Necessity for $G$.** Every even step costs a bit of width and
 every odd step preserves width. Thus $s$ bits remain at exhaustion.
@@ -130,7 +130,7 @@ one odd tick. Repeat $s$ times. No adjustment is needed on the final
 inverse. The resulting word has width $q$ equal to the number of
 packed ticks, with $q\le2s-1$, because only the extra halvings add
 width backwards. Its spread-out input has width $2q-1\le4s-3$.
-[Lean construction](../SmallMachineUImageLower.lean).
+[Lean construction](../lean/SmallMachineUImageLower.lean).
 
 ## Why the languages differ
 
@@ -149,7 +149,7 @@ Under $G$, an $m$-bit input with $m$ initial odd readings must be 1.
 The successive Gray steps force the $m-1$ higher bits to be zero,
 by the same triangular bit rule. Thus every larger input has a
 halving within $m$ ticks and never regains the lost width.
-[Lean language and width proofs](../SmallMachineUImageWords.lean).
+[Lean language and width proofs](../lean/SmallMachineUImageWords.lean).
 
 ## How many observations does it take to distinguish the states?
 
@@ -179,7 +179,7 @@ threshold $a=\log_2 3$ the condition $4\cdot2^h<3^s$ holds for
 all sufficiently large $s$. At or above the threshold,
 $2^h>3^s/2$. Distinct exhaustion states then have distinct residues
 modulo $2^h$ and distinct parity words by
-[parity prefix injectivity](../CollatzDescent.lean). Taking logarithms
+[parity prefix injectivity](../lean/CollatzDescent.lean). Taking logarithms
 gives the formulas, including at the boundary.
 
 The curves measure distinguishable futures, with one bit of information
@@ -210,7 +210,7 @@ of an unrestricted convergence proof.
 
 ## Verification
 
-Run `python3 -B claude-machines/audit_exhaustion.py`. The script builds
+Run `python3 -B claude/machines/audit_exhaustion.py`. The script builds
 the Lean modules from source, checks the axiom reports, enumerates
 all positive inputs through 17 bits for the $U$ images at $s=1,\ldots,5$,
 and compares the length-six languages at $s=8$.

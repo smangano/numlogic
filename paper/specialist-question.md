@@ -47,4 +47,4 @@ We would be glad of any pointer, including "this is as hard as the conjecture" w
 
 ## Reproducing the numbers
 
-Repository `smangano/numlogic`, folder `claude-fourier/`: `riesz.py` (form 1), `dual.py` and `conv.py` (the split and the independence check), `pileup.py` (window counts), `twist.py` and `twist_m.py` (form 3). Python 3 with numpy, a few minutes in total.
+Repository `smangano/numlogic`, folder `claude/fourier/`: `riesz.py` (form 1), `dual.py` and `conv.py` (the split and the independence check), `pileup.py` (window counts), `twist.py` and `twist_m.py` (form 3). Python 3 with numpy, a few minutes in total.

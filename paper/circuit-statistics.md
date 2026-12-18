@@ -1,7 +1,7 @@
 # Literal counts and bit flips for the two shortcut rules
 
-Run `wolframscript -file CollatzCircuitStatistics.wls` from the root.
-[The experiment](../CollatzCircuitStatistics.wls) uses the uniform distribution over
+Run `wolframscript -file experiments/CollatzCircuitStatistics.wls` from the root.
+[The experiment](../experiments/CollatzCircuitStatistics.wls) uses the uniform distribution over
 all $2^N$ words, including leading zeros. Zero maps to zero. Even inputs halve,
 odd inputs go to $(3x\pm1)/2$. Iteration continues through cycles and retains
 all output bits.

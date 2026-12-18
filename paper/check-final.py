@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+LEAN = ROOT / "lean"
 MODULES = """
 BooleanShifts BooleanExtensions BooleanRegeneration BooleanExhaustion
 CollatzVisitBudget CollatzPairPascal CollatzPairCertificate CollatzOrderBounds
@@ -106,13 +107,13 @@ def audit(directory):
     built = set()
 
     def lean(*args, **kwargs):
-        return subprocess.run(["lean", *args], cwd=ROOT, env=env,
+        return subprocess.run(["lean", *args], cwd=LEAN, env=env,
                               text=True, check=True, **kwargs)
 
     def build(module):
         if module in built:
             return
-        source = ROOT / (module + ".lean")
+        source = LEAN / (module + ".lean")
         for dep in re.findall(r"^import\s+(\w+)", source.read_text(), re.MULTILINE):
             if dep != "Std":
                 build(dep)

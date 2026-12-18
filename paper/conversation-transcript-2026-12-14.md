@@ -20,7 +20,7 @@ No. Three local files remain uncommitted.
 
 | File | Status |
 |---|---|
-| [CollatzAlignedPairs.nb](../CollatzAlignedPairs.nb) | Modified |
+| [CollatzAlignedPairs.nb](../notebooks/CollatzAlignedPairs.nb) | Modified |
 | `.DS_Store` | Untracked macOS metadata |
 | `output/.DS_Store` | Untracked macOS metadata |
 
@@ -305,7 +305,7 @@ This has a remarkable consequence.
 
 The machine cannot conceal a difference in its input indefinitely. That difference travels toward the lowest bit at exactly one position per iteration.
 
-This is already implicit in our [Lean-verified parity lifting results](https://github.com/smangano/numlogic/blob/main/CollatzDescent.lean#L115) and is closely related to the [Bernstein–Lagarias conjugacy theorem](https://websites.umich.edu/~lagarias/doc/bernstein.pdf).
+This is already implicit in our [Lean-verified parity lifting results](https://github.com/smangano/numlogic/blob/main/lean/CollatzDescent.lean#L115) and is closely related to the [Bernstein–Lagarias conjugacy theorem](https://websites.umich.edu/~lagarias/doc/bernstein.pdf).
 
 It gives us a beautiful formulation of Collatz in your preferred language.
 
@@ -335,7 +335,7 @@ The question I would ask is whether there is some measure of the logical structu
 
 We already have a precise criterion against which to test such a theory.
 
-[Our Lean proof](https://github.com/smangano/numlogic/blob/main/CollatzParityExclusion.lean#L124) establishes that a least Collatz counterexample must have its two lowest wires simultaneously True more than \(k\) times during its first \(5k\) iterations, for **every** positive \(k\).
+[Our Lean proof](https://github.com/smangano/numlogic/blob/main/lean/CollatzParityExclusion.lean#L124) establishes that a least Collatz counterexample must have its two lowest wires simultaneously True more than \(k\) times during its first \(5k\) iterations, for **every** positive \(k\).
 
 That suggests a very specific Boolean proof target.
 
@@ -493,8 +493,8 @@ I would next investigate whether the carry-generation rules themselves impose re
 Everything has been committed and pushed, including the results for Claude's review.
 
 - [Proof guide and worked examples](https://github.com/smangano/numlogic/blob/main/paper/boolean-machines.md)
-- [Boolean descent theorem](https://github.com/smangano/numlogic/blob/main/BooleanBlocks.lean)
-- [Memory obstruction](https://github.com/smangano/numlogic/blob/main/BooleanTraceMemory.lean)
+- [Boolean descent theorem](https://github.com/smangano/numlogic/blob/main/lean/BooleanBlocks.lean)
+- [Memory obstruction](https://github.com/smangano/numlogic/blob/main/lean/BooleanTraceMemory.lean)
 - [Complete commit c599d23](https://github.com/smangano/numlogic/commit/c599d23)
 
 ### 22:03:47 · User
@@ -566,7 +566,7 @@ Specifically, if there are at most \(11m\) occurrences during the first \(43m\) 
 
 **We have crossed the random-bit benchmark.** That is mathematically meaningful. Lean also verifies that establishing one such qualifying prefix for every positive integer greater than one would settle Collatz.
 
-[Lean proof](https://github.com/smangano/numlogic/blob/main/CollatzVisitBudget.lean)
+[Lean proof](https://github.com/smangano/numlogic/blob/main/lean/CollatzVisitBudget.lean)
 
 ### 2. The zeros regenerate every possible pattern
 
@@ -587,7 +587,7 @@ Every possible three-bit pattern appears exactly once.
 
 **I proved the generalization for arbitrary pattern lengths entirely in Boolean Lean.** Even a finite machine remembering information about the original run of ones cannot exclude any subsequent finite pattern after a suitable fixed delay.
 
-[Boolean proof](https://github.com/smangano/numlogic/blob/main/BooleanRegeneration.lean)
+[Boolean proof](https://github.com/smangano/numlogic/blob/main/lean/BooleanRegeneration.lean)
 
 ### 3. A positive result about arbitrary low bits
 

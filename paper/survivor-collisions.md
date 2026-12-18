@@ -88,4 +88,4 @@ In the [adaptive scan proof](scan-entropy.md#what-if-the-scan-reads-the-whole-in
 
 The [lower bound for scans chosen by width](scan-entropy.md#a-curve-for-the-required-scan-length) never used that counting step. Its limitation is the cost of guaranteeing survival if all unprescribed later ticks halve the value. A sharper estimate would need information about how often the **actual** continuation sustains survival. Counting how many seeds share one endpoint leaves that question unanswered.
 
-For the Lean audit run `python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4` using the [build instructions](five-state-progress.md#reproduce).
+For the Lean audit run `python3 -B experiments/SmallMachineRankAudit.py --mathlib /path/to/mathlib4` using the [build instructions](five-state-progress.md#reproduce).

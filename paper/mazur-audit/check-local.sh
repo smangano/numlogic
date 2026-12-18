@@ -7,7 +7,7 @@ objects=$(mktemp -d)
 export LEAN_PATH="$objects:$LEAN_PATH"
 for module in CollatzDescent CollatzRunDescent CollatzCoalescence CollatzMersenneReentry CollatzReentryDensity
 do
-  lean -R "$repo" -o "$objects/$module.olean" "$repo/$module.lean"
+  lean -R "$repo/lean" -o "$objects/$module.olean" "$repo/lean/$module.lean"
 done
 lean -R "$audit_dir" -o "$objects/StatementBridge.olean" "$audit_dir/StatementBridge.lean"
 lean --stdin <<'LEAN'

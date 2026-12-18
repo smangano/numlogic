@@ -82,7 +82,7 @@ An unbounded score on this input is equivalent to the existence of a successful 
 
 This proves two finite-state statements. First, $G$ is regular. Track both the states reachable with the input so far and those reachable via a state with a productive input-silent loop. Include all possible output-only moves at each cut. The second set must avoid accepting states at the end. Second, make a one-tape table by allowing all the above bounded scores for each state pair and input bit, and for each final path. The score of a word is the maximum sum of weights on a successful path. This is a **max-plus** reader, with missing edges allowed. The table gives $L$ exactly on $G$. It is finite on every positive word because the diagonal with all copies skipped supplies a zero-score path even outside $G$.
 
-[The Lean reduction](../SmallMachineRankHeadReduction.lean) proves these conclusions for any well-founded rational relation. Only the monotonicity step uses transitivity. In the rest of this note read high bit first, reverse the pattern as well, and write $\operatorname{bin}'$ for the digits after the leading one. Reverse the weighted paths if necessary and incorporate the first bit into the initial weights. All remaining words, including the empty word, represent positive integers. Take maxima over parallel edges. Reverse and determinize the automaton for $G$ when changing reading direction, then absorb the leading one into its initial state. It can be tracked in a disjoint deterministic component with zero transition weights and no permitted exit. It changes no score. The set of reachable states now determines membership in $G$.
+[The Lean reduction](../lean/SmallMachineRankHeadReduction.lean) proves these conclusions for any well-founded rational relation. Only the monotonicity step uses transitivity. In the rest of this note read high bit first, reverse the pattern as well, and write $\operatorname{bin}'$ for the digits after the leading one. Reverse the weighted paths if necessary and incorporate the first bit into the initial weights. All remaining words, including the empty word, represent positive integers. Take maxima over parallel edges. Reverse and determinize the automaton for $G$ when changing reading direction, then absorb the leading one into its initial state. It can be tracked in a disjoint deterministic component with zero transition weights and no permitted exit. It changes no score. The set of reachable states now determines membership in $G$.
 
 ## 2. Growth estimates used from prior work
 
@@ -141,7 +141,7 @@ The last jump of a chain of successful comparisons can land at any one of $r$ ti
 
 Indeed, at stage $j$ let $p'$ denote the bits already chosen. Changing it by $2^{j+jm}d$ changes $\lfloor T^j(p')/2^{jm}\rfloor$ by $3^{k_j}d$, with $k_j$ the number of odd ticks so far. Choose $0\le d<2^m$ to set the desired next $m$ bits in that quotient. All earlier windows are below the changed region at their respective times. One spare input bit separates the assignments. This even allows different words at different times.
 
-Here is [a Lean-checked example](../SmallMachineRankHeadBuffer.lean). Take $r=4$, $m=3$ and $M=101$. All inputs $7325+65536q$ have the following windows. Brackets mark the three selected bits in each fixed-width suffix.
+Here is [a Lean-checked example](../lean/SmallMachineRankHeadBuffer.lean). Take $r=4$, $m=3$ and $M=101$. All inputs $7325+65536q$ have the following windows. Brackets mark the three selected bits in each fixed-width suffix.
 
 | Tick $j$ | Value for $q=0$ | Low $16-j$ bits for every $q\ge0$ | Offset from right |
 |---|---:|---|---:|
@@ -163,7 +163,7 @@ Y_j=T^{t+j}x=p_j+2^{g-j}(e_j+Q_jH),\quad
 p_j=T^jp_0\bmod2^{g-j},\quad Q_j=3^{s_0+s+s'_j},\quad 0\le e_j<Q_j .
 $$
 
-[The lift and intercept bounds](../SmallMachineRankHeadLift.lean) hold for every high part $H$. The suffix given by $p_j$ has the form $y_j z_j$, where $y_j$ ends with $M$. These words are fixed as $b$ increases. For every $Y_j\in G$, the support after the indicated $w_0$ is recurrent. The rate seen there is therefore at least $\alpha$, even if it lies in a different closed component than $X_*$.
+[The lift and intercept bounds](../lean/SmallMachineRankHeadLift.lean) hold for every high part $H$. The suffix given by $p_j$ has the form $y_j z_j$, where $y_j$ ends with $M$. These words are fixed as $b$ increases. For every $Y_j\in G$, the support after the indicated $w_0$ is recurrent. The rate seen there is therefore at least $\alpha$, even if it lies in a different closed component than $X_*$.
 
 ## 5. Comparing the source with the endpoint band
 
@@ -252,14 +252,14 @@ The smaller [Lean 4.29.0 runner](check-independent-heads.py), `python3 paper/che
 
 | Part | Source |
 |---|---|
-| Independent one-way heads, silent loops, finite one-tape tables | [Heads](../SmallMachineRankHeads.lean) |
-| Filter noncanonical outputs, add the diagonal | [Canonical](../SmallMachineRankHeadCanonical.lean) |
-| Single separating pattern, rich sections, factor coverage | [Pattern](../SmallMachineRankHeadPattern.lean) |
-| Count marked copies and recognize the bounded domain | [Product](../SmallMachineRankHeadProduct.lean), [Domain](../SmallMachineRankHeadDomain.lean) |
-| Downward closure, monotonicity and crossing a time band | [Cone](../SmallMachineRankCone.lean) |
-| Input lifting, simultaneous markers and all endpoint formulas | [Lift](../SmallMachineRankHeadLift.lean), [Buffer](../SmallMachineRankHeadBuffer.lean) |
-| Finite rate inequalities, locating a miss and counting distinct charges | [Rate](../SmallMachineRankHeadRate.lean), [Count](../SmallMachineRankHeadCount.lean) |
-| Unconditional reduction and conditional Collatz theorem | [Reduction](../SmallMachineRankHeadReduction.lean) |
+| Independent one-way heads, silent loops, finite one-tape tables | [Heads](../lean/SmallMachineRankHeads.lean) |
+| Filter noncanonical outputs, add the diagonal | [Canonical](../lean/SmallMachineRankHeadCanonical.lean) |
+| Single separating pattern, rich sections, factor coverage | [Pattern](../lean/SmallMachineRankHeadPattern.lean) |
+| Count marked copies and recognize the bounded domain | [Product](../lean/SmallMachineRankHeadProduct.lean), [Domain](../lean/SmallMachineRankHeadDomain.lean) |
+| Downward closure, monotonicity and crossing a time band | [Cone](../lean/SmallMachineRankCone.lean) |
+| Input lifting, simultaneous markers and all endpoint formulas | [Lift](../lean/SmallMachineRankHeadLift.lean), [Buffer](../lean/SmallMachineRankHeadBuffer.lean) |
+| Finite rate inequalities, locating a miss and counting distinct charges | [Rate](../lean/SmallMachineRankHeadRate.lean), [Count](../lean/SmallMachineRankHeadCount.lean) |
+| Unconditional reduction and conditional Collatz theorem | [Reduction](../lean/SmallMachineRankHeadReduction.lean) |
 | Reversal, score table and regular domain in arctic matrices | [ScoreBridge](heads434/ScoreBridge.lean) |
 | Minimum among actual marked words, prescribed low bits | [Minimum](heads434/Minimum.lean), [Markers](heads434/Markers.lean) |
 | Window frequencies after the affine change, source upper bound | [AffineWindows](heads434/AffineWindows.lean), [Source](heads434/Source.lean) |

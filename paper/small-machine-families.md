@@ -8,7 +8,7 @@ The other 39 tables reduce to **24 representatives**. A solution for each
 representative would classify all 39. We have no proof that the 24 questions
 are independent.
 
-The [classification in Lean](../SmallMachineFamilies.lean) checks the
+The [classification in Lean](../lean/SmallMachineFamilies.lean) checks the
 partition and the reductions. Including the original computational width
 certificates, the count is now 3,739 tables with cycling for all inputs,
 398 with an escaping input, and 39 open, out of 4,176.
@@ -29,7 +29,7 @@ A tick scans from the least significant bit, emitting one bit at each wire,
 then drops the first emitted bit. The parity reading is the low **input**
 bit before the tick. For shortcut Collatz the first $k$ such readings
 determine the starting value modulo $2^k$
-([Lean](../CollatzDescent.lean)). This tests information flow independently
+([Lean](../lean/CollatzDescent.lean)). This tests information flow independently
 of how fast an orbit grows.
 
 | Original tables | Rules | What distinguishes them |
@@ -42,7 +42,7 @@ of how fast an orbit grows.
 | 3 | 1 | All readings retain information, width can rise or fall, every target has two finite parents |
 
 The first 30 fail the parity test in a particularly strong way.
-[Lean checks witnesses](../SmallMachineFamilies.lean) in every table.
+[Lean checks witnesses](../lean/SmallMachineFamilies.lean) in every table.
 Two distinct **positive** inputs have identical parity readings forever.
 For example, 11502 sends both 9 and 27 to 13. No later observation
 of that orbit can tell which odd input we used.
@@ -85,7 +85,7 @@ both inputs. Starting in different states can change the dynamics.
 
 ### Why fifteen questions disappear
 
-[Ten reductions](../SmallMachineFactors.lean) use
+[Ten reductions](../lean/SmallMachineFactors.lean) use
 $\pi_n(x)=\lfloor x/2^n\rfloor$ for $n=0,1,2$. We verify
 $\pi_n F_c=F_d\pi_n$ on all inputs. Every input for $d$ can be lifted,
 and deleting a fixed number of wires preserves escape. For example,
@@ -115,7 +115,7 @@ two choices for the eighth input bit.
 
 Let $G(x)=x\mathbin{\mathrm{XOR}}\lfloor x/2\rfloor$ be ordinary Gray
 encoding, $M_d=2^d-1$ and $r$ the number of low ones in $x$.
-The [decoded rule](../SmallMachineGrayRule.lean) is exactly
+The [decoded rule](../lean/SmallMachineGrayRule.lean) is exactly
 
 $$F(x)=G(x)\mathbin{\mathrm{XOR}}M_{r+1}.$$
 
@@ -145,7 +145,7 @@ At $N=8$ the two stages are
 
 An orbit below that boundary either stays below it or reaches the
 displayed cycle. The same proof works at every power of two.
-[Lean proves](../SmallMachineGray.lean) that every input fitting in
+[Lean proves](../lean/SmallMachineGray.lean) that every input fitting in
 $n\ge1$ bits stays within $2n$ bits, and that $H$ has **least** period
 $N$ for powers of two $N\ge8$. The cycle lengths are unbounded despite
 eventual cycling on every finite input.
@@ -153,8 +153,8 @@ eventual cycling on every finite input.
 ## Why start with copy-flip?
 
 Of the remaining three rules passing the parity test, one has
-[nondecreasing width](../SmallMachineRemainder.lean), and one is a
-[permutation of the nonnegative integers](../SmallMachinePermutation.lean).
+[nondecreasing width](../lean/SmallMachineRemainder.lean), and one is a
+[permutation of the nonnegative integers](../lean/SmallMachinePermutation.lean).
 Shortcut Collatz both increases and decreases width and can merge two
 orbits. The copy-flip family has all these features. The choice of 1494
 fixes zero, uses a genuine input-dependent first transition and covers
@@ -167,7 +167,7 @@ to 7. [Claude's account](small-machines.md) gives the width changes
 and experimental results. Its choice as closest is a judgment based on
 the stated properties. No claim about relative proof difficulty follows.
 
-**A stronger backward property.** [Lean proves](../SmallMachineParents.lean)
+**A stronger backward property.** [Lean proves](../lean/SmallMachineParents.lean)
 that any prescribed finite sequence of parity readings and any finite
 endpoint have exactly one finite starting value, for all three phases.
 In particular every endpoint has exactly one even and one odd predecessor.
@@ -183,7 +183,7 @@ must also pass a divisibility test. This is a precise difference between
 the two backward problems.
 
 **What the dropped bit changes.** Keep the first output of 1494 instead,
-calling this full scan $A$. [Lean proves](../SmallMachineCopyRaw.lean)
+calling this full scan $A$. [Lean proves](../lean/SmallMachineCopyRaw.lean)
 that *every positive input escapes* under $A$. On a positive input the
 width moves by $+2$ or $-1$. A return must have period divisible by 3.
 Yet every $m$-bit prefix returns after $2^m$ steps, by induction on the
@@ -203,12 +203,12 @@ the question of a single escaping input open.
 From the repository root run
 
 ~~~sh
-python3 -B claude-machines/audit_families.py
+python3 -B claude/machines/audit_families.py
 ~~~
 
-The [audit](../claude-machines/audit_families.py) builds in a temporary
+The [audit](../claude/machines/audit_families.py) builds in a temporary
 directory, inspects the axioms of the main results, independently computes
 the six possible state labelings and checks the examples using the original
-table decoder. The earlier [cycling](../claude-machines/audit_cycles.py)
-and [escape](../claude-machines/audit_escape.py) audits connect the lists
+table decoder. The earlier [cycling](../claude/machines/audit_cycles.py)
+and [escape](../claude/machines/audit_escape.py) audits connect the lists
 to the original enumeration.

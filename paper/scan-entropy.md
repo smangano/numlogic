@@ -104,7 +104,7 @@ An earliest-minimum scan of length $d(y)$ chosen from the entire input must ther
 
 ## Separate check on merging before a first drop
 
-Claude tested whether two different $n$-bit seeds above 1 can have the same endpoint at tick $i\le n$ while each has stayed at or above its start through that tick. [His C search](../claude-review/checks/survivor_injectivity.c) found no collision for any $2\le n\le32$ and $1\le i\le n$. A repeat run confirmed 66,571,979,355 pairs compared, with 20,673,933 seeds at width 32 surviving all 32 ticks.
+Claude tested whether two different $n$-bit seeds above 1 can have the same endpoint at tick $i\le n$ while each has stayed at or above its start through that tick. [His C search](../claude/review/checks/survivor_injectivity.c) found no collision for any $2\le n\le32$ and $1\le i\le n$. A repeat run confirmed 66,571,979,355 pairs compared, with 20,673,933 seeds at width 32 surviving all 32 ticks.
 
 The search compares a seed with up to 63 predecessors of the same width. [Lean verifies the search radius](../mathlib/SmallMachineRankSurvivorFibers.lean). At a collision the seeds have the same odd count and differ by at most $i$, even when no survival after tick $i$ is assumed. The 64-bit arithmetic has room since $T^j x+1\le(3/2)^j(x+1)\le3^{32}$ on this range.
 
@@ -118,10 +118,10 @@ Both fit in width $i+2$ since $z-x\le i<2^i$. They move down by the same multipl
 
 [Lean checks the implication](../mathlib/SmallMachineRankTickTransfer.lean). The finite premise comes from a computation outside Lean. Together they give injectivity for each **tick through 30 at all widths $n\ge i$**. A [subsequent search and Lean construction](survivor-collisions.md) extend the positive result through tick 33 and show that injectivity fails for every $34\le i\le n$. The entropy argument uses the polynomial merger estimate, so its validity is independent of these computations.
 
-To repeat the search, compile with `clang -O3 -std=c11 claude-review/checks/survivor_injectivity.c -o /tmp/survivor-check` and run `/tmp/survivor-check 32`. The positive control `/tmp/survivor-check 5 nosurvive` drops the survival condition and detects the merge of 4 and 5 at tick 3. A [separate sorting check](../claude-review/checks/survivor_injectivity_small.py) through 24 bits does not use the search radius.
+To repeat the search, compile with `clang -O3 -std=c11 claude/review/checks/survivor_injectivity.c -o /tmp/survivor-check` and run `/tmp/survivor-check 32`. The positive control `/tmp/survivor-check 5 nosurvive` drops the survival condition and detects the merge of 4 and 5 at tick 3. A [separate sorting check](../claude/review/checks/survivor_injectivity_small.py) through 24 bits does not use the search radius.
 
 ## Scope and reproduction
 
 The results above use neither a conjectured stopping-time estimate nor a random model of the orbit. They establish necessary costs for these comparisons. An unconditional improvement over $h$ by a linear earliest-minimum scan remains open here, as does Collatz convergence. The [conditional upper bound](ranking-entropy.md#how-a-linear-scan-could-improve-the-exponent) is separate.
 
-Run `python3 -B paper/check-scan-entropy.py` for the table and two-block example. For the proofs use Lean and Mathlib v4.29.0 and run `python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4` following the [setup instructions](five-state-progress.md). The main declarations under `SmallMachineRank.Entropy` are `survival_curve_liminf`, `confined_rate`, `Lookahead.scan_curve`, `Lookahead.scan_floor`, `Lookahead.small_saving_floor`, `target_curve` and `Lookahead.adaptive_curve`.
+Run `python3 -B paper/check-scan-entropy.py` for the table and two-block example. For the proofs use Lean and Mathlib v4.29.0 and run `python3 -B experiments/SmallMachineRankAudit.py --mathlib /path/to/mathlib4` following the [setup instructions](five-state-progress.md). The main declarations under `SmallMachineRank.Entropy` are `survival_curve_liminf`, `confined_rate`, `Lookahead.scan_curve`, `Lookahead.scan_floor`, `Lookahead.small_saving_floor`, `target_curve` and `Lookahead.adaptive_curve`.
