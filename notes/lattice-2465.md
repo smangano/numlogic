@@ -232,7 +232,7 @@ python3 -B paper/check-lattice-2465.py --only classification --jobs 8
 
 ## Four additional periods checked independently
 
-**Status.** These four formulas use the [Lean classification](../lean/LatticeClassification.lean) to exclude nonzero nonnegative orbits. The remaining argument is by hand for period 1 and by two exact computations for periods 3, 11 and 19. These formulas are outside `signed_counts`.
+**Status.** Lean proves all four formulas in [`additional_signed_counts`](../lean/LatticeExtraCounts.lean) with the same `Counts` definition as above. The fixed-point proof is independent of the searches. For periods 3, 11 and 19 the [nonnegative classification](../lean/LatticePeriods.lean) excludes every nonzero nonnegative orbit.
 
 | Least period $q$ | Minimum active count for a negative entry | Bound on $m$ | Signed cycles in dimension $n$ up to permutation |
 | ---: | ---: | ---: | --- |
@@ -251,7 +251,11 @@ Every possible nonzero coordinate at the chosen phase must return to itself in t
 
 In dimension two the four formulas give 3, 5, 3 and 15, as in [ABN, Table 1, p. 4](https://www.researchgate.net/profile/Zachary-Bradshaw-2/publication/391700765_On_a_Lattice_Collatz_Function_with_Nontrivial_Cycles/links/6823571d8a76251f22e16363/On-a-Lattice-Collatz-Function-with-Nontrivial-Cycles.pdf#page=4). Counting the two coordinate positions separately gives 4, 9, 5 and 30, agreeing with [Kucinski, Table 1, p. 4](https://monks.scranton.edu/files/pubs/kucinski.pdf#page=4). A singleton support has three labelled lifts in the plane, a pair has two, and the zero tuple is counted once at period 1.
 
-Only periods **84 and 103** remain among the ten in [ABN, Open Problem 2][ABN]. The corresponding bounds on $m$ are 8,460 and 1,385 at minimum active counts 53 and 65. The independent check computes only these bounds for the two longer periods.
+**How Lean checks completeness.** The [negative search](../lean/LatticeNegativeSearch.lean) starts one row for each possible nonzero coordinate. It tracks the starting and current values. It can take an active step whenever at least one row is odd. An all-even step removes the odd rows. An actual tuple always keeps a row for each nonzero coordinate under its own decisions, including the odd coordinate needed at each active step. After one lap every row used by that tuple has returned to its initial value. The checker now takes subsets of just the returning rows, avoiding an initial enumeration of $2^{295}$ sets. It tests each subset under its own signed dynamics. A subset that is fixed or fails to return at the requested time cannot have the requested least period. Every other subset must visit a catalog entry. The [catalog checks](../lean/LatticeExtraCatalog.lean) verify actual least periods and separate representatives in the kernel. The [general counting theorem](../lean/LatticeCounts.lean) then handles multiplicities and zeros.
+
+**Axiom audit.** [The fixed-point proof](../lean/LatticeMoreCounts.lean) uses only standard axioms. The negative searches at 3 and 11 also reduce in the kernel. Their final counts use the earlier native nonnegative catalog check. Period 19 needs both that evaluation and `Lattice2465.extraNineteen._native.native_decide.ax_1_1` for its negative search. Neither Python implementation supplies any proof input. The clean classification build above runs both evaluations, audits the dependencies and replays the declarations.
+
+Only periods **84 and 103** remain among the ten in [ABN, Open Problem 2][ABN]. The corresponding [Lean-checked bounds](../lean/LatticeClassChecks.lean) on $m$ are 8,460 and 1,385 at minimum active counts 53 and 65. The independent check computes only these bounds for the two longer periods.
 
 ~~~sh
 python3 -B claude/review/checks/negative_short_lengths.py | grep '^length'

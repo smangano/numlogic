@@ -24,13 +24,14 @@ def Counts (n p number : Nat) : Prop :=
 
 variable {n p : Nat} {z : Fin n → Int}
 
-private theorem same_time (listed : Listed p)
+private theorem same_time {rs : List (List Int)} (h : ValidReps p rs = true)
     {s t : Nat} (ht : t < p) (le : s ≤ t)
-    (a : Canonical (orbit z s) p) (b : Canonical (orbit z t) p) : s = t := by
+    (a : ∃ xs ∈ rs, Supports (orbit z s) xs)
+    (b : ∃ xs ∈ rs, Supports (orbit z t) xs) : s = t := by
   by_cases e : s = t
   · exact e
   apply False.elim
-  apply (a.lap listed).2 (t-s) (by omega) (by omega)
+  apply (ValidReps.lap h a).2 (t-s) (by omega) (by omega)
   rw [← orbit_add, Nat.add_sub_of_le le]
   exact b
 
@@ -43,33 +44,41 @@ private theorem same_index {rs : List (List Int)}
   · exact Fin.ext eq
   · exact False.elim (diff j.val i.val j.isLt i.isLt gt perm.symm)
 
-/-- At each of the four lengths the sign check makes the nonnegative
-classification applicable to every signed tuple. -/
-theorem counts_of_sweep (checked : classSweep = true) (n : Nat) (hp : Listed p) :
-    Counts n p ((catalog p).map (fun xs => binom n xs.length)).sum := by
-  obtain ⟨rs, len, sep, sizes, lifts⟩ :=
-    count_lifts n (catalog p) (catalog_valid hp) (catalog_distinct hp)
-  refine ⟨rs, len, ?_, ?_⟩
+/-- Once every orbit is known to reach a verified representative, its
+support determines the contribution to the count in every dimension. -/
+theorem counts_of_reps {rs : List (List Int)} (n : Nat) (h : ValidReps p rs = true)
+    (complete : ∀ z : Fin n → Int, Least z p → ∃ t : Nat, t < p ∧
+      ∃ xs ∈ rs, Supports (orbit z t) xs) :
+    Counts n p (rs.map (fun xs => binom n xs.length)).sum := by
+  obtain ⟨reps, len, sep, sizes, lifts⟩ :=
+    count_lifts n rs (ValidReps.valid h) (ValidReps.distinct h)
+  refine ⟨reps, len, ?_, ?_⟩
   · intro w mem
     obtain ⟨z, hz⟩ := list_realized w (sizes w mem)
-    have ready : Canonical z p := (lifts z).mp ⟨w, mem, hz ▸ List.Perm.refl _⟩
-    exact ⟨z, hz, ready.least hp⟩
-  · intro z h
-    have small : p < 149 := by unfold Listed at hp; omega
-    obtain ⟨_, t, ht, canon⟩ := short_classification checked h (listedNonneg hp h)
-      (h.nonzero hp.one_lt) small
+    have ready := (lifts z).mp ⟨w, mem, hz ▸ List.Perm.refl _⟩
+    exact ⟨z, hz, ValidReps.least h ready⟩
+  · intro z hz
+    obtain ⟨t, ht, canon⟩ := complete z hz
     obtain ⟨w, mw, pm⟩ := (lifts (orbit z t)).mpr canon
     obtain ⟨i, rfl⟩ := List.mem_iff_get.mp mw
     refine ⟨t, ht, i, pm, ?_⟩
     intro s hs j pm'
-    have cs : Canonical (orbit z s) p :=
-      (lifts _).mp ⟨rs.get j, List.get_mem _ _, pm'⟩
+    have cs := (lifts (orbit z s)).mp ⟨reps.get j, List.get_mem _ _, pm'⟩
     have eq : s = t := by
       rcases Nat.le_total s t with le | le
-      · exact same_time hp ht le cs canon
-      · exact (same_time hp hs le canon cs).symm
+      · exact same_time h ht le cs canon
+      · exact (same_time h hs le canon cs).symm
     subst s
     exact ⟨rfl, same_index sep (pm'.symm.trans pm)⟩
+
+/-- At each of the four lengths the sign check makes the nonnegative
+classification applicable to every signed tuple. -/
+theorem counts_of_sweep (checked : classSweep = true) (n : Nat) (hp : Listed p) :
+    Counts n p ((catalog p).map (fun xs => binom n xs.length)).sum := by
+  apply counts_of_reps n (catalog_checked hp)
+  intro z h
+  have small : p < 149 := by unfold Listed at hp; omega
+  exact (short_classification checked h (listedNonneg hp h) (h.nonzero hp.one_lt) small).2
 
 def periodEightCount (n : Nat) : Nat :=
   5 * binom n 2 + 11 * binom n 3 + 6 * binom n 4 + binom n 5

@@ -10,12 +10,16 @@
 | [LatticeCanonical.lean](LatticeCanonical.lean) | Checks that all 26 supports return at their stated lengths and meet no listed phase earlier. |
 | [LatticeReach.lean](LatticeReach.lean) | Shows that every trajectory in the frequency range reaches a listed support if the search succeeds. |
 | [LatticePeriods.lean](LatticePeriods.lean) | Derives the period and frequency alternatives from the sweep, including the range below 149. |
-| [LatticeNegative.lean](LatticeNegative.lean) | Bounds the magnitude of a most negative coordinate by 9 at a suitable phase of any negative return of length 2, 5, 8 or 46. |
+| [LatticeNegative.lean](LatticeNegative.lean) | Gives a magnitude bound at a common phase of a negative return from exact power inequalities. Includes bounds for the original four lengths and 3, 11 and 19. |
 | [LatticeSigned.lean](LatticeSigned.lean) | Uses kernel evaluation of all 512 subsets of the small signed box to exclude negative entries at the four least periods. |
 | [LatticeMultiplicity.lean](LatticeMultiplicity.lean) | Constructs all lifts by positive multiplicities and zero padding, with counts given by Pascal’s recurrence. |
 | [LatticeCounts.lean](LatticeCounts.lean) | Proves that each orbit has exactly one matching pair of time and representative index up to coordinate permutation. |
 | [LatticeCatalogEval.lean](LatticeCatalogEval.lean) | Certifies the stronger search with a single `native_decide` invocation. |
-| [LatticeClassChecks.lean](LatticeClassChecks.lean) | Checks example counts in dimensions 2, 3, 5 and 10 and reports the axioms. |
+| [LatticeMoreCounts.lean](LatticeMoreCounts.lean) | Counts the fixed points including the zero tuple in every finite dimension. |
+| [LatticeNegativeSearch.lean](LatticeNegativeSearch.lean) | Proves that keeping only coordinates that return under a shared branch word preserves every genuine cycle. |
+| [LatticeExtraCatalog.lean](LatticeExtraCatalog.lean) | Verifies the 40 additional nonempty supports at 3, 11 and 19, proves the counting implications and checks both smaller searches in the kernel. |
+| [LatticeExtraCounts.lean](LatticeExtraCounts.lean) | Evaluates the period-19 search with `native_decide` and proves [the four additional signed counts](../notes/lattice-2465.md#four-additional-periods-checked-independently). |
+| [LatticeClassChecks.lean](LatticeClassChecks.lean) | Tests counts, missing and redundant representatives and magnitude bounds at 84 and 103. Reports axioms for the audit. |
 | [Lattice2465.lean](Lattice2465.lean) | Excludes the all-even fraction $24/65$ on every signed integer tuple cycle. [Verification and trust boundary](../notes/lattice-2465.md#lean-verification). From the repository root run `python3 -B paper/check-lattice-2465.py`. |
 | [Lattice2465Base.lean](Lattice2465Base.lean) | Defines a candidate periodic trajectory, its maximum, counters and the required phase condition. |
 | [Lattice2465Integer.lean](Lattice2465Integer.lean) | Defines the integer map, proves the high-frequency reduction and proves the frequency threshold below period 149 for nonzero nonnegative tuples. |

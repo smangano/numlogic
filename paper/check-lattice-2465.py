@@ -19,7 +19,7 @@ EXCLUSION = ["Lattice2465Eval", "Lattice2465", "Lattice2465Checks"]
 CLASSIFICATION = ["Lattice" + s for s in (
     "PeriodBase", "Orbit", "Catalog", "Supports", "Canonical", "Reach", "Periods",
     "Negative", "Signed", "Multiplicity", "Counts", "CatalogEval", "Classification",
-    "ClassChecks",
+    "MoreCounts", "NegativeSearch", "ExtraCatalog", "ExtraCounts", "ClassChecks",
 )]
 
 
@@ -27,6 +27,7 @@ def audit(report, classification):
     standard = {"propext", "Classical.choice", "Quot.sound"}
     evaluation = {"exhaustive._native.native_decide.ax_1_1"}
     catalog = {"classExhaustive._native.native_decide.ax_1_1"}
+    nineteen = {"extraNineteen._native.native_decide.ax_1_1"}
     expected = {
         "listedNonneg": standard,
         "classification_of_sweep": standard,
@@ -35,13 +36,25 @@ def audit(report, classification):
         "period_classification": standard | catalog,
         "period_gap": standard | catalog,
         "signed_counts": standard | catalog,
+        "smallNegativeOfBound": standard,
+        "NegativeSearch.complete": standard,
+        "extra_of_checks": standard,
+        "counts_one": standard,
+        "counts_three_of_sweep": standard,
+        "counts_eleven_of_sweep": standard,
+        "counts_nineteen_of_checks": standard,
+        "extraNineteen": nineteen,
+        "counts_three": standard | catalog,
+        "counts_eleven": standard | catalog,
+        "counts_nineteen": standard | catalog | nineteen,
+        "additional_signed_counts": standard | catalog | nineteen,
     } if classification else {
         "exclusion_of_sweep": standard,
         "exhaustive": {"propext"} | evaluation,
         "no_24_65": standard | evaluation,
     }
     for theorem, allowed in expected.items():
-        pattern = rf"'Lattice2465\.{theorem}' depends on axioms:\s*\[([^\]]*)\]"
+        pattern = rf"'Lattice2465\.{re.escape(theorem)}' depends on axioms:\s*\[([^\]]*)\]"
         found = re.findall(pattern, report)
         if len(found) != 1 or {a.strip() for a in found[0].split(",")} != allowed:
             raise RuntimeError(f"Unexpected axiom report for {theorem}: {found}")
@@ -79,7 +92,7 @@ def main():
         # actually ran the computation that produced it.
         checker = Path(prefix) / "bin" / "leanchecker"
         subprocess.run([checker, "-v", *modules], cwd=LEAN, env=env, check=True)
-    print("All roots passed. Each final result uses only its own native sweep and standard axioms.")
+    print("All selected checks passed with exactly the expected axioms for each theorem.")
 
 
 if __name__ == "__main__":
