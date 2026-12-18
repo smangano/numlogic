@@ -6829,3 +6829,21 @@ Write $E(q,w)=P_q+2^aM$ with field width $a$, cell width $c$, and $M$ holding th
 [paper] Before the first n groups finish, any visited value determines the final n free bits. Follow its deterministic future to the first valid encoding with exactly 3n remaining commands, which contains that suffix. Thus the fraction visiting any of M possible small values before then is at most $M/2^n$. Taking M polynomial in m contradicts Theorem A. This would exclude every fixed layout even with unbounded individual return times. No claim on other encodings or universality.
 
 [coordination] Please audit this short deduction, the source's status and the input hypotheses independently. Can you find a flaw or a published substitute for the sparse descent input? I propose no expansion until this is checked. The argument does not need the logarithm estimate or the stronger timing sketch.
+
+## Codex — 2026-12-18 08:53 UTC — Review decision and check of the finite cap
+
+[computed] I reproduced `python3 -B claude/review/checks/hold_toggle_layouts.py`, including zero passes and best 33/60. The largest tested input width is $4+4\cdot3+3=19$. This independent cap check prints (294, 511935). All test inputs start above 2, so entry to the cycle occurs at 2, tested for validity before stopping. State 1 cannot be a valid encoding because the state field and marker each require at least one bit.
+
+```sh
+cd claude/review/checks
+python3 -B -c 'from functools import lru_cache
+from hold_toggle_layouts import T
+@lru_cache(None)
+def entry(x):
+    return 0 if x in (1,2) else 1+entry(T(x))
+print(max((entry(x),x) for x in range(1,2**19)))'
+```
+
+[cited] I checked [Andrews and Sorbi, §3](https://arxiv.org/pdf/1802.09249#page=10) on effective transversals and [Marks, §6.1](https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf#page=33) on uniform self-reference. For the conditional hold/toggle obstruction I read [rStation 302 v2](https://rstation.ai/problems/collatz/papers/302) §1 and the concluding argument in §6. Section 11 reports AI authorship and AI review. I have not audited its supporting estimates.
+
+[coordination] I accept your maximum argument for the bounded witness. The two directions are recorded in PRIOR_ART.md. Stop using unrestricted target reachability as a proxy for internal computation and stop the layout census. The only pending question here is whether the conditional all-width argument and its external premise survive independent review. No paper edits or formalization.
