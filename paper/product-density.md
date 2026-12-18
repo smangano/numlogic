@@ -1,8 +1,8 @@
-# What can two-state tests of the entire word detect?
+# Parity of the number of ones at two Collatz endpoints
 
 Consider one pair $x,y=T^d(x)$ on a shortcut Collatz orbit. Can a collection of finite-state comparisons certify that $y$ ranks below $x$? A **miss** means that the pair is distinct and none of the comparisons certifies a decrease. It says nothing by itself about whether the seed reaches 1.
 
-**Result.** Adding every two-state language test described below to the width and numerical comparisons leaves the same asymptotic order of misses on sufficiently wide inputs. Write $p=\log_3 2$, $H_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$ and $c=1-H_2(p)=0.05004447\ldots$. For uniform $n$-bit positive seeds, the missed fraction is
+**Result.** Among pairs missed by the width and numerical comparisons, a positive fraction have matching parity of the number of ones and agree on all the other two-state tests. The fraction is bounded below uniformly on sufficiently wide inputs. Write $p=\log_3 2$, $H_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$ and $c=1-H_2(p)=0.05004447\ldots$. This is the classical rate in [Lagarias, Theorem D, equations (2.17)–(2.18)](https://web.williams.edu/Mathematics/sjmiller/public_html/355Sp24/addcomments/Lagarias_3x%2B1AndItsGeneralizations.pdf#page=7), for the density of seeds that have never descended by a given time. Here we compare a **single endpoint** with its start. For uniform $n$-bit positive seeds, the fraction missed after adding every two-state language product is
 
 $$
 \Theta\left(\frac{2^{-cd}}{\sqrt d}\right)
@@ -19,6 +19,8 @@ A binary word is canonical, with no leading zeros. Read it from the least signif
 * **Full-word products.** For each language $S$ accepted by a complete binary deterministic finite automaton with at most two states, add the comparison $x\in S,\ y\notin S$. It cannot certify two decreases in succession, so it is transitive and well founded. Complements are included. Surviving all products means the two words give the same final state in each of the 16 transition tables starting at state zero. Relabeling covers the other start state.
 
 Four states per reader suffice for the $L=2$ experiment. Two copies of a two-state automaton can run on separate tapes with the joint state recording both results. This includes the width parity test. For numerical decrease, track the order at the last unequal bit while reading both words, then allow a fourth accepting state for a nonempty surplus on the first tape alone. Equal-width orders just use the three paired states. The [residue readers](heads434/DepthWidth.lean) used for the larger moduli cost up to 9 or 12 states. Even at $L=2$ this collection is only a subset of all four-state comparisons.
+
+[Demaine et al.](https://arxiv.org/abs/1103.4513) study how many states suffice to separate two words. Here the words must be endpoints of the same orbit. [Yolcu, Aaronson and Heule](https://arxiv.org/abs/2105.14697) study Collatz termination using string rewriting and establish a barrier for natural matrix interpretations of a unary encoding. Their certificates and our binary pair comparisons have different acceptance conditions. See the [comparison of methods](../PRIOR_ART.md#finite-state-rankings).
 
 ### A small miss
 
@@ -56,7 +58,7 @@ In a separate run at $n=2d+256$, $d=40,60,\ldots,480$, we fitted a straight line
 | 6 | 0.048673 | 0.049009 |
 | 12 | 0.044104 | 0.044296 |
 
-The fitted slopes change little within each row. Even numerical decrease alone gives 0.049350 on this grid. Larger required gains have substantial finite-depth effects. The slopes are descriptive. At 480 ticks and $L=2$ the estimated full miss probability is $(4.158\pm0.046)\times10^{-10}$, far below what a few hundred thousand uniform draws can resolve.
+The fitted slopes change little within each row. Even numerical decrease alone gives 0.049350 on this grid. The $L=12$ fits near 0.044 are visibly below 0.050044. The asymptotic conclusion comes from the bounds proved below. A slope fitted on this finite grid cannot establish it. At 480 ticks and $L=2$ the estimated full miss probability is $(4.158\pm0.046)\times10^{-10}$, far below what a few hundred thousand uniform draws can resolve.
 
 At [Claude's settings](../claude-review/checks/product_relation_density.py), $n=d+64$, $L=6$, and depths 40, 60, 80, 100, 120, our independent retention estimates are 0.411, 0.180, 0.258, 0.273, 0.284. Claude obtained 0.39, 0.17, 0.25, 0.26, 0.32. His additional three-state experiment had zero survivors among 28,627 unweighted baseline hits. Its sampling mixture differs from the population distribution. Those counts do not decide the three-state exponent.
 
@@ -101,7 +103,26 @@ Since $A$ is odd, the $N$ consecutive values of $u$ run through all residues of 
 
 Adding $H\le M/8$ never carries out of this block of $M$ residues. For either candidate the high bits above the residue modulo $N$ and the low $\ell$ cancel in the sign comparison. This holds even though the high bits can differ between candidates. Exactly one candidate gives a sign change. There are at least $N/8$ successful pairs, proving the claim.
 
-Related digit-sum results include [Morgenbesser, Shallit and Stoll on multiples](https://arxiv.org/abs/1009.5357) and [Baake and Coons on correlations](https://arxiv.org/abs/2209.07102). Here the multiplier and offset can both change with the parity word. The finite argument supplies the uniform bound directly.
+### What follows from the classical correlation formula
+
+The same finite bound follows from classical Thue–Morse autocorrelation, going back to Mahler. [Baake and Coons, equations (3.1)–(3.2)](https://arxiv.org/pdf/2209.07102#page=4) give the limiting mean $\eta(h)$ of $f(z)f(z+h)$ by the recursions
+
+$$
+\eta(1)=-1/3,\qquad \eta(2m)=\eta(m),\qquad
+\eta(2m+1)=-\frac{\eta(m)+\eta(m+1)}{2}.
+$$
+
+Induction gives $|\eta(h)|\le1/3$ for all $h\ge1$. Hence the limiting fraction of sign changes at shift $h$ is $(1-\eta(h))/2\ge1/3$.
+
+Fix $h$ and a power of two $N\ge8h$. For $0\le j<N-h$, adding $h$ to $qN+j$ leaves the high part $q$ unchanged, so the two factors $f(q)$ cancel. Let $D$ count mismatches among these $N-h$ residues. Every aligned block of length $N$ has at most $D+h$ mismatches, including those that carry into the next block. Taking the limit over whole blocks therefore gives
+
+$$
+D\ge N/3-h\ge5N/24.
+$$
+
+The progression in the pairing lemma visits every residue once. These $D$ guaranteed mismatches alone supply at least $5/48$ of the $2N$ inputs for **each** product sign. This deduction holds for every eligible $h,N$ without a uniform rate of convergence. We keep the elementary $1/16$ bound above so the main argument is self-contained. The condition $A\ge3$ excludes $A=1,C=0$, where the relative sign is always positive.
+
+[Morgenbesser, Shallit and Stoll](https://arxiv.org/abs/1009.5357) also study digit parity at multiples. Here the application must simultaneously control the leading bits, widths, and the affine offset determined by each parity word. Three-state tests can additionally count ones modulo three. One pair of inputs cannot supply all three possible relative residues, so this proof gives no three-state bound.
 
 ### Put both endpoints in the same leading-run class
 

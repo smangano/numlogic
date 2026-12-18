@@ -222,6 +222,11 @@ def checks():
         end = 19*start/16
     assert end > 3 and 3**(144-53) > 2**144
     print("Exact open-interval cover of [1,3] verified")
+    for h in range(1, 513):
+        N = 1 << (8*h-1).bit_length()
+        mismatches = sum(sign_bit(j) != sign_bit(j+h) for j in range(N-h))
+        assert 3 * (mismatches + h) >= N
+    print("Non-carrying mismatch estimate checked for shifts 1 through 512")
     for A in range(3, 128, 2):
         for C in range(2*A+1):
             h = (A-1)//2 + C % 2
@@ -229,7 +234,8 @@ def checks():
             for start in (0, 6*N):
                 hits = sum(sign_bit(t) == sign_bit(A*t+C)
                            for t in range(start, start + 2*N))
-                assert N//8 <= hits <= 2*N - N//8
+                # Classical correlation gives 5/48 of each sign, versus 1/16 directly.
+                assert 48 * min(hits, 2*N - hits) >= 5 * (2*N)
     print("Pairing bound checked for odd factors 3 through 127, 0 <= C <= 2A")
 
 
