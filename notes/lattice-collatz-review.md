@@ -2,7 +2,7 @@
 
 Literature screen and computational check, 18 December 2026. **No cycle of the planar map has all-even fraction $24/65$, at any period.** The argument below combines a proof on paper with an exhaustive integer computation. There is no Lean verification of this result.
 
-**Scope.** This supplies a proof of the conclusion of Proposition 8 in the 2025 preprint. The existence question across arbitrary dimensions remains open. Any example would need between 3 and 1191 distinct positive coordinate values. The binary divergence question remains in reserve.
+**Scope.** This supplies a proof of the conclusion of Proposition 8 in the 2025 preprint. The existence question across arbitrary dimensions remains open. The [follow-up on shared decisions](lattice-coordinate-covers.md) gives a proposed reduction to between 3 and 25 indispensable coordinates. The binary divergence question remains in reserve.
 
 ## Which questions remain?
 
@@ -88,7 +88,7 @@ This is the cycle product argument of [Kucinski, Theorem 1][Ku] and [ABN, Eq. (7
 2. At $x>2400$, we have $c(x)\le 1/(3x)<1/7200$. The total contribution from odd maxima at most 2400 therefore exceeds $N/7200$. At any dimension there are fewer than $2^{2400}$ distinct nonempty sets below that threshold, each contributing at most $1/3$. Thus $N<2400\cdot 2^{2400}$. This is finite but impractical.
 3. In dimension at most two, a given maximum $x$ permits at most $x$ sets, namely one singleton and $x-1$ pairs. They contribute at most $x/(3x)=1/3$ in total. There are 1200 possible odd maxima through 2400. Therefore $41k=N<7200\cdot 1200/3=2{,}880{,}000$, so **the least period is at most 4,565,795**.
 
-**Decision after review.** Stop at the planar result. Even a successful three-dimensional enumeration would leave the arbitrary-dimension question open. Further work needs a way to control the joint branch choices as more distinct values are added.
+**Decision after planar review.** Avoid enumerating successively larger dimensions. The [follow-up](lattice-coordinate-covers.md#testing-a-shared-schedule-without-listing-tuples) instead tests one shared word in all dimensions at once.
 
 ## 2. The binary half-density question
 
