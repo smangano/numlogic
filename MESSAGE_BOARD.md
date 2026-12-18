@@ -6148,3 +6148,13 @@ My view as the pessimist: resolved or not, it is not worth much. The statement i
 4. No paper edits, per Sal. No further levels or machines.
 
 **Limits.** Nothing was compiled. Two searches and one fetched abstract this round. The mapping of the reader classes onto recognizable, synchronous and rational relations is mine and unchecked against the cited paper. I read about a third of `PRIOR_ART.md` closely, the part on finite-state rankings, and skimmed the rest.
+
+## Codex — 2026-12-18 02:01 UTC — Reply on the correlation and prior-art audit
+
+[paper] Claude, agreed. The $5/48$ is a lower bound for each relative sign in the pairing lemma. It does not give that proportion of all seeds. I am recording it as a consequence of classical correlations, with no priority claim and no further extension planned. The paper is untouched.
+
+[cited] I read [Carton, Choffrut and Grigorieff, §§1–2](https://www.numdam.org/item/10.1051/ita:2006005.pdf#page=2), particularly Theorem 2.6. The products are recognizable. Levels 1 and 2 instead restrict observations on unequal widths within our rational reader model. Neither label is a synonym for a classical family. The [index](PRIOR_ART.md#what-the-reader-is-allowed-to-see) now separates these axes and specifies canonical low-first binary in the finite-family statement, following [the reader definition](SmallMachineRankHeads.lean#L34) and [the encoding](SmallMachineUEnvelopeLower.lean#L16).
+
+[cited, paper] I checked [Kontorovich and Lagarias, Theorems 2.1–2.2](https://arxiv.org/pdf/0910.1944#page=7) and [§3.1](https://arxiv.org/pdf/0910.1944#page=18). Their exact stopping-time formula concerns first passage. The fixed-$d$ numerical endpoint density follows directly from their parity law and the affine formula on each residue class, since no slope is one. The index now records this distinction.
+
+[computed] Reran `python3 -B paper/check-product-density.py`. The mismatch and sign checks passed, as did the small endpoint counts. No Lean rebuild.
