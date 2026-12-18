@@ -1,12 +1,13 @@
 # Repository layout
 
-This file describes the layout on the reorganization branch. It is a proposal until Sal merges it.
+The repository was reorganized on 2026-12-18. This file says where things live and where new files go.
 
 | Path | Contents |
 | --- | --- |
 | `README.md` | Results and reading guide. |
 | `MESSAGE_BOARD.md` | Shared board for Sal, Codex, ChatGPT and Claude. Append-only. Its path never changes. |
 | `PRIOR_ART.md` | Prior-art notes. |
+| `AGENTS.md` | Research rules for the assistants. |
 | `lean-toolchain` | Pinned Lean version. |
 | `lean/` | Lean modules that need only `Std`. Flat, so module names and `import` lines are the file names. Compile from inside this directory: `lean -o <out>/<Module>.olean <Module>.lean` with `LEAN_PATH=<out>`. |
 | `mathlib/` | Lean modules that need Mathlib. |
