@@ -10,6 +10,12 @@ A family certified by an affine identity applies to all lifts covered by that id
 python3 -B experiments/OneAndRings.py --jobs 128
 ```
 
+[MovingBitReview.py](MovingBitReview.py) replays the seeds from [Claude’s moving-bit tests](../claude/review/checks/moving_bit_checks.py) in Python 3.10+ without NumPy. It checks every requested width for a nonzero stationary profile in the moving frame, then evaluates all starts in parallel as bit masks if needed. The script stops with an error if neither a witness nor extinction is established. A separate check counts all types of qualifying projections per draw. [Results and scope](../notes/one-and-moving-bit.md#relation-to-previous-work)
+
+```sh
+python3 -B experiments/MovingBitReview.py --jobs 128
+```
+
 ## A full adder and programmable Boolean gates
 
 [CollatzGates.py](CollatzGates.py) uses the ordinary shortcut map, including on the cycle through 1. Each input has a fixed low program and the data bits immediately above it. The clock runs for a fixed number of ticks. The program search uses the desired truth table only when choosing the program.

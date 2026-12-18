@@ -28,6 +28,8 @@ Write the linear rule as $M(u)=M_{-1}u^{-1}+M_0+M_1u$. Take just $N=2q+1$. If al
 
 **Arbitrary rules.** [Mazoyer and Rapaport (1999), §3, Proposition 2](https://www.dim.uchile.cl/~rapaport/undecid.pdf#page=4) prove undecidability of a common fixed attractor for circular configurations. Their construction designates a spreading state, which can be encoded as zero. A nonzero cycle exists on some ring exactly when the tile system admits a periodic tiling. [Kamilya and Kari, §2, equation (1)](https://link.springer.com/article/10.1007/s00236-020-00390-7) give a two-input version.
 
+**Infinite inputs.** [Kari (1992)](https://doi.org/10.1137/0221036) proves undecidability of nilpotency on the infinite line. See also [Kari’s lecture notes, Proposition 43](https://users.utu.fi/jkari/wp-content/uploads/sites/1251/2023/12/fullnotes.pdf#page=67). [Guillon and Richard, Theorem 3 and §5](https://richardg.users.greyc.fr/publis/Guillon-Richard_2008.pdf#page=11) explain why eventual zero at every site of every infinite input implies uniform extinction in one dimension, including after shifting the rule. Testing periodic inputs alone changes this implication.
+
 **One layer of many ANDs.** Here is a consequence of Proposition 2 using the layered circuit idea in [Ollinger, §3.4.1, pp. 98–99](https://www.mcours.net/fra9/fra9llailrpp999.pdf#page=99).
 
 1. Encode the symbols by bits. Send any local tuple containing an unused code to zero. After one tick all symbols are valid. The resulting rule $F$ fixes zero, so its Boolean polynomials use only XOR, AND and wires with no constant term.

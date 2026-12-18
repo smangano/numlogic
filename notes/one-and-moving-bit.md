@@ -1,6 +1,6 @@
 # A bit that can disappear but cannot return
 
-**Provisional argument, 18 December 2026.** This is a restricted sufficient test suggested by the [49 verified examples](../results/one-and-rings.md). The argument for arbitrary cell size awaits independent review and has no Lean proof or priority claim.
+**Written argument, 18 December 2026.** This is a restricted sufficient test suggested by the [49 verified examples](../results/one-and-rings.md). Claude reviewed the single-width and extinction-time arguments [on the board](../MESSAGE_BOARD.md). The shorter tests below use his odd-width observation and an additional calculation for even widths. Only the 49 examples have a Lean proof. No priority claim.
 
 ## Test the local rule first
 
@@ -65,8 +65,50 @@ $$
 
 There are at most $q-1$ earlier tests. A bit still present at tick $q^2$ would have needed $q^2$ successful tests, one too many. The remaining linear coordinates then clear within $q-1$ more ticks.
 
+## Checking smaller rings instead
+
+Here $W$ in $Z=WA$ still denotes the stationary linear response. Use $b$ for the largest ring we check. Write $\varphi(d)$ for the number of integers from 1 through $d$ relatively prime to $d$, including $\varphi(1)=1$. Define
+
+$$
+R(b)=\sum_{\substack{d\le b\\d\ \mathrm{odd}}}\varphi(d),
+\qquad T(b)=\sum_{d\le b}\varphi(d).
+$$
+
+**Claude’s test.** Passing every odd width through $b$ suffices if $R(b)>2q$. Those widths collectively give $R(b)$ distinct roots of unity over a splitting field in characteristic two. The interpolation argument for $P^{q-1}$ and then $H$ goes through with these roots in place of the roots at a single width. This gives $b=O(\sqrt q)$. For example, count ordered pairs of positive odd integers up to $b$. At most $b^2\sum_{d\ge3,\ d\ \mathrm{odd}}d^{-2}=(\pi^2/8-1)b^2$ pairs have a common divisor greater than one. Subtracting from at least $b^2/4$ leaves a positive constant times $b^2$ coprime pairs, at most $2R(b)$ by sorting each pair.
+
+**Using even widths as well.** In the branch $\ell v=1$, passing every width through $b$ suffices if
+
+$$
+R(b)>2(q-1)\quad\text{and}\quad T(b)>2q.
+$$
+
+The first inequality gives $P^{q-1}=0$ using only distinct roots. Once this holds, the shortest-cycle proof forces $H$ to be zero **modulo** $u^n-1$ at each tested width $n$. This retains root multiplicities. For odd $d$, a primitive root of order $d$ occurs with multiplicity $2^j$ in $u^{2^j d}-1=(u^d-1)^{2^j}$. Its highest multiplicity among all tested widths is the largest power of two $2^j\le b/d$. The degree of the least common multiple of the tested polynomials is therefore $T(b)$, since $\sum_{i=0}^{j}\varphi(2^i d)=2^j\varphi(d)$. See [Nijenhuis and Wilf, §2, Lemma 1](https://www2.math.upenn.edu/~wilf/website/periodicities.pdf#page=2) for the coprimality behind this count. Clearing the Laurent shift leaves degree at most $2q$, so the second inequality gives $H=0$.
+
+| Bits per cell $q$ | One width | Odd widths through | All widths through |
+|---:|---:|---:|---:|
+| 2 | 5 | 5 | 4 |
+| 3 | 7 | 5 | 5 |
+| 5 | 11 | 7 | 7 |
+| 10 | 21 | 11 | 9 |
+| 20 | 41 | 13 | 13 |
+| 50 | 101 | 23 | 23 |
+| 100 | 201 | 31 | 31 |
+
+These are sufficient tests. The all-width column is sharp at $q=2$ **in this branch**. Let $(u^k A)_i=A_{i+k}$ and take the following rule in the moving frame with $h=1$.
+
+$$
+Z'=u^{-2}A,\qquad
+A'=A\land\big((1+u^{-1})A+(u^{-1}+u^{-2})Z\big).
+$$
+
+Offsets $-2,-1,0$ correspond to $-1,0,1$ before the change of frame. On a cycle $A$ must be constant in time and then $Z=u^{-2}A$. The filter $H=u^{-4}(u+1)(u^3+1)$ vanishes modulo $u^n-1$ for $n=1,2,3$. No nonzero cycle is possible at these widths. At width four $A=1100$, $Z=0011$ is a nonzero stationary profile in the moving frame. This does not bound the full two-bit class.
+
+**At two bits, the same cutoff covers either value of $\ell v$.** If $\ell v=0$, the selected bit is copied or erased. A copy fails at width one. After erasure the remaining invariant alphabet has one bit, so the [64-table classification](one-and-cutoff.md#one-and-two-bits-per-cell) applies. A failure on that alphabet is already a failure of the original rule because every starting state in the alphabet is allowed. Thus every two-bit rule whose *first* failure is at width five or later lacks any such linear bit. The three nonlinear width-five examples in the sample already lie outside both branches.
+
 ## Relation to previous work
 
-[Ollinger and Theyssier, Definition 1, Proposition 1 and Theorem 2](https://dmtcs.episciences.org/articles/9004/download#page=11) treat freezing and convergent cellular automata. They derive a fixed-point test for one-dimensional convergent rules. Here the monotonicity assumption concerns only a single bit. The nilpotent linear subsystem gives the rest of each cell finite memory of those bits, so every cell eventually stabilizes in the moving frame. The additional deductions to check are the short-cycle argument for $H$, the single-width test and the count of how many ticks each drop can support.
+[Ollinger and Theyssier, Definition 1, Proposition 1 and Theorem 2](https://dmtcs.episciences.org/articles/9004/download#page=11) give a fixed-point test for one-dimensional convergent rules. Here each selected bit changes at most once. Once $P^{q-1}=0$, each remaining coordinate is eventually a function of finitely many of these bits at bounded delays. It therefore stabilizes on every infinite input in the moving frame. Their result now gives decidability. In this one-dimensional setting the graph in their proof gives a periodic witness if a nonzero fixed point exists. The explicit width and time estimates above are separate deductions. The complexity in Theorem 2 is polynomial in the size of the transition table.
+
+**Reproduction.** [MovingBitReview.py](../experiments/MovingBitReview.py) independently replays [Claude’s seeded draws](../claude/review/checks/moving_bit_checks.py). It tests every sampled width without filtering by smaller widths and checks every linear projection. The two targeted samples use triangular linear updates on the remaining coordinates. Of 3,000 draws each, 503 passed width five at $q=2$ and 283 passed width seven at $q=3$. All of those passed the other tested widths (1–10 and 1–7 respectively). The largest observed extinction times were 5 and 9. In a separate sample of 3,000 unrestricted three-bit descriptions, one admitted the $\ell v=1$ test, 74 admitted only $\ell v=0$, and 2,925 admitted neither. These are frequencies in the specified draws. They do not measure coverage among rules that pass all small widths.
 
 The hypothesis is substantial. For instance with one bit a single 1 can produce two 1s under Rule 18, incompatible with domination by any single shifted input. No argument here forces the hypothesis for arbitrary rules or settles the unrestricted [verification cutoff question](one-and-cutoff.md).

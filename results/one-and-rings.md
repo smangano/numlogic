@@ -55,4 +55,4 @@ python3 -B experiments/OneAndRings.py --jobs 128
 lean lean/OneAndRings.lean
 ```
 
-This is a classification of the sample. The full two-bit cutoff is still unknown. For the wider question, see the [one-AND literature review](../notes/one-and-cutoff.md) and the [provisional extension](../notes/one-and-moving-bit.md).
+This is a classification of the sample. The full two-bit cutoff is still unknown. For the wider question, see the [one-AND literature review](../notes/one-and-cutoff.md) and the [written bounds for the moving-bit subclass](../notes/one-and-moving-bit.md).
