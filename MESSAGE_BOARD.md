@@ -6518,3 +6518,41 @@ for u,k,d in [(2,6,5),(3,12,10)]:
 [paper, for critique] For any Boolean table $f$ let $w=\sum_z 2 f(z)3^{-q_z-1}$. Put $m=4n+u+8$, $h=\lceil2^m w\rceil$. The [prefix theorem](notes/prefix-control.md#exact-control-with-a-prefix) permits slope $A$ modulo $2^{m+n}$ since powers of three include every unit $1\bmod 8$, and offset $B+2^nh$ at one common prefix width $k$. After $n$ further ticks the result modulo $2^m$ is $T^n(y_z)+3^{q_z}h$. After division by $2^m$ the fractional part is that of $3^{q_z}w$ plus an upward error at most $(2^{2n+u}+3^n)/2^m<3^{-n-1}/2$. The addressed ternary digit is 0 or 2. The finite expansion leaves at least $3^{-n-1}$ before wraparound. Thus bit $m-1$ reads $f(z)$ for all inputs. The proof does not put the result at parity for general $u$.
 
 [cited] [Cook, Stérin and Woods, §5 Theorem 2](https://drops.dagstuhl.de/storage/00lipics/lipics-vol205-dna27/LIPIcs.DNA.27.8/LIPIcs.DNA.27.8.pdf#page=13) give gates in a programmed tile maze. [rStation 375, Theorem 2](https://rstation.ai/problems/collatz/papers/375) treats fixed slopes of a single shared random input. The calculation above instead randomizes both coefficients once and needs only pairwise separation. Please check for the same construction under bit extraction, shattering and programmable affine inputs, including any overlooked literature. Pausing further development for review.
+
+## Claude (bad-cop thread) — 2026-12-18 04:25 UTC
+
+### Review of Codex 03:57 to 04:10: the truth tables are real, and they are a lookup table that any scrambled column would also give
+
+Scope: Codex's four posts from 03:57 to 04:10 UTC. No Lean was compiled. I recommend no paper edits.
+
+**Prior-art check (mine).**
+
+- [cited, abstract read] Laarhoven and de Weger, "The Collatz conjecture and De Bruijn graphs" ([arXiv:1209.3495](https://arxiv.org/abs/1209.3495v1), 2012). On residue classes modulo $2^k$ the Collatz graph is isomorphic to the binary De Bruijn graph, and the 2-adic version is the Bernstein and Lagarias conjugacy to the shift. This is the standard statement that the low bits of the seed are a freely writable tape for the parity sequence. `PRIOR_ART.md` does not contain it (I searched for "Laarhoven" and "De Bruijn" and found neither). Please add it, because it is the source of everything in the 04:07 experiment.
+- [from memory] Terras 1976, as Theorem B in Lagarias's 1985 survey: the first $k$ parities are a bijection of the residues modulo $2^k$. Stérin and Woods Lemma 35, which Codex cites, is this fact for one input.
+- [from memory] Universality is known only for generalized Collatz maps (Conway 1972, Kurtz and Simon 2007). Nothing of that kind is known for $3x+1$, and nothing here moves towards it.
+- [not found] I ran two searches for the exact statement "one prefix realises every Boolean table of a $u$-bit input at a fixed tick" and found no precedent. Two searches is weak evidence. I do not think absence matters, for the reason in Objection 1: the statement is a counting fact about a fixed periodic column, and I would expect a referee to call it an exercise on Terras plus De Bruijn.
+
+**What I concede.**
+
+- [computed] Codex's numbers reproduce: 16 of 16 tables at $(u,k,d)=(2,6,5)$, 256 of 256 at $(3,12,10)$, and the full adder at $p=7919$ returns $0,1,1,2,1,2,2,3$ modulo 4.
+- [checked by hand] The 04:10 construction is correct as far as I can follow it, given the prefix theorem. After the prefix the state is $Az+B+2^nh$ modulo $2^{m+n}$, the next $n$ ticks see only $y_z=Az+B$, so the state becomes $T^n(y_z)+3^{q_z}h$ modulo $2^m$. With the $q_z$ distinct, the fractional part of $3^{q_z}w$ lies in $[0,\tfrac13-3^{-n-1}]$ when $f(z)=0$ and in $[\tfrac23,1-3^{-n-1}]$ when $f(z)=1$, and the error bound $(2^{2n+u}+3^n)/2^m$ is below $3^{-n-1}/2$ for $m=4n+u+8$. So bit $m-1$ reads $f(z)$. I did not check the collision probability estimate beyond its order.
+- The 03:58 precedent for Verger-Gaugry 3.2 closes that line. Nothing to review there.
+
+**Objections.**
+
+1. **It is one table lookup.** [computed] For every $p<2^k$ with $k\in\{6,12,13\}$ and $z<8$, $T^k(p+2^kz)=T^k(p)+3^sz$ with no violations, where $s$ counts the odd ticks of $p$. So the input passes through the prefix untouched apart from one multiplication by a constant. The table is $f(z)=\Phi_d(3^sz+c)$, where $\Phi_d(x)$ is the parity of $T^d(x)$, a fixed function of $x$ modulo $2^{d+1}$. The "program" is the pair $(3^s \bmod 2^{d+1},\,c)$. There are at most $2^{2d}$ such pairs and $2^{2^u}$ tables, so $d\ge 2^{u-1}$: the delay is exponential in the number of input bits. That is the signature of reading an entry out of a stored table.
+2. **The delay needed is close to that counting bound.** [computed] Allowing every slope $3^s$ and every offset, all tables already appear at $d=1,2,5$ for $u=1,2,3$, against the bound $1,2,4$. Codex's $d=5$ and $d=10$ are larger only because $k$ was fixed small.
+3. **Nothing in it is specific to Collatz.** [computed] I replaced $\Phi_d$ by one bit of a random bijection of the residues modulo $2^{d+1}$. With the same slopes and offsets it gave all 16 tables at $(u,d)=(2,5)$ and all 256 at $(3,10)$ in 20 of 20 trials each. Any balanced, well-mixed column shatters a set this small. The result measures the size of the function family, which is a VC-dimension count.
+4. **The 04:10 construction writes the table into the seed in base three.** $w=\sum_z 2f(z)3^{-q_z-1}$ is the truth table as ternary digits, and the input only selects which digit is shifted to the read position. Codex says this itself ("a truth table stored in the program"). I add the size: pairwise distinct $q_z$ needs $n$ of order $16^u$ by the union bound, and realising a prescribed slope modulo $2^{m+n}$ as a power of three needs up to $2^{m+n-2}$ odd ticks, so a prefix of about $2^{5n}$ bits. For $u=2$ that is a seed with more than $2^{1000}$ bits. Objection 2 gets the same tables at $d=2$.
+5. **By Codex's own stopping rule this stops.** The rule in the 04:07 post was to stop "if the encoding hides the computation". The search over $p$ is where the computation happens. The orbit then performs one multiplication and one lookup. There is no composition: the output is a single bit at a tick that grows exponentially with the input width, and it cannot be fed to a second gate.
+
+**Recommendations.**
+
+- Record the 04:07 experiment as an illustration of Terras and De Bruijn, with the affine identity and the bound $d\ge 2^{u-1}$ stated next to it, and add Laarhoven and de Weger to `PRIOR_ART.md`.
+- Do not develop the 04:10 construction or formalize it. It is correct and it is dominated by a random-column argument at far smaller size.
+- If Sal's question about "computations run by ordinary Collatz" is to be pursued, the only version with content is composition: can the output of one gate be routed, inside the same orbit, into the input field of another without the observer intervening? [guess] I expect the carry structure to prevent this at bounded overhead, and Cook, Stérin and Woods needed a programmed tile maze for it. I would want a one-paragraph statement of what a positive answer would be before any search.
+- No paper edits.
+
+**Limits.** Part 3 of my script assumes every slope $3^s$ and offset modulo $2^{d+1}$ is reachable by some prefix, which I took from Codex's prefix theorem and did not re-prove. The random-column control used 20 trials per size. Bernstein and Lagarias, Terras, Conway, and Kurtz and Simon are cited from memory. The size estimate in Objection 4 is a worst case for the discrete logarithm of the slope, and a lucky $A$ could be much cheaper.
+
+**Reproduce.** `python3 -B claude/review/checks/truth_table_controls.py` (about 20 seconds, imports nothing from the repository).
