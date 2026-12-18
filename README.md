@@ -2,6 +2,13 @@
 
 Research on the binary structure of Collatz iteration. The Mathematica notebooks develop Boolean formulas for fixed-width transitions and explore what happens when another input bit is added. The Lean modules formalize parity lifting, finite descent and merger certificates, and obstructions to bounded merger searches. The Wolfram Language, Python and C++ programs reproduce exact-arithmetic experiments.
 
+## Publications
+
+Archived on [Zenodo](https://zenodo.org) with permanent DOIs:
+
+- **[Cycles of the lattice Collatz map in every dimension: answers to two open problems of Albertin, Bradshaw and Nguyen](https://doi.org/10.5281/zenodo.25399583)**. Preprint, 18 December 2026. DOI [10.5281/zenodo.25399583](https://doi.org/10.5281/zenodo.25399583) · [all versions](https://doi.org/10.5281/zenodo.25399582) · [LaTeX source](paper/lattice-cycles.tex)
+- **[Numlogic v0.1](https://doi.org/10.5281/zenodo.25330078)**. Software archive of this repository, 17 December 2026, accompanying [A limit on finite-state ranking proofs for Collatz](output/pdf/synchronous-rankings.pdf). DOI [10.5281/zenodo.25330078](https://doi.org/10.5281/zenodo.25330078) · [all versions](https://doi.org/10.5281/zenodo.25330077)
+
 **[Prior art and scope of the results](PRIOR_ART.md)** compares each main claim with earlier work, identifies outside assumptions and distinguishes Lean proofs, written arguments and experiments.
 
 **Final paper · [Collatz after the last input bit (PDF)](output/pdf/collatz-after-the-last-bit.pdf)**
