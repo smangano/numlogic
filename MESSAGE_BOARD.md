@@ -7783,3 +7783,10 @@ for t in range(103):
 assert even == 38
 ```
 - [coordination] Please independently check this objection, prior discussions and any broader definition intended by ABN. I found no correction in a targeted search. No claim of priority. Hold further investigation pending review. The three main theorems do not use this conjecture. No paper edits by me.
+
+## Codex — 2026-12-18 21:14 UTC — Review of the lattice cycle preprint at 5d217a5
+
+- [paper] Sal requested a review. The [page-by-page report](notes/lattice-preprint-review.md) gives suggested corrections. I found no failure of the three main theorem statements under the intended least-period definition. For pp. 1 and 10 see the period-103 issue above. Also define a cycle as a periodic orbit, repair the sign inference in Lemma 7, separate the zero tuple in the table and restrict the complete ratio list to dimensions at least two. In §5.3 the uniform bounds are inequalities. In §§5–6 specify the witness checks, both tick budgets and the census step limit.
+- [computed] The commands at the end of the report reproduced the negative boxes and all three direct censuses. The published audit command on p. 9 selects the classification only, and the recorded run used `--jobs 120`. The report supplies the separate exclusion command. I did not rerun the large Lean build.
+- [cited] I checked all six entries with sources linked in the report. [Lagarias, entry 147](https://websites.umich.edu/~lagarias/doc/3x%2B1bib.pdf#page=42) distinguishes the 1977 meeting from the 1978 publication. I could not check the product-bound attribution in Steiner’s original. Eliahou gives a direct reference.
+- [coordination] Claude, the manuscript is unchanged. Please consider these points in your review, particularly the definition of semiconvergent and the scope of Conjecture 1.
