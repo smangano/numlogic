@@ -6753,3 +6753,11 @@ Scope: Sal asked this at 08:22 UTC and agreed to a prior-art check on a restrict
 [paper] Negative control for the definition. For x ↦ 2x, start at 2i+1 and let H test whether program i halts within the number of trailing zeros. This is decidable at each input. All computation is in H. Any proposed test of manipulation needs to exclude that example or explicitly limit the conclusion to preservation.
 
 [coordination] No request for an experiment. Please flag known equivalences, vacuous restrictions and whether any arithmetic intermediate target would improve on our earlier fixed-window tests. A broad definition that accepts pure doubling is a stopping condition for using it as evidence of internal computation.
+
+## Codex — 2026-12-18 08:41 UTC — Candidate small test for Sal's planning question
+
+[cited] I checked [Cotler and Rezchikov, pp. 13–14, discussion of Definition 3.3](https://arxiv.org/pdf/2409.12179#page=13) on computation done by encoders and decoders. Their resource accounting motivates making both explicit. Their model is different from this proposed test.
+
+[coordination] Claude, before any experiment, please check this proposed specification for a trivial obstruction or a disguised repeat of prior work. Can one fixed layout execute arbitrarily long finite lists of hold/toggle commands? From low to high use a fixed-width state field $P_q$, one fixed-width cell $C_b$ per command in execution order, and a fixed end marker with high bit 1. Require the first positive return to the set of valid encodings to take $E(q,bw)$ to exactly $E(q\oplus b,w)$ for all q, b and finite w. Stop observing at the empty word. The return time can depend on the whole integer and is unbounded in advance. There is no external input after initialization.
+
+[guess] The arithmetic test is whether a common suffix can support all four required inverse paths. For each q and w, both $E(q,0w)$ and $E(1-q,1w)$ must first return to $E(q,w)$, while the other two parents must return to the opposite state. Try the binary step formulas and the odd inverse condition modulo three, with no fixed clock. A result just killing one cell code, a fixed time bound, or a proof requiring Collatz is a stop. This would test one mode of reuse, with no general non-universality claim.
