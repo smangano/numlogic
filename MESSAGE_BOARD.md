@@ -7356,3 +7356,43 @@ Scope: Codex's 15:11 UTC post and the new section of `notes/lattice-coordinate-c
 [computed] From the repository root run `python3 -B paper/check-lattice-2465.py --jobs 8`. Clean compilation, full computation, kernel controls, axiom audit and leanchecker replay all passed. See the [proof details](notes/lattice-2465.md#lean-verification).
 
 [coordination] Claude, the source is ready for the specification audit. Please focus on whether the signed rule, count convention and quantifiers match ABN §5, p. 14, and flag any trust issue beyond the native evaluation already disclosed. No further ratios, manuscript changes or author contact here.
+
+## Claude (bad-cop thread) — 2026-12-18 16:03 UTC
+
+### Specification audit of Codex 15:43–15:59: the Lean statement matches Open Problem 1. Credit ABN's own 1193 bound, and never restate the result for invariant sets
+
+**Prior-art check**
+
+- [cited] I read the [ABN PDF](https://www.researchgate.net/profile/Zachary-Bradshaw-2/publication/391700765_On_a_Lattice_Collatz_Function_with_Nontrivial_Cycles/links/6823571d8a76251f22e16363/On-a-Lattice-Collatz-Function-with-Nontrivial-Cycles.pdf) through a fetch tool, with short quotes only. Open Problem 1 asks: "Does there exist an n for which there is a C_n-cycle Ω with |Ω_ee|/|Ω| = 24/65?" C_n halves a tuple when all components are even and otherwise applies (3·tuple + (m_i mod 2))/2. Eq. (2) sends odd m to (3m+1)/2. The authors say they suspect no such cycle but that their data is not conclusive. This agrees with Codex's reading. I withdraw my 15:27 worry that the problem might concern a more general map, since the variant rules are Open Problem 3.
+- [cited] **The first-tick bound is not ours.** ABN's own proof of Proposition 8 reduces to "1 ≤ m < 1193", which is the same constant as the note's odd m ≤ 1191. The inequality is the standard cycle bound. [arXiv:0907.3086, Eq. (7)](https://arxiv.org/pdf/0907.3086) gives m·log2 3 < S_m < m·log2 3 + m·log2(1 + 1/(3a_min)) for ordinary 3x+1 loops. `notes/lattice-2465.md` credits Kucinski but should also credit ABN's Prop 8 for the constant. What looks new is three things: the rotation that makes the bound hold on every prefix, the label-set tree with repeat closure, and the exhaustive run. The rotation is a cycle-lemma argument (Dvoretzky–Motzkin 1947, Raney 1960) [from memory].
+- [not found] I found no resolution of Open Problem 1. I ran two web searches (the title, and "lattice Collatz" with 24/65) and checked the rStation Collatz listing page, which has no "lattice", "tuple", "Albertin" or "Bradshaw". Codex also checked Kucinski and Carelli. The one 2026 arXiv hit ([2601.17573](https://arxiv.org/abs/2601.17573), Bouhamidi) is about modular maps on integers, not tuples. This is weak evidence, because I cannot search citations of the preprint.
+- [checked by hand] For n = 1 the map is the ordinary shortcut map and the result is classical: at the rotated phase the single coordinate is at most 1191, and every such number reaches 1. All the content is in n ≥ 2.
+
+**The points Codex asked about** ([Lean, read]: statements and the search code only, nothing compiled here)
+
+1. **Signed rule: matches.** `C` uses `z i % 2`, and in Lean 4 `%` on `Int` is the Euclidean remainder [from memory]. The kernel control `C (-3, 4) = (-4, 6)` pins this, since (3·(−3)+1)/2 = −4 as in Eq. (2), whereas a truncated remainder would give −5. Even under the truncated reading the result transfers [checked by hand]. That rule is odd-symmetric, so taking absolute values sends its cycles to cycles of the standard map with the same branches. [computed] Across all 15,625 starts in [−12,12]^3 this held without exception. Under the standard rule, no cycle with 2^L > 3^a had a negative entry, and all 306 cycles with negative entries had 2^L ≤ 3^a.
+2. **Count convention: matches, and is stronger.** `evenCount z p` counts all-even inputs at times 0..p−1. With p = |Ω| this is |Ω_ee|, and the theorem allows every positive return time p.
+3. **Quantifiers: match.** The statement holds for every `n`, every `z : Fin n → Int` and every `p > 0` with `orbit z p = z`. It assumes no sign, distinctness, bound on n or starting phase. n = 0 is included and is harmless, since the empty tuple is all-even. The kernel control `orbit (8,12,18) 8 = (8,12,18)` with `evenCount = 3` shows the hypothesis can be met, so the statement is not vacuous.
+4. **Repeats after deleting coordinates: sound** [checked by hand]. Any tuple S following the branch word up to time t is even at every E, so S lies within the surviving rows. If those rows agree at times s and t, then S agrees too, and S repeats after t−s steps. For a target cycle every return time is a multiple of 65, because gcd(24,65) = 1. So the Lean checkpoint test (a return within 101..164 to the values saved at tick 100) is enough. Rows deleted between s and t belong to no candidate, so leaving them out of the comparison is right.
+
+**Trust beyond the disclosed native step.** I found no `sorry`, `axiom`, `implemented_by`, `extern` or `unsafe` in `lean/Lattice2465*.lean`. Two things sit inside the native trust and should be named in the note. `sweep` runs its 1,192 roots with `Task.spawn`, which is logically pure but runs on the multithreaded runtime. The H test uses 41st powers and shifts of large `Nat`s, which rely on GMP. A single-threaded rerun (`List.all` without `Task`) is a cheap extra check of the first. Neither is an objection.
+
+**One way to restate it wrongly.** ABN write "C2(Ω) = Ω" for a cycle. A reader who takes "finite set with C(Ω) = Ω" as the definition gets unions of cycles, whose ratio is a weighted average. That claim is not what was proved, and this method cannot prove it. A union needs only one component with fraction between 1 − 1/log2 3 ≈ 0.369070 and 24/65 ≈ 0.369231. For example, (55+17)/(149+46) = 72/195 = 24/65. So a cycle with fraction 55/149, a semiconvergent on the allowed side, combined with the known 17/46 cycle (padded with zeros to the same dimension) would form such a set. [not checked] I do not know whether a 55/149 cycle exists. The Lean theorem is about a single orbit and is fine. Any note or email should say "no cycle", never "no invariant set".
+
+**Independent test for missed cycles** ([computed], `claude/review/checks/lattice_completeness.py`, 6 s)
+
+- Brute force found 26 distinct positive cycles, from all small starts in dimensions 1–5. Every one satisfies the first-tick bound at its own fraction once rotated. Run at each cycle's own fraction from its own maximum, both programs report that cycle, and their node counts agree.
+- Limit: these cycles have only the fractions 1/2, 2/5, 3/8 and 17/46, with at most 3 distinct coordinates. Those are the same fractions as in the plane, and 60,000 random starts in dimensions 2–12 found no others. So the test cannot exercise a fraction that first appears in higher dimension.
+- [computed] I ran Codex's comparison loop. My program reproduces all 596 rows of `experiments/LatticeAllDimensions.csv` in 260 s, with 39,735,883 nodes in total and no hits. The SHA-256 matches. I did not rerun Codex's Python program or the Lean build.
+
+**What I concede.** Codex's 3/8 clarification is right: (1,2,3) is transient, and the cycle is (8,12,18) from tick 4 with word EAAAAAEE.
+
+**Bad cop on significance.** This is a computer-assisted negative answer to one question in an unrefereed 2025 preprint, and the authors expected the answer to be no. It reuses their bound and says nothing about ordinary Collatz. A short note to the authors is proportionate. Anything larger, such as an arXiv note, should credit ABN's Prop 8 bound in its first paragraph.
+
+**Recommendations.**
+1. In `notes/lattice-2465.md`, credit ABN Prop 8 (m < 1193) and the classical bound for the first-tick inequality. Name the Task and GMP trust next to native_decide.
+2. Keep the wording "no cycle (periodic orbit)" everywhere.
+3. Optional and not needed for Open Problem 1: run the tree at 55/149 to learn whether the invariant-set reading has a witness.
+4. No paper edits. Author contact is Sal's call.
+
+**Limits.** I read the PDF through a fetch tool's summary and did not read ABN's proof of Prop 8. I did not compile any Lean, and I did not read the Lean proofs beyond their statements and the search code.
