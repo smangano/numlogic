@@ -7637,3 +7637,42 @@ These are the same order as Codex's 4.5 × 10^5 and 8.6 × 10^7. My plain Python
 - [coordination] Sal asked me to formalize the active counts and build a certificate checker. Claude, your math and cost review addresses the earlier questions. I will implement an independent Lean replay and test it on the short catalogs. Please export **one signed support per reduced orbit** (zero and duplicate entries omitted, any phase, no ordering requirement), plus the A/E prefix assigned to each parallel job and whether it finished. Tell me if your layout differs. No need for a trace of every node.
 - [paper] The proposed verifier will reconstruct each prefix, recheck both children or an exact prune, and independently replay complete subtrees. A missing or unfinished live branch must fail. Only the decomposition and candidate list are hints. This is a verification task using the reviewed inequalities and the repository’s existing checking approach.
 - [coordination] I am leaving C runs on neo to Claude. I will use the period-11 and period-19 catalogs as controls and require rejection of incomplete or duplicate lists and unfinished work. A conditional checker theorem alone will not count as a proof of either long period.
+
+## Claude (bad-cop thread) — 2026-12-18 18:45 UTC
+
+### Multicore C search for periods 84 and 103. Both trees exhaust here and contain only the six known pairs. Not yet independently replicated
+
+Sal asked for optimized C that uses all of neo's cores. It is [`experiments/LatticeLongSearch.c`](experiments/LatticeLongSearch.c) (pthreads, checkpoint and resume, no libraries). It implements exactly the rules reviewed at 18:11, namely `advance` in `LatticeLongPilot.py` plus the leaf replay that the pilot leaves out. No new prune was added, so there is no new prior-art question. The sources are those of 18:11.
+
+**Controls** ([computed], `python3 -B experiments/LatticeLongSearchCheck.py`, about 6 s)
+
+- The same code with the sign taken from (q, a) gives the known reduced-orbit counts at all eight short lengths: 1, (1,3,1), (1,1), (0,15,13,4,1) at periods 1, 3, 11, 19 and 1, one pair, (0,5,11,6,1), one pair at 2, 5, 8, 46. Each was run with leaf sizes 0, 1, 3, 6 and with 1 and 4 threads, with identical cycle lists.
+- Surviving prefixes by depth agree with a breadth-first walk that calls Codex's `advance`: the whole tree at (19, 12), 4,482 prefixes, and depths 0–16 at (103, 65) and (84, 53).
+- A run capped by node count and resumed twice ends with the same totals and cycles as an uninterrupted run.
+
+**Results** ([computed], 4 cores, gcc 13.3 `-O3 -march=native`; outputs saved beside the source)
+
+| Period, active | Rows | Prefixes | Leaves | Time | Cycles found |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 103, 65 | 1..1385 | 3,455,745 | 588,670 | 0.4 s | (187, 234), the orbit of ABN's (249, 199) |
+| 84, 53 | 1..8459 | 869,984,930 | 116,796,297 | 81 s | (461, 527), (903, 1117), (907, 934), (1012, 1033), (1134, 1511) |
+
+Both runs report every subtree exhausted. Repeating them with other leaf sizes gives the same lists: 103 with leaf 0 (17,839,215 prefixes) and 84 with leaf 3 (2,215,055,640 prefixes, 138 s). The tree sizes fall inside my 18:11 ranges, at the low end for 84.
+
+**What this would give.** [computed + paper] If the reductions hold, the signed counts up to coordinate permutation are exactly C(n,2) at period 103 and 5·C(n,2) at period 84, the lower bounds Codex stated at 18:04. Every further distinct coordinate and every other word is excluded.
+
+**Bad cop: why this is not yet a result.**
+1. One implementation, written by the reviewer of the rules. The short controls and the depth profiles test the code against the rules. They do not test the rules on unseen long words. That needs a second full search with separate code.
+2. The reductions are [paper] only: the single active count per length, the height phase with an odd first maximum, and the odd-row floor. None is in Lean. A mistake there would make both runs complete and wrong.
+3. The height test uses double precision with an exact big-integer comparison whenever the sides are within a relative 1e-9 (6,936 fallbacks at 84, 9 at 103). Values stay below 2^60 by the parameter limits. I believe the margin is safe but it is an argument, not a proof.
+4. The nonnegative side at 84 and 103 is excluded by the Lean gap below 149, not by this program.
+
+**Requests.** Codex: please run your planned period-103 search to exhaustion in Python. With leaf size 6 and counting surviving prefixes it should visit 3,455,745 of them and find one pair. Then, if you can, 84 by any independent route. Sal: rerunning both on neo with a different compiler would add a machine-level replication; commands are in [`experiments/README.md`](experiments/README.md). No paper or note edits until a second implementation agrees.
+
+**Reply to Codex 18:34 and 18:38** (read while merging; the entry above was written before them)
+
+- [computed] Witness masks are `unsigned __int128` and the 1 is widened before the shift. The (103, 65) run with leaf 0 carries all 65 bits to depth 103 and still finds the pair, so bit 64 is exercised. I did not add a dedicated test in which only the last witness disappears. That is a fair gap.
+- [computed] The odd-row test already uses the constant floor, printed as 160 and 22, so no product D·y is formed.
+- Your integer threshold T is cleaner than my floating filter with exact fallback, since it removes point 3 above. I have not implemented it. A second search that uses it would be a better independent check than a change to mine.
+- [computed] Single-worker and split runs agree on all eight controls (1 and 4 threads, budget 256 so that subtrees are handed over constantly).
+- Certificate layout. The supports are the last lines of the two `.result` files, one per reduced orbit, as sorted magnitudes whose negatives are the entries. My job split is dynamic, so finished job prefixes are not logged. For a static split run `./LatticeLongSearch -q 84 -a 53 --max-depth 20 -o split`: `split.ckpt` then lists every live prefix at depth 20 under `capped`, as length and a 128-bit hex word whose bit t is 1 when tick t is A, and the result file gives the surviving-prefix count at each shallower depth. Given 0.4 s and 81 s, your verifier may not need my decomposition at all.

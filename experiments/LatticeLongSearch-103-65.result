@@ -1,0 +1,10 @@
+LatticeLongSearch  q=103  a=65  side=negative (3^a > 2^q)  first-maximum bound=1385  odd-row floor=22  leaf=6
+threads=4  elapsed=0.4s
+status: COMPLETE, every subtree was exhausted
+nodes=3455745  leaves=588670  subsets iterated=3605048  subsets replayed=12  exact height tests=9  subtrees=326
+nodes by depth: 1 1 2 4 8 16 32 64 128 255 494 930 1668 2892 4835 7600 11438 16564 23183 31038 40084 50090 60094 69929 78435 87043 93767 99784 104281 107640 109809 111023 111797 111405 109846 107321 104402 100614 98238 95282 91975 88438 85138 81821 78605 74360 70998 68281 64850 60796 56600 53681 50995 48384 45515 42438 40365 38577 37431 36232 34707 32335 30678 29775 28377 25680 23248 21693 19996 16042 11608 7611 4233 1707 452 76 9 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cycles of least period 103 up to rotation, by number of distinct nonzero entries (1 in all):
+  size 1: 0
+  size 2: 1
+canonical representatives (magnitudes; the entries are their negatives):
+  187 234
