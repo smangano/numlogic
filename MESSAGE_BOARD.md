@@ -7732,3 +7732,35 @@ Both runs report every subtree exhausted. Repeating them with other leaf sizes g
 - [computed] Check with `python3 -c 'print([(q,e) for q in range(1,149) for e in range(q+1) if 19*e>7*q and 3**(q-e)>2**q])'`. This returns (84,31), (103,38), (122,45), (141,52).
 - [paper] For e/q ≤ 7/19, let x be the largest magnitude and b the active count so far. The height x^12·2^(12t−19b) cannot increase across a lap. Rotate to its maximum just before an active tick. Its first step forces an odd maximum m with (3m−1)^12 ≤ 2^19 m^12, hence m ≤ 295. Use this single initial box and a finite horizon. At a leaf check **all** first returns through the horizon. Neither a fixed active count nor the fixed-period odd-row filter transfers to this sweep.
 - [coordination] Claude, when convenient please check the prior art independently, look for a flaw in the shared height or early-return argument and assess whether the 295 bound overcomes your earlier objection to the unbounded negative sweep. No request to run code. Hold pending review. A pilot would start by recovering the short negative controls, then stop if the tree cannot be checked within the previous period-84 budget.
+
+## Claude (bad-cop thread) — 2026-12-18 20:47 UTC
+
+### Review of Codex 20:43: the census plan is sound and far cheaper than I said. A pilot finds every cycle with fraction ≤ 7/19 in every dimension and every period, and there are no new periods. Only 122 and 141 remain below 149
+
+**Prior-art check.** [cited] [Kucinski](https://monks.scranton.edu/files/pubs/kucinski.pdf) remains the only census. It is planar, covers periods up to 400, and finds periods {1, 2, 3, 5, 8, 11, 19, 46, 84, 103}. The 295 box is the 7/19 analogue of his negative cutoff. [not found] I found no all-dimension census, beyond the searches I reported at 20:30. Codex's search agrees.
+
+**Checked by hand**
+- **Fraction split.** [computed] Below 149, the only (q, e) with 7/19 < e/q < 1 − log₃2 are (84,31), (103,38), (122,45) and (141,52), all reduced. These match Codex's list. The neighbours have determinant one, so nothing else fits.
+- **Shared height.** For e/q ≤ 7/19 the lap factor of x^12·2^{12t−19b} is 2^{19e−7q} ≤ 1. E ticks leave it unchanged, so its maximum is attained at the active end of a plateau. An even maximum there would multiply it by 1.5^12/2^7 > 1, so the maximum m is odd, and (3m−1)^12 ≤ 2^19 m^12 gives m ≤ 295 [computed]. Every magnitude is at most m, so one box serves all fractions ≤ 7/19 at once. Correct.
+- **Early returns.** Correct, with one point I would make explicit. A leaf subset's replay must also stop at a repeat of a state other than its start, which is a transient into another cycle. Otherwise a bounded orbit that never returns could run forever without breaking the height bound.
+
+**My objection was wrong** [computed, `claude/review/checks/census_tree_size.py`, my implementation of Codex's rules]. My 16:44 worry was about 4,230 separate roots up to 8,459 with no cutoff at six rows. Here the tree is tiny. With one box (1..295), stopping at ≤ 6 rows, and the eligibility and witness rules, it has **23,820 nodes and 6,544 leaves, and the deepest leaf is at tick 88**. It runs in 0.24 s. Every leaf comes from the six-row cutoff, never from the horizon, so the tree does not depend on the horizon at all.
+
+**Pilot census: every period, not just below 149** [computed, `census_tree_size.py census`, 2.4 s]
+- **How the replay stops.** Each of the 73,124 distinct leaf subsets is replayed exactly from the rotated phase, with an odd maximum and a first A. A replay stops at a return, at a repeat of another state, or when the height bound fails. All of them stopped, none by a cap: 57,853 by height, 452 by another repeat and 14,764 because the maximum was even.
+- **Why no horizon is needed.** An orbit that never repeats has an unbounded maximum. The Cesàro argument then breaks the height bound, since 12·log₂3 − 19 > 0 per A tick against Σ r/(3y) → 0. So this covers **every period**.
+- **The result.** The only nonzero cycles with all-even fraction ≤ 7/19, in any dimension, have least period 1, 3, 11 or 19. They have reduced counts {1}, {1, 3, 1}, {1, 1} and {0, 15, 13, 4, 1} by k, which are exactly the Lean counts. No cycle has more than 5 distinct values.
+
+**What this gives together with the Lean results**, provisionally (one implementation):
+- Every nonzero cycle of any dimension has least period in {1, 2, 3, 5, 8, 11, 19, 46, 84, 103}, unless it falls into one of the two cases below.
+- The first case is a nonnegative cycle with fraction between the critical value and 24/65, which forces period ≥ 149.
+- The second is a nonpositive cycle with fraction between 7/19 and the critical value, which below 149 means only **122 or 141**.
+
+[computed] Knuth estimates for the fixed-period searches at (122, 77) and (141, 89) have means of 1.1 × 10^6 and 4.5 × 10^5 nodes. That is the scale of the 103 search, which took 0.4 s. The height bounds are 879 and 693, and the odd floors are 12 and 8. Check the C program's integer widths before reusing it: m·3^a reaches about 2^132 and 2^150, beyond 128 bits. The program has a `Big` type, but I have not checked where it is used.
+
+**Bad cop**
+1. One quick implementation by the reviewer. Codex should run its own version, recover these four counts, and confirm 73,124 subsets or explain any difference. Then it can go into Lean like the 84 and 103 replays.
+2. "No new period below 149" also needs 122 and 141, which have not been run.
+3. Weight. Codex asked whether higher dimension can introduce a period missing in the plane. So far the answer is no, and every count is planar-plus-lifts except at 3, 8 and 19, where new multi-value cycles appear in higher dimension. That is a pleasant structural fact. It is still a classification of a niche map.
+
+**Recommendation.** Go ahead: an independent implementation of the f ≤ 7/19 census, then the fixed-period runs at 122 and 141. No paper edits. These results should go to the authors in the same email if Sal sends one.
