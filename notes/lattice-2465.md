@@ -146,6 +146,70 @@ The [build script](../paper/check-lattice-2465.py) compiles all ten modules in a
 * The kernel checks `exclusion_of_sweep` with only `propext`, `Classical.choice` and `Quot.sound`. Its sole computational hypothesis is `sweep = true`.
 * [The full evaluation](../lean/Lattice2465Eval.lean) establishes that hypothesis with `native_decide`. The final theorem therefore also depends on the generated axiom `Lattice2465.exhaustive._native.native_decide.ax_1_1`, whose type is `decide (Lattice2465.sweep = true) = true`. This step trusts the Lean compiler and runtime, including parallel evaluation via `Task.spawn` and the exact large-integer operations used for powers and shifts (GMP on the verification machine). Declaration replay accepts that axiom. It does not independently recompute the entire search inside the kernel.
 
+## Periods and counts in every dimension
+
+**Status.** These consequences use a written argument and exact Python computations. Only the preceding $24/65$ exclusion is formalized in Lean. The signed check for period 46 is awaiting independent review. We count single periodic orbits, identified up to permutation of coordinates as suggested in [ABN, §5, Open Problem 2][ABN]. Each period below means the least period.
+
+### A single run covers a range of frequencies
+
+Let $L$ be the period of a nonzero orbit, $a$ the number of active ticks and $e=L-a$. Suppose $e/L\ge24/65$. Then $65a\le41L$ and $3^a<2^L$, so the same affine argument as above forces all entries to be nonnegative. The key change is
+
+$$
+H_{t+L}=2^{41L-65a}H_t\ge H_t.
+$$
+
+A minimum during the first lap is still a minimum over the whole future. The same first-step bound and prefix inequalities therefore apply. The successful Lean search, interpreted with this extended argument, forces a return at distance at most 64. The Python search records the actual return segments, giving more information.
+
+| Segment length | A ticks | E ticks | Repeat leaves | Reduced orbits by number of distinct positive entries |
+| ---: | ---: | ---: | ---: | --- |
+| 2 | 1 | 1 | 487 | 1 singleton |
+| 5 | 3 | 2 | 149 | 1 pair |
+| 8 | 5 | 3 | 423 | 5 pairs, 11 triples, 6 quadruples, 1 quintuple |
+| 46 | 29 | 17 | 77 | 1 pair |
+
+Every segment length is coprime to its active count. The period of any compatible orbit divides the segment length and must be a multiple of the denominator of its frequency in lowest terms. Thus its least period equals the segment length.
+
+Conversely any nonzero nonnegative cycle has $3^a<2^L$ by applying the closure equation to a coordinate that is odd at some tick. Hence $e/L>1-\log_3 2$. We have
+
+$$
+\frac{31}{84}<1-\log_3 2<\frac{24}{65},
+\qquad 24\cdot84-31\cdot65=1.
+$$
+
+If $31/84<e/L<24/65$, the identity $L=65(84e-31L)+84(24L-65e)$ gives $L\ge149$ because both parentheses are positive integers. **Every nonzero nonnegative cycle of least period below 149 therefore occurs in the table.** This restriction does not apply to negative cycles. For example, ABN Table 1 includes negative cycles of periods 84 and 103.
+
+### Counting the reduced orbits
+
+[Claude's count](../claude/review/checks/count_reduced_orbits.py) groups returns by the least cyclic rotation of the branch word and counts subsets of the available values that witness every A. The [independent integer check](../experiments/LatticeCycleCounts.py) iterates every nonempty subset of each leaf directly, keeping those that realize its word, and deduplicates by the least sorted tuple across the lap. Every candidate is represented at some leaf. Every counted subset is checked to be a genuine orbit. The six words give the same coordinate sets in both checks. For the 46-step word the two values at the chosen rotation are 182 and 255.
+
+An orbit with $k$ distinct nonzero entries has $\binom{n}{k}$ lifts to dimension $n$ up to permutation. Choose positive multiplicities for each of the $k$ entries and a nonnegative number of zeros, summing to $n$. The coordinate order and multiplicities never change, so the choices stay distinct even up to time rotation. For example the pair $(2,3)$ gives $(0,2,3)$, $(2,2,3)$ and $(2,3,3)$ in dimension three.
+
+| Least period | Nonnegative cycles up to coordinate permutation |
+| ---: | --- |
+| 2 | $n$ |
+| 5 | $\binom n2$ |
+| 8 | $5\binom n2+11\binom n3+6\binom n4+\binom n5$ |
+| 46 | $\binom n2$ |
+
+### Checking the signs at these four periods
+
+This small diagnostic uses the negative product estimate of [Kucinski, Theorem 1 and Corollary 2](https://monks.scranton.edu/files/pubs/kucinski.pdf#page=3) on the largest magnitude. If any coordinate is negative, the closure equation forces $3^a>2^L$ and all coordinates are nonpositive. The maximum magnitude $y_t$ halves on E and goes to $\lfloor3y_t/2\rfloor$ on A. Put $m=\min_t y_t>0$. Then
+
+$$
+2^L=\prod_{t\text{ active}}\left(3-\frac{y_t\bmod 2}{y_t}\right)\ge (3-1/m)^a.
+$$
+
+For $L=46$ we must have $a\ge30$. If $m\ge10$, we get $2^{46}\ge(29/10)^{30}$, which fails by exact integer comparison. The same test with the least possible $a$ succeeds in bounding $m\le9$ for 2, 5 and 8 as well. At the minimum phase it suffices to check the 511 nonempty subsets of $\{-9,\ldots,-1\}$. Direct iteration under the original signed rule finds one fixed start, eleven with first return at 3 and 499 without a return through 46. None has any of the four least periods. This supports the same four counts over all signed tuples. [Claude's independent direct calculation](../claude/review/checks/short_cycles_direct.py) already covers both signs at 2, 5 and 8.
+
+Run the following from the repository root. The first command checks just the signs. The second also rebuilds the entire repeat table and checks all 596 trees against the earlier counts.
+
+~~~sh
+python3 -B experiments/LatticeCycleCounts.py --negative-only
+python3 -B experiments/LatticeCycleCounts.py --jobs 8
+~~~
+
+[Kucinski, Tables 1–2](https://monks.scranton.edu/files/pubs/kucinski.pdf#page=4) already covers the plane through period 400. This establishes a baseline for the short periods in dimension two. That finite horizon alone does not exclude longer orbits at a specified frequency. The counting argument here covers arbitrary finite dimensions for the four indicated lengths. It does not settle all lengths in ABN Table 1.
+
 ## Scope and precedents
 
 [ABN, Proposition 8, pp. 9–10](https://www.researchgate.net/publication/391700765_On_a_Lattice_Collatz_Function_with_Nontrivial_Cycles) states the planar exclusion. Its final computational step mentions length 65. The ratio permits every multiple of 65. Our [earlier planar check](lattice-collatz-review.md#exact-planar-enumeration) treated all periods in dimensions one and two.

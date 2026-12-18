@@ -33,7 +33,7 @@ def replay(start, steps, active):
         raise RuntimeError(f"Invalid repeat at {start} after {steps} ticks")
 
 
-def explore(m, q, p):
+def explore(m, q, p, on_repeat=None):
     # An exhausted Python stack would fail the run, never prune a branch.
     sys.setrecursionlimit(10000)
     base = m**p
@@ -53,6 +53,8 @@ def explore(m, q, p):
                 repeats += 1
                 state = tuple(v for _, v, _ in rows)
                 replay(state, t - s, a - b)
+                if on_repeat is not None:
+                    on_repeat(state, t - s, a - b)
                 if q * (a - b) == p * (t - s):
                     hits.append((s, t - s, state))
                 return

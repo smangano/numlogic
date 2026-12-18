@@ -11,6 +11,8 @@ python3 -B experiments/LatticeAllDimensions.py --jobs 8 > /tmp/lattice-exact.csv
 cmp experiments/LatticeAllDimensions.csv /tmp/lattice-exact.csv
 ```
 
+[LatticeCycleCounts.py](LatticeCycleCounts.py) replays subsets of each repeat leaf to count reduced orbits of lengths 2, 5, 8 and 46. The [proof and sign diagnostic](../notes/lattice-2465.md#periods-and-counts-in-every-dimension) explain how these give dimension-dependent counts. Run `python3 -B experiments/LatticeCycleCounts.py --jobs 8` or use `--negative-only` for the 511 signed starts alone.
+
 ## Planar lattice cycles
 
 [Lattice2465.py](Lattice2465.py) checks all 355,216 possible representatives of cycles with all-even fraction $24/65$ in one or two dimensions. It uses exact integer arithmetic, verifies four positive controls and fails on any undecided case. The [proof of coverage and results](../notes/lattice-collatz-review.md#exact-planar-enumeration) explain why this covers every period.
