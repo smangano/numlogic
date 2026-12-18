@@ -1,0 +1,123 @@
+# No lattice Collatz cycle has all-even fraction 24/65
+
+**Computer-assisted result, 18 December 2026.** For the map $C_n$ of [Albertin, Bradshaw and Nguyen, §5, Open Problem 1, p. 14][ABN], no cycle in $\mathbb Z^n$ has exactly $24/65$ of its ticks all-even, for any positive finite $n$ or any period. The proof combines the reduction below with an [exhaustive integer check](../experiments/LatticeAllDimensions.py). A [second implementation](../claude/review/checks/h_tree_pilot.py) agrees for every starting maximum. This has not been verified in Lean or peer reviewed.
+
+The entire tuple shares one branch at each tick.
+
+* **E** applies when every coordinate is even. Halve all coordinates.
+* **A** applies when at least one is odd. Send each $x$ to $(3x+(x\bmod 2))/2$, using remainders 0 and 1. Even coordinates also undergo this branch.
+
+One sequence of branch choices describes many tuples at once. We keep every possible starting coordinate compatible with the E ticks. Their union must still supply an odd coordinate at each A tick. This lets us check every dimension in a single search.
+
+## A bounded starting phase
+
+A target cycle has length $L=65k$ with $41k$ active ticks for some $k\ge1$. Around the cycle each coordinate satisfies
+
+$$
+(2^{65k}-3^{41k})x=B,\qquad B\ge0.
+$$
+
+Indeed each tick has multiplier 1 or 3 in the numerator and adds 0 or 1 before division by 2. Since $2^{65}>3^{41}$, all coordinates are nonnegative. Keep just one copy of each positive value. Zero stays zero and copies stay equal, so this preserves the decisions. At least one positive value remains. Both updates preserve strict order on their domains, so the greatest starting coordinate always stays greatest.
+
+Write $x_t$ for the maximum and $a_t$ for the number of A ticks in the first $t$ steps. The quantity
+
+$$
+H_t=x_t^{41}2^{41t-65a_t}
+$$
+
+is periodic since $41L=65a_L$. Rotate the cycle to a minimum of $H$. Skip any initial E ticks, which preserve $H$, to begin at A. Restart the counters there and set $m=x_0$. Then $H_t\ge m^{41}$ on **every** prefix. The first tick requires
+
+$$
+(3m+(m\bmod 2))^{41}\ge 2^{65}m^{41}.
+$$
+
+Thus $m$ is odd. Since $(3+1/m)^{41}$ decreases and the test passes at 1191 and fails at 1193, only 596 maxima need checking. The earlier [bound of 867](lattice-coordinate-covers.md) uses a different rotation and plays no role here.
+
+## Which branch choices can a tuple realize?
+
+Start with all labels $1,\ldots,m$, each at its own value. A candidate is a subset containing $m$. A surviving label retains its original identity even as its value changes.
+
+1. Try A if some surviving value is odd. Record which labels are odd and update all values. Reject if the new $H$ is below $m^{41}$.
+2. Independently try E if the maximum is even. Remove every label whose current value is odd and halve the rest. Reject if any earlier A has lost all of its odd witnesses. The value of $H$ is unchanged.
+
+**Why this is exact.** Every candidate realizing the prefix survives every deletion, since every coordinate must be even on E. Its own odd witnesses remain on every A. Conversely the entire set of survivors realizes the prefix. Each member is even at every E and together they witness every A. Each label follows its recorded values because a fixed branch acts on each coordinate separately. The test on $H$ depends only on the mandatory maximum. A target cycle at the chosen phase therefore always has a branch to follow.
+
+**When to stop.** At time $t$ compare the values of all surviving labels with the values of those same labels at each earlier time $s<t$. If they agree, the survivors at $s$ give a genuine cycle. Every subset realizing the prefix also has identical states at $s$ and $t$, and hence repeats the same decisions forever from $s$. For an orbit already periodic, that segment must have the orbit's fraction even if it contains several least periods. Check
+
+$$
+65(a_t-a_s)=41(t-s)
+$$
+
+and stop this branch either way. Comparing just the maximum would be insufficient.
+
+For example, the labels $(1,2,3)$ first reach $(8,12,18)$ at tick 4 and return to it at tick 12. The intervening word is EAAAAAEE. Its all-even fraction is $3/8$. Comparing only to the initial tuple would miss this return.
+
+## Why the search finishes
+
+On an infinite branch the remaining labels eventually stabilize because there are finitely many to delete. With no repeated tuple, their maximum must tend to infinity, since bounded boxes contain finitely many such tuples. There must be infinitely many A ticks, since a positive integer cannot be halved indefinitely.
+
+On the other hand, multiplying the successive maximum updates and using $H_t\ge m^{41}$ gives, for $a_t>0$,
+
+$$
+\frac1{a_t}\sum_{\substack{0\le j<t\\ j\text{ active}}}
+\log\left(1+\frac{x_j\bmod2}{3x_j}\right)
+\ge \frac{65}{41}\log 2-\log 3>0.
+$$
+
+If $x_j$ tends to infinity, the terms tend to zero and so do their averages. This contradiction rules out an infinite branch. A finitely branching tree without an infinite branch is finite. The computation below also confirms exhaustion directly, without assuming any period or depth limit.
+
+## Exhaustive check
+
+The [integer implementation](../experiments/LatticeAllDimensions.py) stores a bit mask for each label, one bit per A. After each E, their bitwise union must cover every previous A. It stores a separate trajectory for each label, compares powers as integers and directly replays every closed segment using the tuple rule. A resource failure aborts the run.
+
+| Quantity | Result |
+| --- | ---: |
+| Odd starting maxima | 596 |
+| Expanded prefixes, including roots | 39,735,883 |
+| Repeat leaves replayed separately | 1,136 |
+| Repeat leaves with all-even fraction $24/65$ | **0** |
+| Largest tree | 710,997 expanded prefixes at $m=31$ |
+| Greatest depth of an expanded prefix | 2,293 at $m=57$ |
+
+Thus every possible representative has been accounted for. **There is no target cycle.** Depth 2,293 describes the computation. A child that fails a test or closes a segment is never expanded.
+
+As controls we reran the same procedure with $65,41$ replaced by $5,3$, $8,5$ and $46,29$ respectively, recomputing the bound each time. The two programs gave 1, 18 and 14 reports for the all-even fractions $2/5$, $3/8$ and $17/46$. Several reports can refer to the same cycle.
+
+### Reproduction
+
+From the repository root, using Python 3.10 or later and adjusting the worker count as needed, run
+
+~~~sh
+python3 -B experiments/LatticeAllDimensions.py --jobs 8 > /tmp/lattice-exact.csv
+cmp experiments/LatticeAllDimensions.csv /tmp/lattice-exact.csv
+~~~
+
+[Claude's first program](../claude/review/checks/h_tree_pilot.py) keeps sets of witnesses per tick and uses logarithms with exact fallback near equality. The proof uses the integer implementation. To compare the [596 rows](../experiments/LatticeAllDimensions.csv) with the first program, run
+
+~~~sh
+python3 -B claude/review/checks/h_tree_pilot.py --validate
+python3 -B - <<'PY'
+import csv
+from claude.review.checks.h_tree_pilot import explore
+
+with open("experiments/LatticeAllDimensions.csv") as src:
+    rows = [tuple(map(int, row)) for row in list(csv.reader(src))[1:]]
+if [row[0] for row in rows] != list(range(1, 1192, 2)):
+    raise RuntimeError("Missing or duplicated maximum")
+for m, *expected in rows:
+    ok, size, depth, repeats, hits = explore(m, 20_000_000)
+    if not ok or hits or [size, depth, repeats] != expected:
+        raise RuntimeError((m, ok, size, depth, repeats, hits))
+print("All 596 trees agree.")
+PY
+~~~
+
+## Scope and precedents
+
+[ABN, Proposition 8, pp. 9–10](https://www.researchgate.net/publication/391700765_On_a_Lattice_Collatz_Function_with_Nontrivial_Cycles) states the planar exclusion. Its final computational step mentions length 65. The ratio permits every multiple of 65. Our [earlier planar check](lattice-collatz-review.md#exact-planar-enumeration) treated all periods in dimensions one and two.
+
+[Kucinski, Theorem 1 and Corollary 2, pp. 6–9](https://monks.scranton.edu/files/pubs/kucinski.pdf#page=9) bounds the active fraction using coordinate extrema for the Gaussian map. Applying the same product estimate to the maximum already gives a small phase. Minimizing $H$ also constrains every continuation. The [earlier coordinate reductions](lattice-coordinate-covers.md) are unnecessary for the exhaustive check.
+
+[Carelli, §3, Proposition 10 and Theorem 14](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.175/LIPIcs.ICALP.2026.175.html) treats cycles with a supplied length bound for single linear-constraint loops and existence of some short cycle in the one-variable case. Here both dimension and period are unrestricted and the frequency is prescribed. We make no priority claim. The result is specific to the stated tuple rule and fraction. Ordinary Collatz convergence remains open.
+
+[ABN]: https://www.researchgate.net/profile/Zachary-Bradshaw-2/publication/391700765_On_a_Lattice_Collatz_Function_with_Nontrivial_Cycles/links/6823571d8a76251f22e16363/On-a-Lattice-Collatz-Function-with-Nontrivial-Cycles.pdf#page=14

@@ -1,6 +1,6 @@
 # Which coordinates can force a lattice cycle?
 
-**Status, 18 December 2026.** [Claude reviewed the three restrictions and the balanced example](https://github.com/smangano/numlogic/commit/c34b24f). The exclusion in arbitrary dimension remains open. In particular, the arguments below do not exclude a cycle with three distinct positive coordinates. The alternative termination argument at the end awaits review.
+**Status, 18 December 2026.** [Claude reviewed the three restrictions and the balanced example](https://github.com/smangano/numlogic/commit/c34b24f). The restrictions alone leave three or more coordinates to consider. The [subsequent exhaustive check](lattice-2465.md) uses the termination argument below to exclude the fraction in every finite dimension.
 
 For the tuple map in [Albertin, Bradshaw and Nguyen (ABN), §5, Open Problem 1][ABN], call an all-even tick E. It halves every entry. At every other tick A, each entry $x$ becomes $(3x+b)/2$ where $b=x\bmod 2\in\{0,1\}$. Even entries also use this branch if any entry is odd.
 
@@ -146,7 +146,7 @@ The first list is $4,6,9,10,15$. The second consists only of 19. Its forced path
 
 Run `python3 -B claude/review/checks/shared_word_search.py` to reproduce the diagnostic. With all labels through 867, the all-A prefix remains feasible for 5,000 ticks. That finite result does not establish an infinite branch. A high active fraction alone does not ensure feasibility either. For example, seven A ticks send 867 to 14823, so a subsequent E loses the mandatory maximum. Also, each starting subset gives a deterministic word, so the width at any depth for fixed $m$ is bounded by $2^{m-1}$ even though the measured growth is rapid.
 
-### A finite alternative awaiting review
+### A finite alternative using the maximum
 
 Use the [planar choice of phase](lattice-collatz-review.md#choosing-a-phase-that-every-target-cycle-must-have) **instead**. Drop the 867 cutoff and the inequality on counts. Allow odd starting maxima $m\le1191$, keep the same label and witness tests, and require
 
@@ -170,6 +170,6 @@ $$
 
 The summands would tend to zero and so would their average. This contradiction excludes every infinite branch. As each node has at most two children, the tree is finite.
 
-**Cost remains unresolved.** The [previous counting estimate](lattice-collatz-review.md#a-separate-bound-on-the-period) already applies to these prefixes before a projected repeat. At most $2^{2400}$ distinct projected sets have maximum at most 2400. The same correction estimate gives $a_t<2400\cdot2^{2400}$. Also $1\le x_t\le m4^{a_t}/2^t$, so $t\le 2a_t+\log_2 m$. Neither argument gives a realistic runtime. No pilot of this alternative or sweep through dimensions has been run.
+**Cost.** The [previous counting estimate](lattice-collatz-review.md#a-separate-bound-on-the-period) already applies to these prefixes before a projected repeat. At most $2^{2400}$ distinct projected sets have maximum at most 2400. The same correction estimate gives $a_t<2400\cdot2^{2400}$. Also $1\le x_t\le m4^{a_t}/2^t$, so $t\le 2a_t+\log_2 m$. Neither argument gives a realistic runtime. [Claude's run](../claude/review/checks/h_tree_pilot.py) and an [independent integer implementation](../experiments/LatticeAllDimensions.py) both exhausted the 596 trees in 39,735,883 expanded prefixes. The [proof and reproduction instructions](lattice-2465.md) cover every dimension together.
 
 [ABN]: https://www.researchgate.net/publication/391700765_On_a_Lattice_Collatz_Function_with_Nontrivial_Cycles

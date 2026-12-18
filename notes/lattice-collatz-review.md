@@ -2,7 +2,7 @@
 
 Literature screen and computational check, 18 December 2026. **No cycle of the planar map has all-even fraction $24/65$, at any period.** The argument below combines a proof on paper with an exhaustive integer computation. There is no Lean verification of this result.
 
-**Scope.** This supplies a proof of the conclusion of Proposition 8 in the 2025 preprint. The existence question across arbitrary dimensions remains open. The [follow-up on shared decisions](lattice-coordinate-covers.md) gives a proposed reduction to between 3 and 25 indispensable coordinates. The binary divergence question remains in reserve.
+**Scope.** This supplies a proof of the conclusion of Proposition 8 in the 2025 preprint. The [subsequent computer-assisted proof](lattice-2465.md) excludes the fraction in every finite dimension. It uses the [shared decisions](lattice-coordinate-covers.md) and the same choice of phase as the planar search. The binary divergence question remains in reserve.
 
 ## Which questions remain?
 
@@ -10,7 +10,7 @@ Two maps that differ only on pairs of odd inputs can have very different cycles.
 
 | Question | Origin and status in the sources checked |
 | --- | --- |
-| 1. Can a cycle in any dimension have exactly $24/65$ of its ticks all-even? | [Albertin, Bradshaw and Nguyen (ABN), §5, Open Problem 1][ABN]. Their Proposition 8 states a negative answer in two dimensions. See the qualification below. |
+| 1. Can a cycle in any dimension have exactly $24/65$ of its ticks all-even? | [Albertin, Bradshaw and Nguyen (ABN), §5, Open Problem 1][ABN]. Their Proposition 8 states a negative answer in two dimensions. Our [exhaustive check](lattice-2465.md) covers every finite dimension and period. |
 | 2. For each period in their Table 1, how many cycles are there as a function of dimension? | ABN, Open Problem 2. Specify whether permuting coordinates identifies cycles. A formula by enumeration of all words is a weak baseline. |
 | 3. Must the fraction of all-even ticks on every two-dimensional cycle be a continued-fraction semiconvergent of $1-1/\log_2 3$? | ABN, Conjecture 1. The finite census gives examples, not a universal argument. |
 | 4. Is the difference between coordinates bounded across all two-dimensional periodic points? | ABN, Conjecture 2. Coordinate exchange gives the absolute-value version. This includes the axes and therefore constrains ordinary integer cycles. |
@@ -19,7 +19,7 @@ Two maps that differ only on pairs of odd inputs can have very different cycles.
 | 7. Under Kionke's contraction assumptions, what can be proved inside the regions he calls wild cones? | [Kionke, outlook, p. 11][Kout] raises eventual periodicity there as a possibility. The variable-modulus examples do not settle this stronger restriction. |
 | 8. Can the two density phenomena in question 6 coexist for matrices that genuinely mix directions? | Our variant of [Kionke's outlook][Kout]. Require the matrices to preserve no finite nonempty set of real lines through zero. This excludes a change of basis of two scalar rules. |
 
-These are published questions or candidate questions with no resolution located in this search. The same symbol $C_n$ here always denotes dimension, never an iterate.
+The table distinguishes the questions as posed in the literature from our own variants and subsequent results. The same symbol $C_n$ here always denotes dimension, never an iterate.
 
 ## 1. Why the fraction deserves a closer look
 
