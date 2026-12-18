@@ -81,10 +81,13 @@ class Rewriter:
         resolved = posixpath.normpath(posixpath.join(posixpath.dirname(old), unquote(path)))
         if resolved == ".":
             return target
-        if resolved not in self.files and resolved not in self.dirs:
-            self.unresolved.append((old, target))
-            return target
         moved = new_path(resolved)
+        if resolved not in self.files and resolved not in self.dirs:
+            # A link written against the old layout after the move, e.g. merged in from main.
+            if moved == resolved or (moved not in self.files and moved not in self.dirs):
+                self.unresolved.append((old, target))
+                return target
+            return posixpath.relpath(moved, posixpath.dirname(old) or ".") + ("/" if path.endswith("/") else "") + sep + fragment
         here = posixpath.dirname(new_path(old))
         if moved == resolved and here == posixpath.dirname(old):
             return target
