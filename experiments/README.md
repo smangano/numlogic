@@ -33,6 +33,50 @@ Table[adder[z], {z, 0, 7}]
 
 **Why the input width matters.** For input `010`, the seed 24303 reaches 20789 after 24 ticks, ending in `01`. Setting the very next high bit adds 65536 to the seed and leaves the three input bits and the program unchanged. Now 89839 reaches 2846, ending in `10`. The carry changes. This rules out placing arbitrary additional data directly above this particular adder while expecting its two output bits to stay unchanged.
 
+## Adding two words in one orbit
+
+[CollatzAddition.py](CollatzAddition.py) checks two layouts using the same shortcut map $T$. Run `python3 -B experiments/CollatzAddition.py`. Both layouts accept unsigned operands of arbitrary width. Neither changes the seed between ticks. These are arithmetic deductions with small diagnostic checks. [Sources and the stricter serial question](../PRIOR_ART.md#addition-with-internal-carries) are under review.
+
+### One tick with a local code
+
+Write the inputs one above the other in binary. In each column independently, encode the bit pair $00,01,10,11$ as the two-bit digit $00,01,01,10$ respectively. This is a half-adder in each column. It forgets which operand supplied a lone one. It has no access to other columns.
+
+Number columns from zero at the right. Write $U=\sum_{i=0}^{n-1}d_i4^i$ for the concatenated digits. Append three low bits `001` to get $x=8U+1$. Then
+
+$$T(x)=12U+2,\qquad \lfloor T(x)/4\rfloor=3U.$$
+
+In the multiplication by three, each base-four column receives a carry $c$. The low bit of $3d+c$ is the sum bit. Its carry to the next column equals the binary addition carry, as the six cases show.
+
+| Digit $d$ | $3d+c$ for $c=0,1$ | Low bits | Carries to next column | Effect |
+|---:|---:|---:|---:|---|
+| 0 | 0, 1 | 0, 1 | 0, 0 | Clear the carry |
+| 1 | 3, 4 | 1, 0 | 0, 1 | Pass it along |
+| 2 | 6, 7 | 0, 1 | 1, 1 | Generate a carry |
+
+Thus $(3d+c)\bmod2=(d+c)\bmod2$ and $\lfloor(3d+c)/4\rfloor=\lfloor(d+c)/2\rfloor$. Starting at the right with zero carry, induction gives every sum bit. Read positions $2,4,\ldots,2n+2$ of $T(x)$, counting from bit zero. The last position uses an implicit zero digit to collect overflow. A higher input column cannot change any sum bit below it. To supply an initial carry of one, append `011` instead, since $\lfloor T(8U+3)/4\rfloor=3U+1$.
+
+For $7+1$, the input digits are $112$ in base four. The first column generates a carry and the two higher columns pass it along.
+
+```text
+        operands   111 and 001
+       cell bits    01 01 10
+            seed    01 01 10 001   = 177
+       one tick   01 00 00 10 10   = 266
+   selected bits   1  0  0  0      = 8
+```
+
+The clock counts Collatz steps. A single step can still require a carry across the whole machine word.
+
+### Separate unmodified operands
+
+To avoid even the half-adders, put the operands in separate fields. For $0\le a,b<2^n$ and $n\ge1$, set $m=n+2$, $B=2^m$, $k=2^n$. Then $3^k=1+BC$ for odd $C$. This starts at $3^2=1+8$ and squaring increases the exact power of two by one each time. Take $s=k(C^{-1}\bmod B)$. The binomial expansion gives $3^s\equiv1+B\pmod{B^2}$. The clock depends only on the width.
+
+Use $x=2^s(1+2a+2Bb)-1$. This places $s$ low ones, a zero, the $n$ bits of $a$, two zeros, and the bits of $b$ in order from low to high. The first $s$ steps are odd because each removes one factor of two from $x+1$. Therefore
+
+$$T^s(x)=3^s(1+2a+2Bb)-1\equiv 2a+B(1+2(a+b))\pmod{B^2}.$$
+
+Both coefficients are smaller than $B$. Read the contiguous bits $m+1$ through $2m-1$ to recover the entire sum. The cost is high, with $2^n\le s<2^{2n+2}$ for both the tick count and the length of the padding of ones.
+
 ## Second-block census
 
 [CollatzSecondBlock.cpp](CollatzSecondBlock.cpp) counts ordered collisions after $k$ post-crest shortcuts and measures the following $k$ parities. The [saved CSV](CollatzSecondBlock.csv) covers both families through $k=28$. The `hard` rows sample the sparse family's parameter $n$. The `aligned` count includes the diagonal and counts collisions that are exact meetings. The `middle_energy` column measures collisions of the middle $k$ bits of $3^r$ before applying the shortcut map.

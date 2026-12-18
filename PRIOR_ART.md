@@ -125,6 +125,22 @@ The same input information can be recoverable yet expensive to represent in a pa
 
 **Decision after [review](https://github.com/smangano/numlogic/commit/30d664c).** Shelve lookup as a test of universality. The higher-bit argument remains a written deduction with no Lean verification or priority claim. A program can store an entire table. The examples leave open whether the same orbit can reuse the result of one operation in the next with a fixed amount of space per operation.
 
+### Addition with internal carries
+
+The [two layouts](experiments/README.md#adding-two-words-in-one-orbit) use ordinary positive integer seeds. Their sum bits occupy different positions in a single iterate. We checked these precedents in the primary texts.
+
+* [Cloney, Goles and Vichniac, pp. 352–353](https://content.wolfram.com/sites/13/2018/02/01-2-5.pdf#page=4) explain long-distance carries in $3x+1$ using $x=85$. [Stérin and Woods, Fig. 1(a) and Definition 1](https://arxiv.org/pdf/2007.06979#page=4) give the full-adder rule in the quasi-cellular automaton. The two binary rows being added in $x+2x$ come from the same integer.
+* [Frougny and Sakarovitch, Theorem 2.2.7 and Fig. 2.4](https://perso.telecom-paristech.fr/jsaka/PUB/Files/CANT-NRFA.pdf#page=14) give the two-state transducer that propagates carries on the digit alphabet $\{0,1,2\}$ after digitwise addition. [Bartholdi and Šunić, Example 2 and proof of Proposition 3](https://arxiv.org/pdf/math/0603032#page=4) give the digit transducer for multiplication. Restrict multiplication by three in base four to those three digits and incoming carries zero and one. Keeping the low bit of each output digit recovers exactly the first transducer. This explains the one-tick layout and identifies the local work done by the encoder.
+* [Dumas, Fousse and Salvy, §7.1, p. 22](https://arxiv.org/pdf/0809.0063#page=22) extract $ae+bg$ from a packed product. Setting $e=g=1$ supplies the arithmetic of the separate-fields layout. The [order of three](lean/CollatzControlOrder.lean) and [affine lift](notes/prefix-control.md) realize the desired multiplier by a width-dependent run of odd steps. Padding and tick count grow exponentially. Both constructions are elementary applications. We claim no priority.
+
+**A stricter clock.** Fix a low prefix of $p$ bits, a repeated $w$-bit code $E$ for each pair of operand bits, and a Boolean function of the low $q$ bits of the state at time $t_0+Di$, with $D,w,q\ge1$. Require sum bit $i$ for every finite input, extending the inputs from low to high. There is a short obstruction conditional on [rStation 301 v2, Theorem 1(a)](https://rstation.ai/problems/collatz/papers/301). This online manuscript states that the parity sequence is almost surely normal for any fixed 2-adic offset plus any fixed odd multiple of independent fair digits placed at a fixed stride. We read the argument in §§3–6. External peer review is unconfirmed.
+
+1. Set the second operand to zero. Copying the first already requires $E(1,0)\ne E(0,0)$. Take its bits in low-first triples $(z_j,0,1)$ with independent fair $z_j$. Extending indefinitely gives the seed $v+2^h u\sum_{j\ge0}z_j2^{3wj}$, where $v$ uses all $z_j=0$ and $2^h u=2^p(E(1,0)-E(0,0))$ with $u$ odd. By Lemma 3.1, after $h$ steps the offset is $T^h(v)$ and the coefficient is $u$ times a power of three. Both are fixed.
+2. The theorem supplies arbitrarily late runs of $3D+q$ odd steps. At every position with at least $q$ odd steps left in the run, the state ends in $q$ ones. Indeed, $T(x)+1=3(x+1)/2$ on odd states. The run contains three consecutive sample times with this same low word. Among those samples the required outputs include both zero and one.
+3. The contradiction uses finitely many bits. A readout at time $t$ depends on at most the lowest $t+q$ seed bits. Keep enough cells and terminate the input above them, adding a high pair of ones if both operands must be positive.
+
+The obstruction concerns a fixed low window with no auxiliary decoder state. Reading progressively higher positions of one iterate falls outside it. Independent criticism was requested on the [board](https://github.com/smangano/numlogic/commit/49a6aa9). Further investigation is on hold pending review.
+
 ## Alternative machines and carry switches
 
 [Detailed five-state review](notes/five-state-prior-art.md) · [Carry-switch review](notes/switch-prior-art.md) · [Scanning-machine manuscript](paper/scanning-machines.tex)
