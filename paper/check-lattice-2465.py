@@ -1,0 +1,64 @@
+"""Clean build, full Lean evaluation and axiom audit for ABN Open Problem 1.
+
+Run from any directory with Python 3.10+ and the pinned Lean toolchain.
+The only input to the exhaustive evaluation is the Lean source.
+"""
+import argparse
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+LEAN = ROOT / "lean"
+MODULES = ["Lattice2465" + s for s in (
+    "Base", "Integer", "Repeat", "Phase", "Search", "Masks", "Sound", "Eval", "", "Checks"
+)]
+
+
+def audit(report):
+    standard = {"propext", "Classical.choice", "Quot.sound"}
+    evaluation = {"exhaustive._native.native_decide.ax_1_1"}
+    expected = {
+        "exclusion_of_sweep": standard,
+        "exhaustive": {"propext"} | evaluation,
+        "no_24_65": standard | evaluation,
+    }
+    for theorem, allowed in expected.items():
+        pattern = rf"'Lattice2465\.{theorem}' depends on axioms:\s*\[([^\]]*)\]"
+        found = re.findall(pattern, report)
+        if len(found) != 1 or {a.strip() for a in found[0].split(",")} != allowed:
+            raise RuntimeError(f"Unexpected axiom report for {theorem}: {found}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--jobs", type=int, default=8, help="Lean worker threads")
+    args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
+    prefix = subprocess.check_output(["lean", "--print-prefix"], cwd=LEAN, text=True).strip()
+    with tempfile.TemporaryDirectory(prefix="lattice-2465-") as out:
+        env = dict(os.environ, LEAN_PATH=out)
+        for name in MODULES:
+            print(f"Checking {name}", flush=True)
+            cmd = ["lean", f"-j{args.jobs}", "-s65536", "-DwarningAsError=true",
+                   "-o", str(Path(out) / f"{name}.olean"), f"{name}.lean"]
+            result = subprocess.run(cmd, cwd=LEAN, env=env, text=True,
+                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            if result.stdout:
+                print(result.stdout, end="", flush=True)
+            result.check_returncode()
+            if name == "Lattice2465Checks":
+                audit(result.stdout)
+        # Replay declarations from the new object files. Like the kernel,
+        # leanchecker accepts the native decision axiom. The clean build above
+        # actually ran the computation that produced it.
+        checker = Path(prefix) / "bin" / "leanchecker"
+        subprocess.run([checker, "-v", *MODULES], cwd=LEAN, env=env, check=True)
+    print("All roots passed. The only extra axiom is the native evaluation of sweep.")
+
+
+if __name__ == "__main__":
+    main()

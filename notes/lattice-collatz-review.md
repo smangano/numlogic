@@ -1,6 +1,6 @@
 # Two questions about Collatz on integer vectors
 
-Literature screen and computational check, 18 December 2026. **No cycle of the planar map has all-even fraction $24/65$, at any period.** The argument below combines a proof on paper with an exhaustive integer computation. There is no Lean verification of this result.
+Literature screen and computational check, 18 December 2026. **No cycle of the planar map has all-even fraction $24/65$, at any period.** The argument below combines a proof on paper with an exhaustive integer computation. The [Lean proof for all dimensions](lattice-2465.md#lean-verification) also covers the plane.
 
 **Scope.** This supplies a proof of the conclusion of Proposition 8 in the 2025 preprint. The [subsequent computer-assisted proof](lattice-2465.md) excludes the fraction in every finite dimension. It uses the [shared decisions](lattice-coordinate-covers.md) and the same choice of phase as the planar search. The binary divergence question remains in reserve.
 

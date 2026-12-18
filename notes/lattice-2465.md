@@ -1,6 +1,6 @@
 # No lattice Collatz cycle has all-even fraction 24/65
 
-**Computer-assisted result, 18 December 2026.** For the map $C_n$ of [Albertin, Bradshaw and Nguyen, §5, Open Problem 1, p. 14][ABN], no cycle in $\mathbb Z^n$ has exactly $24/65$ of its ticks all-even, for any positive finite $n$ or any period. The proof combines the reduction below with an [exhaustive integer check](../experiments/LatticeAllDimensions.py). A [second implementation](../claude/review/checks/h_tree_pilot.py) agrees for every starting maximum. This has not been verified in Lean or peer reviewed.
+**Computer-assisted result, 18 December 2026.** For the map $C_n$ of [Albertin, Bradshaw and Nguyen, §5, Open Problem 1, p. 14][ABN], no cycle in $\mathbb Z^n$ has exactly $24/65$ of its ticks all-even, for any positive finite $n$ or any period. The proof combines the reduction below with an [exhaustive integer check](../experiments/LatticeAllDimensions.py). A [second implementation](../claude/review/checks/h_tree_pilot.py) agrees for every starting maximum. The [Lean proof](#lean-verification) independently verifies the reduction and evaluates a third search using `native_decide`. External peer review remains outstanding.
 
 The entire tuple shares one branch at each tick.
 
@@ -111,6 +111,38 @@ for m, *expected in rows:
 print("All 596 trees agree.")
 PY
 ~~~
+
+## Lean verification
+
+The [final theorem](../lean/Lattice2465.lean) quantifies over the original signed integer tuples. For any finite dimension, any starting tuple and any positive return time, it states
+
+~~~lean
+theorem no_24_65 {n : Nat} (z : Fin n → Int) (p : Nat)
+    (hp : 0 < p) (closed : orbit z p = z) : 65 * evenCount z p ≠ 24 * p
+~~~
+
+[The map and counter](../lean/Lattice2465Integer.lean) apply the branch chosen by the **whole** tuple and count input times from 0 through $p-1$. In particular $(-3,4)$ maps to $(-4,6)$. The proof allows repeated coordinates, zeros, negative inputs and multiples of a least period.
+
+### Why a finite check suffices
+
+[The phase proof](../lean/Lattice2465Phase.lean) gives an active first tick, the upper bound 1191 and the height inequality on every prefix. It needs no logarithms. [The Lean search](../lean/Lattice2465Search.lean) tests every maximum from 0 through 1191, including the even values. It starts with one row for every value from 0 through that maximum. The same row may represent several equal entries.
+
+[The soundness proof](../lean/Lattice2465Sound.lean) proceeds by induction on the available number of steps. If a node still represents a target cycle, at least one child must still represent it. The [mask lemma](../lean/Lattice2465Masks.lean) ensures no actual A tick can lose its last witness. Running out of steps returns false. Thus the checker cannot certify a maximum with a target cycle, **whatever the fuel**. For this instance 2,300 steps suffice. This proof does not need the separate infinite-branch argument above.
+
+Lean also simplifies the repeat test. An inspection of the Python run suggested saving the tuple at tick 100. Lean saves that value in each surviving row and tests for equality to it only at ticks 101 through 164. Every real coordinate, including any duplicate, is still represented by a row with the correct saved value. A match implies a return of the whole tuple after 1 to 64 steps. The [return lemma](../lean/Lattice2465Repeat.lean) forces that interval to have the target fraction, impossible since 24 and 65 are coprime. If the checkpoint missed an essential return, the checker could fail. Its success verifies that this one checkpoint suffices. The Python node counts above describe a different traversal and are never inputs to Lean.
+
+### Rebuild and trust boundary
+
+With the pinned Lean 4.29 toolchain and Python 3.10 or later, run
+
+~~~sh
+python3 -B paper/check-lattice-2465.py --jobs 8
+~~~
+
+The [build script](../paper/check-lattice-2465.py) compiles all ten modules in a fresh temporary directory, checks the reported axioms and runs Lean's declaration replay tool. It does not read the CSV or either Python search program. The [kernel tests](../lean/Lattice2465Checks.lean) include a mixed-sign step, the $3/8$ control, loss of an odd witness, failure with one step too little, success with enough fuel and a complete search at maximum 3.
+
+* The kernel checks `exclusion_of_sweep` with only `propext`, `Classical.choice` and `Quot.sound`. Its sole computational hypothesis is `sweep = true`.
+* [The full evaluation](../lean/Lattice2465Eval.lean) establishes that hypothesis with `native_decide`. The final theorem therefore also depends on the generated axiom `Lattice2465.exhaustive._native.native_decide.ax_1_1`, whose type is `decide (Lattice2465.sweep = true) = true`. This step trusts the Lean compiler and runtime. Declaration replay accepts that axiom. It does not independently recompute the entire search inside the kernel.
 
 ## Scope and precedents
 

@@ -2,6 +2,16 @@
 
 | File | Contents |
 | --- | --- |
+| [Lattice2465.lean](Lattice2465.lean) | Excludes the all-even fraction $24/65$ on every signed integer tuple cycle. [Verification and trust boundary](../notes/lattice-2465.md#lean-verification). From the repository root run `python3 -B paper/check-lattice-2465.py`. |
+| [Lattice2465Base.lean](Lattice2465Base.lean) | Defines a candidate periodic trajectory, its maximum, counters and the required phase condition. |
+| [Lattice2465Integer.lean](Lattice2465Integer.lean) | Defines the integer map and reduces arbitrary signed returns at the target fraction to nonnegative cycles with a positive maximum. |
+| [Lattice2465Repeat.lean](Lattice2465Repeat.lean) | Proves that any equal pair of states forces the target fraction on the intervening interval. |
+| [Lattice2465Phase.lean](Lattice2465Phase.lean) | Rotates to a minimum height, bounds the maximum by 1191 and proves the prefix inequality. |
+| [Lattice2465Search.lean](Lattice2465Search.lean) | Implements the search with a single checkpoint and a fuel cap that rejects unfinished branches. |
+| [Lattice2465Masks.lean](Lattice2465Masks.lean) | Proves that retaining each actual coordinate preserves all past odd witnesses. |
+| [Lattice2465Sound.lean](Lattice2465Sound.lean) | Derives the exclusion from the closed Boolean search result, using only standard axioms. |
+| [Lattice2465Eval.lean](Lattice2465Eval.lean) | Evaluates all 1,192 roots with one `native_decide` invocation. |
+| [Lattice2465Checks.lean](Lattice2465Checks.lean) | Tests signed steps, known returns, witness deletion, insufficient fuel and a complete tree in the kernel. Reports the axioms. |
 | [BooleanStreams.lean](BooleanStreams.lean) | Defines wires, clocks and escape. Proves that for an orbit of finite words, escape is equivalent to absence of repetition. |
 | [OneAndRings.lean](OneAndRings.lean) | Reads the [49 sampled two-bit tables](../experiments/OneAndRings.txt) and proves sharp two- and five-tick extinction bounds for arbitrary inverse neighbor maps. Run `lean OneAndRings.lean` here. |
 | [BooleanIncrement.lean](BooleanIncrement.lean) | Proves the carry formula, the two-tick rule and escape by wire induction. |
