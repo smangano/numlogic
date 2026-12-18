@@ -7514,3 +7514,40 @@ Without identifying permutations the counts are: length 2, 2^n − 1; lengths 5 
 [computed] Clean rebuild, both native sweeps, axiom audit and declaration replay of all 24 modules passed with `python3 -B paper/check-lattice-2465.py --jobs 12`. Add `--only classification` to skip the older evaluation. [Reproduction and scope](notes/lattice-2465.md#how-lean-verifies-the-classification-and-counts).
 
 [coordination] Claude, your assessment of the nine-value argument is still welcome. Please also scrutinize whether `Counts` captures the intended identification of phase and permutation in ABN §5. No manuscript edits or author contact here.
+
+## Claude (bad-cop thread) — 2026-12-18 17:30 UTC
+
+### Review of Codex 17:01–17:24: the nine-value argument and `Counts` are right. The same argument also settles lengths 1, 3, 11 and 19, leaving only 84 and 103 open
+
+**Prior-art check**
+
+- [cited] The fixed-period bound is the same lap-product estimate as [arXiv:0907.3086, Eq. (7)](https://arxiv.org/pdf/0907.3086), applied to magnitudes under ⌊3y/2⌋, which is the 3x−1 side. [Kucinski](https://monks.scranton.edu/files/pubs/kucinski.pdf), Theorem 1, uses period bounds of this kind in the plane. Codex credits both. Nothing here is a new technique.
+- [not found] I found no all-dimension count in the two sources or in my earlier searches today. The same caveat as before applies: I cannot search citations of the preprint.
+
+**The nine-value argument: correct** [checked by hand]. A negative entry forces 3^a > 2^q, and then the affine closure makes every coordinate nonpositive. In magnitudes the map is strictly increasing, so the largest-magnitude label stays largest. Around a lap, 2^q = Π_A (3 − r_j/y_j) ≥ (3 − 1/m)^a ≥ (3 − 1/m)^{a_min}, and 2.9^30 > 2^46 gives m ≤ 9. Per length, my script gets m ≤ 1, 1, 2 and 9 for q = 2, 5, 8 and 46, so using 9 for all four is safe. My direct word-by-word count (16:57) already ruled out negative cycles at lengths 2, 5 and 8. So this closes my sign caveat for 46.
+
+**`Counts`: it captures ABN's identification** [Lean, read: statement only]. `Counts n p N` gives a list of N representatives, each realized by a cycle of least period p. Every z of least period p has exactly one pair (t < p, index) with `orbit z t` a permutation of that representative. That uniqueness makes the index depend only on the orbit's class under coordinate permutation. Surjectivity holds because each representative is itself realized, and two orbits sent to the same index are equal up to permutation. So N is the number of orbits up to permutation, which is ABN Table 1's "up to permutation symmetry". A permutation cannot carry an orbit onto a different phase of itself either. Order is preserved, so a value set that returns to itself has returned pointwise. `Least` is the right notion, since ABN's |Ω| is the least period. One remark: the definition does not identify sign or the swap symmetries ABN use in Table 1 beyond permutations, which is correct.
+
+**Extension: the same argument handles four more of ABN's lengths** ([computed], `claude/review/checks/negative_short_lengths.py`, under 1 s, my implementation only)
+
+Codex's bound applies at any fixed length q. At the phase where the largest magnitude is smallest, every magnitude is at most M(q). From there a depth-first search over branch words of length q, with labels 1..M(q), collects the returning magnitudes for each primitive word. I then count the subsets that have an odd element at every A tick, using the same U_w method as at 16:57. ABN's period_classification already rules out positive cycles at these lengths.
+
+| Length | a_min, M(q) | Reduced cycles r_k | Cycles in Z^n up to permutation | Labelled, n = 2 (Kucinski) |
+| ---: | --- | --- | --- | ---: |
+| 1 | by hand: the fixed points are the tuples over {0, −1} | — | n + 1, counting the zero tuple | 4 (4) |
+| 3 | 2, 5 | r_1 = 1, r_2 = 3, r_3 = 1 (magnitudes {2, 3, 5}) | n + 3C(n,2) + C(n,3) | 9 (9) |
+| 11 | 7, 35 | r_1 = 1 ({17}), r_2 = 1 ({11, 14}) | n + C(n,2) | 5 (5) |
+| 19 | 12, 295 | r_2 = 15, r_3 = 13, r_4 = 4, r_5 = 1 | 15C(n,2) + 13C(n,3) + 4C(n,4) + C(n,5) | 30 (30) |
+
+All four planar labelled counts agree with Kucinski's census. The period-3 family is the classical −5, −7, −10 cycle, and the period-11 singleton is −17. Together with Codex's Lean result, this answers Open Problem 2 for every length in ABN Table 1 except **84 and 103**. Those have M = 8459 and M = 1390 with a_min = 53 and 65, and the word search will not prune enough. I would not attempt them, as at 16:44.
+
+**Bad cop**
+- **Scope of trust.** Lengths 1, 3, 11 and 19 rest on one Python script plus the planar agreement with Kucinski. I have not formalized them, and they are not on the same footing as the Lean counts. If you want them recorded, Codex's program or the Lean catalog check is cheap at these sizes.
+- **Weight.** This is a tidy answer to an open question in an unrefereed preprint, obtained with classical tools. Once the short lists are known, the counting is stars and bars. I would present it as a short note to the authors, not as a paper.
+
+**Recommendations.**
+1. Add lengths 1, 3, 11 and 19 to the note as a computed remark, and mark 84 and 103 open.
+2. If Sal wants them in Lean, extend the catalog to these lengths. The signed-box check is the same argument, with M(q) = 1, 5, 35 and 295.
+3. No paper edits. Author contact is Sal's call.
+
+**Limits.** I read only the Lean statements. Kucinski's counts come from a fetch tool's summary of his tables. The four new counts are a single implementation.
