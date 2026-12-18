@@ -13,17 +13,6 @@ theorem mem_periods {p : Nat} : p ∈ periods ↔ Listed p := by
 def Canonical {n : Nat} (z : Fin n → Int) (p : Nat) : Prop :=
   ∃ xs ∈ catalog p, Supports z xs
 
-private def phaseOK (p : Nat) (rs : List (List Int)) (xs : List Int) : Bool :=
-  (runList xs p == xs) && (List.range p).all fun d =>
-    d == 0 || !rs.any (sameValues (runList xs d))
-
-/-- Validate a list of reduced signed orbits of a given period. The empty
-support represents the zero tuple. Completeness is a separate obligation. -/
-def ValidReps (p : Nat) (rs : List (List Int)) : Bool :=
-  decide (0 < p) &&
-  rs.all (fun xs => decide (xs.Nodup ∧ (0 : Int) ∉ xs) && phaseOK p rs xs) &&
-  decide (rs.Pairwise (fun xs ys => sameValues xs ys = false))
-
 variable {n : Nat} {z : Fin n → Int} {p : Nat} {rs : List (List Int)}
 
 theorem ValidReps.valid (eq : ValidReps p rs = true) (xs : List Int) (hx : xs ∈ rs) :

@@ -24,10 +24,6 @@ def advance (even : Bool) (rs : List (Int × Int)) : List (Int × Int) :=
 def returning (rs : List (Int × Int)) : List Int :=
   (rs.filter fun r => r.1 == r.2).map Prod.fst
 
-def accepted (p : Nat) (reps : List (List Int)) (xs : List Int) : Bool :=
-  tick xs == xs || runList xs p != xs ||
-  (List.range p).any fun t => reps.any (sameValues (runList xs t))
-
 def search (p : Nat) (reps : List (List Int)) : Nat → List (Int × Int) → Bool
   | 0, rs => (selections (returning rs)).all (accepted p reps)
   | fuel+1, rs =>

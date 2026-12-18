@@ -1,4 +1,5 @@
 import LatticeReplayTargets
+import LatticeReplayQueue
 import LatticeExtraCatalog
 
 namespace Lattice2465.Replay
@@ -16,8 +17,11 @@ example : Counts 5 19 301 := certify19 short19 5
 -- Both implementations of the partition must cover the same catalog.
 example : verify control11 .job = true := by native_decide
 example : verify control19 .job = true := by native_decide
+example : queued control11 (.split .job .seal) = true := by native_decide
+example : queued control19 (partition 8) = true := by native_decide
 -- Pending job, unjustified early stop, omitted orbit, duplicate phase.
 example : verify control11 (.split .hole .seal) = false := by native_decide
+example : queued control11 (.split .hole .seal) = false := by native_decide
 example : verify control11 (.split .seal .job) = false := by native_decide
 example : verify { control11 with reps := [[-136]] } .job = false := by native_decide
 example : verify { control11 with reps := [-17] :: control11.reps } .job = false :=
@@ -31,6 +35,7 @@ example : covers 65 [⟨-1, -1, 2^64-1, true⟩, ⟨-2, -2, 2^64, true⟩] = tru
 #print axioms longOdd
 #print axioms longStart
 #print axioms counts
+#print axioms queued_eq
 #print axioms certify11
 #print axioms certify19
 #print axioms certify84

@@ -1,4 +1,5 @@
 import LatticeReplayWitness
+import LatticeNegativeSearch
 import LatticeLongCuts
 import LatticeCounts
 

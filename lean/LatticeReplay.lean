@@ -1,5 +1,4 @@
-import LatticeNegativeSearch
-import LatticeCanonical
+import LatticeReduced
 
 /-!
 # Independent replay of a signed fixed-period catalog
@@ -43,15 +42,38 @@ def initial (m : Nat) : List Label :=
     let x := -((j : Int)+1)
     ⟨x, x, 0, true⟩
 
+/-- Evaluate the two constant thresholds without taking powers for
+every odd row. For other parameters use the original inequality. -/
+def oddOK (a p y : Nat) : Bool :=
+  if a == 53 && p == 84 then decide (160 ≤ y)
+  else if a == 65 && p == 103 then decide (22 ≤ y)
+  else decide (3^(a-1) ≤ (3^a - 2^p) * y)
+
+theorem oddOK_iff (a p y : Nat) :
+    oddOK a p y = true ↔ 3^(a-1) ≤ (3^a - 2^p) * y := by
+  unfold oddOK
+  split
+  · next h =>
+    simp at h
+    obtain ⟨rfl, rfl⟩ := h
+    simp only [decide_eq_true_eq, Nat.reduceSub, Nat.reducePow]
+    omega
+  split
+  · next h =>
+    simp at h
+    obtain ⟨rfl, rfl⟩ := h
+    simp only [decide_eq_true_eq, Nat.reduceSub, Nat.reducePow]
+    omega
+  simp
+
 def keep (c : Config) (even : Bool) (r : Label) : Bool :=
-  r.value % 2 == 0 ||
-    (!even && decide (3^(c.a-1) ≤ (3^c.a - 2^c.p) * r.value.natAbs))
+  r.value % 2 == 0 || (!even && oddOK c.a c.p r.value.natAbs)
 
 def move (c : Config) (t b : Nat) (even : Bool) (r : Label) : Label :=
   let v := branchVal even r.value
   let bits := if even then r.bits else r.bits*2 + (r.value % 2).toNat
   let eligible := r.eligible && decide
-    (v.natAbs ^ c.a * 2^(c.a*t) ≤ r.origin.natAbs ^ c.a * 2^(c.p*b))
+    ((v.natAbs ^ c.a <<< (c.a*t)) ≤ (r.origin.natAbs ^ c.a <<< (c.p*b)))
   ⟨r.origin, v, bits, eligible⟩
 
 def top : List Label → Nat

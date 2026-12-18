@@ -64,14 +64,14 @@ private theorem moved_tracks (h : Ready c z j) (rep : Tracks z j t rs) :
       cases eq : allEven (orbit z t) with
       | false => rfl
       | true => exact False.elim (e ((of_decide_eq_true eq) i))
-    simp [act, h.odd t i (by omega)]
+    simp [act, oddOK_iff, h.odd t i (by omega)]
   have step : branchVal (allEven (orbit z t)) r.value = orbit z (t+1) i := by
     rw [v, orbit, C, branchVal]
     split <;> rfl
   refine ⟨_, List.mem_map.mpr ⟨r, List.mem_filter.mpr ⟨mem, kept⟩, rfl⟩, orig, step, ?_, ?_⟩
   · simp only [move, mask, v, history]
   · rintro rfl
-    simp [move, possible rfl, step, orig, h.height]
+    simp [move, possible rfl, step, orig, Nat.shiftLeft_eq, h.height]
 
 theorem advance_tracks (h : Ready c z j) (rep : Tracks z j t rs) :
     Tracks z j (t+1)

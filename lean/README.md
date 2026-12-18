@@ -7,15 +7,19 @@
 | [LatticeLongHeight.lean](LatticeLongHeight.lean) | Selects the active end of a maximizing plateau of the largest coordinate’s normalized height. |
 | [LatticeLongCuts.lean](LatticeLongCuts.lean) | Justifies the starting magnitude bound and rejection of small odd coordinates by integer inequalities. |
 | [LatticeReplay.lean](LatticeReplay.lean) | Executable search and split tree for independently checking a proposed catalog. |
+| [LatticeReplayQueue.lean](LatticeReplayQueue.lean) | Proves that scheduling the same partition with a single queue of independent jobs gives the same result. |
 | [LatticeReplayRows.lean](LatticeReplayRows.lean) | Proves the row filters and maximum test preserve every coordinate of an actual orbit. |
 | [LatticeReplayWitness.lean](LatticeReplayWitness.lean) | Shows all active ticks keep a surviving witness and that the remaining tick budget suffices. |
 | [LatticeReplaySound.lean](LatticeReplaySound.lean) | Proves a successful independent replay gives the signed count, assuming the active count and the numerical inequalities. |
 | [LatticeReplayTargets.lean](LatticeReplayTargets.lean) | Specializes the count theorem to 11, 19, 84 and 103 with fixed bounds. |
 | [LatticeReplayChecks.lean](LatticeReplayChecks.lean) | Replays short controls, rejects missing work, incomplete and duplicate catalogs, and tests the 65th witness. |
+| [LatticeReplay84.lean](LatticeReplay84.lean) | Checks the five period-84 pairs by exhaustive replay. This is the expensive part of `--long both`. |
 | [LatticeReplay103.lean](LatticeReplay103.lean) | Proves the signed count at 103 from a fresh exact search. Run `python3 -B paper/check-lattice-2465.py --only classification --long 103`. |
+| [LatticeTable.lean](LatticeTable.lean) | Assembles all ten signed counting formulas in `table_counts`. [Full build and trust boundary](../notes/lattice-2465.md#independent-verification-of-the-long-periods). |
 | [LatticeClassification.lean](LatticeClassification.lean) | Public theorems for the four period and frequency pairs, the nonnegative gap 47–148 and the signed counts. [Proof and trust boundary](../notes/lattice-2465.md#how-lean-verifies-the-classification-and-counts). |
 | [LatticePeriodBase.lean](LatticePeriodBase.lean) | Defines least period, the four lengths and the set of distinct nonzero coordinates. |
 | [LatticeOrbit.lean](LatticeOrbit.lean) | Proves that every phase of a cycle has the same return times. |
+| [LatticeReduced.lean](LatticeReduced.lean) | Shared executable definitions of a signed tick, support comparison, subset selection and representative validation. |
 | [LatticeCatalog.lean](LatticeCatalog.lean) | Lists 26 candidate supports and defines a stronger search that checks every compatible subset at a proposed stop. |
 | [LatticeSupports.lean](LatticeSupports.lean) | Proves that the signed tuple and its support have the same branch decisions and returns. |
 | [LatticeCanonical.lean](LatticeCanonical.lean) | Checks that all 26 supports return at their stated lengths and meet no listed phase earlier. |

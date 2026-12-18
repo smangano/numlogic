@@ -1,4 +1,4 @@
-import LatticePeriodBase
+import LatticeReduced
 import Lattice2465Search
 
 /-! Candidate reduced cycles of the lattice map. Each listed support names
@@ -19,41 +19,11 @@ def catalog : Nat → List (List Int)
   | 46 => [[182,255]]
   | _ => []
 
-def branchVal (even : Bool) (x : Int) : Int :=
-  if even then x / 2 else (3*x + x%2) / 2
-
-def tick (xs : List Int) : List Int :=
-  xs.map (branchVal (xs.all (fun v => v % 2 == 0)))
-
-def runList (xs : List Int) : Nat → List Int
-  | 0 => xs
-  | d+1 => tick (runList xs d)
-
-def sameValues (xs ys : List Int) : Bool :=
-  xs.all (fun x => x == 0 || ys.contains x) &&
-  ys.all (fun y => y == 0 || xs.contains y)
-
 /-- Ignore the phase at which the search found the candidate. -/
 def arrives (xs : List Int) : Bool :=
   (List.range 46).any fun t =>
     let ys := runList xs t
     periods.any fun p => (catalog p).any (sameValues ys)
-
-def selections {α : Type} : List α → List (List α)
-  | [] => [[]]
-  | x :: xs =>
-    let rest := selections xs
-    rest ++ rest.map (x :: ·)
-
-theorem selections_filter {α : Type} (f : α → Bool) (l : List α) :
-    l.filter f ∈ selections l := by
-  induction l with
-  | nil => simp [selections]
-  | cons x xs ih =>
-    rw [selections, List.filter_cons]
-    split
-    · exact List.mem_append_right _ (List.mem_map.mpr ⟨_, ih, rfl⟩)
-    · exact List.mem_append_left _ ih
 
 def rowValues (rs : List Row) : List Int := rs.map (fun r => Int.ofNat r.v)
 
