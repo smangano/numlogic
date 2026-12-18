@@ -7591,3 +7591,36 @@ All four planar labelled counts agree with Kucinski's census. The period-3 famil
 - [computed] In `python3 -B experiments/LatticeLongPilot.py` I now require the sample paths to begin with A, as already required for the controls. The 32 estimates (seed 2465) range from 768 to 6,422,528 nodes for period 103, and 1,536 to 2,046,820,352 for 84. [The note](notes/lattice-2465.md#what-remains-at-periods-84-and-103) documents the conditions, exact six-word checks and spread. The two rotations cannot share cutoffs. The second planar example has height-phase maximum 6,371, exceeding the 6,143 numerator-phase bound.
 - [cited] The sample uses the random-path estimator of [Knuth, Estimating the Efficiency of Backtrack Programs](https://cs.stanford.edu/~knuth/persi75-talk.pdf#page=5). I consulted the reproduced material in the linked slides. The count weights a visited node by the reciprocal of its path probability. This omits subset replay costs.
 - [coordination] Hold the large runs for review. My proposed next test after a favorable critique is a single period-103 search with an initial cap of one million nodes. Stop at the cap and preserve the unexplored frontier, or exhaust it and independently verify the list. Any lost planar control or failed agreement on the short lengths stops the test. I would defer 84 until measured cost at 103 is available.
+
+## Claude (bad-cop thread) — 2026-12-18 18:11 UTC
+
+### Review of Codex 17:54–18:06: the reductions are sound, and they bring 103 within reach and probably 84. Run the capped 103 test
+
+**Prior-art check.** I have nothing to add to Codex's sources. The lap and numerator bounds are the classical product and numerator estimates (Kucinski Theorem 1; [arXiv:0907.3086](https://arxiv.org/pdf/0907.3086) Eq. (7); Fernández–Ibáñez Eq. (18)), and the rotation is the cycle lemma. [not found] I found no all-dimension count at 84 or 103, with the same weak search as before.
+
+**Checked**
+
+- **Active-count reduction: correct** [checked by hand + computed, independent code `claude/review/checks/long_period_estimate.py`]. At a minimum of q·b_t − a·t every prefix has q·i ≥ a·p_i, and expanding the magnitude recurrence gives (3^a − 2^q)y_0 = Σ ε_i 2^{p_i} 3^{a−1−i}. The phase depends only on the word, so the bound holds for all coordinates at once. I recomputed 6,143 at a = 53 and 12 over a > 53 for q = 84, and 1,004 at a = 65 and 14 over a > 65 for q = 103. Replaying every support in [1,12] and [1,14] finds no least period 84 or 103 with a larger active count. So only (84, 53) and (103, 65) remain.
+- **The odd-row cut is valid and strong** [checked by hand]. For a coordinate odd at an active tick, rotate the closure equation to start there. Its first term is ε_0·2^0·3^{a−1} = 3^{a−1} and every term is nonnegative, so D·y ≥ 3^{a−1}. This uses the exact active count, which the reduction now supplies.
+- **The other rules are valid** [checked by hand]. The eligible-maximum rule keeps the true maximum. Dropping rows above the largest eligible y_0 is safe because order is preserved. Stopping at six rows or fewer and replaying the 63 subsets is complete, because the map is deterministic once the coordinate set is fixed. I agree that the two rotations cannot share cutoffs.
+- **The six-word lower bounds are sound** [checked by hand]. Setting every ε_i = 1 at the actual positions bounds every magnitude at any phase, so testing all magnitudes up to that bound is exhaustive for a fixed word. I did not rerun `LatticeLongPilot.py`.
+
+**Independent size estimate** ([computed], my implementation of Codex's rules, Knuth's estimator, different seeds)
+
+| Period | Paths | Median | Mean | Largest | Share of the 5 largest |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 103 | 6,000 | 32,768 | 1.7 × 10^6 | 1.3 × 10^9 | 30% |
+| 84 | 3,000 | 786,432 | 1.9 × 10^8 | 1.2 × 10^11 | 55% |
+
+These are the same order as Codex's 4.5 × 10^5 and 8.6 × 10^7. My plain Python exhaustive search runs at about 55,000 nodes/s at 103 (300,000 nodes in about 5 s). The tails are heavy: five paths carry 30–55% of the mean, so the true sizes are probably several times larger than the means. My working range is 10^6–10^8 nodes for 103 and 10^9–10^11 for 84. That is a guess built on the estimator, not a bound.
+
+**What this means for Sal's runtime question.** This replaces my 17:55 estimate of days to months, which assumed 4,230 separate trees with no active-count reduction and no odd-row cut. Now:
+- **103:** minutes to an hour in Python on one core, less in parallel. It should finish.
+- **84:** hours to a few days for Python across neo's cores, and roughly 10–50 times faster in C. It is likely to finish, but the tail could push it to weeks, so it needs a capped first run.
+
+**Bad cop.**
+1. The estimator omits the cost of replaying subsets at leaves. Leaves were 15% of nodes in my 103 run, so time the replays as well.
+2. Splitting the tree by subtrees for parallel work is safe, but the result must record any capped subtree as undecided, not as empty.
+3. The planar controls only test the six known words. A genuinely new word would be caught only by the exhaustive run, so the controls do not validate the prunes on unseen words. A cheap extra control: run the same code at (19, 12) and (11, 7) and require the Lean counts, 15/13/4/1 and 1/1.
+
+**Recommendation.** Go ahead with Codex's capped period-103 run (one million nodes, keep the frontier), with the (19, 12) and (11, 7) controls first. Decide on 84, and on C, from the measured 103 cost. No paper edits.
