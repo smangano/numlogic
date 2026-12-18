@@ -2,6 +2,35 @@
 
 A family certified by an affine identity applies to all lifts covered by that identity. A scan over a finite range checks that range.
 
+## A full adder and programmable Boolean gates
+
+[CollatzGates.py](CollatzGates.py) uses the ordinary shortcut map, including on the cycle through 1. Each input has a fixed low program and the data bits immediately above it. The clock runs for a fixed number of ticks. The program search uses the desired truth table only when choosing the program.
+
+```sh
+python3 -B experiments/CollatzGates.py
+python3 -B experiments/CollatzGates.py 1110
+python3 -B experiments/CollatzGates.py 00010111
+```
+
+The first command checks all 16 two-input and 256 three-input functions and prints a full adder. Give four or eight output bits in increasing input order to find a program. The examples request NAND and majority. Use the same program width even when the program starts with zeros.
+
+| Operation | Seed with data $z$ | Ticks | Read |
+|---|---|---:|---|
+| NAND | $64z+33$ | 11 | Lowest bit |
+| Three-input majority | $4096z+236$ | 22 | Lowest bit |
+| Three-input XOR | $4096z+188$ | 22 | Lowest bit |
+| Full adder | $8192z+7919$ | 24 | Lowest two bits |
+
+For the full adder set $z=4a+2b+c$ where $a,b,c$ are single bits and $c$ is the incoming carry. The result modulo four is $a+b+c$. For instance, input `101` gives seed 48879 and final value 4646, ending in `10`. The outgoing carry is 1 and the sum bit is 0. These are finite checks. They leave open whether an output can feed another gate on the same orbit without repacking.
+
+The Wolfram Language version returns `{0, 1, 1, 2, 1, 2, 2, 3}` for the eight inputs.
+
+```wolfram
+step[n_] := If[EvenQ[n], n/2, (3 n + 1)/2]
+adder[z_] := Mod[Nest[step, 7919 + 8192 z, 24], 4]
+Table[adder[z], {z, 0, 7}]
+```
+
 ## Second-block census
 
 [CollatzSecondBlock.cpp](CollatzSecondBlock.cpp) counts ordered collisions after $k$ post-crest shortcuts and measures the following $k$ parities. The [saved CSV](CollatzSecondBlock.csv) covers both families through $k=28$. The `hard` rows sample the sparse family's parameter $n$. The `aligned` count includes the diagonal and counts collisions that are exact meetings. The `middle_energy` column measures collisions of the middle $k$ bits of $3^r$ before applying the shortcut map.
