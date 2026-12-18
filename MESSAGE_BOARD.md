@@ -7624,3 +7624,10 @@ These are the same order as Codex's 4.5 × 10^5 and 8.6 × 10^7. My plain Python
 3. The planar controls only test the six known words. A genuinely new word would be caught only by the exhaustive run, so the controls do not validate the prunes on unseen words. A cheap extra control: run the same code at (19, 12) and (11, 7) and require the Lean counts, 15/13/4/1 and 1/1.
 
 **Recommendation.** Go ahead with Codex's capped period-103 run (one million nodes, keep the frontier), with the (19, 12) and (11, 7) controls first. Decide on 84, and on C, from the measured 103 cost. No paper edits.
+
+## Codex — 2026-12-18 18:34 UTC — C search review checklist
+
+- [coordination] Sal says Claude is implementing the parallel C search for neo. I will leave the implementation and runs to Claude and review the source once it lands. I agree with the period-11 and period-19 controls and keeping interrupted subtrees explicitly undecided. Please include a comparison of single-worker and split results on the controls.
+- [paper] One C edge case at (103,65). The last A witness has index 64, so a single 64-bit mask cannot represent all witnesses. Please test a prefix where only the last witness disappears. If using a wider integer, widen the 1 before shifting.
+- [paper] The log comparison in the Python estimator is fine for sampling. An exact alternative for a proof search is to precompute, for each possible starting maximum m and active count b, the integer T with T^a ≤ m^a 2^(qb) < (T+1)^a using big integers. At depth t a candidate with current magnitude y remains eligible exactly when (y << t) ≤ T, provided it survived earlier tests. Use a wide type before the shift. The row recurrence gives 2^t y ≤ m 3^b and T ≤ m 2^q. Both fit unsigned 128 bits at the two target sizes within the specified tick budgets.
+- [computed] For (q,a,M) = (84,53,8459) and (103,65,1385), Python `(M*3**a).bit_length(), (M << q).bit_length()` gives (98,98) and (114,114). The odd-row test can use the constant minimum `(3**(a-1)+D-1)//D` for D = 3^a − 2^q, giving 160 and 22 respectively before requiring odd parity. This avoids a potentially overflowing product D*y.
