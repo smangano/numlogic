@@ -1,4 +1,4 @@
-"""Clean build, full Lean evaluation and axiom audit for ABN Open Problem 1.
+"""Clean build, exhaustive evaluations and axiom audit for lattice cycles.
 
 Run from any directory with Python 3.10+ and the pinned Lean toolchain.
 The only input to the exhaustive evaluation is the Lean source.
@@ -12,15 +12,30 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean"
-MODULES = ["Lattice2465" + s for s in (
-    "Base", "Integer", "Repeat", "Phase", "Search", "Masks", "Sound", "Eval", "", "Checks"
+COMMON = ["Lattice2465" + s for s in (
+    "Base", "Integer", "Repeat", "Phase", "Search", "Masks", "Sound"
+)]
+EXCLUSION = ["Lattice2465Eval", "Lattice2465", "Lattice2465Checks"]
+CLASSIFICATION = ["Lattice" + s for s in (
+    "PeriodBase", "Orbit", "Catalog", "Supports", "Canonical", "Reach", "Periods",
+    "Negative", "Signed", "Multiplicity", "Counts", "CatalogEval", "Classification",
+    "ClassChecks",
 )]
 
 
-def audit(report):
+def audit(report, classification):
     standard = {"propext", "Classical.choice", "Quot.sound"}
     evaluation = {"exhaustive._native.native_decide.ax_1_1"}
+    catalog = {"classExhaustive._native.native_decide.ax_1_1"}
     expected = {
+        "listedNonneg": standard,
+        "classification_of_sweep": standard,
+        "formulas_of_sweep": standard,
+        "classExhaustive": {"propext"} | catalog,
+        "period_classification": standard | catalog,
+        "period_gap": standard | catalog,
+        "signed_counts": standard | catalog,
+    } if classification else {
         "exclusion_of_sweep": standard,
         "exhaustive": {"propext"} | evaluation,
         "no_24_65": standard | evaluation,
@@ -35,13 +50,20 @@ def audit(report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, default=8, help="Lean worker threads")
+    parser.add_argument("--only", choices=["exclusion", "classification"],
+                        help="build just one of the two independent evaluations")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be positive")
     prefix = subprocess.check_output(["lean", "--print-prefix"], cwd=LEAN, text=True).strip()
+    modules = COMMON.copy()
+    if args.only != "classification":
+        modules.extend(EXCLUSION)
+    if args.only != "exclusion":
+        modules.extend(CLASSIFICATION)
     with tempfile.TemporaryDirectory(prefix="lattice-2465-") as out:
         env = dict(os.environ, LEAN_PATH=out)
-        for name in MODULES:
+        for name in modules:
             print(f"Checking {name}", flush=True)
             cmd = ["lean", f"-j{args.jobs}", "-s65536", "-DwarningAsError=true",
                    "-o", str(Path(out) / f"{name}.olean"), f"{name}.lean"]
@@ -50,14 +72,14 @@ def main():
             if result.stdout:
                 print(result.stdout, end="", flush=True)
             result.check_returncode()
-            if name == "Lattice2465Checks":
-                audit(result.stdout)
+            if name in ("Lattice2465Checks", "LatticeClassChecks"):
+                audit(result.stdout, name == "LatticeClassChecks")
         # Replay declarations from the new object files. Like the kernel,
         # leanchecker accepts the native decision axiom. The clean build above
         # actually ran the computation that produced it.
         checker = Path(prefix) / "bin" / "leanchecker"
-        subprocess.run([checker, "-v", *MODULES], cwd=LEAN, env=env, check=True)
-    print("All roots passed. The only extra axiom is the native evaluation of sweep.")
+        subprocess.run([checker, "-v", *modules], cwd=LEAN, env=env, check=True)
+    print("All roots passed. Each final result uses only its own native sweep and standard axioms.")
 
 
 if __name__ == "__main__":

@@ -1,11 +1,12 @@
 import Lattice2465Repeat
+import Lattice2465Integer
 
 /-!
-# Choosing a phase of a 24/65 cycle
+# Choosing a phase of a cycle with all-even fraction at least 24/65
 
 Compare the positive rational heights `x(t)^41 * 2^(41*t) / 2^(65*a(t))`
-by cross multiplication. Their periodicity allows us to minimize over just
-one period, even though the period itself has no supplied bound.
+by cross multiplication. Heights do not decrease over a full period, so
+it suffices to minimize over one lap of the cycle.
 -/
 
 namespace Lattice2465
@@ -93,12 +94,12 @@ private theorem minInitial (c : Cycle n) (k : Nat) :
         exact Nat.le_refl _
       exact chain h (hs t (by omega))
 
-private theorem sameHeight (c : Cycle n) (t : Nat) :
+private theorem lapHeight (c : Cycle n) (t : Nat) :
     below c t (t + c.period) := by
   unfold below num den
-  rw [periodicX, period_add, Nat.mul_add, Nat.mul_add, c.ratio,
-    Nat.pow_add, Nat.pow_add]
-  exact Nat.le_of_eq (by ac_rfl)
+  rw [periodicX, period_add, Nat.mul_add, Nat.mul_add, Nat.pow_add, Nat.pow_add]
+  have h := Nat.pow_le_pow_right (by decide : 0 < 2) c.ratio
+  exact Nat.le_trans (Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ h)) (Nat.le_of_eq (by ac_rfl))
 
 private theorem minAll (c : Cycle n) : ∃ s, ∀ t, below c s t := by
   obtain ⟨s, hs⟩ := minInitial c c.period
@@ -108,7 +109,7 @@ private theorem minAll (c : Cycle n) : ∃ s, ∀ t, below c s t := by
     by_cases ht : t ≤ c.period
     · exact hs t ht
     have h := c.pos
-    have step := chain (ih (t-c.period) (by omega)) (sameHeight c (t-c.period))
+    have step := chain (ih (t-c.period) (by omega)) (lapHeight c (t-c.period))
     rw [Nat.sub_add_cancel (by omega : c.period ≤ t)] at step
     exact step
 
@@ -184,18 +185,36 @@ private theorem cutoff (m : Nat) (h : m^41 * 2^65 ≤ ((3*m+1)/2 * 2)^41) :
   have opp := Nat.mul_le_mul_right (1193^41) h
   exact False.elim ((Nat.not_le_of_lt lt) (Nat.le_trans (Nat.le_of_eq (by ac_rfl)) opp))
 
-/-- Every cycle with the target fraction has a phase starting with an A tick,
-bounded maximum and the height inequality at every prefix. -/
-theorem choosePhase (c : Cycle n) : ∃ d : Cycle n, Good d := by
+/-- At the chosen phase the first tick is A, the maximum is bounded,
+and each prefix satisfies the height inequality. -/
+private theorem goodRotation (c : Cycle n) : ∃ s, Good (rotate c s) := by
   obtain ⟨s, first, low⟩ := minActive c
   let d := rotate c s
   have active : d.active 0 = true := first
-  refine ⟨d, active, ?_, prefixAt c s low⟩
+  refine ⟨s, active, ?_, prefixAt c s low⟩
   apply cutoff
   rw [Nat.mul_pow _ 2]
   have h : d.x 0 ^ 41 * 2 ^ (65 * d.a (0+1)) ≤ d.x (0+1) ^ 41 * 2 ^ (41 * (0+1)) :=
     prefixAt c s low (0+1)
   rw [d.count, d.count0, d.maxstep, active] at h
   exact h
+
+/-- At the boundary the full-period count identity survives rotation. -/
+theorem choosePhase (c : Cycle n) (ratio : ExactRatio c) :
+    ∃ d : Cycle n, Good d ∧ ExactRatio d := by
+  obtain ⟨s, good⟩ := goodRotation c
+  refine ⟨rotate c s, good, ?_⟩
+  change 65 * (c.a (s + c.period) - c.a s) = 41 * c.period
+  rw [period_add, Nat.add_sub_cancel_left]
+  exact ratio
+
+/-- Every nonzero periodic integer tuple with all-even frequency at least
+24/65 has a suitable starting phase. All original coordinates are retained. -/
+theorem highPhase (z : Fin n → Int) (p : Nat) (hp : 0 < p)
+    (closed : orbit z p = z) (ratio : 24*p ≤ 65*evenCount z p) (nz : ∃ i, z i ≠ 0) :
+    ∃ (c : Cycle n) (s : Nat), Good c ∧ ∀ t i, (c.v t i : Int) = orbit z (s+t) i := by
+  obtain ⟨c, _, _, agrees⟩ := highReduction z p hp closed ratio (.inl nz)
+  obtain ⟨s, good⟩ := goodRotation c
+  exact ⟨rotate c s, s, good, fun t => agrees (s+t)⟩
 
 end Lattice2465

@@ -1,0 +1,82 @@
+import LatticeSupports
+import LatticeOrbit
+
+/-! Verify candidate supports independently of the large completeness check.
+A catalog lists one phase per orbit. No intermediate phase in a lap may
+realize any of the catalog entries at the same period. -/
+
+namespace Lattice2465
+
+theorem mem_periods {p : Nat} : p ∈ periods ↔ Listed p := by
+  simp [periods, Listed]
+
+def Canonical {n : Nat} (z : Fin n → Int) (p : Nat) : Prop :=
+  ∃ xs ∈ catalog p, Supports z xs
+
+private def phaseOK (p : Nat) (xs : List Int) : Bool :=
+  (runList xs p == xs) && (List.range p).all fun d =>
+    d == 0 || !(catalog p).any (sameValues (runList xs d))
+
+private def valid (p : Nat) : Bool :=
+  (catalog p).all (fun xs => decide (xs.Nodup ∧ (0 : Int) ∉ xs) && phaseOK p xs) &&
+  decide ((catalog p).Pairwise (fun xs ys => sameValues xs ys = false))
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 3000000 in
+private theorem verified : periods.all valid = true := by decide +kernel
+
+variable {n : Nat} {z : Fin n → Int} {p : Nat}
+
+private theorem ok (hp : Listed p) : valid p = true :=
+  List.all_eq_true.mp verified p (mem_periods.mpr hp)
+
+theorem catalog_valid (hp : Listed p) (xs : List Int) (hx : xs ∈ catalog p) :
+    xs.Nodup ∧ (0 : Int) ∉ xs := by
+  have eq := ok hp
+  simp only [valid, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq] at eq
+  exact (eq.1 xs hx).1
+
+theorem catalog_distinct (hp : Listed p) :
+    (catalog p).Pairwise (fun xs ys => ¬ ∀ x, x ∈ xs ↔ x ∈ ys) := by
+  have eq := ok hp
+  simp only [valid, Bool.and_eq_true, decide_eq_true_eq] at eq
+  apply eq.2.imp
+  intro xs ys h e
+  have yes : sameValues xs ys = true := same_iff.mpr (fun v _ => e v)
+  simp [h] at yes
+
+theorem Listed.one_lt (hp : Listed p) : 1 < p := by unfold Listed at hp; omega
+
+/-- A catalog entry certifies return and cannot meet any catalog entry
+for this period strictly inside the lap. -/
+theorem Canonical.lap (hz : Canonical z p) (hp : Listed p) :
+    orbit z p = z ∧ ∀ d, 0 < d → d < p → ¬ Canonical (orbit z d) p := by
+  obtain ⟨xs, mem, h⟩ := hz
+  have eq := ok hp
+  simp only [valid, Bool.and_eq_true, List.all_eq_true] at eq
+  have test := (eq.1 xs mem).2
+  simp only [phaseOK, Bool.and_eq_true, List.all_eq_true, Bool.or_eq_true, beq_iff_eq,
+    Bool.not_eq_true'] at test
+  refine ⟨(h.returns p).mpr test.1, ?_⟩
+  rintro d hd lt ⟨ys, memy, hy⟩
+  have no := (test.2 d (List.mem_range.mpr lt)).resolve_left (Nat.ne_of_gt hd)
+  have yes : (catalog p).any (sameValues (runList xs d)) = true :=
+    List.any_eq_true.mpr ⟨ys, memy, (h.run d).swap.mpr hy⟩
+  simp [yes] at no
+
+theorem Canonical.least (hz : Canonical z p) (hp : Listed p) : Least z p := by
+  have h := hz.lap hp
+  refine ⟨Nat.lt_trans (by decide : 0 < 1) hp.one_lt, h.1, ?_⟩
+  intro d hd lt ret
+  exact h.2 d hd lt (ret.symm ▸ hz)
+
+theorem Canonical.uniquePhase (hz : Canonical z p) (hp : Listed p)
+    (t : Nat) (ht : Canonical (orbit z t) p) : orbit z t = z := by
+  have h := hz.lap hp
+  have lt := Nat.mod_lt t (hz.least hp).1
+  rw [← cycle_mod h.1 t] at ht ⊢
+  by_cases e : t%p = 0
+  · rw [e]; rfl
+  · exact False.elim (h.2 (t%p) (by omega) lt ht)
+
+end Lattice2465

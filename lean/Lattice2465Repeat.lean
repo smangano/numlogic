@@ -52,12 +52,13 @@ private theorem shift_mul (c : Cycle n) {s t : Nat} (h : c.v s = c.v t) (k u : N
 
 /-- A repeat forces the prescribed ratio even if it starts at a later phase.
 Set k to the cycle period, so that k*s and k*t are whole numbers of periods. -/
-theorem repeat_ratio (c : Cycle n) {s t : Nat} (h : c.v s = c.v t) :
+theorem repeat_ratio (c : Cycle n) (ratio : ExactRatio c) {s t : Nat} (h : c.v s = c.v t) :
     65 * c.a t + 41 * s = 65 * c.a s + 41 * t := by
+  unfold ExactRatio at ratio
   have e := shift_mul c h c.period 0
   rw [Nat.add_zero, Nat.add_zero, period_mul, period_mul] at e
   have scaled := congrArg (65 * ·) e
-  simp only [Nat.mul_add, ← Nat.mul_assoc, c.ratio] at scaled
+  simp only [Nat.mul_add, ← Nat.mul_assoc, ratio] at scaled
   apply Nat.eq_of_mul_eq_mul_left c.pos
   simp only [Nat.mul_add, ← Nat.mul_assoc, Nat.mul_comm c.period 65, Nat.mul_comm c.period 41]
   omega

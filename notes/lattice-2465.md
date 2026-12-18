@@ -1,6 +1,6 @@
 # No lattice Collatz cycle has all-even fraction 24/65
 
-**Computer-assisted result, 18 December 2026.** For the map $C_n$ of [Albertin, Bradshaw and Nguyen, §5, Open Problem 1, p. 14][ABN], no cycle in $\mathbb Z^n$ has exactly $24/65$ of its ticks all-even, for any positive finite $n$ or any period. The proof combines the reduction below with an [exhaustive integer check](../experiments/LatticeAllDimensions.py). A [second implementation](../claude/review/checks/h_tree_pilot.py) agrees for every starting maximum. The [Lean proof](#lean-verification) independently verifies the reduction and evaluates a third search using `native_decide`. External peer review remains outstanding.
+**Computer-assisted result, 18 December 2026.** For the map $C_n$ of [Albertin, Bradshaw and Nguyen, §5, Open Problem 1, p. 14][ABN], no cycle in $\mathbb Z^n$ has exactly $24/65$ of its ticks all-even, for any positive finite $n$ or any period. The proof combines the reduction below with an [exhaustive integer check](../experiments/LatticeAllDimensions.py). A [second implementation](../claude/review/checks/h_tree_pilot.py) agrees for every starting maximum. The [Lean proof](#lean-verification) independently verifies the reduction and evaluates a third search using `native_decide`. The [classification and counting results](#periods-and-counts-in-every-dimension) below use a separate Lean sweep. External peer review remains outstanding.
 
 [ABN, Proposition 8, pp. 9–10](https://www.researchgate.net/profile/Zachary-Bradshaw-2/publication/391700765_On_a_Lattice_Collatz_Function_with_Nontrivial_Cycles/links/6823571d8a76251f22e16363/On-a-Lattice-Collatz-Function-with-Nontrivial-Cycles.pdf#page=9) already gives the numerical cutoff $m'<1193$ for a least odd coordinate in the plane. Our proof applies the product bound to the **maximum** at a chosen phase, keeps the height inequality for every subsequent prefix, and checks all dimensions together. See also [the scalar cycle estimate, Eq. (7)](https://arxiv.org/pdf/0907.3086#page=2).
 
@@ -141,14 +141,14 @@ With the pinned Lean 4.29 toolchain and Python 3.10 or later, run
 python3 -B paper/check-lattice-2465.py --jobs 8
 ~~~
 
-The [build script](../paper/check-lattice-2465.py) compiles all ten modules in a fresh temporary directory, checks the reported axioms and runs Lean's declaration replay tool. It does not read the CSV or either Python search program. The [kernel tests](../lean/Lattice2465Checks.lean) include a mixed-sign step, the $3/8$ control, loss of an odd witness, failure with one step too little, success with enough fuel and a complete search at maximum 3.
+The [build script](../paper/check-lattice-2465.py) compiles both proof families in a fresh temporary directory, checks the reported axioms and runs Lean's declaration replay tool. It does not read the CSV or either Python search program. Use `--only exclusion` to run just the original proof. The [kernel tests](../lean/Lattice2465Checks.lean) include a mixed-sign step, the $3/8$ control, loss of an odd witness, failure with one step too little, success with enough fuel and a complete search at maximum 3.
 
 * The kernel checks `exclusion_of_sweep` with only `propext`, `Classical.choice` and `Quot.sound`. Its sole computational hypothesis is `sweep = true`.
 * [The full evaluation](../lean/Lattice2465Eval.lean) establishes that hypothesis with `native_decide`. The final theorem therefore also depends on the generated axiom `Lattice2465.exhaustive._native.native_decide.ax_1_1`, whose type is `decide (Lattice2465.sweep = true) = true`. This step trusts the Lean compiler and runtime, including parallel evaluation via `Task.spawn` and the exact large-integer operations used for powers and shifts (GMP on the verification machine). Declaration replay accepts that axiom. It does not independently recompute the entire search inside the kernel.
 
 ## Periods and counts in every dimension
 
-**Status.** These consequences use a written argument and exact Python computations. Only the preceding $24/65$ exclusion is formalized in Lean. The signed check for period 46 is awaiting independent review. We count single periodic orbits, identified up to permutation of coordinates as suggested in [ABN, §5, Open Problem 2][ABN]. Each period below means the least period.
+**Status.** The [Lean classification and counts](#how-lean-verifies-the-classification-and-counts) accompany the written argument and Python checks. The negative case is kernel-checked, including period 46. We count single periodic orbits, identified up to permutation of coordinates as suggested in [ABN, §5, Open Problem 2][ABN]. Each period below means the least period.
 
 ### A single run covers a range of frequencies
 
@@ -158,7 +158,7 @@ $$
 H_{t+L}=2^{41L-65a}H_t\ge H_t.
 $$
 
-A minimum during the first lap is still a minimum over the whole future. The same first-step bound and prefix inequalities therefore apply. The successful Lean search, interpreted with this extended argument, forces a return at distance at most 64. The Python search records the actual return segments, giving more information.
+A minimum during the first lap is still a minimum over the whole future. The same first-step bound and prefix inequalities therefore apply. The first Lean search stops at returns at distance at most 64. To identify the actual cycles, we recorded the repeat segments in Python and strengthened the Lean search.
 
 | Segment length | A ticks | E ticks | Repeat leaves | Reduced orbits by number of distinct positive entries |
 | ---: | ---: | ---: | ---: | --- |
@@ -184,7 +184,7 @@ If $31/84<e/L<24/65$, the identity $L=65(84e-31L)+84(24L-65e)$ gives $L\ge149$ b
 
 An orbit with $k$ distinct nonzero entries has $\binom{n}{k}$ lifts to dimension $n$ up to permutation. Choose positive multiplicities for each of the $k$ entries and a nonnegative number of zeros, summing to $n$. The coordinate order and multiplicities never change, so the choices stay distinct even up to time rotation. For example the pair $(2,3)$ gives $(0,2,3)$, $(2,2,3)$ and $(2,3,3)$ in dimension three.
 
-| Least period | Nonnegative cycles up to coordinate permutation |
+| Least period | Signed integer cycles up to coordinate permutation |
 | ---: | --- |
 | 2 | $n$ |
 | 5 | $\binom n2$ |
@@ -199,7 +199,7 @@ $$
 2^L=\prod_{t\text{ active}}\left(3-\frac{y_t\bmod 2}{y_t}\right)\ge (3-1/m)^a.
 $$
 
-For $L=46$ we must have $a\ge30$. If $m\ge10$, we get $2^{46}\ge(29/10)^{30}$, which fails by exact integer comparison. The same test with the least possible $a$ succeeds in bounding $m\le9$ for 2, 5 and 8 as well. At the minimum phase it suffices to check the 511 nonempty subsets of $\{-9,\ldots,-1\}$. Direct iteration under the original signed rule finds one fixed start, eleven with first return at 3 and 499 without a return through 46. None has any of the four least periods. This supports the same four counts over all signed tuples. [Claude's independent direct calculation](../claude/review/checks/short_cycles_direct.py) already covers both signs at 2, 5 and 8.
+For $L=46$ we must have $a\ge30$. If $m\ge10$, we get $2^{46}\ge(29/10)^{30}$, which fails by exact integer comparison. The same test with the least possible $a$ succeeds in bounding $m\le9$ for 2, 5 and 8 as well. At the minimum phase it suffices to check the 511 nonempty subsets of $\{-9,\ldots,-1\}$. Direct iteration under the original signed rule finds one fixed start, eleven with first return at 3 and 499 without a return through 46. None has any of the four least periods. Thus the same four counts hold over all signed tuples. [Claude's independent direct calculation](../claude/review/checks/short_cycles_direct.py) already covers both signs at 2, 5 and 8.
 
 Run the following from the repository root. The first command checks just the signs. The second also rebuilds the entire repeat table and checks all 596 trees against the earlier counts.
 
@@ -209,6 +209,26 @@ python3 -B experiments/LatticeCycleCounts.py --jobs 8
 ~~~
 
 [Kucinski, Tables 1–2](https://monks.scranton.edu/files/pubs/kucinski.pdf#page=4) already covers the plane through period 400. This establishes a baseline for the short periods in dimension two. That finite horizon alone does not exclude longer orbits at a specified frequency. The counting argument here covers arbitrary finite dimensions for the four indicated lengths. It does not settle all lengths in ABN Table 1.
+
+### How Lean verifies the classification and counts
+
+[The three public theorems](../lean/LatticeClassification.lean) use the same signed integer map as the original exclusion. The [definition of least period](../lean/LatticePeriodBase.lean) requires a positive return and rules out every earlier positive return. In particular the fixed point $(-1)$ returns at tick 46 and has least period 1.
+
+* `period_classification` gives exactly the four possible pairs of least period and all-even count in the stated region. It covers nonzero cycles with fraction at least $24/65$ regardless of period, and nonzero nonnegative cycles with period below 149 regardless of fraction.
+* `period_gap` excludes every least period from 47 to 148 inclusive for nonnegative tuples in every finite dimension. It has no such conclusion for negative entries.
+* `signed_counts` proves all four formulas above for arbitrary finite dimensions on **signed** tuples.
+
+**Why another computation?** A short return sufficed for the exclusion. To prove completeness of the list, the [stronger search](../lean/LatticeCatalog.lean) checks all subsets of the surviving rows at a proposed stop. Each nonzero subset still witnessing all previous A ticks must reach a listed support in at most 45 more ticks. The checker can continue if the proposed stop fails. The limit of seven rows at a stop is a shortcut for evaluation. Exceeding that size never certifies a branch. [The proof](../lean/LatticeReach.lean) selects exactly the rows used by a real orbit, so every such orbit must visit a listed support. The 26 listed supports are candidate data in Lean. Completeness is checked by the sweep and their periods and distinctness are checked independently [in the kernel](../lean/LatticeCanonical.lean).
+
+**What is counted?** The [Counts predicate](../lean/LatticeCounts.lean) requires a list of the stated length. Every entry has the requested least period. For each actual tuple of that period, **exactly one** pair of a time in its first lap and an index in the list matches it up to permutation. This simultaneously rules out omissions, double counting and extra representatives. [The multiplicity proof](../lean/LatticeMultiplicity.lean) constructs this list by assigning positive multiplicities and zero padding. It defines binomial coefficients by Pascal's recurrence. For example, the period-eight count in dimension three is $5\binom32+11\binom33=26$.
+
+**Trust boundary.** [The native computation](../lean/LatticeCatalogEval.lean) proves `classSweep = true`. The axiom audit of the three public theorems adds only `Lattice2465.classExhaustive._native.native_decide.ax_1_1` to the standard three axioms. It does not depend on the original exclusion's native evaluation. [The negative bound](../lean/LatticeNegative.lean), [the 512-subset check](../lean/LatticeSigned.lean) including the empty support, the implication from a successful sweep to the formulas, and the multiplicity argument all use only the standard axioms. The Python counts and CSV are never imported by Lean.
+
+To rebuild just this part and check example counts in dimensions 2, 3, 5 and 10, run
+
+~~~sh
+python3 -B paper/check-lattice-2465.py --only classification --jobs 8
+~~~
 
 ## Scope and precedents
 

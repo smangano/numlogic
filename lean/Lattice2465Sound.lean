@@ -14,7 +14,7 @@ namespace Lattice2465
 
 variable {n : Nat} (c : Cycle n)
 
-private def Represents (t : Nat) (rs : List Row) : Prop :=
+def Represents (t : Nat) (rs : List Row) : Prop :=
   ∀ i, ∃ r ∈ rs, r.v = c.v t i ∧ r.bits = mask c i t ∧
     (100 < t → r.saved = c.v 100 i)
 
@@ -26,7 +26,7 @@ private theorem nextSaved {t : Nat} {r : Row} {i : Fin n}
   · next h => exact h ▸ v
   · exact s (by omega)
 
-private theorem upRep {t : Nat} {rs : List Row} (rep : Represents c t rs)
+theorem upRep {t : Nat} {rs : List Row} (rep : Represents c t rs)
     (act : c.active t = true) : Represents c (t+1) (rs.map (up t)) := by
   intro i
   obtain ⟨r, mem, v, bits, s⟩ := rep i
@@ -42,7 +42,7 @@ private theorem evenAt (t : Nat) (e : c.active t = false) (i : Fin n) :
     simp [e] at this
   omega
 
-private theorem downRep {t : Nat} {rs : List Row} (rep : Represents c t rs)
+theorem downRep {t : Nat} {rs : List Row} (rep : Represents c t rs)
     (e : c.active t = false) : Represents c (t+1) (halves t rs) := by
   intro i
   obtain ⟨r, mem, v, bits, s⟩ := rep i
@@ -52,7 +52,7 @@ private theorem downRep {t : Nat} {rs : List Row} (rep : Represents c t rs)
   · simp [down, c.step, e, v]
   · simp [down, mask, e, bits]
 
-private theorem witnesses {t : Nat} {rs : List Row} (rep : Represents c t rs) :
+theorem witnesses {t : Nat} {rs : List Row} (rep : Represents c t rs) :
     covered (c.a t) rs = true := by
   unfold covered
   apply beq_iff_eq.mpr
@@ -61,7 +61,8 @@ private theorem witnesses {t : Nat} {rs : List Row} (rep : Represents c t rs) :
   obtain ⟨r, hr, _, b, _⟩ := rep i
   exact ⟨r, hr, b⟩
 
-private theorem noShort {t : Nat} {rs : List Row} (rep : Represents c t rs) :
+private theorem noShort (exactRatio : ExactRatio c) {t : Nat} {rs : List Row}
+    (rep : Represents c t rs) :
     shortReturn t rs = false := by
   apply Classical.byContradiction
   intro h
@@ -72,12 +73,12 @@ private theorem noShort {t : Nat} {rs : List Row} (rep : Represents c t rs) :
     funext i
     obtain ⟨r, mem, v, _, s⟩ := rep i
     exact (s hs.1.1).symm.trans ((hs.2 r mem).symm.trans v)
-  have ratio := repeat_ratio c ret
+  have ratio := repeat_ratio c exactRatio ret
   have low := hs.1.1
   have high := hs.1.2
   omega
 
-private theorem cancel {u v i j : Nat} (h : u * 2^i ≤ v * 2^j) :
+theorem cancel {u v i j : Nat} (h : u * 2^i ≤ v * 2^j) :
     (u <<< (i-j)) ≤ (v <<< (j-i)) := by
   rw [Nat.shiftLeft_eq, Nat.shiftLeft_eq]
   apply Nat.le_of_mul_le_mul_right _ (Nat.pow_pos (by decide : 0 < 2) (n := min i j))
@@ -88,13 +89,13 @@ private theorem cancel {u v i j : Nat} (h : u * 2^i ≤ v * 2^j) :
 /-- No amount of fuel can certify a node that still represents the cycle.
 In particular, the chosen depth in the computation is never a hypothesis
 on the period or a mathematical assumption about eventual termination. -/
-private theorem survives (good : Good c) (fuel t : Nat) (rs : List Row)
+private theorem survives (good : Good c) (ratio : ExactRatio c) (fuel t : Nat) (rs : List Row)
     (rep : Represents c t rs) :
     check (c.x 0 ^ 41) fuel t (c.a t) (c.x t) rs = false := by
   induction fuel generalizing t rs with
   | zero => rfl
   | succ fuel ih =>
-    rw [check, noShort c rep, Bool.false_or]
+    rw [check, noShort c ratio rep, Bool.false_or]
     cases h : c.active t with
     | true =>
       obtain ⟨i, odd⟩ := (c.branch t).mp h
@@ -119,8 +120,8 @@ private theorem survives (good : Good c) (fuel t : Nat) (rs : List Row)
       simp only [c.count t, c.maxstep t, h, Bool.false_eq_true, ↓reduceIte, Nat.add_zero] at hn hw
       simp [ht, he, hw, hn]
 
-private theorem start (good : Good c) : root (c.x 0) = false := by
-  have h := survives c good 2300 0
+private theorem start (good : Good c) (ratio : ExactRatio c) : root (c.x 0) = false := by
+  have h := survives c good ratio 2300 0
   rw [c.count0] at h
   apply h
   intro i
@@ -141,9 +142,9 @@ the single closed Boolean computation. -/
 theorem exclusion_of_sweep (h : sweep = true) (z : Fin n → Int) (p : Nat)
     (hp : 0 < p) (closed : orbit z p = z) : 65 * evenCount z p ≠ 24 * p := by
   intro ratio
-  obtain ⟨c⟩ := integerReduction z p hp closed ratio
-  obtain ⟨d, good⟩ := choosePhase c
+  obtain ⟨c, exactC⟩ := integerReduction z p hp closed ratio
+  obtain ⟨d, good, exactD⟩ := choosePhase c exactC
   have yes := sweepRoot h (d.x 0) good.2.1
-  exact Bool.false_ne_true ((start d good).symm.trans yes)
+  exact Bool.false_ne_true ((start d good exactD).symm.trans yes)
 
 end Lattice2465

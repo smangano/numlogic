@@ -2,9 +2,23 @@
 
 | File | Contents |
 | --- | --- |
+| [LatticeClassification.lean](LatticeClassification.lean) | Public theorems for the four period and frequency pairs, the nonnegative gap 47–148 and the signed counts. [Proof and trust boundary](../notes/lattice-2465.md#how-lean-verifies-the-classification-and-counts). |
+| [LatticePeriodBase.lean](LatticePeriodBase.lean) | Defines least period, the four lengths and the set of distinct nonzero coordinates. |
+| [LatticeOrbit.lean](LatticeOrbit.lean) | Proves that every phase of a cycle has the same return times. |
+| [LatticeCatalog.lean](LatticeCatalog.lean) | Lists 26 candidate supports and defines a stronger search that checks every compatible subset at a proposed stop. |
+| [LatticeSupports.lean](LatticeSupports.lean) | Proves that the signed tuple and its support have the same branch decisions and returns. |
+| [LatticeCanonical.lean](LatticeCanonical.lean) | Checks that all 26 supports return at their stated lengths and meet no listed phase earlier. |
+| [LatticeReach.lean](LatticeReach.lean) | Shows that every trajectory in the frequency range reaches a listed support if the search succeeds. |
+| [LatticePeriods.lean](LatticePeriods.lean) | Derives the period and frequency alternatives from the sweep, including the range below 149. |
+| [LatticeNegative.lean](LatticeNegative.lean) | Bounds the magnitude of a most negative coordinate by 9 at a suitable phase of any negative return of length 2, 5, 8 or 46. |
+| [LatticeSigned.lean](LatticeSigned.lean) | Uses kernel evaluation of all 512 subsets of the small signed box to exclude negative entries at the four least periods. |
+| [LatticeMultiplicity.lean](LatticeMultiplicity.lean) | Constructs all lifts by positive multiplicities and zero padding, with counts given by Pascal’s recurrence. |
+| [LatticeCounts.lean](LatticeCounts.lean) | Proves that each orbit has exactly one matching pair of time and representative index up to coordinate permutation. |
+| [LatticeCatalogEval.lean](LatticeCatalogEval.lean) | Certifies the stronger search with a single `native_decide` invocation. |
+| [LatticeClassChecks.lean](LatticeClassChecks.lean) | Checks example counts in dimensions 2, 3, 5 and 10 and reports the axioms. |
 | [Lattice2465.lean](Lattice2465.lean) | Excludes the all-even fraction $24/65$ on every signed integer tuple cycle. [Verification and trust boundary](../notes/lattice-2465.md#lean-verification). From the repository root run `python3 -B paper/check-lattice-2465.py`. |
 | [Lattice2465Base.lean](Lattice2465Base.lean) | Defines a candidate periodic trajectory, its maximum, counters and the required phase condition. |
-| [Lattice2465Integer.lean](Lattice2465Integer.lean) | Defines the integer map and reduces arbitrary signed returns at the target fraction to nonnegative cycles with a positive maximum. |
+| [Lattice2465Integer.lean](Lattice2465Integer.lean) | Defines the integer map, proves the high-frequency reduction and proves the frequency threshold below period 149 for nonzero nonnegative tuples. |
 | [Lattice2465Repeat.lean](Lattice2465Repeat.lean) | Proves that any equal pair of states forces the target fraction on the intervening interval. |
 | [Lattice2465Phase.lean](Lattice2465Phase.lean) | Rotates to a minimum height, bounds the maximum by 1191 and proves the prefix inequality. |
 | [Lattice2465Search.lean](Lattice2465Search.lean) | Implements the search with a single checkpoint and a fuel cap that rejects unfinished branches. |

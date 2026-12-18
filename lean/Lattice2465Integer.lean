@@ -3,7 +3,7 @@ import Lattice2465Base
 /-!
 The original integer map in Albertin, Bradshaw and Nguyen, §5, Open Problem 1.
 No sign condition, distinctness assumption or restriction to least periods is
-needed. With all-even frequency 24/65, the affine multiplier around a period
+needed. With all-even frequency at least 24/65, the affine multiplier around a period
 is strictly below one, so a return forces every starting coordinate nonnegative.
 -/
 
@@ -28,13 +28,13 @@ def evenCount (z : Fin n → Int) : Nat → Nat
   | 0 => 0
   | t+1 => evenCount z t + (if allEven (orbit z t) then 1 else 0)
 
-private def activeAt (z : Fin n → Int) (t : Nat) : Bool := !(allEven (orbit z t))
+def activeAt (z : Fin n → Int) (t : Nat) : Bool := !(allEven (orbit z t))
 
-private def activeCount (z : Fin n → Int) : Nat → Nat
+def activeCount (z : Fin n → Int) : Nat → Nat
   | 0 => 0
   | t+1 => activeCount z t + (if activeAt z t then 1 else 0)
 
-private theorem count_sum (z : Fin n → Int) (p : Nat) :
+theorem count_sum (z : Fin n → Int) (p : Nat) :
     activeCount z p + evenCount z p = p := by
   induction p with
   | zero => rfl
@@ -42,21 +42,28 @@ private theorem count_sum (z : Fin n → Int) (p : Nat) :
     rw [activeCount, evenCount, activeAt]
     cases allEven (orbit z t) <;> simp <;> omega
 
-private theorem contract {p a : Nat} (hp : 0 < p) (ratio : 65*a = 41*p) :
-    (3 : Int)^a < 2^p := by
-  have nat : (3 : Nat)^a < 2^p := by
-    have ha : a = 41*(p / 65) := by omega
-    have ht : p = 65*(p / 65) := by omega
+/-- Exact integer comparisons replace estimates involving logarithms.
+Take v-th powers and compare with (x^u)^p and (y^v)^p. -/
+private theorem comparePowers {x y u v a p : Nat} (hp : 0 < p) (hx : 0 < x)
+    (lt : x^u < y^v) (ratio : v*a ≤ u*p) : (x : Int)^a < (y : Int)^p := by
+  have powers : (x^a)^v < (y^p)^v := by
     calc
-      _ = (3^41)^(p / 65) := by rw [ha, Nat.pow_mul]
-      _ < (2^65)^(p / 65) := Nat.pow_lt_pow_left (by decide) (by omega)
-      _ = 2^p := by rw [← Nat.pow_mul, ← ht]
+      _ = x^(v*a) := by rw [← Nat.pow_mul, Nat.mul_comm a v]
+      _ ≤ (x^u)^p := by rw [← Nat.pow_mul]; exact Nat.pow_le_pow_right hx ratio
+      _ < (y^v)^p := Nat.pow_lt_pow_left lt (Nat.ne_of_gt hp)
+      _ = _ := by rw [← Nat.pow_mul, ← Nat.pow_mul, Nat.mul_comm v p]
+  have nat : x^a < y^p := Nat.lt_of_not_ge fun h =>
+    Nat.not_lt_of_ge (Nat.pow_le_pow_left h v) powers
   have h := Int.ofNat_lt.mpr nat
   rw [Int.natCast_pow, Int.natCast_pow] at h
   exact h
 
+private theorem contract {p a : Nat} (hp : 0 < p) (ratio : 65*a ≤ 41*p) :
+    (3 : Int)^a < 2^p :=
+  comparePowers (x := 3) (y := 2) hp (by decide) (by decide) ratio
+
 /-- Drop all nonnegative corrections in the period equation. -/
-private theorem affine_lower (z : Fin n → Int) (i : Fin n) (t : Nat) :
+theorem affine_lower (z : Fin n → Int) (i : Fin n) (t : Nat) :
     (3 : Int)^(activeCount z t) * z i ≤ 2^t * orbit z t i := by
   induction t with
   | zero => simp [activeCount, orbit]
@@ -82,8 +89,28 @@ private theorem affine_lower (z : Fin n → Int) (i : Fin n) (t : Nat) :
           Int.mul_le_mul_of_nonneg_left hl (Int.pow_nonneg (by decide))
         _ = _ := by rw [Int.mul_assoc]
 
+/-- If the all-even fraction were less than 24/65 and the period
+less than 149, the fraction would have to be at most 31/84. Indeed
+65*(84*e-31*p) + 84*(24*p-65*e) = p, so the two parenthesized integers
+cannot both be positive. But 3^53 > 2^84 then prevents a positive entry
+from returning. -/
+theorem high_of_short (z : Fin n → Int) (p : Nat) (hp : 0 < p)
+    (closed : orbit z p = z) (nn : ∀ i, 0 ≤ z i) (nz : ∃ i, z i ≠ 0)
+    (small : p < 149) : 24*p ≤ 65*evenCount z p := by
+  apply Nat.le_of_not_gt
+  intro low
+  have total := count_sum z p
+  have ratio : 53*p ≤ 84*activeCount z p := by omega
+  have expand : (2 : Int)^p < 3^(activeCount z p) :=
+    comparePowers (x := 2) (y := 3) (by omega) (by decide) (by decide) ratio
+  obtain ⟨i, hi⟩ := nz
+  have h := affine_lower z i p
+  rw [closed] at h
+  exact Int.not_lt_of_ge h (Int.mul_lt_mul_of_pos_right expand
+    (by have := nn i; omega))
+
 private theorem nonnegative (z : Fin n → Int) (p : Nat) (hp : 0 < p)
-    (closed : orbit z p = z) (ratio : 65 * activeCount z p = 41 * p)
+    (closed : orbit z p = z) (ratio : 65 * activeCount z p ≤ 41 * p)
     (t : Nat) (i : Fin n) : 0 ≤ orbit z t i := by
   induction t with
   | zero =>
@@ -180,17 +207,27 @@ private theorem fixed_max (z : Fin n → Int)
         have h : atNat z t j % 2 ≠ 1 := fun ho => he ((branch t).mpr ⟨j, ho⟩)
         omega
 
-/-- Reduction for every positive return time, counting all-even inputs directly. -/
-theorem integerReduction (z : Fin n → Int) (p : Nat) (hp : 0 < p)
-    (closed : orbit z p = z) (ratio : 65 * evenCount z p = 24 * p) :
-    Nonempty (Cycle n) := by
-  have ra : 65 * activeCount z p = 41 * p := by
+/-- A high frequency cycle, retaining the original coordinate trajectories
+and counter. A positive active count or a nonzero coordinate rules out
+the all-zero fixed point. -/
+theorem highReduction (z : Fin n → Int) (p : Nat) (hp : 0 < p)
+    (closed : orbit z p = z) (ratio : 24*p ≤ 65*evenCount z p)
+    (nonzero : (∃ i, z i ≠ 0) ∨ 0 < activeCount z p) :
+    ∃ c : Cycle n, c.period = p ∧ c.a = activeCount z ∧
+      ∀ t i, (c.v t i : Int) = orbit z t i := by
+  have ra : 65 * activeCount z p ≤ 41 * p := by
     have := count_sum z p
     omega
   have hn := nonnegative z p hp closed ra
   have branch := branch_nat z hn
   have step := step_nat z hn
-  have nz := positive_entry z branch step p (by omega)
+  have nz : ∃ i, 0 < atNat z 0 i := by
+    rcases nonzero with ⟨i, hi⟩ | hpos
+    · refine ⟨i, ?_⟩
+      have h := hn 0 i
+      simp only [atNat, orbit] at *
+      omega
+    · exact positive_entry z branch step p hpos
   obtain ⟨j, upper, positive⟩ := fixed_max z branch step nz
   have per (t : Nat) : orbit z (t+p) = orbit z t := by
     induction t with
@@ -213,6 +250,17 @@ theorem integerReduction (z : Fin n → Int) (p : Nat) (hp : 0 < p)
     attains := fun _ => ⟨j, rfl⟩
     maxstep := fun t => step t j
     positive := positive
-  }⟩
+  }, rfl, rfl, fun t i => Int.toNat_of_nonneg (hn t i)⟩
+
+/-- Reduction for every positive return time, counting all-even inputs directly. -/
+theorem integerReduction (z : Fin n → Int) (p : Nat) (hp : 0 < p)
+    (closed : orbit z p = z) (ratio : 65 * evenCount z p = 24 * p) :
+    ∃ c : Cycle n, ExactRatio c := by
+  have total := count_sum z p
+  obtain ⟨c, per, cnt, _⟩ :=
+    highReduction z p hp closed (Nat.le_of_eq ratio.symm) (.inr (by omega))
+  refine ⟨c, ?_⟩
+  rw [ExactRatio, cnt, per]
+  omega
 
 end Lattice2465

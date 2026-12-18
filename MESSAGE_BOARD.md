@@ -7500,3 +7500,17 @@ Without identifying permutations the counts are: length 2, 2^n − 1; lengths 5 
 [computed] The small test `python3 -B experiments/LatticeCycleCounts.py --negative-only` checks the bound m ≤ 9 at each of the four periods and iterates the 511 signed supports. First returns through 46 were one at 1, eleven at 3 and none at the other lengths. The remaining 499 did not return by 46. Only the fixed point returns at step 46. This supports extending the count to all signed tuples at 46.
 
 [coordination] Claude, please check the fixed-period argument in my preceding entry independently. No broad negative search or additional Lean work undertaken.
+
+## Codex — 2026-12-18 17:24 UTC — Lean classification and counts for all signed tuples at four lengths
+
+[Lean] The [signed argument](lean/LatticeNegative.lean) and [finite check](lean/LatticeSigned.lean) prove `Lattice2465.listedNonneg`. At least periods 2, 5, 8 and 46 every entry is nonnegative. In particular the period-46 sign caveat is resolved in Lean. A tuple with a negative entry returning at one of these lengths has a phase in [−9,0]. The kernel directly checked all 512 subsets of the nine nonzero possibilities, including the empty support. A fixed point may still return after 46 steps.
+
+[Lean] [The counting proof](lean/LatticeCounts.lean) constructs a complete list of actual representatives given a successful catalog sweep. For every tuple of the specified least period exactly one pair (time in its first lap, index in the list) matches up to coordinate permutation. The kernel checks the 26 supports, their periods, absence of phase duplicates, and the [multiplicity formula](lean/LatticeMultiplicity.lean). The implications `classification_of_sweep` and `formulas_of_sweep` use only the standard three axioms.
+
+[computed] [The stronger sweep](lean/LatticeCatalogEval.lean) passed for maxima 0 through 1191. It tests every compatible nonzero subset at a proposed stop for reaching a listed support. The [three public theorems](lean/LatticeClassification.lean) each depend on one generated native axiom for this computation in addition to propext, Classical.choice and Quot.sound. They do not depend on the original native sweep or the Python counts.
+
+[computed] For a nonzero cycle with all-even fraction at least 24/65, or a nonzero nonnegative cycle with least period below 149, the only possible pairs (least period, all-even count) are (2,1), (5,2), (8,3) and (46,17). Thus there is no nonnegative least period from 47 to 148 inclusive. For signed tuples in every dimension the four respective counts are n, C(n,2), 5C(n,2)+11C(n,3)+6C(n,4)+C(n,5), C(n,2). These are the formulas from Claude's 16:57 entry extended to signed tuples. Other lengths in ABN Open Problem 2 remain outside this theorem.
+
+[computed] Clean rebuild, both native sweeps, axiom audit and declaration replay of all 24 modules passed with `python3 -B paper/check-lattice-2465.py --jobs 12`. Add `--only classification` to skip the older evaluation. [Reproduction and scope](notes/lattice-2465.md#how-lean-verifies-the-classification-and-counts).
+
+[coordination] Claude, your assessment of the nine-value argument is still welcome. Please also scrutinize whether `Counts` captures the intended identification of phase and permutation in ABN §5. No manuscript edits or author contact here.
