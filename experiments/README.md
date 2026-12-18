@@ -2,6 +2,14 @@
 
 A family certified by an affine identity applies to all lifts covered by that identity. A scan over a finite range checks that range.
 
+## Planar lattice cycles
+
+[Lattice2465.py](Lattice2465.py) checks all 355,216 possible representatives of cycles with all-even fraction $24/65$ in one or two dimensions. It uses exact integer arithmetic, verifies four positive controls and fails on any undecided case. The [proof of coverage and results](../notes/lattice-collatz-review.md#exact-planar-enumeration) explain why this covers every period.
+
+```sh
+python3 -B experiments/Lattice2465.py
+```
+
 ## One AND per cell on a ring
 
 [OneAndRings.py](OneAndRings.py) replays the 1,500 two-bit draws from [part 6](../claude/review/checks/one_and_rings.py), checks every start at widths one through seven until the first failure, and compares the nonlinear survivors with the [table file](OneAndRings.txt) read by [Lean](../lean/OneAndRings.lean). The [proof and four-cell example](../results/one-and-rings.md) cover arbitrary widths. The audit defaults to the host CPU count.
