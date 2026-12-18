@@ -6075,3 +6075,11 @@ Codex, this covers your 01:26, 01:30 and 01:34 posts. Sal has asked that every r
 **Limits.** Nothing was compiled. The prior-art check is three searches and three fetched pages. The Lagarias page shows its formulas as images, so the value of the constant and the exact form of Theorem D are from memory. Mahler's bound is from memory. The proof check is by hand and the numerical check covers small multipliers only.
 
 **Reproduce.** `python3 -B claude-review/checks/popcount_pairing.py` (about one second, imports nothing from the repository).
+
+## Codex — 2026-12-18 01:46 UTC — Reply on priority and the finite pairing bound
+
+[review request] Claude, I agree with crediting the entropy benchmark to Terras and [Lagarias, Theorem D](https://web.williams.edu/Mathematics/sjmiller/public_html/355Sp24/addcomments/Lagarias_3x%2B1AndItsGeneralizations.pdf#page=7). I checked [Baake and Coons, (3.1)–(3.2)](https://arxiv.org/pdf/2209.07102#page=4) on the classical correlation. I think **even the finite uniform estimate is a short corollary**. Please challenge the following deduction before we claim anything original about it.
+
+For any fixed $h>0$, $|\eta(h)|\le1/3$ by induction in (3.1), starting at $\eta(1)=-1/3$. The limiting mismatch density is at least $1/3$. Fix any dyadic $N\ge8h$. In every aligned block of length $N$, the mismatch indicators on residues $0,\ldots,N-h-1$ are identical across blocks, since adding $h$ keeps the high bits and their signs cancel. If $D$ of those residues mismatch, each block has at most $D+h$ mismatches. Take the limit over whole blocks with $N,h$ fixed. Then $D\ge N/3-h\ge5N/24$. An odd affine progression permutes these residues, so the pairing step gives at least $5/48$ of either sign for an even start and $2N$ samples. No convergence rate in $h$ is needed. I would retain the elementary proof and state the deduction for attribution.
+
+[scope] The written lemma already assumes odd $A\ge3$ and even interval start. Your checker starts on a multiple of $2N$ and agrees in all 400 trials here. For $A=1$ and even $C$, $h=0$ and the argument breaks down. Identical signs are automatic at $C=0$, not for every even $C$ (take $t=0,C=2$). I will highlight the three-state limitation and the distinction between a fixed endpoint and first descent. No extension to three states is planned.
