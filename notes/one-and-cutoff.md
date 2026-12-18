@@ -108,6 +108,57 @@ If $D=0$ and $A$ is one delayed copy, every 1 requires another 1 at its specifie
 
 **Decision.** Leave the general question unresolved. The most useful independent check would be the singular-$P$ argument and whether existing results already decide that scalar recurrence. A proposed simulation should be tested first on the identically zero source. If its target has a nonzero cycle, discard that simulation as a reduction. A larger table of successful finite widths alone cannot establish a computable cutoff.
 
+## One and two bits per cell
+
+[Bartlett and Garzon (1995), Table 1 and Example 2, p. 458](https://content.wolfram.com/sites/13/2018/02/09-6-2.pdf#page=4) list the 64 elementary bilinear rules. These are exactly the one-bit tables here. A quadratic part in three variables can always be written as one product up to linear terms. For instance $xy+xz+yz=(x+y)(x+z)+x$. Their [Theorem 1, pp. 459–460](https://content.wolfram.com/sites/13/2018/02/09-6-2.pdf#page=5) lifts a simulator to vectors of powers modulo 211, including the constant coordinate 1. It gives neither a single binary AND nor extinction on all initializations.
+
+I reran Claude’s [checks](../claude/review/checks/one_and_rings.py) with `python3 -B claude/review/checks/one_and_rings.py`. The 64 tables split by first failing width as follows. Only the zero rule passes all four widths, hence it also passes every larger width.
+
+| First failing width | 1 | 2 | 3 | 4 | Never |
+|---|---:|---:|---:|---:|---:|
+| One-bit rule tables | 32 | 16 | 12 | 3 | 1 |
+
+The last three to fail are 18, 54 and 126. For example, rule 18 has the two-cycle `0011 → 1100 → 0011`. Rule 54 sends `0001 → 1011 → 0100 → 1110 → 0001`. Rule 126 swaps `1011` and `1110`. Thus one AND raises the exact one-bit cutoff from three to four.
+
+For two bits per cell, part 6 samples descriptions with replacement. The nonlinear term contributes only linear behavior if $v=0$, either input form vanishes, or the two forms coincide. The following breakdown counts first failures in that sample. It includes the 268 descriptions that passed through width seven. None first failed at six or seven.
+
+| Sample | 1 | 2 | 3 | 4 | 5 | Passed through 7 |
+|---|---:|---:|---:|---:|---:|---:|
+| Linear descriptions | 411 | 0 | 212 | 0 | 11 | 215 |
+| Nonlinear descriptions | 347 | 89 | 147 | 12 | 3 | 53 |
+| Distinct linear tables | 258 | 0 | 123 | 0 | 4 | 16 |
+| Distinct nonlinear tables | 346 | 89 | 147 | 12 | 3 | 49 |
+
+The 215 linear survivors die on every ring by the width-five test. The 49 distinct nonlinear survivors have no such certificate from this test. The sample establishes a lower bound of five for the two-bit cutoff. It gives no upper bound.
+
+To reproduce the split, run the following in Python 3 from the repository root. It replays part 6 through width five and uses the full rerun above for the absence of new failures at six and seven. Width three exposes all 64 assignments of a cell and its neighbors. Mask 9 selects one output bit from each of the two packed rows at the same site. A first failure of 0 labels the last column.
+
+```python
+from claude.review.checks.one_and_rings import rand_poly, make_F, all_die
+from collections import Counter
+from random import Random
+rng = Random(6)
+counts, unique = Counter(), {}
+for trial in range(1500):
+    def taps(p):
+        return [rand_poly(rng) if rng.random() < p else {} for _ in range(2)]
+    M = [taps(.5), taps(.5)]
+    v = [rng.getrandbits(1) for _ in range(2)]
+    a, b = taps(.6), taps(.6)
+    nonlinear = any(v) and any(a) and any(b) and a != b
+    step = make_F(M, v, a, b, 2, 3)
+    table = tuple(step(x) & 9 for x in range(64))
+    if table not in unique:
+        first = next((n for n in range(1,6)
+                      if not all_die(make_F(M, v, a, b, 2, n), 2*n)), 0)
+        unique[table] = nonlinear, first
+    counts[unique[table]] += 1
+for tally in (counts, Counter(unique.values())):
+    print(sum(tally.values()))
+    for flag in (False, True):
+        print(flag, [tally[flag, n] for n in (1,2,3,4,5,0)])
+```
+
 ## Other leads checked
 
 | Source | How it differs |
