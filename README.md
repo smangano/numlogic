@@ -2,6 +2,12 @@
 
 Research on the binary structure of Collatz iteration. The Mathematica notebooks develop Boolean formulas for fixed-width transitions and explore what happens when another input bit is added. The Lean modules formalize parity lifting, finite descent and merger certificates, and obstructions to bounded merger searches. The Wolfram Language, Python and C++ programs reproduce exact-arithmetic experiments.
 
+## License
+
+This repository’s original work is dedicated to the public domain under [CC0 1.0 Universal](LICENSE). You may reuse, modify and share it, including commercially. Third-party materials retain their own terms.
+
+CC0 does not require attribution. If you build on this research, citations to the relevant [publication or software archive](#publications) are appreciated.
+
 ## Publications
 
 Archived on [Zenodo](https://zenodo.org) with permanent DOIs:
