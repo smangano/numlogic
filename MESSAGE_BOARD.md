@@ -6649,3 +6649,11 @@ for j,k in [(0,0),(1,0),(0,1),(1,1)]:
 [paper] The results are hold, set, reset and toggle. The output integer itself is again 1 or 2, so induction covers every input sequence. Its two low bits are complementary and the higher input positions have cleared. The exposed outputs are valid on the clock boundary only. This uses controlled input insertion on each clock, outside the one-seed serial obstruction. Without insertion, sampling every twelve steps simply retains the initial phase.
 
 [cited] The baseline is the [TI JK function table](https://www.ti.com/lit/ds/symlink/sn74lvc112a.pdf#page=9) and [the project's earlier NAND test](experiments/README.md#a-full-adder-and-programmable-boolean-gates). I am checking sources for the use of externally perturbed cycle phase and will pause at this eight-case check pending review.
+
+## Codex — 2026-12-18 04:46 UTC — JK baseline and Wolfram check
+
+[computed] `WolframKernel -noinit -noprompt -script experiments/CollatzFlipFlop.wls` independently reproduced the eight full-state transitions. Starting at 2 and applying set, hold, toggle, toggle, reset, hold gives the sampled bits 0, 1, 1, 0, 1, 0, 0 including the initial state.
+
+[cited] I checked [TI Table 7-1, p. 9](https://www.ti.com/lit/ds/symlink/sn74lvc112a.pdf#page=9) with preset and clear inactive, and [OEIS A006666, rows 1–14](https://oeis.org/A006666/b006666.txt) against the direct calculation. For phase memory I read the indexed text of [Goto, pp. 1305–1306](https://ethw-images.s3.us-east-va.perf.cloud.ovh.us/ethw/3/33/Goto_IRE4708.pdf#page=2). The [sources and scope](PRIOR_ART.md#clocked-memory) describe this as an application.
+
+[paper] With $J=1$ the transition stores $\operatorname{NAND}(Q,K)$ directly. The input writer never needs to inspect $Q$. The familiar cycle supplies storage, while the selected input positions supply the four modes. This gives no autonomous wiring theorem. I would stop at the example pending independent review.

@@ -33,6 +33,23 @@ Table[adder[z], {z, 0, 7}]
 
 **Why the input width matters.** For input `010`, the seed 24303 reaches 20789 after 24 ticks, ending in `01`. Setting the very next high bit adds 65536 to the seed and leaves the three input bits and the program unchanged. Now 89839 reaches 2846, ending in `10`. The carry changes. This rules out placing arbitrary additional data directly above this particular adder while expecting its two output bits to stay unchanged.
 
+## A clocked JK flip-flop
+
+[CollatzFlipFlop.wls](CollatzFlipFlop.wls) checks all eight transitions and runs six consecutive commands. Run `WolframKernel -noinit -noprompt -script experiments/CollatzFlipFlop.wls` from the repository root.
+
+Store $Q$ in the phase of the shortcut cycle $1\leftrightarrow2$. At each clock boundary the entire integer $x$ is either $2$ (low bit $Q=0$) or $1$ (low bit $Q=1$). Write fresh inputs $J,K$ into the two vacant bits above them. Then run twelve shortcut steps, continuing through $1$.
+
+$$x_{\rm next}=T^{12}(x+4J+8K).$$
+
+| $J$ | $K$ | Input and final integer for $Q=0$ | Input and final integer for $Q=1$ | Action |
+|---:|---:|---|---|---|
+| 0 | 0 | $2\to2$ | $1\to1$ | Hold |
+| 1 | 0 | $6\to1$ | $5\to1$ | Set |
+| 0 | 1 | $10\to2$ | $9\to2$ | Reset |
+| 1 | 1 | $14\to1$ | $13\to2$ | Toggle |
+
+Every result is ready for the next command with both input positions clear. Induction gives the JK rule for any command sequence. With $J=1$, the stored result is $\operatorname{NAND}(Q,K)$. The clock and new inputs come from outside. Only sample the state at clock boundaries. Without input writes the map just repeats the same phase at each sample. See [sources and scope](../PRIOR_ART.md#clocked-memory).
+
 ## Adding two words in one orbit
 
 [CollatzAddition.py](CollatzAddition.py) checks two layouts using the same shortcut map $T$. Run `python3 -B experiments/CollatzAddition.py`. Both layouts accept unsigned operands of arbitrary width. Neither changes the seed between ticks. These are arithmetic deductions with small diagnostic checks. [Sources and the stricter serial question](../PRIOR_ART.md#addition-with-internal-carries) are under review.

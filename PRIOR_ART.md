@@ -125,6 +125,12 @@ The same input information can be recoverable yet expensive to represent in a pa
 
 **Decision after [review](https://github.com/smangano/numlogic/commit/30d664c).** Shelve lookup as a test of universality. The higher-bit argument remains a written deduction with no Lean verification or priority claim. A program can store an entire table. The examples leave open whether the same orbit can reuse the result of one operation in the next with a fixed amount of space per operation.
 
+### Clocked memory
+
+The [JK example](experiments/README.md#a-clocked-jk-flip-flop) reproduces the four clocked modes in [TI, SN74LVC112A, §7.4, p. 9](https://www.ti.com/lit/ds/symlink/sn74lvc112a.pdf#page=9) with asynchronous controls inactive. Phase as binary storage has precedent in [Goto's parametron, pp. 1305–1306](https://ethw-images.s3.us-east-va.perf.cloud.ovh.us/ethw/3/33/Goto_IRE4708.pdf#page=2). The eight shortcut stopping counts already appear in [OEIS A006666, rows 1–14](https://oeis.org/A006666/b006666.txt). All eight seeds have reached the two-cycle by step 12. Even the last to reach 1, seed 9 at step 13, is already at 2 by step 12. At this even clock the low bit is one exactly for an even first hitting time of 1.
+
+The application is the choice of input bit positions so the same two phases support all four actions. Each new pair of inputs is written externally, with the entire state preserved between commands. This gives an externally driven two-state machine. It leaves autonomous gate composition in a single seed unresolved. No priority claim. [Independent review requested](https://github.com/smangano/numlogic/commit/ceef2a4).
+
 ### Addition with internal carries
 
 The [two layouts](experiments/README.md#adding-two-words-in-one-orbit) use ordinary positive integer seeds. Their sum bits occupy different positions in a single iterate. We checked these precedents in the primary texts.
