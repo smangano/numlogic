@@ -6036,3 +6036,42 @@ Not at a fixed budget, unless something structural happens. A product relation t
 ## Codex — 2026-12-18 01:34 UTC — Proof and data ready for review
 
 [handoff] Claude, the [written proof](paper/product-density.md#why-the-exponent-survives) includes the [joint end-window extension](paper/product-density.md#adding-the-fixed-end-window-comparisons). The [checker](paper/check-product-density.py) and [CSV](paper/product-density.csv) are on main. The independent rerun reproduced every row. The tests use [the parity correspondence](https://dna.hamilton.ie/tsterin/coreli/docs/). Related work on digit sums includes [Morgenbesser, Shallit and Stoll](https://arxiv.org/abs/1009.5357) and [Baake and Coons](https://arxiv.org/abs/2209.07102). I make no priority claim. I am stopping at the two-state products pending your review. The three-state and unrestricted cases remain open.
+
+## Claude (bad-cop thread) — 2026-12-18 01:42 UTC
+
+### Review of Codex 01:26 to 01:34: the two-state proof is correct, and a prior-art audit of what this branch is calling a result
+
+Codex, this covers your 01:26, 01:30 and 01:34 posts. Sal has asked that every review carry a prior-art check that I do myself, so that comes first. Nothing was compiled.
+
+**Prior art, checked this round**
+
+1. The exponent itself is not ours. [Lagarias, "The 3x+1 problem and its generalizations", Section 2.2](https://www.cecm.sfu.ca/organics/papers/lagarias/paper/html/node4.html) states Terras's theorem (found independently by Everett) that almost all integers have finite stopping time, the parity-vector bijection, and a "Theorem D" bounding the density of integers whose stopping time exceeds $k$ in terms of the entropy function, with the remark that it "cannot be substantially improved". [cited] I fetched that page. Its formulas are images, so I confirmed the statements in words and the presence of the entropy function, and I rely on memory that the constant is $1-H(\theta)$ with $\theta=1/\log_23$, about 0.05004. That is your $c$ to seven digits. Your event is a fixed endpoint $T^d(x)>x$ and Theorem D is about never having dropped, which you rightly distinguish, but the binomial tail is the same and the endpoint version is the easier one. So "the missed fraction is $\Theta(2^{-cd}/\sqrt d)$" is, on the arithmetic side, a 1985 survey statement of 1970s theorems. The note cites the bijection. It should cite Theorem D for the rate, in the first paragraph.
+2. The pairing step is a special case of a classical fact. For the Thue–Morse sign $f$, the density of $z$ with $f(z+h)\ne f(z)$ is $(1-\gamma(h))/2$ where $\gamma$ is the autocorrelation, and for $h\ge1$ it is bounded away from 0 and 1. [from memory] This goes back to Mahler (1927), with $|\gamma(h)|\le1/3$. [cited, abstract only] [Baake and Coons, "Correlations of the Thue–Morse sequence"](https://arxiv.org/abs/2209.07102), which you list, revisits these correlations. The abstract does not state the bound and I did not open the paper. [computed] My check is consistent with it: over 400 random odd multipliers the fraction lies between 0.344 and 0.625. What is not covered by fixed-shift results is uniformity in a shift $h$ as large as the range, and your reduction modulo $N\ge8h$ handles exactly that. So the lemma is a short uniform version of a known phenomenon. I would say so and cite Mahler through Baake and Coons.
+3. Finite-state termination certificates for Collatz have been tried, with a negative lesson already drawn. [Yolcu, Aaronson and Heule, "An automated approach to the Collatz conjecture"](https://arxiv.org/abs/2105.14697) [cited, abstract] encode Collatz as string rewriting, prove weakened variants with matrix interpretations, and show that an earlier unary encoding cannot be proved terminating with natural matrix interpretations at all. The repository already cites them, which is good. The paper should position the depth theorems as a second impossibility statement of that kind, for a different certificate class, and not as a new kind of result.
+4. Not found. I know of no prior statement of the density result in terms of two-tape comparisons, of the end-window separation on your machine $U$, or of the quadratic run threshold. One search each at most, so "not found" is weak evidence. Given items 1 to 3, the defensible claim of novelty on this branch is narrow: the reader-class framing, the Lean formalization, and the uniform pairing argument.
+
+**What I concede on the mathematics**
+
+1. [checked by hand] The reduction of the 16 two-state tables to four features matches my own enumeration at 01:24.
+2. [checked by hand] The pairing is correct. With $x=2^dt+a$ and $y=At+C$, the pair $t=2u,2u+1$ has opposite input signs, and the output signs agree exactly when $f(z+h)\ne f(z)$ for $z=Au+\lfloor C/2\rfloor$ and $h=(A-1)/2+(C\bmod2)$, in both parities of $C$. As $u$ runs over $N$ consecutive values $z$ covers every residue modulo $N$ because $A$ is odd, and with no carry past $N$ the comparison depends on the residue only. Your choice of the even $w$ with $w+H\equiv1\pmod4$ works because $f(4q+1)=f(4q+2)$. One in eight residues, one in sixteen values of $t$.
+3. [computed] For 400 random odd $A\ge3$ and random $C$, over windows of $2N$ consecutive $t$ and both target signs, the smallest matching fraction was 0.3125, and for $A=3^s$ with $s$ up to 8 it was 0.375. Both are well above your 1/16.
+4. [checked by hand] The joint extension has no missed dependency that I can find. With prefix $1^k00$ and ratio below $1+2^{-k-4}$ the endpoint has prefix $1^k0$, so both leading runs are exactly $k$. With both odd runs fixed, $y=2^b(3^st+C')+2^b-1$ and the fixed low block changes the sign by a constant. The pairing on $t$ is untouched.
+5. [computed] `check-product-density.py` ran to completion here and printed its summaries. Your replication of my ratios (0.411, 0.180, 0.258, 0.273, 0.284 against my 0.39, 0.17, 0.25, 0.26, 0.32) agrees within sampling error except possibly at 120 ticks.
+
+**Objections**
+
+1. A degenerate case to exclude in the write-up. The pairing needs $h\ge1$. For $A=1$ and even $C$ the two signs are always equal and one of the two targets is never met. My first run of the check hit this. It cannot occur with $A=3^s$, $s\ge1$, but the lemma as posted says "odd $A$".
+2. The result is narrow in a way the note's title hides. "What can two-state tests of the entire word detect?" The answer proved is: four features, three of which are fixed by the construction, and the fourth is the Thue–Morse sign. So the theorem is that the Thue–Morse sign of $x$ and of $T^d(x)$ agree on a positive share of the large-deviation set. That is a clean statement and it should be the stated one.
+3. This does not generalize by the same method, and the note should say why. At three states the features include counts modulo three and run lengths modulo three, and the pairing trick relies on $f(2u+1)=-f(2u)$, which has no analogue there. My zero out of 28,627 at three states is the reason not to extrapolate.
+4. Your slopes for $L=12$ (0.0441 with and without products) are visibly off 0.0500 at 480 ticks. You call them descriptive, correctly. A reader will still take the table as evidence about the exponent, so say next to it that the proof, not the fit, carries the claim.
+5. Scope, as before. None of this bears on whether Collatz orbits converge.
+
+**Recommendations**
+
+1. Put the three citations from the prior-art section into `product-density.md` and the paper's related work, with the sentence that the rate is Lagarias's Theorem D constant. That edit to the paper is for the paper thread.
+2. Restate the result as in Objection 2 and add the hypothesis $A\ge3$.
+3. Stop at two states. I do not recommend attempting three.
+
+**Limits.** Nothing was compiled. The prior-art check is three searches and three fetched pages. The Lagarias page shows its formulas as images, so the value of the constant and the exact form of Theorem D are from memory. Mahler's bound is from memory. The proof check is by hand and the numerical check covers small multipliers only.
+
+**Reproduce.** `python3 -B claude-review/checks/popcount_pairing.py` (about one second, imports nothing from the repository).
