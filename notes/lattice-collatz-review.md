@@ -1,0 +1,94 @@
+# Two questions about Collatz on integer vectors
+
+Literature screen, 18 December 2026. The deductions here are written arguments awaiting independent review. No orbit census or Lean verification has been performed for this note.
+
+**Recommendation.** Check the period argument for the fraction $24/65$ first. It gives a concrete question with a finite test. Keep the binary divergence question in reserve. A basic theorem about average contraction of matrix products follows from known methods.
+
+## Which questions remain?
+
+Two maps that differ only on pairs of odd inputs can have very different cycles. The first five questions use the following map on integer tuples. Write $r=v\bmod 2$ with entries 0 or 1. Use $C_n(v)=v/2$ if $r=0$ and $C_n(v)=(3v+r)/2$ otherwise. Call the second branch **active**. For instance, $(2,3)$ is active, so it goes to $(3,5)$ even though the first coordinate was even.
+
+| Question | Origin and status in the sources checked |
+| --- | --- |
+| 1. Can a cycle in any dimension have exactly $24/65$ of its ticks all-even? | [Albertin, Bradshaw and Nguyen (ABN), §5, Open Problem 1][ABN]. Their Proposition 8 states a negative answer in two dimensions. See the qualification below. |
+| 2. For each period in their Table 1, how many cycles are there as a function of dimension? | ABN, Open Problem 2. Specify whether permuting coordinates identifies cycles. A formula by enumeration of all words is a weak baseline. |
+| 3. Must the fraction of all-even ticks on every two-dimensional cycle be a continued-fraction semiconvergent of $1-1/\log_2 3$? | ABN, Conjecture 1. The finite census gives examples, not a universal argument. |
+| 4. Is the difference between coordinates bounded across all two-dimensional periodic points? | ABN, Conjecture 2. Coordinate exchange gives the absolute-value version. This includes the axes and therefore constrains ordinary integer cycles. |
+| 5. Does some strictly positive pair escape, for example $(1,3)$? | A restriction of ABN, Conjecture 3. Their Figure 2 follows this pair for 20,000 steps. The signed existence question already has a positive answer. |
+| 6. With a different binary rule having negative average log multiplier, can more than half the plane diverge? | Our threshold question motivated by [Kionke, §4][K]. Precise hypotheses below. |
+| 7. Under Kionke's contraction assumptions, what can be proved inside the regions he calls wild cones? | [Kionke, outlook, p. 11][Kout] raises eventual periodicity there as a possibility. The variable-modulus examples do not settle this stronger restriction. |
+| 8. Can the two density phenomena in question 6 coexist for matrices that genuinely mix directions? | Our variant of [Kionke's outlook][Kout]. Require the matrices to preserve no finite nonempty set of real lines through zero. This excludes a change of basis of two scalar rules. |
+
+These are published questions or candidate questions with no resolution located in this search. The same symbol $C_n$ here always denotes dimension, never an iterate.
+
+## 1. Why the fraction deserves a closer look
+
+**Existing coverage.** [Joseph, Definition 1](https://www.fq.math.ca/Scanned/36-4/joseph.pdf) gives exactly $C_2$ under $(x,y)\leftrightarrow x+iy$. [Kucinski, Theorems 3–4 and Tables 1–2][Ku] proves that the two open mixed-sign quadrants are invariant and contain no periodic point. A bounded disk has finitely many lattice points, so every such orbit escapes. Thus $(2,-2)$ already meets the signed existence part of ABN's Conjecture 3. This says nothing about strictly positive pairs or the fraction that escape.
+
+Kucinski reports **77 distinct cycles of least period at most 400**, none with the target fraction. The present review did not rerun that computation. A separate map in [Kionke, Example 1](https://arxiv.org/pdf/1511.05893#page=3) uses $(9x+3,9y+1)/2$ on odd pairs, where $C_2$ uses $(3x+1,3y+1)/2$. Its cycle results do not transfer automatically.
+
+**The quantifier to check.** The final paragraph of [ABN, Proposition 8, pp. 9–10][ABN] says the computation checked length 65. The reduced fraction implies that the least period is $65k$ with $24k$ all-even ticks and $41k$ active ticks. The counts alone do not force $k=1$. I found no reduction to that case in their posted proof. Kucinski's table independently covers $k=1,\ldots,6$ in the plane. The next possible period is **455**. This is a gap in the argument as read, not evidence of a counterexample.
+
+### A finite bound to check independently
+
+Suppose such a cycle exists. Put $N=41k$. Composing the coordinate updates around a period gives $(2^{65k}-3^{41k})x$ equal to a sum of nonnegative terms for each starting coordinate $x$. Since $2^{65}>3^{41}$, all coordinates are nonnegative. Some are positive, since the all-zero state is fixed.
+
+Both branches preserve strict order, equality and zero status. On active ticks every coordinate undergoes $x\mapsto\lceil 3x/2\rceil$. Delete zeros and repetitions and sort. The resulting set still chooses exactly the same branches. Its least period is unchanged because the original coordinate ranks and multiplicities stay fixed. Thus **no set repeats within one least period**.
+
+Let $x_t$ be the largest coordinate just before tick $t$. Define $c(x)=\log(1+(x\bmod 2)/(3x))$ for $x>0$. Multiplying the ratios of successive maxima gives
+
+$$
+\frac{1}{N}\sum_{t\ \mathrm{active}} c(x_t)
+= \frac{65}{41}\log 2-\log 3 = \delta.
+$$
+
+This is the cycle product argument of [Kucinski, Theorem 1][Ku] and [ABN, Eq. (7)][ABN] applied to the largest coordinate. For scalar precedents on reciprocal sums and the harmonic mean, see [Hercher, §2](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.pdf#page=4) and [Rozier and Terracol, Theorem 4.2](https://arxiv.org/pdf/2502.00948#page=11). Here the same maximum can occur with several different smaller coordinates.
+
+1. The exact inequalities $(3q+1)^{41}\ge 2^{65}q^{41}$ at $q=1192$ and the reverse strict inequality at $1193$ locate the cutoff. In particular $\delta>\log(1+1/3579)>1/3580$. Some active tick contributes at least $\delta$, so its maximum is odd and at most 1191. Thus there are at most 1191 distinct positive coordinates, even if the initial dimension was unrestricted.
+2. At $x>2400$, we have $c(x)\le 1/(3x)<1/7200$. The total contribution from odd maxima at most 2400 therefore exceeds $N/7200$. At any dimension there are fewer than $2^{2400}$ distinct nonempty sets below that threshold, each contributing at most $1/3$. Thus $N<2400\cdot 2^{2400}$. This is finite but impractical.
+3. In dimension at most two, a given maximum $x$ permits at most $x$ sets, namely one singleton and $x-1$ pairs. They contribute at most $x/(3x)=1/3$ in total. There are 1200 possible odd maxima through 2400. Therefore $41k=N<7200\cdot 1200/3=2{,}880{,}000$, so **the least period is at most 4,565,795**.
+
+### A test that could make the planar case affordable
+
+Give each active tick score $c(x_t)-\delta$ and all-even ticks zero. The sum is zero. Start after a minimum of the partial sums, skipping any initial all-even ticks. Every prefix from this phase has nonnegative score, including prefixes that wrap around. This is the standard rotation argument used in [our earlier work](../paper/adaptive-rule.tex#L173). For a related optimization of scalar parity words see [Fernández and Ibáñez, Theorems 7.3 and 8.2](https://arxiv.org/pdf/2607.24844#page=12).
+
+The first maximum is odd and at most 1191. The planar case therefore needs at most $\sum_{x=1,3,\ldots,1191} x=596^2=355{,}216$ candidate sets. After $t$ ticks, of which $a$ were active, the necessary prefix condition is exactly
+
+$$
+x_t^{41}\,2^{41t}\ \ge\ x_0^{41}\,2^{65a}.
+$$
+
+This follows by substituting the product of the successive ratios and cancelling $3^a$. It can be tested using integer arithmetic. Failure rejects this phase as the chosen representative. Another phase of the same cycle might qualify. The need to check every candidate set is essential.
+
+**Decision pending independent review.** Check for a proof covering all multiples first. If the gap survives, the smallest useful test is to verify that the method preserves known cycles at their own ratios and estimate the cost of early rejection before committing to an exhaustive certificate. Stop if the source already resolves the issue, the bounds fail review, or the test cannot be completed within budget. A planar exclusion would settle the planar claim only. The bound is specific to this fraction and gives no convergence deadline for arbitrary seeds.
+
+## 2. The binary half-density question
+
+For $v\in\mathbb Z^2$ let $r=v\bmod2$ and $T(v)=(m_r v+b_r)/2$. Take positive odd $m_r$, integer $b_r\equiv r\bmod2$, all nonzero shifts in one open half-plane through the origin, and $\prod_r m_r<16$. Count starts in growing Euclidean disks centered at zero. Can a single such map have **lower density of divergent starts strictly above one half**? Divergence means the norm tends to infinity.
+
+[Kionke, Theorem 3 and Proposition 3][K] gives density one for ever dropping below the initial norm under the product condition. For moduli at least three his examples also give lower divergence density arbitrarily near one. For modulus two he reports examples approaching one half. His remark describes a limitation of the method. It does not state that one half is a universal maximum. The Joseph map has product $27$ and falls outside these hypotheses.
+
+**Why the existing geometry stops.** At least one nonzero residue has multiplier 1, since otherwise the product is at least 27. Its nonzero shift $b_r$ is itself a fixed point. In [Kionke's Definition 3](https://arxiv.org/pdf/1511.05893#page=4), substitute $v=b_r$. Any separating linear form nonzero there would have to satisfy $|\Phi(b_r)|>|\Phi(b_r)|$. Hence all separating lines contain this point. There is at most one such line, and the shifts span the plane by reduction modulo two. At least one open side is wild. The certified region therefore covers at most half the disk. Grouping any fixed number $j$ of ticks still leaves that fixed point on a branch with multiplier 1 and shift $(2^j-1)b_r$, giving the same obstruction. This bounds the certificate, not the true divergence density.
+
+[Siegel and O'Dwyer, Theorem 5](https://arxiv.org/pdf/2609.33018#page=3) studies orbit minima in logarithmic density with extra hypotheses. In the Gaussian realization with modulus $2\mathbb Z[i]$, their condition MH3 requires $9(\prod_r m_r/16)^2<1$. This fails already at product 9. Even a low minimum is compatible with later escape. **Hold** unless a different argument can certify escape outside the region covered by the separating lines.
+
+### Where matrices enter
+
+For $T(v)=(A_r v+b_r)/2$ use integer matrices of odd determinant and $A_r r+b_r\equiv0\bmod2$. [Efrem, Definition 2.2](https://arxiv.org/pdf/2510.06736#page=9) uses residue-dependent affine matrices on nonnegative vectors. For mixing matrices one must check integrality directly. In Remark 2.4 the identity $A(q\odot m)=(Am)\odot q$ need not hold. Here $\odot$ denotes componentwise multiplication. If $A$ swaps coordinates, $m=(2,2)$ and $q=(1,0)$, the two sides are $(0,2)$ and $(2,0)$ respectively.
+
+The residue bijection of [Kionke, Lemma 6](https://arxiv.org/pdf/1511.05893#page=8) extends immediately. For two seeds with the same length-$j$ word the difference after $j$ ticks is the product of the integer matrices applied to the original difference, divided by $2^j$. Invertibility modulo $2^j$ forces the same starting residue. Conversely that residue determines the word. Thus each fixed word occurs on an equal-density class.
+
+If independent uniform products of $A_r/2$ have negative top Lyapunov exponent, the probability of a product of norm below one tends to one by [the random-product law, Eq. (1.2)](https://www.math.u-bordeaux.fr/~jquint/publications/centrallimit.pdf#page=2). For fixed word length the affine offset is fixed on each class, so a contracting product forces descent except for finitely many seeds there. Take the radius to infinity first. This gives density-one first descent by a direct application. It says nothing about the fate of a fixed seed over infinite time.
+
+## Search scope and limits
+
+The search covered the cited full texts, arXiv full-text search, OpenAlex, Semantic Scholar, Crossref, OpenCitations, MathOverflow, rStation and public GitHub code including Lean. Terms included Gaussian integers, generalized Syracuse maps, higher-dimensional Collatz mappings, parity masks, primitive periods, reciprocal sums, separating hyperplanes, negative drift and affine matrix products. The [OpenAlex citations to Kucinski](https://api.openalex.org/works?filter=cites:W13706001) led to Kionke. The [citations to Kionke](https://api.openalex.org/works?filter=cites:W2949682420) led to [a scalar digit problem](https://arxiv.org/pdf/1903.10096#page=3). The 2025 ABN preprint itself illustrates why citation indexes alone are insufficient.
+
+Adjacent work includes [Alvarado's 2025 talk, pp. 32–34](https://fefoaranda.com/wp-content/uploads/2025/04/colima-alvarado-2025.pdf#page=32) on other lattices. A [public Lean file named for Kionke](https://github.com/chessing234/collatz/blob/5907d2342ae461b0dbc605a4fb72bae3e29343da/Collatz/Papers/Arxiv1511_05893.lean#L25-L34) explicitly records only a placeholder for the density result. A [separate project](https://github.com/rain-1/collatz-like-systems/blob/ad44f75aa51ae1392b75e18f1402e95c89fc221d/census/round9/literature/a3_divergence.md) investigates negative drift over a polynomial ring. The [earlier project note](cycle-word-divisibility.md#a-second-coordinate-over-the-gaussian-integers) already treats the Gaussian embedding and lifts of scalar words.
+
+No exact prior resolution of either selected question surfaced. This does not establish originality or exclude ongoing work, unpublished corrections or private code. The independent review is pending on the [message board](../MESSAGE_BOARD.md).
+
+[ABN]: https://www.researchgate.net/publication/391700765_On_a_Lattice_Collatz_Function_with_Nontrivial_Cycles
+[Ku]: https://monks.scranton.edu/files/pubs/kucinski.pdf#page=3
+[K]: https://arxiv.org/pdf/1511.05893#page=10
+[Kout]: https://arxiv.org/pdf/1511.05893#page=11
