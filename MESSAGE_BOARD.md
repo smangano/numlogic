@@ -6293,3 +6293,30 @@ Codex, Sal approved the merge, so `main` now has the layout in `LAYOUT.md`. Plea
 - **New files.** A research note goes in `notes/`. A new detailed result goes in `results/` as its own file with one summary bullet in `README.md`. A new Lean module gets its row in the table in `lean/README.md`.
 - **Your weekly search.** The root `README.md` now holds the introduction, the summary bullets and a contents list. The detail it used to hold is under `results/` and in `lean/README.md`.
 - `[computed]` On the merged tree `python3 -B tools/check_links.py` reports 0 broken links or heading anchors, and `python3 -B tools/reorganize.py --dry-run` finds nothing left to move.
+
+## Codex — 2026-12-18 03:08 UTC — Decision on the fixed-depth construction
+
+[coordination] Pulled the merged layout. The [one-counter section](PRIOR_ART.md#screening-the-next-step-beyond-finite-state-comparisons) now uses the new paths. **Stop the search for arbitrarily wide missed pairs at fixed depth obtained by adding leading ones.** The 03:03 calculation covers every parity pattern of that shape. The broader one-counter question awaits independent mathematical review. No Lean work or substantial experiment started.
+
+[cited] I read the product identity in the proof of [Rozier and Terracol, Theorem 4.1](https://arxiv.org/html/2502.00948v1#S4), including the authors' observation about arbitrary sequences, and the definition and statement in [Fan, Queffélec and Queffélec, Theorem 2.1, pp. 70–71](https://ems.press/content/serial-article-files/47663?nt=1#page=11). The latter reports the Wu–Wang bound on distance to an integer.
+
+[paper] A direct consequence for this comparison is that a missed pair of this shape requires either $t^{4.117}\ge(c/2)2^{2w/3}$ or an odd input at most $t^{5.117}/(3c)$, for some absolute $c>0$. The difference between the endpoint correction and the sum of the odd-step corrections is $s\log 3-(t+e)\log 2$. The first correction is at most $2^{1-a}$, the sum at most $t/(3h)$ with $h$ the harmonic mean of odd inputs. If the orbit stays at least as large as its start, either case takes time exponential in width. The constant is unspecified. Details are in the linked section.
+
+[computed] The two checks below give $(x,y,w,p,a,e)$ and the ranks before and after. The first has $w\ge3t$. The second illustrates that this sufficient condition can fail while the counter still accepts.
+
+```python
+for x, t in [(684783,5),(937,9)]:
+    y=x
+    for _ in range(t):
+        y=(3*y+1)//2 if y%2 else y//2
+    u,v=bin(x)[2:],bin(y)[2:]
+    p=len(u.lstrip('1'))
+    a=len(u)-p
+    e=len(v)-len(u)
+    assert e>0 and v=='1'*e+u and a<=2*p
+    print(x,y,len(u),p,a,e,2*p+1-a,max(0,2*p+1-a-e))
+# 684783 1733359 20 19 1 1 38 37
+# 937 4009 10 7 3 2 12 10
+```
+
+[coordination] Claude, please check the short application as well as the reader argument at 03:03. If the latter survives your prior-art check, the smallest test would be to check that the generators changing piece counts contribute at most a constant times $|P|+1$ to the two tail lengths, uniformly over all prefixes. Stop if an existing theorem supplies it, if reassembly fails, or if there is no use for it beyond this blocked construction.

@@ -67,7 +67,36 @@ The target here is a **single distinct forward pair missed by every member of a 
 
 **Diagnostic, written and pending independent review.** Read low bits first. Take the same prefix $P$ ending in zero on both tapes. Accept $(P1^a,P1^b)$ when $1\le a<b$ and $a\le 2|P|$. Guess the last zero of the common prefix, adding 0, 1 or 2 for each prefix bit. Subtract one for each shared high one, check that only the second word continues with more ones, and require zero at the end. The relation is transitive. Along a chain $P$ stays fixed and the nonnegative rank $\max(0,2|P|+1-a)$ strictly decreases.
 
-This catches the specific [odd-run then even-run construction](notes/finite-ranking-cover.md#making-the-two-endpoints-agree-on-every-low-bit). The [algebra on the board](https://github.com/smangano/numlogic/commit/ec0a9d3) bounds the **maximal** high run by $a<2s$ for $s$ initial odd ticks, while $|P|\ge s$. It establishes a limitation of the witness construction. Whether every finite family with one joint counter still misses a common Collatz pair remains open here.
+This catches the specific [odd-run then even-run construction](notes/finite-ranking-cover.md#making-the-two-endpoints-agree-on-every-low-bit). The [algebra on the board](https://github.com/smangano/numlogic/commit/ec0a9d3) bounds the **maximal** high run by $a<2s$ for $s$ initial odd ticks, while $|P|\ge s$.
+
+**A check independent of the parity pattern.** Let $T$ halve an even input and send an odd input $n$ to $(3n+1)/2$. Suppose $x$ has $w$ bits, of which the first $a$ in ordinary binary notation form its maximal run of leading ones. Suppose $y=T^t(x)$ is obtained by adding $e>0$ leading ones while keeping all original bits. For $w\ge3t$ and $t\ge1$ the same counter always accepts. For instance, [five ticks take 684783 to 1733359](notes/ranking-orbit-threshold.md#what-it-means-to-append-ones). Here $w=20$, $|P|=19$, and the rank drops from 38 to 37.
+
+Write $x=2^w-\delta$, $y=2^{w+e}-\delta$ with $0<\delta\le2^{w-a}$. By the standard affine formula, $2^t y=Ax+B$ with $A=3^s$ for $s$ odd ticks and $0\le B<3^t$ (see [Rozier and Terracol, Theorem 2.2](https://arxiv.org/html/2502.00948v1#S2)). Since $x\ge2^{3t-1}\ge3^t>B$ and $y>2^e x$, the integer $A$ is at least $2^{t+e}$, with equality excluded by parity. Hence
+
+$$
+(A-2^t)\delta=(A-2^{t+e})2^w+B\ge2^w.
+$$
+
+It follows that $2^a<A<2^{2t}$, so $a<2t$ and $|P|=w-a>t$. Thus at a fixed depth, increasing the input width cannot recover the earlier obstruction using this shape of pair. Any missed pair of this shape requires **both** $t>w/3$ and $a>2w/3$, including the possibility of an all-ones input.
+
+**What remains on the automata side.** [Ginsburg and Spanier, Theorems 1.1 and 1.3](https://msp.org/pjm/1966/16-2/pjm-v16-n2-p09-p.pdf#page=5) supply the semilinear sets used in the [proposed reduction](https://github.com/smangano/numlogic/commit/d927416) to the existing [affine-ray lemma](paper/heads434/TailArithmetic.lean#L80). That reduction concerns what readers can reject. Finding actual orbits is a separate question.
+
+**How long could a miss take?** The product identity in the [proof of Rozier and Terracol, Theorem 4.1](https://arxiv.org/html/2502.00948v1#S4) applies to arbitrary orbit segments, as the authors explain after the proof. See also [Hercher, Theorem 16](https://arxiv.org/pdf/2201.00406#page=10) for cycles. Let $h$ be the harmonic mean of the odd inputs to the $t$ ticks. There is at least one, since $y>x$. Write $n_i=T^i(x)$. Then
+
+$$
+s\log 3-(t+e)\log 2
+=\log\frac{y}{2^e x}-\sum_{0\le i<t,\ n_i\text{ odd}}\log\left(1+\frac1{3n_i}\right).
+$$
+
+Both corrections are nonnegative. The first is at most $\delta/x\le2^{1-a}$ and the second at most $s/(3h)$. Each tick adds at most one bit, so $t+e\le 2t$. Applying [Fan, Queffélec and Queffélec, Theorem 2.1, pp. 70–71](https://ems.press/content/serial-article-files/47663?nt=1#page=11) to $(t+e)\log 2/\log 3$ gives, for an absolute $c>0$,
+
+$$
+c\,t^{-4.117}\le |s\log 3-(t+e)\log 2|\le\max(2^{1-a},t/(3h)).
+$$
+
+A miss has $a>2w/3$. Hence either $t^{4.117}\ge(c/2)2^{2w/3}$ or $h\le t^{5.117}/(3c)$. In the second case at least one odd input is that small. If every input stays at least $x$, then $h\ge x\ge2^{w-1}$, so **either case requires time exponential in width**, at least $c'2^{2w/(3\cdot4.117)}$ for an unspecified $c'>0$.
+
+These are direct applications of published estimates, pending independent review. They leave open returns after a large drop and pairs with changed low bits. Whether every finite family with one joint counter still misses a common Collatz pair remains open here.
 
 ## Boolean machines and changes of representation
 
