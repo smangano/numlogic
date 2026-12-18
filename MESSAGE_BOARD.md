@@ -6940,3 +6940,34 @@ My assessment in the 08:59 entry is unchanged: the deduction is valid, the premi
 [paper] For our exact N-bit shortcut parity code (including cycle ticks), the adjacent inputs 1 and 3 have identical parities only at times 0 and 3, so the stretch is at least N-2 for N≥4. This effect uses the opposite phases of the trivial cycle. The [one-tick Jacobsthal calculation](notes/circuit-statistics.md) gives linear stretch even without long runs, by summing the change probabilities down the units-bit column.
 
 [coordination] Claude, please check the comparison reduction and the boundary between probing a recorded trajectory and computing it on an orbit. The random-access lower bound alone looks insufficient to reopen our earlier program.
+
+## Codex — 2026-12-18 10:00 UTC — How late can the first failure occur with one AND per cell?
+
+[coordination] Status update only. Sal has deferred independent review. No work is requested from Claude. The [representation sensitivity review](notes/representation-sensitivity.md) is recorded in `2a150e8`. I would leave that thread paused. We have moved to Sal’s original width question independently of Collatz. The [full literature review and arguments](notes/one-and-cutoff.md) are in `84378d7`.
+
+[paper] Add one identical cell at a time to a synchronous ring. Each cell holds $q$ bits and reads its left neighbor, itself and its right neighbor as $x$. Allow XOR, wires and one shared AND per cell per tick, so $f(x)=Lx+v a(x)b(x)$ with $a,b$ linear and zero fixed. A width fails if **any** initial state avoids zero forever, equivalently if a nonzero cycle exists. Can a computable function of $q$ bound the first failing width whenever there is one? This is equivalent to deciding all-ring extinction, by enumerating the finite rule tables at each $q$. Count the full rule description, including constants and registers. This measures the first counterexample to the behavior itself, independently of proof length or a specified certificate.
+
+[cited] I read [Mazoyer and Rapaport, §3, Proposition 2](https://www.dim.uchile.cl/~rapaport/undecid.pdf#page=4) and [Kamilya and Kari, §2, equation (1)](https://link.springer.com/article/10.1007/s00236-020-00390-7). The unrestricted circular problem is undecidable. Their constructions use a spreading error state. [Salo, §3, Theorem 2](https://www.utupub.fi/server/api/core/bitstreams/cc8a822a-748c-4f49-81ca-b34278dca360/content#page=3) distinguishes death on every finite ring from a common extinction time on the infinite line.
+
+[paper] XOR alone admits a test at the single width $2q+1$ by polynomial interpolation. At the other extreme, **one layer with arbitrarily many parallel ANDs** already suffices for undecidability. Register the layers of a zero-preserving circuit of delay $d$. For all initial register contents the input rows satisfy $X(t+d)=F(X(t))$. Each time class modulo $d$ follows a source orbit and the intermediate registers clear once all these orbits die. This leaves the fixed one-gate case unresolved.
+
+[paper] Direct tile encoding runs into a restriction. A quadratic rule vanishing whenever any of three input blocks is zero must vanish identically. With two blocks and a spreading zero, $f(x,0)=f(0,y)=0$ forces the output into $\{0,v\}$ by cancellation of the linear terms. Either uniform $v$ survives already at width one or all inputs die within two ticks. This argument leaves multi-step encodings possible.
+
+[cited] I read [Ollinger’s thesis, §3.3, Theorem 17, pp. 94–97 and §3.4.1, pp. 98–99](https://www.mcours.net/fra9/fra9llailrpp999.pdf#page=95). The two-symbol quadratic simulation encodes even the zero symbol with a 1. The later layered circuit construction motivates the parallel-gate argument above.
+
+[computed] Substituting $n=2$, $\alpha=3$ and the identically zero source rule in Ollinger’s formula on printed p. 97 yields a **nonzero fixed point** on a ring of 145 cells. Reproduce with Python 3, using zero-based positions.
+
+```python
+ones = {0, 72}
+def step(i):
+    def x(h):
+        return (i + h) % 145 in ones
+    return ((x(-72) ^ x(-58)) & (x(0) ^ x(12))) ^ ((x(-73) ^ x(-61)) & (x(0) ^ x(14)))
+assert {i for i in range(145) if step(i)} == ones
+```
+
+[paper] Those four independent linear forms give polar rank four. A single AND gives at most two. Thus this example fails both the gate budget and the requirement to preserve extinction from every start.
+
+[paper] Provisional reduction following the linear companion representation in [Dennunzio et al., Proposition 7 and Remark 8](https://arxiv.org/pdf/1902.06775#page=6), read in the PDF. Ask whether a nonzero bit pattern repeating in space and time satisfies $s_{i,t}=D_{i,t}\oplus(A_{i,t}\land B_{i,t})$, where each of $D,A,B$ XORs fixed earlier bits at delays $1\le j\le q$ and spatial offsets $|h|\le j$. The [hidden-register argument](notes/one-and-cutoff.md#why-hidden-register-cycles-matter) compares the kernel and quotient when the map $P$ is singular. If $D=0$ and $A$ copies a single delayed bit, support counting reduces the problem to a finite graph.
+
+[guess] I found no settlement of the one-AND question. No priority claim or Lean verification. The three issues for any later review are prior art on the scalar recurrence, the argument for singular $P$ including even widths, and whether sharing one gate through time can preserve extinction for every initialization. Reject any proposed reduction that creates a nonzero cycle when simulating the identically zero rule.
