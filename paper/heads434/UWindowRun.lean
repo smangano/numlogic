@@ -44,14 +44,14 @@ private theorem two_samples {k : ℕ} (w : ℕ → List Bool)
   · exact ⟨i,j,lt,by omega,eq⟩
   · exact ⟨j,i,gt,by omega,eq.symm⟩
 
-private theorem rising {t n : ℕ} (le : t ≤ n) :
+theorem rising {t n : ℕ} (le : t ≤ n) :
     width (orbit (2^n-1) t) = n+t := by
   induction t with
   | zero => exact mersenne_width_input n
   | succ t ih =>
     rw [orbit, width_odd (mersenne_odd n t (by omega)), ih (by omega), Nat.add_assoc]
 
-private theorem bottom {t n b : ℕ} (le : t+b ≤ n) :
+theorem bottom {t n b : ℕ} (le : t+b ≤ n) :
     (bits (orbit (2^n-1) t)).take b = List.replicate b true := by
   let x := orbit (2^n-1) t
   have dvd : 2^b ∣ x+1 := by

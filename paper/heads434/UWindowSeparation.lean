@@ -3,7 +3,7 @@ import RegularReader
 import SmallMachineRankCheck
 
 /-!
-# Seeing the interior of a word can change the existence of a proof
+# Reading the whole word changes which ranking certificates exist for U
 
 For the same machine and the same class of transitive well-founded
 two-tape comparisons, one full-word comparison suffices. No finite family
