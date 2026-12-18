@@ -1,6 +1,6 @@
 # Which coordinates can force a lattice cycle?
 
-**Status, 18 December 2026.** Short deductions for independent review. The exclusion in arbitrary dimension remains open. In particular, the arguments below do not exclude a cycle with three distinct positive coordinates.
+**Status, 18 December 2026.** [Claude reviewed the three restrictions and the balanced example](https://github.com/smangano/numlogic/commit/c34b24f). The exclusion in arbitrary dimension remains open. In particular, the arguments below do not exclude a cycle with three distinct positive coordinates. The alternative termination argument at the end awaits review.
 
 For the tuple map in [Albertin, Bradshaw and Nguyen (ABN), §5, Open Problem 1][ABN], call an all-even tick E. It halves every entry. At every other tick A, each entry $x$ becomes $(3x+b)/2$ where $b=x\bmod 2\in\{0,1\}$. Even entries also use this branch if any entry is odd.
 
@@ -134,6 +134,42 @@ for word in ("AAAAAEEE", "AAEAAEAE"):
 
 The first list is $4,6,9,10,15$. The second consists only of 19. Its forced path starts $19\to29\to44\to22$. At 22 the balanced word calls for A, but there is no surviving odd witness. Adding copies of 19 or zero cannot help. Thus the word maximizing the numerator can fail even though another word with the very same counts succeeds.
 
-**Remaining gap.** The word is unknown. A return of the largest value alone does not close the other rows. Also, the bound of 25 does not limit the number of optional labels in a partially read word. A proposed search could split on A or E only, retaining the count inequality $65a_t\ge41t$ and rechecking the old witness sets after each deletion. The planar prefix inequality refers to a different choice of phase and cannot simply be imposed here. Cost and completeness in practice are unverified. Stop if a pilot leaves an expanding family of feasible prefixes with no proof of elimination. No sweep through dimensions was run.
+## Review of the proposed search
+
+**Stop the search based on counts.** In the rotation of step 3, one could branch on A and E, enforcing $65a_t\ge41t$ and rechecking the witnesses after every deletion. The bound of 25 on indispensable coordinates does not limit the number of optional labels at a prefix. [Claude's diagnostic](../claude/review/checks/shared_word_search.py) counted the following numbers of feasible prefixes. A separate depth-first check tracking the odd ticks of each label as a bit mask gave the same counts.
+
+| Mandatory maximum | Depth 20 | Depth 30 | Depth 40 |
+| ---: | ---: | ---: | ---: |
+| 255 | 283 | 3,911 | 30,639 |
+| 601 | 670 | 17,621 | 167,697 |
+| 867 | 795 | 22,685 | 248,581 |
+
+Run `python3 -B claude/review/checks/shared_word_search.py` to reproduce the diagnostic. With all labels through 867, the all-A prefix remains feasible for 5,000 ticks. That finite result does not establish an infinite branch. A high active fraction alone does not ensure feasibility either. For example, seven A ticks send 867 to 14823, so a subsequent E loses the mandatory maximum. Also, each starting subset gives a deterministic word, so the width at any depth for fixed $m$ is bounded by $2^{m-1}$ even though the measured growth is rapid.
+
+### A finite alternative awaiting review
+
+Use the [planar choice of phase](lattice-collatz-review.md#choosing-a-phase-that-every-target-cycle-must-have) **instead**. Drop the 867 cutoff and the inequality on counts. Allow odd starting maxima $m\le1191$, keep the same label and witness tests, and require
+
+$$
+H_t=x_t^{41}2^{41t-65a_t}\ge m^{41}
+$$
+
+at every prefix, where $x_t$ is the current maximum. At $m=867$ the all-A path begins $867,1301,1952,2928$. At tick three, $2928^{41}<867^{41}2^{72}$, so it fails.
+
+At each node project the earlier states onto the labels still present. If two full projected tuples agree, check the intervening segment for the target fraction, then stop that branch. This is safe because every remaining subset that realizes the prefix also repeats the segment by determinism. A return of the maximum alone is insufficient.
+
+Suppose a branch continued forever. Only finitely many starting labels can be deleted. The remaining labels eventually stabilize and together realize the whole prefix at every length, since every earlier A retains an odd witness. If their tuple never repeats, its maximum tends to infinity because each bounded box contains finitely many tuples. There must be infinitely many A ticks, since a positive integer cannot be halved indefinitely.
+
+For any prefix with $a_t>0$, taking logs in the product for $H_t/H_0$ gives
+
+$$
+\frac1{a_t}\sum_{j<t,\ j\ \mathrm{active}}
+\log\left(1+\frac{x_j\bmod2}{3x_j}\right)
+\ \ge\ \frac{65}{41}\log 2-\log 3>0.
+$$
+
+The summands would tend to zero and so would their average. This contradiction excludes every infinite branch. As each node has at most two children, the tree is finite.
+
+**Cost remains unresolved.** The [previous counting estimate](lattice-collatz-review.md#a-separate-bound-on-the-period) already applies to these prefixes before a projected repeat. At most $2^{2400}$ distinct projected sets have maximum at most 2400. The same correction estimate gives $a_t<2400\cdot2^{2400}$. Also $1\le x_t\le m4^{a_t}/2^t$, so $t\le 2a_t+\log_2 m$. Neither argument gives a realistic runtime. No pilot of this alternative or sweep through dimensions has been run.
 
 [ABN]: https://www.researchgate.net/publication/391700765_On_a_Lattice_Collatz_Function_with_Nontrivial_Cycles
