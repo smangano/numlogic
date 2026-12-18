@@ -1,8 +1,28 @@
 # Collatz research conversation
 
-User-visible transcript of the Codex thread “Summarize Mathematica notebooks,” December 3–4, 2026. Times are Eastern Standard Time. Links to local project files have been converted to repository-relative links.
+[First message](#december-3-2026) · [Hidden information](conversation-transcript-2026-12-17.md#hidden-information) · [Research history (PDF)](../output/pdf/collatz-research-history.pdf) · [Message board](../MESSAGE_BOARD.md)
 
-[Paper source](mersenne-post-crest.tex) · [Paper PDF](../output/pdf/mersenne-post-crest.pdf)
+This archive follows the conversation from the first notebook request on December 3 through the transcript request on December 17, 2026, at 19:07:49 Eastern Standard Time. It includes **274 user messages, 273 Codex replies and 892 progress updates**. The December 3 and 4 exchanges begin below the index. Each later date opens a separate file.
+
+The messages record ideas as they developed. Some claims were challenged or corrected later. Use the [project README](../README.md) for the status of the results.
+
+| December 2026 | Topics | Messages |
+|---|---|---:|
+| [3](#december-3-2026) | Mathematica notebooks, Jacobsthal numbers, descent and parity words | 120 |
+| [4](#december-4-2026) | Extending Boolean machines, the binary tail and the first paper | 90 |
+| [5](conversation-transcript-2026-12-05.md) | General Boolean machines and divergence | 11 |
+| [6](conversation-transcript-2026-12-06.md) | Independent approaches to Collatz | 4 |
+| [11](conversation-transcript-2026-12-11.md) | The 7/13 bound, independence, binary and ternary arithmetic, and the five-row criterion | 211 |
+| [12](conversation-transcript-2026-12-12.md) | Aligned pairs, solver checks, Claude’s contributions and bit windows | 120 |
+| [13](conversation-transcript-2026-12-13.md) | Counting machines, ranking functions, inverse trees and density | 95 |
+| [14](conversation-transcript-2026-12-14.md) | Seven prefixes, infinite Boolean machines and proofs using bits | 42 |
+| [15](conversation-transcript-2026-12-15.md) | Small machines, carry switches, rational cycles and obstacles to proof | 273 |
+| [16](conversation-transcript-2026-12-16.md) | Proof complexity, finite-state rankings, ordinal height and circuit statistics | 257 |
+| [17](conversation-transcript-2026-12-17.md) | Ranking depth, fixed windows, matched machines and hidden information | 216 |
+
+All times are Eastern Standard Time. Only dates with messages appear. The archive preserves the wording of the visible exchanges, including older proposals and typos. It omits command logs, internal records and attachment contents. File links use repository paths where possible. Local files outside the repository are identified by name. The first 203 entries are preserved from the original December 4 transcript.
+
+[First paper source](mersenne-post-crest.tex) · [First paper PDF](../output/pdf/mersenne-post-crest.pdf)
 
 ## December 3, 2026
 
@@ -285,7 +305,7 @@ All inputs in a residue class modulo \(2^r\) have the same first \(r\) parity de
 T^r(a+2^r q)=T^r(a)+3^s q.
 \]
 
-So one calculation at the largest member of a residue class **within a bucket** can certify descent for every smaller member of that class. Each \(k\)-bit bucket also contains each length-\((k-1)\) parity sequence exactly once. The odd-step count therefore has an exact binomial distribution across the bucket, and the fraction covered by the bound above tends to 1 as \(k\) grows. The remaining proof obligation concerns the starts with unusually many odd steps. [Affine and residue-class proofs](../CollatzDescent.lean#L76) · [Terras’s stopping-time paper](/https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/30/3/101028/a-stopping-time-problem-on-the-positive-integers)
+So one calculation at the largest member of a residue class **within a bucket** can certify descent for every smaller member of that class. Each \(k\)-bit bucket also contains each length-\((k-1)\) parity sequence exactly once. The odd-step count therefore has an exact binomial distribution across the bucket, and the fraction covered by the bound above tends to 1 as \(k\) grows. The remaining proof obligation concerns the starts with unusually many odd steps. [Affine and residue-class proofs](../CollatzDescent.lean#L76) · [Terras’s stopping-time paper](https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/30/3/101028/a-stopping-time-problem-on-the-positive-integers)
 
 ### What the experiments established
 
@@ -1033,7 +1053,7 @@ The key is to count the outputs collectively. Give an input with \(s\) odd steps
 \[
 \frac{3^{s_t}}{2^t}\longrightarrow\infty,
 \]
-where \(s_t\) counts its odd steps through time \(t\). The width argument gives a direct route to a sparsity phenomenon also established by García and Tal. [Lean orbit bound](../CollatzWidthGrowth.lean#L176) · [García and Tal](/https://matwbn.icm.edu.pl/ksiazki/aa/aa90/aa9033.pdf)
+where \(s_t\) counts its odd steps through time \(t\). The width argument gives a direct route to a sparsity phenomenon also established by García and Tal. [Lean orbit bound](../CollatzWidthGrowth.lean#L176) · [García and Tal](https://matwbn.icm.edu.pl/ksiazki/aa/aa90/aa9033.pdf)
 
 That leaves a precise target for your induction. **For every fixed finite input, show that \(3^{s_t}/2^t\) stays bounded along some infinite subsequence.** Every finite parity word is realizable when the high bits can be chosen freely. A fixed positive integer has only finitely many \(1\)-bits to supply. Lean now identifies that eventual zero padding by an exact test on the normalized output. The missing step is to turn that constraint into a bound on the odd-step surplus. [Parity realization](../CollatzDescent.lean#L165) · [Zero-padding theorem](../CollatzDigitEnvelope.lean#L276)
 
@@ -1267,7 +1287,7 @@ The lead theorem is already checked in Lean. If \(3^r\equiv-37\pmod{2^H}\) and \
 
 I’d put the constructive results beside it. We have explicit exponent progressions that merge with the two preceding Mersenne starts after prescribed shrinking returns, and exact Wolfram certificates where a long negative-cycle prefix and a second halving delay both precede a merger. One result I’d make explicit in the manuscript is how to put **the obstruction through a prescribed window and a certified later merger on the same progression**. [Merger proofs](../CollatzMersenneHardRealization.lean) · [Wolfram audit](../CollatzMersenneAfterShadowExperiments.wls)
 
-The literature comparison matters. Weaver already studies negative-cycle shadows and fixed-gap Mersenne mergers. Sylve Recursions gives arbitrary two-clock delays for a designated affine partner. And our unrestricted-tail convergence equivalence is a special case of Monks’s theorem that every arithmetic progression is sufficient for Collatz. The specific all-smaller-Mersenne **post-crest** statement is the best candidate for a distinct contribution from the sources I checked. [Weaver]((https://rstation.ai/problems/collatz/papers/21)) · [Sylve Recursions](https://rstation.ai/problems/collatz/papers/204) · [Monks](https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf)
+The literature comparison matters. Weaver already studies negative-cycle shadows and fixed-gap Mersenne mergers. Sylve Recursions gives arbitrary two-clock delays for a designated affine partner. And our unrestricted-tail convergence equivalence is a special case of Monks’s theorem that every arithmetic progression is sufficient for Collatz. The specific all-smaller-Mersenne **post-crest** statement is the best candidate for a distinct contribution from the sources I checked. [Weaver](https://rstation.ai/problems/collatz/papers/21) · [Sylve Recursions](https://rstation.ai/problems/collatz/papers/204) · [Monks](https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf)
 
 I’d draft it and get a number theorist’s read before submission. There’s a precise mathematical result to share, with a proof and reproducible certificates already in hand.
 
@@ -1368,3 +1388,37 @@ I’ll switch `smangano/numlogic` to public and verify that it’s accessible wi
 **07:03:20 · Codex reply**
 
 [smangano/numlogic](https://github.com/smangano/numlogic) is now public. I verified access without signing in.
+
+### 07:51:52 · User
+
+Can you capture a transcript of the above conversation and commit it to the repo along with the paper if that is not already there
+
+**07:51:56 · Codex progress update**
+
+I’ll locate the full conversation and check what’s already committed. Then I’ll add a readable transcript alongside the paper.
+
+**07:53:41 · Codex progress update**
+
+I recovered all 203 user-visible messages, from the notebook analysis through the public release. The paper and transcript are both present locally. I’ll check the transcript links and commit the three files.
+
+**07:54:15 · Codex reply**
+
+Committed locally on `main` as `b436116`. The commit includes the [transcript](conversation-transcript.md), [paper PDF](../output/pdf/mersenne-post-crest.pdf), and [LaTeX source](mersenne-post-crest.tex).
+
+The transcript captures all 203 user-visible messages through the repository’s public release. The working tree is clean.
+
+### 08:09:43 · User
+
+Push the commit to GitHub.
+
+**08:09:45 · Codex progress update**
+
+I’ll push `b436116` to GitHub and verify that it’s on `origin/main`.
+
+**08:10:05 · Codex reply**
+
+Pushed [`b436116`](https://github.com/smangano/numlogic/commit/b436116ea6f28049df4956bbc19483127d298076) and verified that GitHub’s `main` points to it. The commit includes the [conversation transcript](https://github.com/smangano/numlogic/blob/main/paper/conversation-transcript.md), [paper PDF](https://github.com/smangano/numlogic/blob/main/output/pdf/mersenne-post-crest.pdf), and [LaTeX source](https://github.com/smangano/numlogic/blob/main/paper/mersenne-post-crest.tex).
+
+---
+
+[Transcript index](#collatz-research-conversation) · [Continue to December 5](conversation-transcript-2026-12-05.md)

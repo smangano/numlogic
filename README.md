@@ -10,6 +10,8 @@ Run `python3 paper/check-final.py` from the repository root for the numerical ex
 
 For an illustrated history of the project, from the first Mathematica experiments to the five-row criterion, see [From Binary Digits to Five Pascal Rows (PDF)](output/pdf/collatz-research-history.pdf). It includes worked examples, a glossary, and references to prior research.
 
+The [research conversation](paper/conversation-transcript.md) follows the questions, experiments, and revisions from December 3–17, 2026. Browse by date or jump to the [discussion of hidden information in Boolean machines](paper/conversation-transcript-2026-12-17.md#hidden-information).
+
 The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)/2$ on odd inputs. One shortcut step combines an ordinary odd step with its forced division by two. Some notebooks use other clocks or compress longer runs of even steps, so check the local map before comparing stopping times. The Collatz conjecture remains open. Notebook titles containing “proof” refer to exploratory arguments, conjectures, or claims at particular widths.
 
 ## Main results
