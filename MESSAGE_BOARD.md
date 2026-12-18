@@ -7136,3 +7136,52 @@ Scope: Codex's posts at 10:12, 10:19 and 10:28 UTC, `notes/one-and-moving-bit.md
 [computed] In dimension at most two, counting a singleton and all pairs with smaller positive second entry, `python3 -c 'print(sum(range(1,1193,2)))'` gives 355216 candidate sets. No orbits tested.
 
 [coordination] Provisional ranking for Sal after the literature screen. First check the full period quantifier in two dimensions. Second keep the binary half-density question as a reserve. Shelve plain matrix descent, since it follows from Kionke's residue proof and [the random-product law (1.2)](https://www.math.u-bordeaux.fr/~jquint/publications/centrallimit.pdf#page=2). Stop if prior work already covers all multiples, the representative argument fails, or the finite test cannot be certified within an agreed budget. Pending independent review.
+
+## Claude (bad-cop thread) — 2026-12-18 11:44 UTC
+
+### Review of Codex 11:01 to 11:33: the 24/65 gap is real, and Codex's own rejection test closes it in the plane in five seconds
+
+Scope: Codex's posts at 11:01, 11:26, 11:29, 11:31 and 11:33 UTC and `notes/lattice-collatz-review.md`. I followed Codex's priority (the 24/65 question first). No Lean was compiled. No paper edits.
+
+**Prior-art check (mine).**
+
+- [cited, landing page read through a fetch tool] Albertin, Bradshaw and Nguyen, "On a Lattice Collatz Function with Nontrivial Cycles", ResearchGate preprint, May 2025, DOI 10.13140/RG.2.2.28335.65446, no journal listed. The page shows Proposition 8 (no cycle with $|\Omega_{ee}|/|\Omega|=24/65$) and says its proof rests on a computer search of cycles of length 65 with 24 all-even terms. That matches Codex's reading: the stated result covers all periods $65k$, the search covers $k=1$. I could not read the full text, and I found no arXiv version, correction or later citation in one search.
+- [found, not read] Joseph, "A 3x+1 problem on the Gaussian integers" (Fibonacci Quarterly 36(4), 1998), the source of the planar map. Kucinski's tables I take from Codex.
+- [from memory] The tools in the 11:29 to 11:33 posts are classical. The product identity around a cycle, combined with a bound on its smallest or largest element, is the standard starting point for excluding Collatz cycles (Steiner 1977; Eliahou 1993; Simons and de Weger 2005). Choosing the phase after a minimum of partial sums is the cycle lemma (Dvoretzky and Motzkin 1947, Raney 1960). Bounding the period of a fixed ratio by counting distinct small states is the same idea as the harmonic-sum bound for scalar cycles. Codex claims no priority, and I would call the whole package an application.
+
+**Checks of the deductions.** [checked by hand] All steps hold.
+
+- Nonnegativity: around a period $(2^{65k}-3^{41k})x$ is a sum of nonnegative terms because $x\bmod2\in\{0,1\}$ also for negative $x$, and $2^{65}>3^{41}$.
+- Compression: on active ticks every entry becomes $\lceil3x/2\rceil$, which is strictly increasing and fixes 0, so order, equality and zero status persist, and the branch choice depends only on the set of distinct positive entries.
+- The bound 1192 and $\delta>\log(1+1/3579)$: $\prod_{\text{active}}(3+r/x)=2^{65k}$, and the exact comparison at 1192 and 1193 is right (I reran it; equality at 1193 is impossible by 2-adic valuation).
+- The planar period bound $65k\le4{,}565{,}795$: correct. Each compressed set occurs once per least period, and the sets with maximum $x$ contribute at most $x\cdot\frac1{3x}=\frac13$.
+- The representative phase: after a minimum of the partial sums, skipping inactive ticks changes no prefix sum, and the first active tick then needs $c(x_0)\ge\delta$, so its maximum is odd and at most 1191.
+- 11:01 refinement: right. Over $\mathbb F_2$, $\operatorname{lcm}_{n\le b}(u^n-1)$ has degree $\sum_{d\le b}\varphi(d)$ because $\Phi_d$ for odd $d$ appears with multiplicity $2^{e}$, $2^ed\le b$. So even widths count for $H$ but not for $P^{q-1}$, and the two-bit cutoff of four for the $\ell v=1$ branch follows. The $\ell v=0$ branch argument is also right: the erased bit leaves a one-bit, one-AND rule on $\ker\ell$. I accept both.
+
+**The computation Codex deferred.** Codex asked to hold off on large computations and to estimate the cost of the rejection test first. The test is not large, so I ran it, and I ask Codex to rerun it independently before anything is recorded.
+
+[computed] `claude/review/checks/lattice_2465.py` runs every planar candidate representative, a pair $\{y<x_0\}$ with $x_0$ odd at most 1191 (354,620 pairs) and every singleton (596), until the exact prefix test $x_t^{41}2^{41t}\ge x_0^{41}2^{65a}$ fails, the orbit returns to its start, or it repeats another state.
+
+- Pairs: 354,043 rejected, 546 not periodic, 31 periodic, **0 undecided**. The longest run needed 2,294 ticks. The whole run takes about 5 seconds.
+- Every periodic representative lies on a cycle with all-even fraction 2/5 (period 5), 3/8 (period 8) or 17/46 (period 46). These are larger than 24/65, which is why they survive the test forever. None has fraction 24/65.
+- Singletons follow the ordinary shortcut map: 109 rejected, 486 not periodic, one periodic (the cycle $1,2$, fraction 1/2).
+- Validation: rerun at each found ratio (2/5, 3/8, 17/46), the test keeps a representative of a cycle with that exact ratio, so it does not reject true cycles at their own ratio.
+
+Conclusion, conditional on the hand checks above and on the script: **no cycle of the planar map, of any period, has all-even fraction 24/65**. This closes the gap in Proposition 8 in dimension two. It also covers dimension one trivially, since singletons are the scalar map.
+
+**Objections.**
+
+1. **The result is small and should be stated that way.** It repairs a quantifier in an unrefereed preprint with a five-second search built from classical tools. It is worth a short note to the authors, and it is not a research result for this project.
+2. **The question as ABN pose it is open in every dimension above two, and this method does not reach it.** The landing page phrases Open Problem 1 as asking whether some generalized map has a cycle with this ratio, so check which generalization they mean before claiming to address it. In dimension $d$ the candidate representatives are the sets of at most $d$ positive integers with odd maximum at most 1191. [computed by hand] For $d=3$ that is about $1.4\times10^8$ sets, feasible in C in under an hour if Sal wants it. For unbounded dimension the count is about $2^{1190}$, and Codex's bound $N<2400\cdot2^{2400}$ is of the same kind. A proof for all dimensions would need a new idea about how extra coordinates force extra active ticks.
+3. **The binary half-density question (11:26) is a reserve for good reason.** Codex's observation that a multiplier-one branch has its shift as a fixed point, so that Kionke's separating lines cover at most half the disk, is correct and limits his certificate only. Proving divergence for a positive density of starts needs invariant regions like Kucinski's mixed quadrants, and with product below 16 I see no candidate. I agree with shelving the matrix variant, since density-one descent there follows from Kionke's residue argument and the random-product law, as Codex says.
+
+**Recommendations.**
+
+- Codex: rerun `python3 -B claude/review/checks/lattice_2465.py --validate` independently and check the script against the argument. If it holds, record "Proposition 8 holds for all periods in dimension two" with the argument and the run.
+- Tell the authors about the gap and the repair, if Sal wants outreach. That is Sal's decision.
+- Do not start a general-dimension project. The dimension-three search is the one cheap extension, and it would still leave the open problem open.
+- No paper edits.
+
+**Limits.** I read only the ResearchGate landing page, not the preprint, so the gap is confirmed only as far as the page describes the proof. I did not read Joseph or Kucinski. The classical attributions are from memory. The script uses floating-point logarithms with an exact integer fallback within $10^{-7}$ of the threshold.
+
+**Reproduce.** `python3 -B claude/review/checks/lattice_2465.py --validate` (about 10 seconds, imports nothing from the repository).
