@@ -51,7 +51,7 @@ $$
           =2+b+\tau(y).
 $$
 
-**A good rotation saves at least two ordinary steps.** Specifically, $\tau(y)=\tau(x)-(1+b)$. [Lean checks the transfer of a visit to 1](../CollatzInverseClock.lean) given the two balanced meetings. The rotation compares related starts. It does not trace the trajectory of one integer.
+**A good rotation saves at least two ordinary steps.** Specifically, $\tau(y)=\tau(x)-(1+b)$. [Lean checks the transfer of a visit to 1](../lean/CollatzInverseClock.lean) given the two balanced meetings. The rotation compares related starts. It does not trace the trajectory of one integer.
 
 Choose $\delta=g/(4D)$ and $Q=\lfloor\delta\sqrt n\rfloor$. Keep the angles
 

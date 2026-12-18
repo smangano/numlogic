@@ -90,28 +90,28 @@ Most Collatz work dates from 2019–2020. The Fermat and volume-curve notebooks 
 
 | Notebook | Purpose and status |
 |---|---|
-| [Collatz.nb](../Collatz.nb) | Numerical trajectories, binary visualizations, and Boolean transitions for widths 2–7. Not standalone; outputs are stripped and several definitions come from other notebooks. |
-| [CollatzData.nb](../CollatzData.nb) | Data-mining scratchpad for bit counts, stopping times, and transition rules. Contains hand-pasted data, undefined dependencies, and malformed cells. |
-| [CollatzLogic.nb](../CollatzLogic.nb) | Core truth-table experiment generating `rules1` through `rules11`. Finds stable lower-bit patterns, but repeatedly overwrites definitions and contains an unnecessary loop that greatly inflates computation. |
-| [CollatzLogicGenerator.nb](../CollatzLogicGenerator.nb) | Encodes the observed highest-bit recurrence using `collatzHighBit`, `collatz2nHighBit`, `new2`, and `incr`. Experimental and unproved; no saved verification outputs. |
-| [CollatzPatterns.nb](../CollatzPatterns.nb) | Pattern mining for recursive `high2` and `high3` formulas. Ends with incomplete definitions and an aborted `high3[500]`, exposing expression-growth limits. |
-| [CollatzFinal.nb](../CollatzFinal.nb) | Large laboratory notebook developing `high1/high2/high3`, symbolic iteration, and proof attempts. Despite its name, it contains aborted runs, stale outputs, global-state dependencies, and an apparent indexing bug. |
-| [ProofOfCollatz.nb](../ProofOfCollatz.nb) | Earlier exposition of the recursive bit generator. Contains useful finite checks but an unfinished induction, undefined helpers, and the typo `n_Intger`. |
-| [CollatzConsise.nb](../CollatzConsise.nb) | Best conceptual overview. Defines `collatzTLogic`, symbolic evaluation, `collatzProof[k]`, high-bit observations, and cycle experiments. Still a draft with TODOs, six saved error messages, and inconsistent saved output. |
-| [CollatzProofs.nb](../CollatzProofs.nb) | Hand-worked finite proofs for 2–5-bit ranges. The 2–4-bit cases are plausible finite case analyses; the 5-bit section is unfinished and switches to numerical tracing. |
-| [collatz3Proof.nb](../collatz3Proof.nb) | Symbolically composes the map for the 3-bit range until it reaches a smaller state and prints `"QED"`. A finite certificate contingent on external definitions, not a general proof. |
-| [ProvingCollatzRecurrence.nb](../ProvingCollatzRecurrence.nb), [ProvingCollatzRecurrence2.nb](../ProvingCollatzRecurrence2.nb) | Build \(3n+1\) using Boolean full adders. This is the most principled route to deriving the recurrence, but neither notebook completes the derivation or induction. |
-| [proof1forcollatz.nb](../proof1forcollatz.nb) | Prose lemma that \(3n+1\) has at least two zero binary digits for odd \(n\). Essentially correct, but the second zero need not be trailing, so it gives no additional factor-of-two contraction. |
-| [BoolProb.nb](../BoolProb.nb) | Estimates densities of Boolean formulas and observes quantities approaching \(1/3\). Depends on absent definitions and makes structural independence assumptions that require care. |
-| [BooleanAdder.nb](../BooleanAdder.nb) | Symbolic full-adder and ripple-carry experiments. Potentially useful infrastructure, but it depends on undefined `symbolic2Matrix` and contains inconsistent saved output. |
-| [CollatzCycles.nb](../CollatzCycles.nb) | Symbolic iteration and pairwise cross-term checks. Almost the entire notebook is a large saved matrix; it produces no explicit cycle theorem. |
-| [CollatzJacobsthalNumbers.nb](../CollatzJacobsthalNumbers.nb), [scratch version](../CollatzJacobsthalNumbers-scratch.nb) | Most self-contained mathematical result: classifies one-step transitions between power-of-two buckets and connects counts to Jacobsthal numbers. The scratch notebook provides exploratory provenance. |
-| [ColatzTest.nb](../ColatzTest.nb), [ColatzTes.nb](../ColatzTes.nb) | MUnit tests for an external `CollatzBinary.m` package that is absent from the repository. One notebook records `25 → 46` instead of 38; the later one saves two passing tests through 7 bits. |
-| [bcolatzScratch.nb](../bcolatzScratch.nb) | Alternative/base-3 experiment. Mostly disconnected and depends on numerous undefined symbols. |
-| [BooleanLogicAndCollatz.nb](../BooleanLogicAndCollatz.nb) | Unfinished journal-article template with an abstract and headings but mostly stock placeholders; no executable code. |
-| [Fermat.nb](../Fermat.nb) | Unrelated expansion of binary polynomial forms resembling \(A^2+B^2=C^2\) and cubic equations. It neither constrains digits to Boolean values nor solves or proves anything; equations are inconsistent between cells. |
-| [volumecurves.nb](../volumecurves.nb) | Unrelated quartic “Monday” and “Tuesday” volume curves. No source data, units, fit procedure, or interpretation. |
-| [scratchBoolean.nb](../scratchBoolean.nb) | Empty notebook. |
+| [Collatz.nb](../notebooks/Collatz.nb) | Numerical trajectories, binary visualizations, and Boolean transitions for widths 2–7. Not standalone; outputs are stripped and several definitions come from other notebooks. |
+| [CollatzData.nb](../notebooks/CollatzData.nb) | Data-mining scratchpad for bit counts, stopping times, and transition rules. Contains hand-pasted data, undefined dependencies, and malformed cells. |
+| [CollatzLogic.nb](../notebooks/CollatzLogic.nb) | Core truth-table experiment generating `rules1` through `rules11`. Finds stable lower-bit patterns, but repeatedly overwrites definitions and contains an unnecessary loop that greatly inflates computation. |
+| [CollatzLogicGenerator.nb](../notebooks/CollatzLogicGenerator.nb) | Encodes the observed highest-bit recurrence using `collatzHighBit`, `collatz2nHighBit`, `new2`, and `incr`. Experimental and unproved; no saved verification outputs. |
+| [CollatzPatterns.nb](../notebooks/CollatzPatterns.nb) | Pattern mining for recursive `high2` and `high3` formulas. Ends with incomplete definitions and an aborted `high3[500]`, exposing expression-growth limits. |
+| [CollatzFinal.nb](../notebooks/CollatzFinal.nb) | Large laboratory notebook developing `high1/high2/high3`, symbolic iteration, and proof attempts. Despite its name, it contains aborted runs, stale outputs, global-state dependencies, and an apparent indexing bug. |
+| [ProofOfCollatz.nb](../notebooks/ProofOfCollatz.nb) | Earlier exposition of the recursive bit generator. Contains useful finite checks but an unfinished induction, undefined helpers, and the typo `n_Intger`. |
+| [CollatzConsise.nb](../notebooks/CollatzConsise.nb) | Best conceptual overview. Defines `collatzTLogic`, symbolic evaluation, `collatzProof[k]`, high-bit observations, and cycle experiments. Still a draft with TODOs, six saved error messages, and inconsistent saved output. |
+| [CollatzProofs.nb](../notebooks/CollatzProofs.nb) | Hand-worked finite proofs for 2–5-bit ranges. The 2–4-bit cases are plausible finite case analyses; the 5-bit section is unfinished and switches to numerical tracing. |
+| [collatz3Proof.nb](../notebooks/collatz3Proof.nb) | Symbolically composes the map for the 3-bit range until it reaches a smaller state and prints `"QED"`. A finite certificate contingent on external definitions, not a general proof. |
+| [ProvingCollatzRecurrence.nb](../notebooks/ProvingCollatzRecurrence.nb), [ProvingCollatzRecurrence2.nb](../notebooks/ProvingCollatzRecurrence2.nb) | Build \(3n+1\) using Boolean full adders. This is the most principled route to deriving the recurrence, but neither notebook completes the derivation or induction. |
+| [proof1forcollatz.nb](../notebooks/proof1forcollatz.nb) | Prose lemma that \(3n+1\) has at least two zero binary digits for odd \(n\). Essentially correct, but the second zero need not be trailing, so it gives no additional factor-of-two contraction. |
+| [BoolProb.nb](../notebooks/BoolProb.nb) | Estimates densities of Boolean formulas and observes quantities approaching \(1/3\). Depends on absent definitions and makes structural independence assumptions that require care. |
+| [BooleanAdder.nb](../notebooks/BooleanAdder.nb) | Symbolic full-adder and ripple-carry experiments. Potentially useful infrastructure, but it depends on undefined `symbolic2Matrix` and contains inconsistent saved output. |
+| [CollatzCycles.nb](../notebooks/CollatzCycles.nb) | Symbolic iteration and pairwise cross-term checks. Almost the entire notebook is a large saved matrix; it produces no explicit cycle theorem. |
+| [CollatzJacobsthalNumbers.nb](../notebooks/CollatzJacobsthalNumbers.nb), [scratch version](../notebooks/CollatzJacobsthalNumbers-scratch.nb) | Most self-contained mathematical result: classifies one-step transitions between power-of-two buckets and connects counts to Jacobsthal numbers. The scratch notebook provides exploratory provenance. |
+| [ColatzTest.nb](../notebooks/ColatzTest.nb), [ColatzTes.nb](../notebooks/ColatzTes.nb) | MUnit tests for an external `CollatzBinary.m` package that is absent from the repository. One notebook records `25 → 46` instead of 38; the later one saves two passing tests through 7 bits. |
+| [bcolatzScratch.nb](../notebooks/bcolatzScratch.nb) | Alternative/base-3 experiment. Mostly disconnected and depends on numerous undefined symbols. |
+| [BooleanLogicAndCollatz.nb](../notebooks/BooleanLogicAndCollatz.nb) | Unfinished journal-article template with an abstract and headings but mostly stock placeholders; no executable code. |
+| [Fermat.nb](../notebooks/Fermat.nb) | Unrelated expansion of binary polynomial forms resembling \(A^2+B^2=C^2\) and cubic equations. It neither constrains digits to Boolean values nor solves or proves anything; equations are inconsistent between cells. |
+| [volumecurves.nb](../notebooks/volumecurves.nb) | Unrelated quartic “Monday” and “Tuesday” volume curves. No source data, units, fit procedure, or interpretation. |
+| [scratchBoolean.nb](../notebooks/scratchBoolean.nb) | Empty notebook. |
 
 ## Mathematical assessment
 
@@ -176,7 +176,7 @@ I found a single Boolean update that replaces the three separate high-bit recurr
 
 **19:56:27 · Codex reply**
 
-Yes. The three separate high-bit recurrences in [CollatzConsise.nb](../CollatzConsise.nb#L1110) can be replaced by one Boolean update derived directly from the accelerated Collatz map. The same analysis exposes a flaw in how the notebook tests descent.
+Yes. The three separate high-bit recurrences in [CollatzConsise.nb](../notebooks/CollatzConsise.nb#L1110) can be replaced by one Boolean update derived directly from the accelerated Collatz map. The same analysis exposes a flaw in how the notebook tests descent.
 
 ### One update for every bit width
 
@@ -198,11 +198,11 @@ This proves the notebook’s observation that the lower \(k-2\) output bits carr
 
 Start with `{p, False}` for the one-bit input, then replace the top two output bits with this triple at each extension. This gives an inductive construction for every width. It also directly proves that the two highest output bits are mutually exclusive.
 
-Wolfram confirmed agreement with arithmetic for every input through 12 bits and symbolic equivalence to the `CollatzConsise.nb` generator through 13 bits. The earlier generator does have a concrete discrepancy: on the zero-padded 11-bit input 681, it predicts bit 10 is set, but \(T(681)=1022<1024\). [CollatzLogicGenerator.nb](../CollatzLogicGenerator.nb#L356)
+Wolfram confirmed agreement with arithmetic for every input through 12 bits and symbolic equivalence to the `CollatzConsise.nb` generator through 13 bits. The earlier generator does have a concrete discrepancy: on the zero-padded 11-bit input 681, it predicts bit 10 is set, but \(T(681)=1022<1024\). [CollatzLogicGenerator.nb](../notebooks/CollatzLogicGenerator.nb#L356)
 
 ### Test first descent for each input
 
-The current `collatzProof[k]` looks for a **single iteration** when every input is below \(2^{k-1}\). It returns `False` at \(k=2\) because its input set includes both 1 and 2. They alternate, so they are never both below 2 at the same time. The actual two-bit inputs, 2 and 3, each reach 1 within five steps. [CollatzConsise.nb](../CollatzConsise.nb#L4817)
+The current `collatzProof[k]` looks for a **single iteration** when every input is below \(2^{k-1}\). It returns `False` at \(k=2\) because its input set includes both 1 and 2. They alternate, so they are never both below 2 at the same time. The actual two-bit inputs, 2 and 3, each reach 1 within five steps. [CollatzConsise.nb](../notebooks/CollatzConsise.nb#L4817)
 
 The induction needs each exact \(k\)-bit input to cross below \(2^{k-1}\) **at least once**. For a bounded symbolic check, ask whether any starting input stays at or above that threshold at *every* step through a bound \(B\). If that condition is unsatisfiable, the whole bucket is certified. I checked this numerically for the 10-bit bucket: every start drops below 512 within 84 accelerated steps, and 937 takes all 84.
 
@@ -238,7 +238,7 @@ I’ll trace the notebook’s “case 3” count back to the odd-input formula. 
 
 **20:02:42 · Codex reply**
 
-Yes. The Jacobsthal numbers appear because the odd Collatz branch produces outputs spaced by **3**, while the bucket boundary is a power of **2**. Powers of two alternate between remainders 1 and 2 modulo 3. That alternation explains exactly when the notebook gets \(J_{k-1}\) and when it gets \(J_{k-1}+1\). [CollatzJacobsthalNumbers.nb](../CollatzJacobsthalNumbers.nb#L865)
+Yes. The Jacobsthal numbers appear because the odd Collatz branch produces outputs spaced by **3**, while the bucket boundary is a power of **2**. Powers of two alternate between remainders 1 and 2 modulo 3. That alternation explains exactly when the notebook gets \(J_{k-1}\) and when it gets \(J_{k-1}+1\). [CollatzJacobsthalNumbers.nb](../notebooks/CollatzJacobsthalNumbers.nb#L865)
 
 Let \(N=2^{k-1}\), so the \(k\)-bit bucket runs from \(N\) to \(2N-1\). Write its odd inputs starting from the top as \(x=2N-1-2r\). The shortcut step gives
 
@@ -255,7 +255,7 @@ Now put \(m=k-1\). The Jacobsthal number \(J_m=(2^m-(-1)^m)/3\) counts the integ
 
 For example, at \(k=5\) the interval is \(0,\ldots,15\). There are six multiples of 3, but only five numbers congruent to 1 modulo 3. That’s the notebook’s `case3[5] = 6` versus \(J_4=5\).
 
-The apparent exception at \(k=1\) comes from the enumeration starting at `2^(k-1)+1`, which skips the only input, \(1\). Since \(T(1)=2\), the true up-count is 1, and the same formula covers that case too. [Enumeration cell](../CollatzJacobsthalNumbers.nb#L695)
+The apparent exception at \(k=1\) comes from the enumeration starting at `2^(k-1)+1`, which skips the only input, \(1\). Since \(T(1)=2\), the true up-count is 1, and the same formula covers that case too. [Enumeration cell](../notebooks/CollatzJacobsthalNumbers.nb#L695)
 
 ### 20:04:01 · User
 
@@ -295,7 +295,7 @@ The parity argument gives an all-width conditional result. For a \(k\)-bit start
 
 **20:14:41 · Codex reply**
 
-I proved a partial descent bound. For a \(k\)-bit starting value, count the odd steps \(s\) among its first \(k-1\) shortcut Collatz steps. **If \(3^{s+1}\le 2^{k-1}\), the orbit drops below its original bit-length bucket within those \(k-1\) steps.** Lean checks this implication for every width. A bound covering every starting value remains open. Lean also checks that the universal bucket-descent statement is equivalent to the Collatz conjecture. [Lean proofs](../CollatzBucketBounds.lean#L318) · [Equivalence theorem](../CollatzBucketBounds.lean#L105)
+I proved a partial descent bound. For a \(k\)-bit starting value, count the odd steps \(s\) among its first \(k-1\) shortcut Collatz steps. **If \(3^{s+1}\le 2^{k-1}\), the orbit drops below its original bit-length bucket within those \(k-1\) steps.** Lean checks this implication for every width. A bound covering every starting value remains open. Lean also checks that the universal bucket-descent statement is equivalent to the Collatz conjecture. [Lean proofs](../lean/CollatzBucketBounds.lean#L318) · [Equivalence theorem](../lean/CollatzBucketBounds.lean#L105)
 
 ### How the proof attempt works
 
@@ -305,13 +305,13 @@ All inputs in a residue class modulo \(2^r\) have the same first \(r\) parity de
 T^r(a+2^r q)=T^r(a)+3^s q.
 \]
 
-So one calculation at the largest member of a residue class **within a bucket** can certify descent for every smaller member of that class. Each \(k\)-bit bucket also contains each length-\((k-1)\) parity sequence exactly once. The odd-step count therefore has an exact binomial distribution across the bucket, and the fraction covered by the bound above tends to 1 as \(k\) grows. The remaining proof obligation concerns the starts with unusually many odd steps. [Affine and residue-class proofs](../CollatzDescent.lean#L76) · [Terras’s stopping-time paper](https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/30/3/101028/a-stopping-time-problem-on-the-positive-integers)
+So one calculation at the largest member of a residue class **within a bucket** can certify descent for every smaller member of that class. Each \(k\)-bit bucket also contains each length-\((k-1)\) parity sequence exactly once. The odd-step count therefore has an exact binomial distribution across the bucket, and the fraction covered by the bound above tends to 1 as \(k\) grows. The remaining proof obligation concerns the starts with unusually many odd steps. [Affine and residue-class proofs](../lean/CollatzDescent.lean#L76) · [Terras’s stopping-time paper](https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/30/3/101028/a-stopping-time-problem-on-the-positive-integers)
 
 ### What the experiments established
 
-- **Mathematica exhaustively measured the sharp bounds through 20 bits**, covering every start from 2 through 1,048,575. The 20-bit maximum was **199 steps**, attained by **837,799**. The notebook’s `10 k` cap already fails at five bits, where **27 takes 65 steps** to drop below 16. [Mathematica script](../CollatzDescentExperiments.wls)
-- **Lean independently certified the sharp bounds through 16 bits**, checking both that every start drops within the reported bound and that a witness requires that many steps. [Finite certificates](../CollatzBucketBounds.lean#L245)
-- **The residue search certified strict numerical descent** for **97.39%** of classes modulo \(2^{20}\) within 20 steps. This uses the weaker target \(T^t(n)<n\). One family shows why the horizon has to grow with width: \(2^k-1\) takes \(k\) consecutive odd steps and reaches \(3^k-1\). Even halving at every subsequent step would require a total of at least \(\lfloor\log_2(3^k-1)\rfloor+2\) steps to leave the bucket. [Lean-checked lower-bound argument](../CollatzBucketBounds.lean#L161)
+- **Mathematica exhaustively measured the sharp bounds through 20 bits**, covering every start from 2 through 1,048,575. The 20-bit maximum was **199 steps**, attained by **837,799**. The notebook’s `10 k` cap already fails at five bits, where **27 takes 65 steps** to drop below 16. [Mathematica script](../experiments/CollatzDescentExperiments.wls)
+- **Lean independently certified the sharp bounds through 16 bits**, checking both that every start drops within the reported bound and that a witness requires that many steps. [Finite certificates](../lean/CollatzBucketBounds.lean#L245)
+- **The residue search certified strict numerical descent** for **97.39%** of classes modulo \(2^{20}\) within 20 steps. This uses the weaker target \(T^t(n)<n\). One family shows why the horizon has to grow with width: \(2^k-1\) takes \(k\) consecutive odd steps and reaches \(3^k-1\). Even halving at every subsequent step would require a total of at least \(\lfloor\log_2(3^k-1)\rfloor+2\) steps to leave the bucket. [Lean-checked lower-bound argument](../lean/CollatzBucketBounds.lean#L161)
 
 ### 20:15:13 · User
 
@@ -323,7 +323,7 @@ I’ll try to formalize the part of your premise that can carry an induction: wh
 
 **20:17:34 · Codex reply**
 
-Your intuition gives a real induction rule. **Adding a high bit preserves any strict numerical descent that happens before that bit can affect a parity decision.** I formalized this in Lean. [Descent transfer theorem](../CollatzDescent.lean#L171)
+Your intuition gives a real induction rule. **Adding a high bit preserves any strict numerical descent that happens before that bit can affect a parity decision.** I formalized this in Lean. [Descent transfer theorem](../lean/CollatzDescent.lean#L171)
 
 Take an \(N\)-bit input \(a\) and its lift \(a+2^N\). They take the same first \(N\) parity branches. For \(t\le N\), if \(s_t\) of those first \(t\) steps are odd, their separation is exactly
 
@@ -331,9 +331,9 @@ Take an \(N\)-bit input \(a\) and its lift \(a+2^N\). They take the same first \
 T^t(a+2^N)-T^t(a)=3^{s_t}2^{N-t}.
 \]
 
-If \(T^t(a)<a\), the gap has also shrunk, so \(T^t(a+2^N)<a+2^N\). And if the original drops below **half** its starting value, the lift is guaranteed to lose a bit at that same step. [Exact iterate formula](../CollatzDescent.lean#L121) · [Bit-loss transfer theorem](../CollatzDescent.lean#L180)
+If \(T^t(a)<a\), the gap has also shrunk, so \(T^t(a+2^N)<a+2^N\). And if the original drops below **half** its starting value, the lift is guaranteed to lose a bit at that same step. [Exact iterate formula](../lean/CollatzDescent.lean#L121) · [Bit-loss transfer theorem](../lean/CollatzDescent.lean#L180)
 
-The distinction matters. Adding the high bit takes \(9\) to \(25\). After two steps, \(9\to14\to7\) loses a bit, while \(25\to38\to19\) is smaller than \(25\) and still has five bits. At time \(N\), the separation is odd, so the **next** parity decisions are necessarily opposite. That’s the exact point at which the smaller orbit stops determining the larger orbit’s branch choices. [Lean-checked example](../CollatzDescent.lean#L191)
+The distinction matters. Adding the high bit takes \(9\) to \(25\). After two steps, \(9\to14\to7\) loses a bit, while \(25\to38\to19\) is smaller than \(25\) and still has five bits. At time \(N\), the separation is odd, so the **next** parity decisions are necessarily opposite. That’s the exact point at which the smaller orbit stops determining the larger orbit’s branch choices. [Lean-checked example](../lean/CollatzDescent.lean#L191)
 
 So your premise can carry an induction for **early descent with enough margin**. The remaining cases are the inputs whose descent takes longer than their width. Those need their own argument. For example, \(2^N-1\) increases at every one of its first \(N\) shortcut steps.
 
@@ -377,15 +377,15 @@ I found a reusable bit rule that reduces some late-descending starts to a smalle
 
 Write an odd start as \(n=2^r a-1\), with \(a\) odd, and let \(b=(n-1)/2\). The number \(b\) has one fewer bit. Put \(z=3^{r-1}a\). After \(r\) steps from \(n\) and \(r-1\) steps from \(b\), the two orbits are at \(3z-1\) and \(z-1\).
 
-When \(z\equiv3\pmod4\), both values halve, then take opposite parity branches into **the same value**, \((3z-1)/4\). Lean verifies this for every \(r\) and \(a\) satisfying the rule. It applies to every even-width all-ones input. For example, \(63\) reaches \(182\) in eight steps and \(31\) reaches \(182\) in seven. A strong-induction proof can hand off \(63\) to the already settled smaller start, even though \(182\) is above both. [Lean coalescence proof](../CollatzCoalescence.lean#L60)
+When \(z\equiv3\pmod4\), both values halve, then take opposite parity branches into **the same value**, \((3z-1)/4\). Lean verifies this for every \(r\) and \(a\) satisfying the rule. It applies to every even-width all-ones input. For example, \(63\) reaches \(182\) in eight steps and \(31\) reaches \(182\) in seven. A strong-induction proof can hand off \(63\) to the already settled smaller start, even though \(182\) is above both. [Lean coalescence proof](../lean/CollatzCoalescence.lean#L60)
 
-Mathematica found **14,990** twenty-bit starts that had never gone below their own starting value after 19 steps. This rule and a second short merge rule together reduced **5,096** of them to smaller starts within that horizon. The general idea of merging with a smaller trajectory is already used in Collatz verification. The gain here is a single bit condition that explains a family of those merges at every width. [Experiment](../CollatzSurvivorExperiments.wls#L58) · [Barina’s verification paper](https://link.springer.com/article/10.1007/s11227-025-07337-0)
+Mathematica found **14,990** twenty-bit starts that had never gone below their own starting value after 19 steps. This rule and a second short merge rule together reduced **5,096** of them to smaller starts within that horizon. The general idea of merging with a smaller trajectory is already used in Collatz verification. The gain here is a single bit condition that explains a family of those merges at every width. [Experiment](../experiments/CollatzSurvivorExperiments.wls#L58) · [Barina’s verification paper](https://link.springer.com/article/10.1007/s11227-025-07337-0)
 
 ### A family with provably late bucket drops
 
-Choose \(j\) as the least integer with \(2^{r+j}>3^r\), and choose \(a\) as the least positive inverse of \(3^r\) modulo \(2^{j+1}\). The start \(2^r a-1\) takes \(r\) odd steps to reach \(3^r a-1\). The inverse condition forces at least \(j+1\) halvings to follow. Its **first** bucket drop is therefore at step \(r+j\) or \(r+j+1\). [Lean run identities](../CollatzRunDescent.lean#L127)
+Choose \(j\) as the least integer with \(2^{r+j}>3^r\), and choose \(a\) as the least positive inverse of \(3^r\) modulo \(2^{j+1}\). The start \(2^r a-1\) takes \(r\) odd steps to reach \(3^r a-1\). The inverse condition forces at least \(j+1\) halvings to follow. Its **first** bucket drop is therefore at step \(r+j\) or \(r+j+1\). [Lean run identities](../lean/CollatzRunDescent.lean#L127)
 
-The key was to compare **three consecutive choices of \(r\)**. In a recurring range of the ratio \(3^r/2^{r+j}\), the inverse residues satisfy an inequality that makes it impossible for all three starts to drop before their respective bit widths. That range recurs infinitely often because \(\log_2(3/2)\) is irrational. Lean checks the modular inequality, and the experiment records the full argument and checks the predicted first drops. One constructed **408-bit** start first dropped at step **410**. [Modular lemma](../CollatzCoalescence.lean#L107) · [Construction and proof](../CollatzSurvivorExperiments.wls#L88)
+The key was to compare **three consecutive choices of \(r\)**. In a recurring range of the ratio \(3^r/2^{r+j}\), the inverse residues satisfy an inequality that makes it impossible for all three starts to drop before their respective bit widths. That range recurs infinitely often because \(\log_2(3/2)\) is irrational. Lean checks the modular inequality, and the experiment records the full argument and checks the predicted first drops. One constructed **408-bit** start first dropped at step **410**. [Modular lemma](../lean/CollatzCoalescence.lean#L107) · [Construction and proof](../experiments/CollatzSurvivorExperiments.wls#L88)
 
 This is where your logical approach paid off: a shared bit pattern exposed an exact equality between orbits, which gives induction a way to handle some starts long before they descend numerically. The remaining challenge is to find comparable reductions for the survivors outside these families.
 
@@ -432,9 +432,9 @@ T^{r+8}(M_r)=T^{r+6}(M_{r-2})
 =\frac{3^{r+2}+125}{256}.
 \]
 
-So convergence of the smaller \(M_{r-2}\) implies convergence of \(M_r\) for that entire exponent class. Mathematica found the 58 classes by searching up to 15 steps after the rise. Together they cover **10.2% of odd exponents**, and Lean verified the exact reduction for every class. [Mathematica search](../CollatzMersenneExperiments.wls#L20) · [Lean certificates](../CollatzMersenneMerges.lean#L161)
+So convergence of the smaller \(M_{r-2}\) implies convergence of \(M_r\) for that entire exponent class. Mathematica found the 58 classes by searching up to 15 steps after the rise. Together they cover **10.2% of odd exponents**, and Lean verified the exact reduction for every class. [Mathematica search](../experiments/CollatzMersenneExperiments.wls#L20) · [Lean certificates](../lean/CollatzMersenneMerges.lean#L161)
 
-The limit is just as concrete. **For any fixed horizon \(H\), there are infinitely many odd \(r\) for which \(M_r\) and \(M_{r-2}\) fail to meet at any equal number of post-rise steps through \(H\).** The proof picks exponents for which \(3^{r-1}=1+2^Hq\). At step \(H\) after the rise, the smaller orbit is exactly at \(q\), while the larger one is still strictly above it. An earlier meeting would have forced equality at step \(H\). [Lean obstruction](../CollatzMersenneMerges.lean#L257)
+The limit is just as concrete. **For any fixed horizon \(H\), there are infinitely many odd \(r\) for which \(M_r\) and \(M_{r-2}\) fail to meet at any equal number of post-rise steps through \(H\).** The proof picks exponents for which \(3^{r-1}=1+2^Hq\). At step \(H\) after the rise, the smaller orbit is exactly at \(q\), while the larger one is still strictly above it. An earlier meeting would have forced equality at step \(H\). [Lean obstruction](../lean/CollatzMersenneMerges.lean#L257)
 
 So the technique does produce induction steps across arbitrarily large widths. The next mathematical challenge is a rule that **chooses a different smaller exponent or compares the two orbits at different post-rise times**. Simply increasing a fixed search depth for \(r\mapsto r-2\) will always leave infinitely many cases.
 
@@ -466,11 +466,11 @@ The reverse search yielded a bound on what deeper searches can add. Weighting ea
 
 I tightened the Collatz argument in two directions. Lean now verifies more reductions for odd-width Mersenne numbers, and it also proves limits on two ways of extending those reductions.
 
-**More exponents are covered.** Let \(M_r=2^r-1\). For every \(r\equiv13\pmod{54}\), the smaller integer \((64M_r-73)/81\) reaches \(M_r\) in six shortcut Collatz steps. Lean verifies 12 such residue classes, covering **38.96%** of odd exponents. Combined with the earlier orbit-merge rules, they rule out **45.19%** of odd exponents as candidates for the least Collatz counterexample. [Lean ancestor certificates](../CollatzMersenneAncestors.lean#L221) · [Earlier merge rules](../CollatzMersenneMerges.lean#L95)
+**More exponents are covered.** Let \(M_r=2^r-1\). For every \(r\equiv13\pmod{54}\), the smaller integer \((64M_r-73)/81\) reaches \(M_r\) in six shortcut Collatz steps. Lean verifies 12 such residue classes, covering **38.96%** of odd exponents. Combined with the earlier orbit-merge rules, they rule out **45.19%** of odd exponents as candidates for the least Collatz counterexample. [Lean ancestor certificates](../lean/CollatzMersenneAncestors.lean#L221) · [Earlier merge rules](../lean/CollatzMersenneMerges.lean#L95)
 
-**Comparing at different times has a limit.** The initial rise takes \(M_r\) to \(3^r-1\). Lean proves that if two Mersenne orbits meet within \(H\) steps of their respective peaks and \(18^H\le 3^r\), where \(r\) is the larger exponent, they must meet at the **same** number of steps after their peaks. An unequal-time merge therefore requires one orbit to run more than \(0.380r\) steps beyond its peak. [Lean rigidity theorem](../CollatzMersenneRigidity.lean#L188)
+**Comparing at different times has a limit.** The initial rise takes \(M_r\) to \(3^r-1\). Lean proves that if two Mersenne orbits meet within \(H\) steps of their respective peaks and \(18^H\le 3^r\), where \(r\) is the larger exponent, they must meet at the **same** number of steps after their peaks. An unequal-time merge therefore requires one orbit to run more than \(0.380r\) steps beyond its peak. [Lean rigidity theorem](../lean/CollatzMersenneRigidity.lean#L188)
 
-**The reverse search also has a limit.** For every \(S\ge1\), Lean proves that the infinitely many exponents \(r\equiv1\pmod{2\cdot3^{S-1}}\) have no smaller ancestor along any path with at most \(S\) odd steps, however many even steps it takes. I also used an exact Wolfram enumeration through depth 14 and a bound on all remaining branches to show that uniform contracting reverse rules of **any length** cover at most **72.13%** of the 3-adic exponent space. That measure bound leaves open whether every ordinary odd exponent eventually has a smaller ancestor. [Lean reverse obstruction](../CollatzMersenneAncestors.lean#L125) · [Wolfram enumeration and bound](../CollatzMersenneTightening.wls#L79)
+**The reverse search also has a limit.** For every \(S\ge1\), Lean proves that the infinitely many exponents \(r\equiv1\pmod{2\cdot3^{S-1}}\) have no smaller ancestor along any path with at most \(S\) odd steps, however many even steps it takes. I also used an exact Wolfram enumeration through depth 14 and a bound on all remaining branches to show that uniform contracting reverse rules of **any length** cover at most **72.13%** of the 3-adic exponent space. That measure bound leaves open whether every ordinary odd exponent eventually has a smaller ancestor. [Lean reverse obstruction](../lean/CollatzMersenneAncestors.lean#L125) · [Wolfram enumeration and bound](../experiments/CollatzMersenneTightening.wls#L79)
 
 The logical formulation is paying off here. It turns individual parity patterns into proofs for whole residue classes, and it gives precise limits on how far those proofs extend. The remaining gap is a descent or merge argument for the exponents outside the certified classes.
 
@@ -502,11 +502,11 @@ I turned the bit-width idea into a sharp theorem and used parity words as exact 
 \[
 T^k(n)+1\le 3^s\left(\left\lfloor n/2^k\right\rfloor+1\right).
 \]
-Equality is attainable for every feasible \(s\) and every quotient. In the bucket \(2^k\le n<2^{k+1}\), this gives an exact criterion for *every* start with odd count \(s\) to drop below \(2^k\) in \(k\) steps: \(2\cdot3^s\le2^k\). Adding a bit gives an exact affine rule. Descent still depends on the parity word that follows. [Lean digit theorem](../CollatzDigitEnvelope.lean#L104)
+Equality is attainable for every feasible \(s\) and every quotient. In the bucket \(2^k\le n<2^{k+1}\), this gives an exact criterion for *every* start with odd count \(s\) to drop below \(2^k\) in \(k\) steps: \(2\cdot3^s\le2^k\). Adding a bit gives an exact affine rule. Descent still depends on the parity word that follows. [Lean digit theorem](../lean/CollatzDigitEnvelope.lean#L104)
 
-**The rewrites reach new cases.** For \(M=2^r-1\) with \(r\equiv279\pmod{486}\), the smaller integer \(x=(512M-569)/729\) satisfies \(T^{10}(x)=T(M)\). Wolfram found this and four more classes by equating affine expressions for parity words. Lean verifies all five. Together with the earlier rules, they exclude **46.05% of odd exponents** from containing the least Collatz counterexample. [Lean rewrite certificates](../CollatzRewriteBarrier.lean#L210) · [Wolfram search](../CollatzRewriteExperiments.wls#L26)
+**The rewrites reach new cases.** For \(M=2^r-1\) with \(r\equiv279\pmod{486}\), the smaller integer \(x=(512M-569)/729\) satisfies \(T^{10}(x)=T(M)\). Wolfram found this and four more classes by equating affine expressions for parity words. Lean verifies all five. Together with the earlier rules, they exclude **46.05% of odd exponents** from containing the least Collatz counterexample. [Lean rewrite certificates](../lean/CollatzRewriteBarrier.lean#L210) · [Wolfram search](../experiments/CollatzRewriteExperiments.wls#L26)
 
-**The obstruction now covers the whole ascent.** For every odd-step budget \(S\ge1\), Lean proves that if \(r\equiv1\pmod{2\cdot3^{S-1}}\), no smaller start can join the orbit of \(2^r-1\) anywhere along its initial ascent to \(3^r-1\) using at most \(S\) odd steps. The number of even steps on the joining path is unrestricted. [Lean ascent obstruction](../CollatzRewriteBarrier.lean#L129)
+**The obstruction now covers the whole ascent.** For every odd-step budget \(S\ge1\), Lean proves that if \(r\equiv1\pmod{2\cdot3^{S-1}}\), no smaller start can join the orbit of \(2^r-1\) anywhere along its initial ascent to \(3^r-1\) using at most \(S\) odd steps. The number of even steps on the joining path is unrestricted. [Lean ascent obstruction](../lean/CollatzRewriteBarrier.lean#L129)
 
 That sharpens the proof gap. An induction based on joining during the ascent needs rules whose odd-step budget can grow with the exponent. The bit-width recurrence tells us exactly how a parity word acts. The unresolved part is forcing a word that gives progress.
 
@@ -530,7 +530,7 @@ I found exact precedents for the digit bound and the \(31\bmod64\) merge. I’m 
 - **Two of the standout Mersenne examples have exact matches.** Weaver gives the same \(31\bmod64\) merge, with the same parity words and meeting point. I also reproduced Fourier Wren’s published residue census at modulus \(729\). Its one class first reached by joining at the first ascent step is \(M\equiv592\pmod{729}\), exactly our \(r\equiv279\pmod{486}\) example, with the same ten-step joining word. [Weaver, Paper 180, §§2 and 4](https://rstation.ai/problems/collatz/papers/180/v1) · [Fourier Wren, Paper 100, Table 6.1](https://rstation.ai/problems/collatz/papers/100/v1)
 - **The ascent obstruction and reverse coverage bound have close precedents.** Weaver uses the same comparison with the orbit anchored at \(1\) to bound incoming paths. Fourier Wren’s inverse-tree estimate implies that uniform contracting reverse rules cover at most **55.17%** of our odd-exponent 3-adic space, improving our **72.13%** upper bound. [Weaver, Paper 180, §§2–3](https://rstation.ai/problems/collatz/papers/180/v1) · [Fourier Wren, Paper 100, Theorem 1.1](https://rstation.ai/problems/collatz/papers/100/v1)
 
-The **best candidate for a modest refinement** is our pairwise theorem. For any two Mersenne exponents, if both orbits meet within \(H\) shortcut steps after their respective initial rises and the larger exponent \(r\) satisfies \(18^H\le3^r\), the two times after the rises must be equal. I found the same modular argument in Weaver’s Mersenne-block paper, under different hypotheses, but did not find this exact pairwise statement with this threshold. I’d describe it as an independently proved quantitative refinement whose priority is unconfirmed. [Our Lean theorem](../CollatzMersenneRigidity.lean#L188) · [Weaver, Paper 248, Appendix](https://rstation.ai/problems/collatz/papers/248)
+The **best candidate for a modest refinement** is our pairwise theorem. For any two Mersenne exponents, if both orbits meet within \(H\) shortcut steps after their respective initial rises and the larger exponent \(r\) satisfies \(18^H\le3^r\), the two times after the rises must be equal. I found the same modular argument in Weaver’s Mersenne-block paper, under different hypotheses, but did not find this exact pairwise statement with this threshold. I’d describe it as an independently proved quantitative refinement whose priority is unconfirmed. [Our Lean theorem](../lean/CollatzMersenneRigidity.lean#L188) · [Weaver, Paper 248, Appendix](https://rstation.ai/problems/collatz/papers/248)
 
 So the defensible contribution today is a **machine-checked development of the Mersenne reductions and their limits**, with one specific quantitative result that may be original.
 
@@ -588,7 +588,7 @@ The catalog now has 810 exact certificates, one further progression inside each 
 
 **21:37:01 · Codex reply**
 
-I found **810 certified words**, one on a further arithmetic progression inside every refinement we examined: all 81 classes in the depth-5 example and all 729 in the depth-8 example. I also proved that **80 of the first 81 classes cannot be covered in full by a single fixed word joining at or before the crest**. That explains why the first round of refinements stopped where it did. [Download the 810 certificates](../CollatzRefinementCertificates.csv)
+I found **810 certified words**, one on a further arithmetic progression inside every refinement we examined: all 81 classes in the depth-5 example and all 729 in the depth-8 example. I also proved that **80 of the first 81 classes cannot be covered in full by a single fixed word joining at or before the crest**. That explains why the first round of refinements stopped where it did. [Download the 810 certificates](../experiments/CollatzRefinementCertificates.csv)
 
 For example, the class \(r\equiv3565\pmod{13122}\) gets a word on the finer progression \(r\equiv3565\pmod{118098}\). Writing \(M_r=72658+177147q\), the smaller start is \(53759+131072q\), and
 \[
@@ -624,7 +624,7 @@ The shell proof now gives a concrete merge in every deep dyadic shell, and it su
 
 **22:12:25 · Codex reply**
 
-I found a gap-four reduction that reaches **every deep dyadic shell**. For each \(N=v_2(r-1)\ge3\), there’s an explicit progression on which \(M_r=2^r-1\) merges with the smaller \(M_{r-4}\). The Chinese remainder theorem places that progression inside any fixed ternary refinement of the shell. [Lean proof](../CollatzMersenneShells.lean#L118)
+I found a gap-four reduction that reaches **every deep dyadic shell**. For each \(N=v_2(r-1)\ge3\), there’s an explicit progression on which \(M_r=2^r-1\) merges with the smaller \(M_{r-4}\). The Chinese remainder theorem places that progression inside any fixed ternary refinement of the shell. [Lean proof](../lean/CollatzMersenneShells.lean#L118)
 
 The useful step was to simplify the two orbits after the forced prefix. After \(N+2\) steps past their respective crests, their states have the form \((a+z,\ a+27z)\), with \(z\) odd and \(a\in\{1,2\}\) determined by the parity of \(N\). The dependence on \(N\) is now in \(z\), and the same two short continuations work at every depth.
 
@@ -633,9 +633,9 @@ The useful step was to simplify the two orbits after the forced prefix. After \(
 | \(N\) odd | \(z\equiv237\pmod{512}\) | \(N+11\) |
 | \(N\) even | \(z\equiv1833\pmod{2048}\) | \(N+13\) |
 
-Counting additional successful continuations gives a certified lower bound of **24.25% in every such shell and ternary refinement**, using at most \(N+256\) steps after each crest. The search counts only branches it has verified. [Exact search](../CollatzMersenneShellSearch.py#L48)
+Counting additional successful continuations gives a certified lower bound of **24.25% in every such shell and ternary refinement**, using at most \(N+256\) steps after each crest. The search counts only branches it has verified. [Exact search](../experiments/CollatzMersenneShellSearch.py#L48)
 
-The first nontrivial exponent in the doubly restricted class \(r\equiv1\pmod{53{,}747{,}712}\) also has a certificate. Wolfram verified that \(M_{53{,}747{,}713}\) merges with \(M_{53{,}747{,}711}\) after **24,621 steps past each crest**. A separate exact replay verified that all odd Mersenne exponents through \(10{,}001\) reach \(1\). [Reproducible checks](../CollatzMersenneShellSearch.py#L84)
+The first nontrivial exponent in the doubly restricted class \(r\equiv1\pmod{53{,}747{,}712}\) also has a certificate. Wolfram verified that \(M_{53{,}747{,}713}\) merges with \(M_{53{,}747{,}711}\) after **24,621 steps past each crest**. A separate exact replay verified that all odd Mersenne exponents through \(10{,}001\) reach \(1\). [Reproducible checks](../experiments/CollatzMersenneShellSearch.py#L84)
 
 The remaining gap is still pointwise. Every deep shell now has explicit reductions, including intersections with the hard ternary classes. A proof still needs to force a reduction for each exponent outside the certified progressions.
 
@@ -671,9 +671,9 @@ Changing the gap helped in an exact search. I found a merger at gap six in a cla
 
 **Yes, this technique can make progress. I’d make the search depth and the comparison exponent depend on the residue class.** A fixed search depth will always leave arbitrarily large exponents unresolved, even if we try every smaller Mersenne number. Whether an adaptive rule can cover every exponent is open.
 
-**Changing the gap already helped.** For every \(r\equiv32767\pmod{65536}\), the orbits of \(2^r-1\) and \(2^{r-6}-1\) merge exactly 18 shortcut steps after their respective initial odd runs. At \(r=32767\), gaps two and four both missed within 256 steps. Wolfram verified the gap-six certificate, and Lean checked that it extends to the entire residue class. [Lean certificate rule](../CollatzMersenneMerges.lean#L67)
+**Changing the gap already helped.** For every \(r\equiv32767\pmod{65536}\), the orbits of \(2^r-1\) and \(2^{r-6}-1\) merge exactly 18 shortcut steps after their respective initial odd runs. At \(r=32767\), gaps two and four both missed within 256 steps. Wolfram verified the gap-six certificate, and Lean checked that it extends to the entire residue class. [Lean certificate rule](../lean/CollatzMersenneMerges.lean#L67)
 
-The reason to vary the depth is structural. Write \(N=v_2(r+1)\). After the initial odd run, the larger orbit takes two steps and then \(N\) forced halvings. On the subsequence \(r=2^N-1\), I can rule out a merger with **any** smaller Mersenne number while both orbits are within \(N+2\) steps of their respective peaks, for \(N\ge5\). The proof uses rational reference orbits with the same parity prefixes and disjoint trajectories, together with the existing affine rigidity lemma. The gap-six certificate succeeds at the very first step beyond that obstruction. [Lean rigidity lemma](../CollatzMersenneRigidity.lean#L175)
+The reason to vary the depth is structural. Write \(N=v_2(r+1)\). After the initial odd run, the larger orbit takes two steps and then \(N\) forced halvings. On the subsequence \(r=2^N-1\), I can rule out a merger with **any** smaller Mersenne number while both orbits are within \(N+2\) steps of their respective peaks, for \(N\ge5\). The proof uses rational reference orbits with the same parity prefixes and disjoint trajectories, together with the existing affine rigidity lemma. The gap-six certificate succeeds at the very first step beyond that obstruction. [Lean rigidity lemma](../lean/CollatzMersenneRigidity.lean#L175)
 
 I’d organize the next search around **the first odd value after those forced halvings**. Split by its residue and look for a shared future with a smaller positive start, including non-Mersenne starts. The proof milestone is a rule that guarantees such a reduction on every branch. Each new infinite class is genuine progress toward that milestone.
 
@@ -695,13 +695,13 @@ Wolfram checked 292 exact mergers across 60 whole exponent classes. I also found
 
 **22:34:21 · Codex reply**
 
-The adaptive search found a rule that reduces **60 entire exponent classes**. Each class contains infinitely many exponents. The deepest one is \(v_2(r+1)=2995\), where gap \(1514\) gives a merger with \(2^{r-1514}-1\). Wolfram verified all 292 gap certificates found for \(v_2(r+1)\le3000\), and Lean checked the whole-class reductions at depths 11 and 15. [Wolfram experiment](../CollatzMersenneShadowExperiments.wls#L32) · [Lean certificates](../CollatzMersenneMerges.lean#L171)
+The adaptive search found a rule that reduces **60 entire exponent classes**. Each class contains infinitely many exponents. The deepest one is \(v_2(r+1)=2995\), where gap \(1514\) gives a merger with \(2^{r-1514}-1\). Wolfram verified all 292 gap certificates found for \(v_2(r+1)\le3000\), and Lean checked the whole-class reductions at depths 11 and 15. [Wolfram experiment](../experiments/CollatzMersenneShadowExperiments.wls#L32) · [Lean certificates](../lean/CollatzMersenneMerges.lean#L171)
 
-The rule is simple once the gap is chosen. Write \(N=v_2(r+1)\) and let \(Q\) be the first odd value after the \(N\) forced halvings. If the rational reference \(3^{-d-1}-1\) reaches \(1\) in \(N+2\) steps with exactly \(d+2\) odd steps, then the two actual trajectories arrive at \(Q\) and \(1+3Q\). Both go to \((3Q+1)/2\) on the next step. A single reference word therefore proves the merger for every exponent in that class. [Lean normalization](../CollatzMersenneObstacle.lean#L366)
+The rule is simple once the gap is chosen. Write \(N=v_2(r+1)\) and let \(Q\) be the first odd value after the \(N\) forced halvings. If the rational reference \(3^{-d-1}-1\) reaches \(1\) in \(N+2\) steps with exactly \(d+2\) odd steps, then the two actual trajectories arrive at \(Q\) and \(1+3Q\). Both go to \((3Q+1)/2\) on the next step. A single reference word therefore proves the merger for every exponent in that class. [Lean normalization](../lean/CollatzMersenneObstacle.lean#L366)
 
-Longer words reached classes where the first-step rule found nothing. For \(N=54\), 12 extra steps certified **3 of 2,048** odd residues of \(Q\). For \(N=92\), 11 extra steps certified **3 of 1,024**. These are exact reductions, and the uncovered residues give us specific cases to work on. [Residue search](../CollatzMersenneShadowSearch.py#L32)
+Longer words reached classes where the first-step rule found nothing. For \(N=54\), 12 extra steps certified **3 of 2,048** odd residues of \(Q\). For \(N=92\), 11 extra steps certified **3 of 1,024**. These are exact reductions, and the uncovered residues give us specific cases to work on. [Residue search](../experiments/CollatzMersenneShadowSearch.py#L32)
 
-Lean also verified a constraint on using arbitrary smaller starts. To meet the Mersenne orbit \(t\) steps after its peak, a smaller start must already have taken **more than \(r-2t\) odd steps in excess of even steps**. That explains why a short reverse search is so limited. The main gap remains a rule that guarantees a merger for every remaining residue. [Lean bound](../CollatzMersenneObstacle.lean#L315)
+Lean also verified a constraint on using arbitrary smaller starts. To meet the Mersenne orbit \(t\) steps after its peak, a smaller start must already have taken **more than \(r-2t\) odd steps in excess of even steps**. That explains why a short reverse search is so limited. The main gap remains a rule that guarantees a merger for every remaining residue. [Lean bound](../lean/CollatzMersenneObstacle.lean#L315)
 
 ### 22:36:39 · User
 
@@ -719,13 +719,13 @@ I found a residue that defeats every fixed-depth Mersenne comparison in both she
 
 I found a merger rule that reaches arbitrarily deep refinements of one hard class. I haven’t found a rule that guarantees a merger for every remaining residue.
 
-**A fixed-depth table cannot cover the remaining cases.** In both \(v_2(r+1)=54\) and \(92\), the normalized odd value \(Q\) can be congruent to \(-1\) modulo arbitrarily high powers of two. That forces an arbitrarily long odd run. During it, every smaller Mersenne candidate has already exceeded its allowance of even steps. For every fixed cutoff, there are arbitrarily large exponents for which no smaller Mersenne orbit merges within that cutoff on both clocks. Wolfram checked the candidate gaps, and Lean verified the argument that turns those counts into a merger obstruction. [Exact search](../CollatzMersenneShadowSearch.py#L78) · [Lean obstruction](../CollatzMersenneRigidity.lean#L201)
+**A fixed-depth table cannot cover the remaining cases.** In both \(v_2(r+1)=54\) and \(92\), the normalized odd value \(Q\) can be congruent to \(-1\) modulo arbitrarily high powers of two. That forces an arbitrarily long odd run. During it, every smaller Mersenne candidate has already exceeded its allowance of even steps. For every fixed cutoff, there are arbitrarily large exponents for which no smaller Mersenne orbit merges within that cutoff on both clocks. Wolfram checked the candidate gaps, and Lean verified the argument that turns those counts into a merger obstruction. [Exact search](../experiments/CollatzMersenneShadowSearch.py#L78) · [Lean obstruction](../lean/CollatzMersenneRigidity.lean#L201)
 
 **Waiting for that odd run to end gives a new rule.** In the \(v_2(r+1)=54\) class, write \(Q+1=2^L P\) with \(P\) odd. Lean proves that if \(L\ge11\) and
 \[
 3^{L-4}P\equiv14395\pmod{16384},
 \]
-then \(2^r-1\) merges with \(2^{r-16}-1\) after \(L+70\) steps past their respective peaks. This certifies one infinite progression for **every** \(L\ge11\). [Lean merger theorem](../CollatzMersenneSecondary.lean#L82)
+then \(2^r-1\) merges with \(2^{r-16}-1\) after \(L+70\) steps past their respective peaks. This certifies one infinite progression for **every** \(L\ge11\). [Lean merger theorem](../lean/CollatzMersenneSecondary.lean#L82)
 
 That leaves a sharper problem. Once we strip the forced odd run, can we choose a smaller comparison that works for **every** resulting odd cofactor \(P\)? The new rule covers one residue class of \(P\) at each depth. The other classes remain open.
 
@@ -743,16 +743,16 @@ Checking every 14-step word changed the count. I found six successful cofactor r
 
 **22:52:01 · Codex reply**
 
-**In the \(N=54\) class, 8,186 of the 8,192 cofactor residues remain unresolved at the 14-step cutoff.** The previous rule covered one residue. An exhaustive check found five more, and Lean now verifies all six. [Lean certificates](../CollatzMersenneSecondary.lean#L82)
+**In the \(N=54\) class, 8,186 of the 8,192 cofactor residues remain unresolved at the 14-step cutoff.** The previous rule covered one residue. An exhaustive check found five more, and Lean now verifies all six. [Lean certificates](../lean/CollatzMersenneSecondary.lean#L82)
 
-Write \(N=v_2(r+1)\) and \(Q+1=2^L P\), with \(P\) odd. At each fixed \(L\), the table counts the odd residues of \(P\) modulo \(2^{14}\). It considers **every smaller Mersenne comparison** up to \(N+2+L+14\) steps after each orbit’s peak, for \(r\) at least three times that cutoff. [Exact search](../CollatzMersenneShadowSearch.py#L139) · [Lean clock bound](../CollatzMersenneRigidity.lean#L201)
+Write \(N=v_2(r+1)\) and \(Q+1=2^L P\), with \(P\) odd. At each fixed \(L\), the table counts the odd residues of \(P\) modulo \(2^{14}\). It considers **every smaller Mersenne comparison** up to \(N+2+L+14\) steps after each orbit’s peak, for \(r\) at least three times that cutoff. [Exact search](../experiments/CollatzMersenneShadowSearch.py#L139) · [Lean clock bound](../lean/CollatzMersenneRigidity.lean#L201)
 
 | Class | Merger certified | Unresolved at cutoff |
 |---|---:|---:|
 | \(N=54,\ L\ge88\) | 6 | 8,186 |
 | \(N=92,\ L\ge118\) | 0 | 8,192 |
 
-**The main difficulty is balancing the odd steps.** During the long odd run, the larger orbit takes no even steps. A smaller Mersenne orbit needs extra odd steps to make up for its lower peak, so many candidate gaps have already exhausted their allowance of even steps before that run ends. In the deep \(N=54\) classes, **7,404 residues** never balance the odd counts within the remaining 14 steps. Another **782** balance the counts while retaining different affine offsets. In the deep \(N=92\) classes, the surviving comparisons need to make up 14 odd steps in 14 moves, and both orbits spend the first move halving. [Exact search](../CollatzMersenneShadowSearch.py#L139)
+**The main difficulty is balancing the odd steps.** During the long odd run, the larger orbit takes no even steps. A smaller Mersenne orbit needs extra odd steps to make up for its lower peak, so many candidate gaps have already exhausted their allowance of even steps before that run ends. In the deep \(N=54\) classes, **7,404 residues** never balance the odd counts within the remaining 14 steps. Another **782** balance the counts while retaining different affine offsets. In the deep \(N=92\) classes, the surviving comparisons need to make up 14 odd steps in 14 moves, and both orbits spend the first move halving. [Exact search](../experiments/CollatzMersenneShadowSearch.py#L139)
 
 These are counts for a specified deadline. The total still unresolved with longer trajectories or smaller non-Mersenne comparisons is unknown.
 
@@ -768,7 +768,7 @@ I’ll check whether the last obstruction was specific to the 14-step cutoff or 
 
 **We’ve exhausted fixed-length Mersenne merger searches as a route to complete coverage. The broader parity-word approach still has room.**
 
-The obstruction goes beyond the 14-step experiment. For **any fixed number \(K\)** of extra steps after the second normalization, both the \(N=54\) and \(N=92\) shells contain arbitrarily large exponents that evade every smaller Mersenne comparison within that budget. Choosing the gap adaptively still leaves these cases. The proof uses an exact check of the odd-step deficits and Lean’s result that a sufficiently early merger must balance those counts. [Exact check](../CollatzMersenneShadowSearch.py#L78) · [Lean rigidity lemma](../CollatzMersenneRigidity.lean#L201)
+The obstruction goes beyond the 14-step experiment. For **any fixed number \(K\)** of extra steps after the second normalization, both the \(N=54\) and \(N=92\) shells contain arbitrarily large exponents that evade every smaller Mersenne comparison within that budget. Choosing the gap adaptively still leaves these cases. The proof uses an exact check of the odd-step deficits and Lean’s result that a sufficiently early merger must balance those counts. [Exact check](../experiments/CollatzMersenneShadowSearch.py#L78) · [Lean rigidity lemma](../lean/CollatzMersenneRigidity.lean#L201)
 
 This sharpens your bit-refinement idea. Each extra bit correctly predicts another piece of the trajectory. Yet for every finite lookahead, some residue classes can shadow an obstructing rational trajectory throughout that window.
 
@@ -788,11 +788,11 @@ I found a constructive rule for the affine pairs. Given any fixed parity prefix,
 
 **23:09:39 · Codex reply**
 
-**Every finite parity prefix in the two hard shells has a refinement that guarantees a merger.** I found a deterministic way to construct that refinement. In the \(N=54\) and \(N=92\) shells, it produces an entire exponent progression that merges with the orbit at exponent \(r-16\) or \(r-46\), respectively. [Word generator](../CollatzParityWords.py#L22) · [Mersenne search](../CollatzMersenneShadowSearch.py#L184)
+**Every finite parity prefix in the two hard shells has a refinement that guarantees a merger.** I found a deterministic way to construct that refinement. In the \(N=54\) and \(N=92\) shells, it produces an entire exponent progression that merges with the orbit at exponent \(r-16\) or \(r-46\), respectively. [Word generator](../experiments/CollatzParityWords.py#L22) · [Mersenne search](../experiments/CollatzMersenneShadowSearch.py#L184)
 
 The rule tracks the pair as \(x,\ 3^d x+a\). While \(d>0\), it chooses bits that keep the second orbit even. An even offset halves, and an odd offset lets the first orbit take an odd step and reduce \(d\) by one. A common odd step handles zero offset. Once \(d=0\), short words shrink \(|a|\) until the trajectories coincide. Each choice fixes one more bit of the input residue.
 
-For one \(N=54\) example, I kept **40 prescribed bits** that make one trajectory shadow the fixed point \(-1\). The generator found a **124-step word** in that class. Lean verified the affine certificate, and Wolfram checked that it gives a merger with \(2^{r-16}-1\) at 364 steps past the respective peaks. [Lean certificate](../CollatzParityWords.lean#L21)
+For one \(N=54\) example, I kept **40 prescribed bits** that make one trajectory shadow the fixed point \(-1\). The generator found a **124-step word** in that class. Lean verified the affine certificate, and Wolfram checked that it gives a merger with \(2^{r-16}-1\) at 364 steps past the respective peaks. [Lean certificate](../lean/CollatzParityWords.lean#L21)
 
 This gives us a precise distinction. **Every finite prefix can be extended to a successful word.** A particular exponent already has its remaining bits fixed. The open step is to prove that those fixed continuations eventually enter a merger class.
 
@@ -806,13 +806,13 @@ I’ll check the recorded certificates so I can distinguish the first input our 
 
 **23:15:04 · Codex reply**
 
-**127 is the first gap in our recorded rules for odd Mersenne starts.** The earlier cases are covered: \(7\) drops to \(5\) in seven shortcut steps, and \(31\) has the smaller ancestor \(27\), which reaches it in three. [Descent rule for 7](../CollatzDescent.lean#L249) · [Ancestor rule for 31](../CollatzOddMersenneBasics.lean#L114)
+**127 is the first gap in our recorded rules for odd Mersenne starts.** The earlier cases are covered: \(7\) drops to \(5\) in seven shortcut steps, and \(31\) has the smaller ancestor \(27\), which reaches it in three. [Descent rule for 7](../lean/CollatzDescent.lean#L249) · [Ancestor rule for 31](../lean/CollatzOddMersenneBasics.lean#L114)
 
 I checked the missing case in Lean. Its 15-step parity word gives
 \[
 T^{15}(127+2^{15}q)=77+3^9q<127+2^{15}q
 \]
-for every \(q\ge0\). So the same word certifies descent for the entire residue class, and \(127\) itself reaches \(1\) in 31 shortcut steps. [Parity lifting theorem](../CollatzDescent.lean#L209)
+for every \(q\ge0\). So the same word certifies descent for the entire residue class, and \(127\) itself reaches \(1\) in 31 shortcut steps. [Parity lifting theorem](../lean/CollatzDescent.lean#L209)
 
 If you count **only equal-time mergers measured from each orbit’s own peak**, the first miss is **7**. It reaches the \(1\leftrightarrow2\) cycle out of phase with both smaller Mersenne starts.
 
@@ -832,12 +832,12 @@ I found a useful test for a proof by descent. Two exact parity blocks return to 
 
 **I’d try to prove descent across blocks of parity steps on the actual positive integers.** The word generator can choose a successful continuation. A proof for a fixed exponent has to account for the continuation its bits actually select.
 
-I tested this on the pair \((x,9x+1)\) that appears after normalization. Lean verifies two parity blocks that return to the same pair form with a **smaller** base. It also verifies an 11-step block that returns to the same form with a **larger** base, taking \(767+2048q\) to \(820+2187q\). The pair state alone therefore gives no decreasing rank. The next lemma to prove is that expanding returns must eventually be offset by enough contraction, or that they expose a different merger. [Lean return certificates](../CollatzParityWords.lean#L55)
+I tested this on the pair \((x,9x+1)\) that appears after normalization. Lean verifies two parity blocks that return to the same pair form with a **smaller** base. It also verifies an 11-step block that returns to the same form with a **larger** base, taking \(767+2048q\) to \(820+2187q\). The pair state alone therefore gives no decreasing rank. The next lemma to prove is that expanding returns must eventually be offset by enough contraction, or that they expose a different merger. [Lean return certificates](../lean/CollatzParityWords.lean#L55)
 
 Two techniques can help close that gap:
 
 - **Bound how long a fixed exponent can follow a rational reference.** With \(H=v_2(r+1)+2\), the forced odd-run length \(L\) satisfies \(H+L=v_2(3^{r+1}+2^H-1)\). Applying Yu’s bounds for 2-adic linear forms gives \(L=O_H(\log r)\) and, by the same calculation at the next normalization, a halving-run length \(J=O_H((\log r)^2)\). That controls those specific delays. A surviving trajectory can still switch between different blocks. [Yu’s theorem](https://doi.org/10.1515/FORUM.2007.009) · [Explicit bound, Theorem 5.4](https://msp.org/ant/2025/19-4/ant-v19-n4-p02-s.pdf#page=19)
-- **Allow a different smaller start and different clocks.** Under strong induction on positive integers, any exact meeting with a smaller start is enough. This gives us another exit when the designated Mersenne partner falls out of phase or its odd-step deficit grows. [Lean common-future theorem](../CollatzCoalescence.lean#L95)
+- **Allow a different smaller start and different clocks.** Under strong induction on positive integers, any exact meeting with a smaller start is enough. This gives us another exit when the designated Mersenne partner falls out of phase or its odd-step deficit grows. [Lean common-future theorem](../lean/CollatzCoalescence.lean#L95)
 
 The concrete gap is now **a bound on sequences of expanding returns along actual exponents**. We can already certify individual long continuations: the least exponent in the deep \(N=54,\ L\ge88\) class missed the 14-step table, and exact modular replay found its merger with the exponent-\(r-16\) orbit **6,220 steps past their peaks**. The remaining proof has to explain why every such replay eventually succeeds or finds a different smaller start.
 
@@ -853,9 +853,9 @@ I’ll check what Lean actually proves in the project and compare the strongest 
 
 **Yes. The strongest result we’ve formalized turns a single observed merger into a proof for an infinite family.**
 
-Take two Mersenne starts \(2^r-1\) and \(2^m-1\), with \(m<r\). If their trajectories meet within \(h\) steps of their respective peaks and \(r\ge2h\), Lean proves that the meeting must occur at the **same post-peak step** and with the **same total odd-step count**. Those facts make the merger lift automatically to infinitely many common shifts of the two exponents. In other words, the numerical coincidence itself supplies the conditions needed for a uniform parity-word certificate. [Lean rigidity theorem](../CollatzMersenneRigidity.lean#L164) · [Lean lifting theorem](../CollatzMersenneRigidity.lean#L228)
+Take two Mersenne starts \(2^r-1\) and \(2^m-1\), with \(m<r\). If their trajectories meet within \(h\) steps of their respective peaks and \(r\ge2h\), Lean proves that the meeting must occur at the **same post-peak step** and with the **same total odd-step count**. Those facts make the merger lift automatically to infinitely many common shifts of the two exponents. In other words, the numerical coincidence itself supplies the conditions needed for a uniform parity-word certificate. [Lean rigidity theorem](../lean/CollatzMersenneRigidity.lean#L164) · [Lean lifting theorem](../lean/CollatzMersenneRigidity.lean#L228)
 
-In this check, I tightened our earlier \(r\ge3h\) bound to \(r\ge2h\) and proved the underlying scale-and-offset lemma for **any odd multiplier greater than one**. The algebra therefore applies to other Collatz-like maps with the same affine structure. The trajectory theorem in Lean is for the standard shortcut map. [General algebraic lemma](../CollatzMersenneRigidity.lean#L145)
+In this check, I tightened our earlier \(r\ge3h\) bound to \(r\ge2h\) and proved the underlying scale-and-offset lemma for **any odd multiplier greater than one**. The algebra therefore applies to other Collatz-like maps with the same affine structure. The trajectory theorem in Lean is for the standard shortcut map. [General algebraic lemma](../lean/CollatzMersenneRigidity.lean#L145)
 
 **The distinction in the literature is the scope of the theorem.** Weaver’s work already uses the same modular separation argument for structured blocks of Mersenne starts. I didn’t find the same arbitrary-pair theorem with the twice-horizon bound in the sources I checked. I’d describe our contribution as a sharper pairwise theorem and a machine-checked lifting result. Publication priority remains unestablished, and the theorem leaves open whether every starting value eventually produces such a merger. [Weaver, Appendix](https://rstation.ai/problems/collatz/papers/248)
 
@@ -875,7 +875,7 @@ Lean now verifies the longer merger window. It also checks a new infinite expone
 
 **I’d aim to prove that every exponent in one hard subfamily either merges with a smaller Mersenne start or descends below its own start.** The first target I’d choose is \(v_2(r+1)=54\) with \(v_2(Q+1)=11\), where \(Q=(3^{r+1}-1)/2^{56}\).
 
-We now have a foothold there. Lean certifies an infinite progression, with period \(2^{253}\), whose orbits merge with the exponent-\(r-16\) orbits **255 steps past their peaks**. That progression escapes the earlier 14-step search. I also tightened the rigidity theorem from \(r\ge2h\) to \(3^r>4^h\), which extends the certified merger window from half the exponent to about **79%** of it. [Lean progression](../CollatzMersenneSecondary.lean#L150) · [Lean rigidity theorem](../CollatzMersenneRigidity.lean#L209)
+We now have a foothold there. Lean certifies an infinite progression, with period \(2^{253}\), whose orbits merge with the exponent-\(r-16\) orbits **255 steps past their peaks**. That progression escapes the earlier 14-step search. I also tightened the rigidity theorem from \(r\ge2h\) to \(3^r>4^h\), which extends the certified merger window from half the exponent to about **79%** of it. [Lean progression](../lean/CollatzMersenneSecondary.lean#L150) · [Lean rigidity theorem](../lean/CollatzMersenneRigidity.lean#L209)
 
 For the whole subfamily, I’d group parity words into **return blocks**. Each unresolved branch would need to merge, descend, or return to the same admissible family with a smaller positive integer parameter. That last condition gives a strong-induction proof even when different inputs require different numbers of steps.
 
@@ -903,9 +903,9 @@ After normalization, the pair is \((x,9x+1)\). The eleven-step expanding block c
 \[
 2^{11k}\mid 139x+1931.
 \]
-So every positive integer eventually leaves this particular block. If the base at departure is \(23\bmod32\), a five-step word merges the pair. Lean verifies the resulting merger with the exponent-\(r-16\) orbit after \(87+11k\) steps past their peaks. The search constructs an infinite exponent progression for every \(k\), and I checked examples through \(k=100\). [Lean repetition bound](../CollatzParityWords.lean#L143) · [Lean merger theorem](../CollatzMersenneSecondary.lean#L191)
+So every positive integer eventually leaves this particular block. If the base at departure is \(23\bmod32\), a five-step word merges the pair. Lean verifies the resulting merger with the exponent-\(r-16\) orbit after \(87+11k\) steps past their peaks. The search constructs an infinite exponent progression for every \(k\), and I checked examples through \(k=100\). [Lean repetition bound](../lean/CollatzParityWords.lean#L143) · [Lean merger theorem](../lean/CollatzMersenneSecondary.lean#L191)
 
-I also found a limit on switching partners. At the rational reference that repeats the expanding block forever, **every smaller Mersenne gap is excluded**. Wolfram confirmed the finite check for gaps \(1\) through \(44\), and a size bound handles all larger gaps. Together with the rigidity theorem, this gives positive exponents in the same subfamily that evade **every** smaller Mersenne comparison within any prescribed cutoff. [Exact reference audit](../CollatzMersenneShadowSearch.py#L265)
+I also found a limit on switching partners. At the rational reference that repeats the expanding block forever, **every smaller Mersenne gap is excluded**. Wolfram confirmed the finite check for gaps \(1\) through \(44\), and a size bound handles all larger gaps. Together with the rigidity theorem, this gives positive exponents in the same subfamily that evade **every** smaller Mersenne comparison within any prescribed cutoff. [Exact reference audit](../experiments/CollatzMersenneShadowSearch.py#L265)
 
 The subfamily remains open. We can prove that one expanding block ends and certify a merger for a specific exit. The missing step is to control what happens at the other exits, where the trajectory can switch to a different expanding block.
 
@@ -935,9 +935,9 @@ has a common future exactly when the smaller pair
 \[
 (z,9z+8),\qquad z=\frac{W-3}{4},
 \]
-does. The largest entry drops to about one quarter of its former value. That gives us a genuine decreasing step even where the original forward return expands. [Lean rewrite](../CollatzParityWords.lean#L242) · [Common-future equivalence](../CollatzParityWords.lean#L331)
+does. The largest entry drops to about one quarter of its former value. That gives us a genuine decreasing step even where the original forward return expands. [Lean rewrite](../lean/CollatzParityWords.lean#L242) · [Common-future equivalence](../lean/CollatzParityWords.lean#L331)
 
-I also found a reason to allow **different arrival times**. The test value \(W=468{,}685{,}567\) satisfies the binary and ternary congruences we retained from the hard shell, yet Lean proves its two trajectories reach opposite phases of the \(1\leftrightarrow2\) cycle and never meet on equal clocks. This witness satisfies those congruences alone. It says nothing about whether it arises from an actual Mersenne exponent. [Lean phase obstruction](../CollatzParityWords.lean#L373)
+I also found a reason to allow **different arrival times**. The test value \(W=468{,}685{,}567\) satisfies the binary and ternary congruences we retained from the hard shell, yet Lean proves its two trajectories reach opposite phases of the \(1\leftrightarrow2\) cycle and never meet on equal clocks. This witness satisfies those congruences alone. It says nothing about whether it arises from an actual Mersenne exponent. [Lean phase obstruction](../lean/CollatzParityWords.lean#L373)
 
 The next target is to **close the decreasing rewrites on the compressed states that actually come from Mersenne exponents**. For each such state, we need a common future or another strictly smaller comparison. We have the first decreasing rewrite. Proving that the resulting family admits the next one is the gap.
 
@@ -963,12 +963,12 @@ Two refinements now have certified smaller ancestors on both sides. The Wolfram 
 
 **00:32:03 · Codex reply**
 
-I found a smaller comparison on two infinite families of Mersenne exponents in the difficult \(54,11,15\) shell. For those families, Lean proves that asking whether \(W\) and \(9W+1\) share a future is equivalent to asking the same question of **two starts both below \(W\)**. Wolfram verified that these refinements have no equal-clock merger through the previous 16- and 17-step search horizons, respectively. [Lean reduction](../CollatzParityWords.lean#L441), [Wolfram audit](../CollatzMersenneTightening.wls#L156)
+I found a smaller comparison on two infinite families of Mersenne exponents in the difficult \(54,11,15\) shell. For those families, Lean proves that asking whether \(W\) and \(9W+1\) share a future is equivalent to asking the same question of **two starts both below \(W\)**. Wolfram verified that these refinements have no equal-clock merger through the previous 16- and 17-step search horizons, respectively. [Lean reduction](../lean/CollatzParityWords.lean#L441), [Wolfram audit](../experiments/CollatzMersenneTightening.wls#L156)
 
 I also proved two limits on how far the current moves can take us.
 
-- **Reversing the parity words eventually stalls.** On both expanding branches, the ternary constraint gives a second compression to \((u,9u+11)\), where \(u=(2W-11)/9\). Lean proves \(u\equiv9\pmod{27}\). Every ancestor of \(u\) is therefore \(2^j u\), so reversing more steps cannot shrink that coordinate. [Shell comparison](../CollatzMersenneSecondary.lean#L275), [ancestor theorem](../CollatzParityWords.lean#L331)
-- **Independent clocks have a rigid limit.** If \(T^t(z)=T^s(4z+3)\) holds with fixed clocks on an entire arithmetic progression, Lean proves \(s=t+2\). The existing phase witness therefore blocks every fixed-clock identity on any progression containing it. That witness belongs to the congruence model, and its realization by an actual Mersenne exponent remains open. [Clock theorem](../CollatzParityWords.lean#L453), [phase obstruction](../CollatzParityWords.lean#L517)
+- **Reversing the parity words eventually stalls.** On both expanding branches, the ternary constraint gives a second compression to \((u,9u+11)\), where \(u=(2W-11)/9\). Lean proves \(u\equiv9\pmod{27}\). Every ancestor of \(u\) is therefore \(2^j u\), so reversing more steps cannot shrink that coordinate. [Shell comparison](../lean/CollatzMersenneSecondary.lean#L275), [ancestor theorem](../lean/CollatzParityWords.lean#L331)
+- **Independent clocks have a rigid limit.** If \(T^t(z)=T^s(4z+3)\) holds with fixed clocks on an entire arithmetic progression, Lean proves \(s=t+2\). The existing phase witness therefore blocks every fixed-clock identity on any progression containing it. That witness belongs to the congruence model, and its realization by an actual Mersenne exponent remains open. [Clock theorem](../lean/CollatzParityWords.lean#L453), [phase obstruction](../lean/CollatzParityWords.lean#L517)
 
 The next proof target is to make the smaller comparisons **closed under reduction**. The size drops are now rigorous on these families, but the resulting pairs need a rule of their own. If they can be brought back into a family governed by the same decreasing comparison, the size drop can drive an induction.
 
@@ -992,9 +992,9 @@ The key is a six-step return. If \(x\equiv7\pmod{64}\), the pair \((x,9x+1)\) be
 \[
 55y-1=\frac{9}{64}(55x-1).
 \]
-So if \(v_2(55x-1)=6k+4\), each return subtracts six from the valuation. After exactly \(k\) returns, the base is \(23\bmod32\), where the five-step merger applies. Lean proves that the **first merger is at step \(6k+5\)**. [Lean induction](../CollatzParityWords.lean#L277)
+So if \(v_2(55x-1)=6k+4\), each return subtracts six from the valuation. After exactly \(k\) returns, the base is \(23\bmod32\), where the five-step merger applies. Lean proves that the **first merger is at step \(6k+5\)**. [Lean induction](../lean/CollatzParityWords.lean#L277)
 
-A seven-step contraction brings refinements of both original expanding branches into this induction. For every \(k\ge0\), each branch has a full arithmetic progression of Mersenne exponents realizing that depth. Wolfram checked 66 such progressions through \(k=32\), including a first merger at step 216 after normalization. [Shell theorem](../CollatzMersenneSecondary.lean#L292) · [Wolfram audit](../CollatzMersenneTightening.wls#L185)
+A seven-step contraction brings refinements of both original expanding branches into this induction. For every \(k\ge0\), each branch has a full arithmetic progression of Mersenne exponents realizing that depth. Wolfram checked 66 such progressions through \(k=32\), including a first merger at step 216 after normalization. [Shell theorem](../lean/CollatzMersenneSecondary.lean#L292) · [Wolfram audit](../experiments/CollatzMersenneTightening.wls#L185)
 
 The remaining gap is coverage. These subfamilies now have a decreasing rule and a proved base case. The other residues still need a route to a merger or to a smaller comparison in a covered family.
 
@@ -1023,11 +1023,11 @@ I found two closed inductions in the previously unresolved **offset-two branch**
 | 7 | \(D\equiv59\pmod{128}\) | \(D\equiv123\pmod{128}\) gives \(D'=(27D+7)/128\) |
 | 8 | \(D\equiv219\pmod{256}\) | \(D\equiv91\pmod{256}\) gives \(D'=(81D+53)/256\) |
 
-The mechanism is a parity split at the pair \((b,3b+1)\). If \(b\) is odd, the next step merges the pair. If \(b\) is even, it produces \((b/2,9(b/2)+2)\). The valuations of \(101D-7\) and \(175D-53\) count how many shrinking returns occur before the respective merger. Lean checks both inductions and their application to the original Mersenne trajectories. Wolfram verified **132 exponent progressions**, including a first merger at step **282** after normalization. [Lean proofs](../CollatzParityWords.lean#L535) · [Shell theorem](../CollatzMersenneSecondary.lean#L355) · [Wolfram audit](../CollatzMersenneTightening.wls#L219)
+The mechanism is a parity split at the pair \((b,3b+1)\). If \(b\) is odd, the next step merges the pair. If \(b\) is even, it produces \((b/2,9(b/2)+2)\). The valuations of \(101D-7\) and \(175D-53\) count how many shrinking returns occur before the respective merger. Lean checks both inductions and their application to the original Mersenne trajectories. Wolfram verified **132 exponent progressions**, including a first merger at step **282** after normalization. [Lean proofs](../lean/CollatzParityWords.lean#L535) · [Shell theorem](../lean/CollatzMersenneSecondary.lean#L355) · [Wolfram audit](../experiments/CollatzMersenneTightening.wls#L219)
 
-There’s also a uniform reduction for longer odd runs. When an odd run of length at least seven produces an odd offset-two base \(D\), the ternary divisibility supplies two starts **both below \(D\)** with the same respective futures as \(D\) and \(9D+2\). This gives a smaller comparison even when neither induction applies. [Lean reduction](../CollatzParityWords.lean#L952)
+There’s also a uniform reduction for longer odd runs. When an odd run of length at least seven produces an odd offset-two base \(D\), the ternary divisibility supplies two starts **both below \(D\)** with the same respective futures as \(D\) and \(9D+2\). This gives a smaller comparison even when neither induction applies. [Lean reduction](../lean/CollatzParityWords.lean#L952)
 
-The 16-step scan of all **32,768 odd offset-two residue classes** found **2,996 mergers** and **3,622 returns to smaller offset-one or offset-two pairs**. The other **26,150** remain unclassified by those rules at that depth. [Residue census](../CollatzMersenneTightening.wls#L236)
+The 16-step scan of all **32,768 odd offset-two residue classes** found **2,996 mergers** and **3,622 returns to smaller offset-one or offset-two pairs**. The other **26,150** remain unclassified by those rules at that depth. [Residue census](../experiments/CollatzMersenneTightening.wls#L236)
 
 ### 01:06:57 · User
 
@@ -1045,17 +1045,17 @@ The width recurrence gives a stronger result than I expected. Every finite parit
 
 **01:17:13 · Codex reply**
 
-Your \(N\to N+k\) idea does yield a theorem about the **whole machine**. I proved in Lean that if you run the shortcut Collatz map for \(5m\) steps on all \(32^m\) inputs of width at most \(5m\), there are at most **\(27^m+29^m\) distinct outputs**. The proof uses the one-bit extension rule and works at every width in that family. [Lean proof](../CollatzWidthGrowth.lean#L137)
+Your \(N\to N+k\) idea does yield a theorem about the **whole machine**. I proved in Lean that if you run the shortcut Collatz map for \(5m\) steps on all \(32^m\) inputs of width at most \(5m\), there are at most **\(27^m+29^m\) distinct outputs**. The proof uses the one-bit extension rule and works at every width in that family. [Lean proof](../lean/CollatzWidthGrowth.lean#L137)
 
-The key is to count the outputs collectively. Give an input with \(s\) odd steps in \(w\) clocks the weight \(2^{w-s}3^s\). Its two one-bit extensions share those \(w\) parities and have opposite next parities. Their weights are therefore twice and three times the old weight. The total weight is exactly \(5^w\). At width \(5m\), inputs with at most \(3m\) odd steps land below \(27^m\), and the weight count limits the other inputs to \(29^m\). [Weight identity](../CollatzWidthGrowth.lean#L75)
+The key is to count the outputs collectively. Give an input with \(s\) odd steps in \(w\) clocks the weight \(2^{w-s}3^s\). Its two one-bit extensions share those \(w\) parities and have opposite next parities. Their weights are therefore twice and three times the old weight. The total weight is exactly \(5^w\). At width \(5m\), inputs with at most \(3m\) odd steps land below \(27^m\), and the weight count limits the other inputs to \(29^m\). [Weight identity](../lean/CollatzWidthGrowth.lean#L75)
 
 **That constrains a single orbit.** If it never repeats, advancing each of its visits below \(32^m\) by the same \(5m\) steps gives distinct outputs. So it can make at most \(27^m+29^m\) such visits. Summing over width buckets shows that the reciprocals of the visited values are summable. Consequently, the cumulative effect of the \(+1\) terms is bounded, and an unbounded orbit would have to satisfy
 \[
 \frac{3^{s_t}}{2^t}\longrightarrow\infty,
 \]
-where \(s_t\) counts its odd steps through time \(t\). The width argument gives a direct route to a sparsity phenomenon also established by García and Tal. [Lean orbit bound](../CollatzWidthGrowth.lean#L176) · [García and Tal](https://matwbn.icm.edu.pl/ksiazki/aa/aa90/aa9033.pdf)
+where \(s_t\) counts its odd steps through time \(t\). The width argument gives a direct route to a sparsity phenomenon also established by García and Tal. [Lean orbit bound](../lean/CollatzWidthGrowth.lean#L176) · [García and Tal](https://matwbn.icm.edu.pl/ksiazki/aa/aa90/aa9033.pdf)
 
-That leaves a precise target for your induction. **For every fixed finite input, show that \(3^{s_t}/2^t\) stays bounded along some infinite subsequence.** Every finite parity word is realizable when the high bits can be chosen freely. A fixed positive integer has only finitely many \(1\)-bits to supply. Lean now identifies that eventual zero padding by an exact test on the normalized output. The missing step is to turn that constraint into a bound on the odd-step surplus. [Parity realization](../CollatzDescent.lean#L165) · [Zero-padding theorem](../CollatzDigitEnvelope.lean#L276)
+That leaves a precise target for your induction. **For every fixed finite input, show that \(3^{s_t}/2^t\) stays bounded along some infinite subsequence.** Every finite parity word is realizable when the high bits can be chosen freely. A fixed positive integer has only finitely many \(1\)-bits to supply. Lean now identifies that eventual zero padding by an exact test on the normalized output. The missing step is to turn that constraint into a bound on the odd-step surplus. [Parity realization](../lean/CollatzDescent.lean#L165) · [Zero-padding theorem](../lean/CollatzDigitEnvelope.lean#L276)
 
 ### 05:05:47 · User
 
@@ -1071,12 +1071,12 @@ The universal bound would rule out every divergent Collatz orbit. I found a narr
 
 **05:13:32 · Codex reply**
 
-I couldn’t establish the bound for every positive integer. The width argument shows that \(R_t=3^{s_t}/2^t\) has only two possible limits. On a bounded orbit it tends to \(0\), because the orbit eventually cycles and each lap has multiplier strictly below \(1\). On an unbounded orbit it tends to \(+\infty\), because the cumulative correction from the \(+1\) terms is bounded. So a finite bound along any infinite subsequence would rule out divergence. [Lean cycle bound](../CollatzWidthGrowth.lean#L342)
+I couldn’t establish the bound for every positive integer. The width argument shows that \(R_t=3^{s_t}/2^t\) has only two possible limits. On a bounded orbit it tends to \(0\), because the orbit eventually cycles and each lap has multiplier strictly below \(1\). On an unbounded orbit it tends to \(+\infty\), because the cumulative correction from the \(+1\) terms is bounded. So a finite bound along any infinite subsequence would rule out divergence. [Lean cycle bound](../lean/CollatzWidthGrowth.lean#L342)
 
 I did establish two conditions that force \(R_t\to0\).
 
-- **A polynomial upper bound suffices.** If \(R_t=O(t^{1.02})\), the orbit must eventually cycle. On a nonrepeating orbit the bounded correction would give the same growth bound for the actual values. But the width theorem allows only \(O(X^{0.9716})\) distinct visits below \(X\). The first \(T\) steps would then fit into \(O(T^{0.9911})\) distinct values, a contradiction. Lean checks the counting argument using exact integer powers. [Lean proof](../CollatzWidthGrowth.lean#L244)
-- **A small parity language forces a repeat.** Starting from an \(N\)-bit input, the first \(5m+1\) states fit in \(N+3m\) bits. Two of them that share their next \(N+3m\) parity bits must be the same state. That rules out divergence for parity sequences with at most \(k+1\) distinct blocks of length \(k\) at every length. [Lean proof](../CollatzWidthGrowth.lean#L328)
+- **A polynomial upper bound suffices.** If \(R_t=O(t^{1.02})\), the orbit must eventually cycle. On a nonrepeating orbit the bounded correction would give the same growth bound for the actual values. But the width theorem allows only \(O(X^{0.9716})\) distinct visits below \(X\). The first \(T\) steps would then fit into \(O(T^{0.9911})\) distinct values, a contradiction. Lean checks the counting argument using exact integer powers. [Lean proof](../lean/CollatzWidthGrowth.lean#L244)
+- **A small parity language forces a repeat.** Starting from an \(N\)-bit input, the first \(5m+1\) states fit in \(N+3m\) bits. Two of them that share their next \(N+3m\) parity bits must be the same state. That rules out divergence for parity sequences with at most \(k+1\) distinct blocks of length \(k\) at every length. [Lean proof](../lean/CollatzWidthGrowth.lean#L328)
 
 The exact remaining target is simpler than a growth-rate estimate. A divergent orbit’s \(R_t\) would attain a minimum. Restart at that state and **every** subsequent prefix would have \(3^{s_t}\ge2^t\). To finish, it suffices to prove that every fixed positive input has **one** prefix with \(3^{s_t}<2^t\). That is the finite coefficient stopping-time question. [Lagarias’s survey](https://web.williams.edu/Mathematics/sjmiller/public_html/355Sp24/addcomments/Lagarias_3x%2B1AndItsGeneralizations.pdf)
 
@@ -1100,11 +1100,11 @@ Write \(R_t(n)=3^{s_t(n)}/2^t\). The width bound gives a finite limit
 \[
 \Phi(n)=\lim_{t\to\infty}\frac{T^t(n)}{R_t(n)}
 \]
-on any divergent orbit. Since \(\Phi(n)\ge n\), if divergent inputs exist, one of them minimizes \(\Phi\). Now suppose this input reaches \(y\) in \(t\) steps. Then \(\Phi(n)=\Phi(y)/R_t(n)\). So **every prefix of a least-\(\Phi\) counterexample must have the lowest inverse cost \(2^t/3^{s_t(n)}\) among all positive starts that reach the same endpoint**, even when their clocks differ. [Affine identity](../CollatzCoefficient.lean#L39) · [Cost comparison](../CollatzCoefficient.lean#L153)
+on any divergent orbit. Since \(\Phi(n)\ge n\), if divergent inputs exist, one of them minimizes \(\Phi\). Now suppose this input reaches \(y\) in \(t\) steps. Then \(\Phi(n)=\Phi(y)/R_t(n)\). So **every prefix of a least-\(\Phi\) counterexample must have the lowest inverse cost \(2^t/3^{s_t(n)}\) among all positive starts that reach the same endpoint**, even when their clocks differ. [Affine identity](../lean/CollatzCoefficient.lean#L39) · [Cost comparison](../lean/CollatzCoefficient.lean#L153)
 
-The test works in cases where direct ancestry gives no reduction. Lean checks that \(273+1458q\) reaches the same endpoint in one step as \(191+1024q\) does in ten. The ten-step path has seven odd steps, so its inverse cost \(1024/2187\) is lower than \(2/3\). That excludes the entire family from being a least-\(\Phi\) counterexample, even though its starting values are multiples of three and have only larger direct ancestors. [Lean certificate](../CollatzCoefficient.lean#L172)
+The test works in cases where direct ancestry gives no reduction. Lean checks that \(273+1458q\) reaches the same endpoint in one step as \(191+1024q\) does in ten. The ten-step path has seven odd steps, so its inverse cost \(1024/2187\) is lower than \(2/3\). That excludes the entire family from being a least-\(\Phi\) counterexample, even though its starting values are multiples of three and have only larger direct ancestors. [Lean certificate](../lean/CollatzCoefficient.lean#L172)
 
-Lean also checks that \(k\) consecutive copies of the expanding parity block `110` require \(8^k\mid n+5\). A fixed positive input therefore eventually exhausts that pattern. **The step I couldn’t close is proving that an aperiodic orbit must eventually supply either a contracting prefix or a cheaper path to one of its endpoints.** [Repetition bound](../CollatzCoefficient.lean#L136)
+Lean also checks that \(k\) consecutive copies of the expanding parity block `110` require \(8^k\mid n+5\). A fixed positive input therefore eventually exhausts that pattern. **The step I couldn’t close is proving that an aperiodic orbit must eventually supply either a contracting prefix or a cheaper path to one of its endpoints.** [Repetition bound](../lean/CollatzCoefficient.lean#L136)
 
 ### 05:24:58 · User
 
@@ -1116,7 +1116,7 @@ I’ll assess whether the least-\(\Phi\) argument changes the proof problem enou
 
 **05:25:44 · Codex reply**
 
-**Yes. I’d pursue the inverse-cost argument for one focused test on an infinite family.** The bit-width work gave a bound on the accumulated \(+1\) correction, and the least-\(\Phi\) argument turned that bound into an exact test for a hypothetical counterexample. The Lean example shows the test can succeed even when the original start has no smaller direct ancestor. [Lean certificate](../CollatzCoefficient.lean#L172)
+**Yes. I’d pursue the inverse-cost argument for one focused test on an infinite family.** The bit-width work gave a bound on the accumulated \(+1\) correction, and the least-\(\Phi\) argument turned that bound into an exact test for a hypothetical counterexample. The Lean example shows the test can succeed even when the original start has no smaller direct ancestor. [Lean certificate](../lean/CollatzCoefficient.lean#L172)
 
 The reason I’d give it another pass is that it **generalizes the original proof target**. If a prefix contracts, its inverse cost exceeds \(1\), and the endpoint itself offers a cheaper path of length zero. We can now also look for a cheaper path when the original prefix expands. The challenge is finding a rule that produces such a path uniformly. Finite parity extensions alone permit every continuation, as the Bernstein–Lagarias parity correspondence explains. [Bernstein and Lagarias](https://websites.umich.edu/~lagarias/doc/bernstein.pdf)
 
@@ -1157,9 +1157,9 @@ Let \(N_r=2^r-1\), with \(r=1+2\cdot3^M\). After the initial rise, the trajector
 | Even \(M\) | \((x,9x-1)\) | \(x\mapsto(3x+1)/8\) when \(x\equiv5\pmod8\) | \(11+3j\), for \(j\ge0\) |
 | Odd \(M\) | \((x,x+1)\) | \(x\mapsto(3x+1)/4\) when \(x\equiv1\pmod4\) | \(8+2j\), for \(j\ge1\) |
 
-For every return count \(j\) in the table, Lean proves that a **whole arithmetic progression of \(M\)** follows the prescribed returns and merges. The merger also joins \(N_{r-2}\). All three paths arrive with the same total odd count, so the two shorter starts have exactly **half and one quarter** of the original inverse cost. The Wolfram kernel independently checked 65 progressions through 32 returns. [Lean proofs](../CollatzMersenneHardRealization.lean) · [Cost comparison](../CollatzMersenneHard.lean#L272) · [Wolfram audit](../CollatzMersenneHardFamilyExperiments.wls)
+For every return count \(j\) in the table, Lean proves that a **whole arithmetic progression of \(M\)** follows the prescribed returns and merges. The merger also joins \(N_{r-2}\). All three paths arrive with the same total odd count, so the two shorter starts have exactly **half and one quarter** of the original inverse cost. The Wolfram kernel independently checked 65 progressions through 32 returns. [Lean proofs](../lean/CollatzMersenneHardRealization.lean) · [Cost comparison](../lean/CollatzMersenneHard.lean#L272) · [Wolfram audit](../experiments/CollatzMersenneHardFamilyExperiments.wls)
 
-The obstruction comes from the same binary mechanism. We can choose arbitrarily large \(M\) so that the crest \(3^r-1\) shares as many low bits as we want with \(-38\), whose orbit enters the cycle \(-10\to-5\to-7\to-10\). Lean proves that a meeting within a fixed window would force a meeting between the corresponding rational reference trajectories, which stay separate. This rules out every shorter Mersenne start in that window. [Lean obstruction](../CollatzMersenneRationalShadow.lean#L252)
+The obstruction comes from the same binary mechanism. We can choose arbitrarily large \(M\) so that the crest \(3^r-1\) shares as many low bits as we want with \(-38\), whose orbit enters the cycle \(-10\to-5\to-7\to-10\). Lean proves that a meeting within a fixed window would force a meeting between the corresponding rational reference trajectories, which stay separate. This rules out every shorter Mersenne start in that window. [Lean obstruction](../lean/CollatzMersenneRationalShadow.lean#L252)
 
 That sharpens your original intuition. The simple rule for extending the binary machine really does support induction across arbitrarily many refinements. It also lets the hard family reproduce arbitrarily long prefixes that evade the comparison. **The remaining proof target is a variable-length rule that forces an exit from those prefixes.**
 
@@ -1207,11 +1207,11 @@ The constructive route found a shrinking merger refinement in each of the 99 she
 
 I found a **variable-length merger construction for a refinement at every shadow depth**. I also found a second unbounded delay that a universal rule has to handle.
 
-**The merger construction.** After the first shadow, the pair is \((3^dA-1,A-10)\), where \(A=3^{2d+6}2^b u\), \(b\in\{0,1,2\}\), and \(u\) is odd. By choosing a finite prefix of \(u\), we can hold one trajectory even while the other follows a rational reference with a power of three in its denominator. Each odd step clears one factor of three. When the affine coefficients agree, short blocks reduce the remaining displacement to an adjacent pair, where the earlier shrinking rule gives a merger. The Wolfram kernel checked this on 99 refinements and replayed them on 198 actual Mersenne exponent progressions. [Wolfram audit](../CollatzMersenneAfterShadowExperiments.wls)
+**The merger construction.** After the first shadow, the pair is \((3^dA-1,A-10)\), where \(A=3^{2d+6}2^b u\), \(b\in\{0,1,2\}\), and \(u\) is odd. By choosing a finite prefix of \(u\), we can hold one trajectory even while the other follows a rational reference with a power of three in its denominator. Each odd step clears one factor of three. When the affine coefficients agree, short blocks reduce the remaining displacement to an adjacent pair, where the earlier shrinking rule gives a merger. The Wolfram kernel checked this on 99 refinements and replayed them on 198 actual Mersenne exponent progressions. [Wolfram audit](../experiments/CollatzMersenneAfterShadowExperiments.wls)
 
-**The second delay.** Even at a fixed first-shadow depth, there are whole exponent progressions where \(A-10=2^L v\) with \(v\) odd and \(L\) as large as we choose. During those \(L\) halvings, the original trajectory takes no odd steps and the shorter start takes at least one. The exponent gap therefore **grows** during the block. Lean verifies that, for sufficiently large members of these progressions, no merger with the next shorter Mersenne occurs in that window, even with independent clocks. [Lean proof](../CollatzMersenneShadowExit.lean#L271)
+**The second delay.** Even at a fixed first-shadow depth, there are whole exponent progressions where \(A-10=2^L v\) with \(v\) odd and \(L\) as large as we choose. During those \(L\) halvings, the original trajectory takes no odd steps and the shorter start takes at least one. The exponent gap therefore **grows** during the block. Lean verifies that, for sufficiently large members of these progressions, no merger with the next shorter Mersenne occurs in that window, even with independent clocks. [Lean proof](../lean/CollatzMersenneShadowExit.lean#L271)
 
-The merger construction can resume after that second delay. Mathematica verified 24 such exponent progressions, including exact extra halving runs of 64 steps. The two shorter starts still reach the common endpoint at one half and one quarter of the original inverse cost. [Nested-delay audit](../CollatzMersenneAfterShadowExperiments.wls#L165)
+The merger construction can resume after that second delay. Mathematica verified 24 such exponent progressions, including exact extra halving runs of 64 steps. The two shorter starts still reach the common endpoint at one half and one quarter of the original inverse cost. [Nested-delay audit](../experiments/CollatzMersenneAfterShadowExperiments.wls#L165)
 
 The remaining induction gap is precise. The construction **chooses** the next bits of \(u\). A proof needs to show that the bits already present in every actual tail eventually force an exit. The exponent gap alone gives no bounded progress criterion, because it can grow for arbitrarily long even after the first shadow ends.
 
@@ -1231,7 +1231,7 @@ There’s a close precedent in **Goodstein’s theorem**. Every individual Goods
 
 The known Collatz undecidability theorem answers a different question. Building on Conway’s work, Kurtz and Simon showed that when the **iteration rule itself is part of the input**, no algorithm can decide for every rule in their broader class whether all its inputs reach \(1\). Whether the single ordinary \(3n+1\) rule is independent of a specified axiom system remains a separate question. [Kurtz and Simon](https://people.cs.uchicago.edu/~simon/RES/collatz.pdf)
 
-Our tail results identify a **limit of the merger method**. For every fixed post-crest window, some hard-family inputs evade every shorter Mersenne comparison in that window. The quantifier order matters. Every finite window can have an escape, with a different input each time. Think of \(2^k-1\), which gives \(k\) consecutive odd steps. The common infinite all-ones tail represents \(-1\) in the 2-adics. For our approach, the open question is whether every *actual positive input* eventually supplies the bits that force an exit. [Lean obstruction](../CollatzMersenneRationalShadow.lean#L252)
+Our tail results identify a **limit of the merger method**. For every fixed post-crest window, some hard-family inputs evade every shorter Mersenne comparison in that window. The quantifier order matters. Every finite window can have an escape, with a different input each time. Think of \(2^k-1\), which gives \(k\) consecutive odd steps. The common infinite all-ones tail represents \(-1\) in the 2-adics. For our approach, the open question is whether every *actual positive input* eventually supplies the bits that force an exit. [Lean obstruction](../lean/CollatzMersenneRationalShadow.lean#L252)
 
 ### 06:20:40 · User
 
@@ -1261,11 +1261,11 @@ The full normalized family already has a phase obstruction. Its first tail gives
 
 I ran the focused test. **I’d shelve the merger strategy here.** The test exposed exactly what we lose when we let the tail vary freely.
 
-In the simplest post-shadow family, the pair is \((729u-1,729u-10)\). At \(u=1\), the two orbits are at \(1\) and \(2\) after 62 steps. They stay in opposite phases forever, so a synchronized merger is impossible. They do merge at unequal clocks. [Lean phase check](../CollatzShadowTailTest.lean#L20)
+In the simplest post-shadow family, the pair is \((729u-1,729u-10)\). At \(u=1\), the two orbits are at \(1\) and \(2\) after 62 steps. They stay in opposite phases forever, so a synchronized merger is impossible. They do merge at unequal clocks. [Lean phase check](../lean/CollatzShadowTailTest.lean#L20)
 
-I also proved in Lean that **showing convergence of \(729u-10\) for every positive odd \(u\) is equivalent to the full Collatz conjecture**. Every positive integer coprime to three has an ancestor of that form, and every positive orbit reaches an integer coprime to three. So replacing the merger goal with convergence on the unrestricted tail family brings us back to the original problem. [Lean reduction](../CollatzShadowTailTest.lean#L114)
+I also proved in Lean that **showing convergence of \(729u-10\) for every positive odd \(u\) is equivalent to the full Collatz conjecture**. Every positive integer coprime to three has an ancestor of that form, and every positive orbit reaches an integer coprime to three. So replacing the merger goal with convergence on the unrestricted tail family brings us back to the original problem. [Lean reduction](../lean/CollatzShadowTailTest.lean#L114)
 
-The distinction worth keeping is that every finite binary prefix of an odd tail occurs for some actual hard Mersenne parameter, yet the full tails obey additional arithmetic constraints. The \(u=1\) witness lies outside the actual even-parameter family. A future proof along this line would need to use that arithmetic restriction. More finite-prefix certificates would leave the same gap. [Lean tail results](../CollatzShadowTailTest.lean#L126)
+The distinction worth keeping is that every finite binary prefix of an odd tail occurs for some actual hard Mersenne parameter, yet the full tails obey additional arithmetic constraints. The \(u=1\) witness lies outside the actual even-parameter family. A future proof along this line would need to use that arithmetic restriction. More finite-prefix certificates would leave the same gap. [Lean tail results](../lean/CollatzShadowTailTest.lean#L126)
 
 ### 06:27:51 · User
 
@@ -1283,9 +1283,9 @@ The literature already contains close analogues of the affine pair and delayed-m
 
 Yes. I’d write a short research note titled **Post-crest merger obstructions for Mersenne Collatz orbits**.
 
-The lead theorem is already checked in Lean. If \(3^r\equiv-37\pmod{2^H}\) and \(3^r>4^H\), then the orbit from \(2^r-1\) cannot meet the orbit from **any** shorter Mersenne start within \(H\) steps of their respective crests, even with independently chosen clocks. For every \(H\), arbitrarily large exponents in our family \(r=1+2\cdot3^M\) satisfy those conditions. The simultaneous exclusion of every smaller Mersenne exponent is the strongest part. [Lean proof](../CollatzMersenneRationalShadow.lean#L191)
+The lead theorem is already checked in Lean. If \(3^r\equiv-37\pmod{2^H}\) and \(3^r>4^H\), then the orbit from \(2^r-1\) cannot meet the orbit from **any** shorter Mersenne start within \(H\) steps of their respective crests, even with independently chosen clocks. For every \(H\), arbitrarily large exponents in our family \(r=1+2\cdot3^M\) satisfy those conditions. The simultaneous exclusion of every smaller Mersenne exponent is the strongest part. [Lean proof](../lean/CollatzMersenneRationalShadow.lean#L191)
 
-I’d put the constructive results beside it. We have explicit exponent progressions that merge with the two preceding Mersenne starts after prescribed shrinking returns, and exact Wolfram certificates where a long negative-cycle prefix and a second halving delay both precede a merger. One result I’d make explicit in the manuscript is how to put **the obstruction through a prescribed window and a certified later merger on the same progression**. [Merger proofs](../CollatzMersenneHardRealization.lean) · [Wolfram audit](../CollatzMersenneAfterShadowExperiments.wls)
+I’d put the constructive results beside it. We have explicit exponent progressions that merge with the two preceding Mersenne starts after prescribed shrinking returns, and exact Wolfram certificates where a long negative-cycle prefix and a second halving delay both precede a merger. One result I’d make explicit in the manuscript is how to put **the obstruction through a prescribed window and a certified later merger on the same progression**. [Merger proofs](../lean/CollatzMersenneHardRealization.lean) · [Wolfram audit](../experiments/CollatzMersenneAfterShadowExperiments.wls)
 
 The literature comparison matters. Weaver already studies negative-cycle shadows and fixed-gap Mersenne mergers. Sylve Recursions gives arbitrary two-clock delays for a designated affine partner. And our unrestricted-tail convergence equivalence is a special case of Monks’s theorem that every arithmetic progression is sufficient for Collatz. The specific all-smaller-Mersenne **post-crest** statement is the best candidate for a distinct contribution from the sources I checked. [Weaver](https://rstation.ai/problems/collatz/papers/21) · [Sylve Recursions](https://rstation.ai/problems/collatz/papers/204) · [Monks](https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf)
 

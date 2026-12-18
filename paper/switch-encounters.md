@@ -32,7 +32,7 @@ $$
 G(Y)=1\quad\text{and}\quad P_k(Y)=0.
 $$
 
-**Theorem ([Lean](../SmallMachineSingleTime.lean), `gap`).** At an
+**Theorem ([Lean](../lean/SmallMachineSingleTime.lean), `gap`).** At an
 encounter where the test fails, the ordinary policy empties the window
 within two pairs. If the test passes, **every** legal route to an empty
 window takes at least $r+1$ pairs, even with no cap on $F$.
@@ -44,7 +44,7 @@ affects the parity $k$ ticks later, appending a bit $b$ at the end of
 the window. Any one appended in the final $r$ pairs would still be
 counted at the endpoint. The only way to append zero is to use
 $a=P_k(x)$. When the guard forbids this choice there is no such route.
-This proves the [suffix theorem](../SmallMachineSingleTime.lean)
+This proves the [suffix theorem](../lean/SmallMachineSingleTime.lean)
 for **any initial count**.
 
 At an encounter the first control is free. If the test passes, the
@@ -66,7 +66,7 @@ These are integers since $2^6\equiv1\pmod9$. Their first $k$ parities
 are 011 followed by zeros. In the even case $T^3(x)=Q/8$, in the odd
 case $T^3(x)=Q$. The ordinary policy reaches a forced $Y$ with
 $3Y+1=5Q/2$ or $2Q$ respectively. Both have $P_k(Y)=0$, so the lower
-bound applies. [Lean verifies the arithmetic](../SmallMachineSingleStart.lean).
+bound applies. [Lean verifies the arithmetic](../lean/SmallMachineSingleStart.lean).
 
 The displayed controls take the other first edge. Two pairs bring
 both families to $5Q/16$. After $j$ pairs, for $2\le j\le r$, the
@@ -79,7 +79,7 @@ $$
 Before $j=r$ it is a multiple of four. The next pair with control one
 takes it to $(x_j+Q)/4$, preserving the formula. For $j=r$ the last term
 $Q/4^r$ is one or two. The next control one gives residue zero in both
-cases. [Lean proves the route, count cap and optimality](../SmallMachineSingleFamily.lean)
+cases. [Lean proves the route, count cap and optimality](../lean/SmallMachineSingleFamily.lean)
 in `families` and `Route.sound`.
 
 At width six the ordinary policy cycles through $6,53,24,6$.
@@ -90,7 +90,7 @@ The shortest escape is
 | Residue | 6 | 5 | 20 | 21 | 0 |
 | $F$ | 1 | 2 | 1 | 1 | 0 |
 
-[No cap-one path escapes that cycle](../SmallMachineSingleSix.lean).
+[No cap-one path escapes that cycle](../lean/SmallMachineSingleSix.lean).
 At width nine the second family gives $454,213,160,168,170,0$ under
 cap one.
 
@@ -116,7 +116,7 @@ The long cases are exactly the optimal routes above. In the other
 four cases the ordinary first edge reaches a free successor. At odd
 widths this clears the only one immediately. At even widths the one
 still has to pass through the first slot, and the second pair clears it.
-[Lean verifies the lifts and all six times](../SmallMachineSingleLift.lean)
+[Lean verifies the lifts and all six times](../lean/SmallMachineSingleLift.lean)
 in `lift`, `pattern`, and `exact_time`.
 
 | Width | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
@@ -156,7 +156,7 @@ another encounter.
   appends zero. The next entrance is forced and appends one.
 * **B** changes the first control, then follows the ordinary policy
   for $L-2$ more pairs. Since the first ordinary successor was forced,
-  the other successor is [free](../SmallMachineSpacing.lean).
+  the other successor is [free](../lean/SmallMachineSpacing.lean).
   The new one enters a pair earlier. At even width the first
   edge raises $F$ to two and the next edge brings it back to one.
   At odd width the new guard is zero, offsetting the extra one
@@ -166,7 +166,7 @@ Until the next encounter the remaining slots to be read are zero.
 The two return times are $L$ and $L-1$. The endpoints can be tested
 again with exactly the same rule.
 
-**Theorem ([Lean](../SmallMachineSingle.lean)).** Use cap two at even
+**Theorem ([Lean](../lean/SmallMachineSingle.lean)).** Use cap two at even
 width and cap one at odd width. If a single-one start cannot reach
 an empty window, there is a nonempty set of encounters passing the
 test and closed under **both** A and B. Theorems `encounter`, `closed`
@@ -176,7 +176,7 @@ The theorem `splice` combines this conclusion with a separate solution
 from every empty window to residue zero under cap two.
 
 **At odd width the converse also holds under cap one.**
-[Lean proof](../SmallMachineSingleOdd.lean), `exact_test`.
+[Lean proof](../lean/SmallMachineSingleOdd.lean), `exact_test`.
 At a free entrance with $q=0$ any other choice appends one and breaks
 the cap. At a forced entrance there is only one control. Thus a closed
 set of surviving encounters traps every legal path respecting cap one.
@@ -191,7 +191,7 @@ forced and must have an odd preceding middle. The remaining free
 positions in the first $k$ parities are the odd indices from 3 on at
 even width, and index 0 plus the even indices from 4 on at odd width.
 At odd width also check $G=0$. This gives at most $2^{r-1}$ and
-$2^r$ candidates respectively. The [enumerator](../claude-machines/switch_encounters.cpp)
+$2^r$ candidates respectively. The [enumerator](../claude/machines/switch_encounters.cpp)
 converts a word with ones at $t_0<t_1<\cdots$ to its unique residue by
 
 $$
@@ -219,7 +219,7 @@ encounters**. It need not count the fastest route using other controls.
 
 Thus **every** single-one start in this range reaches an empty window
 in at most $(L-1)+3L+2=4L+1$ pairs with the indicated cap. This is an
-exhaustive computation outside Lean. The [width-44 example](../SmallMachineSingleSix.lean)
+exhaustive computation outside Lean. The [width-44 example](../lean/SmallMachineSingleSix.lean)
 $x=1053176558862$ has depth exactly three by kernel evaluation.
 Always taking A gets stuck on cycles at widths 6, 8, 29, 37, 38 and
 47. Always taking B gets stuck at 18, 24, 32 and 44. Each detected
@@ -242,11 +242,11 @@ rule out an argument using the full return maps A and B.
 Run from the repository root.
 
 ```sh
-python3 -B claude-machines/audit_single.py
-c++ -O3 -std=c++17 claude-machines/switch_encounters.cpp -o /tmp/encounters
+python3 -B claude/machines/audit_single.py
+c++ -O3 -std=c++17 claude/machines/switch_encounters.cpp -o /tmp/encounters
 /tmp/encounters 5 54 > /tmp/encounters.txt
-python3 -B claude-machines/audit_single.py --replay /tmp/encounters.txt
-python3 -B claude-machines/switch_single.py
+python3 -B claude/machines/audit_single.py --replay /tmp/encounters.txt
+python3 -B claude/machines/switch_single.py
 ```
 
 The first command rebuilds the Lean modules and audits their axioms.

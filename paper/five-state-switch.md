@@ -28,14 +28,14 @@ word. The only choice that changes is what happens on reading a one
 in carry zero. Collatz sets the carry to 1 and the alternative sets it
 to 2. Both emit the same bit at that position.
 
-Here is the arithmetic definition used in [Lean](../SmallMachineSwitch.lean).
+Here is the arithmetic definition used in [Lean](../lean/SmallMachineSwitch.lean).
 Put $Q=2^k$ with $k\ge1$ and write an odd input as $x=Qh+r$, $0<r<Q$.
 The low part of the odd input contributes $(3r+1)/2$ before truncating
 to $k-1$ output bits. The carry into the high part is therefore
 
 $$c=\left\lfloor\frac{3r+1}{Q}\right\rfloor\in\{0,1,2\}.$$
 
-The [carry formula](../SmallMachineFiveArithmetic.lean) gives
+The [carry formula](../lean/SmallMachineFiveArithmetic.lean) gives
 $3h+c+2M(c,h)$ for the alternative scan of the high part, where $M$
 is the mask of input ones read in carry zero during that scan. These
 output digits start at weight $Q/2$. Consequently
@@ -143,7 +143,7 @@ places no restriction on such cycles.
 
 ## Verification
 
-[SmallMachineSwitch.lean](../SmallMachineSwitch.lean) checks the arithmetic
+[SmallMachineSwitch.lean](../lean/SmallMachineSwitch.lean) checks the arithmetic
 rule, the endpoint at $k=1$, both agreement properties, the cycle family
 and the finite observation theorem. The explanation of the bit scan above
 derives the arithmetic definition. From the repository root run

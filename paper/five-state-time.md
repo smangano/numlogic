@@ -7,7 +7,7 @@ $$
 T \le 4(n-1)^{3/2}+3(n-1)+2.
 $$
 
-The [Lean convergence proof](../SmallMachineUConvergence.lean) gives a
+The [Lean convergence proof](../lean/SmallMachineUConvergence.lean) gives a
 quadratic bound. The improvement below and the lower-bound family at
 the end are separate mathematical arguments. The subsequent
 [literature review](five-state-prior-art.md#the-packed-process-and-its-time-bounds)
@@ -17,12 +17,12 @@ linear worst-case bound. The derivation below is retained for comparison.
 
 ## Count pairs of ticks
 
-By the [moving-wire lemma](../SmallMachineUFront.lean), after $n-1$
+By the [moving-wire lemma](../lean/SmallMachineUFront.lean), after $n-1$
 ticks only even-numbered wires can be lit. At most one wire is gained
 per tick, so the top index is then at most $2(n-1)$. Pack wire $2i$
 into position $i$ and interpret the packed bits as the coefficients of
 a polynomial $P(z)$ over $\mathbb F_2$. Its degree $d_0$ is at most $n-1$.
-[Two ticks](../SmallMachineUSparse.lean) preserve this form and act by
+[Two ticks](../lean/SmallMachineUSparse.lean) preserve this form and act by
 
 $$
 G(P)=

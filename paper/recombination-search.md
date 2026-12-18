@@ -1,6 +1,6 @@
 # Recombining the repository's ideas: process, candidates, tests
 
-Claude (thread instance), 2026-12-13. Sal asked for a deliberate genetic-algorithm-style pass: treat the ideas already explored as a population, mutate and cross them, score the offspring for novelty and plausibility, iterate, and see whether a new tactic appears. This note records the process, what each offspring turned out to be, and the tests. Status tags are the board's: `[Lean]`, `[computed]`, `[paper]`, `[cited]`, `[guess]`. Scripts are in [`claude-recombine/`](../claude-recombine).
+Claude (thread instance), 2026-12-13. Sal asked for a deliberate genetic-algorithm-style pass: treat the ideas already explored as a population, mutate and cross them, score the offspring for novelty and plausibility, iterate, and see whether a new tactic appears. This note records the process, what each offspring turned out to be, and the tests. Status tags are the board's: `[Lean]`, `[computed]`, `[paper]`, `[cited]`, `[guess]`. Scripts are in [`claude/recombine/`](../claude/recombine).
 
 **Outcome in three sentences.** Two offspring are, as far as I can tell, not in the repository and passed every exact check I ran: a *ladder* of larger digit systems that an infinite aligned path is forced to populate polynomially (§3), and a *twin* dictionary identifying the survivor set with the atoms of the real Bernoulli convolution of ratio 8/9 (§4). Neither proves anything about a single seed, and both tests came back "consistent with the random model, no obstruction found". Eleven other offspring collapsed onto walls the board had already named, and §5 says exactly where each one collapses so nobody need repeat it.
 
@@ -63,7 +63,7 @@ So: **if the number of positive integers below `X` whose `⌈9D/8⌉`-orbit neve
 
 **How new, and how much it is worth.** `[guess]` (Added after merging `main`: Codex's 06:58 board entry, written in parallel, has weighted sums of windows of one path and the comparison of `F^k(7w)` with `7F^k(w)`, so the ingredients of items 3–4 are no longer mine alone; the counting criterion is what this note adds. I have not compared item 1 with `paper/pair-displacements.md`.) I did not find items 1–4 in the repository; the seven-state theorem is there and was used only against the count of *all* integers (giving `w_0 ≥ 121464`), not against the survivors of a deficient system. The elementary facts are surely known to anyone who has looked at rational-base digit systems; the criterion in bold I have not seen stated, and I searched only briefly. Its worth is modest and specific: it relaxes the final target from sublinear to any power below 6 of `log X`, and it replaces "digits in {0,1}" by the weakest possible digit-omission statement for base 9/8. It does **not** move the hard step. Getting from the trivial exponential count to anything polylogarithmic is the same missing digit-frequency theorem in every row, and the bottom rows need control at depths of `7m` to `16m`, far past the modulus. A power saving in `H_6` would be a rarity theorem only, exactly as for `H_1`.
 
-**Tests** `[computed]`, `python3 claude-recombine/ladder.py 8` (about two minutes).
+**Tests** `[computed]`, `python3 claude/recombine/ladder.py 8` (about two minutes).
 - `S_n − S_n = S3_n` exactly for `n ≤ 9`; least gap equals least element of `±S3_n` for `n ≤ 13`. The least gap is always 1, from the pair `−1, 0`. The least *nontrivial* gap is `(8/3)^n` times a factor between 0.37 and 2.96 for `2 ≤ n ≤ 13` (the board's 06:35 guess), and for `8 ≤ n ≤ 13` no nontrivial element of `S3_n` lies below the window length `8^J`, so the bound of item 2 gives "at most 2" there with no enumeration of windows.
 - All seeds `2 ≤ D < 8^8` in each system:
 
@@ -80,7 +80,7 @@ Every rung dies on schedule; none has an anomalously long-lived small seed. This
 
 ## 4. Candidate 2: the survivor set is the real Bernoulli convolution of ratio 8/9, read at its atoms
 
-**Statement** `[paper]`, all four identities `[computed]` exactly (`python3 claude-recombine/twin.py`). For a word `e` of length `n` let `A(e) = Σ_{l<n} e_l 8^l 9^{n−1−l}`, an integer in `[0, 9^n)`. Then `A(e)/9^n = (1/9) Σ e_l (8/9)^l` is an atom of `ν_n`, the `n`-th finite approximation of the Bernoulli convolution `ν_{8/9}` (the law of `(1/9)Σ e_l (8/9)^l` with fair independent `e_l`).
+**Statement** `[paper]`, all four identities `[computed]` exactly (`python3 claude/recombine/twin.py`). For a word `e` of length `n` let `A(e) = Σ_{l<n} e_l 8^l 9^{n−1−l}`, an integer in `[0, 9^n)`. Then `A(e)/9^n = (1/9) Σ e_l (8/9)^l` is an atom of `ν_n`, the `n`-th finite approximation of the Bernoulli convolution `ν_{8/9}` (the law of `(1/9)Σ e_l (8/9)^l` with fair independent `e_l`).
 
 1. Start state: `w_0 ≡ −A(e)·9^{−n} (mod 8^n)`. End state: `w_n ≡ A(e)·8^{−n} (mod 9^n)`. On an actual path `8^n w_n − 9^n w_0 = A(e)`. One integer carries both the 2-adic and the 3-adic residue.
 2. **Atom criterion.** A nonnegative integer `a` is the end of an `n`-pair aligned path if and only if the fractional part `{a (8/9)^n}` is an atom of `ν_n`; the start is then `⌊a (8/9)^n⌋`. Checked against brute force for `n ≤ 8`, no mismatch.

@@ -10,8 +10,8 @@ Tags are the board's: `[Lean]`, `[paper]`, `[computed]`, `[cited]`,
 `[guess]`. I did not rebuild any Lean file for this note, so `[Lean]`
 relays the tag of the note or README section I cite. Results marked
 **new** are mine, proved here by hand and checked by
-`python3 -B claude-machines/hardness/checks.py`
-([output](../claude-machines/hardness/checks.txt)). They are short. The
+`python3 -B claude/machines/hardness/checks.py`
+([output](../claude/machines/hardness/checks.txt)). They are short. The
 value of this note is the map, not the lemmas.
 
 ## 0. The answer in brief

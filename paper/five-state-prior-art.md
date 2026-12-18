@@ -82,7 +82,7 @@ study this update and show how alternating zeros give linear blocks.
 prove invariance of bits an odd distance from the next 1 and preservation
 of that distance parity on periodic rows.
 
-This closely anticipates the [moving marker proof](../SmallMachineUFront.lean).
+This closely anticipates the [moving marker proof](../lean/SmallMachineUFront.lean).
 A zero an odd distance above the top 1 is initially protected. For a
 single update the periodic-row argument applies by padding the low
 end with two zeros to prevent wraparound. Skipping the update on an
@@ -97,7 +97,7 @@ whole integer machine.
 
 Put coefficient $i$ of a polynomial $P$ over the two-element field on
 wire $2i$ of an integer $E(P)$, leaving the other bits zero. The
-[pair identities](../SmallMachineUSparse.lean) give $U^2(E(P))=E(G(P))$
+[pair identities](../lean/SmallMachineUSparse.lean) give $U^2(E(P))=E(G(P))$
 for the polynomial map
 
 $$G(P)=\begin{cases}
@@ -156,7 +156,7 @@ and produced first hits 14, 94, 574, 3198, 16638 and 82430.
 
 ~~~python
 import sys
-sys.path.insert(0, "claude-machines")
+sys.path.insert(0, "claude/machines")
 from audit_alternative import cell
 
 for m in range(1, 7):

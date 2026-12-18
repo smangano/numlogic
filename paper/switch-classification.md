@@ -54,7 +54,7 @@ positive cycle therefore give
 
 $$p\le 2s,\qquad 3^s<2^p.$$
 
-[Lean checks both inequalities](../SmallMachineLiftWidth.lean).
+[Lean checks both inequalities](../lean/SmallMachineLiftWidth.lean).
 These exclude all negative cycles, zero, and even some positive cycles
 such as the one through $1/5$ with word 100. The word 1100 through
 $5/7$ passes both checks but fails the full test at every position.
@@ -98,15 +98,15 @@ Thus an equivalent bounded test for infinitely many positions is
 
 $$\exists d\in[K,2K),\quad \exists m\in[0,K),\qquad G^m F^d S=0.$$
 
-The [column equivalence](../SmallMachineColumns.lean) and
-[bounded decision theorem](../SmallMachineDecision.lean) are proved in
+The [column equivalence](../lean/SmallMachineColumns.lean) and
+[bounded decision theorem](../lean/SmallMachineDecision.lean) are proved in
 Lean. Stopping on the first repetition usually saves considerable work.
 The worst-case bound is exponential in period.
 
 ## Seven ticks worked out
 
 The five possibilities after the size checks are listed up to rotation.
-The [individual decisions](../SmallMachineShort.lean) are Lean theorems.
+The [individual decisions](../lean/SmallMachineShort.lean) are Lean theorems.
 
 | Word | Rational start | Successful positions |
 |---|---:|---|
@@ -166,7 +166,7 @@ miss this entire progression.
 
 ## Why the denominator predicts the stride
 
-There is a second [arithmetic proof in Lean](../SmallMachineLift.lean).
+There is a second [arithmetic proof in Lean](../lean/SmallMachineLift.lean).
 Write the positive rational points as $A_i/D$ with common odd
 denominator $D$. Once $Q>\max_i(3A_i+D)$, write
 
@@ -241,23 +241,23 @@ for ordinary Collatz would require every correction to vanish.
 Run from the repository root with Python 3 and the pinned Lean version.
 
 ~~~sh
-python3 -B claude-machines/switch_cycles.py --rational 73/47 --limit 7 --full
-python3 -B claude-machines/switch_cycles.py --word 11110000 --full
-python3 -B claude-machines/switch_cycles.py --census 15
-python3 -B claude-machines/audit_switch.py
+python3 -B claude/machines/switch_cycles.py --rational 73/47 --limit 7 --full
+python3 -B claude/machines/switch_cycles.py --word 11110000 --full
+python3 -B claude/machines/switch_cycles.py --census 15
+python3 -B claude/machines/audit_switch.py
 ~~~
 
-The [classifier](../claude-machines/switch_cycles.py) uses the width
+The [classifier](../claude/machines/switch_cycles.py) uses the width
 bound by default. The option `--full` also checks by state repetition and
 replays the first seed of each reported progression. The limit on a
 rational input bounds the search for its return, leaving the switch
 position unrestricted.
 
-The [audit](../claude-machines/audit_switch.py) rebuilds the Lean
+The [audit](../claude/machines/audit_switch.py) rebuilds the Lean
 modules, checks 37 axiom reports, regenerates the
-[short certificates](../claude-machines/switch_certificates.py),
+[short certificates](../claude/machines/switch_certificates.py),
 and compares both algorithms on all 269 eligible words through period
 12. It independently searches the possible high parts through period 7
 for $1\le k\le12$. The census and completeness of the lists of words
-are computational results. The [certificate checker](../SmallMachineCert.lean)
+are computational results. The [certificate checker](../lean/SmallMachineCert.lean)
 proves the individual short exclusions without trusting the generator.

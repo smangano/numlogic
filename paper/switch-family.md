@@ -80,7 +80,7 @@ the output is $b_{j+1}\mathbin{\mathrm{XOR}}(b_{j-1}\land\neg b_j)$.
 Indeed, a one resets the carry to 2, and two consecutive zeros reduce
 it to 0. The carry is 1 exactly after a one followed by a zero in
 reading order. These are the transitions in the
-[alternative scan](../SmallMachineFiveArithmetic.lean).
+[alternative scan](../lean/SmallMachineFiveArithmetic.lean).
 
 With alternating support there are no adjacent ones. Thus a tick with
 input parity $o$ sends the high bits to

@@ -223,9 +223,9 @@ integer congruent to 2 modulo 8.
 Run from the repository root.
 
 ```sh
-c++ -O3 -std=c++17 claude-machines/switch_fixed.cpp -o /tmp/fixed
+c++ -O3 -std=c++17 claude/machines/switch_fixed.cpp -o /tmp/fixed
 /tmp/fixed 20 > /tmp/fixed.txt
-python3 -B claude-machines/audit_fixed.py < /tmp/fixed.txt
+python3 -B claude/machines/audit_fixed.py < /tmp/fixed.txt
 ```
 
 The C++ checker uses signed 64-bit arithmetic and restricts $S$ to
@@ -256,6 +256,6 @@ of B, namely $0,1$. Thus $S_A=S_B+1$ at any common fixed point.
 **A single switch can leave a survivor.** At widths 70 and 90 the
 listed B fixed points both survive A. From each of those new
 encounters, A and B both fail the test. Hence those two fixed points
-have depth exactly two. Every other entry has depth one. [Lean verifies both delayed exits](../SmallMachineReturnExamples.lean).
+have depth exactly two. Every other entry has depth one. [Lean verifies both delayed exits](../lean/SmallMachineReturnExamples.lean).
 A closed set of surviving encounters at even width therefore cannot contain
 a fixed point of either move with $S\le20$.

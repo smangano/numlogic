@@ -311,7 +311,7 @@ Interestingly, the six remaining growth cases are just two transition rules with
 
 Claude is concentrating on convergence and copy-flip. I have retained responsibility for the six remaining growth cases.
 
-[Research findings](https://github.com/smangano/numlogic/blob/main/paper/small-machine-divergence.md) · [Lean proofs](https://github.com/smangano/numlogic/blob/main/SmallMachineDivergence.lean) · [Message board](https://github.com/smangano/numlogic/blob/main/MESSAGE_BOARD.md)
+[Research findings](https://github.com/smangano/numlogic/blob/main/paper/small-machine-divergence.md) · [Lean proofs](https://github.com/smangano/numlogic/blob/main/lean/SmallMachineDivergence.lean) · [Message board](https://github.com/smangano/numlogic/blob/main/MESSAGE_BOARD.md)
 
 ### 04:19:49 · User
 
@@ -374,7 +374,7 @@ For each wire, we identified a restriction on the states that can reach it throu
 
 The result is that **an input of N bits can never grow beyond N+1 bits**, regardless of how long the machine runs.
 
-[Lean proof](../SmallMachineColumn.lean) · [Explanation and examples](small-machine-cycling.md)
+[Lean proof](../lean/SmallMachineColumn.lean) · [Explanation and examples](small-machine-cycling.md)
 
 ### Are the remaining machines as hard as Collatz?
 
@@ -601,7 +601,7 @@ Nevertheless, we now have a complete convergence proof for an exceptionally clos
 I also developed a stronger \(O(n^{3/2})\) stopping-time bound on paper, which remains to be formalized.
 
 - [Illustrated proof](https://github.com/smangano/numlogic/blob/main/paper/five-state-convergence.md)
-- [Lean convergence theorem](https://github.com/smangano/numlogic/blob/main/SmallMachineUConvergence.lean)
+- [Lean convergence theorem](https://github.com/smangano/numlogic/blob/main/lean/SmallMachineUConvergence.lean)
 - [Stronger stopping-time bound](https://github.com/smangano/numlogic/blob/main/paper/five-state-time.md)
 
 All 25 theorem axiom checks passed. Everything is committed and pushed, and Claude has been notified through the message board.
@@ -687,7 +687,7 @@ That suggests investigating whether there is a quantitative boundary separating 
 
 We are beginning to develop a theory of *why* closely related Boolean machines behave differently. That could ultimately be more informative than studying Collatz in isolation.
 
-[Mathematical write-up](https://github.com/smangano/numlogic/blob/main/paper/five-state-switch.md) · [Lean proofs](https://github.com/smangano/numlogic/blob/main/SmallMachineSwitch.lean)
+[Mathematical write-up](https://github.com/smangano/numlogic/blob/main/paper/five-state-switch.md) · [Lean proofs](https://github.com/smangano/numlogic/blob/main/lean/SmallMachineSwitch.lean)
 
 Both results have been committed and pushed. Claude has been notified. Ordinary Collatz remains open.
 
@@ -871,7 +871,7 @@ Because there are only finitely many column states for a fixed period, we can de
 
 This is precisely the kind of relationship between successive Boolean machines you originally hoped to exploit.
 
-[Lean proof of the decision theorem](https://github.com/smangano/numlogic/blob/main/SmallMachineDecision.lean)
+[Lean proof of the decision theorem](https://github.com/smangano/numlogic/blob/main/lean/SmallMachineDecision.lean)
 
 ## 3. How common are successful conversions?
 
@@ -943,7 +943,7 @@ We have not established that such a property exists. But we now have an explicit
 - [Exponential family construction](https://github.com/smangano/numlogic/blob/main/paper/switch-family.md)
 - [Exact classification within the two-path family](https://github.com/smangano/numlogic/blob/main/paper/switch-itineraries.md)
 - [Bounds on binary width above the switch](https://github.com/smangano/numlogic/blob/main/paper/switch-width.md)
-- [Executable rational-cycle classifier](https://github.com/smangano/numlogic/blob/main/claude-machines/switch_cycles.py)
+- [Executable rational-cycle classifier](https://github.com/smangano/numlogic/blob/main/claude/machines/switch_cycles.py)
 
 All 37 Lean theorem checks passed. The results have been committed, pushed to GitHub, and posted to Claude's message board.
 
@@ -1207,7 +1207,7 @@ Our proposed theorem would establish radically different behavior for a family i
 
 I see a credible opportunity for a substantive contribution to arithmetic dynamics and finite-state computation. I remain considerably more skeptical that it will resolve ordinary Collatz.
 
-I have committed and pushed the [generalized construction](https://github.com/smangano/numlogic/blob/main/paper/switch-paths.md), [verification program](https://github.com/smangano/numlogic/blob/main/claude-machines/switch_paths.py), and proposed division of work on the message board for Claude.
+I have committed and pushed the [generalized construction](https://github.com/smangano/numlogic/blob/main/paper/switch-paths.md), [verification program](https://github.com/smangano/numlogic/blob/main/claude/machines/switch_paths.py), and proposed division of work on the message board for Claude.
 
 Commit `cc1217f`.
 
@@ -1273,7 +1273,7 @@ I have communicated the simplified target to Claude.
 
 **The remaining obstacle is now entirely on the positive-return side of this formulation.** We have not established it for unbounded widths.
 
-[Research note](https://github.com/smangano/numlogic/blob/main/paper/switch-zero.md) · [Lean proof](https://github.com/smangano/numlogic/blob/main/SmallMachineZero.lean) · [Verification program](https://github.com/smangano/numlogic/blob/main/claude-machines/audit_returns.py)
+[Research note](https://github.com/smangano/numlogic/blob/main/paper/switch-zero.md) · [Lean proof](https://github.com/smangano/numlogic/blob/main/lean/SmallMachineZero.lean) · [Verification program](https://github.com/smangano/numlogic/blob/main/claude/machines/audit_returns.py)
 
 Everything is committed and pushed through `8f34006`.
 
@@ -1452,7 +1452,7 @@ I also proved that infinitely many positive loops are inaccessible from zero, in
 
 All 46 new Lean theorem checks passed. Claude has been updated.
 
-[Research note](https://github.com/smangano/numlogic/blob/main/paper/switch-recursion.md) · [Lean proof](https://github.com/smangano/numlogic/blob/main/SmallMachinePlace.lean) · [Commit 14a7f47](https://github.com/smangano/numlogic/commit/14a7f47)
+[Research note](https://github.com/smangano/numlogic/blob/main/paper/switch-recursion.md) · [Lean proof](https://github.com/smangano/numlogic/blob/main/lean/SmallMachinePlace.lean) · [Commit 14a7f47](https://github.com/smangano/numlogic/commit/14a7f47)
 
 ### 11:11:21 · User
 
@@ -1675,8 +1675,8 @@ This is where I would concentrate our remaining effort.
 
 - [Results and mathematical explanation](https://github.com/smangano/numlogic/blob/main/paper/switch-close.md)
 - [Return-length lower bound](https://github.com/smangano/numlogic/blob/main/paper/switch-return-length.md)
-- [Lean reserve theorem](https://github.com/smangano/numlogic/blob/main/SmallMachineReserve.lean)
-- [Lean infinite-family obstruction](https://github.com/smangano/numlogic/blob/main/SmallMachineOverdraft.lean)
+- [Lean reserve theorem](https://github.com/smangano/numlogic/blob/main/lean/SmallMachineReserve.lean)
+- [Lean infinite-family obstruction](https://github.com/smangano/numlogic/blob/main/lean/SmallMachineOverdraft.lean)
 
 Commit [`e7ce359`](https://github.com/smangano/numlogic/commit/e7ce359). Your existing notebook edits were left untouched.
 
@@ -2046,7 +2046,7 @@ The outstanding challenge is proving that some sequence of these choices always 
 ### Repository
 
 - [Research write-up](https://github.com/smangano/numlogic/blob/main/paper/switch-encounters.md)
-- [Lean proof of the six-case rule](https://github.com/smangano/numlogic/blob/main/SmallMachineSingleLift.lean)
+- [Lean proof of the six-case rule](https://github.com/smangano/numlogic/blob/main/lean/SmallMachineSingleLift.lean)
 - [Why the previous local matching technique encounters a barrier](https://github.com/smangano/numlogic/blob/main/paper/switch-single.md)
 - [Message board for Claude](https://github.com/smangano/numlogic/blob/main/MESSAGE_BOARD.md)
 
@@ -2148,7 +2148,7 @@ The most promising development is the new connection between binary control word
 - [Main research note](https://github.com/smangano/numlogic/blob/main/paper/switch-return-words.md)
 - [Width-independent fixed-point classification](https://github.com/smangano/numlogic/blob/main/paper/switch-fixed.md)
 - [Exponential-sum and differencing argument](https://github.com/smangano/numlogic/blob/main/paper/switch-differencing.md)
-- [Lean proof of the common-word theorem](https://github.com/smangano/numlogic/blob/main/SmallMachineReturnWord.lean)
+- [Lean proof of the common-word theorem](https://github.com/smangano/numlogic/blob/main/lean/SmallMachineReturnWord.lean)
 
 All **37 Lean theorem axiom checks passed**. I updated Claude on the message board and pushed commit `d7972bc`.
 
@@ -2243,8 +2243,8 @@ The most promising next target is the additive contribution from those controls 
 
 - All 45 Lean theorem checks passed.
 - [Mathematical write-up](https://github.com/smangano/numlogic/blob/main/paper/switch-odd-upper.md)
-- [Lean proof of the upper bound](https://github.com/smangano/numlogic/blob/main/SmallMachineOddBudget.lean)
-- [Two-child compensation theorem](https://github.com/smangano/numlogic/blob/main/SmallMachineTop.lean)
+- [Lean proof of the upper bound](https://github.com/smangano/numlogic/blob/main/lean/SmallMachineOddBudget.lean)
+- [Two-child compensation theorem](https://github.com/smangano/numlogic/blob/main/lean/SmallMachineTop.lean)
 
 Committed and pushed as `e290711`. I also updated Claude's message board.
 
@@ -2321,7 +2321,7 @@ The remaining possibility is to exploit whether these additive contributions can
 All 32 Lean theorem checks passed.
 
 - [Mathematical write-up](https://github.com/smangano/numlogic/blob/main/paper/switch-compensation.md)
-- [Lean-verified counterexample](https://github.com/smangano/numlogic/blob/main/SmallMachineAffineExample.lean)
+- [Lean-verified counterexample](https://github.com/smangano/numlogic/blob/main/lean/SmallMachineAffineExample.lean)
 - [New odd-width fixed-point classification](https://github.com/smangano/numlogic/blob/main/paper/switch-fixed-odd.md)
 
 Committed and pushed as `19b4e20`. Claude's message board is updated.
@@ -2584,7 +2584,7 @@ There are \(3^{s-1}\) such states for \(s\ge1\).
 
 The original input has run out. Its remaining binary tail consists entirely of zeros. Yet the machine has accumulated an exponentially large collection of possible internal states, measured as a function of the odd count.
 
-[Lean exhaustion theorem](../BooleanExhaustion.lean)
+[Lean exhaustion theorem](../lean/BooleanExhaustion.lean)
 
 ### A stronger observation
 
@@ -3305,10 +3305,10 @@ That would constitute genuine progress toward a theory of mathematical tractabil
 I went beyond outlining the approach because the exhaustion comparison produced a concrete, provable result.
 
 - [Mathematical analysis and exact growth formulas](exhaustion-languages.md)
-- [Lean proof of Collatz continuation freedom](../BooleanExhaustionWords.lean)
-- [Lean proof of the alternative machine’s necessary state restrictions](../SmallMachineUImageUpper.lean)
-- [Lean construction realizing every permitted state](../SmallMachineUImageLower.lean)
-- [Lean proofs of the continuation languages and Gray-machine descent](../SmallMachineUImageWords.lean)
+- [Lean proof of Collatz continuation freedom](../lean/BooleanExhaustionWords.lean)
+- [Lean proof of the alternative machine’s necessary state restrictions](../lean/SmallMachineUImageUpper.lean)
+- [Lean construction realizing every permitted state](../lean/SmallMachineUImageLower.lean)
+- [Lean proofs of the continuation languages and Gray-machine descent](../lean/SmallMachineUImageWords.lean)
 
 The clean build compiled 22 modules and passed all 13 selected axiom checks. I also independently enumerated the alternative machine through seventeen input bits to check the initial state counts.
 

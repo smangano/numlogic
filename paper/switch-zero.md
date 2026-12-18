@@ -39,7 +39,7 @@ both connecting paths by repetition. It cannot be an integer cycle by
 itself. Three odd ticks and one even tick would multiply any positive
 input by more than $27/16$ under the switched rule.
 
-[Lean](../SmallMachineZero.lean) checks the loop (`positive_loop`),
+[Lean](../lean/SmallMachineZero.lean) checks the loop (`positive_loop`),
 the conditional conclusion (`connected_suffices`) and both pairs of
 connecting paths below (`connected_examples`). Controls are in time order.
 
@@ -65,7 +65,7 @@ $$M=(T(L)+aQ/2)\bmod Q,\qquad N=T(M)\bmod Q.$$
 
 The pair reads the parities of $L,M$ and moves to $N$. If $L$ is odd
 and $3L+1\ge2Q$ the control must be 1. The remaining choices are free.
-The [pair proof](../SmallMachinePairCarry.lean) checks these equations
+The [pair proof](../lean/SmallMachinePairCarry.lean) checks these equations
 against the actual switched step with the alternating high bits of
 the [construction](switch-paths.md#why-the-extra-carry-works).
 
@@ -102,7 +102,7 @@ end. The sequences of odd counts per pair differ, since a finite list
 commuting with a single zero consists only of zeros, and $m>0$.
 Thus the two blocks have different parity words.
 
-[Lean verifies this implication](../SmallMachineZero.lean) for every
+[Lean verifies this implication](../lean/SmallMachineZero.lean) for every
 sufficiently large length. A positive loop at another residue also works
 if there are paths to and from 0. Repeat the loop enough times to pay
 for both connecting paths. This is the theorem `via_detour`.
@@ -124,7 +124,7 @@ positive return.
 
 ## The route through residue 1 remains available
 
-[Lean also checks](../SmallMachineReturns.lean) how to join two
+[Lean also checks](../lean/SmallMachineReturns.lean) how to join two
 opposite signs at 1. For positive weight $u$ and negative weight $-v$,
 take $v$ copies of the first walk and $u$ of the second. The joined
 walk has weight zero with a strictly positive prefix, so it differs
@@ -176,9 +176,9 @@ the parity word or the grouping.
 
 ## Reproduction and scope
 
-Run `python3 -B claude-machines/audit_returns.py`. The [audit](../claude-machines/audit_returns.py)
+Run `python3 -B claude/machines/audit_returns.py`. The [audit](../claude/machines/audit_returns.py)
 rebuilds the Lean dependencies, checks the theorem axioms, then runs the
-[integer replay](../claude-machines/switch_zero.py). Lean checks the
+[integer replay](../claude/machines/switch_zero.py). Lean checks the
 two-tick equations, the low-graph reductions and these particular
 positive returns at 0, with controls in time order.
 

@@ -1,0 +1,7 @@
+alt-natural-d3-rw8	claude/review/srs/periodic-01.srs -i natural -d 3 -rw 8 -any -work 1
+alt-arctic-d3-rw8	claude/review/srs/periodic-01.srs -i arctic -d 3 -rw 8 -any -work 1
+alt-tropical-d3-rw8	claude/review/srs/periodic-01.srs -i tropical -d 3 -rw 8 -any -work 1
+alt-natural-d4-iw2-rw6	claude/review/srs/periodic-01.srs -i natural -d 4 -iw 2 -rw 6 -any -work 1
+alt-natural-d4-rw4	claude/review/srs/periodic-01.srs -i natural -d 4 -rw 4 -any -work 1
+alt-arctic-d4-rw4	claude/review/srs/periodic-01.srs -i arctic -d 4 -rw 4 -any -work 1
+alt-natural-d5-iw2-rw4	claude/review/srs/periodic-01.srs -i natural -d 5 -iw 2 -rw 4 -any -work 1

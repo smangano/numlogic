@@ -32,7 +32,7 @@ $$
  T^{22}(x_i)=11702+59049q.
 $$
 
-The term $59049=3^{10}$ is the common slope in the unused high bits. At $q=1$, the block is $5{,}025{,}456$ through $5{,}025{,}471$, and its members all reach 70,751 after 32 ordinary steps and visit 1 at step 113. [Lean checks the whole family and this visit](../CollatzBlockAnchors.lean) in `aligned_sixteen` and `sixteen_visit`.
+The term $59049=3^{10}$ is the common slope in the unused high bits. At $q=1$, the block is $5{,}025{,}456$ through $5{,}025{,}471$, and its members all reach 70,751 after 32 ordinary steps and visit 1 at step 113. [Lean checks the whole family and this visit](../lean/CollatzBlockAnchors.lean) in `aligned_sixteen` and `sixteen_visit`.
 
 For general $q$ the common endpoint is a new integer. If it never reaches 1 then no member of this block reaches 1. The size of the synchronized family and the fate of the shared endpoint are separate questions.
 
@@ -66,7 +66,7 @@ A synchronized start with the label passes it to every member. The endpoint and 
 
 For $k=\lfloor C\sqrt n\rfloor$ the right side is a positive constant. For $k=\lfloor\beta n\rfloor$, it may be tiny, but is strictly positive. The latter proves the run assertions with any fixed smaller exponent, for example $\gamma=\beta/2$. The $\beta$ for the two labels may differ.
 
-**Separate route at the original scale.** For $k=\lfloor C\sqrt n\rfloor$ alone, [rStation 374, Theorem 2, equation (2)](https://rstation.ai/problems/collatz/papers/374) would suffice in place of our early merger proof. For a randomly translated block of length $2H$ it bounds the probability of failure by $\operatorname{erf}(64(k+1)/\sqrt{t})+o(1)$, strictly below one in the limit. Apply Section 3 on its successful residues. An arbitrary start in aligned block $j$ covers all of aligned block $j+1$ within the $2H$ terms. Charge at most $H$ starts to each successor, omitting the two boundary blocks and reserving the last successor. [Lean checks this finite counting step](../CollatzBlockAnchors.lean). This route uses the stated asymptotic of an unreviewed manuscript. Our proof in Section 4 uses the audited pair estimate and a different lower-bound argument.
+**Separate route at the original scale.** For $k=\lfloor C\sqrt n\rfloor$ alone, [rStation 374, Theorem 2, equation (2)](https://rstation.ai/problems/collatz/papers/374) would suffice in place of our early merger proof. For a randomly translated block of length $2H$ it bounds the probability of failure by $\operatorname{erf}(64(k+1)/\sqrt{t})+o(1)$, strictly below one in the limit. Apply Section 3 on its successful residues. An arbitrary start in aligned block $j$ covers all of aligned block $j+1$ within the $2H$ terms. Charge at most $H$ starts to each successor, omitting the two boundary blocks and reserving the last successor. [Lean checks this finite counting step](../lean/CollatzBlockAnchors.lean). This route uses the stated asymptotic of an unreviewed manuscript. Our proof in Section 4 uses the audited pair estimate and a different lower-bound argument.
 
 ## 5. How the deadline enters
 
@@ -78,7 +78,7 @@ Hence under this extra clock input the one-hit criterion, full convergence, and 
 
 ## 6. A test of what the argument still misses
 
-Use **the actual Collatz rule** and ask about visiting 5 or 85. The two sets of predecessors are disjoint. From 5 the path goes to 8, 4, 2 and 1, while 85 goes to 128 and then through powers of two. Neither can visit the other. Lean checks this for arbitrary visit times in [`incompatible_targets`](../CollatzBlockAnchors.lean).
+Use **the actual Collatz rule** and ask about visiting 5 or 85. The two sets of predecessors are disjoint. From 5 the path goes to 8, 4, 2 and 1, while 85 goes to 128 and then through powers of two. Neither can visit the other. Lean checks this for arbitrary visit times in [`incompatible_targets`](../lean/CollatzBlockAnchors.lean).
 
 Both targets are prime to 3. Sections 3–4 therefore give, in every sufficiently long interval considered here, runs of length at least $X^\delta$ visiting 5 and other such runs visiting 85, for some $\delta>0$. The latter runs entirely avoid 5. **All of these seeds reach 1.** This is an example of coexistence of large blocks with opposite answers to a target question, even with exact inverse edges and no change in the machine.
 

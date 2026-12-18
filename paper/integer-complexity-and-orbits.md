@@ -20,7 +20,7 @@ The simple sequence $x_j=2^j$ illustrates the limitation. Its phase advances by 
 
 ## When could one additive formula describe infinite aligned-pair survival?
 
-Let $R(k,w)$ mean that the physical starting state $w\ge3$ permits $k$ aligned pairs, and let $S$ consist of the starts that permit infinitely many. One legal update satisfies $8v=9w+e$ with $e\in\{0,1\}$. This relation can be expressed using addition alone, as can survival through any *fixed* number of updates. At depth one the allowed residues are $0,7$ modulo 8. At depth two they are $0,7,56,63$ modulo 64. [Finite aligned-pair windows](../CollatzPairWindows.lean)
+Let $R(k,w)$ mean that the physical starting state $w\ge3$ permits $k$ aligned pairs, and let $S$ consist of the starts that permit infinitely many. One legal update satisfies $8v=9w+e$ with $e\in\{0,1\}$. This relation can be expressed using addition alone, as can survival through any *fixed* number of updates. At depth one the allowed residues are $0,7$ modulo 8. At depth two they are $0,7,56,63$ modulo 64. [Finite aligned-pair windows](../lean/CollatzPairWindows.lean)
 
 **Proposition.** No single first-order formula with addition (Presburger formula) defines $R(k,w)$ with both depth and seed as inputs.
 

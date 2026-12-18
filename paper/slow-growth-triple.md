@@ -3,9 +3,9 @@
 **Theorem.** Every finite input in each indicated residue class escapes.
 Here escape means that for every fixed width, the orbit eventually stays
 above that width. The displayed witnesses are the ones reported in
-[Claude's enumeration](../claude-machines/z3.txt).
+[Claude's enumeration](../claude/machines/z3.txt).
 
-[SmallMachinePrefix.lean](../SmallMachinePrefix.lean) proves escape for all
+[SmallMachinePrefix.lean](../lean/SmallMachinePrefix.lean) proves escape for all
 three residue classes. Its induction tracks a doubled period of the state
 sequence and odd visit counts. The argument below also proves minimality
 of the periods of the low words.
@@ -18,7 +18,7 @@ of the periods of the low words.
 
 ## One scan rule
 
-Relabeling the [decoded rows](../claude-machines/show.py) gives the same
+Relabeling the [decoded rows](../claude/machines/show.py) gives the same
 table for all three machines.
 
 | Current state | Output on either bit | Next on 0 | Next on 1 |

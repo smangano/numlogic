@@ -43,13 +43,13 @@ The [signed sum over a whole word](switch-compensation.md) can be
 positive even with many negative pair terms. Here $U_j$ counts
 individual positive terms before they are combined.
 
-**Lean scope.** [SmallMachineInjection](../SmallMachineInjection.lean)
+**Lean scope.** [SmallMachineInjection](../lean/SmallMachineInjection.lean)
 proves (2) and the multiplication leading to (1) given the local
 parity and size bounds. In the formal pair bound, the coefficient
 is $\max(\kappa,0)$, so discarding a negative term gives an upper
 bound. Applying those hypotheses at the required rotations of an
 actual cycle and averaging remain paper arguments. Run
-`python3 -B claude-machines/audit_compensation.py` to audit the lemmas.
+`python3 -B claude/machines/audit_compensation.py` to audit the lemmas.
 
 ## A lower bound at a positive wire
 

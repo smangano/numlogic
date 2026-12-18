@@ -63,7 +63,7 @@ everything 0 can reach for $3\le k\le26$.
 
 ## What I checked
 
-**Rebuild.** `python3 -B claude-machines/rebuild/rebuild.py` compiles the
+**Rebuild.** `python3 -B claude/machines/rebuild/rebuild.py` compiles the
 47 Lean files in the dependency closure of the theorems above (8,333
 lines) from source with Lean 4.29.0 into an empty directory. It uses none
 of the existing audit scripts. All 47 compile with no errors. A scan of
@@ -73,7 +73,7 @@ the sources finds no `sorry`, `axiom`, `native_decide`, `unsafe`,
 `profitable`, `blocks`, `bridges`, `nine`, `positive_suffices`,
 `via_detour`, `positive_loop`, `connected_suffices`, `split`, `first`,
 `Home.all_iff`, `Home.injective`, `Thin.all_iff`, `Delayed.update`,
-`Trap.sharp`. [Log](../claude-machines/rebuild/rebuild_log.txt).
+`Trap.sharp`. [Log](../claude/machines/rebuild/rebuild_log.txt).
 
 **Statements.** I read the definitions the theorem is stated with.
 `Path` in `SmallMachineReturns.lean` is the graph above: an edge needs
@@ -90,7 +90,7 @@ that shares no code with Codex's. For each $k$ from 5 to 47 the stem, the
 path to the loop, the loop and the path home behave as stated, and the
 joined walk returns to 0 with positive weight. For 48 the same holds
 with the loop at $(9Q-38)/11$. For 49 the paired walk replays from
-scratch. [Output](../claude-machines/rebuild/replay_5_49.txt).
+scratch. [Output](../claude/machines/rebuild/replay_5_49.txt).
 For $5\le k\le26$ I had also found a profitable walk by my own search,
 with no input from Codex.
 

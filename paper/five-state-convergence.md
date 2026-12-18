@@ -12,7 +12,7 @@ For every positive integer $x$ of binary length $n$,
 The width bound is sharp at **every** initial length. The input $2^n-1$
 has width $2n$ after $n$ ticks. The time bound is an upper bound.
 
-[Lean checks the theorem](../SmallMachineUConvergence.lean) for ordinary
+[Lean checks the theorem](../lean/SmallMachineUConvergence.lean) for ordinary
 iteration of the original definition, `SmallMachineFiveArithmetic.rule true`.
 The proof uses the eventually zero high wires of an integer exactly
 where it sets up the initial condition for induction. It applies to
@@ -30,7 +30,7 @@ discard the low one and scan the rest starting with carry 2. Each bit $b$
 with carry $q$ emits $(q+b)\bmod2$. A zero lowers a positive carry by one,
 leaving zero at zero. A one resets the carry to 2 for $U$. For $T$ the
 one read in carry 0 goes to carry 1 instead. The
-[arithmetic definition and the five-state table](../SmallMachineFiveArithmetic.lean)
+[arithmetic definition and the five-state table](../lean/SmallMachineFiveArithmetic.lean)
 agree on every finite input.
 
 For an odd $x$, write $x_i$ for bit $i$, numbering from zero on the right.
@@ -42,7 +42,7 @@ $$
 
 Why just three bits? Carry 1 occurs precisely when the previous two input
 bits in reading order were 1 then 0. The low one of the odd input counts
-here. A one erases all earlier carry history. [Lean derives this formula](../SmallMachineUCell.lean)
+here. A one erases all earlier carry history. [Lean derives this formula](../lean/SmallMachineUCell.lean)
 directly from the arithmetic rule.
 
 The top one resets the carry to 2 as well. After that one, the scan
@@ -52,7 +52,7 @@ is the number of odd inputs before time $t$ and $w$ denotes width,
 
 $$w(U^t(x))+t=n+2s_t.$$
 
-The [width identity](../SmallMachineU.lean) alone allows indefinitely
+The [width identity](../lean/SmallMachineU.lean) alone allows indefinitely
 many gains. The decisive step is to track **which wires can light**.
 
 ## Phase one — follow the original top position
@@ -89,7 +89,7 @@ the marker were dark and the bit immediately below it were lit. The first
 fact forbids that. Every other forbidden wire has another forbidden
 wire two places below it and cannot flip either.
 
-The [Lean induction](../SmallMachineUFront.lean) calls these two conditions
+The [Lean induction](../lean/SmallMachineUFront.lean) calls these two conditions
 `Guard` and `Clear`. After $n-1$ ticks the marker reaches zero, so
 **every bit in an odd-numbered position is zero**. At that time the
 word has at most $2n-1$ bits.
@@ -119,7 +119,7 @@ position 1. The following encoding makes the low bit zero. Thus at width
 $m>1$ an even step occurs within $m$ packed steps, unless 1 has already
 been reached.
 
-The [Lean proof](../SmallMachineUSparse.lean) uses the equivalent statement
+The [Lean proof](../lean/SmallMachineUSparse.lean) uses the equivalent statement
 that $m$ successive odd readings force all the other $m-1$ packed bits of
 the initial word to vanish. It allows $2m$ original ticks at packed width
 $m$. Summing and adding phase one gives
@@ -130,7 +130,7 @@ $$
 
 The width cannot increase across a pair. It can gain at most one on the
 intermediate tick, so the bound throughout is $2n$. The
-[Mersenne theorem](../SmallMachineUMersenne.lean) proves sharpness.
+[Mersenne theorem](../lean/SmallMachineUMersenne.lean) proves sharpness.
 For instance $255$ starts at eight bits and reaches $32768$ at tick eight.
 
 ## A worked orbit
@@ -161,7 +161,7 @@ $U^t(x)=1$. Because width changes parity every tick, any such positive
 $x$ must satisfy $w(x)\equiv t+1\bmod2$. After the first visit, the
 two-cycle visits 1 every other tick. Consequently at level $n(n+2)-1$
 the tree contains **every** integer in $[2^{n-1},2^n)$ simultaneously.
-[Lean proves](../SmallMachineUDeadline.lean) the exact parity criterion
+[Lean proves](../lean/SmallMachineUDeadline.lean) the exact parity criterion
 for this interval at every level from that deadline onward.
 
 ## Where shortcut Collatz breaks the proof
@@ -178,7 +178,7 @@ not reset on the decisive input one. The conclusion of phase one already
 fails. Comparing the two one-step outputs by size cannot fix this, since
 the subsequent branches depend on the bits.
 
-There is a [limited consequence for shortcut Collatz](../SmallMachineUComparison.lean).
+There is a [limited consequence for shortcut Collatz](../lean/SmallMachineUComparison.lean).
 If the two orbits agree through tick $3n$, then $T$ reaches 1 in fewer
 than $3n$ ticks. After phase one, skip pairs of halvings until reaching
 an odd word $z$ supported on even positions. Such a word obeys
@@ -194,10 +194,10 @@ using the width at that restart. This leaves Collatz open.
 From the repository root with Python 3 and Lean 4.29.0 run
 
 ~~~sh
-python3 -B claude-machines/audit_alternative.py
+python3 -B claude/machines/audit_alternative.py
 ~~~
 
-The [audit](../claude-machines/audit_alternative.py) builds in a fresh
+The [audit](../claude/machines/audit_alternative.py) builds in a fresh
 directory, checks the axioms of 25 declarations, and compares the Boolean
 formula with the independent carry decoder on all 65,535 positive inputs
 below $2^{16}$. The universal theorem uses no search cutoff.

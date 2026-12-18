@@ -38,7 +38,7 @@ records where the literature might help.
 
 ## 1. Permutivity
 
-`python3 -B claude-machines/switch_mixing/permutive.py 8 16`. For each
+`python3 -B claude/machines/switch_mixing/permutive.py 8 16`. For each
 vertex and control the script reads $b$ and $u$ off the successor's
 parity word and checks that the rest of the word is the old one shifted
 by two. For each input it then flips that input alone and counts how
@@ -56,7 +56,7 @@ sixths at $p_0$ are probably provable and are the only visible structure.
 
 ## 2. Spectral gap
 
-`python3 -B claude-machines/switch_mixing/gap.py 6 18`.
+`python3 -B claude/machines/switch_mixing/gap.py 6 18`.
 
 | $k$ | Vertices | $\lambda_1$ | $|\lambda_2|$ | Ratio | Random walk $|\lambda_2|$ |
 |---:|---:|---:|---:|---:|---:|
@@ -149,7 +149,7 @@ section put the question "in one line" as the spread of
 $T^{2N}(x+2^kH)\bmod 2^k$ over integers $H$ with zero odd binary digits.
 That identification is false: the high part is multiplied by 3 on odd
 ticks, so the control bits do not stay in place. [computed]
-`claude-machines/switch_syracuse/forced.py` finds it wrong in 232 of 300
+`claude/machines/switch_syracuse/forced.py` finds it wrong in 232 of 300
 walks at $k=6$ and 74 of 300 at $k=40$. The correct form of the
 constraint is that the letter appended at the second tick of each pair
 equals the parity of $T^k(M)$, where $M$ is the middle residue taken in

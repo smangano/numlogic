@@ -20,7 +20,7 @@ The notebook now has two worked examples. Shifting the start from 9 to 7 creates
 
 **03:09:50 · Codex reply**
 
-Created [CollatzAlignedPairs.nb](../CollatzAlignedPairs.nb). It illustrates how changing the starting odd visit changes the pairs, even when the orbit and endpoint stay fixed.
+Created [CollatzAlignedPairs.nb](../notebooks/CollatzAlignedPairs.nb). It illustrates how changing the starting odd visit changes the pairs, even when the orbit and endpoint stay fixed.
 
 - **Starting at 9**, the gaps are `2, 1, 1, 2`, giving two allowed pairs: `(2,1)` and `(1,2)`. Starting one odd visit later, at 7, gives the excluded pair `(1,1)` and leaves the final `2` unpaired.
 - **Starting at 71** shows the reverse. Shifting the start to 107 turns two excluded pairs into two allowed ones.
@@ -62,7 +62,7 @@ Take an odd value \(y\). Its gap to the next odd value is the number of factors 
 \text{the next gap is at least 3}\quad\Longleftrightarrow\quad y\equiv5\pmod8.
 \]
 
-You can see this in our notebook. Starting at 9, the odd visits are \(9,7,11,17,13\), giving the two allowed pairs \((2,1)\mid(1,2)\). Then we reach **13**. Since \(3(13)+1=40=2^3\cdot5\), the next gap is 3 and the run of allowed pairs ends. [Aligned-pairs notebook](https://github.com/smangano/numlogic/blob/main/CollatzAlignedPairs.nb)
+You can see this in our notebook. Starting at 9, the odd visits are \(9,7,11,17,13\), giving the two allowed pairs \((2,1)\mid(1,2)\). Then we reach **13**. Since \(3(13)+1=40=2^3\cdot5\), the next gap is 3 and the run of allowed pairs ends. [Aligned-pairs notebook](https://github.com/smangano/numlogic/blob/main/notebooks/CollatzAlignedPairs.nb)
 
 The authors proved that a nonconvergent orbit must visit each of \(2,3,4,6\bmod8\). Their proof leaves \(5\bmod8\) open. **Our question is a narrower target:** can an orbit avoid 5 forever *while also* taking exactly one gap of each size in every aligned pair? Avoiding 5 alone allows much more freedom. [Paper, Theorem 4.10 and Conjecture 4.12](https://arxiv.org/pdf/2105.14697#page=34)
 
@@ -120,11 +120,11 @@ The bounded matrix searches finished without a certificate. Lean did verify a st
 
 **I did not prove that every positive seed exits the aligned-pair family when consecutive `1` labels are forbidden.** The experiment did give us a decision point. Lean proved why the divisibility argument that works for `0101…` cannot be extended in the most natural way. It also verified an exact reformulation of the remaining problem.
 
-**Why the alternating proof stalls.** For `0101…`, the number of factors of 2 in \(17w+8\) drops by six per block. Suppose we try to handle irregular sequences by tracking several expressions instead. Lean proved that, for **any fixed finite list of integer polynomials** \(P_1(w),\ldots,P_m(w)\), there is a genuine positive run where *all* their powers-of-two readings return simultaneously to their starting values. The run includes every allowed transition: `00`, `01`, and `10`. Even remembering the previous label and a fixed number of low bits cannot make a score based on those readings decrease on one transition while never increasing on the others. [Lean proof](../CollatzPairNo11Rank.lean#L197)
+**Why the alternating proof stalls.** For `0101…`, the number of factors of 2 in \(17w+8\) drops by six per block. Suppose we try to handle irregular sequences by tracking several expressions instead. Lean proved that, for **any fixed finite list of integer polynomials** \(P_1(w),\ldots,P_m(w)\), there is a genuine positive run where *all* their powers-of-two readings return simultaneously to their starting values. The run includes every allowed transition: `00`, `01`, and `10`. Even remembering the previous label and a fixed number of low bits cannot make a score based on those readings decrease on one transition while never increasing on the others. [Lean proof](../lean/CollatzPairNo11Rank.lean#L197)
 
-**What remains has a simple arithmetic description.** Add neighboring boundary states, \(s_i=w_i+w_{i+1}\). Their new labels are \(e_i+e_{i+1}\), which are still zero or one precisely when `11` is forbidden. The identity \(8s_i=17w_i+e_i\) forces every \(s_i\) to be **0 or 15 modulo 17**. Lean checked the converse too. So the exact open question is now: *Can one positive aligned-pair orbit stay in those two residue classes forever?* [Lean equivalence](../CollatzPairNo11.lean#L265)
+**What remains has a simple arithmetic description.** Add neighboring boundary states, \(s_i=w_i+w_{i+1}\). Their new labels are \(e_i+e_{i+1}\), which are still zero or one precisely when `11` is forbidden. The identity \(8s_i=17w_i+e_i\) forces every \(s_i\) to be **0 or 15 modulo 17**. Lean checked the converse too. So the exact open question is now: *Can one positive aligned-pair orbit stay in those two residue classes forever?* [Lean equivalence](../lean/CollatzPairNo11.lean#L265)
 
-**What Z3 decided.** In both digit-reading directions, Z3 ruled out the tested matrix rankings: scalar entries up to 4, \(2\times2\) entries up to 2, and \(3\times3\) entries up to 1. All searches finished, and both positive controls passed. Larger or differently structured rankings remain possible. [Reproducible search](../CollatzPairMatrixSearch.py)
+**What Z3 decided.** In both digit-reading directions, Z3 ruled out the tested matrix rankings: scalar entries up to 4, \(2\times2\) entries up to 2, and \(3\times3\) entries up to 1. All searches finished, and both positive controls passed. Larger or differently structured rankings remain possible. [Reproducible search](../experiments/CollatzPairMatrixSearch.py)
 
 **My judgment:** I would stop expanding this matrix search. The strongest result here is the proof that adding more divisibility counters cannot fix the alternating argument. I’d revisit the modulo-17 formulation if we find an arithmetic reason a finite integer must leave those two classes. The equivalence gives us a precise target, but it supplies no evidence yet that exit is inevitable.
 
@@ -152,7 +152,7 @@ Lean now checks the stronger version. A rule can read a fixed number of past lab
 
 **14:27:43 · Codex reply**
 
-**Lean verified a reason to stop searching for one particular kind of Collatz induction.** Suppose a Boolean rule reads a fixed number of pair labels before and after the current position and emits one label per input pair. For every choice of window size, there is a single positive input with isolated `1`s on which **every** such rule fails to produce a valid path from a smaller seed. The rule can even inspect any fixed number of low binary and ternary digits of the current state. [Lean theorem](../CollatzPairRecodingPast.lean#L342)
+**Lean verified a reason to stop searching for one particular kind of Collatz induction.** Suppose a Boolean rule reads a fixed number of pair labels before and after the current position and emits one label per input pair. For every choice of window size, there is a single positive input with isolated `1`s on which **every** such rule fails to produce a valid path from a smaller seed. The rule can even inspect any fixed number of low binary and ternary digits of the current state. [Lean theorem](../lean/CollatzPairRecodingPast.lean#L342)
 
 A small example shows what goes wrong. The odd Collatz seed **3,849** has boundary state \(w_0=1,927\) and emits the five pair labels `10101`. A rule reading two labels sees `10, 01, 10, 01`. It must give the same answer each time it sees `10`, and likewise for `01`. That leaves just four outputs.
 
@@ -163,7 +163,7 @@ A small example shows what goes wrong. The odd Collatz seed **3,849** has bounda
 | `1010` | 1,927 |
 | `1111` | 4,095 |
 
-The best the rule can do is tie. Smaller seeds can last four pairs—\(56\) emits `0110`—but the repeated windows prevent the rule from producing that word. [Checked example](../CollatzPairLocalDescent.lean#L106)
+The best the rule can do is tie. Smaller seeds can last four pairs—\(56\) emits `0110`—but the repeated windows prevent the rule from producing that word. [Checked example](../lean/CollatzPairLocalDescent.lean#L106)
 
 The proof for arbitrary widths uses one `1` surrounded by long runs of zeros. The zeros force divisibility by powers of 8. If the rule tries to produce a smaller seed by delaying its response to the `1`, reading the recurrence backward modulo 9 rules that out. This gives a concrete instance where the **binary future and ternary past work together**. [Proof and construction](../README.md#L167)
 
@@ -709,9 +709,9 @@ The seed **117** is a good comparison because its binary spelling, `1110101`, sh
 
 *Local interactive display · `collatz-bit-windows.html`*
 
-**The closest connection to your original research is an exact diagonal pattern.** Compare seeds 69 and 77, which differ in bit 3, counting from the right starting at zero. Their successive values are \(69\to104\to52\to26\) and \(77\to116\to58\to29\). The differences are \(8,12,6,3\). Look at the **lowest bit at which the two rows disagree**: it moves from position **3 to 2 to 1 to 0**, exactly one place per step. Our Lean lifting theorem proves this for any pair of seeds differing by \(2^m\), through the first \(m\) steps. This is a visible consequence of your rule for adding one more input bit. [Lean lifting theorem](../CollatzDescent.lean#L83)
+**The closest connection to your original research is an exact diagonal pattern.** Compare seeds 69 and 77, which differ in bit 3, counting from the right starting at zero. Their successive values are \(69\to104\to52\to26\) and \(77\to116\to58\to29\). The differences are \(8,12,6,3\). Look at the **lowest bit at which the two rows disagree**: it moves from position **3 to 2 to 1 to 0**, exactly one place per step. Our Lean lifting theorem proves this for any pair of seeds differing by \(2^m\), through the first \(m\) steps. This is a visible consequence of your rule for adding one more input bit. [Lean lifting theorem](../lean/CollatzDescent.lean#L83)
 
-For rightmost windows, the full transition pattern is already understood mathematically. Relabel each \(w\)-bit suffix by the next \(w\) odd/even decisions and each step drops the oldest decision and appends a new one. That is a *de Bruijn graph*. The closer match to your question about **interior** windows is your full-adder notebook: those windows let you watch where a shift copies a bit and where an incoming carry changes it. A repeated window can therefore have an exact explanation even while the surrounding integer continues to change. [Laarhoven and de Weger](https://arxiv.org/abs/1209.3495) · [Your full-adder notebook](../ProvingCollatzRecurrence.nb)
+For rightmost windows, the full transition pattern is already understood mathematically. Relabel each \(w\)-bit suffix by the next \(w\) odd/even decisions and each step drops the oldest decision and appends a new one. That is a *de Bruijn graph*. The closer match to your question about **interior** windows is your full-adder notebook: those windows let you watch where a shift copies a bit and where an incoming carry changes it. A repeated window can therefore have an exact explanation even while the surrounding integer continues to change. [Laarhoven and de Weger](https://arxiv.org/abs/1209.3495) · [Your full-adder notebook](../notebooks/ProvingCollatzRecurrence.nb)
 
 ### 23:00:40 · User
 

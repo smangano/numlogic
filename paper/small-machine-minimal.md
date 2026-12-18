@@ -16,8 +16,8 @@ includes the start state. Minimality below is specific to this model.
 | Five states, the preceding condition, $F(1)=2$ and distinct emissions in the three odd-branch states | Exactly two integer maps |
 | Also preserve the order of odd inputs | Only shortcut Collatz |
 
-The [lower bounds and three-state uniqueness](../SmallMachineToyMinimal.lean),
-[five-state rows](../SmallMachineFive.lean) and [arithmetic identification](../SmallMachineFiveArithmetic.lean)
+The [lower bounds and three-state uniqueness](../lean/SmallMachineToyMinimal.lean),
+[five-state rows](../lean/SmallMachineFive.lean) and [arithmetic identification](../lean/SmallMachineFiveArithmetic.lean)
 are Lean theorems. No assumption about long-term Collatz behaviour enters
 the classification.
 
@@ -87,7 +87,7 @@ is available, direct substitution followed by halving gives descent in
 two ticks. For $a=1$ the six displayed transitions suffice since $41<64$.
 The shorter runs are checked separately.
 
-[Lean proves](../SmallMachineToy.lean) that every $x>1$ drops below itself
+[Lean proves](../lean/SmallMachineToy.lean) that every $x>1$ drops below itself
 within six ticks and every positive seed reaches 1. The example of 63
 shows the uniform six is sharp. The proof isolates the behaviour of the
 higher bits that the odd-run length misses. For Collatz the corresponding
@@ -117,7 +117,7 @@ the first emission is dropped, no condition is required on that emission.
 Finally set $F(1)=2$.
 
 The zero-input emissions name B, D and E by their carries 2, 1 and 0.
-[Lean checks](../SmallMachineFive.lean) that the rows are forced except
+[Lean checks](../lean/SmallMachineFive.lean) that the rows are forced except
 for **one destination**. Each entry again gives the next state and emission.
 
 | Carry | Read 0 | Read 1 |
@@ -140,7 +140,7 @@ it reaches zero. Reading a one there adds an extra carry, giving exactly
 the displayed correction. For example, $u=4$ has bits 0, 0, 1 in reading
 order, so $D(4)=4$. Thus $T(9)=14$ and $U(9)=22$. At 11 both give 17.
 
-The [arithmetic proof](../SmallMachineFiveArithmetic.lean) constructs
+The [arithmetic proof](../lean/SmallMachineFiveArithmetic.lean) constructs
 both machines and proves that every machine satisfying the hypotheses
 computes one of these two maps. They agree on 0 through 8. The pair 9
 and 11 rules out $U$ if the map is strictly increasing on the odd numbers.

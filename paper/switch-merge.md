@@ -4,7 +4,7 @@ In the [controlled low graph](switch-encounters.md), a pair reads the
 parities of its first and middle inputs. The first tick has one control
 bit. The second has none. Each tick is reduced modulo $Q=2^k$.
 
-**Theorem ([Lean](../SmallMachineMerge.lean), `noFour`).** For every
+**Theorem ([Lean](../lean/SmallMachineMerge.lean), `noFour`).** For every
 $k\equiv12\pmod{18}$, the two patterns
 
 $$
@@ -161,7 +161,7 @@ run through all $3^{j-2}$ such classes since 4 has order $3^{j-2}$
 modulo $3^{j-1}$, by repeated cubing. Hence each possible inverse
 specifies one even width class modulo $2\cdot3^{j-2}$.
 
-The [integer enumeration](../claude-machines/switch_merge.py) gives
+The [integer enumeration](../claude/machines/switch_merge.py) gives
 the following **upper bounds**, computed outside Lean. Retaining
 a class leaves existence undecided.
 
@@ -176,7 +176,7 @@ a class leaves existence undecided.
 For rotated blocks at the next width, the same counts apply with
 each class shifted up by one.
 
-Run `python3 -B claude-machines/switch_merge.py --depth 12` from the
+Run `python3 -B claude/machines/switch_merge.py --depth 12` from the
 repository root. The script also checks widths 12 and 16 by direct
 iteration over the possible inputs and controls.
 

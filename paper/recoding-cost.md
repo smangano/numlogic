@@ -48,7 +48,7 @@ $N$ parities determines one input modulo $2^N$. Indeed, once the
 parity is fixed, the map on the remaining bits has odd slope and is
 invertible modulo powers of two. This gives a simple recursive rule
 for extending the translator one bit at a time. Lean verifies
-[existence and uniqueness for each orientation](../CollatzRecodingExists.lean).
+[existence and uniqueness for each orientation](../lean/CollatzRecodingExists.lean).
 The memory bound concerns executing the translation in one pass.
 
 On infinite streams let $Q_a$ record the successive parities of $T_a$
@@ -90,13 +90,13 @@ $$
 T_3^k(p+2^kz)=A_p+3^m z,\qquad A_p=T_3^k(p)<3^m.
 $$
 
-The [endpoint bound](../CollatzDigitEnvelope.lean) comes from the
+The [endpoint bound](../lean/CollatzDigitEnvelope.lean) comes from the
 low-word restriction. To see why the $A_p$ are distinct, write $u$
 for the value just before the last pair. For OE, $4A_p=3u+1$.
 For EO, $4A_p=3u+2$. Reduction modulo three reveals the last choice.
 Recover $u$, then reduce it modulo $3^{m-1}$ to discard the effect
 of the last two input bits. The same reasoning recovers the earlier
-choices. [Lean construction](../CollatzRecodingWitness.lean)
+choices. [Lean construction](../lean/CollatzRecodingWitness.lean)
 
 **Step 2. A collision in memory would force a translation symmetry.**
 Use $h=n+2$ unread bits with $2^n\ge3^m$. The convenient choice $n=2m$
@@ -107,7 +107,7 @@ R_p(z)=\left\lfloor H(p+2^kz)/2^k\right\rfloor\bmod 2^h .
 $$
 
 The target also sees $m$ odd ticks, even if every parity is reversed.
-For some constant $B_p$ the [translated equation](../CollatzRecodingLift.lean)
+For some constant $B_p$ the [translated equation](../lean/CollatzRecodingLift.lean)
 gives
 
 $$
@@ -137,14 +137,14 @@ $2^{h-2}\mid E$. Low-bit agreement in both directions forces
 $2^{h-2}\mid D$, impossible since $0<D<3^m\le2^{h-2}$.
 
 So the $2^m$ tables are distinct. Any two prefixes leaving the same
-memory state must give identical tables. The [formal lower bound](../CollatzRecodingCost.lean)
+memory state must give identical tables. The [formal lower bound](../lean/CollatzRecodingCost.lean)
 even allows arbitrary functions for storing the prefix and answering
 the remaining block. It imposes no time or program-size bound on
 either function.
 
 ## General classification on streams
 
-[Lean checks the classification](../CollatzMultiplierClassification.lean)
+[Lean checks the classification](../lean/CollatzMultiplierClassification.lean)
 using compatible finite residues. A stream is a compatible sequence of
 residues at all binary widths, equivalently a 2-adic integer. All choices
 of the positive odd multiplier and odd constant have the two possible
@@ -188,11 +188,11 @@ number of states cannot accommodate $2^m$ choices for every $m$.
 For equal $a=b\ge3$, the second coefficient alone also rules out a
 finite-state parity reversal.
 
-**Uniformity and cost.** [The formal proof](../CollatzMultiplierClassification.lean)
+**Uniformity and cost.** [The formal proof](../lean/CollatzMultiplierClassification.lean)
 distinguishes three claims for any signed odd constants $c,d$.
 
 * `at_width` gives a machine for each prescribed $N$, using a
-  [finite tree of prefixes](../CollatzMultiplierTrie.lean) between the two scalings.
+  [finite tree of prefixes](../lean/CollatzMultiplierTrie.lean) between the two scalings.
 * `bounded_designs` says that a common state budget for all $N$ exists
   exactly when $a=b$, even if the transition table may change with $N$.
 * `classification` proves the same equivalence for one machine doing all widths.
@@ -203,7 +203,7 @@ with $q$ states satisfies $B(c)qB(d)\ge 2^m$. Each factor $B$ pays
 for a normalization machine. This convenient symmetric bound leaves
 slack. When $a\ge3$, `cost_at` gives the same inequality at
 $N=2m+n+v+1$ if $a^m\le2^n$ and both coefficients above are nonzero
-modulo $2^{v+1}$. For constants 1 the [direct bound](../CollatzMultiplierBound.lean)
+modulo $2^{v+1}$. For constants 1 the [direct bound](../lean/CollatzMultiplierBound.lean)
 needs neither factor. The bits of memory required grow linearly with
 width for fixed unequal multipliers. The count of states grows exponentially.
 
@@ -237,7 +237,7 @@ also explains a limit of the [earlier prefix counts](prefix-control.md).
 Matching counts for two machines leave open whether the individual
 prefixes can be matched at low cost.
 
-Two more controls come from the [independent parity-word enumeration](../claude-review/checks/recoding_cost_nulls.py).
+Two more controls come from the [independent parity-word enumeration](../claude/review/checks/recoding_cost_nulls.py).
 Both preserve parity, with $3x+1$ as the source.
 
 | Target odd rule before halving | 6 bits | 10 bits | 14 bits | 18 bits |
@@ -328,17 +328,17 @@ powers of $q$ from differences between two lifted trajectories. Here
 the one-step mergers constrain a translation between two rules, even
 when the multipliers are powers of the same integer, as with 3 and 9.
 
-The [audit](../CollatzMultiplierAudit.py) builds the classification
+The [audit](../experiments/CollatzMultiplierAudit.py) builds the classification
 and the 3-to-5 specialization in an empty directory and checks the
-axioms of the listed results. The [finite tests](../CollatzRecodingChecks.py)
-and [independent counts](../claude-review/checks/recoding_cost_nulls.py)
+axioms of the listed results. The [finite tests](../experiments/CollatzRecodingChecks.py)
+and [independent counts](../claude/review/checks/recoding_cost_nulls.py)
 reproduce the tables. Run from the repository root with Lean 4.29.0
 and Python 3.
 
 ~~~sh
-python3 -B CollatzMultiplierAudit.py
-python3 -B CollatzRecodingChecks.py
-python3 -B claude-review/checks/recoding_cost_nulls.py
+python3 -B experiments/CollatzMultiplierAudit.py
+python3 -B experiments/CollatzRecodingChecks.py
+python3 -B claude/review/checks/recoding_cost_nulls.py
 ~~~
 
 To rebuild the [paper](finite-state-conjugacy.tex) with its merger diagram,

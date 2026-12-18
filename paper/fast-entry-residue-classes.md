@@ -68,7 +68,7 @@ In fact, put $m=\lceil\log_2 w\rceil$. The displayed time bound is $w+(A\ln2-1)m
 | 1,024 | 1,014 | 1,094 | 1,959 / 20,480 | 21 / 1,024 |
 | 4,096 | 4,084 | 4,180 | 10,383 / 81,920 | 119 / 4,096 |
 
-Run `python3 claude-lenses/inverse_rank8.py --deep-widths 256 1024 4096`. The checker uses the congruence to reduce all 107,520 seeds to their exact endpoints and compares inverse-tree and forward counts there. It also replays the first and last original seed in each progression.
+Run `python3 claude/lenses/inverse_rank8.py --deep-widths 256 1024 4096`. The checker uses the congruence to reduce all 107,520 seeds to their exact endpoints and compares inverse-tree and forward counts there. It also replays the first and last original seed in each progression.
 
 ## A prior result that sharpens the time constant
 
@@ -107,9 +107,9 @@ The following counts use a common deadline of $7\log_2 X$ for $1\le n\le X$.
 | $2^{16}$ | 112 | 1,270 / 2,560 | 31 / 128 | 38,882 / 65,536 |
 | $2^{18}$ | 126 | 4,819 / 10,240 | 131 / 512 | 153,979 / 262,144 |
 
-Run `python3 claude-lenses/inverse_rank8.py` from the repository root. The checker builds the ordinary inverse tree from 1 through depth 24 (868 distinct nodes), omitting the cycle edge that revisits 1. It joins forward paths to these known distances and independently replays every seed using shortcuts charged at their ordinary cost. Intermediate values can exceed the counting interval.
+Run `python3 claude/lenses/inverse_rank8.py` from the repository root. The checker builds the ordinary inverse tree from 1 through depth 24 (868 distinct nodes), omitting the cycle edge that revisits 1. It joins forward paths to these known distances and independently replays every seed using shortcuts charged at their ordinary cost. Intermediate values can exceed the counting interval.
 
-The same script verifies an exact certificate of optimality. A list of expanding cycles has a total weight of $116/6$, with each edge carrying weight at most one. Every set meeting all those cycles has at least $\lceil116/6\rceil=20$ edges. In the other direction, the script constructs integer heights on the 256 vertices and checks their inequalities on each of the 492 retained edges. The rational majorant it uses for the odd multiplier absorbs the actual $+1$ at every $n\ge12825$, giving a strict one-step ranking inequality there. [Verifier](../claude-lenses/inverse_rank8.py) · [Claude's optimization](../claude-lenses/localrank.py)
+The same script verifies an exact certificate of optimality. A list of expanding cycles has a total weight of $116/6$, with each edge carrying weight at most one. Every set meeting all those cycles has at least $\lceil116/6\rceil=20$ edges. In the other direction, the script constructs integer heights on the 256 vertices and checks their inequalities on each of the 492 retained edges. The rational majorant it uses for the odd multiplier absorbs the actual $+1$ at every $n\ge12825$, giving a strict one-step ranking inequality there. [Verifier](../claude/lenses/inverse_rank8.py) · [Claude's optimization](../claude/lenses/localrank.py)
 
 ## What the density statement leaves open
 

@@ -28,7 +28,7 @@ At the **larger width**, require every pair boundary, including the
 start and end, to lie below $Q$. Middle values may use the full range
 below $2Q$.
 
-[SmallMachineShared](../SmallMachineShared.lean) proves the correspondence.
+[SmallMachineShared](../lean/SmallMachineShared.lean) proves the correspondence.
 These restrictions matter. For example, when $Q>4$ the new rule at
 the smaller width leaves vertex 1 with only the self-loop. The
 [earlier adjacent-width observation](switch-home.md) required a whole
@@ -63,7 +63,7 @@ $Q\equiv1\pmod3$ excludes $3m+1=2Q$. We get two useful equivalences.
 * For $Q>2$, a return from 2 to 0 of weight $w$ at the smaller width
   is equivalent to one from 1 to 0 of weight $w+1$ at the larger width.
 
-These are [theorems returns and fixed](../SmallMachineShared.lean).
+These are [theorems returns and fixed](../lean/SmallMachineShared.lean).
 The actual control strings can differ. As a small example take $Q=16$.
 Start the smaller machine at 2 and use control 1. The middle is 9 and
 the next start is 14. Start the larger machine at 1 and use control 1.
@@ -80,7 +80,7 @@ The first and second rows have weights 0 and 1 respectively.
 | $(9Q-38)/11$ | 1 | $(10Q-19)/11$ | $(4Q-23)/11$ |
 | $(4Q-23)/11$ | 0 | $(6Q-29)/11$ | $(9Q-38)/11$ |
 
-[Lean verifies](../SmallMachineSharedLoop.lean) this loop for every
+[Lean verifies](../lean/SmallMachineSharedLoop.lean) this loop for every
 $j\ge0$. Any two connecting paths satisfying the extra rule now suffice
 to produce positive returns at **both** widths $8+10j$ and $9+10j$.
 We have checked the following connections.
@@ -93,7 +93,7 @@ We have checked the following connections.
 | 38 and 39 | 56 | −20 | 53 | 0 | 21 |
 | 48 and 49 | 60 | −35 | 64 | +8 | 28 |
 
-[SmallMachineSharedSeries](../SmallMachineSharedSeries.lean) combines the
+[SmallMachineSharedSeries](../lean/SmallMachineSharedSeries.lean) combines the
 proofs through 49. It also checks 23 paths from 2 to 0, yielding the
 23 corresponding paths from 1 to 0, for every $2\le r\le24$.
 The [counting argument](switch-fixed-length.md) explains why finitely
@@ -122,7 +122,7 @@ with no table. Unsigned arithmetic modulo $2^{64}$ preserves enough low
 bits for $2r\le60$. At $x=0$ the test simply checks that the base-four
 digits are all 0 or 1.
 
-[The C++ search](../claude-machines/switch_shared.cpp) uses this test on
+[The C++ search](../claude/machines/switch_shared.cpp) uses this test on
 the backward tree from the desired endpoint. An unsuccessful search
 does not establish impossibility. Every reported control list is replayed
 directly, and the proof uses only the resulting witnesses.
@@ -134,8 +134,8 @@ at both widths and checks the Lean proofs and their axioms. The C++
 commands regenerate the width-48 connectors and a route from 2.
 
 ```sh
-python3 -B claude-machines/audit_shared.py
-c++ -O3 -std=c++17 claude-machines/switch_shared.cpp -o /tmp/shared
+python3 -B claude/machines/audit_shared.py
+c++ -O3 -std=c++17 claude/machines/switch_shared.cpp -o /tmp/shared
 /tmp/shared 48 0 230297708217806 42
 /tmp/shared 48 230297708217806 0 42
 /tmp/shared 48 2 0 42

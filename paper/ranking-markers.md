@@ -37,7 +37,7 @@ $$
 $$
 
 The threshold in Lean is the least $j$ with $2^n\le3^j$.
-[Ordinary numerical order](../SmallMachineRankNumeric.lean) uses two
+[Ordinary numerical order](../lean/SmallMachineRankNumeric.lean) uses two
 states, and [Entropy.numeric_failures](../mathlib/SmallMachineRankUpper.lean)
 gives $F_{<,B}(n)\le5\binom n{\lceil rn\rceil}$ for every $n$.
 The [Lean proof of optimality](../mathlib/SmallMachineRankOptimal.lean) uses elementary binomial mass bounds to obtain $\log_2\binom n{\lceil rn\rceil}=hn+O(\log n)$.

@@ -48,10 +48,10 @@ The key extension beyond the [Boolean exhaustion count](boolean-exhaustion.md#4-
 Write $p_t(x)$ for the number of odd inputs in the first $t$ ticks. Two elementary facts drive both bounds.
 
 * The [parity word](../mathlib/SmallMachineRankParity.lean) of length $t$ determines $x\bmod 2^t$ and conversely. Extending by one bit chooses the next parity because the difference after the prescribed steps is an odd multiplier times the new bit. The same correspondence applies to every prefix.
-* Clearing the divisions gives [the affine identity](../SmallMachineRankTail.lean)
+* Clearing the divisions gives [the affine identity](../lean/SmallMachineRankTail.lean)
   $2^tT^t x=3^{p_t}x+E_t$, with $0\le E_t\le3^{p_t}2^{t-p_t}$. Thus $\lambda p_t-t$ measures the gain in bits from the multiplicative part.
 
-If an $n$-bit seed satisfies $T^n x\ge x$, then $2^n\le 2\cdot3^{p_n}$. Indeed $p_n\ge1$ for such a positive seed and $2^{n-p_n}\le x$. So $p_n\ge k_n-1$. Counting these words gives the [numerical upper bound](../mathlib/SmallMachineRankUpper.lean) by the [binomial tail estimate](../mathlib/SmallMachineRankChoose.lean). Reading the most recent unequal pair from the units end suffices for [a two-state numerical comparison](../SmallMachineRankNumeric.lean). From the high end, a length difference decides first, and for equal lengths the first unequal pair decides. Both are finite-state.
+If an $n$-bit seed satisfies $T^n x\ge x$, then $2^n\le 2\cdot3^{p_n}$. Indeed $p_n\ge1$ for such a positive seed and $2^{n-p_n}\le x$. So $p_n\ge k_n-1$. Counting these words gives the [numerical upper bound](../mathlib/SmallMachineRankUpper.lean) by the [binomial tail estimate](../mathlib/SmallMachineRankChoose.lean). Reading the most recent unequal pair from the units end suffices for [a two-state numerical comparison](../lean/SmallMachineRankNumeric.lean). From the high end, a length difference decides first, and for equal lengths the first unequal pair decides. Both are finite-state.
 
 For a lower bound we want the same high density of odd ticks **throughout** a long block. Among words of length $m$ and weight $k_m$, at least $\binom m{k_m}/m$ satisfy
 
@@ -423,4 +423,4 @@ Allowing exponential time in linear working space gives a [different, unconditio
 
 ## Reproduction and scope
 
-Run `python3 -B SmallMachineRankAudit.py --mathlib /path/to/mathlib4` with [Lean and Mathlib 4.29.0](five-state-progress.md#reproduce). The benchmark uses the shortcut map on positive integers. Recognizing a binary relation on two aligned words differs from computing a real-valued digit score. For a related obstruction for digit scores see the [abstract and results of rStation 208](https://rstation.ai/problems/collatz/papers/208). The [older stopping-time literature](https://arxiv.org/abs/1504.00212) studies residue classes for numerical descent. No priority claim is intended.
+Run `python3 -B experiments/SmallMachineRankAudit.py --mathlib /path/to/mathlib4` with [Lean and Mathlib 4.29.0](five-state-progress.md#reproduce). The benchmark uses the shortcut map on positive integers. Recognizing a binary relation on two aligned words differs from computing a real-valued digit score. For a related obstruction for digit scores see the [abstract and results of rStation 208](https://rstation.ai/problems/collatz/papers/208). The [older stopping-time literature](https://arxiv.org/abs/1504.00212) studies residue classes for numerical descent. No priority claim is intended.

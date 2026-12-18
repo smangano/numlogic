@@ -2,7 +2,7 @@
    No front end is needed to build it.
    The saved outputs initialize independently and do not read any files. *)
 base = DirectoryName[ExpandFileName[$InputFileName]];
-target = FileNameJoin[{DirectoryName[base], "CollatzSynchronousRankings.nb"}];
+target = FileNameJoin[{DirectoryName[base], "notebooks", "CollatzSynchronousRankings.nb"}];
 Begin["NumlogicRankingLab`"];
 Global`raw = ReadList[FileNameJoin[{Global`base, "ranking-lab.wl"}], Hold[Expression]];
 End[];

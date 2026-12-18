@@ -156,7 +156,7 @@ That would connect three things we have previously studied separately.
 
 The missing implication remains unproved, but we now have a precise mathematical target.
 
-I also added two compiled [Lean proofs](../CollatzMersenneOddBudget.lean), a [merger rigidity module](../CollatzMersenneClockGap.lean), and a [reproducible experiment](../CollatzCrestClocks.py). The changes are local and uncommitted.
+I also added two compiled [Lean proofs](../lean/CollatzMersenneOddBudget.lean), a [merger rigidity module](../lean/CollatzMersenneClockGap.lean), and a [reproducible experiment](../experiments/CollatzCrestClocks.py). The changes are local and uncommitted.
 
 The Collatz conjecture remains open. I think this direction deserves further investigation.
 
@@ -409,10 +409,10 @@ I wrote an eleven-page research note containing the arguments, experimental resu
 
 [second-block.pdf](../output/pdf/second-block.pdf)
 
-- [Lean formalization](../CollatzSecondBlock.lean)
-- [Exact experimental results](../CollatzSecondBlock.csv)
-- [Mathematica verification](../CollatzSecondBlockCheck.wls)
-- [C++ census](../CollatzSecondBlock.cpp)
+- [Lean formalization](../lean/CollatzSecondBlock.lean)
+- [Exact experimental results](../experiments/CollatzSecondBlock.csv)
+- [Mathematica verification](../experiments/CollatzSecondBlockCheck.wls)
+- [C++ census](../experiments/CollatzSecondBlock.cpp)
 
 The Lean proofs compile, and Mathematica independently verified the smaller experimental cases. The analytic arguments remain subject to mathematical review and have not been fully formalized.
 
@@ -532,7 +532,7 @@ I documented the proofs, limitations and decision criteria in an eleven-page res
 
 [balanced-record.pdf](../output/pdf/balanced-record.pdf)
 
-[Lean proofs](../CollatzBalancedRecord.lean) · [Experimental code](../CollatzBalancedRecord.py) · [Results](../CollatzBalancedRecord.csv)
+[Lean proofs](../lean/CollatzBalancedRecord.lean) · [Experimental code](../experiments/CollatzBalancedRecord.py) · [Results](../experiments/CollatzBalancedRecord.csv)
 
 We have not proved Collatz. But we now understand considerably better which part of our approach is worth continuing.
 
@@ -606,7 +606,7 @@ This reduces the maximum relevant exponent from approximately \(3.25r\) to \(2.4
 
 The restricted trajectory-dependent approach remains mathematically viable, although I cannot justify expecting it to succeed.
 
-The new proofs are in [CollatzPowerPrefixes.lean](../CollatzPowerPrefixes.lean), [CollatzCutObstruction.lean](../CollatzCutObstruction.lean), and [CollatzReachableCut.lean](../CollatzReachableCut.lean). They compile without proof placeholders or additional axioms. These latest findings are documented locally and remain uncommitted.
+The new proofs are in [CollatzPowerPrefixes.lean](../lean/CollatzPowerPrefixes.lean), [CollatzCutObstruction.lean](../lean/CollatzCutObstruction.lean), and [CollatzReachableCut.lean](../lean/CollatzReachableCut.lean). They compile without proof placeholders or additional axioms. These latest findings are documented locally and remain uncommitted.
 
 We have not proved Collatz. We have established a rigorous explanation of why our proposed shortcut encounters the full difficulty of the conjecture. That is a meaningful stopping point.
 
@@ -796,7 +796,7 @@ The exceptional fraction is therefore bounded by
 
 This follows from an exact correspondence between binary parameter refinements and parity decisions. No statistical independence assumption is required.
 
-[Lean proof](../CollatzTiltedDensity.lean)
+[Lean proof](../lean/CollatzTiltedDensity.lean)
 
 ## 2. We have a genuine variable-length rule
 
@@ -816,7 +816,7 @@ Using this rule, I proved the following infinite-family theorem.
 
 Lean verified the mathematical argument and the finite computational certificate.
 
-[Lean proof](../CollatzTiltedSparse.lean) · [Kernel-checked certificate](../CollatzTiltedChecks.lean)
+[Lean proof](../lean/CollatzTiltedSparse.lean) · [Kernel-checked certificate](../lean/CollatzTiltedChecks.lean)
 
 ## 3. Further computational results
 
@@ -1101,7 +1101,7 @@ This establishes that the zero tail and the bit-extension rule alone are insuffi
 
 ### Verification
 
-The new results are in [CollatzZeroTail.lean](../CollatzZeroTail.lean) and [CollatzTailControl.lean](../CollatzTailControl.lean). Both compile cleanly under Lean 4.29.0, with no unproved placeholders. I updated the README as well. These follow-on results remain local.
+The new results are in [CollatzZeroTail.lean](../lean/CollatzZeroTail.lean) and [CollatzTailControl.lean](../lean/CollatzTailControl.lean). Both compile cleanly under Lean 4.29.0, with no unproved placeholders. I updated the README as well. These follow-on results remain local.
 
 My assessment is that this is meaningful progress. We have moved from classifying individual residues to proving a necessary property of **every possible divergent trajectory**, across infinitely many machine widths. The remaining gap is substantial, but considerably more precise.
 
@@ -1734,7 +1734,7 @@ Inside these blocks, the correspondence changes to \(6x-1\), then returns to \(3
 
 This gives us a two-state machine relating the trajectories.
 
-[Lean proof](../CollatzShortConjugacy.lean#L366)
+[Lean proof](../lean/CollatzShortConjugacy.lean#L366)
 
 ## 2. An actual unbounded minimum-seed theorem
 
@@ -1768,7 +1768,7 @@ n\ge9U^{26}\\
 
 Here the permitted multiplier grows without bound. The constants are enormous, but the theorem is unconditional within its stated domain.
 
-[Both Lean proofs](../CollatzBalancedGaps.lean#L190)
+[Both Lean proofs](../lean/CollatzBalancedGaps.lean#L190)
 
 ## 3. What ternary entropy contributed
 
@@ -1786,7 +1786,7 @@ For each family, if a nonrepeating, non-descending trajectory has \(r\) distinct
 
 The arbitrary-exponent result combines ternary analysis with weighted binary parity counting.
 
-[General seed theorem](../CollatzSeedBound.lean) · [Arbitrary-gap proof](../CollatzGapOccupancy.lean#L240)
+[General seed theorem](../lean/CollatzSeedBound.lean) · [Arbitrary-gap proof](../lean/CollatzGapOccupancy.lean#L240)
 
 ## 4. The remaining obstruction
 
@@ -1809,9 +1809,9 @@ I would concentrate next on the arithmetic incompatibility between sustained exp
 - Ten new Lean modules compiled successfully under Lean 4.29.
 - The axiom audit reported only standard Lean axioms.
 - Exact experiments checked 16,796 distinct balanced gap words and minimum survivors through 140 odd steps.
-- The unrestricted remaining cases are [formally characterized](../CollatzMinimumSeed.lean#L129).
+- The unrestricted remaining cases are [formally characterized](../lean/CollatzMinimumSeed.lean#L129).
 
-I updated the [README](../README.md#minimum-seeds-and-ternary-histories) and added a [reproducible Python experiment](../CollatzMinimumSeed.py). Everything remains local and uncommitted.
+I updated the [README](../README.md#minimum-seeds-and-ternary-histories) and added a [reproducible Python experiment](../experiments/CollatzMinimumSeed.py). Everything remains local and uncommitted.
 
 This is the strongest progress so far toward your original minimum-seed strategy. We now have a rigorous mechanism that forces seed growth over increasingly broad families of trajectories. The challenge is extending it to the fast-growing exceptional paths.
 
@@ -2148,7 +2148,7 @@ There is an asymmetry here. The binary correspondence is bijective at each finit
 
 This is the part I find most compelling.
 
-We have already proved in [CollatzDigitEnvelope.lean](../CollatzDigitEnvelope.lean) that whenever \(x<2^n\),
+We have already proved in [CollatzDigitEnvelope.lean](../lean/CollatzDigitEnvelope.lean) that whenever \(x<2^n\),
 
 \[
 T^n(x)<3^{s_n}.
@@ -2501,7 +2501,7 @@ where \(r_i\) is the unique normalized residue and **the same integer \(k\) is p
 
 Furthermore, extending the binary machine and then the ternary machine gives exactly the same result as extending them in the opposite order.
 
-Both results are formalized in [CollatzPairWindows.lean](../CollatzPairWindows.lean).
+Both results are formalized in [CollatzPairWindows.lean](../lean/CollatzPairWindows.lean).
 
 There is also an instructive limitation. Every finite Boolean word can be realized by some positive integer. We must exploit something about indefinite extension from a *fixed* integer.
 
@@ -2532,7 +2532,7 @@ They always agree.
 
 The rounding remainders recover actual binary and ternary digits of the corresponding integer trajectory.
 
-[Lean proof](../CollatzPairCarry.lean)
+[Lean proof](../lean/CollatzPairCarry.lean)
 
 ## 3. The five-row theorem
 
@@ -2567,7 +2567,7 @@ Continued agreement therefore forces the eventually zero binary tail that charac
 
 **Both directions of this theorem are verified in Lean.**
 
-[CollatzPairPascal.lean](../CollatzPairPascal.lean)
+[CollatzPairPascal.lean](../lean/CollatzPairPascal.lean)
 
 ## 4. We also obtained stronger numerical results
 
@@ -2586,7 +2586,7 @@ Our previous theoretical lower bound for an infinite trajectory was only 242,923
 
 The new argument improves that bound by more than **six million times**.
 
-[Lean certificate](../CollatzPairCertificate.lean)
+[Lean certificate](../lean/CollatzPairCertificate.lean)
 
 The binary–ternary correspondence also enabled a much faster exhaustive search.
 
@@ -2617,7 +2617,7 @@ This means an indefinitely growing trajectory must simultaneously exhibit two pr
 - Persistent Pascal identities in its binary–ternary carry structure.
 - At least linear recurrence complexity in its Boolean choices.
 
-[CollatzPairOrder.lean](../CollatzPairOrder.lean)
+[CollatzPairOrder.lean](../lean/CollatzPairOrder.lean)
 
 ## 6. Where this leaves us
 
@@ -2695,7 +2695,7 @@ A **row** means moving the starting position one pair farther along the sequence
 
 **Why five?** Five rounds of Pascal addition give the weights \(1,5,10,10,5,1\). The quantities they weight are three-bit digits, and the result must also fit in three bits. A middle digit of even 1 would contribute 10, while the largest possible result is 7. That’s how agreement across five rows detects zeros in the high binary digits.
 
-What remains open is whether any nonzero infinite sequence can sustain that agreement. If one can, its positive starting integer grows indefinitely in this restricted Collatz family. The theorem gives an exact way to express that possibility using only the sequence of choices. [Lean statement and definitions](../CollatzPairPascal.lean#L127)
+What remains open is whether any nonzero infinite sequence can sustain that agreement. If one can, its positive starting integer grows indefinitely in this restricted Collatz family. The theorem gives an exact way to express that possibility using only the sequence of choices. [Lean statement and definitions](../lean/CollatzPairPascal.lean#L127)
 
 ### 16:41:44 · User
 
@@ -2758,7 +2758,7 @@ You can also see the binary–ternary correspondence in the top-left corner. We 
 
 Five rounds of those additions make the octal digits at positions 8 through 13 contribute with weights \(1,5,10,10,5,1\). The result must itself be an octal digit, at most 7. So the digits with weight 10, at positions **10 and 11**, must both be zero. We can read that fact from the carry table even before looking at the seed.
 
-The finite example shows one patch of agreement. The Lean criterion says that **if those same five row identities keep holding at every sufficiently large width**, the forced zeros keep moving outward, covering the entire high binary tail. That word then belongs to one fixed positive integer. [Lean five-row theorem](../CollatzPairPascal.lean#L127)
+The finite example shows one patch of agreement. The Lean criterion says that **if those same five row identities keep holding at every sufficiently large width**, the forced zeros keep moving outward, covering the entire high binary tail. That word then belongs to one fixed positive integer. [Lean five-row theorem](../lean/CollatzPairPascal.lean#L127)
 
 ### 17:00:46 · User
 
@@ -2877,7 +2877,7 @@ No known proof gives a fixed threshold \(r>0\) such that every positive integer 
 \]
 The extra factor of four disappears after two halvings. You can therefore append `01` as many times as you like while preserving whether the orbit reaches 1. Each appended pair adds one zero and one one, so the zero fraction tends to \(\tfrac12\). For any \(r>\tfrac12\), it eventually lies below \(r\). A convergence guarantee there would settle **every odd start**, and hence every positive start.
 
-**For \(0<r\le\tfrac12\), even the zero-fraction extreme is unresolved.** Every \(2^k-1\) consists entirely of ones, so any positive threshold includes it. Yet under our shortcut rule its first \(k\) steps all increase, ending at \(3^k-1\). For example, `11111` gives \(31\to47\to71\to107\to161\to242\). A zero fraction of exactly zero permits an arbitrarily long initial rise. Proving eventual convergence for all such starts would already settle the entire Mersenne family. [Project proof of the initial rise](https://github.com/smangano/numlogic/blob/main/CollatzRunDescent.lean)
+**For \(0<r\le\tfrac12\), even the zero-fraction extreme is unresolved.** Every \(2^k-1\) consists entirely of ones, so any positive threshold includes it. Yet under our shortcut rule its first \(k\) steps all increase, ending at \(3^k-1\). For example, `11111` gives \(31\to47\to71\to107\to161\to242\). A zero fraction of exactly zero permits an arbitrarily long initial rise. Proving eventual convergence for all such starts would already settle the entire Mersenne family. [Project proof of the initial rise](https://github.com/smangano/numlogic/blob/main/lean/CollatzRunDescent.lean)
 
 If by **“drops below”** you mean an actual crossing from above, the conclusion is the same for \(0<r<1\). Start at \(2^jB\). This appends \(j\) zeros, making the fraction as close to 1 as desired. Successive halvings strip those zeros and reach \(B\). So every below-threshold value can be reached by a trajectory that crossed the threshold.
 
@@ -3064,13 +3064,13 @@ In symbols, the statement you want to establish uniformly in \(N\) is
 \forall N\ge1,\quad \forall n\in[2^N,2^{N+1}),\quad
 \exists t\ge1\quad T^t(n)<2^N.
 \]
-Here \(T\) acts on ordinary integers throughout. The orbit may grow to any width and take as long as it needs. Once it enters a smaller width, induction takes over. Our Lean work already proves that this statement is **equivalent to Collatz**. Your proposed contribution is a particular way of proving it: make the induction on *proofs of return* follow the construction of the *circuits*. [Lean equivalence](../CollatzBucketBounds.lean#L79)
+Here \(T\) acts on ordinary integers throughout. The orbit may grow to any width and take as long as it needs. Once it enters a smaller width, induction takes over. Our Lean work already proves that this statement is **equivalent to Collatz**. Your proposed contribution is a particular way of proving it: make the induction on *proofs of return* follow the construction of the *circuits*. [Lean equivalence](../lean/CollatzBucketBounds.lean#L79)
 
 There’s a concrete reason to frame the question around the **high bit**. Take an old seed \(a<2^N\) and its new counterpart \(a+2^N\). Their first \(N\) odd/even decisions agree exactly. If \(s\) of those decisions are odd, then
 \[
 T^N(a+2^N)=T^N(a)+3^s.
 \]
-So we know precisely what became of the added bit. After \(N\) steps it has become an additive difference of \(3^s\). **Can we use that exact relationship to transfer an eventual-return argument from the old seed to the new one?** That is a sharper mathematical question than asking whether the circuit is simple. [Lean high-bit identity](../CollatzDescent.lean#L78)
+So we know precisely what became of the added bit. After \(N\) steps it has become an additive difference of \(3^s\). **Can we use that exact relationship to transfer an eventual-return argument from the old seed to the new one?** That is a sharper mathematical question than asking whether the circuit is simple. [Lean high-bit identity](../lean/CollatzDescent.lean#L78)
 
 I would separate this from the claim about Turing machines. A rule can be far weaker than a universal computer and still have a first escaping seed arbitrarily far out. For example, fix \(K\ge2\). If the last \(K\) bits are all ones, append a `1`. Otherwise halve the number, stopping at 1. Every seed below \(2^K-1\) reaches 1. The seed \(2^K-1\) grows forever by appending ones. The rule is identical at every width and only inspects a fixed suffix. What looks like an “\(N_{\text{BigBang}}\)” is just the first input capable of sustaining behavior the rule always permitted.
 

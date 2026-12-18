@@ -1,6 +1,6 @@
 # Reading aligned pair choices from a displacement
 
-Consider an aligned Collatz path with pair-boundary states $w_i=(x_i+5)/2$, where $x_i$ is the odd Collatz value at that boundary. Write $e_i=0$ for the pair $(1,2)$ and $e_i=1$ for $(2,1)$. The pair update is $8w_{i+1}=9w_i+e_i$. A physical path starts at an integer $w_0\ge3$. Each length-$n$ binary word occurs on one residue class of starting states modulo $8^n$. [Pair update](../CollatzBalancedPairs.lean) · [Word realization and lifts](../CollatzPairWindows.lean)
+Consider an aligned Collatz path with pair-boundary states $w_i=(x_i+5)/2$, where $x_i$ is the odd Collatz value at that boundary. Write $e_i=0$ for the pair $(1,2)$ and $e_i=1$ for $(2,1)$. The pair update is $8w_{i+1}=9w_i+e_i$. A physical path starts at an integer $w_0\ge3$. Each length-$n$ binary word occurs on one residue class of starting states modulo $8^n$. [Pair update](../lean/CollatzBalancedPairs.lean) · [Word realization and lifts](../lean/CollatzPairWindows.lean)
 
 Fix a lag $\ell\ge1$. Suppose we learn only the integer displacement $d=w_\ell-w_0$. It can identify the order of the intervening pairs and test whether two pieces seen at this lag belong to one orbit.
 

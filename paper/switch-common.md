@@ -193,7 +193,7 @@ describes what is still required in this larger case.
 
 ## Closing the high-count gap through width 90
 
-The [direct search](../claude-machines/switch_common_dense.cpp) only
+The [direct search](../claude/machines/switch_common_dense.cpp) only
 needs B to fix the encounter. Let its period in ticks be
 $p=k-2+(k\bmod 2)$. A perturbation of the wire after the first
 tick cannot alter any input parity at offsets $0,\ldots,k-1$.
@@ -228,7 +228,7 @@ $j$ steps, more than needed here.
 | 5–90 | 37 | 447,696,482 | 42,915,945 | 0 | 0 |
 
 The control run recovers the B fixed points at widths 18, 24 and
-32. The [audit](../claude-machines/audit_common_dense.py) checks the
+32. The [audit](../claude/machines/audit_common_dense.py) checks the
 binomial count at each width. For every nonempty row with up to
 10,000 candidates at one width, it independently solves the affine
 equation in Python and checks the passing and fixed-point counts.
@@ -247,30 +247,30 @@ are execution checks, not mathematical assumptions on period lengths.
 set -e
 for name in switch_common switch_common_odd
 do
-    clang++ -std=c++17 -O3 -Wall -Wextra -ftrapv "claude-machines/$name.cpp" -o "/tmp/$name"
+    clang++ -std=c++17 -O3 -Wall -Wextra -ftrapv "claude/machines/$name.cpp" -o "/tmp/$name"
     "/tmp/$name" 36 > "/tmp/$name.out"
     test ! -s "/tmp/$name.out"
 done
 ~~~
 
 Both runs completed with empty candidate output. At $S=36$ alone,
-the [even search](../claude-machines/switch_common.cpp) visited
+the [even search](../claude/machines/switch_common.cpp) visited
 89,271,116 nonsingleton nodes and 63,224,272 singleton nodes.
-The [odd search](../claude-machines/switch_common_odd.cpp) visited
+The [odd search](../claude/machines/switch_common_odd.cpp) visited
 64,182,352 and 51,222,276 respectively.
 
 As a positive control, use a separate build that prints the states
 after four blocks at $S=12$ and stops those branches. Compare the
 full list of $(H,x,y,\text{remaining count})$ with an independent
-[scalar scan](../claude-machines/audit_common.py) in Python 3.10+.
+[scalar scan](../claude/machines/audit_common.py) in Python 3.10+.
 
 ~~~sh
 for name in switch_common switch_common_odd
 do
-    clang++ -std=c++17 -O3 -ftrapv -DCHECK_PREFIX "claude-machines/$name.cpp" -o "/tmp/$name-check"
+    clang++ -std=c++17 -O3 -ftrapv -DCHECK_PREFIX "claude/machines/$name.cpp" -o "/tmp/$name-check"
     "/tmp/$name-check" 12 > "/tmp/$name-prefix"
 done
-python3 -B claude-machines/audit_common.py /tmp/switch_common-prefix /tmp/switch_common_odd-prefix
+python3 -B claude/machines/audit_common.py /tmp/switch_common-prefix /tmp/switch_common_odd-prefix
 ~~~
 
 The two calculations agreed on all 1,229 even-width prefixes and
@@ -280,6 +280,6 @@ The all-width exclusion through 36 remains a computational result.
 For the complementary check use the following commands.
 
 ~~~sh
-clang++ -std=c++17 -O3 -Wall -Wextra claude-machines/switch_common_dense.cpp -o /tmp/dense
-python3 -B claude-machines/audit_common_dense.py /tmp/dense
+clang++ -std=c++17 -O3 -Wall -Wextra claude/machines/switch_common_dense.cpp -o /tmp/dense
+python3 -B claude/machines/audit_common_dense.py /tmp/dense
 ~~~

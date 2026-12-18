@@ -46,7 +46,7 @@ Other related online manuscripts on rStation have not been independently verifie
 
 [Mary Rees, *Push-forward of geometric distributions under Collatz iteration*, Conjecture 4.1 and Corollary 4.2](https://arxiv.org/pdf/2404.12279#page=17) asks whether the low bits of a later odd iterate approach uniformity under a geometric model for the gaps between odd values. The proposed estimate would control contraction in a further block. Our sampling law is different. We want actual $n$-bit integers that never went below their start during their first $n$ shortcut ticks.
 
-I reproduced [Claude's experiment](../claude-review/checks/survivor_next_bits.py) with `python3 -B claude-review/checks/survivor_next_bits.py`. It samples 20,000 seeds for each sign and width, using rotated parity words with exactly $\lceil n/\log_2 3\rceil$ ones.
+I reproduced [Claude's experiment](../claude/review/checks/survivor_next_bits.py) with `python3 -B claude/review/checks/survivor_next_bits.py`. It samples 20,000 seeds for each sign and width, using rotated parity words with exactly $\lceil n/\log_2 3\rceil$ ones.
 
 | Width | Sign | Fraction odd during the next 64 ticks | Fraction still at or above the start throughout those ticks |
 |---:|:---:|---:|---:|

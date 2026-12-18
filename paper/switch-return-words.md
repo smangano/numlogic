@@ -41,7 +41,7 @@ widths. The cap counts ones in the window. Other odd ticks do occur.
 
 ## A common word exists exactly when there is no trap
 
-[Lean proof](../SmallMachineReturnWord.lean), especially
+[Lean proof](../lean/SmallMachineReturnWord.lean), especially
 `simultaneous`, `equivalent` and `sufficient`.
 
 At a fixed width the following statements are equivalent.
@@ -71,7 +71,7 @@ under one policy is insufficient.
 
 ## An optimal common word for a finite range
 
-[Exhaustive computation](../claude-machines/switch_encounters.cpp).
+[Exhaustive computation](../claude/machines/switch_encounters.cpp).
 From the 27,344,297 passing encounters across widths 5–54, count those
 that still pass every test along the chosen prefix.
 
@@ -95,14 +95,14 @@ $68217669304338278$. Taking B **first** reaches a failed test immediately.
 At width 70, start $314649945869779520782$ is fixed by B. It survives
 $B^n A$ for every $n\ge0$, yet both AA and AB succeed. The same happens
 at width 90 from $309715541224408312661403822$.
-[Lean verifies these examples](../SmallMachineReturnExamples.lean)
+[Lean verifies these examples](../lean/SmallMachineReturnExamples.lean)
 including the unbounded assertion about $B^n A$ at width 70.
 The exhaustive range checks are outside Lean.
 
 ## A simultaneous restriction on both returns
 
-The [arithmetic of the two branches](../SmallMachineReturnFork.lean)
-and [the congruence tests](../SmallMachineReturnSieve.lean) are in Lean.
+The [arithmetic of the two branches](../lean/SmallMachineReturnFork.lean)
+and [the congruence tests](../lean/SmallMachineReturnSieve.lean) are in Lean.
 Assume the current test and both next tests pass. Put $d=2^{k-3}$ and
 $z=T(x)\bmod (4d)$. The two possible middle residues are $z$ and
 $z+4d$. Both $z$ and $T(z)$ are odd. Let $Y'$ be the successor under
@@ -151,14 +151,14 @@ and value of $m\bmod4$.
 | Odd, low | 48 | 23 | 47 | 47 | 23 |
 | Odd, high | 48 | 2 | 8 | 2 | 8 |
 
-At odd width, [the pairwise affine bound](../SmallMachineReturnDigits.lean)
+At odd width, [the pairwise affine bound](../lean/SmallMachineReturnDigits.lean)
 gives $Dt\le dH<Dt+2d$. Since $4t=9z+5$, we obtain $H<3D+2$ in the low
 range and $8D\le H<9D+2$ in the high range. The table then forces
 $m\ge3$ and $m\ge4$ respectively. In particular, **at least five
 odd inputs after the first tick** are necessary in the low range and
 six in the high range.
 
-At even width, [the sparse case](../SmallMachineReturnEven.lean) has
+At even width, [the sparse case](../lean/SmallMachineReturnEven.lean) has
 a different conclusion. Suppose there are at most three odd ticks
 in the first $k$. The first two odd positions are 1 and 2. The required
 last one leaves no other odd ticks. Thus $t=2^{k-4}u$ with $u$ odd
@@ -205,10 +205,10 @@ Run from the repository root. The fixed-point note gives separate
 instructions for its search.
 
 ```sh
-python3 -B claude-machines/audit_return_words.py
-c++ -O3 -std=c++17 claude-machines/switch_encounters.cpp -o /tmp/encounters
+python3 -B claude/machines/audit_return_words.py
+c++ -O3 -std=c++17 claude/machines/switch_encounters.cpp -o /tmp/encounters
 /tmp/encounters 5 54 --words 10 > /tmp/words.txt
-python3 -B claude-machines/audit_return_words.py --replay /tmp/words.txt
+python3 -B claude/machines/audit_return_words.py --replay /tmp/words.txt
 /tmp/encounters 55 60 --probe AAAAAAB
 ```
 

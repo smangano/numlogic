@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
+LEAN = ROOT / "lean"
 TARGETS = ["SmallMachineRank" + name for name in
            ("Cone", "HeadCount", "HeadLift", "HeadBuffer", "Heads", "HeadPattern", "HeadRate",
             "HeadDomain", "HeadProduct", "HeadCanonical", "HeadReduction")]
@@ -24,10 +25,10 @@ def check(tmp):
         if mod in built:
             return
         path = tmp / (mod + ".lean")
-        shutil.copyfile(ROOT / path.name, path)
+        shutil.copyfile(LEAN / path.name, path)
         source = path.read_text()
         for dep in re.findall(r"^import ([\w.]+)", source, re.M):
-            if (ROOT / (dep + ".lean")).is_file():
+            if (LEAN / (dep + ".lean")).is_file():
                 build(dep)
         subprocess.run(lean + ["-o", mod + ".olean", path.name], cwd=tmp, env=env, check=True)
         built.add(mod)

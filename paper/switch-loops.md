@@ -40,7 +40,7 @@ according as $L\bmod 4$ is $0,1,2,3$.
 ## The component of zero
 
 Run `./component 3 26` in
-[claude-machines/switch_loops](../claude-machines/switch_loops/component.c).
+[claude/machines/switch_loops](../claude/machines/switch_loops/component.c).
 
 | $k$ | reachable from 0 | can reach 0 | share in the component | vertices on cycles outside |
 |---:|---:|---:|---:|---:|
@@ -53,7 +53,7 @@ Run `./component 3 26` in
 | 25 | 19930668 | all | 0.594 | 0 |
 | 26 | 39761115 | all | 0.593 | 0 |
 
-The [full output](../claude-machines/switch_loops/component_3_26.txt) has
+The [full output](../claude/machines/switch_loops/component_3_26.txt) has
 every width. The four classes modulo 4 have equal counts in the component
 to within a few parts in ten thousand, so no argument from class sizes alone
 can decide the sign of a loop.
@@ -123,10 +123,10 @@ most hold earlier (1011 from 5, 0111 from 8). Together the six loops miss
 only $k\equiv3,17,27,33\pmod{40}$.
 
 Longer words fill most of the rest
-([list](../claude-machines/switch_loops/classes_73080.txt)).
+([list](../claude/machines/switch_loops/classes_73080.txt)).
 Thirty-four words of at most eight pairs, with periods dividing 73080, leave
 153 classes modulo 73080, all with $k\equiv3\pmod{10}$. Dropping the
-restriction on the period, [every width from 5 to 1500](../claude-machines/switch_loops/loops_to_1500.txt)
+restriction on the period, [every width from 5 to 1500](../claude/machines/switch_loops/loops_to_1500.txt)
 has a loop from a word of at most six pairs except 6, 233 and 737, and those
 three have loops from words of seven or eight pairs. I have no finite family
 that provably covers every width.
@@ -172,7 +172,7 @@ with `switch_credit.replay` and ends at 0 with weight $+1$.
 | 29 | 1011 | $-18$ | $+3$ | 16 | 94 |
 
 The control words are in
-[returns_24_29.txt](../claude-machines/switch_loops/returns_24_29.txt).
+[returns_24_29.txt](../claude/machines/switch_loops/returns_24_29.txt).
 These are not shortest returns. Width 30 ran out of memory here.
 
 ## Outward access from zero: what I tried (19:40 UTC onward)
@@ -262,7 +262,7 @@ I have no approach to it beyond the computation.
 ## Reproduce
 
 ```
-cd claude-machines/switch_loops
+cd claude/machines/switch_loops
 gcc -O2 -o component component.c
 ./component 3 26                      # about 40 seconds, 3 GB at k=26
 python3 -B loops.py table 6 1500      # 10 seconds

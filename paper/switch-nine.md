@@ -2,7 +2,7 @@
 
 In the [low pair graph](switch-zero.md) at every width $k\ge5$ there is
 a closed walk of **at most nine pairs** with positive weight. This is
-[proved in Lean](../SmallMachineLoopCover.lean). At every such width except six,
+[proved in Lean](../lean/SmallMachineLoopCover.lean). At every such width except six,
 Lean also verifies at least two thirds of the tick inputs are odd on the
 chosen walk, giving average weight at least $1/3$ per pair.
 An exact computer-assisted lower bound below shows that nine is optimal. The first width needing nine
@@ -38,7 +38,7 @@ to find loops uniformly.
 For a candidate rational start $-b/d$ with $d$ odd, choose $h$ such that
 $hQ\equiv b\pmod d$. At fixed $Q\bmod 2d$ the start
 $x=(hQ-b)/d$ changes by $2h$ when $Q$ rises by $2d$. Each row of the
-[certificate table](../SmallMachineLoopData.lean) uses
+[certificate table](../lean/SmallMachineLoopData.lean) uses
 
 $$Q=Q_0+2d n,\qquad x=x_0+2h n,\qquad n\ge0.$$
 
@@ -46,14 +46,14 @@ For example, at $k\equiv 1\pmod{10}$ the word 1011 works with $h=9$,
 $d=11$ and controls 1, 0 at large widths. Here $2^{10}\equiv1\pmod{11}$
 fixes the required residue of $Q$ modulo 22.
 
-The [Lean checker](../SmallMachineLoopCheck.lean) verifies both coefficients
+The [Lean checker](../lean/SmallMachineLoopCheck.lean) verifies both coefficients
 of the doubled tick equation, including the number of times the tick wraps
 around the modulus. It checks the range, fixed parity and first-tick guard
 for every $n$ by linear inequalities. It also checks the return to the
 starting row and the surplus of odd ticks. Thus the proof uses no assumption
 about which rational candidates ought to work.
 
-The [33 words](../claude-machines/switch_cover.txt) give 39 progressions
+The [33 words](../claude/machines/switch_cover.txt) give 39 progressions
 with periods dividing 360. Their width classes cover all 360 residues.
 Lean verifies this and proves that each eligible $2^k$ at $k\ge27$
 is in the corresponding progression of moduli. Direct witnesses handle
@@ -62,7 +62,7 @@ table records $k-1$ because we factor out a 2 before reducing the exponent.
 
 ## Why eight sometimes fail
 
-This part is a paper argument with [exhaustive integer checks](../claude-machines/switch_tight.py).
+This part is a paper argument with [exhaustive integer checks](../claude/machines/switch_tight.py).
 Every closed walk, including one with repeated vertices, has a parity word.
 At tick $i$ write $p_i=x_i\bmod 2$ and let $a_i$ be its control. Then
 
@@ -105,8 +105,8 @@ order. The lower bound itself uses no minimality assumption.
 Run these from the repository root.
 
 ```sh
-python3 -B claude-machines/audit_cover.py
-python3 -B claude-machines/switch_tight.py --search
+python3 -B claude/machines/audit_cover.py
+python3 -B claude/machines/switch_tight.py --search
 ```
 
 The first reconstructs the Lean data and checks the upper bound and its

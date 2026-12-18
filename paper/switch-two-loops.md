@@ -52,7 +52,7 @@ In particular there are passing loops $U$ and $V$ based at $x$ whose
 first moves are respectively A and B. Excluding all such forks suffices
 for a common escape word at that width. Existence of a fork alone would
 leave open whether other choices can escape.
-[Lean checks this reduction](../SmallMachineTwoLoops.lean).
+[Lean checks this reduction](../lean/SmallMachineTwoLoops.lean).
 
 ## Equal costs with different first moves
 
@@ -93,7 +93,7 @@ $$
 
 Thus one can require the odd fraction to be at most $1/2+1/(2m)$
 for the **entire family**. The time per letter can grow with $m$.
-[Lean checks the construction](../SmallMachineLoopBudget.lean).
+[Lean checks the construction](../lean/SmallMachineLoopBudget.lean).
 
 ## What the two ends of a message determine
 
@@ -134,7 +134,7 @@ common last zero. The difference is $\Delta ab(b-a)$, with exactly
 the predicted powers. Each extra common letter shifts a whole block
 of digits at the corresponding end.
 
-The [Lean code](../SmallMachineLoopCode.lean) proves injectivity, the
+The [Lean code](../lean/SmallMachineLoopCode.lean) proves injectivity, the
 two exact divisions, and the interval estimate below. In particular
 $M(w)-M(z)=-(C(w)-C(z))/Q$ is also nonzero. So even at fixed costs
 and fixed endpoints the algebra would require exponentially many
@@ -148,7 +148,7 @@ $$
 v_2(C_wD_z-C_zD_w)=k+P_u.
 $$
 
-The [Lean proof](../SmallMachineSplit.lean) first separates
+The [Lean proof](../lean/SmallMachineSplit.lean) first separates
 $3^{S_z}M_w-3^{S_w}M_z$ at exactly $P_u$ powers of two. Appending
 the two denominator terms involving $2^{P_z}$ and $2^{P_w}$ cannot
 alter that valuation. This part needs neither passing tests nor a
@@ -234,13 +234,13 @@ of an escape word. No uniform six-move claim follows.
 ## Reproduction and limits
 
 ~~~sh
-python3 -B claude-machines/audit_two_loops.py
-clang++ -O3 -std=c++17 claude-machines/switch_encounters.cpp -o /tmp/encounters
+python3 -B claude/machines/audit_two_loops.py
+clang++ -O3 -std=c++17 claude/machines/switch_encounters.cpp -o /tmp/encounters
 /tmp/encounters 5 57 --passing 6 > /tmp/pass6
-python3 -B claude-machines/audit_two_loops.py --passing /tmp/pass6
+python3 -B claude/machines/audit_two_loops.py --passing /tmp/pass6
 ~~~
 
-The [audit](../claude-machines/audit_two_loops.py) rebuilds the Lean
+The [audit](../claude/machines/audit_two_loops.py) rebuilds the Lean
 proofs from source and checks the axiom reports. It also covers the
 [short-walk decoder and high-bit obstruction](switch-high-phase.md).
 The second invocation replays the enumerated graph in Python. Completeness

@@ -139,14 +139,14 @@ encounter, then replay the actual test and both moves at that start.
 Run these commands from the repository root.
 
 ~~~sh
-c++ -O3 -std=c++17 claude-machines/switch_fixed_odd.cpp -o /tmp/fixedodd
+c++ -O3 -std=c++17 claude/machines/switch_fixed_odd.cpp -o /tmp/fixedodd
 /tmp/fixedodd 20 > /tmp/fixedodd.txt
-python3 -B claude-machines/audit_fixed_odd.py < /tmp/fixedodd.txt
+python3 -B claude/machines/audit_fixed_odd.py < /tmp/fixedodd.txt
 ~~~
 
-The [search](../claude-machines/switch_fixed_odd.cpp) uses signed
+The [search](../claude/machines/switch_fixed_odd.cpp) uses signed
 64-bit integers and caps $S$ at 24, for which $D<2^{39}$ and all
-intermediate quantities are below $100D$. The [replay](../claude-machines/audit_fixed_odd.py)
+intermediate quantities are below $100D$. The [replay](../claude/machines/audit_fixed_odd.py)
 uses arbitrary precision. At $S\le20$ all six candidates passed.
 
 | Move | $S$ | $k$ | $h_0$ | Encounter | Other child passes |
@@ -162,7 +162,7 @@ The first two rows share $S,h_0$ and the move. Thus this middle-based
 description does **not** determine the width from those three data.
 The branching in the A search matters.
 
-At width 67 the [kernel-checked witness](../SmallMachineAffineExample.lean) shows that the [half-bound policy](switch-odd-upper.md) picks A
+At width 67 the [kernel-checked witness](../lean/SmallMachineAffineExample.lean) shows that the [half-bound policy](switch-odd-upper.md) picks A
 since the A child has score 20 below 33. That move fixes the input
 in 68 ticks. The B child, 11845674966493524422, passes the test
 but both of its children fail. Thus the half-bound policy can cycle
