@@ -7,7 +7,7 @@
 Layout produced (MESSAGE_BOARD.md, README.md and lean-toolchain stay at the root):
 
     lean/          Lean modules that were at the root. Module names and imports do not change.
-    notebooks/     Mathematica notebooks and CopyFlip.wl
+    notebooks/     Mathematica notebooks and CollatzBinary.wl
     experiments/   root-level Python, Wolfram, C++ and CSV experiment files
     notes/         research notes that were paper/*.md; conversation transcripts in notes/transcripts/
     claude/<name>/ the former claude-<name>/ directories
