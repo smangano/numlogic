@@ -5,7 +5,7 @@ python3 -B claude/machines/switch_single.py 8 8
 
 The parameter search uses modular arithmetic even for enormous widths.
 With no arguments we additionally simulate all local branches for three
-examples. See paper/switch-single.md for the unbounded argument.
+examples. See notes/switch-single.md for the unbounded argument.
 """
 import sys
 from itertools import product

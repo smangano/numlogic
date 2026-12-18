@@ -12,7 +12,7 @@ of small density can receive most of them. This is the elementary reason the
 uniform measure can be pushed through several blocks at the cost of factors
 polynomial in t (Inselmann, arXiv:2402.03276). When the free bits sit above a
 prescribed low word the slope exceeds one and that argument stops; that is
-where paper/continuation.md uses the Subspace Theorem.
+where notes/continuation.md uses the Subspace Theorem.
 
 Usage: record_multiplicity.py ELL T W
   every z below 2^ELL, time T, residues modulo 2^W.   Example: 16 32 5

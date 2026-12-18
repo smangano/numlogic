@@ -1,4 +1,4 @@
-"""A falsifiable statistic for the middle rung of paper/ranking-entropy.md, section 5.
+"""A falsifiable statistic for the middle rung of notes/ranking-entropy.md, section 5.
 
 Sample n-tick numerical survivors at widths far beyond enumeration and ask
 whether the bits that decide the NEXT ticks are uniform.  If they are, the

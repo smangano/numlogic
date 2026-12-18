@@ -1,5 +1,5 @@
 # invtree.py - backward analysis of the two minimal five-state maps:
-# T (shortcut Collatz) and U (the alternative in paper/small-machine-minimal.md).
+# T (shortcut Collatz) and U (the alternative in notes/small-machine-minimal.md).
 # Odd branch on x = 2u+1: scan u from the low wire with a carry in {2,1,0}, starting at 2.
 #   carry 2: read 0 -> emit 0, carry 1 ; read 1 -> emit 1, carry 2
 #   carry 1: read 0 -> emit 1, carry 0 ; read 1 -> emit 0, carry 2

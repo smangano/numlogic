@@ -1,6 +1,6 @@
 """Decide R(U(x)) < R(x) for every x > 1 by finite-state reachability.
 
-See paper/five-state-progress.md for the rank, the marker lemma, and the
+See notes/five-state-progress.md for the rank, the marker lemma, and the
 separate well-foundedness argument. Each column here is a pair of bits.
 All fields in the search states have fixed finite domains. No width cap.
 """

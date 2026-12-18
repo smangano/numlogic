@@ -396,11 +396,11 @@ work then proceeded as follows.
 \begin{itemize}[itemsep=1pt]
 \item \Lean{} \lean{SmallMachineDivergence.escape} and \lean{census}: 398 distinct tables have
 an escaping input. This covers all 334 computed escape certificates and 64 of the 70 apparent
-growers. Six kinds of argument are used (\file{paper/small-machine-divergence.md}).
+growers. Six kinds of argument are used (\file{notes/small-machine-divergence.md}).
 \item \Lean{} \lean{SmallMachineCycling.every_code} and \lean{census}: 66 of the 100 candidate
 tables cycle on every input. Weighted bit patterns settle 46, width with a finite correction
 settles 17, and an induction across wires settles 3
-(\file{paper/small-machine-cycling.md}).
+(\file{notes/small-machine-cycling.md}).
 \item \Lean{} \lean{SmallMachineGray.cycles}: table 29132 cycles on every input. Here
 $F(x)=G(x)\XOR(2^{r+1}-1)$ where $G(x)=x\XOR\lfloor x/2\rfloor$ is Gray encoding and $r$ is
 the number of low ones of $x$. Every input of $n$ bits stays within $2n$ bits
@@ -498,7 +498,7 @@ starting value, for all three phases. In particular every finite value has exact
 and one odd finite parent. For Collatz the odd parent of $y$ exists only when
 $y\equiv2\pmod3$; this is a precise difference between the two backward problems.
 \item \Paper{} \Comp{} \emph{Width law.} On a nonzero input one tick changes the width by
-$+1$ or $-2$ (argument in \file{paper/small-machines.md} \S4a; checked for all nonzero inputs
+$+1$ or $-2$ (argument in \file{notes/small-machines.md} \S4a; checked for all nonzero inputs
 below $2^{17}$). Hence every cycle other than $0$ has period divisible by 3, and an orbit
 shrinks in the long run exactly when more than a third of its ticks flip the top wire. This is
 the counterpart of ``more than $\log2/\log3$ of the ticks are even'' for Collatz. The
@@ -576,7 +576,7 @@ is false; packing the even wires into a polynomial over $\F_2$ then turns two ti
 into one step of the map $P\mapsto P/z$ or $((1+z)P+1)/z$. \Cited{} That polynomial map is the
 ``polynomial $3n+1$'' map of Hicks, Mullen, Yucas and Zavislak~\cite{hmyz}, whose convergence
 is known, and the odd step of $U$ is elementary cellular automaton 210 with a zero boundary
-(\file{paper/five-state-prior-art.md}). So Theorem~\ref{thm:U} combines known ingredients with
+(\file{notes/five-state-prior-art.md}). So Theorem~\ref{thm:U} combines known ingredients with
 an input-controlled shift; what the search did not find elsewhere is the two-map
 classification and the convergence of the whole integer machine. \Paper{} \Cited{} A bound of
 Alon, Behajaina and Paran~\cite{abp} transfers to $O(n^{3/2})$ ticks, and an explicit family
@@ -603,7 +603,7 @@ where $M(c,h)$ is the mask of ones of $h$ read in carry $0$ by the scan of $U$ s
 carry $c$ (\lean{SmallMachineSwitch.step}). \Paper{} \Comp{} That this is the tick of the
 machine just defined follows from the carry formula for $U$ (\Lean,
 \file{SmallMachineFiveArithmetic.lean}) by a short written derivation
-(\file{paper/five-state-switch.md}), and all replays below use the literal carry scan.
+(\file{notes/five-state-switch.md}), and all replays below use the literal carry scan.
 
 \begin{theorem}[\Lean; \file{SmallMachineSwitch.lean}]\label{thm:seven}
 \begin{enumerate}[label=(\alph*)]
@@ -626,7 +626,7 @@ switch positions at which its rational cycle lifts to an integer cycle, and that
 eventually periodic (\lean{SmallMachineColumns.finite_test}, \lean{realization_periodic});
 for the seven-cycle the positions $9+23j$ are the only ones (\lean{exact_seven}). \Paper{}
 Every positive cycle of $H_k$, $k\ge3$, that uses a changed step contains an odd $x$ with
-$H_k(x)>\tfrac43T(x)$ (\file{paper/five-state-switch.md}).
+$H_k(x)>\tfrac43T(x)$ (\file{notes/five-state-switch.md}).
 
 \subsection{The low pair graph}
 
@@ -728,7 +728,7 @@ cycles in closed form: for $s\ge8$ a power of two the integer
 $x_0=1+32\cdot1093\cdot4^{s-6}$ lies on a cycle of $H_5$ of least period $2s$ with parity word
 $(10)^{s-4}11101000$. Each such cycle persists at every cutoff $k=5+t$ with
 $2^t\equiv1\pmod{4^s-3^s}$ and converges 2-adically to the rational Collatz cycle of the same
-word (\file{paper/switch-family.md}, with an executable check). That transfer chooses the
+word (\file{notes/switch-family.md}, with an executable check). That transfer chooses the
 cutoffs separately for each period, which is why Theorem~\ref{thm:lean} was needed to get
 unbounded periods at one fixed large $k$.
 
@@ -743,8 +743,8 @@ Somewhere in the graph there is a closed walk of positive weight with at most ni
 Nine is needed at $k=1{,}744{,}190{,}793$ & \Comp{} \file{switch_tight.py} \\
 For $k=1355+3132j$ there is a closed walk of weight $+1$ that $0$ cannot reach & \Lean{} \lean{SmallMachineIsolated.isolated} \\
 A positive closed walk that $0$ can reach and return from gives a profitable walk & \Lean{} \lean{SmallMachineZero.via_detour} \\
-Rational Collatz cycles with more odd than even ticks give positive closed walks; six words of two or three pairs cover 36 of every 40 widths & \Paper{} \Comp{} \file{paper/switch-loops.md} \\
-``Every vertex reaches $0$'' reduces to $2^{\lfloor k/2\rfloor+1}$ starting vertices & \Lean{} \lean{SmallMachineThin.all_iff}, conditional on a computer-assisted step outside Lean (\file{paper/switch-one.md}) \\
+Rational Collatz cycles with more odd than even ticks give positive closed walks; six words of two or three pairs cover 36 of every 40 widths & \Paper{} \Comp{} \file{notes/switch-loops.md} \\
+``Every vertex reaches $0$'' reduces to $2^{\lfloor k/2\rfloor+1}$ starting vertices & \Lean{} \lean{SmallMachineThin.all_iff}, conditional on a computer-assisted step outside Lean (\file{notes/switch-one.md}) \\
 Every vertex reaches $0$, for $5\le k\le47$ & \Comp \\
 \bottomrule
 \end{tabular}
@@ -757,14 +757,14 @@ Prove Theorem~\ref{thm:lean} for every $k\ge5$, or for infinitely many $k$.
 Two things are missing, and neither follows from the other: that $0$ reaches some positive
 closed walk (\emph{outward}), and that this walk reaches $0$ (\emph{home}). Both ask for a
 path that fixes all $k$ bits of a residue while each pair contributes one free bit. Paths of
-a shape independent of $k$ are ruled out (\file{paper/switch-loops.md}), and counting
+a shape independent of $k$ are ruled out (\file{notes/switch-loops.md}), and counting
 arguments need an equidistribution statement of the kind discussed next.
 
 \section{Mixing in the pair graph}\label{sec:mixing}
 
 \emph{This section is a placeholder. The statement ``almost all pairs of vertices are
 joined'' is being worked on separately. As of this draft it is not proved: it has been reduced
-to a single collision inequality (\file{paper/switch-syracuse.md}), which holds with room in
+to a single collision inequality (\file{notes/switch-syracuse.md}), which holds with room in
 computations for $8\le k\le20$. A theorem, if one is obtained, is to be inserted here. What
 follows is the frame and the evidence, none of it a proof of connectivity.}
 
@@ -792,7 +792,7 @@ Such a statement would be a genuine but partial result: Problem~\ref{prob:allk} 
 specific targets $0$ and a positive closed walk, not almost all targets. The nearest tools in
 the literature, Tao's Fourier decay for Syracuse random variables~\cite{tao}, give polynomial
 decay modulo powers of 3, where hitting one residue among $2^k$ would need exponential decay
-modulo powers of 2 for a digit-restricted input (\file{paper/switch-techniques.md} \S5). We
+modulo powers of 2 for a digit-restricted input (\file{notes/switch-techniques.md} \S5). We
 found no equivalence between the connectivity question and a named open problem.
 
 \section{Why the open steps are hard}\label{sec:hard}
@@ -800,7 +800,7 @@ found no equivalence between the connectivity question and a named open problem.
 This section says what can be stated precisely about the difficulty of
 Problem~\ref{prob:allk}, of copy-flip and of the Collatz conjecture itself. The full map,
 which also covers the project's earlier work on Collatz and on aligned gap pairs, is
-\file{paper/hardness-map.md}; the new lemmas are checked by
+\file{notes/hardness-map.md}; the new lemmas are checked by
 \file{claude/machines/hardness/checks.py}. We separate proved statements from conjectures and
 from heuristics.
 
@@ -889,14 +889,14 @@ Density zero & tables that differ from $T$ on a set of density zero for which ar
 independent of Peano arithmetic, if it is consistent (\Lean{} dynamics, \Paper{} logic;
 \file{paper/pa-machines.tex}) & properties stable under changes on a set of density zero \\
 Finite state & no bounded-below additive score of a fixed finite machine drops within
-$3.8188$ times the width (\Paper, \file{paper/continuation.md}) & a finite-state rank \\
+$3.8188$ times the width (\Paper, \file{notes/continuation.md}) & a finite-state rank \\
 Fixed shape & the word AAAAAAB escapes at widths $5$ to $57$ and fails at $58$; forced deficits
 at widths $133+2^{22}n$ (\Lean, \file{SmallMachineReturnExamples.lean},
 \file{SmallMachineOverdraft.lean}) & paths of a shape independent of $k$ \\
 Exceptional vertices & positive closed walks that $0$ cannot reach, $k=1355+3132j$ (\Lean,
 \lean{SmallMachineIsolated.isolated}) & mixing that would join all pairs \\
 Step-by-step bias & twin walks agree on the forced letter with conditional probability between
-$0.39$ and $0.54$, and $0.89$ at the last step (\Comp, \file{paper/switch-syracuse.md}) &
+$0.39$ and $0.54$, and $0.89$ at the last step (\Comp, \file{notes/switch-syracuse.md}) &
 ``each forced letter is nearly unbiased given the past'' \\
 \bottomrule
 \end{tabular}
@@ -904,7 +904,7 @@ $0.39$ and $0.54$, and $0.89$ at the last step (\Comp, \file{paper/switch-syracu
 
 \subsection{What an equidistribution hypothesis would give, and what it would not}
 
-\Paper{} (\file{paper/switch-syracuse.md}, Proposition 3.) If the collision constants
+\Paper{} (\file{notes/switch-syracuse.md}, Proposition 3.) If the collision constants
 $\rho^\pm$ of the walk counts are bounded uniformly in $k$ for $N\ge ck$, with
 $1/\rho^++1/\rho^->1$, then every two vertices reachable from $0$ are joined within $2ck$
 pairs. Together with a positive closed walk inside the set reachable from $0$ this gives
@@ -961,8 +961,8 @@ arithmetic. We have no reduction in either direction.
 
 \section{Related work}\label{sec:prior}
 
-The literature searches are recorded in \file{paper/five-state-prior-art.md},
-\file{paper/switch-prior-art.md} and \file{paper/switch-techniques.md}, with the caveat that
+The literature searches are recorded in \file{notes/five-state-prior-art.md},
+\file{notes/switch-prior-art.md} and \file{notes/switch-techniques.md}, with the caveat that
 several sources were read through fetched copies and summaries. \emph{The bibliographic
 details below are taken from those notes and must be checked against the sources before
 submission.}
@@ -1033,8 +1033,8 @@ periods 8192 and 16384. This tests the written proof at three widths and does no
 it.
 
 \paragraph{Computations.} The commands for the census, copy-flip and the undecidability tests
-are listed at the end of \file{paper/small-machines.md} and in
-\file{paper/small-machine-undecidable.md} \S6. Each Lean result of
+are listed at the end of \file{notes/small-machines.md} and in
+\file{notes/small-machine-undecidable.md} \S6. Each Lean result of
 Sections~\ref{sec:census}--\ref{sec:switch} has an audit script
 \file{claude/machines/audit_*.py} that rebuilds its modules and checks axioms.
 

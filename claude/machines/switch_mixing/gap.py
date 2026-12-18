@@ -1,7 +1,7 @@
 """gap.py - spectral data of the low pair graph on the component of 0.
 
 A = adjacency matrix of the pair graph restricted to the vertices 0 can reach (for k <= 26 that is the strongly
-connected component of 0, see paper/switch-loops.md).  The number of closed walks at 0 with N pairs is (A^N)_{00}.
+connected component of 0, see notes/switch-loops.md).  The number of closed walks at 0 with N pairs is (A^N)_{00}.
 Prints the two largest eigenvalue moduli of A and their ratio, the same for the walk that picks a legal control
 uniformly at random, and the tilted top eigenvalue at slopes +-1 (weight w counted as exp(theta*w)).
 

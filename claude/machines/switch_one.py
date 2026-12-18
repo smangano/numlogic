@@ -1,4 +1,4 @@
-"""Check the one-odd-input reduction in paper/switch-one.md.
+"""Check the one-odd-input reduction in notes/switch-one.md.
 
 Run python3 -B claude/machines/switch_one.py. No third-party packages.
 The all-width argument uses outward interval bounds, integer congruences

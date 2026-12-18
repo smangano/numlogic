@@ -1,4 +1,4 @@
-"""Numerical checks of the statements in paper/circuit-certificates.md.
+"""Numerical checks of the statements in notes/circuit-certificates.md.
 
 usage: python3 -B checks.py
 """

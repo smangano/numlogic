@@ -1,7 +1,7 @@
 """Check regular-language divergence certificates for three-state scans.
 
 Run with no arguments for the complete set, or pass selected codes.
-See paper/regular-growth.md for the proof of the product-graph test.
+See notes/regular-growth.md for the proof of the product-graph test.
 """
 import argparse
 from collections import deque

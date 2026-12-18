@@ -3,7 +3,7 @@ import SmallMachinePump
 /-!
 # A period doubles with every extra wire
 
-See `paper/slow-growth-triple.md`. The inductive hypothesis concerns the
+See `notes/slow-growth-triple.md`. The inductive hypothesis concerns the
 time series of states entering a suffix. Odd visit counts make the next
 bit alternate between successive periods. Pairing the two periods passes
 odd counts to the next suffix, so arbitrarily high bits eventually light.

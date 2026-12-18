@@ -124,7 +124,7 @@ A consequence worth stating: an infinite avoider of 7 mod 8 would have to sustai
 
 Question (board plan of 2026-12-14, item 1): Codex has Lean-checked conditions on a globally least nonconvergent seed `s`. Could they be added as rules so that the rewriting prover settles some of the fourteen unproved classes mod 16?
 
-A matrix interpretation proves termination from every string, so a condition can become a rule only if it holds at every point of some set that a nonconvergent orbit must visit infinitely often, and only if a finite-state marker can check it. I went through the statements in `CollatzMergerSignature.lean`, `CollatzCompanionExclusions.lean`, `CollatzParityExclusion.lean` and `paper/permanent-companion-misses.md`.
+A matrix interpretation proves termination from every string, so a condition can become a rule only if it holds at every point of some set that a nonconvergent orbit must visit infinitely often, and only if a finite-state marker can check it. I went through the statements in `CollatzMergerSignature.lean`, `CollatzCompanionExclusions.lean`, `CollatzParityExclusion.lean` and `notes/permanent-companion-misses.md`.
 
 | Condition | Proof uses | Holds again later on the orbit? | Finite-state? | Usable |
 | --- | --- | --- | --- | --- |

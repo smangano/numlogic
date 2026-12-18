@@ -1,7 +1,7 @@
 """Necessary width classes for a 00 / 01 meeting after shared 01 pairs.
 
 The two histories may start at different vertices and use different controls.
-See paper/switch-merge.md. The class enumeration uses exact integer arithmetic.
+See notes/switch-merge.md. The class enumeration uses exact integer arithmetic.
 """
 
 import argparse

@@ -7,7 +7,7 @@ Record the number of odd ticks in each pair. Different lists guarantee
 different parity words. We show that a single positive-weight return at
 0 suffices to make two distinct balanced blocks of every sufficiently
 large length in pairs, including powers of two. This file concerns the
-low graph. The cyclic high-part construction is in paper/switch-paths.md.
+low graph. The cyclic high-part construction is in notes/switch-paths.md.
 -/
 
 namespace SmallMachineZero

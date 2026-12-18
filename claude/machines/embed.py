@@ -1,4 +1,4 @@
-# embed.py - checks for paper/small-machine-undecidable.md
+# embed.py - checks for notes/small-machine-undecidable.md
 #
 # 1. machine(m, alpha, beta) builds the scanning machine F_g of Lemma A for
 #    g(r + m*h) = alpha[r]*h + beta[r], as a table in the convention of show.py

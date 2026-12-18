@@ -1,4 +1,4 @@
-"""Uniform charge for a zero stretch and its next mark. See paper/switch-two-state.md."""
+"""Uniform charge for a zero stretch and its next mark. See notes/switch-two-state.md."""
 from audit_alternative import require
 
 

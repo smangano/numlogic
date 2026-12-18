@@ -7,7 +7,7 @@ import CollatzDigitEnvelope
 
 The low word p has k bits, possibly with zeros at either end. It is
 fixed before the high word z is chosen. The deadline for reading an
-h-bit result is exactly k shortcut ticks. See paper/prefix-control.md.
+h-bit result is exactly k shortcut ticks. See notes/prefix-control.md.
 -/
 
 namespace BooleanMachine

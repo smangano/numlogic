@@ -1,6 +1,6 @@
 """loops.py - positive loops of the low pair graph of the carry switch that follow a rational cycle of shortcut Collatz.
 
-The low pair graph at width k (paper/switch-zero.md): vertices are residues L mod Q = 2^k; for a control a in {0,1},
+The low pair graph at width k (notes/switch-zero.md): vertices are residues L mod Q = 2^k; for a control a in {0,1},
 M = (T(L) + a*Q/2) mod Q and N = T(M) mod Q, with a = 0 forbidden when L is odd and 3L+1 >= 2Q.
 The edge L -> N has weight parity(L) + parity(M) - 1.
 

@@ -1,4 +1,4 @@
-"""Independent replay of the smaller example in paper/low-linear-wait.md, section 7.
+"""Independent replay of the smaller example in notes/low-linear-wait.md, section 7.
 
 Seed x = (2^769 + 3) * 2^4096 - 2 under T (halve, or (3y+1)/2).  Re-derives
 the window of section 4 from the prose and imports nothing from the repository.

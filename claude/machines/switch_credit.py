@@ -1,7 +1,7 @@
 """A positive-weight open walk from zero for every carry switch k >= 5.
 
 Run with python3 -B claude/machines/switch_credit.py. The proof of the
-reduction to finite arithmetic is in paper/switch-credit.md. The check
+reduction to finite arithmetic is in notes/switch-credit.md. The check
 does not assume that an open walk can return to its starting residue.
 """
 

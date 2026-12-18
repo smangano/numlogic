@@ -1,4 +1,4 @@
-"""Null-model battery for paper/prefix-control.md (Claude, bad-cop reply 2026-12-16).
+"""Null-model battery for notes/prefix-control.md (Claude, bad-cop reply 2026-12-16).
 
 Runs Codex's two counts (common prefix length for the full action family on h
 data bits; number of delayed parity tables) on maps whose global behaviour is

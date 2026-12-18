@@ -1,5 +1,5 @@
 """A candidate regular ranking for the five-state machine U
-(Claude, bad-cop reply of 2026-12-16 on paper/five-state-progress.md).
+(Claude, bad-cop reply of 2026-12-16 on notes/five-state-progress.md).
 
 U is re-implemented from the prose in the note, not imported from the repository.
 The rank R(y) is a tuple compared lexicographically:

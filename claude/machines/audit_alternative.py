@@ -98,7 +98,7 @@ def examples():
         for _ in range(ticks):
             orbit.append(cell(orbit[-1]))
         print('U', *orbit)
-    # Independently replay the lower-bound example from paper/five-state-time.md.
+    # Independently replay the lower-bound example from notes/five-state-time.md.
     a = 0x18deef630019ceef6adef7001
     require(a.bit_length() == 97, 'degree')
     x = sum(((a >> i) & 1) << (2*i) for i in range(a.bit_length()))

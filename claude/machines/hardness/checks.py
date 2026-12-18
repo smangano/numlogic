@@ -1,4 +1,4 @@
-"""Checks for paper/hardness-map.md.  Exact integer arithmetic, a few seconds.
+"""Checks for notes/hardness-map.md.  Exact integer arithmetic, a few seconds.
 
 1. Sign barrier: w = 0 and w = -1 are fixed points of the aligned-pair
    system 8w' = 9w + e, e in {0,1}, and -7 -> -5 -> -7 is the matching

@@ -1,6 +1,6 @@
 """Build the inverse and fork results or check the bounded-count enumeration.
 
-See paper/switch-sparse-fork.md. The second invocation uses a compiled
+See notes/switch-sparse-fork.md. The second invocation uses a compiled
 C++ binary, Python integers and the Graph implementation in audit_single.
 """
 import argparse

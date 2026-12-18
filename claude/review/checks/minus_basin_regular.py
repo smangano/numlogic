@@ -1,4 +1,4 @@
-"""Independent sanity test of the density step in paper/low-linear-wait.md.
+"""Independent sanity test of the density step in notes/low-linear-wait.md.
 
 For random complete DFAs reading binary digits units first, look for an
 accepted canonical integer below 2^BITS whose orbit under

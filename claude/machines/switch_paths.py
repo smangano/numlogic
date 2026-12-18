@@ -1,4 +1,4 @@
-"""Check the low-bit witnesses in paper/switch-paths.md and replay integer cycles.
+"""Check the low-bit witnesses in notes/switch-paths.md and replay integer cycles.
 
 Run from the repository root with python3 -B claude/machines/switch_paths.py.
 """

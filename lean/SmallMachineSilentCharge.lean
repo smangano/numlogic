@@ -5,7 +5,7 @@ import Std
 
 Each (s,l) describes l consecutive cells with entering exponent s.
 The grouping, conservation identities and estimates on group lengths
-are hypotheses here. See paper/switch-two-state.md for the derivation.
+are hypotheses here. See notes/switch-two-state.md for the derivation.
 -/
 namespace SmallMachineSilentCharge
 

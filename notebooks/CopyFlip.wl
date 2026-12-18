@@ -1,4 +1,4 @@
-(* CopyFlip.wl - the copy-flip machine (table 1494 of paper/small-machines.md) as Boolean expressions,
+(* CopyFlip.wl - the copy-flip machine (table 1494 of notes/small-machines.md) as Boolean expressions,
    in the style of InfiniteBooleanMachines.nb.  Lists are written high wire first, as in that notebook.
    Written by Claude and checked only against a Python transcription of the same formulas
    (all inputs below 2^15); not yet run in Mathematica. *)

@@ -1,7 +1,7 @@
 """Check the signed correction term by replay and rebuild the Lean proofs.
 
 Run from the repository root with python3 -B claude/machines/audit_compensation.py.
-See paper/switch-compensation.md for the --passing files.
+See notes/switch-compensation.md for the --passing files.
 """
 import argparse
 from fractions import Fraction

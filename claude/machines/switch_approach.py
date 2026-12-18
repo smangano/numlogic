@@ -1,4 +1,4 @@
-"""Find and replay routes to the positive loop of paper/switch-approach.md."""
+"""Find and replay routes to the positive loop of notes/switch-approach.md."""
 
 from switch_paths import shortcut
 from switch_zero import blocks, replay, walk

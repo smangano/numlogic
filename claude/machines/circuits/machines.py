@@ -3,7 +3,7 @@
 T   shortcut Collatz
 G   packed Gray map (polynomial Collatz over F_2)
 U   the alternative five-state machine
-H2  U slowed by a one-bit phase counter (H_d of paper/induction-cutoff.md, d = 2)
+H2  U slowed by a one-bit phase counter (H_d of notes/induction-cutoff.md, d = 2)
 CF  copy-flip, table 1494
 """
 

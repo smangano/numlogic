@@ -1,4 +1,4 @@
-"""Independent re-count for paper/recoding-cost.md (Claude, bad-cop reply 2026-12-16).
+"""Independent re-count for notes/recoding-cost.md (Claude, bad-cop reply 2026-12-16).
 
 Builds the two width-n translators from T_{a,c} to T_{b,d} from parity words
 (not from Codex's recursive table) and counts distinct residual tables after

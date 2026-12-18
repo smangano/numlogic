@@ -38,7 +38,7 @@ print("replayed", ok, "certificates, widths", rows[0][0], "to", rows[-1][0])
 
 # Widths 48 and 49, from SmallMachineSharedLoop.lean: entry 4 of its `sample` table gives a path from 0 to the
 # two-pair loop at (9Q-38)/11 and a path back, at Q = 2^48.  The width-49 walk is obtained by the pairing of
-# paper/switch-shared.md (control b = a xor the wrap bit of the middle) and then replayed from scratch.
+# notes/switch-shared.md (control b = a xor the wrap bit of the middle) and then replayed from scratch.
 src2 = (Path(__file__).resolve().parents[3] / "lean" / "SmallMachineSharedLoop.lean").read_text()
 rows2 = dict(re.findall(r"\|\s*(\d+)\s*=>\s*⟨(.*?)⟩", src2))
 into, u, back, v = eval("[" + rows2["4"] + "]")

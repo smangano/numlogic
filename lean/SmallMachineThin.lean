@@ -4,7 +4,7 @@ import SmallMachineHome
 # From the one-bit estimate to a smaller home test
 
 The input to this theorem, One, is the conclusion of the separate
-computer-assisted argument in paper/switch-one.md. It is an explicit
+computer-assisted argument in notes/switch-one.md. It is an explicit
 hypothesis. No finite computation outside Lean is treated as an axiom.
 -/
 namespace SmallMachineThin

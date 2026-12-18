@@ -11,7 +11,7 @@ positive loop at width k.  Everything is checked here by exact replay from 0.
   python3 -B outward.py small KMAX N         every loadable n/D with |n| <= N*D, D = v*3^a for small v: orbit and good widths
   python3 -B outward.py show NUM DEN K       replay one candidate at one width and print the control word
 
-Outcome (15 December 2026): no candidate gives a path at any width tested.  See paper/switch-loops.md.
+Outcome (15 December 2026): no candidate gives a path at any width tested.  See notes/switch-loops.md.
 """
 import sys, itertools, math
 from fractions import Fraction

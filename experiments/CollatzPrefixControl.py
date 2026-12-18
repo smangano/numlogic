@@ -1,4 +1,4 @@
-"""Reproduce the finite checks for paper/prefix-control.md with Python 3.9+."""
+"""Reproduce the finite checks for notes/prefix-control.md with Python 3.9+."""
 
 from random import Random
 

@@ -1,6 +1,6 @@
 """Check the two-return and high-column theorems, or replay the finite graphs.
 
-Run from the repository root. See paper/switch-two-loops.md.
+Run from the repository root. See notes/switch-two-loops.md.
 """
 import argparse
 from collections import defaultdict

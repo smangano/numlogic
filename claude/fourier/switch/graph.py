@@ -1,4 +1,4 @@
-"""Low-residue pair graph of the carry switch (paper/switch-zero.md).
+"""Low-residue pair graph of the carry switch (notes/switch-zero.md).
 Node L mod Q = 2^k, control a in {0,1}:  M = (T(L) + a*Q/2) mod Q,  N = T(M) mod Q,
 with a = 1 forced when L is odd and 3L+1 >= 2Q.  Weight = parity(L) + parity(M) - 1."""
 import numpy as np

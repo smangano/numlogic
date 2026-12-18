@@ -1,4 +1,4 @@
-"""census.py - the F = 0 states of the low pair graph and the rule that keeps F = 0 (paper/switch-one.md).
+"""census.py - the F = 0 states of the low pair graph and the rule that keeps F = 0 (notes/switch-one.md).
 
 F = 0 at even width k = 2r: parities P_0, P_2, ..., P_{2r-2} of the ordinary shortcut Collatz orbit are 0.
 F = 0 at odd width k = 2r+1: the entrance is not forced and P_1, P_3, ..., P_{2r-1} are 0.

@@ -1,5 +1,5 @@
-"""Independent check of two displayed facts in paper/ranking-entropy.md and
-paper/ranking-markers.md.  Imports nothing from the repository.
+"""Independent check of two displayed facts in notes/ranking-entropy.md and
+notes/ranking-markers.md.  Imports nothing from the repository.
 
 1. Section 4 of ranking-entropy.md, "The last ticks": with 3^p = 1 + 2^K z,
    z odd, and y = T^(N+j) x, T^N x = v0 + 3^p (H + 2^K c), the residue

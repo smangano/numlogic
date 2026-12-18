@@ -5,7 +5,7 @@ at tick t = same T^t value and same number of odd ticks for all members.
 For A = 2^t + a with a < 2^t and a = 0 mod 2^k no member wraps past 2^t, so
 agreement is a property of a alone and holds for every higher extension.
 Compared with the claimed upper bound exp(-k^2 / (2 (t - k))) of
-paper/early-block-mergers.md.  Imports nothing from the repository.
+notes/early-block-mergers.md.  Imports nothing from the repository.
 """
 import numpy as np
 from math import exp, log

@@ -172,7 +172,7 @@ readings, the input reaches 1 by tick $30n+81$. The wire proof in
 
 \bottom{\markit{Lean.} The notebook
 \git{InfiniteBooleanMachines.nb}{\texttt{InfiniteBooleanMachines.nb}} and the
-\git{paper/boolean-machines.md}{wire proof guide} give the circuits.
+\git{notes/boolean-machines.md}{wire proof guide} give the circuits.
 \src{BooleanCollatz} identifies the nested adders with the three-state rule.}
 
 \pg{02}{Exact states}{When the input runs out}
@@ -570,7 +570,7 @@ Among the 1,024 starts $2^{43}(z+1)-1$ with $0\le z<1024$, exactly
 639 fall below their original value by tick 172.
 
 \bottom{\markit{Lean and computation.} \src{CollatzVisitBudget} proves the
-test and equivalence. The \git{paper/continuation.md}{finite check} gives the
+test and equivalence. The \git{notes/continuation.md}{finite check} gives the
 distinct comparison with the initial seed.}
 
 \pg{05}{A restricted family}{Five rows of carries}
@@ -1176,11 +1176,11 @@ alternate forever. In phase 0 score $w$ by $\nu_2(17w+8)$, and in
 phase 1 by $\nu_2(17w+9)$. The three arguments are $960,1080,1215$,
 with scores $6,3,0$. Each legal update multiplies the argument by
 $9/8$, so the score drops by three. The project gives a
-\git{paper/periodic-matrix-certificates.md}{matrix construction for every
+\git{notes/periodic-matrix-certificates.md}{matrix construction for every
 prescribed periodic label pattern}. Its choice of phase depends on
 knowing the pattern in advance. The unrestricted pair problem remains open.
 
-\bottom{The \git{paper/finite-state-ranks.md}{companion note on finite-state scores}
+\bottom{The \git{notes/finite-state-ranks.md}{companion note on finite-state scores}
 includes an elementary proof for $C<1/2$. In that shorter range the argument
 can use disjoint low and high portions of the product directly.}
 
@@ -1231,7 +1231,7 @@ For any finite input range and time horizon, a width can be chosen
 that matches all those trajectories, changes an arbitrarily small
 fraction of residue classes and still admits a five-cycle.
 
-\bottom{\markit{Sources.} Claude's \git{paper/boolean-exhaustion.md}{experiments}
+\bottom{\markit{Sources.} Claude's \git{notes/boolean-exhaustion.md}{experiments}
 and \git{claude/boolean/cover.c}{case counter} give the measurements.
 \src{CollatzNaturalApprox} proves the statements about nearby maps.}
 
@@ -1264,8 +1264,8 @@ $19\,682+19\,683u$. For $u=0$ a neighbouring path joins it in four ticks.
 The two paths use the same number of odd steps. This is useful when
 one path has a known route to 1. It does not transfer that route to
 every other member of the class. Our
-\git{paper/fast-entry-residue-classes.md}{inverse-tree study} and
-\git{paper/growing-companion-mergers.md}{growing sets of comparisons}
+\git{notes/fast-entry-residue-classes.md}{inverse-tree study} and
+\git{notes/growing-companion-mergers.md}{growing sets of comparisons}
 make explicit which fractions are sampled and which results depend
 on outside estimates. Neither is needed for Theorems 1--6.
 

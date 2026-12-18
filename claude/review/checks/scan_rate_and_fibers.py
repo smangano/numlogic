@@ -1,4 +1,4 @@
-"""Three measurements for the lookahead-budget section of paper/ranking-entropy.md.
+"""Three measurements for the lookahead-budget section of notes/ranking-entropy.md.
 
 A_n(K) = number of n-bit x > 1 with T^j x >= x for all 1 <= j <= K (plus map).
 

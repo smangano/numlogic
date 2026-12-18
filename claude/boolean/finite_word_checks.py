@@ -1,4 +1,4 @@
-"""Small exact checks behind Section 2 of paper/boolean-exhaustion.md.
+"""Small exact checks behind Section 2 of notes/boolean-exhaustion.md.
 
 1. The two ends of the exhaustion window. A block of s lit wires holds
    3^s - 1 at the tick that reads its top wire. Two lit wires 2s apart
