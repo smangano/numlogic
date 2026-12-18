@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite Numlogic if you use the project. For a specific paper or software release, see the Zenodo records in the README."
+title: "Numlogic"
+type: software
+authors:
+  - family-names: Mangano
+    given-names: "Salvatore R."
+repository-code: "https://github.com/smangano/numlogic"
+doi: "10.5281/zenodo.25330077"

@@ -4,9 +4,15 @@ Research on the binary structure of Collatz iteration. The Mathematica notebooks
 
 ## License
 
-This repository’s original work is dedicated to the public domain under [CC0 1.0 Universal](LICENSE). You may reuse, modify and share it, including commercially. Third-party materials retain their own terms.
+New original contributions and revisions after [commit `3cbc766`](https://github.com/smangano/numlogic/tree/3cbc766a9e5ad82418b64be818c4d8bfc2c27931) are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE) unless otherwise stated. When sharing covered material, credit the authors, link to the [license](https://creativecommons.org/licenses/by/4.0/) and source, retain the supplied notices, and indicate any changes.
 
-CC0 does not require attribution. If you build on this research, citations to the relevant [publication or software archive](#publications) are appreciated.
+Material already released under [CC0 1.0 Universal](https://github.com/smangano/numlogic/blob/3cbc766a9e5ad82418b64be818c4d8bfc2c27931/LICENSE) remains available under CC0, including unchanged material in later versions. Third-party materials retain their own terms.
+
+## How to cite
+
+For research use, please cite the [paper or software version](#publications) you used. This citation request is separate from the license terms.
+
+To cite the project as a whole, select **Cite this repository** on GitHub or use the [citation metadata](CITATION.cff) for Salvatore R. Mangano, *Numlogic*, [Zenodo](https://doi.org/10.5281/zenodo.25330077).
 
 ## Publications
 
