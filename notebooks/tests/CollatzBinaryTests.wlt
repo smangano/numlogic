@@ -57,6 +57,7 @@ VerificationTest[First /@ transitionRules[3], xk[3, 0, -1], TestID -> "transitio
 VerificationTest[Table[valueOf[truthTableLogic2[Plus, 3, 4] /. Thread[Join[xk[2, 0, -1], Table[Subscript[y, i], {i, 2, 0, -1}]] -> Join[bitsOf[a, 3], bitsOf[b, 3]]]] == a + b, {a, 0, 7}, {b, 0, 7}] // Flatten // Union, {True}, TestID -> "truthTableLogic2"]
 
 (* iteration *)
+VerificationTest[Union@Flatten@Table[eval[Nest[collatzTMetaFunc, xk[6, 0, -1], m], n] == Nest[collatzT, n, m], {m, 0, 10}, {n, 0, 127}], {True}, TestID -> "logical-iteration-7-bits"]
 VerificationTest[Union@Flatten@Table[eval[Nest[collatzTMetaFunc, xk[4, 0, -1], m], n] == Nest[collatzT, n, m], {m, 0, 6}, {n, 0, 31}], {True}, TestID -> "logical-iteration"]
 VerificationTest[Table[collatzProof[k, 200], {k, 2, 6}],
   Table[AnyTrue[Range[0, 200], Function[m, Max[Nest[collatzT, Range[0, 2^k - 1], m]] < 2^(k - 1)]], {k, 2, 6}], TestID -> "collatzProof"]
@@ -70,6 +71,7 @@ VerificationTest[Union@Table[valueOf[addOne[bitsOf[n, 6]]] == n + 1, {n, 0, 63}]
 VerificationTest[Union@Flatten@Table[valueOf[fullAddVec[bitsOf[a, 4], bitsOf[b, 5]]] == a + b, {a, 0, 15}, {b, 0, 31}], {True}, TestID -> "fullAddVec"]
 VerificationTest[Union@Table[valueOf[leftOddRightEven[bitsOf[n, 5]]] == If[OddQ[n], 2 n, n/2], {n, 0, 31}], {True}, TestID -> "leftOddRightEven"]
 VerificationTest[Union@Table[valueOf[collatzAdderLogic[bitsOf[n, 8]]] == collatzT[n], {n, 0, 255}], {True}, TestID -> "collatzAdderLogic-numeric"]
+VerificationTest[{leftOddRightEven[leftOddRightEven[{True, True, True}]], Length[leftOddRightEven[xk[2, 0, -1]]]}, {{True, True, True}, 4}, TestID -> "leftOddRightEven-strip"]
 VerificationTest[copyFlip[{True, False, True, True}], {True, True, True, False, False}, TestID -> "copyFlip"]
 VerificationTest[valueOf /@ NestList[copyFlip, bitsOf[11, 4], 3], {11, 28, 58, 11}, TestID -> "copyFlip-cycle"]
 

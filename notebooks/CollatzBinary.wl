@@ -101,7 +101,7 @@ shiftRight::usage = "shiftRight[list] drops the low bit.";
 shiftLeft::usage = "shiftLeft[list] appends a False low bit.";
 normOr::usage = "normOr[a, b] ORs two bit lists after padding the shorter with False on the left.";
 addOne::usage = "addOne[list] is the add-one machine fullAddVec[list, {True}].";
-leftOddRightEven::usage = "leftOddRightEven[list] shifts left when the low bit is True and right when it is False.";
+leftOddRightEven::usage = "leftOddRightEven[list] shifts left when the low bit is True and right when it is False. Leading False wires are dropped.";
 collatzAdderLogic::usage = "collatzAdderLogic[list] computes collatzT on a bit list with three additions and a shift, selected by the low bit. On xk[k-1, 0, -1] it is equivalent to collatzTLogic[k].";
 copyFlip::usage = "copyFlip[list] is the copy-flip machine (table 1494 of notes/small-machines.md). An n-wire input gives n+1 output wires.";
 
@@ -370,7 +370,8 @@ normOr[a_List, b_List] := With[{l = Max[Length[a], Length[b]]},
 addOne[l_List] := fullAddVec[l, {True}]
 
 leftOddRightEven[l_List] := With[{low = Last[l]},
-  BooleanConvert /@ normOr[(low && #) & /@ shiftLeft[l], (! low && #) & /@ shiftRight[l]]]
+  (BooleanConvert /@ normOr[(low && #) & /@ shiftLeft[l], (! low && #) & /@ shiftRight[l]]) /.
+   {Longest[False ...], a___} :> {a}]
 
 collatzAdderLogic[a_List] := With[{low = Last[a]},
   Take[

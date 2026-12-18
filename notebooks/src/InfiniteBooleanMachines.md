@@ -88,7 +88,7 @@ leftOddRightEven[leftOddRightEven[{True, True, False}]]
 
 Again what can we prove about this machine under iteration on all inputs? Can we prove it is an infinite collection of 2 cycles?
 
-Note on this section. The original definition ANDed the low bit with a whole list, which Mathematica evaluates only when the low bit is True or False, so the symbolic example stayed unevaluated. leftOddRightEven selects wire by wire and gives the same results on the three concrete examples. The second and third now keep their leading False wire.
+Note on this section. The original definition ANDed the low bit with a whole list, which Mathematica evaluates only when the low bit is True or False, so the symbolic example stayed unevaluated. leftOddRightEven selects wire by wire, drops leading False wires, and gives the same results on the three concrete examples.
 
 ## Collatz
 
@@ -136,7 +136,7 @@ A proof of the recurrence for every width would have to show that the carry chai
 fullAddVec[{x2, x1, x0}, {y2, y1, y0}] // Column
 ```
 
-The size of the sum formulas grows quickly with the wire position because the carry depends on everything below it.
+The sizes of the four output formulas of a three-wire adder, high wire first. Each carry depends on everything below it, so the upper wires carry the large formulas.
 
 ```wl
 LeafCount /@ fullAddVec[fromSymbols[{x5, x4, x3}], fromSymbols[{x2, x1, x0}]]

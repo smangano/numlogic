@@ -158,4 +158,4 @@ guess[n_] := With[{u = Floor[2^(n - 1)/3] + 1}, {Floor[u/2], Floor[u/3], Floor[u
 Table[{n, Table[Length[bucketTransitions[n, 3, c]], {c, 3}] - guess[n]}, {n, 3, 16}] // Transpose // Grid
 ```
 
-A zero column means the guess is exact at that bucket. The differences show which of the three guesses hold and where the others drift.
+Each entry is count minus guess for the three columns. The first guess is exact at every bucket tested, and the then-down counts 1, 1, 3, 5, 11, 21, 43 are the Jacobsthal numbers J(n-2). The second and third guesses are each off by one at two buckets in every six (5 and 6, then 11 and 12), so they are approximations and not closed forms.

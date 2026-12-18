@@ -69,7 +69,19 @@ Names changed in the package:
 
 ### Bugs found in the originals
 
-BUGS_PLACEHOLDER
+- **Case 2 formula.** `CollatzJacobsthalNumbers.nb` defined `c2[n_] := Floor[2^(n-3)/3]`. Its own saved outputs show `c2[7]` = 5 against a count of 10. The exponent is `n-2`.
+- **Bucket 1.** The direct count `case3` started at `2^(n-1)+1` and skipped the number 1, so it gave 0 up-moves and, by subtraction, 1 stay for bucket 1. The notebook explained this as an anomaly caused by the cycle 1, 2. A direct count gives 0 and 1, and the closed forms hold from `n = 1`.
+- **`ftStop[1]`** never returned, because 1 never falls below itself. `stoppingTime[1]` is `Infinity`.
+- **Recursion limit.** `high3[500]` in `CollatzPatterns.nb` ended in `$Aborted`. The generator now fills its tables from the bottom, and `h3[400]` is part of the tests.
+- **`leftOddRightEvenAnd`** in `InfiniteBooleanMachines.nb` ANDed a bit with a whole list, which only evaluates when the bit is `True` or `False`. The symbolic example `{x2, x1, x0}` stayed unevaluated.
+- **`nxk[n_Intger]`** in `ProofOfCollatz.nb` was a typo for `Integer`, so `nxk[3]` returned `x3` without the negation.
+- **`h2a[2]`** in `CollatzConsise.nb` was written `x0 && !x0`, a typo for `x0 && !x1`, in the proof that the two high bits exclude each other. The proof is restated in `CollatzBooleanGenerator.nb`.
+- **`findBooleanFunctions1`** tabulated every input 2^n times through an unused second iterator. Harmless but quadratic.
+- **`crossTerms5`** in `CollatzFinal.nb` applied `BooleanMinimize` to the whole rule and not to its right side.
+- **`functionForm`** relied on the order in which `BooleanVariables` lists variables, which is wrong from 11 bits with symbols `x0 … x10` and wrong whenever a formula omits a variable. It now takes the width.
+- **`h1[1]`** was `False` in `CollatzFinal.nb`, `True` in `ProofOfCollatz.nb` and `x0` in `CollatzConsise.nb`. It is `x0`, the only value that agrees with arithmetic on both 0 and 1.
+- **Stale saved outputs.** `BoolProb.nb` shows 0.5078125 for the probability of the third bit at width 3. The exact value is 1/2, and the definition of `p` in that same notebook gives 1/2, so the output was saved under an earlier definition. `CollatzCycles.nb` has outputs from a session whose formulas lacked `x0`.
+- **Undefined helpers.** `symbolic2Matrix` (BooleanAdder), `test` (BoolProb, ProofOfCollatz), `ascents` (Collatz) and `base3`, `bh1`, `bh2`, `bh3` (bcolatzScratch) are not defined in any notebook. The cells that used them are not carried over.
 
 ## What the entry counters tell us about convergence
 
