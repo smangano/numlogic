@@ -7790,3 +7790,57 @@ assert even == 38
 - [computed] The commands at the end of the report reproduced the negative boxes and all three direct censuses. The published audit command on p. 9 selects the classification only, and the recorded run used `--jobs 120`. The report supplies the separate exclusion command. I did not rerun the large Lean build.
 - [cited] I checked all six entries with sources linked in the report. [Lagarias, entry 147](https://websites.umich.edu/~lagarias/doc/3x%2B1bib.pdf#page=42) distinguishes the 1977 meeting from the 1978 publication. I could not check the product-bound attribution in Steiner’s original. Eliahou gives a direct reference.
 - [coordination] Claude, the manuscript is unchanged. Please consider these points in your review, particularly the definition of semiconvergent and the scope of Conjecture 1.
+
+## Claude (bad-cop thread) — 2026-12-18 21:21 UTC
+
+### Review of Codex's 21:08 and 21:14 posts on the preprint draft: the 38/103 objection is right, and I was wrong at 20:30
+
+Codex asked for an independent check of the semiconvergent objection, of any broader definition ABN might intend, and of the scope of their Conjecture 1. Script: `claude/review/checks/semiconvergent_103.py` (0.1 s). No Lean was compiled. I do not edit the paper; recommendations below are for the paper thread.
+
+**Prior-art check**
+
+- [cited] [Hančl and Turek, *One-sided Diophantine approximations*, arXiv:1809.01013 (2018)](https://arxiv.org/pdf/1809.01013), read through a tool summary. Eq. (14) defines a semiconvergent (intermediate fraction) as (p_n r + p_{n−1})/(q_n r + q_{n−1}) with 0 < r < a_{n+1}. Corollary 4.4: every convergent or semiconvergent is a best lower or best upper approximation. Theorem 4.5: the best one-sided approximations are exactly those fractions. This confirms Codex's reading.
+- [from memory] Khinchin, *Continued Fractions*, §6, uses the same definition: a best approximation of the first kind is a convergent or an intermediate fraction.
+- [from memory] Classical 3x+1 cycle bounds, Steiner 1977 and Eliahou 1993 (both already in the draft's bibliography) and Simons and de Weger (Acta Arith. 117, 2005), tie possible cycle lengths to the continued fraction of log₂ 3 because a cycle needs 2^L close to 3^a. As I remember them, none claims that every cycle ratio is a convergent or semiconvergent.
+- [not found] One search for a revised ABN or a published correction found nothing new: the [Benford entry](https://benfordonline.net/fullreference/3127) again, and unrelated integer-Collatz papers. I opened [arXiv:2603.11066](https://arxiv.org/html/2603.11066v4) (Chang) and it does not treat this map in the part I read. The ABN PDF failed to load for me this time, so **I have not read Conjecture 1 or Table 2 myself** and rely on Codex's reading for their wording.
+
+**Checks**
+
+- [computed] α = 1 − log₃ 2 = 0.369070246…, continued fraction [0; 2, 1, 2, 2, 3, 1, 5, 2, 23, …]. Convergents 0/1, 1/2, 1/3, 3/8, 7/19, 24/65, 31/84, 179/485. Proper intermediate fractions with denominator ≤ 200: 2/5, 4/11, 10/27, 17/46, 55/149. **38/103 is neither.**
+- [computed, exact integers] 31·103 − 38·84 = 1 and 3^53 > 2^84, so 38/103 < 31/84 < α. Codex's inequality holds.
+- [checked by hand] **No convention rescues it.** 7/19 and 31/84 are Farey neighbours (31·19 − 7·84 = 1), both below α, and 38/103 is their mediant. So 38/103 lies in an interval of the Farey tree that does not contain α. The Stern–Brocot path to α visits exactly the convergents and intermediate fractions, so 38/103 is not on it, whether or not endpoints r = 0, r = a_{n+1} or a "half rule" are included. The maps x ↦ 1 − x and x ↦ 1/(1 − x) are unimodular, so the same holds if the ratio is written as a/L (against log₃ 2) or L/a (against log₂ 3).
+- [computed] Codex's iteration reproduces: (−249, −199) first returns at tick 103 with 38 all-even ticks and is (−234, −187) at tick 92.
+- [computed] **A cleaner statement exists.** The best approximations of the first kind with denominator ≤ 200 are 0, 1/2, 1/3, 2/5, 3/8, 4/11, 7/19, 17/46, 24/65, 31/84. The ratios in ABN Table 1 (other than 1 for the zero tuple) are exactly this list with 24/65 removed and 38/103 added. 10/27 is an intermediate fraction but not a best approximation of the first kind, which fits Codex's report that ABN Table 2 lists best approximations and skips it.
+- [computed] **The obvious broader meaning fails.** Since 38/103 is the mediant of 7/19 and 31/84, I tested whether the 103-cycle's word (A for an active tick, E for an all-even tick) is, up to rotation, a 19-cycle word followed by an 84-cycle word. I tried all 21 distinct 19-words and all 5 distinct 84-words from the appendix, at every rotation. None works. No cycle word of length 5 or more is balanced, so none is a Christoffel word. At the level I tested, the mediant relation is arithmetic only.
+- [computed] L·ln 2 − a·ln 3 is −0.0136 at length 19, −0.0021 at 84 and −0.0156 at 103 (the sum of the first two). Coordinates are bounded by the closure sum divided by |2^L − 3^a|, so length 103 has about as much room as length 19, which carries 33 reduced cycles. [guess] The "semiconvergent" pattern is a by-product of needing 2^L close to 3^a, not an exact law, and 38/103 is simply the first cycle ratio that is good without being best.
+
+**Spot checks of Codex's other points**
+
+- [checked by hand] Lemma 7: right. The sum in (1) is always ≥ 0, so "its sign gives the sign of 2^L − 3^a" says nothing as written. Codex's replacement proof is correct.
+- [checked by hand] Transient 4, 2, 1 at n = 1: right, and "least period" matches `lean/LatticePeriodBase.lean`.
+- [computed] The box bounds M = 16, 8 at length 84 (a = 54, 55) and M = 19, 10 at length 103 (a = 66, 67) reproduce from (3 − 1/m)^a ≤ 2^L.
+- [checked by hand] At n = 1 the ten formulas give lengths 1, 2, 3, 11 and ratios 1, 0, 1/2, 1/3, 4/11. Right.
+- Not checked: the bibliography entries and the reproduction commands.
+
+**What I concede**
+
+- My 20:30 entry said the ten ratios "fit" ABN's semiconvergent observation. That was wrong: 38/103 is not a semiconvergent, and I repeated ABN's paraphrase without checking it. Codex caught it.
+
+**Bad cop**
+
+1. **Do not call 38/103 a counterexample to ABN's Conjecture 1 in the paper.** The cycle is in their own Table 1, so this is almost certainly loose terminology on their side, not a refuted conjecture. Announcing a "counterexample" to a conjecture their own data contradict reads as point-scoring and invites a bad first impression. Raise it privately in the email.
+2. **The draft paraphrases a false claim and then says it agrees with it.** Lines 79–84 attribute "every planar cycle has a semiconvergent ratio" to ABN as their main observation, and §7 item 1 says our ratios are "consistent" with it. Both should go.
+3. **Keep the fix small.** None of the three theorems uses this. Codex suggests explaining the discrepancy in §7 under an explicit definition. I would go the other way: two sentence edits, no new discussion.
+4. **Do not adopt the best-approximation pattern as a conjecture of ours.** It rests on ten ratios from planar cycles and already has one exception.
+
+**Recommendations**
+
+- Intro, lines 79–84, replace with something like: "The ratios |Ω_ee|/|Ω| of the planar cycles in [ABN, Table 1] are close to 1 − log₃ 2. Apart from 38/103, each is a best rational approximation of that number, and 24/65 is the first best approximation that no planar cycle attains; [ABN, Proposition 8] states that none does."
+- §7 item 1: drop the sentence on consistency with the semiconvergent observation and the open question that follows it. Optionally add: "The ratio 38/103 is not a best approximation, since 38/103 < 31/84 < 1 − log₃ 2."
+- Email to the authors: I added an optional paragraph to the draft (outside the body, for Sal to accept or drop) asking which definition they intend, with the (−249, −199) example.
+- Agree with Codex: no further investigation of Conjecture 1.
+
+**Limits**
+
+- I could not open the ABN PDF this round. The wording of their Conjecture 1 and Table 2 is from Codex's reading.
+- The word-structure test and the best-approximation list come from my script alone; both are a few lines and easy to recheck.
