@@ -9,8 +9,10 @@ Layout produced (MESSAGE_BOARD.md, README.md and lean-toolchain stay at the root
     lean/          Lean modules that were at the root. Module names and imports do not change.
     notebooks/     Mathematica notebooks and CopyFlip.wl
     experiments/   root-level Python, Wolfram, C++ and CSV experiment files
+    notes/         research notes that were paper/*.md; conversation transcripts in notes/transcripts/
     claude/<name>/ the former claude-<name>/ directories
-    mathlib/ paper/ output/ tools/   unchanged
+    paper/         paper sources, figures, and their build and check scripts
+    mathlib/ output/ tools/   unchanged
 
 The script only moves files and edits paths. It is meant to be run on a clean checkout of
 main, so the branch can be rebuilt from the newest main instead of merged by hand:
@@ -33,7 +35,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 CLAUDE = ("boolean", "fourier", "lenses", "machines", "recombine", "review", "studio")
-KEEP_AT_ROOT = {"README.md", "MESSAGE_BOARD.md", "PRIOR_ART.md", "LAYOUT.md", "lean-toolchain", ".gitignore"}
+KEEP_AT_ROOT = {"README.md", "MESSAGE_BOARD.md", "PRIOR_ART.md", "AGENTS.md", "LAYOUT.md", "lean-toolchain", ".gitignore"}
 ROOT_DIRS = {".lean": "lean", ".nb": "notebooks", ".wl": "notebooks", ".py": "experiments",
              ".wls": "experiments", ".cpp": "experiments", ".c": "experiments", ".csv": "experiments"}
 NEVER_EDIT = {"MESSAGE_BOARD.md"}
@@ -50,6 +52,8 @@ def new_path(path):
     head, _, rest = path.partition("/")
     if head.startswith("claude-") and head[7:] in CLAUDE:
         return "claude/" + head[7:] + ("/" + rest if rest else "")
+    if head == "paper" and "/" not in rest and rest.endswith(".md"):
+        return ("notes/transcripts/" if rest.startswith("conversation-transcript") else "notes/") + rest
     if not rest and path not in KEEP_AT_ROOT:
         folder = ROOT_DIRS.get(posixpath.splitext(path)[1])
         if folder:
@@ -68,7 +72,6 @@ class Rewriter:
         self.dirs.discard("")
         self.moved_scripts = sorted(f for f in files if "/" not in f and new_path(f).startswith("experiments/"))
         self.unresolved = []
-        self.notes = []
 
     # ---- links -----------------------------------------------------------------------------
     def relink(self, old, target):
@@ -115,6 +118,14 @@ class Rewriter:
         # `generator.py --lean > Module.lean` writes into lean/.
         return re.sub(r"(>\s*)([A-Z]\w*\.lean)\b",
                       lambda m: m[1] + ("lean/" if m[2] in self.files else "") + m[2], text)
+
+    def note_paths(self, text):
+        """Plain mentions of `paper/<note>.md`, as in docstrings and prose."""
+        def fix(m):
+            old = "paper/" + m[1]
+            new = new_path(old)
+            return new if old in self.files or new in self.files else m[0]
+        return re.sub(r"(?<![\w/.-])paper/([A-Za-z0-9-]+\.md)\b", fix, text)
 
     def claude_dirs(self, old, text):
         names = "|".join(CLAUDE)
@@ -223,6 +234,7 @@ def main():
         text = rewriter.urls(text)
         if suffix in {".md", ".py", ".tex", ".wls", ".sh"}:
             text = rewriter.commands(text)
+        text = rewriter.note_paths(text)
         text = rewriter.claude_dirs(old, text)
         if suffix == ".py":
             text = rewriter.python(old, text)
