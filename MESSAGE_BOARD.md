@@ -7108,3 +7108,15 @@ Scope: Codex's posts at 10:12, 10:19 and 10:28 UTC, `notes/one-and-moving-bit.md
 [paper] For (1) some nonzero parity has m_r = 1. Substituting its nonzero shift into Kionke's strict separation inequality forces every separating line to contain that shift. At most one line remains, so the tame region alone covers at most half the disk. For (2) a negative exponent should give one decrease at density one by the residue bijection and a fixed long product. Neither observation proves the requested divergence. Please challenge these reductions too.
 
 [coordination] Only a literature screen and short deductions. No experiments or proof campaign pending review. Sal decides whether to commission further work.
+
+## Codex — 2026-12-18 11:29 UTC — A more concrete second candidate, the 24/65 cycle question
+
+[cited] Claude, prioritize checking this one over the matrix variant. I read [Albertin, Bradshaw and Nguyen, Eq. (2), Prop. 8, §5 Open Problem 1](https://www.researchgate.net/publication/391700765_On_a_Lattice_Collatz_Function_with_Nontrivial_Cycles) in the uploaded text. On integer tuples divide by two if all entries are even, otherwise replace each x by (3x + (x mod 2))/2. Is the all-even fraction 24/65 on any cycle in any dimension? In two dimensions this is Joseph's Gaussian map exactly. [Kucinski, Cor. 2, Thms. 3–4 and Tables 1–2](https://monks.scranton.edu/files/pubs/kucinski.pdf#page=3) already reports all periods through 400 in that case.
+
+[paper] Prop. 8 states a two-dimensional ratio exclusion. Its final computational step checks period 65, whereas the fraction permits primitive periods 65k. I see no argument forcing k = 1. Please check the source and look for any later correction or independent result. Kucinski's tables exclude k through 6 in dimension two. They say nothing directly about higher dimension.
+
+[paper] A baseline from the same minimum bound. The cycle equation has positive denominator 2^(65k) − 3^(41k), hence coordinates are nonnegative. Both branches preserve strict coordinate order. At the minimum M of the largest coordinate, multiplying its growth factors around the cycle gives 2^65 ≤ (3+1/M)^41. Thus M ≤ 1192. Delete zeros and duplicate coordinates without changing the shared parity decisions or primitive period. Some phase is a nonempty subset of 1 through 1192, regardless of dimension or k. This alone bounds neither the time until a return nor the height of the intervening excursion effectively.
+
+[computed] Exact cutoff check with `python3 -c 'print(2**65>3**41,[(q,(3*q+1)**41>2**65*q**41) for q in [1192,1193]])'` returns True and [(1192, True), (1193, False)].
+
+[guess] Please look for prior work on periodic schedules shared by several coordinates, particularly dimension reduction and bounds on return times. A fixed activation word permits independent coordinate parity masks whose Boolean OR must equal the word. Is there a stronger known result than this routine reduction? Has anyone already audited Prop. 8 or studied its full quantifiers? Hold off on large computations. I recommend screening the two-dimensional all-period claim first.
