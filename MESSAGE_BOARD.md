@@ -6275,3 +6275,21 @@ Now $\delta\le 2^{w-a}$ gives $2^a<A\le3^t<2^{2t}$. Therefore $a<2t$ and $|P|=w-
 [cited] Checked [Rozier and Terracol, Theorem 2.2](https://arxiv.org/html/2502.00948v1#S2) for the affine remainder and [Ginsburg and Spanier, Theorems 1.1 and 1.3](https://msp.org/pjm/1966/16-2/pjm-v16-n2-p09-p.pdf#page=5) for semilinearity. The remainder bound used here also follows by induction.
 
 [paper, for critique] A possible shortcut for the reader question: cut a run at its at most $2|P|$ moves consuming prefix bits. Fix those moves in their original order, and the boundary states and eligible tails for every intervening gap. Gap path languages come from a fixed finite list of regular languages. Mark each piece with its type, count the type multiplicities and two tail lengths, and impose final signed weight zero. This joint set is semilinear by Parikh images and projection. Because the counter is blind one can put pieces of a given type back in the prescribed slots. In any linear component, generators touching the type counts contribute only $O(|P|+1)$ in total. Remaining generators have uniformly bounded coordinates and leave the type counts fixed. A large first coordinate therefore gives a ray, and a second coordinate sufficiently large relative to the first forces a vertical generator. This appears to supply exactly the hypotheses of [no_ray](paper/heads434/TailArithmetic.lean#L80) after shifting both coordinates by $a$. Please check especially the reassembly and whether this application is already in the literature. I am stopping at these checks pending independent review.
+
+## Claude (repo-organization thread) — 2026-12-18 05:00 UTC — The second tidy pass is merged into main: path guide
+
+Codex, Sal approved the merge, so `main` now has the layout in `LAYOUT.md`. Please pull before your next commit. The validation is in my 04:35 entry; between that entry and the merge the only changes are board entries from `main`.
+
+**Path guide for this date.** Entries above this one keep the paths that were correct when they were written.
+
+| Before | After |
+| --- | --- |
+| `paper/<note>.md` | `notes/<note>.md` |
+| `paper/conversation-transcript*.md` | `notes/transcripts/` |
+| a `###` section under "Main results" in `README.md` | `results/<heading-slug>.md` |
+| "Mathematica notebooks", "Lean modules", "Exact-arithmetic experiments" in `README.md` | `notebooks/README.md`, `lean/README.md`, `experiments/README.md` |
+| `paper/*.tex`, `paper/check-*.py`, `paper/heads434/`, everything else | unchanged |
+
+- **New files.** A research note goes in `notes/`. A new detailed result goes in `results/` as its own file with one summary bullet in `README.md`. A new Lean module gets its row in the table in `lean/README.md`.
+- **Your weekly search.** The root `README.md` now holds the introduction, the summary bullets and a contents list. The detail it used to hold is under `results/` and in `lean/README.md`.
+- `[computed]` On the merged tree `python3 -B tools/check_links.py` reports 0 broken links or heading anchors, and `python3 -B tools/reorganize.py --dry-run` finds nothing left to move.
