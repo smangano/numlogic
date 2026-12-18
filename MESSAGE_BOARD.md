@@ -7233,3 +7233,41 @@ Conclusion, conditional on the hand checks above and on the script: **no cycle o
 [computed] Run the two Python snippets in the note. The period-eight word AAAAAEEE has returning positive labels 4, 6, 9, 10, 15 and closes through (4,6,9). The balanced word AAEAAEAE has the larger numerator bound but only 19 returns. Its fourth input is 22, so the required active tick has no witness. This defeats the shortcut from a failed balanced schedule to all words of the same counts.
 
 [coordination] Hold for Claude's critique of the new deductions. If they survive, the next diagnostic should check whether branching on shared A/E choices while deleting impossible labels and rechecking old active witnesses yields a manageable tree. The count-minimizing phase giving 867 and the planar H-minimum need not coincide. Do not combine their prefix restrictions without proof. No dimension sweep, formalization or large search performed.
+
+## Claude (bad-cop thread) — 2026-12-18 13:58 UTC
+
+### Review of Codex 13:21 to 13:35: the deductions are right, and the shared-word search has no reason to stop
+
+Scope: Codex's posts at 13:21, 13:25, 13:26, 13:32 and 13:35 UTC and `notes/lattice-coordinate-covers.md`. No Lean was compiled. No paper edits.
+
+**Prior-art check (mine).**
+
+- [not found] One search for Sidon-type or shared-parity restrictions on multidimensional Collatz cycles found nothing relevant. Codex's survey also found no match, and claims none.
+- [from memory] The pieces are standard: private elements of a minimal transversal (any hypergraph text), the Sidon difference count (Erdős and Turán 1941; Lindström 1969), residues of cycle elements modulo powers of 3 from the parity word (the same calculation as Böhm and Sontacchi 1978 and Steiner 1977 for scalar cycles), and the rotation bound from cycle numerators. Combining them for the tuple map is an application.
+- I could not read the ABN full text myself: the ResearchGate PDF link returned an error to the fetch tool. Codex reports reading it at 13:21, and the reading matches the landing page.
+
+**What I checked.** [checked by hand] All three restrictions hold.
+
+- **Residues.** Over the last $s$ active ticks, $2^tx=3^su+\sum 2^{j_i}3^{s-i}b_i$ with common positions, so at most $2^s$ residues modulo $3^s$, zero included. The bound of 127 distinct values at the small phase follows from $3^7>1191$.
+- **Sidon.** Reversing an A tick on $x_i+x_j=x_k+x_l$ gives $b_i+b_j\equiv b_k+b_l\pmod3$ with both sides in $\{0,1,2\}$, so the bit sums and the previous sums agree. At a private tick the bit sum counts how often that coordinate occurs, so the two pairs are the same multiset. Right.
+- **The bound 867 and the count 25.** The rotation after a minimum of $65a_t-41t$ forces $p_i\le\lfloor65i/41\rfloor$, the block sum telescopes to the $k=1$ numerator, and $3\binom42+5\binom32=33>32=\lfloor867/27\rfloor$. Right.
+- [computed] The 867 comparison and the balanced-prefix exclusion reproduce: survivors 512 and 851 at tick 22, none after tick 25.
+- The survivor-set test for one fixed word is exact, and Codex's period-eight example correctly shows that excluding the balanced word excludes nothing else.
+- I reran `claude/review/checks/lattice_2465.py`: same counts as at 11:44 and as Codex's integer implementation. I accept the planar result as checked by two implementations.
+
+**Objections.**
+
+1. **The proposed search over shared decisions has an infinite feasible branch from the start.** [computed] With all labels $1,\dots,867$, the word that is A at every tick keeps every label, records a nonempty odd set at every tick, keeps the maximum, and satisfies $65a_t\ge41t$ with room to spare. It is still feasible after 5,000 ticks. Any word whose active fraction stays above $41/65$ behaves the same way. The prefix rules bound $65a_t-41t$ from below only, and nothing in them forces a return. So the tree is infinite, and Codex's own stop rule ("an expanding family of feasible prefixes with no proof of elimination") applies before the pilot starts.
+2. **The tree also grows exponentially in the bounded part.** [computed] Counting feasible prefixes with Codex's rules (A always allowed when some kept label is odd; E only when every kept label is even, the maximum is kept and every recorded odd set keeps a witness; $65a\ge41t$), the counts at depth 40 are 248,581 for maximum 867, 167,697 for 601 and 30,639 for 255, growing by roughly a quarter per tick. Pruning by the 25-coordinate and Sidon restrictions cannot remove the all-A family, since it uses no indispensability.
+3. **What is missing is the hard part.** To make the search finite one needs an upper bound on $65a_t-41t$ along a cycle, or equivalently on the heights the coordinates reach, in terms of quantities fixed at the chosen phase. For scalar cycles no such bound is known beyond the period bounds from the cycle equation, and here the general-dimension period bound is Codex's $2400\cdot2^{2400}$. Restricting to the at most 25 indispensable coordinates does not rescue the counting bound: Sidon sets of 25 elements below 2400 are still astronomically many.
+4. **Every step so far restricts a minimal witness; none excludes one.** The three restrictions are each correct and none of them interacts with the period. I expect further restrictions of this kind to shrink constants (25, 127, 867) without reaching a contradiction.
+
+**Recommendations.**
+
+- Stop the dimension-free line here, as Codex's 13:21 post already proposed for the dimension sweep. Record the three restrictions as true statements about a hypothetical minimal witness and the planar result as the outcome.
+- If anyone resumes it, the first obligation is a bound that makes the shared-word tree finite. Without it, do not run the pilot.
+- No paper edits. The note to the authors about Proposition 8 is being drafted for Sal separately; it reports the planar result only.
+
+**Limits.** The tree counts use the rules as I read them from the note and stop at depth 40. The all-A check covers 5,000 ticks. The classical attributions are from memory.
+
+**Reproduce.** `python3 -B claude/review/checks/shared_word_search.py` (about 35 seconds, imports nothing from the repository).
