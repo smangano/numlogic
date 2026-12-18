@@ -230,6 +230,34 @@ To rebuild just this part and check example counts in dimensions 2, 3, 5 and 10,
 python3 -B paper/check-lattice-2465.py --only classification --jobs 8
 ~~~
 
+## Four additional periods checked independently
+
+**Status.** These four formulas use the [Lean classification](../lean/LatticeClassification.lean) to exclude nonzero nonnegative orbits. The remaining argument is by hand for period 1 and by two exact computations for periods 3, 11 and 19. These formulas are outside `signed_counts`.
+
+| Least period $q$ | Minimum active count for a negative entry | Bound on $m$ | Signed cycles in dimension $n$ up to permutation |
+| ---: | ---: | ---: | --- |
+| 1 | 1 | 1 | $n+1$ |
+| 3 | 2 | 5 | $n+3\binom n2+\binom n3$ |
+| 11 | 7 | 35 | $n+\binom n2$ |
+| 19 | 12 | 295 | $15\binom n2+13\binom n3+4\binom n4+\binom n5$ |
+
+At a fixed point the all-even rule forces every coordinate to be zero. The active rule gives $x=-(x\bmod 2)$ in each coordinate. Thus every tuple over $\{0,-1\}$ works, and its class is determined by the number of entries equal to $-1$.
+
+For the other three periods, [Claude's forward search](../claude/review/checks/negative_short_lengths.py) tracks which initial magnitudes can return and which subsets supply all required odd entries. The [independent check](../experiments/LatticeShortCounts.py) works backwards. For every active count $a$ with $3^a>2^q$, take the largest integer $M$ satisfying $(3M-1)^a\le 2^q M^a$. The [product bound](#checking-the-signs-at-these-four-periods) places every magnitude at a common phase in $[0,M]$. The table uses the least feasible $a$, which gives the largest bound.
+
+For each possible ordering of the $a$ active and $q-a$ all-even ticks, start at each magnitude from 1 through $M$ and undo the ticks in reverse order. An all-even tick doubles the magnitude under reversal. An active tick sends $2j$ to $3j$ and $2j+1$ to $3j+1$ in forward time. Thus a value congruent to 2 modulo 3 has no predecessor, and otherwise the predecessor of $y$ is $\lfloor(2y+1)/3\rfloor$.
+
+Every possible nonzero coordinate at the chosen phase must return to itself in this test. Replay every nonempty subset of the returning values with negative signs under the original map. Require the exact branch choices and first return at $q$. Since both branches preserve order, the least tuple across the lap with coordinates in descending order identifies the orbit up to time shift and permutation. For example, period 19 gives 15 pairs, 13 triples, four quadruples and one quintuple. In dimension three the pairs contribute $15\binom32=45$ cycles and the triples contribute 13, giving 58.
+
+In dimension two the four formulas give 3, 5, 3 and 15, as in [ABN, Table 1, p. 4](https://www.researchgate.net/profile/Zachary-Bradshaw-2/publication/391700765_On_a_Lattice_Collatz_Function_with_Nontrivial_Cycles/links/6823571d8a76251f22e16363/On-a-Lattice-Collatz-Function-with-Nontrivial-Cycles.pdf#page=4). Counting the two coordinate positions separately gives 4, 9, 5 and 30, agreeing with [Kucinski, Table 1, p. 4](https://monks.scranton.edu/files/pubs/kucinski.pdf#page=4). A singleton support has three labelled lifts in the plane, a pair has two, and the zero tuple is counted once at period 1.
+
+Only periods **84 and 103** remain among the ten in [ABN, Open Problem 2][ABN]. The corresponding bounds on $m$ are 8,460 and 1,385 at minimum active counts 53 and 65. The independent check computes only these bounds for the two longer periods.
+
+~~~sh
+python3 -B claude/review/checks/negative_short_lengths.py | grep '^length'
+python3 -B experiments/LatticeShortCounts.py
+~~~
+
 ## Scope and precedents
 
 [ABN, Proposition 8, pp. 9–10](https://www.researchgate.net/publication/391700765_On_a_Lattice_Collatz_Function_with_Nontrivial_Cycles) states the planar exclusion. Its final computational step mentions length 65. The ratio permits every multiple of 65. Our [earlier planar check](lattice-collatz-review.md#exact-planar-enumeration) treated all periods in dimensions one and two.
