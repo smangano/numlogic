@@ -4,6 +4,13 @@ A family certified by an affine identity applies to all lifts covered by that id
 
 ## Lattice cycles in every dimension
 
+[LatticeLongExact.cpp](LatticeLongExact.cpp) is an independent exact check of both long-period C reports. It computes integer comparison thresholds from scratch, splits at depth 18, replays subsets and compares every depth total and representative. It also checks the 11 and 19 controls. Run from this directory with a C++17 compiler supporting 128-bit integers. Omit `-fopenmp` for a serial run.
+
+~~~sh
+g++ -O3 -std=c++17 -fopenmp LatticeLongExact.cpp -o /tmp/long-exact
+OMP_NUM_THREADS=24 /tmp/long-exact 11 19 LatticeLongSearch-*.result
+~~~
+
 [LatticeAllDimensions.py](LatticeAllDimensions.py) checks every possible starting maximum at the chosen phase for the all-even fraction $24/65$. Each tree handles every dimension together. It replays each repeat and tests three known fractions. See the [proof and comparison with Claude's implementation](../notes/lattice-2465.md) and the [counts by maximum](LatticeAllDimensions.csv).
 
 ```sh

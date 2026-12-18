@@ -14,23 +14,30 @@ namespace Lattice2465
 
 variable {n : Nat}
 
-/-- A lower bound on the active count yields both strict inequalities.
-The integer q is one less than the first possible active count. -/
+/-- The lap multiplier cannot be contracting at a negative coordinate. -/
+theorem negativeActiveLower {z : Fin n → Int} {p q : Nat}
+    (lo : (3 : Int)^q < 2^p) (closed : orbit z p = z) (neg : ∃ i, z i < 0) :
+    q+1 ≤ activeCount z p := by
+  obtain ⟨k, hk⟩ := neg
+  have bound := affine_lower z k p
+  rw [closed] at bound
+  have large : (2 : Int)^p ≤ 3^(activeCount z p) :=
+    Int.le_of_not_gt (fun h => Int.not_lt.mpr bound (Int.mul_lt_mul_of_neg_right h hk))
+  apply Nat.le_of_not_gt
+  intro small
+  rcases Nat.eq_or_lt_of_le (show activeCount z p ≤ q by omega) with eq | lt
+  · rw [eq] at large
+    omega
+  · have := Int.pow_lt_pow_of_lt (by decide : (1 : Int) < 3) lt
+    omega
+
+/-- Once both inequalities hold they persist at all larger counts. -/
 private theorem threshold {p a : Nat} (q : Nat) {d : Int} (hd : 0 < d)
-    (lo : (3 : Int)^q < 2^p)
     (hi : (2 : Int)^p < 3^(q+1) ∧ 2^p * d^(q+1) < (3*d-1)^(q+1))
-    (large : (2 : Int)^p ≤ 3^a) :
+    (lower : q+1 ≤ a) :
     (2 : Int)^p < 3^a ∧ 2^p * d^a < (3*d-1)^a := by
-  have lower : q+1 ≤ a := by
-    apply Nat.le_of_not_gt
-    intro small
-    rcases Nat.eq_or_lt_of_le (show a ≤ q by omega) with eq | lt
-    · subst a
-      omega
-    · have := Int.pow_lt_pow_of_lt (by decide : (1 : Int) < 3) lt
-      omega
   obtain ⟨k, rfl⟩ := Nat.le.dest lower
-  clear large lower
+  clear lower
   induction k with
   | zero => exact hi
   | succ k ih =>
@@ -82,22 +89,17 @@ private theorem productBound (z : Fin n → Int) (j : Fin n) (t : Nat)
           Int.mul_le_mul_of_nonneg_left prev (by omega)
         _ = _ := by ac_rfl
 
-/-- For any period p, an integer certificate bounds all coordinates
-at the same phase of a signed return containing a negative entry.
-The first possible active count is q+1. -/
-theorem smallNegativeOfBound (z : Fin n → Int) {p : Nat} (q : Nat)
-    (d : Int) (hd : 0 < d) (lo : (3 : Int)^q < 2^p)
+/-- A lower bound on the active count, possibly stronger than the one
+forced by the sign, bounds all coordinates at a common phase. -/
+theorem smallNegativeOfActive (z : Fin n → Int) {p : Nat} (q : Nat)
+    (d : Int) (hd : 0 < d) (lower : q+1 ≤ activeCount z p)
     (hi : (2 : Int)^p < 3^(q+1) ∧ 2^p * d^(q+1) < (3*d-1)^(q+1))
     (closed : orbit z p = z) (neg : ∃ i, z i < 0) :
     ∃ s : Nat, ∀ i, 1-d ≤ orbit z s i ∧ orbit z s i ≤ 0 := by
   obtain ⟨k, hk⟩ := neg
   have around (i : Fin n) : (3 : Int)^(activeCount z p) * z i ≤ 2^p * z i := by
     simpa only [closed] using affine_lower z i p
-  have large : (2 : Int)^p ≤ 3^(activeCount z p) := by
-    apply Int.le_of_not_gt
-    intro h
-    exact Int.not_lt.mpr (around k) (Int.mul_lt_mul_of_neg_right h hk)
-  obtain ⟨expands, strict⟩ := threshold q hd lo hi large
+  obtain ⟨expands, strict⟩ := threshold q hd hi lower
   have nonpos (t : Nat) (i : Fin n) : orbit z t i ≤ 0 := by
     induction t with
     | zero =>
@@ -131,6 +133,16 @@ theorem smallNegativeOfBound (z : Fin n → Int) {p : Nat} (q : Nat)
     exact Int.not_lt.mpr bound (Int.mul_lt_mul_of_neg_right strict hjneg)
   obtain ⟨s, hs⟩ := phase
   exact ⟨s, fun i => ⟨Int.le_trans hs (least s i), nonpos s i⟩⟩
+
+/-- For any period p, an integer certificate bounds all coordinates
+at the same phase of a signed return containing a negative entry.
+The first possible active count is q+1. -/
+theorem smallNegativeOfBound (z : Fin n → Int) {p : Nat} (q : Nat)
+    (d : Int) (hd : 0 < d) (lo : (3 : Int)^q < 2^p)
+    (hi : (2 : Int)^p < 3^(q+1) ∧ 2^p * d^(q+1) < (3*d-1)^(q+1))
+    (closed : orbit z p = z) (neg : ∃ i, z i < 0) :
+    ∃ s : Nat, ∀ i, 1-d ≤ orbit z s i ∧ orbit z s i ≤ 0 :=
+  smallNegativeOfActive z q d hd (negativeActiveLower lo closed neg) hi closed neg
 
 /-- A return at a listed length with any negative coordinate has a phase
 entirely in [−9, 0], independent of dimension and multiplicity. -/

@@ -1,4 +1,5 @@
 import LatticeExtraCounts
+import LatticeLongActiveEval
 
 namespace Lattice2465.Tests
 
@@ -24,7 +25,7 @@ example : NegativeSearch.search 3 [[-10]] 3 (NegativeSearch.initial 5) = false :
   by decide +kernel
 example : ValidReps 3 [[-10], [-5]] = false := by decide +kernel
 
--- These two larger periods have bounds only, with no completeness claim.
+-- Bounds on magnitudes and exact counts of active steps, not orbit counts.
 example {n : Nat} {z : Fin n → Int} (h : orbit z 84 = z) (neg : ∃ i, z i < 0) :
     ∃ s, ∀ i, -8460 ≤ orbit z s i ∧ orbit z s i ≤ 0 :=
   smallNegativeOfBound z 52 8461 (by decide) (by decide) (by decide) h neg
@@ -55,5 +56,12 @@ example {n : Nat} {z : Fin n → Int} (h : orbit z 103 = z) (neg : ∃ i, z i < 
 #print axioms counts_eleven
 #print axioms counts_nineteen
 #print axioms additional_signed_counts
+#check @active84
+#check @active103
+#print axioms active84_of_checks
+#print axioms active103_of_checks
+#print axioms longActiveVerified
+#print axioms active84
+#print axioms active103
 
 end Lattice2465.Tests

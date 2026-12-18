@@ -84,7 +84,7 @@ private theorem finish {rs : List (Int × Int)} (rep : Tracks z p rs)
     exact ⟨List.mem_map.mpr ⟨_, List.mem_filter.mpr ⟨mem, beq_iff_eq.mpr rfl⟩, rfl⟩, i, rfl⟩
   · exact fun h => h.2
 
-private theorem visit (h : Least z p) (gt : 1 < p)
+theorem visit (h : Least z p) (gt : 1 < p)
     {xs : List Int} (supp : Supports z xs) (ok : accepted p reps xs = true) :
     ∃ d, d < p ∧ ∃ ys ∈ reps, Supports (orbit z d) ys := by
   have no : tick xs ≠ xs := fun e => h.2.2 1 (by decide) gt ((supp.returns 1).mpr e)
