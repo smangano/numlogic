@@ -1811,7 +1811,7 @@ I would concentrate next on the arithmetic incompatibility between sustained exp
 - Exact experiments checked 16,796 distinct balanced gap words and minimum survivors through 140 odd steps.
 - The unrestricted remaining cases are [formally characterized](../../lean/CollatzMinimumSeed.lean#L129).
 
-I updated the [README](../../README.md#minimum-seeds-and-ternary-histories) and added a [reproducible Python experiment](../../experiments/CollatzMinimumSeed.py). Everything remains local and uncommitted.
+I updated the [README](../../results/minimum-seeds-and-ternary-histories.md) and added a [reproducible Python experiment](../../experiments/CollatzMinimumSeed.py). Everything remains local and uncommitted.
 
 This is the strongest progress so far toward your original minimum-seed strategy. We now have a rigorous mechanism that forces seed growth over increasingly broad families of trajectories. The challenge is extending it to the fast-growing exceptional paths.
 
@@ -2637,7 +2637,7 @@ Nevertheless, I think the five-row theorem is the most interesting development h
 - 26 Lean modules compiled with warnings treated as errors.
 - All 18 audited principal theorems depend only on standard Lean axioms.
 - All computational cross-checks passed.
-- [README updated with the mathematics and reproduction instructions](../../README.md#five-pascal-rows-and-two-radices).
+- [README updated with the mathematics and reproduction instructions](../../results/five-pascal-rows-and-two-radices.md).
 
 The new research remains locally uncommitted. The preceding research is committed and pushed.
 

@@ -1,0 +1,332 @@
+# Lean modules
+
+| File | Contents |
+| --- | --- |
+| [BooleanStreams.lean](BooleanStreams.lean) | Defines wires, clocks and escape. Proves that for an orbit of finite words, escape is equivalent to absence of repetition. |
+| [BooleanIncrement.lean](BooleanIncrement.lean) | Proves the carry formula, the two-tick rule and escape by wire induction. |
+| [BooleanShifts.lean](BooleanShifts.lean) | Proves the moving-wire law for left shift and classifies all cycles of the parity-controlled shift. |
+| [BooleanCollatz.lean](BooleanCollatz.lean) | Equates the three nested full adders and branch gates to a three-state carry circuit. Proves preservation of finite live inputs. |
+| [BooleanParity.lean](BooleanParity.lean) | Inverts finite and infinite parity traces, classifies two-tick returns and proves both truth values recur for live finite inputs. |
+| [BooleanSmall.lean](BooleanSmall.lean) | Checks the eight-wire base case by Boolean lists and unrestricted-width feedback in the Lean kernel. |
+| [BooleanTraceMemory.lean](BooleanTraceMemory.lean) | Proves that the exact synchronous parity encoder must distinguish every length of an initial run of true wires. |
+| [BooleanBlocks.lean](BooleanBlocks.lean) | Propagates four-wire constraints, proves a width-dependent deadline for five-tick alarms and characterizes convergence using alternate observations of two low wires. |
+| [BooleanRegeneration.lean](BooleanRegeneration.lean) | Proves period doubling, realizes every finite word beyond exhaustion and gives opposite event runs with the same stored state. |
+| [BooleanExhaustion.lean](BooleanExhaustion.lean) | Splits the wires into state and unread part, characterizes the values held when a finite input runs out, and proves that every positive integer prime to three occurs after exhaustion. |
+| [BooleanExtensions.lean](BooleanExtensions.lean) | Proves that inserting alternating pairs preserves cycle entry and contrasts this with the residual growth from solid true runs. |
+| [CollatzCycleWords.lean](CollatzCycleWords.lean) | Proves that the affine endpoint equation forces the prescribed parities and gives an exact nontrivial-cycle test. |
+| [CollatzCycleSpacing.lean](CollatzCycleSpacing.lean) | Proves the two-sided divisor and spacing bounds for arbitrary integer orbit windows, and checks the numerical inequalities for the 886-step example. |
+| [CollatzCycleSplit.lean](CollatzCycleSplit.lean) | Factors the complete denominator for matched half lengths and odd counts and realizes all four factor outcomes. |
+| [CollatzCycleComparators.lean](CollatzCycleComparators.lean) | Compares two arbitrary symbol strings through divisibility and proves the unique jointly accepted seed is 1. |
+| [CollatzCycleSyndromes.lean](CollatzCycleSyndromes.lean) | Constructs a local inverse that lets the two factor tests read independently prescribed streams of residues modulo three. |
+| [CollatzCycleModuli.lean](CollatzCycleModuli.lean) | Uses chosen moduli to test the two input bit counts independently and bounds the required slot size. |
+| [CollatzCycleHull.lean](CollatzCycleHull.lean) | Bounds closed orbits of contracting blocks and recognizes nontrivial cycles using finite partial maps. |
+| [CollatzDescent.lean](CollatzDescent.lean) | Defines the shortcut map, parity counts, and affine lifting. Proves the parity-word bijection and gives reusable descent certificates. |
+| [CollatzMersenneReentry.lean](CollatzMersenneReentry.lean) | Constructs exact-nine ancestors of every target prime to three, concatenates genuine excursions, and proves the equivalence between eventual entry into a fast set and Collatz. |
+| [CollatzNineOddCircuit.lean](CollatzNineOddCircuit.lean) | Gives the exact number of consecutive nine-odd, one-even blocks a particular positive seed can follow. |
+| [CollatzReentryCofactor.lean](CollatzReentryCofactor.lean) | Proves an exact cofactor descent test and bounds how many consecutive variable-length runs can satisfy its length criterion. |
+| [CollatzReentryWitness.lean](CollatzReentryWitness.lean) | Checks the complete list of visits to 511 modulo 512 from 37,375 and their ordinary hitting times. |
+| [CollatzReentryDensity.lean](CollatzReentryDensity.lean) | Counts preimages, transfers positive lower density of failures to the exact-nine class, and derives the subsequence equivalence from an explicit fixed-target density hypothesis. |
+| [CollatzDensityWindows.lean](CollatzDensityWindows.lean) | Bounds the number of blocks disrupted by failed mergers and checks the one-per-block and bounded-binary-suffix covering inequalities. |
+| [CollatzBlockMix.lean](CollatzBlockMix.lean) | Relates the total number of misses to the number of poorly covered blocks and counts of disagreements at short shifts. |
+| [CollatzSuffixBridge.lean](CollatzSuffixBridge.lean) | Compares two low-bit patterns on the same high part through a chain of balanced meetings, accounting for the difference in odd counts. |
+| [CollatzInverseClock.lean](CollatzInverseClock.lean) | Transfers visits to 1 across balanced meetings and proves the exact saving in ordinary steps for a successful rotation. |
+| [CollatzClockStrip.lean](CollatzClockStrip.lean) | Shows how crossing of odd-step counts constrains an entire family when contacts with either extreme lead to mergers. |
+| [CollatzBlockAnchors.lean](CollatzBlockAnchors.lean) | Lifts synchronized blocks to arbitrary high bits, transfers visits, counts whole aligned blocks and proves that the predecessor sets of 5 and 85 are disjoint. |
+| [CollatzDensityDiscrepancy.lean](CollatzDensityDiscrepancy.lean) | Compares a residue-class count with the global count at the same cutoff by counting adjacent label changes. |
+| [CollatzDensityQuartet.lean](CollatzDensityQuartet.lean) | Checks the 148-step first arrival of four consecutive class members and proves their synchronized merger persists under every common higher-bit extension. |
+| [CollatzDensityGuards.lean](CollatzDensityGuards.lean) | Checks three residue families in which two smaller-seed comparisons reduce to a single comparison at distance one. |
+| [CollatzGrowingCompanions.lean](CollatzGrowingCompanions.lean) | Constructs a comparison seed matching any prescribed number of low bits, bounds the remaining displacement, and checks a merger of 314,879 with the smaller seed 109,567. |
+| [CollatzMergerSignature.lean](CollatzMergerSignature.lean) | Classifies balanced meetings for convergent pairs, certifies three permanent misses, and proves necessary congruences for a globally least counterexample. |
+| [CollatzCompanionExclusions.lean](CollatzCompanionExclusions.lean) | Checks three binary suffixes forcing smaller-companion mergers and the ternary divisibility restriction on a globally least counterexample. |
+| [CollatzVisitBudget.lean](CollatzVisitBudget.lean) | Proves descent with at most 11 simultaneous low-bit events per 43 ticks over a prefix, and equivalence of the unrestricted test to Collatz. |
+| [CollatzParityExclusion.lean](CollatzParityExclusion.lean) | Bounds the endpoint of an orbit avoiding 1 and relates its odd count to the number of visits to 3 modulo 4. |
+| [CollatzGrayGaps.lean](CollatzGrayGaps.lean) | Reads the next odd gap from trailing Gray ones, checks the three-bit aligned-pair residues, and proves how the Gray word extends at $4x+1$. |
+| [CollatzBlockHandoffBudget.lean](CollatzBlockHandoffBudget.lean) | Proves the two-block odd-count test for every seed above one and the exact first descent of $39+256q$. |
+| [CollatzBlockHandoff.lean](CollatzBlockHandoff.lean) | Decides the earliest possible endpoint descent among extensions and gives arbitrarily high starts attaining the sharp first-drop time after an all-odd prefix. |
+| [CollatzBlockHandoffOffset.lean](CollatzBlockHandoffOffset.lean) | Bounds a parity word's additive term and translates a factor-two slope bound into a strict drop at the specified endpoint. |
+| [CollatzRunDescent.lean](CollatzRunDescent.lean) | Evaluates all-odd runs from $2^rq-1$ and subsequent halving runs. Tracks odd counts and proves bucket-drop bounds. |
+| [CollatzBucketBounds.lean](CollatzBucketBounds.lean) | Relates convergence to per-width descent bounds. Checks small buckets and constructs delayed first drops. |
+| [CollatzCoalescence.lean](CollatzCoalescence.lean) | Gives exact mergers for neighboring or related inputs and transfers convergence through a common future. |
+| [CollatzCoefficient.lean](CollatzCoefficient.lean) | Gives the affine carry formula, bounds runs of expanding parity blocks, and compares inverse costs after a common future. |
+| [CollatzSecondBlock.lean](CollatzSecondBlock.lean) | Proves the shifted carry identity, its error and floor bounds at a record low of the multiplier, and the odd-step surplus forced by an interval without a new record. |
+| [CollatzBalancedRecord.lean](CollatzBalancedRecord.lean) | Bounds the shifted carry by less than two units at a minimum of the parity balance, recovers the exact odd state, and gives a conditional descent test for the full $5r$ window. |
+| [CollatzCutObstruction.lean](CollatzCutObstruction.lean) | Proves the odd-step surplus for any seed at least three that never descends and the two directions of the bounded-cut test given prefix occurrence. |
+| [CollatzUniversalReturn.lean](CollatzUniversalReturn.lean) | Proves the equivalence of the unrestricted 7/13 return test and convergence, and gives a counterexample to the bit-length deadline in each width. |
+| [CollatzZeroTail.lean](CollatzZeroTail.lean) | Bounds the additive correction on high, nonrepeating orbits. Proves a multiplier obstruction in every sufficiently large bit length and an equivalent test for eventual periodicity on arbitrarily large bands. |
+| [CollatzTailControl.lean](CollatzTailControl.lean) | Proves affine lifting with a variable additive constant and exhibits a finite-input 7/13 failure for the shortcut $3n+5$ map. |
+| [CollatzRosser.lean](CollatzRosser.lean) | Derives both Rosser unprovability conclusions and transfers them along internally proved equivalences in an abstract proof system. |
+| [CollatzUnitGuard.lean](CollatzUnitGuard.lean) | Proves the one-unit rule, time and width bounds, an increasing odd orbit for a bad code, and rigidity under the first parity split. |
+| [CollatzDyadicGuard.lean](CollatzDyadicGuard.lean) | Constructs cycle traps preserving binary refinement. Proves halting equivalences for a terminating baseline and the exact Collatz baseline. |
+| [CollatzRegisterTable.lean](CollatzRegisterTable.lean) | Verifies a finite affine representation of register instructions and checks register updates using coprime factors. |
+| [CollatzSparseMachine.lean](CollatzSparseMachine.lean) | Embeds a source map in sparse exceptional classes. Proves entry from every positive start, simulation, repetition transfer and finite table preservation. |
+| [CollatzIndependence.lean](CollatzIndependence.lean) | Proves density zero, the bounded and unbounded 7/13 equivalences, and two rigidity results. Combines the Rosser and register constructions with explicit hypotheses. |
+| [CollatzTwoUnit.lean](CollatzTwoUnit.lean) | Derives periodicity of bounded changes from binary refinement, proves a sharp density lower bound and classifies the five rules within two units. Proves that no injective relabeling embeds the ordinary map in the surviving alternative. |
+| [CollatzShortConjugacy.lean](CollatzShortConjugacy.lean) | Transfers short-gap minimum bounds and verifies a family of returns through long gaps. |
+| [CollatzPairedCollision.lean](CollatzPairedCollision.lean) | Certifies simultaneous 35-clock mergers and excludes the larger starts at every horizon. |
+| [CollatzTernaryHistory.lean](CollatzTernaryHistory.lean) | Recovers ternary digits from gap histories and proves exact decoding for short Collatz gaps. |
+| [CollatzHankelBox.lean](CollatzHankelBox.lean) | Finds a small nonzero integer relation on a rectangular array and propagates it along a rational recurrence. |
+| [CollatzHankelGrowth.lean](CollatzHankelGrowth.lean) | Turns the dyadic divisibility of the scaled orbit into an endpoint bound and a linear lower bound on recurrence order. |
+| [CollatzOrderJump.lean](CollatzOrderJump.lean) | Proves the rational Berlekamp–Massey jump rule, extension with fixed coefficients and the consequences of an eventual half-length bound. |
+| [CollatzRepeatOrder.lean](CollatzRepeatOrder.lean) | Converts an orbit repeat to a recurrence and proves the exact eventual order for trajectories entering the usual cycle. |
+| [CollatzOrderDichotomy.lean](CollatzOrderDichotomy.lean) | Equates sublinear order with orbit repetition and characterizes low-order subsequences through later jumps. |
+| [CollatzSpanBound.lean](CollatzSpanBound.lean) | Proves a dimension bound by integer elimination for vectors separated by linear forms. |
+| [CollatzQuadratic.lean](CollatzQuadratic.lean) | Proves that a homogeneous Boolean identity on two coordinates of a linear system propagates after a quadratic number of tests. |
+| [CollatzLinearContinuation.lean](CollatzLinearContinuation.lean) | Extends a finite recurrence to an infinite sequence obeying the two allowed ordinary Collatz corrections. |
+| [CollatzBitRealize.lean](CollatzBitRealize.lean) | Removes a fixed multiplier from dyadic tests and proves the tests uniquely select the ordinary Collatz trajectory. |
+| [CollatzIntegerRigidity.lean](CollatzIntegerRigidity.lean) | Identifies a legal recurrent continuation with the actual integer orbit via a small polynomial relation. |
+| [CollatzOrderBounds.lean](CollatzOrderBounds.lean) | Certifies repetition from a single prefix, bounds both ends of the order range and proves a half-order point exists in each doubling interval. |
+| [CollatzOrderExamples.lean](CollatzOrderExamples.lean) | Checks first entry and derives the exact eventual order for seed 27 under both rules. |
+| [CollatzRankExample.lean](CollatzRankExample.lean) | Proves an exponential lower envelope and high recurrence order for finite Mersenne prefixes. |
+| [CollatzSparseEvens.lean](CollatzSparseEvens.lean) | Expands the shifted orbit into a positive sum. Deduces superlogarithmic growth of the even count from an explicit Diophantine hypothesis. |
+| [CollatzBalancedPairs.lean](CollatzBalancedPairs.lean) | Realizes a two-digit base-9/8 rule on both maps and proves uniqueness of sums of up to seven terms on an infinite path. |
+| [CollatzPairDigits.lean](CollatzPairDigits.lean) | Tests the next pair in ternary and the previous pair in binary. Verifies the update on appending a digit group. |
+| [CollatzPairWindows.lean](CollatzPairWindows.lean) | Classifies every mixed past and future window, proves conservation of its quotient and shows that the two extensions commute. |
+| [CollatzPairScale.lean](CollatzPairScale.lean) | Compares two rounding orbits at scale seven and proves that $w$ and $7w$ both survive $k$ pairs exactly when $8^k$ divides $w$. |
+| [CollatzPairBitPlanes.lean](CollatzPairBitPlanes.lean) | Decomposes every residue into three weighted aligned-pair residues and proves uniqueness and consistency at shorter widths. |
+| [CollatzPairColumnBalance.lean](CollatzPairColumnBalance.lean) | Proves the constant-column divisibility test for any list of windows and verifies the three-window and weighted seed bounds. |
+| [CollatzPairCarry.lean](CollatzPairCarry.lean) | Computes the same signed carry from either end of a Boolean word and identifies the two rounding remainders with actual digits. |
+| [CollatzPairPascal.lean](CollatzPairPascal.lean) | Characterizes fixed positive seeds by five eventual Pascal identities and proves a wider region of agreement on a physical path. |
+| [CollatzPairGap.lean](CollatzPairGap.lean) | Transports signed comparisons along a path and proves an integer lower bound for every polynomial positive at 9/8. |
+| [CollatzPairCertificate.lean](CollatzPairCertificate.lean) | Combines three power-sum comparisons into a kernel-checked seed bound for 281 aligned pairs. |
+| [CollatzPairOrder.lean](CollatzPairOrder.lean) | Bounds rational recurrence order of the raw pair bits using divisibility at both ends of a window. |
+| [CollatzPairTests.lean](CollatzPairTests.lean) | Forces a Pascal defect, bounds the complexity of a band of agreement and checks the 40-pair witness. |
+| [CollatzPairNo11.lean](CollatzPairNo11.lean) | Decodes zero runs between isolated ones and proves the equivalence with two residue classes modulo 17. |
+| [CollatzPairNo11Rank.lean](CollatzPairNo11Rank.lean) | Builds positive paths that return to the same exact power-of-two divisibility after a block containing all three phase transitions. |
+| [CollatzPairNo11Order.lean](CollatzPairNo11Order.lean) | Uses nonadjacent coefficient sums to strengthen the ordering inequalities at every cut. |
+| [CollatzPairNo11Certificate.lean](CollatzPairNo11Certificate.lean) | Checks the stronger finite seed bound for 281 pairs with isolated one labels. |
+| [CollatzPairIsolatedPulse.lean](CollatzPairIsolatedPulse.lean) | Constructs positive seeds with one isolated label 1 and arbitrarily long prescribed zero padding. |
+| [CollatzPairLocalRecoding.lean](CollatzPairLocalRecoding.lean) | Checks weighted-word uniqueness and the shapes permitted by one- and two-pulse tests. |
+| [CollatzPairRecodingBridge.lean](CollatzPairRecodingBridge.lean) | Translates the padding on two integer paths into an exact equation for the labels near the pulse. |
+| [CollatzPairLocalDescent.lean](CollatzPairLocalDescent.lean) | Gives one finite input for each lookahead width on which every realizable recoding starts at least as high. |
+| [CollatzPairRecodingPast.lean](CollatzPairRecodingPast.lean) | Extends the obstruction to past and future windows, freely chosen startup labels, and fixed low binary and ternary digits of the state. |
+| [CollatzNearestInteger.lean](CollatzNearestInteger.lean) | Recovers the integer boundary state and pair label from the rounded coordinate and its sign. |
+| [CollatzNearestSigns.lean](CollatzNearestSigns.lean) | Characterizes existence of an infinite aligned path by exact inequalities between pairs of rounded integers. |
+| [CollatzNearestShadow.lean](../mathlib/CollatzNearestShadow.lean) | Constructs the unique real parameter for a path and bounds the signed errors when ones are isolated. Uses Mathlib. |
+| [CollatzNearestEquivalence.lean](../mathlib/CollatzNearestEquivalence.lean) | Proves the full real equivalence, the floor decoder, strict endpoint exclusion and the isolated-ones sign test. Uses Mathlib. |
+| [CollatzAlternatingCertificate.lean](CollatzAlternatingCertificate.lean) | Checks all eleven natural matrix comparisons and bounds the number of alternating end updates in any derivation. |
+| [CollatzPeriodicCenters.lean](CollatzPeriodicCenters.lean) | Constructs phase centers and identifies the common register read by the two sides of each periodic end update. |
+| [CollatzPeriodicDigitRules.lean](CollatzPeriodicDigitRules.lean) | Proves the digit swaps, leading conversions, finite register bounds and strict boundary comparisons for any prescribed period. |
+| [CollatzAlternatingDescent.lean](CollatzAlternatingDescent.lean) | Constructs arbitrarily large downward jumps of an alternating rank between two increasing inputs in the same residue class. |
+| [CollatzAlternatingValuation.lean](CollatzAlternatingValuation.lean) | Computes the exact alternating double-step count and separates the counts of prescribed ternary suffixes. |
+| [CollatzAlternatingRank.lean](CollatzAlternatingRank.lean) | Proves that finite natural matrix upper bounds overestimate the count without limit on some short-lived inputs with a fixed suffix. |
+| [CollatzPairFactorSeparation.lean](CollatzPairFactorSeparation.lean) | Bounds repeated label blocks and prefixes tiled by two words of unequal or equal lengths. |
+| [CollatzInterleavedRepeats.lean](CollatzInterleavedRepeats.lean) | Bounds Thue–Morse matches at every shift and proves the scaled repetitions at positions four and eight times a power of two. |
+| [CollatzMarkerSchedule.lean](CollatzMarkerSchedule.lean) | Interleaves Thue–Morse with a marker of period 257 and proves that all repeated blocks pass the aligned-pair seed inequality with a single bound. |
+| [CollatzMarkerProjection.lean](CollatzMarkerProjection.lean) | Excludes a Thue–Morse sequence interleaved with any periodic sequence of nonnegative integers in the aligned recurrence from a positive seed. |
+| [CollatzGapLanguage.lean](CollatzGapLanguage.lean) | Counts visits on two-gap paths and paths admitted by the paired automaton. |
+| [CollatzBalancedGaps.lean](CollatzBalancedGaps.lean) | Proves a linear seed bound in the multiplier band from one to two and a growing bound in widening bands, allowing repeated states. |
+| [CollatzGapCorrection.lean](CollatzGapCorrection.lean) | Controls additive corrections using sparse visits and a product over distinct odd values. |
+| [CollatzSeedBound.lean](CollatzSeedBound.lean) | Derives a finite seed inequality and uniform growth with the number of moderate multipliers. |
+| [CollatzGapWeight.lean](CollatzGapWeight.lean) | Bounds the number of fast gap windows by weighted parity counting. |
+| [CollatzGapOccupancy.lean](CollatzGapOccupancy.lean) | Removes restrictions on gap sizes by mapping long windows to smaller states. |
+| [CollatzMinimumSeed.lean](CollatzMinimumSeed.lean) | Proves the equivalence with convergence and isolates the cycle and fast-growth cases. |
+| [CollatzReturnDensity.lean](CollatzReturnDensity.lean) | Bounds the number of high odd counts at width $13m$ by $7883^m$ out of $8192^m$ residues. |
+| [CollatzParityBudget.lean](CollatzParityBudget.lean) | Proves convergence of the one-unit parity-window rule and the equivalence between eventual agreement at every input and Collatz. |
+| [CollatzNaturalApprox.lean](CollatzNaturalApprox.lean) | Proves parity refinement, the finite test, the five-cycle family and failure despite arbitrary finite agreement. |
+| [CollatzThreeExit.lean](CollatzThreeExit.lean) | Separates exit from multiples of 3 from convergence on the remaining inputs. Proves rigidity under binary refinement. |
+| [CollatzBoundedError.lean](CollatzBoundedError.lean) | Proves that sublinear error on a finite table is bounded and limits fixed-time multiplication along all trajectories. |
+| [CollatzPowerPrefixes.lean](CollatzPowerPrefixes.lean) | Proves bounded gaps between occurrences of any fixed binary prefix, completes the equivalence, and derives Collatz from arbitrarily long runs of successful endpoint tests. |
+| [CollatzReachableCut.lean](CollatzReachableCut.lean) | Narrows the conditional descent test using the original start, the residue modulo three, the deficit, and the resulting exponent bound. |
+| [CollatzTiltedCarry.lean](CollatzTiltedCarry.lean) | Bounds the ordinary carry at a minimum of the 7/13 balance using a potential with thirteen initial values. |
+| [CollatzTiltedWidth.lean](CollatzTiltedWidth.lean) | Bounds the record time and the binary width using the actual height and the inequality $100\cdot3^{41}\le99\cdot2^{65}$. |
+| [CollatzTiltedRecord.lean](CollatzTiltedRecord.lean) | Recovers the rounded odd state and derives the necessary full-width surplus from a failed descent. |
+| [CollatzTiltedFamily.lean](CollatzTiltedFamily.lean) | Proves the first three shortcuts, the parameter lift, and arbitrarily long prescribed odd runs even for $r\equiv13\pmod{24}$. |
+| [CollatzTiltedDensity.lean](CollatzTiltedDensity.lean) | Computes an exact weighted sum over consecutive parameters and bounds the number of missed deadlines. |
+| [CollatzTiltedChecks.lean](CollatzTiltedChecks.lean) | Checks the finite sparse-digit certificate in the Lean kernel. This step took about 94 seconds on the development machine. |
+| [CollatzTiltedSparse.lean](CollatzTiltedSparse.lean) | Proves correctness and coverage of the certificate, including the two initial exceptions. |
+| [CollatzTiltedDelay.lean](CollatzTiltedDelay.lean) | Forces a delay in every dyadic interval and shows that a failed descent on the certified family requires a record at time seven or later. |
+| [CollatzAdaptiveProbe.lean](CollatzAdaptiveProbe.lean) | Recovers the current odd count of a live prefix from its Boolean return answers on finite continuations. |
+| [CollatzAdaptiveSeparation.lean](CollatzAdaptiveSeparation.lean) | Calculates the exact power of two in the difference of two diagonal sums of four seeds. |
+| [CollatzAdaptiveBranch.lean](CollatzAdaptiveBranch.lean) | Constructs an infinite branch, characterizes the visited nodes, and proves that all positive width misses are visited. |
+| [CollatzAdaptiveMemory.lean](CollatzAdaptiveMemory.lean) | Distinguishes every pair of live prefixes by a bounded common extension and exhibits exponentially many necessary states. |
+| [CollatzControlInverse.lean](CollatzControlInverse.lean) | Constructs a preimage with $m$ odd ticks in at most $4m$ steps for a positive target prime to three. |
+| [CollatzControlOrder.lean](CollatzControlOrder.lean) | Identifies exactly when two powers of three agree on $h\ge3$ low bits. |
+| [CollatzPrefixControl.lean](CollatzPrefixControl.lean) | Bounds the length of a low word selecting an affine operation on every possible high word at once. |
+| [CollatzControlSymmetry.lean](CollatzControlSymmetry.lean) | Proves that a Boolean function flipping at half its period has no nonidentity affine symmetry with slope a power of three. |
+| [CollatzDelayedControl.lean](CollatzDelayedControl.lean) | Encodes, distinguishes and realizes the parity response functions after a fixed extra delay. |
+| [CollatzRecodingMath.lean](CollatzRecodingMath.lean) | Proves shared facts about odd slopes and finite injections. |
+| [CollatzMultiplierCore.lean](CollatzMultiplierCore.lean) | Defines the normalized shortcut and one-tick conjugacies through a finite width. |
+| [CollatzMultiplierWitness.lean](CollatzMultiplierWitness.lean) | Proves the balanced endpoint construction for all odd multipliers at least three. |
+| [CollatzMultiplierBound.lean](CollatzMultiplierBound.lean) | Uses two mergers to distinguish exponentially many tables at one cut. |
+| [CollatzMultiplierMachine.lean](CollatzMultiplierMachine.lean) | Defines a reversible binary transducer with an explicit finite state budget. |
+| [CollatzMultiplierRun.lean](CollatzMultiplierRun.lean) | Proves truncation, composition, inversion and the decomposition at a cut. |
+| [CollatzMultiplierScale.lean](CollatzMultiplierScale.lean) | Implements scaling by a ratio of odd signed integers with a bounded carry. |
+| [CollatzMultiplierClock.lean](CollatzMultiplierClock.lean) | Checks that scaling preserves each tick for a common multiplier. |
+| [CollatzMultiplierExists.lean](CollatzMultiplierExists.lean) | Proves existence and uniqueness by parity orientation at finite precision for normalized rules. |
+| [CollatzMultiplierTrie.lean](CollatzMultiplierTrie.lean) | Realizes a finite binary isometry using states indexed by prefixes. |
+| [CollatzMultiplierClassification.lean](CollatzMultiplierClassification.lean) | Proves finite-width existence, a quantitative bound for signed constants and both versions of the classification. |
+| [CollatzMultiplierAudit.py](../experiments/CollatzMultiplierAudit.py) | Builds the general and specialized proofs in a temporary directory and checks their axioms. |
+| [CollatzRecodingWitness.lean](CollatzRecodingWitness.lean) | Constructs $2^m$ different endpoints with $m$ odd and $m$ even ticks. |
+| [CollatzRecodingLift.lean](CollatzRecodingLift.lean) | Carries a balanced parity prefix through a finite-width translator to $5x+1$. |
+| [CollatzRecodingCost.lean](CollatzRecodingCost.lean) | Uses the merger of 1 and 4 to prove the memory lower bound at the cut. |
+| [CollatzRecodingExists.lean](CollatzRecodingExists.lean) | Constructs translations of either parity orientation and proves uniqueness at every precision. |
+| [CollatzRecodingChecks.py](../experiments/CollatzRecodingChecks.py) | Checks six recodings at widths 6, 10, 14 and 18 and reproduces the example. |
+| [CollatzDigitEnvelope.lean](CollatzDigitEnvelope.lean) | Proves the sharp bound $T^k(a)+1\leq 3^s$ for $a<2^k$ with $s$ odd steps. Develops quotient bounds and width-extension cutoffs. |
+| [CollatzWidthGrowth.lean](CollatzWidthGrowth.lean) | Counts parity weights and bounds the image of the $5m$-bit range. Derives width escape and polynomial-growth repetition bounds. |
+| [CollatzOddMersenneBasics.lean](CollatzOddMersenneBasics.lean) | Proves exact early steps for odd-exponent Mersenne starts and a smaller-ancestor construction for exponents congruent to $5$ modulo $6$. |
+| [CollatzMersenneGapTwo.lean](CollatzMersenneGapTwo.lean) | Joins an odd Mersenne exponent and its successor two steps after their respective crests, with equal total odd counts. |
+| [CollatzMersenneObstacle.lean](CollatzMersenneObstacle.lean) | Proves early extremality for odd-exponent Mersenne starts and lower bounds on odd steps needed by a smaller source to join them. |
+| [CollatzMersenneRigidity.lean](CollatzMersenneRigidity.lean) | Separates affine slopes and offsets in bounded post-crest windows. Shows when a collision forces equal suffix clocks and lifts to other exponent classes. |
+| [CollatzMersenneClockGap.lean](CollatzMersenneClockGap.lean) | Reduces merger alignment to a finite comparison of powers of two and three. Proves a stronger test for meetings above the original start and verifies the separation factor 75 through clock 64. |
+| [CollatzMersenneOddBudget.lean](CollatzMersenneOddBudget.lean) | Bounds growth while inputs stay at or above 63 and proves the 55% descent criterion for Mersenne starts. |
+| [CollatzMersenneMerges.lean](CollatzMersenneMerges.lean) | Verifies explicit exponent progressions with exact Mersenne mergers and proves a fixed-gap-two horizon obstruction. |
+| [CollatzMersenneAncestors.lean](CollatzMersenneAncestors.lean) | Lifts reverse parity words to obtain smaller ancestors. Certifies ancestor families and excludes smaller ancestors on specified classes. |
+| [CollatzMersenneHard.lean](CollatzMersenneHard.lean) | Proves contracting returns and mergers for adjacent pairs and pairs of the form $(x,9x-1)$. Applies them to hard-family crests. |
+| [CollatzMersenneHardLift.lean](CollatzMersenneHardLift.lean) | Connects the low bits of the normalized crest to the parameter $M$. Proves bit lifting, periodicity, and negative reference congruences. |
+| [CollatzMersenneHardRealization.lean](CollatzMersenneHardRealization.lean) | Constructs whole parameter progressions that realize a prescribed number of hard-family returns followed by a merger. |
+| [CollatzMersenneShadow.lean](CollatzMersenneShadow.lean) | Uses the negative fixed point and a negative cycle to separate the pair $(z,9z-1)$ within independent clock bounds. |
+| [CollatzMersenneRationalShadow.lean](CollatzMersenneRationalShadow.lean) | Transfers separation of signed rational orbits to positive crests. Proves the bounded-window obstruction for every smaller Mersenne exponent. |
+| [CollatzMersenneShadowExitEntry.lean](CollatzMersenneShadowExitEntry.lean) | Evaluates both endpoints and odd counts after a prescribed number of three-step negative-cycle blocks. |
+| [CollatzMersenneAfterShadowRigidity.lean](CollatzMersenneAfterShadowRigidity.lean) | Gives a scale condition under which collisions of $(3^dA-1,A-10)$ force equal clocks and the exact difference in odd counts. |
+| [CollatzMersenneShadowExit.lean](CollatzMersenneShadowExit.lean) | Realizes a second, exact halving delay in the hard family and verifies the ensuing odd-count deficit and merger obstruction. |
+| [CollatzMersenneShells.lean](CollatzMersenneShells.lean) | Gives reusable merger formulas for specific valuations of $r+1$, including odd and even quotient cases. |
+| [CollatzMersenneSecondary.lean](CollatzMersenneSecondary.lean) | Develops secondary merger certificates in deep valuation classes, including the class where $r+1$ has valuation 54. |
+| [CollatzParityWords.lean](CollatzParityWords.lean) | Verifies explicit parity words for contracting returns, expanding returns, exits, and merger obstructions, including opposite terminal phases. |
+| [CollatzRewriteBarrier.lean](CollatzRewriteBarrier.lean) | Proves obstructions with bounded odd-step budgets and checks ascent rewrites that certify smaller sources in specified classes. |
+| [CollatzShadowTailTest.lean](CollatzShadowTailTest.lean) | Checks an opposite-phase witness, proves convergence equivalence for one unrestricted tail family, and verifies prefix realization and a ternary constraint for actual parameters. |
+
+## Check the Lean proofs
+
+Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` file at the repository root selects that version for a plain `lean` command run inside the repository. From the repository root, compile in dependency order into a temporary directory.
+
+```sh
+(
+  set -e
+  build_dir=$(mktemp -d)
+  trap 'rm -rf -- "$build_dir"' EXIT
+  export LEAN_PATH="$build_dir"
+
+  for module in \
+    BooleanStreams BooleanIncrement BooleanShifts BooleanCollatz BooleanParity \
+    BooleanSmall BooleanTraceMemory BooleanBlocks BooleanExtensions BooleanRegeneration \
+    SmallMachineSlow SmallMachineInjective SmallMachinePump SmallMachinePumpCases \
+    SmallMachineGrowth SmallMachineGrowthCases SmallMachineRegular SmallMachineRegularCases \
+    SmallMachinePrefix SmallMachineSweep SmallMachineDivergence SmallMachineRemainder \
+    SmallMachineBound SmallMachineCost SmallMachineCostCases SmallMachineCredit \
+    SmallMachineCreditCases SmallMachineColumn SmallMachineCycling SmallMachineWindows \
+    SmallMachinePermutation SmallMachineWideCycles \
+    SmallMachineGrayRule SmallMachineGray SmallMachineFactors SmallMachineFamilies \
+    SmallMachineParents SmallMachineCopyRaw SmallMachineToy SmallMachineToyMinimal \
+    SmallMachineFive SmallMachineFiveArithmetic SmallMachineSwitch \
+    SmallMachineColumns SmallMachineDecision SmallMachineLift SmallMachineLiftWidth \
+    SmallMachineCert SmallMachineShort \
+    SmallMachineU SmallMachineUCell SmallMachineUFront SmallMachineUSparse \
+    SmallMachinePairCarry SmallMachineReturns SmallMachineZero \
+    SmallMachineTail SmallMachineFiveSamples SmallMachineApproach SmallMachineWindowOdds \
+    SmallMachineLoopCheck SmallMachineLoopData SmallMachineLoopCover \
+    SmallMachineLaunch SmallMachineBurst SmallMachineRecursive SmallMachineProgram \
+    SmallMachinePlace SmallMachineIsolated \
+    SmallMachineAlternating SmallMachineGuard SmallMachineSpacing SmallMachineStream \
+    SmallMachineLongOdd SmallMachineAfter SmallMachinePrelude SmallMachineSurplus SmallMachineEndpoints \
+    SmallMachineRepay SmallMachineClosed SmallMachineSix SmallMachineReserve \
+    SmallMachineMinimize SmallMachineMinimizeEven SmallMachineHome \
+    SmallMachinePhase SmallMachineFirst SmallMachineOriginal \
+    SmallMachineShared SmallMachineSharedLoop SmallMachineSharedSeries \
+    SmallMachineTrap SmallMachineDelayed SmallMachineThin \
+    SmallMachineSingle SmallMachineSingleOdd SmallMachineSingleTime \
+    SmallMachineSingleStart SmallMachineSingleFamily SmallMachineSingleLift SmallMachineSingleSix \
+    SmallMachineReturnDigits SmallMachineReturnFork SmallMachineReturnSieve \
+    SmallMachineReturnEven SmallMachineReturnWord SmallMachineReturnExamples \
+    SmallMachineTop SmallMachineOddBudget SmallMachinePowerOrder SmallMachineForkOrder \
+    SmallMachineBranch SmallMachineClean \
+    SmallMachineAffineCycle SmallMachineOrdinaryBound SmallMachineAffineExample SmallMachineInjection \
+    SmallMachineDecode SmallMachineHighPhase SmallMachineTwoLoops SmallMachineSplit \
+    SmallMachineLoopCode SmallMachineLoopBudget \
+    SmallMachineLookahead SmallMachineInverse SmallMachineMerge SmallMachineSilent \
+    SmallMachineSilentCharge SmallMachineForkCost SmallMachineSparseFork \
+    SmallMachineLaunch133 SmallMachineOverdraft SmallMachineReverse \
+    SmallMachineUConvergence SmallMachineUDeadline SmallMachineUMersenne SmallMachineUComparison \
+    SmallMachineUImage SmallMachineUImageUpper SmallMachineUImageLower SmallMachineUImageWords \
+    CollatzDescent CollatzGrayGaps CollatzRunDescent CollatzBlockHandoff \
+    CollatzBlockHandoffBudget CollatzBucketBounds CollatzCoalescence \
+    CollatzMersenneReentry CollatzNineOddCircuit CollatzReentryCofactor CollatzReentryWitness \
+    CollatzReentryDensity CollatzDensityWindows CollatzDensityDiscrepancy CollatzDensityQuartet CollatzDensityGuards \
+    CollatzCoefficient CollatzDigitEnvelope BooleanExhaustion BooleanExhaustionWords CollatzGrowingCompanions CollatzMergerSignature CollatzOddMersenneBasics \
+    CollatzControlInverse CollatzControlOrder CollatzPrefixControl CollatzControlSymmetry CollatzDelayedControl \
+    CollatzRecodingMath CollatzMultiplierCore CollatzMultiplierWitness CollatzMultiplierBound \
+    SmallMachineUTrace SmallMachineUAlarm SmallMachineUEnvelopeLower SmallMachineUEnvelope \
+    SmallMachineUEnvelopeRun SmallMachineUPeriodic SmallMachineUFromEnvelope \
+    SmallMachineUEnvelopeNFA SmallMachineUCounter SmallMachineUProgress \
+    SmallMachineRankCore SmallMachineRankScan SmallMachineRankValues SmallMachineRankLower \
+    SmallMachineRankStep SmallMachineRankCompare SmallMachineRankCheck \
+    CollatzMultiplierMachine CollatzMultiplierRun CollatzMultiplierScale CollatzMultiplierClock \
+    CollatzMultiplierExists CollatzMultiplierTrie CollatzMultiplierClassification \
+    CollatzRecodingWitness CollatzRecodingLift CollatzRecodingCost CollatzRecodingExists \
+    CollatzCompanionExclusions CollatzParityExclusion \
+    CollatzMersenneGapTwo CollatzMersenneObstacle CollatzMersenneRigidity \
+    CollatzMersenneClockGap CollatzMersenneOddBudget CollatzVisitBudget CollatzSecondBlock \
+    CollatzBalancedRecord CollatzCutObstruction CollatzUniversalReturn CollatzPowerPrefixes \
+    SmallMachineRankShadow SmallMachineRankLift SmallMachineRankNear SmallMachineRankDelay \
+    SmallMachineRankOnes SmallMachineRankRise SmallMachineRankBarrier SmallMachineRankTrailing \
+    SmallMachineRankHigh SmallMachineRankSeparation \
+    SmallMachineRankCut SmallMachineRankCutWords SmallMachineRankCutScan \
+    SmallMachineRankCutEdge SmallMachineRankCutCollision SmallMachineRankBand SmallMachineRankWait \
+    SmallMachineRankZeros SmallMachineRankMinusLift SmallMachineRankMinusRise \
+    SmallMachineRankMinusBarrier SmallMachineRankMinusHigh SmallMachineRankMinus \
+    SmallMachineRankMarker SmallMachineRankFlank SmallMachineRankExposure SmallMachineRankShift \
+    SmallMachineRankHighFlank SmallMachineRankHighWait \
+    CollatzReachableCut \
+    CollatzMersenneAfterShadowRigidity CollatzMersenneMerges CollatzMersenneHard \
+    CollatzMersenneHardLift CollatzMersenneHardRealization CollatzMersenneAncestors \
+    CollatzTiltedCarry CollatzTiltedWidth CollatzTiltedRecord CollatzTiltedFamily \
+    CollatzTiltedDensity CollatzTiltedChecks CollatzTiltedSparse CollatzTiltedDelay \
+    CollatzAdaptiveProbe CollatzAdaptiveSeparation CollatzAdaptiveBranch CollatzAdaptiveMemory \
+    CollatzParityWords CollatzRewriteBarrier CollatzMersenneShadow \
+    CollatzMersenneShadowExitEntry CollatzMersenneShadowExit \
+    CollatzMersenneRationalShadow CollatzMersenneSecondary CollatzMersenneShells \
+    CollatzShadowTailTest CollatzWidthGrowth CollatzZeroTail CollatzTailControl \
+    CollatzRosser CollatzUnitGuard CollatzDyadicGuard CollatzRegisterTable \
+    CollatzSparseMachine CollatzIndependence CollatzTwoUnit CollatzReturnDensity \
+    CollatzShortConjugacy CollatzPairedCollision CollatzTernaryHistory \
+    CollatzHankelBox CollatzHankelGrowth CollatzRankExample \
+    CollatzOrderJump CollatzRepeatOrder CollatzOrderDichotomy \
+    CollatzSpanBound CollatzQuadratic CollatzLinearContinuation \
+    CollatzBitRealize CollatzIntegerRigidity CollatzOrderBounds CollatzOrderExamples \
+    CollatzSparseEvens CollatzBalancedPairs \
+    CollatzPairDigits CollatzPairWindows CollatzPairCarry CollatzPairPascal \
+    CollatzPairScale CollatzPairBitPlanes CollatzPairColumnBalance \
+    CollatzPairGap CollatzPairCertificate CollatzPairOrder CollatzPairTests \
+    CollatzPairNo11 CollatzPairNo11Rank CollatzPairNo11Order CollatzPairNo11Certificate \
+    CollatzPairLocalRecoding CollatzPairIsolatedPulse CollatzPairRecodingBridge \
+    CollatzPairLocalDescent CollatzPairRecodingPast CollatzPairFactorSeparation \
+    CollatzInterleavedRepeats CollatzMarkerSchedule CollatzMarkerProjection \
+    CollatzCycleWords CollatzBlockHandoffOffset CollatzCycleSpacing CollatzCycleSplit CollatzCycleComparators \
+    CollatzCycleSyndromes CollatzCycleModuli CollatzCycleHull \
+    CollatzAlternatingCertificate CollatzPeriodicCenters CollatzPeriodicDigitRules \
+    CollatzAlternatingDescent CollatzAlternatingValuation CollatzAlternatingRank \
+    CollatzNearestInteger CollatzNearestSigns \
+    CollatzGapLanguage CollatzGapCorrection CollatzSeedBound CollatzGapWeight \
+    CollatzGapOccupancy CollatzBalancedGaps CollatzMinimumSeed \
+    CollatzParityBudget CollatzNaturalApprox CollatzThreeExit CollatzBoundedError
+  do
+    lean -o "$build_dir/$module.olean" "$module.lean"
+  done
+)
+```
+
+The two proofs over the real numbers use Mathlib. From a Mathlib `v4.29.0` checkout, fetch the needed compiled libraries with `lake exe cache get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity`. Set `NUMLOGIC` to the absolute path of this repository and run the following from the checkout. This builds the integer tests and real theorems together and reports the axioms used by the headline statements.
+
+```sh
+export NUMLOGIC=/absolute/path/to/numlogic
+lake env bash -es <<'SH'
+  build_dir=$(mktemp -d)
+  trap 'rm -rf -- "$build_dir"' EXIT
+  export LEAN_PATH="$build_dir:$LEAN_PATH"
+  cd "$NUMLOGIC"
+  for src in CollatzDescent CollatzDyadicGuard CollatzTwoUnit CollatzTernaryHistory \
+    CollatzBalancedPairs CollatzNearestInteger CollatzNearestSigns \
+    mathlib/CollatzNearestShadow mathlib/CollatzNearestEquivalence
+  do
+    lean -o "$build_dir/${src##*/}.olean" "$src.lean"
+  done
+  lean --stdin <<EOF
+import CollatzNearestEquivalence
+import CollatzNearestSigns
+#print axioms CollatzNearestEquivalence.aligned_iff_nearest
+#print axioms CollatzNearestEquivalence.decode_tube
+#print axioms CollatzNearestEquivalence.no11_iff_nearest
+#print axioms CollatzNearestShadow.isolated_ones_arcs
+#print axioms CollatzNearestSigns.integer_shadow_iff
+EOF
+SH
+```

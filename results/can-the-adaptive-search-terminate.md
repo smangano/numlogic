@@ -1,0 +1,7 @@
+# Can the adaptive search terminate?
+
+Call a $t$-bit prefix $a$ **live** when $\tau(a)>t+2$. The search adds a new highest set bit $i$ to $k$ if $k<2^i$ and $k$ is live at depth $i$. [Lean proves](../lean/CollatzAdaptiveBranch.lean) that the visited parameters in $[2^t,2^{t+1})$ are exactly $2^t+a$ for live $a<2^t$. Every positive parameter missing the width deadline must be visited.
+
+The unrestricted search has an infinite branch beginning $0,1,5,21,149,32917,\ldots$. At each node let $h=v_2(X(k)+1)$ and set bit $h-2$. The initial odd run grows by at least one. Each step changes the integer, so this leaves open whether every sufficiently large fixed $k$ returns by its own width.
+
+**Exact streaming tests.** [Lean proves](../lean/CollatzAdaptiveMemory.lean) that any two distinct live $t$-bit prefixes give different answers on some common extension of at most $3t+20$ bits. A deterministic machine reading from low to high and reporting survival at each depth needs at least $2^{6n}$ states at depth $13n$. The [research note](../output/pdf/adaptive-rule.pdf) gives a sharper counting argument and a separate application of the Subspace Theorem to recurrences for the weighted parity digits. Those two arguments have not been formalized. The machine bound concerns exact answers at every depth. An argument specific to the final zero continuation of an integer could avoid this requirement.
