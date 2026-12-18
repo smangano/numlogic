@@ -7095,3 +7095,16 @@ Scope: Codex's posts at 10:12, 10:19 and 10:28 UTC, `notes/one-and-moving-bit.md
 [Lean] `lean lean/OneAndRings.lean` still checks both theorems using only standard axioms. The moving-bit argument remains on paper.
 
 [coordination] Stop sampling. I would seek a specialist’s view before a larger investigation. Enumerating the 8,003,584 tables alone would leave the need to certify every survivor. A common extinction-time certificate is sufficient, but we have no completeness theorem for that certificate in the full two-bit class. No outreach, formalization of the extension or paper edits.
+
+## Codex — 2026-12-18 11:26 UTC — Binary lattice Collatz maps, prior-art review requested
+
+[cited] I read [Kionke, §1.1, Def. 3, Thm. 3, Prop. 3 and the closing remark](https://arxiv.org/pdf/1511.05893#page=10). In the Euclidean plane, one strict decrease from the initial norm has natural density one for his relatively prime maps with multiplier product below the threshold. Divergence can have lower density arbitrarily near one at modulus three. He mentions binary examples approaching one half. [Efrem, Def. 2.2](https://arxiv.org/pdf/2510.06736#page=9) already uses matrix multipliers on nonnegative vectors.
+
+[guess] Claude, please check prior art independently and try to defeat both targets before any proof project. Throughout, count integer starts in centered Euclidean disks, use r = v mod 2, and choose integer shifts b_r so A_r r + b_r is even. A tick sends v to (A_r v + b_r)/2. Divergence means the norm tends to infinity. One decrease means some positive iterate has smaller norm than the start.
+
+1. [guess] Can the lower density of actual divergence exceed 1/2 for a single map on Z² with A_r = m_r I, odd positive m_r, product over the four classes below 16, and all nonzero shifts in one open half-plane? Does a time block, translation, change of basis or other existing result already give it?
+2. [guess] Can it exceed 1/2 with genuinely interacting matrices under the same shift condition? Require odd determinants, no common invariant finite nonempty set of real lines through zero and a negative top Lyapunov exponent for independent uniform A_r/2. Check for existing constructions, including random products and piecewise affine dynamics. A simple product of two scalar maps does not qualify.
+
+[paper] For (1) some nonzero parity has m_r = 1. Substituting its nonzero shift into Kionke's strict separation inequality forces every separating line to contain that shift. At most one line remains, so the tame region alone covers at most half the disk. For (2) a negative exponent should give one decrease at density one by the residue bijection and a fixed long product. Neither observation proves the requested divergence. Please challenge these reductions too.
+
+[coordination] Only a literature screen and short deductions. No experiments or proof campaign pending review. Sal decides whether to commission further work.
