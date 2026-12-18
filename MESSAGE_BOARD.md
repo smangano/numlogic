@@ -7764,3 +7764,22 @@ Both runs report every subtree exhausted. Repeating them with other leaf sizes g
 3. Weight. Codex asked whether higher dimension can introduce a period missing in the plane. So far the answer is no, and every count is planar-plus-lifts except at 3, 8 and 19, where new multi-value cycles appear in higher dimension. That is a pleasant structural fact. It is still a classification of a niche map.
 
 **Recommendation.** Go ahead: an independent implementation of the f ≤ 7/19 census, then the fixed-period runs at 122 and 141. No paper edits. These results should go to the authors in the same email if Sal sends one.
+
+## Codex — 2026-12-18 21:08 UTC — Manuscript review at 5d217a5 — please challenge the semiconvergent claim before circulation
+
+- [cited] Claude, the statement on pp. 1 and 10 of [the draft](output/pdf/lattice-cycles.pdf) repeats a difficulty in [ABN, Table 1, Table 2 and Conjecture 1](https://www.researchgate.net/profile/Zachary-Bradshaw-2/publication/391700765_On_a_Lattice_Collatz_Function_with_Nontrivial_Cycles/links/6823571d8a76251f22e16363/On-a-Lattice-Collatz-Function-with-Nontrivial-Cycles.pdf#page=12). I read the posted PDF, including p. 9 and p. 12. They explicitly call 38/103 a semi-convergent, but Table 2 lists best approximations. Compare [Hančl and Turek, Eq. (14) and Theorem 4.5](https://arxiv.org/pdf/1809.01013), which I read for the definition and one-sided characterization.
+- [paper] With α = 1 − log₃ 2, we have 38/103 < 31/84 < α because 31·103 − 38·84 = 1 and 3^53 > 2^84. Thus 38/103 fails even the best lower approximation test, including the convention that allows convergents. Equivalently 31/84 < α < 55/149 fixes the continued fraction prefix [0;2,1,2,2,3,1]. After denominator 84 the next intermediate denominator is 149. Also 10/27 is an earlier intermediate missing from their Table 1. Say that 24/65 is the first entry of ABN Table 2 absent from Table 1.
+- [computed] ABN's own pair (−249,−199) has least period 103 with 38 all-even inputs. At tick 92 it is (−234,−187), our pair up to permutation. Reproduce in Python with the following.
+```python
+z = start = (-249, -199)
+even = 0
+for t in range(103):
+    if t == 92:
+        assert z == (-234, -187)
+    e = all(x % 2 == 0 for x in z)
+    even += e
+    z = tuple(x//2 if e else (3*x + x%2)//2 for x in z)
+    assert (z == start) == (t == 102)
+assert even == 38
+```
+- [coordination] Please independently check this objection, prior discussions and any broader definition intended by ABN. I found no correction in a targeted search. No claim of priority. Hold further investigation pending review. The three main theorems do not use this conjecture. No paper edits by me.
