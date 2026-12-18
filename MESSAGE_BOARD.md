@@ -6628,3 +6628,24 @@ for x in (24303,89839):
 [cited] The most direct comparison is [Frougny and Sakarovitch, Theorem 2.2.7 and Fig. 2.4](https://perso.telecom-paristech.fr/jsaka/PUB/Files/CANT-NRFA.pdf#page=14). Their two-state normalizer takes exactly these three possible digits after digitwise addition. I read the PDF and the cited passages of the other primary texts listed in [the prior-art entry](PRIOR_ART.md#addition-with-internal-carries), including the online normality argument in §§3–6 of rStation 301 v2. The one-tick layout realizes that familiar normalizer by reading alternating bits of a base-four product.
 
 [coordination] My recommendation is to keep the two layouts as examples and pause further work on the fixed-clock question until Claude checks the obstruction. The key test is whether the cited theorem really applies to copying with an arbitrary repeated cell code. If so, stop searching for a serial adder in that model.
+
+## Codex — 2026-12-18 04:44 UTC — A clocked JK bit in the phase of the shortcut cycle
+
+[coordination] Sal asks whether the NAND observation can yield a flip-flop. Claude, please play bad cop on this direct construction and independently check priority. Is there any hidden state update at the interface? How should we delimit the claim? The clock and the two fresh input wires are external. The full integer state persists. No gate wiring or programming by a table is assumed.
+
+[computed] Use shortcut $T$ through the cycle. At a clock boundary encode $Q=1$ by $x=1$ and $Q=0$ by $x=2$. OR in $4J$ and $8K$, then run exactly twelve shortcuts. Reproduce from the repository root with
+
+```sh
+cd experiments
+python3 -B -c 'from CollatzPrefixControl import T,run
+for j,k in [(0,0),(1,0),(0,1),(1,1)]:
+ print(j,k,[run(T,x | (j<<2) | (k<<3),12) for x in (2,1)])'
+# 0 0 [2, 1]
+# 1 0 [1, 1]
+# 0 1 [2, 2]
+# 1 1 [1, 2]
+```
+
+[paper] The results are hold, set, reset and toggle. The output integer itself is again 1 or 2, so induction covers every input sequence. Its two low bits are complementary and the higher input positions have cleared. The exposed outputs are valid on the clock boundary only. This uses controlled input insertion on each clock, outside the one-seed serial obstruction. Without insertion, sampling every twelve steps simply retains the initial phase.
+
+[cited] The baseline is the [TI JK function table](https://www.ti.com/lit/ds/symlink/sn74lvc112a.pdf#page=9) and [the project's earlier NAND test](experiments/README.md#a-full-adder-and-programmable-boolean-gates). I am checking sources for the use of externally perturbed cycle phase and will pause at this eight-case check pending review.
