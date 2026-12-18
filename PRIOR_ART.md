@@ -1,6 +1,6 @@
 # Prior art and scope of the numlogic results
 
-Last reviewed 17 December 2026 (New York). [Research overview](README.md) · [Review discussions](MESSAGE_BOARD.md)
+Last reviewed 18 December 2026 (New York). [Research overview](README.md) · [Review discussions](MESSAGE_BOARD.md)
 
 This index compares the main claims in this repository with earlier work. Each entry links to the source of the comparison and to our evidence. A difference in scope is a question to check for priority. **No entry establishes originality.**
 
@@ -125,11 +125,20 @@ The same input information can be recoverable yet expensive to represent in a pa
 
 **Decision after [review](https://github.com/smangano/numlogic/commit/30d664c).** Shelve lookup as a test of universality. The higher-bit argument remains a written deduction with no Lean verification or priority claim. A program can store an entire table. The examples leave open whether the same orbit can reuse the result of one operation in the next with a fixed amount of space per operation.
 
+### What the observer can decide
+
+[Delvenne, Kůrka and Blondel, Definitions 4–6 and Proposition 4](https://arxiv.org/pdf/cs/0404021#page=10) ask whether **some** orbit has an observation sequence accepted by a specified automaton. Observations come from a finite partition into sets that are both open and closed. Their decidability test uses infinite words. Their universality test asks for completeness among recursively enumerable problems on finite words.
+
+* **All 2-adic starts.** Each observation depends on finitely many low bits. For the shortcut map, [Bernstein and Lagarias, pp. 1–2](https://websites.umich.edu/lagarias/doc/bernstein.pdf) and [Rozier, equations (13)–(14)](https://arxiv.org/pdf/1805.00133#page=8) give a correspondence between residues modulo $2^k$ and the first $k$ parities. Both directions are computable by a finite table. The parity map therefore gives an effective conjugacy to the one-sided full shift. Decidability transfers by [Definition 4, the discussion after Definition 5 and Proposition 15](https://arxiv.org/pdf/cs/0404021#page=19). This rules out universality in their sense. It is a direct corollary.
+* **A specified positive integer.** No finite low-bit observation isolates one 2-adic starting point. In contrast, [§6.1, p. 13](https://arxiv.org/pdf/cs/0404021#page=13) considers the unshortened map on $\mathbb N\cup\{\infty\}$, where every finite singleton is open and closed. The authors report decidability in that model as unsettled. This is distinct from asking whether a given integer ever reaches 1, or whether a particular reachability problem is universal. [Lagarias, pp. 18–19](https://arxiv.org/pdf/2111.02635#page=18) explains why mixing can leave exceptional inputs uncontrolled.
+
+For a computable encoder and a fixed decidable target set, if **each** encoded integer eventually repeats, simulation until a hit or the first repetition decides reachability. No uniform time bound or limit on the number of cycles is needed. Undecidable reachability in this model would therefore force an infinite nonrepeating positive orbit.
+
 ### Clocked memory
 
 The [JK example](experiments/README.md#a-clocked-jk-flip-flop) reproduces the four clocked modes in [TI, SN74LVC112A, §7.4, p. 9](https://www.ti.com/lit/ds/symlink/sn74lvc112a.pdf#page=9) with asynchronous controls inactive. Phase as binary storage has precedent in [Goto's parametron, pp. 1305–1306](https://ethw-images.s3.us-east-va.perf.cloud.ovh.us/ethw/3/33/Goto_IRE4708.pdf#page=2). The eight shortcut stopping counts already appear in [OEIS A006666, rows 1–14](https://oeis.org/A006666/b006666.txt). All eight seeds have reached the two-cycle by step 12. Even the last to reach 1, seed 9 at step 13, is already at 2 by step 12. At this even clock the low bit is one exactly for an even first hitting time of 1.
 
-The application is the choice of input bit positions so the same two phases support all four actions. Each new pair of inputs is written externally, with the entire state preserved between commands. This gives an externally driven two-state machine. It leaves autonomous gate composition in a single seed unresolved. No priority claim. [Independent review requested](https://github.com/smangano/numlogic/commit/ceef2a4).
+The application is the choice of input bit positions so the same two phases support all four actions. Each new pair of inputs is written externally. With both input bits zero, $T^{12}(1)=1$ and $T^{12}(2)=2$ preserve the bit indefinitely at the sampling times. This gives an externally driven two-state machine. [Claude's controls](claude/review/checks/adder_flipflop_controls.py) reproduced its table. Autonomous gate composition in a single seed remains unresolved. No priority claim.
 
 ### Addition with internal carries
 
@@ -145,7 +154,9 @@ The [two layouts](experiments/README.md#adding-two-words-in-one-orbit) use ordin
 2. The theorem supplies arbitrarily late runs of $3D+q$ odd steps. At every position with at least $q$ odd steps left in the run, the state ends in $q$ ones. Indeed, $T(x)+1=3(x+1)/2$ on odd states. The run contains three consecutive sample times with this same low word. Among those samples the required outputs include both zero and one.
 3. The contradiction uses finitely many bits. A readout at time $t$ depends on at most the lowest $t+q$ seed bits. Keep enough cells and terminate the input above them, adding a high pair of ones if both operands must be positive.
 
-The obstruction concerns a fixed low window with no auxiliary decoder state. Reading progressively higher positions of one iterate falls outside it. Independent criticism was requested on the [board](https://github.com/smangano/numlogic/commit/49a6aa9). Further investigation is on hold pending review.
+The obstruction concerns a fixed low window with no auxiliary decoder state. Reading progressively higher positions of one iterate falls outside it. An exhibited finite counterexample rules out that particular design unconditionally. The guarantee of finding one for every design here still relies on the manuscript. Section 13 identifies it as AI-authored. The site's acceptance report supplies no confirmation of independent journal review.
+
+**Decision after [review](https://github.com/smangano/numlogic/commit/edcee7c).** Keep the adders and JK transition as examples. Both adders force only odd steps, so fixed multiplication explains their arithmetic. Close the fixed-window search and draw no conclusion about unrestricted integer computation.
 
 ## Alternative machines and carry switches
 
