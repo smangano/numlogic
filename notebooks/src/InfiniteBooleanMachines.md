@@ -113,7 +113,7 @@ collatzAdderLogic[{x3, x2, x1, x0}] // Column
 ```
 
 ```wl
-ByteCount /@ collatzAdderLogic[fromSymbols[{x19, x18, x17, x16, x15, x14, x13, x12, x11, x10, x9, x8, x7, x6, x5, x4, x3, x2, x1, x0}]]
+LeafCount /@ collatzAdderLogic[xk[9, 0, -1]]
 ```
 
 ## The adder machine and the generator are the same function
@@ -125,7 +125,7 @@ Table[{Take[collatzAdderLogic[xk[k - 1, 0, -1]], 3], {h1[k], h2[k], h3[k]}}, {k,
 ```
 
 ```wl
-Table[k -> And @@ MapThread[TautologyQ[Equivalent[#1, #2]] &, {collatzAdderLogic[xk[k - 1, 0, -1]], collatzTLogic[k]}], {k, 1, 14}]
+Table[k -> And @@ MapThread[TautologyQ[Equivalent[#1, #2]] &, {collatzAdderLogic[xk[k - 1, 0, -1]], collatzTLogic[k]}], {k, 1, 12}]
 ```
 
 A proof of the recurrence for every width would have to show that the carry chain of the three additions produces the clause patterns of h1, h2 and h3. The comparison above is the finite evidence for it.

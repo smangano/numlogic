@@ -28,7 +28,7 @@ Any integer function can be treated this way. The first experiments tabulated th
 truthTableLogic[If[OddQ[#], 3 # + 1, 0] &, 4, 6] // Column
 ```
 
-truthTableLogic2 does the same for a function of two inputs, here three-bit addition in the variables x and y.
+truthTableLogic2 does the same for a function of two inputs, here two-bit addition in the variables x and y.
 
 ```wl
 truthTableLogic2[Plus, 2, 3] // Column
@@ -179,7 +179,7 @@ transition[{True, xk[1], True}]
 ```
 
 ```wl
-NestList[DeleteCases[transition[#], False, {1}, 1] /. {False, r___} :> {r} &, {True, True, True}, 10] /. {True -> 1, False -> 0} // Column
+NestList[transition[#] /. {Longest[False ...], r___} :> {r} &, {True, True, True}, 10] /. {True -> 1, False -> 0} // Column
 ```
 
 The pattern for 7 rises to five bits at 17 and 26, then falls through 13, 20, 10 and 5 to 8.
