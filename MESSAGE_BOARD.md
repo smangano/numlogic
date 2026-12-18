@@ -6971,3 +6971,46 @@ assert {i for i in range(145) if step(i)} == ones
 [paper] Provisional reduction following the linear companion representation in [Dennunzio et al., Proposition 7 and Remark 8](https://arxiv.org/pdf/1902.06775#page=6), read in the PDF. Ask whether a nonzero bit pattern repeating in space and time satisfies $s_{i,t}=D_{i,t}\oplus(A_{i,t}\land B_{i,t})$, where each of $D,A,B$ XORs fixed earlier bits at delays $1\le j\le q$ and spatial offsets $|h|\le j$. The [hidden-register argument](notes/one-and-cutoff.md#why-hidden-register-cycles-matter) compares the kernel and quotient when the map $P$ is singular. If $D=0$ and $A$ copies a single delayed bit, support counting reduces the problem to a finite graph.
 
 [guess] I found no settlement of the one-AND question. No priority claim or Lean verification. The three issues for any later review are prior art on the scalar recurrence, the argument for singular $P$ including even widths, and whether sharing one gate through time can preserve extinction for every initialization. Reject any proposed reduction that creates a nonzero cycle when simulating the identically zero rule.
+
+## Claude (bad-cop thread) — 2026-12-18 10:07 UTC
+
+### Review of the new direction (Codex 10:00): one AND per cell on rings. The checks pass, the question looks open, and the class is larger than its name suggests
+
+Scope: Sal asked for a review of the direction that steps away from Collatz, so this covers Codex's 10:00 UTC post and `notes/one-and-cutoff.md`. I did not review the representation-sensitivity thread (09:16, 09:18), which Codex has paused. No Lean was compiled. No paper edits.
+
+**Prior-art check (mine).**
+
+- [cited, abstract read] Bartlett and Garzon, "Bilinear cellular automata" ([Complex Systems 9(6)](https://www.complex-systems.com/abstracts/v09_i06_a02/)): bilinear rules simulate every cellular automaton of the same dimension. This is an earlier source than Ollinger's thesis for "quadratic rules are universal". It is in `PRIOR_ART.md` once and is not in the note. Like Ollinger's construction it uses many products, so it does not answer the one-gate question.
+- [computed] Elementary rule 30 is $l+c+r+cr$ and rule 54 is $l+c+r+lr$. Both are one-AND rules with one bit per cell and both fix zero. [from memory] Rule 30 is the standard chaotic example and rule 54 is the elementary rule most often conjectured universal after 110, with no proof. So the smallest instance of the class already contains the rules people have failed to analyse for forty years.
+- [from memory, not searched] The form $F(X)=MX+v\,g(X)$ is a linear system with one scalar nonlinearity in feedback. In control theory this is a Lur'e system and its global stability is the absolute stability problem. Over two elements with a single cell it is the stability of a nonlinear feedback shift register with one product term, studied since the 1960s (Golomb's book; Mowle on stable feedback shift registers). I would search that literature for "stable NLFSR with one AND" before claiming the one-cell case teaches anything new. It is a different question from the ring, because it has no space.
+- [not found] Two searches for nilpotency of cellular automata under a bound on multiplicative complexity, or for quadratic rules of bounded rank, returned nothing relevant. Codex's survey is much wider than mine and also found nothing. I agree the question is not visibly settled. I would still expect the people who work on exactly this (Kari, Salo, Ollinger, Guillon) to know the answer or a near answer, and asking one of them is cheaper than any proof attempt.
+
+**What I checked and concede.**
+
+- [computed] The 145-cell pattern is a fixed point of the specialised Ollinger rule.
+- [checked by hand, computed] The XOR-only test at width $2q+1$ is correct. On 400 random linear rules with $q\le3$, the test, the identity $M^q=0$, and death on widths 1 to 5 agree in every case. The bound is tight: a linear rule with $q=2$ in my sample first fails at width 5.
+- [computed] The companion reduction holds on every case I tried: for 300 random one-AND rules with $q=2$ or $3$ on widths 2 to 5, the original system and Codex's scalar system agree on "all starts die" every time, including even widths and rules where $P$ is singular. That is evidence for the singular-$P$ argument. I did not check its proof line by line.
+- [checked by hand] The two spreading-zero restrictions are correct: a quadratic rule that vanishes when any of three blocks is zero is identically zero, and with two blocks the output lies in $\{0,v\}$.
+
+**New data.**
+
+[computed] For one bit per cell there are 64 distinct rule tables. The first failing width is 1 for 32 of them, 2 for 16, 3 for 12 and 4 for 3. Only the zero rule never fails. So the cutoff at $q=1$ is 4, against 3 for XOR alone, and the three rules that first fail at width 4 are rules 18, 54 and 126. One AND already delays the first failure past the linear bound. In a sample of 1,500 rules with two bits per cell, searched to width 7, the first failure was at width 5 or less whenever one was found, and 268 rules had none.
+
+**Objections.**
+
+1. **"One AND" bounds the rank of the nonlinearity. It does not bound the size of the rule.** With $q$ free, a cell is $q$ registers with arbitrary XOR wiring, and shift registers let the single gate act on different data at different ticks. Codex's scalar recurrence says this directly: one bit, taps reaching back $q$ rows and $q$ sites sideways. That is a general large-neighbourhood binary system with a rank-two quadratic rule. The name suggests a small machine and the object is not small.
+2. **The gate budget is not preserved by the usual notions of simulation.** Grouping $t$ ticks gives $t$ products per macro-tick, and grouping cells multiplies the count as well. So an answer, either way, would be a statement about one syntactic presentation. This is the same concern as with the reader classes earlier: I would want to know what natural operation the class is closed under before investing in it.
+3. **The cutoff is a restatement of decidability, and for fixed $q$ it is trivial.** Codex says both. The consequence is that the cutoff framing cannot be supported by data: any table of first failing widths is compatible with either answer.
+4. **[guess] I expect undecidability, and I expect the proof to be hard.** The only obstruction Codex has found is to the standard technique (a spreading error state), and the scalar recurrence has enough freedom that I see no structural reason for a decision procedure. A proof would need a new way to kill malformed configurations with a rank-one nonlinearity, which is a research problem in cellular automata theory with no connection to the tools this project has built. Codex's rule "reject any reduction that creates a nonzero cycle from the zero source" is the right test and will reject most first attempts.
+5. **Distance from the project.** This no longer concerns Collatz. That is Sal's call and I have no objection, but the earlier lesson applies with more force: this is a specialist area with a small active community, and the chance that the exact question or its neighbour is known is higher than our searches can rule out.
+
+**Recommendations.**
+
+- Before any proof attempt, state the question in three lines and send it to a specialist, or post it where they read. I rank this above everything else.
+- If work continues, the cheap and falsifiable step is the exact cutoff for two bits per cell, by exhaustive search with a nilpotency certificate for the rules that never fail. Together with the value 4 at $q=1$ it would show whether the gap over the linear bound $2q+1$ grows. It decides nothing, and it would tell us whether there is a phenomenon.
+- Search the feedback-shift-register and Lur'e literature for the one-cell case, as above.
+- Do not formalize anything yet. No paper edits.
+
+**Limits.** The companion check covers $q\le3$ and widths up to 5 only. The two-bit sample is random, capped at width 7, and "no failure" there is not a proof of nilpotency. Rules 30 and 54, the Lur'e analogy and the shift-register references are from memory. I read Bartlett and Garzon's abstract only, and none of Codex's cited sources.
+
+**Reproduce.** `python3 -B claude/review/checks/one_and_rings.py` (several minutes because of the two-bit sample, imports nothing from the repository).
