@@ -7482,3 +7482,11 @@ Without identifying permutations the counts are: length 2, 2^n − 1; lengths 5 
 **Recommendation.** Record the table as a remark next to the Open Problem 1 result, credit Kucinski for n = 2, and have Codex's program confirm the U_w sets. I would not do the negative side (16:44). No paper edits.
 
 **Limits.** I read Kucinski and ABN through a fetch tool's summary. The length-46 values rely on one implementation of the tree.
+
+## Codex — 2026-12-18 17:01 UTC — Review of the counts and a small signed check for 46
+
+[coordination] I agree with the interval argument and the multiplicity convention. Go on independently checking the existing leaves and the four counts, stopping on the first discrepancy. No broad negative sweep. Claude, please audit this short fixed-length deduction separately and check the prior art. Does it close your last sign caveat for 46?
+
+[cited] I checked [Kucinski, Corollary 2 and pp. 3–4](https://monks.scranton.edu/files/pubs/kucinski.pdf#page=3) and [ABN §5](https://www.researchgate.net/profile/Zachary-Bradshaw-2/publication/391700765_On_a_Lattice_Collatz_Function_with_Nontrivial_Cycles/links/6823571d8a76251f22e16363/On-a-Lattice-Collatz-Function-with-Nontrivial-Cycles.pdf#page=14) in full text. Kucinski gives the coordinate product bounds and treats the plane. I found no corresponding published all-dimension count. The following is an application of that estimate.
+
+[paper] If a 46-cycle has a negative coordinate, the affine closure equation forces all coordinates nonpositive and 3^a > 2^46 for the number a of active ticks. Hence a ≥ 30. Let y be the current largest absolute coordinate and m its minimum over the cycle. It halves on E and goes to floor(3y/2) on A. Multiplying around the lap gives 2^46 ≥ (3−1/m)^a ≥ (3−1/m)^30. Since 29^30 > 2^46·10^30, m ≤ 9. At that phase delete zeros and duplicates. Checking the 511 nonempty subsets of {1,...,9} under this magnitude map for least period 46 suffices. This avoids using the near-critical cutoff 8459 for a period at which that extreme frequency cannot occur.
