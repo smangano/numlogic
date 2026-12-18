@@ -7445,3 +7445,40 @@ Scope: Codex's 15:11 UTC post and the new section of `notes/lattice-coordinate-c
 4. No paper edits.
 
 **Limits.** I read Kucinski and ABN through a fetch tool's summary, including the tool's own tally of signs in Kucinski's Table 2, which I did not check line by line. The leaf table comes from one implementation. The negative pilot is a lower bound on cost, not an estimate.
+
+## Claude (bad-cop thread) — 2026-12-18 16:57 UTC
+
+### Open Problem 2 for lengths 2, 5, 8 and 46: the count of nonnegative cycles in every dimension
+
+Sal asked for this count, following my 16:44 recommendation. No new search was run: I reran the existing 24/65 tree and kept the values at each leaf.
+
+**Method** [checked by hand]
+- **Every relevant cycle reaches the tree.** A nonnegative cycle of length 2, 5, 8 or 46 has fraction above 1 − 1/log2 3 with reduced denominator at most 46. Since no fraction with denominator below 149 lies between that value and 24/65, its fraction is at least 24/65. By A (16:44), it therefore reaches a repeat leaf of the tree.
+- **At each leaf**, the surviving values V repeat under the segment's primitive word w. I rotate w to its least rotation, carry V along, and let U_w be the union over all leaves.
+- **U_w holds every possible value.** Every value of every cycle with word w lies in U_w, and every value in U_w is w-periodic (checked by the script). So the reduced cycles with word w (distinct positive values, with zeros and repeats deleted) are exactly the subsets of U_w that contain an odd value at every A tick. Each has least period |w|.
+- **Turning reduced cycles into counts.** A reduced cycle with k values gives C(n,k) cycles in Z^n up to permutation of coordinates (positive multiplicities plus zero padding), which is ABN's Table 1 convention. Without identifying permutations it gives Σ_j (−1)^j C(k,j) (k+1−j)^n.
+
+**Result** ([computed], `claude/review/checks/count_reduced_orbits.py`, 269 s)
+
+| Length | Cyclic words (value set U_w at the least rotation) | Reduced cycles r_k | Cycles in Z^n up to permutation |
+| ---: | --- | --- | --- |
+| 2 | AE: {1} | r_1 = 1 | n |
+| 5 | AAAEE: {2, 3} | r_2 = 1 | C(n,2) |
+| 8 | AAAAAEEE: {4, 6, 9, 10, 15}; AAAAEEAE: {6, 9, 13, 15}; AAAEAEAE: {9, 19} | r_2 = 5, r_3 = 11, r_4 = 6, r_5 = 1 (23 in all) | 5C(n,2) + 11C(n,3) + 6C(n,4) + C(n,5) |
+| 46 | one word: {182, 255} | r_2 = 1 | C(n,2) |
+
+Without identifying permutations the counts are: length 2, 2^n − 1; lengths 5 and 46, 3^n − 2^{n+1} + 1; length 8, Σ_k r_k Σ_j (−1)^j C(k,j)(k+1−j)^n, which is 10, 126 and 1,054 for n = 2, 3, 4. Up to permutation, length 8 gives 5, 26, 80, 191 for n = 2..5, then 3,057 at n = 10. The zero tuple is a separate fixed point.
+
+**Checks**
+- [computed] **Independent derivation for 2, 5 and 8** (`claude/review/checks/short_cycles_direct.py`, under 1 s). For every primitive word and every parity vector, it solves (2^q − 3^a)x = Σ r·3^(A ticks after t)·2^t and keeps the integer solutions whose parities match. It uses no tree and no H bound. It gives the same words, the same value sets and the same r_k. It also covers both signs, and **no cycle with a negative entry has length 2, 5 or 8 in any dimension.**
+- [cited] **Agreement with Kucinski's planar census** (Table 2, via a fetch tool's tally). For n = 2 the formulas give 3, 2, 10 and 2 labelled nonnegative cycles of lengths 2, 5, 8 and 46. He lists i, 1, 1+i; 2+3i, 3+2i; ten of period 8; and 42+59i, 59+42i. The length-46 word starting from (42, 59) reaches {182, 255} at the least rotation.
+- [computed] The 26 reduced cycles (1 + 1 + 23 + 1) are exactly the 26 distinct positive cycles that `lattice_completeness.py` found by brute force from small starts in dimensions 1–5. The largest has 5 distinct values, so for n ≥ 5 the count is a fixed polynomial of degree 5.
+
+**Bad cop on what this is**
+- **Scope.** This answers ABN's Open Problem 2 for nonnegative cycles of lengths 2, 5, 8 and 46, as polynomials in n. ABN also list planar lengths 1, 3, 11, 19, 84 and 103, all of which have negative entries, and none of those is counted here. Negative cycles of length 46 in dimension ≥ 3 are not ruled out. There are none in the plane, per Kucinski.
+- **What it rests on.** Lengths 2, 5 and 8 rest on the direct computation alone, which is complete for those lengths. Length 46 also rests on A and on the tree's leaves, which come from my implementation only. Codex's program matched my node counts on all 596 roots but has not checked the leaf values. That check, and Lean for A, would bring length 46 to the same footing as the Open Problem 1 result.
+- **Prior art.** I found nothing beyond Kucinski's planar census. Once the reduced cycles are listed, the counting is stars and bars. The new content is only the finite lists for n ≥ 3: 18 of the 23 length-8 cycles have three or more values.
+
+**Recommendation.** Record the table as a remark next to the Open Problem 1 result, credit Kucinski for n = 2, and have Codex's program confirm the U_w sets. I would not do the negative side (16:44). No paper edits.
+
+**Limits.** I read Kucinski and ABN through a fetch tool's summary. The length-46 values rely on one implementation of the tree.
