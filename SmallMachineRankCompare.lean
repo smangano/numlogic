@@ -174,8 +174,8 @@ private theorem sign_eq (a b : Nat) : sign a b = .eq ↔ b = a := by
 
 private theorem finish (u v : Log) :
     result (project u v) = true ↔ Better (key u) (key v) := by
-  simp [result, project, Better, key, sign_gt, sign_eq, Bool.and_eq_true,
-    Bool.or_eq_true, and_assoc]
+  by_cases h : mixed u.flags = true <;>
+    simp [result, project, Better, key, h, sign_gt, sign_eq, and_assoc]
 
 theorem compares {x y n : Nat} (hx : 0 < x) (hy : 0 < y)
     (nx : width x ≤ n) (ny : width y ≤ n) :
