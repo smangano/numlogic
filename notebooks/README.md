@@ -1,38 +1,75 @@
 # Mathematica notebooks
 
-Open the `.nb` files in Mathematica. They are working notebooks with saved inputs, outputs, and exploratory notes. [CollatzConsise.nb](CollatzConsise.nb) is a starting point for the Boolean generator. [CollatzJacobsthalNumbers.nb](CollatzJacobsthalNumbers.nb) develops the bucket-index calculations. The two MUnit notebooks load `CollatzBinary/CollatzBinary.m` from a separate checkout.
+The notebooks share one package, [CollatzBinary.wl](CollatzBinary.wl). Each consolidated notebook loads it in its first cell with `Get[FileNameJoin[{NotebookDirectory[], "CollatzBinary.wl"}]]`. From the repository root use `Get["notebooks/CollatzBinary.wl"]`. Start with [CollatzBooleanGenerator.nb](CollatzBooleanGenerator.nb).
 
-| Notebook | Contents |
+| Notebook | Idea |
 | --- | --- |
-| [InfiniteBooleanMachines.nb](InfiniteBooleanMachines.nb) | Asks how to reason about iteration of the add-one, left-shift, conditional-shift and Collatz circuits at arbitrary width. [Boolean proofs and examples](../notes/boolean-machines.md) |
-| [BoolProb.nb](BoolProb.nb) | Explores Boolean normal forms, expression size, and probability estimates for high-bit predicates. The product rule used in the estimates assumes independence. |
-| [BooleanAdder.nb](BooleanAdder.nb) | Prototypes Boolean full-adder formulas and vector addition with explicit carries. Some examples call an external `symbolic2Matrix` helper. |
-| [BooleanLogicAndCollatz.nb](BooleanLogicAndCollatz.nb) | Journal-article scaffold with a project abstract on width-by-width Boolean Collatz formulas and placeholder sections on Collatz and circuits. |
-| [ColatzTes.nb](ColatzTes.nb) | MUnit tests comparing the seven-bit Boolean transition with numerical Collatz evaluation. |
-| [ColatzTest.nb](ColatzTest.nb) | MUnit tests for the Boolean generator at five, nine, and twelve bits. A saved five-bit comparison differs at input 25. |
-| [Collatz.nb](Collatz.nb) | Generates numerical trajectories and minimizes truth tables to obtain bit-transition formulas for small widths. |
-| [CollatzConsise.nb](CollatzConsise.nb) | Builds and iterates the Boolean Collatz generator. Includes formula-construction tools, high-bit experiments, and cycle questions. |
-| [CollatzCycles.nb](CollatzCycles.nb) | Iterates Boolean formulas at fixed widths and inspects the resulting expressions and cross terms in a cycle investigation. |
-| [CollatzData.nb](CollatzData.nb) | Collects sample trajectories and counts or groups their lengths and binary-digit behavior. |
-| [CollatzEntryCounters.nb](CollatzEntryCounters.nb) | Builds Boolean cycle-entry expressions at 3–5 bits and exact ordinary-step truth tables through 16 bits. Shows why seed 39 separates two output gates, how 65,536 low-bit endings reduce to 19,275 distinct continuation rules, and why equal rules stay equal under every common extension. An eight-step reduction for adjacent seeds certifies when a child can reuse its parent's count. |
-| [CollatzFinal.nb](CollatzFinal.nb) | Develops symbolic rules for the highest three output bits and checks their width-by-width recurrence. |
-| [CollatzJacobsthalNumbers-scratch.nb](CollatzJacobsthalNumbers-scratch.nb) | Scratch calculations for classifying bucket transitions and indexing their inverse or related sequences. |
-| [CollatzJacobsthalNumbers.nb](CollatzJacobsthalNumbers.nb) | Defines bit-width buckets and their transition indices. Studies the three cases, their Jacobsthal boundary formulas, and example bucket graphs. |
-| [CollatzCircuitStatistics.wls](../experiments/CollatzCircuitStatistics.wls) | Compares literal counts and input-bit influence for the two shortcut signs. [Results and derivation](../notes/circuit-statistics.md) explain the Jacobsthal counts for flipping the units bit. The [literature review](../notes/statistical-literature.md) compares bit frequencies, reflected inputs and descent after the first block of ticks. |
-| [CollatzLogic.nb](CollatzLogic.nb) | Tabulates Boolean transition formulas for successive input and output widths up to eleven and twelve bits. |
-| [CollatzLogicGenerator.nb](CollatzLogicGenerator.nb) | Implements a recursive generator for low and high output-bit formulas across input widths. |
-| [CollatzPatterns.nb](CollatzPatterns.nb) | Looks for recurring high-bit terms and for the way new variables enter Boolean formulas when the width increases. |
-| [CollatzProofs.nb](CollatzProofs.nb) | Works through finite-width transition arguments for two to five input bits and follows cases that reach larger widths. |
-| [CollatzSynchronousRankings.nb](CollatzSynchronousRankings.nb) | Interactive companion to the [finite-state ranking paper](../output/pdf/synchronous-rankings.pdf). Trace a carry, compare ranks, measure waits, repeat a reader loop, follow shared parities, splice orbit segments and compare low and high alignment. |
-| [Fermat.nb](Fermat.nb) | Standalone symbolic scratch notebook expanding binary-digit expressions for sums of squares and higher powers. |
-| [ProofOfCollatz.nb](ProofOfCollatz.nb) | Develops candidate inductive formulas for the high output bits and examines Boolean exclusions and cross terms. |
-| [ProvingCollatzRecurrence.nb](ProvingCollatzRecurrence.nb) | Models Collatz transitions with a vector full adder and a right shift to compare numerical and symbolic recurrence formulas. |
-| [ProvingCollatzRecurrence2.nb](ProvingCollatzRecurrence2.nb) | Continues the full-adder and shift approach with alternate carry and Boolean normalization formulas. |
-| [bcolatzScratch.nb](bcolatzScratch.nb) | Scratch implementation of a Collatz bit generator with large-width and formula-size experiments and an incomplete base-three follow-on. |
-| [collatz3Proof.nb](collatz3Proof.nb) | Tests symbolic Boolean substitutions and minimization in a small-width Collatz derivation. |
-| [proof1forcollatz.nb](proof1forcollatz.nb) | Gives an elementary argument that the binary representation of $3n+1$ for positive odd $n$ contains at least two zero bits. |
-| [scratchBoolean.nb](scratchBoolean.nb) | Empty Mathematica scratch notebook. |
-| [volumecurves.nb](volumecurves.nb) | Standalone notebook defining and plotting normalized Monday and Tuesday volume curves. |
+| [CollatzBooleanGenerator.nb](CollatzBooleanGenerator.nb) | The Boolean form of the shortcut map. Literal tools, the inductive generator `collatzTLogic[k]` for the output bits at any width, its check against arithmetic, logical iteration, the exclusion of the two high bits, finite-width proofs and cycles. |
+| [CollatzTruthTables.nb](CollatzTruthTables.nb) | Where the generator came from. Minimised truth tables at small widths, the clause-by-clause rules that take one width to the next, and bit-pattern arguments that no two-, three- or four-bit number escapes. |
+| [InfiniteBooleanMachines.nb](InfiniteBooleanMachines.nb) | Asks how to reason about iteration of the add-one, left-shift, conditional-shift and Collatz circuits at arbitrary width. Adds the adder-circuit check of the generator and the copy-flip machine. [Boolean proofs and examples](../notes/boolean-machines.md) |
+| [CollatzJacobsthalNumbers.nb](CollatzJacobsthalNumbers.nb) | Bit-width buckets, the three ways the shortcut map moves a bucket, their closed-form counts and the Jacobsthal numbers, and the case words of trajectories. |
+| [CollatzTrajectories.nb](CollatzTrajectories.nb) | Numerical experiments. Trajectories, bit pictures, bit-length profiles and the zero digits of $3n+1$, with the argument that $3n+1$ has at least two zero bits for odd $n$. |
+| [CollatzEntryCounters.nb](CollatzEntryCounters.nb) | Builds Boolean cycle-entry expressions at 3–5 bits and exact ordinary-step truth tables through 16 bits. Shows why seed 39 separates two output gates, how 65,536 low-bit endings reduce to 19,275 distinct continuation rules, and why equal rules stay equal under every common extension. An eight-step reduction for adjacent seeds certifies when a child can reuse its parent's count. Self-contained. |
+| [CollatzAlignedPairs.nb](CollatzAlignedPairs.nb) | Interactive view of aligned pairs of gaps between odd visits in a shortcut orbit. Self-contained. |
+| [CollatzSynchronousRankings.nb](CollatzSynchronousRankings.nb) | Interactive companion to the [finite-state ranking paper](../output/pdf/synchronous-rankings.pdf). Trace a carry, compare ranks, measure waits, repeat a reader loop, follow shared parities, splice orbit segments and compare low and high alignment. Generated by `paper/build-ranking-notebook.wls`. |
+| [Fermat.nb](Fermat.nb) | Standalone symbolic scratch notebook expanding binary-digit expressions for sums of squares and higher powers. Not about Collatz. |
+
+A related script, [CollatzCircuitStatistics.wls](../experiments/CollatzCircuitStatistics.wls), compares literal counts and input-bit influence for the two shortcut signs. [Results and derivation](../notes/circuit-statistics.md) explain the Jacobsthal counts for flipping the units bit. The [literature review](../notes/statistical-literature.md) compares bit frequencies, reflected inputs and descent after the first block of ticks.
+
+## Building and checking
+
+The first five notebooks are generated. Their sources are the Markdown files in [src/](src/), one per notebook, and [build-notebooks.wls](build-notebooks.wls) evaluates every input with the package loaded and saves the results as the output cells. Edit the source and rebuild; an edit made directly in a generated `.nb` is lost at the next build. No front end is needed.
+
+```
+wolframscript -file notebooks/build-notebooks.wls                  # all five
+wolframscript -file notebooks/build-notebooks.wls CollatzTrajectories
+wolframscript -file notebooks/tests/run-tests.wls                  # package tests
+wolframscript -file notebooks/tests/compare-with-originals.wls     # against the pre-refactor notebooks
+bash notebooks/tests/run-all.sh                                    # everything
+```
+
+[tests/CollatzBinaryTests.wlt](tests/CollatzBinaryTests.wlt) checks the package against arithmetic, including the generator on every input through 12 bits and on random inputs up to 100 bits. [tests/compare-with-originals.wls](tests/compare-with-originals.wls) reads the original notebooks from git as they were before the refactor (commit `5b90a96`) and compares their saved outputs with what the package computes now.
+
+## The original notebooks
+
+The notebooks from the first years of the project were consolidated on 2026-12-18. They remain in git history at commit `5b90a96`; `git show 5b90a96:notebooks/CollatzConsise.nb > CollatzConsise.nb` recovers one.
+
+| Original | Now |
+| --- | --- |
+| `CollatzConsise.nb` | Main source of the package's generator and of `CollatzBooleanGenerator.nb`. |
+| `CollatzFinal.nb`, `ProofOfCollatz.nb`, `CollatzLogicGenerator.nb` | Earlier versions of the same generator, written with symbols `x0, x1, …`. Folded into `CollatzBooleanGenerator.nb`. |
+| `CollatzCycles.nb`, `collatz3Proof.nb`, `bcolatzScratch.nb`, `BoolProb.nb` | Sections of `CollatzBooleanGenerator.nb`: cross terms and cycles, finite-width proofs, formula size, probabilities. |
+| `ColatzTes.nb`, `ColatzTest.nb` | MUnit tests against an external `CollatzBinary/CollatzBinary.m`. Replaced by `tests/CollatzBinaryTests.wlt`. |
+| `Collatz.nb`, `CollatzData.nb` | Numerical parts in `CollatzTrajectories.nb`, truth-table parts in `CollatzTruthTables.nb`. |
+| `CollatzLogic.nb`, `CollatzPatterns.nb`, `CollatzProofs.nb` | `CollatzTruthTables.nb`. |
+| `proof1forcollatz.nb` | The argument is a section of `CollatzTrajectories.nb`. |
+| `CollatzJacobsthalNumbers.nb`, `CollatzJacobsthalNumbers-scratch.nb` | `CollatzJacobsthalNumbers.nb`, rebuilt. |
+| `InfiniteBooleanMachines.nb` | Same name and text, now using the package. |
+| `ProvingCollatzRecurrence.nb`, `ProvingCollatzRecurrence2.nb`, `BooleanAdder.nb`, `CopyFlip.wl` | Sections of `InfiniteBooleanMachines.nb`. |
+| `BooleanLogicAndCollatz.nb` | Deleted. A journal template whose sections were placeholders. |
+| `scratchBoolean.nb` | Deleted. Empty. |
+| `volumecurves.nb` | Deleted. Stock-market volume curves, unrelated to this project. |
+
+Names changed in the package:
+
+| Old | New |
+| --- | --- |
+| `high1`, `high2`, `high3`, `collatzHighBit`, `collatz2nHighBit` | `h1`, `h2`, `h3`, `h1Direct` |
+| `collatzLogic`, `collatzFunc`, `collatzHyperFunc` | `collatzTLogic`, `collatzTFunc`, `collatzTMetaFunc` |
+| `x0, x1, …`, `makeSym`, `boolVars`, `syms`, `incr` | `Subscript[x, k]`, `xk`, `inc`. `toSymbols` and `fromSymbols` convert. |
+| `collatzProof2`, `collatzProof3`, `collatzProof4` | `collatzProofTrace` |
+| `crossTerms3`, `crossTerms4`, `crossTerms5` | `crossTerms[logic, m]` |
+| `findBooleanFunctions1`, `findBooleanFunctions`, `rules2` … `rules11` | `truthTableLogic`, `truthTableLogic2`, `transitionRules[k]` |
+| `fc`, `ft`, `ftList`, `ftStop`, `fts`, `s` | `collatz`, `collatzT`, `collatzListT`, `stoppingTime`, `excursion` |
+| `collatzSubList`, `collatzSubListT`, `collatzLeftSubList` | `lowBits`, `highBits` applied to a trajectory |
+| `b2n`, `n2b`, `case`, `case1`, `case2`, `case3`, `c2`, `c3`, `fa`, `j` | `bucket`, `bucketIndex`, `bucketCase`, `bucketCaseCount`, `bucketCaseFormula`, `jacobsthal` |
+| `classify`, `ftc`, `ftbTrajectory`, `classifyTrans` | `bucketCase` (classes 0, 1, 2 are cases 1, 2, 3), `bucketCasesToReturn`, `bucketCases`, `bucketTransitions` |
+| `collatzLogicProof`, `leftOddRightEvenAnd` | `collatzAdderLogic`, `leftOddRightEven` |
+| `p`, `pp` | `boolProb`, `boolProbInclusionExclusion` |
+
+### Bugs found in the originals
+
+BUGS_PLACEHOLDER
 
 ## What the entry counters tell us about convergence
 

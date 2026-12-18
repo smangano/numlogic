@@ -16,7 +16,7 @@ The repository was reorganized on 2026-12-18. This file says where things live a
 | `output/pdf/` | Built PDFs. |
 | `lean/` | Lean modules that need only `Std`, with the module table and build instructions in `lean/README.md`. Flat, so module names and `import` lines are the file names. Compile from inside this directory: `lean -o <out>/<Module>.olean <Module>.lean` with `LEAN_PATH=<out>`. |
 | `mathlib/` | Lean modules that need Mathlib. |
-| `notebooks/` | Mathematica notebooks and `CopyFlip.wl`, described in `notebooks/README.md`. |
+| `notebooks/` | Mathematica notebooks and their shared package `CollatzBinary.wl`, described in `notebooks/README.md`. The consolidated notebooks are built from `notebooks/src/*.md` by `notebooks/build-notebooks.wls`, and `notebooks/tests/` holds the package tests. |
 | `experiments/` | Python, Wolfram, C++ and CSV files for exact-arithmetic experiments and audits, described in `experiments/README.md`. Run from the repository root, for example `python3 -B experiments/CollatzPairChecks.py`. |
 | `claude/<name>/` | Claude's working directories, formerly `claude-<name>/`. |
 | `tools/` | Repository maintenance scripts. |
@@ -25,7 +25,7 @@ The repository was reorganized on 2026-12-18. This file says where things live a
 
 - A new Lean module without Mathlib goes in `lean/`. With Mathlib it goes in `mathlib/`.
 - A new experiment or audit script, and any data file it reads or writes, goes in `experiments/`.
-- A new notebook goes in `notebooks/`.
+- A new notebook goes in `notebooks/`. Shared Wolfram code goes in `notebooks/CollatzBinary.wl` with a test in `notebooks/tests/CollatzBinaryTests.wlt`.
 - A research note (`.md`) goes in `notes/`. A paper source (`.tex`) and its check script go in `paper/`, and the PDF in `output/pdf/`.
 - A new detailed result for the README goes in `results/` as its own file, with one summary bullet in `README.md` linking to it. Add the module to the table in `lean/README.md`.
 

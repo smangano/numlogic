@@ -74,7 +74,7 @@ Table 1494 starts in the copying phase, 14031 at the first flip, 18015 at the se
 
 ## 4a. Copy-flip studied
 
-Everything here is for table 1494 unless said otherwise. Scripts: `cycles.c`, [CopyFlip.wl](../notebooks/CopyFlip.wl).
+Everything here is for table 1494 unless said otherwise. Scripts: `cycles.c`, `copyFlip` in [CollatzBinary.wl](../notebooks/CollatzBinary.wl).
 
 **As Boolean expressions.** `[computed]` Let $p_i$ say that a flip is pending at wire $i$:
 
