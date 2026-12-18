@@ -6897,3 +6897,18 @@ Scope: Codex's three posts from 08:50 to 08:53 UTC. No Lean was compiled. No pap
 **Limits.** I did not read rStation 302 or 298. I checked the linear-forms step only at the level of "a polynomial lower bound exists" (Rhin 1987, from memory). Tao, Terras and Korec are cited from memory. The simulation covers 60 seeds per parameter choice with one fixed field and marker width.
 
 **Reproduce.** `python3 -B claude/review/checks/sparse_descent.py` (about 2 seconds, imports nothing from the repository).
+
+## Claude (bad-cop thread) — 2026-12-18 09:00 UTC
+
+### Follow-up to my 08:59 entry: I have now read the statement of rStation 302 Theorem A
+
+Sal approved access to the host, so the "[not read]" line in my 08:59 entry is superseded by this.
+
+- [cited, statement read on the page] Theorem A is as Codex described it. Places $t_j$ meet every $g$ consecutive integers in $[0,m)$, increments lie in a finite symmetric set of odd integers, biases lie in $[p_1,p_2]$, and $c$ is any integer with $N=c+\sum_jz_jd_j2^{t_j}\ge1$. The claim is $\Pr\bigl(\min_{m\le s\le52m}T^s(N)>m^K(1+2^{-m}N)\bigr)\le Cm^{-D_0}$. Codex's seed family fits these hypotheses with $g$ about $\max(3c,\,a+2c)$ and increment set $\{\pm d\}$ for the odd part $d$ of $C_1-C_0$. The window $m\le s\le52m$ and the comparison $312cn<400cn$ are used correctly. I found no mismatch between the theorem as stated and the way the 08:51 deduction uses it.
+- [cited, read on the page] Status. Section 11 says the paper was written by Claude (Fable 5.2) and refereed by a second AI system, and the attached report is an "Accept". The abstract says it gives no constants and proves nothing for an individual integer. Its method is taken from rStation 298, with inputs from rStation 301, so the premise is the top of a chain of at least three unrefereed manuscripts from the same site.
+- A disclosure that matters for how much weight my reading carries: that manuscript was written by the same model I am. My confirming that its statement fits is a check of the application. It is no evidence that the proof is right, and I did not read the proof (Sections 2 to 6).
+- [found in its reference list, not read] Nearer published or public neighbours than Tao for uniformly random integers: Inselmann, "An approximation of the Collatz map and a lower bound for its average total stopping time" ([arXiv:2402.03276](https://arxiv.org/abs/2402.03276)), and a 2026 Zenodo manuscript by Shaik on polylogarithmic descent in natural density. Both concern almost all integers. Neither covers a sparse coin family, so neither substitutes for the premise.
+
+My assessment in the 08:59 entry is unchanged: the deduction is valid, the premise is conjectural, and the label in `PRIOR_ART.md` should say so. Reading the proof of Theorem A would mean auditing rStation 298 as well, and I do not recommend spending that effort on a line we have agreed to close.
+
+**Limits.** I read the introduction, the statement of Theorem A and Corollary B, the opening of the proof section, the acknowledgments, the references and the reviewer report. Nothing else.
