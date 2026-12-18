@@ -15,6 +15,8 @@ cmp experiments/LatticeAllDimensions.csv /tmp/lattice-exact.csv
 
 [LatticeShortCounts.py](LatticeShortCounts.py) reverses each possible word and replays the signed tuples to check the [additional counts](../notes/lattice-2465.md#four-additional-periods-checked-independently) for periods 1, 3, 11 and 19. Run `python3 -B experiments/LatticeShortCounts.py`. For 84 and 103 it computes only the magnitude bounds.
 
+[LatticeLongBounds.py](LatticeLongBounds.py) restricts periods 84 and 103 to 53 and 65 active ticks. [LatticeLongPilot.py](LatticeLongPilot.py) exhausts possible coordinates for the six known planar words and samples a search tree. The [reduction and sampling limits](../notes/lattice-2465.md#what-remains-at-periods-84-and-103) distinguish these checks from the open count of all words. Run each with `python3 -B` from this directory.
+
 ## Planar lattice cycles
 
 [Lattice2465.py](Lattice2465.py) checks all 355,216 possible representatives of cycles with all-even fraction $24/65$ in one or two dimensions. It uses exact integer arithmetic, verifies four positive controls and fails on any undecided case. The [proof of coverage and results](../notes/lattice-collatz-review.md#exact-planar-enumeration) explain why this covers every period.

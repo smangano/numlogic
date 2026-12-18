@@ -262,6 +262,75 @@ python3 -B claude/review/checks/negative_short_lengths.py | grep '^length'
 python3 -B experiments/LatticeShortCounts.py
 ~~~
 
+## What remains at periods 84 and 103
+
+**Status.** The argument here combines the Lean nonnegative gap, a written reduction and small exact Python checks. The two all-dimension counts are still open in this project. Our cost sample does not certify either search.
+
+### Only one active count survives at each length
+
+Let $q$ be the least period, $a$ the total number of active ticks and $b_t$ the number before tick $t$. By the [nonnegative gap](../lean/LatticeClassification.lean), there must be a negative coordinate. The closure equation then gives $D=3^a-2^q>0$ and all coordinates are nonpositive. Write $y$ for the magnitude of any coordinate. On A the new magnitude is $\lfloor 3y/2\rfloor$. On E it is $y/2$.
+
+Start at a minimum of $qb_t-at$ on the lap. Its net change is zero, so every prefix of the rotated word has $qb_t\ge at$. The active positions $p_i$, indexed from zero, satisfy $p_i\le\lfloor qi/a\rfloor$. With $\epsilon_i$ the parity of this coordinate just before active step $i$, expanding the recurrence gives
+
+$$
+D y_0 = \sum_{i=0}^{a-1}\epsilon_i 2^{p_i}3^{a-1-i}
+\ \le\ \sum_{i=0}^{a-1}2^{\lfloor qi/a\rfloor}3^{a-1-i}.
+$$
+
+The phase depends only on the common word. This bounds **all coordinates simultaneously**, so it suffices to test subsets of the integers from 1 through the floor of the right side divided by $D$. This is the [earlier rotation argument](lattice-coordinate-covers.md#3-a-rotation-with-all-coordinates-at-most-867) applied to magnitudes. [Fernández and Ibáñez, Theorem 8.2, Eq. (18)](https://arxiv.org/pdf/2607.24844#page=14) treat the scalar positive case with the opposite sign of the denominator. We use their positional bound and expand the signed recurrence directly.
+
+| $q$ | Smallest feasible $a$ | Bound at that $a$ | Maximum bound over all larger $a\le q$ | Nonempty sets checked for the larger counts |
+| ---: | ---: | ---: | ---: | ---: |
+| 84 | 53 | 6,143 | 12 | 4,095 |
+| 103 | 65 | 1,004 | 14 | 16,383 |
+
+The [small-box check](../experiments/LatticeLongBounds.py) evaluates the integer bound separately at every feasible $a$. It iterates each set from the last column under the signed rule, stopping at a first return or at $q$. None first returns at $q$. Thus the only remaining possibilities are **53 A and 31 E** at period 84 and **65 A and 38 E** at period 103. Both pairs are coprime. By the [cycle lemma, Armstrong, Rhoades and Williams, Theorem 3.1](https://arxiv.org/pdf/1305.7286#page=6), rotation alone still leaves $\binom qa/q$ words, over $10^{21}$ and $10^{26}$ respectively.
+
+### No additional distinct nonzero value fits the six known words
+
+Fix one of the six planar words in [ABN, Table 1, p. 4](https://www.researchgate.net/profile/Zachary-Bradshaw-2/publication/391700765_On_a_Lattice_Collatz_Function_with_Nontrivial_Cycles/links/6823571d8a76251f22e16363/On-a-Lattice-Collatz-Function-with-Nontrivial-Cycles.pdf#page=4). Use the actual positions $p_i$ at the published phase in the numerator, with all $\epsilon_i$ set to 1 for an upper bound. This needs no special rotation. The [fixed-word check](../experiments/LatticeLongPilot.py) reverses the word for every magnitude in that range.
+
+| Period | Magnitudes at the published phase | Upper bound | All returning nonzero magnitudes |
+| ---: | --- | ---: | --- |
+| 84 | 527, 461 | 704 | 461, 527 |
+| 84 | 1511, 1134 | 2098 | 1134, 1511 |
+| 84 | 1117, 903 | 1621 | 903, 1117 |
+| 84 | 1033, 1012 | 1453 | 1012, 1033 |
+| 84 | 934, 907 | 1411 | 907, 934 |
+| 103 | 249, 199 | 366 | 199, 249 |
+
+The check verifies the least periods, distinctness up to cyclic rotation, and an active tick witnessed by each coordinate alone. Consequently, each of the six words requires both values and allows only repetitions and zeros in addition. These words contribute exactly $5\binom n2$ and $\binom n2$ classes respectively. Those are **lower bounds** for the two full counts. Any additional class must use a different cyclic word.
+
+### A different phase for searching the remaining words
+
+Let $x_t$ be the largest magnitude. Both branches preserve order. Start at a maximum over the lap of
+
+$$
+H_t=x_t^a 2^{at-qb_t}.
+$$
+
+This quantity is periodic and constant across an E step. Start specifically at the active end of a maximizing plateau. At that first A step an even $x_0$ would multiply $H$ by $3^a/2^q>1$. Thus $x_0$ is odd and satisfies $(3x_0-1)^a\le 2^q x_0^a$. It is at most 8,459 or 1,385. **This phase can differ from the numerator phase.** For example, the second planar pair starts here at magnitudes 6,371 and 4,779. Applying the earlier 6,143 cutoff here would lose the cycle.
+
+The [pilot](../experiments/LatticeLongPilot.py) combines the possible maxima in a single tree, extending Claude’s [negative pilot](../claude/review/checks/negative_pilot.py). Each row tracks an initial magnitude, its current value, the active ticks it has witnessed and whether it can still be the maximum.
+
+1. Remove odd rows on E. At A, remove any odd row with $D y_t<3^{a-1}$. To see why, expand closure from that very tick. Its first term alone is $3^{a-1}$.
+2. A row remains eligible to be the maximum only if it has satisfied $y_t^a 2^{at}\le y_0^a 2^{qb_t}$ at every prefix. Remove rows larger than the largest eligible maximum. A genuine maximum remains eligible, so this cannot remove a coordinate of a real solution at the chosen phase.
+3. Reject a prefix if no eligible maximum remains or if an earlier A has lost its last odd witness. Stop sampling when at most six rows remain. A full search would directly replay at most 63 nonempty subsets at such a stop, checking the prefix, least period and word of each. The pilot does not perform this last search.
+
+Every planar example retained both coordinates throughout. The numbers of rows first fell to six or fewer after 41, 34, 25, 28, 29 and 24 ticks in table order. To gauge the cost away from the controls, we sampled 32 paths per length with seed 2465, choosing uniformly among surviving children. At each depth, weight the visited node by the product of the preceding branching degrees, then sum over the path. Each node is reached with probability equal to the reciprocal of its weight. This is [Knuth’s backtracking estimator](https://cs.stanford.edu/~knuth/persi75-talk.pdf#page=5).
+
+| Period | Smallest estimate | Median | Mean | Largest estimate |
+| ---: | ---: | ---: | ---: | ---: |
+| 84 | 1,536 | 2,383,872 | 85,843,504 | 2,046,820,352 |
+| 103 | 768 | 33,280 | 454,312 | 6,422,528 |
+
+These estimate nodes in the truncated tree only. They omit the cost of replaying subsets and the variation in work per node. The spread is too large for a runtime prediction. Period 103 is the better candidate for a capped exact search. Pending independent review, no full search was run.
+
+~~~sh
+python3 -B experiments/LatticeLongBounds.py
+python3 -B experiments/LatticeLongPilot.py
+~~~
+
 ## Scope and precedents
 
 [ABN, Proposition 8, pp. 9–10](https://www.researchgate.net/publication/391700765_On_a_Lattice_Collatz_Function_with_Nontrivial_Cycles) states the planar exclusion. Its final computational step mentions length 65. The ratio permits every multiple of 65. Our [earlier planar check](lattice-collatz-review.md#exact-planar-enumeration) treated all periods in dimensions one and two.

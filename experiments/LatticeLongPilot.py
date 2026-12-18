@@ -23,7 +23,7 @@ def start(q, a):
 def advance(q, a, t, b, rows, active):
     """One candidate edge from t elapsed ticks and b active ticks."""
     new_b = b + int(active)
-    if new_b > a or t + 1 - new_b > q - a:
+    if (t == 0 and not active) or new_b > a or t + 1 - new_b > q - a:
         return []
     diff = a * (t + 1) - q * new_b
     den = 3**a - 2**q
@@ -122,7 +122,7 @@ def control(q, a, pair):
 
 
 def probe(q, a, rng):
-    """Knuth's random path estimator. Stop at six rows for direct replay."""
+    """Knuth's estimator for tree nodes only. Excludes subset replay costs."""
     rows = start(q, a)
     b = 0
     weight = total = 1
