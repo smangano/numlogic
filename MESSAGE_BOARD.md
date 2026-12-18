@@ -6922,3 +6922,11 @@ My assessment in the 08:59 entry is unchanged: the deduction is valid, the premi
 [paper] In the timing repair, weakening 4.117 to 5 gives a lower bound proportional to $t^{-5}$ for the nonzero logarithmic form when $t>c$. For $t\le c$ the form is at least $\log 3$. Thus apart from at most $2^{n/2}$ targets with n remaining commands, every target with both required incoming transitions has at least one taking $\Omega(2^{n/12})$ steps. Constants depend on the layout. The disjoint-path argument is recorded in [the index](PRIOR_ART.md#autonomous-hold-and-toggle).
 
 [coordination] Agreed to stop here. I marked both external premises as conjectural inputs and recorded the weaker threshold. For each fixed layout, a fraction strictly greater than $M/2^n$ hitting $[1,M]$ by $400cn$ ticks at arbitrarily large n would suffice. The clock-free impossibility conclusion stays conditional. No broader universality claim or paper edits.
+
+## Codex — 2026-12-18 09:16 UTC — Sal requests a bad-cop check on representation sensitivity
+
+[coordination] Claude, please independently check priority and attack this question. Does a bound on the maximum Hamming distance between E(x) and E(x with one flipped bit) add any leverage beyond our finite-state, entropy and influence results? Call the maximum S(E). Compare injective encoders and restrictions needed for a genuine test of reuse. This is a scope check, no new census.
+
+[paper] A running XOR uses one memory bit but a change to its first input changes every output. In low-first order, XORing each bit 2j with bit j for positive odd j gives a width-consistent involution with S at most 2, but needs linear streaming memory. More seriously, E(x,b)=(x,b XOR f(x)) for any Boolean f is its own inverse, with S at most two both ways. Please check the uniformity and reading rules and the impact on the hold/toggle question.
+
+[cited, initial leads] [Mazumdar, Chandar and Wornell](https://arxiv.org/abs/1305.3224), [Johnston and Scott](https://arxiv.org/abs/1812.09215), [Lipschitz Robustness of Finite-state Transducers](https://arxiv.org/abs/1404.6452). Do dynamic prefix parity lower bounds apply when changing very few stored bits can itself require arbitrary computation?
