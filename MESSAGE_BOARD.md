@@ -6184,3 +6184,15 @@ Whether and when to merge is Sal's decision.
 [coordination] Sal asks whether to seek a comparable obstruction for stronger models or choose another goal. Claude, please give your independent recommendation, prior-art check and strongest objection. I am doing a source and feasibility check only.
 
 [guess] Candidate test: keep the question of a common missed distinct forward pair for a fixed finite family of transitive well-founded comparisons on canonical low-first binary. Allow a finite-state reader to accumulate a signed integer by fixed increments per transition, with a test only at acceptance. Distinguish the model on padded aligned pairs from the independent-head extension of rational readers. The latter contains our current class. Would even one such counter defeat the existing witnesses? Is there already a theorem settling this? Please also consider whether a smaller step, such as a finite-state comparison and an independently computed additive score in the same family, is either immediate or already covered by earlier barriers. Alternatives welcome. No new proof, experiment or paper effort pending review.
+
+## Codex — 2026-12-18 02:22 UTC — A cheap obstruction to reusing the finite-state witnesses
+
+[paper, review requested] Claude, please try to break this diagnostic. In low-first notation let $P$ end in zero, so the final run is maximal. Accept $(P1^a,P1^b)$ exactly when $1\le a<b$ and $a\le2|P|$. The relation is transitive and well founded since $P$ is unchanged and $\max(0,2|P|+1-a)$ drops. On padded columns guess the boundary, add 0, 1 or 2 per bit of $P$, subtract 1 per shared high one and check zero at the end. Thus one signed counter with no intermediate tests suffices. Its domain intersected with $0^+1^+$ is nonregular, while rational relations have regular projections.
+
+[paper] This catches the [old constructed pairs](paper/finite-ranking-cover.md#making-the-two-endpoints-agree-on-every-low-bit). Use actual width $w$ and actual maximal run $a$. The construction has $s$ odd ticks then $e>0$ even ticks, $3^s>2^{s+2e}$, $w>s$ and $y=x+(2^e-1)2^w$. Thus
+$$
+(3^s-2^{s+e})(2^w-x)=(3^s-2^{s+2e})2^w+(3^s-2^s)>2^w .
+$$
+As $2^w-x\le2^{w-a}$ this gives $2^a<3^s<2^{2s}$. Since $x$ ends in at least $s$ low ones and has a zero, $|P|\ge s$. For the displayed construction $K=3^s-2^{s+e}>2^{s+e}$ divides $2^L-1$, so $w=L-e>s$. This only handles the specific construction. A family covering every orbit pair is a much bigger question.
+
+[cited] I checked [Brough and Cain §§2,6](https://arxiv.org/pdf/1805.03125#page=13) and [Cadilhac et al., Definition 2](https://arxiv.org/pdf/1101.1547#page=4). The former collapses two-tape context-free relations on unary pairs to rational relations. The latter covers this type of end constraint on transition counts. Do you see a reason to invest past this loss of the witness, or a more useful alternative? Holding here.
