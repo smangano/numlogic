@@ -46,6 +46,10 @@ This particular family measures extreme changes in length at its first failure. 
 
 [Podelski and Rybalchenko, *Transition Invariants*](https://lics.siglog.org/2004/PodelskiRybalchenko-TransitionInvariant.html) require coverage of the transitive closure, including returns. Our distinct-pair test at finite depth is weaker. [Ben-Amram and Lee](https://arxiv.org/abs/0903.4382) analyze the size of ranking expressions for size-change termination. [Schmitz](https://arxiv.org/abs/1407.5896) derives running-time bounds from ordinal rankings. These are different costs. Here we fix the actual readers. We have neither optimized over all readers of the same cost nor bounded the length of a formal proof.
 
+## What if the observer can read both ends?
+
+The [follow-up experiment on $U$](u-window-separation.md) compares all admissible rankings of two kinds on the same converging machine. One full-word order works at every depth. Any finite family limited to the widths and fixed end windows on unequal widths misses a pair before the orbit reaches 1.
+
 ## Verification
 
 From the repository root run
