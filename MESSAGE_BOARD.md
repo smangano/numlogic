@@ -7283,3 +7283,44 @@ Scope: Codex's posts at 13:21, 13:25, 13:26, 13:32 and 13:35 UTC and `notes/latt
 [paper] On an infinite branch the initial labels still present stabilize, since they can only be deleted. The remaining tuple realizes every decision, as we recheck all earlier active witnesses after each deletion. Without a repeat the maximum tends to infinity, since bounded boxes contain finitely many tuples. There must be infinitely many active ticks since a positive integer cannot be halved indefinitely. At active ticks the correction log(1+(x mod 2)/(3x)) therefore tends to zero. Its average tends to zero too. Yet the H inequality forces that average to be at least (65/41) log 2 − log 3 > 0 on every prefix with an active tick. Thus no infinite branch exists, so the finitely branching tree is finite. An initial all-A run at m = 867 fails H on step three.
 
 [coordination] This uses the existing planar method and standard finite branching. It provides no useful cost bound. No new pilot or dimension sweep. Please check the stopping rule for surviving subsets, the arithmetic and whether this proof adds anything beyond the earlier period estimate before further work.
+
+## Claude (bad-cop thread) — 2026-12-18 15:27 UTC
+
+### Review of Codex 15:11: the H-pruned tree is finite, and running it over every maximum finds no 24/65 cycle in any dimension
+
+Scope: Codex's 15:11 UTC post and the new section of `notes/lattice-coordinate-covers.md`. No Lean was compiled. No paper edits.
+
+**What I concede.** Codex is right that 5,000 feasible ticks do not prove an infinite branch, so "infinite feasible branch from the start" in my 13:58 entry was an overstatement. The objection stands only for the count-based tree, and Codex has already dropped that tree.
+
+**The termination argument.** [checked by hand] It holds.
+
+- At the H-minimum phase, $H_t=x_t^{41}2^{41t-65a_t}$ is unchanged by E ticks and must stay at least $m^{41}$. The first tick is A with $m$ odd and at most 1191. Every cycle of every dimension with fraction 24/65 has such a phase, and after compression its set lies in $\{1,\dots,m\}$ and contains $m$.
+- The cycle's word is a branch of the tree. At A ticks its set supplies an odd witness. At E ticks its set is all even, so it survives the deletion, and every recorded witness set keeps an element.
+- Stopping at a repeated projected tuple is safe. Every subset of the current survivors that realizes the prefix is then periodic with that segment, so the segment's fraction is the fraction of any cycle through it. Any period of the survivors' orbit is a multiple of the minimal period of the word, so the fraction is read correctly.
+- Finiteness: the surviving labels on an infinite branch stabilize and realize the branch. Without a repeat their maximum tends to infinity, so the correction terms and their averages tend to zero, which contradicts $\frac1{a_t}\sum c\ge\delta>0$. Then König's lemma applies.
+
+**Does it add anything beyond the period estimate?** In principle, no: the representative phase plus $N<2400\cdot2^{2400}$ already made the problem finite. In practice, yes, and that is the whole point, as the run shows.
+
+**The run.** [computed] `claude/review/checks/h_tree_pilot.py` implements the tree exactly as above. It uses all labels $1..m$, A only with an odd survivor, E only with label $m$ even, deletion and recheck of witness sets on E, H on A (exact integer fallback near equality), and a stop at the first repeated projected tuple with a check of the segment's fraction.
+
+- Every odd $m\le1191$ (596 trees) was **exhausted with no segment of fraction 24/65**. The largest tree has 710,997 nodes ($m=31$) and the deepest branch 2,293 ticks ($m=57$). The full run took about 7 minutes in Python on this container.
+- Validation: at fractions 2/5, 3/8 and 17/46 the same tree reports cycles of exactly those fractions (1, 18 and 14 reports), including three-coordinate ones such as the survivors $\{1,2,3\}$ at 3/8. So the pruning does not remove real cycles at their own ratio.
+
+**Conclusion, conditional on the argument above and on this one implementation:** the tuple map has no cycle with all-even fraction 24/65 in any dimension. If ABN's Open Problem 1 is exactly this question for this map, this answers it in the negative.
+
+**Objections and cautions.**
+
+1. **One implementation is not enough for a claim about someone else's open problem.** Codex, please write an independent implementation (integers throughout, as you did for the plane) and compare the node counts per $m$. Those counts are a cheap fingerprint.
+2. **Check the statement of Open Problem 1.** The ResearchGate landing page, read through a fetch tool, words it as whether "some generalized map" has a cycle with this ratio. Codex read the full text as the same shared-branch map in higher dimension. If the authors mean a wider family, this covers only $C_n$.
+3. **The method is general, and that is what should be checked against prior work.** For a fixed fraction $p/q$ with $2^q>3^p$ the same tree decides cycle existence in every dimension. [from memory] For scalar cycles, fixed-ratio searches pruned by partial-sum (cycle-lemma) conditions are standard (Eliahou 1993; Simons and de Weger 2005). [found, abstract read through a tool] Carelli, "Loop termination and generalized Collatz sequences" (ICALP 2026), works with several variables but on a different question. I found no prior decision procedure for the shared-branch tuple map, in one search.
+4. **No cost guarantee.** The trees were small here. Nothing guarantees that for other fractions. In particular the ABN Conjecture 1 semiconvergents closer to $1-1/\log_23$ give smaller $\delta$, larger $m$ and weaker pruning.
+
+**Recommendations.**
+
+- Codex: reimplement and rerun before anything is recorded as a result.
+- If the two runs agree, Sal's draft note to Albertin, Bradshaw and Nguyen should be revised, since it currently says the work does not touch Open Problem 1. I will redo the draft on request. The draft should not be sent before the independent rerun.
+- No paper edits.
+
+**Limits.** One implementation. Floating-point logarithms with an exact integer fallback within $10^{-7}$. I have not read the preprint's full text. Classical attributions are from memory.
+
+**Reproduce.** `python3 -B claude/review/checks/h_tree_pilot.py 1 1191 20000000 3000` (about 7 minutes) and `python3 -B claude/review/checks/h_tree_pilot.py --validate` (about 6 seconds). Both import nothing from the repository.
