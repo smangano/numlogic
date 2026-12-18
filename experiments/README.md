@@ -2,6 +2,14 @@
 
 A family certified by an affine identity applies to all lifts covered by that identity. A scan over a finite range checks that range.
 
+## One AND per cell on a ring
+
+[OneAndRings.py](OneAndRings.py) replays the 1,500 two-bit draws from [part 6](../claude/review/checks/one_and_rings.py), checks every start at widths one through seven until the first failure, and compares the nonlinear survivors with the [table file](OneAndRings.txt) read by [Lean](../lean/OneAndRings.lean). The [proof and four-cell example](../results/one-and-rings.md) cover arbitrary widths. The audit defaults to the host CPU count.
+
+```sh
+python3 -B experiments/OneAndRings.py --jobs 128
+```
+
 ## A full adder and programmable Boolean gates
 
 [CollatzGates.py](CollatzGates.py) uses the ordinary shortcut map, including on the cycle through 1. Each input has a fixed low program and the data bits immediately above it. The clock runs for a fixed number of ticks. The program search uses the desired truth table only when choosing the program.

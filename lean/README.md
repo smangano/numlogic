@@ -3,6 +3,7 @@
 | File | Contents |
 | --- | --- |
 | [BooleanStreams.lean](BooleanStreams.lean) | Defines wires, clocks and escape. Proves that for an orbit of finite words, escape is equivalent to absence of repetition. |
+| [OneAndRings.lean](OneAndRings.lean) | Reads the [49 sampled two-bit tables](../experiments/OneAndRings.txt) and proves sharp two- and five-tick extinction bounds for arbitrary inverse neighbor maps. Run `lean OneAndRings.lean` here. |
 | [BooleanIncrement.lean](BooleanIncrement.lean) | Proves the carry formula, the two-tick rule and escape by wire induction. |
 | [BooleanShifts.lean](BooleanShifts.lean) | Proves the moving-wire law for left shift and classifies all cycles of the parity-controlled shift. |
 | [BooleanCollatz.lean](BooleanCollatz.lean) | Equates the three nested full adders and branch gates to a three-state carry circuit. Proves preservation of finite live inputs. |

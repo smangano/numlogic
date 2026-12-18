@@ -48,6 +48,7 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 - After leaving a negative-cycle prefix, the original orbit can take an arbitrarily long halving run at a fixed first-shadow depth. The extra odd steps required for an equal-slope merger can increase during this run. Exact experiments construct later mergers on selected refinements. [Second delay proof](lean/CollatzMersenneShadowExit.lean) · [Refinement experiments](experiments/CollatzMersenneAfterShadowExperiments.wls)
 - In the normalized pair $(729u-1,729u-10)$, each finite odd-tail prefix can occur for some actual hard-family parameter. The full collection of odd $u$ is a larger domain. Convergence of its second coordinate is equivalent to the full Collatz conjecture. [Tail test](lean/CollatzShadowTailTest.lean)
 - A $5m$-bit input range has at most $27^m+29^m$ distinct images after $5m$ shortcuts. This bounds how long a nonrepeating orbit can stay in that width. It can exit upward. [Width bounds](lean/CollatzWidthGrowth.lean)
+- [One AND per cell on a ring](results/one-and-rings.md) explores width verification independently of Collatz. Lean proves the exact worst-case extinction times of 49 sampled nonlinear rules on every ring. Forty-eight take two ticks and one takes five.
 
 ## Contents
 

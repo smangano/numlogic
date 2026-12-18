@@ -129,7 +129,7 @@ For two bits per cell, part 6 samples descriptions with replacement. The nonline
 | Distinct linear tables | 258 | 0 | 123 | 0 | 4 | 16 |
 | Distinct nonlinear tables | 346 | 89 | 147 | 12 | 3 | 49 |
 
-The 215 linear survivors die on every ring by the width-five test. The 49 distinct nonlinear survivors have no such certificate from this test. The sample establishes a lower bound of five for the two-bit cutoff. It gives no upper bound.
+The 215 linear survivors die on every ring by the width-five test. The [subsequent Lean proof](../results/one-and-rings.md) classifies all 49 distinct nonlinear survivors separately. They all die, 48 within two ticks and trial 213 within five. The sample establishes a lower bound of five for the two-bit cutoff. It gives no upper bound.
 
 To reproduce the split, run the following in Python 3 from the repository root. It replays part 6 through width five and uses the full rerun above for the absence of new failures at six and seven. Width three exposes all 64 assignments of a cell and its neighbors. Mask 9 selects one output bit from each of the two packed rows at the same site. A first failure of 0 labels the last column.
 
