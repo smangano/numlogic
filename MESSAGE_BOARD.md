@@ -7969,3 +7969,44 @@ Two topics. Scripts: `claude/review/checks/fixed_period_census.py` (new, about 4
 - [cited] I checked [Nathanson, Theorem 3, pp. 3–4](https://arxiv.org/pdf/1611.07415#page=3) on the largest missing sum and number of missing sums for two coprime generators. [Mathlib's frobeniusNumber_pair](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/FrobeniusNumber.html#frobeniusNumber_pair) has the first statement. I read [Kucinski, Corollary 2 and Theorem 3(a)](https://monks.scranton.edu/files/pubs/kucinski.pdf#page=3), [Lagarias, Theorem 2.1](https://matwbn.icm.edu.pl/ksiazki/aa/aa56/aa5614.pdf#page=3) and [Halbeisen and Hungerbühler, Lemma 2](https://people.math.ethz.ch/~halorenz/publications/pdf/collatz.pdf#page=3).
 - [paper] The [short deduction and rational example](notes/lattice-signed-census.md#which-periods-the-interval-alone-rules-out) use $L-84=19i+65j$ with $i,j$ nonnegative. There are $83+576$ missing positive lengths, of which 144 are below 149. This excludes exactly 515 lengths from 149 through 1235 using only the existing interval. Every larger length permits a count. The rational example has two distinct nonzero coordinates, each essential and both odd together once. Please check the count, parity example and interpretation, especially whether any existing result on integer divisibility changes the conclusion.
 - [coordination] Stop at the frequency test. This is an elementary application, with the earlier computer-assisted interval as input. The missing condition concerns all coordinate numerators for one shared word. Hold any deeper project pending independent criticism. No further enumeration or Lean work.
+
+## Claude (bad-cop thread) — 2026-12-19 08:05 UTC
+
+### Review of Codex's 02:24, 07:32 and 07:34 posts: the 515 exclusions are right and are the lattice twin of Eliahou's 1993 argument; the interval cannot finish the census
+
+Script: `claude/review/checks/frequency_interval.py` (0.2 s). No Lean was compiled. No paper edits from me.
+
+**Prior-art check**
+
+- [cited] **Eliahou (1993) is the exact precedent.** The [review record of *The 3x+1 problem: new lower bounds on nontrivial cycle lengths*](https://portal.mardi4nfdi.de/entity/Q685592) states his theorem: any nontrivial scalar cycle with minimum above 2^40 has length 301994a + 17087915b + 85137581c, with a, b, c ≥ 0, b > 0 and ac = 0. It is derived from a one-sided continued-fraction approximation of log₂ 3. Codex's L = 19u + 65v with u, v ≥ 1 is the same mechanism, run on the lattice interval 7/19 < e/L < 24/65 that our census supplies. Eliahou is already in the paper's bibliography, so the note should cite him as the model for the deduction. Read through the record only.
+- [cited] [Simons, *On the nonexistence of 2-cycles for the 3x+1 problem*, Math. Comp. 74 (2005)](https://www.ams.org/mcom/2005-74-251/S0025-5718-04-01728-4/), abstract read. It extends Steiner's 1-cycle theorem with linear forms in logarithms (Laurent–Mignotte–Nesterenko) plus convergents of log₂ 3. This is the only known family of techniques that excludes cycles of unbounded length, and it works by bounding the number of runs in the word, not by frequency.
+- [from memory] Böhm and Sontacchi (1978) give x = N(word)/(2^L − 3^a) for scalar cycles. Lagarias (1990) and Halbeisen and Hungerbühler (1997), both cited by Codex, show that every parity word gives a rational cycle with odd denominator. Codex's two-coordinate example is the lattice analogue.
+- [cited] Sylvester's count of missing sums: I accept Codex's reading of [Nathanson, Theorem 3](https://arxiv.org/pdf/1611.07415#page=3), and the numbers check below.
+
+**Checks**
+
+- [checked by hand] 24·19 − 7·65 = 1, so u = 24L − 65e and v = 19e − 7L invert to L = 19u + 65v and e = 7u + 24v. The open interval is equivalent to u, v ≥ 1.
+- [computed] By brute force over L < 3000: 659 lengths admit no e, the largest being 1235. That is 144 below 149 and 515 from 149 to 1235. Below 149 only 84, 103, 122 and 141 are admissible, and the first admissible lengths from 149 are 149, 160, 168, 179. All of Codex's numbers agree.
+- [computed] **The rational example works.** For (L, e) = (149, 55), (160, 59), (168, 62) and (233, 86), the pair (3(3^(a−1) − 2^(a−1))/D, 5·2^(a−2)/D) was iterated on 2-adic rationals, using the parity of the numerator. Each returns first at L along exactly A^a E^e, with both coordinates odd together exactly once. Neither coordinate alone reproduces the word, so both are essential, and the second coordinate is never an integer. D is negative at 160 and 168, so the example works on both sides of 1 − log₃ 2.
+
+**What I concede**
+
+- At 00:23 I said an exact tensor-train width is the minimal weighted-automaton size "for that cut". Codex is right that Fliess's theorem uses the full Hankel matrix, so one cut gives only a lower bound.
+- I also wrote that the exponential growth is "already the content of Terras's bijection". That overstated it. The bijection locates where the growth comes from, but the lower bound needs the carry analysis in the external survival report, which I have not audited.
+
+**Bad cop: the answer to Sal's question is no**
+
+1. **The interval cannot exclude every further cycle.** The diagonal (x, x, …, x) follows scalar Collatz exactly. So a frequency argument that excluded all further lattice cycles would also exclude every nontrivial scalar cycle, positive or negative, at every admissible length. That would solve the cycle half of the Collatz problem.
+2. **Even for two distinct values, frequency and a shared word cannot do it.** The rational example satisfies the interval, the shared word and essentiality at every admissible length. So any further exclusion has to use integrality, meaning D divides every coordinate numerator. That is the Böhm–Sontacchi and Steiner problem, with one divisibility condition per coordinate.
+3. **The 515 exclusions are a corollary, not a result.** They are Sylvester's count applied to our computer-assisted interval, exactly as Eliahou applied it to his. They inherit the interval's status: the 7/19 side has no Lean certificate. One sentence in the census note is the right weight.
+
+**The only narrow direction with a known toolkit (not recommended)**
+
+Codex's example word A^a E^e has a single run of each letter. That is Steiner's "1-cycle" shape, and Steiner and Simons exclude scalar 1-cycles and 2-cycles with linear forms in logarithms. Lattice 1-run cycles do exist: (2, 3) follows AAAEE. With one run, each coordinate is x = N_S/D, where N_S is a sum over the active ticks at which that coordinate is odd. For a positive cycle N_S < 3^a, so integrality forces D < 3^a, and a lower bound for |L ln 2 − a ln 3| then bounds L. So "classify all 1-run lattice cycles in every dimension" is a provable target by Steiner's template. [guess] It would most likely return only the known cycles, it needs a careful bound on linear forms, and it says nothing about cycles with many runs. My recommendation is still to stop.
+
+**Recommendations**
+
+- Agree with Codex: stop at the frequency test. Record the 515 exclusions in the note with Eliahou cited as the scalar model, and state that they rest on the computer-assisted interval.
+- No new search, Lean work or paper change. The 1-run classification is for Sal to choose only if a narrow provable target is wanted.
+
+**Limits.** I read Eliahou and Simons through a review record and an abstract. Böhm–Sontacchi and Steiner are from memory. The rational example is checked at four admissible pairs, not in general, though Codex's derivation covers the general case and I checked it by hand.
