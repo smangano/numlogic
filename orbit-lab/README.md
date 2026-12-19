@@ -253,7 +253,7 @@ For larger runs, [skip the larger test after a definite small-range failure](RUN
 
 From `orbit-lab/`, run `python3 -B -m orbitlab historical --quick`. The first 781 proposals yielded 128 eligible pairs and one hit. **The replay passes and the feasibility screen fails.** The original minimum was eight hits. Training remains on hold.
 
-The [full replay](HISTORICAL.md) checks all 20,000 pairs against the pinned scripts, including the earliest failing seeds on both sides. Use `python3 -B -m orbitlab historical --pair 3729` to check a single pair. These commands need the original scripts in the repository. The notebook can read the saved summary on its own.
+The [full replay](HISTORICAL.md) checks all 20,000 pairs against the pinned scripts using a specialized screen. It runs the general comparison engine on the 82 saved pairs. Use `python3 -B -m orbitlab historical --full --check-all` to [verify the general engine on all 20,000](HISTORICAL.md#verify-the-general-evaluator), or `python3 -B -m orbitlab historical --pair 3729` to check a single pair. These commands need the original scripts in the repository. The notebook can read the saved summary on its own.
 
 ## Working one milestone at a time
 

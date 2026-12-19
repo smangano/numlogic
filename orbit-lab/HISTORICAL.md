@@ -14,7 +14,7 @@ python3 -B -m orbitlab historical --quick
 
 Expect `verified: true` and `feasible: false`. The driver took 781 proposals to find 128 distinct pairs in which both rules pass the small test. It rejected 583 parents, 66 edits and four duplicates. The one hit was pair 24, proposal 123, with first failing seed 3,641.
 
-## Run the full comparison
+## Replay the full historical screen
 
 Use fresh filenames. Both files are optional. With neither option the command prints the checks, counts, checksum and phase timings.
 
@@ -27,7 +27,27 @@ python3 -B -m orbitlab historical --full --output runs/historical.json --records
 - `--records` saves all verified eligible pairs as JSON Lines in order. Each line includes the one-based pair and proposal numbers, original trees in parent-to-child order, earliest failing seeds (`null` for a pass), which members the probes caught, filter results and any longer histories expressed as seed and event pairs. The file contains answers and rule source. Keep it away from blind observers. The full file is a local artifact.
 - `records_sha256` covers the exact bytes of the complete records file, including final LF, even if the file was omitted. This checksum and the sampled seed lists are pinned for quick and full runs. They exclude timings and runtime metadata. All three historical source files must match their pinned SHA-256 values after CRLF normalization.
 
-### What the filters mean
+## Verify the general evaluator
+
+The historical screen checks every eligible pair against the original scripts. Its default run calls the [general comparison engine](orbitlab/comparison.py) only for the rows saved in the notebook. Add `--check-all` to repeat the exhaustive general comparison for every eligible pair, including those where neither the screen nor the probes found a split.
+
+~~~sh
+python3 -B -m orbitlab historical --quick --check-all
+python3 -B -m orbitlab historical --full --check-all
+~~~
+
+| Mode | Pairs checked by the historical screen | General comparisons | Rows saved |
+|---|---:|---:|---:|
+| `--quick` | 128 | 1 | 1 |
+| `--quick --check-all` | 128 | 128 | 1 |
+| `--full` | 20,000 | 82 | 82 |
+| `--full --check-all` | 20,000 | 20,000 | 82 |
+
+For each comparison the driver checks the ordered rule trees, both small passes, the larger test result on each side, both earliest failing seeds, the hit decision and zero unresolved starts. A disagreement stops the run with a targeted [replay command](#diagnose-a-difference), even on an otherwise unsaved pair. The single-pair command already runs the general engine.
+
+New summaries record the option in `manifest.check_all` and the number of general comparisons in `comparisons_checked`. The latter also appears on standard output. The option leaves the selected rows and ordered record checksum unchanged. The bundled 52-second run predates these fields and used the default coverage. Both historical modes start at the beginning. [M04 tests SQLite restart and recovery](RUNS.md#pause-and-resume-seven-proposals) separately.
+
+## What the filters mean
 
 For each start from 2 to 255, each rule must reach a value strictly below that **start** by step 32 inclusive. A **hit** means exactly one member also passes on every start through 4,095. All intermediate states are exact integers. The probe sees only 24 selected larger starts and flags a pair if it finds failures on exactly one side.
 
@@ -46,7 +66,19 @@ Of the 21 missed hits, 16 still split at 64 steps. Nine remain after removing ca
 | 13991, 15043, 15761, 17145, 19737 | At least one witness repeats without descent. Pair 15761 reaches a fixed point later. In 17145, 19 starts cycle and one descends. |
 | 3533, 3729 | The observations reach a bit limit. Separate written arguments establish growth for [1,225 in 3533](https://github.com/smangano/numlogic/blob/c60230b/MESSAGE_BOARD.md#L8501) and [504 in 3729](../notes/orbit-feedback-design.md#why-504-doubles-forever). |
 
-The two growth annotations require a matching tree and seed. They are references to human arguments. A bit limit on its own leaves escape unresolved. The summary reports the first event, the number of starts with each outcome and the latest observed descent.
+The total of two growth annotations checks how many matching references were attached. It cannot establish growth by itself. Both annotations require the original tree and seed. **3533 still relies on its written argument.** A bit limit alone leaves escape unresolved.
+
+### Check the doubling argument for 3729
+
+Following [Claude’s review](https://github.com/smangano/numlogic/pull/10#discussion_r4990137223), the driver also [checks the hypotheses](orbitlab/historical_evidence.py) of the [existing argument for 504](../notes/orbit-feedback-design.md#why-504-doubles-forever) before attaching the 3729 growth annotation. Run `python3 -B -m orbitlab historical --pair 3729` to repeat the check.
+
+For the exact A tree, the output is `(2*x) & ((x << 6) ^ (x + 7))`. Write `x = s << k` for positive seed `s = 504` and any integer `k >= 0`. The checker verifies three facts about set bits.
+
+1. The lowest three bits of `s` are zero. Adding 7 to any such `x` sets just those bits without a carry.
+2. The ones of `s` and `s << 6` are disjoint. Their XOR retains every one.
+3. Together these blocks cover every one of `s << 1`.
+
+Shifting both blocks by the same `k` preserves disjointness and coverage. The low three bits remain separate. The final AND therefore returns `s << (k+1)`, which closes the induction. The [tests](tests/test_controls.py) reject a changed tree and failures of each bit condition. Withholding the certificate leaves the recorded bit-limit event intact. This check covers the cited seed. The other eight capped starts of 3729 carry no individual proof annotation.
 
 ## Diagnose a difference
 

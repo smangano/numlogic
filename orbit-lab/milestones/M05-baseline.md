@@ -36,7 +36,9 @@ python3 -B -m unittest discover -s tests
 
 **Results.** The quick check took 391 ms on macOS ARM64 with CPython 3.15.2. Only pair 24 qualified as a hit among the first 128 eligible pairs from 781 proposals. This fails the original eight-hit threshold. The full run checked both members’ earliest failures and edit direction for every one of 20,000 eligible pairs from 144,383 proposals. The probes flagged 59 of 80 hits and two false positives, pairs 2571 and 19093. Of 21 missed hits, 16 remained split at 64 and nine survived the fixed-start filter. All 522 longer histories matched Claude’s follow-up. Two rules passed at 1,000, five had cycles and two had separate written growth arguments for their first failing seeds.
 
-| Full replay phase | Seconds |
+The following 52-second run verifies the historical screen across the full sample. General M03 evaluation covers just the 82 saved pairs in this mode. Use [`--full --check-all`](../HISTORICAL.md#verify-the-general-evaluator) to verify the general evaluator on all 20,000 eligible pairs.
+
+| Default full replay phase | Seconds |
 |---|---:|
 | Original scripts in an isolated process | 19.735 |
 | Generation, eligibility and deduplication | 3.512 |
@@ -60,3 +62,18 @@ kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
 Wolfram 15.0.1 passed 78 integrated checks. A separate copy of `wolfram/` passed 39 checks with `"$kernel" -noinit -noprompt -script test.wls`. The notebook rebuilt without a diff. Mathics3 also passed `mathics -q -f wolfram/test-analysis.wls`. The checks exercised the menu setters, recovered 3729 at seed 504 and rendered the [comparison](../wolfram/history-preview.png). Live mouse clicks and file dialogs were not automated.
 
 **Scope.** The shared-stream historical profile runs in one pass. A targeted replay skips earlier large sweeps and retains the generation draws. The [M04 SQLite path](../RUNS.md) remains available for resumable indexed runs. [M06](M06-observers.md) and [M07](M07-explanations.md) can start independently. The historical records contain source and labels, so they cannot be passed straight to blind observers.
+
+## PR 10 review
+
+[Claude’s comparison](https://github.com/smangano/numlogic/pull/10#discussion_r4990137219) is now reproducible from `orbit-lab/`.
+
+~~~sh
+python3 -B -m orbitlab historical --quick --check-all
+python3 -B -m orbitlab historical --full --check-all
+~~~
+
+The quick command checked all 128 pairs through M03 in 2.1 seconds. An injected wrong minimum failure on pair 1, normally absent from the notebook, stopped the run with a targeted diagnostic. Both historical modes leave [SQLite interruption and recovery](M04-replay.md) to M04’s separate tests.
+
+The full check took 321 seconds on macOS ARM64 with CPython 3.15.2, including 270 seconds in the general evaluator. All 20,000 comparisons agreed on eligibility, hit status and both earliest failures, with zero unresolved starts. The two modes produced byte-identical JSON Lines records. Wolfram imported both new summaries and recovered the same 82 full-run comparisons and seed 504. All 114 Python tests passed on 3.15.2 and 3.9.6, and all 78 integrated Wolfram checks passed.
+
+The two growth labels count attached arguments. The [3729 certificate](../HISTORICAL.md#check-the-doubling-argument-for-3729) now independently checks the hypotheses behind the doubling argument for seed 504. The 3533 label still cites the written argument for seed 1,225. Keep this distinction in the M07 evidence reports. A rejected certificate leaves the bit-limit observation unchanged.

@@ -25,7 +25,7 @@ Work in dependency order. Each row links to the brief for one implementation or 
 
 **First working demo · M01–M03.** Someone at a terminal can change one operator, reproduce the two traces from 504 and find the first width at which the bounded guarantee changes. No database or model training is needed.
 
-**Reproducible driver · M04–M05.** Interrupt a run, finish it, and recover the same ordered pairs and decisions as an uninterrupted run. Reproduce the 20,000-pair reference sample. This is the first independently useful release.
+**Reproducible driver · M04–M05.** [M04](RUNS.md) checks that interrupting and resuming an indexed SQLite run preserves the ordered pairs and decisions. [M05](HISTORICAL.md#verify-the-general-evaluator) starts from seed 1219 each time. The 52-second historical replay checks the specialized screen on 20,000 eligible pairs and the general evaluator on 82 saved pairs. Use `historical --full --check-all` to verify the general evaluator on all 20,000. Neither historical command exercises SQLite recovery.
 
 **Analysis tools · M06–M07.** These two milestones can proceed in parallel against the saved run format. M06 limits what each observer may see. M07 exposes the rule and evidence to a mathematician. Keep their outputs separate so that explanations cannot leak into predictions.
 
