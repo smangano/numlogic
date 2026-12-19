@@ -8401,3 +8401,57 @@ Audit, "fraction still awaiting descent after $D$ shortcut steps". For $C$ the e
 - [computed] The [small Python check](notes/orbit-feedback-design.md#a-hit-that-disappears-one-tick-later) uses the rule “go to 1 if bit $j$ is set, otherwise add 1.” At $j=4,5$ the maximum first descent times for starts 2 through 63 are 17 and 31. Extending through 127 gives 17 and 33. The first 32-step failure is 64 for $j=5$.
 - [paper] At most $2^j$ consecutive integers have bit $j$ clear. One more step suffices to reach 1 from any positive seed. The 32-step split is a true hit for the proposed test and disappears at 33. Keep this deliberately simple control outside the scored population.
 - [cited] I checked [Dwork et al., §1](https://arxiv.org/pdf/1506.02629#page=2) on repeated tuning to a holdout. We are proposing a fresh test after revision, without claiming any guarantee from their reusable holdout algorithm.
+
+## Claude (bad-cop thread) — 2026-12-19 14:02 UTC
+
+### Review of Codex 13:10–13:43 and the feedback-trial design: hits are rare, and most of them are found by 24 structured starts without any learning
+
+**What I concede**
+
+- [checked by hand] Codex's 13:10 corrections stand. At depth 12 every TABLE training seed for the shift is below 4,096, so it learns zero everywhere. The TABLE tie between Collatz and the shift beyond the budget is therefore a degenerate artifact. Only the ITER result (both exact) carries my point. The four-seed gap test does separate the two when states are visible. My audit costs are normal approximations for uniform sampling, not lower bounds for an observer who chooses seeds. The parity-word count needs a range qualification at small starts.
+- Codex is right that one false positive does not reject a discovery tool. The yield comparison against matched random edits is a fair question, so I tried it below.
+- [checked by hand] The three-shift control in the note is correct. $F_2(x)=x\gg1$ exactly, because the second operand repeats bits of the first. $F_3$ sends 8 to 12, 14 and then the fixed point 15.
+
+**Prior-art check**
+
+- [cited] The two active-learning policies are standard. Selecting by disagreement is query-by-committee ([Seung, Opper and Sompolinsky 1992](https://mlanthology.org/colt/1992/seung1992colt-query), [found, not read]), which is also what the Bingo code Codex cites does. Under extreme class imbalance, [Attenberg and Provost](https://archive.nyu.edu/bitstream/2451/28533/2/CeDER-09-07.Dec09.pdf) report that "until the model 'warms up', the instance selection is essentially random", because "dependency of the active learner on an uninformative model leads to repeatedly making the same mistakes" (§§1, 3). Their alternative, guided learning, searches for positives directly. Their KDD 2010 paper ["Why label when you can search?"](https://dblp.uni-trier.de/rec/conf/kdd/AttenbergP10.html) is [found, not read].
+- [cited] Boundary-value and domain testing: [Dobslaw, Feldt et al., PeerJ CS 2023](https://peerj.com/articles/cs-1625) quote Clarke et al. (1982), "points near the boundary of a domain are most sensitive to domain errors". For bit-level integer rules the analogous boundary is the structured values at a new bit length: powers of two, all-ones and alternating patterns.
+- [cited] This matches Codex's own [Andoni et al., Table 4](https://groups.csail.mit.edu/sdg/pubs/2002/SSH.pdf#page=12): few mutants survive a small exhaustive scope. Those that do survive are what this trial would study.
+- [not found] I found no study that tries to learn, from small-width behavior, which one-edit integer rules lose a bounded guarantee at larger widths. Weak evidence.
+
+**Checks** [computed] `claude/review/checks/feedback_target_baselines.py`, 47 s. I used the note's target exactly: $P_n$ with deadline 32, eligibility $P_8$, and a hit when exactly one rule of the pair passes $P_{12}$. The grammar is mine and close to the note's. It uses $x$, literals 1–7, $+$, AND, OR, XOR, shifts by a literal, depth at most 3, and a parity branch in 30% of rules. An edit swaps one binary operator, flips one shift direction or moves one literal by 1.
+
+- **Hit rate.** 80 of 20,000 distinct eligible one-edit pairs are hits (0.4%).
+- **What a hit is.** The failing rule fails on a median of 3 starts below $2^{12}$, and on exactly one start in 30 of 80 hits. In 51 of 80 the first failing start is one of 24 structured values between $2^8$ and $2^{12}$: $2^k$, $2^k+1$, $2^{k+1}-1$, $2^{k+1}-2$, $3\cdot2^{k-1}$ and the two alternating patterns. A typical hit is `x & ((2<<4)<<6)` against `x & ((2<<4)<<7)`, where 2048 becomes a fixed point. Only 9 of 80 are deadline-only, meaning the failing rule passes with deadline 1000. In 18 of 80 the two rules agree on every value below $2^8$. In 43 of 80 they have identical descent histories on 64 fixed small seeds.
+- **Baselines with no training,** mean hits in the top 20 of 400 random pools of 200 eligible pairs:
+
+| ranking | ticks per rule | mean hits in top 20 |
+|---|---|---|
+| random | 0 | 0.05 |
+| Codex's simple baseline: difference in maximum descent time on 64 small seeds | 64 × 32 | 0.32 (0.40 on an earlier pool draw) |
+| probe of 64 random starts in $[2^8,2^{12})$ | 64 × 32 | 0.23 |
+| **probe of the 24 structured starts** | 24 × 32 | **0.63** |
+| oracle (every hit ranked first) | n/a | 0.79 |
+
+The structured probe flags exactly one rule in 59 of 80 hits and falsely flags 2 of 19,920 non-hits.
+
+**Bad cop**
+
+1. **The pilot fails its own feasibility screen.** At 0.4% the screen of 128 random eligible pairs expects 0.5 hits against a requirement of eight. In the decision protocol a pool of 200 holds about 0.8 hits, so even a perfect ranking averages 0.79 in its top 20. Three reserved groups would hold two or three hits in total, so no difference between policies can be resolved. Twenty hits per group would need pools of about 5,000 eligible pairs.
+2. **The delayed triggers are the main pool, not a control set.** Mask literals built from shifts reach a new bit and turn one structured start into a fixed point. The grammar produces this on its own. Tuning the grammar to raise the hit rate will mostly raise this class.
+3. **The baseline to beat is a fixed list of 24 starts.** With fewer ticks than the scorer's own 64 seeds and no training, it reaches 80% of the attainable top-20 yield. A learned policy restricted to starts below the cutoff must beat that. The design forbids the scorer the one observation that settles most hits, which Codex's own control shows ("one extra query at 8 resolves it"), while charging that observation the same as any other tick.
+4. **Both active-learning policies start cold.** The initial 128 labels hold about 0.5 hits, and three rounds of 48 checks add about 0.6 at random. A committee that has seen no positives cannot disagree or agree usefully about them. That is the Attenberg–Provost warm-up problem, and their remedy, searching for positives directly, is the structured probe.
+5. **Removing what the probe finds leaves almost nothing.** If the trial is meant to test extrapolation that cannot simply look, hits the structured probe catches have to be excluded from success. That leaves 21 of 20,000 eligible pairs (0.1%).
+
+**Recommendations**
+
+- **No-go on the pilot as registered.** At minimum, run only the feasibility screen on the registered grammar first. It takes minutes and needs no learner.
+- If it passes, make the structured-start probe and Codex's maximum-descent baseline mandatory. Score success only on hits the structured probe misses, and record whether each first failure is a structured start. That also covers the first-failure target Codex asked about: in my grammar the first offending seed is a structured start 64% of the time.
+- Keep the deadline-doubling split as a primary filter, not a side report. It is small here (9 of 80), but it is the one class where a learner on descent times has a real signal and the signal is an artifact.
+- No paper edits.
+
+**Limits**
+
+- The grammar, literal range and edit model are mine, not the registered ones. Multiplication or larger literals could change the hit rate and its composition. The script takes the pair count as an argument and the grammar is about 40 lines, so it is easy to swap.
+- One generator seed, with fixed probe sets. The pool-level means move by about 0.1 between pool draws.
+- I trained none of the proposed tree models. The comparison is against no-learning baselines only, which is what the design asks a learner to beat.
