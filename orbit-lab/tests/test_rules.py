@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 from orbitlab import Rule
+from orbitlab.rules import MAX_DEPTH, MAX_SHIFT
 
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
@@ -71,6 +72,46 @@ class RuleTests(unittest.TestCase):
                      ["parity", "x", ["and", "x", True]]]:
             with self.subTest(expr=expr), self.assertRaises(ValueError):
                 Rule("bad", expr)
+
+    def test_shift_bound_applies_before_evaluation(self):
+        self.assertEqual(Rule("wide", ["shl", "x", MAX_SHIFT]).step(1), 1 << MAX_SHIFT)
+        for op in ("shl", "shr"):
+            for amount in (MAX_SHIFT + 1, 10**11, 10**30):
+                with self.subTest(op=op, amount=amount), self.assertRaisesRegex(ValueError, "shift amount"):
+                    Rule("unused", ["parity", 0, [op, "x", amount]])
+
+    def test_depth_boundary_and_decoder_overflow(self):
+        expr = "x"
+        for _ in range(MAX_DEPTH):
+            expr = ["add", expr, 1]
+        doc = {"format": "orbit-lab.rule.v1", "name": "nested", "expr": expr}
+        rule = Rule.from_json(json.dumps(doc))
+        self.assertEqual(rule.step(0), MAX_DEPTH)
+        self.assertEqual(rule.to_dict(), doc)
+        with self.assertRaisesRegex(ValueError, "depth"):
+            Rule("too deep", ["parity", "x", expr])
+        nested = '["add",' * 2000 + '"x"' + ',1]' * 2000
+        with self.assertRaisesRegex(ValueError, "depth"):
+            Rule.from_json('{"format":"orbit-lab.rule.v1","name":"nested","expr":' + nested + '}')
+
+    def test_negative_zero_is_not_an_unsigned_literal(self):
+        for expr in ("-0", '["shr","x",-0]'):
+            with self.subTest(expr=expr), self.assertRaisesRegex(ValueError, "unsigned"):
+                Rule.from_json('{"format":"orbit-lab.rule.v1","name":"bad","expr":' + expr + '}')
+
+    def test_state_width_budget_includes_tick_zero(self):
+        rule = example("3729-a.json")
+        self.assertEqual(rule.trace(504, 1, max_bits=10), [504, 1008])
+        self.assertEqual(rule.trace(0, 1, max_bits=1), [0, 0])
+        with self.assertRaisesRegex(ValueError, "tick 0"):
+            rule.trace(504, 0, max_bits=8)
+        states = rule.iter_trace(504, 2, max_bits=10)
+        self.assertEqual([next(states), next(states)], [504, 1008])
+        with self.assertRaisesRegex(ValueError, "tick 2"):
+            next(states)
+        for limit in (True, 0, -1, 1.5):
+            with self.subTest(limit=limit), self.assertRaises(ValueError):
+                rule.trace(0, 0, max_bits=limit)
 
     def test_no_implicit_conversions(self):
         rule = Rule("identity", "x")

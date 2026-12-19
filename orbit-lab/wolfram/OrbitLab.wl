@@ -3,8 +3,8 @@ BeginPackage["OrbitLab`"];
 
 OrbitTrace::usage = "OrbitTrace[name, states] wraps exact nonnegative states starting at tick zero. OrbitTrace[name, step, seed, ticks] computes a local example.";
 ImportOrbitTrace::usage = "ImportOrbitTrace[path] reads an orbit-lab.trace.v1 JSON file into an association.";
-RunOrbitTrace::usage = "RunOrbitTrace[file, seed, steps] runs a Python rule from the Orbit Lab directory. Use the PythonExecutable option to choose an interpreter.";
-OrbitRunner::usage = "OrbitRunner[] gives notebook controls for running a Python rule and viewing the result.";
+RunOrbitTrace::usage = "RunOrbitTrace[file, seed, steps] runs a Python rule from the Orbit Lab directory. Options include PythonExecutable, MaxSteps and MaxBits.";
+OrbitRunner::usage = "OrbitRunner[] gives notebook controls for running a Python rule and viewing the result. It accepts the same options as RunOrbitTrace.";
 ExportOrbitTrace::usage = "ExportOrbitTrace[path, trace] writes a portable JSON trace with exact decimal strings.";
 OrbitFrame::usage = "OrbitFrame[trace, tick, side] draws the trace at one tick. Use Low or High as a string to choose the bit window.";
 OrbitView::usage = "OrbitView[trace] opens interactive playback of a trace.";
@@ -16,6 +16,8 @@ format = "orbit-lab.trace.v1";
 projectDir = DirectoryName[ExpandFileName[$InputFileName], 2];
 bad[why_] := Failure["OrbitTrace", <|"MessageTemplate" -> why|>];
 natural[n_] := IntegerQ[n] && n >= 0;
+(* IntegerLength[0, 2] is zero. The display represents zero by its one digit. *)
+bitWidth[n_] := Max[1, IntegerLength[n, 2]];
 decimal[s_] := StringQ[s] && StringMatchQ[s, RegularExpression["0|[1-9][0-9]*"]];
 valid[t_] := AssociationQ[t] && StringQ[t["Rule"]] && StringLength[t["Rule"]] > 0 &&
   ListQ[t["States"]] && Length[t["States"]] > 0 && AllTrue[t["States"], natural];
@@ -39,16 +41,24 @@ decodeTrace[data_] := Module[{digits},
 
 ImportOrbitTrace[path_String] := decodeTrace[Quiet[Check[Import[path, "RawJSON"], $Failed]]];
 
-Options[RunOrbitTrace] = {"PythonExecutable" -> "python3"};
+Options[RunOrbitTrace] = {"PythonExecutable" -> "python3", "MaxSteps" -> 4096, "MaxBits" -> 8192};
 RunOrbitTrace[file_String, seed_?natural, steps_?natural, OptionsPattern[]] := Module[
-  {python = OptionValue["PythonExecutable"], response, trace},
+  {python = OptionValue["PythonExecutable"], maxSteps = OptionValue["MaxSteps"],
+   maxBits = OptionValue["MaxBits"], response, trace},
   If[!StringQ[python] || python == "" || file == "",
     Return[bad["Supply a Python executable and a rule file."]]];
+  If[!natural[maxSteps] || !natural[maxBits] || maxBits == 0,
+    Return[bad["MaxSteps must be a nonnegative integer and MaxBits a positive integer."]]];
+  If[steps > maxSteps,
+    Return[bad["The requested step count exceeds MaxSteps (" <> IntegerString[maxSteps] <> ")."]]];
+  If[bitWidth[seed] > maxBits,
+    Return[bad["The seed exceeds MaxBits (" <> IntegerString[maxBits] <> ")."]]];
   If[!FileExistsQ[FileNameJoin[{projectDir, "orbitlab", "__main__.py"}]],
     Return[bad["The Python driver is missing. Keep the wolfram folder inside orbit-lab."]]];
   response = Quiet[RunProcess[
     {python, "-B", "-m", "orbitlab", "trace", "--seed", IntegerString[seed],
-     "--steps", IntegerString[steps], "--", file}, All, ProcessDirectory -> projectDir]];
+     "--steps", IntegerString[steps], "--max-bits", IntegerString[maxBits], "--", file},
+    All, ProcessDirectory -> projectDir]];
   If[!AssociationQ[response],
     Return[bad["Could not start " <> python <> ". Check the PythonExecutable option."]]];
   If[response["ExitCode"] =!= 0,
@@ -79,7 +89,7 @@ bitChart[states_, tick_, side_] := Module[
   {n = Length[states], rows, start, width, cols, offset, x, bit, y, value, shade},
   rows = Min[13, n];
   start = Clip[tick - 6, {0, n - rows}];
-  width = Max[IntegerLength[#, 2] & /@ states[[start + 1 ;; start + rows]]];
+  width = Max[bitWidth /@ states[[start + 1 ;; start + rows]]];
   cols = Min[32, Max[12, width]];
   offset = If[side === "High", Max[0, width - cols], 0];
   Graphics[{
@@ -92,7 +102,7 @@ bitChart[states_, tick_, side_] := Module[
       shade = If[start + r == tick, amber, teal];
       {Text[mono[start + r, 12, If[start + r == tick, amber, muted]], {-2.3, y + .5}],
        Table[bit = offset + cols - 1 - x;
-         {Which[bit >= IntegerLength[value, 2], GrayLevel[.975], BitGet[value, bit] == 1, shade, True, pale],
+         {Which[bit >= bitWidth[value], GrayLevel[.975], BitGet[value, bit] == 1, shade, True, pale],
           Rectangle[{x + .055, y + .055}, {x + .945, y + .945}]}, {x, 0, cols - 1}],
        If[start + r == tick, {EdgeForm[Directive[amber, AbsoluteThickness[1.3]]],
          FaceForm[None], Rectangle[{0, y}, {cols, y + 1}]}, Nothing]},
@@ -102,7 +112,7 @@ bitChart[states_, tick_, side_] := Module[
 ];
 
 widthChart[states_, tick_] := Module[{widths, last, top, pts, marks},
-  widths = IntegerLength[#, 2] & /@ states;
+  widths = bitWidth /@ states;
   last = Length[states] - 1; top = Max[2, Max[widths]];
   pts = Transpose[{Range[0, last], widths}];
   marks = DeleteDuplicates[Round[Subdivide[0, last, 4]]];
@@ -122,12 +132,12 @@ render[t_, tick_, side_] := Module[{states = t["States"], v, digits, status},
     v == First[states], "equal to seed", True, "above seed"];
   Column[{
     Row[{label["Tick  " <> ToString[tick], 15, amber], Spacer[20],
-      label[ToString[IntegerLength[v, 2]] <> If[v <= 1, " bit", " bits"], 14], Spacer[20],
+      label[ToString[bitWidth[v]] <> If[v <= 1, " bit", " bits"], 14], Spacer[20],
       label[status, 13, muted]}],
     Pane[mono[digits, 14], {620, 38}, Scrollbars -> {Automatic, False}],
     label["Bit length by tick", 13], widthChart[states, tick],
     label["Binary states    /    one in color, zero in gray, unused positions blank", 12, muted],
-    If[IntegerLength[v, 2] > 32, label["Showing a 32-bit window. Switch between low and high bits above.", 11, muted], Nothing],
+    If[bitWidth[v] > 32, label["Showing a 32-bit window. Switch between low and high bits above.", 11, muted], Nothing],
     bitChart[states, tick, side]}, Spacings -> .55]
 ];
 
@@ -183,19 +193,24 @@ OrbitExplorer[] := DynamicModule[{choice = 1, seed = "504", ticks = 96},
       TrackedSymbols :> {choice, seed, ticks}]}, Spacings -> 1.1]];
 
 (* Only the Run button invokes Python. Moving the tick slider reuses the result. *)
+pythonRules = {"examples/3729-a.json" -> "3729 A", "examples/3729-b.json" -> "3729 B",
+  "examples/shortcut.json" -> "Shortcut Collatz", "examples/15043.json" -> "15043",
+  "examples/5638.json" -> "5638", "examples/3533.json" -> "3533"};
+exampleSeeds = AssociationThread[Keys[pythonRules], examples[[All, 2]]];
 Options[OrbitRunner] = Options[RunOrbitTrace];
-OrbitRunner[OptionsPattern[]] := With[{python = OptionValue["PythonExecutable"]},
+OrbitRunner[OptionsPattern[]] := With[{python = OptionValue["PythonExecutable"],
+    maxSteps = OptionValue["MaxSteps"], maxBits = OptionValue["MaxBits"]},
   DynamicModule[{file = "examples/3729-a.json", seed = "504", ticks = "96", output = None},
     Column[{
-      Row[{SetterBar[Dynamic[file], {"examples/3729-a.json" -> "3729 A",
-        "examples/3729-b.json" -> "3729 B", "examples/shortcut.json" -> "Shortcut Collatz"}],
+      Row[{SetterBar[Dynamic[file, (file = #; seed = IntegerString[exampleSeeds[#]]) &], pythonRules],
         Spacer[12], Button["Choose rule...", Module[{p = SystemDialogInput["FileOpen"]},
           If[StringQ[p], file = p]], Method -> "Queued"]}],
       Dynamic[mono[file, 12, muted], TrackedSymbols :> {file}],
       Row[{"Seed  ", InputField[Dynamic[seed], String, FieldSize -> 15],
         Spacer[16], "Steps  ", InputField[Dynamic[ticks], String, FieldSize -> 7], Spacer[16],
         Button["Run Python", output = If[decimal[seed] && decimal[ticks],
-          RunOrbitTrace[file, FromDigits[seed], FromDigits[ticks], "PythonExecutable" -> python],
+          RunOrbitTrace[file, FromDigits[seed], FromDigits[ticks], "PythonExecutable" -> python,
+            "MaxSteps" -> maxSteps, "MaxBits" -> maxBits],
           bad["Enter whole nonnegative numbers without leading zeros."]], Method -> "Queued"]}],
       Dynamic[Which[output === None, label["Select a rule and run it to see the trace.", 12, muted],
         FailureQ[output], output,

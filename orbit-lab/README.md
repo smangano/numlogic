@@ -10,7 +10,7 @@ Orbit Lab traces a rule on exact nonnegative integers. Supply a JSON expression,
 
 Open [OrbitLab.nb](wolfram/OrbitLab.nb) in Wolfram Desktop or Mathematica and choose **Evaluation → Evaluate Notebook**. Under **Run a Python rule**, select **3729 A**, leave the seed at 504 and click **Run Python**. Move the tick slider to inspect the bit-length chart and binary states. Select **3729 B** and rerun to see what the edit changes.
 
-The [notebook guide](wolfram/README.md) covers using your own file or calling `RunOrbitTrace` from another notebook. The local Wolfram examples and saved trace remain usable without Python.
+The [notebook guide](wolfram/README.md) covers using your own file or calling `RunOrbitTrace` from another notebook. The runner defaults to 4,096 steps and 8,192 bits per state. The local Wolfram examples and saved trace remain usable without Python.
 
 ## Start at the command line
 
@@ -39,6 +39,17 @@ python3 -B -m orbitlab trace examples/shortcut.json --seed 27 --steps 96 > /tmp/
 python3 -B -m unittest discover -s tests
 ~~~
 
+### Limit a growing trace
+
+Use `--max-bits` to require every state, including the seed, to fit in a positive number of bits. For example, 4,032 needs 12 bits. The first command succeeds and the second exits with status 2 at tick 3, leaving standard output empty.
+
+~~~sh
+python3 -B -m orbitlab trace examples/3729-a.json --seed 504 --steps 3 --max-bits 12
+python3 -B -m orbitlab trace examples/3729-a.json --seed 504 --steps 3 --max-bits 11
+~~~
+
+The width limit applies to completed states. Intermediate calculations stay exact and can be wider. With `--max-bits` the CLI checks widths first, then replays the rule to stream the JSON. Without that option it streams in one pass. Neither mode stores the full list. A reader that closes the pipe early ends the run quietly with status 1. Use the output only after a successful exit.
+
 ## Rule format
 
 A rule is a UTF-8 JSON object with exactly three fields. The version is `orbit-lab.rule.v1`, the name is a nonblank label, and the expression is a tree. Here is [shortcut Collatz](examples/shortcut.json).
@@ -57,13 +68,13 @@ A rule is a UTF-8 JSON object with exactly three fields. The version is `orbit-l
 | Expression | Result during one tick |
 |---|---|
 | `"x"` | Current state, the same throughout this tree |
-| A nonnegative JSON integer | Literal value. Booleans, floats and quoted numbers are invalid. |
+| An unsigned JSON integer | Literal value. Signs (including `-0`), booleans, floats and quoted numbers are invalid. |
 | `["add", a, b]` | Sum of the two expressions |
 | `["and", a, b]`, `["or", a, b]`, `["xor", a, b]` | Bitwise AND, OR or exclusive OR |
-| `["shl", a, k]`, `["shr", a, k]` | Shift the value of `a` left or right by `k` bits. The count must be a nonnegative integer literal. |
+| `["shl", a, k]`, `["shr", a, k]` | Shift the value of `a` left or right by `k` bits. The count must be an integer literal from 0 through 65,536. |
 | `["parity", odd, even]` | Evaluate the first branch when the current state is odd and the second when it is even. |
 
-The interpreter validates both branches before the first tick and accepts only the operations above. No code is evaluated from the rule file. Exact traces are kept in memory, so start with small step counts for fast-growing rules. A finite trace alone makes no claim about later ticks.
+Each path from the root to a leaf can contain at most 128 operations. A leaf alone has depth zero. The interpreter validates both branches and both shift directions before the first tick, even for zero steps. No code is evaluated from the rule file. These limits guard against accidental deep nesting and oversized shifts. They do not bound total work or memory.
 
 The [Python API](orbitlab/rules.py) keeps the original tree for round trips. Its states are integers. The trace JSON uses decimal strings so other tools can read them without rounding.
 
@@ -76,6 +87,8 @@ assert rule.step(3) == 5
 assert rule.trace(3, 4) == [3, 5, 8, 4, 2]
 assert rule.to_dict()["expr"][0] == "parity"
 ~~~
+
+`Rule.trace` returns a list. Use `Rule.iter_trace` to consume one state at a time. Both accept the optional keyword `max_bits` and raise `ValueError` at the first state that exceeds it. The iterator checks each state before yielding it.
 
 ## The first demonstration
 
@@ -92,7 +105,7 @@ M01 replays the witness. Finding the minimum failing seed automatically belongs 
 
 ## Working one milestone at a time
 
-The [roadmap](ROADMAP.md) is the status record. Each linked brief gives one assignment, its dependencies, exclusions and acceptance checks. To start an AI session, use a request like this.
+The [roadmap](ROADMAP.md) is the status record. Each linked brief gives one assignment, its dependencies, exclusions and acceptance checks. Start a new branch from current `main` for each milestone (`M2` for M02, `M3` for M03 and so on). Open a pull request against `main` and keep review fixes on that branch. To start an AI session, use a request like this.
 
 > Implement Orbit Lab M02 only. Read the repository AGENTS.md, orbit-lab/README.md, the roadmap and the M02 brief. Run its acceptance checks. Update the milestone row and record the commands, results and remaining risks. Stop at the milestone boundary.
 

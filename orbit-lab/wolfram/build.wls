@@ -23,7 +23,7 @@ cells = {
   Cell["Choose 15043. The start returns at tick 8. A repeated state in a deterministic machine fixes its entire future.", "Item"],
   Cell["Choose 5638. Compare tick 64 with tick 86. A long wait to fall below the seed is not a proof of escape.", "Item"],
   Cell["Run a Python rule", "Section"],
-  Cell["Choose one of the three JSON rules or open a rule file. Enter the seed and number of steps, then click Run Python. Moving the slider reuses the trace. The local explorer above and the saved trace below work without Python.", "Text"],
+  Cell["Select any of the six examples to load its seed, or open a rule file. Enter the number of steps and click Run Python. The default limits are 4,096 steps and 8,192 bits per state. Moving the slider reuses the trace. The local explorer above and the saved trace below work without Python.", "Text"],
   live["OrbitRunner[]", OrbitRunner[]],
   Cell["Read a saved trace", "Section"],
   Cell["Tick zero is the first entry. States in the file are decimal strings, so even the last value below comes back as an exact integer.", "Text"],

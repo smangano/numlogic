@@ -14,6 +14,10 @@ Until the decision, limit work to source checks, short deductions and small diag
 
 Routine maintenance, documentation and verification of existing work do not require a new research review.
 
+## Orbit Lab milestones
+
+Before implementing a new milestone, create its own branch from up-to-date `main`. Use `M2` for M02, `M3` for M03 and so on. Push the milestone and review fixes to that branch and open a pull request against `main`. Leave merging to Sal unless he asks otherwise.
+
 ## Compute
 
 Experiments that need more CPUs should prefer `neo`. Reach it from the Mac Studio with `ssh smangano@neo`.

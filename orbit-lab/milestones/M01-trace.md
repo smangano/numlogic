@@ -48,3 +48,11 @@ git diff --exit-code --stat
 - Copied only `wolfram/` to a separate directory and ran `"$kernel" -noinit -noprompt -script test.wls` there. All 17 standalone checks passed without the Python package.
 
 **Limits.** Tests evaluated the notebook cells and button action programmatically and rendered the initial explorer. Live mouse clicks and file chooser dialogs were not automated. M01 holds the full trace in memory. [M02](M02-outcomes.md) should use `Rule.step` to implement bounded analysis separately, preserving tick zero and the behavior of `trace`.
+
+## Review follow-up 2026-12-19
+
+[PR #4](https://github.com/smangano/numlogic/pull/4) adds [rule and trace limits](../README.md#limit-a-growing-trace), streaming CLI output, the three missing [original trees](../CONTROLS.md#rules-for-the-small-tests), and a regression for displaying zero. The CLI now streams in one pass or checks widths and replays in two. The Python list API and the notebook still retain all states. The notebook runner defaults to 4,096 steps and 8,192 bits per state. These are configurable input and state limits, with no elapsed-time guarantee.
+
+Repeated the acceptance commands above in a fresh checkout of [11f6954](https://github.com/smangano/numlogic/commit/11f6954) on the same machine. Python 3.9.6 and 3.15.2 each passed 24 tests. Wolfram 15.0.1 passed 36 checks with `--driver --frontend`, including 97 matching states for each of six rules. The standalone copy passed 20 checks. The rebuild left the checkout clean. Live mouse and file chooser interactions remain untested.
+
+The [M02 brief](M02-outcomes.md) now calls for a step function so the analyzer can also test the bit-5 control. The JSON interpreter retains its existing operations.

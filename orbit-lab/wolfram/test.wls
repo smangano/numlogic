@@ -19,6 +19,10 @@ trace = ImportOrbitTrace[FileNameJoin[{here, "3729-a.trace.json"}]];
 check[trace["States"] === Table[504 2^t, {t, 0, 96}], "Exact sample including values above 64 bits"];
 ruleStates[i_] := With[{e = OrbitLab`Private`examples[[i]]}, OrbitTrace[e[[1]], e[[4]], e[[2]], 96]["States"]];
 check[ruleStates[1] === trace["States"] && Take[ruleStates[2], 4] === {504, 0, 0, 0}, "One edit"];
+zeroFrame = OrbitFrame[OrbitTrace["3729 B", Take[ruleStates[2], 2]], 1];
+check[!FreeQ[zeroFrame, "1 bit"] && !FreeQ[zeroFrame, Point[{1, 1}]] &&
+  Count[zeroFrame, {OrbitLab`Private`pale, Rectangle[{_, y_}, _]} /; y < -1, Infinity] == 1,
+  "3729 B at tick one shows a one-bit zero in the label and both charts"];
 check[FirstPosition[ruleStates[3], _?(# < 27 &)] === {60}, "27 first descends at tick 59"];
 check[ruleStates[4][[9]] === 1466 && Length[DeleteDuplicates[Take[ruleStates[4], 8]]] == 8, "Cycle length 8"];
 check[FirstPosition[ruleStates[5], _?(# < 1008 &)] === {87}, "Delayed descent at tick 86"];
@@ -44,17 +48,33 @@ Do[boxes = Check[ToBoxes[OrbitFrame[item[[1]], item[[2]], item[[3]]]], $Failed];
 check[Head[ToBoxes[OrbitExplorer[]]] === DynamicModuleBox, "Interactive explorer"];
 check[Head[ToBoxes[OrbitRunner[]]] === DynamicModuleBox &&
   FailureQ[RunOrbitTrace["invalid", -1, 2]], "Python controls and argument validation"];
+tooMany = RunOrbitTrace["examples/3729-a.json", 504, 9600000, "PythonExecutable" -> "missing-python"];
+tooWide = RunOrbitTrace["examples/3729-a.json", 504, 0, "MaxBits" -> 8];
+check[FailureQ[tooMany] && StringContainsQ[tooMany["MessageTemplate"], "MaxSteps"] &&
+  FailureQ[tooWide] && StringContainsQ[tooWide["MessageTemplate"], "MaxBits"],
+  "Step and seed limits checked before launching Python"];
+check[AllTrue[{RunOrbitTrace["x", 1, 0, "MaxBits" -> 0],
+  RunOrbitTrace["x", 1, 0, "MaxSteps" -> -1], RunOrbitTrace["x", 1, 0, "MaxBits" -> 1.5]},
+  FailureQ], "Reject invalid trace limits"];
 If[MemberQ[args, "--driver"],
   check[(evaluateCell /@ Cases[inputs, {s_, True} :> s]) === {True} && driverTrace === trace,
     "Python notebook cell agrees with all 97 saved states"];
   (* Run the saved button action at its initial settings without opening a dialog. *)
-  buttonRuns = Cases[book, DynamicModuleBox[locals_, body_, ___] :>
+  buttonRuns[boxes_] := Flatten[Cases[boxes, DynamicModuleBox[locals_, body_, ___] :>
     Module[locals, Cases[body, ButtonBox["\"Run Python\"", ButtonFunction :> action_, ___] :>
-      action, Infinity]], Infinity];
-  check[Flatten[buttonRuns] === {trace}, "Saved Run Python button reproduces the trace"];
-  check[RunOrbitTrace["examples/3729-b.json", 504, 3]["States"] === {504, 0, 0, 0} &&
-    RunOrbitTrace["examples/shortcut.json", 27, 96]["States"] === ruleStates[3],
-    "Python repeated zero and shortcut traces"];
+      action, Infinity]], {0, Infinity}]];
+  check[buttonRuns[book] === {trace}, "Saved Run Python button reproduces the trace"];
+  check[MatchQ[buttonRuns[ToBoxes[OrbitRunner["MaxSteps" -> 95]]], {_Failure}] &&
+    MatchQ[buttonRuns[ToBoxes[OrbitRunner["MaxBits" -> 9]]], {Failure["OrbitDriver", _]}],
+    "Run Python button forwards step and state limits"];
+  files = Keys[OrbitLab`Private`pythonRules];
+  check[Length[files] == Length[OrbitLab`Private`examples] == 6, "All six local examples have Python rules"];
+  Do[With[{file = files[[i]], seed = OrbitLab`Private`examples[[i, 2]]},
+    check[RunOrbitTrace[file, seed, 96]["States"] === ruleStates[i],
+      "Python agrees with Wolfram on all 97 states for " <> file]], {i, Length[files]}];
+  check[RunOrbitTrace["examples/3729-b.json", 0, 0, "MaxBits" -> 1, "MaxSteps" -> 0]["States"] === {0} &&
+    RunOrbitTrace["examples/3729-a.json", 504, 1, "MaxBits" -> 10, "MaxSteps" -> 1]["States"] === {504, 1008},
+    "Inclusive step and state limits"];
   check[RunOrbitTrace["examples/shortcut.json", 2^257, 0]["States"] === {2^257},
     "Python exact seed with no updates"];
   tempRule = FileNameJoin[{CreateDirectory[], "a rule with spaces.json"}];

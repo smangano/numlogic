@@ -16,7 +16,9 @@ Try [3729](../../notes/orbit-feedback-design.md#why-504-doubles-forever) at 504,
 
 ## Run a Python rule
 
-Keep the full `orbit-lab/` directory together. Select **3729 A**, **3729 B** or **Shortcut Collatz**, or click **Choose rule…** to select your own [rule file](../README.md#rule-format). Enter a nonnegative seed and step count, then click **Run Python**. Change either field and rerun to refresh the result. Moving the slider uses the existing states. **Save trace** writes a portable trace, distinct from the rule that produced it.
+Keep the full `orbit-lab/` directory together. Select any of the six examples to load its [rule file](../README.md#rule-format) and sample seed, or click **Choose rule…** to open your own file. Enter a nonnegative seed and step count, then click **Run Python**. Change either field and rerun to refresh the result. Moving the slider uses the existing states. **Save trace** writes a portable trace, distinct from the rule that produced it.
+
+The notebook defaults to at most **4,096 steps** and **8,192 bits per state**, including the seed. The notebook rejects an excessive step count or seed before starting Python. If a later state grows too large, the driver stops and the notebook displays a failure. These limits apply to the Python runner. They do not bound the time required to evaluate an arbitrary rule.
 
 The **Check Python against Wolfram** cell compares every state of a fresh 96-step run from 504 to the saved trace. A match returns `True`. Without Python, the check displays a failure and the local explorer and saved trace remain available.
 
@@ -46,6 +48,13 @@ OrbitRunner["PythonExecutable" -> "/usr/bin/python3"]
 RunOrbitTrace["examples/shortcut.json", 3, 4, "PythonExecutable" -> "/usr/bin/python3"]
 ~~~
 
+Both calls accept `"MaxSteps"` (a nonnegative integer) and `"MaxBits"` (a positive integer). Limits are inclusive. The second example below returns a failure when tick one reaches 1,008, which needs ten bits.
+
+~~~wl
+OrbitRunner["MaxSteps" -> 128, "MaxBits" -> 512]
+RunOrbitTrace["examples/3729-a.json", 504, 1, "MaxBits" -> 9]
+~~~
+
 Use your own Wolfram function or an existing list of orbit values. The step function runs locally. A file supplies only a label and numbers.
 
 ~~~wl
@@ -56,7 +65,7 @@ OrbitView[tr, 59]
 
 ~~~wl
 OrbitFrame[tr, 59, "Low"]
-ListLinePlot[IntegerLength[#, 2] & /@ tr["States"], DataRange -> {0, 96}]
+ListLinePlot[Max[1, IntegerLength[#, 2]] & /@ tr["States"], DataRange -> {0, 96}]
 ~~~
 
 ~~~wl
@@ -94,4 +103,4 @@ kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
 "$kernel" -noinit -noprompt -script test.wls --frontend --preview
 ~~~
 
-The default tests evaluate the standalone cells in order, substituting this directory for `NotebookDirectory[]`. They exercise the six examples, invalid inputs, exact large integers and chart construction. Add `--driver` to evaluate the Python check cell and the saved button action, compare the CLI to Wolfram and check failure handling. The optional front-end pass renders the initial explorer. It does not drive live clicks or system dialogs. On a configured WolframScript installation, `wolframscript -file test.wls` also runs the kernel checks.
+The default tests evaluate the standalone cells in order, substituting this directory for `NotebookDirectory[]`. They exercise the six examples, invalid inputs, exact large integers and chart construction, including the zero in 3729 B. Add `--driver` to evaluate the Python check cell and the saved button action, compare all 97 states of each example with Wolfram, and check limits and failures. The optional front-end pass renders the initial explorer. It does not drive live clicks or system dialogs. On a configured WolframScript installation, `wolframscript -file test.wls` also runs the kernel checks.
