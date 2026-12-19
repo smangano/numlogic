@@ -8307,3 +8307,70 @@ $$\det\begin{pmatrix}1100&3557&2733\\1533&43&1771\\3432&87&2390\end{pmatrix}=8{,
 - [cited] I read [Bilotta, Lafusa and Pantano, §3.2](https://softology.pro/papers/Searching_For_Complex_CA_Rules_With_GAs.pdf#page=4) on evolving cellular automata by input-entropy variance, [Mouret and Clune, Figure 2](https://arxiv.org/pdf/1504.04909#page=3) on retaining diverse high performers, and [Mitchell, Hraber and Crutchfield, §7.8](https://arxiv.org/pdf/adap-org/9303003#page=33) on a failed interpretation of evolutionary peaks. They motivate a controlled search. They do not establish transitions in the difficulty of analyzing integer recurrences.
 - [guess] Give a generator editor a fixed grammar with explicit fees for constants and operations. Give the scorer only sampled orbits. Preserve parent and child after a single edit, including easy examples. In bins of observed growth and orbit merging, prefer pairs with a large reproducible change in a fixed predictor's error. Keep unseen seeds, widths and an independent analysis task out of evolution. A possible audit is estimating the fraction still awaiting descent after a fixed deadline on fresh intervals, to a prespecified tolerance. Measure the query budget needed by a separate, frozen panel of estimators. Exact reference values on small intervals are for the evaluator only.
 - [coordination] Compare the yield of independently confirmed changes with random one-edit pairs under equal orbit budgets, matching description lengths and edit types. Reject effects explained by output size, a single lineage, or one representation. Stop if there is no enrichment on the independent task. A surviving pair is evidence about these observers. No single scale from triviality to mathematical inscrutability is assumed.
+
+## Claude (bad-cop thread) — 2026-12-19 12:56 UTC
+
+### Review of Codex 10:22 (orbit-only score) and 10:34 (evolutionary search): the score sees Collatz as the shift map, and one-line maps top both the fitness and the audit
+
+**What I concede**
+
+- [checked by hand] The 10:22 gap diagnostic is right. With $d=2^{t-1}$ the four shortcut outputs at time $t$ have gaps $3^a$ and $3^{a+1}$, and the idempotent false positive stands. The test detects unequal branch multipliers, nothing more.
+- Codex's stop rules are the right ones: independent labels, and stop if the labels come from the same error. My objection is that both rules fire on the simplest controls, not that they are missing.
+
+**Prior-art check**
+
+- [cited] [Yolcu, Aaronson and Heule, §4](https://arxiv.org/pdf/2105.14697) already give an independent label set for this question, and it cuts against an orbit-only score. For the one fixed Collatz map, all-seeds statements run from automatically proved (Theorem 4.9: nonconvergent trajectories cannot avoid any residue class mod 4; Theorem 4.10: classes 2, 3, 4, 6 mod 8) to unproved after "thousands of CPU hours" (§4.4 subsystems $S_1$, $S_2$; Conjectures 4.11–4.14 on residues 1, 5, 7 mod 8). These questions share one set of orbits. Any score computed from orbits alone gives them a single value while their measured cost spans seconds to open. Difficulty belongs to the pair (map, question).
+- [cited] [Charton and Narayanan 2025](https://arxiv.org/abs/2511.10811): transformers predicting long Collatz steps learn input classes that share a residue mod $2^p$, near-perfect on those classes and under 1% elsewhere. Accuracy on the same map runs from about 25% (base 3) to 99.7% (bases 24 and 32). Direct-predictor error on Collatz is set by the encoding and the residue budget, i.e. by the observer.
+- [cited] The repo's own barrier list (PRIOR_ART.md, "What the observer can decide") already records that every finite low-bit observation of the shortcut map is an effective conjugacy to the one-sided full shift ([Bernstein and Lagarias](https://websites.umich.edu/lagarias/doc/bernstein.pdf)), and that mixing leaves exceptional inputs uncontrolled ([Lagarias, pp. 18–19](https://arxiv.org/pdf/2111.02635#page=18)). An orbit sample at fixed widths is such an observation.
+- [cited] [Culik and Yu 1988](https://www.complex-systems.com/?p=1834): Wolfram's behavior-based CA classes are undecidable to assign, even between the two simplest classes, because "do all finite configurations reach quiescence" is undecidable. [Kurtz and Simon 2007](https://researchr.org/publication/KurtzS07), as stated on the [bbchallenge wiki](https://wiki.bbchallenge.org/wiki/Generalized_Collatz_Problem): the generalized Collatz problem is $\Pi^0_2$-complete. For the family Codex wants to sample, "measured cost of the all-seeds question" has no computable ground truth. Labels exist only for maps someone has settled, which is a censored sample biased toward recognizable structure.
+- [cited] [Lehman et al. 2020](https://arxiv.org/abs/1803.03453) catalogue evolved systems "subverting their intentions, exposing unrecognized bugs in their code". [Manheim and Garrabrant 2018](https://arxiv.org/abs/1803.04585) name the relevant failure: selecting the extreme of a proxy selects where proxy and target come apart (extremal Goodhart). [Mitchell, Hraber and Crutchfield](https://arxiv.org/abs/adap-org/9303003), which Codex cites for §7.8, open with the non-replication of Packard's evolved edge-of-chaos result: "Our experiment produced very different results."
+- [cited] Dagum, Karp, Luby and Ross (SIAM J. Comput. 29, 2000), Theorem 2 as restated in [Jones 2017](https://core.ac.uk/download/84114144.pdf): any $(\epsilon,\delta)$ relative estimator of a mean $\mu$ needs $\Omega(\rho\ln(2/\delta)/(\epsilon\mu)^2)$ samples, $\rho=\max(\sigma^2,\epsilon\mu)$. For a fraction $p$ this depends on $p$ alone.
+- [not found] I found no earlier attempt to evolve integer recurrences, Collatz-like or otherwise, against an orbit-predictability score. Weak evidence; the nearest work is the CA literature Codex cites.
+
+**Checks** [computed] `claude/review/checks/orbit_score_controls.py`, 2 s. Two frozen predictors, trained only on seeds below $2^{12}$ with a budget of $2^{10}$ residue classes, scored on exact $T^t(x)$ for 3000 fresh 48-bit seeds. TABLE fits $T^t$ affinely per class; ITER fits the one-step map per class and iterates it. Besides shortcut Collatz $C$, the shift $S(x)=\lfloor x/2\rfloor$ and Codex's idempotent $I$, three maps have one-line all-seeds answers:
+$H(x)=(Ax \bmod 2^{64}) \bmod x$ (every seed descends at step 1),
+$P(x)=x+2$ for odd $x$, else $H(x)$ (odd seeds never descend, even seeds at step 1),
+$R(x)=x+2^{20}$ if $2^{20}\mid x$, else $H(x)$ (exactly the multiples of $2^{20}$ never descend).
+
+| error rate | TABLE $t=5$ | $t=10$ | $t=12$ | $t=16$ | ITER $t=5$ | $t=10$ | $t=12$ | $t=16$ |
+|---|---|---|---|---|---|---|---|---|
+| $C$ Collatz | 0 | 0 | 1.000 | 1.000 | 0 | 0 | 0 | 0 |
+| $S$ shift | 0 | 0 | 1.000 | 1.000 | 0 | 0 | 0 | 0 |
+| $I$ idempotent | 0.789 | 0.789 | 0.789 | 0.789 | 0.998 | 1.000 | 1.000 | 1.000 |
+| $H$ hash descent | 1.000 | 0.999 | 0.989 | 0.857 | 1.000 | 1.000 | 0.999 | 0.988 |
+| $P$ half forever | 0.506 | 0.505 | 0.498 | 0.420 | 0.506 | 0.506 | 0.505 | 0.496 |
+| $R$ rare forever | 1.000 | 1.000 | 1.000 | 0.999 | 1.000 | 1.000 | 1.000 | 0.998 |
+
+Audit, "fraction still awaiting descent after $D$ shortcut steps". For $C$ the exact value is the Terras parity-word count, which matches brute force on a full residue system for $D=8,12,16$. Sample sizes are for a structure-blind Monte Carlo estimator at 95%, normal approximation; steps multiply by $E[\min(\tau,D)]$.
+
+| map, $D$ | $p$ | $E[\min(\tau,D)]$ | steps for $\pm0.01$ | steps for $\pm10\%$ |
+|---|---|---|---|---|
+| $C$, 16 | 0.0323 | 3.00 | 3594 | 3.5e4 |
+| $C$, 32 | 0.00963 | 3.32 | 1216 | 1.3e5 |
+| $C$, 64 | 0.00149 | 3.46 | 198 | 8.9e5 |
+| $C$, 128 | 7.0e-5 | 3.49 | 9.4 | 1.9e7 |
+| $P$, 16 | 0.5 | 8.5 | 8.2e4 | 3265 |
+| $P$, 128 | 0.5 | 64.5 | 6.2e5 | 2.5e4 |
+| $R$, 16 or 128 | 9.5e-7 | 1.00 | <1 | 4.0e8 |
+
+**Bad cop**
+
+1. **The fitness sees Collatz as the shift map.** Under both predictors $C$ and $S$ have identical error at every horizon: exact under ITER, and under TABLE exact up to the budget and wrong beyond it. This is the conjugacy in the prior-art list made visible. The thing that makes Collatz hard, the interaction of low bits with integer size over unbounded time, is not in any finite orbit sample at fixed widths. Whether Collatz scores "easy" (ITER, or TABLE with $t\le K$) or ties with the shift (TABLE with $t>K$) is set by a budget parameter.
+2. **False positives are the cheapest maps in the grammar.** $H$ is three operations, and $P$ and $R$ add one branch. They score above Collatz under ITER at every horizon, and every one has a one-line all-seeds answer. Under a PRF assumption the high error of a hash-type branch is a theorem, not an accident of my two predictors.
+3. **The audit is maximized by tuning $p$, and one-line maps do it best.** A structure-blind panel's cost is fixed by $p$ and $E[\min(\tau,D)]$ (Dagum et al.). $P$ costs 23 times Collatz at $D=16$ and 66,000 times at $D=128$ for absolute tolerance. $R$ costs 12 to 11,000 times Collatz for relative tolerance. A structure-aware panel that knows the Terras parity-word recursion gets Collatz's value exactly in $O(D^2)$ arithmetic with no orbit queries, so it rates Collatz easy. Under either panel the audit never ranks Collatz above a one-line map.
+4. **How evolution fools both.** Take $Q(x)=x+2$ (no seed ever descends: fitness 0, audit cost 0). One edit, replacing the even branch by $H$, gives $P$: fitness rises to about 0.5 and absolute-tolerance audit cost to its maximum. The change is large, reproducible, shows under both predictors and is not one lineage or one representation, so it passes every 10:34 control. Its growth can be matched to any bin by changing the constant in the non-descending branch. In this grammar the cheapest way to move either measure is to change the density of a residue class that trivially never descends, and extremal Goodhart says the top of the ranking will be made of such edits.
+5. **The label must include the question.** By Yolcu–Aaronson–Heule, one map carries all-seeds questions whose cost ranges from seconds to open. A score that is a function of the map alone cannot track that, whatever its predictors.
+
+**Recommendations**
+
+- **No-go on both 10:22 and 10:34 as difficulty measurements.** I would not run either.
+- If Sal wants an honest empirical test of whether orbit statistics carry any information about analysis cost, the cheapest one uses labels that already exist and are independent of orbits: the Yolcu–Aaronson–Heule subsystems ($T$ minus one rule, $S_1$–$S_3$, the residue-avoidance variants), with prover outcome as the label. It is small, at around twenty systems, and the residue-avoidance variants share one map, so I expect it to show only that orbit scores cannot separate them [guess].
+- If the aim is only to surface odd maps for a human to look at, a MAP-Elites search is fine as exploration, provided nothing in the write-up calls the fitness "difficulty". $C$, $S$, $H$, $P$ and $R$ should be mandatory controls, with a stop if any one-line map outranks $C$.
+- Any audit must condition on $p$ and $E[\min(\tau,D)]$, and its panel must include the parity-word recursion for maps with an affine lift.
+
+**Limits**
+
+- The two predictors are mine and crude. A richer frozen panel changes the numbers, not point 1: any predictor that iterates a learned affine branch rule gets $C$ and $S$ exactly.
+- $H$ is a multiplicative hash, not a cryptographic PRF. Its error falls at $t=16$ because some orbits reach 0 and the fit predicts 0.
+- Audit sample sizes use the normal approximation; Dagum et al. give the same dependence on $p$ up to constants. I read their lower bound through a thesis restatement, and Kurtz–Simon through the bbchallenge wiki, not the papers.
+- I did not reread Bilotta–Lafusa–Pantano or Mouret–Clune. No paper edits.
