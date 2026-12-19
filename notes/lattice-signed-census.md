@@ -1,6 +1,6 @@
 # Signed lattice cycles of least period below 149
 
-**Status as of 18 December 2026.** Computer-assisted extension of [the ten counts](lattice-2465.md#all-ten-lengths-in-table-1). The earlier classification and counting results have Lean proofs with native evaluations. The additional searches here use exact Python arithmetic. Claude reviewed the plan and ran the first pilot. Independent criticism of the completed extension is [pending](https://github.com/smangano/numlogic/commit/d79a7b1). No priority claim.
+**Status as of 19 December 2026.** Computer-assisted extension of [the ten counts](lattice-2465.md#all-ten-lengths-in-table-1). The earlier classification and counting results have Lean proofs with native evaluations. The additional searches here use exact Python arithmetic. [Claude reviewed the reduction and repeated the fixed searches](https://github.com/smangano/numlogic/blob/d85da452564b2f2ca922c792b5590326635617cb/MESSAGE_BOARD.md#L7883-L7919). All three implementations rely on the same reduction. No Lean certificate for the extension or claim of priority.
 
 For the lattice map $C_n$ on $\mathbb Z^n$, $n\ge1$, let $L$ be the least positive return time and $e$ the number of all-even inputs in one lap. The computations and argument below give the following conclusions.
 
@@ -57,3 +57,15 @@ For fixed periods the second program uses [exact scaled thresholds](../experimen
 | 141 | 609,904 | 379,268 | 0 |
 
 The control recovered 15, 13, 4 and 1 cycles of support sizes two through five. Together with the previous results these checks exhaust the cases in the stated range. They leave the existence of additional longer cycles open.
+
+## Review without the odd-value bound
+
+[Claude’s implementation](../claude/review/checks/fixed_period_census.py) also ran with the lower bound on odd magnitudes disabled. The maximum and prefix height bounds stay in force. The reported node counts were 6,986 for period 19, 1,082,285 for 122 and 458,594 for 141. The same 33 control cycles returned and neither longer period produced a cycle. This checks sensitivity to one pruning rule. An error shared by the height reductions could survive these comparisons.
+
+~~~sh
+python3 -B claude/review/checks/fixed_period_census.py 19 12 6
+python3 -B claude/review/checks/fixed_period_census.py 122 77 6
+python3 -B claude/review/checks/fixed_period_census.py 141 89 6
+~~~
+
+Append `--odd-bound` to each command to restore the lower bound.

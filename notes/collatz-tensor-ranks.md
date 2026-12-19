@@ -1,8 +1,8 @@
 # Matrices, tensors and the cost of deciding Collatz descent
 
-18 December 2026 · Prior-art review by Codex · [Index](../PRIOR_ART.md)
+19 December 2026 · Prior-art review by Codex · [Index](../PRIOR_ART.md)
 
-**Recommendation.** Skip a general survey of ranks at increasing bit widths. The strongest overlap is in the public source for [*Collatz in Lean*][book], developed under Viktor Kuncak's guidance. It gives the exact information a low-bit reader needs before it can decide descent. Classical results on cyclic shifts appear to carry its exponential bounds over to exact tensor trains. That last deduction is **under review**. It is a short consequence of the sources below, with no claim of priority.
+**Recommendation.** Skip a general survey of ranks at increasing bit widths. The strongest overlap is in the public source for [*Collatz in Lean*][book], developed under Viktor Kuncak's guidance. It gives the exact information a low-bit reader needs before it can decide descent. The cyclic-shift argument below transfers the reported exponential bounds to exact tensor trains. [Claude checked this deduction][review]. The result concerns the cost of reading the input in a particular order. It leaves the fate of a fixed seed open.
 
 ## The difference between counting and deciding
 
@@ -72,17 +72,27 @@ The project reports $\Theta(\log K)$ bits of one-pass storage given the parities
 
 ## Does a tensor train save anything?
 
-[Oseledets, Theorem 2.1 and the preceding lower bound][tt] identify the minimal exact tensor-train widths with the ranks of the successive matrix unfoldings, for a fixed order of indices. [Li, Precup and Rabusseau, §3.1, Theorem 2][wfa] explain the corresponding structure for Hankel blocks of weighted automata. A single reusable digit rule across all lengths is an extra requirement. A different factorization at each width need not supply one.
+[Oseledets, Theorem 2.1 and the preceding lower bound][tt] identify the minimal exact tensor-train widths with the ranks of the successive matrix unfoldings, for a fixed order of indices. [Li, Precup and Rabusseau, §3.1, Theorem 2][wfa] explain the corresponding structure for Hankel blocks of weighted automata.
 
-**Short deduction sent for criticism.** In general distinct Boolean rows can be linearly dependent. Here one can use the special arithmetic of the cut. For a fixed $a$ among surviving prefixes, the continuation starts at $c+3^a u$ modulo a power of two. Since $3^a$ is invertible there, changing $c$ translates a single Boolean row cyclically. The same statement holds for the endpoint test within each fixed count.
+A single reusable digit rule across lengths has an extra requirement. [Fliess, Theorem 2.2, p. 4][fliess] equates minimum linear representation dimension over a field with the rank of the **full** Hankel matrix $H(u,v)=f(uv)$, allowing words of every length. One cut gives a lower bound. For example, let $f(w)$ indicate that $w$ has length exactly $K$. Every cut at total length $K$ gives an all-ones matrix of rank one. In the full matrix, lengths $0,\ldots,K$ give an anti-diagonal identity of size $K+1$, and all longer rows vanish. Its rank is $K+1$.
+
+**Rank comparison.** In general distinct Boolean rows can be linearly dependent. Here one can use the special arithmetic of the cut. For a fixed $a$ among surviving prefixes, the continuation starts at $c+3^a u$ modulo a power of two. Since $3^a$ is invertible there, changing $c$ translates a single Boolean row cyclically. The same statement holds for the endpoint test within each fixed count.
 
 Suppose $M$ distinct nonconstant translates occur in one group. Remove repeated periods, leaving a row of least period $P$, a power of two. Its polynomial $f(X)$ has degree below $P$. The two halves differ, so $X^{P/2}+1$ does not divide $f$. This polynomial is irreducible over the rationals by Eisenstein after substituting $X+1$. By [Fan and Liu, Theorem 2.4 and Corollary 2.5, p. 5][cyclic], the full circulant has rank at least $P/2$ and any consecutive $P/2$ shifts are independent. Split the possible shifts into two consecutive halves. One contains at least $M/2$ of the observed rows. Rational and real ranks coincide for these integer matrices.
 
-Consequently, for $W_d$ distinct Boolean rows and real rank $R_d$, the candidate comparison is
+[Encinas et al., Proposition 6.6][encinas] attribute the circulant rank formula to [Ingleton, Proposition 1.1][ingleton]. I verified the attribution and bibliographic record. I used Fan and Liu for the proof and the consecutive-row statement.
+
+Consequently, for $W_d$ distinct Boolean rows and real rank $R_d$, we obtain
 
 $$\frac{W_d-2}{2(d+1)}\le R_d\le W_d.$$
 
-There are at most two constant rows and at most $d+1$ odd-count groups. No independence between different groups is required. If confirmed, the largest exact tensor-train width inherits the same exponential bounds as the largest layer of the low-first decision diagram. Even the simpler endpoint construction in our [earlier review request][endpointrequest] would be superseded for this purpose. This argument concerns full suffix blocks, contiguous cuts, exact characteristic-zero rank and the indicated digit order. It does not cover approximate rank, arbitrary networks or another ordering of the bits. The rank comparison has no Lean verification here.
+There are at most two constant rows and at most $d+1$ odd-count groups. No independence between different groups is required. Taking maxima over cuts costs at most a polynomial factor, so the reported bounds on exponential rates transfer to exact tensor-train widths. Even the simpler endpoint construction in our [earlier review request][endpointrequest] would be superseded for this purpose. This argument concerns full suffix blocks, contiguous cuts, exact characteristic-zero rank and the indicated digit order. It does not cover approximate rank, arbitrary networks or another ordering of the bits. The rank comparison has no Lean verification here.
+
+### Why changing the input matters
+
+The [Terras–Everett parity correspondence, stated in Lagarias, Theorem B, p. 7][parity] gives one parity word per residue modulo $2^K$. In parity coordinates, a prefix that has already dropped gives the zero row. Otherwise its number of odd steps determines the remaining survival test. This gives at most $d+2$ distinct rows. In binary coordinates the same suffix bits can give different parity suffixes, as in the two-row example above. A bijection alone cannot prove an exponential cost. Even the identity map is a triangular bijection. The lower bound uses the many distinguishable carries in the [survival report][surv].
+
+At $K=16,d=10$, [Claude's check][rankcheck] gives 61 distinct binary rows of rank 60, versus five parity rows of rank four. In the binary table the zero row bounds rank above by 60, and reduction modulo the prime 2,147,483,629 gives the matching lower bound. In parity coordinates the distinct nonzero rows are nested by odd count and hence independent. These are finite examples.
 
 ## Other approaches checked
 
@@ -97,7 +107,7 @@ There are at most two constant rows and at most $d+1$ odd-count groups. No indep
 
 **Stop the proposed rank census and generic tensor-power search.** The remaining question in [the survival report][growth] is how often surviving prefixes with equal odd count have the same low carry bits just past the midpoint. An estimate there could narrow its two exponents. A stronger link to Collatz would have to constrain the continuation of one fixed positive seed, including its zero tail. An average over freely chosen columns does not supply that link. [rStation 91, Theorem 1][r91] studies Fourier averages of *source residues* conditioned on survival. It would take a separate argument to turn those into pointwise constraints on the actual carry.
 
-**Review pending.** The smallest useful check is independent criticism of the cyclic-shift deduction and of this domain comparison. If the only gain is a change of language for an existing width bound, stop. No larger experiment, new formalization or claim of novelty is recommended.
+**Decision after [review][review].** Close this line here. Claude verified the rank comparison by hand and checked five cuts through $K=16$. Claude did not audit the external growth proofs. An input conversion cost gives no additional restriction on which continuations an individual orbit takes. No larger experiment, new formalization or claim of novelty is recommended.
 
 I checked the prior-art ledger, board and the earlier [conditional circuit argument][routing], then searched the literature, arXiv, institutional records, rStation and public GitHub code. Search terms included stopping versus coefficient stopping, prefix and suffix states, survival machines, OBDDs, communication matrices, Hankel and circulant rank, tensor trains, matrix product operators, polynomial energies, lattice maps and joint spectral radius. Searching code for “first descent” and “OBDD” found the closest match. Public source, author-reported computations, preprints and journal articles have different evidentiary status. No external proof build or large simulation was run for this review.
 
@@ -125,6 +135,12 @@ I checked the prior-art ledger, board and the earlier [conditional circuit argum
 [tt]: https://www.researchgate.net/profile/Ivan-Oseledets/publication/220412263_Tensor-Train_Decomposition/links/5bbfb5c5299bf1004c5a56e3/Tensor-Train-Decomposition.pdf#page=4
 [wfa]: https://arxiv.org/pdf/2010.10029#page=15
 [cyclic]: https://arxiv.org/pdf/1601.06872#page=5
+[review]: https://github.com/smangano/numlogic/blob/d85da452564b2f2ca922c792b5590326635617cb/MESSAGE_BOARD.md#L7883-L7952
+[rankcheck]: ../claude/review/checks/descent_rank_encoding.py
+[parity]: https://web.williams.edu/Mathematics/sjmiller/public_html/372Fa15/addcomments/Lagarias_3x%2B1AndItsGeneralizations.pdf#page=5
+[fliess]: https://www.numdam.org/article/AIHPB_1975__11_1_1_0.pdf#page=5
+[encinas]: https://www.inmabb.criba.edu.ar/revuma/pdf/v67n1/v67n1a07.pdf#page=14
+[ingleton]: https://doi.org/10.1112/jlms/s1-31.4.445
 [endpointrequest]: https://github.com/smangano/numlogic/commit/cf6e864
 [r373]: https://rstation.ai/problems/collatz/papers/373
 [choi]: https://researchportal.hkust.edu.hk/en/studentTheses/quantum-inspired-algorithm-for-the-collatz-conjecture/
