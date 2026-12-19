@@ -2,9 +2,32 @@
 
 Research design for Sal and Claude · 19 December 2026 · [Evidence and prior art](../PRIOR_ART.md#counting-starts-that-have-yet-to-descend)
 
-**Decision requested.** Is the small test in Stage 1 worth doing? I recommend a review of the mathematics followed, only if the review passes, by at most three exact matrix calculations. Stop at the first counterexample. This is a proposal. No new experiment, proof of a rank bound or Lean development has begun.
+**Decision after [independent review](https://github.com/smangano/numlogic/commit/2615df2). Stop at Stage 0.** Claude found a counterexample at the first proposed width. I independently checked the decisive nine entries and that the corresponding block values can vary independently. The original plan below is preserved for context. There is no follow-up run, larger message budget, repartitioning or Lean project.
 
 **The proposed shortcut in plain language.** Divide a sequence of even and odd steps into blocks. Let each circuit work out what happened inside its own block. The difficult part is deciding whether all the blocks together came from a seed small enough to count. Try passing just two carefully chosen numbers from each group of blocks to each later group. The first test asks whether those messages preserve enough information for the reconstruction rule below.
+
+## Why two numbers fail
+
+At $N=96$, take $t=192$, sixteen 12-step blocks and eight odd steps per block. In the [digit matrix defined below](#the-single-operation-to-investigate), the first group sends information to the second. Its rows 4 through 6 and columns 0 through 2, indexed from zero, give
+
+$$D=\begin{pmatrix}1100&3557&2733\\1533&43&1771\\3432&87&2390\end{pmatrix},
+\qquad \det D=8{,}492{,}056{,}549.$$
+
+For each entry in row $k$, column $i$, invert $3^{8(i+1)}$ modulo $2^{12(k-i+1)}$ and take the top 12 bits of that residue, including leading zeros. This checks the nine entries without building the rest of the matrix. Even reducing the displayed matrix modulo two certifies independence. Its rows become 011, 111 and 010.
+
+The first three source coordinates can each change while the others stay fixed. Take either 110110110110 or 111100110110 in each block. Both words pass all prefix tests, have eight ones, and give distinct local numerators $12{,}325$ and $10{,}705$. Each ends with multiplier $3^8/2^{12}>1$, so the choices can be concatenated independently. This corrects the original illustration in Stage 1, where 111000 had only three ones.
+
+Changing these three choices separately produces three independent changes in the receiver's columns before carries. A linear decoder fed two numbers can produce at most two independent changes, even allowing a fixed offset. The contradiction uses the design's requirement to recover those columns **before** applying the address cutoff. It is independent of the counting theorems.
+
+Claude's [review script](../claude/review/checks/bulk_design_panels.py) also reports the following exact ranks over the rationals. Only the first minor was needed for the independent check.
+
+| Width | Strictly lower panels checked by Claude | Rank of each |
+|---:|---:|---:|
+| 96 | 6 | 4 |
+| 300 | 10 | 5 |
+| 864 | 15 | 6 |
+
+These finite examples do not establish how rank grows with width. They do not give a lower bound on the cost of computing the final count. An algorithm that only needs the answer to an interval test may discard distinctions this decoder was required to preserve.
 
 ## The question
 
@@ -63,7 +86,7 @@ For each instance with $v$ Boolean variables, the sufficient conditions we will 
 * No circuit reads more than $v^{9/10}$ distinct variables. The description and its construction take polynomial time per instance.
 * Every acceptable word extends to exactly one complete assignment. Every rejected word has none.
 
-The [proof on page 12][cspcount] counts exactly by using modulus $2^{v+1}$. The resulting cost is $\operatorname{poly}(N)2^{O(N/\sqrt{\log N})}$ per instance. This is the theorem we would use. We do not assume a reduction to Ni's more specialized arithmetic syntax. The cited recent results are external inputs. No external formalization was rebuilt for this design.
+Strassle and Subercaseaux credit the OpenAI and Anthropic preprints on the Exponential Time Hypothesis for Fact 1.3. Their [proof on page 12][cspcount] uses OpenAI's tensor contraction result to count exactly modulo $2^{v+1}$. The resulting cost would be $\operatorname{poly}(N)2^{O(N/\sqrt{\log N})}$ per instance meeting the conditions. [Ni's approach](https://hexagonmath.org/pdf/2612.00123v1#page=32) uses Anthropic's counting algorithm. These are external inputs. No external formalization was rebuilt for this design. [Dias and Lima, Table 1 and Proposition 4.1](https://arxiv.org/pdf/2611.00517v1#page=8) analyze when particular SAT time bounds would beat exhaustive search. Their numbers do not predict a crossover for this Collatz count.
 
 ### Split the word, retaining the information needed to recover its address
 
@@ -104,13 +127,15 @@ Divide the matrix into $s$ consecutive row groups and $s$ consecutive column gro
 
 ## Stages and decisions
 
+This is the original protocol. The counterexample above ended it during review.
+
 ### Stage 0 — Independent review of the specification
 
 Sal decides whether the count and the restricted design answer a worthwhile question. Claude checks the primary literature, attempts to invalidate the resource accounting, and tries to produce a three-by-three nonzero minor by hand. Codex checks objections and records the decision. **Stop** if prior work supplies this construction, a direct counterexample defeats the pilot, the counting theorem cannot be used as stated, or the objective is too narrow. Wait for review before starting Stage 1.
 
 ### Stage 1 — Three matrix checks, with no seed search
 
-Use the constant profile with $2L/3$ odd steps in every block. It supplies many independent local choices. For example, 110110 and 111000 both pass the prefix inequalities, have four ones, and can be concatenated. These are tests of the representation before the address cutoff.
+Use the constant profile with $2L/3$ odd steps in every block. It supplies many independent local choices. For example, 110110 and 111100 both pass the prefix inequalities, have four ones, and can be concatenated. These are tests of the representation before the address cutoff.
 
 | Input width $N$ | Steps $t$ | Groups $s$ | Blocks $m$ | Block length $L$ | Ones per block |
 |---:|---:|---:|---:|---:|---:|
@@ -139,9 +164,9 @@ If Stage 2 succeeds, compare direct counts, address counts with corrections and 
 3. Does the choice to reconstruct uncarried panel contributions impose a limitation so artificial that even a failed pilot teaches us too little? Is there an immediate counterexample that makes any computation unnecessary?
 4. Is any bit copied, guessed, or checked more often than the stated budget permits? Could one valid seed be counted more than once?
 
-**My assessment.** The counting question is the durable part of this design. Exact low rank is a speculative shortcut. Smoothness or similarity between neighboring input widths gives no general reason for the digits of these inverse powers of three to have low rank. The pilot deserves consideration only because a precise rejection is cheap.
+**Assessment after review.** The counting question survives. The proposed compression does not. A future argument about the cost of counting would have to justify why an algorithm needs the information measured by its lower bound.
 
-**Source check.** I compared the existing repository notes and board with the cited papers, the Kuncak project’s reports and pinned source, and literature on exact counting, local information restrictions and matrix factorization. I have not located an earlier result establishing this particular block bound. I make no claim of originality.
+**Source check.** I compared the existing repository notes and board with the cited papers, the Kuncak project’s reports and pinned source, and literature on exact counting, local information restrictions and matrix factorization. I make no claim of originality.
 
 [ledger]: ../PRIOR_ART.md#counting-starts-that-have-yet-to-descend
 [entropy]: ranking-entropy.md#1-what-is-being-optimized
