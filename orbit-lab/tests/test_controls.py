@@ -1,32 +1,61 @@
-"""Witness rules from OrbitFeedbackAudit.sample(), generator 839ca97, seed 1219."""
+"""Paired rules from OrbitFeedbackAudit.sample(), generator 839ca97, seed 1219."""
 
 import unittest
 from pathlib import Path
 
-from orbitlab import Rule
+from orbitlab import Descent, Rule, analyze
 
 
-def witness(pair):
-    path = Path(__file__).resolve().parents[1] / "examples" / f"{pair}.json"
+def member(pair, side="A"):
+    suffix = {"A": "-a" if pair == 3729 else "", "B": "-b"}[side]
+    path = Path(__file__).resolve().parents[1] / "examples" / f"{pair}{suffix}.json"
     return Rule.from_json(path.read_text(encoding="utf-8"))
 
 
 class ControlTests(unittest.TestCase):
+    def test_original_one_edit_pairs(self):
+        # A misses the historical 32-tick test at width 12. Either side can be the parent.
+        for pair, path, old, new in [
+            (3533, (1, 1, 0), "and", "add"),
+            (3729, (1, 2, 0), "xor", "add"),
+            (5638, (2, 1, 0), "or", "and"),
+            (15043, (2, 2, 1, 2), 5, 6),
+            (16813, (1, 1, 2, 0), "or", "and"),
+        ]:
+            with self.subTest(pair=pair):
+                a, b = member(pair), member(pair, "B")
+                self.assertEqual((a.name, b.name), (f"Pair {pair} A", f"Pair {pair} B"))
+                edited = node = a.to_dict()["expr"]
+                for index in path[:-1]:
+                    node = node[index]
+                self.assertEqual(node[path[-1]], old)
+                node[path[-1]] = new
+                self.assertEqual(edited, b.to_dict()["expr"])
+
+    def test_16813_deadline_depends_on_seed(self):
+        a, b = member(16813), member(16813, "B")
+        for seed, answer, tick, value in [(561, "yes", 33, 166), (4009, "no", 78, 1447)]:
+            with self.subTest(seed=seed):
+                result = analyze(a.step, seed, deadline=64, horizon=96)
+                self.assertEqual(result.answer, answer)
+                self.assertEqual(result.witness, Descent(tick, value))
+                self.assertEqual(analyze(b.step, seed, deadline=64).witness, Descent(1, 0))
+
     def test_15043_cycle(self):
-        self.assertEqual(witness(15043).trace(1466, 8), [
+        self.assertEqual(member(15043).trace(1466, 8), [
             1466, 2912, 5794, 11768, 23206, 47008, 92932, 187735, 1466,
         ])
 
     def test_5638_delayed_descent(self):
-        rule = witness(5638)
-        # The original edit site disappears if 5 | (x | 3) is folded to 7 | x.
+        rule = member(5638)
+        # The edit changes the outer OR of 5 | (x | 3) to AND at expr[2][1][0].
         self.assertEqual(rule.to_dict()["expr"][2][1], ["or", 5, ["or", "x", 3]])
         states = rule.trace(1008, 86)
         self.assertTrue(all(n >= 1008 for n in states[1:86]))
         self.assertEqual(states[85:], [2286984185774087, 0])
 
     def test_3533_growing_block(self):
-        rule = witness(3533)
+        rule = member(3533)
         self.assertEqual(rule.trace(1225, 3), [1225, 19705, 315385, 5046265])
         # The witness stays odd. Exercise the even branch and retain its zero term.
         self.assertEqual(rule.step(4), 5)

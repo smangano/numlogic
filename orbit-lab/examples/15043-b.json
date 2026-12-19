@@ -1,0 +1,8 @@
+{
+  "format": "orbit-lab.rule.v1",
+  "name": "Pair 15043 B",
+  "expr": ["parity",
+    ["shr", "x", 7],
+    ["add", 7, ["xor", ["shr", "x", 6], ["add", "x", "x"]]]
+  ]
+}

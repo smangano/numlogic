@@ -30,8 +30,6 @@ The [board review](https://github.com/smangano/numlogic/commit/c60230b) and [cor
 
 These simplified forms let the first milestones build fixtures without generating 20,000 pairs. Use the original unsimplified trees for the historical replay. The columns select the branch by the parity of the current state. The operators follow Python integer conventions.
 
-The notebook's six examples have matching [JSON rules](examples/). The [3533](examples/3533.json), [5638](examples/5638.json) and [15043](examples/15043.json) files preserve the original witness trees from proposals 24,392, 39,524 and 107,716 of the [seed-1219 replay](#historical-replay), respectively. For example, 5638 retains `5 | (x | 3)` at the edit site even though the table uses `7 | x`.
-
 ~~~text
 Case       Odd                       Even
 Shortcut   ((x+x+x)+1)>>1            x>>1
@@ -42,6 +40,20 @@ Shortcut   ((x+x+x)+1)>>1            x>>1
 ~~~
 
 Use the bit-5 example as a test function for the evaluator. Its conditional can be tested independently of the generator's parity-only branches.
+
+### Original paired rules
+
+The five public pairs below preserve the original expression trees from the [seed-1219 replay](#historical-replay). Both members passed at width 8. **A** missed the 32-tick guarantee at width 12 and **B** passed. These labels reveal the historical result, so exclude them from observer inputs. The original parent can be either member. Use the explicit links for existing unsuffixed A files.
+
+| Pair | Proposal | A | B | Original edit direction | Change from A to B |
+|---|---:|---|---|---|---|
+| 3533 | 24,392 | [A](examples/3533.json) | [B](examples/3533-b.json) | B → A | Odd branch AND becomes addition |
+| 3729 | 25,823 | [A](examples/3729-a.json) | [B](examples/3729-b.json) | B → A | XOR of the two copies of x becomes addition |
+| 5638 | 39,524 | [A](examples/5638.json) | [B](examples/5638-b.json) | A → B | Even branch changes `5 \| (x \| 3)` to `5 & (x \| 3)` |
+| 15043 | 107,716 | [A](examples/15043.json) | [B](examples/15043-b.json) | A → B | Even branch shifts right by 6 instead of 5 |
+| 16813 | 120,713 | [A](examples/16813.json) | [B](examples/16813-b.json) | B → A | Odd branch changes the second `x \| 6` to `x & 6` |
+
+For 16813 A, changing only the seed changes the answer at deadline 64. Seed 561 first descends to 166 at tick 33. Seed 4,009 first descends to 1,447 at tick 78. B reaches zero on the first step from either seed. The [fixture tests](tests/test_controls.py) check these events and the single edit in each pair.
 
 ## Historical replay
 

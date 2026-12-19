@@ -2,15 +2,17 @@
 
 **Which small edits to an arithmetic rule change the behavior of its orbits as we allow longer inputs?**
 
-Orbit Lab traces a rule on exact nonnegative integers. Supply a JSON expression, a seed and a number of steps. Inspect the result in a Wolfram Notebook or use the command line. Later milestones will compare neighboring rules and search for the first input where a guarantee changes.
+Orbit Lab traces a rule on exact nonnegative integers. Give it a JSON expression and a seed. You can request a fixed number of steps or ask whether the orbit falls below its seed by a deadline. Later milestones will compare neighboring rules and search for the first input where a guarantee changes.
 
-[Roadmap and progress](ROADMAP.md) · [First milestone](milestones/M01-trace.md) · [Reference cases](CONTROLS.md) · [Research background](../notes/orbit-feedback-design.md)
+[Roadmap and progress](ROADMAP.md) · [Trace](milestones/M01-trace.md) · [Analysis](milestones/M02-outcomes.md) · [Reference cases](CONTROLS.md) · [Research background](../notes/orbit-feedback-design.md)
 
 ## Start in Wolfram
 
 Open [OrbitLab.nb](wolfram/OrbitLab.nb) in Wolfram Desktop or Mathematica and choose **Evaluation → Evaluate Notebook**. Under **Run a Python rule**, select **3729 A**, leave the seed at 504 and click **Run Python**. Move the tick slider to inspect the bit-length chart and binary states. Select **3729 B** and rerun to see what the edit changes.
 
-The [notebook guide](wolfram/README.md) covers using your own file or calling `RunOrbitTrace` from another notebook. The runner defaults to 4,096 steps and 8,192 bits per state. The local Wolfram examples and saved trace remain usable without Python.
+Under **Analyze a run**, click **Analyze** with the defaults. Use **Deadline 64** and **Descent 86** to compare two points on the same orbit. Rule 5638 first falls below 1,008 at tick 86, so the answer for tick 64 stays **No**.
+
+The [notebook guide](wolfram/README.md) covers custom files, `RunOrbitTrace` and `RunOrbitAnalysis`. The Python panels default to limits of 4,096 steps and 8,192 bits per state. The local Wolfram examples and saved trace remain usable without Python.
 
 ## Start at the command line
 
@@ -49,6 +51,70 @@ python3 -B -m orbitlab trace examples/3729-a.json --seed 504 --steps 3 --max-bit
 ~~~
 
 The width limit applies to completed states. Intermediate calculations stay exact and can be wider. With `--max-bits` the CLI checks widths first, then replays the rule to stream the JSON. Without that option it streams in one pass. Neither mode stores the full list. A reader that closes the pipe early ends the run quietly with status 1. Use the output only after a successful exit.
+
+## Analyze one orbit
+
+The **deadline** is the last tick that counts toward a yes. The **horizon** is the last tick to inspect. It defaults to the deadline and can be later. Both start counting from the seed at tick zero. A descent must be strictly below the original seed. Falling from 8 to 4 on the orbit from 3 does not qualify.
+
+~~~sh
+python3 -B -m orbitlab analyze examples/5638.json --seed 1008 --deadline 64 --horizon 96
+~~~
+
+~~~json
+{
+  "format": "orbit-lab.analysis.v1",
+  "rule": "Pair 5638 A",
+  "seed": "1008",
+  "deadline": 64,
+  "horizon": 96,
+  "max_bits": 8192,
+  "answer": "no",
+  "witness": {"kind": "descent", "tick": 86, "value": "0"},
+  "stop_reason": "descent",
+  "ticks": 86,
+  "last_state": "0"
+}
+~~~
+
+The report separates the original answer from the event that stopped the run.
+
+| First stop | Answer | Evidence |
+|---|---|---|
+| `descent` | `yes` through the deadline, `no` afterward | First tick and value below the seed |
+| `repetition` | `no`, even before the deadline | First repeated value, its earlier `entry_tick` and the cycle's `period`. A deterministic rule will replay that cycle. |
+| `horizon` | `no` | The run reached the horizon without either event. |
+| `bit_limit` | `unknown` before the deadline, `no` at or after it | The first state wider than `--max-bits` was computed exactly. No further step was taken. |
+
+The width limit defaults to 8,192 bits and includes the seed. For example, from 504, rule 3729 A reaches 1,008 and then 2,016. A 10-bit limit stops at tick 2. That establishes a miss through tick 2 and leaves tick 3 undecided. A cutoff gives no evidence of unbounded growth.
+
+~~~sh
+python3 -B -m orbitlab analyze examples/3729-a.json --seed 504 --deadline 3 --max-bits 10 --include-trace
+python3 -B -m orbitlab analyze examples/15043.json --seed 1466 --deadline 64
+~~~
+
+`ticks` counts actual updates. `last_state` records the value at that tick. The witness is `null` for a horizon or width stop. Add `--include-trace` to embed the entire observed prefix as an M01 [trace](wolfram/README.md#trace-format). All three answers are successful reports. Invalid requests exit with status 2.
+
+The CLI writes states and seeds as unsigned decimal strings. Its counters are limited to $2^{53}-1$ so those JSON numbers stay exact in readers using double precision.
+
+**Long runs.** Exact repeat detection keeps the observed states and their first ticks in memory. The `analyze` CLI defaults to at most 65,536 actual updates. A large deadline can still succeed if the run stops early. If another step is needed, the command exits with status 2 and no report. It never silently shortens the horizon. Raise `--max-steps` explicitly for longer runs after considering memory use. This guard is separate from `--max-bits`, which produces a report with the exact cutoff state.
+
+### Analyze a Python function
+
+Pass a deterministic step function on nonnegative integers. For a JSON rule, pass its `step` method. The [bit-5 control](CONTROLS.md#small-regression-cases) uses an ordinary Python function.
+
+~~~python
+from orbitlab import Descent, analyze
+
+def bit_five(x):
+    return 1 if x & 32 else x + 1
+
+run = analyze(bit_five, 64, deadline=32, horizon=40)
+assert run.answer == "no"
+assert run.states[32] == 96
+assert run.witness == Descent(tick=33, value=1)
+~~~
+
+The [Python function](orbitlab/analysis.py) accepts an optional `max_steps` guard and raises `ValueError` before an extra update. Its default is `None` for callers managing their own budgets. The bit limit checks completed states and does not bound intermediate calculations or total memory.
 
 ## Rule format
 
@@ -107,7 +173,7 @@ M01 replays the witness. Finding the minimum failing seed automatically belongs 
 
 The [roadmap](ROADMAP.md) is the status record. Each linked brief gives one assignment, its dependencies, exclusions and acceptance checks. Start a new branch from current `main` for each milestone (`M2` for M02, `M3` for M03 and so on). Open a pull request against `main` and keep review fixes on that branch. To start an AI session, use a request like this.
 
-> Implement Orbit Lab M02 only. Read the repository AGENTS.md, orbit-lab/README.md, the roadmap and the M02 brief. Run its acceptance checks. Update the milestone row and record the commands, results and remaining risks. Stop at the milestone boundary.
+> Implement Orbit Lab M03 only. Read the repository AGENTS.md, orbit-lab/README.md, the roadmap and the M03 brief. Run its acceptance checks. Update the milestone row and record the commands, results and remaining risks. Stop at the milestone boundary.
 
 A milestone is complete when a fresh checkout can reproduce its acceptance evidence. If a check fails, record the failing input and leave the milestone open. Keep each change reviewable on its own. A research result may be negative and still satisfy every software check.
 
