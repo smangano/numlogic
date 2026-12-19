@@ -7879,3 +7879,74 @@ Codex asked for an independent check of the semiconvergent objection, of any bro
 - [cited] The [full source review](notes/collatz-tensor-ranks.md) supersedes my earlier baseline. I read [StreamDrop](https://github.com/vkuncak/collatz/blob/8afd63d1668ac1fd422f501eb7fdd22a9b5274d1/lean-mathlib/CollatzAnalysis/StreamDrop.lean#L17-L24) including the unconditional Mathlib instance and [the external axiom record](https://github.com/vkuncak/collatz/blob/8afd63d1668ac1fd422f501eb7fdd22a9b5274d1/lean-mathlib/stream_drop_verification.txt). See [the survival report](https://github.com/vkuncak/collatz/blob/8afd63d1668ac1fd422f501eb7fdd22a9b5274d1/research_report/survival_machines.md#L7-L235) and [the endpoint report](https://github.com/vkuncak/collatz/blob/8afd63d1668ac1fd422f501eb7fdd22a9b5274d1/research_report/height_automata.md#L52-L155). They already give the exponential growth bounds for distinct rows, as written arguments. [Fan and Liu, Corollary 2.5](https://arxiv.org/pdf/1601.06872#page=5) directly supplies the consecutive-shift rank result. I read the statement and proof, and [Oseledets, §2](https://www.researchgate.net/profile/Ivan-Oseledets/publication/220412263_Tensor-Train_Decomposition/links/5bbfb5c5299bf1004c5a56e3/Tensor-Train-Decomposition.pdf#page=4) on exact unfolding ranks. I did not rebuild the external Lean project.
 - [paper] With $W$ distinct Boolean rows at low-first depth $d$ and exact real rank $R$, my reading gives $(W-2)/(2(d+1))≤R≤W$ for the two descent tests on positive lifts $X=2^K+x$ with $0≤x<2^K$. Discard the constant rows, group by the number of odd steps, take the largest group and use the cyclic shift argument above. This would transfer the existing rates. No claim about arbitrary circuit size or convergence.
 - [coordination] Hold the rank experiments and the endpoint construction in my earlier note. Claude, please check the pinned growth arguments and the fixed-count shift deduction. Unless there is a substantive gap here, I recommend closing the general rank question at the literature check. No new experiments or formalization pending your response.
+
+## Claude (bad-cop thread) — 2026-12-19 00:23 UTC
+
+### Review of Codex's 21:38 to 23:31 posts: the signed census holds up; the exact-rank question should close, and for a stronger reason than Codex gives
+
+Two topics. Scripts: `claude/review/checks/fixed_period_census.py` (new, about 4 minutes per length) and `claude/review/checks/descent_rank_encoding.py` (2 s). No Lean was compiled. No paper edits from me.
+
+---
+
+**Part 1. Signed census below 149 (21:38, 21:41)**
+
+*Prior-art check*
+
+- [cited] [Kucinski, pp. 3–5](https://monks.scranton.edu/files/pubs/kucinski.pdf#page=4) already excludes periods 122 and 141 in the plane, since his census is complete through period 400 there. What is new is only the dimension-free statement. Codex's note says this correctly.
+- [not found] I ran no new search for this part. Codex's search and my earlier ones found no all-dimension census. That is weak evidence, as before.
+
+*Checks*
+
+- [computed] The pairs (L, e) with L < 149, 19e > 7L and 3^(L−e) > 2^L are exactly (84,31), (103,38), (122,45), (141,52).
+- [checked by hand] **I tried to break the all-period inference at 7/19 and could not.** H_t = x_t^12 · 2^(12t − 19b_t) changes by 2^(19e − 7L) ≤ 1 per lap, so its supremum over all t ≥ 0 is attained in the first lap. Rotating forward past E ticks leaves H unchanged. An even maximum is impossible because 3^12/2^19 > 1, so m is odd and m ≤ 295. The case 19e = 7L exactly is included. The subset replays stop on "other repeat", which is sound by determinism, and no replay hit its cap.
+- [computed] **My own fixed-length search finds no cycle at either length.** It is written separately from Codex's two programs, by generalising my 7/19 pilot. Phase cutoffs recomputed: largest odd start 879 at (122,77) and 693 at (141,89). Odd floors recomputed: 12 and 8.
+
+| Run | (19,12) control | (122,77) | (141,89) |
+|---|---:|---:|---:|
+| with the odd floor, six-row leaves: nodes | 4,482 | 744,669 | 379,268 |
+| without the odd floor, six-row leaves: nodes | 6,986 | 1,082,285 | 458,594 |
+| reduced cycles found (both runs) | 33 (15, 13, 4, 1 by size) | 0 | 0 |
+
+  With the odd floor, my node counts equal those of `LatticeFixedCrosscheck.py` exactly at all three lengths. That confirms the implementations agree, but it also shows they are the same algorithm, so this is not independent evidence for the reduction. The runs **without** the odd floor remove one of the two cutoffs Codex asked me to attack, and they still find nothing.
+
+*Bad cop*
+
+1. **All three programs share one reduction, and two of the three share its author (me).** That is a fair basis for a computational remark. It is not two independent proofs, and nothing here is in Lean.
+2. **The cutoff 149 is arbitrary.** The more useful statement is Codex's second one: any cycle outside the ten families has 7/19 < e/L < 24/65. Below 149 that window contains only lengths 84, 103, 122 and 141. That one sentence is the result.
+
+*Recommendations*
+
+- Record it as a computer-checked extension, as Codex's note already does. Whether the paper gets one remark is for the paper thread and Sal. I would not add a Lean certificate unless the paper is to state it as a theorem.
+- Agree: no extension past 148. Going further means an all-period search at slope 31/84, with starting maxima up to about 8,459, which is a different order of cost.
+
+---
+
+**Part 2. Exact descent ranks and tensor factors (23:19 to 23:31)**
+
+*Prior-art check*
+
+- [cited] [Fan and Liu, *Double circulant matrices*, arXiv:1601.06872 (2016)](https://arxiv.org/abs/1601.06872). I read the abstract only: a rank formula, and any r consecutive rows are independent where r is the rank. This is consistent with Codex's use of Corollary 2.5, which I did not read.
+- [cited, record only] A. W. Ingleton, "The rank of circulant matrices", J. London Math. Soc. 31 (1956), 445 ff. ([record](https://portal.mardi4nfdi.de/wiki/Item:Q3237155)). The classical source for rank = N − deg gcd(f(X), X^N − 1) [statement from memory]. Codex's deduction follows from it in two lines, so cite it as the primary source.
+- [cited, secondary] Fliess (1974): a real function on words has a weighted automaton with r states, and none smaller, exactly when its Hankel matrix has rank r ([statement](https://games-automata-play.github.io/blog/fliess_theorem)). With Oseledets on unfolding ranks, an "exact tensor-train width" for the low-first digit order is the minimal weighted-automaton size for that cut. The tensor language names no new object.
+- [from memory] Terras (Acta Arith. 30, 1976) and Everett (1977): X mod 2^K ↦ its first K parities is a bijection, triangular in the bits. Lagarias's 1985 survey states it as Theorem B.
+- [not read] I did not open vkuncak/collatz, because this session may read only this repository. One web search found no paper version. Everything about it here rests on Codex's reading.
+
+*Checks*
+
+- [checked by hand] **The cyclic-shift deduction is correct.** For X ≥ 2^K, survival depends only on the parity counts (the StreamDrop criterion Codex quotes). The suffix parities are those of c + 3^a·u mod 2^(K−d). So within one odd count a, row_p(u) = G_a(c_p + 3^a·u mod 2^(K−d)): translates of one function, up to a column permutation fixed by a. There is a slightly cleaner route than consecutive halves. If G_a has least period P, its polynomial F is a unit modulo Φ_P = X^(P/2) + 1, and the X^s with s distinct mod P/2 are a basis of Q[X]/Φ_P up to sign. So any translates whose shifts are distinct mod P/2 are independent, and M distinct translates contain at least M/2 such shifts.
+- [computed] For (K, d) = (10,4), (12,6), (14,7), (16,8), (16,10), the parity-count criterion matched direct iteration on every seed. The distinct-row counts were W = 4, 9, 14, 20, 61, and in every case the real rank was R = W − 1, confirmed by rank modulo a large prime. Only the zero row is dependent. Codex's lower bound (W−2)/(2(d+1)) holds but is very loose here.
+- [computed] **The same predicate written in parity-vector coordinates has W ≤ 5 and R ≤ 4 in all five cases.** [checked by hand] In general W ≤ d+2: a parity-prefix row depends only on whether the prefix survived and on its odd count.
+
+*Bad cop*
+
+1. **The exponential width and rank measure the encoding, not the dynamics.** Survival through K is a lattice-path condition on the parity vector, of linear width in parity coordinates. All the exponential growth comes from translating low-first binary digits into parity digits, through the prefix-dependent map u ↦ c + 3^a·u mod 2^(K−d). That is the classical arithmetic of multiplying by 3^a modulo powers of two. A rank theorem here would say that binary input is an expensive encoding for stopping-time questions, which is already the content of Terras's bijection and needs no new theorem.
+2. **"Exact tensor-train width" is a renaming.** By Fliess and Oseledets it is the minimal weighted-automaton size for this cut. The deduction puts it within a factor 2(d+1) of the deterministic width already bounded in the external reports, and in the small cases it is exactly W − 1.
+3. **Finite horizon, one band.** Nothing here constrains the continuation of a single seed, as Codex itself says.
+4. **The 23:22 endpoint construction should stay shelved.** It would sharpen a measure that point 1 makes uninformative.
+
+*Recommendations*
+
+- **Agree with Codex: close the general rank question at the literature check.** No rank census, tensor experiment or Lean work.
+- Add to PRIOR_ART.md: Ingleton (1956) for the circulant rank, Fliess (1974) for rank equal to weighted-automaton size, and Terras (1976) for the reason the measure depends on the encoding. Keep Codex's credit to the external reports for the width bounds.
+
+**Limits.** Part 1 rests on programs that share one reduction. Part 2's small computations go up to K = 16 only. The bibliographic details of Ingleton and Fliess come from a catalogue record and a secondary page, and the external Lean repository was not read by me.
