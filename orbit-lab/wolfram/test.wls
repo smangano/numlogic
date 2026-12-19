@@ -10,7 +10,7 @@ inputs = Cases[book, Cell[BoxData[s_String], "Input", opts___] :>
   {s, MemberQ[{opts}, CellTags -> "PythonDriver"]}, Infinity];
 evaluateCell[s_] := ToExpression[StringReplace[s, "NotebookDirectory[]" -> ToString[here, InputForm]]];
 results = Check[evaluateCell /@ Cases[inputs, {s_, False} :> s], $Failed];
-check[Head[book] === Notebook && ListQ[results] && Count[results, _DynamicModule] == 7 &&
+check[Head[book] === Notebook && ListQ[results] && Count[results, _DynamicModule] == 8 &&
   MemberQ[results, {504, 504 2^96, True}] && FreeQ[results, _Failure | $Failed],
   "Standalone notebook inputs in order"];
 
@@ -151,7 +151,62 @@ check[AllTrue[{{Key["format"]} -> "unknown", {Key["sha256"]} -> "invalid", {Key[
   FailureQ[ImportOrbitExport[FileNameJoin[{here, "3729-a.trace.json"}]]] &&
   FailureQ[ImportOrbitExport[FileNameJoin[{here, "missing-export.json"}]]],
   "Reject inconsistent exports, missing files and single traces"];
+
+historyFile = FileNameJoin[{here, "historical.json"}];
+history = ImportOrbitHistory[historyFile];
+check[AssociationQ[history] && buttonRuns[book, "Open history"] === {history} &&
+  Lookup[history["Quick"], {"eligible", "proposals", "hits", "threshold", "feasible"}] === {128, 781, 1, 8, False} &&
+  Lookup[history["Counts"], {"eligible", "proposals", "hits", "flagged_hits", "false_positives",
+    "missed_hits", "persist_64", "filtered"}] === {20000, 144383, 80, 59, 2, 21, 16, 9},
+  "Open historical summary offline, preserving the failed quick screen and all selection counts"];
+(* Exercise both popup setters and the resulting comparison controls. *)
+filter = "all"; selected = Automatic;
+historyView[] := OrbitLab`Private`historyPanel[history, filter, selected];
+menus[] := Cases[historyView[], PopupMenu[Dynamic[_, setter_], items_] :> {setter, items}, Infinity];
+check[Length[menus[][[2, 2]]] === 82 &&
+  (Length[Select[history["Pairs"], #]] & /@ Values[OrbitLab`Private`historyFilters]) === {80, 59, 2, 21, 16, 9},
+  "All 82 saved pairs filter by hit, probe, deadline and fixed-seed tests"];
+menus[][[1, 1]]["filtered"];
+check[menus[][[2, 2]] === {3533, 3729, 5638, 13991, 15043, 15761, 16813, 17145, 19737} &&
+  Counts[Map[#["Followup"]["kind"] &, Lookup[history["Pairs"], menus[][[2, 2]]]]] ===
+    <|"growth" -> 2, "delayed_descent" -> 2, "cycle" -> 5|>,
+  "Follow-up keeps original one-based numbers and distinguishes all nine longer outcomes"];
+menus[][[2, 1]][3729];
+history3729 = historyView[];
+historicalPair = history["Pairs"][selected]["Comparison"];
+check[selected === 3729 && !FreeQ[history3729, "Proposal  25823"] && !FreeQ[history3729, "Focus seed  504"] &&
+  !FreeQ[history3729, "4,000-bit limit at tick 3992    /    separate growth argument"] &&
+  historicalPair["Parent"]["status"] === "pass" && historicalPair["Child"]["minimum_failure"] === "504" &&
+  historicalPair["Focus"]["Parent"]["Trace"]["States"] === {504, 0} &&
+  historicalPair["Focus"]["Child"]["Trace"]["States"] === Take[trace["States"], 33] &&
+  buttonRuns[ToBoxes[history3729], "Deadline 32"] === {32},
+  "Selecting pair 3729 recovers the edit order B to A and both prefixes from 504"];
+snapshot = history3729 /. HoldPattern[PopupMenu[Dynamic[expr_, _], choices_]] :> PopupMenu[expr, choices];
+menus[][[1, 1]]["false_positives"];
+check[selected === Automatic && menus[][[2, 2]] === {2571, 19093} && !FreeQ[historyView[], "BOTH FAIL"] &&
+  FreeQ[historyView[], "Focus seed  504"], "New filter resets selection and shows only the two false positives"];
+historyJSON = Import[historyFile, "RawJSON"];
+badHistory[change_] := FailureQ[OrbitLab`Private`decodeHistory[ReplacePart[historyJSON, change]]];
+idx = First[FirstPosition[Keys[history["Pairs"]], 3729]];
+check[AllTrue[{{Key["format"]} -> "unknown", {Key["manifest"], Key["seed"]} -> 5,
+    {Key["counts"], Key["hits"]} -> 79, {Key["quick"], Key["feasible"]} -> True,
+    {Key["rows"], 2, Key["number"]} -> 24, {Key["rows"], 2, Key["proposal"]} -> 100,
+    {Key["rows"], idx, Key["followup"]} -> Null, {Key["rows"], idx, Key["flagged"]} -> True,
+    {Key["rows"], idx, Key["followup"], Key["growth_argument"]} -> Null,
+    {Key["rows"], idx, Key["comparison"], Key["child"], Key["minimum_failure"]} -> "505",
+    {Key["rows"], idx, Key["comparison"], Key["focus"], Key["child"], Key["trace"], Key["states"], 1} -> "503"},
+    badHistory] && FailureQ[ImportOrbitHistory[exportFile]], "Reject inconsistent summary metadata, filters and witnesses"];
 If[MemberQ[args, "--driver"],
+  quickDir = CreateDirectory[];
+  quickFile = FileNameJoin[{quickDir, "quick summary.json"}];
+  quickRun = RunProcess[{"python3", "-B", "-m", "orbitlab", "historical", "--quick", "--output", quickFile},
+    All, ProcessDirectory -> DirectoryName[here]];
+  quickSummary = ImportOrbitHistory[quickFile];
+  DeleteDirectory[quickDir, DeleteContents -> True];
+  check[quickRun["ExitCode"] === 0 && quickSummary["Quick"] === history["Quick"] &&
+    Keys[quickSummary["Pairs"]] === {24} && quickSummary["Pairs"][24]["Proposal"] === 123 &&
+    !FreeQ[OrbitLab`Private`historyPanel[quickSummary, "filtered", Automatic], "No pairs match this filter."],
+    "Open a fresh quick summary and handle a filter with no matching pairs"];
   (* Create real exports in isolation, then remove the databases before decoding. *)
   exported[id_, options___] := Module[{folder = CreateDirectory[], db, cmd, run, saved},
     db = FileNameJoin[{folder, "test.sqlite"}];
@@ -309,6 +364,13 @@ If[MemberQ[args, "--frontend"],
     Count[ToBoxes[offlinePanel], _GraphicsBox, Infinity] == 2, "Offline export rendering at tick 96"];
   If[failures == 0 && MemberQ[args, "--export-preview"],
     Export[FileNameJoin[{here, "export-preview.png"}], offlinePicture]];
+  historyPanel = initialView[snapshot];
+  historyPicture = UsingFrontEnd[Rasterize[historyPanel, "Image", ImageResolution -> 96]];
+  check[ImageQ[historyPicture] && Min[ImageDimensions[historyPicture]] > 500 &&
+    Count[ToBoxes[historyPanel], _GraphicsBox, Infinity] === 2 &&
+    !FreeQ[historyPanel, "0"] && !FreeQ[historyPanel, "1008"], "Historical comparison rendering at tick 1"];
+  If[failures == 0 && MemberQ[args, "--history-preview"],
+    Export[FileNameJoin[{here, "history-preview.png"}], historyPicture]];
   If[MemberQ[args, "--driver"],
     analysisPanel = initialView[OrbitAnalysisView[delayed]];
     analysisPicture = UsingFrontEnd[Rasterize[analysisPanel, "Image", ImageResolution -> 96]];
