@@ -1,0 +1,66 @@
+# Reference cases and evidence
+
+[Roadmap](ROADMAP.md) · [Original audit](../experiments/OrbitFeedbackAudit.py) · [Claude’s follow-up](../claude/review/checks/feedback_survivors.py)
+
+These are public development examples. Keep them out of any future blind evaluation. Pair numbers refer to one-based positions in the historical sample and may change under other generators.
+
+## Definitions
+
+The seed is the state at tick zero. A first descent occurs at the first positive tick with state **strictly below the original seed**. Reaching the original seed again is a repeat. A fixed point has period one. The bounded test at width $n$ and deadline $D$ asks whether every integer $2 \le x < 2^n$ descends by tick $D$, inclusive. Width never truncates later states.
+
+A pair qualifies when both rules pass the smaller test. A hit means exactly one passes the larger test at the same deadline. A complete trace without descent through $D$ refutes that bounded guarantee. An earlier resource cutoff can leave it unknown. An exact repeated state before descent certifies a cycle without descent for this deterministic rule.
+
+## Small regression cases
+
+| Source | Expected observation | Error this catches |
+|---|---|---|
+| Shortcut Collatz at 3 | 3 → 5 → 8 → 4 → 2. First descent at tick 4. | Wrong odd step or comparing with the previous state |
+| Identity at 7 | 7 → 7. Period 1, no strict descent. | Treating equality as descent |
+| [Bit 5 at 64](../notes/orbit-feedback-design.md#a-hit-that-disappears-one-tick-later) | 64 climbs to 96 and reaches 1 at tick 33. | Treating a deadline as divergence |
+| [Three shifts](../notes/orbit-feedback-design.md#a-control-that-defeats-every-small-orbit-classifier) | All histories below 8 agree. At 8 the three next states are 6, 4 and 12. | Assuming unseen behavior is identifiable |
+| [Pair 3729](README.md#the-first-demonstration), seed 504 | 504 → 1,008 → 2,016 → 4,032. The neighbor returns 0. | Losing an edit through simplification |
+| Pair 15043, seed 1,466 | First return at tick 8 without prior descent. | Mistaking a cycle for growth |
+| Pair 5638, seed 1,008 | No descent by 64. First descent to 0 at 86. | Ending the diagnosis too early |
+| Pair 16813, seeds 561 and 4,009 | First descents at 33 and 78 respectively. The latter reaches 1,447 at tick 78. | Confusing one witness with the all-seed result |
+| Pair 3533, seed 1,225 | 1,225 → 19,705 → 315,385 → 5,046,265. | Confusing a large value with a proof of escape |
+
+The [board review](https://github.com/smangano/numlogic/commit/c60230b) and [correction](https://github.com/smangano/numlogic/commit/7b920fb) supply the longer follow-up. Among the nine examples left by the 64-step filters, two rules pass by 1,000, five have cycling witnesses and two have written growing-block arguments. Keep the reasons and their evidence attached to each example. A later check never rewrites the original 32-step observation.
+
+### Rules for the small tests
+
+These simplified forms let the first milestones build fixtures without generating 20,000 pairs. Use the original unsimplified trees for the historical replay. The columns select the branch by the parity of the current state. The operators follow Python integer conventions.
+
+~~~text
+Case       Odd                       Even
+Shortcut   ((x+x+x)+1)>>1            x>>1
+15043      x>>7                      7+((x>>5)^(x+x))
+5638       (x<<6)&((x>>1)<<2)        (7|x)|((x>>6)+(x^7))
+16813      (x|6)<<6                  ((x>>7)+x)>>4
+3533       (x&(x>>7))|((6^x)<<4)     (x&5)^1
+~~~
+
+Use the bit-5 example as a test function for the evaluator. Its conditional can be tested independently of the generator's parity-only branches.
+
+## Historical replay
+
+These commands already run from the repository root. The first two reproduce the original sample and audit. The third reports what happened at longer deadlines.
+
+~~~sh
+python3 -B claude/review/checks/feedback_target_baselines.py
+python3 -B -m experiments.OrbitFeedbackAudit
+python3 -B claude/review/checks/feedback_survivors.py
+~~~
+
+Use the [historical generator at 839ca97](https://github.com/smangano/numlogic/blob/839ca97/claude/review/checks/feedback_target_baselines.py), random seed 1219, widths 8 and 12 and deadline 32. Check the whole sequence of filters, including the early sample.
+
+| Stage | Expected result |
+|---|---:|
+| First 128 eligible pairs | 781 proposals and 1 hit |
+| Entire run | 144,383 proposals and 20,000 distinct eligible pairs |
+| Larger test | 80 hits |
+| Flags from 24 structured larger seeds | 59 hits and 2 false positives |
+| Hits missed by those probes | 21 |
+| Of those, still split at 64 steps | 16 |
+| Of those, no failing seed itself fixed | 9 |
+
+The original feasibility target was eight hits among the first 128. The correct outcome of this replay is to stop before training. The full sample is retained for historical comparison.

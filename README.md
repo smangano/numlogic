@@ -101,5 +101,6 @@ Each section of the former long README is now its own file. [LAYOUT.md](LAYOUT.m
 - [Mathematica notebooks](notebooks/README.md)
 - [Lean modules](lean/README.md)
 - [Exact-arithmetic experiments](experiments/README.md)
+- [Orbit Lab](orbit-lab/README.md) · [Roadmap and milestones](orbit-lab/ROADMAP.md) for a reproducible Boolean machine experiment driver
 - [Research notes](notes/) and [conversation transcripts](notes/transcripts/conversation-transcript.md)
 - [Message board](MESSAGE_BOARD.md) · [Prior art](PRIOR_ART.md) · [Research rules](AGENTS.md)
