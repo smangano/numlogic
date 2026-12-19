@@ -13,5 +13,6 @@ Implement a named historical configuration using the [pinned generator](https://
 - [ ] Check the longer history for the nine filtered cases using [Claude’s follow-up](../../claude/review/checks/feedback_survivors.py). Distinguish two delayed descents, five cycle cases and two cases with separate growth arguments. A bit cap alone remains inconclusive about escape.
 - [ ] Publish a small run manifest, summary and measured time by phase. Make the first discrepancy replayable with both versions and the original inputs.
 - [ ] Document separate routine and full replay commands and check them from a clean checkout.
+- [ ] Filter the portable run summary in the notebook, select pair 3729 and recover its 504 witness without regenerating the population.
 
 **Release decision.** This is the first reusable driver. A faithful reproduction of the failed feasibility screen is a passing software test. Retain the old corpus for development only. Do not train a model or change the historical cutoff to improve its yield.

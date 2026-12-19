@@ -14,5 +14,6 @@ Commit completed batches and their restart positions atomically. Record explicit
 - [ ] Resume a completed run without creating duplicate records. Change a grammar weight or deadline and confirm that it cannot silently continue the old run.
 - [ ] Export one pair and replay it in an empty directory with no database. Include a state larger than 64 bits. The replay agrees exactly.
 - [ ] Show how to inspect a failed or incomplete run and recover its last committed batch.
+- [ ] Open an exported pair in the Wolfram Notebook without a database connection. Preserve tick zero, exact states and event provenance. Use the same trace format as M01 inside the versioned run export.
 
 **Stop here.** Single-process local execution is sufficient. Provide the manifest and export contract for [M05](M05-baseline.md).

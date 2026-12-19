@@ -27,7 +27,7 @@ The repository was reorganized on 2026-12-18. This file says where things live a
 - A new Lean module without Mathlib goes in `lean/`. With Mathlib it goes in `mathlib/`.
 - A new experiment or audit script, and any data file it reads or writes, goes in `experiments/`.
 - Orbit Lab driver code, examples, tests and milestone records belong under `orbit-lab/`. The historical audit scripts keep their existing paths.
-- A new notebook goes in `notebooks/`. Shared Wolfram code goes in `notebooks/CollatzBinary.wl` with a test in `notebooks/tests/CollatzBinaryTests.wlt`.
+- A new research notebook goes in `notebooks/`. Shared Wolfram code goes in `notebooks/CollatzBinary.wl` with a test in `notebooks/tests/CollatzBinaryTests.wlt`. The [Orbit Lab interface](orbit-lab/wolfram/README.md) stays under `orbit-lab/wolfram/` with its package and tests.
 - A research note (`.md`) goes in `notes/`. A paper source (`.tex`) and its check script go in `paper/`, and the PDF in `output/pdf/`.
 - A new detailed result for the README goes in `results/` as its own file, with one summary bullet in `README.md` linking to it. Add the module to the table in `lean/README.md`.
 

@@ -6,6 +6,12 @@ Orbit Lab is the planned experiment driver for this question. A researcher shoul
 
 [Roadmap and progress](ROADMAP.md) · [First milestone](milestones/M01-trace.md) · [Reference cases](CONTROLS.md) · [Research background](../notes/orbit-feedback-design.md)
 
+## Start in Wolfram
+
+Open [OrbitLab.nb](wolfram/OrbitLab.nb) in Wolfram Desktop or Mathematica and choose **Evaluation → Evaluate Notebook**. Keep the [package](wolfram/OrbitLab.wl) and [sample trace](wolfram/3729-a.trace.json) beside it. Choose a rule and seed, move through the orbit, and inspect the bit-length chart and binary rows together. The notebook also accepts your own Wolfram functions and saved traces.
+
+Wolfram Notebooks are the primary visualization interface. The [notebook guide](wolfram/README.md) describes what works today and the format shared with the planned Python driver. These examples run locally without Python or a database.
+
 ## The first demonstration
 
 Take two expressions that differ by just one operator. Here `^` means bitwise XOR.

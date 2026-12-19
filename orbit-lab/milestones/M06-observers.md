@@ -20,5 +20,6 @@ Provide a random ranking control. For the historical examples, export per-rule s
 - [ ] The three-shift controls are indistinguishable to small observers below 8 and separable using 8. Keep large intermediate states visible even when starts are small.
 - [ ] Reproduce the 59 hits and two false positives with the larger probe policy. Show the list of seeds actually charged. Never describe those numbers as small-only prediction.
 - [ ] Produce a report with score definitions, costs, random reference and results by rule family. Include one hand-checkable example per metric.
+- [ ] Plot the stored summaries in the notebook. Select a point to inspect its permitted trace. Restrict label and lineage displays to the separate post-evaluation view.
 
 **Stop here.** These are measurements on known examples. New cluster or prediction studies need the review in M08.

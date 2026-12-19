@@ -13,6 +13,6 @@ Use the [development controls](../CONTROLS.md). A written argument gets a source
 - [ ] Reconstruct and check the period-eight witness for pair 15043. Reject a changed transition and an incorrect period.
 - [ ] For 5638 show both the original deadline miss and later descent. For 16813 separate the first seed’s fate from the rule-level result.
 - [ ] Show 3729 and 3533 with their linked growing-block arguments. Removing a proof reference leaves the observed trajectory intact and removes the supporting proof claim. A large value alone never becomes a proof.
-- [ ] Export a small table readable from Wolfram Language or another independent reader. Check ticks, bit order and integer values against Python, including a value outside the 64-bit range.
+- [ ] Open the evidence for a selected witness in the Wolfram Notebook. Show the original edit, cycle or proof reference and a reproducible static chart. Check ticks, bit order and exact integers against Python.
 
 **Stop here.** Automatic synthesis of new invariants, Lean formalization and interactive notebooks are follow-ups with their own scope.

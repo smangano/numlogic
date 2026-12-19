@@ -20,5 +20,6 @@ A longer follow-up may explain a miss. Preserve the answer at the original deadl
 - [ ] Pair 15043 returns to 1,466 at tick 8. Pair 5638 at 1,008 misses by 64 and descends at 86. Report both facts in the same run.
 - [ ] A bit limit reached before the deadline while doubling 504 produces an inconclusive answer. A limit reached after a fully observed miss leaves the bounded answer intact.
 - [ ] Cross-check every event against the M01 traces on a small fixed set, including a cycle with a nonzero entry time. Record the test command and a sample report.
+- [ ] Let the notebook jump to the recorded descent, repeat or budget cutoff. Show both the 64-step miss and the tick-86 descent without changing the original result.
 
 **Stop here.** One rule and seed per analysis. [M03](M03-pairs.md) owns universal claims over a finite seed range.

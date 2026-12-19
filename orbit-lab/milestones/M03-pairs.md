@@ -15,5 +15,6 @@ Build a comparison command for supplied pairs as well as generated ones. Evaluat
 - [ ] Report both-fail, both-pass, one-pass and inconclusive cases. A single unresolved rule never produces a confirmed hit.
 - [ ] For pair 16813 the seed 561 descends at 33 while the 64-step all-seed test through 4,095 still fails. Save the other witness.
 - [ ] The two [three-shift controls](../../notes/orbit-feedback-design.md#a-control-that-defeats-every-small-orbit-classifier) agree on every history below 8 and receive opposite larger-cutoff labels.
+- [ ] Compare both 3729 traces in the notebook with a shared tick and bit window. Mark missing states explicitly when the traces have unequal lengths.
 
 **Stop here.** Deliver the local demo and fixtures. Leave broad population searches and ranking to later milestones.

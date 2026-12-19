@@ -2,7 +2,7 @@
 
 [Project guide](README.md) · [Reference cases](CONTROLS.md) · [Research rules](../AGENTS.md)
 
-**Next assignment — M01.** The plan is in place. The driver has no implementation yet.
+**Next assignment — M01.** The [Wolfram Notebook](wolfram/OrbitLab.nb) already supports local examples and portable traces. The Python driver is still to be implemented. Use the [notebook interface](wolfram/README.md) as a consumer of the first CLI output.
 
 ## Milestone tracker
 
@@ -31,6 +31,18 @@ Work in dependency order. Each row links to the brief for one implementation or 
 
 **Research decision · M08.** Stop with a usable laboratory if the proposed question has no adequate data, the literature already answers it, or a cheaper method suffices. The learning and evolution milestones remain optional.
 
+## Wolfram Notebook integration
+
+Use the notebook as the primary place to explore results. Keep each computation runnable without a front end. The [trace format and tests](wolfram/README.md) are the shared contract.
+
+| Stage | Interaction in the notebook | Acceptance evidence |
+|---|---|---|
+| Available now | Explore six reference rules, change seeds, scrub through time, inspect low or high bits, import and export exact traces | [Notebook](wolfram/OrbitLab.nb) and [Wolfram checks](wolfram/test.wls) |
+| M01 | Request a trace from the local Python CLI and view it in the same panel | Match every state of the 504 example, including values over 64 bits |
+| M02–M03 | Link the tick controls for two rules and mark the first descent, repeat or cutoff | Compare 3729 A and B and inspect the delayed descent at tick 86 |
+| M04–M05 | Open a saved run, filter its pairs and select a witness for replay | Explore a portable export on a second machine without live database access |
+| M06–M07 | Select a point in a statistics plot to open its original orbit and evidence | Check a chart against the stored counts and keep hidden labels out of blind scoring |
+
 ## How the pieces fit
 
 | Component | Accepts | Produces |
@@ -38,6 +50,7 @@ Work in dependency order. Each row links to the brief for one implementation or 
 | Rule editor | Grammar, original tree and edit choice | Ordered parent and child, edit location and lineage |
 | Orbit engine | Rule, start, tick and bit limits | Exact states, event times and stop reason |
 | Evaluator | Rule pair, seed domain and deadline | Pass, fail or unknown per rule, with witnesses |
+| Wolfram interface | Local examples and versioned traces | Interactive charts, binary states and exact tables |
 | Run store | Versioned configuration and ordered records | Resumable SQLite run and portable export |
 | Observer | Permitted seed histories and a query allowance | Summary values, ranking and cost |
 | Explanation tools | Selected witnesses and rules | Replayable traces, cycle checks and references to proofs |
@@ -48,7 +61,6 @@ Build the reference implementation with Python integers and the standard library
 ## When to expand the infrastructure
 
 - **Performance.** Profile the M05 replay first. If execution time limits an approved campaign, measure time per tick and per eligible pair. Use independent batches on `neo` when more CPUs are needed. Introduce a C++ backend only for a measured bottleneck. Compare complete outputs against Python on wide integers, cycle boundaries and interrupted runs before accepting a speedup.
-- **Wolfram.** Start with portable traces from M04. A notebook can consume them without a second simulator. Check the same bit order and exact integers against the reference cases.
 - **Lean.** Use the existing Lean areas for a reviewed mathematical claim with explicit hypotheses. A machine-readable trace is evidence for a finite calculation. An unbounded claim needs its own proof.
 
 ## Decisions to keep visible

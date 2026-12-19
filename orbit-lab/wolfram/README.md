@@ -1,0 +1,76 @@
+# Orbit Lab in Wolfram Notebooks
+
+Open **[OrbitLab.nb](OrbitLab.nb)** in Wolfram Desktop or Mathematica. Keep [OrbitLab.wl](OrbitLab.wl) and [3729-a.trace.json](3729-a.trace.json) in the same folder. Choose **Evaluation → Evaluate Notebook**. No Python installation is required for these examples.
+
+![Orbit explorer showing the moving six-bit block from 504](preview.png)
+
+## Interactive controls
+
+- **Rule** selects a reference machine and restores its example seed. Type a nonnegative decimal seed and press Return. **Reset** restores that rule’s seed and 96 steps.
+- **Steps** sets the number of updates. Tick zero always shows the starting value. The slider, arrows and Start and End buttons select a tick within the computed trace.
+- The orange point in the line chart and the outlined row in the bit chart refer to the same tick. The chart measures binary length, with zero displayed as a single zero bit. The status compares the current value to the seed. It makes no claim about eventual behavior.
+- Read the rows downwards. In **Low bits**, bit zero is on the right. **High bits** aligns the window to the largest binary length among the visible rows. Up to 32 positions are shown. The full number and saved states remain exact.
+- **Save trace** exports every computed state, including the seed. Evaluate the **Open trace** button cell under *Read a saved trace* to load another file. Choose a new filename if you want to retain an earlier export.
+
+Try [3729](../../notes/orbit-feedback-design.md#why-504-doubles-forever) at 504, 15043 at 1,466 and 5638 at 1,008. They illustrate a moving block of ones, a period-eight cycle and a descent at tick 86. The other choices are 3729 B, shortcut Collatz and 3533. See the [controls](../CONTROLS.md) for their definitions.
+
+## Use the package in another notebook
+
+Evaluate the load cell separately. The example assumes the notebook is beside the package. In a different folder supply the package’s absolute path.
+
+~~~wl
+Get[FileNameJoin[{NotebookDirectory[], "OrbitLab.wl"}]]
+~~~
+
+~~~wl
+OrbitExplorer[]
+~~~
+
+Use your own Wolfram function or an existing list of orbit values. The step function runs locally. A file supplies only a label and numbers.
+
+~~~wl
+myStep[x_] := If[EvenQ[x], Quotient[x, 2], Quotient[3 x + 1, 2]]
+tr = OrbitTrace["Shortcut Collatz", myStep, 27, 96];
+OrbitView[tr, 59]
+~~~
+
+~~~wl
+OrbitFrame[tr, 59, "Low"]
+ListLinePlot[IntegerLength[#, 2] & /@ tr["States"], DataRange -> {0, 96}]
+~~~
+
+~~~wl
+small = OrbitTrace["A short example", {504, 1008, 2016, 4032}];
+path = FileNameJoin[{$TemporaryDirectory, "orbit-lab-example.json"}];
+ExportOrbitTrace[path, small];
+ImportOrbitTrace[path] === small
+~~~
+
+## Trace format
+
+A version 1 trace is one UTF-8 JSON object. This is the interface between the notebook and the [planned M01 driver](../milestones/M01-trace.md).
+
+~~~json
+{
+  "format": "orbit-lab.trace.v1",
+  "rule": "Pair 3729 A",
+  "states": ["504", "1008", "2016", "4032"]
+}
+~~~
+
+The rule is a nonempty display label. The states are a nonempty list of canonical unsigned base-ten strings, using `"0"` for zero. The first value is the seed. Each following state is one tick later. A trace of length one has zero updates. Numeric JSON states, signs, whitespace, leading zeros and unknown versions are rejected. The importer uses digit conversion and never evaluates file contents as Wolfram code. Invalid traces return `Failure`. Within Wolfram, `"Rule"` and `"States"` are the keys of an association, and each state is an exact integer.
+
+This file captures observed values. Replay of the original rule and experiment settings will use the [M04 manifest](../milestones/M04-replay.md). The current interface works with local Wolfram functions and trace files. Direct Python calls, synchronized pair comparisons and browsing stored runs are on the [roadmap](../ROADMAP.md#wolfram-notebook-integration).
+
+## Maintenance
+
+Edit [build.wls](build.wls) for notebook text or cells and [OrbitLab.wl](OrbitLab.wl) for the interface. Rebuilding replaces the generated notebook and sample, so save personal work in a separate notebook. From this directory on a Mac with Wolfram installed, run
+
+~~~sh
+kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+"$kernel" -noinit -noprompt -script build.wls
+"$kernel" -noinit -noprompt -script test.wls
+"$kernel" -noinit -noprompt -script test.wls --frontend --preview
+~~~
+
+The tests evaluate the generated input cells in order, substituting this directory for `NotebookDirectory[]`. They exercise the six examples, invalid inputs, exact large integers and chart construction. The optional front-end pass renders the controls at their initial values. It does not drive live clicks or system dialogs. On a configured WolframScript installation, `wolframscript -file test.wls` also runs the kernel checks.
