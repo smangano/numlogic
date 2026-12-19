@@ -39,6 +39,38 @@ Give the two pairs equal probability and hide their identities. Any classifier r
 
 Keep separate records for identical observed histories, different histories compressed into identical features, and distinct features that the classifier scores poorly. The remedies are different. The first calls for better observations, the second for better features, the third may respond to retraining. For a fixed test pool group pairs by their complete observed histories. If a group contains $u$ hits and $v$ misses, at least $\min(u,v)$ are misclassified by any deterministic binary decision based only on those histories. This diagnostic uses labels after scoring. It is a bound on classification errors within that pool, not a bound on the yield of a shortlist.
 
+## A hit that disappears one tick later
+
+A short calibration example uses the same 32-step deadline. Inspect bit $j$ with the low bit numbered zero. If the bit is set, send the state to 1. Otherwise add 1. Change only $j$ from 4 to 5.
+
+| Bit tested | Longest wait below 64 | Longest wait below 128 | Starts below 1,024 missing the deadline |
+|---|---:|---:|---:|
+| 4 | 17 | 17 | 0 |
+| 5 | 31 | 33 | 15 |
+
+Both rules pass at six bits. At seven bits, 64 is the first failure for bit 5. It climbs to 96 in 32 steps and goes to 1 on step 33. Every run of consecutive integers with bit $j$ clear has length at most $2^j$. Therefore every positive seed reaches 1 within $2^j+1$ steps at every width. Among starts greater than 1 exactly the positive multiples of 64 require 33 steps for bit 5. This pair genuinely splits the 32-step guarantee. Calling it a change in eventual convergence would be a mistake.
+
+<details>
+<summary>Reproduce the small check in Python 3</summary>
+
+```python
+def delay(x, j):
+    y = x
+    for t in range(1, 65):
+        y = 1 if y & (1 << j) else y + 1
+        if y < x:
+            return t
+    raise AssertionError((x, j))
+
+for j in (4, 5):
+    for n in (6, 7, 10):
+        times = {x: delay(x, j) for x in range(2, 1 << n)}
+        late = [x for x in times if times[x] > 32]
+        print(j, n, max(times.values()), len(late), min(late, default=None))
+```
+
+</details>
+
 ## Smallest useful comparison
 
 1. **Generate neighbors.** Use short expressions built from the input, small literals, addition, shifts, AND, OR, XOR and parity branches. Charge literal bits and shift distances. No access to the width or the test cutoffs. An edit changes one operator of the same arity or one small literal. Register expression limits, sampling weights and edit choices before generating labels. Keep related templates, ancestors, reversals and duplicate pairs together. Keep deliberately hidden triggers like the example in a separate control set.
@@ -59,6 +91,14 @@ Choose without replacement. Break ties randomly and use identical diversity limi
 Freeze all scores before evaluating on at least three reserved template groups with no ancestors in training. Give each method the same 200 eligible pairs per group and rank once. Also include random ranking and the original, never-updated panel. Count confirmed hits among the first 20, one nomination per lineage. Repeat the comparison at $n=12$ with larger-cutoff checks through 16 bits and separate families. Report counts by group, paired differences, and uncertainty over families and independent training runs. The initial comparison is a screening test. Report the cost of eligibility checks, orbit ticks, exact labels and training separately.
 
 **Stop** if the shared-confidence policy fails to beat both random-label and disagreement training on average at either width, loses to the simple baseline, or owes its gain to one family or disguised width thresholds. A handful of wins would justify replication only. Report the frozen panel and all losses.
+
+## How to keep refining the experiment
+
+Treat each version as a distinct claim. Record the rule grammar, orbit queries, training choices, success measure, budget and stopping conditions before each comparison. Record failures and the simplest counterexample to the assumption that failed. If a result suggests a specific change, state which failure it should fix and change one component. Preserve the old examples as checks for regressions.
+
+Once results from a test family influence a revision, move that family to development. Confirm any apparent improvement on untouched families with new ancestry, including fresh baselines. Report all attempts and require an independent repeat before claiming progress. Repeated selection can favor a lucky result even when each attempt uses fresh data. [Dwork et al., §1](https://arxiv.org/pdf/1506.02629#page=2) discuss how tuning to past answers compromises a test set. Our simple retirement rule makes no statistical guarantee of its own.
+
+Keep two separate records. One tracks whether the model finds more confirmed pairs at equal cost. The other tracks mathematical explanations that survive beyond the measured widths. Either can be useful. A closed-form explanation of a family can outlast a discarded scoring method.
 
 ## How the evolutionary loop would work if the pilot succeeds
 
