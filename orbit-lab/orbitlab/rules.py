@@ -4,9 +4,11 @@ import json
 import operator
 from dataclasses import dataclass
 from decimal import Decimal
-from typing import Union
+from typing import Iterator, Optional, Union
 
 RULE_FORMAT = "orbit-lab.rule.v1"
+MAX_DEPTH = 128  # Number of operations on a root-to-leaf path.
+MAX_SHIFT = 65_536
 _OPS = {
     "add": operator.add,
     "and": operator.and_,
@@ -25,19 +27,23 @@ def _natural(value, path):
     return value
 
 
-def _validate(node, path="expr") -> Expr:
+def _validate(node, path="expr", depth=0) -> Expr:
     if node == "x":
         return "x"
     if type(node) is int:
         return _natural(node, path)
     if not isinstance(node, (list, tuple)) or len(node) != 3:
         raise ValueError(f'{path} must be "x", a nonnegative integer or [op, left, right]')
+    if depth >= MAX_DEPTH:
+        raise ValueError(f"expression exceeds the maximum depth of {MAX_DEPTH} operations")
     op, left, right = node
     if not isinstance(op, str) or (op not in _OPS and op != "parity"):
         raise ValueError(f"{path}: unknown operation {op!r}")
     if op in ("shl", "shr"):
-        _natural(right, f"{path}[2] shift amount")
-    return op, _validate(left, f"{path}[1]"), _validate(right, f"{path}[2]")
+        if _natural(right, f"{path}[2] shift amount") > MAX_SHIFT:
+            raise ValueError(f"{path}[2] shift amount must be at most {MAX_SHIFT}")
+    return (op, _validate(left, f"{path}[1]", depth + 1),
+            _validate(right, f"{path}[2]", depth + 1))
 
 
 def _tree(expr: Expr):
@@ -58,6 +64,12 @@ def _evaluate(expr: Expr, x: int) -> int:
     return _OPS[op](_evaluate(left, x), _evaluate(right, x))
 
 
+def _literal(digits):
+    if digits.startswith("-"):
+        raise ValueError("rule integers must be unsigned, including zero")
+    return int(Decimal(digits))
+
+
 def _unique_fields(pairs):
     obj = {}
     for key, value in pairs:
@@ -67,7 +79,7 @@ def _unique_fields(pairs):
     return obj
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, init=False)
 class Rule:
     """An immutable rule with the original operand order and edit sites intact."""
 
@@ -82,8 +94,11 @@ class Rule:
 
     @classmethod
     def from_json(cls, text: str) -> "Rule":
-        doc = json.loads(text, object_pairs_hook=_unique_fields,
-                         parse_int=lambda digits: int(Decimal(digits)))
+        try:
+            doc = json.loads(text, object_pairs_hook=_unique_fields, parse_int=_literal)
+        except RecursionError as exc:
+            # The JSON decoder can reach its own limit before validation starts.
+            raise ValueError(f"JSON nested too deeply (maximum expression depth {MAX_DEPTH})") from exc
         if not isinstance(doc, dict) or doc.keys() != {"format", "name", "expr"}:
             raise ValueError("expected a rule object with exactly format, name and expr")
         if doc["format"] != RULE_FORMAT:
@@ -97,9 +112,19 @@ class Rule:
     def step(self, x: int) -> int:
         return _evaluate(self.expr, _natural(x, "state"))
 
-    def trace(self, seed: int, steps: int) -> list[int]:
+    def iter_trace(self, seed: int, steps: int, *, max_bits: Optional[int] = None) -> Iterator[int]:
+        """Yield exact states, checking an optional width limit before each yield."""
+        state = _natural(seed, "seed")
+        _natural(steps, "steps")
+        if max_bits is not None and (type(max_bits) is not int or max_bits < 1):
+            raise ValueError("max_bits must be a positive integer")
+        for tick in range(steps + 1):
+            if tick:
+                state = self.step(state)
+            if max_bits is not None and state.bit_length() > max_bits:
+                raise ValueError(f"state at tick {tick} exceeds the {max_bits}-bit limit")
+            yield state
+
+    def trace(self, seed: int, steps: int, *, max_bits: Optional[int] = None) -> list[int]:
         """Include tick zero, then exactly steps updates, even after repeats."""
-        states = [_natural(seed, "seed")]
-        for _ in range(_natural(steps, "steps")):
-            states.append(self.step(states[-1]))
-        return states
+        return list(self.iter_trace(seed, steps, max_bits=max_bits))

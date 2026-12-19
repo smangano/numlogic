@@ -2,6 +2,8 @@
 
 import argparse
 import json
+import sys
+from contextlib import suppress
 from decimal import Decimal
 from pathlib import Path
 
@@ -15,6 +17,18 @@ def _unsigned(text):
     return int(Decimal(text))
 
 
+def _write_trace(name, states):
+    # Keep the stream buffered so a reader such as head can stop a long run.
+    write = sys.stdout.write
+    write('{"format": "orbit-lab.trace.v1", "rule": ' + json.dumps(name) + ', "states": [')
+    for tick, state in enumerate(states):
+        if tick:
+            write(", ")
+        write(f'"{Decimal(state)}"')
+    write("]}\n")
+    sys.stdout.flush()
+
+
 def main():
     parser = argparse.ArgumentParser(prog="orbitlab", description="Trace exact integer rules.")
     commands = parser.add_subparsers(required=True)
@@ -22,20 +36,28 @@ def main():
     trace.add_argument("rule", type=Path, help="path to an orbit-lab.rule.v1 JSON file")
     trace.add_argument("--seed", type=_unsigned, required=True, help="state at tick zero")
     trace.add_argument("--steps", type=_unsigned, required=True, help="number of updates")
-    args = parser.parse_args()
+    trace.add_argument("--max-bits", type=_unsigned,
+                       help="positive state width limit including the seed (checked before output)")
 
     try:
+        args = parser.parse_args()
         rule = Rule.from_json(args.rule.read_text(encoding="utf-8"))
-        states = rule.trace(args.seed, args.steps)
-        result = {
-            "format": "orbit-lab.trace.v1",
-            "rule": rule.name,
-            "states": [str(Decimal(n)) for n in states],
-        }
+        if args.max_bits is not None:
+            # Replay this immutable rule after checking it. A width failure must
+            # leave stdout empty, even on runs too long to buffer in memory.
+            for _ in rule.iter_trace(args.seed, args.steps, max_bits=args.max_bits):
+                pass
+        _write_trace(rule.name, rule.iter_trace(args.seed, args.steps))
+    except BrokenPipeError:
+        # Don't retry a failed flush during interpreter shutdown.
+        with suppress(BrokenPipeError):
+            sys.stdout.close()
+        return 1
+    except MemoryError:
+        trace.exit(2, "orbitlab trace: out of memory. Reduce the step count or state width.\n")
     except (OSError, ValueError, OverflowError, RecursionError) as exc:
-        trace.error(f"{args.rule}: {exc}")
-    print(json.dumps(result))
+        trace.exit(2, f"orbitlab trace: {exc}\n")
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
