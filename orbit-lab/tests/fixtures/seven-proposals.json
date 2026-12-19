@@ -1,0 +1,40 @@
+{
+  "paused": {
+    "status": "paused",
+    "next_index": 2,
+    "counts": {
+      "proposals": 2,
+      "eligible": 1,
+      "rejected": 1,
+      "unresolved": 0,
+      "unchecked": 0,
+      "hits": 0,
+      "outcomes": {
+        "both_pass": 0,
+        "both_fail": 2,
+        "one_pass": 0,
+        "inconclusive": 0
+      }
+    },
+    "error": null
+  },
+  "complete": {
+    "status": "complete",
+    "next_index": 7,
+    "counts": {
+      "proposals": 7,
+      "eligible": 2,
+      "rejected": 5,
+      "unresolved": 0,
+      "unchecked": 0,
+      "hits": 0,
+      "outcomes": {
+        "both_pass": 1,
+        "both_fail": 5,
+        "one_pass": 1,
+        "inconclusive": 0
+      }
+    },
+    "error": null
+  }
+}

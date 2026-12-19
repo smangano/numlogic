@@ -11,6 +11,8 @@ OrbitAnalyzer::usage = "OrbitAnalyzer[] gives notebook controls for analyzing on
 RunOrbitComparison::usage = "RunOrbitComparison[parentFile, childFile, cutoff, deadline] compares two neighboring rules on seeds from 2 through cutoff - 1. Use FocusSeed and Horizon to control playback.";
 OrbitComparisonView::usage = "OrbitComparisonView[report] shows a finite comparison and plays both focused traces with one tick and bit window.";
 OrbitComparer::usage = "OrbitComparer[] gives notebook controls for comparing the five example pairs.";
+ImportOrbitExport::usage = "ImportOrbitExport[path] reads an orbit-lab.export.v1 pair and returns Manifest, Index, Baseline, Hit and Comparison without rerunning the rules.";
+OrbitExportViewer::usage = "OrbitExportViewer[] opens a saved pair for offline playback. No Python or database required.";
 ExportOrbitTrace::usage = "ExportOrbitTrace[path, trace] writes a portable JSON trace with exact decimal strings.";
 OrbitFrame::usage = "OrbitFrame[trace, tick, side] draws the trace at one tick. Use Low or High as a string to choose the bit window.";
 OrbitView::usage = "OrbitView[trace] opens interactive playback of a trace.";
@@ -19,7 +21,8 @@ OrbitExplorer::usage = "OrbitExplorer[] lets you change the rule, seed and numbe
 Begin["`Private`"];
 
 format = "orbit-lab.trace.v1";
-projectDir = DirectoryName[ExpandFileName[$InputFileName], 2];
+packageDir = DirectoryName[ExpandFileName[$InputFileName]];
+projectDir = DirectoryName[packageDir];
 bad[why_] := Failure["OrbitTrace", <|"MessageTemplate" -> why|>];
 natural[n_] := IntegerQ[n] && n >= 0;
 (* IntegerLength[0, 2] is zero. The display represents zero by its one digit. *)
@@ -178,6 +181,9 @@ validEdit[pair_, names_] := Module[{rules, edit, path, before, after, a, b},
   Quiet[Extract[a, path + 1] === before && ReplacePart[a, (path + 1) -> after] === b]
 ];
 
+outcome[status_] := Which[MemberQ[status, "unknown"], "inconclusive",
+  SameQ @@ status, "both_" <> First[status], True, "one_pass"];
+
 validComparison[r_] := Module[{c, d, h, bits, seed, status, bound, limit},
   If[!AssociationQ[r] || !AssociationQ[r["Pair"]] || !AssociationQ[r["Focus"]], Return[False]];
   {c, d, h, bits, seed} = Lookup[r, {"Cutoff", "Deadline", "Horizon", "MaxBits", "Seed"}];
@@ -194,8 +200,7 @@ validComparison[r_] := Module[{c, d, h, bits, seed, status, bound, limit},
       validSide[r[role], a, c, seed]]]], Return[False]];
   status = {r["Parent"]["status"], r["Child"]["status"]};
   validEdit[r["Pair"], {r["Parent"]["rule"], r["Child"]["rule"]}] &&
-    r["Outcome"] === Which[MemberQ[status, "unknown"], "inconclusive",
-    SameQ @@ status, "both_" <> First[status], True, "one_pass"]
+    r["Outcome"] === outcome[status]
 ];
 
 decodeComparison[data_, c_, d_, h_, bits_, focus_] := Module[{seed, first, runs, r},
@@ -231,6 +236,73 @@ RunOrbitComparison[parent_String, child_String, c_?natural, d_?natural, OptionsP
   If[FailureQ[data], data, decodeComparison[data, c, d, h, bits, seed]]
 ];
 RunOrbitComparison[___] := bad["Supply two rule files, a cutoff and a nonnegative deadline."];
+
+(* Check the small-cutoff result against the complete, seed-ordered evidence. *)
+firstSeed[events_] := If[events === {}, Infinity, FromDigits[First[events]["seed"]]];
+validBaseline[data_, small_] := Module[{base = data["baseline"], status, hit},
+  If[small === Null, Return[base === Null && data["hit"] === Null]];
+  If[!natural[small] || !(3 <= small < data["cutoff"]) || !AssociationQ[base], Return[False]];
+  status = (Which[firstSeed[#["misses"]] < small, "fail",
+    firstSeed[#["unknowns"]] < small, "unknown", True, "pass"] &) /@ Lookup[data, {"parent", "child"}];
+  hit = Which[MemberQ[status, "fail"] || MemberQ[{"both_pass", "both_fail"}, data["outcome"]], False,
+    MemberQ[{outcome[status], data["outcome"]}, "inconclusive"], Null, True, True];
+  base["cutoff"] === small && Lookup[base, {"parent", "child"}] === status &&
+    base["outcome"] === outcome[status] && data["hit"] === hit
+];
+
+(* Compare a focused miss or unknown with its copy in the sweep. JSON object order
+   is immaterial, including in the nested witness. *)
+orderedEvent[event_] := KeySort[If[AssociationQ[#], KeySort[#], #] & /@ event];
+validFocus[data_, seed_, requested_] := Module[{sides, first, chosen},
+  sides = Lookup[data, {"parent", "child"}];
+  first[key_] := Min[firstSeed[#[key]] & /@ sides];
+  chosen = If[requested =!= Null, requested, Which[first["misses"] < Infinity, first["misses"],
+    first["unknowns"] < Infinity, first["unknowns"], True, 2]];
+  chosen === seed && AllTrue[{"parent", "child"}, Function[role, With[{a = data["focus"][role]},
+    a["answer"] === "yes" || AnyTrue[data[role][If[a["answer"] === "no", "misses", "unknowns"]],
+      #["seed"] === a["seed"] && orderedEvent[#] === orderedEvent[KeyDrop[a, "trace"]] &]]]]
+];
+
+(* Check provenance fields as data. The Python replay command verifies the digest and computation. *)
+digestField[s_] := StringQ[s] && StringMatchQ[s, RegularExpression["[a-f0-9]{64}"]];
+validSource[m_, pair_] := Module[{source = m["source"], streams = m["streams"], config},
+  Switch[source["kind"],
+    "supplied", m["count"] === 1 && streams === Null &&
+      AllTrue[{"parent", "child"}, Function[role,
+        AssociationQ[source[role]] && KeySort[source[role]] === KeySort[pair[role]]]],
+    "generated", config = source["config"];
+      AssociationQ[config] && config["format"] === "orbit-lab.generator.v1" &&
+      AssociationQ[streams] && streams["scheme"] === "orbit-lab.indexed.v1" &&
+      Lookup[streams, {"parent", "edit", "observe"}] === Lookup[config, {"seed", "edit_seed", "observation_seed"}],
+    _, False]
+];
+
+decodeExport[doc_] := Module[{m, i, b, data, c, d, h, bits, steps, seeds, r},
+  If[!AssociationQ[doc] || doc["format"] =!= "orbit-lab.export.v1" || !digestField[doc["sha256"]],
+    Return[bad["Open a pair exported by Orbit Lab in format orbit-lab.export.v1."]]];
+  {m, i, data} = Lookup[doc, {"manifest", "index", "comparison"}];
+  If[!AssociationQ[m] || m["format"] =!= "orbit-lab.manifest.v1" ||
+     m["grammar"] =!= "orbit-lab.rule.v1" || m["evaluator"] =!= "orbit-lab.comparison.v1" ||
+     !StringQ[m["interpreter"]] || !AssociationQ[m["code"]] || !digestField[m["code"]["source_sha256"]] ||
+     !natural[m["batch_size"]] || m["batch_size"] == 0 ||
+     !natural[i] || !natural[m["count"]] || i >= m["count"] || !AssociationQ[data] ||
+     data["evidence_limit"] =!= Null || !AssociationQ[m["budgets"]] || !AssociationQ[m["source"]],
+    Return[bad["Check the manifest, proposal index and full comparison record."]]];
+  b = m["budgets"];
+  {c, d, h, bits, steps, seeds} = Lookup[b, {"cutoff", "deadline", "horizon", "max_bits", "max_steps", "max_seeds"}];
+  If[!AllTrue[{c, d, h, bits, steps, seeds}, natural] || h > steps || c - 2 > seeds ||
+     m["seed_range"] =!= {2, c}, Return[bad["The saved budgets or seed range are inconsistent."]]];
+  r = decodeComparison[data, c, d, h, bits, Automatic];
+  If[FailureQ[r], Return[r]];
+  If[!validSource[m, r["Pair"]], Return[bad["The rule source disagrees with the saved pair."]]];
+  If[!validFocus[data, r["Seed"], b["focus_seed"]] || !validBaseline[data, b["small_cutoff"]],
+    Return[bad["The selected seed, baseline or hit disagrees with the comparison evidence."]]];
+  <|"Manifest" -> m, "Index" -> i, "Baseline" -> data["baseline"],
+    "Hit" -> data["hit"], "Comparison" -> r|>
+];
+
+ImportOrbitExport[path_String] := decodeExport[Quiet[Check[Import[path, "RawJSON"], $Failed]]];
+ImportOrbitExport[___] := bad["Supply a path to a saved Orbit Lab export."];
 
 ExportOrbitTrace[path_String, t_] := If[valid[t],
   Quiet[Check[Export[path, <|"format" -> format, "rule" -> t["Rule"],
@@ -403,13 +475,14 @@ comparisonFrame[traces_, tick_, side_] := With[{window = bitWindow[traces, tick,
       bitChart[states, tick, window, 310]}, Spacings -> .3]] /@ traces, Spacer[18]]
   }, Spacings -> .6]];
 
-OrbitComparisonView[r_] := Module[{a, b, last, d, traces},
+OrbitComparisonView[r_] := comparisonView[r, 1, "Low"];
+comparisonView[r_, initial_, window_] := Module[{a, b, last, d, traces},
   If[!validComparison[r], Return[bad["Supply a valid report from RunOrbitComparison."]]];
   {a, b} = Lookup[r["Focus"], {"Parent", "Child"}];
   last = Max[a["Ticks"], b["Ticks"]]; d = r["Deadline"];
   traces = {a["Trace"]["States"], b["Trace"]["States"]};
   With[{end = last, deadline = d, states = traces},
-    DynamicModule[{pos = Min[1, end], side = "Low"},
+    DynamicModule[{pos = Min[initial, end], side = window},
       card[Column[{
         Row[{label[ToUpperCase[StringReplace[r["Outcome"], "_" -> " "]], 16],
           label["Seeds 2 through " <> IntegerString[r["Cutoff"] - 1] <> "    /    descent by tick " <>
@@ -428,6 +501,29 @@ OrbitComparisonView[r_] := Module[{a, b, last, d, traces},
           SetterBar[Dynamic[side], {"Low" -> "Low bits", "High" -> "High bits"}]}],
         Dynamic[comparisonFrame[states, pos, side], TrackedSymbols :> {pos, side}]
       }, Spacings -> .85]]]]];
+
+exportPanel[record_] := With[{r = record["Comparison"], m = record["Manifest"], base = record["Baseline"]},
+  Column[{
+    Row[{label["Proposal index  " <> IntegerString[record["Index"]], 13, teal],
+      label[Capitalize[m["source"]["kind"]] <> " pair", 13, muted],
+      If[base === Null, label["No smaller cutoff", 13, muted],
+        label["Below " <> IntegerString[base["cutoff"]] <> "    " <>
+          StringReplace[base["outcome"], "_" -> " "], 13, muted]],
+      label[Switch[record["Hit"], True, "Confirmed hit", False, "No hit",
+        _, If[base === Null, "", "Hit unresolved"]], 13, If[TrueQ[record["Hit"]], teal, muted]]}, Spacer[20]],
+    comparisonView[r, r["Horizon"], "High"]
+  }, Spacings -> .9]];
+
+OrbitExportViewer[] := DynamicModule[{file = "", record = None},
+  Column[{
+    Row[{Button["Open example", file = "3729.export.json";
+           record = ImportOrbitExport[FileNameJoin[{packageDir, file}]], Method -> "Queued"],
+      Button["Choose export...", Module[{path = SystemDialogInput["FileOpen"]},
+        If[StringQ[path], file = FileNameTake[path]; record = ImportOrbitExport[path]]], Method -> "Queued"],
+      Dynamic[mono[file, 12, muted], TrackedSymbols :> {file}]}, Spacer[10]],
+    Dynamic[Which[record === None, label["Open a saved pair for offline playback.", 12, muted],
+      FailureQ[record], record, True, exportPanel[record]], TrackedSymbols :> {record}]
+  }, Spacings -> 1.1]];
 
 (* Local controls only. These functions do not parse or execute a source file. *)
 examples = {
