@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sqlite3
 import sys
 from contextlib import suppress
 from decimal import Decimal
@@ -10,11 +11,10 @@ from pathlib import Path
 from .analysis import DEFAULT_MAX_BITS, analyze
 from .comparison import compare
 from .generator import GeneratorConfig, generate_pair
+from .manifest import MAX_COUNTER, RunPlan, read_json, replay_export
 from .reports import TRACE_FORMAT, analysis_report, exact_json
 from .rules import Rule
-
-
-MAX_COUNTER = 2**53 - 1  # JSON counters must also be exact for binary64 consumers.
+from .store import export_pair, inspect_run, resume_run, start_run
 
 
 def _unsigned(text):
@@ -64,8 +64,72 @@ def _compare(args):
     return report
 
 
+def _run_commands(commands):
+    for name, help_text in (("run", "start a new SQLite run"), ("resume", "continue a saved run")):
+        new = name == "run"
+        cmd = commands.add_parser(name, help=help_text, allow_abbrev=False,
+                                  description=help_text if new else
+                                  "Resume with saved settings. Supplied inputs and budgets must match.")
+        cmd.add_argument("database", type=Path)
+        cmd.add_argument("rules", nargs="*", type=Path, help="two neighboring rule files")
+        cmd.add_argument("--generate", type=Path, metavar="CONFIG", help="indexed generator configuration")
+        cmd.add_argument("--count", type=_counter, help="number of proposals starting at index 0 (default: 1)")
+        cmd.add_argument("--batch-size", type=_counter, help="proposals per atomic commit (default: 1)")
+        cmd.add_argument("--max-batches", type=_counter, help="pause after this many additional batches")
+        cmd.add_argument("--cutoff", type=_counter, required=new, help="exclusive upper seed bound")
+        cmd.add_argument("--small-cutoff", type=_counter, help="smaller cutoff for hit eligibility")
+        cmd.add_argument("--deadline", type=_counter, required=new, help="inclusive descent deadline")
+        cmd.add_argument("--horizon", type=_counter, help="last observed tick (default: deadline)")
+        cmd.add_argument("--focus-seed", type=_counter, help="record this focus for all proposals")
+        cmd.add_argument("--max-bits", type=_counter, help="state width limit (default: 8192)")
+        cmd.add_argument("--max-steps", type=_counter, help="maximum horizon (default: 65536)")
+        cmd.add_argument("--max-seeds", type=_counter, help="maximum starts per rule (default: 65536)")
+    inspect = commands.add_parser("inspect", help="show status, checkpoint and totals", allow_abbrev=False)
+    inspect.add_argument("database", type=Path)
+    export = commands.add_parser("export", help="export one committed proposal", allow_abbrev=False)
+    export.add_argument("database", type=Path)
+    export.add_argument("--index", type=_counter, required=True, help="zero-based proposal index")
+    export.add_argument("--output", type=Path, help="new JSON file (default: stdout)")
+    replay = commands.add_parser("replay", help="verify one export without SQLite", allow_abbrev=False)
+    replay.add_argument("file", type=Path)
+    replay.add_argument("--max-seeds", type=_counter, default=65_536, help="local limit on starts per rule")
+    replay.add_argument("--max-steps", type=_counter, default=65_536, help="local limit on horizon")
+
+
+def _run_action(args):
+    if args.command == "replay":
+        return replay_export(read_json(args.file.read_text(encoding="utf-8")),
+                             max_steps=args.max_steps, max_seeds=args.max_seeds)
+    if args.command == "inspect":
+        return inspect_run(args.database)
+    if args.command == "export":
+        document = export_pair(args.database, args.index)
+        if args.output is None:
+            return document
+        data = exact_json(document)
+        with args.output.open("x", encoding="utf-8") as output:
+            output.write(data + "\n")
+        return None
+    settings = {k: v for k, v in vars(args).items()
+                if k not in ("command", "database", "generate", "rules", "max_batches") and v is not None}
+    if args.generate is not None:
+        if args.rules:
+            raise ValueError("supply two rules or --generate, not both")
+        settings["source"] = GeneratorConfig.from_json(args.generate.read_text(encoding="utf-8"))
+    elif args.rules:
+        if len(args.rules) != 2:
+            raise ValueError("expected two neighboring rule files")
+        settings["source"] = tuple(Rule.from_json(p.read_text(encoding="utf-8")) for p in args.rules)
+    if args.command == "resume":
+        return resume_run(args.database, max_batches=args.max_batches, **settings)
+    if "source" not in settings:
+        raise ValueError("provide two rule files or --generate CONFIG")
+    settings.setdefault("count", 1)
+    return start_run(args.database, RunPlan(**settings), max_batches=args.max_batches)
+
+
 def main():
-    parser = argparse.ArgumentParser(prog="orbitlab", description="Trace, analyze and compare exact integer rules.")
+    parser = argparse.ArgumentParser(prog="orbitlab", description="Explore exact integer rules and replay saved runs.")
     commands = parser.add_subparsers(dest="command", required=True)
     trace = commands.add_parser("trace", help="emit one trace as JSON", allow_abbrev=False)
     analysis = commands.add_parser("analyze", help="check strict descent by a deadline", allow_abbrev=False)
@@ -97,6 +161,7 @@ def main():
                             help="summarize with the first N misses and N unknowns per rule (N >= 1, default: all)")
     comparison.add_argument("--max-seeds", type=_counter, default=65_536,
                             help="guard on the number of seeds per rule (default: %(default)s)")
+    _run_commands(commands)
 
     command = parser
     try:
@@ -104,6 +169,11 @@ def main():
         command = commands.choices[args.command]
         if args.command == "compare":
             print(exact_json(_compare(args)), flush=True)
+            return
+        if args.command not in ("trace", "analyze"):
+            report = _run_action(args)
+            if report is not None:
+                print(exact_json(report), flush=True)
             return
         rule = Rule.from_json(args.rule.read_text(encoding="utf-8"))
         if args.command == "analyze":
@@ -124,7 +194,9 @@ def main():
         return 1
     except MemoryError:
         command.exit(2, f"{command.prog}: out of memory. Reduce the step count or state width.\n")
-    except (OSError, ValueError, OverflowError, RecursionError) as exc:
+    except KeyboardInterrupt:
+        command.exit(130, f"{command.prog}: interrupted\n")
+    except (OSError, ValueError, OverflowError, RecursionError, sqlite3.Error) as exc:
         command.exit(2, f"{command.prog}: {exc}\n")
 
 

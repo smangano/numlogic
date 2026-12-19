@@ -75,6 +75,20 @@ def _hit(baseline, outcome):
     return True
 
 
+def _check_sweep(cutoff, deadline, small_cutoff, horizon, max_bits, max_steps, focus_seed):
+    """Validate before evaluating a rule or creating a database."""
+    if _natural(cutoff, "cutoff") < 3:
+        raise ValueError("cutoff must include at least seed 2")
+    if small_cutoff is not None and not 3 <= _natural(small_cutoff, "small_cutoff") < cutoff:
+        raise ValueError("small cutoff must be at least 3 and smaller than cutoff")
+    if focus_seed is not None and not 2 <= _natural(focus_seed, "focus_seed") < cutoff:
+        raise ValueError("focus seed must be at least 2 and smaller than cutoff")
+    horizon = _validate_limits(deadline, horizon, max_bits, max_steps)
+    if max_steps is not None and horizon > max_steps:
+        raise ValueError("comparison horizon exceeds max_steps. Reduce the horizon or raise --max-steps.")
+    return horizon
+
+
 def compare(parent: Rule, child: Rule, cutoff: int, deadline: int, *,
             small_cutoff: Optional[int] = None, horizon: Optional[int] = None,
             max_bits: int = DEFAULT_MAX_BITS, max_steps: Optional[int] = None,
@@ -86,17 +100,9 @@ def compare(parent: Rule, child: Rule, cutoff: int, deadline: int, *,
     A positive evidence_limit requests a summary with the first N misses and
     first N unknowns per side. Counts and decisions still cover the entire range.
     """
-    if _natural(cutoff, "cutoff") < 3:
-        raise ValueError("cutoff must include at least seed 2")
-    if small_cutoff is not None and not 3 <= _natural(small_cutoff, "small_cutoff") < cutoff:
-        raise ValueError("small cutoff must be at least 3 and smaller than cutoff")
-    if focus_seed is not None and not 2 <= _natural(focus_seed, "focus_seed") < cutoff:
-        raise ValueError("focus seed must be at least 2 and smaller than cutoff")
     if evidence_limit is not None and _natural(evidence_limit, "evidence_limit") == 0:
         raise ValueError("evidence_limit must be positive")
-    horizon = _validate_limits(deadline, horizon, max_bits, max_steps)
-    if max_steps is not None and horizon > max_steps:
-        raise ValueError("comparison horizon exceeds max_steps. Reduce the horizon or raise --max-steps.")
+    horizon = _check_sweep(cutoff, deadline, small_cutoff, horizon, max_bits, max_steps, focus_seed)
 
     pair = describe_pair(parent, child)
     a, b = _Sweep(parent, evidence_limit), _Sweep(child, evidence_limit)
