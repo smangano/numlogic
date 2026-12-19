@@ -1,0 +1,8 @@
+{
+  "format": "orbit-lab.rule.v1",
+  "name": "Pair 16813 B",
+  "expr": ["parity",
+    ["shl", ["and", ["or", "x", 6], ["and", "x", 6]], 6],
+    ["shr", ["add", ["shr", "x", 7], "x"], 4]
+  ]
+}
