@@ -1,6 +1,6 @@
 # Orbit Lab in Wolfram Notebooks
 
-Open **[OrbitLab.nb](OrbitLab.nb)** in Wolfram Desktop or Mathematica. Keep [OrbitLab.wl](OrbitLab.wl) and [3729-a.trace.json](3729-a.trace.json) in the same folder. Choose **Evaluation → Evaluate Notebook**. The first explorer uses local Wolfram functions. **Run a Python rule** and **[Analyze a run](#analyze-a-run)** use the driver in the parent directory.
+Open **[OrbitLab.nb](OrbitLab.nb)** in Wolfram Desktop or Mathematica. Keep [OrbitLab.wl](OrbitLab.wl) and [3729-a.trace.json](3729-a.trace.json) in the same folder. Choose **Evaluation → Evaluate Notebook**. The first explorer uses local Wolfram functions. **Run a Python rule**, **[Analyze a run](#analyze-a-run)** and **[Compare neighboring rules](#compare-neighboring-rules)** use the driver in the parent directory.
 
 ![Orbit explorer showing the moving six-bit block from 504](preview.png)
 
@@ -46,6 +46,29 @@ If[FailureQ[report], report, OrbitAnalysisView[report]]
 `report["Answer"]` is `"yes"`, `"no"` or `"unknown"`. Inspect `report["StopReason"]`, `report["Ticks"]` and `report["Witness"]` for the event. The witness is `None` at a bit limit or horizon. A descent or repetition supplies `"Kind"`, `"Tick"` and `"Value"`. A repetition also supplies `"EntryTick"` and `"Period"`. `report["Trace"]` works with `OrbitFrame`, `OrbitView` and `ExportOrbitTrace`.
 
 `RunOrbitAnalysis` defaults the horizon to the deadline. Both it and `OrbitAnalyzer` accept `"PythonExecutable"`, `"MaxSteps"` and `"MaxBits"` with the same defaults as the trace runner. The panel lets you choose a smaller bit limit. An over-budget seed stops the analysis at tick zero. Invalid inputs and driver errors return a Wolfram `Failure`.
+
+## Compare neighboring rules
+
+Click **Compare** with the defaults. Pair 3729 differs at one operator, from XOR to addition. The location `expr[1][2][0]` uses zero-based indices into the original JSON tree. Each rule has 32 ticks to fall strictly below each starting value from 2 through 511. A misses the deadline only at **504**. B passes for all 510 seeds.
+
+![Pair 3729 at tick 1. A reaches 1008 and B reaches zero. Every later row in B is marked no state.](comparison-preview.png)
+
+- Click **8 bits** and **Compare**. The exclusive cutoff is 256, so both rules pass. Switch back to **9 bits** and rerun. Seed 504 is the smallest miss because the driver checked every smaller start in the range.
+- **Focus seed** selects which two traces to play. Leave it blank to use the earliest observed miss on either side, then the earliest unresolved seed if there are no misses, then 2 if both rules pass. Pair and cutoff presets clear the focus. Click **Compare** after changing settings.
+- The tick slider, arrows and jump buttons move both cursors. For seed 504, B measures zero at tick 1, then stops. Each subsequent row says **no state**. Click **End**, then **High bits** to see the moving block in A. Both views show the same rows and up to 20 identical bit positions, aligned to the widest visible value in either trace.
+- Select **3533**, enter cutoff 8, deadline 2, horizon 2 and bit limit 3. A misses at 4, but seed 3 is unresolved. The panel reports the first observed miss and leaves the minimum unknown. A single miss proves **FAIL** for the finite test. **PASS** requires every seed to descend by the deadline. An **UNKNOWN** rule makes the comparison inconclusive.
+
+Use `OrbitComparer[]` for the five historical pairs. To compare any two neighboring rule files, supply their paths directly.
+
+~~~wl
+r = RunOrbitComparison["examples/3729-a.json", "examples/3729-b.json", 512, 32,
+  "Horizon" -> 32, "FocusSeed" -> 504];
+If[FailureQ[r], r, OrbitComparisonView[r]]
+~~~
+
+`r["Outcome"]` records the result and `r["Pair"]["edit"]` describes the edit. The original driver summaries `r["Parent"]` and `r["Child"]` keep the `"misses"` and `"unknowns"` lists, including evidence for seeds outside the focus. For instance, `r["Parent"]["minimum_failure"]` is the string `"504"`. Use `OrbitAnalysisView[r["Focus"]["Parent"]]` to inspect or export one focused trace. The parent is the first file supplied. The historical A and B labels do not establish ancestry.
+
+The notebook defaults to a maximum exclusive cutoff of 4,096, a maximum horizon of 4,096 and a bit limit of 8,192. Both functions accept `"MaxCutoff"`, `"MaxSteps"`, `"MaxBits"` and `"PythonExecutable"`. The horizon defaults to the deadline in `RunOrbitComparison`. A focus seed must be at least 2 and strictly below the cutoff. The comparison runs once per click. Playback uses the two recorded prefixes.
 
 ## Use the package in another notebook
 
@@ -114,7 +137,7 @@ A version 1 trace is one UTF-8 JSON object. This is the interface between the no
 
 The rule is a nonempty display label. The states are a nonempty list of canonical unsigned base-ten strings, using `"0"` for zero. The first value is the seed. Each following state is one tick later. A trace of length one has zero updates. Numeric JSON states, signs, whitespace, leading zeros and unknown versions are rejected. The importer uses digit conversion and never evaluates file contents as Wolfram code. Invalid traces return `Failure`. Within Wolfram, `"Rule"` and `"States"` are the keys of an association, and each state is an exact integer.
 
-This file captures observed values. Replay of the original rule and experiment settings will use the [M04 manifest](../milestones/M04-replay.md). Synchronized pair comparisons and browsing stored runs are on the [roadmap](../ROADMAP.md#wolfram-notebook-integration).
+This file captures observed values. Replay of the original rule and experiment settings will use the [M04 manifest](../milestones/M04-replay.md). Browsing stored runs is on the [roadmap](../ROADMAP.md#wolfram-notebook-integration).
 
 ## Maintenance
 
@@ -126,9 +149,9 @@ kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
 "$kernel" -noinit -noprompt -script test-analysis.wls
 "$kernel" -noinit -noprompt -script test.wls
 "$kernel" -noinit -noprompt -script test.wls --driver
-"$kernel" -noinit -noprompt -script test.wls --frontend --preview
+"$kernel" -noinit -noprompt -script test.wls --driver --frontend --preview
 ~~~
 
 [GitHub Actions](../../.github/workflows/orbit-lab.yml) runs [test-analysis.wls](test-analysis.wls) under Mathics3 in an isolated job. It loads the actual `validAnalysis` definition from the package and tries all three answers against each report, including inconsistent reports that should accept none. Mathics3 is only a CI dependency. The native Wolfram checks below cover the notebook interface, Python bridge and rendering.
 
-The default tests evaluate the standalone cells in order, substituting this directory for `NotebookDirectory[]`. They exercise the six examples, exact large integers, chart construction, invalid reports and jump buttons. Add `--driver` to evaluate the Python check cell and saved button actions, compare all 97 states of each example with Wolfram, and check the four stop reasons. The optional front-end pass renders the initial explorer and, with `--driver`, the analysis report. It does not drive live clicks or system dialogs. On a configured WolframScript installation, `wolframscript -file test.wls` also runs the kernel checks.
+The default tests evaluate the standalone cells in order, substituting this directory for `NotebookDirectory[]`. They exercise the six examples, exact large integers, chart construction, shared bit windows, missing states, invalid reports and jump buttons. Add `--driver` to evaluate the Python check cell and saved button actions, compare all 97 states of each example with Wolfram, and check the four stop reasons, five historical pairs and three shift rules. The optional front-end pass renders the initial explorer and, with `--driver`, the analysis and comparison reports. Add `--preview` to write the explorer and comparison images. The tests do not drive live clicks or system dialogs. On a configured WolframScript installation, `wolframscript -file test.wls` also runs the kernel checks.
