@@ -4,11 +4,13 @@
 
 Orbit Lab traces a rule on exact nonnegative integers. Give it a JSON expression and a seed, or compare two neighboring rules on every seed in a range. You can ask whether each orbit falls below its starting value by a deadline and find the first start that breaks the guarantee.
 
-[Roadmap and progress](ROADMAP.md) · [Trace](milestones/M01-trace.md) · [Analysis](milestones/M02-outcomes.md) · [Pairs](milestones/M03-pairs.md) · [Reference cases](CONTROLS.md) · [Research background](../notes/orbit-feedback-design.md)
+[Roadmap and progress](ROADMAP.md) · [Trace](milestones/M01-trace.md) · [Analysis](milestones/M02-outcomes.md) · [Pairs](milestones/M03-pairs.md) · [Save and replay](RUNS.md) · [Reference cases](CONTROLS.md) · [Research background](../notes/orbit-feedback-design.md)
 
 ## Start in Wolfram
 
-Open [OrbitLab.nb](wolfram/OrbitLab.nb) in Wolfram Desktop or Mathematica and choose **Evaluation → Evaluate Notebook**. Under **Compare neighboring rules**, click **Compare**. The default pair differs by one operator. Both rules pass at **8 bits**. At **9 bits**, Orbit Lab finds the first miss at 504. Move the shared slider past tick 1. The right side says **no state** because its run already stopped at zero.
+Open [OrbitLab.nb](wolfram/OrbitLab.nb) in Wolfram Desktop or Mathematica and choose **Evaluation → Evaluate Notebook**. In **[Open a saved pair](wolfram/README.md#open-a-saved-pair)** click **Open example**. Move between **Start**, **Descent 1**, **Deadline 32** and **Horizon 96**. You can inspect the [saved comparison](wolfram/3729.export.json) offline without Python or the original database.
+
+Under **Compare neighboring rules**, click **Compare**. The default pair differs by one operator. Both rules pass at **8 bits**. At **9 bits**, Orbit Lab finds the first miss at 504. Move the shared slider past tick 1. The right side says **no state** because its run already stopped at zero.
 
 Under **Run a Python rule**, select **3729 A**, leave the seed at 504 and click **Run Python**. Move the tick slider to inspect the bit-length chart and binary states. Select **3729 B** and rerun to see what the edit changes.
 
@@ -233,11 +235,21 @@ In `orbit-lab.pair.v1`, the path indexes the original JSON expression from zero.
 
 `pair_id` identifies the two ordered expression trees in either pairing direction. `family_id` groups edits of the same kind at the same site with the rest of the tree fixed. Neither uses names or outcomes. A family identifies a shared expression context and says nothing about historical ancestry. When reading supplied expressions with large literals, use a JSON reader that preserves arbitrary-size integers.
 
+## Save and replay a run
+
+From `orbit-lab/`, verify the bundled example or save a new experiment using the [run guide](RUNS.md). It covers batch checkpoints, recovery, compatibility checks and exports.
+
+~~~sh
+python3 -B -m orbitlab replay wolfram/3729.export.json
+~~~
+
+The command checks the file and recomputes the entire comparison. It returns `verified: true` only if the records agree, including both traces and every miss and unknown. The [Wolfram viewer](wolfram/README.md#open-a-saved-pair) displays the saved evidence without rerunning the experiment.
+
 ## Working one milestone at a time
 
 The [roadmap](ROADMAP.md) is the status record. Each linked brief gives one assignment, its dependencies, exclusions and acceptance checks. Start a new branch from current `main` for each milestone (`M2` for M02, `M3` for M03 and so on). Open a pull request against `main` and keep review fixes on that branch. To start an AI session, use a request like this.
 
-> Implement Orbit Lab M04 only. Read the repository AGENTS.md, orbit-lab/README.md, the roadmap and the M04 brief. Run its acceptance checks. Update the milestone row and record the commands, results and remaining risks. Stop at the milestone boundary.
+> Implement Orbit Lab M05 only. Read the repository AGENTS.md, orbit-lab/README.md, the roadmap and the M05 brief. Run its acceptance checks. Update the milestone row and record the commands, results and remaining risks. Stop at the milestone boundary.
 
 A milestone is complete when a fresh checkout can reproduce its acceptance evidence. If a check fails, record the failing input and leave the milestone open. Keep each change reviewable on its own. A research result may be negative and still satisfy every software check.
 

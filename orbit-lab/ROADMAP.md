@@ -2,7 +2,7 @@
 
 [Project guide](README.md) · [Reference cases](CONTROLS.md) · [Research rules](../AGENTS.md)
 
-**Next assignment — [M04](milestones/M04-replay.md).** The first working demo is complete. [Compare neighboring rules](README.md#compare-neighboring-rules) or open the [Wolfram Notebook](wolfram/OrbitLab.nb) to find the first miss for pair 3729. M04 adds saving, resuming and replaying a run.
+**Next assignment — [M05](milestones/M05-baseline.md).** M01 through M04 are complete. [Save and resume a run](RUNS.md) or [open a saved pair offline](wolfram/README.md#open-a-saved-pair). M05 will reproduce the historical experiment and its selection filters.
 
 ## Milestone tracker
 
@@ -13,8 +13,8 @@ Work in dependency order. Each row links to the brief for one implementation or 
 | [M01](milestones/M01-trace.md) | Trace one rule on exact integers | — | [Complete](milestones/M01-trace.md#handoff-2026-12-19) |
 | [M02](milestones/M02-outcomes.md) | Detect first descent, cycles and resource limits | M01 | [Complete](milestones/M02-outcomes.md#handoff-2026-12-19) |
 | [M03](milestones/M03-pairs.md) | Generate one-edit neighbors and find the first failing input | M02 | [Complete](milestones/M03-pairs.md#handoff-2026-12-19) |
-| [M04](milestones/M04-replay.md) | Save, resume and replay an experiment | M03 | Ready |
-| [M05](milestones/M05-baseline.md) | Reproduce the historical baseline end to end | M04 | Planned |
+| [M04](milestones/M04-replay.md) | Save, resume and replay an experiment | M03 | [Complete](milestones/M04-replay.md#handoff-2026-12-19) |
+| [M05](milestones/M05-baseline.md) | Reproduce the historical baseline end to end | M04 | Ready |
 | [M06](milestones/M06-observers.md) | Compare orbit statistics and observation budgets | M05 | Planned |
 | [M07](milestones/M07-explanations.md) | Export inspectable examples and check known explanations | M05 | Planned |
 | [M08](milestones/M08-decision.md) | Decide whether a fresh research trial is justified | M06, M07 | Review required |
@@ -41,7 +41,8 @@ Use the notebook as the primary place to explore results. Keep each computation 
 | M01 complete | [Run a Python rule](wolfram/README.md#run-a-python-rule) and view it in the same panel | All 97 states of the 504 example matched, including values over 64 bits |
 | M02 complete | [Jump to a deadline, descent, repeat, cycle entry or cutoff](wolfram/README.md#analyze-a-run) | Rule 5638 preserves the miss at tick 64 and shows the descent at tick 86 |
 | M03 complete | [Compare neighboring rules](wolfram/README.md#compare-neighboring-rules) on a shared timeline and bit window | [3729 at seed 504](wolfram/comparison-preview.png) shows B reaching zero at tick 1 and marks later states as missing |
-| M04–M05 | Open a saved run, filter its pairs and select a witness for replay | Explore a portable export on a second machine without live database access |
+| M04 complete | [Open a saved pair](wolfram/README.md#open-a-saved-pair) with its manifest and two focused histories | [Offline playback](wolfram/export-preview.png) preserves the deadline, events and 105-bit final state |
+| M05 | Filter an exported run summary and select a pair | Recover pair 3729 and seed 504 without regenerating the population |
 | M06–M07 | Select a point in a statistics plot to open its original orbit and evidence | Check a chart against the stored counts and keep hidden labels out of blind scoring |
 
 ## How the pieces fit
