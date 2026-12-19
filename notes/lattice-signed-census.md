@@ -13,7 +13,7 @@ For the lattice map $C_n$ on $\mathbb Z^n$, $n\ge1$, let $L$ be the least positi
 
 Assume the computer-assisted interval above. **It rules out exactly 515 of the 1,087 lengths from 149 through 1,235, and no length above 1,235.** This arithmetic consequence needs no further orbit search. Passing the test means only that the counts are possible.
 
-The endpoints satisfy $24\cdot19-7\cdot65=1$. Thus $7/19<e/L<24/65$ is equivalent to the existence of positive integers $u,v$ with
+The endpoints satisfy $24\cdot19-7\cdot65=1$. Apply [Eliahou, Lemma 3.1, pp. 49–50](https://doi.org/10.1016/0012-365X(93)90052-U) to this Farey pair. His Theorem 1.1 uses the same method for scalar cycles with minimum above $2^{40}$. Here the interval comes from the signed lattice census. The condition $7/19<e/L<24/65$ is equivalent to the existence of positive integers $u,v$ with
 
 $$u=24L-65e,\qquad v=19e-7L,\qquad L=19u+65v,\qquad e=7u+24v.$$
 
@@ -32,6 +32,8 @@ For $D=2^L-3^a$ the starting pair is
 $$\left(\frac{3(3^{a-1}-2^{a-1})}{D},\frac{5\cdot 2^{a-2}}{D}\right).$$
 
 Indeed each prescribed odd bit at tick $t$ contributes $2^t$ times 3 raised to the number of later active ticks, starting at $t=0$. The same formula after each rotation gives the next pair. Since $D$ is odd, only the first bit contributes to each numerator modulo two. This verifies all prescribed parities in the rational extension, and the single run of each branch forces least period $L$. For $(L,e)=(149,55)$, $D=2^{149}-3^{94}>5$ is odd, so the second coordinate is nonintegral. An integer cycle requires $D$ to divide **every** coordinate numerator for some choice of order and parity pairs. The interval controls only $D$. This example leaves other orders at period 149 open in arbitrary dimension.
+
+[Claude's review](https://github.com/smangano/numlogic/commit/4251e16) checks the arithmetic and construction. Run `python3 -B claude/review/checks/frequency_interval.py` for a direct check of the counts through $L=2999$ and the rational pairs at lengths 149, 160, 168 and 233. The four examples check both signs of $D$.
 
 ## Reduction
 
