@@ -18,11 +18,46 @@ The Python analyzer should accept a step function on nonnegative integers. The C
 
 ## Acceptance
 
-- [ ] Shortcut Collatz from 3 misses at tick 3 and passes at tick 4. Identity from 7 has period 1.
-- [ ] The bit-5 test function starting at 64 reaches 96 at tick 32 and first descends to 1 at tick 33.
-- [ ] Pair 15043 returns to 1,466 at tick 8. Pair 5638 at 1,008 misses by 64 and descends at 86. Report both facts in the same run.
-- [ ] A bit limit reached before the deadline while doubling 504 produces an inconclusive answer. A limit reached after a fully observed miss leaves the bounded answer intact.
-- [ ] Cross-check every event against the M01 traces on a small fixed set, including a cycle with a nonzero entry time. Record the test command and a sample report.
-- [ ] Let the notebook jump to the recorded descent, repeat or budget cutoff. Show both the 64-step miss and the tick-86 descent without changing the original result.
+- [x] Shortcut Collatz from 3 misses at tick 3 and passes at tick 4. Identity from 7 has period 1.
+- [x] The bit-5 test function starting at 64 reaches 96 at tick 32 and first descends to 1 at tick 33.
+- [x] Pair 15043 returns to 1,466 at tick 8. Pair 5638 at 1,008 misses by 64 and descends at 86. Report both facts in the same run.
+- [x] A bit limit reached before the deadline while doubling 504 produces an inconclusive answer. A limit reached after a fully observed miss leaves the bounded answer intact.
+- [x] Cross-check every event against the M01 traces on a small fixed set, including a cycle with a nonzero entry time. Record the test command and a sample report.
+- [x] Let the notebook jump to the recorded descent, repeat or budget cutoff. Show both the 64-step miss and the tick-86 descent without changing the original result.
 
 **Stop here.** One rule and seed per analysis. [M03](M03-pairs.md) owns universal claims over a finite seed range.
+
+## Handoff 2026-12-19
+
+**Complete.** Verified [aaad43f](https://github.com/smangano/numlogic/commit/aaad43f) in a fresh checkout on macOS ARM64. The [Python analyzer](../orbitlab/analysis.py) accepts a deterministic step function. The [CLI](../orbitlab/__main__.py) emits an [analysis report](../README.md#analyze-one-orbit) with an optional M01 trace. The [Wolfram panel](../wolfram/README.md#analyze-a-run) keeps the report fixed while moving the cursor.
+
+From `orbit-lab/` run
+
+~~~sh
+python3 -B -m unittest discover -s tests
+/usr/bin/python3 -B -m unittest discover -s tests
+python3 -B -m orbitlab analyze examples/5638.json --seed 1008 --deadline 64 --horizon 96
+python3 -B -m orbitlab analyze examples/15043.json --seed 1466 --deadline 64
+python3 -B -m orbitlab analyze examples/3729-a.json --seed 504 --deadline 3 --max-bits 10 --include-trace
+kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+"$kernel" -noinit -noprompt -script wolfram/build.wls
+"$kernel" -noinit -noprompt -script wolfram/test.wls --driver --frontend
+git diff --exit-code --stat
+~~~
+
+The last analysis command returned
+
+~~~json
+{
+  "format": "orbit-lab.analysis.v1", "rule": "Pair 3729 A", "seed": "504",
+  "deadline": 3, "horizon": 3, "max_bits": 10, "answer": "unknown",
+  "witness": null, "stop_reason": "bit_limit", "ticks": 2, "last_state": "2016",
+  "trace": {"format": "orbit-lab.trace.v1", "rule": "Pair 3729 A", "states": ["504", "1008", "2016"]}
+}
+~~~
+
+- Python 3.15.2 and 3.9.6 each passed 39 tests. The [event tests](../tests/test_analysis.py) check prefixes against M01, including 2 → 3 → 4 → 3 with entry at tick 1 and period 2. They also compare the analyzer with complete histories on all 256 maps of four states, across 46,080 combinations of map, seed, deadline, horizon and width.
+- Rule 5638 returned `no` at deadline 64 with first descent to zero at tick 86. Rule 15043 returned `no` after observing eight steps, with entry at zero and period eight.
+- Wolfram 15.0.1 passed 47 integrated checks. The notebook rebuilt without changes. In a separate copy of only `wolfram/`, `"$kernel" -noinit -noprompt -script test.wls` passed 24 standalone checks. Tests executed saved button actions and rendered the explorer and analysis panel. Live clicks and file dialogs were not automated.
+
+**Decision for M03.** A width stop retains the first oversized state. A cutoff exactly at the deadline settles a miss because that state is known. A cutoff earlier leaves the answer unknown. Use `analyze(rule.step, seed, deadline, ...).answer` and preserve all three answers. The analyzer holds the observed prefix and a first-visit table in memory. The 8,192-bit default limits the states used for subsequent steps, with no cap on intermediate expressions or total memory.
