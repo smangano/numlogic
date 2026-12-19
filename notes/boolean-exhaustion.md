@@ -85,7 +85,9 @@ Each line gives the idea and the calculation that ends it. All are `[paper]` unl
 
 If the wire picture carried extra proving power, it should show up as a short Boolean argument at each fixed width. I measured four things. The claim at width $B$ is the induction step: every input whose top lit wire is $B-1$ reaches a value below $2^{B-1}$.
 
-**One wire as a Boolean expression.** `[computed]` Let $f_t$ be the low wire after $t$ ticks as a function of the $t+1$ input wires that can reach it. Its XOR-of-ANDs normal form has a quarter of all $2^{t+1}$ possible terms and degree $t$. Its minimal decision diagram, reading the low wire first, has a widest level that doubles every two ticks. For the incrementer the widest level is 2 at every $t$.
+**One wire as a Boolean expression.** `[computed]` Let $f_t$ be the low wire after $t$ ticks as a function of the $t+1$ input wires that can reach it. Its XOR-of-ANDs normal form in these samples has about a quarter of all $2^{t+1}$ possible terms and degree $t$. Its minimal decision diagram, reading the low wire first, has a widest level that roughly doubles every two ticks. For the incrementer the widest level is 2 at every $t$.
+
+**Degree at all times.** The [permutation-sign argument](boolean-iteration-prior-art.md#an-explanation-for-a-pattern-in-our-old-table) gives degree $t$ for every $t\ge2$ by applying [rStation 304, Theorem 4](https://rstation.ai/problems/collatz/papers/304). Ceiling halving matches this degree. For the minus sign the argument gives an upper bound $t-1$. It leaves the term counts and diagram widths below as observations.
 
 | $t$ | Terms | Share of all terms | Diagram nodes | Widest level |
 | ---: | ---: | ---: | ---: | ---: |
@@ -94,7 +96,7 @@ If the wire picture carried extra proving power, it should show up as a short Bo
 | 20 | 524445 | 0.250 | 6615 | 1470 |
 | 24 | 8386957 | 0.250 | 26261 | 5622 |
 
-The width $2^{t/2}$ is what Section 1 predicts: after $j$ wires the rest of the computation depends on the state and on $3^s$ modulo $2^{t+1-j}$. It is the behaviour of the middle bit of a product.
+The width $2^{t/2}$ is what Section 1 predicts: after $j$ wires the rest of the computation depends on the state and on $3^s$ modulo $2^{t+1-j}$. The analogy with the middle bit of a product is suggestive. [Bryant, Theorem 4](https://www.cs.cmu.edu/~bryant/pubdir/ieeetc91.pdf#page=13) assumes two independent inputs, so its lower bound does not follow here.
 
 **Proofs by cases on low wires.** `[computed]` Fix the low $j$ wires. All inputs in that class share their first $j$ readings. The class is settled at depth $j$ once every member is below $2^{B-1}$ at tick $j$. Classes still open at depth $B-1$ contain one input each and are followed individually.
 
