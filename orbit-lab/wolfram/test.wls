@@ -10,7 +10,7 @@ inputs = Cases[book, Cell[BoxData[s_String], "Input", opts___] :>
   {s, MemberQ[{opts}, CellTags -> "PythonDriver"]}, Infinity];
 evaluateCell[s_] := ToExpression[StringReplace[s, "NotebookDirectory[]" -> ToString[here, InputForm]]];
 results = Check[evaluateCell /@ Cases[inputs, {s_, False} :> s], $Failed];
-check[Head[book] === Notebook && ListQ[results] && Count[results, _DynamicModule] == 5 &&
+check[Head[book] === Notebook && ListQ[results] && Count[results, _DynamicModule] == 6 &&
   MemberQ[results, {504, 504 2^96, True}] && FreeQ[results, _Failure | $Failed],
   "Standalone notebook inputs in order"];
 
@@ -93,6 +93,29 @@ answerColors[a_] := With[{title = ToString[ToUpperCase[a["Answer"]], InputForm]}
 check[answerColors[decodeTest[raw]] === {OrbitLab`Private`teal} &&
   answerColors[report] === {OrbitLab`Private`amber} && answerColors[cutoffReport] === {OrbitLab`Private`muted},
   "Displayed answers distinguish YES, NO and UNKNOWN by text and color"];
+check[Head[ToBoxes[OrbitComparer[]]] === DynamicModuleBox &&
+  AllTrue[{OrbitComparer["MaxCutoff" -> 2], RunOrbitComparison["a", "b", 4097, 1],
+    RunOrbitComparison["a", "b", 2, 1], RunOrbitComparison["a", "b", 3, 1, "FocusSeed" -> 3],
+    RunOrbitComparison["a", "b", 3, 1, "Horizon" -> 0], OrbitComparisonView[<||>]}, FailureQ] &&
+  MatchQ[buttonRuns[ToBoxes[OrbitComparer["MaxCutoff" -> 256]], "Compare"], {_Failure}],
+  "Comparison controls enforce the exclusive cutoff, focus and horizon"];
+two = {{2, 2^47 + 1}, {2, 2^41 + 1}};
+bitLabels[chart_] := Cases[chart, Text[Style[b_Integer, ___], {_, y_}] /; y > 0 :> b, Infinity];
+pairCharts[traces_, tick_, side_] := Cases[
+  OrbitLab`Private`comparisonFrame[traces, tick, side], _Graphics, Infinity];
+check[bitLabels /@ pairCharts[two, 1, "High"] === ConstantArray[{47, 44, 40, 36, 32, 28}, 2] &&
+  bitLabels /@ pairCharts[two, 1, "Low"] === ConstantArray[{19, 16, 12, 8, 4, 0}, 2],
+  "High and low bit labels agree across unequal widths"];
+shortSide = Last[pairCharts[{{504, 1008, 2016}, {504, 0}}, 2, "Low"]];
+check[Count[shortSide, "no state", Infinity] == 1 &&
+  Count[shortSide, {OrbitLab`Private`pale, Rectangle[{_, y_}, _]} /; -2 < y < -1, Infinity] == 1 &&
+  FreeQ[shortSide, {_, Rectangle[{_, y_}, _]} /; y < -2 && y > -3],
+  "A measured zero occupies one bit and the following missing state has no data tiles"];
+(* A command-line front end has no dynamic link back to a notebook kernel.
+   Resolve display bodies at their initial settings before typesetting. *)
+initialView[panel_] := panel //. {
+  HoldPattern[DynamicModule[locals_, body_, ___]] :> With[locals, body],
+  HoldPattern[Dynamic[expr_, TrackedSymbols :> _]] :> expr};
 If[MemberQ[args, "--driver"],
   check[(evaluateCell /@ Cases[inputs, {s_, True} :> s]) === {True} && driverTrace === trace,
     "Python notebook cell agrees with all 97 saved states"];
@@ -133,6 +156,61 @@ If[MemberQ[args, "--driver"],
   horizon = RunOrbitAnalysis["examples/shortcut.json", 3, 3];
   check[horizon["Answer"] === "no" && buttonRuns[ToBoxes[OrbitAnalysisView[horizon]], "Horizon 3"] === {3} &&
     RunOrbitAnalysis["examples/shortcut.json", 3, 4]["Answer"] === "yes", "Horizon versus inclusive descent"];
+  compare[id_, args___] := RunOrbitComparison[Sequence @@ OrbitLab`Private`pairFiles[id], args];
+  pair = compare["3729", 512, 32];
+  check[buttonRuns[book, "Compare"] === {pair} && pair["Outcome"] === "one_pass" &&
+    pair["Seed"] === 504 && pair["Parent"]["minimum_failure"] === "504" &&
+    pair["Parent"]["minimum_width"] === 9 && pair["Focus"]["Child"]["Trace"]["States"] === {504, 0} &&
+    Lookup[pair["Pair"]["edit"], {"before", "after", "path"}] === {"xor", "add", {1, 2, 0}} &&
+    compare["3729", 256, 32]["Outcome"] === "both_pass",
+    "Saved Compare button shows the nine-bit split with minimum 504 after two eight-bit passes"];
+  pairView = OrbitComparisonView[pair];
+  pairBoxes = ToBoxes[pairView];
+  finalView = initialView[pairView /. {HoldPattern[Set[s_Symbol, 1]] :> Set[s, 32],
+    HoldPattern[Set[s_Symbol, "Low"]] :> Set[s, "High"]}];
+  check[buttonRuns[pairBoxes, "Deadline 32"] === {32} && buttonRuns[pairBoxes, "Descent 1"] === {1} &&
+    buttonRuns[pairBoxes, "Start"] === {0} && buttonRuns[pairBoxes, "End"] === {32} &&
+    Count[pairView, _Slider, Infinity] === 1 && Count[pairView, _SetterBar, Infinity] === 1 &&
+    !FreeQ[finalView, "No state after tick 1"] && !FreeQ[finalView, "2164663517184"] &&
+    (bitLabels /@ Cases[finalView, _Graphics, Infinity]) === ConstantArray[{40, 36, 32, 28, 24}, 2],
+    "Shared playback jumps between both events"];
+  check[AllTrue[{<|"Seed" -> 503|>, <|"Outcome" -> "both_pass"|>, <|"Focus" -> <||>|>,
+      <|"SameValuesBelow" -> 4|>, <|"FirstDifferentInput" -> None|>,
+      <|"Pair" -> Append[pair["Pair"], "edit" -> Append[pair["Pair"]["edit"], "path" -> {0}]]|>,
+      <|"Parent" -> Append[pair["Parent"], "minimum_failure" -> Null]|>,
+      <|"Parent" -> Append[pair["Parent"], "miss_count" -> 2]|>,
+      <|"Child" -> Append[pair["Child"], "passed" -> 509]|>},
+    FailureQ[OrbitComparisonView[Join[pair, #]]] &], "Reject comparisons with inconsistent summaries or focus"];
+  unknownPair = compare["3729", 80, 32, "MaxBits" -> 10];
+  obscured = compare["3533", 8, 2, "MaxBits" -> 3];
+  check[unknownPair["Outcome"] === "inconclusive" && unknownPair["Seed"] === 79 &&
+    obscured["Parent"]["first_failure"] === "4" && obscured["Parent"]["minimum_failure"] === Null &&
+    !FreeQ[OrbitComparisonView[obscured], "First miss 4 observed, minimum unknown"],
+    "An unresolved start prevents a claimed pass or an unverified minimum"];
+  late = compare["5638", 1009, 64, "Horizon" -> 96, "FocusSeed" -> 2];
+  check[late["Seed"] === 2 && First[late["Parent"]["misses"]]["witness"]["tick"] === 86 &&
+    compare["16813", 562, 64, "FocusSeed" -> 561]["Focus"]["Parent"]["Ticks"] === 33 &&
+    compare["15043", 1467, 64]["Focus"]["Parent"]["Witness"]["Period"] === 8,
+    "Focused playback preserves off-screen evidence and the other supplied pairs"];
+  zeroHorizon = compare["3729", 3, 0];
+  check[zeroHorizon["Outcome"] === "both_fail" &&
+    MatchQ[RunOrbitComparison[First[files], First[files], 3, 1], Failure["OrbitDriver", _]],
+    "Zero deadline and Python rejection of identical rules"];
+  shift[i_] := "examples/shift-" <> IntegerString[i] <> ".json";
+  belowEight = RunOrbitComparison[shift[2], shift[3], 8, 32];
+  split = RunOrbitComparison[shift[2], shift[3], 16, 32];
+  agreement[r_] := Lookup[r, {"SameValuesBelow", "FirstDifferentInput"}];
+  check[agreement[pair] === {3, 3} && agreement[split] === {8, 8} &&
+    agreement[belowEight] === {8, None} && agreement[zeroHorizon] === {0, None} &&
+    agreement[compare["3729", 8, 2, "MaxBits" -> 1]] === {2, None} &&
+    agreement[compare["3729", 8, 2, "MaxBits" -> 2^53 - 1]] === {3, 3},
+    "One-step agreement distinguishes a mismatch, full coverage and truncated checks"];
+  check[RunOrbitComparison[shift[1], shift[2], 16, 32]["Outcome"] === "both_pass" &&
+    belowEight["Outcome"] === "both_pass" &&
+    split["Outcome"] === "one_pass" && split["Child"]["minimum_failure"] === "8" &&
+    split["Focus"]["Child"]["Trace"]["States"] === {8, 12, 14, 15, 15} &&
+    buttonRuns[ToBoxes[OrbitComparisonView[split]], "Entry 3"] === {3},
+    "Three supplied shift rules and the child cycle at seed eight"];
   tempRule = FileNameJoin[{CreateDirectory[], "a rule with spaces.json"}];
   Export[tempRule, <|"format" -> "orbit-lab.rule.v1", "name" -> "Double",
     "expr" -> {"shl", "x", 1}|>, "RawJSON"];
@@ -145,11 +223,6 @@ If[MemberQ[args, "--driver"],
   check[FailureQ[RunOrbitTrace["examples/3729-a.json", 504, 3, "PythonExecutable" -> tempRule]] &&
     ImportOrbitTrace[FileNameJoin[{here, "3729-a.trace.json"}]] === trace,
     "Local trace still works without Python"]];
-(* A command-line front end has no dynamic link back to a notebook kernel.
-   Resolve both display bodies at their initial settings before typesetting. *)
-initialView[panel_] := panel //. {
-  HoldPattern[DynamicModule[locals_, body_, ___]] :> With[locals, body],
-  HoldPattern[Dynamic[expr_, TrackedSymbols :> _]] :> expr};
 initialPanel = initialView[OrbitExplorer[]];
 check[Count[ToBoxes[initialPanel], _GraphicsBox, Infinity] == 2, "Initial explorer state"];
 If[MemberQ[args, "--frontend"],
@@ -159,7 +232,13 @@ If[MemberQ[args, "--frontend"],
     analysisPanel = initialView[OrbitAnalysisView[delayed]];
     analysisPicture = UsingFrontEnd[Rasterize[analysisPanel, "Image", ImageResolution -> 96]];
     check[ImageQ[analysisPicture] && Min[ImageDimensions[analysisPicture]] > 500 &&
-      Count[ToBoxes[analysisPanel], _GraphicsBox, Infinity] == 2, "Front-end report rendering"]];
+      Count[ToBoxes[analysisPanel], _GraphicsBox, Infinity] == 2, "Front-end report rendering"];
+    comparisonPanel = initialView[OrbitComparer[] /. HoldPattern[Set[s_Symbol, None]] :> Set[s, pair]];
+    comparisonPicture = UsingFrontEnd[Rasterize[comparisonPanel, "Image", ImageResolution -> 96]];
+    check[ImageQ[comparisonPicture] && Min[ImageDimensions[comparisonPicture]] > 500 &&
+      Count[ToBoxes[comparisonPanel], _GraphicsBox, Infinity] == 2, "Front-end comparison rendering"];
+    If[failures == 0 && MemberQ[args, "--preview"],
+      Export[FileNameJoin[{here, "comparison-preview.png"}], comparisonPicture]]];
   If[failures == 0 && MemberQ[args, "--preview"],
     Export[FileNameJoin[{here, "preview.png"}], picture]]];
 Exit[Min[failures, 1]];

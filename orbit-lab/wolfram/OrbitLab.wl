@@ -8,6 +8,9 @@ OrbitRunner::usage = "OrbitRunner[] gives notebook controls for running a Python
 RunOrbitAnalysis::usage = "RunOrbitAnalysis[file, seed, deadline] checks for descent by the inclusive deadline. Set the Horizon option to observe later events.";
 OrbitAnalysisView::usage = "OrbitAnalysisView[report] displays a deadline answer and lets you jump to recorded events.";
 OrbitAnalyzer::usage = "OrbitAnalyzer[] gives notebook controls for analyzing one Python rule and seed.";
+RunOrbitComparison::usage = "RunOrbitComparison[parentFile, childFile, cutoff, deadline] compares two neighboring rules on seeds from 2 through cutoff - 1. Use FocusSeed and Horizon to control playback.";
+OrbitComparisonView::usage = "OrbitComparisonView[report] shows a finite comparison and plays both focused traces with one tick and bit window.";
+OrbitComparer::usage = "OrbitComparer[] gives notebook controls for comparing the five example pairs.";
 ExportOrbitTrace::usage = "ExportOrbitTrace[path, trace] writes a portable JSON trace with exact decimal strings.";
 OrbitFrame::usage = "OrbitFrame[trace, tick, side] draws the trace at one tick. Use Low or High as a string to choose the bit window.";
 OrbitView::usage = "OrbitView[trace] opens interactive playback of a trace.";
@@ -44,9 +47,9 @@ decodeTrace[data_] := Module[{digits},
 
 ImportOrbitTrace[path_String] := decodeTrace[Quiet[Check[Import[path, "RawJSON"], $Failed]]];
 
-runDriver[command_, file_, seed_, steps_, python_, maxSteps_, maxBits_, args_] := Module[{response},
-  If[!StringQ[python] || python == "" || file == "",
-    Return[bad["Supply a Python executable and a rule file."]]];
+runDriver[command_, files_List, seed_, steps_, python_, maxSteps_, maxBits_, args_] := Module[{response},
+  If[!AllTrue[Prepend[files, python], StringQ[#] && # != "" &],
+    Return[bad["Supply a Python executable and nonempty rule paths."]]];
   If[!natural[maxSteps] || !natural[maxBits] || maxBits == 0,
     Return[bad["MaxSteps must be a nonnegative integer and MaxBits a positive integer."]]];
   If[steps > maxSteps,
@@ -57,9 +60,10 @@ runDriver[command_, file_, seed_, steps_, python_, maxSteps_, maxBits_, args_] :
   If[!FileExistsQ[FileNameJoin[{projectDir, "orbitlab", "__main__.py"}]],
     Return[bad["The Python driver is missing. Keep the wolfram folder inside orbit-lab."]]];
   response = Quiet[RunProcess[Join[
-    {python, "-B", "-m", "orbitlab", command, "--seed", IntegerString[seed]},
-    If[command == "analyze", {"--max-steps", IntegerString[maxSteps]}, {}],
-    args, {"--max-bits", IntegerString[maxBits], "--", file}],
+    {python, "-B", "-m", "orbitlab", command},
+    If[command == "compare", {}, {"--seed", IntegerString[seed]}],
+    If[command == "trace", {}, {"--max-steps", IntegerString[maxSteps]}],
+    args, {"--max-bits", IntegerString[maxBits], "--"}, files],
     All, ProcessDirectory -> projectDir]];
   If[!AssociationQ[response],
     Return[bad["Could not start " <> python <> ". Check the PythonExecutable option."]]];
@@ -72,7 +76,7 @@ runDriver[command_, file_, seed_, steps_, python_, maxSteps_, maxBits_, args_] :
 
 Options[RunOrbitTrace] = {"PythonExecutable" -> "python3", "MaxSteps" -> 4096, "MaxBits" -> 8192};
 RunOrbitTrace[file_String, seed_?natural, steps_?natural, OptionsPattern[]] := Module[{data, trace},
-  data = runDriver["trace", file, seed, steps, OptionValue["PythonExecutable"],
+  data = runDriver["trace", {file}, seed, steps, OptionValue["PythonExecutable"],
     OptionValue["MaxSteps"], OptionValue["MaxBits"], {"--steps", IntegerString[steps]}];
   If[FailureQ[data], Return[data]];
   trace = decodeTrace[data];
@@ -129,11 +133,104 @@ Options[RunOrbitAnalysis] = Append[Options[RunOrbitTrace], "Horizon" -> Automati
 RunOrbitAnalysis[file_String, seed_?natural, d_?natural, OptionsPattern[]] := Module[
   {h = Replace[OptionValue["Horizon"], Automatic -> d], bits = OptionValue["MaxBits"], data},
   If[!natural[h] || h < d, Return[bad["The horizon must be an integer at least as large as the deadline."]]];
-  data = runDriver["analyze", file, seed, h, OptionValue["PythonExecutable"],
+  data = runDriver["analyze", {file}, seed, h, OptionValue["PythonExecutable"],
     OptionValue["MaxSteps"], bits, {"--deadline", IntegerString[d], "--horizon", IntegerString[h], "--include-trace"}];
   If[FailureQ[data], data, decodeAnalysis[data, seed, d, h, bits]]
 ];
 RunOrbitAnalysis[___] := bad["Supply a rule file, a nonnegative integer seed and a nonnegative deadline."];
+
+(* Keep all miss and unknown evidence. Only the two focused runs include trajectories. *)
+validSide[s_, a_, c_, seed_] := Module[{groups, seeds, misses, unknowns, first, minimum},
+  If[!AssociationQ[s] || s["rule"] =!= a["Trace"]["Rule"] || s["tested"] =!= c - 2, Return[False]];
+  groups = Lookup[s, {"misses", "unknowns"}];
+  If[!AllTrue[groups, ListQ] || Lookup[s, {"miss_count", "unknown_count"}] =!= (Length /@ groups) ||
+     !AllTrue[Join @@ groups, AssociationQ] ||
+     !AllTrue[First[groups], #["answer"] === "no" &] ||
+     !AllTrue[Last[groups], #["answer"] === "unknown" &], Return[False]];
+  seeds = Map[#["seed"] &, groups, {2}];
+  If[!AllTrue[Join @@ seeds, decimal], Return[False]];
+  {misses, unknowns} = Map[FromDigits, seeds, {2}];
+  first = If[misses === {}, Null, First[misses]];
+  minimum = If[unknowns === {} || (first =!= Null && first < First[unknowns]), first, Null];
+  OrderedQ[misses] && OrderedQ[unknowns] && DuplicateFreeQ[Join[misses, unknowns]] &&
+    AllTrue[Join[misses, unknowns], 2 <= # < c &] &&
+    s["passed"] === c - 2 - Length[misses] - Length[unknowns] &&
+    s["status"] === Which[misses =!= {}, "fail", unknowns =!= {}, "unknown", True, "pass"] &&
+    s["first_failure"] === If[first === Null, Null, IntegerString[first]] &&
+    s["minimum_failure"] === If[minimum === Null, Null, IntegerString[minimum]] &&
+    s["minimum_width"] === If[minimum === Null, Null, bitWidth[minimum]] &&
+    a["Answer"] === Which[MemberQ[misses, seed], "no", MemberQ[unknowns, seed], "unknown", True, "yes"]
+];
+
+(* Convert zero-based JSON token indices to Wolfram positions before checking the edit. *)
+validEdit[pair_, names_] := Module[{rules, edit, path, before, after, a, b},
+  rules = Lookup[pair, {"parent", "child"}]; edit = pair["edit"];
+  If[pair["format"] =!= "orbit-lab.pair.v1" || !AllTrue[rules, AssociationQ] ||
+    Lookup[rules, "name"] =!= names || !AssociationQ[edit], Return[False]];
+  {path, before, after} = Lookup[edit, {"path", "before", "after"}];
+  If[!ListQ[path] || !AllTrue[path, MemberQ[{0, 1, 2}, #] &] || before === after ||
+     !Switch[edit["kind"],
+       "operator" | "shift_direction", StringQ[before] && StringQ[after],
+       "shift_amount" | "literal", natural[before] && natural[after],
+       _, False], Return[False]];
+  {a, b} = Lookup[rules, "expr"];
+  If[path === {}, Return[a === before && b === after]];
+  Quiet[Extract[a, path + 1] === before && ReplacePart[a, (path + 1) -> after] === b]
+];
+
+validComparison[r_] := Module[{c, d, h, bits, seed, status, bound, limit},
+  If[!AssociationQ[r] || !AssociationQ[r["Pair"]] || !AssociationQ[r["Focus"]], Return[False]];
+  {c, d, h, bits, seed} = Lookup[r, {"Cutoff", "Deadline", "Horizon", "MaxBits", "Seed"}];
+  If[!AllTrue[{c, d, h, bits, seed}, natural] || !(2 <= seed < c) || d > h || bits < 1,
+    Return[False]];
+  (* The one-step check starts at input 0 and stops before an over-budget input. *)
+  limit = Which[h == 0, 0, bitWidth[c - 1] <= bits, c, True, 2^bits];
+  bound = r["SameValuesBelow"];
+  If[!natural[bound] || bound > limit || r["FirstDifferentInput"] =!= If[bound < limit, bound, None],
+    Return[False]];
+  If[!AllTrue[{"Parent", "Child"}, Function[role, With[{a = r["Focus"][role]},
+    validAnalysis[a] && First[a["Trace"]["States"]] === seed &&
+      Lookup[a, {"Deadline", "Horizon", "MaxBits"}] === {d, h, bits} &&
+      validSide[r[role], a, c, seed]]]], Return[False]];
+  status = {r["Parent"]["status"], r["Child"]["status"]};
+  validEdit[r["Pair"], {r["Parent"]["rule"], r["Child"]["rule"]}] &&
+    r["Outcome"] === Which[MemberQ[status, "unknown"], "inconclusive",
+    SameQ @@ status, "both_" <> First[status], True, "one_pass"]
+];
+
+decodeComparison[data_, c_, d_, h_, bits_, focus_] := Module[{seed, first, runs, r},
+  If[!AssociationQ[data] || data["format"] =!= "orbit-lab.comparison.v1" ||
+     Lookup[data, {"cutoff", "deadline", "horizon", "max_bits"}] =!= {c, d, h, bits} ||
+     !AssociationQ[data["focus"]] || !AssociationQ[data["focus"]["parent"]] ||
+     !decimal[data["focus"]["parent"]["seed"]],
+    Return[bad["Expected a comparison with the requested cutoff and limits."]]];
+  seed = FromDigits[data["focus"]["parent"]["seed"]];
+  If[focus =!= Automatic && seed =!= focus, Return[bad["Unexpected focus seed."]]];
+  first = data["first_different_input"];
+  If[first =!= Null && !decimal[first], Return[bad["Invalid first differing input."]]];
+  runs = decodeAnalysis[#, seed, d, h, bits] & /@ Lookup[data["focus"], {"parent", "child"}];
+  r = <|"Cutoff" -> c, "Deadline" -> d, "Horizon" -> h, "MaxBits" -> bits, "Seed" -> seed,
+    "SameValuesBelow" -> data["same_values_below"],
+    "FirstDifferentInput" -> If[first === Null, None, FromDigits[first]],
+    "Outcome" -> data["outcome"], "Pair" -> data["pair"], "Parent" -> data["parent"],
+    "Child" -> data["child"], "Focus" -> AssociationThread[{"Parent", "Child"}, runs]|>;
+  If[validComparison[r], r, bad["The pair, coverage or focused traces are inconsistent."]]
+];
+
+Options[RunOrbitComparison] = Join[Options[RunOrbitAnalysis], {"FocusSeed" -> Automatic, "MaxCutoff" -> 4096}];
+RunOrbitComparison[parent_String, child_String, c_?natural, d_?natural, OptionsPattern[]] := Module[
+  {h = Replace[OptionValue["Horizon"], Automatic -> d], bits = OptionValue["MaxBits"],
+   limit = OptionValue["MaxCutoff"], seed = OptionValue["FocusSeed"], data},
+  If[!natural[limit] || c < 3 || c > limit, Return[bad["Use a cutoff from 3 through MaxCutoff."]]];
+  If[!natural[h] || h < d, Return[bad["The horizon must be an integer at least as large as the deadline."]]];
+  If[seed =!= Automatic && (!natural[seed] || !(2 <= seed < c)),
+    Return[bad["Choose a focus seed from 2 through cutoff minus one, or leave it blank."]]];
+  data = runDriver["compare", {parent, child}, seed, h, OptionValue["PythonExecutable"],
+    OptionValue["MaxSteps"], bits, Join[{"--cutoff", IntegerString[c], "--deadline", IntegerString[d],
+      "--horizon", IntegerString[h]}, If[seed === Automatic, {}, {"--focus-seed", IntegerString[seed]}]]];
+  If[FailureQ[data], data, decodeComparison[data, c, d, h, bits, seed]]
+];
+RunOrbitComparison[___] := bad["Supply two rule files, a cutoff and a nonnegative deadline."];
 
 ExportOrbitTrace[path_String, t_] := If[valid[t],
   Quiet[Check[Export[path, <|"format" -> format, "rule" -> t["Rule"],
@@ -146,31 +243,39 @@ label[s_, size_:12, color_:ink] := Style[s, FontFamily -> "Helvetica", FontSize 
 mono[s_, size_:12, color_:ink] := Style[s, FontFamily -> "Menlo", FontSize -> size, FontColor -> color];
 card[body_] := Framed[body, FrameStyle -> pale, Background -> White, FrameMargins -> 14, RoundingRadius -> 5];
 
-(* All positions are zero-based. Empty leading positions are distinct from zero bits. *)
-bitChart[states_, tick_, side_] := Module[
-  {n = Length[states], rows, start, width, cols, offset, x, bit, y, value, shade},
-  rows = Min[13, n];
-  start = Clip[tick - 6, {0, n - rows}];
-  width = Max[bitWidth /@ states[[start + 1 ;; start + rows]]];
-  cols = Min[32, Max[12, width]];
+(* Compute shared zero-based row and bit coordinates once, even in the high window. *)
+bitWindow[traces_, tick_, side_] := Module[
+  {n = Max[Length /@ traces], single = Length[traces] == 1, rows, start, width, cols, offset},
+  rows = Min[If[single, 13, 9], n];
+  start = Clip[tick - Quotient[rows, 2], {0, n - rows}];
+  width = Max[bitWidth /@ Flatten[If[start >= Length[#], {},
+      #[[start + 1 ;; Min[Length[#], start + rows]]]] & /@ traces]];
+  cols = Min[If[single, 32, 20], Max[12, width]];
   offset = If[side === "High", Max[0, width - cols], 0];
+  {rows, start, cols, offset}
+];
+
+bitChart[states_, tick_, {rows_, start_, cols_, offset_}, size_] := Module[
+  {bit, y, value, shade, measured},
   Graphics[{
     Text[label["tick", 11, muted], {-2.3, .7}],
     Table[bit = offset + cols - 1 - x;
       If[Mod[bit, 4] == 0 || x == 0 && Mod[bit, 4] >= 2,
         Text[mono[bit, 11, muted], {x + .5, .7}], Nothing], {x, 0, cols - 1}],
     Table[
-      y = -r - 1; value = states[[start + r + 1]];
+      y = -r - 1; measured = start + r < Length[states];
+      If[measured, value = states[[start + r + 1]]];
       shade = If[start + r == tick, amber, teal];
       {Text[mono[start + r, 12, If[start + r == tick, amber, muted]], {-2.3, y + .5}],
-       Table[bit = offset + cols - 1 - x;
+       If[!measured, Text[label["no state", 11, muted], {cols/2, y + .5}],
+        Table[bit = offset + cols - 1 - x;
          {Which[bit >= bitWidth[value], GrayLevel[.975], BitGet[value, bit] == 1, shade, True, pale],
-          Rectangle[{x + .055, y + .055}, {x + .945, y + .945}]}, {x, 0, cols - 1}],
+          Rectangle[{x + .055, y + .055}, {x + .945, y + .945}]}, {x, 0, cols - 1}]],
        If[start + r == tick, {EdgeForm[Directive[amber, AbsoluteThickness[1.3]]],
          FaceForm[None], Rectangle[{0, y}, {cols, y + 1}]}, Nothing]},
       {r, 0, rows - 1}]},
     PlotRange -> {{-3.8, cols + .2}, {-rows - .25, 1.4}},
-    ImageSize -> {620, 17 (rows + 2)}, AspectRatio -> Full, Background -> White]
+    ImageSize -> {size, 17 (rows + 2)}, AspectRatio -> Full, Background -> White]
 ];
 
 widthChart[states_, tick_, deadline_] := Module[{widths, last, top, pts, marks},
@@ -202,7 +307,7 @@ render[t_, tick_, side_, deadline_:None] := Module[{states = t["States"], v, dig
     label["Bit length by tick", 13], widthChart[states, tick, deadline],
     label["Binary states    /    one in color, zero in gray, unused positions blank", 12, muted],
     If[bitWidth[v] > 32, label["Showing a 32-bit window. Switch between low and high bits above.", 11, muted], Nothing],
-    bitChart[states, tick, side]}, Spacings -> .55]
+    bitChart[states, tick, bitWindow[{states}, tick, side], 620]}, Spacings -> .55]
 ];
 
 OrbitFrame[t_, tick_:0, side_:"Low"] := If[
@@ -261,6 +366,68 @@ OrbitView[t_, initial_:0] := If[valid[t] && natural[initial], playback[t, initia
 
 OrbitAnalysisView[a_] := If[validAnalysis[a], playback[a["Trace"], a["Ticks"], a],
   bad["Supply a valid report from RunOrbitAnalysis."]];
+
+(* The finite test on all starts stays separate from the selected seed's playback. *)
+coverage[s_] := With[{status = s["status"], first = s["first_failure"], minimum = s["minimum_failure"]},
+  Pane[Column[{
+    Row[{label[s["rule"], 15], Spacer[12], label[ToUpperCase[status], 14,
+      Switch[status, "pass", teal, "fail", amber, "unknown", muted]]}],
+    label[IntegerString[s["passed"]] <> " of " <> IntegerString[s["tested"]] <> " passed     /     " <>
+      IntegerString[Length[s["unknowns"]]] <> " unresolved", 12, muted],
+    label[Which[minimum =!= Null, "Minimum miss " <> minimum <> "  (" <> IntegerString[s["minimum_width"]] <> " bits)",
+      first =!= Null, "First miss " <> first <> " observed, minimum unknown",
+      status === "pass", "Every seed descended by the deadline", True, "No observed miss"]]
+    }, Spacings -> .45], 310]];
+
+editLabel[edit_] := mono[StringReplace[edit["kind"], "_" -> " "] <> "   " <>
+  ToString[edit["before"]] <> "  \[RightArrow]  " <> ToString[edit["after"]] <> "     at expr" <>
+  StringJoin[("[" <> IntegerString[#] <> "]" &) /@ edit["path"]], 13, teal];
+
+SetAttributes[eventButtons, HoldFirst];
+eventButtons[pos_, a_] := With[{k = a["Ticks"], reason = a["StopReason"], w = a["Witness"]},
+  Pane[Row[{
+    label["By deadline   " <> ToUpperCase[a["Answer"]], 12, muted],
+    If[reason === "repetition", Button["Entry " <> IntegerString[w["EntryTick"]], pos = w["EntryTick"]], Nothing],
+    Button[Switch[reason, "descent", "Descent ", "repetition", "Repeat ",
+      "bit_limit", "Cutoff ", "horizon", "Horizon "] <> IntegerString[k], pos = k]}, Spacer[6]], 310]];
+
+comparisonFrame[traces_, tick_, side_] := With[{window = bitWindow[traces, tick, side]},
+  Column[{
+    Row[{label["Tick  " <> IntegerString[tick], 14, amber], Spacer[24],
+      label["Bit positions  " <> IntegerString[window[[3]] + window[[4]] - 1] <> "  to  " <>
+        IntegerString[window[[4]]] <> "     /     one in color, zero in gray, unused positions blank", 12, muted]}],
+    Row[Function[states, Column[{
+      Pane[If[tick < Length[states], mono[IntegerString[states[[tick + 1]]], 14],
+        label["No state after tick " <> IntegerString[Length[states] - 1], 13, muted]],
+        {310, 34}, Scrollbars -> {Automatic, False}],
+      bitChart[states, tick, window, 310]}, Spacings -> .3]] /@ traces, Spacer[18]]
+  }, Spacings -> .6]];
+
+OrbitComparisonView[r_] := Module[{a, b, last, d, traces},
+  If[!validComparison[r], Return[bad["Supply a valid report from RunOrbitComparison."]]];
+  {a, b} = Lookup[r["Focus"], {"Parent", "Child"}];
+  last = Max[a["Ticks"], b["Ticks"]]; d = r["Deadline"];
+  traces = {a["Trace"]["States"], b["Trace"]["States"]};
+  With[{end = last, deadline = d, states = traces},
+    DynamicModule[{pos = Min[1, end], side = "Low"},
+      card[Column[{
+        Row[{label[ToUpperCase[StringReplace[r["Outcome"], "_" -> " "]], 16],
+          label["Seeds 2 through " <> IntegerString[r["Cutoff"] - 1] <> "    /    descent by tick " <>
+            IntegerString[d] <> "    /    bit limit " <> IntegerString[r["MaxBits"]], 13, muted]}, Spacer[20]],
+        editLabel[r["Pair"]["edit"]],
+        Row[{coverage[r["Parent"]], coverage[r["Child"]]}, Spacer[18]],
+        Row[{label["Focus seed  " <> IntegerString[r["Seed"]], 14, teal],
+          label["Horizon  " <> IntegerString[r["Horizon"]], 13, muted],
+          If[deadline <= end, Button["Deadline " <> IntegerString[deadline], pos = deadline], Nothing]}, Spacer[18]],
+        Row[{eventButtons[pos, a], eventButtons[pos, b]}, Spacer[18]],
+        Row[{If[end > 0, Row[{Button["Start", pos = 0],
+            Button["<", pos = Max[0, pos - 1], ImageSize -> 32],
+            Slider[Dynamic[pos], {0, end, 1}, ImageSize -> 230],
+            Button[">", pos = Min[end, pos + 1], ImageSize -> 32],
+            Button["End", pos = end]}], label["Seed only", 12, muted]], Spacer[20],
+          SetterBar[Dynamic[side], {"Low" -> "Low bits", "High" -> "High bits"}]}],
+        Dynamic[comparisonFrame[states, pos, side], TrackedSymbols :> {pos, side}]
+      }, Spacings -> .85]]]]];
 
 (* Local controls only. These functions do not parse or execute a source file. *)
 examples = {
@@ -340,6 +507,38 @@ OrbitAnalyzer[OptionsPattern[]] := With[{python = OptionValue["PythonExecutable"
           Method -> "Queued"]}}, Alignment -> Left, Spacings -> {1, .25}],
       Dynamic[Which[output === None, label["Click Analyze to test the deadline and inspect the stopping tick.", 12, muted],
         FailureQ[output], output, True, OrbitAnalysisView[output]], TrackedSymbols :> {output}]
+    }, Spacings -> 1.1]]];
+
+pairFiles[id_] := {"examples/" <> id <> If[id === "3729", "-a", ""] <> ".json",
+  "examples/" <> id <> "-b.json"};
+
+Options[OrbitComparer] = Append[Options[RunOrbitTrace], "MaxCutoff" -> 4096];
+OrbitComparer[OptionsPattern[]] := With[{python = OptionValue["PythonExecutable"],
+    maxSteps = OptionValue["MaxSteps"], maxBits = OptionValue["MaxBits"], limit = OptionValue["MaxCutoff"]},
+  If[!AllTrue[{maxSteps, maxBits, limit}, natural] || maxBits == 0 || limit < 3,
+    Return[bad["Use a nonnegative MaxSteps, a positive MaxBits and a MaxCutoff of at least three."]]];
+  DynamicModule[{pair = "3729", cutoff = "512", deadline = "32", horizon = "32", focus = "",
+      bits = IntegerString[maxBits], output = None},
+    Column[{
+      Row[{label["Pair"], SetterBar[Dynamic[pair, (pair = #; focus = "") &],
+        {"3729", "15043", "5638", "3533", "16813"}]}, Spacer[10]],
+      Row[{label["Exclusive cutoff"], InputField[Dynamic[cutoff], String, FieldSize -> 6],
+        SetterBar[Dynamic[cutoff, (cutoff = #; focus = "") &],
+          {"256" -> "8 bits", "512" -> "9 bits", "4096" -> "12 bits"}],
+        label["Blank focus selects a seed automatically.", 12, muted]}, Spacer[10]],
+      Grid[{Append[label[#, 12, muted] & /@ {"Deadline", "Horizon", "Bit limit", "Focus seed"}, ""],
+        {InputField[Dynamic[deadline], String, FieldSize -> 5], InputField[Dynamic[horizon], String, FieldSize -> 5],
+         InputField[Dynamic[bits], String, FieldSize -> 6], InputField[Dynamic[focus], String, FieldSize -> 7],
+         Button["Compare", output = Which[
+           !AllTrue[{cutoff, deadline, horizon, bits}, decimal] || (focus != "" && !decimal[focus]),
+             bad["Enter whole numbers without signs or leading zeros."],
+           FromDigits[bits] > maxBits, bad["Choose a bit limit at most " <> IntegerString[maxBits] <> "."],
+           True, RunOrbitComparison[Sequence @@ pairFiles[pair], FromDigits[cutoff], FromDigits[deadline],
+             "FocusSeed" -> If[focus === "", Automatic, FromDigits[focus]], "Horizon" -> FromDigits[horizon],
+             "MaxBits" -> FromDigits[bits], "MaxCutoff" -> limit, "MaxSteps" -> maxSteps,
+             "PythonExecutable" -> python]], Method -> "Queued"]}}, Alignment -> Left, Spacings -> {1, .25}],
+      Dynamic[Which[output === None, label["Click Compare to test both rules and inspect one shared start.", 12, muted],
+        FailureQ[output], output, True, OrbitComparisonView[output]], TrackedSymbols :> {output}]
     }, Spacings -> 1.1]]];
 
 End[];

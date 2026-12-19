@@ -1,0 +1,14 @@
+{
+  "format": "orbit-lab.generator.v1",
+  "seed": 3,
+  "edit_seed": 12,
+  "observation_seed": 32,
+  "max_depth": 3,
+  "literal_range": [1, 7],
+  "shift_range": [1, 7],
+  "weights": {
+    "x": 6, "literal": 4, "parity": 3,
+    "add": 3, "and": 3, "or": 3, "xor": 3, "shl": 4, "shr": 4
+  },
+  "edits": ["operator", "shift_direction", "shift_amount", "literal"]
+}

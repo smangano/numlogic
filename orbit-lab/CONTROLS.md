@@ -41,6 +41,17 @@ Shortcut   ((x+x+x)+1)>>1            x>>1
 
 Use the bit-5 example as a test function for the evaluator. Its conditional can be tested independently of the generator's parity-only branches.
 
+### Three shifts
+
+The [first](examples/shift-1.json), [second](examples/shift-2.json) and [third](examples/shift-3.json) rules compute `(x >> 1) | ((x >> 3) << a)` for `a` equal to 1, 2 and 3. Below 8 each one just halves the state, rounding down. No trajectory starting there can leave that range.
+
+~~~sh
+python3 -B -m orbitlab compare examples/shift-1.json examples/shift-2.json --small-cutoff 8 --cutoff 16 --deadline 32
+python3 -B -m orbitlab compare examples/shift-2.json examples/shift-3.json --small-cutoff 8 --cutoff 16 --deadline 32
+~~~
+
+Run these from `orbit-lab/`. Only the second pair is a hit. From 8 the third rule visits 12, 14, 15 and then 15 again. The pairs share a family ID and have different pair IDs.
+
 ### Original paired rules
 
 The five public pairs below preserve the original expression trees from the [seed-1219 replay](#historical-replay). Both members passed at width 8. **A** missed the 32-tick guarantee at width 12 and **B** passed. These labels reveal the historical result, so exclude them from observer inputs. The original parent can be either member. Use the explicit links for existing unsuffixed A files.
@@ -54,6 +65,13 @@ The five public pairs below preserve the original expression trees from the [see
 | 16813 | 120,713 | [A](examples/16813.json) | [B](examples/16813-b.json) | B → A | Odd branch changes the second `x \| 6` to `x & 6` |
 
 For 16813 A, changing only the seed changes the answer at deadline 64. Seed 561 first descends to 166 at tick 33. Seed 4,009 first descends to 1,447 at tick 78. B reaches zero on the first step from either seed. The [fixture tests](tests/test_controls.py) check these events and the single edit in each pair.
+
+~~~sh
+python3 -B -m orbitlab compare examples/16813.json examples/16813-b.json \
+  --small-cutoff 256 --cutoff 4096 --deadline 64 --horizon 96 --focus-seed 561
+~~~
+
+With both traces focused on the passing seed 561, the full comparison still records A's misses at 4,009, 4,011, 4,013 and 4,015. Compare the first entry of `parent.misses` with the [saved witness](tests/fixtures/16813-at-64.json). Omit `--focus-seed 561` to see both orbits from 4,009.
 
 ## Historical replay
 

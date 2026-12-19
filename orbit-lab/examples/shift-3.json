@@ -1,0 +1,5 @@
+{
+  "format": "orbit-lab.rule.v1",
+  "name": "Shift 3",
+  "expr": ["or", ["shr", "x", 1], ["shl", ["shr", "x", 3], 3]]
+}

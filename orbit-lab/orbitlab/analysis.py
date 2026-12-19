@@ -60,6 +60,18 @@ class Analysis:
         return "no"
 
 
+def _validate_limits(deadline, horizon, max_bits, max_steps):
+    _natural(deadline, "deadline")
+    horizon = deadline if horizon is None else _natural(horizon, "horizon")
+    if horizon < deadline:
+        raise ValueError("horizon must be at least the deadline")
+    if type(max_bits) is not int or max_bits < 1:
+        raise ValueError("max_bits must be a positive integer")
+    if max_steps is not None:
+        _natural(max_steps, "max_steps")
+    return horizon
+
+
 def analyze(step: Callable[[int], int], seed: int, deadline: int, *,
             horizon: Optional[int] = None, max_bits: int = DEFAULT_MAX_BITS,
             max_steps: Optional[int] = None) -> Analysis:
@@ -74,14 +86,7 @@ def analyze(step: Callable[[int], int], seed: int, deadline: int, *,
     if not callable(step):
         raise ValueError("step must be callable")
     _natural(seed, "seed")
-    _natural(deadline, "deadline")
-    horizon = deadline if horizon is None else _natural(horizon, "horizon")
-    if horizon < deadline:
-        raise ValueError("horizon must be at least the deadline")
-    if type(max_bits) is not int or max_bits < 1:
-        raise ValueError("max_bits must be a positive integer")
-    if max_steps is not None:
-        _natural(max_steps, "max_steps")
+    horizon = _validate_limits(deadline, horizon, max_bits, max_steps)
 
     seen = {}
     states = [seed]

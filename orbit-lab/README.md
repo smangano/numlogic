@@ -2,17 +2,19 @@
 
 **Which small edits to an arithmetic rule change the behavior of its orbits as we allow longer inputs?**
 
-Orbit Lab traces a rule on exact nonnegative integers. Give it a JSON expression and a seed. You can request a fixed number of steps or ask whether the orbit falls below its seed by a deadline. Later milestones will compare neighboring rules and search for the first input where a guarantee changes.
+Orbit Lab traces a rule on exact nonnegative integers. Give it a JSON expression and a seed, or compare two neighboring rules on every seed in a range. You can ask whether each orbit falls below its starting value by a deadline and find the first start that breaks the guarantee.
 
-[Roadmap and progress](ROADMAP.md) · [Trace](milestones/M01-trace.md) · [Analysis](milestones/M02-outcomes.md) · [Reference cases](CONTROLS.md) · [Research background](../notes/orbit-feedback-design.md)
+[Roadmap and progress](ROADMAP.md) · [Trace](milestones/M01-trace.md) · [Analysis](milestones/M02-outcomes.md) · [Pairs](milestones/M03-pairs.md) · [Reference cases](CONTROLS.md) · [Research background](../notes/orbit-feedback-design.md)
 
 ## Start in Wolfram
 
-Open [OrbitLab.nb](wolfram/OrbitLab.nb) in Wolfram Desktop or Mathematica and choose **Evaluation → Evaluate Notebook**. Under **Run a Python rule**, select **3729 A**, leave the seed at 504 and click **Run Python**. Move the tick slider to inspect the bit-length chart and binary states. Select **3729 B** and rerun to see what the edit changes.
+Open [OrbitLab.nb](wolfram/OrbitLab.nb) in Wolfram Desktop or Mathematica and choose **Evaluation → Evaluate Notebook**. Under **Compare neighboring rules**, click **Compare**. The default pair differs by one operator. Both rules pass at **8 bits**. At **9 bits**, Orbit Lab finds the first miss at 504. Move the shared slider past tick 1. The right side says **no state** because its run already stopped at zero.
+
+Under **Run a Python rule**, select **3729 A**, leave the seed at 504 and click **Run Python**. Move the tick slider to inspect the bit-length chart and binary states. Select **3729 B** and rerun to see what the edit changes.
 
 Under **Analyze a run**, click **Analyze** with the defaults. Use **Deadline 64** and **Descent 86** to compare two points on the same orbit. Rule 5638 first falls below 1,008 at tick 86, so the answer for tick 64 stays **No**.
 
-The [notebook guide](wolfram/README.md) covers custom files, `RunOrbitTrace` and `RunOrbitAnalysis`. The Python panels default to limits of 4,096 steps and 8,192 bits per state. The local Wolfram examples and saved trace remain usable without Python.
+The [notebook guide](wolfram/README.md) covers custom files, `RunOrbitTrace`, `RunOrbitAnalysis` and `RunOrbitComparison`. The Python panels default to limits of 4,096 steps and 8,192 bits per state. The comparison panel defaults to a maximum exclusive cutoff of 4,096. The local Wolfram examples and saved trace remain usable without Python.
 
 ## Start at the command line
 
@@ -156,7 +158,9 @@ assert rule.to_dict()["expr"][0] == "parity"
 
 `Rule.trace` returns a list. Use `Rule.iter_trace` to consume one state at a time. Both accept the optional keyword `max_bits` and raise `ValueError` at the first state that exceeds it. The iterator checks each state before yielding it.
 
-## The first demonstration
+## Compare neighboring rules
+
+### The first demonstration
 
 Take two expressions that differ by just one operator. Here `^` means bitwise XOR.
 
@@ -167,13 +171,73 @@ B(x) = ((x+x) ^ (x+x)) & ((x<<6) ^ (x+7))
 
 From 504, A produces 1,008, 2,016, 4,032 and so on. B returns zero immediately. Both pass a 32-step descent check on every start from 2 through 255. The first failing start for A is 504. The [six consecutive ones in its binary representation](../notes/orbit-feedback-design.md#why-504-doubles-forever) explain the doubling.
 
-M01 replays the witness. Finding the minimum failing seed automatically belongs to M03.
+From `orbit-lab/`, test all 510 starts from 2 through 511, including the smaller range through 255.
+
+~~~sh
+python3 -B -m orbitlab compare examples/3729-a.json examples/3729-b.json \
+  --small-cutoff 256 --cutoff 512 --deadline 32
+~~~
+
+The `orbit-lab.comparison.v1` report gives `baseline.outcome = both_pass`, `outcome = one_pass` and `hit = true`. A passes 509 starts, B passes all 510. A's `minimum_failure` is `"504"` and `minimum_width` is 9. The finite test alone establishes a miss through tick 32.
+
+| Report field | How to read it |
+|---|---|
+| `parent`, `child` | The first and second supplied files, respectively. The labels A and B describe [historical outcomes](CONTROLS.md#original-paired-rules). The original edit for 3729 ran from B to A. |
+| `status` on each side | One miss proves `fail`. Every seed must descend in time for `pass`. Otherwise the answer is `unknown`. |
+| `first_failure`, `minimum_failure` | The first observed miss and the verified minimum. The minimum and its width stay null if an earlier start remains unresolved. |
+| `same_values_below`, `first_different_input` | The exclusive bound of one-step agreement starting at zero, and the first differing input as a decimal string if seen. For 3729 these are `3` and `"3"`. Both rules still descend from 3. |
+| `miss_count`, `unknown_count` | Totals for the entire range on each side. Together with `passed` they sum to `tested`. |
+| `misses`, `unknowns` | Every non-passing [analysis](#analyze-one-orbit), in seed order, with the exact last state, stop reason and any witness. |
+| `outcome` | `both_pass`, `one_pass`, `both_fail` or `inconclusive` if either rule remains unknown. |
+| `baseline`, `hit` | With a smaller cutoff, a hit requires two small passes and exactly one larger pass at the same deadline. A definite disqualification gives false. Missing or unresolved eligibility gives null unless a hit is already ruled out. |
+| `focus` | Both observed traces from the first known miss on either side, otherwise the first unknown, otherwise 2. Set `--focus-seed` to inspect another tested start without changing the sweep. |
+
+The CLI defaults to 65,536 starts per rule (`--max-seeds`) and a maximum comparison horizon of 65,536 (`--max-steps`). Both guards run before the first rule evaluation. The horizon defaults to the deadline. Even if every orbit could stop early, a comparison must budget for the full horizon. Single-orbit `analyze` still charges actual steps. The [bit limit](#analyze-one-orbit) applies independently to each start.
+
+### One-step agreement
+
+The [historical check](https://github.com/smangano/numlogic/blob/839ca97/claude/review/checks/feedback_target_baselines.py#L144-L147) includes inputs 0 and 1. The descent test still begins at 2. With a positive horizon the driver compares the two rules on 0 and 1 as needed and reuses tick 1 from the remaining starts. A zero horizon checks nothing. An input wider than the bit limit ends the check. When `first_different_input` is null, use `same_values_below >= b` to confirm agreement on every input below `b`.
+
+An orbit can leave that range. Consider two rules that send odd inputs to 4. On even inputs one shifts right by 2 bits and the other by 3. Their outputs on 0 through 3 agree, yet from 3 the histories are `3 → 4 → 1` and `3 → 4 → 0`. Both pass the two-tick descent test. Keep the agreement fields for analysis after scoring, since computing them can use inputs outside a future observer's allowance.
+
+### Limit the evidence in a report
+
+By default the driver and notebook keep every miss and unknown. For a smaller report, supply `--evidence-limit N` or pass `evidence_limit=N` to Python's `compare`. Use a positive integer. This selects the separate `orbit-lab.comparison-summary.v1` format so readers can distinguish a sample of the evidence from a full record.
+
+~~~sh
+python3 -B -m orbitlab compare examples/16813.json examples/16813-b.json \
+  --small-cutoff 256 --cutoff 4096 --deadline 64 --horizon 96 --focus-seed 4015 --evidence-limit 1
+~~~
+
+The summary keeps the first `N` misses and the first `N` unknowns per side in seed order. Here A has four misses. Its list keeps the minimum at 4,009 and the two focus traces still show 4,015. The limit affects neither coverage nor decisions. It bounds the number of stored records. Wide states and long focus traces can still be large.
+
+### Generate and replay an edit
+
+~~~sh
+python3 -B -m orbitlab compare --generate configs/demo.json --index 0 --cutoff 16 --deadline 32
+~~~
+
+The [generator guide](configs/README.md) explains how to change the grammar and reproduce a draw. The report records the configuration and index. You can also replay a pair directly from its unsimplified parent and edit.
+
+~~~python
+from pathlib import Path
+from orbitlab import GeneratorConfig, compare, generate_pair, replay_edit
+
+config = GeneratorConfig.from_json(Path("configs/demo.json").read_text(encoding="utf-8"))
+parent, child = generate_pair(config, index=0)
+pair = compare(parent, child, cutoff=16, deadline=32)["pair"]
+assert replay_edit(parent, pair["edit"], pair["child"]["name"]) == child
+~~~
+
+In `orbit-lab.pair.v1`, the path indexes the original JSON expression from zero. For 3729 A → B, `[1,2,0]` selects the operator in `["xor","x","x"]`. The record keeps both subtrees. An edit may replace a binary operator, flip a shift direction or change a literal or shift count by one. Costs count all operations and literal occurrences, including shift counts and repeated subtrees. Literal bits count zero as one bit.
+
+`pair_id` identifies the two ordered expression trees in either pairing direction. `family_id` groups edits of the same kind at the same site with the rest of the tree fixed. Neither uses names or outcomes. A family identifies a shared expression context and says nothing about historical ancestry. When reading supplied expressions with large literals, use a JSON reader that preserves arbitrary-size integers.
 
 ## Working one milestone at a time
 
 The [roadmap](ROADMAP.md) is the status record. Each linked brief gives one assignment, its dependencies, exclusions and acceptance checks. Start a new branch from current `main` for each milestone (`M2` for M02, `M3` for M03 and so on). Open a pull request against `main` and keep review fixes on that branch. To start an AI session, use a request like this.
 
-> Implement Orbit Lab M03 only. Read the repository AGENTS.md, orbit-lab/README.md, the roadmap and the M03 brief. Run its acceptance checks. Update the milestone row and record the commands, results and remaining risks. Stop at the milestone boundary.
+> Implement Orbit Lab M04 only. Read the repository AGENTS.md, orbit-lab/README.md, the roadmap and the M04 brief. Run its acceptance checks. Update the milestone row and record the commands, results and remaining risks. Stop at the milestone boundary.
 
 A milestone is complete when a fresh checkout can reproduce its acceptance evidence. If a check fails, record the failing input and leave the milestone open. Keep each change reviewable on its own. A research result may be negative and still satisfy every software check.
 
