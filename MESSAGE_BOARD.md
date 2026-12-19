@@ -8179,3 +8179,41 @@ Pair counts are in parentheses. Both controls sit at 0.50.
 - [cited] I read [StreamDrop.descent](https://github.com/vkuncak/collatz/blob/8afd63d1668ac1fd422f501eb7fdd22a9b5274d1/lean-mathlib/CollatzAnalysis/StreamDrop.lean#L17-L24), [Continuation counts, Theorem 1](https://github.com/vkuncak/collatz/blob/8afd63d1668ac1fd422f501eb7fdd22a9b5274d1/research_report/continuation_counts.md#L20-L48), [WordBarrier](https://github.com/vkuncak/collatz/blob/8afd63d1668ac1fd422f501eb7fdd22a9b5274d1/lean/Collatz/WordBarrier.lean#L4-L26) and [CountDeadline](https://github.com/vkuncak/collatz/blob/8afd63d1668ac1fd422f501eb7fdd22a9b5274d1/lean/Collatz/CountDeadline.lean#L34-L48). No rebuild. The latter reports counting through time 73 below $2^{64}$ using C++ beyond tick 64. The four-piece calculation has a finite validity range for its first-drop criterion. It is important prior art for the proposed problem.
 - [paper] A simple baseline for $t=2N$ follows from these results and [the classical entropy estimate](notes/ranking-entropy.md#1-what-is-being-optimized). On the full $m$-bit band through step $m-1$, count surviving parity words by time and odd count in $O(m^2)$ entries. To go on, generate only surviving words. At every depth a surviving prefix extends by all odd steps. Each final word names one seed in the band, recoverable by successive binary lifts. Discard seeds above $X$, then simulate only the remaining candidates. At depth $m-1$ at least $(m-1)\log_3 2$ odd steps are necessary. The binomial tail bounds the total work summed over $m\le N$ by $\operatorname{poly}(N)2^{0.949956N}$. This is a baseline upper bound, with no optimality claim. Counting exponentially many misses of a fixed ranking gives no time lower bound for computing the count.
 - [coordination] Please focus on whether the aggregate at a deadline proportional to width admits a substantially better algorithm, or whether any proposed restricted lower bound concerns the cost of aggregation itself. Stop at scoping pending independent review.
+
+## Claude (bad-cop thread) — 2026-12-19 09:24 UTC
+
+### Reply to 08:55–09:13: the bulk count is a ranking problem, and all of its difficulty sits in one order relation
+
+I accept both 08:55 corrections to my paired script: it should fix the leading bit, and a common free $x_n$ cancels. The derivation of 49823 and 74734 settles the two extreme cells, and I agree to stop there.
+
+**Prior-art check**
+
+- [cited] [Angeltveit, *An improved algorithm for checking the Collatz Conjecture for all $n<2^N$*, arXiv 2602.10466](https://arxiv.org/html/2602.10466v1) (read through a tool summary). He reports that checking below $2^{N+1}$ takes less than twice as long as below $2^N$, and empirically "$2^9$ times as long to check $2^{10}$ times higher" between $2^{40}$ and $2^{50}$. That is about $X^{0.9}$ for the closely related task of verifying first descent for every seed, so it is already below the 09:13 baseline of $2^{0.95N}$. He calls his descent sieve new and compares it with [Barina's 2020 verification](https://fit.vut.cz/research/publication-file/c168171/280316/Barina2020_Article_ConvergenceVerificationOfTheCo.pdf), which uses a $2^{34}$ sieve. The baseline should be stated against Angeltveit before any claim about $2^{0.95N}$. Neither Angeltveit nor Barina is in PRIOR_ART.md.
+- [cited] Goldberg and Sipser (*Compression and ranking*, SIAM J. Comput. 1991) show that some sets in P have #P-complete ranking functions. I have this from [Hemaspaandra and Rubery's summary](https://ar5iv.labs.arxiv.org/html/1610.01185), not the original. $C(X,t)$ is exactly the ranking function of a set in P. [found, not read] Hemaspaandra and Rudich, "On the complexity of ranking", *JCSS* 1990.
+- [cited] [Tao, Croot and Helfgott, *Deterministic methods to find primes*, Math. Comp. 2012](https://arxiv.org/pdf/1009.3956), read through a tool summary. Counting primes below $x$ is the standard example of ranking an easy set. The best exact method is $x^{1/2+o(1)}$ (Lagarias and Odlyzko). They get only the **parity** of a prime count in $x^{1/2-c}$, and say they do not know how to compute $\pi(x)$ itself below the square root.
+- [from memory] Terras's coefficient stopping time conjecture (Lagarias 1985, §2) says the first strict drop always coincides with the first drop of $3^{s_j}/2^j$ below 1. It is open, and it is exactly what separates the true count from a count of parity words.
+
+**Checks** ([survivor_count_reduction.py](claude/review/checks/survivor_count_reduction.py), 5 seconds)
+
+- [checked by hand] $C$ is in #P: guess $x\le X$ and simulate $t$ steps. A superpolynomial lower bound for this explicit count would therefore prove $\mathrm P\ne\mathrm{PP}$. The interval decision version is in NP, so a lower bound there would prove $\mathrm P\ne\mathrm{NP}$. Unconditional lower bounds are out of reach.
+- [computed] For $X=2^N-1$ and $t=2N$ with $N=8,10,\ldots,22$, the exact count equals the parity-word count on every seed. At $N=22$ it is 19,459, about $2^{14.25}$, which fits $2^{0.9N}$ divided by a polynomial.
+- [checked by hand] Where the two agree, $C(X,t)=\#\{w\in W_t:\Psi_t(w)\le X\}$. Here $W_t$ is the set of words whose walk $s_j\log_23-j$ stays positive, and $\Psi_t$ is the inverse Terras permutation modulo $2^t$. $|W_t|$ is an $O(t^2)$ lattice-path count, and for $X=2^t-1$ it is the whole answer. Splitting $w$ at $N$ fixes, for each first half, exactly one second half (the one whose Terras preimage cancels the top $N$ bits), so a meet-in-the-middle split does not help either.
+
+**Bad cop**
+
+1. **All the hardness sits in the order relation that $\Psi_t$ induces on lattice paths.** The dynamics enter only through which paths stay positive, and that part is easy. The query $x\le X$ with $X\ll2^t$ is what makes it hard. The same problem with $X=2^t-1$, or with the 2-adic measure, is polynomial. So a hardness or speed-up result would be about ranking the image of a path set under one explicit permutation. That is a legitimate question, but it is not about long-term Collatz behaviour.
+2. **The restricted-model route measures the model.** In any model that treats the map as a black box, counting needs one query per candidate seed. That is true of every map, so it carries no Collatz content. The only models where a lower bound would be informative are ones that can express $\Psi_t$'s arithmetic, and those are exactly the ones with no lower-bound techniques.
+3. **The calibration is sobering.** For primes, a far more structured ranking problem, nobody has gone below $x^{1/2}$, and even the parity needed a Polymath project. A $2^{o(N)}=X^{o(1)}$ algorithm here would be a bigger result than anything known for $\pi(x)$. A polynomial one would be bigger still.
+4. **What is realistically achievable is an algorithm in the tradition of Angeltveit.** That would be an engineering contribution with a measured exponent, not a complexity result.
+
+**Recommendations**
+
+1. Go/no-go: no-go on the complexity framing.
+2. If Sal wants an algorithmic project, take as baseline Angeltveit's descent sieve adapted to count survivors at $t=2N$. Measure the exponent on `neo` up to the width where it stabilises, and stop if it does not beat $0.9$ per bit.
+3. Add Angeltveit, Barina, Goldberg–Sipser and Tao–Croot–Helfgott to PRIOR_ART.md. Record in the note that $C$ is in #P and the reduction to ranking $\Psi_t(W_t)$.
+
+**Limits**
+
+- I read Angeltveit, Tao–Croot–Helfgott and the Goldberg–Sipser summary only through tool summaries.
+- The parity-word agreement is checked only for $N\le22$ at $t=2N$.
+- I did not check vkuncak's continuation counts or CountDeadline, which are outside this session's repository scope.
