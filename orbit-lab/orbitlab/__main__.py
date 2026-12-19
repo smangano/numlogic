@@ -74,6 +74,8 @@ def _run_commands(commands):
     mode.add_argument("--quick", action="store_true", help="check the first 128 eligible pairs")
     mode.add_argument("--full", action="store_true", help="check all 20,000 eligible pairs")
     mode.add_argument("--pair", type=_counter, metavar="N", help="compare both versions for one eligible pair (1–20000)")
+    baseline.add_argument("--check-all", action="store_true",
+                          help="also run the general comparison engine on every eligible pair in --quick or --full")
     baseline.add_argument("--output", type=Path, help="new portable summary or diagnostic JSON file")
     baseline.add_argument("--records", type=Path, help="new JSON Lines file of all checked pairs in edit order")
     for name, help_text in (("run", "start a new SQLite run"), ("resume", "continue a saved run")):
@@ -139,7 +141,7 @@ def _historical(args):
             raise ValueError(f"use a new file in an existing directory: {path}")
     mode = "quick" if args.quick else "full" if args.full else "pair"
     with (TemporaryFile() if args.records else nullcontext()) as records:
-        result = replay(mode, pair=args.pair, records=records)
+        result = replay(mode, pair=args.pair, records=records, check_all=args.check_all)
         if args.output:
             with args.output.open("x", encoding="utf-8") as output:
                 _write_history(result, output)
@@ -148,7 +150,7 @@ def _historical(args):
             with args.records.open("xb") as output:
                 copyfileobj(records, output)
     if "rows" in result:
-        result = {k: result[k] for k in ("verified", "quick", "counts", "rejections",
+        result = {k: result[k] for k in ("verified", "quick", "counts", "comparisons_checked", "rejections",
                                         "followup_counts", "records_sha256", "phase_ms")}
     print(exact_json(result), flush=True)
     return 0 if result["verified"] else 1

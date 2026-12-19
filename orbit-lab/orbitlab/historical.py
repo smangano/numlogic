@@ -64,6 +64,8 @@ def _next(records):
 
 def _mismatch(manifest, stage, driver, reference, number=None):
     option = f"--pair {number}" if number is not None else f"--{manifest['mode']}"
+    if number is None and manifest["check_all"]:
+        option += " --check-all"
     return {"format": "orbit-lab.historical-mismatch.v1", "verified": False,
             "manifest": manifest, "stage": stage, "number": number,
             "driver": driver, "reference": reference, "replay": f"python3 -B -m orbitlab historical {option}"}
@@ -71,10 +73,17 @@ def _mismatch(manifest, stage, driver, reference, number=None):
 
 def _check_comparison(row, record):
     report = row["comparison"]
-    return (report["hit"] == row["hit"] and report["baseline"]["outcome"] == "both_pass"
-            and all(report[side]["unknown_count"] == 0 and
-                    report[side]["minimum_failure"] == (None if first is None else str(first))
-                    for side, first in zip(("parent", "child"), record["first"])))
+    if (report["hit"] is not (record["first"].count(None) == 1) or
+            report["baseline"] != {"cutoff": SMALL, "parent": "pass", "child": "pass", "outcome": "both_pass"}):
+        return False
+    for side, expr, first in zip(("parent", "child"), record["rules"], record["first"]):
+        result = report[side]
+        seed = None if first is None else str(first)
+        if (report["pair"][side]["expr"] != expr or result["tested"] != LARGE - 2 or
+                result["unknown_count"] != 0 or result["status"] != ("pass" if first is None else "fail") or
+                result["minimum_failure"] != seed or result["first_failure"] != seed):
+            return False
+    return True
 
 
 def _totals(rows, number, proposal):
@@ -87,13 +96,16 @@ def _totals(rows, number, proposal):
                 missed_hits=len(missed), persist_64=len(persistent), filtered=len(filtered))
 
 
-def replay(mode, *, pair=None, records=None):
+def replay(mode, *, pair=None, records=None, check_all=False):
     """Return one portable summary, a single comparison, or the first discrepancy.
 
     If supplied, records is a binary file for all verified pairs in order.
     An individual replay still consumes every earlier generation draw but
-    does no large sweeps for preceding pairs.
+    does no large sweeps for preceding pairs. check_all extends M03 verification
+    to the whole population without changing the selection of portable rows.
     """
+    if type(check_all) is not bool or (check_all and mode == "pair"):
+        raise ValueError("--check-all requires --quick or --full")
     if mode == "pair":
         if type(pair) is not int or not 1 <= pair <= FULL["eligible"]:
             raise ValueError("historical pair must be between 1 and 20000")
@@ -106,7 +118,7 @@ def replay(mode, *, pair=None, records=None):
     manifest = {"profile": "feedback-1219", "mode": mode, "seed": SEED, "eligible_target": count,
                 "small_cutoff": SMALL, "cutoff": LARGE, "deadline": DEADLINE, "second_deadline": 64,
                 "long_deadline": 1000, "followup_horizon": HORIZON, "followup_max_bits": CAP,
-                "development_only": True,
+                "development_only": True, "check_all": check_all,
                 "reference_sha256": historical_reference.PINS, **runtime()}
     times = Counter()
     with _phase(times, "reference"):
@@ -114,6 +126,7 @@ def replay(mode, *, pair=None, records=None):
     sample = HistoricalSample()
     pairs = sample.pairs(count)
     rows = []
+    comparisons_checked = 0
     stream = hashlib.sha256()
     for index in range(1, count + 1):
         with _phase(times, "sampling"):
@@ -131,22 +144,26 @@ def replay(mode, *, pair=None, records=None):
             expected = _next(reference)
             if not _matches(actual, expected):
                 return _mismatch(manifest, "pair", actual, expected, index)
+
+        save = actual["first"].count(None) == 1 or len(set(actual["probed"])) == 2
+        if pair is not None or check_all or save:
+            with _phase(times, "comparison"):
+                row = evidence(actual, history)
+                if not _check_comparison(row, expected):
+                    return _mismatch(manifest, "comparison", row, expected, index)
+                comparisons_checked += 1
+                if save:
+                    rows.append(row)
+        with _phase(times, "verification"):
             encoded = (exact_json(actual, compact=True, sort_keys=True) + "\n").encode("ascii")
             stream.update(encoded)
             if records is not None:
                 records.write(encoded)
-
-        if pair is not None or actual["first"].count(None) == 1 or len(set(actual["probed"])) == 2:
-            with _phase(times, "comparison"):
-                row = evidence(actual, history)
-                if not _check_comparison(row, actual):
-                    return _mismatch(manifest, "comparison", row, expected, index)
-                if pair is not None:
-                    if _next(reference) is not None:
-                        raise ValueError("unexpected data after historical pair")
-                    return {"format": "orbit-lab.historical-pair.v1", "manifest": manifest,
-                            "verified": True, "driver": actual, "reference": expected, "row": row}
-                rows.append(row)
+        if pair is not None:
+            if _next(reference) is not None:
+                raise ValueError("unexpected data after historical pair")
+            return {"format": "orbit-lab.historical-pair.v1", "manifest": manifest,
+                    "verified": True, "driver": actual, "reference": expected, "row": row}
         if index == QUICK["eligible"]:
             hits = sum(row["hit"] for row in rows)
             threshold = QUICK["threshold"]
@@ -171,6 +188,7 @@ def replay(mode, *, pair=None, records=None):
             return _mismatch(manifest, "follow-up", kinds, KINDS)
     times["total"] = perf_counter_ns() - start
     return {"format": "orbit-lab.historical.v1", "verified": True, "manifest": manifest,
-            "quick": quick, "counts": counts, "rejections": dict(sample.rejections),
+            "quick": quick, "counts": counts, "comparisons_checked": comparisons_checked,
+            "rejections": dict(sample.rejections),
             "followup_counts": kinds, "probes": probes, "records_sha256": stream.hexdigest(),
             "phase_ms": {k: round(v / 1e6) for k, v in times.items()}, "rows": rows}

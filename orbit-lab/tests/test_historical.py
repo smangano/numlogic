@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from orbitlab import Rule, historical
+from orbitlab import Rule, compare, historical
 from orbitlab.__main__ import main
 from orbitlab.historical_evidence import follow_up
 from orbitlab.historical_sample import _edits
@@ -42,6 +42,8 @@ class HistoricalTests(unittest.TestCase):
             self.assertIn("new file", self.command("--quick", "--output", summary, reject=True))
             self.assertEqual(json.loads(summary.read_text(encoding="utf-8")), data)
         self.assertIs(status["verified"], True)
+        self.assertIs(data["manifest"]["check_all"], False)
+        self.assertEqual((status["comparisons_checked"], data["comparisons_checked"]), (1, 1))
         self.assertEqual(status["quick"], dict(eligible=128, proposals=781, hits=1,
                                                threshold=8, feasible=False))
         self.assertEqual(data["manifest"]["profile"], "feedback-1219")
@@ -58,6 +60,51 @@ class HistoricalTests(unittest.TestCase):
         self.assertEqual(hit["comparison"]["child"]["minimum_failure"], "3641")
         self.assertEqual(data["probes"]["small"][:3], [13, 11, 103])
         self.assertEqual(len(set(data["probes"]["special"])), 24)
+
+    def test_check_all_compares_every_eligible_pair_but_saves_only_the_hit(self):
+        with TemporaryDirectory() as directory:
+            summary = Path(directory) / "checked.json"
+            pairs = Path(directory) / "records.jsonl"
+            args = ["orbitlab", "historical", "--check-all", "--quick",
+                    "--output", str(summary), "--records", str(pairs)]
+            with (patch("orbitlab.historical_evidence.compare", wraps=compare) as checked,
+                  patch.object(sys, "argv", args), redirect_stdout(io.StringIO()) as out):
+                self.assertEqual(main(), 0)
+            status = json.loads(out.getvalue())
+            data = json.loads(summary.read_text(encoding="utf-8"))
+            raw = pairs.read_bytes()
+        self.assertIs(data["manifest"]["check_all"], True)
+        self.assertEqual((status["comparisons_checked"], data["comparisons_checked"]), (128, 128))
+        self.assertEqual(status["records_sha256"], historical.FINGERPRINTS["quick"]["records"])
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), status["records_sha256"])
+        self.assertEqual(checked.call_count, 128)
+        for call, record in zip(checked.call_args_list, map(json.loads, raw.splitlines())):
+            self.assertEqual([rule.to_dict()["expr"] for rule in call.args[:2]], record["rules"])
+        self.assertEqual([r["number"] for r in data["rows"]], [24])
+        self.assertEqual(data["counts"]["false_positives"], 0)
+        self.assertEqual(data["quick"], historical.QUICK)
+
+    def test_check_all_reports_a_disagreement_on_an_unsaved_non_hit(self):
+        def wrong_minimum(*args, **kwargs):
+            result = compare(*args, **kwargs)
+            result["parent"]["minimum_failure"] = "256"
+            return result
+
+        with (patch("orbitlab.historical_evidence.compare", side_effect=wrong_minimum),
+              patch.object(sys, "argv", ["orbitlab", "historical", "--quick", "--check-all"]),
+              redirect_stdout(io.StringIO()) as out):
+            self.assertEqual(main(), 1)
+        error = json.loads(out.getvalue())
+        self.assertEqual((error["stage"], error["number"]), ("comparison", 1))
+        self.assertFalse(error["driver"]["hit"] or error["driver"]["flagged"])
+        self.assertEqual(error["driver"]["comparison"]["parent"]["minimum_failure"], "256")
+        self.assertEqual(error["reference"]["first"], [None, None])
+        self.assertTrue(error["replay"].endswith("--pair 1"))
+        self.assertEqual(self.command("--pair", "1")["driver"], error["reference"])
+        records = io.BytesIO()
+        with patch("orbitlab.historical_evidence.compare", side_effect=wrong_minimum):
+            self.assertFalse(historical.replay("quick", records=records, check_all=True)["verified"])
+        self.assertEqual(records.getvalue(), b"")
 
     def test_first_difference_preserves_both_inputs_and_replay_command(self):
         # Corrupt only the first failing seed. Totals and identities still agree.
@@ -106,7 +153,10 @@ class HistoricalTests(unittest.TestCase):
         self.assertEqual(list(_edits(("parity", 7, 1))), [("parity", 6, 1), ("parity", 7, 2)])
 
     def test_argument_bounds(self):
+        with self.assertRaises(ValueError):
+            historical.replay("pair", pair=1, check_all=True)
         for args in [(), ("--quick", "--full"), ("--pair", "0"), ("--pair", "20001"),
+                     ("--pair", "1", "--check-all"),
                      ("--quick", "--output", "x", "--records", "x")]:
             with self.subTest(args=args):
                 self.assertTrue(self.command(*args, reject=True))
