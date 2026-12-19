@@ -20,6 +20,20 @@ The question is whether a computable function $B(q)$ bounds the **first failing 
 
 This asks about [the machine itself](induction-cutoff.md), independently of a chosen induction certificate. It allows the time to reach zero to grow with the width. [Salo, §3, Theorem 2](https://www.utupub.fi/server/api/core/bitstreams/cc8a822a-748c-4f49-81ca-b34278dca360/content#page=3) explains why death of every spatially periodic input can coexist with failure of uniform nilpotency on the infinite line.
 
+## How late can the first failure be?
+
+Let $w(F)$ be the least number of cells admitting a nonzero cycle, for a rule that fails somewhere. This counts width, independently of how many ticks a run takes. A computable cutoff can still be very large.
+
+**A comparison with more gates.** Store $q$ bits per cell, using zero for a blank. Arrange the other $m=2^q-1$ symbols in cyclic order $1,2,\ldots,m,1$. Retain a nonblank cell exactly when its right neighbor is its successor. Erase it otherwise. A blank stays blank.
+
+For $q=3$, the seven-cell ring $1,2,3,4,5,6,7$ is fixed. On a shorter ring the required labels cannot meet at the seam. One failed comparison creates a blank, which spreads one place to the left per tick. In general, a nonblank ring survives exactly when all comparisons pass. This requires $m\mid N$ and is achieved by repeating the list. Thus $w(F)=2^q-1$. Among rules that only keep or erase a symbol according to its nonblank right neighbor, this is sharp. Draw an arrow for every allowed pair of nonblank symbols. A surviving ring is a closed walk and contains a simple cycle on at most $m$ vertices.
+
+The local logic is a binary increment with wraparound, a comparison and a mask. For a concrete XOR/AND implementation let $x_i,y_i$ be the bits of the cell and its right neighbor, least significant first. Compute $c_1=x_0$ and $c_{i+1}=c_i x_i$ for $1\le i<q$. Start the match bit at $b=x_0\oplus c_q\oplus y_0$, which tests the low successor bit including wraparound. For $1\le i<q$, set $d=x_i\oplus c_i\oplus y_i$ and update $b\gets b\oplus bd$. Output $b x_i$ at each bit. This uses $3q-2$ two-input ANDs and at most $3q-1$ XORs, with $q$ state bits. The wiring repeats by bit position. An explicit list of gate addresses costs $O(q\log q)$ bits. A fixed generator given $q$ is a different description convention. The width is exponential in the **local gate count** in this construction.
+
+This example adapts a familiar idea. [Mirzaie et al., §4.1.2, Example 5](https://www.cse.msu.edu/~borzoo/Publications/20/ACTA/acta20.pdf#page=13) use a successor condition to delay an illegitimate deadlock in a ring protocol. Their transitions and legitimacy predicate differ. [Ollinger and Theyssier, Theorem 2](https://dmtcs.episciences.org/articles/9004/download#page=11) use a graph of permitted neighborhoods to detect fixed points in convergent cellular automata. The cost of a circuit description matters here because the explicit alphabet already has $2^q$ symbols.
+
+**Question under review.** With one shared AND and $O(q)$ XOR gates, can $w(F)/\sqrt q$ be unbounded? The [odd-width interpolation test](one-and-moving-bit.md#checking-smaller-rings-instead) gives $w(F)=O(\sqrt q)$ for XOR alone and for the specified moving-bit branch. A candidate family must rule out cycles of every temporal period on every smaller ring. The example above cannot simply be compressed to one AND while retaining its two-input spreading blank, as explained below. A positive answer would separate these growth rates while leaving open the existence of a computable general cutoff.
+
 ## The two ends of the comparison
 
 **XOR alone.** [Martin, Odlyzko and Wolfram, §2](https://content.wolfram.com/sw-publications/2020/07/algebraic-properties-cellular-automata.pdf#page=6) represent a ring shift by $u$ with $u^N=1$. [Béaur and Kari, Theorem 25](https://www.pierrebeaur.fr/Article_IJFCS2023_BeaurKari.pdf#page=20) decide nilpotency for group cellular automata. The following finite test is a direct algebraic deduction.
