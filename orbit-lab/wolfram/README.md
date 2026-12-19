@@ -83,6 +83,11 @@ The header shows the zero-based proposal index, rule source, smaller test and hi
 - **Start** shows both rules at 504. **Descent 1** shows B reaching zero. Its later rows contain no measured states.
 - **Deadline 32** shows the tick that determines the answer. **Horizon 96** shows A’s last recorded value, exactly $504 \times 2^{96}$. Viewing more ticks leaves the original deadline in force.
 
+Two optional [run settings](../RUNS.md) change what an export contains.
+
+- **Evidence limit per list** gives the maximum number of misses and unknowns saved separately for each rule. The totals count every tested seed. The focused traces are always available, even when the selected seed falls outside the saved lists.
+- **BASELINE ONLY** means at least one rule failed the smaller test and the driver skipped the larger one. The viewer shows the range actually tested. For example, with a small cutoff of 512, a requested cutoff of 4,096 and early rejection enabled, 3729 A fails at 504. The panel shows seeds 2 through 511. A small test with only unresolved starts and passes still proceeds to the larger range.
+
 After loading the package, use `OrbitExportViewer[]` to open the same controls or read an export directly.
 
 ~~~wl
@@ -93,6 +98,7 @@ If[FailureQ[record], record, OrbitComparisonView[record["Comparison"]]]
 ~~~wl
 {record["Index"], record["Baseline"]["outcome"], record["Hit"]}
 record["Manifest"]["budgets"]
+Lookup[record["Comparison"], {"Cutoff", "BaselineOnly", "EvidenceLimit"}]
 OrbitAnalysisView[record["Comparison"]["Focus"]["Child"]]
 ~~~
 
@@ -182,6 +188,6 @@ kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
 
 [GitHub Actions](../../.github/workflows/orbit-lab.yml) runs [test-analysis.wls](test-analysis.wls) under Mathics3 in an isolated job. It loads the actual `validAnalysis` definition from the package and tries all three answers against each report, including inconsistent reports that should accept none. Mathics3 is only a CI dependency. The native Wolfram checks below cover the notebook interface, Python bridge and rendering.
 
-The default tests evaluate the standalone cells in order, substituting this directory for `NotebookDirectory[]`. They exercise the six examples, exact large integers, chart construction, shared bit windows, missing states, invalid reports and jump buttons. They open the bundled pair offline and check that inconsistent exports are rejected. Add `--driver` to evaluate the Python check cell and saved button actions, compare all 97 states of each example with Wolfram, and check the four stop reasons, five historical pairs and three shift rules.
+The default tests evaluate the standalone cells in order, substituting this directory for `NotebookDirectory[]`. They exercise the six examples, exact large integers, chart construction, shared bit windows, missing states, invalid reports and jump buttons. They open the bundled pair offline and check that inconsistent exports are rejected. Add `--driver` to evaluate the Python check cell and saved button actions, compare all 97 states of each example with Wolfram, and check the four stop reasons, five historical pairs and three shift rules. These tests also open compact and baseline-only exports after removing their temporary databases.
 
 The optional front-end pass renders the initial explorer, the offline viewer and, with `--driver`, the analysis and comparison reports. Add `--preview` to write the explorer and comparison images or `--export-preview` to write the offline viewer image. The tests do not drive live clicks or system dialogs. On a configured WolframScript installation, `wolframscript -file test.wls` also runs the kernel checks.

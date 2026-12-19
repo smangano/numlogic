@@ -1,6 +1,8 @@
 """One local SQLite database per run. Only a full batch advances its cursor."""
 
+import os
 import sqlite3
+import tempfile
 from contextlib import closing, contextmanager
 from pathlib import Path
 
@@ -9,7 +11,7 @@ from .manifest import EXPORT_FORMAT, RunPlan, _counter, digest, read_json, runti
 from .reports import analysis_report, exact_json
 from .rules import Rule
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 @contextmanager
@@ -33,28 +35,40 @@ def _initialize(db, manifest):
             id INTEGER PRIMARY KEY CHECK(id=1), manifest TEXT NOT NULL, sha256 TEXT NOT NULL,
             next_index INTEGER NOT NULL CHECK(next_index >= 0),
             status TEXT NOT NULL CHECK(status IN ('running','paused','failed','complete')),
-            error TEXT)""")
+            error TEXT, runtime_changes TEXT NOT NULL DEFAULT '[]')""")
         db.execute("""CREATE TABLE proposals (
             position INTEGER PRIMARY KEY CHECK(position >= 0),
             pair_id TEXT NOT NULL, family_id TEXT NOT NULL,
             eligibility TEXT NOT NULL CHECK(eligibility IN ('eligible','rejected','unchecked','unresolved')),
-            outcome TEXT NOT NULL CHECK(outcome IN ('one_pass','both_pass','both_fail','inconclusive')),
+            outcome TEXT NOT NULL CHECK(outcome IN ('one_pass','both_pass','both_fail','inconclusive','not_tested')),
             hit INTEGER CHECK(hit IN (0,1)), report TEXT NOT NULL, sha256 TEXT NOT NULL)""")
         db.execute("CREATE INDEX results ON proposals(eligibility, outcome, hit)")
-        db.execute("INSERT INTO run VALUES(1, ?, ?, 0, 'running', NULL)",
+        db.execute("INSERT INTO run VALUES(1, ?, ?, 0, 'running', NULL, '[]')",
                    (exact_json(manifest, compact=True), digest(manifest)))
+
+
+def _run_digest(manifest, changes):
+    # Before the first transition this also matches the schema 1 checksum.
+    return digest([manifest, changes]) if changes else digest(manifest)
 
 
 def _read(db, *, check_positions=True):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    if version != SCHEMA_VERSION:
+    if version == 0:
+        raise ValueError("uninitialized run (schema 0). Check the path and start a new run at a fresh filename.")
+    if version not in (1, SCHEMA_VERSION):
         raise ValueError(f"unsupported run schema {version}, expected {SCHEMA_VERSION}")
     row = db.execute("SELECT * FROM run WHERE id=1").fetchone()
     if row is None:
         raise ValueError("missing run checkpoint")
     manifest = read_json(row["manifest"])
-    if digest(manifest) != row["sha256"]:
-        raise ValueError("stored manifest checksum mismatch")
+    changes = []
+    if version == SCHEMA_VERSION:
+        if "runtime_changes" not in row.keys() or not isinstance(row["runtime_changes"], str):
+            raise ValueError("missing or invalid runtime history")
+        changes = read_json(row["runtime_changes"])
+    if not isinstance(changes, list) or _run_digest(manifest, changes) != row["sha256"]:
+        raise ValueError("stored manifest or runtime history checksum mismatch")
     plan = RunPlan.from_manifest(manifest)
     cursor = row["next_index"]
     if (cursor > plan.count or (cursor < plan.count and cursor % plan.batch_size) or
@@ -64,7 +78,20 @@ def _read(db, *, check_positions=True):
         n, end = db.execute("SELECT count(*), max(position) FROM proposals").fetchone()
         if n != cursor or (n and end != cursor - 1):
             raise ValueError("proposal positions disagree with checkpoint")
-    return row, manifest, plan
+    previous = -1
+    for change in changes:
+        if (not isinstance(change, dict) or set(change) != {"start_index", "code", "interpreter"} or
+                type(change["start_index"]) is not int or not previous < change["start_index"] < cursor or
+                change["start_index"] % plan.batch_size):
+            raise ValueError("invalid runtime transition")
+        previous = change["start_index"]
+        RunPlan.from_manifest(_with_runtime(manifest, change))
+    return row, manifest, plan, changes
+
+
+def _with_runtime(manifest, origin):
+    """An export retains the runtime that actually evaluated its proposal."""
+    return {**manifest, "code": origin["code"], "interpreter": origin["interpreter"]}
 
 
 def _eligibility(baseline):
@@ -76,15 +103,18 @@ def _eligibility(baseline):
 
 
 def _summary(db):
-    row, manifest, _ = _read(db)
+    row, manifest, plan, changes = _read(db)
     counts = dict(proposals=row["next_index"], eligible=0, rejected=0, unresolved=0,
                   unchecked=0, hits=0, outcomes=dict(both_pass=0, both_fail=0, one_pass=0, inconclusive=0))
+    if plan.stop_on_reject:
+        counts["outcomes"]["not_tested"] = 0
     for category, outcome, n, hits in db.execute("""
             SELECT eligibility, outcome, count(*), sum(hit) FROM proposals GROUP BY eligibility, outcome"""):
         counts[category] += n
         counts["outcomes"][outcome] += n
         counts["hits"] += hits or 0
-    return {"format": "orbit-lab.run.v1", "schema_version": SCHEMA_VERSION, "manifest": manifest,
+    return {"format": "orbit-lab.run.v1", "schema_version": db.execute("PRAGMA user_version").fetchone()[0],
+            "manifest": manifest, "runtime_changes": changes,
             "status": row["status"], "error": row["error"], "next_index": row["next_index"],
             "counts": counts}
 
@@ -114,7 +144,18 @@ def _insert(db, manifest, index, report):
                (index, *_projection(report), exact_json(report, compact=True), checksum))
 
 
-def _advance(db, manifest, plan, start, max_batches):
+def _record_runtime_changes(db, changes):
+    # V1 plans never skip a range, so their existing outcome constraint
+    # remains valid after the history column is added.
+    if db.execute("PRAGMA user_version").fetchone()[0] == 1:
+        db.execute("ALTER TABLE run ADD COLUMN runtime_changes TEXT NOT NULL DEFAULT '[]'")
+        db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+    original = read_json(db.execute("SELECT manifest FROM run WHERE id=1").fetchone()[0])
+    db.execute("UPDATE run SET runtime_changes=?, sha256=? WHERE id=1",
+               (exact_json(changes, compact=True), _run_digest(original, changes)))
+
+
+def _advance(db, manifest, plan, start, max_batches, *, new_history=None):
     stop = plan.count if max_batches is None else min(plan.count, start + max_batches * plan.batch_size)
     with db:
         db.execute("UPDATE run SET status='running', error=NULL WHERE id=1")
@@ -124,6 +165,9 @@ def _advance(db, manifest, plan, start, max_batches):
             status = "complete" if end == plan.count else "paused" if end == stop else "running"
             with db:
                 db.execute("BEGIN IMMEDIATE")
+                if first == start and new_history is not None:
+                    # A failed first batch must not change the required runtime.
+                    _record_runtime_changes(db, new_history)
                 for index in range(first, end):
                     _insert(db, manifest, index, plan.evaluate(index))
                 db.execute("UPDATE run SET next_index=?, status=? WHERE id=1", (end, status))
@@ -143,41 +187,67 @@ def start_run(path, plan: RunPlan, *, max_batches=None):
     if max_batches is not None:
         _counter(max_batches, "max_batches", 1)
     manifest = plan.manifest()
-    Path(path).touch(exist_ok=False)
+    # Publish a closed, initialized database in one no-clobber filesystem
+    # operation. A crash before publication cannot strand an empty target.
+    path = Path(path)
+    with tempfile.TemporaryDirectory(dir=path.parent, prefix=".orbitlab-") as folder:
+        pending = Path(folder) / "new.sqlite"
+        pending.touch()
+        with _connect(pending) as db:
+            _initialize(db, manifest)
+        os.link(pending, path)
     with _connect(path) as db:
-        _initialize(db, manifest)
         return _advance(db, manifest, plan, 0, max_batches)
 
 
-def resume_run(path, *, max_batches=None, **expected):
+def resume_run(path, *, max_batches=None, allow_runtime_change=False, **expected):
     """Use the saved plan. Optional RunPlan fields are assertions, never overrides."""
     if max_batches is not None:
         _counter(max_batches, "max_batches", 1)
+    if type(allow_runtime_change) is not bool:
+        raise ValueError("allow_runtime_change must be a boolean")
     with _connect(path) as db:
-        row, manifest, plan = _read(db)
+        row, manifest, plan, changes = _read(db)
         for key, value in expected.items():
             if (key not in vars(plan) or type(value) is not type(getattr(plan, key))
                     or value != getattr(plan, key)):
                 field = "source rules or generator configuration" if key == "source" else key
                 raise ValueError(f"incompatible {field} for the saved run")
+        if changes:
+            manifest = _with_runtime(manifest, changes[-1])
         current = runtime()
-        if manifest["code"]["source_sha256"] != current["code"]["source_sha256"]:
-            raise ValueError("incompatible driver source, restore the original Orbit Lab code")
-        if manifest["interpreter"] != current["interpreter"]:
-            raise ValueError(f"incompatible interpreter, use {manifest['interpreter']}")
+        code_changed = manifest["code"]["source_sha256"] != current["code"]["source_sha256"]
+        changed = code_changed or manifest["interpreter"] != current["interpreter"]
+        if changed and not allow_runtime_change:
+            reason = "driver source" if code_changed else "interpreter"
+            raise ValueError(f"incompatible {reason}. Restore the last runtime or use --allow-runtime-change")
         if row["status"] == "complete":
             return _summary(db)
-        return _advance(db, manifest, plan, row["next_index"], max_batches)
+        start = row["next_index"]
+        if changed:
+            if start:
+                # A cheap compatibility check, not a guarantee about future draws.
+                previous = start - 1
+                checksum = db.execute("SELECT sha256 FROM proposals WHERE position=?", (previous,)).fetchone()[0]
+                if digest(_envelope(manifest, previous, plan.evaluate(previous))) != checksum:
+                    raise ValueError("changed runtime cannot reproduce the last committed proposal")
+            changes.append({"start_index": start, **current})
+            manifest = _with_runtime(manifest, current)
+        return _advance(db, manifest, plan, start, max_batches, new_history=changes if changed else None)
 
 
 def export_pair(path, index):
     """Restore just two prefixes and check them against the original full report."""
     _counter(index, "index")
     with _connect(path, readonly=True) as db:
-        checkpoint, manifest, plan = _read(db, check_positions=False)
+        checkpoint, manifest, plan, changes = _read(db, check_positions=False)
         if index >= checkpoint["next_index"]:
             raise ValueError("proposal index has not been committed")
         row = db.execute("SELECT * FROM proposals WHERE position=?", (index,)).fetchone()
+        for change in reversed(changes):
+            if index >= change["start_index"]:
+                manifest = _with_runtime(manifest, change)
+                break
     if row is None:
         raise ValueError("missing proposal below the run checkpoint")
     try:

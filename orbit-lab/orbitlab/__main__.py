@@ -58,7 +58,8 @@ def _compare(args):
         parent, child = (Rule.from_json(path.read_text(encoding="utf-8")) for path in args.rules)
     report = compare(parent, child, args.cutoff, args.deadline, small_cutoff=args.small_cutoff,
                      horizon=args.horizon, max_bits=args.max_bits, max_steps=args.max_steps,
-                     focus_seed=args.focus_seed, evidence_limit=args.evidence_limit)
+                     focus_seed=args.focus_seed, evidence_limit=args.evidence_limit,
+                     stop_on_reject=args.stop_on_reject)
     if args.generate is not None:
         report["generator"] = {"config": config.to_dict(), "index": index}
     return report
@@ -78,6 +79,13 @@ def _run_commands(commands):
         cmd.add_argument("--max-batches", type=_counter, help="pause after this many additional batches")
         cmd.add_argument("--cutoff", type=_counter, required=new, help="exclusive upper seed bound")
         cmd.add_argument("--small-cutoff", type=_counter, help="smaller cutoff for hit eligibility")
+        cmd.add_argument("--stop-on-reject", action=argparse.BooleanOptionalAction, default=None,
+                         help="skip the large test on a definite small-range failure")
+        cmd.add_argument("--evidence-limit", type=_counter, metavar="N",
+                         help="retain the first N misses and N unknowns per rule (default: all)")
+        if not new:
+            cmd.add_argument("--allow-runtime-change", action="store_true",
+                             help="record a changed interpreter or driver for subsequent proposals")
         cmd.add_argument("--deadline", type=_counter, required=new, help="inclusive descent deadline")
         cmd.add_argument("--horizon", type=_counter, help="last observed tick (default: deadline)")
         cmd.add_argument("--focus-seed", type=_counter, help="record this focus for all proposals")
@@ -154,6 +162,8 @@ def main():
     comparison.add_argument("--index", type=_counter, help="zero-based generated pair index (default: 0)")
     comparison.add_argument("--cutoff", type=_counter, required=True, help="test all seeds 2 <= x < cutoff")
     comparison.add_argument("--small-cutoff", type=_counter, help="also check eligibility on this smaller range")
+    comparison.add_argument("--stop-on-reject", action="store_true",
+                            help="skip the large test on a definite small-range failure")
     comparison.add_argument("--focus-seed", type=_counter, help="include both observed traces from this seed")
     comparison.add_argument("--max-steps", type=_counter, default=65_536,
                             help="maximum allowed horizon, checked before the sweep (default: %(default)s)")

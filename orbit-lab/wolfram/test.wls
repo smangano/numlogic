@@ -152,6 +152,43 @@ check[AllTrue[{{Key["format"]} -> "unknown", {Key["sha256"]} -> "invalid", {Key[
   FailureQ[ImportOrbitExport[FileNameJoin[{here, "missing-export.json"}]]],
   "Reject inconsistent exports, missing files and single traces"];
 If[MemberQ[args, "--driver"],
+  (* Create real exports in isolation, then remove the databases before decoding. *)
+  exported[id_, options___] := Module[{folder = CreateDirectory[], db, cmd, run, saved},
+    db = FileNameJoin[{folder, "test.sqlite"}];
+    cmd[args___] := RunProcess[{"python3", "-B", "-m", "orbitlab", args}, All,
+      ProcessDirectory -> DirectoryName[here]];
+    run = cmd["run", db, Sequence @@ OrbitLab`Private`pairFiles[id], options];
+    saved = If[run["ExitCode"] === 0, cmd["export", db, "--index", "0"], run];
+    DeleteDirectory[folder, DeleteContents -> True];
+    If[saved["ExitCode"] =!= 0, Print[saved["StandardError"]]; Exit[1]];
+    ImportString[saved["StandardOutput"], "RawJSON"]];
+  compact = exported["16813", "--cutoff", "4096", "--small-cutoff", "256", "--deadline", "64",
+    "--horizon", "96", "--focus-seed", "4015", "--evidence-limit", "1"];
+  compactView = OrbitLab`Private`decodeExport[compact]["Comparison"];
+  check[compactView["EvidenceLimit"] === 1 && compactView["Parent"]["miss_count"] === 4 &&
+    First[compactView["Parent"]["misses"]]["seed"] === "4009" && compactView["Seed"] === 4015 &&
+    compactView["Focus"]["Parent"]["Ticks"] === 78 &&
+    !FreeQ[OrbitComparisonView[compactView], "Evidence limit per list   1     /     counts include every tested seed"],
+    "Compact export preserves a focused miss outside the retained list"];
+  stopped = exported["3729", "--cutoff", "4096", "--small-cutoff", "512", "--deadline", "32",
+    "--stop-on-reject", "--evidence-limit", "1"];
+  rejected = OrbitLab`Private`decodeExport[stopped];
+  rejectedPanel = OrbitLab`Private`exportPanel[rejected];
+  check[rejected["Comparison"]["BaselineOnly"] === True && rejected["Comparison"]["Cutoff"] === 512 &&
+    rejected["Manifest"]["budgets"]["cutoff"] === 4096 && rejected["Hit"] === False &&
+    !FreeQ[rejectedPanel, "BASELINE ONLY"] && !FreeQ[rejectedPanel, "Larger test skipped"],
+    "Early rejection shows only the measured range and labels the skipped test"];
+  unresolved = exported["3729", "--cutoff", "16", "--small-cutoff", "8", "--deadline", "32",
+    "--max-bits", "1", "--focus-seed", "3", "--stop-on-reject", "--evidence-limit", "1"];
+  u = OrbitLab`Private`decodeExport[unresolved]["Comparison"];
+  check[u["Outcome"] === "inconclusive" && u["BaselineOnly"] === False &&
+    !FreeQ[OrbitComparisonView[u], "0 of 14 passed     /     14 unresolved"],
+    "Unresolved baseline continues the sweep and shows the full count for a capped list"];
+  check[AllTrue[{ReplacePart[stopped, {Key["manifest"], Key["budgets"], Key["stop_on_reject"]} -> False],
+      ReplacePart[stopped, {Key["comparison"], Key["outcome"]} -> "one_pass"],
+      ReplacePart[compact, {Key["manifest"], Key["budgets"], Key["evidence_limit"]} -> 2],
+      ReplacePart[compact, {Key["comparison"], Key["parent"], Key["misses"]} -> {}]},
+      FailureQ[OrbitLab`Private`decodeExport[#]] &], "Reject inconsistent early-stop or capped evidence"];
   check[(evaluateCell /@ Cases[inputs, {s_, True} :> s]) === {True} && driverTrace === trace,
     "Python notebook cell agrees with all 97 saved states"];
   check[buttonRuns[book] === {trace}, "Saved Run Python button reproduces the trace"];

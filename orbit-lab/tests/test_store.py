@@ -121,6 +121,100 @@ start_run(sys.argv[1], RunPlan(source, 8, 512, 5, batch_size=4))
                 resume_run(self.path, **{key: value})
         self.assertEqual(inspect_run(self.path), original)
 
+    def test_runtime_change_is_explicit_and_provenance_is_per_proposal(self):
+        start = start_run(self.path, self.plan, max_batches=1)
+        original = export_pair(self.path, 0)
+        replacement = runtime()
+        replacement["interpreter"] = "Updated Python"
+        replacement["code"]["source_sha256"] = "a" * 64
+        with patch.object(store, "runtime", return_value=replacement):
+            with self.assertRaisesRegex(ValueError, "allow-runtime-change"):
+                resume_run(self.path)
+            with self.assertRaisesRegex(ValueError, "deadline"):
+                resume_run(self.path, deadline=42, allow_runtime_change=True)
+            self.assertEqual(inspect_run(self.path), start)
+            changed = resume_run(self.path, max_batches=1, allow_runtime_change=True)
+            self.assertEqual(changed["runtime_changes"], [{"start_index": 2, **replacement}])
+            self.assertEqual(changed["manifest"], start["manifest"])
+            self.assertEqual(resume_run(self.path, max_batches=1)["next_index"], 6)
+        with self.assertRaisesRegex(ValueError, "incompatible"):
+            resume_run(self.path)
+        final = resume_run(self.path, allow_runtime_change=True)
+        self.assertEqual([change["start_index"] for change in final["runtime_changes"]], [2, 6])
+        self.assertEqual(export_pair(self.path, 0), original)
+        for i in range(self.plan.count):
+            doc = export_pair(self.path, i)
+            expected = replacement if 2 <= i < 6 else start["manifest"]
+            for field in ("interpreter", "code"):
+                self.assertEqual(doc["manifest"][field], expected[field])
+            self.assertTrue(replay_export(doc)["verified"])
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("UPDATE run SET runtime_changes='[]'")
+        with self.assertRaisesRegex(ValueError, "runtime history checksum"):
+            resume_run(self.path)
+
+    def test_new_runtime_must_replay_previous_proposal_and_commit_a_batch(self):
+        original = start_run(self.path, self.plan, max_batches=1)
+        changed = {**runtime(), "interpreter": "Another Python"}
+        with patch.object(store, "runtime", return_value=changed):
+            with patch.object(RunPlan, "evaluate", return_value={}):
+                with self.assertRaisesRegex(ValueError, "last committed"):
+                    resume_run(self.path, allow_runtime_change=True)
+            self.assertEqual(inspect_run(self.path), original)
+            with patch.object(store, "_insert", side_effect=RuntimeError("interrupted")):
+                with self.assertRaisesRegex(RuntimeError, "interrupted"):
+                    resume_run(self.path, allow_runtime_change=True)
+        failed = inspect_run(self.path)
+        self.assertEqual((failed["next_index"], failed["runtime_changes"]), (2, []))
+        self.assertEqual(resume_run(self.path)["status"], "complete")
+
+    def test_database_publication_never_replaces_an_existing_file(self):
+        with patch.object(store, "_initialize", side_effect=RuntimeError("initialization failed")):
+            with self.assertRaisesRegex(RuntimeError, "initialization failed"):
+                start_run(self.path, self.plan)
+        self.assertFalse(self.path.exists())
+        initialize = store._initialize
+
+        def create_competing_target(db, manifest):
+            initialize(db, manifest)
+            self.path.write_bytes(b"existing contents")
+
+        with patch.object(store, "_initialize", create_competing_target), self.assertRaises(FileExistsError):
+            start_run(self.path, self.plan)
+        self.assertEqual(self.path.read_bytes(), b"existing contents")
+        self.assertEqual(list(self.path.parent.iterdir()), [self.path])
+        other = self.path.with_name("empty.sqlite")
+        other.touch()
+        with self.assertRaisesRegex(ValueError, "schema 0.*fresh filename"):
+            resume_run(other)
+
+    def test_legacy_database_upgrade_preserves_original_checksum_and_manifest(self):
+        # Recreate the v1 run row and old budget keys. The proposal layout is unchanged.
+        manifest = self.plan.manifest()
+        manifest["interpreter"] = "Earlier Python"
+        del manifest["budgets"]["evidence_limit"], manifest["budgets"]["stop_on_reject"]
+        with closing(sqlite3.connect(self.path)) as db, db:
+            store._initialize(db, manifest)
+            db.execute("PRAGMA user_version = 1")
+            db.execute("ALTER TABLE run RENAME TO new_run")
+            db.execute("""CREATE TABLE run AS
+                       SELECT id, manifest, sha256, next_index, status, error FROM new_run""")
+            db.execute("DROP TABLE new_run")
+            for i in range(2):
+                store._insert(db, manifest, i, self.plan.evaluate(i))
+            db.execute("UPDATE run SET next_index=2, status='paused'")
+        previous = export_pair(self.path, 1)
+        self.assertEqual(inspect_run(self.path)["schema_version"], 1)
+        with self.assertRaisesRegex(ValueError, "interpreter"):
+            resume_run(self.path)
+        self.assertEqual(inspect_run(self.path)["schema_version"], 1)
+        done = resume_run(self.path, allow_runtime_change=True)
+        self.assertEqual(done["schema_version"], 2)
+        self.assertEqual(done["manifest"], manifest)
+        self.assertEqual(done["runtime_changes"][0]["start_index"], 2)
+        self.assertEqual(export_pair(self.path, 1), previous)
+        self.assertTrue(replay_export(export_pair(self.path, 6))["verified"])
+
     def test_reject_bad_schema_or_incomplete_checkpoint(self):
         start_run(self.path, self.plan, max_batches=1)
         with closing(sqlite3.connect(self.path)) as db:

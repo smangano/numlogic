@@ -75,7 +75,8 @@ def _hit(baseline, outcome):
     return True
 
 
-def _check_sweep(cutoff, deadline, small_cutoff, horizon, max_bits, max_steps, focus_seed):
+def _check_sweep(cutoff, deadline, small_cutoff, horizon, max_bits, max_steps, focus_seed,
+                 evidence_limit=None, stop_on_reject=False):
     """Validate before evaluating a rule or creating a database."""
     if _natural(cutoff, "cutoff") < 3:
         raise ValueError("cutoff must include at least seed 2")
@@ -83,6 +84,15 @@ def _check_sweep(cutoff, deadline, small_cutoff, horizon, max_bits, max_steps, f
         raise ValueError("small cutoff must be at least 3 and smaller than cutoff")
     if focus_seed is not None and not 2 <= _natural(focus_seed, "focus_seed") < cutoff:
         raise ValueError("focus seed must be at least 2 and smaller than cutoff")
+    if evidence_limit is not None and _natural(evidence_limit, "evidence_limit") == 0:
+        raise ValueError("evidence_limit must be positive")
+    if type(stop_on_reject) is not bool:
+        raise ValueError("stop_on_reject must be a boolean")
+    if stop_on_reject:
+        if small_cutoff is None:
+            raise ValueError("--stop-on-reject requires a small cutoff")
+        if focus_seed is not None and focus_seed >= small_cutoff:
+            raise ValueError("focus seed must be below the small cutoff with --stop-on-reject")
     horizon = _validate_limits(deadline, horizon, max_bits, max_steps)
     if max_steps is not None and horizon > max_steps:
         raise ValueError("comparison horizon exceeds max_steps. Reduce the horizon or raise --max-steps.")
@@ -92,21 +102,23 @@ def _check_sweep(cutoff, deadline, small_cutoff, horizon, max_bits, max_steps, f
 def compare(parent: Rule, child: Rule, cutoff: int, deadline: int, *,
             small_cutoff: Optional[int] = None, horizon: Optional[int] = None,
             max_bits: int = DEFAULT_MAX_BITS, max_steps: Optional[int] = None,
-            focus_seed: Optional[int] = None, evidence_limit: Optional[int] = None) -> dict:
-    """Test every start. A supplied step limit must cover the entire horizon.
+            focus_seed: Optional[int] = None, evidence_limit: Optional[int] = None,
+            stop_on_reject: bool = False) -> dict:
+    """Test both rules. A supplied step limit must cover the entire horizon.
 
     A supplied small cutoff snapshots the same sweep, with the same budgets.
     The optional focus changes only which two exact prefixes accompany the report.
     A positive evidence_limit requests a summary with the first N misses and
-    first N unknowns per side. Counts and decisions still cover the entire range.
+    first N unknowns per side. With stop_on_reject, a definite failure at the
+    small cutoff skips the larger test. Counts always cover the reported cutoff.
     """
-    if evidence_limit is not None and _natural(evidence_limit, "evidence_limit") == 0:
-        raise ValueError("evidence_limit must be positive")
-    horizon = _check_sweep(cutoff, deadline, small_cutoff, horizon, max_bits, max_steps, focus_seed)
+    horizon = _check_sweep(cutoff, deadline, small_cutoff, horizon, max_bits, max_steps,
+                           focus_seed, evidence_limit, stop_on_reject)
 
     pair = describe_pair(parent, child)
     a, b = _Sweep(parent, evidence_limit), _Sweep(child, evidence_limit)
     baseline = None
+    stopped = False
     focus = None
     best = 0
     # The historical one-step check starts at zero. The descent test starts at
@@ -130,24 +142,27 @@ def compare(parent: Rule, child: Rule, cutoff: int, deadline: int, *,
                 first_different_input = str(seed)
         a.record(left)
         b.record(right)
-        if seed + 1 == small_cutoff:
-            baseline = {"cutoff": small_cutoff, "parent": a.status, "child": b.status,
-                        "outcome": _outcome(a.status, b.status)}
-
         # Prefer the earliest observed failure, then earliest unknown, then seed 2.
         answers = (left.answer, right.answer)
         priority = 3 if "no" in answers else 2 if "unknown" in answers else 1
         if seed == focus_seed or (focus_seed is None and priority > best):
             best = priority
             focus = (left, right)
+        if seed + 1 == small_cutoff:
+            baseline = {"cutoff": small_cutoff, "parent": a.status, "child": b.status,
+                        "outcome": _outcome(a.status, b.status)}
+            if stop_on_reject and "fail" in (a.status, b.status):
+                stopped = True
+                break
 
-    outcome = _outcome(a.status, b.status)
+    outcome = "not_tested" if stopped else _outcome(a.status, b.status)
+    report_format = "orbit-lab.comparison.v1" if evidence_limit is None else "orbit-lab.comparison-summary.v1"
     return {
-        "format": ("orbit-lab.comparison.v1" if evidence_limit is None
-                   else "orbit-lab.comparison-summary.v1"),
+        "format": "orbit-lab.baseline.v1" if stopped else report_format,
         "pair": pair, "evidence_limit": evidence_limit,
         "same_values_below": same_values_below, "first_different_input": first_different_input,
-        "cutoff": cutoff, "deadline": deadline, "horizon": horizon, "max_bits": max_bits,
+        "cutoff": small_cutoff if stopped else cutoff,
+        "deadline": deadline, "horizon": horizon, "max_bits": max_bits,
         "parent": a.summary(), "child": b.summary(), "outcome": outcome,
         "baseline": baseline, "hit": _hit(baseline, outcome),
         "focus": {"parent": analysis_report(parent.name, focus[0], include_trace=True),

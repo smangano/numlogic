@@ -73,6 +73,8 @@ class RunPlan:
     max_seeds: int = 65_536
     focus_seed: Optional[int] = None
     batch_size: int = 1
+    evidence_limit: Optional[int] = None
+    stop_on_reject: bool = False
 
     def __post_init__(self):
         _counter(self.count, "count", 1)
@@ -82,7 +84,7 @@ class RunPlan:
         horizon = _check_sweep(**self.comparison_args())
         object.__setattr__(self, "horizon", horizon)
         for key, value in self.comparison_args().items():
-            if value is not None:
+            if value is not None and key != "stop_on_reject":
                 _counter(value, key)
         if self.cutoff - 2 > self.max_seeds:
             raise ValueError("requested seed range exceeds max_seeds per rule")
@@ -94,7 +96,8 @@ class RunPlan:
 
     def comparison_args(self):
         return {key: getattr(self, key) for key in (
-            "cutoff", "small_cutoff", "deadline", "horizon", "max_bits", "max_steps", "focus_seed")}
+            "cutoff", "small_cutoff", "deadline", "horizon", "max_bits", "max_steps", "focus_seed",
+            "evidence_limit", "stop_on_reject")}
 
     def manifest(self, origin=None):
         if isinstance(self.source, GeneratorConfig):
@@ -145,6 +148,9 @@ class RunPlan:
             raise ValueError(f"invalid run manifest: {exc}") from exc
         expected = plan.manifest({"code": {"revision": revision, "source_sha256": sha},
                                   "interpreter": interpreter})
+        # Earlier v1 manifests always requested complete evidence and both ranges.
+        if "evidence_limit" not in data["budgets"] and "stop_on_reject" not in data["budgets"]:
+            del expected["budgets"]["evidence_limit"], expected["budgets"]["stop_on_reject"]
         if not _matches(expected, data):
             raise ValueError("inconsistent manifest fields, versions, streams or budgets")
         return plan
