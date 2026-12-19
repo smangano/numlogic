@@ -1,6 +1,6 @@
 # Orbit Lab in Wolfram Notebooks
 
-Open **[OrbitLab.nb](OrbitLab.nb)** in Wolfram Desktop or Mathematica. Keep [OrbitLab.wl](OrbitLab.wl) and [3729-a.trace.json](3729-a.trace.json) in the same folder. Choose **Evaluation → Evaluate Notebook**. The first explorer uses local Wolfram functions. The **Run a Python rule** section uses the driver in the parent directory.
+Open **[OrbitLab.nb](OrbitLab.nb)** in Wolfram Desktop or Mathematica. Keep [OrbitLab.wl](OrbitLab.wl) and [3729-a.trace.json](3729-a.trace.json) in the same folder. Choose **Evaluation → Evaluate Notebook**. The first explorer uses local Wolfram functions. **Run a Python rule** and **[Analyze a run](#analyze-a-run)** use the driver in the parent directory.
 
 ![Orbit explorer showing the moving six-bit block from 504](preview.png)
 
@@ -21,6 +21,29 @@ Keep the full `orbit-lab/` directory together. Select any of the six examples to
 The notebook defaults to at most **4,096 steps** and **8,192 bits per state**, including the seed. The notebook rejects an excessive step count or seed before starting Python. If a later state grows too large, the driver stops and the notebook displays a failure. These limits apply to the Python runner. They do not bound the time required to evaluate an arbitrary rule.
 
 The **Check Python against Wolfram** cell compares every state of a fresh 96-step run from 504 to the saved trace. A match returns `True`. Without Python, the check displays a failure and the local explorer and saved trace remain available.
+
+## Analyze a run
+
+Click **Analyze** with the defaults. Rule 5638 starts at 1,008. Does it fall strictly below 1,008 by tick 64, including that tick? **No.** The horizon of 96 allows a longer look. The first descent occurs at tick 86 and the run stops there.
+
+![The analysis panel shows the missed deadline at tick 64 and the first descent at tick 86](analysis-preview.png)
+
+- Click **Deadline 64** to see 16,470,176,169,984. Click **Descent 86** to see zero. The dashed line marks the deadline when the orange cursor is elsewhere. Moving the cursor leaves the answer unchanged.
+- Select **15043** and rerun. **Entry 0** and **Repeat 8** both show 1,466. The exact repeat certifies a cycle without descent even though the run stopped before tick 64.
+- Select **3729 A**, set **Bit limit** to 10 and rerun. **Cutoff 2** shows 2,016, the first state wider than 10 bits. The answer for tick 64 is **unknown**. Change **Deadline** to 1 or 2 and rerun. The same cutoff leaves a definite **no** because both ticks were observed.
+
+The horizon must be at least the deadline. An observed event can end the run early. The view only offers jumps to recorded ticks. **Save trace** exports the seed through the stopping state, including an over-budget value or repeated state. The [trace file](#trace-format) contains only the rule label and these states. Keep the analysis report separately if you need the deadline, limits or reason for stopping.
+
+Use `OrbitAnalyzer[]` in another notebook after loading the package. To keep the report for further calculations, evaluate
+
+~~~wl
+report = RunOrbitAnalysis["examples/5638.json", 1008, 64, "Horizon" -> 96];
+If[FailureQ[report], report, OrbitAnalysisView[report]]
+~~~
+
+`report["Answer"]` is `"yes"`, `"no"` or `"unknown"`. Inspect `report["StopReason"]`, `report["Ticks"]` and `report["Witness"]` for the event. The witness is `None` at a bit limit or horizon. A descent or repetition supplies `"Kind"`, `"Tick"` and `"Value"`. A repetition also supplies `"EntryTick"` and `"Period"`. `report["Trace"]` works with `OrbitFrame`, `OrbitView` and `ExportOrbitTrace`.
+
+`RunOrbitAnalysis` defaults the horizon to the deadline. Both it and `OrbitAnalyzer` accept `"PythonExecutable"`, `"MaxSteps"` and `"MaxBits"` with the same defaults as the trace runner. The panel lets you choose a smaller bit limit. An over-budget seed stops the analysis at tick zero. Invalid inputs and driver errors return a Wolfram `Failure`.
 
 ## Use the package in another notebook
 
@@ -103,4 +126,4 @@ kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
 "$kernel" -noinit -noprompt -script test.wls --frontend --preview
 ~~~
 
-The default tests evaluate the standalone cells in order, substituting this directory for `NotebookDirectory[]`. They exercise the six examples, invalid inputs, exact large integers and chart construction, including the zero in 3729 B. Add `--driver` to evaluate the Python check cell and the saved button action, compare all 97 states of each example with Wolfram, and check limits and failures. The optional front-end pass renders the initial explorer. It does not drive live clicks or system dialogs. On a configured WolframScript installation, `wolframscript -file test.wls` also runs the kernel checks.
+The default tests evaluate the standalone cells in order, substituting this directory for `NotebookDirectory[]`. They exercise the six examples, exact large integers, chart construction, invalid reports and jump buttons. Add `--driver` to evaluate the Python check cell and saved button actions, compare all 97 states of each example with Wolfram, and check the four stop reasons. The optional front-end pass renders the initial explorer and, with `--driver`, the analysis report. It does not drive live clicks or system dialogs. On a configured WolframScript installation, `wolframscript -file test.wls` also runs the kernel checks.

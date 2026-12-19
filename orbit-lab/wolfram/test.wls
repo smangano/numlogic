@@ -10,7 +10,7 @@ inputs = Cases[book, Cell[BoxData[s_String], "Input", opts___] :>
   {s, MemberQ[{opts}, CellTags -> "PythonDriver"]}, Infinity];
 evaluateCell[s_] := ToExpression[StringReplace[s, "NotebookDirectory[]" -> ToString[here, InputForm]]];
 results = Check[evaluateCell /@ Cases[inputs, {s_, False} :> s], $Failed];
-check[Head[book] === Notebook && ListQ[results] && Count[results, _DynamicModule] == 4 &&
+check[Head[book] === Notebook && ListQ[results] && Count[results, _DynamicModule] == 5 &&
   MemberQ[results, {504, 504 2^96, True}] && FreeQ[results, _Failure | $Failed],
   "Standalone notebook inputs in order"];
 
@@ -56,13 +56,39 @@ check[FailureQ[tooMany] && StringContainsQ[tooMany["MessageTemplate"], "MaxSteps
 check[AllTrue[{RunOrbitTrace["x", 1, 0, "MaxBits" -> 0],
   RunOrbitTrace["x", 1, 0, "MaxSteps" -> -1], RunOrbitTrace["x", 1, 0, "MaxBits" -> 1.5]},
   FailureQ], "Reject invalid trace limits"];
+
+(* Execute saved button actions at their initial settings without opening a dialog. *)
+buttonRuns[boxes_, name_:"Run Python"] := With[{title = ToString[name, InputForm]},
+  Flatten[Cases[boxes, DynamicModuleBox[locals_, body_, ___] :>
+    Module[locals, Cases[body, ButtonBox[title, ButtonFunction :> action_, ___] :>
+      action, Infinity]], {0, Infinity}]]];
+check[Head[ToBoxes[OrbitAnalyzer[]]] === DynamicModuleBox &&
+  AllTrue[{OrbitAnalyzer["MaxBits" -> 1.5], OrbitAnalyzer["MaxSteps" -> -1],
+    RunOrbitAnalysis["x", 1, -1], RunOrbitAnalysis["x", 1, 3, "Horizon" -> 2],
+    RunOrbitAnalysis["x", 1, 3, "MaxBits" -> 0]}, FailureQ] &&
+  MatchQ[buttonRuns[ToBoxes[OrbitAnalyzer["MaxSteps" -> 95]], "Analyze"], {_Failure}],
+  "Analysis controls and limit checks"];
+report = <|"Trace" -> OrbitTrace["Test", {1, 2, 3, 2}], "Deadline" -> 4, "Horizon" -> 5,
+  "MaxBits" -> 2, "Ticks" -> 3, "Answer" -> "no", "StopReason" -> "repetition",
+  "Witness" -> <|"Kind" -> "repetition", "Tick" -> 3, "Value" -> 2, "EntryTick" -> 1, "Period" -> 2|>|>;
+repeatBoxes = ToBoxes[OrbitAnalysisView[report]];
+check[buttonRuns[repeatBoxes, "Entry 1"] === {1} && buttonRuns[repeatBoxes, "Repeat 3"] === {3} &&
+  buttonRuns[repeatBoxes, "Deadline 4"] === {}, "Jump to nonzero entry and repeat, never to an unobserved tick"];
+check[AllTrue[{<|"Answer" -> "yes"|>, <|"Ticks" -> 4|>, <|"Trace" -> OrbitTrace["Test", {1, 2, 2, 2}]|>,
+    <|"Witness" -> Append[report["Witness"], "Period" -> 3]|>},
+  FailureQ[OrbitAnalysisView[Join[report, #]]] &], "Reject inconsistent reports"];
+raw = <|"format" -> "orbit-lab.analysis.v1", "rule" -> "Test", "seed" -> "1", "deadline" -> 1,
+  "horizon" -> 1, "max_bits" -> 8, "ticks" -> 1, "last_state" -> "0", "answer" -> "yes",
+  "stop_reason" -> "descent", "witness" -> <|"kind" -> "descent", "tick" -> 1, "value" -> "0"|>,
+  "trace" -> <|"format" -> "orbit-lab.trace.v1", "rule" -> "Test", "states" -> {"1", "0"}|>|>;
+decodeTest[data_] := OrbitLab`Private`decodeAnalysis[data, 1, 1, 1, 8];
+check[decodeTest[raw]["Answer"] === "yes" &&
+  AllTrue[{<|"format" -> "unknown"|>, <|"seed" -> "01"|>, <|"horizon" -> 2|>, <|"last_state" -> "1"|>,
+    <|"rule" -> "Other"|>, <|"witness" -> Null|>, <|"witness" -> Append[raw["witness"], "value" -> 0]|>},
+    FailureQ[decodeTest[Join[raw, #]]] &], "Check analysis schema, request and witness against the trace"];
 If[MemberQ[args, "--driver"],
   check[(evaluateCell /@ Cases[inputs, {s_, True} :> s]) === {True} && driverTrace === trace,
     "Python notebook cell agrees with all 97 saved states"];
-  (* Run the saved button action at its initial settings without opening a dialog. *)
-  buttonRuns[boxes_] := Flatten[Cases[boxes, DynamicModuleBox[locals_, body_, ___] :>
-    Module[locals, Cases[body, ButtonBox["\"Run Python\"", ButtonFunction :> action_, ___] :>
-      action, Infinity]], {0, Infinity}]];
   check[buttonRuns[book] === {trace}, "Saved Run Python button reproduces the trace"];
   check[MatchQ[buttonRuns[ToBoxes[OrbitRunner["MaxSteps" -> 95]]], {_Failure}] &&
     MatchQ[buttonRuns[ToBoxes[OrbitRunner["MaxBits" -> 9]]], {Failure["OrbitDriver", _]}],
@@ -77,6 +103,29 @@ If[MemberQ[args, "--driver"],
     "Inclusive step and state limits"];
   check[RunOrbitTrace["examples/shortcut.json", 2^257, 0]["States"] === {2^257},
     "Python exact seed with no updates"];
+  delayed = RunOrbitAnalysis["examples/5638.json", 1008, 64, "Horizon" -> 96];
+  check[buttonRuns[book, "Analyze"] === {delayed} && delayed["Answer"] === "no" &&
+    delayed["Trace"]["States"] === Take[ruleStates[5], 87] && delayed["Trace"]["States"][[65]] === 16470176169984 &&
+    delayed["Witness"] === <|"Kind" -> "descent", "Tick" -> 86, "Value" -> 0|>,
+    "Saved Analyze button reports both the tick-64 miss and the descent at 86"];
+  delayedBoxes = ToBoxes[OrbitAnalysisView[delayed]];
+  check[buttonRuns[delayedBoxes, "Deadline 64"] === {64} && buttonRuns[delayedBoxes, "Descent 86"] === {86},
+    "Jump between the deadline and delayed descent"];
+  repeated = RunOrbitAnalysis["examples/15043.json", 1466, 64];
+  check[repeated["Answer"] === "no" && repeated["Witness"]["Period"] === 8 &&
+    buttonRuns[ToBoxes[OrbitAnalysisView[repeated]], "Repeat 8"] === {8}, "Jump to cycle return"];
+  cutoff[d_] := RunOrbitAnalysis["examples/3729-a.json", 504, d, "Horizon" -> 96, "MaxBits" -> 10];
+  early = cutoff[64];
+  check[early["Answer"] === "unknown" && early["Trace"]["States"] === {504, 1008, 2016} &&
+    early["Witness"] === None && buttonRuns[ToBoxes[OrbitAnalysisView[early]], "Cutoff 2"] === {2} &&
+    cutoff[2]["Answer"] === "no" && cutoff[1]["Answer"] === "no",
+    "Cutoff before, at and after the deadline"];
+  initialCut = RunOrbitAnalysis["examples/shortcut.json", 2^257, 1, "MaxBits" -> 1];
+  check[initialCut["Answer"] === "unknown" && initialCut["Trace"]["States"] === {2^257} &&
+    buttonRuns[ToBoxes[OrbitAnalysisView[initialCut]], "Cutoff 0"] === {0}, "Exact over-budget seed"];
+  horizon = RunOrbitAnalysis["examples/shortcut.json", 3, 3];
+  check[horizon["Answer"] === "no" && buttonRuns[ToBoxes[OrbitAnalysisView[horizon]], "Horizon 3"] === {3} &&
+    RunOrbitAnalysis["examples/shortcut.json", 3, 4]["Answer"] === "yes", "Horizon versus inclusive descent"];
   tempRule = FileNameJoin[{CreateDirectory[], "a rule with spaces.json"}];
   Export[tempRule, <|"format" -> "orbit-lab.rule.v1", "name" -> "Double",
     "expr" -> {"shl", "x", 1}|>, "RawJSON"];
@@ -91,13 +140,19 @@ If[MemberQ[args, "--driver"],
     "Local trace still works without Python"]];
 (* A command-line front end has no dynamic link back to a notebook kernel.
    Resolve both display bodies at their initial settings before typesetting. *)
-initialPanel = OrbitExplorer[] //. {
+initialView[panel_] := panel //. {
   HoldPattern[DynamicModule[locals_, body_, ___]] :> With[locals, body],
   HoldPattern[Dynamic[expr_, TrackedSymbols :> _]] :> expr};
+initialPanel = initialView[OrbitExplorer[]];
 check[Count[ToBoxes[initialPanel], _GraphicsBox, Infinity] == 2, "Initial explorer state"];
 If[MemberQ[args, "--frontend"],
   picture = UsingFrontEnd[Rasterize[initialPanel, "Image", ImageResolution -> 96]];
   check[ImageQ[picture] && Min[ImageDimensions[picture]] > 500, "Front-end rendering"];
+  If[MemberQ[args, "--driver"],
+    analysisPanel = initialView[OrbitAnalysisView[delayed]];
+    analysisPicture = UsingFrontEnd[Rasterize[analysisPanel, "Image", ImageResolution -> 96]];
+    check[ImageQ[analysisPicture] && Min[ImageDimensions[analysisPicture]] > 500 &&
+      Count[ToBoxes[analysisPanel], _GraphicsBox, Infinity] == 2, "Front-end report rendering"]];
   If[failures == 0 && MemberQ[args, "--preview"],
     Export[FileNameJoin[{here, "preview.png"}], picture]]];
 Exit[Min[failures, 1]];
