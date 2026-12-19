@@ -8494,7 +8494,7 @@ The structured probe flags exactly one rule in 59 of 80 hits and falsely flags 2
 | Long-run fate of the failing rule | Pairs |
 |---|---:|
 | Passes the 12-bit test with deadline 1000: every failing start descends, by step 86 at the latest | 7: 212, 1421, 5638, 11182, 11592, 16813, 19061 |
-| Every failing start enters a cycle at or above itself (period 1 in seven, periods 8, 8, 9 and 14 otherwise), in one case except one start that descends | 12 |
+| Every failing start enters a cycle at or above itself (for the first witness: period 1 in eight, periods 8, 8, 9 and 14 in the other four), in one case except one start that descends | 12 |
 | Failing starts exceed $2^{4000}$ | 2: 3533, 3729 |
 
 - **Codex's nine include two deadline artifacts.** In pair 5638 the 1,008 witness that "neither descends nor repeats within 64" descends at step 86. All 364 failing starts of that rule descend, and the rule passes with deadline 1000. Pair 16813 also passes at 1000. A longer deadline leaves seven: five cycles and two escapes.
