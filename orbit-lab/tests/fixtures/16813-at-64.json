@@ -1,0 +1,13 @@
+{
+  "format": "orbit-lab.analysis.v1",
+  "rule": "Pair 16813 A",
+  "seed": "4009",
+  "deadline": 64,
+  "horizon": 96,
+  "max_bits": 8192,
+  "answer": "no",
+  "stop_reason": "descent",
+  "witness": {"kind": "descent", "tick": 78, "value": "1447"},
+  "ticks": 78,
+  "last_state": "1447"
+}

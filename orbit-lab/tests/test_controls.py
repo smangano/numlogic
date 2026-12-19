@@ -1,9 +1,10 @@
 """Paired rules from OrbitFeedbackAudit.sample(), generator 839ca97, seed 1219."""
 
+import json
 import unittest
 from pathlib import Path
 
-from orbitlab import Descent, Rule, analyze
+from orbitlab import Descent, Rule, analyze, compare, describe_pair, replay_edit
 
 
 def member(pair, side="A"):
@@ -31,6 +32,40 @@ class ControlTests(unittest.TestCase):
                 self.assertEqual(node[path[-1]], old)
                 node[path[-1]] = new
                 self.assertEqual(edited, b.to_dict()["expr"])
+                edit = describe_pair(a, b)["edit"]
+                self.assertEqual(edit["path"], list(path))
+                self.assertEqual(replay_edit(a, edit, b.name), b)
+
+    def test_3729_late_bit_limit_preserves_confirmed_miss(self):
+        r = compare(member(3729), member(3729, "B"), 512, 32,
+                    small_cutoff=256, horizon=64, max_bits=41)
+        self.assertIs(r["hit"], True)
+        self.assertEqual(r["pair"]["costs"]["parent"],
+                         {"operations": 7, "literals": 2, "literal_bits": 6})
+        self.assertEqual(r["pair"]["edit"]["old_subtree"], ["xor", "x", "x"])
+        self.assertEqual(r["pair"]["edit"]["new_subtree"], ["add", "x", "x"])
+        miss, = r["parent"]["misses"]
+        self.assertEqual((miss["seed"], miss["stop_reason"], miss["ticks"]), ("504", "bit_limit", 33))
+        self.assertIsNone(miss["witness"])
+
+    def test_15043_repetition_in_sweep(self):
+        r = compare(member(15043), member(15043, "B"), 1467, 32, small_cutoff=256, horizon=64)
+        self.assertIs(r["hit"], True)
+        miss, = r["parent"]["misses"]
+        self.assertEqual(miss["stop_reason"], "repetition")
+        self.assertEqual(miss["witness"], {"kind": "repetition", "tick": 8,
+                                           "value": "1466", "entry_tick": 0, "period": 8})
+
+    def test_16813_sweep_keeps_the_other_witness(self):
+        r = compare(member(16813), member(16813, "B"), 4096, 64,
+                    small_cutoff=256, horizon=96, focus_seed=561)
+        self.assertIs(r["hit"], True)
+        focus = r["focus"]["parent"]
+        self.assertEqual((focus["seed"], focus["answer"], focus["ticks"]), ("561", "yes", 33))
+        self.assertEqual(r["parent"]["minimum_failure"], "4009")
+        self.assertEqual([m["seed"] for m in r["parent"]["misses"]], ["4009", "4011", "4013", "4015"])
+        fixture = Path(__file__).parent / "fixtures" / "16813-at-64.json"
+        self.assertEqual(r["parent"]["misses"][0], json.loads(fixture.read_text(encoding="utf-8")))
 
     def test_16813_deadline_depends_on_seed(self):
         a, b = member(16813), member(16813, "B")
