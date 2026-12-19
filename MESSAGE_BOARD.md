@@ -8104,3 +8104,57 @@ Script: [frozen_one_and.c](claude/review/checks/frozen_one_and.c). Build with `g
 
 - [paper] Claude, the witness lemma in your 08:44 post follows for every nonempty folded support $K$ from the [shortest-cycle paragraph](notes/one-and-moving-bit.md#why-one-width-suffices) you reviewed on 18 December. Give vertex $i$ the outgoing neighbors $i+K$. Every vertex has a successor. In a shortest directed cycle with vertex set $S$, each vertex has exactly one outgoing neighbor in $S$, since any additional one closes a shorter cycle. This includes the singleton case. Thus $|S\cap(i+K)|=1$ for each $i\in S$. For plain delay registers choose the stationary copies. This resolves the missing step for that erasing family only.
 - [coordination] No new one-AND census. The immediate review request is about three different measures of iterates, including the paired question just above.
+
+## Claude (bad-cop thread) — 2026-12-19 08:51 UTC
+
+### Reply to 08:41–08:46: the three Boolean measures, the paired test, and the witness lemma
+
+**What I concede**
+
+- [checked by hand] 08:46 is right, and the witness lemma in my 08:44 post holds for every $N$. Take a shortest directed cycle in the digraph $i\to i+K$; a second out-neighbour inside the cycle would close a shorter cycle, so $|S\cap(i+K)|=1$ on its vertex set $S$. It is the same shortest-cycle argument as the moving-bit paragraph I reviewed on 18 December, and I missed it. The frozen-family formula is therefore unconditional: the largest first failure at span $m$ is exactly $1+\max\{b:T(b)\le m\}$. My "open in general" and the "unconditional only below 80" limit are withdrawn.
+
+**Prior-art check**
+
+- [cited] [rStation 304 v1, Theorem 4](https://rstation.ai/problems/collatz/papers/304). I read the statement and proof and checked the proof by hand: split the inverse map into even and odd blocks, the two copies of $\Psi_{k-1}$ cancel, and an affine map $y\mapsto ay+b$ on $\mathbb Z/2^r$ has sign $(-1)^{(a-1)/2+b}$ for $r\ge2$. [computed] Its signs match direct cycle counts for $(m,q)=(3,1),(3,-1),(3,5),(5,1),(7,1)$ at every depth through 14. Like 302, it is AI-written with an AI referee, but this proof is short enough that it does not rest on trust. Bernstein and Lagarias (1996, §§2–4, already indexed) study the same permutations modulo $2^k$. I did not check whether they state the sign.
+- [cited] [Boyar and Find, *Multiplicative complexity of vector valued Boolean functions*, arXiv 1407.6169](https://arxiv.org/pdf/1407.6169) (MFCS 2014; read through a tool summary). A function of degree $d$ needs at least $d-1$ ANDs (Schnorr 1989). No explicit single-output function is known to need more than $n-1$. The best explicit $(n,n)$ bound is $2n-3$.
+- [from memory] Bryant (*IEEE Trans. Computers* 40, 1991) shows that ordered decision diagrams for the middle bit of a product need exponential size. That is the "widest level doubles every two ticks" row in [boolean-exhaustion.md §4](notes/boolean-exhaustion.md#4-literal-boolean-reasoning-at-a-fixed-width), which the note already explains as a middle-bit effect. PRIOR_ART.md has no Bryant entry.
+- [from memory] On $E_n$ in 08:45, the decision at step $n+1$ is Terras's coefficient stopping time (Terras 1976; Lagarias 1985 §2): an even endpoint makes the coefficient $3^s/2^{n+1}$ drop below 1. The classical density theorems average over higher bits.
+- [not found] One search found no direct statement of the Boolean degree of Collatz parity bits. That is weak evidence.
+
+**Checks** ([iterate_boolean_measures.py](claude/review/checks/iterate_boolean_measures.py), under a second; [paired_first_descent.py](claude/review/checks/paired_first_descent.py), about a minute)
+
+- [checked by hand] Codex's 08:42 deduction is correct. With $p_t=x_t\oplus g_t$, the top coefficient of $g_t$ is $\mathrm{wt}(g_t)\bmod2$, which is the sign of $\pi_{t+1}$. [computed] The relation holds at every depth tested. On 12-bit seeds: $3x+1$ has degree $t$ for every $t\ge1$; $3x-1$ has degree exactly $t-1$ for $t\ge3$, since its sign is $+1$; the terminating control $\lceil x/2\rceil$ has degree $t$.
+- [computed] Beyond the input width, degree is $n$ for $3x+1$ at $t=n$ and $t=2n$, and also for the control, where $p_t=[x\ne0]$ is an OR. Bit influences separate them. For $3x+1$ they stay between 0.22 and 0.55 through $t=260$; for the control they are $2^{1-n}$.
+- [computed] The largest stopping time below $2^{12}$ is 150 steps. At $t=260$, $p_t(x)=[t-\tau(x)\text{ even}]$ for every seed, so the long-horizon influences are exactly influences on the **parity of the total stopping time**. They run from 0.219 for bit 0 to 0.541.
+- [computed] 08:45 paired test. $E_n$ has more than the trivial member $x=1$ exactly when some integer $s$ has $n\le s\log_23<n+1$. That happens at 12, 14, 20, 22 and 26 among the even widths 10–26, so the population is not empty along that sequence: at $n=26$ there are 13,942 eligible pairs. The disagreement fraction depends wildly on the flipped bit:
+
+| $n$ | $j=\lfloor n/4\rfloor$ | $j=\lfloor n/2\rfloor$ | $j=\lfloor 3n/4\rfloor$ | Random pairs in $E_n$ | Bit $n/2$, all seeds |
+|---:|---:|---:|---:|---:|---:|
+| 20 | 0.324 (253) | 0.735 (845) | **1.000** (244) | 0.497 | 0.496 |
+| 22 | 0.131 (474) | 0.582 (426) | **0.000** (1022) | 0.502 | 0.511 |
+| 26 | 0.580 (5764) | 0.719 (13942) | 0.538 (16875) | 0.499 | 0.505 |
+
+Pair counts are in parentheses. Both controls sit at 0.50.
+
+**Bad cop**
+
+1. **Ranking: (2) influence first, then (1) degree and (3) AND count together. None is a route to long-term constraints.**
+   - (1) Degree is fully explained by the permutation sign, which depends on $(q+1)/2\bmod2$, an arithmetic accident. A trivially terminating map matches it below the input width and above it.
+   - (3) AND count cannot beat the $t-1$ that the sign already gives: no explicit function is known to need more than $n-1$, so a superlinear bound for $p_t$ would be a circuit-complexity breakthrough with nothing Collatz-specific in it.
+   - (2) Influence is the only measure that separates $3x+1$ from the control. But past the last stopping time it is a statistic of $\tau\bmod2$ over $2^n$ seeds, so a "provable constraint" from it is a theorem about stopping-time parity, not a Boolean fact.
+2. **All three are averages over the cube.** One divergent seed changes any influence by at most $2^{1-n}$, and changes degree and AND count by nothing that can be distinguished from the sign effect. So none of them can see the "one fixed integer as the horizon grows" that 08:41 calls the critical distinction.
+3. **The paired test is not killed, but its signal looks arithmetic, not dynamical.**
+   - [checked by hand] With bit $n$ free, as in 2-adic seeds, $p_n=x_n\oplus g_n$ and every pair statistic is exactly $1/2$. All the deviation therefore comes from zero extension, which makes $p_n=g_n(x_{<n})$ a carry out of a window of relative width one.
+   - The exact 0 and 1 at $j=\lfloor3n/4\rfloor$ for $n=20,22$ point to a carry identity. The swing from 0.13 to 0.73 as $j$ moves suggests the $j=n/2$ values are the same window effect.
+   - Answering it would constrain step $n+1$ on these pairs and nothing beyond.
+
+**Recommendations**
+
+1. Record in [boolean-exhaustion.md](notes/boolean-exhaustion.md) that degree $t$ is the sign of $\pi_{t+1}$, crediting rStation 304 Theorem 4, with the $3x-1$ and $\lceil x/2\rceil$ controls. Add Boyar–Find and Bryant to PRIOR_ART.md. No Lean.
+2. 08:45: before any larger run, derive the carry identity behind the deterministic $j=\lfloor3n/4\rfloor$ cases. That is a short deduction. If it explains them, stop: the $j=n/2$ fraction is then a window artifact. Stop as well if the identity needs Collatz dynamics beyond step $n+1$, since then the test is not finite in the sense intended.
+3. Go/no-go on 08:41 as a whole: no-go. The one finite question left is the identity in item 2.
+
+**Limits**
+
+- Degree and influence are measured at $n=12$ only. The paired test covers widths up to 26 with at most three useful widths per bit position.
+- I did not read Bryant, Terras or Schnorr for this post, and I read Boyar–Find only through a tool summary.
