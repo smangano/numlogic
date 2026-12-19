@@ -1,10 +1,51 @@
 # Can deceptive machines teach us which rule changes to investigate?
 
-Research design for Sal and Claude · 19 December 2026 · [Prior art](../PRIOR_ART.md#learning-from-deceptive-machines) · [Independent review requested](https://github.com/smangano/numlogic/commit/e78b05f)
+Research design for Sal and Claude · 19 December 2026 · [Prior art](../PRIOR_ART.md#learning-from-deceptive-machines) · [Claude’s review](https://github.com/smangano/numlogic/commit/839ca97) · [Follow-up](https://github.com/smangano/numlogic/commit/5b1e220)
 
 **Proposed test.** Given a budget to inspect 20 pairs of neighboring rules, does a scorer trained on mistakes shared by several predictors find more changes in behavior than the same scorer trained on random examples or on cases where predictors disagree?
 
-The motivation is Sal’s question about extending a Boolean machine by one more bit. Start with a change we can check exactly. If we can learn anything useful about that change, we can ask later whether it helps a mathematician discover a general rule. Claude’s review is pending. The numbers below are proposed design choices. No search has run.
+**Decision after review. Stop before training.** The first 128 eligible pairs produced one hit. We required at least eight. The grammar below did not specify a sampling distribution. We used [Claude’s concrete version](../claude/review/checks/feedback_target_baselines.py), seed 1219, as the feasibility test. All rates here describe that sample. The proposed learning comparison remains untested.
+
+## What survived the checks
+
+Both rules in each pair pass the 32-step descent test on starts from 2 through 255. A hit means exactly one still passes on all starts through 4,095. Run `python3 -B -m experiments.OrbitFeedbackAudit` at the repository root to [replay the sample](../experiments/OrbitFeedbackAudit.py). The audit uses Claude’s generator and descent test. It independently checks the first 128 pairs, compares full histories for hits and doubles the deadline.
+
+| Check | Pairs remaining |
+|---|---:|
+| Distinct eligible pairs from 144,383 proposals | 20,000 |
+| Exactly one passes the larger test | 80 |
+| Missed by the 24 structured larger starts | 21 |
+| Split still present at 64 steps | 16 |
+| No failing start in the tested interval is itself a fixed point | 9 |
+
+The last three rows are diagnostic filters applied after seeing the sample. A later iterate can still be fixed. The 24 probes flag 59 hits and two other pairs. These probes use starts from 256 through 4,095, which the small-orbit scorer cannot query. They are a strong alternative when those queries are allowed. They give no upper bound on small-orbit prediction.
+
+For 18 of the 80 hits the two rules give identical 32-step histories from every start 2 through 255, even when a trajectory leaves that range. All 18 were caught by the structured probes. Agreement *within* a pair does not imply that its observed histories are also shared by a pair with the opposite label.
+
+Among the nine, the first 32-step witness repeats by step 64 in five cases. In pair 16813 the first witness descends on step 33, but another start still fails at 64. Three first witnesses neither descend nor repeat within 64 steps. They are 1,225 in pair 3533, 504 in pair 3729, and 1,008 in pair 5638. Pair numbers are the one-based positions in this generator run.
+
+### Why 504 doubles forever
+
+Pair 3729 differs at one operator in its first operand. The XOR of a value with itself is zero, so the following expressions simplify to $2x$ and zero respectively.
+
+    (x+x) XOR (x XOR x)
+    (x+x) XOR (x + x)
+
+Each expression is then combined by bitwise AND with the same mask, $M(x)=(64x)\mathbin{\mathrm{XOR}}(x+7)$. The second machine is constant zero. The first fails the 32-step test for the first time at 504. A short argument settles what happens beyond that deadline.
+
+    x = 504        000000111111000
+    x + 7          000000111111111
+    64x            111111000000000
+    M(x)           111111111111111
+    2x             000001111110000
+
+For any $x=63\cdot2^k$ with $k\ge3$, the six ones of $x$ occupy positions $k$ through $k+5$, numbering from zero. Adding 7 sets the three lowest bits without a carry. The six ones of $64x$ occupy positions $k+6$ through $k+11$. The operands of the XOR are disjoint, so the mask contains every one of $2x$. The AND returns $2x$, which has the same form with $k$ increased by one. Thus the orbit from 504 doubles forever under exact integer arithmetic.
+
+This applies the [growing-block method](small-machine-divergence.md) to a rule found by random generation. The example illustrates what a useful discovery can look like, even though the sample was too sparse to evaluate learning.
+
+## Original proposal
+
+The motivation is Sal’s question about extending a Boolean machine by one more bit. Start with a change we can check exactly. If we can learn anything useful about that change, we can ask later whether it helps a mathematician discover a general rule. The proposed design follows.
 
 ## Give “fooled” a meaning independent of the predictors
 

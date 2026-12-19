@@ -2,6 +2,10 @@
 
 A family certified by an affine identity applies to all lifts covered by that identity. A scan over a finite range checks that range.
 
+## Orbit feedback
+
+Run `python3 -B -m experiments.OrbitFeedbackAudit` from the repository root. [The audit](OrbitFeedbackAudit.py) replays [Claude's generator](../claude/review/checks/feedback_target_baselines.py) with seed 1219, checks the initial 128 pairs and reports which examples survive the larger probes and the 64-step deadline. [The decision and the doubling example](../notes/orbit-feedback-design.md#what-survived-the-checks) explain why the comparison stopped before training.
+
 ## Lattice cycles in every dimension
 
 [LatticeLongExact.cpp](LatticeLongExact.cpp) is an independent exact check of both long-period C reports. It computes integer comparison thresholds from scratch, splits at depth 18, replays subsets and compares every depth total and representative. It also checks the 11 and 19 controls. Run from this directory with a C++17 compiler supporting 128-bit integers. Omit `-fopenmp` for a serial run.
