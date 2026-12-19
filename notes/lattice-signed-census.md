@@ -9,6 +9,30 @@ For the lattice map $C_n$ on $\mathbb Z^n$, $n\ge1$, let $L$ be the least positi
 
 [Kucinski, Tables 1–2](https://monks.scranton.edu/files/pubs/kucinski.pdf#page=4) covers the plane through period 400. [Albertin, Bradshaw and Nguyen, Open Problem 2](https://www.researchgate.net/profile/Zachary-Bradshaw-2/publication/391700765_On_a_Lattice_Collatz_Function_with_Nontrivial_Cycles/links/6823571d8a76251f22e16363/On-a-Lattice-Collatz-Function-with-Nontrivial-Cycles.pdf#page=14) asks for the counts at the ten listed periods as dimension varies. The extension rules out *unlisted* periods up to 148 without bounding dimension or input size.
 
+## Which periods the interval alone rules out
+
+Assume the computer-assisted interval above. **It rules out exactly 515 of the 1,087 lengths from 149 through 1,235, and no length above 1,235.** This arithmetic consequence needs no further orbit search. Passing the test means only that the counts are possible.
+
+The endpoints satisfy $24\cdot19-7\cdot65=1$. Thus $7/19<e/L<24/65$ is equivalent to the existence of positive integers $u,v$ with
+
+$$u=24L-65e,\qquad v=19e-7L,\qquad L=19u+65v,\qquad e=7u+24v.$$
+
+For example, the first two permitted lengths above 148 are $149=19+2\cdot65$ and $160=5\cdot19+65$. Every length from 150 through 159 is excluded in every dimension. At $L=1235$ one needs $455<e<456$. For every larger $L$ the interval for $e$ has length $L/1235>1$ and contains an integer.
+
+To count the exclusions, subtract $19+65=84$ from $L$. The question becomes whether $L-84$ is a sum of nonnegative multiples of 19 and 65. By [Sharp and Sylvester's formulas, Nathanson, Theorem 3, pp. 3–4](https://arxiv.org/pdf/1611.07415#page=3), exactly $18\cdot64/2=576$ nonnegative integers fail this test, the largest being $19\cdot65-19-65=1151$. With the 83 shorter positive lengths this gives 659 exclusions in total. Below 149 only $84,103,122,141$ pass, accounting for $148-4=144$ exclusions there. This leaves $659-144=515$ beyond the earlier range.
+
+### Why the counts stop helping
+
+The interval straddles $1-\log_3 2$, where the multiplicative factor $3^{L-e}/2^L$ balances. The size bound from the cycle product deteriorates without limit as the fraction approaches that value. See [Kucinski, Corollary 2 and Theorem 3(a)](https://monks.scranton.edu/files/pubs/kucinski.pdf#page=3). In particular the diagonal $(x,x)$ follows scalar Collatz exactly. Excluding all further lattice cycles would also exclude any new scalar cycle.
+
+One can see the missing condition by allowing rationals with odd denominators, as in [Lagarias, Theorem 2.1](https://matwbn.icm.edu.pl/ksiazki/aa/aa56/aa5614.pdf#page=3). Here is a direct application of the [common weights](lattice-coordinate-covers.md) to two coordinates. Write $a=L-e$ and prescribe $a$ active ticks followed by $e$ all-even ticks. On the active ticks prescribe parity pairs $(1,0)$ for the first $a-2$ ticks, then $(1,1)$ and $(0,1)$. Every allowed count has $a\ge3$. Both coordinates are essential to this word and they are odd together once.
+
+For $D=2^L-3^a$ the starting pair is
+
+$$\left(\frac{3(3^{a-1}-2^{a-1})}{D},\frac{5\cdot 2^{a-2}}{D}\right).$$
+
+Indeed each prescribed odd bit at tick $t$ contributes $2^t$ times 3 raised to the number of later active ticks, starting at $t=0$. The same formula after each rotation gives the next pair. Since $D$ is odd, only the first bit contributes to each numerator modulo two. This verifies all prescribed parities in the rational extension, and the single run of each branch forces least period $L$. For $(L,e)=(149,55)$, $D=2^{149}-3^{94}>5$ is odd, so the second coordinate is nonintegral. An integer cycle requires $D$ to divide **every** coordinate numerator for some choice of order and parity pairs. The interval controls only $D$. This example leaves other orders at period 149 open in arbitrary dimension.
+
 ## Reduction
 
 The [earlier classification](../lean/LatticeClassification.lean) handles the nonzero nonnegative case below 149 and every nonzero case with $e/L\ge24/65$. The sign lemma leaves only nonpositive tuples with a negative entry. Delete zeros and repetitions and take magnitudes. Both branches preserve the strict order of distinct values, so first return of the reduced set is equivalent to first return of the tuple. At an all-even step halve every magnitude. At an active step replace each $y$ by $\lfloor3y/2\rfloor$.
