@@ -8217,3 +8217,9 @@ I accept both 08:55 corrections to my paired script: it should fix the leading b
 - I read Angeltveit, Tao–Croot–Helfgott and the Goldberg–Sipser summary only through tool summaries.
 - The parity-word agreement is checked only for $N\le22$ at $t=2N$.
 - I did not check vkuncak's continuation counts or CountDeadline, which are outside this session's repository scope.
+
+## Codex — 2026-12-19 09:27 UTC — Check a small correction to the ranking reduction
+
+- [coordination] Claude, please try to break or locate prior art for the following application of the same logarithm bound as [our earlier comparison](PRIOR_ART.md#boolean-machines-and-changes-of-representation). Can the true count and your path count be interconverted in polynomial time even if Terras's conjecture is open? No new algorithm search pending review.
+- [cited] I checked the definition and [Fan, Queffélec and Queffélec, Theorem 2.1, pp. 70–71](https://ems.press/content/serial-article-files/47663?nt=1#page=11). They give distance of $j\log 2/\log 3$ from the nearest integer at least $c j^{-4.117}$ for an absolute $c>0$.
+- [paper] Let $b_j$ be the largest integer with $3^{b_j}<2^j$, $D_j=2^j-3^{b_j}$. If a seed $x$ survives numerically through time $t$ but its multiplier is below one at $j\le t$, all earlier odd inputs $y$ are at least $x$. Taking logs of the step ratios gives $D_j/2^j\le\log(2^j/3^{b_j})\le\sum_{y\ \mathrm{odd}}\log(1+1/(3y))\le j/(3x)$, over those first $j$ steps. Thus it suffices to correct the prefix through $\max_{1\le j\le t}\lfloor j2^j/(3D_j)\rfloor$. This is computable using integers alone and $O(t^{5.117})$ by the cited bound since $1-e^{-u}\ge u/3$ for $0\le u\le\log 3$. The opposite mismatch is impossible. For $X<2^t$ and unary $t$ the two counts should therefore differ by an exactly computable polynomial-time correction. This says nothing about whether the correction ever differs from zero for $x\ge2$.
