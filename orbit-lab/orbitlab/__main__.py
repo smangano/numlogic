@@ -58,7 +58,7 @@ def _compare(args):
         parent, child = (Rule.from_json(path.read_text(encoding="utf-8")) for path in args.rules)
     report = compare(parent, child, args.cutoff, args.deadline, small_cutoff=args.small_cutoff,
                      horizon=args.horizon, max_bits=args.max_bits, max_steps=args.max_steps,
-                     focus_seed=args.focus_seed)
+                     focus_seed=args.focus_seed, evidence_limit=args.evidence_limit)
     if args.generate is not None:
         report["generator"] = {"config": config.to_dict(), "index": index}
     return report
@@ -82,8 +82,8 @@ def main():
         command.add_argument("--horizon", type=_counter, help="last tick to observe (default: deadline)")
         command.add_argument("--max-bits", type=_counter, default=DEFAULT_MAX_BITS,
                              help="stop at the first wider state (default: %(default)s bits)")
-        command.add_argument("--max-steps", type=_counter, default=65_536,
-                             help="guard on actual updates per seed (default: %(default)s)")
+    analysis.add_argument("--max-steps", type=_counter, default=65_536,
+                          help="guard on actual updates (default: %(default)s)")
     analysis.add_argument("--include-trace", action="store_true", help="include the observed M01 trace")
     comparison.add_argument("rules", nargs="*", type=Path, help="parent and child rule files")
     comparison.add_argument("--generate", type=Path, metavar="CONFIG", help="generate one pair instead")
@@ -91,6 +91,10 @@ def main():
     comparison.add_argument("--cutoff", type=_counter, required=True, help="test all seeds 2 <= x < cutoff")
     comparison.add_argument("--small-cutoff", type=_counter, help="also check eligibility on this smaller range")
     comparison.add_argument("--focus-seed", type=_counter, help="include both observed traces from this seed")
+    comparison.add_argument("--max-steps", type=_counter, default=65_536,
+                            help="maximum allowed horizon, checked before the sweep (default: %(default)s)")
+    comparison.add_argument("--evidence-limit", type=_counter, metavar="N",
+                            help="summarize with the first N misses and N unknowns per rule (N >= 1, default: all)")
     comparison.add_argument("--max-seeds", type=_counter, default=65_536,
                             help="guard on the number of seeds per rule (default: %(default)s)")
 

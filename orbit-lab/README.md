@@ -185,12 +185,31 @@ The `orbit-lab.comparison.v1` report gives `baseline.outcome = both_pass`, `outc
 | `parent`, `child` | The first and second supplied files, respectively. The labels A and B describe [historical outcomes](CONTROLS.md#original-paired-rules). The original edit for 3729 ran from B to A. |
 | `status` on each side | One miss proves `fail`. Every seed must descend in time for `pass`. Otherwise the answer is `unknown`. |
 | `first_failure`, `minimum_failure` | The first observed miss and the verified minimum. The minimum and its width stay null if an earlier start remains unresolved. |
+| `same_values_below`, `first_different_input` | The exclusive bound of one-step agreement starting at zero, and the first differing input as a decimal string if seen. For 3729 these are `3` and `"3"`. Both rules still descend from 3. |
+| `miss_count`, `unknown_count` | Totals for the entire range on each side. Together with `passed` they sum to `tested`. |
 | `misses`, `unknowns` | Every non-passing [analysis](#analyze-one-orbit), in seed order, with the exact last state, stop reason and any witness. |
 | `outcome` | `both_pass`, `one_pass`, `both_fail` or `inconclusive` if either rule remains unknown. |
 | `baseline`, `hit` | With a smaller cutoff, a hit requires two small passes and exactly one larger pass at the same deadline. A definite disqualification gives false. Missing or unresolved eligibility gives null unless a hit is already ruled out. |
 | `focus` | Both observed traces from the first known miss on either side, otherwise the first unknown, otherwise 2. Set `--focus-seed` to inspect another tested start without changing the sweep. |
 
-The CLI checks at most 65,536 starts per rule by default (`--max-seeds`). The [analysis budgets](#analyze-one-orbit) apply independently to each start. Exceeding the seed or step guard aborts the command without a partial report. The output can grow with the number of misses and unknowns.
+The CLI defaults to 65,536 starts per rule (`--max-seeds`) and a maximum comparison horizon of 65,536 (`--max-steps`). Both guards run before the first rule evaluation. The horizon defaults to the deadline. Even if every orbit could stop early, a comparison must budget for the full horizon. Single-orbit `analyze` still charges actual steps. The [bit limit](#analyze-one-orbit) applies independently to each start.
+
+### One-step agreement
+
+The [historical check](https://github.com/smangano/numlogic/blob/839ca97/claude/review/checks/feedback_target_baselines.py#L144-L147) includes inputs 0 and 1. The descent test still begins at 2. With a positive horizon the driver compares the two rules on 0 and 1 as needed and reuses tick 1 from the remaining starts. A zero horizon checks nothing. An input wider than the bit limit ends the check. When `first_different_input` is null, use `same_values_below >= b` to confirm agreement on every input below `b`.
+
+An orbit can leave that range. Consider two rules that send odd inputs to 4. On even inputs one shifts right by 2 bits and the other by 3. Their outputs on 0 through 3 agree, yet from 3 the histories are `3 → 4 → 1` and `3 → 4 → 0`. Both pass the two-tick descent test. Keep the agreement fields for analysis after scoring, since computing them can use inputs outside a future observer's allowance.
+
+### Limit the evidence in a report
+
+By default the driver and notebook keep every miss and unknown. For a smaller report, supply `--evidence-limit N` or pass `evidence_limit=N` to Python's `compare`. Use a positive integer. This selects the separate `orbit-lab.comparison-summary.v1` format so readers can distinguish a sample of the evidence from a full record.
+
+~~~sh
+python3 -B -m orbitlab compare examples/16813.json examples/16813-b.json \
+  --small-cutoff 256 --cutoff 4096 --deadline 64 --horizon 96 --focus-seed 4015 --evidence-limit 1
+~~~
+
+The summary keeps the first `N` misses and the first `N` unknowns per side in seed order. Here A has four misses. Its list keeps the minimum at 4,009 and the two focus traces still show 4,015. The limit affects neither coverage nor decisions. It bounds the number of stored records. Wide states and long focus traces can still be large.
 
 ### Generate and replay an edit
 

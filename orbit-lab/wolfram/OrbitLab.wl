@@ -143,7 +143,8 @@ RunOrbitAnalysis[___] := bad["Supply a rule file, a nonnegative integer seed and
 validSide[s_, a_, c_, seed_] := Module[{groups, seeds, misses, unknowns, first, minimum},
   If[!AssociationQ[s] || s["rule"] =!= a["Trace"]["Rule"] || s["tested"] =!= c - 2, Return[False]];
   groups = Lookup[s, {"misses", "unknowns"}];
-  If[!AllTrue[groups, ListQ] || !AllTrue[Join @@ groups, AssociationQ] ||
+  If[!AllTrue[groups, ListQ] || Lookup[s, {"miss_count", "unknown_count"}] =!= (Length /@ groups) ||
+     !AllTrue[Join @@ groups, AssociationQ] ||
      !AllTrue[First[groups], #["answer"] === "no" &] ||
      !AllTrue[Last[groups], #["answer"] === "unknown" &], Return[False]];
   seeds = Map[#["seed"] &, groups, {2}];
@@ -177,10 +178,15 @@ validEdit[pair_, names_] := Module[{rules, edit, path, before, after, a, b},
   Quiet[Extract[a, path + 1] === before && ReplacePart[a, (path + 1) -> after] === b]
 ];
 
-validComparison[r_] := Module[{c, d, h, bits, seed, status},
+validComparison[r_] := Module[{c, d, h, bits, seed, status, bound, limit},
   If[!AssociationQ[r] || !AssociationQ[r["Pair"]] || !AssociationQ[r["Focus"]], Return[False]];
   {c, d, h, bits, seed} = Lookup[r, {"Cutoff", "Deadline", "Horizon", "MaxBits", "Seed"}];
   If[!AllTrue[{c, d, h, bits, seed}, natural] || !(2 <= seed < c) || d > h || bits < 1,
+    Return[False]];
+  (* The one-step check starts at input 0 and stops before an over-budget input. *)
+  limit = Which[h == 0, 0, bitWidth[c - 1] <= bits, c, True, 2^bits];
+  bound = r["SameValuesBelow"];
+  If[!natural[bound] || bound > limit || r["FirstDifferentInput"] =!= If[bound < limit, bound, None],
     Return[False]];
   If[!AllTrue[{"Parent", "Child"}, Function[role, With[{a = r["Focus"][role]},
     validAnalysis[a] && First[a["Trace"]["States"]] === seed &&
@@ -192,7 +198,7 @@ validComparison[r_] := Module[{c, d, h, bits, seed, status},
     SameQ @@ status, "both_" <> First[status], True, "one_pass"]
 ];
 
-decodeComparison[data_, c_, d_, h_, bits_, focus_] := Module[{seed, runs, r},
+decodeComparison[data_, c_, d_, h_, bits_, focus_] := Module[{seed, first, runs, r},
   If[!AssociationQ[data] || data["format"] =!= "orbit-lab.comparison.v1" ||
      Lookup[data, {"cutoff", "deadline", "horizon", "max_bits"}] =!= {c, d, h, bits} ||
      !AssociationQ[data["focus"]] || !AssociationQ[data["focus"]["parent"]] ||
@@ -200,8 +206,12 @@ decodeComparison[data_, c_, d_, h_, bits_, focus_] := Module[{seed, runs, r},
     Return[bad["Expected a comparison with the requested cutoff and limits."]]];
   seed = FromDigits[data["focus"]["parent"]["seed"]];
   If[focus =!= Automatic && seed =!= focus, Return[bad["Unexpected focus seed."]]];
+  first = data["first_different_input"];
+  If[first =!= Null && !decimal[first], Return[bad["Invalid first differing input."]]];
   runs = decodeAnalysis[#, seed, d, h, bits] & /@ Lookup[data["focus"], {"parent", "child"}];
   r = <|"Cutoff" -> c, "Deadline" -> d, "Horizon" -> h, "MaxBits" -> bits, "Seed" -> seed,
+    "SameValuesBelow" -> data["same_values_below"],
+    "FirstDifferentInput" -> If[first === Null, None, FromDigits[first]],
     "Outcome" -> data["outcome"], "Pair" -> data["pair"], "Parent" -> data["parent"],
     "Child" -> data["child"], "Focus" -> AssociationThread[{"Parent", "Child"}, runs]|>;
   If[validComparison[r], r, bad["The pair, coverage or focused traces are inconsistent."]]

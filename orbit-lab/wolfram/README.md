@@ -68,6 +68,8 @@ If[FailureQ[r], r, OrbitComparisonView[r]]
 
 `r["Outcome"]` records the result and `r["Pair"]["edit"]` describes the edit. The original driver summaries `r["Parent"]` and `r["Child"]` keep the `"misses"` and `"unknowns"` lists, including evidence for seeds outside the focus. For instance, `r["Parent"]["minimum_failure"]` is the string `"504"`. Use `OrbitAnalysisView[r["Focus"]["Parent"]]` to inspect or export one focused trace. The parent is the first file supplied. The historical A and B labels do not establish ancestry.
 
+`r["SameValuesBelow"]` gives the exclusive bound on inputs checked from zero where the rules agree after one step. For 3729, `r["FirstDifferentInput"]` is 3. A sends 3 to 2 and B sends it to 0, so both still descend. If no difference was seen, this field is `None`. Check the bound before assuming full coverage, since a bit limit or zero horizon can shorten the check. Orbits can also leave the range of agreement.
+
 The notebook defaults to a maximum exclusive cutoff of 4,096, a maximum horizon of 4,096 and a bit limit of 8,192. Both functions accept `"MaxCutoff"`, `"MaxSteps"`, `"MaxBits"` and `"PythonExecutable"`. The horizon defaults to the deadline in `RunOrbitComparison`. A focus seed must be at least 2 and strictly below the cutoff. The comparison runs once per click. Playback uses the two recorded prefixes.
 
 ## Use the package in another notebook

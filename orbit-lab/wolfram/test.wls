@@ -175,8 +175,10 @@ If[MemberQ[args, "--driver"],
     (bitLabels /@ Cases[finalView, _Graphics, Infinity]) === ConstantArray[{40, 36, 32, 28, 24}, 2],
     "Shared playback jumps between both events"];
   check[AllTrue[{<|"Seed" -> 503|>, <|"Outcome" -> "both_pass"|>, <|"Focus" -> <||>|>,
+      <|"SameValuesBelow" -> 4|>, <|"FirstDifferentInput" -> None|>,
       <|"Pair" -> Append[pair["Pair"], "edit" -> Append[pair["Pair"]["edit"], "path" -> {0}]]|>,
       <|"Parent" -> Append[pair["Parent"], "minimum_failure" -> Null]|>,
+      <|"Parent" -> Append[pair["Parent"], "miss_count" -> 2]|>,
       <|"Child" -> Append[pair["Child"], "passed" -> 509]|>},
     FailureQ[OrbitComparisonView[Join[pair, #]]] &], "Reject comparisons with inconsistent summaries or focus"];
   unknownPair = compare["3729", 80, 32, "MaxBits" -> 10];
@@ -190,13 +192,21 @@ If[MemberQ[args, "--driver"],
     compare["16813", 562, 64, "FocusSeed" -> 561]["Focus"]["Parent"]["Ticks"] === 33 &&
     compare["15043", 1467, 64]["Focus"]["Parent"]["Witness"]["Period"] === 8,
     "Focused playback preserves off-screen evidence and the other supplied pairs"];
-  check[compare["3729", 3, 0]["Outcome"] === "both_fail" &&
+  zeroHorizon = compare["3729", 3, 0];
+  check[zeroHorizon["Outcome"] === "both_fail" &&
     MatchQ[RunOrbitComparison[First[files], First[files], 3, 1], Failure["OrbitDriver", _]],
     "Zero deadline and Python rejection of identical rules"];
   shift[i_] := "examples/shift-" <> IntegerString[i] <> ".json";
+  belowEight = RunOrbitComparison[shift[2], shift[3], 8, 32];
   split = RunOrbitComparison[shift[2], shift[3], 16, 32];
+  agreement[r_] := Lookup[r, {"SameValuesBelow", "FirstDifferentInput"}];
+  check[agreement[pair] === {3, 3} && agreement[split] === {8, 8} &&
+    agreement[belowEight] === {8, None} && agreement[zeroHorizon] === {0, None} &&
+    agreement[compare["3729", 8, 2, "MaxBits" -> 1]] === {2, None} &&
+    agreement[compare["3729", 8, 2, "MaxBits" -> 2^53 - 1]] === {3, 3},
+    "One-step agreement distinguishes a mismatch, full coverage and truncated checks"];
   check[RunOrbitComparison[shift[1], shift[2], 16, 32]["Outcome"] === "both_pass" &&
-    RunOrbitComparison[shift[2], shift[3], 8, 32]["Outcome"] === "both_pass" &&
+    belowEight["Outcome"] === "both_pass" &&
     split["Outcome"] === "one_pass" && split["Child"]["minimum_failure"] === "8" &&
     split["Focus"]["Child"]["Trace"]["States"] === {8, 12, 14, 15, 15} &&
     buttonRuns[ToBoxes[OrbitComparisonView[split]], "Entry 3"] === {3},

@@ -35,6 +35,7 @@ class CompareCommandTests(unittest.TestCase):
                         "--horizon", "32", "--max-bits", "8192", "--max-steps", "4096", "--", *PAIR)
         self.assertEqual((r["baseline"]["cutoff"], r["baseline"]["outcome"]), (256, "both_pass"))
         self.assertEqual((r["cutoff"], r["outcome"]), (512, "one_pass"))
+        self.assertEqual((r["same_values_below"], r["first_different_input"]), (3, "3"))
         self.assertIs(r["hit"], True)
         edit = r["pair"]["edit"]
         self.assertEqual((edit["kind"], edit["path"], edit["before"], edit["after"]),
@@ -69,6 +70,21 @@ class CompareCommandTests(unittest.TestCase):
         miss, = r["parent"]["misses"]
         self.assertEqual((miss["seed"], miss["answer"], miss["stop_reason"]), ("1008", "no", "descent"))
         self.assertEqual(miss["witness"], {"kind": "descent", "tick": 86, "value": "0"})
+
+    def test_compact_hit_keeps_minimum_and_focused_evidence(self):
+        args = ("examples/16813.json", "examples/16813-b.json", "--cutoff", "4096",
+                "--small-cutoff", "256", "--deadline", "64", "--horizon", "96", "--focus-seed", "4015")
+        full = self.report(*args)
+        result = compare(*args, "--evidence-limit", "1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        r = json.loads(result.stdout)
+        self.assertEqual(r["format"], "orbit-lab.comparison-summary.v1")
+        self.assertIs(r["hit"], True)
+        self.assertEqual(r["parent"]["miss_count"], 4)
+        self.assertEqual(r["parent"]["minimum_failure"], "4009")
+        self.assertEqual(r["parent"]["misses"], full["parent"]["misses"][:1])
+        self.assertEqual(r["focus"], full["focus"])
+        self.assertEqual(r["focus"]["parent"]["seed"], "4015")
 
     def test_generated_rules_replay_as_supplied_files(self):
         options = ("--cutoff", "32", "--deadline", "4")
@@ -107,6 +123,7 @@ class CompareCommandTests(unittest.TestCase):
             (), (PAIR[0],), (PAIR[0], PAIR[0]), (PAIR[0], "examples/shortcut.json"),
             (*PAIR, "--generate", "configs/demo.json"), (*PAIR, "--focus-seed", "8"),
             (*PAIR, "--horizon", "3"), (*PAIR, "--max-steps", "0"),
+            (*PAIR, "--horizon", "100", "--max-steps", "50"), (*PAIR, "--evidence-limit", "0"),
             (*PAIR, "--small-cutoff", "8"), (*PAIR, "--small-cutoff", "9"),
             (*PAIR, "--max-seeds", "5"), (*PAIR, "--index", "0"),
             ("--generate", "configs/demo.json", "--index", "-1"),

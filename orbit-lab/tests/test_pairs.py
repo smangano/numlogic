@@ -3,6 +3,7 @@
 import json
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from orbitlab import Rule, compare, describe_pair, replay_edit, rule_cost
 
@@ -47,6 +48,61 @@ class EditTests(unittest.TestCase):
 
 
 class ComparisonTests(unittest.TestCase):
+    def test_one_step_agreement_can_end_outside_the_seed_range(self):
+        # Identical outputs on 0..3. The orbit from 3 immediately leaves that range.
+        a, b = [Rule(str(k), ["parity", 4, ["shr", "x", k]]) for k in (2, 3)]
+        small = compare(a, b, 4, 2, focus_seed=3)
+        self.assertEqual(small["same_values_below"], 4)
+        self.assertIsNone(small["first_different_input"])
+        self.assertEqual(small["focus"]["parent"]["trace"]["states"], ["3", "4", "1"])
+        self.assertEqual(small["focus"]["child"]["trace"]["states"], ["3", "4", "0"])
+        larger = compare(b, a, 5, 2, small_cutoff=4)
+        self.assertEqual((larger["same_values_below"], larger["first_different_input"]), (4, "4"))
+        self.assertEqual(larger["outcome"], "both_pass")
+
+    def test_agreement_includes_inputs_zero_and_one_and_respects_limits(self):
+        for x, y, first in [(0, 1, 0), (["and", "x", 0], ["and", "x", 1], 1)]:
+            r = compare(Rule("a", x), Rule("b", y), 3, 1)
+            self.assertEqual((r["same_values_below"], r["first_different_input"]), (first, str(first)))
+            self.assertEqual(r["parent"]["tested"], 1)
+        a, b = [Rule(str(k), ["shr", "x", k]) for k in (2, 3)]
+        r = compare(a, b, 8, 1, max_bits=2)
+        self.assertEqual(r["same_values_below"], 4)
+        self.assertIsNone(r["first_different_input"])
+        with patch.object(Rule, "step", side_effect=AssertionError("unexpected step")):
+            r = compare(a, b, 8, 0, max_steps=0)
+        self.assertEqual(r["same_values_below"], 0)
+        self.assertIsNone(r["first_different_input"])
+
+    def test_step_guard_precedes_all_rule_evaluations(self):
+        a, b = Rule("a", 0), Rule("b", 1)
+        with patch.object(Rule, "step", side_effect=AssertionError("started a sweep")):
+            for horizon in (None, 100):
+                with self.assertRaisesRegex(ValueError, "horizon.*max_steps"):
+                    compare(a, b, 5, 51, horizon=horizon, max_steps=50)
+        self.assertEqual(compare(a, b, 5, 1, horizon=50, max_steps=50)["outcome"], "both_pass")
+
+    def test_summary_limits_each_list_without_changing_any_decision(self):
+        # Even seeds exceed the bit limit on tick 1. Odd seeds repeat.
+        a, b = [Rule(str(k), ["parity", "x", ["shl", "x", k]]) for k in (4, 5)]
+        options = dict(cutoff=16, deadline=2, max_bits=4, small_cutoff=3, focus_seed=13)
+        full = compare(a, b, **options)
+        compact = compare(a, b, evidence_limit=2, **options)
+        self.assertEqual(compact["format"], "orbit-lab.comparison-summary.v1")
+        self.assertEqual(compact["evidence_limit"], 2)
+        for side in ("parent", "child"):
+            summary = compact[side]
+            self.assertEqual((summary["miss_count"], summary["unknown_count"], summary["tested"]), (7, 7, 14))
+            self.assertEqual(summary["first_failure"], "3")
+            self.assertIsNone(summary["minimum_failure"])
+            self.assertEqual(summary, {**full[side], "misses": full[side]["misses"][:2],
+                                       "unknowns": full[side]["unknowns"][:2]})
+        for key in ("baseline", "hit", "outcome", "focus", "same_values_below", "first_different_input"):
+            self.assertEqual(compact[key], full[key])
+        for invalid in (0, -1, 1.0, True):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                compare(a, b, 4, 1, evidence_limit=invalid)
+
     def test_indistinguishable_small_orbits_opposite_labels(self):
         examples = Path(__file__).resolve().parents[1] / "examples"
         rules = [Rule.from_json((examples / f"shift-{n}.json").read_text(encoding="utf-8"))
