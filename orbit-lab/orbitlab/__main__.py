@@ -4,9 +4,11 @@ import argparse
 import json
 import sqlite3
 import sys
-from contextlib import suppress
+from contextlib import nullcontext, suppress
 from decimal import Decimal
 from pathlib import Path
+from shutil import copyfileobj
+from tempfile import TemporaryFile
 
 from .analysis import DEFAULT_MAX_BITS, analyze
 from .comparison import compare
@@ -66,6 +68,14 @@ def _compare(args):
 
 
 def _run_commands(commands):
+    baseline = commands.add_parser("historical", allow_abbrev=False,
+                                   help="verify the feedback-1219 development sample")
+    mode = baseline.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--quick", action="store_true", help="check the first 128 eligible pairs")
+    mode.add_argument("--full", action="store_true", help="check all 20,000 eligible pairs")
+    mode.add_argument("--pair", type=_counter, metavar="N", help="compare both versions for one eligible pair (1–20000)")
+    baseline.add_argument("--output", type=Path, help="new portable summary or diagnostic JSON file")
+    baseline.add_argument("--records", type=Path, help="new JSON Lines file of all checked pairs in edit order")
     for name, help_text in (("run", "start a new SQLite run"), ("resume", "continue a saved run")):
         new = name == "run"
         cmd = commands.add_parser(name, help=help_text, allow_abbrev=False,
@@ -102,6 +112,46 @@ def _run_commands(commands):
     replay.add_argument("file", type=Path)
     replay.add_argument("--max-seeds", type=_counter, default=65_536, help="local limit on starts per rule")
     replay.add_argument("--max-steps", type=_counter, default=65_536, help="local limit on horizon")
+
+
+def _write_history(result, output):
+    """One line per saved pair so notebook fixtures still have readable diffs."""
+    if "rows" not in result:
+        output.write(exact_json(result) + "\n")
+        return
+    output.write("{\n")
+    for key, value in result.items():
+        if key != "rows":
+            output.write(f'  "{key}": {exact_json(value)},\n')
+    output.write('  "rows": [\n')
+    output.write(",\n".join("    " + exact_json(row, compact=True) for row in result["rows"]))
+    output.write("\n  ]\n}\n")
+
+
+def _historical(args):
+    from .historical import replay
+
+    paths = [path.resolve() for path in (args.output, args.records) if path is not None]
+    if len(set(paths)) != len(paths):
+        raise ValueError("--output and --records need separate files")
+    for path in paths:
+        if path.exists() or not path.parent.is_dir():
+            raise ValueError(f"use a new file in an existing directory: {path}")
+    mode = "quick" if args.quick else "full" if args.full else "pair"
+    with (TemporaryFile() if args.records else nullcontext()) as records:
+        result = replay(mode, pair=args.pair, records=records)
+        if args.output:
+            with args.output.open("x", encoding="utf-8") as output:
+                _write_history(result, output)
+        if args.records and result["verified"]:
+            records.seek(0)
+            with args.records.open("xb") as output:
+                copyfileobj(records, output)
+    if "rows" in result:
+        result = {k: result[k] for k in ("verified", "quick", "counts", "rejections",
+                                        "followup_counts", "records_sha256", "phase_ms")}
+    print(exact_json(result), flush=True)
+    return 0 if result["verified"] else 1
 
 
 def _run_action(args):
@@ -177,6 +227,8 @@ def main():
     try:
         args = parser.parse_args()
         command = commands.choices[args.command]
+        if args.command == "historical":
+            return _historical(args)
         if args.command == "compare":
             print(exact_json(_compare(args)), flush=True)
             return

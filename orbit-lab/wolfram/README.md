@@ -1,6 +1,6 @@
 # Orbit Lab in Wolfram Notebooks
 
-Open **[OrbitLab.nb](OrbitLab.nb)** in Wolfram Desktop or Mathematica. Keep [OrbitLab.wl](OrbitLab.wl), [3729.export.json](3729.export.json) and [3729-a.trace.json](3729-a.trace.json) in the same folder. Choose **Evaluation → Evaluate Notebook**. The first explorer and **[Open a saved pair](#open-a-saved-pair)** work offline. **Run a Python rule**, **[Analyze a run](#analyze-a-run)** and **[Compare neighboring rules](#compare-neighboring-rules)** use the driver in the parent directory.
+Open **[OrbitLab.nb](OrbitLab.nb)** in Wolfram Desktop or Mathematica. Keep [OrbitLab.wl](OrbitLab.wl), [historical.json](historical.json), [3729.export.json](3729.export.json) and [3729-a.trace.json](3729-a.trace.json) in the same folder. Choose **Evaluation → Evaluate Notebook**. The first explorer, **[Open a saved pair](#open-a-saved-pair)** and **[Browse the historical replay](#browse-the-historical-replay)** work offline. **Run a Python rule**, **[Analyze a run](#analyze-a-run)** and **[Compare neighboring rules](#compare-neighboring-rules)** use the driver in the parent directory.
 
 ![Orbit explorer showing the moving six-bit block from 504](preview.png)
 
@@ -104,6 +104,33 @@ OrbitAnalysisView[record["Comparison"]["Focus"]["Child"]]
 
 `ImportOrbitExport` checks the file format, manifest budgets, test outcomes and focused stop events against the recorded evidence. It returns `Failure` on inconsistent data. The viewer never evaluates rule expressions. To verify the checksum and independently recompute the result, run `python3 -B -m orbitlab replay wolfram/3729.export.json` from `orbit-lab/`.
 
+## Browse the historical replay
+
+Click **Open history**, choose **Follow-up** under **Filter**, then select **3729** under **Pair**. The [portable summary](historical.json) contains both focused traces for every saved pair. No population generation, Python process or database is needed.
+
+![Historical pair 3729 at tick 1, with parent B at zero and child A at 1,008](history-preview.png)
+
+The [historical experiment](../CONTROLS.md#historical-replay) kept the first occurrence of each eligible pair. Its **pair** and **proposal** numbers both start at one. Pair 3729 came from proposal 25,823. The original edit changed addition to XOR, so B appears on the left as the parent and A on the right as the child. Both passed below 256. At the larger cutoff, **504** is the first seed on which A misses the deadline. Click **Start**, **Descent 1** and **Deadline 32** to compare the two orbits.
+
+- **All saved** shows the 80 hits and two false positives among 20,000 eligible pairs. Each hit has exactly one passing rule on seeds from 2 through 4,095. The quick screen found just one hit among the first 128 pairs, below the eight required to continue.
+- **Flagged hits** and **Missed hits** divide the hits by whether the 24 probe seeds identified the split. For the two **False positives**, the probes found a miss on only one side and the larger test found misses on both.
+- **Missed and still split at 64** keeps 16 of 21 misses by the probes. **Follow-up** removes pairs where a failing seed is itself fixed. The remaining nine include two delayed descents, five cases with cycles and two with separate growth arguments. The follow-up label above playback describes the longer check. The traces below it retain the original 32-tick horizon.
+
+For example, pair 3729 reached the 4,000-bit limit in the longer check at tick 3,992. The [argument for seed 504](../../notes/orbit-feedback-design.md#why-504-doubles-forever) establishes growth. Crossing a bit limit alone leaves the long-term behavior unresolved.
+
+Use **Choose summary…** for a new quick or full replay saved with `--output`. A quick summary contains only pair 24, so several filters have no matches. To open the same viewer in another notebook, call `OrbitHistoryViewer[]` after loading the package. To inspect the data directly, evaluate
+
+~~~wl
+history = ImportOrbitHistory[FileNameJoin[{NotebookDirectory[], "historical.json"}]];
+history["Quick"]
+missed = Select[history["Pairs"], !#["Flagged"] &];
+Keys[missed]
+missed[3729]["Followup"]
+OrbitComparisonView[missed[3729]["Comparison"]]
+~~~
+
+`ImportOrbitHistory` checks the profile, ordering, filter counts, focused traces and follow-up summaries for consistency. It returns `Failure` on invalid input. The file supplies data only. Use the [Python replay](../milestones/M05-baseline.md) to regenerate the population and compare it with the historical scripts.
+
 ## Use the package in another notebook
 
 Evaluate the load cell separately. The example assumes the notebook is beside the package. In a different folder supply the package’s absolute path.
@@ -171,7 +198,7 @@ A version 1 trace is one UTF-8 JSON object. This is the interface between the no
 
 The rule is a nonempty display label. The states are a nonempty list of canonical unsigned base-ten strings, using `"0"` for zero. The first value is the seed. Each following state is one tick later. A trace of length one has zero updates. Numeric JSON states, signs, whitespace, leading zeros and unknown versions are rejected. The importer uses digit conversion and never evaluates file contents as Wolfram code. Invalid traces return `Failure`. Within Wolfram, `"Rule"` and `"States"` are the keys of an association, and each state is an exact integer.
 
-This file captures observed values. A [saved pair](#open-a-saved-pair) embeds two such traces alongside the rules, manifest and event records. Browsing stored runs is on the [roadmap](../ROADMAP.md#wolfram-notebook-integration).
+This file captures observed values. A [saved pair](#open-a-saved-pair) embeds two such traces alongside the rules, manifest and event records. The [historical summary](#browse-the-historical-replay) stores two traces for each retained pair.
 
 ## Maintenance
 
@@ -188,6 +215,6 @@ kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
 
 [GitHub Actions](../../.github/workflows/orbit-lab.yml) runs [test-analysis.wls](test-analysis.wls) under Mathics3 in an isolated job. It loads the actual `validAnalysis` definition from the package and tries all three answers against each report, including inconsistent reports that should accept none. Mathics3 is only a CI dependency. The native Wolfram checks below cover the notebook interface, Python bridge and rendering.
 
-The default tests evaluate the standalone cells in order, substituting this directory for `NotebookDirectory[]`. They exercise the six examples, exact large integers, chart construction, shared bit windows, missing states, invalid reports and jump buttons. They open the bundled pair offline and check that inconsistent exports are rejected. Add `--driver` to evaluate the Python check cell and saved button actions, compare all 97 states of each example with Wolfram, and check the four stop reasons, five historical pairs and three shift rules. These tests also open compact and baseline-only exports after removing their temporary databases.
+The default tests evaluate the standalone cells in order, substituting this directory for `NotebookDirectory[]`. They exercise the six examples, exact large integers, chart construction, shared bit windows, missing states, invalid reports and jump buttons. They open the bundled exports offline, select pair 3729 through the history filters and check that inconsistent exports are rejected. Add `--driver` to evaluate the Python check cell and saved button actions, compare all 97 states of each example with Wolfram, and check the four stop reasons, five historical pairs and three shift rules. These tests also open compact and baseline-only exports after removing their temporary databases and import a fresh quick replay. The quick replay requires the original scripts in the repository.
 
-The optional front-end pass renders the initial explorer, the offline viewer and, with `--driver`, the analysis and comparison reports. Add `--preview` to write the explorer and comparison images or `--export-preview` to write the offline viewer image. The tests do not drive live clicks or system dialogs. On a configured WolframScript installation, `wolframscript -file test.wls` also runs the kernel checks.
+The optional front-end pass renders the initial explorer, both offline viewers and, with `--driver`, the analysis and comparison reports. Add `--preview` to write the explorer and comparison images, `--export-preview` for the saved pair image or `--history-preview` for the history image. The tests do not drive live clicks or system dialogs. On a configured WolframScript installation, `wolframscript -file test.wls` also runs the kernel checks.

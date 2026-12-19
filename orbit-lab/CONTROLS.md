@@ -75,6 +75,8 @@ With both traces focused on the passing seed 561, the full comparison still reco
 
 ## Historical replay
 
+The [M05 driver](HISTORICAL.md) runs the quick check or full comparison from `orbit-lab/`. The [Wolfram browser](wolfram/README.md#browse-the-historical-replay) opens the saved full result offline.
+
 These commands already run from the repository root. The first two reproduce the original sample and audit. The third reports what happened at longer deadlines.
 
 ~~~sh
