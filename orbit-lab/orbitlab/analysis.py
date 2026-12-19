@@ -61,12 +61,15 @@ class Analysis:
 
 
 def analyze(step: Callable[[int], int], seed: int, deadline: int, *,
-            horizon: Optional[int] = None, max_bits: int = DEFAULT_MAX_BITS) -> Analysis:
+            horizon: Optional[int] = None, max_bits: int = DEFAULT_MAX_BITS,
+            max_steps: Optional[int] = None) -> Analysis:
     """Run until first descent below seed, repeat, width breach or horizon.
 
     The callable must return the same nonnegative integer on each use of a
     given input. A larger horizon can explain a miss without extending the deadline.
     The first state wider than max_bits is observed but never stepped from.
+    An optional execution guard raises ValueError before exceeding max_steps.
+    It never shortens the requested horizon or returns a partial analysis.
     """
     if not callable(step):
         raise ValueError("step must be callable")
@@ -77,6 +80,8 @@ def analyze(step: Callable[[int], int], seed: int, deadline: int, *,
         raise ValueError("horizon must be at least the deadline")
     if type(max_bits) is not int or max_bits < 1:
         raise ValueError("max_bits must be a positive integer")
+    if max_steps is not None:
+        _natural(max_steps, "max_steps")
 
     seen = {}
     states = [seed]
@@ -98,6 +103,9 @@ def analyze(step: Callable[[int], int], seed: int, deadline: int, *,
         if tick == horizon:
             reason = "horizon"
             break
+        if tick == max_steps:
+            raise ValueError(f"analysis requires more than {tick} steps. "
+                             "Reduce the horizon or increase the step limit.")
         seen[state] = tick
         states.append(_natural(step(state), "step result"))
 

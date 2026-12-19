@@ -79,6 +79,8 @@ def main():
     analysis.add_argument("--horizon", type=_counter, help="last tick to observe (default: deadline)")
     analysis.add_argument("--max-bits", type=_counter, default=DEFAULT_MAX_BITS,
                           help="stop at the first wider state (default: %(default)s bits)")
+    analysis.add_argument("--max-steps", type=_counter, default=65_536,
+                          help="refuse to execute more updates than this (default: %(default)s)")
     analysis.add_argument("--include-trace", action="store_true", help="include the observed M01 trace")
 
     command = parser
@@ -88,7 +90,7 @@ def main():
         rule = Rule.from_json(args.rule.read_text(encoding="utf-8"))
         if args.command == "analyze":
             result = analyze(rule.step, args.seed, args.deadline,
-                             horizon=args.horizon, max_bits=args.max_bits)
+                             horizon=args.horizon, max_bits=args.max_bits, max_steps=args.max_steps)
             print(json.dumps(_report(rule.name, result, args.include_trace)), flush=True)
             return
         if args.max_bits is not None:

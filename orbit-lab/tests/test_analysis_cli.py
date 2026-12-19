@@ -83,6 +83,15 @@ class AnalysisCommandTests(unittest.TestCase):
         self.assertEqual(report["deadline"], 2**53 - 1)
         self.assertEqual((report["ticks"], report["last_state"]), (1, str(2**99)))
 
+    def test_step_guard_does_not_shorten_the_horizon(self):
+        args = ["examples/shortcut.json", "--seed", "3", "--deadline", "3", "--horizon", "96"]
+        result = command("analyze", *args, "--max-steps", "3")
+        self.assertEqual((result.returncode, result.stdout), (2, ""))
+        self.assertIn("more than 3 steps", result.stderr)
+        report = self.report(*args, "--max-steps", "4")
+        self.assertEqual((report["answer"], report["horizon"], report["ticks"]), ("no", 96, 4))
+        self.assertEqual(report["witness"]["kind"], "descent")
+
     def test_invalid_requests_leave_stdout_empty(self):
         for options in [
             ["--seed", "3"], ["--seed", "-1", "--deadline", "2"],

@@ -63,7 +63,7 @@ python3 -B -m orbitlab analyze examples/5638.json --seed 1008 --deadline 64 --ho
 ~~~json
 {
   "format": "orbit-lab.analysis.v1",
-  "rule": "Pair 5638",
+  "rule": "Pair 5638 A",
   "seed": "1008",
   "deadline": 64,
   "horizon": 96,
@@ -94,7 +94,9 @@ python3 -B -m orbitlab analyze examples/15043.json --seed 1466 --deadline 64
 
 `ticks` counts actual updates. `last_state` records the value at that tick. The witness is `null` for a horizon or width stop. Add `--include-trace` to embed the entire observed prefix as an M01 [trace](wolfram/README.md#trace-format). All three answers are successful reports. Invalid requests exit with status 2.
 
-The CLI writes states and seeds as unsigned decimal strings. It limits deadline, horizon and bit budget to $2^{53}-1$ so those JSON numbers stay exact in readers using double precision. This is a file format limit. Practical run lengths depend on available memory.
+The CLI writes states and seeds as unsigned decimal strings. Its counters are limited to $2^{53}-1$ so those JSON numbers stay exact in readers using double precision.
+
+**Long runs.** Exact repeat detection keeps the observed states and their first ticks in memory. The `analyze` CLI defaults to at most 65,536 actual updates. A large deadline can still succeed if the run stops early. If another step is needed, the command exits with status 2 and no report. It never silently shortens the horizon. Raise `--max-steps` explicitly for longer runs after considering memory use. This guard is separate from `--max-bits`, which produces a report with the exact cutoff state.
 
 ### Analyze a Python function
 
@@ -112,7 +114,7 @@ assert run.states[32] == 96
 assert run.witness == Descent(tick=33, value=1)
 ~~~
 
-The [analyzer](orbitlab/analysis.py) keeps each observed state and its first tick in memory for exact repeat detection. Choose a modest horizon for long runs. The bit limit checks completed states and does not bound intermediate calculations or total memory.
+The [Python function](orbitlab/analysis.py) accepts an optional `max_steps` guard and raises `ValueError` before an extra update. Its default is `None` for callers managing their own budgets. The bit limit checks completed states and does not bound intermediate calculations or total memory.
 
 ## Rule format
 

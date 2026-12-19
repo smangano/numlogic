@@ -70,6 +70,14 @@ class AnalysisTests(unittest.TestCase):
                 self.assertEqual((report.answer, report.stop_reason), (answer, reason))
                 self.assertEqual((report.states, report.ticks), ((7,), 0))
 
+    def test_step_guard_allows_a_stop_on_the_last_permitted_tick(self):
+        increment = Rule("increment", ["add", "x", 1])
+        self.assertEqual(analyze(increment.step, 7, 1, max_steps=1).stop_reason, "horizon")
+        self.assertEqual(analyze(increment.step, 7, 2, max_steps=1, max_bits=3).answer, "unknown")
+        self.assertEqual(analyze(lambda x: x, 7, 100, max_steps=1).stop_reason, "repetition")
+        with self.assertRaisesRegex(ValueError, "more than 0 steps"):
+            analyze(lambda _: self.fail("called past guard"), 7, 10, max_steps=0)
+
     def test_events_agree_with_fixed_length_traces(self):
         # Compute complete M01 histories independently of the analyzer's early exits.
         for rule, seed, deadline, horizon, bits, tick, reason in [
@@ -133,6 +141,8 @@ class AnalysisTests(unittest.TestCase):
                     analyze(identity, 1, 1, horizon=value)
                 with self.assertRaises(ValueError):
                     analyze(identity, 1, 1, max_bits=value)
+                with self.assertRaises(ValueError):
+                    analyze(identity, 1, 1, max_steps=value)
                 with self.assertRaisesRegex(ValueError, "step result"):
                     analyze(lambda _: value, 1, 1)
         with self.assertRaisesRegex(ValueError, "callable"):
