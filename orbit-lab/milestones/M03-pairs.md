@@ -54,3 +54,11 @@ Python 3.15.2 and 3.9.6 each passed 65 tests. Wolfram 15.0.1 passed 59 integrate
 **Decisions for replay.** File order sets edit direction. The [pair record](../orbitlab/pairs.py) preserves both trees, shared edit context and costs. The generator reserves an editable path, which biases its draws. Keep the original trees for replay. The separate historical generator remains the reference for M05. The [sweep](../orbitlab/comparison.py) retains summaries for every miss and unknown plus both focused prefixes. Memory and output size can grow with the number of unresolved or failing starts. No acceptance failures remain.
 
 **Next eligible milestone** is [M04](M04-replay.md). This demo compares one pair at a time. It does not store runs, search populations or train a scorer.
+
+### PR 6 review follow-up
+
+[823713f](https://github.com/smangano/numlogic/commit/823713f) addresses the [three review comments](https://github.com/smangano/numlogic/pull/6). Comparison now checks the requested horizon against the step budget before any rule evaluation. The [one-step agreement fields](../README.md#one-step-agreement) are available in Python and Wolfram. Keep them outside blind observer inputs. Pair 3729 first gives different outputs at 3, while its first deadline miss remains 504.
+
+Full evidence remains the default. The [optional summary](../README.md#limit-the-evidence-in-a-report) retains the first N entries of each evidence list, with exact totals and the same focus and decisions. Use the full format for a complete event archive. Comparing `x + 0` with `x + 1` at `--cutoff 65538 --deadline 32` gave 65,536 misses per side. Adding `--evidence-limit 3` reduced the output from about 33 MB to 3.6 KB.
+
+Rerunning the checks above on a fresh copy passed 70 tests per Python version, 60 integrated Wolfram checks and 28 standalone checks. The notebook and saved trace rebuilt byte for byte. The analysis validator passed under Wolfram and Mathics3.
