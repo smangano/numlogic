@@ -9,11 +9,11 @@ from .analysis import Analysis, Repetition
 TRACE_FORMAT = "orbit-lab.trace.v1"
 
 
-def exact_json(value, *, compact=False) -> str:
+def exact_json(value, *, compact=False, sort_keys=False) -> str:
     """Keep M01 literals as JSON numbers even beyond Python's int/string limit."""
     comma, colon = (",", ":") if compact else (", ", ": ")
     try:
-        return json.dumps(value, separators=(comma, colon))
+        return json.dumps(value, separators=(comma, colon), sort_keys=sort_keys)
     except ValueError:
         # Reports and rule trees are acyclic, with string keys. Convert wide
         # integers locally without disabling the process-wide safety limit.
@@ -23,7 +23,8 @@ def exact_json(value, *, compact=False) -> str:
             if isinstance(node, list):
                 return "[" + comma.join(map(encode, node)) + "]"
             if isinstance(node, dict):
-                fields = (json.dumps(k) + colon + encode(v) for k, v in node.items())
+                keys = sorted(node) if sort_keys else node
+                fields = (json.dumps(k) + colon + encode(node[k]) for k in keys)
                 return "{" + comma.join(fields) + "}"
             return json.dumps(node)
 

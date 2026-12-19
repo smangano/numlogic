@@ -1,0 +1,12 @@
+# Working runs, sidecars, temporary files and bulk JSON exports.
+/runs/
+.orbitlab-*/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.tmp
+*.export.json
+!wolfram/3729.export.json

@@ -10,7 +10,7 @@ inputs = Cases[book, Cell[BoxData[s_String], "Input", opts___] :>
   {s, MemberQ[{opts}, CellTags -> "PythonDriver"]}, Infinity];
 evaluateCell[s_] := ToExpression[StringReplace[s, "NotebookDirectory[]" -> ToString[here, InputForm]]];
 results = Check[evaluateCell /@ Cases[inputs, {s_, False} :> s], $Failed];
-check[Head[book] === Notebook && ListQ[results] && Count[results, _DynamicModule] == 6 &&
+check[Head[book] === Notebook && ListQ[results] && Count[results, _DynamicModule] == 7 &&
   MemberQ[results, {504, 504 2^96, True}] && FreeQ[results, _Failure | $Failed],
   "Standalone notebook inputs in order"];
 
@@ -116,7 +116,79 @@ check[Count[shortSide, "no state", Infinity] == 1 &&
 initialView[panel_] := panel //. {
   HoldPattern[DynamicModule[locals_, body_, ___]] :> With[locals, body],
   HoldPattern[Dynamic[expr_, TrackedSymbols :> _]] :> expr};
+
+(* Run these with only the wolfram folder, before any Python calls. *)
+exportFile = FileNameJoin[{here, "3729.export.json"}];
+record = ImportOrbitExport[exportFile];
+savedPair = record["Comparison"];
+check[AssociationQ[record] && buttonRuns[book, "Open example"] === {record} &&
+  record["Index"] === 0 && record["Manifest"]["seed_range"] === {2, 512} &&
+  record["Baseline"]["outcome"] === "both_pass" && record["Hit"] === True &&
+  savedPair["Outcome"] === "one_pass" && savedPair["Seed"] === 504,
+  "Offline example button imports the indexed pair, manifest and both test outcomes"];
+check[savedPair["Focus"]["Parent"]["Trace"] === trace &&
+  Lookup[savedPair["Focus"]["Parent"], {"Deadline", "Ticks", "StopReason", "Witness"}] ===
+    {32, 96, "horizon", None} && savedPair["Focus"]["Child"]["Trace"]["States"] === {504, 0} &&
+  savedPair["Focus"]["Child"]["Witness"] === <|"Kind" -> "descent", "Tick" -> 1, "Value" -> 0|>,
+  "Embedded M01 traces retain tick zero, all 105 bits of the last state and M02 events"];
+offlineBoxes = ToBoxes[OrbitLab`Private`exportPanel[record]];
+check[buttonRuns[offlineBoxes, "Start"] === {0} && buttonRuns[offlineBoxes, "Descent 1"] === {1} &&
+  buttonRuns[offlineBoxes, "Deadline 32"] === {32} && buttonRuns[offlineBoxes, "Horizon 96"] === {96},
+  "Offline playback jumps to the original seed, descent, deadline and horizon"];
+json = Import[exportFile, "RawJSON"];
+check[AssociationQ[OrbitLab`Private`decodeExport[MapAt[Reverse, json,
+  {Key["comparison"], Key["focus"], Key["parent"]}]]], "Ignore JSON field order in duplicated evidence"];
+invalidCopy[change_] := FailureQ[OrbitLab`Private`decodeExport[ReplacePart[json, change]]];
+check[AllTrue[{{Key["format"]} -> "unknown", {Key["sha256"]} -> "invalid", {Key["index"]} -> 1,
+    {Key["manifest"], Key["budgets"], Key["deadline"]} -> 33,
+    {Key["manifest"], Key["budgets"], Key["focus_seed"]} -> 2,
+    {Key["manifest"], Key["source"], Key["parent"], Key["name"]} -> "Other",
+    {Key["comparison"], Key["baseline"], Key["outcome"]} -> "one_pass",
+    {Key["comparison"], Key["hit"]} -> False,
+    {Key["comparison"], Key["parent"], Key["misses"], 1, Key["ticks"]} -> 32,
+    {Key["comparison"], Key["focus"], Key["parent"], Key["trace"], Key["states"], 1} -> "503",
+    {Key["comparison"], Key["focus"], Key["child"], Key["witness"], Key["value"]} -> "1"}, invalidCopy] &&
+  FailureQ[ImportOrbitExport[FileNameJoin[{here, "3729-a.trace.json"}]]] &&
+  FailureQ[ImportOrbitExport[FileNameJoin[{here, "missing-export.json"}]]],
+  "Reject inconsistent exports, missing files and single traces"];
 If[MemberQ[args, "--driver"],
+  (* Create real exports in isolation, then remove the databases before decoding. *)
+  exported[id_, options___] := Module[{folder = CreateDirectory[], db, cmd, run, saved},
+    db = FileNameJoin[{folder, "test.sqlite"}];
+    cmd[args___] := RunProcess[{"python3", "-B", "-m", "orbitlab", args}, All,
+      ProcessDirectory -> DirectoryName[here]];
+    run = cmd["run", db, Sequence @@ OrbitLab`Private`pairFiles[id], options];
+    saved = If[run["ExitCode"] === 0, cmd["export", db, "--index", "0"], run];
+    DeleteDirectory[folder, DeleteContents -> True];
+    If[saved["ExitCode"] =!= 0, Print[saved["StandardError"]]; Exit[1]];
+    ImportString[saved["StandardOutput"], "RawJSON"]];
+  compact = exported["16813", "--cutoff", "4096", "--small-cutoff", "256", "--deadline", "64",
+    "--horizon", "96", "--focus-seed", "4015", "--evidence-limit", "1"];
+  compactView = OrbitLab`Private`decodeExport[compact]["Comparison"];
+  check[compactView["EvidenceLimit"] === 1 && compactView["Parent"]["miss_count"] === 4 &&
+    First[compactView["Parent"]["misses"]]["seed"] === "4009" && compactView["Seed"] === 4015 &&
+    compactView["Focus"]["Parent"]["Ticks"] === 78 &&
+    !FreeQ[OrbitComparisonView[compactView], "Evidence limit per list   1     /     counts include every tested seed"],
+    "Compact export preserves a focused miss outside the retained list"];
+  stopped = exported["3729", "--cutoff", "4096", "--small-cutoff", "512", "--deadline", "32",
+    "--stop-on-reject", "--evidence-limit", "1"];
+  rejected = OrbitLab`Private`decodeExport[stopped];
+  rejectedPanel = OrbitLab`Private`exportPanel[rejected];
+  check[rejected["Comparison"]["BaselineOnly"] === True && rejected["Comparison"]["Cutoff"] === 512 &&
+    rejected["Manifest"]["budgets"]["cutoff"] === 4096 && rejected["Hit"] === False &&
+    !FreeQ[rejectedPanel, "BASELINE ONLY"] && !FreeQ[rejectedPanel, "Larger test skipped"],
+    "Early rejection shows only the measured range and labels the skipped test"];
+  unresolved = exported["3729", "--cutoff", "16", "--small-cutoff", "8", "--deadline", "32",
+    "--max-bits", "1", "--focus-seed", "3", "--stop-on-reject", "--evidence-limit", "1"];
+  u = OrbitLab`Private`decodeExport[unresolved]["Comparison"];
+  check[u["Outcome"] === "inconclusive" && u["BaselineOnly"] === False &&
+    !FreeQ[OrbitComparisonView[u], "0 of 14 passed     /     14 unresolved"],
+    "Unresolved baseline continues the sweep and shows the full count for a capped list"];
+  check[AllTrue[{ReplacePart[stopped, {Key["manifest"], Key["budgets"], Key["stop_on_reject"]} -> False],
+      ReplacePart[stopped, {Key["comparison"], Key["outcome"]} -> "one_pass"],
+      ReplacePart[compact, {Key["manifest"], Key["budgets"], Key["evidence_limit"]} -> 2],
+      ReplacePart[compact, {Key["comparison"], Key["parent"], Key["misses"]} -> {}]},
+      FailureQ[OrbitLab`Private`decodeExport[#]] &], "Reject inconsistent early-stop or capped evidence"];
   check[(evaluateCell /@ Cases[inputs, {s_, True} :> s]) === {True} && driverTrace === trace,
     "Python notebook cell agrees with all 97 saved states"];
   check[buttonRuns[book] === {trace}, "Saved Run Python button reproduces the trace"];
@@ -228,6 +300,15 @@ check[Count[ToBoxes[initialPanel], _GraphicsBox, Infinity] == 2, "Initial explor
 If[MemberQ[args, "--frontend"],
   picture = UsingFrontEnd[Rasterize[initialPanel, "Image", ImageResolution -> 96]];
   check[ImageQ[picture] && Min[ImageDimensions[picture]] > 500, "Front-end rendering"];
+  offlinePanel = initialView[OrbitExportViewer[] /. {
+    HoldPattern[Set[s_Symbol, None]] :> Set[s, record],
+    HoldPattern[Set[s_Symbol, ""]] :> Set[s, "3729.export.json"]}];
+  offlinePicture = UsingFrontEnd[Rasterize[offlinePanel, "Image", ImageResolution -> 96]];
+  check[ImageQ[offlinePicture] && Min[ImageDimensions[offlinePicture]] > 500 &&
+    !FreeQ[offlinePanel, IntegerString[504 2^96]] && !FreeQ[offlinePanel, "No state after tick 1"] &&
+    Count[ToBoxes[offlinePanel], _GraphicsBox, Infinity] == 2, "Offline export rendering at tick 96"];
+  If[failures == 0 && MemberQ[args, "--export-preview"],
+    Export[FileNameJoin[{here, "export-preview.png"}], offlinePicture]];
   If[MemberQ[args, "--driver"],
     analysisPanel = initialView[OrbitAnalysisView[delayed]];
     analysisPicture = UsingFrontEnd[Rasterize[analysisPanel, "Image", ImageResolution -> 96]];
