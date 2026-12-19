@@ -1,0 +1,8 @@
+{
+  "format": "orbit-lab.rule.v1",
+  "name": "Shortcut Collatz",
+  "expr": ["parity",
+    ["shr", ["add", ["add", ["add", "x", "x"], "x"], 1], 1],
+    ["shr", "x", 1]
+  ]
+}

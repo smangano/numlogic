@@ -1,6 +1,6 @@
 # Orbit Lab in Wolfram Notebooks
 
-Open **[OrbitLab.nb](OrbitLab.nb)** in Wolfram Desktop or Mathematica. Keep [OrbitLab.wl](OrbitLab.wl) and [3729-a.trace.json](3729-a.trace.json) in the same folder. Choose **Evaluation → Evaluate Notebook**. No Python installation is required for these examples.
+Open **[OrbitLab.nb](OrbitLab.nb)** in Wolfram Desktop or Mathematica. Keep [OrbitLab.wl](OrbitLab.wl) and [3729-a.trace.json](3729-a.trace.json) in the same folder. Choose **Evaluation → Evaluate Notebook**. The first explorer uses local Wolfram functions. The **Run a Python rule** section uses the driver in the parent directory.
 
 ![Orbit explorer showing the moving six-bit block from 504](preview.png)
 
@@ -14,6 +14,12 @@ Open **[OrbitLab.nb](OrbitLab.nb)** in Wolfram Desktop or Mathematica. Keep [Orb
 
 Try [3729](../../notes/orbit-feedback-design.md#why-504-doubles-forever) at 504, 15043 at 1,466 and 5638 at 1,008. They illustrate a moving block of ones, a period-eight cycle and a descent at tick 86. The other choices are 3729 B, shortcut Collatz and 3533. See the [controls](../CONTROLS.md) for their definitions.
 
+## Run a Python rule
+
+Keep the full `orbit-lab/` directory together. Select **3729 A**, **3729 B** or **Shortcut Collatz**, or click **Choose rule…** to select your own [rule file](../README.md#rule-format). Enter a nonnegative seed and step count, then click **Run Python**. Change either field and rerun to refresh the result. Moving the slider uses the existing states. **Save trace** writes a portable trace, distinct from the rule that produced it.
+
+The **Check Python against Wolfram** cell compares every state of a fresh 96-step run from 504 to the saved trace. A match returns `True`. Without Python, the check displays a failure and the local explorer and saved trace remain available.
+
 ## Use the package in another notebook
 
 Evaluate the load cell separately. The example assumes the notebook is beside the package. In a different folder supply the package’s absolute path.
@@ -24,6 +30,20 @@ Get[FileNameJoin[{NotebookDirectory[], "OrbitLab.wl"}]]
 
 ~~~wl
 OrbitExplorer[]
+~~~
+
+Use the same driver panel in another notebook with `OrbitRunner[]`. To request values directly, evaluate
+
+~~~wl
+result = RunOrbitTrace["examples/3729-a.json", 504, 96];
+If[FailureQ[result], result, OrbitView[result, 6]]
+~~~
+
+The package runs `python3` with an argument list, using the parent of the package directory as its working directory. Relative rule paths start there. Absolute paths work too. A failed process returns a Wolfram `Failure` with the exit code and standard error when available. If the front end cannot find Python, pass an absolute executable path to either call.
+
+~~~wl
+OrbitRunner["PythonExecutable" -> "/usr/bin/python3"]
+RunOrbitTrace["examples/shortcut.json", 3, 4, "PythonExecutable" -> "/usr/bin/python3"]
 ~~~
 
 Use your own Wolfram function or an existing list of orbit values. The step function runs locally. A file supplies only a label and numbers.
@@ -48,7 +68,7 @@ ImportOrbitTrace[path] === small
 
 ## Trace format
 
-A version 1 trace is one UTF-8 JSON object. This is the interface between the notebook and the [planned M01 driver](../milestones/M01-trace.md).
+A version 1 trace is one UTF-8 JSON object. This is the interface between the notebook and the [M01 driver](../milestones/M01-trace.md).
 
 ~~~json
 {
@@ -60,7 +80,7 @@ A version 1 trace is one UTF-8 JSON object. This is the interface between the no
 
 The rule is a nonempty display label. The states are a nonempty list of canonical unsigned base-ten strings, using `"0"` for zero. The first value is the seed. Each following state is one tick later. A trace of length one has zero updates. Numeric JSON states, signs, whitespace, leading zeros and unknown versions are rejected. The importer uses digit conversion and never evaluates file contents as Wolfram code. Invalid traces return `Failure`. Within Wolfram, `"Rule"` and `"States"` are the keys of an association, and each state is an exact integer.
 
-This file captures observed values. Replay of the original rule and experiment settings will use the [M04 manifest](../milestones/M04-replay.md). The current interface works with local Wolfram functions and trace files. Direct Python calls, synchronized pair comparisons and browsing stored runs are on the [roadmap](../ROADMAP.md#wolfram-notebook-integration).
+This file captures observed values. Replay of the original rule and experiment settings will use the [M04 manifest](../milestones/M04-replay.md). Synchronized pair comparisons and browsing stored runs are on the [roadmap](../ROADMAP.md#wolfram-notebook-integration).
 
 ## Maintenance
 
@@ -70,7 +90,8 @@ Edit [build.wls](build.wls) for notebook text or cells and [OrbitLab.wl](OrbitLa
 kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
 "$kernel" -noinit -noprompt -script build.wls
 "$kernel" -noinit -noprompt -script test.wls
+"$kernel" -noinit -noprompt -script test.wls --driver
 "$kernel" -noinit -noprompt -script test.wls --frontend --preview
 ~~~
 
-The tests evaluate the generated input cells in order, substituting this directory for `NotebookDirectory[]`. They exercise the six examples, invalid inputs, exact large integers and chart construction. The optional front-end pass renders the controls at their initial values. It does not drive live clicks or system dialogs. On a configured WolframScript installation, `wolframscript -file test.wls` also runs the kernel checks.
+The default tests evaluate the standalone cells in order, substituting this directory for `NotebookDirectory[]`. They exercise the six examples, invalid inputs, exact large integers and chart construction. Add `--driver` to evaluate the Python check cell and the saved button action, compare the CLI to Wolfram and check failure handling. The optional front-end pass renders the initial explorer. It does not drive live clicks or system dialogs. On a configured WolframScript installation, `wolframscript -file test.wls` also runs the kernel checks.

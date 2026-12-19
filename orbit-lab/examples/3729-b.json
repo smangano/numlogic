@@ -1,0 +1,8 @@
+{
+  "format": "orbit-lab.rule.v1",
+  "name": "Pair 3729 B",
+  "expr": ["and",
+    ["xor", ["add", "x", "x"], ["add", "x", "x"]],
+    ["xor", ["shl", "x", 6], ["add", "x", 7]]
+  ]
+}

@@ -5,26 +5,35 @@ sample = OrbitTrace["Pair 3729 A", BitAnd[2 #, BitXor[64 #, # + 7]] &, 504, 96];
 If[!StringQ[ExportOrbitTrace[FileNameJoin[{here, "3729-a.trace.json"}], sample]], Exit[1]];
 
 input[s_] := Cell[BoxData[s], "Input"];
-panel = ToBoxes[OrbitExplorer[], StandardForm];
-If[Head[panel] =!= DynamicModuleBox, Print["Missing interactive panel"]; Exit[1]];
 (* The saved output uses the same sibling package as the editable cells. *)
-panel = Append[panel, Initialization :> Get[FileNameJoin[{NotebookDirectory[], "OrbitLab.wl"}]]];
+live[s_, expr_] := Module[{panel = ToBoxes[expr, StandardForm]},
+  If[Head[panel] =!= DynamicModuleBox, Print["Missing interactive panel"]; Exit[1]];
+  panel = Append[panel, Initialization :> Get[FileNameJoin[{NotebookDirectory[], "OrbitLab.wl"}]]];
+  Cell[CellGroupData[{input[s], Cell[BoxData[panel], "Output"]}, Open]]
+];
 cells = {
   Cell["Orbit Lab", "Title", FontColor -> RGBColor["#153248"]],
   Cell["One edit, two orbits", "Subtitle", FontColor -> RGBColor["#007C76"]],
   Cell["Select a rule, type a seed and press Return. Drag the tick slider or step one tick at a time. The orange row marks the selected state. For wide numbers, switch between the low and high bits of the visible rows. Save trace exports all the states.", "Text"],
   Cell["Keep OrbitLab.wl beside this notebook. Enable dynamic content for this trusted notebook or choose Evaluation > Evaluate Notebook to load the examples.", "Text"],
   Cell[BoxData["Get[FileNameJoin[{NotebookDirectory[], \"OrbitLab.wl\"}]]"], "Input", InitializationCell -> True],
-  Cell[CellGroupData[{input["OrbitExplorer[]"], Cell[BoxData[panel], "Output"]}, Open]],
+  live["OrbitExplorer[]", OrbitExplorer[]],
   Cell["Three things to try", "Section"],
   Cell["Start at 504. Compare 3729 A and 3729 B. In A, six consecutive ones move one position to the left at each tick. In B, replacing one XOR with addition makes the output zero.", "Item"],
   Cell["Choose 15043. The start returns at tick 8. A repeated state in a deterministic machine fixes its entire future.", "Item"],
   Cell["Choose 5638. Compare tick 64 with tick 86. A long wait to fall below the seed is not a proof of escape.", "Item"],
+  Cell["Run a Python rule", "Section"],
+  Cell["Choose one of the three JSON rules or open a rule file. Enter the seed and number of steps, then click Run Python. Moving the slider reuses the trace. The local explorer above and the saved trace below work without Python.", "Text"],
+  live["OrbitRunner[]", OrbitRunner[]],
   Cell["Read a saved trace", "Section"],
   Cell["Tick zero is the first entry. States in the file are decimal strings, so even the last value below comes back as an exact integer.", "Text"],
   input["saved = ImportOrbitTrace[FileNameJoin[{NotebookDirectory[], \"3729-a.trace.json\"}]];"],
   input["{First[saved[\"States\"]], Last[saved[\"States\"]], Last[saved[\"States\"]] == 504*2^96}"],
   input["OrbitView[saved, 8]"],
+  Cell["Check Python against Wolfram", "Subsection"],
+  Cell["This optional cell runs the 3729 A rule from the project directory. True means that all 97 states, including the seed, match the saved Wolfram trace. If Python is unavailable, the other sections still work.", "Text"],
+  Cell[BoxData["driverTrace = RunOrbitTrace[\"examples/3729-a.json\", 504, 96];\nIf[FailureQ[driverTrace], driverTrace, driverTrace[\"States\"] === saved[\"States\"]]"],
+    "Input", CellTags -> "PythonDriver"],
   Cell["To inspect a different JSON file, use this button. A file contains values and a label. It never supplies an executable step function.", "Text"],
   input["Button[\"Open trace...\", Module[{path = SystemDialogInput[\"FileOpen\"], t}, If[StringQ[path], t = ImportOrbitTrace[path]; If[FailureQ[t], Print[t], Print[OrbitView[t]]]]], Method -> \"Queued\"]"],
   Cell["Use your own function", "Section"],

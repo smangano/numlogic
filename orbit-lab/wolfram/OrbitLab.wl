@@ -3,6 +3,8 @@ BeginPackage["OrbitLab`"];
 
 OrbitTrace::usage = "OrbitTrace[name, states] wraps exact nonnegative states starting at tick zero. OrbitTrace[name, step, seed, ticks] computes a local example.";
 ImportOrbitTrace::usage = "ImportOrbitTrace[path] reads an orbit-lab.trace.v1 JSON file into an association.";
+RunOrbitTrace::usage = "RunOrbitTrace[file, seed, steps] runs a Python rule from the Orbit Lab directory. Use the PythonExecutable option to choose an interpreter.";
+OrbitRunner::usage = "OrbitRunner[] gives notebook controls for running a Python rule and viewing the result.";
 ExportOrbitTrace::usage = "ExportOrbitTrace[path, trace] writes a portable JSON trace with exact decimal strings.";
 OrbitFrame::usage = "OrbitFrame[trace, tick, side] draws the trace at one tick. Use Low or High as a string to choose the bit window.";
 OrbitView::usage = "OrbitView[trace] opens interactive playback of a trace.";
@@ -11,6 +13,7 @@ OrbitExplorer::usage = "OrbitExplorer[] lets you change the rule, seed and numbe
 Begin["`Private`"];
 
 format = "orbit-lab.trace.v1";
+projectDir = DirectoryName[ExpandFileName[$InputFileName], 2];
 bad[why_] := Failure["OrbitTrace", <|"MessageTemplate" -> why|>];
 natural[n_] := IntegerQ[n] && n >= 0;
 decimal[s_] := StringQ[s] && StringMatchQ[s, RegularExpression["0|[1-9][0-9]*"]];
@@ -25,15 +28,40 @@ OrbitTrace[name_String, step_, seed_?natural, ticks_?natural] := Catch[
     seed, ticks]], invalidStep];
 OrbitTrace[___] := bad["Use a name and states, or a name, step function, nonnegative seed and tick count."];
 
-ImportOrbitTrace[path_String] := Module[{data, digits},
-  data = Quiet[Check[Import[path, "RawJSON"], $Failed]];
+decodeTrace[data_] := Module[{digits},
   If[!AssociationQ[data] || data["format"] =!= format || !StringQ[data["rule"]],
-    Return[bad["Expected a local Orbit Lab trace in format orbit-lab.trace.v1."]]];
+    Return[bad["Expected an Orbit Lab trace in format orbit-lab.trace.v1."]]];
   digits = data["states"];
   If[!ListQ[digits] || !AllTrue[digits, decimal],
     Return[bad["Each state must be a decimal string without a sign or extra leading zeros."]]];
   OrbitTrace[data["rule"], FromDigits /@ digits]
 ];
+
+ImportOrbitTrace[path_String] := decodeTrace[Quiet[Check[Import[path, "RawJSON"], $Failed]]];
+
+Options[RunOrbitTrace] = {"PythonExecutable" -> "python3"};
+RunOrbitTrace[file_String, seed_?natural, steps_?natural, OptionsPattern[]] := Module[
+  {python = OptionValue["PythonExecutable"], response, trace},
+  If[!StringQ[python] || python == "" || file == "",
+    Return[bad["Supply a Python executable and a rule file."]]];
+  If[!FileExistsQ[FileNameJoin[{projectDir, "orbitlab", "__main__.py"}]],
+    Return[bad["The Python driver is missing. Keep the wolfram folder inside orbit-lab."]]];
+  response = Quiet[RunProcess[
+    {python, "-B", "-m", "orbitlab", "trace", "--seed", IntegerString[seed],
+     "--steps", IntegerString[steps], "--", file}, All, ProcessDirectory -> projectDir]];
+  If[!AssociationQ[response],
+    Return[bad["Could not start " <> python <> ". Check the PythonExecutable option."]]];
+  If[response["ExitCode"] =!= 0,
+    Return[Failure["OrbitDriver", <|"MessageTemplate" -> "Python exited with code `1`. `2`",
+      "MessageParameters" -> {response["ExitCode"], StringTrim[response["StandardError"]]},
+      "ExitCode" -> response["ExitCode"], "StandardError" -> response["StandardError"]|>]]];
+  trace = decodeTrace[Quiet[Check[ImportString[response["StandardOutput"], "RawJSON"], $Failed]]];
+  If[FailureQ[trace], Return[trace]];
+  If[Length[trace["States"]] =!= steps + 1 || First[trace["States"]] =!= seed,
+    Return[bad["The driver returned a different seed or number of ticks."]]];
+  trace
+];
+RunOrbitTrace[___] := bad["Supply a rule file, a nonnegative integer seed and a nonnegative tick count."];
 
 ExportOrbitTrace[path_String, t_] := If[valid[t],
   Quiet[Check[Export[path, <|"format" -> format, "rule" -> t["Rule"],
@@ -153,6 +181,28 @@ OrbitExplorer[] := DynamicModule[{choice = 1, seed = "504", ticks = 96},
         OrbitView[OrbitTrace[example[[1]], example[[4]], FromDigits[seed], ticks], example[[3]]]],
       label["Enter a nonnegative decimal integer and press Return.", 13, amber]],
       TrackedSymbols :> {choice, seed, ticks}]}, Spacings -> 1.1]];
+
+(* Only the Run button invokes Python. Moving the tick slider reuses the result. *)
+Options[OrbitRunner] = Options[RunOrbitTrace];
+OrbitRunner[OptionsPattern[]] := With[{python = OptionValue["PythonExecutable"]},
+  DynamicModule[{file = "examples/3729-a.json", seed = "504", ticks = "96", output = None},
+    Column[{
+      Row[{SetterBar[Dynamic[file], {"examples/3729-a.json" -> "3729 A",
+        "examples/3729-b.json" -> "3729 B", "examples/shortcut.json" -> "Shortcut Collatz"}],
+        Spacer[12], Button["Choose rule...", Module[{p = SystemDialogInput["FileOpen"]},
+          If[StringQ[p], file = p]], Method -> "Queued"]}],
+      Dynamic[mono[file, 12, muted], TrackedSymbols :> {file}],
+      Row[{"Seed  ", InputField[Dynamic[seed], String, FieldSize -> 15],
+        Spacer[16], "Steps  ", InputField[Dynamic[ticks], String, FieldSize -> 7], Spacer[16],
+        Button["Run Python", output = If[decimal[seed] && decimal[ticks],
+          RunOrbitTrace[file, FromDigits[seed], FromDigits[ticks], "PythonExecutable" -> python],
+          bad["Enter whole nonnegative numbers without leading zeros."]], Method -> "Queued"]}],
+      Dynamic[Which[output === None, label["Select a rule and run it to see the trace.", 12, muted],
+        FailureQ[output], output,
+        True, Column[{label["Last run    /    seed " <> IntegerString[First[output["States"]]] <>
+            "    /    " <> IntegerString[Length[output["States"]] - 1] <> " steps", 12, muted],
+          OrbitView[output]}]], TrackedSymbols :> {output}]
+    }, Spacings -> 1.1]]];
 
 End[];
 EndPackage[];
