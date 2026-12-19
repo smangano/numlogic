@@ -46,6 +46,29 @@ git diff --exit-code --stat
 - [Command tests](../tests/test_run_cli.py) cover repeated resume, changed grammar weights and deadline, and replay with the database and source files gone. Replay detected a changed trace and rejected altered evidence even when its checksum was recomputed. The supplied example also verified under Python 3.9.6 in a directory containing only the JSON, using the package on `PYTHONPATH`.
 - Wolfram 15.0.1 passed 66 integrated checks. Rebuilding the notebook left no diff. In a separate copy of just `wolfram/`, `"$kernel" -noinit -noprompt -script test.wls` passed 33 checks. Saved button actions and native rendering preserved 504 at tick zero, B's descent to 0 at tick 1, A's miss at tick 32 and its exact 105-bit state at tick 96. Live clicks and native file dialogs were outside the automated tests.
 
-**Decisions and limits.** One writer owns a database. Each proposal keeps full M03 evidence except the two reconstructible state arrays. Large failure lists can still use substantial storage. The M03 generator restarts from the three seeds and the next zero-based proposal index. Runtime or driver source changes block resume. The replay command checks arithmetic independently of the original machine. The notebook displays recorded evidence. No acceptance failures remain.
+**Decisions and limits.** One writer owns a database. By default each proposal keeps full M03 evidence except the two reconstructible state arrays. Large failure lists can still use substantial storage. The M03 generator restarts from the three seeds and the next zero-based proposal index. Runtime or driver source changes block ordinary resume. The replay command checks arithmetic independently of the original machine. The notebook displays recorded evidence. No acceptance failures remain.
 
 **Next eligible milestone** is [M05](M05-baseline.md). Its historical generator must retain its own random draw sequence, rejection history, deduplication and one-based eligible-pair numbering. M04 keeps every indexed proposal, so its counts are not the historical experiment.
+
+### PR 9 review follow-up
+
+[d4a5442](https://github.com/smangano/numlogic/commit/d4a5442) addresses the [three review comments](https://github.com/smangano/numlogic/pull/9). [Saved runs](../RUNS.md) can stop after small-range rejection, cap evidence and record a deliberate runtime change. A database becomes visible under the requested name only after initialization succeeds.
+
+To reproduce the storage check, use a new directory and run both commands from `orbit-lab/`. The measurements below compare the original implementation at [506dd67](https://github.com/smangano/numlogic/commit/506dd67) with the review changes on the same Mac. Timing is a single local observation.
+
+~~~sh
+mkdir -p runs
+python3 -B -m orbitlab run runs/all.sqlite --generate configs/demo.json --count 300 --cutoff 4096 --small-cutoff 256 --deadline 32
+python3 -B -m orbitlab run runs/bounded.sqlite --generate configs/demo.json --count 300 --cutoff 4096 --small-cutoff 256 --deadline 32 --stop-on-reject --evidence-limit 3
+~~~
+
+| Run | Database bytes | Elapsed | Eligible | Rejected | Larger tests skipped |
+|---|---:|---:|---:|---:|---:|
+| Original | 228,851,712 | 17.6 s | 53 | 247 | 0 |
+| Both options | 1,228,800 | 1.9 s | 53 | 247 | 247 |
+
+All 300 ordered identities, eligibility decisions and hit flags matched and all 300 bounded exports replayed. All 53 eligible comparisons and focused traces agreed. This sample had no hits. The [bounded-run tests](../tests/test_bounded_runs.py) also check a confirmed hit, an unresolved baseline and a failure paired with an unknown.
+
+The [storage tests](../tests/test_store.py) check interrupted initialization, a competing file, version-1 migration, changed runtime history and rollback. A separate seven-proposal run started on Python 3.9.6 with schema 1. It switched to 3.15.2 at index 2 and back to 3.9.6 at index 6. Each switch required explicit authorization. The first export stayed byte-identical and every index replayed. The last-proposal check cannot establish that all future draws will agree.
+
+In a clean copy, 94 tests passed per Python version, with 70 integrated and 33 standalone Wolfram checks. The viewer labels skipped ranges and handles a focused event outside a capped list. The original offline export still opens and the notebook rebuild is byte-identical.

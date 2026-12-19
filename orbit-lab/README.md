@@ -243,7 +243,9 @@ From `orbit-lab/`, verify the bundled example or save a new experiment using the
 python3 -B -m orbitlab replay wolfram/3729.export.json
 ~~~
 
-The command checks the file and recomputes the entire comparison. It returns `verified: true` only if the records agree, including both traces and every miss and unknown. The [Wolfram viewer](wolfram/README.md#open-a-saved-pair) displays the saved evidence without rerunning the experiment.
+The command checks the file and repeats the comparison with the recorded settings. It returns `verified: true` only if the records agree, including both traces and every retained miss and unknown. The [Wolfram viewer](wolfram/README.md#open-a-saved-pair) displays the saved evidence without rerunning the experiment.
+
+For larger runs, [skip the larger test after a definite small-range failure](RUNS.md#skip-ineligible-pairs-and-limit-stored-evidence) with `--stop-on-reject` and bound the stored lists with `--evidence-limit N`. Both settings also work with `compare`. The default still checks every seed and saves all evidence. See the [runtime change guide](RUNS.md#resume-after-a-python-or-driver-update) before resuming a run after an upgrade.
 
 ## Working one milestone at a time
 
