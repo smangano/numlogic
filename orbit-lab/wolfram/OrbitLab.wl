@@ -58,6 +58,7 @@ runDriver[command_, file_, seed_, steps_, python_, maxSteps_, maxBits_, args_] :
     Return[bad["The Python driver is missing. Keep the wolfram folder inside orbit-lab."]]];
   response = Quiet[RunProcess[Join[
     {python, "-B", "-m", "orbitlab", command, "--seed", IntegerString[seed]},
+    If[command == "analyze", {"--max-steps", IntegerString[maxSteps]}, {}],
     args, {"--max-bits", IntegerString[maxBits], "--", file}],
     All, ProcessDirectory -> projectDir]];
   If[!AssociationQ[response],
@@ -87,9 +88,10 @@ validAnalysis[a_] := Module[{states, seed, last, tick, before, d, h, bits, reaso
   If[!AssociationQ[a] || !valid[a["Trace"]], Return[False]];
   states = a["Trace"]["States"]; seed = First[states]; last = Last[states];
   tick = Length[states] - 1; before = Most[states];
-  {d, h, bits} = Lookup[a, {"Deadline", "Horizon", "MaxBits"}];
+  d = a["Deadline"]; h = a["Horizon"]; bits = a["MaxBits"];
   If[!AllTrue[{d, h, bits}, natural] || d > h || bits < 1 || tick > h || a["Ticks"] =!= tick ||
-     !DuplicateFreeQ[before] || !AllTrue[before, # >= seed && bitWidth[#] <= bits &], Return[False]];
+     Length[DeleteDuplicates[before]] =!= tick ||
+     !AllTrue[before, # >= seed && bitWidth[#] <= bits &], Return[False]];
   reason = a["StopReason"]; w = a["Witness"];
   If[a["Answer"] =!= Which[reason === "descent" && tick <= d, "yes",
        reason === "bit_limit" && tick < d, "unknown", True, "no"], Return[False]];
@@ -224,7 +226,7 @@ analysisSummary[pos_, a_] := With[
       Spacer[10], label["Horizon", 12, muted], mono[IntegerString[a["Horizon"]]],
       Spacer[10], label["Bit limit", 12, muted], mono[IntegerString[a["MaxBits"]]]}, Spacer[7]],
     Row[{label["Below seed by tick " <> IntegerString[d] <> "?   ", 14],
-      label[ToUpperCase[answer], 14, If[answer === "yes", teal, amber]], Spacer[20],
+      label[ToUpperCase[answer], 14, Switch[answer, "yes", teal, "no", amber, "unknown", muted]], Spacer[20],
       label[Switch[reason,
         "descent", "First descent at tick " <> IntegerString[k],
         "repetition", "Repeat at tick " <> IntegerString[k] <> "    /    period " <> IntegerString[w["Period"]],

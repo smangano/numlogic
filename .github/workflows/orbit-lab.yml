@@ -27,3 +27,20 @@ jobs:
         run: |
           python3 --version
           python3 -B -m unittest discover -s tests -v
+
+  analysis-validator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Check the notebook's Wolfram Language validator with Mathics3
+        working-directory: orbit-lab
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/mathics"
+          source "$RUNNER_TEMP/mathics/bin/activate"
+          python -m pip install --only-binary=:all: Mathics3==10.0.1 packaging==26.4
+          mathics -q -f wolfram/test-analysis.wls | tee "$RUNNER_TEMP/validator.log"
+          grep -Fxq 'PASS Orbit Lab analysis validator' "$RUNNER_TEMP/validator.log"

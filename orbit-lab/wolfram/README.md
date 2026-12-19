@@ -26,6 +26,8 @@ The **Check Python against Wolfram** cell compares every state of a fresh 96-ste
 
 Click **Analyze** with the defaults. Rule 5638 starts at 1,008. Does it fall strictly below 1,008 by tick 64, including that tick? **No.** The horizon of 96 allows a longer look. The first descent occurs at tick 86 and the run stops there.
 
+The answer stays visible as you move between ticks. **YES** is teal, **NO** is amber and **UNKNOWN** is muted gray. Use **Choose rule…** to load either member of the [five historical pairs](../CONTROLS.md#original-paired-rules), including 16813. Set the seed explicitly when opening a file.
+
 ![The analysis panel shows the missed deadline at tick 64 and the first descent at tick 86](analysis-preview.png)
 
 - Click **Deadline 64** to see 16,470,176,169,984. Click **Descent 86** to see zero. The dashed line marks the deadline when the orange cursor is elsewhere. Moving the cursor leaves the answer unchanged.
@@ -121,9 +123,12 @@ Edit [build.wls](build.wls) for notebook text or cells and [OrbitLab.wl](OrbitLa
 ~~~sh
 kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
 "$kernel" -noinit -noprompt -script build.wls
+"$kernel" -noinit -noprompt -script test-analysis.wls
 "$kernel" -noinit -noprompt -script test.wls
 "$kernel" -noinit -noprompt -script test.wls --driver
 "$kernel" -noinit -noprompt -script test.wls --frontend --preview
 ~~~
+
+[GitHub Actions](../../.github/workflows/orbit-lab.yml) runs [test-analysis.wls](test-analysis.wls) under Mathics3 in an isolated job. It loads the actual `validAnalysis` definition from the package and tries all three answers against each report, including inconsistent reports that should accept none. Mathics3 is only a CI dependency. The native Wolfram checks below cover the notebook interface, Python bridge and rendering.
 
 The default tests evaluate the standalone cells in order, substituting this directory for `NotebookDirectory[]`. They exercise the six examples, exact large integers, chart construction, invalid reports and jump buttons. Add `--driver` to evaluate the Python check cell and saved button actions, compare all 97 states of each example with Wolfram, and check the four stop reasons. The optional front-end pass renders the initial explorer and, with `--driver`, the analysis report. It does not drive live clicks or system dialogs. On a configured WolframScript installation, `wolframscript -file test.wls` also runs the kernel checks.

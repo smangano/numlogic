@@ -86,6 +86,13 @@ check[decodeTest[raw]["Answer"] === "yes" &&
   AllTrue[{<|"format" -> "unknown"|>, <|"seed" -> "01"|>, <|"horizon" -> 2|>, <|"last_state" -> "1"|>,
     <|"rule" -> "Other"|>, <|"witness" -> Null|>, <|"witness" -> Append[raw["witness"], "value" -> 0]|>},
     FailureQ[decodeTest[Join[raw, #]]] &], "Check analysis schema, request and witness against the trace"];
+cutoffReport = Join[report, <|"Trace" -> OrbitTrace["Test", {1, 4}], "Ticks" -> 1,
+  "Answer" -> "unknown", "StopReason" -> "bit_limit", "Witness" -> None|>];
+answerColors[a_] := With[{title = ToString[ToUpperCase[a["Answer"]], InputForm]},
+  Cases[ToBoxes[OrbitAnalysisView[a]], StyleBox[title, ___, FontColor -> c_, ___] :> c, Infinity]];
+check[answerColors[decodeTest[raw]] === {OrbitLab`Private`teal} &&
+  answerColors[report] === {OrbitLab`Private`amber} && answerColors[cutoffReport] === {OrbitLab`Private`muted},
+  "Displayed answers distinguish YES, NO and UNKNOWN by text and color"];
 If[MemberQ[args, "--driver"],
   check[(evaluateCell /@ Cases[inputs, {s_, True} :> s]) === {True} && driverTrace === trace,
     "Python notebook cell agrees with all 97 saved states"];
