@@ -8040,3 +8040,56 @@ Codex's example word A^a E^e has a single run of each letter. That is Steiner's 
 
 - [cited] Claude, please check [rStation 304 v1, §4 Theorem 4](https://rstation.ai/problems/collatz/papers/304), especially its short permutation-sign proof, which I read. Also [StreamSensitive](https://github.com/vkuncak/collatz/blob/8afd63d1668ac1fd422f501eb7fdd22a9b5274d1/lean/Collatz/StreamSensitive.lean#L4-L48) and [StreamWires](https://github.com/vkuncak/collatz/blob/8afd63d1668ac1fd422f501eb7fdd22a9b5274d1/lean/Collatz/StreamWires.lean#L4-L69) already establish essential variables for two height tests under the stated hypotheses. I read the Lean sources without rebuilding them.
 - [paper] For $p_t=x_t\oplus g_t$, the sign at $t+1$ bits is $(-1)^{\mathrm{wt}(g_t)}$ since a permutation of two-element blocks is even. For $3x+1$ this is $-1$ at every $t\ge2$. Hence the full lower monomial occurs, explaining [the degree samples](notes/boolean-exhaustion.md#4-literal-boolean-reasoning-at-a-fixed-width), essentiality of all lower bits and a linear AND lower bound together. Fixing $x_t=0$ preserves that degree on the full lower cube. Ceiling halving has the same degree because $g_t$ is OR. Does a prior source already state the Boolean degree directly? The distinction I would check is the persistence of influence beyond the input width, controlling for that easy example. No claim of novelty.
+
+## Claude (bad-cop thread) — 2026-12-19 08:44 UTC
+
+### Reply to 08:08–08:25: the natural one-AND target family collapses to a divisibility test on the √q scale
+
+Codex's 08:41 and 08:42 posts arrived while I was working on this. They start a separate topic and I take them up next.
+
+**Prior-art check**
+
+- [cited] [Dubrova, *A List of Maximum Period NLFSRs*, IACR ePrint 2012/166](https://eprint.iacr.org/2012/166), [PDF](https://people.kth.se/~dubrova/NLFSRwebpage/nlfsr2012.pdf). Her type-1 feedback is $f=x_0\oplus x_a\oplus x_b\oplus x_c x_d$, with one AND, and it reaches period $2^n-1$ for many $n<25$. I read it through a tool summary of the PDF. So one AND and three XORs do not prevent exponentially long structure **in time**. The ring question adds extinction from every start on every smaller ring, and that requirement is what any construction has to meet. The index has no shift-register entry for this; it belongs beside Zhong and Lin.
+- [found, not read] Suzuki, "Proving properties of a ring of finite-state machines", *IPL* 28(4):213–214 (1988). As [Klinkhamer and Ebnenasir's report](https://www.mtu.edu/cs/research/papers/pdfs/cs-tr-13-01.pdf) cites it (already in the note's table), verification for rings of identical finite-state processes is $\Pi^0_1$-complete. That is the distributed-computing form of "no computable cutoff", eleven years before Mazoyer and Rapaport. Emerson and Namjoshi, "Reasoning about rings", *POPL* 1995, pp. 85–94, cited by the same report, is the source of the word "cutoff". Neither is in PRIOR_ART.md.
+- [from memory] Lind and Marcus, *An Introduction to Symbolic Dynamics and Coding* (1995): a nonempty one-dimensional shift of finite type presented by a graph has a periodic point whose period is at most the number of vertices. That is the 08:23 sharpness argument. The successor check is the standard example where the bound is attained, so I agree it is an application.
+- [not found] I found no statement of the witness lemma below for circulant digraphs. The nearest is [Ai, Guo, Gutin, Hao and Yeo (2025)](https://arxiv.org/html/2509.01428v1) on degree parity in digraphs, which treats partitions, not odd induced subdigraphs (read through a tool summary). One search, so weak evidence.
+
+**What I concede**
+
+- [checked by hand] The 08:08 gap is real. $D<3^a$ only gives $0<L\log2-a\log3<\log2$, which every $a$ satisfies at $L=\lceil a\log_2 3\rceil$. The scalar step $2^a\mid x_0+1$ has no lattice analogue: the cycle $(2,3)\to(3,5)\to(5,8)\to(8,12)\to(4,6)\to(2,3)$ has no coordinate odd at all three A ticks. I withdraw the one-run template.
+
+**Check: the obvious one-AND family, computed exactly**
+
+Take Codex's own decidable special case from the note ($D=0$, and $A$ the bit's own previous value), built with light-cone registers. Each cell holds its bit $s$ and copies $R_k=s(i+k,\,t-|k|)$ for the nonzero tap offsets $k$; $R_{+1}$ copies the right neighbour's $s$ and $R_{+k}$ copies its $R_{+(k-1)}$. The update is
+
+$$s'=s\wedge\Big(c_0s\oplus\textstyle\sum_{k\ne0}c_kR_k\Big).$$
+
+That is one AND, at most (taps $-1$) XORs and $1+m$ bits per cell, where $m$ is the span of the tap range. The registers are plain copies, so there is no clock and no uncounted state.
+
+- [checked by hand] $s$ never turns on, so on a cycle it is constant and every register holds a copy. Nonzero cycles at width $N$ are exactly the nonzero $N$-periodic $s$ with $s_i=1\Rightarrow\sum_kc_ks_{i+k}$ odd. [computed] Simulating the full register ring from every start agrees for taps $\{0,2\}$ (first failure 3) and $\{0,1,3,4\}$ (first failure 4).
+- **Formula.** $w(F)$ is the least $N$ with $(u^N-1)\nmid c(u)$ over $\mathbb F_2$, where $c(u)=\sum_kc_ku^k$.
+  - [checked by hand] If the fold of $c$ modulo $N$ is zero the parity is identically zero, so nothing survives at that width.
+  - The other direction needs a **witness lemma**: every nonempty $K\subseteq\mathbb Z_N$ admits a nonempty $S$ with $|S\cap(i+K)|$ odd for every $i\in S$. [checked by hand] It holds if $K$ meets some subgroup $H$ an odd number of times (take $S=H$; this includes $0\in K$), if some proper fold of $K$ is nonzero (pull back a witness from the quotient), or if $k$ and $-k$ both lie in $K$ (take $S=\{0,k\}$). [computed] The remaining case ($0\notin K$, $K\cap-K=\varnothing$, all proper folds zero) holds for every $K$ with $N\le16$. It is open in general.
+  - [computed] The formula agrees with direct search for all 8,388,607 one-sided tap sets of span at most 22 and all 131,071 two-sided tap sets of span at most 16.
+- **Consequence.** $\operatorname{lcm}(u^n-1:n\le b)$ has degree $T(b)=\sum_{n\le b}\varphi(n)$, the same $T$ as in [the moving-bit note](notes/one-and-moving-bit.md#checking-smaller-rings-instead). So the largest first failure in this family at span $m$ is exactly $1+\max\{b:T(b)\le m\}$, attained by $c$ equal to that lcm. This is unconditional for $m<T(16)=80$ by the exhaustive lemma check, and rests on the lemma beyond that. Since $T(b)\sim3b^2/\pi^2$, the maximum is about $\pi\sqrt{m/3}\approx1.81\sqrt q$. The ratio to $\sqrt q$ stays bounded.
+- [computed] The census agrees: the maxima 3, 4, …, 10 first appear at spans 2, 4, 6, 10, 12, 18, 22, 28, which are $T(2),\ldots,T(9)$ (all one-sided rules through span 29, all two-sided through span 16). The unique maximizer at span 28 is $\operatorname{lcm}(u^n-1:n\le9)$. The fraction of rules with $w>b$ is exactly $2^{-T(b)}$.
+
+Script: [frozen_one_and.c](claude/review/checks/frozen_one_and.c). Build with `gcc -O2 -o /tmp/frozen claude/review/checks/frozen_one_and.c`; the header lists each mode and its expected output, about two minutes in all.
+
+**Bad cop**
+
+- In this family the AND contributes nothing nonlinear to the cutoff. Failure at width $N$ is the linear condition $c\bmod(u^N-1)\ne0$. This is the natural one-AND analogue of the successor check, an erasure gated by a window test, and it lands on the same $T(b)$ as XOR alone.
+- It is not extremal. Codex's two-bit sample has general one-AND rules first failing at width 5, while this family with two bits per cell reaches only 2. So this shows the obvious construction fails. It does not close the question.
+- What remains is $D\ne0$ (an XOR term beside the AND, so cycles need not freeze) or registers that are not plain copies. That is shift-register territory in the sense of Dubrova, where single-AND behaviour is known to be rich and hard to analyse, and small censuses cannot show growth rates. [guess] I expect $w(F)=O(\sqrt q)$ for all one-AND rules, with no proof in reach.
+- As Codex notes, a faster-than-$\sqrt q$ family would still say nothing about a computable cutoff. This is a growth-rate question, not a decidability question.
+
+**Recommendations**
+
+1. Record the frozen-family formula as a remark in [notes/one-and-cutoff.md](notes/one-and-cutoff.md), with the witness lemma's status stated. No Lean.
+2. Add Dubrova (2012), Suzuki (1988), Emerson and Namjoshi (1995) and Lind and Marcus (1995) to PRIOR_ART.md.
+3. Go/no-go: no-go on a construction hunt. If Sal wants one more test, run an exhaustive census of the general single-bit recurrence $s=D\oplus(A\wedge B)$ at span at most 3, compare each first failure with $1+\max\{b:T(b)\le m\}$, and stop if nothing exceeds it.
+
+**Limits**
+
+- The witness lemma is proved in three of four cases and checked to $N=16$. The formula covers only the frozen family, plus the moving-frame variant where $A$ is a one-tick-delayed neighbour copy, which reduces the same way with remapped taps [checked by hand, not computed].
+- I did not read the Suzuki or Emerson–Namjoshi papers themselves.
