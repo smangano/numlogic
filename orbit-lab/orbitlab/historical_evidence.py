@@ -21,6 +21,25 @@ _ARGUMENTS = {
 }
 
 
+def certifies_3729_doubling(rule: Rule, seed: int) -> bool:
+    """Check the bit supports in the written 3729 argument for every k >= 0.
+
+    At x = seed << k the left XOR is 2*x. If the seed's low three bits
+    are clear, adding 7 to x just sets those bits. The other two blocks,
+    x and x << 6, move together. Their disjointness and coverage of 2*x
+    at k = 0 are therefore preserved under every common left shift.
+    The AND returns 2*x = seed << (k+1), closing the induction.
+    """
+    if rule.expr != ("and", ("xor", ("add", "x", "x"), ("xor", "x", "x")),
+                     ("xor", ("shl", "x", 6), ("add", "x", 7))):
+        return False
+    if type(seed) is not int or seed <= 0 or seed & 7:
+        return False
+    shifted = seed << 6
+    target = seed << 1
+    return (seed & shifted) == 0 and (target & (seed | shifted)) == target
+
+
 def _description(run):
     """Translate M02 evidence into the exact wording of feedback_survivors.fate."""
     if run.stop_reason == "descent":
@@ -59,7 +78,8 @@ def follow_up(number, rule, failures):
         kind = "cycle"
     elif number in _ARGUMENTS:
         seed, fingerprint, path = _ARGUMENTS[number]
-        if first["seed"] == seed and digest(rule.to_dict()["expr"]) == fingerprint:
+        if (first["seed"] == seed and digest(rule.to_dict()["expr"]) == fingerprint and
+                (number != 3729 or certifies_3729_doubling(rule, seed))):
             kind = "growth"
             argument = {"seed": seed, "source": "https://github.com/smangano/numlogic/blob/" + path}
     return fates, {"kind": kind, "passes_1000": passes, "first": first, "observations": dict(counts),
