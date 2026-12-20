@@ -287,6 +287,8 @@ Read `runs/16813/report.md` or open `witness.json` in the notebook. Seed 561 des
 
 [The review](SCREENING.md#what-changed-after-review) found that ranking by the slower rule's maximum descent time recovered more historical hits on average than ranking by the gap between the two maxima. [Reproduce the comparison](SCREENING.md#reproduce-the-historical-counts) or [inspect a witness](WITNESSES.md). M08 ended with a documented stop before fresh sampling or training.
 
+The [proposed M09 redesign](DISCOVERY.md) returns to evolving machines and fitness functions. It includes a four-cycle and a growing orbit separated by one operator edit. It is a design for review only.
+
 ## Working one milestone at a time
 
 The [roadmap](ROADMAP.md) is the status record. Each linked brief gives one assignment, its dependencies, exclusions and acceptance checks. Start a new branch from current `main` for each approved milestone (`M2` for M02, `M3` for M03 and so on). Open a pull request against `main` and keep review fixes on that branch. [M09](milestones/M09-learning.md) requires an explicit go decision.

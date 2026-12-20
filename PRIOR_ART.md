@@ -170,6 +170,14 @@ A [2015 informal Collatz experiment](https://vzn1.wordpress.com/2015/01/01/ambit
 
 On the [historical double passes](orbit-lab/SCREENING.md#what-changed-after-review), ranking by the larger maximum gave 13.74 expected hits in 199 slots, versus 10 for the gap. Exhaustive checking is practical at these widths and the gap showed no advantage over this simple baseline. Performance on new families is unknown. [DynamiTe, Fig. 3](https://arxiv.org/pdf/2010.05747#page=12) and [Neural Termination Analysis, Eq. 16](https://arxiv.org/pdf/2102.03824#page=11) validate candidate proofs. That would be a separate task from ranking examples.
 
+### Evolving fitness functions for mathematical discovery
+
+[M09 source comparison and proposed test](orbit-lab/DISCOVERY.md#what-is-already-known) · [Independent review requested](https://github.com/smangano/numlogic/pull/14). The original M08 stop stands.
+
+[Tsoukalas et al., FERMAT, §§2–5](https://arxiv.org/pdf/2511.14778#page=6) evolve executable interestingness functions and assess the resulting mathematical searches against a curated collection. See the [policy evaluator](https://github.com/trishullab/Fermat/blob/43c4c8d48cb6bf52b6ccb25419b5e2548cba237a/frame/funsearch/theory_builder_sandbox.py#L439-L452). [Faldor, Lange and Cully, Algorithms 3–4](https://arxiv.org/pdf/2502.02190#page=4) already optimize survival rules on common tasks for downstream quality and diversity. Their [implementation](https://github.com/maxencefaldor/learned-qd/blob/e0fc2fb7f077c1c7479de4928be1e90c792e4dd0/src/learned_qd/evo/populations/learned_population.py#L58-L86) selects survivors by a learned score. [Sapin et al., pp. 235–236](https://content.wolfram.com/sites/13/2023/02/17-3-2.pdf#page=5) illustrate how evolving cellular automata can exploit a proxy for interesting behavior.
+
+The proposed comparison asks whether orbit-only selectors can beat direct construction and fixed or random selection under equal total cost on unseen rule families. [Residue-class shifts and cycles](https://gap-packages.github.io/rcwa/doc/chap2_mj.html) and [effective first-order checking, Theorem 1.3.4](https://www.cs.ox.ac.uk/people/vince.barany/BGRsurvey.pdf#page=30) give strong reasons to test cheap direct methods first. No novelty claim or decision to run.
+
 ### Representation sensitivity
 
 [Source review and examples](notes/representation-sensitivity.md). The proposed worst-case number of changed output bits after one input flip is [update efficiency, Definition 1](https://arxiv.org/pdf/1305.3224#page=3), also called [maximum stretch](https://arxiv.org/pdf/1310.2017#page=4). It measures a different resource from entropy and streaming memory. [Johnston and Scott, §1.2](https://arxiv.org/pdf/1812.09215#page=3) distinguish it from the number of input bits needed for one output. One output can hide an arbitrary Boolean function even with stretch two in both directions.

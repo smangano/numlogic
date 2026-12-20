@@ -2,6 +2,8 @@
 
 [Roadmap](../ROADMAP.md) · Conditional on an M08 go decision
 
+**Closed by M08.** This brief preserves the original proposal. The [discovery-based redesign](../DISCOVERY.md) is under review.
+
 **Question.** With the same checking budget, does selecting examples on which predictors confidently agree help us find more independently confirmed changes in unseen families?
 
 Implement only the approved protocol. Freeze the candidate pools first. Use the same initial labels, features and learner settings for three selection policies. Check a random sample, cases of greatest disagreement, or cases of strong shared confidence in either direction. Include random exploration in the latter two. Audit every selection against the independent target. An example becomes a confirmed mistake only after that check.

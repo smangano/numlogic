@@ -4,6 +4,8 @@
 
 **M01 through M08 complete.** [M08 ended with a documented stop](SCREENING.md#what-changed-after-review). [Compare the observers](OBSERVERS.md) or [inspect a witness](WITNESSES.md). No fresh training or evolution study is approved.
 
+**Design under review.** [A proposed replacement for M09](DISCOVERY.md) would judge evolving fitness formulas by independently checked behaviors found by their descendants. It leaves the decisions below intact pending [independent criticism](https://github.com/smangano/numlogic/pull/14).
+
 ## Milestone tracker
 
 Work in dependency order. Each row links to the brief for one implementation or decision. Replace the status with a link to the completion evidence when the checks pass.
