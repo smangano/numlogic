@@ -1,4 +1,4 @@
-import SmallMachineFamilies
+import SmallMachineWidthAudit
 
 /-!
 # Counterexamples to weighted word costs on the open representatives
@@ -106,6 +106,60 @@ private theorem Beats.strict {h : Nat} {xs ys : List Nat} {p : Nat → Int}
 Any smaller cutoff gives this property as well. -/
 def Drops (c j k : Nat) (p : Nat → Int) : Prop :=
   ∀ x, 64 ≤ run c x j → p (run c x (j+k)) ≤ p (run c x j)
+
+open SmallMachineBound SmallMachineWidthAudit
+
+/-- Bounded cost restricts the orbit to a finite set, even if endpoint
+charges can be negative and the short words have arbitrary costs. -/
+theorem WindowScore.proper {h : Nat} {p : Nat → Int} (hp : WindowScore h p) (m : Nat) :
+    ∃ b, ∀ x, (p x).toNat ≤ m → x ≤ b := by
+  obtain ⟨a,l,r,ha,eq⟩ := hp
+  obtain ⟨L,hL⟩ := finite_max (fun i => (l i).natAbs) (2^h)
+  obtain ⟨R,hR⟩ := finite_max (fun i => (r i).natAbs) (2^h)
+  have count (xs : List Nat) : (xs.length : Int) ≤ total a xs := by
+    induction xs with
+    | nil => exact Int.le_refl _
+    | cons i xs ih =>
+      change (↑(xs.length+1) : Int) ≤ a i + total a xs
+      have := ha i
+      omega
+  refine ⟨2^(m+L+R+h),fun x hx => ?_⟩
+  apply Nat.le_trans (Nat.le_of_lt (fits x))
+  apply Nat.pow_le_pow_right (by decide)
+  by_cases long : h ≤ width x
+  · have left := hL (first h x) (Nat.mod_lt _ (Nat.pow_pos (by decide)))
+    have right := hR (last h x) (by
+      unfold last
+      apply (Nat.div_lt_iff_lt_mul (Nat.pow_pos (by decide))).mpr
+      rw [← Nat.pow_add, Nat.add_sub_of_le long]
+      exact fits x)
+    have n := count (windows h x)
+    have len : (windows h x).length = width x + 1 - h := by simp [windows]
+    rw [eq x long] at hx
+    omega
+  · omega
+
+/-- Success would prove eventual repetition. Above 63 use the comparison.
+Below it take the maximum after k ticks over just the 64 small values. -/
+theorem Drops.cycles {c j k h : Nat} {p : Nat → Int} (drop : Drops c j k p)
+    (hf : Flushes c) (hk : 0 < k) (hp : WindowScore h p) : Cycles c := by
+  refine ⟨hf,fun x => repeat_of_bounded ?_⟩
+  obtain ⟨u,hu⟩ := finite_max (fun i => (p (run c x i)).toNat) (j+k)
+  obtain ⟨v,hv⟩ := finite_max (fun y => (p (run c y k)).toNat) 64
+  obtain ⟨b,hb⟩ := hp.proper (max u v)
+  refine ⟨b,fun i => hb _ ?_⟩
+  induction i using Nat.strongRecOn with
+  | ind i ih =>
+    by_cases early : i < j+k
+    · exact Nat.le_trans (hu i early) (Nat.le_max_left _ _)
+    by_cases big : 64 ≤ run c x (i-k)
+    · have step := drop (run c x (i-(j+k)))
+      rw [← run_add, ← run_add, show i-(j+k)+(j+k) = i by omega,
+        show i-(j+k)+j = i-k by omega] at step
+      exact Nat.le_trans (Int.toNat_le_toNat (step big)) (ih (i-k) (by omega))
+    · have step := hv (run c x (i-k)) (by omega)
+      rw [← run_add,Nat.sub_add_cancel (by omega)] at step
+      exact Nat.le_trans step (Nat.le_max_right _ _)
 
 private def Wide (c j k x : Nat) : Prop :=
   64 ≤ run c x j ∧ (k = 4 → ∀ i ∈ [1,2,3], 64 ≤ run c x (j+i))

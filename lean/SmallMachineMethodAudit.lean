@@ -1,4 +1,5 @@
-import SmallMachineFamilies
+import SmallMachineWidthAudit
+import SmallMachineWeightAudit
 import SmallMachineParents
 import SmallMachinePermutation
 
@@ -74,23 +75,24 @@ theorem parity_split (hc : c ∈ targets) :
   obtain ⟨mem,h⟩ := check c hc
   exact ⟨fun a => retained mem (h.mp a), fun a => lost mem (mt h.mpr a)⟩
 
-/-- A delay does not help if all intermediate values can be reached.
-Reuse the counting lemma in SmallMachinePermutation, including for the
+private theorem iter (onto : Function.Surjective (tick c)) (t : Nat) :
+    Function.Surjective (fun x => run c x t) := by
+  induction t with
+  | zero => exact fun y => ⟨y,rfl⟩
+  | succ t ih =>
+    intro y
+    obtain ⟨z,hz⟩ := onto y
+    obtain ⟨x,hx⟩ := ih z
+    exact ⟨x,(congrArg (tick c) hx).trans hz⟩
+
+/-- Reuse the counting lemma in SmallMachinePermutation, including for the
 two-to-one copy-flip maps. The input and the comparison value can both
 be required to exceed any given lower bound. -/
 theorem onto_obstruction (onto : Function.Surjective (tick c)) (j k N : Nat) :
     ∃ x, N ≤ x ∧ N ≤ run c x j ∧ run c x (j+k) ≤ run c x j := by
-  have iter (t : Nat) : Function.Surjective (fun x => run c x t) := by
-    induction t with
-    | zero => exact fun y => ⟨y,rfl⟩
-    | succ t ih =>
-      intro y
-      obtain ⟨z,hz⟩ := onto y
-      obtain ⟨x,hx⟩ := ih z
-      exact ⟨x,(congrArg (tick c) hx).trans hz⟩
   obtain ⟨b,hb⟩ := SmallMachineBound.finite_max (fun x => run c x j) N
-  obtain ⟨y,large,le⟩ := surjective_nonincrease (iter k) (max N (b+1))
-  obtain ⟨x,hx⟩ := iter j y
+  obtain ⟨y,large,le⟩ := surjective_nonincrease (iter onto k) (max N (b+1))
+  obtain ⟨x,hx⟩ := iter onto j y
   change run c x j = y at hx
   refine ⟨x,?_,?_,?_⟩
   · by_cases h : x < N
@@ -110,5 +112,69 @@ theorem five_onto (hc : c ∈ [1494,14031,11286,23643,28724]) :
   rcases h with h|h
   · exact fun y => ⟨parent c 0 y, parent_tick h 0 y⟩
   · exact (bijection h).2
+
+open SmallMachineWidthAudit SmallMachineRegular
+
+/-- If all comparison values are reachable, no delay improves either
+the width test or the window-score test. Apply with five_onto. -/
+theorem any_delay (hc : c ∈ targets) (onto : Function.Surjective (tick c))
+    (j k : Nat) (hk : 1 ≤ k) (hi : k ≤ 4) :
+    (∀ b ≤ 6, ¬ W c j k b) ∧
+    ∀ h, 1 ≤ h → h ≤ 4 → ∀ p, SmallMachineWeightAudit.WindowScore h p →
+      ¬ SmallMachineWeightAudit.Drops c j k p := by
+  constructor
+  · intro b hb w
+    apply outside hc
+    refine ⟨0,k,b,by decide,hk,hi,hb,fun y => ?_⟩
+    obtain ⟨x,hx⟩ := iter onto j y
+    change run c x j = y at hx
+    have a := w x
+    rw [run_add,hx] at a
+    simpa [run] using a
+  · intro h lo up p price drop
+    apply SmallMachineWeightAudit.excluded (j := 0) hc (by decide) hk hi lo up price
+    intro y large
+    obtain ⟨x,hx⟩ := iter onto j y
+    change run c x j = y at hx
+    have a := drop x
+    rw [run_add,hx] at a
+    simpa [run] using a large
+
+private theorem below (x n : Nat) : 2^n ≤ x ↔ n < width x := by
+  induction n generalizing x with
+  | zero => rw [width_pos,Nat.pow_zero]; omega
+  | succ n ih =>
+    by_cases z : x = 0
+    · subst x
+      have := Nat.pow_pos (by decide : 0 < 2) (n := n+1)
+      rw [width, if_pos rfl]
+      omega
+    rw [width,if_neg z,Nat.pow_succ]
+    have := ih (x/2)
+    omega
+
+/-- These two machines never lose width. A longer comparison gap
+cannot repair the failure of gap one. -/
+theorem any_gap (hc : c = 1611 ∨ c = 20358) {j k b : Nat}
+    (hj : j ≤ 3) (hk : 1 ≤ k) (hb : b ≤ 6) : ¬ W c j k b := by
+  have mem : c ∈ targets := by rcases hc with rfl|rfl <;> decide +kernel
+  intro w
+  apply outside mem
+  refine ⟨j,1,b,hj,by decide,by decide,hb,fun x => ?_⟩
+  have mono (t : Nat) : width (run c x t) ≤ width (run c x (t+1)) := by
+    let n := width (run c x (t+1))
+    apply Classical.byContradiction
+    intro h
+    have big := (below _ n).mpr (Nat.lt_of_not_ge h)
+    have next := SmallMachineRemainder.width_floor c (by omega) _ _ big
+    exact Nat.lt_irrefl n ((below _ n).mp next)
+  have h : ∀ i, width (run c x (j+1)) ≤ width (run c x (j+1+i)) := by
+    intro i
+    induction i with
+    | zero => exact Nat.le_refl _
+    | succ i ih => exact Nat.le_trans ih (mono _)
+  have a := h (k-1)
+  rw [show j+1+(k-1) = j+k by omega] at a
+  exact Nat.le_trans a (w x)
 
 end SmallMachineMethodAudit

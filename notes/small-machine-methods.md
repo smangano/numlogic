@@ -1,0 +1,227 @@
+# Which proof methods reach the 24 open representatives?
+
+20 December 2026 · [Census](small-machine-families.md) · [Lean and replay](#reproduction)
+
+**All 24 global questions remain open.** We can now say why several specific
+proofs fail. For instance, putting arbitrary positive prices on four-bit
+patterns and taking account of the two ends still fails on 22 machines
+throughout the comparison range below. Two machines, **321 and 17169**,
+have gaps in this particular test. Neither has a successful score so far.
+
+The [census](small-machine-families.md#why-fifteen-questions-disappear)
+reduced 39 open codes to 24 representatives in 16 rule families. Its
+reductions transfer the existence of escape. We check proof methods on
+each representative directly. The first 19 rows below came from the
+cycling candidates and the last five from the apparent growers. These
+are historical labels only.
+
+## What the tests decide
+
+Each table gives a map $F$ on nonnegative integers. Scan low bits first,
+continue on the zero tail and drop the first emitted bit. The question is
+whether every input eventually repeats or some input escapes every finite
+bound. A single cycle settles neither alternative.
+
+| Method and exact scope | Verdict on the 24 | Evidence |
+|---|---|---|
+| Predict the first $k$ input bits from the first $k$ parity readings, every $k$ | Succeeds on 7. On 17, two different positive inputs have identical readings forever. | [Lean parity_split](../lean/SmallMachineMethodAudit.lean) |
+| Classify one tick by injectivity | 3 bijections. All other 21 have collisions on inputs 1 through 13. The injective, missing-value escape proof fails on all 24. | [Lean injection_iff and no_missing_value](../lean/SmallMachineMethodAudit.lean) |
+| Find an actual periodic input | Succeeds on all 24. The displayed periods are minimal for those seeds. | [Lean checked](../lean/SmallMachineOrbitAudit.lean) |
+| Strict well-founded descent on every step above 1, as used for U | Ruled out for all 24, even without restrictions on the memory of the comparison. | [Lean no_ranking](../lean/SmallMachineOrbitAudit.lean) |
+| Bare width with delay 0–3, gap 1–4 and floor 0–6 | All 112 choices ruled out on every representative. | [Lean outside](../lean/SmallMachineWidthAudit.lean) |
+| Weighted windows of 1–4 bits with separate endpoint corrections, same delays and gaps, earlier **value** at least 64 | 1,508 of 1,536 parameter choices ruled out for every admissible price vector. 28 inconclusive. | [Lean excluded and odd_gaps_321](../lean/SmallMachineWeightAudit.lean) |
+| Ordinary Gray encoding XOR any input-dependent mask of consecutive low ones | Ruled out on all 24. Each has a counterexample below 8. | [Lean mask_obstruction](../lean/SmallMachineMethodAudit.lean) |
+| Existing column bound or prefix period-doubling certificate | Both ruled out on all 24. Each requires every state to emit independently of the incoming bit. | [Lean row_obstruction](../lean/SmallMachineMethodAudit.lean) |
+| Strict growth in value or width between two fixed ticks through tick 8 | All 36 comparisons ruled out on every representative, even on starts staying at or above 256 through tick 8. | [Lean counterexample and no_certificate](../lean/SmallMachineExpansionAudit.lean) |
+| General finite scan credits, longer windows, alternative encodings, rankings that permit terminal cycles, growth on a chosen invariant language, block pumping or moving boundaries | Inconclusive. These checks do not decide whether any such proof exists. | [Cycling methods](small-machine-cycling.md) and [escape methods](small-machine-divergence.md) |
+
+## Individual witnesses
+
+“Retain” and “lose” describe what the parity readings reveal. The next
+three columns give one cycle's start, least period and minimum value.
+The two width witnesses are **starting values** for comparisons of tick 3
+against ticks 6 and 7, respectively. The last column counts inconclusive
+weighted settings out of 64 per machine. A zero means every setting in
+that grid is excluded. All the common exclusions above apply to every row.
+
+| Code | Parity | Cycle seed | Period | Minimum | Width witnesses | Weighted open |
+|---:|:---|---:|---:|---:|---:|---:|
+| 315 | lose | 614 | 2 | 614 | 16, 16 | 0 |
+| 321 | lose | 682 | 2 | 682 | 16, 16 | 20 |
+| 1494 | retain | 2009170130293 | 12 | 380697769577 | 32, 3840 | 0 |
+| 9450 | lose | 682 | 2 | 682 | 88, 56 | 0 |
+| 10134 | lose | 682 | 2 | 682 | 204, 292 | 0 |
+| 13814 | lose | 298 | 6 | 298 | 96, 96 | 0 |
+| 13815 | lose | 1365 | 15 | 1365 | 48, 48 | 0 |
+| 13820 | lose | 4095 | 14 | 4095 | 8, 432 | 0 |
+| 14031 | retain | 45193 | 18 | 45193 | 80, 3840 | 0 |
+| 14247 | lose | 15 | 6 | 15 | 400, 32 | 0 |
+| 14252 | lose | 2730 | 2 | 2730 | 400, 240 | 0 |
+| 17169 | lose | 15 | 5 | 15 | 1320, 1320 | 8 |
+| 17262 | lose | 341 | 2 | 341 | 8, 16 | 0 |
+| 23649 | lose | 511 | 1 | 511 | 8, 12 | 0 |
+| 25902 | lose | 1023 | 1 | 1023 | 8, 8 | 0 |
+| 28350 | lose | 511 | 1 | 511 | 8, 8 | 0 |
+| 40338 | lose | 585 | 4 | 585 | 16, 96 | 0 |
+| 40374 | lose | 682 | 10 | 682 | 432, 432 | 0 |
+| 40554 | lose | 895 | 10 | 895 | 16, 16 | 0 |
+| 1611 | retain | 1154 | 8 | 1154 | 36, 56 | 0 |
+| 11286 | retain | 2302 | 4 | 2302 | 80, 72 | 0 |
+| 20358 | retain | 577 | 8 | 577 | 8, 8 | 0 |
+| 23643 | retain | 9609915 | 8 | 4549824 | 48, 72 | 0 |
+| 28724 | retain | 2303 | 4 | 2303 | 80, 112 | 0 |
+
+## Why these results go beyond testing individual guesses
+
+### The width tests
+
+Write $w$ for binary length, with $w(0)=0$. The width condition is
+
+$$W(j,k,b):\quad w(F^{j+k}x)\leq\max(w(F^jx),b)\quad\text{for every }x.$$
+
+A successful test bounds the entire orbit by the larger of the floor and
+the largest width in its first $j+k$ terms. Only finitely many values fit.
+[Lean proves the implication](../lean/SmallMachineWidthAudit.lean).
+
+Claude's [reduction](../orbit-lab/PROOF-BOUNDARY.md#what-independent-review-changed)
+raises the delay and floor, then doubles gaps of one or two until the gap
+is four. Consequently one of $W(3,3,6)$ and $W(3,4,6)$ must hold if any
+of the 112 tests works. Each inequality has its own counterexample.
+The failure witnesses can differ because a certificate must use a
+**single** gap on every input.
+
+For **1494** the [earlier argument in §4b](small-machines.md#4b-how-far-can-an-input-climb)
+now has a Lean proof, `copy_obstruction`. It excludes **every** floor when
+$j+k\leq31$ and $k>0$. Start at $4496667\cdot 2^{190+b}$. Each of the
+first 190 ticks removes a low zero and performs the undropped scan on the
+word above it. The 23-bit word becomes 244 bits after 190 such scans.
+The actual orbit therefore grows from $213+b$ to $244+b$ bits. Its first
+31 terms all fit in $243+b$ bits since each tick gains at most one.
+No choice of $b$ can hide that increase. This finite climb gives no
+conclusion about the later orbit.
+
+### The weighted test
+
+For a window length $h$, add a positive integer price for each complete
+overlapping $h$-bit window of the ordinary binary word. Add a signed
+correction depending on the low $h$ bits and another depending on the high
+$h$ bits. The score on words shorter than $h$ is unrestricted. The same
+prices and corrections must work for every input. The test asks for
+
+$$P(F^{j+k}x)\leq P(F^jx)\quad\text{whenever }F^jx\geq64.$$
+
+Any smaller value threshold is covered by a refutation as well. The floor
+in the width test is measured in **bits** and occurs on the right of that
+inequality. It has a different meaning.
+
+For each fixed price vector only finitely many words have score below any
+given bound. Endpoint charges range over finite sets and each additional
+window costs at least one. At an earlier value below 64, the next value
+after $k$ ticks also has a fixed finite bound, by considering those 64
+values. A successful test would thus bound the score along each of the
+$k$ subsequences and prove eventual repetition. Lean checks both steps
+in [WindowScore.proper and Drops.cycles](../lean/SmallMachineWeightAudit.lean).
+
+**Example with 23643.** Take $h=4$ and $j=k=3$.
+
+| Start | Tick 3 | Tick 6 |
+|---:|---:|---:|
+| 70 | 221 = `11011101` | 599 = `1001010111` |
+| 218 | 151 = `10010111` | 445 = `110111101` |
+
+Add the two proposed inequalities. The two low endings, `1101` and
+`0111`, swap places, as do the high beginnings, `1101` and `1001`.
+Both endpoint corrections cancel. Every earlier four-bit window can be
+matched to a later occurrence. The later side has exactly three extras,
+`0101`, `1010` and `1111`. Their prices are positive, so the total
+increases. At least one comparison must fail, regardless of the prices.
+
+Z3 helped find lists of inputs with this property. The [Lean proof](../lean/SmallMachineWeightAudit.lean)
+checks the lists directly, including multiplicities, every required
+intermediate threshold when chaining comparisons and each window length.
+It bounds no price magnitude. The proof applies to
+[SmallMachineCost.Valid](../lean/SmallMachineCost.lean) when the cost
+has this form and its threshold $2^{k+n}$ is at most 64. In the
+[archived generator](../claude/machines/cost.py), initial incomplete
+windows and the first full-window adjustment can be absorbed in the low
+correction and the last adjustment in the high correction. A general
+finite-state running charge need not have this form.
+
+The remaining settings all have $j=2$ or $3$.
+
+| Code | Window length | Gaps still inconclusive | Count including both delays |
+|---:|---:|:---|---:|
+| 321 | 2 | 2, 4 | 4 |
+| 321 | 3 or 4 | 1, 2, 3, 4 | 16 |
+| 17169 | 4 | 1, 2, 3, 4 | 8 |
+
+An unsuccessful search for a list of witnesses gives no positive
+evidence that a price vector works. These are **28 choices of machine,
+delay, gap and window length**, each with infinitely many price vectors.
+
+### What survives arbitrary delays, gaps or cutoffs?
+
+- **1494 and 14031** have [two parents per value](../lean/SmallMachineParents.lean).
+  **11286, 23643 and 28724** are [bijections](../lean/SmallMachinePermutation.lean).
+  For all five, every comparison value has a predecessor at any specified
+  delay. [Lean any_delay](../lean/SmallMachineMethodAudit.lean) removes the
+  delay limit entirely for the width and window exclusions at the stated
+  gaps and thresholds. For strict numerical growth, `onto_obstruction`
+  excludes every fixed delay, gap and cutoff. An onto map must have
+  arbitrarily large inputs on which it fails to increase. Otherwise the
+  first $N+1$ targets would have to come from only $N$ possible inputs.
+- **1611 and 20358** [never shrink in width](../lean/SmallMachineRemainder.lean).
+  Once the next tick violates the width bound, every later tick violates
+  it too. [Lean any_gap](../lean/SmallMachineMethodAudit.lean) removes the
+  limit on the gap at delays through 3 and floors through 6.
+  [Existing constant-width 16-cycles](../lean/SmallMachineWideCycles.lean)
+  supply obstructions to strict growth at widths 328 and 331 respectively.
+- **All 24.** A cycle entirely above a cutoff defeats strict growth for
+  any fixed pair of comparison times. Choose a starting phase putting the
+  largest cycle value at the earlier time. The [Lean proof](../lean/SmallMachineOrbitAudit.lean)
+  uses an equivalent boundedness argument. The certified value thresholds
+  are 256 for 22 machines and 15 for 14247 and 17169. They are lower bounds
+  on what we can exclude. No assertion is made that these cycles are the
+  largest. Each cycle also forces every well-founded ranking to skip at
+  least one of its edges. A proof allowing a terminal set containing cycles
+  can still work.
+
+The [earlier written rigidity argument](small-machine-windows.md) places a
+further restriction on the seven parity-retaining machines. A nonincreasing
+fixed-window cost at sufficiently large comparison values must agree with a
+multiple of width up to bounded error. The [local rigidity lemma](../lean/SmallMachineWindows.lean)
+is formalized. The full rigidity argument remains a paper proof. It leaves
+bounded corrections to width available.
+
+## Controls, scope and next decision
+
+Table 1704 passes $W(1,2,0)$. Its neighbor 1710 fails the bounded grid
+and has a [weighted proof](../lean/SmallMachineCostCases.lean).
+[29132](../lean/SmallMachineGray.lean) cycles by a Gray-mask argument.
+[8955](../lean/SmallMachineInjective.lean) escapes by injectivity and an
+omitted value. These controls show why a failure for one method cannot
+decide the orbit question.
+
+The [BB(5) study, §4.2](https://arxiv.org/html/2509.12337v1#S4.SS2)
+provides the precedent for separating proven exclusions from unexplained
+cases by method. [Ben-Amram and Genaim, Definition 3.4 and Lemma 3.5](https://arxiv.org/pdf/1208.4041#page=12)
+use transition and direction witnesses against linear ranking functions
+for linear-constraint loops. Here actual transition lists disprove a
+weak inequality on word features by addition. We claim a checked
+application of this familiar principle.
+
+Stop at the stated bounds pending [independent review](https://github.com/smangano/numlogic/commit/6f97819).
+If the review supports a follow-up, start with **17169** and its eight
+remaining settings. Require an all-input proof for a proposed score or
+a checked obstruction. Sample feasibility by itself leaves the entry
+inconclusive.
+
+## Reproduction
+
+Run `python3 -B claude/machines/audit_methods.py` from the repository root
+with the pinned Lean 4.29.0 and Python 3. The script rebuilds the census
+and the five audit files in a temporary directory, checks theorem axioms,
+compares the width verdicts with [prove.py](../claude/machines/prove.py)
+and independently replays all displayed cycle and width witnesses, the
+growth comparisons through tick 8 and the worked weighted example. It
+checks the table in this note. No solver is needed for verification.
