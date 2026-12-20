@@ -6,8 +6,9 @@ We started with [forty unclassified tables](https://github.com/smangano/numlogic
 After the solution of table 29132, the remaining 39 tables reduced to 24
 representatives. [The four-bit score for 17169](17169-weighted.md)
 settles 5022, 17169 and 28935. [The zero-run proof for 321](321-zero-runs.md)
-settles 321, 19278 and 28922. Every finite input eventually cycles on
-each of these six tables. The remaining 33 reduce to **22 representatives**.
+settles 321, 19278 and 28922. A [strictly shrinking zero-run bound](25902-28350-zero-runs.md)
+settles 10257, 13377, 25902 and 28350, with all orbits reaching fixed points.
+The remaining 29 tables reduce to **20 representatives**.
 We have no proof that those questions are independent.
 
 The [follow-up audit](small-machine-methods.md) gives a checked cycle for
@@ -15,10 +16,10 @@ each representative and classifies the width, weighted, Gray, ranking
 and growth tests that can be excluded.
 
 The [classification in Lean](../lean/SmallMachineFamilies.lean) checks the
-partition and the reductions. The [updated count](../lean/SmallMachine321.lean)
+partition and the reductions. The [updated count](../lean/SmallMachineZeroRuns.lean)
 retains the original audit list for reproducibility. Including the original
-computational width certificates, the count is now 3,745 tables with cycling
-for all inputs, 398 with an escaping input, and 33 open, out of 4,176.
+computational width certificates, the count is now 3,749 tables with cycling
+for all inputs, 398 with an escaping input, and 29 open, out of 4,176.
 
 For comparison with shortcut Collatz there are two useful answers.
 
@@ -79,7 +80,7 @@ both inputs. Starting in different states can change the dynamics.
 | 031521 | 1 | 11502, 23649, 28940 | 23649 |
 | 031522 | 2 | 321, 19278, 28922 | [solved](321-zero-runs.md) |
 | 031530 | 1 | 5022, 17169, 28935 | [solved](17169-weighted.md) |
-| 031533 | 2 | 28350 | 28350 |
+| 031533 | 2 | 28350 | [solved](25902-28350-zero-runs.md) |
 | 034015 | 2 | 13814, 40338 | 13814, 40338 |
 | 034111 | 1 | 9450, 14252 | 9450, 14252 |
 | 034115 | 1 | 13820, 40554 | 13820, 40554 |
@@ -88,7 +89,7 @@ both inputs. Starting in different states can change the dynamics.
 | 035015 | 1 | 13815, 40374 | 13815, 40374 |
 | 035112 | 1 | 13173, 17262, 25803 | 17262 |
 | 035411 | 1 | 2469, 10134, 14235 | 10134 |
-| 035513 | 2 | 10257, 13377, 25902 | 25902 |
+| 035513 | 2 | 10257, 13377, 25902 | [solved](25902-28350-zero-runs.md) |
 
 The [arithmetic catalogue](small-machine-arithmetic.md) gives a recurrence
 and an exact test for possible outputs for every code in the last column.
