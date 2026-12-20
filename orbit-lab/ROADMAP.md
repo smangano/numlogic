@@ -2,7 +2,7 @@
 
 [Project guide](README.md) · [Reference cases](CONTROLS.md) · [Research rules](../AGENTS.md)
 
-**Next assignment — [M07](milestones/M07-explanations.md).** M01 through M06 are complete. [Compare the observers](OBSERVERS.md) or [inspect the measured orbits offline](wolfram/README.md#explore-observer-measurements). The feasibility screen still rules out training on this sample.
+**Next decision — [M08](milestones/M08-decision.md).** M01 through M07 are complete. [Compare the observers](OBSERVERS.md) or [inspect a witness](WITNESSES.md). A fresh study requires prior-art review, independent criticism and a recorded decision. The feasibility screen still rules out training on this sample.
 
 ## Milestone tracker
 
@@ -16,7 +16,7 @@ Work in dependency order. Each row links to the brief for one implementation or 
 | [M04](milestones/M04-replay.md) | Save, resume and replay an experiment | M03 | [Complete](milestones/M04-replay.md#handoff-2026-12-19) |
 | [M05](milestones/M05-baseline.md) | Reproduce the historical baseline end to end | M04 | [Complete](milestones/M05-baseline.md#handoff-2026-12-19) |
 | [M06](milestones/M06-observers.md) | Compare orbit statistics and observation budgets | M05 | [Complete](milestones/M06-observers.md#handoff-2026-12-20) |
-| [M07](milestones/M07-explanations.md) | Export inspectable examples and check known explanations | M05 | Ready |
+| [M07](milestones/M07-explanations.md) | Export inspectable examples and check known explanations | M05 | [Complete](milestones/M07-explanations.md#handoff-2026-12-20) |
 | [M08](milestones/M08-decision.md) | Decide whether a fresh research trial is justified | M06, M07 | Review required |
 | [M09](milestones/M09-learning.md) | Compare three ways of choosing training examples | M08 go decision | Conditional |
 | [M10](milestones/M10-evolution.md) | Evolve machines and scoring formulas in controlled stages | M09 replication and review | Conditional |
@@ -27,7 +27,7 @@ Work in dependency order. Each row links to the brief for one implementation or 
 
 **Reproducible driver · M04–M05.** [M04](RUNS.md) checks that interrupting and resuming an indexed SQLite run preserves the ordered pairs and decisions. [M05](HISTORICAL.md#verify-the-general-evaluator) starts from seed 1219 each time. The 52-second historical replay checks the specialized screen on 20,000 eligible pairs and the general evaluator on 82 saved pairs. Use `historical --full --check-all` to verify the general evaluator on all 20,000. Neither historical command exercises SQLite recovery.
 
-**Analysis tools · M06–M07.** These two milestones can proceed in parallel against the saved run format. M06 limits what each observer may see. M07 exposes the rule and evidence to a mathematician. Keep their outputs separate so that explanations cannot leak into predictions.
+**Analysis tools · M06–M07.** [M06](OBSERVERS.md) limits what each observer may see. [M07](WITNESSES.md) exposes the rule and evidence to a mathematician. Keep their outputs separate so that explanations cannot leak into predictions.
 
 **Research decision · M08.** Stop with a usable laboratory if the proposed question has no adequate data, the literature already answers it, or a cheaper method suffices. The learning and evolution milestones remain optional.
 
@@ -44,7 +44,7 @@ Use the notebook as the primary place to explore results. Keep each computation 
 | M04 complete | [Open a saved pair](wolfram/README.md#open-a-saved-pair) with its manifest and two focused histories | [Offline playback](wolfram/export-preview.png) preserves the deadline, events and 105-bit final state |
 | M05 complete | [Filter a historical run and select a pair](wolfram/README.md#browse-the-historical-replay) | [Pair 3729 at 504](wolfram/history-preview.png) loads from the 82 saved comparisons without regenerating the population |
 | M06 complete | [Select a point and open a permitted trace](wolfram/README.md#explore-observer-measurements) | [Small orbit from 220](wolfram/observer-preview.png) with separate access to post-evaluation outcomes |
-| M07 | Open the evidence for a witness | Check the edit, event and any argument for growth |
+| M07 complete | [Inspect the original edit, event and supporting argument](wolfram/README.md#inspect-a-witness) | [Pair 15043 at tick 8](wolfram/witness-preview.png) shows the exact step that closes the cycle |
 
 ## How the pieces fit
 
