@@ -136,6 +136,14 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(groups["overall"], self.report["overall"])
         self.assertEqual(outcomes["overall"], self.report["overall"])
         self.assertEqual(outcomes["overall"]["probe_hits"], 1)
+        self.assertEqual(outcomes["overall"]["top_1pct"], 2)
+        self.assertEqual(outcomes["overall"]["auc"]["probes"], 1)
+        self.assertEqual(outcomes["overall"]["expected_top_hits"]["random"], 20 / 128)
+        self.assertEqual(read(self.out / "gallery", "outcomes")["overall"], groups["overall"])
+        self.assertEqual(self.report["probe_overlap"], {
+            "small_top": 100, "probe_missed_hits": 0, "extra_hits": 0, "expected_extra_hits": 0,
+            "extra_pairs": [], "union_pairs": 100, "union_hits": 1,
+        })
         self.assertEqual([r["number"] for r in outcomes["rows"] if r["hit"]], [24])
 
     def test_frozen_records_reproduce_every_score_rank_and_trace(self):

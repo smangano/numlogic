@@ -1,6 +1,7 @@
 """Source-only scoring, blind ranking, and a separate join with known labels."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
+from operator import itemgetter
 from random import Random
 import re
 
@@ -72,13 +73,74 @@ def rank_scores(scores: dict[str, dict[str, int]]) -> dict[str, dict[str, int]]:
     return ranks
 
 
-def _group(rows, top):
-    n = min(top, len(rows))
-    top_hits = {}
-    for name in METHODS:
-        selected = sorted(rows, key=lambda row: row["ranks"][name])[:n]
-        top_hits[name] = sum(row["hit"] for row in selected)
+def _levels(rows, name, positive=itemgetter("hit")):
+    """Return (size, positives) per descending score. Random is one big tie."""
+    sizes, hits = Counter(), Counter()
+    for row in rows:
+        score = 0 if name == "random" else row["scores"][name]
+        sizes[score] += 1
+        hits[score] += positive(row)
+    return [(sizes[s], hits[s]) for s in sorted(sizes, reverse=True)]
+
+
+def _expected_hits(levels, slots):
+    """Only the last, partially selected score level needs averaging."""
+    total = 0
+    for size, hits in levels:
+        if slots < size:
+            return total + slots * hits / size
+        total += hits
+        slots -= size
+    return total
+
+
+def _auc(levels):
+    """Count hit/non-hit comparisons in score groups, awarding half for ties."""
+    positives = negatives = twice_wins = 0
+    for size, hits in levels:
+        misses = size - hits
+        # Every miss loses to all higher hits and ties with this level's hits.
+        twice_wins += misses * (2 * positives + hits)
+        positives += hits
+        negatives += misses
+    return twice_wins / (2 * positives * negatives) if positives and negatives else None
+
+
+def probe_overlap(rows):
+    """Describe the union of probe flags and the global small top 100."""
+    cutoff = min(100, len(rows))
+
+    def missed(row):
+        return row["hit"] and not row["probe_flag"]
+
+    extra = sorted((row for row in rows if missed(row) and row["ranks"]["small"] <= cutoff),
+                   key=lambda row: row["ranks"]["small"])
+    union = [row for row in rows if row["probe_flag"] or row["ranks"]["small"] <= cutoff]
     return {
+        "small_top": cutoff, "probe_missed_hits": sum(map(missed, rows)),
+        "extra_hits": len(extra),
+        "expected_extra_hits": _expected_hits(_levels(rows, "small", missed), cutoff),
+        "extra_pairs": [{"number": row["number"], "small_rank": row["ranks"]["small"]}
+                        for row in extra],
+        "union_pairs": len(union), "union_hits": sum(row["hit"] for row in union),
+    }
+
+
+def _group(rows, top, *, extended=True):
+    n = min(top, len(rows))
+    percent = (len(rows) + 99) // 100
+    top_hits, percent_hits = {}, {}
+    expected, expected_percent, auc = {}, {}, {}
+    for name in METHODS:
+        ordered = sorted(rows, key=lambda row: row["ranks"][name])
+        top_hits[name] = sum(row["hit"] for row in ordered[:n])
+        if extended:
+            percent_hits[name] = sum(row["hit"] for row in ordered[:percent])
+            levels = _levels(rows, name)
+            expected[name] = _expected_hits(levels, n)
+            expected_percent[name] = _expected_hits(levels, percent)
+            auc[name] = _auc(levels)
+    result = {
         "pairs": len(rows), "hits": sum(row["hit"] for row in rows),
         "top": n, "top_hits": top_hits,
         "probe_hits": sum(row["hit"] for row in rows if row["probe_flag"]),
@@ -86,6 +148,10 @@ def _group(rows, top):
         "source_hits": sum(row["hit"] for row in rows if row["scores"]["source"]),
         "source_false_positives": sum(not row["hit"] for row in rows if row["scores"]["source"]),
     }
+    if extended:
+        result.update(expected_top_hits=expected, top_1pct=percent, top_1pct_hits=percent_hits,
+                      expected_top_1pct_hits=expected_percent, auc=auc)
+    return result
 
 
 def aggregate(cases: list[dict], top: int = 20) -> dict:
@@ -93,6 +159,8 @@ def aggregate(cases: list[dict], top: int = 20) -> dict:
 
     Take the first min(top, group size) cases in each group's restriction of
     the global order. The hit and false-positive flag counts use the whole group.
+    Overall and by edit, also report the top 1% (rounded up), expectations
+    under uniform tie-breaking and score AUC. Most families are singletons.
     """
     _natural(top, "top")
     if len({row["id"] for row in cases}) != len(cases):
@@ -111,5 +179,5 @@ def aggregate(cases: list[dict], top: int = 20) -> dict:
     return {
         "overall": _group(cases, top),
         "by_edit": {key: _group(by_edit[key], top) for key in sorted(by_edit)},
-        "by_family": {key: _group(by_family[key], top) for key in sorted(by_family)},
+        "by_family": {key: _group(by_family[key], top, extended=False) for key in sorted(by_family)},
     }

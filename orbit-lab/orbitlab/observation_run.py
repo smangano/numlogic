@@ -15,7 +15,7 @@ from .historical_sweep import _step
 from .manifest import runtime
 from .observers import Budget, Transcript, _check_case, score
 from .pairs import describe_pair
-from .ranking import RANDOM_SEED, TIE_SEED, aggregate, rank_scores, source_score
+from .ranking import RANDOM_SEED, TIE_SEED, aggregate, probe_overlap, rank_scores, source_score
 from .reports import exact_json
 from .rules import Rule
 
@@ -148,6 +148,13 @@ DEFINITIONS = {
     "random": "Independent uniform shuffle of sorted handles. First rank is 1.",
     "selection": "Descending scores. Break ties with a common shuffled order of sorted handles. "
                  "Count hits in the first min(20, group size) within each group.",
+    "top_1pct": "For overall and by_edit, also count hits in the first 1% of each group, rounded up.",
+    "expected_top_hits": "At either cutoff, average over uniform tie orders. Count each selected "
+                         "slot times its score level's hit fraction. Treat random as a single tie.",
+    "auc": "Fraction of hit/non-hit comparisons won by the hit on raw score, counting ties half. "
+           "Random gives the expectation 0.5. All values are null if either class is absent.",
+    "probe_overlap": "Retrospective union of probe flags and the global small top 100. Extra hits "
+                     "are probe-missed hits in that top 100. Average their count over small-score ties.",
     "descents": "Number of starts with a state strictly below the start by tick 32.",
     "descent_sum": "Sum of first descent ticks. Divide by descents for the successful-start mean, undefined at zero.",
     "max_descent": "Largest first descent time. A complete trace without descent counts as 33.",
@@ -175,7 +182,7 @@ def _costs(n):
     return costs
 
 
-def _report(mode, reused, records, groups):
+def _report(mode, reused, records, groups, rows):
     count = len(records)
     unique = len({exact_json(expr, compact=True) for record in records for expr in record["rules"]})
     return {
@@ -190,6 +197,7 @@ def _report(mode, reused, records, groups):
                        "new_pair_checks": 0 if reused else count,
                        "origin": "saved M05 records" if reused else "M05 replay"},
         "definitions": DEFINITIONS, "overall": groups["overall"], "by_edit": groups["by_edit"],
+        "probe_overlap": probe_overlap(rows),
         "families": len(groups["by_family"]), "runtime": runtime(),
     }
 
@@ -271,7 +279,7 @@ def _evaluate(directory, mode, records, reused):
             append(row)
             if row["id"] in selected:
                 example(row)
-    report = _report(mode, reused, records, groups)
+    report = _report(mode, reused, records, groups, rows)
     _write(directory / "report.json", report)
     _write(directory / "families.json", groups["by_family"])
     return report
