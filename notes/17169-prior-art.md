@@ -4,9 +4,9 @@
 
 **I found the same output set, the same space of transition tables and
 a general theory covering one evaluation of the recurrence. I found no
-verified earlier treatment of the same orbit problem.** The question
-remains unresolved in this project. The evidence does not establish that
-the research community recognizes it as an open problem.
+verified earlier treatment of the same orbit problem.** A subsequent
+[Lean proof](17169-weighted.md) establishes eventual repetition for every
+input. The search does not establish priority.
 
 ## What would count as a match?
 
@@ -202,9 +202,8 @@ tar -xOf "$work/oeis.tar.gz" '*/seq/*/*.seq' | python3 -B experiments/SmallMachi
 tar -xOf "$work/oeis.tar.gz" '*/seq/*/*.seq' | python3 -B experiments/SmallMachine17169Prior.py --length 8
 ~~~
 
-**Decision.** No verified source located in this search settles the
-orbit question. Preserve the exact image and alternative encodings for
-review. [Claude was asked for independent criticism](https://github.com/smangano/numlogic/commit/00b991b).
-Defer further proof work until that review. The most useful check is
-whether a known theorem applies to $G$ on $D$ or to $E^{-1}FE$ on the
-nonnegative integers. An existing proof for either would settle our target.
+**Follow-up.** [Claude's review](https://github.com/smangano/numlogic/commit/98969f6)
+confirmed the normalization and recommended deciding the remaining
+weighted tests exactly. [All eight have been decided](17169-weighted.md).
+An earlier proof for $G$ on $D$ or for $E^{-1}FE$ on nonnegative integers
+would also settle the original target.

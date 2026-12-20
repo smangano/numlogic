@@ -233,11 +233,17 @@
 
 For the [24 representatives](../notes/small-machine-methods.md), run
 `python3 -B claude/machines/audit_methods.py` from the repository root.
+For the [17169 solution](../notes/17169-weighted.md) including the arithmetic
+equations and the axiom check, run `python3 -B claude/machines/audit_17169.py`.
 
 | File | Contents |
 | --- | --- |
 | [SmallMachineWidthAudit.lean](SmallMachineWidthAudit.lean) | Proves sufficiency of the width inequality, reduces the grid to two tests, excludes both on all 24 and formalizes the arbitrary-floor obstruction through tick 31 for 1494. |
 | [SmallMachineWeightAudit.lean](SmallMachineWeightAudit.lean) | Uses lists of actual transitions to rule out positive window prices with signed endpoint corrections. |
+| [SmallMachineCostWindow.lean](SmallMachineCostWindow.lean) | Interprets a sixteen-entry scan cost with a positive initial register as a four-bit window score. |
+| [SmallMachine17169Cert.lean](SmallMachine17169Cert.lean) | Checks the 239-state credit certificate and proves eventual repetition. |
+| [SmallMachine17169Arithmetic.lean](SmallMachine17169Arithmetic.lean) | Derives the scalar recurrence and proves that it uniquely defines machine 17169. |
+| [SmallMachine17169.lean](SmallMachine17169.lean) | Proves the exact weighted classification, orbit bound, arithmetic repetition theorem and transfer to 5022 and 28935. |
 | [SmallMachineMethodAudit.lean](SmallMachineMethodAudit.lean) | Checks parity, injectivity, Gray masks, column and prefix hypotheses, and consequences of surjectivity or nondecreasing width. |
 | [SmallMachineOrbitAudit.lean](SmallMachineOrbitAudit.lean) | Proves least periods for 24 seeds and rules out strict descent above 1 and uniform growth at specified cutoffs. |
 | [SmallMachineExpansionAudit.lean](SmallMachineExpansionAudit.lean) | Gives counterexamples to each of the 36 growth comparisons through tick 8 for every representative. |
@@ -306,6 +312,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineUEnvelopeNFA SmallMachineUCounter SmallMachineUProgress \
     SmallMachineRankCore SmallMachineRankScan SmallMachineRankValues SmallMachineRankLower \
     SmallMachineWidthAudit SmallMachineWeightAudit SmallMachineMethodAudit \
+    SmallMachineCostWindow SmallMachine17169Cert SmallMachine17169Arithmetic SmallMachine17169 \
     SmallMachineOrbitAudit SmallMachineExpansionAudit \
     SmallMachineRankStep SmallMachineRankCompare SmallMachineRankCheck \
     CollatzMultiplierMachine CollatzMultiplierRun CollatzMultiplierScale CollatzMultiplierClock \

@@ -99,9 +99,11 @@ The 33 unresolved tables are already among the [39 census holdouts](../lean/Smal
 
 **Decision after review. Stop the width-class learning study.** Keep the examples as controls. The trace screen looks for the defining counterexamples of the chosen proof class, and a cheaper exact alternative exists here. The evidence does not settle whether short orbits can guide searches for limitations of other proof methods. A failed attempt at a weighted proof, a Gray-code argument or a ranking is inconclusive unless the search is complete for the stated class.
 
-The [audit of the 24 open representatives](../notes/small-machine-methods.md)
+The [audit of the original 24 representatives](../notes/small-machine-methods.md)
 applies this distinction to the existing proof methods. It includes
 Lean proofs of the two-gap reduction and the individual exclusions.
+The historical counts above predate the [17169 score](../notes/17169-weighted.md),
+which subsequently settled three tables by a different method.
 
 ## Reproduction
 
