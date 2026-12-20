@@ -285,6 +285,8 @@ The obstruction concerns a fixed low window with no auxiliary decoder state. Rea
 
 ## Alternative machines and carry switches
 
+**[Machine 17169 in arithmetic form](notes/17169-prior-art.md), 20 December 2026.** [OEIS A277335](https://oeis.org/A277335) gives exactly the image, and [Rampersad and Wiebe, Theorem 16](https://math.colgate.edu/~integers/y73/y73.pdf#page=15) recognize it by the lengths of runs of ones. The underlying table is rule 43069 under [Wolfram's 2003 numbering](https://www.stephenwolfram.com/publications/iterated-finite-automata/), whose update retains the first emission. The [OEIS comparison](experiments/SmallMachine17169Prior.py) and primary sources yielded no verified treatment of the shifted map or an equivalent orbit problem. Originality remains unconfirmed. [Independent review requested](https://github.com/smangano/numlogic/commit/00b991b). Hold further proof work for review.
+
 [Detailed five-state review](notes/five-state-prior-art.md) · [Carry-switch review](notes/switch-prior-art.md) · [Scanning-machine manuscript](paper/scanning-machines.tex)
 
 The alternative five-state machine $U$ suppresses a carry. The switch $H_k$ performs ordinary shortcut arithmetic below bit $k$ and uses $U$ from that bit upward. A cycle of $H_k$ gives no integer cycle of ordinary Collatz without a further argument.
