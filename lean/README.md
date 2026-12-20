@@ -243,6 +243,10 @@ For the [321 zero-run proof](../notes/321-zero-runs.md), run
 `python3 -B claude/machines/audit_321.py`. The script rebuilds the
 classification and both transfers, applies the same axiom check and
 compares 1,024 inputs with a Python decoder.
+For [25902, 10257, 13377 and 28350](../notes/25902-28350-zero-runs.md), run
+`python3 -B claude/machines/audit_zero_runs.py`. This includes a clean
+build, kernel replay, axiom check and independent comparisons on all
+four tables.
 
 | File | Contents |
 | --- | --- |
@@ -253,7 +257,12 @@ compares 1,024 inputs with a Python decoder.
 | [SmallMachine321Runs.lean](SmallMachine321Runs.lean) | Tracks trailing zeros and proves contraction of the longest zero run. |
 | [SmallMachine321Digits.lean](SmallMachine321Digits.lean) | Proves the digit swap and counts distinct representatives of two-cycles at each length. |
 | [SmallMachine321Classification.lean](SmallMachine321Classification.lean) | Classifies all periodic points, proves the run and bit-length deadlines and checks the orbit of 16. |
-| [SmallMachine321.lean](SmallMachine321.lean) | Transfers repetition to 19278 and 28922 and counts the 33 remaining tables and 22 representatives. |
+| [SmallMachine321.lean](SmallMachine321.lean) | Transfers repetition to 19278 and 28922 and checks the census after 17169 and 321. |
+| [SmallMachineZeroContraction.lean](SmallMachineZeroContraction.lean) | Proves strict contraction of nonempty zero runs on 25902 and 28350 directly from the scan rows. |
+| [SmallMachineOnes.lean](SmallMachineOnes.lean) | Identifies finite words without zeros and checks the action on both parities of their lengths. |
+| [SmallMachine25902Factors.lean](SmallMachine25902Factors.lean) | Recovers exact orbit identities for 10257 and 13377, including the low output bit. |
+| [SmallMachineZeroClassification.lean](SmallMachineZeroClassification.lean) | Gives all fixed and periodic points, a deadline for each input and the worked example starting at 16. |
+| [SmallMachineZeroRuns.lean](SmallMachineZeroRuns.lean) | Proves repetition for all four tables and checks the remaining 29 tables and 20 representatives. |
 | [SmallMachine17169Cert.lean](SmallMachine17169Cert.lean) | Checks the 239-state credit certificate and proves eventual repetition. |
 | [SmallMachine17169Arithmetic.lean](SmallMachine17169Arithmetic.lean) | Derives the scalar recurrence and proves that it uniquely defines machine 17169. |
 | [SmallMachine17169.lean](SmallMachine17169.lean) | Proves the exact weighted classification, orbit bound, arithmetic repetition theorem and transfer to 5022 and 28935. |
@@ -295,6 +304,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachinePermutation SmallMachineWideCycles \
     SmallMachineGrayRule SmallMachineGray SmallMachineFactors SmallMachineFamilies \
     SmallMachine321Arithmetic SmallMachine321Runs SmallMachine321Digits SmallMachine321Classification SmallMachine321 \
+    SmallMachineZeroContraction SmallMachineOnes SmallMachine25902Factors SmallMachineZeroClassification SmallMachineZeroRuns \
     SmallMachineParents SmallMachineCopyRaw SmallMachineToy SmallMachineToyMinimal \
     SmallMachineFive SmallMachineFiveArithmetic SmallMachineSwitch \
     SmallMachineColumns SmallMachineDecision SmallMachineLift SmallMachineLiftWidth \

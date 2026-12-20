@@ -20,6 +20,8 @@ explain why these 24 representatives sufficed for the 39 tables under
 study. A subsequent [Lean proof for 17169](https://github.com/smangano/numlogic/blob/9bd8007/notes/17169-weighted.md)
 establishes eventual repetition for every input of 17169, 5022 and 28935.
 The [zero-run proof](321-zero-runs.md) does the same for 321, 19278 and 28922.
+The [strict contraction proof](25902-28350-zero-runs.md) gives the fixed
+points and entry times for 25902, 10257, 13377 and 28350.
 The catalogue keeps the original roster for comparison.
 
 ## How to read a row

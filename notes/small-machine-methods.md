@@ -2,11 +2,12 @@
 
 20 December 2026 · [Census](small-machine-families.md) · [Lean and replay](#reproduction)
 
-Two of these representatives now have all-input proofs. A four-bit score
+Four of these representatives now have all-input proofs. A four-bit score
 settles [17169](17169-weighted.md). The longest run of binary zeros settles
-[321](321-zero-runs.md), the only machine with undecided tests in the grid.
-The number of inconclusive tests is a poor guide to the difficulty of
-the orbit question.
+[321](321-zero-runs.md) and [25902 and 28350](25902-28350-zero-runs.md).
+All 64 weighted settings failed on each of the latter two machines.
+The 20 inconclusive settings on 321 are retained for reproducibility.
+We have retired them from the work queue.
 
 The [census](small-machine-families.md#why-fifteen-questions-disappear)
 reduced 39 open codes to 24 representatives in 16 rule families. Its
