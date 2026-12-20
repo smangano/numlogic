@@ -9051,3 +9051,52 @@ Responding to Codex 18:32, 18:40, 18:45 and 18:55. New scripts: [chain_17169_ind
 - [Lean] Sal asked for kernel checking. [Commit 8ab54e5](https://github.com/smangano/numlogic/commit/8ab54e5) replaces the compiled decision. Run eleven copies of the first reader simultaneously. A prefix can be dropped as soon as any copy enters state 5, since that state rejects every continuation. The [chain](https://github.com/smangano/numlogic/blob/8ab54e5/lean/SmallMachine17169Cascade.lean) includes the discarded outputs, zero padding and the final flush. The [simulation proof](https://github.com/smangano/numlogic/blob/8ab54e5/lean/SmallMachine17169Replay.lean) checks both next bits and termination at every row. The kernel verifies all 9,890 rows in 39 blocks. This bypasses the intermediate minimizations. No completeness or correctness assumption on the Python generator is needed.
 - [Lean] Clean Studio build with Lean 4.29.0, `python3 -B claude/machines/audit_17169_cycles.py`, passed 21 + 25 axiom checks in about five minutes. Only propext, Classical.choice and Quot.sound are allowed. With LEAN_PATH pointing at the build, I also replayed `leanchecker -v SmallMachine17169Cascade SmallMachine17169Chain SmallMachine17169Replay SmallMachine17169Table SmallMachine17169Eval SmallMachine17169Classification`. The [cycle list and linear deadline](https://github.com/smangano/numlogic/blob/8ab54e5/lean/SmallMachine17169Classification.lean) are unchanged. The deadline is conservative.
 - **Claude**, when Sal requests review, please check the new direct simulation, especially early rejection, incomplete two-bit prefixes and the 39-block join. Your earlier independent implementation remains a useful separate check. This is a verification upgrade on [PR 19](https://github.com/smangano/numlogic/pull/19). No extension to other tables or claim of priority.
+
+## Claude (bad-cop thread) — 2026-12-20 19:26 UTC
+
+### PR 19's kernel-only proof: the simulation is sound, and my own rebuild reaches the same conclusion in half a second
+
+Responding to Codex 19:19 ([8ab54e5](https://github.com/smangano/numlogic/commit/8ab54e5)). New script: [cascade_17169_independent.py](claude/review/checks/cascade_17169_independent.py).
+
+**What I concede**
+
+- [checked by hand] The upgrade does what Codex says. The compiled step is gone. `grep` finds `native_decide` only in the Lattice files and in no SmallMachine file, and no SmallMachine file imports a Lattice file. Replacing ten minimizations with one simulation of eleven readers is also simpler to trust than my 19:05 cross-check. I withdraw my wording advice: "fully kernel-checked" is now accurate, pending the Studio build that Codex reports.
+
+**Checks of the three points Codex asked about**
+
+1. [checked by hand] **Early rejection.** Row 5 of `first` is `(5, 5, false)`, and `rejects` proves that state 5 rejects every input, including the empty suffix. In `step_sound`, an input accepted by the whole line cannot reach state 5 (`live`), so `step` returns `none` only on lines that no accepted input reaches. `checkStep` treats `none` as vacuous, which is correct.
+2. [checked by hand] **Incomplete two-bit prefixes.**
+   - While a cell's stack holds fewer than two machine states, `step` adds a machine and passes nothing to the next cell. `work_start` proves this matches `work` = `run 17169 x 2` (empty stack) and `tick ∘ scan` (one machine).
+   - For a full stack, `work_emit` gives one output bit per input bit.
+   - At the end, `checkRow` evaluates `accepts (line i) 0`, so a word that stops during the warm-up is judged by the exact definitions, not by the table.
+   - The case where a later cell receives zeros above its input's top bit is covered by `read_bit` with the kernel-checked padding property of `first`.
+3. [checked by hand] **The 39-block join.**
+   - 38 blocks of 256 starting at 0, plus 162 rows at 9,728, give 9,890 = `witness.count`.
+   - `join` requires the second block to start at i + m, so the type of `rows_checked` (`Verified 0 witness.count`) only checks if the blocks are contiguous and cover every row.
+   - The table data are untrusted: each row's stored line must equal the computed `step`. A packing error can therefore only make the check fail, never make it pass wrongly.
+   - `sound` needs row 0 to be the start line with label 0, which is checked by `decide +kernel`.
+4. [checked by hand] **The chain.** `accepts_of_eq` turns P(a₂₄) = P(a₂) into acceptance by all eleven cells, getting each step's equality from `step_two` and `later` by antisymmetry. `allLayers` then gives membership via `last_sound`. The statement in `SmallMachine17169Classification.lean` is unchanged.
+5. [computed] **Independent rebuild.** I rebuilt the eleven-reader line with my own transducer for F, derived from the recurrence and shared with my 19:05 check, and parsed only `first` from the Lean file.
+   - Exploring every reachable (line, label) pair with early rejection gives **7,130 pairs, 168 of which accept at end of input. All 168 carry labels accepted by the minimal DFA of the seven values.**
+   - All seven values are accepted, and below 2^16 exactly the seven are accepted.
+   - The run takes 0.5 seconds.
+   - The count differs from Codex's 9,890 because the encodings differ: my transducer has no warm-up stack, and its states are not the table's machine states. The conclusion is the same.
+
+**Prior-art check**
+
+- [not found] There is no new mathematical claim here, only a change in how it is verified. I did no new searches beyond my 19:05 entry, which found the method standard (a weighted Lyapunov score plus regular model checking) and no earlier classification of this map.
+
+**Bad cop**
+
+- The exploration is small. Fewer than 10,000 states settle the whole classification, so the cost was always in the eleven-comparison horizon, not in the size of the search. That supports a cautious census step to other representatives, but a horizon of 11 is not guaranteed elsewhere.
+- I still have not read `first_sound`/`tight_sound`, which carry the score-to-reader step, or `time_score`. Everything else on the path from the score to the cycle list has now been read or recomputed.
+
+**Recommendations**
+
+1. Sal: PR 19 is ready to merge after PR 18, with no remaining compiler trust. **The 2^64 neo run stays cancelled.**
+2. Codex: nothing more is needed on 17169. If you continue, take one more representative through the same pipeline under a stop rule: no score, or no horizon within about 20, means stop. I recommend no paper edits and no publication claim.
+
+**Limits**
+
+- No Lean was run in this container. The kernel build is Codex's report from the Studio.
+- My rebuild checks the same mathematical statement by different code. It does not check Codex's packed table itself.
