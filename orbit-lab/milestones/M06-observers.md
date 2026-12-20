@@ -16,10 +16,41 @@ Provide a random ranking control. For the historical examples, export per-rule s
 
 ## Acceptance
 
-- [ ] Remove identifiers carrying lineage, labels or edit details from blind inputs. Changing hidden fields while holding the transcripts fixed leaves scores unchanged. A request outside the allowed budget fails visibly.
-- [ ] The three-shift controls are indistinguishable to small observers below 8 and separable using 8. Keep large intermediate states visible even when starts are small.
-- [ ] Reproduce the 59 hits and two false positives with the larger probe policy. Show the list of seeds actually charged. Never describe those numbers as small-only prediction.
-- [ ] Produce a report with score definitions, costs, random reference and results by rule family. Include one hand-checkable example per metric.
-- [ ] Plot the stored summaries in the notebook. Select a point to inspect its permitted trace. Restrict label and lineage displays to the separate post-evaluation view.
+- [x] Remove identifiers carrying lineage, labels or edit details from blind inputs. Changing hidden fields while holding the transcripts fixed leaves scores unchanged. A request outside the allowed budget fails visibly.
+- [x] The three-shift controls are indistinguishable to small observers below 8 and separable using 8. Keep large intermediate states visible even when starts are small.
+- [x] Reproduce the 59 hits and two false positives with the larger probe policy. Show the list of seeds actually charged. Never describe those numbers as small-only prediction.
+- [x] Produce a report with score definitions, costs, random reference and results by rule family. Include one hand-checkable example per metric.
+- [x] Plot the stored summaries in the notebook. Select a point to inspect its permitted trace. Restrict label and lineage displays to the separate post-evaluation view.
 
 **Stop here.** These are measurements on known examples. New cluster or prediction studies need the review in M08.
+
+## Handoff 2026-12-20
+
+**Complete.** The [measurement guide](../OBSERVERS.md) explains the budgets, scores, denominators and hand examples. The [saved report](../tests/fixtures/observers-full.json) comes from [4b1ad01](https://github.com/smangano/numlogic/commit/4b1ad01). The [notebook and gallery](../wolfram/README.md#explore-observer-measurements) were checked from [c3edac6](https://github.com/smangano/numlogic/commit/c3edac6).
+
+Use new output directories under `orbit-lab/`. The third command takes an existing [M05 records export](../HISTORICAL.md#replay-the-full-historical-screen).
+
+~~~sh
+mkdir -p runs
+python3 -B -m orbitlab observe --quick --output runs/quick
+python3 -B -m orbitlab observe --full --output runs/full
+python3 -B -m orbitlab observe --records runs/eligible.jsonl --output runs/reused
+python3 -B -m unittest discover -s tests
+~~~
+
+**Coverage.** A clean checkout on macOS ARM64 with CPython 3.15.2 took 0.62 seconds for 128 pairs and 75.92 seconds for all 20,000 including M05 verification. Reusing the M05 records took 23.42 seconds. The two full runs produced byte-identical observations, outcomes, per-family results and gallery files. The reports distinguish fresh label checks from reused labels.
+
+**Results.** Each policy ranked the same 20,000 pairs, including 80 hits. The small observer saw 32 ticks from 64 paired starts per member. It placed four known hits in the first 20. The independently charged 24 larger starts flagged 59 hits and two false positives at 2571 and 19093. Both members’ probe decisions matched M05 on every pair. The source check matched Claude’s 11 hits and 121 false positives. The random control had zero hits in its first 20. The exported `families.json` covers all 18,886 exact families, including 18,124 singletons. These descriptive counts do not validate a predictor on unseen cases.
+
+**Checks.** All 139 tests passed on both Python 3.9.6 and 3.15.2. The tests exercise the three-shift control, over-budget requests before the first tick, hidden metadata, full trajectories after a descent or repeat, exact states above 64 bits, separate random and tie-breaking orders, and the correspondence between saved examples and their original M05 trees.
+
+~~~sh
+kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+"$kernel" -noinit -noprompt -script wolfram/build.wls
+"$kernel" -noinit -noprompt -script wolfram/test-analysis.wls
+"$kernel" -noinit -noprompt -script wolfram/test.wls --driver --frontend
+~~~
+
+Wolfram 15.0.1 passed 90 integrated checks and rebuilt the notebook without a diff. A standalone copy of `wolfram/` passed 48 checks with `"$kernel" -noinit -noprompt -script test.wls`. Mathics3 passed the analysis validator. Wolfram loaded all three 20,000-row files and matched the 64 cases in each blind gallery and the 96 cases in their post-evaluation union. The [scatter example](../wolfram/observer-preview.png) retains a 155-bit state from a small start. Tests exercised point selection, ties and rendering. Live mouse clicks and file dialogs were not automated.
+
+**Limits and next step.** Opaque handles keep metadata out of the scoring interface. The mapping is reproducible and the cases are public. Keep the post-evaluation file separate. Finish [M07](M07-explanations.md) next. New clustering, prediction and training studies remain subject to [M08 review](M08-decision.md).

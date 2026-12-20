@@ -2,7 +2,7 @@
 
 [Project guide](README.md) · [Reference cases](CONTROLS.md) · [Research rules](../AGENTS.md)
 
-**Next assignments — [M06](milestones/M06-observers.md) and [M07](milestones/M07-explanations.md).** M01 through M05 are complete. [Reproduce the historical experiment](HISTORICAL.md) or [browse its witnesses offline](wolfram/README.md#browse-the-historical-replay). The observer and explanation work can proceed independently. The feasibility screen still rules out training on this sample.
+**Next assignment — [M07](milestones/M07-explanations.md).** M01 through M06 are complete. [Compare the observers](OBSERVERS.md) or [inspect the measured orbits offline](wolfram/README.md#explore-observer-measurements). The feasibility screen still rules out training on this sample.
 
 ## Milestone tracker
 
@@ -15,7 +15,7 @@ Work in dependency order. Each row links to the brief for one implementation or 
 | [M03](milestones/M03-pairs.md) | Generate one-edit neighbors and find the first failing input | M02 | [Complete](milestones/M03-pairs.md#handoff-2026-12-19) |
 | [M04](milestones/M04-replay.md) | Save, resume and replay an experiment | M03 | [Complete](milestones/M04-replay.md#handoff-2026-12-19) |
 | [M05](milestones/M05-baseline.md) | Reproduce the historical baseline end to end | M04 | [Complete](milestones/M05-baseline.md#handoff-2026-12-19) |
-| [M06](milestones/M06-observers.md) | Compare orbit statistics and observation budgets | M05 | Ready |
+| [M06](milestones/M06-observers.md) | Compare orbit statistics and observation budgets | M05 | [Complete](milestones/M06-observers.md#handoff-2026-12-20) |
 | [M07](milestones/M07-explanations.md) | Export inspectable examples and check known explanations | M05 | Ready |
 | [M08](milestones/M08-decision.md) | Decide whether a fresh research trial is justified | M06, M07 | Review required |
 | [M09](milestones/M09-learning.md) | Compare three ways of choosing training examples | M08 go decision | Conditional |
@@ -43,7 +43,8 @@ Use the notebook as the primary place to explore results. Keep each computation 
 | M03 complete | [Compare neighboring rules](wolfram/README.md#compare-neighboring-rules) on a shared timeline and bit window | [3729 at seed 504](wolfram/comparison-preview.png) shows B reaching zero at tick 1 and marks later states as missing |
 | M04 complete | [Open a saved pair](wolfram/README.md#open-a-saved-pair) with its manifest and two focused histories | [Offline playback](wolfram/export-preview.png) preserves the deadline, events and 105-bit final state |
 | M05 complete | [Filter a historical run and select a pair](wolfram/README.md#browse-the-historical-replay) | [Pair 3729 at 504](wolfram/history-preview.png) loads from the 82 saved comparisons without regenerating the population |
-| M06–M07 | Select a point in a statistics plot to open its original orbit and evidence | Check a chart against the stored counts and keep hidden labels out of blind scoring |
+| M06 complete | [Select a point and open a permitted trace](wolfram/README.md#explore-observer-measurements) | [Small orbit from 220](wolfram/observer-preview.png) with separate access to post-evaluation outcomes |
+| M07 | Open the evidence for a witness | Check the edit, event and any argument for growth |
 
 ## How the pieces fit
 
