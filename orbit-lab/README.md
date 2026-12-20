@@ -277,10 +277,11 @@ From `orbit-lab/`, choose a pair from the [82 retained comparisons](wolfram/hist
 ~~~sh
 mkdir -p runs
 python3 -B -m orbitlab explain --pair 16813 --output runs/16813
+python3 -B -m orbitlab explain --check runs/16813/witness.json
 python3 -B -m orbitlab explain --verify runs/16813/witness.json
 ~~~
 
-Read `runs/16813/report.md` or open `witness.json` in the notebook. Seed 561 descends one tick late. Seed 4,009 explains why extending the deadline to 64 still leaves a miss. The [witness guide](WITNESSES.md) explains what the verifier checks and how to withhold a growth argument.
+Read `runs/16813/report.md` or open `witness.json` in the notebook. Seed 561 descends one tick late. Seed 4,009 explains why extending the deadline to 64 still leaves a miss. Use `--check` to test the claims directly from the rules and `--verify` to reproduce the historical record exactly. Each export includes a [standalone Python checker](WITNESSES.md#two-ways-to-check-a-record) for readers without the repository.
 
 ## Working one milestone at a time
 

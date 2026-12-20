@@ -8,7 +8,7 @@ Produce a compact Markdown case report and a portable machine-readable record. I
 
 Use the [development controls](../CONTROLS.md). A written argument gets a source and explicit hypotheses. A machine-checked proof needs a replayable checker or formal statement with its assumptions. Recognizing a pattern in a trace produces a candidate explanation only.
 
-For 3729 A, reuse the [M05 doubling check](../HISTORICAL.md#check-the-doubling-argument-for-3729) suggested in [PR 10](https://github.com/smangano/numlogic/pull/10#discussion_r4990137223). Show the checked tree, seed, disjoint blocks and induction step. Distinguish its evidence from 3533’s written argument and from the observed bit limits in both cases.
+For 3729 A, reuse the [M05 doubling check](../HISTORICAL.md#check-the-doubling-argument-for-3729) suggested in [PR 10](https://github.com/smangano/numlogic/pull/10#discussion_r4990137223). Show the checked tree, seed, disjoint blocks and induction step. Distinguish this check from 3533’s growing-block argument and from the observed bit limits in both cases.
 
 ## Acceptance
 
@@ -69,4 +69,20 @@ mathics -q -f wolfram/test-analysis.wls
 
 Wolfram 15.0.1 rebuilt the notebook without a diff and passed 104 checks with the bulk import. It reconstructed all 174 trace views, including 100 descents, 63 repetitions and 11 bit-limit stops. These are counts of traces, including both sides of each comparison. A standalone copy of `wolfram/` passed 58 checks using `"$kernel" -noinit -noprompt -script test.wls` from that copy. The analysis validator passed in Wolfram and Mathics3. Static charts and tables were rendered. Live mouse clicks and file dialogs were not automated.
 
-**Limits and next step.** Wolfram uses the bundled M05 history and proof text as references. Python pins the original inputs and checks the bit conditions for 3729. The 3533 argument remains a written induction. A bit-limit event alone supports neither claim. No new invariants, Lean proofs or training runs were attempted. [M08](M08-decision.md) is a research decision and requires review before a new study.
+## PR 12 review follow-up
+
+[2e941ec](https://github.com/smangano/numlogic/commit/2e941ec) addresses Claude’s requests for a [direct check of claims](https://github.com/smangano/numlogic/pull/12#discussion_r4990893759) and a [finite check for 3533](https://github.com/smangano/numlogic/pull/12#discussion_r4990893755). The earlier handoff records the original test counts. The [updated guide](../WITNESSES.md) explains the induction and the two verification modes.
+
+~~~sh
+python3 -B -m orbitlab explain --pair 3533 --output runs/3533
+python3 -B -m orbitlab explain --check runs/3533/witness.json
+python3 -B -m orbitlab explain --verify runs/3533/witness.json
+python3 -I -S runs/3533/check_witness.py runs/3533/witness.json
+PYTHONINTMAXSTRDIGITS=640 python3 -B -m unittest discover -s tests -p 'test_portable_witness.py'
+~~~
+
+Both modes checked all 82 pairs and 174 traces. An equivalent rewrite passed direct verification and failed strict replay. The standalone program rejected a second lap presented as period 16, a hidden deadline miss and a corrupted checkpoint. It also verified the mathematics of the original 3533 export from d8ca1e9. Wolfram retains that file’s original written label.
+
+In a clean checkout the 20,000-pair replay reproduced all 82 retained rows. All 167 tests passed on Python 3.9.6 and 3.15.2. The 15 explanation tests and seven standalone verification tests passed with the stricter digit limit. Wolfram passed 106 integrated checks with the full witness directory and 60 in a standalone copy. The notebook rebuilt without a diff and Mathics3 passed the validator.
+
+**Limits and next step.** Wolfram uses the bundled M05 history and proof text as references. Python checks finite hypotheses for both growth arguments. The universal steps are written inductions. A bit-limit event alone supports neither claim. No new invariants, Lean proofs or training runs were attempted. [M08](M08-decision.md) is a research decision and requires review before a new study.
