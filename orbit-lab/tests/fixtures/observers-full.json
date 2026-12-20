@@ -1,0 +1,251 @@
+{
+  "format": "orbit-lab.observer-report.v1",
+  "mode": "full",
+  "development_only": true,
+  "pool": {
+    "pairs": 20000,
+    "rule_positions": 40000,
+    "distinct_trees": 37007,
+    "records_sha256": "1543bb55ec525fff45b795bb58f093f987a21244b6c473325d64eb951477e97e"
+  },
+  "sampling": {
+    "small_seed": 1219,
+    "handle_seed": 121903,
+    "side_seed": 121904,
+    "random_seed": 121901,
+    "tie_seed": 121902,
+    "ticks": 32,
+    "small_cutoff": 256,
+    "cutoff": 4096,
+    "gallery_per_policy": 64
+  },
+  "costs": {
+    "small": {
+      "rules": 40000,
+      "starts": [
+        220,
+        221,
+        248,
+        250,
+        137,
+        141,
+        99,
+        107,
+        45,
+        61,
+        207,
+        239,
+        51,
+        115,
+        75,
+        203,
+        24,
+        25,
+        77,
+        79,
+        241,
+        245,
+        178,
+        186,
+        3,
+        19,
+        153,
+        185,
+        180,
+        244,
+        38,
+        166,
+        16,
+        17,
+        196,
+        198,
+        91,
+        95,
+        210,
+        218,
+        206,
+        222,
+        68,
+        100,
+        29,
+        93,
+        72,
+        200,
+        40,
+        41,
+        152,
+        154,
+        122,
+        126,
+        148,
+        156,
+        74,
+        90,
+        151,
+        183,
+        168,
+        232,
+        96,
+        224
+      ],
+      "seeds": 2560000,
+      "ticks": 81920000,
+      "label_checks": 0
+    },
+    "probes": {
+      "rules": 40000,
+      "starts": [
+        256,
+        257,
+        341,
+        384,
+        510,
+        511,
+        512,
+        513,
+        682,
+        768,
+        1022,
+        1023,
+        1024,
+        1025,
+        1365,
+        1536,
+        2046,
+        2047,
+        2048,
+        2049,
+        2730,
+        3072,
+        4094,
+        4095
+      ],
+      "seeds": 960000,
+      "ticks": 30720000,
+      "label_checks": 0
+    },
+    "source": {
+      "rules": 40000,
+      "starts": [],
+      "seeds": 0,
+      "ticks": 0,
+      "label_checks": 0
+    },
+    "random": {
+      "rules": 0,
+      "starts": [],
+      "seeds": 0,
+      "ticks": 0,
+      "label_checks": 0
+    }
+  },
+  "evaluation": {
+    "known_pair_labels": 20000,
+    "known_rule_verdicts": 40000,
+    "new_pair_checks": 20000,
+    "origin": "M05 replay"
+  },
+  "definitions": {
+    "small": "Absolute difference of max_descent on the 64 paired small starts.",
+    "probes": "25 for a split on the 24 larger starts plus the absolute difference in miss counts.",
+    "source": "1 if exactly one tree has a maximal constant subtree folding to at least 256, else 0.",
+    "random": "Independent uniform shuffle of sorted handles. First rank is 1.",
+    "selection": "Descending scores. Break ties with a common shuffled order of sorted handles. Count hits in the first min(20, group size) within each group.",
+    "descents": "Number of starts with a state strictly below the start by tick 32.",
+    "descent_sum": "Sum of first descent ticks. Divide by descents for the successful-start mean, undefined at zero.",
+    "max_descent": "Largest first descent time. A complete trace without descent counts as 33.",
+    "peak_bits": "Largest bit length including the start and all states after descent or repeat. Zero has length 0.",
+    "repeats": "Number of starts with any state repeated within that history, including tick 0.",
+    "merges": "Unordered start pairs ending equal at tick 32, over all n*(n-1)/2 pairs.",
+    "flip_pairs": "All unordered pairs of authorized starts differing at exactly one bit.",
+    "flip_changes": "One-bit pairs with different outputs at tick 1, over flip_pairs, undefined at zero.",
+    "trace": "First authorized history reaching that member's peak bit length. Includes ticks 0 through 32.",
+    "gallery": "Per policy, take the 32 lowest opaque handles and the 32 highest scores among the rest. Resolve display ties by ascending handle. Use the full pool for every count and rank.",
+    "costs": "Charge one rule position per member, one seed per start per position, and 32 ticks per seed. Exact label checks count distinct eligible pairs evaluated in M05, excluding repeated verification. No observer sees labels."
+  },
+  "overall": {
+    "pairs": 20000,
+    "hits": 80,
+    "top": 20,
+    "top_hits": {
+      "small": 4,
+      "probes": 20,
+      "source": 0,
+      "random": 0
+    },
+    "probe_hits": 59,
+    "probe_false_positives": 2,
+    "source_hits": 11,
+    "source_false_positives": 121
+  },
+  "by_edit": {
+    "literal": {
+      "pairs": 3694,
+      "hits": 0,
+      "top": 20,
+      "top_hits": {
+        "small": 0,
+        "probes": 0,
+        "source": 0,
+        "random": 0
+      },
+      "probe_hits": 0,
+      "probe_false_positives": 0,
+      "source_hits": 0,
+      "source_false_positives": 10
+    },
+    "operator": {
+      "pairs": 7496,
+      "hits": 43,
+      "top": 20,
+      "top_hits": {
+        "small": 5,
+        "probes": 20,
+        "source": 0,
+        "random": 0
+      },
+      "probe_hits": 28,
+      "probe_false_positives": 1,
+      "source_hits": 0,
+      "source_false_positives": 7
+    },
+    "shift_amount": {
+      "pairs": 6263,
+      "hits": 10,
+      "top": 20,
+      "top_hits": {
+        "small": 0,
+        "probes": 5,
+        "source": 0,
+        "random": 0
+      },
+      "probe_hits": 5,
+      "probe_false_positives": 1,
+      "source_hits": 0,
+      "source_false_positives": 26
+    },
+    "shift_direction": {
+      "pairs": 2547,
+      "hits": 27,
+      "top": 20,
+      "top_hits": {
+        "small": 0,
+        "probes": 20,
+        "source": 0,
+        "random": 0
+      },
+      "probe_hits": 26,
+      "probe_false_positives": 0,
+      "source_hits": 11,
+      "source_false_positives": 78
+    }
+  },
+  "families": 18886,
+  "runtime": {
+    "code": {
+      "revision": "4b1ad01beb50e93d99cf29261e8bb2f98211c99f",
+      "source_sha256": "87974217f34a7a39af8ddbe62967ea4513d535dc1ebbe1006a307bd9146a0213"
+    },
+    "interpreter": "CPython 3.15.2"
+  }
+}

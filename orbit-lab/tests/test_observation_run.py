@@ -202,3 +202,42 @@ class CommandTests(unittest.TestCase):
                 run.run_observers(target, mode="quick")
         self.assertFalse(target.exists())
         self.assertFalse(list(self.work.glob(".orbitlab-*")))
+
+
+class NotebookExamplesTests(unittest.TestCase):
+    def test_report_and_gallery_replay_against_saved_m05_rules(self):
+        folder = LAB / "wolfram" / "observers"
+        report = read(LAB / "tests" / "fixtures", "observers-full")
+        outcomes = read(folder, "outcomes")
+        self.assertEqual(outcomes["overall"], report["overall"])
+        self.assertEqual(report["pool"]["records_sha256"], historical.FINGERPRINTS["full"]["records"])
+        self.assertEqual(report["costs"], run._costs(20000))
+        self.assertEqual(report["overall"]["top_hits"], dict(small=4, probes=20, source=0, random=0))
+        for key in ("pairs", "hits", "probe_hits", "probe_false_positives", "source_hits", "source_false_positives"):
+            self.assertEqual(report["overall"][key], sum(group[key] for group in report["by_edit"].values()))
+        cases = {row["id"]: row for row in outcomes["rows"]}
+        saved = {row["number"]: row for row in read(LAB / "wolfram", "historical")["rows"]}
+        self.assertEqual({n for n, r in saved.items() if not r["hit"]}, {2571, 19093})
+        union = set()
+        for grant in run.GRANTS:
+            doc = read(folder, grant.access)
+            self.assertEqual(doc["starts"], list(grant.starts))
+            self.assertEqual(len(doc["rows"]), 64)
+            checked = 0
+            for row in doc["rows"]:
+                case = cases[row["id"]]
+                union.add(row["id"])
+                self.assertEqual(row["score"], case["scores"][grant.access])
+                if case["number"] in saved:
+                    original = saved[case["number"]]
+                    self.assertEqual((case["hit"], case["probe_flag"]), (original["hit"], original["flagged"]))
+                    pair = original["comparison"]["pair"]
+                    rules = [pair[side]["expr"] for side in ("parent", "child")]
+                    obs, scores, family, kind = run._measure(row["id"], rules, case["parent_side"] - 1)
+                    self.assertEqual(obs[grant.access], row)
+                    self.assertEqual((scores, family, kind), (case["scores"], case["family_id"], case["edit_kind"]))
+                    checked += 1
+                else:
+                    self.assertFalse(case["hit"] or case["probe_flag"])
+            self.assertGreater(checked, 0)
+        self.assertEqual(union, cases.keys())

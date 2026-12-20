@@ -10,7 +10,7 @@ inputs = Cases[book, Cell[BoxData[s_String], "Input", opts___] :>
   {s, MemberQ[{opts}, CellTags -> "PythonDriver"]}, Infinity];
 evaluateCell[s_] := ToExpression[StringReplace[s, "NotebookDirectory[]" -> ToString[here, InputForm]]];
 results = Check[evaluateCell /@ Cases[inputs, {s_, False} :> s], $Failed];
-check[Head[book] === Notebook && ListQ[results] && Count[results, _DynamicModule] == 8 &&
+check[Head[book] === Notebook && ListQ[results] && Count[results, _DynamicModule] == 10 &&
   MemberQ[results, {504, 504 2^96, True}] && FreeQ[results, _Failure | $Failed],
   "Standalone notebook inputs in order"];
 
@@ -196,7 +196,91 @@ check[AllTrue[{{Key["format"]} -> "unknown", {Key["manifest"], Key["seed"]} -> 5
     {Key["rows"], idx, Key["comparison"], Key["child"], Key["minimum_failure"]} -> "505",
     {Key["rows"], idx, Key["comparison"], Key["focus"], Key["child"], Key["trace"], Key["states"], 1} -> "503"},
     badHistory] && FailureQ[ImportOrbitHistory[exportFile]], "Reject inconsistent summary metadata, filters and witnesses"];
+(* The blind samples and the outcome table are disjoint file formats. *)
+gallery[name_] := FileNameJoin[{here, "observers", name <> ".json"}];
+smallObs = ImportOrbitObservations[gallery["small"]];
+largeObs = ImportOrbitObservations[gallery["probes"]];
+outcomes = ImportOrbitOutcomes[gallery["outcomes"]];
+check[AllTrue[{smallObs, largeObs, outcomes}, AssociationQ] &&
+    buttonRuns[book, "Small orbits"] === {smallObs} && buttonRuns[book, "Larger probes"] === {largeObs} &&
+    buttonRuns[book, "Show outcomes"] === {outcomes} && FreeQ[OrbitObserver[], "outcomes.json"] &&
+    FailureQ[ImportOrbitObservations[gallery["outcomes"]]] && FailureQ[ImportOrbitOutcomes[gallery["small"]]],
+    "Open each observer sample independently and keep outcomes in a separate panel"];
+members[doc_] := Flatten[Lookup[Values[doc["Pairs"]], "Sides"], 1];
+check[{Length[smallObs["Starts"]], Length[largeObs["Starts"]]} === {64, 24} &&
+    Length[smallObs["Pairs"]] == 64 && Length[largeObs["Pairs"]] == 64 &&
+    AllTrue[{smallObs, largeObs}, Function[doc, AllTrue[members[doc], Function[m,
+      With[{s = m["Trace"]["States"]}, Length[s] == 33 && MemberQ[doc["Starts"], First[s]] &&
+        IntegerLength[Max[s], 2] == m["Summary"]["peak_bits"]]]]]] &&
+    Max[Lookup[Lookup[members[smallObs], "Trace"], "States"]] >= 256 &&
+    Max[Lookup[Lookup[members[largeObs], "Trace"], "States"]] > 2^64,
+    "Permitted peak traces retain every tick, large states and exact integers"];
+obsPage = 1; choice = Automatic; hori = "flip_changes"; vert = "peak_bits";
+obsView[] := OrbitLab`Private`observerPanel[smallObs, obsPage, choice, hori, vert];
+pointList = Lookup[Lookup[members[smallObs], "Summary"], {hori, vert}];
+coords = Cases[obsView[], Point[p_List] :> p, Infinity];
+check[coords === DeleteDuplicates[pointList] && Length[coords] < Length[pointList] &&
+    FreeQ[obsView[], _String?(StringStartsQ[#, "family.v1:"] &)],
+    "Plot one selectable point per distinct pair of measured coordinates, without lineage"];
+clicks[] := Cases[ToBoxes[obsView[]], HoldPattern["MouseClicked" :> action_] :> Hold[action], Infinity];
+tie = FirstPosition[coords, p_List /; Count[pointList, p] > 1, None, {1}][[1]];
+ReleaseHold[clicks[][[tie]]]; firstChoice = choice;
+ReleaseHold[clicks[][[tie]]];
+check[choice =!= firstChoice && pointList[[choice]] === pointList[[firstChoice]] === coords[[tie]] &&
+    !FreeQ[obsView[], members[smallObs][[choice]]["Trace"]["Rule"]] &&
+    !FreeQ[obsView[], members[smallObs][[choice]]["Trace"]["States"]],
+    "The graphics click handler cycles through coincident members and plays the selected trace"];
+obsMenu = FirstCase[obsView[], PopupMenu[Dynamic[_, setter_], ids_] :> {setter, ids}, None, Infinity];
+obsMenu[[1]][Last[obsMenu[[2]]]];
+FirstCase[obsView[], SetterBar[Dynamic[_, setter_], {1 -> "Left", 2 -> "Right"}] :> setter[2], None, Infinity];
+check[choice === Length[pointList] && !FreeQ[obsView[], Last[members[smallObs]]["Trace"]["Rule"]],
+    "The case and side selectors reach the last member on the page"];
+smallJSON = Import[gallery["small"], "RawJSON"];
+badObs[change_] := FailureQ[OrbitLab`Private`decodeObservations[ReplacePart[smallJSON, change]]];
+check[AllTrue[{{Key["access"]} -> "probes", {Key["ticks"]} -> 31, {Key["starts"], 1} -> 256,
+    {Key["rows"], 1, Key["id"]} -> "Pair 3729", {Key["rows"], 1, Key["score"]} -> 99,
+    {Key["rows"], 1, Key["sides"], 1, Key["states"], 1} -> "256",
+    {Key["rows"], 1, Key["sides"], 1, Key["summary"], Key["flip_pairs"]} -> 78}, badObs] &&
+    FailureQ[OrbitLab`Private`decodeObservations[Append[smallJSON, "hit" -> True]]] &&
+    AllTrue[{{Key["rows"], 1}, {Key["rows"], 1, Key["sides"], 1},
+      {Key["rows"], 1, Key["sides"], 1, Key["summary"]}},
+      FailureQ[OrbitLab`Private`decodeObservations[MapAt[Append[#, "hit" -> True] &, smallJSON, #]]] &],
+    "Reject extra hidden fields at every level, changed budgets, scores and uncharged traces"];
+outPage = 1; outChoice = Automatic;
+outView[] := OrbitLab`Private`outcomePanel[outcomes, outPage, outChoice];
+check[Lookup[outcomes["Overall"], {"pairs", "hits", "probe_hits", "probe_false_positives"}] ===
+     {20000, 80, 59, 2} && Sort[Keys[outcomes["Pairs"]]] ===
+       Union[Keys[smallObs["Pairs"]], Keys[largeObs["Pairs"]]],
+    "Post-evaluation sample covers the union of both galleries and reports full-pool probe counts"];
+outID = First[Keys[outcomes["Pairs"]]];
+check[!FreeQ[outView[], outcomes["Pairs"][outID]["family_id"]] &&
+    AllTrue[{smallObs, largeObs}, Function[doc, AllTrue[Keys[doc["Pairs"]],
+      doc["Pairs"][#]["Score"] === outcomes["Pairs"][#]["scores"][doc["Access"]] &]]],
+    "Each blind case score agrees with the matching ID in the separate outcomes view"];
+rawOutcomes = Import[gallery["outcomes"], "RawJSON"];
+check[FailureQ[OrbitLab`Private`decodeOutcomes[ReplacePart[rawOutcomes,
+    {Key["overall"], Key["probe_hits"]} -> 0]]] &&
+    FailureQ[OrbitLab`Private`decodeOutcomes[ReplacePart[rawOutcomes,
+    {Key["overall"], Key["top_hits"], Key["probes"]} -> 0]]],
+    "Reject post-evaluation totals contradicted by the probe gallery"];
 If[MemberQ[args, "--driver"],
+  observerDir = CreateDirectory[];
+  observed = FileNameJoin[{observerDir, "observer run"}];
+  runObs = RunProcess[{"python3", "-B", "-m", "orbitlab", "observe", "--quick", "--output", observed},
+    All, ProcessDirectory -> DirectoryName[here]];
+  fresh = ImportOrbitObservations[FileNameJoin[{observed, "small.json"}]];
+  freshPost = ImportOrbitOutcomes[FileNameJoin[{observed, "outcomes.json"}]];
+  rawPost = Import[FileNameJoin[{observed, "outcomes.json"}], "RawJSON"];
+  DeleteDirectory[observerDir, DeleteContents -> True];
+  check[runObs["ExitCode"] === 0 && Length[fresh["Pairs"]] === 128 &&
+    Keys[fresh["Pairs"]] === Keys[freshPost["Pairs"]] && freshPost["Overall"]["hits"] === 1 &&
+    Length[OrbitLab`Private`pageIDs[fresh["Pairs"], 2]] === 64,
+    "Open a fresh quick pool and reach its second page without rerunning observed orbits"];
+  check[FailureQ[OrbitLab`Private`decodeOutcomes[ReplacePart[rawPost,
+      {Key["overall"], Key["hits"]} -> 2]]] &&
+    FailureQ[OrbitLab`Private`decodeOutcomes[ReplacePart[rawPost,
+      {Key["overall"], Key["source_false_positives"]} -> 1]]],
+    "Check exact hit and flag counts when all cases are present"];
   quickDir = CreateDirectory[];
   quickFile = FileNameJoin[{quickDir, "quick summary.json"}];
   quickRun = RunProcess[{"python3", "-B", "-m", "orbitlab", "historical", "--quick", "--output", quickFile},
@@ -371,6 +455,13 @@ If[MemberQ[args, "--frontend"],
     !FreeQ[historyPanel, "0"] && !FreeQ[historyPanel, "1008"], "Historical comparison rendering at tick 1"];
   If[failures == 0 && MemberQ[args, "--history-preview"],
     Export[FileNameJoin[{here, "history-preview.png"}], historyPicture]];
+  choice = Automatic;
+  observerPicture = UsingFrontEnd[Rasterize[initialView[obsView[]] /.
+    HoldPattern[Dynamic[expr_, ___]] :> expr, "Image", LightDark -> "Light", ImageResolution -> 96]];
+  check[ImageQ[observerPicture] && Min[ImageDimensions[observerPicture]] > 500 &&
+    Count[ToBoxes[initialView[obsView[]]], _GraphicsBox, Infinity] === 3, "Observer scatter and trace rendering"];
+  If[failures == 0 && MemberQ[args, "--observer-preview"],
+    Export[FileNameJoin[{here, "observer-preview.png"}], observerPicture]];
   If[MemberQ[args, "--driver"],
     analysisPanel = initialView[OrbitAnalysisView[delayed]];
     analysisPicture = UsingFrontEnd[Rasterize[analysisPanel, "Image", ImageResolution -> 96]];
