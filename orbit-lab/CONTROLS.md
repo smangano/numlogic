@@ -4,6 +4,8 @@
 
 These are public development examples. Keep them out of any future blind evaluation. Pair numbers refer to one-based positions in the historical sample and may change under other generators.
 
+Use the [witness guide](WITNESSES.md) to replay any retained pair, inspect the original edit and distinguish a later descent, a closing cycle or a width cutoff. The [Wolfram Notebook](wolfram/README.md#inspect-a-witness) includes all five reference pairs below.
+
 ## Definitions
 
 The seed is the state at tick zero. A first descent occurs at the first positive tick with state **strictly below the original seed**. Reaching the original seed again is a repeat. A fixed point has period one. The bounded test at width $n$ and deadline $D$ asks whether every integer $2 \le x < 2^n$ descends by tick $D$, inclusive. Width never truncates later states.

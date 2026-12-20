@@ -66,7 +66,7 @@ Of the 21 missed hits, 16 still split at 64 steps. Nine remain after removing ca
 | 13991, 15043, 15761, 17145, 19737 | At least one witness repeats without descent. Pair 15761 reaches a fixed point later. In 17145, 19 starts cycle and one descends. |
 | 3533, 3729 | The observations reach a bit limit. Separate written arguments establish growth for [1,225 in 3533](https://github.com/smangano/numlogic/blob/c60230b/MESSAGE_BOARD.md#L8501) and [504 in 3729](../notes/orbit-feedback-design.md#why-504-doubles-forever). |
 
-The total of two growth annotations checks how many matching references were attached. It cannot establish growth by itself. Both annotations require the original tree and seed. **3533 still relies on its written argument.** A bit limit alone leaves escape unresolved.
+The total of two growth annotations checks how many matching references were attached. It cannot establish growth by itself. Both annotations require the original tree and seed. Python checks the doubling conditions for 3729 and the [finite bit window for 3533](WITNESSES.md#why-a-finite-check-works-for-3533). A bit limit alone leaves escape unresolved.
 
 ### Check the doubling argument for 3729
 

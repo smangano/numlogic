@@ -7,8 +7,8 @@ import sys
 from contextlib import nullcontext, suppress
 from decimal import Decimal
 from pathlib import Path
-from shutil import copyfileobj
-from tempfile import TemporaryFile
+from shutil import copyfile, copyfileobj
+from tempfile import TemporaryDirectory, TemporaryFile
 
 from .analysis import DEFAULT_MAX_BITS, analyze
 from .comparison import compare
@@ -68,6 +68,15 @@ def _compare(args):
 
 
 def _run_commands(commands):
+    explain = commands.add_parser("explain", allow_abbrev=False,
+                                  help="explain an M05 witness or verify an exported record")
+    case = explain.add_mutually_exclusive_group(required=True)
+    case.add_argument("--pair", type=_counter, metavar="N", help="one of the 82 retained M05 pair numbers")
+    case.add_argument("--check", type=Path, metavar="FILE", help="check mathematical claims from the supplied rules")
+    case.add_argument("--verify", type=Path, metavar="FILE", help="require exact replay from the pinned M05 data")
+    explain.add_argument("--no-proof", action="store_true", help="omit growth arguments from the report")
+    explain.add_argument("--output", type=Path, help="new directory for report.md, witness.json and check_witness.py "
+                         "(default: print Markdown)")
     observe = commands.add_parser("observe", allow_abbrev=False,
                                   help="measure blind and source-visible policies on the M05 development pool")
     source = observe.add_mutually_exclusive_group(required=True)
@@ -165,6 +174,42 @@ def _historical(args):
     return 0 if result["verified"] else 1
 
 
+def _explain(args):
+    from . import check_witness
+
+    if args.check is not None or args.verify is not None:
+        if args.no_proof or args.output is not None:
+            raise ValueError("--no-proof and --output require --pair")
+        record = read_json((args.check or args.verify).read_text(encoding="utf-8"))
+        if args.check is not None:
+            print(exact_json(check_witness.check(record)))
+        else:
+            from .explanations import verify
+
+            verify(record)
+            print(exact_json({"verified": True, "number": record["number"]}))
+        return
+    from .explanations import explain
+    from .witness_markdown import markdown
+
+    output = args.output
+    if output is not None and (output.exists() or output.is_symlink() or not output.parent.is_dir()):
+        raise ValueError("use a new output directory in an existing parent directory")
+    record = explain(args.pair, include_proof=not args.no_proof)
+    report = markdown(record)
+    if output is None:
+        print(report, end="")
+        return
+    with TemporaryDirectory(prefix=".orbitlab-explain-", dir=output.parent) as work:
+        directory = Path(work) / "case"
+        directory.mkdir()
+        data = json.dumps(record, indent=2, ensure_ascii=False)
+        (directory / "witness.json").write_text(data + "\n", encoding="utf-8")
+        (directory / "report.md").write_text(report, encoding="utf-8")
+        copyfile(check_witness.__file__, directory / "check_witness.py")
+        directory.rename(output)
+
+
 def _run_action(args):
     if args.command == "replay":
         return replay_export(read_json(args.file.read_text(encoding="utf-8")),
@@ -238,6 +283,8 @@ def main():
     try:
         args = parser.parse_args()
         command = commands.choices[args.command]
+        if args.command == "explain":
+            return _explain(args)
         if args.command == "observe":
             from .observation_run import run_observers
 

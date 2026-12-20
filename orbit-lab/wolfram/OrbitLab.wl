@@ -19,6 +19,9 @@ ImportOrbitObservations::usage = "ImportOrbitObservations[path] checks and reads
 OrbitObserver::usage = "OrbitObserver[] plots a blind sample. Select a point to inspect an observed trace.";
 ImportOrbitOutcomes::usage = "ImportOrbitOutcomes[path] reads the separate post-evaluation results and case identities.";
 OrbitOutcomes::usage = "OrbitOutcomes[] opens the post-evaluation results, including labels and lineage.";
+ImportOrbitWitness::usage = "ImportOrbitWitness[path] checks a historical Orbit Lab witness and reconstructs its exact traces.";
+OrbitWitnessView::usage = "OrbitWitnessView[record, index] gives a static chart and evidence for one trace. The default is the first deadline miss.";
+OrbitWitnessViewer::usage = "OrbitWitnessViewer[] opens a bundled witness or a witness.json file and selects a trace.";
 ExportOrbitTrace::usage = "ExportOrbitTrace[path, trace] writes a portable JSON trace with exact decimal strings.";
 OrbitFrame::usage = "OrbitFrame[trace, tick, side] draws the trace at one tick. Use Low or High as a string to choose the bit window.";
 OrbitView::usage = "OrbitView[trace] opens interactive playback of a trace.";
@@ -572,6 +575,121 @@ decodeOutcomes[doc_] := Module[{size, o, rows, h, base},
 ImportOrbitOutcomes[path_String] := decodeOutcomes[Quiet[Check[Import[path, "RawJSON"], $Failed]]];
 ImportOrbitOutcomes[___] := bad["Supply a path to a post-evaluation file."];
 
+(* M07 is source-aware. Only use trees from the bundled historical run.
+   File contents are data. Never evaluate strings as code or shell commands. *)
+witnessPath[n_] := FileNameJoin[{packageDir, "witnesses", IntegerString[n] <> ".json"}];
+witnessStep["x"] = Identity;
+witnessStep[n_?natural] := Function[x, n];
+witnessStep[{"parity", a_, b_}] := With[{f = witnessStep[a], g = witnessStep[b]},
+  If[OddQ[#], f[#], g[#]] &];
+witnessStep[{op_String, a_, b_}] := With[{f = witnessStep[a], g = witnessStep[b],
+    h = <|"add" -> Plus, "and" -> BitAnd, "or" -> BitOr, "xor" -> BitXor,
+      "shl" -> BitShiftLeft, "shr" -> BitShiftRight|>[op]},
+  h[f[#], g[#]] &];
+orderedData[data_] := Replace[data, a_Association :> KeySort[a], {0, Infinity}];
+
+(* Keep the original d8ca1e9 witness readable, including its evidence level.
+   The old hand argument has no machine checker. *)
+written3533 = <|
+  "kind" -> "written_blocks", "checker" -> Null,
+  "source" -> "https://github.com/smangano/numlogic/blob/c60230b0a42a4014b962eb398403c6b6c2c10977/MESSAGE_BOARD.md#L8501",
+  "hypotheses" -> {
+    "Use the exact 3533 A tree with seed 1225 and no truncation.",
+    "Read the bits from the left as 10011001, then m ones, then 001. The first three states have m = 0, 4 and 8."},
+  "argument" -> {
+    "For m \[GreaterEqual] 8 the suffix keeps x odd. The term (6 XOR x) shifted left four bits keeps the prefix and fills bits 4 through m+6, counting from bit zero.",
+    "The AND of x with x shifted right seven bits supplies bits 0 and 3, leaves bits 1 and 2 clear and cannot reach the prefix.",
+    "Their OR restores the same pattern with m+4 ones. The written induction therefore gives unbounded growth from this seed."}|>;
+
+(* Start from M05's earliest D32 miss. Earlier seeds have already passed
+   every longer deadline. The later sweeps use exact, uncapped integers. *)
+witnessSweeps[comparison_, steps_] := Module[{sides, misses, check},
+  sides = {"parent", "child"};
+  misses = AssociationMap[Replace[comparison[Capitalize[#]]["first_failure"], s_String :> FromDigits[s]] &, sides];
+  check[f_, first_, d_] := If[first === Null, Null, SelectFirst[Range[first, 4095],
+    Function[s, NestWhile[f, s, # >= s &, 1, d] >= s], Null]];
+  Table[
+    If[d > 32, misses = AssociationMap[check[steps[#], misses[#], d] &, sides]];
+    Append[misses, "deadline" -> d], {d, {32, 64, 1000}}]
+];
+
+witnessRun[t_, rule_, step_, proof_] := Module[
+  {seed, k, reason, cycle, states, ticks, points, w, a},
+  If[!onlyKeys[t, {"side", "seed", "deadline", "horizon", "max_bits", "answer",
+       "stop_reason", "ticks", "cycle", "states", "proof"}] ||
+     Lookup[t, {"deadline", "horizon", "max_bits"}] =!= {32, 20000, 4000} ||
+     orderedData[t["proof"]] =!= orderedData[proof], Return[$Failed]];
+  {seed, k, reason, cycle, points} = Lookup[t, {"seed", "ticks", "stop_reason", "cycle", "states"}];
+  If[!natural[k] || !(1 <= k <= 20000) || !ListQ[points] ||
+     If[reason === "repetition", !onlyKeys[cycle, {"period", "entry_tick"}], cycle =!= Null],
+    Return[$Failed]];
+  (* Sparse records keep exact checkpoints. Replay even the omitted steps,
+     stopping at the first width breach before checking the event. *)
+  ticks = If[k <= 128, Range[0, k], Join[Range[0, 8], {32, 64, k - 1, k}]];
+  states = NestWhileList[step, seed, bitWidth[#] <= 4000 &, 1, k];
+  If[Length[states] =!= k + 1 || Length[points] =!= Length[ticks] ||
+     !And @@ MapThread[Function[{row, i}, With[{v = states[[i + 1]]},
+       onlyKeys[row, {"tick", "value", "binary"}] &&
+       Lookup[row, {"tick", "value", "binary"}] === {i, IntegerString[v], IntegerString[v, 2]}]],
+       {points, ticks}], Return[$Failed]];
+  w = <|"Kind" -> reason, "Tick" -> k, "Value" -> Last[states]|>;
+  a = <|"Side" -> t["side"], "Proof" -> proof, "Trace" -> OrbitTrace[rule["name"], states],
+    "Deadline" -> 32, "Horizon" -> 20000, "MaxBits" -> 4000, "Ticks" -> k,
+    "Answer" -> t["answer"], "StopReason" -> reason,
+    "Witness" -> Switch[reason, "descent", w,
+      "repetition", Join[w, <|"EntryTick" -> cycle["entry_tick"], "Period" -> cycle["period"]|>],
+      _, None]|>;
+  If[TrueQ[validAnalysis[a]], a, $Failed]
+];
+
+decodeWitness[doc_] := Module[
+  {n, reference, saved, pair, cmd, proof = Null, args, steps, sweeps, seeds, traces, runs},
+  If[!onlyKeys[doc, {"format", "number", "proposal", "pair", "cutoff", "sweeps", "traces", "replay"}] ||
+     doc["format"] =!= "orbit-lab.witness.v1" || doc["cutoff"] =!= 4096 || !natural[doc["number"]],
+    Return[bad["Open a historical Orbit Lab witness file."]]];
+  n = doc["number"];
+  reference = Quiet[Check[Import[FileNameJoin[{packageDir, "historical.json"}], "RawJSON"], $Failed]];
+  If[!AssociationQ[reference] || !ListQ[reference["rows"]],
+    Return[bad["Keep historical.json beside OrbitLab.wl."]]];
+  saved = decodeHistoricalPair[SelectFirst[reference["rows"], #["number"] === n &, <||>]];
+  If[FailureQ[saved] || doc["proposal"] =!= saved["Proposal"] ||
+     orderedData[doc["pair"]] =!= orderedData[saved["Comparison"]["Pair"]],
+    Return[bad["The pair, edit or proposal differs from the historical record."]]];
+  pair = saved["Comparison"]["Pair"];
+  cmd = "python3 -B -m orbitlab explain --pair " <> IntegerString[n];
+  If[!MemberQ[{cmd, cmd <> " --no-proof"}, doc["replay"]],
+    Return[bad["Check the witness replay command."]]];
+  steps = AssociationMap[witnessStep[pair[#]["expr"]] &, {"parent", "child"}];
+  sweeps = witnessSweeps[saved["Comparison"], steps];
+  seeds = Union[DeleteCases[Flatten[Lookup[sweeps, {"parent", "child"}]], Null]];
+  traces = doc["traces"];
+  If[orderedData[doc["sweeps"]] =!= orderedData[sweeps] ||
+     !ListQ[traces] || !AllTrue[traces, AssociationQ] ||
+     Lookup[traces, {"seed", "side"}] =!= Tuples[{seeds, {"parent", "child"}}],
+    Return[bad["Check the deadline results and the ordered list of seed and rule pairs."]]];
+  If[doc["replay"] === cmd && MemberQ[{3533, 3729}, n],
+    (* Compare the whole argument, not just the status or source link. *)
+    If[n == 3533 && orderedData[Last[traces]["proof"]] === orderedData[written3533],
+      proof = written3533,
+      args = Quiet[Check[Import[witnessPath[n], "RawJSON"], $Failed]];
+      If[AssociationQ[args] && MatchQ[args["traces"], {_Association, _Association}],
+        proof = Last[args["traces"]]["proof"]];
+      If[!onlyKeys[proof, {"source", "kind", "checker", "hypotheses", "argument"}] ||
+         !AllTrue[Lookup[proof, {"hypotheses", "argument"}], MatchQ[#, {__String}] &] ||
+         Lookup[proof, {"kind", "checker"}] =!= If[n == 3729,
+           {"checked_doubling", "orbitlab.historical_evidence.certifies_3729_doubling"},
+           {"checked_blocks", "orbitlab.historical_evidence.certifies_3533_blocks"}],
+        Return[bad["Check the separate growth reference in the witness examples."]]]];
+    If[proof["source"] =!= saved["Followup"]["growth_argument"]["source"],
+      Return[bad["Check the growth citation against the historical record."]]]];
+  runs = Function[t, With[{s = t["side"]},
+      witnessRun[t, pair[s], steps[s], If[s === "child", proof, Null]]]] /@ traces;
+  If[MemberQ[runs, $Failed], Return[bad["Check the exact states, bits, event and proof reference."]]];
+  <|"Number" -> n, "Pair" -> pair, "Sweeps" -> sweeps, "Traces" -> runs, "Replay" -> doc["replay"]|>
+];
+ImportOrbitWitness[path_String] := decodeWitness[Quiet[Check[Import[path, "RawJSON"], $Failed]]];
+ImportOrbitWitness[___] := bad["Supply a path to a witness JSON file."];
+
 ExportOrbitTrace[path_String, t_] := If[valid[t],
   Quiet[Check[Export[path, <|"format" -> format, "rule" -> t["Rule"],
     "states" -> (IntegerString /@ t["States"])|>, "RawJSON"], bad["Unable to write trace."]]],
@@ -618,8 +736,8 @@ bitChart[states_, tick_, {rows_, start_, cols_, offset_}, size_] := Module[
     ImageSize -> {size, 17 (rows + 2)}, AspectRatio -> Full, Background -> White]
 ];
 
-widthChart[states_, tick_, deadline_] := Module[{widths, last, top, pts, marks},
-  widths = bitWidth /@ states;
+widthChart[states_, tick_, deadline_, width_:bitWidth] := Module[{widths, last, top, pts, marks},
+  widths = width /@ states;
   last = Length[states] - 1; top = Max[2, Max[widths]];
   pts = Transpose[{Range[0, last], widths}];
   marks = DeleteDuplicates[Round[Subdivide[0, last, 4]]];
@@ -839,7 +957,10 @@ historyPanel[history_, filter_, selected_] := Module[
       p = pairs[current];
       Column[{Row[{label["Pair  " <> IntegerString[current], 13, teal],
         label["Proposal  " <> IntegerString[p["Proposal"]], 13, muted],
-        label[historyNote[p], 13]}, Spacer[18]], OrbitComparisonView[p["Comparison"]]}, Spacings -> .8]]
+        label[historyNote[p], 13]}, Spacer[18]],
+        mono["python3 -B -m orbitlab explain --pair " <> IntegerString[current] <>
+          " --output case-" <> IntegerString[current], 11, muted],
+        OrbitComparisonView[p["Comparison"]]}, Spacings -> .8]]
   }, Spacings -> .9]
 ];
 
@@ -855,6 +976,92 @@ OrbitHistoryViewer[] := DynamicModule[{file = "", history = None, filter = "all"
       FailureQ[history], history, True, historyPanel[history, filter, selected]],
       TrackedSymbols :> {history, filter, selected}]
   }, Spacings -> 1.1], UnsavedVariables :> {file, history, filter, selected}];
+
+(* Witness views remain static when copied out of the selector. All tick
+   numbers refer to the full reconstructed orbit, never a checkpoint index. *)
+witnessExpr[{op_, a_, b_}] := op <> "(" <> witnessExpr[a] <> ", " <> witnessExpr[b] <> ")";
+witnessExpr[leaf_] := ToString[leaf];
+witnessShort[n_, base_] := With[{s = IntegerString[n, base]},
+  If[StringLength[s] <= 28, s, StringTake[s, 12] <> "\[Ellipsis]" <> StringTake[s, -15]]];
+
+witnessTable[states_, entry_] := Module[{last = Length[states] - 1, ticks, line},
+  ticks = If[last <= 10, Range[0, last],
+    Select[Union[{0, 1, 2, 3, 32, 64, entry, last - 1, last}], natural[#] && # <= last &]];
+  line[i_] := With[{v = states[[i + 1]], color = Which[i == last, amber, i === entry, teal, True, ink]},
+    mono[#, 12, color] & /@ {IntegerString[i], witnessShort[v, 10], IntegerString[IntegerLength[v, 2]], witnessShort[v, 2]}];
+  Grid[Prepend[line /@ ticks, label[#, 12, muted] & /@ {"Tick", "State", "Bits", "Binary  (bit 0 on right)"}],
+    Alignment -> Right, Spacings -> {2.1, .35}, Dividers -> {None, {2 -> pale}}]
+];
+
+witnessEvent[a_] := Module[
+  {states = a["Trace"]["States"], w = a["Witness"], k = IntegerString[a["Ticks"]]},
+  Switch[a["StopReason"],
+    "descent", "First descent at tick " <> k <> " to " <> IntegerString[Last[states]],
+    "repetition", "Period " <> IntegerString[w["Period"]] <> "     /     " <>
+      witnessShort[states[[-2]], 10] <> "  \[RightArrow]  " <> witnessShort[Last[states], 10] <>
+      "     /     tick " <> k <> " returns to tick " <> IntegerString[w["EntryTick"]],
+    "bit_limit", "Tick " <> k <> " exceeds 4,000 bits. The width cutoff alone leaves growth undecided.",
+    "horizon", "No descent or repeat through tick " <> k]
+];
+
+witnessProof[p_] := Column[Join[{
+    Row[{label[Switch[p["kind"],
+      "checked_doubling", "Doubling argument with checked bit conditions",
+      "checked_blocks", "Growing block with checked bit conditions",
+      "written_blocks", "Written growing-block argument"], 14, teal],
+      Hyperlink["Read source", p["source"]]}, Spacer[16]]},
+    If[p["checker"] === Null, {}, {mono[p["checker"], 11, muted]}],
+    Pane[label[#, 12], 620] & /@ Join[p["hypotheses"], p["argument"]]], Spacings -> .55];
+
+witnessIndex[r_] := FirstPosition[Lookup[r["Traces"], "Answer"], "no"][[1]];
+OrbitWitnessView[r_, index_:Automatic] := Module[
+  {i, a, states, pair, sweeps, row, entry},
+  If[!AssociationQ[r] || !MatchQ[r["Traces"], {__Association}],
+    Return[bad["Open a record from ImportOrbitWitness."]]];
+  i = Replace[index, Automatic :> witnessIndex[r]];
+  If[!natural[i] || !(1 <= i <= Length[r["Traces"]]), Return[bad["Choose a listed witness."]]];
+  a = r["Traces"][[i]]; states = a["Trace"]["States"]; pair = r["Pair"]; sweeps = r["Sweeps"];
+  entry = If[a["StopReason"] === "repetition", a["Witness"]["EntryTick"], None];
+  row[s_] := Join[{label[Capitalize[s], 12, muted], label[pair[s]["name"], 12]},
+    label[If[# === Null, "Pass", "Miss " <> IntegerString[#]], 12, If[# === Null, teal, ink]] & /@ Lookup[sweeps, s]];
+  card[Column[{
+    Row[{label[a["Trace"]["Rule"], 17, teal], label[Capitalize[a["Side"]], 13, muted],
+      label["Seed  " <> IntegerString[First[states]], 15]}, Spacer[16]],
+    editLabel[pair["edit"]],
+    Column[Function[s, Pane[mono[Capitalize[s] <> "   " <> witnessExpr[pair[s]["expr"]], 11], 620]] /@
+      {"parent", "child"}, Spacings -> .25],
+    label["All seeds 2 through 4095    /    earliest miss at each deadline", 13, muted],
+    Grid[{label[#, 12, muted] & /@ {"Role", "Rule", "32 ticks", "64 ticks", "1000 ticks"},
+      row["parent"], row["child"]}, Alignment -> Left, Spacings -> {3, .45}, Dividers -> {None, {2 -> pale}}],
+    Row[{label["Below this seed by tick 32?    " <> ToUpperCase[a["Answer"]], 14],
+      label["Observation limit   20,000 ticks   /   4,000 bits", 12, muted]}, Spacer[20]],
+    label[witnessEvent[a], 13, amber],
+    label["Binary length by tick" <> If[a["Ticks"] > 32, "    /    dashed line at 32", ""], 12, muted],
+    widthChart[states, a["Ticks"], 32, IntegerLength[#, 2] &],
+    witnessTable[states, entry],
+    If[Max[bitWidth /@ states] > 28,
+      label["An ellipsis hides middle digits. The record retains the exact integers.", 11, muted], Nothing],
+    If[a["Proof"] === Null, Nothing, witnessProof[a["Proof"]]],
+    mono[r["Replay"], 11, muted]
+  }, Spacings -> .85]]
+];
+
+OrbitWitnessViewer[] := DynamicModule[{example = 15043, record = None, pos = Automatic},
+  Column[{
+    Row[{PopupMenu[Dynamic[example], {15043 -> "15043   Cycle", 5638 -> "5638   Late descent",
+        16813 -> "16813   Two seeds", 3729 -> "3729   Doubling", 3533 -> "3533   Growing block"}],
+      Button["Open witness", pos = Automatic; record = ImportOrbitWitness[witnessPath[example]], Method -> "Queued"],
+      Button["Choose witness...", Module[{path = SystemDialogInput["FileOpen"]},
+        If[StringQ[path], pos = Automatic; record = ImportOrbitWitness[path]]], Method -> "Queued"]}, Spacer[10]],
+    Dynamic[Which[record === None, label["Open an example or a witness.json file.", 12, muted],
+      FailureQ[record], record, True,
+      With[{initial = witnessIndex[record],
+            choices = MapIndexed[First[#2] -> (#1["Trace"]["Rule"] <> "    /    seed " <>
+              IntegerString[First[#1["Trace"]["States"]]]) &, record["Traces"]]},
+        Column[{Row[{label["Trace"], PopupMenu[Dynamic[Replace[pos, Automatic -> initial], (pos = #) &],
+          choices]}, Spacer[10]], OrbitWitnessView[record, pos]}, Spacings -> .8]]],
+      TrackedSymbols :> {record, pos}]}, Spacings -> 1],
+  UnsavedVariables :> {example, record, pos}];
 
 (* Render at most 64 pairs at once, including both members of each case. *)
 pageIDs[pairs_, page_] := Take[Keys[pairs], {64 (page - 1) + 1, Min[64 page, Length[pairs]]}];

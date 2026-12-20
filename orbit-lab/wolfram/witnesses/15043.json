@@ -1,0 +1,205 @@
+{
+  "format": "orbit-lab.witness.v1",
+  "number": 15043,
+  "proposal": 107716,
+  "pair": {
+    "format": "orbit-lab.pair.v1",
+    "pair_id": "pair.v1:83aaa9a3b8243e63d8333215fff9179d2e9dc5f35896bafbb5fbe88de7ce215a",
+    "family_id": "family.v1:45652204c79d6311fd22e244c62027208b53bb815a22c448c14cb1c7776319a3",
+    "parent": {
+      "format": "orbit-lab.rule.v1",
+      "name": "Pair 15043 A",
+      "expr": [
+        "parity",
+        [
+          "shr",
+          "x",
+          7
+        ],
+        [
+          "add",
+          7,
+          [
+            "xor",
+            [
+              "shr",
+              "x",
+              5
+            ],
+            [
+              "add",
+              "x",
+              "x"
+            ]
+          ]
+        ]
+      ]
+    },
+    "child": {
+      "format": "orbit-lab.rule.v1",
+      "name": "Pair 15043 B",
+      "expr": [
+        "parity",
+        [
+          "shr",
+          "x",
+          7
+        ],
+        [
+          "add",
+          7,
+          [
+            "xor",
+            [
+              "shr",
+              "x",
+              6
+            ],
+            [
+              "add",
+              "x",
+              "x"
+            ]
+          ]
+        ]
+      ]
+    },
+    "edit": {
+      "kind": "shift_amount",
+      "path": [
+        2,
+        2,
+        1,
+        2
+      ],
+      "before": 5,
+      "after": 6,
+      "old_subtree": 5,
+      "new_subtree": 6
+    },
+    "costs": {
+      "parent": {
+        "operations": 6,
+        "literals": 3,
+        "literal_bits": 9
+      },
+      "child": {
+        "operations": 6,
+        "literals": 3,
+        "literal_bits": 9
+      }
+    }
+  },
+  "cutoff": 4096,
+  "sweeps": [
+    {
+      "deadline": 32,
+      "parent": 1466,
+      "child": null
+    },
+    {
+      "deadline": 64,
+      "parent": 1466,
+      "child": null
+    },
+    {
+      "deadline": 1000,
+      "parent": 1466,
+      "child": null
+    }
+  ],
+  "traces": [
+    {
+      "side": "parent",
+      "seed": 1466,
+      "deadline": 32,
+      "horizon": 20000,
+      "max_bits": 4000,
+      "answer": "no",
+      "stop_reason": "repetition",
+      "ticks": 8,
+      "cycle": {
+        "entry_tick": 0,
+        "period": 8
+      },
+      "states": [
+        {
+          "tick": 0,
+          "value": "1466",
+          "binary": "10110111010"
+        },
+        {
+          "tick": 1,
+          "value": "2912",
+          "binary": "101101100000"
+        },
+        {
+          "tick": 2,
+          "value": "5794",
+          "binary": "1011010100010"
+        },
+        {
+          "tick": 3,
+          "value": "11768",
+          "binary": "10110111111000"
+        },
+        {
+          "tick": 4,
+          "value": "23206",
+          "binary": "101101010100110"
+        },
+        {
+          "tick": 5,
+          "value": "47008",
+          "binary": "1011011110100000"
+        },
+        {
+          "tick": 6,
+          "value": "92932",
+          "binary": "10110101100000100"
+        },
+        {
+          "tick": 7,
+          "value": "187735",
+          "binary": "101101110101010111"
+        },
+        {
+          "tick": 8,
+          "value": "1466",
+          "binary": "10110111010"
+        }
+      ],
+      "proof": null
+    },
+    {
+      "side": "child",
+      "seed": 1466,
+      "deadline": 32,
+      "horizon": 20000,
+      "max_bits": 4000,
+      "answer": "yes",
+      "stop_reason": "descent",
+      "ticks": 2,
+      "cycle": null,
+      "states": [
+        {
+          "tick": 0,
+          "value": "1466",
+          "binary": "10110111010"
+        },
+        {
+          "tick": 1,
+          "value": "2921",
+          "binary": "101101101001"
+        },
+        {
+          "tick": 2,
+          "value": "22",
+          "binary": "10110"
+        }
+      ],
+      "proof": null
+    }
+  ],
+  "replay": "python3 -B -m orbitlab explain --pair 15043"
+}

@@ -10,7 +10,7 @@ inputs = Cases[book, Cell[BoxData[s_String], "Input", opts___] :>
   {s, MemberQ[{opts}, CellTags -> "PythonDriver"]}, Infinity];
 evaluateCell[s_] := ToExpression[StringReplace[s, "NotebookDirectory[]" -> ToString[here, InputForm]]];
 results = Check[evaluateCell /@ Cases[inputs, {s_, False} :> s], $Failed];
-check[Head[book] === Notebook && ListQ[results] && Count[results, _DynamicModule] == 10 &&
+check[Head[book] === Notebook && ListQ[results] && Count[results, _DynamicModule] == 11 &&
   MemberQ[results, {504, 504 2^96, True}] && FreeQ[results, _Failure | $Failed],
   "Standalone notebook inputs in order"];
 
@@ -176,6 +176,7 @@ history3729 = historyView[];
 historicalPair = history["Pairs"][selected]["Comparison"];
 check[selected === 3729 && !FreeQ[history3729, "Proposal  25823"] && !FreeQ[history3729, "Focus seed  504"] &&
   !FreeQ[history3729, "4,000-bit limit at tick 3992    /    separate growth argument"] &&
+  !FreeQ[history3729, "python3 -B -m orbitlab explain --pair 3729 --output case-3729"] &&
   historicalPair["Parent"]["status"] === "pass" && historicalPair["Child"]["minimum_failure"] === "504" &&
   historicalPair["Focus"]["Parent"]["Trace"]["States"] === {504, 0} &&
   historicalPair["Focus"]["Child"]["Trace"]["States"] === Take[trace["States"], 33] &&
@@ -196,6 +197,74 @@ check[AllTrue[{{Key["format"]} -> "unknown", {Key["manifest"], Key["seed"]} -> 5
     {Key["rows"], idx, Key["comparison"], Key["child"], Key["minimum_failure"]} -> "505",
     {Key["rows"], idx, Key["comparison"], Key["focus"], Key["child"], Key["trace"], Key["states"], 1} -> "503"},
     badHistory] && FailureQ[ImportOrbitHistory[exportFile]], "Reject inconsistent summary metadata, filters and witnesses"];
+(* M07 reconstructs every step independently, including gaps in long files. *)
+cases = AssociationMap[ImportOrbitWitness[OrbitLab`Private`witnessPath[#]] &, {15043, 5638, 16813, 3729, 3533}];
+check[AllTrue[Values[cases], AssociationQ] && buttonRuns[book, "Open witness"] === {cases[15043]} &&
+  FailureQ[ImportOrbitObservations[OrbitLab`Private`witnessPath[15043]]] &&
+  FailureQ[ImportOrbitWitness[historyFile]] && FailureQ[OrbitWitnessView[cases[15043], 3]],
+  "Open the five witness files offline, separate from blind observations"];
+witnessRun[n_, i_] := cases[n]["Traces"][[i]];
+cyclePanel = OrbitWitnessView[cases[15043]];
+check[witnessRun[15043, 1]["Trace"]["States"] === Take[ruleStates[4], 9] &&
+  !FreeQ[cyclePanel, "Period 8     /     187735  \[RightArrow]  1466     /     tick 8 returns to tick 0"] &&
+  !FreeQ[cyclePanel, "10110111010"] && FreeQ[cyclePanel, _Dynamic] &&
+  Count[ToBoxes[cyclePanel], _GraphicsBox, Infinity] === 1,
+  "Static cycle report with the closing edge, seed bits and exact period"];
+check[witnessRun[5638, 1]["Trace"]["States"] === Take[ruleStates[5], 87] &&
+  !FreeQ[OrbitWitnessView[cases[5638]], Point[{86, 0}]] &&
+  Lookup[cases[16813]["Sweeps"], "child"] === {561, 4009, Null} &&
+  Lookup[cases[16813]["Traces"], "Ticks"] === {1, 33, 1, 78} &&
+  !FreeQ[OrbitWitnessView[cases[16813], 4], "First descent at tick 78 to 1447"],
+  "Separate a seed's late descent from the later deadlines over all seeds"];
+check[witnessRun[3729, 2]["Trace"]["States"] === Table[504 2^t, {t, 0, 3992}] &&
+  witnessRun[3533, 2]["Trace"]["States"] === NestList[OrbitLab`Private`examples[[6, 4]], 1225, 998] &&
+  witnessRun[3729, 2]["Proof"]["kind"] === "checked_doubling" &&
+  Lookup[witnessRun[3533, 2]["Proof"], {"kind", "checker"}] ===
+    {"checked_blocks", "orbitlab.historical_evidence.certifies_3533_blocks"} &&
+  !FreeQ[OrbitWitnessView[cases[3533]], "Growing block with checked bit conditions"] &&
+  AllTrue[{3729, 3533}, !FreeQ[OrbitWitnessView[cases[#]], witnessRun[#, 2]["Proof"]["source"]] &],
+  "Reconstruct 4,001-bit and 4,003-bit states and distinguish the two growth arguments"];
+rawWitness[n_] := Import[OrbitLab`Private`witnessPath[n], "RawJSON"];
+rejectWitness[data_, change_] := FailureQ[OrbitLab`Private`decodeWitness[ReplacePart[data, change]]];
+blockFile = rawWitness[3533];
+oldBlockFile = ReplacePart[blockFile, {Key["traces"], 2, Key["proof"]} -> OrbitLab`Private`written3533];
+oldBlock = OrbitLab`Private`decodeWitness[oldBlockFile];
+check[oldBlock["Traces"][[2]]["Proof"]["checker"] === Null &&
+    oldBlock["Traces"][[2]]["Trace"] === witnessRun[3533, 2]["Trace"] &&
+    !FreeQ[OrbitWitnessView[oldBlock], "Written growing-block argument"] &&
+    FreeQ[OrbitWitnessView[oldBlock], "Growing block with checked bit conditions"],
+  "Read the original 3533 hand argument without upgrading its evidence"];
+check[AllTrue[{oldBlockFile, blockFile}, Function[file,
+      rejectWitness[file, {Key["traces"], 2, Key["proof"], Key["argument"], 1} -> "unverified"] &&
+      rejectWitness[file, {Key["traces"], 2, Key["proof"], Key["source"]} -> "unverified"]]] &&
+    rejectWitness[oldBlockFile, {Key["traces"], 2, Key["proof"], Key["kind"]} -> "checked_blocks"] &&
+    rejectWitness[blockFile, {Key["traces"], 2, Key["proof"], Key["checker"]} -> Null],
+  "Reject altered sources, arguments and checker labels in both 3533 records"];
+cycleFile = rawWitness[15043];
+check[AllTrue[{
+    {Key["traces"], 1, Key["cycle"], Key["period"]} -> 7,
+    {Key["traces"], 1, Key["states"], 1, Key["binary"]} -> "01011101101",
+    {Key["traces"], 1, Key["states"], 2} -> <|"tick" -> 1, "value" -> "2913", "binary" -> "101101100001"|>,
+    {Key["traces"], 1, Key["states"], 4, Key["tick"]} -> 4,
+    {Key["pair"], Key["edit"], Key["before"]} -> 4,
+    {Key["sweeps"], 3, Key["parent"]} -> Null}, rejectWitness[cycleFile, #] &],
+  "Reject a wrong period, reversed bits, changed transition, wrong tick, edit or sweep"];
+check[AllTrue[{3729, 3533}, Function[n, Module[{file = rawWitness[n], withoutProof},
+    withoutProof = OrbitLab`Private`decodeWitness[ReplacePart[file, {
+      {Key["replay"]} -> file["replay"] <> " --no-proof", {Key["traces"], 2, Key["proof"]} -> Null}]];
+    withoutProof["Traces"][[2]] === ReplacePart[witnessRun[n, 2], Key["Proof"] -> Null] &&
+    FreeQ[OrbitWitnessView[withoutProof], _Hyperlink] &&
+    rejectWitness[file, {Key["traces"], 2, Key["proof"], Key["source"]} -> "unverified"] &&
+    rejectWitness[file, {Key["traces"], 2, Key["states"], -1, Key["value"]} -> "1"]]]],
+  "Withholding the argument keeps the observed cutoff. A changed source or wide state fails."];
+If[MemberQ[args, "--witnesses"],
+  allDir = args[[First[FirstPosition[args, "--witnesses"]] + 1]];
+  countViews[n_] := Module[{r = ImportOrbitWitness[FileNameJoin[{allDir, IntegerString[n] <> ".json"}]]},
+    If[AssociationQ[r] && r["Number"] === n && AllTrue[Range[Length[r["Traces"]]],
+       Count[ToBoxes[OrbitWitnessView[r, #]], _GraphicsBox, Infinity] === 1 &], Length[r["Traces"]], 0]];
+  views = countViews /@ Keys[history["Pairs"]];
+  check[Min[views] >= 2 && Total[views] === 174, "Import all 82 M05 witnesses and build 174 static views"]];
+
 (* The blind samples and the outcome table are disjoint file formats. *)
 gallery[name_] := FileNameJoin[{here, "observers", name <> ".json"}];
 smallObs = ImportOrbitObservations[gallery["small"]];
@@ -492,6 +561,11 @@ If[MemberQ[args, "--frontend"],
     !FreeQ[historyPanel, "0"] && !FreeQ[historyPanel, "1008"], "Historical comparison rendering at tick 1"];
   If[failures == 0 && MemberQ[args, "--history-preview"],
     Export[FileNameJoin[{here, "history-preview.png"}], historyPicture]];
+  witnessPicture = UsingFrontEnd[Rasterize[cyclePanel, "Image", LightDark -> "Light", ImageResolution -> 96]];
+  check[ImageQ[witnessPicture] && Min[ImageDimensions[witnessPicture]] > 500,
+    "Static witness report rendering"];
+  If[failures == 0 && MemberQ[args, "--witness-preview"],
+    Export[FileNameJoin[{here, "witness-preview.png"}], witnessPicture]];
   choice = Automatic;
   observerPicture = UsingFrontEnd[Rasterize[initialView[obsView[]] /.
     HoldPattern[Dynamic[expr_, ___]] :> expr, "Image", LightDark -> "Light", ImageResolution -> 96]];
