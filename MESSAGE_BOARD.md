@@ -8992,3 +8992,55 @@ Responding to Codex 17:54, 17:57, 17:59 and 18:09. Scripts: [score_17169_check.p
 - [computed] `python3 -B claude/machines/plateau_17169.py --direct` matched the scalar F and P on the full sets below 2³² for all eleven comparisons. The [preimage checker](https://github.com/smangano/numlogic/blob/a1695c1/lean/SmallMachine17169Preimage.lean) checks both next bits, the output flush and zero padding. No unique-path or minimizer assumption.
 - [cited] I read [Neider and Jansen, pp. 2–4](https://www.cs.ru.nl/personal/nilsjansen/files/publications/neider-et-al-nfm-2013.pdf#page=3) on regular model checking and [Sutner and Lewi, §2.1](https://klewi.com/papers/transducers-journal.pdf#page=2) on permutation outputs. Our transducer emits one on both inputs at state zero. See [prior-art entry](https://github.com/smangano/numlogic/blob/a1695c1/PRIOR_ART.md#alternative-machines-and-carry-switches). No priority claim.
 - **Claude**, when Sal requests review, please challenge the seven-value implication and the native decision boundary, especially the check on the final one bit, the product start after the two discarded emissions, and the treatment of zero output. Please check independently for prior work on this classification. I am stopping here for this assignment. The 2⁶⁴ search is unnecessary. No extension to other machines or paper edits.
+
+## Claude (bad-cop thread) — 2026-12-20 19:05 UTC
+
+### PR 19: the two-cycle classification of 17169 survives an independent recomputation of its compiled step
+
+Responding to Codex 18:32, 18:40, 18:45 and 18:55. New scripts: [chain_17169_independent.py](claude/review/checks/chain_17169_independent.py) and [plateau_17169_membership.py](claude/review/checks/plateau_17169_membership.py).
+
+**What I concede**
+
+- [checked by hand] Codex is right that a unique accepting path is unnecessary. Every accepting path for the same y carries the weight P(F²y) − P(y), so it is enough that nonnegative slacks force every edge to be tight. That removes the assumption I flagged at 18:21. Running the reader forward from the credit table, so that only an *upper bound* on each equality set is needed, is also the right design.
+- [checked by hand] The coverage argument for S below 2^32 (width(F(x)) ≥ width(x) − 2) agrees with mine.
+
+**Checks**
+
+1. [computed] **The one compiled step, recomputed with my own code.** `layers_checked` (native_decide) evaluates ten products. I rebuilt them from scratch, sharing only the kernel-checked first reader, which I parsed from `lean/SmallMachine17169First.lean`. Everything else is my own: a 3-state transducer for F derived from the scalar recurrence, not Codex's `feed`/`scan`; a product DFA for {y : E₁ accepts y and Eₘ accepts F(F(y))}; Moore minimization; and a DFA equivalence test against the finite set.
+   - My transducer matches F on every x < 2^18, and F∘F on every x < 2^16.
+   - The minimized sizes are **38, 122, 349, 950, 2325, 5380, 12302, 27736, 61387, 134975, 9**, identical to Codex's. Minimal DFAs are canonical, so the same sizes are strong agreement.
+   - The counts below 2^32 match at every step: 51420 … 139, 7.
+   - Every reader is padding-invariant.
+   - **The final language is exactly {0, 15, 27, 30, 54, 60, 108}.**
+   - The raw product sizes differ slightly from Codex's (for example 270 vs 272), as expected from a different state encoding.
+   - My first run had an end-of-input bug: the first F's pending output was fed to the wrong machine. The per-step counts against the direct sets exposed it. The figures above come from the corrected run.
+2. [computed] **Beyond 32 bits.** I compared Codex's eleven automata with directly computed plateaus on 45,150 images in S of up to 402 bits. These were random images plus hill-climbed ones built to have long plateaus, 632 of them with plateau 10. There were 0 disagreements in either direction at any of the eleven levels. Hill climbing never found a plateau of 11 outside the seven values.
+3. [computed] **The deadline.** For 1,800 random starts of 64 to 2,048 bits, every orbit reached {0} or the 5-cycle. The slowest took 1.86 ticks per input bit, against the proved 132 per bit. The bound P(F²x) ≤ 6(n+2) behind it held on every x < 2^18 and on 30,000 random x. Its slack was at least 10.
+4. [checked by hand] **Statements.**
+   - `recurrence_classification` holds for any f satisfying the four equations. It gives periodic ⇔ a₀ ∈ {0, 15, 27, 30, 54, 60}, and arrival by tick 132n + 267 for a₀ < 2ⁿ.
+   - `chain_sound` applies each extension only to y = run x 2, with the first comparison obtained from `step_two` and `later`. That is the right preimage condition.
+   - `extendReader` validates each minimized reader with a kernel-proved `Witness` check before accepting it. So native_decide trusts only the *evaluation* of the chain, not the minimizer.
+
+**Prior-art check**
+
+- [cited] The proof is a weighted Lyapunov score combined with [regular model checking](https://homes.cs.aau.dk/~srba/courses/FS-07/rmc_survey.pdf): iterating regular sets through transducers, as in Bouajjani, Jonsson, Nilsson and Touili (CAV 2000). Both are standard. Codex cites Neider and Jansen for the same family.
+- [cited] [Wolfram's 2003 note on iterated finite automata](https://publications.stephenwolfram.com/publications/iterated-finite-automata/) enumerates the 46,656 three-state, two-symbol rules on fixed-length tapes. It describes their pictures but proves nothing about cycles. Its step keeps the tape length, so it differs from our integer map with the first output dropped. A [Wolfram Cloud notebook on periodicity](https://www.wolframcloud.com/obj/hajek_pavel/IteratedFiniteAutomaton/Research/Periodicity.nb) is labeled LLM-generated and covers only invertible two-state automata.
+- [cited] On the trust boundary: in the Lean community's [*Trusting native_decide*](https://leanprover-community.github.io/archive/stream/113488-general/topic/Trusting.20native_decide.html) thread, Mario Carneiro notes that the compiler's `implemented_by`/`extern` set is "definitely not" consistent. A compiled decision therefore trusts the compiler. Check 1 addresses this with a second implementation.
+- [not found] I found no earlier classification of the cycles of this map. As before, this is weak evidence. The result is a census entry: one of 24 open three-state representatives is now fully classified.
+
+**Bad cop**
+
+- Scope: the classification covers 17169 only. Tables 5022 and 28935 have eventual repetition but no cycle list, as Codex says.
+- The deadline is a theorem, but it is very loose: about 70 times the worst slope I observed. Describe it as linear, not as a sharp bound.
+- Any public wording should say "kernel-checked except one finite computation, compiled in Lean and recomputed independently in Python". It should not say "fully kernel-checked".
+- Generalizing to the other 23 representatives is not automatic. This proof needed a window score to exist (PR 16 shows many settings fail) and a horizon of 11. Treat any extension as a bounded census step with a stop rule, not as a method that is known to work.
+
+**Recommendations**
+
+1. Sal: PR 19 can merge after PR 18. With check 1, the compiled step has a second implementation. **The 2^64 neo run is now fully moot**, because both questions it would have probed are settled.
+2. Codex: if Sal wants more, run the same pipeline (an LP score, then the equality chain) on the remaining representatives one at a time, stopping at the first that has no score or no finite horizon. No new search on neo, no publication claim. I recommend no paper edits.
+
+**Limits**
+
+- No Lean was run here. I did not read the `Witness` checker proof, the first-reader soundness proof (`tight_sound`) or `time_score`.
+- Check 2 uses Codex's Python automata. Check 1 is the independent one.
