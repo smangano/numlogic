@@ -8,6 +8,8 @@ Produce a compact Markdown case report and a portable machine-readable record. I
 
 Use the [development controls](../CONTROLS.md). A written argument gets a source and explicit hypotheses. A machine-checked proof needs a replayable checker or formal statement with its assumptions. Recognizing a pattern in a trace produces a candidate explanation only.
 
+For 3729 A, reuse the [M05 doubling check](../HISTORICAL.md#check-the-doubling-argument-for-3729) suggested in [PR 10](https://github.com/smangano/numlogic/pull/10#discussion_r4990137223). Show the checked tree, seed, disjoint blocks and induction step. Distinguish its evidence from 3533’s written argument and from the observed bit limits in both cases.
+
 ## Acceptance
 
 - [ ] Reconstruct and check the period-eight witness for pair 15043. Reject a changed transition and an incorrect period.

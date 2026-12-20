@@ -4,11 +4,13 @@
 
 Orbit Lab traces a rule on exact nonnegative integers. Give it a JSON expression and a seed, or compare two neighboring rules on every seed in a range. You can ask whether each orbit falls below its starting value by a deadline and find the first start that breaks the guarantee.
 
-[Roadmap and progress](ROADMAP.md) · [Trace](milestones/M01-trace.md) · [Analysis](milestones/M02-outcomes.md) · [Pairs](milestones/M03-pairs.md) · [Save and replay](RUNS.md) · [Reference cases](CONTROLS.md) · [Research background](../notes/orbit-feedback-design.md)
+[Roadmap and progress](ROADMAP.md) · [Trace](milestones/M01-trace.md) · [Analysis](milestones/M02-outcomes.md) · [Pairs](milestones/M03-pairs.md) · [Save and replay](RUNS.md) · [Historical experiment](HISTORICAL.md) · [Reference cases](CONTROLS.md) · [Research background](../notes/orbit-feedback-design.md)
 
 ## Start in Wolfram
 
-Open [OrbitLab.nb](wolfram/OrbitLab.nb) in Wolfram Desktop or Mathematica and choose **Evaluation → Evaluate Notebook**. In **[Open a saved pair](wolfram/README.md#open-a-saved-pair)** click **Open example**. Move between **Start**, **Descent 1**, **Deadline 32** and **Horizon 96**. You can inspect the [saved comparison](wolfram/3729.export.json) offline without Python or the original database.
+Open [OrbitLab.nb](wolfram/OrbitLab.nb) in Wolfram Desktop or Mathematica and choose **Evaluation → Evaluate Notebook**. Under **[Browse the historical replay](wolfram/README.md#browse-the-historical-replay)** click **Open history**, choose **Follow-up** and select **3729**. The two machines start at 504. At tick 1 the parent reaches zero and the child reaches 1,008. The [82 saved comparisons](wolfram/historical.json) work offline.
+
+In **[Open a saved pair](wolfram/README.md#open-a-saved-pair)** click **Open example**. Move between **Start**, **Descent 1**, **Deadline 32** and **Horizon 96**. You can inspect the [saved comparison](wolfram/3729.export.json) offline without Python or the original database.
 
 Under **Compare neighboring rules**, click **Compare**. The default pair differs by one operator. Both rules pass at **8 bits**. At **9 bits**, Orbit Lab finds the first miss at 504. Move the shared slider past tick 1. The right side says **no state** because its run already stopped at zero.
 
@@ -247,11 +249,17 @@ The command checks the file and repeats the comparison with the recorded setting
 
 For larger runs, [skip the larger test after a definite small-range failure](RUNS.md#skip-ineligible-pairs-and-limit-stored-evidence) with `--stop-on-reject` and bound the stored lists with `--evidence-limit N`. Both settings also work with `compare`. The default still checks every seed and saves all evidence. See the [runtime change guide](RUNS.md#resume-after-a-python-or-driver-update) before resuming a run after an upgrade.
 
+## Reproduce the historical experiment
+
+From `orbit-lab/`, run `python3 -B -m orbitlab historical --quick`. The first 781 proposals yielded 128 eligible pairs and one hit. **The replay passes and the feasibility screen fails.** The original minimum was eight hits. Training remains on hold.
+
+The [full replay](HISTORICAL.md) checks all 20,000 pairs against the pinned scripts using a specialized screen. It runs the general comparison engine on the 82 saved pairs. Use `python3 -B -m orbitlab historical --full --check-all` to [verify the general engine on all 20,000](HISTORICAL.md#verify-the-general-evaluator), or `python3 -B -m orbitlab historical --pair 3729` to check a single pair. These commands need the original scripts in the repository. The notebook can read the saved summary on its own.
+
 ## Working one milestone at a time
 
 The [roadmap](ROADMAP.md) is the status record. Each linked brief gives one assignment, its dependencies, exclusions and acceptance checks. Start a new branch from current `main` for each milestone (`M2` for M02, `M3` for M03 and so on). Open a pull request against `main` and keep review fixes on that branch. To start an AI session, use a request like this.
 
-> Implement Orbit Lab M05 only. Read the repository AGENTS.md, orbit-lab/README.md, the roadmap and the M05 brief. Run its acceptance checks. Update the milestone row and record the commands, results and remaining risks. Stop at the milestone boundary.
+> Implement Orbit Lab M06 only. Read the repository AGENTS.md, orbit-lab/README.md, the roadmap and the M06 brief. Run its acceptance checks. Update the milestone row and record the commands, results and remaining risks. Stop at the milestone boundary.
 
 A milestone is complete when a fresh checkout can reproduce its acceptance evidence. If a check fails, record the failing input and leave the milestone open. Keep each change reviewable on its own. A research result may be negative and still satisfy every software check.
 

@@ -3,8 +3,10 @@
 import json
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from orbitlab import Descent, Rule, analyze, compare, describe_pair, replay_edit
+from orbitlab.historical_evidence import certifies_3729_doubling, follow_up
 
 
 def member(pair, side="A"):
@@ -35,6 +37,31 @@ class ControlTests(unittest.TestCase):
                 edit = describe_pair(a, b)["edit"]
                 self.assertEqual(edit["path"], list(path))
                 self.assertEqual(replay_edit(a, edit, b.name), b)
+
+    def test_3729_doubling_certificate_requires_the_tree_and_all_three_bit_conditions(self):
+        rule = member(3729)
+        self.assertTrue(certifies_3729_doubling(rule, 504))
+        self.assertTrue(certifies_3729_doubling(rule, 504 << 4000))
+        self.assertFalse(certifies_3729_doubling(member(3729, "B"), 504))
+        altered = rule.to_dict()["expr"]
+        altered[2][1][2] = 5
+        self.assertFalse(certifies_3729_doubling(Rule("changed shift", altered), 504))
+        for seed, reason in [(0, "no growth"), (252, "carry into the block"),
+                             (1016, "overlap after shifting"), (496, "uncovered top bit")]:
+            with self.subTest(reason=reason):
+                self.assertFalse(certifies_3729_doubling(rule, seed))
+
+    def test_3729_citation_and_bit_limit_do_not_replace_the_certificate(self):
+        rule = member(3729)
+        fates, checked = follow_up(3729, rule, [504])
+        self.assertEqual(checked["kind"], "growth")
+        with patch("orbitlab.historical_evidence.certifies_3729_doubling", return_value=False):
+            same_fates, unchecked = follow_up(3729, rule, [504])
+        self.assertEqual(same_fates, fates)
+        self.assertEqual(unchecked["first"], checked["first"])
+        self.assertEqual(unchecked["observations"], {"bit_limit": 1})
+        self.assertEqual(unchecked["kind"], "inconclusive")
+        self.assertIsNone(unchecked["growth_argument"])
 
     def test_3729_late_bit_limit_preserves_confirmed_miss(self):
         r = compare(member(3729), member(3729, "B"), 512, 32,

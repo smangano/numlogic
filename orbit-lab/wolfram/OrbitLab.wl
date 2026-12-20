@@ -13,6 +13,8 @@ OrbitComparisonView::usage = "OrbitComparisonView[report] shows a finite compari
 OrbitComparer::usage = "OrbitComparer[] gives notebook controls for comparing the five example pairs.";
 ImportOrbitExport::usage = "ImportOrbitExport[path] reads an orbit-lab.export.v1 pair and returns Manifest, Index, Baseline, Hit and Comparison without rerunning the rules.";
 OrbitExportViewer::usage = "OrbitExportViewer[] opens a saved pair for offline playback. No Python or database required.";
+ImportOrbitHistory::usage = "ImportOrbitHistory[path] reads an orbit-lab.historical.v1 summary with a Manifest, Counts, Quick screen and Pairs keyed by historical pair number.";
+OrbitHistoryViewer::usage = "OrbitHistoryViewer[] filters a saved historical replay and plays the focused traces without running Python.";
 ExportOrbitTrace::usage = "ExportOrbitTrace[path, trace] writes a portable JSON trace with exact decimal strings.";
 OrbitFrame::usage = "OrbitFrame[trace, tick, side] draws the trace at one tick. Use Low or High as a string to choose the bit window.";
 OrbitView::usage = "OrbitView[trace] opens interactive playback of a trace.";
@@ -329,6 +331,94 @@ decodeExport[doc_] := Module[{m, i, b, data, c, d, h, bits, steps, seeds, r, sma
 ImportOrbitExport[path_String] := decodeExport[Quiet[Check[Import[path, "RawJSON"], $Failed]]];
 ImportOrbitExport[___] := bad["Supply a path to a saved Orbit Lab export."];
 
+(* Longer observations apply to all misses, while the first event and any
+   separate growth argument refer only to the earliest witness. *)
+validFollowup[f_, r_] := Module[{first, counts, latest, arg, n, ticks, reason, side},
+  {first, counts, latest, arg} = Lookup[f, {"first", "observations", "latest_descent", "growth_argument"}];
+  If[!AssociationQ[first] || !AssociationQ[counts] || first["seed"] =!= r["Seed"], Return[False]];
+  side = If[r["Parent"]["status"] === "fail", "Parent", "Child"];
+  n = r[side]["miss_count"];
+  {ticks, reason} = Lookup[first, {"ticks", "stop_reason"}];
+  If[!natural[ticks] || !(1 <= ticks <= 20000) || !KeyExistsQ[counts, reason] ||
+     !AllTrue[Keys[counts], MemberQ[{"descent", "repetition", "bit_limit", "horizon"}, #] &] ||
+     !AllTrue[Values[counts], natural[#] && # > 0 &] || Total[Values[counts]] =!= n ||
+     If[KeyExistsQ[counts, "descent"], !natural[latest] || !(32 < latest <= 20000), latest =!= Null] ||
+     (reason === "descent" && !(32 < ticks <= latest)) ||
+     (reason === "repetition" && (!natural[first["period"]] || !(1 <= first["period"] <= ticks))) ||
+     f["passes_1000"] =!= (f["kind"] === "delayed_descent") ||
+     (f["kind"] =!= "growth" && arg =!= Null), Return[False]];
+  Switch[f["kind"],
+    "delayed_descent", counts["descent"] === n && 64 < latest <= 1000,
+    "cycle", KeyExistsQ[counts, "repetition"],
+    "growth", reason === "bit_limit" && AssociationQ[arg] && arg["seed"] === r["Seed"] &&
+      StringQ[arg["source"]] && StringLength[arg["source"]] > 0,
+    _, False]
+];
+
+(* The historical summary stores hits and false positives. Both rules passed the
+   small test. A false positive has a probe split but both rules fail at 4096. *)
+decodeHistoricalPair[row_] := Module[{data, hit, flagged, probed, persists, fixed, follow, r},
+  {data, hit, flagged, probed, persists, fixed, follow} =
+    Lookup[row, {"comparison", "hit", "flagged", "probed", "persists_64", "fixed", "followup"}];
+  If[!BooleanQ[hit] || !BooleanQ[flagged] || !(hit || flagged) ||
+     !MatchQ[probed, {_?BooleanQ, _?BooleanQ}] || flagged =!= Xor @@ probed ||
+     If[hit, !BooleanQ[persists] || !BooleanQ[fixed] || (fixed && !persists),
+        persists =!= Null || fixed =!= Null] ||
+     If[hit && !flagged && persists && !fixed, !AssociationQ[follow], follow =!= Null],
+    Return[bad["Inconsistent historical filters or follow-up."]]];
+  r = decodeComparison[data, 4096, 32, 32, 8192, Automatic, 1];
+  If[FailureQ[r] || !validFocus[data, r["Seed"], Null] ||
+     !validBaseline[data, 256, False, False] || data["baseline"]["outcome"] =!= "both_pass" ||
+     hit =!= data["hit"] || r["Outcome"] =!= If[hit, "one_pass", "both_fail"] ||
+     r["Parent"]["unknown_count"] + r["Child"]["unknown_count"] =!= 0 ||
+     (First[probed] && r["Parent"]["status"] === "pass") ||
+     (Last[probed] && r["Child"]["status"] === "pass") ||
+     (follow =!= Null && !validFollowup[follow, r]),
+    Return[bad["Inconsistent historical comparison or first witness."]]];
+  <|"Proposal" -> row["proposal"], "Hit" -> hit, "Flagged" -> flagged, "Probed" -> probed, "Persists64" -> persists,
+    "Fixed" -> fixed, "Followup" -> follow, "Comparison" -> r|>
+];
+
+(* Use the same filter definitions for the counters and the notebook. *)
+historyFilters = <|"hits" -> (#["Hit"] &),
+  "flagged_hits" -> (#["Hit"] && #["Flagged"] &), "false_positives" -> (!#["Hit"] &),
+  "missed_hits" -> (!#["Flagged"] &), "persist_64" -> (!#["Flagged"] && #["Persists64"] &),
+  "filtered" -> (#["Followup"] =!= Null &)|>;
+
+decodeHistory[doc_] := Module[{m, c, q, rows, count, ids, proposals, points, pairs},
+  If[!AssociationQ[doc] || doc["format"] =!= "orbit-lab.historical.v1" || doc["verified"] =!= True,
+    Return[bad["Open an Orbit Lab replay in format orbit-lab.historical.v1."]]];
+  {m, c, q, rows} = Lookup[doc, {"manifest", "counts", "quick", "rows"}];
+  If[!AllTrue[{m, c, q, doc["followup_counts"]}, AssociationQ] ||
+     !ListQ[rows] || rows === {} || !AllTrue[rows, AssociationQ] ||
+     Lookup[m, {"profile", "seed", "small_cutoff", "cutoff", "deadline"}] =!= {"feedback-1219", 1219, 256, 4096, 32} ||
+     Lookup[m, {"second_deadline", "long_deadline", "followup_horizon", "followup_max_bits", "development_only"}] =!=
+       {64, 1000, 20000, 4000, True} ||
+     !MemberQ[{"full", "quick"}, m["mode"]] || q["eligible"] =!= 128 || q["threshold"] =!= 8 ||
+     !AllTrue[{c["proposals"], q["proposals"], q["hits"]}, natural] || q["proposals"] < 128 ||
+     q["feasible"] =!= (q["proposals"] <= 4096 && Min[q["hits"], 128 - q["hits"]] >= q["threshold"]),
+    Return[bad["Check the historical profile and feasibility screen."]]];
+  count = If[m["mode"] === "quick", 128, 20000];
+  ids = Lookup[rows, "number"]; proposals = Lookup[rows, "proposal"];
+  (* Rejected proposal count cannot decrease between any two retained rows or screen boundaries. *)
+  points = Union[Transpose[{ids, proposals}], {{0, 0}, {128, q["proposals"]}, {count, c["proposals"]}}];
+  If[c["eligible"] =!= count || m["eligible_target"] =!= count ||
+     !AllTrue[ids, natural] || !AllTrue[proposals, natural] ||
+     First[ids] < 1 || Last[ids] > count || !OrderedQ[ids] || !DuplicateFreeQ[ids] ||
+     !DuplicateFreeQ[First /@ points] || !OrderedQ[(Last[#] - First[#]) & /@ points],
+    Return[bad["Check the one-based pair and proposal numbers."]]];
+  pairs = AssociationThread[ids, decodeHistoricalPair /@ rows];
+  If[AnyTrue[pairs, FailureQ], Return[SelectFirst[pairs, FailureQ]]];
+  If[!AllTrue[Keys[historyFilters], c[#] === Length[Select[pairs, historyFilters[#]]] &] ||
+     KeySort[doc["followup_counts"]] =!= KeySort[Counts[
+       #["Followup"]["kind"] & /@ Values[Select[pairs, historyFilters["filtered"]]]]] ||
+     q["hits"] =!= Length[Select[KeySelect[pairs, # <= 128 &], historyFilters["hits"]]],
+    Return[bad["The saved pairs disagree with the reported counts."]]];
+  <|"Manifest" -> m, "Counts" -> c, "Quick" -> q, "Pairs" -> pairs|>
+];
+ImportOrbitHistory[path_String] := decodeHistory[Quiet[Check[Import[path, "RawJSON"], $Failed]]];
+ImportOrbitHistory[___] := bad["Supply a path to a historical summary."];
+
 ExportOrbitTrace[path_String, t_] := If[valid[t],
   Quiet[Check[Export[path, <|"format" -> format, "rule" -> t["Rule"],
     "states" -> (IntegerString /@ t["States"])|>, "RawJSON"], bad["Unable to write trace."]]],
@@ -552,6 +642,66 @@ OrbitExportViewer[] := DynamicModule[{file = "", record = None},
     Dynamic[Which[record === None, label["Open a saved pair for offline playback.", 12, muted],
       FailureQ[record], record, True, exportPanel[record]], TrackedSymbols :> {record}]
   }, Spacings -> 1.1]];
+
+historyMenu = {"all" -> "All saved", "hits" -> "Hits", "flagged_hits" -> "Flagged hits",
+  "false_positives" -> "False positives", "missed_hits" -> "Missed hits",
+  "persist_64" -> "Missed and still split at 64", "filtered" -> "Follow-up"};
+
+historyNote[p_] := Which[
+  !p["Hit"], "False positive    /    probes missed the " <> If[First[p["Probed"]], "child", "parent"],
+  p["Flagged"], "Hit flagged by the probes",
+  !p["Persists64"], "Missed hit    /    both pass at 64",
+  p["Fixed"], "Missed hit    /    a failing seed is fixed",
+  True, With[{f = p["Followup"], first = p["Followup"]["first"]},
+    Switch[f["kind"],
+      "delayed_descent", "Descent at " <> IntegerString[first["ticks"]] <>
+        "    /    latest descent at " <> IntegerString[f["latest_descent"]],
+      "cycle", If[first["stop_reason"] === "repetition",
+        "Repeat at " <> IntegerString[first["ticks"]] <> "    /    period " <> IntegerString[first["period"]],
+        "Another seed reached a cycle"],
+      "growth", "4,000-bit limit at tick " <> IntegerString[first["ticks"]] <> "    /    separate growth argument"]]];
+
+(* Bind controls to the enclosing viewer. Only the selected comparison is
+   embedded in playback, even when the user chooses all saved rows. *)
+SetAttributes[historyPanel, HoldAll];
+historyPanel[history_, filter_, selected_] := Module[
+  {q = history["Quick"], c = history["Counts"], pairs = history["Pairs"], ids, current, p},
+  ids = Keys[If[filter === "all", pairs, Select[pairs, historyFilters[filter]]]];
+  current = If[MemberQ[ids, selected], selected, First[ids, None]];
+  Column[{
+    Row[{label[IntegerString[c["eligible"]] <> " eligible pairs", 14, teal],
+      label[IntegerString[c["hits"]] <> " hits", 14],
+      label[IntegerString[c["flagged_hits"]] <> " flagged", 14],
+      label[IntegerString[c["missed_hits"]] <> " missed", 14],
+      label[IntegerString[c["false_positives"]] <> " false positives", 14]}, Spacer[18]],
+    label["First " <> IntegerString[q["eligible"]] <> " pairs    /    hits found  " <>
+      IntegerString[q["hits"]] <> "    /    required  " <> IntegerString[q["threshold"]] <>
+      If[q["feasible"], "    /    threshold met", "    /    stop before training"], 13, If[q["feasible"], teal, amber]],
+    Row[{label["Filter"], PopupMenu[Dynamic[filter, (filter = #; selected = Automatic) &], historyMenu],
+      label[IntegerString[Length[ids]] <> " of " <> IntegerString[Length[pairs]] <> " saved", 12, muted],
+      Spacer[8], If[current === None, Nothing, Row[{label["Pair"],
+        With[{id = current}, PopupMenu[Dynamic[Replace[selected, Automatic -> id], (selected = #) &], ids]]},
+        Spacer[10]]]}, Spacer[12]],
+    If[current === None, label["No pairs match this filter.", 13, muted],
+      p = pairs[current];
+      Column[{Row[{label["Pair  " <> IntegerString[current], 13, teal],
+        label["Proposal  " <> IntegerString[p["Proposal"]], 13, muted],
+        label[historyNote[p], 13]}, Spacer[18]], OrbitComparisonView[p["Comparison"]]}, Spacings -> .8]]
+  }, Spacings -> .9]
+];
+
+OrbitHistoryViewer[] := DynamicModule[{file = "", history = None, filter = "all", selected = Automatic},
+  Column[{
+    Row[{Button["Open history", file = "historical.json"; filter = "all"; selected = Automatic;
+          history = ImportOrbitHistory[FileNameJoin[{packageDir, file}]], Method -> "Queued"],
+      Button["Choose summary...", Module[{path = SystemDialogInput["FileOpen"]},
+        If[StringQ[path], file = FileNameTake[path]; filter = "all"; selected = Automatic;
+          history = ImportOrbitHistory[path]]], Method -> "Queued"],
+      Dynamic[mono[file, 12, muted], TrackedSymbols :> {file}]}, Spacer[10]],
+    Dynamic[Which[history === None, label["Browse the stored hits and false positives offline.", 12, muted],
+      FailureQ[history], history, True, historyPanel[history, filter, selected]],
+      TrackedSymbols :> {history, filter, selected}]
+  }, Spacings -> 1.1], UnsavedVariables :> {file, history, filter, selected}];
 
 (* Local controls only. These functions do not parse or execute a source file. *)
 examples = {
