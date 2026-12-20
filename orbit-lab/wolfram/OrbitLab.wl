@@ -588,6 +588,19 @@ witnessStep[{op_String, a_, b_}] := With[{f = witnessStep[a], g = witnessStep[b]
   h[f[#], g[#]] &];
 orderedData[data_] := Replace[data, a_Association :> KeySort[a], {0, Infinity}];
 
+(* Keep the original d8ca1e9 witness readable, including its evidence level.
+   The old hand argument has no machine checker. *)
+written3533 = <|
+  "kind" -> "written_blocks", "checker" -> Null,
+  "source" -> "https://github.com/smangano/numlogic/blob/c60230b0a42a4014b962eb398403c6b6c2c10977/MESSAGE_BOARD.md#L8501",
+  "hypotheses" -> {
+    "Use the exact 3533 A tree with seed 1225 and no truncation.",
+    "Read the bits from the left as 10011001, then m ones, then 001. The first three states have m = 0, 4 and 8."},
+  "argument" -> {
+    "For m \[GreaterEqual] 8 the suffix keeps x odd. The term (6 XOR x) shifted left four bits keeps the prefix and fills bits 4 through m+6, counting from bit zero.",
+    "The AND of x with x shifted right seven bits supplies bits 0 and 3, leaves bits 1 and 2 clear and cannot reach the prefix.",
+    "Their OR restores the same pattern with m+4 ones. The written induction therefore gives unbounded growth from this seed."}|>;
+
 (* Start from M05's earliest D32 miss. Earlier seeds have already passed
    every longer deadline. The later sweeps use exact, uncapped integers. *)
 witnessSweeps[comparison_, steps_] := Module[{sides, misses, check},
@@ -646,17 +659,6 @@ decodeWitness[doc_] := Module[
   cmd = "python3 -B -m orbitlab explain --pair " <> IntegerString[n];
   If[!MemberQ[{cmd, cmd <> " --no-proof"}, doc["replay"]],
     Return[bad["Check the witness replay command."]]];
-  If[doc["replay"] === cmd && MemberQ[{3533, 3729}, n],
-    (* Match both the source and the entire argument to the local examples. *)
-    args = Quiet[Check[Import[witnessPath[n], "RawJSON"], $Failed]];
-    If[AssociationQ[args] && MatchQ[args["traces"], {_Association, _Association}],
-      proof = Last[args["traces"]]["proof"]];
-    If[!onlyKeys[proof, {"source", "kind", "checker", "hypotheses", "argument"}] ||
-       proof["source"] =!= saved["Followup"]["growth_argument"]["source"] ||
-       !AllTrue[Lookup[proof, {"hypotheses", "argument"}], MatchQ[#, {__String}] &] ||
-       Lookup[proof, {"kind", "checker"}] =!= If[n == 3729,
-         {"checked_doubling", "orbitlab.historical_evidence.certifies_3729_doubling"}, {"written_blocks", Null}],
-      Return[bad["Check the separate growth reference in the witness examples."]]]];
   steps = AssociationMap[witnessStep[pair[#]["expr"]] &, {"parent", "child"}];
   sweeps = witnessSweeps[saved["Comparison"], steps];
   seeds = Union[DeleteCases[Flatten[Lookup[sweeps, {"parent", "child"}]], Null]];
@@ -665,6 +667,21 @@ decodeWitness[doc_] := Module[
      !ListQ[traces] || !AllTrue[traces, AssociationQ] ||
      Lookup[traces, {"seed", "side"}] =!= Tuples[{seeds, {"parent", "child"}}],
     Return[bad["Check the deadline results and the ordered list of seed and rule pairs."]]];
+  If[doc["replay"] === cmd && MemberQ[{3533, 3729}, n],
+    (* Compare the whole argument, not just the status or source link. *)
+    If[n == 3533 && orderedData[Last[traces]["proof"]] === orderedData[written3533],
+      proof = written3533,
+      args = Quiet[Check[Import[witnessPath[n], "RawJSON"], $Failed]];
+      If[AssociationQ[args] && MatchQ[args["traces"], {_Association, _Association}],
+        proof = Last[args["traces"]]["proof"]];
+      If[!onlyKeys[proof, {"source", "kind", "checker", "hypotheses", "argument"}] ||
+         !AllTrue[Lookup[proof, {"hypotheses", "argument"}], MatchQ[#, {__String}] &] ||
+         Lookup[proof, {"kind", "checker"}] =!= If[n == 3729,
+           {"checked_doubling", "orbitlab.historical_evidence.certifies_3729_doubling"},
+           {"checked_blocks", "orbitlab.historical_evidence.certifies_3533_blocks"}],
+        Return[bad["Check the separate growth reference in the witness examples."]]]];
+    If[proof["source"] =!= saved["Followup"]["growth_argument"]["source"],
+      Return[bad["Check the growth citation against the historical record."]]]];
   runs = Function[t, With[{s = t["side"]},
       witnessRun[t, pair[s], steps[s], If[s === "child", proof, Null]]]] /@ traces;
   If[MemberQ[runs, $Failed], Return[bad["Check the exact states, bits, event and proof reference."]]];
@@ -988,8 +1005,11 @@ witnessEvent[a_] := Module[
 ];
 
 witnessProof[p_] := Column[Join[{
-    Row[{label[If[p["kind"] === "checked_doubling", "Doubling argument with checked bit conditions",
-      "Written growing-block argument"], 14, teal], Hyperlink["Read source", p["source"]]}, Spacer[16]]},
+    Row[{label[Switch[p["kind"],
+      "checked_doubling", "Doubling argument with checked bit conditions",
+      "checked_blocks", "Growing block with checked bit conditions",
+      "written_blocks", "Written growing-block argument"], 14, teal],
+      Hyperlink["Read source", p["source"]]}, Spacer[16]]},
     If[p["checker"] === Null, {}, {mono[p["checker"], 11, muted]}],
     Pane[label[#, 12], 620] & /@ Join[p["hypotheses"], p["argument"]]], Spacings -> .55];
 

@@ -58,19 +58,19 @@ def _proof(number, rule, seed, citation):
         }
     if number == 3533:
         return {
-            "kind": "written_blocks", "source": citation["source"], "checker": None,
+            "kind": "checked_blocks", "source": citation["source"],
+            "checker": "orbitlab.historical_evidence.certifies_3533_blocks",
             "hypotheses": [
                 "Use the exact 3533 A tree with seed 1225 and no truncation.",
-                "Read the bits from the left as 10011001, then m ones, then 001. "
-                "The first three states have m = 0, 4 and 8.",
+                "P(m) has prefix 10011001, then m ones, then suffix 001. It stays odd.",
             ],
             "argument": [
-                "For m ≥ 8 the suffix keeps x odd. The term (6 XOR x) shifted left four bits "
-                "keeps the prefix and fills bits 4 through m+6, counting from bit zero.",
-                "The AND of x with x shifted right seven bits supplies bits 0 and 3, leaves "
-                "bits 1 and 2 clear and cannot reach the prefix.",
-                "Their OR restores the same pattern with m+4 ones. The written induction "
-                "therefore gives unbounded growth from this seed.",
+                "The checker verifies P(m) goes to P(m+4) at m = 0, 4 and 8 through 12.",
+                "Output bit i uses only positions i−4 through i+7. At m = 12, bit 7 sees "
+                "only ones in input positions 3 through 14 and zeros in the constant 6.",
+                "Each extra one leaves the low end fixed and shifts the high end left. "
+                "The new middle positions each see the same window as bit 7. "
+                "Thus the block grows by four at every step from this seed.",
             ],
         }
     return None

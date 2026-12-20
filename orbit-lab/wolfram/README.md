@@ -173,7 +173,7 @@ Under **Inspect a witness**, click **Open witness** with 15043 selected. The rul
 The sweep table refers to **all seeds from 2 through 4,095**. A number after *Miss* gives the earliest failure at that deadline. The chart and binary table below it refer to **one seed and one rule**. The original edit runs from parent to child. In a `parity` tree the odd branch comes first. Read the binary strings from most to least significant bit. The witness chart uses a bit length of zero for the integer 0 and prints it as `0`. An ellipsis omits middle digits only for display.
 
 - Choose **16813** and click **Open witness**. In the **Trace** menu compare A at 561 and 4,009. The first descends at tick 33. The second misses the 64-tick deadline and descends at tick 78. For **5638**, the first descent comes at tick 86.
-- Open **3729** or **3533**. Both cross the width limit. Below the chart, **Read source** links to the separate argument for that exact seed. For 3729 Python checks the doubling conditions. For 3533 the induction is written by hand. A record exported with `--no-proof` retains the same numerical evidence and omits the argument.
+- Open **3729** or **3533**. Both cross the width limit. Below the chart, **Read source** links to the separate argument for that exact seed. Python checks the bit conditions for doubling in 3729 and for extending the run of ones by four in 3533. An earlier [3533 record](https://github.com/smangano/numlogic/blob/d8ca1e9/orbit-lab/wolfram/witnesses/3533.json) still shows **Written growing-block argument** without a checker. A record exported with `--no-proof` retains the same numerical evidence and omits the argument.
 - For any of the 82 retained pairs, copy the `python3` command from **Browse the historical replay**. Run it from `orbit-lab/` with a fresh output directory. Click **Choose witness…** to open the resulting `witness.json`. These files contain source and outcomes and belong outside the blind observer panels.
 
 To print a fixed report without controls, run these cells in the example notebook. The first trace that misses the original deadline is selected by default. A second argument selects a one-based index in `r["Traces"]`, ordered by seed with the parent first.
@@ -188,7 +188,9 @@ The last line gives 1,447. Tick zero occupies position one. Each entry in `r["Tr
 
 **What the reader checks.** It trusts the bundled [M05 history](historical.json) for the original rules, edit and 32-tick minima. It recomputes the 64- and 1,000-tick searches beginning at the preceding first miss. Every earlier seed has already passed. It independently reconstructs each trajectory, including the steps omitted between checkpoints, and compares ticks, decimal and binary digits, first events and periods. Only the bundled arithmetic trees are used. File text and replay commands never run as code.
 
-The reader compares supplied growth arguments with the trusted local [witness examples](witnesses/) and their M05 sources. It does not establish the unbounded claims independently. Use the [Python verifier](../WITNESSES.md) for a canonical comparison of all fields including proof text, checks on the original inputs and the 3729 bit conditions.
+The Wolfram reader compares growth arguments with the trusted local [examples](witnesses/) and M05 citations. It also recognizes the exact text of the earlier 3533 argument. The chart displays the evidence level in the file. It does not run Python or establish the unbounded claims independently.
+
+For an independent check from an exported directory, run `python3 -I check_witness.py witness.json`. For a strict comparison with the current generator, including the original inputs and proof text, run `python3 -B -m orbitlab explain --verify FILE` from `orbit-lab/` with the path to the record. The [witness guide](../WITNESSES.md) explains the scope of each check.
 
 ## Use the package in another notebook
 

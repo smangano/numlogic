@@ -99,7 +99,8 @@ def markdown(document: dict) -> str:
         ])
         proof = trace["proof"]
         if proof and proof.get("source"):
-            title = "Checked doubling conditions" if proof["checker"] else "Written argument"
+            title = {"checked_doubling": "Checked doubling conditions",
+                     "checked_blocks": "Checked growing block"}.get(proof["kind"], "Written argument")
             lines.extend(["", f"#### [{title}]({proof['source']})", ""])
             if proof["checker"]:
                 lines.extend([f"Python checks the hypotheses with `{proof['checker']}`.", ""])
@@ -107,7 +108,12 @@ def markdown(document: dict) -> str:
             lines.append("")
             lines.extend(f"{i}. {step}" for i, step in enumerate(proof["argument"], 1))
     lines.extend([
-        "", "## Replay", "", "From `orbit-lab/`, use a fresh output directory.", "",
+        "", "## Check the mathematics", "",
+        "In the exported directory, use a trusted copy of the included Python checker. "
+        "It checks the edit, deadlines, traces and any growth certificate directly from the rules. "
+        "It does not authenticate the historical identity or verify the prose.", "",
+        "~~~sh", "python3 -I check_witness.py witness.json", "~~~", "",
+        "## Replay", "", "For an exact historical comparison, use a fresh directory from `orbit-lab/`.", "",
         "~~~sh", "mkdir -p runs", f"{document['replay']} --output runs/{number}",
         f"python3 -B -m orbitlab explain --verify runs/{number}/witness.json", "~~~", "",
     ])

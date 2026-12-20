@@ -79,7 +79,7 @@ class WitnessTests(unittest.TestCase):
     def test_growth_sources_are_optional_and_bound_to_the_observed_side(self):
         for number, seed, ticks, kind, checker in [
             (3729, 504, 3992, "checked_doubling", "orbitlab.historical_evidence.certifies_3729_doubling"),
-            (3533, 1225, 998, "written_blocks", None),
+            (3533, 1225, 998, "checked_blocks", "orbitlab.historical_evidence.certifies_3533_blocks"),
         ]:
             with self.subTest(number=number):
                 doc = explain(number)
@@ -127,9 +127,10 @@ class WitnessTests(unittest.TestCase):
         trace = explain(488)["traces"][1]
         self.assertEqual(trace["stop_reason"], "bit_limit")
         self.assertIsNone(trace["proof"])
-        with patch("orbitlab.historical_evidence.certifies_3729_doubling", return_value=False):
-            unchecked = explain(3729)["traces"][1]
-        self.assertEqual(unchecked, explain(3729, include_proof=False)["traces"][1])
+        for n, name in [(3729, "certifies_3729_doubling"), (3533, "certifies_3533_blocks")]:
+            with patch("orbitlab.historical_evidence." + name, return_value=False):
+                unchecked = explain(n)["traces"][1]
+            self.assertEqual(unchecked, explain(n, include_proof=False)["traces"][1])
 
     def test_reject_invalid_inputs(self):
         with self.assertRaises(ValueError):

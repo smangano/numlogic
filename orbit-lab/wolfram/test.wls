@@ -219,11 +219,27 @@ check[witnessRun[5638, 1]["Trace"]["States"] === Take[ruleStates[5], 87] &&
 check[witnessRun[3729, 2]["Trace"]["States"] === Table[504 2^t, {t, 0, 3992}] &&
   witnessRun[3533, 2]["Trace"]["States"] === NestList[OrbitLab`Private`examples[[6, 4]], 1225, 998] &&
   witnessRun[3729, 2]["Proof"]["kind"] === "checked_doubling" &&
-  witnessRun[3533, 2]["Proof"]["kind"] === "written_blocks" &&
+  Lookup[witnessRun[3533, 2]["Proof"], {"kind", "checker"}] ===
+    {"checked_blocks", "orbitlab.historical_evidence.certifies_3533_blocks"} &&
+  !FreeQ[OrbitWitnessView[cases[3533]], "Growing block with checked bit conditions"] &&
   AllTrue[{3729, 3533}, !FreeQ[OrbitWitnessView[cases[#]], witnessRun[#, 2]["Proof"]["source"]] &],
   "Reconstruct 4,001-bit and 4,003-bit states and distinguish the two growth arguments"];
 rawWitness[n_] := Import[OrbitLab`Private`witnessPath[n], "RawJSON"];
 rejectWitness[data_, change_] := FailureQ[OrbitLab`Private`decodeWitness[ReplacePart[data, change]]];
+blockFile = rawWitness[3533];
+oldBlockFile = ReplacePart[blockFile, {Key["traces"], 2, Key["proof"]} -> OrbitLab`Private`written3533];
+oldBlock = OrbitLab`Private`decodeWitness[oldBlockFile];
+check[oldBlock["Traces"][[2]]["Proof"]["checker"] === Null &&
+    oldBlock["Traces"][[2]]["Trace"] === witnessRun[3533, 2]["Trace"] &&
+    !FreeQ[OrbitWitnessView[oldBlock], "Written growing-block argument"] &&
+    FreeQ[OrbitWitnessView[oldBlock], "Growing block with checked bit conditions"],
+  "Read the original 3533 hand argument without upgrading its evidence"];
+check[AllTrue[{oldBlockFile, blockFile}, Function[file,
+      rejectWitness[file, {Key["traces"], 2, Key["proof"], Key["argument"], 1} -> "unverified"] &&
+      rejectWitness[file, {Key["traces"], 2, Key["proof"], Key["source"]} -> "unverified"]]] &&
+    rejectWitness[oldBlockFile, {Key["traces"], 2, Key["proof"], Key["kind"]} -> "checked_blocks"] &&
+    rejectWitness[blockFile, {Key["traces"], 2, Key["proof"], Key["checker"]} -> Null],
+  "Reject altered sources, arguments and checker labels in both 3533 records"];
 cycleFile = rawWitness[15043];
 check[AllTrue[{
     {Key["traces"], 1, Key["cycle"], Key["period"]} -> 7,
@@ -233,13 +249,13 @@ check[AllTrue[{
     {Key["pair"], Key["edit"], Key["before"]} -> 4,
     {Key["sweeps"], 3, Key["parent"]} -> Null}, rejectWitness[cycleFile, #] &],
   "Reject a wrong period, reversed bits, changed transition, wrong tick, edit or sweep"];
-growthFile = rawWitness[3729];
-withoutProof = OrbitLab`Private`decodeWitness[ReplacePart[growthFile, {
-  {Key["replay"]} -> growthFile["replay"] <> " --no-proof", {Key["traces"], 2, Key["proof"]} -> Null}]];
-check[withoutProof["Traces"][[2]] === ReplacePart[witnessRun[3729, 2], Key["Proof"] -> Null] &&
-  FreeQ[OrbitWitnessView[withoutProof], _Hyperlink] &&
-  rejectWitness[growthFile, {Key["traces"], 2, Key["proof"], Key["source"]} -> "unverified"] &&
-  rejectWitness[growthFile, {Key["traces"], 2, Key["states"], -1, Key["value"]} -> "1"],
+check[AllTrue[{3729, 3533}, Function[n, Module[{file = rawWitness[n], withoutProof},
+    withoutProof = OrbitLab`Private`decodeWitness[ReplacePart[file, {
+      {Key["replay"]} -> file["replay"] <> " --no-proof", {Key["traces"], 2, Key["proof"]} -> Null}]];
+    withoutProof["Traces"][[2]] === ReplacePart[witnessRun[n, 2], Key["Proof"] -> Null] &&
+    FreeQ[OrbitWitnessView[withoutProof], _Hyperlink] &&
+    rejectWitness[file, {Key["traces"], 2, Key["proof"], Key["source"]} -> "unverified"] &&
+    rejectWitness[file, {Key["traces"], 2, Key["states"], -1, Key["value"]} -> "1"]]]],
   "Withholding the argument keeps the observed cutoff. A changed source or wide state fails."];
 If[MemberQ[args, "--witnesses"],
   allDir = args[[First[FirstPosition[args, "--witnesses"]] + 1]];

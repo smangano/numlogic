@@ -6,7 +6,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 from orbitlab import Descent, Rule, analyze, compare, describe_pair, replay_edit
-from orbitlab.historical_evidence import certifies_3729_doubling, follow_up
+from orbitlab.check_witness import _span
+from orbitlab.historical_evidence import certifies_3533_blocks, certifies_3729_doubling, follow_up
 
 
 def member(pair, side="A"):
@@ -115,6 +116,35 @@ class ControlTests(unittest.TestCase):
         states = rule.trace(1008, 86)
         self.assertTrue(all(n >= 1008 for n in states[1:86]))
         self.assertEqual(states[85:], [2286984185774087, 0])
+
+    def test_3533_certificate_binds_tree_seed_and_locality(self):
+        rule = member(3533)
+        expr = rule.to_dict()["expr"]
+        self.assertTrue(certifies_3533_blocks(rule, 1225))
+        self.assertFalse(certifies_3533_blocks(rule, 19705))
+        self.assertFalse(certifies_3533_blocks(member(3533, "B"), 1225))
+        self.assertEqual(_span(expr[1]), (4, 7, 3))
+        with self.assertRaises(ValueError):
+            _span(member(3533, "B").to_dict()["expr"][1])  # addition can propagate carries
+        expr[1][1][2][2] = 6
+        self.assertFalse(certifies_3533_blocks(Rule("changed shift", expr), 1225))
+
+    def test_3533_window_and_translated_high_bits(self):
+        step = member(3533).step
+
+        def pattern(m):
+            return int("10011001" + "1" * m + "001", 2)
+
+        for m in (0, 4, *range(8, 13)):
+            self.assertEqual(step(pattern(m)), pattern(m + 4))
+        # Short intermediate lengths need not work. They are never visited.
+        self.assertNotEqual(step(pattern(1)), pattern(5))
+        for extra in (1, 3, 4, 97):
+            new = step(pattern(12 + extra))
+            base = step(pattern(12))
+            self.assertEqual(new & 127, base & 127)
+            self.assertEqual((new >> 7) & ((1 << extra) - 1), (1 << extra) - 1)
+            self.assertEqual(new >> (7 + extra), base >> 7)
 
     def test_3533_growing_block(self):
         rule = member(3533)

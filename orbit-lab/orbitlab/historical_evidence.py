@@ -2,54 +2,36 @@
 
 from collections import Counter
 
+from . import check_witness
 from .analysis import analyze
 from .comparison import compare
 from .historical_sample import DEADLINE, LARGE, SMALL, SPECIAL
 from .historical_sweep import first_miss, misses
-from .manifest import digest
 from .rules import Rule, _tree
 
 
 HORIZON, CAP = 20000, 4000
-# Match the exact unsimplified failing tree AND the seed covered by the text.
-# A cap breach on another start does not extend a written argument to it.
-_ARGUMENTS = {
-    3533: (1225, "f1692a6fc6fe47c1af3bf0f4c973369857a75493739d40123385035da7d38d13",
-           "c60230b0a42a4014b962eb398403c6b6c2c10977/MESSAGE_BOARD.md#L8501"),
-    3729: (504, "0b5419e7cb80e75855796301e6284735f41535f922a634ec8ff425d94f64f9d9",
-           "6b37b99287f30cd15d7322a6bf8097c74a5f2fd3/notes/orbit-feedback-design.md#why-504-doubles-forever"),
-}
 
 
 def certifies_3729_doubling(rule: Rule, seed: int) -> bool:
-    """Check the bit supports in the written 3729 argument for every k >= 0.
+    """Check the exact tree, low zeros, disjoint blocks and coverage of 2x."""
+    return check_witness.certifies_3729_doubling(rule.to_dict()["expr"], seed)
 
-    At x = seed << k the left XOR is 2*x. If the seed's low three bits
-    are clear, adding 7 to x just sets those bits. The other two blocks,
-    x and x << 6, move together. Their disjointness and coverage of 2*x
-    at k = 0 are therefore preserved under every common left shift.
-    The AND returns 2*x = seed << (k+1), closing the induction.
-    """
-    if rule.expr != ("and", ("xor", ("add", "x", "x"), ("xor", "x", "x")),
-                     ("xor", ("shl", "x", 6), ("add", "x", 7))):
-        return False
-    if type(seed) is not int or seed <= 0 or seed & 7:
-        return False
-    shifted = seed << 6
-    target = seed << 1
-    return (seed & shifted) == 0 and (target & (seed | shifted)) == target
+
+def certifies_3533_blocks(rule: Rule, seed: int) -> bool:
+    """Check the exact tree, the two initial steps and the stable bit window."""
+    return check_witness.certifies_3533_blocks(rule.to_dict()["expr"], seed)
 
 
 def growth_argument(number, rule, seed):
     """Return a source only for the original tree and the cited start."""
-    if number not in _ARGUMENTS:
+    if number not in check_witness.SOURCES:
         return None
-    start, fingerprint, path = _ARGUMENTS[number]
-    if seed != start or digest(rule.to_dict()["expr"]) != fingerprint:
+    start, source = check_witness.SOURCES[number]
+    checker = {3533: certifies_3533_blocks, 3729: certifies_3729_doubling}[number]
+    if seed != start or not checker(rule, seed):
         return None
-    if number == 3729 and not certifies_3729_doubling(rule, seed):
-        return None
-    return {"seed": seed, "source": "https://github.com/smangano/numlogic/blob/" + path}
+    return {"seed": seed, "source": source}
 
 
 def _description(run):

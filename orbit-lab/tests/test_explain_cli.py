@@ -39,6 +39,19 @@ class WitnessExportTests(unittest.TestCase):
                     self.assertEqual(check.returncode, 0, check.stderr)
                     self.assertEqual(json.loads(check.stdout), {"verified": True, "number": number})
 
+    def test_check_accepts_changed_prose_but_strict_replay_requires_exact_record(self):
+        with TemporaryDirectory() as tmp:
+            file = Path(tmp) / "other version.json"
+            doc = explain(3533)
+            doc["traces"][1]["proof"]["argument"] = ["Different wording"]
+            file.write_text(json.dumps(doc), encoding="utf-8")
+            check = command("--check", file)
+            self.assertEqual(check.returncode, 0, check.stderr)
+            self.assertEqual(json.loads(check.stdout)["growth_checks"], ["checked_blocks"])
+            for extra in (("--verify", file), ("--check", file, "--no-proof"),
+                          ("--verify", file, "--check", file)):
+                self.assertEqual(command(*extra).returncode, 2)
+
     def test_markdown_explains_individual_events_and_sweep(self):
         result = command("--pair", "15043")
         self.assertEqual(result.returncode, 0, result.stderr)

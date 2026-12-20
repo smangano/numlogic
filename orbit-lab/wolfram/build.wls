@@ -56,7 +56,7 @@ cells = {
   Cell["Click Open witness for pair 15043. Compare the first and last rows. From 187735 at tick 7 the rule returns to 1466, the initial seed. The eight distinct states fix the period. Choose witness opens a witness.json file from the Python driver.", "Text"],
   live["OrbitWitnessViewer[]", OrbitWitnessViewer[]],
   Cell["Choose 16813, click Open witness and compare the two traces for rule A. The first seed descends at tick 33. A different seed still misses the 64-tick deadline. The sweep table covers every start from 2 through 4095.", "Item"],
-  Cell["Try 3729 and 3533. Both cross the bit limit. Read the separate growth arguments beneath the charts and compare the checked bit conditions for 3729 with the written induction for 3533.", "Item"],
+  Cell["Try 3729 and 3533. Both cross the bit limit. Read the separate growth arguments beneath the charts. Python checks that the first pattern doubles at every step and that the second gains four ones. An older 3533 record can show the original written argument.", "Item"],
   Cell["The following cells produce a fixed report without any controls. For a different trace give OrbitWitnessView a second argument, starting at 1.", "Text"],
   input["witness = ImportOrbitWitness[FileNameJoin[{NotebookDirectory[], \"witnesses\", \"5638.json\"}]];"],
   input["OrbitWitnessView[witness]"],

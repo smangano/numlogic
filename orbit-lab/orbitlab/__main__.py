@@ -7,7 +7,7 @@ import sys
 from contextlib import nullcontext, suppress
 from decimal import Decimal
 from pathlib import Path
-from shutil import copyfileobj
+from shutil import copyfile, copyfileobj
 from tempfile import TemporaryDirectory, TemporaryFile
 
 from .analysis import DEFAULT_MAX_BITS, analyze
@@ -72,9 +72,10 @@ def _run_commands(commands):
                                   help="explain an M05 witness or verify an exported record")
     case = explain.add_mutually_exclusive_group(required=True)
     case.add_argument("--pair", type=_counter, metavar="N", help="one of the 82 retained M05 pair numbers")
-    case.add_argument("--verify", type=Path, metavar="FILE", help="replay a witness JSON document")
+    case.add_argument("--check", type=Path, metavar="FILE", help="check mathematical claims from the supplied rules")
+    case.add_argument("--verify", type=Path, metavar="FILE", help="require exact replay from the pinned M05 data")
     explain.add_argument("--no-proof", action="store_true", help="omit growth arguments from the report")
-    explain.add_argument("--output", type=Path, help="new directory for report.md and witness.json "
+    explain.add_argument("--output", type=Path, help="new directory for report.md, witness.json and check_witness.py "
                          "(default: print Markdown)")
     observe = commands.add_parser("observe", allow_abbrev=False,
                                   help="measure blind and source-visible policies on the M05 development pool")
@@ -174,16 +175,23 @@ def _historical(args):
 
 
 def _explain(args):
-    from .explanations import explain, verify
+    from . import check_witness
+
+    if args.check is not None or args.verify is not None:
+        if args.no_proof or args.output is not None:
+            raise ValueError("--no-proof and --output require --pair")
+        record = read_json((args.check or args.verify).read_text(encoding="utf-8"))
+        if args.check is not None:
+            print(exact_json(check_witness.check(record)))
+        else:
+            from .explanations import verify
+
+            verify(record)
+            print(exact_json({"verified": True, "number": record["number"]}))
+        return
+    from .explanations import explain
     from .witness_markdown import markdown
 
-    if args.verify is not None:
-        if args.no_proof or args.output is not None:
-            raise ValueError("--verify cannot be combined with --no-proof or --output")
-        record = read_json(args.verify.read_text(encoding="utf-8"))
-        verify(record)
-        print(exact_json({"verified": True, "number": record["number"]}))
-        return
     output = args.output
     if output is not None and (output.exists() or output.is_symlink() or not output.parent.is_dir()):
         raise ValueError("use a new output directory in an existing parent directory")
@@ -198,6 +206,7 @@ def _explain(args):
         data = json.dumps(record, indent=2, ensure_ascii=False)
         (directory / "witness.json").write_text(data + "\n", encoding="utf-8")
         (directory / "report.md").write_text(report, encoding="utf-8")
+        copyfile(check_witness.__file__, directory / "check_witness.py")
         directory.rename(output)
 
 
