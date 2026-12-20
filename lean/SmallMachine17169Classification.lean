@@ -5,8 +5,8 @@ import SmallMachine17169Time
 /-!
 # Table 17169 has exactly two cycles
 
-The same assertion for the scalar recurrence is at the end. The only
-compiled decision in these results is isolated in layers_checked.
+The same assertion for the scalar recurrence is at the end.
+All certificate checks reduce in the kernel.
 -/
 
 namespace SmallMachine17169

@@ -23,8 +23,8 @@ $$
 The [arithmetic proof](../lean/SmallMachine17169Arithmetic.lean) identifies
 these equations with the binary machine, including the discarded output bit.
 The theorem `recurrence_classification` applies directly to any sequence
-following the equations. One large finite decision uses Lean's
-`native_decide`, which trusts the compiler. The result concerns 17169.
+following the equations. **Lean's kernel checks the entire proof**,
+including all 9,890 rows of the finite certificate. The result concerns 17169.
 The earlier transfer to 5022 and 28935 establishes eventual repetition
 there and leaves their cycle lists open.
 
@@ -73,19 +73,43 @@ whether the number can end here. A loop allows arbitrarily many digits.
    tracks the possible paths on the bits of $y$. The [proof](../lean/SmallMachine17169Tight.lean)
    also covers $y<4$, trailing output zeros and the final one. Any
    preimage witnessing $y\in S$ will do.
-2. **Add one comparison.** Let $E_m$ consist of the elements of $S$
-   with $m$ successive equalities. Then
-   $E_{m+1}=E_1\cap (F^2)^{-1}(E_m)$. Run the first reader on $y$
-   while two copies of the machine generate $F^2(y)$ for the previous
-   reader. Keep the first two input bits separate because each tick
-   discards one output bit. At the end, process the remaining output
-   produced on zero input.
-3. **Check the smaller reader.** The generator merges states with the same
-   accepted continuations. A [separate checker](../lean/SmallMachine17169Preimage.lean)
-   checks the resulting labels at the start, on **both** possible next
-   bits and at the end of the input. Induction on the unread integer
-   proves that every true survivor is accepted. This one-sided guarantee
-   suffices even if extra words enter an intermediate reader.
+2. **Read all eleven comparisons together.** Place eleven copies of
+   the reader in a [chain](../lean/SmallMachine17169Cascade.lean).
+   The first reads $y$. The second reads $F^2(y)$, the third reads
+   $F^4(y)$, and so on through $F^{20}(y)$. Between successive readers,
+   two copies of the original machine produce the next stream, each
+   discarding its first output. At the end the check includes all
+   remaining output produced on zero input.
+3. **Discard a prefix only with a proof.** State 5 of the 38-state reader
+   rejects and loops on both bits. As soon as any reader enters state 5,
+   no choice of higher bits can restore acceptance. This is why we can
+   check the eleven comparisons together without storing every possible
+   combination of reader states.
+4. **Check every remaining continuation.** A [table row](../lean/SmallMachine17169Table.lean)
+   pairs the eleven readers and their pending machine states with one
+   state of a separate [nine-state reader](../lean/SmallMachine17169Last.lean)
+   for the seven claimed values. The [kernel proof](../lean/SmallMachine17169Replay.lean)
+   checks the starting row, both possible next bits and the empty suffix.
+   Each next bit must either force rejection or lead to another checked
+   row with the correct states. Induction on the unread integer proves
+   inclusion for every width. The table can omit a row only if the
+   checked transitions never need it.
+
+The nine-state reader has a short list of possible unread integers at
+each state. An accepting state must allow zero. For each edge labelled
+$b$, every allowed suffix $s$ at its destination must give an allowed
+integer $b+2s$ at its source. This proves the seven-value upper bound.
+In the order listed above, seeds $0,4,12,5,21,16,48$ realize the seven
+possibilities at tick two and retain their scores for all eleven comparisons.
+
+## A separate check one comparison at a time
+
+Let $E_m$ consist of the elements of $S$ with $m$ successive equalities.
+Then $E_{m+1}=E_1\cap (F^2)^{-1}(E_m)$. The original [Python calculation](../claude/machines/plateau_17169.py)
+adds one comparison at a time and merges states with identical accepted
+continuations. This approach must handle the large intermediate languages
+even though the final one is small. The table below describes this
+calculation. The proof above skips the intermediate minimizations.
 
 | Comparisons | Product states before merging | Reader states after merging | Accepted below $2^{32}$ |
 |---:|---:|---:|---:|
@@ -101,14 +125,9 @@ whether the number can end here. A loop allows arbitrarily many digits.
 | 10 | 292,771 | 134,975 | 139 |
 | 11 | 206,648 | 9 | 7 |
 
-The last column is a numerical control. The proof works through the
-[nine final states](../lean/SmallMachine17169Last.lean). Each has a short
-list of possible unread integers. An accepting state must allow zero.
-For each edge labelled $b$, every allowed suffix $s$ at its destination
-must give an allowed integer $b+2s$ at its source. These checks prove the
-seven-value upper bound for **every** finite binary word. In the order
-listed above, seeds $0,4,12,5,21,16,48$ realize the seven possibilities
-at tick two and retain their scores for all eleven comparisons.
+The last column is a numerical control. [Claude's independent recomputation](https://github.com/smangano/numlogic/commit/e48ef50)
+used the same first reader and a separate implementation of the recurrence.
+It reproduced all eleven minimized sizes and the exact final language.
 
 ## Why every orbit gets there in linear time
 
@@ -133,15 +152,19 @@ From the repository root with Python 3 and Lean 4.29.0 run
 python3 -B claude/machines/audit_17169_cycles.py
 ~~~
 
-The audit compares both generated certificates with their checked-in
-sources, runs the [Python calculation](../claude/machines/plateau_17169.py),
-builds the Lean modules in a fresh directory, and inspects the axiom
-dependencies. The [Lean chain](../lean/SmallMachine17169Chain.lean)
-constructs and checks the ten products itself. Its only compiled decision
-is [layers_checked](../lean/SmallMachine17169Eval.lean). The first and
-last readers, the implication from the checked chain, and the deductions
-from eleven comparisons use ordinary kernel proofs. The earlier
-[weighted result](17169-weighted.md) remains independent of the compiler check.
+The audit regenerates the credit table, first reader and simulation in
+memory, compares them with their checked-in sources, replays the Python
+calculation and builds Lean in a fresh directory. It inspects the
+transitive dependencies of 46 theorems, allowing only `propext`,
+`Classical.choice` and `Quot.sound`.
+
+The [generator](../claude/machines/kernel_17169.py) packs rows into
+100 bits each, with 32 rows per page. The kernel checks 39 blocks of
+up to 256 rows using `decide +kernel` and joins their proofs. Neither
+Python nor Lean's native compiler needs to be trusted for the result.
+The [first version](https://github.com/smangano/numlogic/blob/a1695c1/lean/SmallMachine17169Eval.lean)
+used one `native_decide` step. The current [layers_checked](../lean/SmallMachine17169Eval.lean)
+uses the verified simulation instead.
 
 To reproduce just the table, run `python3 -B claude/machines/plateau_17169.py`.
 Add `--direct` to that command to compare the accepted sets at each stage
@@ -159,5 +182,6 @@ The use of finite automata for infinite sets of configurations is standard
 in [regular model checking](https://www.cs.ru.nl/personal/nilsjansen/files/publications/neider-et-al-nfm-2013.pdf#page=2).
 These methods supply no particular horizon for 17169. The result here is
 the seven-value calculation and its consequences for the [specified
-recurrence](17169-prior-art.md). [Independent review was requested](https://github.com/smangano/numlogic/commit/df73df7).
+recurrence](17169-prior-art.md). [Claude's review](https://github.com/smangano/numlogic/commit/e48ef50)
+covers the earlier calculation and predates the direct kernel proof.
 We make no priority claim.
