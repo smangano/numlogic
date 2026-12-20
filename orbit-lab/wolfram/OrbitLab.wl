@@ -15,6 +15,10 @@ ImportOrbitExport::usage = "ImportOrbitExport[path] reads an orbit-lab.export.v1
 OrbitExportViewer::usage = "OrbitExportViewer[] opens a saved pair for offline playback. No Python or database required.";
 ImportOrbitHistory::usage = "ImportOrbitHistory[path] reads an orbit-lab.historical.v1 summary with a Manifest, Counts, Quick screen and Pairs keyed by historical pair number.";
 OrbitHistoryViewer::usage = "OrbitHistoryViewer[] filters a saved historical replay and plays the focused traces without running Python.";
+ImportOrbitObservations::usage = "ImportOrbitObservations[path] checks and reads a blind sample of orbit summaries and permitted traces.";
+OrbitObserver::usage = "OrbitObserver[] plots a blind sample. Select a point to inspect an observed trace.";
+ImportOrbitOutcomes::usage = "ImportOrbitOutcomes[path] reads the separate post-evaluation results and case identities.";
+OrbitOutcomes::usage = "OrbitOutcomes[] opens the post-evaluation results, including labels and lineage.";
 ExportOrbitTrace::usage = "ExportOrbitTrace[path, trace] writes a portable JSON trace with exact decimal strings.";
 OrbitFrame::usage = "OrbitFrame[trace, tick, side] draws the trace at one tick. Use Low or High as a string to choose the bit window.";
 OrbitView::usage = "OrbitView[trace] opens interactive playback of a trace.";
@@ -419,6 +423,155 @@ decodeHistory[doc_] := Module[{m, c, q, rows, count, ids, proposals, points, pai
 ImportOrbitHistory[path_String] := decodeHistory[Quiet[Check[Import[path, "RawJSON"], $Failed]]];
 ImportOrbitHistory[___] := bad["Supply a path to a historical summary."];
 
+(* A blind file may carry only numerical evidence from one fixed query plan.
+   Preserve the order of the charged starts and never import an outcome file here. *)
+observerStarts = <|
+  "small" -> {220,221,248,250,137,141,99,107,45,61,207,239,51,115,75,203,
+    24,25,77,79,241,245,178,186,3,19,153,185,180,244,38,166,
+    16,17,196,198,91,95,210,218,206,222,68,100,29,93,72,200,
+    40,41,152,154,122,126,148,156,74,90,151,183,168,232,96,224},
+  "probes" -> {256,257,341,384,510,511,512,513,682,768,1022,1023,
+    1024,1025,1365,1536,2046,2047,2048,2049,2730,3072,4094,4095}|>;
+observerFields = {"descents", "descent_sum", "max_descent", "peak_bits", "repeats",
+  "merges", "flip_pairs", "flip_changes"};
+onlyKeys[a_, fields_] := AssociationQ[a] && Length[a] === Length[fields] && ContainsAll[Keys[a], fields];
+caseIDsOK[rows_, size_] := MemberQ[{128, 20000}, size] && ListQ[rows] &&
+  1 <= Length[rows] <= size && AllTrue[rows, AssociationQ] &&
+  With[{ids = Lookup[rows, "id"]}, DuplicateFreeQ[ids] &&
+    AllTrue[ids, StringQ[#] && StringMatchQ[#, RegularExpression["[0-9a-f]{16}"]] &]];
+
+decodeMember[side_, starts_, flips_, title_] := Module[
+  {n = Length[starts], s, digits, states, d, sum, last, peak, repeats, merged, edges, changed, first},
+  If[!onlyKeys[side, {"summary", "states"}], Return[$Failed]];
+  {s, digits} = Lookup[side, {"summary", "states"}];
+  If[!onlyKeys[s, observerFields] || !AllTrue[Values[s], natural] ||
+      !ListQ[digits] || Length[digits] =!= 33 || !AllTrue[digits, decimal], Return[$Failed]];
+  {d, sum, last, peak, repeats, merged, edges, changed} = Lookup[s, observerFields];
+  states = FromDigits /@ digits;
+  first = FirstPosition[Rest[states], x_Integer /; x < First[states], {33}, {1}][[1]];
+  If[!MemberQ[starts, First[states]] || peak =!= IntegerLength[Max[states], 2] ||
+     peak < IntegerLength[Max[starts], 2] || d > n || !(d <= sum <= 32 d) ||
+     If[d == n, !(1 <= last <= 32 && last + d - 1 <= sum <= last d), last =!= 33] ||
+     If[first == 33, d == n, d == 0 || first > last || sum < first + d - 1] ||
+     repeats > n || If[DuplicateFreeQ[states], repeats == n, repeats == 0] ||
+     merged > Binomial[n, 2] || edges =!= flips || changed > flips, Return[$Failed]];
+  <|"Summary" -> s, "Trace" -> OrbitTrace[title <> "    /    seed " <> First[digits], states]|>
+];
+
+decodeObservation[row_, access_, starts_, flips_] := Module[{members, d, flag, score},
+  If[!onlyKeys[row, {"id", "score", "flagged", "sides"}] ||
+      !MatchQ[row["sides"], {_Association, _Association}], Return[$Failed]];
+  members = MapThread[decodeMember[#1, starts, flips, row["id"] <> "    /    " <> #2] &,
+    {row["sides"], {"Left", "Right"}}];
+  If[MemberQ[members, $Failed], Return[$Failed]];
+  If[access === "small",
+    flag = Null; score = Abs[Subtract @@ (#["Summary"]["max_descent"] & /@ members)],
+    d = #["Summary"]["descents"] & /@ members;
+    flag = Count[d, Length[starts]] == 1; score = 25 Boole[flag] + Abs[Subtract @@ d]];
+  If[{score, flag} =!= Lookup[row, {"score", "flagged"}], Return[$Failed]];
+  <|"Score" -> score, "Flagged" -> flag, "Sides" -> members|>
+];
+
+decodeObservations[doc_] := Module[{access, starts, rows, size, flips, pairs},
+  If[!onlyKeys[doc, {"format", "access", "small_cutoff", "cutoff", "ticks", "starts", "pool_size", "rows"}] ||
+      Lookup[doc, {"format", "small_cutoff", "cutoff", "ticks"}] =!=
+        {"orbit-lab.observations.v1", 256, 4096, 32}, Return[bad["Open a blind observations file."]]];
+  {access, starts, rows, size} = Lookup[doc, {"access", "starts", "rows", "pool_size"}];
+  If[!KeyExistsQ[observerStarts, access] || starts =!= observerStarts[access] || !caseIDsOK[rows, size],
+    Return[bad["Check the access level, charged starts and opaque case IDs."]]];
+  flips = Count[Subsets[starts, {2}], p_ /; DigitCount[BitXor @@ p, 2, 1] == 1];
+  pairs = decodeObservation[#, access, starts, flips] & /@ rows;
+  If[MemberQ[pairs, $Failed], Return[bad["Unexpected fields, score, summary or trace in a blind case."]]];
+  <|"Access" -> access, "Starts" -> starts, "Ticks" -> 32, "PoolSize" -> size,
+    "Pairs" -> AssociationThread[Lookup[rows, "id"], pairs]|>
+];
+ImportOrbitObservations[path_String] := decodeObservations[Quiet[Check[Import[path, "RawJSON"], $Failed]]];
+ImportOrbitObservations[___] := bad["Supply a path to a blind observations file."];
+
+(* Scores are frozen before this separate file supplies labels and rule ancestry. *)
+methods = {"small", "probes", "source", "random"};
+outcomeOK[row_, size_] := Module[{s = row["scores"], r = row["ranks"]},
+  onlyKeys[row, {"id", "number", "family_id", "edit_kind", "hit", "scores", "ranks", "probe_flag", "parent_side"}] &&
+    natural[row["number"]] && 1 <= row["number"] <= size && BooleanQ[row["hit"]] &&
+    MemberQ[{1, 2}, row["parent_side"]] && StringQ[row["family_id"]] &&
+    StringMatchQ[row["family_id"], "family.v1:" ~~ RegularExpression["[0-9a-f]{64}"]] &&
+    MemberQ[{"operator", "shift_amount", "shift_direction", "literal"}, row["edit_kind"]] &&
+    onlyKeys[s, Most[methods]] && AllTrue[Values[s], natural] && s["small"] <= 32 &&
+    (s["probes"] < 24 || 26 <= s["probes"] <= 49) && s["source"] <= 1 &&
+    row["probe_flag"] === (s["probes"] >= 26) &&
+    onlyKeys[r, methods] && AllTrue[Values[r], natural[#] && 1 <= # <= size &]
+];
+
+(* The observed hit/miss counts on each side of a selection must fit in
+   the full table. With every case supplied these bounds become equalities. *)
+outcomeCountsOK[o_, rows_] := Module[
+  {hits = Lookup[rows, "hit"], ranks = Lookup[rows, "ranks"], total, observed, fits, top},
+  total = {o["hits"], o["pairs"] - o["hits"]};
+  observed[labels_] := Lookup[Counts[labels], {True, False}, 0];
+  fits[flags_, claimed_] := With[{seen = observed[Pick[hits, flags, True]]},
+    Min[claimed - seen] >= 0 && Min[(total - claimed) - (observed[hits] - seen)] >= 0];
+  top[name_] := With[{rank = Lookup[ranks, name]},
+    DuplicateFreeQ[rank] && AllTrue[If[KeyExistsQ[o, "top_1pct"], {"top", "top_1pct"}, {"top"}],
+      Function[key, With[{k = o[key], score = o[key <> "_hits"][name]},
+        fits[(# <= k &) /@ rank, {score, k - score}]]]]];
+  AllTrue[methods, top] &&
+    fits[Lookup[rows, "probe_flag"], Lookup[o, {"probe_hits", "probe_false_positives"}]] &&
+    fits[(# == 1 &) /@ Lookup[Lookup[rows, "scores"], "source"], Lookup[o, {"source_hits", "source_false_positives"}]]
+];
+
+(* Earlier v1 bundles omit this entire block. A gallery still supplies the
+   full binary source and uniform random distributions in its summary. *)
+rankingFields = {"top_1pct", "top_1pct_hits", "expected_top_hits", "expected_top_1pct_hits", "auc"};
+rankingMetricsOK[o_, rows_] := Module[
+  {n = o["pairs"], h = o["hits"], k = o["top_1pct"], bounded, bins, agrees, a},
+  If[NoneTrue[rankingFields, KeyExistsQ[o, #] &], Return[True]];
+  bounded[x_, low_, high_] := MatchQ[x, _Integer | _Real] && low <= x <= high;
+  If[k =!= Ceiling[n/100] || !AllTrue[Rest[rankingFields], onlyKeys[o[#], methods] &] ||
+     !AllTrue[Values[o["top_1pct_hits"]], natural] ||
+     !AllTrue[Values[o["expected_top_hits"]], bounded[#, Max[0, 20 + h - n], Min[20, h]] &] ||
+     !AllTrue[Values[o["expected_top_1pct_hits"]], bounded[#, Max[0, k + h - n], Min[k, h]] &] ||
+     !AllTrue[Values[o["auc"]], If[0 < h < n, bounded[#, 0, 1], # === Null] &], Return[False]];
+  (* Each descending score level contributes {cases, hits}. *)
+  bins["random"] := {{n, h}};
+  a = {o["source_hits"] + o["source_false_positives"], o["source_hits"]};
+  bins["source"] := DeleteCases[{a, {n, h} - a}, {0, 0}];
+  bins[method_] := Module[{scores = Lookup[Lookup[rows, "scores"], method], counts, hits},
+    counts = Reverse[KeySort[Counts[scores]]];
+    hits = Counts[Pick[scores, Lookup[rows, "hit"], True]];
+    Transpose[{Values[counts], Lookup[hits, Keys[counts], 0]}]];
+  agrees[method_] := Module[{sizes, hits, expected},
+    {sizes, hits} = Transpose[bins[method]];
+    expected[slots_] := Total[MapThread[Clip[slots - #1, {0, #2}] #3/#2 &,
+      {Accumulate[sizes] - sizes, sizes, hits}]];
+    Abs[o["expected_top_hits"][method] - expected[20]] < 10^-10 &&
+      Abs[o["expected_top_1pct_hits"][method] - expected[k]] < 10^-10 &&
+      (h == 0 || h == n ||
+        Abs[o["auc"][method] - (Accumulate[hits] - hits/2).(sizes - hits)/(h (n - h))] < 10^-10)];
+  AllTrue[If[Length[rows] == n, methods, {"source", "random"}], agrees]
+];
+
+decodeOutcomes[doc_] := Module[{size, o, rows, h, base},
+  If[!onlyKeys[doc, {"format", "pool_size", "overall", "rows"}] || doc["format"] =!= "orbit-lab.outcomes.v1",
+    Return[bad["Open a separate Orbit Lab outcomes file."]]];
+  {size, o, rows} = Lookup[doc, {"pool_size", "overall", "rows"}];
+  If[!caseIDsOK[rows, size] || !AssociationQ[o], Return[bad["Check the outcomes sample and overall counts."]]];
+  base = KeyDrop[o, rankingFields];
+  If[!onlyKeys[base, {"pairs", "hits", "top", "top_hits", "probe_hits",
+      "probe_false_positives", "source_hits", "source_false_positives"}] ||
+     !AllTrue[Values[KeyDrop[base, "top_hits"]], natural] || o["pairs"] =!= size || o["top"] =!= 20 ||
+     !onlyKeys[o["top_hits"], methods] || !AllTrue[Values[o["top_hits"]], natural[#] && # <= Min[20, o["hits"]] &],
+    Return[bad["Check the outcomes sample and overall counts."]]];
+  h = o["hits"];
+  If[Max[o["probe_hits"], o["source_hits"]] > h ||
+     Max[o["probe_false_positives"], o["source_false_positives"]] > size - h ||
+     !AllTrue[rows, outcomeOK[#, size] &] || !DuplicateFreeQ[Lookup[rows, "number"]] ||
+     !rankingMetricsOK[o, rows] || !outcomeCountsOK[o, rows],
+    Return[bad["Check case numbers, ranks, flags and known outcomes."]]];
+  <|"Overall" -> o, "Pairs" -> AssociationThread[Lookup[rows, "id"], rows]|>
+];
+ImportOrbitOutcomes[path_String] := decodeOutcomes[Quiet[Check[Import[path, "RawJSON"], $Failed]]];
+ImportOrbitOutcomes[___] := bad["Supply a path to a post-evaluation file."];
+
 ExportOrbitTrace[path_String, t_] := If[valid[t],
   Quiet[Check[Export[path, <|"format" -> format, "rule" -> t["Rule"],
     "states" -> (IntegerString /@ t["States"])|>, "RawJSON"], bad["Unable to write trace."]]],
@@ -702,6 +855,141 @@ OrbitHistoryViewer[] := DynamicModule[{file = "", history = None, filter = "all"
       FailureQ[history], history, True, historyPanel[history, filter, selected]],
       TrackedSymbols :> {history, filter, selected}]
   }, Spacings -> 1.1], UnsavedVariables :> {file, history, filter, selected}];
+
+(* Render at most 64 pairs at once, including both members of each case. *)
+pageIDs[pairs_, page_] := Take[Keys[pairs], {64 (page - 1) + 1, Min[64 page, Length[pairs]]}];
+pageChooser[n_, page_, choose_] := If[n <= 64, Nothing, With[{pages = Ceiling[n/64]},
+  Row[{label["Page", 12, muted], PopupMenu[Dynamic[page, choose], Range[pages]],
+    label["of " <> IntegerString[pages], 12, muted]}, Spacer[6]]]];
+
+observerAxes = {"flip_changes" -> "Changes at tick 1", "peak_bits" -> "Peak bits",
+  "max_descent" -> "Max descent", "descents" -> "Descended", "repeats" -> "Repeated", "merges" -> "Merged pairs"};
+
+(* Button actions carry only an index within the current page. Every click
+   advances to the next member at the same coordinates, without jitter. *)
+observerScatter[pts_, current_, choose_] := Module[{groups, marks, point},
+  groups = GatherBy[Range[Length[pts]], pts[[#]] &];
+  marks[values_] := DeleteDuplicates[Round[Subdivide[Min[values], Max[values], 4]]];
+  point[indices_] := With[{xy = pts[[First[indices]]], n = Length[indices],
+      next = FirstCase[Partition[Append[indices, First[indices]], 2, 1], {current, i_} :> i, First[indices]]},
+    {If[MemberQ[indices, current], amber, teal], AbsolutePointSize[9 + Min[6, Log2[n]]],
+      Button[Tooltip[Point[xy], Row[{ToString[xy], "     ", n, If[n == 1, " member", " members  /  click to cycle"]}]],
+        choose[next]]}];
+  Graphics[point /@ groups, Frame -> {{True, False}, {True, False}}, FrameStyle -> muted,
+    FrameTicks -> {{marks[pts[[All, 2]]], None}, {marks[pts[[All, 1]]], None}},
+    PlotRange -> All, PlotRangePadding -> Scaled[.08], GridLines -> Automatic, GridLinesStyle -> pale,
+    ImageSize -> {427, 165}, AspectRatio -> Full, Background -> White]
+];
+
+observerStats[s_, n_] := Module[{ratio, rows},
+  ratio[x_, y_] := IntegerString[x] <> " / " <> IntegerString[y];
+  rows = {
+    {"Descended", ratio[s["descents"], n]},
+    {"Mean first descent", If[s["descents"] == 0, "None", ratio[s["descent_sum"], s["descents"]]]},
+    {"Max descent", If[s["max_descent"] == 33, "33 (miss)", s["max_descent"]]},
+    {"Peak bits", s["peak_bits"]}, {"Repeated", ratio[s["repeats"], n]},
+    {"Merged pairs", ratio[s["merges"], Binomial[n, 2]]},
+    {"Changes at tick 1", ratio[s["flip_changes"], s["flip_pairs"]]}};
+  Grid[({label[First[#], 12, muted], mono[Last[#]]} & /@ rows),
+    Alignment -> {{Left, Right}, Center}, Spacings -> {1.5, .42}]
+];
+
+SetAttributes[observerPanel, HoldAll];
+observerPanel[data_, page_, selected_, x_, y_] := Module[
+  {starts = data["Starts"], small = data["Access"] === "small", n, count, ids, members, metrics,
+   pts, i, id, side, pair, t, tick, tied},
+  n = Length[starts]; count = Length[data["Pairs"]]; ids = pageIDs[data["Pairs"], page];
+  members = Flatten[Lookup[Lookup[data["Pairs"], ids], "Sides"], 1];
+  metrics = Lookup[members, "Summary"];
+  pts = Lookup[metrics, {x, y}];
+  i = Replace[selected, Automatic :> First[Ordering[Lookup[metrics, "peak_bits"], -1]]];
+  id = ids[[Ceiling[i/2]]]; side = If[OddQ[i], 1, 2]; pair = data["Pairs"][id];
+  t = members[[i]]["Trace"];
+  tick = First[FirstPosition[bitWidth /@ t["States"], metrics[[i]]["peak_bits"]]] - 1;
+  tied = Count[pts, pts[[i]]];
+  Column[{
+    card[Column[{
+      Row[{label[If[small, "Small orbits", "Larger probes"], 15, teal],
+        label[IntegerString[n] <> " starts   \[Times]   32 ticks per member", 13],
+        label[IntegerString[count] <> " of " <> IntegerString[data["PoolSize"]] <> " cases", 12, muted]}, Spacer[18]],
+      OpenerView[{label["Charged starts", 12, muted], Grid[Partition[mono /@ starts, 8], Alignment -> Right]}],
+      Row[{label["Horizontal"], PopupMenu[Dynamic[x], observerAxes],
+        label["Vertical"], PopupMenu[Dynamic[y], observerAxes]}, Spacer[10]],
+      Row[{observerScatter[pts, i, (selected = #) &], observerStats[metrics[[i]], n]}, Spacer[24]],
+      label["Click a point to switch traces. Click again to cycle through ties.    /    " <>
+        IntegerString[tied] <> If[tied == 1, " member here", " members here"], 12, muted],
+      Row[{pageChooser[count, page, (page = #; selected = Automatic) &],
+        label["Case"], With[{k = id, j = side, menu = ids},
+          PopupMenu[Dynamic[k, (selected = 2 First[FirstPosition[menu, #]] - 2 + j) &], menu]],
+        With[{j = side, offset = i - side},
+          SetterBar[Dynamic[j, (selected = offset + #) &], {1 -> "Left", 2 -> "Right"}]],
+        label["Score  " <> IntegerString[pair["Score"]] <> If[TrueQ[pair["Flagged"]], "   flagged", ""], 13, teal]},
+        Spacer[10]]
+    }, Spacings -> .75]],
+    OrbitView[t, tick]
+  }, Spacings -> .6]
+];
+
+OrbitObserver[] := DynamicModule[{data = None, selected = Automatic, page = 1, x = "flip_changes", y = "peak_bits"},
+  Column[{
+    Row[{Button["Small orbits", page = 1; selected = Automatic;
+        data = ImportOrbitObservations[FileNameJoin[{packageDir, "observers", "small.json"}]], Method -> "Queued"],
+      Button["Larger probes", page = 1; selected = Automatic;
+        data = ImportOrbitObservations[FileNameJoin[{packageDir, "observers", "probes.json"}]], Method -> "Queued"],
+      Button["Choose observations...", Module[{path = SystemDialogInput["FileOpen"]},
+        If[StringQ[path], page = 1; selected = Automatic; data = ImportOrbitObservations[path]]], Method -> "Queued"]},
+      Spacer[10]],
+    Dynamic[Which[data === None, label["Open one set of permitted observations.", 12, muted],
+      FailureQ[data], data, True, observerPanel[data, page, selected, x, y]],
+      TrackedSymbols :> {data, page, selected, x, y}]
+  }, Spacings -> 1], UnsavedVariables :> {data, selected, page}];
+
+SetAttributes[outcomePanel, HoldAll];
+outcomePanel[data_, page_, selected_] := Module[
+  {o = data["Overall"], pairs = data["Pairs"], ids, id, row, extended, number, paired, headers, table},
+  ids = pageIDs[pairs, page]; id = Replace[selected, Automatic -> First[ids]]; row = pairs[id];
+  extended = KeyExistsQ[o, "auc"];
+  number[x_, places_] := If[x === Null, "-", NumberForm[N[x], {6, places}, NumberPadding -> {"", "0"}]];
+  paired[key_] := MapThread[Row[{#1, " / ", number[#2, 2]}] &,
+    {Lookup[o[key], methods], Lookup[o["expected_" <> key], methods]}];
+  headers = Join[{"Access", "Top 20 hits"},
+    If[extended, {"Top 1% (" <> IntegerString[o["top_1pct"]] <> ")", "AUC"}, {}],
+    {"Hits flagged", "False positives", "Case score", "Case rank"}];
+  table = Transpose[Join[{{"Small orbits", "Larger probes", "Source", "Random"}},
+    If[extended, {paired["top_hits"], paired["top_1pct_hits"], number[#, 3] & /@ Lookup[o["auc"], methods]},
+      {Lookup[o["top_hits"], methods]}],
+    {{"-", o["probe_hits"], o["source_hits"], "-"},
+    {"-", o["probe_false_positives"], o["source_false_positives"], "-"},
+    Append[Lookup[row["scores"], Most[methods]], "-"], Lookup[row["ranks"], methods]}]];
+  card[Column[{
+    Row[{label["Post-evaluation", 15, teal], label[IntegerString[o["hits"]] <> If[o["hits"] == 1, " hit in ", " hits in "] <>
+      IntegerString[o["pairs"]] <> " eligible pairs", 14]}, Spacer[20]],
+    Row[{pageChooser[Length[pairs], page, (page = #; selected = Automatic) &], label["Case"],
+      With[{k = id}, PopupMenu[Dynamic[k, (selected = #) &], ids]],
+      label["Pair  " <> IntegerString[row["number"]], 13],
+      label[If[row["hit"], "Hit", "No hit"], 14, If[row["hit"], teal, muted]]}, Spacer[12]],
+    Row[{label["Parent on the " <> If[row["parent_side"] == 1, "left", "right"], 13],
+      label["Edit    " <> StringReplace[row["edit_kind"], "_" -> " "], 13]}, Spacer[18]],
+    mono[row["family_id"], 11, muted],
+    Grid[Prepend[Map[label[#, 12] &, table, {2}], label[#, 12, teal] & /@ headers],
+      Alignment -> {{Left, Right}, Center}, Spacings -> {1, .75}, Dividers -> {None, {2 -> pale}}],
+    If[extended, Column[{
+      label["Top columns show hits in the saved order / expected hits after shuffling ties.", 12, muted],
+      label["AUC gives half credit for ties. Random uses the expected AUC of 0.5 when defined.", 12, muted]}], Nothing],
+    label["Only the score and rank in the last two columns depend on the selected case.", 12, muted]
+  }, Spacings -> 1]]
+];
+
+OrbitOutcomes[] := DynamicModule[{data = None, page = 1, selected = Automatic},
+  Column[{
+    Row[{Button["Show outcomes", page = 1; selected = Automatic;
+          data = ImportOrbitOutcomes[FileNameJoin[{packageDir, "observers", "outcomes.json"}]], Method -> "Queued"],
+      Button["Choose outcomes...", Module[{path = SystemDialogInput["FileOpen"]},
+        If[StringQ[path], page = 1; selected = Automatic; data = ImportOrbitOutcomes[path]]], Method -> "Queued"]},
+      Spacer[10]],
+    Dynamic[Which[data === None, label["Open separately after comparing the observations.", 12, muted],
+      FailureQ[data], data, True, outcomePanel[data, page, selected]], TrackedSymbols :> {data, page, selected}]
+  }, Spacings -> 1], UnsavedVariables :> {data, selected, page}];
 
 (* Local controls only. These functions do not parse or execute a source file. *)
 examples = {

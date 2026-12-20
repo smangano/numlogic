@@ -1,6 +1,6 @@
 # Orbit Lab in Wolfram Notebooks
 
-Open **[OrbitLab.nb](OrbitLab.nb)** in Wolfram Desktop or Mathematica. Keep [OrbitLab.wl](OrbitLab.wl), [historical.json](historical.json), [3729.export.json](3729.export.json) and [3729-a.trace.json](3729-a.trace.json) in the same folder. Choose **Evaluation → Evaluate Notebook**. The first explorer, **[Open a saved pair](#open-a-saved-pair)** and **[Browse the historical replay](#browse-the-historical-replay)** work offline. **Run a Python rule**, **[Analyze a run](#analyze-a-run)** and **[Compare neighboring rules](#compare-neighboring-rules)** use the driver in the parent directory.
+Open **[OrbitLab.nb](OrbitLab.nb)** in Wolfram Desktop or Mathematica. Keep [OrbitLab.wl](OrbitLab.wl), the [observers directory](observers/), [historical.json](historical.json), [3729.export.json](3729.export.json) and [3729-a.trace.json](3729-a.trace.json) beside the notebook. Choose **Evaluation → Evaluate Notebook**. The first explorer, **[Open a saved pair](#open-a-saved-pair)**, **[Browse the historical replay](#browse-the-historical-replay)** and **[Explore observer measurements](#explore-observer-measurements)** work offline. **Run a Python rule**, **[Analyze a run](#analyze-a-run)** and **[Compare neighboring rules](#compare-neighboring-rules)** use the driver in the parent directory.
 
 ![Orbit explorer showing the moving six-bit block from 504](preview.png)
 
@@ -131,6 +131,39 @@ OrbitComparisonView[missed[3729]["Comparison"]]
 
 `ImportOrbitHistory` checks the profile, ordering, filter counts, focused traces and follow-up summaries for consistency. It returns `Failure` on invalid input. The file supplies data only. Use the [Python replay](../milestones/M05-baseline.md) to regenerate the population and compare it with the historical scripts.
 
+## Explore observer measurements
+
+Choose **Small orbits** to read [small.json](observers/small.json). Each point represents one member of a pair, measured on 64 starts below 256. Expand **Charged starts** to see them. **Larger probes** opens [probes.json](observers/probes.json) with a separate allowance of 24 starts from 256 through 4,095. Each start has 32 updates, including any states after a descent or repeat.
+
+![A selected small-orbit point shows 56 changed outputs among 77 one-bit flips. The trace from 220 peaks at 155 bits and then reaches zero.](observer-preview.png)
+
+1. The gallery opens on a member with the largest peak on the page. Under **Small orbits**, the left member of case `f1ad1a34caeb5a2b` reaches 155 bits at tick 23 from seed 220. Step forward once. The state is zero. Only the starts were restricted to eight bits.
+2. Switch to **Right**. The maximum first descent changes from 26 to 3, giving the pair a score of 23. **Mean first descent** displays the sum of successful descent times divided by the number of successes. A **Max descent** of 33 means at least one start missed the deadline.
+3. Change either axis and click a point. Each trace is the first charged start that reaches that member’s peak bit length. Click a tied point again to cycle through its members, or use **Case** and **Left** or **Right** to reach any member directly.
+4. Compare the denominators. **Descended** and **Repeated** count starts and can overlap. **Merged pairs** counts unordered pairs of starts with equal states at tick 32. **Changes at tick 1** counts pairs of starts differing in exactly one bit that have different first outputs. There are 77 such input pairs in the small panel and 23 among the probes.
+
+Each bundled gallery includes 32 randomly ordered cases and 32 additional high scorers for its own policy. These samples illustrate the scores and cannot estimate their prevalence. Each panel reads only its own file. The blind importer checks the exact fields, ordered seed list, score and selected trace against the summary. It rejects labels, source details and uncharged starts. Recomputing the full statistics requires all the histories in the Python driver.
+
+### Review outcomes after scoring
+
+Click **Show outcomes** in the separate panel to open [outcomes.json](observers/outcomes.json). Match the 16-character case ID from the blind view. This panel shows the historical pair number, actual parent side, edit, family identifier and hit status. The last two columns give the selected case’s score and rank. The rest of the table describes all 20,000 development pairs.
+
+Read the **Top 20 hits** and **Top 1%** cells as **saved hits / expected hits**. The first number uses the saved ordering. The second averages over all ways to break score ties uniformly. For example, Source shows **0 / 1.67** in the top 20 because 11 of the 132 tied leaders are hits. The top 1% rounds up to 200 places in the full run or two in the quick run. **AUC** measures how often a hit outscores a non-hit, with half credit for ties. A dash means the statistic is undefined or inapplicable. The random row uses a uniform order for expectations, including AUC 0.5 when both classes occur.
+
+The larger probes flagged 59 hits and two false positives. Ten of the 21 hits they missed appeared in the first 100 places of the saved small-orbit ranking. These cases informed the design. See the [development report](../OBSERVERS.md) for the limits of that comparison.
+
+To open another run, choose **Choose observations…** for `small.json` or `probes.json` and **Choose outcomes…** for `outcomes.json`. The full files page through 64 cases at a time. The `gallery/` subdirectory contains smaller samples. After loading the package you can also call `OrbitObserver[]` and `OrbitOutcomes[]` or inspect a single blind trace directly.
+
+~~~wl
+folder = FileNameJoin[{NotebookDirectory[], "observers"}];
+observed = ImportOrbitObservations[FileNameJoin[{folder, "small.json"}]];
+member = observed["Pairs"]["f1ad1a34caeb5a2b"]["Sides"][[1]];
+member["Summary"]
+OrbitView[member["Trace"], 23]
+~~~
+
+Use `ImportOrbitOutcomes[FileNameJoin[{folder, "outcomes.json"}]]` only after examining the observations. Its `"Overall"` key holds full-pool statistics and `"Pairs"` contains the saved cases indexed by ID. The reader checks both cuts against the available ranks and recomputes expected hits and AUC for every method in a complete file. A gallery has enough information to recompute these statistics for source and random only. Earlier v1 files without the new statistics still open with their original columns.
+
 ## Use the package in another notebook
 
 Evaluate the load cell separately. The example assumes the notebook is beside the package. In a different folder supply the package’s absolute path.
@@ -217,4 +250,6 @@ kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
 
 The default tests evaluate the standalone cells in order, substituting this directory for `NotebookDirectory[]`. They exercise the six examples, exact large integers, chart construction, shared bit windows, missing states, invalid reports and jump buttons. They open the bundled exports offline, select pair 3729 through the history filters and check that inconsistent exports are rejected. Add `--driver` to evaluate the Python check cell and saved button actions, compare all 97 states of each example with Wolfram, and check the four stop reasons, five historical pairs and three shift rules. These tests also open compact and baseline-only exports after removing their temporary databases and import a fresh quick replay. The quick replay requires the original scripts in the repository.
 
-The optional front-end pass renders the initial explorer, both offline viewers and, with `--driver`, the analysis and comparison reports. Add `--preview` to write the explorer and comparison images, `--export-preview` for the saved pair image or `--history-preview` for the history image. The tests do not drive live clicks or system dialogs. On a configured WolframScript installation, `wolframscript -file test.wls` also runs the kernel checks.
+The observer tests execute the point-selection callback, cycle through ties, check the stored plot coordinates and reject malformed or cross-scope inputs. With `--driver`, they also open a fresh quick observer run and verify its outcome totals.
+
+The optional front-end pass renders the initial explorer, offline viewers and, with `--driver`, the analysis and comparison reports. Add `--preview` to write the explorer and comparison images, `--export-preview` for the saved pair image, `--history-preview` for the history image or `--observer-preview` for the blind scatter and playback panel. The tests do not drive live clicks or system dialogs. On a configured WolframScript installation, `wolframscript -file test.wls` also runs the kernel checks.

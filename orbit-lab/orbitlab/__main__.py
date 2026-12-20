@@ -68,6 +68,15 @@ def _compare(args):
 
 
 def _run_commands(commands):
+    observe = commands.add_parser("observe", allow_abbrev=False,
+                                  help="measure blind and source-visible policies on the M05 development pool")
+    source = observe.add_mutually_exclusive_group(required=True)
+    source.add_argument("--quick", action="store_const", dest="mode", const="quick",
+                        help="replay the first 128 eligible pairs")
+    source.add_argument("--full", action="store_const", dest="mode", const="full",
+                        help="replay all 20,000 eligible pairs")
+    source.add_argument("--records", type=Path, help="reuse an unchanged M05 quick or full JSON Lines export")
+    observe.add_argument("--output", type=Path, required=True, help="new directory for the measurements")
     baseline = commands.add_parser("historical", allow_abbrev=False,
                                    help="verify the feedback-1219 development sample")
     mode = baseline.add_mutually_exclusive_group(required=True)
@@ -229,6 +238,12 @@ def main():
     try:
         args = parser.parse_args()
         command = commands.choices[args.command]
+        if args.command == "observe":
+            from .observation_run import run_observers
+
+            report = run_observers(args.output, mode=args.mode, records=args.records)
+            print(exact_json(report), flush=True)
+            return
         if args.command == "historical":
             return _historical(args)
         if args.command == "compare":

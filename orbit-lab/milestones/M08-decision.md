@@ -6,6 +6,12 @@
 
 Use the [research rules](../../AGENTS.md), [source ledger](../../PRIOR_ART.md#learning-from-deceptive-machines) and [message board](../../MESSAGE_BOARD.md). The previous trial stopped with one hit in 128 examples. Its data may help design a new question. None of those cases is fresh evidence for that question.
 
+## Candidate from the M06 review
+
+[Claude proposed](https://github.com/smangano/numlogic/pull/11#discussion_r4990734051) asking whether the difference in maximum descent time on the fixed 64 small starts ranks hits missed by the larger probes above chance on fresh families. The [M06 overlap](../OBSERVERS.md#what-did-the-small-score-add) was measured after examining the cases. This proposal still needs review and a decision.
+
+One possible test would restrict evaluation to pairs the probes leave unflagged, after freezing small scores without access to the probes or labels. Compare AUC and expected hits in the top 1% with uniform selection in that same pool. This differs from M06's retrospective top 100 across the entire pool. Before collecting anything, fix the generator, unseen families and lineages, pool size, comparison and stopping rule. Budget for the rarity of the target. Only 21 hits escaped the probes among 20,000 historical pairs, so even tens of thousands of eligible pairs could yield few positives.
+
 ## Acceptance
 
 - [ ] Specify one observable target, an independent way to check it, the machine population, accessible inputs, competing methods, and why anyone would use the answer. Distinguish finding a witness cheaply from predicting it at smaller widths.
