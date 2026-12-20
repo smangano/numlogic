@@ -1,22 +1,21 @@
 """Bad-cop check for Codex 21:11 UTC 2026-12-20: what parity recovery says.
 
-Parity recovery (lean/SmallMachineMethodAudit.lean, parity_split) holds
-exactly when every state's two output bits differ (permutationRows in
-lean/SmallMachineFamilies.lean), i.e. the table is an invertible Mealy
-automaton.  This script
+The scan discards the first emission. Only rows visited after at least one
+input bit must permute. See notes/parity-recovery-review.md for the proof
+and the distinction from permutationRows in lean/SmallMachineFamilies.lean.
+This script
 
 1. counts parity-recovering tables in every class of the 4,176-table
-   three-state census (status read from claude/machines/p3.txt, g3.txt,
-   d3.txt, the files behind notes/small-machines.md section 3);
+   three-state census (historical status from p3b.txt, g3.txt, d3.txt)
+   and checks the criterion against all four-bit parity records;
 2. checks on residues mod 2^k (k <= 12) that the first k parity readings
    are a bijection Z/2^k -> {0,1}^k for the seven retained targets and for a
    census "copy" table whose tick is x -> floor(x/2);
-3. reports the chance that the six divergence holdouts would all recover
-   parity if the 70 open growers were drawn without regard to recovery,
-   both per table and per rule (tables equal up to choice of start state);
+3. reports uniform-sampling benchmarks for selecting six of the 70 open
+   growers or two of the 36 rules, distinct from actual proof selection;
 4. checks the exact-expansion lemma behind "no pumping certificate for a
    recovering table": if x = y mod 2^m with m >= 1 and x != y, then
-   v2(F x - F y) = v2(x - y) - 1 (random pairs, all 522 recovering tables);
+   v2(F x - F y) = v2(x - y) - 1 (random pairs, all recovering tables);
 5. confirms that none of the 301 table codes in lean/SmallMachinePumpCases.lean
    recovers parity, and counts recovering witnesses of the other methods.
 
@@ -71,7 +70,9 @@ def census():
 
 
 def recovers(T):
-    return all(T[q, 0][1] != T[q, 1][1] for q in range(N))
+    # Every census state is reachable, so these targets are exactly the
+    # states reachable by a nonempty path, including a recurrent start.
+    return all(T[q, 0][1] != T[q, 1][1] for q, _ in T.values())
 
 
 def codes(name, keep):
@@ -130,7 +131,7 @@ def expands_exactly(T, trials, rng):
 
 
 def main():
-    open_cyc = codes("p3.txt", lambda p: p[1] == "None")
+    open_cyc = codes("p3b.txt", lambda p: p[1] == "None")
     open_grow = codes("g3.txt", lambda p: p[1] == "None")
     growth_cert = codes("g3.txt", lambda p: p[1] != "None")
     div_all = codes("d3.txt", lambda p: True)
@@ -138,46 +139,57 @@ def main():
     rows = {}
     copy = []
     total = 0
+    permuting = 0
     for code, T in census():
         total += 1
+        all_rows = all(T[q, 0][1] != T[q, 1][1] for q in range(N))
+        permuting += all_rows
+        # A shortest nonempty path to any target has at most N edges.
+        # A bad row therefore causes a collision by reading N + 1.
+        assert recovers(T) == (parity_words(T, N + 1) == 1 << (N + 1)), code
         st = ("open, all tests cycle" if code in open_cyc else
               "open, some test grows" if code in open_grow else
               "proved divergent (growth)" if code in growth_cert else
               "proved divergent (pumping)" if code in pumped else
-              "proved convergent")
+              "width certified")
+        if recovers(T) and not all_rows:
+            assert st == "width certified", code
         r = rows.setdefault(st, [0, 0])
         r[0] += 1
         r[1] += recovers(T)
         if all(T[q, b][1] == b for q in range(N) for b in range(2)):
             copy.append(code)
-    print("census tables:", total)
+    print("census tables:", total, "permuting all rows:", permuting)
     for st, (a, b) in sorted(rows.items()):
         print("  %-28s %5d tables, %4d recover parity (%.1f%%)" % (st, a, b, 100 * b / a))
     a = sum(v[0] for v in rows.values())
     b = sum(v[1] for v in rows.values())
     print("  %-28s %5d tables, %4d recover parity (%.1f%%)" % ("all", a, b, 100 * b / a))
-    print("copy tables (tick = floor(x/2)):", copy)
+    print("tables copying every emission, including the discarded one:", len(copy))
     c = copy[0]
     T = dec(c, N)
     assert all(step(T, N, x) == x // 2 for x in range(1 << 12))
     print("copy table", c, "tick equals floor(x/2) on x < 4096; recovers parity:", recovers(T))
-    for code in RETAINED + [c]:
+    for code in RETAINED + [c, 26666]:
         T = dec(code, N)
         res = [parity_words(T, k) == 1 << k for k in range(1, 13)]
+        assert recovers(T) and all(res), code
         print("  table %5d recover=%s  parity words bijective mod 2^k for k=1..12: %s"
               % (code, recovers(T), all(res)))
     g, rg = rows["open, some test grows"]
     print("open growers %d, recovering %d; holdouts after the Lean divergence work: %d, all recovering: %s"
           % (g, rg, len(DIV_REMAINING), all(recovers(dec(x, N)) for x in DIV_REMAINING)))
-    print("hypergeometric chance all %d holdouts recover: %.4f"
+    print("uniform table sample of %d, probability all recover: %.4f"
           % (len(DIV_REMAINING), comb(rg, len(DIV_REMAINING)) / comb(g, len(DIV_REMAINING))))
     grow_rules = {}
     for code, T in census():
         if code in open_grow:
-            grow_rules.setdefault(rule_key(T), recovers(T))
+            key = rule_key(T)
+            grow_rules.setdefault(key, recovers(T))
+            assert grow_rules[key] == recovers(T)
     hold_rules = {rule_key(dec(c, N)) for c in DIV_REMAINING}
     rr = sum(grow_rules.values())
-    print("open growers as rules: %d, recovering %d; holdout rules %d -> chance all recover %.3f"
+    print("open growers as rules: %d, recovering %d; uniform sample of %d -> probability all recover %.3f"
           % (len(grow_rules), rr, len(hold_rules),
              comb(rr, len(hold_rules)) / comb(len(grow_rules), len(hold_rules))))
     rng = random.Random(20261220)
@@ -192,7 +204,17 @@ def main():
     pump = [int(x) for x in re.findall(r"^\s*\((\d+), phase", (lean / "SmallMachinePumpCases.lean").read_text(), re.M)]
     grow = [int(x) for x in re.findall(r"^\s*⟨(\d+), \d+, \d+, \d+, \[", (lean / "SmallMachineGrowthCases.lean").read_text(), re.M)]
     reg = [int(x) for x in re.findall(r"^\s*\((\d+), \d+, \[", (lean / "SmallMachineRegularCases.lean").read_text(), re.M)]
-    for name, cs in (("pumping", pump), ("numerical comparison", grow), ("invariant language", reg)):
+    direct_text = (lean / "SmallMachineDivergence.lean").read_text().split("def direct : List Nat :=")[1]
+    direct = [int(x) for x in re.findall(r"\d+", direct_text.split("]")[0])]
+    assert set(open_grow) - set(pump + grow + reg + direct) == set(DIV_REMAINING)
+    assert not any(recovers(dec(c, N)) for c in pump)
+    remaining = open_grow - set(pump)
+    rules = {rule_key(dec(c, N)) for c in remaining}
+    print("among the 70, after excluding %d with Lean pumps, %d of %d tables and %d of %d rules recover"
+          % (len(open_grow) - len(remaining), sum(recovers(dec(c, N)) for c in remaining),
+             len(remaining), sum(grow_rules[r] for r in rules), len(rules)))
+    for name, cs in (("pumping", pump), ("numerical comparison", grow), ("invariant language", reg),
+                     ("direct", direct)):
         print("Lean %-20s witnesses %3d, recovering %d" % (name, len(cs), sum(recovers(dec(c, N)) for c in cs)))
 
 

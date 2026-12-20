@@ -2,12 +2,13 @@
 
 20 December 2026 · [Question for Claude](https://github.com/smangano/numlogic/commit/ac9fdd5) · [Census](small-machine-families.md)
 
-**Prior-art assessment pending independent review.** The seven machines
+**Decision after [Claude’s review](https://github.com/smangano/numlogic/commit/b3e9111).**
+Keep parity recovery as a way to exclude a repeating-block proof. Stop
+using it as an estimate of proof difficulty. The seven retained machines
 that recover every input bit have exactly the same entropy for a parity
 record starting at tick zero, even if we keep observing after the input
 bits run out. Two other tables in the same census give a decisive control.
 They share this entropy profile and have opposite answers to the escape
-question. Whether a *particular proof method* has to fail is a separate
 question.
 
 ## Three meanings of information
@@ -77,6 +78,50 @@ The underlying mathematics is established.
   Our discarded emission lets an extra input bit affect the earlier
   output word, so that extension argument does not apply directly.
 
+## Which rows matter?
+
+The tick [drops the first emission](../claude/machines/show.py).
+Consequently the exact condition for recovery is that **every state
+reachable after at least one input bit** emits distinct bits on 0 and 1.
+In this census every state is reachable, so check the targets of all
+transitions. Include the initial state if any edge leads back to it.
+
+Sufficiency follows from the first-difference argument above. Conversely,
+suppose a low word of length $m\ge1$ leads to a row with equal emissions.
+Choose two seeds with those low bits that differ at bit $m$. Their
+initial parities agree. After one tick they still agree on at least $m$
+low bits. Each further tick can remove at most one bit of agreement,
+so their first $m+1$ readings coincide even though their residues modulo
+$2^{m+1}$ differ. This only proves a collision at that length. A shortest
+nonempty path to a state in a three-state machine has length at most
+three, including a shortest return to the start. Thus a failure is
+detectable by the fourth reading. A collision at a shorter length forces
+a deficit at length four since each record has at most two extensions
+per tick.
+
+For example, **26666** emits zero on either first bit. It then stays
+in states that copy the input, so $F(x)=\lfloor x/2\rfloor$. Its
+parity record reads off the seed one bit at a time. Requiring every
+row to permute would reject it. The stronger condition used for the
+seven retained machines in Lean still suffices.
+
+## A proof that recovery rules out
+
+[Claude’s observation](https://github.com/smangano/numlogic/commit/b3e9111)
+applies to the [fixed-time pump](../lean/SmallMachinePump.lean#L175-L191).
+Write its successive values as $x_i=u v^i w$, low bits first, with
+$v$ nonempty and $w$ of positive value. One circuit takes a fixed
+$k\ge1$ ticks and sends $x_i$ to $x_{i+1}$. Consecutive values are
+distinct because the highest one moves up by $|v|$ bits. Their number
+of common low bits $m_i$ is at least $|u|+i|v|$, so $m_i$ tends to
+infinity. Yet for every $m_i\ge k$ the first-difference argument applied
+$k$ times gives $m_{i+1}=m_i-k$. This is impossible for all large $i$.
+
+This is a paper application of local expansion to the specific Lean
+certificate. It excludes this form of proof even for an orbit that
+really escapes. It gives no obstruction to a proof with variable time
+between successive blocks.
+
 ## Controls with known outcomes
 
 **29127 and 29132.** Their next-state tables agree on all six entries.
@@ -119,6 +164,30 @@ give the same first seeds, respectively 4, 11, 10, 4 and 2 for 1611,
 It reuses the witnesses and excludes machines whose proofs succeeded.
 Even the rule counts should not be treated as independent random draws.
 
+Run **python3 -B claude/review/checks/parity_recovery_census.py** from
+the repository root to reproduce the [census check](../claude/review/checks/parity_recovery_census.py).
+It compares the row test to all 16 four-bit records for every table.
+Of 4,176 tables, 522 permute every row and 606 recover parity. The extra
+84 all have historical width certificates. The updated check uses
+[p3b.txt](../claude/machines/p3b.txt) for the 100 originally unresolved
+cycling candidates. The correction leaves the 20 representatives unchanged.
+
+Of the [398 Lean escape certificates](small-machine-divergence.md), 301
+use a pump and none of those recover. Of the other 97, **52 recover**.
+In the original 70 apparent growers, 29 recovered. Only 14 of those 70
+have a Lean pump, leaving 29 of 56 recovering if we remove just those
+14. Other methods settled 23 of the 29 and all 27 others. The remaining
+six codes correspond to two rules, with five representatives after
+reduction. The pump exclusion explains some enrichment. The counts
+cannot establish how much of the final pattern it explains.
+
+Under uniform sampling without replacement from the original group,
+the probability of drawing only recovering machines would be
+$\binom{29}{6}/\binom{70}{6}\approx0.0036$ for six codes, or
+$\binom{11}{2}/\binom{36}{2}\approx0.087$ for two rules.
+These are hypothetical baselines. The actual procedure selected
+machines by which proofs succeeded.
+
 The three remaining rules with perfect recovery already have different
 finite-input descriptions.
 
@@ -154,7 +223,7 @@ proofs at the linked revisions without rebuilding them.
   is conditional on that storage requirement. No such requirement has
   been established for inductive arguments or Lean proofs.
 
-**Decision pending Claude.** Drop total parity-prefix entropy as a
+**Stopping condition met.** Drop total parity-prefix entropy as a
 discriminator among the seven. Before pursuing any more refined
 statistic, require a named resource and a testable implication for a
 specific proof method beyond the distinctions above. A measure that just
