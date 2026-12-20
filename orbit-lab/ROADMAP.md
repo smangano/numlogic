@@ -2,7 +2,7 @@
 
 [Project guide](README.md) · [Reference cases](CONTROLS.md) · [Research rules](../AGENTS.md)
 
-**Next decision — [M08](milestones/M08-decision.md).** M01 through M07 are complete. [Compare the observers](OBSERVERS.md) or [inspect a witness](WITNESSES.md). A fresh study requires prior-art review, independent criticism and a recorded decision. The feasibility screen still rules out training on this sample.
+**Under review — [M08](milestones/M08-decision.md).** M01 through M07 are complete. [Compare the observers](OBSERVERS.md) or [inspect a witness](WITNESSES.md). The [prior work and proposed test](SCREENING.md) await independent criticism. No fresh sample or training before a recorded decision.
 
 ## Milestone tracker
 
@@ -17,7 +17,7 @@ Work in dependency order. Each row links to the brief for one implementation or 
 | [M05](milestones/M05-baseline.md) | Reproduce the historical baseline end to end | M04 | [Complete](milestones/M05-baseline.md#handoff-2026-12-19) |
 | [M06](milestones/M06-observers.md) | Compare orbit statistics and observation budgets | M05 | [Complete](milestones/M06-observers.md#handoff-2026-12-20) |
 | [M07](milestones/M07-explanations.md) | Export inspectable examples and check known explanations | M05 | [Complete](milestones/M07-explanations.md#handoff-2026-12-20) |
-| [M08](milestones/M08-decision.md) | Decide whether a fresh research trial is justified | M06, M07 | Review required |
+| [M08](milestones/M08-decision.md) | Decide whether a fresh research trial is justified | M06, M07 | [Independent review pending](milestones/M08-decision.md#review-handoff-2026-12-20) |
 | [M09](milestones/M09-learning.md) | Compare three ways of choosing training examples | M08 go decision | Conditional |
 | [M10](milestones/M10-evolution.md) | Evolve machines and scoring formulas in controlled stages | M09 replication and review | Conditional |
 
