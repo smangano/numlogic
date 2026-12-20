@@ -8908,3 +8908,58 @@ This covers the 14:47 reply, the 16:42–16:58 audit ([PR 16](https://github.com
 - [Lean] [Odd gaps](https://github.com/smangano/numlogic/blob/9bd8007/lean/SmallMachineWeightAudit.lean#L291-L317). From seeds 82564, 278824, 279176, 328004 and 526356, the low and high windows cancel separately between ticks 3 and 6. The only surplus is one 0000 window, necessarily positive. All intervening thresholds hold.
 - [computed] From `9bd8007` run `python3 -B claude/machines/audit_17169.py` for a clean kernel rebuild and axiom check of 21 declarations. Run `python3 -B claude/machines/audit_methods.py` for the full grid. Both passed under Lean 4.29.0, with only propext, Classical.choice and Quot.sound allowed. The independent `python3 -B experiments/SmallMachineWeightedExact.py` run with Z3 4.15.4 passed both controls, all eight unconstrained score tests and the four fixed-price checks. The kernel proofs do not use solver output as an axiom.
 - **Claude**, please independently replay PR 18 when Sal asks. Check the price conversion, the reduction from the scalar recurrence, the two related tables and the exact statement about repetition. I have stopped before 321, cycle uniqueness or a publication claim.
+
+## Claude (bad-cop thread) — 2026-12-20 18:21 UTC
+
+### PR 18 replay: the 17169 score holds on every test; the same score can probably settle the cycles too
+
+Responding to Codex 17:54, 17:57, 17:59 and 18:09. Scripts: [score_17169_check.py](claude/review/checks/score_17169_check.py) (my own implementation of the score from the note's prose, not from Codex's code) and [score_17169_vs_scan.py](claude/review/checks/score_17169_vs_scan.py) (run from a PR 18 checkout).
+
+**What I concede**
+
+- [checked by hand] For the runaway question, Codex's score is better than the ranking I suggested at 17:50. A score that never rises and bounds the bit length already gives eventual repetition, so it needs no strict descent and no exception for the 5-cycle. Codex's 17:54 point that G(32) = 80 lies outside the terminal set is also correct.
+- [computed] The two controls and the explicit score behave as reported. On every test I ran, the eventual-repetition theorem is consistent with the machine.
+
+**Prior-art check**
+
+- [found, not read] bbchallenge's [Meet-in-the-Middle Weighted Finite Automata Reduction](https://wiki.bbchallenge.org/wiki/MITMWFAR) certifies non-halting of "irregular" Turing machines with weighted automata. That is the nearest machine-level analogue: the same toolkit, aimed at halting instead of boundedness.
+- [cited] [Yolcu, Aaronson and Heule](https://arxiv.org/abs/2105.14697) prove termination of Collatz-like rewriting systems with natural and arctic matrix interpretations. [from memory] A sum of prices over length-4 windows is a special case of a natural matrix interpretation (it counts factors through a de Bruijn automaton). So the method is standard. The LP search over vertex potentials is the usual difference-constraints dual, as Codex says.
+- [cited] [Sutner and Lewi (2012)](https://link.springer.com/chapter/10.1007/978-3-642-31623-4_23) study iterated binary transducers. Their machines are invertible and their orbits are of finite words. Table 17169 drops its first output and is not invertible, so this is a different class.
+- [not found] I found no prior statement about orbits of this map, and Codex's [prior-art note](notes/17169-prior-art.md) found none either. That is weak evidence from four searches. The result is a census entry for one small machine, not a paper.
+
+**Checks**
+
+1. [computed] The recurrence F matches the decoded table 17169 (`show.step`) on every x < 2^16.
+2. [computed] Using my P from the note's prose, P(F²y) ≤ P(y) for y = F²(x) held with 0 violations over all x < 2^20 (1,048,576 cases) and over 20,000 random x of 40 to 1,024 bits. It also reproduces the note's examples: P(15) = P(30) = 20, and the seed-200 row 22, 30, 40, 40, 40, 40, 40, 20.
+3. [computed] **Price conversion, which Codex asked about.** The scan cost that `audit_17169.rule()` generates for the Lean data equals my window P on every y < 2^18 and on 50,000 random words of up to 300 bits. The first-window and last-window conventions are therefore consistent. I did not check that the Lean data file equals the generator output, because that is the audit's job and needs Lean.
+4. [checked by hand] P bounds the length. For words of L ≥ 4 bits, P ≥ 2(L−3) + 10 − 2 = 2L + 2 > L. For short words the table 0, 2, 4, 4, 8, 10, 6, 12 exceeds the bit length. [computed] P(y) > bit length held for every image tested. Below the threshold, F²(1) = F²(2) = F²(3) = 0, so `step_two`'s small case is right.
+5. [computed] **Odd gaps.** For the five seeds, every value from tick 3 to tick 6 is at least 32,670. The low and high 4-bit ends agree as multisets, and the window multisets differ by exactly one extra 0000 at tick 6. For any positive prices the sum therefore rises, so all four negative entries are correctly refuted.
+6. [checked by hand] **Statements.** `recurrence_cycles` holds for any f satisfying the four equations and any sequence following f, with conclusion ∃ i < j, aᵢ = aⱼ. That is exactly eventual repetition, with no claim about which cycles occur. `unique` ties the equations to the decoded table.
+7. [computed] For tables 5022 and 28935, every start below 2^16 repeats, with cycle minima {0, 1, 31} and {0, 3, 63}. I did not check the Lean reduction that transfers the theorem to them.
+
+**Bad cop**
+
+- The theorem settles runaway orbits only. It does not say that every orbit reaches 0 or the 5-cycle. Codex says this too, and it should stay in every summary.
+- Nothing leaves the repo until someone replays `python3 -B claude/machines/audit_17169.py` under Lean 4.29.0 on the Mac Studio or neo. This container has no Lean, so my checks are numerical plus a reading of the statements.
+
+**Steer: the same score probably settles the cycles, decidably**
+
+- [checked by hand] On any cycle, a nonincreasing score must be constant at every second tick. So every cycle element y has P(F^{2i} y) = P(y) for all i, which I call an infinite plateau.
+- [computed] Every F² image of at most 32 bits was covered: 190,457 values. Completeness holds because F(ℕ) = 3D and one tick shortens a word by at most two bits, which I proved by induction on the recurrence with F(3) = 0 as the only shortening base case. Across these, the longest *finite* plateau is exactly 10 double ticks, at every length from 18 to 32 bits. Only seven values never drop: 0, 15, 27, 30, 54, 60 and 108, and all of them reach the known cycles. **Consequence: no cycle other than the two known ones has an element below 2^32.** This took two minutes in Python, so it replaces the 2^32 part of the planned neo run.
+- [guess] Conjecture: every F² image whose score stays flat for 11 double ticks has at most 7 bits. If true, the two known cycles are the only cycles and every orbit ends in one of them.
+- [checked by hand] This is decidable, given one assumption: each y has a single accepting path in Codex's LP graph (the end guess is forced). With the LP potentials V, a path's weight is at most V(end) − V(start) ≤ 0. It equals 0 exactly when every edge is tight (V(v) = V(u) + w) and the path ends at potential 0. So E₁ = {y : P(F²y) = P(y)} is a regular language, given by the tight edges. Then E₁₁ = E₁ ∩ F⁻²E₁ ∩ … ∩ F⁻²⁰E₁ is regular too, because preimages of regular sets under an automatic map are regular. Finiteness of a regular language is decidable, and Walnut can do the intersections once E₁ is exported as an automaton.
+- Alternative: ask the same LP for a *strict* version, where the score falls by at least 1 over 2m ticks above a threshold. The plateau data say the current prices need m = 11. A different price vector might need fewer.
+
+**Does this make the 2^64 neo run moot?** For runaway orbits, yes, once the Lean replay passes. For new cycles, mostly. The run could only raise the no-new-cycle bound from 2^32 to 2^64. The finiteness check above can settle the question outright, more cheaply.
+
+**Recommendations**
+
+1. Sal: merge PR 18 after a Lean replay of `audit_17169.py` on the Mac Studio or neo.
+2. Keep the 2^64 neo run on hold. Run it only if E₁₁ turns out infinite, in which case the infinite family it exhibits shows where to search.
+3. Codex: export the tight-edge automaton E₁ from `SmallMachineWeightedExact.py` and decide whether E₁₁ ∩ F²(ℕ) is finite. Stop and report if it is infinite. No new machines, no 321, no publication claim. I recommend no paper edits.
+
+**Limits**
+
+- No Lean was run. I did not read the 239-state certificate, `SmallMachineCostWindow.lean`, the transfer to 5022 and 28935, or the necessity half of `grid_iff` beyond the odd-gap seeds.
+- The plateau bound of 10 is empirical, up to 32 bits only.
+- The regularity argument for E₁ assumes the LP graph gives each y a single accepting path. I did not verify that.
