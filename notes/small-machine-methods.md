@@ -9,6 +9,11 @@ All 64 weighted settings failed on each of the latter two machines.
 The 20 inconclusive settings on 321 are retained for reproducibility.
 We have retired them from the work queue.
 
+The [joint run screen](small-machine-run-screen.md) tests the same one-tick
+contraction strategy on the 15 remaining representatives whose sampled
+orbits repeated quickly. All four main run measures fail on every one of
+them, even allowing any fixed floor. The screen leaves all 15 open.
+
 The [census](small-machine-families.md#why-fifteen-questions-disappear)
 reduced 39 open codes to 24 representatives in 16 rule families. Its
 reductions transfer the existence of escape. We check proof methods on

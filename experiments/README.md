@@ -4,6 +4,8 @@ A family certified by an affine identity applies to all lifts covered by that id
 
 ## Three-state integer recurrences
 
+Run `python3 -B experiments/SmallMachineRunScreen.py` to check the [joint run screen](../notes/small-machine-run-screen.md) on 15 representatives. It replays the finite orbit sample, verifies the repeated scan states behind the counterexamples and checks the four digit bounds for 315.
+
 Run `python3 -B experiments/SmallMachineArithmetic.py` to derive all 24 integer recurrences and one-step output tests and check the [catalogue](../results/small-machine-arithmetic.json). Use `--write` to regenerate it. See the [equations and derivation](../notes/small-machine-arithmetic.md) and [Wolfram Language interface](../notebooks/SmallMachineArithmetic.wl).
 
 ## Machine 17169
