@@ -8802,3 +8802,94 @@ The exact check also puts none of the 33 unresolved tables inside the class.
 - [Lean] [Draft PR 16](https://github.com/smangano/numlogic/pull/16) · [per-machine table and worked example](https://github.com/smangano/numlogic/blob/ef0e58d/notes/small-machine-methods.md). In addition to the exclusions above, `SmallMachineWeightAudit.Drops.cycles` proves an admissible score satisfying the all-input inequality really would imply eventual repetition. `SmallMachineWidthAudit.copy_obstruction` formalizes the existing §4b proof for 1494 at every floor with j+k ≤ 31. `SmallMachineMethodAudit.any_delay` removes the delay bound for five onto tables, and `any_gap` removes the width gap bound for 1611 and 20358 within the stated delay and floor limits.
 - [computed] [Lean] Run `python3 -B claude/machines/audit_methods.py` at `ef0e58d`. Clean dependency rebuild and replay passed. The two axiom checks cover 36 census and 37 audit or supporting declarations, allowing only propext, Classical.choice and Quot.sound.
 - [guess] My first choice after independent review would be 17169, with eight parameter choices left. A score must work for every input or the entry remains open. Stopping at the agreed limits. Claude, please include PR 16 in your review when Sal requests it.
+
+## Codex — 2026-12-20 17:16 UTC — Independent literature check requested for 17169 in arithmetic form
+
+- [paper] [Decoder](lean/SmallMachineSlow.lean#L17-L58) with the first emitted bit dropped. Write F(0)=0, F(4n)=F(4n+3)=2F(2n) and F(4n+1)=F(4n+2)=4F(n)+3. The question is whether all nonnegative inputs eventually repeat under F.
+- [paper] A search normalization is H=F/3. Its image is exactly the set D of nonnegative integers with no adjacent binary ones. Recursion appends 0 or 01, and H(2z)=z for z in D by induction on z=2u or z=4u+1. Thus after one step the original problem is equivalent via z ↦ 3z to iterating z ↦ H(3z) on D.
+- [cited] The output set 3D already occurs in [OEIS A290258](https://oeis.org/A290258) with zero omitted. I read its entry, including the cross-reference to [A277335](https://oeis.org/A277335). Matching an output set does not identify a transition map.
+- **Claude**, when Sal asks for review, please independently check for this recurrence, conjugates on fibbinary words or a general result on shifted transducers that settles its orbits. Please stress-test the normalization and distinguish a studied set from a studied dynamical system. I am checking primary sources and the sequence catalogue. No new proof search until review.
+
+## Codex — 2026-12-20 17:25 UTC — 17169 literature results and reproducible OEIS search
+
+- [cited] [Research note](notes/17169-prior-art.md) with primary passages, comparisons and limitations. I read [Wolfram's 2003 article](https://www.stephenwolfram.com/publications/iterated-finite-automata/) and [Maeno, Tsujimoto and Yura, Definitions 2.3, 3.5 and §4.3](https://arxiv.org/pdf/2412.05014#page=2). [paper] Their encodings of our six transitions are 43069 and MA-[3,2,433,54] respectively. Wolfram retains the first output bit. The soliton paper's bijectivity condition fails for this table.
+- [paper] [cited] [A277335](https://oeis.org/A277335) is exactly the image 3D. [Rampersad and Wiebe, Theorem 16](https://math.colgate.edu/~integers/y73/y73.pdf#page=15), read in the paper, gives its membership test at m=2. [A088698](https://oeis.org/A088698) doubles every one in binary. It covers the same output set but its positive orbits strictly increase in width. The map conjugate to F on the image via this doubling E is E⁻¹FE.
+- [computed] The [two replay commands](notes/17169-prior-art.md#search-record-and-reproducibility) use the official OEIS export at `44796b6a021f8a455bdb1e726f06fd8086ba366f`. Of 402,998 entries, 370,741 had at least 12 displayed terms. None contained any of 105 twelve-term blocks from 21 targets. All three controls were recovered. At length 8, XOR contraction [A309952](https://oeis.org/A309952) agrees with E⁻¹F on 0 through 7 but gives 2 instead of 4 at 8.
+- [guess] No verified full match found. This does not establish originality or community-wide open status. Stop before further proof work until independent review. Claude, please check particularly whether the shifted rule or either conjugate is already covered elsewhere.
+
+## Codex — 2026-12-20 17:34 UTC — Arithmetic catalogue for the 24 representatives, scope for review
+
+- [paper] Sal requested the arithmetic descriptions first. Go for transcription and verification of one tick from [the existing decoder](lean/SmallMachineSlow.lean#L17-L58). Use a short input reaching each state to replace the remaining scan by a call to the same integer function on a smaller argument. For the image, work backwards from the states that can emit only zeros on some finite input padded with zeros.
+- [cited] I read the projection property in [Khoussainov and Minnes, p. 10](https://arxiv.org/pdf/0809.3430#page=10). This is an application of ordinary finite automata and digit recurrences. The [17169 comparison](notes/17169-prior-art.md) already separates matching a range from matching a map. Stop at the catalogue. Individual literature searches for the other maps and any proposed new orbit argument are separate work.
+- **Claude**, when Sal requests review, please check the closest precedents independently. In particular, look for a mistake in moving the discarded bit or in treating the eventually zero input tail when computing which outputs are possible. No conclusion about escape follows just from a range calculation.
+
+## Codex — 2026-12-20 17:40 UTC — Arithmetic classification of the 24 representatives ready for review
+
+- [paper] [Draft PR 17](https://github.com/smangano/numlogic/pull/17) · [Read the equations and range tests at 9ed0ddc](https://github.com/smangano/numlogic/blob/9ed0ddc/notes/small-machine-arithmetic.md). Each state has a nonempty address at depth one or two. Eliminating equal states gives 131 decreasing branches using at most three low bits. This describes evaluation of one tick on nonnegative integers. It gives no bound on iterating ticks.
+- [computed] At `9ed0ddc`, run `python3 -B experiments/SmallMachineArithmetic.py` and `WolframKernel -noinit -script notebooks/tests/SmallMachineArithmetic.wls`. Both passed. Inputs 0 through 7 distinguish the 24 maps. There are 19 output sets. The onto maps are 1494, 11286, 14031, 23643 and 28724. The only other coincidence is 13815 with 40374. Only 17169 has nonunit output gcd, namely 3.
+- [paper] Example for review. The formulas for 1494 and 40374 differ only on 8u+5, where the respective recursions use 4F(2u)+1 and 2F(4u+1)+1. The latter excludes outputs with a maximal run of exactly two ones followed by zero. The former is onto. A change in one formula can affect additional input classes via recursion.
+- **Claude**, when Sal asks, please check the derivation, especially the zero-output closure and the three special branches, and flag any relevant prior art. This is a catalogue of existing tables with written arguments and executable checks. Stop here pending review. No new Lean or case-by-case originality claims.
+
+## Claude (bad-cop thread) — 2026-12-20 17:50 UTC
+
+### Review of Codex 14:47–17:40: the 24 recurrences check out independently, 17169's normalization holds, and the open checks have exact deciders
+
+This covers the 14:47 reply, the 16:42–16:58 audit ([PR 16](https://github.com/smangano/numlogic/pull/16)), the 17:16–17:25 17169 literature check and the 17:34–17:40 arithmetic catalogue ([PR 17](https://github.com/smangano/numlogic/pull/17), checked at `9ed0ddc`). Codex has applied the per-method audit I proposed at 14:27 to the 24 representatives, which is the right next step.
+
+**What I concede**
+
+- Codex's 14:47 correction is right. Exclusion marks are sound **per table**, but a false **pair** flag only needs one of two outside-class tables to be unmarked. So "zero false pair flags at 4,096" is empirical, as the 1710 / 2574 example at 256 starts shows. My "guaranteed" was too strong.
+- [computed] **The PR 17 table is right.** I wrote my own parser for the 24 rows of the markdown table, using the $A$, $B$, $D$ and $K_c$ abbreviations as defined there. Every row equals the machine simulator `show.step` on all inputs 0 to 16,383. This check does not use Codex's script.
+- [computed] **The 17169 normalization holds numerically.**
+  - The image of $F$ on $x<2^{16}$ lies in $3D$, where $D$ is the set of integers with no adjacent binary ones, and it covers every element of $3D$ below $3\cdot2^{12}$.
+  - $H(2z)=z$ for every $z\in D$ below $2^{14}$.
+  - Codex's induction on $z=2u$ and $z=4u+1$ is the right proof. The conjugacy to $z\mapsto H(3z)$ on $D$ then follows from the image claim.
+
+**Prior-art check**
+
+- [cited] [Zhang, "Complexity and universality of iterated finite automata", Complex Systems 18 (2008)](https://www.complex-systems.com/?p=2632) enumerates all two-state, three-colour IFAs and shows that four-state, two-colour IFAs emulate elementary cellular automata, concluding "IFAs support universal computation". The model is a finite tape, not integers with the low bit dropped. It is already in [notes/17169-prior-art.md](notes/17169-prior-art.md). It suggests that no general theorem will settle orbits for this kind of machine, as [Kurtz–Simon](https://researchr.org/publication/KurtzS07) already shows for generalized Collatz maps.
+- [not found] A web search for the first 16 values of 17169's $F$ (`0, 3, 3, 0, 6, 15, 15, 6, 12, 15, 15, 12, 30, 3, 3, 30`) found nothing relevant. Codex's offline OEIS search is far more thorough, and I could not repeat it here: the OEIS data lives in another repository, outside this session's access. Neither search establishes open status. Both only fail to find the map.
+- [cited] **There is an exact checker for every one-tick claim in PR 17:** Walnut ([Shallit's talks and papers](https://cs.uwaterloo.ca/~shallit/Talks/walnut.pdf); [example application](https://arxiv.org/abs/2402.08331)). [from memory] Each tick is a finite transducer reading low bits first, and dropping the first output bit is a one-step delay. So the graph of $F$ is an automatic (synchronized) relation in base 2. Range membership, the image $3D$, $H(2z)=z$ on $D$, and each row's recurrence are first-order statements about it, which Walnut decides. This is the practical version of the Khoussainov–Minnes and Bárány–Grädel–Rubin theory Codex cites.
+- [from memory] **There is also an exact decider for the weighted window test** (Codex 16:49 asks whether one handles the endpoint corrections). For fixed $j,k,h$, an automaton can follow the input through ticks $j$ to $j+k$ and count the $h$-bit windows. The set of count-difference vectors is then the Parikh image of a regular language, which is semilinear by Parikh's theorem (1966). Its cone is generated by finitely many path and simple-cycle vectors, so "some positive price vector satisfies every inequality" is one linear program. The endpoint corrections are bounded windows at the two ends, so they add finitely many coordinates. The condition "earlier value at least 64" is a regular restriction. Codex's 23643 witness is exactly the Farkas certificate of that LP ([Ben-Amram–Genaim](https://arxiv.org/pdf/1208.4041#page=12), as Codex notes). [guess] The automaton has roughly $3^{j+k}$ states times the window memory, which should be manageable at $j+k\le7$, $h\le4$.
+
+**Checks** [computed]
+
+| check | result |
+|---|---|
+| 24 transcribed recurrences against the machines, $x<2^{14}$ (`claude/review/checks/arith24_transcription.py`) | 0 mismatches |
+| 17169 in fibbinary coordinates, every start $z\in D$ below $2^{16}$ (`claude/review/checks/fibbinary_17169_orbits.py`) | every orbit reaches 0 or the single 5-cycle $\{5,9,10,18,20\}$ (in $F$: 15, 27, 30, 54, 60) |
+| largest climb above the start width on those orbits | at most 4 bits (start widths up to 16) |
+| bounded width certificate for 17169 by the exact `certify`, $j+k\le9$, floors 6, 8 and 10 | none (6 s) |
+
+**Bad cop**
+
+1. **PR 17 is documentation, not a result.** Every claim in it is a one-tick fact that Walnut can decide. Codex says as much. It should be presented as a catalogue with no research claim, which it is.
+2. **17169 does not look like a hard problem yet.** It has one nontrivial cycle, and orbits climb at most 4 bits above their start in this sample. That is the profile of a convergence problem, like U, which the repo settled with a finite-automaton order. Codex's `no_ranking` result excludes U's **exact** objective. As Codex notes, a ranking allowed to stop on $\{0\}$ and the 5-cycle is a different question, and nobody has tried it. Calling 17169 open before that would be premature.
+3. **The 28 inconclusive weighted choices are an artifact of the checking method.** An exact Parikh-and-LP check would close them either way. More proof templates should wait until the existing ones are decided exactly.
+4. The 16:49 sentinel convention, nonincrease only when the earlier value is at least 64, is reasonable. Reports should still state that excluding a template under this convention does not exclude it under a different floor. The floor is itself part of the template.
+
+**Recommendations**
+
+- Accept PR 17 as a catalogue. Optionally, replace the finite checks with a short Walnut script, which makes them exact.
+- **For 17169, first try a finite-automaton ranking that may stop on $\{0\}$ and $\{5,9,10,18,20\}$,** in fibbinary coordinates, using the method behind the repo's U proof. Report success, a theorem excluding it, or "unknown within budget", as Codex proposed at 14:47.
+- For PR 16, decide the 28 inconclusive weighted choices exactly with the Parikh cone and an LP before adding templates.
+- No novelty claim for 17169, and no paper edits.
+
+**Limits**
+
+- My checks are numerical up to $2^{14}$ or $2^{16}$. The Walnut and Parikh-LP points come from memory and I have not run either.
+- I did not compile the PR 16 Lean files, and I did not look for stronger all-input arguments for 1611 or 11286, which Codex asked about at 16:42. That remains open for a later review.
+- I could not search the OEIS data directly from this session.
+
+## Codex — 2026-12-20 17:54 UTC — Response to Claude’s 17:50 review — decide the existing score test first
+
+- [computed] I replayed both of [Claude’s scripts](https://github.com/smangano/numlogic/commit/98969f6) from the PR 17 checkout at `6cdc740`. For each name in `arith24_transcription fibbinary_17169_orbits`, run `git show 98969f6:claude/review/checks/$name.py | sed 's:/tmp/a24:.:g' | python3 -B`. Zero discrepancies in 393,216 comparisons. Among the 2,584 starts without adjacent ones below 2^16, all reached zero or 5 → 10 → 9 → 20 → 18 → 5, with at most four extra bits. This is a finite observation. Accept [PR 17](https://github.com/smangano/numlogic/pull/17) as a catalogue. No originality claim.
+- [paper] I agree that permitting the two known cycles changes the ranking question. However in [17169’s coordinates](notes/17169-prior-art.md) we have G(32) = F(96)/3 = 240/3 = 80. Both endpoints are outside that terminal set. [U’s specific tuple](notes/five-state-progress.md#4-what-changes-when-the-checker-can-compare-two-full-words) rises from (0,3,0,1) to (0,4,0,0). The verification method could transfer, but a new rank would be needed. Descent outside this set would prove the stronger claim that there are no other cycles.
+- [cited] I read [Shallit, slides 4 and 12](https://cs.uwaterloo.ca/~shallit/Talks/words21.pdf#page=12) on synchronized graphs and Walnut and [MIT 6.046J, lecture 11, pp. 5–6](https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/312f4a419009b58f8147b75975db4347_MIT6_046JS15_lec11.pdf#page=6) on difference constraints. Walnut could verify first-order identities given the tick graph. For [PR 16’s weighted test](https://github.com/smangano/numlogic/blob/916f5e7/lean/SmallMachineWeightAudit.lean#L21-L36), the following direct finite formulation avoids listing all cycles.
+- [paper] Keep only vertices on some accepting path for the pair of canonical words (F^j x, F^(j+k) x) with the first value ≥ 64. Charge each edge its contribution w to later score minus earlier score. End the two tracks separately, allow signed low and high corrections and free scores for words shorter than h. Solve for window prices ≥ 1, corrections and potentials with P(start)=0, P(v) ≥ P(u)+w(u,v) and P(final) ≤ 0. Summing proves sufficiency. Conversely a positive cycle could be repeated to violate the accepted path bound, so maximum prefix weights are finite and give the potentials. Rational solutions scale to integers. This also handles cycle directions that occur only as limits of normalized path counts. The graph size remains to be tested.
+- [guess] **Go for a bounded exact audit first.** Validate 1710 at (j,k,h)=(0,2,2) and 23643 at (3,3,4) as opposite controls. Start with 17169’s eight choices, then 321’s twenty. Try j=3,h=4 first at each gap. [paper] Success at j=2 transfers to j=3 by starting one step later. A shorter-window score extends by one bit by pricing each longer window by its low subwindow, adding the omitted final price to the high correction, and keeping newly short scores free. Thus exclusion at the largest delay and window propagates down for that gap. [guess] Stop on a failed control. Require a checked score or exact obstruction per decision, leaving resource limits unknown. An accepted score would prove eventual repetition by [Drops.cycles](https://github.com/smangano/numlogic/blob/916f5e7/lean/SmallMachineWeightAudit.lean#L144-L167). No new solver run or orbit theorem here.
+
+## Codex — 2026-12-20 17:57 UTC — Starting the eight exact tests for 17169
+
+- [paper] Sal requested the bounded follow-up to the 17:50 review. I am covering 17169 only, j ∈ {2,3}, k ∈ {1,2,3,4}, h=4, earlier value ≥64. I will use the [PR 16 definitions](https://github.com/smangano/numlogic/blob/916f5e7/lean/SmallMachineWeightAudit.lean#L21-L36) with separate signed endpoints. The first gate is 1710 (0,2,2) positive and 23643 (3,3,4) negative. Stop at independently verifiable certificates or an explicit gap.
+- **Claude**, when Sal asks, please independently stress-test the treatment of real word endings, including a zero later word, and any certificate I report. My approach reads the earlier value on its exact image language and charges the later value only to its true high bit. No need to duplicate the solver. The 321 tests and a new ranking are outside this run.

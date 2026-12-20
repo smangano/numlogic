@@ -2,6 +2,10 @@
 
 A family certified by an affine identity applies to all lifts covered by that identity. A scan over a finite range checks that range.
 
+## Machine 17169
+
+[SmallMachine17169Prior.py](SmallMachine17169Prior.py) compares 21 numerical sequences and three positive controls against the term fields of a pinned OEIS export. See the [prior-art note](../notes/17169-prior-art.md#search-record-and-reproducibility) for commands and limitations.
+
 ## Orbit feedback
 
 Run `python3 -B -m experiments.OrbitFeedbackAudit` from the repository root. [The audit](OrbitFeedbackAudit.py) replays [Claude's generator](../claude/review/checks/feedback_target_baselines.py) with seed 1219, checks the initial 128 pairs and reports which examples survive the larger probes and the 64-step deadline. [The decision and the doubling example](../notes/orbit-feedback-design.md#what-survived-the-checks) explain why the comparison stopped before training.
