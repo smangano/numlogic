@@ -104,7 +104,7 @@ def compare(original, unresolved, targets, projected, groups):
     for c in sorted(original):
         by_rule[canonical(dec(c, 3))].append(c)
     require(groups == [by_rule[k] for k in sorted(by_rule)], "Renaming mismatch")
-    print("Rule    States with equal emissions | Original codes -> open representatives")
+    print("Rule    States with equal emissions | Original codes -> audit representatives")
     counts = [0, 0, 0]
     for rule, codes in sorted(by_rule.items()):
         table = dec(codes[0], 3)
@@ -114,7 +114,7 @@ def compare(original, unresolved, targets, projected, groups):
         require(set(final) <= set(codes), "Projection crossed rule groups")
         print(rule, loss, codes, "->", final)
     require(counts == [10, 21, 9], "Unexpected emission counts")
-    print("40 tables, 17 rules, 39 open tables, 24 open representatives.")
+    print("40 tables, 17 rules. After Gray reduction: 39 tables, 24 audit representatives.")
 
 
 def examples():

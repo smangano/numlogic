@@ -288,6 +288,36 @@ theorem odd_gaps_321 {j k : Nat} {p : Nat → Int}
   · exact refute (show Check 321 3 1 2 [66,16] by decide +kernel) hj (.inl rfl) hp
   · exact refute (show Check 321 3 3 2 [132,66,66,49] by decide +kernel) hj (.inl rfl) hp
 
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 8192 in
+/-- From tick 3 to tick 6 the five seeds gain one 0000 window in total
+and both endpoint multisets agree. The intermediate values stay above
+the cutoff, so three one-tick comparisons give the same contradiction. -/
+theorem odd_gaps_17169 {j k : Nat} {p : Nat → Int}
+    (hj : j ≤ 3) (hk : k = 1 ∨ k = 3) (hp : WindowScore 4 p) :
+    ¬ Drops 17169 j k p := by
+  let seeds := [82564,278824,279176,328004,526356]
+  have ok : (∀ x ∈ seeds, Wide 17169 3 4 x) ∧
+      Beats 4 (seeds.map fun x => run 17169 x 3) (seeds.map fun x => run 17169 x 6) := by
+    unfold seeds
+    decide +kernel
+  intro drop
+  have le (xs : List Nat) (hs : ∀ x ∈ xs, Wide 17169 3 4 x) :
+      total p (xs.map fun x => run 17169 x 6) ≤ total p (xs.map fun x => run 17169 x 3) := by
+    induction xs with
+    | nil => exact Int.le_refl _
+    | cons x xs ih =>
+      have hx := hs x (by simp)
+      have head : p (run 17169 x 6) ≤ p (run 17169 x 3) := by
+        rcases hk with rfl|rfl
+        · have one := later drop hj x hx.1
+          have two := later drop (d := 4) (by omega) x (hx.2 rfl 1 (by simp))
+          have three := later drop (d := 5) (by omega) x (hx.2 rfl 2 (by simp))
+          exact Int.le_trans three (Int.le_trans two one)
+        · exact later drop hj x hx.1
+      exact Int.add_le_add head (ih (fun y hy => hs y (List.mem_cons_of_mem _ hy)))
+  exact (Int.not_lt_of_ge (le _ ok.1)) (ok.2.strict hp)
+
 /-- Consequently no certificate checked by SmallMachineCost can exist in
 the given parameter range with such a score. -/
 theorem no_certificate {d : SmallMachineCost.Cert} {h : Nat}

@@ -8,6 +8,7 @@ from pathlib import Path
 import tempfile
 
 import audit_families as families
+import audit_17169
 from audit_families import require
 from prove import certify
 from show import dec, step
@@ -15,7 +16,8 @@ from show import dec, step
 CHECKS = {
     "WidthAudit": "W.bound W.cycles grid_iff checked outside copy_record copy_obstruction",
     "ExpansionAudit": "checked counterexample no_certificate",
-    "WeightAudit": "WindowScore.proper Drops.cycles excluded odd_gaps_321 no_certificate",
+    "WeightAudit": "WindowScore.proper Drops.cycles excluded odd_gaps_321 odd_gaps_17169 no_certificate",
+    "17169": "checked cycles grid_iff family",
     "MethodAudit": ("mask_obstruction row_obstruction injection_iff no_missing_value "
                     "parity_split onto_obstruction five_onto any_delay any_gap"),
     "OrbitAudit": "checked high_cycle must_skip no_ranking arbitrary_gap wide_gap",
@@ -27,7 +29,8 @@ CHECKS = {
 }
 
 EXTRA = ("Permutation WideCycles Windows U UCell UFront UMersenne UEnvelopeLower RankCore "
-         "WidthAudit WeightAudit MethodAudit OrbitAudit ExpansionAudit")
+         "WidthAudit WeightAudit MethodAudit OrbitAudit ExpansionAudit "
+         "CostWindow 17169Cert 17169Arithmetic 17169")
 
 EVALS = """open SmallMachineFamilies SmallMachineMethodAudit SmallMachineOrbitAudit
 #eval toString (SmallMachineWidthAudit.witnesses.map fun r => [r.1,r.2.1,r.2.2])
@@ -76,8 +79,12 @@ def report(path):
     require(1710 in cost and not any(certify(dec(1710, 3), 3, 3, k, 6) for k in (3, 4)),
             "Lost weighted control")
     example()
+    audit_17169.replay_odd()
+    require(audit_17169.DATA.read_text() == audit_17169.lean_certificate(),
+            "17169 certificate differs")
     lines = []
     missing = Counter()
+    working = Counter()
     high = 0
     for width_row, cycle_row, expansion_row, bounds in zip(widths, cycles, expansions, limits):
         code, a, b = width_row
@@ -100,17 +107,22 @@ def report(path):
         for j, bound in enumerate(bounds):
             for k in range(1, 5):
                 for h in range(bound + 1, 5):
-                    if not (code == 321 and h == 2 and k in (1, 3)):
+                    if code == 17169:  # SmallMachine17169.grid_iff
+                        require(h == 4 and j >= 2, "Unexpected 17169 setting")
+                        if k in (2, 4):
+                            working[code] += 1
+                    elif not (code == 321 and h == 2 and k in (1, 3)):
                         missing[code] += 1
         reading = "retain" if permutes else "lose"
         lines.append(f"| {code} | {reading} | {seed} | {period} | {min(loop)} | "
                      f"{a}, {b} | {missing[code]} |")
-    require(high == 22 and missing == {321: 20, 17169: 8}, "Unexpected coverage")
+    require(high == 22 and missing == {321: 20} and working == {17169: 4},
+            "Unexpected coverage")
     table = "\n".join(lines)
     print(table)
     note = families.ROOT / "notes" / "small-machine-methods.md"
     require(table in note.read_text(), "Representative table differs from the note")
-    print("24 representatives, 22 cycles above 255, 1,508/1,536 weighted cases excluded.")
+    print("24 original representatives. Weighted cases: 1,512 excluded, 4 feasible, 20 open.")
 
 
 if __name__ == "__main__":

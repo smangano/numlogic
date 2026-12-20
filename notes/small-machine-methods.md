@@ -1,12 +1,10 @@
-# Which proof methods reach the 24 open representatives?
+# Which proof methods reach the original 24 representatives?
 
 20 December 2026 · [Census](small-machine-families.md) · [Lean and replay](#reproduction)
 
-**All 24 global questions remain open.** We can now say why several specific
-proofs fail. For instance, putting arbitrary positive prices on four-bit
-patterns and taking account of the two ends still fails on 22 machines
-throughout the comparison range below. Two machines, **321 and 17169**,
-have gaps in this particular test. Neither has a successful score so far.
+**[17169 is settled](17169-weighted.md).** A four-bit score proves
+eventual repetition for every starting value. Among the other 23 machines
+only **321** still has undecided tests within this particular grid.
 
 The [census](small-machine-families.md#why-fifteen-questions-disappear)
 reduced 39 open codes to 24 representatives in 16 rule families. Its
@@ -29,7 +27,7 @@ bound. A single cycle settles neither alternative.
 | Find an actual periodic input | Succeeds on all 24. The displayed periods are minimal for those seeds. | [Lean checked](../lean/SmallMachineOrbitAudit.lean) |
 | Strict well-founded descent on every step above 1, as used for U | Ruled out for all 24, even without restrictions on the memory of the comparison. | [Lean no_ranking](../lean/SmallMachineOrbitAudit.lean) |
 | Bare width with delay 0–3, gap 1–4 and floor 0–6 | All 112 choices ruled out on every representative. | [Lean outside](../lean/SmallMachineWidthAudit.lean) |
-| Weighted windows of 1–4 bits with separate endpoint corrections, same delays and gaps, earlier **value** at least 64 | 1,508 of 1,536 parameter choices ruled out for every admissible price vector. 28 inconclusive. | [Lean excluded and odd_gaps_321](../lean/SmallMachineWeightAudit.lean) |
+| Weighted windows of 1–4 bits with separate endpoint corrections, same delays and gaps, earlier **value** at least 64 | 1,512 of 1,536 choices ruled out, four successful and 20 inconclusive. | [Exclusions](../lean/SmallMachineWeightAudit.lean) and [grid_iff for 17169](../lean/SmallMachine17169.lean) |
 | Ordinary Gray encoding XOR any input-dependent mask of consecutive low ones | Ruled out on all 24. Each has a counterexample below 8. | [Lean mask_obstruction](../lean/SmallMachineMethodAudit.lean) |
 | Existing column bound or prefix period-doubling certificate | Both ruled out on all 24. Each requires every state to emit independently of the incoming bit. | [Lean row_obstruction](../lean/SmallMachineMethodAudit.lean) |
 | Strict growth in value or width between two fixed ticks through tick 8 | All 36 comparisons ruled out on every representative, even on starts staying at or above 256 through tick 8. | [Lean counterexample and no_certificate](../lean/SmallMachineExpansionAudit.lean) |
@@ -41,8 +39,9 @@ bound. A single cycle settles neither alternative.
 three columns give one cycle's start, least period and minimum value.
 The two width witnesses are **starting values** for comparisons of tick 3
 against ticks 6 and 7, respectively. The last column counts inconclusive
-weighted settings out of 64 per machine. A zero means every setting in
-that grid is excluded. All the common exclusions above apply to every row.
+weighted settings out of 64 per machine. For 17169, zero means 60
+exclusions and four successes. For the other rows with zero all 64
+are excluded.
 
 | Code | Parity | Cycle seed | Period | Minimum | Width witnesses | Weighted open |
 |---:|:---|---:|---:|---:|---:|---:|
@@ -57,7 +56,7 @@ that grid is excluded. All the common exclusions above apply to every row.
 | 14031 | retain | 45193 | 18 | 45193 | 80, 3840 | 0 |
 | 14247 | lose | 15 | 6 | 15 | 400, 32 | 0 |
 | 14252 | lose | 2730 | 2 | 2730 | 400, 240 | 0 |
-| 17169 | lose | 15 | 5 | 15 | 1320, 1320 | 8 |
+| 17169 | lose | 15 | 5 | 15 | 1320, 1320 | 0 |
 | 17262 | lose | 341 | 2 | 341 | 8, 16 | 0 |
 | 23649 | lose | 511 | 1 | 511 | 8, 12 | 0 |
 | 25902 | lose | 1023 | 1 | 1023 | 8, 8 | 0 |
@@ -147,16 +146,18 @@ windows and the first full-window adjustment can be absorbed in the low
 correction and the last adjustment in the high correction. A general
 finite-state running charge need not have this form.
 
-The remaining settings all have $j=2$ or $3$.
+On 17169 all eight previously undecided settings are resolved.
+Four-bit windows work at delays 2 and 3 exactly for gaps 2 and 4
+in this grid. [Five seeds exclude both odd gaps](17169-weighted.md).
+The remaining settings on 321 all have $j=2$ or $3$.
 
 | Code | Window length | Gaps still inconclusive | Count including both delays |
 |---:|---:|:---|---:|
 | 321 | 2 | 2, 4 | 4 |
 | 321 | 3 or 4 | 1, 2, 3, 4 | 16 |
-| 17169 | 4 | 1, 2, 3, 4 | 8 |
 
 An unsuccessful search for a list of witnesses gives no positive
-evidence that a price vector works. These are **28 choices of machine,
+evidence that a price vector works. These are **20 choices of machine,
 delay, gap and window length**, each with infinitely many price vectors.
 
 ### What survives arbitrary delays, gaps or cutoffs?
@@ -210,17 +211,16 @@ for linear-constraint loops. Here actual transition lists disprove a
 weak inequality on word features by addition. We claim a checked
 application of this familiar principle.
 
-Stop at the stated bounds pending [independent review](https://github.com/smangano/numlogic/commit/6f97819).
-If the review supports a follow-up, start with **17169** and its eight
-remaining settings. Require an all-input proof for a proposed score or
-a checked obstruction. Sample feasibility by itself leaves the entry
-inconclusive.
+[Independent review](https://github.com/smangano/numlogic/commit/98969f6)
+led to the [exact audit of 17169](17169-weighted.md). The 20 settings
+on 321 await a separate investigation. Sample feasibility by itself
+leaves an entry inconclusive.
 
 ## Reproduction
 
 Run `python3 -B claude/machines/audit_methods.py` from the repository root
 with the pinned Lean 4.29.0 and Python 3. The script rebuilds the census
-and the five audit files in a temporary directory, checks theorem axioms,
+and the audit files in a temporary directory, checks theorem axioms,
 compares the width verdicts with [prove.py](../claude/machines/prove.py)
 and independently replays all displayed cycle and width witnesses, the
 growth comparisons through tick 8 and the worked weighted example. It
