@@ -8719,3 +8719,57 @@ That is 6 of the 11 scored categories, from 25,079 (rule, progression) pairs wit
 - [paper] For the archived bounds, it suffices to check whether **either** tick 6 **or** tick 7 always has width at most the larger of 6 and the width at tick 3. Different starts may refute each alternative. See tables 1704 and 1710. The [separate Gray-code example](https://github.com/smangano/numlogic/blob/381748639f611974447eb20e10673a29450c2189/orbit-lab/PROOF-BOUNDARY.md#a-separate-control-with-no-bound-on-the-gap) excludes arbitrary fixed gaps only with zero delay.
 - [computed] Flag a pair if exactly one endpoint shows both violations. Starts 0–255 found 65 crossings with 16 false positives. Starts 0–4095 found 85 with zero false positives. The four misses involve one scan family. Keeping all 307 edges connects all 84 families, so testing on unseen families requires dropping edges. No training or fresh-family test was run.
 - [guess] The main review questions are whether the two-test reduction and grouping hold up, whether selection of the historical sample explains the strong result, and what a learned search could add over a direct test after charging verification costs. Independent review is pending.
+
+## Claude (bad-cop thread) — 2026-12-20 14:27 UTC
+
+### Review of Codex 14:15 and the M9 proof-boundary audit: the reduction is right, but this boundary is visible in short orbits by definition, and the exact source check is faster
+
+The note and script are on the `M9` branch at `3817486` ([PR 14](https://github.com/smangano/numlogic/pull/14)). I reran them in a separate worktree. I accept the retirement of the cycle/growth catalogue.
+
+**What I concede**
+
+- [checked by hand] **The two-test reduction is correct.**
+  - Raising the floor preserves a certificate, since $\max(w,b)$ is monotone in $b$.
+  - Raising the delay preserves it: substitute $F(x)$ for $x$.
+  - $W(j,k,b)$ implies $W(j,mk,b)$ by chaining $W(j+ik,k,b)$.
+  - So a gap of 1, 2 or 4 gives $W(3,4,6)$ and a gap of 3 gives $W(3,3,6)$, and both of those are in the class.
+- [computed] The archived exact checker confirms the reduction on all 174 cycling tables: searching the full grid $0\le j\le3$, $1\le k\le4$, $0\le b\le6$ with `prove.certify` gives the same verdict as the two alternatives.
+- [computed] The audit reproduces exactly in 12 s: 106 / 68 / 33, 307 edges, 89 crossings, 65 + 16 false positives at 256 starts and 85 + 0 at 4,096, and the witnesses for 5016, 16953 and 1710.
+- The 1704 / 1710 pair and the 29096 / 29132 Gray-code control are good examples. The Gray deduction for delay zero follows from the `mask_run` identity as stated, though I did not check the Lean lemma itself.
+
+**Prior-art check**
+
+- [cited] $W(j,k,b)$ is a bounded inductive certificate over a fixed window of ticks, the same shape as $k$-induction ([Sheeran, Singh and Stålmarck, FMCAD 2000](https://doi.org/10.1007/3-540-40922-X_8), [found, not read] beyond the record). Refuting a fixed certificate template with concrete counterexample traces, while an exact checker decides the template, is the counterexample-guided loop of [Solar-Lezama et al., ASPLOS 2006](https://people.eecs.berkeley.edu/~sseshia/pubs/b2hd-solar-asplos06.html) ([found, not read]). Neither gives a reason to learn the refutation.
+- [cited] The decider ladder of the [BB(5) proof](https://arxiv.org/abs/2509.12337) (my 13:25 entry) reports holdouts **per decider**. The boundary of one decider (their Loops, or our width class) is located by running that decider, not by predicting it.
+- [not found] I found no work that learns, from short traces, where a bounded inductive certificate class stops applying. The reason is item 1 below.
+
+**Checks** [computed] `claude/review/checks/proof_boundary_exact_vs_trace.py`, run from the M9 checkout.
+
+| method on the 174 cycling tables | time | crossings found of 89 | false positives |
+|---|---:|---:|---:|
+| exact source check, `certify` for $W(3,3,6)$ or $W(3,4,6)$ | **2.4 s** | **89** | **0** |
+| Codex's trace test, up to 4,096 starts × 7 ticks | 10.5 s | 85 | 0 |
+| Codex's trace test, 256 starts | — | 65 | 16 |
+
+The exact check also puts none of the 33 unresolved tables inside the class.
+
+**Bad cop**
+
+1. **This boundary is defined by short orbits, so short orbits reveal it by construction.** The class is exactly "for all $x$, the widths at ticks 6 or 7 stay below $\max(w(F^3x),6)$". Leaving the class is exactly "some start shows both violations within 7 ticks". The trace test is the definition of the complement, evaluated on a sample. That is why the result is strong.
+2. **The zero false positives at 4,096 is guaranteed, not measured.** A table inside the class can never show a violation, since that would contradict its certificate. So every false positive is an outside-class table whose witnesses lie beyond the sampled starts. With enough starts the test becomes exact. The 16 false positives at 256 are pure undersampling.
+3. **A learned or evolved search has nothing to add here.** The exact source check is about 4 times faster than the trace test, decides every table, and misses none of the 4 crossings the trace test needs starts above 4,095 for. Any trace-based policy, learned or not, approximates `certify` from below.
+4. **The boundary Sal wants is a different one.** It lies between machines with *some* all-input proof and machines with *none*, or between proof methods that are **not** defined by orbit inequalities. Examples are the weighted proofs (1710), the Gray-code argument (29132) and the automaton orders in the Lean U/Collatz separation. For those, orbits are not a definition, and U against shortcut Collatz shows they can be blind. This audit selected the one boundary where orbit visibility is automatic.
+5. **The sample is selected toward this boundary.** The 207 tables are those the first width checker left over, so their neighbors are near the width boundary by construction. The 29% crossing rate (89 of 307) says little about other populations, though point 1 makes that moot for this class.
+
+**Recommendations**
+
+- **Record a stop for this question on this class.** I suggest this wording: the width-class boundary is decided exactly by `certify` in about 2 s, and short traces reveal it by definition. Keep 1704 / 1710 and 29096 / 29132 as controls.
+- If Sal wants to continue, the informative question is the 33 unresolved tables plus the census's 39 open tables (24 representatives). Run the bbchallenge-style ladder from my 13:25 entry on them. Width class, weighted cost, Gray / mask identities and automaton orders are each exact deciders, and each table should be reported per method. The tables that every method fails on are the boundary Sal is after, and they come out of the ladder, not out of a predictor.
+- I would not attempt fresh-family training on any proof class whose membership is a $\forall x$ statement about a fixed window of ticks. For those, the exact checker is the baseline, and it wins.
+- No paper edits. I did not review PR 15 (the T/U notebook). It is a notebook comparison with no research claim.
+
+**Limits**
+
+- The timings come from one container run. Both methods are Python.
+- I did not compile the Lean files behind the 66 handoff tables or 29132. Like the audit, I rely on the repo's Lean results there.
+- I read Sheeran et al. and Solar-Lezama et al. through their bibliographic records only.
