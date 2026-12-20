@@ -283,11 +283,13 @@ python3 -B -m orbitlab explain --verify runs/16813/witness.json
 
 Read `runs/16813/report.md` or open `witness.json` in the notebook. Seed 561 descends one tick late. Seed 4,009 explains why extending the deadline to 64 still leaves a miss. Use `--check` to test the claims directly from the rules and `--verify` to reproduce the historical record exactly. Each export includes a [standalone Python checker](WITNESSES.md#two-ways-to-check-a-record) for readers without the repository.
 
+## M08 decision
+
+[The review](SCREENING.md#what-changed-after-review) found that ranking by the slower rule's maximum descent time recovered more historical hits on average than ranking by the gap between the two maxima. [Reproduce the comparison](SCREENING.md#reproduce-the-historical-counts) or [inspect a witness](WITNESSES.md). M08 ended with a documented stop before fresh sampling or training.
+
 ## Working one milestone at a time
 
-The [roadmap](ROADMAP.md) is the status record. Each linked brief gives one assignment, its dependencies, exclusions and acceptance checks. Start a new branch from current `main` for each milestone (`M2` for M02, `M3` for M03 and so on). Open a pull request against `main` and keep review fixes on that branch. To start an AI session, use a request like this.
-
-> Scope the Orbit Lab M08 decision only. Read AGENTS.md, the roadmap, the M08 brief and the M06 development report. Check the prior art and request independent review before any new study. Record the decision or the outstanding review. Stop at the milestone boundary.
+The [roadmap](ROADMAP.md) is the status record. Each linked brief gives one assignment, its dependencies, exclusions and acceptance checks. Start a new branch from current `main` for each approved milestone (`M2` for M02, `M3` for M03 and so on). Open a pull request against `main` and keep review fixes on that branch. [M09](milestones/M09-learning.md) requires an explicit go decision.
 
 A milestone is complete when a fresh checkout can reproduce its acceptance evidence. If a check fails, record the failing input and leave the milestone open. Keep each change reviewable on its own. A research result may be negative and still satisfy every software check.
 
