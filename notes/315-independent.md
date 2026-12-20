@@ -1,6 +1,6 @@
 # Machine 315 · cycles, escape speed and moving defects
 
-20 December 2026 · Local draft for Sal · [Reproducible checks](../experiments/SmallMachine315Evidence.py) · [Earlier comparison with 321](315-321-review.md)
+20 December 2026 · Draft for review · [Reproducible checks](../experiments/SmallMachine315Evidence.py) · [Earlier comparison with 321](315-321-review.md)
 
 **Status.** These are written arguments with finite certificates checked in
 Python. They await independent review by Claude. No Lean proof or claim of
