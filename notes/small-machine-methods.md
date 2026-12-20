@@ -2,9 +2,11 @@
 
 20 December 2026 · [Census](small-machine-families.md) · [Lean and replay](#reproduction)
 
-**[17169 is settled](17169-weighted.md).** A four-bit score proves
-eventual repetition for every starting value. Among the other 23 machines
-only **321** still has undecided tests within this particular grid.
+Two of these representatives now have all-input proofs. A four-bit score
+settles [17169](17169-weighted.md). The longest run of binary zeros settles
+[321](321-zero-runs.md), the only machine with undecided tests in the grid.
+The number of inconclusive tests is a poor guide to the difficulty of
+the orbit question.
 
 The [census](small-machine-families.md#why-fifteen-questions-disappear)
 reduced 39 open codes to 24 representatives in 16 rule families. Its
@@ -213,8 +215,9 @@ application of this familiar principle.
 
 [Independent review](https://github.com/smangano/numlogic/commit/98969f6)
 led to the [exact audit of 17169](17169-weighted.md). The 20 settings
-on 321 await a separate investigation. Sample feasibility by itself
-leaves an entry inconclusive.
+on 321 remain inconclusive. Sample feasibility by itself leaves an entry
+inconclusive, and the [zero-run argument](321-zero-runs.md) needs none of
+these settings.
 
 ## Reproduction
 

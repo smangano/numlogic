@@ -21,8 +21,9 @@ The score inequality alone allows further cycles. The [eleven-comparison
 proof](17169-cycles.md) shows that zero and
 $15\to30\to27\to60\to54\to15$ are the only cycles of 17169.
 The result also settles eventual repetition for tables **5022 and 28935**
-by [earlier reductions](../lean/SmallMachineFamilies.lean), leaving
-36 unresolved tables represented by 23 machines. The transfer concerns
+by [earlier reductions](../lean/SmallMachineFamilies.lean). That left
+36 unresolved tables represented by 23 machines before the
+[solution of 321](321-zero-runs.md). The transfer concerns
 eventual repetition. It gives no classification of the cycles or the
 weighted tests of those two other tables. Ordinary Collatz is a different map.
 

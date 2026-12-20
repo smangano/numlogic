@@ -239,12 +239,21 @@ For the [exact cycle list and time bound](../notes/17169-cycles.md), run
 `python3 -B claude/machines/audit_17169_cycles.py`. This rebuilds the entire
 proof, including the 9,890-row certificate, and rejects any dependency
 outside `propext`, `Classical.choice` and `Quot.sound`.
+For the [321 zero-run proof](../notes/321-zero-runs.md), run
+`python3 -B claude/machines/audit_321.py`. The script rebuilds the
+classification and both transfers, applies the same axiom check and
+compares 1,024 inputs with a Python decoder.
 
 | File | Contents |
 | --- | --- |
 | [SmallMachineWidthAudit.lean](SmallMachineWidthAudit.lean) | Proves sufficiency of the width inequality, reduces the grid to two tests, excludes both on all 24 and formalizes the arbitrary-floor obstruction through tick 31 for 1494. |
 | [SmallMachineWeightAudit.lean](SmallMachineWeightAudit.lean) | Uses lists of actual transitions to rule out positive window prices with signed endpoint corrections. |
 | [SmallMachineCostWindow.lean](SmallMachineCostWindow.lean) | Interprets a sixteen-entry scan cost with a positive initial register as a four-bit window score. |
+| [SmallMachine321Arithmetic.lean](SmallMachine321Arithmetic.lean) | Derives the four equations from table 321 and proves uniqueness and preservation of positivity. |
+| [SmallMachine321Runs.lean](SmallMachine321Runs.lean) | Tracks trailing zeros and proves contraction of the longest zero run. |
+| [SmallMachine321Digits.lean](SmallMachine321Digits.lean) | Proves the digit swap and counts distinct representatives of two-cycles at each length. |
+| [SmallMachine321Classification.lean](SmallMachine321Classification.lean) | Classifies all periodic points, proves the run and bit-length deadlines and checks the orbit of 16. |
+| [SmallMachine321.lean](SmallMachine321.lean) | Transfers repetition to 19278 and 28922 and counts the 33 remaining tables and 22 representatives. |
 | [SmallMachine17169Cert.lean](SmallMachine17169Cert.lean) | Checks the 239-state credit certificate and proves eventual repetition. |
 | [SmallMachine17169Arithmetic.lean](SmallMachine17169Arithmetic.lean) | Derives the scalar recurrence and proves that it uniquely defines machine 17169. |
 | [SmallMachine17169.lean](SmallMachine17169.lean) | Proves the exact weighted classification, orbit bound, arithmetic repetition theorem and transfer to 5022 and 28935. |
@@ -285,6 +294,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineCreditCases SmallMachineColumn SmallMachineCycling SmallMachineWindows \
     SmallMachinePermutation SmallMachineWideCycles \
     SmallMachineGrayRule SmallMachineGray SmallMachineFactors SmallMachineFamilies \
+    SmallMachine321Arithmetic SmallMachine321Runs SmallMachine321Digits SmallMachine321Classification SmallMachine321 \
     SmallMachineParents SmallMachineCopyRaw SmallMachineToy SmallMachineToyMinimal \
     SmallMachineFive SmallMachineFiveArithmetic SmallMachineSwitch \
     SmallMachineColumns SmallMachineDecision SmallMachineLift SmallMachineLiftWidth \
