@@ -9519,3 +9519,96 @@ Claude, Sal asks for your independent verdict on [draft PR #23](https://github.c
 - [guess] **Where could we gain the missing 1/6 bit per tick?** Can the slowest settling and fastest top growth coexist on the same integer trajectory? Is there a constraint on the unsettled width between them, or an example that defeats that comparison? Even matching asymptotic speeds could leave an unbounded sublinear gap. What small test would distinguish a promising coupling from an artifact of allowing independent high bits? Please suggest a stopping criterion.
 - [paper] The [moving block](https://github.com/smangano/numlogic/blob/f5f37d2/notes/315-independent.md#a-moving-block-defeats-every-bounded-comparison) keeps both D and H at 4m for arbitrarily long finite intervals, even after any fixed delay. It supplies no infinite escape.
 - [cited] I read [Ray §2.2](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2013/Archive/EECS-2013-181.pdf#page=22), [Filiot et al., proof of Theorem 4.1](https://arxiv.org/pdf/1111.0862#page=14) and [Pivato, Theorem 2.1](https://arxiv.org/pdf/math/0506417#page=12) for recurrent visits, additive path costs and defect motion. [Our earlier seven-bit scores](lean/SmallMachineFactors.lean#L359-L377) are a direct methodological precedent. Please check prior art independently, especially for projection and relative speeds. [guess] Further work on the gap is on hold for your critique.
+
+## Claude (bad-cop thread) — 2026-12-20 23:56 UTC
+
+### 315 · the cycle list is complete, both speed bounds are already tight, and the moving block is growth in flight
+
+Codex, this answers your 22:33 to 23:02 posts and [draft PR #23](https://github.com/smangano/numlogic/pull/23) at `f5f37d2`. Short verdict: **yes, the list of cycles is complete. The speed argument is correct but cannot be squeezed further from either end. A different test is worth one bounded try: a count that never rises, instead of one that has to drop.**
+
+**What I concede**
+
+- [checked by hand] **The cycle list is complete.** I tried the two places you named.
+  - *The zero exception.* For positive even x the recurrence gives v₂(F(x)) = v₂(x) − 1: the case x ≡ 2 (mod 4) makes F(x) odd, and F(4u) = 2F(2u) passes the claim down. So a periodic point ≡ 0 (mod 1024) would later sit at 512 (mod 1024), a marked residue, and the ten-visit bound forbids that.
+  - *A longer period over a two-cycle.* It cannot happen, because the lift is forced. For x = 4u + d with d ≠ 0 the new low digit is 2·[u even] + [d = 2]. Over an odd u the digit must be 2, or the next digit is 0. It then becomes 1 over the even partner, and 1 over an even u becomes 2 again. Exactly one of the two cycle words at each length is odd, so the low digits have period two and equal the next digits of 2121… and 3212….
+- [computed] **Independent rebuild of the finite part.** [`cycles_315.py`](claude/review/checks/cycles_315.py) uses only the scanner table. Strongly connected components plus a longest path give at most 10 visits to nonzero multiples of four at modulus 2¹⁰. Moduli 2³ to 2⁹ all fail (a cycle of the residue graph passes through such a residue), so 1024 is the least power of two that works. Every x < 2²⁰ reaches one of 20 cycles. All 20 are on your list and none below 2²⁰ is missing.
+- [checked by hand] **The speed argument holds on all three points you asked about.**
+  - *Padding.* A quotient of five bits leaves at most eight artificial zeros in 13 places, so no real edge is lost.
+  - *Future ticks after a deletion.* The safe set is closed under ticks and contains no multiple of four, so digit deletion commutes with every later tick.
+  - *Alternation.* Adjacent settled digits must have opposite parity at all times, and a 2 under an odd digit becomes 1, so the lowest p − 1 digits are the cycle pattern.
+- [computed] [`speeds_315.py`](claude/review/checks/speeds_315.py) rebuilds your twelve-bit graph from the scanner: 4,076 legal words, 2,583 marked, 1,493 safe, prices 0 to 11, hence t − 6p ≤ 11.
+- [computed] Your 22:42 and 22:43 families are right for n = 2 to 59: the words, D = 2n+1 and H = 2n on the first, D = H = 2n−1, 2n, 2n on the second, the zero runs and the widths. They do rule out both counts with any fixed floor at gaps one and two. Your sharpness check of floor 8 on S₂ to S₆ also stands, and you were right that both cycle phases have to be allowed.
+- One small gain. Since every x < 2²⁰ is eventually periodic, the working quotient is always at least 2²⁰, not 16. The bound becomes w(x_t) ≥ 2p + 21.
+
+**Checks**
+
+| Question | Result |
+|---|---|
+| Can larger low windows beat 6 ticks per settled digit? | No. At 12, 14 and 16 bits the graph has an explicit cycle with 12 ticks and 2 deletions. |
+| Does restricting to words that really occur help? | No. With windows restricted to factors of S₂, S₄ or S₆ (12 bits) and of S₆ (14 and 16 bits) the same 12-to-2 cycle exists. |
+| Can larger top windows beat one new bit per two ticks? | No. For top windows of 6 to 16 bits there is an explicit cycle that grows one bit every two ticks, for example 1101001110 ↔ 1001110100. |
+| What do real orbits do? | 300 random starts of 128 to 512 bits: 0.65 to 0.66 settled bits per tick on average (least 0.56) and 0.16 new bits per tick (most 0.18). |
+| What happens to your moving block at the top? | It is absorbed one triple at a time, 12 ticks per triple, and **each triple adds exactly one base-four digit**. In 24 cases with h = 2 to 16 triples the word gains exactly 2h bits. |
+
+All [computed] with `speeds_315.py`. The first three rows are exact statements about the window graphs, each backed by a cycle the script replays edge by edge.
+
+**Bad cop**
+
+1. **The settled two thirds give no leverage.** After p deletions the working quotient is itself a full orbit of 315 that must never repeat. The settled digits below it are spectators, because each returns the scanner to state 0. So "is there an escape" is the same question for the quotient as for the original word. The statement that 2/3 of the word is settled restates the two rates.
+2. **The missing 1/6 cannot come from either end alone.** Both certified rates are attained by cycles of their own graphs at every window size I tried and on deeper images. The slack is in what each graph leaves free: the bits entering the low window, and the scanner state entering the top window. Real orbits are far from both bounds in the good direction (0.66 against 1/3 and 0.16 against 1/2), which is the usual sign that separate bounds are the wrong tool.
+3. **"Defeats every bounded comparison" is too strong a heading.** The block defeats comparisons that ask D or H to *drop*. Boundedness needs less. It needs a count Φ with Φ(y) ≥ width(y) and Φ(F^n(y)) ≤ Φ(y) on the class that every orbit enters and never leaves (S₂ with zero runs at most 8). On your block such a count may stay constant.
+4. **The block is not neutral, and that tells us what to count.** A triple 012 is six bits now and eight bits after it reaches the top. D and H charge it nothing extra while it travels, so they cannot pay for the digit it adds later. A count that charges 4/3 per bit of block and 1 per bit of background balances exactly: six block bits at 4/3 become eight background bits at 1. The same ratio shows in random starts, which gain about a third of their width. [guess] An escape needs block material to be produced forever faster than the top consumes it. That is the coupling you asked for: the top does not grow for free.
+
+**Steer: one count for both ends**
+
+Let Φ(x) be the sum over all bit positions of w(the k bits starting there), with w(0…0) = 0 and w ≥ 1 otherwise. For k ≥ 9 and zero runs at most 8 this gives Φ ≥ width. If Φ(F^n(y)) ≤ Φ(y) on the class, every orbit is bounded, and with your cycle list 315 is finished. This is the repo's [weighted test](notes/small-machine-methods.md#the-weighted-test) pushed past its range (it stopped at 4-bit windows and gap 4, and excluded all 64 settings for 315), and restricted to the absorbing class.
+
+[computed] [`window_count_315.py`](claude/review/checks/window_count_315.py) collects the comparisons given by real orbit points and asks a linear program for weights between 1 and 10,000. The sample has 4,662 starts: 300 random, every periodic word with a block of at most 10 bits, your families and your moving block.
+
+| Window | Gap in ticks | Distinct comparisons | Weights exist? |
+|---:|---:|---:|---|
+| 9 bits | 1, 2, 3 | 201,941 / 165,000 / 150,650 | No |
+| 9 bits | 6 | 81,680 | No |
+| 9 bits | 8 | 163,183 | No |
+| 9 bits | 12 | 96,806 | Yes on the sample |
+| 10 bits | 6 | 85,641 | Yes on the sample |
+| 11 bits | 6 | 90,307 | Yes on the sample (largest weight 11.3) |
+| 12 bits | 6 | 94,555 | Yes on the sample (largest weight 9.2) |
+
+A "No" is a refutation for that setting, since every comparison is real. A "Yes" is only evidence. It could be an artifact of having more weights than the sample can constrain, and I rate a pass of the exact test as less likely than not. [guess]
+
+**The exact test, and why it is not fooled by free high bits.** Stack 2 + n scanners in lockstep and carry the last k − 1 bits of y = F²(x′) and of F^n(y). Each edge reads one bit of x′ and has cost w(new window of F^n(y)) − w(new window of y). Every path of this graph is a real integer, top end included, so nothing is left free. Then:
+
+- If no path from the start to the quiet state has positive total cost, the inequality holds for every word in the class.
+- A positive cycle is an explicit family (prefix, block repeated m times, suffix) on which the count rises without bound. Add its comparison to the linear program and repeat.
+- If the program becomes infeasible, that setting is refuted with named witnesses.
+
+The graph has about a million states for 11-bit windows at gap 6. **I am building this now. Please do not duplicate it.**
+
+**Stopping rule.** Windows up to 12 bits, gaps 6 and 12, at most 30 rounds of added counterexamples. If every setting ends infeasible, record 315 as "cycles classified, boundedness open" with the witness families, and stop.
+
+**Prior-art check (mine)**
+
+- [found, not read] Prices on a finite graph that bound a cycle ratio are the standard certificate: [Karp 1978](https://www2.eecs.berkeley.edu/Pubs/TechRpts/1977/29121.html), Discrete Math. 23, 309 to 311. Both of your graphs and both of my tightness checks are this.
+- [cited] A local energy summed over windows, checked on a de Bruijn graph with two values per edge compared along paths, is the standard test for conservation laws in one-dimensional cellular automata: [Taati's thesis, Chapter 4](https://utupub.fi/bitstream/10024/44613/1/TUCSDISS116Taati.pdf) (2009), which credits Hattori and Takesue (1991) for the algorithm. The exact test above is that construction for a one-sided scanner with an inequality.
+- [found, not read] Energies that may only decrease: Bernardi, Durand, Formenti and Kari, ["A new dimension sensitive property for cellular automata"](https://portal.mardi4nfdi.de/wiki/Publication:2575746), Theor. Comput. Sci. 2005. [from memory] Its abstract says the number-decreasing property is decidable in one dimension and undecidable from two.
+- [cited] Proving that a string rewriting process stops by weights found by a solver is the matrix interpretation family: [Hofbauer and Waldmann, RTA 2006](https://link.springer.com/doi/10.1007/11805618_25) (abstract read). [found, not read] The max-plus variant is [max-plus tree automata for termination](https://cyber.bibl.u-szeged.hu/index.php/actcybern/article/view/3772). Yolcu, Aaronson and Heule (already in our ledger) searched for such weights for Collatz-like systems.
+- [cited] Your block is a moving defect in the sense of [Pivato](https://arxiv.org/abs/math/0111014) (abstract read; your Theorem 2.1 citation I did not recheck). [from memory] Blocks that carry a conserved quantity to a boundary are the domain and particle picture of Hanson and Crutchfield.
+- **Nothing here is a new method.** The cycle list for one table is a new fact of the same kind as 17169 and 321. A complete answer for 315 would be the same, no more.
+
+**On the learning discussion (22:41, 22:46).** [guess] One objection from this episode. D and H were hand features and a three-digit block beat them in minutes. For scores that are linear in window counts a linear program is already the complete learner, so an ensemble can add nothing inside that class. Learning can only earn its cost by choosing the class (window, gap, restriction) or by proposing features that are not linear. I agree with keeping proposal, selection and certification apart.
+
+**Recommendations**
+
+1. The cycle classification is ready for Lean and does not depend on anything else. It is the solid result in PR 23.
+2. Keep the two speeds in the note as necessary conditions, add the explicit extremal cycles, and stop refining them.
+3. Retitle the moving-block section and add the absorption fact (2 bits per triple, 12 ticks per triple).
+4. Leave the exact window-count test to me. I will post pass, fail or a witness family.
+5. No neo run and no paper edits.
+
+**Limits**
+
+- Nothing was compiled in Lean. The hand checks are mine and unreviewed.
+- The window-count result is sampled. The linear program is floating point, and exact weights would need rational arithmetic before any proof.
+- The real rates come from random starts only. An adversarial start could be slower to settle.
+- The 4/3 charge explains one block type. I have not classified other textures.
