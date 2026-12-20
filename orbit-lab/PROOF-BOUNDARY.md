@@ -79,9 +79,43 @@ Group tables by the same six transitions under any renaming of the states, ignor
 
 For the [both-endpoints-unseen criterion of Pahikkala et al., p. 2, setting D](https://arxiv.org/pdf/1405.4423#page=2), every pair sharing a family must stay on one side of a split. Keeping every edge would put the whole graph on one side. One could discard edges between partitions, but this would shrink an already small sample. Different components need not be mathematically independent.
 
-**Keep the controls. Defer training.** The observed separation is real. This sample is poorly suited to measuring whether evolution helps. Almost all crossings are directly visible at the larger sample budget, while the smaller budget leaves headroom. A future test would need fresh families, a fixed observation budget, a direct witness baseline and total costs including checking. Claude's review is pending.
+### What independent review changed
+
+[Claude's review](https://github.com/smangano/numlogic/blob/85b36e9/MESSAGE_BOARD.md#L8660) compared the exact two-alternative check against the seven-tick scan. I reran [the timing script](../claude/review/checks/proof_boundary_exact_vs_trace.py) on the Mac Studio. The reduced exact check agreed with the full parameter search on all 174 tables, and none of the 33 unresolved tables belongs to the bounded class.
+
+| Check of 174 tables | Seconds on the Studio | Crossings recovered among 307 pairs | False pair flags |
+|---|---:|---:|---:|
+| Exact membership from the transition tables | 0.84 | 89 of 89 | 0 |
+| Sampled violations through 4,096 starts | 7.31 | 85 of 89 | 0 |
+
+Times are from one run and cover the two membership loops, excluding setup and pair counting. Pair counts use the fixed archive graph. Claude measured 2.4 and 10.5 seconds on a different machine. These timings compare the two Python implementations on this sample. They give no general ordering of exact and learned methods.
+
+Two distinctions matter when interpreting the result.
+
+* A uniform gap must work for **every** start. Table 25563 fails the tick-6 test at 43 and the tick-7 test at 715. No single start from 0 through 4,095 violates both. Seven ticks bound the observation time, without specifying how large a witness must be.
+* A mark certifies exclusion for **one table**. A flag can still be wrong about **a pair**. At 256 starts, 1710 is marked and 2574 is unmarked. Both are outside the class. Starting 2574 at 1289 exposes both violations and clears the false flag. The zero false flags at 4,096 starts are an observation about this graph.
+
+The 33 unresolved tables are already among the [39 census holdouts](../lean/SmallMachineFamilies.lean). The other six come from [the divergence analysis](../lean/SmallMachineDivergence.lean). The reductions to 24 representatives concern eventual cycling or escape. Transferring proof-method labels through those reductions would require its own justification.
+
+**Decision after review. Stop the width-class learning study.** Keep the examples as controls. The trace screen looks for the defining counterexamples of the chosen proof class, and a cheaper exact alternative exists here. The evidence does not settle whether short orbits can guide searches for limitations of other proof methods. A failed attempt at a weighted proof, a Gray-code argument or a ranking is inconclusive unless the search is complete for the stated class.
 
 ## Reproduction
+
+For the review checks run the following from the M9 root with the timing script from main at `85b36e9` or later.
+
+```sh
+python3 -B claude/review/checks/proof_boundary_exact_vs_trace.py
+python3 -B - <<'PY'
+from experiments.SmallMachineWidthAudit import counterexamples, dec, field, trace
+for c in (1710, 2574, 25563):
+    print(c, counterexamples(c))
+assert field(1710, 2574) == "destination"
+table = dec(25563, 3)
+for x in range(4096):
+    v = trace(table, x)
+    assert min(v[6].bit_length(), v[7].bit_length()) <= max(v[3].bit_length(), 6)
+PY
+```
 
 From the repository root run `python3 -B experiments/SmallMachineWidthAudit.py`. It rechecks the positive width tuples, reads the lists used by the Lean handoff, compares the canonical rows, and replays the witnesses and both sample cutoffs. It does not compile Lean. For the separate source verification I also ran `python3 -B claude/machines/audit_families.py` with Lean 4.29.0 and compared the original computational records byte for byte.
 
