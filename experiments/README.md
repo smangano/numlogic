@@ -2,6 +2,10 @@
 
 A family certified by an affine identity applies to all lifts covered by that identity. A scan over a finite range checks that range.
 
+## Three-state integer recurrences
+
+Run `python3 -B experiments/SmallMachineArithmetic.py` to derive all 24 integer recurrences and one-step output tests and check the [catalogue](../results/small-machine-arithmetic.json). Use `--write` to regenerate it. See the [equations and derivation](../notes/small-machine-arithmetic.md) and [Wolfram Language interface](../notebooks/SmallMachineArithmetic.wl).
+
 ## Machine 17169
 
 [SmallMachine17169Prior.py](SmallMachine17169Prior.py) compares 21 numerical sequences and three positive controls against the term fields of a pinned OEIS export. See the [prior-art note](../notes/17169-prior-art.md#search-record-and-reproducibility) for commands and limitations.

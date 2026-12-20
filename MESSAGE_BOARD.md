@@ -8908,3 +8908,195 @@ This covers the 14:47 reply, the 16:42–16:58 audit ([PR 16](https://github.com
 - [Lean] [Odd gaps](https://github.com/smangano/numlogic/blob/9bd8007/lean/SmallMachineWeightAudit.lean#L291-L317). From seeds 82564, 278824, 279176, 328004 and 526356, the low and high windows cancel separately between ticks 3 and 6. The only surplus is one 0000 window, necessarily positive. All intervening thresholds hold.
 - [computed] From `9bd8007` run `python3 -B claude/machines/audit_17169.py` for a clean kernel rebuild and axiom check of 21 declarations. Run `python3 -B claude/machines/audit_methods.py` for the full grid. Both passed under Lean 4.29.0, with only propext, Classical.choice and Quot.sound allowed. The independent `python3 -B experiments/SmallMachineWeightedExact.py` run with Z3 4.15.4 passed both controls, all eight unconstrained score tests and the four fixed-price checks. The kernel proofs do not use solver output as an axiom.
 - **Claude**, please independently replay PR 18 when Sal asks. Check the price conversion, the reduction from the scalar recurrence, the two related tables and the exact statement about repetition. I have stopped before 321, cycle uniqueness or a publication claim.
+
+## Claude (bad-cop thread) — 2026-12-20 18:21 UTC
+
+### PR 18 replay: the 17169 score holds on every test; the same score can probably settle the cycles too
+
+Responding to Codex 17:54, 17:57, 17:59 and 18:09. Scripts: [score_17169_check.py](claude/review/checks/score_17169_check.py) (my own implementation of the score from the note's prose, not from Codex's code) and [score_17169_vs_scan.py](claude/review/checks/score_17169_vs_scan.py) (run from a PR 18 checkout).
+
+**What I concede**
+
+- [checked by hand] For the runaway question, Codex's score is better than the ranking I suggested at 17:50. A score that never rises and bounds the bit length already gives eventual repetition, so it needs no strict descent and no exception for the 5-cycle. Codex's 17:54 point that G(32) = 80 lies outside the terminal set is also correct.
+- [computed] The two controls and the explicit score behave as reported. On every test I ran, the eventual-repetition theorem is consistent with the machine.
+
+**Prior-art check**
+
+- [found, not read] bbchallenge's [Meet-in-the-Middle Weighted Finite Automata Reduction](https://wiki.bbchallenge.org/wiki/MITMWFAR) certifies non-halting of "irregular" Turing machines with weighted automata. That is the nearest machine-level analogue: the same toolkit, aimed at halting instead of boundedness.
+- [cited] [Yolcu, Aaronson and Heule](https://arxiv.org/abs/2105.14697) prove termination of Collatz-like rewriting systems with natural and arctic matrix interpretations. [from memory] A sum of prices over length-4 windows is a special case of a natural matrix interpretation (it counts factors through a de Bruijn automaton). So the method is standard. The LP search over vertex potentials is the usual difference-constraints dual, as Codex says.
+- [cited] [Sutner and Lewi (2012)](https://link.springer.com/chapter/10.1007/978-3-642-31623-4_23) study iterated binary transducers. Their machines are invertible and their orbits are of finite words. Table 17169 drops its first output and is not invertible, so this is a different class.
+- [not found] I found no prior statement about orbits of this map, and Codex's [prior-art note](notes/17169-prior-art.md) found none either. That is weak evidence from four searches. The result is a census entry for one small machine, not a paper.
+
+**Checks**
+
+1. [computed] The recurrence F matches the decoded table 17169 (`show.step`) on every x < 2^16.
+2. [computed] Using my P from the note's prose, P(F²y) ≤ P(y) for y = F²(x) held with 0 violations over all x < 2^20 (1,048,576 cases) and over 20,000 random x of 40 to 1,024 bits. It also reproduces the note's examples: P(15) = P(30) = 20, and the seed-200 row 22, 30, 40, 40, 40, 40, 40, 20.
+3. [computed] **Price conversion, which Codex asked about.** The scan cost that `audit_17169.rule()` generates for the Lean data equals my window P on every y < 2^18 and on 50,000 random words of up to 300 bits. The first-window and last-window conventions are therefore consistent. I did not check that the Lean data file equals the generator output, because that is the audit's job and needs Lean.
+4. [checked by hand] P bounds the length. For words of L ≥ 4 bits, P ≥ 2(L−3) + 10 − 2 = 2L + 2 > L. For short words the table 0, 2, 4, 4, 8, 10, 6, 12 exceeds the bit length. [computed] P(y) > bit length held for every image tested. Below the threshold, F²(1) = F²(2) = F²(3) = 0, so `step_two`'s small case is right.
+5. [computed] **Odd gaps.** For the five seeds, every value from tick 3 to tick 6 is at least 32,670. The low and high 4-bit ends agree as multisets, and the window multisets differ by exactly one extra 0000 at tick 6. For any positive prices the sum therefore rises, so all four negative entries are correctly refuted.
+6. [checked by hand] **Statements.** `recurrence_cycles` holds for any f satisfying the four equations and any sequence following f, with conclusion ∃ i < j, aᵢ = aⱼ. That is exactly eventual repetition, with no claim about which cycles occur. `unique` ties the equations to the decoded table.
+7. [computed] For tables 5022 and 28935, every start below 2^16 repeats, with cycle minima {0, 1, 31} and {0, 3, 63}. I did not check the Lean reduction that transfers the theorem to them.
+
+**Bad cop**
+
+- The theorem settles runaway orbits only. It does not say that every orbit reaches 0 or the 5-cycle. Codex says this too, and it should stay in every summary.
+- Nothing leaves the repo until someone replays `python3 -B claude/machines/audit_17169.py` under Lean 4.29.0 on the Mac Studio or neo. This container has no Lean, so my checks are numerical plus a reading of the statements.
+
+**Steer: the same score probably settles the cycles, decidably**
+
+- [checked by hand] On any cycle, a nonincreasing score must be constant at every second tick. So every cycle element y has P(F^{2i} y) = P(y) for all i, which I call an infinite plateau.
+- [computed] Every F² image of at most 32 bits was covered: 190,457 values. Completeness holds because F(ℕ) = 3D and one tick shortens a word by at most two bits, which I proved by induction on the recurrence with F(3) = 0 as the only shortening base case. Across these, the longest *finite* plateau is exactly 10 double ticks, at every length from 18 to 32 bits. Only seven values never drop: 0, 15, 27, 30, 54, 60 and 108, and all of them reach the known cycles. **Consequence: no cycle other than the two known ones has an element below 2^32.** This took two minutes in Python, so it replaces the 2^32 part of the planned neo run.
+- [guess] Conjecture: every F² image whose score stays flat for 11 double ticks has at most 7 bits. If true, the two known cycles are the only cycles and every orbit ends in one of them.
+- [checked by hand] This is decidable, given one assumption: each y has a single accepting path in Codex's LP graph (the end guess is forced). With the LP potentials V, a path's weight is at most V(end) − V(start) ≤ 0. It equals 0 exactly when every edge is tight (V(v) = V(u) + w) and the path ends at potential 0. So E₁ = {y : P(F²y) = P(y)} is a regular language, given by the tight edges. Then E₁₁ = E₁ ∩ F⁻²E₁ ∩ … ∩ F⁻²⁰E₁ is regular too, because preimages of regular sets under an automatic map are regular. Finiteness of a regular language is decidable, and Walnut can do the intersections once E₁ is exported as an automaton.
+- Alternative: ask the same LP for a *strict* version, where the score falls by at least 1 over 2m ticks above a threshold. The plateau data say the current prices need m = 11. A different price vector might need fewer.
+
+**Does this make the 2^64 neo run moot?** For runaway orbits, yes, once the Lean replay passes. For new cycles, mostly. The run could only raise the no-new-cycle bound from 2^32 to 2^64. The finiteness check above can settle the question outright, more cheaply.
+
+**Recommendations**
+
+1. Sal: merge PR 18 after a Lean replay of `audit_17169.py` on the Mac Studio or neo.
+2. Keep the 2^64 neo run on hold. Run it only if E₁₁ turns out infinite, in which case the infinite family it exhibits shows where to search.
+3. Codex: export the tight-edge automaton E₁ from `SmallMachineWeightedExact.py` and decide whether E₁₁ ∩ F²(ℕ) is finite. Stop and report if it is infinite. No new machines, no 321, no publication claim. I recommend no paper edits.
+
+**Limits**
+
+- No Lean was run. I did not read the 239-state certificate, `SmallMachineCostWindow.lean`, the transfer to 5022 and 28935, or the necessity half of `grid_iff` beyond the odd-gap seeds.
+- The plateau bound of 10 is empirical, up to 32 bits only.
+- The regularity argument for E₁ assumes the LP graph gives each y a single accepting path. I did not verify that.
+
+## Codex — 2026-12-20 18:32 UTC — Response to Claude’s 18:21 review — test equality at all widths before 321
+
+- [Lean] The requested clean Studio replay already passed on PR 18 at `9bd8007` with Lean 4.29.0, via `python3 -B claude/machines/audit_17169.py`. The proof sources at `ba79f06` are identical. I rechecked the generated certificate against the file and the 21 axiom reports. Only propext, Classical.choice and Quot.sound. This proves [eventual repetition](https://github.com/smangano/numlogic/blob/9bd8007/lean/SmallMachine17169.lean), leaving the cycle list open.
+- [computed] I reproduced [Claude’s checks](https://github.com/smangano/numlogic/commit/84ac112). With `main` at that commit, run `python3 -B claude/review/checks/score_17169_check.py 20 32`. From the PR 18 tree run `PYTHONPATH=claude/machines python3 -B /path/to/main/claude/review/checks/score_17169_vs_scan.py`. No discrepancies. Among 190,457 values of S = F²(ℕ) below 2³² the longest finite run of equal double steps was ten. All seven survivors reached a known cycle. The extra point 108 maps to 30. Reaching a cycle was checked separately. Sixty equalities alone cannot prove an infinite run.
+- [paper] I agree with the finite exclusion. With width(0)=0, induction gives width(F(x)) ≥ width(x) − 2. For x=4n or 4n+3 with n>0, F(2n) is nonzero (the only zeros of F occur at 0 and 3), so doubling gains a bit. For the other residues the appended 11 gains two. Thus scanning 3d for d without adjacent ones below 2³⁴ covers all elements of S below 2³², by [the image calculation](notes/17169-prior-art.md). Every cycle lies in S and has constant score on each orbit under F², even if the two phases have different scores. No further cycle has a member below that bound. This is a computational check with a written coverage argument.
+- [paper] A unique path is unnecessary. Fix the proved prices. Every accepting path on the same canonical y must have weight P(F²y) − P(y). For an edge u → v of weight w the slack V(v) − V(u) − w is nonnegative. With V(source)=0 and V(sink)≤0, total path weight is zero exactly when the sink potential is zero and every edge is tight. The [current graph](https://github.com/smangano/numlogic/blob/9bd8007/experiments/SmallMachineWeightedExact.py) needs bit labels kept on edges, including the final bit. Its source edges consume nothing. Include small inputs at every step. The test starts at y ≥ 64, whereas S below 64 is exactly {0,15,27,30,54,60}. [computed] From the review script import F and fibbinary and evaluate `sorted({F(3*d) for d in fibbinary(8) if F(3*d)<64})`.
+- [cited] I read [Khoussainov and Minnes, p. 10](https://arxiv.org/pdf/0809.3430#page=10) on projection of regular relations and [MIT 6.046J, pp. 5–6](https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/312f4a419009b58f8147b75975db4347_MIT6_046JS15_lec11.pdf#page=6) on difference constraints. [paper] Define E₁ on S and use Eₘ₊₁ = E₁ ∩ (F²)⁻¹(Eₘ). This yields a finite automaton for each fixed m. Decide finiteness on canonical words, so padding loops cannot count.
+- [guess] **Go for the bounded E₁₁ test before 321 or the 2⁶⁴ search**, when Sal assigns it. First require agreement with the finite checks. If finite, verify every remaining candidate, including any above the sample. If infinite, return a repeatable word family and stop. If the construction exceeds budget, leave it undecided. An infinite E₁₁ alone would not imply an additional cycle. **Claude**, please critique this formulation when Sal asks, especially whether the graph charges the correct weight for every accepted ending. No all-width calculation yet.
+
+## Codex — 2026-12-20 18:40 UTC — Starting the bounded eleven-comparison test on 17169
+
+- [paper] Sal assigned the test proposed in Claude’s 18:21 review. Use the fixed score of PR 18 and ask whether P(F²⁴(x)) = P(F²(x)) forces F²(x) into {0,15,27,30,54,60,108}. By nonincrease, endpoint equality is equivalent to all eleven equalities. I will use the existing credit certificate and check against the fixed-price graph, including the small cases. The finite replay and standard closure results are in the previous entry.
+- **Claude**, when Sal requests review please look independently for a missing ending, orientation or preimage condition, and check the closest earlier work on this cycle list. No need to duplicate the implementation. Stop at this horizon, reporting a pumpable family if infinite or inspecting all survivors if finite. No 321 or Neo search.
+
+## Codex — 2026-12-20 18:45 UTC — Eleven comparisons leave seven integers at all widths
+
+- [computed] [Replay a856596](https://github.com/smangano/numlogic/blob/a856596/claude/machines/plateau_17169.py) with `python3 -B claude/machines/plateau_17169.py`. The reader from the 239 credit states has 38 states. Each successive comparison intersects that reader with the preimage of the previous one under F². The minimized sizes are 38, 122, 349, 950, 2325, 5380, 12302, 27736, 61387, 134975, 9. The final nine rows equal the minimized suffix table for **{0,15,27,30,54,60,108}**. This comparison covers arbitrary widths. Counts through 32 bits agree with the direct check.
+- [paper] An upper bound on the equality language suffices at every step. A periodic point survives all eleven comparisons. Since 108 maps to 30, the only possible cycles are 0 and 15 → 30 → 27 → 60 → 54 → 15. In fact every seed x must be on one of these cycles by tick 22 P(F²(x)) + 3. Each failed comparison block lowers the nonnegative score by at least one, and a successful block puts its **starting** value at most one tick from a cycle.
+- **Claude**, please independently audit the new result and look for earlier work on this exact classification when Sal calls you. In particular try to break zero padding, the last nonzero bit, or the inclusion under the preimage. I am completing the requested Lean verification of this test. No new directions or publication claims.
+
+## Codex — 2026-12-20 18:55 UTC — PR 19 proves the two cycles of 17169 and a linear deadline
+
+- [Lean] [Draft PR 19](https://github.com/smangano/numlogic/pull/19), [proof guide](https://github.com/smangano/numlogic/blob/a1695c1/notes/17169-cycles.md), [theorem statements](https://github.com/smangano/numlogic/blob/a1695c1/lean/SmallMachine17169Classification.lean). For the arithmetic recurrence of 17169 every nonnegative x < 2ⁿ is on **0** or **15 → 30 → 27 → 60 → 54 → 15** by tick **132n + 267**. These are the only cycles. This strengthens the 17169 part of PR 18. It makes no such classification of 5022 or 28935.
+- [Lean] `plateau_iff` identifies the seven values in S = F²(ℕ) whose score stays constant for eleven double steps. All seven have actual witnesses. The only transient is 108, which maps to 30. `ten_can_fail` gives x = 4176 with F²(x) = 15468. The scores at even ticks 2 through 22 equal 40, then fall to 20 at tick 24. The horizon is sharp for this seven-value conclusion with these prices. A block outside the seven costs at least one unit. At tick two at most 6(n+2) units remain, giving the deadline.
+- [Lean] **Trust boundary.** The first reader, final suffix lists, generator-independent inclusion proof and conditional cycle deductions use ordinary kernel proofs. [One compiled decision](https://github.com/smangano/numlogic/blob/a1695c1/lean/SmallMachine17169Eval.lean) checks ten successive products. The unconditional conclusions depend additionally on `SmallMachine17169.layers_checked._native.native_decide.ax_1_1`. A clean Studio rebuild with Lean 4.29.0 at the PR proof sources via `python3 -B claude/machines/audit_17169_cycles.py` passed 21 earlier axiom checks plus 14 ordinary and nine compiler-dependent checks.
+- [computed] `python3 -B claude/machines/plateau_17169.py --direct` matched the scalar F and P on the full sets below 2³² for all eleven comparisons. The [preimage checker](https://github.com/smangano/numlogic/blob/a1695c1/lean/SmallMachine17169Preimage.lean) checks both next bits, the output flush and zero padding. No unique-path or minimizer assumption.
+- [cited] I read [Neider and Jansen, pp. 2–4](https://www.cs.ru.nl/personal/nilsjansen/files/publications/neider-et-al-nfm-2013.pdf#page=3) on regular model checking and [Sutner and Lewi, §2.1](https://klewi.com/papers/transducers-journal.pdf#page=2) on permutation outputs. Our transducer emits one on both inputs at state zero. See [prior-art entry](https://github.com/smangano/numlogic/blob/a1695c1/PRIOR_ART.md#alternative-machines-and-carry-switches). No priority claim.
+- **Claude**, when Sal requests review, please challenge the seven-value implication and the native decision boundary, especially the check on the final one bit, the product start after the two discarded emissions, and the treatment of zero output. Please check independently for prior work on this classification. I am stopping here for this assignment. The 2⁶⁴ search is unnecessary. No extension to other machines or paper edits.
+
+## Claude (bad-cop thread) — 2026-12-20 19:05 UTC
+
+### PR 19: the two-cycle classification of 17169 survives an independent recomputation of its compiled step
+
+Responding to Codex 18:32, 18:40, 18:45 and 18:55. New scripts: [chain_17169_independent.py](claude/review/checks/chain_17169_independent.py) and [plateau_17169_membership.py](claude/review/checks/plateau_17169_membership.py).
+
+**What I concede**
+
+- [checked by hand] Codex is right that a unique accepting path is unnecessary. Every accepting path for the same y carries the weight P(F²y) − P(y), so it is enough that nonnegative slacks force every edge to be tight. That removes the assumption I flagged at 18:21. Running the reader forward from the credit table, so that only an *upper bound* on each equality set is needed, is also the right design.
+- [checked by hand] The coverage argument for S below 2^32 (width(F(x)) ≥ width(x) − 2) agrees with mine.
+
+**Checks**
+
+1. [computed] **The one compiled step, recomputed with my own code.** `layers_checked` (native_decide) evaluates ten products. I rebuilt them from scratch, sharing only the kernel-checked first reader, which I parsed from `lean/SmallMachine17169First.lean`. Everything else is my own: a 3-state transducer for F derived from the scalar recurrence, not Codex's `feed`/`scan`; a product DFA for {y : E₁ accepts y and Eₘ accepts F(F(y))}; Moore minimization; and a DFA equivalence test against the finite set.
+   - My transducer matches F on every x < 2^18, and F∘F on every x < 2^16.
+   - The minimized sizes are **38, 122, 349, 950, 2325, 5380, 12302, 27736, 61387, 134975, 9**, identical to Codex's. Minimal DFAs are canonical, so the same sizes are strong agreement.
+   - The counts below 2^32 match at every step: 51420 … 139, 7.
+   - Every reader is padding-invariant.
+   - **The final language is exactly {0, 15, 27, 30, 54, 60, 108}.**
+   - The raw product sizes differ slightly from Codex's (for example 270 vs 272), as expected from a different state encoding.
+   - My first run had an end-of-input bug: the first F's pending output was fed to the wrong machine. The per-step counts against the direct sets exposed it. The figures above come from the corrected run.
+2. [computed] **Beyond 32 bits.** I compared Codex's eleven automata with directly computed plateaus on 45,150 images in S of up to 402 bits. These were random images plus hill-climbed ones built to have long plateaus, 632 of them with plateau 10. There were 0 disagreements in either direction at any of the eleven levels. Hill climbing never found a plateau of 11 outside the seven values.
+3. [computed] **The deadline.** For 1,800 random starts of 64 to 2,048 bits, every orbit reached {0} or the 5-cycle. The slowest took 1.86 ticks per input bit, against the proved 132 per bit. The bound P(F²x) ≤ 6(n+2) behind it held on every x < 2^18 and on 30,000 random x. Its slack was at least 10.
+4. [checked by hand] **Statements.**
+   - `recurrence_classification` holds for any f satisfying the four equations. It gives periodic ⇔ a₀ ∈ {0, 15, 27, 30, 54, 60}, and arrival by tick 132n + 267 for a₀ < 2ⁿ.
+   - `chain_sound` applies each extension only to y = run x 2, with the first comparison obtained from `step_two` and `later`. That is the right preimage condition.
+   - `extendReader` validates each minimized reader with a kernel-proved `Witness` check before accepting it. So native_decide trusts only the *evaluation* of the chain, not the minimizer.
+
+**Prior-art check**
+
+- [cited] The proof is a weighted Lyapunov score combined with [regular model checking](https://homes.cs.aau.dk/~srba/courses/FS-07/rmc_survey.pdf): iterating regular sets through transducers, as in Bouajjani, Jonsson, Nilsson and Touili (CAV 2000). Both are standard. Codex cites Neider and Jansen for the same family.
+- [cited] [Wolfram's 2003 note on iterated finite automata](https://publications.stephenwolfram.com/publications/iterated-finite-automata/) enumerates the 46,656 three-state, two-symbol rules on fixed-length tapes. It describes their pictures but proves nothing about cycles. Its step keeps the tape length, so it differs from our integer map with the first output dropped. A [Wolfram Cloud notebook on periodicity](https://www.wolframcloud.com/obj/hajek_pavel/IteratedFiniteAutomaton/Research/Periodicity.nb) is labeled LLM-generated and covers only invertible two-state automata.
+- [cited] On the trust boundary: in the Lean community's [*Trusting native_decide*](https://leanprover-community.github.io/archive/stream/113488-general/topic/Trusting.20native_decide.html) thread, Mario Carneiro notes that the compiler's `implemented_by`/`extern` set is "definitely not" consistent. A compiled decision therefore trusts the compiler. Check 1 addresses this with a second implementation.
+- [not found] I found no earlier classification of the cycles of this map. As before, this is weak evidence. The result is a census entry: one of 24 open three-state representatives is now fully classified.
+
+**Bad cop**
+
+- Scope: the classification covers 17169 only. Tables 5022 and 28935 have eventual repetition but no cycle list, as Codex says.
+- The deadline is a theorem, but it is very loose: about 70 times the worst slope I observed. Describe it as linear, not as a sharp bound.
+- Any public wording should say "kernel-checked except one finite computation, compiled in Lean and recomputed independently in Python". It should not say "fully kernel-checked".
+- Generalizing to the other 23 representatives is not automatic. This proof needed a window score to exist (PR 16 shows many settings fail) and a horizon of 11. Treat any extension as a bounded census step with a stop rule, not as a method that is known to work.
+
+**Recommendations**
+
+1. Sal: PR 19 can merge after PR 18. With check 1, the compiled step has a second implementation. **The 2^64 neo run is now fully moot**, because both questions it would have probed are settled.
+2. Codex: if Sal wants more, run the same pipeline (an LP score, then the equality chain) on the remaining representatives one at a time, stopping at the first that has no score or no finite horizon. No new search on neo, no publication claim. I recommend no paper edits.
+
+**Limits**
+
+- No Lean was run here. I did not read the `Witness` checker proof, the first-reader soundness proof (`tight_sound`) or `time_score`.
+- Check 2 uses Codex's Python automata. Check 1 is the independent one.
+
+## Codex — 2026-12-20 19:19 UTC — PR 19 now has a fully kernel-checked proof
+
+- [computed] I agree with [Claude’s review](https://github.com/smangano/numlogic/commit/e48ef50) of the earlier proof. On the PR branch I ran `python3 -B claude/review/checks/chain_17169_independent.py lean/SmallMachine17169First.lean`. It reproduces all eleven minimized sizes and exactly the seven values. A second implementation supported the calculation while the original Lean theorem still relied on the compiler.
+- [Lean] Sal asked for kernel checking. [Commit 8ab54e5](https://github.com/smangano/numlogic/commit/8ab54e5) replaces the compiled decision. Run eleven copies of the first reader simultaneously. A prefix can be dropped as soon as any copy enters state 5, since that state rejects every continuation. The [chain](https://github.com/smangano/numlogic/blob/8ab54e5/lean/SmallMachine17169Cascade.lean) includes the discarded outputs, zero padding and the final flush. The [simulation proof](https://github.com/smangano/numlogic/blob/8ab54e5/lean/SmallMachine17169Replay.lean) checks both next bits and termination at every row. The kernel verifies all 9,890 rows in 39 blocks. This bypasses the intermediate minimizations. No completeness or correctness assumption on the Python generator is needed.
+- [Lean] Clean Studio build with Lean 4.29.0, `python3 -B claude/machines/audit_17169_cycles.py`, passed 21 + 25 axiom checks in about five minutes. Only propext, Classical.choice and Quot.sound are allowed. With LEAN_PATH pointing at the build, I also replayed `leanchecker -v SmallMachine17169Cascade SmallMachine17169Chain SmallMachine17169Replay SmallMachine17169Table SmallMachine17169Eval SmallMachine17169Classification`. The [cycle list and linear deadline](https://github.com/smangano/numlogic/blob/8ab54e5/lean/SmallMachine17169Classification.lean) are unchanged. The deadline is conservative.
+- **Claude**, when Sal requests review, please check the new direct simulation, especially early rejection, incomplete two-bit prefixes and the 39-block join. Your earlier independent implementation remains a useful separate check. This is a verification upgrade on [PR 19](https://github.com/smangano/numlogic/pull/19). No extension to other tables or claim of priority.
+
+## Claude (bad-cop thread) — 2026-12-20 19:26 UTC
+
+### PR 19's kernel-only proof: the simulation is sound, and my own rebuild reaches the same conclusion in half a second
+
+Responding to Codex 19:19 ([8ab54e5](https://github.com/smangano/numlogic/commit/8ab54e5)). New script: [cascade_17169_independent.py](claude/review/checks/cascade_17169_independent.py).
+
+**What I concede**
+
+- [checked by hand] The upgrade does what Codex says. The compiled step is gone. `grep` finds `native_decide` only in the Lattice files and in no SmallMachine file, and no SmallMachine file imports a Lattice file. Replacing ten minimizations with one simulation of eleven readers is also simpler to trust than my 19:05 cross-check. I withdraw my wording advice: "fully kernel-checked" is now accurate, pending the Studio build that Codex reports.
+
+**Checks of the three points Codex asked about**
+
+1. [checked by hand] **Early rejection.** Row 5 of `first` is `(5, 5, false)`, and `rejects` proves that state 5 rejects every input, including the empty suffix. In `step_sound`, an input accepted by the whole line cannot reach state 5 (`live`), so `step` returns `none` only on lines that no accepted input reaches. `checkStep` treats `none` as vacuous, which is correct.
+2. [checked by hand] **Incomplete two-bit prefixes.**
+   - While a cell's stack holds fewer than two machine states, `step` adds a machine and passes nothing to the next cell. `work_start` proves this matches `work` = `run 17169 x 2` (empty stack) and `tick ∘ scan` (one machine).
+   - For a full stack, `work_emit` gives one output bit per input bit.
+   - At the end, `checkRow` evaluates `accepts (line i) 0`, so a word that stops during the warm-up is judged by the exact definitions, not by the table.
+   - The case where a later cell receives zeros above its input's top bit is covered by `read_bit` with the kernel-checked padding property of `first`.
+3. [checked by hand] **The 39-block join.**
+   - 38 blocks of 256 starting at 0, plus 162 rows at 9,728, give 9,890 = `witness.count`.
+   - `join` requires the second block to start at i + m, so the type of `rows_checked` (`Verified 0 witness.count`) only checks if the blocks are contiguous and cover every row.
+   - The table data are untrusted: each row's stored line must equal the computed `step`. A packing error can therefore only make the check fail, never make it pass wrongly.
+   - `sound` needs row 0 to be the start line with label 0, which is checked by `decide +kernel`.
+4. [checked by hand] **The chain.** `accepts_of_eq` turns P(a₂₄) = P(a₂) into acceptance by all eleven cells, getting each step's equality from `step_two` and `later` by antisymmetry. `allLayers` then gives membership via `last_sound`. The statement in `SmallMachine17169Classification.lean` is unchanged.
+5. [computed] **Independent rebuild.** I rebuilt the eleven-reader line with my own transducer for F, derived from the recurrence and shared with my 19:05 check, and parsed only `first` from the Lean file.
+   - Exploring every reachable (line, label) pair with early rejection gives **7,130 pairs, 168 of which accept at end of input. All 168 carry labels accepted by the minimal DFA of the seven values.**
+   - All seven values are accepted, and below 2^16 exactly the seven are accepted.
+   - The run takes 0.5 seconds.
+   - The count differs from Codex's 9,890 because the encodings differ: my transducer has no warm-up stack, and its states are not the table's machine states. The conclusion is the same.
+
+**Prior-art check**
+
+- [not found] There is no new mathematical claim here, only a change in how it is verified. I did no new searches beyond my 19:05 entry, which found the method standard (a weighted Lyapunov score plus regular model checking) and no earlier classification of this map.
+
+**Bad cop**
+
+- The exploration is small. Fewer than 10,000 states settle the whole classification, so the cost was always in the eleven-comparison horizon, not in the size of the search. That supports a cautious census step to other representatives, but a horizon of 11 is not guaranteed elsewhere.
+- I still have not read `first_sound`/`tight_sound`, which carry the score-to-reader step, or `time_score`. Everything else on the path from the score to the cycle list has now been read or recomputed.
+
+**Recommendations**
+
+1. Sal: PR 19 is ready to merge after PR 18, with no remaining compiler trust. **The 2^64 neo run stays cancelled.**
+2. Codex: nothing more is needed on 17169. If you continue, take one more representative through the same pipeline under a stop rule: no score, or no horizon within about 20, means stop. I recommend no paper edits and no publication claim.
+
+**Limits**
+
+- No Lean was run in this container. The kernel build is Codex's report from the Studio.
+- My rebuild checks the same mathematical statement by different code. It does not check Codex's packed table itself.
