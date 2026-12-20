@@ -235,6 +235,10 @@ For the [24 representatives](../notes/small-machine-methods.md), run
 `python3 -B claude/machines/audit_methods.py` from the repository root.
 For the [17169 solution](../notes/17169-weighted.md) including the arithmetic
 equations and the axiom check, run `python3 -B claude/machines/audit_17169.py`.
+For the [exact cycle list and time bound](../notes/17169-cycles.md), run
+`python3 -B claude/machines/audit_17169_cycles.py`. This rebuilds the entire
+proof, including the 9,890-row certificate, and rejects any dependency
+outside `propext`, `Classical.choice` and `Quot.sound`.
 
 | File | Contents |
 | --- | --- |
@@ -244,6 +248,18 @@ equations and the axiom check, run `python3 -B claude/machines/audit_17169.py`.
 | [SmallMachine17169Cert.lean](SmallMachine17169Cert.lean) | Checks the 239-state credit certificate and proves eventual repetition. |
 | [SmallMachine17169Arithmetic.lean](SmallMachine17169Arithmetic.lean) | Derives the scalar recurrence and proves that it uniquely defines machine 17169. |
 | [SmallMachine17169.lean](SmallMachine17169.lean) | Proves the exact weighted classification, orbit bound, arithmetic repetition theorem and transfer to 5022 and 28935. |
+| [SmallMachine17169DFA.lean](SmallMachine17169DFA.lean) | Reads an arbitrary natural number low bit first. |
+| [SmallMachine17169Tight.lean](SmallMachine17169Tight.lean) | Shows that score equality forces equality at the initial credit, on each transition and at the ending. |
+| [SmallMachine17169First.lean](SmallMachine17169First.lean) | Checks the 38-state reader against the 239 credit states. |
+| [SmallMachine17169Last.lean](SmallMachine17169Last.lean) | Verifies the nine-state upper bound and exhibits all seven survivors. |
+| [SmallMachine17169Cascade.lean](SmallMachine17169Cascade.lean) | Feeds one bit through the readers and proves that an accepting continuation survives the step. |
+| [SmallMachine17169Chain.lean](SmallMachine17169Chain.lean) | Proves that equal endpoint scores imply acceptance by all eleven readers. |
+| [SmallMachine17169Replay.lean](SmallMachine17169Replay.lean) | Checks both bits and the empty suffix, then proves inclusion for inputs of any width. |
+| [SmallMachine17169Table.lean](SmallMachine17169Table.lean) | Checks 9,890 rows in 39 blocks using `decide +kernel`. |
+| [SmallMachine17169Eval.lean](SmallMachine17169Eval.lean) | Checks the initial state and applies the simulation to the full chain. |
+| [SmallMachine17169Cycles.lean](SmallMachine17169Cycles.lean) | Derives cycle entry and the exact periods from the bound, and shows why ten comparisons fail. |
+| [SmallMachine17169Time.lean](SmallMachine17169Time.lean) | Bounds the score at tick two by six times the input width plus twelve. |
+| [SmallMachine17169Classification.lean](SmallMachine17169Classification.lean) | Proves the exact survivor set, the two-cycle classification and a linear deadline, including for the scalar recurrence. |
 | [SmallMachineMethodAudit.lean](SmallMachineMethodAudit.lean) | Checks parity, injectivity, Gray masks, column and prefix hypotheses, and consequences of surjectivity or nondecreasing width. |
 | [SmallMachineOrbitAudit.lean](SmallMachineOrbitAudit.lean) | Proves least periods for 24 seeds and rules out strict descent above 1 and uniform growth at specified cutoffs. |
 | [SmallMachineExpansionAudit.lean](SmallMachineExpansionAudit.lean) | Gives counterexamples to each of the 36 growth comparisons through tick 8 for every representative. |
@@ -313,6 +329,9 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineRankCore SmallMachineRankScan SmallMachineRankValues SmallMachineRankLower \
     SmallMachineWidthAudit SmallMachineWeightAudit SmallMachineMethodAudit \
     SmallMachineCostWindow SmallMachine17169Cert SmallMachine17169Arithmetic SmallMachine17169 \
+    SmallMachine17169DFA SmallMachine17169Tight SmallMachine17169First SmallMachine17169Last \
+    SmallMachine17169Cascade SmallMachine17169Chain SmallMachine17169Replay SmallMachine17169Table \
+    SmallMachine17169Cycles SmallMachine17169Time SmallMachine17169Eval SmallMachine17169Classification \
     SmallMachineOrbitAudit SmallMachineExpansionAudit \
     SmallMachineRankStep SmallMachineRankCompare SmallMachineRankCheck \
     CollatzMultiplierMachine CollatzMultiplierRun CollatzMultiplierScale CollatzMultiplierClock \

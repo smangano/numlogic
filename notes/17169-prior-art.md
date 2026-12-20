@@ -6,7 +6,8 @@
 a general theory covering one evaluation of the recurrence. I found no
 verified earlier treatment of the same orbit problem.** A subsequent
 [Lean proof](17169-weighted.md) establishes eventual repetition for every
-input. The search does not establish priority.
+input. A [second proof](17169-cycles.md) classifies all cycles and bounds
+the time to reach them. The search does not establish priority.
 
 ## What would count as a match?
 
