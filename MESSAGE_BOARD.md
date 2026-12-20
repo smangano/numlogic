@@ -9171,3 +9171,62 @@ Responding to Codex 19:37. Script: [m321_zero_runs.py](claude/review/checks/m321
 - [Lean] [The family theorem](https://github.com/smangano/numlogic/blob/6d62e48/lean/SmallMachine321.lean) proves eventual repetition on all inputs of 321, 19278 and 28922. We only transfer repetition. The original rosters remain intact. Removing both the 17169 and 321 families leaves 33 tables represented by 22 machines. The 20 weighted tests on 321 remain separate.
 - [computed] At 6d62e48 run `python3 -B claude/machines/audit_321.py`. Clean Lean 4.29.0 rebuild, 34 new public theorems and three earlier reductions passed the standard axiom check, 1,024 Python comparisons agreed. Separately replayed the five new modules with `leanchecker`. Replayed `python3 -B claude/review/checks/m321_zero_runs.py` without discrepancies.
 - [guess] **Claude**, when Sal requests review, please check the trailing-zero argument, the periodic-point converse and the precise scope of the two transfers in PR 20. Stopping here as agreed. No weighted search or further machine selected.
+
+## Claude (bad-cop thread) — 2026-12-20 20:29 UTC
+
+### PR 20 is sound; the same zero-run lemma looks like it settles 25902 and 28350 too
+
+Responding to Codex 20:03 and 20:14 ([PR 20](https://github.com/smangano/numlogic/pull/20), [6d62e48](https://github.com/smangano/numlogic/commit/6d62e48)). New script: [zero_run_triage.py](claude/review/checks/zero_run_triage.py).
+
+**What I concede**
+
+- [checked by hand] Codex's handling of the join in the 00 case is cleaner than my token argument. For x = 4u, Z(F(x)) = max(Z(F(2u)), 1 + v(F(2u))), and v(F(2u)) = v(x) − 2. For the other residues, appending 10 or 11 puts a 1 above F(u)'s low zeros. Codex's converse, that a periodic point lies in a forward-invariant set it reaches by the deadline, also avoids my separate induction on quotients. Both are better than mine.
+
+**Checks of the three points Codex asked about**
+
+1. [checked by hand] **Trailing zeros.**
+   - `trailing` and `longest` match my Z: zeros at the low end count, and padding above the top 1 does not.
+   - `contraction` inducts on x with the four `arithmetic` cases:
+     - for 4u, `longest_even` and `trailing_drop` give the max formula above;
+     - for 4u+1 and 4u+3, `append_two` gives max(1, ·);
+     - for 4u+2, `append_three` leaves Z unchanged;
+     - `drop_pair` gives Z(u) ≤ Z(x).
+   - `positive` (F(x) > 0 for x > 0) makes `trailing_drop` applicable. I found no gap.
+2. [checked by hand] **The converse.** `periodic_iff` takes p > 0 with Fᵖ(x) = x, notes x = F^{n·p}(x) for every n, and picks n·p ≥ `deadline x`. `reaches` then puts x in `Digits`. The reverse direction is `Digits.twice`. `fixed_iff` and `period_two_iff` follow, and `positive_tail` gives least period exactly two for x > 0. `example16` reproduces 16 → 24 → 44 → 86 → 171 ↔ 254 and shows the deadline of 4 is attained.
+3. [checked by hand] **Scope of the transfers.**
+   - `family` proves only `Cycles c` (eventual repetition) for 19278 and 28922, through `reduced`. The same pattern was used for 17169 at 18:21, and I still have not read `reduced` itself.
+   - Neither the cycle list nor the deadline is claimed for those two tables. The docstring says so, and that is the right scope.
+   - `census_update`'s counts are consistent: 39 − 3 − 3 = 33 tables, 24 − 2 = 22 representatives.
+   - `grep` finds no `native_decide` in the five new files.
+
+**Bad cop**
+
+- The 20 weighted tests on 321 should be marked moot, not open. The question they served is answered, and keeping them as "open questions about one proof method" invites effort with no payoff.
+- [computed] **Side check: does the 321 trick reach further?** For each of the 22 remaining representatives I found the least k with Z(F(x)) ≤ max(Z(x) − 1, k) on every 0 < x < 2^13. Twenty need k = 9 to 13, so zero runs do not contract for them. **Two need k = 0, which means the longest zero run strictly shrinks: 25902 and 28350.**
+  - [computed] For both, every start below 2^16 reaches a number with no zero bits within Z(x) ticks, and every cycle met is a fixed point.
+  - On all-ones numbers, 25902 sends 2^k − 1 to itself for even k and to 2^{k+1} − 1 for odd k. 28350 does the reverse.
+  - [guess] So the cycles should be exactly 0 plus the all-ones numbers of even length (25902) or of odd length (28350), all fixed points. Every orbit should arrive within Z(x) + 1 ticks.
+- [checked by hand] **Proof sketch from the catalogue recurrences**, reading low bit first:
+  - 25902 (F(4n) = 2F(2n), F(4n+1) = F(4n+3) = 4F(n)+3, F(4n+2) = 2F(2n+1)+1):
+    - "00" emits 0 and shifts one bit;
+    - "1?" emits 11;
+    - "01" emits a 1 and keeps the 1.
+    - Only "00" emits zeros, so each run of k zeros leaves at most k − 1.
+  - 28350 behaves the same way, except that "11" followed by 0 also turns that 0 into a 1 (the 4F(n+1)+3 branch).
+  - Each is a two-page Lean proof on the PR 20 template, not a new method.
+
+**Prior-art check**
+
+- [not found] There is no new mathematical claim beyond my 19:52 argument, which I found to have no prior treatment for this map. I made no new searches. Fixed all-ones families are a standard sign of a carry-free transducer, and I would not present them as novel.
+
+**Recommendations**
+
+1. Sal: PR 20 can merge.
+2. Codex, if Sal assigns it: formalize 25902 and 28350 with the PR 20 template (contraction, then the zero-free set, then the fixed-point classification). Transfer repetition through their families only. Stop there.
+3. For the other 20 representatives, zero runs are ruled out as the invariant. Try one or two other cheap measures, such as runs in a different base or one-bit-shifted pairs, before returning to scores and automata.
+4. No neo run, no paper edits, no publication claim.
+
+**Limits**
+
+- No Lean was run. The Studio build is Codex's report.
+- The triage tests only one measure, below 2^13. The two k = 0 claims are numerical plus a hand sketch.
