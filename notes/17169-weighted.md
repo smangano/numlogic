@@ -17,8 +17,9 @@ equations uniquely specify a tick of table 17169, including the discarded
 first output and zero tail. The theorem `recurrence_cycles` applies to
 any sequence $a_{t+1}=F(a_t)$. There exist $i<j$ with $a_i=a_j$.
 
-The two known cycles are zero and
-$15\to30\to27\to60\to54\to15$. The proof allows further cycles.
+The score inequality alone allows further cycles. The [eleven-comparison
+proof](17169-cycles.md) shows that zero and
+$15\to30\to27\to60\to54\to15$ are the only cycles of 17169.
 The result also settles eventual repetition for tables **5022 and 28935**
 by [earlier reductions](../lean/SmallMachineFamilies.lean), leaving
 36 unresolved tables represented by 23 machines. The transfer concerns

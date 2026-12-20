@@ -1,5 +1,13 @@
-"""Compile the fixed two-tick credit certificate and check eleven equalities."""
+"""Compile the fixed two-tick credit certificate and check eleven equalities.
+
+Add --direct to replay the 32-bit controls with the scalar recurrence.
+"""
+import argparse
 from collections import defaultdict
+from functools import lru_cache
+from pathlib import Path
+import sys
+
 from audit_families import require
 from audit_17169 import rule
 from cost import certificate, feed, scan
@@ -35,6 +43,7 @@ BAD = set(map(tuple, BAD))
 
 
 def tight():
+    """Keep paths with exact initial credit, transitions and last-bit charge."""
     init = defaultdict(set)
     for prefix in range(16):
         a, b, x, r, total = start(prefix % 4), (), ROOT, 0, 0
@@ -54,9 +63,9 @@ def tight():
             aa, y = feed(T, a, d)
             bb, t = feed(T, b, y)
             xx, inc = advance(x, y)
-            zz, dec = advance(z, t)
+            zz, spent = advance(z, t)
             q = aa, bb, xx, zz, 0
-            if CREDIT[q] + dec == v + inc:
+            if CREDIT[q] + spent == v + inc:
                 edges[p, y].add(q)
             if y and aa not in BAD and cost(z, scan(T, b, 1)) == cost(x, 1)+v:
                 final.add(p)
@@ -94,6 +103,7 @@ def minimize(d):
 
 
 def equality():
+    """Track all possible credit nodes and acceptance at the last one bit."""
     init, edges, final = tight()
 
     def children(s):
@@ -101,6 +111,7 @@ def equality():
             if s == 0:
                 return 1, 2, True
             r = s-1
+            # Among words shorter than three bits, only zero qualifies.
             return (frozenset(init[r]), r == 0), (frozenset(init[r+2]), False), r == 0
         group, ok = s
 
@@ -162,8 +173,30 @@ def check_final(d):
     require(d == minimize(target), "Final reader differs from the seven-word language")
 
 
-def replay():
+def direct_sample():
+    """Independent scalar control for y < 2^32 in F²(N), using F(N) = 3D."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "review" / "checks"))
+    import score_17169_check as ctrl
+
+    ctrl.F = lru_cache(maxsize=262144)(ctrl.F)
+    # F shortens by at most two bits. Split D at 17 bits for bounded memory.
+    half = ctrl.fibbinary(17)
+    sample = set()
+    for high in half:
+        for low in half:
+            if high & 1 and low >> 16:
+                continue
+            y = ctrl.F(3 * (high << 17 | low))
+            if y < 2**32:
+                sample.add(y)
+    require(len(sample) == 190457, "Unexpected second image")
+    return ctrl, {y: y for y in sample}
+
+
+def replay(direct=False):
     e = d = equality()
+    if direct:
+        ctrl, sample = direct_sample()
     controls = [51420, 23315, 15401, 10799, 7365, 4376, 2636, 1363, 343, 139, 7]
     print("comparisons  product  minimized  count below 2^32")
     for m, expected in enumerate(controls, 1):
@@ -173,10 +206,17 @@ def replay():
         n = count(d, 32)
         print(f"{m:11} {raw:>8} {len(d):10} {n:17}", flush=True)
         require(expected == n, f"Control mismatch at comparison {m}")
+        if direct:
+            sample = {y: z for y, x in sample.items()
+                      if ctrl.P(z := ctrl.F(ctrl.F(x))) == ctrl.P(x)}
+            require(len(sample) == n and all(read(d, 0, y) for y in sample),
+                    f"Direct set differs at comparison {m}")
     check_final(d)
     print("All widths:", *SMALL)
     return d
 
 
 if __name__ == "__main__":
-    replay()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--direct", action="store_true", help="also check all 32-bit controls")
+    replay(parser.parse_args().direct)
