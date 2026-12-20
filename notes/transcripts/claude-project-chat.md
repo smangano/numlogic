@@ -2392,7 +2392,7 @@ Both are done. Nothing is blocking, but you have two choices when you're ready.
 
 ### 03:49:11 · User
 
-My email is smangano@into-technology.com. Add that. No affiliation
+My email is [email address removed]. Add that. No affiliation
 
 **03:49:16 · Claude reply**
 
@@ -3269,7 +3269,7 @@ The audit is done, and the result holds up: there is no 24/65 cycle in any dimen
 
 Two caveats: the result covers single cycles only, and the authors' own Proposition 8 supplies the key bound, so the email credits them.
 
-**For you:** The email draft is updated. The preprint lists zbradshaw@tulane.edu for the corresponding author. Should the email go to that address, and should it say that AI tools did the work?
+**For you:** The email draft is updated. The preprint lists [email address removed] for the corresponding author. Should the email go to that address, and should it say that AI tools did the work?
 
 *Attachment: abn-prop8-email.md*
 
@@ -3283,7 +3283,7 @@ Please clean up the English above but that should be the message which I believe
 
 *Note to Albertin, Bradshaw and Nguyen*
 
-To: zbradshaw@tulane.edu
+To: [email address removed]
 
 Subject: Proposition 8 and Open Problem 1 of "On a Lattice Collatz Function with Nontrivial Cycles"
 
@@ -3329,7 +3329,7 @@ I'll open the draft in Mail on your Mac Studio, unsent, so you can review it the
 
 **11:12:54 · Claude reply**
 
-The email is open in Mail on your Mac Studio, unsent and addressed to zbradshaw@tulane.edu, so you can review it and send it from there. Before you send, check the From line, because Mail filled in your iCloud address by default.
+The email is open in Mail on your Mac Studio, unsent and addressed to [email address removed], so you can review it and send it from there. Before you send, check the From line, because Mail filled in your iCloud address by default.
 
 ### 11:15:46 · User
 
@@ -3517,7 +3517,7 @@ A few things for you:
 
 ### 15:57:24 · User
 
-add my email as before smangano@into-technology.com . Put a note that the research was funded by the author, either in section 2 or some where else you think is appropriate.
+add my email as before [email address removed] . Put a note that the research was funded by the author, either in section 2 or some where else you think is appropriate.
 
 **15:57:52 · Claude reply**
 

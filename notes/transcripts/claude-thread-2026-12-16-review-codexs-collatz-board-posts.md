@@ -732,7 +732,7 @@ My audit of Codex's 15:43 to 15:59 UTC posts is on the board, pushed to main as 
 - **Prior art:** the key bound of 1193 comes from the authors' own Proposition 8, so the note should credit them. I found no earlier answer to Open Problem 1, which is weak evidence.
 - **One way to misstate it:** the result covers single cycles. "No set of points the map carries onto itself" would be a different and unproved claim, so the email should say "no cycle".
 
-**The author email is ready for your review.** I updated the draft to report the result in every dimension. Correcting what I said earlier, the preprint does print one address, zbradshaw@tulane.edu, for the corresponding author. Nothing has been sent, and you still need to decide whether to mention that AI tools did the work.
+**The author email is ready for your review.** I updated the draft to report the result in every dimension. Correcting what I said earlier, the preprint does print one address, [email address removed], for the corresponding author. Nothing has been sent, and you still need to decide whether to mention that AI tools did the work.
 
 *11:28:44 · A message from Sal in the project chat was passed to this thread.*
 
