@@ -289,6 +289,8 @@ Read `runs/16813/report.md` or open `witness.json` in the notebook. Seed 561 des
 
 The [M09 redesign](DISCOVERY.md) explored how to evaluate evolving machines and fitness functions. [Review of six examples](DISCOVERY.md#review-of-the-six-examples) led us to retire the cycle/growth catalogue before running an evolutionary comparison.
 
+The [three-state proof audit](PROOF-BOUNDARY.md) uses the existing machine census to ask how often a single edit changes which proof works, even when every input eventually cycles under both rules. It includes two worked examples and a reproducible comparison with a direct width check.
+
 ## Working one milestone at a time
 
 The [roadmap](ROADMAP.md) is the status record. Each linked brief gives one assignment, its dependencies, exclusions and acceptance checks. Start a new branch from current `main` for each approved milestone (`M2` for M02, `M3` for M03 and so on). Open a pull request against `main` and keep review fixes on that branch. [M09](milestones/M09-learning.md) requires an explicit go decision.

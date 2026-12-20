@@ -145,12 +145,18 @@ def main():
     print("Distinct ordered family pairs:", len(pairs))
     print("Component edge counts, crossings only:", component_sizes(cross, groups_by_code))
     print("Component edge counts, all pairs:", component_sizes(edges, groups_by_code))
-    violations = {b: counterexamples(b) for b in sorted(no)}
+    # Use the same archived starts for both groups. A missing witness
+    # leaves a table unmarked, never certified.
+    violations = {c: counterexamples(c) for c in sorted(yes | no)}
     for bound in (256, 4096):
         seen = {b for b, v in violations.items() if len(v) == 2 and max(v.values()) < bound}
+        require(seen <= no, "A counterexample contradicts an archived certificate")
+        flagged = [(a, b) for a, b, _ in edges if (a in seen) != (b in seen)]
+        correct = sum((a in yes) != (b in yes) for a, b in flagged)
         print(f"Starts 0..{bound-1}: two violations for {len(seen)}/{len(no)} tables,"
-              f" covering {sum(b in seen for _, b, _ in cross)}/{len(cross)} crossing edges")
-    require({c for c, v in violations.items() if len(v) < 2} == set(ADDITIONAL),
+              f" {len(flagged)} flags, {correct}/{len(cross)} crossings,"
+              f" {len(flagged)-correct} false positives")
+    require({c for c in no if len(violations[c]) < 2} == set(ADDITIONAL),
             "Recheck witness coverage")
     for code, seed in ADDITIONAL.items():
         values = trace(dec(code, 3), seed)
