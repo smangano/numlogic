@@ -8,6 +8,10 @@ The other 39 tables reduce to **24 representatives**. A solution for each
 representative would classify all 39. We have no proof that the 24 questions
 are independent.
 
+The [follow-up audit](small-machine-methods.md) gives a checked cycle for
+each representative and classifies the width, weighted, Gray, ranking
+and growth tests that can be excluded.
+
 The [classification in Lean](../lean/SmallMachineFamilies.lean) checks the
 partition and the reductions. Including the original computational width
 certificates, the count is now 3,739 tables with cycling for all inputs,

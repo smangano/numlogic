@@ -229,6 +229,19 @@
 | [CollatzRewriteBarrier.lean](CollatzRewriteBarrier.lean) | Proves obstructions with bounded odd-step budgets and checks ascent rewrites that certify smaller sources in specified classes. |
 | [CollatzShadowTailTest.lean](CollatzShadowTailTest.lean) | Checks an opposite-phase witness, proves convergence equivalence for one unrestricted tail family, and verifies prefix realization and a ternary constraint for actual parameters. |
 
+## Three-state proof audit
+
+For the [24 representatives](../notes/small-machine-methods.md), run
+`python3 -B claude/machines/audit_methods.py` from the repository root.
+
+| File | Contents |
+| --- | --- |
+| [SmallMachineWidthAudit.lean](SmallMachineWidthAudit.lean) | Proves sufficiency of the width inequality, reduces the grid to two tests, excludes both on all 24 and formalizes the arbitrary-floor obstruction through tick 31 for 1494. |
+| [SmallMachineWeightAudit.lean](SmallMachineWeightAudit.lean) | Uses lists of actual transitions to rule out positive window prices with signed endpoint corrections. |
+| [SmallMachineMethodAudit.lean](SmallMachineMethodAudit.lean) | Checks parity, injectivity, Gray masks, column and prefix hypotheses, and consequences of surjectivity or nondecreasing width. |
+| [SmallMachineOrbitAudit.lean](SmallMachineOrbitAudit.lean) | Proves least periods for 24 seeds and rules out strict descent above 1 and uniform growth at specified cutoffs. |
+| [SmallMachineExpansionAudit.lean](SmallMachineExpansionAudit.lean) | Gives counterexamples to each of the 36 growth comparisons through tick 8 for every representative. |
+
 ## Check the Lean proofs
 
 Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` file at the repository root selects that version for a plain `lean` command run inside the repository. From the repository root, compile in dependency order into a temporary directory.
@@ -292,6 +305,8 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineUEnvelopeRun SmallMachineUPeriodic SmallMachineUFromEnvelope \
     SmallMachineUEnvelopeNFA SmallMachineUCounter SmallMachineUProgress \
     SmallMachineRankCore SmallMachineRankScan SmallMachineRankValues SmallMachineRankLower \
+    SmallMachineWidthAudit SmallMachineWeightAudit SmallMachineMethodAudit \
+    SmallMachineOrbitAudit SmallMachineExpansionAudit \
     SmallMachineRankStep SmallMachineRankCompare SmallMachineRankCheck \
     CollatzMultiplierMachine CollatzMultiplierRun CollatzMultiplierScale CollatzMultiplierClock \
     CollatzMultiplierExists CollatzMultiplierTrie CollatzMultiplierClassification \

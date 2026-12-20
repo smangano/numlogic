@@ -35,7 +35,7 @@ def require(condition, message):
         raise RuntimeError(message)
 
 
-def build(path):
+def build(path, extra=""):
     env = dict(os.environ, LEAN_PATH=str(path))
 
     def compile_chain(names):
@@ -54,24 +54,22 @@ def build(path):
                       "CopyRaw Parents")
         cost.result()
         credit.result()
-    compile_chain("Cycling Factors Families")
+    compile_chain("Cycling Factors Families " + extra)
 
 
-def inspect(path):
-    names = [f"SmallMachine{mod}.{name}" for mod, group in CHECKS.items()
+def inspect_modules(path, modules, checks, evaluations):
+    """Check theorem dependencies and read one JSON-compatible list per #eval."""
+    names = [f"SmallMachine{mod}.{name}" for mod, group in checks.items()
              for name in group.split()]
-    query = "".join(f"import SmallMachine{mod}\n" for mod in MODULES)
+    query = "".join(f"import SmallMachine{mod}\n" for mod in modules)
     query += "".join(f"#print axioms {name}\n" for name in names)
-    query += """open SmallMachineFamilies SmallMachineFactors
-#eval toString [original, unresolved, targets, original.map representative]
-#eval toString families
-"""
-    result = subprocess.run(["lean", "--stdin"], input=query, cwd=ROOT,
+    query += evaluations
+    result = subprocess.run(["lean", "--stdin"], input=query, cwd=LEAN,
                             env=dict(os.environ, LEAN_PATH=str(path)), capture_output=True,
                             text=True)
     require(result.returncode == 0, result.stdout + result.stderr)
-    *lines, lists, groups = result.stdout.splitlines()
-    require(len(lines) == len(names), result.stdout)
+    lines = result.stdout.splitlines()
+    require(len(lines) == len(names) + evaluations.count("#eval"), result.stdout)
     allowed = {"propext", "Quot.sound", "Classical.choice"}
     for name, line in zip(names, lines):
         prefix = f"'{name}' depends on axioms: ["
@@ -79,7 +77,15 @@ def inspect(path):
                 (line.startswith(prefix) and line.endswith("]") and
                  set(line[len(prefix):-1].split(", ")) <= allowed), line)
     print(len(names), "theorems passed the axiom check.")
-    return (*json.loads(json.loads(lists)), json.loads(json.loads(groups)))
+    return [json.loads(json.loads(s)) for s in lines[len(names):]]
+
+
+def inspect(path):
+    lists, groups = inspect_modules(path, MODULES, CHECKS, """open SmallMachineFamilies SmallMachineFactors
+#eval toString [original, unresolved, targets, original.map representative]
+#eval toString families
+""")
+    return (*lists, groups)
 
 
 def canonical(table):
