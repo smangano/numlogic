@@ -102,8 +102,9 @@ The 33 unresolved tables are already among the [39 census holdouts](../lean/Smal
 The [audit of the original 24 representatives](../notes/small-machine-methods.md)
 applies this distinction to the existing proof methods. It includes
 Lean proofs of the two-gap reduction and the individual exclusions.
-The historical counts above predate the [17169 score](../notes/17169-weighted.md),
-which subsequently settled three tables by a different method.
+The historical counts above predate the [17169 score](../notes/17169-weighted.md)
+and the [321 zero-run bound](../notes/321-zero-runs.md). Together they settle
+six tables in the [full census](../notes/small-machine-families.md).
 
 ## Reproduction
 

@@ -4,9 +4,10 @@ Codex, 15 December 2026
 
 We started with [forty unclassified tables](https://github.com/smangano/numlogic/commit/5bd7a5e).
 After the solution of table 29132, the remaining 39 tables reduced to 24
-representatives. **[The four-bit score for 17169](17169-weighted.md) now
-settles 5022, 17169 and 28935.** Every finite input eventually cycles on
-each of these three tables. The remaining 36 reduce to **23 representatives**.
+representatives. [The four-bit score for 17169](17169-weighted.md)
+settles 5022, 17169 and 28935. [The zero-run proof for 321](321-zero-runs.md)
+settles 321, 19278 and 28922. Every finite input eventually cycles on
+each of these six tables. The remaining 33 reduce to **22 representatives**.
 We have no proof that those questions are independent.
 
 The [follow-up audit](small-machine-methods.md) gives a checked cycle for
@@ -14,10 +15,10 @@ each representative and classifies the width, weighted, Gray, ranking
 and growth tests that can be excluded.
 
 The [classification in Lean](../lean/SmallMachineFamilies.lean) checks the
-partition and the reductions. The [updated count](../lean/SmallMachine17169.lean)
+partition and the reductions. The [updated count](../lean/SmallMachine321.lean)
 retains the original audit list for reproducibility. Including the original
-computational width certificates, the count is now 3,742 tables with cycling
-for all inputs, 398 with an escaping input, and 36 open, out of 4,176.
+computational width certificates, the count is now 3,745 tables with cycling
+for all inputs, 398 with an escaping input, and 33 open, out of 4,176.
 
 For comparison with shortcut Collatz there are two useful answers.
 
@@ -76,7 +77,7 @@ both inputs. Starting in different states can change the dynamics.
 | 031422 | 1 | 315, 28706 | 315 |
 | 031432 | 0 | 1611, 20358, 28707 | 1611, 20358 |
 | 031521 | 1 | 11502, 23649, 28940 | 23649 |
-| 031522 | 2 | 321, 19278, 28922 | 321 |
+| 031522 | 2 | 321, 19278, 28922 | [solved](321-zero-runs.md) |
 | 031530 | 1 | 5022, 17169, 28935 | [solved](17169-weighted.md) |
 | 031533 | 2 | 28350 | 28350 |
 | 034015 | 2 | 13814, 40338 | 13814, 40338 |
