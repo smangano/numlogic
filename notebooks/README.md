@@ -1,5 +1,7 @@
 # Mathematica notebooks
 
+For the [24 three-state recurrences](../notes/small-machine-arithmetic.md), load [SmallMachineArithmetic.wl](SmallMachineArithmetic.wl) with `Get[FileNameJoin[{NotebookDirectory[], "SmallMachineArithmetic.wl"}]]` from a notebook in this directory. Try `MachineCodes[]`, `MachineValue[40374, 13]`, `MachineOutputQ[40374, 6]` or `MachineRules[17169]`.
+
 Start with [CollatzBooleanGenerator.nb](CollatzBooleanGenerator.nb) for the original inductive generator or [CollatzTU.nb](CollatzTU.nb) for a self-contained comparison of T and U. The first five notebooks load [CollatzBinary.wl](CollatzBinary.wl) in their first cell with `Get[FileNameJoin[{NotebookDirectory[], "CollatzBinary.wl"}]]`. From the repository root use `Get["notebooks/CollatzBinary.wl"]`.
 
 | Notebook | Idea |
