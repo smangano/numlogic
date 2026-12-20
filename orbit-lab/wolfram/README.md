@@ -1,6 +1,6 @@
 # Orbit Lab in Wolfram Notebooks
 
-Open **[OrbitLab.nb](OrbitLab.nb)** in Wolfram Desktop or Mathematica. Keep [OrbitLab.wl](OrbitLab.wl), the [observers directory](observers/), [historical.json](historical.json), [3729.export.json](3729.export.json) and [3729-a.trace.json](3729-a.trace.json) beside the notebook. Choose **Evaluation → Evaluate Notebook**. The first explorer, **[Open a saved pair](#open-a-saved-pair)**, **[Browse the historical replay](#browse-the-historical-replay)** and **[Explore observer measurements](#explore-observer-measurements)** work offline. **Run a Python rule**, **[Analyze a run](#analyze-a-run)** and **[Compare neighboring rules](#compare-neighboring-rules)** use the driver in the parent directory.
+Open **[OrbitLab.nb](OrbitLab.nb)** in Wolfram Desktop or Mathematica. Keep the entire `wolfram/` directory together, including [OrbitLab.wl](OrbitLab.wl), the [observers](observers/) and [witnesses](witnesses/) directories, [historical.json](historical.json), [3729.export.json](3729.export.json) and [3729-a.trace.json](3729-a.trace.json). Choose **Evaluation → Evaluate Notebook**. The first explorer, **[Open a saved pair](#open-a-saved-pair)**, **[Browse the historical replay](#browse-the-historical-replay)**, **[Explore observer measurements](#explore-observer-measurements)** and **[Inspect a witness](#inspect-a-witness)** work offline. **Run a Python rule**, **[Analyze a run](#analyze-a-run)** and **[Compare neighboring rules](#compare-neighboring-rules)** use the driver in the parent directory.
 
 ![Orbit explorer showing the moving six-bit block from 504](preview.png)
 
@@ -164,6 +164,32 @@ OrbitView[member["Trace"], 23]
 
 Use `ImportOrbitOutcomes[FileNameJoin[{folder, "outcomes.json"}]]` only after examining the observations. Its `"Overall"` key holds full-pool statistics and `"Pairs"` contains the saved cases indexed by ID. The reader checks both cuts against the available ranks and recomputes expected hits and AUC for every method in a complete file. A gallery has enough information to recompute these statistics for source and random only. Earlier v1 files without the new statistics still open with their original columns.
 
+## Inspect a witness
+
+Under **Inspect a witness**, click **Open witness** with 15043 selected. The rule on the first row of the trace starts at 1,466. Tick 7 reaches 187,735 and the next step returns to 1,466. All eight preceding states are distinct and none falls below the seed. The same cycle repeats indefinitely.
+
+![Static report for the period-eight witness, with the original shift edit and all nine states](witness-preview.png)
+
+The sweep table refers to **all seeds from 2 through 4,095**. A number after *Miss* gives the earliest failure at that deadline. The chart and binary table below it refer to **one seed and one rule**. The original edit runs from parent to child. In a `parity` tree the odd branch comes first. Read the binary strings from most to least significant bit. The witness chart uses a bit length of zero for the integer 0 and prints it as `0`. An ellipsis omits middle digits only for display.
+
+- Choose **16813** and click **Open witness**. In the **Trace** menu compare A at 561 and 4,009. The first descends at tick 33. The second misses the 64-tick deadline and descends at tick 78. For **5638**, the first descent comes at tick 86.
+- Open **3729** or **3533**. Both cross the width limit. Below the chart, **Read source** links to the separate argument for that exact seed. For 3729 Python checks the doubling conditions. For 3533 the induction is written by hand. A record exported with `--no-proof` retains the same numerical evidence and omits the argument.
+- For any of the 82 retained pairs, copy the `python3` command from **Browse the historical replay**. Run it from `orbit-lab/` with a fresh output directory. Click **Choose witness…** to open the resulting `witness.json`. These files contain source and outcomes and belong outside the blind observer panels.
+
+To print a fixed report without controls, run these cells in the example notebook. The first trace that misses the original deadline is selected by default. A second argument selects a one-based index in `r["Traces"]`, ordered by seed with the parent first.
+
+~~~wl
+r = ImportOrbitWitness[FileNameJoin[{NotebookDirectory[], "witnesses", "16813.json"}]];
+OrbitWitnessView[r, 4]
+r["Traces"][[4]]["Trace"]["States"][[79]]
+~~~
+
+The last line gives 1,447. Tick zero occupies position one. Each entry in `r["Traces"]` also works with `OrbitAnalysisView` for playback.
+
+**What the reader checks.** It trusts the bundled [M05 history](historical.json) for the original rules, edit and 32-tick minima. It recomputes the 64- and 1,000-tick searches beginning at the preceding first miss. Every earlier seed has already passed. It independently reconstructs each trajectory, including the steps omitted between checkpoints, and compares ticks, decimal and binary digits, first events and periods. Only the bundled arithmetic trees are used. File text and replay commands never run as code.
+
+The reader compares supplied growth arguments with the trusted local [witness examples](witnesses/) and their M05 sources. It does not establish the unbounded claims independently. Use the [Python verifier](../WITNESSES.md) for a canonical comparison of all fields including proof text, checks on the original inputs and the 3729 bit conditions.
+
 ## Use the package in another notebook
 
 Evaluate the load cell separately. The example assumes the notebook is beside the package. In a different folder supply the package’s absolute path.
@@ -251,5 +277,7 @@ kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
 The default tests evaluate the standalone cells in order, substituting this directory for `NotebookDirectory[]`. They exercise the six examples, exact large integers, chart construction, shared bit windows, missing states, invalid reports and jump buttons. They open the bundled exports offline, select pair 3729 through the history filters and check that inconsistent exports are rejected. Add `--driver` to evaluate the Python check cell and saved button actions, compare all 97 states of each example with Wolfram, and check the four stop reasons, five historical pairs and three shift rules. These tests also open compact and baseline-only exports after removing their temporary databases and import a fresh quick replay. The quick replay requires the original scripts in the repository.
 
 The observer tests execute the point-selection callback, cycle through ties, check the stored plot coordinates and reject malformed or cross-scope inputs. With `--driver`, they also open a fresh quick observer run and verify its outcome totals.
+
+The witness tests load the five controls and reject changed states, reversed bits, incorrect periods, altered sweeps and mismatched sources. Use `--frontend --witness-preview` to refresh [the static cycle report](witness-preview.png). If all 82 retained records have been exported to one directory as `15043.json` and so on, add `--witnesses DIR` to verify every import and all 174 trace views.
 
 The optional front-end pass renders the initial explorer, offline viewers and, with `--driver`, the analysis and comparison reports. Add `--preview` to write the explorer and comparison images, `--export-preview` for the saved pair image, `--history-preview` for the history image or `--observer-preview` for the blind scatter and playback panel. The tests do not drive live clicks or system dialogs. On a configured WolframScript installation, `wolframscript -file test.wls` also runs the kernel checks.

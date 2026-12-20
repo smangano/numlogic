@@ -4,11 +4,13 @@
 
 Orbit Lab traces a rule on exact nonnegative integers. Give it a JSON expression and a seed, or compare two neighboring rules on every seed in a range. You can ask whether each orbit falls below its starting value by a deadline and find the first start that breaks the guarantee.
 
-[Roadmap and progress](ROADMAP.md) · [Trace](milestones/M01-trace.md) · [Analysis](milestones/M02-outcomes.md) · [Pairs](milestones/M03-pairs.md) · [Save and replay](RUNS.md) · [Historical experiment](HISTORICAL.md) · [Observers](OBSERVERS.md) · [Reference cases](CONTROLS.md) · [Research background](../notes/orbit-feedback-design.md)
+[Roadmap and progress](ROADMAP.md) · [Trace](milestones/M01-trace.md) · [Analysis](milestones/M02-outcomes.md) · [Pairs](milestones/M03-pairs.md) · [Save and replay](RUNS.md) · [Historical experiment](HISTORICAL.md) · [Observers](OBSERVERS.md) · [Witnesses](WITNESSES.md) · [Reference cases](CONTROLS.md) · [Research background](../notes/orbit-feedback-design.md)
 
 ## Start in Wolfram
 
-Open [OrbitLab.nb](wolfram/OrbitLab.nb) in Wolfram Desktop or Mathematica and choose **Evaluation → Evaluate Notebook**. Under **[Explore observer measurements](wolfram/README.md#explore-observer-measurements)** choose **Small orbits**. Click a point to inspect its trace. The highlighted example starts at 220, reaches 155 bits at tick 23 and falls to zero at tick 24. After exploring the numerical evidence, use **Show outcomes** in the separate panel to see the actual labels and ranks. The [gallery](wolfram/observers/) works offline.
+Open [OrbitLab.nb](wolfram/OrbitLab.nb) in Wolfram Desktop or Mathematica and choose **Evaluation → Evaluate Notebook**. Under **[Inspect a witness](wolfram/README.md#inspect-a-witness)** click **Open witness**. Pair 15043 returns to 1,466 in eight steps. Compare the [closing transition](wolfram/witness-preview.png) with the neighboring rule, which falls below the same seed in two steps. Five [reference cases](WITNESSES.md) work offline.
+
+Under **[Explore observer measurements](wolfram/README.md#explore-observer-measurements)** choose **Small orbits**. Click a point to inspect its trace. The highlighted example starts at 220, reaches 155 bits at tick 23 and falls to zero at tick 24. After exploring the numerical evidence, use **Show outcomes** in the separate panel to see the actual labels and ranks. The [gallery](wolfram/observers/) works offline.
 
 Under **[Browse the historical replay](wolfram/README.md#browse-the-historical-replay)** click **Open history**, choose **Follow-up** and select **3729**. The two machines start at 504. At tick 1 the parent reaches zero and the child reaches 1,008. The [82 saved comparisons](wolfram/historical.json) work offline.
 
@@ -268,11 +270,23 @@ python3 -B -m orbitlab observe --quick --output runs/quick
 
 Use `--full` for all 20,000 pairs or `--records runs/eligible.jsonl` to reuse [verified historical records](HISTORICAL.md). The [observer guide](OBSERVERS.md) explains the scores, costs, tie handling and results by family. The 24 larger probes flagged 59 of 80 hits and two non-hits. Adding the small-orbit top 100 brought the total to 69 hits and 85 non-hits. These figures describe development cases that informed the scoring design.
 
+## Explain a historical witness
+
+From `orbit-lab/`, choose a pair from the [82 retained comparisons](wolfram/historical.json).
+
+~~~sh
+mkdir -p runs
+python3 -B -m orbitlab explain --pair 16813 --output runs/16813
+python3 -B -m orbitlab explain --verify runs/16813/witness.json
+~~~
+
+Read `runs/16813/report.md` or open `witness.json` in the notebook. Seed 561 descends one tick late. Seed 4,009 explains why extending the deadline to 64 still leaves a miss. The [witness guide](WITNESSES.md) explains what the verifier checks and how to withhold a growth argument.
+
 ## Working one milestone at a time
 
 The [roadmap](ROADMAP.md) is the status record. Each linked brief gives one assignment, its dependencies, exclusions and acceptance checks. Start a new branch from current `main` for each milestone (`M2` for M02, `M3` for M03 and so on). Open a pull request against `main` and keep review fixes on that branch. To start an AI session, use a request like this.
 
-> Implement Orbit Lab M07 only. Read the repository AGENTS.md, orbit-lab/README.md, the roadmap and the M07 brief. Run its acceptance checks. Update the milestone row and record the commands, results and remaining risks. Stop at the milestone boundary.
+> Scope the Orbit Lab M08 decision only. Read AGENTS.md, the roadmap, the M08 brief and the M06 development report. Check the prior art and request independent review before any new study. Record the decision or the outstanding review. Stop at the milestone boundary.
 
 A milestone is complete when a fresh checkout can reproduce its acceptance evidence. If a check fails, record the failing input and leave the milestone open. Keep each change reviewable on its own. A research result may be negative and still satisfy every software check.
 
