@@ -287,7 +287,7 @@ Read `runs/16813/report.md` or open `witness.json` in the notebook. Seed 561 des
 
 [The review](SCREENING.md#what-changed-after-review) found that ranking by the slower rule's maximum descent time recovered more historical hits on average than ranking by the gap between the two maxima. [Reproduce the comparison](SCREENING.md#reproduce-the-historical-counts) or [inspect a witness](WITNESSES.md). M08 ended with a documented stop before fresh sampling or training.
 
-The [proposed M09 redesign](DISCOVERY.md) returns to evolving machines and fitness functions. It includes a four-cycle and a growing orbit separated by one operator edit. It is a design for review only.
+The [M09 redesign](DISCOVERY.md) explored how to evaluate evolving machines and fitness functions. [Review of six examples](DISCOVERY.md#review-of-the-six-examples) led us to retire the cycle/growth catalogue before running an evolutionary comparison.
 
 ## Working one milestone at a time
 

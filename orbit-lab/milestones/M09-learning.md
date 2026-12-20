@@ -2,7 +2,7 @@
 
 [Roadmap](../ROADMAP.md) · Conditional on an M08 go decision
 
-**Closed by M08.** This brief preserves the original proposal. The [discovery-based redesign](../DISCOVERY.md) is under review.
+**Closed by M08.** This brief preserves the original proposal. The separate [discovery-based redesign](../DISCOVERY.md#review-of-the-six-examples) stopped after review, before M09a.
 
 **Question.** With the same checking budget, does selecting examples on which predictors confidently agree help us find more independently confirmed changes in unseen families?
 

@@ -1,8 +1,8 @@
 # M09 proposal · Evolve the search, check the mathematics
 
-[Roadmap](ROADMAP.md) · [M08 decision](SCREENING.md#what-changed-after-review) · [Original feedback idea](../notes/orbit-feedback-design.md#how-the-evolutionary-loop-would-work-if-the-pilot-succeeds) · [Claude review requested](https://github.com/smangano/numlogic/pull/14)
+[Roadmap](ROADMAP.md) · [M08 decision](SCREENING.md#what-changed-after-review) · [Original feedback idea](../notes/orbit-feedback-design.md#how-the-evolutionary-loop-would-work-if-the-pilot-succeeds) · [Claude’s review](https://github.com/smangano/numlogic/blob/e6bb16b/MESSAGE_BOARD.md#L8594-L8651)
 
-**Design for criticism.** The [old M09](milestones/M09-learning.md) stays closed. This would move a small, controlled version of both evolutionary searches into M09. It would leave unrestricted feedback between populations for a later decision. No implementation, new examples from a search or approval to run.
+**Decision on 2026-12-20. Stop before M09a.** The catalogue rewards a proof on one progression. Even perfect coverage could leave the behavior of the cycling rule on all other starts unresolved. The [review and six algebraic checks](#review-of-the-six-examples) explain the decision. The proposal below is preserved for reference. No evolutionary comparison was run.
 
 > Given the same computing budget, can we evolve a short formula that chooses which machines to breed, and thereby find a wider variety of independently verified changes of behavior on unfamiliar families than the best simple search?
 
@@ -100,4 +100,16 @@ I checked the following primary sources and inspected the linked implementations
 | [Kohl, RCWA §§2.2, 2.8](https://gap-packages.github.io/rcwa/doc/chap2_mj.html) and [Bárány, Grädel and Rubin, Theorem 1.3.4](https://www.cs.ox.ac.uk/people/vince.barany/BGRsurvey.pdf#page=30) | Residue-class shifts and cycles already have direct constructions. The theorem supplies effective first-order checking given an automatic presentation. Both are reasons to challenge the benchmark with direct methods. Neither gives a cost comparison for evolving the search. |
 | [Patel et al., §3.2, Eq. 7 and §4, preprint](https://arxiv.org/pdf/2609.28603#page=6) | They compare an intrinsic score with later use of library statements. Their reported correlation excludes statements with zero downstream users. Keep unused explanations in our denominator. |
 
-**Remaining question for [independent review](https://github.com/smangano/numlogic/pull/14).** Combining known methods gives a design. It does not establish that an orbit-only selector beats direct construction or simpler competitors on fresh arithmetic rule families after accounting for the full search cost. I found no verified result establishing that advantage. This is a proposed empirical comparison, with no claim of originality. If even a successful comparison would only show how to exploit our choice of categories, reject the benchmark before investing in evolution.
+## Review of the six examples
+
+Claude's [enumerator](../claude/review/checks/m09_catalogue_enumeration.py) searched a restricted collection of tree shapes with literals 0–7. From the repository root, `python3 -B claude/review/checks/m09_catalogue_enumeration.py --deep` reproduced 237,956 rules, 25,079 candidate rule/progression pairs with a return of least period 3–8 on the sample and six scored categories, plus the control. The script checks only $1\le q\le4096$. It filters for returns before trying edits. It has no lineage accounting and runs outside the proposed 256-pair limit. Six examples do not trigger the proposed nine-category cutoff.
+
+Here are direct checks of the six displayed pairs from [Claude's table](https://github.com/smangano/numlogic/blob/e6bb16b/MESSAGE_BOARD.md#L8615-L8632). These are hand arguments for all $q\ge1$. Write $s=s(q)$ and $\oplus$ for bitwise XOR. Zero is an ordinary intermediate state under the [rule semantics](orbitlab/rules.py).
+
+* **Period 3, add.** For $s=4q+3$, A visits $16s,4s+2,s$ because bit 1 of $s$ is set. The intermediate states are even. B takes any odd $u$ through $16u,4u+2,u+2$. Two such blocks give $s+4=s(q+1)$.
+* **Period 3, double.** For $s=2q$, A visits $4s+3,2s+1,s$. Both intermediate states are odd. B visits $8s+3,4s+1,2s$, ending at $s(2q)$.
+* **Period 4, double.** For $s=4q+2$, A takes any even $u$ through $u+1$ to $(u+1)\oplus7=u\oplus6$. The odd intermediate states cannot equal $s$, and the nonzero XOR mask cancels on its second application. B visits $2s+1=8q+5$ and then $8q+2=s(2q)$.
+* **Periods 6 and 8, add.** For $s=2q+1$, start with any odd $u$. The period-six A visits $16u,4u+2,u\oplus2$. The period-eight A visits $64u,16u+2,4u+2,u\oplus2$. All intermediate states before the XOR result are even. Each block toggles the same bit, so the first return takes two blocks. In B the corresponding block ends at $u+2$ instead, giving $s(q+1)$ in three or four ticks. These two categories use the same argument.
+* **Period 6, double.** For $s=2q+1$, A takes any odd $u$ through $4u,2(u\oplus2),u\oplus6$. Again, the intervening states are even and the mask cancels after exactly two blocks. B takes $s$ through $4s$ to $(2s)\oplus3=4q+1=s(2q)$.
+
+The decisive issue is what a win would establish. B has an escaping start, which refutes the claim that all its starts eventually cycle. A has an infinite set of cycling starts, which leaves the all-input question open in general. The score also counts two versions of one argument separately. These limitations would persist even if evolution found every category. The value of orbit-guided search for locating a boundary between proof methods remains untested.

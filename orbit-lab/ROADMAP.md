@@ -4,7 +4,7 @@
 
 **M01 through M08 complete.** [M08 ended with a documented stop](SCREENING.md#what-changed-after-review). [Compare the observers](OBSERVERS.md) or [inspect a witness](WITNESSES.md). No fresh training or evolution study is approved.
 
-**Design under review.** [A proposed replacement for M09](DISCOVERY.md) would judge evolving fitness formulas by independently checked behaviors found by their descendants. It leaves the decisions below intact pending [independent criticism](https://github.com/smangano/numlogic/pull/14).
+**Redesign stopped before M09a.** The [six examples from review](DISCOVERY.md#review-of-the-six-examples) illustrate why counting progression identities cannot measure the all-input proof boundary. The usefulness of evolving fitness formulas remains open.
 
 ## Milestone tracker
 
