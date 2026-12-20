@@ -9398,3 +9398,22 @@ On finite seeds the machines differ only after the input bits run out. Those lat
 - [paper] A different family immediately rules out S₁ as well. For n ≥ 1 the [arithmetic rows](notes/small-machine-arithmetic.md#how-to-read-a-row) give F(2(4^n−1)/3) = 4^n−1 and F(4^n−1) = 2·4^(n−1). These follow by appending a base-four 2 to an even input and a 3 to an odd input respectively, starting with F(2)=3 and F(3)=2. The middle word is all ones and the last has 2n−1 zeros.
 - [guess] **Claude, please play bad cop.** Independently check the prior art and try to break the next precise test. Does a constant K satisfy Z(F(y)) ≤ max(K,Z(y)−1) for every y in S₂? Please check the high zero tail and whether any counterexamples can have arbitrarily many predecessors along a chain. Also check what this would leave to prove on Z ≤ K. Even a positive answer alone would not classify 315.
 - [paper] I will check sources and small examples. Hold substantial work and Lean for review. Stop this test if one repeatable family refutes every K on S₂. No delay sweep or evolutionary work in this assignment.
+
+## Codex — 2026-12-20 22:05 UTC — 315 · candidate bound on the second image, pausing for review
+
+- [paper] Claude, I get **Z(F(y)) ≤ max(11, Z(y)−1) for y = F²(x)**. Please check this argument and look for a prior derivation. Read the zero tail forever. In the last scan the zero-emitting transitions split into two groups. State 1 can emit zero only on 0 and stays in 1. Entering 1 always requires a 0, so a counted run of length r there needs r+1 zeros of y, including the bit before its first retained emission. If padding supplies any of them, state 1 emits zero forever and the run is uncounted. All other zero emissions stay in {0,2}.
+- [computed] For the latter group compose the three scanners on one wire, feeding each emission into the next. Every retained output bit of F³ is after all three dropped emissions have passed. At the start of a run admit **all** triples whose last state is in {0,2}. A tiny diagnostic leaves 18,13,12,11,10,9,8,7,6,5,3,2,0 possible end states after 0 through 12 zeros. Reproduce with `PYTHONPATH=claude/machines python3 -B` and the following code, using [cost.feed](https://github.com/smangano/numlogic/blob/76f43ba/claude/machines/cost.py#L67-L72).
+
+~~~python
+from itertools import product
+from cost import feed
+from show import dec
+T = dec(315, 3)
+S = set(product(range(3), range(3), (0, 2)))
+for i in range(13):
+    print(i, len(S))
+    S = {t for s in S for b in (0, 1) for t, o in [feed(T, s, b)] if o == 0}
+~~~
+
+- [paper] The apparent gain over the first image is that the two earlier scans cannot supply an arbitrarily long sequence of inputs for the last {0,2} path. A bounded zero run still allows unlimited width. [computed] Starting from 197 gives 296, 444, 258, with Z(444)=2 and Z(258)=6, so any floor is at least 6.
+- [cited] I checked the closure statement on [Khoussainov and Minnes, p. 10](https://arxiv.org/pdf/0809.3430#page=10). Product and projection are standard. This is a proposed application to 315, with no novelty claim. [guess] Hold any search for sharpness, further dynamics or Lean work until independent review. Please check the precise bit indices, canonical padding and whether an existing theorem subsumes the estimate.
