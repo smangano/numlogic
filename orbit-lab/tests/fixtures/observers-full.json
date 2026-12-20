@@ -151,6 +151,10 @@
     "source": "1 if exactly one tree has a maximal constant subtree folding to at least 256, else 0.",
     "random": "Independent uniform shuffle of sorted handles. First rank is 1.",
     "selection": "Descending scores. Break ties with a common shuffled order of sorted handles. Count hits in the first min(20, group size) within each group.",
+    "top_1pct": "For overall and by_edit, also count hits in the first 1% of each group, rounded up.",
+    "expected_top_hits": "At either cutoff, average over uniform tie orders. Count each selected slot times its score level's hit fraction. Treat random as a single tie.",
+    "auc": "Fraction of hit/non-hit comparisons won by the hit on raw score, counting ties half. Random gives the expectation 0.5. All values are null if either class is absent.",
+    "probe_overlap": "Retrospective union of probe flags and the global small top 100. Extra hits are probe-missed hits in that top 100. Average their count over small-score ties.",
     "descents": "Number of starts with a state strictly below the start by tick 32.",
     "descent_sum": "Sum of first descent ticks. Divide by descents for the successful-start mean, undefined at zero.",
     "max_descent": "Largest first descent time. A complete trace without descent counts as 33.",
@@ -176,7 +180,32 @@
     "probe_hits": 59,
     "probe_false_positives": 2,
     "source_hits": 11,
-    "source_false_positives": 121
+    "source_false_positives": 121,
+    "expected_top_hits": {
+      "small": 4.0,
+      "probes": 20.0,
+      "source": 1.6666666666666667,
+      "random": 0.08
+    },
+    "top_1pct": 200,
+    "top_1pct_hits": {
+      "small": 17,
+      "probes": 60,
+      "source": 12,
+      "random": 0
+    },
+    "expected_top_1pct_hits": {
+      "small": 17.174418604651162,
+      "probes": 59.131744040150565,
+      "source": 11.236158647070667,
+      "random": 0.8
+    },
+    "auc": {
+      "small": 0.6762496862449799,
+      "probes": 0.8686238704819277,
+      "source": 0.5657128514056224,
+      "random": 0.5
+    }
   },
   "by_edit": {
     "literal": {
@@ -192,7 +221,32 @@
       "probe_hits": 0,
       "probe_false_positives": 0,
       "source_hits": 0,
-      "source_false_positives": 10
+      "source_false_positives": 10,
+      "expected_top_hits": {
+        "small": 0.0,
+        "probes": 0.0,
+        "source": 0.0,
+        "random": 0.0
+      },
+      "top_1pct": 37,
+      "top_1pct_hits": {
+        "small": 0,
+        "probes": 0,
+        "source": 0,
+        "random": 0
+      },
+      "expected_top_1pct_hits": {
+        "small": 0.0,
+        "probes": 0.0,
+        "source": 0.0,
+        "random": 0.0
+      },
+      "auc": {
+        "small": null,
+        "probes": null,
+        "source": null,
+        "random": null
+      }
     },
     "operator": {
       "pairs": 7496,
@@ -207,7 +261,32 @@
       "probe_hits": 28,
       "probe_false_positives": 1,
       "source_hits": 0,
-      "source_false_positives": 7
+      "source_false_positives": 7,
+      "expected_top_hits": {
+        "small": 5.5,
+        "probes": 19.5625,
+        "source": 0.07464280945386567,
+        "random": 0.11472785485592316
+      },
+      "top_1pct": 75,
+      "top_1pct_hits": {
+        "small": 16,
+        "probes": 28,
+        "source": 0,
+        "random": 0
+      },
+      "expected_top_1pct_hits": {
+        "small": 15.627906976744185,
+        "probes": 28.086414790996784,
+        "source": 0.39043931098945117,
+        "random": 0.4302294557097118
+      },
+      "auc": {
+        "small": 0.7534768268747718,
+        "probes": 0.8254643830016943,
+        "source": 0.4995303904467999,
+        "random": 0.5
+      }
     },
     "shift_amount": {
       "pairs": 6263,
@@ -222,7 +301,32 @@
       "probe_hits": 5,
       "probe_false_positives": 1,
       "source_hits": 0,
-      "source_false_positives": 26
+      "source_false_positives": 26,
+      "expected_top_hits": {
+        "small": 0.0,
+        "probes": 5.007197696737044,
+        "source": 0.0,
+        "random": 0.03193357815743254
+      },
+      "top_1pct": 63,
+      "top_1pct_hits": {
+        "small": 0,
+        "probes": 5,
+        "source": 0,
+        "random": 0
+      },
+      "expected_top_1pct_hits": {
+        "small": 0.1437908496732026,
+        "probes": 5.041586692258477,
+        "source": 0.05932339265672599,
+        "random": 0.1005907711959125
+      },
+      "auc": {
+        "small": 0.5829361906284983,
+        "probes": 0.7497361266592035,
+        "source": 0.4979209979209979,
+        "random": 0.5
+      }
     },
     "shift_direction": {
       "pairs": 2547,
@@ -237,14 +341,89 @@
       "probe_hits": 26,
       "probe_false_positives": 0,
       "source_hits": 11,
-      "source_false_positives": 78
+      "source_false_positives": 78,
+      "expected_top_hits": {
+        "small": 0.0,
+        "probes": 20.0,
+        "source": 2.4719101123595504,
+        "random": 0.21201413427561838
+      },
+      "top_1pct": 26,
+      "top_1pct_hits": {
+        "small": 0,
+        "probes": 26,
+        "source": 1,
+        "random": 0
+      },
+      "expected_top_1pct_hits": {
+        "small": 0.125,
+        "probes": 26.0,
+        "source": 3.2134831460674156,
+        "random": 0.2756183745583039
+      },
+      "auc": {
+        "small": 0.5105232216343327,
+        "probes": 0.981466784244562,
+        "source": 0.6882275132275132,
+        "random": 0.5
+      }
     }
+  },
+  "probe_overlap": {
+    "small_top": 100,
+    "probe_missed_hits": 21,
+    "extra_hits": 10,
+    "expected_extra_hits": 9.397590361445783,
+    "extra_pairs": [
+      {
+        "number": 19061,
+        "small_rank": 1
+      },
+      {
+        "number": 16813,
+        "small_rank": 8
+      },
+      {
+        "number": 11592,
+        "small_rank": 12
+      },
+      {
+        "number": 212,
+        "small_rank": 22
+      },
+      {
+        "number": 3533,
+        "small_rank": 37
+      },
+      {
+        "number": 17145,
+        "small_rank": 48
+      },
+      {
+        "number": 11079,
+        "small_rank": 52
+      },
+      {
+        "number": 15761,
+        "small_rank": 60
+      },
+      {
+        "number": 3638,
+        "small_rank": 67
+      },
+      {
+        "number": 3729,
+        "small_rank": 85
+      }
+    ],
+    "union_pairs": 154,
+    "union_hits": 69
   },
   "families": 18886,
   "runtime": {
     "code": {
-      "revision": "4b1ad01beb50e93d99cf29261e8bb2f98211c99f",
-      "source_sha256": "87974217f34a7a39af8ddbe62967ea4513d535dc1ebbe1006a307bd9146a0213"
+      "revision": "b0aeb59b7ca7e9ef6e080a5c32c9bcbbec941dc9",
+      "source_sha256": "eb10bd107e9929bacb556e6a766af0436e450947427dc627306171cac389be76"
     },
     "interpreter": "CPython 3.15.2"
   }

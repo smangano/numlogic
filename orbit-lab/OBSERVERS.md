@@ -2,7 +2,9 @@
 
 [Orbit Lab](README.md) · [M06](milestones/M06-observers.md) · [Historical controls](HISTORICAL.md) · [Notebook](wolfram/README.md#explore-observer-measurements)
 
-**The two orbit scores answer different questions.** With only 64 small starts, the maximum-descent score put 4 known hits in its top 20. With permission to try 24 larger starts, the probe found 59 of 80 hits across the pool, plus two false positives. The probe directly tests beyond the small cutoff. Its results say nothing about how well small orbits alone can predict a split.
+**On the development data the two orbit policies complement each other.** The 24 larger probes flagged 59 of 80 hits. The small-orbit score placed 10 of the remaining 21 hits in its first 100 pairs. Together the two lists selected 154 pairs, including 69 hits and 85 non-hits. Nine of those ten additional hits survive every way of breaking ties.
+
+We had already [examined the hardest cases](../notes/orbit-feedback-design.md#what-survived-the-checks) when we chose the paired starts and fixed the small score. The top-100 comparison came later, during [Claude's review](https://github.com/smangano/numlogic/pull/11#discussion_r4990734051). It tells us what happened on known examples. Whether the score helps on unseen families remains open.
 
 ## Run the measurements
 
@@ -27,7 +29,7 @@ The command verifies the entire records file against a pinned M05 digest before 
 | `small.json` | Per-rule summaries and a 33-state trace from a permitted small start | Small-orbit viewer |
 | `probes.json` | The same fields from the 24 larger starts, including the probe flag | Larger-probe viewer |
 | `outcomes.json` | Scores, ranks, historical number, parent side, edit, family and exact label | Post-evaluation viewer |
-| `report.json` | Pool, costs, charged starts, policy definitions, sampling seeds, results by edit and code version | Evaluation |
+| `report.json` | Pool, costs, charged starts, policy definitions, sampling seeds, rank statistics, results by edit, probe overlap and code version | Evaluation |
 | `families.json` | Results for every exact [M03 family](README.md), keyed by `family_id` | Evaluation |
 | `gallery/` | Compact examples of the two observation files and a separate outcomes file | Offline notebook |
 
@@ -76,18 +78,43 @@ For a two-tick probe on those same four starts, B alone misses from 5. The split
 
 ## Full development report
 
-The [saved report](tests/fixtures/observers-full.json) includes the exact ordered start lists. The 40,000 rule positions contain 37,007 distinct trees. Repeated trees incur charges at every position. A seed query buys all 32 ticks and the seed itself is free of tick charges.
+Both rules in every eligible pair descend below each start from 2 through 255 within 32 ticks. A **hit** means exactly one rule still passes for every start through 4,095. The [saved report](tests/fixtures/observers-full.json) includes the exact ordered start lists. The 40,000 rule positions contain 37,007 distinct trees. Repeated trees incur charges at every position. A seed query buys all 32 ticks and the seed itself is free of tick charges.
 
-| Access | Rule positions read | Seed queries | Ticks | Exact checks by scorer | Hits in top 20 |
-|---|---:|---:|---:|---:|---:|
-| Small orbits | 40,000 | 2,560,000 | 81,920,000 | 0 | 4 |
-| Larger probes | 40,000 | 960,000 | 30,720,000 | 0 | 20 |
-| Source available | 40,000 | 0 | 0 | 0 | 0 |
-| Random order | 0 | 0 | 0 | 0 | 0 |
+| Access | Rule positions read | Seed queries | Ticks | Exact checks by scorer |
+|---|---:|---:|---:|---:|
+| Small orbits | 40,000 | 2,560,000 | 81,920,000 | 0 |
+| Larger probes | 40,000 | 960,000 | 30,720,000 | 0 |
+| Source available | 40,000 | 0 | 0 | 0 |
+| Random order | 0 | 0 | 0 | 0 |
 
 The shared evaluator uses 20,000 exact pair labels based on 40,000 rule verdicts. A fresh replay charges one logical label check per distinct eligible pair. Repeated verification within M05 is separate from observer queries. A saved records file needs zero new label checks. The explicit larger starts are 256, 257, 341, 384, 510, 511, 512, 513, 682, 768, 1022, 1023, 1024, 1025, 1365, 1536, 2046, 2047, 2048, 2049, 2730, 3072, 4094 and 4095.
 
-The [structured probe](https://github.com/smangano/numlogic/blob/6b37b99/experiments/OrbitFeedbackAudit.py) reproduced the two false positives, 2571 and 19093. The source check caught 11 hits and flagged 121 non-hits. A binary flag count covers the entire pool. Top-20 counts depend on the ranking and tie order. These are single orderings of the entire pool, distinct from the original [averages over 400 smaller pools](https://github.com/smangano/numlogic/blob/839ca97/claude/review/checks/feedback_target_baselines.py).
+### How much does the tie order matter?
+
+The saved order lets us replay individual cases. The expected counts average over all orders within each tied score. For a score shared by `m` pairs with `h` hits, taking `t` of them contributes `t × h / m` expected hits. Apply this to each score in descending order. For random selection the entire pool is one tie.
+
+| Policy | Top 20 saved | Top 20 expected | Top 1% saved (200) | Top 1% expected | AUC |
+|---|---:|---:|---:|---:|---:|
+| Small orbits | 4 | 4.00 | 17 | 17.17 | 0.676 |
+| Larger probes | 20 | 20.00 | 60 | 59.13 | 0.869 |
+| Source available | 0 | 1.67 | 12 | 11.24 | 0.566 |
+| Random order | 0 | 0.08 | 0 | 0.80 | 0.500 |
+
+For example, all 132 source flags tie for first place. Eleven are hits, so the expected count in 20 slots is `20 × 11 / 132`. Drawing zero, as the saved shuffle did, has probability `C(121,20) / C(132,20)`, about 15%. At the small cutoff one of two pairs scoring 12 gets in and neither is a hit. At the larger-probe cutoff three of nine scoring 27 get in and all nine are hits.
+
+**AUC** compares every hit with every non-hit. Give one point if the hit scores higher, half for a tie and zero otherwise. The average is independent of the shuffle. Random shows its expected AUC of 0.5. A group with only one class has no such comparisons, so the report uses `null`.
+
+The `overall` and `by_edit` results include saved counts (`top_hits`, `top_1pct_hits`), their `expected_` counterparts and `auc`. Each group takes its own first 1%, rounded up. These figures refer to the historical pool. The earlier [averages over 400 smaller pools](https://github.com/smangano/numlogic/blob/839ca97/claude/review/checks/feedback_target_baselines.py) used a different sampling plan.
+
+### What did the small score add?
+
+The [structured probe](https://github.com/smangano/numlogic/blob/6b37b99/experiments/OrbitFeedbackAudit.py) flagged 59 hits and two false positives, 2571 and 19093. Its ranking puts 60 hits in the top 200 because pair 3762 gets in at rank 141 with score zero. The same pair gets into the source top 200 at rank 199, beyond the 11 hits and 121 non-hits flagged by that check. The two rankings share a tie order.
+
+The report's `probe_overlap` takes the small top 100 **across all 20,000 pairs** before checking probe flags. Seven pairs appear on both lists, so the union has `61 + 100 − 7 = 154` pairs. The report lists each additional hit and its saved rank. Pair 19061 came first. Nine additional hits scored above 5. Pair 3729, at rank 85, was the only additional hit among 83 pairs scoring 5. There were 33 slots left, giving an expected `9 + 33/83 ≈ 9.40` extra hits under uniform tie-breaking.
+
+Of the 17 hits in the small top 200, 16 are binary operator edits. All 17 come from distinct families. This concentration matters when choosing a future test population.
+
+### Breakdown by edit
 
 | Edit | Pairs | Hits | Probe hits | Probe false positives | Source hits | Source false positives |
 |---|---:|---:|---:|---:|---:|---:|
@@ -96,4 +123,4 @@ The [structured probe](https://github.com/smangano/numlogic/blob/6b37b99/experim
 | Shift amount | 6,263 | 10 | 5 | 1 | 0 | 26 |
 | Shift direction | 2,547 | 27 | 26 | 0 | 11 | 78 |
 
-The same accounting is exported for all 18,886 exact families. A family fixes the edit kind and the entire ordered expression except the edited token. Group rankings restrict the original ordering to that group. Many families contain fewer than 20 pairs, so their top-20 counts simply cover the group. The original feasibility screen still fails. These observations do not establish predictive performance on fresh families.
+The flag counts and saved top-20 counts are also exported for all 18,886 exact families. A family fixes the edit kind and the entire ordered expression except the edited token. Group rankings restrict the original ordering to that group. Since 18,124 families contain just one pair, the family file omits the additional rank statistics. The original feasibility screen still fails. [M08](milestones/M08-decision.md) records a question for review before any fresh study.

@@ -146,7 +146,11 @@ Each bundled gallery includes 32 randomly ordered cases and 32 additional high s
 
 ### Review outcomes after scoring
 
-Click **Show outcomes** in the separate panel to open [outcomes.json](observers/outcomes.json). Match the 16-character case ID from the blind view. This panel shows the historical pair number, actual parent side, edit, family identifier, hit status and ranks. The three count columns use the full pool of 20,000 pairs. The probes flagged 59 hits and two false positives using larger starts. The small-only observer had no access to those starts.
+Click **Show outcomes** in the separate panel to open [outcomes.json](observers/outcomes.json). Match the 16-character case ID from the blind view. This panel shows the historical pair number, actual parent side, edit, family identifier and hit status. The last two columns give the selected case’s score and rank. The rest of the table describes all 20,000 development pairs.
+
+Read the **Top 20 hits** and **Top 1%** cells as **saved hits / expected hits**. The first number uses the saved ordering. The second averages over all ways to break score ties uniformly. For example, Source shows **0 / 1.67** in the top 20 because 11 of the 132 tied leaders are hits. The top 1% rounds up to 200 places in the full run or two in the quick run. **AUC** measures how often a hit outscores a non-hit, with half credit for ties. A dash means the statistic is undefined or inapplicable. The random row uses a uniform order for expectations, including AUC 0.5 when both classes occur.
+
+The larger probes flagged 59 hits and two false positives. Ten of the 21 hits they missed appeared in the first 100 places of the saved small-orbit ranking. These cases informed the design. See the [development report](../OBSERVERS.md) for the limits of that comparison.
 
 To open another run, choose **Choose observations…** for `small.json` or `probes.json` and **Choose outcomes…** for `outcomes.json`. The full files page through 64 cases at a time. The `gallery/` subdirectory contains smaller samples. After loading the package you can also call `OrbitObserver[]` and `OrbitOutcomes[]` or inspect a single blind trace directly.
 
@@ -158,7 +162,7 @@ member["Summary"]
 OrbitView[member["Trace"], 23]
 ~~~
 
-Use `ImportOrbitOutcomes[FileNameJoin[{folder, "outcomes.json"}]]` only after examining the observations. Its `"Overall"` key holds full-pool counts and `"Pairs"` contains the saved cases indexed by ID.
+Use `ImportOrbitOutcomes[FileNameJoin[{folder, "outcomes.json"}]]` only after examining the observations. Its `"Overall"` key holds full-pool statistics and `"Pairs"` contains the saved cases indexed by ID. The reader checks both cuts against the available ranks and recomputes expected hits and AUC for every method in a complete file. A gallery has enough information to recompute these statistics for source and random only. Earlier v1 files without the new statistics still open with their original columns.
 
 ## Use the package in another notebook
 

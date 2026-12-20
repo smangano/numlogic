@@ -510,27 +510,62 @@ outcomeCountsOK[o_, rows_] := Module[
   observed[labels_] := Lookup[Counts[labels], {True, False}, 0];
   fits[flags_, claimed_] := With[{seen = observed[Pick[hits, flags, True]]},
     Min[claimed - seen] >= 0 && Min[(total - claimed) - (observed[hits] - seen)] >= 0];
-  top[name_] := With[{rank = Lookup[ranks, name], score = o["top_hits"][name]},
-    DuplicateFreeQ[rank] && fits[(# <= o["top"] &) /@ rank, {score, o["top"] - score}]];
+  top[name_] := With[{rank = Lookup[ranks, name]},
+    DuplicateFreeQ[rank] && AllTrue[If[KeyExistsQ[o, "top_1pct"], {"top", "top_1pct"}, {"top"}],
+      Function[key, With[{k = o[key], score = o[key <> "_hits"][name]},
+        fits[(# <= k &) /@ rank, {score, k - score}]]]]];
   AllTrue[methods, top] &&
     fits[Lookup[rows, "probe_flag"], Lookup[o, {"probe_hits", "probe_false_positives"}]] &&
     fits[(# == 1 &) /@ Lookup[Lookup[rows, "scores"], "source"], Lookup[o, {"source_hits", "source_false_positives"}]]
 ];
 
-decodeOutcomes[doc_] := Module[{size, o, rows, h},
+(* Earlier v1 bundles omit this entire block. A gallery still supplies the
+   full binary source and uniform random distributions in its summary. *)
+rankingFields = {"top_1pct", "top_1pct_hits", "expected_top_hits", "expected_top_1pct_hits", "auc"};
+rankingMetricsOK[o_, rows_] := Module[
+  {n = o["pairs"], h = o["hits"], k = o["top_1pct"], bounded, bins, agrees, a},
+  If[NoneTrue[rankingFields, KeyExistsQ[o, #] &], Return[True]];
+  bounded[x_, low_, high_] := MatchQ[x, _Integer | _Real] && low <= x <= high;
+  If[k =!= Ceiling[n/100] || !AllTrue[Rest[rankingFields], onlyKeys[o[#], methods] &] ||
+     !AllTrue[Values[o["top_1pct_hits"]], natural] ||
+     !AllTrue[Values[o["expected_top_hits"]], bounded[#, Max[0, 20 + h - n], Min[20, h]] &] ||
+     !AllTrue[Values[o["expected_top_1pct_hits"]], bounded[#, Max[0, k + h - n], Min[k, h]] &] ||
+     !AllTrue[Values[o["auc"]], If[0 < h < n, bounded[#, 0, 1], # === Null] &], Return[False]];
+  (* Each descending score level contributes {cases, hits}. *)
+  bins["random"] := {{n, h}};
+  a = {o["source_hits"] + o["source_false_positives"], o["source_hits"]};
+  bins["source"] := DeleteCases[{a, {n, h} - a}, {0, 0}];
+  bins[method_] := Module[{scores = Lookup[Lookup[rows, "scores"], method], counts, hits},
+    counts = Reverse[KeySort[Counts[scores]]];
+    hits = Counts[Pick[scores, Lookup[rows, "hit"], True]];
+    Transpose[{Values[counts], Lookup[hits, Keys[counts], 0]}]];
+  agrees[method_] := Module[{sizes, hits, expected},
+    {sizes, hits} = Transpose[bins[method]];
+    expected[slots_] := Total[MapThread[Clip[slots - #1, {0, #2}] #3/#2 &,
+      {Accumulate[sizes] - sizes, sizes, hits}]];
+    Abs[o["expected_top_hits"][method] - expected[20]] < 10^-10 &&
+      Abs[o["expected_top_1pct_hits"][method] - expected[k]] < 10^-10 &&
+      (h == 0 || h == n ||
+        Abs[o["auc"][method] - (Accumulate[hits] - hits/2).(sizes - hits)/(h (n - h))] < 10^-10)];
+  AllTrue[If[Length[rows] == n, methods, {"source", "random"}], agrees]
+];
+
+decodeOutcomes[doc_] := Module[{size, o, rows, h, base},
   If[!onlyKeys[doc, {"format", "pool_size", "overall", "rows"}] || doc["format"] =!= "orbit-lab.outcomes.v1",
     Return[bad["Open a separate Orbit Lab outcomes file."]]];
   {size, o, rows} = Lookup[doc, {"pool_size", "overall", "rows"}];
-  If[!caseIDsOK[rows, size] || !onlyKeys[o, {"pairs", "hits", "top", "top_hits", "probe_hits",
+  If[!caseIDsOK[rows, size] || !AssociationQ[o], Return[bad["Check the outcomes sample and overall counts."]]];
+  base = KeyDrop[o, rankingFields];
+  If[!onlyKeys[base, {"pairs", "hits", "top", "top_hits", "probe_hits",
       "probe_false_positives", "source_hits", "source_false_positives"}] ||
-     !AllTrue[Values[KeyDrop[o, "top_hits"]], natural] || o["pairs"] =!= size || o["top"] =!= 20 ||
+     !AllTrue[Values[KeyDrop[base, "top_hits"]], natural] || o["pairs"] =!= size || o["top"] =!= 20 ||
      !onlyKeys[o["top_hits"], methods] || !AllTrue[Values[o["top_hits"]], natural[#] && # <= Min[20, o["hits"]] &],
     Return[bad["Check the outcomes sample and overall counts."]]];
   h = o["hits"];
   If[Max[o["probe_hits"], o["source_hits"]] > h ||
      Max[o["probe_false_positives"], o["source_false_positives"]] > size - h ||
      !AllTrue[rows, outcomeOK[#, size] &] || !DuplicateFreeQ[Lookup[rows, "number"]] ||
-     !outcomeCountsOK[o, rows],
+     !rankingMetricsOK[o, rows] || !outcomeCountsOK[o, rows],
     Return[bad["Check case numbers, ranks, flags and known outcomes."]]];
   <|"Overall" -> o, "Pairs" -> AssociationThread[Lookup[rows, "id"], rows]|>
 ];
@@ -911,13 +946,21 @@ OrbitObserver[] := DynamicModule[{data = None, selected = Automatic, page = 1, x
 
 SetAttributes[outcomePanel, HoldAll];
 outcomePanel[data_, page_, selected_] := Module[
-  {o = data["Overall"], pairs = data["Pairs"], ids, id, row, table},
+  {o = data["Overall"], pairs = data["Pairs"], ids, id, row, extended, number, paired, headers, table},
   ids = pageIDs[pairs, page]; id = Replace[selected, Automatic -> First[ids]]; row = pairs[id];
-  table = Transpose[{
-    {"Small orbits", "Larger probes", "Source", "Random"},
-    Lookup[o["top_hits"], methods], {"-", o["probe_hits"], o["source_hits"], "-"},
+  extended = KeyExistsQ[o, "auc"];
+  number[x_, places_] := If[x === Null, "-", NumberForm[N[x], {6, places}, NumberPadding -> {"", "0"}]];
+  paired[key_] := MapThread[Row[{#1, " / ", number[#2, 2]}] &,
+    {Lookup[o[key], methods], Lookup[o["expected_" <> key], methods]}];
+  headers = Join[{"Access", "Top 20 hits"},
+    If[extended, {"Top 1% (" <> IntegerString[o["top_1pct"]] <> ")", "AUC"}, {}],
+    {"Hits flagged", "False positives", "Case score", "Case rank"}];
+  table = Transpose[Join[{{"Small orbits", "Larger probes", "Source", "Random"}},
+    If[extended, {paired["top_hits"], paired["top_1pct_hits"], number[#, 3] & /@ Lookup[o["auc"], methods]},
+      {Lookup[o["top_hits"], methods]}],
+    {{"-", o["probe_hits"], o["source_hits"], "-"},
     {"-", o["probe_false_positives"], o["source_false_positives"], "-"},
-    Append[Lookup[row["scores"], Most[methods]], "-"], Lookup[row["ranks"], methods]}];
+    Append[Lookup[row["scores"], Most[methods]], "-"], Lookup[row["ranks"], methods]}]];
   card[Column[{
     Row[{label["Post-evaluation", 15, teal], label[IntegerString[o["hits"]] <> If[o["hits"] == 1, " hit in ", " hits in "] <>
       IntegerString[o["pairs"]] <> " eligible pairs", 14]}, Spacer[20]],
@@ -928,10 +971,12 @@ outcomePanel[data_, page_, selected_] := Module[
     Row[{label["Parent on the " <> If[row["parent_side"] == 1, "left", "right"], 13],
       label["Edit    " <> StringReplace[row["edit_kind"], "_" -> " "], 13]}, Spacer[18]],
     mono[row["family_id"], 11, muted],
-    Grid[Prepend[Map[label[#, 12] &, table, {2}],
-      label[#, 12, teal] & /@ {"Access", "Top 20 hits", "Hits flagged", "False positives", "Case score", "Case rank"}],
-      Alignment -> {{Left, Right}, Center}, Spacings -> {1.5, .75}, Dividers -> {None, {2 -> pale}}],
-    label["The first three counts use the entire pool. Scores and ranks refer to the selected case.", 12, muted]
+    Grid[Prepend[Map[label[#, 12] &, table, {2}], label[#, 12, teal] & /@ headers],
+      Alignment -> {{Left, Right}, Center}, Spacings -> {1, .75}, Dividers -> {None, {2 -> pale}}],
+    If[extended, Column[{
+      label["Top columns show hits in the saved order / expected hits after shuffling ties.", 12, muted],
+      label["AUC gives half credit for ties. Random uses the expected AUC of 0.5 when defined.", 12, muted]}], Nothing],
+    label["Only the score and rank in the last two columns depend on the selected case.", 12, muted]
   }, Spacings -> 1]]
 ];
 

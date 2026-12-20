@@ -266,7 +266,7 @@ mkdir -p runs
 python3 -B -m orbitlab observe --quick --output runs/quick
 ~~~
 
-Use `--full` for all 20,000 pairs or `--records runs/eligible.jsonl` to reuse [verified historical records](HISTORICAL.md). The [observer guide](OBSERVERS.md) explains the scores, permitted starts, exact costs and results by family. Only the larger-probe policy queried the 24 starts above the small cutoff. It found 59 of the 80 hits and flagged two non-hits. These results describe the historical pool.
+Use `--full` for all 20,000 pairs or `--records runs/eligible.jsonl` to reuse [verified historical records](HISTORICAL.md). The [observer guide](OBSERVERS.md) explains the scores, costs, tie handling and results by family. The 24 larger probes flagged 59 of 80 hits and two non-hits. Adding the small-orbit top 100 brought the total to 69 hits and 85 non-hits. These figures describe development cases that informed the scoring design.
 
 ## Working one milestone at a time
 

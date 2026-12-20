@@ -258,6 +258,38 @@ check[!FreeQ[outView[], outcomes["Pairs"][outID]["family_id"]] &&
       doc["Pairs"][#]["Score"] === outcomes["Pairs"][#]["scores"][doc["Access"]] &]]],
     "Each blind case score agrees with the matching ID in the separate outcomes view"];
 rawOutcomes = Import[gallery["outcomes"], "RawJSON"];
+summary = outcomes["Overall"];
+check[summary["top_1pct"] === 200 &&
+    Lookup[summary["top_1pct_hits"], {"small", "probes", "source", "random"}] === {17, 60, 12, 0} &&
+    Abs[summary["expected_top_hits"]["source"] - 20 (11/132)] < 10^-10 &&
+    Abs[summary["expected_top_1pct_hits"]["random"] - 200 (80/20000)] < 10^-10 &&
+    Round[1000 Lookup[summary["auc"], {"small", "probes", "source", "random"}]] === {676, 869, 566, 500} &&
+    !FreeQ[outView[], "AUC"] && !FreeQ[outView[], "Top 1% (200)"],
+    "Show saved and tie-averaged hits at both cuts and full-pool AUC"];
+legacyPost = OrbitLab`Private`decodeOutcomes[MapAt[
+    KeyDrop[#, {"top_1pct", "top_1pct_hits", "expected_top_hits", "expected_top_1pct_hits", "auc"}] &,
+    rawOutcomes, {Key["overall"]}]];
+check[legacyPost["Pairs"] === outcomes["Pairs"] &&
+    FreeQ[OrbitLab`Private`outcomePanel[legacyPost, outPage, outChoice], "AUC"],
+    "Open original v1 outcomes without inventing absent metrics"];
+badMetric[change_] := FailureQ[OrbitLab`Private`decodeOutcomes[ReplacePart[rawOutcomes, change]]];
+check[FailureQ[OrbitLab`Private`decodeOutcomes[MapAt[KeyDrop[#, "auc"] &, rawOutcomes, {Key["overall"]}]]] &&
+    AllTrue[{{Key["overall"], Key["top_1pct"]} -> 199,
+      {Key["overall"], Key["top_1pct_hits"], Key["probes"]} -> 0,
+      {Key["overall"], Key["expected_top_hits"], Key["small"]} -> 20.1,
+      {Key["overall"], Key["expected_top_1pct_hits"], Key["random"]} -> 0.9,
+      {Key["overall"], Key["auc"], Key["probes"]} -> Null,
+      {Key["overall"], Key["auc"], Key["small"]} -> 1.1,
+      {Key["overall"], Key["auc"], Key["source"]} -> 0.5}, badMetric],
+    "Reject partial metrics, impossible totals and inconsistent source or random baselines"];
+noHits = ReplacePart[rawOutcomes, {{Key["rows"]} -> Select[rawOutcomes["rows"], !#["hit"] &],
+    {Key["overall"]} -> Join[summary, <|"hits" -> 0, "probe_hits" -> 0, "source_hits" -> 0,
+      "probe_false_positives" -> 61, "source_false_positives" -> 132|>,
+      Map[Map[0 &, #] &, KeyTake[summary, {"top_hits", "top_1pct_hits", "expected_top_hits", "expected_top_1pct_hits"}]],
+      <|"auc" -> Map[Null &, summary["auc"]]|>]}];
+check[AssociationQ[OrbitLab`Private`decodeOutcomes[noHits]] &&
+    FailureQ[OrbitLab`Private`decodeOutcomes[ReplacePart[noHits, {Key["overall"], Key["auc"], Key["random"]} -> 0.5]]],
+    "AUC must be undefined without both classes, including for random"];
 check[FailureQ[OrbitLab`Private`decodeOutcomes[ReplacePart[rawOutcomes,
     {Key["overall"], Key["probe_hits"]} -> 0]]] &&
     FailureQ[OrbitLab`Private`decodeOutcomes[ReplacePart[rawOutcomes,
@@ -274,13 +306,18 @@ If[MemberQ[args, "--driver"],
   DeleteDirectory[observerDir, DeleteContents -> True];
   check[runObs["ExitCode"] === 0 && Length[fresh["Pairs"]] === 128 &&
     Keys[fresh["Pairs"]] === Keys[freshPost["Pairs"]] && freshPost["Overall"]["hits"] === 1 &&
-    Length[OrbitLab`Private`pageIDs[fresh["Pairs"], 2]] === 64,
+    freshPost["Overall"]["top_1pct"] === 2 && Length[OrbitLab`Private`pageIDs[fresh["Pairs"], 2]] === 64,
     "Open a fresh quick pool and reach its second page without rerunning observed orbits"];
   check[FailureQ[OrbitLab`Private`decodeOutcomes[ReplacePart[rawPost,
       {Key["overall"], Key["hits"]} -> 2]]] &&
     FailureQ[OrbitLab`Private`decodeOutcomes[ReplacePart[rawPost,
       {Key["overall"], Key["source_false_positives"]} -> 1]]],
     "Check exact hit and flag counts when all cases are present"];
+  check[FailureQ[OrbitLab`Private`decodeOutcomes[ReplacePart[rawPost,
+      {Key["overall"], Key["expected_top_hits"], Key["small"]} -> 0.1]]] &&
+    FailureQ[OrbitLab`Private`decodeOutcomes[ReplacePart[rawPost,
+      {Key["overall"], Key["auc"], Key["probes"]} -> 0.9]]],
+    "Recompute tie expectations and AUC when every score and label is present"];
   quickDir = CreateDirectory[];
   quickFile = FileNameJoin[{quickDir, "quick summary.json"}];
   quickRun = RunProcess[{"python3", "-B", "-m", "orbitlab", "historical", "--quick", "--output", quickFile},
@@ -460,6 +497,9 @@ If[MemberQ[args, "--frontend"],
     HoldPattern[Dynamic[expr_, ___]] :> expr, "Image", LightDark -> "Light", ImageResolution -> 96]];
   check[ImageQ[observerPicture] && Min[ImageDimensions[observerPicture]] > 500 &&
     Count[ToBoxes[initialView[obsView[]]], _GraphicsBox, Infinity] === 3, "Observer scatter and trace rendering"];
+  outcomePicture = UsingFrontEnd[Rasterize[outView[], "Image", LightDark -> "Light", ImageResolution -> 96]];
+  check[ImageQ[outcomePicture] && Min[ImageDimensions[outcomePicture]] > 300,
+    "Post-evaluation ranking table rendering"];
   If[failures == 0 && MemberQ[args, "--observer-preview"],
     Export[FileNameJoin[{here, "observer-preview.png"}], observerPicture]];
   If[MemberQ[args, "--driver"],

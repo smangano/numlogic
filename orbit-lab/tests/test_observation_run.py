@@ -221,6 +221,18 @@ class NotebookExamplesTests(unittest.TestCase):
         self.assertEqual(report["pool"]["records_sha256"], historical.FINGERPRINTS["full"]["records"])
         self.assertEqual(report["costs"], run._costs(20000))
         self.assertEqual(report["overall"]["top_hits"], dict(small=4, probes=20, source=0, random=0))
+        overall = report["overall"]
+        self.assertEqual(overall["top_1pct"], 200)
+        self.assertEqual(overall["top_1pct_hits"], dict(small=17, probes=60, source=12, random=0))
+        self.assertAlmostEqual(overall["expected_top_hits"]["source"], 20 * 11 / 132)
+        self.assertEqual({k: round(v, 3) for k, v in overall["auc"].items()},
+                         dict(small=0.676, probes=0.869, source=0.566, random=0.5))
+        self.assertTrue(all(v is None for v in report["by_edit"]["literal"]["auc"].values()))
+        overlap = report["probe_overlap"]
+        self.assertEqual((overlap["probe_missed_hits"], overlap["extra_hits"]), (21, 10))
+        self.assertEqual((overlap["union_pairs"], overlap["union_hits"]), (154, 69))
+        self.assertAlmostEqual(overlap["expected_extra_hits"], 9 + 33 / 83)
+        self.assertEqual(overlap["extra_pairs"][-1], {"number": 3729, "small_rank": 85})
         for key in ("pairs", "hits", "probe_hits", "probe_false_positives", "source_hits", "source_false_positives"):
             self.assertEqual(report["overall"][key], sum(group[key] for group in report["by_edit"].values()))
         cases = {row["id"]: row for row in outcomes["rows"]}
