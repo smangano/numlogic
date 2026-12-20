@@ -40,6 +40,18 @@ def certifies_3729_doubling(rule: Rule, seed: int) -> bool:
     return (seed & shifted) == 0 and (target & (seed | shifted)) == target
 
 
+def growth_argument(number, rule, seed):
+    """Return a source only for the original tree and the cited start."""
+    if number not in _ARGUMENTS:
+        return None
+    start, fingerprint, path = _ARGUMENTS[number]
+    if seed != start or digest(rule.to_dict()["expr"]) != fingerprint:
+        return None
+    if number == 3729 and not certifies_3729_doubling(rule, seed):
+        return None
+    return {"seed": seed, "source": "https://github.com/smangano/numlogic/blob/" + path}
+
+
 def _description(run):
     """Translate M02 evidence into the exact wording of feedback_survivors.fate."""
     if run.stop_reason == "descent":
@@ -76,12 +88,10 @@ def follow_up(number, rule, failures):
         kind = "delayed_descent"
     elif counts["repetition"]:
         kind = "cycle"
-    elif number in _ARGUMENTS:
-        seed, fingerprint, path = _ARGUMENTS[number]
-        if (first["seed"] == seed and digest(rule.to_dict()["expr"]) == fingerprint and
-                (number != 3729 or certifies_3729_doubling(rule, seed))):
+    elif fates:
+        argument = growth_argument(number, rule, first["seed"])
+        if argument:
             kind = "growth"
-            argument = {"seed": seed, "source": "https://github.com/smangano/numlogic/blob/" + path}
     return fates, {"kind": kind, "passes_1000": passes, "first": first, "observations": dict(counts),
                    "latest_descent": latest, "growth_argument": argument}
 
