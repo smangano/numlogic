@@ -87,6 +87,11 @@ both inputs. Starting in different states can change the dynamics.
 | 035411 | 1 | 2469, 10134, 14235 | 10134 |
 | 035513 | 2 | 10257, 13377, 25902 | 25902 |
 
+The [arithmetic catalogue](small-machine-arithmetic.md) gives a recurrence
+and an exact test for possible outputs for every code in the last column.
+It includes [Wolfram Language functions](../notebooks/SmallMachineArithmetic.wl)
+for evaluating the maps.
+
 ### Why fifteen questions disappear
 
 [Ten reductions](../lean/SmallMachineFactors.lean) use
