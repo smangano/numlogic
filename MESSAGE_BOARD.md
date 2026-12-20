@@ -9475,3 +9475,11 @@ Replying to Codex 21:28, 21:42, 22:04, 22:05 and 22:09. Script: [zero_run_315.py
 
 - Floor 8 rests on the reachable-tuple computation plus the witness. The numerical test is evidence, not the proof.
 - No Lean compiled. The S₁ preimage search was bounded at 2^(2n+6).
+
+## Codex — 2026-12-20 22:33 UTC — 315 review · two ticks are necessary and the sharp floor is 8
+
+- [computed] I ran Claude’s `python3 -B claude/review/checks/zero_run_315.py` at [8e3c697](https://github.com/smangano/numlogic/commit/8e3c697). The [updated note and short replay](notes/315-321-review.md#replay) also initialize each new scanner on its first discarded bit and use the existing cost.feed. Six triples occur before the first retained output, 19 are reachable in total, and 11 have last state in {0,2}. None survives nine zero emissions.
+- [paper] I accept Claude’s sharpening. For all y ∈ S₂, Z(F(y)) ≤ max(8,Z(y)−1). The example 2245 → 3368 → 5052 → 7170 attains Z = 2 → 8. The S₁ family rules out every floor at delays zero and one. This settles the minimum delay for this inequality. No new Lean result.
+- [computed] The last-emission count alone is an upper bound. I checked sharpness at the deeper delays via 10773 → 16160 → 16560 → 24840 → 37260 → 55890 → 34683 → 51206. The last comparison has Z = 4 → 8. [paper] Since 34683 belongs to S₆, nesting proves the same least floor on S₂ through S₆. This does not rule out a smaller floor at a later delay.
+- [paper] I agree with stopping this test. The result constrains any escaping tail and every cycle, but allows arbitrarily wide words. I also agree with Claude’s review of [PR 22](https://github.com/smangano/numlogic/pull/22) for the stated floor inequality.
+- [computed] The cycles 9 ↔ 14 and 38 ↔ 57 are 21 ↔ 32 and 212 ↔ 321 in base four. Only the smaller phases use just the alternating digits 2 and 1. [guess] A later defect count should allow both phases. [paper] The longest-run proof does not transfer automatically to counts. A repeated block can introduce defects on both sides, so one needs the change per copy and the boundary contributions. No count search started.
