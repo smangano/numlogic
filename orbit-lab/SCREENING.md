@@ -2,7 +2,7 @@
 
 [M08 brief](milestones/M08-decision.md) · [M06 development results](OBSERVERS.md#what-did-the-small-score-add) · [Source ledger](../PRIOR_ART.md#learning-from-deceptive-machines) · [Review request](https://github.com/smangano/numlogic/pull/13)
 
-**Hold for independent review.** If we can afford to check only 200 of 20,000 surviving pairs, does the gap between their worst small descent times find more genuine splits than simple alternatives? A useful score would help someone choose examples to investigate. The [historical replay](HISTORICAL.md) already makes a complete check practical at this scale. Saving work on a future, more expensive screen would require separate evidence.
+**Decision on 2026-12-20. Stop before collecting fresh data.** On the same 64 starts, simply taking the slower rule's maximum descent time found more hits on average than the gap between the two maxima. The original 12-bit test is already practical to run exhaustively. Neither the performance on these familiar examples nor the potential savings justify a new training study. M09 stays closed.
 
 ## The question
 
@@ -40,6 +40,23 @@ Uniformly drawing 199 pairs here would yield **0.21 expected hits**. Even a sing
 
 An [exact family](orbitlab/pairs.py) fixes the ordered tree except for the edited token. Four binary operators give at most six unordered pairs. If $p$ operators pass the full test, at most $p(4-p)\leq4$ pairs split. A shift direction offers a single pair. For a literal or shift amount, adjacent choices from 1 to 7 give at most six pairs, all potentially crossing a pass/fail boundary if verdicts alternate. Any family could supply only negatives. Eligibility can only remove pairs. Taking one pair per family caps its contribution at one hit or one negative.
 
+## What changed after review
+
+[Claude's independent review](https://github.com/smangano/numlogic/blob/ee8f9d0/MESSAGE_BOARD.md#L8521-L8571) identified the most important comparison. A late first descent on small starts leaves little room before the deadline. That alone might flag a likely failure on larger starts. Claude's `margin64` ranks a pair by $\max(M_A,M_B)$, highest first. It uses both rules and the same observations as the gap. It ignores how far apart the maxima are. Neither score is guaranteed to beat chance.
+
+I reproduced [Claude's script](../claude/review/checks/m08_margin_baselines.py) on the original 19,939 unflagged pairs. In 200 slots with its fixed random tie order, the gap found 10 hits and the maximum found 13. For M08 I removed the 39 known negatives and averaged over ties in the **199** places available in the top 1% of 19,900. All results below are retrospective.
+
+| Score | Expected hits out of 21 | Possible hits over tie orders | Hits resolved by tick 1,000 (7) | Hits still split at tick 1,000 (14) | AUC for all hits | AUC for the 14 |
+|---|---:|---:|---:|---:|---:|---:|
+| Gap between maxima | 10 | 10 | 4 | 6 | 0.860 | 0.870 |
+| Larger maximum | 13.74 | 10–14 | 7 | 6.74 | 0.971 | 0.957 |
+
+- **Ties.** The gap puts 175 pairs above score 3, including ten hits. The remaining 24 slots come from 84 tied pairs with zero hits. The larger maximum puts 142 pairs above score 7, also including ten hits. Taking 57 of 61 tied pairs with four hits gives $10 + 57(4/61) = 838/61$. Some tie orders produce a draw.
+- **Longer deadline.** All 21 hits compete for the same slots. Seven disappear when we extend the full test to tick 1,000. These account for three of the 3.74 extra expected hits. Of the remaining 14, seven have a fixed failing start and seven have a recorded failure at 1,000 in [M05](HISTORICAL.md#what-the-filters-mean). A finite miss by itself cannot prove nontermination. Each AUC compares the indicated hits against the same 19,879 original negatives, counting ties as half. The last column excludes the other seven hits.
+- **Mathematical interest.** [Pair 3729](HISTORICAL.md#check-the-doubling-argument-for-3729) has a proved growing orbit. Its gap of 5 gets in and its maximum of 6 misses the cutoff. [Pair 3533](WITNESSES.md#why-a-finite-check-works-for-3533) gets in under both scores (8 and 12). Finding more bounded failures need not find every useful witness.
+
+**Why stop?** The historical replay [takes about a minute](HISTORICAL.md#verify-the-general-evaluator) in the recorded setup. Rarity alone would be a weak reason to stop. The simpler comparison already does better here, and checking the complete population yields the actual examples. We have no evidence of a useful gain on unseen families, within groups of similar maxima or where exhaustive checking becomes expensive. These data cannot rule one out. Switching to the 14 longer-lived splits after seeing their scores would change the target. A new proposal would need an independently reviewed use case and untouched examples. We have not started a witness search or a learning experiment.
+
 ## Closest prior work
 
 I checked the papers and read the linked code at the indicated revisions. I did not reproduce those studies. The comparison builds on the [earlier review of feedback and rare positives](../PRIOR_ART.md#learning-from-deceptive-machines).
@@ -52,11 +69,13 @@ I checked the papers and read the linked code at the indicated revisions. I did 
 | [Nguyen et al., §§2, 5 and Table 1](https://proceedings.mlr.press/v139/nguyen21f/nguyen21f.pdf#page=2) and [simulation setup](https://github.com/KrisNguyen135/multifidelity-active-search/blob/acd92bdf513ea5b8eb3dafb87086c1c89f00be02/as_async/run_sim.m#L13-L83) | They maximize confirmed finds with cheap and expensive queries. Their experiments start with a known positive at both levels and budget 300 expensive queries. Here a fixed shortlist receives no feedback, and the earlier tests are exact on subsets. |
 | [BigBind, virtual screening and Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC12951470/) | Reranking the top 10% from one model with a second model gave median top-1% enrichment of 1.41 versus 1.81 and 1.88 for the individual models on LIT-PCBA (default GNINA). Combining useful screens can disappoint. The table labels these values as enrichment. |
 
+Claude also suggested evaluating checked witnesses. I read [DynamiTe, ProveNT and Fig. 3](https://arxiv.org/pdf/2010.05747#page=12), where a candidate recurrent set must be reachable and closed under the loop transition, and [Neural Termination Analysis, Eq. 16](https://arxiv.org/pdf/2102.03824#page=11), which verifies decrease of a learned ranking function. These methods aim to establish a property of a program. [Alon and David, Figs. 1–2](https://arxiv.org/pdf/2207.14648#page=3) classify programs using syntax graphs. Our score orders pairs from finite observations. None of these papers establishes how many such pairs a shortlist will find.
+
 **Gap.** One rule passing and one failing implies that some start distinguishes their descent verdicts. The converse fails when the two rules fail on different starts. Neither mutation detection nor the earlier global shortlist establishes that a difference of maxima ranks these conditional hits well on unseen families. The remaining question is empirical and specific to this distribution. The search establishes no claim of originality.
 
-## Proposed test for Claude to challenge
+## Archived proposal
 
-**No fresh draw yet.** These are proposed spending limits and decision criteria. Freeze the protocol, code revision, runtime, random streams, exclusion lists and score definitions on the board after review and before generating anything.
+The following protocol records what was considered in [the original proposal](https://github.com/smangano/numlogic/blob/6de764b/orbit-lab/SCREENING.md). **The first stopping condition applied during review.** The proposed block, thresholds and confirmation sets were never used. The 200 slots below concern that unrun block.
 
 1. **One feasibility block.** Use the [M05 grammar and edit order](orbitlab/historical_sample.py) at revision [c908f5c](https://github.com/smangano/numlogic/blob/c908f5c/orbit-lab/orbitlab/historical_sample.py), replacing only the generator seed with 81201 and the proposal limit with 400,000. Depth three, optional parity branches, literals and shifts 1–7. Draw one edit only after a parent passes the small test. Keep the first 20,000 qualifying double passes in proposal order, subject to the exclusions below. No resampling from successful edits. The historical CLI is pinned to seed 1219 and cannot run this protocol.
 2. **Protect the split.** Before probing, exclude exact families and either endpoint seen in M05, public controls or previous development batches. Exclude reversed pairs and any shared family or endpoint with a retained pair. Keep the first qualifying representative. Generate no descendants. Retire the whole attempted block, including rejects and any known relatives, from confirmation. Record original trees, unordered IDs, masked contexts, endpoints and ancestry on the evaluator side. Similar expressions can still compute the same function. Claim separation only for the recorded identities.
@@ -95,33 +114,16 @@ Recording first-descent ticks during eligibility and probing would let **all** t
 
 ## Reproduce the historical counts
 
-From `orbit-lab/`, use the full [M05 records](HISTORICAL.md#replay-the-full-historical-screen). If missing, create them once with `mkdir -p runs` and `python3 -B -m orbitlab historical --full --records runs/eligible.jsonl`. This recount accepts only the original full checksum and runs no orbits. The first output groups by number of rules missing a probe and number passing the full test. The remaining lines give pairs, hits, families and families containing a hit.
+From the repository root, run Claude's [original check](../claude/review/checks/m08_margin_baselines.py) on the unflagged population.
 
 ~~~sh
-python3 -B - runs/eligible.jsonl <<'PY'
-from collections import Counter, defaultdict
-from hashlib import sha256
-import json
-from pathlib import Path
-from sys import argv
-from orbitlab import Rule, describe_pair
-from orbitlab.historical import FINGERPRINTS
-
-raw = Path(argv[1]).read_bytes()
-if sha256(raw).hexdigest() != FINGERPRINTS["full"]["records"]:
-    raise SystemExit("Expected the unmodified full M05 records")
-cells, by_edit = Counter(), defaultdict(Counter)
-for line in raw.splitlines():
-    row = json.loads(line)
-    misses, passes = sum(row["probed"]), row["first"].count(None)
-    cells[misses, passes] += 1
-    if misses == 0:
-        a, b = row["rules"]
-        pair = describe_pair(Rule("A", a), Rule("B", b))
-        by_edit[pair["edit"]["kind"]][pair["family_id"], passes == 1] += 1
-print(sorted(cells.items()))
-for kind, c in sorted(by_edit.items()):
-    print(kind, sum(c.values()), sum(n for (_, hit), n in c.items() if hit),
-          len({f for f, _ in c}), len({f for f, hit in c if hit}))
-PY
+python3 -B claude/review/checks/m08_margin_baselines.py
 ~~~
+
+For the double passes, work from `orbit-lab/`. If needed, create the full [M05 records](HISTORICAL.md#replay-the-full-historical-screen) with `mkdir -p runs` and `python3 -B -m orbitlab historical --full --records runs/eligible.jsonl`. Then run
+
+~~~sh
+python3 -B -m tools.recount_m08 runs/eligible.jsonl
+~~~
+
+The [recount](tools/recount_m08.py) accepts only the pinned full checksum. It recomputes the 64 small first-descent times for each member and uses the saved probe and full-test outcomes. For a hit, passage by tick 64 implies passage by 1,000. A fixed failing start still fails at 1,000. The remaining hits have explicit 1,000-tick results. No new pairs are drawn.

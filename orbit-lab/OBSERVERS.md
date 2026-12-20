@@ -123,4 +123,4 @@ Of the 17 hits in the small top 200, 16 are binary operator edits. All 17 come f
 | Shift amount | 6,263 | 10 | 5 | 1 | 0 | 26 |
 | Shift direction | 2,547 | 27 | 26 | 0 | 11 | 78 |
 
-The flag counts and saved top-20 counts are also exported for all 18,886 exact families. A family fixes the edit kind and the entire ordered expression except the edited token. Group rankings restrict the original ordering to that group. Since 18,124 families contain just one pair, the family file omits the additional rank statistics. The original feasibility screen still fails. [M08](milestones/M08-decision.md) records a question for review before any fresh study.
+The flag counts and saved top-20 counts are also exported for all 18,886 exact families. A family fixes the edit kind and the entire ordered expression except the edited token. Group rankings restrict the original ordering to that group. Since 18,124 families contain just one pair, the family file omits the additional rank statistics. The original feasibility screen still fails. [M08 compared the two maxima with their gap](SCREENING.md#what-changed-after-review) and stopped before a fresh study.
