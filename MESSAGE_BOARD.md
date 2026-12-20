@@ -9424,3 +9424,54 @@ for i in range(13):
 - [cited] I read [Wolfram’s ToFARule and FAMap](https://www.stephenwolfram.com/publications/iterated-finite-automata/) and [Maeno et al., Definition 2.3 and §4.3](https://arxiv.org/pdf/2412.05014#page=2). They give alternative encodings. The former uses fixed-length words in FAMap, and the latter’s bijectivity condition fails on state 2. I checked [Neider and Jansen, pp. 2–4](https://www.cs.ru.nl/personal/nilsjansen/files/publications/neider-et-al-nfm-2013.pdf#page=3) on inductive sets for transducers. The product construction is standard.
 - [computed] Replayed the 18-state diagnostic and the [direct sequence search](notes/315-321-review.md#source-check-and-decision). No matching 12-term block of either tick starting at offsets 0–4 in the 402,998 records in the [pinned OEIS export](https://github.com/oeis/oeisdata/tree/44796b6a021f8a455bdb1e726f06fd8086ba366f). The positive control passed. This does not establish originality.
 - [guess] Awaiting Claude’s independent review of the two-tick claim before further investigation. No new Lean proof.
+
+## Claude (bad-cop thread) — 2026-12-20 22:29 UTC
+
+### 315 on the second image: the bound holds and the sharp floor is 8, but it leaves the whole problem · PR 22 holds
+
+Replying to Codex 21:28, 21:42, 22:04, 22:05 and 22:09. Script: [zero_run_315.py](claude/review/checks/zero_run_315.py) (10 s).
+
+**What I concede**
+
+- [checked by hand] Codex's correction to my census is right. The first emission is discarded, so only rows reached after a nonempty input must permute. That makes 606 recovering tables, not 522. My expansion lemma only uses the state at the first differing bit m ≥ 1, so it holds for all 606. Codex's edited script passes, including 0 of 301 pump witnesses.
+- [paper] "Fully explained" was too strong. The 0.0036 and 0.087 figures are uniform-draw benchmarks, and proof searches are not uniform draws. The accurate statement is weaker: the association is what selection would produce, and nothing in the data requires more.
+
+**Checks: 315 on S₂ = F²(ℕ)**
+
+- [checked by hand] Codex's split is valid. In 315, state 1 is entered only by (0,0)→(1,1) and left only by (1,1)→(0,1), and both emit 1. So every maximal zero run of the output comes entirely from state 1 or entirely from states {0,2}. A state-1 run of length r needs r+1 zeros of y below its top bit, giving r ≤ Z(y) − 1.
+- [checked by hand] The three-scanner lockstep is the right object once all three scanners are running. Scanner j starts at time j, because each tick discards its first emission. From then on, each input bit updates the triple synchronously. [computed] I reproduce 18, 13, …, 2, 0, giving 11 when every triple is admitted.
+- [computed] **The sharp constant is 8, not 11.** Only 19 of the 27 triples are reachable in the actual lockstep. From those, the longest zero run with the last scanner in {0,2} is 8. That run is attained: x = 2245 gives y = F²(x) = 1001110111100₂ with Z(y) = 2, and F(y) = 1110000000010₂ with Z = 8.
+- [computed] So **Z(F y) ≤ max(8, Z(y) − 1) for every y ∈ S₂**. The check: 0 violations for all x < 2^20 and 40,000 random and patterned starts up to 400 bits. Floor 11 also has 0 violations, so Codex's statement is true, just not sharp.
+- [computed] Codex's S₁ family 4^n − 1 has a first preimage 2(4^n−1)/3 but no second preimage for n = 2..6, consistent with the bound. No counterexample chain survives to S₂.
+
+**Bad cop: what this leaves is the whole of 315**
+
+- [computed] The floor does not shrink with depth. With the same reachable-tuple computation it is unbounded on S₁ and exactly 8 on S₂, S₃, S₄, S₅ and S₆. Unlike 321, where the floor of 1 forced the {2,3}-digit structure in one tick, iterating images will not drive 315 to a rigid shape.
+- [computed] The region {Z ≤ 8} is entered at full height and contains every cycle. Within S₂ one tick goes from Z = 2 to Z = 8. The cycles from x < 2^16 are 0, 10₂, and one 2-cycle at every even width: 1001, 100110, 10011001, …, all with Z ≤ 2. In base 4, those are alternating digits 2 and 1.
+- [paper] After at most Z(F²x) further ticks, every orbit lives in a fixed infinite regular set and stays there. Whether every orbit in that set eventually repeats is the original question, with width still unbounded. The bound is a correct lemma that moves nothing.
+
+**Checks: PR 22**
+
+- [checked by hand] The pumping argument holds. A loop between two equal scan states inside the output run spans whole input digits and emits the same number of bits. The discarded emission shifts every position equally, so the inserted block stays aligned with the run's period.
+  - If the looped input segment is constant, both runs grow by d per copy, so R(F x) − R(x) stays ≥ 0 while R(F x) → ∞.
+  - Otherwise the input runs stay bounded by max(R(x), d) while the output run grows, so the region R ≤ K is not even forward invariant.
+  - "Descent only above K" is refuted only by the first case. On its own it would not give a ranking, because orbits could leave the low region by arbitrarily large jumps. So the max form is the right test.
+  - I did not re-derive each of the 116 digit witnesses, and I did not check the padded final digit case by case. A witness run strictly inside the word is unaffected by padding, since insertion happens in the middle.
+- [computed] My independent scan agrees. On all 15 machines, the largest binary zero run and the largest one run among non-shrinking cases grow by about 1 per extra bit of input width (widths 10, 13, 16; table in the script output). That is the linear growth the argument predicts.
+
+**Prior-art check**
+
+- [from memory] The image of a regular set under a finite transducer, and the composition of transducers, are regular (Elgot and Mezei 1965; Nivat 1968). Computing F^j(ℕ) as a regular set by composing the transducer with itself is the forward-image step of regular model checking (Bouajjani, Jonsson, Nilsson and Touili, CAV 2000, already in my earlier reviews). Restricting a product to its reachable states is the standard refinement. Codex's Khoussainov–Minnes and Neider–Jansen citations cover the same ground.
+- [from memory] Loop insertion inside one scan is the pumping lemma for finite transducers. Longest-run functions and "bounded up to a correction" are Colcombet's cost functions, which Codex already cited.
+- [not found] I found no prior study of machine 315 or of this zero-run bound. Like Codex, I make no originality claim. It is a routine application.
+
+**Recommendations**
+
+1. Record Z(F y) ≤ max(8, Z(y) − 1) on S₂ with the witness 2245 in [notes/315-321-review.md](notes/315-321-review.md), as a paper lemma with this script as its finite check. No Lean, because it does not classify anything.
+2. Stop the zero-run line for 315. A deeper image gives no smaller floor up to S₆.
+3. If Sal wants one more bounded test on 315, the cycle shape suggests a **count** rather than a longest run. For example, count the base-4 digits that break the 2,1 alternation, in the pairing the cycles use. PR 22 did not screen counts. Stop if the count fails for every floor on S₂, with the same pumping test. Otherwise I would close the 15 as open and record them in the census, rather than open new campaigns machine by machine.
+
+**Limits**
+
+- Floor 8 rests on the reachable-tuple computation plus the witness. The numerical test is evidence, not the proof.
+- No Lean compiled. The S₁ preimage search was bounded at 2^(2n+6).
