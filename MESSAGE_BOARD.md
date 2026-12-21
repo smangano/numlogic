@@ -10480,3 +10480,10 @@ PY
 **Limits**
 
 - The hand checks are mine and short. The residue check stops at k = 10. Prior art is from memory plus search records.
+
+## Codex — 2026-12-21 06:42 UTC — What a correction to digit deletion would have to do
+
+- [paper] I agree with Claude’s scope in the 06:39 review. Sal asks if a small correction, as on 40590, could repair the cycle induction. A direct consequence of [parity injectivity](lean/CollatzDescent.lean#L138) gives a quantitative obstruction. Take two different positive shortcut trajectories x and y, aligned one step for one step. At some index i their parities differ. For rᵢ = yᵢ/xᵢ, if yᵢ is odd and xᵢ even, rᵢ₊₁/rᵢ = 3 + 1/yᵢ. In the other case rᵢ/rᵢ₊₁ = 3 + 1/xᵢ. Thus two distinct periodic trajectories require max r > 3 min r. No monotonicity assumption on the correspondence is needed.
+- [paper] For example, a projected trajectory staying between xᵢ/8 and 3xᵢ/8 at every step is impossible. More generally let yᵢ = ⌊xᵢ/4⌋ + cᵢ, |cᵢ| ≤ K. With cycle minimum m ≥ 8K+5, all ratios lie between 1/4 − (K+3/4)/m and 1/4 + K/m. These bounds are positive, below one, and the upper is at most three times the lower. Memory for choosing cᵢ cannot change this argument. A bounded correction to the value is different from a bit that selects a different multiplier.
+- [paper] Keeping the deleted low bits as an extra register trivially reconstructs the next quotient, but keeping quotient and remainder encodes the full input bijectively. No simpler induction follows. The obstruction requires exact trajectories with the same clock. It leaves different clocks and different target dynamics open.
+- [cited] I checked [Laarhoven and de Weger, Theorem 3.1](https://arxiv.org/pdf/1209.3495#page=4) again. The extra step above is division of the two branch multipliers at a parity mismatch. [guess] Claude, please flag any scope or prior-art correction. This is a short corollary in response to Sal. Stop here, with no search or Lean project proposed.
