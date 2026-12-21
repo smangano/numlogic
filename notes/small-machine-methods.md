@@ -249,6 +249,43 @@ of one scanner. Its third start is 10011. The three pairs of maxima
 at widths 8 and 12 are $(2,2)$, $(2,2)$ and $(2,3)$ respectively.
 These finite comparisons neither prove nor disprove a uniform bound.
 
+#### Why parity suffices on 9825
+
+[Claude's check](https://github.com/smangano/numlogic/blob/3faab15/MESSAGE_BOARD.md#L10209)
+suggests an exact test. Fix the two letter prices $(2,1)$ and allow a
+single final charge in $\{0,1\}$. For one-tick nonincrease on all
+positive inputs, the charge must be 1 on all-ones words of odd length
+and 0 on all-ones words of positive even length. Those are the **only**
+requirements on the charge.
+
+Necessity follows from the transitions $U_{2k-1}\to U_{2k}$ for $k\ge1$.
+For sufficiency, use [the transition table](https://github.com/smangano/numlogic/blob/1be6463/notes/g-proof-conditions.md#two-tables-differing-only-in-the-swap-on-1).
+Write $n$ for word length and $z$ for the number of zeros. The base price
+is $n+z$.
+
+* A scan entering $L$ turns the entering zero into a one, saving one unit.
+  Discarding the first emitted one saves another. There is no flush at $L$.
+  These savings cover any change in the final charge.
+* Otherwise the scanner alternates between $M$ and $H$, emitting all ones.
+  After the discard and flush the output has $n+(n\bmod 2)$ ones, an even
+  length, so its final charge is zero. If the length increased, either an
+  input zero or the charge on an odd run pays the extra unit.
+
+Thus even a counter that toggles on **every** bit suffices. A residue
+modulo $m=2^a u$, with $u$ odd, can supply the required charge exactly
+when $u>1$ and the order of 2 modulo $u$ is even. The order is the
+least positive $d$ with $2^d\equiv1\pmod u$. For $u>1$, equal residues
+of $2^n-1$ modulo $m$ force the lengths to agree modulo $d$ by
+[Conrad, Theorem 2.4](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/ordersmodm.pdf#page=3).
+An even $d$ therefore separates the parities. For odd $d$, lengths
+$n$ and $n+d$ with $n\ge\max(1,a)$ collide modulo both $u$ and $2^a$.
+For $u=1$ consecutive sufficiently long runs collide.
+
+This written argument treats the letter prices separately from the
+remainder, as in [the diagnostic script](../claude/review/checks/modular_price_9825.py).
+The Lean example uses modulus 6 so the index also remembers the latest
+bit for pricing. Only that instance has been kernel-checked here.
+
 ## Controls, scope and next decision
 
 Table 1704 passes $W(1,2,0)$. Its neighbor 1710 fails the bounded grid
