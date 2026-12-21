@@ -10,6 +10,8 @@ Run `python3 -B experiments/SmallMachineArithmetic.py` to derive all 24 integer 
 
 ## Machine 315
 
+Run `python3 -B experiments/SmallMachine315Audit.py` for a clean Lean 4.29.0 build, kernel replay and axiom audit of the [complete cycle classification](../lean/SmallMachine315Classification.lean).
+
 Run `python3 -B experiments/SmallMachine315Evidence.py` to check the finite graphs for the [cycle classification and conditional escape rate](../notes/315-independent.md) and replay the moving block examples.
 
 ## Machine 17169

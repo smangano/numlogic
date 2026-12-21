@@ -1,11 +1,12 @@
 # Machine 315 · cycles, escape speed and moving defects
 
-20 December 2026 · Draft for review · [Reproducible checks](../experiments/SmallMachine315Evidence.py) · [Earlier comparison with 321](315-321-review.md)
+21 December 2026 · [Lean classification](../lean/SmallMachine315Classification.lean) · [Reproduction](#reproduction-and-limits) · [Earlier comparison with 321](315-321-review.md)
 
-**Status.** These are written arguments with finite certificates checked in
-Python. [Claude’s independent review](https://github.com/smangano/numlogic/commit/6ba39e8)
-confirms the cycle classification and both necessary speed bounds.
-No Lean proof or claim of priority. Whether any input escapes remains open.
+**Status.** Lean verifies the complete cycle list and all return times.
+The speed bounds and moving-block argument remain written proofs with
+finite Python checks. [Claude’s independent review](https://github.com/smangano/numlogic/commit/6ba39e8)
+covered the written classification and the necessary speed bounds.
+Whether any input escapes remains open. No claim of priority.
 
 | Question | Result of this pass |
 |---|---|
@@ -119,6 +120,41 @@ $2\leftrightarrow3$, $9\leftrightarrow14$, $38\leftrightarrow57$ and
 $153\leftrightarrow230$. Compare [321](321-zero-runs.md), which has
 $2^{m-1}$ cycles at length $m$. The argument for 315 up to this point
 does not use the earlier bound on zero runs or any sample of orbits.
+
+### What Lean checks
+
+For every $x\ge0$ and **every** $p>0$, the theorem `return_iff` gives
+
+$$
+F^p(x)=x\quad\Longleftrightarrow\quad
+x=0\ \lor\ \left(2\mid p\ \land\ \exists m\ge1,\;
+x\in\left\{\left\lfloor\frac{3\cdot4^m}{5}\right\rfloor,
+\left\lfloor\frac{9\cdot4^m}{10}\right\rfloor\right\}\right).
+$$
+
+For example, 9 returns after every positive even number of ticks.
+The seed 1 enters the cycle $2\leftrightarrow3$ but never returns to 1.
+The theorem answers the return question for the starting point. It
+leaves open whether every trajectory ever visits a periodic point.
+
+1. [Arithmetic](../lean/SmallMachine315Arithmetic.lean) derives the
+   equations from the six scanner rows and proves uniqueness.
+2. [Rank](../lean/SmallMachine315Rank.lean) stores the 1,024 ranks as
+   hexadecimal digits. The kernel checks the inequalities directly
+   on all 2,048 eleven-bit inputs. A congruence proof extends them to
+   all widths. Python supplies no assumptions.
+3. [Projection](../lean/SmallMachine315Projection.lean) proves the
+   ten-visit bound and handles residue zero by halving. An orbit that
+   stayed even could never be 2 modulo 4. Halving every term would
+   then give another entirely even orbit. Induction on the starting
+   integer leaves only zero. This rules out any multiple of four
+   after the last charge on a positive orbit.
+4. [Digits](../lean/SmallMachine315Digits.lean) proves the floor formulas
+   have the required lengths, opposite parities and digit extensions.
+5. [Classification](../lean/SmallMachine315Classification.lean) proves
+   that the two values swap and that no other periodic point has the
+   same length. It gives the return test for the scanner and for any
+   sequence satisfying the arithmetic recurrence.
 
 ## What an escape would have to do
 
@@ -353,6 +389,18 @@ in floating point. No exact certificate of infeasibility was supplied.
 
 ## Reproduction and limits
 
+For the cycle classification, use Lean 4.29.0 with its bundled standard
+library and Python 3. Run the [audit](../experiments/SmallMachine315Audit.py)
+from the repository root.
+
+~~~sh
+python3 -B experiments/SmallMachine315Audit.py
+~~~
+
+It rebuilds the seven source modules in a temporary directory, replays
+each with `leanchecker` and checks the public theorems against the
+standard axiom list of `propext`, `Classical.choice` and `Quot.sound`.
+
 Run the following from the repository root with Python 3.9 or later.
 
 ~~~sh
@@ -364,8 +412,7 @@ The first command compares the arithmetic recurrence with the repository
 scanner on all 8,192 inputs of at most 13 bits, including zero. It checks
 the two finite certificates, the nine raw rows and three example
 trajectories. The second replays the earlier zero-run calculation used
-only in the escape argument. The proofs connecting these checks to
-unbounded words are written here. See the [prior-art index](../PRIOR_ART.md)
+only in the escape argument. See the [prior-art index](../PRIOR_ART.md)
 for the finite graph methods and the comparison with cellular automata.
 
 For the independent checks use revision [6ba39e8](https://github.com/smangano/numlogic/commit/6ba39e8)
