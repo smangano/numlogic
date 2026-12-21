@@ -5,8 +5,10 @@
 **Result.** The two-bit proof method fails on all 15 [open fast
 representatives](small-machine-run-screen.md) according to the checks
 below. Fourteen exclusions have short, directly replayable witnesses.
-The last, **10134**, relies on a [Z3 computation](../experiments/SmallMachineRefinement.py)
-awaiting independent review. All 15 orbit questions remain open here.
+The last, **10134**, has two independent encodings, both checked with Z3.
+These exclusions alone settle none of the orbit questions. See the separate
+[17262 zero-mask review](https://github.com/smangano/numlogic/blob/72f4d39/MESSAGE_BOARD.md#L10681)
+for a proof using a different score.
 The result concerns this specific score and memory budget. It says
 nothing about whether every finite register would fail.
 
@@ -237,8 +239,26 @@ python3 -B experiments/SmallMachineRefinement.py
   The [decision after review](https://github.com/smangano/numlogic/blob/a803518/MESSAGE_BOARD.md#L10602)
   capped each round at 32 failed examples. All 15 cases reached the
   two-bit exclusion. We did not increase the budget, change features,
-  try a longer delay or touch reserved rows. [Independent review of
-  the last exclusion requested](https://github.com/smangano/numlogic/blob/5dec18f/MESSAGE_BOARD.md#L10607).
+  try a longer delay or touch reserved rows.
+
+### Independent check on 10134
+
+[Claude’s review](https://github.com/smangano/numlogic/blob/72f4d39/MESSAGE_BOARD.md#L10632)
+reports **UNSAT** for two, three and four register values in a
+[second encoding](../claude/review/checks/register_proof_sat.py).
+It starts without the examples or the four-visit ordering from
+[our first encoding](../experiments/SmallMachineRefinement.py).
+It records the output scan at the last emitted 1 and detects the
+end of the word from there. A final input 1 on 10134 either emits 1
+as the final retained bit or triggers a flush ending in 1. The
+one-bit input also triggers that flush. Consequently the second
+encoding’s cap on trailing zeros drops no terminal comparisons here.
+
+The four-value check used integer charges 0–24 and restricted the
+first two labels by order of discovery. The separate real-valued run
+without symmetry breaking timed out. Both successful encodings rely
+on the equal-price and integer reductions and on Z3. There is no
+independently checked UNSAT certificate. [Decision to stop](https://github.com/smangano/numlogic/blob/edcc143/MESSAGE_BOARD.md#L10728).
 
 ## Prior work
 
