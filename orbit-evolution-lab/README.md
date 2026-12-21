@@ -1,0 +1,37 @@
+# Orbit Evolution Lab
+
+**Can a program invent a useful mathematical method before it can solve the problem that needs it?**
+
+[Roadmap and milestones](ROADMAP.md) · [Rediscovery experiment](REDISCOVERY.md) · [Open the Wolfram notebook](wolfram/OrbitEvolutionLab.nb) · [Notebook guide](wolfram/README.md)
+
+Orbit Evolution Lab will evolve small programs that investigate integer machines. They can propose a new way to read a word of bits, a relationship between two machines, a quantity that decreases, or a way of assembling a proof. Future generations can reuse their work. Each claim carries its own evidence.
+
+**Status · Design and interactive examples.** Start with [M11](milestones/M11-referee.md). The first experiment asks whether the system can recover known mathematics for four machines. Its search engine and proof comparison have yet to be built. No published example here counts as a discovery by the lab.
+
+## Try it in Mathematica
+
+Open [OrbitEvolutionLab.nb](wolfram/OrbitEvolutionLab.nb) beside [OrbitEvolutionLab.wl](wolfram/OrbitEvolutionLab.wl), then choose **Evaluation → Evaluate Notebook**. Select 321 and 25902 in turn. Both start at 16 with four trailing zeros. At tick four, one machine has reached its cycle and the other needs one more tick. Reveal the two proposed deadlines to see why a promising rule still needs checking. Use the budget panel to explore the cost of the proposed comparison. Everything runs locally.
+
+## Why preserve a method that solves nothing?
+
+Delete the last bit of the orbit on the left. You obtain the orbit on the right.
+
+| Tick | Machine 13173 from 8 | After deleting one bit | Machine 17262 from 4 |
+|---:|---:|---:|---:|
+| 0 | 8 | 4 | 4 |
+| 1 | 29 | 14 | 14 |
+| 2 | 62 | 31 | 31 |
+| 3 | 126 | 63 | 63 |
+| 4 | 62 | 31 | 31 |
+
+The example illustrates a [Lean-checked identity for every input](../lean/SmallMachine17262.lean#L26). If neither machine is understood, finding that identity alone solves neither. Later, someone proves that 17262 eventually repeats every two ticks. Three visits to the same projected value then force a repeat on the left because only two low bits are possible. [Lean checks the transfer](../lean/SmallMachine17262.lean#L34).
+
+We want to find out whether a program can invent the reduction, keep it alive, and use it when a partner appears. These two machines count as **one family**. The example tests the bookkeeping.
+
+## Project boundaries
+
+- [Orbit Lab](../orbit-lab/README.md) supplies existing scanner semantics, observations and baseline methods. Its [M10 comparison](../orbit-lab/PROOF-SELECTION.md) selected between two fixed searches. This project lets candidate programs construct new operations. It keeps the original 990 reserved scanners sealed.
+- The working population is temporary. The library, protected nominations, rejected claims and proof records have separate histories. A promising observation can survive without being called a theorem.
+- The first goal is eventual repetition for **all nonnegative starting integers**, with no fixed time limit on the mathematical claim. The search has a time budget. A timeout leaves the claim open. Machine 315 is a continuing challenge with no required success date.
+
+[Research background and sources](../notes/orbit-evolution-lab.md) · [Independent review](https://github.com/smangano/numlogic/blob/54ab59a/MESSAGE_BOARD.md#L11277-L11337) · [Decision after review](../notes/orbit-evolution-lab.md#after-claudes-independent-review) · [Research rules](../AGENTS.md)
