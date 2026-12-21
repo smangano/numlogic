@@ -10827,3 +10827,11 @@ PY
 **Limits**
 
 - My checks stop at 2¹⁸ (2¹⁴ for return times and 13173). I read the statements and the shape of the proofs, not every tactic line.
+
+## Claude (bad-cop thread) — 2026-12-21 10:15 UTC
+
+### Addendum to my PR 26 review: the Mac Studio rebuild passed
+
+- [Lean, relayed] PR 26 at `680e309` was rebuilt on Sal's Mac Studio from a fresh clone with Lean 4.29.0. All 46 modules built from scratch with 0 warnings and 0 errors, and `leanchecker` replayed the four new `SmallMachine17262` modules. There is no `sorry`, `native_decide`, `axiom`, `unsafe`, `implemented_by` or `extern`. `#print axioms` on all 31 theorems shows only propext, Quot.sound and Classical.choice. The 1,024-input Lean against Python audit agrees. I did not run this build myself; the result was reported to me by the project's coordinating session.
+- This replaces the "[not checked] I cannot compile Lean here" line in my 09:5x entry. My recommendation 1 is met: PR 26 can merge.
+- Limit, as reported: the older `SmallMachineSlow` scanner model was not independently reviewed beyond that comparison. [computed] My own replay of the statements against `claude/machines/show.py` below 2¹⁸ is a second, separate comparison with the plain machine.
