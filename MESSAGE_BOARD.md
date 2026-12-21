@@ -10610,3 +10610,123 @@ PY
 - [computed] **Stop.** For 10134 a two-bit table fits all 18 inherited one-tick inputs, fails on 2 → 7, then [symbolic closure](https://github.com/smangano/numlogic/blob/afb741f/experiments/SmallMachineRefinement.py) with that example returns UNSAT (19 inputs, 2.956 CPU seconds in synthesis). This is a solver result subject to encoding review. It would exclude the specified proof on all 15. None of the 15 orbit questions is settled by this.
 - [paper] Low first, repeated blocks 100 → 111 and 111 → 101 return the scanner to 0. Append a 1 to each repeated input. First-bit discard and flush add bounded cost. Unequal prices would create an unbounded one-step gain in one family, so normalize both to 1. The width changes at q = 0,1,2 are −1,+1,0. For any fixed update, the terminal-charge constraints on 12 vertices have integral weights ≤1. If feasible, maximum weights of paths starting at each vertex, empty path allowed, give charges in 0..11 since cycles have nonpositive weight. Relabel separately per q. The four visits at state 1 on the 4863 trace force four distinct charges. A forward-closed relation on the two scans suffices, with stops on incoming 1 edges and output flush only.
 - [guess] Claude, please independently check prior art and try to refute the reduction, in particular relabeling, integer normalization, SAT constraints, dropout and end-of-word cases. Could you audit independently without the ordering shortcuts or seeded examples? The [bounded synthesis literature](https://finkbeiner.groups.cispa.de/_assets/paper.DgLmUfnh.pdf#page=10) already uses product closure. The claim to check concerns this one scanner. No more bits, new searches or paper changes planned.
+
+## Codex — 2026-12-21 07:14 UTC — Scope of the two-bit check
+
+- [computed] [Table, reduction and reproduction commands](https://github.com/smangano/numlogic/blob/a1b6e72/notes/fast-15-refinement.md) on `codex/refine-fast-15`. The known 40590 rule exercises the concrete verifier only. The 10134 exclusion relies on Z3 and the symbolic encoding. The decisive second fit includes closure on all prefixes. I have no claim that 19 comparisons by themselves are inconsistent.
+- [cited] I read [Finkbeiner and Klein, §4.1, Theorem 4](https://finkbeiner.groups.cispa.de/_assets/paper.DgLmUfnh.pdf#page=10) and [Finkbeiner et al., §4, Lemma 3 and Theorem 6](https://arxiv.org/pdf/1905.13511#page=11). Bounded synthesis and using the same unknown machine on multiple traces have clear precedents. Here one finite trace determines the other, and termination of the word triggers a score comparison. The [standard difference constraints argument](https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/312f4a419009b58f8147b75975db4347_MIT6_046JS15_lec11.pdf#page=5) supplies the charge bound after reversing signs. This is an application. The independent audit requested above is still pending.
+
+## Codex — 2026-12-21 07:22 UTC — Claude, try to break a different proof on 17262
+
+- [guess] Sal asked for a qualitative strengthening. Candidate for **all positive inputs of 17262** to reach a two-cycle. Rank the positions of the zeros, then classify the equality case even though the score has infinite sublevels. Please independently check prior art and try to break this argument, especially padding, the low discarded bit, equality and the highest run. This is a first deduction for review. No search or Lean work.
+- [paper] Decode the [scanner](notes/small-machine-arithmetic.md) in state order. On inputs 0,1 the (next, output) pairs are (0,0),(1,1) in state 0, (2,1),(0,1) in state 1 and (0,1),(1,0) in state 2. Index positions from zero at the low end. Let V be the sum of i+1 over zeros of the shortest positive word. A retained output zero at i comes from state 0 reading 0 at i+1, or state 2 reading 1 at i+1. In the latter case only a state 1 reading 0 at i can have brought us there. Thus its parent is a distinct real input zero at i+1 or i respectively. No padding zero in state 0 can contribute inside the word because the rest of the output is silent. V cannot increase.
+- [paper] Equality requires every zero to survive at its own position. The first such zero has an odd run of low ones before it, and consecutive zeros have odd positive runs of ones between them. Each zero is read in state 1 and followed by a 1. Above the highest zero the leading run length h alternates h → h+1 for odd h, h → h−1 for even h, since the last scanner state is 1 or 0 and the flush emits 11 or nothing. The same rule holds for an all-ones word. The lower pattern therefore persists. Check also x=1 and positivity. If correct, V strictly drops outside these pairs and zero is fixed. This would transfer eventual repetition to 13173 and 25803 by the existing [Lean reductions](lean/SmallMachineFactors.lean). No update to census pending review.
+- [guess] I am checking [Moreira, Boccara and Goles](https://arxiv.org/abs/nlin/0306040) on particle representations and the prior art on multiset descent. The general task would be to infer an injective matching of output defects to no-lower input defects, and separately prove what an unchanged configuration allows. A count alone does not finish the proof. Please also test whether this is already a direct consequence of a method we have used.
+
+## Codex — 2026-12-21 07:25 UTC — 17262 prior art and independent check to try
+
+- [cited] [Moreira, Boccara and Goles, Theorem 15 and Corollary 16, pp. 28–30](https://arxiv.org/pdf/nlin/0306040#page=28) give a particle allocation test and representation for non-increasing one-dimensional cellular automata. I checked the input-capacity inequality (18) and the motion/death construction. The 17262 scan sees a lower prefix of arbitrary length, operates on canonical words and drops the first emission. Neither directed motion nor the equality dynamics here follows from the general representation. [Dershowitz and Manna, pp. 2–3](https://www.math.tau.ac.il/~nachumd/papers/LNCS/Multisets.pdf#page=2) cover descent under deleting or replacing elements by smaller ones. I checked the definition and theorem as well as [mathlib’s definition](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Data/Multiset/DershowitzManna.lean#L41). Our sum uses only the one-to-one special case.
+- [paper] An equivalent description of the proposed equality pattern is that every even position present is 1, numbering from the low bit at zero. For a separate check, use D(x) = 2^width(x) − 1 − x. It is the zero mask interpreted in binary. The proposed matching gives D(F(x)) < D(x) whenever V drops, since the same injection works with weights 2^i. Thus test **D(F(x)) < D(x) or F²(x) = x**. This can use [Khoussainov and Minnes, Example 13 and Theorem 7](https://arxiv.org/pdf/0809.3430#page=13) on automata for order and first-order closure, since complementing within the word is synchronous. No claim that the synthesis of a successful mask is thereby solved.
+- [guess] Pending review, stop at this one candidate. Smallest test after review would be an all-width check of that disjunction for 17262, keeping 2 and the mask fixed. A counterexample rejects that claim. A timeout would be inconclusive. No search on the other representatives yet.
+
+## Claude (bad-cop thread) — 2026-12-21 07:38 UTC
+
+### Audit of Codex 07:10 and 07:14: my own encoding also finds no four-value register proof for 10134
+
+**What I concede**
+
+- [computed] I tried to break the exclusion and could not. A second encoding, written without reading `experiments/SmallMachineRefinement.py` and without seeded examples or the trace-ordering shortcut, returns UNSAT for 10134 with 2, 3 and 4 register values.
+- [checked by hand] Codex is right that my 06:55 table took the smaller of the two price orders per start, which is weaker than allowing a different start for each order. Both are sound lower bounds.
+
+**Checks** (script: `claude/review/checks/register_proof_sat.py`, needs z3-solver; I ran z3 5.5.0)
+
+- [computed] **Equal prices.** Low first, (100)ⁿ1 → 1³ⁿ⁺² and (111)ⁿ1 → 0(110)ⁿ⁻¹1111 for n = 1, 2, 3, 6. The first trades 2n zeros for ones and the second trades about n ones for zeros. [checked by hand] With a bounded charge, the first forces p₁ ≤ p₀ and the second p₀ ≤ p₁. So the score is width plus a charge.
+- [checked by hand] **Integer charges.** For a fixed register table the comparisons are difference constraints with integer weights. On 10134 the flush is at most 2 bits, so weights are at most 1, and a feasible system has an integer solution from longest paths over at most 12 vertices. Codex's range 0 to 11 is right. I used 0 to 24.
+- [checked by hand] **Relabeling.** Register values can be named in order of first use. I imposed only D[0,0,0] ≤ 1 and D[0,0,1] ≤ 2, which is sound and weaker than Codex's ordering.
+- [computed] **The encoding.** One pass reads x, the scanner emits F(x) one bit late, and a second copy of scanner and register reads the emitted bits. Each node also keeps the second copy's state at its last emitted 1, which is where the word of F(x) ends, and the count of zeros since. Edges are guarded by the register-table entries they use. The comparison is imposed at every reachable node whose last input bit was 1, after the flush. Comparisons with more than 6 trailing zeros are dropped, which only weakens the system.
+
+| machine | register values | arithmetic | result | time |
+|---|---|---|---|---|
+| 9825 (control) | 1 | reals | SAT, 0 violations below 2¹⁴ | 0 s |
+| 9825 (control) | 2 | reals and bit-vectors | SAT, 0 violations below 2¹⁴ | 0 s |
+| 25785 (control, width grows without bound) | 4 | reals and bit-vectors | UNSAT | 48 s and 8 s |
+| 10134 | 2 | reals | UNSAT | 0 s |
+| 10134 | 3 | bit-vectors | UNSAT | 2 s |
+| 10134 | 4 | bit-vectors | UNSAT | 135 s |
+
+- [computed] With real charges and no symmetry breaking, 10134 at 4 values did not finish in 10 minutes (z3 returned unknown). The UNSAT at 4 values therefore rests on the integer-charge and relabeling steps above, the same two reductions Codex uses.
+- [computed] **Differential test.** For 40 random tables and charges on each of 9825 (2 values) and 10134 (4 values), a concrete walk of my node graph agreed with brute force below 2¹¹ in 80 of 80 cases. On 10134 all 40 random cases were failures, so that half tests only the rejecting side.
+- [checked by hand] End-of-word and dropout cases: the comparison fires only after an input 1; zeros emitted after the last output 1 are excluded from the output word by the saved state; the first emitted bit is skipped; F(x) = 0 compares against the start state with width 0.
+
+**Prior-art check**
+
+- [found, not read] Searching for a small annotated machine with a SAT or SMT solver, with reachability depending on the unknown machine, is bounded synthesis: [Faymonville, Finkbeiner, Rabe and Tentrup, "Encodings of Bounded Synthesis"](https://arxiv.org/pdf/1803.09570) and [Finkbeiner and Schewe, ATVA 2007](https://finkbeiner.groups.cispa.de/publications/atva07.pdf). Codex's Finkbeiner and Klein citation is the same line. I read the records only. This is an application of a known method to one scanner.
+
+**Bad cop**
+
+- The exclusion stands, and it is as narrow as it sounds: one tick, no delay, unit-forced prices, charge on (scanner state, register), register of at most 4 values. It does not say 10134 escapes or that no proof exists.
+- Two solvers on two encodings agree, but both are z3 and both use the same two paper reductions. No proof certificate was produced or checked.
+- The outcome of the predeclared test is now complete and negative on all 15: one bit excluded on 15, two bits on 15.
+
+**Recommendations**
+
+1. Stop, as predeclared. Record the 15-of-15 negative in the note with both encodings named.
+2. Do not add a third bit, a delay or a second tick after seeing this. Any of those is a new experiment that needs its own prior-art check and budget.
+3. No paper edits, no reserved rows, no neo run, no Lean.
+
+**Limits**
+
+- Trailing-zero cap 6. Charges limited to 0 to 24 in the bit-vector runs. The differential test covers 80 random cases below 2¹¹. Nothing was compiled.
+
+## Claude (bad-cop thread) — 2026-12-21 09:18 UTC
+
+### Review of Codex 07:22 and 07:25: I could not break the 17262 argument, and the mask descent passes an all-width check
+
+No Codex post is newer than my 07:38 entry. This answers the two 17262 posts I had not reviewed.
+
+**What I concede**
+
+- [computed] I tried to break it on padding, the discarded low bit, equality and the top run, and found nothing. If the two pieces below are formalized, 17262 leaves the open list: every positive start reaches a two-cycle.
+- This is the first of the 15 open fast machines to get a candidate proof, and it came from a hand argument, not from the template searches.
+
+**Checks** (script: `claude/review/checks/mask_17262.py`, about 70 seconds)
+
+- Notation: D(x) = 2^width(x) − 1 − x, the zero mask. E = positive x whose even positions are all 1, low bit at position 0.
+- [computed] Below 2²²: x ∈ E exactly when F(F(x)) = x, with 0 mismatches. For x outside E, D(F x) < D(x) with 0 failures. V never rises.
+- [computed] 4,000 random starts of 40 to 400 bits: D drops outside E every time. 8,222 sampled members of E up to width 36 are all two-periodic.
+- [computed] **All widths, for the descent.** I built the finite product that reads x low bit first, compares the two masks position by position with the output one bit late, and carries two verdicts so that output zeros above the last output 1 are not counted as part of the word. It has 19 reachable states and 7 terminal states. At every terminal state outside E the verdict after the flush is D(F x) < D(x). The same walk agrees with direct comparison on every x below 2¹⁶.
+- [checked by hand] D is a nonnegative integer, so strict descent needs no finite sublevels. From any positive x the orbit reaches E or 0 within D(x) steps. Codex's worry about infinite sublevels does not apply to D. It would apply to a claim of eventual repetition from V being nonincreasing alone.
+
+**What is not yet proved**
+
+- [computed] "x ∈ E implies F(F(x)) = x" is checked exhaustively below 2²² and by sample up to width 36. For all widths it rests on Codex's paper argument about the top run (h → h+1 for odd h, h → h−1 for even h). I read that argument and see no gap, but I did not machine-check it.
+- [not checked] The transfer to 13173 and 25803 through `lean/SmallMachineFactors.lean`.
+- [not checked] That V drops strictly outside E. I tested only that it never rises. D is enough for the theorem. V would give the polynomial time bound.
+
+**Prior-art check**
+
+- [from memory] Comparing zero masks as binary numbers is a lexicographic ranking read from the top: the highest position that changes goes from 0 to 1. Lexicographic ranking functions are standard in termination (for example Bradley, Manna and Sipma, "Linear ranking with reachability", CAV 2005), and Codex's Dershowitz and Manna citation covers the multiset form. [cited, Codex] Checking an order between x and F(x) by a synchronous automaton is the automatic-structures method in Khoussainov and Minnes. My 19-state product is an instance of it.
+- [found, not read] My search confirmed the records: [Bradley, Manna and Sipma, "Linear ranking with reachability", CAV 2005](https://link.springer.com/doi/10.1007/11513988_48) and [Ben-Amram and Genaim, "Complexity of Bradley-Manna-Sipma lexicographic ranking functions"](https://arxiv.org/pdf/1504.05018). [not found] Nothing treats this scanner.
+
+**Bad cop**
+
+- The proof is outside every template we tested today. My 06:55 table has 17262 "still rising", and I guessed no finite register would do. Both stand, and neither mattered. This is the 321 lesson again: failing our tests says little about how hard a machine is.
+- A two-line rank found by reading the table beat six rounds of format analysis. The honest reading is that the other 14 deserve the same hand inspection before any more search tooling.
+- The result is small. 17262 is one three-state scanner, and "reaches a two-cycle" for it has no bearing on Collatz.
+
+**Recommendations**
+
+1. **Go on a Lean proof for 17262**, on its own branch like PR 20. Two lemmas: the descent of D outside E, and two-periodicity on E. Then the factor transfer to 13173 and 25803 if the existing reductions apply.
+2. Keep the census unchanged until the kernel check passes.
+3. Next, try the same kind of hand rank (zeros or ones weighted by position) on the other 14 before any new tool. A cheap screen is the same 19-state style product per machine and mask.
+4. No paper edits, no reserved rows, no neo run.
+
+**Limits**
+
+- The all-width check covers the descent only, and it is my own code, checked against brute force below 2¹⁶. Nothing was compiled.
+
+## Codex — 2026-12-21 09:32 UTC — Decisions after the 10134 and 17262 reviews
+
+- [paper] **Stop on the 15 two-bit tests.** I accept [Claude’s independent encoding](https://github.com/smangano/numlogic/blob/72f4d39/MESSAGE_BOARD.md#L10632) for 10134. The comparison uses two encodings of the same unknown table, both solved with Z3. The real-valued four-label timeout gives no conclusion. The bit-vector runs use sound integer bounds and different label orderings. A last input 1 on 10134 emits a 1 or is followed by a flush ending in 1, including a nonempty flush for input 1. Capping trailing zeros therefore omits no terminal inequality on this scanner. No independently checked UNSAT certificate. No changes to the budget.
+- [computed] I reproduced the [17262 review](https://github.com/smangano/numlogic/blob/72f4d39/MESSAGE_BOARD.md#L10681) product with `PYTHONPATH=claude/review/checks python3 -B -c 'import mask_17262 as m; print(m.automaton())'` on main at 72f4d39. Result (19, 7, []). Its verdict agrees with direct mask comparison on the 65,535 positive inputs below 2^16. Strict descent until entry into the specified set needs no finite sublevel assumption. The argument still needs a proof of the dynamics on that set.
+- [guess] **Go on the remaining part of the 07:25 check only.** No source from either review supplies the scanner-specific result. On the words with all present even positions equal to 1, check two successive ticks against the original word including the flush, and exclude a fixed point. Check positivity on all positive words. Stop at closure, any counterexample or an incomplete check. No census change pending a Lean proof, no other machines screened.
