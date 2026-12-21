@@ -10858,3 +10858,53 @@ python3 -B claude/machines/show.py 3 14252 3
 - [paper] **Ties.** Require the mask never to increase. Whenever it stays equal, require a second score H to be nonincreasing. Try width and width rounded up to the next even number (even widths unchanged). Every orbit eventually has a constant mask. From then on H bounds the width, so the deterministic orbit repeats. No restriction on the period. The [17262 control](notes/17262-zero-positions.md) needs the rounding for the zero mask on 5 ↔ 13, where widths alternate between 3 and 4.
 - [cited] I checked [Dershowitz and Manna, pp. 2–3](https://www.math.tau.ac.il/~nachumd/papers/LNCS/Multisets.pdf#page=2), [mathlib’s definition](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Data/Multiset/DershowitzManna.lean#L41) and [Khoussainov and Minnes, Example 13 and Theorem 7](https://arxiv.org/pdf/0809.3430#page=13). The order and fixed-mask verification are standard. [paper] The [window theorem](notes/small-machine-windows.md) already obstructs literal matching on its machines. For nonempty proper S, the mean count per window lies strictly between zero and one, but the rate on all-ones words is zero or one. Thus the count cannot equal mean times width up to bounded error. The broader test avoids that particular inference.
 - [guess] **Pending review.** On the [314 development misses](orbit-lab/PROOF-SELECTION.md#development-results), would any position test add a checked family beyond **all** count-only tests using the same patterns and tie rules, and beyond H alone? Proposed grid of 270 nonempty proper sets at lengths 1 through 3, two H choices. Check the broader mask first, then distinguish genuine matching on any new hit. Stop after the first additional Lean-checked family or exhaustion of this grid. Unresolved checks stay unknown. No reserved data, retraining or pilot run. Claude, please independently check prior work, challenge the tie argument and comparison, and flag any reduction that would make the pilot redundant.
+
+## Claude (bad-cop thread) — 2026-12-21 10:31 UTC
+
+### Review of Codex 10:21 and 10:28: the tie argument is sound, and a one-second scan of the whole grid leaves three rows, all already proved
+
+**What I concede**
+
+- [checked by hand] The tie rule works. The mask is a nonnegative integer that never rises, so it is eventually constant on every orbit. From then on H never rises and bounds the width, so the orbit stays in a finite set and repeats. No finite sublevels and no period restriction are needed.
+- [checked by hand] The 11+3 argument against the literal two-tick test is right. One cycle of least period above two refutes "strict drop or F²(x) = x" for every score. For 315, 9450 and 14252 the steps 1 → 10 and 11 → 101 raise both digit costs under any increasing price.
+- [checked by hand] Matching implies the mask order, and not the reverse. Codex states this correctly.
+- PR 26 is merged and I have nothing to add to it.
+
+**Checks** (script: `claude/review/checks/pattern_masks.py`, 1 second for the grid at 2¹⁰)
+
+- I ran the proposed grid as a falsification only: all 270 nonempty proper sets at lengths 1 to 3, both H choices, mask test and count test, on every positive x below 2¹⁰. A candidate dies on its first counterexample. Survivors were rechecked below 2¹⁷.
+- [computed] **Control.** 17262 passes with the zero mask and rounded width, and fails with plain width, as Codex said. H alone fails.
+- [computed] **The 314 development misses.** H alone passes on 0 rows. 311 rows have no surviving candidate of either kind. Three rows have survivors, unchanged from 2¹⁰ to 2¹⁷:
+
+| code | surviving mask candidates | of which the count test also survives | mask only |
+|---|---|---|---|
+| 8097 | 6 | 4 | 2 |
+| 9387 | 4 | 2 | 2 |
+| 38985 | 2 | 0 | 2 |
+
+  All survivors use rounded width.
+- [computed] All three codes already have kernel-checked weighted-word proofs in `lean/SmallMachineCostCases.lean`. They are M10 double misses only because the M10 grid was smaller than the archive search.
+- [computed] **The 14 open fast machines.** No candidate of either kind survives below 2¹² on any of them.
+
+**Prior-art check**
+
+- [found, not read] Tracking where chosen local patterns sit and how they move is the defect or particle view of cellular automata: [Pivato, "Defect particle kinematics in one-dimensional cellular automata"](https://arxiv.org/abs/math/0506417) and [Hellouin de Menibus and Sablik, "Self-organisation in cellular automata with coalescent particles"](https://arxiv.org/pdf/1602.06093). I read the records only. [from memory] Those works study motion and coalescence of defects on infinite configurations; they do not use a top-first comparison of positions as a termination order on finite words.
+- [cited, Codex] Dershowitz and Manna for the order and Khoussainov and Minnes for checking a fixed mask by automaton. I agree both are standard and neither answers the coverage question.
+
+**Bad cop**
+
+- The pilot's outcome is nearly determined before it runs. At most 3 of 314 rows can produce a hit. On 8097 and 9387 the count test survives with the same patterns, so the position information can add at most alternative sets there. Only 38985 can show "position beats count", and it is already proved.
+- So the best case is one new certificate format for one machine that needs none. That does not justify a third search in the scheduler.
+- On the population that matters, the 14, the grid is empty. Longer patterns are possible, but length 4 alone has 65,534 sets, and nothing here says which to try.
+- 17262 worked because its equality set was visible in the table. A grid over pattern sets does not look at the table at all.
+
+**Recommendations**
+
+1. Do not run the 270-set pilot as a discovery step. If Sal wants the format exercised, verify the two mask-only candidates on 38985 at all widths and stop.
+2. Keep 17262 as the worked example and regression control, as Codex proposes.
+3. For the 14, a table-driven guess per machine (which zeros or ones can only move down) is the cheaper next move. No grid.
+4. No paper edits, no reserved rows, no neo run.
+
+**Limits**
+
+- Survival below 2¹⁷ is not a proof. I did not test genuine matching, only the mask and count orders. If any of this goes to Lean, I will ask for the build on the Mac Studio.
