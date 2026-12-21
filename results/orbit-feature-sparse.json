@@ -1,0 +1,1118 @@
+{
+  "scores": {
+    "original": {
+      "logistic": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      "stump-all": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9871140000000267,
+        "fixes": [],
+        "regressions": [
+          42600
+        ]
+      },
+      "depth2-all": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9871140000000267,
+        "fixes": [],
+        "regressions": [
+          42600
+        ]
+      },
+      "stump-nested": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9199360000000212,
+        "fixes": [],
+        "regressions": [
+          12798,
+          24945,
+          28941,
+          42600
+        ]
+      },
+      "forward-1": {
+        "first_hits": 24,
+        "family_accuracy": 0.8,
+        "saved_cpu": 0.9730020000000223,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14253,
+          25797
+        ]
+      },
+      "forward-2": {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9765480000000224,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      "forward-3": {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9765480000000224,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      "forward-nested": {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9765480000000224,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      "random3-0": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      "random3-1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "random3-2": {
+        "first_hits": 23,
+        "family_accuracy": 0.7666666666666667,
+        "saved_cpu": 0.9008120000000304,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          12798,
+          14246,
+          24945,
+          28941,
+          44475
+        ]
+      },
+      "random3-3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9427170000000302,
+        "fixes": [],
+        "regressions": [
+          1674,
+          9825,
+          14246,
+          44481
+        ]
+      },
+      "random3-4": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "GO": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    }
+  },
+  "folds": {
+    "original": [
+      {
+        "logistic": {
+          "features": [
+            "G.n3_cone_delta",
+            "G.n3_first_flush_flips",
+            "G.n3_new_top_flips",
+            "G.n3_old_top_flips",
+            "G.n3_state_changes",
+            "G.n3_state_delta",
+            "G.n4_cone_delta",
+            "G.n4_first_flush_flips",
+            "G.n4_new_top_flips",
+            "G.n4_old_top_flips",
+            "G.n4_state_changes",
+            "G.n5_cone_delta",
+            "G.n5_first_flush_flips",
+            "G.n5_new_top_flips",
+            "G.n5_old_top_flips",
+            "G.n5_state_changes",
+            "G.n6_cone_delta",
+            "G.n6_first_flush_flips",
+            "G.n6_new_top_flips",
+            "G.n6_old_top_flips",
+            "G.n6_state_changes",
+            "G.n7_cone_delta",
+            "G.n7_first_flush_flips",
+            "G.n7_new_top_flips",
+            "G.n7_old_top_flips",
+            "G.n7_state_changes",
+            "O.censored",
+            "O.distinct_mean",
+            "O.growth",
+            "O.max_zero_run",
+            "O.mean_longest_zero_run",
+            "O.peak_bits",
+            "O.repeated",
+            "O.shrink"
+          ],
+          "inner_brier": null
+        },
+        "stump-all": {
+          "features": [
+            "G.n3_cone_delta",
+            "G.n3_first_flush_flips",
+            "G.n3_new_top_flips",
+            "G.n3_old_top_flips",
+            "G.n3_state_changes",
+            "G.n3_state_delta",
+            "G.n4_cone_delta",
+            "G.n4_first_flush_flips",
+            "G.n4_new_top_flips",
+            "G.n4_old_top_flips",
+            "G.n4_state_changes",
+            "G.n5_cone_delta",
+            "G.n5_first_flush_flips",
+            "G.n5_new_top_flips",
+            "G.n5_old_top_flips",
+            "G.n5_state_changes",
+            "G.n6_cone_delta",
+            "G.n6_first_flush_flips",
+            "G.n6_new_top_flips",
+            "G.n6_old_top_flips",
+            "G.n6_state_changes",
+            "G.n7_cone_delta",
+            "G.n7_first_flush_flips",
+            "G.n7_new_top_flips",
+            "G.n7_old_top_flips",
+            "G.n7_state_changes",
+            "O.censored",
+            "O.distinct_mean",
+            "O.growth",
+            "O.max_zero_run",
+            "O.mean_longest_zero_run",
+            "O.peak_bits",
+            "O.repeated",
+            "O.shrink"
+          ],
+          "inner_brier": null
+        },
+        "depth2-all": {
+          "features": [
+            "G.n3_cone_delta",
+            "G.n3_first_flush_flips",
+            "G.n3_new_top_flips",
+            "G.n3_old_top_flips",
+            "G.n3_state_changes",
+            "G.n3_state_delta",
+            "G.n4_cone_delta",
+            "G.n4_first_flush_flips",
+            "G.n4_new_top_flips",
+            "G.n4_old_top_flips",
+            "G.n4_state_changes",
+            "G.n5_cone_delta",
+            "G.n5_first_flush_flips",
+            "G.n5_new_top_flips",
+            "G.n5_old_top_flips",
+            "G.n5_state_changes",
+            "G.n6_cone_delta",
+            "G.n6_first_flush_flips",
+            "G.n6_new_top_flips",
+            "G.n6_old_top_flips",
+            "G.n6_state_changes",
+            "G.n7_cone_delta",
+            "G.n7_first_flush_flips",
+            "G.n7_new_top_flips",
+            "G.n7_old_top_flips",
+            "G.n7_state_changes",
+            "O.censored",
+            "O.distinct_mean",
+            "O.growth",
+            "O.max_zero_run",
+            "O.mean_longest_zero_run",
+            "O.peak_bits",
+            "O.repeated",
+            "O.shrink"
+          ],
+          "inner_brier": null
+        },
+        "stump-nested": {
+          "features": [
+            "G.n4_old_top_flips"
+          ],
+          "inner_brier": 0.14499999999999996
+        },
+        "forward-1": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.16580974453659617
+        },
+        "forward-2": {
+          "features": [
+            "G.n3_cone_delta",
+            "G.n5_old_top_flips"
+          ],
+          "inner_brier": 0.16456066363136743
+        },
+        "forward-3": {
+          "features": [
+            "G.n3_cone_delta",
+            "G.n5_old_top_flips",
+            "O.max_zero_run"
+          ],
+          "inner_brier": 0.16412162793220855
+        },
+        "forward-nested": {
+          "features": [
+            "G.n3_cone_delta",
+            "G.n5_old_top_flips",
+            "O.max_zero_run"
+          ],
+          "inner_brier": 0.16412162793220855
+        },
+        "random3-0": {
+          "features": [
+            "G.n7_old_top_flips",
+            "O.censored",
+            "G.n3_new_top_flips"
+          ],
+          "inner_brier": null
+        },
+        "random3-1": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.max_zero_run",
+            "G.n5_cone_delta"
+          ],
+          "inner_brier": null
+        },
+        "random3-2": {
+          "features": [
+            "G.n3_new_top_flips",
+            "G.n5_new_top_flips",
+            "G.n3_first_flush_flips"
+          ],
+          "inner_brier": null
+        },
+        "random3-3": {
+          "features": [
+            "G.n7_first_flush_flips",
+            "G.n3_cone_delta",
+            "O.peak_bits"
+          ],
+          "inner_brier": null
+        },
+        "random3-4": {
+          "features": [
+            "G.n6_old_top_flips",
+            "G.n6_cone_delta",
+            "G.n3_state_delta"
+          ],
+          "inner_brier": null
+        }
+      },
+      {
+        "logistic": {
+          "features": [
+            "G.n3_cone_delta",
+            "G.n3_first_flush_flips",
+            "G.n3_new_top_flips",
+            "G.n3_old_top_flips",
+            "G.n3_state_changes",
+            "G.n3_state_delta",
+            "G.n4_cone_delta",
+            "G.n4_first_flush_flips",
+            "G.n4_new_top_flips",
+            "G.n4_old_top_flips",
+            "G.n4_state_changes",
+            "G.n5_cone_delta",
+            "G.n5_first_flush_flips",
+            "G.n5_new_top_flips",
+            "G.n5_old_top_flips",
+            "G.n5_state_changes",
+            "G.n6_cone_delta",
+            "G.n6_first_flush_flips",
+            "G.n6_new_top_flips",
+            "G.n6_old_top_flips",
+            "G.n6_state_changes",
+            "G.n7_cone_delta",
+            "G.n7_first_flush_flips",
+            "G.n7_new_top_flips",
+            "G.n7_old_top_flips",
+            "G.n7_state_changes",
+            "O.censored",
+            "O.distinct_mean",
+            "O.growth",
+            "O.max_zero_run",
+            "O.mean_longest_zero_run",
+            "O.peak_bits",
+            "O.repeated",
+            "O.shrink"
+          ],
+          "inner_brier": null
+        },
+        "stump-all": {
+          "features": [
+            "G.n3_cone_delta",
+            "G.n3_first_flush_flips",
+            "G.n3_new_top_flips",
+            "G.n3_old_top_flips",
+            "G.n3_state_changes",
+            "G.n3_state_delta",
+            "G.n4_cone_delta",
+            "G.n4_first_flush_flips",
+            "G.n4_new_top_flips",
+            "G.n4_old_top_flips",
+            "G.n4_state_changes",
+            "G.n5_cone_delta",
+            "G.n5_first_flush_flips",
+            "G.n5_new_top_flips",
+            "G.n5_old_top_flips",
+            "G.n5_state_changes",
+            "G.n6_cone_delta",
+            "G.n6_first_flush_flips",
+            "G.n6_new_top_flips",
+            "G.n6_old_top_flips",
+            "G.n6_state_changes",
+            "G.n7_cone_delta",
+            "G.n7_first_flush_flips",
+            "G.n7_new_top_flips",
+            "G.n7_old_top_flips",
+            "G.n7_state_changes",
+            "O.censored",
+            "O.distinct_mean",
+            "O.growth",
+            "O.max_zero_run",
+            "O.mean_longest_zero_run",
+            "O.peak_bits",
+            "O.repeated",
+            "O.shrink"
+          ],
+          "inner_brier": null
+        },
+        "depth2-all": {
+          "features": [
+            "G.n3_cone_delta",
+            "G.n3_first_flush_flips",
+            "G.n3_new_top_flips",
+            "G.n3_old_top_flips",
+            "G.n3_state_changes",
+            "G.n3_state_delta",
+            "G.n4_cone_delta",
+            "G.n4_first_flush_flips",
+            "G.n4_new_top_flips",
+            "G.n4_old_top_flips",
+            "G.n4_state_changes",
+            "G.n5_cone_delta",
+            "G.n5_first_flush_flips",
+            "G.n5_new_top_flips",
+            "G.n5_old_top_flips",
+            "G.n5_state_changes",
+            "G.n6_cone_delta",
+            "G.n6_first_flush_flips",
+            "G.n6_new_top_flips",
+            "G.n6_old_top_flips",
+            "G.n6_state_changes",
+            "G.n7_cone_delta",
+            "G.n7_first_flush_flips",
+            "G.n7_new_top_flips",
+            "G.n7_old_top_flips",
+            "G.n7_state_changes",
+            "O.censored",
+            "O.distinct_mean",
+            "O.growth",
+            "O.max_zero_run",
+            "O.mean_longest_zero_run",
+            "O.peak_bits",
+            "O.repeated",
+            "O.shrink"
+          ],
+          "inner_brier": null
+        },
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.20841496166171486
+        },
+        "forward-1": {
+          "features": [
+            "G.n5_old_top_flips"
+          ],
+          "inner_brier": 0.15262699692498627
+        },
+        "forward-2": {
+          "features": [
+            "G.n5_old_top_flips",
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.1425514614325211
+        },
+        "forward-3": {
+          "features": [
+            "G.n5_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.1153942224989463
+        },
+        "forward-nested": {
+          "features": [
+            "G.n5_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.1153942224989463
+        },
+        "random3-0": {
+          "features": [
+            "G.n4_new_top_flips",
+            "G.n3_state_changes",
+            "G.n6_cone_delta"
+          ],
+          "inner_brier": null
+        },
+        "random3-1": {
+          "features": [
+            "G.n5_first_flush_flips",
+            "G.n7_first_flush_flips",
+            "O.max_zero_run"
+          ],
+          "inner_brier": null
+        },
+        "random3-2": {
+          "features": [
+            "G.n3_state_changes",
+            "G.n6_state_changes",
+            "O.censored"
+          ],
+          "inner_brier": null
+        },
+        "random3-3": {
+          "features": [
+            "G.n7_state_changes",
+            "O.peak_bits",
+            "O.max_zero_run"
+          ],
+          "inner_brier": null
+        },
+        "random3-4": {
+          "features": [
+            "O.peak_bits",
+            "G.n4_cone_delta",
+            "O.distinct_mean"
+          ],
+          "inner_brier": null
+        }
+      },
+      {
+        "logistic": {
+          "features": [
+            "G.n3_cone_delta",
+            "G.n3_first_flush_flips",
+            "G.n3_new_top_flips",
+            "G.n3_old_top_flips",
+            "G.n3_state_changes",
+            "G.n3_state_delta",
+            "G.n4_cone_delta",
+            "G.n4_first_flush_flips",
+            "G.n4_new_top_flips",
+            "G.n4_old_top_flips",
+            "G.n4_state_changes",
+            "G.n5_cone_delta",
+            "G.n5_first_flush_flips",
+            "G.n5_new_top_flips",
+            "G.n5_old_top_flips",
+            "G.n5_state_changes",
+            "G.n6_cone_delta",
+            "G.n6_first_flush_flips",
+            "G.n6_new_top_flips",
+            "G.n6_old_top_flips",
+            "G.n6_state_changes",
+            "G.n7_cone_delta",
+            "G.n7_first_flush_flips",
+            "G.n7_new_top_flips",
+            "G.n7_old_top_flips",
+            "G.n7_state_changes",
+            "O.censored",
+            "O.distinct_mean",
+            "O.growth",
+            "O.max_zero_run",
+            "O.mean_longest_zero_run",
+            "O.peak_bits",
+            "O.repeated",
+            "O.shrink"
+          ],
+          "inner_brier": null
+        },
+        "stump-all": {
+          "features": [
+            "G.n3_cone_delta",
+            "G.n3_first_flush_flips",
+            "G.n3_new_top_flips",
+            "G.n3_old_top_flips",
+            "G.n3_state_changes",
+            "G.n3_state_delta",
+            "G.n4_cone_delta",
+            "G.n4_first_flush_flips",
+            "G.n4_new_top_flips",
+            "G.n4_old_top_flips",
+            "G.n4_state_changes",
+            "G.n5_cone_delta",
+            "G.n5_first_flush_flips",
+            "G.n5_new_top_flips",
+            "G.n5_old_top_flips",
+            "G.n5_state_changes",
+            "G.n6_cone_delta",
+            "G.n6_first_flush_flips",
+            "G.n6_new_top_flips",
+            "G.n6_old_top_flips",
+            "G.n6_state_changes",
+            "G.n7_cone_delta",
+            "G.n7_first_flush_flips",
+            "G.n7_new_top_flips",
+            "G.n7_old_top_flips",
+            "G.n7_state_changes",
+            "O.censored",
+            "O.distinct_mean",
+            "O.growth",
+            "O.max_zero_run",
+            "O.mean_longest_zero_run",
+            "O.peak_bits",
+            "O.repeated",
+            "O.shrink"
+          ],
+          "inner_brier": null
+        },
+        "depth2-all": {
+          "features": [
+            "G.n3_cone_delta",
+            "G.n3_first_flush_flips",
+            "G.n3_new_top_flips",
+            "G.n3_old_top_flips",
+            "G.n3_state_changes",
+            "G.n3_state_delta",
+            "G.n4_cone_delta",
+            "G.n4_first_flush_flips",
+            "G.n4_new_top_flips",
+            "G.n4_old_top_flips",
+            "G.n4_state_changes",
+            "G.n5_cone_delta",
+            "G.n5_first_flush_flips",
+            "G.n5_new_top_flips",
+            "G.n5_old_top_flips",
+            "G.n5_state_changes",
+            "G.n6_cone_delta",
+            "G.n6_first_flush_flips",
+            "G.n6_new_top_flips",
+            "G.n6_old_top_flips",
+            "G.n6_state_changes",
+            "G.n7_cone_delta",
+            "G.n7_first_flush_flips",
+            "G.n7_new_top_flips",
+            "G.n7_old_top_flips",
+            "G.n7_state_changes",
+            "O.censored",
+            "O.distinct_mean",
+            "O.growth",
+            "O.max_zero_run",
+            "O.mean_longest_zero_run",
+            "O.peak_bits",
+            "O.repeated",
+            "O.shrink"
+          ],
+          "inner_brier": null
+        },
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.2033121424030515
+        },
+        "forward-1": {
+          "features": [
+            "G.n4_old_top_flips"
+          ],
+          "inner_brier": 0.14999643795875878
+        },
+        "forward-2": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.mean_longest_zero_run"
+          ],
+          "inner_brier": 0.1308161489330921
+        },
+        "forward-3": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.mean_longest_zero_run",
+            "G.n3_state_changes"
+          ],
+          "inner_brier": 0.11549504754304292
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.mean_longest_zero_run",
+            "G.n3_state_changes"
+          ],
+          "inner_brier": 0.11549504754304292
+        },
+        "random3-0": {
+          "features": [
+            "G.n3_old_top_flips",
+            "G.n3_state_delta",
+            "G.n7_new_top_flips"
+          ],
+          "inner_brier": null
+        },
+        "random3-1": {
+          "features": [
+            "G.n4_old_top_flips",
+            "G.n7_first_flush_flips",
+            "G.n4_state_changes"
+          ],
+          "inner_brier": null
+        },
+        "random3-2": {
+          "features": [
+            "G.n7_old_top_flips",
+            "O.mean_longest_zero_run",
+            "O.censored"
+          ],
+          "inner_brier": null
+        },
+        "random3-3": {
+          "features": [
+            "O.censored",
+            "O.mean_longest_zero_run",
+            "G.n5_first_flush_flips"
+          ],
+          "inner_brier": null
+        },
+        "random3-4": {
+          "features": [
+            "O.peak_bits",
+            "G.n4_cone_delta",
+            "O.censored"
+          ],
+          "inner_brier": null
+        }
+      },
+      {
+        "logistic": {
+          "features": [
+            "G.n3_cone_delta",
+            "G.n3_first_flush_flips",
+            "G.n3_new_top_flips",
+            "G.n3_old_top_flips",
+            "G.n3_state_changes",
+            "G.n3_state_delta",
+            "G.n4_cone_delta",
+            "G.n4_first_flush_flips",
+            "G.n4_new_top_flips",
+            "G.n4_old_top_flips",
+            "G.n4_state_changes",
+            "G.n5_cone_delta",
+            "G.n5_first_flush_flips",
+            "G.n5_new_top_flips",
+            "G.n5_old_top_flips",
+            "G.n5_state_changes",
+            "G.n6_cone_delta",
+            "G.n6_first_flush_flips",
+            "G.n6_new_top_flips",
+            "G.n6_old_top_flips",
+            "G.n6_state_changes",
+            "G.n7_cone_delta",
+            "G.n7_first_flush_flips",
+            "G.n7_new_top_flips",
+            "G.n7_old_top_flips",
+            "G.n7_state_changes",
+            "O.censored",
+            "O.distinct_mean",
+            "O.growth",
+            "O.max_zero_run",
+            "O.mean_longest_zero_run",
+            "O.peak_bits",
+            "O.repeated",
+            "O.shrink"
+          ],
+          "inner_brier": null
+        },
+        "stump-all": {
+          "features": [
+            "G.n3_cone_delta",
+            "G.n3_first_flush_flips",
+            "G.n3_new_top_flips",
+            "G.n3_old_top_flips",
+            "G.n3_state_changes",
+            "G.n3_state_delta",
+            "G.n4_cone_delta",
+            "G.n4_first_flush_flips",
+            "G.n4_new_top_flips",
+            "G.n4_old_top_flips",
+            "G.n4_state_changes",
+            "G.n5_cone_delta",
+            "G.n5_first_flush_flips",
+            "G.n5_new_top_flips",
+            "G.n5_old_top_flips",
+            "G.n5_state_changes",
+            "G.n6_cone_delta",
+            "G.n6_first_flush_flips",
+            "G.n6_new_top_flips",
+            "G.n6_old_top_flips",
+            "G.n6_state_changes",
+            "G.n7_cone_delta",
+            "G.n7_first_flush_flips",
+            "G.n7_new_top_flips",
+            "G.n7_old_top_flips",
+            "G.n7_state_changes",
+            "O.censored",
+            "O.distinct_mean",
+            "O.growth",
+            "O.max_zero_run",
+            "O.mean_longest_zero_run",
+            "O.peak_bits",
+            "O.repeated",
+            "O.shrink"
+          ],
+          "inner_brier": null
+        },
+        "depth2-all": {
+          "features": [
+            "G.n3_cone_delta",
+            "G.n3_first_flush_flips",
+            "G.n3_new_top_flips",
+            "G.n3_old_top_flips",
+            "G.n3_state_changes",
+            "G.n3_state_delta",
+            "G.n4_cone_delta",
+            "G.n4_first_flush_flips",
+            "G.n4_new_top_flips",
+            "G.n4_old_top_flips",
+            "G.n4_state_changes",
+            "G.n5_cone_delta",
+            "G.n5_first_flush_flips",
+            "G.n5_new_top_flips",
+            "G.n5_old_top_flips",
+            "G.n5_state_changes",
+            "G.n6_cone_delta",
+            "G.n6_first_flush_flips",
+            "G.n6_new_top_flips",
+            "G.n6_old_top_flips",
+            "G.n6_state_changes",
+            "G.n7_cone_delta",
+            "G.n7_first_flush_flips",
+            "G.n7_new_top_flips",
+            "G.n7_old_top_flips",
+            "G.n7_state_changes",
+            "O.censored",
+            "O.distinct_mean",
+            "O.growth",
+            "O.max_zero_run",
+            "O.mean_longest_zero_run",
+            "O.peak_bits",
+            "O.repeated",
+            "O.shrink"
+          ],
+          "inner_brier": null
+        },
+        "stump-nested": {
+          "features": [
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.19487226841442562
+        },
+        "forward-1": {
+          "features": [
+            "G.n6_old_top_flips"
+          ],
+          "inner_brier": 0.13941772935937088
+        },
+        "forward-2": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.mean_longest_zero_run"
+          ],
+          "inner_brier": 0.132329173457455
+        },
+        "forward-3": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.mean_longest_zero_run",
+            "G.n3_state_changes"
+          ],
+          "inner_brier": 0.11970505674456593
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.mean_longest_zero_run",
+            "G.n3_state_changes"
+          ],
+          "inner_brier": 0.11970505674456593
+        },
+        "random3-0": {
+          "features": [
+            "G.n5_state_changes",
+            "G.n4_new_top_flips",
+            "G.n7_new_top_flips"
+          ],
+          "inner_brier": null
+        },
+        "random3-1": {
+          "features": [
+            "O.max_zero_run",
+            "G.n5_new_top_flips",
+            "G.n3_state_changes"
+          ],
+          "inner_brier": null
+        },
+        "random3-2": {
+          "features": [
+            "G.n3_state_delta",
+            "G.n3_new_top_flips",
+            "O.peak_bits"
+          ],
+          "inner_brier": null
+        },
+        "random3-3": {
+          "features": [
+            "G.n3_new_top_flips",
+            "G.n5_state_changes",
+            "G.n5_first_flush_flips"
+          ],
+          "inner_brier": null
+        },
+        "random3-4": {
+          "features": [
+            "G.n5_state_changes",
+            "G.n7_cone_delta",
+            "G.n3_new_top_flips"
+          ],
+          "inner_brier": null
+        }
+      },
+      {
+        "logistic": {
+          "features": [
+            "G.n3_cone_delta",
+            "G.n3_first_flush_flips",
+            "G.n3_new_top_flips",
+            "G.n3_old_top_flips",
+            "G.n3_state_changes",
+            "G.n3_state_delta",
+            "G.n4_cone_delta",
+            "G.n4_first_flush_flips",
+            "G.n4_new_top_flips",
+            "G.n4_old_top_flips",
+            "G.n4_state_changes",
+            "G.n5_cone_delta",
+            "G.n5_first_flush_flips",
+            "G.n5_new_top_flips",
+            "G.n5_old_top_flips",
+            "G.n5_state_changes",
+            "G.n6_cone_delta",
+            "G.n6_first_flush_flips",
+            "G.n6_new_top_flips",
+            "G.n6_old_top_flips",
+            "G.n6_state_changes",
+            "G.n7_cone_delta",
+            "G.n7_first_flush_flips",
+            "G.n7_new_top_flips",
+            "G.n7_old_top_flips",
+            "G.n7_state_changes",
+            "O.censored",
+            "O.distinct_mean",
+            "O.growth",
+            "O.max_zero_run",
+            "O.mean_longest_zero_run",
+            "O.peak_bits",
+            "O.repeated",
+            "O.shrink"
+          ],
+          "inner_brier": null
+        },
+        "stump-all": {
+          "features": [
+            "G.n3_cone_delta",
+            "G.n3_first_flush_flips",
+            "G.n3_new_top_flips",
+            "G.n3_old_top_flips",
+            "G.n3_state_changes",
+            "G.n3_state_delta",
+            "G.n4_cone_delta",
+            "G.n4_first_flush_flips",
+            "G.n4_new_top_flips",
+            "G.n4_old_top_flips",
+            "G.n4_state_changes",
+            "G.n5_cone_delta",
+            "G.n5_first_flush_flips",
+            "G.n5_new_top_flips",
+            "G.n5_old_top_flips",
+            "G.n5_state_changes",
+            "G.n6_cone_delta",
+            "G.n6_first_flush_flips",
+            "G.n6_new_top_flips",
+            "G.n6_old_top_flips",
+            "G.n6_state_changes",
+            "G.n7_cone_delta",
+            "G.n7_first_flush_flips",
+            "G.n7_new_top_flips",
+            "G.n7_old_top_flips",
+            "G.n7_state_changes",
+            "O.censored",
+            "O.distinct_mean",
+            "O.growth",
+            "O.max_zero_run",
+            "O.mean_longest_zero_run",
+            "O.peak_bits",
+            "O.repeated",
+            "O.shrink"
+          ],
+          "inner_brier": null
+        },
+        "depth2-all": {
+          "features": [
+            "G.n3_cone_delta",
+            "G.n3_first_flush_flips",
+            "G.n3_new_top_flips",
+            "G.n3_old_top_flips",
+            "G.n3_state_changes",
+            "G.n3_state_delta",
+            "G.n4_cone_delta",
+            "G.n4_first_flush_flips",
+            "G.n4_new_top_flips",
+            "G.n4_old_top_flips",
+            "G.n4_state_changes",
+            "G.n5_cone_delta",
+            "G.n5_first_flush_flips",
+            "G.n5_new_top_flips",
+            "G.n5_old_top_flips",
+            "G.n5_state_changes",
+            "G.n6_cone_delta",
+            "G.n6_first_flush_flips",
+            "G.n6_new_top_flips",
+            "G.n6_old_top_flips",
+            "G.n6_state_changes",
+            "G.n7_cone_delta",
+            "G.n7_first_flush_flips",
+            "G.n7_new_top_flips",
+            "G.n7_old_top_flips",
+            "G.n7_state_changes",
+            "O.censored",
+            "O.distinct_mean",
+            "O.growth",
+            "O.max_zero_run",
+            "O.mean_longest_zero_run",
+            "O.peak_bits",
+            "O.repeated",
+            "O.shrink"
+          ],
+          "inner_brier": null
+        },
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.08333333333333333
+        },
+        "forward-1": {
+          "features": [
+            "G.n5_old_top_flips"
+          ],
+          "inner_brier": 0.06858580599679168
+        },
+        "forward-2": {
+          "features": [
+            "G.n5_old_top_flips",
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.0592252092596242
+        },
+        "forward-3": {
+          "features": [
+            "G.n5_old_top_flips",
+            "G.n7_old_top_flips",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.05381472768408555
+        },
+        "forward-nested": {
+          "features": [
+            "G.n5_old_top_flips",
+            "G.n7_old_top_flips",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.05381472768408555
+        },
+        "random3-0": {
+          "features": [
+            "G.n5_state_changes",
+            "G.n6_old_top_flips",
+            "G.n4_cone_delta"
+          ],
+          "inner_brier": null
+        },
+        "random3-1": {
+          "features": [
+            "G.n3_first_flush_flips",
+            "G.n5_first_flush_flips",
+            "G.n5_old_top_flips"
+          ],
+          "inner_brier": null
+        },
+        "random3-2": {
+          "features": [
+            "G.n7_state_changes",
+            "G.n3_state_delta",
+            "G.n5_new_top_flips"
+          ],
+          "inner_brier": null
+        },
+        "random3-3": {
+          "features": [
+            "G.n4_new_top_flips",
+            "G.n5_new_top_flips",
+            "O.distinct_mean"
+          ],
+          "inner_brier": null
+        },
+        "random3-4": {
+          "features": [
+            "G.n3_state_delta",
+            "G.n7_state_changes",
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": null
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,3069 @@
+{
+  "scores": {
+    "20000": {
+      "logistic": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14253
+        ],
+        "regressions": []
+      },
+      "stump-all": {
+        "first_hits": 21,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9586160000000383,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          5817,
+          9825,
+          10011,
+          33672,
+          42600,
+          44481
+        ]
+      },
+      "depth2-all": {
+        "first_hits": 21,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9586160000000383,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          5817,
+          9825,
+          10011,
+          33672,
+          42600,
+          44481
+        ]
+      },
+      "stump-nested": {
+        "first_hits": 19,
+        "family_accuracy": 0.6,
+        "saved_cpu": 0.9045270000000158,
+        "fixes": [],
+        "regressions": [
+          9486,
+          13821,
+          14246,
+          25785,
+          25797,
+          40590,
+          42600
+        ]
+      },
+      "forward-1": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14253
+        ],
+        "regressions": []
+      },
+      "forward-2": {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9765480000000224,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          1674
+        ]
+      },
+      "forward-3": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9861780000000273,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          5817,
+          33672
+        ]
+      },
+      "forward-nested": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9861780000000273,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          5817,
+          33672
+        ]
+      },
+      "random3-0": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495
+        ]
+      },
+      "random3-1": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9796470000000355,
+        "fixes": [
+          14253,
+          39633
+        ],
+        "regressions": [
+          14246
+        ]
+      },
+      "random3-2": {
+        "first_hits": 25,
+        "family_accuracy": 0.8111111111111111,
+        "saved_cpu": 0.9460430000000315,
+        "fixes": [
+          14253,
+          39633
+        ],
+        "regressions": [
+          14246,
+          24945,
+          44475
+        ]
+      },
+      "random3-3": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          14246
+        ]
+      },
+      "random3-4": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495
+        ]
+      },
+      "GO": {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9880370000000269,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20001": {
+      "logistic": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": []
+      },
+      "stump-all": {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9852890000000158,
+        "fixes": [
+          1674,
+          14036,
+          14246,
+          24495
+        ],
+        "regressions": [
+          41337,
+          42600
+        ]
+      },
+      "depth2-all": {
+        "first_hits": 20,
+        "family_accuracy": 0.5333333333333333,
+        "saved_cpu": 0.8985360000000213,
+        "fixes": [],
+        "regressions": [
+          41337,
+          42600,
+          44252
+        ]
+      },
+      "stump-nested": {
+        "first_hits": 18,
+        "family_accuracy": 0.48888888888888893,
+        "saved_cpu": 0.8949900000000213,
+        "fixes": [],
+        "regressions": [
+          14253,
+          25797,
+          41337,
+          42600,
+          44252
+        ]
+      },
+      "forward-1": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": []
+      },
+      "forward-2": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": []
+      },
+      "forward-3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": []
+      },
+      "forward-nested": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": []
+      },
+      "random3-0": {
+        "first_hits": 21,
+        "family_accuracy": 0.6,
+        "saved_cpu": 0.9218670000000202,
+        "fixes": [],
+        "regressions": [
+          33147,
+          44252
+        ]
+      },
+      "random3-1": {
+        "first_hits": 21,
+        "family_accuracy": 0.6,
+        "saved_cpu": 0.9218670000000202,
+        "fixes": [],
+        "regressions": [
+          33147,
+          44252
+        ]
+      },
+      "random3-2": {
+        "first_hits": 24,
+        "family_accuracy": 0.7888888888888889,
+        "saved_cpu": 0.9227590000000347,
+        "fixes": [
+          1674,
+          14036,
+          24495,
+          39633
+        ],
+        "regressions": [
+          12798,
+          28941,
+          44475
+        ]
+      },
+      "random3-3": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9761010000000354,
+        "fixes": [
+          1674,
+          14036,
+          24495,
+          39633
+        ],
+        "regressions": [
+          14253,
+          25797
+        ]
+      },
+      "random3-4": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": []
+      },
+      "GO": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20002": {
+      "logistic": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      "stump-all": {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9852890000000158,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          41337,
+          42600
+        ]
+      },
+      "depth2-all": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      "stump-nested": {
+        "first_hits": 17,
+        "family_accuracy": 0.5333333333333333,
+        "saved_cpu": 0.814668000000033,
+        "fixes": [],
+        "regressions": [
+          1674,
+          9825,
+          13821,
+          14036,
+          24495,
+          25785,
+          40590,
+          44252,
+          44481
+        ]
+      },
+      "forward-1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9679880000000125,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          9819,
+          44265
+        ]
+      },
+      "forward-2": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.976789000000025,
+        "fixes": [],
+        "regressions": [
+          33672
+        ]
+      },
+      "forward-3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.976789000000025,
+        "fixes": [],
+        "regressions": [
+          33672
+        ]
+      },
+      "forward-nested": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.976789000000025,
+        "fixes": [],
+        "regressions": [
+          33672
+        ]
+      },
+      "random3-0": {
+        "first_hits": 23,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9161470000000165,
+        "fixes": [
+          21164
+        ],
+        "regressions": [
+          12798,
+          14036,
+          24945,
+          28941
+        ]
+      },
+      "random3-1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9567520000000229,
+        "fixes": [],
+        "regressions": [
+          24945
+        ]
+      },
+      "random3-2": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9169010000000242,
+        "fixes": [
+          21164,
+          39633
+        ],
+        "regressions": [
+          12798,
+          24945,
+          28941,
+          33147
+        ]
+      },
+      "random3-3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7666666666666667,
+        "saved_cpu": 0.9670420000000277,
+        "fixes": [],
+        "regressions": [
+          44475
+        ]
+      },
+      "random3-4": {
+        "first_hits": 22,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9398320000000169,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          33672
+        ]
+      },
+      "GO": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20003": {
+      "logistic": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      "stump-all": {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9852890000000158,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          41337,
+          42600
+        ]
+      },
+      "depth2-all": {
+        "first_hits": 20,
+        "family_accuracy": 0.5333333333333333,
+        "saved_cpu": 0.8973800000000125,
+        "fixes": [],
+        "regressions": [
+          12798,
+          24945,
+          28941,
+          41337,
+          42600,
+          44252
+        ]
+      },
+      "stump-nested": {
+        "first_hits": 24,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9748990000000148,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33147,
+          41337,
+          42600
+        ]
+      },
+      "forward-1": {
+        "first_hits": 21,
+        "family_accuracy": 0.688888888888889,
+        "saved_cpu": 0.9491930000000259,
+        "fixes": [],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          14036,
+          33672
+        ]
+      },
+      "forward-2": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.976789000000025,
+        "fixes": [],
+        "regressions": [
+          33672
+        ]
+      },
+      "forward-3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9749320000000274,
+        "fixes": [],
+        "regressions": [
+          5817,
+          33672
+        ]
+      },
+      "forward-nested": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9749320000000274,
+        "fixes": [],
+        "regressions": [
+          5817,
+          33672
+        ]
+      },
+      "random3-0": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9290480000000372,
+        "fixes": [],
+        "regressions": [
+          14036,
+          33147
+        ]
+      },
+      "random3-1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9683090000000263,
+        "fixes": [],
+        "regressions": [
+          33147
+        ]
+      },
+      "random3-2": {
+        "first_hits": 16,
+        "family_accuracy": 0.4,
+        "saved_cpu": 0.8525230000000192,
+        "fixes": [],
+        "regressions": [
+          9486,
+          12798,
+          14253,
+          24945,
+          25797,
+          28941,
+          33147,
+          41337,
+          42600,
+          44252
+        ]
+      },
+      "random3-3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9401490000000408,
+        "fixes": [],
+        "regressions": [
+          44252
+        ]
+      },
+      "random3-4": {
+        "first_hits": 19,
+        "family_accuracy": 0.5999999999999999,
+        "saved_cpu": 0.9258960000000158,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14253,
+          24495,
+          25797,
+          33147,
+          33672
+        ]
+      },
+      "GO": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20004": {
+      "logistic": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      "stump-all": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9871140000000267,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          42600
+        ]
+      },
+      "depth2-all": {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9758680000000268,
+        "fixes": [],
+        "regressions": [
+          42600
+        ]
+      },
+      "stump-nested": {
+        "first_hits": 21,
+        "family_accuracy": 0.6,
+        "saved_cpu": 0.9285210000000177,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          33147,
+          42600
+        ]
+      },
+      "forward-1": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      "forward-2": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.976789000000025,
+        "fixes": [],
+        "regressions": [
+          33672
+        ]
+      },
+      "forward-3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.976789000000025,
+        "fixes": [],
+        "regressions": [
+          33672
+        ]
+      },
+      "forward-nested": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.976789000000025,
+        "fixes": [],
+        "regressions": [
+          33672
+        ]
+      },
+      "random3-0": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "random3-1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "random3-2": {
+        "first_hits": 22,
+        "family_accuracy": 0.7555555555555555,
+        "saved_cpu": 0.9501410000000341,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          14036,
+          33672
+        ]
+      },
+      "random3-3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9210190000000296,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          1674,
+          12798,
+          28941
+        ]
+      },
+      "random3-4": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "GO": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20005": {
+      "logistic": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      "stump-all": {
+        "first_hits": 20,
+        "family_accuracy": 0.6666666666666666,
+        "saved_cpu": 0.9140230000000251,
+        "fixes": [],
+        "regressions": [
+          5817,
+          10011,
+          12798,
+          24945,
+          28941,
+          33672,
+          42600
+        ]
+      },
+      "depth2-all": {
+        "first_hits": 20,
+        "family_accuracy": 0.6666666666666666,
+        "saved_cpu": 0.9140230000000251,
+        "fixes": [],
+        "regressions": [
+          5817,
+          10011,
+          12798,
+          24945,
+          28941,
+          33672,
+          42600
+        ]
+      },
+      "stump-nested": {
+        "first_hits": 12,
+        "family_accuracy": 0.35555555555555557,
+        "saved_cpu": 0.8085800000000312,
+        "fixes": [],
+        "regressions": [
+          5817,
+          9819,
+          9825,
+          10011,
+          12798,
+          14246,
+          14253,
+          24945,
+          25797,
+          28941,
+          33147,
+          33672,
+          44252,
+          44265,
+          44481
+        ]
+      },
+      "forward-1": {
+        "first_hits": 16,
+        "family_accuracy": 0.5333333333333333,
+        "saved_cpu": 0.8610660000000188,
+        "fixes": [],
+        "regressions": [
+          5817,
+          9819,
+          9825,
+          10011,
+          12798,
+          14246,
+          24945,
+          28941,
+          33672,
+          44265,
+          44481
+        ]
+      },
+      "forward-2": {
+        "first_hits": 19,
+        "family_accuracy": 0.6222222222222223,
+        "saved_cpu": 0.9045020000000257,
+        "fixes": [],
+        "regressions": [
+          5817,
+          9819,
+          9825,
+          10011,
+          12798,
+          14246,
+          28941,
+          33672
+        ]
+      },
+      "forward-3": {
+        "first_hits": 18,
+        "family_accuracy": 0.5888888888888888,
+        "saved_cpu": 0.8934780000000337,
+        "fixes": [],
+        "regressions": [
+          5817,
+          9819,
+          9825,
+          10011,
+          12798,
+          14246,
+          28941,
+          33672,
+          44481
+        ]
+      },
+      "forward-nested": {
+        "first_hits": 18,
+        "family_accuracy": 0.5888888888888888,
+        "saved_cpu": 0.8934780000000337,
+        "fixes": [],
+        "regressions": [
+          5817,
+          9819,
+          9825,
+          10011,
+          12798,
+          14246,
+          28941,
+          33672,
+          44481
+        ]
+      },
+      "random3-0": {
+        "first_hits": 18,
+        "family_accuracy": 0.6666666666666666,
+        "saved_cpu": 0.8798970000000175,
+        "fixes": [],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          12798,
+          14036,
+          24495,
+          24945,
+          28941,
+          33672
+        ]
+      },
+      "random3-1": {
+        "first_hits": 21,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9168540000000256,
+        "fixes": [],
+        "regressions": [
+          5817,
+          10011,
+          12798,
+          24945,
+          28941,
+          33672
+        ]
+      },
+      "random3-2": {
+        "first_hits": 15,
+        "family_accuracy": 0.5,
+        "saved_cpu": 0.8096350000000463,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          12798,
+          14036,
+          14246,
+          24495,
+          24945,
+          28941,
+          33147,
+          33672,
+          44252,
+          44481
+        ]
+      },
+      "random3-3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9426900000000273,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495
+        ]
+      },
+      "random3-4": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9190580000000352,
+        "fixes": [],
+        "regressions": [
+          24945,
+          33147,
+          44252
+        ]
+      },
+      "GO": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20006": {
+      "logistic": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      "stump-all": {
+        "first_hits": 21,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9586160000000383,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          9825,
+          10011,
+          33672,
+          42600,
+          44481
+        ]
+      },
+      "depth2-all": {
+        "first_hits": 22,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9614470000000388,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          9825,
+          10011,
+          33672,
+          44481
+        ]
+      },
+      "stump-nested": {
+        "first_hits": 20,
+        "family_accuracy": 0.6222222222222221,
+        "saved_cpu": 0.9090670000000216,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          14253,
+          24495,
+          25797,
+          41337,
+          44252
+        ]
+      },
+      "forward-1": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      "forward-2": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.976789000000025,
+        "fixes": [],
+        "regressions": [
+          33672
+        ]
+      },
+      "forward-3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9749320000000274,
+        "fixes": [],
+        "regressions": [
+          5817,
+          33672
+        ]
+      },
+      "forward-nested": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9749320000000274,
+        "fixes": [],
+        "regressions": [
+          5817,
+          33672
+        ]
+      },
+      "random3-0": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "random3-1": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9323000000000263,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          33147
+        ]
+      },
+      "random3-2": {
+        "first_hits": 21,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9096190000000348,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          33147,
+          44475,
+          44481
+        ]
+      },
+      "random3-3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.976789000000025,
+        "fixes": [],
+        "regressions": [
+          33672
+        ]
+      },
+      "random3-4": {
+        "first_hits": 21,
+        "family_accuracy": 0.6888888888888889,
+        "saved_cpu": 0.9381960000000191,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14253,
+          24495,
+          25797
+        ]
+      },
+      "GO": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20007": {
+      "logistic": {
+        "first_hits": 22,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9398320000000169,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          33672
+        ]
+      },
+      "stump-all": {
+        "first_hits": 19,
+        "family_accuracy": 0.6,
+        "saved_cpu": 0.9027770000000253,
+        "fixes": [],
+        "regressions": [
+          5817,
+          10011,
+          12798,
+          24945,
+          28941,
+          33672,
+          42600
+        ]
+      },
+      "depth2-all": {
+        "first_hits": 13,
+        "family_accuracy": 0.35555555555555557,
+        "saved_cpu": 0.8407480000000014,
+        "fixes": [],
+        "regressions": [
+          1674,
+          5817,
+          9819,
+          9825,
+          10011,
+          12798,
+          24495,
+          24945,
+          28941,
+          33147,
+          33672,
+          41337,
+          42600
+        ]
+      },
+      "stump-nested": {
+        "first_hits": 19,
+        "family_accuracy": 0.6,
+        "saved_cpu": 0.9027770000000253,
+        "fixes": [],
+        "regressions": [
+          5817,
+          10011,
+          12798,
+          24945,
+          28941,
+          33672,
+          42600
+        ]
+      },
+      "forward-1": {
+        "first_hits": 16,
+        "family_accuracy": 0.5333333333333333,
+        "saved_cpu": 0.8610660000000188,
+        "fixes": [],
+        "regressions": [
+          5817,
+          9819,
+          9825,
+          10011,
+          12798,
+          24945,
+          28941,
+          33672,
+          44265,
+          44481
+        ]
+      },
+      "forward-2": {
+        "first_hits": 17,
+        "family_accuracy": 0.5555555555555556,
+        "saved_cpu": 0.8830130000000231,
+        "fixes": [],
+        "regressions": [
+          5817,
+          9819,
+          9825,
+          10011,
+          12798,
+          28941,
+          33672,
+          44265,
+          44481
+        ]
+      },
+      "forward-3": {
+        "first_hits": 17,
+        "family_accuracy": 0.5555555555555556,
+        "saved_cpu": 0.8830130000000231,
+        "fixes": [],
+        "regressions": [
+          5817,
+          9819,
+          9825,
+          10011,
+          12798,
+          28941,
+          33672,
+          44265,
+          44481
+        ]
+      },
+      "forward-nested": {
+        "first_hits": 17,
+        "family_accuracy": 0.5555555555555556,
+        "saved_cpu": 0.8830130000000231,
+        "fixes": [],
+        "regressions": [
+          5817,
+          9819,
+          9825,
+          10011,
+          12798,
+          28941,
+          33672,
+          44265,
+          44481
+        ]
+      },
+      "random3-0": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9702640000000287,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          14036,
+          44252
+        ]
+      },
+      "random3-1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9153860000000407,
+        "fixes": [
+          14246,
+          39633
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          44252
+        ]
+      },
+      "random3-2": {
+        "first_hits": 21,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9065560000000339,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          5817,
+          10011,
+          12798,
+          24945,
+          28941,
+          33672
+        ]
+      },
+      "random3-3": {
+        "first_hits": 19,
+        "family_accuracy": 0.6,
+        "saved_cpu": 0.8669790000000148,
+        "fixes": [],
+        "regressions": [
+          9819,
+          9825,
+          12798,
+          24945,
+          28941,
+          44265,
+          44481
+        ]
+      },
+      "random3-4": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "GO": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20008": {
+      "logistic": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      "stump-all": {
+        "first_hits": 20,
+        "family_accuracy": 0.6666666666666666,
+        "saved_cpu": 0.9270200000000095,
+        "fixes": [
+          14246,
+          21164
+        ],
+        "regressions": [
+          5817,
+          10011,
+          12798,
+          24945,
+          28941,
+          33672,
+          41337,
+          42600
+        ]
+      },
+      "depth2-all": {
+        "first_hits": 20,
+        "family_accuracy": 0.6666666666666666,
+        "saved_cpu": 0.9270200000000095,
+        "fixes": [
+          14246,
+          21164
+        ],
+        "regressions": [
+          5817,
+          10011,
+          12798,
+          24945,
+          28941,
+          33672,
+          41337,
+          42600
+        ]
+      },
+      "stump-nested": {
+        "first_hits": 21,
+        "family_accuracy": 0.6,
+        "saved_cpu": 0.9081040000000087,
+        "fixes": [],
+        "regressions": [
+          13821,
+          25785,
+          40590,
+          41337,
+          42600
+        ]
+      },
+      "forward-1": {
+        "first_hits": 22,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9316760000000208,
+        "fixes": [
+          14246,
+          21164
+        ],
+        "regressions": [
+          5817,
+          10011,
+          12798,
+          24945,
+          28941,
+          33672
+        ]
+      },
+      "forward-2": {
+        "first_hits": 23,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9536230000000252,
+        "fixes": [
+          14246,
+          21164
+        ],
+        "regressions": [
+          5817,
+          10011,
+          12798,
+          28941,
+          33672
+        ]
+      },
+      "forward-3": {
+        "first_hits": 28,
+        "family_accuracy": 0.9333333333333333,
+        "saved_cpu": 1.0047670000000224,
+        "fixes": [
+          14246,
+          21164
+        ],
+        "regressions": []
+      },
+      "forward-nested": {
+        "first_hits": 28,
+        "family_accuracy": 0.9333333333333333,
+        "saved_cpu": 1.0047670000000224,
+        "fixes": [
+          14246,
+          21164
+        ],
+        "regressions": []
+      },
+      "random3-0": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9435030000000211,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          44252
+        ]
+      },
+      "random3-1": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9144380000000325,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          44252
+        ]
+      },
+      "random3-2": {
+        "first_hits": 20,
+        "family_accuracy": 0.7555555555555555,
+        "saved_cpu": 0.8977850000000238,
+        "fixes": [
+          21164,
+          39633
+        ],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          12798,
+          14036,
+          24945,
+          28941,
+          33672
+        ]
+      },
+      "random3-3": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      "random3-4": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9435030000000211,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          44252
+        ]
+      },
+      "GO": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20009": {
+      "logistic": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      "stump-all": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9871140000000267,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          42600
+        ]
+      },
+      "depth2-all": {
+        "first_hits": 21,
+        "family_accuracy": 0.5999999999999999,
+        "saved_cpu": 0.9313260000000199,
+        "fixes": [],
+        "regressions": [
+          9819,
+          9825,
+          42600,
+          44265,
+          44481
+        ]
+      },
+      "stump-nested": {
+        "first_hits": 17,
+        "family_accuracy": 0.4666666666666667,
+        "saved_cpu": 0.8538370000000377,
+        "fixes": [],
+        "regressions": [
+          5817,
+          10011,
+          12798,
+          24945,
+          28941,
+          33147,
+          33672,
+          42600,
+          44252
+        ]
+      },
+      "forward-1": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9727860000000312,
+        "fixes": [],
+        "regressions": [
+          5817,
+          10011,
+          33672
+        ]
+      },
+      "forward-2": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.976789000000025,
+        "fixes": [],
+        "regressions": [
+          33672
+        ]
+      },
+      "forward-3": {
+        "first_hits": 22,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9593890000000265,
+        "fixes": [],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          33672
+        ]
+      },
+      "forward-nested": {
+        "first_hits": 22,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9593890000000265,
+        "fixes": [],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          33672
+        ]
+      },
+      "random3-0": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "random3-1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "random3-2": {
+        "first_hits": 21,
+        "family_accuracy": 0.6777777777777778,
+        "saved_cpu": 0.8713920000000357,
+        "fixes": [
+          14246,
+          39633
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          24945,
+          33147,
+          44252,
+          44475
+        ]
+      },
+      "random3-3": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9796470000000355,
+        "fixes": [
+          39633
+        ],
+        "regressions": []
+      },
+      "random3-4": {
+        "first_hits": 18,
+        "family_accuracy": 0.5333333333333333,
+        "saved_cpu": 0.8868890000000356,
+        "fixes": [],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          14036,
+          24495,
+          33147,
+          33672,
+          44252
+        ]
+      },
+      "GO": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20010": {
+      "logistic": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": []
+      },
+      "stump-all": {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9852890000000158,
+        "fixes": [
+          1674,
+          14036,
+          14246
+        ],
+        "regressions": [
+          41337,
+          42600
+        ]
+      },
+      "depth2-all": {
+        "first_hits": 23,
+        "family_accuracy": 0.6666666666666666,
+        "saved_cpu": 0.9536710000000213,
+        "fixes": [
+          1674,
+          14036,
+          14246
+        ],
+        "regressions": [
+          9819,
+          9825,
+          33147,
+          42600
+        ]
+      },
+      "stump-nested": {
+        "first_hits": 15,
+        "family_accuracy": 0.4666666666666667,
+        "saved_cpu": 0.8899729999999977,
+        "fixes": [],
+        "regressions": [
+          9486,
+          9819,
+          9825,
+          14253,
+          24495,
+          25797,
+          41337,
+          44265,
+          44481
+        ]
+      },
+      "forward-1": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9454030000000202,
+        "fixes": [
+          1674,
+          14036,
+          14246
+        ],
+        "regressions": [
+          9819,
+          9825,
+          44265,
+          44481
+        ]
+      },
+      "forward-2": {
+        "first_hits": 25,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9684560000000246,
+        "fixes": [
+          1674,
+          14036,
+          14246
+        ],
+        "regressions": [
+          44265,
+          44481
+        ]
+      },
+      "forward-3": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222222,
+        "saved_cpu": 0.9758800000000356,
+        "fixes": [
+          1674,
+          14036,
+          39633
+        ],
+        "regressions": [
+          5817,
+          33672
+        ]
+      },
+      "forward-nested": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222222,
+        "saved_cpu": 0.9758800000000356,
+        "fixes": [
+          1674,
+          14036,
+          39633
+        ],
+        "regressions": [
+          5817,
+          33672
+        ]
+      },
+      "random3-0": {
+        "first_hits": 21,
+        "family_accuracy": 0.6,
+        "saved_cpu": 0.9218670000000202,
+        "fixes": [],
+        "regressions": [
+          24495,
+          33147,
+          44252
+        ]
+      },
+      "random3-1": {
+        "first_hits": 24,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9654780000000258,
+        "fixes": [
+          1674,
+          14036
+        ],
+        "regressions": [
+          33147,
+          42600
+        ]
+      },
+      "random3-2": {
+        "first_hits": 20,
+        "family_accuracy": 0.6,
+        "saved_cpu": 0.8706970000000354,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          9819,
+          9825,
+          24495,
+          33147,
+          44252
+        ]
+      },
+      "random3-3": {
+        "first_hits": 22,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9022300000000385,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          24495,
+          33672,
+          44252
+        ]
+      },
+      "random3-4": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9590610000000339,
+        "fixes": [
+          1674,
+          39633
+        ],
+        "regressions": [
+          33147
+        ]
+      },
+      "GO": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20011": {
+      "logistic": {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9765480000000224,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      "stump-all": {
+        "first_hits": 20,
+        "family_accuracy": 0.6,
+        "saved_cpu": 0.9567910000000275,
+        "fixes": [],
+        "regressions": [
+          5817,
+          9825,
+          10011,
+          33672,
+          41337,
+          42600,
+          44481
+        ]
+      },
+      "depth2-all": {
+        "first_hits": 21,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9586160000000383,
+        "fixes": [],
+        "regressions": [
+          5817,
+          9825,
+          10011,
+          33672,
+          42600,
+          44481
+        ]
+      },
+      "stump-nested": {
+        "first_hits": 17,
+        "family_accuracy": 0.5333333333333333,
+        "saved_cpu": 0.889613000000022,
+        "fixes": [],
+        "regressions": [
+          5817,
+          9825,
+          10011,
+          12798,
+          24945,
+          28941,
+          33672,
+          41337,
+          42600,
+          44481
+        ]
+      },
+      "forward-1": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      "forward-2": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      "forward-3": {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9880350000000249,
+        "fixes": [],
+        "regressions": [
+          33672
+        ]
+      },
+      "forward-nested": {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9880350000000249,
+        "fixes": [],
+        "regressions": [
+          33672
+        ]
+      },
+      "random3-0": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "random3-1": {
+        "first_hits": 22,
+        "family_accuracy": 0.7000000000000001,
+        "saved_cpu": 0.9330380000000105,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          44252,
+          44265
+        ]
+      },
+      "random3-2": {
+        "first_hits": 21,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.8620820000000222,
+        "fixes": [
+          21164
+        ],
+        "regressions": [
+          1674,
+          12798,
+          14036,
+          24495,
+          24945,
+          28941,
+          44252
+        ]
+      },
+      "random3-3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7444444444444445,
+        "saved_cpu": 0.9574790000000348,
+        "fixes": [],
+        "regressions": [
+          14036,
+          14246,
+          44481
+        ]
+      },
+      "random3-4": {
+        "first_hits": 20,
+        "family_accuracy": 0.6666666666666666,
+        "saved_cpu": 0.8982270000000447,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          14036,
+          14246,
+          24495,
+          33672,
+          44252
+        ]
+      },
+      "GO": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    }
+  },
+  "selected": {
+    "20000": [
+      {
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.2876875
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.2458285717842851
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "O.shrink"
+          ],
+          "inner_brier": 0.15161251807355705
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.mean_longest_zero_run",
+            "G.n3_state_changes"
+          ],
+          "inner_brier": 0.13063746533259105
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n4_old_top_flips"
+          ],
+          "inner_brier": 0.09528963100391673
+        },
+        "forward-nested": {
+          "features": [
+            "G.n7_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.06786141898627436
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n4_first_flush_flips"
+          ],
+          "inner_brier": 0.08092131083202511
+        },
+        "forward-nested": {
+          "features": [
+            "G.n7_old_top_flips",
+            "O.distinct_mean",
+            "G.n4_new_top_flips"
+          ],
+          "inner_brier": 0.042205669736255974
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.21378549140453906
+        },
+        "forward-nested": {
+          "features": [
+            "G.n5_old_top_flips",
+            "O.mean_longest_zero_run",
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.08648250327270149
+        }
+      }
+    ],
+    "20001": [
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.19488072054953673
+        },
+        "forward-nested": {
+          "features": [
+            "G.n5_old_top_flips",
+            "O.mean_longest_zero_run",
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.13068966447821367
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.13538478216508518
+        },
+        "forward-nested": {
+          "features": [
+            "G.n5_old_top_flips",
+            "O.distinct_mean",
+            "G.n4_new_top_flips"
+          ],
+          "inner_brier": 0.04778630758367547
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_state_changes"
+          ],
+          "inner_brier": 0.12331802877257424
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_cone_delta",
+            "O.peak_bits",
+            "O.mean_longest_zero_run"
+          ],
+          "inner_brier": 0.0248645135310217
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.09390507462132808
+        },
+        "forward-nested": {
+          "features": [
+            "G.n5_old_top_flips",
+            "O.peak_bits",
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.09732358234816138
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.1827826368642695
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.distinct_mean",
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.09713616290673013
+        }
+      }
+    ],
+    "20002": [
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_state_changes"
+          ],
+          "inner_brier": 0.19299118028928897
+        },
+        "forward-nested": {
+          "features": [
+            "G.n5_old_top_flips",
+            "O.mean_longest_zero_run",
+            "G.n3_state_changes"
+          ],
+          "inner_brier": 0.12055524494312583
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_first_flush_flips"
+          ],
+          "inner_brier": 0.21075289465880512
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0803790132421904
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_state_changes"
+          ],
+          "inner_brier": 0.2569305297876727
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.mean_longest_zero_run"
+          ],
+          "inner_brier": 0.09487050249681171
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.0
+        },
+        "forward-nested": {
+          "features": [
+            "G.n7_old_top_flips",
+            "G.n5_first_flush_flips",
+            "G.n4_old_top_flips"
+          ],
+          "inner_brier": 0.018595814358556745
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "O.shrink"
+          ],
+          "inner_brier": 0.22099537037037037
+        },
+        "forward-nested": {
+          "features": [
+            "O.distinct_mean",
+            "O.peak_bits",
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.07457686420497077
+        }
+      }
+    ],
+    "20003": [
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.08173076923076922
+        },
+        "forward-nested": {
+          "features": [
+            "G.n5_old_top_flips",
+            "O.mean_longest_zero_run",
+            "G.n3_new_top_flips"
+          ],
+          "inner_brier": 0.04811203243375572
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.0890655837952465
+        },
+        "forward-nested": {
+          "features": [
+            "G.n7_first_flush_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0363190737005398
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.21823065052231713
+        },
+        "forward-nested": {
+          "features": [
+            "O.peak_bits",
+            "G.n3_old_top_flips",
+            "O.mean_longest_zero_run"
+          ],
+          "inner_brier": 0.06998354129502193
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_state_changes"
+          ],
+          "inner_brier": 0.3370591730453322
+        },
+        "forward-nested": {
+          "features": [
+            "G.n5_old_top_flips",
+            "O.mean_longest_zero_run",
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.16426056748866463
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.14363636363636367
+        },
+        "forward-nested": {
+          "features": [
+            "G.n3_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.09181035151842518
+        }
+      }
+    ],
+    "20004": [
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_state_changes"
+          ],
+          "inner_brier": 0.21360685343945132
+        },
+        "forward-nested": {
+          "features": [
+            "G.n5_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07961125613338892
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.09090909090909091
+        },
+        "forward-nested": {
+          "features": [
+            "G.n5_old_top_flips",
+            "O.distinct_mean",
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.04928767495769158
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n4_old_top_flips"
+          ],
+          "inner_brier": 0.09786831816790496
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "G.n5_old_top_flips",
+            "G.n6_old_top_flips"
+          ],
+          "inner_brier": 0.1091390537542607
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_state_changes"
+          ],
+          "inner_brier": 0.24367440995937498
+        },
+        "forward-nested": {
+          "features": [
+            "G.n5_old_top_flips",
+            "O.peak_bits",
+            "O.mean_longest_zero_run"
+          ],
+          "inner_brier": 0.08669976031507083
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.20555835228183714
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.08355023926039339
+        }
+      }
+    ],
+    "20005": [
+      {
+        "stump-nested": {
+          "features": [
+            "O.mean_longest_zero_run"
+          ],
+          "inner_brier": 0.21153481017816683
+        },
+        "forward-nested": {
+          "features": [
+            "O.mean_longest_zero_run",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.1077235110983187
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n4_old_top_flips"
+          ],
+          "inner_brier": 0.0
+        },
+        "forward-nested": {
+          "features": [
+            "G.n7_old_top_flips",
+            "G.n4_old_top_flips",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.01572669685716582
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.151448248720976
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.06848726142507547
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.09361689814814815
+        },
+        "forward-nested": {
+          "features": [
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07272981917358873
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_state_changes"
+          ],
+          "inner_brier": 0.2714591107687208
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.mean_longest_zero_run",
+            "G.n5_old_top_flips"
+          ],
+          "inner_brier": 0.16045213949019374
+        }
+      }
+    ],
+    "20006": [
+      {
+        "stump-nested": {
+          "features": [
+            "G.n5_old_top_flips"
+          ],
+          "inner_brier": 0.2697699214365881
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.peak_bits",
+            "O.mean_longest_zero_run"
+          ],
+          "inner_brier": 0.11658044633250941
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.09375
+        },
+        "forward-nested": {
+          "features": [
+            "G.n7_first_flush_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.03216564771985834
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_state_changes"
+          ],
+          "inner_brier": 0.20735107270652778
+        },
+        "forward-nested": {
+          "features": [
+            "G.n5_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.08891134889157243
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n4_cone_delta"
+          ],
+          "inner_brier": 0.16144957379117156
+        },
+        "forward-nested": {
+          "features": [
+            "G.n7_old_top_flips",
+            "O.distinct_mean",
+            "G.n4_new_top_flips"
+          ],
+          "inner_brier": 0.061567106076033905
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.1713885214579659
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.08461963558772116
+        }
+      }
+    ],
+    "20007": [
+      {
+        "stump-nested": {
+          "features": [
+            "O.shrink"
+          ],
+          "inner_brier": 0.18283226968842323
+        },
+        "forward-nested": {
+          "features": [
+            "G.n7_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.10247944924682051
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.09096938775510206
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.08634817231956136
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18544444444444452
+        },
+        "forward-nested": {
+          "features": [
+            "O.distinct_mean",
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.13222572817341627
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.19223484848484845
+        },
+        "forward-nested": {
+          "features": [
+            "G.n5_old_top_flips",
+            "G.n4_old_top_flips",
+            "O.mean_longest_zero_run"
+          ],
+          "inner_brier": 0.07477310989162679
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.0
+        },
+        "forward-nested": {
+          "features": [
+            "O.peak_bits",
+            "O.distinct_mean",
+            "O.mean_longest_zero_run"
+          ],
+          "inner_brier": 0.03610553108533196
+        }
+      }
+    ],
+    "20008": [
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.09067708333333334
+        },
+        "forward-nested": {
+          "features": [
+            "G.n5_old_top_flips",
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.13202605610881699
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.20903614621475286
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.peak_bits",
+            "O.mean_longest_zero_run"
+          ],
+          "inner_brier": 0.10424808189584012
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "O.shrink"
+          ],
+          "inner_brier": 0.18886380202533504
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.mean_longest_zero_run",
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.09998331114287902
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.12355520912068528
+        },
+        "forward-nested": {
+          "features": [
+            "O.peak_bits",
+            "O.distinct_mean",
+            "G.n3_state_changes"
+          ],
+          "inner_brier": 0.09141083303164058
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n4_first_flush_flips"
+          ],
+          "inner_brier": 0.07926290880836337
+        },
+        "forward-nested": {
+          "features": [
+            "G.n7_old_top_flips",
+            "O.mean_longest_zero_run",
+            "G.n6_old_top_flips"
+          ],
+          "inner_brier": 0.03210864798897725
+        }
+      }
+    ],
+    "20009": [
+      {
+        "stump-nested": {
+          "features": [
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.18143888699083505
+        },
+        "forward-nested": {
+          "features": [
+            "G.n5_old_top_flips",
+            "O.distinct_mean",
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.12171834162501015
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.08333333333333334
+        },
+        "forward-nested": {
+          "features": [
+            "G.n7_old_top_flips",
+            "O.distinct_mean",
+            "G.n5_old_top_flips"
+          ],
+          "inner_brier": 0.043426113417622876
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.13403486394557823
+        },
+        "forward-nested": {
+          "features": [
+            "O.peak_bits",
+            "G.n3_old_top_flips",
+            "O.mean_longest_zero_run"
+          ],
+          "inner_brier": 0.054755172551859375
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.13022222222222227
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.peak_bits",
+            "O.shrink"
+          ],
+          "inner_brier": 0.11806435034022036
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_state_changes"
+          ],
+          "inner_brier": 0.19240215153884718
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.mean_longest_zero_run",
+            "G.n3_state_changes"
+          ],
+          "inner_brier": 0.09955927724761725
+        }
+      }
+    ],
+    "20010": [
+      {
+        "stump-nested": {
+          "features": [
+            "O.shrink"
+          ],
+          "inner_brier": 0.22269313437741092
+        },
+        "forward-nested": {
+          "features": [
+            "G.n5_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.06839226867472196
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n4_cone_delta"
+          ],
+          "inner_brier": 0.19618055555555555
+        },
+        "forward-nested": {
+          "features": [
+            "G.n7_old_top_flips",
+            "O.mean_longest_zero_run",
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.059535647713050095
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.09316872427983541
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "G.n5_old_top_flips",
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.1157701149426314
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.10989583333333337
+        },
+        "forward-nested": {
+          "features": [
+            "O.distinct_mean",
+            "G.n3_old_top_flips",
+            "G.n3_state_changes"
+          ],
+          "inner_brier": 0.16718042386289692
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.22381807004184623
+        },
+        "forward-nested": {
+          "features": [
+            "G.n7_old_top_flips",
+            "O.mean_longest_zero_run",
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.12144590775325799
+        }
+      }
+    ],
+    "20011": [
+      {
+        "stump-nested": {
+          "features": [
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.17788727826606615
+        },
+        "forward-nested": {
+          "features": [
+            "G.n5_old_top_flips",
+            "O.distinct_mean",
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.11463944532604417
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n4_first_flush_flips"
+          ],
+          "inner_brier": 0.1897831944451991
+        },
+        "forward-nested": {
+          "features": [
+            "G.n7_old_top_flips",
+            "O.mean_longest_zero_run",
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.07799455044089974
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "O.mean_longest_zero_run"
+          ],
+          "inner_brier": 0.0
+        },
+        "forward-nested": {
+          "features": [
+            "G.n5_old_top_flips",
+            "O.mean_longest_zero_run",
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.04165114971019861
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.09494796449341904
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.distinct_mean",
+            "G.n3_state_changes"
+          ],
+          "inner_brier": 0.10219318468199858
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.26455555555555565
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.11456679287588578
+        }
+      }
+    ]
+  }
+}

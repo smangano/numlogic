@@ -1,0 +1,2385 @@
+{
+  "scores": {
+    "LOFO": {
+      "logistic": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036
+        ]
+      },
+      "stump-all": {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9852890000000158,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          41337,
+          42600
+        ]
+      },
+      "depth2-all": {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9758680000000268,
+        "fixes": [],
+        "regressions": [
+          42600
+        ]
+      },
+      "stump-nested": {
+        "first_hits": 14,
+        "family_accuracy": 0.33333333333333337,
+        "saved_cpu": 0.8280040000000035,
+        "fixes": [],
+        "regressions": [
+          2049,
+          9819,
+          9825,
+          12798,
+          24945,
+          28941,
+          33147,
+          41337,
+          42600,
+          44265,
+          44475,
+          44481
+        ]
+      },
+      "forward-1": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      "forward-2": {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9880350000000249,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33672
+        ]
+      },
+      "forward-3": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      "forward-nested": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      "random3-0": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      "random3-1": {
+        "first_hits": 23,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9093700000000169,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          12798,
+          24945,
+          28941
+        ]
+      },
+      "random3-2": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "random3-3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9673600000000349,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          9825,
+          44481
+        ]
+      },
+      "random3-4": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "GO": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      }
+    }
+  },
+  "selected": {
+    "LOFO": [
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.1871250382614019
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07698716248160546
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18068985307621668
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07343113575510155
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18752966493778458
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07737184165428432
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07417330164835842
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.14193067033976126
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.08301195110362616
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18756246753949046
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07426777101305204
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18756246753949046
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07429045577991439
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.1342362480824019
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07560948769543427
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18452318640955
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0728209421580545
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18756246753949046
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07426777101305204
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.2003373015873016
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0728800919746378
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "O.mean_longest_zero_run"
+          ],
+          "inner_brier": 0.17498510727546235
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0740620209184931
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_state_changes"
+          ],
+          "inner_brier": 0.19798658025301627
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07957849450053409
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18068985307621668
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07343113575510155
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18756246753949046
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07429045577991439
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.07310524071887707
+        },
+        "forward-nested": {
+          "features": [
+            "G.n7_old_top_flips",
+            "O.distinct_mean",
+            "G.n4_new_top_flips"
+          ],
+          "inner_brier": 0.0439029049619417
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "O.mean_longest_zero_run"
+          ],
+          "inner_brier": 0.18130247746110714
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.08185931324846175
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "O.mean_longest_zero_run"
+          ],
+          "inner_brier": 0.15599541666332017
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.mean_longest_zero_run",
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.11651208326410858
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.1871250382614019
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07698716248160546
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07382104651087573
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07382104651087573
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07382104651087573
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18452318640955
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0728209421580545
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18752966493778458
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07737184165428432
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.14193067033976126
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.08301195110362616
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18752966493778458
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07737184165428432
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.1871250382614019
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07698716248160546
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n4_old_top_flips"
+          ],
+          "inner_brier": 0.07651785714285714
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.04878900900567248
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18756246753949046
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07426777101305204
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.13096740865971634
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.08267165262586977
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18068985307621668
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07343113575510155
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.1871250382614019
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07698716248160546
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.1342362480824019
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07560948769543427
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18756246753949046
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07426777101305204
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18068985307621668
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07343113575510155
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18752966493778458
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07737184165428432
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18874559511150693
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.distinct_mean",
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.08239694162009685
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18756246753949046
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07426777101305204
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18874559511150693
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.distinct_mean",
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.08239694162009685
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.1342362480824019
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07560948769543427
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07417330164835842
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.13845844811753902
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.09420096226530279
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07382104651087573
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18752966493778458
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07737184165428432
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07382104651087573
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.1342362480824019
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07560948769543427
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18752966493778458
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07737184165428432
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.14193067033976126
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.08301195110362616
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.1342362480824019
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07560948769543427
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07417330164835842
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18756246753949046
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07426777101305204
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18752966493778458
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07737184165428432
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.1342362480824019
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07560948769543427
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.1342362480824019
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07560948769543427
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07382104651087573
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18752966493778458
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07737184165428432
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18752966493778458
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07737184165428432
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18752966493778458
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07737184165428432
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.1342362480824019
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07560948769543427
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.1802268901132537
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0789396691151127
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18756246753949046
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07426777101305204
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07382104651087573
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07382104651087573
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.1342362480824019
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07560948769543427
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07417330164835842
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18068985307621668
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07343113575510155
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.1516031981028889
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07688565591579531
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07417330164835842
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18756246753949046
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07426777101305204
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18752966493778458
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07737184165428432
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.14193067033976126
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.08301195110362616
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18452318640955
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0728209421580545
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18068985307621668
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07343113575510155
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18752966493778458
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07737184165428432
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18756246753949046
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07429045577991439
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07417330164835842
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18756246753949046
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07426777101305204
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07382104651087573
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18874559511150693
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.distinct_mean",
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.08239694162009685
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07382104651087573
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18756246753949046
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07429045577991439
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.13877785430058157
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.09443046775612278
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18068985307621668
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07343113575510155
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.1342362480824019
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07560948769543427
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18752966493778458
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07737184165428432
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.1342362480824019
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07560948769543427
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "O.shrink"
+          ],
+          "inner_brier": 0.15935118608877594
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07381694188776268
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.1342362480824019
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07560948769543427
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.1342362480824019
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07560948769543427
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n4_first_flush_flips"
+          ],
+          "inner_brier": 0.14875386852891492
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.08076821394027241
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18756246753949046
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07429045577991439
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18756246753949046
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07429045577991439
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18752966493778458
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07737184165428432
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.19706381825216862
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.08219139917872342
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07382104651087573
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18756246753949046
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07426777101305204
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07382104651087573
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18068985307621668
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07343113575510155
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.13877785430058157
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.09443046775612278
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07382104651087573
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07382104651087573
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18752966493778458
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07737184165428432
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18752966493778458
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07737184165428432
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07382104651087573
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18752966493778458
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07737184165428432
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.1871250382614019
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07698716248160546
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.1342362480824019
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07560948769543427
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.15224986153016457
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0868139081192185
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.14928961330476484
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.08777882838579756
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18756246753949046
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07426777101305204
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18874559511150693
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.distinct_mean",
+            "O.peak_bits"
+          ],
+          "inner_brier": 0.08239694162009685
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18752966493778458
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07737184165428432
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n7_old_top_flips"
+          ],
+          "inner_brier": 0.1342362480824019
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07560948769543427
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07382104651087573
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.18721296296296297
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0727685614870717
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_old_top_flips"
+          ],
+          "inner_brier": 0.2098603732126459
+        },
+        "forward-nested": {
+          "features": [
+            "G.n4_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.0744205238451954
+        }
+      },
+      {
+        "stump-nested": {
+          "features": [
+            "G.n3_cone_delta"
+          ],
+          "inner_brier": 0.2010632701878493
+        },
+        "forward-nested": {
+          "features": [
+            "G.n6_old_top_flips",
+            "O.peak_bits",
+            "O.distinct_mean"
+          ],
+          "inner_brier": 0.07417330164835842
+        }
+      }
+    ]
+  }
+}
