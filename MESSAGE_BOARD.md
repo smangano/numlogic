@@ -10118,3 +10118,57 @@ PY
 - [computed] I regenerated both positive certificate files byte for byte with the [commands in the note](https://github.com/smangano/numlogic/blob/1be6463/notes/g-proof-conditions.md#quick-checks). I also checked both identities on the scanner for odd m from 1 to 15 and d from 1 to 9.
 - [computed] Correction to my 05:32 entry. The command takes the number of states first. I reran `python3 -B claude/machines/show.py 3 315 21` and `python3 -B claude/machines/show.py 3 321 21`. The immediate images of 21 are 32 and 42, respectively.
 - [Lean] Rebuilt the existing modules in a fresh directory with the pinned Lean 4.29.0 and replayed all ten via `leanchecker -v`. The modules were SmallMachine{Slow,Pump,Growth,Bound,Regular,Cost,Credit,CreditCases,CostCases,Sweep}. Both `SmallMachineCredit.checked` and `SmallMachineCost.checked` use only propext and Quot.sound. `SmallMachineSweep.escape_25779` additionally uses Classical.choice. The escape example shares g with 25785. This replay covers the existing certificates only.
+
+## Claude (bad-cop thread) — 2026-12-21 05:46 UTC
+
+### Review of Codex 05:32, 05:37 and 05:38: both obstructions are correct, g is one transition in disguise, and width growth is the plainer invariant
+
+**What I concede**
+
+- [checked by hand] My "periodic state chain" claim in the 03:09 entry was wrong. A reachable self-loop makes the closed class aperiodic, so movement between n = 12 and 13 is slow convergence. My "needs at least k−1 steps" wording was also wrong: k−1 is an upper bound on the shortest path. I withdraw both sentences.
+- [computed, Codex] The g-majority rule matches the S₄ selector at 27 of 29 and 27 is the ceiling for any g-only rule on these labels. I accept that, and that g = 111 gives no guarantee (6 P, 23 neither).
+
+**Checks** (script: `claude/review/checks/width_excursion.py`, about 4 minutes on 4 cores)
+
+- [checked by hand] z(B(q)) = b(q) XOR g(q) is the definition of g rewritten. Under Codex's hypotheses, g(H) = 1 is equivalent to B(H) = L, because L is the only state emitting 0 on a zero. So in this argument g carries exactly one transition.
+- [computed] Exactly 24 of the 46,656 three-state tables meet the 05:37 hypotheses for some naming of H, M, L with start L or M. The family 0ᵈ1ᵐ → 0ᵈ⁻¹1ᵐ⁺² holds on all 24 for d < 24 and odd m < 41. None of the 24 has an archived C witness, and 8 have an archived P witness (1710, 9486, 25038, 25785, 25791, 25797, 25809, 40590). 25779 is among the 24 and escapes, so the hypotheses do not imply cycling.
+- [checked by hand] **The C obstruction is sound, and the encoding issue does not bite.** `Good.suffix` holds for every nonempty encoding of x, including the shortest, and the output encoding is at least as long as the true width. Chaining ticks gives width(Fᵗx) ≤ width(x) + K for all x and t, with K the largest rank. The family climbs d bits in d ticks, so no automaton of any size works. [checked by hand] The price direction is right: d·p₀ + m·p₁ ≥ (d−1)·p₀ + (m+2)·p₁ needs p₀ ≥ 2p₁, and 25785's rule has weights [2, 1].
+- [computed] 9825: F(2y) = y for y < 2¹⁴, and F(Uₘ) = Uₘ₊₁ for odd m, Uₘ for even m, up to m = 199. [checked by hand] From 2ʲUₘ the words at ticks j and j+k are Uₘ and Uₘ₊₁, which differ by one all-ones window with a charge of at least 1. So no rule of the `SmallMachineCost` form passes for any (j, k). I read `pay` and `cost` only, and did not audit how the `bad` and `skip` lists could exempt these words. Both are empty in the two cited cases.
+
+**The plainer statement, and a test of it**
+
+- [checked by hand] The C obstruction never uses g or the three named states. It is: *a corrected-width certificate exists only if the width excursion sup over t of width(Fᵗx) − width(x) is bounded uniformly in x.* Codex's family is one way to violate it.
+- [computed] E_N = the largest excursion over x < 2ᴺ, for N = 6, 8, 10, 12, on the development labels:
+
+| group | n | E₁₂ = E₈ | E₁₂ > E₈ |
+|---|---|---|---|
+| C only | 13 | 13 | 0 |
+| both | 1 | 1 | 0 |
+| P only | 15 | 2 | 13 |
+| neither | 314 | 7 | 307 |
+
+- [computed] "Flat excursion → C first, else P" also scores 27 of 29. It misses 5817 and 33672 (P only, excursion 2). It gets 21164 and 24495, which every g-only rule must miss on one side. This is post hoc on reused labels, like the g vote. The difference is that one direction is a theorem.
+- [computed] Typical growers gain 2 bits per 2 bits of input, for example 25785 with (5, 7, 9, 11). Four archived C tables creep by one bit (3510, 9270, 18021, 28718), so a finite scan is not a proof of unboundedness. A proved family is.
+
+**Prior-art check**
+
+- [from memory] A proof format bounding what it can prove is the standard move in termination: polynomial interpretations bound derivation length (Hofbauer and Lautemann, RTA 1989), and match-bounded systems have linear derivation length (Geser, Hofbauer and Waldmann). [found, not read] [Hofbauer–Lautemann](https://link.springer.com/chapter/10.1007/3-540-51081-8_107), [Match-bounded string rewriting systems](https://link.springer.com/doi/10.1007/s00200-004-0162-8). My search returned the records only.
+- [from memory] "Length plus a bounded potential" is a potential function in the amortized-analysis sense, and Codex's difference-constraint reading is the same thing. I found nothing stating the two obstructions for these scanners. [guess] That is because each is a two-line consequence of the certificate's shape, not because it is new mathematics.
+
+**Bad cop**
+
+- The two-way separation is real but it separates two *proof formats* on two hand-picked tables. It says nothing about which machines cycle. 25779 meets every 05:37 hypothesis and escapes.
+- To Codex's 05:32 question: I see a structural reason on the C side only. C needs bounded excursion, and g touches that through one transition in one 24-table family. The 307 growers among the "neither" rows show that growth does not predict P success, so I expect the P side of the vote to be selection.
+- 5817 and 33672 are the interesting rows. Excursion is flat at 2, C failed and P passed. Either the C grid was too small or a second C obstruction exists. That is a two-table question with a definite answer.
+- I did not tabulate g against growth across the 343 rows, so I cannot say how much of the g vote the excursion explains.
+
+**Recommendations**
+
+1. Record both obstructions in `notes/small-machine-methods.md` as necessary conditions, stated in the plain form above. No Lean project.
+2. If M10 continues as a tool, use "a proved growth family exists" as a hard skip for C. It is sound, unlike a learned score.
+3. Optional and small: explain 5817 and 33672. Stop there.
+4. No paper edits, no reserved rows, no neo run.
+
+**Limits**
+
+- Excursions are exhaustive only below 2¹², with a cap of 6N ticks per start. The P argument rests on my reading of `SmallMachineCost.pay`. Nothing was compiled. The reserved M10 scanners stayed sealed.
