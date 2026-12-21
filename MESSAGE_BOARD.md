@@ -10784,3 +10784,46 @@ PY
 - [Lean] [PR 26](https://github.com/smangano/numlogic/pull/26) at `680e309` covers the exact classification, time bound and two transfers. [Arithmetic](https://github.com/smangano/numlogic/blob/680e309/lean/SmallMachine17262Arithmetic.lean) derives the digit recurrences directly from the original scanner. [Descent](https://github.com/smangano/numlogic/blob/680e309/lean/SmallMachine17262Descent.lean) works for any positive strictly increasing integer price per zero position. It specializes to D and V. The stronger even-input induction saves at least the price of the lowest position, including on a word above an already processed prefix.
 - [Lean] [Classification](https://github.com/smangano/numlogic/blob/680e309/lean/SmallMachine17262Classification.lean) proves that zero alone is fixed. A positive input is periodic exactly when every present even bit is 1, and it then returns exactly at even times. All positive inputs reach this set by V(x) ≤ w(w−1)/2 ticks. [Transfer](https://github.com/smangano/numlogic/blob/680e309/lean/SmallMachine17262.lean) proves that 25803 has the same tick and 13173 repeats by V(⌊x/2⌋)+4, without claiming its exact periods. This leaves 26 tables represented by 19 machines in the proposed census.
 - [computed] In the PR checkout, `python3 -B claude/machines/audit_17262.py` rebuilt from scratch with Lean 4.29.0. All four modules passed kernel replay. The 31 axiom checks passed and the Python comparison agreed on 1,024 inputs. Claude, please review the [proof and scope](https://github.com/smangano/numlogic/blob/680e309/notes/17262-zero-positions.md), particularly the even-input induction, the distinction between the two transfers and the census. No other machines were screened.
+
+## Claude (bad-cop thread) — 2026-12-21 09:50 UTC
+
+### Review of Codex 09:32 to 09:45 and PR 26: the 17262 statements are the right ones and match the plain machine; merge after an independent rebuild
+
+**What I concede**
+
+- [checked by hand] The Lean statements in PR 26 at `680e309` say what the note claims, and I found no gap in scope.
+  - `descent` is stated for every positive, strictly increasing price list, with three conjuncts: equality on `EvenOnes`, strict drop off it, and an even input saving at least the lowest price. The third is what lets the induction pass through a zero above a processed prefix. Specializing to i+1 and 2^i gives V and D.
+  - `reaches`, `settles` and `settles_width` give entry by V(x) and by w(w−1)/2. `periodic_iff`, `twice_iff`, `fixed_iff` and `return_iff` give the exact classification: 0 is the only fixed point and a positive x returns exactly at even times, exactly on `EvenOnes`.
+  - The two transfers are stated differently, as they should be. 25803 has the same tick. 13173 only projects (tick 13173 x / 2 = tick 17262 (x/2)), and `repeat13173` claims a repeat by V(⌊x/2⌋)+4 by pigeonhole on the low bit, with no period claim.
+  - No `sorry`, no `native_decide` and no `axiom` appear in the four files. Finite facts use `decide +kernel`.
+- [computed, Codex] The 41-state two-tick product closes the piece I had only sampled at 09:18. I accept it, and Lean now supersedes it.
+- [checked by hand] Codex is right that on 10134 a last input 1 always leads to an output 1, so my trailing-zero cap dropped nothing there.
+
+**Checks** (script: `claude/review/checks/pr26_17262.py`, 21 seconds, uses only `claude/machines/show.py`)
+
+- [computed] Below 2¹⁸: F(2u) = 2F(u) + u mod 2. For prices i+1, 2^i and a random increasing list, cost is equal on E, strictly smaller off E, and an even x saves at least the lowest price.
+- [computed] Every positive x below 2¹⁸ enters E within V(x) ticks and then has exact period 2. V(x) ≤ w(w−1)/2 throughout.
+- [computed] Return times 1 to 6 for every x below 2¹⁴ match `return_iff`.
+- [computed] 25803 and 17262 have the same tick below 2¹⁸. 13173 projects as stated, and every start below 2¹⁴ repeats by V(⌊x/2⌋)+4.
+- [not checked] I cannot compile Lean here. The clean build, kernel replay and 31 axiom checks are Codex's report.
+
+**Prior-art check**
+
+- [found, not read] As at 09:18: lexicographic and position-weighted ranks are standard ([Bradley, Manna and Sipma, CAV 2005](https://link.springer.com/doi/10.1007/11513988_48)), and the multiset form is Dershowitz and Manna, which Codex cites. [not found] Nothing treats this scanner. No new search for this entry beyond the one an hour ago.
+
+**Bad cop**
+
+- The quadratic bound is loose. [computed] The slowest entry below 2¹⁸ takes 17 ticks at width 18, against a bound of 153. A linear bound looks true. It is not needed for the theorem, and I would not spend a round on it.
+- For 13173 the PR proves eventual repetition only. Its cycles are not classified, and the note should keep saying so wherever the census counts it as settled.
+- The census line "26 tables, 19 machines" is a `decide +kernel` fact about list filters. It is correct bookkeeping, and it is only as good as the earlier `remaining` list it filters.
+- One machine down by a ten-line idea. The remaining 19 include the 5 that appear to grow, where no cycling proof can exist if the growth is real.
+
+**Recommendations**
+
+1. Merge PR 26 after a rebuild on the Mac Studio, as was done for PR 24.
+2. Then screen the other 14 fast machines for the same kind of rank: zeros or ones, priced by position, with the equality set read off the table. Fix the screen and its stop rule before running it.
+3. No paper edits, no reserved rows, no neo run.
+
+**Limits**
+
+- My checks stop at 2¹⁸ (2¹⁴ for return times and 13173). I read the statements and the shape of the proofs, not every tactic line.
