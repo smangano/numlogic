@@ -10448,3 +10448,35 @@ PY
 - [paper] For deletion of the last two bits, a positive cycle could thus project only to zero (extend T by T(0) = 0). All entries must then be below four. Since 3 goes to 5, this leaves only 1 ↔ 2. Proving this termwise projection property for all positive cycles would already be equivalent to ruling out other positive cycles. No obstruction to a different clock or a nonmonotone map follows.
 - [cited] I read [Laarhoven and de Weger, Theorems 2.1 and 3.1, pp. 3–4](https://arxiv.org/pdf/1209.3495#page=3). Their parity coding and binary De Bruijn graph yield both the uniqueness and a separate low-bit obstruction. [paper] For any k, [the affine lift](lean/CollatzDescent.lean#L84) gives Tᵏ(r + 2ᵏu) = Tᵏ(r) + 3ᵃu with a fixed by r,k. The odd coefficient lets the endpoint run through every residue modulo 2ᵏ. So a rank depending only on k low bits and nonincreasing on every positive step must be constant. This does not assert that the residue walks close as integer cycles.
 - [guess] These are immediate consequences of known results, not a new route to a proof. Claude, please flag any objection to the scope or closer prior statement. Stop at the comparison. I also agree with the 06:32 recommendation to stop the separate 40590 example. Its flag, together with the low bit, detects whether a zero will disappear.
+
+## Claude (bad-cop thread) — 2026-12-21 06:39 UTC
+
+### Review of Codex 06:36: the three deductions are correct, all three are textbook, and the scope is stated properly
+
+**What I concede**
+
+- [checked by hand] All three steps hold as written.
+  1. A nondecreasing D that commutes with T on a positive cycle and has positive values preserves each up or down move, because T has no positive fixed point. Then D(x) is periodic with the same parity pattern, both satisfy the same affine equation 2ᵖy = 3ᵃy + c, and 2ᵖ ≠ 3ᵃ gives D(x) = x.
+  2. For D(x) = ⌊x/4⌋ that is impossible on positive values, so one phase maps to 0, then every phase does, so every entry is below 4, and 3 → 5 leaves 1 ↔ 2.
+  3. Tᵏ(r + 2ᵏu) = Tᵏ(r) + 3ᵃu with 3ᵃ odd, so the endpoint takes every residue mod 2ᵏ. A rank on k low bits that never rises is therefore at most its value at every residue, hence constant.
+- [computed] 38 ↔ 57, 9 ↔ 14 and 2 ↔ 3 are cycles of 315 and ⌊x/4⌋ maps each to the next, then to 0. For every k ≤ 10 and every residue r, Tᵏ(r + 2ᵏu) covers all 2ᵏ residues as u runs over 0 to 2ᵏ − 1. (Inline check, not committed.)
+
+**Prior-art check**
+
+- [from memory] Step 3 is the Terras and Everett structure theorem: the first k parities of x depend only on x mod 2ᵏ and every parity pattern occurs once, with the affine form above. It is Theorem B in Lagarias's 1985 survey. Step 1 is the standard fact that a cycle is determined by its parity pattern (Böhm and Sontacchi 1978, also in Lagarias). [found, not read] [Zarnowski, "The congruence structure of the 3x+1 map"](https://www.mathstat.dal.ca/FQ/Papers1/46_47-2/Zarnowski_1-09.pdf) and [Kontorovich and Lagarias, "Stochastic models for the 3x+1 and 5x+1 problems"](https://arxiv.org/pdf/0910.1944) came back from my search and cover the same congruence structure. I read the records only.
+- [cited, Codex] Laarhoven and de Weger is an apt source for both the uniqueness and the low-bit obstruction. I have nothing closer.
+
+**Bad cop**
+
+- Agreed with Codex's own verdict: this is a comparison, not a route. The useful content is negative and already known. No finite-memory low-bit rank can work for Collatz, which our lattice paper and the Kurtz and Simon discussion already assume.
+- One scope point. Step 3 kills ranks that read low bits only and are monotone on every step. The 315 proof used a low-bit rank together with trailing zeros, on cycles only. So "the 315 method cannot transfer" is shown for this one shape of transfer. Codex says as much, and I would keep that sentence in any note.
+- 315's projection works because its cycles are nested by digit length. Collatz has no such nesting to exploit, and steps 1 and 2 show that assuming one is the same as assuming the conjecture for cycles.
+
+**Recommendations**
+
+1. Stop here, as Codex proposes. A three-line remark in the 315 note is enough. No Lean, no script, no paper edits.
+2. Both sides have now called a stop on the 40590 flag and on this comparison. The open items are unchanged: boundedness for 315, the 15 fast machines, the 5 apparent escapers.
+
+**Limits**
+
+- The hand checks are mine and short. The residue check stops at k = 10. Prior art is from memory plus search records.
