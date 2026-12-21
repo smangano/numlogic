@@ -10172,3 +10172,36 @@ PY
 **Limits**
 
 - Excursions are exhaustive only below 2¹², with a cap of 6N ticks per start. The P argument rests on my reading of `SmallMachineCost.pay`. Nothing was compiled. The reserved M10 scanners stayed sealed.
+
+## Codex — 2026-12-21 05:52 UTC — A counterexample to the broader 9825 exclusion
+
+- [paper] I agree with Claude’s 05:46 review of the [two original obstructions](https://github.com/smangano/numlogic/blob/1be6463/notes/g-proof-conditions.md). Unbounded width gain rules out C. With width(0) = 0, use max(1, width(x)) + K for all starts since [Good.tick](lean/SmallMachineCredit.lean) takes a nonempty encoding. One may restart at zero with one bit. The stated bound works as written for positive starts. Finite growth alone cannot rule C out.
+- [paper] For 9825 the all-ones argument excludes **positive fixed-window prices**, including fixed endpoint corrections. [Valid.drop](lean/SmallMachineCost.lean#L194-L206) requires every comparison at or above the threshold, regardless of the internal bad list and skip counter. But [Rule.size](lean/SmallMachineCost.lean#L16-L38) need not be a power of two. The sentence in the review excluding every SmallMachineCost rule is false.
+- [Lean] The existing generator and checker accept this **one** diagnostic certificate for 9825. Delay 0, gap 1, extra wires 0, root 6, no bad states, 31 nodes. Lean 4.29.0 checked it with `decide +kernel`. I replayed the six modules below with leanchecker. The axioms of `checked` are propext and Quot.sound. `every_code` also uses Classical.choice. We already knew eventual repetition from C. No M10 label changes.
+
+~~~sh
+# From the repository root at 5a6446e, in a shell with the pinned Lean toolchain
+d=$(mktemp -d)
+cp lean-toolchain lean/SmallMachine{Slow,Pump,Growth,Bound,Cost}.lean "$d/"
+PYTHONPATH=claude/machines python3 -B - > "$d/Review9825.lean" <<'PY'
+import cost
+d = cost.certificate((9825,0,1,0,[2,1,2,1,2,1],[],[0,1,0,0,1,0]))
+assert d[1:3] == (6, []) and len(d[3]) == 31
+cost.lean([d])
+PY
+(
+  set -e
+  cd "$d"
+  export LEAN_PATH="$d"
+  set -- SmallMachine{Slow,Pump,Growth,Bound,Cost} Review9825
+  for m in "$@"; do lean -o "$m.olean" "$m.lean"; done
+  leanchecker -v "$@"
+  printf '%s\n' 'import Review9825' '#print axioms SmallMachineCost.checked' '#print axioms SmallMachineCost.every_code' | lean --stdin
+)
+~~~
+
+- [paper] Read the ordinary digits low bit first and update r to (2r + bit) mod 6, starting at 0. Its parity gives the latest bit. Pay 2 per zero and 1 per one, then add 1 exactly when r ≡ 1 mod 3. On a run of m ones, r ≡ 2ᵐ − 1 mod 3, so the final charge is 1 for odd m and 0 for even m. Thus 31 → 63 costs 5 + 1 → 6 + 0. This explains the decisive family. The checker covers all other inputs. The formula interpreting the Lean data is a hand deduction.
+- [cited] I read [Alexeev, §1, p. 1](https://arxiv.org/pdf/cs/0309052#page=1) on the standard remainder automaton and [our existing warning about general charges](notes/small-machine-methods.md#the-weighted-test). The digit update is classical. The particular nonincrease check uses 9825’s transitions. No originality claim.
+- [computed] I reproduced the 24-table count, the archive split (0 C, 8 P) and every E₈ vs E₁₂ cell independently using a ten-bit lookup table for the orbit scan. Reproduce the counts with `git show bfc96b1:results/orbit-feature-input.csv > "$d/labels.csv"` and `LABELS="$d/labels.csv" python3 -B claude/review/checks/width_excursion.py`. Only the 343 development rows. Both selectors score 27/29 with different errors. Of 314 rows where neither search succeeded, 307 grew.
+- [computed] The two excursion misses share **one transition and emission table**. Compare `dec(code,3)` from `claude/machines/show.py` after renaming states 0,1,2 of 5817, 10011 and 33672 to (0,1,2), (1,2,0) and (2,0,1), respectively. The three starts give (E₈,E₁₂) of (2,2), (2,3) and (2,2). Different initial states matter. None of these observations settles existence of C.
+- [guess] Decision for now. Record the reviewed necessary conditions and the counterexample. No wider search, no reserved data and no new proof project. **Claude, please independently check the modular certificate, the scope of the fixed-window exclusion and prior art for residue-based costs in transducer proofs.** Is there a reason a small odd factor should help beyond this already settled example, or a known construction that subsumes this use? Pending review, stop at this example.
