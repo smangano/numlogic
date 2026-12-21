@@ -1,0 +1,5842 @@
+{
+  "seeds": [
+    20000,
+    20001,
+    20002,
+    20003,
+    20004,
+    20005,
+    20006,
+    20007,
+    20008,
+    20009,
+    20010,
+    20011
+  ],
+  "scores": {
+    "original": {
+      "standard/all/1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9566730000000234,
+        "fixes": [],
+        "regressions": [
+          1674,
+          33147,
+          44252
+        ]
+      },
+      "standard/all/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9276080000000348,
+        "fixes": [],
+        "regressions": [
+          1674,
+          33147,
+          44252
+        ]
+      },
+      "standard/all/5": {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9765480000000224,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      "standard/exclusive/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9700700000000282,
+        "fixes": [],
+        "regressions": [
+          33147,
+          44252
+        ]
+      },
+      "standard/exclusive/3": {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9765480000000224,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      "standard/exclusive/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.942598000000018,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          33147
+        ]
+      },
+      "standard/family/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9700700000000282,
+        "fixes": [],
+        "regressions": [
+          33147,
+          44252
+        ]
+      },
+      "standard/family/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246
+        ]
+      },
+      "standard/family/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9313520000000182,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495,
+          33147
+        ]
+      },
+      "balanced/all/1": {
+        "first_hits": 21,
+        "family_accuracy": 0.688888888888889,
+        "saved_cpu": 0.8856160000000131,
+        "fixes": [],
+        "regressions": [
+          1674,
+          12798,
+          24495,
+          24945,
+          28941,
+          33147
+        ]
+      },
+      "balanced/all/3": {
+        "first_hits": 20,
+        "family_accuracy": 0.6222222222222223,
+        "saved_cpu": 0.8743700000000132,
+        "fixes": [],
+        "regressions": [
+          1674,
+          12798,
+          14246,
+          24495,
+          24945,
+          28941,
+          33147
+        ]
+      },
+      "balanced/all/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      "balanced/exclusive/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9661580000000214,
+        "fixes": [],
+        "regressions": [
+          1674,
+          33147
+        ]
+      },
+      "balanced/exclusive/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246,
+          24495
+        ]
+      },
+      "balanced/exclusive/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9313520000000182,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495,
+          33147
+        ]
+      },
+      "balanced/family/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9661580000000214,
+        "fixes": [],
+        "regressions": [
+          1674,
+          33147
+        ]
+      },
+      "balanced/family/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246,
+          24495
+        ]
+      },
+      "balanced/family/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9313520000000182,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495,
+          33147
+        ]
+      },
+      "argosmart/all/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [],
+        "regressions": [
+          33147
+        ]
+      },
+      "argosmart/all/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9297590000000397,
+        "fixes": [],
+        "regressions": [
+          14246,
+          33147,
+          44252
+        ]
+      },
+      "argosmart/all/5": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [],
+        "regressions": [
+          33147
+        ]
+      },
+      "argosmart/exclusive/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [],
+        "regressions": [
+          33147
+        ]
+      },
+      "argosmart/exclusive/3": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      "argosmart/exclusive/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9313520000000182,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495,
+          33147
+        ]
+      },
+      "argosmart/family/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [],
+        "regressions": [
+          33147
+        ]
+      },
+      "argosmart/family/3": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      "argosmart/family/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9313520000000182,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495,
+          33147
+        ]
+      },
+      "nested": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9661580000000214,
+        "fixes": [],
+        "regressions": [
+          1674,
+          33147
+        ]
+      },
+      "GO": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20000": {
+      "standard/all/1": {
+        "first_hits": 19,
+        "family_accuracy": 0.5999999999999999,
+        "saved_cpu": 0.8767690000000279,
+        "fixes": [],
+        "regressions": [
+          1674,
+          5817,
+          9486,
+          13821,
+          33147,
+          40590,
+          44252
+        ]
+      },
+      "standard/all/3": {
+        "first_hits": 18,
+        "family_accuracy": 0.6222222222222223,
+        "saved_cpu": 0.873910000000027,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          1674,
+          5817,
+          9486,
+          10011,
+          13821,
+          14036,
+          33147,
+          33672,
+          40590
+        ]
+      },
+      "standard/all/5": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9663520000000219,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          1674,
+          14036
+        ]
+      },
+      "standard/exclusive/1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9391480000000421,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          5817,
+          33147,
+          44252
+        ]
+      },
+      "standard/exclusive/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "standard/exclusive/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "standard/family/1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9391480000000421,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          5817,
+          33147,
+          44252
+        ]
+      },
+      "standard/family/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9500300000000195,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246,
+          24495
+        ]
+      },
+      "standard/family/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6222222222222223,
+        "saved_cpu": 0.9029980000000322,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          1674,
+          14246,
+          24495,
+          33147,
+          44252
+        ]
+      },
+      "balanced/all/1": {
+        "first_hits": 14,
+        "family_accuracy": 0.48888888888888893,
+        "saved_cpu": 0.7945890000000198,
+        "fixes": [],
+        "regressions": [
+          1674,
+          5817,
+          9486,
+          12798,
+          13821,
+          24495,
+          24945,
+          25797,
+          28941,
+          33147,
+          40590,
+          44252
+        ]
+      },
+      "balanced/all/3": {
+        "first_hits": 15,
+        "family_accuracy": 0.5555555555555556,
+        "saved_cpu": 0.8239440000000045,
+        "fixes": [],
+        "regressions": [
+          1674,
+          9486,
+          12798,
+          13821,
+          14036,
+          14246,
+          24495,
+          24945,
+          25797,
+          28941,
+          40590
+        ]
+      },
+      "balanced/all/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      "balanced/exclusive/1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9391480000000421,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          5817,
+          33147,
+          44252
+        ]
+      },
+      "balanced/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495
+        ]
+      },
+      "balanced/exclusive/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495
+        ]
+      },
+      "balanced/family/1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9391480000000421,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          5817,
+          33147,
+          44252
+        ]
+      },
+      "balanced/family/3": {
+        "first_hits": 19,
+        "family_accuracy": 0.6444444444444445,
+        "saved_cpu": 0.9013180000000105,
+        "fixes": [],
+        "regressions": [
+          1674,
+          9486,
+          13821,
+          14246,
+          24495,
+          25797,
+          40590
+        ]
+      },
+      "balanced/family/5": {
+        "first_hits": 17,
+        "family_accuracy": 0.5111111111111112,
+        "saved_cpu": 0.852378000000023,
+        "fixes": [],
+        "regressions": [
+          1674,
+          9486,
+          13821,
+          14246,
+          24495,
+          25797,
+          33147,
+          40590,
+          44252
+        ]
+      },
+      "argosmart/all/1": {
+        "first_hits": 23,
+        "family_accuracy": 0.688888888888889,
+        "saved_cpu": 0.9374590000000396,
+        "fixes": [],
+        "regressions": [
+          25797,
+          33147,
+          44252
+        ]
+      },
+      "argosmart/all/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9394380000000382,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          14036,
+          14246
+        ]
+      },
+      "argosmart/all/5": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222222,
+        "saved_cpu": 0.9663850000000238,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          14036,
+          24495
+        ]
+      },
+      "argosmart/exclusive/1": {
+        "first_hits": 23,
+        "family_accuracy": 0.688888888888889,
+        "saved_cpu": 0.9374590000000396,
+        "fixes": [],
+        "regressions": [
+          25797,
+          33147,
+          44252
+        ]
+      },
+      "argosmart/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495
+        ]
+      },
+      "argosmart/exclusive/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      "argosmart/family/1": {
+        "first_hits": 23,
+        "family_accuracy": 0.688888888888889,
+        "saved_cpu": 0.9374590000000396,
+        "fixes": [],
+        "regressions": [
+          25797,
+          33147,
+          44252
+        ]
+      },
+      "argosmart/family/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          1674,
+          14246
+        ]
+      },
+      "argosmart/family/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9558170000000246,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          1674,
+          14246,
+          44252
+        ]
+      },
+      "nested": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [
+          14253
+        ],
+        "regressions": [
+          1674,
+          14246,
+          24495
+        ]
+      },
+      "GO": {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9880370000000269,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20001": {
+      "standard/all/1": {
+        "first_hits": 19,
+        "family_accuracy": 0.6444444444444445,
+        "saved_cpu": 0.8927600000000098,
+        "fixes": [],
+        "regressions": [
+          9486,
+          13821,
+          14253,
+          40590
+        ]
+      },
+      "standard/all/3": {
+        "first_hits": 19,
+        "family_accuracy": 0.6,
+        "saved_cpu": 0.8561180000000235,
+        "fixes": [],
+        "regressions": [
+          9486,
+          13821,
+          40590,
+          44252
+        ]
+      },
+      "standard/all/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          44252
+        ]
+      },
+      "standard/exclusive/1": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9313520000000182,
+        "fixes": [],
+        "regressions": [
+          33147
+        ]
+      },
+      "standard/exclusive/3": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          44252
+        ]
+      },
+      "standard/exclusive/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          44252
+        ]
+      },
+      "standard/family/1": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9313520000000182,
+        "fixes": [],
+        "regressions": [
+          33147
+        ]
+      },
+      "standard/family/3": {
+        "first_hits": 21,
+        "family_accuracy": 0.6444444444444445,
+        "saved_cpu": 0.9012840000000324,
+        "fixes": [],
+        "regressions": [
+          14253,
+          44252
+        ]
+      },
+      "standard/family/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          44252
+        ]
+      },
+      "balanced/all/1": {
+        "first_hits": 15,
+        "family_accuracy": 0.5555555555555556,
+        "saved_cpu": 0.8239440000000045,
+        "fixes": [],
+        "regressions": [
+          9486,
+          12798,
+          13821,
+          14253,
+          24945,
+          25797,
+          28941,
+          40590
+        ]
+      },
+      "balanced/all/3": {
+        "first_hits": 14,
+        "family_accuracy": 0.48888888888888893,
+        "saved_cpu": 0.7853940000000179,
+        "fixes": [],
+        "regressions": [
+          9486,
+          12798,
+          13821,
+          14253,
+          24945,
+          25797,
+          28941,
+          40590,
+          44252
+        ]
+      },
+      "balanced/all/5": {
+        "first_hits": 21,
+        "family_accuracy": 0.6444444444444445,
+        "saved_cpu": 0.9012840000000324,
+        "fixes": [],
+        "regressions": [
+          14253,
+          44252
+        ]
+      },
+      "balanced/exclusive/1": {
+        "first_hits": 21,
+        "family_accuracy": 0.6444444444444445,
+        "saved_cpu": 0.9294440000000179,
+        "fixes": [],
+        "regressions": [
+          14253,
+          33147
+        ]
+      },
+      "balanced/exclusive/3": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          44252
+        ]
+      },
+      "balanced/exclusive/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          44252
+        ]
+      },
+      "balanced/family/1": {
+        "first_hits": 21,
+        "family_accuracy": 0.6444444444444445,
+        "saved_cpu": 0.9294440000000179,
+        "fixes": [],
+        "regressions": [
+          14253,
+          33147
+        ]
+      },
+      "balanced/family/3": {
+        "first_hits": 17,
+        "family_accuracy": 0.5555555555555556,
+        "saved_cpu": 0.8525720000000234,
+        "fixes": [],
+        "regressions": [
+          9486,
+          13821,
+          14253,
+          25797,
+          40590,
+          44252
+        ]
+      },
+      "balanced/family/5": {
+        "first_hits": 17,
+        "family_accuracy": 0.5555555555555556,
+        "saved_cpu": 0.8525720000000234,
+        "fixes": [],
+        "regressions": [
+          9486,
+          13821,
+          14253,
+          25797,
+          40590,
+          44252
+        ]
+      },
+      "argosmart/all/1": {
+        "first_hits": 21,
+        "family_accuracy": 0.6888888888888889,
+        "saved_cpu": 0.9381960000000191,
+        "fixes": [],
+        "regressions": [
+          14253,
+          25797
+        ]
+      },
+      "argosmart/all/3": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          44252
+        ]
+      },
+      "argosmart/all/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          44252
+        ]
+      },
+      "argosmart/exclusive/1": {
+        "first_hits": 20,
+        "family_accuracy": 0.6222222222222221,
+        "saved_cpu": 0.9278060000000181,
+        "fixes": [],
+        "regressions": [
+          14253,
+          25797,
+          33147
+        ]
+      },
+      "argosmart/exclusive/3": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          44252
+        ]
+      },
+      "argosmart/exclusive/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          44252
+        ]
+      },
+      "argosmart/family/1": {
+        "first_hits": 20,
+        "family_accuracy": 0.6222222222222221,
+        "saved_cpu": 0.9278060000000181,
+        "fixes": [],
+        "regressions": [
+          14253,
+          25797,
+          33147
+        ]
+      },
+      "argosmart/family/3": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          44252
+        ]
+      },
+      "argosmart/family/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          44252
+        ]
+      },
+      "nested": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          44252
+        ]
+      },
+      "GO": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20002": {
+      "standard/all/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9746910000000248,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          5817
+        ]
+      },
+      "standard/all/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9278020000000353,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          44252
+        ]
+      },
+      "standard/all/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036
+        ]
+      },
+      "standard/exclusive/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9776980000000286,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          33147
+        ]
+      },
+      "standard/exclusive/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "standard/exclusive/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "standard/family/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9776980000000286,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          33147
+        ]
+      },
+      "standard/family/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      "standard/family/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [],
+        "regressions": [
+          1674,
+          24495
+        ]
+      },
+      "balanced/all/1": {
+        "first_hits": 21,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.8941490000000165,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          5817,
+          12798,
+          24495,
+          24945,
+          28941
+        ]
+      },
+      "balanced/all/3": {
+        "first_hits": 20,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.8745640000000137,
+        "fixes": [],
+        "regressions": [
+          1674,
+          12798,
+          14036,
+          24495,
+          24945,
+          28941
+        ]
+      },
+      "balanced/all/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "balanced/exclusive/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9776980000000286,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          33147
+        ]
+      },
+      "balanced/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "balanced/exclusive/5": {
+        "first_hits": 20,
+        "family_accuracy": 0.6666666666666666,
+        "saved_cpu": 0.9363400000000155,
+        "fixes": [],
+        "regressions": [
+          1674,
+          9486,
+          14036,
+          14253,
+          24495,
+          25797
+        ]
+      },
+      "balanced/family/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9776980000000286,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          33147
+        ]
+      },
+      "balanced/family/3": {
+        "first_hits": 21,
+        "family_accuracy": 0.6888888888888889,
+        "saved_cpu": 0.946536000000016,
+        "fixes": [],
+        "regressions": [
+          1674,
+          9486,
+          14253,
+          24495,
+          25797
+        ]
+      },
+      "balanced/family/5": {
+        "first_hits": 21,
+        "family_accuracy": 0.688888888888889,
+        "saved_cpu": 0.9048120000000139,
+        "fixes": [],
+        "regressions": [
+          1674,
+          13821,
+          14253,
+          24495,
+          40590
+        ]
+      },
+      "argosmart/all/1": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      "argosmart/all/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9299530000000402,
+        "fixes": [],
+        "regressions": [
+          14036,
+          44252
+        ]
+      },
+      "argosmart/all/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555555,
+        "saved_cpu": 0.9551390000000239,
+        "fixes": [],
+        "regressions": [
+          14036,
+          24495
+        ]
+      },
+      "argosmart/exclusive/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      },
+      "argosmart/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "argosmart/exclusive/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036
+        ]
+      },
+      "argosmart/family/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      },
+      "argosmart/family/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      "argosmart/family/5": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      "nested": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      "GO": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20003": {
+      "standard/all/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9746910000000248,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          5817
+        ]
+      },
+      "standard/all/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9663520000000219,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036
+        ]
+      },
+      "standard/all/5": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9663520000000219,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036
+        ]
+      },
+      "standard/exclusive/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9776980000000286,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          33147
+        ]
+      },
+      "standard/exclusive/3": {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9765480000000224,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674
+        ]
+      },
+      "standard/exclusive/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "standard/family/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9776980000000286,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          33147
+        ]
+      },
+      "standard/family/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      "standard/family/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.688888888888889,
+        "saved_cpu": 0.9133880000000332,
+        "fixes": [],
+        "regressions": [
+          1674,
+          24495,
+          44252
+        ]
+      },
+      "balanced/all/1": {
+        "first_hits": 21,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.8941490000000165,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          5817,
+          12798,
+          24495,
+          24945,
+          28941
+        ]
+      },
+      "balanced/all/3": {
+        "first_hits": 20,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.8745640000000137,
+        "fixes": [],
+        "regressions": [
+          1674,
+          12798,
+          14036,
+          24495,
+          24945,
+          28941
+        ]
+      },
+      "balanced/all/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "balanced/exclusive/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9776980000000286,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          33147
+        ]
+      },
+      "balanced/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "balanced/exclusive/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "balanced/family/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9776980000000286,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          33147
+        ]
+      },
+      "balanced/family/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [],
+        "regressions": [
+          1674,
+          24495
+        ]
+      },
+      "balanced/family/5": {
+        "first_hits": 20,
+        "family_accuracy": 0.6222222222222221,
+        "saved_cpu": 0.9079860000000295,
+        "fixes": [],
+        "regressions": [
+          1674,
+          9486,
+          14253,
+          24495,
+          25797,
+          44252
+        ]
+      },
+      "argosmart/all/1": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      "argosmart/all/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9685030000000268,
+        "fixes": [],
+        "regressions": [
+          14036
+        ]
+      },
+      "argosmart/all/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555555,
+        "saved_cpu": 0.9551390000000239,
+        "fixes": [],
+        "regressions": [
+          14036,
+          24495
+        ]
+      },
+      "argosmart/exclusive/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      },
+      "argosmart/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "argosmart/exclusive/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036
+        ]
+      },
+      "argosmart/family/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      },
+      "argosmart/family/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      "argosmart/family/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.926752000000036,
+        "fixes": [],
+        "regressions": [
+          1674,
+          44252
+        ]
+      },
+      "nested": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9663520000000219,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036
+        ]
+      },
+      "GO": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20004": {
+      "standard/all/1": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9621550000000276,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          33147
+        ]
+      },
+      "standard/all/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.688888888888889,
+        "saved_cpu": 0.9174120000000343,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          33147,
+          44252
+        ]
+      },
+      "standard/all/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036
+        ]
+      },
+      "standard/exclusive/1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9755520000000324,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          10011,
+          33147
+        ]
+      },
+      "standard/exclusive/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "standard/exclusive/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "standard/family/1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9755520000000324,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          10011,
+          33147
+        ]
+      },
+      "standard/family/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [],
+        "regressions": [
+          1674,
+          24495
+        ]
+      },
+      "standard/family/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.688888888888889,
+        "saved_cpu": 0.9415480000000187,
+        "fixes": [],
+        "regressions": [
+          1674,
+          24495,
+          33147
+        ]
+      },
+      "balanced/all/1": {
+        "first_hits": 19,
+        "family_accuracy": 0.6444444444444445,
+        "saved_cpu": 0.8816130000000193,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          12798,
+          24495,
+          24945,
+          28941,
+          33147
+        ]
+      },
+      "balanced/all/3": {
+        "first_hits": 19,
+        "family_accuracy": 0.6,
+        "saved_cpu": 0.8641740000000127,
+        "fixes": [],
+        "regressions": [
+          1674,
+          12798,
+          14036,
+          24495,
+          24945,
+          28941,
+          33147
+        ]
+      },
+      "balanced/all/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "balanced/exclusive/1": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9621550000000276,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          33147
+        ]
+      },
+      "balanced/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "balanced/exclusive/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "balanced/family/1": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9621550000000276,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          33147
+        ]
+      },
+      "balanced/family/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [],
+        "regressions": [
+          1674,
+          24495
+        ]
+      },
+      "balanced/family/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.688888888888889,
+        "saved_cpu": 0.9415480000000187,
+        "fixes": [],
+        "regressions": [
+          1674,
+          24495,
+          33147
+        ]
+      },
+      "argosmart/all/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      },
+      "argosmart/all/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.6444444444444446,
+        "saved_cpu": 0.9195630000000392,
+        "fixes": [],
+        "regressions": [
+          14036,
+          33147,
+          44252
+        ]
+      },
+      "argosmart/all/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555555,
+        "saved_cpu": 0.9551390000000239,
+        "fixes": [],
+        "regressions": [
+          14036,
+          24495
+        ]
+      },
+      "argosmart/exclusive/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      },
+      "argosmart/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "argosmart/exclusive/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036
+        ]
+      },
+      "argosmart/family/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      },
+      "argosmart/family/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      "argosmart/family/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9549120000000215,
+        "fixes": [],
+        "regressions": [
+          1674,
+          33147
+        ]
+      },
+      "nested": {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9401490000000408,
+        "fixes": [],
+        "regressions": [
+          44252
+        ]
+      },
+      "GO": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20005": {
+      "standard/all/1": {
+        "first_hits": 23,
+        "family_accuracy": 0.688888888888889,
+        "saved_cpu": 0.9257510000000373,
+        "fixes": [],
+        "regressions": [
+          1674,
+          5817,
+          33147,
+          44252
+        ]
+      },
+      "standard/all/3": {
+        "first_hits": 19,
+        "family_accuracy": 0.5555555555555556,
+        "saved_cpu": 0.9096740000000274,
+        "fixes": [],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          14036,
+          33147,
+          33672,
+          41337,
+          44252
+        ]
+      },
+      "standard/all/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.688888888888889,
+        "saved_cpu": 0.9174120000000343,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          33147,
+          44252
+        ]
+      },
+      "standard/exclusive/1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9391480000000421,
+        "fixes": [],
+        "regressions": [
+          5817,
+          33147,
+          44252
+        ]
+      },
+      "standard/exclusive/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "standard/exclusive/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "standard/family/1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9391480000000421,
+        "fixes": [],
+        "regressions": [
+          5817,
+          33147,
+          44252
+        ]
+      },
+      "standard/family/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246
+        ]
+      },
+      "standard/family/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6222222222222223,
+        "saved_cpu": 0.9029980000000322,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246,
+          24495,
+          33147,
+          44252
+        ]
+      },
+      "balanced/all/1": {
+        "first_hits": 19,
+        "family_accuracy": 0.6,
+        "saved_cpu": 0.845209000000029,
+        "fixes": [],
+        "regressions": [
+          1674,
+          5817,
+          12798,
+          24495,
+          24945,
+          28941,
+          33147,
+          44252
+        ]
+      },
+      "balanced/all/3": {
+        "first_hits": 19,
+        "family_accuracy": 0.6,
+        "saved_cpu": 0.8727390000000028,
+        "fixes": [],
+        "regressions": [
+          1674,
+          12798,
+          14036,
+          14246,
+          24495,
+          24945,
+          28941,
+          41337
+        ]
+      },
+      "balanced/all/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      "balanced/exclusive/1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9391480000000421,
+        "fixes": [],
+        "regressions": [
+          5817,
+          33147,
+          44252
+        ]
+      },
+      "balanced/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495
+        ]
+      },
+      "balanced/exclusive/5": {
+        "first_hits": 19,
+        "family_accuracy": 0.5999999999999999,
+        "saved_cpu": 0.9340040000000123,
+        "fixes": [],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          14036,
+          14246,
+          24495,
+          33672,
+          41337
+        ]
+      },
+      "balanced/family/1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9391480000000421,
+        "fixes": [],
+        "regressions": [
+          5817,
+          33147,
+          44252
+        ]
+      },
+      "balanced/family/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246,
+          24495
+        ]
+      },
+      "balanced/family/5": {
+        "first_hits": 19,
+        "family_accuracy": 0.5555555555555555,
+        "saved_cpu": 0.8975960000000285,
+        "fixes": [],
+        "regressions": [
+          1674,
+          9486,
+          14246,
+          14253,
+          24495,
+          25797,
+          33147,
+          44252
+        ]
+      },
+      "argosmart/all/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9410050000000396,
+        "fixes": [],
+        "regressions": [
+          33147,
+          44252
+        ]
+      },
+      "argosmart/all/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.6444444444444446,
+        "saved_cpu": 0.9195630000000392,
+        "fixes": [],
+        "regressions": [
+          14036,
+          14246,
+          33147,
+          44252
+        ]
+      },
+      "argosmart/all/5": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222222,
+        "saved_cpu": 0.9663850000000238,
+        "fixes": [],
+        "regressions": [
+          14036,
+          24495
+        ]
+      },
+      "argosmart/exclusive/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9410050000000396,
+        "fixes": [],
+        "regressions": [
+          33147,
+          44252
+        ]
+      },
+      "argosmart/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495
+        ]
+      },
+      "argosmart/exclusive/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      "argosmart/family/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9410050000000396,
+        "fixes": [],
+        "regressions": [
+          33147,
+          44252
+        ]
+      },
+      "argosmart/family/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246
+        ]
+      },
+      "argosmart/family/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.6444444444444445,
+        "saved_cpu": 0.916362000000035,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246,
+          33147,
+          44252
+        ]
+      },
+      "nested": {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9410050000000396,
+        "fixes": [],
+        "regressions": [
+          33147,
+          44252
+        ]
+      },
+      "GO": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20006": {
+      "standard/all/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9880880000000296,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817
+        ]
+      },
+      "standard/all/3": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9513950000000406,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          44252
+        ]
+      },
+      "standard/all/5": {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9797490000000266,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          14036
+        ]
+      },
+      "standard/exclusive/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9880880000000296,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817
+        ]
+      },
+      "standard/exclusive/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9663520000000219,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036
+        ]
+      },
+      "standard/exclusive/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9435460000000262,
+        "fixes": [
+          14246,
+          39633
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          33147
+        ]
+      },
+      "standard/family/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9880880000000296,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817
+        ]
+      },
+      "standard/family/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      "standard/family/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "balanced/all/1": {
+        "first_hits": 23,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9209100000000241,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          12798,
+          24945,
+          28941
+        ]
+      },
+      "balanced/all/3": {
+        "first_hits": 22,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9013250000000212,
+        "fixes": [],
+        "regressions": [
+          12798,
+          14036,
+          24945,
+          28941
+        ]
+      },
+      "balanced/all/5": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9685030000000268,
+        "fixes": [],
+        "regressions": [
+          14036
+        ]
+      },
+      "balanced/exclusive/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9746910000000248,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          5817
+        ]
+      },
+      "balanced/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "balanced/exclusive/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9323000000000263,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          33147
+        ]
+      },
+      "balanced/family/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9746910000000248,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          5817
+        ]
+      },
+      "balanced/family/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [],
+        "regressions": [
+          1674,
+          24495
+        ]
+      },
+      "balanced/family/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9398340000000189,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14253,
+          24495
+        ]
+      },
+      "argosmart/all/1": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      "argosmart/all/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9299530000000402,
+        "fixes": [],
+        "regressions": [
+          14036,
+          44252
+        ]
+      },
+      "argosmart/all/5": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      "argosmart/exclusive/1": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      "argosmart/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "argosmart/exclusive/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9323000000000263,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          33147
+        ]
+      },
+      "argosmart/family/1": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      "argosmart/family/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      "argosmart/family/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9426900000000273,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "nested": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9144380000000325,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          44252
+        ]
+      },
+      "GO": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20007": {
+      "standard/all/1": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9621550000000276,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          33147
+        ]
+      },
+      "standard/all/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9540520000000186,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          33147,
+          33672
+        ]
+      },
+      "standard/all/5": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9693590000000256,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          14036,
+          33147
+        ]
+      },
+      "standard/exclusive/1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9755520000000324,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          10011,
+          33147
+        ]
+      },
+      "standard/exclusive/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "standard/exclusive/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.942598000000018,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          33147
+        ]
+      },
+      "standard/family/1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9755520000000324,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          10011,
+          33147
+        ]
+      },
+      "standard/family/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [],
+        "regressions": [
+          1674,
+          24495
+        ]
+      },
+      "standard/family/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9313520000000182,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          33147
+        ]
+      },
+      "balanced/all/1": {
+        "first_hits": 20,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.8837590000000155,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          5817,
+          12798,
+          24495,
+          24945,
+          28941,
+          33147
+        ]
+      },
+      "balanced/all/3": {
+        "first_hits": 19,
+        "family_accuracy": 0.6,
+        "saved_cpu": 0.8641740000000127,
+        "fixes": [],
+        "regressions": [
+          1674,
+          12798,
+          14036,
+          24495,
+          24945,
+          28941,
+          33147
+        ]
+      },
+      "balanced/all/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036
+        ]
+      },
+      "balanced/exclusive/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9776980000000286,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          33147
+        ]
+      },
+      "balanced/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "balanced/exclusive/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9313520000000182,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          33147
+        ]
+      },
+      "balanced/family/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9776980000000286,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          33147
+        ]
+      },
+      "balanced/family/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [],
+        "regressions": [
+          1674,
+          24495
+        ]
+      },
+      "balanced/family/5": {
+        "first_hits": 18,
+        "family_accuracy": 0.5777777777777777,
+        "saved_cpu": 0.8825880000000126,
+        "fixes": [],
+        "regressions": [
+          1674,
+          13821,
+          14036,
+          14253,
+          24495,
+          25797,
+          33147,
+          40590
+        ]
+      },
+      "argosmart/all/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      },
+      "argosmart/all/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.688888888888889,
+        "saved_cpu": 0.9447490000000229,
+        "fixes": [],
+        "regressions": [
+          14036,
+          24495,
+          33147
+        ]
+      },
+      "argosmart/all/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555555,
+        "saved_cpu": 0.9559950000000228,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          14036,
+          24495,
+          33147
+        ]
+      },
+      "argosmart/exclusive/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      },
+      "argosmart/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "argosmart/exclusive/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9313520000000182,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          33147
+        ]
+      },
+      "argosmart/family/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      },
+      "argosmart/family/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      "argosmart/family/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9313520000000182,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          33147
+        ]
+      },
+      "nested": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9693590000000256,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          14036,
+          33147
+        ]
+      },
+      "GO": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20008": {
+      "standard/all/1": {
+        "first_hits": 28,
+        "family_accuracy": 0.9333333333333333,
+        "saved_cpu": 1.0047670000000224,
+        "fixes": [
+          14246,
+          21164
+        ],
+        "regressions": []
+      },
+      "standard/all/3": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      "standard/all/5": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      "standard/exclusive/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      },
+      "standard/exclusive/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9631840000000196,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          24495
+        ]
+      },
+      "standard/exclusive/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9144380000000325,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          44252
+        ]
+      },
+      "standard/family/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      },
+      "standard/family/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [],
+        "regressions": [
+          1674,
+          24495
+        ]
+      },
+      "standard/family/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          44252
+        ]
+      },
+      "balanced/all/1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9227670000000217,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          12798,
+          24945,
+          28941
+        ]
+      },
+      "balanced/all/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9115210000000218,
+        "fixes": [],
+        "regressions": [
+          12798,
+          24945,
+          28941
+        ]
+      },
+      "balanced/all/5": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      "balanced/exclusive/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9661580000000214,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          33147
+        ]
+      },
+      "balanced/exclusive/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [],
+        "regressions": [
+          1674,
+          24495
+        ]
+      },
+      "balanced/exclusive/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          44252
+        ]
+      },
+      "balanced/family/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9661580000000214,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          33147
+        ]
+      },
+      "balanced/family/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [],
+        "regressions": [
+          1674,
+          24495
+        ]
+      },
+      "balanced/family/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9144380000000325,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          44252
+        ]
+      },
+      "argosmart/all/1": {
+        "first_hits": 28,
+        "family_accuracy": 0.9333333333333333,
+        "saved_cpu": 1.0047670000000224,
+        "fixes": [
+          14246,
+          21164
+        ],
+        "regressions": []
+      },
+      "argosmart/all/3": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      "argosmart/all/5": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      "argosmart/exclusive/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      },
+      "argosmart/exclusive/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      "argosmart/exclusive/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          44252
+        ]
+      },
+      "argosmart/family/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      },
+      "argosmart/family/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      "argosmart/family/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          44252
+        ]
+      },
+      "nested": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      "GO": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20009": {
+      "standard/all/1": {
+        "first_hits": 21,
+        "family_accuracy": 0.6444444444444446,
+        "saved_cpu": 0.9216950000000388,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          33147,
+          33672,
+          44252
+        ]
+      },
+      "standard/all/3": {
+        "first_hits": 20,
+        "family_accuracy": 0.6222222222222223,
+        "saved_cpu": 0.9114990000000383,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          14036,
+          33147,
+          33672,
+          44252
+        ]
+      },
+      "standard/all/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9228410000000338,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          10011,
+          14036,
+          33147,
+          33672
+        ]
+      },
+      "standard/exclusive/1": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9350920000000436,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          10011,
+          33147,
+          33672,
+          44252
+        ]
+      },
+      "standard/exclusive/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "standard/exclusive/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "standard/family/1": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9350920000000436,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          10011,
+          33147,
+          33672,
+          44252
+        ]
+      },
+      "standard/family/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [],
+        "regressions": [
+          1674,
+          24495
+        ]
+      },
+      "standard/family/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6222222222222223,
+        "saved_cpu": 0.9029980000000322,
+        "fixes": [],
+        "regressions": [
+          1674,
+          24495,
+          33147,
+          44252
+        ]
+      },
+      "balanced/all/1": {
+        "first_hits": 16,
+        "family_accuracy": 0.5333333333333333,
+        "saved_cpu": 0.8204320000000287,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          12798,
+          24495,
+          24945,
+          25785,
+          28941,
+          33147,
+          33672,
+          44252
+        ]
+      },
+      "balanced/all/3": {
+        "first_hits": 20,
+        "family_accuracy": 0.6666666666666666,
+        "saved_cpu": 0.9358290000000231,
+        "fixes": [],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          14036,
+          24495,
+          33672
+        ]
+      },
+      "balanced/all/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "balanced/exclusive/1": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9350920000000436,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          10011,
+          33147,
+          33672,
+          44252
+        ]
+      },
+      "balanced/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "balanced/exclusive/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "balanced/family/1": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9350920000000436,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          10011,
+          33147,
+          33672,
+          44252
+        ]
+      },
+      "balanced/family/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [],
+        "regressions": [
+          1674,
+          24495
+        ]
+      },
+      "balanced/family/5": {
+        "first_hits": 21,
+        "family_accuracy": 0.6444444444444445,
+        "saved_cpu": 0.910698000000032,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14253,
+          24495,
+          25797,
+          33147,
+          44252
+        ]
+      },
+      "argosmart/all/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9410050000000396,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33147,
+          44252
+        ]
+      },
+      "argosmart/all/3": {
+        "first_hits": 22,
+        "family_accuracy": 0.6222222222222223,
+        "saved_cpu": 0.9177060000000417,
+        "fixes": [],
+        "regressions": [
+          5817,
+          14036,
+          33147,
+          44252
+        ]
+      },
+      "argosmart/all/5": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222222,
+        "saved_cpu": 0.9663850000000238,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          14036,
+          24495
+        ]
+      },
+      "argosmart/exclusive/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9410050000000396,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33147,
+          44252
+        ]
+      },
+      "argosmart/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "argosmart/exclusive/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036
+        ]
+      },
+      "argosmart/family/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9410050000000396,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33147,
+          44252
+        ]
+      },
+      "argosmart/family/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      "argosmart/family/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.6444444444444445,
+        "saved_cpu": 0.916362000000035,
+        "fixes": [],
+        "regressions": [
+          1674,
+          33147,
+          44252
+        ]
+      },
+      "nested": {
+        "first_hits": 21,
+        "family_accuracy": 0.6444444444444445,
+        "saved_cpu": 0.9133560000000358,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          10011,
+          14036,
+          33147,
+          33672,
+          44252
+        ]
+      },
+      "GO": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20010": {
+      "standard/all/1": {
+        "first_hits": 20,
+        "family_accuracy": 0.5777777777777777,
+        "saved_cpu": 0.9398500000000176,
+        "fixes": [
+          1674,
+          14036
+        ],
+        "regressions": [
+          5817,
+          10011,
+          25785,
+          33147,
+          33672,
+          41337
+        ]
+      },
+      "standard/all/3": {
+        "first_hits": 21,
+        "family_accuracy": 0.6444444444444445,
+        "saved_cpu": 0.9522000000000297,
+        "fixes": [
+          1674
+        ],
+        "regressions": [
+          5817,
+          10011,
+          33147,
+          33672
+        ]
+      },
+      "standard/all/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9581130000000257,
+        "fixes": [
+          1674
+        ],
+        "regressions": [
+          33147
+        ]
+      },
+      "standard/exclusive/1": {
+        "first_hits": 19,
+        "family_accuracy": 0.5999999999999999,
+        "saved_cpu": 0.9254390000000221,
+        "fixes": [],
+        "regressions": [
+          5817,
+          10011,
+          24495,
+          33147,
+          33672
+        ]
+      },
+      "standard/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9041400000000408,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          24495,
+          44252
+        ]
+      },
+      "standard/exclusive/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9041400000000408,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          24495,
+          44252
+        ]
+      },
+      "standard/family/1": {
+        "first_hits": 19,
+        "family_accuracy": 0.5999999999999999,
+        "saved_cpu": 0.9254390000000221,
+        "fixes": [],
+        "regressions": [
+          5817,
+          10011,
+          24495,
+          33147,
+          33672
+        ]
+      },
+      "standard/family/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9041400000000408,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          24495,
+          44252
+        ]
+      },
+      "standard/family/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9041400000000408,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          24495,
+          44252
+        ]
+      },
+      "balanced/all/1": {
+        "first_hits": 17,
+        "family_accuracy": 0.5555555555555556,
+        "saved_cpu": 0.8643010000000224,
+        "fixes": [
+          1674
+        ],
+        "regressions": [
+          5817,
+          10011,
+          12798,
+          24945,
+          25785,
+          28941,
+          33147,
+          33672
+        ]
+      },
+      "balanced/all/3": {
+        "first_hits": 17,
+        "family_accuracy": 0.5111111111111112,
+        "saved_cpu": 0.8464720000000376,
+        "fixes": [
+          1674
+        ],
+        "regressions": [
+          5817,
+          10011,
+          12798,
+          24945,
+          28941,
+          33147,
+          33672,
+          44252
+        ]
+      },
+      "balanced/all/5": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9309010000000484,
+        "fixes": [
+          1674,
+          39633
+        ],
+        "regressions": [
+          44252
+        ]
+      },
+      "balanced/exclusive/1": {
+        "first_hits": 19,
+        "family_accuracy": 0.5999999999999999,
+        "saved_cpu": 0.9254390000000221,
+        "fixes": [],
+        "regressions": [
+          5817,
+          10011,
+          24495,
+          33147,
+          33672
+        ]
+      },
+      "balanced/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9041400000000408,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          24495,
+          44252
+        ]
+      },
+      "balanced/exclusive/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9041400000000408,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          24495,
+          44252
+        ]
+      },
+      "balanced/family/1": {
+        "first_hits": 19,
+        "family_accuracy": 0.5999999999999999,
+        "saved_cpu": 0.9254390000000221,
+        "fixes": [],
+        "regressions": [
+          5817,
+          10011,
+          24495,
+          33147,
+          33672
+        ]
+      },
+      "balanced/family/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9041400000000408,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          24495,
+          44252
+        ]
+      },
+      "balanced/family/5": {
+        "first_hits": 20,
+        "family_accuracy": 0.6666666666666666,
+        "saved_cpu": 0.8987380000000371,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          9486,
+          14253,
+          24495,
+          25797,
+          44252
+        ]
+      },
+      "argosmart/all/1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9581130000000257,
+        "fixes": [
+          1674
+        ],
+        "regressions": [
+          33147
+        ]
+      },
+      "argosmart/all/3": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9428920000000254,
+        "fixes": [
+          1674
+        ],
+        "regressions": [
+          5817,
+          24495,
+          33147
+        ]
+      },
+      "argosmart/all/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555555,
+        "saved_cpu": 0.9551390000000239,
+        "fixes": [
+          1674
+        ],
+        "regressions": [
+          24495
+        ]
+      },
+      "argosmart/exclusive/1": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9313520000000182,
+        "fixes": [],
+        "regressions": [
+          24495,
+          33147
+        ]
+      },
+      "argosmart/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9041400000000408,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          24495,
+          44252
+        ]
+      },
+      "argosmart/exclusive/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9041400000000408,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          24495,
+          44252
+        ]
+      },
+      "argosmart/family/1": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9313520000000182,
+        "fixes": [],
+        "regressions": [
+          24495,
+          33147
+        ]
+      },
+      "argosmart/family/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9041400000000408,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          24495,
+          44252
+        ]
+      },
+      "argosmart/family/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9041400000000408,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          24495,
+          44252
+        ]
+      },
+      "nested": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555555,
+        "saved_cpu": 0.9551390000000239,
+        "fixes": [
+          1674
+        ],
+        "regressions": [
+          24495
+        ]
+      },
+      "GO": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "20011": {
+      "standard/all/1": {
+        "first_hits": 21,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9162670000000226,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          1674,
+          5817,
+          9486,
+          13821,
+          14253,
+          33147,
+          40590
+        ]
+      },
+      "standard/all/3": {
+        "first_hits": 21,
+        "family_accuracy": 0.6888888888888889,
+        "saved_cpu": 0.8807280000000262,
+        "fixes": [],
+        "regressions": [
+          1674,
+          9486,
+          13821,
+          14036,
+          40590,
+          44252
+        ]
+      },
+      "standard/all/5": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9663520000000219,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036
+        ]
+      },
+      "standard/exclusive/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9880880000000296,
+        "fixes": [],
+        "regressions": [
+          5817
+        ]
+      },
+      "standard/exclusive/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "standard/exclusive/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9144380000000325,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495,
+          44252
+        ]
+      },
+      "standard/family/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9880880000000296,
+        "fixes": [],
+        "regressions": [
+          5817
+        ]
+      },
+      "standard/family/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495
+        ]
+      },
+      "standard/family/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.8937500000000398,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495,
+          33147,
+          44252
+        ]
+      },
+      "balanced/all/1": {
+        "first_hits": 16,
+        "family_accuracy": 0.6222222222222223,
+        "saved_cpu": 0.8340870000000145,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          1674,
+          5817,
+          9486,
+          12798,
+          13821,
+          14253,
+          24495,
+          24945,
+          25797,
+          28941,
+          33147,
+          40590
+        ]
+      },
+      "balanced/all/3": {
+        "first_hits": 15,
+        "family_accuracy": 0.5555555555555556,
+        "saved_cpu": 0.8239440000000045,
+        "fixes": [],
+        "regressions": [
+          1674,
+          9486,
+          12798,
+          13821,
+          14036,
+          14246,
+          14253,
+          24495,
+          24945,
+          25797,
+          28941,
+          40590
+        ]
+      },
+      "balanced/all/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495,
+          44252
+        ]
+      },
+      "balanced/exclusive/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9746910000000248,
+        "fixes": [],
+        "regressions": [
+          1674,
+          5817
+        ]
+      },
+      "balanced/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495
+        ]
+      },
+      "balanced/exclusive/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495,
+          44252
+        ]
+      },
+      "balanced/family/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9746910000000248,
+        "fixes": [],
+        "regressions": [
+          1674,
+          5817
+        ]
+      },
+      "balanced/family/3": {
+        "first_hits": 18,
+        "family_accuracy": 0.6222222222222221,
+        "saved_cpu": 0.89112200000001,
+        "fixes": [],
+        "regressions": [
+          1674,
+          9486,
+          13821,
+          14036,
+          14246,
+          14253,
+          24495,
+          25797,
+          40590
+        ]
+      },
+      "balanced/family/5": {
+        "first_hits": 20,
+        "family_accuracy": 0.6222222222222221,
+        "saved_cpu": 0.8902040000000397,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          14253,
+          24495,
+          25797,
+          33147,
+          44252
+        ]
+      },
+      "argosmart/all/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9769570000000343,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          14253,
+          25797,
+          33147
+        ]
+      },
+      "argosmart/all/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9299530000000402,
+        "fixes": [],
+        "regressions": [
+          14036,
+          14246,
+          44252
+        ]
+      },
+      "argosmart/all/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555555,
+        "saved_cpu": 0.9260740000000354,
+        "fixes": [],
+        "regressions": [
+          14036,
+          14246,
+          24495
+        ]
+      },
+      "argosmart/exclusive/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9863990000000271,
+        "fixes": [],
+        "regressions": [
+          14253,
+          25797
+        ]
+      },
+      "argosmart/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495
+        ]
+      },
+      "argosmart/exclusive/5": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495,
+          44252
+        ]
+      },
+      "argosmart/family/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9863990000000271,
+        "fixes": [],
+        "regressions": [
+          14253,
+          25797
+        ]
+      },
+      "argosmart/family/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246
+        ]
+      },
+      "argosmart/family/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9041400000000408,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495,
+          44252
+        ]
+      },
+      "nested": {
+        "first_hits": 22,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.9031920000000326,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246,
+          24495,
+          44252
+        ]
+      },
+      "GO": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    },
+    "LOFO": {
+      "standard/all/1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.972866000000014,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          5817,
+          41337
+        ]
+      },
+      "standard/all/3": {
+        "first_hits": 21,
+        "family_accuracy": 0.688888888888889,
+        "saved_cpu": 0.9218890000000393,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          5817,
+          10011,
+          14036,
+          33672,
+          44252
+        ]
+      },
+      "standard/all/5": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9663520000000219,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036
+        ]
+      },
+      "standard/exclusive/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9776980000000286,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          33147
+        ]
+      },
+      "standard/exclusive/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "standard/exclusive/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "standard/family/1": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9776980000000286,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          5817,
+          33147
+        ]
+      },
+      "standard/family/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [],
+        "regressions": [
+          1674,
+          24495
+        ]
+      },
+      "standard/family/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [],
+        "regressions": [
+          1674,
+          24495
+        ]
+      },
+      "balanced/all/1": {
+        "first_hits": 21,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.8941490000000165,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          5817,
+          12798,
+          24495,
+          24945,
+          28941
+        ]
+      },
+      "balanced/all/3": {
+        "first_hits": 20,
+        "family_accuracy": 0.6666666666666667,
+        "saved_cpu": 0.8745640000000137,
+        "fixes": [],
+        "regressions": [
+          1674,
+          12798,
+          14036,
+          24495,
+          24945,
+          28941
+        ]
+      },
+      "balanced/all/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "balanced/exclusive/1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9643010000000238,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          5817,
+          33147
+        ]
+      },
+      "balanced/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "balanced/exclusive/5": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "balanced/family/1": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9643010000000238,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          5817,
+          33147
+        ]
+      },
+      "balanced/family/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [],
+        "regressions": [
+          1674,
+          24495
+        ]
+      },
+      "balanced/family/5": {
+        "first_hits": 19,
+        "family_accuracy": 0.6444444444444445,
+        "saved_cpu": 0.9013180000000105,
+        "fixes": [],
+        "regressions": [
+          1674,
+          9486,
+          13821,
+          14253,
+          24495,
+          25797,
+          40590
+        ]
+      },
+      "argosmart/all/1": {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      "argosmart/all/3": {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9299530000000402,
+        "fixes": [],
+        "regressions": [
+          14036,
+          44252
+        ]
+      },
+      "argosmart/all/5": {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222222,
+        "saved_cpu": 0.9663850000000238,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          14036,
+          24495
+        ]
+      },
+      "argosmart/exclusive/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      },
+      "argosmart/exclusive/3": {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333333,
+        "saved_cpu": 0.9417420000000192,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      "argosmart/exclusive/5": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036
+        ]
+      },
+      "argosmart/family/1": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      },
+      "argosmart/family/3": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      "argosmart/family/5": {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      "nested": {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.924634000000033,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674,
+          24495,
+          44252
+        ]
+      },
+      "GO": {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      }
+    }
+  },
+  "nested_choices": {
+    "original": [
+      [
+        "standard",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ]
+    ],
+    "20000": [
+      [
+        "standard",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "balanced",
+        "family",
+        3
+      ],
+      [
+        "argosmart",
+        "exclusive",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ]
+    ],
+    "20001": [
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "standard",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "standard",
+        "all",
+        1
+      ],
+      [
+        "standard",
+        "all",
+        5
+      ]
+    ],
+    "20002": [
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "standard",
+        "exclusive",
+        1
+      ],
+      [
+        "standard",
+        "all",
+        1
+      ]
+    ],
+    "20003": [
+      [
+        "standard",
+        "all",
+        3
+      ],
+      [
+        "standard",
+        "all",
+        1
+      ],
+      [
+        "standard",
+        "all",
+        5
+      ],
+      [
+        "standard",
+        "all",
+        5
+      ],
+      [
+        "standard",
+        "family",
+        3
+      ]
+    ],
+    "20004": [
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        3
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "standard",
+        "family",
+        5
+      ]
+    ],
+    "20005": [
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "standard",
+        "exclusive",
+        1
+      ],
+      [
+        "balanced",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        3
+      ]
+    ],
+    "20006": [
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "standard",
+        "all",
+        1
+      ],
+      [
+        "standard",
+        "all",
+        3
+      ],
+      [
+        "standard",
+        "family",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ]
+    ],
+    "20007": [
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "exclusive",
+        3
+      ],
+      [
+        "standard",
+        "all",
+        5
+      ],
+      [
+        "standard",
+        "exclusive",
+        3
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ]
+    ],
+    "20008": [
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "standard",
+        "all",
+        5
+      ],
+      [
+        "standard",
+        "exclusive",
+        5
+      ],
+      [
+        "standard",
+        "all",
+        3
+      ],
+      [
+        "standard",
+        "all",
+        1
+      ]
+    ],
+    "20009": [
+      [
+        "standard",
+        "all",
+        5
+      ],
+      [
+        "standard",
+        "all",
+        5
+      ],
+      [
+        "standard",
+        "all",
+        5
+      ],
+      [
+        "standard",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ]
+    ],
+    "20010": [
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "standard",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "standard",
+        "all",
+        5
+      ]
+    ],
+    "20011": [
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "balanced",
+        "family",
+        5
+      ]
+    ],
+    "LOFO": [
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "standard",
+        "all",
+        3
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "balanced",
+        "family",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        5
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ],
+      [
+        "argosmart",
+        "all",
+        1
+      ]
+    ]
+  }
+}
