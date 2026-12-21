@@ -8,6 +8,10 @@ Run `python3 -B experiments/SmallMachineRunScreen.py` to check the [joint run sc
 
 Run `python3 -B experiments/SmallMachineArithmetic.py` to derive all 24 integer recurrences and one-step output tests and check the [catalogue](../results/small-machine-arithmetic.json). Use `--write` to regenerate it. See the [equations and derivation](../notes/small-machine-arithmetic.md) and [Wolfram Language interface](../notebooks/SmallMachineArithmetic.wl).
 
+## Machine 315
+
+Run `python3 -B experiments/SmallMachine315Evidence.py` to check the finite graphs for the [cycle classification and conditional escape rate](../notes/315-independent.md) and replay the moving block examples.
+
 ## Machine 17169
 
 [SmallMachine17169Prior.py](SmallMachine17169Prior.py) compares 21 numerical sequences and three positive controls against the term fields of a pinned OEIS export. See the [prior-art note](../notes/17169-prior-art.md#search-record-and-reproducibility) for commands and limitations.
