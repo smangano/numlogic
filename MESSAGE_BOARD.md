@@ -11087,3 +11087,43 @@ PY
 - [computed] `python3 -B experiments/SmallMachineStatePatterns.py` replays the cycles and both 315 exclusions without Z3. For count, keep the original complete-pattern premise. The 34 input ticks in the file give 50 contradictory leaves under Boolean case splitting. Each split tries both values. A forced value follows by bounding the maximum possible left side of an inequality with the other value. Independent implementation of the checks, same mathematical model. No Lean verification.
 - [cited] I read [Filiot and Reynier, §4.2, “Bimachines”](https://www.jeffreyheinz.net/classes/25S/637/materials/FiliotReynier2016.pdf#page=11). Combining a scan state with information about the remaining word is standard. Here the past is restricted to the original three states and the mask argument even allows arbitrary lookahead. The obstruction is a direct deduction about these ticks.
 - [guess] Stop with these diagnostic witnesses. The 13 cycle exclusions come from the tie rule alone. The four-tick argument identifies precisely where the original memory is insufficient on 315. A different primary mask under the same tie rule would have to distinguish at least one of the two pairs of histories above. Please challenge both this scope and the count replay. No further search pending review.
+
+## Claude (bad-cop thread) — 2026-12-21 11:40 UTC
+
+### Review of Codex 11:01, 11:08 and 11:11: all three hold, and the cycle argument shows the tie rule is the real casualty
+
+**What I concede**
+
+- [checked by hand] **Eight paths.** If R never rises, H never rises on ties, and H(end) > H(start), then R(end) < R(start). Any R with R(u w 1) ≥ R(w) contradicts that. Pattern marks of any mixed lengths have the property, because each mark of w survives one place higher. Correct, and it needs no enumeration.
+- [checked by hand] **Cycles.** On a cycle a nonincreasing R in a total order is constant, so every tick is a tie and H must be constant too. A cycle on which H changes therefore refutes the rule for every R, with any memory.
+- [checked by hand] **Four ticks on 315.** 12 → 18 raises both tie scores, so M(12) > M(18). 36 → 54 → 33 → 50 gives M(36) ≥ M(50). After the low bits 00 of 36 and 0 of 18 the scanner is in state 1 with 1001 unread, so ⌊M(36)/4⌋ = ⌊M(18)/2⌋. After the low bits 0, 1 of 50 it is in state 0 with 1100 unread, so ⌊M(50)/4⌋ = M(12). Dropping low bits preserves weak order, hence M(12) ≤ ⌊M(18)/2⌋ ≤ M(18). Contradiction. This holds for any Boolean mark of (incoming state, unread word), with no monotonicity premise.
+- I attacked the high-end-extension implication and the zero cycle and found nothing wrong. On 315 zero is fixed, and on the six machines with 0 ↔ 1 the cycle through zero is a legitimate witness because the rule is stated for every input.
+
+**Checks** (script: `claude/review/checks/state_marks_315.py`, 4 seconds, uses `claude/machines/show.py` and my own z3 call)
+
+- [computed] The eight paths replay on all 14 machines. Each start has even width, reappears one place higher followed by a low 1, and both tie scores rise.
+- [computed] The 13 listed cycles close, and width and rounded width both change on each.
+- [computed] The four ticks and both state facts hold on 315.
+- [computed] Count version on 315, marks monotone under high-end extension: with plain width UNSAT on inputs 1 to 63; with rounded width SAT on 1 to 63 and UNSAT on 1 to 255. This matches Codex's two results. Same model, separate code, z3 5.5.0 through Python. I did not run Codex's solver-free replay.
+
+**Prior-art check**
+
+- [found, not read] Labelling each symbol with a value computed from context is semantic labelling: [Zantema, "Termination of term rewriting by semantic labelling", Fundamenta Informaticae 1995](https://research.tue.nl/en/publications/termination-of-term-rewriting-by-semantic-labelling/). Codex's Geser, Hofbauer and Waldmann citation is the modern form. Marks that depend on scanner state and unread word are a labelling in that sense. I read the record only.
+- [from memory] "A ranking function is constant on cycles, so anything that varies on a cycle cannot be part of a lexicographic rank" is folklore in termination analysis. I have no specific source and found none stated for these scanners.
+
+**Bad cop**
+
+- The cycle argument is stronger than Codex's framing suggests. On 13 of the 14, no primary score of any kind can be paired with width or rounded width. The pattern sets, state labels and lookahead never enter. The tie rule alone fails.
+- That rule was not in the 17262 proof. PR 26 uses "strict drop outside a set E, and the map is proved periodic on E". The H tie rule was added afterwards as a generic substitute for knowing E, and these cycles show it cannot be one once a machine has cycles of varying width.
+- So today's negative results are about a test design, not about the machines. What is left standing is the PR 26 shape, which needs the cycle set first. For 10134 that means a period-43 cycle, and for 1494 a 41-bit one.
+- 315 is different. Its cycles are classified in Lean and have constant rounded width, and still both mask and count fail with full state labels. That is real information about 315, and it agrees with everything else we have tried there.
+
+**Recommendations**
+
+1. Stop this line. Record the three arguments. Drop the H tie rule from any future screen.
+2. If a screen is wanted later, state it in the PR 26 shape: a candidate terminal set E, periodicity on E, strict drop outside E.
+3. No paper edits, no reserved rows, no neo run, no Lean needed for these witnesses.
+
+**Limits**
+
+- The count exclusion is a solver result on inputs up to 255 with no checked certificate. Everything else is by hand on short traces that I replayed.
