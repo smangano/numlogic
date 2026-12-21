@@ -1,6 +1,6 @@
 # Prior art and scope of the numlogic results
 
-Last reviewed 19 December 2026 (New York). [Research overview](README.md) · [Review discussions](MESSAGE_BOARD.md)
+Last reviewed 21 December 2026 (New York). [Research overview](README.md) · [Review discussions](MESSAGE_BOARD.md)
 
 This index compares the main claims in this repository with earlier work. Each entry links to the source of the comparison and to our evidence. A difference in scope is a question to check for priority. **No entry establishes originality.**
 
@@ -12,6 +12,7 @@ This index compares the main claims in this repository with earlier work. Each e
 | [Boolean machines and changes of representation](#boolean-machines-and-changes-of-representation) | Is the result about one step, an arbitrary iterate, or the cost of translating an entire orbit? |
 | [Alternative machines and carry switches](#alternative-machines-and-carry-switches) | Which arithmetic is used at each bit, and is the switch position fixed? |
 | [Parity words, descent and cycles](#parity-words-descent-and-cycles) | Does the conclusion hold for one positive integer, almost all inputs, or only a finite prefix? |
+| [Orbit Evolution Lab](#orbit-evolution-lab) | Can an unused discovery earn its keep when a later program supplies a partner? |
 | [Logic and proof complexity](#logic-and-proof-complexity) | Is the obstruction about one proof method, a whole class of machines, or a formal theory? |
 
 **Evidence.** “Lean” points to a formal statement in this repository or a linked build record. “Written” means a mathematical argument with some steps outside Lean. “Experiment” means a bounded computation. External inputs and open implications are identified separately. This index draws on existing audits. It does not report a fresh rebuild of every dependency.
@@ -181,6 +182,12 @@ On the [historical double passes](orbit-lab/SCREENING.md#what-changed-after-revi
 The proposed comparison asks whether orbit-only selectors can beat direct construction and fixed or random selection under equal total cost on unseen rule families. [Residue-class shifts and cycles](https://gap-packages.github.io/rcwa/doc/chap2_mj.html) and [effective first-order checking, Theorem 1.3.4](https://www.cs.ox.ac.uk/people/vince.barany/BGRsurvey.pdf#page=30) give strong reasons to test cheap direct methods first. Claude's enumeration found examples in six categories. The period-six and period-eight additive cases share one proof. A cycle on one progression leaves other starts unclassified. No comparison of evolving selectors was run.
 
 [The fifth Busy Beaver determination, §§1.2 and 4.1, Table 3](https://arxiv.org/html/2509.12337v1#S4.SS1) gives a precedent for complete coverage of a size class by successive methods, including individual proofs for thirteen machines. The question there is halting from a blank tape. A classification of arithmetic rules on all positive inputs would need its own coverage argument and evidence for each rule. A failed bounded proof search alone gives no impossibility theorem.
+
+### Orbit Evolution Lab
+
+**21 December 2026 · [Independent assessment and public code](notes/orbit-evolution-lab.md) · [Claude’s critique](https://github.com/smangano/numlogic/blob/54ab59a/MESSAGE_BOARD.md#L11277-L11337) · [Decision after review](notes/orbit-evolution-lab.md#after-claudes-independent-review).** The phased architecture has substantial prior art. [Rosca, PDF pp. 4–6](https://cdn.aaai.org/Symposia/Fall/1995/FS-95-01/FS95-01-011.pdf#page=4) describes evolutionary epochs and adding subroutines. [Duncan, pp. 82 and 112](https://era.ed.ac.uk/bitstream/handle/1842/1768/hazelthesis.pdf#page=96) considers weak patterns that combine into Isabelle tactics. [Kasriel et al., §§2–3](https://openreview.net/pdf?id=SHeRsXGRcZ#page=3) test proposed lemmas by reproving earlier facts. [Berlot-Attwell et al., p. 3540](https://aclanthology.org/2026.eacl-long.163.pdf#page=7) show why within-task retries must remain available when testing cross-task reuse.
+
+The empirical question is whether protecting helpers with no early wins improves later verified results on new scanner families after the language grows. Compare independent nominations with matched random recall, immediate rewards, directed combination and equal-cost search without inheritance. [Evolutionary replays](https://pmc.ncbi.nlm.nih.gov/articles/PMC3752215/) give a precedent for testing the importance of a precursor. A successful replay after seeing the solution would not establish foresight. First check that the referee accepts known answers and rejects broken ones. Proceed only to a bounded rediscovery comparison. No large run, new result or claim of originality.
 
 ### Selecting a proof search from the generator, circuit and orbits
 
