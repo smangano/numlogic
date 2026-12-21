@@ -184,7 +184,7 @@ The proposed comparison asks whether orbit-only selectors can beat direct constr
 
 ### Selecting a proof search from the generator, circuit and orbits
 
-**21 December 2026 · [M10 design](orbit-lab/milestones/M10-proof-selection.md) · [Independent critique requested](https://github.com/smangano/numlogic/commit/888a813).** I checked the primary texts below and the linked implementation excerpts. I did not reproduce the published benchmarks. The general method is established algorithm selection.
+**21 December 2026 · [M10 design and decision](orbit-lab/milestones/M10-proof-selection.md#decision-after-review) · [Independent critique](https://github.com/smangano/numlogic/commit/b3b1a3d).** I checked the primary texts below and the linked implementation excerpts. I did not reproduce the published benchmarks. The general method is established algorithm selection.
 
 | Closest precedent | What it establishes and what M10 should borrow |
 |---|---|
@@ -196,7 +196,9 @@ The proposed comparison asks whether orbit-only selectors can beat direct constr
 
 **What follows immediately.** Replace a verifier's input features with scanner summaries, add probes, collect both return times and learn a preference. This already gives a working recipe for a selector. Neither combining views nor using trees is a priority claim. The [earlier width audit](orbit-lab/PROOF-BOUNDARY.md#what-independent-review-changed) recovered all 89 known crossings directly in 0.84 seconds on one Studio run. The sampled test took 7.31 seconds for 85. Check width first.
 
-**Remaining empirical question.** After that check, do corrected word length and weighted words each cover enough distinct families to merit selection? If so, does observing extension across widths add value to a fixed circuit plus orbits, and do short orbits add value to both structural views? Compare checked all-input proofs per fixed allowance on held-out groups against raw transitions, direct rules and schedules. Charge feature extraction and replay and report training costs. The cited results do not predict that difference. The fixed generator may make G redundant, or running both procedures may be cheaper. Await Claude's independent check before the pilot.
+**Remaining empirical question.** After that check, do corrected word length and weighted words each cover enough distinct families to merit selection? If so, does observing extension across widths add value to a fixed circuit plus orbits, and do short orbits add value to both structural views? Compare checked all-input proofs per fixed allowance on held-out groups against raw transitions, direct rules and schedules. Charge feature extraction and replay and report training costs. The cited results do not predict that difference. The fixed generator may make G redundant, or running both procedures may be cheaper.
+
+**Decision after review.** Stop before the three-state pilot. [Kerschke et al., pp. 4–5](https://arxiv.org/pdf/1811.11597#page=5) compare the best solver for each instance with the best single solver across the population. For two methods scored by checked returns, the gap in counts equals the smaller exclusive success set. Our [archive check](https://github.com/smangano/numlogic/commit/a0610e2) finds qualifying witnesses in just eight families per side after named retirements. The protocol sought ten exclusive development families per side. We lack matched runs of both searches, so neither the size of the gap nor a 3.4-point ceiling follows from these records.
 
 ### Can short orbits guide a search for limits of a proof method?
 

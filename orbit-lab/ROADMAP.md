@@ -6,7 +6,7 @@
 
 **Redesign stopped before M09a.** The [six examples from review](DISCOVERY.md#review-of-the-six-examples) illustrate why counting progression identities cannot measure the all-input proof boundary. The usefulness of evolving fitness formulas remains open.
 
-**Next decision · [M10 proof selection](milestones/M10-proof-selection.md).** Can the generator, a Boolean circuit or short orbits help choose a proof search? First establish how often the searches succeed on different families. The [M9 width audit](PROOF-BOUNDARY.md#what-independent-review-changed) found a cheaper direct test. Keep it as the first check. The new design awaits independent review.
+**[M10 stopped at archive review](milestones/M10-proof-selection.md#decision-after-review).** After the named retirements each search has qualifying witnesses in only eight families. The design called for ten exclusive development families per method. The predictive value of the generator, circuit and orbits remains untested.
 
 ## Milestone tracker
 
@@ -23,7 +23,7 @@ Work in dependency order. Each row links to the brief for one implementation or 
 | [M07](milestones/M07-explanations.md) | Export inspectable examples and check known explanations | M05 | [Complete](milestones/M07-explanations.md#handoff-2026-12-20) |
 | [M08](milestones/M08-decision.md) | Decide whether a fresh research trial is justified | M06, M07 | [Complete · stop](milestones/M08-decision.md#handoff-2026-12-20) |
 | [M09](milestones/M09-learning.md) | Compare three ways of choosing training examples | M08 go decision | Closed by M08 |
-| [M10](milestones/M10-proof-selection.md) | Predict which proof search will succeed from G, B and O | Review, then a test of proof overlap and cost | Design only |
+| [M10](milestones/M10-proof-selection.md) | Predict which proof search will succeed from G, B and O | Complementary searches and sufficient families | [Stopped before pilot](milestones/M10-proof-selection.md#decision-after-review) |
 
 The [earlier evolution brief](milestones/M10-evolution.md) is archived. M10 uses a different prediction target and leaves the M08 and M09 stops in force.
 
@@ -51,7 +51,7 @@ Use the notebook as the primary place to explore results. Keep each computation 
 | M05 complete | [Filter a historical run and select a pair](wolfram/README.md#browse-the-historical-replay) | [Pair 3729 at 504](wolfram/history-preview.png) loads from the 82 saved comparisons without regenerating the population |
 | M06 complete | [Select a point and open a permitted trace](wolfram/README.md#explore-observer-measurements) | [Small orbit from 220](wolfram/observer-preview.png) with separate access to post-evaluation outcomes |
 | M07 complete | [Inspect the original edit, event and supporting argument](wolfram/README.md#inspect-a-witness) | [Pair 15043 at tick 8](wolfram/witness-preview.png) shows the exact step that closes the cycle |
-| M10 proposed | Compare growth, circuits and traces, then reveal proof attempts | Offline replay of the overlap table and, if training proceeds, predictions and proof costs |
+| M10 deferred | Compare growth, circuits and traces, then reveal proof attempts | No notebook panel built |
 
 ## How the pieces fit
 

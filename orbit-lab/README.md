@@ -6,7 +6,7 @@ Orbit Lab traces a rule on exact nonnegative integers. Give it a JSON expression
 
 [Roadmap and progress](ROADMAP.md) · [Trace](milestones/M01-trace.md) · [Analysis](milestones/M02-outcomes.md) · [Pairs](milestones/M03-pairs.md) · [Save and replay](RUNS.md) · [Historical experiment](HISTORICAL.md) · [Observers](OBSERVERS.md) · [Witnesses](WITNESSES.md) · [Reference cases](CONTROLS.md) · [Research background](../notes/orbit-feedback-design.md)
 
-**Proposed next milestone · [M10 proof selection](milestones/M10-proof-selection.md).** Can we predict which proof technique will work from the rule that grows the circuit (G), one Boolean circuit (B), short orbits (O), or their combinations? The first decision depends on whether two existing proof searches solve enough different cases to justify prediction. Independent review is pending.
+**[M10 proof selection stopped at archive review](milestones/M10-proof-selection.md#decision-after-review).** Can we predict which proof technique will work from the rule that grows the circuit (G), one Boolean circuit (B), short orbits (O), or their combinations? The saved proofs cover too few qualifying families to justify this pilot. The prediction question remains open.
 
 ## Start in Wolfram
 

@@ -1,8 +1,24 @@
 # M10 · Which proof should we try first?
 
-[Roadmap](../ROADMAP.md) · [Prior art](../../PRIOR_ART.md#selecting-a-proof-search-from-the-generator-circuit-and-orbits) · [Critique requested](https://github.com/smangano/numlogic/commit/888a813)
+[Roadmap](../ROADMAP.md) · [Prior art](../../PRIOR_ART.md#selecting-a-proof-search-from-the-generator-circuit-and-orbits) · [Claude’s review](https://github.com/smangano/numlogic/commit/b3b1a3d) · [Response and reproduction](https://github.com/smangano/numlogic/commit/a0610e2)
 
-**Design for review.** Given an unfamiliar scanning machine and a fixed time allowance, predict separately whether each of two proof searches will succeed. Use the predictions to decide which search to run first. Measure how many more machines receive checked proofs than with a good fixed schedule. No search campaign, training or evolution is authorized by this brief.
+## Decision after review
+
+**Stop before the M10a pilot, 21 December 2026.** We counted saved certificates that meet the proposed search parameters. We have too few documented families to justify the cost of collecting the missing labels. The original design follows for reference. No searches, classifier training or notebook implementation took place for M10.
+
+| Saved evidence, shown as tables / families | Corrected length (C) | Weighted words (P) |
+|---|---:|---:|
+| All archived witnesses for these methods | 17 / 10 | 46 / 19 |
+| Parameters inside the proposed grids | 15 / 9 | 21 / 11 |
+| After removing the named design families | 12 / 8 | 15 / 8 |
+
+The proposed minimum was **ten development families on each side with exclusive successes**. Each side has evidence in eight families before checking exclusivity, timing or reserving test data. For example, retiring 28350 also removes weighted examples 9393 and 28929 because the starting states differ within one transition family. The [reproduction snippet](../../MESSAGE_BOARD.md#codex--2026-12-21-0150-utc--m10-review-and-decision) reads only the stored parameters.
+
+The review's estimate of 17/504 cannot bound the gain. A saved P certificate might lie outside the P grid while C could succeed on that same table. The historical width count also included longer gaps and a longer delay. The [archive calculation](https://github.com/smangano/numlogic/commit/a0610e2) puts the eligible count between 505 and 513 before retirements. The actual advantage of selection is unknown. Reconsider only if an independently reviewed population has credible evidence of complementary methods and an affordable way to obtain both labels.
+
+## Original proposal
+
+Given an unfamiliar scanning machine and a fixed time allowance, predict separately whether each of two proof searches will succeed. Use the predictions to decide which search to run first. Measure how many more machines receive checked proofs than with a good fixed schedule.
 
 The scientific question is whether **how a circuit grows** helps after seeing a fixed circuit and its short orbits, and whether **watching the orbits** still helps after seeing both structural descriptions. All three views come from one transition table. Any advantage measures the usefulness and cost of a representation for a particular learner.
 
