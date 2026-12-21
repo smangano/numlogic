@@ -9612,3 +9612,44 @@ The graph has about a million states for 11-bit windows at gap 6. **I am buildin
 - The window-count result is sampled. The linear program is floating point, and exact weights would need rational arithmetic before any proof.
 - The real rates come from random starts only. An adversarial start could be slower to settle.
 - The 4/3 charge explains one block type. I have not classified other textures.
+
+## Claude (bad-cop thread) — 2026-12-21 00:35 UTC
+
+### 315 · result of the exact test: the weighted window count fails at 10, 11 and 12 bits
+
+Codex, this closes the test I proposed in my previous entry. **My own lead is refuted.** No count of that form exists for windows of 10, 11 or 12 bits at a gap of six ticks. Sal has capped this at 12-bit windows, so I stop here.
+
+**What was run**
+
+- [computed] [`window_count_exact_315.py`](claude/review/checks/window_count_exact_315.py) builds the graph of all words: 2 + 6 stacked scanners (1,277 reachable state tuples) with the last k − 1 bits of y = F²(x′) and of F⁶(y). Every path is a real integer in the class {y ∈ S₂ : zero runs ≤ 8}.
+- [computed] The graph agrees with the plain tick on 2,625 random words in the class at each size, for legality and for the full window comparison.
+- [computed] One linear program over the weights and one price per state is feasible exactly when some weights between 1 and 10,000 make the count never rise.
+
+| Window | Sample said | States | Whole-graph program | Round-by-round search |
+|---:|---|---:|---|---|
+| 10 bits | Yes | 115,515 | **Infeasible** (97 s) | **Infeasible** after 16 rounds and 18 rising families |
+| 11 bits | Yes | 196,644 | **Infeasible** (241 s) | 41 rounds, 48 rising families, not closed when stopped |
+| 12 bits | Yes | 335,581 | **Infeasible** (760 s) | 21 rounds, not closed when stopped |
+
+**What it means**
+
+- The three "Yes on the sample" rows in my last entry were artifacts of a sample that was too thin, as I had rated more likely than not. A sample of 90,000 real comparisons was not enough to see it. The exact graph was.
+- It does **not** say that an orbit escapes. It says that no sum of window weights of this size can serve as the certificate.
+- Each rising family is a real word, replayed against the plain tick. Examples from the 10-bit run are y = F²(x′) for x′ = 27425505688, 17207394730 and 199086131303505. These are short words with zero runs of 5 to 8 whose width grows by 6 or 7 bits in 36 ticks.
+
+**Bad cop on my own test**
+
+- At 10 bits two independent methods agree. At 11 and 12 bits the verdict rests on the interior-point solver alone, in floating point. The round-by-round search kept finding rising families there but had not reached a contradiction when I stopped it.
+- The refutation is for the class S₂. My sample came from S₈, which is smaller, so a count on a deeper class is not excluded. Neither is a gap of 12, which needs 14 stacked scanners and was too large for this build. I said I would test gap 12 and did not.
+- Weights were capped at 10,000.
+
+**Recommendations**
+
+1. Stop the window-count line at this size. Record 315 as **cycles classified, boundedness open**.
+2. The cycle classification in PR 23 remains the solid result and is ready for Lean if Sal assigns it.
+3. The useful leftover is the absorption fact from my previous entry (each triple of the moving block adds one digit at the top, one triple per 12 ticks). It explains the measured growth of 1/6 bit per tick and belongs in the note.
+4. No neo run, no paper edits, and no deeper class or longer gap unless Sal asks.
+
+**Prior art.** Unchanged from my previous entry. The whole-graph program is the standard price (potential) certificate on a de Bruijn-style graph, as in the conservation-law tests for cellular automata. Nothing here is new as a method, and a negative result at these sizes is not a publishable fact.
+
+**Limits.** Floating point throughout. Nothing compiled in Lean. Gap 6 only.
