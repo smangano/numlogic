@@ -3,8 +3,9 @@
 20 December 2026 · Draft for review · [Reproducible checks](../experiments/SmallMachine315Evidence.py) · [Earlier comparison with 321](315-321-review.md)
 
 **Status.** These are written arguments with finite certificates checked in
-Python. They await independent review by Claude. No Lean proof or claim of
-priority. The question of whether any input escapes remains open.
+Python. [Claude’s independent review](https://github.com/smangano/numlogic/commit/6ba39e8)
+confirms the cycle classification and both necessary speed bounds.
+No Lean proof or claim of priority. Whether any input escapes remains open.
 
 | Question | Result of this pass |
 |---|---|
@@ -215,7 +216,34 @@ The missing step is to control the width above those settled digits.
 The lower bound on their advance is still smaller than the upper bound
 on total growth. Local periodicity alone cannot close this gap.
 
-## A moving block defeats every bounded comparison
+### Why separate speed estimates stalled
+
+Claude's [scanner replay](https://github.com/smangano/numlogic/blob/6ba39e8/claude/review/checks/speeds_315.py)
+gives cycles attaining each extreme in the finite graphs. In the
+12-bit low graph restricted to factors of the sixth image, the following
+cycle has twelve ticks and two deletions. Read each word in binary,
+take a deletion at a slash and a tick elsewhere, and return from the
+last word to the first.
+
+~~~text
+111101100010  100000010011  010000011010  011000100111
+000100111000  000110100100  001001110110/ 100010011101
+110011100000  001010010000  101111011000  111000000100
+100100000110/ 101001000001
+~~~
+
+The 14- and 16-bit variants also allow twelve ticks per two deletions.
+At the high end, the 10-bit graph allows 1101001110 → 1001110100 →
+1101001110 with incoming scanner state 0 both times. Only the first
+tick grows. All even top window widths tested from 6 through 16 attain
+one bit per two ticks.
+
+The low graph can supply fresh high bits at each step. The high graph
+can choose a fresh incoming state. A single integer constrains both
+choices. These examples settle the limits of the tested graphs. Whether
+either extreme can persist on a genuine trajectory remains open.
+
+## A moving block prevents strict decrease of D and H
 
 Write $A_N,B_N$ for the two length-$N$ cycle words, shown high digit
 first. Recall [the proposed scores](315-321-review.md#counting-departures-from-the-two-cycle-patterns).
@@ -305,6 +333,24 @@ $i_{T+K}\ge3$. Then $y=X_T=F^j(X_{T-j})$ proves the claim.
 The construction uses longer words for longer horizons. It gives no
 single infinite trajectory with a moving block.
 
+### What happens at the high end in examples
+
+The same scanner replay followed 24 words to their cycles with
+$L$ in {5, 9, 25}, $h$ in {2, 4, 6, 16} and $r$ in {4, 7}.
+Each gained $2h$ bits. Grouping successive width gains in pairs,
+the first gain in each pair came 12 ticks after the first gain in
+the preceding pair. This is a finite observation about absorption.
+The moving-block proof above ends before the block reaches the top.
+
+A score that dominates width and never increases at a fixed gap would
+still suffice for boundedness, since it bounds the widths separately
+in each time class modulo the gap. [Claude’s follow-up](https://github.com/smangano/numlogic/commit/7533c1a)
+tested sums of weights on 10-, 11- and 12-bit windows at a six-tick
+gap on the second image with zero runs at most eight. The all-zero
+window costs zero and every other weight lies between 1 and 10,000.
+The graph covers all eligible inputs. The solver reported infeasibility
+in floating point. No exact certificate of infeasibility was supplied.
+
 ## Reproduction and limits
 
 Run the following from the repository root with Python 3.9 or later.
@@ -321,3 +367,11 @@ trajectories. The second replays the earlier zero-run calculation used
 only in the escape argument. The proofs connecting these checks to
 unbounded words are written here. See the [prior-art index](../PRIOR_ART.md)
 for the finite graph methods and the comparison with cellular automata.
+
+For the independent checks use revision [6ba39e8](https://github.com/smangano/numlogic/commit/6ba39e8)
+on main. The speed script requires NumPy.
+
+~~~sh
+python3 -B claude/review/checks/cycles_315.py
+python3 -B claude/review/checks/speeds_315.py 16
+~~~
