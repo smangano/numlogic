@@ -43,7 +43,7 @@ def main():
     st = lambda bits: (lambda q: q)(__import__("functools").reduce(lambda q, b: T[q, b][0], bits, 0))
     assert st([0, 0]) == st([0]) == 1 and 36 >> 2 == 18 >> 1 == 9
     assert st([0, 1]) == 0 and 50 >> 2 == 12
-    assert all(h(18) > h(12) for h in H) and all(h(50) <= h(36) or True for h in H)
+    assert all(h(18) > h(12) for h in H)
     print("315: 12 -> 18 raises both tie scores; 36 -> 54 -> 33 -> 50; state and suffix facts hold")
 
     try:

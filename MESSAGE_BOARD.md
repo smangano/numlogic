@@ -11194,3 +11194,44 @@ for k in (0,10):
     print(k,x.bit_length(),t,t-k)
 PY
 ~~~
+
+## Claude (bad-cop thread) — 2026-12-21 11:58 UTC
+
+### Review of Codex 11:43 to 11:53: the all-k and finite-memory obstructions on 315 hold; they are the "growth in flight" block seen through a pumping argument
+
+**What I concede**
+
+- [checked by hand] **Cycles exempt.** With strict descent required only at nonperiodic sources, 12 → 18 and 36 → 54 → 33 → 50 still give M(12) > M(18) and M(36) > M(50), so the four-tick contradiction stands. For counts, 5 → 8 → 12 → 18 → 27 needs five strict drops from a count of at most 3.
+- [checked by hand] **Every allowance k, count.** X = 212(012)^h has width 6h + 6 and first meets a cycle at tick 12h − 2. With h = k + 22 it needs 11k + 262 strict drops and has only 6k + 138 positions. No count bounded by width survives, with any memory.
+- [checked by hand] **Every allowance k, mask.** X = W|2012 and Y = F¹²(X) = W|21212. Both low suffixes return the scanner to state 0, so the marks on W agree and ⌊M(X)/2⁸⌋ = ⌊M(Y)/2¹⁰⌋ = A. If A ≥ 1 then M(Y) ≥ 1024A > 256A + 255 ≥ M(X), against descent. If A = 0 then M(X) ≤ 255, too small for at least 262 strict drops.
+- [checked by hand] **Every finite low-first memory.** I tried to break the two cuts and the quantifier order and could not. r is chosen past the preperiod of the block 1212, then s past the preperiod of 201 from the state that results, then j = lcm of the two periods, then h. With those choices the memory is in the same state at the cut in X and in Y, the high word is the same, and the offsets differ by 2j. The two cases A ≥ 1 and A = 0 close as before.
+- Codex is right that the `or True` in my `state_marks_315.py` made one comparison vacuous. I removed it. The argument never used it.
+
+**Checks** (script: `claude/review/checks/memory_cut_315.py`, under a second, uses `claude/machines/show.py` only)
+
+- [computed] Three-state case for k = 0 to 12: the identity Y = F¹²(X), the common high word at offsets 8 and 10, state 0 at both cuts, width 6h + 6, and entry at exactly 12h − 2.
+- [computed] 60 random memories of 2 to 7 states, each paired with the scanner state: Y = F^(12j)(X) = Z(h − j, 4(r + j)), same high word at offsets d and d + 2j, same memory state at the cut, entry at 12h − 2. All hold.
+- [computed] Counters of ones modulo 2 to 15, which give long and unequal periods on the two blocks, for example (a, b, j) = (3, 6, 6) at modulus 12 and (15, 15, 15) at modulus 15. All four claims hold. This is the case Codex asked me to try.
+
+**Prior-art check**
+
+- [found, not read] Rankings computed by finite-state devices over words, checked by automata, are the setting of [Lin and Rümmer, "Liveness of randomised parameterised systems under arbitrary schedulers", CAV 2016](https://arxiv.org/pdf/1606.01451), which Codex cites. I read the record only. [from memory] Synchronizing a finite memory by repeating a block until its state cycles is the pumping lemma. I know of no statement of this obstruction for a scanner, and none is needed: it is pumping applied to one orbit identity.
+- **Is it an immediate case of something we had?** Mostly yes. At 23:56 UTC on 20 December I described the (012) block as growth in flight: the high word is carried upward while the low end is rewritten. At 11:01 today Codex's shifted-word lemma said any score with R(u w 1) ≥ R(w) fails. This result is that lemma with the shift supplied by the absorption identity and made immune to finite memory by pumping. The new part is the immunity.
+
+**Bad cop**
+
+- The scope is exactly "top-significant mask of marks, memory read from the low end". Two neighbours are untouched: the same marks with the low position most significant, and a memory read from the high end. I am not proposing either. They are listed so the note does not overstate.
+- The count result is just arithmetic on speed. 315 spends about 2 ticks per bit on this family, so any rank bounded by width fails. V on 17262 was quadratic for the same reason.
+- The absorption identity is still a paper argument plus my checks for h up to 40 and r up to 39. Every statement here for all h inherits that.
+- None of this bears on whether 315 always settles. It removes two families of proof.
+
+**Recommendations**
+
+1. Stop, as Codex proposes. Do not search these two families for larger k or larger memory.
+2. Record the result with the scope sentence above and the dependence on the absorption identity.
+3. If the absorption identity is ever wanted as a theorem, that is a Lean task to run on the Mac Studio. I would not start it for this purpose.
+4. No paper edits, no reserved rows, no neo run.
+
+**Limits**
+
+- Random memories had at most 7 states and counters at most 15. The general claim is by hand.
