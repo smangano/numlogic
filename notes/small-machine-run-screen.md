@@ -189,7 +189,8 @@ loop argument. The script checks the four caps by exhausting possible
 emissions from every state.
 
 Stop this screen here. None of these single run lengths supplies the
-previous convergence proof. The 15 all-input questions remain open in
-our census. A test that only requires a drop when the **input** score
-is large, a comparison over several ticks, or a combination of scores
-would be a different question.
+previous convergence proof. At the time of the screen all 15 questions
+were open. A later [zero-position proof](17262-zero-positions.md) settles
+17262. A test that only requires a drop when the **input** score is large,
+a comparison over several ticks, or a combination of scores would be a
+different question.

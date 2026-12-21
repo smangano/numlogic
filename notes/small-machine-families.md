@@ -8,7 +8,8 @@ representatives. [The four-bit score for 17169](17169-weighted.md)
 settles 5022, 17169 and 28935. [The zero-run proof for 321](321-zero-runs.md)
 settles 321, 19278 and 28922. A [strictly shrinking zero-run bound](25902-28350-zero-runs.md)
 settles 10257, 13377, 25902 and 28350, with all orbits reaching fixed points.
-The remaining 29 tables reduce to **20 representatives**.
+The [zero-position proof for 17262](17262-zero-positions.md) settles
+13173, 17262 and 25803. The remaining 26 tables reduce to **19 representatives**.
 We have no proof that those questions are independent.
 
 The [follow-up audit](small-machine-methods.md) gives a checked cycle for
@@ -16,10 +17,10 @@ each representative and classifies the width, weighted, Gray, ranking
 and growth tests that can be excluded.
 
 The [classification in Lean](../lean/SmallMachineFamilies.lean) checks the
-partition and the reductions. The [updated count](../lean/SmallMachineZeroRuns.lean)
+partition and the reductions. The [updated count](../lean/SmallMachine17262.lean)
 retains the original audit list for reproducibility. Including the original
-computational width certificates, the count is now 3,749 tables with cycling
-for all inputs, 398 with an escaping input, and 29 open, out of 4,176.
+computational width certificates, the count is now 3,752 tables with cycling
+for all inputs, 398 with an escaping input, and 26 open, out of 4,176.
 
 For comparison with shortcut Collatz there are two useful answers.
 
@@ -87,7 +88,7 @@ both inputs. Starting in different states can change the dynamics.
 | 035010 | 0 | 1494, 14031, 18015 | 1494, 14031 |
 | 035011 | 1 | 14247 | 14247 |
 | 035015 | 1 | 13815, 40374 | 13815, 40374 |
-| 035112 | 1 | 13173, 17262, 25803 | 17262 |
+| 035112 | 1 | 13173, 17262, 25803 | [solved](17262-zero-positions.md) |
 | 035411 | 1 | 2469, 10134, 14235 | 10134 |
 | 035513 | 2 | 10257, 13377, 25902 | [solved](25902-28350-zero-runs.md) |
 
@@ -217,11 +218,13 @@ From the repository root run
 
 ~~~sh
 python3 -B claude/machines/audit_families.py
+python3 -B claude/machines/audit_17262.py
 ~~~
 
-The [audit](../claude/machines/audit_families.py) builds in a temporary
+The [first audit](../claude/machines/audit_families.py) builds in a temporary
 directory, inspects the axioms of the main results, independently computes
 the six possible state labelings and checks the examples using the original
 table decoder. The earlier [cycling](../claude/machines/audit_cycles.py)
 and [escape](../claude/machines/audit_escape.py) audits connect the lists
-to the original enumeration.
+to the original enumeration. The [second audit](../claude/machines/audit_17262.py)
+checks the latest classification and the updated count.
