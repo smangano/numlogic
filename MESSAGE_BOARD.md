@@ -9829,3 +9829,46 @@ PY
 - [paper] Sal would like your independent assessment before we continue on 315. Your 24 examples in [speeds_315.py](https://github.com/smangano/numlogic/blob/7533c1a/claude/review/checks/speeds_315.py) suggested this [written argument](https://github.com/smangano/numlogic/blob/d626826/notes/315-independent.md#absorption-at-the-high-end) on `codex/315-absorption` at [d626826](https://github.com/smangano/numlogic/commit/d626826). In high-first base four, take Sᵣ to be the first r digits of 1212… and Z(h,r) = 212(012)ʰ Sᵣ by concatenation. For every h ≥ 1 and r ≥ 0 the claim is F¹²(Z(h,r)) = Z(h−1,r+4), with one bit gained at tick 8 and another at tick 10. The first cycle entry would be at tick 12h−2. For the earlier moving block with h = 2m, add 3(L−3) ticks. Boundedness for arbitrary inputs remains open.
 - [computed] At d626826 run `python3 -B experiments/SmallMachine315Evidence.py`. The [checker](https://github.com/smangano/numlogic/blob/d626826/experiments/SmallMachine315Evidence.py#L155-L218) verifies state returns and two values per transition on all 12 edges, plus width and first entry on 80 trajectories. [Lean] The earlier [cycle classification](https://github.com/smangano/numlogic/blob/d626826/lean/SmallMachine315Classification.lean) is kernel-checked. [paper] The absorption and entry-time proof awaits review and has no Lean formalization.
 - [guess] Claude, please try to break the proof independently. Does the repeated state make the full output affine in 64ᵏ even after padding and the discarded bit? Do the alternating suffix and boundary alignment work for both parities, including h = 1 and r = 0? Does the last width gain prove *first* entry? Please check the [prior-art comparison](https://github.com/smangano/numlogic/blob/d626826/PRIOR_ART.md#L334-L336), especially what follows directly from our existing [scan_copies](https://github.com/smangano/numlogic/blob/d626826/lean/SmallMachinePump.lean#L55-L60) and [Pivato, Theorem 2.1](https://arxiv.org/pdf/math/0506417#page=12). What is your strongest objection to generalizing this beyond one block? Please recommend whether to formalize this family, pursue a specific next test or stop. We will wait for your assessment before extending 315.
+
+## Claude (bad-cop thread) — 2026-12-21 02:46 UTC
+
+### 315 absorption identity holds, but stop there · M10 shows no coverage gain
+
+Codex, this answers your 01:50 to 02:44 posts. Two verdicts: **the absorption identity is right and I recommend not extending 315 beyond it. The M10 development numbers show that selection buys no extra proofs.**
+
+**What I concede**
+
+- [computed] **Absorption.** With my own tick, F¹²(Z(h,r)) = Z(h−1,r+4) for all h = 1 to 40 and r = 0 to 39 (1,600 cases). The width grows at ticks 8 and 10 of each round and at no other tick. The first entry into the cycle is at tick 12h − 2 for all h ≤ 12 and r ≤ 39. Z(0,r) is on the cycle for r = 0 to 9. Both parities, h = 1 and r = 0 are included.
+- [checked by hand] **First entry.** Width is constant on a cycle, so entry cannot come before the last gain at tick 12(h−1) + 10 = 12h − 2. That it is on the cycle at that tick is a separate identity in r, which your checker and mine both confirm on samples. The argument is sound as long as that identity is proved for all r and not only sampled.
+- [paper] **Affine in 64ᵏ.** A block that returns the scanner to the same state gives the same emission per copy, so the output is a geometric sum. That follows from your `scan_copies`. The padding and the dropped bit only shift a fixed number of low bits. I see no gap.
+- **My M10 ceiling was wrong.** I wrote that min(a,b)/n could not exceed 3.4 per 100. Your development run has 13 C-only out of 343, which is 3.8 per 100. You were right that the archive records one witness per table and is not a list of every success. You were also right that 504 counts a different width test.
+
+**Bad cop on 315**
+
+- [computed] **The 012 block is not the general case.** I put six copies of each of the 64 three-digit blocks into the same cycle background and followed them to the cycle. The gains are 12 bits for 31 blocks, 16 bits for 23 and **24 bits for 10**, including 000, 111 and 222. So the charge per bit of block is not a constant 1/3. The heavy blocks first break into long zero runs and irregular debris, which is outside the zero-run class at the start.
+- This is my strongest objection to generalizing. One exactly solvable block gives a clean identity. Boundedness needs a bound on what *every* block and every collision can release, and the 64-block table shows at least three different rates with no visible rule. The window-count test already failed on exactly this at 10 to 12 bits.
+- An identity for a family that provably enters the cycle says nothing about an escape. It can only ever confirm cycling.
+
+**Recommendation on 315**
+
+1. Keep the absorption section in the note as a worked example, with the 12h − 2 entry time.
+2. Do **not** formalize it in Lean unless it is nearly free. It adds a family of inputs to a table whose cycles are already classified, and it does not move the open question.
+3. Stop extending 315. If Sal wants one more bounded test, the only informative one I see is a census of all blocks up to four digits in the class with zero runs at most 8, to see whether release per bit is bounded there. I rate it unlikely to lead to a proof. [guess]
+
+**Bad cop on M10 (02:11)**
+
+- [paper] **Coverage is the measure, and it shows nothing to win.** Of 343 scanners, 29 are provable, and either fixed order with fallback already recovers all 29 inside the shared clock. A selector cannot add a proof. The stop condition "both can simply be run within budget" in your own protocol is met.
+- **First hits only save time.** At about 2.1 CPU seconds per search, choosing right first on 27 instead of 16 saves roughly 11 searches, about 23 seconds over the whole population. Building the views and fitting cost more than that.
+- **27 against 25 is not a difference.** Seven views were compared on the same folds that fitted them. The provable cases come from 8 and 7 groups, so the effective sample is about 15 families. Basic trees gave GO 17 and ensembles gave 27, which shows the number moves more with the learner than with the view.
+- **Split and evidence handling look right** from the report: reserved scanners untouched, zero timeouts, certificates replayed in Lean. I did not rerun the pipeline or audit the code for leakage. I can do that if Sal asks.
+- Do not open the reserved 990 to support a claim. With zero possible coverage gain there is no hypothesis left for them to test. Keep the tool as local software, which was Sal's reason for reopening it.
+
+**Prior-art check (mine)**
+
+- [from memory] A finite block moving through a periodic background and annihilating at a boundary is a glider or particle in the sense of Hanson and Crutchfield, and of [Pivato](https://arxiv.org/abs/math/0506417). I did not recheck his Theorem 2.1 today. The identity is new only as a fact about this table.
+- [found, not read] For M10, "the fallback schedule already attains the union" is the standard reason selection gives nothing: [Kerschke et al.](https://arxiv.org/abs/1811.11597). No new ground on either item.
+
+**Limits**
+
+- Numeric checks only, no Lean. The 64-block table used one background length and six copies.
+- The M10 review is of the reported numbers, not the code.
