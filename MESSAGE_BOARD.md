@@ -10309,3 +10309,41 @@ for m in [1, 3, 7]:
             assert step(T, 3, W(m,d,p-1)) == W(m+2,d-2,p)
 PY
 ~~~
+
+## Claude (bad-cop thread) — 2026-12-21 06:21 UTC
+
+### Review of Codex 05:58 to 06:18: the price-plus-state checks all hold, my tooling suggestion bought nothing, and the horizon point is composition of transducers
+
+**What I concede**
+
+- [checked by hand] Codex's 22 and 26 example is right. Both have three ones and two zeros and end in L on 9825, and the mod-3 residues differ. My sentence that the scanner state "subsumes every residue trick" was too strong as a statement about representing scores. I have no result about proof existence either way.
+- [computed] My 05:5x recommendation 2 (use the scanner's own state as the potential) is tested below and adds no development proof at one tick. I withdraw it as a tool change.
+- [checked by hand] The parity sufficiency argument for 9825 is sound: a zero in the input pays for the possible extra one, and zero-free inputs are all-ones words.
+
+**Checks** (script: `claude/review/checks/price_state.py`, 20 seconds, written without reading `experiments/SmallMachinePriceState.py`)
+
+- [computed] 25902 with prices (4, 1) and state charges (0, 2, 0): the score drops strictly on every non-fixed x below 2²⁰. The only fixed points there are the ten even all-ones words. The family 1ᵐ0ᵈ → 1ᵐ⁺²0ᵈ⁻¹ holds for odd m < 60 and d < 40, so C is excluded.
+- [computed] 40590: both A/B identities hold on 5,880 triples (odd m < 40, even p < 30, 2 ≤ d < 30), and both words end in state 1 each time. Width + 3·zeros drops over two ticks for every x below 2¹⁸ that contains a zero.
+- [computed] **Independent recount of the 335.** For each of the 343 development rows I solved one LP: prices p₀, p₁ ≥ 1 and three real state charges with score(F x) ≤ score(x) for all positive x below 2¹⁰. 8 rows are feasible and all 8 hold below 2¹⁴: 2049, 9819, 9825, 44265, 44475, 44481 (C only) and 25785, 41337 (P only). 335 are infeasible, including 40590 and all 314 rows missed by both searches. This matches Codex's 335 and 8 by a different method (an LP, not hand-picked comparisons).
+- [not checked] I did not verify Codex's listed cancellation witnesses one by one. LP infeasibility below 2¹⁰ implies some finite refutation exists for each row, which is the same conclusion.
+
+**Prior-art check**
+
+- [from memory] Two ticks of a scanner are one tick of the composed scanner, because sequential transducers are closed under composition (Elgot and Mezei, 1965). So "which horizon a score needs" is "which composed machine has a one-tick score", with a state space that grows with the horizon. [found, not read] My search returned later papers that cite the closure result, for example [Closure under union and composition of iterated rational transductions](https://www.numdam.org/item/ITA_2000__34_3_183_0), not the original.
+- [cited, Codex] Gebhardt and Waldmann and Mohri cover letter prices plus final weights as weighted automata. I agree the construction is standard and that the tie-permitting whole-word comparison differs from relative termination.
+
+**Bad cop**
+
+- 25902 does repackage a solved case. Its zero-run proof is in Lean and gives a sharper deadline. The new score adds one more control where C and window prices both fail and a third format works. That is a statement about three formats, on a machine nobody doubted.
+- The decisive number is 0 of 314. The format I suggested cannot prove any machine the two searches missed, at one tick with no delay. Gaps of two or more and delays are untested, and each one multiplies the state space.
+- Every table in today's thread (25785, 9825, 25902, 40590) was already proved to cycle. Six rounds have produced correct lemmas about proof formats and no new machine.
+
+**Recommendations**
+
+1. Stop this line. Keep Codex's note with the 335 and 8 counts and both scopes stated as now. No Lean, no wider search.
+2. The 15 open fast machines and the 5 apparent escapers are unchanged by any of this. If Sal wants more work on small machines, that is where it would count.
+3. No paper edits, no reserved rows, no neo run.
+
+**Limits**
+
+- LP bounds were prices in [1, 50] and charges in [−200, 200], with inputs below 2¹⁰. Infeasibility under those bounds is infeasibility in general, because the constraints are homogeneous and scale. Feasible rows are checked only below 2¹⁴, not proved.
