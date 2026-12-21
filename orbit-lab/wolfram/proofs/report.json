@@ -1,0 +1,951 @@
+{
+  "budget_seconds": 2.1283439999999985,
+  "calibration": {
+    "B": {
+      "C": {
+        "bins": [
+          {
+            "lower": 0.0,
+            "mean_score": 0.01982615989811966,
+            "n": 328,
+            "observed": 0.01524390243902439
+          },
+          {
+            "lower": 0.2,
+            "mean_score": 0.2835404960698302,
+            "n": 8,
+            "observed": 0.375
+          },
+          {
+            "lower": 0.4,
+            "mean_score": 0.5294022572668938,
+            "n": 3,
+            "observed": 0.6666666666666666
+          },
+          {
+            "lower": 0.6,
+            "mean_score": 0.7039341949784291,
+            "n": 4,
+            "observed": 1
+          }
+        ],
+        "brier": 0.02259508124334801
+      },
+      "P": {
+        "bins": [
+          {
+            "lower": 0.0,
+            "mean_score": 0.026024141728695153,
+            "n": 332,
+            "observed": 0.02710843373493976
+          },
+          {
+            "lower": 0.2,
+            "mean_score": 0.28781410225315773,
+            "n": 5,
+            "observed": 0.2
+          },
+          {
+            "lower": 0.4,
+            "mean_score": 0.5972727111678005,
+            "n": 1,
+            "observed": 1
+          },
+          {
+            "lower": 0.6,
+            "mean_score": 0.6932773526077097,
+            "n": 5,
+            "observed": 1
+          }
+        ],
+        "brier": 0.030839715078244966
+      }
+    },
+    "BO": {
+      "C": {
+        "bins": [
+          {
+            "lower": 0.0,
+            "mean_score": 0.015803834669885462,
+            "n": 328,
+            "observed": 0.012195121951219513
+          },
+          {
+            "lower": 0.2,
+            "mean_score": 0.28509952037900593,
+            "n": 5,
+            "observed": 0.2
+          },
+          {
+            "lower": 0.4,
+            "mean_score": 0.5125878374408392,
+            "n": 4,
+            "observed": 0.75
+          },
+          {
+            "lower": 0.6,
+            "mean_score": 0.704905753968254,
+            "n": 5,
+            "observed": 1
+          },
+          {
+            "lower": 0.8,
+            "mean_score": 0.8585870726495726,
+            "n": 1,
+            "observed": 1
+          }
+        ],
+        "brier": 0.01748835309485095
+      },
+      "P": {
+        "bins": [
+          {
+            "lower": 0.0,
+            "mean_score": 0.013515544601012487,
+            "n": 317,
+            "observed": 0.006309148264984227
+          },
+          {
+            "lower": 0.2,
+            "mean_score": 0.2966986133743161,
+            "n": 13,
+            "observed": 0.3076923076923077
+          },
+          {
+            "lower": 0.4,
+            "mean_score": 0.5077380952380952,
+            "n": 5,
+            "observed": 0.4
+          },
+          {
+            "lower": 0.6,
+            "mean_score": 0.694499466003799,
+            "n": 8,
+            "observed": 1
+          }
+        ],
+        "brier": 0.017687112416314134
+      }
+    },
+    "G": {
+      "C": {
+        "bins": [
+          {
+            "lower": 0.0,
+            "mean_score": 0.01599540025729266,
+            "n": 330,
+            "observed": 0.012121212121212121
+          },
+          {
+            "lower": 0.4,
+            "mean_score": 0.4646934230382729,
+            "n": 4,
+            "observed": 1
+          },
+          {
+            "lower": 0.6,
+            "mean_score": 0.6312979302129589,
+            "n": 3,
+            "observed": 0
+          },
+          {
+            "lower": 0.8,
+            "mean_score": 0.9024341125236153,
+            "n": 6,
+            "observed": 1
+          }
+        ],
+        "brier": 0.018261642790138626
+      },
+      "P": {
+        "bins": [
+          {
+            "lower": 0.0,
+            "mean_score": 0.02508972875883557,
+            "n": 327,
+            "observed": 0.03363914373088685
+          },
+          {
+            "lower": 0.2,
+            "mean_score": 0.29942330396343714,
+            "n": 14,
+            "observed": 0.35714285714285715
+          },
+          {
+            "lower": 0.4,
+            "mean_score": 0.430018726486441,
+            "n": 2,
+            "observed": 0
+          }
+        ],
+        "brier": 0.04284812658218373
+      }
+    },
+    "GB": {
+      "C": {
+        "bins": [
+          {
+            "lower": 0.0,
+            "mean_score": 0.006559358310145488,
+            "n": 332,
+            "observed": 0.009036144578313253
+          },
+          {
+            "lower": 0.8,
+            "mean_score": 1.0,
+            "n": 11,
+            "observed": 1
+          }
+        ],
+        "brier": 0.009011181815501226
+      },
+      "P": {
+        "bins": [
+          {
+            "lower": 0.0,
+            "mean_score": 0.013084185506936583,
+            "n": 331,
+            "observed": 0.03323262839879154
+          },
+          {
+            "lower": 0.2,
+            "mean_score": 0.2841269841269841,
+            "n": 6,
+            "observed": 0
+          },
+          {
+            "lower": 0.8,
+            "mean_score": 1.0,
+            "n": 6,
+            "observed": 0.8333333333333334
+          }
+        ],
+        "brier": 0.03522541766279465
+      }
+    },
+    "GBO": {
+      "C": {
+        "bins": [
+          {
+            "lower": 0.0,
+            "mean_score": 0.015419461284481668,
+            "n": 330,
+            "observed": 0.00909090909090909
+          },
+          {
+            "lower": 0.2,
+            "mean_score": 0.2585703262786596,
+            "n": 3,
+            "observed": 0.6666666666666666
+          },
+          {
+            "lower": 0.4,
+            "mean_score": 0.5053907508051529,
+            "n": 3,
+            "observed": 0.6666666666666666
+          },
+          {
+            "lower": 0.6,
+            "mean_score": 0.7258768619162641,
+            "n": 3,
+            "observed": 1
+          },
+          {
+            "lower": 0.8,
+            "mean_score": 0.8340587797619048,
+            "n": 4,
+            "observed": 1
+          }
+        ],
+        "brier": 0.01438718539207441
+      },
+      "P": {
+        "bins": [
+          {
+            "lower": 0.0,
+            "mean_score": 0.017804452916357627,
+            "n": 321,
+            "observed": 0.006230529595015576
+          },
+          {
+            "lower": 0.2,
+            "mean_score": 0.26705586313531327,
+            "n": 14,
+            "observed": 0.42857142857142855
+          },
+          {
+            "lower": 0.4,
+            "mean_score": 0.48549069564694564,
+            "n": 3,
+            "observed": 1
+          },
+          {
+            "lower": 0.6,
+            "mean_score": 0.700099079068333,
+            "n": 4,
+            "observed": 1
+          },
+          {
+            "lower": 0.8,
+            "mean_score": 0.83515625,
+            "n": 1,
+            "observed": 1
+          }
+        ],
+        "brier": 0.02066492597582052
+      }
+    },
+    "GO": {
+      "C": {
+        "bins": [
+          {
+            "lower": 0.0,
+            "mean_score": 0.010074926007544406,
+            "n": 327,
+            "observed": 0.0030581039755351682
+          },
+          {
+            "lower": 0.2,
+            "mean_score": 0.2994217657458425,
+            "n": 6,
+            "observed": 0.6666666666666666
+          },
+          {
+            "lower": 0.4,
+            "mean_score": 0.46614583333333337,
+            "n": 1,
+            "observed": 0
+          },
+          {
+            "lower": 0.6,
+            "mean_score": 0.7091984160958904,
+            "n": 4,
+            "observed": 1
+          },
+          {
+            "lower": 0.8,
+            "mean_score": 0.9241666666666666,
+            "n": 5,
+            "observed": 1
+          }
+        ],
+        "brier": 0.011530541432127044
+      },
+      "P": {
+        "bins": [
+          {
+            "lower": 0.0,
+            "mean_score": 0.009253329485978342,
+            "n": 304,
+            "observed": 0.003289473684210526
+          },
+          {
+            "lower": 0.2,
+            "mean_score": 0.28321271860486846,
+            "n": 23,
+            "observed": 0.17391304347826086
+          },
+          {
+            "lower": 0.4,
+            "mean_score": 0.4428666106582351,
+            "n": 13,
+            "observed": 0.6153846153846154
+          },
+          {
+            "lower": 0.6,
+            "mean_score": 0.6610758165445666,
+            "n": 3,
+            "observed": 1
+          }
+        ],
+        "brier": 0.02352370569872188
+      }
+    },
+    "O": {
+      "C": {
+        "bins": [
+          {
+            "lower": 0.0,
+            "mean_score": 0.009499704859324061,
+            "n": 328,
+            "observed": 0.021341463414634148
+          },
+          {
+            "lower": 0.2,
+            "mean_score": 0.3304443121621008,
+            "n": 5,
+            "observed": 0.2
+          },
+          {
+            "lower": 0.4,
+            "mean_score": 0.5472826797660632,
+            "n": 3,
+            "observed": 0
+          },
+          {
+            "lower": 0.6,
+            "mean_score": 0.6839098225551454,
+            "n": 1,
+            "observed": 1
+          },
+          {
+            "lower": 0.8,
+            "mean_score": 0.8932079920771763,
+            "n": 6,
+            "observed": 0.8333333333333334
+          }
+        ],
+        "brier": 0.02859780368451961
+      },
+      "P": {
+        "bins": [
+          {
+            "lower": 0.0,
+            "mean_score": 0.009642123092791234,
+            "n": 324,
+            "observed": 0.015432098765432098
+          },
+          {
+            "lower": 0.2,
+            "mean_score": 0.24280588475806553,
+            "n": 2,
+            "observed": 0.5
+          },
+          {
+            "lower": 0.4,
+            "mean_score": 0.4715040447162363,
+            "n": 6,
+            "observed": 0
+          },
+          {
+            "lower": 0.6,
+            "mean_score": 0.6720201750168717,
+            "n": 1,
+            "observed": 0
+          },
+          {
+            "lower": 0.8,
+            "mean_score": 0.8983769654469913,
+            "n": 10,
+            "observed": 1
+          }
+        ],
+        "brier": 0.021265265968871995
+      }
+    }
+  },
+  "comparison": {
+    "ablations": {
+      "BO": 0.0,
+      "GB": 0.0,
+      "GO": 0.0
+    },
+    "baseline": "K",
+    "difference": 0.0,
+    "equal_family_difference": 0.0,
+    "families": 139,
+    "interval": [
+      0.0,
+      0.0
+    ],
+    "min_leave_one_family_out": 0.0,
+    "reference": "CPU replay with amortized batch prediction time"
+  },
+  "diagnostic": {
+    "five_point_room": false,
+    "gain_over_best_fixed": 0.0,
+    "ten_per_side": false
+  },
+  "format": "orbit-lab.proof-report.v1",
+  "label_seconds": 27.345606999999788,
+  "observation_seconds": 0.267637999999943,
+  "overlap": {
+    "C_only": 13,
+    "P_only": 15,
+    "both": 1,
+    "families": {
+      "C_only": 8,
+      "P_only": 7,
+      "both": 1,
+      "neither": 127
+    },
+    "gain_over_best_single": 0.037900874635568516,
+    "neither": 314,
+    "timeouts": 0,
+    "union": 29
+  },
+  "phase": "development",
+  "policies": {
+    "B": {
+      "first_hits": 24,
+      "proved": 29,
+      "seconds": 26.394038999999754,
+      "seconds_per_proof": 0.9101392758620604
+    },
+    "BO": {
+      "first_hits": 24,
+      "proved": 29,
+      "seconds": 26.59078899999976,
+      "seconds_per_proof": 0.9169237586206813
+    },
+    "C-100": {
+      "first_hits": 14,
+      "proved": 29,
+      "seconds": 26.48992799999979,
+      "seconds_per_proof": 0.913445793103441
+    },
+    "C-25": {
+      "first_hits": 0,
+      "proved": 16,
+      "seconds": 24.416565999999758,
+      "seconds_per_proof": 1.5260353749999849
+    },
+    "C-50": {
+      "first_hits": 13,
+      "proved": 28,
+      "seconds": 26.399995999999792,
+      "seconds_per_proof": 0.9428569999999926
+    },
+    "C-75": {
+      "first_hits": 14,
+      "proved": 29,
+      "seconds": 26.48992799999979,
+      "seconds_per_proof": 0.913445793103441
+    },
+    "G": {
+      "first_hits": 24,
+      "proved": 29,
+      "seconds": 26.43118199999977,
+      "seconds_per_proof": 0.9114200689655093
+    },
+    "GB": {
+      "first_hits": 26,
+      "proved": 29,
+      "seconds": 26.458045999999747,
+      "seconds_per_proof": 0.9123464137930948
+    },
+    "GBO": {
+      "first_hits": 25,
+      "proved": 29,
+      "seconds": 26.638337999999752,
+      "seconds_per_proof": 0.9185633793103363
+    },
+    "GO": {
+      "first_hits": 27,
+      "proved": 29,
+      "seconds": 26.58593799999976,
+      "seconds_per_proof": 0.9167564827586124
+    },
+    "K": {
+      "first_hits": 25,
+      "proved": 29,
+      "seconds": 26.378103999999734,
+      "seconds_per_proof": 0.9095897931034391
+    },
+    "O": {
+      "first_hits": 18,
+      "proved": 29,
+      "seconds": 26.66367699999976,
+      "seconds_per_proof": 0.9194371379310261
+    },
+    "P-100": {
+      "first_hits": 16,
+      "proved": 29,
+      "seconds": 26.520327999999754,
+      "seconds_per_proof": 0.9144940689655088
+    },
+    "P-25": {
+      "first_hits": 0,
+      "proved": 14,
+      "seconds": 23.637271999999797,
+      "seconds_per_proof": 1.688376571428557
+    },
+    "P-50": {
+      "first_hits": 16,
+      "proved": 29,
+      "seconds": 26.520327999999754,
+      "seconds_per_proof": 0.9144940689655088
+    },
+    "P-75": {
+      "first_hits": 16,
+      "proved": 29,
+      "seconds": 26.520327999999754,
+      "seconds_per_proof": 0.9144940689655088
+    },
+    "R": {
+      "first_hits": 17,
+      "proved": 29,
+      "seconds": 26.45299999999978,
+      "seconds_per_proof": 0.9121724137930959
+    },
+    "flush": {
+      "first_hits": 10,
+      "proved": 29,
+      "seconds": 26.588731999999748,
+      "seconds_per_proof": 0.9168528275861982
+    },
+    "growth": {
+      "first_hits": 16,
+      "proved": 29,
+      "seconds": 26.686898999999748,
+      "seconds_per_proof": 0.9202378965517155
+    },
+    "random": {
+      "first_hits": 16,
+      "proved": 29,
+      "seconds": 26.518315999999782,
+      "seconds_per_proof": 0.9144246896551649
+    }
+  },
+  "training_seconds": 2.089148999999999,
+  "width": {
+    "passed": 2792,
+    "seconds": 9.603166999999878,
+    "tested": 3135
+  },
+  "rows": [
+    {"C":{"elapsed":0.0014542080461978912,"seconds":0.001452000000000453,"status":"exhausted","tried":3},"P":{"elapsed":0.010265875607728958,"seconds":0.01026600000000144,"status":"exhausted","tried":540},"code":939,"family":"024414","split":"development"},
+    {"C":{"elapsed":0.0037753330543637276,"seconds":0.003771000000000413,"status":"exhausted","tried":3},"P":{"elapsed":0.013478041626513004,"seconds":0.013473999999995101,"status":"exhausted","tried":540},"code":945,"family":"024415","split":"development"},
+    {"C":{"elapsed":0.0010923752561211586,"seconds":0.001087999999995759,"status":"exhausted","tried":3},"P":{"elapsed":0.010397583246231079,"seconds":0.010396999999997547,"status":"exhausted","tried":540},"code":951,"family":"024410","split":"development"},
+    {"C":{"elapsed":0.0011914167553186417,"seconds":0.0011869999999980507,"status":"exhausted","tried":3},"P":{"elapsed":0.009256916120648384,"seconds":0.009256999999998072,"status":"exhausted","tried":540},"code":963,"family":"024412","split":"development"},
+    {"C":{"elapsed":0.004946041852235794,"seconds":0.004944999999999311,"status":"exhausted","tried":3},"P":{"elapsed":0.009388208389282227,"seconds":0.009385000000001753,"status":"exhausted","tried":540},"code":969,"family":"024413","split":"development"},
+    {"C":{"elapsed":0.002045832574367523,"seconds":0.002044000000005042,"status":"exhausted","tried":3},"P":{"elapsed":0.010685707442462444,"seconds":0.010681000000001717,"status":"exhausted","tried":540},"code":1155,"family":"034414","split":"development"},
+    {"C":{"elapsed":0.005766415968537331,"seconds":0.005762000000004264,"status":"exhausted","tried":3},"P":{"elapsed":0.009985917247831821,"seconds":0.00998199999999727,"status":"exhausted","tried":540},"code":1179,"family":"034412","split":"development"},
+    {"C":{"elapsed":0.0008816253393888474,"seconds":0.0008769999999991285,"status":"exhausted","tried":3},"P":{"elapsed":0.009526750072836876,"seconds":0.009523999999998978,"status":"exhausted","tried":540},"code":1185,"family":"034413","split":"development"},
+    {"C":{"elapsed":0.0017990423366427422,"seconds":0.0017970000000033792,"status":"exhausted","tried":3},"P":{"elapsed":0.016190292313694954,"seconds":0.016188999999997122,"status":"exhausted","tried":540},"code":1395,"family":"021432","split":"development"},
+    {"C":{"elapsed":0.0011820411309599876,"seconds":0.0011809999999989884,"status":"exhausted","tried":3},"P":{"elapsed":0.00936345849186182,"seconds":0.009361999999999426,"status":"exhausted","tried":540},"code":1452,"family":"024010","split":"development"},
+    {"C":{"elapsed":0.00595620833337307,"seconds":0.005955000000000155,"status":"exhausted","tried":3},"P":{"elapsed":0.012617957778275013,"seconds":0.012616999999998768,"status":"exhausted","tried":540},"code":1611,"family":"031432","split":"development"},
+    {"C":{"elapsed":0.0013175420463085175,"seconds":0.0013170000000002346,"status":"exhausted","tried":3},"P":{"elapsed":0.009635415859520435,"seconds":0.009634999999999394,"status":"exhausted","tried":540},"code":1668,"family":"024110","split":"development"},
+    {"C":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.8160490831360221,"parameters":{"depth":5},"proof":"proofs/Proof92d2f1b67c77c44349c1f232eb99e57286f5a192c7c03848961eb294a0a360bc.lean","seconds":0.8044020000000032,"sha256":"92d2f1b67c77c44349c1f232eb99e57286f5a192c7c03848961eb294a0a360bc","status":"checked","theorem":"cyclesC1674","tried":3},"P":{"elapsed":0.013397624716162682,"seconds":0.013397000000004766,"status":"exhausted","tried":540},"code":1674,"family":"034110","split":"development"},
+    {"C":{"elapsed":0.0012122085317969322,"seconds":0.0012109999999978527,"status":"exhausted","tried":3},"P":{"elapsed":0.010122042149305344,"seconds":0.010121999999995523,"status":"exhausted","tried":540},"code":1884,"family":"024210","split":"development"},
+    {"C":{"elapsed":0.000865500420331955,"seconds":0.0008650000000045566,"status":"exhausted","tried":3},"P":{"elapsed":0.01007095817476511,"seconds":0.010069999999998913,"status":"exhausted","tried":540},"code":1920,"family":"025210","split":"development"},
+    {"C":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.6355242496356368,"parameters":{"depth":1},"proof":"proofs/Proof162fbcc2f69ac4dc178b76d3c479841fcbfc42cf193bee5da005b673e39a286d.lean","seconds":0.6247859999999967,"sha256":"162fbcc2f69ac4dc178b76d3c479841fcbfc42cf193bee5da005b673e39a286d","status":"checked","theorem":"cyclesC2049","tried":1},"P":{"elapsed":0.012273125350475311,"seconds":0.012271999999999395,"status":"exhausted","tried":540},"code":2049,"family":"011532","split":"development"},
+    {"C":{"elapsed":0.002279583364725113,"seconds":0.0022779999999968936,"status":"exhausted","tried":3},"P":{"elapsed":0.010126832872629166,"seconds":0.010125999999999635,"status":"exhausted","tried":540},"code":2100,"family":"024310","split":"development"},
+    {"C":{"elapsed":0.003026832826435566,"seconds":0.0030240000000034684,"status":"exhausted","tried":3},"P":{"elapsed":0.009962291456758976,"seconds":0.009960999999997,"status":"exhausted","tried":540},"code":2136,"family":"025310","split":"development"},
+    {"C":{"elapsed":0.000427749939262867,"seconds":0.0004269999999984009,"status":"exhausted","tried":3},"P":{"elapsed":0.01042716670781374,"seconds":0.010425999999998936,"status":"exhausted","tried":540},"code":2142,"family":"035310","split":"development"},
+    {"C":{"elapsed":0.002597833052277565,"seconds":0.0025960000000040395,"status":"exhausted","tried":3},"P":{"elapsed":0.010088375769555569,"seconds":0.0100879999999961,"status":"exhausted","tried":540},"code":2235,"family":"025414","split":"development"},
+    {"C":{"elapsed":0.003088708035647869,"seconds":0.003088000000001756,"status":"exhausted","tried":3},"P":{"elapsed":0.010931791737675667,"seconds":0.010930999999999358,"status":"exhausted","tried":540},"code":2241,"family":"025415","split":"development"},
+    {"C":{"elapsed":0.0013894159346818924,"seconds":0.0013879999999986126,"status":"exhausted","tried":3},"P":{"elapsed":0.00958075001835823,"seconds":0.0095799999999997,"status":"exhausted","tried":540},"code":2253,"family":"025411","split":"development"},
+    {"C":{"elapsed":0.0016647502779960632,"seconds":0.0016639999999981114,"status":"exhausted","tried":3},"P":{"elapsed":0.009200875647366047,"seconds":0.009199999999999875,"status":"exhausted","tried":540},"code":2259,"family":"025412","split":"development"},
+    {"C":{"elapsed":0.01759191695600748,"seconds":0.01758999999999844,"status":"exhausted","tried":3},"P":{"elapsed":0.009351749904453754,"seconds":0.00935100000000233,"status":"exhausted","tried":540},"code":2265,"family":"025413","split":"development"},
+    {"C":{"elapsed":0.0011889999732375145,"seconds":0.0011879999999990787,"status":"exhausted","tried":3},"P":{"elapsed":0.010115583427250385,"seconds":0.010109999999997399,"status":"exhausted","tried":540},"code":2316,"family":"024410","split":"development"},
+    {"C":{"elapsed":0.011801250278949738,"seconds":0.011794999999999334,"status":"exhausted","tried":3},"P":{"elapsed":0.015641458332538605,"seconds":0.015637000000001677,"status":"exhausted","tried":540},"code":3726,"family":"031520","split":"development"},
+    {"C":{"elapsed":0.0014173751696944237,"seconds":0.0014150000000014984,"status":"exhausted","tried":3},"P":{"elapsed":0.00884308386594057,"seconds":0.00883800000000079,"status":"exhausted","tried":540},"code":5366,"family":"024212","split":"development"},
+    {"C":{"elapsed":0.0007967092096805573,"seconds":0.0007949999999965485,"status":"exhausted","tried":3},"P":{"elapsed":0.008829332888126373,"seconds":0.008828000000001168,"status":"exhausted","tried":540},"code":5367,"family":"025212","split":"development"},
+    {"C":{"elapsed":0.001107499934732914,"seconds":0.0011069999999975266,"status":"exhausted","tried":3},"P":{"elapsed":0.010681208223104477,"seconds":0.010673999999998074,"status":"exhausted","tried":540},"code":5378,"family":"024412","split":"development"},
+    {"C":{"elapsed":0.0014493754133582115,"seconds":0.001447999999996341,"status":"exhausted","tried":3},"P":{"elapsed":0.010534792207181454,"seconds":0.010530000000002815,"status":"exhausted","tried":540},"code":5379,"family":"025412","split":"development"},
+    {"C":{"elapsed":0.0017785001546144485,"seconds":0.0017770000000005837,"status":"exhausted","tried":3},"P":{"elapsed":0.01164708286523819,"seconds":0.011642999999999404,"status":"exhausted","tried":540},"code":5384,"family":"024512","split":"development"},
+    {"C":{"elapsed":0.0014082929119467735,"seconds":0.001402999999999821,"status":"exhausted","tried":3},"P":{"elapsed":0.010732749477028847,"seconds":0.010730999999999824,"status":"exhausted","tried":540},"code":5396,"family":"024112","split":"development"},
+    {"C":{"elapsed":0.0017794594168663025,"seconds":0.0017739999999974998,"status":"exhausted","tried":3},"P":{"elapsed":0.00887495931237936,"seconds":0.008874000000002269,"status":"exhausted","tried":540},"code":5583,"family":"025213","split":"development"},
+    {"C":{"elapsed":0.004866832867264748,"seconds":0.004865999999999815,"status":"exhausted","tried":3},"P":{"elapsed":0.009008041583001614,"seconds":0.009006999999996879,"status":"exhausted","tried":540},"code":5588,"family":"024313","split":"development"},
+    {"C":{"elapsed":0.004546999931335449,"seconds":0.004542999999998187,"status":"exhausted","tried":3},"P":{"elapsed":0.011078041978180408,"seconds":0.011078000000001254,"status":"exhausted","tried":540},"code":5594,"family":"024413","split":"development"},
+    {"C":{"elapsed":0.015827166847884655,"seconds":0.015826000000000562,"status":"exhausted","tried":3},"P":{"elapsed":0.00989754218608141,"seconds":0.009893999999995629,"status":"exhausted","tried":540},"code":5595,"family":"025413","split":"development"},
+    {"C":{"elapsed":0.005219625309109688,"seconds":0.005217999999999279,"status":"exhausted","tried":3},"P":{"elapsed":0.01306924968957901,"seconds":0.013065000000000992,"status":"exhausted","tried":540},"code":5606,"family":"024013","split":"development"},
+    {"C":{"elapsed":0.0050171250477433205,"seconds":0.005015999999997689,"status":"exhausted","tried":3},"P":{"elapsed":0.01075887493789196,"seconds":0.01075800000000271,"status":"exhausted","tried":540},"code":5612,"family":"024113","split":"development"},
+    {"C":{"elapsed":0.0049406252801418304,"seconds":0.004935999999997165,"status":"exhausted","tried":3},"P":{"elapsed":0.009583542123436928,"seconds":0.009584000000000259,"status":"exhausted","tried":540},"code":5799,"family":"025214","split":"development"},
+    {"C":{"elapsed":0.002643958665430546,"seconds":0.0026430000000026155,"status":"exhausted","tried":3},"P":{"elapsed":0.01039000041782856,"seconds":0.010389000000003534,"status":"exhausted","tried":540},"code":5804,"family":"024314","split":"development"},
+    {"C":{"elapsed":0.01763766724616289,"seconds":0.01763300000000001,"status":"exhausted","tried":3},"P":{"elapsed":0.009186958894133568,"seconds":0.009185999999999694,"status":"exhausted","tried":540},"code":5805,"family":"025314","split":"development"},
+    {"C":{"elapsed":0.0012366250157356262,"seconds":0.0012340000000001794,"status":"exhausted","tried":3},"P":{"elapsed":0.012126791290938854,"seconds":0.012122999999998996,"status":"exhausted","tried":540},"code":5810,"family":"024414","split":"development"},
+    {"C":{"elapsed":0.0022644167765975,"seconds":0.0022630000000027906,"status":"exhausted","tried":3},"P":{"elapsed":0.012284749187529087,"seconds":0.012283000000000044,"status":"exhausted","tried":540},"code":5811,"family":"025414","split":"development"},
+    {"C":{"elapsed":0.0023677926510572433,"seconds":0.0023640000000000327,"status":"exhausted","tried":3},"P":{"elapsed":0.01276212465018034,"seconds":0.01276200000000216,"status":"exhausted","tried":540},"code":5816,"family":"024514","split":"development"},
+    {"C":{"elapsed":0.0018585417419672012,"seconds":0.001856999999997555,"status":"exhausted","tried":3},"P":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.7336798328906298,"parameters":{"j":1,"k":1,"weights":[2,1]},"proof":"proofs/Proof33662eaab5620bb41ddf3f86ee21fa9ecc910c31dc90e802823a17b10a0f966e.lean","seconds":0.7219910000000027,"sha256":"33662eaab5620bb41ddf3f86ee21fa9ecc910c31dc90e802823a17b10a0f966e","status":"checked","theorem":"cyclesP5817","tried":184},"code":5817,"family":"025514","split":"development"},
+    {"C":{"elapsed":0.001444416120648384,"seconds":0.0014389999999977476,"status":"exhausted","tried":3},"P":{"elapsed":0.013955791480839252,"seconds":0.013955000000002826,"status":"exhausted","tried":540},"code":5822,"family":"024014","split":"development"},
+    {"C":{"elapsed":0.0014209998771548271,"seconds":0.0014200000000030855,"status":"exhausted","tried":3},"P":{"elapsed":0.013389416970312595,"seconds":0.013384999999999536,"status":"exhausted","tried":540},"code":5828,"family":"024114","split":"development"},
+    {"C":{"elapsed":0.002581292763352394,"seconds":0.0025769999999951665,"status":"exhausted","tried":3},"P":{"elapsed":0.019705415703356266,"seconds":0.01970500000000186,"status":"exhausted","tried":540},"code":5829,"family":"025114","split":"development"},
+    {"C":{"elapsed":0.002663416787981987,"seconds":0.0026620000000008304,"status":"exhausted","tried":3},"P":{"elapsed":0.009341541677713394,"seconds":0.00933700000000215,"status":"exhausted","tried":540},"code":6014,"family":"024215","split":"development"},
+    {"C":{"elapsed":0.0013574585318565369,"seconds":0.001356000000001245,"status":"exhausted","tried":3},"P":{"elapsed":0.009004625491797924,"seconds":0.009002999999999872,"status":"exhausted","tried":540},"code":6015,"family":"025215","split":"development"},
+    {"C":{"elapsed":0.00382795836776495,"seconds":0.0038239999999944985,"status":"exhausted","tried":3},"P":{"elapsed":0.009061875753104687,"seconds":0.009056999999998538,"status":"exhausted","tried":540},"code":6021,"family":"025315","split":"development"},
+    {"C":{"elapsed":0.003092625178396702,"seconds":0.0030909999999977344,"status":"exhausted","tried":3},"P":{"elapsed":0.017164583317935467,"seconds":0.017164000000001067,"status":"exhausted","tried":540},"code":6026,"family":"024415","split":"development"},
+    {"C":{"elapsed":0.002519916743040085,"seconds":0.0025130000000004316,"status":"exhausted","tried":3},"P":{"elapsed":0.01468129176646471,"seconds":0.014680000000005577,"status":"exhausted","tried":540},"code":6027,"family":"025415","split":"development"},
+    {"C":{"elapsed":0.0015702927485108376,"seconds":0.0015689999999963788,"status":"exhausted","tried":3},"P":{"elapsed":0.010919082909822464,"seconds":0.010914999999997121,"status":"exhausted","tried":540},"code":6038,"family":"024015","split":"development"},
+    {"C":{"elapsed":0.0023382902145385742,"seconds":0.0023370000000042523,"status":"exhausted","tried":3},"P":{"elapsed":0.009896082803606987,"seconds":0.009892000000000678,"status":"exhausted","tried":540},"code":6044,"family":"024115","split":"development"},
+    {"C":{"elapsed":0.0038725407794117928,"seconds":0.0038669999999996207,"status":"exhausted","tried":3},"P":{"elapsed":0.017634041607379913,"seconds":0.017634000000001038,"status":"exhausted","tried":540},"code":6045,"family":"025115","split":"development"},
+    {"C":{"elapsed":0.0014937501400709152,"seconds":0.0014889999999994075,"status":"exhausted","tried":3},"P":{"elapsed":0.01487191766500473,"seconds":0.014870999999999412,"status":"exhausted","tried":540},"code":6230,"family":"024210","split":"development"},
+    {"C":{"elapsed":0.0013959584757685661,"seconds":0.0013909999999981437,"status":"exhausted","tried":3},"P":{"elapsed":0.010139166377484798,"seconds":0.010138000000004865,"status":"exhausted","tried":540},"code":6231,"family":"025210","split":"development"},
+    {"C":{"elapsed":0.002526167780160904,"seconds":0.002524999999998556,"status":"exhausted","tried":3},"P":{"elapsed":0.014354375191032887,"seconds":0.014349000000002832,"status":"exhausted","tried":540},"code":6236,"family":"024310","split":"development"},
+    {"C":{"elapsed":0.0027420008555054665,"seconds":0.0027380000000007954,"status":"exhausted","tried":3},"P":{"elapsed":0.010010208934545517,"seconds":0.01000900000000371,"status":"exhausted","tried":540},"code":6237,"family":"025310","split":"development"},
+    {"C":{"elapsed":0.0010103331878781319,"seconds":0.0010079999999987876,"status":"exhausted","tried":3},"P":{"elapsed":0.013326541520655155,"seconds":0.013325999999999283,"status":"exhausted","tried":540},"code":6242,"family":"024410","split":"development"},
+    {"C":{"elapsed":0.0012394580990076065,"seconds":0.001234999999994102,"status":"exhausted","tried":3},"P":{"elapsed":0.012153916992247105,"seconds":0.01215299999999786,"status":"exhausted","tried":540},"code":6254,"family":"024010","split":"development"},
+    {"C":{"elapsed":0.0012965826317667961,"seconds":0.0012949999999989359,"status":"exhausted","tried":3},"P":{"elapsed":0.01254379190504551,"seconds":0.012539000000003853,"status":"exhausted","tried":540},"code":6260,"family":"024110","split":"development"},
+    {"C":{"elapsed":0.0014550834894180298,"seconds":0.0014540000000025088,"status":"exhausted","tried":3},"P":{"elapsed":0.01288012508302927,"seconds":0.01287600000000566,"status":"exhausted","tried":540},"code":6446,"family":"024211","split":"development"},
+    {"C":{"elapsed":0.0024425406008958817,"seconds":0.0024370000000004666,"status":"exhausted","tried":3},"P":{"elapsed":0.01784895919263363,"seconds":0.017849000000005333,"status":"exhausted","tried":540},"code":6452,"family":"024311","split":"development"},
+    {"C":{"elapsed":0.003366791643202305,"seconds":0.0033619999999956462,"status":"exhausted","tried":3},"P":{"elapsed":0.008975707925856113,"seconds":0.008974999999999511,"status":"exhausted","tried":540},"code":6453,"family":"025311","split":"development"},
+    {"C":{"elapsed":0.001323707401752472,"seconds":0.001322999999999297,"status":"exhausted","tried":3},"P":{"elapsed":0.01179866585880518,"seconds":0.01179800000000597,"status":"exhausted","tried":540},"code":6459,"family":"025411","split":"development"},
+    {"C":{"elapsed":0.0012392913922667503,"seconds":0.0012380000000007385,"status":"exhausted","tried":3},"P":{"elapsed":0.012783500365912914,"seconds":0.012781999999994298,"status":"exhausted","tried":540},"code":6470,"family":"024011","split":"development"},
+    {"C":{"elapsed":0.0012967074289917946,"seconds":0.0012959999999964111,"status":"exhausted","tried":3},"P":{"elapsed":0.012220125645399094,"seconds":0.012219000000001756,"status":"exhausted","tried":540},"code":6476,"family":"024111","split":"development"},
+    {"C":{"elapsed":0.0024033328518271446,"seconds":0.002400000000001512,"status":"exhausted","tried":3},"P":{"elapsed":0.012712416239082813,"seconds":0.012707999999996389,"status":"exhausted","tried":540},"code":8091,"family":"031423","split":"development"},
+    {"C":{"elapsed":0.0027973344549536705,"seconds":0.0027940000000015175,"status":"exhausted","tried":3},"P":{"elapsed":0.015311832539737225,"seconds":0.015310999999996966,"status":"exhausted","tried":540},"code":8097,"family":"031523","split":"development"},
+    {"C":{"elapsed":0.0028127506375312805,"seconds":0.002811000000001229,"status":"exhausted","tried":3},"P":{"elapsed":0.010339374653995037,"seconds":0.010334999999997763,"status":"exhausted","tried":540},"code":8715,"family":"024514","split":"development"},
+    {"C":{"elapsed":0.0020061666145920753,"seconds":0.0020000000000024443,"status":"exhausted","tried":3},"P":{"elapsed":0.009744499810039997,"seconds":0.009743999999997754,"status":"exhausted","tried":540},"code":8739,"family":"024512","split":"development"},
+    {"C":{"elapsed":0.0005935821682214737,"seconds":0.0005920000000045889,"status":"exhausted","tried":3},"P":{"elapsed":0.014256666414439678,"seconds":0.014256000000003155,"status":"exhausted","tried":540},"code":8937,"family":"034515","split":"development"},
+    {"C":{"elapsed":0.01727412547916174,"seconds":0.01726899999999887,"status":"exhausted","tried":3},"P":{"elapsed":0.010730292648077011,"seconds":0.010725000000000762,"status":"exhausted","tried":540},"code":8955,"family":"034512","split":"development"},
+    {"C":{"elapsed":0.0029210420325398445,"seconds":0.002917000000003611,"status":"exhausted","tried":3},"P":{"elapsed":0.010018124245107174,"seconds":0.010017000000004828,"status":"exhausted","tried":540},"code":8961,"family":"034513","split":"development"},
+    {"C":{"elapsed":0.0021181246265769005,"seconds":0.0021170000000054756,"status":"exhausted","tried":3},"P":{"elapsed":0.020861667580902576,"seconds":0.02085999999999899,"status":"exhausted","tried":540},"code":9171,"family":"021433","split":"development"},
+    {"C":{"elapsed":0.0011744583025574684,"seconds":0.0011739999999988981,"status":"exhausted","tried":3},"P":{"elapsed":0.009846709668636322,"seconds":0.009843000000003599,"status":"exhausted","tried":540},"code":9228,"family":"024011","split":"development"},
+    {"C":{"elapsed":0.0016467496752738953,"seconds":0.0016460000000009245,"status":"exhausted","tried":3},"P":{"elapsed":0.014246542006731033,"seconds":0.01424300000000045,"status":"exhausted","tried":540},"code":9387,"family":"031433","split":"development"},
+    {"C":{"elapsed":0.0013278750702738762,"seconds":0.0013239999999967722,"status":"exhausted","tried":3},"P":{"elapsed":0.00920337438583374,"seconds":0.009202999999999406,"status":"exhausted","tried":540},"code":9444,"family":"024111","split":"development"},
+    {"C":{"elapsed":0.0018617920577526093,"seconds":0.0018560000000036325,"status":"exhausted","tried":3},"P":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.7472754595801234,"parameters":{"j":0,"k":2,"weights":[3,1]},"proof":"proofs/Proof307d9bfeb5dfaae4427fa063bf1045fd09ba29139c9299c2e0c55593e60b730e.lean","seconds":0.7361319999999978,"sha256":"307d9bfeb5dfaae4427fa063bf1045fd09ba29139c9299c2e0c55593e60b730e","status":"checked","theorem":"cyclesP9486","tried":97},"code":9486,"family":"035111","split":"development"},
+    {"C":{"elapsed":0.0012123342603445053,"seconds":0.0012100000000003774,"status":"exhausted","tried":3},"P":{"elapsed":0.00933074951171875,"seconds":0.009326999999998975,"status":"exhausted","tried":540},"code":9660,"family":"024211","split":"development"},
+    {"C":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.631501124240458,"parameters":{"depth":1},"proof":"proofs/Proof9d91ea6db6b256c5c65b683fcd08bf516885adf2c0e857b12bb0b10202f97277.lean","seconds":0.6203900000000004,"sha256":"9d91ea6db6b256c5c65b683fcd08bf516885adf2c0e857b12bb0b10202f97277","status":"checked","theorem":"cyclesC9819","tried":1},"P":{"elapsed":0.0114935003221035,"seconds":0.011492000000004055,"status":"exhausted","tried":540},"code":9819,"family":"011433","split":"development"},
+    {"C":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.6359453750774264,"parameters":{"depth":1},"proof":"proofs/Proof425cf59e8843957b7c18b23a5a1faac385c307c85d2e515602b33508d36228f7.lean","seconds":0.622716000000004,"sha256":"425cf59e8843957b7c18b23a5a1faac385c307c85d2e515602b33508d36228f7","status":"checked","theorem":"cyclesC9825","tried":1},"P":{"elapsed":0.011562082916498184,"seconds":0.011561000000000377,"status":"exhausted","tried":540},"code":9825,"family":"011533","split":"development"},
+    {"C":{"elapsed":0.002355000004172325,"seconds":0.002353000000006489,"status":"exhausted","tried":3},"P":{"elapsed":0.009187249466776848,"seconds":0.00918699999999717,"status":"exhausted","tried":540},"code":9876,"family":"024311","split":"development"},
+    {"C":{"elapsed":0.003853917121887207,"seconds":0.0038519999999948595,"status":"exhausted","tried":3},"P":{"elapsed":0.00964808277785778,"seconds":0.00964599999999649,"status":"exhausted","tried":540},"code":9912,"family":"025311","split":"development"},
+    {"C":{"elapsed":0.00026074983179569244,"seconds":0.0002589999999997872,"status":"exhausted","tried":3},"P":{"elapsed":0.009515542536973953,"seconds":0.009511000000003378,"status":"exhausted","tried":540},"code":9918,"family":"035311","split":"development"},
+    {"C":{"elapsed":0.00215141661465168,"seconds":0.0021459999999962065,"status":"exhausted","tried":3},"P":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.8811748754233122,"parameters":{"j":2,"k":1,"weights":[2,1]},"proof":"proofs/Prooff7bbbc2610088629f4beab620b9beb218418f4298b0b075aeb79d39dd62f19c0.lean","seconds":0.8684670000000096,"sha256":"f7bbbc2610088629f4beab620b9beb218418f4298b0b075aeb79d39dd62f19c0","status":"checked","theorem":"cyclesP10011","tried":364},"code":10011,"family":"025514","split":"development"},
+    {"C":{"elapsed":0.001608874648809433,"seconds":0.0016050000000049636,"status":"exhausted","tried":3},"P":{"elapsed":0.009382042102515697,"seconds":0.009381999999995116,"status":"exhausted","tried":540},"code":10128,"family":"025411","split":"development"},
+    {"C":{"elapsed":0.002515125088393688,"seconds":0.002513999999997907,"status":"exhausted","tried":3},"P":{"elapsed":0.010500624775886536,"seconds":0.010497000000000867,"status":"exhausted","tried":540},"code":10227,"family":"035514","split":"development"},
+    {"C":{"elapsed":0.004125290550291538,"seconds":0.004122999999999877,"status":"exhausted","tried":3},"P":{"elapsed":0.010747499763965607,"seconds":0.010742999999997949,"status":"exhausted","tried":540},"code":11286,"family":"031421","split":"development"},
+    {"C":{"elapsed":0.0019305003806948662,"seconds":0.0019279999999994857,"status":"exhausted","tried":3},"P":{"elapsed":0.014432625845074654,"seconds":0.014431999999999334,"status":"exhausted","tried":540},"code":12576,"family":"021431","split":"development"},
+    {"C":{"elapsed":0.005688042379915714,"seconds":0.005684000000002243,"status":"exhausted","tried":3},"P":{"elapsed":0.009994207881391048,"seconds":0.009993999999998948,"status":"exhausted","tried":540},"code":12582,"family":"031431","split":"development"},
+    {"C":{"elapsed":0.022630291059613228,"seconds":0.022626000000002477,"status":"exhausted","tried":3},"P":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.8197189588099718,"parameters":{"j":0,"k":2,"weights":[3,1]},"proof":"proofs/Proofd6408f5546a13d57c747297be987f41b8965e40de7b11a7fd8cf7114cc09e530.lean","seconds":0.8076989999999995,"sha256":"d6408f5546a13d57c747297be987f41b8965e40de7b11a7fd8cf7114cc09e530","status":"checked","theorem":"cyclesP12798","tried":97},"code":12798,"family":"031531","split":"development"},
+    {"C":{"elapsed":0.001786750741302967,"seconds":0.001784000000000674,"status":"exhausted","tried":3},"P":{"elapsed":0.008886166848242283,"seconds":0.008884999999999366,"status":"exhausted","tried":540},"code":13143,"family":"035212","split":"development"},
+    {"C":{"elapsed":0.0022178329527378082,"seconds":0.002210999999995522,"status":"exhausted","tried":3},"P":{"elapsed":0.008835624903440475,"seconds":0.008833999999993125,"status":"exhausted","tried":540},"code":13148,"family":"034312","split":"development"},
+    {"C":{"elapsed":0.005540582351386547,"seconds":0.005539999999996326,"status":"exhausted","tried":3},"P":{"elapsed":0.01087650004774332,"seconds":0.010873000000003685,"status":"exhausted","tried":540},"code":13154,"family":"034412","split":"development"},
+    {"C":{"elapsed":0.015774458646774292,"seconds":0.015772999999995818,"status":"exhausted","tried":3},"P":{"elapsed":0.011832958087325096,"seconds":0.011831999999998288,"status":"exhausted","tried":540},"code":13160,"family":"034512","split":"development"},
+    {"C":{"elapsed":0.0023666666820645332,"seconds":0.0023619999999908714,"status":"exhausted","tried":3},"P":{"elapsed":0.009960750117897987,"seconds":0.00996000000000663,"status":"exhausted","tried":540},"code":13166,"family":"034012","split":"development"},
+    {"C":{"elapsed":0.0025866664946079254,"seconds":0.0025819999999967536,"status":"exhausted","tried":3},"P":{"elapsed":0.009232957847416401,"seconds":0.009229000000004817,"status":"exhausted","tried":540},"code":13167,"family":"035012","split":"development"},
+    {"C":{"elapsed":0.002223874442279339,"seconds":0.002223000000000752,"status":"exhausted","tried":3},"P":{"elapsed":0.009947500191628933,"seconds":0.009942999999999813,"status":"exhausted","tried":540},"code":13172,"family":"034112","split":"development"},
+    {"C":{"elapsed":0.001127125695347786,"seconds":0.001125000000001819,"status":"exhausted","tried":3},"P":{"elapsed":0.009087834507226944,"seconds":0.009082999999989738,"status":"exhausted","tried":540},"code":13358,"family":"034213","split":"development"},
+    {"C":{"elapsed":0.0015176255255937576,"seconds":0.0015159999999951879,"status":"exhausted","tried":3},"P":{"elapsed":0.008882708847522736,"seconds":0.00888100000000236,"status":"exhausted","tried":540},"code":13359,"family":"035213","split":"development"},
+    {"C":{"elapsed":0.00020729191601276398,"seconds":0.00020600000000570162,"status":"exhausted","tried":3},"P":{"elapsed":0.009052125737071037,"seconds":0.009046999999995364,"status":"exhausted","tried":540},"code":13364,"family":"034313","split":"development"},
+    {"C":{"elapsed":0.00020737480372190475,"seconds":0.00020600000000570162,"status":"exhausted","tried":3},"P":{"elapsed":0.008981708437204361,"seconds":0.008977000000001567,"status":"exhausted","tried":540},"code":13365,"family":"035313","split":"development"},
+    {"C":{"elapsed":0.0008097076788544655,"seconds":0.0008090000000038344,"status":"exhausted","tried":3},"P":{"elapsed":0.011002125218510628,"seconds":0.01100199999999063,"status":"exhausted","tried":540},"code":13370,"family":"034413","split":"development"},
+    {"C":{"elapsed":0.0024789152666926384,"seconds":0.002473999999999421,"status":"exhausted","tried":3},"P":{"elapsed":0.012237249873578548,"seconds":0.012233000000001937,"status":"exhausted","tried":540},"code":13376,"family":"034513","split":"development"},
+    {"C":{"elapsed":0.0005306676030158997,"seconds":0.0005290000000002237,"status":"exhausted","tried":3},"P":{"elapsed":0.01012995932251215,"seconds":0.01012699999999711,"status":"exhausted","tried":540},"code":13382,"family":"034013","split":"development"},
+    {"C":{"elapsed":0.000742708332836628,"seconds":0.0007409999999978822,"status":"exhausted","tried":3},"P":{"elapsed":0.010443707928061485,"seconds":0.010442999999995095,"status":"exhausted","tried":540},"code":13383,"family":"035013","split":"development"},
+    {"C":{"elapsed":0.0007655424997210503,"seconds":0.0007639999999966562,"status":"exhausted","tried":3},"P":{"elapsed":0.009831375442445278,"seconds":0.009826999999994257,"status":"exhausted","tried":540},"code":13388,"family":"034113","split":"development"},
+    {"C":{"elapsed":0.0027167918160557747,"seconds":0.002716000000006602,"status":"exhausted","tried":3},"P":{"elapsed":0.01164925005286932,"seconds":0.011645999999998935,"status":"exhausted","tried":540},"code":13574,"family":"034214","split":"development"},
+    {"C":{"elapsed":0.0013034585863351822,"seconds":0.0013010000000051036,"status":"exhausted","tried":3},"P":{"elapsed":0.01054100040346384,"seconds":0.010539999999998884,"status":"exhausted","tried":540},"code":13580,"family":"034314","split":"development"},
+    {"C":{"elapsed":0.003328166902065277,"seconds":0.003324000000006322,"status":"exhausted","tried":3},"P":{"elapsed":0.009251624345779419,"seconds":0.009247999999999479,"status":"exhausted","tried":540},"code":13581,"family":"035314","split":"development"},
+    {"C":{"elapsed":0.0017527081072330475,"seconds":0.0017509999999987258,"status":"exhausted","tried":3},"P":{"elapsed":0.01204383373260498,"seconds":0.012042999999998472,"status":"exhausted","tried":540},"code":13586,"family":"034414","split":"development"},
+    {"C":{"elapsed":0.0020901672542095184,"seconds":0.002088000000000534,"status":"exhausted","tried":3},"P":{"elapsed":0.011901125311851501,"seconds":0.01189700000000471,"status":"exhausted","tried":540},"code":13593,"family":"035514","split":"development"},
+    {"C":{"elapsed":0.004583541303873062,"seconds":0.004582999999996673,"status":"exhausted","tried":3},"P":{"elapsed":0.011330834589898586,"seconds":0.011331000000005531,"status":"exhausted","tried":540},"code":13598,"family":"034014","split":"development"},
+    {"C":{"elapsed":0.01821495871990919,"seconds":0.018211000000000865,"status":"exhausted","tried":3},"P":{"elapsed":0.009351832792162895,"seconds":0.009351000000009435,"status":"exhausted","tried":540},"code":13790,"family":"034215","split":"development"},
+    {"C":{"elapsed":0.004477000795304775,"seconds":0.00447300000000439,"status":"exhausted","tried":3},"P":{"elapsed":0.008906083181500435,"seconds":0.008901999999991972,"status":"exhausted","tried":540},"code":13791,"family":"035215","split":"development"},
+    {"C":{"elapsed":0.003264250233769417,"seconds":0.0032620000000065374,"status":"exhausted","tried":3},"P":{"elapsed":0.009970665909349918,"seconds":0.009966000000005693,"status":"exhausted","tried":540},"code":13796,"family":"034315","split":"development"},
+    {"C":{"elapsed":0.0016659591346979141,"seconds":0.001665000000002692,"status":"exhausted","tried":3},"P":{"elapsed":0.009126374498009682,"seconds":0.00912599999999486,"status":"exhausted","tried":540},"code":13797,"family":"035315","split":"development"},
+    {"C":{"elapsed":0.0004521254450082779,"seconds":0.00044999999999362217,"status":"exhausted","tried":3},"P":{"elapsed":0.017095042392611504,"seconds":0.017090999999993528,"status":"exhausted","tried":540},"code":13808,"family":"034515","split":"development"},
+    {"C":{"elapsed":0.02265350054949522,"seconds":0.022652000000007888,"status":"exhausted","tried":3},"P":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.8223416246473789,"parameters":{"j":0,"k":2,"weights":[2,1]},"proof":"proofs/Proof2db690570811b7929af82e67930cadf9da0295849cd8ebc1a72be6bcc0c7c451.lean","seconds":0.8167680000000033,"sha256":"2db690570811b7929af82e67930cadf9da0295849cd8ebc1a72be6bcc0c7c451","status":"checked","theorem":"cyclesP13821","tried":94},"code":13821,"family":"035115","split":"development"},
+    {"C":{"elapsed":0.00051137525588274,"seconds":0.0005100000000055616,"status":"exhausted","tried":3},"P":{"elapsed":0.010194333270192146,"seconds":0.01018999999999437,"status":"exhausted","tried":540},"code":14013,"family":"035310","split":"development"},
+    {"C":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.9926563752815127,"parameters":{"depth":5},"proof":"proofs/Proofbb0778f4e1189e531a1b0afd6238aea1c576684fa4896ccdbdd2dc72d1b2d21e.lean","seconds":0.9803280000000001,"sha256":"bb0778f4e1189e531a1b0afd6238aea1c576684fa4896ccdbdd2dc72d1b2d21e","status":"checked","theorem":"cyclesC14036","tried":3},"P":{"elapsed":0.010197083465754986,"seconds":0.010196000000000538,"status":"exhausted","tried":540},"code":14036,"family":"034110","split":"development"},
+    {"C":{"elapsed":0.00028612464666366577,"seconds":0.0002840000000006171,"status":"exhausted","tried":3},"P":{"elapsed":0.009073333814740181,"seconds":0.009068999999996663,"status":"exhausted","tried":540},"code":14229,"family":"035311","split":"development"},
+    {"C":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":1.1778507493436337,"parameters":{"depth":5},"proof":"proofs/Proof4182f59ff66fea5d4fb8221f9005b44bc571d1a8a063af4714987f8462b578c6.lean","seconds":1.1653499999999966,"sha256":"4182f59ff66fea5d4fb8221f9005b44bc571d1a8a063af4714987f8462b578c6","status":"checked","theorem":"cyclesC14246","tried":3},"P":{"elapsed":0.011247333139181137,"seconds":0.011245999999999867,"status":"exhausted","tried":540},"code":14246,"family":"034011","split":"development"},
+    {"C":{"elapsed":0.0019089998677372932,"seconds":0.0019080000000002428,"status":"exhausted","tried":3},"P":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.7465189155191183,"parameters":{"j":0,"k":2,"weights":[3,1]},"proof":"proofs/Prooffd4ce7a584cf5dc6f735a974316464f92c8e7ec9ed48b8c97eeec23284f64a83.lean","seconds":0.7347970000000004,"sha256":"fd4ce7a584cf5dc6f735a974316464f92c8e7ec9ed48b8c97eeec23284f64a83","status":"checked","theorem":"cyclesP14253","tried":97},"code":14253,"family":"035111","split":"development"},
+    {"C":{"elapsed":0.010593750514090061,"seconds":0.010587999999998488,"status":"exhausted","tried":3},"P":{"elapsed":0.013616916723549366,"seconds":0.013613000000006537,"status":"exhausted","tried":540},"code":15873,"family":"031520","split":"development"},
+    {"C":{"elapsed":0.0014146668836474419,"seconds":0.0014089999999953307,"status":"exhausted","tried":3},"P":{"elapsed":0.010783666744828224,"seconds":0.010781999999998959,"status":"exhausted","tried":540},"code":16491,"family":"024014","split":"development"},
+    {"C":{"elapsed":0.001855749636888504,"seconds":0.0018549999999990519,"status":"exhausted","tried":3},"P":{"elapsed":0.01417616568505764,"seconds":0.014176000000006184,"status":"exhausted","tried":540},"code":16497,"family":"024015","split":"development"},
+    {"C":{"elapsed":0.0010850830003619194,"seconds":0.0010809999999992215,"status":"exhausted","tried":3},"P":{"elapsed":0.00972345843911171,"seconds":0.00971900000000403,"status":"exhausted","tried":540},"code":16503,"family":"024010","split":"development"},
+    {"C":{"elapsed":0.0011143749579787254,"seconds":0.0011119999999920083,"status":"exhausted","tried":3},"P":{"elapsed":0.010172500275075436,"seconds":0.010171999999997183,"status":"exhausted","tried":540},"code":16509,"family":"024011","split":"development"},
+    {"C":{"elapsed":0.004814417101442814,"seconds":0.004812999999998624,"status":"exhausted","tried":3},"P":{"elapsed":0.009999915957450867,"seconds":0.009994999999989318,"status":"exhausted","tried":540},"code":16521,"family":"024013","split":"development"},
+    {"C":{"elapsed":0.003976374864578247,"seconds":0.003974999999996953,"status":"exhausted","tried":3},"P":{"elapsed":0.010565792210400105,"seconds":0.010564000000002238,"status":"exhausted","tried":540},"code":16707,"family":"034014","split":"development"},
+    {"C":{"elapsed":0.002127166837453842,"seconds":0.0021229999999974325,"status":"exhausted","tried":3},"P":{"elapsed":0.010199750773608685,"seconds":0.010197000000005119,"status":"exhausted","tried":540},"code":16731,"family":"034012","split":"development"},
+    {"C":{"elapsed":0.0005251243710517883,"seconds":0.0005210000000062109,"status":"exhausted","tried":3},"P":{"elapsed":0.010152416303753853,"seconds":0.010149000000005515,"status":"exhausted","tried":540},"code":16737,"family":"034013","split":"development"},
+    {"C":{"elapsed":0.0021115420386195183,"seconds":0.0021079999999997767,"status":"exhausted","tried":3},"P":{"elapsed":0.010205291211605072,"seconds":0.010204999999999131,"status":"exhausted","tried":540},"code":17010,"family":"034012","split":"development"},
+    {"C":{"elapsed":0.0023894580081105232,"seconds":0.0023880000000033874,"status":"exhausted","tried":3},"P":{"elapsed":0.009910250082612038,"seconds":0.009906000000000859,"status":"exhausted","tried":540},"code":17046,"family":"035012","split":"development"},
+    {"C":{"elapsed":0.001330457627773285,"seconds":0.0013299999999958345,"status":"exhausted","tried":3},"P":{"elapsed":0.009214125573635101,"seconds":0.009212999999995475,"status":"exhausted","tried":540},"code":17220,"family":"024112","split":"development"},
+    {"C":{"elapsed":0.0018795421347022057,"seconds":0.0018749999999982947,"status":"exhausted","tried":3},"P":{"elapsed":0.009395708329975605,"seconds":0.009394999999997822,"status":"exhausted","tried":540},"code":17226,"family":"034112","split":"development"},
+    {"C":{"elapsed":0.0011939574033021927,"seconds":0.0011930000000006658,"status":"exhausted","tried":3},"P":{"elapsed":0.009277249686419964,"seconds":0.009273999999990679,"status":"exhausted","tried":540},"code":17436,"family":"024212","split":"development"},
+    {"C":{"elapsed":0.0007833745330572128,"seconds":0.0007810000000034734,"status":"exhausted","tried":3},"P":{"elapsed":0.0094110406935215,"seconds":0.009406999999995946,"status":"exhausted","tried":540},"code":17472,"family":"025212","split":"development"},
+    {"C":{"elapsed":0.0017461245879530907,"seconds":0.0017439999999950828,"status":"exhausted","tried":3},"P":{"elapsed":0.009978208690881729,"seconds":0.009973999999999705,"status":"exhausted","tried":540},"code":17478,"family":"035212","split":"development"},
+    {"C":{"elapsed":0.0013840412721037865,"seconds":0.001383000000004131,"status":"exhausted","tried":3},"P":{"elapsed":0.00996629148721695,"seconds":0.009962999999999056,"status":"exhausted","tried":540},"code":17658,"family":"034312","split":"development"},
+    {"C":{"elapsed":0.0011842502281069756,"seconds":0.0011820000000000164,"status":"exhausted","tried":3},"P":{"elapsed":0.009366624988615513,"seconds":0.00936300000000756,"status":"exhausted","tried":540},"code":17868,"family":"024412","split":"development"},
+    {"C":{"elapsed":0.005646250210702419,"seconds":0.005645000000001232,"status":"exhausted","tried":3},"P":{"elapsed":0.009937582537531853,"seconds":0.009936999999993645,"status":"exhausted","tried":540},"code":17874,"family":"034412","split":"development"},
+    {"C":{"elapsed":0.0017170002683997154,"seconds":0.0017089999999910788,"status":"exhausted","tried":3},"P":{"elapsed":0.009415875189006329,"seconds":0.00941499999998996,"status":"exhausted","tried":540},"code":17904,"family":"025412","split":"development"},
+    {"C":{"elapsed":0.002303999848663807,"seconds":0.0023030000000119344,"status":"exhausted","tried":3},"P":{"elapsed":0.010012082755565643,"seconds":0.010010999999991554,"status":"exhausted","tried":540},"code":18027,"family":"035012","split":"development"},
+    {"C":{"elapsed":0.0007166247814893723,"seconds":0.0007149999999995771,"status":"exhausted","tried":3},"P":{"elapsed":0.010874208062887192,"seconds":0.010873000000003685,"status":"exhausted","tried":540},"code":18033,"family":"035013","split":"development"},
+    {"C":{"elapsed":0.002110208384692669,"seconds":0.002105999999997721,"status":"exhausted","tried":3},"P":{"elapsed":0.009775875136256218,"seconds":0.009772000000012326,"status":"exhausted","tried":540},"code":18084,"family":"024512","split":"development"},
+    {"C":{"elapsed":0.017545624636113644,"seconds":0.017540999999994256,"status":"exhausted","tried":3},"P":{"elapsed":0.010649042204022408,"seconds":0.010648000000003321,"status":"exhausted","tried":540},"code":18090,"family":"034512","split":"development"},
+    {"C":{"elapsed":0.0019058333709836006,"seconds":0.001903999999996131,"status":"exhausted","tried":3},"P":{"elapsed":0.014431707561016083,"seconds":0.014426999999997747,"status":"exhausted","tried":540},"code":20352,"family":"021432","split":"development"},
+    {"C":{"elapsed":0.006119917146861553,"seconds":0.006118999999998209,"status":"exhausted","tried":3},"P":{"elapsed":0.01051812432706356,"seconds":0.010514999999998054,"status":"exhausted","tried":540},"code":20358,"family":"031432","split":"development"},
+    {"C":{"elapsed":0.0010735420510172844,"seconds":0.0010709999999960473,"status":"exhausted","tried":3},"P":{"elapsed":0.00883495807647705,"seconds":0.008833999999993125,"status":"exhausted","tried":540},"code":20918,"family":"021424","split":"development"},
+    {"C":{"elapsed":0.002699749544262886,"seconds":0.0026949999999885677,"status":"exhausted","tried":3},"P":{"elapsed":0.008950292132794857,"seconds":0.00894600000000878,"status":"exhausted","tried":540},"code":20919,"family":"021434","split":"development"},
+    {"C":{"elapsed":0.0024917908012866974,"seconds":0.0024909999999920274,"status":"exhausted","tried":3},"P":{"elapsed":0.008873959071934223,"seconds":0.00887000000000171,"status":"exhausted","tried":540},"code":20924,"family":"021425","split":"development"},
+    {"C":{"elapsed":0.0016246670857071877,"seconds":0.001622999999995045,"status":"exhausted","tried":3},"P":{"elapsed":0.016817333176732063,"seconds":0.016814000000010765,"status":"exhausted","tried":540},"code":20931,"family":"021432","split":"development"},
+    {"C":{"elapsed":0.0017273323610424995,"seconds":0.0017249999999933152,"status":"exhausted","tried":3},"P":{"elapsed":0.024839541874825954,"seconds":0.02483800000000258,"status":"exhausted","tried":540},"code":20937,"family":"021433","split":"development"},
+    {"C":{"elapsed":0.0024223336949944496,"seconds":0.002420000000000755,"status":"exhausted","tried":3},"P":{"elapsed":0.018581416457891464,"seconds":0.01858000000000004,"status":"exhausted","tried":540},"code":20949,"family":"021431","split":"development"},
+    {"C":{"elapsed":0.001060333102941513,"seconds":0.0010590000000121336,"status":"exhausted","tried":3},"P":{"elapsed":0.009032249450683594,"seconds":0.009031999999990603,"status":"exhausted","tried":540},"code":21134,"family":"021524","split":"development"},
+    {"C":{"elapsed":0.01824041735380888,"seconds":0.01823500000000422,"status":"exhausted","tried":3},"P":{"elapsed":0.008993375115096569,"seconds":0.008993000000003804,"status":"exhausted","tried":540},"code":21135,"family":"021534","split":"development"},
+    {"C":{"elapsed":0.002160666510462761,"seconds":0.0021590000000060172,"status":"exhausted","tried":3},"P":{"elapsed":0.009108541533350945,"seconds":0.009107000000000198,"status":"exhausted","tried":540},"code":21140,"family":"021525","split":"development"},
+    {"C":{"elapsed":0.0014249999076128006,"seconds":0.0014240000000000919,"status":"exhausted","tried":3},"P":{"elapsed":0.00904195848852396,"seconds":0.009040999999996302,"status":"exhausted","tried":540},"code":21141,"family":"021535","split":"development"},
+    {"C":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.7097736671566963,"parameters":{"depth":3},"proof":"proofs/Proof802f1208668c07eae9c31df25acf326972dee5a110339907c3c4361307c64ac7.lean","seconds":0.6981480000000033,"sha256":"802f1208668c07eae9c31df25acf326972dee5a110339907c3c4361307c64ac7","status":"checked","theorem":"cyclesC21164","tried":2},"P":{"elapsed":0.01482324954122305,"seconds":0.014821999999995228,"status":"exhausted","tried":540},"code":21164,"family":"021521","split":"development"},
+    {"C":{"elapsed":0.0007469169795513153,"seconds":0.0007450000000090995,"status":"exhausted","tried":3},"P":{"elapsed":0.009442999958992004,"seconds":0.009443000000004531,"status":"exhausted","tried":540},"code":21357,"family":"021235","split":"development"},
+    {"C":{"elapsed":0.002160666510462761,"seconds":0.002157999999994331,"status":"exhausted","tried":3},"P":{"elapsed":0.010170749388635159,"seconds":0.010165999999998121,"status":"exhausted","tried":540},"code":21566,"family":"021324","split":"development"},
+    {"C":{"elapsed":0.001951834186911583,"seconds":0.0019479999999987285,"status":"exhausted","tried":3},"P":{"elapsed":0.009122959338128567,"seconds":0.009118999999998323,"status":"exhausted","tried":540},"code":21567,"family":"021334","split":"development"},
+    {"C":{"elapsed":0.0014519598335027695,"seconds":0.0014460000000013906,"status":"exhausted","tried":3},"P":{"elapsed":0.010006417520344257,"seconds":0.010002000000000066,"status":"exhausted","tried":540},"code":21572,"family":"021325","split":"development"},
+    {"C":{"elapsed":0.00137404166162014,"seconds":0.0013719999999892707,"status":"exhausted","tried":3},"P":{"elapsed":0.009240333922207355,"seconds":0.00923899999999378,"status":"exhausted","tried":540},"code":21573,"family":"021335","split":"development"},
+    {"C":{"elapsed":0.0008174162358045578,"seconds":0.000816000000000372,"status":"exhausted","tried":3},"P":{"elapsed":0.009835917502641678,"seconds":0.00983200000000295,"status":"exhausted","tried":540},"code":21789,"family":"021035","split":"development"},
+    {"C":{"elapsed":0.0006870422512292862,"seconds":0.0006859999999875299,"status":"exhausted","tried":3},"P":{"elapsed":0.009421166032552719,"seconds":0.00941699999999912,"status":"exhausted","tried":540},"code":22005,"family":"021135","split":"development"},
+    {"C":{"elapsed":0.0040211668238043785,"seconds":0.004019999999997026,"status":"exhausted","tried":3},"P":{"elapsed":0.01180904172360897,"seconds":0.011803999999997927,"status":"exhausted","tried":540},"code":23643,"family":"031421","split":"development"},
+    {"C":{"elapsed":0.0014225421473383904,"seconds":0.0014209999999934553,"status":"exhausted","tried":3},"P":{"elapsed":0.010252250358462334,"seconds":0.010246999999992568,"status":"exhausted","tried":540},"code":24267,"family":"024114","split":"development"},
+    {"C":{"elapsed":0.002481374889612198,"seconds":0.002481000000003064,"status":"exhausted","tried":3},"P":{"elapsed":0.010748125612735748,"seconds":0.01074400000000253,"status":"exhausted","tried":540},"code":24273,"family":"024115","split":"development"},
+    {"C":{"elapsed":0.0011352496221661568,"seconds":0.0011349999999907823,"status":"exhausted","tried":3},"P":{"elapsed":0.009846624918282032,"seconds":0.009843000000003599,"status":"exhausted","tried":540},"code":24279,"family":"024110","split":"development"},
+    {"C":{"elapsed":0.001199374906718731,"seconds":0.001193999999998141,"status":"exhausted","tried":3},"P":{"elapsed":0.009467041119933128,"seconds":0.00946700000000078,"status":"exhausted","tried":540},"code":24285,"family":"024111","split":"development"},
+    {"C":{"elapsed":0.001347375102341175,"seconds":0.001345999999998071,"status":"exhausted","tried":3},"P":{"elapsed":0.009248999878764153,"seconds":0.009244999999992842,"status":"exhausted","tried":540},"code":24291,"family":"024112","split":"development"},
+    {"C":{"elapsed":0.005250999704003334,"seconds":0.005250000000003752,"status":"exhausted","tried":3},"P":{"elapsed":0.00917850062251091,"seconds":0.009176999999993996,"status":"exhausted","tried":540},"code":24297,"family":"024113","split":"development"},
+    {"C":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.8416429171338677,"parameters":{"depth":5},"proof":"proofs/Proof60f9fd288e1aa883319af8a5fa45fd36784ba463b94994792d73060bfc1de298.lean","seconds":0.8296640000000011,"sha256":"60f9fd288e1aa883319af8a5fa45fd36784ba463b94994792d73060bfc1de298","status":"checked","theorem":"cyclesC24495","tried":3},"P":{"elapsed":0.013364708051085472,"seconds":0.013364000000002818,"status":"exhausted","tried":540},"code":24495,"family":"034110","split":"development"},
+    {"C":{"elapsed":0.0017824992537498474,"seconds":0.0017810000000082482,"status":"exhausted","tried":3},"P":{"elapsed":0.00948166660964489,"seconds":0.009477000000003954,"status":"exhausted","tried":540},"code":24507,"family":"034112","split":"development"},
+    {"C":{"elapsed":0.0009335409849882126,"seconds":0.0009310000000084528,"status":"exhausted","tried":3},"P":{"elapsed":0.00945091713219881,"seconds":0.009450000000001069,"status":"exhausted","tried":540},"code":24513,"family":"034113","split":"development"},
+    {"C":{"elapsed":0.0025538327172398567,"seconds":0.002552999999991812,"status":"exhausted","tried":3},"P":{"elapsed":0.02080100029706955,"seconds":0.020799999999994156,"status":"exhausted","tried":540},"code":24723,"family":"021431","split":"development"},
+    {"C":{"elapsed":0.005004917271435261,"seconds":0.005003000000002089,"status":"exhausted","tried":3},"P":{"elapsed":0.010011166334152222,"seconds":0.01000999999999408,"status":"exhausted","tried":540},"code":24780,"family":"024013","split":"development"},
+    {"C":{"elapsed":0.000537332147359848,"seconds":0.0005360000000038667,"status":"exhausted","tried":3},"P":{"elapsed":0.010097665712237358,"seconds":0.010096000000004324,"status":"exhausted","tried":540},"code":24786,"family":"034013","split":"development"},
+    {"C":{"elapsed":0.000727958045899868,"seconds":0.0007269999999977017,"status":"exhausted","tried":3},"P":{"elapsed":0.010850667022168636,"seconds":0.010846999999998275,"status":"exhausted","tried":540},"code":24822,"family":"035013","split":"development"},
+    {"C":{"elapsed":0.005702249705791473,"seconds":0.005699999999997374,"status":"exhausted","tried":3},"P":{"elapsed":0.015719791874289513,"seconds":0.015718999999997152,"status":"exhausted","tried":540},"code":24939,"family":"031431","split":"development"},
+    {"C":{"elapsed":0.021951833739876747,"seconds":0.02194700000000438,"status":"exhausted","tried":3},"P":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.814449124969542,"parameters":{"j":0,"k":2,"weights":[3,1]},"proof":"proofs/Proofa8d6e0a85c9117034a0edeca40ccf2d30151622eaa16d17307803e70623dae73.lean","seconds":0.8024199999999979,"sha256":"a8d6e0a85c9117034a0edeca40ccf2d30151622eaa16d17307803e70623dae73","status":"checked","theorem":"cyclesP24945","tried":97},"code":24945,"family":"031531","split":"development"},
+    {"C":{"elapsed":0.005407500080764294,"seconds":0.005407000000005269,"status":"exhausted","tried":3},"P":{"elapsed":0.009179958142340183,"seconds":0.009179000000003157,"status":"exhausted","tried":540},"code":24996,"family":"024113","split":"development"},
+    {"C":{"elapsed":0.000922124832868576,"seconds":0.000920000000000698,"status":"exhausted","tried":3},"P":{"elapsed":0.009455000050365925,"seconds":0.00945400000000518,"status":"exhausted","tried":540},"code":25002,"family":"034113","split":"development"},
+    {"C":{"elapsed":0.0009802915155887604,"seconds":0.0009779999999963707,"status":"exhausted","tried":3},"P":{"elapsed":0.009843708015978336,"seconds":0.009842999999996493,"status":"exhausted","tried":540},"code":25218,"family":"034213","split":"development"},
+    {"C":{"elapsed":0.001419542357325554,"seconds":0.0014179999999939241,"status":"exhausted","tried":3},"P":{"elapsed":0.009459375403821468,"seconds":0.009457999999995081,"status":"exhausted","tried":540},"code":25248,"family":"025213","split":"development"},
+    {"C":{"elapsed":0.0016541248187422752,"seconds":0.0016530000000045675,"status":"exhausted","tried":3},"P":{"elapsed":0.009973082691431046,"seconds":0.00997300000000223,"status":"exhausted","tried":540},"code":25254,"family":"035213","split":"development"},
+    {"C":{"elapsed":0.005449000746011734,"seconds":0.005443999999997118,"status":"exhausted","tried":3},"P":{"elapsed":0.009678957983851433,"seconds":0.009675000000001432,"status":"exhausted","tried":540},"code":25428,"family":"024313","split":"development"},
+    {"C":{"elapsed":0.00024724937975406647,"seconds":0.0002460000000041873,"status":"exhausted","tried":3},"P":{"elapsed":0.009608916938304901,"seconds":0.009605000000007635,"status":"exhausted","tried":540},"code":25434,"family":"034313","split":"development"},
+    {"C":{"elapsed":0.00020899996161460876,"seconds":0.00020700000000317686,"status":"exhausted","tried":3},"P":{"elapsed":0.00960724987089634,"seconds":0.009607000000002586,"status":"exhausted","tried":540},"code":25470,"family":"035313","split":"development"},
+    {"C":{"elapsed":0.0026744576171040535,"seconds":0.002669999999994843,"status":"exhausted","tried":3},"P":{"elapsed":0.024151750840246677,"seconds":0.024146999999999252,"status":"exhausted","tried":540},"code":25563,"family":"025114","split":"development"},
+    {"C":{"elapsed":0.003874541260302067,"seconds":0.0038680000000042014,"status":"exhausted","tried":3},"P":{"elapsed":0.01641504280269146,"seconds":0.01641300000000001,"status":"exhausted","tried":540},"code":25569,"family":"025115","split":"development"},
+    {"C":{"elapsed":0.005025584250688553,"seconds":0.005023999999998807,"status":"exhausted","tried":3},"P":{"elapsed":0.00945120770484209,"seconds":0.009448999999996488,"status":"exhausted","tried":540},"code":25644,"family":"024413","split":"development"},
+    {"C":{"elapsed":0.0008755838498473167,"seconds":0.0008729999999985694,"status":"exhausted","tried":3},"P":{"elapsed":0.009602292440831661,"seconds":0.009598000000003992,"status":"exhausted","tried":540},"code":25650,"family":"034413","split":"development"},
+    {"C":{"elapsed":0.017819542437791824,"seconds":0.017814999999998804,"status":"exhausted","tried":3},"P":{"elapsed":0.009243167005479336,"seconds":0.00923899999999378,"status":"exhausted","tried":540},"code":25680,"family":"025413","split":"development"},
+    {"C":{"elapsed":0.02072366699576378,"seconds":0.020721000000001766,"status":"exhausted","tried":3},"P":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.6861434578895569,"parameters":{"j":0,"k":1,"weights":[2,1]},"proof":"proofs/Prooff7f01b13a8e2055b33329f42d62f078b615b339be73a570148145b850ba84e99.lean","seconds":0.6752759999999967,"sha256":"f7f01b13a8e2055b33329f42d62f078b615b339be73a570148145b850ba84e99","status":"checked","theorem":"cyclesP25785","tried":4},"code":25785,"family":"035115","split":"development"},
+    {"C":{"elapsed":0.0016402080655097961,"seconds":0.0016379999999998063,"status":"exhausted","tried":3},"P":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.7270750841125846,"parameters":{"j":0,"k":2,"weights":[3,1]},"proof":"proofs/Proof661ef34710098169f8bf1589debec7d1da4e992faa9576c9cf673898bb08a493.lean","seconds":0.7157349999999951,"sha256":"661ef34710098169f8bf1589debec7d1da4e992faa9576c9cf673898bb08a493","status":"checked","theorem":"cyclesP25797","tried":97},"code":25797,"family":"035111","split":"development"},
+    {"C":{"elapsed":0.0029717497527599335,"seconds":0.002970000000004802,"status":"exhausted","tried":3},"P":{"elapsed":0.009975249879062176,"seconds":0.00997400000000681,"status":"exhausted","tried":540},"code":25866,"family":"034513","split":"development"},
+    {"C":{"elapsed":0.0024159997701644897,"seconds":0.0024140000000016926,"status":"exhausted","tried":3},"P":{"elapsed":0.010904583148658276,"seconds":0.010901000000004046,"status":"exhausted","tried":540},"code":26838,"family":"031423","split":"development"},
+    {"C":{"elapsed":0.0032140836119651794,"seconds":0.0032099999999957163,"status":"exhausted","tried":3},"P":{"elapsed":0.014624333940446377,"seconds":0.014620000000000744,"status":"exhausted","tried":540},"code":27054,"family":"031523","split":"development"},
+    {"C":{"elapsed":0.0018925834447145462,"seconds":0.001890000000003056,"status":"exhausted","tried":3},"P":{"elapsed":0.014331208541989326,"seconds":0.014328000000006114,"status":"exhausted","tried":540},"code":28128,"family":"021433","split":"development"},
+    {"C":{"elapsed":0.0017678337171673775,"seconds":0.0017659999999963816,"status":"exhausted","tried":3},"P":{"elapsed":0.010523790493607521,"seconds":0.010521999999994591,"status":"exhausted","tried":540},"code":28134,"family":"031433","split":"development"},
+    {"C":{"elapsed":0.003091958351433277,"seconds":0.003090000000000259,"status":"exhausted","tried":3},"P":{"elapsed":0.008833416737616062,"seconds":0.008831999999998175,"status":"exhausted","tried":540},"code":28694,"family":"031424","split":"development"},
+    {"C":{"elapsed":0.001890375278890133,"seconds":0.0018889999999984752,"status":"exhausted","tried":3},"P":{"elapsed":0.008900917135179043,"seconds":0.008899999999997021,"status":"exhausted","tried":540},"code":28695,"family":"031434","split":"development"},
+    {"C":{"elapsed":0.01734341774135828,"seconds":0.017341999999999302,"status":"exhausted","tried":3},"P":{"elapsed":0.009003915823996067,"seconds":0.009002999999999872,"status":"exhausted","tried":540},"code":28700,"family":"031425","split":"development"},
+    {"C":{"elapsed":0.0011457083746790886,"seconds":0.0011439999999964812,"status":"exhausted","tried":3},"P":{"elapsed":0.008904250338673592,"seconds":0.008902999999996553,"status":"exhausted","tried":540},"code":28701,"family":"031435","split":"development"},
+    {"C":{"elapsed":0.0052806660532951355,"seconds":0.005279000000001588,"status":"exhausted","tried":3},"P":{"elapsed":0.013817166909575462,"seconds":0.013815999999998496,"status":"exhausted","tried":540},"code":28707,"family":"031432","split":"development"},
+    {"C":{"elapsed":0.002170458436012268,"seconds":0.002169000000002086,"status":"exhausted","tried":3},"P":{"elapsed":0.01292408350855112,"seconds":0.012923000000000684,"status":"exhausted","tried":540},"code":28712,"family":"031423","split":"development"},
+    {"C":{"elapsed":0.0014632921665906906,"seconds":0.0014619999999965216,"status":"exhausted","tried":3},"P":{"elapsed":0.014222833327949047,"seconds":0.014221999999996626,"status":"exhausted","tried":540},"code":28713,"family":"031433","split":"development"},
+    {"C":{"elapsed":0.0043797921389341354,"seconds":0.0043780000000026575,"status":"exhausted","tried":3},"P":{"elapsed":0.009780291467905045,"seconds":0.00978000000000634,"status":"exhausted","tried":540},"code":28724,"family":"031421","split":"development"},
+    {"C":{"elapsed":0.005551792681217194,"seconds":0.0055510000000040804,"status":"exhausted","tried":3},"P":{"elapsed":0.014481041580438614,"seconds":0.014480999999996413,"status":"exhausted","tried":540},"code":28725,"family":"031431","split":"development"},
+    {"C":{"elapsed":0.017492041923105717,"seconds":0.01748800000000017,"status":"exhausted","tried":3},"P":{"elapsed":0.008934667333960533,"seconds":0.00893299999999897,"status":"exhausted","tried":540},"code":28910,"family":"031524","split":"development"},
+    {"C":{"elapsed":0.006519375368952751,"seconds":0.006517999999999802,"status":"exhausted","tried":3},"P":{"elapsed":0.00883458275347948,"seconds":0.008829999999996119,"status":"exhausted","tried":540},"code":28911,"family":"031534","split":"development"},
+    {"C":{"elapsed":0.00027299951761960983,"seconds":0.00027199999999538704,"status":"exhausted","tried":3},"P":{"elapsed":0.00901520811021328,"seconds":0.009014000000000522,"status":"exhausted","tried":540},"code":28916,"family":"031525","split":"development"},
+    {"C":{"elapsed":0.0002482077106833458,"seconds":0.00024699999999455713,"status":"exhausted","tried":3},"P":{"elapsed":0.008904499933123589,"seconds":0.008902999999989447,"status":"exhausted","tried":540},"code":28917,"family":"031535","split":"development"},
+    {"C":{"elapsed":0.002542625181376934,"seconds":0.0025420000000053733,"status":"exhausted","tried":3},"P":{"elapsed":0.016928166151046753,"seconds":0.016925000000000523,"status":"exhausted","tried":540},"code":28928,"family":"031523","split":"development"},
+    {"C":{"elapsed":0.01193149946630001,"seconds":0.011926000000002546,"status":"exhausted","tried":3},"P":{"elapsed":0.020391540601849556,"seconds":0.02038999999999902,"status":"exhausted","tried":540},"code":28934,"family":"031520","split":"development"},
+    {"C":{"elapsed":0.022609291598200798,"seconds":0.022604999999998654,"status":"exhausted","tried":3},"P":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.8177301669493318,"parameters":{"j":0,"k":2,"weights":[3,1]},"proof":"proofs/Proof0166aee7b2bd99ef4bf69cd11957bf36f5d16f3bc514f87b99620db0f07f60d0.lean","seconds":0.8057500000000033,"sha256":"0166aee7b2bd99ef4bf69cd11957bf36f5d16f3bc514f87b99620db0f07f60d0","status":"checked","theorem":"cyclesP28941","tried":97},"code":28941,"family":"031531","split":"development"},
+    {"C":{"elapsed":0.002546125091612339,"seconds":0.0025440000000003238,"status":"exhausted","tried":3},"P":{"elapsed":0.009469708427786827,"seconds":0.00946899999999573,"status":"exhausted","tried":540},"code":29127,"family":"031234","split":"development"},
+    {"C":{"elapsed":0.0012441668659448624,"seconds":0.0012420000000048503,"status":"exhausted","tried":3},"P":{"elapsed":0.010797541588544846,"seconds":0.01079599999999914,"status":"exhausted","tried":540},"code":29132,"family":"031225","split":"development"},
+    {"C":{"elapsed":0.0015474166721105576,"seconds":0.0015460000000047103,"status":"exhausted","tried":3},"P":{"elapsed":0.009249959141016006,"seconds":0.00924900000000406,"status":"exhausted","tried":540},"code":29133,"family":"031235","split":"development"},
+    {"C":{"elapsed":0.0010577496141195297,"seconds":0.001054000000003441,"status":"exhausted","tried":3},"P":{"elapsed":0.009397249668836594,"seconds":0.009396000000002402,"status":"exhausted","tried":540},"code":29342,"family":"031324","split":"development"},
+    {"C":{"elapsed":0.0004715416580438614,"seconds":0.00046999999999997044,"status":"exhausted","tried":3},"P":{"elapsed":0.009929249994456768,"seconds":0.009928000000002157,"status":"exhausted","tried":540},"code":29348,"family":"031325","split":"development"},
+    {"C":{"elapsed":0.00034066569060087204,"seconds":0.00033899999999675856,"status":"exhausted","tried":3},"P":{"elapsed":0.00910608284175396,"seconds":0.009104999999991037,"status":"exhausted","tried":540},"code":29349,"family":"031335","split":"development"},
+    {"C":{"elapsed":0.0006128745153546333,"seconds":0.0006110000000063565,"status":"exhausted","tried":3},"P":{"elapsed":0.009830583818256855,"seconds":0.009827000000001362,"status":"exhausted","tried":540},"code":29565,"family":"031035","split":"development"},
+    {"C":{"elapsed":0.0003295848146080971,"seconds":0.0003289999999935844,"status":"exhausted","tried":3},"P":{"elapsed":0.009223458357155323,"seconds":0.009223000000005754,"status":"exhausted","tried":540},"code":29781,"family":"031135","split":"development"},
+    {"C":{"elapsed":0.0028849998489022255,"seconds":0.002879999999997551,"status":"exhausted","tried":3},"P":{"elapsed":0.009733665734529495,"seconds":0.009732000000006735,"status":"exhausted","tried":540},"code":31419,"family":"031424","split":"development"},
+    {"C":{"elapsed":0.018372124992311,"seconds":0.018366999999997802,"status":"exhausted","tried":3},"P":{"elapsed":0.009871957823634148,"seconds":0.00986999999999938,"status":"exhausted","tried":540},"code":31425,"family":"031524","split":"development"},
+    {"C":{"elapsed":0.0018856246024370193,"seconds":0.0018839999999968882,"status":"exhausted","tried":3},"P":{"elapsed":0.013435957953333855,"seconds":0.013432000000001665,"status":"exhausted","tried":540},"code":32049,"family":"024215","split":"development"},
+    {"C":{"elapsed":0.0010712500661611557,"seconds":0.001069999999998572,"status":"exhausted","tried":3},"P":{"elapsed":0.0103558748960495,"seconds":0.010350999999999999,"status":"exhausted","tried":540},"code":32055,"family":"024210","split":"development"},
+    {"C":{"elapsed":0.00109008327126503,"seconds":0.0010850000000033333,"status":"exhausted","tried":3},"P":{"elapsed":0.009659082628786564,"seconds":0.009654999999995084,"status":"exhausted","tried":540},"code":32061,"family":"024211","split":"development"},
+    {"C":{"elapsed":0.0011928742751479149,"seconds":0.0011899999999940292,"status":"exhausted","tried":3},"P":{"elapsed":0.009342209435999393,"seconds":0.00934099999999205,"status":"exhausted","tried":540},"code":32067,"family":"024212","split":"development"},
+    {"C":{"elapsed":0.003679167479276657,"seconds":0.0036759999999986803,"status":"exhausted","tried":3},"P":{"elapsed":0.010885875672101974,"seconds":0.010882000000002279,"status":"exhausted","tried":540},"code":32259,"family":"034214","split":"development"},
+    {"C":{"elapsed":0.018915208987891674,"seconds":0.01891099999999568,"status":"exhausted","tried":3},"P":{"elapsed":0.01551445759832859,"seconds":0.015512999999998556,"status":"exhausted","tried":540},"code":32265,"family":"034215","split":"development"},
+    {"C":{"elapsed":0.0009941253811120987,"seconds":0.0009930000000011319,"status":"exhausted","tried":3},"P":{"elapsed":0.009937500581145287,"seconds":0.009936000000003276,"status":"exhausted","tried":540},"code":32289,"family":"034213","split":"development"},
+    {"C":{"elapsed":0.002101624384522438,"seconds":0.0020999999999986585,"status":"exhausted","tried":3},"P":{"elapsed":0.01028637494891882,"seconds":0.010281999999996572,"status":"exhausted","tried":540},"code":32499,"family":"021434","split":"development"},
+    {"C":{"elapsed":0.018066667020320892,"seconds":0.018064999999999998,"status":"exhausted","tried":3},"P":{"elapsed":0.010446292348206043,"seconds":0.01044199999999762,"status":"exhausted","tried":540},"code":32505,"family":"021534","split":"development"},
+    {"C":{"elapsed":0.001181459054350853,"seconds":0.0011790000000075906,"status":"exhausted","tried":3},"P":{"elapsed":0.009956249967217445,"seconds":0.009951000000000931,"status":"exhausted","tried":540},"code":32556,"family":"024014","split":"development"},
+    {"C":{"elapsed":0.003580290824174881,"seconds":0.003578999999994892,"status":"exhausted","tried":3},"P":{"elapsed":0.010282833129167557,"seconds":0.01027899999999704,"status":"exhausted","tried":540},"code":32562,"family":"034014","split":"development"},
+    {"C":{"elapsed":0.0017990004271268845,"seconds":0.0017980000000008545,"status":"exhausted","tried":3},"P":{"elapsed":0.009860125370323658,"seconds":0.00985899999999873,"status":"exhausted","tried":540},"code":32715,"family":"031434","split":"development"},
+    {"C":{"elapsed":0.005701958201825619,"seconds":0.005696999999997843,"status":"exhausted","tried":3},"P":{"elapsed":0.00980733335018158,"seconds":0.00980700000000212,"status":"exhausted","tried":540},"code":32721,"family":"031534","split":"development"},
+    {"C":{"elapsed":0.0013057496398687363,"seconds":0.001303999999990424,"status":"exhausted","tried":3},"P":{"elapsed":0.009269083850085735,"seconds":0.009267999999991616,"status":"exhausted","tried":540},"code":32772,"family":"024114","split":"development"},
+    {"C":{"elapsed":0.002750292420387268,"seconds":0.0027490000000014447,"status":"exhausted","tried":3},"P":{"elapsed":0.02169612515717745,"seconds":0.021692999999999074,"status":"exhausted","tried":540},"code":32808,"family":"025114","split":"development"},
+    {"C":{"elapsed":0.00319620780646801,"seconds":0.0031909999999939487,"status":"exhausted","tried":3},"P":{"elapsed":0.010042540729045868,"seconds":0.010038000000001546,"status":"exhausted","tried":540},"code":32994,"family":"034214","split":"development"},
+    {"C":{"elapsed":0.0035890424624085426,"seconds":0.0035870000000031155,"status":"exhausted","tried":3},"P":{"elapsed":0.009398667141795158,"seconds":0.009396999999999878,"status":"exhausted","tried":540},"code":33024,"family":"025214","split":"development"},
+    {"C":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.69368483312428,"parameters":{"depth":3},"proof":"proofs/Proof34971ec5c7f06a8d3de7cbbf70e98c301b1f4ff8f5e4f01c565fa423637e7e2d.lean","seconds":0.6829010000000011,"sha256":"34971ec5c7f06a8d3de7cbbf70e98c301b1f4ff8f5e4f01c565fa423637e7e2d","status":"checked","theorem":"cyclesC33147","tried":2},"P":{"elapsed":0.01039158459752798,"seconds":0.01039000000000101,"status":"exhausted","tried":540},"code":33147,"family":"011434","split":"development"},
+    {"C":{"elapsed":0.00230375025421381,"seconds":0.002299000000000717,"status":"exhausted","tried":3},"P":{"elapsed":0.009629291482269764,"seconds":0.009627999999999304,"status":"exhausted","tried":540},"code":33204,"family":"024314","split":"development"},
+    {"C":{"elapsed":0.001417458988726139,"seconds":0.0014159999999989736,"status":"exhausted","tried":3},"P":{"elapsed":0.00982908345758915,"seconds":0.009827999999998838,"status":"exhausted","tried":540},"code":33210,"family":"034314","split":"development"},
+    {"C":{"elapsed":0.018329666927456856,"seconds":0.018326999999999316,"status":"exhausted","tried":3},"P":{"elapsed":0.009757082909345627,"seconds":0.009752999999996348,"status":"exhausted","tried":540},"code":33240,"family":"025314","split":"development"},
+    {"C":{"elapsed":0.002958083525300026,"seconds":0.002952999999997985,"status":"exhausted","tried":3},"P":{"elapsed":0.009772500023245811,"seconds":0.009768000000001109,"status":"exhausted","tried":540},"code":33246,"family":"035314","split":"development"},
+    {"C":{"elapsed":0.003949584439396858,"seconds":0.003947999999994067,"status":"exhausted","tried":3},"P":{"elapsed":0.010431624948978424,"seconds":0.010426999999999964,"status":"exhausted","tried":540},"code":33339,"family":"025214","split":"development"},
+    {"C":{"elapsed":0.0011104168370366096,"seconds":0.0011089999999995825,"status":"exhausted","tried":3},"P":{"elapsed":0.013200291432440281,"seconds":0.013195999999993546,"status":"exhausted","tried":540},"code":33345,"family":"025215","split":"development"},
+    {"C":{"elapsed":0.0008408334106206894,"seconds":0.000838999999999146,"status":"exhausted","tried":3},"P":{"elapsed":0.010865500196814537,"seconds":0.010863999999997986,"status":"exhausted","tried":540},"code":33351,"family":"025210","split":"development"},
+    {"C":{"elapsed":0.0007746247574687004,"seconds":0.0007730000000023551,"status":"exhausted","tried":3},"P":{"elapsed":0.009661207906901836,"seconds":0.009659999999996671,"status":"exhausted","tried":540},"code":33363,"family":"025212","split":"development"},
+    {"C":{"elapsed":0.0014177924022078514,"seconds":0.0014159999999989736,"status":"exhausted","tried":3},"P":{"elapsed":0.00946370791643858,"seconds":0.009462999999996669,"status":"exhausted","tried":540},"code":33369,"family":"025213","split":"development"},
+    {"C":{"elapsed":0.0012036245316267014,"seconds":0.0012019999999992592,"status":"exhausted","tried":3},"P":{"elapsed":0.009281416423618793,"seconds":0.009281000000001427,"status":"exhausted","tried":540},"code":33420,"family":"024414","split":"development"},
+    {"C":{"elapsed":0.0019012093544006348,"seconds":0.0018990000000016494,"status":"exhausted","tried":3},"P":{"elapsed":0.009854583069682121,"seconds":0.009850000000000136,"status":"exhausted","tried":540},"code":33426,"family":"034414","split":"development"},
+    {"C":{"elapsed":0.0027511250227689743,"seconds":0.0027460000000019136,"status":"exhausted","tried":3},"P":{"elapsed":0.009256750345230103,"seconds":0.00925200000000359,"status":"exhausted","tried":540},"code":33456,"family":"025414","split":"development"},
+    {"C":{"elapsed":0.004120999947190285,"seconds":0.004120000000000346,"status":"exhausted","tried":3},"P":{"elapsed":0.021178084425628185,"seconds":0.02117699999999445,"status":"exhausted","tried":540},"code":33561,"family":"035215","split":"development"},
+    {"C":{"elapsed":0.0017166249454021454,"seconds":0.001715000000004352,"status":"exhausted","tried":3},"P":{"elapsed":0.009882790967822075,"seconds":0.009879000000005078,"status":"exhausted","tried":540},"code":33579,"family":"035212","split":"development"},
+    {"C":{"elapsed":0.001553875394165516,"seconds":0.0015530000000012478,"status":"exhausted","tried":3},"P":{"elapsed":0.009906125254929066,"seconds":0.009905000000003383,"status":"exhausted","tried":540},"code":33585,"family":"035213","split":"development"},
+    {"C":{"elapsed":0.002799374982714653,"seconds":0.0027970000000010486,"status":"exhausted","tried":3},"P":{"elapsed":0.009731290861964226,"seconds":0.009729999999997574,"status":"exhausted","tried":540},"code":33636,"family":"024514","split":"development"},
+    {"C":{"elapsed":0.0019114166498184204,"seconds":0.0019100000000022987,"status":"exhausted","tried":3},"P":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.7266118340194225,"parameters":{"j":1,"k":1,"weights":[2,1]},"proof":"proofs/Proofb2c241c2225a95b170256f021f170a82147b612e464370a7a4e18feadffc6d62.lean","seconds":0.7153169999999989,"sha256":"b2c241c2225a95b170256f021f170a82147b612e464370a7a4e18feadffc6d62","status":"checked","theorem":"cyclesP33672","tried":184},"code":33672,"family":"025514","split":"development"},
+    {"C":{"elapsed":0.002580750733613968,"seconds":0.0025789999999972224,"status":"exhausted","tried":3},"P":{"elapsed":0.0146911246702075,"seconds":0.014688999999997066,"status":"exhausted","tried":540},"code":33678,"family":"035514","split":"development"},
+    {"C":{"elapsed":0.003136083483695984,"seconds":0.003132000000000801,"status":"exhausted","tried":3},"P":{"elapsed":0.011067583225667477,"seconds":0.011067999999994527,"status":"exhausted","tried":540},"code":34614,"family":"031424","split":"development"},
+    {"C":{"elapsed":0.01735262479633093,"seconds":0.01734800000000547,"status":"exhausted","tried":3},"P":{"elapsed":0.010780583135783672,"seconds":0.010776000000007002,"status":"exhausted","tried":540},"code":34830,"family":"031524","split":"development"},
+    {"C":{"elapsed":0.001891791820526123,"seconds":0.0018870000000035247,"status":"exhausted","tried":3},"P":{"elapsed":0.014365291222929955,"seconds":0.014362000000005537,"status":"exhausted","tried":540},"code":35904,"family":"021434","split":"development"},
+    {"C":{"elapsed":0.001996375620365143,"seconds":0.0019939999999962765,"status":"exhausted","tried":3},"P":{"elapsed":0.010457041673362255,"seconds":0.01045400000000285,"status":"exhausted","tried":540},"code":35910,"family":"031434","split":"development"},
+    {"C":{"elapsed":0.018445458263158798,"seconds":0.018441000000002816,"status":"exhausted","tried":3},"P":{"elapsed":0.015390624292194843,"seconds":0.015386999999996931,"status":"exhausted","tried":540},"code":36120,"family":"021534","split":"development"},
+    {"C":{"elapsed":0.006571415811777115,"seconds":0.006568999999998937,"status":"exhausted","tried":3},"P":{"elapsed":0.010669833049178123,"seconds":0.010668000000002564,"status":"exhausted","tried":540},"code":36126,"family":"031534","split":"development"},
+    {"C":{"elapsed":0.000567208044230938,"seconds":0.0005659999999991783,"status":"exhausted","tried":3},"P":{"elapsed":0.008957374840974808,"seconds":0.008953999999995688,"status":"exhausted","tried":540},"code":36477,"family":"001435","split":"development"},
+    {"C":{"elapsed":0.0005401670932769775,"seconds":0.0005390000000033979,"status":"exhausted","tried":3},"P":{"elapsed":0.009120125323534012,"seconds":0.009117000000003372,"status":"exhausted","tried":540},"code":36686,"family":"001524","split":"development"},
+    {"C":{"elapsed":0.0009666252881288528,"seconds":0.0009629999999987149,"status":"exhausted","tried":3},"P":{"elapsed":0.00915450043976307,"seconds":0.009152999999997746,"status":"exhausted","tried":540},"code":36687,"family":"001534","split":"development"},
+    {"C":{"elapsed":0.00021008402109146118,"seconds":0.00020899999999812735,"status":"exhausted","tried":3},"P":{"elapsed":0.008978291414678097,"seconds":0.008977000000001567,"status":"exhausted","tried":540},"code":36693,"family":"001535","split":"development"},
+    {"C":{"elapsed":0.00048112496733665466,"seconds":0.00048100000000772525,"status":"exhausted","tried":3},"P":{"elapsed":0.009527457877993584,"seconds":0.009525999999993928,"status":"exhausted","tried":540},"code":36909,"family":"001235","split":"development"},
+    {"C":{"elapsed":0.0004659155383706093,"seconds":0.00046400000000090813,"status":"exhausted","tried":3},"P":{"elapsed":0.010146750137209892,"seconds":0.010146000000005984,"status":"exhausted","tried":540},"code":37124,"family":"001325","split":"development"},
+    {"C":{"elapsed":0.00020237546414136887,"seconds":0.00020099999999700913,"status":"exhausted","tried":3},"P":{"elapsed":0.00917037483304739,"seconds":0.009168999999999983,"status":"exhausted","tried":540},"code":37125,"family":"001335","split":"development"},
+    {"C":{"elapsed":0.00023354124277830124,"seconds":0.00023199999999690135,"status":"exhausted","tried":3},"P":{"elapsed":0.009347958490252495,"seconds":0.009346000000000743,"status":"exhausted","tried":540},"code":37341,"family":"001035","split":"development"},
+    {"C":{"elapsed":0.0002055000513792038,"seconds":0.0002040000000036457,"status":"exhausted","tried":3},"P":{"elapsed":0.009251208044588566,"seconds":0.009247000000002004,"status":"exhausted","tried":540},"code":37557,"family":"001135","split":"development"},
+    {"C":{"elapsed":0.00253958348184824,"seconds":0.0025359999999992056,"status":"exhausted","tried":3},"P":{"elapsed":0.016808291897177696,"seconds":0.01680799999999749,"status":"exhausted","tried":540},"code":38985,"family":"021525","split":"development"},
+    {"C":{"elapsed":0.01753275003284216,"seconds":0.017527999999998656,"status":"exhausted","tried":3},"P":{"elapsed":0.01027162466198206,"seconds":0.010271000000003028,"status":"exhausted","tried":540},"code":39195,"family":"031425","split":"development"},
+    {"C":{"elapsed":0.0009941253811120987,"seconds":0.0009929999999940264,"status":"exhausted","tried":3},"P":{"elapsed":0.010467583313584328,"seconds":0.010463999999998919,"status":"exhausted","tried":540},"code":39201,"family":"031525","split":"development"},
+    {"C":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.686196499504149,"parameters":{"depth":3},"proof":"proofs/Proof27658d0315c0be03211a1e0b7a21ca2cb27881bff9092b6cd5d3cba6926fc769.lean","seconds":0.6752430000000018,"sha256":"27658d0315c0be03211a1e0b7a21ca2cb27881bff9092b6cd5d3cba6926fc769","status":"checked","theorem":"cyclesC39627","tried":2},"P":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.7158635845407844,"parameters":{"j":0,"k":1,"weights":[1,1,2,3]},"proof":"proofs/Proofdc796a798be919d29265db9bf18f2c264fb3c4993f5381734df6d51b5f2bc2f5.lean","seconds":0.7043079999999904,"sha256":"dc796a798be919d29265db9bf18f2c264fb3c4993f5381734df6d51b5f2bc2f5","status":"checked","theorem":"cyclesP39627","tried":15},"code":39627,"family":"011425","split":"development"},
+    {"C":{"elapsed":0.0009488752111792564,"seconds":0.0009480000000081645,"status":"exhausted","tried":3},"P":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.9475980838760734,"parameters":{"j":0,"k":2,"weights":[1,1,1,3]},"proof":"proofs/Proof8bb33cf20b508f119852d0e6f18f9a569c61145ae0ccccb72dd009e7f7ce2ee6.lean","seconds":0.9346420000000037,"sha256":"8bb33cf20b508f119852d0e6f18f9a569c61145ae0ccccb72dd009e7f7ce2ee6","status":"checked","theorem":"cyclesP39633","tried":102},"code":39633,"family":"011525","split":"development"},
+    {"C":{"elapsed":0.0023898333311080933,"seconds":0.002387999999996282,"status":"exhausted","tried":3},"P":{"elapsed":0.010412415489554405,"seconds":0.010409000000009883,"status":"exhausted","tried":540},"code":39819,"family":"024314","split":"development"},
+    {"C":{"elapsed":0.001904916949570179,"seconds":0.001898999999994544,"status":"exhausted","tried":3},"P":{"elapsed":0.01013508252799511,"seconds":0.010135000000005334,"status":"exhausted","tried":540},"code":39831,"family":"024310","split":"development"},
+    {"C":{"elapsed":0.0019012494012713432,"seconds":0.0018969999999995935,"status":"exhausted","tried":3},"P":{"elapsed":0.009715666994452477,"seconds":0.009714999999999918,"status":"exhausted","tried":540},"code":39837,"family":"024311","split":"development"},
+    {"C":{"elapsed":0.005256790667772293,"seconds":0.005255000000005339,"status":"exhausted","tried":3},"P":{"elapsed":0.009641166776418686,"seconds":0.009640000000004534,"status":"exhausted","tried":540},"code":39849,"family":"024313","split":"development"},
+    {"C":{"elapsed":0.001655791886150837,"seconds":0.0016540000000020427,"status":"exhausted","tried":3},"P":{"elapsed":0.010677500627934933,"seconds":0.010676000000003683,"status":"exhausted","tried":540},"code":40035,"family":"034314","split":"development"},
+    {"C":{"elapsed":0.00308074988424778,"seconds":0.00307899999999961,"status":"exhausted","tried":3},"P":{"elapsed":0.014266958460211754,"seconds":0.014262999999999693,"status":"exhausted","tried":540},"code":40041,"family":"034315","split":"development"},
+    {"C":{"elapsed":0.001441875472664833,"seconds":0.001437999999993167,"status":"exhausted","tried":3},"P":{"elapsed":0.009916041977703571,"seconds":0.009911999999999921,"status":"exhausted","tried":540},"code":40059,"family":"034312","split":"development"},
+    {"C":{"elapsed":0.00025083404034376144,"seconds":0.00024899999999661304,"status":"exhausted","tried":3},"P":{"elapsed":0.00960145890712738,"seconds":0.009601000000003523,"status":"exhausted","tried":540},"code":40065,"family":"034313","split":"development"},
+    {"C":{"elapsed":0.0016874168068170547,"seconds":0.0016860000000065156,"status":"exhausted","tried":3},"P":{"elapsed":0.01027445774525404,"seconds":0.010272999999997978,"status":"exhausted","tried":540},"code":40281,"family":"021535","split":"development"},
+    {"C":{"elapsed":0.001410708762705326,"seconds":0.001405999999988694,"status":"exhausted","tried":3},"P":{"elapsed":0.009978208690881729,"seconds":0.009978000000003817,"status":"exhausted","tried":540},"code":40332,"family":"024015","split":"development"},
+    {"C":{"elapsed":0.0010426249355077744,"seconds":0.001041999999998211,"status":"exhausted","tried":3},"P":{"elapsed":0.009875000454485416,"seconds":0.009870000000006485,"status":"exhausted","tried":540},"code":40491,"family":"031435","split":"development"},
+    {"C":{"elapsed":0.00028283242136240005,"seconds":0.00028100000000108594,"status":"exhausted","tried":3},"P":{"elapsed":0.009817666374146938,"seconds":0.009813999999991552,"status":"exhausted","tried":540},"code":40497,"family":"031535","split":"development"},
+    {"C":{"elapsed":0.0020172493532299995,"seconds":0.0020120000000076743,"status":"exhausted","tried":3},"P":{"elapsed":0.009204667061567307,"seconds":0.009200999999990245,"status":"exhausted","tried":540},"code":40548,"family":"024115","split":"development"},
+    {"C":{"elapsed":0.003946166485548019,"seconds":0.003944000000004166,"status":"exhausted","tried":3},"P":{"elapsed":0.011803667061030865,"seconds":0.011803000000000452,"status":"exhausted","tried":540},"code":40584,"family":"025115","split":"development"},
+    {"C":{"elapsed":0.02256770897656679,"seconds":0.022565999999997643,"status":"exhausted","tried":3},"P":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.8140327902510762,"parameters":{"j":0,"k":2,"weights":[3,1]},"proof":"proofs/Proofcfbb1b5a8ce13a1e12842e8dc5ad51a015dea933c2680a90cc54ff797ccbef60.lean","seconds":0.8017869999999903,"sha256":"cfbb1b5a8ce13a1e12842e8dc5ad51a015dea933c2680a90cc54ff797ccbef60","status":"checked","theorem":"cyclesP40590","tried":97},"code":40590,"family":"035115","split":"development"},
+    {"C":{"elapsed":0.00048070866614580154,"seconds":0.0004789999999985639,"status":"exhausted","tried":3},"P":{"elapsed":0.009584709070622921,"seconds":0.0095799999999997,"status":"exhausted","tried":540},"code":40707,"family":"001435","split":"development"},
+    {"C":{"elapsed":0.00021895766258239746,"seconds":0.00021800000000382624,"status":"exhausted","tried":3},"P":{"elapsed":0.009509790688753128,"seconds":0.00950600000000179,"status":"exhausted","tried":540},"code":40713,"family":"001535","split":"development"},
+    {"C":{"elapsed":0.0013914573937654495,"seconds":0.0013889999999889824,"status":"exhausted","tried":3},"P":{"elapsed":0.009476874954998493,"seconds":0.009475999999992268,"status":"exhausted","tried":540},"code":40764,"family":"024215","split":"development"},
+    {"C":{"elapsed":0.018280833028256893,"seconds":0.01827600000000018,"status":"exhausted","tried":3},"P":{"elapsed":0.010134582407772541,"seconds":0.010132999999996173,"status":"exhausted","tried":540},"code":40770,"family":"034215","split":"development"},
+    {"C":{"elapsed":0.0007459167391061783,"seconds":0.0007449999999948886,"status":"exhausted","tried":3},"P":{"elapsed":0.009320958517491817,"seconds":0.009319999999988227,"status":"exhausted","tried":540},"code":40800,"family":"025215","split":"development"},
+    {"C":{"elapsed":0.004568415693938732,"seconds":0.004566999999994437,"status":"exhausted","tried":3},"P":{"elapsed":0.010283875279128551,"seconds":0.010281999999989466,"status":"exhausted","tried":540},"code":40806,"family":"035215","split":"development"},
+    {"C":{"elapsed":0.000725332647562027,"seconds":0.000724000000005276,"status":"exhausted","tried":3},"P":{"elapsed":0.009719666093587875,"seconds":0.009720000000001505,"status":"exhausted","tried":540},"code":40923,"family":"011435","split":"development"},
+    {"C":{"elapsed":0.0030397074297070503,"seconds":0.003038000000003649,"status":"exhausted","tried":3},"P":{"elapsed":0.00979704037308693,"seconds":0.00979499999999689,"status":"exhausted","tried":540},"code":40986,"family":"034315","split":"development"},
+    {"C":{"elapsed":0.0043768323957920074,"seconds":0.004371999999989384,"status":"exhausted","tried":3},"P":{"elapsed":0.009658041410148144,"seconds":0.00965600000000677,"status":"exhausted","tried":540},"code":41016,"family":"025315","split":"development"},
+    {"C":{"elapsed":0.0016804998740553856,"seconds":0.0016760000000033415,"status":"exhausted","tried":3},"P":{"elapsed":0.009653874672949314,"seconds":0.009652000000002658,"status":"exhausted","tried":540},"code":41022,"family":"035315","split":"development"},
+    {"C":{"elapsed":0.017243416979908943,"seconds":0.017238000000006082,"status":"exhausted","tried":3},"P":{"elapsed":0.010758458636701107,"seconds":0.010753999999991493,"status":"exhausted","tried":540},"code":41115,"family":"025314","split":"development"},
+    {"C":{"elapsed":0.004407666623592377,"seconds":0.004405999999988808,"status":"exhausted","tried":3},"P":{"elapsed":0.014193749986588955,"seconds":0.014189000000001784,"status":"exhausted","tried":540},"code":41121,"family":"025315","split":"development"},
+    {"C":{"elapsed":0.0024162903428077698,"seconds":0.002414999999999168,"status":"exhausted","tried":3},"P":{"elapsed":0.010291208513081074,"seconds":0.010287000000005264,"status":"exhausted","tried":540},"code":41127,"family":"025310","split":"development"},
+    {"C":{"elapsed":0.0030967919155955315,"seconds":0.003092999999992685,"status":"exhausted","tried":3},"P":{"elapsed":0.010392041876912117,"seconds":0.01039199999999596,"status":"exhausted","tried":540},"code":41133,"family":"025311","split":"development"},
+    {"C":{"elapsed":0.0034309588372707367,"seconds":0.0034290000000112286,"status":"exhausted","tried":3},"P":{"elapsed":0.009420459158718586,"seconds":0.009417999999996596,"status":"exhausted","tried":540},"code":41196,"family":"024415","split":"development"},
+    {"C":{"elapsed":0.0029937494546175003,"seconds":0.002988000000001989,"status":"exhausted","tried":3},"P":{"elapsed":0.009289083071053028,"seconds":0.009287999999997965,"status":"exhausted","tried":540},"code":41232,"family":"025415","split":"development"},
+    {"C":{"elapsed":0.0032655829563736916,"seconds":0.0032609999999948514,"status":"exhausted","tried":3},"P":{"elapsed":0.010482249781489372,"seconds":0.01048099999999863,"status":"exhausted","tried":540},"code":41331,"family":"035314","split":"development"},
+    {"C":{"elapsed":0.001829042099416256,"seconds":0.0018250000000108457,"status":"exhausted","tried":3},"P":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.6794483754783869,"parameters":{"j":0,"k":1,"weights":[2,1]},"proof":"proofs/Proofce839f04bfda2e113988d3ae0cc607307357a5e094f78f5ddbc9562576a972b8.lean","seconds":0.6685770000000062,"sha256":"ce839f04bfda2e113988d3ae0cc607307357a5e094f78f5ddbc9562576a972b8","status":"checked","theorem":"cyclesP41337","tried":4},"code":41337,"family":"035315","split":"development"},
+    {"C":{"elapsed":0.0003669997677206993,"seconds":0.0003659999999996444,"status":"exhausted","tried":3},"P":{"elapsed":0.010664166882634163,"seconds":0.010663000000000977,"status":"exhausted","tried":540},"code":41343,"family":"035310","split":"development"},
+    {"C":{"elapsed":0.00025449972599744797,"seconds":0.0002539999999982001,"status":"exhausted","tried":3},"P":{"elapsed":0.010702291503548622,"seconds":0.010700999999997407,"status":"exhausted","tried":540},"code":41349,"family":"035311","split":"development"},
+    {"C":{"elapsed":0.00021366681903600693,"seconds":0.0002119999999976585,"status":"exhausted","tried":3},"P":{"elapsed":0.009502582252025604,"seconds":0.009501000000000204,"status":"exhausted","tried":540},"code":41361,"family":"035313","split":"development"},
+    {"C":{"elapsed":0.0007221251726150513,"seconds":0.0007179999999920028,"status":"exhausted","tried":3},"P":{"elapsed":0.017121458426117897,"seconds":0.017119000000000995,"status":"exhausted","tried":540},"code":41418,"family":"034515","split":"development"},
+    {"C":{"elapsed":0.018085459247231483,"seconds":0.01808099999999513,"status":"exhausted","tried":3},"P":{"elapsed":0.011633249931037426,"seconds":0.011633000000003335,"status":"exhausted","tried":540},"code":42390,"family":"031425","split":"development"},
+    {"C":{"elapsed":0.0028349999338388443,"seconds":0.002831000000000472,"status":"exhausted","tried":3},"P":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.7240497916936874,"parameters":{"j":0,"k":1,"weights":[1,1,1,2]},"proof":"proofs/Proof1f37246a05d2fe79280423a12f160f830c08542afc6555a8c54179bbeb8d3235.lean","seconds":0.7120449999999892,"sha256":"1f37246a05d2fe79280423a12f160f830c08542afc6555a8c54179bbeb8d3235","status":"checked","theorem":"cyclesP42600","tried":11},"code":42600,"family":"021525","split":"development"},
+    {"C":{"elapsed":0.0011890828609466553,"seconds":0.001186999999994498,"status":"exhausted","tried":3},"P":{"elapsed":0.010921583510935307,"seconds":0.010919999999998709,"status":"exhausted","tried":540},"code":42606,"family":"031525","split":"development"},
+    {"C":{"elapsed":0.0030733747407794,"seconds":0.003069000000003541,"status":"exhausted","tried":3},"P":{"elapsed":0.010536916553974152,"seconds":0.010531999999997765,"status":"exhausted","tried":540},"code":43686,"family":"031435","split":"development"},
+    {"C":{"elapsed":0.0017339158803224564,"seconds":0.0017320000000040636,"status":"exhausted","tried":3},"P":{"elapsed":0.014813042245805264,"seconds":0.014808999999999628,"status":"exhausted","tried":540},"code":43896,"family":"021535","split":"development"},
+    {"C":{"elapsed":0.0004086671397089958,"seconds":0.0004070000000098162,"status":"exhausted","tried":3},"P":{"elapsed":0.010533332824707031,"seconds":0.010528999999998234,"status":"exhausted","tried":540},"code":43902,"family":"031535","split":"development"},
+    {"C":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.7816855004057288,"parameters":{"depth":3},"proof":"proofs/Proofbe841f6d02a8994da27d8eaa3f2c6e45ce1d7cbf76d0b1226239150d09112d69.lean","seconds":0.7695630000000051,"sha256":"be841f6d02a8994da27d8eaa3f2c6e45ce1d7cbf76d0b1226239150d09112d69","status":"checked","theorem":"cyclesC44252","tried":2},"P":{"elapsed":0.009486583061516285,"seconds":0.009484999999997967,"status":"exhausted","tried":540},"code":44252,"family":"011425","split":"development"},
+    {"C":{"elapsed":0.0007725842297077179,"seconds":0.000770000000002824,"status":"exhausted","tried":3},"P":{"elapsed":0.008786708116531372,"seconds":0.00878499999998894,"status":"exhausted","tried":540},"code":44253,"family":"011435","split":"development"},
+    {"C":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.6570269586518407,"parameters":{"depth":1},"proof":"proofs/Proofa8e630900e405241a89ea527b0fefb4016e233734195427e11108335515a51d1.lean","seconds":0.6450290000000081,"sha256":"a8e630900e405241a89ea527b0fefb4016e233734195427e11108335515a51d1","status":"checked","theorem":"cyclesC44265","tried":1},"P":{"elapsed":0.010465125553309917,"seconds":0.010465000000010605,"status":"exhausted","tried":540},"code":44265,"family":"011433","split":"development"},
+    {"C":{"elapsed":0.0015522083267569542,"seconds":0.0015489999999829251,"status":"exhausted","tried":3},"P":{"elapsed":0.009084832854568958,"seconds":0.009080999999980577,"status":"exhausted","tried":540},"code":44462,"family":"011524","split":"development"},
+    {"C":{"elapsed":0.00021691713482141495,"seconds":0.00021499999999718966,"status":"exhausted","tried":3},"P":{"elapsed":0.008810625411570072,"seconds":0.008806000000006975,"status":"exhausted","tried":540},"code":44468,"family":"011525","split":"development"},
+    {"C":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.6437421664595604,"parameters":{"depth":1},"proof":"proofs/Proof167592b96339d6e40a9cedca0a6bc3c208c5e7d0d9a40607f5eb2268a109e4d0.lean","seconds":0.632677000000001,"sha256":"167592b96339d6e40a9cedca0a6bc3c208c5e7d0d9a40607f5eb2268a109e4d0","status":"checked","theorem":"cyclesC44475","tried":1},"P":{"elapsed":0.011658166535198689,"seconds":0.011656999999999584,"status":"exhausted","tried":540},"code":44475,"family":"011532","split":"development"},
+    {"C":{"axioms":["propext","Classical.choice","Quot.sound"],"elapsed":0.6379174580797553,"parameters":{"depth":1},"proof":"proofs/Proof4e12331f898a11e1de91a9ee74c34c067d639eafc5a39d0139ecdf60f57bf240.lean","seconds":0.627048000000002,"sha256":"4e12331f898a11e1de91a9ee74c34c067d639eafc5a39d0139ecdf60f57bf240","status":"checked","theorem":"cyclesC44481","tried":1},"P":{"elapsed":0.01102487463504076,"seconds":0.01102399999999193,"status":"exhausted","tried":540},"code":44481,"family":"011533","split":"development"},
+    {"C":{"elapsed":0.0006589991971850395,"seconds":0.0006539999999972679,"status":"exhausted","tried":3},"P":{"elapsed":0.009386916644871235,"seconds":0.009382999999999697,"status":"exhausted","tried":540},"code":44685,"family":"011235","split":"development"},
+    {"C":{"elapsed":0.00021316669881343842,"seconds":0.0002110000000072887,"status":"exhausted","tried":3},"P":{"elapsed":0.008996875025331974,"seconds":0.00899599999999623,"status":"exhausted","tried":540},"code":44901,"family":"011335","split":"development"},
+    {"C":{"elapsed":0.00027629174292087555,"seconds":0.00027399999999033753,"status":"exhausted","tried":3},"P":{"elapsed":0.010047958232462406,"seconds":0.010043999999993503,"status":"exhausted","tried":540},"code":45117,"family":"011035","split":"development"},
+    {"C":{"elapsed":0.00021037552505731583,"seconds":0.00020899999999812735,"status":"exhausted","tried":3},"P":{"elapsed":0.009263874962925911,"seconds":0.009260000000011814,"status":"exhausted","tried":540},"code":45333,"family":"011135","split":"development"}
+  ]
+}

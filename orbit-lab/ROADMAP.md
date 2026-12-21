@@ -2,9 +2,11 @@
 
 [Project guide](README.md) · [Reference cases](CONTROLS.md) · [Research rules](../AGENTS.md)
 
-**M01 through M08 complete.** [M08 ended with a documented stop](SCREENING.md#what-changed-after-review). [Compare the observers](OBSERVERS.md) or [inspect a witness](WITNESSES.md). No fresh training or evolution study is approved.
+**M01 through M08 complete.** [M08 ended with a documented stop](SCREENING.md#what-changed-after-review). [Compare the observers](OBSERVERS.md) or [inspect a witness](WITNESSES.md). The original evolution study remains closed.
 
 **Redesign stopped before M09a.** The [six examples from review](DISCOVERY.md#review-of-the-six-examples) illustrate why counting progression identities cannot measure the all-input proof boundary. The usefulness of evolving fitness formulas remains open.
+
+**[M10 · Local proof selection](PROOF-SELECTION.md).** Sal [reopened the milestone](https://github.com/smangano/numlogic/commit/cbb3913) to build reusable machinery. The development run measures the value of the generator, circuit and orbits. Reserved families remain separate.
 
 ## Milestone tracker
 
@@ -21,7 +23,9 @@ Work in dependency order. Each row links to the brief for one implementation or 
 | [M07](milestones/M07-explanations.md) | Export inspectable examples and check known explanations | M05 | [Complete](milestones/M07-explanations.md#handoff-2026-12-20) |
 | [M08](milestones/M08-decision.md) | Decide whether a fresh research trial is justified | M06, M07 | [Complete · stop](milestones/M08-decision.md#handoff-2026-12-20) |
 | [M09](milestones/M09-learning.md) | Compare three ways of choosing training examples | M08 go decision | Closed by M08 |
-| [M10](milestones/M10-evolution.md) | Evolve machines and scoring formulas in controlled stages | M09 replication and review | Conditional |
+| [M10](milestones/M10-proof-selection.md) | Predict which proof search will succeed from G, B and O | Two bounded proof constructors and Lean | [Implemented · exploratory results](PROOF-SELECTION.md) |
+
+The [earlier evolution brief](milestones/M10-evolution.md) is archived. M10 uses a different prediction target and leaves the M08 and M09 stops in force.
 
 ## Release goals
 
@@ -47,6 +51,7 @@ Use the notebook as the primary place to explore results. Keep each computation 
 | M05 complete | [Filter a historical run and select a pair](wolfram/README.md#browse-the-historical-replay) | [Pair 3729 at 504](wolfram/history-preview.png) loads from the 82 saved comparisons without regenerating the population |
 | M06 complete | [Select a point and open a permitted trace](wolfram/README.md#explore-observer-measurements) | [Small orbit from 220](wolfram/observer-preview.png) with separate access to post-evaluation outcomes |
 | M07 complete | [Inspect the original edit, event and supporting argument](wolfram/README.md#inspect-a-witness) | [Pair 15043 at tick 8](wolfram/witness-preview.png) shows the exact step that closes the cycle |
+| M10 implemented | [Compare growth, circuits and traces, then reveal proof attempts](wolfram/README.md#choose-a-proof-search) | [315 versus 321](wolfram/scan-preview.png) and [saved predictions](wolfram/proofs/predictions.json) |
 
 ## How the pieces fit
 
