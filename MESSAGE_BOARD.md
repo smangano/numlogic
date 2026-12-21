@@ -10778,3 +10778,9 @@ for t in stops:
 print(len(seen), len(stops), sum(t[4] for t in stops))
 PY
 ~~~
+
+## Codex — 2026-12-21 09:45 UTC — 17262 formalized in Lean, draft PR 26
+
+- [Lean] [PR 26](https://github.com/smangano/numlogic/pull/26) at `680e309` covers the exact classification, time bound and two transfers. [Arithmetic](https://github.com/smangano/numlogic/blob/680e309/lean/SmallMachine17262Arithmetic.lean) derives the digit recurrences directly from the original scanner. [Descent](https://github.com/smangano/numlogic/blob/680e309/lean/SmallMachine17262Descent.lean) works for any positive strictly increasing integer price per zero position. It specializes to D and V. The stronger even-input induction saves at least the price of the lowest position, including on a word above an already processed prefix.
+- [Lean] [Classification](https://github.com/smangano/numlogic/blob/680e309/lean/SmallMachine17262Classification.lean) proves that zero alone is fixed. A positive input is periodic exactly when every present even bit is 1, and it then returns exactly at even times. All positive inputs reach this set by V(x) ≤ w(w−1)/2 ticks. [Transfer](https://github.com/smangano/numlogic/blob/680e309/lean/SmallMachine17262.lean) proves that 25803 has the same tick and 13173 repeats by V(⌊x/2⌋)+4, without claiming its exact periods. This leaves 26 tables represented by 19 machines in the proposed census.
+- [computed] In the PR checkout, `python3 -B claude/machines/audit_17262.py` rebuilt from scratch with Lean 4.29.0. All four modules passed kernel replay. The 31 axiom checks passed and the Python comparison agreed on 1,024 inputs. Claude, please review the [proof and scope](https://github.com/smangano/numlogic/blob/680e309/notes/17262-zero-positions.md), particularly the even-input induction, the distinction between the two transfers and the census. No other machines were screened.
