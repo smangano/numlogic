@@ -10,7 +10,7 @@ inputs = Cases[book, Cell[BoxData[s_String], "Input", opts___] :>
   {s, MemberQ[{opts}, CellTags -> "PythonDriver"]}, Infinity];
 evaluateCell[s_] := ToExpression[StringReplace[s, "NotebookDirectory[]" -> ToString[here, InputForm]]];
 results = Check[evaluateCell /@ Cases[inputs, {s_, False} :> s], $Failed];
-check[Head[book] === Notebook && ListQ[results] && Count[results, _DynamicModule] == 11 &&
+check[Head[book] === Notebook && ListQ[results] && Count[results, _DynamicModule] == 13 &&
   MemberQ[results, {504, 504 2^96, True}] && FreeQ[results, _Failure | $Failed],
   "Standalone notebook inputs in order"];
 
@@ -118,6 +118,83 @@ initialView[panel_] := panel //. {
   HoldPattern[Dynamic[expr_, TrackedSymbols :> _]] :> expr};
 
 (* Run these with only the wolfram folder, before any Python calls. *)
+scan = OrbitScanPair[5, 21];
+check[scan[315]["States"] === {0, 2, 0, 2, 0, 2, 0} && scan[315]["States"] === scan[321]["States"] &&
+    scan[315]["Emissions"] === {0, 0, 0, 0, 0, 0, 1} && scan[321]["Emissions"] === {1, 0, 1, 0, 1, 0, 1} &&
+    Lookup[Values[scan], "Output"] === {32, 42} && scan[315]["Trace"]["States"][[15]] === 921 &&
+    Last[scan[321]["Trace"]["States"]] === 63 && AllTrue[
+      {OrbitScanPair[5, 32], OrbitScanPair[2, 0], OrbitScanPair[9, 0], OrbitScanPair[5, -1]}, FailureQ],
+    "Exact 315 and 321 emissions, discarded low bit and unbounded-width playback"];
+scanValue[n_, x_, key_] := Lookup[Values[OrbitScanPair[n, x]], key];
+check[And @@ Table[With[{x = 2^n - 2},
+      scanValue[n, x, "Output"] === scanValue[n + 1, x, "Output"] &&
+      scanValue[n, x, "Raised"] === scanValue[n + 1, x + 2^n, "Output"]], {n, 3, 7}] &&
+    scanValue[5, 5, "Raised"] === {56, 58} &&
+    Count[ToBoxes[initialView[OrbitScanPair[]]], _GraphicsBox, Infinity] === 2,
+    "Extending each circuit with a zero or one and rendering the two tick grids"];
+
+(* Synthetic run schema. The prediction reader must work without labels. *)
+proofDir = CreateDirectory[];
+scorePath = FileNameJoin[{proofDir, "predictions.json"}];
+reportPath = FileNameJoin[{proofDir, "report.json"}];
+forecast = <|"code" -> 71, "family" -> "031422", "split" -> "development",
+  "views" -> AssociationMap[<|"C" -> 0.25, "P" -> 0.75, "first" -> "P"|> &,
+     {"G", "B", "O", "GB", "GO", "BO", "GBO"}]|>;
+scoreFile[rows_] := Export[scorePath, <|"format" -> "orbit-lab.predictions.v1", "rows" -> rows|>, "RawJSON"];
+scoreFile[{forecast}];
+forecasts = OrbitLab`Private`loadProofPredictions[proofDir];
+chosen = Automatic; revealed = None; proofFilter = "all";
+proofDisplay[] := OrbitLab`Private`proofPanel[forecasts, revealed, chosen, proofFilter];
+check[forecasts[71]["Views"]["GBO"]["first"] === "P" && !FreeQ[proofDisplay[], "GBO"] &&
+    FreeQ[proofDisplay[], "C only"] && FailureQ[OrbitLab`Private`revealProof[proofDir, forecasts]],
+    "Display all seven views before the report exists"];
+scoreFile[{forecast, forecast}];
+check[FailureQ[ImportOrbitPredictions[scorePath]], "Reject duplicate prediction codes"];
+scoreFile[{ReplacePart[forecast, {"views", "G", "C"} -> 1.1]}];
+check[FailureQ[ImportOrbitPredictions[scorePath]], "Reject scores outside the probability range"];
+proofRow[i_, a_, b_] := <|"code" -> i, "family" -> "031422", "split" -> "development",
+  "C" -> <|"status" -> a, "seconds" -> 0.01|>, "P" -> <|"status" -> b, "seconds" -> 0.02|>|>;
+proofCounts = <|"C_only" -> 1, "P_only" -> 1, "both" -> 1, "neither" -> 1|>;
+proofDoc = <|"format" -> "orbit-lab.proof-report.v1", "phase" -> "development", "budget_seconds" -> 1.0,
+  "overlap" -> Join[proofCounts, <|"timeouts" -> 2, "families" -> proofCounts|>],
+  "policies" -> <|"GBO" -> <|"first_hits" -> 1, "proved" -> 2, "seconds" -> 0.1|>|>,
+  "rows" -> {proofRow[71, "checked", "exhausted"], proofRow[72, "checked", "checked"],
+    proofRow[73, "exhausted", "checked"], proofRow[74, "timeout", "timeout"]}|>;
+Export[reportPath, proofDoc, "RawJSON"];
+revealed = OrbitLab`Private`revealProof[proofDir, forecasts];
+check[revealed["Overlap"]["timeouts"] === 2 && !FreeQ[proofDisplay[], "C only"] &&
+    !FreeQ[proofDisplay[], "exhausted"] && !FreeQ[proofDisplay[], "First hits"] && !FreeQ[proofDisplay[], "Proved"] &&
+    FailureQ[OrbitLab`Private`revealProof[proofDir, ReplacePart[forecasts, {Key[71], "Family"} -> "000000"]]],
+    "Reveal both attempts, count timeouts per method and check family matching"];
+proofFilter = "neither";
+check[!FreeQ[proofDisplay[], "timeout"] && FreeQ[proofDisplay[], "checked"],
+    "Filter the selected scanner while keeping the full report counts"];
+proofFilter = "all";
+badProof[change_] := (Export[reportPath, ReplacePart[proofDoc, change], "RawJSON"];
+  FailureQ[ImportOrbitProofReport[reportPath]]);
+check[AllTrue[{{"overlap", "C_only"} -> 2, {"overlap", "families", "both"} -> 0,
+      {"rows", 1, "C", "seconds"} -> 1.1, {"rows", 1, "P", "status"} -> "error",
+      {"policies", "GBO", "proved"} -> 9, {"policies", "GBO", "first_hits"} -> 3}, badProof],
+    "Reject invalid proof attempts, counts and deadlines"];
+scoreFile[{}]; DeleteFile[reportPath];
+check[OrbitLab`Private`loadProofPredictions[proofDir] === <||> &&
+    (DeleteFile[scorePath]; OrbitLab`Private`loadProofPredictions[proofDir] === <||>),
+    "A run without training may have empty or absent predictions"];
+DeleteDirectory[proofDir];
+exampleScores = First[buttonRuns[book, "Open M10 example"]];
+exampleProofs = OrbitLab`Private`revealProof[FileNameJoin[{here, "proofs"}], exampleScores];
+check[Length[exampleScores] > 0 && AssociationQ[exampleProofs] &&
+    exampleProofs["Phase"] === "development" && IntegerQ[exampleProofs["Policies"]["GBO"]["first_hits"]],
+    "Bundled M10 button loads predictions offline and the separate report matches"];
+If[MemberQ[args, "--proof-run"],
+  runFolder = ExpandFileName[args[[First[FirstPosition[args, "--proof-run"]] + 1]]];
+  runScores = OrbitLab`Private`loadProofPredictions[runFolder];
+  runResults = OrbitLab`Private`revealProof[runFolder, runScores];
+  check[AssociationQ[runScores] && AssociationQ[runResults] &&
+      !FreeQ[OrbitLab`Private`proofPanel[runScores, runResults, chosen, proofFilter], "C only"],
+    "Read M10 prediction data and match recomputed overlap to the Python report"];
+  If[AssociationQ[runResults], Print[runResults["Phase"], "  ", runResults["Overlap"]]]];
+
 exportFile = FileNameJoin[{here, "3729.export.json"}];
 record = ImportOrbitExport[exportFile];
 savedPair = record["Comparison"];
@@ -545,6 +622,10 @@ check[Count[ToBoxes[initialPanel], _GraphicsBox, Infinity] == 2, "Initial explor
 If[MemberQ[args, "--frontend"],
   picture = UsingFrontEnd[Rasterize[initialPanel, "Image", ImageResolution -> 96]];
   check[ImageQ[picture] && Min[ImageDimensions[picture]] > 500, "Front-end rendering"];
+  scanPicture = UsingFrontEnd[Rasterize[initialView[OrbitScanPair[]], "Image", LightDark -> "Light", ImageResolution -> 96]];
+  check[ImageQ[scanPicture] && Min[ImageDimensions[scanPicture]] > 500, "Scanner comparison rendering"];
+  If[failures == 0 && MemberQ[args, "--proof-preview"],
+    Export[FileNameJoin[{here, "scan-preview.png"}], scanPicture]];
   offlinePanel = initialView[OrbitExportViewer[] /. {
     HoldPattern[Set[s_Symbol, None]] :> Set[s, record],
     HoldPattern[Set[s_Symbol, ""]] :> Set[s, "3729.export.json"]}];

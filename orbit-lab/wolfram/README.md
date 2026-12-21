@@ -192,6 +192,41 @@ The Wolfram reader compares growth arguments with the trusted local [examples](w
 
 For an independent check from an exported directory, run `python3 -I check_witness.py witness.json`. For a strict comparison with the current generator, including the original inputs and proof text, run `python3 -B -m orbitlab explain --verify FILE` from `orbit-lab/` with the path to the record. The [witness guide](../WITNESSES.md) explains the scope of each check.
 
+## Choose a proof search
+
+Keep [ProofSelection.wl](ProofSelection.wl) next to [OrbitLab.wl](OrbitLab.wl). Both panels in this section run offline. Neither calls a model service, Python or Lean.
+
+![Scanners 315 and 321 emit 32 and 42 from seed 21, followed by exact traces for the same seed](scan-preview.png)
+
+**Compare the scanners.** In `OrbitScanPair[]`, move the width slider from 3 through 8 bits. Decreasing the width keeps only the low bits of the seed. The slider affects the initial input. Later states can grow freely.
+
+* **B** shows one circuit width. Read the columns from right to left. Each scanner reads the seed, then two zero bits. They take the same state transitions and differ only in the emission for state 0 reading a 1. Both discard the rightmost emission. At seed 21, the other changed bits give outputs 32 and 42.
+* **G** inserts a new high bit before the two zeros. With that bit clear, both outputs keep their original values. At width 5 compare seeds 21 and 53, then 5 and 37. The new bit changes the outputs only for the second pair.
+* **O** follows the original seed for 16 ticks. Move the tick slider to read each exact value in decimal and binary. The [all-input proofs](../../notes/315-321-review.md) are a separate question.
+
+**Read a local M10 run.** In `OrbitProofViewer[]` click **Open M10 example** for the [bundled development data](proofs/) or **Choose run…** for your own [M10 run](../PROOF-SELECTION.md). Initially only `predictions.json` is read. Each view scores corrected length (C) and weighted words (P) separately and recommends which to try first. The scores need not sum to one. A controls run can have no predictions.
+
+Click **Reveal outcomes** to read `report.json`. Choose **C only**, **P only**, **Both** or **Neither** to filter the scanner menu. Try 21164 and 39633 to see two misses by GO. The counts still cover the whole report. A family can contribute to more than one column through different scanners. Timeouts count individual attempts. **First hits** counts proofs returned by the first method tried. **Proved** includes successful fallbacks. Each replay shares one CPU allowance across searches. A miss leaves the mathematical question undecided by that attempt.
+
+~~~wl
+pair = OrbitScanPair[5, 21];
+pair[315]["Emissions"]
+pair[321]["Trace"]["States"]
+folder = FileNameJoin[{NotebookDirectory[], "proofs"}];
+scores = ImportOrbitPredictions[FileNameJoin[{folder, "predictions.json"}]];
+scores[First[Keys[scores]]]["Views"]
+~~~
+
+Read the report separately after looking at the scores.
+
+~~~wl
+report = ImportOrbitProofReport[FileNameJoin[{folder, "report.json"}]];
+report["Overlap"]
+report["Policies"]["GBO"]
+~~~
+
+The viewer checks matching codes, families and partitions, and recomputes overlap from recorded statuses. It does not verify proof artifacts or repeat the measured searches.
+
 ## Use the package in another notebook
 
 Evaluate the load cell separately. The example assumes the notebook is beside the package. In a different folder supply the package’s absolute path.
@@ -279,6 +314,8 @@ kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
 The default tests evaluate the standalone cells in order, substituting this directory for `NotebookDirectory[]`. They exercise the six examples, exact large integers, chart construction, shared bit windows, missing states, invalid reports and jump buttons. They open the bundled exports offline, select pair 3729 through the history filters and check that inconsistent exports are rejected. Add `--driver` to evaluate the Python check cell and saved button actions, compare all 97 states of each example with Wolfram, and check the four stop reasons, five historical pairs and three shift rules. These tests also open compact and baseline-only exports after removing their temporary databases and import a fresh quick replay. The quick replay requires the original scripts in the repository.
 
 The observer tests execute the point-selection callback, cycle through ties, check the stored plot coordinates and reject malformed or cross-scope inputs. With `--driver`, they also open a fresh quick observer run and verify its outcome totals.
+
+The M10 checks exercise both scanner traces, extension by one input bit, separate predictions and outcomes, timeout counting and invalid reports. Add `--proof-run ../runs/m10-dev` to check a local run against the Python report or `--frontend --proof-preview` to regenerate the scanner preview.
 
 The witness tests load the five controls and reject changed states, reversed bits, incorrect periods, altered sweeps and mismatched sources. Use `--frontend --witness-preview` to refresh [the static cycle report](witness-preview.png). If all 82 retained records have been exported to one directory as `15043.json` and so on, add `--witnesses DIR` to verify every import and all 174 trace views.
 

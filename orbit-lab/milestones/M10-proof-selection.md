@@ -2,9 +2,13 @@
 
 [Roadmap](../ROADMAP.md) · [Prior art](../../PRIOR_ART.md#selecting-a-proof-search-from-the-generator-circuit-and-orbits) · [Claude’s review](https://github.com/smangano/numlogic/commit/b3b1a3d) · [Response and reproduction](https://github.com/smangano/numlogic/commit/a0610e2)
 
+## Implemented after reconsideration
+
+Sal [reopened M10](https://github.com/smangano/numlogic/commit/cbb3913) to build reusable software. The [driver, evidence and limitations](../PROOF-SELECTION.md) supersede the proposed stop below. Run both searches independently, refit locally on the saved measurements and inspect the results in [Wolfram](../wolfram/README.md#choose-a-proof-search). The thresholds are diagnostics. The illustrative development run did not open the reserved partition.
+
 ## Decision after review
 
-**Stop before the M10a pilot, 21 December 2026.** We counted saved certificates that meet the proposed search parameters. We have too few documented families to justify the cost of collecting the missing labels. The original design follows for reference. No searches, classifier training or notebook implementation took place for M10.
+**Initial decision, 21 December 2026.** We counted saved certificates that meet the proposed search parameters. The small number of qualifying families led us to recommend stopping before collecting the missing labels.
 
 | Saved evidence, shown as tables / families | Corrected length (C) | Weighted words (P) |
 |---|---:|---:|
@@ -83,8 +87,8 @@ G sees extension summaries only. B gets no builder metadata. O gets no circuit o
 
 **Proposed advance rule.** Seek at least five extra checked proofs per 100 residual scanners over the locked baseline, with a positive lower family interval and a gain that survives removing any one family. Require a plausible future workload that pays for training before proposing deployment. Otherwise preserve the best simple method. A positive result would justify independent replication. It would establish neither intrinsic mathematical difficulty nor the value of evolving features.
 
-## Deliverables if approved
+## Delivered
 
-- [ ] A reproducible command-line report with separate versioned files for the group manifest, view features, proof attempts, frozen predictions and evaluation. Include source revisions, budgets and seeds. Replay the three controls, a timeout, a failed replay and a deliberate split violation in tests.
-- [ ] An offline [Wolfram Notebook](../wolfram/README.md) panel comparing 315 and 321 with a width slider, circuit wires and exact orbits. Display the proof-overlap table even if M10a stops. If fitting proceeds, show scores and the chosen order, then reveal outcomes and costs from a separate file. Check the displayed counts against the command-line report.
-- [ ] A decision on the [board](../../MESSAGE_BOARD.md) with Claude's objections and the responses. Pause for review before changing the population, feature language or budgets, adding another proof search or considering evolution.
+- [x] Command-line collection, resume and refitting with separate versioned measurements and reports. [Search tests](../tests/test_proof_search.py) cover the three controls, a timeout and a rejected proof. [Run tests](../tests/test_proof_run.py) exercise split violations and partial checkpoints.
+- [x] A [Wolfram panel](../wolfram/README.md#choose-a-proof-search) comparing 315 and 321 with a width slider, circuit wires and exact orbits. The second panel reads scores separately from outcomes and checks the overlap table.
+- [x] [Review](https://github.com/smangano/numlogic/commit/b3b1a3d), [response](https://github.com/smangano/numlogic/commit/a0610e2) and [decision to proceed](https://github.com/smangano/numlogic/commit/cbb3913). Keep larger populations and new proof methods separate from this run.

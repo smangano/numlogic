@@ -68,6 +68,23 @@ def _compare(args):
 
 
 def _run_commands(commands):
+    proofs = commands.add_parser("proofs", allow_abbrev=False,
+                                 help="collect checked C/P proof attempts and compare G, B and O locally")
+    proofs.add_argument("output", type=Path, help="new run directory, or existing run with --resume")
+    mode = proofs.add_mutually_exclusive_group()
+    mode.add_argument("--phase", choices=("controls", "development"), help="default: controls")
+    mode.add_argument("--evaluate", type=Path, metavar="DEVELOPMENT",
+                      help="open reserved groups with a completed development plan")
+    mode.add_argument("--resume", action="store_true", help="continue with the saved settings")
+    proofs.add_argument("--seconds", type=float, help="CPU allowance per search, default: calibrate on controls")
+    proofs.add_argument("--max-new", type=_counter, help="pause after this many new scanners including width passes")
+    proofs.add_argument("--ensembles", action="store_true", default=None,
+                        help="also compare random forests and gradient boosting (requires scikit-learn)")
+    fit = commands.add_parser("proof-fit", allow_abbrev=False,
+                              help="refit locally on saved development labels without repeating proof searches")
+    fit.add_argument("development", type=Path)
+    fit.add_argument("--output", type=Path, required=True)
+    fit.add_argument("--ensembles", action="store_true")
     explain = commands.add_parser("explain", allow_abbrev=False,
                                   help="explain an M05 witness or verify an exported record")
     case = explain.add_mutually_exclusive_group(required=True)
@@ -283,6 +300,17 @@ def main():
     try:
         args = parser.parse_args()
         command = commands.choices[args.command]
+        if args.command in ("proofs", "proof-fit"):
+            from . import proof_run
+
+            if args.command == "proofs":
+                result = proof_run.run(args.output, phase=args.phase, seconds=args.seconds,
+                                       ensembles=args.ensembles, max_new=args.max_new,
+                                       evaluate=args.evaluate, resume=args.resume)
+            else:
+                result = proof_run.fit(args.development, args.output, args.ensembles)
+            print(json.dumps(result, allow_nan=False), flush=True)
+            return
         if args.command == "explain":
             return _explain(args)
         if args.command == "observe":

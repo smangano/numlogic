@@ -6,9 +6,11 @@ Orbit Lab traces a rule on exact nonnegative integers. Give it a JSON expression
 
 [Roadmap and progress](ROADMAP.md) · [Trace](milestones/M01-trace.md) · [Analysis](milestones/M02-outcomes.md) · [Pairs](milestones/M03-pairs.md) · [Save and replay](RUNS.md) · [Historical experiment](HISTORICAL.md) · [Observers](OBSERVERS.md) · [Witnesses](WITNESSES.md) · [Reference cases](CONTROLS.md) · [Research background](../notes/orbit-feedback-design.md)
 
-**[M10 proof selection stopped at archive review](milestones/M10-proof-selection.md#decision-after-review).** Can we predict which proof technique will work from the rule that grows the circuit (G), one Boolean circuit (B), short orbits (O), or their combinations? The saved proofs cover too few qualifying families to justify this pilot. The prediction question remains open.
+**[M10 · Choose a proof search](PROOF-SELECTION.md).** The new local driver learns from how circuits grow (G), a fixed Boolean circuit (B), short integer orbits (O) and their combinations. Run both proof methods, replay successes in Lean and refit on saved evidence without calling any AI service. The notebook includes a development run.
 
 ## Start in Wolfram
+
+For M10, open [OrbitLab.nb](wolfram/OrbitLab.nb) and go to **[Choose a proof search](wolfram/README.md#choose-a-proof-search)**. Try scanners 315 and 321 on seed 21. Click **Open M10 example**, inspect a prediction, then **Reveal outcomes**. The [saved results](wolfram/proofs/) work offline.
 
 Open [OrbitLab.nb](wolfram/OrbitLab.nb) in Wolfram Desktop or Mathematica and choose **Evaluation → Evaluate Notebook**. Under **[Inspect a witness](wolfram/README.md#inspect-a-witness)** click **Open witness**. Pair 15043 returns to 1,466 in eight steps. Compare the [closing transition](wolfram/witness-preview.png) with the neighboring rule, which falls below the same seed in two steps. Five [reference cases](WITNESSES.md) work offline.
 
@@ -28,7 +30,7 @@ The [notebook guide](wolfram/README.md) covers custom files, `RunOrbitTrace`, `R
 
 ## Start at the command line
 
-Use Python 3.9 or newer. No installation or third-party package is needed. From the repository root, enter `orbit-lab/` and run
+Use Python 3.9 or newer. The trace commands need no third-party packages. [M10 proof collection](PROOF-SELECTION.md) additionally uses Lean, with optional scikit-learn for ensembles. From the repository root, enter `orbit-lab/` and run
 
 ~~~sh
 cd orbit-lab

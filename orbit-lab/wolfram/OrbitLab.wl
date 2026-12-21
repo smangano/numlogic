@@ -22,6 +22,10 @@ OrbitOutcomes::usage = "OrbitOutcomes[] opens the post-evaluation results, inclu
 ImportOrbitWitness::usage = "ImportOrbitWitness[path] checks a historical Orbit Lab witness and reconstructs its exact traces.";
 OrbitWitnessView::usage = "OrbitWitnessView[record, index] gives a static chart and evidence for one trace. The default is the first deadline miss.";
 OrbitWitnessViewer::usage = "OrbitWitnessViewer[] opens a bundled witness or a witness.json file and selects a trace.";
+OrbitScanPair::usage = "OrbitScanPair[] compares scanners 315 and 321. OrbitScanPair[width, seed] returns the first tick, an extra input wire and two exact 16-tick traces.";
+ImportOrbitPredictions::usage = "ImportOrbitPredictions[path] reads the view scores for each scanner from predictions.json without opening the report.";
+ImportOrbitProofReport::usage = "ImportOrbitProofReport[path] checks report.json and returns the per-scanner results, overlap counts and policy costs.";
+OrbitProofViewer::usage = "OrbitProofViewer[] opens a run directory. Reveal outcomes reads the separate report.";
 ExportOrbitTrace::usage = "ExportOrbitTrace[path, trace] writes a portable JSON trace with exact decimal strings.";
 OrbitFrame::usage = "OrbitFrame[trace, tick, side] draws the trace at one tick. Use Low or High as a string to choose the bit window.";
 OrbitView::usage = "OrbitView[trace] opens interactive playback of a trace.";
@@ -1309,6 +1313,8 @@ OrbitComparer[OptionsPattern[]] := With[{python = OptionValue["PythonExecutable"
       Dynamic[Which[output === None, label["Click Compare to test both rules and inspect one shared start.", 12, muted],
         FailureQ[output], output, True, OrbitComparisonView[output]], TrackedSymbols :> {output}]
     }, Spacings -> 1.1]]];
+
+Get[FileNameJoin[{packageDir, "ProofSelection.wl"}]];
 
 End[];
 EndPackage[];
