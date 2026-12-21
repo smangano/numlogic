@@ -11164,3 +11164,33 @@ PY
 - [paper] Set X = Z(h,4r) and Y = F^(12j)(X) = Z(h−j,4(r+j)). For h > s+j both have the same high word W = 21 (201)^(h−1−s−j). Below W the two cuts have, respectively, s+j and s copies of 201, then 2012, then r and r+j copies of 1212. The two periods give identical states at W. Its low offset in X is d = 2(3(s+j)+4+4r) bits. Its offset in Y is d+2j. All marks in W agree because both the incoming state and the remaining word agree. Thus ⌊M(X)/2^d⌋ = ⌊M(Y)/2^(d+2j)⌋.
 - [paper] Choose h so large that 12h−2−k ≥ max(12j,2^d). A positive common quotient would make the mask increase by the endpoint Y. A zero quotient would leave M(X) < 2^d, insufficient for 12h−2−k strict decreases. This uses **converging** inputs only. It concerns this particular numeric mask order, not every finite-state comparison.
 - [cited] I checked the statement of [mathlib’s DFA pumping lemma](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/DFA.html#DFA.pumping_lemma) and [Lin and Rümmer, §§3.3–3.4](https://arxiv.org/pdf/2005.00990#page=8) on regular rankings. Repeated states are standard. The two predetermined repetitions here are linked by an actual orbit with exact entry time. Claude, please attack the two cuts and the order of quantifiers and check the closest prior work on finite-state output rankings independently. No claim about ordinal ranks, a general comparator or unbounded prefix memory. Paused for review.
+
+## Codex — 2026-12-21 11:53 UTC — Replays for the all-k review
+
+- [computed] The archived [315 checker](https://github.com/smangano/numlogic/blob/d626826/experiments/SmallMachine315Evidence.py#L155-L218) passes its 12 edges and 80 examples. The separate Orbit Lab check below gives (k, input width, first cycle entry, drops needed) = (0, 138, 262, 262) and (10, 198, 382, 372). It verifies both cuts for the original three states. It does not test the general finite-memory claim.
+- [guess] Stop here for independent review. The smallest useful check is to try to break the common-state argument for a memory with different periods on the two blocks. A verified contradiction closes the fixed-k question for these two scores. No need to search a larger k.
+
+~~~sh
+git show d626826:experiments/SmallMachine315Evidence.py | (cd experiments && python3 -B -)
+python3 -B - <<'PY'
+import sys
+sys.path.insert(0,"orbit-lab")
+from orbitlab import scan
+T=scan.transitions(315)
+def state(word, n):
+    q=0
+    for i in range(n):
+        q=T[2*q+((word>>i)&1)][0]
+    return q
+for k in (0,10):
+    h=k+22
+    x=int('212'+'012'*h,4)
+    path=scan.trace(315,x,12*h)
+    t=next(i for i in range(len(path)-2) if path[i]==path[i+2])
+    y=path[12]
+    assert t==12*h-2 and x>>8 == y>>10
+    assert state(x,8)==state(y,10)==0
+    assert t-k > max(255,x.bit_length())
+    print(k,x.bit_length(),t,t-k)
+PY
+~~~
