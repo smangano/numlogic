@@ -239,7 +239,7 @@ For the [exact cycle list and time bound](../notes/17169-cycles.md), run
 `python3 -B claude/machines/audit_17169_cycles.py`. This rebuilds the entire
 proof, including the 9,890-row certificate, and rejects any dependency
 outside `propext`, `Classical.choice` and `Quot.sound`.
-For the [315 cycle classification](../notes/315-independent.md#what-lean-checks),
+For the [315 classification, absorption and ranking proofs](../notes/315-independent.md#reproduction-and-limits),
 run `python3 -B experiments/SmallMachine315Audit.py` to build from source,
 replay the modules with `leanchecker` and audit the public theorems.
 For the [321 zero-run proof](../notes/321-zero-runs.md), run
@@ -261,6 +261,12 @@ four tables.
 | [SmallMachine315Rank.lean](SmallMachine315Rank.lean) | Checks all 2,048 transitions for the ten-bit rank and extends the inequalities to every input. |
 | [SmallMachine315Projection.lean](SmallMachine315Projection.lean) | Bounds the number of marked visits, handles residue zero and projects periodic orbits. |
 | [SmallMachine315Classification.lean](SmallMachine315Classification.lean) | Proves exactly one positive two-cycle per base-four length, the unique fixed point and all return times. |
+| [SmallMachine315Words.lean](SmallMachine315Words.lean) | Defines the 212(012) repeated-block family and its alternating suffix. |
+| [SmallMachine315Frames.lean](SmallMachine315Frames.lean) | Verifies the twelve transitions by recurrence in the repeat count, including parity and width. |
+| [SmallMachine315Absorption.lean](SmallMachine315Absorption.lean) | Proves absorption, both width gains and the exact first cycle entry at tick $12h-2$ for $h>0$. |
+| [SmallMachine315Cuts.lean](SmallMachine315Cuts.lean) | Identifies the high word and low blocks at the cuts and computes the initial width. |
+| [SmallMachine315Memory.lean](SmallMachine315Memory.lean) | Synchronizes any finite low-first memory on two blocks and proves that equal states preserve upper marks. |
+| [SmallMachine315Obstruction.lean](SmallMachine315Obstruction.lean) | Gives converging counterexamples to every width-bounded count and finite-memory binary mask for every fixed cycle allowance. |
 | [SmallMachine321Arithmetic.lean](SmallMachine321Arithmetic.lean) | Derives the four equations from table 321 and proves uniqueness and preservation of positivity. |
 | [SmallMachine321Runs.lean](SmallMachine321Runs.lean) | Tracks trailing zeros and proves contraction of the longest zero run. |
 | [SmallMachine321Digits.lean](SmallMachine321Digits.lean) | Proves the digit swap and counts distinct representatives of two-cycles at each length. |
@@ -313,6 +319,8 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachinePermutation SmallMachineWideCycles \
     SmallMachineGrayRule SmallMachineGray SmallMachineFactors SmallMachineFamilies \
     SmallMachine315Arithmetic SmallMachine315Digits SmallMachine315Rank SmallMachine315Projection SmallMachine315Classification \
+    SmallMachine315Words SmallMachine315Frames SmallMachine315Absorption \
+    SmallMachine315Cuts SmallMachine315Memory SmallMachine315Obstruction \
     SmallMachine321Arithmetic SmallMachine321Runs SmallMachine321Digits SmallMachine321Classification SmallMachine321 \
     SmallMachineZeroContraction SmallMachineOnes SmallMachine25902Factors SmallMachineZeroClassification SmallMachineZeroRuns \
     SmallMachineParents SmallMachineCopyRaw SmallMachineToy SmallMachineToyMinimal \
