@@ -239,6 +239,9 @@ For the [exact cycle list and time bound](../notes/17169-cycles.md), run
 `python3 -B claude/machines/audit_17169_cycles.py`. This rebuilds the entire
 proof, including the 9,890-row certificate, and rejects any dependency
 outside `propext`, `Classical.choice` and `Quot.sound`.
+For the [315 cycle classification](../notes/315-independent.md#what-lean-checks),
+run `python3 -B experiments/SmallMachine315Audit.py` to build from source,
+replay the modules with `leanchecker` and audit the public theorems.
 For the [321 zero-run proof](../notes/321-zero-runs.md), run
 `python3 -B claude/machines/audit_321.py`. The script rebuilds the
 classification and both transfers, applies the same axiom check and
@@ -253,6 +256,11 @@ four tables.
 | [SmallMachineWidthAudit.lean](SmallMachineWidthAudit.lean) | Proves sufficiency of the width inequality, reduces the grid to two tests, excludes both on all 24 and formalizes the arbitrary-floor obstruction through tick 31 for 1494. |
 | [SmallMachineWeightAudit.lean](SmallMachineWeightAudit.lean) | Uses lists of actual transitions to rule out positive window prices with signed endpoint corrections. |
 | [SmallMachineCostWindow.lean](SmallMachineCostWindow.lean) | Interprets a sixteen-entry scan cost with a positive initial register as a four-bit window score. |
+| [SmallMachine315Arithmetic.lean](SmallMachine315Arithmetic.lean) | Derives the recurrence from the scanner and proves the rule for deleting a nonzero digit. |
+| [SmallMachine315Digits.lean](SmallMachine315Digits.lean) | Proves the lengths, parities and digit extensions of both cycle words. |
+| [SmallMachine315Rank.lean](SmallMachine315Rank.lean) | Checks all 2,048 transitions for the ten-bit rank and extends the inequalities to every input. |
+| [SmallMachine315Projection.lean](SmallMachine315Projection.lean) | Bounds the number of marked visits, handles residue zero and projects periodic orbits. |
+| [SmallMachine315Classification.lean](SmallMachine315Classification.lean) | Proves exactly one positive two-cycle per base-four length, the unique fixed point and all return times. |
 | [SmallMachine321Arithmetic.lean](SmallMachine321Arithmetic.lean) | Derives the four equations from table 321 and proves uniqueness and preservation of positivity. |
 | [SmallMachine321Runs.lean](SmallMachine321Runs.lean) | Tracks trailing zeros and proves contraction of the longest zero run. |
 | [SmallMachine321Digits.lean](SmallMachine321Digits.lean) | Proves the digit swap and counts distinct representatives of two-cycles at each length. |
@@ -292,6 +300,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
   build_dir=$(mktemp -d)
   trap 'rm -rf -- "$build_dir"' EXIT
   export LEAN_PATH="$build_dir"
+  cd lean
 
   for module in \
     BooleanStreams BooleanIncrement BooleanShifts BooleanCollatz BooleanParity \
@@ -303,6 +312,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineCreditCases SmallMachineColumn SmallMachineCycling SmallMachineWindows \
     SmallMachinePermutation SmallMachineWideCycles \
     SmallMachineGrayRule SmallMachineGray SmallMachineFactors SmallMachineFamilies \
+    SmallMachine315Arithmetic SmallMachine315Digits SmallMachine315Rank SmallMachine315Projection SmallMachine315Classification \
     SmallMachine321Arithmetic SmallMachine321Runs SmallMachine321Digits SmallMachine321Classification SmallMachine321 \
     SmallMachineZeroContraction SmallMachineOnes SmallMachine25902Factors SmallMachineZeroClassification SmallMachineZeroRuns \
     SmallMachineParents SmallMachineCopyRaw SmallMachineToy SmallMachineToyMinimal \
