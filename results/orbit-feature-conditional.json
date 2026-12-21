@@ -1,0 +1,4822 @@
+{
+  "search_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "forest_seeds": [
+    10017,
+    10018,
+    10019,
+    10020,
+    10021,
+    10022
+  ],
+  "scores": {
+    "GO": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "pair": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-all-random-0": [
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222222,
+        "saved_cpu": 0.9560540000000302,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9683090000000263,
+        "fixes": [],
+        "regressions": [
+          14246,
+          33147
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [
+          1674,
+          14036
+        ],
+        "regressions": []
+      }
+    ],
+    "pair-all-random-0": [
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9863990000000271,
+        "fixes": [],
+        "regressions": [
+          14253,
+          25797
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-exclusive-random-0": [
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9685030000000268,
+        "fixes": [],
+        "regressions": [
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9765480000000224,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          1674,
+          14036,
+          14246
+        ],
+        "regressions": []
+      }
+    ],
+    "pair-exclusive-random-0": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-family-random-0": [
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9663520000000219,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9631840000000196,
+        "fixes": [
+          14036,
+          14246
+        ],
+        "regressions": [
+          24495
+        ]
+      }
+    ],
+    "pair-family-random-0": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-all-evolved-0": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9796470000000355,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [
+          1674,
+          14036
+        ],
+        "regressions": []
+      }
+    ],
+    "pair-all-evolved-0": [
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-exclusive-evolved-0": [
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9685030000000268,
+        "fixes": [],
+        "regressions": [
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [
+          1674,
+          14036,
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      }
+    ],
+    "pair-exclusive-evolved-0": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-family-evolved-0": [
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          1674,
+          14036,
+          14246
+        ],
+        "regressions": []
+      }
+    ],
+    "pair-family-evolved-0": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-all-random-1": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [],
+        "regressions": [
+          33147
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          1674,
+          14036,
+          14246
+        ],
+        "regressions": []
+      }
+    ],
+    "pair-all-random-1": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-exclusive-random-1": [
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [
+          14036
+        ],
+        "regressions": [
+          24495
+        ]
+      }
+    ],
+    "pair-exclusive-random-1": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9765480000000224,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-family-random-1": [
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [
+          14036
+        ],
+        "regressions": [
+          24495
+        ]
+      }
+    ],
+    "pair-family-random-1": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9765480000000224,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-all-evolved-1": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [],
+        "regressions": [
+          33147
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [
+          1674,
+          14036,
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      }
+    ],
+    "pair-all-evolved-1": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [],
+        "regressions": [
+          33147
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-exclusive-evolved-1": [
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9797490000000266,
+        "fixes": [],
+        "regressions": [
+          14036
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [],
+        "regressions": [
+          33147
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          1674,
+          14036,
+          14246
+        ],
+        "regressions": []
+      }
+    ],
+    "pair-exclusive-evolved-1": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9883070000000274,
+        "fixes": [],
+        "regressions": [
+          25797
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-family-evolved-1": [
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9642500000000211,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14253,
+          33147
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9765480000000224,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          1674,
+          14036,
+          14246
+        ],
+        "regressions": []
+      }
+    ],
+    "pair-family-evolved-1": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9863990000000271,
+        "fixes": [],
+        "regressions": [
+          14253,
+          25797
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-all-random-2": [
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [],
+        "regressions": [
+          33147
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9519380000000197,
+        "fixes": [
+          14036
+        ],
+        "regressions": [
+          24495
+        ]
+      }
+    ],
+    "pair-all-random-2": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9883070000000274,
+        "fixes": [],
+        "regressions": [
+          25797
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9765480000000224,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-exclusive-random-2": [
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9685030000000268,
+        "fixes": [],
+        "regressions": [
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7111111111111111,
+        "saved_cpu": 0.9581130000000257,
+        "fixes": [],
+        "regressions": [
+          14036,
+          14246,
+          33147
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9683090000000263,
+        "fixes": [],
+        "regressions": [
+          14246,
+          33147
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [
+          1674,
+          14036,
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      }
+    ],
+    "pair-exclusive-random-2": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9883070000000274,
+        "fixes": [],
+        "regressions": [
+          25797
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-family-random-2": [
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9797490000000266,
+        "fixes": [],
+        "regressions": [
+          14036
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9797490000000266,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          14036
+        ]
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9661580000000214,
+        "fixes": [
+          14036,
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      }
+    ],
+    "pair-family-random-2": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9883070000000274,
+        "fixes": [],
+        "regressions": [
+          25797
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-all-evolved-2": [
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9662500000000307,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          1674,
+          14246
+        ]
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9683090000000263,
+        "fixes": [],
+        "regressions": [
+          14246,
+          33147
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [
+          1674,
+          14036
+        ],
+        "regressions": []
+      }
+    ],
+    "pair-all-evolved-2": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-exclusive-evolved-2": [
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.8,
+        "saved_cpu": 0.9730020000000223,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14253,
+          25797
+        ]
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9746400000000222,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14253
+        ]
+      },
+      {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9617560000000225,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14253,
+          25797
+        ]
+      },
+      {
+        "first_hits": 23,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9617560000000225,
+        "fixes": [
+          14036
+        ],
+        "regressions": [
+          14253,
+          25797
+        ]
+      }
+    ],
+    "pair-exclusive-evolved-2": [
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9883070000000274,
+        "fixes": [],
+        "regressions": [
+          25797
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9765480000000224,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-family-evolved-2": [
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9685030000000268,
+        "fixes": [],
+        "regressions": [
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222222,
+        "saved_cpu": 0.9663850000000238,
+        "fixes": [],
+        "regressions": [
+          14036,
+          24495
+        ]
+      },
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.952988000000019,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          24495
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          1674,
+          14036,
+          14246
+        ],
+        "regressions": []
+      }
+    ],
+    "pair-family-evolved-2": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9883070000000274,
+        "fixes": [],
+        "regressions": [
+          25797
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-all-random-3": [
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          1674,
+          14036,
+          14246
+        ],
+        "regressions": []
+      }
+    ],
+    "pair-all-random-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-exclusive-random-3": [
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [],
+        "regressions": [
+          33147
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9765480000000224,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          1674,
+          14036,
+          14246
+        ],
+        "regressions": []
+      }
+    ],
+    "pair-exclusive-random-3": [
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9765480000000224,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9863990000000271,
+        "fixes": [],
+        "regressions": [
+          14253,
+          25797
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-family-random-3": [
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222222,
+        "saved_cpu": 0.9560540000000302,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9685030000000268,
+        "fixes": [],
+        "regressions": [
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [
+          14036
+        ],
+        "regressions": []
+      }
+    ],
+    "pair-family-random-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9883070000000274,
+        "fixes": [],
+        "regressions": [
+          25797
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-all-evolved-3": [
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9694510000000349,
+        "fixes": [
+          39633
+        ],
+        "regressions": [
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9631840000000196,
+        "fixes": [
+          14036,
+          14246
+        ],
+        "regressions": [
+          24495
+        ]
+      }
+    ],
+    "pair-all-evolved-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9863990000000271,
+        "fixes": [],
+        "regressions": [
+          14253,
+          25797
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-exclusive-evolved-3": [
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9795550000000262,
+        "fixes": [
+          1674,
+          14036,
+          14246
+        ],
+        "regressions": [
+          33147
+        ]
+      }
+    ],
+    "pair-exclusive-evolved-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.8222222222222223,
+        "saved_cpu": 0.9863990000000271,
+        "fixes": [],
+        "regressions": [
+          14253,
+          25797
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-family-evolved-3": [
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9683090000000263,
+        "fixes": [],
+        "regressions": [
+          14246,
+          33147
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [
+          14036
+        ],
+        "regressions": []
+      }
+    ],
+    "pair-family-evolved-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-all-random-4": [
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [
+          1674,
+          14036
+        ],
+        "regressions": []
+      }
+    ],
+    "pair-all-random-4": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-exclusive-random-4": [
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9685030000000268,
+        "fixes": [],
+        "regressions": [
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9765480000000224,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          1674
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          1674,
+          14036,
+          14246
+        ],
+        "regressions": []
+      }
+    ],
+    "pair-exclusive-random-4": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9883070000000274,
+        "fixes": [],
+        "regressions": [
+          25797
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9797490000000266,
+        "fixes": [
+          14246
+        ],
+        "regressions": [
+          14036
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-family-random-4": [
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9683090000000263,
+        "fixes": [],
+        "regressions": [
+          14246,
+          33147
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [
+          1674,
+          14036
+        ],
+        "regressions": []
+      }
+    ],
+    "pair-family-random-4": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9883070000000274,
+        "fixes": [],
+        "regressions": [
+          25797
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-all-evolved-4": [
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9685030000000268,
+        "fixes": [],
+        "regressions": [
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9683090000000263,
+        "fixes": [],
+        "regressions": [
+          14246,
+          33147
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7333333333333334,
+        "saved_cpu": 0.9683090000000263,
+        "fixes": [
+          1674,
+          14036
+        ],
+        "regressions": [
+          33147
+        ]
+      }
+    ],
+    "pair-all-evolved-4": [
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.9751530000000272,
+        "fixes": [],
+        "regressions": [
+          14246,
+          14253,
+          25797
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "GO-exclusive-evolved-4": [
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9685030000000268,
+        "fixes": [],
+        "regressions": [
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [
+          1674,
+          14036
+        ],
+        "regressions": []
+      }
+    ],
+    "pair-exclusive-evolved-4": [
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      }
+    ],
+    "GO-family-evolved-4": [
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14036,
+          14246
+        ]
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9693590000000256,
+        "fixes": [],
+        "regressions": [
+          14036,
+          33147
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9653020000000225,
+        "fixes": [],
+        "regressions": [
+          1674,
+          14246
+        ]
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [
+          1674,
+          14036
+        ],
+        "regressions": []
+      }
+    ],
+    "pair-family-evolved-4": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": [
+          14246
+        ]
+      },
+      {
+        "first_hits": 25,
+        "family_accuracy": 0.7777777777777778,
+        "saved_cpu": 0.9770610000000275,
+        "fixes": [],
+        "regressions": [
+          14246,
+          25797
+        ]
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [
+          14246
+        ],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ]
+  },
+  "folds": [
+    {
+      "GO": [],
+      "pair": [],
+      "GO-all-random-0": [
+        "((G.n3_cone_delta * G.n6_state_changes) * max(G.n3_new_top_flips,G.n4_old_top_flips))",
+        "((G.n7_state_changes - G.n6_cone_delta) * max(O.mean_longest_zero_run,G.n4_state_changes))",
+        "((G.n6_old_top_flips + O.growth) * (G.n4_state_changes - O.max_zero_run))"
+      ],
+      "pair-all-random-0": [
+        "((G.n3_cone_delta * G.n6_state_changes) * max(G.n3_new_top_flips,G.n4_old_top_flips))",
+        "((G.n7_state_changes - G.n6_cone_delta) * max(O.mean_longest_zero_run,G.n4_state_changes))",
+        "((G.n6_old_top_flips + O.growth) * (G.n4_state_changes - O.max_zero_run))"
+      ],
+      "GO-exclusive-random-0": [
+        "((G.n6_old_top_flips + G.n3_state_changes) * max(O.mean_longest_zero_run,G.n4_cone_delta))",
+        "((G.n4_cone_delta - G.n5_old_top_flips) + (G.n3_state_changes + G.n4_first_flush_flips))",
+        "min((G.n4_new_top_flips + G.n7_state_changes),(G.n6_state_changes + G.n5_new_top_flips))"
+      ],
+      "pair-exclusive-random-0": [
+        "((G.n6_old_top_flips + G.n3_state_changes) * max(O.mean_longest_zero_run,G.n4_cone_delta))",
+        "((G.n4_cone_delta - G.n5_old_top_flips) + (G.n3_state_changes + G.n4_first_flush_flips))",
+        "min((G.n4_new_top_flips + G.n7_state_changes),(G.n6_state_changes + G.n5_new_top_flips))"
+      ],
+      "GO-family-random-0": [
+        "((G.n6_old_top_flips + G.n3_state_changes) * max(O.mean_longest_zero_run,G.n4_cone_delta))",
+        "((G.n4_cone_delta - G.n5_old_top_flips) + (G.n3_state_changes + G.n4_first_flush_flips))",
+        "min((O.mean_longest_zero_run + O.peak_bits),(G.n3_new_top_flips * G.n7_cone_delta))"
+      ],
+      "pair-family-random-0": [
+        "((G.n6_old_top_flips + G.n3_state_changes) * max(O.mean_longest_zero_run,G.n4_cone_delta))",
+        "((G.n4_cone_delta - G.n5_old_top_flips) + (G.n3_state_changes + G.n4_first_flush_flips))",
+        "min((O.mean_longest_zero_run + O.peak_bits),(G.n3_new_top_flips * G.n7_cone_delta))"
+      ],
+      "GO-all-evolved-0": [
+        "(max(G.n3_cone_delta,O.peak_bits) * max(O.repeated,G.n7_state_changes))",
+        "(max(G.n5_first_flush_flips,O.peak_bits) * (G.n5_state_changes + G.n6_first_flush_flips))",
+        "(max(O.peak_bits,G.n7_old_top_flips) - (G.n5_state_changes + G.n3_state_changes))"
+      ],
+      "pair-all-evolved-0": [
+        "(max(G.n3_cone_delta,O.peak_bits) * max(O.repeated,G.n7_state_changes))",
+        "(max(G.n5_first_flush_flips,O.peak_bits) * (G.n5_state_changes + G.n6_first_flush_flips))",
+        "(max(O.peak_bits,G.n7_old_top_flips) - (G.n5_state_changes + G.n3_state_changes))"
+      ],
+      "GO-exclusive-evolved-0": [
+        "min((G.n3_state_delta - G.n4_old_top_flips),max(O.mean_longest_zero_run,G.n4_cone_delta))",
+        "((G.n6_old_top_flips + G.n3_state_changes) * max(O.mean_longest_zero_run,G.n4_cone_delta))",
+        "((G.n6_old_top_flips + G.n3_state_changes) * max(G.n4_cone_delta,O.mean_longest_zero_run))"
+      ],
+      "pair-exclusive-evolved-0": [
+        "min((G.n3_state_delta - G.n4_old_top_flips),max(O.mean_longest_zero_run,G.n4_cone_delta))",
+        "((G.n6_old_top_flips + G.n3_state_changes) * max(O.mean_longest_zero_run,G.n4_cone_delta))",
+        "((G.n6_old_top_flips + G.n3_state_changes) * max(G.n4_cone_delta,O.mean_longest_zero_run))"
+      ],
+      "GO-family-evolved-0": [
+        "min((G.n3_state_delta - G.n4_old_top_flips),max(O.mean_longest_zero_run,G.n4_cone_delta))",
+        "((G.n3_new_top_flips - G.n4_old_top_flips) + max(O.mean_longest_zero_run,G.n4_cone_delta))",
+        "((G.n3_state_delta - G.n4_old_top_flips) + (G.n5_new_top_flips + O.mean_longest_zero_run))"
+      ],
+      "pair-family-evolved-0": [
+        "min((G.n3_state_delta - G.n4_old_top_flips),max(O.mean_longest_zero_run,G.n4_cone_delta))",
+        "((G.n3_new_top_flips - G.n4_old_top_flips) + max(O.mean_longest_zero_run,G.n4_cone_delta))",
+        "((G.n3_state_delta - G.n4_old_top_flips) + (G.n5_new_top_flips + O.mean_longest_zero_run))"
+      ],
+      "GO-all-random-1": [
+        "(min(G.n4_old_top_flips,O.max_zero_run) - (G.n7_state_changes * O.distinct_mean))",
+        "(max(G.n4_state_changes,O.mean_longest_zero_run) * max(G.n5_new_top_flips,G.n5_state_changes))",
+        "((O.repeated * G.n4_state_changes) * (G.n6_old_top_flips - G.n7_state_changes))"
+      ],
+      "pair-all-random-1": [
+        "(min(G.n4_old_top_flips,O.max_zero_run) - (G.n7_state_changes * O.distinct_mean))",
+        "(max(G.n4_state_changes,O.mean_longest_zero_run) * max(G.n5_new_top_flips,G.n5_state_changes))",
+        "((O.repeated * G.n4_state_changes) * (G.n6_old_top_flips - G.n7_state_changes))"
+      ],
+      "GO-exclusive-random-1": [
+        "((O.mean_longest_zero_run - O.peak_bits) + max(O.repeated,G.n6_cone_delta))",
+        "min((G.n5_cone_delta * O.peak_bits),(O.censored - O.peak_bits))",
+        "((G.n3_state_delta - O.mean_longest_zero_run) + (O.mean_longest_zero_run * O.repeated))"
+      ],
+      "pair-exclusive-random-1": [
+        "((O.mean_longest_zero_run - O.peak_bits) + max(O.repeated,G.n6_cone_delta))",
+        "min((G.n5_cone_delta * O.peak_bits),(O.censored - O.peak_bits))",
+        "((G.n3_state_delta - O.mean_longest_zero_run) + (O.mean_longest_zero_run * O.repeated))"
+      ],
+      "GO-family-random-1": [
+        "((O.mean_longest_zero_run - O.peak_bits) + max(O.repeated,G.n6_cone_delta))",
+        "min((G.n5_cone_delta * O.peak_bits),(O.censored - O.peak_bits))",
+        "((G.n3_state_delta - O.mean_longest_zero_run) + (O.mean_longest_zero_run * O.repeated))"
+      ],
+      "pair-family-random-1": [
+        "((O.mean_longest_zero_run - O.peak_bits) + max(O.repeated,G.n6_cone_delta))",
+        "min((G.n5_cone_delta * O.peak_bits),(O.censored - O.peak_bits))",
+        "((G.n3_state_delta - O.mean_longest_zero_run) + (O.mean_longest_zero_run * O.repeated))"
+      ],
+      "GO-all-evolved-1": [
+        "min((G.n5_state_changes - G.n4_cone_delta),(G.n7_state_changes * O.distinct_mean))",
+        "((G.n5_state_changes - G.n4_cone_delta) + (G.n4_state_changes + G.n4_cone_delta))",
+        "(min(G.n4_old_top_flips,O.max_zero_run) - (G.n7_state_changes * O.distinct_mean))"
+      ],
+      "pair-all-evolved-1": [
+        "min((G.n5_state_changes - G.n4_cone_delta),(G.n7_state_changes * O.distinct_mean))",
+        "((G.n5_state_changes - G.n4_cone_delta) + (G.n4_state_changes + G.n4_cone_delta))",
+        "(min(G.n4_old_top_flips,O.max_zero_run) - (G.n7_state_changes * O.distinct_mean))"
+      ],
+      "GO-exclusive-evolved-1": [
+        "(min(G.n6_first_flush_flips,G.n4_state_changes) + min(G.n4_new_top_flips,G.n3_state_delta))",
+        "(min(G.n6_first_flush_flips,G.n6_state_changes) + (G.n4_new_top_flips - G.n3_state_delta))",
+        "(max(G.n4_old_top_flips,O.max_zero_run) - (G.n5_cone_delta + G.n7_state_changes))"
+      ],
+      "pair-exclusive-evolved-1": [
+        "(min(G.n6_first_flush_flips,G.n4_state_changes) + min(G.n4_new_top_flips,G.n3_state_delta))",
+        "(min(G.n6_first_flush_flips,G.n6_state_changes) + (G.n4_new_top_flips - G.n3_state_delta))",
+        "(max(G.n4_old_top_flips,O.max_zero_run) - (G.n5_cone_delta + G.n7_state_changes))"
+      ],
+      "GO-family-evolved-1": [
+        "((G.n3_cone_delta + O.mean_longest_zero_run) - max(G.n5_cone_delta,G.n5_new_top_flips))",
+        "((G.n3_cone_delta + O.mean_longest_zero_run) - (O.repeated + G.n5_new_top_flips))",
+        "(min(G.n4_old_top_flips,G.n6_old_top_flips) - max(G.n5_cone_delta,G.n5_new_top_flips))"
+      ],
+      "pair-family-evolved-1": [
+        "((G.n3_cone_delta + O.mean_longest_zero_run) - max(G.n5_cone_delta,G.n5_new_top_flips))",
+        "((G.n3_cone_delta + O.mean_longest_zero_run) - (O.repeated + G.n5_new_top_flips))",
+        "(min(G.n4_old_top_flips,G.n6_old_top_flips) - max(G.n5_cone_delta,G.n5_new_top_flips))"
+      ],
+      "GO-all-random-2": [
+        "((O.mean_longest_zero_run * G.n7_cone_delta) * max(G.n5_state_changes,G.n7_state_changes))",
+        "min(max(O.repeated,G.n4_first_flush_flips),(O.max_zero_run * G.n6_state_changes))",
+        "min(min(G.n5_cone_delta,G.n3_state_delta),(G.n5_state_changes * O.censored))"
+      ],
+      "pair-all-random-2": [
+        "((O.mean_longest_zero_run * G.n7_cone_delta) * max(G.n5_state_changes,G.n7_state_changes))",
+        "min(max(O.repeated,G.n4_first_flush_flips),(O.max_zero_run * G.n6_state_changes))",
+        "min(min(G.n5_cone_delta,G.n3_state_delta),(G.n5_state_changes * O.censored))"
+      ],
+      "GO-exclusive-random-2": [
+        "min((G.n4_new_top_flips * O.shrink),min(G.n6_first_flush_flips,G.n5_first_flush_flips))",
+        "((O.distinct_mean - O.peak_bits) * (G.n4_first_flush_flips - G.n4_new_top_flips))",
+        "((G.n5_first_flush_flips * G.n7_new_top_flips) + max(G.n3_state_changes,G.n4_cone_delta))"
+      ],
+      "pair-exclusive-random-2": [
+        "min((G.n4_new_top_flips * O.shrink),min(G.n6_first_flush_flips,G.n5_first_flush_flips))",
+        "((O.distinct_mean - O.peak_bits) * (G.n4_first_flush_flips - G.n4_new_top_flips))",
+        "((G.n5_first_flush_flips * G.n7_new_top_flips) + max(G.n3_state_changes,G.n4_cone_delta))"
+      ],
+      "GO-family-random-2": [
+        "min((G.n4_new_top_flips * O.shrink),min(G.n6_first_flush_flips,G.n5_first_flush_flips))",
+        "((O.distinct_mean - O.peak_bits) * (G.n4_first_flush_flips - G.n4_new_top_flips))",
+        "max((G.n4_first_flush_flips + O.peak_bits),(O.mean_longest_zero_run - G.n3_first_flush_flips))"
+      ],
+      "pair-family-random-2": [
+        "min((G.n4_new_top_flips * O.shrink),min(G.n6_first_flush_flips,G.n5_first_flush_flips))",
+        "((O.distinct_mean - O.peak_bits) * (G.n4_first_flush_flips - G.n4_new_top_flips))",
+        "max((G.n4_first_flush_flips + O.peak_bits),(O.mean_longest_zero_run - G.n3_first_flush_flips))"
+      ],
+      "GO-all-evolved-2": [
+        "min((G.n4_old_top_flips * O.repeated),(G.n6_state_changes * G.n7_new_top_flips))",
+        "((G.n3_state_changes * O.repeated) * (O.growth + G.n5_old_top_flips))",
+        "((G.n3_state_changes * O.repeated) * (O.peak_bits * G.n7_new_top_flips))"
+      ],
+      "pair-all-evolved-2": [
+        "min((G.n4_old_top_flips * O.repeated),(G.n6_state_changes * G.n7_new_top_flips))",
+        "((G.n3_state_changes * O.repeated) * (O.growth + G.n5_old_top_flips))",
+        "((G.n3_state_changes * O.repeated) * (O.peak_bits * G.n7_new_top_flips))"
+      ],
+      "GO-exclusive-evolved-2": [
+        "((O.distinct_mean - O.peak_bits) * (G.n4_first_flush_flips - G.n4_new_top_flips))",
+        "((O.distinct_mean - O.peak_bits) * (G.n5_first_flush_flips - G.n4_new_top_flips))",
+        "((G.n6_new_top_flips - O.peak_bits) * min(G.n3_cone_delta,G.n5_cone_delta))"
+      ],
+      "pair-exclusive-evolved-2": [
+        "((O.distinct_mean - O.peak_bits) * (G.n4_first_flush_flips - G.n4_new_top_flips))",
+        "((O.distinct_mean - O.peak_bits) * (G.n5_first_flush_flips - G.n4_new_top_flips))",
+        "((G.n6_new_top_flips - O.peak_bits) * min(G.n3_cone_delta,G.n5_cone_delta))"
+      ],
+      "GO-family-evolved-2": [
+        "((O.distinct_mean - O.peak_bits) * (G.n3_cone_delta - G.n5_cone_delta))",
+        "((O.distinct_mean - O.peak_bits) * (G.n4_first_flush_flips - G.n4_new_top_flips))",
+        "((O.distinct_mean - O.peak_bits) * (G.n5_first_flush_flips - G.n4_new_top_flips))"
+      ],
+      "pair-family-evolved-2": [
+        "((O.distinct_mean - O.peak_bits) * (G.n3_cone_delta - G.n5_cone_delta))",
+        "((O.distinct_mean - O.peak_bits) * (G.n4_first_flush_flips - G.n4_new_top_flips))",
+        "((O.distinct_mean - O.peak_bits) * (G.n5_first_flush_flips - G.n4_new_top_flips))"
+      ],
+      "GO-all-random-3": [
+        "((G.n5_state_changes * G.n7_state_changes) + (O.censored * G.n6_old_top_flips))",
+        "(min(G.n6_first_flush_flips,G.n5_old_top_flips) * (G.n7_state_changes * G.n3_cone_delta))",
+        "max((G.n7_state_changes + G.n4_first_flush_flips),max(G.n4_cone_delta,G.n5_new_top_flips))"
+      ],
+      "pair-all-random-3": [
+        "((G.n5_state_changes * G.n7_state_changes) + (O.censored * G.n6_old_top_flips))",
+        "(min(G.n6_first_flush_flips,G.n5_old_top_flips) * (G.n7_state_changes * G.n3_cone_delta))",
+        "max((G.n7_state_changes + G.n4_first_flush_flips),max(G.n4_cone_delta,G.n5_new_top_flips))"
+      ],
+      "GO-exclusive-random-3": [
+        "min(min(G.n3_state_delta,O.peak_bits),min(G.n3_state_changes,G.n4_state_changes))",
+        "((G.n7_state_changes - G.n3_state_delta) + min(G.n6_first_flush_flips,G.n5_new_top_flips))",
+        "max(min(O.max_zero_run,G.n3_cone_delta),min(G.n3_cone_delta,G.n4_state_changes))"
+      ],
+      "pair-exclusive-random-3": [
+        "min(min(G.n3_state_delta,O.peak_bits),min(G.n3_state_changes,G.n4_state_changes))",
+        "((G.n7_state_changes - G.n3_state_delta) + min(G.n6_first_flush_flips,G.n5_new_top_flips))",
+        "max(min(O.max_zero_run,G.n3_cone_delta),min(G.n3_cone_delta,G.n4_state_changes))"
+      ],
+      "GO-family-random-3": [
+        "min(min(G.n3_state_delta,O.peak_bits),min(G.n3_state_changes,G.n4_state_changes))",
+        "((G.n7_old_top_flips + G.n6_new_top_flips) - min(G.n5_cone_delta,G.n3_cone_delta))",
+        "((O.distinct_mean + G.n5_first_flush_flips) * (G.n4_cone_delta - G.n4_old_top_flips))"
+      ],
+      "pair-family-random-3": [
+        "min(min(G.n3_state_delta,O.peak_bits),min(G.n3_state_changes,G.n4_state_changes))",
+        "((G.n7_old_top_flips + G.n6_new_top_flips) - min(G.n5_cone_delta,G.n3_cone_delta))",
+        "((O.distinct_mean + G.n5_first_flush_flips) * (G.n4_cone_delta - G.n4_old_top_flips))"
+      ],
+      "GO-all-evolved-3": [
+        "((O.censored * G.n7_state_changes) * max(G.n6_first_flush_flips,G.n7_first_flush_flips))",
+        "max((G.n5_state_changes * O.repeated),max(G.n6_first_flush_flips,G.n7_first_flush_flips))",
+        "max((G.n5_state_changes * O.repeated),max(G.n7_first_flush_flips,O.distinct_mean))"
+      ],
+      "pair-all-evolved-3": [
+        "((O.censored * G.n7_state_changes) * max(G.n6_first_flush_flips,G.n7_first_flush_flips))",
+        "max((G.n5_state_changes * O.repeated),max(G.n6_first_flush_flips,G.n7_first_flush_flips))",
+        "max((G.n5_state_changes * O.repeated),max(G.n7_first_flush_flips,O.distinct_mean))"
+      ],
+      "GO-exclusive-evolved-3": [
+        "max((G.n7_cone_delta + G.n5_state_changes),(G.n6_first_flush_flips * G.n5_new_top_flips))",
+        "max((G.n5_state_changes + G.n7_cone_delta),min(G.n6_first_flush_flips,G.n5_new_top_flips))",
+        "max((G.n7_cone_delta + G.n5_state_changes),min(G.n6_first_flush_flips,G.n5_new_top_flips))"
+      ],
+      "pair-exclusive-evolved-3": [
+        "max((G.n7_cone_delta + G.n5_state_changes),(G.n6_first_flush_flips * G.n5_new_top_flips))",
+        "max((G.n5_state_changes + G.n7_cone_delta),min(G.n6_first_flush_flips,G.n5_new_top_flips))",
+        "max((G.n7_cone_delta + G.n5_state_changes),min(G.n6_first_flush_flips,G.n5_new_top_flips))"
+      ],
+      "GO-family-evolved-3": [
+        "(min(G.n7_old_top_flips,G.n6_new_top_flips) - min(G.n6_first_flush_flips,G.n5_new_top_flips))",
+        "((G.n7_old_top_flips + G.n6_new_top_flips) - min(G.n5_cone_delta,G.n3_cone_delta))",
+        "((G.n7_old_top_flips - G.n6_new_top_flips) - min(G.n6_first_flush_flips,G.n5_new_top_flips))"
+      ],
+      "pair-family-evolved-3": [
+        "(min(G.n7_old_top_flips,G.n6_new_top_flips) - min(G.n6_first_flush_flips,G.n5_new_top_flips))",
+        "((G.n7_old_top_flips + G.n6_new_top_flips) - min(G.n5_cone_delta,G.n3_cone_delta))",
+        "((G.n7_old_top_flips - G.n6_new_top_flips) - min(G.n6_first_flush_flips,G.n5_new_top_flips))"
+      ],
+      "GO-all-random-4": [
+        "((O.distinct_mean * O.mean_longest_zero_run) - (G.n5_state_changes + G.n7_state_changes))",
+        "((G.n3_state_changes + G.n6_new_top_flips) * max(G.n6_state_changes,G.n6_cone_delta))",
+        "((G.n3_state_changes + G.n4_state_changes) * (G.n5_state_changes - G.n3_new_top_flips))"
+      ],
+      "pair-all-random-4": [
+        "((O.distinct_mean * O.mean_longest_zero_run) - (G.n5_state_changes + G.n7_state_changes))",
+        "((G.n3_state_changes + G.n6_new_top_flips) * max(G.n6_state_changes,G.n6_cone_delta))",
+        "((G.n3_state_changes + G.n4_state_changes) * (G.n5_state_changes - G.n3_new_top_flips))"
+      ],
+      "GO-exclusive-random-4": [
+        "(max(O.distinct_mean,G.n6_cone_delta) * (O.growth - O.distinct_mean))",
+        "(min(G.n3_state_delta,G.n3_cone_delta) - max(O.repeated,G.n5_cone_delta))",
+        "((O.growth + G.n6_first_flush_flips) + (G.n7_old_top_flips + O.peak_bits))"
+      ],
+      "pair-exclusive-random-4": [
+        "(max(O.distinct_mean,G.n6_cone_delta) * (O.growth - O.distinct_mean))",
+        "(min(G.n3_state_delta,G.n3_cone_delta) - max(O.repeated,G.n5_cone_delta))",
+        "((O.growth + G.n6_first_flush_flips) + (G.n7_old_top_flips + O.peak_bits))"
+      ],
+      "GO-family-random-4": [
+        "(max(O.distinct_mean,G.n6_cone_delta) * (O.growth - O.distinct_mean))",
+        "((G.n5_state_changes + G.n7_cone_delta) + (O.repeated - O.repeated))",
+        "max((G.n6_old_top_flips * G.n3_old_top_flips),max(G.n7_cone_delta,G.n3_old_top_flips))"
+      ],
+      "pair-family-random-4": [
+        "(max(O.distinct_mean,G.n6_cone_delta) * (O.growth - O.distinct_mean))",
+        "((G.n5_state_changes + G.n7_cone_delta) + (O.repeated - O.repeated))",
+        "max((G.n6_old_top_flips * G.n3_old_top_flips),max(G.n7_cone_delta,G.n3_old_top_flips))"
+      ],
+      "GO-all-evolved-4": [
+        "((O.distinct_mean + G.n4_cone_delta) * (G.n4_state_changes * G.n6_new_top_flips))",
+        "(min(O.distinct_mean,G.n4_cone_delta) * (G.n4_state_changes * G.n6_new_top_flips))",
+        "((G.n3_new_top_flips + G.n6_new_top_flips) * (G.n4_state_changes * G.n6_new_top_flips))"
+      ],
+      "pair-all-evolved-4": [
+        "((O.distinct_mean + G.n4_cone_delta) * (G.n4_state_changes * G.n6_new_top_flips))",
+        "(min(O.distinct_mean,G.n4_cone_delta) * (G.n4_state_changes * G.n6_new_top_flips))",
+        "((G.n3_new_top_flips + G.n6_new_top_flips) * (G.n4_state_changes * G.n6_new_top_flips))"
+      ],
+      "GO-exclusive-evolved-4": [
+        "(max(O.distinct_mean,G.n6_cone_delta) * (O.growth - G.n6_new_top_flips))",
+        "max(max(O.distinct_mean,G.n6_cone_delta),(O.growth - G.n6_new_top_flips))",
+        "min(max(G.n7_new_top_flips,O.max_zero_run),(G.n5_state_changes + O.distinct_mean))"
+      ],
+      "pair-exclusive-evolved-4": [
+        "(max(O.distinct_mean,G.n6_cone_delta) * (O.growth - G.n6_new_top_flips))",
+        "max(max(O.distinct_mean,G.n6_cone_delta),(O.growth - G.n6_new_top_flips))",
+        "min(max(G.n7_new_top_flips,O.max_zero_run),(G.n5_state_changes + O.distinct_mean))"
+      ],
+      "GO-family-evolved-4": [
+        "(max(O.distinct_mean,G.n6_cone_delta) * (O.growth - O.distinct_mean))",
+        "(max(O.distinct_mean,G.n6_cone_delta) * (O.growth - G.n6_new_top_flips))",
+        "(max(O.distinct_mean,G.n6_cone_delta) + (G.n5_state_changes + G.n6_new_top_flips))"
+      ],
+      "pair-family-evolved-4": [
+        "(max(O.distinct_mean,G.n6_cone_delta) * (O.growth - O.distinct_mean))",
+        "(max(O.distinct_mean,G.n6_cone_delta) * (O.growth - G.n6_new_top_flips))",
+        "(max(O.distinct_mean,G.n6_cone_delta) + (G.n5_state_changes + G.n6_new_top_flips))"
+      ]
+    },
+    {
+      "GO": [],
+      "pair": [],
+      "GO-all-random-0": [
+        "max(min(G.n4_cone_delta,G.n7_first_flush_flips),max(O.peak_bits,G.n5_state_changes))",
+        "max(max(O.growth,O.distinct_mean),max(G.n5_old_top_flips,O.growth))",
+        "min((O.shrink * O.repeated),(G.n5_old_top_flips - G.n6_state_changes))"
+      ],
+      "pair-all-random-0": [
+        "max(min(G.n4_cone_delta,G.n7_first_flush_flips),max(O.peak_bits,G.n5_state_changes))",
+        "max(max(O.growth,O.distinct_mean),max(G.n5_old_top_flips,O.growth))",
+        "min((O.shrink * O.repeated),(G.n5_old_top_flips - G.n6_state_changes))"
+      ],
+      "GO-exclusive-random-0": [
+        "((G.n5_cone_delta - G.n4_old_top_flips) * (G.n6_old_top_flips + O.repeated))",
+        "max(max(O.growth,O.distinct_mean),max(G.n5_old_top_flips,O.growth))",
+        "min(min(O.peak_bits,G.n5_old_top_flips),max(G.n7_cone_delta,G.n6_first_flush_flips))"
+      ],
+      "pair-exclusive-random-0": [
+        "((G.n5_cone_delta - G.n4_old_top_flips) * (G.n6_old_top_flips + O.repeated))",
+        "max(max(O.growth,O.distinct_mean),max(G.n5_old_top_flips,O.growth))",
+        "min(min(O.peak_bits,G.n5_old_top_flips),max(G.n7_cone_delta,G.n6_first_flush_flips))"
+      ],
+      "GO-family-random-0": [
+        "min(min(O.peak_bits,G.n5_old_top_flips),max(G.n7_cone_delta,G.n6_first_flush_flips))",
+        "((G.n5_cone_delta - G.n4_old_top_flips) * (G.n6_old_top_flips + O.repeated))",
+        "((O.growth - G.n5_state_changes) - min(G.n4_cone_delta,G.n7_old_top_flips))"
+      ],
+      "pair-family-random-0": [
+        "min(min(O.peak_bits,G.n5_old_top_flips),max(G.n7_cone_delta,G.n6_first_flush_flips))",
+        "((G.n5_cone_delta - G.n4_old_top_flips) * (G.n6_old_top_flips + O.repeated))",
+        "((O.growth - G.n5_state_changes) - min(G.n4_cone_delta,G.n7_old_top_flips))"
+      ],
+      "GO-all-evolved-0": [
+        "((O.peak_bits * O.repeated) * (G.n5_old_top_flips + G.n6_old_top_flips))",
+        "((O.peak_bits * O.repeated) * (O.mean_longest_zero_run + G.n6_old_top_flips))",
+        "((G.n7_state_changes * O.peak_bits) + (G.n7_old_top_flips + G.n6_old_top_flips))"
+      ],
+      "pair-all-evolved-0": [
+        "((O.peak_bits * O.repeated) * (G.n5_old_top_flips + G.n6_old_top_flips))",
+        "((O.peak_bits * O.repeated) * (O.mean_longest_zero_run + G.n6_old_top_flips))",
+        "((G.n7_state_changes * O.peak_bits) + (G.n7_old_top_flips + G.n6_old_top_flips))"
+      ],
+      "GO-exclusive-evolved-0": [
+        "(max(G.n6_old_top_flips,G.n3_state_changes) * (G.n5_old_top_flips + G.n5_first_flush_flips))",
+        "(min(O.mean_longest_zero_run,G.n5_new_top_flips) - (G.n5_old_top_flips + O.peak_bits))",
+        "max((G.n3_state_delta - G.n4_state_changes),(G.n5_old_top_flips + G.n4_new_top_flips))"
+      ],
+      "pair-exclusive-evolved-0": [
+        "(max(G.n6_old_top_flips,G.n3_state_changes) * (G.n5_old_top_flips + G.n5_first_flush_flips))",
+        "(min(O.mean_longest_zero_run,G.n5_new_top_flips) - (G.n5_old_top_flips + O.peak_bits))",
+        "max((G.n3_state_delta - G.n4_state_changes),(G.n5_old_top_flips + G.n4_new_top_flips))"
+      ],
+      "GO-family-evolved-0": [
+        "((G.n5_cone_delta + G.n3_state_changes) * (O.distinct_mean + G.n6_old_top_flips))",
+        "max((G.n6_first_flush_flips - G.n4_state_changes),(G.n5_old_top_flips + G.n6_old_top_flips))",
+        "max((G.n6_first_flush_flips - G.n4_state_changes),min(G.n4_first_flush_flips,O.growth))"
+      ],
+      "pair-family-evolved-0": [
+        "((G.n5_cone_delta + G.n3_state_changes) * (O.distinct_mean + G.n6_old_top_flips))",
+        "max((G.n6_first_flush_flips - G.n4_state_changes),(G.n5_old_top_flips + G.n6_old_top_flips))",
+        "max((G.n6_first_flush_flips - G.n4_state_changes),min(G.n4_first_flush_flips,O.growth))"
+      ],
+      "GO-all-random-1": [
+        "((G.n5_old_top_flips * O.peak_bits) - min(G.n7_cone_delta,G.n3_state_changes))",
+        "max((G.n7_state_changes - G.n4_state_changes),(O.peak_bits * G.n5_old_top_flips))",
+        "(min(G.n6_first_flush_flips,G.n7_old_top_flips) - (O.distinct_mean + G.n7_state_changes))"
+      ],
+      "pair-all-random-1": [
+        "((G.n5_old_top_flips * O.peak_bits) - min(G.n7_cone_delta,G.n3_state_changes))",
+        "max((G.n7_state_changes - G.n4_state_changes),(O.peak_bits * G.n5_old_top_flips))",
+        "(min(G.n6_first_flush_flips,G.n7_old_top_flips) - (O.distinct_mean + G.n7_state_changes))"
+      ],
+      "GO-exclusive-random-1": [
+        "max((G.n3_new_top_flips - O.shrink),(G.n5_old_top_flips + O.shrink))",
+        "((O.mean_longest_zero_run + G.n7_old_top_flips) + (G.n7_first_flush_flips + G.n5_old_top_flips))",
+        "((G.n5_old_top_flips - G.n4_state_changes) - min(G.n5_first_flush_flips,G.n4_new_top_flips))"
+      ],
+      "pair-exclusive-random-1": [
+        "max((G.n3_new_top_flips - O.shrink),(G.n5_old_top_flips + O.shrink))",
+        "((O.mean_longest_zero_run + G.n7_old_top_flips) + (G.n7_first_flush_flips + G.n5_old_top_flips))",
+        "((G.n5_old_top_flips - G.n4_state_changes) - min(G.n5_first_flush_flips,G.n4_new_top_flips))"
+      ],
+      "GO-family-random-1": [
+        "max((G.n3_new_top_flips - O.shrink),(G.n5_old_top_flips + O.shrink))",
+        "((G.n6_cone_delta + G.n5_state_changes) * max(G.n5_new_top_flips,G.n4_cone_delta))",
+        "max((G.n5_cone_delta + G.n7_new_top_flips),(G.n4_cone_delta + G.n4_state_changes))"
+      ],
+      "pair-family-random-1": [
+        "max((G.n3_new_top_flips - O.shrink),(G.n5_old_top_flips + O.shrink))",
+        "((G.n6_cone_delta + G.n5_state_changes) * max(G.n5_new_top_flips,G.n4_cone_delta))",
+        "max((G.n5_cone_delta + G.n7_new_top_flips),(G.n4_cone_delta + G.n4_state_changes))"
+      ],
+      "GO-all-evolved-1": [
+        "((G.n5_state_changes * O.peak_bits) - min(O.distinct_mean,G.n7_state_changes))",
+        "(max(G.n4_state_changes,G.n7_old_top_flips) * (O.distinct_mean + G.n7_state_changes))",
+        "(max(G.n4_state_changes,O.shrink) * (O.distinct_mean + G.n7_state_changes))"
+      ],
+      "pair-all-evolved-1": [
+        "((G.n5_state_changes * O.peak_bits) - min(O.distinct_mean,G.n7_state_changes))",
+        "(max(G.n4_state_changes,G.n7_old_top_flips) * (O.distinct_mean + G.n7_state_changes))",
+        "(max(G.n4_state_changes,O.shrink) * (O.distinct_mean + G.n7_state_changes))"
+      ],
+      "GO-exclusive-evolved-1": [
+        "((G.n3_old_top_flips + O.shrink) - (O.distinct_mean + G.n7_state_changes))",
+        "((G.n3_old_top_flips + G.n7_first_flush_flips) - (O.distinct_mean + G.n7_state_changes))",
+        "((G.n3_old_top_flips + G.n7_first_flush_flips) - (G.n4_new_top_flips + G.n7_state_changes))"
+      ],
+      "pair-exclusive-evolved-1": [
+        "((G.n3_old_top_flips + O.shrink) - (O.distinct_mean + G.n7_state_changes))",
+        "((G.n3_old_top_flips + G.n7_first_flush_flips) - (O.distinct_mean + G.n7_state_changes))",
+        "((G.n3_old_top_flips + G.n7_first_flush_flips) - (G.n4_new_top_flips + G.n7_state_changes))"
+      ],
+      "GO-family-evolved-1": [
+        "(max(G.n5_state_changes,G.n4_state_changes) + max(G.n5_cone_delta,G.n3_cone_delta))",
+        "(max(G.n6_cone_delta,G.n4_state_changes) + (G.n7_state_changes * O.mean_longest_zero_run))",
+        "(max(G.n5_state_changes,G.n6_new_top_flips) + (O.shrink * O.mean_longest_zero_run))"
+      ],
+      "pair-family-evolved-1": [
+        "(max(G.n5_state_changes,G.n4_state_changes) + max(G.n5_cone_delta,G.n3_cone_delta))",
+        "(max(G.n6_cone_delta,G.n4_state_changes) + (G.n7_state_changes * O.mean_longest_zero_run))",
+        "(max(G.n5_state_changes,G.n6_new_top_flips) + (O.shrink * O.mean_longest_zero_run))"
+      ],
+      "GO-all-random-2": [
+        "((G.n7_state_changes * O.growth) + max(G.n3_old_top_flips,O.growth))",
+        "min(max(G.n6_old_top_flips,G.n3_old_top_flips),(G.n4_old_top_flips - G.n7_state_changes))",
+        "((G.n7_state_changes * G.n5_cone_delta) - (G.n5_first_flush_flips - G.n7_old_top_flips))"
+      ],
+      "pair-all-random-2": [
+        "((G.n7_state_changes * O.growth) + max(G.n3_old_top_flips,O.growth))",
+        "min(max(G.n6_old_top_flips,G.n3_old_top_flips),(G.n4_old_top_flips - G.n7_state_changes))",
+        "((G.n7_state_changes * G.n5_cone_delta) - (G.n5_first_flush_flips - G.n7_old_top_flips))"
+      ],
+      "GO-exclusive-random-2": [
+        "max(max(O.mean_longest_zero_run,G.n4_first_flush_flips),(G.n4_old_top_flips - O.mean_longest_zero_run))",
+        "min((G.n3_state_delta * G.n4_cone_delta),(O.peak_bits + G.n5_old_top_flips))",
+        "max(max(G.n4_old_top_flips,G.n5_old_top_flips),min(G.n7_state_changes,G.n3_state_delta))"
+      ],
+      "pair-exclusive-random-2": [
+        "max(max(O.mean_longest_zero_run,G.n4_first_flush_flips),(G.n4_old_top_flips - O.mean_longest_zero_run))",
+        "min((G.n3_state_delta * G.n4_cone_delta),(O.peak_bits + G.n5_old_top_flips))",
+        "max(max(G.n4_old_top_flips,G.n5_old_top_flips),min(G.n7_state_changes,G.n3_state_delta))"
+      ],
+      "GO-family-random-2": [
+        "((O.censored * G.n6_new_top_flips) * (O.growth + O.shrink))",
+        "max(max(O.mean_longest_zero_run,G.n4_first_flush_flips),(G.n4_old_top_flips - O.mean_longest_zero_run))",
+        "min((G.n4_old_top_flips + G.n5_state_changes),(G.n6_first_flush_flips + G.n6_new_top_flips))"
+      ],
+      "pair-family-random-2": [
+        "((O.censored * G.n6_new_top_flips) * (O.growth + O.shrink))",
+        "max(max(O.mean_longest_zero_run,G.n4_first_flush_flips),(G.n4_old_top_flips - O.mean_longest_zero_run))",
+        "min((G.n4_old_top_flips + G.n5_state_changes),(G.n6_first_flush_flips + G.n6_new_top_flips))"
+      ],
+      "GO-all-evolved-2": [
+        "(max(G.n5_state_changes,O.repeated) * (G.n6_old_top_flips * O.mean_longest_zero_run))",
+        "(max(G.n6_state_changes,O.repeated) * (G.n6_old_top_flips * O.mean_longest_zero_run))",
+        "(max(O.shrink,O.repeated) * (G.n4_old_top_flips - G.n7_state_changes))"
+      ],
+      "pair-all-evolved-2": [
+        "(max(G.n5_state_changes,O.repeated) * (G.n6_old_top_flips * O.mean_longest_zero_run))",
+        "(max(G.n6_state_changes,O.repeated) * (G.n6_old_top_flips * O.mean_longest_zero_run))",
+        "(max(O.shrink,O.repeated) * (G.n4_old_top_flips - G.n7_state_changes))"
+      ],
+      "GO-exclusive-evolved-2": [
+        "min(max(G.n6_state_changes,G.n3_old_top_flips),(G.n6_old_top_flips + G.n6_first_flush_flips))",
+        "min(max(O.growth,G.n3_old_top_flips),(G.n5_old_top_flips + G.n6_first_flush_flips))",
+        "min(max(G.n6_old_top_flips,G.n3_old_top_flips),(G.n6_old_top_flips + G.n6_first_flush_flips))"
+      ],
+      "pair-exclusive-evolved-2": [
+        "min(max(G.n6_state_changes,G.n3_old_top_flips),(G.n6_old_top_flips + G.n6_first_flush_flips))",
+        "min(max(O.growth,G.n3_old_top_flips),(G.n5_old_top_flips + G.n6_first_flush_flips))",
+        "min(max(G.n6_old_top_flips,G.n3_old_top_flips),(G.n6_old_top_flips + G.n6_first_flush_flips))"
+      ],
+      "GO-family-evolved-2": [
+        "(max(G.n5_first_flush_flips,O.censored) + (G.n7_old_top_flips + G.n6_first_flush_flips))",
+        "min(max(G.n5_state_changes,G.n3_cone_delta),(G.n6_new_top_flips * O.mean_longest_zero_run))",
+        "min(max(G.n6_old_top_flips,G.n6_state_changes),(G.n6_new_top_flips * O.mean_longest_zero_run))"
+      ],
+      "pair-family-evolved-2": [
+        "(max(G.n5_first_flush_flips,O.censored) + (G.n7_old_top_flips + G.n6_first_flush_flips))",
+        "min(max(G.n5_state_changes,G.n3_cone_delta),(G.n6_new_top_flips * O.mean_longest_zero_run))",
+        "min(max(G.n6_old_top_flips,G.n6_state_changes),(G.n6_new_top_flips * O.mean_longest_zero_run))"
+      ],
+      "GO-all-random-3": [
+        "max(max(O.censored,G.n5_state_changes),min(G.n6_first_flush_flips,O.repeated))",
+        "(max(G.n7_first_flush_flips,G.n7_state_changes) + min(O.repeated,O.censored))",
+        "max(max(G.n4_state_changes,G.n3_first_flush_flips),(G.n6_state_changes + G.n3_state_changes))"
+      ],
+      "pair-all-random-3": [
+        "max(max(O.censored,G.n5_state_changes),min(G.n6_first_flush_flips,O.repeated))",
+        "(max(G.n7_first_flush_flips,G.n7_state_changes) + min(O.repeated,O.censored))",
+        "max(max(G.n4_state_changes,G.n3_first_flush_flips),(G.n6_state_changes + G.n3_state_changes))"
+      ],
+      "GO-exclusive-random-3": [
+        "max((G.n4_old_top_flips + G.n4_first_flush_flips),max(O.peak_bits,G.n6_new_top_flips))",
+        "max((O.max_zero_run + G.n4_first_flush_flips),(G.n5_old_top_flips + G.n6_old_top_flips))",
+        "min(max(G.n4_old_top_flips,G.n4_old_top_flips),(G.n7_old_top_flips - G.n3_state_changes))"
+      ],
+      "pair-exclusive-random-3": [
+        "max((G.n4_old_top_flips + G.n4_first_flush_flips),max(O.peak_bits,G.n6_new_top_flips))",
+        "max((O.max_zero_run + G.n4_first_flush_flips),(G.n5_old_top_flips + G.n6_old_top_flips))",
+        "min(max(G.n4_old_top_flips,G.n4_old_top_flips),(G.n7_old_top_flips - G.n3_state_changes))"
+      ],
+      "GO-family-random-3": [
+        "max((G.n4_old_top_flips + G.n4_first_flush_flips),max(O.peak_bits,G.n6_new_top_flips))",
+        "(min(G.n7_state_changes,O.max_zero_run) - (G.n6_cone_delta + G.n5_state_changes))",
+        "max((O.max_zero_run + G.n4_first_flush_flips),(G.n5_old_top_flips + G.n6_old_top_flips))"
+      ],
+      "pair-family-random-3": [
+        "max((G.n4_old_top_flips + G.n4_first_flush_flips),max(O.peak_bits,G.n6_new_top_flips))",
+        "(min(G.n7_state_changes,O.max_zero_run) - (G.n6_cone_delta + G.n5_state_changes))",
+        "max((O.max_zero_run + G.n4_first_flush_flips),(G.n5_old_top_flips + G.n6_old_top_flips))"
+      ],
+      "GO-all-evolved-3": [
+        "max(max(O.censored,G.n5_state_changes),min(G.n6_first_flush_flips,O.repeated))",
+        "max(max(G.n4_state_changes,G.n3_first_flush_flips),(G.n5_cone_delta + O.peak_bits))",
+        "max(max(G.n4_state_changes,G.n3_first_flush_flips),(G.n6_state_changes + O.peak_bits))"
+      ],
+      "pair-all-evolved-3": [
+        "max(max(O.censored,G.n5_state_changes),min(G.n6_first_flush_flips,O.repeated))",
+        "max(max(G.n4_state_changes,G.n3_first_flush_flips),(G.n5_cone_delta + O.peak_bits))",
+        "max(max(G.n4_state_changes,G.n3_first_flush_flips),(G.n6_state_changes + O.peak_bits))"
+      ],
+      "GO-exclusive-evolved-3": [
+        "max((O.peak_bits + G.n4_first_flush_flips),(G.n5_old_top_flips + G.n6_old_top_flips))",
+        "max((O.max_zero_run + G.n4_first_flush_flips),(G.n5_old_top_flips + G.n6_old_top_flips))",
+        "max((O.max_zero_run + G.n4_first_flush_flips),(G.n7_old_top_flips + G.n6_old_top_flips))"
+      ],
+      "pair-exclusive-evolved-3": [
+        "max((O.peak_bits + G.n4_first_flush_flips),(G.n5_old_top_flips + G.n6_old_top_flips))",
+        "max((O.max_zero_run + G.n4_first_flush_flips),(G.n5_old_top_flips + G.n6_old_top_flips))",
+        "max((O.max_zero_run + G.n4_first_flush_flips),(G.n7_old_top_flips + G.n6_old_top_flips))"
+      ],
+      "GO-family-evolved-3": [
+        "((G.n4_state_changes * O.mean_longest_zero_run) - (O.peak_bits - G.n5_state_changes))",
+        "(min(G.n7_state_changes,O.max_zero_run) - (G.n6_cone_delta + G.n5_state_changes))",
+        "(min(G.n5_cone_delta,O.max_zero_run) - (O.growth - G.n5_state_changes))"
+      ],
+      "pair-family-evolved-3": [
+        "((G.n4_state_changes * O.mean_longest_zero_run) - (O.peak_bits - G.n5_state_changes))",
+        "(min(G.n7_state_changes,O.max_zero_run) - (G.n6_cone_delta + G.n5_state_changes))",
+        "(min(G.n5_cone_delta,O.max_zero_run) - (O.growth - G.n5_state_changes))"
+      ],
+      "GO-all-random-4": [
+        "(max(G.n6_first_flush_flips,G.n7_state_changes) * (O.peak_bits + O.mean_longest_zero_run))",
+        "((O.peak_bits + O.distinct_mean) * min(G.n7_state_changes,G.n6_state_changes))",
+        "((G.n5_cone_delta + O.growth) * (G.n5_new_top_flips * G.n6_state_changes))"
+      ],
+      "pair-all-random-4": [
+        "(max(G.n6_first_flush_flips,G.n7_state_changes) * (O.peak_bits + O.mean_longest_zero_run))",
+        "((O.peak_bits + O.distinct_mean) * min(G.n7_state_changes,G.n6_state_changes))",
+        "((G.n5_cone_delta + O.growth) * (G.n5_new_top_flips * G.n6_state_changes))"
+      ],
+      "GO-exclusive-random-4": [
+        "((O.repeated - O.max_zero_run) - min(G.n5_old_top_flips,G.n6_first_flush_flips))",
+        "((G.n7_new_top_flips + O.mean_longest_zero_run) + (G.n5_state_changes - G.n7_old_top_flips))",
+        "((G.n6_first_flush_flips * G.n4_first_flush_flips) - max(G.n3_old_top_flips,G.n5_first_flush_flips))"
+      ],
+      "pair-exclusive-random-4": [
+        "((O.repeated - O.max_zero_run) - min(G.n5_old_top_flips,G.n6_first_flush_flips))",
+        "((G.n7_new_top_flips + O.mean_longest_zero_run) + (G.n5_state_changes - G.n7_old_top_flips))",
+        "((G.n6_first_flush_flips * G.n4_first_flush_flips) - max(G.n3_old_top_flips,G.n5_first_flush_flips))"
+      ],
+      "GO-family-random-4": [
+        "((O.peak_bits * G.n7_cone_delta) + (G.n7_state_changes * O.growth))",
+        "((G.n7_new_top_flips + O.mean_longest_zero_run) + (G.n5_state_changes - G.n7_old_top_flips))",
+        "((G.n6_first_flush_flips * G.n4_first_flush_flips) - max(G.n3_old_top_flips,G.n5_first_flush_flips))"
+      ],
+      "pair-family-random-4": [
+        "((O.peak_bits * G.n7_cone_delta) + (G.n7_state_changes * O.growth))",
+        "((G.n7_new_top_flips + O.mean_longest_zero_run) + (G.n5_state_changes - G.n7_old_top_flips))",
+        "((G.n6_first_flush_flips * G.n4_first_flush_flips) - max(G.n3_old_top_flips,G.n5_first_flush_flips))"
+      ],
+      "GO-all-evolved-4": [
+        "((O.peak_bits * O.distinct_mean) * max(G.n4_old_top_flips,O.distinct_mean))",
+        "((O.peak_bits + O.distinct_mean) * max(G.n4_old_top_flips,O.distinct_mean))",
+        "((O.repeated * O.distinct_mean) * (G.n5_old_top_flips - G.n7_state_changes))"
+      ],
+      "pair-all-evolved-4": [
+        "((O.peak_bits * O.distinct_mean) * max(G.n4_old_top_flips,O.distinct_mean))",
+        "((O.peak_bits + O.distinct_mean) * max(G.n4_old_top_flips,O.distinct_mean))",
+        "((O.repeated * O.distinct_mean) * (G.n5_old_top_flips - G.n7_state_changes))"
+      ],
+      "GO-exclusive-evolved-4": [
+        "min((O.max_zero_run - G.n3_old_top_flips),max(G.n5_old_top_flips,G.n7_new_top_flips))",
+        "min((O.max_zero_run - G.n3_old_top_flips),max(G.n5_old_top_flips,O.censored))",
+        "min((O.max_zero_run - G.n3_old_top_flips),(G.n7_state_changes * G.n6_first_flush_flips))"
+      ],
+      "pair-exclusive-evolved-4": [
+        "min((O.max_zero_run - G.n3_old_top_flips),max(G.n5_old_top_flips,G.n7_new_top_flips))",
+        "min((O.max_zero_run - G.n3_old_top_flips),max(G.n5_old_top_flips,O.censored))",
+        "min((O.max_zero_run - G.n3_old_top_flips),(G.n7_state_changes * G.n6_first_flush_flips))"
+      ],
+      "GO-family-evolved-4": [
+        "((G.n5_cone_delta + G.n4_cone_delta) + (G.n5_state_changes - G.n3_cone_delta))",
+        "((G.n5_cone_delta + G.n4_cone_delta) + (G.n3_state_changes - G.n3_cone_delta))",
+        "((G.n5_cone_delta + G.n4_cone_delta) + min(G.n7_state_changes,G.n6_state_changes))"
+      ],
+      "pair-family-evolved-4": [
+        "((G.n5_cone_delta + G.n4_cone_delta) + (G.n5_state_changes - G.n3_cone_delta))",
+        "((G.n5_cone_delta + G.n4_cone_delta) + (G.n3_state_changes - G.n3_cone_delta))",
+        "((G.n5_cone_delta + G.n4_cone_delta) + min(G.n7_state_changes,G.n6_state_changes))"
+      ]
+    },
+    {
+      "GO": [],
+      "pair": [],
+      "GO-all-random-0": [
+        "((G.n3_state_changes * G.n6_state_changes) * (G.n7_cone_delta * G.n7_state_changes))",
+        "(min(O.max_zero_run,G.n5_old_top_flips) * max(G.n4_state_changes,G.n6_first_flush_flips))",
+        "((O.repeated * G.n4_state_changes) - (O.max_zero_run - G.n7_state_changes))"
+      ],
+      "pair-all-random-0": [
+        "((G.n3_state_changes * G.n6_state_changes) * (G.n7_cone_delta * G.n7_state_changes))",
+        "(min(O.max_zero_run,G.n5_old_top_flips) * max(G.n4_state_changes,G.n6_first_flush_flips))",
+        "((O.repeated * G.n4_state_changes) - (O.max_zero_run - G.n7_state_changes))"
+      ],
+      "GO-exclusive-random-0": [
+        "((G.n5_state_changes + G.n4_cone_delta) + (G.n5_cone_delta - G.n4_cone_delta))",
+        "(max(O.peak_bits,O.repeated) * min(O.max_zero_run,G.n7_first_flush_flips))",
+        "((O.mean_longest_zero_run + O.peak_bits) * min(G.n7_first_flush_flips,G.n4_old_top_flips))"
+      ],
+      "pair-exclusive-random-0": [
+        "((G.n5_state_changes + G.n4_cone_delta) + (G.n5_cone_delta - G.n4_cone_delta))",
+        "(max(O.peak_bits,O.repeated) * min(O.max_zero_run,G.n7_first_flush_flips))",
+        "((O.mean_longest_zero_run + O.peak_bits) * min(G.n7_first_flush_flips,G.n4_old_top_flips))"
+      ],
+      "GO-family-random-0": [
+        "(max(O.peak_bits,O.repeated) * min(O.max_zero_run,G.n7_first_flush_flips))",
+        "((G.n5_state_changes + G.n4_cone_delta) + (G.n5_cone_delta - G.n4_cone_delta))",
+        "max(min(G.n3_cone_delta,G.n3_state_changes),(O.peak_bits * O.max_zero_run))"
+      ],
+      "pair-family-random-0": [
+        "(max(O.peak_bits,O.repeated) * min(O.max_zero_run,G.n7_first_flush_flips))",
+        "((G.n5_state_changes + G.n4_cone_delta) + (G.n5_cone_delta - G.n4_cone_delta))",
+        "max(min(G.n3_cone_delta,G.n3_state_changes),(O.peak_bits * O.max_zero_run))"
+      ],
+      "GO-all-evolved-0": [
+        "max(max(O.censored,G.n3_new_top_flips),max(G.n4_state_changes,G.n6_first_flush_flips))",
+        "max(max(G.n7_first_flush_flips,G.n5_first_flush_flips),max(G.n4_state_changes,G.n6_first_flush_flips))",
+        "max(max(G.n7_first_flush_flips,G.n3_new_top_flips),(G.n4_state_changes + G.n7_state_changes))"
+      ],
+      "pair-all-evolved-0": [
+        "max(max(O.censored,G.n3_new_top_flips),max(G.n4_state_changes,G.n6_first_flush_flips))",
+        "max(max(G.n7_first_flush_flips,G.n5_first_flush_flips),max(G.n4_state_changes,G.n6_first_flush_flips))",
+        "max(max(G.n7_first_flush_flips,G.n3_new_top_flips),(G.n4_state_changes + G.n7_state_changes))"
+      ],
+      "GO-exclusive-evolved-0": [
+        "(max(O.peak_bits,O.repeated) * min(O.max_zero_run,G.n7_first_flush_flips))",
+        "min(max(O.peak_bits,O.repeated),min(O.max_zero_run,G.n7_first_flush_flips))",
+        "(max(G.n3_first_flush_flips,O.repeated) * min(O.max_zero_run,G.n7_first_flush_flips))"
+      ],
+      "pair-exclusive-evolved-0": [
+        "(max(O.peak_bits,O.repeated) * min(O.max_zero_run,G.n7_first_flush_flips))",
+        "min(max(O.peak_bits,O.repeated),min(O.max_zero_run,G.n7_first_flush_flips))",
+        "(max(G.n3_first_flush_flips,O.repeated) * min(O.max_zero_run,G.n7_first_flush_flips))"
+      ],
+      "GO-family-evolved-0": [
+        "(max(O.peak_bits,O.repeated) + min(O.max_zero_run,G.n7_first_flush_flips))",
+        "(max(G.n5_old_top_flips,O.repeated) - min(O.max_zero_run,G.n7_first_flush_flips))",
+        "min((O.max_zero_run - O.peak_bits),min(O.max_zero_run,G.n7_first_flush_flips))"
+      ],
+      "pair-family-evolved-0": [
+        "(max(O.peak_bits,O.repeated) + min(O.max_zero_run,G.n7_first_flush_flips))",
+        "(max(G.n5_old_top_flips,O.repeated) - min(O.max_zero_run,G.n7_first_flush_flips))",
+        "min((O.max_zero_run - O.peak_bits),min(O.max_zero_run,G.n7_first_flush_flips))"
+      ],
+      "GO-all-random-1": [
+        "((G.n3_state_changes + O.mean_longest_zero_run) + (G.n4_state_changes * G.n4_state_changes))",
+        "((O.censored * G.n4_state_changes) * max(G.n7_new_top_flips,G.n7_state_changes))",
+        "((G.n4_state_changes * G.n5_new_top_flips) + (G.n5_state_changes * O.distinct_mean))"
+      ],
+      "pair-all-random-1": [
+        "((G.n3_state_changes + O.mean_longest_zero_run) + (G.n4_state_changes * G.n4_state_changes))",
+        "((O.censored * G.n4_state_changes) * max(G.n7_new_top_flips,G.n7_state_changes))",
+        "((G.n4_state_changes * G.n5_new_top_flips) + (G.n5_state_changes * O.distinct_mean))"
+      ],
+      "GO-exclusive-random-1": [
+        "(min(G.n7_state_changes,G.n7_first_flush_flips) * max(G.n6_new_top_flips,G.n6_first_flush_flips))",
+        "(min(G.n7_state_changes,O.repeated) + min(G.n3_first_flush_flips,G.n6_new_top_flips))",
+        "min(min(G.n4_old_top_flips,G.n3_state_delta),(G.n7_first_flush_flips - G.n5_state_changes))"
+      ],
+      "pair-exclusive-random-1": [
+        "(min(G.n7_state_changes,G.n7_first_flush_flips) * max(G.n6_new_top_flips,G.n6_first_flush_flips))",
+        "(min(G.n7_state_changes,O.repeated) + min(G.n3_first_flush_flips,G.n6_new_top_flips))",
+        "min(min(G.n4_old_top_flips,G.n3_state_delta),(G.n7_first_flush_flips - G.n5_state_changes))"
+      ],
+      "GO-family-random-1": [
+        "(min(G.n7_state_changes,G.n7_first_flush_flips) * max(G.n6_new_top_flips,G.n6_first_flush_flips))",
+        "min(max(O.mean_longest_zero_run,O.max_zero_run),(G.n4_first_flush_flips + G.n6_first_flush_flips))",
+        "(min(G.n7_state_changes,O.repeated) + min(G.n3_first_flush_flips,G.n6_new_top_flips))"
+      ],
+      "pair-family-random-1": [
+        "(min(G.n7_state_changes,G.n7_first_flush_flips) * max(G.n6_new_top_flips,G.n6_first_flush_flips))",
+        "min(max(O.mean_longest_zero_run,O.max_zero_run),(G.n4_first_flush_flips + G.n6_first_flush_flips))",
+        "(min(G.n7_state_changes,O.repeated) + min(G.n3_first_flush_flips,G.n6_new_top_flips))"
+      ],
+      "GO-all-evolved-1": [
+        "((G.n4_state_changes * G.n4_state_changes) - (G.n5_state_changes - O.distinct_mean))",
+        "((G.n4_state_changes * G.n4_state_changes) + (O.shrink - G.n7_old_top_flips))",
+        "((G.n4_state_changes * G.n4_state_changes) + max(G.n5_new_top_flips,G.n5_new_top_flips))"
+      ],
+      "pair-all-evolved-1": [
+        "((G.n4_state_changes * G.n4_state_changes) - (G.n5_state_changes - O.distinct_mean))",
+        "((G.n4_state_changes * G.n4_state_changes) + (O.shrink - G.n7_old_top_flips))",
+        "((G.n4_state_changes * G.n4_state_changes) + max(G.n5_new_top_flips,G.n5_new_top_flips))"
+      ],
+      "GO-exclusive-evolved-1": [
+        "(min(G.n4_state_changes,O.growth) + max(O.mean_longest_zero_run,G.n5_old_top_flips))",
+        "max((O.distinct_mean - G.n4_old_top_flips),max(O.mean_longest_zero_run,G.n5_old_top_flips))",
+        "max(min(O.censored,G.n3_state_changes),max(O.mean_longest_zero_run,G.n5_old_top_flips))"
+      ],
+      "pair-exclusive-evolved-1": [
+        "(min(G.n4_state_changes,O.growth) + max(O.mean_longest_zero_run,G.n5_old_top_flips))",
+        "max((O.distinct_mean - G.n4_old_top_flips),max(O.mean_longest_zero_run,G.n5_old_top_flips))",
+        "max(min(O.censored,G.n3_state_changes),max(O.mean_longest_zero_run,G.n5_old_top_flips))"
+      ],
+      "GO-family-evolved-1": [
+        "(max(G.n4_first_flush_flips,O.growth) * (G.n4_state_changes - O.shrink))",
+        "(max(G.n3_first_flush_flips,O.growth) * (G.n4_state_changes - O.shrink))",
+        "max((G.n4_state_changes + G.n5_new_top_flips),(G.n3_state_delta - O.shrink))"
+      ],
+      "pair-family-evolved-1": [
+        "(max(G.n4_first_flush_flips,O.growth) * (G.n4_state_changes - O.shrink))",
+        "(max(G.n3_first_flush_flips,O.growth) * (G.n4_state_changes - O.shrink))",
+        "max((G.n4_state_changes + G.n5_new_top_flips),(G.n3_state_delta - O.shrink))"
+      ],
+      "GO-all-random-2": [
+        "(min(G.n7_old_top_flips,G.n7_old_top_flips) * (G.n7_first_flush_flips - O.censored))",
+        "max((G.n7_old_top_flips * O.censored),max(G.n5_new_top_flips,G.n3_state_changes))",
+        "(min(G.n5_state_changes,O.shrink) - (G.n7_state_changes * O.mean_longest_zero_run))"
+      ],
+      "pair-all-random-2": [
+        "(min(G.n7_old_top_flips,G.n7_old_top_flips) * (G.n7_first_flush_flips - O.censored))",
+        "max((G.n7_old_top_flips * O.censored),max(G.n5_new_top_flips,G.n3_state_changes))",
+        "(min(G.n5_state_changes,O.shrink) - (G.n7_state_changes * O.mean_longest_zero_run))"
+      ],
+      "GO-exclusive-random-2": [
+        "min((G.n4_state_changes + G.n7_cone_delta),max(G.n5_state_changes,G.n7_first_flush_flips))",
+        "((G.n3_state_changes + G.n7_new_top_flips) - (G.n5_old_top_flips - G.n3_new_top_flips))",
+        "min((G.n7_old_top_flips * O.distinct_mean),max(G.n6_first_flush_flips,G.n5_first_flush_flips))"
+      ],
+      "pair-exclusive-random-2": [
+        "min((G.n4_state_changes + G.n7_cone_delta),max(G.n5_state_changes,G.n7_first_flush_flips))",
+        "((G.n3_state_changes + G.n7_new_top_flips) - (G.n5_old_top_flips - G.n3_new_top_flips))",
+        "min((G.n7_old_top_flips * O.distinct_mean),max(G.n6_first_flush_flips,G.n5_first_flush_flips))"
+      ],
+      "GO-family-random-2": [
+        "min((G.n4_state_changes + G.n7_cone_delta),max(G.n5_state_changes,G.n7_first_flush_flips))",
+        "((G.n7_cone_delta * G.n5_first_flush_flips) * (G.n6_new_top_flips - O.growth))",
+        "((G.n3_state_changes + G.n7_new_top_flips) - (G.n5_old_top_flips - G.n3_new_top_flips))"
+      ],
+      "pair-family-random-2": [
+        "min((G.n4_state_changes + G.n7_cone_delta),max(G.n5_state_changes,G.n7_first_flush_flips))",
+        "((G.n7_cone_delta * G.n5_first_flush_flips) * (G.n6_new_top_flips - O.growth))",
+        "((G.n3_state_changes + G.n7_new_top_flips) - (G.n5_old_top_flips - G.n3_new_top_flips))"
+      ],
+      "GO-all-evolved-2": [
+        "max((G.n5_state_changes - G.n3_old_top_flips),(O.censored - G.n5_state_changes))",
+        "(min(G.n5_state_changes,O.shrink) - (G.n7_state_changes * O.mean_longest_zero_run))",
+        "(max(O.shrink,G.n5_state_changes) * (G.n7_state_changes * O.mean_longest_zero_run))"
+      ],
+      "pair-all-evolved-2": [
+        "max((G.n5_state_changes - G.n3_old_top_flips),(O.censored - G.n5_state_changes))",
+        "(min(G.n5_state_changes,O.shrink) - (G.n7_state_changes * O.mean_longest_zero_run))",
+        "(max(O.shrink,G.n5_state_changes) * (G.n7_state_changes * O.mean_longest_zero_run))"
+      ],
+      "GO-exclusive-evolved-2": [
+        "(min(G.n7_old_top_flips,O.peak_bits) * min(G.n5_first_flush_flips,G.n3_old_top_flips))",
+        "((G.n5_state_changes - O.shrink) - min(G.n5_first_flush_flips,G.n3_old_top_flips))",
+        "(min(G.n7_old_top_flips,O.censored) - min(G.n5_first_flush_flips,G.n7_old_top_flips))"
+      ],
+      "pair-exclusive-evolved-2": [
+        "(min(G.n7_old_top_flips,O.peak_bits) * min(G.n5_first_flush_flips,G.n3_old_top_flips))",
+        "((G.n5_state_changes - O.shrink) - min(G.n5_first_flush_flips,G.n3_old_top_flips))",
+        "(min(G.n7_old_top_flips,O.censored) - min(G.n5_first_flush_flips,G.n7_old_top_flips))"
+      ],
+      "GO-family-evolved-2": [
+        "(min(G.n7_new_top_flips,O.peak_bits) - min(O.peak_bits,G.n3_first_flush_flips))",
+        "(min(O.max_zero_run,G.n5_first_flush_flips) + min(O.peak_bits,G.n7_state_changes))",
+        "(min(G.n7_old_top_flips,O.censored) - min(O.peak_bits,G.n7_state_changes))"
+      ],
+      "pair-family-evolved-2": [
+        "(min(G.n7_new_top_flips,O.peak_bits) - min(O.peak_bits,G.n3_first_flush_flips))",
+        "(min(O.max_zero_run,G.n5_first_flush_flips) + min(O.peak_bits,G.n7_state_changes))",
+        "(min(G.n7_old_top_flips,O.censored) - min(O.peak_bits,G.n7_state_changes))"
+      ],
+      "GO-all-random-3": [
+        "min(min(G.n7_old_top_flips,G.n6_first_flush_flips),(G.n3_state_changes * G.n7_cone_delta))",
+        "((O.repeated + G.n3_state_changes) * min(G.n7_old_top_flips,G.n6_new_top_flips))",
+        "((O.max_zero_run - O.max_zero_run) - (O.growth * G.n5_state_changes))"
+      ],
+      "pair-all-random-3": [
+        "min(min(G.n7_old_top_flips,G.n6_first_flush_flips),(G.n3_state_changes * G.n7_cone_delta))",
+        "((O.repeated + G.n3_state_changes) * min(G.n7_old_top_flips,G.n6_new_top_flips))",
+        "((O.max_zero_run - O.max_zero_run) - (O.growth * G.n5_state_changes))"
+      ],
+      "GO-exclusive-random-3": [
+        "min(min(G.n3_old_top_flips,G.n4_first_flush_flips),(G.n4_first_flush_flips + G.n3_cone_delta))",
+        "(min(O.censored,G.n5_first_flush_flips) + min(G.n7_old_top_flips,G.n5_first_flush_flips))",
+        "(max(G.n4_cone_delta,G.n6_new_top_flips) + (G.n6_old_top_flips - G.n7_cone_delta))"
+      ],
+      "pair-exclusive-random-3": [
+        "min(min(G.n3_old_top_flips,G.n4_first_flush_flips),(G.n4_first_flush_flips + G.n3_cone_delta))",
+        "(min(O.censored,G.n5_first_flush_flips) + min(G.n7_old_top_flips,G.n5_first_flush_flips))",
+        "(max(G.n4_cone_delta,G.n6_new_top_flips) + (G.n6_old_top_flips - G.n7_cone_delta))"
+      ],
+      "GO-family-random-3": [
+        "((G.n6_cone_delta + G.n7_first_flush_flips) * (O.growth - G.n7_old_top_flips))",
+        "((G.n5_state_changes - G.n3_first_flush_flips) - (G.n3_first_flush_flips + O.mean_longest_zero_run))",
+        "min(min(G.n3_old_top_flips,G.n4_first_flush_flips),(G.n4_first_flush_flips + G.n3_cone_delta))"
+      ],
+      "pair-family-random-3": [
+        "((G.n6_cone_delta + G.n7_first_flush_flips) * (O.growth - G.n7_old_top_flips))",
+        "((G.n5_state_changes - G.n3_first_flush_flips) - (G.n3_first_flush_flips + O.mean_longest_zero_run))",
+        "min(min(G.n3_old_top_flips,G.n4_first_flush_flips),(G.n4_first_flush_flips + G.n3_cone_delta))"
+      ],
+      "GO-all-evolved-3": [
+        "(max(O.repeated,G.n3_state_changes) * min(G.n6_first_flush_flips,G.n6_old_top_flips))",
+        "((O.repeated + G.n3_state_changes) * (G.n6_first_flush_flips * G.n6_old_top_flips))",
+        "((O.repeated + G.n3_state_changes) * (O.growth * G.n7_old_top_flips))"
+      ],
+      "pair-all-evolved-3": [
+        "(max(O.repeated,G.n3_state_changes) * min(G.n6_first_flush_flips,G.n6_old_top_flips))",
+        "((O.repeated + G.n3_state_changes) * (G.n6_first_flush_flips * G.n6_old_top_flips))",
+        "((O.repeated + G.n3_state_changes) * (O.growth * G.n7_old_top_flips))"
+      ],
+      "GO-exclusive-evolved-3": [
+        "min((G.n3_old_top_flips * G.n4_first_flush_flips),min(G.n5_first_flush_flips,G.n6_old_top_flips))",
+        "min(min(G.n3_old_top_flips,G.n5_old_top_flips),min(G.n5_first_flush_flips,G.n6_old_top_flips))",
+        "min(min(G.n3_old_top_flips,G.n3_state_changes),min(G.n5_first_flush_flips,G.n6_old_top_flips))"
+      ],
+      "pair-exclusive-evolved-3": [
+        "min((G.n3_old_top_flips * G.n4_first_flush_flips),min(G.n5_first_flush_flips,G.n6_old_top_flips))",
+        "min(min(G.n3_old_top_flips,G.n5_old_top_flips),min(G.n5_first_flush_flips,G.n6_old_top_flips))",
+        "min(min(G.n3_old_top_flips,G.n3_state_changes),min(G.n5_first_flush_flips,G.n6_old_top_flips))"
+      ],
+      "GO-family-evolved-3": [
+        "(min(G.n5_cone_delta,G.n3_state_changes) - (O.growth * G.n5_state_changes))",
+        "((G.n5_state_changes - G.n3_first_flush_flips) - (G.n3_first_flush_flips + O.mean_longest_zero_run))",
+        "max((G.n5_state_changes - G.n3_first_flush_flips),min(G.n6_first_flush_flips,G.n6_old_top_flips))"
+      ],
+      "pair-family-evolved-3": [
+        "(min(G.n5_cone_delta,G.n3_state_changes) - (O.growth * G.n5_state_changes))",
+        "((G.n5_state_changes - G.n3_first_flush_flips) - (G.n3_first_flush_flips + O.mean_longest_zero_run))",
+        "max((G.n5_state_changes - G.n3_first_flush_flips),min(G.n6_first_flush_flips,G.n6_old_top_flips))"
+      ],
+      "GO-all-random-4": [
+        "((G.n6_state_changes + G.n7_first_flush_flips) * (O.repeated + G.n3_first_flush_flips))",
+        "(min(G.n7_state_changes,G.n5_cone_delta) * (G.n4_state_changes - O.repeated))",
+        "min(max(G.n3_old_top_flips,G.n6_state_changes),(G.n7_cone_delta * G.n4_cone_delta))"
+      ],
+      "pair-all-random-4": [
+        "((G.n6_state_changes + G.n7_first_flush_flips) * (O.repeated + G.n3_first_flush_flips))",
+        "(min(G.n7_state_changes,G.n5_cone_delta) * (G.n4_state_changes - O.repeated))",
+        "min(max(G.n3_old_top_flips,G.n6_state_changes),(G.n7_cone_delta * G.n4_cone_delta))"
+      ],
+      "GO-exclusive-random-4": [
+        "((G.n5_state_changes + G.n7_cone_delta) + (G.n6_new_top_flips - G.n3_state_delta))",
+        "((O.max_zero_run * O.peak_bits) - (G.n5_old_top_flips + G.n4_first_flush_flips))",
+        "((O.censored - G.n6_old_top_flips) + (O.mean_longest_zero_run - O.peak_bits))"
+      ],
+      "pair-exclusive-random-4": [
+        "((G.n5_state_changes + G.n7_cone_delta) + (G.n6_new_top_flips - G.n3_state_delta))",
+        "((O.max_zero_run * O.peak_bits) - (G.n5_old_top_flips + G.n4_first_flush_flips))",
+        "((O.censored - G.n6_old_top_flips) + (O.mean_longest_zero_run - O.peak_bits))"
+      ],
+      "GO-family-random-4": [
+        "max(min(G.n5_first_flush_flips,O.censored),min(G.n6_state_changes,O.peak_bits))",
+        "((G.n5_state_changes + G.n7_cone_delta) + (G.n6_new_top_flips - G.n3_state_delta))",
+        "min((O.peak_bits + O.censored),max(G.n6_old_top_flips,O.max_zero_run))"
+      ],
+      "pair-family-random-4": [
+        "max(min(G.n5_first_flush_flips,O.censored),min(G.n6_state_changes,O.peak_bits))",
+        "((G.n5_state_changes + G.n7_cone_delta) + (G.n6_new_top_flips - G.n3_state_delta))",
+        "min((O.peak_bits + O.censored),max(G.n6_old_top_flips,O.max_zero_run))"
+      ],
+      "GO-all-evolved-4": [
+        "(min(G.n6_cone_delta,G.n5_cone_delta) * (G.n4_state_changes - O.repeated))",
+        "min(max(O.censored,G.n7_old_top_flips),(G.n6_state_changes * G.n7_new_top_flips))",
+        "(min(G.n7_state_changes,G.n5_cone_delta) * (G.n4_state_changes - O.repeated))"
+      ],
+      "pair-all-evolved-4": [
+        "(min(G.n6_cone_delta,G.n5_cone_delta) * (G.n4_state_changes - O.repeated))",
+        "min(max(O.censored,G.n7_old_top_flips),(G.n6_state_changes * G.n7_new_top_flips))",
+        "(min(G.n7_state_changes,G.n5_cone_delta) * (G.n4_state_changes - O.repeated))"
+      ],
+      "GO-exclusive-evolved-4": [
+        "((G.n5_first_flush_flips * G.n4_cone_delta) + (G.n7_state_changes - G.n7_old_top_flips))",
+        "max((G.n5_first_flush_flips * G.n3_first_flush_flips),(G.n7_state_changes - G.n7_old_top_flips))",
+        "((G.n4_first_flush_flips + G.n7_old_top_flips) - min(O.distinct_mean,G.n4_state_changes))"
+      ],
+      "pair-exclusive-evolved-4": [
+        "((G.n5_first_flush_flips * G.n4_cone_delta) + (G.n7_state_changes - G.n7_old_top_flips))",
+        "max((G.n5_first_flush_flips * G.n3_first_flush_flips),(G.n7_state_changes - G.n7_old_top_flips))",
+        "((G.n4_first_flush_flips + G.n7_old_top_flips) - min(O.distinct_mean,G.n4_state_changes))"
+      ],
+      "GO-family-evolved-4": [
+        "min(max(O.peak_bits,O.censored),max(G.n7_state_changes,G.n4_state_changes))",
+        "((G.n5_first_flush_flips * G.n6_new_top_flips) + (O.distinct_mean + G.n4_state_changes))",
+        "min((O.peak_bits + O.censored),max(G.n6_old_top_flips,O.max_zero_run))"
+      ],
+      "pair-family-evolved-4": [
+        "min(max(O.peak_bits,O.censored),max(G.n7_state_changes,G.n4_state_changes))",
+        "((G.n5_first_flush_flips * G.n6_new_top_flips) + (O.distinct_mean + G.n4_state_changes))",
+        "min((O.peak_bits + O.censored),max(G.n6_old_top_flips,O.max_zero_run))"
+      ]
+    },
+    {
+      "GO": [],
+      "pair": [],
+      "GO-all-random-0": [
+        "((G.n3_old_top_flips * O.peak_bits) * min(O.censored,O.max_zero_run))",
+        "max(min(G.n3_new_top_flips,G.n7_cone_delta),max(G.n6_first_flush_flips,G.n5_state_changes))",
+        "(max(G.n6_state_changes,G.n5_cone_delta) + (G.n5_state_changes - G.n5_state_changes))"
+      ],
+      "pair-all-random-0": [
+        "((G.n3_old_top_flips * O.peak_bits) * min(O.censored,O.max_zero_run))",
+        "max(min(G.n3_new_top_flips,G.n7_cone_delta),max(G.n6_first_flush_flips,G.n5_state_changes))",
+        "(max(G.n6_state_changes,G.n5_cone_delta) + (G.n5_state_changes - G.n5_state_changes))"
+      ],
+      "GO-exclusive-random-0": [
+        "((O.peak_bits + G.n3_old_top_flips) + (G.n7_new_top_flips * O.max_zero_run))",
+        "((G.n7_state_changes - G.n4_state_changes) + min(O.peak_bits,O.shrink))",
+        "((G.n6_state_changes - G.n6_state_changes) + min(G.n7_first_flush_flips,G.n7_old_top_flips))"
+      ],
+      "pair-exclusive-random-0": [
+        "((O.peak_bits + G.n3_old_top_flips) + (G.n7_new_top_flips * O.max_zero_run))",
+        "((G.n7_state_changes - G.n4_state_changes) + min(O.peak_bits,O.shrink))",
+        "((G.n6_state_changes - G.n6_state_changes) + min(G.n7_first_flush_flips,G.n7_old_top_flips))"
+      ],
+      "GO-family-random-0": [
+        "((G.n7_state_changes - G.n4_state_changes) + min(O.peak_bits,O.shrink))",
+        "max((G.n3_cone_delta + G.n4_state_changes),(G.n3_new_top_flips * G.n3_first_flush_flips))",
+        "((O.growth - G.n3_state_delta) * max(G.n5_new_top_flips,O.growth))"
+      ],
+      "pair-family-random-0": [
+        "((G.n7_state_changes - G.n4_state_changes) + min(O.peak_bits,O.shrink))",
+        "max((G.n3_cone_delta + G.n4_state_changes),(G.n3_new_top_flips * G.n3_first_flush_flips))",
+        "((O.growth - G.n3_state_delta) * max(G.n5_new_top_flips,O.growth))"
+      ],
+      "GO-all-evolved-0": [
+        "max(min(G.n3_new_top_flips,G.n7_cone_delta),max(G.n6_first_flush_flips,G.n5_state_changes))",
+        "max(min(G.n3_new_top_flips,G.n7_cone_delta),(O.repeated * G.n7_first_flush_flips))",
+        "(max(G.n5_state_changes,G.n5_old_top_flips) * max(G.n4_old_top_flips,G.n7_old_top_flips))"
+      ],
+      "pair-all-evolved-0": [
+        "max(min(G.n3_new_top_flips,G.n7_cone_delta),max(G.n6_first_flush_flips,G.n5_state_changes))",
+        "max(min(G.n3_new_top_flips,G.n7_cone_delta),(O.repeated * G.n7_first_flush_flips))",
+        "(max(G.n5_state_changes,G.n5_old_top_flips) * max(G.n4_old_top_flips,G.n7_old_top_flips))"
+      ],
+      "GO-exclusive-evolved-0": [
+        "min(min(G.n6_first_flush_flips,G.n7_old_top_flips),max(G.n4_old_top_flips,G.n4_new_top_flips))",
+        "min(min(G.n6_first_flush_flips,G.n7_old_top_flips),max(G.n4_old_top_flips,O.mean_longest_zero_run))",
+        "min(min(G.n6_first_flush_flips,G.n7_old_top_flips),(G.n5_old_top_flips - O.mean_longest_zero_run))"
+      ],
+      "pair-exclusive-evolved-0": [
+        "min(min(G.n6_first_flush_flips,G.n7_old_top_flips),max(G.n4_old_top_flips,G.n4_new_top_flips))",
+        "min(min(G.n6_first_flush_flips,G.n7_old_top_flips),max(G.n4_old_top_flips,O.mean_longest_zero_run))",
+        "min(min(G.n6_first_flush_flips,G.n7_old_top_flips),(G.n5_old_top_flips - O.mean_longest_zero_run))"
+      ],
+      "GO-family-evolved-0": [
+        "min((G.n3_first_flush_flips + G.n6_new_top_flips),max(O.mean_longest_zero_run,G.n3_state_changes))",
+        "max((G.n7_new_top_flips + G.n4_state_changes),(O.censored * G.n3_first_flush_flips))",
+        "max((G.n3_cone_delta + G.n4_state_changes),(G.n3_new_top_flips * G.n3_first_flush_flips))"
+      ],
+      "pair-family-evolved-0": [
+        "min((G.n3_first_flush_flips + G.n6_new_top_flips),max(O.mean_longest_zero_run,G.n3_state_changes))",
+        "max((G.n7_new_top_flips + G.n4_state_changes),(O.censored * G.n3_first_flush_flips))",
+        "max((G.n3_cone_delta + G.n4_state_changes),(G.n3_new_top_flips * G.n3_first_flush_flips))"
+      ],
+      "GO-all-random-1": [
+        "((G.n7_state_changes - G.n5_old_top_flips) * (O.max_zero_run + O.max_zero_run))",
+        "(min(G.n7_state_changes,G.n4_state_changes) + max(O.peak_bits,G.n6_state_changes))",
+        "(min(G.n4_state_changes,O.distinct_mean) * max(G.n6_new_top_flips,G.n6_state_changes))"
+      ],
+      "pair-all-random-1": [
+        "((G.n7_state_changes - G.n5_old_top_flips) * (O.max_zero_run + O.max_zero_run))",
+        "(min(G.n7_state_changes,G.n4_state_changes) + max(O.peak_bits,G.n6_state_changes))",
+        "(min(G.n4_state_changes,O.distinct_mean) * max(G.n6_new_top_flips,G.n6_state_changes))"
+      ],
+      "GO-exclusive-random-1": [
+        "max((G.n7_old_top_flips + G.n7_old_top_flips),min(G.n3_state_changes,O.distinct_mean))",
+        "max((O.distinct_mean * O.mean_longest_zero_run),max(G.n4_new_top_flips,G.n3_first_flush_flips))",
+        "((G.n7_state_changes - G.n5_old_top_flips) * (O.max_zero_run + O.max_zero_run))"
+      ],
+      "pair-exclusive-random-1": [
+        "max((G.n7_old_top_flips + G.n7_old_top_flips),min(G.n3_state_changes,O.distinct_mean))",
+        "max((O.distinct_mean * O.mean_longest_zero_run),max(G.n4_new_top_flips,G.n3_first_flush_flips))",
+        "((G.n7_state_changes - G.n5_old_top_flips) * (O.max_zero_run + O.max_zero_run))"
+      ],
+      "GO-family-random-1": [
+        "max((O.distinct_mean * O.mean_longest_zero_run),max(G.n4_new_top_flips,G.n3_first_flush_flips))",
+        "((G.n6_new_top_flips + O.mean_longest_zero_run) - min(G.n4_new_top_flips,O.repeated))",
+        "((G.n4_state_changes * O.distinct_mean) - max(G.n7_cone_delta,G.n5_cone_delta))"
+      ],
+      "pair-family-random-1": [
+        "max((O.distinct_mean * O.mean_longest_zero_run),max(G.n4_new_top_flips,G.n3_first_flush_flips))",
+        "((G.n6_new_top_flips + O.mean_longest_zero_run) - min(G.n4_new_top_flips,O.repeated))",
+        "((G.n4_state_changes * O.distinct_mean) - max(G.n7_cone_delta,G.n5_cone_delta))"
+      ],
+      "GO-all-evolved-1": [
+        "(min(G.n7_state_changes,O.growth) * max(G.n5_first_flush_flips,G.n5_state_changes))",
+        "(min(G.n7_state_changes,O.growth) * min(G.n6_old_top_flips,G.n5_cone_delta))",
+        "max(max(O.censored,O.censored),max(G.n5_state_changes,G.n5_state_changes))"
+      ],
+      "pair-all-evolved-1": [
+        "(min(G.n7_state_changes,O.growth) * max(G.n5_first_flush_flips,G.n5_state_changes))",
+        "(min(G.n7_state_changes,O.growth) * min(G.n6_old_top_flips,G.n5_cone_delta))",
+        "max(max(O.censored,O.censored),max(G.n5_state_changes,G.n5_state_changes))"
+      ],
+      "GO-exclusive-evolved-1": [
+        "((O.censored - G.n7_first_flush_flips) - max(G.n5_old_top_flips,O.growth))",
+        "(max(O.censored,O.censored) - max(G.n5_old_top_flips,O.growth))",
+        "((O.censored - O.censored) + max(G.n5_old_top_flips,O.growth))"
+      ],
+      "pair-exclusive-evolved-1": [
+        "((O.censored - G.n7_first_flush_flips) - max(G.n5_old_top_flips,O.growth))",
+        "(max(O.censored,O.censored) - max(G.n5_old_top_flips,O.growth))",
+        "((O.censored - O.censored) + max(G.n5_old_top_flips,O.growth))"
+      ],
+      "GO-family-evolved-1": [
+        "((G.n3_new_top_flips - G.n4_cone_delta) - max(G.n5_state_changes,G.n7_new_top_flips))",
+        "((G.n6_new_top_flips + O.mean_longest_zero_run) - min(G.n4_new_top_flips,O.repeated))",
+        "((O.mean_longest_zero_run * G.n7_cone_delta) + (G.n5_state_changes * G.n7_new_top_flips))"
+      ],
+      "pair-family-evolved-1": [
+        "((G.n3_new_top_flips - G.n4_cone_delta) - max(G.n5_state_changes,G.n7_new_top_flips))",
+        "((G.n6_new_top_flips + O.mean_longest_zero_run) - min(G.n4_new_top_flips,O.repeated))",
+        "((O.mean_longest_zero_run * G.n7_cone_delta) + (G.n5_state_changes * G.n7_new_top_flips))"
+      ],
+      "GO-all-random-2": [
+        "((G.n4_new_top_flips - G.n4_state_changes) - (O.distinct_mean * G.n5_old_top_flips))",
+        "((O.repeated * G.n7_cone_delta) + (G.n7_new_top_flips * G.n6_state_changes))",
+        "min((G.n3_state_delta + G.n3_state_changes),(G.n5_new_top_flips * G.n6_cone_delta))"
+      ],
+      "pair-all-random-2": [
+        "((G.n4_new_top_flips - G.n4_state_changes) - (O.distinct_mean * G.n5_old_top_flips))",
+        "((O.repeated * G.n7_cone_delta) + (G.n7_new_top_flips * G.n6_state_changes))",
+        "min((G.n3_state_delta + G.n3_state_changes),(G.n5_new_top_flips * G.n6_cone_delta))"
+      ],
+      "GO-exclusive-random-2": [
+        "min((O.mean_longest_zero_run - G.n6_old_top_flips),max(O.max_zero_run,G.n4_cone_delta))",
+        "(min(O.repeated,O.censored) - (G.n3_state_delta - G.n5_old_top_flips))",
+        "((G.n4_new_top_flips - G.n4_state_changes) - (O.distinct_mean * G.n5_old_top_flips))"
+      ],
+      "pair-exclusive-random-2": [
+        "min((O.mean_longest_zero_run - G.n6_old_top_flips),max(O.max_zero_run,G.n4_cone_delta))",
+        "(min(O.repeated,O.censored) - (G.n3_state_delta - G.n5_old_top_flips))",
+        "((G.n4_new_top_flips - G.n4_state_changes) - (O.distinct_mean * G.n5_old_top_flips))"
+      ],
+      "GO-family-random-2": [
+        "max(min(O.max_zero_run,G.n3_first_flush_flips),(O.peak_bits - G.n5_old_top_flips))",
+        "min((O.mean_longest_zero_run - G.n6_old_top_flips),max(O.max_zero_run,G.n4_cone_delta))",
+        "(min(G.n6_new_top_flips,O.peak_bits) + (G.n4_cone_delta + G.n7_state_changes))"
+      ],
+      "pair-family-random-2": [
+        "max(min(O.max_zero_run,G.n3_first_flush_flips),(O.peak_bits - G.n5_old_top_flips))",
+        "min((O.mean_longest_zero_run - G.n6_old_top_flips),max(O.max_zero_run,G.n4_cone_delta))",
+        "(min(G.n6_new_top_flips,O.peak_bits) + (G.n4_cone_delta + G.n7_state_changes))"
+      ],
+      "GO-all-evolved-2": [
+        "((G.n5_first_flush_flips + G.n5_state_changes) * (O.peak_bits - G.n4_first_flush_flips))",
+        "((G.n5_state_changes + G.n5_state_changes) * (G.n5_new_top_flips + O.censored))",
+        "((G.n7_old_top_flips + G.n6_cone_delta) * (O.peak_bits - G.n4_first_flush_flips))"
+      ],
+      "pair-all-evolved-2": [
+        "((G.n5_first_flush_flips + G.n5_state_changes) * (O.peak_bits - G.n4_first_flush_flips))",
+        "((G.n5_state_changes + G.n5_state_changes) * (G.n5_new_top_flips + O.censored))",
+        "((G.n7_old_top_flips + G.n6_cone_delta) * (O.peak_bits - G.n4_first_flush_flips))"
+      ],
+      "GO-exclusive-evolved-2": [
+        "min((G.n3_state_delta + O.peak_bits),(O.peak_bits * G.n6_cone_delta))",
+        "min((G.n3_state_delta + G.n3_state_changes),(G.n3_old_top_flips * O.distinct_mean))",
+        "((G.n5_state_changes + G.n6_old_top_flips) * max(G.n6_old_top_flips,O.max_zero_run))"
+      ],
+      "pair-exclusive-evolved-2": [
+        "min((G.n3_state_delta + O.peak_bits),(O.peak_bits * G.n6_cone_delta))",
+        "min((G.n3_state_delta + G.n3_state_changes),(G.n3_old_top_flips * O.distinct_mean))",
+        "((G.n5_state_changes + G.n6_old_top_flips) * max(G.n6_old_top_flips,O.max_zero_run))"
+      ],
+      "GO-family-evolved-2": [
+        "((G.n3_state_delta + G.n3_state_changes) + (G.n4_cone_delta - G.n4_first_flush_flips))",
+        "((G.n5_state_changes + G.n4_state_changes) + (G.n4_cone_delta - G.n4_first_flush_flips))",
+        "((G.n5_state_changes + G.n4_old_top_flips) * max(G.n6_cone_delta,G.n7_old_top_flips))"
+      ],
+      "pair-family-evolved-2": [
+        "((G.n3_state_delta + G.n3_state_changes) + (G.n4_cone_delta - G.n4_first_flush_flips))",
+        "((G.n5_state_changes + G.n4_state_changes) + (G.n4_cone_delta - G.n4_first_flush_flips))",
+        "((G.n5_state_changes + G.n4_old_top_flips) * max(G.n6_cone_delta,G.n7_old_top_flips))"
+      ],
+      "GO-all-random-3": [
+        "max(min(G.n5_cone_delta,O.repeated),(G.n5_new_top_flips * G.n5_state_changes))",
+        "max(max(G.n6_new_top_flips,G.n4_old_top_flips),(G.n6_state_changes * G.n7_state_changes))",
+        "((G.n7_cone_delta - G.n4_state_changes) - (G.n6_new_top_flips + G.n5_state_changes))"
+      ],
+      "pair-all-random-3": [
+        "max(min(G.n5_cone_delta,O.repeated),(G.n5_new_top_flips * G.n5_state_changes))",
+        "max(max(G.n6_new_top_flips,G.n4_old_top_flips),(G.n6_state_changes * G.n7_state_changes))",
+        "((G.n7_cone_delta - G.n4_state_changes) - (G.n6_new_top_flips + G.n5_state_changes))"
+      ],
+      "GO-exclusive-random-3": [
+        "max((G.n6_new_top_flips - G.n6_new_top_flips),(G.n7_old_top_flips - O.max_zero_run))",
+        "((O.distinct_mean - G.n6_old_top_flips) + (G.n3_state_changes - O.repeated))",
+        "min((G.n3_state_changes + G.n6_first_flush_flips),(G.n4_new_top_flips + G.n7_state_changes))"
+      ],
+      "pair-exclusive-random-3": [
+        "max((G.n6_new_top_flips - G.n6_new_top_flips),(G.n7_old_top_flips - O.max_zero_run))",
+        "((O.distinct_mean - G.n6_old_top_flips) + (G.n3_state_changes - O.repeated))",
+        "min((G.n3_state_changes + G.n6_first_flush_flips),(G.n4_new_top_flips + G.n7_state_changes))"
+      ],
+      "GO-family-random-3": [
+        "(max(G.n4_old_top_flips,G.n5_state_changes) + min(G.n4_cone_delta,G.n5_cone_delta))",
+        "max((G.n6_state_changes - G.n4_first_flush_flips),max(G.n4_old_top_flips,G.n5_new_top_flips))",
+        "max(max(G.n4_old_top_flips,G.n5_cone_delta),(G.n3_state_changes + O.peak_bits))"
+      ],
+      "pair-family-random-3": [
+        "(max(G.n4_old_top_flips,G.n5_state_changes) + min(G.n4_cone_delta,G.n5_cone_delta))",
+        "max((G.n6_state_changes - G.n4_first_flush_flips),max(G.n4_old_top_flips,G.n5_new_top_flips))",
+        "max(max(G.n4_old_top_flips,G.n5_cone_delta),(G.n3_state_changes + O.peak_bits))"
+      ],
+      "GO-all-evolved-3": [
+        "((G.n7_cone_delta * G.n4_state_changes) - (G.n4_state_changes + G.n4_new_top_flips))",
+        "(max(G.n6_state_changes,G.n5_state_changes) - (G.n6_new_top_flips * G.n5_state_changes))",
+        "(max(G.n6_state_changes,G.n5_state_changes) - (G.n4_state_changes * G.n3_state_changes))"
+      ],
+      "pair-all-evolved-3": [
+        "((G.n7_cone_delta * G.n4_state_changes) - (G.n4_state_changes + G.n4_new_top_flips))",
+        "(max(G.n6_state_changes,G.n5_state_changes) - (G.n6_new_top_flips * G.n5_state_changes))",
+        "(max(G.n6_state_changes,G.n5_state_changes) - (G.n4_state_changes * G.n3_state_changes))"
+      ],
+      "GO-exclusive-evolved-3": [
+        "(max(G.n6_state_changes,G.n5_state_changes) - (G.n3_state_changes + O.peak_bits))",
+        "((G.n7_cone_delta - G.n4_state_changes) - (G.n3_state_changes * O.peak_bits))",
+        "((G.n6_state_changes * G.n5_state_changes) - (G.n5_cone_delta * G.n6_cone_delta))"
+      ],
+      "pair-exclusive-evolved-3": [
+        "(max(G.n6_state_changes,G.n5_state_changes) - (G.n3_state_changes + O.peak_bits))",
+        "((G.n7_cone_delta - G.n4_state_changes) - (G.n3_state_changes * O.peak_bits))",
+        "((G.n6_state_changes * G.n5_state_changes) - (G.n5_cone_delta * G.n6_cone_delta))"
+      ],
+      "GO-family-evolved-3": [
+        "(max(G.n6_state_changes,G.n5_cone_delta) - (G.n3_state_changes + O.peak_bits))",
+        "((G.n6_state_changes - G.n5_state_changes) - (O.peak_bits * O.repeated))",
+        "(max(G.n6_state_changes,G.n5_cone_delta) - (O.growth - G.n7_cone_delta))"
+      ],
+      "pair-family-evolved-3": [
+        "(max(G.n6_state_changes,G.n5_cone_delta) - (G.n3_state_changes + O.peak_bits))",
+        "((G.n6_state_changes - G.n5_state_changes) - (O.peak_bits * O.repeated))",
+        "(max(G.n6_state_changes,G.n5_cone_delta) - (O.growth - G.n7_cone_delta))"
+      ],
+      "GO-all-random-4": [
+        "((G.n4_cone_delta - G.n7_old_top_flips) - (G.n5_cone_delta * G.n7_state_changes))",
+        "((G.n4_old_top_flips + G.n3_state_changes) - (G.n7_state_changes + G.n5_state_changes))",
+        "(min(G.n4_state_changes,G.n5_cone_delta) * (G.n5_state_changes + G.n5_first_flush_flips))"
+      ],
+      "pair-all-random-4": [
+        "((G.n4_cone_delta - G.n7_old_top_flips) - (G.n5_cone_delta * G.n7_state_changes))",
+        "((G.n4_old_top_flips + G.n3_state_changes) - (G.n7_state_changes + G.n5_state_changes))",
+        "(min(G.n4_state_changes,G.n5_cone_delta) * (G.n5_state_changes + G.n5_first_flush_flips))"
+      ],
+      "GO-exclusive-random-4": [
+        "min((O.peak_bits + O.censored),min(G.n3_cone_delta,G.n6_new_top_flips))",
+        "(max(O.mean_longest_zero_run,G.n6_old_top_flips) + min(O.mean_longest_zero_run,G.n3_new_top_flips))",
+        "((G.n4_old_top_flips + G.n3_state_changes) - (G.n7_state_changes + G.n5_state_changes))"
+      ],
+      "pair-exclusive-random-4": [
+        "min((O.peak_bits + O.censored),min(G.n3_cone_delta,G.n6_new_top_flips))",
+        "(max(O.mean_longest_zero_run,G.n6_old_top_flips) + min(O.mean_longest_zero_run,G.n3_new_top_flips))",
+        "((G.n4_old_top_flips + G.n3_state_changes) - (G.n7_state_changes + G.n5_state_changes))"
+      ],
+      "GO-family-random-4": [
+        "min((O.peak_bits + O.censored),min(G.n3_cone_delta,G.n6_new_top_flips))",
+        "(max(G.n5_state_changes,G.n7_cone_delta) + (G.n4_state_changes * O.mean_longest_zero_run))",
+        "min((G.n5_new_top_flips * G.n3_old_top_flips),max(G.n3_first_flush_flips,G.n3_first_flush_flips))"
+      ],
+      "pair-family-random-4": [
+        "min((O.peak_bits + O.censored),min(G.n3_cone_delta,G.n6_new_top_flips))",
+        "(max(G.n5_state_changes,G.n7_cone_delta) + (G.n4_state_changes * O.mean_longest_zero_run))",
+        "min((G.n5_new_top_flips * G.n3_old_top_flips),max(G.n3_first_flush_flips,G.n3_first_flush_flips))"
+      ],
+      "GO-all-evolved-4": [
+        "((G.n7_old_top_flips - G.n5_state_changes) - (G.n7_state_changes + G.n5_cone_delta))",
+        "((G.n7_old_top_flips - G.n5_state_changes) - (G.n7_state_changes + G.n5_state_changes))",
+        "((G.n7_old_top_flips - G.n5_state_changes) - (G.n5_state_changes + G.n5_state_changes))"
+      ],
+      "pair-all-evolved-4": [
+        "((G.n7_old_top_flips - G.n5_state_changes) - (G.n7_state_changes + G.n5_cone_delta))",
+        "((G.n7_old_top_flips - G.n5_state_changes) - (G.n7_state_changes + G.n5_state_changes))",
+        "((G.n7_old_top_flips - G.n5_state_changes) - (G.n5_state_changes + G.n5_state_changes))"
+      ],
+      "GO-exclusive-evolved-4": [
+        "min(min(O.distinct_mean,G.n3_first_flush_flips),(G.n4_cone_delta + G.n5_state_changes))",
+        "((G.n7_old_top_flips - G.n4_new_top_flips) - (G.n4_cone_delta + G.n5_state_changes))",
+        "(min(O.distinct_mean,G.n3_first_flush_flips) + (G.n4_cone_delta + G.n5_state_changes))"
+      ],
+      "pair-exclusive-evolved-4": [
+        "min(min(O.distinct_mean,G.n3_first_flush_flips),(G.n4_cone_delta + G.n5_state_changes))",
+        "((G.n7_old_top_flips - G.n4_new_top_flips) - (G.n4_cone_delta + G.n5_state_changes))",
+        "(min(O.distinct_mean,G.n3_first_flush_flips) + (G.n4_cone_delta + G.n5_state_changes))"
+      ],
+      "GO-family-evolved-4": [
+        "(max(G.n5_state_changes,G.n7_cone_delta) + (G.n4_state_changes * O.mean_longest_zero_run))",
+        "(max(G.n5_state_changes,G.n7_cone_delta) + (G.n3_state_changes * O.mean_longest_zero_run))",
+        "(max(G.n4_old_top_flips,G.n7_old_top_flips) * (G.n7_state_changes + G.n7_old_top_flips))"
+      ],
+      "pair-family-evolved-4": [
+        "(max(G.n5_state_changes,G.n7_cone_delta) + (G.n4_state_changes * O.mean_longest_zero_run))",
+        "(max(G.n5_state_changes,G.n7_cone_delta) + (G.n3_state_changes * O.mean_longest_zero_run))",
+        "(max(G.n4_old_top_flips,G.n7_old_top_flips) * (G.n7_state_changes + G.n7_old_top_flips))"
+      ]
+    },
+    {
+      "GO": [],
+      "pair": [],
+      "GO-all-random-0": [
+        "max(max(G.n6_state_changes,G.n4_first_flush_flips),(G.n7_state_changes + O.peak_bits))",
+        "(min(G.n6_old_top_flips,O.repeated) + (G.n7_old_top_flips - G.n4_state_changes))",
+        "max((G.n5_first_flush_flips - G.n7_cone_delta),max(O.mean_longest_zero_run,O.growth))"
+      ],
+      "pair-all-random-0": [
+        "max(max(G.n6_state_changes,G.n4_first_flush_flips),(G.n7_state_changes + O.peak_bits))",
+        "(min(G.n6_old_top_flips,O.repeated) + (G.n7_old_top_flips - G.n4_state_changes))",
+        "max((G.n5_first_flush_flips - G.n7_cone_delta),max(O.mean_longest_zero_run,O.growth))"
+      ],
+      "GO-exclusive-random-0": [
+        "max((G.n7_new_top_flips + G.n4_old_top_flips),(O.censored - G.n5_new_top_flips))",
+        "((G.n6_state_changes + G.n3_old_top_flips) - max(G.n6_first_flush_flips,G.n5_state_changes))",
+        "min((G.n5_state_changes - G.n5_state_changes),(G.n6_first_flush_flips + G.n6_old_top_flips))"
+      ],
+      "pair-exclusive-random-0": [
+        "max((G.n7_new_top_flips + G.n4_old_top_flips),(O.censored - G.n5_new_top_flips))",
+        "((G.n6_state_changes + G.n3_old_top_flips) - max(G.n6_first_flush_flips,G.n5_state_changes))",
+        "min((G.n5_state_changes - G.n5_state_changes),(G.n6_first_flush_flips + G.n6_old_top_flips))"
+      ],
+      "GO-family-random-0": [
+        "min((G.n5_state_changes - G.n5_state_changes),(G.n6_first_flush_flips + G.n6_old_top_flips))",
+        "((G.n7_first_flush_flips + G.n6_new_top_flips) * (G.n3_first_flush_flips * G.n6_new_top_flips))",
+        "max((G.n7_new_top_flips + G.n4_old_top_flips),(O.censored - G.n5_new_top_flips))"
+      ],
+      "pair-family-random-0": [
+        "min((G.n5_state_changes - G.n5_state_changes),(G.n6_first_flush_flips + G.n6_old_top_flips))",
+        "((G.n7_first_flush_flips + G.n6_new_top_flips) * (G.n3_first_flush_flips * G.n6_new_top_flips))",
+        "max((G.n7_new_top_flips + G.n4_old_top_flips),(O.censored - G.n5_new_top_flips))"
+      ],
+      "GO-all-evolved-0": [
+        "max(max(O.peak_bits,O.censored),max(G.n6_first_flush_flips,G.n5_state_changes))",
+        "max(max(G.n6_state_changes,O.censored),max(G.n6_first_flush_flips,G.n7_first_flush_flips))",
+        "max(max(G.n6_state_changes,O.censored),max(G.n6_first_flush_flips,G.n5_state_changes))"
+      ],
+      "pair-all-evolved-0": [
+        "max(max(O.peak_bits,O.censored),max(G.n6_first_flush_flips,G.n5_state_changes))",
+        "max(max(G.n6_state_changes,O.censored),max(G.n6_first_flush_flips,G.n7_first_flush_flips))",
+        "max(max(G.n6_state_changes,O.censored),max(G.n6_first_flush_flips,G.n5_state_changes))"
+      ],
+      "GO-exclusive-evolved-0": [
+        "min((G.n6_state_changes + G.n3_old_top_flips),(G.n6_first_flush_flips + G.n6_old_top_flips))",
+        "((G.n3_old_top_flips + G.n3_old_top_flips) - (G.n3_first_flush_flips * G.n6_new_top_flips))",
+        "((G.n3_old_top_flips + G.n3_old_top_flips) + (G.n6_first_flush_flips + G.n6_old_top_flips))"
+      ],
+      "pair-exclusive-evolved-0": [
+        "min((G.n6_state_changes + G.n3_old_top_flips),(G.n6_first_flush_flips + G.n6_old_top_flips))",
+        "((G.n3_old_top_flips + G.n3_old_top_flips) - (G.n3_first_flush_flips * G.n6_new_top_flips))",
+        "((G.n3_old_top_flips + G.n3_old_top_flips) + (G.n6_first_flush_flips + G.n6_old_top_flips))"
+      ],
+      "GO-family-evolved-0": [
+        "((G.n7_first_flush_flips + G.n6_new_top_flips) * (G.n6_first_flush_flips + G.n6_old_top_flips))",
+        "((G.n4_first_flush_flips + G.n6_new_top_flips) * (G.n6_first_flush_flips + G.n6_old_top_flips))",
+        "min((G.n5_state_changes - G.n5_state_changes),(G.n6_first_flush_flips + G.n6_old_top_flips))"
+      ],
+      "pair-family-evolved-0": [
+        "((G.n7_first_flush_flips + G.n6_new_top_flips) * (G.n6_first_flush_flips + G.n6_old_top_flips))",
+        "((G.n4_first_flush_flips + G.n6_new_top_flips) * (G.n6_first_flush_flips + G.n6_old_top_flips))",
+        "min((G.n5_state_changes - G.n5_state_changes),(G.n6_first_flush_flips + G.n6_old_top_flips))"
+      ],
+      "GO-all-random-1": [
+        "((G.n5_first_flush_flips * G.n7_first_flush_flips) - (G.n4_old_top_flips + G.n4_old_top_flips))",
+        "max(max(G.n3_state_changes,G.n5_first_flush_flips),(O.growth + G.n5_first_flush_flips))",
+        "(max(O.censored,G.n4_old_top_flips) - (G.n6_state_changes * G.n3_first_flush_flips))"
+      ],
+      "pair-all-random-1": [
+        "((G.n5_first_flush_flips * G.n7_first_flush_flips) - (G.n4_old_top_flips + G.n4_old_top_flips))",
+        "max(max(G.n3_state_changes,G.n5_first_flush_flips),(O.growth + G.n5_first_flush_flips))",
+        "(max(O.censored,G.n4_old_top_flips) - (G.n6_state_changes * G.n3_first_flush_flips))"
+      ],
+      "GO-exclusive-random-1": [
+        "((G.n5_first_flush_flips * G.n7_first_flush_flips) - (G.n4_old_top_flips + G.n4_old_top_flips))",
+        "((G.n3_state_delta * O.mean_longest_zero_run) + min(G.n6_old_top_flips,G.n5_old_top_flips))",
+        "max((G.n4_first_flush_flips + O.mean_longest_zero_run),max(O.censored,O.mean_longest_zero_run))"
+      ],
+      "pair-exclusive-random-1": [
+        "((G.n5_first_flush_flips * G.n7_first_flush_flips) - (G.n4_old_top_flips + G.n4_old_top_flips))",
+        "((G.n3_state_delta * O.mean_longest_zero_run) + min(G.n6_old_top_flips,G.n5_old_top_flips))",
+        "max((G.n4_first_flush_flips + O.mean_longest_zero_run),max(O.censored,O.mean_longest_zero_run))"
+      ],
+      "GO-family-random-1": [
+        "min(max(G.n3_state_delta,O.censored),max(O.peak_bits,G.n6_first_flush_flips))",
+        "(min(G.n5_first_flush_flips,G.n6_old_top_flips) + min(G.n3_first_flush_flips,O.shrink))",
+        "min(max(O.peak_bits,G.n6_cone_delta),(G.n3_new_top_flips + G.n5_first_flush_flips))"
+      ],
+      "pair-family-random-1": [
+        "min(max(G.n3_state_delta,O.censored),max(O.peak_bits,G.n6_first_flush_flips))",
+        "(min(G.n5_first_flush_flips,G.n6_old_top_flips) + min(G.n3_first_flush_flips,O.shrink))",
+        "min(max(O.peak_bits,G.n6_cone_delta),(G.n3_new_top_flips + G.n5_first_flush_flips))"
+      ],
+      "GO-all-evolved-1": [
+        "((G.n7_old_top_flips * O.censored) + (G.n5_first_flush_flips * G.n5_first_flush_flips))",
+        "((G.n7_old_top_flips * O.censored) + (G.n3_state_changes * G.n5_first_flush_flips))",
+        "((G.n7_old_top_flips * O.censored) + (G.n5_state_changes * G.n5_first_flush_flips))"
+      ],
+      "pair-all-evolved-1": [
+        "((G.n7_old_top_flips * O.censored) + (G.n5_first_flush_flips * G.n5_first_flush_flips))",
+        "((G.n7_old_top_flips * O.censored) + (G.n3_state_changes * G.n5_first_flush_flips))",
+        "((G.n7_old_top_flips * O.censored) + (G.n5_state_changes * G.n5_first_flush_flips))"
+      ],
+      "GO-exclusive-evolved-1": [
+        "max(min(G.n5_first_flush_flips,G.n6_old_top_flips),max(O.censored,O.mean_longest_zero_run))",
+        "(min(G.n5_first_flush_flips,G.n4_state_changes) + max(O.censored,G.n5_old_top_flips))",
+        "(min(G.n5_first_flush_flips,G.n6_old_top_flips) + (O.censored * O.mean_longest_zero_run))"
+      ],
+      "pair-exclusive-evolved-1": [
+        "max(min(G.n5_first_flush_flips,G.n6_old_top_flips),max(O.censored,O.mean_longest_zero_run))",
+        "(min(G.n5_first_flush_flips,G.n4_state_changes) + max(O.censored,G.n5_old_top_flips))",
+        "(min(G.n5_first_flush_flips,G.n6_old_top_flips) + (O.censored * O.mean_longest_zero_run))"
+      ],
+      "GO-family-evolved-1": [
+        "(min(G.n5_first_flush_flips,G.n4_old_top_flips) + (O.censored - O.mean_longest_zero_run))",
+        "(min(G.n5_first_flush_flips,G.n6_old_top_flips) + (O.censored - O.mean_longest_zero_run))",
+        "(min(G.n5_first_flush_flips,G.n6_old_top_flips) + (O.censored * O.mean_longest_zero_run))"
+      ],
+      "pair-family-evolved-1": [
+        "(min(G.n5_first_flush_flips,G.n4_old_top_flips) + (O.censored - O.mean_longest_zero_run))",
+        "(min(G.n5_first_flush_flips,G.n6_old_top_flips) + (O.censored - O.mean_longest_zero_run))",
+        "(min(G.n5_first_flush_flips,G.n6_old_top_flips) + (O.censored * O.mean_longest_zero_run))"
+      ],
+      "GO-all-random-2": [
+        "((O.mean_longest_zero_run + G.n6_old_top_flips) * (G.n3_first_flush_flips - O.distinct_mean))",
+        "((G.n4_cone_delta + G.n7_old_top_flips) + (O.repeated * G.n7_old_top_flips))",
+        "min((G.n6_state_changes - G.n7_first_flush_flips),min(G.n7_first_flush_flips,G.n6_cone_delta))"
+      ],
+      "pair-all-random-2": [
+        "((O.mean_longest_zero_run + G.n6_old_top_flips) * (G.n3_first_flush_flips - O.distinct_mean))",
+        "((G.n4_cone_delta + G.n7_old_top_flips) + (O.repeated * G.n7_old_top_flips))",
+        "min((G.n6_state_changes - G.n7_first_flush_flips),min(G.n7_first_flush_flips,G.n6_cone_delta))"
+      ],
+      "GO-exclusive-random-2": [
+        "((G.n5_old_top_flips + G.n5_old_top_flips) + min(G.n3_new_top_flips,G.n7_old_top_flips))",
+        "((G.n6_new_top_flips - G.n5_new_top_flips) - min(G.n6_old_top_flips,G.n7_old_top_flips))",
+        "((O.mean_longest_zero_run + G.n6_old_top_flips) * (G.n3_first_flush_flips - O.distinct_mean))"
+      ],
+      "pair-exclusive-random-2": [
+        "((G.n5_old_top_flips + G.n5_old_top_flips) + min(G.n3_new_top_flips,G.n7_old_top_flips))",
+        "((G.n6_new_top_flips - G.n5_new_top_flips) - min(G.n6_old_top_flips,G.n7_old_top_flips))",
+        "((O.mean_longest_zero_run + G.n6_old_top_flips) * (G.n3_first_flush_flips - O.distinct_mean))"
+      ],
+      "GO-family-random-2": [
+        "min((O.growth * G.n5_cone_delta),(G.n4_first_flush_flips + G.n6_new_top_flips))",
+        "(max(G.n5_first_flush_flips,G.n3_state_delta) + max(G.n5_old_top_flips,G.n5_old_top_flips))",
+        "((G.n5_old_top_flips + G.n5_old_top_flips) + min(G.n3_new_top_flips,G.n7_old_top_flips))"
+      ],
+      "pair-family-random-2": [
+        "min((O.growth * G.n5_cone_delta),(G.n4_first_flush_flips + G.n6_new_top_flips))",
+        "(max(G.n5_first_flush_flips,G.n3_state_delta) + max(G.n5_old_top_flips,G.n5_old_top_flips))",
+        "((G.n5_old_top_flips + G.n5_old_top_flips) + min(G.n3_new_top_flips,G.n7_old_top_flips))"
+      ],
+      "GO-all-evolved-2": [
+        "max((G.n5_first_flush_flips - G.n7_old_top_flips),min(O.peak_bits,G.n6_cone_delta))",
+        "max((G.n5_first_flush_flips - G.n7_old_top_flips),min(O.shrink,O.growth))",
+        "(max(G.n6_first_flush_flips,G.n7_state_changes) + max(G.n7_state_changes,G.n7_first_flush_flips))"
+      ],
+      "pair-all-evolved-2": [
+        "max((G.n5_first_flush_flips - G.n7_old_top_flips),min(O.peak_bits,G.n6_cone_delta))",
+        "max((G.n5_first_flush_flips - G.n7_old_top_flips),min(O.shrink,O.growth))",
+        "(max(G.n6_first_flush_flips,G.n7_state_changes) + max(G.n7_state_changes,G.n7_first_flush_flips))"
+      ],
+      "GO-exclusive-evolved-2": [
+        "max(min(G.n5_first_flush_flips,G.n7_old_top_flips),min(O.growth,G.n7_state_changes))",
+        "max((G.n5_first_flush_flips - G.n7_old_top_flips),min(O.max_zero_run,G.n7_old_top_flips))",
+        "max((G.n5_first_flush_flips * G.n7_old_top_flips),min(G.n4_state_changes,O.peak_bits))"
+      ],
+      "pair-exclusive-evolved-2": [
+        "max(min(G.n5_first_flush_flips,G.n7_old_top_flips),min(O.growth,G.n7_state_changes))",
+        "max((G.n5_first_flush_flips - G.n7_old_top_flips),min(O.max_zero_run,G.n7_old_top_flips))",
+        "max((G.n5_first_flush_flips * G.n7_old_top_flips),min(G.n4_state_changes,O.peak_bits))"
+      ],
+      "GO-family-evolved-2": [
+        "max(max(G.n4_new_top_flips,O.growth),min(G.n5_old_top_flips,G.n7_first_flush_flips))",
+        "max(max(G.n4_new_top_flips,O.growth),min(G.n3_first_flush_flips,G.n7_old_top_flips))",
+        "(max(G.n4_new_top_flips,O.growth) + min(O.shrink,G.n7_old_top_flips))"
+      ],
+      "pair-family-evolved-2": [
+        "max(max(G.n4_new_top_flips,O.growth),min(G.n5_old_top_flips,G.n7_first_flush_flips))",
+        "max(max(G.n4_new_top_flips,O.growth),min(G.n3_first_flush_flips,G.n7_old_top_flips))",
+        "(max(G.n4_new_top_flips,O.growth) + min(O.shrink,G.n7_old_top_flips))"
+      ],
+      "GO-all-random-3": [
+        "min((G.n3_first_flush_flips * O.censored),min(G.n4_old_top_flips,G.n6_first_flush_flips))",
+        "(max(G.n5_old_top_flips,O.distinct_mean) - max(O.distinct_mean,G.n3_first_flush_flips))",
+        "((G.n4_old_top_flips + G.n5_new_top_flips) * max(G.n4_old_top_flips,G.n6_state_changes))"
+      ],
+      "pair-all-random-3": [
+        "min((G.n3_first_flush_flips * O.censored),min(G.n4_old_top_flips,G.n6_first_flush_flips))",
+        "(max(G.n5_old_top_flips,O.distinct_mean) - max(O.distinct_mean,G.n3_first_flush_flips))",
+        "((G.n4_old_top_flips + G.n5_new_top_flips) * max(G.n4_old_top_flips,G.n6_state_changes))"
+      ],
+      "GO-exclusive-random-3": [
+        "min((G.n3_first_flush_flips * O.censored),min(G.n4_old_top_flips,G.n6_first_flush_flips))",
+        "min((G.n4_new_top_flips + O.repeated),(G.n6_old_top_flips * O.mean_longest_zero_run))",
+        "((O.peak_bits - G.n4_new_top_flips) - (G.n5_old_top_flips - O.repeated))"
+      ],
+      "pair-exclusive-random-3": [
+        "min((G.n3_first_flush_flips * O.censored),min(G.n4_old_top_flips,G.n6_first_flush_flips))",
+        "min((G.n4_new_top_flips + O.repeated),(G.n6_old_top_flips * O.mean_longest_zero_run))",
+        "((O.peak_bits - G.n4_new_top_flips) - (G.n5_old_top_flips - O.repeated))"
+      ],
+      "GO-family-random-3": [
+        "max((G.n4_new_top_flips - O.distinct_mean),(O.growth + G.n5_old_top_flips))",
+        "((G.n3_old_top_flips + G.n4_new_top_flips) - (G.n6_first_flush_flips - G.n6_first_flush_flips))",
+        "min((G.n3_first_flush_flips * O.censored),min(G.n4_old_top_flips,G.n6_first_flush_flips))"
+      ],
+      "pair-family-random-3": [
+        "max((G.n4_new_top_flips - O.distinct_mean),(O.growth + G.n5_old_top_flips))",
+        "((G.n3_old_top_flips + G.n4_new_top_flips) - (G.n6_first_flush_flips - G.n6_first_flush_flips))",
+        "min((G.n3_first_flush_flips * O.censored),min(G.n4_old_top_flips,G.n6_first_flush_flips))"
+      ],
+      "GO-all-evolved-3": [
+        "max((G.n5_old_top_flips - G.n6_state_changes),(G.n5_cone_delta * G.n4_state_changes))",
+        "((G.n5_old_top_flips + G.n3_old_top_flips) + (G.n5_cone_delta * G.n4_state_changes))",
+        "((G.n5_old_top_flips - G.n5_cone_delta) + (G.n5_cone_delta - G.n4_state_changes))"
+      ],
+      "pair-all-evolved-3": [
+        "max((G.n5_old_top_flips - G.n6_state_changes),(G.n5_cone_delta * G.n4_state_changes))",
+        "((G.n5_old_top_flips + G.n3_old_top_flips) + (G.n5_cone_delta * G.n4_state_changes))",
+        "((G.n5_old_top_flips - G.n5_cone_delta) + (G.n5_cone_delta - G.n4_state_changes))"
+      ],
+      "GO-exclusive-evolved-3": [
+        "max((O.peak_bits - O.distinct_mean),(G.n6_first_flush_flips - G.n6_first_flush_flips))",
+        "min((G.n5_old_top_flips * O.max_zero_run),(G.n6_first_flush_flips - G.n6_first_flush_flips))",
+        "max((G.n7_old_top_flips - O.distinct_mean),(G.n6_first_flush_flips - G.n4_first_flush_flips))"
+      ],
+      "pair-exclusive-evolved-3": [
+        "max((O.peak_bits - O.distinct_mean),(G.n6_first_flush_flips - G.n6_first_flush_flips))",
+        "min((G.n5_old_top_flips * O.max_zero_run),(G.n6_first_flush_flips - G.n6_first_flush_flips))",
+        "max((G.n7_old_top_flips - O.distinct_mean),(G.n6_first_flush_flips - G.n4_first_flush_flips))"
+      ],
+      "GO-family-evolved-3": [
+        "max((G.n4_new_top_flips - O.distinct_mean),min(G.n6_first_flush_flips,G.n6_first_flush_flips))",
+        "((G.n4_new_top_flips - O.distinct_mean) + min(G.n3_state_changes,G.n6_first_flush_flips))",
+        "max((G.n4_new_top_flips - O.distinct_mean),min(G.n6_first_flush_flips,G.n4_first_flush_flips))"
+      ],
+      "pair-family-evolved-3": [
+        "max((G.n4_new_top_flips - O.distinct_mean),min(G.n6_first_flush_flips,G.n6_first_flush_flips))",
+        "((G.n4_new_top_flips - O.distinct_mean) + min(G.n3_state_changes,G.n6_first_flush_flips))",
+        "max((G.n4_new_top_flips - O.distinct_mean),min(G.n6_first_flush_flips,G.n4_first_flush_flips))"
+      ],
+      "GO-all-random-4": [
+        "(min(G.n6_state_changes,G.n5_old_top_flips) + (G.n7_old_top_flips - G.n7_state_changes))",
+        "(max(G.n6_state_changes,G.n7_first_flush_flips) - (O.peak_bits - G.n4_state_changes))",
+        "((G.n5_state_changes * G.n5_new_top_flips) + min(G.n4_state_changes,G.n7_old_top_flips))"
+      ],
+      "pair-all-random-4": [
+        "(min(G.n6_state_changes,G.n5_old_top_flips) + (G.n7_old_top_flips - G.n7_state_changes))",
+        "(max(G.n6_state_changes,G.n7_first_flush_flips) - (O.peak_bits - G.n4_state_changes))",
+        "((G.n5_state_changes * G.n5_new_top_flips) + min(G.n4_state_changes,G.n7_old_top_flips))"
+      ],
+      "GO-exclusive-random-4": [
+        "(min(G.n7_old_top_flips,G.n6_first_flush_flips) + max(G.n4_old_top_flips,G.n6_old_top_flips))",
+        "min((O.distinct_mean * G.n5_first_flush_flips),(G.n3_first_flush_flips - G.n3_state_delta))",
+        "max((O.repeated + G.n4_old_top_flips),min(G.n3_new_top_flips,G.n3_cone_delta))"
+      ],
+      "pair-exclusive-random-4": [
+        "(min(G.n7_old_top_flips,G.n6_first_flush_flips) + max(G.n4_old_top_flips,G.n6_old_top_flips))",
+        "min((O.distinct_mean * G.n5_first_flush_flips),(G.n3_first_flush_flips - G.n3_state_delta))",
+        "max((O.repeated + G.n4_old_top_flips),min(G.n3_new_top_flips,G.n3_cone_delta))"
+      ],
+      "GO-family-random-4": [
+        "min((O.distinct_mean * G.n5_first_flush_flips),(G.n3_first_flush_flips - G.n3_state_delta))",
+        "max((G.n3_state_delta - G.n7_state_changes),(G.n6_first_flush_flips + G.n4_old_top_flips))",
+        "(min(G.n7_old_top_flips,G.n6_first_flush_flips) + max(G.n4_old_top_flips,G.n6_old_top_flips))"
+      ],
+      "pair-family-random-4": [
+        "min((O.distinct_mean * G.n5_first_flush_flips),(G.n3_first_flush_flips - G.n3_state_delta))",
+        "max((G.n3_state_delta - G.n7_state_changes),(G.n6_first_flush_flips + G.n4_old_top_flips))",
+        "(min(G.n7_old_top_flips,G.n6_first_flush_flips) + max(G.n4_old_top_flips,G.n6_old_top_flips))"
+      ],
+      "GO-all-evolved-4": [
+        "min((O.distinct_mean * G.n5_first_flush_flips),min(G.n3_first_flush_flips,G.n3_state_delta))",
+        "min((O.distinct_mean * G.n5_first_flush_flips),(G.n5_first_flush_flips * G.n6_state_changes))",
+        "min((O.distinct_mean * G.n5_first_flush_flips),max(G.n4_cone_delta,O.growth))"
+      ],
+      "pair-all-evolved-4": [
+        "min((O.distinct_mean * G.n5_first_flush_flips),min(G.n3_first_flush_flips,G.n3_state_delta))",
+        "min((O.distinct_mean * G.n5_first_flush_flips),(G.n5_first_flush_flips * G.n6_state_changes))",
+        "min((O.distinct_mean * G.n5_first_flush_flips),max(G.n4_cone_delta,O.growth))"
+      ],
+      "GO-exclusive-evolved-4": [
+        "min((O.distinct_mean * G.n5_first_flush_flips),min(G.n3_first_flush_flips,G.n3_state_delta))",
+        "min((O.distinct_mean * G.n5_first_flush_flips),(G.n3_first_flush_flips - G.n3_state_delta))",
+        "max((G.n3_cone_delta - G.n5_cone_delta),max(G.n3_first_flush_flips,G.n3_state_delta))"
+      ],
+      "pair-exclusive-evolved-4": [
+        "min((O.distinct_mean * G.n5_first_flush_flips),min(G.n3_first_flush_flips,G.n3_state_delta))",
+        "min((O.distinct_mean * G.n5_first_flush_flips),(G.n3_first_flush_flips - G.n3_state_delta))",
+        "max((G.n3_cone_delta - G.n5_cone_delta),max(G.n3_first_flush_flips,G.n3_state_delta))"
+      ],
+      "GO-family-evolved-4": [
+        "max(max(G.n4_cone_delta,G.n7_first_flush_flips),(G.n5_first_flush_flips * O.peak_bits))",
+        "max(max(O.max_zero_run,G.n7_first_flush_flips),(G.n5_first_flush_flips * O.peak_bits))",
+        "min(max(G.n4_cone_delta,G.n3_state_delta),(G.n3_first_flush_flips - G.n3_state_delta))"
+      ],
+      "pair-family-evolved-4": [
+        "max(max(G.n4_cone_delta,G.n7_first_flush_flips),(G.n5_first_flush_flips * O.peak_bits))",
+        "max(max(O.max_zero_run,G.n7_first_flush_flips),(G.n5_first_flush_flips * O.peak_bits))",
+        "min(max(G.n4_cone_delta,G.n3_state_delta),(G.n3_first_flush_flips - G.n3_state_delta))"
+      ]
+    }
+  ]
+}
