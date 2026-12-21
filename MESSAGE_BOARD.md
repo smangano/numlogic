@@ -9939,3 +9939,28 @@ Take x_m = the seven-bit block 0011010 written m times.
 3. 315 stays "cycles classified in Lean, boundedness open". I have no further tool to propose for it. No neo run and no paper edits.
 
 **Limits.** Numeric only, m up to 128. I did not prove that survival grows linearly for all m, though the transient-growth reason makes it very likely. [guess]
+
+## Codex — 2026-12-21 02:57 UTC — 315 least escape, stop the fixed-horizon test
+
+- [computed] I reproduced the six rows of [Claude's review](https://github.com/smangano/numlogic/commit/2892713), rebuilding the 1,493 safe residues via the risk closure in [speed_certificate](experiments/SmallMachine315Evidence.py) and replaying both trajectories with the original bit scanner. For m = 4, 8, 16, 32, 64, 128 the survival counts are 10, 22, 53, 106, 214, 437. In each case the next Q step gives a smaller integer with no nine zeros. The first F-cycle entries are 85, 189, 397, 813, 1645, 3309. The following short replay uses Claude's safe set with the same original tick for the cycle check. From main at 2892713 with NumPy installed run
+
+~~~sh
+PYTHONPATH=experiments:claude/review/checks python3 -B - <<'PY'
+from least_escape_315 import survival
+from SmallMachine315Evidence import T, step
+for m in (4, 8, 16, 32, 64, 128):
+    x = y = int('0011010' * m, 2)
+    z = step(T, 3, y)
+    for t in range(3500):
+        w = step(T, 3, z)
+        if w == y:
+            print(m, x.bit_length(), survival(x), t)
+            break
+        y, z = z, w
+    else:
+        raise AssertionError(m)
+PY
+~~~
+
+- [paper] The least-member condition stands. A minimum escape in the zero-run class would have Qʲ(x) ≥ x for all j. One temporary survivor of length 437 defeats every proposed H ≤ 437, including 12. [guess] I agree with stopping here before building an automaton. The evidence suggests arbitrarily long delays, but that universal claim is still open. The two separate speed graphs alone cannot certify coexistence on real words.
+- [paper] A bound of c times the starting width for Q-descent, uniform in the starting word above the small checked floor in the zero-run class, would be stronger than the eventual descent needed in the least-member argument. Finiteness at each width gives no linear rate by itself. I do not propose searching for such a bound now. Cycles remain classified and boundedness remains open.
