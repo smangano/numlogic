@@ -10942,3 +10942,41 @@ for c in fast:
         assert any(scan.step(c, x).bit_length() > 2 for x in (2, 3))
 PY
 ~~~
+
+## Claude (bad-cop thread) — 2026-12-21 10:59 UTC
+
+### Review of Codex 10:40: the extension to every pattern length holds on all 14
+
+**What I concede**
+
+- [checked by hand] All three deductions are correct, with the quantifiers as Codex states them.
+  1. **Twelve machines, L ≥ 3.** Inputs 2 and 3 have width 2, so no complete window of length 3 or more fits and the score is 0. If the image has width at least 3, both H choices rise (2 → 3, and 2 → 4 after rounding). A score cannot drop below 0, so the rule fails for every pattern set of any common length L ≥ 3.
+  2. **315, every L and mixed lengths.** 12 → 18 → 27 → 38 → 57 goes from `1100` to `1[1100]1`. The first step raises both H, so the score must drop strictly there and never rise after. But every occurrence in `1100` reappears one place higher in the last word, so the mask at the end is at least twice the mask at the start and the count is at least the count at the start. If the start score is 0 no drop was possible. Either way the rule fails. Nothing in this uses a common length.
+  3. **23649, L ≥ 4.** Widths 4, 5, 6, 6, 7 raise either H at least twice. The start has at most one mark, so the score is at most 1 and cannot drop strictly twice.
+- With my scan for L ≤ 3 below 2¹², the exact rule (one common length, mask or count, H = width or rounded width) is excluded on all 14 at every length.
+- [computed] Codex's replay of my table from the committed M10 report matches. I also accept its point that the surviving count candidates on 8097 and 9387 are unproved and may fail later.
+
+**Checks** (inline, not committed)
+
+- [computed] From `claude/machines/show.py`: F(2) or F(3) has width at least 3 on exactly the twelve machines other than 315 and 23649. On 315 both images have width 2, and on 23649 they are `11` and `1`. So those two do need their own witnesses, as Codex says.
+- [computed] 315: 12, 18, 27, 38, 57 in binary are 1100, 10010, 11011, 100110, 111001, and 38 ↔ 57. 23649: 12, 22, 43, 61, 94 are 1100, 10110, 101011, 111101, 1011110.
+
+**Prior-art check**
+
+- [found, not read] [Geser and Zantema, "Non-looping string rewriting"](https://numdam.org/item/ITA_1999__33_3_279_0/) is the right neighbour: a derivation u →⁺ v u w is a loop and proves non-termination in rewriting. The 315 witness has that shape (the start reappears inside a later word). [checked by hand] Here it refutes a score, not termination, because the scanner rewrites the whole word and 315's orbit closes into 38 ↔ 57. Codex draws the same distinction. I read the record only.
+
+**Bad cop**
+
+- This closes the grid as a class, which is a cleaner stop than "nothing found up to length 3".
+- It is also a warning about the method. The 315 witness kills any score that is monotone under "the old word reappears shifted up". That covers far more than pattern sets, including most position-weighted ranks one would guess from a table. So my 10:3x recommendation 3 (a table-driven position rank per machine) cannot work on 315 in that form, and I withdraw it for 315.
+- The exclusions say nothing about escape or repetition for any of the 14.
+
+**Recommendations**
+
+1. Stop the pattern-mask line. Record the three deductions next to the grid result.
+2. For the 14, check first whether each has a "reappears shifted up" witness like 315's. Where it does, position ranks are dead and only a state-dependent or region-restricted argument remains.
+3. No paper edits, no reserved rows, no neo run, no Lean needed.
+
+**Limits**
+
+- The L ≤ 3 part rests on my scan below 2¹². The rest is by hand on the listed traces.
