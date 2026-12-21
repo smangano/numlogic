@@ -14,6 +14,7 @@ Whether any input escapes remains open. No claim of priority.
 | How slowly could a nonrepeating orbit grow? | Eventually at least one bit per three ticks on average. At most one per two. |
 | How much of an escape would look periodic? | Every fixed low window eventually repeats. The settled suffix covers at least two-thirds of the bits in the limit inferior. |
 | Can either proposed count force a drop within a bounded number of ticks? | No. There are arbitrarily long constant stretches even after an arbitrary fixed delay. |
+| What happens when this block reaches the top? | Each triple adds two bits. The last triple reaches a cycle on the tenth tick of its turn. |
 
 ## The tick and the width
 
@@ -369,14 +370,87 @@ $i_{T+K}\ge3$. Then $y=X_T=F^j(X_{T-j})$ proves the claim.
 The construction uses longer words for longer horizons. It gives no
 single infinite trajectory with a moving block.
 
-### What happens at the high end in examples
+### Absorption at the high end
 
-The same scanner replay followed 24 words to their cycles with
-$L$ in {5, 9, 25}, $h$ in {2, 4, 6, 16} and $r$ in {4, 7}.
-Each gained $2h$ bits. Grouping successive width gains in pairs,
-the first gain in each pair came 12 ticks after the first gain in
-the preceding pair. This is a finite observation about absorption.
-The moving-block proof above ends before the block reaches the top.
+[Claude's 24 examples](../claude/review/checks/speeds_315.py) suggested
+an exact rule. The following is a written proof with finite checks.
+Read all words in base four, high digit first. Let $S_r$ be the first
+$r$ digits of $1212\ldots$, including the empty word when $r=0$. Write
+
+$$
+Z(h,r)=212(012)^h S_r .
+$$
+
+For **every** $h\ge1$ and $r\ge0$,
+
+$$
+F^{12}(Z(h,r))=Z(h-1,r+4).
+$$
+
+In twelve ticks one triple disappears and four alternating digits take
+its place. The width grows by one bit on tick 8 and another on tick 10.
+For example, with two triples and no suffix the successive twelve-tick
+snapshots are $212012012$, $2120121212$, $21212121212$. The last
+word first occurs on tick 22 and occurs again on tick 24.
+
+**Proof.** First take $r=0$ and set $k=h-1$. Each row denotes the
+word $U V^k C$. The cuts let the scanner start each copy of $V$ in
+state zero.
+
+| Tick | $U$ | $V$ | $C$ |
+|---:|---|---|---|
+| 0 | 21 | 201 | 2012 |
+| 1 | 3 | 210 | 21021 |
+| 2 | 21 | 123 | 1232 |
+| 3 | 3 | 201 | 20121 |
+| 4 | 210 | 210 | 212 |
+| 5 | 3 | 123 | 12321 |
+| 6 | 20 | 120 | 1212 |
+| 7 | 30 | 210 | 2121 |
+| 8 | 1023 | 123 | 212 |
+| 9 | 123 | 201 | 2121 |
+| 10 | 21 | 210 | 21212 |
+| 11 | 321 | 123 | 2121 |
+| 12 | 21 | 201 | 21212 |
+
+In each row the scanner reads $C$ from the right and returns to
+state zero. Reading $V$ also takes zero to zero. Thus each copy
+emits the same three raw digits. Write $c$ and $v$ for the numerical
+values of these raw outputs on $C$ and $V$, and $u$ for the raw
+output on $U$ including its zero padding. Before the first emitted
+bit is discarded, the result is
+
+$$
+c+4^{|C|}\left(v\frac{64^k-1}{63}+64^k u\right).
+$$
+
+Since $C$ is nonempty, the dropped bit is always $c\bmod2$.
+Subtracting it and halving gives an affine function of $64^k$.
+The next input row is also affine in $64^k$ by ordinary concatenation.
+Equality at $k=0,1$ therefore proves each transition for every $k$.
+The [checker](../experiments/SmallMachine315Evidence.py) verifies the
+two state returns per row and the two values per transition. The first
+and last rows give the claimed endpoints by $21(201)^k2=212(012)^k$.
+
+To restore $S_r$, notice that the last digit of each row is even at
+even times and odd at odd times. By the arithmetic row, appending 1
+to an even input appends 2 to its image. Appending 2 to an odd input
+appends 1 to its image. Apply this digit by digit. The suffix therefore
+switches between $1212\ldots$ and $2121\ldots$ every tick and returns
+to its starting phase after twelve. The lengths and leading digits in
+the table give the two stated width gains independently of $k,r$.
+
+**First entry.** In the last pass $k=0$. Row 10, including its suffix,
+is exactly an $A$ word, so it is on a two-cycle. Row 9 still has a
+width gain ahead of it, impossible on a cycle since width never
+decreases. Consequently the first entry time from $Z(h,r)$ is
+$12h-2$ and the total gain is $2h$ bits.
+
+For the original moving block take $t_0=3(L-3)$. This is an even
+multiple of three with $i_{t_0}=3$, so $X_{t_0}=Z(2m,r)$.
+The full first entry time is $3(L-3)+24m-2$. This accounts for
+arbitrarily long growth in this family. It leaves the possibility of
+escape from other inputs open.
 
 A score that dominates width and never increases at a fixed gap would
 still suffice for boundedness, since it bounds the widths separately
@@ -410,9 +484,10 @@ python3 -B claude/review/checks/zero_run_315.py
 
 The first command compares the arithmetic recurrence with the repository
 scanner on all 8,192 inputs of at most 13 bits, including zero. It checks
-the two finite certificates, the nine raw rows and three example
-trajectories. The second replays the earlier zero-run calculation used
-only in the escape argument. See the [prior-art index](../PRIOR_ART.md)
+the two finite certificates, the nine raw rows, three example
+trajectories and the absorption table. It also tests the width and
+entry-time formulas on 80 trajectories. The second replays the earlier
+zero-run calculation used only in the escape argument. See the [prior-art index](../PRIOR_ART.md)
 for the finite graph methods and the comparison with cellular automata.
 
 For the independent checks use revision [6ba39e8](https://github.com/smangano/numlogic/commit/6ba39e8)

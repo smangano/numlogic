@@ -152,9 +152,76 @@ def block_checks():
     print("Moving block: nine raw rows and three sample trajectories checked")
 
 
+def absorption_checks():
+    # High digits first. Each row represents U V^k C for every k >= 0.
+    # The two loop checks make its image affine in 64^k, so two
+    # evaluations per edge suffice. See notes/315-independent.md.
+    rows = [
+        ("21", "201", "2012"),
+        ("3", "210", "21021"),
+        ("21", "123", "1232"),
+        ("3", "201", "20121"),
+        ("210", "210", "212"),
+        ("3", "123", "12321"),
+        ("20", "120", "1212"),
+        ("30", "210", "2121"),
+        ("1023", "123", "212"),
+        ("123", "201", "2121"),
+        ("21", "210", "21212"),
+        ("321", "123", "2121"),
+        ("21", "201", "21212"),
+    ]
+    for t, (u, v, c) in enumerate(rows):
+        check(len(v) == 3 and c and raw(c, 0)[0] == raw(v, 0)[0] == 0,
+              ("loop", t))
+        check(int(c[-1]) % 2 == t % 2, ("suffix parity", t))
+    for k in (0, 1):
+        words = [u + v*k + c for u, v, c in rows]
+        check(words[0] == "212" + "012"*(k+1), "initial block")
+        check(words[-1] == "212" + "012"*k + "1212", "absorbed block")
+        xs = [int(word, 4) for word in words]
+        for t, x in enumerate(xs):
+            gain = int(t >= 8) + int(t >= 10)
+            check(x.bit_length() == 12 + 6*k + gain, ("width", k, t))
+            if t < 12:
+                check(step(T, 3, x) == tick(x) == xs[t+1], ("edge", k, t))
+    print("Absorption: 12 edges, scanner loops and two evaluations per edge checked")
+
+
+def absorption_examples():
+    # Regression tests only. Include the original 24 examples, odd numbers
+    # of triples at the boundary, and both parities of the suffix length.
+    count = 0
+    for left in (3, 5, 9, 25):
+        triples = (1, 2, 3, 4, 6, 9, 16, 31) if left == 3 else (2, 4, 6, 16)
+        suffixes = (0, 1, 2, 3, 4, 7, 12) if left == 3 else (4, 7)
+        for h in triples:
+            for r in suffixes:
+                if left == 3:
+                    word = "212" + "012"*h + ("12"*r)[:r]
+                else:
+                    word = moving_word(left, h//2, r, 0)
+                x = int(word, 4)
+                width = x.bit_length()
+                arrival = 3*(left-3)
+                entry = arrival + 12*h - 2
+                y = step(T, 3, x)
+                for t in range(entry+1):
+                    if t >= arrival and (t-arrival) % 12 in (8, 10):
+                        width += 1
+                    z = step(T, 3, y)
+                    check(x.bit_length() == width, ("growth", left, h, r, t))
+                    check((x == z) == (t == entry), ("entry", left, h, r, t))
+                    x, y = y, z
+                count += 1
+    print(f"Absorption: width and first cycle entry verified on {count} trajectories")
+
+
 if __name__ == "__main__":
     for x in range(8192):
         check(tick(x) == step(T, 3, x), ("arithmetic", x))
     cycle_certificate()
     speed_certificate()
     block_checks()
+    absorption_checks()
+    absorption_examples()
