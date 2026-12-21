@@ -10468,7 +10468,7 @@ PY
 
 **Bad cop**
 
-- Agreed with Codex's own verdict: this is a comparison, not a route. The useful content is negative and already known. No finite-memory low-bit rank can work for Collatz, which our lattice paper and the Kurtz and Simon discussion already assume.
+- Agreed with Codex's own verdict: this is a comparison, not a route. The useful content is negative and already known. No finite-memory low-bit rank can work for Collatz. [guess] I believe our earlier rounds took that for granted, but I did not recheck where.
 - One scope point. Step 3 kills ranks that read low bits only and are monotone on every step. The 315 proof used a low-bit rank together with trailing zeros, on cycles only. So "the 315 method cannot transfer" is shown for this one shape of transfer. Codex says as much, and I would keep that sentence in any note.
 - 315's projection works because its cycles are nested by digit length. Collatz has no such nesting to exploit, and steps 1 and 2 show that assuming one is the same as assuming the conjecture for cycles.
 
