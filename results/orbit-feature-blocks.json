@@ -1,0 +1,2433 @@
+{
+  "seeds": [
+    10017,
+    10018,
+    10019,
+    10020,
+    10021,
+    10022
+  ],
+  "scores": {
+    "original": {
+      "GO/raw": [
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9786990000000273,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.7555555555555556,
+          "saved_cpu": 0.955106000000022,
+          "fixes": [],
+          "regressions": []
+        }
+      ],
+      "logistic/raw": [
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        }
+      ],
+      "GO/G": [
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.8222222222222223,
+          "saved_cpu": 0.9863990000000271,
+          "fixes": [],
+          "regressions": [
+            14253,
+            25797
+          ]
+        },
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.7555555555555556,
+          "saved_cpu": 0.9751530000000272,
+          "fixes": [],
+          "regressions": [
+            14246,
+            14253,
+            25797
+          ]
+        },
+        {
+          "first_hits": 23,
+          "family_accuracy": 0.7333333333333334,
+          "saved_cpu": 0.9732970000000236,
+          "fixes": [],
+          "regressions": [
+            9486,
+            14246,
+            14253,
+            25797
+          ]
+        },
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9845430000000235,
+          "fixes": [],
+          "regressions": [
+            9486,
+            14253,
+            25797
+          ]
+        },
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.8222222222222223,
+          "saved_cpu": 0.9863990000000271,
+          "fixes": [
+            14246
+          ],
+          "regressions": [
+            14253,
+            25797
+          ]
+        },
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9854910000000316,
+          "fixes": [
+            1674,
+            14036,
+            14246,
+            39633
+          ],
+          "regressions": [
+            9486,
+            14253,
+            25797
+          ]
+        }
+      ],
+      "logistic/G": [
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9804600000000292,
+          "fixes": [],
+          "regressions": [
+            44252
+          ]
+        }
+      ],
+      "GO/O": [
+        {
+          "first_hits": 16,
+          "family_accuracy": 0.5888888888888889,
+          "saved_cpu": 0.8560560000000308,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            2049,
+            5817,
+            9825,
+            10011,
+            12798,
+            14036,
+            14246,
+            24495,
+            28941,
+            33672,
+            44475
+          ]
+        },
+        {
+          "first_hits": 18,
+          "family_accuracy": 0.6333333333333334,
+          "saved_cpu": 0.883450000000046,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            2049,
+            5817,
+            9825,
+            10011,
+            12798,
+            14036,
+            14246,
+            28941,
+            33672,
+            44481
+          ]
+        },
+        {
+          "first_hits": 17,
+          "family_accuracy": 0.6,
+          "saved_cpu": 0.8717930000000464,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            2049,
+            5817,
+            9825,
+            10011,
+            12798,
+            14036,
+            14246,
+            28941,
+            33672,
+            44475,
+            44481
+          ]
+        },
+        {
+          "first_hits": 18,
+          "family_accuracy": 0.6222222222222223,
+          "saved_cpu": 0.8716400000000313,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            2049,
+            9825,
+            12798,
+            14036,
+            14246,
+            24495,
+            33672,
+            44475,
+            44481
+          ]
+        },
+        {
+          "first_hits": 15,
+          "family_accuracy": 0.5555555555555556,
+          "saved_cpu": 0.8450320000000389,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            2049,
+            5817,
+            9825,
+            10011,
+            12798,
+            14036,
+            24495,
+            28941,
+            33672,
+            44475,
+            44481
+          ]
+        },
+        {
+          "first_hits": 16,
+          "family_accuracy": 0.5888888888888889,
+          "saved_cpu": 0.8475060000000312,
+          "fixes": [
+            1674,
+            39633
+          ],
+          "regressions": [
+            2049,
+            5817,
+            9825,
+            10011,
+            12798,
+            24495,
+            24945,
+            28941,
+            33672,
+            44475
+          ]
+        }
+      ],
+      "logistic/O": [
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.8333333333333333,
+          "saved_cpu": 0.9565360000000318,
+          "fixes": [
+            21164,
+            39633
+          ],
+          "regressions": [
+            5817,
+            9825,
+            14246,
+            28941,
+            33672
+          ]
+        }
+      ],
+      "GO/O+cone_delta": [
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.7555555555555556,
+          "saved_cpu": 0.955106000000022,
+          "fixes": [],
+          "regressions": [
+            1674,
+            14036,
+            14246
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8444444444444444,
+          "saved_cpu": 0.9662500000000307,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            14246
+          ]
+        },
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.7555555555555556,
+          "saved_cpu": 0.9519380000000197,
+          "fixes": [],
+          "regressions": [
+            1674,
+            14246,
+            24495
+          ]
+        },
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.7555555555555556,
+          "saved_cpu": 0.955106000000022,
+          "fixes": [],
+          "regressions": [
+            1674,
+            14036,
+            14246
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8444444444444444,
+          "saved_cpu": 0.9662500000000307,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674
+          ]
+        },
+        {
+          "first_hits": 23,
+          "family_accuracy": 0.7333333333333333,
+          "saved_cpu": 0.9417420000000192,
+          "fixes": [],
+          "regressions": [
+            24495
+          ]
+        }
+      ],
+      "logistic/O+cone_delta": [
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.7777777777777778,
+          "saved_cpu": 0.9653020000000225,
+          "fixes": [],
+          "regressions": [
+            1674,
+            14246
+          ]
+        }
+      ],
+      "GO/minus-cone_delta": [
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8444444444444444,
+          "saved_cpu": 0.9765480000000224,
+          "fixes": [],
+          "regressions": [
+            1674
+          ]
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9796470000000355,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            14246
+          ]
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [
+            14246
+          ],
+          "regressions": []
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [
+            1674,
+            14036,
+            14246
+          ],
+          "regressions": []
+        }
+      ],
+      "logistic/minus-cone_delta": [
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        }
+      ],
+      "GO/O+first_flush_flips": [
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9786990000000273,
+          "fixes": [],
+          "regressions": [
+            14246
+          ]
+        },
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.7777777777777778,
+          "saved_cpu": 0.9685030000000268,
+          "fixes": [],
+          "regressions": [
+            14036,
+            14246
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9786990000000273,
+          "fixes": [],
+          "regressions": [
+            14246
+          ]
+        },
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.7777777777777778,
+          "saved_cpu": 0.9685030000000268,
+          "fixes": [],
+          "regressions": [
+            14036,
+            14246
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9786990000000273,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.7777777777777778,
+          "saved_cpu": 0.976789000000025,
+          "fixes": [
+            1674,
+            14036
+          ],
+          "regressions": [
+            33672
+          ]
+        }
+      ],
+      "logistic/O+first_flush_flips": [
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9796470000000355,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            14246
+          ]
+        }
+      ],
+      "GO/minus-first_flush_flips": [
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8444444444444444,
+          "saved_cpu": 0.9765480000000224,
+          "fixes": [],
+          "regressions": [
+            1674
+          ]
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8444444444444444,
+          "saved_cpu": 0.9765480000000224,
+          "fixes": [],
+          "regressions": [
+            1674
+          ]
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [
+            14246
+          ],
+          "regressions": []
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8444444444444444,
+          "saved_cpu": 0.9797490000000266,
+          "fixes": [
+            1674,
+            14246
+          ],
+          "regressions": []
+        }
+      ],
+      "logistic/minus-first_flush_flips": [
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        }
+      ],
+      "GO/O+new_top_flips": [
+        {
+          "first_hits": 21,
+          "family_accuracy": 0.688888888888889,
+          "saved_cpu": 0.896511000000018,
+          "fixes": [],
+          "regressions": [
+            1674,
+            12798,
+            14036,
+            14246,
+            24495,
+            28941
+          ]
+        },
+        {
+          "first_hits": 22,
+          "family_accuracy": 0.7111111111111111,
+          "saved_cpu": 0.8972650000000257,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            12798,
+            14246,
+            24495,
+            28941,
+            33147
+          ]
+        },
+        {
+          "first_hits": 21,
+          "family_accuracy": 0.688888888888889,
+          "saved_cpu": 0.9047970000000163,
+          "fixes": [],
+          "regressions": [
+            1674,
+            12798,
+            14246,
+            24495,
+            28941,
+            33672
+          ]
+        },
+        {
+          "first_hits": 20,
+          "family_accuracy": 0.6666666666666667,
+          "saved_cpu": 0.8745640000000137,
+          "fixes": [],
+          "regressions": [
+            1674,
+            12798,
+            14036,
+            14246,
+            24495,
+            24945,
+            28941
+          ]
+        },
+        {
+          "first_hits": 21,
+          "family_accuracy": 0.7333333333333334,
+          "saved_cpu": 0.8755120000000218,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            12798,
+            14036,
+            24495,
+            24945,
+            28941
+          ]
+        },
+        {
+          "first_hits": 21,
+          "family_accuracy": 0.6777777777777777,
+          "saved_cpu": 0.9281750000000173,
+          "fixes": [],
+          "regressions": [
+            24495,
+            33672,
+            44475
+          ]
+        }
+      ],
+      "logistic/O+new_top_flips": [
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9380940000000209,
+          "fixes": [
+            21164
+          ],
+          "regressions": [
+            12798,
+            14036,
+            14246,
+            28941
+          ]
+        }
+      ],
+      "GO/minus-new_top_flips": [
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8444444444444444,
+          "saved_cpu": 0.9797490000000266,
+          "fixes": [],
+          "regressions": [
+            14036
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8444444444444444,
+          "saved_cpu": 0.9765480000000224,
+          "fixes": [],
+          "regressions": [
+            1674
+          ]
+        },
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.7777777777777778,
+          "saved_cpu": 0.9685030000000268,
+          "fixes": [],
+          "regressions": [
+            14036,
+            14246
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9786990000000273,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8444444444444444,
+          "saved_cpu": 0.9797490000000266,
+          "fixes": [
+            1674,
+            14246
+          ],
+          "regressions": []
+        }
+      ],
+      "logistic/minus-new_top_flips": [
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8444444444444444,
+          "saved_cpu": 0.9765480000000224,
+          "fixes": [],
+          "regressions": [
+            1674
+          ]
+        }
+      ],
+      "GO/O+old_top_flips": [
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8333333333333334,
+          "saved_cpu": 0.9776730000000278,
+          "fixes": [],
+          "regressions": [
+            2049
+          ]
+        },
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.8,
+          "saved_cpu": 0.9840320000000311,
+          "fixes": [],
+          "regressions": [
+            5817,
+            10011,
+            33672
+          ]
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [
+            14246
+          ],
+          "regressions": []
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8444444444444444,
+          "saved_cpu": 0.9880350000000249,
+          "fixes": [
+            1674,
+            14036,
+            14246
+          ],
+          "regressions": [
+            33672
+          ]
+        }
+      ],
+      "logistic/O+old_top_flips": [
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        }
+      ],
+      "GO/minus-old_top_flips": [
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.8222222222222222,
+          "saved_cpu": 0.9560540000000302,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            14036,
+            14246
+          ]
+        },
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.8222222222222222,
+          "saved_cpu": 0.9560540000000302,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            14036,
+            14246
+          ]
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9796470000000355,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            14246
+          ]
+        },
+        {
+          "first_hits": 23,
+          "family_accuracy": 0.7333333333333333,
+          "saved_cpu": 0.9417420000000192,
+          "fixes": [],
+          "regressions": [
+            1674,
+            14036,
+            14246,
+            24495
+          ]
+        },
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.7555555555555556,
+          "saved_cpu": 0.9633940000000223,
+          "fixes": [],
+          "regressions": [
+            1674,
+            14253
+          ]
+        },
+        {
+          "first_hits": 23,
+          "family_accuracy": 0.7333333333333333,
+          "saved_cpu": 0.9417420000000192,
+          "fixes": [],
+          "regressions": [
+            24495
+          ]
+        }
+      ],
+      "logistic/minus-old_top_flips": [
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9786990000000273,
+          "fixes": [],
+          "regressions": [
+            14246
+          ]
+        }
+      ],
+      "GO/O+state_changes": [
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9426900000000273,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            14036,
+            14246,
+            24495
+          ]
+        },
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9426900000000273,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            14036,
+            14246,
+            24495
+          ]
+        },
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9426900000000273,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            14036,
+            14246,
+            24495
+          ]
+        },
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9426900000000273,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            14036,
+            14246,
+            24495
+          ]
+        },
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9426900000000273,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            14036,
+            24495
+          ]
+        },
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9426900000000273,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            24495
+          ]
+        }
+      ],
+      "logistic/O+state_changes": [
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9796470000000355,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            14246
+          ]
+        }
+      ],
+      "GO/minus-state_changes": [
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8444444444444444,
+          "saved_cpu": 0.9797490000000266,
+          "fixes": [],
+          "regressions": [
+            14036
+          ]
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [
+            14246
+          ],
+          "regressions": []
+        },
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.8222222222222223,
+          "saved_cpu": 0.9663520000000219,
+          "fixes": [
+            14246
+          ],
+          "regressions": []
+        }
+      ],
+      "logistic/minus-state_changes": [
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        }
+      ],
+      "GO/O+state_delta": [
+        {
+          "first_hits": 16,
+          "family_accuracy": 0.5777777777777777,
+          "saved_cpu": 0.8583960000000417,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            2049,
+            5817,
+            9825,
+            10011,
+            12798,
+            14036,
+            14246,
+            28941,
+            33672,
+            44475,
+            44481
+          ]
+        },
+        {
+          "first_hits": 14,
+          "family_accuracy": 0.5333333333333333,
+          "saved_cpu": 0.8230850000000345,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            2049,
+            5817,
+            9825,
+            10011,
+            12798,
+            14036,
+            14246,
+            24495,
+            24945,
+            28941,
+            33672,
+            44475,
+            44481
+          ]
+        },
+        {
+          "first_hits": 14,
+          "family_accuracy": 0.5333333333333333,
+          "saved_cpu": 0.8230850000000345,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            2049,
+            5817,
+            9825,
+            10011,
+            12798,
+            14036,
+            14246,
+            24495,
+            24945,
+            28941,
+            33672,
+            44475,
+            44481
+          ]
+        },
+        {
+          "first_hits": 21,
+          "family_accuracy": 0.7111111111111111,
+          "saved_cpu": 0.88689400000003,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            2049,
+            12798,
+            14036,
+            14246,
+            28941,
+            44475
+          ]
+        },
+        {
+          "first_hits": 16,
+          "family_accuracy": 0.6,
+          "saved_cpu": 0.8456700000000268,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            2049,
+            5817,
+            10011,
+            12798,
+            14036,
+            24495,
+            24945,
+            28941,
+            33672,
+            44475
+          ]
+        },
+        {
+          "first_hits": 18,
+          "family_accuracy": 0.6333333333333334,
+          "saved_cpu": 0.851476000000023,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            2049,
+            9825,
+            12798,
+            24945,
+            28941,
+            33672,
+            44475
+          ]
+        }
+      ],
+      "logistic/O+state_delta": [
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.8333333333333333,
+          "saved_cpu": 0.9565360000000318,
+          "fixes": [
+            21164,
+            39633
+          ],
+          "regressions": [
+            5817,
+            9825,
+            14246,
+            28941,
+            33672
+          ]
+        }
+      ],
+      "GO/minus-state_delta": [
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9786990000000273,
+          "fixes": [],
+          "regressions": [
+            14246
+          ]
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9786990000000273,
+          "fixes": [],
+          "regressions": [
+            14246
+          ]
+        },
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.7777777777777778,
+          "saved_cpu": 0.9685030000000268,
+          "fixes": [],
+          "regressions": [
+            14036,
+            14246
+          ]
+        },
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.7777777777777778,
+          "saved_cpu": 0.976791000000027,
+          "fixes": [],
+          "regressions": [
+            14253
+          ]
+        },
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.7777777777777778,
+          "saved_cpu": 0.9685030000000268,
+          "fixes": [
+            1674
+          ],
+          "regressions": []
+        }
+      ],
+      "logistic/minus-state_delta": [
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        }
+      ],
+      "GO/old_top_only": [
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9580490000000381,
+          "fixes": [],
+          "regressions": [
+            42600
+          ]
+        },
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.7333333333333333,
+          "saved_cpu": 0.9476590000000371,
+          "fixes": [],
+          "regressions": [
+            33147,
+            42600
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9580490000000381,
+          "fixes": [],
+          "regressions": [
+            42600
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9580490000000381,
+          "fixes": [],
+          "regressions": [
+            42600
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9580490000000381,
+          "fixes": [
+            14246
+          ],
+          "regressions": [
+            42600
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9580490000000381,
+          "fixes": [
+            1674,
+            14036,
+            14246
+          ],
+          "regressions": [
+            42600
+          ]
+        }
+      ],
+      "logistic/old_top_only": [
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        }
+      ],
+      "GO/O+old_top_n3": [
+        {
+          "first_hits": 21,
+          "family_accuracy": 0.7333333333333334,
+          "saved_cpu": 0.9183070000000377,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            5817,
+            10011,
+            12798,
+            14036,
+            14246,
+            28941,
+            33672
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8333333333333334,
+          "saved_cpu": 0.9789210000000352,
+          "fixes": [],
+          "regressions": [
+            44481
+          ]
+        },
+        {
+          "first_hits": 22,
+          "family_accuracy": 0.7777777777777778,
+          "saved_cpu": 0.9508550000000398,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            2049,
+            5817,
+            10011,
+            14036,
+            33672,
+            44475
+          ]
+        },
+        {
+          "first_hits": 21,
+          "family_accuracy": 0.7777777777777778,
+          "saved_cpu": 0.9076060000000332,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            5817,
+            10011,
+            12798,
+            14036,
+            24945,
+            28941,
+            33672
+          ]
+        },
+        {
+          "first_hits": 22,
+          "family_accuracy": 0.7333333333333334,
+          "saved_cpu": 0.9601030000000321,
+          "fixes": [
+            14246
+          ],
+          "regressions": [
+            2049,
+            5817,
+            10011,
+            33672,
+            44475
+          ]
+        },
+        {
+          "first_hits": 21,
+          "family_accuracy": 0.7111111111111111,
+          "saved_cpu": 0.9271490000000178,
+          "fixes": [
+            14246
+          ],
+          "regressions": [
+            2049,
+            24495,
+            33672,
+            44475
+          ]
+        }
+      ],
+      "logistic/O+old_top_n3": [
+        {
+          "first_hits": 28,
+          "family_accuracy": 0.9333333333333333,
+          "saved_cpu": 0.9944690000000307,
+          "fixes": [
+            21164,
+            39633
+          ],
+          "regressions": [
+            14246
+          ]
+        }
+      ],
+      "GO/O+old_top_n4": [
+        {
+          "first_hits": 23,
+          "family_accuracy": 0.7777777777777778,
+          "saved_cpu": 0.9326080000000232,
+          "fixes": [],
+          "regressions": [
+            12798,
+            14036,
+            28941,
+            33672
+          ]
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 23,
+          "family_accuracy": 0.7555555555555555,
+          "saved_cpu": 0.9539100000000253,
+          "fixes": [],
+          "regressions": [
+            2049,
+            14036,
+            33672,
+            44475
+          ]
+        },
+        {
+          "first_hits": 22,
+          "family_accuracy": 0.8,
+          "saved_cpu": 0.9295530000000376,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            5817,
+            10011,
+            12798,
+            14036,
+            28941,
+            33672
+          ]
+        },
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.7777777777777778,
+          "saved_cpu": 0.9641060000000259,
+          "fixes": [
+            14246
+          ],
+          "regressions": [
+            2049,
+            33672,
+            44475
+          ]
+        },
+        {
+          "first_hits": 23,
+          "family_accuracy": 0.7555555555555555,
+          "saved_cpu": 0.9539100000000253,
+          "fixes": [
+            1674,
+            14246
+          ],
+          "regressions": [
+            2049,
+            33672,
+            44475
+          ]
+        }
+      ],
+      "logistic/O+old_top_n4": [
+        {
+          "first_hits": 28,
+          "family_accuracy": 0.9333333333333333,
+          "saved_cpu": 1.0047670000000224,
+          "fixes": [
+            21164
+          ],
+          "regressions": []
+        }
+      ],
+      "GO/O+old_top_n5": [
+        {
+          "first_hits": 21,
+          "family_accuracy": 0.688888888888889,
+          "saved_cpu": 0.899415000000019,
+          "fixes": [],
+          "regressions": [
+            12798,
+            14036,
+            14246,
+            24945,
+            28941,
+            33672
+          ]
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 21,
+          "family_accuracy": 0.7111111111111111,
+          "saved_cpu": 0.9396090000000399,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            2049,
+            5817,
+            10011,
+            14036,
+            14246,
+            33672,
+            44475
+          ]
+        },
+        {
+          "first_hits": 22,
+          "family_accuracy": 0.8,
+          "saved_cpu": 0.9295530000000376,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            5817,
+            10011,
+            12798,
+            14036,
+            28941,
+            33672
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8444444444444444,
+          "saved_cpu": 0.9880350000000249,
+          "fixes": [
+            14246
+          ],
+          "regressions": [
+            33672
+          ]
+        },
+        {
+          "first_hits": 23,
+          "family_accuracy": 0.7555555555555555,
+          "saved_cpu": 0.9539100000000253,
+          "fixes": [
+            1674,
+            14246
+          ],
+          "regressions": [
+            2049,
+            33672,
+            44475
+          ]
+        }
+      ],
+      "logistic/O+old_top_n5": [
+        {
+          "first_hits": 28,
+          "family_accuracy": 0.9333333333333333,
+          "saved_cpu": 1.0047670000000224,
+          "fixes": [
+            21164
+          ],
+          "regressions": []
+        }
+      ],
+      "GO/O+old_top_n6": [
+        {
+          "first_hits": 21,
+          "family_accuracy": 0.688888888888889,
+          "saved_cpu": 0.899415000000019,
+          "fixes": [],
+          "regressions": [
+            12798,
+            14036,
+            14246,
+            24945,
+            28941,
+            33672
+          ]
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 23,
+          "family_accuracy": 0.7555555555555555,
+          "saved_cpu": 0.9436120000000336,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            2049,
+            14036,
+            14246,
+            33672,
+            44475
+          ]
+        },
+        {
+          "first_hits": 22,
+          "family_accuracy": 0.8,
+          "saved_cpu": 0.9295530000000376,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            5817,
+            10011,
+            12798,
+            14036,
+            28941,
+            33672
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8444444444444444,
+          "saved_cpu": 0.9880350000000249,
+          "fixes": [
+            14246
+          ],
+          "regressions": [
+            33672
+          ]
+        },
+        {
+          "first_hits": 23,
+          "family_accuracy": 0.7555555555555555,
+          "saved_cpu": 0.9539100000000253,
+          "fixes": [
+            1674,
+            14246
+          ],
+          "regressions": [
+            2049,
+            33672,
+            44475
+          ]
+        }
+      ],
+      "logistic/O+old_top_n6": [
+        {
+          "first_hits": 28,
+          "family_accuracy": 0.9333333333333333,
+          "saved_cpu": 1.0047670000000224,
+          "fixes": [
+            21164
+          ],
+          "regressions": []
+        }
+      ],
+      "GO/O+old_top_n7": [
+        {
+          "first_hits": 23,
+          "family_accuracy": 0.7777777777777778,
+          "saved_cpu": 0.9326080000000232,
+          "fixes": [],
+          "regressions": [
+            12798,
+            14036,
+            28941,
+            33672
+          ]
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 20,
+          "family_accuracy": 0.688888888888889,
+          "saved_cpu": 0.9169830000000374,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            2049,
+            5817,
+            10011,
+            12798,
+            14036,
+            14246,
+            33672,
+            44475
+          ]
+        },
+        {
+          "first_hits": 20,
+          "family_accuracy": 0.7111111111111111,
+          "saved_cpu": 0.906658000000025,
+          "fixes": [],
+          "regressions": [
+            5817,
+            10011,
+            12798,
+            14036,
+            24945,
+            28941,
+            33672
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8444444444444444,
+          "saved_cpu": 0.9880350000000249,
+          "fixes": [
+            14246
+          ],
+          "regressions": [
+            33672
+          ]
+        },
+        {
+          "first_hits": 23,
+          "family_accuracy": 0.7555555555555555,
+          "saved_cpu": 0.9539100000000253,
+          "fixes": [
+            1674,
+            14246
+          ],
+          "regressions": [
+            2049,
+            33672,
+            44475
+          ]
+        }
+      ],
+      "logistic/O+old_top_n7": [
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        }
+      ],
+      "GO/O+old_top_mean": [
+        {
+          "first_hits": 21,
+          "family_accuracy": 0.688888888888889,
+          "saved_cpu": 0.899415000000019,
+          "fixes": [],
+          "regressions": [
+            12798,
+            14036,
+            14246,
+            24945,
+            28941,
+            33672
+          ]
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 20,
+          "family_accuracy": 0.688888888888889,
+          "saved_cpu": 0.9169830000000374,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            2049,
+            5817,
+            10011,
+            12798,
+            14036,
+            14246,
+            33672,
+            44475
+          ]
+        },
+        {
+          "first_hits": 22,
+          "family_accuracy": 0.8,
+          "saved_cpu": 0.9295530000000376,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            5817,
+            10011,
+            12798,
+            14036,
+            28941,
+            33672
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8444444444444444,
+          "saved_cpu": 0.9880350000000249,
+          "fixes": [
+            14246
+          ],
+          "regressions": [
+            33672
+          ]
+        },
+        {
+          "first_hits": 23,
+          "family_accuracy": 0.7555555555555555,
+          "saved_cpu": 0.9539100000000253,
+          "fixes": [
+            1674,
+            14246
+          ],
+          "regressions": [
+            2049,
+            33672,
+            44475
+          ]
+        }
+      ],
+      "logistic/O+old_top_mean": [
+        {
+          "first_hits": 28,
+          "family_accuracy": 0.9333333333333333,
+          "saved_cpu": 1.0047670000000224,
+          "fixes": [
+            21164
+          ],
+          "regressions": []
+        }
+      ],
+      "GO/O+old_top_slope": [
+        {
+          "first_hits": 19,
+          "family_accuracy": 0.6777777777777778,
+          "saved_cpu": 0.8613300000000201,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            2049,
+            12798,
+            14036,
+            14246,
+            24495,
+            24945,
+            28941,
+            33672
+          ]
+        },
+        {
+          "first_hits": 20,
+          "family_accuracy": 0.6777777777777778,
+          "saved_cpu": 0.9059230000000333,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            2049,
+            9825,
+            14036,
+            14246,
+            24495,
+            33672,
+            44481
+          ]
+        },
+        {
+          "first_hits": 21,
+          "family_accuracy": 0.7111111111111111,
+          "saved_cpu": 0.8983810000000325,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            2049,
+            12798,
+            14036,
+            14246,
+            28941,
+            33672,
+            44475
+          ]
+        },
+        {
+          "first_hits": 17,
+          "family_accuracy": 0.6666666666666666,
+          "saved_cpu": 0.8570120000000259,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            2049,
+            5817,
+            9825,
+            10011,
+            12798,
+            14036,
+            24495,
+            24945,
+            28941,
+            33672
+          ]
+        },
+        {
+          "first_hits": 19,
+          "family_accuracy": 0.6666666666666667,
+          "saved_cpu": 0.9004180000000304,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            2049,
+            5817,
+            10011,
+            12798,
+            24495,
+            33672,
+            44475
+          ]
+        },
+        {
+          "first_hits": 19,
+          "family_accuracy": 0.6666666666666667,
+          "saved_cpu": 0.8820140000000158,
+          "fixes": [
+            14246
+          ],
+          "regressions": [
+            2049,
+            9825,
+            12798,
+            24495,
+            28941,
+            33672
+          ]
+        }
+      ],
+      "logistic/O+old_top_slope": [
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8777777777777779,
+          "saved_cpu": 0.980998000000028,
+          "fixes": [
+            21164,
+            39633
+          ],
+          "regressions": [
+            9825,
+            14246,
+            33672
+          ]
+        }
+      ],
+      "GO/O+all_means": [
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9786990000000273,
+          "fixes": [],
+          "regressions": [
+            14246
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8444444444444444,
+          "saved_cpu": 0.9880350000000249,
+          "fixes": [],
+          "regressions": [
+            33672
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9786990000000273,
+          "fixes": [],
+          "regressions": [
+            14246
+          ]
+        },
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.7777777777777778,
+          "saved_cpu": 0.9653020000000225,
+          "fixes": [],
+          "regressions": [
+            1674,
+            14246
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9786990000000273,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 23,
+          "family_accuracy": 0.7333333333333333,
+          "saved_cpu": 0.9417420000000192,
+          "fixes": [],
+          "regressions": [
+            24495
+          ]
+        }
+      ],
+      "logistic/O+all_means": [
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9786990000000273,
+          "fixes": [],
+          "regressions": [
+            14246
+          ]
+        }
+      ],
+      "GO/O+width7": [
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.7777777777777778,
+          "saved_cpu": 0.9685030000000268,
+          "fixes": [],
+          "regressions": [
+            14036,
+            14246
+          ]
+        },
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.7777777777777778,
+          "saved_cpu": 0.9685030000000268,
+          "fixes": [],
+          "regressions": [
+            14036,
+            14246
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9786990000000273,
+          "fixes": [],
+          "regressions": [
+            14246
+          ]
+        },
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.7777777777777778,
+          "saved_cpu": 0.9685030000000268,
+          "fixes": [],
+          "regressions": [
+            14036,
+            14246
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9786990000000273,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.7777777777777778,
+          "saved_cpu": 0.9685030000000268,
+          "fixes": [
+            1674
+          ],
+          "regressions": []
+        }
+      ],
+      "logistic/O+width7": [
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9786990000000273,
+          "fixes": [],
+          "regressions": [
+            14246
+          ]
+        }
+      ],
+      "GO/unique-orders": [
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9786990000000273,
+          "fixes": [],
+          "regressions": [
+            14246
+          ]
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9786990000000273,
+          "fixes": [],
+          "regressions": [
+            14246
+          ]
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.7999999999999999,
+          "saved_cpu": 0.9786990000000273,
+          "fixes": [],
+          "regressions": []
+        },
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [
+            1674,
+            14036,
+            14246
+          ],
+          "regressions": []
+        }
+      ],
+      "logistic/unique-orders": [
+        {
+          "first_hits": 27,
+          "family_accuracy": 0.8666666666666666,
+          "saved_cpu": 0.9899450000000272,
+          "fixes": [],
+          "regressions": []
+        }
+      ],
+      "GO/rank-pruned": [
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.8222222222222222,
+          "saved_cpu": 0.9560540000000302,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            14036,
+            14246
+          ]
+        },
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.8222222222222222,
+          "saved_cpu": 0.9643420000000305,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            1674,
+            14246,
+            14253
+          ]
+        },
+        {
+          "first_hits": 25,
+          "family_accuracy": 0.8222222222222222,
+          "saved_cpu": 0.9675430000000347,
+          "fixes": [
+            39633
+          ],
+          "regressions": [
+            14036,
+            14246,
+            14253
+          ]
+        },
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.7555555555555556,
+          "saved_cpu": 0.955106000000022,
+          "fixes": [],
+          "regressions": [
+            1674,
+            14036,
+            14246
+          ]
+        },
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.7555555555555556,
+          "saved_cpu": 0.9633940000000223,
+          "fixes": [],
+          "regressions": [
+            1674,
+            14253
+          ]
+        },
+        {
+          "first_hits": 24,
+          "family_accuracy": 0.7555555555555556,
+          "saved_cpu": 0.955106000000022,
+          "fixes": [],
+          "regressions": []
+        }
+      ],
+      "logistic/rank-pruned": [
+        {
+          "first_hits": 26,
+          "family_accuracy": 0.8444444444444444,
+          "saved_cpu": 0.9765480000000224,
+          "fixes": [],
+          "regressions": [
+            1674
+          ]
+        }
+      ]
+    }
+  },
+  "feature_counts": {
+    "original": [
+      {
+        "raw": 38,
+        "G": 30,
+        "O": 8,
+        "O+cone_delta": 13,
+        "minus-cone_delta": 33,
+        "O+first_flush_flips": 13,
+        "minus-first_flush_flips": 33,
+        "O+new_top_flips": 13,
+        "minus-new_top_flips": 33,
+        "O+old_top_flips": 13,
+        "minus-old_top_flips": 33,
+        "O+state_changes": 13,
+        "minus-state_changes": 33,
+        "O+state_delta": 13,
+        "minus-state_delta": 33,
+        "old_top_only": 5,
+        "O+old_top_n3": 9,
+        "O+old_top_n4": 9,
+        "O+old_top_n5": 9,
+        "O+old_top_n6": 9,
+        "O+old_top_n7": 9,
+        "O+old_top_mean": 9,
+        "O+old_top_slope": 9,
+        "O+all_means": 14,
+        "O+width7": 14,
+        "unique-orders": 29,
+        "rank-pruned": 19
+      },
+      {
+        "raw": 38,
+        "G": 30,
+        "O": 8,
+        "O+cone_delta": 13,
+        "minus-cone_delta": 33,
+        "O+first_flush_flips": 13,
+        "minus-first_flush_flips": 33,
+        "O+new_top_flips": 13,
+        "minus-new_top_flips": 33,
+        "O+old_top_flips": 13,
+        "minus-old_top_flips": 33,
+        "O+state_changes": 13,
+        "minus-state_changes": 33,
+        "O+state_delta": 13,
+        "minus-state_delta": 33,
+        "old_top_only": 5,
+        "O+old_top_n3": 9,
+        "O+old_top_n4": 9,
+        "O+old_top_n5": 9,
+        "O+old_top_n6": 9,
+        "O+old_top_n7": 9,
+        "O+old_top_mean": 9,
+        "O+old_top_slope": 9,
+        "O+all_means": 14,
+        "O+width7": 14,
+        "unique-orders": 29,
+        "rank-pruned": 19
+      },
+      {
+        "raw": 38,
+        "G": 30,
+        "O": 8,
+        "O+cone_delta": 13,
+        "minus-cone_delta": 33,
+        "O+first_flush_flips": 13,
+        "minus-first_flush_flips": 33,
+        "O+new_top_flips": 13,
+        "minus-new_top_flips": 33,
+        "O+old_top_flips": 13,
+        "minus-old_top_flips": 33,
+        "O+state_changes": 13,
+        "minus-state_changes": 33,
+        "O+state_delta": 13,
+        "minus-state_delta": 33,
+        "old_top_only": 5,
+        "O+old_top_n3": 9,
+        "O+old_top_n4": 9,
+        "O+old_top_n5": 9,
+        "O+old_top_n6": 9,
+        "O+old_top_n7": 9,
+        "O+old_top_mean": 9,
+        "O+old_top_slope": 9,
+        "O+all_means": 14,
+        "O+width7": 14,
+        "unique-orders": 29,
+        "rank-pruned": 19
+      },
+      {
+        "raw": 38,
+        "G": 30,
+        "O": 8,
+        "O+cone_delta": 13,
+        "minus-cone_delta": 33,
+        "O+first_flush_flips": 13,
+        "minus-first_flush_flips": 33,
+        "O+new_top_flips": 13,
+        "minus-new_top_flips": 33,
+        "O+old_top_flips": 13,
+        "minus-old_top_flips": 33,
+        "O+state_changes": 13,
+        "minus-state_changes": 33,
+        "O+state_delta": 13,
+        "minus-state_delta": 33,
+        "old_top_only": 5,
+        "O+old_top_n3": 9,
+        "O+old_top_n4": 9,
+        "O+old_top_n5": 9,
+        "O+old_top_n6": 9,
+        "O+old_top_n7": 9,
+        "O+old_top_mean": 9,
+        "O+old_top_slope": 9,
+        "O+all_means": 14,
+        "O+width7": 14,
+        "unique-orders": 29,
+        "rank-pruned": 19
+      },
+      {
+        "raw": 38,
+        "G": 30,
+        "O": 8,
+        "O+cone_delta": 13,
+        "minus-cone_delta": 33,
+        "O+first_flush_flips": 13,
+        "minus-first_flush_flips": 33,
+        "O+new_top_flips": 13,
+        "minus-new_top_flips": 33,
+        "O+old_top_flips": 13,
+        "minus-old_top_flips": 33,
+        "O+state_changes": 13,
+        "minus-state_changes": 33,
+        "O+state_delta": 13,
+        "minus-state_delta": 33,
+        "old_top_only": 5,
+        "O+old_top_n3": 9,
+        "O+old_top_n4": 9,
+        "O+old_top_n5": 9,
+        "O+old_top_n6": 9,
+        "O+old_top_n7": 9,
+        "O+old_top_mean": 9,
+        "O+old_top_slope": 9,
+        "O+all_means": 14,
+        "O+width7": 14,
+        "unique-orders": 29,
+        "rank-pruned": 19
+      }
+    ]
+  }
+}
