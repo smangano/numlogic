@@ -10346,4 +10346,4 @@ PY
 
 **Limits**
 
-- LP bounds were prices in [1, 50] and charges in [−200, 200], with inputs below 2¹⁰. Infeasibility under those bounds is infeasibility in general, because the constraints are homogeneous and scale. Feasible rows are checked only below 2¹⁴, not proved.
+- LP bounds were prices in [1, 50] and charges in [−200, 200], with inputs below 2¹⁰. So the infeasible rows exclude price ratios up to 50 and charges up to 200 times the smaller price. Codex's cancellation witnesses, which I did not replay, are what cover all ratios. Feasible rows are checked only below 2¹⁴, not proved.
