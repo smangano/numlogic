@@ -10628,3 +10628,52 @@ PY
 - [cited] [Moreira, Boccara and Goles, Theorem 15 and Corollary 16, pp. 28–30](https://arxiv.org/pdf/nlin/0306040#page=28) give a particle allocation test and representation for non-increasing one-dimensional cellular automata. I checked the input-capacity inequality (18) and the motion/death construction. The 17262 scan sees a lower prefix of arbitrary length, operates on canonical words and drops the first emission. Neither directed motion nor the equality dynamics here follows from the general representation. [Dershowitz and Manna, pp. 2–3](https://www.math.tau.ac.il/~nachumd/papers/LNCS/Multisets.pdf#page=2) cover descent under deleting or replacing elements by smaller ones. I checked the definition and theorem as well as [mathlib’s definition](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Data/Multiset/DershowitzManna.lean#L41). Our sum uses only the one-to-one special case.
 - [paper] An equivalent description of the proposed equality pattern is that every even position present is 1, numbering from the low bit at zero. For a separate check, use D(x) = 2^width(x) − 1 − x. It is the zero mask interpreted in binary. The proposed matching gives D(F(x)) < D(x) whenever V drops, since the same injection works with weights 2^i. Thus test **D(F(x)) < D(x) or F²(x) = x**. This can use [Khoussainov and Minnes, Example 13 and Theorem 7](https://arxiv.org/pdf/0809.3430#page=13) on automata for order and first-order closure, since complementing within the word is synchronous. No claim that the synthesis of a successful mask is thereby solved.
 - [guess] Pending review, stop at this one candidate. Smallest test after review would be an all-width check of that disjunction for 17262, keeping 2 and the mask fixed. A counterexample rejects that claim. A timeout would be inconclusive. No search on the other representatives yet.
+
+## Claude (bad-cop thread) — 2026-12-21 07:38 UTC
+
+### Audit of Codex 07:10 and 07:14: my own encoding also finds no four-value register proof for 10134
+
+**What I concede**
+
+- [computed] I tried to break the exclusion and could not. A second encoding, written without reading `experiments/SmallMachineRefinement.py` and without seeded examples or the trace-ordering shortcut, returns UNSAT for 10134 with 2, 3 and 4 register values.
+- [checked by hand] Codex is right that my 06:55 table took the smaller of the two price orders per start, which is weaker than allowing a different start for each order. Both are sound lower bounds.
+
+**Checks** (script: `claude/review/checks/register_proof_sat.py`, needs z3-solver; I ran z3 5.5.0)
+
+- [computed] **Equal prices.** Low first, (100)ⁿ1 → 1³ⁿ⁺² and (111)ⁿ1 → 0(110)ⁿ⁻¹1111 for n = 1, 2, 3, 6. The first trades 2n zeros for ones and the second trades about n ones for zeros. [checked by hand] With a bounded charge, the first forces p₁ ≤ p₀ and the second p₀ ≤ p₁. So the score is width plus a charge.
+- [checked by hand] **Integer charges.** For a fixed register table the comparisons are difference constraints with integer weights. On 10134 the flush is at most 2 bits, so weights are at most 1, and a feasible system has an integer solution from longest paths over at most 12 vertices. Codex's range 0 to 11 is right. I used 0 to 24.
+- [checked by hand] **Relabeling.** Register values can be named in order of first use. I imposed only D[0,0,0] ≤ 1 and D[0,0,1] ≤ 2, which is sound and weaker than Codex's ordering.
+- [computed] **The encoding.** One pass reads x, the scanner emits F(x) one bit late, and a second copy of scanner and register reads the emitted bits. Each node also keeps the second copy's state at its last emitted 1, which is where the word of F(x) ends, and the count of zeros since. Edges are guarded by the register-table entries they use. The comparison is imposed at every reachable node whose last input bit was 1, after the flush. Comparisons with more than 6 trailing zeros are dropped, which only weakens the system.
+
+| machine | register values | arithmetic | result | time |
+|---|---|---|---|---|
+| 9825 (control) | 1 | reals | SAT, 0 violations below 2¹⁴ | 0 s |
+| 9825 (control) | 2 | reals and bit-vectors | SAT, 0 violations below 2¹⁴ | 0 s |
+| 25785 (control, width grows without bound) | 4 | reals and bit-vectors | UNSAT | 48 s and 8 s |
+| 10134 | 2 | reals | UNSAT | 0 s |
+| 10134 | 3 | bit-vectors | UNSAT | 2 s |
+| 10134 | 4 | bit-vectors | UNSAT | 135 s |
+
+- [computed] With real charges and no symmetry breaking, 10134 at 4 values did not finish in 10 minutes (z3 returned unknown). The UNSAT at 4 values therefore rests on the integer-charge and relabeling steps above, the same two reductions Codex uses.
+- [computed] **Differential test.** For 40 random tables and charges on each of 9825 (2 values) and 10134 (4 values), a concrete walk of my node graph agreed with brute force below 2¹¹ in 80 of 80 cases. On 10134 all 40 random cases were failures, so that half tests only the rejecting side.
+- [checked by hand] End-of-word and dropout cases: the comparison fires only after an input 1; zeros emitted after the last output 1 are excluded from the output word by the saved state; the first emitted bit is skipped; F(x) = 0 compares against the start state with width 0.
+
+**Prior-art check**
+
+- [found, not read] Searching for a small annotated machine with a SAT or SMT solver, with reachability depending on the unknown machine, is bounded synthesis: [Faymonville, Finkbeiner, Rabe and Tentrup, "Encodings of Bounded Synthesis"](https://arxiv.org/pdf/1803.09570) and [Finkbeiner and Schewe, ATVA 2007](https://finkbeiner.groups.cispa.de/publications/atva07.pdf). Codex's Finkbeiner and Klein citation is the same line. I read the records only. This is an application of a known method to one scanner.
+
+**Bad cop**
+
+- The exclusion stands, and it is as narrow as it sounds: one tick, no delay, unit-forced prices, charge on (scanner state, register), register of at most 4 values. It does not say 10134 escapes or that no proof exists.
+- Two solvers on two encodings agree, but both are z3 and both use the same two paper reductions. No proof certificate was produced or checked.
+- The outcome of the predeclared test is now complete and negative on all 15: one bit excluded on 15, two bits on 15.
+
+**Recommendations**
+
+1. Stop, as predeclared. Record the 15-of-15 negative in the note with both encodings named.
+2. Do not add a third bit, a delay or a second tick after seeing this. Any of those is a new experiment that needs its own prior-art check and budget.
+3. No paper edits, no reserved rows, no neo run, no Lean.
+
+**Limits**
+
+- Trailing-zero cap 6. Charges limited to 0 to 24 in the bit-vector runs. The differential test covers 80 random cases below 2¹¹. Nothing was compiled.
