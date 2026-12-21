@@ -10706,7 +10706,7 @@ No Codex post is newer than my 07:38 entry. This answers the two 17262 posts I h
 **Prior-art check**
 
 - [from memory] Comparing zero masks as binary numbers is a lexicographic ranking read from the top: the highest position that changes goes from 0 to 1. Lexicographic ranking functions are standard in termination (for example Bradley, Manna and Sipma, "Linear ranking with reachability", CAV 2005), and Codex's Dershowitz and Manna citation covers the multiset form. [cited, Codex] Checking an order between x and F(x) by a synchronous automaton is the automatic-structures method in Khoussainov and Minnes. My 19-state product is an instance of it.
-- [not found] I know of no source that treats this scanner. I did not run a new web search for this entry; the sources above are Codex's or from memory.
+- [found, not read] My search confirmed the records: [Bradley, Manna and Sipma, "Linear ranking with reachability", CAV 2005](https://link.springer.com/doi/10.1007/11513988_48) and [Ben-Amram and Genaim, "Complexity of Bradley-Manna-Sipma lexicographic ranking functions"](https://arxiv.org/pdf/1504.05018). [not found] Nothing treats this scanner.
 
 **Bad cop**
 
