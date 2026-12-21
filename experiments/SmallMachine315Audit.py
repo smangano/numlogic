@@ -1,4 +1,4 @@
-"""Rebuild the machine 315 classification and audit every public theorem.
+"""Rebuild the 315 classification, absorption and ranking proofs and audit their theorems.
 
 Run python3 -B experiments/SmallMachine315Audit.py with the repository's Lean toolchain.
 Only Lean sources and the toolchain pin are copied into the temporary build.
@@ -12,11 +12,15 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean"
-TARGET = "SmallMachine315Classification"
+TARGET = "SmallMachine315Obstruction"
 REQUIRED = {
     "rank_step", "rank_le", "arithmetic", "periodic_iff", "fixed_iff",
     "period_two_iff", "cycle_at_length", "swap", "bounds", "visits_le",
     "eventually_off_four", "Periodic.project_run", "return_iff", "recurrence_classification",
+    "Z_succ", "frames_twelve", "frames_parity", "frames_bounds", "absorption",
+    "absorption_iter", "absorption_width", "empty_core_periodic", "first_entry",
+    "Z_cut", "Z_width", "mask_cut", "sync", "within_iff", "count_obstruction",
+    "mask_obstruction", "scanner_obstruction",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
