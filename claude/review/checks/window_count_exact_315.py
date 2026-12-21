@@ -330,6 +330,8 @@ def solve(rows, k):
             v.append(cnt)
     A = csr_matrix((v, (r, c)), shape=(len(rows), K))
     res = linprog(np.ones(K), A_ub=A, b_ub=np.zeros(len(rows)), bounds=[(0, 0)] + [(1, WMAX)] * (K - 1), method="highs")
+    if res.status not in (0, 2):                     # only status 2 means infeasible
+        raise RuntimeError("solver status %d: %s" % (res.status, res.message))
     return (res.x if res.status == 0 else None), A
 
 
