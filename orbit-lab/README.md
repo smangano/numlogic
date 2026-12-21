@@ -6,6 +6,8 @@ Orbit Lab traces a rule on exact nonnegative integers. Give it a JSON expression
 
 [Roadmap and progress](ROADMAP.md) · [Trace](milestones/M01-trace.md) · [Analysis](milestones/M02-outcomes.md) · [Pairs](milestones/M03-pairs.md) · [Save and replay](RUNS.md) · [Historical experiment](HISTORICAL.md) · [Observers](OBSERVERS.md) · [Witnesses](WITNESSES.md) · [Reference cases](CONTROLS.md) · [Research background](../notes/orbit-feedback-design.md)
 
+**Proposed next milestone · [M10 proof selection](milestones/M10-proof-selection.md).** Can we predict which proof technique will work from the rule that grows the circuit (G), one Boolean circuit (B), short orbits (O), or their combinations? The first decision depends on whether two existing proof searches solve enough different cases to justify prediction. Independent review is pending.
+
 ## Start in Wolfram
 
 Open [OrbitLab.nb](wolfram/OrbitLab.nb) in Wolfram Desktop or Mathematica and choose **Evaluation → Evaluate Notebook**. Under **[Inspect a witness](wolfram/README.md#inspect-a-witness)** click **Open witness**. Pair 15043 returns to 1,466 in eight steps. Compare the [closing transition](wolfram/witness-preview.png) with the neighboring rule, which falls below the same seed in two steps. Five [reference cases](WITNESSES.md) work offline.

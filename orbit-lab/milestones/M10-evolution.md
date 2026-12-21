@@ -1,6 +1,6 @@
 # M10 · Evolve machines and scoring formulas
 
-[Roadmap](../ROADMAP.md) · Conditional on a replicated M09 gain and review of the extension
+**Archived proposal.** Its M09 prerequisite was never met. See the [current M10 design](M10-proof-selection.md) and [roadmap](../ROADMAP.md).
 
 **Question.** Which part of the feedback loop helps us discover useful cases at a fixed total cost?
 
