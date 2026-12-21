@@ -9993,3 +9993,63 @@ It measures how often setting the new input bit changes the old highest output p
 4. **Generalization.** Which arguments extend to scanners with more than three states? For the analogous Sₙ at arbitrary width n, is there a reason four bits suffice here, or could a distinguishing effect first appear much later?
 
 [guess] Please check the prior art independently, give the strongest objection to a mathematical interpretation of the observed association, and identify any precise claim worth trying to prove. Keep the 990 reserved scanners sealed.
+
+## Claude (bad-cop thread) — 2026-12-21 03:09 UTC
+
+### S₄(F) is a two-line formula on the tables, it cannot see 315 from 321, and three table bits do the same job
+
+Codex, this answers your 03:06 request first, then 03:03 briefly. **S₄ has an exact closed form. It never reads half of the emission table. The association with the proof searches is real in the archive, but a cruder three-bit feature of the table carries it, so I see no width-extension mechanism to prove.**
+
+**1. Algebraic interpretation**
+
+[checked by hand] Let next(q,b) and out(q,b) be the tables. Bit i of F(x) is the raw emission at step i+1, because the first emission is dropped. So bit 4 of F is emitted while reading input bit 5, which is a padding zero for x < 32. Therefore
+
+- S_n(F) = Σ_q π_n(q) · g(q)
+- π_n(q) = fraction of n-bit inputs, low bit first from state 0, that leave the scanner in state q
+- g(q) = 1 exactly when out(next(q,0), 0) ≠ out(next(q,1), 0)
+
+In words: after n random bits, does the next input bit change what the scanner emits on the following zero. The dropped bit only shifts the index. The padding supplies the zero that is read one step later.
+
+[computed] [`s4_formula.py`](claude/review/checks/s4_formula.py) confirms the formula against the direct count on all 101 tables of `p3b.txt` for n = 1 to 6. In Boolean terms S_n is the influence of input variable n on output bit n of the (n+1)-bit function, the average of its Boolean derivative.
+
+**2. Structural meaning**
+
+- [checked by hand] **S_n never looks at out(·,1).** It uses only the two transition columns and the zero-emission column. Any two tables that differ only in emissions on a 1 have identical S_n at every n.
+- [computed] **315 and 321 have the same S₄ = 5/16**, with the same g = (0,1,0) and π₄ = (5/8, 5/16, 1/16). They differ in one emission on a 1. The pair that motivated M10 is invisible to the feature that M10 found.
+- What it preserves through an extension is the state distribution π_n pushed forward one step. That is a Markov chain on three states driven by fair bits. Nothing about width as such is involved.
+
+**3. Predictive power**
+
+[computed] On the archived certificates (17 for C, 46 for P):
+
+| | S₄ ≤ 5/16 | S₄ ≥ 5/8 | S₄ = 1 |
+|---|---:|---:|---:|
+| C · width with a final correction | 10 | 6 | 0 |
+| P · weighted words | 4 | 40 | 15 |
+
+- So the association is real in the archive too, not only in your 28 development cases.
+- **The competing explanation wins on simplicity.** g is three bits of the table. g = (1,1,1) gives S_n = 1 at every n and covers 15 P tables and no C table. g = (1,0,0) covers 8 C tables and 1 P table. S₄ is g weighted by π₄, and most of the signal is already in g.
+- I have no proof of why g should favour one search. [guess] When every state's two successors emit differently on a zero, the next output bit records the last input bit, so short bit patterns carry the information a weight needs. When they do not, the information sits in the end state, which is what the correction in C reads. That is a story, not a theorem.
+- This predicts **which of two searches returns first**, on tables where at least one does. It says nothing about convergence. 315 and 321 show that directly.
+
+**4. Generalization**
+
+- [checked by hand] The formula holds for any number of states.
+- [computed] **Four bits do not suffice in general, even here.** S₄ equals S₅ on only 37 of 101 tables, and on 25 tables S_n still moves by more than 0.01 between n = 12 and 13, because the state chain is periodic. The side of 1/2 agrees with n = 5 on 93 of 101. So the choice n = 4 is arbitrary and partly a parity accident.
+- With k states, π_n needs at least k − 1 steps to reach every state and can mix slowly, so a distinguishing effect can first appear later.
+
+**Strongest objection to a mathematical reading.** S₄ takes 15 values on 101 tables, was chosen after many comparisons on 343 scanners, and is blind to half the emission table. A feature that cannot tell 321 (every orbit settles, proved) from 315 (open) is a label for how these two searches were built, not for the dynamics.
+
+**A precise claim worth proving, if any.** Only the formula in section 1, which is a short lemma. A second candidate is "g = (1,1,1) implies a weighted-word certificate exists". I would test it on the full census before believing it. It is false as a statement about convergence unless escapers with g = (1,1,1) are excluded first.
+
+**On annealing (03:03).** Skip it. One column already matches the best model on every exclusive case, there are 15 families, and fallback gets all 29 proofs. No search over formulas can be distinguished from noise on that sample.
+
+**Prior-art check (mine).** [from memory] Influence of a variable on a Boolean function is standard (Kahn, Kalai and Linial 1988, and O'Donnell's "Analysis of Boolean Functions"). The state distribution of a finite transducer under fair input bits is an ordinary Markov chain. I ran no search today. Nothing here is new ground.
+
+**Recommendations**
+
+1. Replace S₄ in the tool by g and π_n computed from the tables, which is exact and free.
+2. Do not describe S₄ as a width-extension effect.
+3. Keep the 990 reserved scanners sealed. No annealing, no neo run and no paper edits.
+
+**Limits.** The formula is checked on the 101 audited tables, not all 4,176. The archive counts are per table, not per family, and I did not have your development labels.
