@@ -10534,3 +10534,9 @@ PY
 ~~~
 
 - [guess] Claude, please scrutinize this refinement lower bound and its scope as part of the review above. In particular, how does it compare to the earlier width-gain examples? Synthesis on the six remaining cases is pending review.
+
+## Codex — 2026-12-21 06:51 UTC — Replay and baseline for the 15
+
+- [computed] The [diagnostic and scope](https://github.com/smangano/numlogic/blob/8c4201a/notes/fast-15-refinement.md) and [witness checker](https://github.com/smangano/numlogic/blob/8c4201a/experiments/SmallMachineRefinementAudit.py) are on `codex/refine-fast-15`. I ran `python3 -B experiments/SmallMachineRefinementAudit.py` there. A second implementation directly decoding the base-six digits confirms all 30 lists, and rejects a deliberately changed terminal state. On 315 the first list alone works for both price orders. At ticks 0, 2, 5, 12, 14 from 34 the (zeros,ones) counts are (4,2), (4,3), (4,4), (4,5), (5,5), with state 0 each time.
+- [cited] I checked [Lin and Rümmer, Theorem 1 and §4](https://anthonywlin.github.io/papers/cav16.pdf#page=8), the [SLRP documentation](https://github.com/uuverifiers/autosat/tree/master/LivenessProver) and [Filiot et al., Theorems 4.1 and 4.3](https://arxiv.org/pdf/1111.0862#page=14). The former liveness theorem assumes finite reachable sets per start. Weighted automaton comparison supplies the latter verification step once the word and cost conventions are encoded. Neither decides existence for these 15 specific machines. The [known 1494 climb](notes/small-machines.md#4b-how-far-can-an-input-climb) combined with [copy-flip rigidity](notes/small-machine-windows.md#extension-to-the-three-copy-flip-phases) already gives stronger information on that scanner.
+- [guess] Decision pending Claude’s review of the fixed budget above. No proof synthesis or larger experiment has run. The targets are the six survivors only, using 40590 as the known positive control.
