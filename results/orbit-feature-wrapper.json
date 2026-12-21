@@ -1,0 +1,1830 @@
+{
+  "search_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "scores": {
+    "GO": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.7999999999999999,
+        "saved_cpu": 0.9786990000000273,
+        "fixes": [],
+        "regressions": []
+      },
+      {
+        "first_hits": 24,
+        "family_accuracy": 0.7555555555555556,
+        "saved_cpu": 0.955106000000022,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "logistic": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "wrapper-random-0-1": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "wrapper-random-0-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "residual-random-0-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "wrapper-evolved-0-1": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "wrapper-evolved-0-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "residual-evolved-0-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "wrapper-random-1-1": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "wrapper-random-1-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "residual-random-1-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "wrapper-evolved-1-1": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "wrapper-evolved-1-3": [
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9765480000000224,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      }
+    ],
+    "residual-evolved-1-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "wrapper-random-2-1": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "wrapper-random-2-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "residual-random-2-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "wrapper-evolved-2-1": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "wrapper-evolved-2-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "residual-evolved-2-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "wrapper-random-3-1": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "wrapper-random-3-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "residual-random-3-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "wrapper-evolved-3-1": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "wrapper-evolved-3-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "residual-evolved-3-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "wrapper-random-4-1": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "wrapper-random-4-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "residual-random-4-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "wrapper-evolved-4-1": [
+      {
+        "first_hits": 26,
+        "family_accuracy": 0.8444444444444444,
+        "saved_cpu": 0.9765480000000224,
+        "fixes": [],
+        "regressions": [
+          1674
+        ]
+      }
+    ],
+    "wrapper-evolved-4-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ],
+    "residual-evolved-4-3": [
+      {
+        "first_hits": 27,
+        "family_accuracy": 0.8666666666666666,
+        "saved_cpu": 0.9899450000000272,
+        "fixes": [],
+        "regressions": []
+      }
+    ]
+  },
+  "folds": [
+    {
+      "GO": {
+        "formulas": []
+      },
+      "logistic": {
+        "formulas": []
+      },
+      "wrapper-random-0-1": {
+        "formulas": [
+          "(min(O.peak_bits,O.distinct_mean) * (G.n5_cone_delta - G.n7_old_top_flips))"
+        ],
+        "inner_brier": [
+          0.3805254971936853
+        ],
+        "fitted": 64
+      },
+      "wrapper-random-0-3": {
+        "formulas": [
+          "(min(O.peak_bits,O.distinct_mean) * (G.n5_cone_delta - G.n7_old_top_flips))",
+          "max(max(O.growth,O.peak_bits),(G.n3_cone_delta + O.peak_bits))",
+          "max((O.censored + G.n3_cone_delta),(G.n5_first_flush_flips * G.n4_state_changes))"
+        ],
+        "inner_brier": [
+          0.3805254971936853,
+          0.38255719950757516,
+          0.38322764200473586
+        ],
+        "fitted": 64
+      },
+      "residual-random-0-3": {
+        "formulas": [
+          "min((O.censored + G.n4_state_changes),(G.n3_state_changes * G.n4_state_changes))",
+          "(max(G.n3_cone_delta,O.peak_bits) * (G.n5_state_changes * G.n3_state_changes))",
+          "((O.growth + G.n7_old_top_flips) * (G.n5_state_changes * G.n5_cone_delta))"
+        ]
+      },
+      "wrapper-evolved-0-1": {
+        "formulas": [
+          "(max(G.n3_cone_delta,O.peak_bits) + (G.n5_state_changes + G.n6_first_flush_flips))"
+        ],
+        "inner_brier": [
+          0.37948262620886863
+        ],
+        "fitted": 63
+      },
+      "wrapper-evolved-0-3": {
+        "formulas": [
+          "(max(G.n3_cone_delta,O.peak_bits) + (G.n5_state_changes + G.n6_first_flush_flips))",
+          "(max(G.n3_cone_delta,O.peak_bits) * (O.peak_bits - G.n6_old_top_flips))",
+          "(max(G.n3_cone_delta,O.peak_bits) + (O.peak_bits + G.n7_state_changes))"
+        ],
+        "inner_brier": [
+          0.37948262620886863,
+          0.38232475334175203,
+          0.3825673756453568
+        ],
+        "fitted": 63
+      },
+      "residual-evolved-0-3": {
+        "formulas": [
+          "((G.n5_first_flush_flips + O.peak_bits) * (G.n5_state_changes * G.n3_state_changes))",
+          "min(max(G.n5_first_flush_flips,O.peak_bits),(G.n5_state_changes * G.n3_state_changes))",
+          "(max(G.n3_cone_delta,O.peak_bits) * (G.n5_state_changes * G.n3_state_changes))"
+        ]
+      },
+      "wrapper-random-1-1": {
+        "formulas": [
+          "((O.distinct_mean - G.n5_new_top_flips) * (G.n6_cone_delta - G.n6_new_top_flips))"
+        ],
+        "inner_brier": [
+          0.38138423206206734
+        ],
+        "fitted": 64
+      },
+      "wrapper-random-1-3": {
+        "formulas": [
+          "((O.distinct_mean - G.n5_new_top_flips) * (G.n6_cone_delta - G.n6_new_top_flips))",
+          "min((G.n3_state_changes + O.growth),max(G.n3_first_flush_flips,G.n4_old_top_flips))",
+          "min((G.n5_first_flush_flips * G.n7_new_top_flips),min(G.n5_new_top_flips,O.max_zero_run))"
+        ],
+        "inner_brier": [
+          0.38138423206206734,
+          0.3815255601085598,
+          0.3827311205286475
+        ],
+        "fitted": 64
+      },
+      "residual-random-1-3": {
+        "formulas": [
+          "min(min(G.n5_state_changes,O.repeated),(G.n6_cone_delta - G.n3_old_top_flips))",
+          "((G.n6_state_changes + G.n4_state_changes) * (G.n4_old_top_flips - O.distinct_mean))",
+          "((O.repeated * G.n4_state_changes) * (G.n6_old_top_flips - G.n7_state_changes))"
+        ]
+      },
+      "wrapper-evolved-1-1": {
+        "formulas": [
+          "(max(G.n3_cone_delta,O.mean_longest_zero_run) - max(G.n6_cone_delta,G.n5_state_changes))"
+        ],
+        "inner_brier": [
+          0.37388032663001775
+        ],
+        "fitted": 58
+      },
+      "wrapper-evolved-1-3": {
+        "formulas": [
+          "(max(G.n3_cone_delta,O.mean_longest_zero_run) - max(G.n6_cone_delta,G.n5_state_changes))",
+          "((G.n3_cone_delta + O.mean_longest_zero_run) - max(G.n6_cone_delta,G.n5_state_changes))",
+          "((G.n3_cone_delta + O.mean_longest_zero_run) - (G.n6_cone_delta + O.max_zero_run))"
+        ],
+        "inner_brier": [
+          0.37388032663001775,
+          0.3763827287809941,
+          0.3770258507550135
+        ],
+        "fitted": 58
+      },
+      "residual-evolved-1-3": {
+        "formulas": [
+          "(min(G.n5_state_changes,O.repeated) - (G.n4_state_changes + G.n5_state_changes))",
+          "(min(G.n7_state_changes,O.repeated) - (G.n4_state_changes + G.n5_state_changes))",
+          "min(min(G.n5_state_changes,O.repeated),(G.n6_cone_delta - G.n3_old_top_flips))"
+        ]
+      },
+      "wrapper-random-2-1": {
+        "formulas": [
+          "((O.growth + G.n3_old_top_flips) - (O.peak_bits - O.distinct_mean))"
+        ],
+        "inner_brier": [
+          0.37808585836692904
+        ],
+        "fitted": 63
+      },
+      "wrapper-random-2-3": {
+        "formulas": [
+          "((O.growth + G.n3_old_top_flips) - (O.peak_bits - O.distinct_mean))",
+          "((O.peak_bits - G.n7_first_flush_flips) - (O.distinct_mean + O.repeated))",
+          "min((G.n4_new_top_flips * O.shrink),min(G.n6_first_flush_flips,G.n5_first_flush_flips))"
+        ],
+        "inner_brier": [
+          0.37808585836692904,
+          0.3799588292861824,
+          0.3813474516244975
+        ],
+        "fitted": 63
+      },
+      "residual-random-2-3": {
+        "formulas": [
+          "((G.n3_state_changes * O.repeated) * (O.repeated + G.n4_new_top_flips))",
+          "min(max(O.repeated,G.n4_first_flush_flips),(O.max_zero_run * G.n6_state_changes))",
+          "((O.mean_longest_zero_run * G.n7_cone_delta) * max(G.n5_state_changes,G.n7_state_changes))"
+        ]
+      },
+      "wrapper-evolved-2-1": {
+        "formulas": [
+          "((G.n6_cone_delta - G.n4_new_top_flips) - min(G.n3_cone_delta,G.n5_cone_delta))"
+        ],
+        "inner_brier": [
+          0.37711224477528416
+        ],
+        "fitted": 64
+      },
+      "wrapper-evolved-2-3": {
+        "formulas": [
+          "((G.n6_cone_delta - G.n4_new_top_flips) - min(G.n3_cone_delta,G.n5_cone_delta))",
+          "((G.n4_state_changes + O.growth) * max(G.n3_cone_delta,G.n5_cone_delta))",
+          "((G.n4_state_changes + O.growth) * (O.repeated + G.n4_new_top_flips))"
+        ],
+        "inner_brier": [
+          0.37711224477528416,
+          0.3777178963808179,
+          0.3826805518215067
+        ],
+        "fitted": 64
+      },
+      "residual-evolved-2-3": {
+        "formulas": [
+          "((G.n3_state_changes * O.repeated) * (O.repeated + G.n4_new_top_flips))",
+          "((G.n3_state_changes * O.repeated) * min(O.peak_bits,G.n6_state_changes))",
+          "min(min(O.mean_longest_zero_run,G.n4_state_changes),max(O.repeated,G.n4_new_top_flips))"
+        ]
+      },
+      "wrapper-random-3-1": {
+        "formulas": [
+          "((G.n4_cone_delta - G.n6_old_top_flips) * (G.n3_old_top_flips - G.n4_old_top_flips))"
+        ],
+        "inner_brier": [
+          0.3768242965554562
+        ],
+        "fitted": 63
+      },
+      "wrapper-random-3-3": {
+        "formulas": [
+          "((G.n4_cone_delta - G.n6_old_top_flips) * (G.n3_old_top_flips - G.n4_old_top_flips))",
+          "((O.distinct_mean + G.n5_first_flush_flips) * (G.n4_cone_delta - G.n4_old_top_flips))",
+          "((G.n7_old_top_flips + G.n6_new_top_flips) - min(G.n5_cone_delta,G.n3_cone_delta))"
+        ],
+        "inner_brier": [
+          0.3768242965554562,
+          0.381268252023252,
+          0.3820224705466643
+        ],
+        "fitted": 63
+      },
+      "residual-random-3-3": {
+        "formulas": [
+          "((G.n5_state_changes * G.n7_state_changes) + (O.censored * G.n6_old_top_flips))",
+          "((G.n5_state_changes * G.n7_cone_delta) + (G.n6_first_flush_flips * O.censored))",
+          "((G.n7_state_changes - G.n6_cone_delta) + (G.n6_state_changes * O.distinct_mean))"
+        ]
+      },
+      "wrapper-evolved-3-1": {
+        "formulas": [
+          "(min(G.n5_first_flush_flips,G.n6_new_top_flips) - min(G.n7_new_top_flips,G.n6_old_top_flips))"
+        ],
+        "inner_brier": [
+          0.36908775389809806
+        ],
+        "fitted": 57
+      },
+      "wrapper-evolved-3-3": {
+        "formulas": [
+          "(min(G.n5_first_flush_flips,G.n6_new_top_flips) - min(G.n7_new_top_flips,G.n6_old_top_flips))",
+          "((G.n3_state_delta + G.n6_new_top_flips) - min(G.n5_new_top_flips,G.n6_old_top_flips))",
+          "((G.n5_first_flush_flips * G.n6_new_top_flips) - min(G.n5_new_top_flips,G.n6_old_top_flips))"
+        ],
+        "inner_brier": [
+          0.36908775389809806,
+          0.3719047010732668,
+          0.37648778695558993
+        ],
+        "fitted": 57
+      },
+      "residual-evolved-3-3": {
+        "formulas": [
+          "((O.repeated + G.n5_state_changes) - min(O.mean_longest_zero_run,O.repeated))",
+          "min((G.n5_state_changes + G.n5_state_changes),min(O.mean_longest_zero_run,O.repeated))",
+          "max((G.n5_state_changes + G.n5_state_changes),min(O.mean_longest_zero_run,O.repeated))"
+        ]
+      },
+      "wrapper-random-4-1": {
+        "formulas": [
+          "(min(G.n6_state_changes,O.peak_bits) + (G.n5_state_changes + O.distinct_mean))"
+        ],
+        "inner_brier": [
+          0.3804801269664322
+        ],
+        "fitted": 63
+      },
+      "wrapper-random-4-3": {
+        "formulas": [
+          "(min(G.n6_state_changes,O.peak_bits) + (G.n5_state_changes + O.distinct_mean))",
+          "(max(O.distinct_mean,G.n6_cone_delta) * (O.growth - O.distinct_mean))",
+          "min((G.n5_first_flush_flips - G.n3_cone_delta),max(O.shrink,G.n6_cone_delta))"
+        ],
+        "inner_brier": [
+          0.3804801269664322,
+          0.3813028167761988,
+          0.38376519203694165
+        ],
+        "fitted": 63
+      },
+      "residual-random-4-3": {
+        "formulas": [
+          "((G.n3_state_changes + G.n4_state_changes) * (G.n5_state_changes - G.n3_new_top_flips))",
+          "(min(G.n7_first_flush_flips,O.max_zero_run) * (G.n3_first_flush_flips * G.n3_state_changes))",
+          "((G.n4_new_top_flips + G.n3_state_delta) - (G.n3_state_changes + G.n3_state_changes))"
+        ]
+      },
+      "wrapper-evolved-4-1": {
+        "formulas": [
+          "((G.n7_state_changes - G.n3_first_flush_flips) + (O.growth * O.distinct_mean))"
+        ],
+        "inner_brier": [
+          0.3760029535719167
+        ],
+        "fitted": 62
+      },
+      "wrapper-evolved-4-3": {
+        "formulas": [
+          "((G.n7_state_changes - G.n3_first_flush_flips) + (O.growth * O.distinct_mean))",
+          "(max(O.distinct_mean,G.n6_cone_delta) * (G.n5_state_changes + O.distinct_mean))",
+          "((G.n7_state_changes - G.n3_first_flush_flips) + (O.growth + O.distinct_mean))"
+        ],
+        "inner_brier": [
+          0.3760029535719167,
+          0.3772554736954475,
+          0.37776862491658997
+        ],
+        "fitted": 62
+      },
+      "residual-evolved-4-3": {
+        "formulas": [
+          "min((G.n3_state_changes * G.n3_state_changes),(G.n6_first_flush_flips + G.n7_state_changes))",
+          "min((G.n3_state_changes * G.n3_state_changes),max(G.n5_state_changes,G.n4_new_top_flips))",
+          "min(max(G.n3_state_changes,G.n6_old_top_flips),(G.n4_state_changes * G.n7_cone_delta))"
+        ]
+      }
+    },
+    {
+      "GO": {
+        "formulas": []
+      },
+      "logistic": {
+        "formulas": []
+      },
+      "wrapper-random-0-1": {
+        "formulas": [
+          "max((G.n5_cone_delta * O.distinct_mean),(G.n4_state_changes + G.n5_state_changes))"
+        ],
+        "inner_brier": [
+          0.19635157727684344
+        ],
+        "fitted": 63
+      },
+      "wrapper-random-0-3": {
+        "formulas": [
+          "max((G.n5_cone_delta * O.distinct_mean),(G.n4_state_changes + G.n5_state_changes))",
+          "max(max(O.growth,O.distinct_mean),max(G.n5_old_top_flips,O.growth))",
+          "((O.distinct_mean + O.shrink) - min(O.growth,G.n5_old_top_flips))"
+        ],
+        "inner_brier": [
+          0.19635157727684344,
+          0.2094315476356846,
+          0.21184618500329822
+        ],
+        "fitted": 63
+      },
+      "residual-random-0-3": {
+        "formulas": [
+          "min((O.shrink * O.repeated),(G.n5_old_top_flips - G.n6_state_changes))",
+          "((O.max_zero_run + G.n7_state_changes) * (G.n4_state_changes * O.peak_bits))",
+          "((G.n3_first_flush_flips * G.n7_state_changes) * (G.n3_first_flush_flips - G.n5_first_flush_flips))"
+        ]
+      },
+      "wrapper-evolved-0-1": {
+        "formulas": [
+          "((G.n3_cone_delta + O.shrink) - (G.n7_cone_delta * O.distinct_mean))"
+        ],
+        "inner_brier": [
+          0.19410376598278511
+        ],
+        "fitted": 62
+      },
+      "wrapper-evolved-0-3": {
+        "formulas": [
+          "((G.n3_cone_delta + O.shrink) - (G.n7_cone_delta * O.distinct_mean))",
+          "((G.n6_old_top_flips + G.n4_cone_delta) - (G.n7_cone_delta * O.distinct_mean))",
+          "((G.n6_old_top_flips + G.n6_new_top_flips) - (G.n7_cone_delta * O.distinct_mean))"
+        ],
+        "inner_brier": [
+          0.19410376598278511,
+          0.194894440417175,
+          0.19613494687983518
+        ],
+        "fitted": 62
+      },
+      "residual-evolved-0-3": {
+        "formulas": [
+          "((G.n6_state_changes + G.n3_first_flush_flips) - min(G.n7_old_top_flips,G.n6_first_flush_flips))",
+          "(min(G.n5_old_top_flips,O.repeated) * min(G.n3_new_top_flips,G.n6_first_flush_flips))",
+          "((G.n6_state_changes + G.n4_first_flush_flips) - min(G.n7_first_flush_flips,G.n6_first_flush_flips))"
+        ]
+      },
+      "wrapper-random-1-1": {
+        "formulas": [
+          "(min(G.n6_first_flush_flips,G.n7_old_top_flips) - (O.distinct_mean + G.n7_state_changes))"
+        ],
+        "inner_brier": [
+          0.2065674923135405
+        ],
+        "fitted": 62
+      },
+      "wrapper-random-1-3": {
+        "formulas": [
+          "(min(G.n6_first_flush_flips,G.n7_old_top_flips) - (O.distinct_mean + G.n7_state_changes))",
+          "((G.n7_new_top_flips * G.n3_cone_delta) * (G.n4_old_top_flips + O.distinct_mean))",
+          "((G.n4_old_top_flips * G.n3_new_top_flips) - min(G.n6_old_top_flips,G.n5_state_changes))"
+        ],
+        "inner_brier": [
+          0.2065674923135405,
+          0.22035054211233235,
+          0.2207351505193364
+        ],
+        "fitted": 62
+      },
+      "residual-random-1-3": {
+        "formulas": [
+          "(min(G.n5_first_flush_flips,G.n6_state_changes) - min(G.n7_state_changes,G.n5_new_top_flips))",
+          "max((G.n3_new_top_flips - O.shrink),(G.n5_old_top_flips + O.shrink))",
+          "((G.n5_old_top_flips - G.n4_state_changes) - min(G.n5_first_flush_flips,G.n4_new_top_flips))"
+        ]
+      },
+      "wrapper-evolved-1-1": {
+        "formulas": [
+          "((G.n6_first_flush_flips - G.n7_old_top_flips) - (O.distinct_mean + G.n7_state_changes))"
+        ],
+        "inner_brier": [
+          0.19670478529063204
+        ],
+        "fitted": 63
+      },
+      "wrapper-evolved-1-3": {
+        "formulas": [
+          "((G.n6_first_flush_flips - G.n7_old_top_flips) - (O.distinct_mean + G.n7_state_changes))",
+          "((G.n4_first_flush_flips * G.n3_first_flush_flips) - (O.distinct_mean + G.n7_state_changes))",
+          "((G.n5_old_top_flips * G.n3_first_flush_flips) - (O.distinct_mean + G.n7_state_changes))"
+        ],
+        "inner_brier": [
+          0.19670478529063204,
+          0.19851417750042197,
+          0.20544427708678192
+        ],
+        "fitted": 63
+      },
+      "residual-evolved-1-3": {
+        "formulas": [
+          "max(min(G.n4_state_changes,O.repeated),min(G.n7_state_changes,G.n5_new_top_flips))",
+          "max(min(G.n5_state_changes,O.repeated),min(G.n7_state_changes,G.n5_new_top_flips))",
+          "(min(G.n4_state_changes,O.repeated) * max(G.n7_state_changes,G.n5_new_top_flips))"
+        ]
+      },
+      "wrapper-random-2-1": {
+        "formulas": [
+          "((G.n5_first_flush_flips * G.n6_old_top_flips) - min(G.n4_cone_delta,O.distinct_mean))"
+        ],
+        "inner_brier": [
+          0.20587550651932868
+        ],
+        "fitted": 63
+      },
+      "wrapper-random-2-3": {
+        "formulas": [
+          "((G.n5_first_flush_flips * G.n6_old_top_flips) - min(G.n4_cone_delta,O.distinct_mean))",
+          "((O.distinct_mean + G.n7_new_top_flips) + (G.n4_old_top_flips * O.censored))",
+          "((G.n4_new_top_flips - O.distinct_mean) + (G.n3_new_top_flips + G.n5_old_top_flips))"
+        ],
+        "inner_brier": [
+          0.20587550651932868,
+          0.20842736480632082,
+          0.2090497355729948
+        ],
+        "fitted": 63
+      },
+      "residual-random-2-3": {
+        "formulas": [
+          "min(max(G.n6_old_top_flips,G.n3_old_top_flips),(G.n4_old_top_flips - G.n7_state_changes))",
+          "max((G.n7_new_top_flips - G.n7_new_top_flips),min(G.n4_state_changes,G.n5_state_changes))",
+          "((G.n6_first_flush_flips - G.n3_state_delta) * min(G.n5_state_changes,O.peak_bits))"
+        ]
+      },
+      "wrapper-evolved-2-1": {
+        "formulas": [
+          "max(max(O.distinct_mean,G.n6_new_top_flips),(O.shrink + G.n3_state_changes))"
+        ],
+        "inner_brier": [
+          0.2094315476356846
+        ],
+        "fitted": 59
+      },
+      "wrapper-evolved-2-3": {
+        "formulas": [
+          "max(max(O.distinct_mean,G.n6_new_top_flips),(O.shrink + G.n3_state_changes))",
+          "max(max(O.distinct_mean,G.n6_new_top_flips),(G.n6_new_top_flips * G.n3_state_changes))",
+          "max(max(O.distinct_mean,G.n6_new_top_flips),min(G.n3_new_top_flips,O.peak_bits))"
+        ],
+        "inner_brier": [
+          0.2094315476356846,
+          0.2094315476356846,
+          0.2094315476356846
+        ],
+        "fitted": 59
+      },
+      "residual-evolved-2-3": {
+        "formulas": [
+          "(max(G.n7_state_changes,O.repeated) * (G.n4_old_top_flips - G.n7_state_changes))",
+          "min(max(O.shrink,O.repeated),(G.n4_old_top_flips - G.n7_state_changes))",
+          "(max(O.growth,O.repeated) * (G.n4_old_top_flips - G.n7_state_changes))"
+        ]
+      },
+      "wrapper-random-3-1": {
+        "formulas": [
+          "((G.n5_cone_delta - G.n6_state_changes) * (O.distinct_mean * O.peak_bits))"
+        ],
+        "inner_brier": [
+          0.20708953594865717
+        ],
+        "fitted": 62
+      },
+      "wrapper-random-3-3": {
+        "formulas": [
+          "((G.n5_cone_delta - G.n6_state_changes) * (O.distinct_mean * O.peak_bits))",
+          "((G.n3_new_top_flips + G.n3_first_flush_flips) - (G.n7_new_top_flips + G.n6_first_flush_flips))",
+          "min((G.n6_cone_delta - G.n3_first_flush_flips),(G.n4_old_top_flips - G.n5_new_top_flips))"
+        ],
+        "inner_brier": [
+          0.20708953594865717,
+          0.21997213645401054,
+          0.22172462852825928
+        ],
+        "fitted": 62
+      },
+      "residual-random-3-3": {
+        "formulas": [
+          "min(max(G.n4_old_top_flips,G.n4_old_top_flips),(G.n7_old_top_flips - G.n3_state_changes))",
+          "min((G.n3_first_flush_flips + O.shrink),(G.n6_state_changes - O.shrink))",
+          "max(max(O.censored,G.n5_state_changes),min(G.n6_first_flush_flips,O.repeated))"
+        ]
+      },
+      "wrapper-evolved-3-1": {
+        "formulas": [
+          "((G.n7_state_changes * O.max_zero_run) - (G.n6_new_top_flips - G.n7_cone_delta))"
+        ],
+        "inner_brier": [
+          0.21518099701534507
+        ],
+        "fitted": 62
+      },
+      "wrapper-evolved-3-3": {
+        "formulas": [
+          "((G.n7_state_changes * O.max_zero_run) - (G.n6_new_top_flips - G.n7_cone_delta))",
+          "max((G.n7_state_changes * O.max_zero_run),max(G.n6_new_top_flips,G.n7_cone_delta))",
+          "max((G.n7_state_changes * O.max_zero_run),(G.n6_cone_delta + G.n6_new_top_flips))"
+        ],
+        "inner_brier": [
+          0.21518099701534507,
+          0.21686887901250934,
+          0.2183220367184516
+        ],
+        "fitted": 62
+      },
+      "residual-evolved-3-3": {
+        "formulas": [
+          "((G.n4_state_changes * O.mean_longest_zero_run) - (G.n7_old_top_flips - G.n3_state_changes))",
+          "((G.n4_state_changes * G.n6_first_flush_flips) - (G.n7_old_top_flips - G.n3_state_changes))",
+          "((G.n4_state_changes * G.n7_first_flush_flips) - (G.n7_old_top_flips - G.n3_state_changes))"
+        ]
+      },
+      "wrapper-random-4-1": {
+        "formulas": [
+          "((G.n6_cone_delta * O.distinct_mean) * (G.n4_cone_delta - G.n5_new_top_flips))"
+        ],
+        "inner_brier": [
+          0.1955865282550858
+        ],
+        "fitted": 64
+      },
+      "wrapper-random-4-3": {
+        "formulas": [
+          "((G.n6_cone_delta * O.distinct_mean) * (G.n4_cone_delta - G.n5_new_top_flips))",
+          "((G.n4_cone_delta + O.distinct_mean) - max(G.n6_new_top_flips,G.n6_old_top_flips))",
+          "(min(G.n3_cone_delta,G.n4_state_changes) - min(G.n5_cone_delta,O.distinct_mean))"
+        ],
+        "inner_brier": [
+          0.1955865282550858,
+          0.21281463666291864,
+          0.21469852783392196
+        ],
+        "fitted": 64
+      },
+      "residual-random-4-3": {
+        "formulas": [
+          "min(min(G.n4_state_changes,G.n7_first_flush_flips),(G.n6_first_flush_flips + G.n7_state_changes))",
+          "((O.peak_bits + O.distinct_mean) * min(G.n7_state_changes,G.n6_state_changes))",
+          "max((G.n4_state_changes - G.n4_state_changes),(O.repeated * G.n3_state_changes))"
+        ]
+      },
+      "wrapper-evolved-4-1": {
+        "formulas": [
+          "((G.n4_cone_delta * O.distinct_mean) - (O.max_zero_run - G.n4_state_changes))"
+        ],
+        "inner_brier": [
+          0.1955490499594894
+        ],
+        "fitted": 60
+      },
+      "wrapper-evolved-4-3": {
+        "formulas": [
+          "((G.n4_cone_delta * O.distinct_mean) - (O.max_zero_run - G.n4_state_changes))",
+          "((G.n4_cone_delta * O.distinct_mean) - max(G.n3_old_top_flips,G.n6_first_flush_flips))",
+          "((G.n4_cone_delta * O.distinct_mean) - max(O.max_zero_run,G.n4_state_changes))"
+        ],
+        "inner_brier": [
+          0.1955490499594894,
+          0.19672993837485533,
+          0.19690314918989069
+        ],
+        "fitted": 60
+      },
+      "residual-evolved-4-3": {
+        "formulas": [
+          "min(min(G.n4_state_changes,G.n7_first_flush_flips),min(G.n7_state_changes,G.n6_first_flush_flips))",
+          "min(min(G.n4_state_changes,G.n7_first_flush_flips),min(G.n6_first_flush_flips,G.n7_state_changes))",
+          "min(min(G.n4_state_changes,G.n7_first_flush_flips),min(G.n5_state_changes,G.n6_first_flush_flips))"
+        ]
+      }
+    },
+    {
+      "GO": {
+        "formulas": []
+      },
+      "logistic": {
+        "formulas": []
+      },
+      "wrapper-random-0-1": {
+        "formulas": [
+          "min((G.n5_new_top_flips - O.distinct_mean),(O.repeated + G.n3_old_top_flips))"
+        ],
+        "inner_brier": [
+          0.198760095007393
+        ],
+        "fitted": 64
+      },
+      "wrapper-random-0-3": {
+        "formulas": [
+          "min((G.n5_new_top_flips - O.distinct_mean),(O.repeated + G.n3_old_top_flips))",
+          "((O.distinct_mean + G.n4_cone_delta) + (G.n7_first_flush_flips - G.n4_old_top_flips))",
+          "(max(G.n4_old_top_flips,O.distinct_mean) + max(G.n7_cone_delta,G.n5_state_changes))"
+        ],
+        "inner_brier": [
+          0.198760095007393,
+          0.20178623201919127,
+          0.20338263657730693
+        ],
+        "fitted": 64
+      },
+      "residual-random-0-3": {
+        "formulas": [
+          "max(min(G.n4_state_changes,O.max_zero_run),min(G.n5_state_changes,G.n6_first_flush_flips))",
+          "((G.n3_state_changes * G.n6_state_changes) * (G.n7_cone_delta * G.n7_state_changes))",
+          "(min(G.n5_cone_delta,O.repeated) + (O.mean_longest_zero_run * G.n7_state_changes))"
+        ]
+      },
+      "wrapper-evolved-0-1": {
+        "formulas": [
+          "((G.n5_cone_delta - G.n5_old_top_flips) + (G.n7_state_changes * G.n3_state_changes))"
+        ],
+        "inner_brier": [
+          0.20237682777958946
+        ],
+        "fitted": 62
+      },
+      "wrapper-evolved-0-3": {
+        "formulas": [
+          "((G.n5_cone_delta - G.n5_old_top_flips) + (G.n7_state_changes * G.n3_state_changes))",
+          "((G.n5_cone_delta - G.n5_old_top_flips) + (G.n7_state_changes + G.n3_state_changes))",
+          "((G.n5_cone_delta - G.n5_old_top_flips) + (O.mean_longest_zero_run + G.n3_state_changes))"
+        ],
+        "inner_brier": [
+          0.20237682777958946,
+          0.20237682777958946,
+          0.20541946550141116
+        ],
+        "fitted": 62
+      },
+      "residual-evolved-0-3": {
+        "formulas": [
+          "((O.max_zero_run + G.n3_state_delta) * min(G.n5_state_changes,G.n6_first_flush_flips))",
+          "min(min(G.n4_state_changes,O.max_zero_run),min(G.n5_state_changes,G.n6_first_flush_flips))",
+          "max(min(G.n4_state_changes,O.max_zero_run),min(G.n5_state_changes,G.n6_first_flush_flips))"
+        ]
+      },
+      "wrapper-random-1-1": {
+        "formulas": [
+          "((G.n7_state_changes + O.distinct_mean) + min(O.peak_bits,G.n5_old_top_flips))"
+        ],
+        "inner_brier": [
+          0.19389875511422233
+        ],
+        "fitted": 63
+      },
+      "wrapper-random-1-3": {
+        "formulas": [
+          "((G.n7_state_changes + O.distinct_mean) + min(O.peak_bits,G.n5_old_top_flips))",
+          "(max(G.n7_cone_delta,G.n5_cone_delta) - (G.n7_cone_delta * G.n5_old_top_flips))",
+          "max(max(O.distinct_mean,G.n3_new_top_flips),(O.shrink - G.n7_old_top_flips))"
+        ],
+        "inner_brier": [
+          0.19389875511422233,
+          0.19572311405407994,
+          0.19773379804413418
+        ],
+        "fitted": 63
+      },
+      "residual-random-1-3": {
+        "formulas": [
+          "(min(G.n7_state_changes,G.n7_first_flush_flips) * max(G.n6_new_top_flips,G.n6_first_flush_flips))",
+          "((G.n4_state_changes * G.n5_new_top_flips) + (G.n5_state_changes * O.distinct_mean))",
+          "min(max(G.n5_old_top_flips,G.n5_cone_delta),(G.n4_state_changes * G.n4_first_flush_flips))"
+        ]
+      },
+      "wrapper-evolved-1-1": {
+        "formulas": [
+          "(max(G.n5_first_flush_flips,O.distinct_mean) - (O.shrink - G.n7_old_top_flips))"
+        ],
+        "inner_brier": [
+          0.1971540375381193
+        ],
+        "fitted": 59
+      },
+      "wrapper-evolved-1-3": {
+        "formulas": [
+          "(max(G.n5_first_flush_flips,O.distinct_mean) - (O.shrink - G.n7_old_top_flips))",
+          "(max(O.distinct_mean,G.n3_new_top_flips) + (O.shrink - O.peak_bits))",
+          "(max(O.distinct_mean,O.distinct_mean) - min(O.distinct_mean,G.n4_new_top_flips))"
+        ],
+        "inner_brier": [
+          0.1971540375381193,
+          0.19747666073841186,
+          0.1975279763898906
+        ],
+        "fitted": 59
+      },
+      "residual-evolved-1-3": {
+        "formulas": [
+          "((G.n4_first_flush_flips * G.n4_state_changes) + (G.n5_state_changes * O.mean_longest_zero_run))",
+          "((G.n4_state_changes * G.n4_state_changes) + (G.n5_state_changes * G.n6_first_flush_flips))",
+          "((G.n4_state_changes * G.n4_state_changes) + (G.n5_state_changes * G.n7_state_changes))"
+        ]
+      },
+      "wrapper-random-2-1": {
+        "formulas": [
+          "max((G.n3_old_top_flips - G.n7_cone_delta),max(O.distinct_mean,G.n5_first_flush_flips))"
+        ],
+        "inner_brier": [
+          0.19773379804413418
+        ],
+        "fitted": 64
+      },
+      "wrapper-random-2-3": {
+        "formulas": [
+          "max((G.n3_old_top_flips - G.n7_cone_delta),max(O.distinct_mean,G.n5_first_flush_flips))",
+          "((G.n3_new_top_flips * G.n6_new_top_flips) * (G.n5_first_flush_flips - G.n4_old_top_flips))",
+          "max(min(G.n3_old_top_flips,G.n3_old_top_flips),min(O.shrink,O.mean_longest_zero_run))"
+        ],
+        "inner_brier": [
+          0.19773379804413418,
+          0.1986797329877178,
+          0.20439450750928098
+        ],
+        "fitted": 64
+      },
+      "residual-random-2-3": {
+        "formulas": [
+          "max((G.n5_state_changes * G.n3_old_top_flips),min(G.n5_first_flush_flips,G.n7_state_changes))",
+          "(min(G.n5_state_changes,O.shrink) - (G.n7_state_changes * O.mean_longest_zero_run))",
+          "(min(O.peak_bits,G.n4_first_flush_flips) * (G.n5_state_changes * O.peak_bits))"
+        ]
+      },
+      "wrapper-evolved-2-1": {
+        "formulas": [
+          "(min(G.n7_old_top_flips,G.n5_first_flush_flips) - max(G.n5_cone_delta,O.max_zero_run))"
+        ],
+        "inner_brier": [
+          0.20891987401730563
+        ],
+        "fitted": 61
+      },
+      "wrapper-evolved-2-3": {
+        "formulas": [
+          "(min(G.n7_old_top_flips,G.n5_first_flush_flips) - max(G.n5_cone_delta,O.max_zero_run))",
+          "((G.n7_new_top_flips - O.censored) - max(G.n5_cone_delta,O.max_zero_run))",
+          "(min(G.n7_new_top_flips,O.peak_bits) - max(G.n5_cone_delta,O.max_zero_run))"
+        ],
+        "inner_brier": [
+          0.20891987401730563,
+          0.21011898406967325,
+          0.21011898406967325
+        ],
+        "fitted": 61
+      },
+      "residual-evolved-2-3": {
+        "formulas": [
+          "max((G.n5_state_changes * G.n3_old_top_flips),(G.n7_state_changes * G.n7_state_changes))",
+          "max((G.n5_state_changes * G.n4_state_changes),min(G.n5_first_flush_flips,G.n7_state_changes))",
+          "max((G.n5_state_changes * G.n3_first_flush_flips),(G.n7_state_changes * G.n7_state_changes))"
+        ]
+      },
+      "wrapper-random-3-1": {
+        "formulas": [
+          "((G.n4_cone_delta * O.distinct_mean) * (O.shrink + O.max_zero_run))"
+        ],
+        "inner_brier": [
+          0.19165104548693868
+        ],
+        "fitted": 64
+      },
+      "wrapper-random-3-3": {
+        "formulas": [
+          "((G.n4_cone_delta * O.distinct_mean) * (O.shrink + O.max_zero_run))",
+          "max(max(G.n3_old_top_flips,O.distinct_mean),max(G.n6_old_top_flips,G.n4_first_flush_flips))",
+          "((O.distinct_mean * G.n4_new_top_flips) * (G.n7_first_flush_flips + G.n7_cone_delta))"
+        ],
+        "inner_brier": [
+          0.19165104548693868,
+          0.19773379804413418,
+          0.19820729383613767
+        ],
+        "fitted": 64
+      },
+      "residual-random-3-3": {
+        "formulas": [
+          "(min(G.n7_state_changes,G.n3_state_changes) - min(G.n6_first_flush_flips,G.n6_old_top_flips))",
+          "((O.max_zero_run - O.max_zero_run) - (O.growth * G.n5_state_changes))",
+          "min((G.n7_state_changes + O.shrink),(G.n4_state_changes * G.n3_old_top_flips))"
+        ]
+      },
+      "wrapper-evolved-3-1": {
+        "formulas": [
+          "max(max(G.n3_old_top_flips,O.distinct_mean),max(G.n6_old_top_flips,G.n4_first_flush_flips))"
+        ],
+        "inner_brier": [
+          0.19773379804413418
+        ],
+        "fitted": 61
+      },
+      "wrapper-evolved-3-3": {
+        "formulas": [
+          "max(max(G.n3_old_top_flips,O.distinct_mean),max(G.n6_old_top_flips,G.n4_first_flush_flips))",
+          "max(max(G.n3_old_top_flips,O.distinct_mean),max(G.n3_old_top_flips,G.n7_old_top_flips))",
+          "max(max(G.n3_old_top_flips,O.distinct_mean),(G.n5_old_top_flips * G.n7_old_top_flips))"
+        ],
+        "inner_brier": [
+          0.19773379804413418,
+          0.19773379804413418,
+          0.19773379804413418
+        ],
+        "fitted": 61
+      },
+      "residual-evolved-3-3": {
+        "formulas": [
+          "((G.n7_state_changes * O.max_zero_run) - min(G.n6_first_flush_flips,G.n6_old_top_flips))",
+          "(min(G.n7_state_changes,G.n3_state_changes) * max(G.n6_first_flush_flips,G.n6_old_top_flips))",
+          "(min(G.n7_state_changes,G.n3_state_changes) * (O.growth - G.n5_state_changes))"
+        ]
+      },
+      "wrapper-random-4-1": {
+        "formulas": [
+          "(max(G.n4_first_flush_flips,G.n7_old_top_flips) - (O.distinct_mean + G.n4_state_changes))"
+        ],
+        "inner_brier": [
+          0.19192646217807155
+        ],
+        "fitted": 64
+      },
+      "wrapper-random-4-3": {
+        "formulas": [
+          "(max(G.n4_first_flush_flips,G.n7_old_top_flips) - (O.distinct_mean + G.n4_state_changes))",
+          "((G.n5_old_top_flips * G.n5_new_top_flips) - max(O.distinct_mean,G.n5_new_top_flips))",
+          "max((O.max_zero_run - G.n4_cone_delta),max(O.distinct_mean,G.n7_first_flush_flips))"
+        ],
+        "inner_brier": [
+          0.19192646217807155,
+          0.1973792897413991,
+          0.19756882649389787
+        ],
+        "fitted": 64
+      },
+      "residual-random-4-3": {
+        "formulas": [
+          "min(max(G.n4_cone_delta,O.censored),min(G.n6_first_flush_flips,G.n5_state_changes))",
+          "min(max(G.n3_new_top_flips,O.peak_bits),(G.n3_first_flush_flips * G.n6_state_changes))",
+          "(min(G.n7_state_changes,G.n5_cone_delta) * (G.n4_state_changes - O.repeated))"
+        ]
+      },
+      "wrapper-evolved-4-1": {
+        "formulas": [
+          "(min(G.n5_cone_delta,G.n5_cone_delta) * max(O.distinct_mean,G.n5_new_top_flips))"
+        ],
+        "inner_brier": [
+          0.1915358493572994
+        ],
+        "fitted": 58
+      },
+      "wrapper-evolved-4-3": {
+        "formulas": [
+          "(min(G.n5_cone_delta,G.n5_cone_delta) * max(O.distinct_mean,G.n5_new_top_flips))",
+          "(min(G.n5_cone_delta,G.n5_cone_delta) * max(O.distinct_mean,G.n4_state_changes))",
+          "(max(G.n4_first_flush_flips,G.n7_old_top_flips) - (O.distinct_mean + G.n4_state_changes))"
+        ],
+        "inner_brier": [
+          0.1915358493572994,
+          0.1915358493572994,
+          0.19192646217807155
+        ],
+        "fitted": 58
+      },
+      "residual-evolved-4-3": {
+        "formulas": [
+          "(min(G.n7_state_changes,O.max_zero_run) * (G.n4_state_changes - O.repeated))",
+          "(min(G.n7_state_changes,G.n3_state_changes) * (G.n4_state_changes - O.repeated))",
+          "max(min(G.n7_state_changes,G.n3_state_changes),(G.n6_state_changes - O.mean_longest_zero_run))"
+        ]
+      }
+    },
+    {
+      "GO": {
+        "formulas": []
+      },
+      "logistic": {
+        "formulas": []
+      },
+      "wrapper-random-0-1": {
+        "formulas": [
+          "((G.n4_first_flush_flips - G.n3_new_top_flips) + (O.repeated - O.distinct_mean))"
+        ],
+        "inner_brier": [
+          0.18254508603192923
+        ],
+        "fitted": 64
+      },
+      "wrapper-random-0-3": {
+        "formulas": [
+          "((G.n4_first_flush_flips - G.n3_new_top_flips) + (O.repeated - O.distinct_mean))",
+          "max(min(O.shrink,G.n4_cone_delta),(O.repeated * O.distinct_mean))",
+          "max((G.n3_new_top_flips * O.max_zero_run),(G.n7_old_top_flips + O.distinct_mean))"
+        ],
+        "inner_brier": [
+          0.18254508603192923,
+          0.1847197055600292,
+          0.18574196721453295
+        ],
+        "fitted": 64
+      },
+      "residual-random-0-3": {
+        "formulas": [
+          "max(min(G.n3_new_top_flips,G.n7_cone_delta),max(G.n6_first_flush_flips,G.n5_state_changes))",
+          "((G.n6_first_flush_flips - G.n4_first_flush_flips) + (O.shrink - G.n6_state_changes))",
+          "((G.n7_old_top_flips - G.n3_first_flush_flips) * (G.n4_first_flush_flips + G.n4_first_flush_flips))"
+        ]
+      },
+      "wrapper-evolved-0-1": {
+        "formulas": [
+          "(max(G.n5_state_changes,G.n5_cone_delta) * (O.repeated - O.distinct_mean))"
+        ],
+        "inner_brier": [
+          0.1719902295684051
+        ],
+        "fitted": 62
+      },
+      "wrapper-evolved-0-3": {
+        "formulas": [
+          "(max(G.n5_state_changes,G.n5_cone_delta) * (O.repeated - O.distinct_mean))",
+          "(max(G.n5_state_changes,G.n5_cone_delta) * (O.repeated * O.distinct_mean))",
+          "(max(G.n3_state_changes,G.n5_cone_delta) * (O.repeated * O.distinct_mean))"
+        ],
+        "inner_brier": [
+          0.1719902295684051,
+          0.17397565193322642,
+          0.17397565193322642
+        ],
+        "fitted": 62
+      },
+      "residual-evolved-0-3": {
+        "formulas": [
+          "max(min(G.n3_new_top_flips,G.n7_cone_delta),(G.n3_first_flush_flips + G.n4_state_changes))",
+          "max(min(G.n3_new_top_flips,G.n7_cone_delta),max(G.n6_first_flush_flips,G.n5_state_changes))",
+          "(min(G.n3_state_changes,O.mean_longest_zero_run) * (G.n3_first_flush_flips - G.n4_state_changes))"
+        ]
+      },
+      "wrapper-random-1-1": {
+        "formulas": [
+          "min((G.n6_new_top_flips - O.shrink),(O.shrink - O.shrink))"
+        ],
+        "inner_brier": [
+          0.19369454088147456
+        ],
+        "fitted": 64
+      },
+      "wrapper-random-1-3": {
+        "formulas": [
+          "min((G.n6_new_top_flips - O.shrink),(O.shrink - O.shrink))",
+          "((G.n6_cone_delta - G.n4_state_changes) + (G.n3_first_flush_flips + O.distinct_mean))",
+          "min((G.n7_first_flush_flips - G.n5_first_flush_flips),min(G.n6_old_top_flips,G.n5_new_top_flips))"
+        ],
+        "inner_brier": [
+          0.19369454088147456,
+          0.19505770478858372,
+          0.19610730801890466
+        ],
+        "fitted": 64
+      },
+      "residual-random-1-3": {
+        "formulas": [
+          "(min(G.n4_state_changes,O.distinct_mean) * max(G.n6_new_top_flips,G.n6_state_changes))",
+          "((G.n5_state_changes * O.distinct_mean) + min(G.n6_new_top_flips,O.mean_longest_zero_run))",
+          "(min(G.n6_state_changes,G.n6_first_flush_flips) - (O.growth * G.n6_state_changes))"
+        ]
+      },
+      "wrapper-evolved-1-1": {
+        "formulas": [
+          "min((G.n6_new_top_flips - O.shrink),(O.shrink * G.n5_cone_delta))"
+        ],
+        "inner_brier": [
+          0.16748815450442564
+        ],
+        "fitted": 57
+      },
+      "wrapper-evolved-1-3": {
+        "formulas": [
+          "min((G.n6_new_top_flips - O.shrink),(O.shrink * G.n5_cone_delta))",
+          "min((G.n4_new_top_flips - O.shrink),(O.shrink * G.n5_cone_delta))",
+          "min((G.n6_new_top_flips - O.shrink),(O.shrink - O.shrink))"
+        ],
+        "inner_brier": [
+          0.16748815450442564,
+          0.1716628074871139,
+          0.19369454088147456
+        ],
+        "fitted": 57
+      },
+      "residual-evolved-1-3": {
+        "formulas": [
+          "max(max(O.censored,G.n7_first_flush_flips),(G.n5_state_changes + G.n7_new_top_flips))",
+          "(min(G.n7_state_changes,G.n4_state_changes) * max(G.n5_first_flush_flips,G.n5_state_changes))",
+          "((G.n7_state_changes - O.censored) * max(G.n5_state_changes,G.n5_state_changes))"
+        ]
+      },
+      "wrapper-random-2-1": {
+        "formulas": [
+          "((G.n7_cone_delta * G.n3_old_top_flips) - (G.n5_cone_delta + G.n4_new_top_flips))"
+        ],
+        "inner_brier": [
+          0.1827242966050653
+        ],
+        "fitted": 64
+      },
+      "wrapper-random-2-3": {
+        "formulas": [
+          "((G.n7_cone_delta * G.n3_old_top_flips) - (G.n5_cone_delta + G.n4_new_top_flips))",
+          "((O.distinct_mean + O.growth) + (G.n6_first_flush_flips * G.n6_first_flush_flips))",
+          "(max(O.shrink,G.n5_old_top_flips) * (O.max_zero_run - G.n6_state_changes))"
+        ],
+        "inner_brier": [
+          0.1827242966050653,
+          0.18987353108062435,
+          0.19223145480225548
+        ],
+        "fitted": 64
+      },
+      "residual-random-2-3": {
+        "formulas": [
+          "max((G.n6_state_changes - G.n7_old_top_flips),(G.n4_first_flush_flips * G.n6_state_changes))",
+          "min(min(O.distinct_mean,G.n5_state_changes),max(G.n3_new_top_flips,G.n6_first_flush_flips))",
+          "min(min(G.n4_state_changes,G.n3_cone_delta),(G.n5_cone_delta * O.repeated))"
+        ]
+      },
+      "wrapper-evolved-2-1": {
+        "formulas": [
+          "(max(G.n5_cone_delta,G.n4_cone_delta) + (G.n5_state_changes + O.distinct_mean))"
+        ],
+        "inner_brier": [
+          0.17525105366541247
+        ],
+        "fitted": 62
+      },
+      "wrapper-evolved-2-3": {
+        "formulas": [
+          "(max(G.n5_cone_delta,G.n4_cone_delta) + (G.n5_state_changes + O.distinct_mean))",
+          "((G.n7_cone_delta * G.n3_old_top_flips) - (G.n5_cone_delta + G.n4_new_top_flips))",
+          "(max(G.n5_cone_delta,G.n4_cone_delta) + max(O.mean_longest_zero_run,O.distinct_mean))"
+        ],
+        "inner_brier": [
+          0.17525105366541247,
+          0.1827242966050653,
+          0.1850255362396198
+        ],
+        "fitted": 62
+      },
+      "residual-evolved-2-3": {
+        "formulas": [
+          "((G.n3_cone_delta + G.n6_state_changes) * min(G.n4_state_changes,G.n4_cone_delta))",
+          "((G.n5_state_changes + G.n5_state_changes) * min(G.n5_cone_delta,G.n4_cone_delta))",
+          "((G.n5_state_changes + G.n6_state_changes) * min(G.n5_cone_delta,G.n4_cone_delta))"
+        ]
+      },
+      "wrapper-random-3-1": {
+        "formulas": [
+          "(max(G.n6_first_flush_flips,G.n7_new_top_flips) - (O.distinct_mean * G.n5_cone_delta))"
+        ],
+        "inner_brier": [
+          0.17509899025558578
+        ],
+        "fitted": 63
+      },
+      "wrapper-random-3-3": {
+        "formulas": [
+          "(max(G.n6_first_flush_flips,G.n7_new_top_flips) - (O.distinct_mean * G.n5_cone_delta))",
+          "((O.distinct_mean - G.n6_old_top_flips) + (G.n3_state_changes - O.repeated))",
+          "(max(O.distinct_mean,O.distinct_mean) - (G.n5_new_top_flips * O.mean_longest_zero_run))"
+        ],
+        "inner_brier": [
+          0.17509899025558578,
+          0.18247276246496644,
+          0.1857836020385308
+        ],
+        "fitted": 63
+      },
+      "residual-random-3-3": {
+        "formulas": [
+          "min((G.n6_old_top_flips - G.n7_state_changes),max(O.max_zero_run,G.n4_new_top_flips))",
+          "max(max(G.n6_new_top_flips,G.n4_old_top_flips),(G.n6_state_changes * G.n7_state_changes))",
+          "((G.n6_cone_delta - G.n4_old_top_flips) * (G.n6_first_flush_flips * G.n5_state_changes))"
+        ]
+      },
+      "wrapper-evolved-3-1": {
+        "formulas": [
+          "max(max(G.n4_first_flush_flips,G.n6_cone_delta),(G.n3_state_changes * O.max_zero_run))"
+        ],
+        "inner_brier": [
+          0.19269623458204369
+        ],
+        "fitted": 61
+      },
+      "wrapper-evolved-3-3": {
+        "formulas": [
+          "max(max(G.n4_first_flush_flips,G.n6_cone_delta),(G.n3_state_changes * O.max_zero_run))",
+          "max((G.n3_state_delta + G.n6_cone_delta),(G.n3_state_changes * O.max_zero_run))",
+          "max((G.n4_first_flush_flips + G.n6_cone_delta),(G.n3_state_changes * O.max_zero_run))"
+        ],
+        "inner_brier": [
+          0.19269623458204369,
+          0.19269623458204369,
+          0.1938269508035234
+        ],
+        "fitted": 61
+      },
+      "residual-evolved-3-3": {
+        "formulas": [
+          "min((G.n4_new_top_flips * G.n7_state_changes),(G.n6_new_top_flips - G.n5_state_changes))",
+          "min((G.n4_new_top_flips * G.n3_state_changes),(G.n6_new_top_flips - G.n5_state_changes))",
+          "min((G.n3_old_top_flips * G.n3_state_changes),(G.n6_new_top_flips - G.n5_state_changes))"
+        ]
+      },
+      "wrapper-random-4-1": {
+        "formulas": [
+          "max(max(O.censored,G.n5_first_flush_flips),max(O.distinct_mean,G.n5_old_top_flips))"
+        ],
+        "inner_brier": [
+          0.1847197055600292
+        ],
+        "fitted": 63
+      },
+      "wrapper-random-4-3": {
+        "formulas": [
+          "max(max(O.censored,G.n5_first_flush_flips),max(O.distinct_mean,G.n5_old_top_flips))",
+          "max((G.n6_old_top_flips + O.distinct_mean),min(O.shrink,O.censored))",
+          "max((G.n4_old_top_flips * G.n6_new_top_flips),max(O.shrink,G.n3_old_top_flips))"
+        ],
+        "inner_brier": [
+          0.1847197055600292,
+          0.18592855852954615,
+          0.19136285777965323
+        ],
+        "fitted": 63
+      },
+      "residual-random-4-3": {
+        "formulas": [
+          "((G.n4_old_top_flips + G.n3_state_changes) - (G.n7_state_changes + G.n5_state_changes))",
+          "(min(G.n4_state_changes,G.n5_cone_delta) * (G.n5_state_changes + G.n5_first_flush_flips))",
+          "((G.n5_state_changes * O.peak_bits) - (O.growth * G.n5_new_top_flips))"
+        ]
+      },
+      "wrapper-evolved-4-1": {
+        "formulas": [
+          "(max(G.n5_state_changes,O.repeated) + (O.mean_longest_zero_run * G.n7_new_top_flips))"
+        ],
+        "inner_brier": [
+          0.18618429113967164
+        ],
+        "fitted": 62
+      },
+      "wrapper-evolved-4-3": {
+        "formulas": [
+          "(max(G.n5_state_changes,O.repeated) + (O.mean_longest_zero_run * G.n7_new_top_flips))",
+          "(min(G.n5_state_changes,G.n7_cone_delta) + (O.mean_longest_zero_run * G.n7_new_top_flips))",
+          "((G.n5_state_changes * G.n7_cone_delta) + (O.mean_longest_zero_run * G.n5_cone_delta))"
+        ],
+        "inner_brier": [
+          0.18618429113967164,
+          0.19349885497697844,
+          0.19364376520237125
+        ],
+        "fitted": 62
+      },
+      "residual-evolved-4-3": {
+        "formulas": [
+          "(max(G.n4_old_top_flips,G.n3_state_changes) - (G.n7_state_changes + G.n5_state_changes))",
+          "min(min(O.distinct_mean,G.n5_state_changes),(G.n7_state_changes + G.n5_state_changes))",
+          "min(min(O.distinct_mean,G.n5_state_changes),(G.n5_state_changes + G.n5_state_changes))"
+        ]
+      }
+    },
+    {
+      "GO": {
+        "formulas": []
+      },
+      "logistic": {
+        "formulas": []
+      },
+      "wrapper-random-0-1": {
+        "formulas": [
+          "((O.distinct_mean - G.n4_first_flush_flips) + (G.n3_old_top_flips + G.n4_state_changes))"
+        ],
+        "inner_brier": [
+          0.12997442698001346
+        ],
+        "fitted": 62
+      },
+      "wrapper-random-0-3": {
+        "formulas": [
+          "((O.distinct_mean - G.n4_first_flush_flips) + (G.n3_old_top_flips + G.n4_state_changes))",
+          "((G.n7_old_top_flips + O.distinct_mean) - (G.n4_state_changes * G.n6_new_top_flips))",
+          "(min(G.n5_old_top_flips,O.growth) - (O.distinct_mean - O.peak_bits))"
+        ],
+        "inner_brier": [
+          0.12997442698001346,
+          0.13517390746298208,
+          0.13928425153380916
+        ],
+        "fitted": 62
+      },
+      "residual-random-0-3": {
+        "formulas": [
+          "(min(G.n6_old_top_flips,O.repeated) + (G.n7_old_top_flips - G.n4_state_changes))",
+          "min((G.n3_state_changes - G.n6_old_top_flips),(O.distinct_mean + G.n4_state_changes))",
+          "((G.n4_old_top_flips - G.n3_state_changes) * (G.n4_new_top_flips + G.n4_state_changes))"
+        ]
+      },
+      "wrapper-evolved-0-1": {
+        "formulas": [
+          "(max(G.n5_new_top_flips,G.n6_cone_delta) - (G.n5_old_top_flips * G.n6_cone_delta))"
+        ],
+        "inner_brier": [
+          0.11210098284227357
+        ],
+        "fitted": 62
+      },
+      "wrapper-evolved-0-3": {
+        "formulas": [
+          "(max(G.n5_new_top_flips,G.n6_cone_delta) - (G.n5_old_top_flips * G.n6_cone_delta))",
+          "((G.n5_new_top_flips + G.n6_cone_delta) - (G.n5_old_top_flips * G.n6_cone_delta))",
+          "((G.n6_state_changes + G.n3_old_top_flips) + min(G.n4_cone_delta,O.distinct_mean))"
+        ],
+        "inner_brier": [
+          0.11210098284227357,
+          0.1124099754276635,
+          0.11506310490796812
+        ],
+        "fitted": 62
+      },
+      "residual-evolved-0-3": {
+        "formulas": [
+          "max((G.n6_state_changes - O.censored),(G.n3_state_changes * G.n5_first_flush_flips))",
+          "min((G.n6_state_changes * G.n4_cone_delta),(G.n3_state_changes * O.mean_longest_zero_run))",
+          "max((G.n6_state_changes - O.censored),(G.n3_state_changes * G.n7_first_flush_flips))"
+        ]
+      },
+      "wrapper-random-1-1": {
+        "formulas": [
+          "((O.distinct_mean * G.n3_cone_delta) - (G.n5_state_changes + G.n5_state_changes))"
+        ],
+        "inner_brier": [
+          0.13124125256671848
+        ],
+        "fitted": 63
+      },
+      "wrapper-random-1-3": {
+        "formulas": [
+          "((O.distinct_mean * G.n3_cone_delta) - (G.n5_state_changes + G.n5_state_changes))",
+          "max(max(G.n7_old_top_flips,G.n5_old_top_flips),(O.shrink - O.mean_longest_zero_run))",
+          "((G.n4_first_flush_flips * G.n3_old_top_flips) * (G.n3_cone_delta + O.growth))"
+        ],
+        "inner_brier": [
+          0.13124125256671848,
+          0.1420893798618413,
+          0.14209518010886238
+        ],
+        "fitted": 63
+      },
+      "residual-random-1-3": {
+        "formulas": [
+          "(max(O.censored,G.n4_old_top_flips) - (G.n6_state_changes * G.n3_first_flush_flips))",
+          "((G.n5_first_flush_flips * G.n7_first_flush_flips) - (G.n4_old_top_flips + G.n4_old_top_flips))",
+          "((G.n5_state_changes + G.n6_first_flush_flips) + (G.n6_state_changes * O.mean_longest_zero_run))"
+        ]
+      },
+      "wrapper-evolved-1-1": {
+        "formulas": [
+          "(min(G.n5_first_flush_flips,G.n6_old_top_flips) + min(G.n6_state_changes,O.shrink))"
+        ],
+        "inner_brier": [
+          0.13785675044363993
+        ],
+        "fitted": 57
+      },
+      "wrapper-evolved-1-3": {
+        "formulas": [
+          "(min(G.n5_first_flush_flips,G.n6_old_top_flips) + min(G.n6_state_changes,O.shrink))",
+          "max((G.n3_state_delta + G.n4_old_top_flips),min(G.n3_first_flush_flips,O.shrink))",
+          "max((G.n3_state_delta + G.n4_old_top_flips),min(G.n5_first_flush_flips,O.shrink))"
+        ],
+        "inner_brier": [
+          0.13785675044363993,
+          0.13945292259952055,
+          0.13945292259952055
+        ],
+        "fitted": 57
+      },
+      "residual-evolved-1-3": {
+        "formulas": [
+          "((G.n4_state_changes - G.n4_old_top_flips) + min(O.max_zero_run,G.n5_state_changes))",
+          "min((G.n3_first_flush_flips - G.n4_state_changes),min(O.max_zero_run,G.n5_state_changes))",
+          "min((G.n3_first_flush_flips - G.n4_state_changes),min(G.n5_first_flush_flips,G.n5_state_changes))"
+        ]
+      },
+      "wrapper-random-2-1": {
+        "formulas": [
+          "((O.distinct_mean - O.mean_longest_zero_run) * (G.n4_first_flush_flips - G.n5_cone_delta))"
+        ],
+        "inner_brier": [
+          0.11947166216356692
+        ],
+        "fitted": 63
+      },
+      "wrapper-random-2-3": {
+        "formulas": [
+          "((O.distinct_mean - O.mean_longest_zero_run) * (G.n4_first_flush_flips - G.n5_cone_delta))",
+          "((G.n6_new_top_flips * O.shrink) - max(G.n4_old_top_flips,O.shrink))",
+          "((G.n6_cone_delta * O.max_zero_run) * (G.n5_new_top_flips - G.n7_old_top_flips))"
+        ],
+        "inner_brier": [
+          0.11947166216356692,
+          0.1380267910347226,
+          0.13833447231422466
+        ],
+        "fitted": 63
+      },
+      "residual-random-2-3": {
+        "formulas": [
+          "max((G.n5_first_flush_flips - G.n7_old_top_flips),min(G.n4_state_changes,G.n7_new_top_flips))",
+          "min((G.n7_state_changes * O.distinct_mean),min(G.n6_cone_delta,G.n7_cone_delta))",
+          "min(min(G.n6_old_top_flips,G.n5_cone_delta),max(G.n4_old_top_flips,G.n5_old_top_flips))"
+        ]
+      },
+      "wrapper-evolved-2-1": {
+        "formulas": [
+          "((G.n7_new_top_flips * O.distinct_mean) + (G.n5_new_top_flips - G.n7_old_top_flips))"
+        ],
+        "inner_brier": [
+          0.13154968358678906
+        ],
+        "fitted": 59
+      },
+      "wrapper-evolved-2-3": {
+        "formulas": [
+          "((G.n7_new_top_flips * O.distinct_mean) + (G.n5_new_top_flips - G.n7_old_top_flips))",
+          "((G.n7_new_top_flips - O.distinct_mean) + (G.n5_new_top_flips - G.n7_old_top_flips))",
+          "((G.n7_new_top_flips * O.distinct_mean) + (O.max_zero_run - G.n7_old_top_flips))"
+        ],
+        "inner_brier": [
+          0.13154968358678906,
+          0.13518016144044007,
+          0.1360901268842919
+        ],
+        "fitted": 59
+      },
+      "residual-evolved-2-3": {
+        "formulas": [
+          "max((G.n5_first_flush_flips - G.n7_old_top_flips),(G.n7_state_changes * G.n7_first_flush_flips))",
+          "max((G.n5_first_flush_flips - G.n7_old_top_flips),(G.n7_state_changes * O.growth))",
+          "max((G.n5_first_flush_flips - G.n7_old_top_flips),min(G.n4_state_changes,G.n7_new_top_flips))"
+        ]
+      },
+      "wrapper-random-3-1": {
+        "formulas": [
+          "max((G.n7_first_flush_flips - O.growth),(G.n5_state_changes + O.distinct_mean))"
+        ],
+        "inner_brier": [
+          0.13302527646526227
+        ],
+        "fitted": 63
+      },
+      "wrapper-random-3-3": {
+        "formulas": [
+          "max((G.n7_first_flush_flips - O.growth),(G.n5_state_changes + O.distinct_mean))",
+          "((G.n4_old_top_flips + G.n5_new_top_flips) * max(G.n4_old_top_flips,G.n6_state_changes))",
+          "min(min(G.n5_cone_delta,O.distinct_mean),(G.n5_old_top_flips * G.n3_old_top_flips))"
+        ],
+        "inner_brier": [
+          0.13302527646526227,
+          0.13933249618052093,
+          0.13941753102990706
+        ],
+        "fitted": 63
+      },
+      "residual-random-3-3": {
+        "formulas": [
+          "(min(G.n3_cone_delta,G.n3_state_changes) + max(G.n3_new_top_flips,G.n7_first_flush_flips))",
+          "max((G.n4_state_changes * G.n6_state_changes),min(G.n7_state_changes,G.n4_cone_delta))",
+          "min(max(G.n6_state_changes,G.n7_state_changes),(G.n4_cone_delta * G.n7_first_flush_flips))"
+        ]
+      },
+      "wrapper-evolved-3-1": {
+        "formulas": [
+          "max((O.peak_bits - O.distinct_mean),(G.n6_first_flush_flips - G.n6_first_flush_flips))"
+        ],
+        "inner_brier": [
+          0.13794458727799228
+        ],
+        "fitted": 63
+      },
+      "wrapper-evolved-3-3": {
+        "formulas": [
+          "max((O.peak_bits - O.distinct_mean),(G.n6_first_flush_flips - G.n6_first_flush_flips))",
+          "max((O.peak_bits - O.distinct_mean),(G.n6_state_changes * G.n6_cone_delta))",
+          "((O.peak_bits - O.distinct_mean) + (G.n3_old_top_flips * G.n6_cone_delta))"
+        ],
+        "inner_brier": [
+          0.13794458727799228,
+          0.1400618685372404,
+          0.14071034117299136
+        ],
+        "fitted": 63
+      },
+      "residual-evolved-3-3": {
+        "formulas": [
+          "((G.n6_state_changes - G.n5_old_top_flips) + min(G.n7_state_changes,G.n4_cone_delta))",
+          "((G.n6_state_changes - G.n5_old_top_flips) + min(G.n6_state_changes,G.n4_cone_delta))",
+          "max((G.n4_state_changes * G.n6_state_changes),min(G.n7_state_changes,G.n4_cone_delta))"
+        ]
+      },
+      "wrapper-random-4-1": {
+        "formulas": [
+          "(min(G.n7_cone_delta,O.distinct_mean) - max(G.n6_state_changes,G.n6_new_top_flips))"
+        ],
+        "inner_brier": [
+          0.13035751243227697
+        ],
+        "fitted": 63
+      },
+      "wrapper-random-4-3": {
+        "formulas": [
+          "(min(G.n7_cone_delta,O.distinct_mean) - max(G.n6_state_changes,G.n6_new_top_flips))",
+          "max(max(O.distinct_mean,G.n4_state_changes),(G.n7_old_top_flips + O.repeated))",
+          "(max(G.n4_new_top_flips,O.distinct_mean) + max(O.max_zero_run,G.n4_first_flush_flips))"
+        ],
+        "inner_brier": [
+          0.13035751243227697,
+          0.13312505786561377,
+          0.13933621254652737
+        ],
+        "fitted": 63
+      },
+      "residual-random-4-3": {
+        "formulas": [
+          "(min(G.n6_state_changes,G.n5_old_top_flips) + (G.n7_old_top_flips - G.n7_state_changes))",
+          "max((G.n5_new_top_flips * G.n3_first_flush_flips),(G.n6_state_changes * G.n6_cone_delta))",
+          "(min(G.n7_old_top_flips,G.n6_first_flush_flips) + max(G.n4_old_top_flips,G.n6_old_top_flips))"
+        ]
+      },
+      "wrapper-evolved-4-1": {
+        "formulas": [
+          "(max(G.n4_new_top_flips,O.distinct_mean) + min(G.n6_state_changes,G.n6_cone_delta))"
+        ],
+        "inner_brier": [
+          0.13254418081411942
+        ],
+        "fitted": 57
+      },
+      "wrapper-evolved-4-3": {
+        "formulas": [
+          "(max(G.n4_new_top_flips,O.distinct_mean) + min(G.n6_state_changes,G.n6_cone_delta))",
+          "(max(G.n4_first_flush_flips,O.distinct_mean) + min(G.n5_state_changes,G.n6_cone_delta))",
+          "max(max(O.distinct_mean,G.n4_state_changes),(G.n7_old_top_flips + O.repeated))"
+        ],
+        "inner_brier": [
+          0.13254418081411942,
+          0.13254418081411942,
+          0.13312505786561377
+        ],
+        "fitted": 57
+      },
+      "residual-evolved-4-3": {
+        "formulas": [
+          "min((G.n4_old_top_flips - G.n4_state_changes),max(G.n6_state_changes,G.n6_cone_delta))",
+          "min((G.n4_old_top_flips - G.n4_state_changes),(G.n6_state_changes * G.n6_cone_delta))",
+          "min((G.n4_old_top_flips - G.n4_state_changes),min(G.n6_state_changes,G.n6_cone_delta))"
+        ]
+      }
+    }
+  ]
+}
