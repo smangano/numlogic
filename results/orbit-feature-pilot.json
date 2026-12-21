@@ -1,0 +1,733 @@
+{
+  "summary": {
+    "GO": {
+      "first_hits": 27,
+      "exclusive": 26,
+      "family_accuracy": 0.8666666666666667,
+      "brier": 0.01752712356542446,
+      "missed": [
+        21164,
+        39633
+      ]
+    },
+    "random-0": {
+      "first_hits": 25,
+      "exclusive": 24,
+      "family_accuracy": 0.8222222222222223,
+      "brier": 0.019587183815935733,
+      "missed": [
+        1674,
+        14036,
+        14246,
+        21164
+      ]
+    },
+    "evolved-0": {
+      "first_hits": 24,
+      "exclusive": 23,
+      "family_accuracy": 0.7555555555555556,
+      "brier": 0.019789311978640388,
+      "missed": [
+        1674,
+        14036,
+        14246,
+        21164,
+        39633
+      ]
+    },
+    "random-1": {
+      "first_hits": 25,
+      "exclusive": 24,
+      "family_accuracy": 0.8222222222222223,
+      "brier": 0.01942570686362952,
+      "missed": [
+        1674,
+        14036,
+        21164,
+        39633
+      ]
+    },
+    "evolved-1": {
+      "first_hits": 24,
+      "exclusive": 23,
+      "family_accuracy": 0.7555555555555556,
+      "brier": 0.019663370394376205,
+      "missed": [
+        1674,
+        14036,
+        14246,
+        21164,
+        39633
+      ]
+    },
+    "random-2": {
+      "first_hits": 24,
+      "exclusive": 23,
+      "family_accuracy": 0.7555555555555556,
+      "brier": 0.02011620789296236,
+      "missed": [
+        1674,
+        14036,
+        14246,
+        21164,
+        39633
+      ]
+    },
+    "evolved-2": {
+      "first_hits": 24,
+      "exclusive": 23,
+      "family_accuracy": 0.7555555555555556,
+      "brier": 0.020617575734724652,
+      "missed": [
+        1674,
+        14036,
+        14246,
+        21164,
+        39633
+      ]
+    },
+    "random-3": {
+      "first_hits": 24,
+      "exclusive": 23,
+      "family_accuracy": 0.7555555555555556,
+      "brier": 0.01964126156773988,
+      "missed": [
+        1674,
+        14036,
+        14246,
+        21164,
+        39633
+      ]
+    },
+    "evolved-3": {
+      "first_hits": 24,
+      "exclusive": 23,
+      "family_accuracy": 0.7555555555555556,
+      "brier": 0.019482003615752495,
+      "missed": [
+        1674,
+        14036,
+        14246,
+        21164,
+        39633
+      ]
+    },
+    "random-4": {
+      "first_hits": 24,
+      "exclusive": 23,
+      "family_accuracy": 0.7555555555555556,
+      "brier": 0.02005495644743659,
+      "missed": [
+        1674,
+        14036,
+        14246,
+        21164,
+        39633
+      ]
+    },
+    "evolved-4": {
+      "first_hits": 24,
+      "exclusive": 23,
+      "family_accuracy": 0.7555555555555556,
+      "brier": 0.01970371313734979,
+      "missed": [
+        1674,
+        14036,
+        14246,
+        21164,
+        39633
+      ]
+    }
+  },
+  "forest_sensitivity": {
+    "10018": {
+      "GO": 27,
+      "random-0": 26,
+      "evolved-0": 25,
+      "random-1": 26,
+      "evolved-1": 25,
+      "random-2": 25,
+      "evolved-2": 25,
+      "random-3": 26,
+      "evolved-3": 26,
+      "random-4": 26,
+      "evolved-4": 25
+    },
+    "10019": {
+      "GO": 27,
+      "random-0": 27,
+      "evolved-0": 27,
+      "random-1": 27,
+      "evolved-1": 27,
+      "random-2": 27,
+      "evolved-2": 27,
+      "random-3": 27,
+      "evolved-3": 27,
+      "random-4": 27,
+      "evolved-4": 27
+    },
+    "10020": {
+      "GO": 27,
+      "random-0": 27,
+      "evolved-0": 26,
+      "random-1": 27,
+      "evolved-1": 26,
+      "random-2": 27,
+      "evolved-2": 26,
+      "random-3": 25,
+      "evolved-3": 26,
+      "random-4": 26,
+      "evolved-4": 24
+    },
+    "10021": {
+      "GO": 26,
+      "random-0": 27,
+      "evolved-0": 27,
+      "random-1": 27,
+      "evolved-1": 27,
+      "random-2": 27,
+      "evolved-2": 26,
+      "random-3": 27,
+      "evolved-3": 27,
+      "random-4": 27,
+      "evolved-4": 27
+    },
+    "10022": {
+      "GO": 24,
+      "random-0": 27,
+      "evolved-0": 26,
+      "random-1": 27,
+      "evolved-1": 26,
+      "random-2": 26,
+      "evolved-2": 26,
+      "random-3": 24,
+      "evolved-3": 25,
+      "random-4": 26,
+      "evolved-4": 24
+    }
+  },
+  "distinct_new_training_orders": {
+    "random-0": [
+      2,
+      3,
+      2,
+      3,
+      3
+    ],
+    "evolved-0": [
+      2,
+      3,
+      1,
+      3,
+      2
+    ],
+    "random-1": [
+      2,
+      3,
+      3,
+      2,
+      3
+    ],
+    "evolved-1": [
+      0,
+      0,
+      2,
+      1,
+      2
+    ],
+    "random-2": [
+      2,
+      2,
+      3,
+      3,
+      2
+    ],
+    "evolved-2": [
+      1,
+      3,
+      0,
+      0,
+      3
+    ],
+    "random-3": [
+      3,
+      3,
+      3,
+      3,
+      2
+    ],
+    "evolved-3": [
+      1,
+      3,
+      3,
+      3,
+      1
+    ],
+    "random-4": [
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "evolved-4": [
+      2,
+      0,
+      0,
+      1,
+      2
+    ]
+  },
+  "formulas": [
+    [
+      "random-0",
+      0,
+      [
+        "min((O.censored + G.n4_state_changes),(G.n3_state_changes * G.n4_state_changes))",
+        "(max(G.n3_cone_delta,O.peak_bits) * (G.n5_state_changes * G.n3_state_changes))",
+        "((O.growth + G.n7_old_top_flips) * (G.n5_state_changes * G.n5_cone_delta))"
+      ]
+    ],
+    [
+      "evolved-0",
+      0,
+      [
+        "((G.n5_first_flush_flips + O.peak_bits) * (G.n5_state_changes * G.n3_state_changes))",
+        "min(max(G.n5_first_flush_flips,O.peak_bits),(G.n5_state_changes * G.n3_state_changes))",
+        "(max(G.n3_cone_delta,O.peak_bits) * (G.n5_state_changes * G.n3_state_changes))"
+      ]
+    ],
+    [
+      "random-1",
+      0,
+      [
+        "min(min(G.n5_state_changes,O.repeated),(G.n6_cone_delta - G.n3_old_top_flips))",
+        "((G.n6_state_changes + G.n4_state_changes) * (G.n4_old_top_flips - O.distinct_mean))",
+        "((O.repeated * G.n4_state_changes) * (G.n6_old_top_flips - G.n7_state_changes))"
+      ]
+    ],
+    [
+      "evolved-1",
+      0,
+      [
+        "(min(G.n5_state_changes,O.repeated) - (G.n4_state_changes + G.n5_state_changes))",
+        "(min(G.n7_state_changes,O.repeated) - (G.n4_state_changes + G.n5_state_changes))",
+        "min(min(G.n5_state_changes,O.repeated),(G.n6_cone_delta - G.n3_old_top_flips))"
+      ]
+    ],
+    [
+      "random-2",
+      0,
+      [
+        "((G.n3_state_changes * O.repeated) * (O.repeated + G.n4_new_top_flips))",
+        "min(max(O.repeated,G.n4_first_flush_flips),(O.max_zero_run * G.n6_state_changes))",
+        "((O.mean_longest_zero_run * G.n7_cone_delta) * max(G.n5_state_changes,G.n7_state_changes))"
+      ]
+    ],
+    [
+      "evolved-2",
+      0,
+      [
+        "((G.n3_state_changes * O.repeated) * (O.repeated + G.n4_new_top_flips))",
+        "((G.n3_state_changes * O.repeated) * min(O.peak_bits,G.n6_state_changes))",
+        "min(min(O.mean_longest_zero_run,G.n4_state_changes),max(O.repeated,G.n4_new_top_flips))"
+      ]
+    ],
+    [
+      "random-3",
+      0,
+      [
+        "((G.n5_state_changes * G.n7_state_changes) + (O.censored * G.n6_old_top_flips))",
+        "((G.n5_state_changes * G.n7_cone_delta) + (G.n6_first_flush_flips * O.censored))",
+        "((G.n7_state_changes - G.n6_cone_delta) + (G.n6_state_changes * O.distinct_mean))"
+      ]
+    ],
+    [
+      "evolved-3",
+      0,
+      [
+        "((O.repeated + G.n5_state_changes) - min(O.mean_longest_zero_run,O.repeated))",
+        "min((G.n5_state_changes + G.n5_state_changes),min(O.mean_longest_zero_run,O.repeated))",
+        "max((G.n5_state_changes + G.n5_state_changes),min(O.mean_longest_zero_run,O.repeated))"
+      ]
+    ],
+    [
+      "random-4",
+      0,
+      [
+        "((G.n3_state_changes + G.n4_state_changes) * (G.n5_state_changes - G.n3_new_top_flips))",
+        "(min(G.n7_first_flush_flips,O.max_zero_run) * (G.n3_first_flush_flips * G.n3_state_changes))",
+        "((G.n4_new_top_flips + G.n3_state_delta) - (G.n3_state_changes + G.n3_state_changes))"
+      ]
+    ],
+    [
+      "evolved-4",
+      0,
+      [
+        "min((G.n3_state_changes * G.n3_state_changes),(G.n6_first_flush_flips + G.n7_state_changes))",
+        "min((G.n3_state_changes * G.n3_state_changes),max(G.n5_state_changes,G.n4_new_top_flips))",
+        "min(max(G.n3_state_changes,G.n6_old_top_flips),(G.n4_state_changes * G.n7_cone_delta))"
+      ]
+    ],
+    [
+      "random-0",
+      1,
+      [
+        "min((O.shrink * O.repeated),(G.n5_old_top_flips - G.n6_state_changes))",
+        "((O.max_zero_run + G.n7_state_changes) * (G.n4_state_changes * O.peak_bits))",
+        "((G.n3_first_flush_flips * G.n7_state_changes) * (G.n3_first_flush_flips - G.n5_first_flush_flips))"
+      ]
+    ],
+    [
+      "evolved-0",
+      1,
+      [
+        "((G.n6_state_changes + G.n3_first_flush_flips) - min(G.n7_old_top_flips,G.n6_first_flush_flips))",
+        "(min(G.n5_old_top_flips,O.repeated) * min(G.n3_new_top_flips,G.n6_first_flush_flips))",
+        "((G.n6_state_changes + G.n4_first_flush_flips) - min(G.n7_first_flush_flips,G.n6_first_flush_flips))"
+      ]
+    ],
+    [
+      "random-1",
+      1,
+      [
+        "(min(G.n5_first_flush_flips,G.n6_state_changes) - min(G.n7_state_changes,G.n5_new_top_flips))",
+        "max((G.n3_new_top_flips - O.shrink),(G.n5_old_top_flips + O.shrink))",
+        "((G.n5_old_top_flips - G.n4_state_changes) - min(G.n5_first_flush_flips,G.n4_new_top_flips))"
+      ]
+    ],
+    [
+      "evolved-1",
+      1,
+      [
+        "max(min(G.n4_state_changes,O.repeated),min(G.n7_state_changes,G.n5_new_top_flips))",
+        "max(min(G.n5_state_changes,O.repeated),min(G.n7_state_changes,G.n5_new_top_flips))",
+        "(min(G.n4_state_changes,O.repeated) * max(G.n7_state_changes,G.n5_new_top_flips))"
+      ]
+    ],
+    [
+      "random-2",
+      1,
+      [
+        "min(max(G.n6_old_top_flips,G.n3_old_top_flips),(G.n4_old_top_flips - G.n7_state_changes))",
+        "max((G.n7_new_top_flips - G.n7_new_top_flips),min(G.n4_state_changes,G.n5_state_changes))",
+        "((G.n6_first_flush_flips - G.n3_state_delta) * min(G.n5_state_changes,O.peak_bits))"
+      ]
+    ],
+    [
+      "evolved-2",
+      1,
+      [
+        "(max(G.n7_state_changes,O.repeated) * (G.n4_old_top_flips - G.n7_state_changes))",
+        "min(max(O.shrink,O.repeated),(G.n4_old_top_flips - G.n7_state_changes))",
+        "(max(O.growth,O.repeated) * (G.n4_old_top_flips - G.n7_state_changes))"
+      ]
+    ],
+    [
+      "random-3",
+      1,
+      [
+        "min(max(G.n4_old_top_flips,G.n4_old_top_flips),(G.n7_old_top_flips - G.n3_state_changes))",
+        "min((G.n3_first_flush_flips + O.shrink),(G.n6_state_changes - O.shrink))",
+        "max(max(O.censored,G.n5_state_changes),min(G.n6_first_flush_flips,O.repeated))"
+      ]
+    ],
+    [
+      "evolved-3",
+      1,
+      [
+        "((G.n4_state_changes * O.mean_longest_zero_run) - (G.n7_old_top_flips - G.n3_state_changes))",
+        "((G.n4_state_changes * G.n6_first_flush_flips) - (G.n7_old_top_flips - G.n3_state_changes))",
+        "((G.n4_state_changes * G.n7_first_flush_flips) - (G.n7_old_top_flips - G.n3_state_changes))"
+      ]
+    ],
+    [
+      "random-4",
+      1,
+      [
+        "min(min(G.n4_state_changes,G.n7_first_flush_flips),(G.n6_first_flush_flips + G.n7_state_changes))",
+        "((O.peak_bits + O.distinct_mean) * min(G.n7_state_changes,G.n6_state_changes))",
+        "max((G.n4_state_changes - G.n4_state_changes),(O.repeated * G.n3_state_changes))"
+      ]
+    ],
+    [
+      "evolved-4",
+      1,
+      [
+        "min(min(G.n4_state_changes,G.n7_first_flush_flips),min(G.n7_state_changes,G.n6_first_flush_flips))",
+        "min(min(G.n4_state_changes,G.n7_first_flush_flips),min(G.n6_first_flush_flips,G.n7_state_changes))",
+        "min(min(G.n4_state_changes,G.n7_first_flush_flips),min(G.n5_state_changes,G.n6_first_flush_flips))"
+      ]
+    ],
+    [
+      "random-0",
+      2,
+      [
+        "max(min(G.n4_state_changes,O.max_zero_run),min(G.n5_state_changes,G.n6_first_flush_flips))",
+        "((G.n3_state_changes * G.n6_state_changes) * (G.n7_cone_delta * G.n7_state_changes))",
+        "(min(G.n5_cone_delta,O.repeated) + (O.mean_longest_zero_run * G.n7_state_changes))"
+      ]
+    ],
+    [
+      "evolved-0",
+      2,
+      [
+        "((O.max_zero_run + G.n3_state_delta) * min(G.n5_state_changes,G.n6_first_flush_flips))",
+        "min(min(G.n4_state_changes,O.max_zero_run),min(G.n5_state_changes,G.n6_first_flush_flips))",
+        "max(min(G.n4_state_changes,O.max_zero_run),min(G.n5_state_changes,G.n6_first_flush_flips))"
+      ]
+    ],
+    [
+      "random-1",
+      2,
+      [
+        "(min(G.n7_state_changes,G.n7_first_flush_flips) * max(G.n6_new_top_flips,G.n6_first_flush_flips))",
+        "((G.n4_state_changes * G.n5_new_top_flips) + (G.n5_state_changes * O.distinct_mean))",
+        "min(max(G.n5_old_top_flips,G.n5_cone_delta),(G.n4_state_changes * G.n4_first_flush_flips))"
+      ]
+    ],
+    [
+      "evolved-1",
+      2,
+      [
+        "((G.n4_first_flush_flips * G.n4_state_changes) + (G.n5_state_changes * O.mean_longest_zero_run))",
+        "((G.n4_state_changes * G.n4_state_changes) + (G.n5_state_changes * G.n6_first_flush_flips))",
+        "((G.n4_state_changes * G.n4_state_changes) + (G.n5_state_changes * G.n7_state_changes))"
+      ]
+    ],
+    [
+      "random-2",
+      2,
+      [
+        "max((G.n5_state_changes * G.n3_old_top_flips),min(G.n5_first_flush_flips,G.n7_state_changes))",
+        "(min(G.n5_state_changes,O.shrink) - (G.n7_state_changes * O.mean_longest_zero_run))",
+        "(min(O.peak_bits,G.n4_first_flush_flips) * (G.n5_state_changes * O.peak_bits))"
+      ]
+    ],
+    [
+      "evolved-2",
+      2,
+      [
+        "max((G.n5_state_changes * G.n3_old_top_flips),(G.n7_state_changes * G.n7_state_changes))",
+        "max((G.n5_state_changes * G.n4_state_changes),min(G.n5_first_flush_flips,G.n7_state_changes))",
+        "max((G.n5_state_changes * G.n3_first_flush_flips),(G.n7_state_changes * G.n7_state_changes))"
+      ]
+    ],
+    [
+      "random-3",
+      2,
+      [
+        "(min(G.n7_state_changes,G.n3_state_changes) - min(G.n6_first_flush_flips,G.n6_old_top_flips))",
+        "((O.max_zero_run - O.max_zero_run) - (O.growth * G.n5_state_changes))",
+        "min((G.n7_state_changes + O.shrink),(G.n4_state_changes * G.n3_old_top_flips))"
+      ]
+    ],
+    [
+      "evolved-3",
+      2,
+      [
+        "((G.n7_state_changes * O.max_zero_run) - min(G.n6_first_flush_flips,G.n6_old_top_flips))",
+        "(min(G.n7_state_changes,G.n3_state_changes) * max(G.n6_first_flush_flips,G.n6_old_top_flips))",
+        "(min(G.n7_state_changes,G.n3_state_changes) * (O.growth - G.n5_state_changes))"
+      ]
+    ],
+    [
+      "random-4",
+      2,
+      [
+        "min(max(G.n4_cone_delta,O.censored),min(G.n6_first_flush_flips,G.n5_state_changes))",
+        "min(max(G.n3_new_top_flips,O.peak_bits),(G.n3_first_flush_flips * G.n6_state_changes))",
+        "(min(G.n7_state_changes,G.n5_cone_delta) * (G.n4_state_changes - O.repeated))"
+      ]
+    ],
+    [
+      "evolved-4",
+      2,
+      [
+        "(min(G.n7_state_changes,O.max_zero_run) * (G.n4_state_changes - O.repeated))",
+        "(min(G.n7_state_changes,G.n3_state_changes) * (G.n4_state_changes - O.repeated))",
+        "max(min(G.n7_state_changes,G.n3_state_changes),(G.n6_state_changes - O.mean_longest_zero_run))"
+      ]
+    ],
+    [
+      "random-0",
+      3,
+      [
+        "max(min(G.n3_new_top_flips,G.n7_cone_delta),max(G.n6_first_flush_flips,G.n5_state_changes))",
+        "((G.n6_first_flush_flips - G.n4_first_flush_flips) + (O.shrink - G.n6_state_changes))",
+        "((G.n7_old_top_flips - G.n3_first_flush_flips) * (G.n4_first_flush_flips + G.n4_first_flush_flips))"
+      ]
+    ],
+    [
+      "evolved-0",
+      3,
+      [
+        "max(min(G.n3_new_top_flips,G.n7_cone_delta),(G.n3_first_flush_flips + G.n4_state_changes))",
+        "max(min(G.n3_new_top_flips,G.n7_cone_delta),max(G.n6_first_flush_flips,G.n5_state_changes))",
+        "(min(G.n3_state_changes,O.mean_longest_zero_run) * (G.n3_first_flush_flips - G.n4_state_changes))"
+      ]
+    ],
+    [
+      "random-1",
+      3,
+      [
+        "(min(G.n4_state_changes,O.distinct_mean) * max(G.n6_new_top_flips,G.n6_state_changes))",
+        "((G.n5_state_changes * O.distinct_mean) + min(G.n6_new_top_flips,O.mean_longest_zero_run))",
+        "(min(G.n6_state_changes,G.n6_first_flush_flips) - (O.growth * G.n6_state_changes))"
+      ]
+    ],
+    [
+      "evolved-1",
+      3,
+      [
+        "max(max(O.censored,G.n7_first_flush_flips),(G.n5_state_changes + G.n7_new_top_flips))",
+        "(min(G.n7_state_changes,G.n4_state_changes) * max(G.n5_first_flush_flips,G.n5_state_changes))",
+        "((G.n7_state_changes - O.censored) * max(G.n5_state_changes,G.n5_state_changes))"
+      ]
+    ],
+    [
+      "random-2",
+      3,
+      [
+        "max((G.n6_state_changes - G.n7_old_top_flips),(G.n4_first_flush_flips * G.n6_state_changes))",
+        "min(min(O.distinct_mean,G.n5_state_changes),max(G.n3_new_top_flips,G.n6_first_flush_flips))",
+        "min(min(G.n4_state_changes,G.n3_cone_delta),(G.n5_cone_delta * O.repeated))"
+      ]
+    ],
+    [
+      "evolved-2",
+      3,
+      [
+        "((G.n3_cone_delta + G.n6_state_changes) * min(G.n4_state_changes,G.n4_cone_delta))",
+        "((G.n5_state_changes + G.n5_state_changes) * min(G.n5_cone_delta,G.n4_cone_delta))",
+        "((G.n5_state_changes + G.n6_state_changes) * min(G.n5_cone_delta,G.n4_cone_delta))"
+      ]
+    ],
+    [
+      "random-3",
+      3,
+      [
+        "min((G.n6_old_top_flips - G.n7_state_changes),max(O.max_zero_run,G.n4_new_top_flips))",
+        "max(max(G.n6_new_top_flips,G.n4_old_top_flips),(G.n6_state_changes * G.n7_state_changes))",
+        "((G.n6_cone_delta - G.n4_old_top_flips) * (G.n6_first_flush_flips * G.n5_state_changes))"
+      ]
+    ],
+    [
+      "evolved-3",
+      3,
+      [
+        "min((G.n4_new_top_flips * G.n7_state_changes),(G.n6_new_top_flips - G.n5_state_changes))",
+        "min((G.n4_new_top_flips * G.n3_state_changes),(G.n6_new_top_flips - G.n5_state_changes))",
+        "min((G.n3_old_top_flips * G.n3_state_changes),(G.n6_new_top_flips - G.n5_state_changes))"
+      ]
+    ],
+    [
+      "random-4",
+      3,
+      [
+        "((G.n4_old_top_flips + G.n3_state_changes) - (G.n7_state_changes + G.n5_state_changes))",
+        "(min(G.n4_state_changes,G.n5_cone_delta) * (G.n5_state_changes + G.n5_first_flush_flips))",
+        "((G.n5_state_changes * O.peak_bits) - (O.growth * G.n5_new_top_flips))"
+      ]
+    ],
+    [
+      "evolved-4",
+      3,
+      [
+        "(max(G.n4_old_top_flips,G.n3_state_changes) - (G.n7_state_changes + G.n5_state_changes))",
+        "min(min(O.distinct_mean,G.n5_state_changes),(G.n7_state_changes + G.n5_state_changes))",
+        "min(min(O.distinct_mean,G.n5_state_changes),(G.n5_state_changes + G.n5_state_changes))"
+      ]
+    ],
+    [
+      "random-0",
+      4,
+      [
+        "(min(G.n6_old_top_flips,O.repeated) + (G.n7_old_top_flips - G.n4_state_changes))",
+        "min((G.n3_state_changes - G.n6_old_top_flips),(O.distinct_mean + G.n4_state_changes))",
+        "((G.n4_old_top_flips - G.n3_state_changes) * (G.n4_new_top_flips + G.n4_state_changes))"
+      ]
+    ],
+    [
+      "evolved-0",
+      4,
+      [
+        "max((G.n6_state_changes - O.censored),(G.n3_state_changes * G.n5_first_flush_flips))",
+        "min((G.n6_state_changes * G.n4_cone_delta),(G.n3_state_changes * O.mean_longest_zero_run))",
+        "max((G.n6_state_changes - O.censored),(G.n3_state_changes * G.n7_first_flush_flips))"
+      ]
+    ],
+    [
+      "random-1",
+      4,
+      [
+        "(max(O.censored,G.n4_old_top_flips) - (G.n6_state_changes * G.n3_first_flush_flips))",
+        "((G.n5_first_flush_flips * G.n7_first_flush_flips) - (G.n4_old_top_flips + G.n4_old_top_flips))",
+        "((G.n5_state_changes + G.n6_first_flush_flips) + (G.n6_state_changes * O.mean_longest_zero_run))"
+      ]
+    ],
+    [
+      "evolved-1",
+      4,
+      [
+        "((G.n4_state_changes - G.n4_old_top_flips) + min(O.max_zero_run,G.n5_state_changes))",
+        "min((G.n3_first_flush_flips - G.n4_state_changes),min(O.max_zero_run,G.n5_state_changes))",
+        "min((G.n3_first_flush_flips - G.n4_state_changes),min(G.n5_first_flush_flips,G.n5_state_changes))"
+      ]
+    ],
+    [
+      "random-2",
+      4,
+      [
+        "max((G.n5_first_flush_flips - G.n7_old_top_flips),min(G.n4_state_changes,G.n7_new_top_flips))",
+        "min((G.n7_state_changes * O.distinct_mean),min(G.n6_cone_delta,G.n7_cone_delta))",
+        "min(min(G.n6_old_top_flips,G.n5_cone_delta),max(G.n4_old_top_flips,G.n5_old_top_flips))"
+      ]
+    ],
+    [
+      "evolved-2",
+      4,
+      [
+        "max((G.n5_first_flush_flips - G.n7_old_top_flips),(G.n7_state_changes * G.n7_first_flush_flips))",
+        "max((G.n5_first_flush_flips - G.n7_old_top_flips),(G.n7_state_changes * O.growth))",
+        "max((G.n5_first_flush_flips - G.n7_old_top_flips),min(G.n4_state_changes,G.n7_new_top_flips))"
+      ]
+    ],
+    [
+      "random-3",
+      4,
+      [
+        "(min(G.n3_cone_delta,G.n3_state_changes) + max(G.n3_new_top_flips,G.n7_first_flush_flips))",
+        "max((G.n4_state_changes * G.n6_state_changes),min(G.n7_state_changes,G.n4_cone_delta))",
+        "min(max(G.n6_state_changes,G.n7_state_changes),(G.n4_cone_delta * G.n7_first_flush_flips))"
+      ]
+    ],
+    [
+      "evolved-3",
+      4,
+      [
+        "((G.n6_state_changes - G.n5_old_top_flips) + min(G.n7_state_changes,G.n4_cone_delta))",
+        "((G.n6_state_changes - G.n5_old_top_flips) + min(G.n6_state_changes,G.n4_cone_delta))",
+        "max((G.n4_state_changes * G.n6_state_changes),min(G.n7_state_changes,G.n4_cone_delta))"
+      ]
+    ],
+    [
+      "random-4",
+      4,
+      [
+        "(min(G.n6_state_changes,G.n5_old_top_flips) + (G.n7_old_top_flips - G.n7_state_changes))",
+        "max((G.n5_new_top_flips * G.n3_first_flush_flips),(G.n6_state_changes * G.n6_cone_delta))",
+        "(min(G.n7_old_top_flips,G.n6_first_flush_flips) + max(G.n4_old_top_flips,G.n6_old_top_flips))"
+      ]
+    ],
+    [
+      "evolved-4",
+      4,
+      [
+        "min((G.n4_old_top_flips - G.n4_state_changes),max(G.n6_state_changes,G.n6_cone_delta))",
+        "min((G.n4_old_top_flips - G.n4_state_changes),(G.n6_state_changes * G.n6_cone_delta))",
+        "min((G.n4_old_top_flips - G.n4_state_changes),min(G.n6_state_changes,G.n6_cone_delta))"
+      ]
+    ]
+  ]
+}

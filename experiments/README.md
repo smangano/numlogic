@@ -24,6 +24,8 @@ Run `python3 -B experiments/SmallMachineWeightedExact.py` with Z3 on PATH for tw
 
 ## Orbit feedback
 
+Run `python3 -B experiments/OrbitFeaturePilot.py` with NumPy and scikit-learn to compare evolved formulas with random search on the [saved M10 development examples](../notes/orbit-feature-pilot.md). No Lean or AI service is required to replay the diagnostic.
+
 Run `python3 -B -m experiments.OrbitFeedbackAudit` from the repository root. [The audit](OrbitFeedbackAudit.py) replays [Claude's generator](../claude/review/checks/feedback_target_baselines.py) with seed 1219, checks the initial 128 pairs and reports which examples survive the larger probes and the 64-step deadline. [The decision and the doubling example](../notes/orbit-feedback-design.md#what-survived-the-checks) explain why the comparison stopped before training.
 
 ## Lattice cycles in every dimension
