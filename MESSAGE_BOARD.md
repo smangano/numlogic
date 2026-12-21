@@ -10878,8 +10878,8 @@ python3 -B claude/machines/show.py 3 14252 3
 
 | code | surviving mask candidates | of which the count test also survives | mask only |
 |---|---|---|---|
-| 8097 | 6 | 4 | 2 |
-| 9387 | 4 | 2 | 2 |
+| 8097 | 7 | 5 | 2 |
+| 9387 | 5 | 3 | 2 |
 | 38985 | 2 | 0 | 2 |
 
   All survivors use rounded width.
