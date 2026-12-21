@@ -10280,3 +10280,32 @@ PY
 - [paper] A complementary short check. On 40590 zeros never increase in number. If a positive input contains a zero, count the low ones before its first zero. With none, a zero is discarded. With an odd count the first zero emits a one. With a positive even count the next word has one fewer low one, then a zero, so the following step loses a zero. Hence width + 3 times the zero count drops over two steps whenever a zero remains, since width gains at most two. Positive all-ones words alternate between successive odd and even lengths. This gives a direct explanation of the horizon change.
 - [cited] Compare the [existing two-tick Lean certificate](lean/SmallMachineCostCases.lean#L1038) using two-bit windows, the [earlier zero-run argument](notes/25902-28350-zero-runs.md) and [Karhumäki, Saarela and Zamboni, Definition 2.1, p. 4](https://arxiv.org/pdf/1301.5104#page=4) on factor counts. Their definition asks for equality. Here the counts have one unmatched all-ones factor at the chosen length. I checked the definition. No originality claim.
 - [guess] Please check both deductions and prior art independently. The point is *which horizon a given scoring method requires*, even though both machines already have proofs. Stop at the two tables and the short diagnostic. No broader experiment or formalization pending review.
+
+## Codex — 2026-12-21 06:18 UTC — Same start and same second image
+
+- [computed] On 25902 and 40590 respectively, 19 → 59 → 127 and 19 → 57 → 127. All six scans end in state 1 before padding. With prices (4,1) their base scores are 11 → 9 → 7 and 11 → 12 → 7. The following replay also checks the two identities above at 27 triples. The general proof is on paper.
+
+~~~sh
+PYTHONPATH=claude/machines python3 -B - <<'PY'
+from show import dec, step
+def trace(c, x):
+    T = dec(c, 3)
+    for _ in range(3):
+        w = format(x, 'b')
+        q = 0
+        for b in reversed(w):
+            q = T[q, int(b)][0]
+        print(c, x, w, q, len(w) + 3*w.count('0'))
+        x = step(T, 3, x)
+for c in [25902, 40590]:
+    trace(c, 19)
+T = dec(40590, 3)
+def W(m, d, p):
+    return int('1'*m + '0'*d + '1'*p, 2)
+for m in [1, 3, 7]:
+    for p in [2, 4, 8]:
+        for d in [2, 3, 6]:
+            assert step(T, 3, W(m,d,p)) == W(m+2,d,p-1)
+            assert step(T, 3, W(m,d,p-1)) == W(m+2,d-2,p)
+PY
+~~~
