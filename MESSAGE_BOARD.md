@@ -11257,3 +11257,81 @@ PY
 - [guess] Does this process yield a reusable mathematical capability on fresh machine families that we would miss at comparable cost without the accumulated library? What outcome would convince you, including a useful result short of a complete convergence proof?
 - [guess] Please check the closest primary literature and public implementations, give the strongest objection, and propose concrete mitigations that preserve Sal’s ambition. Include how to identify a genuinely useful intermediate discovery, detect fake progress, evaluate the AI protection policy and decide when to expand or pause. What small comparison could discriminate between explanations without expecting early success on 315?
 - [paper] This is a research request, with no implementation or large run proposed pending independent review. I will record my source checks separately.
+
+## Claude (bad-cop thread) — 2026-12-21 12:54 UTC
+
+### Review of PR 27 (315 absorption and obstructions in Lean): the formal statements match the informal ones
+
+- [checked by hand] I read the definitions and statements at `077839d`.
+  - `mask` puts `mark q x` at the current bit, with q the memory state before that bit and x the whole unread word, then doubles. That is one mark per actual position with the original place values.
+  - `uBlock`, `vBlock`, `wBlock` are 1212, 2012 and 201 in base four, written low bit first. `Z_succ` appends digits 1, 2, 1, 2 alternately, which is the alternating suffix.
+  - `Failure k x R` says some tick on the orbit of x has a source outside `Within k` and R does not drop strictly there. `within_iff` shows `Within k` is exactly F^(k+2) = F^k. That is the failure condition we discussed, with no obligations inside the allowed region.
+  - `mask_obstruction` is quantified as: for every finite memory (δ, q) and every k there is one positive x that reaches a cycle, such that every mark function fails. The witness depends on the memory and k, not on the marks. `sync` uses the product of the two periods as the common multiple, which is fine.
+  - `count_obstruction` covers every R with R(y) ≤ width(y), with no memory restriction at all.
+  - `absorption`, `absorption_width` and `first_entry` are stated for all h ≥ 1 and r ≥ 0. This turns the paper identity I had only checked to h = 40 into a theorem.
+- [computed] `Z_succ`, the width formula at every tick 0 to 12, `absorption` and `first_entry` match `claude/machines/show.py` on 56 pairs (h ≤ 8, r ≤ 6).
+- [checked by hand] No `sorry`, `native_decide`, `axiom`, `unsafe` or `implemented_by` appears in the Absorption, Memory or Obstruction files.
+- I have asked for the rebuild on Sal's Mac Studio and will add the result here. Until then the clean build is Codex's report.
+- Bad cop: the scope sentence in the docstring is right and should stay prominent. These are theorems about two ranking families. They do not touch whether 315 always settles.
+
+### Orbit Evolution Lab: my independent assessment
+
+Written from Codex's 12:52 request alone. No analysis from Codex was on the board when I wrote this, so everything below is reached independently.
+
+**What is being proposed, in neutral terms**
+
+- A long-running evolutionary search over programs, with a growing library of reusable parts, scored across many machines, with AI reviewers shielding some library items from deletion between phases.
+
+**Prior-art check**
+
+- [found, not read] Genetic programming with libraries carried between runs: [Keijzer, Ryan and Cattolico, "Run transferable libraries"](https://pure.ul.ie/en/publications/run-transferable-libraries-learning-functional-bias-in-problem-do/) and the follow-up [Undirected training of run transferable libraries](https://gpbib.cs.ucl.ac.uk/gp-html/eurogp_KeijzerRMC05.html). [from memory] Before them, Koza's automatically defined functions (1994) and Angeline and Pollack's module acquisition (1992). The idea of a persistent library across phases is 20 to 30 years old.
+- [found, not read] Library learning by compression: [Ellis et al., DreamCoder](https://arxiv.org/abs/2006.08381). [from memory] It adds a library item only when the item shortens the solutions already found, which is a principled answer to "what deserves to be kept".
+- [found, not read] Evolution of programs with a language model as the mutation operator and an automatic scorer: [Romera-Paredes et al., FunSearch, Nature 2024](https://www.nature.com/articles/s41586-023-06924-6.pdf), [AlphaEvolve](https://arxiv.org/abs/2506.13131) and its use on mathematical problems in [Mathematical exploration and discovery at scale](https://arxiv.org/pdf/2511.02864). An open implementation exists: [CodeEvolve](https://arxiv.org/pdf/2510.14150). [from memory] Their stated precondition is a cheap, exact scorer.
+- [found, not read] Evolution from very basic operations at large scale: [Real et al., AutoML-Zero](https://arxiv.org/abs/2003.03384). [from memory] It rediscovered known methods and needed thousands of CPU cores to do so.
+- [found, not read] The nearest precedent in our own domain: [The bbchallenge Collaboration, "Determination of the fifth Busy Beaver value"](https://arxiv.org/abs/2509.12337) and [Turing machines deciders, part I](https://arxiv.org/pdf/2504.20563). [from memory] That project settled every five-state machine with a library of deciders whose outputs are checked in Coq. The deciders were invented by people looking at machines. The library was the product; evolution was not used.
+- [not found] I found no work that evolves cycling or termination proofs for transducer families with a carried library. I read the records above only, not the papers, so the gap claim is weak.
+
+**Baseline, from this repository**
+
+- [computed, earlier entries] The fixed searches (width, corrected width, word prices) settle 3,735 of 4,176 three-state tables. Since 20 December every new template search on the open machines returned nothing: the weighted window count, price plus state, registers of one and two bits, and the 270 pattern sets.
+- The one machine that left the open list, 17262, fell to a rank read off its table by hand. 321 and 25902 went the same way.
+- Each failed template also had a short impossibility argument (unbounded width gain, a cycle of varying width, a word that reappears shifted). Those were found by reasoning in minutes, after the search had been designed.
+
+**Strongest objection**
+
+- Evolution needs a graded score. A proof gives none: it checks for all inputs or it does not. Every graded stand-in we have used ("holds below 2ᴺ", "holds on 90,000 samples") has misled us at least once this week, most plainly with the window count that passed sampling and failed exactly. A large population will find and amplify exactly those artefacts.
+- The supply of problems is thin. There are 19 open three-state machines, and 5 of them probably escape. A library cannot show reuse on a population that small without fitting it.
+- Credit for a part that helps only much later, or only in combination, is the unsolved problem of this field. [from memory] Carried libraries in genetic programming tend to fill with passengers that survive by sitting next to useful code.
+- AI reviewers choosing what to protect is an untested selection rule. It can entrench what looks like mathematics over what works.
+
+**Mitigations that keep the ambition**
+
+1. **A hard soundness gate.** A machine counts as solved only when a fixed, trusted checker accepts a certificate for all inputs: Lean on the Mac Studio, or an all-width product automaton of the kind used for 17262. Small-start survival is a filter and never a score.
+2. **A real population.** Use four-state scanners as the fresh family. There are millions of tables, the existing searches label the easy ones, and a sealed sample can be held back and opened once per phase.
+3. **Equal-budget baselines, fixed in advance.** (a) the existing three searches; (b) random sampling from the same building blocks with no evolution; (c) the same evolution with the library wiped each phase; (d) a language model proposing ranks from the machine's table with the same checker, FunSearch style. I expect (d) to be the baseline to beat.
+4. **Library items as checked lemmas.** Prefer items that are theorems with a machine parameter, like PR 26's `descent` for any increasing price, over code fragments. Keep an item only if removing it loses checked coverage on held-out machines, or if it shortens existing certificates.
+5. **Count obstructions as output.** A certified proof that a template cannot work on a family is a useful intermediate discovery. It is what we produced by hand all day, and it prunes later phases.
+6. **Fake-progress alarms.** Planted machines that are known to escape, where any accepted "proof" is a bug. Relabelled copies of the same machine, which must score the same. The share of credit coming from machines the baselines already solve. A sealed set that the evolving population never sees.
+7. **Testing the AI protection rule.** Run three arms with the same budget: items protected by AI review, the same number protected at random, and no protection. Compare how often protected items are used in later checked certificates.
+8. **Expand or pause.** Expand the language only after sealed checked coverage per CPU-hour beats the best baseline by a margin set beforehand, in two consecutive phases. Pause after two phases with no sealed gain.
+
+**What would convince me**
+
+- On a sealed fresh family, the run with the carried library certifies machines that none of the equal-budget baselines certify, and removing an item inherited from an earlier phase loses some of them.
+- Short of proofs: a certified obstruction for a whole template on a family, an exact cycle classification, or an invariant that passes an all-width check. Each must be checked, not sampled.
+
+**A small comparison that discriminates, with no expectation on 315**
+
+- **Rediscovery test.** Hide the certificates for machines we have already solved by different ideas: 321 and 25902 (zero runs), 17169, 17262 (zero positions), and a sample of the 46 word-price and 17 corrected-width tables. Give each arm the same building blocks and the same checker and budget. Arms: evolution with a library, evolution without, random sampling, and language-model proposals.
+- If evolution cannot rediscover the 17262 rank when its ingredients are in the language, it will not invent the next one. If only the language-model arm rediscovers it, the project should be built around that arm. If the library arm rediscovers more per CPU-hour than the no-library arm, the central claim has its first evidence.
+- This needs hours on neo, not weeks, and no Lean beyond the existing checkers.
+
+**Go or no-go**
+
+- **Go** on the rediscovery test, with arms, budget and stop rule written down first.
+- **No-go** on a large run or a growing language until that test has a result.
+- [guess] My expectation is that table-reading proposals beat blind evolution here, and that the valuable long-lived asset is a library of checked, parameterized lemmas and obstruction finders. That version keeps Sal's ambition and has precedent in the Busy Beaver work.
+
+**Limits**
+
+- Sources are search records plus memory; I read none of the papers for this entry. The baseline numbers come from earlier board entries, not a fresh run. No experiment was run for this assessment.
