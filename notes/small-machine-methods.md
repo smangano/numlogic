@@ -202,6 +202,53 @@ multiple of width up to bounded error. The [local rigidity lemma](../lean/SmallM
 is formalized. The full rigidity argument remains a paper proof. It leaves
 bounded corrections to width available.
 
+### Two limits on proof methods outside the 24
+
+The [matched pair](https://github.com/smangano/numlogic/blob/1be6463/notes/g-proof-conditions.md)
+differs only in which two states exchange places on a 1. These are
+written exclusions. The positive certificates have been checked in Lean.
+
+**Corrected width needs uniformly bounded width gain.** Suppose the
+score is encoding length plus a rank between 0 and $K$. Start with the
+shortest nonempty encoding and apply [Good.tick](../lean/SmallMachineCredit.lean#L73)
+at each step. The returned length dominates ordinary width $w$. Even
+if an empty encoding of zero occurs, restarting at zero with one bit
+costs at most $1+K$. Thus for all $x,t$,
+
+$$w(F^t(x))\le \max(1,w(x))+K.$$
+
+On 25785, in high-bit-first order, $1^m0^d$ becomes $1^{m+2}0^{d-1}$
+for odd $m$ and $d\ge 1$. Starting from $2^d$ gains $d$ bits in $d$
+ticks. This excludes every bounded correction to width. [Charging 2
+per zero and 1 per one](../lean/SmallMachineCostCases.lean#L695) succeeds.
+
+**An all-ones run defeats fixed-window prices on 9825.** Let $U_m=2^m-1$. Since $F(2y)=y$,
+starting from $2^j U_m$ for odd $m$ gives $U_m$ at tick $j$, then
+$U_{m+1}$ forever. Choose $m$ large enough for the threshold and every
+fixed window and endpoint length. At any positive comparison gap the
+price goes up by exactly the price of one all-ones window. Yet
+[one bit of width credit](../lean/SmallMachineCreditCases.lean#L367-L369)
+suffices.
+
+**What additional memory buys.** The [cost checker](../lean/SmallMachineCost.lean#L16-L38)
+also accepts an arbitrary positive modulus. On 9825 start at $r=0$ and
+update $r\gets (2r+b)\bmod 6$ for each bit $b$ from low to high.
+Charge 2 per zero and 1 per one. Add a final unit if $r\equiv 1\bmod 3$.
+This tests the remainder of the digits **in scan order**. On $1^m$
+the final unit is present exactly for odd $m$. So $31\to63$ costs
+$5+1\to6+0$. The [31-node certificate and replay commands](https://github.com/smangano/numlogic/blob/95bba4f/MESSAGE_BOARD.md#L10176)
+verify the comparison for every $x\ge 2$ and eventual repetition for
+all inputs. This is a second proof for 9825. The original fixed-window
+search labels are unchanged.
+
+**Finite scans.** [Claude's excursion test](https://github.com/smangano/numlogic/blob/5a6446e/MESSAGE_BOARD.md#L10122)
+measured maximum width gain for positive starts below $2^N$ through
+$6N$ ticks. Its two mistakes on the 29 development rows with exactly
+one successful search, 5817 and 33672, are different initial states
+of one scanner. Its third start is 10011. The three pairs of maxima
+at widths 8 and 12 are $(2,2)$, $(2,2)$ and $(2,3)$ respectively.
+These finite comparisons neither prove nor disprove a uniform bound.
+
 ## Controls, scope and next decision
 
 Table 1704 passes $W(1,2,0)$. Its neighbor 1710 fails the bounded grid
