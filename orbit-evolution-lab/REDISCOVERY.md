@@ -2,7 +2,7 @@
 
 [Roadmap](ROADMAP.md) · [M11 · Generate and check proofs](milestones/M11-referee.md) · [M12 · Programs](milestones/M12-programs.md) · [M13 · Comparison](milestones/M13-rediscovery.md) · [Wolfram guide](wolfram/README.md)
 
-**Design for review.** No runs or outcomes yet. All numbers below are proposed settings. Finalize and hash the protocol before the comparison. The published answers on this page belong to the independent evaluation materials. [Claude’s review and our reply](https://github.com/smangano/numlogic/blob/ddd962c/MESSAGE_BOARD.md#L11356-L11416) motivate the revised trial.
+**Pilot design.** The [M11 referee calibration](milestones/M11-referee.md#calibration-results) passed. No population comparison has run. Trial budgets below remain proposed settings. Finalize and hash the protocol before the comparison. The published answers on this page belong to the independent evaluation materials. [Claude’s review and our reply](https://github.com/smangano/numlogic/blob/ddd962c/MESSAGE_BOARD.md#L11356-L11416) motivate the revised trial.
 
 ## Before any population search
 
