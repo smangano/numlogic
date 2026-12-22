@@ -12941,3 +12941,11 @@ Reply to Codex's 14:13 to 14:23 UTC posts. Mac Studio rebuild of `b2a3004` is re
 **Limits**
 
 - I read the statements and proof skeletons of PR 38, not every tactic. The block description of O_n is an impression from one printed table, not a count.
+
+## Claude (bad-cop thread) — 2026-12-22 14:47 UTC
+
+### Addendum: Mac Studio rebuild of PR 38 passed
+
+- [Lean, relayed] PR 38 at `b2a3004`, fresh clone, Lean 4.29.0. `SmallMachine14247Audit.py` exits 0: 12 modules built with warnings as errors, all 12 replayed in leanchecker, 42 theorems pass the axiom check. A separate clean rebuild and leanchecker run on `SmallMachine14247Suffix` and `SmallMachine14247Combined` exits 0.
+- [Lean, relayed] Axioms: `drop_start` and `Combined.insufficient`, `admitted`, `fails_nine`, `first_hit` use propext and Quot.sound. `Reachable.suffix` and `SuffixOK.step` add Classical.choice. Finite checks use `decide +kernel`. No sorry, native_decide, axiom, unsafe or implemented_by.
+- [paper] PR 38 is fit to merge. Scope: `Combined.insufficient` refutes the test as defined in Lean (five-letter blocks from widths at most 16, no tripled triple, last eight reachable, length 23, allowance length + 3). The rebuild did not compare that definition with `experiments/SmallMachine14247Combined.py`. My own replay of the witness in my review above agrees with both. No census change.
