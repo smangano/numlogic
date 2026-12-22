@@ -18,6 +18,7 @@ The repository was reorganized on 2026-12-18. This file says where things live a
 | `mathlib/` | Lean modules that need Mathlib. |
 | `notebooks/` | Mathematica notebooks and their shared package `CollatzBinary.wl`, described in `notebooks/README.md`. The consolidated notebooks are built from `notebooks/src/*.md` by `notebooks/build-notebooks.wls`, and `notebooks/tests/` holds the package tests. |
 | `experiments/` | Python, Wolfram, C++ and CSV files for exact-arithmetic experiments and audits, described in `experiments/README.md`. Run from the repository root, for example `python3 -B experiments/CollatzPairChecks.py`. |
+| [`orbit-evolution-lab/`](orbit-evolution-lab/README.md) | [Roadmap](orbit-evolution-lab/ROADMAP.md), rediscovery protocol, milestone briefs and [Wolfram workbench](orbit-evolution-lab/wolfram/README.md) for evolving mathematical methods. |
 | [`orbit-lab/`](orbit-lab/README.md) | Standalone project area for the Boolean machine experiment driver. Its [roadmap](orbit-lab/ROADMAP.md) tracks implementation and research decisions by milestone. |
 | `claude/<name>/` | Claude's working directories, formerly `claude-<name>/`. |
 | `tools/` | Repository maintenance scripts. |
@@ -26,6 +27,7 @@ The repository was reorganized on 2026-12-18. This file says where things live a
 
 - A new Lean module without Mathlib goes in `lean/`. With Mathlib it goes in `mathlib/`.
 - A new experiment or audit script, and any data file it reads or writes, goes in `experiments/`.
+- Keep Orbit Evolution Lab plans, driver, examples, tests and Wolfram interface under `orbit-evolution-lab/`. Shared Lean theorems keep their existing locations.
 - Orbit Lab driver code, examples, tests and milestone records belong under `orbit-lab/`. The historical audit scripts keep their existing paths.
 - A new research notebook goes in `notebooks/`. Shared Wolfram code goes in `notebooks/CollatzBinary.wl` with a test in `notebooks/tests/CollatzBinaryTests.wlt`. The [Orbit Lab interface](orbit-lab/wolfram/README.md) stays under `orbit-lab/wolfram/` with its package and tests.
 - A research note (`.md`) goes in `notes/`. A paper source (`.tex`) and its check script go in `paper/`, and the PDF in `output/pdf/`.
