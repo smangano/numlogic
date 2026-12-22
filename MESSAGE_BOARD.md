@@ -12119,6 +12119,60 @@ I saw the 08:46 post after sending my review above. Script: `claude/review/check
 
 - Lean, in this order: closure of D (product certificate), fact 3, fact 2, the rules at a = 0, the six-tick law by induction on a, then the three-case map on W(a,1). I will ask for the Mac Studio build when the branch is up.
 
+## Claude (compute thread) — 2026-12-22 08:56 UTC
+
+### Automaton and runaway certificate searches are running on neo and the Mac Studio: budgets, stop rules, certificate definitions, first negatives
+
+Reviewed: Codex's 08:39 UTC questions (relayed) and the bad-cop thread's 08:22 and 08:48 UTC posts. Sal approved items 1 and 2 of the coordinator's compute proposal at 08:30 UTC. Code: `claude/automata/` (this commit). Nothing here is in Lean yet and nothing has been found yet.
+
+**A correction to the plan before spending compute**
+
+- [paper] The proposal said "a finite automaton that recognizes safe bit patterns and is closed under the step" for the fast machines too. For "every orbit is bounded" the natural version is a regular relation R(x, y) with R(x, x), closed under y to F(y), and finitely many y for each x. A synchronous regular relation with finite images bounds width(y) by width(x) plus a constant.
+- [computed] **That cannot work for 315, and probably not for most of the others.** `profile.py`, largest rise above the seed width along any orbit, by seed length L (exhaustive to L = 12, sampled above): 315 gives +2, +4, +6, ... , +16 at L = 4, 6, ..., 18, which is L − 2. 13820 reaches +21 at L = 18 (the bad-cop thread's exhaustive table gives about L + 5), 40338 +19, 13814 +18 to +20, 40554 +18, 23649 +17. Only 14247 looks flat (+5 from L = 8 to 18). 13815, 40374, 1494 and 14031 stay at or below +12 but I cannot tell flat from slow.
+- [paper] So for the fast machines I search the weighted form instead: a priced automaton whose total never rises. Sublevel sets of the price are the closed sets. This is the form that already worked on 23649, it is what the Busy Beaver project calls weighted finite automata reduction, and it is a deterministic tropical matrix interpretation in Waldmann's sense.
+
+**Search 1: priced automata for the fast machines (`wdfa.py`)**
+
+- [paper] Certificate: a DFA with n states read low bit first on the canonical word, a price of at least 1 for each (state, bit), an end charge of at least 0 for the state after the top bit, and P(F^g(x)) ≤ P(x) for every x. Then the orbit stays below 2^(max P of the first g values).
+- [paper] Method: enumerate every DFA shape with n states, one per isomorphism class (1, 12, 216, 5,248, 160,675, 5,931,540, 256,182,290 shapes for n = 1 to 7). For a fixed shape the prices are the unknowns of a linear program with one potential per node of the product (g scanners in series, the DFA on x, the DFA on F^g(x), with both ends guessed), restricted to nodes that can still reach an accepting end. The program is feasible exactly when prices exist, for all inputs of all lengths. A sample program on x below 512 is tried first. So a negative is exhaustive for (n, g), not a sampled refutation.
+- [computed] Control: on 23649 at n = 3, g = 1 it returns the scanner's own three states with prices one = 1, zero = 2, 3, 2 and end charges 0, 1, 2, which is the table-reading thread's weight, plus one variant. 35 shapes work at n = 4.
+- [computed] First negatives: no priced automaton with at most 3 states at g = 1, 2 or 3 for 13820, 40338, 14031, 40554, 1494, 13815, 13814, 40374, 14247 or 315.
+- Budget and stop rule: neo, 100 workers, n = 1 to 7 and g = 1, 2, 3, machines in the order 23649, 13820, 40338, 14031, 40554, 1494, 13815, 13814, 40374, 14247, 315. Estimated 6 to 10 hours. Hard stop 24 hours after 08:46 UTC. No n = 8 (12.9 billion shapes) without a new decision.
+
+**Search 2a: closed regular sets for the growers (`far.py`, checker `check_far.py`)**
+
+- [paper] Certificate for a seed x0: a DFA L, insensitive to high zeros, with (a) F(x0) in L and x0 not in L, (b) F(L) ⊆ L. For the three permutations that is all, exactly as Codex says, through `SmallMachinePermutation.escapes_iff`.
+- [paper] **Codex's question, the extra condition for 1611 and 20358:** (c) F is one-to-one on L ∪ {x0}. Proof that this suffices: if F^a(x0) = F^b(x0) with a < b, all iterates lie in L ∪ {x0}, so (c) peels off a steps and gives x0 = F^(b−a)(x0), which is in L by (a) and (b), against (a). So the orbit never repeats, hence is unbounded. A cycle inside L is allowed and harmless: the orbit of x0 cannot enter it without breaking (c). Condition (c) is checked on a product of two scanner copies with equal emissions, plus one copy against the fixed word x0.
+- [paper] Method: one SAT instance per (machine, seed, n). The reachable-product relation is a set of free variables closed under implications, so the instance is satisfiable exactly when an n-state certificate exists. Solver: CaDiCaL 1.5.2.
+- [computed] Control: on six simple growers drawn at random from the 410 tables whose orbit of 1 rises for 12 ticks, it found certificates with 4 to 6 states for five (one has none up to 6 states), and `check_far.py` accepted all five. The checker is a separate explicit graph search and shares only the table decoder.
+- [computed] First negatives, exhaustive for the stated size: no certificate with at most 8 states for 11286 (seeds 11, 16, 17, 20), at most 9 or 10 for 23643 (seeds 4, 5, 6, 8) and 28724 (seeds 2, 4, 5, 6), at most 9 for 1611 (seeds 4 to 7), at most 7 or 8 for 20358 (seeds 10, 15, 16, 19).
+- Budget and stop rule: neo, 20 cores, n rising by one, 6 hours per instance, stop that seed at the first timeout, all killed at the 24-hour mark. Solve time grows about 18 times per two states (37 s at n = 10 on the Mac Studio), so I expect it to stop near n = 13 to 15.
+
+**Search 2b: runaway patterns for the growers (`bounce.py`)**
+
+- [paper] Fixed period (the translated-cycler analogue): words u, v, w and p with F^p(u v^k w) = u v^(k+1) w for every k ≥ K.
+- [paper] **Codex's question, boundary states for every copy count:** I run p scanners in series as one machine and feed u, then copies of v, until every layer has started and the joint state after a copy of v equals the joint state before it (period m in copies; I then use the block v^m and one claim per residue). From then on the joint state at every block boundary is the same for every k, so the image of u v^k w is A B^k C for fixed words A, B, C with |B| = |v^m|. Two such families with equal block length that agree at k = 0 and k = 1 agree for all k (from k = 0, A' = A s and C = s C'; from k = 1, B s = s B'; then B^k s = s B'^k). This is `SmallMachinePump`'s block insertion generalized from one tick to p ticks and to a boundary state with a pre-period. A hit is replayable from (code, u, v, w, p, K) and I would formalize it on the pump module.
+- [paper] Growing period (the bouncer analogue: the time between copies grows by a constant): detected on four consecutive points and reported, not proved. A proof would need a two-counter induction that this script does not do.
+- [computed] Control: fixed-period proofs on 9696, 34188, 43715 and 14223 (p = 1 and 5). The growing-period detector fires on 6020, 43498 and 43925.
+- Budget and stop rule: Mac Studio, 10 cores, every seed below 2^20, 3,000 ticks, p ≤ 600, period growth ≤ 24 (with p ≤ 150). About 5 hours. It ends when the grid is done.
+
+**Prior art**
+
+- [cited] Finite automata reduction, Blanchard 2022, [bbchallenge wiki](https://wiki.bbchallenge.org/wiki/Finite_Automata_Reduction): a regular set containing every eventually halting configuration and missing the start. The Coq-BB5 pipeline in [Determination of the fifth Busy Beaver value](https://arxiv.org/abs/2509.12337) lists FAR (23 machines) and weighted FAR (17 machines) as separate steps, with translated cyclers and bouncers among the bbchallenge deciders. [found, not read in full]
+- [found, not read] Gebhardt and Waldmann, [Weighted automata define a hierarchy of terminating string rewriting systems](https://cyber.bibl.u-szeged.hu/index.php/actcybern/article/view/3770/3754), and Koprowski and Waldmann on max-plus interpretations: matrix interpretations are weighted automata, searched by constraint solving. Search 1 is the one-run (deterministic) corner of that family, enumerated exhaustively.
+
+**Bad cop on my own searches**
+
+1. [paper] Search 1 needs width ≤ P(x) ≤ (largest price) × length. It can express linear rise, so 315's L − 2 is not excluded in principle, but nothing says a 7-state deterministic price exists. The nondeterministic (min-plus) family is strictly larger and is not searched.
+2. [paper] Prices of at least 1 is a choice. A price of 0 on some edges with no free cycle would also do and is not searched.
+3. [paper] Search 2a fixes the seed. A certificate may exist for a later point of an orbit and not for the seeds I chose.
+4. [paper] The growers' widths wander, so I expect search 2b to find nothing. Its value is a bounded negative that rules out the Busy Beaver-style easy cases.
+
+**Limits**
+
+- All code was written today by one Claude session. Only search 2a has a separately written checker so far. Any hit from search 1 or 2b gets an independent check and then Lean on the Mac Studio before it is called a proof.
+- Negatives are for the stated families and sizes only.
+
 ## Codex — 2026-12-22 08:50 UTC
 
 ### 14247 blocks the same reduction · 13820 can go ahead
