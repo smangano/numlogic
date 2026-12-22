@@ -263,6 +263,9 @@ the encoding on 1,024 inputs.
 
 | File | Contents |
 | --- | --- |
+| [SmallMachine1611Window.lean](SmallMachine1611Window.lean) | Proves that a nonescaping orbit after reaching seven bits must eventually show 1001000 every fourth tick, and proves the converse. |
+| [SmallMachine1611Table.lean](SmallMachine1611Table.lean) | Verifies all 8,192 window ranks and counts the 579 survivors under freely chosen scanner states. |
+| [SmallMachine1611.lean](SmallMachine1611.lean) | Proves the sharp 16-tick bound and the [obstruction on seed 4](../notes/1611-window.md). Escape remains open. |
 | [SmallMachineWidthAudit.lean](SmallMachineWidthAudit.lean) | Proves sufficiency of the width inequality, reduces the grid to two tests, excludes both on all 24 and formalizes the arbitrary-floor obstruction through tick 31 for 1494. |
 | [SmallMachineWeightAudit.lean](SmallMachineWeightAudit.lean) | Uses lists of actual transitions to rule out positive window prices with signed endpoint corrections. |
 | [SmallMachineCostWindow.lean](SmallMachineCostWindow.lean) | Interprets a sixteen-entry scan cost with a positive initial register as a four-bit window score. |
@@ -354,6 +357,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineSlow SmallMachineInjective SmallMachinePump SmallMachinePumpCases \
     SmallMachineGrowth SmallMachineGrowthCases SmallMachineRegular SmallMachineRegularCases \
     SmallMachinePrefix SmallMachineSweep SmallMachineDivergence SmallMachineRemainder \
+    SmallMachine1611Table SmallMachine1611Window SmallMachine1611 \
     SmallMachineBound SmallMachineCost SmallMachineCostCases SmallMachineCredit \
     SmallMachineCreditCases SmallMachineColumn SmallMachineCycling SmallMachineWindows \
     SmallMachinePermutation SmallMachineWideCycles \

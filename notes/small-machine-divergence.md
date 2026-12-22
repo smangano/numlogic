@@ -59,6 +59,8 @@ $$
 
 Consequently these two codes have equivalent escape questions, leaving at most five separate decisions. The [Lean reduction](../lean/SmallMachineRemainder.lean) proves the identity, equivalence and width bound. The second table permits width loss. The common first two rows of states alone do not transfer the argument.
 
+For 1611, [a seven-bit test](1611-window.md) characterizes bounded tails after the orbit reaches seven bits. Divergence from 4 remains open.
+
 ## Reproduction
 
 From the repository root under the pinned Lean 4.29.0 toolchain, run
