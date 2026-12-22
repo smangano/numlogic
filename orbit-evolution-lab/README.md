@@ -6,11 +6,17 @@
 
 Orbit Evolution Lab will evolve small programs that investigate integer machines. They can propose a new way to read a word of bits, a relationship between two machines, a quantity that decreases, or a way of assembling a proof. Future generations can reuse their work. Each claim carries its own evidence.
 
-**Status · Design and interactive examples.** Start with [M11](milestones/M11-referee.md). The first experiment asks whether the system can recover known mathematics for four machines. Its search engine and proof comparison have yet to be built. No published example here counts as a discovery by the lab.
+**Status · Design and interactive examples.** Start with [M11](milestones/M11-referee.md). Give the lab a proposed measurement, hide the proof and see whether it can build evidence for every input. The weighted-score method has a working certificate generator. We still need a general mask check and a way to automate the two zero-run arguments. No search has run here.
+
+## What will the first experiment tell us?
+
+Suppose the lab learns to measure runs of zeros on machine 321. Using that helper on 25902 could be valuable, even if it never helps with another kind of problem. We want to measure both possibilities separately.
+
+The [pilot](REDISCOVERY.md#order-and-budget) gives each method one example from each of three proof families. The other zero-run machine comes last as a separate test of reuse within a family. Search can propose a broader range of ideas than the checker understands. Save those ideas with their evidence and the missing proof step. The first comparison measures rediscovery using available proof methods. Whether the lab can invent a new method remains open.
 
 ## Try it in Mathematica
 
-Open [OrbitEvolutionLab.nb](wolfram/OrbitEvolutionLab.nb) beside [OrbitEvolutionLab.wl](wolfram/OrbitEvolutionLab.wl), then choose **Evaluation → Evaluate Notebook**. Select 321 and 25902 in turn. Both start at 16 with four trailing zeros. At tick four, one machine has reached its cycle and the other needs one more tick. Reveal the two proposed deadlines to see why a promising rule still needs checking. Use the budget panel to explore the cost of the proposed comparison. Everything runs locally.
+Open [OrbitEvolutionLab.nb](wolfram/OrbitEvolutionLab.nb) beside [OrbitEvolutionLab.wl](wolfram/OrbitEvolutionLab.wl), then choose **Evaluation → Evaluate Notebook**. Select 321 and 25902 in turn. Both start at 16 with four trailing zeros. At tick four, one machine has reached its cycle and the other needs one more tick. Reveal the references to see why. Switch the zero-run representative in the trial planner and watch which task counts toward the primary score. Everything runs locally.
 
 ## Why preserve a method that solves nothing?
 
@@ -34,4 +40,4 @@ We want to find out whether a program can invent the reduction, keep it alive, a
 - The working population is temporary. The library, protected nominations, rejected claims and proof records have separate histories. A promising observation can survive without being called a theorem.
 - The first goal is eventual repetition for **all nonnegative starting integers**, with no fixed time limit on the mathematical claim. The search has a time budget. A timeout leaves the claim open. Machine 315 is a continuing challenge with no required success date.
 
-[Research background and sources](../notes/orbit-evolution-lab.md) · [Independent review](https://github.com/smangano/numlogic/blob/54ab59a/MESSAGE_BOARD.md#L11277-L11337) · [Decision after review](../notes/orbit-evolution-lab.md#after-claudes-independent-review) · [Research rules](../AGENTS.md)
+[Research background and sources](../notes/orbit-evolution-lab.md) · [Independent review](https://github.com/smangano/numlogic/blob/54ab59a/MESSAGE_BOARD.md#L11277-L11337) · [Design critique and response](https://github.com/smangano/numlogic/blob/ddd962c/MESSAGE_BOARD.md#L11356-L11416) · [Research rules](../AGENTS.md)

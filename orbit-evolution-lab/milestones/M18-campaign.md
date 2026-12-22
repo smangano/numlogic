@@ -15,6 +15,7 @@
 
 - [ ] A short rehearsal survives worker failure, duplicate delivery, corrupted checkpoints, low disk and cancellation. Recovery preserves committed results and accounting.
 - [ ] An archived discovery replays independently of the running population. Check that an unattended phase starts no AI or paid API calls.
-- [ ] **Wolfram.** Open a completed snapshot locally, inspect verified yield per resource, diversity, unresolved claims and family history, then select a lineage for a reproducible report.
 
 **Decision.** Continue only within the reviewed envelope. A larger archive alone is insufficient evidence of progress. Record whether to continue, change one ingredient, or pause while retaining the library.
+
+**Optional Wolfram view.** Open a completed snapshot locally, inspect verified yield per resource, diversity, unresolved claims and family history, then select a lineage for a reproducible report.

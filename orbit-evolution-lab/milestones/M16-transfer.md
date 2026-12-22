@@ -15,6 +15,7 @@
 
 - [ ] Rebuilding the partition reproduces the group manifest. Planted aliases and transfers cannot cross the split. Report unresolved equivalences as a limitation.
 - [ ] Report paired gains, losses, checked proof types, costs and uncertainty at the family level. Verify all new results independently. An inconclusive sample stays inconclusive.
-- [ ] **Wolfram.** Display development counts while confirmation is sealed. After release compare cohorts, drill into a verified result and show the information available at nomination time.
 
 **Decision.** Stop if independent families are too few or verification is unaffordable. A reviewable single theorem and a repeatable population advantage are different findings. Preserve new groups for [M17](M17-feedback.md).
+
+**Optional Wolfram view.** Display development counts while confirmation is sealed. After release compare cohorts, drill into a verified result and show the information available at nomination time.

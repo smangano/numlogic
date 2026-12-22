@@ -2,7 +2,7 @@
 BeginPackage["OrbitEvolutionLab`"];
 RediscoveryExample::usage = "RediscoveryExample[] explores four published examples and their deliberately altered claims.";
 EvolutionRoadmap::usage = "EvolutionRoadmap[] browses planned milestones and their acceptance checks.";
-PilotBudget::usage = "PilotBudget[] estimates local CPU allowances for the proposed rediscovery trial.";
+PilotBudget::usage = "PilotBudget[] explores the twelve schedules and separate CPU allowances for primary and transfer tasks.";
 Begin["`Private`"];
 
 ink = RGBColor["#19364B"];
@@ -27,10 +27,14 @@ examples = <|
   17169 -> {{200,492,990,891,2028,1758,507,108}, {22,30,40,40,40,40,40,20}, "Window score",
     "Can we compare scores two ticks apart from the very start?",
     "Tick 0 costs 22 and tick 2 costs 40. The comparison fails. From tick 2 onward the known proof compares even ticks with even ticks and odd ticks with odd ticks."},
-  17262 -> {{5,13,5,13,5}, {2,2,2,2,2}, "Zero position cost",
-    "Does the cost have to fall whenever it is positive?",
-    "5 and 13 alternate. Each has one zero at position 1, costing 2. Both are already periodic. The proof requires a decrease only outside the terminal set."}
+  17262 -> {{5,13,5,13,5}, {2,2,2,2,2}, "Zero mask",
+    "If the zero mask does not decrease, must the word be fixed?",
+    "5 and 13 alternate. Flip each bit in the shortest binary word. Both masks have value 2. A return after two ticks works here. Demanding a return after one tick fails."}
 |>;
+
+route[321 | 25902] = "The shared proof procedure must discover an induction over the scanner's counters. This remains open.";
+route[17169] = "The existing weighted proof generator builds a table of inequalities. The pilot must reproduce it from the proposed weights alone.";
+route[17262] = "A general checker must combine the mask comparison and the two-tick return test. The published checks cover these separately.";
 
 (* Right-aligned bit columns show leading growth without inventing padding zeros. *)
 bitStrip[n_, width_] := With[{bits = IntegerDigits[n, 2]},
@@ -50,7 +54,8 @@ exampleFrame[code_, t_, reveal_] := Module[{item = examples[code], states, score
     Grid[Prepend[rows, label /@ {"Tick", "Value", "Binary word", If[reveal, item[[3]], "Measure"]}],
       Alignment -> {{Center, Right, Center, Center}, Center}, ItemSize -> {{4,7,20,14},1.55},
       Spacings -> {1.2,.27}, Background -> {None,{1 -> pale, (t+2) -> RGBColor["#FCEBD9"]}}],
-    If[reveal, Column[{Style["Why the altered claim fails", 13, Bold, orange], body[item[[5]]]}],
+    If[reveal, Column[{Style["Why the altered claim fails", 13, Bold, orange], body[item[[5]]],
+        Style["What would prove the general claim?", 13, Bold, accent], body[route[code]]}],
       label["Reveal the measurement and compare it with the highlighted row."]]
   }, Spacings -> .8]
 ];
@@ -68,15 +73,15 @@ RediscoveryExample[] := DynamicModule[{code = 321, t = 4, reveal = False},
 ];
 
 stages = {
-  {"M11","Referee","Check known arguments before asking a search to find them.",
-    "Accept four intact proofs and reject each flawed version. Stop on a failed control."},
-  {"M12","Candidate programs","Generate, mutate and compose programs over words and exact integers.",
-    "Reconstruct the references with generic operations. Check deterministic replay and isolation."},
-  {"M13","Rediscovery","Compare five local methods on the same four tasks. Report AI proposals separately.",
-    "Publish all attempts, including misses, costs and independent checks of every accepted result."},
-  {"M14","Delayed reuse","Protect unused helpers before revealing the next tasks. Test a mixed curriculum.",
+  {"M11","Generate and check proofs","Start with a candidate and withhold the proof. Generate evidence and check it independently.",
+    "Reproduce all four arguments, try each procedure on another scanner and reject broken controls. Pause on a missing procedure."},
+  {"M12","Candidate programs","Measure program sizes, counts and verification costs. Can the search reach the checker in time?",
+    "Require both successes and misses on supported calibration cases. Freeze the language and one proposed extension before M13."},
+  {"M13","Rediscovery","Compare five methods across three families. Score reuse on the other zero-run machine separately.",
+    "Audit 180 primary and 60 transfer slots. Report costs and replay each accepted result."},
+  {"M14","Delayed reuse","Protect up to 12 helpers before revealing later tasks. Record every release.",
     "Compare nominations, random recall, immediate rewards and ordinary search. Replay both partners separately and together."},
-  {"M15","Language growth","Introduce one new capability and keep the original language available.",
+  {"M15","Language growth","Activate only the extension frozen at M12. Keep the original language available.",
     "Cross the old and new languages with and without inherited helpers. Identify which change helped."},
   {"M16","Fresh families","Test on groups unseen by breeders and reviewers.",
     "Audit related machines and compare against direct methods under the full cost allowance."},
@@ -94,16 +99,36 @@ EvolutionRoadmap[] := DynamicModule[{i = 1}, frame[{
   SetterBar[Dynamic[i], Thread[Range[Length[stages]] -> stages[[All,1]]]],
   Dynamic[stageFrame[i], TrackedSymbols :> {i}]}]];
 
-budget[seeds_, seconds_] := With[{slots = 5 * 4 * 4 * seeds}, {slots, slots * seconds}];
-budgetFrame[seeds_, seconds_] := With[{b = budget[seeds,seconds]},
-  Column[{Row[{Style[b[[1]], 22, Bold, accent], label[" task slots    "],
-    Style[b[[2]], 22, Bold, accent], label[" CPU seconds    "],
-    Style[NumberForm[N[b[[2]]/3600], {5,2}], 22, Bold, accent], label[" CPU hours"]}],
-    body["Five local methods, four task orders and four targets. This allowance excludes setup, independent audits, overruns and any separate AI comparison. It does not predict elapsed time."]}, Spacings -> 1]];
-PilotBudget[] := DynamicModule[{seeds = 3, seconds = 30}, frame[{
-  title["Local search allowance"],
-  Grid[{{label["Seeds per order"], SetterBar[Dynamic[seeds], {1,2,3,5,10}]},
+(* Each family order is paired across the two zero-run representatives. *)
+zeroRuns = {321, 25902};
+orders = Permutations[{"Z",17169,17262}];
+schedule[i_, rep_] := Append[orders[[i]] /. "Z" -> rep, First[DeleteCases[zeroRuns,rep]]];
+scheduleFrame[i_, rep_] := With[{row = schedule[i,rep]},
+  Column[{
+    Grid[{label /@ {"First","Second","Third","Transfer only"},
+      MapIndexed[Style[IntegerString[#1], 15, Bold, If[First[#2] == 4, orange, ink]] &, row]},
+      ItemSize -> {10,1.8}, Spacings -> {.3,.3},
+      Background -> {{pale,pale,pale,RGBColor["#FCEBD9"]},None}],
+    body["Search seed " <> ToString[10+i] <> ". Count one point per family in the first three tasks. The fourth tests reuse within the zero-run family."]
+  }, Spacings -> .6]];
+
+budget[passes_, seconds_] := With[{transfer = 5 Length[orders] Length[zeroRuns] passes},
+  {3 transfer, transfer, 4 transfer, 4 transfer seconds}];
+budgetFrame[passes_, seconds_] := With[{b = budget[passes,seconds]},
+  Column[{Row[{Style[b[[1]], 20, Bold, accent],label[" primary    "],
+    Style[b[[2]], 20, Bold, orange],label[" transfer    "],
+    Style[b[[3]], 20, Bold, ink],label[" total slots"]}],
+    Row[{Style[b[[4]], 18, Bold, ink],label[" CPU seconds    "],
+      Style[NumberForm[N[b[[4]]/3600],{6,2}],18,Bold,ink],label[" CPU hours"]}],
+    body["One pass runs five local methods on all twelve schedules. Each slot includes proof generation and checking. Setup, separate audits, overruns and AI reviews are extra."]}, Spacings -> .65]];
+PilotBudget[] := DynamicModule[{i = 1, rep = 321, passes = 1, seconds = 30}, frame[{
+  title["Explore one schedule"],
+  Grid[{{label["Family order"], SetterBar[Dynamic[i], Thread[Range[6] -> {"A","B","C","D","E","F"}]]},
+    {label["Zero-run representative"], SetterBar[Dynamic[rep], Thread[zeroRuns -> (IntegerString /@ zeroRuns)]]}}, Alignment -> Left],
+  Dynamic[scheduleFrame[i,rep], TrackedSymbols :> {i,rep}],
+  title["Budget for all schedules"],
+  Grid[{{label["Complete passes"], SetterBar[Dynamic[passes], {1,2,3,5,10}]},
     {label["CPU seconds per slot"], SetterBar[Dynamic[seconds], {5,15,30,60,120}]}}, Alignment -> Left],
-  Dynamic[budgetFrame[seeds,seconds], TrackedSymbols :> {seeds,seconds}]}]];
+  Dynamic[budgetFrame[passes,seconds], TrackedSymbols :> {passes,seconds}]}]];
 End[];
 EndPackage[];

@@ -15,12 +15,12 @@ nb = Notebook[{
   Cell["1   Try to break a claim", "Section"],
   Cell["Start with 321 at tick 4. Compare the word and its successor with the same rows for 25902. Reveal the reference to see the measurement. One counterexample refutes a claim. A finite trace alone cannot prove it for every input.", "Text"],
   panel["RediscoveryExample[]", RediscoveryExample[]],
-  Cell["For 17169, compare tick 0 with tick 2. For 17262, notice what happens when a periodic orbit keeps a positive cost.", "Text"],
+  Cell["For 17169, compare tick 0 with tick 2. For 17262, flip the bits of each word to obtain its zero mask. The mask and the sum of zero positions can differ. For 8, the mask is 7 and the position sum is 6.", "Text"],
   Cell["2   Browse the roadmap", "Section"],
-  Cell["M11 through M13 form the rediscovery experiment. Later milestones depend on what we learn. The complete briefs are in the milestones directory.", "Text"],
+  Cell["M11 withholds the proof. M12 checks whether a search can produce viable candidates in budget. M13 compares search methods. Later milestones require further review. The notebook illustrates the plan. Verification runs independently.", "Text"],
   panel["EvolutionRoadmap[]", EvolutionRoadmap[]],
-  Cell["3   Explore the budget", "Section"],
-  Cell["Each seed sets the random choices for a search. Each task slot covers one method on one target in one order for that seed. Change the assumptions below without submitting any work.", "Text"],
+  Cell["3   Plan the rediscovery trial", "Section"],
+  Cell["Try all six orders and switch the zero-run representative. The two versions share a search seed. Both count toward the total budget. The proposed trial uses one pass at 30 CPU seconds per slot. Changing the controls only changes the estimate.", "Text"],
   panel["PilotBudget[]", PilotBudget[]]
 }, WindowTitle -> "Orbit Evolution Lab", WindowSize -> {940, 920}, CellContext -> Notebook,
    StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White];

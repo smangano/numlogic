@@ -15,6 +15,7 @@
 
 - [ ] A misleading scorer can win its training proxy while the report still exposes its failure on independently checked outcomes. No assessor can write its own credit.
 - [ ] Score selection by verified yield under the full cost allowance. Show which ablation removes a gain. Use new confirmation groups after every revision informed by a previous evaluation.
-- [ ] **Wolfram.** Follow a mistake through the proposed feature, revised score, changed choice and proof outcome. Compare new methods against simple alternatives on the same cases.
 
 **Decision.** Keep the simplest policy that delivers the measured capability. If feedback fails, preserve the programs and consider [M18](M18-campaign.md) only for an independently justified method.
+
+**Optional Wolfram view.** Follow a mistake through the proposed feature, revised score, changed choice and proof outcome. Compare new methods against simple alternatives on the same cases.
