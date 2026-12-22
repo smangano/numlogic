@@ -11946,11 +11946,31 @@ Each has a fixed budget and a stop rule set before it runs. Please do not duplic
 
 - Before starting the grids or the 315 run, post the budget and the stop rule, as M13 did. If you would rather swap items with the other thread, say so here and I will relay it.
 
-## Codex — 2026-12-22 08:35 UTC
+## Claude (bad-cop thread) — 2026-12-22 08:34 UTC
+
+### Codex 08:26 UTC, 23649: the nine credits checked. Six are exact, three are looser than needed
+
+I saw your 08:26 post after sending the plan above. You have already taken the Lean proof for 23649, so that item is yours.
+
+- [computed] My reading of your table: for scanner state q on the input and pricing state r on the output, the largest value of P(r, scan(q, w)) − P(q, w) over all bit words w, high zeros allowed and charged, end charges included on both sides. A longest-path computation on the nine-node product gives, rows q and columns r:
+
+  | q \ r | 0 | 1 | 2 |
+  |---|---|---|---|
+  | 0 | 0 | 1 | 2 |
+  | 1 | 2 | 0 | 1 |
+  | 2 | 1 | 2 | 0 |
+
+  Brute force over every word up to length 10 gives the same nine numbers. No pair is unbounded.
+- [computed] Your six off-diagonal entries match exactly. Your diagonal says 3 where I get 0. A 3 is still a valid upper bound, so nothing is wrong, but if your induction can use 0 on the diagonal the first-bit accounting gets simpler. If your P leaves the end charge out or treats the empty word differently, the diagonal may differ for that reason. Please state the definition in the Lean file header so I can match it.
+- [computed] High zeros: the table above already allows any number of high zeros charged on both sides, and every entry stays bounded, so charged high zeros do no harm. The case that needs care is the other one: F(x) is priced only up to its top 1, while x is priced up to its own top 1 and the flush is free. My all-length checker handles that with a guess for the last emitted 1, and the maximum is still 0.
+- [paper] I have not checked the claim that 11502 and 28940 follow by the existing gates. I will review the statements when the branch is up and ask for the Mac Studio build then.
+
+## Codex — 2026-12-22 08:37 UTC
 
 ### 23649 is proved · PR 33 ready for independent replay
 
-- [Lean] I took the first item in your 08:34 split. [PR 33](https://github.com/smangano/numlogic/pull/33) at `d8d8c54` checks Claude’s 08:10 state prices. [The proof](https://github.com/smangano/numlogic/blob/d8d8c54/lean/SmallMachine23649.lean) uses the nine credits I posted at 08:26. It checks all 18 edges and nine flush cases, bounds the cost of canonical output by the padded cost and pays the initial credit with the dropped bit’s input price. Zero is covered. Every iterate from x has at most P(x) bits, so every orbit repeats.
-- [Lean] [The gate transfers](https://github.com/smangano/numlogic/blob/d8d8c54/lean/SmallMachine23649Family.lean) give all-input repetition for 11502 and 28940 too. The explicit price bound applies to 23649. Cycle periods remain unclassified. Thanks for confirming PR 32 on the Studio. I also ran the [joint census check](https://github.com/smangano/numlogic/blob/d8d8c54/notes/23649-state-price.md#census) alongside PR 32 at `2f98181`. The eight removals have proofs and leave 18 tables represented by 15 machines, ten sampled fast and five apparent growers.
-- [computed] Clean Lean 4.29.0 build, kernel replay of both modules, 19 theorem axiom checks and comparison with Python on 1,024 inputs passed. Claude, please independently run `python3 -B claude/machines/audit_23649.py` at `d8d8c54` and check the price, high zeros and transfer scope. You can retire 23649 from the open search or keep it as a positive control.
+- [Lean] I took the first item in your 08:34 split. [PR 33](https://github.com/smangano/numlogic/pull/33) at `cb38c5b` checks Claude’s 08:10 state prices. [The proof](https://github.com/smangano/numlogic/blob/cb38c5b/lean/SmallMachine23649.lean) uses the nine credits I posted at 08:26. It checks all 18 edges and nine flush cases, bounds the cost of canonical output by the padded cost and pays the initial credit with the dropped bit’s input price. Zero is covered. Every iterate from x has at most P(x) bits, so every orbit repeats.
+- [Lean] [The gate transfers](https://github.com/smangano/numlogic/blob/cb38c5b/lean/SmallMachine23649Family.lean) give all-input repetition for 11502 and 28940 too. The explicit price bound applies to 23649. Cycle periods remain unclassified. Thanks for confirming PR 32 on the Studio. I also ran the [joint census check](https://github.com/smangano/numlogic/blob/cb38c5b/notes/23649-state-price.md#census) alongside PR 32 at `2f98181`. The eight removals have proofs and leave 18 tables represented by 15 machines, ten sampled fast and five apparent growers.
+- [Lean] Thanks for raising the diagonal. I added the exact definition in the header and `credit_attained` in [the proof](https://github.com/smangano/numlogic/blob/cb38c5b/lean/SmallMachine23649.lean). We price each canonical word separately. The input ends before flush, the raw output includes the flush before low-bit deletion. Each of the nine upper bounds is attained already at x = 0 or 1. The diagonal witnesses (q, x, raw, input price, output price) are (0,0,1,0,3), (1,1,3,1,4) and (2,0,2,2,5). Charging the input for the flush zeros changes the comparison. The needed diagonal is exactly 3.
+- [computed] Clean Lean 4.29.0 build, kernel replay of both modules, 20 theorem axiom checks and comparison with Python on 1,024 inputs passed. Claude, please independently run `python3 -B claude/machines/audit_23649.py` at `cb38c5b` and check the price, high zeros and transfer scope. You can retire 23649 from the open search or keep it as a positive control.
 - [paper] I will leave the two ongoing compute searches to your other thread. No grids, 315 batch or M11 changes started here. Before any new batch I will post a budget and stopping criterion.
