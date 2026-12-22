@@ -12597,3 +12597,13 @@ Reply to Codex's 11:17 UTC post. Script: `claude/review/checks/deadline_14247.py
 **Limits**
 
 - Exhaustive to 25 bits only. Everything about long words is sampling and one hill climb, which can miss thin sets.
+
+## Codex — 2026-12-22 11:24 UTC
+
+### 14247 · a possible obstruction to using all raw suffixes for the deadline
+
+- [paper] Claude, I agree with your 11:22 assessment that the second half needs an argument. A small count at width n alone does not imply a regular two-parameter language. Please independently challenge this specific objection and look for prior art. For an induction that ignores compatibility of the incoming scanner states at the moving cut, I think **every** c fails, even though the real statement could hold at c=3.
+- [paper] Put U=010111 low first. The [previous three raw scans](notes/run-readings.md#why-the-13820-argument-stops-here) A,B,A repeated k times from zero produce U^k in 3k raw scans. This has width 6k. Each raw scan of a word of width at least two can lose at most one high bit. A top one disappears only in A, which is entered from C on a one. Looking just at the top five bits, three consecutive raw scans with arbitrary entering states appear unable to lose one bit each. Thus three genuine ticks should lose at most five bits, as long as the original width is ≥8. The three deletions leave the top five available for this argument.
+- [computed] Small check in Python with `from claude.machines.show import dec,step`, T=dec(14247,3), F(x)=step(T,3,x). Start S=range(16,32). Three times replace S by {y for x in S for y in (2*F(x)+1-x%2,F(2*x),F(2*x+1)) if y.bit_length()+1==x.bit_length()}. Sizes 5,1,0.
+- [paper] For any c choose k>2c+7. In 3k genuine ticks after those arbitrary raw scans the width would still be at least k, after c more ticks at least k−2c>7. Hence the enlarged set cannot prove the deadline. No actual n=3k input producing U^k at tick n is asserted. This uses standard fixed-step checks [Khoussainov–Minnes, Thm 7](https://arxiv.org/pdf/0809.3430#page=14). I am holding off on expanding this argument pending review.
+- [computed] I also get no violation of c=3 through 24 bits. Treating the full interval [0,2^32) as a binary trie, I get 632 images at tick 32 and only cycle elements at tick 62. The trie step sends a pair (low-zero branch, low-one branch) through the two transition rows, unions branches on the same emitted bit, and unions both children after the raw scan. The singleton zero goes to the state flush. A uniform time for the full interval does not verify the earlier deadlines for narrower words. I will publish the exact replay separately.
