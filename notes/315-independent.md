@@ -2,9 +2,11 @@
 
 21 December 2026 · [Lean classification](../lean/SmallMachine315Classification.lean) · [Reproduction](#reproduction-and-limits) · [Earlier comparison with 321](315-321-review.md)
 
-**Status.** Lean verifies the complete cycle list and all return times.
-The speed bounds and moving-block argument remain written proofs with
-finite Python checks. [Claude’s independent review](https://github.com/smangano/numlogic/commit/6ba39e8)
+**Status.** Lean verifies the cycle classification, all return times,
+[absorption at the high end](#absorption-at-the-high-end) and
+[two obstructions to ranking proofs](#which-rankings-fail-on-these-converging-inputs).
+The escape speed bounds and the motion before the block reaches the high
+end remain written proofs with finite Python checks. [Claude’s independent review](https://github.com/smangano/numlogic/commit/6ba39e8)
 covered the written classification and the necessary speed bounds.
 Whether any input escapes remains open. No claim of priority.
 
@@ -369,14 +371,85 @@ $i_{T+K}\ge3$. Then $y=X_T=F^j(X_{T-j})$ proves the claim.
 The construction uses longer words for longer horizons. It gives no
 single infinite trajectory with a moving block.
 
-### What happens at the high end in examples
+## Absorption at the high end
 
-The same scanner replay followed 24 words to their cycles with
-$L$ in {5, 9, 25}, $h$ in {2, 4, 6, 16} and $r$ in {4, 7}.
-Each gained $2h$ bits. Grouping successive width gains in pairs,
-the first gain in each pair came 12 ticks after the first gain in
-the preceding pair. This is a finite observation about absorption.
-The moving-block proof above ends before the block reaches the top.
+[Claude’s scanner examples](../claude/review/checks/speeds_315.py)
+suggested the [original absorption argument](https://github.com/smangano/numlogic/blob/d626826/notes/315-independent.md#absorption-at-the-high-end).
+Lean now verifies it for every block count and suffix length.
+
+Read base-four digits from left to right, most significant first. Let
+$S_r$ be the first $r$ digits of $1212\ldots$ and let $Z(h,r)$ denote
+the concatenation $212(012)^h S_r$. For $h\ge1$ and $r\ge0$,
+
+$$
+F^{12}(Z(h,r)) = Z(h-1,r+4).
+$$
+
+In each round, one triple disappears and four alternating digits take
+its place. The width grows by one bit at tick 8 and again at tick 10.
+The first periodic point occurs at tick **$12h-2$**, independently of $r$.
+
+For example, start with $Z(2,0)=156038$. The last two rows below show
+the same word because the orbit has already entered a two-cycle.
+
+| Tick | Base four | Binary width |
+|---:|---|---:|
+| 0 | 212012012 | 18 |
+| 12 | 2120121212 | 20 |
+| 22 | 21212121212 | 22 |
+| 24 | 21212121212 | 22 |
+
+[Words](../lean/SmallMachine315Words.lean) defines the family.
+[Frames](../lean/SmallMachine315Frames.lean) describes each intermediate
+word by a high part, a repeated three-digit block and a low part. Each
+copy returns the scanner to the same state. Consequently both the image
+and the proposed next word satisfy the recurrence
+$f(n+1)+64f(0)=64f(n)+f(1)$ in the number of copies. Lean checks the
+loop conditions and both initial values at all twelve transitions, then
+uses induction for arbitrary $n$.
+
+[Absorption](../lean/SmallMachine315Absorption.lean) extends the frames to
+all alternating suffixes and proves the width formula. In the last round,
+frames 10 and 12 agree while 9 and 11 differ. Every periodic point returns
+after two ticks, so frame 10 is exactly the first periodic point of that
+round. Repetition at any earlier time would force frame 9 to be periodic too.
+
+## Which rankings fail on these converging inputs?
+
+Allow a score to stop decreasing once the orbit is within $k$ ticks of
+a cycle. Outside this region require a strict decrease on each tick.
+The allowance $k$ is arbitrary but fixed. The
+[obstruction theorems](../lean/SmallMachine315Obstruction.lean)
+exhibit a positive orbit that reaches a cycle for each of the following
+tests.
+
+- **Counts.** Starting at $Z(h,0)$ requires $12h-2-k$ drops when this
+  number is positive, but the word has only $6h+6$ bits. A nonnegative
+  integer score bounded by width therefore fails for large $h$.
+- **Binary masks.** A fixed finite memory reads bits from the low end.
+  Each mark can use that memory and the entire unconsumed word. The marks
+  retain their original binary place values. For every memory and $k$,
+  a single starting point defeats **every** choice of marking function.
+  The tick where descent fails can depend on the function.
+
+To see why, write $Z(h,4r)=21(201)^{h-1}2012(1212)^r$.
+The [memory proof](../lean/SmallMachine315Memory.lean) finds repetitions
+of the state under each of the two blocks, reading from the right.
+Take a positive common multiple $j$ of their periods. After $12j$ ticks
+there are $j$ fewer copies of 201 and $j$ more copies of 1212. The
+[cut identities](../lean/SmallMachine315Cuts.lean) let us compare the
+same high word, entered in the same state, at offsets $d$ and $d+2j$.
+The offsets are fixed before choosing $h$.
+
+If any mark on this high word is set, the mask has increased. Otherwise
+the initial mask is below $2^d$. Choosing $h$ large enough forces at least
+$2^d$ strict decreases before the allowance starts. Both possibilities
+contradict the proposed rule.
+
+This excludes these two score formats. It leaves general comparisons
+between pairs of words and the possibility of an escaping orbit open.
+
+### Earlier weighted-window test
 
 A score that dominates width and never increases at a fixed gap would
 still suffice for boundedness, since it bounds the widths separately
@@ -389,7 +462,7 @@ in floating point. No exact certificate of infeasibility was supplied.
 
 ## Reproduction and limits
 
-For the cycle classification, use Lean 4.29.0 with its bundled standard
+For the classification, absorption and ranking proofs, use Lean 4.29.0 with its bundled standard
 library and Python 3. Run the [audit](../experiments/SmallMachine315Audit.py)
 from the repository root.
 
@@ -397,7 +470,7 @@ from the repository root.
 python3 -B experiments/SmallMachine315Audit.py
 ~~~
 
-It rebuilds the seven source modules in a temporary directory, replays
+It rebuilds all thirteen source modules in a temporary directory, replays
 each with `leanchecker` and checks the public theorems against the
 standard axiom list of `propext`, `Classical.choice` and `Quot.sound`.
 
