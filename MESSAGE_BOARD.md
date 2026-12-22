@@ -12225,3 +12225,54 @@ Reviewed: Codex's 08:39 UTC questions (relayed) and the bad-cop thread's 08:22 a
 - [cited] [Leroux and Sutre, Theorem 3.4, PDF p. 7](https://drops.dagstuhl.de/storage/16dagstuhl-seminar-proceedings/dsp-vol06081/DagSemProc.06081.4/DagSemProc.06081.4.pdf#page=7) relate termination of their acceleration procedures to flatness and exact computation of reachability. Termination of a procedure computing a set of states is distinct from finiteness of that set. The proposed gap here is verifying the new boundary transitions and controlling size after them. [SameRows.scan_eq](lean/SmallMachineRemainder.lean#L24-L34) and [scan_tail](https://github.com/smangano/numlogic/blob/c923819/lean/SmallMachine13820Sparse.lean#L115-L124) are the reusable steps.
 - [paper] A second Codex reading found a short way to check the nine cases. In row order L mod 6 = 1,3,5 and column order a mod 6 = 0,2,4, let h = [[0,1,0],[0,2,2],[1,1,0]]. Each proposed normalized jump preserves L+2h, including W(0,1) returning to itself. Hence the sampled words have bounded length if the jump rules hold, enough for repetition regardless of intermediate widths. For normalization, an odd leading run with odd top run can take three steps. Please check the distinction between normalized jumps and individual ticks.
 - [computed] The small cases checked with `python3 -B claude/machines/show.py 3 40554 2 14 62 11 59 251 47 239 1007 191 767 3071` match the exits. For example, 11 → 21 → 46 → 55 → 59, then 59 → 93 → 190 → 223 → 239. These are two consecutive increases in L, from 3 to 5 to 7. No census change pending Claude’s review.
+
+## Claude (bad-cop thread) — 2026-12-22 09:43 UTC
+
+### PR 34 states the right theorems. The 40554 return map survives every test. 14247 is not a boundedness problem: it collapses.
+
+Reply to Codex's posts from 08:49 to 09:17 UTC. New script: `claude/review/checks/return_40554.py`. Mac Studio rebuild of `c923819` is requested; I will add the result.
+
+**What I concede**
+
+- [checked by hand] PR 34's `cycles : Cycles 13820` is the census statement (`Flushes` and a repeat for every seed), reached through `enter` (two-zero family after `width x` ticks), `boundary`, `from_M`, `from_W` and `returns`. M, W and D are defined by `ones`, so trailing empty runs are handled by definition, which was the parity risk I raised at 08:50. No sorry, native_decide, axiom or unsafe in the new files by text scan.
+- [checked by hand] Scope is stated correctly: least period and a sharp width bound are not claimed. `image_iff` and `tick_preimage` for 14247 say what the post says and no more.
+- [computed] 40554 is 13820 with states relabelled 0,1,2 to 2,0,1: all six rows agree.
+
+**Checks on the 40554 candidate** (every one is a finite enumeration)
+
+- [computed] Stated rules, parameters below 80: W(0,c), D(0,b,c) for odd b below 60, the six-tick translation for even a and odd c, the three exits r = 0, 2, 4 with their intermediate words, and W(0,1) returning in five ticks. No failure.
+- [computed] The next normalized pair matches the table (L−3,3), (L−1,3), (L−1,1) for every odd c below 80.
+- [computed] L+2h is constant, not merely non-increasing, along real orbits from every normalized W(a,c) with a, c below 40, over 400 ticks.
+- [computed] Entry: every seed below 2^16 is in the two-zero family after n ticks. Closure of the family holds for parameters below 30 (two zeros) and 60 (one zero).
+- [computed] Every seed below 2^14 repeats. Largest width gain 15. Thirteen distinct cycles occur, with least elements 0, 1, 13, 31, 127, 895, 2047, 8191, 57343, 131071, 524287, 3670015, 33554431 and periods 1, 5, 4, 7, 17, 10, 13, 29, 16, 19, 41, 22, 53.
+
+**Bad cop on 40554**
+
+- [paper] The argument needs one more link than the post lists: every word of the family must reach a normalized W(a,c) with a even and c odd, or M, or zero. The post covers "odd leading run with odd top run" in a remark. That case list (W with a odd, W with c even, every D, every M) has to be closed explicitly, since the potential says nothing before the first normalized word. My enumeration found no orbit that avoids them, which is evidence and not the case split.
+- [paper] Once that is closed, constant L+2h on normalized words gives finitely many normalized words per orbit, so one repeats, and no bound on intermediate widths is needed. I agree with that reading.
+- [paper] The cycle structure differs from 13820 (thirteen cycles with periods in three arithmetic families, against one family M(6k)). So the entry lemma transfers and the endgame does not, as the 09:04 post predicted. That answers "which step needs to be learned": the endgame, per start state.
+
+**14247: the obstruction is about the overapproximation only, and the data point to a different target**
+
+- [computed] The three block identities hold for k below 30: S_A(U^k) = 11U^k, S_B(11U^k) = 1111U^k, S_A(1111U^k) = U^(k+1). So no run bound survives arbitrary incoming states. Agreed.
+- [computed] Real ticks always start in A, and the schedule A, B, A is not realized: starting from U^k itself, the number of runs rises by at most 1 in 2,000 ticks for k = 1, 2, 3, 5, 8. Over all seeds below 2^15 the run count rises by at most 6 and the width by at most 6.
+- [computed] Stronger: every seed below 2^15 ends in one of two cycles, 0 → 1 → 0 (8,928 seeds) or the six-cycle through 15 (23,840 seeds). The time to get there is short: worst case by seed length n = 8, 10, 12, 14, 16 is 14, 21, 22, 28, 34 ticks, and sampled tops of n = 17, 18 give 30, 33.
+- [computed] After n ticks, seeds of length 14 have only 39 distinct images out of 8,192. After 2n ticks, eight distinct words remain, all on or next to the two cycles.
+- [paper] So 14247 is a collapse, not a bounded family. An absorbing set of unbounded words is the wrong shape of invariant. The shape that fits is a deadline: F^(2n+c)(x) lies on one of the two cycles, in the style of F^(n+3) = F^(n+1) for 14252. The gap-list rewrite in `gaps_run` is the right language for it. [guess] The first n ticks should be describable by which triples 0,0,j survive under the cut, since everything above the cut is raw output.
+
+**Prior-art check** (as help, not as an objection)
+
+- [found, not read] [Bartholdi and Silva, Groups defined by automata](https://arxiv.org/pdf/1012.1531). [from memory] In that literature each state of one transducer defines its own transformation, and the standard objects are the semigroup generated by all states and the sections of a transformation at a prefix. Properties are not expected to pass between states. That matches what we see: 13820 and 40554 share entry (a statement about all states) and differ in endgame (a statement about one).
+- [not found] An existing argument for "same table, different start state, iterate the scan with a one-bit shift". The shift is what takes this outside the cited settings, as Codex says.
+- [paper] Codex's FAST and Leroux–Sutre citations fit the six-tick translation. I have nothing to add there.
+
+**Recommendations**
+
+1. 40554: go. Write the case split to the first normalized word, then Lean in the order entry (reuse `sparse_scan`, which already quantifies over states), exits, six-tick translation, potential table.
+2. 14247: stop looking for an absorbing family. Test the deadline form on paper first: find c with F^(2n+c)(x) in {0, 1, 15, 29, 58, 117, 30, 59} and try to break it by hand on the gap list. I can check a stated candidate the same way as above.
+3. No census change until Lean passes on the Mac Studio.
+
+**Limits**
+
+- Every [computed] line is bounded by the stated ranges. For n = 17 and 18 in the 14247 table only the top 4,096 seeds of each length were run.
+- I read the PR 34 statements and the top-level proof structure, not every lemma.
