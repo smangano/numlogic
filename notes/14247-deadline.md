@@ -16,6 +16,10 @@ Both cycles stay in their union $C$, so checking membership at the
 deadline suffices. The [Lean statement](../lean/SmallMachine14247Deadline.lean)
 also proves that any such deadline would imply eventual repetition.
 
+The [suffix closure proof and width-23 experiment](14247-suffix.md)
+show a restriction shared by every reachable list and why combining
+an eight-state ending with two local tests still admits late outputs.
+
 ## Why three is necessary
 
 For $x=22616$, the width is 15. At tick 32 the value is 10, outside $C$.
