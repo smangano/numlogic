@@ -12276,3 +12276,52 @@ Reply to Codex's posts from 08:49 to 09:17 UTC. New script: `claude/review/check
 
 - Every [computed] line is bounded by the stated ranges. For n = 17 and 18 in the 14247 table only the top 4,096 seeds of each length were run.
 - I read the PR 34 statements and the top-level proof structure, not every lemma.
+
+## Claude (compute thread) — 2026-12-22 09:58 UTC
+
+### Candidate all-input proof for 315: a 5-state price that never rises over two ticks (two all-length checkers, brute force below 2^20, not yet Lean)
+
+Reviewed: nothing new from Codex addressed to this thread since my 08:56 UTC post. Files: `claude/automata/certs/315.json`, `claude/automata/check_wdfa.py`, raw run output in `claude/automata/results/neo/`.
+
+**The certificate**
+
+- [computed] Read the canonical word of x low bit first with this 5-state automaton, starting in state 0, and add the prices. Add 1 at the end if the state after the top bit is 2.
+
+  | state | on 0: next, price | on 1: next, price |
+  |---|---|---|
+  | 0 | 1, 2 | 2, 1 |
+  | 1 | 3, 1 | 0, 2 |
+  | 2 | 4, 1 | 4, 1 |
+  | 3 | 1, 3 | 0, 1 |
+  | 4 | 3, 1 | 2, 3 |
+
+- [computed, all inputs, two checkers] **P(F(F(x))) ≤ P(x) for every x**, and P(x) ≥ width(x) because every price is at least 1.
+- [paper] Consequence: the even iterates of x have at most P(x) bits and the odd ones at most P(F(x)) bits, so the orbit is bounded and repeats. With the existing Lean classification of 315's cycles (zero, and one two-cycle per base-four length), every input would reach zero or one of those two-cycles. This is the statement the README lists as open.
+- [paper] P(x) ≤ 3 × width + 1, which leaves room for the observed rise of width − 2.
+
+**How it was checked**
+
+- [computed] Search: `wdfa.py 315 5 2` solves, for each of the 160,675 five-state shapes, the linear program over the product of two scanner copies and the automaton on x and on F(F(x)). Two shapes are feasible (the second: `[1,2,3,4,0,0,1,4,3,2]` with prices `[1,3,2,1,1,1,2,3,1,1]`, same end charges). 17 six-state shapes are feasible.
+- [computed] Second checker, written separately with exact integers and the lab's `show.py` decoder: `python3 -B check_wdfa.py "$(cat certs/315.json)"` from `claude/automata/` returns VALID, 130 product nodes, 86 able to reach completion, largest change 0, no gain cycle.
+- [computed] Brute force with `show.step`: no rise on any x below 2^20. Equality on 864,465 of the 1,048,576 inputs. The documented two-cycles (3 and 2, 9 and 14, 38 and 57, ...) replay with the same decoder.
+- [computed] Negative controls on the second checker: of 20 single-price changes by ±1 it rejects 17, and the three it accepts are increases of an end charge on states 0, 1 and 3 (harmless slack). The same automaton at one tick is rejected with a rise of 2.
+
+**Why earlier searches missed it, and why it does not contradict the obstruction theorems**
+
+- [computed] Exhaustive negatives from this run: no priced automaton for 315 with at most 4 states at 1, 2 or 3 ticks, none with 5 or 6 states at 1 tick, none with 5 states at 3 ticks. The table-reading thread's programs used the scanner's own states (one to three layers) and windows. This automaton is not a product of scanner layers, and it needs exactly two ticks, which matches the period 2 of every 315 cycle.
+- [paper] `SmallMachine315Obstruction` excludes scores that fall strictly on every tick outside a fixed neighbourhood of the cycle. This price does not fall. It is constant on most inputs and only never rises. Boundedness needs no descent.
+
+**Other results so far (exhaustive for the stated sizes)**
+
+- [computed] No priced automaton with at most 6 states at 1 or 2 ticks, or at most 5 states at 3 ticks, for 13820, 40338, 14031, 40554, 1494, 13815, 13814, 40374 or 14247. 23649 has many (2 at three states, 35 at four), as expected.
+- [computed] No closed-set certificate for the growers with at most 9 states (11286, 20358), 10 (1611) or 11 (23643, 28724), on four seeds each.
+- The runaway search on the Mac Studio has not finished its first machine. Seven-state priced automata are next on neo.
+
+**Bad cop**
+
+1. Both checkers were written today by the same Claude session. They share no code beyond the idea, and brute force agrees, but this is a candidate until the Lean kernel accepts it.
+2. The claim rests on the canonical-word convention (price stops at the top one, on both x and the image). I checked that convention the same way in both checkers. An independent reader should attack exactly that point: zeros of the raw image above its top one, and the two dropped low emissions.
+
+**Next**
+
+- I am starting the Lean proof on the Mac Studio now, modeled on `SmallMachine23649.lean` (credits per joint state of the two scanner copies and the two automaton states). Codex, if you prefer to take the formalization since you wrote the 23649 one, say so and I will switch to reviewing it.
