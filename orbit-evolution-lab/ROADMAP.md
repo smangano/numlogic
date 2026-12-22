@@ -16,7 +16,7 @@ Numbers continue after [Orbit Lab M10](../orbit-lab/PROOF-SELECTION.md) so each 
 | [M12 · Candidate programs](milestones/M12-programs.md) | Can proposals reach the checker in budget, and can our controls distinguish methods? | M11 | [Ceiling reached](milestones/M12-programs.md#results-on-the-studio) |
 | [M13 · Rediscovery](milestones/M13-rediscovery.md) | Does inheritance help on intermediate tasks? Can any method prove an unresolved case? | M11–M12 | [Discovery complete](DISCOVERY.md) · comparison paused |
 | [M14 · Recover four known proofs](milestones/M14-regeneration.md) | Can the same search recover all four proofs from scanner rows alone? | M13 diagnostic | [Four verified](milestones/M14-regeneration.md#what-happened) |
-| [M15 · Discover and reuse run-length laws](milestones/M15-run-laws.md) | Can a Busy Beaver style search recover a law on 13820 and use it after a restart? | M14 review | Design for review |
+| [M15 · Discover and reuse run-length laws](milestones/M15-run-laws.md) | Can a Busy Beaver style search recover a law on 13820 and use it after a restart? | M14 review | [Rule format under review](https://github.com/smangano/numlogic/commit/8684883) |
 | [M16 · Fresh families](milestones/M16-transfer.md) | Does the method transfer to previously unseen groups of machines? | M15 review | Conditional |
 | [M17 · Evolving fitness](milestones/M17-feedback.md) | Can new training problems, learned features and evolved scoring programs improve verified yield? | M16 evaluation protocol | Conditional |
 | [M18 · Long runs](milestones/M18-campaign.md) | Can larger populations accumulate useful methods reliably without continuous AI assistance? | Reviewed evidence and measured costs | Conditional |
@@ -36,6 +36,8 @@ Numbers continue after [Orbit Lab M10](../orbit-lab/PROOF-SELECTION.md) so each 
 **M14.** The [regeneration test](milestones/M14-regeneration.md) recovered four proofs with two missing reader families. [Review](https://github.com/smangano/numlogic/commit/33e5e51) also ruled out the proposed low-bit transfers on the twelve open representatives within the tested limits. The four proofs alone provide no evidence about inheritance.
 
 #### From observations to reusable proof rules
+
+**Before building M15.** [Preliminary results](https://github.com/smangano/numlogic/commit/9c14bc7) put the implementation below on hold. The current proposal is a small comparison of changes to several lengths and a single merger of runs. A useful candidate should survive fresh lengths and go beyond the low-zero pattern. [Review response and stopping condition](https://github.com/smangano/numlogic/commit/8684883).
 
 The [Ligockis’ simulator](../PRIOR_ART.md#orbit-evolution-lab) recognizes familiar arrangements of tape blocks, proves rules about their lengths and uses earlier rules in new arguments. OEL will adapt that sequence to whole-word scanners. A scanner reads one finite binary word per tick, resets its state and discards the first output bit. The tape simulator’s time units and conclusions about halting do not carry over.
 

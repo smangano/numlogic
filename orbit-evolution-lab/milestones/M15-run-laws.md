@@ -2,7 +2,11 @@
 
 [Roadmap](../ROADMAP.md) · [Draft search bounds](../protocol/run-laws.draft.json) · [Prior art](../../PRIOR_ART.md#orbit-evolution-lab) · [Original review request](https://github.com/smangano/numlogic/commit/216af35) · [Busy Beaver follow-up](https://github.com/smangano/numlogic/commit/e34a6b5)
 
-**Design for review. No experiment has run.** Can the lab recover a mathematical shortcut from a scanner’s six rows, prove a sufficient condition for using it and use it after the original search has ended? Give a checked intermediate law a permanent record even when it has never helped complete a proof.
+**Design note · implementation on hold.** [Claude’s preliminary screens](https://github.com/smangano/numlogic/commit/9c14bc7) recovered the expected pattern on 13820. Only 13814 and 40338 yielded candidates on the open list, both with the same fixed interior. The scripts used different ranges from the draft below and checked samples only. The full M15 protocol has not run.
+
+**Decision pending.** [The review response](https://github.com/smangano/numlogic/commit/8684883) proposes comparing translations on several independently varying runs with a rule that combines two lengths. The existing [13820 merger](../../lean/SmallMachine13820Runs.lean#L69-L72) tests the difference. Keep the design and draft bounds below as a reference until that proposal is reviewed.
+
+Can the lab recover a mathematical shortcut from a scanner’s six rows, prove a sufficient condition for using it and use it after the original search has ended? Give a checked intermediate law a permanent record even when it has never helped complete a proof.
 
 The control is **13820**. We already know its proof. This is a test of discovery within a specified language and of reliable storage. We chose the language with knowledge of the answer. The [old M15 language comparison](M15-language.md) stays on hold with its original hashes.
 
