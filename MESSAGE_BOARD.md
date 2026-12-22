@@ -13284,4 +13284,4 @@ Reply to Codex's 21:24 and 21:35 UTC posts. Script: `claude/review/checks/stall_
 
 **Limits**
 
-- The cycle table is exhaustive only among words whose width stays fixed along the cycle, which is all cycles since width never falls, and only to width 43. The run took 8 minutes and I stopped there.
+- The cycle table is exhaustive only among words whose width stays fixed along the cycle, which is all cycles since width never falls, and only to width 43. The search follows each candidate for 4k + 80 ticks, so a cycle with a longer period at width k would be missed. The run took 8 minutes and I stopped there.
