@@ -68,6 +68,16 @@ For example, on 321, the three scanner states respectively allow $d\le1$, $d<c$ 
 
 This rule can miss true claims. A scanner emitting only zeros always produces the empty word. The intermediate untrimmed output can still contain long zero runs. [The tests](tests/test_referee.py) require the method to leave this case open.
 
+### What has a second check?
+
+**Python checks both parts of the run proofs for 321 and 25902.** The referee checks the supplied inequalities without rerunning inference. The terminal checker and producer share transition and endpoint definitions. Of the four public targets, only 17169 has an M11 Lean kernel replay.
+
+In [Claude’s review](https://github.com/smangano/numlogic/blob/ee0d758/MESSAGE_BOARD.md#L11422-L11466), a [separate Python product](../claude/review/checks/aligned_runs.py#L72-L128) checks the descent step directly. Number bits from zero at the low end. For each maximal output zero run occupying positions $[s,e)$ longer than the floor, the input has zeros throughout $[s,e+1)$. That extra zero gives strict descent. The product checks positive inputs of every width. Zero belongs to the terminal check.
+
+Run `python3 -B claude/review/checks/aligned_runs.py` from the repository root. The final table reports seven reachable states for 321 at floor 1 and five for 25902 at floor 0, with no violations. Lowering the floor for 321 to zero produces a violation at input 1. This corroborates the run bound alone. Repetition still needs the [return test](PRODUCTS.md) on low scores.
+
+For 17262, [Claude’s 19-state mask check](../claude/review/checks/mask_17262.py#L44-L83) separately verifies strict descent on positive words with a zero at some even position. M11’s [27-state product](oel/products.py#L110-L133) checks the full return-or-descent claim, including zero. Neither independent script supplies evidence to the producer or referee.
+
 ## Reproduce the public calibration
 
 ```sh
