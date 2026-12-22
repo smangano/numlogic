@@ -4,6 +4,8 @@
 
 **Demonstration.** Freeze the library, then use it on a previously unseen family whose members were never chosen or inspected by the reviewers.
 
+For [run-length rules](M15-run-laws.md), distinguish transferring a search procedure from transferring an established fact. A pattern detector or composition strategy can propose laws on new rows. Each such law needs fresh evidence for those rows or a separately checked transfer theorem. Include the best simple producer from M15 in the comparison.
+
 ## Deliverables
 
 - Obtain a separate research decision for a fresh population. Four states are one possibility. Specify reachable states, state naming, leading zeros, start state, discarded output and when the zero tail becomes silent. Check the implementation against an independent evaluator. Validate the number of useful groups before allocating a campaign.

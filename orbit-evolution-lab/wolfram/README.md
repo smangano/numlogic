@@ -137,7 +137,9 @@ The notebook reads saved records. Each view can be delivered independently of th
 
 ### M15 inspector design
 
-Load a versioned read-only summary with a small local set of linked proof records. Show the source of each proposal, sampled pairs, exact verdict, fraction of the displayed grid covered and the separate all-length coverage result. Let the reader select either search, choose a law and move each length independently, including outside its guard. Keep low bits on the left. Label tick zero and show temporary extra zeros during the passage.
+Load a versioned read-only summary with a small local set of linked proof records. Compare the [three producers](../milestones/M15-run-laws.md#the-busy-beaver-producer) by cost and checked coverage. For the Busy Beaver example, highlight ticks 1, 7 and 13 from 16,383 on a timeline. Keep the intervening visits visible. Plot the three pairs of outside lengths on the grid so the reader can see that they lie on a single diagonal.
+
+Show the source of each proposal, sampled pairs, exact verdict, fraction of the displayed grid covered and the separate all-length coverage result. Let the reader choose a law and move each length independently, including outside its guard. Keep low bits on the left. Label tick zero and show temporary extra zeros during the passage.
 
 At 383, show the six-tick prediction and actual result of 509. Explain why the second application is unavailable there. At lengths 13 and 1, show both valid uses, the two checks of the guard and the archived evidence each cites. Allow actual simulation outside a guard while suppressing the prediction. Selecting the two complementary high-run classes should illustrate how their coverage combines. The notebook displays universal verdicts from replay and independently checks concrete examples. Test the boundaries, a missing dependency and a corrupt digest headlessly and verify the panel in the front end before release.
 

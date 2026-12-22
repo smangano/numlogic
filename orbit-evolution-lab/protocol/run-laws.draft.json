@@ -1,5 +1,5 @@
 {
-  "format": "oel.run-laws.plan.draft.v1",
+  "format": "oel.run-laws.plan.draft.v2",
   "status": "design-only",
   "scanner": "oel.scanner.table and tick at 7cf0086",
   "input": "six rows only",
@@ -16,8 +16,18 @@
   "order_key": ["ticks", "runs", "interior", "A", "C", "p", "q"],
   "arms": [
     {
+      "name": "same-orbit",
+      "seeds": {"first": 0, "last_inclusive": 16383},
+      "last_observation_tick": 16,
+      "visits": "all s, s+t, s+2t on one orbit with s >= 0 and s+2t <= last_observation_tick, t in family.ticks",
+      "pattern": "match ordered symbols and fixed interior lengths, ignore outside length including singleton status",
+      "support": "equal nonzero change vectors twice, proposed domain contains at least one of the first two pairs",
+      "normalize": "record hits by key and change, require observed change at the least pair, never invent a replacement"
+    },
+    {
       "name": "observed",
       "seeds": {"first": 0, "last_inclusive": 16383},
+      "last_observation_tick": 8,
       "support": "all four corners with i,j in {0,1} at tick zero and tick t must give the same translation"
     },
     {
