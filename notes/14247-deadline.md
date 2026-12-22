@@ -16,6 +16,10 @@ Both cycles stay in their union $C$, so checking membership at the
 deadline suffices. The [Lean statement](../lean/SmallMachine14247Deadline.lean)
 also proves that any such deadline would imply eventual repetition.
 
+The [suffix closure proof and width-23 experiment](14247-suffix.md)
+show a restriction shared by every reachable list and why combining
+an eight-state ending with two local tests still admits late outputs.
+
 ## Why three is necessary
 
 For $x=22616$, the width is 15. At tick 32 the value is 10, outside $C$.
@@ -60,6 +64,89 @@ illustrates why compatibility matters. Its chosen state lists end in A,
 which is impossible for every nonempty generated list. This observation
 alone does not exclude another list giving the same number.
 
+## Why the five-letter test fails
+
+Suppose we allow a state list whenever it ends in B or C and each
+consecutive block of five states occurs somewhere in a reachable list.
+This test loses information about which blocks can occur together.
+[Claude’s example](https://github.com/smangano/numlogic/blob/0595e78/MESSAGE_BOARD.md#L12686)
+is $(BCC)^k BC$ for $k\ge1$. Its only possible five-letter blocks are
+`BCCBC`, `CCBCC` and `CBCCB`. They occur in real lists for the padded
+width and input pairs $(9,249)$, $(7,121)$ and $(5,25)$ respectively.
+
+Write $U=010111$ in low-first order. The example produces $111U^k$ when
+its scans act on zero. For the base case, BC produces $111$. Appending
+C, B, C to the list adds one copy of $U$, by these successive raw scans
+
+$$111U^k \xrightarrow{C} 10111U^k \xrightarrow{B} 1010111U^k
+  \xrightarrow{C} 111U^{k+1}.$$
+
+At each arrow the scanner reaches A after reading the prefix before
+$U^k$. Then [A emits $11U^k$](run-readings.md#why-the-13820-argument-stops-here).
+Thus a list of length $n=3k+2$ produces a word of width $6k+3$.
+
+Three ticks can remove at most five bits of width from any word of
+width at least eight. To see this, isolate its top five bits. There are
+16 choices and 27 triples of incoming scanner states. The smallest
+result after three raw scans is 5, still three bits wide. The three
+deletions move the cut down three places, giving the bound.
+
+For any fixed $c$, set $d=\lceil(c+2)/3\rceil$ and take $k>5d+4$.
+Even after $3(k+d)\ge n+c$ ticks, the width is at least
+$6k+3-5(k+d)>7$. This lower bound also holds at all earlier multiples
+of three, so every application of the width estimate is valid. Since
+the two cycles are closed and use at most seven bits, the list misses
+the deadline. This [hand argument](https://github.com/smangano/numlogic/blob/7383169/MESSAGE_BOARD.md#L12725)
+rules out the five-letter test for every $c$. It gives no actual input
+violating the deadline.
+
+## Period three in reachable lists through width 18
+
+**Two consecutive copies of BCC occur. Three never occurred in the
+tested range.** We checked all offsets, including repeats away from
+the beginning of a list. Each width $n$ includes all $0\le x<2^n$,
+with high zeros supplied to width $n$. These are scanner states in
+time order, not digits of the input.
+
+Nine of the 24 nonconstant three-letter blocks occurred twice in a row.
+The table groups rotations together but measures each starting phase
+separately. The span includes a partial final copy. Counts in the last
+two columns refer to lists and inputs **at width 18** with at least two
+complete copies. They can overlap across rows.
+
+| Block | First width with two copies | Longest span through 18 | Lists out of 994 | Inputs out of 262,144 |
+|---|---:|---:|---:|---:|
+| BCC | 14 | 6 | 3 | 532 |
+| CBC | 10 | 7 | 16 | 3,904 |
+| CCB | 12 | 7 | 17 | 5,676 |
+| CBA | 8 | 8 | 41 | 6,998 |
+| BAC | 12 | 7 | 8 | 1,668 |
+| ACB | 16 | 6 | 1 | 184 |
+| AAC | 13 | 7 | 9 | 2,504 |
+| ACA | 11 | 7 | 18 | 3,672 |
+| CAA | 15 | 6 | 2 | 472 |
+
+At width 14, input 4873 gives `BCCBCCCCCBCCCB`, starting with `BCCBCC`.
+At width 18, input 16516 gives `CBACBACBCBCCBCBAAC`, starting with
+`CBACBACB`. That second stretch is one letter
+short of a third CBA. Constant stretches can fill all 18 positions.
+They have least period one and are counted separately.
+
+Padding matters. If the input must use exactly $n$ bits, the first
+`BCCBCC` occurs at width 15 for input 24857, beginning at the second
+state of `CBCCBCCCCCBCCCB`. At exact width 18, 140 of 131,072 inputs
+produce the single list containing `BCCBCC` among 636 reachable lists.
+The longest nonconstant period-three span in the exact-width scan
+through 18 has length seven.
+
+The [experiment](../experiments/SmallMachine14247Periods.py) checks the
+bit extension against a second construction for all 524,286 width–input
+pairs. The second method scans the low $n$ bits once, records the state
+at the cut, deletes the first emitted bit and looks up the remaining
+list at width $n-1$. Literal substring searches cross-check the spans.
+The experiment stops at 18. No argument here excludes longer repetitions
+at later widths or proves a time bound from avoiding them.
+
 ## What the finite checks cover
 
 A binary tree represents a set of integers by branching on the low bit.
@@ -103,9 +190,11 @@ From the repository root with Python 3 and the pinned Lean toolchain, run
 ```sh
 python3 -B experiments/SmallMachine14247Images.py
 python3 -B experiments/SmallMachine14247Audit.py
+python3 -B experiments/SmallMachine14247Periods.py
 ```
 
 The first command reports every tested width. The second rebuilds the
 proof dependencies in a temporary directory, replays the modules with
 `leanchecker` and checks theorem dependencies for unexpected axioms.
-The Lean proof uses no Python results.
+The third prints the repetition measurements for each width and a
+witness for each maximum. The Lean proof uses no Python results.
