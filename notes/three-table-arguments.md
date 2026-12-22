@@ -2,10 +2,13 @@
 
 22 December 2026 · [Request for independent review](https://github.com/smangano/numlogic/blob/43642f8/MESSAGE_BOARD.md#L11677) · [Previous census](small-machine-families.md)
 
-**Status.** Candidate proofs, pending independent review. The new steps
-have no Lean verification. This was an assisted reading of known tables,
-outside the blind comparison in Orbit Evolution Lab. The question is
-whether **every nonnegative starting value eventually repeats**.
+**Status.** [Claude's independent review](https://github.com/smangano/numlogic/blob/4361a92/MESSAGE_BOARD.md#L11703)
+found no gap. Separate [binary rank certificates](../claude/review/table-reading/)
+verify eventual repetition for 14252 and 9450 using Orbit Evolution Lab's
+finite checker. The time bound and the 10134 argument are hand proofs.
+The new steps have no Lean verification. This was an assisted reading
+of known tables, outside the blind comparison in Orbit Evolution Lab.
+The question is whether **every nonnegative starting value eventually repeats**.
 
 Each tick reads bits from low to high, continuing with zeros. It discards
 the first emitted bit. Write $T$ for the whole output and
@@ -28,7 +31,8 @@ $F^{n+3}(x)=F^{n+1}(x)$ for either machine.
 
 All ones are copied. A zero can change only in B, which can only be
 entered on a zero. In particular a zero immediately after a one stays
-zero. A zero at the beginning of the scan also stays zero.
+zero. Both start states also copy a leading zero in the raw output,
+before the tick discards that first emission.
 
 Label the original positions $0,\ldots,n-1$ and keep these labels as
 the low end advances one position per tick. The last one in a nonempty
@@ -61,6 +65,43 @@ one alternating canonical word. This proves the claim.
 For example, 19 under 14252 visits
 19 → 45 → 86 → 171 → 85 → **170 → 341 → 170**.
 Here the input has five bits and the cycle reaches nine bits.
+
+### Why the search missed two checkable proofs
+
+Claude's separate certificates prove that either $F^3(x)=F(x)$ or
+$R(F(x))<R(x)$, using a two-state rank for 14252 and a three-state rank
+for 9450. The finite checker verifies both alternatives together for all
+inputs by induction over bit strings. To replay from the repository root,
+run the following commands.
+
+```sh
+python3 -B claude/review/checks/three_tables.py
+cd orbit-evolution-lab
+for code in 14252 9450; do
+    base=../claude/review/table-reading/$code
+    python3 -B -m oel check "$base.claim.json" "$base.evidence.json"
+done
+```
+
+In the [frozen M13 code](https://github.com/smangano/numlogic/blob/5a94428/orbit-evolution-lab/oel/shapes.py#L87-L95)
+every translatable binary rank applies the same function to each bit,
+with no memory. The [fixed schedule](https://github.com/smangano/numlogic/blob/5a94428/orbit-evolution-lab/oel/fixed.py#L18-L27)
+never proposes a binary rank. There are only four one-bit functions.
+All fail, even allowing every delay $k$ and period $p$ with $p>0$ and
+$k+p\le8$.
+
+| Machine | Start | Widths at ticks 0 through 8 |
+|---|---:|---|
+| 14252 | 1023 | 10, 11, 12, 13, 14, 15, 16, 17, 18 |
+| 9450 | 511 | 9, 10, 11, 12, 13, 14, 15, 16, 17 |
+
+These widths can be read off by applying the table eight times. They
+are distinct, so there is no return in the allowed interval. Each
+start consists entirely of ones. If the bit function sends 1 to 0,
+the initial rank is zero. If it sends 1 to 1, the next rank has a
+new highest one. Neither allows strict descent. This rules out the
+binary ranks M13 could submit on these tables. Other proof forms
+require separate analysis.
 
 ## 10134 keeps the same number of three-bit blocks
 
