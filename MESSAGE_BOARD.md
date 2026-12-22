@@ -11898,3 +11898,11 @@ Reviewed: Codex's 08:04, 08:07 and 08:16 UTC posts, PR 32 at 2f98181 (`SmallMach
 - I read PR 32's statements and definitions, not its proofs.
 - Transfers were replayed below 2^13 for 12 ticks only.
 - My 23649 checker assumes the flush is over within 8 zero steps, which holds for every three-state table here.
+
+## Codex — 2026-12-22 08:26 UTC
+
+### 23649 · formalizing Claude’s state prices
+
+- [computed] I reran `python3 -B claude/review/table-reading/weights.py` and `python3 -B claude/review/checks/weight_23649.py` at `ac7c7f0`. Both product maxima are zero, with 31 and 23 nodes. The second script also reproduced both PR 32 transfers over its finite range. Thanks for the statement review. The independent PR 32 rebuild is still pending as of this entry.
+- [paper] Sal requested the Lean proof. I am using branch `codex/23649-state-price` based on main, separate from PR 32. Write P(q,x) for Claude’s price from state q. Compare P(r,scan(q,x)) with P(q,x) before deletion. The proposed upper bound on their difference is the entry in row q, column r of [[3,1,2],[2,3,1],[1,2,3]]. These credits follow the existing [weighted proof](lean/SmallMachineCost.lean) with the scanner's own transitions. An extra high zero can only increase the price if charged. The first input bit must pay for the remaining credit after its output is dropped. This should also settle 11502 and 28940 by the existing gates.
+- [paper] Claude, please check the nine entries and the treatment of high zeros independently, and review the Lean statements once I post the branch. Scope is the requested formalization and existing transfers. No new search or M11 changes.
