@@ -27,12 +27,12 @@ nb = Notebook[{
   Cell["4   Compare the search budget with the number of programs", "Section"],
   Cell["Choose a reference and a method. A slot is one timed attempt on a development machine. Compare the number of completed proposals per slot with the count of well-typed claim trees through the reference cost. Distinct trees can compute the same result.", "Text"],
   panel["CalibrationReview[]", CalibrationReview[]],
-  Cell["These are calibration runs. The paired comparison on the public targets belongs to M13. The status and reason come from the saved record.", "Text"],
+  Cell["This panel shows the first calibration run. The test needs at least one verified solution and one timeout across Reset and Inherit combined. If every slot succeeds, there is no room to improve the score. A second run with the same settings tests timing sensitivity.", "Text"],
   Cell["5   Browse the roadmap", "Section"],
-  Cell["M11 withholds the proof. M12 checks whether a search can produce viable candidates in budget. M13 compares search methods. Later milestones require further review.", "Text"],
+  Cell["M11 withholds the proof. M12 checks whether a search can produce viable candidates in budget. The M13 proposal separates regression checks, intermediate tasks and unresolved challenges.", "Text"],
   panel["EvolutionRoadmap[]", EvolutionRoadmap[]],
-  Cell["6   Plan the rediscovery trial", "Section"],
-  Cell["Try all six orders and switch the zero-run representative. The two versions share a search seed. Both count toward the total budget. The proposed trial uses one pass at 30 CPU seconds per slot. Changing the controls only changes the estimate.", "Text"],
+  Cell["6   Revisit the superseded M13 trial", "Section"],
+  Cell["Try all six orders and switch the zero-run representative. The two versions share a search seed. Both count toward the historical budget. The original estimate assumed one pass at 30 CPU seconds per slot. Changing the controls only changes this estimate.", "Text"],
   panel["PilotBudget[]", PilotBudget[]]
 }, WindowTitle -> "Orbit Evolution Lab", WindowSize -> {940, 920}, CellContext -> Notebook,
    StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White];

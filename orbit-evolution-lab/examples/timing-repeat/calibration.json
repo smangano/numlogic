@@ -1,0 +1,158 @@
+{
+  "format": "oel.calibration.v1",
+  "decision": "pause",
+  "reason": "The evolutionary controls did not show both a checked solution and a CPU-limited miss.",
+  "demo": {
+    "machine": "321",
+    "seed": "86",
+    "edit": "Change the tested bit from 1 to 0.",
+    "before": {
+      "tree": "[\"main\",[\"split\",[\"fold\",[\"pair\",[\"n\",0],[\"n\",0]],[\"if\",[\"eqb\",[\"bit\"],[\"b\",1]],[\"add\",[\"u\"],[\"n\",1]],[\"n\",0]],[\"max\",[\"v\"],[\"new\"]],[\"v\"]],[\"n\",1],[\"n\",2],[\"n\",1]]]",
+      "type": "claim",
+      "cost": 27,
+      "verdict": "refuted",
+      "trace": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "after": {
+      "tree": "[\"main\",[\"split\",[\"fold\",[\"pair\",[\"n\",0],[\"n\",0]],[\"if\",[\"eqb\",[\"bit\"],[\"b\",0]],[\"add\",[\"u\"],[\"n\",1]],[\"n\",0]],[\"max\",[\"v\"],[\"new\"]],[\"v\"]],[\"n\",1],[\"n\",2],[\"n\",1]]]",
+      "type": "claim",
+      "cost": 27,
+      "verdict": "verified",
+      "trace": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  },
+  "references": [
+    {
+      "machine": "321",
+      "cost": 27,
+      "count": "2176822810818706402",
+      "type": "claim"
+    },
+    {
+      "machine": "25902",
+      "cost": 25,
+      "count": "47468683692028527",
+      "type": "claim"
+    },
+    {
+      "machine": "17169",
+      "cost": 249,
+      "count": "61839726572695001001103692888901395764414361889167162958156609704928114320627947727736860588953574492208786059635170567983411771779972852574909040455092020592593036070646408893499253330281279952673637226054254787993586511886030173200",
+      "type": "claim"
+    },
+    {
+      "machine": "17262",
+      "cost": 10,
+      "count": "43920",
+      "type": "claim"
+    }
+  ],
+  "methods": [
+    {
+      "name": "Fixed",
+      "tried": 195,
+      "checked": 195,
+      "solved": 4,
+      "slots": 4,
+      "cpu_ms": 1066
+    },
+    {
+      "name": "Random",
+      "tried": 115,
+      "checked": 115,
+      "solved": 4,
+      "slots": 4,
+      "cpu_ms": 10124
+    },
+    {
+      "name": "Directed",
+      "tried": 5803,
+      "checked": 5801,
+      "solved": 2,
+      "slots": 4,
+      "cpu_ms": 22279
+    },
+    {
+      "name": "Reset",
+      "tried": 1480,
+      "checked": 1480,
+      "solved": 4,
+      "slots": 4,
+      "cpu_ms": 5538
+    },
+    {
+      "name": "Inherit",
+      "tried": 1480,
+      "checked": 1480,
+      "solved": 4,
+      "slots": 4,
+      "cpu_ms": 5450
+    }
+  ]
+}

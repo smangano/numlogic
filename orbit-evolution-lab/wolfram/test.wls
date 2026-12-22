@@ -61,7 +61,7 @@ check[Length[DeleteDuplicates[rows]] == 12 &&
   AllTrue[rows, Sort[#] === {321,17169,17262,25902} && MemberQ[{321,25902},Last[#]] &] &&
   AllTrue[Transpose[families], Sort[Values[Counts[#]]] === {4,4,4} &] &&
   Tally[families] === ({#,2}& /@ Permutations[{321,17169,17262}]),
-  "Six paired orders, three balanced families, transfer last"];
+  "Historical planner keeps six paired orders, three balanced labels and transfer last"];
 check[rows[[1]] === {321,17169,17262,25902} && rows[[-1]] === {17262,17169,25902,321} &&
   And @@ Flatten[Table[With[{view = OrbitEvolutionLab`Private`scheduleFrame[i,rep]},
     Head[view] === Column && !FreeQ[view,IntegerString[rep]] &&
@@ -69,11 +69,14 @@ check[rows[[1]] === {321,17169,17262,25902} && rows[[-1]] === {17262,17169,25902
     {i,6},{rep,{321,25902}}]], "All schedule views and shared seeds"];
 check[OrbitEvolutionLab`Private`budget[1,30] === {180,60,240,7200} &&
   OrbitEvolutionLab`Private`budget[2,5] === {360,120,480,2400} &&
-  OrbitEvolutionLab`Private`budget[10,120] === {1800,600,2400,288000}, "Proposed and alternate CPU budgets"];
+  OrbitEvolutionLab`Private`budget[10,120] === {1800,600,2400,288000}, "Historical and alternate CPU budgets"];
 
 initialView[p_] := p //. {
   HoldPattern[DynamicModule[locals_, body_, ___]] :> With[locals,body],
   HoldPattern[Dynamic[expr_,TrackedSymbols :> _]] :> expr};
+check[!FreeQ[book,"6   Revisit the superseded M13 trial"] &&
+    !FreeQ[initialView[Last[panels]],_String?(StringContainsQ[#,"Historical planner"]&)],
+  "Both the notebook and the standalone calculator identify the superseded plan"];
 
 (* Compare the displayed values with the data actually saved by the driver. *)
 review = ReadProofReview[];
@@ -204,6 +207,15 @@ check[!FreeQ[initialView[panels[[4]]],demo["edit"]] && FreeQ[book,demo["edit"]] 
   "Saved controls load the live edit and decision"];
 
 parseCal[text_] := OrbitEvolutionLab`Private`parseCalibration[text];
+(* Keep other methods mixed. Only the pooled Reset and Inherit outcomes
+   determine whether an otherwise clean run can pass the development gate. *)
+decisionCase[d_,reset_,inherit_] := parseCal[ExportString[Join[calibration,<|"decision"->d,
+  "methods" -> (Join[#,<|"slots"->4,"tried"->4,"checked"->4,
+    "solved"->Switch[#["name"],"Reset",reset,"Inherit",inherit,_,2]|>]& /@ methods)|>],"RawJSON"]];
+check[AllTrue[{{"go",4,0},{"pause",4,4},{"pause",0,0}},
+    Function[c,With[{record = decisionCase@@c},AssociationQ[record] &&
+      !FreeQ[initialView[OrbitEvolutionLab`Private`calibrationView[record]],ToUpperCase[First[c]]]]]],
+  "Display GO with pooled wins and misses, PAUSE on either extreme"];
 alter[key_,value_] := parseCal[ExportString[Join[calibration,<|key->value|>],"RawJSON"]];
 alterDemo[key_,value_] := alter["demo",Join[demo,<|"before"->Join[demo["before"],<|key->value|>]|>]];
 alterFirst[ls_,key_,value_] := Prepend[Rest[ls],Join[First[ls],<|key->value|>]];
@@ -223,8 +235,7 @@ badCal = {
   alter["references",alterFirst[refs,"count","02"]],alter["methods",Append[Rest[methods],Last[methods]]],
   alter["methods",alterFirst[methods,"checked",1+First[methods]["tried"]]],
   alter["methods",alterFirst[methods,"slots",0]],alter["methods",alterFirst[methods,"cpu_ms",-1]]};
-AppendTo[badCal,parseCal[ExportString[Join[calibration,<|"decision"->"go",
-  "methods" -> (Join[#,<|"solved"->0|>]& /@ methods)|>],"RawJSON"]]];
+badCal = Join[badCal,{decisionCase["go",0,0],decisionCase["go",4,4]}];
 check[probe === 0 && AllTrue[badCal,Function[f,FailureQ[f] &&
     With[{views = {OrbitEvolutionLab`Private`programView[f],OrbitEvolutionLab`Private`calibrationView[f]}},
       AllTrue[views,!FreeQ[#,"Cannot display calibration"]&] && FreeQ[views,demo["edit"]] &&
@@ -242,6 +253,8 @@ If[MemberQ[args,"--frontend"],
       Export[FileNameJoin[{here,"preview-"<>ToString[i]<>".png"}],pic]];
     If[ImageQ[pic] && i == 2 && MemberQ[args,"--review-preview"],
       Export[FileNameJoin[{here,"review.png"}],pic]];
+    If[ImageQ[pic] && i == 6 && MemberQ[args,"--trial-preview"],
+      Export[FileNameJoin[{here,"trial.png"}],pic]];
     If[ImageQ[pic] && MemberQ[{3,4},i] && MemberQ[args,"--calibration-preview"],
       Export[FileNameJoin[{here,If[i == 3,"trace.png","capacity.png"]}],pic]],
     {i,Length[snapshots]}]];

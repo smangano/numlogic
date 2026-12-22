@@ -11,7 +11,7 @@ Keep [OrbitEvolutionLab.nb](OrbitEvolutionLab.nb) and [OrbitEvolutionLab.wl](Orb
 3. **Trace a program edit.** Step through the bits of 86. Compare the two register traces and switch between trees to find the leaf that changed.
 4. **Compare search capacity.** See how many proposals each method finished per slot. Change the reference to compare this pace with the number of legal trees through that cost.
 5. **Browse the roadmap.** Select M11 through M18 to see a question, acceptance condition and status. The [milestone briefs](../milestones/) describe the work.
-6. **Plan the trial.** Switch between orders A–F and choose which zero-run machine counts toward the primary score. Its partner always appears last. The budget below covers all 12 schedules for five methods. One pass at 30 CPU seconds per slot gives 180 primary and 60 transfer slots. Change the number of passes or the allowance to estimate a different cost. The controls cannot launch work or modify a run.
+6. **Revisit the superseded M13 trial.** In the historical planner, switch between orders A–F and choose which zero-run machine goes first in its pair. Its partner always appears last. Under that design one pass at 30 CPU seconds per slot across five methods and 12 schedules would cost 180 primary and 60 transfer slots. The calculator only changes this estimate. The [revised M13 proposal](../milestones/M13-rediscovery.md) has no fixed budget yet.
 
 ![The planning notebook highlights tick four on machine 321](preview.png)
 
@@ -49,9 +49,11 @@ On machine 321 the starting word 86 goes to 171. Their longest runs of ones both
 
 ![The capacity panel compares syntax counts with proposals completed on development controls.](capacity.png)
 
-Run `CalibrationReview[]` and select one of the four typed search methods. **Per slot** is the number of finished proposals divided by the number of development slots, including unsuccessful slots. **Wins** counts slots with a full checked proof. The fixed search uses its own language and appears only in the table. The decision concerns whether to start the paired comparison in M13.
+Run `CalibrationReview[]` and select one of the four typed search methods. **Per slot** is the number of finished proposals divided by the number of development slots, including unsuccessful slots. **Wins** counts slots with a full checked proof. The fixed search uses its own language and appears only in the table.
 
-Both evolutionary methods start each development control with empty libraries. M13 will compare inheritance against reset. The [background results](../examples/background.json) answer a separate question about how often each proof producer succeeds on random development tables under the [frozen proposal lists](../protocol/calibration.json).
+The panel shows the first calibration run. **GO** requires all four references to pass and at least one verified solution and one timeout across Reset and Inherit combined. **PAUSE** means a requirement failed. The [plan](../protocol/calibration.json) also requires clean audits and replay. It budgets shared Lean setup separately and samples one position per block of 100 supported probe failures for an independent check. A final partial block contributes a sample only if it reaches the selected position.
+
+Here Reset and Inherit each solved all four controls. That yields **PAUSE** because the score leaves no room for improvement. Both start each control with empty libraries, so the experiment cannot measure reuse. Since timing can flip a result near the deadline, compare the first run with the [repeat using identical settings](../examples/timing-repeat/calibration.json) before interpreting differences. Neither run establishes superiority. The [background results](../examples/background.json) separately measure how often each proof producer succeeds on random development tables under fixed proposal lists.
 
 **Exact count** opens the full integer. It counts syntactically distinct claims up to the selected cost, including claims with identical meanings. For a count of $N$ trees and $C>0$ completions across $S$ slots, the panel compares the observed pace with $\lceil NS/C\rceil$ slots. This optimistic estimate assumes no repeated or oversized proposals. It measures scale. It cannot estimate the probability of finding a proof.
 
@@ -73,14 +75,18 @@ The notebook reads saved records. Each view can be delivered independently of th
 
 | Deliver with | Mathematica interaction | Independent check |
 |---|---|---|
-| M13 | Filter a trial by target, order, method and seed, then inspect a proof. | Recalculate primary and transfer costs and scores separately. |
+| M13 | Filter by target group, order, method and seed, then compare proof routes. | Separate regression checks, screening, inheritance and unresolved challenges. |
 | M14 | Review anonymous helpers, export nominations and later inspect replay lineages. | Physically separate nomination inputs from later outcomes. |
 | M15 | Compare the four combinations of language version and inheritance. | Use identical task keys and flag missing partners. |
 | M16 | Inspect the released family split and gain over baseline. | Display only published groups. Never query a sealed store. |
 | M17 | Follow one failed prediction into a new feature and a checked result. | Relate every score to the precise model and training split. |
 | M18 | Refresh a local campaign snapshot and open a lineage report. | Show snapshot age, run identity, missing work and audit status. |
 
-![The first three tasks earn the primary score. The fourth measures transfer within the zero-run family.](trial.png)
+### Why the original planner is historical
+
+Machine 25902 admits a zero-run argument like 321 and a zero-mask argument like 17262. That overlap undermines the old division into three proof families. The revised design retains all four public examples as regression checks.
+
+![The superseded planner shows the old 240-slot example.](trial.png)
 
 ## Exchange rules for implementation
 
@@ -103,6 +109,6 @@ kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
 
 [build.wls](build.wls) generates the notebook. [test.wls](test.wls) loads the saved input cells, exercises the example navigation buttons, independently decodes the six base-six digits of each table and checks the reference traces and measurements. It checks the bundled review, every displayed case, malformed inputs, the projection example, all 12 schedules and three budgets. It also checks every prefix of both M12 register traces, each edited tree, the single-input claim test and all reference and method selections. The tests independently recompute description costs, cumulative syntax counts, method totals and the calibration decision from the [reference trees](../examples/references.json), [counts by type and cost](../examples/counts.json), [slot records](../examples/slots.json) and [plan](../protocol/calibration.json).
 
-The optional front-end check renders seven views. Add `--calibration-preview` to `--frontend` to regenerate `trace.png` and `capacity.png`. Adding `--review-preview` regenerates `review.png`. Adding `--preview` writes numbered previews beside the script. Images 1 and 6 supply `preview.png` and `trial.png`.
+The optional front-end check renders seven views. Add `--calibration-preview` to `--frontend` to regenerate `trace.png` and `capacity.png`. Use `--trial-preview` for `trial.png` or `--review-preview` for `review.png`. Adding `--preview` writes numbered previews beside the script. Image 1 supplies `preview.png`.
 
 Verified with Wolfram 15.0.1 on Apple silicon, including a rebuild from a path containing spaces. Rendering and programmatic control checks do not exercise live mouse interaction.

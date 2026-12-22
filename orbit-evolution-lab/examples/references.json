@@ -7,7 +7,7 @@
     "protocol": {
       "initial": "1f01cfd1185ab87dcf5c944733f6302816780c036a863faf4d7c9e3ee5f98027",
       "expanded": "614d25a9603812e2acff8b1a29ac8148019abe9f3a4b100fba5e7adf7ff46644",
-      "calibration": "12667a1091d85e7ea3b8a30fe8fb53b8bbfa262abcd3b5084baa9e8c11564a1e"
+      "calibration": "1c8825503ff99b754eda297e1663d9ba46ec7b7ff60fdf91f28677b905b97f75"
     }
   },
   "references": [
@@ -160,7 +160,7 @@
       ],
       "cost": 27,
       "count": "2176822810818706402",
-      "cpu_ms": 59,
+      "cpu_ms": 60,
       "checker": "finite",
       "verdict": "verified"
     },
@@ -313,7 +313,7 @@
       ],
       "cost": 25,
       "count": "47468683692028527",
-      "cpu_ms": 57,
+      "cpu_ms": 58,
       "checker": "finite",
       "verdict": "verified"
     },
@@ -1126,7 +1126,7 @@
       ],
       "cost": 249,
       "count": "61839726572695001001103692888901395764414361889167162958156609704928114320627947727736860588953574492208786059635170567983411771779972852574909040455092020592593036070646408893499253330281279952673637226054254787993586511886030173200",
-      "cpu_ms": 17990,
+      "cpu_ms": 12287,
       "checker": "lean",
       "verdict": "verified"
     },
@@ -1189,7 +1189,7 @@
       ],
       "cost": 10,
       "count": "43920",
-      "cpu_ms": 52,
+      "cpu_ms": 50,
       "checker": "finite",
       "verdict": "verified"
     }
@@ -1279,5 +1279,5 @@
       ]
     }
   },
-  "total_ms": 18434
+  "total_ms": 12720
 }

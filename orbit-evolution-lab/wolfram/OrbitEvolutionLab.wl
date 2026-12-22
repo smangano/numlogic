@@ -7,7 +7,7 @@ ReadCalibration::usage = "ReadCalibration[] validates the saved M12 calibration.
 ProgramTrace::usage = "ProgramTrace[] compares the typed trees and per-bit registers before and after an edit. ProgramTrace[path] opens a saved M12 calibration.";
 CalibrationReview::usage = "CalibrationReview[] compares expression counts with development throughput. CalibrationReview[path] opens a saved M12 calibration.";
 EvolutionRoadmap::usage = "EvolutionRoadmap[] browses planned milestones and their acceptance checks.";
-PilotBudget::usage = "PilotBudget[] explores the twelve schedules and separate CPU allowances for primary and transfer tasks.";
+PilotBudget::usage = "PilotBudget[] revisits the twelve schedules and CPU budget of the superseded M13 design.";
 Begin["`Private`"];
 
 ink = RGBColor["#19364B"];
@@ -82,8 +82,8 @@ stages = {
     "Reproduce all four arguments, try each procedure on another scanner and reject broken controls. Pause on a missing procedure."},
   {"M12","Candidate programs","Measure program sizes, counts and verification costs. Can the search reach the checker in time?",
     "Require both successes and misses on supported calibration cases. Freeze the language and one proposed extension before M13."},
-  {"M13","Rediscovery","Compare five methods across three families. Score reuse on the other zero-run machine separately.",
-    "Audit 180 primary and 60 transfer slots. Report costs and replay each accepted result."},
+  {"M13","Inheritance and discovery","Keep the four public examples as regression checks. Test reuse on intermediate tasks and report unresolved challenges separately.",
+    "Screen for three intermediate groups. Skip the inheritance comparison if too few qualify. Replay every accepted proof."},
   {"M14","Delayed reuse","Protect up to 12 helpers before revealing later tasks. Record every release.",
     "Compare nominations, random recall, immediate rewards and ordinary search. Replay both partners separately and together."},
   {"M15","Language growth","Activate only the extension frozen at M12. Keep the original language available.",
@@ -100,13 +100,13 @@ stageFrame[i_] := With[{s = stages[[i]]},
   Column[{title[s[[1]] <> "   " <> s[[2]]], body[s[[3]]], Style["Acceptance", 12, Bold, accent],
     body[s[[4]]], label[Which[i == 1, "Implemented for calibration. Inspect the saved evidence in section 2.",
       i == 2, "See sections 3 and 4 for the program trace and calibration decision.",
-      i == 3, "Planned, subject to calibration", True, "Conditional on review and earlier results"]]},
+      i == 3, "Proposed. The design and timing are still open.", True, "Conditional on review and earlier results"]]},
     Spacings -> .7]];
 EvolutionRoadmap[] := DynamicModule[{i = 1}, frame[{
   SetterBar[Dynamic[i], Thread[Range[Length[stages]] -> stages[[All,1]]]],
   Dynamic[stageFrame[i], TrackedSymbols :> {i}]}]];
 
-(* Each family order is paired across the two zero-run representatives. *)
+(* Historical M13 calculator. The original family labels overlap on 25902. *)
 zeroRuns = {321, 25902};
 orders = Permutations[{"Z",17169,17262}];
 schedule[i_, rep_] := Append[orders[[i]] /. "Z" -> rep, First[DeleteCases[zeroRuns,rep]]];
@@ -116,7 +116,7 @@ scheduleFrame[i_, rep_] := With[{row = schedule[i,rep]},
       MapIndexed[Style[IntegerString[#1], 15, Bold, If[First[#2] == 4, orange, ink]] &, row]},
       ItemSize -> {10,1.8}, Spacings -> {.3,.3},
       Background -> {{pale,pale,pale,RGBColor["#FCEBD9"]},None}],
-    body["Search seed " <> ToString[10+i] <> ". Count one point per family in the first three tasks. The fourth tests reuse within the zero-run family."]
+    body["Search seed " <> ToString[10+i] <> ". The old plan scored the first three tasks together and reserved the fourth for reuse within the zero-run family."]
   }, Spacings -> .6]];
 
 budget[passes_, seconds_] := With[{transfer = 5 Length[orders] Length[zeroRuns] passes},
@@ -127,10 +127,11 @@ budgetFrame[passes_, seconds_] := With[{b = budget[passes,seconds]},
     Style[b[[3]], 20, Bold, ink],label[" total slots"]}],
     Row[{Style[b[[4]], 18, Bold, ink],label[" CPU seconds    "],
       Style[NumberForm[N[b[[4]]/3600],{6,2}],18,Bold,ink],label[" CPU hours"]}],
-    body["One pass runs five local methods on all twelve schedules. Each slot includes proof generation and checking. Setup, separate audits, overruns and AI reviews are extra."]}, Spacings -> .65]];
+    body["One pass would run five methods on all twelve schedules. Each slot covers proof generation and checking. The estimate excludes setup, separate audits, overruns and AI reviews."]}, Spacings -> .65]];
 PilotBudget[] := DynamicModule[{i = 1, rep = 321, passes = 1, seconds = 30}, frame[{
-  title["Explore one schedule"],
-  Grid[{{label["Family order"], SetterBar[Dynamic[i], Thread[Range[6] -> {"A","B","C","D","E","F"}]]},
+  title["Historical planner   •   Superseded M13 design"],
+  body["25902 admits both a zero-run proof and a zero-mask proof. The old families overlap. The revised plan keeps all four examples as regression checks."],
+  Grid[{{label["Original order"], SetterBar[Dynamic[i], Thread[Range[6] -> {"A","B","C","D","E","F"}]]},
     {label["Zero-run representative"], SetterBar[Dynamic[rep], Thread[zeroRuns -> (IntegerString /@ zeroRuns)]]}}, Alignment -> Left],
   Dynamic[scheduleFrame[i,rep], TrackedSymbols :> {i,rep}],
   title["Budget for all schedules"],
@@ -418,8 +419,8 @@ capacityFrame[methods_,reference_,name_] := Module[{names = Lookup[methods,"name
     Grid[Prepend[methodRow /@ methods, label /@ {"Method","Started","Finished","Wins / slots","CPU ms","Per slot"}],
       Alignment->{{Left,Right,Right,Right,Right,Right},Center},Spacings->{1.2,.65},
       Background->{None,{1->pale,(i+1)->bitFill}}],
-    label["Finished includes failed proposals. Fixed uses a separate search space."],
-    label["Reset and Inherit both start empty on every control. This run cannot measure reuse."],
+    label["Finished includes proposals rejected by probes. Fixed uses a separate search space."],
+    body["Reset and Inherit start empty on each control. These timings measure capacity. A small timing change can flip a win near the deadline, so the table cannot establish which method is better."],
     Grid[{{label["Reference"],label["Root type"],label["Cost"],label["Trees through cost"]},
       {title[reference["machine"]],title[reference["type"]],title[reference["cost"]],title[countLabel[count]]}},
       Alignment->Left,Spacings->{2,.45}],

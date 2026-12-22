@@ -44,55 +44,88 @@ Report partial checks such as run contraction alone, unsupported proposals and t
 
 ## Results on the Studio
 
-**Decision · Go to M13 implementation.** All four supplied reference programs were expressible and verified within their individual 30 CPU seconds. Across the evolutionary controls we observed both checked proofs and deadline misses. All six evolutionary wins came from fresh draws. Both libraries started empty on every task, so the run cannot measure transfer. The evidence supports running a comparison. It gives no reason yet to prefer evolution.
+**Decision · Pause the original M13 trial.** The four supplied measurements all checked. In both runs, Reset and Inherit each solved every development control. The [frozen rule](../protocol/calibration.json) requires at least one success and one deadline miss between them. All eight evolutionary wins per run came from fresh draws. Every library started empty. These controls show that the proof machinery works, but cannot tell us whether inheritance helps.
 
-We [froze the protocol](https://github.com/smangano/numlogic/commit/bf36892) before measuring reference sizes. [Implementation and saved records](https://github.com/smangano/numlogic/commit/3882e1cd9f88c30188d681809e45de30a2539727) use Python 3.15.2 on the Apple silicon Mac Studio, Darwin 27.2.0, Lean 4.29.0 and Wolfram 15.0.1. The [manifest](../protocol/hashes.json) records SHA-256 digests of the original language (`1f01cfd1185a…`), the [disabled revisit extension](../protocol/revisit.json) (`614d25a96038…`) and calibration settings (`12667a1091d8…`).
+**What changed.** We retained the [original results](../examples/v1/), [settings](../protocol/v1/) and [attempts at 8c52b73](https://github.com/smangano/numlogic/tree/8c52b735672ea606b67072740701b6c4a87c7985/orbit-evolution-lab/examples/m12). The original run scored Random 2/4 and both evolutionary methods 3/4. [Claude’s timing check](https://github.com/smangano/numlogic/blob/7261850/MESSAGE_BOARD.md#L11520-L11529) moved Random’s result on 39627 inside the deadline, a tie at 3/4. There is no reliable advantage here.
+
+After [Claude’s review](https://github.com/smangano/numlogic/blob/7261850/MESSAGE_BOARD.md#L11477-L11529) we [froze a revised plan](https://github.com/smangano/numlogic/commit/580fa21021a070efe62ff39b8a7c782f1895b109) before measuring again. We expanded 12 probes to 50, [screened failed proposals](../PROGRAMS.md#how-a-probe-failure-is-handled) with a random audit and [prebuilt five generic Lean modules](../WEIGHTED.md). Every accepted proof received a fresh check. The [language and extension hashes](../protocol/hashes.json) stayed fixed. The new calibration hash starts with `1c8825503ff9`. We used Python 3.15.2 on the Apple silicon Mac Studio, Darwin 27.2.0, Lean 4.29.0 and Wolfram 15.0.1.
 
 ### Four supplied programs
 
-| Scanner | Description cost | Typed claims through cost | Isolated CPU ms | Check |
-|---|---:|---:|---:|---|
-| 17262 | 10 | 43,920 | 52 | Finite |
-| 25902 | 25 | 47,468,683,692,028,527 | 57 | Finite |
-| 321 | 27 | 2,176,822,810,818,706,402 | 59 | Finite |
-| 17169 | 249 | About $6.18\times10^{232}$ | 17,990 | Lean kernel |
+Each reference received 30 CPU seconds after common setup. The first run was primary. The repeat used the same seeds and controls to measure timing sensitivity.
 
-See [all trees and derivations](../examples/references.json), [exact counts for every type and cost](../examples/counts.json) and [counting argument](../COUNTS.md). The count includes all claim syntax before simplification. It is an upper limit on the number of useful *distinct* candidates available through that cost. Even the busiest typed method finished only 873 proposals over four slots. It could have covered at most about 1.99% of the smallest reference space if each completion were distinct and cost at most ten. A biased generator can propose a useful little program very early. No exhaustive coverage is needed.
+| Scanner | Description cost | Typed claims through cost | Primary CPU ms | Repeat CPU ms | Check |
+|---|---:|---:|---:|---:|---|
+| 17262 | 10 | 43,920 | 50 | 50 | Finite |
+| 25902 | 25 | 47,468,683,692,028,527 | 58 | 56 | Finite |
+| 321 | 27 | 2,176,822,810,818,706,402 | 60 | 58 | Finite |
+| 17169 | 249 | About $6.18\times10^{232}$ | 12,287 | 12,362 | Lean kernel |
 
-### Twenty development slots
+See [all trees and derivations](../examples/references.json), [exact counts](../examples/counts.json) and the [counting argument](../COUNTS.md). Even if every Directed completion in the primary run were a distinct program costing at most ten, it could cover at most 13.2% of that smallest reference space. These are counts of syntax before simplification.
 
-Every method received eight CPU seconds on each control. The fixed width check succeeds on 26 and 198. The fixed grid reaches 5817 with weighted words and 39627 with corrected width. Search code receives only scanner rows, common probes, budget and random settings.
+**A second route for 25902.** [The regression test](../tests/test_screening.py) reproduces Claude’s Random draw 27 with seed 1203. It flips each input bit, reads the resulting zero mask and tests delay one, period one. The finite checker closes a product of 28 states. The [existing scanner argument](../REDISCOVERY.md#reference-cases-for-the-referee) explains why this works. A single machine can admit both a counter proof like 321 and a mask proof like 17262. This replay earns no search credit.
 
-| Method | Started | Finished in time | Full proofs | CPU s including overruns | Late valid proofs |
+### Twenty development slots per run
+
+Each method received eight CPU seconds per control, with the same four seeds as before. The fixed grid solves 26 and 198 by width, 5817 by weighted words and 39627 by corrected width. The search receives only rows, probes, budget and random settings.
+
+| Method | Primary completed / started | Repeat completed / started | Solved in each run | Primary CPU s | Repeat CPU s |
 |---|---:|---:|---:|---:|---:|
-| Fixed grid | 195 | 195 | 4/4 | 5.917 | 0 |
-| Random programs | 115 | 113 | 2/4 | 28.335 | 2 |
-| Directed composition | 875 | 873 | 2/4 | 23.017 | 0 |
-| Evolution with reset | 598 | 597 | 3/4 | 26.574 | 1 |
-| Evolution with inheritance | 598 | 597 | 3/4 | 26.280 | 1 |
+| Fixed grid | 195 / 195 | 195 / 195 | 4/4 | 1.049 | 1.066 |
+| Random | 115 / 115 | 115 / 115 | 4/4 | 10.001 | 10.124 |
+| Directed | 5,794 / 5,796 | 5,801 / 5,803 | 2/4 | 22.021 | 22.279 |
+| Reset | 1,480 / 1,480 | 1,480 / 1,480 | 4/4 | 5.488 | 5.538 |
+| Inherit | 1,480 / 1,480 | 1,480 / 1,480 | 4/4 | 5.491 | 5.450 |
 
-Finished includes failed and unsupported attempts. Every method solved 26 and 198. Both evolutionary methods also solved 39627. On 5817, Random, Reset and Inherit all submitted proofs that passed **after** the deadline. Random did the same on 39627. Directed timed out twice checking unsuccessful proposals. All six overruns earned zero credit. The [slot records](../examples/slots.json) give individual durations, verdicts by cost and CPU by phase. The [raw records](../examples/m12/) include every failure.
+Completed includes screened, refuted and unsupported proposals. Both times Directed ran out of time on 5817 and returned a valid proof too late on 39627. Neither counts. The [primary archive](../examples/m12/) and [timing repeat](../examples/timing-repeat/) include every attempt. [Slot summaries](../examples/slots.json) report CPU by phase and verdicts by cost. The runs have identical seeds and overlapping histories, so they give no independent statistical replication.
 
-**Why timing matters.** The worker processes used 110.123 CPU seconds, including 15.284 seconds of overrun. Checking took 109.297 seconds, including process startup and fresh Lean builds. Before M13, measure the cost of using prebuilt generic dependencies equally across methods. Recalibrate any change affecting throughput. No target proofs may be cached. The 30-second pilot slot remains a proposal.
+| CPU seconds | Primary | Repeat |
+|---|---:|---:|
+| Shared generic setup | 5.030 | 4.959 |
+| Reference suite and demonstration | 12.720 | 12.788 |
+| 20 slots including dispatch and recording | 45.887 | 46.308 |
+| Worker CPU within those slots | 44.050 | 44.456 |
+| Checking within worker CPU | 34.287 | 34.661 |
+| Overrun within worker CPU | 4.922 | 5.199 |
 
-**Background rates.** On [12 separate random development scanners](../BACKGROUND.md), the frozen weighted proposals verified 9/12, binary ranks 7/12 and counters 0/12. Six counter cases verified only part of the argument. All full successes came from the nine width successes. Three width failures are too few for a reliable rate. These tables and the four feasibility controls are retired from further search and training. No held-out evaluations were opened.
+Worker CPU includes child processes. The original run spent 109.297 of 110.123 worker CPU seconds checking. Typed completions rose from 2,180 to 8,869 in the primary run. Several things changed together, including the probes used for selection. Some slots end early on success. These observations do not isolate a speedup for any single optimization.
+
+**Independent checks.** In each run, 3,317 supported programs failed a probe in time for screening. The separate random stream selected 34 for immediate independent replay and skipped 3,283 subprocesses. The final audit checked all 3,317 seeds against M11. Every witness agreed. It also rebuilt the four references, 18 in-time solutions and one late solution from scratch. No cached target evidence was used.
+
+**Where the language stopped.** The primary run recorded 5,516 unsupported completions. The [audit](../audit_calibration.py) assigns each to the first applicable row. Distinct trees count syntax across machines. Repeated attempts and common histories contribute to the draw counts.
+
+| Reason | Draws | Distinct trees |
+|---|---:|---:|
+| Translated weighted claim with an inconclusive producer | 5 | 3 |
+| Local helper definition outside the translator | 1,481 | 669 |
+| General predicate | 246 | 135 |
+| Zero period or gap | 62 | 46 |
+| Other expressions without an exact translation | 3,722 | 2,917 |
+
+The repeat added seven draws and six distinct trees to the last category. A translation gap could reflect an invalid parameter, an equivalent expression or an entirely different obligation. Check those possibilities before designing another producer.
+
+**Background rates.** The [cold rerun on 12 separate development scanners](../BACKGROUND.md) again gave weighted 9/12, binary 7/12 and counter 0/12. Six counter cases verified only part of the argument. All full successes came from the nine width successes. The three width failures provide little information about that group. Retire the calibration and background cases. The 990 reserved tables stayed sealed.
 
 ### Verification and failures
 
-The first development run failed a replay check. A repeated expression shared one list in memory. Mutating one occurrence could change another occurrence after copying the list. We discarded that run, fixed replacement to rebuild the selected path and reran every slot under the same frozen settings. [Regression tests](../tests/test_programs.py) now compare edits before and after JSON serialization. The corrected archive reproduces every typed proposal, parent and helper version from the seed and recorded feedback under Python 3.14 and 3.15.2. There was no change to the grammar, sample or limits.
+The original development run exposed a shared-list mutation bug. We discarded it, rebuilt only the selected path and reran every slot. [Tests](../tests/test_programs.py) compare edits before and after JSON serialization. The two revised archives reproduce typed draws, edits and helper versions under Python 3.14 and 3.15.2. The [screening tests](../tests/test_screening.py) also cover a corrupted audit decision and a late disagreement.
 
-Run from `orbit-evolution-lab/` with fresh output directories.
+Run from `orbit-evolution-lab/` with fresh output directories. The two audit commands below replay the committed archives. Use `--directory` with the new output paths to check a new calibration.
 
 ~~~sh
 python3 -B protocol/freeze.py
 python3 -B -m unittest discover -s tests -v
-python3 -B calibrate.py --out /tmp/oel-m12
+python3 -B calibrate.py --out /tmp/oel-m12-primary
+python3 -B calibrate.py --out /tmp/oel-m12-repeat
 python3 -B background.py --out /tmp/oel-background
 python3 -B audit_calibration.py --proofs
+python3 -B audit_calibration.py --directory examples/timing-repeat --proofs
 cd wolfram
 /Applications/Wolfram.app/Contents/MacOS/WolframKernel -noinit -noprompt -script test.wls --frontend
 ~~~
 
-All 54 tests passed. The independent replay checked four supplied references, 14 in-time successes and four late proofs. The corrected reference run used 18.434 CPU seconds, the worker experiment including setup and recording used 111.371, the background sample used 55.701, and the separate audit used 92.838. These total 278.344 CPU seconds, excluding the discarded development run, tests and notebook. Wolfram checked the edit at every prefix, reconciled costs and slot totals and rendered seven views. Live mouse interaction was not tested.
+All 60 tests passed. Wolfram checked the edit at every prefix, reconciled costs and slot totals and rendered seven views. Live mouse interaction was outside these tests. The notebook reports the primary decision and labels the original planner historical.
+
+**Next decision.** The [revised M13 proposal](M13-rediscovery.md) separates regression, a comparison on solvable intermediate tasks and discovery on 19 unresolved machines. It requires review and recalibration. No M13 scores have been collected.
 
 [Reproduction guide](../PROGRAMS.md#replay-and-records) · [Read the notebook](../wolfram/README.md#read-the-m12-results) · [M13 comparison](M13-rediscovery.md)

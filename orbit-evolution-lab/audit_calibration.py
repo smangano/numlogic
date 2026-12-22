@@ -1,16 +1,17 @@
 """Audit the saved M12 calibration. Never use recorded verdicts as proofs."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import gzip
 import json
 from pathlib import Path
 import random
+import re
 from tempfile import TemporaryDirectory
 
 import calibrate
-from oel import counts, fixed
-from oel.engine import isolated
+from oel import counts, driver, fixed, weighted_kernel
+from oel.engine import ProbeAudit, _sample, isolated
 from oel.generate import Search, identity, normalize
 from oel.language import RULES, derive, describe
 from oel.record import cpu, save
@@ -29,9 +30,62 @@ def read(folder, name):
         return json.load(stream)
 
 
+def check_probe(rows, probes, sampler, item, checks):
+    """Reconstruct the draws. Check *all* saved misses against the M11 premise."""
+    flagged = "probe_audit" in item
+    witness = item.get("failed_seed")
+    candidate = translate(item["tree"], rows)
+    if not flagged:
+        require(item["verdict"] != "screened", "missing screen flag")
+        require(witness is None or candidate is None or
+                (item["verdict"] == "timeout" and "packet" not in item),
+                "missing audit decision")
+        return
+    require(candidate is not None and witness is not None, "missing probe evidence")
+    selected = sampler.select()
+    require(item["probe_audit"] is selected, "wrong audit draw")
+    sample = dict(signature=[], survived=0)
+    require(_sample(item["tree"], rows, probes, sample) == witness and
+            all(item[k] == v for k, v in sample.items()), "incorrect sampled failure")
+    packet = dict(format=driver.PACKET, candidate=candidate, kind="witness", body=witness)
+    outcome = driver.check(candidate, packet)
+    require(outcome["verdict"] == "refuted", "probe failed independent check")
+    if selected:
+        require(item["packet"] == packet and item["result"] == outcome and
+                item["verdict"] in ("timeout", "refuted"), "probe audit failed")
+        checks["audited"] += 1
+    else:
+        require(item["verdict"] in ("timeout", "screened") and "packet" not in item
+                and "result" not in item and item["checker"] == "none"
+                and item["production_ms"] == item["checking_ms"] == 0, "screen claimed evidence")
+        checks["screened"] += 1
+
+
+def check_setup(setup):
+    require(setup["modules"] == list(weighted_kernel._MODULES) and
+            re.fullmatch(r"[a-f0-9]{64}", setup["sha256"]) and setup["cpu_ms"] > 0,
+            "missing generic build record")
+
+
+def unsupported_reason(rows, item):
+    """First applicable category. A missing translation leaves the claim open."""
+    tree = item["tree"]
+    if translate(tree, rows) is not None:
+        require(item["result"]["verdict"] == "unsupported", "wrong producer classification")
+        return "producer"
+    if tree[0] == "let":
+        return "helper"
+    if tree[-1][0] == "forall":
+        return "predicate"
+    if tree[-1][3][1] == 0:
+        return "zero interval"
+    return "other untranslated"
+
+
 def audit(folder, *, proofs=False):
     """Validate derived artifacts everywhere, replay proofs on request."""
     expected = verify()
+    check_setup(json.loads((folder / "setup.json").read_text()))
     references, run, report = [json.loads((folder / (name + ".json")).read_text())
                                for name in ("references", "slots", "calibration")]
     for data in (references, run):
@@ -43,6 +97,7 @@ def audit(folder, *, proofs=False):
     require(json.loads((folder / "counts.json").read_text()) ==
             {name: list(map(str, row)) for name, row in totals.items()}, "grammar counts differ")
     checks = Counter()
+    unsupported = defaultdict(Counter)
     for r, (code, claim, tree) in zip(references["references"], cases):
         cost = describe(tree)[0]
         require(r["tree"] == derive(r["derivation"]) == tree and r["machine"] == str(code)
@@ -65,14 +120,21 @@ def audit(folder, *, proofs=False):
             raw = read(folder, f"{code}-{method}")
             request, result = raw["request"], raw["result"]
             require(request == dict(data=rows, method=method, seconds=plan["slot_seconds"],
-                                    seed=plan["seed"]+index, probes=plan["probes"]), "wrong slot")
+                                    seed=plan["seed"]+index, probes=plan["probes"],
+                                    audit=plan["audit"]), "wrong slot")
             attempts = result["attempts"]
             if method != "Fixed":
                 generator = Search(method, random.Random(request["seed"]))
+                sampler = ProbeAudit(request["seed"], request["audit"])
                 for a in attempts:
                     proposal = generator.draw()
                     require(all(a[key] == value for key, value in proposal.items()),
                             "edited program or lineage drifted")
+                    check_probe(rows, request["probes"], sampler, a, checks)
+                    if a["verdict"] == "unsupported":
+                        unsupported[unsupported_reason(rows, a)][a["version"]] += 1
+                    if method in ("Reset", "Inherit") and a["verdict"] == "verified":
+                        checks["evolution " + a["edit"]] += 1
                     if a["verdict"] != "timeout":
                         generator.feedback(a)
                     require(a["version"] == identity(a["tree"]) and a["normalized"] == normalize(a["tree"])
@@ -113,6 +175,8 @@ def audit(folder, *, proofs=False):
         save(out / "slots.json", run)
         calibrate.snapshot(out)
         require(report == json.loads((out / "calibration.json").read_text()), "notebook snapshot mismatch")
+    for category, versions in sorted(unsupported.items()):
+        print(f"{category}: {sum(versions.values())} unsupported draws, {len(versions)} distinct trees")
     return checks
 
 

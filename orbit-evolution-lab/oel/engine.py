@@ -7,7 +7,8 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from . import driver, fixed
+from . import driver, fixed, weighted_kernel
+from ._worker import command
 from .generate import Search, canonical
 from .interpreter import ResourceLimit, measure
 from .record import ROOT, cpu
@@ -52,14 +53,31 @@ def isolated(rows, tree, packet):
             path = Path(folder) / (name + ".json")
             path.write_text(canonical(value), encoding="utf-8")
             paths.append(path)
-        proc = subprocess.run([sys.executable, "-B", "-m", "oel.replay", *paths],
+        proc = subprocess.run(command("replay", *paths), pass_fds=weighted_kernel.pass_fds(),
                               cwd=ROOT, text=True, capture_output=True, timeout=360)
         if proc.returncode:
             raise RuntimeError(f"replay failed: {proc.stderr[:512]}")
         return json.loads(proc.stdout)
 
 
-def evaluate_proposal(rows, item, probes, deadline=float("inf")):
+class ProbeAudit:
+    """One uniform index in each block, chosen independently of search."""
+
+    def __init__(self, seed, settings):
+        if settings["block"] != 100 or type(settings["seed"]) is not int:
+            raise ValueError("expected the frozen one-percent audit")
+        self.random = random.Random(f'oel.probe.v2/{settings["seed"]}/{seed}')
+        self.n = 0
+
+    def select(self):
+        if self.n % 100 == 0:
+            self.selected = self.random.randrange(100)
+        chosen = self.n % 100 == self.selected
+        self.n += 1
+        return chosen
+
+
+def evaluate_proposal(rows, item, probes, deadline=float("inf"), audit=None):
     """Fill the evidence record in place. Do not trust a producer verdict."""
     tree = item["tree"]
     item.update(verdict="timeout", checker="none", signature=[], survived=0, sample_ms=0,
@@ -83,10 +101,17 @@ def evaluate_proposal(rows, item, probes, deadline=float("inf")):
     if candidate is None:
         item.update(verdict="unsupported", detail="No exact translation for this statement.")
         return
+    if witness is not None and audit is not None:
+        item["probe_audit"] = audit.select()
+        if not item["probe_audit"]:
+            # A local miss only. Retain the original program, feedback and
+            # first failing seed without claiming an independent verdict.
+            item["verdict"] = "screened"
+            return
     begin = cpu()
     packet = driver.produce(candidate, [] if witness is None else [witness])
     item.update(production_ms=1000*(cpu()-begin), packet=packet)
-    if cpu() >= deadline:
+    if cpu() >= deadline and not item.get("probe_audit"):
         return
     begin = cpu()
     result = isolated(rows, tree, packet)
@@ -99,7 +124,7 @@ def evaluate_proposal(rows, item, probes, deadline=float("inf")):
         item["verdict"] = result["verdict"]
 
 
-def slot(data, method, seconds, seed, probes, *, library=(), work_limit=None):
+def slot(data, method, seconds, seed, probes, *, library=(), work_limit=None, audit=None):
     """Single-worker CPU includes children. Work limit supports deterministic tests."""
     start = cpu()
     rows = table(data)
@@ -109,6 +134,7 @@ def slot(data, method, seconds, seed, probes, *, library=(), work_limit=None):
     if method == "Fixed":
         return fixed.search(rows, seconds)
     search = Search(method, random.Random(seed), library)
+    sampler = ProbeAudit(seed, audit) if audit is not None else None
     attempts = []
     verdict = "timeout"
     while cpu() < deadline:
@@ -119,7 +145,7 @@ def slot(data, method, seconds, seed, probes, *, library=(), work_limit=None):
         item = search.draw()
         item["generation_ms"] = 1000*(cpu()-begin)
         attempts.append(item)
-        evaluate_proposal(rows, item, probes, deadline)
+        evaluate_proposal(rows, item, probes, deadline, sampler)
         if cpu() >= deadline:
             item["verdict"] = "timeout"
             break

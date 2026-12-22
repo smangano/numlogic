@@ -1,7 +1,7 @@
 {
   "format": "oel.calibration.v1",
-  "decision": "go",
-  "reason": "All references checked. The two evolutionary methods recorded both successes and CPU-limited misses.",
+  "decision": "pause",
+  "reason": "The evolutionary controls did not show both a checked solution and a CPU-limited miss.",
   "demo": {
     "machine": "321",
     "seed": "86",
@@ -120,39 +120,39 @@
       "checked": 195,
       "solved": 4,
       "slots": 4,
-      "cpu_ms": 5917
+      "cpu_ms": 1049
     },
     {
       "name": "Random",
       "tried": 115,
-      "checked": 113,
-      "solved": 2,
+      "checked": 115,
+      "solved": 4,
       "slots": 4,
-      "cpu_ms": 28335
+      "cpu_ms": 10001
     },
     {
       "name": "Directed",
-      "tried": 875,
-      "checked": 873,
+      "tried": 5796,
+      "checked": 5794,
       "solved": 2,
       "slots": 4,
-      "cpu_ms": 23017
+      "cpu_ms": 22021
     },
     {
       "name": "Reset",
-      "tried": 598,
-      "checked": 597,
-      "solved": 3,
+      "tried": 1480,
+      "checked": 1480,
+      "solved": 4,
       "slots": 4,
-      "cpu_ms": 26574
+      "cpu_ms": 5488
     },
     {
       "name": "Inherit",
-      "tried": 598,
-      "checked": 597,
-      "solved": 3,
+      "tried": 1480,
+      "checked": 1480,
+      "solved": 4,
       "slots": 4,
-      "cpu_ms": 26280
+      "cpu_ms": 5491
     }
   ]
 }

@@ -35,7 +35,7 @@ The bounds are 1,024 nodes, 100,000 worklist removals and nonnegative credits be
 
 ## Replay boundary
 
-The referee encodes each validated row as twice its destination plus its output bit, in increasing base-six place order. It writes only validated natural numbers and lists into a fixed Lean proof. The theorem concludes `SmallMachineBound.Cycles` for that exact table. Each replay builds from scratch with the repository pin, Lean 4.29.0. The bridge checks SHA-256 hashes of the following sources before compilation.
+The referee encodes each validated row as twice its destination plus its output bit, in increasing base-six place order. It writes only validated natural numbers and lists into a fixed Lean proof. The theorem concludes `SmallMachineBound.Cycles` for that exact table. Standalone replay builds from scratch with the repository pin, Lean 4.29.0. The bridge checks SHA-256 hashes of the following sources before compilation.
 
 | Module | Admitted material |
 |---|---|
@@ -54,3 +54,9 @@ python3 -B -m unittest discover -s tests -p test_weighted.py
 ```
 
 One test uses a scanner that sends every input to 1. Ordinary width increases at zero. Lean still proves eventual repetition, rejects an inflated initial credit and rejects the false assertion that all small costs are nonincreasing.
+
+## Generic prebuild for M12 calibration
+
+The trusted calibration launcher may compile and replay the five modules above once before timing slots. It keeps only their read-only object handles after deleting the private build directory. It reports the SHA-256 digest of the concatenated binary SHA-256 digests of the five objects in table order. This identifies the bytes checked in that run. The launcher supplies the handles and digest to its workers separately from any proposed proof. No scanner, claim or past result enters the prebuild.
+
+Each new proof still starts in an empty directory. The checker verifies the toolchain pin, source hashes and object digest before importing copies of the five objects, compiling the new claim, auditing its axioms and replaying that claim with `leanchecker`. The final standalone audit repeats the entire cold check. [Tests](tests/test_prebuild.py) exercise subprocess transfer, damaged bindings and rejection of a false claim after a successful one.

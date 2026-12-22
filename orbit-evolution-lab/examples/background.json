@@ -3,7 +3,7 @@
   "hashes": {
     "initial": "1f01cfd1185ab87dcf5c944733f6302816780c036a863faf4d7c9e3ee5f98027",
     "expanded": "614d25a9603812e2acff8b1a29ac8148019abe9f3a4b100fba5e7adf7ff46644",
-    "calibration": "12667a1091d85e7ea3b8a30fe8fb53b8bbfa262abcd3b5084baa9e8c11564a1e"
+    "calibration": "1c8825503ff99b754eda297e1663d9ba46ec7b7ff60fdf91f28677b905b97f75"
   },
   "population": {
     "development": 3135,
@@ -61,12 +61,12 @@
             "index": 0,
             "verdict": "verified",
             "checker": "finite",
-            "production_ms": 43,
-            "checking_ms": 42,
+            "production_ms": 45,
+            "checking_ms": 45,
             "evidence_sha256": "8c2781c20a52f7c05a06e89a408c53702e2c42c26bd2e84d33fb833622eaff3b"
           }
         ],
-        "cpu_ms": 85.798,
+        "cpu_ms": 91.355,
         "overrun_ms": 0
       },
       "counter": {
@@ -77,20 +77,20 @@
             "index": 0,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 41,
-            "checking_ms": 42,
+            "production_ms": 43,
+            "checking_ms": 43,
             "evidence_sha256": "60fd65ed54c9bdb4ba4797fdec6cef0b1d5fe81fbf54cb68de7a4e6239efcda0"
           },
           {
             "index": 1,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
+            "production_ms": 45,
             "checking_ms": 42,
             "evidence_sha256": "89a2e1cbef401b9f57977891b234c3bae676d98ebc3724c1ffbc2902c6906cfb"
           }
         ],
-        "cpu_ms": 169.051,
+        "cpu_ms": 174.833,
         "overrun_ms": 0
       },
       "weighted": {
@@ -101,12 +101,12 @@
             "index": 0,
             "verdict": "verified",
             "checker": "lean",
-            "production_ms": 42,
-            "checking_ms": 5610,
+            "production_ms": 43,
+            "checking_ms": 5932,
             "evidence_sha256": "7a4367d3c1cdafde0b281b445cac01a6871f710bcc6544f685559d0be27bd259"
           }
         ],
-        "cpu_ms": 5652.841,
+        "cpu_ms": 5975.947,
         "overrun_ms": 0
       }
     },
@@ -121,20 +121,20 @@
             "index": 0,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 44,
+            "checking_ms": 44,
             "evidence_sha256": "fa39c5a41012c59abba235a57e84423fb3e948244e23e0ec424fdb529e9c4c06"
           },
           {
             "index": 1,
             "verdict": "verified",
             "checker": "finite",
-            "production_ms": 43,
-            "checking_ms": 44,
+            "production_ms": 45,
+            "checking_ms": 45,
             "evidence_sha256": "120e77cd78d99365a322097c8625cb6ff11acf18951dc49a523118b59f650ffc"
           }
         ],
-        "cpu_ms": 172.17,
+        "cpu_ms": 179.161,
         "overrun_ms": 0
       },
       "counter": {
@@ -147,9 +147,9 @@
             "index": 0,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 49,
-            "checking_ms": 44,
-            "evidence_sha256": "c3bc7e40b2af5bb19e518dbf3935aa3d935e8bdb11b53280becf26055d7256db",
+            "production_ms": 46,
+            "checking_ms": 46,
+            "evidence_sha256": "982043876631362a70df584ffa14f49c8c81253272c201ce96747f05a7663649",
             "partial": [
               "terminal"
             ]
@@ -158,12 +158,12 @@
             "index": 1,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 43,
-            "checking_ms": 43,
-            "evidence_sha256": "94e7b9a5f8a60cf804ea16540a943a795fb7c2febc9ce9d5b2f14c86fdbbbc6e"
+            "production_ms": 45,
+            "checking_ms": 44,
+            "evidence_sha256": "18ae0421846fd6d9c125a8d1b7910b121ee9d48edcd34142434f6a5d22657768"
           }
         ],
-        "cpu_ms": 181.847,
+        "cpu_ms": 182.868,
         "overrun_ms": 0
       },
       "weighted": {
@@ -174,12 +174,12 @@
             "index": 0,
             "verdict": "verified",
             "checker": "lean",
-            "production_ms": 44,
-            "checking_ms": 5640,
+            "production_ms": 45,
+            "checking_ms": 5803,
             "evidence_sha256": "a044eb6817418bad247472cb09ee7dc7209c3aee1c34990af22df4e7266e720d"
           }
         ],
-        "cpu_ms": 5684.948,
+        "cpu_ms": 5848.123,
         "overrun_ms": 0
       }
     },
@@ -194,12 +194,12 @@
             "index": 0,
             "verdict": "verified",
             "checker": "finite",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 43,
+            "checking_ms": 43,
             "evidence_sha256": "f04fe78930fe90b6b2e6028f9bc54c38aa7309d619d56bbc2c452fc7b10c07eb"
           }
         ],
-        "cpu_ms": 85.29,
+        "cpu_ms": 87.467,
         "overrun_ms": 0
       },
       "counter": {
@@ -213,7 +213,7 @@
             "verdict": "refuted",
             "checker": "witness",
             "production_ms": 43,
-            "checking_ms": 43,
+            "checking_ms": 42,
             "evidence_sha256": "76e01c7d60184478e1d43202cee0a66078c1ec8da7e5fa68c38a6cdcb38737d6",
             "partial": [
               "terminal"
@@ -224,14 +224,14 @@
             "verdict": "refuted",
             "checker": "witness",
             "production_ms": 43,
-            "checking_ms": 43,
+            "checking_ms": 42,
             "evidence_sha256": "0dfc8072b9c3a5583ec3c8bee3a4d2ec827ebcb308dcf4cc93197ab5e263e2ac",
             "partial": [
               "terminal"
             ]
           }
         ],
-        "cpu_ms": 173.526,
+        "cpu_ms": 173.1,
         "overrun_ms": 0
       },
       "weighted": {
@@ -243,11 +243,11 @@
             "verdict": "verified",
             "checker": "lean",
             "production_ms": 42,
-            "checking_ms": 5601,
+            "checking_ms": 5614,
             "evidence_sha256": "802f1fe009bc6745217cd5a9b2e72771bea79afcaf92ae9fd12a8cc9f3805ebb"
           }
         ],
-        "cpu_ms": 5644.323,
+        "cpu_ms": 5657.691,
         "overrun_ms": 0
       }
     },
@@ -262,12 +262,12 @@
             "index": 0,
             "verdict": "verified",
             "checker": "finite",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 43,
+            "checking_ms": 43,
             "evidence_sha256": "8b482bed6c936e8073f89ad22c54509a6d32bd9b1cca10df42d82b2ca90786fc"
           }
         ],
-        "cpu_ms": 85.628,
+        "cpu_ms": 87.01,
         "overrun_ms": 0
       },
       "counter": {
@@ -278,20 +278,20 @@
             "index": 0,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 43,
+            "checking_ms": 43,
             "evidence_sha256": "9b3f955faad304820ded247c27fab10998ea704c38f2530a34276ec992fea1f7"
           },
           {
             "index": 1,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 41,
-            "checking_ms": 41,
+            "production_ms": 44,
+            "checking_ms": 44,
             "evidence_sha256": "c9405fbba95f9646e87c7f48e6e8bf777fe067cf336a40051ae581ae87daed96"
           }
         ],
-        "cpu_ms": 168.713,
+        "cpu_ms": 176.037,
         "overrun_ms": 0
       },
       "weighted": {
@@ -302,12 +302,12 @@
             "index": 0,
             "verdict": "verified",
             "checker": "lean",
-            "production_ms": 42,
-            "checking_ms": 5729,
+            "production_ms": 44,
+            "checking_ms": 5671,
             "evidence_sha256": "f0fe639d94026f7221bbbc378032b0771580a7de7f517477dbebe489f0e5f679"
           }
         ],
-        "cpu_ms": 5771.857,
+        "cpu_ms": 5715.889,
         "overrun_ms": 0
       }
     },
@@ -323,11 +323,11 @@
             "verdict": "verified",
             "checker": "finite",
             "production_ms": 44,
-            "checking_ms": 45,
+            "checking_ms": 42,
             "evidence_sha256": "23645923d7e166dc4b41227df8f3d5a83ff0fa44ec2c12db26141366ef61144c"
           }
         ],
-        "cpu_ms": 90.402,
+        "cpu_ms": 87.602,
         "overrun_ms": 0
       },
       "counter": {
@@ -338,20 +338,20 @@
             "index": 0,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 47,
-            "checking_ms": 44,
+            "production_ms": 43,
+            "checking_ms": 43,
             "evidence_sha256": "00834cc8be79bce1ed01caf726add7d289d368f028ec452f6836c4c4d5419173"
           },
           {
             "index": 1,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 45,
-            "checking_ms": 42,
+            "production_ms": 44,
+            "checking_ms": 44,
             "evidence_sha256": "0de49d748a59711248784a8001d1352c4ceac27e7c69e0723928499dd843904c"
           }
         ],
-        "cpu_ms": 179.701,
+        "cpu_ms": 175.478,
         "overrun_ms": 0
       },
       "weighted": {
@@ -362,12 +362,12 @@
             "index": 0,
             "verdict": "verified",
             "checker": "lean",
-            "production_ms": 42,
-            "checking_ms": 5634,
+            "production_ms": 43,
+            "checking_ms": 5648,
             "evidence_sha256": "9a8e9aa623ac4c20b0e687da44ca4142da0129fd4cb077c2de5d1fdbc7ef76dd"
           }
         ],
-        "cpu_ms": 5677.391,
+        "cpu_ms": 5692.607,
         "overrun_ms": 0
       }
     },
@@ -382,12 +382,12 @@
             "index": 0,
             "verdict": "verified",
             "checker": "finite",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 44,
+            "checking_ms": 43,
             "evidence_sha256": "029949e8066ce2e2bc2d2f23fdef53993d0784f8ee32f410e1410e378e5a089f"
           }
         ],
-        "cpu_ms": 85.453,
+        "cpu_ms": 88.025,
         "overrun_ms": 0
       },
       "counter": {
@@ -398,20 +398,20 @@
             "index": 0,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 43,
+            "checking_ms": 43,
             "evidence_sha256": "142a1bb12edcbadf9a498ff377f761a86738436773b937bdfd015cfe918dd6cf"
           },
           {
             "index": 1,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 43,
+            "checking_ms": 43,
             "evidence_sha256": "f96b45b83b30675a08d58275a0b3c0538d8d2845609182e1466113443bf3ceb0"
           }
         ],
-        "cpu_ms": 169.914,
+        "cpu_ms": 173.793,
         "overrun_ms": 0
       },
       "weighted": {
@@ -422,12 +422,12 @@
             "index": 0,
             "verdict": "verified",
             "checker": "lean",
-            "production_ms": 42,
-            "checking_ms": 5713,
+            "production_ms": 43,
+            "checking_ms": 5992,
             "evidence_sha256": "97dd502c48a7eaff8aa520b5a83941fdf836ed2465d1f44722af6b7c475d4ef1"
           }
         ],
-        "cpu_ms": 5755.298,
+        "cpu_ms": 6036.043,
         "overrun_ms": 0
       }
     },
@@ -442,20 +442,20 @@
             "index": 0,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 44,
-            "checking_ms": 43,
+            "production_ms": 46,
+            "checking_ms": 45,
             "evidence_sha256": "001622df8ebdaf34b862cda35e4a29652136e1a42502f3d60ee430a030568d46"
           },
           {
             "index": 1,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 46,
+            "checking_ms": 45,
             "evidence_sha256": "c034d7d6d7ee55ee3b85a46f219bc9158784b47b5d7ba95733e89aa55addfc34"
           }
         ],
-        "cpu_ms": 173.121,
+        "cpu_ms": 184.536,
         "overrun_ms": 0
       },
       "counter": {
@@ -468,23 +468,23 @@
             "index": 0,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 43,
+            "production_ms": 46,
+            "checking_ms": 45,
             "evidence_sha256": "98ae1466627154c53b9c1858d20778f5859fdd67db06e2158e2d6bbdb1b74315"
           },
           {
             "index": 1,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 43,
-            "checking_ms": 43,
+            "production_ms": 46,
+            "checking_ms": 45,
             "evidence_sha256": "1bcc09a459e26bd29020b4ec6ec190ec91c0c37007e81ec665009681a70f0475",
             "partial": [
               "terminal"
             ]
           }
         ],
-        "cpu_ms": 172.185,
+        "cpu_ms": 183.652,
         "overrun_ms": 0
       },
       "weighted": {
@@ -495,12 +495,12 @@
             "index": 0,
             "verdict": "verified",
             "checker": "lean",
-            "production_ms": 43,
-            "checking_ms": 5624,
+            "production_ms": 45,
+            "checking_ms": 5996,
             "evidence_sha256": "87533eaea347a2e5206ce1bcb77ae0aef1eb840666a7f123081ac8a8299240d3"
           }
         ],
-        "cpu_ms": 5667.98,
+        "cpu_ms": 6042.088,
         "overrun_ms": 0
       }
     },
@@ -515,20 +515,20 @@
             "index": 0,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 44,
-            "checking_ms": 42,
+            "production_ms": 47,
+            "checking_ms": 45,
             "evidence_sha256": "07fdde56482723cef85d901b50403f3641be1471fef9e7c463f49fb7d4580c31"
           },
           {
             "index": 1,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 45,
+            "checking_ms": 46,
             "evidence_sha256": "0991273c91ab7e9bf5ad7639ee168b0389091a30bb3207b7b8e87c18f0aecd46"
           }
         ],
-        "cpu_ms": 171.68,
+        "cpu_ms": 184.892,
         "overrun_ms": 0
       },
       "counter": {
@@ -539,20 +539,20 @@
             "index": 0,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 46,
+            "checking_ms": 47,
             "evidence_sha256": "10194fc55194d96fff4a1e8f67ea67d2d3cd38386eabd398998ea783e20e28ee"
           },
           {
             "index": 1,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 47,
+            "checking_ms": 45,
             "evidence_sha256": "4bd7ba65432e6b38bc764243246c655aa760b60bdec90e98bec53e6360fcfbd8"
           }
         ],
-        "cpu_ms": 168.836,
+        "cpu_ms": 186.332,
         "overrun_ms": 0
       },
       "weighted": {
@@ -563,12 +563,12 @@
             "index": 0,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 46,
+            "checking_ms": 46,
             "evidence_sha256": "41393b861101f0f63f1aa74ab9cecefa3780a91d1b1bb01cbcc774be2051d321"
           }
         ],
-        "cpu_ms": 84.248,
+        "cpu_ms": 93.307,
         "overrun_ms": 0
       }
     },
@@ -583,20 +583,20 @@
             "index": 0,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 46,
+            "checking_ms": 46,
             "evidence_sha256": "5d5bf72343323e1d73bc9a41c3a568c069098281df03e67b8ea956197b3e532d"
           },
           {
             "index": 1,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 45,
+            "checking_ms": 45,
             "evidence_sha256": "99232850d5c5c0f73d61441d711954333e4b22f02cd3d187645ea8916f317aef"
           }
         ],
-        "cpu_ms": 169.915,
+        "cpu_ms": 184.156,
         "overrun_ms": 0
       },
       "counter": {
@@ -609,23 +609,23 @@
             "index": 0,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 41,
+            "production_ms": 47,
+            "checking_ms": 46,
             "evidence_sha256": "cf024ab9402ea666a815decfe387ca84ccf8ef2ccdcee43a33f478b9c0180db9"
           },
           {
             "index": 1,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 45,
+            "checking_ms": 44,
             "evidence_sha256": "d94d0c241b07cc45a7e3e91d2ae2a9dd938b5252d1b8f3dca8938c22cbf58054",
             "partial": [
               "contraction"
             ]
           }
         ],
-        "cpu_ms": 168.208,
+        "cpu_ms": 184.548,
         "overrun_ms": 0
       },
       "weighted": {
@@ -636,12 +636,12 @@
             "index": 0,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 46,
+            "checking_ms": 49,
             "evidence_sha256": "ae795949a3c3faec90818902c42d244780105fa4c11ecb196d17c77e3aaefb60"
           }
         ],
-        "cpu_ms": 84.288,
+        "cpu_ms": 95.857,
         "overrun_ms": 0
       }
     },
@@ -656,20 +656,20 @@
             "index": 0,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 46,
+            "checking_ms": 45,
             "evidence_sha256": "7be0afa7f88fc653ee2c4c6ac795000bd6a85f176cfde6d3ad5a9499f9681e4f"
           },
           {
             "index": 1,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 46,
+            "checking_ms": 46,
             "evidence_sha256": "cc0f1f99e4fa6b2c027d7c55dcf29f2fb12acf611b95805a2bb43efbfd234085"
           }
         ],
-        "cpu_ms": 169.743,
+        "cpu_ms": 185.641,
         "overrun_ms": 0
       },
       "counter": {
@@ -682,9 +682,9 @@
             "index": 0,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 42,
-            "evidence_sha256": "0ddea95ed6aed756a42293d0268f5da2aee9e6acb235c0b55c43b421ef21944d",
+            "production_ms": 46,
+            "checking_ms": 46,
+            "evidence_sha256": "d2594e800bd567c52a10dcfbc97bd02ad8fde34f90363b8f7a1376f700329cb3",
             "partial": [
               "terminal"
             ]
@@ -693,12 +693,12 @@
             "index": 1,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 44,
+            "production_ms": 46,
+            "checking_ms": 46,
             "evidence_sha256": "1e57baaa0fd3781e16b1e88fe08759fac1066173fbc51ee81d57a748837d412f"
           }
         ],
-        "cpu_ms": 171.057,
+        "cpu_ms": 186.529,
         "overrun_ms": 0
       },
       "weighted": {
@@ -709,12 +709,12 @@
             "index": 0,
             "verdict": "verified",
             "checker": "lean",
-            "production_ms": 43,
-            "checking_ms": 5618,
+            "production_ms": 45,
+            "checking_ms": 5703,
             "evidence_sha256": "ea14037ba96e2b80ea185aa287804a1aba47f7b1453a94b24b269d1303ec3df2"
           }
         ],
-        "cpu_ms": 5661.544,
+        "cpu_ms": 5749.527,
         "overrun_ms": 0
       }
     },
@@ -729,12 +729,12 @@
             "index": 0,
             "verdict": "verified",
             "checker": "finite",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 43,
+            "checking_ms": 43,
             "evidence_sha256": "b3ad671c59124ddae3158719d6fd69a4e059d17af0c7f50375209227cf541e89"
           }
         ],
-        "cpu_ms": 85.606,
+        "cpu_ms": 87.074,
         "overrun_ms": 0
       },
       "counter": {
@@ -747,8 +747,8 @@
             "index": 0,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 44,
+            "checking_ms": 43,
             "evidence_sha256": "1dfe97c5befa984622df97fe583acd53eb77f501c01027fc255077eee868d95b",
             "partial": [
               "terminal"
@@ -758,15 +758,15 @@
             "index": 1,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 44,
+            "production_ms": 44,
+            "checking_ms": 43,
             "evidence_sha256": "15ccc219295e0728cf9ac2dc632239dc4ddff62e3163a64111fb6d32adff32e1",
             "partial": [
               "terminal"
             ]
           }
         ],
-        "cpu_ms": 171.133,
+        "cpu_ms": 177.045,
         "overrun_ms": 0
       },
       "weighted": {
@@ -778,11 +778,11 @@
             "verdict": "verified",
             "checker": "lean",
             "production_ms": 43,
-            "checking_ms": 5710,
+            "checking_ms": 6003,
             "evidence_sha256": "f8a9aac82df86789dc1eb1ba09bac0490056f56a3623f44e5feec51fdc2bd1c2"
           }
         ],
-        "cpu_ms": 5753.878,
+        "cpu_ms": 6047.099,
         "overrun_ms": 0
       }
     },
@@ -797,20 +797,20 @@
             "index": 0,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 44,
-            "checking_ms": 42,
+            "production_ms": 47,
+            "checking_ms": 45,
             "evidence_sha256": "bc388ef5c79ebf144357ab6ada446816128b35e565643438f99f35c7bb2349d4"
           },
           {
             "index": 1,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 44,
-            "checking_ms": 43,
+            "production_ms": 46,
+            "checking_ms": 45,
             "evidence_sha256": "58b112106b8561dbfbfcbdbe7465279ad5d3be6eeca545455ae6add433b47e81"
           }
         ],
-        "cpu_ms": 175.317,
+        "cpu_ms": 185.585,
         "overrun_ms": 0
       },
       "counter": {
@@ -821,20 +821,20 @@
             "index": 0,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 43,
-            "checking_ms": 44,
+            "production_ms": 46,
+            "checking_ms": 46,
             "evidence_sha256": "7f68ad2a7d68c41e11154ebe28a4ad3b2d7d5d4b3dd022d57d00cd331ae21128"
           },
           {
             "index": 1,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 43,
-            "checking_ms": 42,
+            "production_ms": 46,
+            "checking_ms": 46,
             "evidence_sha256": "7192f7431f0982c4b00d5cb126841ec71f228e7b8faae9afcd4488da411785fb"
           }
         ],
-        "cpu_ms": 174.812,
+        "cpu_ms": 186.155,
         "overrun_ms": 0
       },
       "weighted": {
@@ -845,12 +845,12 @@
             "index": 0,
             "verdict": "refuted",
             "checker": "witness",
-            "production_ms": 42,
-            "checking_ms": 42,
+            "production_ms": 47,
+            "checking_ms": 45,
             "evidence_sha256": "1a31f0a53acde768797be82c656eb325c4294bae6ccef47e45b5268c3690631a"
           }
         ],
-        "cpu_ms": 84.856,
+        "cpu_ms": 92.981,
         "overrun_ms": 0
       }
     }
@@ -866,7 +866,7 @@
         "partial": 0,
         "contraction": 0,
         "terminal": 0,
-        "cpu_ms": 1550.123
+        "cpu_ms": 1632.504
       },
       "counter": {
         "tables": 12,
@@ -877,7 +877,7 @@
         "partial": 6,
         "contraction": 1,
         "terminal": 5,
-        "cpu_ms": 2068.983
+        "cpu_ms": 2160.37
       },
       "weighted": {
         "tables": 12,
@@ -888,7 +888,7 @@
         "partial": 0,
         "contraction": 0,
         "terminal": 0,
-        "cpu_ms": 51523.452
+        "cpu_ms": 53047.159
       }
     },
     "width_pass": {
@@ -901,7 +901,7 @@
         "partial": 0,
         "contraction": 0,
         "terminal": 0,
-        "cpu_ms": 1033.211
+        "cpu_ms": 1077.871
       },
       "counter": {
         "tables": 9,
@@ -912,7 +912,7 @@
         "partial": 5,
         "contraction": 0,
         "terminal": 5,
-        "cpu_ms": 1557.127
+        "cpu_ms": 1603.335
       },
       "weighted": {
         "tables": 9,
@@ -923,7 +923,7 @@
         "partial": 0,
         "contraction": 0,
         "terminal": 0,
-        "cpu_ms": 51270.06
+        "cpu_ms": 52765.014
       }
     },
     "width_fail": {
@@ -936,7 +936,7 @@
         "partial": 0,
         "contraction": 0,
         "terminal": 0,
-        "cpu_ms": 516.912
+        "cpu_ms": 554.633
       },
       "counter": {
         "tables": 3,
@@ -947,7 +947,7 @@
         "partial": 1,
         "contraction": 1,
         "terminal": 0,
-        "cpu_ms": 511.856
+        "cpu_ms": 557.035
       },
       "weighted": {
         "tables": 3,
@@ -958,10 +958,10 @@
         "partial": 0,
         "contraction": 0,
         "terminal": 0,
-        "cpu_ms": 253.392
+        "cpu_ms": 282.145
       }
     }
   },
-  "cpu_ms": 55701.164,
-  "wall_ms": 56094.999
+  "cpu_ms": 57416.651,
+  "wall_ms": 57815.643
 }

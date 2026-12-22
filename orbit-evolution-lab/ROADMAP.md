@@ -8,13 +8,13 @@
 
 ## Milestones
 
-Numbers continue after [Orbit Lab M10](../orbit-lab/PROOF-SELECTION.md) so each implementation has a distinct repository branch. Each brief defines its deliverable, checks and handoff. The Wolfram views are planned alongside them. A missing view never blocks a mathematical verdict or the next experiment. M11 and M12 passed their controls. The first cross-task comparison is still ahead.
+Numbers continue after [Orbit Lab M10](../orbit-lab/PROOF-SELECTION.md) so each implementation has a distinct repository branch. Each brief defines its deliverable, checks and handoff. The Wolfram views are planned alongside them. A missing view never blocks a mathematical verdict or the next experiment. M11 passed its controls. M12 verified every reference but hit a ceiling on its development tasks. The first cross-task comparison is on hold.
 
 | Milestone | Question answered at handoff | Depends on | Status |
 |---|---|---|---|
 | [M11 · Proof generation and checking](milestones/M11-referee.md) | Can shared procedures generate and independently verify evidence for unseen submissions? | Existing proofs | [Implemented](milestones/M11-referee.md#calibration-results) |
-| [M12 · Candidate programs](milestones/M12-programs.md) | Can proposals reach the checker in budget, and can our controls distinguish methods? | M11 | [Calibrated](milestones/M12-programs.md#results-on-the-studio) |
-| [M13 · Rediscovery](milestones/M13-rediscovery.md) | Does inheritance help across three proof families? What happens within one family? | M11–M12 | Next |
+| [M12 · Candidate programs](milestones/M12-programs.md) | Can proposals reach the checker in budget, and can our controls distinguish methods? | M11 | [Ceiling reached](milestones/M12-programs.md#results-on-the-studio) |
+| [M13 · Rediscovery](milestones/M13-rediscovery.md) | Does inheritance help on intermediate tasks? Can any method prove an unresolved case? | M11–M12 | Revised plan under review |
 | [M14 · Delayed reuse](milestones/M14-reuse.md) | Can an unused helper become useful later, and can reviewers identify it in advance? | M13 diagnostic | Conditional |
 | [M15 · Language growth](milestones/M15-language.md) | Did the library, the new operations or their combination unlock the result? | M14 checkpoints | Conditional |
 | [M16 · Fresh families](milestones/M16-transfer.md) | Does the method transfer to previously unseen groups of machines? | M15 review | Conditional |
@@ -27,7 +27,7 @@ Numbers continue after [Orbit Lab M10](../orbit-lab/PROOF-SELECTION.md) so each 
 
 1. **Test proof generation.** Begin with the weighted certificate generator for 17169 and the finite-state mask argument for 17262. Keep more expressive proposals available. The same [induction procedure](REFEREE.md#how-the-run-induction-works) found the auxiliary bounds for both 321 and 25902.
 2. **Test the budget.** [M12](milestones/M12-programs.md) publishes program counts, reachable constructions, measured verification costs and development controls. Freeze the initial language and the exact content of one possible expansion before M13.
-3. **Compare methods.** Use the [rediscovery protocol](REDISCOVERY.md). Score one machine per proof family, then measure reuse on the remaining zero-run machine separately. A verified alternative proof counts. A missing proof generator suspends the comparison.
+3. **Compare methods.** Use the [rediscovery protocol](REDISCOVERY.md). Retain the four worked examples as regression checks. After review and recalibration, compare reset and inheritance on three intermediate tasks, with all six orders. Search the 19 unresolved machines separately. A verified alternative proof counts. A missing required regression proof suspends the comparison.
 
 **Handoff.** Publish the complete comparison including misses and costs. If the measurement fails, repair it before interpreting results. If the measurements work, look for a reusable contribution worth replaying. A successful rediscovery alone says little about what transfers.
 

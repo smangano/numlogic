@@ -4,13 +4,13 @@
 
 ## Results
 
-We gave each producer the same twelve random development scanners. The numerator counts tables with at least one checked proof of eventual repetition within twelve CPU seconds. Every sampled table stays in the denominator. The width split uses the two [M10 width comparisons](FIXED.md#what-a-positive-result-checks).
+We gave each producer the same twelve random development scanners. The numerator counts tables with at least one checked proof of eventual repetition within twelve CPU seconds. The cold rerun with 50 probes reproduced every full and partial count in the [12-probe baseline](examples/v1/background.json). Every sampled table stays in the denominator. The width split uses the two [M10 width comparisons](FIXED.md#what-a-positive-result-checks).
 
 | Producer | All tables | Width passed | Width failed | Partial only | Attempts | CPU seconds |
 |---|---:|---:|---:|---:|---:|---:|
-| Binary rank | 7/12 | 7/9 | 0/3 | 0 | 18 | 1.550 |
-| Counter | 0/12 | 0/9 | 0/3 | 6 | 24 | 2.069 |
-| Weighted words | 9/12 | 9/9 | 0/3 | 0 | 12 | 51.523 |
+| Binary rank | 7/12 | 7/9 | 0/3 | 0 | 18 | 1.633 |
+| Counter | 0/12 | 0/9 | 0/3 | 6 | 24 | 2.160 |
+| Weighted words | 9/12 | 9/9 | 0/3 | 0 | 12 | 53.047 |
 
 There were zero timeouts and zero unsupported slots. Every slot without a full proof had an explicit counterexample to each submitted premise. Such a witness leaves the machine's actual behavior undecided by these attempts. We tested these particular proposals only. With three cases in the harder group, the sample gives little information about success across that group.
 
@@ -24,7 +24,7 @@ The [M10 grouping function](../orbit-lab/orbitlab/proof_data.py#L40-L75) supplie
 
 Each producer starts from scratch on each table and attempts its supplied claims in [the declared order](protocol/calibration.json). The first checked full proof ends that slot. The harness passes transition rows and the frozen probes to M11. Separate processes generate and check each proof. Width classification runs outside these slots. A successful partial check uses the same local obligations as M11. The joint binary product and the weighted rule offer no standalone partial verdict here.
 
-The 36 slots and the width diagnostics took 55.701 CPU seconds and 56.095 wall seconds on Apple silicon, Python 3.15.2 and Lean 4.29.0. The per-producer totals include file operations within slots, fresh processes, child CPU and partial checks. The overall total also includes setup and width classification. Any late result earns no credit. Tool or replay errors stop the run.
+The 36 slots and the width diagnostics took 57.417 CPU seconds and 57.816 wall seconds on Apple silicon, Python 3.15.2 and Lean 4.29.0. The per-producer totals include file operations within slots, fresh processes, child CPU and partial checks. The overall total also includes setup and width classification. Any late result earns no credit. Tool or replay errors stop the run.
 
 Retire this sample from future search and inheritance. Keep these counts beside the rediscovery results, outside the scored schedules. They measure how broadly the supplied rules apply. To judge the chance of finding a proposal on the pilot targets, use random programs on those targets.
 

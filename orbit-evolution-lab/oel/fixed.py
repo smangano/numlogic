@@ -9,7 +9,8 @@ import math
 import subprocess
 import sys
 
-from . import driver, products
+from . import driver, products, weighted_kernel
+from ._worker import command
 from .record import ROOT, cpu
 from .scanner import orbit, table
 
@@ -205,7 +206,7 @@ def replay(rows, attempt):
 
 def _fresh(rows, attempt):
     data = [rows, {key: attempt[key] for key in ("kind", "args", "evidence")}]
-    check = subprocess.run([sys.executable, "-B", "-m", "oel.fixed"], cwd=ROOT,
+    check = subprocess.run(command("fixed"), cwd=ROOT, pass_fds=weighted_kernel.pass_fds(),
                            input=json.dumps(data), capture_output=True, text=True, timeout=360)
     if check.returncode or check.stdout.strip() not in ("finite", "lean"):
         raise RuntimeError(f"fixed evidence failed replay: {check.stderr[:1000]}")

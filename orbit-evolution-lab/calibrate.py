@@ -11,7 +11,8 @@ import sys
 from time import monotonic
 
 from protocol.freeze import verify
-from oel import counts
+from oel import counts, weighted_kernel
+from oel._worker import command
 from oel.generate import canonical, proposal, replace
 from oel.interpreter import evaluate, measure
 from oel.language import RULES, PROTOCOL, describe, derive
@@ -119,6 +120,8 @@ def summarize(result):
                 overrun_ms=round(result["overrun_ms"], 3),
                 phases={k: round(sum(a[k] for a in attempts), 3) for k in PHASES},
                 attempted=len(attempts), completed=sum(a["verdict"] != "timeout" for a in attempts),
+                probe_failures=sum("probe_audit" in a for a in attempts),
+                probe_audits=sum(a.get("probe_audit", False) for a in attempts),
                 outcomes=dict(Counter(a["verdict"] for a in attempts)), by_cost=cost)
 
 
@@ -128,8 +131,9 @@ def controls(out):
     for index, code in enumerate(PLAN["controls"]):
         for method in PLAN["methods"]:
             request = dict(data=scan.transitions(code), method=method, seconds=PLAN["slot_seconds"],
-                           seed=PLAN["seed"] + index, probes=PLAN["probes"])
-            worker = subprocess.run([sys.executable, "-B", "-m", "oel.engine"], cwd=ROOT, text=True,
+                           seed=PLAN["seed"] + index, probes=PLAN["probes"], audit=PLAN["audit"])
+            worker = subprocess.run(command("slot"), cwd=ROOT, text=True,
+                                    pass_fds=weighted_kernel.pass_fds(),
                                     input=canonical(request), capture_output=True, timeout=480, check=False)
             if worker.returncode:
                 raise RuntimeError(f"{method} worker failed: {worker.stderr[:2048]}")
@@ -184,8 +188,12 @@ def main():
     args = parser.parse_args()
     verify()
     args.out.mkdir(parents=True, exist_ok=False)
-    certify(args.out)
-    controls(args.out)
+    begin = cpu()
+    with weighted_kernel.prebuild() as setup:
+        setup["cpu_ms"] = round((cpu()-begin)*1000, 3)
+        save(args.out / "setup.json", setup)
+        certify(args.out)
+        controls(args.out)
     snapshot(args.out)
     bundle(args.out)
 

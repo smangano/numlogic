@@ -1,5 +1,7 @@
 """Private Lean bridge. Entry point is weighted.check, which validates all data."""
 
+from contextlib import contextmanager, ExitStack
+from contextvars import ContextVar
 from hashlib import sha256
 from itertools import islice
 import os
@@ -89,8 +91,9 @@ def _audit(output, small):
         raise RuntimeError(f"unaudited axioms: {line[:500]}")
 
 
-def replay(code, args, evidence):
-    """Build only the audited modules in a fresh directory, then replay all six."""
+@contextmanager
+def _workspace():
+    """Fresh Lean directory and pinned, single-threaded compiler."""
     if (_REPO / "lean-toolchain").read_text().strip() != _PIN:
         raise RuntimeError("Lean toolchain pin changed since the M11 dependency audit")
     with TemporaryDirectory(prefix="oel-weighted-") as tmp:
@@ -123,14 +126,97 @@ def replay(code, args, evidence):
         if run(lean, "--short-version").strip() != _PIN.split(":v")[1]:
             raise RuntimeError(f"expected {_PIN}")
         flags = ("-j1", "-M8192", "-DwarningAsError=true", "-o")
-        for name in _MODULES:
+
+        def compile_module(name, source, *, candidate=False):
             src = name + ".lean"
-            (folder / src).write_bytes(_core(name))
-            run(lean, *flags, name + ".olean", src)
-        (folder / "Claim.lean").write_text(_source(code, args, evidence), encoding="utf-8")
-        output = run(lean, *flags, "Claim.olean", "Claim.lean", candidate=True)
+            (folder / src).write_bytes(source)
+            return run(lean, *flags, name + ".olean", src, candidate=candidate)
+
+        def check_modules(modules):
+            replayed = run(bin_dir / "leanchecker", "-v", *modules)
+            if sorted(replayed.splitlines()) != sorted("replaying " + m for m in modules):
+                raise RuntimeError(f"unexpected Lean replay: {replayed[:500]}")
+
+        yield folder, compile_module, check_modules
+
+
+# Only the trusted calibration launcher and its workers share descriptors.
+# Neither the proof format nor the stand-alone verifier supplies this context.
+_GENERIC = ContextVar("oel_generic_modules", default=None)
+
+
+def _objects(fds):
+    # pread leaves the file offsets unchanged for sibling checkers.
+    data = [os.pread(fd, os.fstat(fd).st_size, 0) for fd in fds]
+    digest = sha256(b"".join(sha256(b).digest() for b in data)).hexdigest()
+    return data, digest
+
+
+def pass_fds():
+    ctx = _GENERIC.get()
+    return ctx[0] if ctx else ()
+
+
+def worker_args():
+    ctx = _GENERIC.get()
+    if not ctx:
+        return []
+    fds, digest = ctx
+    return ["--generic-fd", ",".join(map(str, fds)), digest]
+
+
+@contextmanager
+def worker(args):
+    """Receive the private launcher context independently of submitted data."""
+    ctx = None
+    if args:
+        if len(args) != 3 or args[0] != "--generic-fd":
+            raise RuntimeError("invalid generic module arguments")
+        fds = tuple(int(n) for n in args[1].split(","))
+        if len(set(fds)) != len(_MODULES) or len(fds) != len(_MODULES) or min(fds) < 3:
+            raise RuntimeError("invalid generic module descriptors")
+        ctx = fds, args[2]
+    token = _GENERIC.set(ctx)
+    try:
+        yield
+    finally:
+        _GENERIC.reset(token)
+
+
+@contextmanager
+def prebuild():
+    """Compile and replay the five generic modules once per calibration."""
+    with ExitStack() as files:
+        with _workspace() as (folder, compile_module, check_modules):
+            for name in _MODULES:
+                compile_module(name, _core(name))
+            check_modules(_MODULES)
+            fds = tuple(files.enter_context((folder / (name + ".olean")).open("rb")).fileno()
+                        for name in _MODULES)
+            _, digest = _objects(fds)
+        # The build folder is gone. Only the read-only object handles survive.
+        token = _GENERIC.set((fds, digest))
+        try:
+            yield {"modules": list(_MODULES), "sha256": digest}
+        finally:
+            _GENERIC.reset(token)
+
+
+def replay(code, args, evidence):
+    """Check a new claim. Stand-alone runs rebuild and replay the full closure."""
+    with _workspace() as (folder, compile_module, check_modules):
+        ctx = _GENERIC.get()
+        if ctx is None:
+            for name in _MODULES:
+                compile_module(name, _core(name))
+        else:
+            fds, expected = ctx
+            data, digest = _objects(fds)
+            if digest != expected:
+                raise RuntimeError("generic Lean objects differ from the audited prebuild")
+            for name, obj in zip(_MODULES, data):
+                _core(name)
+                (folder / (name + ".olean")).write_bytes(obj)
+        output = compile_module("Claim", _source(code, args, evidence).encode(), candidate=True)
         _audit(output, evidence["small"])
-        modules = [*_MODULES, "Claim"]
-        replayed = run(bin_dir / "leanchecker", "-v", *modules)
-        if sorted(replayed.splitlines()) != sorted("replaying " + m for m in modules):
-            raise RuntimeError(f"unexpected Lean replay: {replayed[:500]}")
+        check_modules(["Claim"] if ctx else [*_MODULES, "Claim"])

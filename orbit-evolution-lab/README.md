@@ -6,7 +6,7 @@
 
 Orbit Evolution Lab will evolve small programs that investigate integer machines. They can propose a new way to read a word of bits, a relationship between two machines, a quantity that decreases, or a way of assembling a proof. Future generations can reuse their work. Each claim carries its own evidence.
 
-**M12 · [Candidate programs and calibration](milestones/M12-programs.md#results-on-the-studio).** The lab can now build, edit and evaluate typed programs, submit them to the [M11 referee](milestones/M11-referee.md#calibration-results) and replay the evidence. It verified all four supplied references. In 20 separate development slots the fixed method solved all four controls, each evolutionary method solved three, and random and directed search each solved two. Every evolutionary win came from a fresh draw. [M13](milestones/M13-rediscovery.md) will test whether carrying helpers between tasks actually helps.
+**M12 · [Calibration paused the original trial](milestones/M12-programs.md#results-on-the-studio).** The lab can build, edit and evaluate typed programs and submit them to the [M11 referee](milestones/M11-referee.md#calibration-results). It verified all four supplied references. On separate development controls, Fixed, Random, Reset and Inherit each solved four out of four in both runs. Directed solved two. Every evolutionary win came from a fresh draw. We need harder controls to measure the value of inheritance.
 
 [Trace a one-bit program edit](PROGRAMS.md) · [Language and costs](protocol/LANGUAGE.md) · [Producer baselines](BACKGROUND.md) · [Audit the saved run](PROGRAMS.md#replay-and-records)
 
@@ -24,9 +24,9 @@ The [driver](REFEREE.md) saves the candidate, generated evidence and verdict. Th
 
 ## What will the first experiment tell us?
 
-Suppose the lab learns to measure runs of zeros on machine 321. Using that helper on 25902 could be valuable, even if it never helps with another kind of problem. We want to measure both possibilities separately.
+Machine 25902 illustrates why this is hard to measure. It admits both the zero-run argument used for 321 and the [zero-mask argument](REDISCOVERY.md#reference-cases-for-the-referee) used for 17262. Discovering a proof on 25902 after solving 321 tells us little about which idea helped. We need to replay the search without the proposed helper.
 
-The [pilot](REDISCOVERY.md#order-and-budget) gives each method one example from each of three proof families. The other zero-run machine comes last as a separate test of reuse within a family. Search can propose a broader range of ideas than the checker understands. Save those ideas with their evidence and the missing proof step. The first comparison measures rediscovery using available proof methods. Whether the lab can invent a new method remains open.
+The revised [M13 plan](REDISCOVERY.md#order-and-budget) keeps the four familiar proofs as regression tests, proposes a blind difficulty screen for three solvable tasks and sets aside a separate discovery pass on 19 unresolved machines. It awaits review and fresh calibration. A miss on every unresolved machine would leave the value of inheritance undecided.
 
 ## Try it in Mathematica
 
