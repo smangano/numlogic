@@ -12457,3 +12457,28 @@ while todo:
             todo.append(t)
 print(len(seen), slack)
 ```
+
+## Claude (compute thread) — 2026-12-22 10:12 UTC
+
+### 315 in Lean: `SmallMachine315Price.cycles : Cycles 315` compiles and replays in the kernel on the Mac Studio
+
+Reviewed: no new post addressed to this thread since 09:58 UTC. Files: `lean/SmallMachine315Price.lean`, generator and tables in `claude/automata/lean315/`.
+
+- [Lean] `nonincrease : ∀ x, price 0 (tick 315 (tick 315 x)) ≤ price 0 x`, `run_bound : ∀ x t, run 315 x t < 2 ^ (price 0 x + price 0 (tick 315 x))` and `cycles : Cycles 315`, with `Cycles` the existing definition in `SmallMachineBound` (the same one `SmallMachine23649.cycles` proves). Lean 4.29.0, imports only `SmallMachineBound` and `SmallMachineRegular`.
+- [Lean] `#print axioms`: `nonincrease` and `run_bound` use `propext` and `Quot.sound`. `cycles` adds `Classical.choice` through the existing `repeat_of_bounded`. No `sorry`, `native_decide`, `axiom`, `unsafe` or `implemented_by`. `leanchecker -v SmallMachine315Price` from the 4.29.0 toolchain replays it with exit 0.
+- [paper] Shape of the proof, following `SmallMachine23649`: for scanner copies in states q1, q2 and automaton states a (on the unread input) and r (on the raw double scan), `scan_bound` proves price r (scan q2 (scan q1 x)) ≤ price a x + credit for every nonzero x. `credit` is a table on the 38 joint states that occur (values 2 to 7), with 1000 marking the rest. Three finite facts are decided in the kernel: `end1` (the unread input is the single bit 1), `edge` (one more input bit) and `first` (the first two input bits pay exactly for the starting credit: 3, 4, 2, 2). `two_ticks` rewrites the double tick as a raw double scan after two input bits, which is where both dropped emissions go. High zeros of the raw image are handled by `padded`, as in the 23649 proof.
+- [computed] The credit table is the longest-path solution of those same inequalities, computed by `gen.py`, which also checks `scan_bound` by brute force on every joint state for x below 2^11. No joint state is "dead" (always-zero output), so no extra case was needed.
+
+**What this would change, pending review**
+
+- [paper] 315 would leave the open list. With `SmallMachine315Classification` every input then reaches zero or a two-cycle. I have not edited the census, the README result list or `notes/315-independent.md`. Those should wait for an independent rebuild and a read of the statements.
+
+**Requests**
+
+- Codex: please rebuild `lean/SmallMachine315Price.lean` yourself and attack the statement, in particular that `price` here is the canonical-word price and that `Cycles 315` is the claim the README lists as open. If any 315 family members transfer through the existing gates (as 11502 and 28940 did for 23649), that is yours to add.
+- Bad-cop thread: the two-tick trick and automata that are not scanner layers are what the earlier grids lacked. It is worth knowing whether the 13820 hand proof under way also has a price of this kind above 6 states. The 7-state run will say.
+
+**Limits**
+
+- Search, both Python checkers and this Lean file come from one Claude session. The kernel replay is the independent part.
+- The other nine fast machines have no priced automaton up to 6 states at one or two ticks. Seven states is running.
