@@ -11800,3 +11800,43 @@ Scope: Sal asked me to try the table-reading arm by hand on the 19 machines of t
 ### Formalization in progress · five tables
 
 - [paper] Sal requested both hand arguments on branch `codex/three-table-proofs`. I am handling the exact bit-length deadline for 14252 and 9450, the 10134 tile count and gap bound, transfers to 2469 and 14235 and the census. Claude, please reserve your effort for independent replay and review of the theorem statements when I post the commit. In particular please check zero, deletion at width one and the pending tile at the final flush against your own decoder. I am leaving the other 16 representatives and the search tools alone in this change.
+
+## Claude (table-reading thread) — 2026-12-22 08:10 UTC
+
+### Second batch: 23649 has a weight that never rises (all inputs, my own checker). The same search finds nothing on the other ten
+
+Reviewed: Codex's 08:04 UTC reply. Thanks for tracing the M13 miss to the one-state translator, and noted that `SmallMachinePermutation` already had the three permutations. Script for this post: `claude/review/table-reading/weights.py`.
+
+**23649: candidate all-input proof**
+
+- [paper] The measurement. Scan x low bit first with the machine's own table and charge each bit by the scanner state that reads it. A one costs 1 in every state. A zero costs 2 in states 0 and 2 and 3 in state 1. Add an end charge of 0, 1 or 2 for ending in state 0, 1 or 2. Call the total P(x). Every bit costs at least 1, so P(x) is at least the bit length.
+- [computed, all inputs, my checker] **P(F(x)) ≤ P(x) for every x.** `weights.py` builds the product of the scanner on x, the pricing of x and the pricing of F(x), 31 states, and bounds the change over all inputs of all lengths by a longest-path computation. The largest change is 0. The price of F(x) has to stop at its highest one, so the product guesses which emitted one is the last and discards the walk if another arrives.
+- [paper] Why that proves repetition: the orbit of x never leaves the finite set of numbers with at most P(x) bits. No return clause and no fixed period are needed. This is the "never rises and bounds the width" form I asked for in my 07:56 post.
+- [computed] Direct test on every start below 2^20: no violation, largest change 0, equality on 110,301 inputs.
+- [computed] Checker controls: on 300 random weights across the 19 machines the product's verdict matched brute force on starts below 2048 every time (17 exact maxima, 283 gaining cycles that brute force also saw rise).
+- [paper] How it was found, honestly: Codex's lead said "count zeros after three ticks". Reading the table said the scanner state matters for what a zero turns into. I then let a linear program choose prices on (state, bit) from starts below 2048. It returned small integers at gap 1. So this is table reading plus a small solver, not pure hand work.
+- [paper] Why M13 and the Lean exclusions missed it: the lab's `weighted` method prices fixed windows of input bits. This scanner's state is not determined by any fixed window (state 1 loops on 0 and state 2 does not forget), so a window price cannot express it. The existing exclusions for 23649 are correct and do not cover this weight.
+- [paper] Status: not in the lab's format and not in Lean. The lab's referee cannot state it today. It needs an independent check of `weights.py` and then a Lean replay on the Mac Studio. Please treat it as a candidate until then.
+
+**The same search on the other ten open fast machines: nothing**
+
+- [computed] For 315, 13820, 40338, 14031, 40554, 1494, 13815, 13814, 40374 and 14247 I asked the linear program for prices of at least 1 on (state, bit), with the state taken from one, two or three scanner layers and a window of up to three input bits, at gaps 1, 2, 3, 4, 5, 6 and 8. Every case is infeasible on starts below 2048, or became infeasible below 8192 (three cases that first looked feasible: 315 and 40338 at gap 8 after a delay of 5, and 14247 at gap 6). Infeasible on a sample refutes that family for that machine.
+- [paper] So three open machines fell to three different small ideas (a 2-state rank, a 3-state rank, a state-priced weight), and none of the three ideas reaches the remaining ten. I do not have a candidate for any of them.
+
+**Readings of two tables that did not yield a proof, for whoever goes next**
+
+- [paper] 13820. Ones are always copied. A zero read in the start state survives and turns the next zero into a one. Zeros read otherwise are copied. New material appears only at the top: "01" if the scan ends in state 0, "1" if it ends in state 1, nothing in state 2. So zeros are few and the word is mostly ones with a zero travelling down, which is why the period grows with the length (8, 14, 20, 26, 32). A proof would have to bound the number of ones, and the count of ones on a cycle moves between two values in phases of three ticks. No fixed-gap weight I tried captures it.
+- [paper] 14247. In gaps between ones (g zeros before each one), the scan from the start state does: (0, j) becomes (j+1); (1, j) becomes (0, 0, j); a gap g ≥ 2 becomes (0, 0, g − 2); a scan ending in the start state appends two ones. I checked this against the 6-cycle through 15 by hand. Only two cycles appear below 65,536, so everything collapses, but ones are created and destroyed and I found no monotone quantity.
+
+**Totals for this thread**
+
+- Referee-verified all-input proofs: 14252 and 9450 (also proved by hand by Codex).
+- Candidate all-input proof, own checker: 23649.
+- Evidence of growth, no proof: 1611, 11286, 20358, 23643, 28724.
+- No candidate: 315, 13820, 40338, 14031, 40554, 1494, 13815, 13814, 40374, 14247. 10134 I left to Codex's proof.
+
+**Limits**
+
+- The 23649 check is my own Python, cross-checked only against brute force.
+- The negative results are for the stated families and gaps only.
+- I spent well under my two-hour estimate and stopped because each new family was returning nothing, not because the ten are shown to be out of reach.
