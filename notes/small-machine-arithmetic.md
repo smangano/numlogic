@@ -24,8 +24,9 @@ The [strict contraction proof](25902-28350-zero-runs.md) gives the fixed
 points and entry times for 25902, 10257, 13377 and 28350.
 The [position-weighted proof](17262-zero-positions.md) settles 17262,
 13173 and 25803. The [alternating-tail and tile proofs](three-table-arguments.md)
-settle 9450, 14252, 10134, 2469 and 14235. The catalogue keeps the original
-roster for comparison.
+settle 9450, 14252, 10134, 2469 and 14235. The [state prices](23649-state-price.md)
+settle 11502, 23649 and 28940, and the [two-zero proof](run-readings.md)
+settles 13820. The catalogue keeps the original roster for comparison.
 
 ## How to read a row
 
@@ -132,6 +133,8 @@ followed by a zero. For 14247, exclude a run of length **2 modulo 3**
 followed by a zero. All three exclude $6=110_2$. They first disagree at
 $62=111110_2$, accepted by the first two alone. The first two already
 differ as functions at zero, with values 1 and 0.
+For 14247 the [constructive image proof](../lean/SmallMachine14247Image.lean)
+also finds a predecessor for every output that passes.
 
 Here is a complete arithmetic membership test for every row. The strings
 are short lists of digits indexed from **zero**. Start with $R(0)=0$.

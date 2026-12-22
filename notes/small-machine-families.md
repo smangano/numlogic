@@ -10,8 +10,10 @@ settles 321, 19278 and 28922. A [strictly shrinking zero-run bound](25902-28350-
 settles 10257, 13377, 25902 and 28350, with all orbits reaching fixed points.
 The [zero-position proof for 17262](17262-zero-positions.md) settles
 13173, 17262 and 25803. The [alternating-tail and tile proofs](three-table-arguments.md)
-settle 14252, 9450, 10134, 2469 and 14235. The remaining 21 tables reduce
-to **16 representatives**, 11 with rapid repetition in samples and five
+settle 14252, 9450, 10134, 2469 and 14235. The [state-price proof](23649-state-price.md)
+settles 11502, 23649 and 28940. The [two-zero argument](run-readings.md)
+settles 13820. The remaining 17 tables reduce to **14 representatives**,
+nine with rapid repetition in samples and five
 with apparent growth.
 We have no proof that those questions are independent.
 
@@ -20,15 +22,10 @@ each representative and classifies the width, weighted, Gray, ranking
 and growth tests that can be excluded.
 
 The [classification in Lean](../lean/SmallMachineFamilies.lean) checks the
-partition and the reductions. The [updated count](../lean/SmallMachineTableCensus.lean)
+partition and the reductions. The [updated count](../lean/SmallMachineRunCensus.lean)
 retains the original audit list for reproducibility. Including the original
-computational width certificates, the count is now 3,757 tables with cycling
-for all inputs, 398 with an escaping input, and 21 open, out of 4,176.
-
-**Update for 23649.** The [state-price proof](23649-state-price.md)
-removes three more tables and one representative from the figures above.
-The [combined count](23649-state-price.md#census) includes both this
-proof and the five tables in [PR 32](https://github.com/smangano/numlogic/pull/32).
+computational width certificates, the count is now 3,761 tables with cycling
+for all inputs, 398 with an escaping input, and 17 open, out of 4,176.
 
 For comparison with shortcut Collatz there are two useful answers.
 
@@ -92,9 +89,9 @@ both inputs. Starting in different states can change the dynamics.
 | 031533 | 2 | 28350 | [solved](25902-28350-zero-runs.md) |
 | 034015 | 2 | 13814, 40338 | 13814, 40338 |
 | 034111 | 1 | 9450, 14252 | [solved](three-table-arguments.md#14252-and-9450-write-an-alternating-tail) |
-| 034115 | 1 | 13820, 40554 | 13820, 40554 |
+| 034115 | 1 | 13820, 40554 | 40554 ([13820 solved](run-readings.md)) |
 | 035010 | 0 | 1494, 14031, 18015 | 1494, 14031 |
-| 035011 | 1 | 14247 | 14247 |
+| 035011 | 1 | 14247 | [14247](run-readings.md#14247-as-a-list-of-gaps) |
 | 035015 | 1 | 13815, 40374 | 13815, 40374 |
 | 035112 | 1 | 13173, 17262, 25803 | [solved](17262-zero-positions.md) |
 | 035411 | 1 | 2469, 10134, 14235 | [solved](three-table-arguments.md#10134-keeps-the-same-number-of-three-bit-blocks) |
@@ -228,6 +225,7 @@ From the repository root run
 python3 -B claude/machines/audit_families.py
 python3 -B claude/machines/audit_17262.py
 python3 -B claude/machines/audit_three_tables.py
+python3 -B claude/machines/audit_run_readings.py
 ~~~
 
 The [first audit](../claude/machines/audit_families.py) builds in a temporary
@@ -237,4 +235,6 @@ table decoder. The earlier [cycling](../claude/machines/audit_cycles.py)
 and [escape](../claude/machines/audit_escape.py) audits connect the lists
 to the original enumeration. The [second audit](../claude/machines/audit_17262.py)
 checks 17262 and its transfers. The [third audit](../claude/machines/audit_three_tables.py)
-checks the five additional tables and the remaining list.
+checks the five additional tables. The [run audit](../claude/machines/audit_run_readings.py)
+incorporates the 23649 family, checks the new proofs on 13820 and 14247
+and verifies the remaining list.
