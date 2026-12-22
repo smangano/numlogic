@@ -1,6 +1,6 @@
 # M16 · Test on fresh machine families
 
-[Roadmap](../ROADMAP.md) · Requires a reviewed [M15](M15-language.md) outcome · Branch `M16`
+[Roadmap](../ROADMAP.md) · Requires review after [M15](M15-run-laws.md) and a separate decision on transfer · Branch `M16`
 
 **Demonstration.** Freeze the library, then use it on a previously unseen family whose members were never chosen or inspected by the reviewers.
 

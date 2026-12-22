@@ -6,6 +6,8 @@
 
 Orbit Evolution Lab will evolve small programs that investigate integer machines. They can propose a new way to read a word of bits, a relationship between two machines, a quantity that decreases, or a way of assembling a proof. Future generations can reuse their work. Each claim carries its own evidence.
 
+**M15 · [Discover and preserve intermediate run-length laws](milestones/M15-run-laws.md) · Design for review.** On 13820 a zero moves six places in six ticks when the surrounding runs of ones satisfy certain conditions. Can the lab infer those conditions, prove the rule for arbitrarily long runs and use it twice after a restart? Even a rule that applies to only half the intended cases will be saved for a future partner. [Proposed Wolfram view](wolfram/README.md#planned-integration).
+
 **M14 · [Four known proofs recovered](milestones/M14-regeneration.md).** Starting from six rows per machine, the lab proved eventual repetition on 14252, 9450, 23649 and 315. Three readers match the known solutions exactly. The fourth is an alternative ranking on 9450. This deterministic test measures what the lab can propose and check. [Inspect the generated readers in Wolfram](wolfram/README.md#read-the-m14-results) or run `python3 -B rediscover.py --verify examples` here.
 
 **M13 · [Discovery results](DISCOVERY.md).** All 95 slots completed. Five methods made 2,297,434 attempts on 19 unresolved machines without finding an all-input proof. Only 75 distinct weighted claims reached beyond an earlier Lean exclusion. Each has a checked counterexample. [Explore the 95 records in Wolfram](wolfram/README.md#read-the-m13-results) or [replay a slot](DISCOVERY.md#reproduce-the-checks).

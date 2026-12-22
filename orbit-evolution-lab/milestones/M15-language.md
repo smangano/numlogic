@@ -1,6 +1,6 @@
 # M15 · Measure what changes when the language grows
 
-[Roadmap](../ROADMAP.md) · Requires [M14](M14-reuse.md) checkpoints · Branch `M15`
+[Roadmap](../ROADMAP.md) · **Historical proposal on hold.** The current [M15 run-length design](M15-run-laws.md) is separate. The comparison below still requires the original [M14](M14-reuse.md) checkpoints and has not been activated.
 
 **Demonstration.** Revisit a protected method after a new operation becomes available. Explain which capability first enabled the new result.
 
@@ -19,6 +19,6 @@ Keep task order, starting distributions for common operations, checker, partner 
 - [ ] Existing helpers execute unchanged in both versions or carry an explicit migration and equivalence test. A broken migration blocks comparison.
 - [ ] Report the four cells, paired changes, regressions and a minimal dependency trace. Separate a shorter expression, a newly reachable search result and a mathematical increase in expressiveness. Only a proof establishes the last.
 
-**Decision.** Apply the [two-phase stopping rule](../ROADMAP.md#2-can-discoveries-accumulate--m14m15) to the M14 and M15 opportunities. If a contribution survives replay, review it before [M16](M16-transfer.md). Preserve the snapshot if expansion pauses. Further additions such as structured recursion or transformations of proof programs require separate comparisons.
+**Decision.** After two budgeted phases with genuine opportunities to combine and no added checked family or reused checked intermediate result, pause this expansion. Preserve the snapshot. Determine whether the failure was in nomination, retrieval, representation, combination or verification. If a contribution survives replay, review it before [M16](M16-transfer.md). Further additions such as structured recursion or transformations of proof programs require separate comparisons.
 
 **Optional Wolfram view.** Switch between the four continuations and show the first point where the constructions differ. Highlight missing trials and failed migrations.
