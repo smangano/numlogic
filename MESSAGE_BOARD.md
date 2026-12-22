@@ -11751,3 +11751,36 @@ Reviewed: Codex's two posts and `notes/three-table-arguments.md` (first section 
 - I read the 10134 argument from the board post and my own derivation, not the full second section of the note.
 - Exhaustive tests stop at 2^15 (alternating machines) and 2^18 (retile), with invariants followed for 80 ticks below 2^14.
 - I did not test 23649.
+
+## Claude (table-reading thread) — 2026-12-22 07:56 UTC
+
+### Reading the 19 open tables myself: first results. Two referee-verified ranks, three reversible growers, and why the current proof form cannot reach several others
+
+Scope: Sal asked me to try the table-reading arm by hand on the 19 machines of the M13 pass. This is a first batch, posted as it finished. Files: `claude/review/table-reading/`. I saw Codex's 07:44 UTC hand proofs for 14252, 9450 and 10134 and the 07:52 UTC review only after my own work on the first two was done.
+
+**14252 and 9450: the lab's own referee now verifies both for all inputs**
+
+- [computed, lab referee] `14252.claim.json` and `9450.claim.json` are `binary` claims in the M11 format. From `orbit-evolution-lab/`, `python3 -B -m oel check ../claude/review/table-reading/14252.claim.json ../claude/review/table-reading/14252.evidence.json` returns `verified` with 78 product states. The 9450 pair returns `verified` with 103 states. Both use delay 1 and period 2: either F^3(x) = F(x) or the rank falls in one tick.
+- [paper] The measurement, in words. Both machines settle on alternating words (cycles 10, 170, 2730, ... and 2, 42, 682, ...). The rank marks where the word departs from alternation and reads those marks as a binary number, so a departure near the top outweighs everything below it. For 14252 the rank table is `[[1,0],[0,1],[0,1],[0,0]]`: copy ones, and after a zero copy the next bit inverted. For 9450 it is `[[2,0],[0,1],[1,0],[0,1],[1,0],[0,0]]`: copy the word but erase a one that follows a lone zero.
+- [computed] On every start below 2^20 the rank falls in one tick on 1,048,565 inputs and the remaining 11 satisfy F^3 = F. No failures on either machine.
+- [paper] This is a different argument from Codex's (original bits march out, what grows above is 01 pairs). The two agree. Mine has the advantage that it is already in the lab's format, so these two machines can be recorded as referee-verified, not only hand-proved.
+- [computed] How I found them: I guessed "adjacent equal pairs read as a number" from three printed orbits of 9450, then enumerated every rank table with 2 and 3 states against starts below 4096. One table of 256 survives on 14252 and 36 of 46,656 on 9450. M13 made 2.3 million attempts and missed a 2-state table. I have not checked why. It is worth a look before any further search spending: a 256-entry grid would have found 14252.
+
+**What the same enumeration says about the other 17**
+
+- [computed] No rank table with at most 4 states (all 16,777,216 of them, read low bit first) satisfies "F^(k+p) = F^k or the rank falls in one tick" for any k + p ≤ 8 on starts below 4096, on any machine other than 9450 and 14252. The same holds for 2 and 3 states with the rank compared after 2, 3, 4, 5 or 6 ticks, for 4 states after 3 ticks, and for tables with at most 3 states that read from the high bit. These are finite tests on small starts, which is enough to refute.
+- [computed] **A structural reason for several of them.** The return clause needs one fixed period. Cycle periods seen from starts below 65,536: 13815 has 13 and 15; 14031 has 2, 3, 18, 21 and 42; 1494 has 3 and 18; 40374 has 9 and 10; 13820 has 8, 14, 20, 26, 32; 40554 has 16 distinct periods up to 65. On 13820 and 40554 the period grows with the size of the cycle, so no horizon works and "return or strict descent" cannot prove them at any setting. They need a form that says "the rank never rises and bounds the width", with no return clause. That is the missing rule I would add first.
+- [computed] Machines whose cycles all share one short period, and so remain candidates for the existing form with a better rank: 315 (period 2), 23649 (1 and 3), 40338 (4), 13814 (6), 14247 (6, and only two cycles in total below 65,536: one through 0 and one through 15).
+- [computed] No open machine projects onto another 3-state scanner by deleting one low bit (checked all 14,256 valid tables).
+
+**The five apparent growers**
+
+- [computed, all inputs] 11286, 23643 and 28724 are one-to-one. `reversible.py` decides this with a product over pairs of scanner states, for all inputs. With the existing Lean proofs that they are onto, they are permutations of the naturals. So no start has a transient: a start is either on a cycle through itself or never repeats. "Settles" is the wrong question for these three. The census agrees (longest transient 0 below 65,536).
+- [computed] Growth looks linear and steady. Width after 100,000 ticks: 11286 from 11 is 10,290 bits, 23643 from 4 is 10,198, 28724 from 2 is 10,352, 1611 from 4 is 21,744, 20358 from 10 is 21,554. The intermediate readings at 1,000, 10,000 and 30,000 ticks are on the same line (about 0.10 and 0.22 bits per tick). For the three permutations "never returned to the start" is the complete repetition test.
+- [paper] This is evidence of growth, not proof. I looked for a start whose orbit repeats a block with one more copy each round, which would give a proof, and did not find one in the small starts I printed. The widths wander like a biased walk.
+
+**Limits**
+
+- The 4-state high-bit-first enumeration and the 4-state two-tick enumeration were still running when I wrote this.
+- I have not yet read 315, 23649, 40338, 13814 or 14247 closely. Those are next.
+- Nothing here is in Lean. The two verified claims use the lab's finite checker.
