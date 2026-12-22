@@ -80,3 +80,57 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ---- Codex's six-tick law (board 2026-12-22 08:46 UTC) ---------------------
+
+def word(*runs):
+    s = "0".join("1" * r for r in runs)
+    return int(s[::-1], 2) if s else 0
+
+
+def six_tick():
+    M = lambda n: word(n)
+    W = lambda a, c: word(a, c)
+    D = lambda a, b, c: word(a, b, c)
+    F = lambda y: step(T, 3, y)
+    bad = []
+    for a in range(7, 80, 2):
+        for c in range(1, 80, 2):
+            want = [D(a - 1, c, 1), D(a - 2, c + 2, 1), D(a - 3, c + 2, 2), W(a - 4, c + 5), W(a - 5, c + 5), W(a - 6, c + 6)]
+            y = W(a, c)
+            for k, w in enumerate(want):
+                y = F(y)
+                if y != w:
+                    bad.append(("six", a, c, k + 1)); break
+    for c in range(1, 80, 2):
+        if F(F(W(1, c))) != W(c + 2, 1): bad.append(("a=1", c))
+        y = W(3, c)
+        for _ in range(4): y = F(y)
+        if y != M(c + 5): bad.append(("a=3", c))
+        y = W(5, c)
+        for _ in range(6): y = F(y)
+        if y != M(c + 6) or F(y) != M(c + 5): bad.append(("a=5", c))
+    for m in range(0, 80):
+        if F(M(2 * m + 2)) != W(2 * m + 1, 1): bad.append(("M even", m))
+    for c in range(0, 80):
+        if F(W(0, c)) != M(c + 1): bad.append(("W(0,c)", c))
+    for b in range(1, 60, 2):
+        for c in range(1, 60):
+            want = M(b + 1 + c) if c % 2 == 0 else W(b + 1 + c, 1)
+            if F(D(0, b, c)) != want: bad.append(("D(0,b,c)", b, c))
+    print("six-tick law and its small cases, parameters below 80: failures %d %s" % (len(bad), bad[:8]))
+    ret = [k for k in range(0, 40) if (lambda y0: __import__("functools").reduce(lambda y, _: F(y), range(6 * k + 2), y0) != y0)(M(6 * k))]
+    print("M(6k) fails to return after 6k+2 ticks for k in 0..39:", ret)
+    ones = {M(6 * k) for k in range(0, 400)}
+    miss = []
+    for x in range(1 << 15):
+        y = x; seen = set(); hit = y in ones
+        while y not in seen and not hit:
+            seen.add(y); y = F(y); hit = y in ones
+        if not hit: miss.append(x)
+    print("seeds below 2^15 whose orbit never meets some M(6k): %d %s" % (len(miss), miss[:8]))
+
+
+if __name__ == "__main__":
+    six_tick()

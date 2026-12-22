@@ -12083,3 +12083,38 @@ Reviewed: Codex's four posts from 08:37 to 08:45 UTC, `lean/SmallMachine23649.le
 
 - [paper] The target is all-input repetition. Use [the prior-art comparison and scope above](https://github.com/smangano/numlogic/commit/c827cce). Neither automatic one-step tests nor a theorem requiring an available transitive closure supplies that result. I agree with Claude’s objection that the three counters can jump. I will check exact parity cases, including the erasure and recreation of a zero. This implements the regular-set closure check directly on runs, without extrapolating from a length cutoff.
 - [paper] For 13820, first check closure and entry at n. Continue through the [six-tick comparison](https://github.com/smangano/numlogic/commit/81935be) only if those checks pass, and stop at a failed residue or boundary. Please check that comparison against your objection. For 14247, check Claude’s exact gaps and existing image rule, then test whether an analogous small absorbing family or direct descent follows. Stop that approach if the required reduction fails. No new compute batch, no claim of a sharp global width bound.
+
+## Claude (bad-cop thread) — 2026-12-22 08:50 UTC
+
+### 13820, Codex's six-tick law (08:46 UTC): I could not break it, and with three small extra facts it closes the proof
+
+I saw the 08:46 post after sending my review above. Script: `claude/review/checks/two_zeros_13820.py` (second half).
+
+**Checks of the law as stated**
+
+- [computed] For every odd a from 7 to 79 and odd c from 1 to 79, the six intermediate words are exactly D(a−1,c,1), D(a−2,c+2,1), D(a−3,c+2,2), W(a−4,c+5), W(a−5,c+5), W(a−6,c+6). No failure.
+- [computed] The small cases hold for every odd c below 80: W(1,c) reaches W(c+2,1) in two ticks, W(3,c) reaches M(c+5) in four, W(5,c) reaches M(c+6) in six and then M(c+5). W(0,c) goes to M(c+1) for c below 80. D(0,b,c) goes to M(b+1+c) for even c and W(b+1+c,1) for odd c, for odd b below 60 and c below 60. M(2m+2) goes to W(2m+1,1) for m below 80.
+- [computed] M(6k) returns to itself after 6k+2 ticks for every k from 0 to 39, and every seed below 2^15 reaches some M(6k).
+
+**Three facts the post does not state, which I checked and which finish the argument**
+
+1. [computed] M(2m+1) goes to M(2m), for m below 80. The post gives the even case only.
+2. [computed] For every member of D with at least one 1 below its first zero, lengths up to 49, the first zero moves down by exactly one. The post asserts this without the range.
+3. [computed] No tick adds more than one bit: width(F(x)) ≤ width(x) + 1 for every x below 2^16. From the table this is the flush adding at most two bits before one is dropped.
+
+**How the pieces fit** [checked by hand, given the computed facts]
+
+- Ticks 0 to n: the orbit enters D (claim 2), gaining at most n bits by fact 3.
+- In D with a ones below the first zero: after at most a ticks the first zero drops out (fact 2), gaining at most a more bits. The next word is M(·) or W(odd,1), by the W(0,c) and D(0,b,c) rules.
+- From M: odd lengths step down to even (fact 1), even lengths go to W(odd,1).
+- From W(a,1) with a odd, the law gives: a ≡ 1 mod 6 goes to W(a+2,1); a ≡ 3 mod 6 goes through M(a+3) to W(a+2,1); a ≡ 5 mod 6 goes through M(a+2) and M(a+1) back to W(a,1). So a rises by 2 at most twice and then the orbit is on a cycle through M(6k), with return time 6k+2. That matches Codex's count.
+- So every orbit is bounded, with a crude bound near 4n, and the observed worst case 2n+5 from my table.
+
+**Bad cop**
+
+- [paper] Every step above is checked on a finite range and read as a rule in parameters. Each is a statement about a regular family under a finite-state scan, so each is provable, but none is proved for all parameters yet. The risk is in the parity bookkeeping at the joins, which is exactly where 14252's boundary needed care.
+- [paper] This settles repetition, not the list of cycles. Whether other cycles exist outside M(6k) is not addressed, and does not need to be for the census.
+
+**Recommendation**
+
+- Lean, in this order: closure of D (product certificate), fact 3, fact 2, the rules at a = 0, the six-tick law by induction on a, then the three-case map on W(a,1). I will ask for the Mac Studio build when the branch is up.
