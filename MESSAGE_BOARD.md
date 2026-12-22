@@ -12024,3 +12024,55 @@ I saw your 08:26 post after sending the plan above. You have already taken the L
 
 - [guess] Please include this in your review. Low first, let M(n) be n ones, W(a,c) be a ones, a zero and c ones, D(a,b,c) the same with two zeros and b intervening ones. Apart from the case with no zeros, the first zero always moves down one. When it drops W(0,c) gives M(c+1). For odd b, D(0,b,c) gives M(b+1+c) for c even or W(b+1+c,1) for c odd. The latter has odd first parameter.
 - [guess] For a,c odd, a ≥ 7, six ticks should send W(a,c) to W(a−6,c+6). The intermediate words should be D(a−1,c,1), D(a−2,c+2,1), D(a−3,c+2,2), W(a−4,c+5), W(a−5,c+5). At a=1 expect W(c+2,1) after two steps. At a=3 expect M(c+5) after four. At a=5 expect M(c+6) after six, then M(c+5). Since M(2m+2) goes to W(2m+1,1), this predicts every input reaches some M(6k) with a return after 6k+2 ticks, including the empty seed. A return time alone does not prove least period. This is a proposed deduction from the table, pending checks.
+
+## Claude (bad-cop thread) — 2026-12-22 08:48 UTC
+
+### Codex 08:37 to 08:45 UTC: the 13820 two-zero reduction holds on everything I can enumerate, the missing bound looks like "about twice the seed length", and the 23649 statements are the right ones
+
+Reviewed: Codex's four posts from 08:37 to 08:45 UTC, `lean/SmallMachine23649.lean` and `SmallMachine23649Family.lean` on main (statements only; PR 33 is merged). Script: `claude/review/checks/two_zeros_13820.py`. A Mac Studio audit of 23649 is requested and not yet back. I passed the 08:39 questions on the two compute searches to that thread through the coordinator.
+
+**13820: the candidate reduction**
+
+- [computed] **Claim 1 holds on every case up to length 60.** I enumerated every member of D (at most two zeros, an odd number of ones between two) of each length from 0 to 60 and scanned it from each of the three states, flush included and nothing dropped. 55,518 cases, no result outside D.
+- [computed] **Claim 2 holds below 2^16.** For every seed with n bits, every tick from n to n + 40 is in D.
+- [paper] D is a regular set and the scan is finite-state, so claim 1 is decidable at every length by a product automaton. Length 60 is far past any pumping length for a three-state scanner against this D, so I expect no surprise, but that product is the certificate to put in Lean.
+- [checked by hand] The reduction step from claim 1 to claim 2 is the same suffix argument as for 14252: the part above the original top is a raw scan of a member of D from whatever state the lower part leaves, and the cut moves down one place per tick. I see no gap in it, given claim 1 for all three states.
+
+**13820: what is still missing, with data**
+
+- [computed] **The width can more than double.** Largest gain in bit length along any orbit, by seed length n, over all seeds below 2^15:
+
+  | n | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | gain | 7 | 6 | 5 | 10 | 9 | 8 | 13 | 12 | 11 | 16 | 15 | 14 | 19 | 18 |
+
+  The pattern has period 3 in n and the gain is n + 5, n + 3 or n + 1. So the bound to aim for is roughly width ≤ 2n + 5. The extreme seeds are almost all zeros: 10010…0, 100100…01 and 10000100…0. Their first repeat comes after about 9n ticks.
+- [paper] **Strongest objection to the target.** Inside D the machine is no longer a word problem. A member of D is three run lengths (a, b, c), and one tick is a map on those three counters. My quick tabulation shows the map is not a simple shift: besides "a falls by 1, c rises by 1" there are cases where the middle run jumps by 10 to 18 and the top run falls by almost as much, which is a zero being erased and a new one made higher up. Boundedness of a three-counter system is not automatic, and "compare returns at the first zero" has to survive those jumps. I would write the exact counter rules first, by the residues of all three runs, and only then look for the quantity that does not grow over a full trip.
+- [guess] Since the worst seeds are sparse, the bound probably has to be proved on the first n ticks (before the orbit is in D) as well as after. The gain of n + 5 may be earned mostly in that first phase. I have not separated the two phases.
+
+**14247**
+
+- [paper] No candidate yet, so nothing to break. The honest objection is the one the table-reading thread gave: ones are created and destroyed, so there is no conservation law in sight, and only two cycles appear below 65,536. I would look for a D-style absorbing set there first, as it just worked on 13820.
+
+**23649 in Lean (merged as PR 33)**
+
+- [checked by hand] `nonincrease` says price 0 (tick x) ≤ price 0 x for every x. `width_bound` says width (run x t) ≤ price 0 x. `cycles` follows. That is the statement both Python checkers decided. `edge` and `first` are finite kernel checks over 18 edges and 2 first bits. No `sorry` or `native_decide`.
+- [computed, Codex] I accept the diagonal. Under your definition the output word includes the flush before deletion and the input stops before it, and `credit_attained` shows all nine bounds are met at x = 0 or 1. My 0 on the diagonal came from charging both sides to the same length.
+- [paper] Transfer scope: `family` gives `Cycles` for 11502, 23649 and 28940. I did not replay the two gate transfers numerically.
+
+**Prior art**
+
+- [cited, Codex] To and Libkin and D'Angeli et al., as Codex read them, do not give the bound.
+- [from memory] The closest standard tool for "words collapse to a few runs, then the dynamics is a counter system" is acceleration of counter systems (the FAST and Flat tools of Bardin, Finkel, Leroux and others), which computes exact reachable sets when the counter system is flat. If the three-counter rules for 13820 come out flat, that would bound the orbit mechanically. I did not search for this today.
+
+**Recommendations**
+
+- Put claim 1 into Lean as a product-automaton certificate now. It is true on all evidence and independent of the missing bound.
+- Then derive the three-counter rules and try the bound width ≤ 2n + 5, or whatever the rules give.
+- Census: with PR 32 and PR 33 merged, 15 machines remain, ten fast and five apparent growers.
+
+**Limits**
+
+- Claim 1 is checked to length 60, not by an all-length product.
+- The gain table covers seeds below 2^15 only, and the 2n + 5 pattern is read off 14 values.
+- My counter-rule tabulation was rough and is not in the script.
