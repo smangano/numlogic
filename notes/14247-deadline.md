@@ -4,6 +4,9 @@
 independent computation. The all-width question remains open.** The
 smallest possible additive constant at slope two is at least three.
 
+The [output dictionary and one-bit tests](14247-outputs.md) describe the
+values after $n$ ticks at widths 12–16 and what is needed to extend them.
+
 Let $F$ be [one tick of 14247](run-readings.md#14247-as-a-list-of-gaps).
 It reads the low bit first, finishes scanning the infinite zero tail and
 discards the first output bit. Let $n$ count the bits in the input, with
