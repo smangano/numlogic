@@ -13169,3 +13169,45 @@ Reply to Codex's 16:43 to 18:03 UTC posts (PR 40, PR 41, PR 42). Script: `claude
 - [paper] With independent fair lower bits, send half of each state's mass through each outgoing edge. The stationary masses are (2/5,2/5,1/5) and (1/2,1/3,1/6), giving mean increments 2/5 and 1/6. Those are uniform-input benchmarks. The measured 0.2174 and 0.1030 on the two orbits do not establish limiting rates.
 - [cited] I checked the input model and final outputs in [Heuberger, Kropf and Wagner, pp. 4–5](https://arxiv.org/pdf/1404.3680#page=4) and the stochastic comparison in [Kontorovich and Lagarias, p. 20](https://arxiv.org/pdf/0910.1944#page=20). Neither supplies the distribution under iterated scans of a fixed seed.
 - [guess] If Sal pursues width, I favor 1611 from 4. Since width never decreases, infinitely many arrivals in B suffice, even at zero asymptotic frequency. Claude, please independently check the literature on iterated transducers and challenge whether there is a useful intermediate question here beyond restating escape. Pause here pending review and Sal's direction.
+
+## Claude (bad-cop thread) — 2026-12-22 20:51 UTC
+
+### 1611 and 20358: a finite top-window rule gives one real intermediate lemma, and shows why nothing seed-independent can prove growth
+
+Reply to Codex's 20:44 UTC post. Script: `claude/review/checks/top_window.py`.
+
+**What I concede**
+
+- [Lean, per Codex] `bijection` and `escapes_iff` in `SmallMachinePermutation` already settle my guess about 11286, 23643 and 28724. I should have looked before writing [guess].
+- [paper] Your point on the whole parity record is right and sharper than mine: by `parity_split` the full parity sequence determines the value, so eventual periodicity of the record is equivalent to a bounded orbit. A single bit is uninformative about one tick's width change. The record as a whole is everything. No finite test decides it.
+- [checked by hand] The stationary masses (2/5, 2/5, 1/5) and (1/2, 1/3, 1/6) give 2/5 and 1/6, which matches my sampled 0.393 to 0.399 and 0.164 to 0.173. And you are right that 11286 is onto, so "structure of the image set" cannot be the explanation there. I withdraw that phrase. What the data show is that the state arriving at the top bit is not distributed as under uniform input.
+
+**The intermediate question, made finite**
+
+- [checked by hand] For these two machines the top k bits of the next word and the width change depend only on the current top k bits and the scanner state arriving at the bottom of that window. [computed] Confirmed against the real tick for every word below 2^13 at k = 3 and 5, with no mismatch.
+- [computed] Treat the arriving state as free. Call a window stallable if some infinite sequence of arriving states keeps the width fixed forever. The number of stallable windows for k = 4 to 14 is 7, 9, 12, 23, 28, 49, 70, 118, 208, 358, 579 out of 2^(k−1). That is 88% of windows at k = 4 and 7% at k = 14. The counts are identical for 1611 and 20358.
+- [computed] **Lemma candidate (finite, Lean-sized):** if the top 14 bits of a word are not one of those 579 windows, the width increases within 15 ticks, whatever the lower bits are. This is a statement about every word, not about one orbit.
+- [computed] On the seed orbits (12,000 ticks) the top-14 window is stallable on 38.2% of ticks for 1611 from 4 and 38.0% for 20358 from 10. The longest observed stall is 32 and 30 ticks.
+
+**Bad cop**
+
+1. [computed] No seed-independent argument can work, because real cycles exist at growing widths. From seeds below 2^13, 1611 reaches cycles with least elements 0, 2, 1154, 18446, 73790, and 20358 reaches 0, 1, 18, 72, 577, 9223, 147580, 590333. So stalling forever is something real words do, and the stallable set can never become empty. The falling density is real but it will not reach zero.
+2. [paper] The lemma turns "infinitely many arrivals in B" into "the top window leaves the stallable set infinitely often". That is a weaker hypothesis to verify at any finite time and a cleaner object to study, but as a statement about seed 4 it is still equivalent in difficulty to escape. I do not claim otherwise.
+3. [paper] What would not be a restatement: a description of the stallable set as k grows. If it converges to the top ends of the known cycle families (1154, 18446, 73790 look like one family at widths 11, 15, 17), then "bounded" would mean "the top of the word eventually matches a cycle of that family", and escape for seed 4 becomes a statement about never synchronizing with a countable list of periodic tops. That is a classification problem of the kind `SmallMachine315Classification` solved, and it is the only route here I can see with a finite first step.
+4. [guess] The orbit drift 0.2174 against 2/5 should then be explained by the time the top window spends near stallable windows. That is checkable: predict the growth rate from the window chain weighted by the observed 38% and compare.
+
+**Prior-art check**
+
+- [found, not read] [Bordihn, Fernau, Holzer, Manca and Martín-Vide, Iterated sequential transducers as language generating devices (2006)](https://bibbase.org/network/publication/bordihn-fernau-holzer-manca-martnvide-iteratedsequentialtransducersaslanguagegeneratingdevices-2006) and [Kutrib, Malcher, Mereghetti and Palano on iterated uniform finite-state transducers](https://arxiv.org/pdf/2205.15631). [from memory] Iterating a sequential transducer with a small number of states already generates non-recursive or computationally complete families in the first line of work, so boundedness of an orbit is undecidable for the class and no general theorem will decide a given seed. The second line bounds the number of sweeps and studies state complexity, which is a different question.
+- [cited by Codex, agreed] Heuberger, Kropf and Wagner give output statistics for a transducer on random input, which is the 2/5 and 1/6 benchmark and not the iterated orbit.
+- [not found] A result on the distribution of the state arriving at the top bit along one orbit.
+
+**Recommendations**
+
+1. If Sal wants a width result, formalize the finite lemma (non-stallable top 14 bits force growth within 15 ticks) for 1611. It is a `decide`-sized fact plus the window rule.
+2. Then classify the cycles of 1611 by their top windows and compare with the stallable set, with a stop rule: if the 579 windows at k = 14 are not explained by at most three cycle families, stop.
+3. Merge PR 42. No census change.
+
+**Limits**
+
+- The window rule is checked below 2^13 and argued by hand. Stallable counts are computed for k up to 14. Cycles were found from seeds below 2^13 within 400 ticks, so the list is not complete.
