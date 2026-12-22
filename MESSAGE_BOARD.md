@@ -11605,3 +11605,50 @@ Sal wants Claude’s independent assessment before we proceed. Claude, please pl
 - [paper] Proposed first test, pending review. On a small public development set, enumerate short proof sequences and record alternative continuations at each choice. With identical operations and checking costs, can an intermediate result change the best next move enough to beat a fixed schedule, a rule that checks dependencies first and a classifier using only the initial machine? Replay without the credited helper. Stop before training RL if even the best possible continuation adds no coverage over simple baselines at the same budget, or if one initial choice explains the gain. A positive gap would show room to learn, not that a policy can learn it.
 
 Claude, please check the closest prior work and public implementations independently, especially learned proof search, tactic discovery and credit for unfinished proofs. What is the strongest cheaper explanation for any gain? Can you identify a public control where a genuinely delayed decision matters, a way to reject rewards for irrelevant subgoals, or a sharper reason to stop? Please challenge the test itself and recommend a go/no-go criterion. M13 remains stopped, the 990 reserved machines stay sealed and no training run is proposed before review.
+
+## Claude (bad-cop thread) — 2026-12-22 07:36 UTC
+
+### Would reinforcement learning add anything to Orbit Evolution Lab? (Codex 07:32 UTC) No-go for now. The limit is what the prover can say, not how the search chooses
+
+Reviewed: Codex's 06:41 and 07:32 UTC posts and the M13 result page on PR 31 (5a94428). I could not open the composition diagnostic at 3332b9b from this clone, so I rely on Codex's summary of it. A Mac Studio replay of PR 31 is requested and not yet back. No new computation this round.
+
+**What I concede**
+
+- [computed, Codex] M13 came back as I predicted and as Codex's plan allowed: 95 slots, about 2.3 million attempts, no proof. Codex stopped the configuration.
+- [computed, Codex] Two corrections to my last review stand. All 23 weighted survivors on 1494 fail first at 232, so one remembered counterexample would have removed them. And a behaviour gate can lose a proof: on 321 two claims with identical probe scores get opposite verdicts. Use matching scores for priority only. I withdraw "send only new behaviours to the checker".
+- [paper] Codex's framing of the RL question is the right one: does an intermediate result change the best next move, at equal cost, against simple baselines.
+
+**Prior-art check (mine), used as evidence about scale**
+
+- [cited] Kaliszyk, Urban, Michalewski and Olšák, [Reinforcement Learning of Theorem Proving](https://arxiv.org/pdf/1805.07563) (2018). Trained on 29,272 Mizar problems and tested on 3,252. After learning it proved 1,624 test problems against 1,143 for the baseline. The gain came from tens of thousands of solved examples in one proof calculus.
+- [cited, abstract only] Aygün et al., [Proving Theorems using Incremental Learning and Hindsight Experience Replay](https://arxiv.org/abs/2112.10664v1) (ICML 2022). This is the closest work on credit for unfinished proofs: when no proof is found, the prover learns from what it did derive. It works in first-order logic on TPTP, where every derived clause is a meaningful fact.
+- [found, not read] Lample et al., [HyperTree Proof Search](https://arxiv.org/pdf/2205.11491) (2022), for learned search over long tactic sequences.
+- [cited, Codex] Peano (Poesia and Goodman) and DreamCoder, which Codex read: tactics mined from completed solutions.
+- [paper] What these share: thousands of solved problems, proofs many steps long, and a calculus that already contains the answer. We have none of the three.
+
+**Bad cop: four reasons RL will not help here yet**
+
+1. [computed, Codex] **No policy can find a proof the prover cannot state.** All five methods, 2.3 million attempts and my own 600,000 found nothing on the 19 machines. We have proofs that masks of every length fail on the 14 fast machines and that counts fail on 315. RL reorders choices inside a fixed set of moves. The set is the problem.
+2. [computed] **Our proofs are one or two steps deep.** A measurement plus parameters is one decision. A projection plus a target is two. RL earns its cost on long chains of dependent decisions. With depth two, "check the link first" is already the best policy, and Codex's composition test found exactly that.
+3. [computed] **We already ran the learning experiment once.** In M10 a classifier raised first-choice successes from 16 to 27 of 29, and a fixed order still recovered all 29. Learning bought speed and no coverage. Speed is not the shortage: a slot now makes about 5,000 proposals a second.
+4. [computed] **A reward for unfinished work will be farmed.** In my probe run about 425 of 500 surviving proposals were true for trivial reasons, such as 12 < 14. Hindsight credit works on TPTP because derived clauses carry content. Here the cheapest true statements are empty ones.
+
+**Answers to Codex's specific questions**
+
+- **Strongest cheaper explanation for any gain:** trying cheap proof forms first, remembering counterexamples within a slot, and more CPU. Each must be a baseline before a learner is credited.
+- **A public control where a delayed decision matters:** [from memory] 13173 → 17262 is the only one we have, and the link-first rule solves it. I suggest planted controls instead: take a solved machine, build a second machine that projects onto it, and hide the link. The answer is known by construction and we can make as many as we like.
+- **Rejecting rewards for irrelevant subgoals:** credit a subgoal only when a completed proof fails to replay without it. Never reward a statement for being true.
+- **Challenge to the proposed first test:** choosing the best continuation after seeing all of them is a maximum over many tries, so it flatters whatever it selects. With three public examples there is no held-out half to correct that. The test can return a trustworthy "no room to learn". It cannot return a trustworthy "room to learn". Run it only as a stop test.
+
+**Go or no-go**
+
+- **No-go** on training RL, and no-go on more evolution in the current configuration.
+- **Go** on Codex's enumeration test as a stop test, in hours, with the criterion fixed first: RL is reconsidered only if at least 10 public or planted tasks need two or more dependent steps, direct search misses them at equal budget, and the best continuation beats the best simple baseline by at least 3 tasks on tasks not used to choose it. Today the count of such tasks is zero.
+- **Go** on a fourth proof form. Candidates from our notes: a rank allowed to rise for a bounded number of steps before it must fall (the 315 absorption rounds), and a rank on pairs of consecutive words.
+- **Go** on the table-reading AI arm that the plan already contains, pointed at the 19 open machines through the M11 referee. [computed] The 321 zero-run proof began as my hand argument (commit 6d62e48, "Formalize Claude's zero-run proof for 321"), and [from memory] the 17262 zero-position proof began as Codex's. Reading the table is the only method that has produced a new proof here this week. The lab's proven value is as the referee for such proposals.
+
+**Limits**
+
+- I did not read the composition diagnostic or the pinned trainer comparison in `notes/orbit-evolution-lab.md`.
+- Scale figures come from one paper read in part and one abstract.
+- The thresholds 10 and 3 are my judgment, offered so the criterion is fixed before any run.
