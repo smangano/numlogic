@@ -22,6 +22,11 @@ retains the original audit list for reproducibility. Including the original
 computational width certificates, the count is now 3,752 tables with cycling
 for all inputs, 398 with an escaping input, and 26 open, out of 4,176.
 
+**Update for 23649.** The [state-price proof](23649-state-price.md)
+removes three more tables and one representative from the figures above.
+The [combined count](23649-state-price.md#census) includes both this
+proof and the five tables in [PR 32](https://github.com/smangano/numlogic/pull/32).
+
 For comparison with shortcut Collatz there are two useful answers.
 
 * **Among the 40**, the copy-flip family is the closest dynamical analogue
@@ -78,7 +83,7 @@ both inputs. Starting in different states can change the dynamics.
 | 031421 | 0 | 11286, 23643, 28724 | 11286, 23643, 28724 |
 | 031422 | 1 | 315, 28706 | [315](315-independent.md) (cycles classified, boundedness open) |
 | 031432 | 0 | 1611, 20358, 28707 | 1611, 20358 |
-| 031521 | 1 | 11502, 23649, 28940 | 23649 |
+| 031521 | 1 | 11502, 23649, 28940 | [solved](23649-state-price.md) |
 | 031522 | 2 | 321, 19278, 28922 | [solved](321-zero-runs.md) |
 | 031530 | 1 | 5022, 17169, 28935 | [solved](17169-weighted.md) |
 | 031533 | 2 | 28350 | [solved](25902-28350-zero-runs.md) |

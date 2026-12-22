@@ -239,6 +239,8 @@ For the [exact cycle list and time bound](../notes/17169-cycles.md), run
 `python3 -B claude/machines/audit_17169_cycles.py`. This rebuilds the entire
 proof, including the 9,890-row certificate, and rejects any dependency
 outside `propext`, `Classical.choice` and `Quot.sound`.
+For [Claude's state prices on 23649](../notes/23649-state-price.md) and
+the transfers to 11502 and 28940, run `python3 -B claude/machines/audit_23649.py`.
 For the [315 classification, absorption and ranking proofs](../notes/315-independent.md#reproduction-and-limits),
 run `python3 -B experiments/SmallMachine315Audit.py` to build from source,
 replay the modules with `leanchecker` and audit the public theorems.
@@ -256,6 +258,8 @@ four tables.
 | [SmallMachineWidthAudit.lean](SmallMachineWidthAudit.lean) | Proves sufficiency of the width inequality, reduces the grid to two tests, excludes both on all 24 and formalizes the arbitrary-floor obstruction through tick 31 for 1494. |
 | [SmallMachineWeightAudit.lean](SmallMachineWeightAudit.lean) | Uses lists of actual transitions to rule out positive window prices with signed endpoint corrections. |
 | [SmallMachineCostWindow.lean](SmallMachineCostWindow.lean) | Interprets a sixteen-entry scan cost with a positive initial register as a four-bit window score. |
+| [SmallMachine23649.lean](SmallMachine23649.lean) | Uses nine pairs of states to prove the price never rises and bounds every iterate of 23649. |
+| [SmallMachine23649Family.lean](SmallMachine23649Family.lean) | Transfers eventual repetition to 11502 and 28940 and identifies the three affected tables. |
 | [SmallMachine315Arithmetic.lean](SmallMachine315Arithmetic.lean) | Derives the recurrence from the scanner and proves the rule for deleting a nonzero digit. |
 | [SmallMachine315Digits.lean](SmallMachine315Digits.lean) | Proves the lengths, parities and digit extensions of both cycle words. |
 | [SmallMachine315Rank.lean](SmallMachine315Rank.lean) | Checks all 2,048 transitions for the ten-bit rank and extends the inequalities to every input. |
@@ -318,6 +322,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineCreditCases SmallMachineColumn SmallMachineCycling SmallMachineWindows \
     SmallMachinePermutation SmallMachineWideCycles \
     SmallMachineGrayRule SmallMachineGray SmallMachineFactors SmallMachineFamilies \
+    SmallMachine23649 SmallMachine23649Family \
     SmallMachine315Arithmetic SmallMachine315Digits SmallMachine315Rank SmallMachine315Projection SmallMachine315Classification \
     SmallMachine315Words SmallMachine315Frames SmallMachine315Absorption \
     SmallMachine315Cuts SmallMachine315Memory SmallMachine315Obstruction \
