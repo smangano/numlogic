@@ -241,6 +241,8 @@ proof, including the 9,890-row certificate, and rejects any dependency
 outside `propext`, `Classical.choice` and `Quot.sound`.
 For [Claude's state prices on 23649](../notes/23649-state-price.md) and
 the transfers to 11502 and 28940, run `python3 -B claude/machines/audit_23649.py`.
+For [the two-zero proof and the gap rewrite](../notes/run-readings.md),
+run `python3 -B claude/machines/audit_run_readings.py`.
 For the [315 classification, absorption and ranking proofs](../notes/315-independent.md#reproduction-and-limits),
 run `python3 -B experiments/SmallMachine315Audit.py` to build from source,
 replay the modules with `leanchecker` and audit the public theorems.
@@ -294,6 +296,15 @@ the encoding on 1,024 inputs.
 | [SmallMachineAlternatingTail.lean](SmallMachineAlternatingTail.lean) | On 14252 and 9450, proves that an $n$-bit input has an alternating tail covering the whole word by tick $n$ and repeats at ticks $n+1$ and $n+3$. |
 | [SmallMachine10134.lean](SmallMachine10134.lean) | Checks the tile transitions against the raw scan, proves conservation of triples and a bound on gaps, and derives eventual repetition. |
 | [SmallMachineTableCensus.lean](SmallMachineTableCensus.lean) | Transfers the bound to 2469 and 14235, proves repetition on all five tables and checks the 21 remaining tables and 16 representatives. |
+| [SmallMachine13820.lean](SmallMachine13820.lean) | Copies runs of ones and computes zero replacement and flush. |
+| [SmallMachine13820Sparse.lean](SmallMachine13820Sparse.lean) | Proves closure in all three states and at most two zeros after the original width in ticks. |
+| [SmallMachine13820Runs.lean](SmallMachine13820Runs.lean) | Gives exact counter transitions, including erasing and creating a zero. |
+| [SmallMachine13820Boundary.lean](SmallMachine13820Boundary.lean) | Follows the first zero and bounds the increase in width per tick. |
+| [SmallMachine13820Six.lean](SmallMachine13820Six.lean) | Proves the six-step translation, its exits and the return of a block of $6k$ ones. |
+| [SmallMachine13820Cycles.lean](SmallMachine13820Cycles.lean) | Proves every seed reaches such a block and repeats. |
+| [SmallMachine14247.lean](SmallMachine14247.lean) | Equates the iterated gap rewrite with the orbit and checks the two known cycles. |
+| [SmallMachine14247Image.lean](SmallMachine14247Image.lean) | Characterizes possible outputs and constructs preimages. |
+| [SmallMachineRunCensus.lean](SmallMachineRunCensus.lean) | Checks each removal since 17262 and the remaining 17 tables and 14 representatives. |
 | [SmallMachine17169Cert.lean](SmallMachine17169Cert.lean) | Checks the 239-state credit certificate and proves eventual repetition. |
 | [SmallMachine17169Arithmetic.lean](SmallMachine17169Arithmetic.lean) | Derives the scalar recurrence and proves that it uniquely defines machine 17169. |
 | [SmallMachine17169.lean](SmallMachine17169.lean) | Proves the exact weighted classification, orbit bound, arithmetic repetition theorem and transfer to 5022 and 28935. |
@@ -343,6 +354,8 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineZeroContraction SmallMachineOnes SmallMachine25902Factors SmallMachineZeroClassification SmallMachineZeroRuns \
     SmallMachine17262Arithmetic SmallMachine17262Descent SmallMachine17262Classification SmallMachine17262 \
     SmallMachineAlternatingTail SmallMachine10134 SmallMachineTableCensus \
+    SmallMachine13820 SmallMachine13820Sparse SmallMachine13820Runs SmallMachine13820Boundary \
+    SmallMachine13820Six SmallMachine13820Cycles SmallMachine14247 SmallMachine14247Image SmallMachineRunCensus \
     SmallMachineParents SmallMachineCopyRaw SmallMachineToy SmallMachineToyMinimal \
     SmallMachineFive SmallMachineFiveArithmetic SmallMachineSwitch \
     SmallMachineColumns SmallMachineDecision SmallMachineLift SmallMachineLiftWidth \
