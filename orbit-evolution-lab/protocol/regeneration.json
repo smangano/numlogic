@@ -1,0 +1,12 @@
+{
+  "format": "oel.regeneration.v1",
+  "baseline": "cdab84efe0aec2f7f0fecaf937d54cecf7eaaece",
+  "machines": [14252, 9450, 23649, 315],
+  "goal": "Every orbit of each scanner eventually repeats, for every nonnegative integer input.",
+  "scope": "Known-answer regression. Constructors receive only six rows. No reference ranks, reader tables, solution files, target-specific selection, inherited data or randomness. Start afresh on every scanner.",
+  "binary": "Use the M11 finite product checker. Order by reachable reader size 1..3, delay+period 1..4, delay 0..sum-1, canonical transition tuple, emission mask. Reject on failed examples 0..63. Count each tuple, including screened ones.",
+  "priced": "If binary search yields no proof, try reachable readers of size 1..5, gaps 1 then 2 at each size, then canonical transition tuple. Screen for nonincrease on 0..63 and 0..511. Fit positive per-edge and nonnegative final prices by linear programming, minimizing total price coefficients. Check integer candidates on an all-length product. If the sample fit is insufficient, allow the generic all-length LP of claude/automata/wdfa.py as a fallback on that shape. Log use separately. Count each shape/gap once, even if screened out.",
+  "budget": "One traversal in the stated order, first verified proof per machine. A numerical fit or sample never proves anything. Record unsupported outcomes and solver issues separately. Do not claim impossibility from a search miss.",
+  "stopping": "Stop before the next scanner on exhaustion without proof, broken evidence, or failed replay. No extensions of these bounds. Treat unexpected failures of the runner as errors.",
+  "comparison": "After replay, compare with the two known return-or-descent proofs and two known priced bounds. A different proof of repetition is a valid alternate solution, not a match to the same certificate. No discovery, evolution or transfer score."
+}

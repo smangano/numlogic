@@ -1,4 +1,4 @@
-(* Public examples and read-only inspection of M11 through M13 records. *)
+(* Public examples and read-only inspection of M11 through M14 records. *)
 BeginPackage["OrbitEvolutionLab`"];
 RediscoveryExample::usage = "RediscoveryExample[] explores four published examples and their deliberately altered claims.";
 ReadProofReview::usage = "ReadProofReview[] checks the bundled review snapshot. ReadProofReview[path] reads a local JSON file and returns an Association or Failure.";
@@ -8,6 +8,8 @@ ProgramTrace::usage = "ProgramTrace[] compares the typed trees and per-bit regis
 CalibrationReview::usage = "CalibrationReview[] compares expression counts with development throughput. CalibrationReview[path] opens a saved M12 calibration.";
 ReadDiscovery::usage = "ReadDiscovery[] validates the bundled M13 discovery snapshot. ReadDiscovery[path] reads a local JSON file and returns an Association or Failure.";
 DiscoveryReview::usage = "DiscoveryReview[] explores M13 by group, outcome, scanner and method. DiscoveryReview[path] opens a local snapshot.";
+ReadRediscovery::usage = "ReadRediscovery[] loads the M14 summary and checks its links to the generated readers. ReadRediscovery[path] opens a local summary.";
+RediscoveryReview::usage = "RediscoveryReview[] inspects M14 proof searches and illustrates each reader on a chosen seed. RediscoveryReview[path] opens a local summary.";
 EvolutionRoadmap::usage = "EvolutionRoadmap[] browses planned milestones and their acceptance checks.";
 PilotBudget::usage = "PilotBudget[] revisits the twelve schedules and CPU budget of the superseded M13 design.";
 Begin["`Private`"];
@@ -86,8 +88,8 @@ stages = {
     "Require both successes and misses on supported calibration cases. Freeze the language and one proposed extension before M13."},
   {"M13","Discovery first","Give five methods 20 CPU seconds each on each of 19 unresolved machines. Can any method establish eventual repetition for every input?",
     "Report all 95 slots. Stop for review on a candidate proof. If all miss, stop this configuration. Leave the separate inheritance comparison on hold."},
-  {"M14","Delayed reuse","Protect up to 12 helpers before revealing later tasks. Record every release.",
-    "Compare nominations, random recall, immediate rewards and ordinary search. Replay both partners separately and together."},
+  {"M14","Recover four known proofs","Can the same deterministic procedure generate checked proofs from four scanner tables alone?",
+    "Verify each generated claim. Explain any missing capability. Keep delayed reuse and the value of evolution separate from this check."},
   {"M15","Language growth","Activate only the extension frozen at M12. Keep the original language available.",
     "Cross the old and new languages with and without inherited helpers. Identify which change helped."},
   {"M16","Fresh families","Test on groups unseen by breeders and reviewers.",
@@ -102,7 +104,8 @@ stageFrame[i_] := With[{s = stages[[i]]},
   Column[{title[s[[1]] <> "   " <> s[[2]]], body[s[[3]]], Style["Acceptance", 12, Bold, accent],
     body[s[[4]]], label[Which[i == 1, "Implemented for calibration. Inspect the saved evidence in section 2.",
       i == 2, "See sections 3 and 4 for the program trace and calibration decision.",
-      i == 3, "Inspect the discovery pass in section 5.", True, "Conditional on review and earlier results"]]},
+      i == 3, "Inspect the discovery pass in section 5.",
+      i == 4, "Inspect the four controls in section 8.", True, "Conditional on review and earlier results"]]},
     Spacings -> .7]];
 EvolutionRoadmap[] := DynamicModule[{i = 1}, frame[{
   SetterBar[Dynamic[i], Thread[Range[Length[stages]] -> stages[[All,1]]]],
@@ -617,5 +620,148 @@ discoveryView[data_Association] := Module[{rows,groups,wins},
 DiscoveryReview[path_:Automatic] := DynamicModule[{reload = 0},
   frame[{Row[{title["M13   Discovery pass"],Button["Reload snapshot",reload++,Method->"Queued"]},Spacer[16]],
     Dynamic[reload;discoveryView[ReadDiscovery[path]],TrackedSymbols:>{reload}]}]];
+
+(* M14. Inspect only the proposed reader. The Python referee is responsible
+   for the full certificate. No loaded expression is evaluated as code. *)
+rediscoveryFile = FileNameJoin[{DirectoryName[reviewFile],"rediscovery.json"}];
+regenerationPlan = FileNameJoin[{DirectoryName[discoveryPlan],"regeneration.json"}];
+recoveryError[reason_] := Failure["Rediscovery", <|"MessageTemplate" -> reason|>];
+controlIDs = {14252,9450,23649,315};
+controlRows[c_] := {Quotient[#,2],Mod[#,2]}& /@ Reverse[IntegerDigits[c,6,6]];
+controlFields = {"machine","rows","counts","verdict","method","states","delay","gap",
+  "attempts","submitted","milliseconds"};
+stageCountsQ[k_,s_,winner_] := keysQ[s, Join[{"attempts","submitted","unsupported","verified"},
+    If[k === "binary",{"refuted"},{"dominated","sample_lp","sample_infeasible","fallback_lp","fallback_no_fit"}]]] &&
+  AllTrue[Values[s],smallQ] && s["verified"] == Boole[k === winner] &&
+  s["submitted"] == s["unsupported"] + s["verified"] + Lookup[s,"refuted",0] &&
+  If[k === "binary",s["submitted"] <= s["attempts"],
+    s["dominated"] <= s["attempts"] && s["sample_infeasible"] <= s["sample_lp"] &&
+    s["fallback_no_fit"] <= s["fallback_lp"] <= s["attempts"] &&
+    s["submitted"] <= s["attempts"] + s["fallback_lp"]];
+controlQ[r_] := AssociationQ[r] && MemberQ[controlIDs,r["machine"]] &&
+  keysQ[r,If[r["verdict"] === "verified",Join[controlFields,{"nodes","file","sha256"}],controlFields]] &&
+  r["rows"] === controlRows[r["machine"]] &&
+  AllTrue[Lookup[r,{"attempts","submitted","states","delay","gap","milliseconds"}],smallQ] &&
+  keysQ[r["counts"],If[r["method"] === "binary",{"binary"},{"binary","priced"}]] &&
+  And@@KeyValueMap[stageCountsQ[#1,#2,r["method"]]&,r["counts"]] &&
+  AllTrue[{"attempts","submitted"},Function[k,Total[Lookup[Values[r["counts"]],k]] === r[k]]] &&
+  Switch[r["verdict"],
+    "verified",positiveQ[r["states"]] && positiveQ[r["gap"]] && positiveQ[r["nodes"]] &&
+      Switch[r["method"],"binary",r["states"] <= 3 && r["delay"]+r["gap"] <= 4,
+        "priced",r["states"] <= 5 && r["gap"] <= 2 && r["delay"] == 0,_,False] &&
+      r["file"] === "m14/"<>IntegerString[r["machine"]]<>".json" &&
+      StringQ[r["sha256"]] && StringMatchQ[r["sha256"],RegularExpression["[0-9a-f]{64}"]],
+    "unresolved", r["method"] === "none" && r["states"] == r["delay"] == r["gap"] == 0,
+    _, False];
+readerQ[r_,a_] := With[{n = r["states"]},
+  Switch[r["method"],
+    "binary", keysQ[a,{"rank","period","delay"}] && a["period"] === r["gap"] &&
+      a["delay"] === r["delay"] && Dimensions[a["rank"]] === {2 n,2} &&
+      AllTrue[a["rank"],ListQ[#] && smallQ[First[#]] && First[#] < n && MemberQ[{0,1},Last[#]]&],
+    "priced", keysQ[a,{"next","pay","end","gap"}] && a["gap"] === r["gap"] && r["delay"] == 0 &&
+      VectorQ[a["next"],smallQ[#] && # < n &] && Length[a["next"]] == 2 n &&
+      VectorQ[a["pay"],positiveQ[#] && # <= 10^9 &] && Length[a["pay"]] == 2 n &&
+      VectorQ[a["end"],smallQ[#] && # <= 10^9 &] && Length[a["end"]] == n,
+    _,False]];
+readControl[dir_,r_] := Module[{path,packet,c},
+  If[r["verdict"] === "unresolved",Return[r]];
+  path = FileNameJoin[{dir,"m14",IntegerString[r["machine"]]<>".json"}];
+  packet = readSnapshot[path,readJSON,recoveryError];
+  If[!keysQ[packet,{"format","kind","candidate","body"}] ||
+     !TrueQ[Quiet[Check[FileHash[path,"SHA256","HexString"] === r["sha256"],False]]] ||
+     packet["format"] =!= If[r["method"] === "binary","oel.evidence.v1","oel.m14.evidence.v1"] ||
+     packet["kind"] =!= "proof" ||
+     !keysQ[packet["body"],If[r["method"] === "binary",{"binding","states","edges"},{"binding","nodes"}]] ||
+     !ListQ[packet["body"][If[r["method"] === "binary","states","nodes"]]] ||
+     Length[packet["body"][If[r["method"] === "binary","states","nodes"]]] =!= r["nodes"] ||
+     !keysQ[c = packet["candidate"],{"format","method","rows","args"}] ||
+     c["format"] =!= If[r["method"] === "binary","oel.claim.v1","oel.m14.claim.v1"] || c["rows"] =!= r["rows"] ||
+     c["method"] =!= r["method"] || !readerQ[r,c["args"]],
+    Return[recoveryError["Missing or inconsistent proof packet for "<>IntegerString[r["machine"]]<>"."]]];
+  Append[r,"reader" -> c["args"]]];
+parseRediscovery[text_,dir_] := Module[{data = readJSON[text],rows,checked,bad},
+  If[!keysQ[data,{"format","plan","python","scipy","results"}] || data["format"] =!= "oel.rediscovery.v1" ||
+     !AllTrue[Lookup[data,{"python","scipy"}],textQ] || !StringQ[data["plan"]] ||
+     !TrueQ[Quiet[Check[FileHash[regenerationPlan,"SHA256","HexString"] === data["plan"],False]]] ||
+     !ListQ[rows = data["results"]] || Length[rows] > Length[controlIDs] ||
+     !AllTrue[rows,controlQ] || !DuplicateFreeQ[Lookup[rows,"machine"]],
+    Return[recoveryError["Check the summary format, machine identities, counts and reader parameters."]]];
+  checked = readControl[dir,#]& /@ rows;
+  bad = SelectFirst[checked,FailureQ,None];
+  If[bad === None,Join[data,<|"results"->checked|>],bad]];
+ReadRediscovery[path_:Automatic] := With[{file = Replace[path,Automatic->rediscoveryFile]},
+  readSnapshot[file,parseRediscovery[#,DirectoryName[file]]&,recoveryError]];
+
+(* Unlike the machine, its reader stops at the highest one. Input zero
+   has no bits and a priced reader still pays the fee for state zero. *)
+readerScore[r_,x_] := Module[{a = r["reader"],binary = r["method"] === "binary",q = 0,j,value = 0},
+  Do[j = 1 + 2 q + BitGet[x,i];
+    If[binary,
+      value += 2^i a["rank"][[j,2]]; q = a["rank"][[j,1]],
+      value += a["pay"][[j]]; q = a["next"][[j]]],
+    {i,0,If[x == 0,0,IntegerLength[x,2]] - 1}];
+  If[binary,value,value + a["end"][[q+1]]]];
+readerTable[r_] := Module[{a = r["reader"],binary = r["method"] === "binary",cells,rows},
+  cells = If[binary,a["rank"],Transpose[{a["next"],a["pay"]}]];
+  rows = Table[Join[{q},Flatten[cells[[2 q+1;;2 q+2]]],If[binary,{}, {a["end"][[q+1]]}]],
+    {q,0,r["states"]-1}];
+  Grid[Prepend[rows,label /@ If[binary,
+      {"State","0 → state","Bit out","1 → state","Bit out"},
+      {"State","0 → state","Price","1 → state","Price","End fee"}]],
+    Alignment->Center,Spacings->{1.6,.4},Background->{None,{1->pale}}]];
+controlTrace[r_,seed_] := Module[{binary = r["method"] === "binary",d = r["delay"],g = r["gap"],
+    xs,scores,comment,ok,bits},
+  xs = NestList[scannerTick[r["machine"],#]&,seed,d+g];
+  scores = readerScore[r,#]& /@ xs;
+  bits = Max[IntegerLength[xs,2]];
+  comment = If[binary,
+    Which[xs[[d+1]] == Last[xs],Row[{"Return at ticks ",d," and ",d+g,". Both values equal ",Last[xs],"."}],
+      scores[[2]] < First[scores],Row[{"Rank falls on the first tick from ",First[scores]," to ",scores[[2]],"."}],
+      True,$Failed],
+    If[Last[scores] <= First[scores],
+      Row[{"Price at tick ",g," is ",Last[scores]," ≤ ",First[scores]," at tick 0."}],$Failed]];
+  ok = comment =!= $Failed;
+  Column[{
+    Grid[Prepend[Table[{label[i-1],xs[[i]],If[xs[[i]]==0,label["empty"],bitStrip[xs[[i]],bits]],
+        Style[scores[[i]],13,Bold,ink]}, {i,Length[xs]}],
+        label /@ {"Tick","Value","Binary word",If[binary,"Rank","Price"]}],
+      Alignment->{{Right,Right,Right,Right},Center},Spacings->{1.7,.5},Background->{None,{1->pale}}],
+    Style[If[ok,comment,"The recorded reader failed on this seed. Recheck the packet."],13,Bold,
+      If[ok,accent,orange]]},Spacings->.65]];
+controlDetail[r_,seed_] := Which[
+  MissingQ[r],body["No record for this control. Check the saved run."],
+  r["verdict"] === "unresolved",body["No checked proof in this search. The known result still stands."],
+  True,Column[{
+    label[Row[{"Binary attempts   ",r["counts"]["binary"]["attempts"],"      Priced attempts   ",
+      If[KeyExistsQ[r["counts"],"priced"],r["counts"]["priced"]["attempts"],"skipped"],
+      "      Proof nodes   ",r["nodes"]}]],
+    body[If[r["method"] === "binary",
+      Row[{"Rank must fall on the first step unless ticks ",r["delay"]," and ",r["delay"]+r["gap"],
+        " give the same value."}],
+      Row[{"The price bounds the bit length and cannot increase across ",r["gap"],
+        If[r["gap"]==1," tick."," ticks."]}]]],
+    controlTrace[r,seed],
+    Style["Generated reader   •   Start in state 0 and read low bits first",12,Bold,ink],
+    readerTable[r]},Spacings->.7]];
+controlRow[code_,r_] := If[MissingQ[r],{code,label["Missing"],"–","–","–","–","–"},
+  {code,Style[Capitalize[r["verdict"]],12,Bold,tone[r["verdict"]]],
+    If[r["method"]==="none","–",Capitalize[r["method"]]],If[r["states"]==0,"–",r["states"]],
+    r["attempts"],r["submitted"],sec[r["milliseconds"]]}];
+rediscoveryView[f_Failure] := Column[{Style["Cannot display rediscovery",13,Bold,orange],body[f["MessageTemplate"]]}];
+rediscoveryView[data_Association] := With[{map = Association[(#["machine"]->#)& /@ data["results"]]},
+  DynamicModule[{code = First[controlIDs],seed = 19},
+    Column[{
+      Dynamic[Grid[Prepend[Table[controlRow[c,map[c]],{c,controlIDs}],
+          label /@ {"Machine","Saved verdict","Reader","States","Attempts","Submitted","Seconds"}],
+        Alignment->{{Right,Left,Left,{Right}},Center},Spacings->{1.25,.55},
+        Background->{None,{1->pale,(1+First[FirstPosition[controlIDs,code]])->bitFill}}],
+        TrackedSymbols:>{code}],
+      Row[{label["Machine"],SetterBar[Dynamic[code],Thread[controlIDs->(IntegerString /@ controlIDs)]]},Spacer[10]],
+      Row[{label["Seed"],Slider[Dynamic[seed],{0,255,1},ImageSize->218],
+        Dynamic[title[seed],TrackedSymbols:>{seed}],SetterBar[Dynamic[seed],{0,1,5,19,86,255}]},Spacer[10]],
+      Dynamic[controlDetail[map[code],seed],TrackedSymbols:>{code,seed}]},Spacings->.8]]];
+RediscoveryReview[path_:Automatic] := DynamicModule[{reload = 0},
+  frame[{Row[{title["M14   Recover four known proofs"],Button["Reload snapshot",reload++,Method->"Queued"]},Spacer[16]],
+    Dynamic[reload;rediscoveryView[ReadRediscovery[path]],TrackedSymbols:>{reload}]}]];
 End[];
 EndPackage[];

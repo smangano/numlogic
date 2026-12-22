@@ -9,8 +9,8 @@ panel[s_, expr_] := Module[{boxes = ToBoxes[expr, StandardForm]},
 nb = Notebook[{
   Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
   Cell["How can we recognize a useful idea before it solves a problem?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
-  Cell["M13    /    Can any of five methods find a proof on the 19 unresolved machines? Go to section 5 to explore the results.", "Text"],
-  Cell["Keep OrbitEvolutionLab.wl beside this notebook, the three snapshots in ../examples and the discovery plan in ../protocol. Choose Evaluation > Evaluate Notebook to load the controls. Everything works offline.", "Text"],
+  Cell["M14    /    Can the lab recover four known proofs from scanner tables? Go to section 8 to inspect the results and try your own seeds.", "Text"],
+  Cell["Keep OrbitEvolutionLab.wl beside this notebook, the snapshots and proof packets in ../examples and the experiment plans in ../protocol. Choose Evaluation > Evaluate Notebook to load the controls. Everything works offline.", "Text"],
   Cell[BoxData["Get[FileNameJoin[{NotebookDirectory[], \"OrbitEvolutionLab.wl\"}]]"],"Input", InitializationCell -> True],
   Cell["1   Try to break a claim", "Section"],
   Cell["Start with 321 at tick 4. Compare the word and its successor with the same rows for 25902. Reveal the reference to see the measurement. One counterexample refutes a claim. A finite trace alone cannot prove it for every input.", "Text"],
@@ -33,11 +33,15 @@ nb = Notebook[{
   panel["DiscoveryReview[]", DiscoveryReview[]],
   Cell["A counterexample can defeat one proposal while leaving the scanner unresolved. Two different claims can also agree on all 50 probes. The search kept both eligible. A match between a dependency and an incoming helper identifies a chance to reuse it. Measuring a benefit requires a separate replay.", "Text"],
   Cell["6   Browse the roadmap", "Section"],
-  Cell["M11 withholds the proof. M12 checks whether a search can produce viable candidates in budget. M13 starts with the discovery pass. The separate inheritance comparison remains on hold.", "Text"],
+  Cell["M11 withholds the proof. M12 checks whether a search can produce viable candidates in budget. M13 starts with the discovery pass. M14 asks which known proofs can be generated. The separate inheritance comparison remains on hold.", "Text"],
   panel["EvolutionRoadmap[]", EvolutionRoadmap[]],
   Cell["7   Revisit the superseded M13 trial", "Section"],
   Cell["Try all six orders and switch the zero-run representative. The two versions share a search seed. Both count toward the historical budget. The original estimate assumed one pass at 30 CPU seconds per slot. Changing the controls only changes this estimate.", "Text"],
-  panel["PilotBudget[]", PilotBudget[]]
+  panel["PilotBudget[]", PilotBudget[]],
+  Cell["8   Recover four known proofs from their scanner tables", "Section"],
+  Cell["Each control has a known proof. The lab searches from the scanner rules and saves the evidence for independent checking. Choose a scanner and move the seed slider. Compare the displayed words with the score the generated reader assigns to each one.", "Text"],
+  panel["RediscoveryReview[]", RediscoveryReview[]],
+  Cell["For a binary rank, look for a drop on the first step or equal values at the two specified ticks. For a price, compare totals across the indicated gap, including the final fee. The trace illustrates one input. The verdict comes from the saved all-input check. Deterministic recovery alone says nothing about the benefit of evolution or inheritance.", "Text"]
 }, WindowTitle -> "Orbit Evolution Lab", WindowSize -> {940, 920}, CellContext -> Notebook,
    StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White];
 content = Block[{$ContextPath = {"System`"}},

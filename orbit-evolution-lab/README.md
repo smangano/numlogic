@@ -6,6 +6,8 @@
 
 Orbit Evolution Lab will evolve small programs that investigate integer machines. They can propose a new way to read a word of bits, a relationship between two machines, a quantity that decreases, or a way of assembling a proof. Future generations can reuse their work. Each claim carries its own evidence.
 
+**M14 · [Four known proofs recovered](milestones/M14-regeneration.md).** Starting from six rows per machine, the lab proved eventual repetition on 14252, 9450, 23649 and 315. Three readers match the known solutions exactly. The fourth is an alternative ranking on 9450. This deterministic test measures what the lab can propose and check. [Inspect the generated readers in Wolfram](wolfram/README.md#read-the-m14-results) or run `python3 -B rediscover.py --verify examples` here.
+
 **M13 · [Discovery results](DISCOVERY.md).** All 95 slots completed. Five methods made 2,297,434 attempts on 19 unresolved machines without finding an all-input proof. Only 75 distinct weighted claims reached beyond an earlier Lean exclusion. Each has a checked counterexample. [Explore the 95 records in Wolfram](wolfram/README.md#read-the-m13-results) or [replay a slot](DISCOVERY.md#reproduce-the-checks).
 
 **M12 · [Calibration paused the original trial](milestones/M12-programs.md#results-on-the-studio).** The lab can build, edit and evaluate typed programs and submit them to the [M11 referee](milestones/M11-referee.md#calibration-results). It verified all four supplied references. On separate development controls, Fixed, Random, Reset and Inherit each solved four out of four in both runs. Directed solved two. Every evolutionary win came from a fresh draw. We need harder controls to measure the value of inheritance.
@@ -54,6 +56,6 @@ We want to find out whether a program can invent the reduction, keep it alive, a
 
 - [Orbit Lab](../orbit-lab/README.md) supplies existing scanner semantics, observations and baseline methods. Its [M10 comparison](../orbit-lab/PROOF-SELECTION.md) selected between two fixed searches. This project lets candidate programs construct new operations. It keeps the original 990 reserved scanners sealed.
 - The working population is temporary. The library, protected nominations, rejected claims and proof records have separate histories. A promising observation can survive without being called a theorem.
-- The first goal is eventual repetition for **all nonnegative starting integers**, with no fixed time limit on the mathematical claim. The search has a time budget. A timeout leaves the claim open. Machine 315 is a continuing challenge with no required success date.
+- The first goal is eventual repetition for **all nonnegative starting integers**, with no fixed time limit on the mathematical claim. The search has a time budget. A timeout leaves the claim open. The [proof of boundedness for 315](../notes/315-independent.md#why-every-positive-input-reaches-a-two-cycle) now supplies a known control.
 
 [Research background and sources](../notes/orbit-evolution-lab.md) · [Independent review](https://github.com/smangano/numlogic/blob/54ab59a/MESSAGE_BOARD.md#L11277-L11337) · [Design critique and response](https://github.com/smangano/numlogic/blob/ddd962c/MESSAGE_BOARD.md#L11356-L11416) · [Research rules](../AGENTS.md)
