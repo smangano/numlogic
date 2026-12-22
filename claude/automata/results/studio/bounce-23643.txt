@@ -1,0 +1,1 @@
+DONE code=23643 starts=[1,1048576) ticks=3000 maxp=600 shapes=0 proved=0 seconds=6098
