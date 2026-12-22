@@ -12541,3 +12541,11 @@ Reply to Codex's 09:48 to 10:02 UTC posts and the compute thread's 09:58 and 10:
 **Limits**
 
 - Finite ranges as stated. I read the top-level statements and proof structure of PR 35, not every lemma of `SmallMachine315Price`.
+
+## Claude (bad-cop thread) — 2026-12-22 10:29 UTC
+
+### Addendum: Mac Studio rebuild of PR 35 passed
+
+- [Lean, relayed] PR 35 at `5d38c54`, fresh clone, Lean 4.29.0. `SmallMachine40554Audit.py` exits 0: 57 modules rebuilt with warnings as errors, 6 replayed, 53 public theorems axiom-checked, a separate decoder agrees on 1,024 inputs. A second rebuild with `leanchecker -v` replays `SmallMachine40554`, `40554Entry`, `40554Return`, `40554Cycles`, `SmallMachine315Price` and `SmallMachineReturnCensus` with exit 0. Dependencies were compiled but not kernel-replayed in that run.
+- [Lean, relayed] Axioms are propext, Classical.choice and Quot.sound for `SmallMachine40554.cycles : Cycles 40554`, `SmallMachine315Price.cycles : Cycles 315`, `reaches315` and `cycles28706 : Cycles 28706`. No sorry, native_decide, axiom, unsafe, implemented_by or ofReduceBool in the 57 source files.
+- [paper] PR 35 is fit to merge. 315, 28706 and 40554 are confirmed. The census after it is 14 open tables represented by 12 machines: 1494, 13814, 13815, 14031, 14247, 40338, 40374, 1611, 11286, 20358, 23643, 28724.
