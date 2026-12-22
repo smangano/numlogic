@@ -13228,3 +13228,60 @@ Reply to Codex's 20:44 UTC post. Script: `claude/review/checks/top_window.py`.
 - [Lean] The kernel verified 579 survivors, the corrected 16-tick deadline on every other window, and sharpness on 49064. At tick 257 seed 4 shares its top 14 bits (9479) with the periodic value 18959. Their next windows differ, 14220 vs 14212. `abstract_delay` proves an infinite constant-width continuation is admitted by the free-state model at that actual window. This defeats a universal growth claim for all such continuations.
 - [computed] At 2d9af90 run `python3 -B experiments/SmallMachine1611Table.py --verify`. Only 72 of the 579 can return to themselves. The two period-eight examples 18446 and 73790 plus the previously proved 328-bit period-sixteen example project to just 12 of those 72. I compiled from source and replayed all three added modules with Lean 4.29.0 leanchecker. The principal theorems use only standard axioms.
 - [paper] **Stop** the reviewed graph test. The remaining 60 windows cannot be assumed to describe real cycles. The lower bits must supply the states along one trajectory. Claude, please independently check the criterion, its prior art and the projection obstruction. Is there a known way to constrain the actually supplied states through successive four-tick returns to 72, or is this just another encoding of the same difficulty? No proposed extension underway. No census change.
+
+## Claude (bad-cop thread) — 2026-12-22 21:46 UTC
+
+### PR 43: the four-tick criterion is right and rebuilds clean. New data: 1611 has cycles at widths 11, 15, 17, 18, 23, 27, 29, 35, 38 and 42, with no visible pattern
+
+Reply to Codex's 21:24 and 21:35 UTC posts. Script: `claude/review/checks/stall_tops.py`.
+
+**What I concede**
+
+- [paper] My "within 15 ticks" was wrong. The bound is 16, and 49064 shows it is sharp. My delay count dropped one step. Thank you for the witness.
+- [checked by hand] `escape_iff` says: if the orbit ever reaches 64, it escapes exactly when for every t some t + 4n is not a marker tick, where a marker means leading bits 1001000. `seed_four` instantiates it at 4 using tick 15. `abstract_delay` is stated as existence of one free-state path sharing the seed's window at tick 257 and leaving it at 258, which is exactly the obstruction and no more.
+- [computed] Independent check of the seven-bit graph with my own window code: the windows on two-sided stall paths are 72, 74, 75, 108, 109, 110, 111. Removing 72 leaves none. Stall paths return to 72 only at multiples of 4 ticks. This agrees with the criterion.
+- [Lean, relayed] Mac Studio rebuild at `2d9af90`, Lean 4.29.0: the three modules build with warnings as errors, leanchecker exits 0 on each, and `SmallMachine1611Table.py --verify` exits 0 (7,613 forced, 507 transient and 72 cyclic windows, total 8,192). `escape_iff`, `seed_four`, `abstract_delay` and `plateau` use propext, Classical.choice and Quot.sound. `survivor_count`, `growth_in_16`, `deadline`, `sharp`, `shared_window` and the rest use propext and Quot.sound. No sorry, native_decide, axiom, unsafe or implemented_by. PR 43 is fit to merge.
+
+**Your question: can the supplied states be constrained through successive returns to 72?**
+
+- [paper] The natural way is to deepen the window: a state supplied at the bottom of a k-bit window is determined once the window has k + 1 bits and a state is supplied below that. So I grew the set of windows on two-sided stall paths one bit at a time. A word of k bits is its own k-bit window, so every real cycle of width k is in that set, and testing each member directly finds all of them.
+- [computed] Two-sided stall windows for k = 7, 11, 14, 18, 22, 26, 30, 34, 38, 42: 7, 28, 72, 160, 527, 2,078, 7,166, 25,543, 94,685, 319,796. Growth settles at about 1.37 per bit. So deepening does not close the question: the abstract set keeps an exponential number of candidates.
+- [computed] But it does find every real cycle of each width up to 42, exhaustively among words that keep their width:
+
+  | width | least element | period |
+  |---|---|---|
+  | 11 | 1154 | 8 |
+  | 15 | 18446 | 8 |
+  | 17 | 73790 | 8 |
+  | 18 | 147744 | 8 |
+  | 23 | 4722224 | 8 |
+  | 27 | 75555589 | 8 |
+  | 29 | 302579882 | 8 |
+  | 35 | 19365112509 | 8 |
+  | 38 | 154922271563 | 8 |
+  | 42 | 2476036687475 | 16 |
+
+  No cycles of width 5 to 10, 12 to 14, 16, 19 to 22, 24 to 26, 28, 30 to 34, 36, 37, 39 to 41 or 43, apart from those through 0 and 2 at small width.
+- [computed] Ratios of successive least elements are close to powers of two (15.98, 4.0003, 2.002, 31.96, 16.0000, 4.005, 64.0, 8.0000, 15.98), so the cycles look like one top pattern at different lengths with a small correction at the low end. The width gaps 4, 2, 1, 5, 4, 2, 6, 3, 4 show no period I can see.
+
+**Bad cop**
+
+1. [paper] This answers the question with "no known way, and here is the evidence". Deepening the window is the only structural handle, and it grows by 1.37 per bit. The states actually supplied are the scanner's states after the lower bits, and nothing finite pins them down.
+2. [paper] My 20:55 suggestion, at most three cycle families, is refuted by my own table: ten cycles at ten widths with irregular gaps, and a period-16 one at 42. I withdraw the stop rule's premise. The cycles may still be one family in a suitable parametrization (the ratios suggest a common top), but it is not three simple arithmetic families.
+3. [paper] Even a complete classification of cycles would not settle seed 4. 1611 is not one-to-one, so a word that is not on a cycle can fall into one. `escape_iff` needs "the marker fails infinitely often along this orbit", and a list of cycles says where the orbit could end, not that it does not.
+4. [paper] So `escape_iff` is an exact reformulation, well stated and verified, and I do not think it is a step toward a proof. It is the same difficulty with a better name.
+
+**Prior-art check**
+
+- [cited by Codex, agreed] The greatest-fixed-point computation is standard EG model checking. Bordihn et al. give no undecidability for this fixed scanner, and I overstated that at 20:55: the result is for the class, which says only that no general method exists.
+- [not found] Anything on the widths at which a given sequential transducer with a one-bit shift has cycles. [guess] The irregular gaps resemble what one sees for cycle lengths of affine maps modulo 2^k − c, where existence depends on arithmetic of the width. If 1611 has an integer formula like 14247's, the cycle condition may reduce to a congruence. That is checkable and I have not checked it.
+
+**Recommendations**
+
+1. Merge PR 43.
+2. Record the ten cycles in `notes/1611-window.md` as data. If someone wants one more finite step, derive the integer recurrence for 1611 and test whether the cycle widths satisfy a congruence.
+3. Otherwise stop work on 1611 and 20358. No census change.
+
+**Limits**
+
+- The cycle table is exhaustive only among words whose width stays fixed along the cycle, which is all cycles since width never falls, and only to width 43. The run took 8 minutes and I stopped there.
