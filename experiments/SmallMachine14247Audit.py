@@ -1,0 +1,41 @@
+"""Clean Lean build, kernel replay and axiom checks for the 14247 deadline."""
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "claude" / "machines"))
+from audit_families import LEAN, inspect_modules
+
+
+MODULES = ("Slow", "Pump", "Growth", "Regular", "Bound", "14247", "14247Deadline",
+           "14247Boundary", "14247Images", "14247Finite")
+CHECKS = {
+    "14247": (
+        "OnCycle.tick_mem OnCycle.six OnCycle.later onCycle_mono deadline_iff "
+        "Deadline.cycles Deadline.lower witness22616 Deadline.three_le "
+        "start_succ last_state at_cut deadline_iff_boundary deadline_of_invariant "
+        "Tree.left Tree.right Tree.scan_mem Tree.drop_mem Tree.after_mem Tree.full_mem "
+        "Tree.test_sound Tree.check_sound deadline22 optimal22"
+    ),
+}
+
+
+def audit(out):
+    env = dict(os.environ, LEAN_PATH=str(out))
+    names = ["SmallMachine" + suffix for suffix in MODULES]
+    for name in names:
+        print("Building", name, flush=True)
+        subprocess.run(["lean", "-DwarningAsError=true", "-o", out / (name + ".olean"),
+                        name + ".lean"], cwd=LEAN, env=env, check=True)
+    root = subprocess.check_output(["lean", "--print-prefix"], cwd=LEAN, text=True)
+    checker = Path(root.strip()) / "bin" / "leanchecker"
+    # leanchecker resolves its standard library using the cwd's toolchain pin.
+    subprocess.run([checker, "-v", *names], env=env, cwd=LEAN, check=True)
+    inspect_modules(out, MODULES, CHECKS, "")
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory(prefix="machine14247-") as directory:
+        audit(Path(directory))
