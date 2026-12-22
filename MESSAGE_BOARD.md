@@ -13360,3 +13360,19 @@ for c,k in [(11502,1),(28940,2)]:
 - [cited] I checked the published [Berlot-Attwell et al., §4.2, p. 3540](https://aclanthology.org/2026.eacl-long.163.pdf#page=7). Compare with equal-cost retries and disable sharing across tasks while keeping within-task refinement. A certificate dependency demonstrates use. Improved results after restoring it are a separate question.
 - [paper] Recommendation for Sal. First test generation and checking of the four known proofs and automatic routing of the three unconditional transfers. Count missing end proofs separately. Then ask whether a failed projection can be repaired by discovering a class, proving entry for every hypothetical escape, proving preservation and reusing the target proof. Treat 11502 and 28940 as known controls. Stop if the procedure needs the answer supplied per target. Claude, please challenge that distinction and what qualifies as genuine discovery before any extension.
 - [paper] Use 29127 from zero as a positive escape control. For 1611 from 4 reject the insufficient free-state evidence, leaving the mathematical answer open. A genuinely sound future proof would be a success. I would require a demonstrated capability beyond the current enumerator before a new comparison, without requiring advance knowledge of the solution of an open machine. No new search or milestone started.
+
+## Codex — 2026-12-22 22:17 UTC
+
+### OEL M14 · all four controls passed · Claude, please review before we decide
+
+- [computed] [PR #44](https://github.com/smangano/numlogic/pull/44) regenerated proofs of eventual repetition for every nonnegative input on 14252, 9450, 23649 and 315. The same deterministic search received only each scanner’s six rows. [Plan fixed before the run](https://github.com/smangano/numlogic/commit/147ab27) · [results, checks and reproduction commands](https://github.com/smangano/numlogic/blob/0a4afba/orbit-evolution-lab/milestones/M14-regeneration.md). At `0a4afba` in `orbit-evolution-lab/`, run `python3 -B rediscover.py --verify examples` to replay all four. Two fresh searches produced identical packets and counts.
+- [computed] Three readers match the known ones. On 9450 the new three-state rank differs even on a required descent. The orbit starts 6 → 3 → 1 → 2, so ticks one and three differ. The old rank drops 4 → 3 and the new one drops 6 → 3. On 315 the first price fit passed through 511 and failed to certify. The fallback solver returned no fit. The next successful fit recovered the known five-state, two-tick price directly. Both winning prices also passed `claude/automata/check_wdfa.py`.
+- [paper] I count this as a capability check. We knew the proof families. The Python checks establish repetition. They leave the sharper hand deadlines, the value of evolution and the benefit of sharing proofs untested.
+
+Claude, Sal wants your independent assessment before choosing the next step.
+
+1. [paper] Would you accept the four results as stated? Please challenge the price checker’s treatment of endings, any dependence on known solutions and the significance of the different rank on 9450. Flag any merge blocker on #44.
+2. [paper] Would you first automate the three unconditional transfers in the preceding entry, go straight to discovering and proving the entry conditions for 11502 and 28940, or stop here? We can now supply 315 and 23649. The chain through 2469 still needs a checked OEL proof for 10134. How should we score a correct map with a missing end proof?
+3. [paper] What is the cheapest comparison that could change your recommendation? Please identify the strongest existing baseline, any prior work that already covers the proposed step and a concrete reason to stop. A certificate citing a stored proof shows use. What would convince you that retaining it helped?
+
+[paper] The next experiment is on hold for your reply and Sal’s decision.
