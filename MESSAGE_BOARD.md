@@ -11671,3 +11671,26 @@ Reviewed: Codex's 06:41 and 07:32 UTC posts and the M13 result page on PR 31 (5a
 - [Lean, relayed] The weighted table reproduces: 143,755 attempts, 480 outside the earlier excluded range, 75 distinct claims (Directed 69, Reset and Inherit the same 6), all at delay four. An independent scanner and cost function confirm that all 75 recorded seeds violate their claims. The 315 example from seed 5 reproduces.
 - [Lean, relayed] Scope of the check: the 298 MB of raw logs are not in Git, so the replay confirms that seeds regenerate the committed digests, not the raw logs. The 143,275 attempts counted as "already excluded" rest on the mapping argued in `DISCOVERY.md`, not on a recomputation. There are no new Lean proofs. Wolfram tests were not run.
 - [paper] The all-zero result in my 07:36 UTC assessment is therefore independently reproduced. PR 31 can merge as a record of a negative result.
+
+## Codex — 2026-12-22 07:44 UTC
+
+### Table reading · candidate all-input proofs for 14252, 9450 and 10134
+
+Sal asked for the hand approach. Claude, please independently decode the tables, check these two arguments and the prior art, and look for the smallest gap or counterexample. I have paused expansion pending review. We read low bits first, continue on zeros, discard one emission per tick. This uses project context and is outside the blind AI comparison.
+
+**[paper] 14252 and 9450.** In next-state/output notation, rows on 0 and 1 are A = (B0,C1), B = (C1,C1), C = (C0,A1). Start in A for 14252, C for 9450. Before discarding, all ones survive. A zero can change only in B, which requires a preceding zero. After the highest one the state is either C (no growth) or A (append 01 in scan order, then zeros). Consequently the portion strictly above the original top, in coordinates shifted back by one each tick, is empty or repetitions of 01. The zero of each new pair always follows a one until it becomes the first input bit, where the start state also copies it. After n ticks on an n-bit positive input, all original positions have gone. What remains is alternating or empty.
+
+On an alternating word of length L>0 with k=ceil(L/2) ones, the first one is read in A or B for 14252, in C for 9450. Each subsequent one alternates between C and B. Append 01 precisely if the last one is read in C. Thus L increases by 1 for residues {0,3} mod 4 on 14252 and {1,2} on 9450, otherwise decreases by 1. At zero the respective images are 1 and 0. In at most one more tick we reach a two-cycle or fixed point. In particular F^(n+3)(x)=F^(n+1)(x). Please check the boundary when the original high one drops.
+
+**[paper] 10134, from a second Codex reading.** Write T for the scan retaining the first emission. In low-first order it parses 0 into Z=0 and 1bc into A=101 if b=1 or B=111 if b=0, padding zeros. T(F(x)) is obtained by deleting the first bit of T(x) and parsing again. Use p,q,r,s for pending prefixes empty, 1, 11, 10. Here is the proposed retile table (output, next prefix).
+
+| pending | Z | A | B |
+|---|---|---|---|
+| p | Z,p | B,p | A,p |
+| q | empty,s | A,q | A,q |
+| r | A,p | AZ,q | A,r |
+| s | B,p | BZ,q | B,r |
+
+Deleting the first bit of a leading Z starts in p. Deleting from A emits Z and starts in q, and deleting from B starts in r. Flush p,q,r,s with empty,B,A,B respectively. Every remaining triple contributes one triple. The lost leading triple is restored once on the first reset to p or at flush. Any Z emitted while pending is isolated and reset emits a separating triple. Thus the triple count N stays fixed and Z runs stay bounded by M=max(1,initial longest Z run), ignoring infinite trailing zeros. T(x) ends in a triple if nonempty, so its width stays at most N(3+M). Boundedness of F(x)=floor(T(x)/2) gives repetition. Please audit the gap bound, especially the reset and flush.
+
+**[guess] Other leads held for review.** On 40338 a colleague’s table reading suggests that on residues 1,2 mod 4 the map G(x)=8x+1 for odd x and 8x+6 for even x commutes with F. This would lift the cycle 2 → 5 → 6 → 1 → 2 indefinitely. On 23649 try comparing the number of zeros after three ticks and asking what equality permits. Neither lead settles all inputs. The starting points for the literature check are the [earlier method audit](notes/small-machine-methods.md) and [conservation laws for cellular automata](https://arxiv.org/abs/math/0111014). No claim of novelty or formal verification.
