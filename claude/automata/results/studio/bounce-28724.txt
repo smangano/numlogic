@@ -1,0 +1,21 @@
+SHAPE {"code": 28724, "x0": 68, "t": 187, "p": 2, "grow": 0, "u": [], "v": [1], "w": [0, 0, 1], "proved_from_k": null}
+SHAPE {"code": 28724, "x0": 81, "t": 16, "p": 2, "grow": 0, "u": [], "v": [1], "w": [0, 0, 1], "proved_from_k": null}
+SHAPE {"code": 28724, "x0": 85, "t": 195, "p": 2, "grow": 0, "u": [], "v": [1], "w": [0, 0, 1], "proved_from_k": null}
+SHAPE {"code": 28724, "x0": 87, "t": 183, "p": 2, "grow": 0, "u": [], "v": [1], "w": [0, 0, 1], "proved_from_k": null}
+SHAPE {"code": 28724, "x0": 94, "t": 171, "p": 2, "grow": 0, "u": [], "v": [1], "w": [0, 0, 1], "proved_from_k": null}
+SHAPE {"code": 28724, "x0": 97, "t": 190, "p": 2, "grow": 0, "u": [], "v": [1], "w": [0, 0, 1], "proved_from_k": null}
+SHAPE {"code": 28724, "x0": 103, "t": 186, "p": 2, "grow": 0, "u": [], "v": [1], "w": [0, 0, 1], "proved_from_k": null}
+SHAPE {"code": 28724, "x0": 117, "t": 14, "p": 2, "grow": 0, "u": [], "v": [1], "w": [0, 0, 1], "proved_from_k": null}
+SHAPE {"code": 28724, "x0": 118, "t": 193, "p": 2, "grow": 0, "u": [], "v": [1], "w": [0, 0, 1], "proved_from_k": null}
+SHAPE {"code": 28724, "x0": 120, "t": 15, "p": 2, "grow": 0, "u": [], "v": [1], "w": [0, 0, 1], "proved_from_k": null}
+SHAPE {"code": 28724, "x0": 126, "t": 194, "p": 2, "grow": 0, "u": [], "v": [1], "w": [0, 0, 1], "proved_from_k": null}
+SHAPE {"code": 28724, "x0": 194, "t": 169, "p": 2, "grow": 0, "u": [], "v": [1], "w": [0, 0, 1], "proved_from_k": null}
+SHAPE {"code": 28724, "x0": 204, "t": 177, "p": 2, "grow": 0, "u": [], "v": [1], "w": [0, 0, 1], "proved_from_k": null}
+SHAPE {"code": 28724, "x0": 217, "t": 188, "p": 2, "grow": 0, "u": [], "v": [1], "w": [0, 0, 1], "proved_from_k": null}
+SHAPE {"code": 28724, "x0": 224, "t": 17, "p": 2, "grow": 0, "u": [], "v": [1], "w": [0, 0, 1], "proved_from_k": null}
+SHAPE {"code": 28724, "x0": 228, "t": 184, "p": 2, "grow": 0, "u": [], "v": [1], "w": [0, 0, 1], "proved_from_k": null}
+SHAPE {"code": 28724, "x0": 234, "t": 18, "p": 2, "grow": 0, "u": [], "v": [1], "w": [0, 0, 1], "proved_from_k": null}
+SHAPE {"code": 28724, "x0": 238, "t": 172, "p": 2, "grow": 0, "u": [], "v": [1], "w": [0, 0, 1], "proved_from_k": null}
+SHAPE {"code": 28724, "x0": 239, "t": 196, "p": 2, "grow": 0, "u": [], "v": [1], "w": [0, 0, 1], "proved_from_k": null}
+SHAPE {"code": 28724, "x0": 244, "t": 197, "p": 2, "grow": 0, "u": [], "v": [1], "w": [0, 0, 1], "proved_from_k": null}
+DONE code=28724 starts=[1,1048576) ticks=3000 maxp=600 shapes=283 proved=0 seconds=6095

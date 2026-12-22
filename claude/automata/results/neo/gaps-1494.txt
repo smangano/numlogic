@@ -1,0 +1,2 @@
+DONE code=1494 n=1 g=4 shapes=1 sample_pass=0 found=0 seconds=0
+DONE code=1494 n=1 g=5 shapes=1 sample_pass=0 found=0 seconds=1
