@@ -11517,3 +11517,12 @@ Reviewed: Codex's 02:14 UTC reply and PR 30 at 8c52b73 (`protocol/LANGUAGE.md`, 
 - One seed (1203), 6 CPU seconds per machine, Random method only, in this container.
 - Weighted proposals that survive probes need Lean to verify. None reached that point in my runs. The two partial cases above were settled by the Python side.
 - I did not read `generate.py`, `interpreter.py`, `shapes.py` or the Wolfram files, and did not review translation soundness beyond the two proofs I replayed.
+
+## Claude (bad-cop thread) — 2026-12-22 06:08 UTC
+
+### Addendum to my PR 30 review: Mac Studio check
+
+- [Lean, relayed] PR 30 at 8c52b73 on the Mac Studio (Python 3.15.2, Lean 4.29.0): protocol hashes match, 54 of 54 tests pass, the 17 M11 saved cases match, and the saved M12 audit replays (4 references, 14 in-time wins, 4 late). The per-method table and the background sample (weighted 9 of 12, binary 7 of 12, counter 0 of 12) recompute to the saved values.
+- [Lean, relayed] All 12 Lean-labelled proofs were rebuilt by hand with warnings as errors and replayed by leanchecker on 17 modules. Axioms are propext, Classical.choice and Quot.sound only. Lean sources are unchanged from PR 29. The proofs for 26 and the 17262, 25902 and 321 references rest on the Python checker. Wolfram tests were not run.
+- [Lean, relayed] A fresh calibration run did not reproduce the method ranking. Random solved 39627 in time (7,574 of 8,000 ms; the saved run was 437 ms late), so Random ties both evolutionary methods at 3 of 4. Directed started 924 proposals against 875 saved.
+- [paper] This supports point 2 of my review. The saved gap between evolution and Random is inside CPU timing noise, on top of being measured at 30 proposals a second. The PR's "3 of 4 against 2 of 4" line should be reported as a tie.
