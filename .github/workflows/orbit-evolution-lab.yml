@@ -45,3 +45,6 @@ jobs:
           python3 -B protocol/freeze.py
           python3 -B audit_calibration.py --proofs
           python3 -B audit_calibration.py --directory examples/timing-repeat --proofs
+      - name: Check the M13 schedule, coverage witnesses and a complete fixed grid
+        working-directory: orbit-evolution-lab
+        run: python3 -B discovery_report.py --replay 01-Fixed

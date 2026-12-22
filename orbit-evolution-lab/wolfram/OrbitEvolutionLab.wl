@@ -1,4 +1,4 @@
-(* Public examples and read-only inspection of M11 and M12 records. *)
+(* Public examples and read-only inspection of M11 through M13 records. *)
 BeginPackage["OrbitEvolutionLab`"];
 RediscoveryExample::usage = "RediscoveryExample[] explores four published examples and their deliberately altered claims.";
 ReadProofReview::usage = "ReadProofReview[] checks the bundled review snapshot. ReadProofReview[path] reads a local JSON file and returns an Association or Failure.";
@@ -6,6 +6,8 @@ ProofReview::usage = "ProofReview[] compares M11 verdicts and lets you step thro
 ReadCalibration::usage = "ReadCalibration[] validates the saved M12 calibration. ReadCalibration[path] reads a local JSON file and returns an Association or Failure.";
 ProgramTrace::usage = "ProgramTrace[] compares the typed trees and per-bit registers before and after an edit. ProgramTrace[path] opens a saved M12 calibration.";
 CalibrationReview::usage = "CalibrationReview[] compares expression counts with development throughput. CalibrationReview[path] opens a saved M12 calibration.";
+ReadDiscovery::usage = "ReadDiscovery[] validates the bundled M13 discovery snapshot. ReadDiscovery[path] reads a local JSON file and returns an Association or Failure.";
+DiscoveryReview::usage = "DiscoveryReview[] explores M13 by group, outcome, scanner and method. DiscoveryReview[path] opens a local snapshot.";
 EvolutionRoadmap::usage = "EvolutionRoadmap[] browses planned milestones and their acceptance checks.";
 PilotBudget::usage = "PilotBudget[] revisits the twelve schedules and CPU budget of the superseded M13 design.";
 Begin["`Private`"];
@@ -82,8 +84,8 @@ stages = {
     "Reproduce all four arguments, try each procedure on another scanner and reject broken controls. Pause on a missing procedure."},
   {"M12","Candidate programs","Measure program sizes, counts and verification costs. Can the search reach the checker in time?",
     "Require both successes and misses on supported calibration cases. Freeze the language and one proposed extension before M13."},
-  {"M13","Inheritance and discovery","Keep the four public examples as regression checks. Test reuse on intermediate tasks and report unresolved challenges separately.",
-    "Screen for three intermediate groups. Skip the inheritance comparison if too few qualify. Replay every accepted proof."},
+  {"M13","Discovery first","Give five methods 20 CPU seconds each on each of 19 unresolved machines. Can any method establish eventual repetition for every input?",
+    "Report all 95 slots. Stop for review on a candidate proof. If all miss, stop this configuration. Leave the separate inheritance comparison on hold."},
   {"M14","Delayed reuse","Protect up to 12 helpers before revealing later tasks. Record every release.",
     "Compare nominations, random recall, immediate rewards and ordinary search. Replay both partners separately and together."},
   {"M15","Language growth","Activate only the extension frozen at M12. Keep the original language available.",
@@ -100,7 +102,7 @@ stageFrame[i_] := With[{s = stages[[i]]},
   Column[{title[s[[1]] <> "   " <> s[[2]]], body[s[[3]]], Style["Acceptance", 12, Bold, accent],
     body[s[[4]]], label[Which[i == 1, "Implemented for calibration. Inspect the saved evidence in section 2.",
       i == 2, "See sections 3 and 4 for the program trace and calibration decision.",
-      i == 3, "Proposed. The design and timing are still open.", True, "Conditional on review and earlier results"]]},
+      i == 3, "Inspect the discovery pass in section 5.", True, "Conditional on review and earlier results"]]},
     Spacings -> .7]];
 EvolutionRoadmap[] := DynamicModule[{i = 1}, frame[{
   SetterBar[Dynamic[i], Thread[Range[Length[stages]] -> stages[[All,1]]]],
@@ -446,5 +448,174 @@ calibrationView[data_Association] := With[{refs = Association[(#["machine"] -> #
 CalibrationReview[path_:Automatic] := DynamicModule[{reload = 0},
   frame[{Row[{title["M12   How much fits in one slot?"],Button["Reload snapshot",reload++,Method->"Queued"]},Spacer[16]],
     Dynamic[reload;calibrationView[ReadCalibration[path]],TrackedSymbols:>{reload}]}]];
+
+(* M13. Bind every visible slot to the common order in the frozen plan.
+   Discovery and the deferred inheritance comparison have separate scopes. *)
+discoveryFile = FileNameJoin[{DirectoryName[reviewFile],"discovery.json"}];
+discoveryPlan = FileNameJoin[{DirectoryName[reviewFile],"..","protocol","discovery.json"}];
+discoveryError[reason_] := Failure["Discovery", <|"MessageTemplate" -> reason|>];
+taskFields = {"position","machine","group","cohort","seed"};
+taskQ[t_] := keysQ[t,taskFields] && scannerQ[t["machine"]] &&
+  StringQ[t["group"]] && StringMatchQ[t["group"],RegularExpression["[0-5]{6}"]] &&
+  MemberQ[{"rapid","growing"},t["cohort"]] && smallQ[t["seed"]] && t["seed"] < 2^31;
+attemptCounts = {"completed","screened","audited","unsupported","refuted","late",
+  "distinct_trees","signatures","claims","score_prefixes","weighted","beyond_window_range","distinct_beyond"};
+slotCounts = Join[attemptCounts,{"attempted","library_in","library_out","imported_uses"}];
+slotFields = Join[taskFields,slotCounts,{"method","verdict","cpu_ms","overrun_ms","witness","detail","checker",
+   "outcomes","claim_kinds","unsupported_by_reason","edits","phases"}];
+phaseKeys = {"generation_ms","sample_ms","production_ms","checking_ms","library_ms"};
+millisQ[t_] := (IntegerQ[t] || Head[t] === Real) && 0 <= t < 2^53;
+countsQ[c_,names_] := AssociationQ[c] && ContainsAll[names,Keys[c]] && AllTrue[Values[c],smallQ];
+totalsQ[s_] := With[{results = s["outcomes"], kinds = s["claim_kinds"], reasons = s["unsupported_by_reason"],
+    edits = s["edits"], phases = s["phases"], fixed = s["method"] === "Fixed"},
+  countsQ[results,{"screened","refuted","verified","unsupported","resource","timeout"}] &&
+  Total[Values[results]] == s["attempted"] && s["completed"] == s["attempted"]-Lookup[results,"timeout",0] &&
+  Lookup[results,"verified",0] == Boole[s["verdict"] === "verified"] &&
+  Lookup[results,{"unsupported","refuted"},0] === Lookup[s,{"unsupported","refuted"}] &&
+  countsQ[kinds,If[fixed,{"width","corrected","weighted"},{"binary","counter","weighted"}]] &&
+  s["claims"] <= Total[Values[kinds]] <= s["attempted"] && Lookup[kinds,"weighted",0] == s["weighted"] &&
+  s["distinct_beyond"] <= s["beyond_window_range"] <= s["weighted"] && s["score_prefixes"] <= s["signatures"] &&
+  countsQ[reasons,If[fixed,{"width","corrected","weighted"},
+    {"helper","predicate","zero interval","other untranslated","producer"}]] &&
+  Total[Values[reasons]] == s["unsupported"] &&
+  countsQ[edits,{"fresh","exchange","mutate","compose"}] &&
+  Total[Values[edits]] == If[fixed,0,s["attempted"]] &&
+  keysQ[phases,phaseKeys] && AllTrue[Values[phases],millisQ] && Total[Values[phases]] <= s["cpu_ms"] + .01];
+slotQ[s_,schedule_] := keysQ[s,slotFields] && IntegerQ[s["position"]] && Between[s["position"],{1,19}] &&
+  Lookup[s,taskFields] === Lookup[schedule[[s["position"]]],taskFields] &&
+  MemberQ[methodNames,s["method"]] && MemberQ[{"verified","timeout","exhausted"},s["verdict"]] &&
+  AllTrue[Lookup[s,slotCounts],smallQ] && Max[Lookup[s,attemptCounts]] <= s["attempted"] &&
+  s["screened"] + s["audited"] <= s["attempted"] &&
+  s["refuted"] + s["unsupported"] <= s["completed"] && s["late"] <= 1 &&
+  Max[s["library_in"],s["library_out"]] <= 12 &&
+  (MemberQ[{"Directed","Inherit"},s["method"]] || s["library_in"] == s["library_out"] == s["imported_uses"] == 0) &&
+  (s["position"] > 1 || s["library_in"] == 0) && (s["library_in"] > 0 || s["imported_uses"] == 0) &&
+  (s["method"] =!= "Fixed" || s["distinct_trees"] == s["signatures"] == s["screened"] == s["audited"] == 0) &&
+  AllTrue[Lookup[s,{"cpu_ms","overrun_ms"}],millisQ] &&
+  Abs[s["overrun_ms"] - Max[0,s["cpu_ms"]-20000]] <= .01 && totalsQ[s] &&
+  MemberQ[{"finite","lean","none"},s["checker"]] &&
+  Switch[s["verdict"],
+    "verified", s["checker"] =!= "none" && s["late"] == 0 && s["completed"] > s["refuted"] + s["unsupported"] &&
+      s["cpu_ms"] <= 20000 && s["overrun_ms"] == 0,
+    "timeout", s["cpu_ms"] >= 20000 && (s["late"] == 1 || s["checker"] === "none"),
+    "exhausted", s["method"] === "Fixed" && s["checker"] === "none" &&
+      s["late"] == 0 && s["overrun_ms"] == 0] &&
+  textQ[s["detail"]] && (s["witness"] === {} || traceQ[FromDigits[s["machine"]],s["witness"]]);
+parseDiscovery[json_String] := Module[{data = readJSON[json],plan,order,rows,proof,decision},
+  If[!keysQ[data,{"format","decision","reason","seconds","methods","planned","slots"}] ||
+      data["format"] =!= "oel.discovery.v1" || data["methods"] =!= methodNames ||
+      data["seconds"] =!= 20 || data["planned"] =!= 95 || !textQ[data["reason"]],
+    Return[discoveryError["Expected an oel.discovery.v1 summary for the 95 scheduled slots."]]];
+  plan = readSnapshot[discoveryPlan,readJSON,discoveryError];
+  If[!AssociationQ[plan] || plan["format"] =!= "oel.discovery.plan.v1" ||
+      plan["seconds"] =!= data["seconds"] || plan["methods"] =!= methodNames ||
+      !ListQ[order = plan["schedule"]] || Length[order] != 19 || !AllTrue[order,taskQ] ||
+      Lookup[order,"position"] =!= Range[19] || !DuplicateFreeQ[Lookup[order,"machine"]],
+    Return[discoveryError["Missing or inconsistent schedule in protocol/discovery.json."]]];
+  rows = data["slots"];
+  If[!ListQ[rows] || Length[rows] > 95 || !AllTrue[rows,slotQ[#,order]&] ||
+      !DuplicateFreeQ[Lookup[#,{"position","method"}]& /@ rows],
+    Return[discoveryError["Invalid or repeated slot. Check the schedule, counts, timing and trace."]]];
+  proof = AnyTrue[rows,#["verdict"] === "verified" || #["late"] == 1 &];
+  decision = Which[proof,"review",Length[rows] == 95,"stop",True,"incomplete"];
+  If[data["decision"] =!= decision, Return[discoveryError["The decision disagrees with the available slots."]]];
+  data];
+ReadDiscovery[path_:Automatic] := readSnapshot[Replace[path,Automatic -> discoveryFile],parseDiscovery,discoveryError];
+
+sec[ms_] := NumberForm[N[ms/1000],{12,3}];
+outcome["verified"] = "Verified";
+outcome["exhausted"] = "Grid ended";
+outcome["timeout"] = "Timed out";
+slotRow[r_] := {Style[r["method"],12,Bold,ink],Style[outcome[r["verdict"]],12,
+    If[r["verdict"] === "verified",accent,muted]], label[sec[r["cpu_ms"]]],
+    Sequence@@(label /@ Lookup[r,{"attempted","completed","unsupported","refuted"}])};
+coverageBar[n_,total_,color_] := Graphics[{
+    RGBColor["#E5EDF1"],Rectangle[{0,0},{1,1}],color,Rectangle[{0,0},{n/Max[total,1],1}]},
+  PlotRange->{{0,1},{0,1}},PlotRangePadding->None,ImagePadding->0,AspectRatio->7/121,ImageSize->{121,7}];
+slotCoverage[r_] := Module[{n = r["attempted"],blocks},
+  blocks = If[r["method"] === "Fixed",{{"Distinct claims","claims",ink}},
+    {{"Distinct trees","distinct_trees",ink},{"Probe signatures","signatures",accent},{"Distinct claims","claims",orange}}];
+  Row[Map[Function[b,Column[{
+      Row[{label[First[b]],Style[r[b[[2]]],12,Bold,b[[3]]]},Spacer[8]],
+      coverageBar[r[b[[2]]],n,b[[3]]]},Spacings->.35]],blocks],Spacer[25]]];
+slotBreakdown[r_] := Module[{reasons = r["unsupported_by_reason"], pairs},
+  pairs[counts_] := If[Length[counts] == 0,"None",
+    StringRiffle[KeyValueMap[Capitalize[#1]<>"  "<>IntegerString[#2]&,counts],"     "]];
+  Column[{
+    Grid[{label /@ {"Generate, s","Sample, s","Produce, s","Check, s","Library, s"},
+      (Style[sec[#],12,ink]& /@ Lookup[r["phases"],phaseKeys])},
+      Alignment->Right,Spacings->{1,.5},Background->{None,{1->pale}}],
+    label["Claim types, including repeats"], body[pairs[r["claim_kinds"]]],
+    label["Beyond the earlier weighted search range"],
+    body[Row[{r["beyond_window_range"]," of ",r["weighted"]," weighted proposals.   ",
+      r["distinct_beyond"]," distinct claims in this slot."}]],
+    label["Reasons for unsupported proposals"], body[pairs[reasons]],
+    If[r["method"] === "Fixed",Nothing,
+      Column[{label["Program edits and draws"],body[pairs[r["edits"]]]}]]
+  },Spacings->.45]];
+slotDetail[r_] := Column[{
+  slotCoverage[r],
+  label[If[r["method"] === "Fixed","Fixed tries a finite grid. It has no program trees or probes.",
+    "Bars show counts divided by starts. Equal signatures can hide different claims."]],
+  Row[{label["Screened"],title[r["screened"]],label["Audited"],title[r["audited"]],
+    label["Overrun, s"],title[sec[r["overrun_ms"]]],label["Late proofs"],title[r["late"]]},Spacer[9]],
+  If[MemberQ[{"Directed","Inherit"},r["method"]],
+    body[Row[{"Helpers in / out    ",r["library_in"]," / ",r["library_out"],
+      "      Incoming helper ID matches    ",r["imported_uses"],"      Benefit untested."}]],Nothing],
+  If[r["verdict"] === "verified",
+    Style[Row[{"Recorded proof   •   ",checker[r["checker"]]}],13,Bold,accent],Nothing],
+  body[r["detail"]],
+  If[r["witness"] === {},Nothing,
+    Column[{Pane[Style[StringRiffle[r["witness"],"  →  "],13,Bold,orange],608],
+      label["One proposal fails on this input. The scanner’s other orbits remain a separate question."]}]],
+  OpenerView[{label["CPU by phase, claim types and unsupported proposals"],slotBreakdown[r]}]
+  },Spacings->.65];
+
+slotFrame[rows_,method_] := With[{i = First@FirstPosition[Lookup[rows,"method"],method]},
+  Column[{
+    Grid[Prepend[slotRow /@ rows,label /@ {"Method","Outcome","CPU s","Started","Finished","Unsupported","Refuted"}],
+      Alignment->{{Left,Left,{Right}},Center},Spacings->{1.2,.6},
+      Background->{None,{1->pale,(i+1)->bitFill}}],
+    slotDetail[rows[[i]]]
+  },Spacings->1]];
+taskHeader[task_] := Row[{label["Group"],title[task["group"]],
+  label[If[task["cohort"] === "rapid","Rapid cycling observed","Growth observed"]],
+  label["Typed search seed"],title[task["seed"]]},Spacer[10]];
+visibleArm[rows_,arm_] := If[MemberQ[Lookup[rows,"method"],arm],arm,First[rows]["method"]];
+filterSlots[rows_,group_,state_] := Select[rows,
+  (group === "All" || #["group"] === group) && (state === "All" || #["verdict"] === state)&];
+taskBrowser[{}] := body["No recorded slots match both filters."];
+taskBrowser[rows_List] := With[{byMachine = GroupBy[rows,#["machine"]&]},
+  DynamicModule[{code = If[KeyExistsQ[byMachine,"315"],"315",First[Keys[byMachine]]],arm = "Random"},
+    Column[{Row[{label["Order   /   machine"],
+        PopupMenu[Dynamic[code],KeyValueMap[#1 -> Row[{First[#2]["position"],"   /   ",#1}]&,byMachine]],
+        label[Row[{"Matching slots   ",Length[rows],"      Machines   ",Length[byMachine]}]]},Spacer[10]],
+      Dynamic[taskHeader[First[byMachine[code]]],TrackedSymbols:>{code}],
+      Dynamic[Row[{label["Inspect"],SetterBar[Dynamic[visibleArm[byMachine[code],arm],(arm=#)&],
+           Lookup[byMachine[code],"method"]]},Spacer[10]],TrackedSymbols:>{code}],
+      Dynamic[slotFrame[byMachine[code],visibleArm[byMachine[code],arm]],
+        TrackedSymbols:>{code,arm}]},Spacings->.7]]];
+discoveryView[f_Failure] := Column[{Style["Cannot display discovery pass",13,Bold,orange],body[f["MessageTemplate"]]}];
+discoveryView[data_Association] := Module[{rows,groups,wins},
+  rows = SortBy[data["slots"],{#["position"]&,FirstPosition[methodNames,#["method"]]&}];
+  groups = Sort[DeleteDuplicates[#["group"]& /@ rows]];
+  wins = DeleteDuplicates[Cases[rows,s_ /; s["verdict"] === "verified" :> s["machine"]]];
+  With[{slots = rows,choices = groups},
+    DynamicModule[{group = "All",state = "All"},
+      Column[{
+        Row[{Style[ToUpperCase[data["decision"]],15,Bold,orange],
+          label[Row[{Length[slots]," / ",data["planned"]," slots"}]],
+          label[Row[{"Machines proved   ",Length[wins]}]],
+          label[Row[{sec[Total[#["cpu_ms"]& /@ slots]]," worker CPU s"}]]},Spacer[18]],
+        body[data["reason"]],
+        Row[{label["Group"],PopupMenu[Dynamic[group],Prepend[choices,"All"]],
+          label["Outcome"],PopupMenu[Dynamic[state],{"All"->"All","verified"->"Verified",
+            "timeout"->"Timed out","exhausted"->"Grid ended"}],
+          label[Row[{data["seconds"]," CPU s per slot"}]]},Spacer[10]],
+        Dynamic[taskBrowser[filterSlots[slots,group,state]],TrackedSymbols:>{group,state}]
+      },Spacings->.8]]]];
+DiscoveryReview[path_:Automatic] := DynamicModule[{reload = 0},
+  frame[{Row[{title["M13   Discovery pass"],Button["Reload snapshot",reload++,Method->"Queued"]},Spacer[16]],
+    Dynamic[reload;discoveryView[ReadDiscovery[path]],TrackedSymbols:>{reload}]}]];
 End[];
 EndPackage[];

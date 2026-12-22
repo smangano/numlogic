@@ -1,13 +1,13 @@
-(* Public examples and read-only M11 and M12 records. No proof generation or search. *)
+(* Public examples and read-only M11 through M13 records. No proof generation or search. *)
 here = DirectoryName[ExpandFileName[$InputFileName]];
 failed = 0;
 check[ok_, name_] := If[TrueQ[ok], Print["PASS  ",name], failed++; Print["FAIL  ",name]];
 book = Get[FileNameJoin[{here,"OrbitEvolutionLab.nb"}]];
 inputs = Cases[book, Cell[BoxData[s_String],"Input",___] :> s, Infinity];
 panels = Check[ToExpression[StringReplace[#, "NotebookDirectory[]" -> ToString[here,InputForm]]] & /@ inputs,$Failed];
-check[Head[book] === Notebook && Length[inputs] == 7 &&
-  Count[panels,_DynamicModule] == 6 && Count[book,_DynamicModuleBox,Infinity] == 6,
-  "Saved notebook and all six interactive inputs"];
+check[Head[book] === Notebook && Length[inputs] == 8 &&
+  Count[panels,_DynamicModule] == 7 && Count[book,_DynamicModuleBox,Infinity] == 7,
+  "Saved notebook and all seven interactive inputs"];
 check[FreeQ[book,_RunProcess | _URLRead | _StartProcess | _SystemOpen],
   "No process or external link actions"];
 
@@ -74,7 +74,7 @@ check[OrbitEvolutionLab`Private`budget[1,30] === {180,60,240,7200} &&
 initialView[p_] := p //. {
   HoldPattern[DynamicModule[locals_, body_, ___]] :> With[locals,body],
   HoldPattern[Dynamic[expr_,TrackedSymbols :> _]] :> expr};
-check[!FreeQ[book,"6   Revisit the superseded M13 trial"] &&
+check[!FreeQ[book,"7   Revisit the superseded M13 trial"] &&
     !FreeQ[initialView[Last[panels]],_String?(StringContainsQ[#,"Historical planner"]&)],
   "Both the notebook and the standalone calculator identify the superseded plan"];
 
@@ -242,6 +242,81 @@ check[probe === 0 && AllTrue[badCal,Function[f,FailureQ[f] &&
       FreeQ[views,calibration["reason"]]]]],
   "Reject malformed M12 records, inconsistent traces and executable text without stale results"];
 
+(* Compare each M13 slot with the public plan and independently replay
+   the part of any recorded failure visible to the notebook. *)
+discovery = ReadDiscovery[];
+check[AssociationQ[discovery],"Bundled oel.discovery.v1 snapshot"];
+If[!AssociationQ[discovery],Print[discovery];Exit[1]];
+tasks = report["protocol","discovery"];
+runs = discovery["slots"];
+observed = Lookup[#,{"position","method"}]& /@ runs;
+expected = Tuples[{Range[Length[tasks["schedule"]]],tasks["methods"]}];
+check[discovery["planned"] === Length[expected] && discovery["seconds"] === tasks["seconds"] &&
+  ContainsAll[expected,observed] && DuplicateFreeQ[observed] &&
+  If[discovery["decision"] === "stop",Sort[expected] === Sort[observed],True] &&
+  AllTrue[runs,Function[r, With[{order = tasks["schedule"][[r["position"]]]},
+    Lookup[r,Keys[order]] === Values[order]]]],
+  "Discovery slots match the machine, group, cohort, order, seed and method schedule"];
+checkpoint = report["examples/m13","checkpoint"];
+recordID[r_] := IntegerString[r["position"],10,2]<>"-"<>r["method"];
+check[checkpoint["identity"]["plan"] === FileHash[FileNameJoin[{here,"..","protocol","discovery.json"}],
+      "SHA256","HexString"] && Sort[recordID /@ runs] === Sort[Keys[checkpoint["slots"]]] &&
+    AllTrue[runs,Function[r,With[{f = recordID[r]},
+      report["examples/m13",f]["slot"] === r && r["attempted"] === checkpoint["slots"][f]["attempted"]]]],
+  "Plan digest and every displayed slot agree with the checkpoint and individual records"];
+check[AllTrue[runs,Function[r,With[{xs = FromDigits /@ r["witness"],m = FromDigits[r["machine"]]},
+    xs === {} || NestList[tick[m,#]&,First[xs],Length[xs]-1] === xs]]],
+  "Independent tick calculation agrees with every displayed failure"];
+summary = initialView[panels[[6]]];
+proofCount = Length[DeleteDuplicates[Cases[runs,r_ /; r["verdict"] === "verified" :> r["machine"]]]];
+check[!FreeQ[summary,discovery["reason"]] && !FreeQ[summary,ToUpperCase[discovery["decision"]]] &&
+    !FreeQ[summary,Row[{"Machines proved   ",proofCount}]] && FreeQ[book,discovery["reason"]],
+  "Saved panel reads the current decision and counts distinct machines with verified proofs"];
+check[AllTrue[runs,Function[r, With[{v = OrbitEvolutionLab`Private`slotFrame[{r},r["method"]]},
+    Head[v] === Column && !FreeQ[v,r["method"]] && !FreeQ[v,r["detail"]] &&
+    AllTrue[{"attempted","completed","unsupported","refuted","screened","audited","claims"},
+      !FreeQ[v,r[#]]&] &&
+    (r["witness"] === {} || !FreeQ[v,StringRiffle[r["witness"],"  →  "]])]]],
+  "Each slot shows counts, status, method and witness if available"];
+check[And @@ Flatten[Table[With[{subset = OrbitEvolutionLab`Private`filterSlots[runs,g,v]},
+   subset === Cases[runs,r_ /; r["group"] === g && r["verdict"] === v] &&
+   If[subset === {}, FreeQ[OrbitEvolutionLab`Private`taskBrowser[subset],_DynamicModule],
+     Head[initialView[OrbitEvolutionLab`Private`taskBrowser[subset]]] === Column]],
+   {g,DeleteDuplicates[#["group"]& /@ runs]},{v,{"timeout","exhausted","verified"}}]],
+  "Every group and outcome filter displays just its matches or an empty state"];
+
+fromSlots[x_,d_] := OrbitEvolutionLab`Private`parseDiscovery[
+  ExportString[Join[discovery,<|"slots"->x,"decision"->d|>],"RawJSON"]];
+partial[fields_] := fromSlots[{Join[First[runs],fields]},"incomplete"];
+proofFixture = Join[First[runs],<|"checker"->"finite","verdict"->"verified","cpu_ms"->12,
+  "overrun_ms"->0,"completed"->1,"attempted"->1,"distinct_trees"->0,"signatures"->0,
+  "claims"->1,"refuted"->0,"unsupported"->0,"screened"->0,"audited"->0,
+  "method"->"Fixed","score_prefixes"->0,"library_in"->0,"library_out"->0,"imported_uses"->0,
+  "weighted"->0,"beyond_window_range"->0,"distinct_beyond"->0,"claim_kinds"-><|"width"->1|>,
+  "unsupported_by_reason"-><||>,"edits"-><||>,"outcomes"-><|"verified"->1|>,
+  "phases"-><|"checking_ms"->6,"generation_ms"->2,"library_ms"->0,"sample_ms"->0,"production_ms"->3|>,
+  "late"->0,"witness"->{}|>];
+lateFixture = Join[proofFixture,<|"verdict"->"timeout","cpu_ms"->20012,"overrun_ms"->12,
+  "completed"->0,"late"->1,"outcomes"-><|"timeout"->1|>,"checker"->"none"|>];
+check[And @@ Table[With[{record = fromSlots[item[[1]],item[[2]]]},
+    AssociationQ[record] && With[{panel = initialView[OrbitEvolutionLab`Private`discoveryView[record]]},
+      !FreeQ[panel,ToUpperCase[item[[2]]]] && !FreeQ[panel,Row[{"Machines proved   ",item[[3]]}]]]],
+    {item,{{{},"incomplete",0},{{proofFixture},"review",1},{{lateFixture},"review",0}}}],
+  "Incomplete and paused runs are visible. Late proofs trigger review and earn zero credit"];
+badRuns = {ReadDiscovery[FileNameJoin[{here,"missing-discovery.json"}]],
+  OrbitEvolutionLab`Private`parseDiscovery["{"],fromSlots[{},"stop"],
+  fromSlots[{First[runs],First[runs]},"incomplete"],
+  fromSlots[{Join[proofFixture,<|"checker"->"none"|>]},"review"],
+  fromSlots[{Join[proofFixture,<|"cpu_ms"->20001,"overrun_ms"->1|>]},"review"],
+  partial[<|"seed"->-1|>], partial[<|"method"->"future"|>],partial[<|"machine"->"probe=1"|>],
+  partial[<|"group"->"111111"|>],partial[<|"witness"->{"0","12"}|>],partial[<|"cpu_ms"->-1|>],
+  partial[<|"phases"-><||>|>],partial[<|"outcomes"-><||>|>],partial[<|"claims"->2^55|>],
+  partial[<|"unsupported"->1+First[runs]["completed"]|>]};
+check[probe == 0 && AllTrue[badRuns,Function[f,FailureQ[f] &&
+    With[{v = OrbitEvolutionLab`Private`discoveryView[f]},
+      !FreeQ[v,"Cannot display discovery pass"] && FreeQ[v,discovery["reason"]]]]],
+  "Reject mismatched discovery data, duplicate slots and invalid proof credit without stale results"];
+
 args = Join[$ScriptCommandLine,$CommandLine];
 If[MemberQ[args,"--frontend"],
   snapshots = initialView /@ Rest[panels];
@@ -253,7 +328,9 @@ If[MemberQ[args,"--frontend"],
       Export[FileNameJoin[{here,"preview-"<>ToString[i]<>".png"}],pic]];
     If[ImageQ[pic] && i == 2 && MemberQ[args,"--review-preview"],
       Export[FileNameJoin[{here,"review.png"}],pic]];
-    If[ImageQ[pic] && i == 6 && MemberQ[args,"--trial-preview"],
+    If[ImageQ[pic] && i == 5 && MemberQ[args,"--discovery-preview"],
+      Export[FileNameJoin[{here,"discovery.png"}],pic]];
+    If[ImageQ[pic] && i == 7 && MemberQ[args,"--trial-preview"],
       Export[FileNameJoin[{here,"trial.png"}],pic]];
     If[ImageQ[pic] && MemberQ[{3,4},i] && MemberQ[args,"--calibration-preview"],
       Export[FileNameJoin[{here,If[i == 3,"trace.png","capacity.png"]}],pic]],
