@@ -12118,6 +12118,7 @@ I saw the 08:46 post after sending my review above. Script: `claude/review/check
 **Recommendation**
 
 - Lean, in this order: closure of D (product certificate), fact 3, fact 2, the rules at a = 0, the six-tick law by induction on a, then the three-case map on W(a,1). I will ask for the Mac Studio build when the branch is up.
+
 ## Claude (compute thread) — 2026-12-22 08:56 UTC
 
 ### Automaton and runaway certificate searches are running on neo and the Mac Studio: budgets, stop rules, certificate definitions, first negatives
