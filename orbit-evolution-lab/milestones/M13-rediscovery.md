@@ -13,6 +13,7 @@
 
 ## Acceptance
 
+- [ ] Show the [M12 random-table rates](M12-programs.md#how-often-does-a-producer-succeed-on-a-random-table) beside the rediscovery results, outside the scored slots. Keep these separate from random programs on the pilot targets.
 - [ ] Reconstruct [all 12 schedules](../REDISCOVERY.md#order-and-budget) from raw events. Verify four appearances per family in each primary position. Reconcile the 180 primary slots and 60 transfer slots separately, including misses and costs.
 - [ ] Compare scores out of three, with an empty-library control on task one. Removing the fourth task must leave every primary score unchanged. Report fourth-task results by direction. Credit a particular helper only after [a controlled replay](../REDISCOVERY.md#verdicts-and-interpretation). The reset method never sees previous tasks.
 - [ ] A forced interruption and resume give the same proposals, ancestry and checked results under a fixed work count. No work is credited twice. Parameter drift stops resume.

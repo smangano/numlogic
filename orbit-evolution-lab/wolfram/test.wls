@@ -1,13 +1,13 @@
-(* The planning panels replay public examples only. *)
+(* Public examples and read-only M11 review. No proof generation or search. *)
 here = DirectoryName[ExpandFileName[$InputFileName]];
 failed = 0;
 check[ok_, name_] := If[TrueQ[ok], Print["PASS  ",name], failed++; Print["FAIL  ",name]];
 book = Get[FileNameJoin[{here,"OrbitEvolutionLab.nb"}]];
 inputs = Cases[book, Cell[BoxData[s_String],"Input",___] :> s, Infinity];
 panels = Check[ToExpression[StringReplace[#, "NotebookDirectory[]" -> ToString[here,InputForm]]] & /@ inputs,$Failed];
-check[Head[book] === Notebook && Length[inputs] == 4 &&
-  Count[panels,_DynamicModule] == 3 && Count[book,_DynamicModuleBox,Infinity] == 3,
-  "Saved notebook and all three interactive inputs"];
+check[Head[book] === Notebook && Length[inputs] == 5 &&
+  Count[panels,_DynamicModule] == 4 && Count[book,_DynamicModuleBox,Infinity] == 4,
+  "Saved notebook and all four interactive inputs"];
 check[FreeQ[book,_RunProcess | _URLRead | _StartProcess | _SystemOpen],
   "No process or external link actions"];
 
@@ -18,10 +18,11 @@ actions = Cases[book, DynamicModuleBox[vars_, contents_, ___] :>
 check[First[actions] === {3,4}, "Previous and Next from tick four"];
 
 (* Recompute the traces directly from the six base-six digits. *)
-tick[code_,x_] := Module[{q=0, i, d, out=0},
-  Do[d = Mod[Quotient[code, 6^(2 q + BitGet[x,i])], 6];
-    q = Quotient[d,2]; out += Mod[d,2] 2^i, {i,0,IntegerLength[x,2]+1}];
-  Quotient[out,2]];
+tick[code_,x_] := Module[{q = 0, table, bits, out},
+  table = Reverse[IntegerDigits[code,6,6]];
+  bits = Join[If[x == 0,{},Reverse[IntegerDigits[x,2]]],{0,0}];
+  out = Table[With[{d = table[[2 q+b+1]]}, q = Quotient[d,2]; Mod[d,2]],{b,bits}];
+  FromDigits[Reverse[Rest[out]],2]];
 metric[321|25902,n_] := Max[Prepend[Length /@ Select[Split[IntegerDigits[n,2]],First[#] == 0 &],0]];
 metric[17262,n_] := FromDigits[1-IntegerDigits[n,2],2];
 metric[17169,n_] := Module[{w = FromDigits[#,2] & /@ Partition[IntegerDigits[n,2],4,1]},
@@ -70,18 +71,70 @@ check[OrbitEvolutionLab`Private`budget[1,30] === {180,60,240,7200} &&
   OrbitEvolutionLab`Private`budget[2,5] === {360,120,480,2400} &&
   OrbitEvolutionLab`Private`budget[10,120] === {1800,600,2400,288000}, "Proposed and alternate CPU budgets"];
 
+initialView[p_] := p //. {
+  HoldPattern[DynamicModule[locals_, body_, ___]] :> With[locals,body],
+  HoldPattern[Dynamic[expr_,TrackedSymbols :> _]] :> expr};
+
+(* Compare the displayed values with the data actually saved by the driver. *)
+review = ReadProofReview[];
+check[AssociationQ[review], "Bundled oel.review.v1 snapshot"];
+If[!AssociationQ[review], Print[review]; Exit[1]];
+cases = review["cases"];
+byCode = GroupBy[cases,#["machine"]&];
+check[AllTrue[IntegerString /@ Keys[examples], Function[code,
+    KeyExistsQ[byCode,code] &&
+      ContainsAll[Lookup[byCode[code],"verdict"],{"verified","refuted"}]]],
+  "An accepted case and a refutation for each public example"];
+check[AllTrue[Select[cases,#["verdict"] === "refuted" &], Function[c,
+    With[{xs = FromDigits /@ c["trace"],code = FromDigits[c["machine"]]},
+      NestList[tick[code,#]&,First[xs],Length[xs]-1] === xs]]],
+  "Counterexamples replay from tick zero"];
+check[!FreeQ[initialView[panels[[3]]], First[cases]["id"]] &&
+  FreeQ[book,First[cases]["id"]], "Saved panel loads current data without embedding the results"];
+check[And @@ Table[With[{view = initialView[OrbitEvolutionLab`Private`caseFrame[{c},1]],
+    summary = OrbitEvolutionLab`Private`caseSummary[c]},
+    Head[view] === Column && !FreeQ[view,c["id"]] && !FreeQ[view,c["verdict"]] &&
+    !FreeQ[view,c["production_ms"]] && !FreeQ[view,c["checking_ms"]] &&
+    (summary === "" || !FreeQ[view,summary]) && AllTrue[c["obligations"], Function[o,
+      !FreeQ[view,o["name"]] && !FreeQ[view,o["detail"]] && !FreeQ[view,o["status"]]]] &&
+    (!FreeQ[view,"Counterexample"] === (c["verdict"] === "refuted"))],{c,cases}],
+  "Inspect each verdict, cost, obligation and counterexample"];
+
+parse[text_] := OrbitEvolutionLab`Private`parseReview[text];
+load[cs_] := parse[ExportString[<|"format"->"oel.review.v1","cases"->cs|>,"RawJSON"]];
+verified = SelectFirst[cases,#["verdict"] === "verified" &];
+refuted = SelectFirst[cases,#["verdict"] === "refuted" &];
+check[AllTrue[{"lean","finite"},Function[k,
+    With[{v = Join[verified,<|"checker"->k|>]},
+      AssociationQ[load[{v}]] && !FreeQ[OrbitEvolutionLab`Private`caseFrame[{v},1],
+        If[k === "lean","Lean","Exact finite"]]]]], "Distinct Lean and exact finite labels"];
+check[AssociationQ[load[{Join[refuted,<|"machine" -> "25902","trace" -> {"0",ToString[tick[25902,0]]}|>]}]] &&
+  !FreeQ[initialView[OrbitEvolutionLab`Private`traceFrame[{"0"}]],"0    Empty input word"],
+  "The zero input uses the empty word"];
+bad = {ReadProofReview[FileNameJoin[{here,"missing-review.json"}]],
+  parse["{"], parse["{\"format\":\"future\",\"cases\":[]}"], load[{}], load[{verified,verified}],
+  parse[StringReplace[ExportString[review,"RawJSON"],"\"format\"" -> "\"format\":0,\"format\""]],
+  load[{Join[verified,<|"unknown" -> True|>]}],load[{Join[verified,<|"checking_ms" -> -1|>]}],
+  load[{Join[verified,<|"machine" -> "1"|>]}], load[{Join[verified,<|"trace" -> {"0","1"}|>]}],
+  load[{Join[verified,<|"checker" -> "none"|>]}],load[{Join[verified,<|"obligations" -> {}|>]}],
+  load[{Join[refuted,<|"trace" -> {"007"}|>]}], load[{Join[refuted,<|"trace" -> {"x"}|>]}],
+  load[{Join[refuted,<|"machine" -> "321", "trace" -> {"86","172"}|>]}]};
+check[AllTrue[bad,Function[f,FailureQ[f] &&
+    With[{v = OrbitEvolutionLab`Private`reviewView[f]},
+      !FreeQ[v,"Cannot display proof review"] && FreeQ[v,verified["id"]]]]],
+  "Missing, malformed and inconsistent reviews show an error without stale verdicts"];
+
 args = Join[$ScriptCommandLine,$CommandLine];
 If[MemberQ[args,"--frontend"],
-  initialView[p_] := p //. {
-    HoldPattern[DynamicModule[locals_, body_, ___]] :> With[locals,body],
-    HoldPattern[Dynamic[expr_,TrackedSymbols :> _]] :> expr};
   snapshots = initialView /@ Rest[panels];
   snapshots = Append[snapshots,OrbitEvolutionLab`Private`exampleFrame[17169,2,True]];
   Do[
     pic = UsingFrontEnd[Rasterize[snapshots[[i]], "Image", LightDark -> "Light", ImageResolution -> 96]];
     check[ImageQ[pic] && First[ImageDimensions[pic]] > 500,Row[{"Rendered panel ",i}]];
     If[ImageQ[pic] && MemberQ[args,"--preview"],
-      Export[FileNameJoin[{here,"preview-"<>ToString[i]<>".png"}],pic]],
+      Export[FileNameJoin[{here,"preview-"<>ToString[i]<>".png"}],pic]];
+    If[ImageQ[pic] && i == 2 && MemberQ[args,"--review-preview"],
+      Export[FileNameJoin[{here,"review.png"}],pic]],
     {i,Length[snapshots]}]];
 If[failed > 0, Exit[1]];
-Print["PASS  Orbit Evolution Lab planning notebook"];
+Print["PASS  Orbit Evolution Lab notebook"];

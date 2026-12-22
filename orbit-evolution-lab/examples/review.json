@@ -1,0 +1,401 @@
+{
+  "format": "oel.review.v1",
+  "cases": [
+    {
+      "verdict": "verified",
+      "checker": "finite",
+      "obligations": [
+        {
+          "name": "Run induction",
+          "status": "passed",
+          "detail": "4 bounds cover initialization, both bits and flush."
+        },
+        {
+          "name": "Terminal return",
+          "status": "passed",
+          "detail": "73 states check return at or below 1."
+        }
+      ],
+      "trace": [],
+      "detail": "Longest zero run, floor 1, delay 1, period 2. Every orbit eventually repeats.",
+      "id": "321-counter",
+      "machine": "321",
+      "method": "counter",
+      "production_ms": 43,
+      "checking_ms": 47
+    },
+    {
+      "verdict": "refuted",
+      "checker": "witness",
+      "obligations": [
+        {
+          "name": "Proposed premise",
+          "status": "failed",
+          "detail": "Run 1 is at or below the floor. Ticks 0 and 2 differ."
+        }
+      ],
+      "trace": [
+        "86",
+        "171",
+        "254"
+      ],
+      "detail": "Longest zero run, floor 1, delay 0, period 2. Run 1 is at or below the floor. Ticks 0 and 2 differ.",
+      "id": "321-broken",
+      "machine": "321",
+      "method": "counter",
+      "production_ms": 45,
+      "checking_ms": 44
+    },
+    {
+      "verdict": "verified",
+      "checker": "finite",
+      "obligations": [
+        {
+          "name": "Run induction",
+          "status": "passed",
+          "detail": "4 bounds cover initialization, both bits and flush."
+        },
+        {
+          "name": "Terminal return",
+          "status": "passed",
+          "detail": "25 states check return at or below 0."
+        }
+      ],
+      "trace": [],
+      "detail": "Longest zero run, floor 0, delay 1, period 1. Every orbit eventually repeats.",
+      "id": "25902-counter",
+      "machine": "25902",
+      "method": "counter",
+      "production_ms": 45,
+      "checking_ms": 45
+    },
+    {
+      "verdict": "refuted",
+      "checker": "witness",
+      "obligations": [
+        {
+          "name": "Proposed premise",
+          "status": "failed",
+          "detail": "Run 0 is at or below the floor. Ticks 0 and 1 differ."
+        }
+      ],
+      "trace": [
+        "511",
+        "1023"
+      ],
+      "detail": "Longest zero run, floor 0, delay 0, period 1. Run 0 is at or below the floor. Ticks 0 and 1 differ.",
+      "id": "25902-broken",
+      "machine": "25902",
+      "method": "counter",
+      "production_ms": 44,
+      "checking_ms": 44
+    },
+    {
+      "verdict": "verified",
+      "checker": "lean",
+      "obligations": [
+        {
+          "name": "Width and credit",
+          "status": "passed",
+          "detail": "239 nodes verify bounded width with gap 2."
+        },
+        {
+          "name": "Small inputs",
+          "status": "passed",
+          "detail": "Nonincrease also holds below the threshold."
+        },
+        {
+          "name": "Kernel replay",
+          "status": "passed",
+          "detail": "Replayed the audited dependency closure and checked axioms."
+        }
+      ],
+      "trace": [],
+      "detail": "Weighted words, delay 2, gap 2, extra 0. Every orbit eventually repeats.",
+      "id": "17169-weighted",
+      "machine": "17169",
+      "method": "weighted",
+      "production_ms": 45,
+      "checking_ms": 17024
+    },
+    {
+      "verdict": "refuted",
+      "checker": "witness",
+      "obligations": [
+        {
+          "name": "Proposed premise",
+          "status": "failed",
+          "detail": "Cost rises from 22 to 40 across the proposed gap."
+        }
+      ],
+      "trace": [
+        "200",
+        "492",
+        "990"
+      ],
+      "detail": "Weighted words, delay 0, gap 2, extra 0. Cost rises from 22 to 40 across the proposed gap.",
+      "id": "17169-broken",
+      "machine": "17169",
+      "method": "weighted",
+      "production_ms": 44,
+      "checking_ms": 43
+    },
+    {
+      "verdict": "verified",
+      "checker": "finite",
+      "obligations": [
+        {
+          "name": "Product closure",
+          "status": "passed",
+          "detail": "27 states include both bit successors."
+        },
+        {
+          "name": "Return or descent",
+          "status": "passed",
+          "detail": "Ticks 0 and 2 agree or the binary rank falls."
+        }
+      ],
+      "trace": [],
+      "detail": "Zero mask, delay 0, period 2. Every orbit eventually repeats.",
+      "id": "17262-binary",
+      "machine": "17262",
+      "method": "binary",
+      "production_ms": 43,
+      "checking_ms": 43
+    },
+    {
+      "verdict": "refuted",
+      "checker": "witness",
+      "obligations": [
+        {
+          "name": "Proposed premise",
+          "status": "failed",
+          "detail": "Rank fails to decrease (2 to 2). Ticks 0 and 1 differ."
+        }
+      ],
+      "trace": [
+        "5",
+        "13"
+      ],
+      "detail": "Zero mask, delay 0, period 1. Rank fails to decrease (2 to 2). Ticks 0 and 1 differ.",
+      "id": "17262-broken",
+      "machine": "17262",
+      "method": "binary",
+      "production_ms": 42,
+      "checking_ms": 42
+    },
+    {
+      "verdict": "invalid",
+      "checker": "none",
+      "obligations": [
+        {
+          "name": "Evidence or claim",
+          "status": "failed",
+          "detail": "product transition is not closed"
+        }
+      ],
+      "trace": [],
+      "detail": "product transition is not closed",
+      "id": "17262-damaged",
+      "machine": "17262",
+      "method": "binary",
+      "production_ms": 0,
+      "checking_ms": 43
+    },
+    {
+      "verdict": "verified",
+      "checker": "finite",
+      "obligations": [
+        {
+          "name": "Product closure",
+          "status": "passed",
+          "detail": "5 states include both bit successors."
+        },
+        {
+          "name": "Return or descent",
+          "status": "passed",
+          "detail": "Ticks 0 and 1 agree or the binary rank falls."
+        }
+      ],
+      "trace": [],
+      "detail": "Identity rank, delay 0, period 1. Every orbit eventually repeats.",
+      "id": "7998-halving",
+      "machine": "7998",
+      "method": "binary",
+      "production_ms": 42,
+      "checking_ms": 43
+    },
+    {
+      "verdict": "refuted",
+      "checker": "witness",
+      "obligations": [
+        {
+          "name": "Proposed premise",
+          "status": "failed",
+          "detail": "Rank fails to decrease (0 to 1). Ticks 0 and 1 differ."
+        }
+      ],
+      "trace": [
+        "0",
+        "1"
+      ],
+      "detail": "Identity rank, delay 0, period 1. Rank fails to decrease (0 to 1). Ticks 0 and 1 differ.",
+      "id": "20918-escape",
+      "machine": "20918",
+      "method": "binary",
+      "production_ms": 42,
+      "checking_ms": 42
+    },
+    {
+      "verdict": "refuted",
+      "checker": "witness",
+      "obligations": [
+        {
+          "name": "Proposed premise",
+          "status": "failed",
+          "detail": "Rank fails to decrease (0 to 1). Ticks 0 and 1 differ."
+        }
+      ],
+      "trace": [
+        "0",
+        "1"
+      ],
+      "detail": "Identity rank, delay 0, period 1. Rank fails to decrease (0 to 1). Ticks 0 and 1 differ.",
+      "id": "29127-escape",
+      "machine": "29127",
+      "method": "binary",
+      "production_ms": 42,
+      "checking_ms": 42
+    },
+    {
+      "verdict": "verified",
+      "checker": "lean",
+      "obligations": [
+        {
+          "name": "Width and credit",
+          "status": "passed",
+          "detail": "6 nodes verify bounded width with gap 1."
+        },
+        {
+          "name": "Small inputs",
+          "status": "passed",
+          "detail": "Nonincrease also holds below the threshold."
+        },
+        {
+          "name": "Kernel replay",
+          "status": "passed",
+          "detail": "Replayed the audited dependency closure and checked axioms."
+        }
+      ],
+      "trace": [],
+      "detail": "Weighted words, delay 0, gap 1, extra 0. Every orbit eventually repeats.",
+      "id": "2457-weighted",
+      "machine": "2457",
+      "method": "weighted",
+      "production_ms": 42,
+      "checking_ms": 5654
+    },
+    {
+      "verdict": "verified",
+      "checker": "lean",
+      "obligations": [
+        {
+          "name": "Width and credit",
+          "status": "passed",
+          "detail": "34 nodes verify bounded width with gap 2."
+        },
+        {
+          "name": "Small inputs",
+          "status": "passed",
+          "detail": "Nonincrease also holds below the threshold."
+        },
+        {
+          "name": "Kernel replay",
+          "status": "passed",
+          "detail": "Replayed the audited dependency closure and checked axioms."
+        }
+      ],
+      "trace": [],
+      "detail": "Weighted words, delay 0, gap 2, extra 0. Every orbit eventually repeats.",
+      "id": "1710-weighted",
+      "machine": "1710",
+      "method": "weighted",
+      "production_ms": 44,
+      "checking_ms": 6105
+    },
+    {
+      "verdict": "invalid",
+      "checker": "none",
+      "obligations": [
+        {
+          "name": "Evidence or claim",
+          "status": "failed",
+          "detail": "expected an integer in [1, 1024]"
+        }
+      ],
+      "trace": [],
+      "detail": "expected an integer in [1, 1024]",
+      "id": "17169-constant",
+      "machine": "17169",
+      "method": "weighted",
+      "production_ms": 44,
+      "checking_ms": 43
+    },
+    {
+      "verdict": "conditional",
+      "checker": "finite",
+      "obligations": [
+        {
+          "name": "Commutation",
+          "status": "passed",
+          "detail": "7 states verify F(x) // 2 = G(x // 2)."
+        },
+        {
+          "name": "Finite fibres",
+          "status": "passed",
+          "detail": "Each y lifts only to 2y and 2y + 1."
+        },
+        {
+          "name": "Target proof",
+          "status": "pending",
+          "detail": "Repetition still requires a proof for G."
+        }
+      ],
+      "trace": [],
+      "detail": "Delete the low bit before or after a tick. Repetition still requires a proof for G.",
+      "id": "13173-pending",
+      "machine": "13173",
+      "method": "projection",
+      "production_ms": 43,
+      "checking_ms": 43
+    },
+    {
+      "verdict": "verified",
+      "checker": "finite",
+      "obligations": [
+        {
+          "name": "Commutation",
+          "status": "passed",
+          "detail": "7 states verify F(x) // 2 = G(x // 2)."
+        },
+        {
+          "name": "Finite fibres",
+          "status": "passed",
+          "detail": "Each y lifts only to 2y and 2y + 1."
+        },
+        {
+          "name": "Target proof",
+          "status": "passed",
+          "detail": "Rechecked by finite using binary."
+        }
+      ],
+      "trace": [],
+      "detail": "Delete the low bit before or after a tick. Every orbit eventually repeats.",
+      "id": "13173-complete",
+      "machine": "13173",
+      "method": "projection",
+      "production_ms": 43,
+      "checking_ms": 42
+    }
+  ]
+}

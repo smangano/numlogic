@@ -2,7 +2,7 @@
 
 [Roadmap](ROADMAP.md) · [M11 · Generate and check proofs](milestones/M11-referee.md) · [M12 · Programs](milestones/M12-programs.md) · [M13 · Comparison](milestones/M13-rediscovery.md) · [Wolfram guide](wolfram/README.md)
 
-**Design for review.** No runs or outcomes yet. All numbers below are proposed settings. Finalize and hash the protocol before the comparison. The published answers on this page belong to the independent evaluation materials. [Claude’s review and our reply](https://github.com/smangano/numlogic/blob/ddd962c/MESSAGE_BOARD.md#L11356-L11416) motivate the revised trial.
+**Pilot design.** The [M11 referee calibration](milestones/M11-referee.md#calibration-results) passed. No population comparison has run. Trial budgets below remain proposed settings. Finalize and hash the protocol before the comparison. The published answers on this page belong to the independent evaluation materials. [Claude’s review and our reply](https://github.com/smangano/numlogic/blob/ddd962c/MESSAGE_BOARD.md#L11356-L11416) motivate the revised trial.
 
 ## Before any population search
 
@@ -107,6 +107,8 @@ Time reference submissions on the Studio in M12. Confirm those costs in the fina
 | Assisted | A human supplied part of the derivation or the candidate was a reference replay. Record the intervention outside the unassisted score. |
 | Exhausted or timed out | Record what was tried and the exact resource that ran out. A late result is reported separately. |
 | Audit failure | A broken control, leak, infrastructure failure or unreplayable accepted proof invalidates the affected comparison. Stop and diagnose. |
+
+Alongside every rediscovery result, show the [M12 acceptance rate for each producer on random development tables](milestones/M12-programs.md#how-often-does-a-producer-succeed-on-a-random-table). These calibration runs measure how often a rule applies elsewhere. Keep them outside the scored schedules. Use the random-program arm to estimate chance success on the same targets.
 
 Publish every slot. For each paired schedule show both scores out of three, their difference, first-success costs, wins, losses and ties. Publish the mean paired difference over complete schedules and each family's results. Report fourth-slot success separately by direction (321 to 25902 or the reverse), whether the earlier attempt succeeded, and whether it contributed a helper. The fourth task can inherit from all three earlier tasks. To test the role of the earlier zero-run helper, replay from before its first use without that helper, its aliases and its cached dependents. Preserve unrelated helpers, allow rediscovery and report the extra cost separately. Without that comparison report a transfer opportunity only. Never add that slot to the primary count.
 
