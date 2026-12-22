@@ -10,12 +10,16 @@ from audit_families import LEAN, inspect_modules
 
 
 MODULES = ("Slow", "Pump", "Growth", "Regular", "Bound", "14247", "14247Deadline",
-           "14247Boundary", "14247Images", "14247Finite")
+           "14247Boundary", "14247Suffix", "14247Combined", "14247Images", "14247Finite")
 CHECKS = {
     "14247": (
         "OnCycle.tick_mem OnCycle.six OnCycle.later onCycle_mono deadline_iff "
         "Deadline.cycles Deadline.lower witness22616 Deadline.three_le "
         "start_succ last_state at_cut deadline_iff_boundary deadline_of_invariant "
+        "extend_length extend_cons start_length start_mod start_cons drop_start "
+        "reachable_start Reachable.suffix Reachable.extend_bit Reachable.suffixOK SuffixOK.step "
+        "Combined.pooled Combined.admitted Combined.fails_nine Combined.unreachable "
+        "Combined.trajectory Combined.first_hit Combined.insufficient "
         "Tree.left Tree.right Tree.scan_mem Tree.drop_mem Tree.after_mem Tree.full_mem "
         "Tree.test_sound Tree.check_sound deadline22 optimal22"
     ),
