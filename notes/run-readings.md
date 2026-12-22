@@ -182,6 +182,7 @@ From the repository root, run `python3 -B claude/machines/audit_run_readings.py`
 with Lean 4.29.0. The script rebuilds the dependencies and the two proof
 chains, replays their modules with `leanchecker`, checks theorem axioms
 and compares 1,024 small inputs with a separate Python decoder. The
-[updated census](../lean/SmallMachineRunCensus.lean) keeps 14247 and
-40554 on the open list. The latter shares its table with 13820 up to
-state renaming, but starts from a different state.
+[census at that stage](../lean/SmallMachineRunCensus.lean) kept 14247 and
+40554 on the open list. The [follow-up proof for 40554](40554-return.md)
+uses the same two-zero argument and a different invariant for returns.
+Machine 14247 remains open.

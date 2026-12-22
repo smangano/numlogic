@@ -305,7 +305,12 @@ the encoding on 1,024 inputs.
 | [SmallMachine13820Cycles.lean](SmallMachine13820Cycles.lean) | Proves every seed reaches such a block and repeats. |
 | [SmallMachine14247.lean](SmallMachine14247.lean) | Equates the iterated gap rewrite with the orbit and checks the two known cycles. |
 | [SmallMachine14247Image.lean](SmallMachine14247Image.lean) | Characterizes possible outputs and constructs preimages. |
-| [SmallMachineRunCensus.lean](SmallMachineRunCensus.lean) | Checks each removal since 17262 and the remaining 17 tables and 14 representatives. |
+| [SmallMachineRunCensus.lean](SmallMachineRunCensus.lean) | Records the census after the 23649 and 13820 proofs. |
+| [SmallMachine40554.lean](SmallMachine40554.lean) | Changes the starting state of 13820 using a low one and proves the entry and run equations for 40554. |
+| [SmallMachine40554Entry.lean](SmallMachine40554Entry.lean) | Every orbit reaches zero or a single zero between an even low run of ones and an odd high run. |
+| [SmallMachine40554Return.lean](SmallMachine40554Return.lean) | Proves a return in one to seven ticks preserving the corrected number of ones. |
+| [SmallMachine40554Cycles.lean](SmallMachine40554Cycles.lean) | Deduces eventual repetition from arbitrarily late visits to a bounded set. |
+| [SmallMachineReturnCensus.lean](SmallMachineReturnCensus.lean) | Combines the 315 price and cycle list, transfers repetition to 28706 and incorporates 40554. Checks the 14 remaining tables and 12 representatives. |
 | [SmallMachine17169Cert.lean](SmallMachine17169Cert.lean) | Checks the 239-state credit certificate and proves eventual repetition. |
 | [SmallMachine17169Arithmetic.lean](SmallMachine17169Arithmetic.lean) | Derives the scalar recurrence and proves that it uniquely defines machine 17169. |
 | [SmallMachine17169.lean](SmallMachine17169.lean) | Proves the exact weighted classification, orbit bound, arithmetic repetition theorem and transfer to 5022 and 28935. |
@@ -348,7 +353,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachinePermutation SmallMachineWideCycles \
     SmallMachineGrayRule SmallMachineGray SmallMachineFactors SmallMachineFamilies \
     SmallMachine23649 SmallMachine23649Family \
-    SmallMachine315Arithmetic SmallMachine315Digits SmallMachine315Rank SmallMachine315Projection SmallMachine315Classification \
+    SmallMachine315Price SmallMachine315Arithmetic SmallMachine315Digits SmallMachine315Rank SmallMachine315Projection SmallMachine315Classification \
     SmallMachine315Words SmallMachine315Frames SmallMachine315Absorption \
     SmallMachine315Cuts SmallMachine315Memory SmallMachine315Obstruction \
     SmallMachine321Arithmetic SmallMachine321Runs SmallMachine321Digits SmallMachine321Classification SmallMachine321 \
@@ -357,6 +362,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineAlternatingTail SmallMachine10134 SmallMachineTableCensus \
     SmallMachine13820 SmallMachine13820Sparse SmallMachine13820Runs SmallMachine13820Boundary \
     SmallMachine13820Six SmallMachine13820Cycles SmallMachine14247 SmallMachine14247Image SmallMachineRunCensus \
+    SmallMachine40554 SmallMachine40554Entry SmallMachine40554Return SmallMachine40554Cycles SmallMachineReturnCensus \
     SmallMachineParents SmallMachineCopyRaw SmallMachineToy SmallMachineToyMinimal \
     SmallMachineFive SmallMachineFiveArithmetic SmallMachineSwitch \
     SmallMachineColumns SmallMachineDecision SmallMachineLift SmallMachineLiftWidth \

@@ -2,13 +2,16 @@
 
 21 December 2026 · [Lean classification](../lean/SmallMachine315Classification.lean) · [Reproduction](#reproduction-and-limits) · [Earlier comparison with 321](315-321-review.md)
 
-**Status.** Lean verifies the cycle classification, all return times,
+**Update, 22 December 2026.** Every positive input reaches a two-cycle.
+Lean verifies [entry](#why-every-positive-input-reaches-a-two-cycle),
+the cycle classification, all return times,
 [absorption at the high end](#absorption-at-the-high-end) and
 [two obstructions to ranking proofs](#which-rankings-fail-on-these-converging-inputs).
 The escape speed bounds and the motion before the block reaches the high
 end remain written proofs with finite Python checks. [Claude’s independent review](https://github.com/smangano/numlogic/commit/6ba39e8)
 covered the written classification and the necessary speed bounds.
-Whether any input escapes remains open. No claim of priority.
+The conditional escape bounds below describe an earlier stage of the
+investigation. The new price proof rules out escape. No claim of priority.
 
 | Question | Result of this pass |
 |---|---|
@@ -16,6 +19,30 @@ Whether any input escapes remains open. No claim of priority.
 | How slowly could a nonrepeating orbit grow? | Eventually at least one bit per three ticks on average. At most one per two. |
 | How much of an escape would look periodic? | Every fixed low window eventually repeats. The settled suffix covers at least two-thirds of the bits in the limit inferior. |
 | Can either proposed count force a drop within a bounded number of ticks? | No. There are arbitrarily long constant stretches even after an arbitrary fixed delay. |
+
+## Why every positive input reaches a two-cycle
+
+[Claude's search](https://github.com/smangano/numlogic/commit/0e23dfb)
+found a five-state reader that charges 1, 2 or 3 per bit of the
+canonical binary word, reading low bits first. Finishing in state 2
+adds one. The [Lean proof](../lean/SmallMachine315Price.lean) verifies
+the price $P$ on every input, including both discarded emissions in
+a two-tick comparison.
+
+$$\operatorname{width}(x)\le P(x),\qquad P(F^2(x))\le P(x).$$
+
+For example, $4\to6\to9\to14\to9$ has prices $4,6,4,6,4$.
+The even and odd subsequences each have a fixed upper bound on width.
+Only finitely many integers fit, so the orbit repeats. Positive inputs
+stay positive. Combining this with the cycle list gives
+[entry into a listed pair](../lean/SmallMachineReturnCensus.lean).
+That file also proves eventual repetition for 28706 by projecting away
+one low bit.
+
+The earlier obstructions require a strict decrease on single ticks for
+two specific score formats. The successful price allows equality over
+two ticks. The search supplied the reader and charges. The proof
+checks the resulting inequalities independently of the search.
 
 ## The tick and the width
 
@@ -136,8 +163,8 @@ $$
 
 For example, 9 returns after every positive even number of ticks.
 The seed 1 enters the cycle $2\leftrightarrow3$ but never returns to 1.
-The theorem answers the return question for the starting point. It
-leaves open whether every trajectory ever visits a periodic point.
+The theorem answers the return question for the starting point.
+The price bound supplies the separate proof of eventual entry.
 
 1. [Arithmetic](../lean/SmallMachine315Arithmetic.lean) derives the
    equations from the six scanner rows and proves uniqueness.
@@ -278,8 +305,8 @@ one bit per two ticks.
 
 The low graph can supply fresh high bits at each step. The high graph
 can choose a fresh incoming state. A single integer constrains both
-choices. These examples settle the limits of the tested graphs. Whether
-either extreme can persist on a genuine trajectory remains open.
+choices. These examples settle the limits of the tested graphs. The
+later price bound rules out sustained growth on a genuine trajectory.
 
 ## A moving block prevents strict decrease of D and H
 
@@ -446,8 +473,8 @@ the initial mask is below $2^d$. Choosing $h$ large enough forces at least
 $2^d$ strict decreases before the allowance starts. Both possibilities
 contradict the proposed rule.
 
-This excludes these two score formats. It leaves general comparisons
-between pairs of words and the possibility of an escaping orbit open.
+This excludes these two score formats. It allows other comparisons,
+including the successful two-tick price.
 
 ### Earlier weighted-window test
 
@@ -461,6 +488,9 @@ The graph covers all eligible inputs. The solver reported infeasibility
 in floating point. No exact certificate of infeasibility was supplied.
 
 ## Reproduction and limits
+
+Run `python3 -B experiments/SmallMachine40554Audit.py` for the price,
+entry theorem and transfer to 28706.
 
 For the classification, absorption and ranking proofs, use Lean 4.29.0 with its bundled standard
 library and Python 3. Run the [audit](../experiments/SmallMachine315Audit.py)
