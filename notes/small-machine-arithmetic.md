@@ -26,7 +26,10 @@ The [position-weighted proof](17262-zero-positions.md) settles 17262,
 13173 and 25803. The [alternating-tail and tile proofs](three-table-arguments.md)
 settle 9450, 14252, 10134, 2469 and 14235. The [state prices](23649-state-price.md)
 settle 11502, 23649 and 28940, and the [two-zero proof](run-readings.md)
-settles 13820. The catalogue keeps the original roster for comparison.
+settles 13820. The [return invariant](40554-return.md) settles 40554.
+The [two-tick price](315-independent.md) settles 315 and transfers
+eventual repetition to 28706. The catalogue keeps the original roster
+for comparison.
 
 ## How to read a row
 

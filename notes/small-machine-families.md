@@ -12,8 +12,11 @@ The [zero-position proof for 17262](17262-zero-positions.md) settles
 13173, 17262 and 25803. The [alternating-tail and tile proofs](three-table-arguments.md)
 settle 14252, 9450, 10134, 2469 and 14235. The [state-price proof](23649-state-price.md)
 settles 11502, 23649 and 28940. The [two-zero argument](run-readings.md)
-settles 13820. The remaining 17 tables reduce to **14 representatives**,
-nine with rapid repetition in samples and five
+settles 13820. The [return invariant on 40554](40554-return.md) settles
+the other starting state in that family. The [two-tick price](315-independent.md)
+settles 315 and a projection transfers the result to 28706.
+The remaining 14 tables reduce to **12 representatives**,
+seven with rapid repetition in samples and five
 with apparent growth.
 We have no proof that those questions are independent.
 
@@ -22,10 +25,10 @@ each representative and classifies the width, weighted, Gray, ranking
 and growth tests that can be excluded.
 
 The [classification in Lean](../lean/SmallMachineFamilies.lean) checks the
-partition and the reductions. The [updated count](../lean/SmallMachineRunCensus.lean)
+partition and the reductions. The [updated count](../lean/SmallMachineReturnCensus.lean)
 retains the original audit list for reproducibility. Including the original
-computational width certificates, the count is now 3,761 tables with cycling
-for all inputs, 398 with an escaping input, and 17 open, out of 4,176.
+computational width certificates, the count is now 3,764 tables with cycling
+for all inputs, 398 with an escaping input, and 14 open, out of 4,176.
 
 For comparison with shortcut Collatz there are two useful answers.
 
@@ -81,7 +84,7 @@ both inputs. Starting in different states can change the dynamics.
 |---|---:|---|---|
 | 031225 | 0 | 29132 | solved |
 | 031421 | 0 | 11286, 23643, 28724 | 11286, 23643, 28724 |
-| 031422 | 1 | 315, 28706 | [315](315-independent.md) (cycles classified, boundedness open) |
+| 031422 | 1 | 315, 28706 | [solved](315-independent.md) |
 | 031432 | 0 | 1611, 20358, 28707 | 1611, 20358 |
 | 031521 | 1 | 11502, 23649, 28940 | [solved](23649-state-price.md) |
 | 031522 | 2 | 321, 19278, 28922 | [solved](321-zero-runs.md) |
@@ -89,7 +92,7 @@ both inputs. Starting in different states can change the dynamics.
 | 031533 | 2 | 28350 | [solved](25902-28350-zero-runs.md) |
 | 034015 | 2 | 13814, 40338 | 13814, 40338 |
 | 034111 | 1 | 9450, 14252 | [solved](three-table-arguments.md#14252-and-9450-write-an-alternating-tail) |
-| 034115 | 1 | 13820, 40554 | 40554 ([13820 solved](run-readings.md)) |
+| 034115 | 1 | 13820, 40554 | [13820 solved](run-readings.md), [40554 solved](40554-return.md) |
 | 035010 | 0 | 1494, 14031, 18015 | 1494, 14031 |
 | 035011 | 1 | 14247 | [14247](run-readings.md#14247-as-a-list-of-gaps) |
 | 035015 | 1 | 13815, 40374 | 13815, 40374 |
@@ -226,6 +229,7 @@ python3 -B claude/machines/audit_families.py
 python3 -B claude/machines/audit_17262.py
 python3 -B claude/machines/audit_three_tables.py
 python3 -B claude/machines/audit_run_readings.py
+python3 -B experiments/SmallMachine40554Audit.py
 ~~~
 
 The [first audit](../claude/machines/audit_families.py) builds in a temporary
@@ -236,5 +240,6 @@ and [escape](../claude/machines/audit_escape.py) audits connect the lists
 to the original enumeration. The [second audit](../claude/machines/audit_17262.py)
 checks 17262 and its transfers. The [third audit](../claude/machines/audit_three_tables.py)
 checks the five additional tables. The [run audit](../claude/machines/audit_run_readings.py)
-incorporates the 23649 family, checks the new proofs on 13820 and 14247
-and verifies the remaining list.
+incorporates the 23649 family and checks the proofs on 13820 and 14247.
+The [return audit](../experiments/SmallMachine40554Audit.py) checks 40554,
+315, the transfer to 28706 and the remaining list.
