@@ -1,6 +1,6 @@
 # M14 · Protect helpers and replay their contributions
 
-[Roadmap](../ROADMAP.md) · Requires an interpretable [M13](M13-rediscovery.md) run · Branch `M14`
+[Roadmap](../ROADMAP.md) · **Original proposal on hold.** [M14 regeneration](M14-regeneration.md) tests four known proofs separately. It does not implement the comparison below.
 
 **Demonstration.** Find a useful combination whose first component never solved a machine alone. Ask whether it could have been saved before its value was obvious.
 

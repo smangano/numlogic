@@ -15,7 +15,7 @@ Numbers continue after [Orbit Lab M10](../orbit-lab/PROOF-SELECTION.md) so each 
 | [M11 · Proof generation and checking](milestones/M11-referee.md) | Can shared procedures generate and independently verify evidence for unseen submissions? | Existing proofs | [Implemented](milestones/M11-referee.md#calibration-results) |
 | [M12 · Candidate programs](milestones/M12-programs.md) | Can proposals reach the checker in budget, and can our controls distinguish methods? | M11 | [Ceiling reached](milestones/M12-programs.md#results-on-the-studio) |
 | [M13 · Rediscovery](milestones/M13-rediscovery.md) | Does inheritance help on intermediate tasks? Can any method prove an unresolved case? | M11–M12 | [Discovery complete](DISCOVERY.md) · comparison paused |
-| [M14 · Delayed reuse](milestones/M14-reuse.md) | Can an unused helper become useful later, and can reviewers identify it in advance? | M13 diagnostic | Conditional |
+| [M14 · Recover four known proofs](milestones/M14-regeneration.md) | Can the same search recover all four proofs from scanner rows alone? | M13 diagnostic | [Four verified](milestones/M14-regeneration.md#what-happened) |
 | [M15 · Language growth](milestones/M15-language.md) | Did the library, the new operations or their combination unlock the result? | M14 checkpoints | Conditional |
 | [M16 · Fresh families](milestones/M16-transfer.md) | Does the method transfer to previously unseen groups of machines? | M15 review | Conditional |
 | [M17 · Evolving fitness](milestones/M17-feedback.md) | Can new training problems, learned features and evolved scoring programs improve verified yield? | M16 evaluation protocol | Conditional |
@@ -32,6 +32,8 @@ Numbers continue after [Orbit Lab M10](../orbit-lab/PROOF-SELECTION.md) so each 
 **Handoff.** Publish the complete comparison including misses and costs. If the measurement fails, repair it before interpreting results. If the measurements work, look for a reusable contribution worth replaying. A successful rediscovery alone says little about what transfers.
 
 ### 2. Can discoveries accumulate? · M14–M15
+
+**Revised M14.** The [regeneration test](milestones/M14-regeneration.md) came first. It covered the two missing reader families without changing the frozen M13 code. [Delayed reuse](milestones/M14-reuse.md) and the original M15 comparison remain paused. The M14 proofs alone provide no evidence about inheritance. The earlier design below describes a possible future comparison.
 
 Save checkpoints and identify promising partial discoveries before showing the next tasks. Compare independent AI nominations with immediate rewards, random recall and unrestricted search without extra recall. Keep [protected helpers](milestones/M14-reuse.md) within the declared cap and log all releases. Allow the change frozen at M12 even if there is no earlier win. Run the old and expanded languages with and without inherited helpers.
 

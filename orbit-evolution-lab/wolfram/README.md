@@ -4,7 +4,7 @@
 
 ## Available now
 
-Keep [OrbitEvolutionLab.nb](OrbitEvolutionLab.nb) and [OrbitEvolutionLab.wl](OrbitEvolutionLab.wl) together. The notebook reads three snapshots from the adjacent `examples` directory, [review.json](../examples/review.json), [calibration.json](../examples/calibration.json) and [discovery.json](../examples/discovery.json). The last also uses [protocol/discovery.json](../protocol/discovery.json). Open the notebook in Mathematica or Wolfram Desktop and choose **Evaluation → Evaluate Notebook**. You can inspect the results offline without running Python or Lean.
+Keep [OrbitEvolutionLab.nb](OrbitEvolutionLab.nb) and [OrbitEvolutionLab.wl](OrbitEvolutionLab.wl) together. The notebook reads four snapshots from the adjacent `examples` directory, [review.json](../examples/review.json), [calibration.json](../examples/calibration.json), [discovery.json](../examples/discovery.json) and [rediscovery.json](../examples/rediscovery.json). Keep the [M13 plan](../protocol/discovery.json), [M14 plan](../protocol/regeneration.json) and [M14 proof packets](../examples/m14/) in their original locations. Open the notebook in Mathematica or Wolfram Desktop and choose **Evaluation → Evaluate Notebook**. You can inspect the results offline without running Python or Lean.
 
 1. **Try to break a claim.** Switch between the four machines. Use **Previous** and **Next** to move the highlight. Check **Reveal reference** for the measurement, counterexample and proposed proof procedure. For 321 and 25902, compare ticks 4 and 5. For 17169, compare ticks 0 and 2. For 17262, watch the zero mask stay positive on a cycle.
 2. **Inspect the evidence.** Select a machine and a case. The highlighted row gives the saved verdict, checker, number of obligations passed and build and check times in milliseconds. Compare the measurement and the individual obligations below the table. On a refutation, step through the recorded counterexample.
@@ -13,6 +13,7 @@ Keep [OrbitEvolutionLab.nb](OrbitEvolutionLab.nb) and [OrbitEvolutionLab.wl](Orb
 5. **Inspect the discovery pass.** Filter the [M13 results](#read-the-m13-results) by machine group and outcome. Choose a machine in the scheduled order, then compare the five methods, their costs, distinct proposals and failure witnesses.
 6. **Browse the roadmap.** Select M11 through M18 to see a question, acceptance condition and status. The [milestone briefs](../milestones/) describe the work.
 7. **Revisit the superseded M13 trial.** In the historical planner, switch between orders A–F and choose which zero-run machine goes first in its pair. Its partner always appears last. Under that design one pass at 30 CPU seconds per slot across five methods and 12 schedules would cost 180 primary and 60 transfer slots. The calculator only changes this estimate.
+8. **Inspect the four rediscovery controls.** Compare the [M14 results](#read-the-m14-results) and explore the generated readers on individual seeds.
 
 ![The planning notebook highlights tick four on machine 321](preview.png)
 
@@ -96,13 +97,38 @@ If[FailureQ[pass], pass,
 
 Both `ReadDiscovery[path]` and `DiscoveryReview[path]` accept a local `oel.discovery.v1` file of at most 2 MiB. Each uses the schedule beside the package. The reader checks scheduled identities and seeds, unique slots, counts, CPU limits, decision and witness traces. Proof and search replay remain with the Python driver. Select **Reload snapshot** to replace the display with current data or an error message.
 
+## Read the M14 results
+
+![M14 reader for 14252 at seed 19. The rank drops from 27 to 9 as the value rises from 19 to 45.](rediscovery.png)
+
+Open section 8 or evaluate `RediscoveryReview[]`. Each of the four machines has a known proof that every orbit eventually repeats. This deterministic exercise checks whether the lab can generate and certify a proof from each scanner table. It measures no benefit from evolution or inherited programs.
+
+Choose a machine to highlight its search record. **Attempts** counts the proposed binary ranks and priced transition structures considered, including those discarded on small examples. **Submitted** counts claims sent for proof generation. One transition structure can give multiple price proposals. **Seconds** shows elapsed time including checking within the search. The separate replay is excluded. **Unresolved** means this run produced no verified proof. **Missing** means the summary has no entry for that control.
+
+Move the slider to try an input from 0 through 255. The machine and the generated reader each start at state zero and read bits from the low end. The reader stops at the highest one, with no high zero padding. The word for zero is empty. In the table below the trace, follow **0 → state** or **1 → state** for each input bit.
+
+- A **binary** reader emits one bit per input bit. Interpret the emitted bits in low-first order as an integer rank. Compare the ranks at ticks 0 and 1. When the rank fails to fall, the machine must have the same value at the two ticks specified above the trace.
+- A **priced** reader charges a positive amount per bit. Add the fee for the final state, including for the empty word. The total bounds the number of input bits and cannot increase across the displayed gap.
+
+For example, choose **14252** and seed **19**. The value increases to 45 in one tick while its rank falls from 27 to 9. On **23649**, choose seed **1**. Its binary word has one bit. The reader charges 1 and ends in state 2, adding 2 more. The next input is 2, whose two bits also cost 3 including the fee.
+
+To inspect a reader in another notebook, load the package and evaluate
+
+~~~wl
+run = ReadRediscovery[];
+If[FailureQ[run], run,
+  Lookup[#, {"machine", "verdict", "reader"}] & /@ run["results"]]
+~~~
+
+`ReadRediscovery[path]` and `RediscoveryReview[path]` read a local `oel.rediscovery.v1` snapshot. Keep its `m14` subdirectory beside the snapshot. The reader checks control identities, six rows, counts, reader parameters and each proof packet's SHA-256 digest. The 2 MiB limit applies per file. The panel computes a single orbit segment and its scores from the stored reader. The independent referee checks the universal claim. Use **Reload snapshot** to inspect a replacement.
+
 ## Planned integration
 
 The notebook reads saved records. Each view can be delivered independently of the milestone's mathematical checks. A display problem never changes a verdict or prevents the command-line experiment from proceeding.
 
 | Deliver with | Mathematica interaction | Independent check |
 |---|---|---|
-| M14 | Review anonymous helpers, export nominations and later inspect replay lineages. | Physically separate nomination inputs from later outcomes. |
+| Delayed reuse, on hold | Review anonymous helpers, export nominations and later inspect replay lineages. | Physically separate nomination inputs from later outcomes. |
 | M15 | Compare the four combinations of language version and inheritance. | Use identical task keys and flag missing partners. |
 | M16 | Inspect the released family split and gain over baseline. | Display only published groups. Never query a sealed store. |
 | M17 | Follow one failed prediction into a new feature and a checked result. | Relate every score to the precise model and training split. |
@@ -137,6 +163,8 @@ kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
 
 For M13 the tests reconcile the slots with the schedule, recalculate witness paths and exercise each combination of group and outcome. They reject inconsistent verdicts and distinguish late candidates, incomplete runs and in-time wins.
 
-The optional front-end check renders eight views. Add `--discovery-preview` to `--frontend` to regenerate `discovery.png`. Use `--calibration-preview` for `trace.png` and `capacity.png`, `--trial-preview` for `trial.png` or `--review-preview` for `review.png`. Adding `--preview` writes numbered previews beside the script. Image 1 supplies `preview.png`.
+For M14 the tests recompute reader scores and check the displayed comparison for all 256 selectable seeds on each verified control. They also exercise damaged packet links, inconsistent rows and missing results.
+
+The optional front-end check renders nine views. Add `--rediscovery-preview` to `--frontend` to regenerate `rediscovery.png` or `--discovery-preview` for `discovery.png`. Use `--calibration-preview` for `trace.png` and `capacity.png`, `--trial-preview` for `trial.png` or `--review-preview` for `review.png`. Adding `--preview` writes numbered previews beside the script. Image 1 supplies `preview.png`.
 
 Verified with Wolfram 15.0.1 on Apple silicon, including a rebuild from a path containing spaces. Rendering and programmatic control checks do not exercise live mouse interaction.

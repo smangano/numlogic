@@ -1,13 +1,13 @@
-(* Public examples and read-only M11 through M13 records. No proof generation or search. *)
+(* Public examples and read-only M11 through M14 records. No proof generation or search. *)
 here = DirectoryName[ExpandFileName[$InputFileName]];
 failed = 0;
 check[ok_, name_] := If[TrueQ[ok], Print["PASS  ",name], failed++; Print["FAIL  ",name]];
 book = Get[FileNameJoin[{here,"OrbitEvolutionLab.nb"}]];
 inputs = Cases[book, Cell[BoxData[s_String],"Input",___] :> s, Infinity];
 panels = Check[ToExpression[StringReplace[#, "NotebookDirectory[]" -> ToString[here,InputForm]]] & /@ inputs,$Failed];
-check[Head[book] === Notebook && Length[inputs] == 8 &&
-  Count[panels,_DynamicModule] == 7 && Count[book,_DynamicModuleBox,Infinity] == 7,
-  "Saved notebook and all seven interactive inputs"];
+check[Head[book] === Notebook && Length[inputs] == 9 &&
+  Count[panels,_DynamicModule] == 8 && Count[book,_DynamicModuleBox,Infinity] == 8,
+  "Saved notebook and all eight interactive inputs"];
 check[FreeQ[book,_RunProcess | _URLRead | _StartProcess | _SystemOpen],
   "No process or external link actions"];
 
@@ -75,7 +75,7 @@ initialView[p_] := p //. {
   HoldPattern[DynamicModule[locals_, body_, ___]] :> With[locals,body],
   HoldPattern[Dynamic[expr_,TrackedSymbols :> _]] :> expr};
 check[!FreeQ[book,"7   Revisit the superseded M13 trial"] &&
-    !FreeQ[initialView[Last[panels]],_String?(StringContainsQ[#,"Historical planner"]&)],
+    !FreeQ[initialView[panels[[8]]],_String?(StringContainsQ[#,"Historical planner"]&)],
   "Both the notebook and the standalone calculator identify the superseded plan"];
 
 (* Compare the displayed values with the data actually saved by the driver. *)
@@ -317,6 +317,65 @@ check[probe == 0 && AllTrue[badRuns,Function[f,FailureQ[f] &&
       !FreeQ[v,"Cannot display discovery pass"] && FreeQ[v,discovery["reason"]]]]],
   "Reject mismatched discovery data, duplicate slots and invalid proof credit without stale results"];
 
+(* M14 reads the generated reader from a matching packet. Test every seed
+   offered in the notebook, including the empty word for zero. *)
+recovery = ReadRediscovery[];
+check[AssociationQ[recovery],"Bundled oel.rediscovery.v1 snapshot and packet digests"];
+If[!AssociationQ[recovery],Print[recovery];Exit[1]];
+controls = recovery["results"];
+check[Sort[Lookup[controls,"machine"]] === Sort[{14252,9450,23649,315}] &&
+  AllTrue[controls,Function[r,With[{m = r["machine"]},
+    FromDigits[Reverse[(2 First[#]+Last[#])& /@ r["rows"]],6] === m &&
+    (r["verdict"] === "unresolved" || report["examples/m14",IntegerString[m]]["candidate"]["args"] === r["reader"])]]],
+  "Every control agrees with its six rows and its generated reader when present"];
+recoveryView = initialView[panels[[9]]];
+check[AllTrue[controls,Function[r,!FreeQ[recoveryView,r["machine"]] &&
+    !FreeQ[recoveryView,Capitalize[r["verdict"]]] && !FreeQ[recoveryView,r["attempts"]]]] &&
+  FreeQ[book,First[controls]["sha256"]],"Control table loads saved results without embedding certificates"];
+independentScore[r_,x_] := Module[{a = r["reader"],states,indices,binary,next,bits},
+  binary = r["method"] === "binary";
+  bits = If[x == 0,{},Reverse[IntegerDigits[x,2]]];
+  next = If[binary,First /@ a["rank"],a["next"]];
+  states = FoldList[next[[2 #1+#2+1]]&,0,bits];
+  indices = 2 Most[states] + bits + 1;
+  If[binary,FromDigits[Reverse[(Last /@ a["rank"])[[indices]]],2],
+    Total[a["pay"][[indices]]] + a["end"][[1+Last[states]]]]];
+displayedCheck[r_,x_] := Module[{d = r["delay"],g = r["gap"],xs,v},
+  xs = NestList[tick[r["machine"],#]&,x,d+g];
+  v = independentScore[r,#]& /@ xs;
+  v === (OrbitEvolutionLab`Private`readerScore[r,#]& /@ xs) &&
+    If[r["method"] === "binary", v[[2]] < First[v] || xs[[d+1]] == Last[xs],Last[v] <= First[v]]];
+Do[check[AllTrue[Range[0,255],displayedCheck[r,#]&] &&
+   AllTrue[{0,19,255},Function[x,With[{p = OrbitEvolutionLab`Private`controlDetail[r,x]},
+     Head[p] === Column && !FreeQ[p,independentScore[r,x]] &&
+       FreeQ[p,"The recorded reader failed on this seed. Recheck the packet."]]]],
+  Row[{"Displayed scores and claim on all 256 slider inputs for ",r["machine"]}]],
+  {r,Select[controls,#["verdict"]==="verified"&]}];
+rawRecovery = report["examples","rediscovery"];
+loadControls[rows_] := OrbitEvolutionLab`Private`parseRediscovery[
+  ExportString[Join[rawRecovery,<|"results"->rows|>],"RawJSON"],FileNameJoin[{here,"..","examples"}]];
+control = First[rawRecovery["results"]];
+unsolved = Join[KeyDrop[control,{"file","sha256","nodes"}],
+  <|"method"->"none","verdict"->"unresolved","states"->0,"delay"->0,"gap"->0,
+    "attempts"->2,"submitted"->0,"counts"-><|
+      "binary"-><|"attempts"->1,"submitted"->0,"refuted"->0,"unsupported"->0,"verified"->0|>,
+      "priced"-><|"attempts"->1,"submitted"->0,"unsupported"->0,"verified"->0,"dominated"->1,
+        "sample_lp"->0,"sample_infeasible"->0,"fallback_lp"->0,"fallback_no_fit"->0|>|>|>];
+incomplete = loadControls[{unsolved}];
+check[AssociationQ[incomplete] && With[{panel = initialView[OrbitEvolutionLab`Private`rediscoveryView[incomplete]]},
+    !FreeQ[panel,"Unresolved"] && !FreeQ[panel,"Missing"] && FreeQ[panel,"Verified"]],
+  "Unresolved controls are distinct from missing entries"];
+broken = {ReadRediscovery[FileNameJoin[{here,"missing-controls.json"}]],loadControls[{control,control}],
+  loadControls[{Join[control,<|"file"->"../other.json"|>]}],
+  loadControls[{Join[control,<|"sha256"->StringRepeat["f",64]|>]}],
+  loadControls[{Join[control,<|"rows"->Reverse[control["rows"]]|>]}],
+  loadControls[{Join[control,<|"states"->control["states"]+1|>]}],
+  loadControls[{Join[control,<|"machine"->"probe=1"|>]}],
+  loadControls[{Join[control,<|"attempts"->-1|>]}]};
+check[probe == 0 && AllTrue[broken,Function[f,FailureQ[f] &&
+    !FreeQ[OrbitEvolutionLab`Private`rediscoveryView[f],"Cannot display rediscovery"]]],
+  "Reject corrupted or substituted packets and mismatched rows without evaluating submitted data"];
+
 args = Join[$ScriptCommandLine,$CommandLine];
 If[MemberQ[args,"--frontend"],
   snapshots = initialView /@ Rest[panels];
@@ -332,6 +391,8 @@ If[MemberQ[args,"--frontend"],
       Export[FileNameJoin[{here,"discovery.png"}],pic]];
     If[ImageQ[pic] && i == 7 && MemberQ[args,"--trial-preview"],
       Export[FileNameJoin[{here,"trial.png"}],pic]];
+    If[ImageQ[pic] && i == 8 && MemberQ[args,"--rediscovery-preview"],
+      Export[FileNameJoin[{here,"rediscovery.png"}],pic]];
     If[ImageQ[pic] && MemberQ[{3,4},i] && MemberQ[args,"--calibration-preview"],
       Export[FileNameJoin[{here,If[i == 3,"trace.png","capacity.png"]}],pic]],
     {i,Length[snapshots]}]];

@@ -1,0 +1,226 @@
+{
+  "format": "oel.rediscovery.v1",
+  "plan": "bbd7bcf77e652dcaf4df7f333f99b84c0cd932c4addd69d59d8a3689763ce09e",
+  "python": "3.13.9",
+  "scipy": "1.16.3",
+  "results": [
+    {
+      "machine": 14252,
+      "rows": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "milliseconds": 2,
+      "counts": {
+        "binary": {
+          "attempts": 879,
+          "submitted": 1,
+          "refuted": 0,
+          "unsupported": 0,
+          "verified": 1
+        }
+      },
+      "verdict": "verified",
+      "method": "binary",
+      "states": 2,
+      "delay": 1,
+      "gap": 2,
+      "nodes": 78,
+      "file": "m14/14252.json",
+      "sha256": "90412508a8d0c39d64783f85b525b7c625754fa22fbe9d87937ec555fde15bac",
+      "attempts": 879,
+      "submitted": 1
+    },
+    {
+      "machine": 9450,
+      "rows": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "milliseconds": 51,
+      "counts": {
+        "binary": {
+          "attempts": 59059,
+          "submitted": 1,
+          "refuted": 0,
+          "unsupported": 0,
+          "verified": 1
+        }
+      },
+      "verdict": "verified",
+      "method": "binary",
+      "states": 3,
+      "delay": 1,
+      "gap": 2,
+      "nodes": 101,
+      "file": "m14/9450.json",
+      "sha256": "3f376c42d27cc42164b61c0313156e91ea65e6dc023377d22427ffd930062644",
+      "attempts": 59059,
+      "submitted": 1
+    },
+    {
+      "machine": 23649,
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "milliseconds": 414,
+      "counts": {
+        "binary": {
+          "attempts": 140200,
+          "submitted": 0,
+          "refuted": 0,
+          "unsupported": 0,
+          "verified": 0
+        },
+        "priced": {
+          "attempts": 190,
+          "dominated": 114,
+          "sample_lp": 77,
+          "sample_infeasible": 75,
+          "fallback_lp": 0,
+          "fallback_no_fit": 0,
+          "submitted": 1,
+          "unsupported": 0,
+          "verified": 1
+        }
+      },
+      "verdict": "verified",
+      "method": "priced",
+      "states": 3,
+      "delay": 0,
+      "gap": 1,
+      "nodes": 19,
+      "file": "m14/23649.json",
+      "sha256": "50fe895abd0c3b122a1c924e3622d01285322431268111b7c6f55b4805878651",
+      "attempts": 140390,
+      "submitted": 1
+    },
+    {
+      "machine": 315,
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "milliseconds": 113173,
+      "counts": {
+        "binary": {
+          "attempts": 140200,
+          "submitted": 0,
+          "refuted": 0,
+          "unsupported": 0,
+          "verified": 0
+        },
+        "priced": {
+          "attempts": 288522,
+          "dominated": 110470,
+          "sample_lp": 178077,
+          "sample_infeasible": 178050,
+          "fallback_lp": 1,
+          "fallback_no_fit": 1,
+          "submitted": 2,
+          "unsupported": 1,
+          "verified": 1
+        }
+      },
+      "verdict": "verified",
+      "method": "priced",
+      "states": 5,
+      "delay": 0,
+      "gap": 2,
+      "nodes": 46,
+      "file": "m14/315.json",
+      "sha256": "ce65b817b8283ff21a709435c74109f3ab1f8995c8e1de6baaf51bc1d55b5806",
+      "attempts": 428722,
+      "submitted": 2
+    }
+  ]
+}
