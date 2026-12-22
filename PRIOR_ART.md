@@ -446,6 +446,8 @@ The alternative five-state machine $U$ suppresses a carry. The switch $H_k$ perf
 
 These are applications of standard methods. The independent three-count model already exceeds ten cases at width 14. Stop that test. Neither an all-width rule for selecting representatives nor a time bound follows from a minimum sample chosen after seeing the next width.
 
+**Comparison with the other open machines.** [Same tests at width 12](notes/open-machine-comparison.md) with the same continuation horizon of 17, including eight solved controls. This applies the methods above and [Claude's period observation](https://github.com/smangano/numlogic/blob/8c901dd/MESSAGE_BOARD.md#L11789-L11791) to the [existing Orbit Evolution Lab rule](orbit-evolution-lab/milestones/M11-referee.md). Cycle witnesses give necessary divisors for a fixed return period. Neither those divisors nor continuation counts order the difficulty of arbitrary proofs.
+
 ## Parity words, descent and cycles
 
 | Repository result | Earlier result or method | Contribution and boundary |
