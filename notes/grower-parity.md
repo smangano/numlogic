@@ -49,6 +49,12 @@ reference of about 47,104. Adjacent bits differ 50.472% of the time.
 The largest lag discrepancy is also on 11286. At spacing 116, 50.548%
 of pairs differ. These small departures were selected from many comparisons.
 
+**Follow-up on 11286, seed 11.** Neither excess persisted in
+[Claude's separate check](https://github.com/smangano/numlogic/blob/b3fa7d1/claude/review/checks/grower_parity.py#L47-L68)
+on ticks 100,000–194,207. Adjacent bits differed 49.984% of the time and
+bits 116 ticks apart differed 49.909%. This follow-up checked just these
+two mismatch rates on a later segment of the same orbit.
+
 ![Lag p-values by machine. Eight individual grower flags and three control flags, all below the plotted height of the corrected threshold.](../results/grower-parity-lags.png)
 
 Bar height is $-\log_{10}p$. Orange indicates $p<0.01$ and the solid
