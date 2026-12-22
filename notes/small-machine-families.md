@@ -84,7 +84,7 @@ both inputs. Starting in different states can change the dynamics.
 |---|---:|---|---|
 | 031225 | 0 | 29132 | solved |
 | 031421 | 0 | 11286, 23643, 28724 | 11286, 23643, 28724 |
-| 031422 | 1 | 315, 28706 | [solved](315-independent.md) |
+| 031422 | 1 | 315, 28706 | [solved](315-independent.md) · [A404024](https://oeis.org/A404024) |
 | 031432 | 0 | 1611, 20358, 28707 | 1611, 20358 |
 | 031521 | 1 | 11502, 23649, 28940 | [solved](23649-state-price.md) |
 | 031522 | 2 | 321, 19278, 28922 | [solved](321-zero-runs.md) |

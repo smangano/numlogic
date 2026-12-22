@@ -56,6 +56,8 @@ F(0)=0,\qquad F(4u)=2F(2u),\qquad
 F(4u+d)=4F(u)+2(1-(u\bmod 2))+[d=2]\quad (1\le d\le3).
 $$
 
+As an integer sequence, $F$ is [OEIS A404024](https://oeis.org/A404024), submitted 22 December 2026 ([submitted text](oeis-315-draft.md)).
+
 Here brackets are 1 for true and 0 for false. The first recursion at zero
 uses the base case. The equations can also be read directly from the two
 low bits. For 00 the first retained output is zero and the scan stays in
