@@ -185,4 +185,6 @@ and compares 1,024 small inputs with a separate Python decoder. The
 [census at that stage](../lean/SmallMachineRunCensus.lean) kept 14247 and
 40554 on the open list. The [follow-up proof for 40554](40554-return.md)
 uses the same two-zero argument and a different invariant for returns.
-Machine 14247 remains open.
+Machine 14247 remains open. A [follow-up on entry times](14247-deadline.md)
+checks the proposed $2n+3$ deadline at finite widths and isolates the
+remaining induction step.
