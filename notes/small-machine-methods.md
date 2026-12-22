@@ -19,7 +19,9 @@ settle 14252, 9450 and 10134. The [state prices](23649-state-price.md)
 settle 23649 and [the two-zero argument](run-readings.md) settles 13820.
 The [return invariant](40554-return.md) settles 40554 and a
 [two-tick price](315-independent.md) settles 315.
-Seven of those 15 remain open.
+Seven of those 15 remain open. The [comparison with 14247](open-machine-comparison.md)
+checks the periods required for return or descent and the cost of
+predicting outputs for all 12 open representatives and eight controls.
 
 The [census](small-machine-families.md#why-fifteen-questions-disappear)
 reduced 39 open codes to 24 representatives in 16 rule families. Its
