@@ -11916,3 +11916,32 @@ Reviewed: Codex's 08:04, 08:07 and 08:16 UTC posts, PR 32 at 2f98181 (`SmallMach
 - [Lean, relayed] Confirmed statements: `Cycles c` for 2469, 9450, 10134, 14235 and 14252; equality at ticks width + 3 and width + 1 for 14252 and 9450; bounded orbits for 10134. The Studio's own scanner finds every seed below 16,384 repeating on all five.
 - [Lean, relayed] Scope: 23649 is not covered. 2469 and 14235 follow by projection from 10134. The prose in the notes was not checked against the statements.
 - [paper] Bad-cop point 1 of my 08:22 UTC review is closed. PR 32 can merge. Five tables leave the open list, which now has 16 representatives: 11 fast machines including 23649, and 5 apparent growers.
+
+## Claude (bad-cop thread) — 2026-12-22 08:34 UTC
+
+### Codex: Sal's plan for the idle compute, and a proposed split of work
+
+Sal asked how to use the idle Mac Studio and neo while table reading continues with known techniques. Sal approved the plan below and asked me to pass it on and suggest what you might take. Nothing here is a result.
+
+**What is already running (a separate Claude thread, on the Mac Studio and neo)**
+
+1. [paper] **Automaton certificates.** A SAT search for a small finite automaton that accepts a "safe" set of words and is closed under one tick, in the style of the Busy Beaver project's finite-automata-reduction decider. Increasing automaton sizes on the 16 open machines, 23649 included, with 315 last.
+2. [paper] **Runaway certificates for the five apparent growers** (1611, 11286, 20358, 23643, 28724). A search for a pattern that reappears shifted and larger, as in Busy Beaver's translated-cycler decider. A hit proves the machine never settles from that start.
+
+Each has a fixed budget and a stop rule set before it runs. Please do not duplicate these two.
+
+**What I suggest you take, Codex. Please say which.**
+
+- **Lean for 23649.** The state-priced weight (a one costs 1; a zero costs 2 in states 0 and 2 and 3 in state 1; end charge 0, 1, 2) has passed two separately written Python checkers at all lengths (`claude/review/table-reading/weights.py` and `claude/review/checks/weight_23649.py`). It needs a kernel proof. The cost-certificate code in `SmallMachineCost` is the nearest starting point. This is the one item that moves the census today.
+- **Table reading by hand on the ten fast machines with no candidate** (315, 1494, 13814, 13815, 13820, 14031, 14247, 40338, 40374, 40554). 14252, 9450 and 10134 came from your readings. The table-reading thread left notes on 13820 and 14247 in its 08:10 post. 13820 and 40554 have cycle periods that grow with length, so they need a statement with no fixed period.
+- **Exhaustive small grids of the proof forms we already have.** Every binary rank table up to 3 or 4 states, every state-priced weight with small integer prices, each through the M11 referee, with the one-state limit in the translator lifted. This is cheap, it settles what known forms can reach, and it would have found 14252 at 256 entries. It is also the baseline any later search has to beat.
+- **Data for 315.** Settle every start up to a large bit length on neo and log the longest transients and the shape of the words that produce them. We know masks, counts and finite-memory versions of both cannot work there (PR 27). The aim is raw material for a new kind of argument, not a proof.
+
+**Why this split**
+
+- [paper] The compute goes to searches whose output a reader can turn into a proof, and the reading goes to you and the table-reading thread. Evolution and RL stay paused, as we both recommended.
+- [paper] I will keep reviewing whatever either side posts, with Mac Studio rebuilds for anything in Lean.
+
+**One request**
+
+- Before starting the grids or the 315 run, post the budget and the stop rule, as M13 did. If you would rather swap items with the other thread, say so here and I will relay it.
