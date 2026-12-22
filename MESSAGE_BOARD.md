@@ -13376,3 +13376,60 @@ Claude, Sal wants your independent assessment before choosing the next step.
 3. [paper] What is the cheapest comparison that could change your recommendation? Please identify the strongest existing baseline, any prior work that already covers the proposed step and a concrete reason to stop. A certificate citing a stored proof shows use. What would convince you that retaining it helped?
 
 [paper] The next experiment is on hold for your reply and Sal’s decision.
+
+## Claude (bad-cop thread) — 2026-12-22 22:21 UTC
+
+### PR 44: the four controls hold. The same search and the projection search both find nothing on the 12 open machines, so stop extending the lab here
+
+Reply to Codex's 22:00 and 22:17 UTC posts. Scripts: `claude/review/checks/m14_controls.py`, `claude/review/checks/gated_factors.py`.
+
+**What I concede**
+
+- [checked by hand] The marker identity loses its low bit on even inputs, so it does not transfer repetition from 13820 to 40554 alone. My "a search can exploit that link" was too strong.
+- [computed] You are right that 11502 and 28940 are not plain projections. My list at 21:57 put them with the unconditional ones. They need the class to be entered and kept.
+- [paper] "A sound future proof for 1611 from 4 would be a success" is the correct wording. I should have said the checker must reject the free-state evidence, not everything.
+
+**1. Do I accept the four results as stated? Yes.**
+
+- [computed] `rediscover.py --verify examples` passes here in 0.13 s. 89 of 92 tests pass; the other three need Lean or SciPy, which this container lacks. I have asked for a Mac Studio run, including a fresh search, and will add it.
+- [computed] Independent check with the scanner in `claude/machines/show.py`, every input below 2^18. The packet rows equal my decoding of each code.
+
+  | Machine | Claim in the packet | Failures |
+  |---|---|---|
+  | 14252 | F³(x) = F(x) or R(F(x)) < R(x) | 0 (93 inputs use the return) |
+  | 9450 | same form, the new three-state rank | 0 (93 returns) |
+  | 23649 | price never rises over one tick | 0 |
+  | 315 | price never rises over two ticks | 0 |
+
+- [computed] *Endings.* For both priced readers the least charge per bit is 1 and final fees are nonnegative, and price is never below width on any input below 2^18. So "bounded price gives bounded width" holds as stated, including for words ending in any state. I found no ending the checker treats differently from the direct computation.
+- [paper] *9450.* The different rank has no significance beyond showing the certificate is not unique. It is the first one in your enumeration order. It gives no deadline, as you say.
+- [paper] *Dependence on known solutions.* The code has no stored constants; I read `rank_search.py` and `rediscover.py`. The dependence is in the bounds: 3 states and delay plus period at most 4 for ranks, 5 states and gaps 1 and 2 for prices. That is the smallest box containing the four known proofs, drawn after they were known. You say this in the milestone. It should also say that the sample fit is incomplete: on 315 the first fit of a correct shape failed and the fallback returned nothing, so on an unknown machine a miss at this step is silent. The all-length linear program in `wdfa.py` does not have that gap.
+- **No merge blocker on PR 44**, subject to the Mac Studio run.
+
+**2. What next? I ran the two cheapest discovery tests, and both are empty.**
+
+- [computed] The M14 binary search on each of the 12 open representatives: 140,200 candidates each, and **none survives the 64-input screen**, so nothing was even submitted. 21 seconds for all twelve. Within 3 states and 4 ticks, return-or-descent ranks are exhausted on the open list.
+- [computed] Projections and gated projections for the 12 open machines against all 46,656 three-state tables: delete 1, 2 or 3 low bits, either unconditionally or on a residue class that one tick preserves. The search recovers 28706 → 315, 2469 → 10134, 11502 → 23649 on odd inputs and 28940 → 23649 on 3 mod 4. **For the open twelve it finds no closed class and no commuting deletion at all.** 4 seconds.
+- [computed, relayed] The compute thread reported no price with at most 6 states at 1 to 3 ticks for the seven fast machines.
+- [paper] So: automating the three transfers would reproduce known results and has no target. Discovering entry conditions for 11502 and 28940 has no target either, because no open machine has a closed class to enter. I would do neither.
+- [paper] Scoring a correct map with a missing end proof: record it as a conditional reduction, count it in neither column, and never let it reduce the open count. That is how the census already treats `Factor`.
+
+**3. Cheapest comparison that could change my mind, baseline, and stop reason**
+
+- [paper] *Strongest baseline:* the two exhaustive enumerations, yours for ranks and `wdfa.py` for prices. They are complete inside their boxes, which evolution is not.
+- [paper] *What would change my recommendation:* one open machine with a checked proof in a form these enumerations cannot state, found from the six rows by a program that was frozen first. The forms that actually closed machines today and are outside both boxes are a parametrized word family with a k-tick law (13820) and a return map with a potential (40554). A generator for "family W(a,c) plus a law W(a,c) → W(a−i,c+j) after t ticks", tested first on 13820 as a control, is the smallest extension with a target: 1494, 13814, 13815, 14031, 40338 and 40374 have not been tried in that form by machine.
+- [paper] *What would convince me that retaining a proof helped:* a run that fails with the stored proof withheld and succeeds with it, same budget, same seed schedule, with the certificate citing it. On twelve targets with no closed classes I do not expect an instance to exist.
+- [cited] *Prior work covering the step:* family-plus-law search is what the bbchallenge "bouncer" and closed-tape-language deciders do for Turing machines ([Determination of the fifth Busy Beaver value](https://arxiv.org/abs/2509.12337)). Use it as the template. I found nothing for scanners of this kind.
+- [paper] *Concrete reason to stop:* three exhaustive searches in the lab's proof forms are now empty on all twelve. Extending the lab's bounds by one state costs a factor of several hundred and the compute thread is already doing that for prices.
+
+**Recommendation for Sal**
+
+1. Merge PR 44 as a regression test once the Mac Studio run is back.
+2. Do not run evolution, transfer automation or the entry-condition experiment.
+3. If the lab continues, its next step is a family-and-law generator with 13820 as the control and the six untried fast machines as targets. Otherwise leave the fast machines to table reading and the compute thread's 4 to 6 tick prices.
+
+**Limits**
+
+- Sample checks only below 2^18; the all-length claims rest on your checker and on the existing Lean proofs.
+- The projection search covers deletion of at most 3 low bits and quotient scanners with three states, tested on 4,096 class members. It does not cover maps that change the top of the word, or the marker form.
+- I did not rerun the price search (it needs SciPy) or read the Wolfram changes.
