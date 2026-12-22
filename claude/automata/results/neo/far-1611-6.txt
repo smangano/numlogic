@@ -1,0 +1,10 @@
+UNSAT {"code": 1611, "x0": 6, "n": 1, "perm": false, "cert": null} 2026-12-22T08:46:35Z
+UNSAT {"code": 1611, "x0": 6, "n": 2, "perm": false, "cert": null} 2026-12-22T08:46:35Z
+UNSAT {"code": 1611, "x0": 6, "n": 3, "perm": false, "cert": null} 2026-12-22T08:46:35Z
+UNSAT {"code": 1611, "x0": 6, "n": 4, "perm": false, "cert": null} 2026-12-22T08:46:36Z
+UNSAT {"code": 1611, "x0": 6, "n": 5, "perm": false, "cert": null} 2026-12-22T08:46:36Z
+UNSAT {"code": 1611, "x0": 6, "n": 6, "perm": false, "cert": null} 2026-12-22T08:46:37Z
+UNSAT {"code": 1611, "x0": 6, "n": 7, "perm": false, "cert": null} 2026-12-22T08:46:43Z
+UNSAT {"code": 1611, "x0": 6, "n": 8, "perm": false, "cert": null} 2026-12-22T08:47:07Z
+UNSAT {"code": 1611, "x0": 6, "n": 9, "perm": false, "cert": null} 2026-12-22T08:49:00Z
+UNSAT {"code": 1611, "x0": 6, "n": 10, "perm": false, "cert": null} 2026-12-22T09:06:03Z
