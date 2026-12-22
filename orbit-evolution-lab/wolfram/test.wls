@@ -1,13 +1,13 @@
-(* Public examples and read-only M11 review. No proof generation or search. *)
+(* Public examples and read-only M11 and M12 records. No proof generation or search. *)
 here = DirectoryName[ExpandFileName[$InputFileName]];
 failed = 0;
 check[ok_, name_] := If[TrueQ[ok], Print["PASS  ",name], failed++; Print["FAIL  ",name]];
 book = Get[FileNameJoin[{here,"OrbitEvolutionLab.nb"}]];
 inputs = Cases[book, Cell[BoxData[s_String],"Input",___] :> s, Infinity];
 panels = Check[ToExpression[StringReplace[#, "NotebookDirectory[]" -> ToString[here,InputForm]]] & /@ inputs,$Failed];
-check[Head[book] === Notebook && Length[inputs] == 5 &&
-  Count[panels,_DynamicModule] == 4 && Count[book,_DynamicModuleBox,Infinity] == 4,
-  "Saved notebook and all four interactive inputs"];
+check[Head[book] === Notebook && Length[inputs] == 7 &&
+  Count[panels,_DynamicModule] == 6 && Count[book,_DynamicModuleBox,Infinity] == 6,
+  "Saved notebook and all six interactive inputs"];
 check[FreeQ[book,_RunProcess | _URLRead | _StartProcess | _SystemOpen],
   "No process or external link actions"];
 
@@ -61,7 +61,7 @@ check[Length[DeleteDuplicates[rows]] == 12 &&
   AllTrue[rows, Sort[#] === {321,17169,17262,25902} && MemberQ[{321,25902},Last[#]] &] &&
   AllTrue[Transpose[families], Sort[Values[Counts[#]]] === {4,4,4} &] &&
   Tally[families] === ({#,2}& /@ Permutations[{321,17169,17262}]),
-  "Six paired orders, three balanced families, transfer last"];
+  "Historical planner keeps six paired orders, three balanced labels and transfer last"];
 check[rows[[1]] === {321,17169,17262,25902} && rows[[-1]] === {17262,17169,25902,321} &&
   And @@ Flatten[Table[With[{view = OrbitEvolutionLab`Private`scheduleFrame[i,rep]},
     Head[view] === Column && !FreeQ[view,IntegerString[rep]] &&
@@ -69,11 +69,14 @@ check[rows[[1]] === {321,17169,17262,25902} && rows[[-1]] === {17262,17169,25902
     {i,6},{rep,{321,25902}}]], "All schedule views and shared seeds"];
 check[OrbitEvolutionLab`Private`budget[1,30] === {180,60,240,7200} &&
   OrbitEvolutionLab`Private`budget[2,5] === {360,120,480,2400} &&
-  OrbitEvolutionLab`Private`budget[10,120] === {1800,600,2400,288000}, "Proposed and alternate CPU budgets"];
+  OrbitEvolutionLab`Private`budget[10,120] === {1800,600,2400,288000}, "Historical and alternate CPU budgets"];
 
 initialView[p_] := p //. {
   HoldPattern[DynamicModule[locals_, body_, ___]] :> With[locals,body],
   HoldPattern[Dynamic[expr_,TrackedSymbols :> _]] :> expr};
+check[!FreeQ[book,"6   Revisit the superseded M13 trial"] &&
+    !FreeQ[initialView[Last[panels]],_String?(StringContainsQ[#,"Historical planner"]&)],
+  "Both the notebook and the standalone calculator identify the superseded plan"];
 
 (* Compare the displayed values with the data actually saved by the driver. *)
 review = ReadProofReview[];
@@ -124,6 +127,121 @@ check[AllTrue[bad,Function[f,FailureQ[f] &&
       !FreeQ[v,"Cannot display proof review"] && FreeQ[v,verified["id"]]]]],
   "Missing, malformed and inconsistent reviews show an error without stale verdicts"];
 
+(* Replay both register traces independently by splitting every prefix into runs. *)
+calibration = ReadCalibration[];
+check[AssociationQ[calibration],"Bundled oel.calibration.v1 snapshot"];
+If[!AssociationQ[calibration],Print[calibration];Exit[1]];
+demo = calibration["demo"];
+bits = Reverse[IntegerDigits[FromDigits[demo["seed"]],2]];
+programActions = Cases[OrbitEvolutionLab`Private`programView[calibration],
+    HoldPattern[DynamicModule[vars_, contents_, ___]] :> Module[vars,
+      Cases[contents,Button[_,action_,___] :> action, Infinity]], {0}];
+check[programActions === {{0,0,1}},"Start, Previous at the beginning, then Next in the register trace"];
+registers[{},b_] := {0,0};
+registers[p_,b_] := Module[{runs = Split[p]},
+  {If[Last[p] === b,Length[Last[runs]],0], Max[0,Length /@ Select[runs,First[#] === b &]]}];
+check[And @@ Table[With[{b = If[key === "before",1,0]},
+    demo[key]["trace"] === Table[registers[Take[bits,i],b],{i,0,Length[bits]}]],
+    {key,{"before","after"}}],"Both register values on every prefix, low bit first"];
+check[demo["seed"] === "86" && NestList[tick[321,#]&,86,3] === {86,171,254,171} &&
+  Last[registers[bits,1]] === Last[registers[Reverse[IntegerDigits[171,2]],1]] === 2 &&
+  Last[registers[bits,0]] === 1 && !First[OrbitEvolutionLab`Private`splitAtSeed[demo,"before"]] &&
+  First[OrbitEvolutionLab`Private`splitAtSeed[demo,"after"]],
+  "The illustrated seed fails the old premise but meets the edited return test"];
+check[And @@ Table[With[{g = OrbitEvolutionLab`Private`registerGrid[demo,i]},
+    Head[g] === Grid && Rest /@ g[[1,3;;6]] ===
+      Join[Transpose[demo["before"]["trace"]],Transpose[demo["after"]["trace"]]] &&
+    !FreeQ[g,(i+2) -> OrbitEvolutionLab`Private`bitFill]],{i,0,Length[bits]}],
+    "Every highlighted step displays both original and edited registers"];
+check[And @@ Table[With[{v = OrbitEvolutionLab`Private`editFrame[demo,key],p = demo[key]},
+    Head[v] === Column && !FreeQ[v,p["verdict"]] && !FreeQ[v,p["cost"]] && !FreeQ[v,p["type"]] &&
+    !FreeQ[v,If[key === "before","b1","b0"]] && FreeQ[v,If[key === "before","b0","b1"]]],
+    {key,{"before","after"}}],"Typed trees show the edited leaf, both costs and saved verdicts"];
+methods = calibration["methods"];
+refs = calibration["references"];
+typed = Select[methods,#["name"] =!= "Fixed"&];
+(* The notebook needs only the two compact summaries. This regression check
+   also reads the underlying reports and the frozen plan. *)
+report[folder_,name_] := Import[FileNameJoin[{here,"..",folder,name<>".json"}],"RawJSON"];
+plan = report["protocol","calibration"];
+details = report["examples","references"];
+counts = report["examples","counts"]["claim"];
+measured = report["examples","slots"];
+check[AllTrue[{plan,details,measured},AssociationQ] && ListQ[counts] &&
+      AllTrue[counts,OrbitEvolutionLab`Private`decimalQ] &&
+      details["environment"] === measured["environment"] && details["demo"] === demo,
+  "The records agree on the demonstration and calibration environment"];
+check[Length[details["references"]] === Length[refs] &&
+  AllTrue[refs,Function[r,With[{source = SelectFirst[details["references"],#["machine"] === r["machine"]&]},
+    AssociationQ[source] && KeyTake[source,Keys[r]] === r && source["verdict"] === "verified" &&
+    OrbitEvolutionLab`Private`treeCost[source["tree"]] === r["cost"] &&
+    FromDigits[r["count"]] === Total[FromDigits /@ Take[counts,r["cost"]+1]]]]],
+  "Reference costs and cumulative counts match the raw trees and exact claim totals"];
+slots = measured["slots"];
+check[Sort[Lookup[methods,"name"]] === Sort[plan["methods"]] &&
+    Sort[Lookup[#,{"machine","method"}]& /@ slots] ===
+      Sort[Tuples[{IntegerString /@ plan["controls"],plan["methods"]}]] &&
+    AllTrue[methods,Function[m,With[{runs = Select[slots,#["method"] === m["name"]&]},
+      m["slots"] === Length[runs] && m["tried"] === Total[Lookup[runs,"attempted"]] &&
+      m["checked"] === Total[Lookup[runs,"completed"]] &&
+      m["solved"] === Count[Lookup[runs,"verdict"],"verified"] &&
+      m["cpu_ms"] === Round[Total[Lookup[runs,"cpu_ms"]]]]]],
+  "Each method has exactly the planned controls and matches the measured totals"];
+evolution = Select[slots,MemberQ[{"Reset","Inherit"},#["method"]]&];
+check[calibration["decision"] === If[ContainsAll[Lookup[evolution,"verdict"],{"verified","timeout"}],"go","pause"],
+  "The saved decision agrees with the paired development controls"];
+check[And @@ Flatten[Table[With[{v = OrbitEvolutionLab`Private`capacityFrame[methods,r,m["name"]]},
+    Head[v] === Column && !FreeQ[v,r["machine"]] && !FreeQ[v,r["cost"]] &&
+    !FreeQ[v,OrbitEvolutionLab`Private`chunks[r["count"]]] &&
+    AllTrue[methods,Function[a,AllTrue[{"name","tried","checked","solved","slots","cpu_ms"},
+      !FreeQ[v,a[#]]&]]] &&
+    OrbitEvolutionLab`Private`slotsAtRate[r,m] === If[m["checked"] == 0,Infinity,
+      Ceiling[(FromDigits[r["count"]] m["slots"])/m["checked"]]]],{r,refs},{m,typed}]],
+    "Every reference and typed method shows measured totals and an exact pace calculation"];
+check[OrbitEvolutionLab`Private`slotsAtRate[First[refs],<|"checked"->0,"slots"->4|>] === Infinity &&
+    OrbitEvolutionLab`Private`slotsAtRate[<|"count"->IntegerString[10^900+1]|>,<|"checked"->3,"slots"->2|>] ===
+      Ceiling[2 (10^900+1)/3],"Zero throughput and large integer counts"];
+check[!FreeQ[initialView[panels[[4]]],demo["edit"]] && FreeQ[book,demo["edit"]] &&
+    !FreeQ[initialView[panels[[5]]],calibration["reason"]] &&
+    !FreeQ[initialView[panels[[5]]],ToUpperCase[calibration["decision"]]],
+  "Saved controls load the live edit and decision"];
+
+parseCal[text_] := OrbitEvolutionLab`Private`parseCalibration[text];
+(* Keep other methods mixed. Only the pooled Reset and Inherit outcomes
+   determine whether an otherwise clean run can pass the development gate. *)
+decisionCase[d_,reset_,inherit_] := parseCal[ExportString[Join[calibration,<|"decision"->d,
+  "methods" -> (Join[#,<|"slots"->4,"tried"->4,"checked"->4,
+    "solved"->Switch[#["name"],"Reset",reset,"Inherit",inherit,_,2]|>]& /@ methods)|>],"RawJSON"]];
+check[AllTrue[{{"go",4,0},{"pause",4,4},{"pause",0,0}},
+    Function[c,With[{record = decisionCase@@c},AssociationQ[record] &&
+      !FreeQ[initialView[OrbitEvolutionLab`Private`calibrationView[record]],ToUpperCase[First[c]]]]]],
+  "Display GO with pooled wins and misses, PAUSE on either extreme"];
+alter[key_,value_] := parseCal[ExportString[Join[calibration,<|key->value|>],"RawJSON"]];
+alterDemo[key_,value_] := alter["demo",Join[demo,<|"before"->Join[demo["before"],<|key->value|>]|>]];
+alterFirst[ls_,key_,value_] := Prepend[Rest[ls],Join[First[ls],<|key->value|>]];
+probe = 0;
+badCal = {
+  ReadCalibration[FileNameJoin[{here,"missing-calibration.json"}]],parseCal["{"],
+  parseCal[StringReplace[ExportString[calibration,"RawJSON"],"\"decision\""->"\"decision\":0,\"decision\""]],
+  alter["format","future"],alter["extra",True],alter["decision","proceed"],
+  alter["demo",Join[demo,<|"seed"->"009"|>]],
+  alterDemo["type","integer"],alterDemo["tree",demo["after"]["tree"]],alterDemo["cost",1],
+  alterDemo["tree","probe=1"],alterDemo["verdict","verified"],
+  alterDemo["trace",demo["after"]["trace"]],alterDemo["trace",Rest[demo["before"]["trace"]]],
+  alter["references",alterFirst[refs,"type","bit"]],
+  alter["references",alterFirst[refs,"cost",385]],
+  alter["references",alterFirst[refs,"count","0"]],
+  alter["references",Rest[refs]],alter["references",alterFirst[refs,"count","-1"]],
+  alter["references",alterFirst[refs,"count","02"]],alter["methods",Append[Rest[methods],Last[methods]]],
+  alter["methods",alterFirst[methods,"checked",1+First[methods]["tried"]]],
+  alter["methods",alterFirst[methods,"slots",0]],alter["methods",alterFirst[methods,"cpu_ms",-1]]};
+badCal = Join[badCal,{decisionCase["go",0,0],decisionCase["go",4,4]}];
+check[probe === 0 && AllTrue[badCal,Function[f,FailureQ[f] &&
+    With[{views = {OrbitEvolutionLab`Private`programView[f],OrbitEvolutionLab`Private`calibrationView[f]}},
+      AllTrue[views,!FreeQ[#,"Cannot display calibration"]&] && FreeQ[views,demo["edit"]] &&
+      FreeQ[views,calibration["reason"]]]]],
+  "Reject malformed M12 records, inconsistent traces and executable text without stale results"];
+
 args = Join[$ScriptCommandLine,$CommandLine];
 If[MemberQ[args,"--frontend"],
   snapshots = initialView /@ Rest[panels];
@@ -134,7 +252,11 @@ If[MemberQ[args,"--frontend"],
     If[ImageQ[pic] && MemberQ[args,"--preview"],
       Export[FileNameJoin[{here,"preview-"<>ToString[i]<>".png"}],pic]];
     If[ImageQ[pic] && i == 2 && MemberQ[args,"--review-preview"],
-      Export[FileNameJoin[{here,"review.png"}],pic]],
+      Export[FileNameJoin[{here,"review.png"}],pic]];
+    If[ImageQ[pic] && i == 6 && MemberQ[args,"--trial-preview"],
+      Export[FileNameJoin[{here,"trial.png"}],pic]];
+    If[ImageQ[pic] && MemberQ[{3,4},i] && MemberQ[args,"--calibration-preview"],
+      Export[FileNameJoin[{here,If[i == 3,"trace.png","capacity.png"]}],pic]],
     {i,Length[snapshots]}]];
 If[failed > 0, Exit[1]];
 Print["PASS  Orbit Evolution Lab notebook"];

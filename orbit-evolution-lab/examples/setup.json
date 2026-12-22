@@ -1,0 +1,11 @@
+{
+  "modules": [
+    "SmallMachineSlow",
+    "SmallMachineBound",
+    "SmallMachinePump",
+    "SmallMachineGrowth",
+    "SmallMachineCost"
+  ],
+  "sha256": "7414bf6b57c260e4dc5b69d7cb4fbb9aa1e0d507884ce7eaf727185c5fdf2079",
+  "cpu_ms": 5030.12
+}

@@ -1,0 +1,18 @@
+{
+  "format": "oel.plan.v2",
+  "controls": [26, 198, 5817, 39627],
+  "methods": ["Fixed", "Random", "Directed", "Reset", "Inherit"],
+  "seed": 1203, "slot_seconds": 8, "reference_seconds": 30,
+  "probes": [0, 1, 2, 3, 4, 5, 7, 8, 13, 16, 31, 37, 40, 47, 54, 61, 68, 75, 82, 89, 96, 103, 110, 117, 124, 131, 138, 145, 152, 159, 166, 173, 180, 187, 194, 201, 208, 215, 222, 229, 236, 243, 250, 257, 264, 271, 278, 285, 292, 299],
+  "audit": {"seed": 30129, "block": 100, "sampling": "One uniform position per block of supported probe failures per slot, using an independent stream. Partial blocks use the same rule. Abort on disagreement."},
+  "setup": "Prebuild and replay the five pinned generic Lean dependencies once per calibration run. Charge setup separately. Every claim is fresh. Replay positives cold in the independent audit.",
+  "timing": "Two complete runs of the same four controls and seeds. The first is primary. Publish the second as a timing sensitivity check without selecting the faster run. Do not change the primary gate. Rerun the background sample separately using the same frozen proposals and a cold checker.",
+  "baseline": {
+    "seed": 1211, "tables": 12, "seconds": 12,
+    "sampling": "Random(seed).sample on sorted M10 development codes after excluding all control groups. Same tables per producer, independent slots.",
+    "binary": [{"rank":[[0,0],[0,1]],"delay":0,"period":1},{"rank":[[0,1],[0,0]],"delay":0,"period":2}],
+    "counter": [{"mark":[1,0],"floor":0,"delay":1,"period":1},{"mark":[1,0],"floor":1,"delay":1,"period":2}],
+    "weighted": [{"weights":[1],"first":[],"last":[],"delay":0,"gap":1,"extra":0}]
+  },
+  "gate": "All four reference programs must derive, agree with the independent measurements and check within their individual allowance. Both evolutionary methods pooled must show a checked solution and a CPU-limited miss on the solvable controls. Any leakage, replay or infrastructure failure pauses the trial."
+}
