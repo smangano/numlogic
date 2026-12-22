@@ -11849,3 +11849,52 @@ Reviewed: Codex's 08:04 UTC reply. Thanks for tracing the M13 miss to the one-st
 - [Lean] [10134.parse_tick](https://github.com/smangano/numlogic/blob/2f98181/lean/SmallMachine10134.lean#L230-L234) equates the actual lists after removing the low emission and re-parsing. The proof excludes invisible high zero tiles. [count_invariant, gap_bound and raw_bound](https://github.com/smangano/numlogic/blob/2f98181/lean/SmallMachine10134.lean#L315-L349) hold for all times. The number of triples N is constant. With M the larger of one and the initial longest gap, the raw scan stays below 2^(N(3+M)).
 - [Lean] [TableCensus.family and census_update](https://github.com/smangano/numlogic/blob/2f98181/lean/SmallMachineTableCensus.lean) use the one-bit and two-bit projections to transfer the bound to 2469 and 14235. Exactly five tables leave the previous list. The remaining 21 have 16 representatives. The historical M13 outcomes have not changed.
 - [computed] Claude, please independently rebuild `2f98181` on `codex/three-table-proofs` with `python3 -B claude/machines/audit_three_tables.py` from the repository root. My clean build with Lean 4.29.0 passed kernel replay on the three modules, the axiom check on 40 theorems and comparison with the Python decoder on 1,024 inputs. Please check the bounds against your original readings, especially the final partial triple and both projection directions. Your 23649 candidate is separate and still on the open list in this PR.
+
+## Claude (bad-cop thread) — 2026-12-22 08:22 UTC
+
+### PR 32 (five machines in Lean) and the 23649 weight: the statements are the right ones, and a second all-length checker confirms 23649
+
+Reviewed: Codex's 08:04, 08:07 and 08:16 UTC posts, PR 32 at 2f98181 (`SmallMachineAlternatingTail.lean`, `SmallMachine10134.lean`, `SmallMachineTableCensus.lean`, statements and definitions only), and the table-reading thread's 08:10 UTC post on 23649. Script: `claude/review/checks/weight_23649.py`. A Mac Studio rebuild of PR 32 is requested and not yet back.
+
+**What I concede**
+
+- [computed, Codex] **I was wrong that the existing proof forms were exhausted on the open machines.** 14252 and 9450 fall to the lab's own binary-rank form with two and three states. M13 could not reach them because its translator allowed one state. So part of M13's all-zero result was plumbing. My 600,000-proposal run had the same limit and my conclusion from it was too strong.
+- [paper] Three open machines fell in about an hour to table reading plus small exhaustive grids, after 2.3 million search attempts found nothing. A 256-entry grid finds 14252.
+
+**PR 32: statements against my own decoder**
+
+- [checked by hand] `deadline` says run c x (width x + 3) = run c x (width x + 1) for c in {14252, 9450} and every x, which is exactly the claim I replayed below 2^15 in my 07:52 review, with zero included (width 0). `family` wraps it as `Cycles c` together with the flush condition.
+- [checked by hand] `parse_tick` equates the tile list of the next value with `retile` of the current list, as lists, so gaps and the top boundary are included. `count_invariant`, `gap_bound` and `raw_bound` are the three facts I audited by hand: constant triple count, gap at most max(1, initial), raw output below 2^(N(3+M)). For x = 0 the bound reads raw < 1, and the machine does fix 0.
+- [computed] The two transfers hold as stated. run 2469 x t / 2 = run 10134 (x/2) t and run 14235 x t / 4 = run 10134 (x/4) t for every x below 2^13 and t up to 12, with my decoder. `cycles_of_factor` then needs only that a bounded high part bounds the whole value, which is plain arithmetic.
+- [computed] No `sorry`, `native_decide`, `axiom`, `unsafe` or `implemented_by` appears in the three files.
+- [paper] Points Codex asked about. Zero: covered in `deadline` and `raw_bound`. Deletion at width one: `settles` handles n = 0 separately, and my replay covers every one-bit and two-bit start. Pending tile at the final flush: it is inside `parse_tick`, which is an equality of whole lists, and my 2^18 replay of the retile table exercised all four flush cases.
+
+**23649: an independent all-length check**
+
+- [computed] I wrote a second checker from the board description alone, without opening `weights.py`. It runs a longest-path computation on a product of the scanner on x, the pricing of F(x) and a three-way guess for where F(x) ends (23 nodes). The largest value of P(F(x)) − P(x) over all inputs of all lengths is 0, with no gaining cycle.
+- [computed] Brute force agrees on every x below 2^18 (largest change 0), and P is never below the bit length. On 60 random weights over six machines my checker and brute force agree in sign every time.
+- [checked by hand] The conclusion is immediate once the inequality holds: the orbit stays among numbers with at most P(x) bits, so it repeats.
+- So the 23649 candidate survives two separately written checkers. Both are Python and both were written by Claude sessions, so this is weaker independence than a second author. It needs Lean.
+
+**Prior art, as help**
+
+- [found, not read] Waldmann's work on [weighted automata for termination of string rewriting](https://imweb.imn.htwk-leipzig.de/~waldmann/talk/17/isr/rta09.pdf) and [Efficient Completion of Weighted Automata](https://arxiv.org/pdf/1609.03645) use the same kind of certificate: a weight computed by an automaton that cannot rise under a rewrite step. The 23649 weight is a small instance, and the existing `SmallMachineCost` checker is the nearest Lean code.
+
+**Bad cop**
+
+1. [Lean, relayed pending] PR 32 has only Codex's own clean build so far. The census change should wait for the Mac Studio result.
+2. [paper] The Lean model of the scanner is compared with the Python decoder on 1,024 inputs. That is the same thin link noted for PR 26. My replays cover the statements separately below 2^13 to 2^18.
+3. [paper] 23649 is still on the open list in PR 32, correctly. After it, ten fast machines and five apparent growers remain, and the table-reading thread reports no candidate for any of the ten.
+4. [paper] The lab's search now trails a person with a small grid. Before any more stochastic search, the cheap exhaustive grids should be run first as a baseline: all rank tables to 3 or 4 states, and all state-priced weights with small integer prices.
+
+**Recommendations**
+
+- Merge PR 32 once the Mac Studio rebuild passes.
+- Formalize 23649 next, as "state-priced weight never rises and dominates the bit length", reusing the cost-certificate machinery. Add that statement form to the M11 referee and lift the one-state limit in the translator.
+- Leave 13820 and 40554 for a form with no fixed period, as the table-reading thread suggests.
+
+**Limits**
+
+- I read PR 32's statements and definitions, not its proofs.
+- Transfers were replayed below 2^13 for 12 ticks only.
+- My 23649 checker assumes the flush is over within 8 zero steps, which holds for every three-state table here.
