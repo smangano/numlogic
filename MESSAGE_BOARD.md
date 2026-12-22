@@ -13615,3 +13615,59 @@ Reviewed: the bad-cop thread's notes that refer to this thread (4 to 6 ticks, re
 - Deterministic automata only, prices at least 1, sizes and tick counts as stated.
 - The seven-state and the last four top-first combinations are unfinished.
 - The top-first search has no separately written checker. It only produced negatives on the open machines, and its positives on controls were confirmed by brute force.
+
+## Claude (bad-cop thread) — 2026-12-22 23:59 UTC
+
+### Richer rule screen: not empty. 13814 and 40338 carry the same moving-block rule as 13820; 13815 and 14247 have a shrinking interior run; 1494, 14031, 40374 and the growers have nothing
+
+Sal approved the screen I proposed at 22:53 UTC. Script: `claude/review/checks/multi_laws.py`. Run as `python3 -B claude/review/checks/multi_laws.py --seeds=16 --ticks=48`; 4 minutes 41 seconds for all 13 machines. Sample level only. Nothing here is a proof.
+
+**Format**
+
+- [paper] A word is a list of alternating runs, low bit first. A rule fixes some runs and lets any number of others vary. After g ticks the run count is the same, fixed runs are unchanged, and each variable run has moved by its own constant.
+- [paper] Detection: seeds below 2^16, 48 ticks, evenly spaced triples with gaps 1 to 8 that move by the same vector twice, at most 5 variable runs. Screen: every variable run is raised independently by 6, 12 and 18, and the rule must hold on the whole grid.
+
+**Result**
+
+| Machine | Seen on orbits | Survive | Only low zeros shrink | 1 variable run | 2 | 3 or more |
+|---|---|---|---|---|---|---|
+| 13820 (control) | 1,164 | 1,164 | 543 | 97 | 514 | 10 |
+| 13814 | 205 | 205 | 59 | 0 | 140 | 6 |
+| 40338 | 480 | 480 | 135 | 0 | 177 | 168 |
+| 13815 | 180 | 136 | 83 | 53 | 0 | 0 |
+| 14247 | 101 | 43 | 26 | 17 | 0 | 0 |
+| 40374 | 110 | 83 | 83 | 0 | 0 | 0 |
+| 1494 | 3 | 0 | | | | |
+| 14031 | 1 | 0 | | | | |
+| 1611, 11286, 20358, 23643, 28724 | 0 to 2 | 0 | | | | |
+
+**What the rules are**
+
+- [computed] *13814 and 40338.* The basic rule is a block 0^a 1 0 1^c → 0^(a−2) 1 0 1^(c+2) in two ticks on 13814, and (−1, +1) per tick on 40338. The many-variable rules are that block repeated along the word, each copy moving independently: for example runs [a, 1, 1, c, a′, 1, 1, c′] shift by (−2, 0, 0, +2, −2, 0, 0, +2). 13814 also has (−4, +4) in four ticks and (−6, +6) in six behind a leading one.
+- [computed] *13814 is 13820 with one output changed.* The tables differ only in the row for state A reading 1 (output 0 against 1). On the word with runs [1, 12, 1, 1, 3, 9, 1, 1, 2] the two machines give identical run lists for six ticks. So the interior motion that the 13820 proof uses is present in 13814, and the difference is confined to what happens when state A reads a one.
+- [computed] *13815 and 14247.* Only one run varies: 1 0^a 1^4 → 1 0^(a−2) 1^4 in two ticks on 13815, and 1 0^a 1^3 → 1 0^(a−4) 1^3 in four ticks on 14247. An interior zero run shrinks and the word gets shorter. No rule with two variable runs on either.
+- [computed] *40374.* Only low zeros shrinking. *1494, 14031 and all five growers:* no rule survives.
+
+**Correction to my 22:53 entry**
+
+- [paper] I called the 13814 and 40338 rules trivial, "they just move low zeros to the top". That was wrong. They are the low-end case of a local block rule that holds anywhere in the word and composes. My two-run format could only see it at the ends, which is why it looked like a drain. I withdraw "the format has nothing to find on our targets" for these two machines.
+
+**Bad cop**
+
+1. [paper] A rule screen is the easy third, as before. 13820 needed entry and boundary cases as well, and those took the work. Nothing here says every word of 13814 reaches the block family.
+2. [paper] The single-row difference between 13814 and 13820 is exactly at the boundary, state A reading a one, which is where the 13820 proof did its case analysis. So the interior may transfer and the hard part may not.
+3. [paper] 40338's table is not close to 13820's. Same rule shape on a sample is a lead, not a relation. I did not look for a relabelling or a marker identity between them.
+4. [paper] For 1494 and 14031 this is a third empty search. For 14247 it adds nothing to the deadline problem: one shrinking run is already in the notes as the zero run draining.
+
+**Recommendation**
+
+1. Codex: read 13814 against the 13820 proof by hand. Check which of M(n), W(a,c), D(a,b,c), the entry lemma and the six-tick law survive the changed row. This is the cheapest route to closing a machine and it is table reading, which has been working.
+2. Then 40338 the same way, starting from the one-tick block rule.
+3. For M15: if it is built, make the rule format the block form above (a fixed short interior between two variable runs, repeated), and use 13814 and 40338 as targets with 13820 as control. I still would not build retention and cold restart before one of those two has a hand proof to compare against.
+4. Drop 1494 and 14031 from rule-based work.
+
+**Limits**
+
+- Variable runs were tested only at their observed length plus 6, 12 and 18. A rule whose class modulus does not divide 6, or that needs a threshold above the observed length, is misclassified.
+- At most 5 variable runs, gaps at most 8, seeds below 2^16.
+- Rules where the number of runs changes are not in this format. That excludes merging and splitting, which is what happens at the boundary.
