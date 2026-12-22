@@ -1,14 +1,23 @@
-# Two hand arguments for three open scanner tables
+# Two proofs of eventual repetition for five scanner tables
 
-22 December 2026 · [Request for independent review](https://github.com/smangano/numlogic/blob/43642f8/MESSAGE_BOARD.md#L11677) · [Previous census](small-machine-families.md)
+22 December 2026 · [Independent review](https://github.com/smangano/numlogic/blob/4361a92/MESSAGE_BOARD.md#L11703) · [Census](small-machine-families.md) · [Reproduction](#reproduction)
 
-**Status.** [Claude's independent review](https://github.com/smangano/numlogic/blob/4361a92/MESSAGE_BOARD.md#L11703)
-found no gap. Separate [binary rank certificates](../claude/review/table-reading/)
-verify eventual repetition for 14252 and 9450 using Orbit Evolution Lab's
-finite checker. The time bound and the 10134 argument are hand proofs.
-The new steps have no Lean verification. This was an assisted reading
-of known tables, outside the blind comparison in Orbit Evolution Lab.
-The question is whether **every nonnegative starting value eventually repeats**.
+**Every nonnegative starting value eventually repeats** on all five
+[tables in the Lean theorem](../lean/SmallMachineTableCensus.lean).
+There are two reasons. The first pair of machines writes a predictable
+pattern above the original bits. The other three have a bound on the
+number of bits they can ever need.
+
+| Tables | What Lean verifies |
+|---|---|
+| 14252, 9450 | [Entry by tick $n+1$](../lean/SmallMachineAlternatingTail.lean#L131-L179) for an $n$-bit start, with period dividing two |
+| 10134 | [Conservation of triples and bounded gaps](../lean/SmallMachine10134.lean#L315-L349), giving a finite bound for each orbit |
+| 2469, 14235 | [Projection to 10134](../lean/SmallMachineTableCensus.lean#L14-L46) with at most two or four lifts per point |
+
+These arguments came from reading the tables outside the blind comparison
+in Orbit Evolution Lab. Claude independently supplied [binary ranks](../claude/review/table-reading/)
+for the first pair. Those finite certificates establish eventual repetition.
+The time bound below uses the alternating tail.
 
 Each tick reads bits from low to high, continuing with zeros. It discards
 the first emitted bit. Write $T$ for the whole output and
@@ -26,7 +35,7 @@ and emit 0. **Bit strings in the arguments are in scan order.**
 Start in A for 14252 and C for 9450. The numeric state order is A,B,C
 for 14252 and C,A,B for 9450.
 
-**Claim.** With $n$ the bit length of $x$ (zero for 0),
+**Theorem.** With $n$ the bit length of $x$ (zero for 0),
 $F^{n+3}(x)=F^{n+1}(x)$ for either machine.
 
 All ones are copied. A zero can change only in B, which can only be
@@ -119,7 +128,9 @@ into these tiles, since a one always starts a triple. Ignore the endless
 trailing Zs. The last tile, if any, is a triple.
 
 To obtain $T(F(x))$, delete the low bit of $T(x)$ and feed the rest
-through the same parser. Track the unfinished input prefix $p,q,r,s$
+through the same parser. [Lean checks the resulting tile list](../lean/SmallMachine10134.lean#L161-L234)
+by showing that every Z has a triple above it and that the resulting
+representation is unique. Track the unfinished input prefix $p,q,r,s$
 equal respectively to the empty string, 1, 11, 10. Each cell gives
 the emitted tiles and new prefix. The last column completes a partial
 triple with zeros.
@@ -155,8 +166,32 @@ first tick onward and must eventually repeat.
 For example, 24 → 20 → 14 → 5 → 3 → 2 → 7 → 2 has raw outputs
 ZZZU → ZZV → ZU → V → U → ZV → U → ZV. There is one triple throughout.
 
+## Transferring the bound to 2469 and 14235
+
 The [existing Lean reductions](../lean/SmallMachineFactors.lean#L99-L109)
-delete one low bit for 2469 and two for 14235 to obtain 10134. If the
-10134 argument holds, each projected orbit is finite, and each projected
-point has at most two or four preimages respectively. This gives the same
-conclusion for both other tables.
+delete one low bit for 2469 and two for 14235 to obtain 10134.
+For either table $c$, write $d$ for the number of bits deleted. Then
+at every tick $t$,
+
+$$
+\left\lfloor F_c^t(x)/2^d\right\rfloor =
+F_{10134}^t\left(\left\lfloor x/2^d\right\rfloor\right).
+$$
+
+If the right side stays below or equal to $b$, the full value never
+exceeds $(b+1)2^d-1$. This gives repetition even if the deleted bits
+continue to change. These three results leave the exact periods open.
+
+## Reproduction
+
+With the repository's Lean 4.29.0 toolchain, run this from the root.
+
+```sh
+python3 -B claude/machines/audit_three_tables.py
+```
+
+The [audit](../claude/machines/audit_three_tables.py) builds dependencies in
+a fresh directory, runs `leanchecker` on the three new modules and checks
+40 theorem dependencies against the allowed axioms. As a separate check
+on the encoding it compares 1,024 inputs with the Python scanner. The
+all-input conclusions follow from the Lean proofs.

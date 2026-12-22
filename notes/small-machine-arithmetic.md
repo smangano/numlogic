@@ -23,7 +23,9 @@ The [zero-run proof](321-zero-runs.md) does the same for 321, 19278 and 28922.
 The [strict contraction proof](25902-28350-zero-runs.md) gives the fixed
 points and entry times for 25902, 10257, 13377 and 28350.
 The [position-weighted proof](17262-zero-positions.md) settles 17262,
-13173 and 25803. The catalogue keeps the original roster for comparison.
+13173 and 25803. The [alternating-tail and tile proofs](three-table-arguments.md)
+settle 9450, 14252, 10134, 2469 and 14235. The catalogue keeps the original
+roster for comparison.
 
 ## How to read a row
 

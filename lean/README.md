@@ -250,6 +250,12 @@ For [25902, 10257, 13377 and 28350](../notes/25902-28350-zero-runs.md), run
 `python3 -B claude/machines/audit_zero_runs.py`. This includes a clean
 build, kernel replay, axiom check and independent comparisons on all
 four tables.
+For the [17262 classification and transfers](../notes/17262-zero-positions.md),
+run `python3 -B claude/machines/audit_17262.py`. For the [alternating tails,
+conserved triples and the two transfers from 10134](../notes/three-table-arguments.md),
+run `python3 -B claude/machines/audit_three_tables.py`. The latter builds
+from source, replays the three new modules, audits 40 theorems and checks
+the encoding on 1,024 inputs.
 
 | File | Contents |
 | --- | --- |
@@ -277,6 +283,13 @@ four tables.
 | [SmallMachine25902Factors.lean](SmallMachine25902Factors.lean) | Recovers exact orbit identities for 10257 and 13377, including the low output bit. |
 | [SmallMachineZeroClassification.lean](SmallMachineZeroClassification.lean) | Gives all fixed and periodic points, a deadline for each input and the worked example starting at 16. |
 | [SmallMachineZeroRuns.lean](SmallMachineZeroRuns.lean) | Proves repetition for all four tables and checks the remaining 29 tables and 20 representatives. |
+| [SmallMachine17262Arithmetic.lean](SmallMachine17262Arithmetic.lean) | Derives the tick equations and the condition on even bit positions. |
+| [SmallMachine17262Descent.lean](SmallMachine17262Descent.lean) | Tracks the positions of zeros and bounds their total cost. |
+| [SmallMachine17262Classification.lean](SmallMachine17262Classification.lean) | Proves the two-cycle classification and quadratic time bound. |
+| [SmallMachine17262.lean](SmallMachine17262.lean) | Transfers repetition to 13173 and 25803 and checks the previous 26-table census. |
+| [SmallMachineAlternatingTail.lean](SmallMachineAlternatingTail.lean) | On 14252 and 9450, proves that an $n$-bit input has an alternating tail covering the whole word by tick $n$ and repeats at ticks $n+1$ and $n+3$. |
+| [SmallMachine10134.lean](SmallMachine10134.lean) | Checks the tile transitions against the raw scan, proves conservation of triples and a bound on gaps, and derives eventual repetition. |
+| [SmallMachineTableCensus.lean](SmallMachineTableCensus.lean) | Transfers the bound to 2469 and 14235, proves repetition on all five tables and checks the 21 remaining tables and 16 representatives. |
 | [SmallMachine17169Cert.lean](SmallMachine17169Cert.lean) | Checks the 239-state credit certificate and proves eventual repetition. |
 | [SmallMachine17169Arithmetic.lean](SmallMachine17169Arithmetic.lean) | Derives the scalar recurrence and proves that it uniquely defines machine 17169. |
 | [SmallMachine17169.lean](SmallMachine17169.lean) | Proves the exact weighted classification, orbit bound, arithmetic repetition theorem and transfer to 5022 and 28935. |
@@ -323,6 +336,8 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachine315Cuts SmallMachine315Memory SmallMachine315Obstruction \
     SmallMachine321Arithmetic SmallMachine321Runs SmallMachine321Digits SmallMachine321Classification SmallMachine321 \
     SmallMachineZeroContraction SmallMachineOnes SmallMachine25902Factors SmallMachineZeroClassification SmallMachineZeroRuns \
+    SmallMachine17262Arithmetic SmallMachine17262Descent SmallMachine17262Classification SmallMachine17262 \
+    SmallMachineAlternatingTail SmallMachine10134 SmallMachineTableCensus \
     SmallMachineParents SmallMachineCopyRaw SmallMachineToy SmallMachineToyMinimal \
     SmallMachineFive SmallMachineFiveArithmetic SmallMachineSwitch \
     SmallMachineColumns SmallMachineDecision SmallMachineLift SmallMachineLiftWidth \

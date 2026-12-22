@@ -2,7 +2,7 @@
 
 20 December 2026 · [Census](small-machine-families.md) · [Lean and replay](#reproduction)
 
-Five of these representatives now have all-input proofs. A four-bit score
+Eight of these representatives now have all-input proofs. A four-bit score
 settles [17169](17169-weighted.md). The longest run of binary zeros settles
 [321](321-zero-runs.md) and [25902 and 28350](25902-28350-zero-runs.md).
 All 64 weighted settings failed on each of the latter two machines.
@@ -14,7 +14,8 @@ contraction strategy on the 15 remaining representatives whose sampled
 orbits repeated quickly. All four main run measures fail on every one of
 them, even allowing any fixed floor. The screen alone left all 15 open.
 A subsequent proof using the [positions of zeros](17262-zero-positions.md)
-settles 17262. The other 14 remain open.
+settles 17262. The [alternating-tail and tile proofs](three-table-arguments.md)
+settle 14252, 9450 and 10134. Eleven of those 15 remain open.
 
 The [census](small-machine-families.md#why-fifteen-questions-disappear)
 reduced 39 open codes to 24 representatives in 16 rule families. Its
