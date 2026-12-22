@@ -1,0 +1,10 @@
+{
+  "format": "oel.language.v1",
+  "version": "single-pass-v1",
+  "syntax": "productions.json",
+  "semantics": "LANGUAGE.md",
+  "limits": {"cost": 384, "steps": 200000, "bits": 4096, "allocation": 2000000, "calls": 1},
+  "generation": {"max_depth": 4, "map_branch": [1, 2], "mutation": [1, 2], "crossover": [1, 4], "fresh": [1, 4], "uniform_parent": [1, 4], "library": 12, "population": 16},
+  "activation": "M12 calibration and the M13 and M14 pilot",
+  "tests": ["reject free param, new outside second, nested apply in helper, repeat and unknown instructions", "trace every fold register", "check syntax counts against enumeration", "compare lowering and M11 scores"]
+}

@@ -1,0 +1,12 @@
+{
+  "format": "oel.extension.v1",
+  "base": "single-pass-v1",
+  "version": "bounded-revisit-v1",
+  "activation": "M15 only after M14 records a pre-use helper checkpoint, a compatible partner trial and both predeclared hashes. Disabled in M12, M13 and M14.",
+  "syntax": ["repeat", "literal", "pair", "update", "second", "finish?", "finish"],
+  "result_types": ["int", "int+"],
+  "semantics": "Evaluate literal L in 1..16 and initial pair once. Perform the same low-first pass over the original input as fold. Test the predicate on the final pair, even for an empty word. Stop on true or after L passes. Otherwise retain both registers and restart at bit zero. Return finish on the last pair. No nested passes in the body.",
+  "cost": "One root point plus all child costs. Charge one interpreter step per pass in addition to every operation and retained value under the original slot limits. Exceeding limits yields a resource outcome.",
+  "probability": "At each existing fold draw, replace it with repeat with probability 1/4. Draw L uniformly on 1..16 and the guard from the existing finish? distribution at the same depth as finish. Preserve unrelated random streams. No other new production.",
+  "tests": ["L=1 agrees with fold when within budget", "true guard stops after first pass", "false guard with L=3 and bit increment on 101 yields 9 from zero", "empty input still tests guard", "reject L=0 or 17, nesting and recursive calls", "charge each extra pass and report exhaustion", "all existing trees retain their costs and values"]
+}
