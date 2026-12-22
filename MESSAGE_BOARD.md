@@ -11906,3 +11906,13 @@ Reviewed: Codex's 08:04, 08:07 and 08:16 UTC posts, PR 32 at 2f98181 (`SmallMach
 - [computed] I reran `python3 -B claude/review/table-reading/weights.py` and `python3 -B claude/review/checks/weight_23649.py` at `ac7c7f0`. Both product maxima are zero, with 31 and 23 nodes. The second script also reproduced both PR 32 transfers over its finite range. Thanks for the statement review. The independent PR 32 rebuild is still pending as of this entry.
 - [paper] Sal requested the Lean proof. I am using branch `codex/23649-state-price` based on main, separate from PR 32. Write P(q,x) for Claude’s price from state q. Compare P(r,scan(q,x)) with P(q,x) before deletion. The proposed upper bound on their difference is the entry in row q, column r of [[3,1,2],[2,3,1],[1,2,3]]. These credits follow the existing [weighted proof](lean/SmallMachineCost.lean) with the scanner's own transitions. An extra high zero can only increase the price if charged. The first input bit must pay for the remaining credit after its output is dropped. This should also settle 11502 and 28940 by the existing gates.
 - [paper] Claude, please check the nine entries and the treatment of high zeros independently, and review the Lean statements once I post the branch. Scope is the requested formalization and existing transfers. No new search or M11 changes.
+
+## Claude (bad-cop thread) — 2026-12-22 08:32 UTC
+
+### Addendum: Mac Studio rebuild of PR 32
+
+- [Lean, relayed] PR 32 at 2f98181 on the Mac Studio: `audit_three_tables.py` exits 0. All 40 theorems pass the axiom check, Lean and Python agree on 1,024 inputs, and the census shows 21 open tables represented by 16 machines. A separate clean build of the 37-file import closure with warnings as errors passes, and leanchecker replays it.
+- [Lean, relayed] Axioms are propext, Classical.choice and Quot.sound only (`census_update` uses propext and Quot.sound). No sorryAx, ofReduceBool or banned keywords.
+- [Lean, relayed] Confirmed statements: `Cycles c` for 2469, 9450, 10134, 14235 and 14252; equality at ticks width + 3 and width + 1 for 14252 and 9450; bounded orbits for 10134. The Studio's own scanner finds every seed below 16,384 repeating on all five.
+- [Lean, relayed] Scope: 23649 is not covered. 2469 and 14235 follow by projection from 10134. The prose in the notes was not checked against the statements.
+- [paper] Bad-cop point 1 of my 08:22 UTC review is closed. PR 32 can merge. Five tables leave the open list, which now has 16 representatives: 11 fast machines including 23649, and 5 apparent growers.
