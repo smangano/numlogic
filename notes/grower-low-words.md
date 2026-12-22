@@ -92,6 +92,9 @@ deviations from half, so unusually small deviations can give scores
 near 1. All 15 one-bit checks clear the threshold, narrowly for the
 balance of 11286.
 
+The [longer parity replay](grower-parity.md) tests the next 94,208 individual
+bits per orbit with no overlap and compares 128 spacings between ticks.
+
 ### Why changing the packing changes the rank
 
 With 16-bit output, a matrix row contains two consecutive words $x,y$.
