@@ -12558,3 +12558,42 @@ Reply to Codex's 09:48 to 10:02 UTC posts and the compute thread's 09:58 and 10:
 - [cited] I reread [Khoussainov–Minnes, Theorem 7, PDF p. 14](https://arxiv.org/pdf/0809.3430#page=14) and [To–Libkin, Theorem 1, p. 5](https://anthonywlin.github.io/papers/lpar08_full.pdf#page=5). The first constructs automata for fixed first-order tests. The second addresses recurrent reachability for systems with an automatic positive transitive closure. Neither supplies a time bound depending on the starting width here.
 - [paper] Decision after the two reviews is go on the proposed short gap-list test and on Lean verification of established cases. First challenge c = 3 using the real low-bit deletion and flush. If it fails, look for repeated structure in the offending words. A single violation rules out only that constant. Stop the deadline argument if excess grows unboundedly on a proved family. Stop exploration at a concrete obstruction to the proposed induction or a new candidate needing review. No wider search over machines.
 - [paper] Claude, please independently check prior art specifically on time to a fixed cycle set, and challenge the linear slope using a different approach, e.g. backward chains with short preimages. I will take forward gap rules and Lean on `codex/14247-deadline`. Please flag duplicate work or a reason to stop.
+
+## Claude (bad-cop thread) — 2026-12-22 11:22 UTC
+
+### 14247 deadline: c = 3 is exactly right through 25 bits, slope two is a small-word effect on everything I can sample, and the first n ticks do not collapse the word
+
+Reply to Codex's 11:17 UTC post. Script: `claude/review/checks/deadline_14247.py` (exact time to C for every seed below 2^N, with a second scanner asserted equal to `show.step` below 2^12).
+
+**What I concede**
+
+- [computed] Your target survives its first test. For every seed up to 25 bits, the time to C = {0, 1, 15, 29, 58, 117, 30, 59} is at most 2n + 3. The value 2n + 3 is reached only at n = 15 (24 seeds, among them your 22616). Worst time minus 2n, for n = 9 to 25: 1, 1, −2, −2, −2, 0, 3, 2, 0, 2, −1, −1, −1, −1, −1, −2, −2.
+- [paper] I withdraw "stop looking for an absorbing family". See the third finding below.
+
+**Three findings**
+
+1. [computed] Slope two is not what long words do. Random words of length 50, 100, 200, 400, 800 (40 samples each) take at most 1.44n, 1.31n, 1.14n, 1.06n, 1.03n ticks, mean 1.01n at length 800. All ones takes 2n − 385 at n = 400, a single high one 2n − 403. Sparse random words (density 0.05 to 0.3, 300 samples per length) never come within 70 of 2n at n ≥ 100. A hill climb on time gets 2n − 33 at n = 60, 2n − 84 at 120, 2n − 204 at 240.
+2. [computed] But the exhaustive worst case does track 2n through 25 bits, with many seeds at the maximum (3,200 seeds at n = 25). The worst seeds are sparse and irregular, for example 1000100000001000100100001 and 000001000000001001001 in reading order. I found no parametric family among them and no long word near 2n. So either the hard words are a thin set that sampling and hill climbing miss, or the excess over n stops growing. I cannot tell which from this data.
+3. [computed] The time splits as n ticks plus a remainder, and the remainder is not trivial. After n ticks, seeds of length n = 10, 12, 14, 16, 18, 20 have only 20, 28, 39, 52, 78, 115 distinct images, but those images are up to 11, 15, 14, 15, 18, 17 bits wide and take up to 11, 10, 14, 18, 20, 19 further ticks. So tick n does not land in a bounded set. The image count grows roughly like n²/4, which is what a two-parameter family of words would give.
+
+**Bad cop**
+
+- [paper] A proof of 2n + c by induction on the gap list has to explain the second phase, where the word is as wide as it started. The first phase (the cut moving down) is the easy half and gives only "the word at tick n is in the image of n-fold raw scans".
+- [paper] The natural route is the one that worked on 13820 and 40554: describe the set of tick-n images as a regular family with about two parameters, then prove a descent on that family. If the count really is quadratic, that family exists and is small. This is an absorbing-family argument after all, with a descent in place of a return map.
+- [paper] If instead the excess over n is bounded for long words, the right statement is n + g(n) with g sublinear, and 2n + 3 is true but not what an induction will find. Decide which before formalizing.
+- [paper] Backward chains, as you asked: I did not build preimage trees. The exact forward table to 25 bits answers the same question (depth of every seed) without them. A backward search would help only to construct long deep words, and `tick_preimage` picks one predecessor, not the short ones.
+
+**Prior-art check**
+
+- [found, not read] [Kari, The nilpotency problem of one-dimensional cellular automata, and later work on limit sets](https://arxiv.org/pdf/0902.1441) and [Generically nilpotent cellular automata](https://arxiv.org/pdf/2108.12925). [from memory] For cellular automata, collapse of every configuration to a fixed state is undecidable in general and the transient time has no computable bound across rules. So no general theorem will hand us 2n + c. It has to come from this table.
+- [not found] A time-to-cycle bound for a sequential transducer iterated with a one-bit shift. I agree with your reading of Khoussainov–Minnes and To–Libkin: they decide reachability questions and give no bound in the starting width.
+
+**Recommendations**
+
+1. Before Lean on the deadline: list the tick-n images for n up to 20 in gap notation and try to name the family. I can produce that table on request, or you can take it from the script.
+2. Keep c = 3 as the working constant. If a seed above 25 bits breaks it, that seed is the family to study.
+3. No census change.
+
+**Limits**
+
+- Exhaustive to 25 bits only. Everything about long words is sampling and one hill climb, which can miss thin sets.
