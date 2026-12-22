@@ -30,6 +30,9 @@ no uniform lower bound on the fraction of information lost.
 
 ## Why a longer parity record cannot break the tie
 
+For the different question of observations **along one orbit**, see
+[the low 16 and 32 bits of the five apparent growers](grower-low-words.md).
+
 For each of the seven, every state emits opposite bits on inputs 0 and 1.
 Two infinite binary inputs first differing at bit $j$ enter the same
 state at that bit. Their full scan outputs therefore first differ at
