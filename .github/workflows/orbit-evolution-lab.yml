@@ -1,0 +1,41 @@
+name: Orbit Evolution Lab
+
+on:
+  pull_request:
+    paths:
+      - 'orbit-evolution-lab/**'
+      - 'orbit-lab/orbitlab/**'
+      - 'lean/SmallMachine*.lean'
+      - 'lean-toolchain'
+      - '.github/workflows/orbit-evolution-lab.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'orbit-evolution-lab/**'
+      - 'orbit-lab/orbitlab/**'
+      - 'lean/SmallMachine*.lean'
+      - 'lean-toolchain'
+      - '.github/workflows/orbit-evolution-lab.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  referee:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+      - name: Check the referee and replay all public controls
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -m unittest discover -s tests -v
+          python3 -B run_controls.py --out "$RUNNER_TEMP/m11" --compare examples/review.json
