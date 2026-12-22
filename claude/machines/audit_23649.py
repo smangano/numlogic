@@ -15,7 +15,8 @@ MODULES = "23649 23649Family"
 CHECKS = {
     "23649": (
         "flushes price_zero price_step width_le_price padded ending edge first "
-        "scan_bound nonincrease run_price width_bound run_bound cycles no_escape affected family"
+        "scan_bound credit_attained nonincrease run_price width_bound run_bound cycles "
+        "no_escape affected family"
     ),
     "Families": "reduced",
     "Factors": "gate_equivalent",

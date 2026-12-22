@@ -45,6 +45,14 @@ C = \begin{pmatrix}3&1&2\\2&3&1\\1&2&3\end{pmatrix}.$$
 The row tracks the state reading the input, the column the state pricing
 the output. Each entry is how much extra price the output may require.
 
+In fact each entry is attained on input 0 or 1 (`credit_attained`).
+Even when the two states agree, the flush matters. In state 0 the empty
+input costs 0, but the raw output is 1 and costs 3. In state 1 the input
+1 costs 1 and the raw output 3 costs 4. In state 2 the empty input costs
+2 and the raw output 2 costs 5. This explains the three diagonal entries.
+
+The proof of the upper bound has three steps.
+
 1. **At the end**, the raw outputs on empty input from states 0, 1, 2
    are respectively 1, 0, 2. Lean checks the displayed inequality for all
    nine choices of $q,r$ using $P_q(0)=q$.
@@ -83,7 +91,7 @@ python3 -B claude/machines/audit_23649.py
 ```
 
 This rebuilds the dependencies and both new modules, replays the latter
-with `leanchecker`, checks the dependencies of 19 theorems and compares
+with `leanchecker`, checks the dependencies of 20 theorems and compares
 the prices and transitions on 1,024 inputs with the Python decoder.
 The finite comparison checks the encoding. The induction covers all inputs.
 

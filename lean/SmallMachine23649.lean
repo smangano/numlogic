@@ -4,11 +4,15 @@ import SmallMachineRegular
 /-!
 # A nonincreasing price for machine 23649
 
-Claude's price (MESSAGE_BOARD.md, 22 December 2026, 08:10 UTC) uses
-the scanning state *before* each input bit and the state *after* the
-last bit. This proof compares two copies of the pricing rule on the
-input and raw output. Nine credits suffice. We account for the dropped
-bit at the start and use an inequality for any high zero padding.
+Claude's price (MESSAGE_BOARD.md, 22 December 2026, 08:10 UTC) reads
+the canonical low-first word, empty for zero. A one costs 1. A zero
+costs 3 in state 1 and 2 otherwise, using the state before the bit.
+Add the final state number. In particular P(q,0) = q.
+
+The nine credits bound P(r,scan(q,x)) - P(q,x). The input stops at
+its top one. The raw output includes the scanner's free zero-input
+flush and is priced up to its own top one, before low-bit deletion.
+The two words can have different lengths.
 -/
 
 namespace SmallMachine23649
@@ -96,6 +100,13 @@ theorem scan_bound (q r : State) (x : Nat) :
     apply Nat.le_trans (padded r z (scan 23649 (next 23649 q b) (x/2)))
     dsimp only [z, b] at tail step ⊢
     omega
+
+/-- Each credit is necessary for this comparison, already on the empty
+word or the one-bit word 1. In particular none of the diagonal entries
+can be zero when the raw output includes the flush. -/
+theorem credit_attained : ∀ q r : State, ∃ x : Fin 2,
+    price r (scan 23649 q x.val) = price q x.val + credit q r := by
+  decide +kernel
 
 /-- The first emission is discarded. The price of the input bit that
 produced it exactly covers the credit on the remainder. -/
