@@ -2,6 +2,8 @@
 
 [Roadmap](../ROADMAP.md) · Requires [M11](M11-referee.md) · Branch `M12`
 
+[Trace a program edit and check its proof](../PROGRAMS.md) · [Notebook](../wolfram/README.md#read-the-m12-results) · [Measured results](#results-on-the-studio)
+
 **Demonstration.** Generate a program on a binary word, trace its intermediate values, modify a subexpression and submit the resulting claim for proof generation and independent checking. Reproduce the path from the first primitive to the final verdict.
 
 ## Deliverables
@@ -30,12 +32,67 @@ Report partial checks such as run contraction alone, unsupported proposals and t
 
 ## Acceptance
 
-- [ ] Encode each reference measurement and claim privately and pass it to M11, with its proof withheld. No built-in operation names the required statistic, terminal set, price vector, machine or seed.
-- [ ] Derive the required reference building blocks using the same production rules as the sampler. Show the configured size and literal limits admit the references. Round-trip trees and replay a fixed mutation history. Reject ill-typed or recursive calls in this version.
-- [ ] Hold the task data fixed and perturb hidden metadata and reference files. Generated proposals are unchanged. Reject any known solution introduced via imports. Keep valid distinct expressions that merely coincide on samples.
-- [ ] Publish [per-producer acceptance rates](#how-often-does-a-producer-succeed-on-a-random-table) with numerators, denominators, sampling settings, budgets and the width split.
-- [ ] Publish counts, timings, control outcomes and both hashes. Stop if a reference cannot be generated or certified in isolation within the proposed limits, calibration fails, or a hidden dependency changes a proposal.
+- [x] Encode each reference measurement and claim privately and pass it to M11, with its proof withheld. No built-in operation names the required statistic, terminal set, price vector, machine or seed.
+- [x] Derive the required reference building blocks using the same production rules as the sampler. Show the configured size and literal limits admit the references. Round-trip trees and replay a fixed mutation history. Reject ill-typed or recursive calls in this version.
+- [x] Hold the task data fixed and perturb hidden metadata and reference files. Generated proposals are unchanged. Reject any known solution introduced via imports. Keep valid distinct expressions that merely coincide on samples.
+- [x] Publish [per-producer acceptance rates](#how-often-does-a-producer-succeed-on-a-random-table) with numerators, denominators, sampling settings, budgets and the width split.
+- [x] Publish counts, timings, control outcomes and both hashes. Stop if a reference cannot be generated or certified in isolation within the proposed limits, calibration fails, or a hidden dependency changes a proposal.
 
 **Handoff to [M13](M13-rediscovery.md).** Publish a go or pause decision before the trial. A reference supplied for timing or found during development counts only as calibration. Actual search performance is still unknown.
 
 **Optional Wolfram view.** Display the tree, types, cost, per-bit accumulator and before/after edit. Compare the number of legal expressions with candidates checked in a slot. Replay a small example and compare every value with a saved interpreter trace.
+
+## Results on the Studio
+
+**Decision · Go to M13 implementation.** All four supplied reference programs were expressible and verified within their individual 30 CPU seconds. Across the evolutionary controls we observed both checked proofs and deadline misses. All six evolutionary wins came from fresh draws. Both libraries started empty on every task, so the run cannot measure transfer. The evidence supports running a comparison. It gives no reason yet to prefer evolution.
+
+We [froze the protocol](https://github.com/smangano/numlogic/commit/bf36892) before measuring reference sizes. [Implementation and saved records](https://github.com/smangano/numlogic/commit/3882e1cd9f88c30188d681809e45de30a2539727) use Python 3.15.2 on the Apple silicon Mac Studio, Darwin 27.2.0, Lean 4.29.0 and Wolfram 15.0.1. The [manifest](../protocol/hashes.json) records SHA-256 digests of the original language (`1f01cfd1185a…`), the [disabled revisit extension](../protocol/revisit.json) (`614d25a96038…`) and calibration settings (`12667a1091d8…`).
+
+### Four supplied programs
+
+| Scanner | Description cost | Typed claims through cost | Isolated CPU ms | Check |
+|---|---:|---:|---:|---|
+| 17262 | 10 | 43,920 | 52 | Finite |
+| 25902 | 25 | 47,468,683,692,028,527 | 57 | Finite |
+| 321 | 27 | 2,176,822,810,818,706,402 | 59 | Finite |
+| 17169 | 249 | About $6.18\times10^{232}$ | 17,990 | Lean kernel |
+
+See [all trees and derivations](../examples/references.json), [exact counts for every type and cost](../examples/counts.json) and [counting argument](../COUNTS.md). The count includes all claim syntax before simplification. It is an upper limit on the number of useful *distinct* candidates available through that cost. Even the busiest typed method finished only 873 proposals over four slots. It could have covered at most about 1.99% of the smallest reference space if each completion were distinct and cost at most ten. A biased generator can propose a useful little program very early. No exhaustive coverage is needed.
+
+### Twenty development slots
+
+Every method received eight CPU seconds on each control. The fixed width check succeeds on 26 and 198. The fixed grid reaches 5817 with weighted words and 39627 with corrected width. Search code receives only scanner rows, common probes, budget and random settings.
+
+| Method | Started | Finished in time | Full proofs | CPU s including overruns | Late valid proofs |
+|---|---:|---:|---:|---:|---:|
+| Fixed grid | 195 | 195 | 4/4 | 5.917 | 0 |
+| Random programs | 115 | 113 | 2/4 | 28.335 | 2 |
+| Directed composition | 875 | 873 | 2/4 | 23.017 | 0 |
+| Evolution with reset | 598 | 597 | 3/4 | 26.574 | 1 |
+| Evolution with inheritance | 598 | 597 | 3/4 | 26.280 | 1 |
+
+Finished includes failed and unsupported attempts. Every method solved 26 and 198. Both evolutionary methods also solved 39627. On 5817, Random, Reset and Inherit all submitted proofs that passed **after** the deadline. Random did the same on 39627. Directed timed out twice checking unsuccessful proposals. All six overruns earned zero credit. The [slot records](../examples/slots.json) give individual durations, verdicts by cost and CPU by phase. The [raw records](../examples/m12/) include every failure.
+
+**Why timing matters.** The worker processes used 110.123 CPU seconds, including 15.284 seconds of overrun. Checking took 109.297 seconds, including process startup and fresh Lean builds. Before M13, measure the cost of using prebuilt generic dependencies equally across methods. Recalibrate any change affecting throughput. No target proofs may be cached. The 30-second pilot slot remains a proposal.
+
+**Background rates.** On [12 separate random development scanners](../BACKGROUND.md), the frozen weighted proposals verified 9/12, binary ranks 7/12 and counters 0/12. Six counter cases verified only part of the argument. All full successes came from the nine width successes. Three width failures are too few for a reliable rate. These tables and the four feasibility controls are retired from further search and training. No held-out evaluations were opened.
+
+### Verification and failures
+
+The first development run failed a replay check. A repeated expression shared one list in memory. Mutating one occurrence could change another occurrence after copying the list. We discarded that run, fixed replacement to rebuild the selected path and reran every slot under the same frozen settings. [Regression tests](../tests/test_programs.py) now compare edits before and after JSON serialization. The corrected archive reproduces every typed proposal, parent and helper version from the seed and recorded feedback under Python 3.14 and 3.15.2. There was no change to the grammar, sample or limits.
+
+Run from `orbit-evolution-lab/` with fresh output directories.
+
+~~~sh
+python3 -B protocol/freeze.py
+python3 -B -m unittest discover -s tests -v
+python3 -B calibrate.py --out /tmp/oel-m12
+python3 -B background.py --out /tmp/oel-background
+python3 -B audit_calibration.py --proofs
+cd wolfram
+/Applications/Wolfram.app/Contents/MacOS/WolframKernel -noinit -noprompt -script test.wls --frontend
+~~~
+
+All 54 tests passed. The independent replay checked four supplied references, 14 in-time successes and four late proofs. The corrected reference run used 18.434 CPU seconds, the worker experiment including setup and recording used 111.371, the background sample used 55.701, and the separate audit used 92.838. These total 278.344 CPU seconds, excluding the discarded development run, tests and notebook. Wolfram checked the edit at every prefix, reconciled costs and slot totals and rendered seven views. Live mouse interaction was not tested.
+
+[Reproduction guide](../PROGRAMS.md#replay-and-records) · [Read the notebook](../wolfram/README.md#read-the-m12-results) · [M13 comparison](M13-rediscovery.md)

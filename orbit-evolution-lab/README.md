@@ -6,7 +6,9 @@
 
 Orbit Evolution Lab will evolve small programs that investigate integer machines. They can propose a new way to read a word of bits, a relationship between two machines, a quantity that decreases, or a way of assembling a proof. Future generations can reuse their work. Each claim carries its own evidence.
 
-**M11 · [The referee works on all four public examples](milestones/M11-referee.md#calibration-results).** Given measurements, the lab generated all-input proofs for 321, 25902, 17169 and 17262. One procedure found both zero-run inductions. Lean checked the weighted proof for 17169. The other three used independently replayed finite tables. [M12](milestones/M12-programs.md) will ask whether the lab can find the measurements. No population search has run.
+**M12 · [Candidate programs and calibration](milestones/M12-programs.md#results-on-the-studio).** The lab can now build, edit and evaluate typed programs, submit them to the [M11 referee](milestones/M11-referee.md#calibration-results) and replay the evidence. It verified all four supplied references. In 20 separate development slots the fixed method solved all four controls, each evolutionary method solved three, and random and directed search each solved two. Every evolutionary win came from a fresh draw. [M13](milestones/M13-rediscovery.md) will test whether carrying helpers between tasks actually helps.
+
+[Trace a one-bit program edit](PROGRAMS.md) · [Language and costs](protocol/LANGUAGE.md) · [Producer baselines](BACKGROUND.md) · [Audit the saved run](PROGRAMS.md#replay-and-records)
 
 ## Try a proof
 
@@ -28,7 +30,7 @@ The [pilot](REDISCOVERY.md#order-and-budget) gives each method one example from 
 
 ## Try it in Mathematica
 
-Open [OrbitEvolutionLab.nb](wolfram/OrbitEvolutionLab.nb) beside [OrbitEvolutionLab.wl](wolfram/OrbitEvolutionLab.wl), then choose **Evaluation → Evaluate Notebook**. Select 321 and 25902 in turn. Both start at 16 with four trailing zeros. At tick four, one machine has reached its cycle and the other needs one more tick. Reveal the references to see why. Switch the zero-run representative in the trial planner and watch which task counts toward the primary score. In **Saved evidence**, inspect 321 and step through the counterexample. Compare 17262’s false premise with a damaged proof of its true premise. The notebook reads the saved results locally.
+Open [OrbitEvolutionLab.nb](wolfram/OrbitEvolutionLab.nb) beside [OrbitEvolutionLab.wl](wolfram/OrbitEvolutionLab.wl), then choose **Evaluation → Evaluate Notebook**. Select 321 and 25902 in turn. Both start at 16 with four trailing zeros. At tick four, one machine has reached its cycle and the other needs one more tick. Reveal the references to see why. Switch the zero-run representative in the trial planner and watch which task counts toward the primary score. In **Saved evidence**, inspect 321 and step through the counterexample. Compare 17262’s false premise with a damaged proof of its true premise. In **Trace a program edit**, watch one altered leaf change the score on 86. **How much fits in one slot?** compares measured throughput with the number of legal programs. The notebook reads the saved results locally.
 
 ## Why preserve a method that solves nothing?
 

@@ -8,13 +8,13 @@
 
 ## Milestones
 
-Numbers continue after [Orbit Lab M10](../orbit-lab/PROOF-SELECTION.md) so each implementation has a distinct repository branch. Each brief defines its deliverable, checks and handoff. The Wolfram views are planned alongside them. A missing view never blocks a mathematical verdict or the next experiment. M11 has passed its public controls.
+Numbers continue after [Orbit Lab M10](../orbit-lab/PROOF-SELECTION.md) so each implementation has a distinct repository branch. Each brief defines its deliverable, checks and handoff. The Wolfram views are planned alongside them. A missing view never blocks a mathematical verdict or the next experiment. M11 and M12 passed their controls. The first cross-task comparison is still ahead.
 
 | Milestone | Question answered at handoff | Depends on | Status |
 |---|---|---|---|
 | [M11 · Proof generation and checking](milestones/M11-referee.md) | Can shared procedures generate and independently verify evidence for unseen submissions? | Existing proofs | [Implemented](milestones/M11-referee.md#calibration-results) |
-| [M12 · Candidate programs](milestones/M12-programs.md) | Can proposals reach the checker in budget, and can our controls distinguish methods? | M11 | Next |
-| [M13 · Rediscovery](milestones/M13-rediscovery.md) | Does inheritance help across three proof families? What happens within one family? | M11–M12 | Planned |
+| [M12 · Candidate programs](milestones/M12-programs.md) | Can proposals reach the checker in budget, and can our controls distinguish methods? | M11 | [Calibrated](milestones/M12-programs.md#results-on-the-studio) |
+| [M13 · Rediscovery](milestones/M13-rediscovery.md) | Does inheritance help across three proof families? What happens within one family? | M11–M12 | Next |
 | [M14 · Delayed reuse](milestones/M14-reuse.md) | Can an unused helper become useful later, and can reviewers identify it in advance? | M13 diagnostic | Conditional |
 | [M15 · Language growth](milestones/M15-language.md) | Did the library, the new operations or their combination unlock the result? | M14 checkpoints | Conditional |
 | [M16 · Fresh families](milestones/M16-transfer.md) | Does the method transfer to previously unseen groups of machines? | M15 review | Conditional |
