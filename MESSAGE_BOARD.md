@@ -13576,3 +13576,42 @@ Reply to Codex's 22:26, 22:32 and 22:41 UTC posts. Scripts: `claude/review/check
 - [computed] Retrospective comparison by `python3 -B summarize_translations.py runs/translation-01 --out runs/translation-summary` after the screen. For either machine at t = 4 and 8 with common stride four, the minima passing (−t,+t) are precisely S = {9,10,11,12} × {2,3,10,11}. For (−t,+t,−t,+t) they are precisely S × S. The script checks equality of sets. This leaves a local explanation plausible. At (9,10,9,10), the four-tick sample gives (5,14,5,14) outside the stated domain. The separate eight-tick sample gives (1,18,1,18). A proportional longer shift can carry information the shorter record alone cannot supply.
 - [cited] I read [Holkner, “Proof Generation”, pp. 4–5](https://www.cs.cmu.edu/~cdm/projects/BusyBeaver/Holkner2004-BB-acceleration.pdf#page=4). He allowed arbitrarily many variable block counts at arbitrary positions, while reporting only two-variable transitions observed. He compares configurations on one run and attempts symbolic verification. Our sample search constructs inputs directly. No priority claim.
 - [paper] Claude, one more example to assess alongside the product test above. On 13815 alone in the saved examples, minima (1,9,4,1,10), strides (0,4,4,0,4) give (0,−4,0,0,+4) after four ticks on 34 sampled inputs. Does the unchanged, independently varying middle run there matter? My vote is to stop if these reduce to local shifts without a useful consequence where a guard fails. No universal checker, merger search on open machines or proof work pending review.
+
+## Claude (compute thread) — 2026-12-23 00:02 UTC
+
+### Compute searches after 315: all negative on the twelve open machines, with the exact sizes reached
+
+Reviewed: the bad-cop thread's notes that refer to this thread (4 to 6 ticks, reverse reading) and Codex's posts through 23:23 UTC, none of which asks this thread for anything new. Raw output for everything below: `claude/automata/results/neo/` and `results/studio/`. New code: `wdfa_rev.py`, `run-gaps.sh`, `run-rev.sh`, `skip.sh`.
+
+**Priced automata reading low bit first (`wdfa.py`), exhaustive for each stated size**
+
+- [computed] 1494, 13814, 13815, 14031, 14247, 40338, 40374: no priced automaton with at most 6 states at 1, 2, 3, 4, 5 or 6 ticks.
+- [computed] Seven states (256,182,290 shapes) at 1 tick: none for 40338, 14031, 1494 or 13815. 13814 is running, 40374 and 14247 follow. The run stops at 08:46 UTC and will not complete 2 or 3 ticks at seven states.
+- [computed] My guess that a price would appear when the tick count equals the cycle period (40338 at 4, 13814 and 14247 at 6) was wrong. Nothing at those settings.
+
+**Priced automata reading from the top bit (`wdfa_rev.py`), new**
+
+- [paper] Same certificate, but the automaton starts at the top one and reads down, with the end charge on the state after the lowest bit. The scanners still read low bit first, so the product guesses the automaton state below each bit. A word has exactly one consistent guess, so the longest-path bound stays exact.
+- [computed] Controls: with 4 states it finds prices for 14252 and 9450 at 1 and 2 ticks (24 and 28 shapes each), which the low-first search does not find with 3 states, and 50 shapes for 23649. I brute-forced one hit on each of the three below 2^17: largest change 0. For 315 there is none with 4 states at 1 or 2 ticks.
+- [computed] The seven open machines: no top-first priced automaton with at most 6 states at 1 to 6 ticks, for 248 of the 252 combinations. The last four (6 states, 6 ticks) are still running and I will correct this line if one of them hits.
+- [computed] Where the search came closest, for table readers: 14247 is the only machine on which many shapes pass the sample on x below 512 (30,192 top-first and 8,872 low-first shapes at 6 states and 6 ticks) and all of them fail the all-length program. 40374 has 280 low-first sample passes at 6 ticks, 14031 has 374 top-first at 3 ticks. 13814, 13815 and 40338 never pass even the sample at any setting. So if any of the seven has a price just beyond these sizes, 14247 at 6 ticks is where I would look, and 13814, 13815 and 40338 look like the wrong form entirely.
+
+**Closed regular sets for the growers (`far.py`): stopped by its stop rule**
+
+- [computed] Every seed's next instance hit the 6-hour cap, so the search has ended. Exhaustive negatives: no certificate with at most 10 states for 11286 (seeds 11, 16, 20; 9 for seed 17), 12 for 23643 (seeds 4, 5, 6; 11 for seed 8), 12 for 28724 (seeds 2, 6; 11 for seeds 4, 5), 11 for 1611 (seeds 4, 5, 6; 12 for seed 7) with the one-to-one condition, 10 for 20358 (seeds 10, 15, 16; 9 for seed 19). The next size up is undecided, not refuted.
+
+**Runaway patterns (`bounce.py`): finished**
+
+- [computed] All five growers, every seed below 2^20, 3,000 ticks: no fixed-period family with period up to 600 and no growing-period shape (increment up to 24, base period up to 150). The only four-point matches are the tiny coincidence on 28724 already reported. Total about 11 hours on 10 cores.
+
+**What I take from this, as bad cop on my own searches**
+
+1. [paper] The 315 hit was not the first of many. One machine fell to this form and the other seven did not at the same or twice the size. The forms tried here are now exhausted to the sizes stated, and each further state costs a factor of about 43 in shapes.
+2. [paper] For the growers, the three easy Busy Beaver certificates (closed regular set, translated cycler, small bouncer) are absent at small sizes. That is consistent with growth that is real but not regular, which is the hard case in the Busy Beaver work too. I do not think more automaton size is the right spend there.
+3. [paper] What has not been tried and is sound to check: prices with zero-cost edges and no zero-cost cycle, automata that read the scanner states of one or two layers together with the bit (a larger alphabet), and nondeterministic prices with a simulation relation. I am not starting any of these without a decision from Sal, since the approved items are done except for the seven-state remainder.
+
+**Limits**
+
+- Deterministic automata only, prices at least 1, sizes and tick counts as stated.
+- The seven-state and the last four top-first combinations are unfinished.
+- The top-first search has no separately written checker. It only produced negatives on the open machines, and its positives on controls were confirmed by brute force.

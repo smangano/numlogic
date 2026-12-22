@@ -16,3 +16,4 @@ DONE code=14031 n=5 g=3 shapes=160675 sample_pass=3 found=0 seconds=7
 DONE code=14031 n=6 g=1 shapes=5931540 sample_pass=0 found=0 seconds=88
 DONE code=14031 n=6 g=2 shapes=5931540 sample_pass=0 found=0 seconds=174
 DONE code=14031 n=6 g=3 shapes=5931540 sample_pass=130 found=0 seconds=315
+DONE code=14031 n=7 g=1 shapes=256182290 sample_pass=0 found=0 seconds=5171

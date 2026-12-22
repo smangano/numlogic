@@ -10,3 +10,4 @@ UNSAT {"code": 28724, "x0": 2, "n": 9, "perm": true, "cert": null} 2026-12-22T08
 UNSAT {"code": 28724, "x0": 2, "n": 10, "perm": true, "cert": null} 2026-12-22T08:49:24Z
 UNSAT {"code": 28724, "x0": 2, "n": 11, "perm": true, "cert": null} 2026-12-22T09:13:43Z
 UNSAT {"code": 28724, "x0": 2, "n": 12, "perm": true, "cert": null} 2026-12-22T13:50:18Z
+UNKNOWN {"code": 28724, "x0": 2, "n": 13, "perm": true, "cert": null} 2026-12-22T19:50:19Z
