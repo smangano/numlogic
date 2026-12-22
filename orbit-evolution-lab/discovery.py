@@ -97,16 +97,48 @@ def launch(out, key, request, argv, fds):
     if run.returncode:
         raise RuntimeError(f"{key} worker failed: {run.stderr[:1024]!r}")
     result = json.loads(run.stdout)
-    if result["verdict"] not in {"verified", "timeout", "exhausted"}:
+    allowed = {"verified", "timeout", "exhausted"}
+    if request.get("work_limit") is not None:
+        allowed.add("work_limit")
+    if result["verdict"] not in allowed:
         raise ValueError("unexpected worker status")
     # Commit each completed worker independently before the next position.
     raw = b'{"request":' + canonical(request).encode() + b',"result":' + run.stdout.strip() + b'}'
     path = out / (key + ".json.gz")
     write_atomic(path, gzip.compress(raw, compresslevel=2, mtime=0))
+    return entry_for(path, result, request["method"], elapsed)
+
+
+def entry_for(path, result, method, elapsed):
     return dict(sha256=digest(path), seconds=elapsed, verdict=result["verdict"],
                 cpu_ms=result["cpu_ms"], attempted=len(result["attempts"]),
                 library=result.get("library", []),
-                review=proof_pending(result, request["method"] == "Fixed"))
+                review=proof_pending(result, method == "Fixed"))
+
+
+def recover(out, plan, state):
+    """Recover atomically written workers interrupted before the barrier commit."""
+    from discovery_replay import check_slot
+    allowed = {name(t, m): m for t in plan["schedule"] for m in plan["methods"]}
+    for path in out.glob("*.json.gz"):
+        key = path.name[:-8]
+        if key not in allowed:
+            raise ValueError("unexpected worker log")
+        if key not in state["slots"]:
+            raw = load_raw(out, key)
+            check_slot(raw["request"], raw["result"])
+            # The independent archive has CPU time. Wall time is unavailable.
+            state["slots"][key] = entry_for(path, raw["result"], allowed[key], None)
+    validate_checkpoint(out, plan, state)
+
+
+def check_pair(out, first):
+    """Compare at equal work. The two CPU-limited lengths can differ."""
+    left, right = (load_raw(out, name(first, m))["result"]["attempts"]
+                   for m in ("Reset", "Inherit"))
+    if not left or not right or any(a["version"] != b["version"] for a, b in zip(left, right)):
+        raise ValueError("initial empty-library proposals diverged")
+    return min(len(left), len(right))
 
 
 def validate_checkpoint(out, plan, state):
@@ -138,6 +170,8 @@ def validate_checkpoint(out, plan, state):
                 raise ValueError("inconsistent checkpoint")
             if method in CARRY:
                 carry[method] = entry["library"]
+        if task["position"] == 1 and not gap:
+            check_pair(out, task)
 
 
 def run_schedule(out, plan, state, *, interrupt_after=None):
@@ -166,6 +200,8 @@ def run_schedule(out, plan, state, *, interrupt_after=None):
                 save(checkpoint, state)
             if errors:
                 raise RuntimeError(str(errors))
+            if task["position"] == 1:
+                check_pair(out, task)
             batch = [records[name(task, m)] for m in plan["methods"]]
             if pending:
                 print(task["position"], task["machine"],
@@ -191,9 +227,9 @@ def run(out, *, resume=False):
             state = json.loads(path.read_text())
             if state["identity"] != identity:
                 raise ValueError("run specification changed")
-            validate_checkpoint(out, plan, state)
             if state["status"] in ("complete", "review", "error"):
                 raise ValueError("closed run")
+            recover(out, plan, state)
         else:
             state = dict(identity=identity, slots={}, sessions=[], status="running")
         start, wall = cpu(), monotonic()
