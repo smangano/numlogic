@@ -4,12 +4,14 @@
 
 ## Available now
 
-Keep [OrbitEvolutionLab.nb](OrbitEvolutionLab.nb) and [OrbitEvolutionLab.wl](OrbitEvolutionLab.wl) together, with [review.json](../examples/review.json) in the adjacent `examples` directory. Open the notebook in Mathematica or Wolfram Desktop and choose **Evaluation → Evaluate Notebook**. You can browse the calibration results offline without running Python or Lean.
+Keep [OrbitEvolutionLab.nb](OrbitEvolutionLab.nb) and [OrbitEvolutionLab.wl](OrbitEvolutionLab.wl) together, with [review.json](../examples/review.json) and [calibration.json](../examples/calibration.json) in the adjacent `examples` directory. Open the notebook in Mathematica or Wolfram Desktop and choose **Evaluation → Evaluate Notebook**. You can browse the calibration results offline without running Python or Lean.
 
 1. **Try to break a claim.** Switch between the four machines. Use **Previous** and **Next** to move the highlight. Check **Reveal reference** for the measurement, counterexample and proposed proof procedure. For 321 and 25902, compare ticks 4 and 5. For 17169, compare ticks 0 and 2. For 17262, watch the zero mask stay positive on a cycle.
 2. **Inspect the evidence.** Select a machine and a case. The highlighted row gives the saved verdict, checker, number of obligations passed and build and check times in milliseconds. Compare the measurement and the individual obligations below the table. On a refutation, step through the recorded counterexample.
-3. **Browse the roadmap.** Select M11 through M18 to see a question, acceptance condition and status. The [milestone briefs](../milestones/) describe the work.
-4. **Plan the trial.** Switch between orders A–F and choose which zero-run machine counts toward the primary score. Its partner always appears last. The budget below covers all 12 schedules for five methods. One pass at 30 CPU seconds per slot gives 180 primary and 60 transfer slots. Change the number of passes or the allowance to estimate a different cost. The controls cannot launch work or modify a run.
+3. **Trace a program edit.** Step through the bits of 86. Compare the two register traces and switch between trees to find the leaf that changed.
+4. **Compare search capacity.** See how many proposals each method finished per slot. Change the reference to compare this pace with the number of legal trees through that cost.
+5. **Browse the roadmap.** Select M11 through M18 to see a question, acceptance condition and status. The [milestone briefs](../milestones/) describe the work.
+6. **Plan the trial.** Switch between orders A–F and choose which zero-run machine counts toward the primary score. Its partner always appears last. The budget below covers all 12 schedules for five methods. One pass at 30 CPU seconds per slot gives 180 primary and 60 transfer slots. Change the number of passes or the allowance to estimate a different cost. The controls cannot launch work or modify a run.
 
 ![The planning notebook highlights tick four on machine 321](preview.png)
 
@@ -35,13 +37,42 @@ If[FailureQ[review], review, Counts[Lookup[review["cases"], "verdict"]]]
 
 The reader checks the `oel.review.v1` layout, unique IDs, verdict consistency and every recorded transition, starting at tick zero. It accepts up to 2 MiB, 256 cases, 256 obligations and 256 trace entries per case, and 1024 decimal digits per trace value. A snapshot is a summary. To verify certificates or establish where a summary came from, use the [driver and replay instructions](../README.md). The notebook does not authenticate the file or rerun proofs.
 
+## Read the M12 results
+
+![The trace highlights position 2, where the original program sees two ones in a row.](trace.png)
+
+Run `ProgramTrace[]` and press **Start**, then **Next** three times. The bits read so far are 0, 1, 1. In **Before**, the current run of ones is 2 and its maximum is 2. In **After**, the current run of zeros is 0 and its maximum is 1. Each step processes one more bit of the same number. No scanner tick elapses.
+
+Switch trees to see the constant change from `b1` to `b0`. Both programs cost 27 under the [M12 rules](../protocol/LANGUAGE.md). The operator `eqb` compares the input bit with that constant. A match adds one to register `u`. Otherwise `u` resets to zero. The second update keeps the larger of the old `v` and the fresh `u`, labelled `new`. The final `v` is the score.
+
+On machine 321 the starting word 86 goes to 171. Their longest runs of ones both equal 2. That exceeds the floor of 1, so the first claim requires a decrease and fails on this input. With the edited program the score of 86 is 1. The rule now requires the values at ticks 1 and 3 to agree. Both equal 171. The all-input verdict comes from the saved referee run.
+
+![The capacity panel compares syntax counts with proposals completed on development controls.](capacity.png)
+
+Run `CalibrationReview[]` and select one of the four typed search methods. **Per slot** is the number of finished proposals divided by the number of development slots, including unsuccessful slots. **Wins** counts slots with a full checked proof. The fixed search uses its own language and appears only in the table. The decision concerns whether to start the paired comparison in M13.
+
+Both evolutionary methods start each development control with empty libraries. M13 will compare inheritance against reset. The [background results](../examples/background.json) answer a separate question about how often each proof producer succeeds on random development tables under the [frozen proposal lists](../protocol/calibration.json).
+
+**Exact count** opens the full integer. It counts syntactically distinct claims up to the selected cost, including claims with identical meanings. For a count of $N$ trees and $C>0$ completions across $S$ slots, the panel compares the observed pace with $\lceil NS/C\rceil$ slots. This optimistic estimate assumes no repeated or oversized proposals. It measures scale. It cannot estimate the probability of finding a proof.
+
+Use a different local summary with
+
+~~~wl
+path = FileNameJoin[{NotebookDirectory[], "..", "examples", "calibration.json"}];
+cal = ReadCalibration[path];
+If[FailureQ[cal], cal, cal["demo"]["after"]["trace"]]
+ProgramTrace[path]
+CalibrationReview[path]
+~~~
+
+The reader accepts `oel.calibration.v1` up to 2 MiB. It checks the two demonstration trees as JSON data, recomputes their costs and every register value, and validates the four counts and five method totals. The display draws the tree from the data and evaluates the split at the illustrated seed. Submitted text stays inert. The reader does not regenerate the counts, benchmark the methods or recheck all-input proofs. Each panel has its own **Reload snapshot** button.
+
 ## Planned integration
 
 The notebook reads saved records. Each view can be delivered independently of the milestone's mathematical checks. A display problem never changes a verdict or prevents the command-line experiment from proceeding.
 
 | Deliver with | Mathematica interaction | Independent check |
 |---|---|---|
-| M12 | Trace a program and compare legal expression counts with measured capacity. | Match the interpreter trace and the calibration report. |
 | M13 | Filter a trial by target, order, method and seed, then inspect a proof. | Recalculate primary and transfer costs and scores separately. |
 | M14 | Review anonymous helpers, export nominations and later inspect replay lineages. | Physically separate nomination inputs from later outcomes. |
 | M15 | Compare the four combinations of language version and inheritance. | Use identical task keys and flag missing partners. |
@@ -57,7 +88,7 @@ The notebook reads saved records. Each view can be delivered independently of th
 - Distinguish absent data, timeout, unsupported claim, refutation, unverified observation and checked result. Refuse malformed records, unknown versions, mismatched run IDs and incomplete snapshots. Display a clear error without leaving stale results on screen.
 - Use separate read-only snapshots for public examples, development results, nomination inputs and released outcomes. An anonymous input contains no outcomes, absolute paths or source identifiers. Export a nomination as a new record. Never overwrite a frozen run.
 - Keep submitted code inert. Do not evaluate program text or imported expressions in the kernel. Use an argument list, explicit working directory and checked exit status for any future driver integration. Long jobs run outside the front end. The notebook can reload local snapshots without an SSH connection.
-- Every view needs a portable example and headless regression tests. The existing [Orbit Lab CI](../../.github/workflows/orbit-lab.yml) covers the sibling project. Add independent automation for this project with M11 and record local Wolfram tests separately.
+- Every view needs a portable example and headless regression tests. The [project workflow](../../.github/workflows/orbit-evolution-lab.yml) covers the command-line checks. Record local Wolfram tests separately.
 
 ## Rebuild and test
 
@@ -70,6 +101,8 @@ kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
 "$kernel" -noinit -noprompt -script test.wls --frontend
 ~~~
 
-[build.wls](build.wls) generates the notebook. [test.wls](test.wls) loads the saved input cells, exercises the example navigation buttons, independently decodes the six base-six digits of each table and checks the reference traces and measurements. It checks the bundled review, every displayed case, malformed inputs, the projection example, all 12 schedules and three budgets. The optional front-end check renders five views. Adding `--review-preview` to `--frontend` regenerates `review.png`. Adding `--preview` writes numbered previews beside the script. Images 1 and 4 supply `preview.png` and `trial.png`.
+[build.wls](build.wls) generates the notebook. [test.wls](test.wls) loads the saved input cells, exercises the example navigation buttons, independently decodes the six base-six digits of each table and checks the reference traces and measurements. It checks the bundled review, every displayed case, malformed inputs, the projection example, all 12 schedules and three budgets. It also checks every prefix of both M12 register traces, each edited tree, the single-input claim test and all reference and method selections. The tests independently recompute description costs, cumulative syntax counts, method totals and the calibration decision from the [reference trees](../examples/references.json), [counts by type and cost](../examples/counts.json), [slot records](../examples/slots.json) and [plan](../protocol/calibration.json).
+
+The optional front-end check renders seven views. Add `--calibration-preview` to `--frontend` to regenerate `trace.png` and `capacity.png`. Adding `--review-preview` regenerates `review.png`. Adding `--preview` writes numbered previews beside the script. Images 1 and 6 supply `preview.png` and `trial.png`.
 
 Verified with Wolfram 15.0.1 on Apple silicon, including a rebuild from a path containing spaces. Rendering and programmatic control checks do not exercise live mouse interaction.

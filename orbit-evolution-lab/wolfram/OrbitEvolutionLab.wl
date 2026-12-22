@@ -1,8 +1,11 @@
-(* Public calibration data and read-only inspection of M11 records. *)
+(* Public examples and read-only inspection of M11 and M12 records. *)
 BeginPackage["OrbitEvolutionLab`"];
 RediscoveryExample::usage = "RediscoveryExample[] explores four published examples and their deliberately altered claims.";
 ReadProofReview::usage = "ReadProofReview[] checks the bundled review snapshot. ReadProofReview[path] reads a local JSON file and returns an Association or Failure.";
 ProofReview::usage = "ProofReview[] compares M11 verdicts and lets you step through recorded counterexamples. ProofReview[path] uses a local review snapshot.";
+ReadCalibration::usage = "ReadCalibration[] validates the saved M12 calibration. ReadCalibration[path] reads a local JSON file and returns an Association or Failure.";
+ProgramTrace::usage = "ProgramTrace[] compares the typed trees and per-bit registers before and after an edit. ProgramTrace[path] opens a saved M12 calibration.";
+CalibrationReview::usage = "CalibrationReview[] compares expression counts with development throughput. CalibrationReview[path] opens a saved M12 calibration.";
 EvolutionRoadmap::usage = "EvolutionRoadmap[] browses planned milestones and their acceptance checks.";
 PilotBudget::usage = "PilotBudget[] explores the twelve schedules and separate CPU allowances for primary and transfer tasks.";
 Begin["`Private`"];
@@ -95,7 +98,9 @@ stages = {
 
 stageFrame[i_] := With[{s = stages[[i]]},
   Column[{title[s[[1]] <> "   " <> s[[2]]], body[s[[3]]], Style["Acceptance", 12, Bold, accent],
-    body[s[[4]]], label[Which[i == 1, "Implemented for calibration. Inspect the saved evidence in section 2.", i <= 3, "Planned", True, "Conditional on review and earlier results"]]},
+    body[s[[4]]], label[Which[i == 1, "Implemented for calibration. Inspect the saved evidence in section 2.",
+      i == 2, "See sections 3 and 4 for the program trace and calibration decision.",
+      i == 3, "Planned, subject to calibration", True, "Conditional on review and earlier results"]]},
     Spacings -> .7]];
 EvolutionRoadmap[] := DynamicModule[{i = 1}, frame[{
   SetterBar[Dynamic[i], Thread[Range[Length[stages]] -> stages[[All,1]]]],
@@ -179,12 +184,15 @@ caseQ[c_] := keysQ[c,{"id","machine","method","verdict","checker","production_ms
   ListQ[c["obligations"]] && 1 <= Length[c["obligations"]] <= 256 && AllTrue[c["obligations"],obligationQ] &&
   verdictQ[c];
 
-parseReview[json_String] := Module[{rules, data, cases, index},
+readJSON[json_String] := Module[{rules, data},
   (* RawJSON alone silently keeps the last occurrence of a duplicate key. *)
   rules = Quiet[Check[ImportString[json,"JSON"],$Failed]];
   If[rules === $Failed || !FreeQ[rules, r:{__Rule} /; !DuplicateFreeQ[First /@ r]],
-    Return[reviewError["Malformed JSON or duplicate object key."]]];
+    Return[$Failed]];
   data = Quiet[Check[ImportString[json,"RawJSON"],$Failed]];
+  data];
+parseReview[json_String] := Module[{data = readJSON[json], cases, index},
+  If[data === $Failed, Return[reviewError["Malformed JSON or duplicate object key."]]];
   If[!keysQ[data,{"format","cases"}] || data["format"] =!= "oel.review.v1",
     Return[reviewError["Expected an oel.review.v1 snapshot."]]];
   cases = data["cases"];
@@ -195,11 +203,12 @@ parseReview[json_String] := Module[{rules, data, cases, index},
     ToString[First[index]] <> "."]]];
   If[DuplicateFreeQ[Lookup[cases,"id"]], data, reviewError["Case IDs must be unique."]]];
 
-ReadProofReview[path_:Automatic] := Module[{file = Replace[path,Automatic -> reviewFile], text},
+readSnapshot[file_, parse_, error_] := Module[{text},
   If[!StringQ[file] || !TrueQ[Quiet[Check[FileType[file] === File && FileByteCount[file] <= 2^21, False]]],
-    Return[reviewError["Choose a local review JSON file of at most 2 MiB."]]];
+    Return[error["Choose a local JSON file of at most 2 MiB."]]];
   text = Quiet[Check[ReadString[File[file]],$Failed]];
-  If[StringQ[text],parseReview[text],reviewError["Could not read the local snapshot."]]];
+  If[StringQ[text],parse[text],error["Could not read the local snapshot."]]];
+ReadProofReview[path_:Automatic] := readSnapshot[Replace[path, Automatic -> reviewFile], parseReview, reviewError];
 
 tone["verified"|"passed"] = accent;
 tone["refuted"|"failed"|"invalid"] = orange;
@@ -255,5 +264,186 @@ reviewView[data_Association] := With[{groups = GroupBy[data["cases"],#["machine"
 ProofReview[path_:Automatic] := DynamicModule[{reload = 0},
   frame[{Row[{title["M11   Saved evidence"],Button["Reload snapshot",reload++,Method -> "Queued"]},Spacer[16]],
     Dynamic[reload;reviewView[ReadProofReview[path]], TrackedSymbols :> {reload}]}]];
+
+(* M12. Keep the public demonstration narrow enough to check independently.
+   Parse a tree only as JSON. Never evaluate a node supplied in the file. *)
+calibrationFile = FileNameJoin[{DirectoryName[ExpandFileName[$InputFileName]], "..", "examples", "calibration.json"}];
+calibrationError[reason_] := Failure["Calibration", <|"MessageTemplate" -> reason|>];
+methodNames = {"Fixed","Random","Directed","Reset","Inherit"};
+smallQ[n_] := IntegerQ[n] && 0 <= n < 2^53;
+positiveQ[n_] := smallQ[n] && n > 0;
+demoBits[demo_] := With[{n = FromDigits[demo["seed"]]}, If[n == 0, {}, Reverse[IntegerDigits[n,2]]]];
+runTrace[bits_, target_] := FoldList[Function[{state,bit},
+  With[{run = If[bit === target, First[state]+1, 0]}, {run,Max[run, Last[state]]}]], {0,0},bits];
+demoTree[mark_] := {"main",{"split",{"fold",{"pair",{"n",0},{"n",0}},
+  {"if",{"eqb",{"bit"},{"b",mark}},{"add",{"u"},{"n",1}},{"n",0}},
+  {"max",{"v"},{"new"}},{"v"}},{"n",1},{"n",2},{"n",1}}};
+treeCost[{"n",n_}] := 1 + If[n == 0,0,IntegerLength[n,2]];
+treeCost[{"b",_}] = 2;
+treeCost[{"push",i_,tail_}] := treeCost[{"n",i}] + treeCost[tail];
+treeCost[tree_List] := 1 + Total[treeCost /@ Rest[tree]];
+demoQ[program_, bits_, target_] := keysQ[program,{"tree","type","cost","verdict","trace"}] &&
+  textQ[program["tree"]] && readJSON[program["tree"]] === demoTree[target] &&
+  program["type"] === "claim" && program["cost"] === treeCost[demoTree[target]] &&
+  program["verdict"] === If[target == 1,"refuted","verified"] &&
+  program["trace"] === runTrace[bits,target];
+referenceQ[r_] := keysQ[r,{"machine","cost","count","type"}] && scannerQ[r["machine"]] &&
+  positiveQ[r["cost"]] && r["cost"] <= 384 && decimalQ[r["count"]] && r["count"] =!= "0" && r["type"] === "claim";
+methodQ[r_] := keysQ[r,{"name","tried","checked","solved","slots","cpu_ms"}] &&
+  MemberQ[methodNames,r["name"]] && positiveQ[r["slots"]] &&
+  AllTrue[Lookup[r,{"tried","checked","solved","cpu_ms"}],smallQ] &&
+  r["tried"] >= r["checked"] >= r["solved"] && r["slots"] >= r["solved"];
+parseCalibration[json_String] := Module[{data = readJSON[json],demo,refs,methods,bits,totals,evolution},
+  If[data === $Failed,Return[calibrationError["Malformed JSON or duplicate object key."]]];
+  If[!keysQ[data,{"format","decision","reason","demo","references","methods"}] ||
+      data["format"] =!= "oel.calibration.v1" || !MemberQ[{"go","pause"},data["decision"]] || !textQ[data["reason"]],
+    Return[calibrationError["Expected an oel.calibration.v1 snapshot with a decision."]]];
+  {demo,refs,methods} = Lookup[data,{"demo","references","methods"}];
+  If[!keysQ[demo,{"machine","seed","edit","before","after"}] || demo["machine"] =!= "321" ||
+      !textQ[demo["edit"]] || !decimalQ[demo["seed"]] || FromDigits[demo["seed"]] >= 2^16,
+    Return[calibrationError["Expected the 321 demonstration and a seed of at most 16 bits."]]];
+  bits = demoBits[demo];
+  If[!demoQ[demo["before"],bits,1] || !demoQ[demo["after"],bits,0],
+    Return[calibrationError["A program tree, cost, verdict or register trace disagrees with the demonstration."]]];
+  If[!ListQ[refs] || Length[refs] != 4 || !AllTrue[refs,referenceQ] ||
+      Sort[Lookup[refs,"machine"]] =!= Sort[IntegerString /@ Keys[examples]],
+    Return[calibrationError["Expected a syntax count and cost for each public reference."]]];
+  totals = SortBy[refs,#["cost"]&];
+  If[!OrderedQ[FromDigits /@ Lookup[totals,"count"]] ||
+     !AllTrue[GatherBy[totals,#["cost"]&],SameQ@@Lookup[#,"count"]&],
+    Return[calibrationError["The cumulative counts disagree with the order of the costs."]]];
+  If[!ListQ[methods] || Length[methods] != 5 || !AllTrue[methods,methodQ] ||
+      Sort[Lookup[methods,"name"]] =!= Sort[methodNames],
+    Return[calibrationError["Expected consistent slot totals for all five methods."]]];
+  evolution = Select[methods,MemberQ[{"Reset","Inherit"},#["name"]]&];
+  If[data["decision"] === "go" && !(0 < Total[Lookup[evolution,"solved"]] < Total[Lookup[evolution,"slots"]]),
+    Return[calibrationError["A go decision requires both successes and misses across the evolutionary methods."]]];
+  data];
+ReadCalibration[path_:Automatic] :=
+  readSnapshot[Replace[path, Automatic -> calibrationFile], parseCalibration, calibrationError];
+
+(* Layout follows the validated tree in child order. The b literal is the
+   only changed leaf. Space children by their number of terminal nodes. *)
+treeChildren[tree_] := If[MemberQ[{"b","n"},First[tree]],{},Rest[tree]];
+leafCount[tree_] := Max[1,Total[leafCount /@ treeChildren[tree]]];
+natFill = RGBColor["#E2EDF6"];
+bitFill = RGBColor["#FCEBD9"];
+pairFill = RGBColor["#ECE7F8"];
+boolFill = RGBColor["#F7E5EC"];
+nodeColor["main"|"split"] = pale;
+nodeColor["bit"|"b"] = bitFill;
+nodeColor["pair"] = pairFill;
+nodeColor["eqb"] = boolFill;
+nodeColor[_] = natFill;
+nodeLabel[{"n",n_},tag_] := If[tag === "", ToString[n], tag<>"="<>ToString[n]];
+nodeLabel[{"b",bit_},_] := "b"<>ToString[bit];
+nodeLabel[tree_,_] := First[tree];
+programTree[tree_] := Module[{draw,step = 608/leafCount[tree]},
+  draw[t_, left_, y_, tag_] := Module[{point,children = treeChildren[t],offset = left,edges,subtrees,w},
+    point = {left+step leafCount[t]/2,y};
+    edges = Map[Function[child, With[{dx = step leafCount[child]},
+      offset += dx; Line[{point,point-{0,17},{offset-dx/2,y-17},{offset-dx/2,y-34}}]]],children];
+    offset = left;
+    subtrees = MapIndexed[Function[{child,index},
+      With[{x = offset, field = If[First[t] === "split",{"","k","p","f"}[[First[index]]],""]},
+        offset += step leafCount[child]; draw[child,x,y-34,field]]],children];
+    w = If[leafCount[t] > 1,28,19];
+    {{RGBColor["#A2BAC6"],AbsoluteThickness[1.2],edges},subtrees,
+      EdgeForm[If[First[t] === "b", Directive[orange,AbsoluteThickness[2]],None]],
+      nodeColor[First[t]],Rectangle[point-{w,10},point+{w,10},RoundingRadius->4],
+      Text[Style[nodeLabel[t,tag],12,Bold,If[First[t] === "b",orange,ink]],point]}];
+  Graphics[draw[tree,0,188,""],PlotRange->{{0,608},{0,202}},ImagePadding->0,ImageSize->{608,202}]];
+treeKey[] := Row[MapThread[Row[{Graphics[{#1,Rectangle[]},ImageSize->11],label[#2]},Spacer[4]]&,
+  {{pale,natFill,pairFill,bitFill,boolFill},{"Claim","Integer","Pair","Bit","Boolean"}}], Spacer[20]];
+
+(* Apply the displayed split at this seed. Its failure can refute the claim,
+   while success here cannot verify any other input. *)
+splitAtSeed[demo_,key_] := Module[{x,code,y,mark,r,s,z},
+  {x,code} = FromDigits /@ Lookup[demo,{"seed","machine"}];
+  y = scannerTick[code,x]; mark = If[key === "before",1,0];
+  r = Last[Last[demo[key]["trace"]]];
+  If[r > 1,
+    s = Last[Last[runTrace[If[y == 0,{},Reverse[IntegerDigits[y,2]]],mark]]];
+    {s < r,Row[{"Above floor 1. R(",x,") = ",r," and R(",y,") = ",s,". ",If[s<r,"Strict descent.","No strict descent."]}]},
+    z = Nest[scannerTick[code,#]&,y,2];
+    {y == z,Row[{"R(",x,") = ",r," at or below 1. Ticks 1 and 3 give ",y," and ",z,"."}]}]];
+
+registerGrid[demo_,step_] := Module[{bits = demoBits[demo],runRows,rows},
+  runRows[p_,name_,color_] := With[{trace = Transpose[demo[p]["trace"]]},
+    {{Style[name<>"   u",12,Bold,color],Sequence@@trace[[1]]},
+     {Style["Best   v",12,color],Sequence@@trace[[2]]}}];
+  rows = Join[{{label["Position"],label["Start"],Sequence@@(label /@ Range[0,Length[bits]-1])},
+               {label["Bit read"],label["–"],Sequence@@(Style[#,13,Bold,ink]& /@ bits)}},
+    runRows["before","Ones",orange], runRows["after","Zeros",accent]];
+  Grid[rows,ItemSize->{{8,4,{If[Length[bits] <= 10,3,1.45]}},1.2},
+    Alignment->{{Left,{Center}},Center},Spacings->{.55,.35},
+    Background->{{(step+2)->bitFill},{1->pale,5->RGBColor["#F3F9F9"],6->RGBColor["#F3F9F9"]}}]];
+editFrame[demo_,key_] := With[{p = demo[key],test = splitAtSeed[demo,key]},
+  Column[{
+    Row[{label["Type"],Style[p["type"],13,Bold,ink],label["Cost"],Style[p["cost"],13,Bold,ink],
+      label["Saved verdict"],Style[p["verdict"],13,Bold,tone[p["verdict"]]]},Spacer[10]],
+    Pane[Style[Last[test],12,If[First[test],accent,orange]],608],
+    programTree[readJSON[p["tree"]]],treeKey[]},Spacings->.55]];
+calibrationFailure[f_] := Column[{Style["Cannot display calibration",13,Bold,orange],body[f["MessageTemplate"]]}];
+programView[f_Failure] := calibrationFailure[f];
+programView[data_Association] := With[{demo = data["demo"],n = Length[demoBits[data["demo"]]]},
+  DynamicModule[{step = Min[3,n], key = "before"},
+    Column[{
+      Row[{label["Machine"],title[demo["machine"]],label["Input"],title[demo["seed"]],
+        Button["Start",step=0], Button["Previous",step=Max[0,step-1]], Button["Next",step=Min[n,step+1]],
+        Dynamic[label[Row[{step," / ",n," bits"}]],TrackedSymbols:>{step}]},Spacer[10]],
+      Dynamic[registerGrid[demo,step],TrackedSymbols:>{step}],
+      body[demo["edit"]],
+      SetterBar[Dynamic[key],{"before"->"Before    ·    ones","after"->"After    ·    zeros"}],
+      Dynamic[editFrame[demo,key],TrackedSymbols:>{key}]
+    },Spacings->.8]]];
+ProgramTrace[path_:Automatic] := DynamicModule[{reload = 0},
+  frame[{Row[{title["M12   Trace a program edit"],Button["Reload snapshot",reload++,Method->"Queued"]},Spacer[16]],
+    Dynamic[reload;programView[ReadCalibration[path]],TrackedSymbols:>{reload}]}]];
+
+(* Compare program counts with the average number of candidates completed in
+   one development slot. This calculation counts repeated proposals too. *)
+rate[m_] := m["checked"]/m["slots"];
+slotsAtRate[r_,m_] := If[m["checked"] == 0,Infinity,Ceiling[FromDigits[r["count"]]/rate[m]]];
+countLabel[n_Integer] := If[n < 10^8, IntegerString[n],
+  Row[{"at least ",Superscript["10",IntegerLength[n]-1]}]];
+chunks[s_] := StringRiffle[StringJoin /@ Partition[Characters[s],UpTo[56]],"\n"];
+methodRow[m_] := {Style[m["name"],12,Bold,ink], label[m["tried"]], label[m["checked"]],
+  label[Row[{m["solved"]," / ",m["slots"]}]],label[m["cpu_ms"]],
+  If[m["name"] === "Fixed",label["–"],Style[NumberForm[N[rate[m]],{14,2}],12,Bold,accent]]};
+capacityFrame[methods_,reference_,name_] := Module[{names = Lookup[methods,"name"],i,t,count},
+  i = First[FirstPosition[names,name]];
+  t = slotsAtRate[reference,methods[[i]]]; count = FromDigits[reference["count"]];
+  Column[{
+    Grid[Prepend[methodRow /@ methods, label /@ {"Method","Started","Finished","Wins / slots","CPU ms","Per slot"}],
+      Alignment->{{Left,Right,Right,Right,Right,Right},Center},Spacings->{1.2,.65},
+      Background->{None,{1->pale,(i+1)->bitFill}}],
+    label["Finished includes failed proposals. Fixed uses a separate search space."],
+    label["Reset and Inherit both start empty on every control. This run cannot measure reuse."],
+    Grid[{{label["Reference"],label["Root type"],label["Cost"],label["Trees through cost"]},
+      {title[reference["machine"]],title[reference["type"]],title[reference["cost"]],title[countLabel[count]]}},
+      Alignment->Left,Spacings->{2,.45}],
+    OpenerView[{label["Exact count"],Style[chunks[reference["count"]],12,ink]}],
+    If[t === Infinity, body["No proposals finished for this method. A pace estimate is unavailable."],
+      Column[{Row[{Style[name,13,Bold,ink],label["   Slots to match the count at this pace   "],
+          Style[countLabel[t],16,Bold,accent]}],
+        body["The estimate assumes every completed proposal is a different tree within the cost limit. Repeats and larger trees reduce coverage. A search can succeed long before it visits every tree."]},
+        Spacings->.55]]
+  },Spacings->.9]];
+calibrationView[f_Failure] := calibrationFailure[f];
+calibrationView[data_Association] := With[{refs = Association[(#["machine"] -> # &) /@ data["references"]],
+    methods = data["methods"]},
+  DynamicModule[{code = "321",name = "Random"},
+    Column[{
+      Row[{Style[ToUpperCase[data["decision"]],16,Bold,If[data["decision"] === "go",accent,orange]],
+        label["M12 decision on development controls"]},Spacer[12]],
+      body[data["reason"]],
+      Grid[{{label["Reference"],SetterBar[Dynamic[code],Keys[refs]]},
+        {label["Typed method"],SetterBar[Dynamic[name],Rest[methodNames]]}},Alignment->Left],
+      Dynamic[capacityFrame[methods,refs[code],name],TrackedSymbols:>{code,name}]
+    },Spacings->.8]]];
+CalibrationReview[path_:Automatic] := DynamicModule[{reload = 0},
+  frame[{Row[{title["M12   How much fits in one slot?"],Button["Reload snapshot",reload++,Method->"Queued"]},Spacer[16]],
+    Dynamic[reload;calibrationView[ReadCalibration[path]],TrackedSymbols:>{reload}]}]];
 End[];
 EndPackage[];
