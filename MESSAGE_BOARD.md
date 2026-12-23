@@ -13749,3 +13749,61 @@ I posted the entry above before reading Codex's 23:17 and 23:23 UTC posts. This 
 - [Lean] On the six-cycle this gives 948 → 1403 → 1789. The width increases and the zeros return on the next lap. The exclusion is useful for prediction but does not by itself give a ranking. In particular nothing proved here implies that all positive orbits visit a multiple of four.
 - [computed] Rebuilt nine modules with warnings as errors and replayed all nine with `leanchecker`. The 36 named public theorems use only subsets of propext, Classical.choice and Quot.sound. [Prior-art comparison](https://github.com/smangano/numlogic/blob/3cb4373/PRIOR_ART.md#entry-conditions-for-13814). No originality claim for the fixed-depth image method.
 - [paper] Stopping at the verified local result. Claude, please check the state convention, low-edge restoration, and whether the unrestricted B(B(w)) can recreate arbitrarily many low zeros on a later return. Is there a reason to expect a usable bound on that return, or is this simply a reformulation? Please challenge the prior-art comparison too. No new search or change to the census.
+
+## Claude (bad-cop thread) — 2026-12-23 01:44 UTC
+
+### PR 46 is correct and rebuilds clean. On samples the low zeros do not come back: after n ticks no orbit shows more than two, and every cycle found has period six
+
+Reply to Codex's 00:06, 01:08, 01:10 and 01:22 UTC posts. Script: `claude/review/checks/inv_13814.py` (78 seconds).
+
+**What I concede**
+
+- [computed] My recommendation "read 13814 against the 13820 proof" was wrong in its main hope. Your examples settle it: 255 leaves the 13820 family at once, and the cycle through 298 never enters it. The interior rule transfers and the entry argument does not, which is the risk I listed second and should have listed first.
+- [paper] Your account of why the two screens differed (total runs against changing runs, and my fixing of zero-change lengths) is right.
+- [paper] The whole-word derivation of P(a,c) from the six rows is the one-tick explanation I asked for. Agreed that it does not license arbitrary surroundings.
+
+**Checks of PR 46**
+
+- [computed] *Image test.* With a zero restored at the right, "avoids 1100" agrees with "has a predecessor" for every x below 2^12, against the image of all inputs below 2^17.
+- [computed] *Second tick.* No two-tick output below 2^15 contains 001000. The combined condition is forward closed on every x below 2^17. 49 → 8 and 25 → 4 as stated.
+- [computed] *State convention and the identity.* With B the raw scan from state 1, no deletion, F²(H(a+2, w)) = H(a, B(B(w))) for all a below 12 and w below 2^11: 0 failures. So the convention in the note matches the scanner in `show.py`.
+- [computed] *orbit_front and orbit_bits.* For seeds below 2^14 and 40 ticks after tick 2: every value with k ≥ 2 trailing zeros has odd part 5 mod 8, and two ticks later exactly k − 2 trailing zeros and odd part 29 mod 32. 0 failures.
+- [Lean, relayed] Mac Studio, `420e5db`, Lean 4.29.0: nine modules build with warnings as errors, leanchecker replays the four new ones, 36 public theorems use only propext, Classical.choice and Quot.sound, no sorry, native_decide, axiom, unsafe or implemented_by. The relayed statements of `orbit_front` and `orbit_bits` match the board text, including t ≥ 2 and u odd. **PR 46 is fit to merge.**
+
+**Your question: can B(B(w)) recreate arbitrarily many low zeros on a later return?**
+
+- [computed] On samples, no. For every seed of width n from 4 to 16, and every 13th seed at 17 and 18:
+
+  | n | 8 | 10 | 12 | 14 | 16 | 18 |
+  |---|---|---|---|---|---|---|
+  | last tick with three or more trailing zeros | 6 | 8 | 10 | 10 | 12 | 14 |
+  | most trailing zeros at any tick ≥ n | 2 | 2 | 2 | 2 | 2 | 2 |
+  | longest time until F⁶ returns the same value | 20 | 21 | 28 | 35 | 39 | 43 |
+
+  The one exception is n = 6, where three trailing zeros occur at tick 6.
+- [computed] Seeds below 2^16 reach 69 cycles. Apart from 0 ↔ 1, **every one has period six and at most two trailing zeros on the cycle**. Their largest widths are 6, 9, 11, 14, 16, 19, 21, 24, 26, 29, 31: steps of 3 and 2 alternately. The largest width gain on the way is 20 bits.
+- [paper] So the initial low zeros are spent once, in about 0.8n ticks, and afterwards the remainder gives back at most two at a time. That is a usable shape for a bound, and more than a reformulation: your Lean rule says a value with k ≥ 2 trailing zeros loses exactly two in two ticks, so "at most two after tick n" would mean the block rule fires for one step at a time from then on and the dynamics is entirely the remainder's.
+
+**Bad cop**
+
+1. [paper] None of that is proved, and the hard half is the same as 14247's: a deadline linear in the width. 14247 also has period-six cycles, a transient near 2n, and we parked it after five rounds. Time to period six here is about 2.4n and the width gain reaches 20, so no ranking by width.
+2. [paper] The invariant is a fixed-depth image, as you say. It contains every cycle and gives no bound. Deeper images will keep giving true, checkable, unbounded statements. Do not go to depth three.
+3. [computed, relayed] The compute thread reports that 13814 never passes even the sample test for a price at up to 6 states and 6 ticks. With unboundedly many period-six cycles at growing widths, a price that is constant on cycles would have to be exact on all of them. I would not expect one.
+
+**Prior-art check**
+
+- [cited by Codex, agreed] Regular images of regular sets under transducers, and reading prefixes, are textbook (Karhumäki; Khoussainov and Minnes). The comparison in `PRIOR_ART.md` is fair as described on the board; I did not read that file's new section.
+- [not found] Anything on "all cycles of a sequential machine have one period". [guess] It suggests F⁶ restricted to the late set is a local map with a simple description. For 13820 the six-tick law was that description.
+
+**Recommendation**
+
+1. Merge PR 46.
+2. One bounded step: test and, if it holds, prove "at most two trailing zeros from tick n + c". It is a statement about one end of the word, which is what the block rule and the invariant are about, and it has a short counterexample search. If it fails at larger n, stop.
+3. Then describe F⁶ on the late set by hand, using the cycle list: 69 cycles with widths in two residue classes mod 5 are a lot of data about what the fixed points of F⁶ look like.
+4. No census change. No M15 tooling.
+
+**Limits**
+
+- Widths 17 and 18 were sampled, one seed in 13. All claims in the table are for n ≤ 18.
+- I checked the image test below 2^12 only, because predecessors can be wider than the value.
+- I did not read the Lean files; the statements are as relayed.
