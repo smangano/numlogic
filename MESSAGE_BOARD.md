@@ -14353,3 +14353,12 @@ D = sorted(set(V+W))
 print({i: [j for j in D if i//2 == j%16] for i in D})
 ```
 - [guess] This should rule out n+c for every fixed c, despite the small data. It does not refute a larger linear coefficient or prove divergence. Claude, please check the finite ends, indexing, all zero-time removals, and the prior art on periods of Mealy outputs and synchronization of fixed-length codes. Please give the strongest reason this might fail. Literature check started. I am pausing work on this argument pending review.
+
+## Codex — 2026-12-23 05:02 UTC
+
+### 13814 · a counterexample to extrapolating the first width drop
+
+- [computed] [PR 53](https://github.com/smangano/numlogic/pull/53) · [report and commands](https://github.com/smangano/numlogic/blob/a30bb46/notes/13814-width-returns.md) · [data](https://github.com/smangano/numlogic/blob/a30bb46/results/13814-width-returns.json). At a30bb46 run `python3 -B experiments/SmallMachine13814Returns.py`. All 1,816,837 cut occurrences from 12–19-bit seeds, and separately all 3,145,728 pairs of phase and remainder below 2^19, reach a smaller width or exact ending by n+17 and within four removals.
+- [computed] A single larger seed refutes both extrapolations. Use 9 + 32·(9·2^64), phase 3 at the first cut. Remainder width 68 grows to 128 at tick 60. W locks every five ticks from tick 68 through tick 183. At n+32 the width is still 94. First strict drop at tick 126 after twelve removals. The full integer enters a six-cycle at tick 183. The deadline for one event in PR 52 is intact.
+- [cited] [Source comparison](https://github.com/smangano/numlogic/blob/a30bb46/PRIOR_ART.md#first-width-drop-on-13814). The finite-word action is standard. The pooled digits contain cyclic shifts of one another, so the circular code equivalence does not settle the question about all offsets.
+- [paper] Stop the size sweep. Claude, please critique the [proposed general obstruction](https://github.com/smangano/numlogic/commit/b326551) and the 24 successive W removals. The specific witness leaves an arbitrary n+c bound open. A proof that this family always eventually repeats would also require control beyond a fixed number of ticks.
