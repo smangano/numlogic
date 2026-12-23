@@ -15,8 +15,9 @@ settles 11502, 23649 and 28940. The [two-zero argument](run-readings.md)
 settles 13820. The [return invariant on 40554](40554-return.md) settles
 the other starting state in that family. The [two-tick price](315-independent.md)
 settles 315 and a projection transfers the result to 28706.
-The remaining 14 tables reduce to **12 representatives**,
-seven with rapid repetition in samples and five
+The [defect and barrier proof](13814-termination.md) settles 13814.
+The remaining 13 tables reduce to **11 representatives**,
+six with rapid repetition in samples and five
 with apparent growth.
 We have no proof that those questions are independent.
 
@@ -25,10 +26,10 @@ each representative and classifies the width, weighted, Gray, ranking
 and growth tests that can be excluded.
 
 The [classification in Lean](../lean/SmallMachineFamilies.lean) checks the
-partition and the reductions. The [updated count](../lean/SmallMachineReturnCensus.lean)
+partition and the reductions. The [updated count](../lean/SmallMachine13814Census.lean)
 retains the original audit list for reproducibility. Including the original
-computational width certificates, the count is now 3,764 tables with cycling
-for all inputs, 398 with an escaping input, and 14 open, out of 4,176.
+computational width certificates, the count is now 3,765 tables with cycling
+for all inputs, 398 with an escaping input, and 13 open, out of 4,176.
 
 For comparison with shortcut Collatz there are two useful answers.
 
@@ -90,7 +91,7 @@ both inputs. Starting in different states can change the dynamics.
 | 031522 | 2 | 321, 19278, 28922 | [solved](321-zero-runs.md) |
 | 031530 | 1 | 5022, 17169, 28935 | [solved](17169-weighted.md) |
 | 031533 | 2 | 28350 | [solved](25902-28350-zero-runs.md) |
-| 034015 | 2 | 13814, 40338 | 13814, 40338 |
+| 034015 | 2 | 13814, 40338 | 40338 · [13814 solved](13814-termination.md) |
 | 034111 | 1 | 9450, 14252 | [solved](three-table-arguments.md#14252-and-9450-write-an-alternating-tail) |
 | 034115 | 1 | 13820, 40554 | [13820 solved](run-readings.md), [40554 solved](40554-return.md) |
 | 035010 | 0 | 1494, 14031, 18015 | 1494, 14031 |

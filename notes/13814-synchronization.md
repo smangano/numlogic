@@ -156,7 +156,7 @@ After P, two logically independent obligations remain.
 1. Whenever the remainder is unfinished, an ending or another extension must eventually arrive. This excludes waiting forever with only finitely many permanent blocks.
 2. Infinitely many extensions must be excluded. A natural-number measure decreasing over successive groups of extensions would suffice. The three-extension width test fails.
 
-The [phase-dependent Lean proof](13814-first-sync.md#later-blocks) settles the first obligation using both predecessors and successors. The [equivalence theorem](13814-first-sync.md#periodicity-and-block-count) shows that the second obligation is exactly what remains open.
+The [phase-dependent Lean proof](13814-first-sync.md#later-blocks) settles the first obligation using both predecessors and successors. The [defect and barrier proof](13814-termination.md) settles the second, giving [eventual periodicity](13814-first-sync.md#periodicity-and-block-count) for all seeds.
 
 ## Reproduce
 

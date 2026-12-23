@@ -105,7 +105,7 @@ The [periodicity proof](../lean/SmallMachine13814Periodicity.lean) uses the two 
 
 **Consequence for all cycles.** A periodic point itself recurs arbitrarily late, so it inherits the six-tick return of its tail. The theorem `periodic_points` combines this fact with the [earlier six-tick classification](13814-six-cycles.md). The only least periods are two and six. There is no upper cutoff on the candidate period in the theorem.
 
-**What remains open.** Does a finite seed exist whose orbit acquires infinitely many permanent blocks? The wait bound uses the current remainder's width at each cut. It gives no uniform bound on the number of cuts.
+**The remaining step is now proved.** The wait bound alone gives no bound on the number of cuts. The [defect and barrier proof](13814-termination.md) shows that each seed acquires only finitely many blocks, so all three conditions hold for every seed.
 
 ## Verification
 
@@ -134,4 +134,4 @@ done
 } | lean --stdin
 ```
 
-Lean 4.29.0 replayed 22 modules. The 51 public synchronization theorems audited above use only `propext`, `Classical.choice` and `Quot.sound` or a subset of these.
+Lean 4.29.0 replayed 22 modules. The 52 public synchronization theorems audited above use only `propext`, `Classical.choice` and `Quot.sound` or a subset of these.

@@ -12,7 +12,7 @@ The width of a cycle means the number of binary digits in its largest member. Fo
 | $9+5k$ | $2^k$ | 9, 14, 19, 24, 29, 34, 39 | 1, 2, 4, 8, 16, 32, 64 |
 | All other widths | 0 | | |
 
-The [synchronization proof](13814-first-sync.md#periodicity-and-block-count) now shows that **every periodic point** satisfies this six-tick equation. In particular there are no other periods. The remaining question is whether some seed escapes by acquiring infinitely many permanent blocks. The [12–16-bit synchronization experiment](13814-synchronization.md) measures when blocks of the final cycle become permanent.
+The [synchronization proof](13814-first-sync.md#periodicity-and-block-count) now shows that **every periodic point** satisfies this six-tick equation. In particular there are no other periods. The [defect and barrier proof](13814-termination.md) shows that **every seed** eventually reaches this set. The [12–16-bit synchronization experiment](13814-synchronization.md) measures when blocks of the final cycle become permanent.
 
 ## How to generate a cycle
 

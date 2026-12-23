@@ -88,7 +88,7 @@ The subsequent [complete six-tick classification](13814-six-cycles.md) describes
 
 3. **Take the least positive witness.** It has an even result, so the first step forces it to be $128u$. The second step makes $64u$ a smaller positive witness, which is impossible. [Lean proves the equivalence and the bound at every phase](../lean/SmallMachine13814Six.lean#L73-L102).
 
-The proof leaves open how late a positive multiple of eight can occur during a transient or on a cycle of another period.
+The [subsequent classification](13814-six-cycles.md) rules out other cycle periods. How late a positive multiple of eight can occur during a transient is a separate question.
 
 ### Independent finite-state check
 
@@ -123,7 +123,7 @@ The result is `15 15 7`. Of the 30 transitions from 15 reachable states, 15 pres
 
 ## Scope and verification
 
-The [prior-art comparison](../PRIOR_ART.md#entry-conditions-for-13814) explains why fixed-depth image tests are standard. The contributions here are the explicit restrictions for this table, their formal verification, and the prediction for later values. We still lack a bound on how much the upper part can grow before and between visits. No machine changes classification.
+The [prior-art comparison](../PRIOR_ART.md#entry-conditions-for-13814) explains why fixed-depth image tests are standard. The contributions here are the explicit restrictions for this table, their formal verification, and the prediction for later values. We still lack a bound on how much the upper part can grow before and between visits. The [later proof of eventual repetition](13814-termination.md) uses a different invariant.
 
 From the repository root, with the pinned Lean toolchain, run the following in a shell.
 
