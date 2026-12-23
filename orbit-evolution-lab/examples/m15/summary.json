@@ -1,0 +1,179 @@
+{
+  "format": "oel.translation-counts.v1",
+  "status": "sample-only",
+  "indices": {
+    "fit": [
+      0,
+      1
+    ],
+    "fresh": [
+      0,
+      7,
+      16
+    ]
+  },
+  "results": [
+    {
+      "code": 13820,
+      "domains": 256644,
+      "fit": 66004,
+      "passed": 66004,
+      "outside": 1106,
+      "additional": 64898,
+      "free2": 10052,
+      "free3": 22352,
+      "free4": 27456,
+      "free5": 6144,
+      "movingFreeInterior3Plus": 27440,
+      "grouped": 522,
+      "comparisons": 5199824,
+      "stride4Products": [],
+      "sha256": "c08561f5a84fce5963e549a204d691face027a646f9e046c930019199e65ee27"
+    },
+    {
+      "code": 1494,
+      "domains": 256644,
+      "fit": 1012,
+      "passed": 1012,
+      "outside": 0,
+      "additional": 1012,
+      "free2": 1012,
+      "free3": 0,
+      "free4": 0,
+      "free5": 0,
+      "movingFreeInterior3Plus": 0,
+      "grouped": 9,
+      "comparisons": 12144,
+      "stride4Products": [],
+      "sha256": "dd08ad1e3da41c2d5346fc35fcb41f9915da697bcd207dc147a53777f8f0db1d"
+    },
+    {
+      "code": 13814,
+      "domains": 256644,
+      "fit": 870,
+      "passed": 842,
+      "outside": 350,
+      "additional": 492,
+      "free2": 842,
+      "free3": 0,
+      "free4": 0,
+      "free5": 0,
+      "movingFreeInterior3Plus": 0,
+      "grouped": 9,
+      "comparisons": 10104,
+      "stride4Products": [],
+      "sha256": "f42ee4ce416807c372f7292ccac9e729bcc1e796955beec735bd155aee93a310"
+    },
+    {
+      "code": 13815,
+      "domains": 256644,
+      "fit": 24663,
+      "passed": 24177,
+      "outside": 108,
+      "additional": 24069,
+      "free2": 2775,
+      "free3": 6202,
+      "free4": 12704,
+      "free5": 2496,
+      "movingFreeInterior3Plus": 18858,
+      "grouped": 513,
+      "comparisons": 2147656,
+      "stride4Products": [
+        {
+          "ticks": 4,
+          "twoRuns": 16,
+          "fourRuns": 256,
+          "exactProduct": true
+        },
+        {
+          "ticks": 8,
+          "twoRuns": 16,
+          "fourRuns": 256,
+          "exactProduct": true
+        }
+      ],
+      "sha256": "a115e43a2f0cf5309debcab5d26e0f8776ce3ee9e0155a2a0cf45da307e70d33"
+    },
+    {
+      "code": 14031,
+      "domains": 256644,
+      "fit": 747,
+      "passed": 747,
+      "outside": 0,
+      "additional": 747,
+      "free2": 747,
+      "free3": 0,
+      "free4": 0,
+      "free5": 0,
+      "movingFreeInterior3Plus": 0,
+      "grouped": 7,
+      "comparisons": 8964,
+      "stride4Products": [],
+      "sha256": "b1dd724ada19f28dc3b9170226c6b22ebd2205d9d06e0d21af7163529cf60531"
+    },
+    {
+      "code": 14247,
+      "domains": 256644,
+      "fit": 1510,
+      "passed": 1269,
+      "outside": 0,
+      "additional": 1269,
+      "free2": 1269,
+      "free3": 0,
+      "free4": 0,
+      "free5": 0,
+      "movingFreeInterior3Plus": 0,
+      "grouped": 16,
+      "comparisons": 15228,
+      "stride4Products": [],
+      "sha256": "53d0728fd249cc1d2d163715d411547cd551bc3ee7e39eb64d034ec663eaf362"
+    },
+    {
+      "code": 40338,
+      "domains": 256644,
+      "fit": 1063,
+      "passed": 1036,
+      "outside": 746,
+      "additional": 290,
+      "free2": 1036,
+      "free3": 0,
+      "free4": 0,
+      "free5": 0,
+      "movingFreeInterior3Plus": 0,
+      "grouped": 11,
+      "comparisons": 12432,
+      "stride4Products": [],
+      "sha256": "c1ee13a9c20aeb1a3314973b1540d76b28ba5f118da180fe8c781869ecd21d51"
+    },
+    {
+      "code": 40374,
+      "domains": 256644,
+      "fit": 31180,
+      "passed": 31018,
+      "outside": 120,
+      "additional": 30898,
+      "free2": 2315,
+      "free3": 4349,
+      "free4": 10962,
+      "free5": 13392,
+      "movingFreeInterior3Plus": 24231,
+      "grouped": 736,
+      "comparisons": 4897406,
+      "stride4Products": [
+        {
+          "ticks": 4,
+          "twoRuns": 16,
+          "fourRuns": 256,
+          "exactProduct": true
+        },
+        {
+          "ticks": 8,
+          "twoRuns": 16,
+          "fourRuns": 256,
+          "exactProduct": true
+        }
+      ],
+      "sha256": "78a67b68e4d345b385859e1505ac004708c0ffa7070a9a34d28d4f9446f0e664"
+    }
+  ]
+}

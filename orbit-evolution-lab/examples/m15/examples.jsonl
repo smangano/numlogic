@@ -1,0 +1,12 @@
+{"code":13820,"start":[7,1,1],"stride":[2,0,2],"ticks":6,"delta":[-6,0,6]}
+{"code":13820,"start":[2,1,1,1,1],"stride":[2,0,2,0,0],"ticks":1,"delta":[-1,0,2,0,0]}
+{"code":13820,"start":[3,1,1,1,1],"stride":[2,0,2,0,2],"ticks":1,"delta":[-1,0,0,0,1]}
+{"code":13815,"start":[9,10],"stride":[4,4],"ticks":4,"delta":[-4,4]}
+{"code":13815,"start":[9,10],"stride":[4,4],"ticks":8,"delta":[-8,8]}
+{"code":13815,"start":[9,10,9,10],"stride":[4,4,4,4],"ticks":4,"delta":[-4,4,-4,4]}
+{"code":13815,"start":[9,10,9,10],"stride":[4,4,4,4],"ticks":8,"delta":[-8,8,-8,8]}
+{"code":13815,"start":[1,9,4,1,10],"stride":[0,4,4,0,4],"ticks":4,"delta":[0,-4,0,0,4]}
+{"code":40374,"start":[9,10],"stride":[4,4],"ticks":4,"delta":[-4,4]}
+{"code":40374,"start":[9,10],"stride":[4,4],"ticks":8,"delta":[-8,8]}
+{"code":40374,"start":[9,10,9,10],"stride":[4,4,4,4],"ticks":4,"delta":[-4,4,-4,4]}
+{"code":40374,"start":[9,10,9,10],"stride":[4,4,4,4],"ticks":8,"delta":[-8,8,-8,8]}

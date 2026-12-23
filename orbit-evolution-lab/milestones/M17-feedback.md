@@ -4,6 +4,8 @@
 
 **Demonstration.** A scoring program confidently recommends a bad method. The lab saves the counterexample, proposes a new measurement and checks whether the next generation makes better use of its budget.
 
+For [run-length rules](M15-run-laws.md), a concrete choice is which repeated pattern, domain or pair of compatible rules to examine next. Track newly covered cases on predeclared obligations and downstream uses in replayed proofs. Rewarding the number of rules alone would favor duplicates and arbitrarily narrow restrictions. Keep promising unused rules in the archive independently of their current score.
+
 ## Deliverables
 
 1. Begin with the fixed selection rule and archived failure cases. Fit simple trees using permitted generator, circuit and orbit information. Compare with a fixed schedule, random selection and directed search. Keep data collection, feature generation, fitting and search costs visible.

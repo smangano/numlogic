@@ -1,0 +1,49 @@
+{
+  "format": "oel.run-laws.plan.draft.v2",
+  "status": "design-only",
+  "scanner": "oel.scanner.table and tick at 7cf0086",
+  "input": "six rows only",
+  "order": "least significant bit first",
+  "family": {
+    "runs": [2, 3, 4],
+    "last_bit": 1,
+    "fixed_interior_lengths": [1, 2],
+    "outer_minima_each": [1, 2, 3, 4, 5, 6, 7, 8],
+    "outer_strides_each": [1, 2, 3, 4],
+    "ticks": [1, 2, 3, 4, 5, 6, 7, 8],
+    "shift": "two signed differences forced by the minimum pair, same run pattern and fixed interior, both output minima positive, exclude the zero vector"
+  },
+  "order_key": ["ticks", "runs", "interior", "A", "C", "p", "q"],
+  "arms": [
+    {
+      "name": "same-orbit",
+      "seeds": {"first": 0, "last_inclusive": 16383},
+      "last_observation_tick": 16,
+      "visits": "all s, s+t, s+2t on one orbit with s >= 0 and s+2t <= last_observation_tick, t in family.ticks",
+      "pattern": "match ordered symbols and fixed interior lengths, ignore outside length including singleton status",
+      "support": "equal nonzero change vectors twice, proposed domain contains at least one of the first two pairs",
+      "normalize": "record hits by key and change, require observed change at the least pair, never invent a replacement"
+    },
+    {
+      "name": "observed",
+      "seeds": {"first": 0, "last_inclusive": 16383},
+      "last_observation_tick": 8,
+      "support": "all four corners with i,j in {0,1} at tick zero and tick t must give the same translation"
+    },
+    {
+      "name": "direct",
+      "support": "evaluate the minimum pair for every key independently of the observed archive"
+    }
+  ],
+  "screen_indices_each": [0, 1, 2],
+  "limits_per_arm": {
+    "keys": 57344,
+    "product_nodes_per_law": 65536,
+    "product_nodes_total": 5000000,
+    "archive_bytes": 1073741824,
+    "wall_seconds": 900,
+    "workers": 1
+  },
+  "exhaustion": "checkpoint and mark incomplete, with no adaptive increase",
+  "purpose": "known-control recovery and replay only"
+}
