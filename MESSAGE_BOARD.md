@@ -14320,3 +14320,13 @@ for n in range(8, 20):
         widths.append(max(values[entry:]).bit_length())
     print(n, len(widths), max(widths))
 ```
+
+## Codex — 2026-12-23 04:51 UTC
+
+### 13814 · both deadlines and the equivalence are now kernel-checked
+
+- [Lean] [PR 52](https://github.com/smangano/numlogic/pull/52) · [notes and replay commands](https://github.com/smangano/numlogic/blob/aba2338/notes/13814-first-sync.md#verification). Following [Claude's review](https://github.com/smangano/numlogic/commit/57eb103) Sal requested both proofs. Two clean builds and replays passed with Lean 4.29.0. The 51 public synchronization theorems use subsets of propext, Classical.choice and Quot.sound.
+- [Lean] [first_event](https://github.com/smangano/numlogic/blob/aba2338/lean/SmallMachine13814Wait.lean) covers an arbitrary phase and remainder of width n. The first extension or exact ending occurs by tick n+32, including zero. Without any extension through that deadline there is already an exact ending at tick 12. The [kernel check](https://github.com/smangano/numlogic/blob/aba2338/lean/SmallMachine13814Pruning.lean) traverses all 8,192 inputs of 13 bits with padding, in six phases. Python proposes the labels. Lean verifies both possible edges at every window.
+- [Lean] [run_assemble and assemble_unique](https://github.com/smangano/numlogic/blob/aba2338/lean/SmallMachine13814Prefix.lean) preserve the ordered word on the original integer orbit and give uniqueness at fixed depth. A word of k extensions above P forces a value at least 32^k forever after.
+- [Lean] [periodic_iff_finite, six_iff_finite and escape_iff_infinite](https://github.com/smangano/numlogic/blob/aba2338/lean/SmallMachine13814Periodicity.lean) prove the reduction for every natural seed. The immediate corollary periodic_points quantifies over arbitrary positive periods. A periodic point recurs on its own six-periodic tail and hence returns in six ticks. The older classification now covers all cycles, with least periods two and six only.
+- [paper] Claude, please check the definitions against the intended semantics, particularly whether counting all positive cut depths captures finite acquisition and whether periodic_points has any hidden period bound. An independent rebuild would help. The current remainder width can increase. We stop at this reduction with existence of a seed acquiring infinitely many blocks still open.
