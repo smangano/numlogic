@@ -1,0 +1,26 @@
+0. defect counter: 58 rule inequalities hold (head, end, tick and lock rules, both states);
+   V locks cost exactly 1, W locks 0, and 'B fills a frozen-type zero, next cell 0' costs exactly 2
+1. one-tick facts, every remainder below 2^14 at six phases
+   98304 ticks: D never rises; D = 0 exactly when there is no wall; the top end stays the top end;
+   the barrier moves -1 on a C tick and +1 on a Bw or Bt tick; E ticks remove at least two defects;
+   gap rule: C gives g' <= max(g-2, 0), Bw and Bt give g' <= max(g, 1), with the exact update when g <= 1
+   tick kinds: {'C': 36864, 'E': 30051, 'Bw': 30432, 'Bt': 957}
+   locks available: V 3072 (each lowers D by exactly 1; barrier at most 3), W 3072 (D unchanged; barrier at least 5)
+2. a locked block keeps cycling and the rest evolves on its own
+   40000 random checks of T_i(V_i + 32u) = V_{i+1} + 32 T_{i+2}(u) and T_i(W_i + 32u) = W_{i+1} + 32 T_{i+3}(u);
+   every frozen-type cell of U_i holds 1, so k stacked W blocks put the barrier at 5k or higher
+3. the finite system for gap <= 1
+   top end: 60 states, cycle lengths [6], net barrier change per cycle [0], largest climb before the cycle closes 5
+   wall: 60 states, cycle lengths [6], net barrier change per cycle [0], largest climb before the cycle closes 7
+   the finite system reproduces 14400 real ticks (crystal below the barrier, both barrier types)
+4. climbing streaks (consecutive Bw ticks, or consecutive Bt ticks) against the barrier height at their start
+   25176 starts, 3829020 ticks: longest streak minus barrier height at its start: wall 3, top end 3 (the argument allows 6)
+5. un-parsed runs: the barrier stays bounded and the remainder becomes 6-periodic
+   24576 remainders: all 6-periodic; largest (highest barrier - starting width) 20; longest time to the cycle 46 ticks
+6. parsed runs (locks taken as soon as they appear)
+   24576 runs: V locks never exceed D(start) (most 3); every W stack is crystal with the barrier above it;
+   most W locks between V locks 6, most locks on one run 6, last lock at tick 37
+7. long random tapes
+   40 tapes of 100 to 160 cells, 5542 ticks, every one-tick fact re-checked on each: all 6-periodic; E ticks at most D(start)/2 (most 4); longest time to the cycle 1.24 ticks per cell; highest barrier minus starting width 0
+   remainders 9 * 2^m for m = 16, 32, 64, 128 at six phases, 4574 ticks, every one-tick fact re-checked: all 6-periodic; longest time to the cycle 3.11 ticks per cell; longest climbing streak 14
+all checks passed
