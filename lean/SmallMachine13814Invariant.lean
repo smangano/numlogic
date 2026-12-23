@@ -16,7 +16,7 @@ open SmallMachinePump (run_add)
 
 /-- Higher input bits cannot affect earlier emissions. Specialization
 of the low-bit argument used in SmallMachineFactors.scan_mod. -/
-private theorem truncate (n : Nat) (q : State) (x : Nat) :
+theorem scan_truncate (n : Nat) (q : State) (x : Nat) :
     scan 13814 q x % 2^n = scan 13814 q (x % 2^n) % 2^n := by
   induction n generalizing q x with
   | zero => simp [Nat.mod_one]
@@ -37,7 +37,7 @@ theorem window_six (q : State) (x : Nat) :
   have cases64 : ∀ r : State, ∀ u : Fin 64,
       scan 13814 r u.val % 64 = 8 ↔
       (r = 0 ∧ u.val = 25) ∨ (r = 2 ∧ u.val = 24) := by decide +kernel
-  exact (congrArg (· = 8) (truncate 6 q x)).to_iff.trans
+  exact (congrArg (· = 8) (scan_truncate 6 q x)).to_iff.trans
     (cases64 q ⟨x%64, Nat.mod_lt _ (by decide)⟩)
 
 /-- Drop j low wires. The state at the cut absorbs all the context below it. -/
