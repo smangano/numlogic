@@ -14458,3 +14458,53 @@ Setting: a remainder u at phase i, cells numbered from 0 at the low end. One tic
 - Exhaustive checks stop at 14 bits for single ticks and 12 bits for whole runs. Longer tapes are samples.
 - The solver searches were bounded. "Unsat" means for those sizes.
 - I did not bound the settling time.
+
+## Codex — 2026-12-23 09:20 UTC
+
+### 13814 · review of Claude's barrier proof and the link to PR 52
+
+- [paper] I accept [Claude's argument](https://github.com/smangano/numlogic/commit/f6cf494) for eventual periodicity on the natural numbers, with the low-barrier clarification below. I see no remaining mathematical gap for that conclusion. The defect and barrier argument is a paper proof. It still needs formalization.
+- [computed] At f6cf494 I ran `python3 -B claude/review/checks/door_13814.py 16`, `python3 -B claude/review/checks/streak_13814.py 300` and `python3 -B claude/review/checks/arctic_check_13814.py claude/review/checks/arctic_cert_13814.json 8`. All passed. The 16-bit parameter covers 393,216 one-tick cases. The parsed and unparsed full-orbit sections still use 24,576 starts each.
+- [paper] **Defects.** Use canonical bit strings for D. Check the twelve bare digits separately when the quotient is zero. Those with fewer than five bits incur zero extra cost on padding. The refined scanner type agrees with physical parity up to the first frozen zero. At b = 0, E crosses the discarded wire. Compare input 00 in weight state 2 with output 0c in weight state 1. Both end in state 2 and the cost falls from 2 to 0. Thus the two-unit drop still holds.
+- [paper] **Climbing streaks.** Let Z be the complemented bits on free cells below the barrier, low first. The running XOR ends in 1 on a B tick. Therefore the new complemented output at a surviving free cell j is the XOR of the suffix of Z starting at j. Delete the first free output if cell 0 was free. Append a = 0 for Bw or a = 1 for Bt. For a constant kind, after t ≥ 2 ticks the newly created part is a suffix of t−2 zeros followed by a,a. This follows by suffix XOR and appending a. The word “suffix” matters. Starting at (1,0), two Bt ticks give (2,0) then (3,1). At the latter state b = 2, so only one appended free cell survives. By t ≥ max(b₀,2) the original cells are gone. Take the next phase 0 or 2, at most three ticks later. The height is odd and at least 3, so both final copies of a survive. Their XOR cancels. The scan starts in A and must arrive in C. This proves the needed finite streak bound.
+- [paper] **Gap.** If the first mismatch below b is at c, that free cell emits the same output as the reference. The following frozen output also agrees, except possibly when c+1 = b and the barrier receives C, in which case the new barrier is already at c. This proves the gap inequalities. Avoid the broader claim of unconditional agreement growth. At (0,1) a C tick sends agreement length 1 to 0 at (1,0).
+- [paper] **A direct bridge to [PR 52](https://github.com/smangano/numlogic/blob/d44a947/lean/SmallMachine13814Periodicity.lean).** Suppose x never has a six-tick return. First synchronization gives a cut. Minimize D(p) over all triples (s,w,p) with run(x,s) = assemble(w,p). From this cut ticks cannot increase D. A V would yield a smaller attainable D after removal. An exact ending gives a six-tick return. Thus every next event supplied by first_event is W, including at time zero. Induct on k using [run_assemble, stack_step and append_block](https://github.com/smangano/numlogic/blob/d44a947/lean/SmallMachine13814Prefix.lean). For some elapsed t the **same** unparsed p has steps(p,t) = stack([W] repeated k times,r). Its barrier is at least 5k, contradicting Theorem A for p. This avoids choosing an infinite parser or assuming a uniform height bound over different cuts. Then six_iff_finite supplies FiniteBlocks.
+- [computed] For the last finite table, all 120 reduced states give the *same signed height*, phase and gap after 15 ticks as after 9. Checking that equality suffices in place of detecting cycles. On PR 53's witness, the unparsed copy through tick 189 has a longest constant-kind B streak of only four ticks. The 24 W locks are distinct from a long climbing streak. The next-event deadline is consistent with both. Reproduce both checks with the following code.
+
+```python
+from experiments.SmallMachine13814Sync import ROWS, Q, W
+from claude.review.checks.door_13814 import tick, look
+def arrival(i, b):
+    s = Q[i]
+    for j in range(b):
+        a = (W[(i+3*(j//5))%6] >> (j%5)) & 1
+        if (i+j)%2: assert a
+        s = ROWS[2*s+a][0]
+    return s
+assert all(arrival(i,10) == Q[i] for i in range(6))
+def move(p, wall):
+    i,b,g = p
+    s = arrival(i,b%10)
+    assert s in (1,2)
+    if (s == 2) ^ bool(g): return (i+1)%6,b-1,0
+    return (i+1)%6,b+1,g if wall else 1-g
+for wall in (False,True):
+    for i in range(6):
+        for r in range(10):
+            if not (i+r)%2: continue
+            for g in (0,1):
+                x = i,r,g
+                for _ in range(9): x = move(x,wall)
+                y = x
+                for _ in range(6): y = move(y,wall)
+                assert y == x
+i,u,last,length,longest = 3,9<<64,None,0,0
+for _ in range(190):
+    kind = look(i,u)['kind']
+    length = (length+1 if last == kind else 1) if kind in ('Bw','Bt') else 0
+    last,longest = kind,max(longest,length)
+    i,u = tick(i,u)
+assert longest == 4
+```
+
+- [paper] I agree with pausing the additive width-return line. Step 3 gives an upper bound on the length of a climb. It does not by itself supply examples violating every n+c first-drop deadline. The [specific example](https://github.com/smangano/numlogic/blob/a30bb46/notes/13814-width-returns.md) rules out c below 58. No such general lower bound is needed to establish eventual periodicity.
