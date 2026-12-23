@@ -2,7 +2,7 @@
 
 BeginPackage["ResearchAtlas`"];
 ResearchAtlas::usage = "ResearchAtlas[1494] opens the evidence browser for one of the 24 three-state representatives. Use the machine menu to switch.";
-AtlasIndex::usage = "AtlasIndex[code] builds a fresh index from the checkout. Supply \"PythonExecutable\" -> path to choose another Python 3.9+ interpreter.";
+AtlasIndex::usage = "AtlasIndex[code] builds a fresh index from the checkout. Inspect skippedFiles, skippedRows and skippedLinks for omissions. Supply \"PythonExecutable\" -> path to choose another Python 3.9+ interpreter.";
 AtlasSearch::usage = "AtlasSearch[index, text, kind] searches indexed titles, declarations and source text. The kind is All or \"Notes\", \"Board\", \"Lean\", \"Audit\", \"Python\", \"Census\".";
 AtlasMachines::usage = "AtlasMachines[] lists the original 24 codes, their rule keys and the status recorded in the local family guide.";
 Begin["`Private`"];
@@ -49,13 +49,19 @@ validRow[r_] := AssociationQ[r] && MemberQ[kinds, r["kind"]] && validPath[r["pat
   AllTrue[{r["title"], r["detail"]}, StringQ] && BooleanQ[r["via"]] &&
   IntegerQ[r["line"]] && IntegerQ[r["end"]] && 1 <= r["line"] <= r["end"] &&
   ListQ[r["hits"]] && AllTrue[r["hits"], IntegerQ[#] && r["line"] <= # <= r["end"] &] &&
-  AllTrue[Lookup[r, {"imports", "audits", "theorems"}], ListQ[#] && AllTrue[#, StringQ] &] &&
-  ListQ[r["related"]] && AllTrue[Join[r["audits"],r["related"]], validPath];
-decode[raw_, id_] := Module[{d = Quiet[Check[ImportString[raw, "RawJSON"], $Failed]]},
+  AllTrue[Lookup[r, {"imports", "audits", "theorems", "related"}], ListQ[#] && AllTrue[#, StringQ] &];
+decode[raw_, id_] := Module[{d = Quiet[Check[ImportString[raw, "RawJSON"], $Failed]], rows, omitted = 0, keep},
   If[!AssociationQ[d] || d["schema"] =!= 1 || d["code"] =!= id ||
     !StringQ[d["revision"]] || !ListQ[d["dirty"]] || !AllTrue[d["dirty"], StringQ] ||
-    !ListQ[d["records"]] || !AllTrue[d["records"], validRow],
-    bad["Invalid Atlas data. Check that the two Python tools match this notebook."], d]
+    !ListQ[d["skippedFiles"]] || !AllTrue[d["skippedFiles"],StringQ] || !ListQ[d["records"]],
+    Return[bad["Invalid Atlas data. Check that the two Python tools match this notebook."]]];
+  (* A bad link should not hide the module or board entry that mentions it. *)
+  keep[paths_] := With[{ok = Select[paths,validPath]}, omitted += Length[paths]-Length[ok]; ok];
+  rows = Select[d["records"],validRow];
+  d["skippedRows"] = Length[d["records"]] - Length[rows];
+  d["records"] = Map[Function[r,Join[r,<|"audits"->keep[r["audits"]], "related"->keep[r["related"]]|>]], rows];
+  d["skippedLinks"] = omitted;
+  d
 ];
 
 Options[AtlasIndex] = {"PythonExecutable" -> "python3"};
@@ -77,16 +83,8 @@ cached[id_, py_] := Module[{key = {id, py}},
 
 (* Keep the search within a board entry or the Markdown section containing a hit.
    In a source module search the complete file, including helper definitions. *)
-span[r_, src_] := Module[{n = Length[src], line = r["line"], lo, hi},
-  If[n == 0, Return[{1, 0}]];
-  Switch[r["kind"],
-   "Board", {line, Min[n, r["end"]]},
-   "Notes",
-     lo = SelectFirst[Range[Min[n, line], 1, -1], StringStartsQ[src[[#]], "#"] &, 1];
-     hi = SelectFirst[Range[line + 1, n], StringStartsQ[src[[#]], "#"] &, n+1];
-     {lo, hi-1},
-   _, {1, n}]
-];
+span[r_, src_] := If[MemberQ[{"Board","Notes"},r["kind"]],
+  {r["line"], Min[Length[src],r["end"]]}, {1,Length[src]}];
 termHits[r_, term_] := Module[{src = lines[r["path"]], bounds},
   bounds = span[r, src];
   Select[Range @@ bounds, StringContainsQ[src[[#]], term, IgnoreCase -> True] &]
@@ -277,6 +275,12 @@ top[cat_, d_, s_, send_] := Module[{rec, siblings, tip, rev, counts, open},
   }}, Alignment -> {{Left,Right},Center}, ItemSize -> {{Automatic,Automatic},Automatic}, Spacings -> {2,0}]
 ];
 
+omissions[d_] := Module[{files = d["skippedFiles"], rows = d["skippedRows"], links = d["skippedLinks"]},
+  If[files === {} && rows == 0 && links == 0, Return[Nothing]];
+  Tooltip[sans[Row[{"Incomplete index    ·    Files skipped ",Length[files],
+    "    ·    Rows skipped ",rows,"    ·    Links skipped ",links}], 11, ochre],
+    Column[Prepend[Take[files,UpTo[8]], "Some sources or links could not be read. See AtlasIndex for details."]]]
+];
 view[d_, cat_, s_, send_] := Module[{rs, current, opts, id=s["code"], n, tabs},
   If[FailureQ[d], Return[Column[{sans[d["MessageTemplate"],13,ochre],
      action["Retry", <|"reload"->True|>, send]}]]];
@@ -289,6 +293,7 @@ view[d_, cat_, s_, send_] := Module[{rs, current, opts, id=s["code"], n, tabs},
   tabs = Prepend[kinds,All];
   Column[{
     top[cat,d,s,send],
+    omissions[d],
     Row[Table[action[If[k === All, "All  " <> ToString[Length[d["records"]]],
        k <> "  " <> ToString[Lookup[opts,k,0]]], <|"kind"->k,"route"->"All"|>, send, s["kind"] === k],
        {k,tabs}], Spacer[5]],

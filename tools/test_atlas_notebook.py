@@ -67,6 +67,40 @@ class AdapterTest(unittest.TestCase):
         self.assertTrue(raw.isascii())
         self.assertEqual(json.loads(raw), atlas.document(self.root, 98765, "0abcdef"))
 
+    def test_unreadable_sources(self):
+        bad = ["broken.py", "audit_helper.py", "lean/BadCensus.lean", "README.md"]
+        for path in bad:
+            (self.root / path).write_bytes(b"\xff98765")
+        (self.root / "broken-link.py").symlink_to("missing.py")
+        (self.root / "loop.py").symlink_to("loop.py")
+        (self.root / "lean/SmallMachine98765.lean").write_text("")
+        data = atlas.document(self.root, 98765)
+        self.assertEqual(data["skippedFiles"], sorted(bad + ["broken-link.py", "loop.py"]))
+        rows = data["records"]
+        self.assertEqual(next(r for r in rows if r["kind"] == "Audit")["related"], [])
+        self.assertEqual([r["title"] for r in rows if r["kind"] == "Lean"], ["SmallMachineDemo"])
+        self.assertEqual([r["title"] for r in rows if r["kind"] == "Python"], ["check_demo.py"])
+        # Standalone text output must still be usable as a pilot supplement.
+        proc = subprocess.run([sys.executable, "-B", atlas.atlas_index.__file__,
+                               self.root, "98765"], capture_output=True, text=True, check=True)
+        self.assertIn("Skipped 6", proc.stderr)
+        self.assertNotIn("Skipped", proc.stdout)
+        self.assertIn("check_demo.py:2,5", proc.stdout)
+
+    def test_example_comments_are_not_headings(self):
+        (self.root / "README.md").write_text(
+            "## One\n````lean\n# A comment\n```\n#eval 98765\n````\n"
+            "## Two\n~~~sh\n# Other comment\nrun 98765\n~~~\n")
+        notes = [r for r in atlas.document(self.root, 98765)["records"] if r["kind"] == "Notes"]
+        self.assertEqual([(r["title"], r["line"], r["end"], r["hits"]) for r in notes],
+                         [("One", 1, 6, [5]), ("Two", 7, 11, [10])])
+
+    def test_unrepresentable_name_does_not_corrupt_records(self):
+        (self.root / "danger | delimiter.py").write_text("98765\n")
+        data = atlas.document(self.root, 98765)
+        self.assertEqual(data["skippedFiles"], ["danger | delimiter.py"])
+        self.assertTrue(any(r["path"] == "check_demo.py" for r in data["records"]))
+
     def test_git_status(self):
         (self.root / ".git").mkdir()
         with patch.object(subprocess, "check_output", side_effect=[

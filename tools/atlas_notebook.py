@@ -40,14 +40,38 @@ def numbers(text):
     return [int(n) for n in text.split(",")] if text else []
 
 
-def records(root, code):
+def note_sections(lines, code_rx):
+    """Keep hits in fenced examples with the enclosing Markdown section."""
+    title, first, hits, fence = "(opening)", 1, [], None
+    for n, text in enumerate(lines, 1):
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})", text)
+        if marker:
+            run = marker.group(1)
+            if fence is None:
+                fence = run
+            elif run.startswith(fence) and not text[marker.end():].strip():
+                fence = None
+        elif fence is None and re.match(r"^ {0,3}#{1,6}\s", text):
+            if hits:
+                yield title, first, n - 1, hits
+            title, first, hits = text.lstrip("# "), n, []
+        if code_rx.search(text):
+            hits.append(n)
+    if hits:
+        yield title, first, len(lines), hits
+
+
+def records(root, code, read):
     @lru_cache(maxsize=None)
     def source(path):
         p = root / path
         if (not path or Path(path).is_absolute()
                 or ".." in Path(path).parts or "\\" in path or not p.resolve().is_relative_to(root)):
             raise ValueError(f"Invalid source path {path!r}")
-        return p.read_text(encoding="utf-8").splitlines()
+        text = read(p)
+        if text is None:
+            raise ValueError(f"Index referenced an unavailable source: {path!r}")
+        return text.splitlines()
 
     result, runners, scripts = [], defaultdict(list), defaultdict(list)
 
@@ -64,7 +88,7 @@ def records(root, code):
     sections = {"CENSUS", "NOTES", "LEAN", "PYTHON", "MESSAGE_BOARD.md"}
     section = None
     code_rx = re.compile(rf"(?<!\d){code}(?!\d)")
-    rows = iter(atlas_index.generate(root, code))
+    rows = iter(atlas_index.generate(root, code, read=read))
     next(rows)  # explanatory header
     for row in rows:
         label, _, rest = row.partition(" | ")
@@ -78,16 +102,8 @@ def records(root, code):
         elif section == "NOTES":
             # The text format uses unescaped pipes in headings. Recover section
             # boundaries in selected documents directly, including repeated titles.
-            title, hits = "(opening)", []
-            for n, text in enumerate(source(label), 1):
-                if text.startswith("#"):
-                    if hits:
-                        add("Notes", label, title, Path(label).name, hits)
-                    title, hits = text.lstrip("# "), []
-                if code_rx.search(text):
-                    hits.append(n)
-            if hits:
-                add("Notes", label, title, Path(label).name, hits)
+            for title, first, last, hits in note_sections(source(label), code_rx):
+                add("Notes", label, title, Path(label).name, hits, first, last)
         elif section == "LEAN":
             if row.startswith("  imports "):
                 module["imports"] = row.split()[1:]
@@ -132,8 +148,7 @@ def records(root, code):
         audit = add("Audit", path, Path(path).name, detail, hits)
         for helper in helpers:
             dep = Path(path).with_name(helper + ".py")
-            if (root / dep).is_file():
-                source(str(dep))
+            if (root / dep).is_file() and read(root / dep):
                 audit["related"].append(str(dep))
     return result
 
@@ -144,9 +159,11 @@ def document(root, code, revision=None):
         raise ValueError("Expected a nonnegative scanner code and a numlogic tree")
     if revision is not None and not re.fullmatch(r"[0-9a-fA-F]{7,64}", revision):
         raise ValueError("Expected a hexadecimal revision")
-    rows = records(root, code)
+    skipped = set()
+    rows = records(root, code, atlas_index.source_reader(root, skipped))
     head, dirty = checkout(root) if revision is None else (revision, [])
-    return dict(schema=1, code=code, revision=head, dirty=dirty, records=rows)
+    return dict(schema=1, code=code, revision=head, dirty=dirty,
+                skippedFiles=sorted(skipped), records=rows)
 
 
 if __name__ == "__main__":

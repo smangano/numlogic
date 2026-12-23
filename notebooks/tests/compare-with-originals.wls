@@ -22,7 +22,10 @@ Get[FileNameJoin[{root, "notebooks", "CollatzBinary.wl"}]];
 
 tmp = CreateDirectory[];
 cellsOf[nb_String] := cellsOf[nb] = Module[{file = FileNameJoin[{tmp, nb}], run},
-   run = RunProcess[{"git", "-C", root, "show", base <> ":notebooks/" <> nb}];
+   (* RunProcess drops empty GIT_CONFIG_VALUE_n entries, leaving an invalid
+      count in some hosts. Ignore injected options only for this local read. *)
+   run = RunProcess[{"git", "-C", root, "show", base <> ":notebooks/" <> nb}, All,
+     ProcessEnvironment -> <|"GIT_CONFIG_COUNT" -> "0", "PATH" -> Environment["PATH"]|>];
    If[run["ExitCode"] =!= 0, Print["cannot read ", nb, " at ", base]; Exit[1]];
    Export[file, run["StandardOutput"], "Text", CharacterEncoding -> "ISO8859-1"];
    Cases[Get[file], Cell[BoxData[b_], style : "Input" | "Output", ___] :> {style, b}, Infinity]];
