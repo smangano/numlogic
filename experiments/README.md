@@ -4,6 +4,8 @@ A family certified by an affine identity applies to all lifts covered by that id
 
 ## Three-state integer recurrences
 
+Run `python3 -B experiments/SmallMachine13814Sync.py` to regenerate the [12–16-bit summary](../results/13814-synchronization.json). Add `--csv DIR` to export the seeds, individual block removals and pre-entry snapshots. The [experiment report](../notes/13814-synchronization.md) explains the separate waits and the test for a decrease across three extensions.
+
 Run `python3 -B experiments/SmallMachineRunScreen.py` to check the [joint run screen](../notes/small-machine-run-screen.md) on 15 representatives. It replays the finite orbit sample, verifies the repeated scan states behind the counterexamples and checks the four digit bounds for 315.
 
 Run `python3 -B experiments/SmallMachineArithmetic.py` to derive all 24 integer recurrences and one-step output tests and check the [catalogue](../results/small-machine-arithmetic.json). Use `--write` to regenerate it. See the [equations and derivation](../notes/small-machine-arithmetic.md) and [Wolfram Language interface](../notebooks/SmallMachineArithmetic.wl).
