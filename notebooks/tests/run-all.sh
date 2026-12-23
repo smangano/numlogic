@@ -1,11 +1,14 @@
 #!/bin/bash
-# Runs every check for the notebooks: package tests, the comparison with the
-# original notebooks, and the notebook build.  Run from the repository root.
+# Run from the repository root. Check the Atlas without overwriting its saved output.
 status=0
-for script in notebooks/tests/run-tests.wls notebooks/tests/compare-with-originals.wls notebooks/build-notebooks.wls; do
-  if [ -f "$script" ]; then
-    echo "=== $script"
-    wolframscript -file "$script" || status=1
-  fi
-done
+run_check() {
+  echo "=== $*"
+  "$@" || status=1
+}
+run_check python3 -B tools/test_atlas_notebook.py
+run_check wolframscript -file notebooks/build-atlas.wls check
+run_check wolframscript -file notebooks/tests/research-atlas.wls
+run_check wolframscript -file notebooks/tests/run-tests.wls
+run_check wolframscript -file notebooks/tests/compare-with-originals.wls
+run_check wolframscript -file notebooks/build-notebooks.wls
 exit $status

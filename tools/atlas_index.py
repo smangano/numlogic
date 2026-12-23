@@ -7,8 +7,31 @@ All links are relative to the supplied tree. Titles, imports and check names are
 best-effort navigation aids. A script mention is not a record of a successful run.
 """
 import argparse
+from functools import lru_cache
 import re
+import sys
 from pathlib import Path
+
+
+def source_reader(root, skipped):
+    """Use one snapshot per path and isolate failures to the affected file."""
+    base = root.resolve()
+
+    @lru_cache(maxsize=None)
+    def read(path):
+        name = path.relative_to(root).as_posix()
+        try:
+            # Never follow a link outside the checkout or read a pipe. The text
+            # index also cannot represent delimiters embedded in a file name.
+            if (path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(base)
+                    and not re.search(r"[\r\n|\\]|, ", name)):
+                return path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError, RuntimeError):  # Includes symlink loops on Python 3.9.
+            pass
+        skipped.add(name)
+        return None
+
+    return read
 
 
 def hits(lines, rx):
@@ -19,10 +42,12 @@ def refs(ns):
     return ",".join(map(str, ns))
 
 
-def census(root):
+def census(root, read):
     rows = {}
     for p in sorted((root / "lean").glob("*Census.lean")):
-        s = p.read_text()
+        s = read(p)
+        if not s:
+            continue
         match = re.search(r"remaining\.length = (\d+) ∧ remainingTargets\.length = (\d+)", s)
         if match:
             rows[p.stem] = (p, match.groups(), re.findall(r"^import (\w+)", s, re.M),
@@ -33,12 +58,12 @@ def census(root):
         yield f"{mark} {path.relative_to(root)}:{n} tables {tables}, reps {reps}"
 
 
-def notes(root, rx):
+def notes(root, rx, read):
     for pattern in ["README.md", "notes/*.md", "results/*.md", "lean/README.md"]:
         for p in sorted(root.glob(pattern)):
             groups = {}
             key = "(opening)"
-            for n, line in enumerate(p.read_text().splitlines(), 1):
+            for n, line in enumerate((read(p) or "").splitlines(), 1):
                 if line.startswith("#"):
                     key = line.lstrip("# ")[:85]
                 if rx.search(line):
@@ -48,9 +73,11 @@ def notes(root, rx):
                     f"{refs(ns)} {key}" for key, ns in groups.items())
 
 
-def modules(root, rx, scripts):
+def modules(root, rx, scripts, read):
     for p in sorted((root / "lean").glob("*.lean")):
-        s = p.read_text()
+        s = read(p)
+        if not s:
+            continue
         ns = hits(s.splitlines(), rx)
         if not ns and not rx.search(p.stem):
             continue
@@ -69,8 +96,8 @@ def modules(root, rx, scripts):
                 yield f"  see {path} ({', '.join(marks) or 'mention'})"
 
 
-def board(root, rx, script_names):
-    lines = (root / "MESSAGE_BOARD.md").read_text().splitlines()
+def board(root, rx, script_names, read):
+    lines = (read(root / "MESSAGE_BOARD.md") or "").splitlines()
     starts = [i for i, line in enumerate(lines) if line.startswith("## ")]
     # Include one-hop links where a group-level update refers to code that
     # lists the machine, even when the update doesn't repeat the machine ID.
@@ -91,22 +118,25 @@ def board(root, rx, script_names):
         yield f"L{i+1}-{j} {heading[3:]} | {where} | {title[:175]}"
 
 
-def generate(root, code):
+def generate(root, code, *, read=None):
+    if read is None:
+        read = source_reader(root, set())
     rx = re.compile(r"(?<!\d)" + re.escape(str(code)) + r"(?!\d)")
-    scripts = {p.relative_to(root): p.read_text() for p in sorted(root.rglob("*.py"))}
+    scripts = {p.relative_to(root): text for p in sorted(root.rglob("*.py"))
+               if (text := read(p))}
     related = {p: hits(s.splitlines(), rx) for p, s in scripts.items() if rx.search(s)}
     yield f"Source index for {code}. Check original lines. Matches can be incidental."
     yield "CENSUS | tip means not imported by another listed census"
-    yield from census(root)
+    yield from census(root, read)
     yield "NOTES | lines and section titles"
-    yield from notes(root, rx)
+    yield from notes(root, rx, read)
     yield "LEAN | mentions, theorem names, direct imports, possible audit scripts (text only)"
-    yield from modules(root, rx, scripts)
+    yield from modules(root, rx, scripts, read)
     yield "PYTHON | direct mentions"
     for p, ns in related.items():
         yield f"{p}:{refs(ns)}"
     yield "MESSAGE_BOARD.md | newest position first. 'via' is an indirect candidate only."
-    yield from board(root, rx, {p.name for p in related})
+    yield from board(root, rx, {p.name for p in related}, read)
 
 
 if __name__ == "__main__":
@@ -114,5 +144,8 @@ if __name__ == "__main__":
     parser.add_argument("tree", type=Path)
     parser.add_argument("code", type=int)
     args = parser.parse_args()
-    for row in generate(args.tree, args.code):
+    skipped = set()
+    for row in generate(args.tree, args.code, read=source_reader(args.tree, skipped)):
         print(row)
+    if skipped:
+        print(f"Skipped {len(skipped)} unreadable or unsupported files", file=sys.stderr)

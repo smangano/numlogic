@@ -20,6 +20,28 @@ Start with [CollatzBooleanGenerator.nb](CollatzBooleanGenerator.nb) for the orig
 
 A related script, [CollatzCircuitStatistics.wls](../experiments/CollatzCircuitStatistics.wls), compares literal counts and input-bit influence for the two shortcut signs. [Results and derivation](../notes/circuit-statistics.md) explain the Jacobsthal counts for flipping the units bit. The [literature review](../notes/statistical-literature.md) compares bit frequencies, reflected inputs and descent after the first block of ticks.
 
+## Research Atlas
+
+Open [ResearchAtlas.nb](ResearchAtlas.nb) **in a trusted checkout** and choose **Evaluation → Evaluate Notebook**. Enabling dynamic content can load [ResearchAtlas.wl](ResearchAtlas.wl) and start the local Python indexer before you evaluate the cells. The notebook works offline with Python 3.9 or later and its standard library. If the kernel cannot find Python, use `ResearchAtlas[1494, "PythonExecutable" -> "/path/to/python3"]`. The same option works with `AtlasIndex`.
+
+* **1494 Width audit** takes you to `copy_obstruction`. Click **Map** to see the module's direct imports and scripts that mention it. Open `audit_methods.py` and use **Helpers** to inspect the checks it delegates.
+* **13815 Search correction** finds the board entry explaining why two searches disagreed. Select **40374 Lock review** to see a direct reference. For 1494, select **Board → Via script**, type `No lock at any width` and press Return. Use **Scripts** to see how the same entry relates to 1494.
+* **13814 Termination** opens the proof module. Use **Declarations** to jump to a statement. Click **Family** for the original classification row or a sibling code to change representatives.
+
+The [adapter](../tools/atlas_notebook.py) calls the [pilot generator](../tools/atlas_index.py) on demand. It indexes the current checkout, including local edits. **Notes** puts sections with the most lines mentioning the machine first. **Refresh** clears the session cache after changes. GitHub links use the checked-out commit and are omitted for locally changed files and trees without Git metadata. **Copy reference** gives a local path and line. For your own queries use `AtlasMachines[]`, `index = AtlasIndex[1494];` and `AtlasSearch[index, "copy_obstruction", "Lean"]`.
+
+**Incomplete index** reports how many files the generator skipped and how many rows or links the browser could not display. Inspect `index["skippedFiles"]`, `index["skippedRows"]` and `index["skippedLinks"]` in the notebook. Unreadable files, symbolic links and files outside the checkout are skipped. A local filename containing spaces can produce a skipped row. Other results remain available.
+
+Status labels come from the [family guide](../notes/small-machine-families.md). Census counts come from the Lean files. Search covers indexed Markdown sections, whole board entries and indexed source files. Matching a number or a script name can give false positives. Read the original lines before drawing conclusions. The browser never runs the audits or certifies proofs. See the [pilot](../notes/atlas-1494/) and [replication](../notes/atlas-pair/) for what the index helped readers find.
+
+Run the checks from the repository root. The first command compares a fresh build with the saved notebook byte for byte without changing it. To regenerate the notebook, omit `check`. Keep both Atlas `.wls` scripts in ASCII using Wolfram escapes for other characters.
+
+```sh
+wolframscript -file notebooks/build-atlas.wls check
+python3 -B tools/test_atlas_notebook.py
+wolframscript -file notebooks/tests/research-atlas.wls
+```
+
 ## Building and checking
 
 The first six notebooks are generated. Their sources are the Markdown files in [src/](src/), one per notebook. [build-notebooks.wls](build-notebooks.wls) evaluates the examples and saves their output cells. Interactive controls run when you evaluate the notebook in Mathematica. Edit the source and rebuild. An edit made directly in a generated `.nb` is lost at the next build. No front end is needed for the build.
