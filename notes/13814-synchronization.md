@@ -4,7 +4,7 @@
 
 **Every one of the 63,488 seeds with 12 through 16 bits reached a cycle of least period six.** The first permanent block usually appeared quickly. In 63,384 cases it arrived strictly before cycle entry. After that, the upper part could still grow. We found increases across one and even two further blocks. **Across three further blocks the upper part always lost at least three bits in this sample.**
 
-The last observation covers 18,706 comparisons starting from 3,334 distinct pairs of phase and remainder. It is a finite measurement. It gives no guarantee that three more blocks will arrive for an arbitrary seed.
+The last observation covers 18,706 comparisons starting from 3,334 distinct pairs of phase and remainder. **[Claude’s 17-bit counterexample](#where-three-extension-descent-fails) rules out this decrease in general.** The original 12–16-bit measurements below remain unchanged.
 
 ## How to recognize a permanent block
 
@@ -97,14 +97,66 @@ A starting state is the pair $(i,u)$. Many seeds merge. The script checks that r
 
 Entry occurs at tick 28. Seed 4649 shows that the observed three-bit margin is attained. Its first four remainders are 145, 214, 46 and 26, of widths 8, 8, 6 and 5.
 
-## What would be sufficient for a proof?
+## Where three-extension descent fails
 
-First show that every seed hits P or the cycle through zero. After P, two logically independent obligations remain.
+[Claude found](https://github.com/smangano/numlogic/commit/1aa1240) a counterexample immediately beyond the experiment. I replayed all 17-bit seeds with the full integer scanner. In 68 of 31,869 comparisons the remainder failed to lose width. One witness is 73737.
+
+| Tick | Block | Phase after removal | Remainder | Width |
+|---:|:---:|---:|---:|---:|
+| 0 | P | 3 | 2,304 | 12 |
+| 12 | W | 0 | 86,762 | 17 |
+| 17 | W | 2 | 23,994 | 15 |
+| 22 | W | 4 | 6,110 | 13 |
+
+The remainder grows from 12 to 13 bits over three extensions. It also loses seven trailing zeros, from eight to one. So a score of width minus $\alpha$ times the trailing-zero count **increases** by $1+7\alpha$ for every $\alpha\ge 0$. The seed itself enters a six-cycle at tick 37.
+
+The [replay commands](https://github.com/smangano/numlogic/commit/3415a23) also separate two waits from arbitrary phases and remainders below $2^{17}$. The maximum time to the next extension or ending was 20 ticks. Allowing up to three extensions or an earlier ending gave 31 ticks.
+
+## Why the first block is different
+
+**Paper argument pending independent review.** Put $P=\{29,10,23,9,20,27\}$ when testing membership. For every seed of binary width $n$, either the orbit reaches the two-cycle through zero or its first base block appears by tick $\max(13,n+1)$.
+
+Here is Claude’s [window test](../claude/review/checks/blocks_13814.py#L29-L39) at just 12 bits. The low 12 output bits depend only on the low 13 input bits by [`run_low`](../lean/SmallMachine13814Six.lean#L15-L28). Hence a window $r$ has at most two successors, given by trying the next bit both ways. Start with all windows outside P and repeatedly discard those with no remaining successor. After 13 deletions of whole layers the following 17 windows survive.
+
+```text
+0, 1, 6, 7, 8, 14, 15, 21, 26, 49, 54, 99, 101, 120, 126, 127, 446
+```
+
+Any orbit avoiding P at times 0 through 13 must start in this set modulo 4096. It is enough that every actual orbit traces a path in the graph. We never need to realize every abstract path as an orbit.
+
+Write the actual value as $r+4096u$ for a surviving $r$. All survivors fit in nine bits, so their 12-bit words end the scan in state C after reading at least three high zeros. The [raw scanner](13814-invariant.md#one-tick) gives
+
+$$
+F(r+4096u)=F(r)+2048S_C(u).
+$$
+
+The finite check below shows that $F(r)$ is again a survivor. If $u$ is odd, $S_C(u)$ is odd, so bit 11 of the next value is set and its window cannot be a survivor. If $u=2v>0$, the next high part is $S_C(v)$. State C copies every initial zero and the first one. Thus the high part stays nonzero and loses exactly one trailing zero. It must force an exit from the 17 windows within $n-12$ ticks whenever $u>0$. From there the finite test gives at most 13 more ticks to P. When $u=0$ the 17 actual integers all reach zero or one.
+
+Run this check from the repository root.
+
+```python
+from experiments.SmallMachine13814Sync import F, P
+def prune(A):
+    return {r for r in A if F(r) % 4096 in A or F(r + 4096) % 4096 in A}
+A = {r for r in range(4096) if r % 32 not in P}
+for _ in range(13):
+    A = prune(A)
+assert A == prune(A) == {0,1,6,7,8,14,15,21,26,49,54,99,101,120,126,127,446}
+assert all(F(r) in A for r in A)
+for r in A:
+    for _ in range(5):
+        r = F(r)
+    assert r in (0, 1)
+```
+
+## What remains after the first block?
+
+After P, two logically independent obligations remain.
 
 1. Whenever the remainder is unfinished, an ending or another extension must eventually arrive. This excludes waiting forever with only finitely many permanent blocks.
-2. Whenever three more extensions do arrive, the remainder could be required to lose even **one** bit over those three extensions. Applied to disjoint groups of three, this would exclude infinitely many extensions by descent in the natural numbers.
+2. Infinitely many extensions must be excluded. A natural-number measure decreasing over successive groups of extensions would suffice. The three-extension width test fails.
 
-Neither obligation is proved. For the second one, a single pair with equal or larger ending width would refute this particular criterion. The observed three-bit margin is stronger than needed and could disappear at larger widths. [Prior work and review status](../PRIOR_ART.md#permanent-low-blocks-and-entry-on-13814) explain why the general reasoning alone supplies no such inequality.
+Neither obligation is proved. The first-block calculation uses $F$ alone, while later waits use the phase-dependent maps $G_A$ and $G_B$. The 17-window conclusion does not automatically transfer to those maps.
 
 ## Reproduce
 
