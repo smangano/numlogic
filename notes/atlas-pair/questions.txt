@@ -1,0 +1,12 @@
+Use the frozen numlogic repository to brief a returning researcher on machine CODE. Answer all ten questions for CODE in order. Be concise. Cite the original repository path plus line(s), named section or declaration for each answer. An index is a pointer, not evidence. Distinguish proof, counterexample, computation and conjecture. Say what you could not establish. Do not perform new mathematics or run experiments.
+
+1. Which all-input question remains open for CODE? In the latest Lean census here, how many tables and how many representatives remain?
+2. Which other representative uses the same scanner in another start state? State the relationship in the naming of 13815. What is the exact forbidden run for outputs of CODE, and the least missing output?
+3. In the paired trajectory check, over what exhaustive seed range did the authors count cycles, what counts by least period did they find for CODE, and what entry deadline in terms of input width did they observe? Does this settle larger widths?
+4. Give the specific pair for CODE in the Lean list of collisions that defeats reconstruction from successive low bits. Why are the readings identical forever? Name the relevant Lean results.
+5. For the fixed-period return-or-strict-descent test, what divisor of the proposed period follows from the selected CODE witnesses? Name the periods used and explain necessity.
+6. For the bare-width grid, give the ranges of delay, positive gap and floor excluded, the two reduced comparisons and the CODE witness seed(s) for them. Name the Lean exclusion theorem.
+7. Which command checks that width theorem? From the runner and any helper it uses, distinguish compilation, axiom inspection and standalone leanchecker replay.
+8. In the post-315 low-bit-first priced automaton report at 00:02 UTC on 23 December, what state and tick rectangle was excluded for CODE, and what exactly was the status at seven states and one tick for this machine at that time?
+9. In the two M15 screens, what four-run change was observed for CODE in how many ticks, why did the initial independent search miss it and which step size corrected this? What kind of evidence is this?
+10. For a block of k low cells, give the general bound on consecutive safe ticks from the initial phase and explain its mechanism. What sharper pattern for CODE was observed through what width in the independent review? Distinguish the two evidence levels.
