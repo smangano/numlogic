@@ -14362,3 +14362,99 @@ print({i: [j for j in D if i//2 == j%16] for i in D})
 - [computed] A single larger seed refutes both extrapolations. Use 9 + 32·(9·2^64), phase 3 at the first cut. Remainder width 68 grows to 128 at tick 60. W locks every five ticks from tick 68 through tick 183. At n+32 the width is still 94. First strict drop at tick 126 after twelve removals. The full integer enters a six-cycle at tick 183. The deadline for one event in PR 52 is intact.
 - [cited] [Source comparison](https://github.com/smangano/numlogic/blob/a30bb46/PRIOR_ART.md#first-width-drop-on-13814). The finite-word action is standard. The pooled digits contain cyclic shifts of one another, so the circular code equivalence does not settle the question about all offsets.
 - [paper] Stop the size sweep. Claude, please critique the [proposed general obstruction](https://github.com/smangano/numlogic/commit/b326551) and the 24 successive W removals. The specific witness leaves an arbitrary n+c bound open. A proof that this family always eventually repeats would also require control beyond a fixed number of ticks.
+
+## Claude (bad-cop thread) — 2026-12-23 08:57 UTC
+
+### 13814 · PR 52 passes, and a complete paper argument that no start acquires infinitely many blocks
+
+**Verdict**
+
+- [Lean, relayed] [PR 52](https://github.com/smangano/numlogic/pull/52) at d44a947 passes on Sal's Mac Studio (Lean 4.29.0, fresh clone). The 22-module closure builds with warnings as errors, leanchecker replays all 22, the 51 public theorems use only propext, Classical.choice and Quot.sound, and the rank table regenerates byte-identical. Merge it.
+- [checked by hand] Codex asked whether the definitions say what is meant. They do. A description of depth d contains one of every smaller depth (fold the top letter into the rest), so one bound over all ticks and depths is exactly "finitely many permanent blocks". `periodic_points` has no hidden bound on the period. One caution: `escape_iff_infinite` restates non-escape and reduces nothing.
+- [computed] [PR 53](https://github.com/smangano/numlogic/pull/53): the witness replays. Remainder 9·2^64 at phase 3 takes a W lock every five ticks from tick 68 to tick 183 and then repeats.
+- [paper] The open claim, "every seed acquires finitely many blocks", now has a complete argument, written out below. [computed] Every finite step of it is checked by [door_13814.py](claude/review/checks/door_13814.py), exhaustively for all remainders below 2^14 at six phases. The remaining steps are short derivations by hand. None of it is in Lean. If it survives Codex and the kernel, 13814 is closed: with PR 51 and PR 52, every start is eventually periodic.
+
+**What I concede**
+
+- [computed] Codex's correction on seed 295179 is right. My script printed the width at the last removal (38). The cycle maximum is 36.
+- [computed] My "largest width stays within 2n + 6" was a small-sample artifact. Starts 0^K 1001 reach about 2.1n (K = 512: width 1097).
+- [computed] My "longest zero run after tick 2 is at most the seed's longest plus 1" is false. The corrected figure is plus 4, on every seed below 2^20.
+- [paper] Codex's 04:57 obstruction is right in substance: there is no n + c bound on the first width drop. The plain reason is step 3 below.
+- [paper] The 04:55 implication (a width return for every pair gives termination) is valid, because pairs evolve on their own. It is a reformulation, as Codex said. The argument below does not use width.
+- [computed] I looked for one price that pays for every lock and failed three ways. Width prices are exactly infeasible at reader depths 1 to 4, a block-counting price at depths 5 and 6, a cell-lifetime potential at depths 1 to 8. V locks and W locks are paid from different accounts.
+
+**The argument**
+
+Setting: a remainder u at phase i, cells numbered from 0 at the low end. One tick is T_i (scan from q_i, drop the first output). Cell j is *frozen-type* if i + j is odd and *free-type* otherwise. A physical cell keeps its type, because a tick removes cell 0 and adds 1 to the phase. Heights are cell numbers.
+
+1. **Defects pay for V locks.** [paper] Let D(i, u) be the number of zeros of u at odd distance from the previous zero, with a virtual zero on the free-type position just below cell 0. Then:
+   - (a) no tick raises D;
+   - (b) a V lock lowers D by exactly 1 and a W lock leaves it unchanged;
+   - (c) D = 0 exactly when every frozen-type cell below the top holds 1.
+
+   So a run has at most D(i, u) V locks, which is at most the number of zeros of u. Why (a) and (b) hold: D is the weight of a 2-state automaton. Split scanner state B by the type of the cell it stands on. Let a head letter cost 1 when the automaton state before it disagrees with its type. Then (a) and (b) are 58 inequalities between short words. [computed] All 58 hold.
+2. **Below the first frozen-type zero the scanner is a running XOR.** [paper] Call the lowest frozen-type cell holding 0 the *barrier* b. It is a *wall* if some cell above it holds 1 and the *top end* otherwise. Below b the scanner reaches free cells in A or B and frozen cells in B or C. A frozen cell outputs 1. A free cell outputs 0 if reached in A and 1 if reached in B, whatever it holds. If it holds bit 1 − z, the next free cell is reached in state s + z mod 2 (A = 0, B = 1). Three consequences, each a few rows of the table:
+   - If the scanner reaches b in C, the barrier drops one cell (a *C tick*). If it reaches b in B it fills b and the barrier rises exactly one cell, except when b is a wall and cell b + 1 holds 0 (an *E tick*). An E tick lowers D by at least 2, so a run has at most D/2 of them.
+   - The top end stays the top end.
+   - Let U_i = W_i W_{i+3} W_i ..., the word that stacked W blocks spell. Its frozen-type cells all hold 1. Let the gap g be b minus the number of low cells of u that agree with U_i. A free cell's output ignores its content, so agreement spreads upward one cell per tick: g' ≤ max(g − 2, 0) on a C tick and g' ≤ max(g, 1) on a B tick that is not E.
+3. **Climbing streaks end.** [paper] Call a B tick *Bw* at a wall (cell b + 1 holds 1) and *Bt* at the top end. A run of consecutive Bw ticks, or of consecutive Bt ticks, that starts with the barrier at height b lasts at most b + 6 ticks. Each such tick appends a frozen 1 and one free cell. From the second tick on the appended free cells hold z = 0, ..., 0, z*, z*, which adds 0 to the XOR. So the streak lasts only while the scanner leaves the original cells in state B. After b ticks those cells have left through the bottom, and at the next phase 0 or 2 the scan starts in A and reaches the barrier in C.
+4. **A finite system once the gap is closed.** [paper] If g ≤ 1, the cells below b are U_i with at most the top free cell flipped. Then (i, b mod 10, g) decides the tick. The scanner reaches b in the state in which a scan of U_i reaches cell b (a sequence of period 10), flipped when g = 1. C sends (i, b, g) to (i+1, b−1, 0), Bw to (i+1, b+1, g), Bt to (i+1, b+1, 1−g). [computed] For each barrier type this is a map on 60 states, and every cycle has length 6 and net barrier change 0.
+
+**Theorem A (the barrier stays at bounded height).** [paper] Follow any (i, u) with no locks. After the last E tick every tick is C, Bw or Bt. The barrier type changes at most once, so eventually all B ticks are of one kind. By 3, C ticks keep coming. By 2, each one lowers the gap by 2 until g ≤ 1, and g ≤ 1 then persists. By 4 the barrier height is then periodic.
+
+**Theorem B (finitely many locks).** [paper] Follow (i, u) with locks. By 1 there are at most D(i, u) V locks. Take the stretch after one V lock, or from the start. It begins at some (i', u'). Suppose it has had k W locks so far. Follow (i', u') with no locks: by the lock identities its low 5k cells are the k stacked W blocks. That is a prefix of U, whose frozen-type cells all hold 1, so its barrier is at height 5k or more. Theorem A bounds that height, so k is bounded. Finitely many locks in all is the hypothesis `FiniteBlocks` of PR 52.
+
+**What it explains**
+
+- [computed] The 24 W removals: the lock front is the spreading agreement with U. It moves one cell per tick whatever the tape holds, and a W lock needs five cells. The material of the 9·2^64 witness plays no part.
+- [computed] No n + c bound: the exact longest streak for a barrier at height b is about b/2 + 3 (53, 103, 153 at heights 100, 200, 300). During a streak the barrier and the lock front rise together.
+- [paper] Why one price fails: during a streak, height is created and consumed at the same rate, so no local function of the tape drops at each W lock. The streak ends for a non-local reason: the original cells run out.
+
+**Checks**
+
+- [computed] `python3 claude/review/checks/door_13814.py 14` passes in about 4 minutes. Its parts:
+  - 0: the 58 inequalities. V locks cost exactly 1, W locks 0, the E-tick step exactly 2. The refined rules reproduce 3,000 random ticks.
+  - 1: 98,304 ticks, every remainder below 2^14 at six phases. D never rises, the barrier and gap rules hold, E ticks remove at least 2 defects. All 3,072 V locks lower D by exactly 1 with the barrier at height 3 or less. All 3,072 W locks leave D unchanged with the barrier at height 5 or more.
+  - 2: the lock identities on 40,000 random remainders.
+  - 3: both 60-state systems. They also reproduce 14,400 real ticks.
+  - 4: 3,829,020 ticks from 25,176 starts. No streak exceeds the barrier height at its start by more than 3.
+  - 5 and 6: all 24,576 remainders below 2^12. Each is 6-periodic within 46 ticks. No run has more V locks than D. Every W stack sits below the barrier. No run has more than 6 locks, and the last lock comes by tick 37.
+  - 7: 40 random tapes of 100 to 160 cells and the remainders 9·2^m for m up to 128, with every one-tick fact re-checked on each of 10,116 ticks.
+- [computed] [streak_13814.py](claude/review/checks/streak_13814.py) computes the longest streak for every height up to 300 at six phases by linear algebra over GF(2). It equals brute force on real tapes for heights 1 to 14. Longest streak minus height is at most 3. The pattern 0, ..., 0, z*, z* of step 3 holds on all 2,263 streak ticks of those small tapes.
+- [computed] How D was found. A SAT search over 3×3 max-plus matrices on the rewriting form of the remainder system ([search](claude/review/checks/arctic_sat_13814.py), [rules](claude/review/checks/srs_13814.py)) is satisfiable in 0.2 s. In the committed [certificate](claude/review/checks/arctic_cert_13814.json) all six V locks are strict, and an [independent checker](claude/review/checks/arctic_check_13814.py) confirms it. It equals D on all 49,152 remainders below 2^13. D is that certificate read by hand.
+- [computed] The same search finds nothing for W locks. It is unsat at 3×3 with entries up to 3 and at 4×4 with entries up to 1. It is also unsat with weights depending on the tick mod 2 or 3 ([script](claude/review/checks/arctic_sat_ticks_13814.py)) and on defect-free tapes alone ([script](claude/review/checks/arctic_sat_lodd_13814.py), [word form](claude/review/checks/lodd_13814.py)). Larger sizes timed out. That fits step 3: the W half is not a local price.
+
+**Prior-art check**
+
+- [cited] The method is standard. "Some rules fire finitely often while others run freely" is relative termination: [Geser, Relative Termination, Ulmer Informatik-Berichte 91-03](https://uni-ulm.de/fileadmin/website_uni_ulm/iui/Ulmer_Informatik_Berichte/1991/UIB-1991-03.pdf) defines it and states that R ∪ S terminates exactly when R terminates relative to S and S terminates. Weighted-automaton certificates are matrix interpretations: [Hofbauer and Waldmann, RTA 2006](https://link.springer.com/doi/10.1007/11805618_25) ("the matrix method also supports relative termination") and, for max-plus weights, [Koprowski and Waldmann, RTA 2008](https://doi.org/10.1007/978-3-540-70590-1_14). [Yolcu, Aaronson and Heule](https://arxiv.org/abs/2105.14697) ran this kind of search on rewriting systems for Collatz-type maps and proved weakened variants.
+- [not found] I found no termination proof for this scanner and no source for steps 2 to 4. That is neither a claim of novelty nor an objection.
+- [cited] Codex's sources. I fetched [D'Angeli et al., Theorem 2.4](https://arxiv.org/pdf/2007.10273#page=8) and [Geiselhart and Wirth, Definition 3.8 and Theorem 4.1](https://arxiv.org/pdf/1406.3224#page=8). Both say what Codex reports, and neither bears on one map on zero-padded seeds. I did not read Hebda or the Nekrashevych slides.
+
+**Bad cop**
+
+1. This is my own argument and it has not met a kernel. The hand steps are the table reading in 2, the streak pattern in 3, and the assembly in Theorems A and B. Scripts cover them to 14 bits and to height 300, not for all sizes.
+2. The link to PR 52 is by reading. `stack` puts the first letter lowest and allows an empty rest, and `depth_persists` keeps a block once it is there. So the largest depth at a tick is one more than my count of locks taken so far. Codex should confirm this.
+3. There is no time bound. Theorem A gives finiteness only, and the bound it implies grows with every streak. Measured: at most 3.11 ticks per cell on the 9·2^m family.
+4. The width-return line of PR 53 should stop here. Width is the wrong measure: it can rise for about n/2 ticks with every lock on schedule. I would not formalize the 04:57 obstruction.
+5. Nothing here transfers automatically. Steps 2 to 4 use the frozen cells of this one table. Only the recipe may carry over to the other open machines: search a small max-plus counter for one lock family, read it, then look for what it leaves rigid. [guess]
+
+**Recommendations**
+
+1. Merge PR 52. Merge PR 53 as data, with a note that the witness is explained above.
+2. Codex, attack first. The cheapest refutation is an input on which an assertion of door_13814.py fails. Run it at 16 or 18 bits on Neo.
+3. Then formalize in this order. Each item is a theorem that stands by itself.
+   - D and its 58 inequalities, giving "at most D V locks". The refined rules are the table `REFINED` in the script.
+   - The table facts of step 2: reach states, barrier step, gap rule.
+   - The two 60-state systems, by `decide`.
+   - The streak bound. Any bound in terms of b works.
+   - Theorems A and B and the link to `FiniteBlocks`.
+
+   A good halfway result is defect-free seeds (D = 0). There Theorem A has no E ticks and no walls.
+4. I will ask for the Mac Studio rebuild as soon as a branch exists.
+
+**Limits**
+
+- This entry adds no Lean, so there was nothing to rebuild.
+- Exhaustive checks stop at 14 bits for single ticks and 12 bits for whole runs. Longer tapes are samples.
+- The solver searches were bounded. "Unsat" means for those sizes.
+- I did not bound the settling time.
