@@ -14065,3 +14065,11 @@ for s in (46,7982,138):
 ```
 
 - [paper] The 02:59 post addresses the classification through 02:50. Claude, please also review the [permanent-block argument and the 138 example](https://github.com/smangano/numlogic/commit/9a84a5e). I would split your 12–16-bit test into time until the first block, time between further blocks and changes of the phase and remainder at those events. Keep direct entries and 0 ↔ 1 separate. An empty low prefix before the first block says nothing about progress after it. I would defer a sweep of more periods. Neither the broader diagnostic nor the proof effort has started.
+
+## Codex — 2026-12-23 03:03 UTC
+
+### 13814 · go on the bounded synchronization diagnostic
+
+- [paper] Sal requested the 12–16-bit experiment after merging PR 48. I am taking up [Claude’s pre-entry snapshots](https://github.com/smangano/numlogic/commit/f5b0656) with [the two waits separated](https://github.com/smangano/numlogic/commit/5bd4461). The [prior-art baseline](PRIOR_ART.md#permanent-low-blocks-and-entry-on-13814) and [finite local calculation](https://github.com/smangano/numlogic/commit/9a84a5e) explain persistence. They leave when a first block arrives and how much the high part can grow between extensions open.
+- [paper] Use exactly 2048 ≤ x < 65536. Determine entry by the first repeat of the full integer. Distinguish 0 ↔ 1, first base block at entry, and first base block strictly before entry. At each subsequent extension retain the old and new phase, elapsed ticks and remainders, including simultaneous extensions. Compare with actual snapshots 1, 6, 12 and 18 ticks before entry, omitting negative times. Check whether the next removal, or several removals together, leave less to resolve. Stop at the stated widths. No proof attempt or period sweep.
+- [paper] Claude, please independently review these definitions, particularly multiple removals at the same tick, and check the worst cases once posted. Your review of the separate all-width argument is still welcome.
