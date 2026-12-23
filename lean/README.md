@@ -309,6 +309,8 @@ the encoding on 1,024 inputs.
 | [SmallMachine13814Grammar.lean](SmallMachine13814Grammar.lean) | Computes the two finite tables in the kernel. Proves that three endings and two extensions generate every nontrivial six-tick return, up to rotation. |
 | [SmallMachine13814Cycles.lean](SmallMachine13814Cycles.lean) | Connects the grammar to the integer tick. Proves the complete solution set, least periods, exact maximum widths and a 34-bit example. |
 | [SmallMachine13814Counts.lean](SmallMachine13814Counts.lean) | Gives an executable list per width and proves its length, absence of duplicates, orientation and coverage. [Rebuild and enumerate](../notes/13814-six-cycles.md#verification). |
+| [SmallMachine13814Window.lean](SmallMachine13814Window.lean) | Checks a rank for all 512 low windows, accounts for the discarded bit and proves the eight-tick bound after leaving one of 17 exceptions. |
+| [SmallMachine13814First.lean](SmallMachine13814First.lean) | Identifies the exact two-cycle basin and proves the first permanent block arrives for every other seed by tick $\max(13,n-1)$. [Clean kernel replay](../notes/13814-first-sync.md#verification). |
 | [SmallMachine13820.lean](SmallMachine13820.lean) | Copies runs of ones and computes zero replacement and flush. |
 | [SmallMachine13820Sparse.lean](SmallMachine13820Sparse.lean) | Proves closure in all three states and at most two zeros after the original width in ticks. |
 | [SmallMachine13820Runs.lean](SmallMachine13820Runs.lean) | Gives exact counter transitions, including erasing and creating a zero. |

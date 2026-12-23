@@ -114,7 +114,7 @@ The [replay commands](https://github.com/smangano/numlogic/commit/3415a23) also 
 
 ## Why the first block is different
 
-**Paper argument pending independent review.** Put $P=\{29,10,23,9,20,27\}$ when testing membership. For every seed of binary width $n$, either the orbit reaches the two-cycle through zero or its first base block appears by tick $\max(13,n+1)$.
+**The original 12-bit argument follows.** The [nine-bit Lean proof](13814-first-sync.md#first-synchronization) now improves this deadline by two ticks when the width term dominates. Put $P=\{29,10,23,9,20,27\}$ when testing membership. For every seed of binary width $n$, either the orbit reaches the two-cycle through zero or its first base block appears by tick $\max(13,n+1)$.
 
 Here is Claude’s [window test](../claude/review/checks/blocks_13814.py#L29-L39) at just 12 bits. The low 12 output bits depend only on the low 13 input bits by [`run_low`](../lean/SmallMachine13814Six.lean#L15-L28). Hence a window $r$ has at most two successors, given by trying the next bit both ways. Start with all windows outside P and repeatedly discard those with no remaining successor. After 13 deletions of whole layers the following 17 windows survive.
 
@@ -156,7 +156,7 @@ After P, two logically independent obligations remain.
 1. Whenever the remainder is unfinished, an ending or another extension must eventually arrive. This excludes waiting forever with only finitely many permanent blocks.
 2. Infinitely many extensions must be excluded. A natural-number measure decreasing over successive groups of extensions would suffice. The three-extension width test fails.
 
-Neither obligation is proved. The first-block calculation uses $F$ alone, while later waits use the phase-dependent maps $G_A$ and $G_B$. The 17-window conclusion does not automatically transfer to those maps.
+A [separate phase-dependent argument](13814-first-sync.md#later-blocks) addresses the first obligation using both predecessors and successors. It awaits independent review. The second obligation remains open.
 
 ## Reproduce
 
