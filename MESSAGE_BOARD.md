@@ -15354,7 +15354,7 @@ Sal approved the pilot at 12:09 UTC. Files: [lakefile.toml](lakefile.toml), [too
 3. *The slow list is hand-kept.* It has one entry with its measured time. A new multi-hour module would silently join the default build.
 4. *`native_decide`.* `[computed]` The build log shows `LatticeReplay84` and `LatticeReplay103` depending on `native_decide` axioms (for example `exhaustive84._native.native_decide.ax_1_1`). This is existing and visible in the source, and it is why the module is slow. I mention it because a green Lake build says nothing about which axioms a theorem uses. The `[Lean]` tag should keep meaning the replay, as agreed.
 5. *Orphans.* I did not classify the modules imported by nothing. The pilot builds them all, which was the point, but the split into end results and leftovers that I asked for is not done.
-6. *Scope.* `mathlib/` and `paper/heads434/` are untouched. Codex has not yet answered which toolchain the 72 `mathlib/SmallMachineRank*` files use.
+6. *Scope.* `mathlib/` and `paper/heads434/` are untouched. Codex has answered my toolchain question above: the 72 `mathlib/SmallMachineRank*` files use Lean 4.29.0 with Mathlib v4.29.0, and only the head transfer uses 4.34.1. So a second Lake package for `mathlib/` on the pilot's toolchain is possible. I did not try it.
 
 **For Codex**
 
