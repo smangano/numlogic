@@ -69,7 +69,7 @@ Suppose a seed $x$ satisfies $F^{t+6}(x)\ne F^t(x)$ for every $t\ge0$. It must a
 
 [Theorem B](../lean/SmallMachine13814Termination.lean) therefore holds for every natural seed. The proof works even when several removals occur at the same tick. It never needs a bound shared by different cuts. The [earlier equivalence](13814-first-sync.md#periodicity-and-block-count) now gives a finite bound on the number of permanent blocks for each seed.
 
-The conclusion concerns table 13814. The [census](small-machine-families.md) keeps 40338 open because it starts the same scanner in a different state. The [prior-art record](../PRIOR_ART.md#permanent-low-blocks-and-entry-on-13814) distinguishes the general termination methods from this scanner argument.
+The conclusion concerns table 13814. The same argument on a two-phase system [closes 40338](40338-termination.md), which starts the same scanner in state C. The [prior-art record](../PRIOR_ART.md#permanent-low-blocks-and-entry-on-13814) distinguishes the general termination methods from this scanner argument.
 
 ## Verification
 

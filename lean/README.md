@@ -328,6 +328,13 @@ the encoding on 1,024 inputs.
 | [SmallMachine13814Bound.lean](SmallMachine13814Bound.lean) | Proves eventual six-tick repetition and boundedness of the barrier at a fixed cut. |
 | [SmallMachine13814Termination.lean](SmallMachine13814Termination.lean) | Uses a cut of minimum defect to prove eventual repetition for every natural seed and least period six outside the two-cycle basin. [Proof and clean replay](../notes/13814-termination.md). |
 | [SmallMachine13814Census.lean](SmallMachine13814Census.lean) | Removes only 13814 from the previous census, leaving 13 tables represented by 11 machines. |
+| [SmallMachine40338Phase.lean](SmallMachine40338Phase.lean) | Identifies 40338 with the 13814 scanner started in C. Proves $G(2y)=2G(y)+(y \bmod 2)$ and $G(2y+1)=2F(y)$, the two-phase system on residues 1 and 2 modulo 4, its base and block identities, the two-tick return maps and entry for every seed except 0 and 3. |
+| [SmallMachine40338Wait.lean](SmallMachine40338Wait.lean) | Checks 128 window labels and proves that an extension or exact ending occurs within $n+13$ ticks from a remainder of width $n$. |
+| [SmallMachine40338Prefix.lean](SmallMachine40338Prefix.lean) | Proves persistence of each word of three-bit blocks and that a seed with no four-tick return reaches every depth. |
+| [SmallMachine40338Barrier.lean](SmallMachine40338Barrier.lean), [Motion](SmallMachine40338Motion.lean), [Defect](SmallMachine40338Defect.lean), [Gap](SmallMachine40338Gap.lean), [Streak](SmallMachine40338Streak.lean), [Drift](SmallMachine40338Drift.lean), [Bound](SmallMachine40338Bound.lean) | The seven 13814 modules of the same names with two phases, three-bit blocks, a six-cell reference word and a 24-state walk compared at ticks 8 and 4. |
+| [SmallMachine40338Termination.lean](SmallMachine40338Termination.lean) | Proves that the tail of every orbit of 40338 repeats every four ticks. [Proof and replay](../notes/40338-termination.md). |
+| [SmallMachine40338Classification.lean](SmallMachine40338Classification.lean) | Excludes two-tick returns and proves least period four for every seed except 0 and 3. |
+| [SmallMachine40338Census.lean](SmallMachine40338Census.lean) | Removes 40338 from the census, leaving 12 tables represented by 10 machines. |
 | [SmallMachine13820.lean](SmallMachine13820.lean) | Copies runs of ones and computes zero replacement and flush. |
 | [SmallMachine13820Sparse.lean](SmallMachine13820Sparse.lean) | Proves closure in all three states and at most two zeros after the original width in ticks. |
 | [SmallMachine13820Runs.lean](SmallMachine13820Runs.lean) | Gives exact counter transitions, including erasing and creating a zero. |
