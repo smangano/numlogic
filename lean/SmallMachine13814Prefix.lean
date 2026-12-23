@@ -82,7 +82,7 @@ theorem extension_iff (p : Pair) : Extension p ↔ ∃ a r, p = lower a r := by
     · exact .inl red
     · exact .inr red
 
-private theorem lower_step (a : Letter) (p : Pair) :
+theorem lower_step (a : Letter) (p : Pair) :
     step (lower a p) = lower a (step p) := by
   have plus : ∀ i j : Phase, i-j+1 = i+1-j := by decide
   have cancel : ∀ i j : Phase, i-j+j = i := by decide

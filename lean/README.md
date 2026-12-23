@@ -319,6 +319,15 @@ the encoding on 1,024 inputs.
 | [SmallMachine13814Wait.lean](SmallMachine13814Wait.lean) | Proves that the first extension or ending occurs within $n+32$ ticks from a remainder of width $n$. |
 | [SmallMachine13814Prefix.lean](SmallMachine13814Prefix.lean) | Proves uniqueness at a fixed depth, persistence of each ordered block sequence and a lower bound on the integer carrying it. |
 | [SmallMachine13814Periodicity.lean](SmallMachine13814Periodicity.lean) | Equates eventual periodicity with bounded block count, proves escape for unbounded depth and rules out all other cycles. [Kernel replay](../notes/13814-first-sync.md#verification). |
+| [SmallMachine13814Barrier.lean](SmallMachine13814Barrier.lean) | Defines the first frozen zero, proves the wire equations and restricts the scanner states below it. |
+| [SmallMachine13814Motion.lean](SmallMachine13814Motion.lean) | Proves the barrier moves one place outside exceptional jumps and gains at least five places per restored W. |
+| [SmallMachine13814Defect.lean](SmallMachine13814Defect.lean) | Proves that ticks never raise the defect count, V removals lower it by one, W removals preserve it and exceptional jumps cost at least two. |
+| [SmallMachine13814Streak.lean](SmallMachine13814Streak.lean) | Tracks the surviving free cells and rules out $b+6$ consecutive climbs of one kind from height $b$. |
+| [SmallMachine13814Gap.lean](SmallMachine13814Gap.lean) | Compares the remainder with the repeating W pattern and derives the exact update once the gap is at most one. |
+| [SmallMachine13814Drift.lean](SmallMachine13814Drift.lean) | Checks 120 states for equal signed heights at ticks 9 and 15 and lifts the result to arbitrary heights. |
+| [SmallMachine13814Bound.lean](SmallMachine13814Bound.lean) | Proves eventual six-tick repetition and boundedness of the barrier at a fixed cut. |
+| [SmallMachine13814Termination.lean](SmallMachine13814Termination.lean) | Uses a cut of minimum defect to prove eventual repetition for every natural seed and least period six outside the two-cycle basin. [Proof and clean replay](../notes/13814-termination.md). |
+| [SmallMachine13814Census.lean](SmallMachine13814Census.lean) | Removes only 13814 from the previous census, leaving 13 tables represented by 11 machines. |
 | [SmallMachine13820.lean](SmallMachine13820.lean) | Copies runs of ones and computes zero replacement and flush. |
 | [SmallMachine13820Sparse.lean](SmallMachine13820Sparse.lean) | Proves closure in all three states and at most two zeros after the original width in ticks. |
 | [SmallMachine13820Runs.lean](SmallMachine13820Runs.lean) | Gives exact counter transitions, including erasing and creating a zero. |
@@ -338,7 +347,7 @@ the encoding on 1,024 inputs.
 | [SmallMachine40554Entry.lean](SmallMachine40554Entry.lean) | Every orbit reaches zero or a single zero between an even low run of ones and an odd high run. |
 | [SmallMachine40554Return.lean](SmallMachine40554Return.lean) | Proves a return in one to seven ticks preserving the corrected number of ones. |
 | [SmallMachine40554Cycles.lean](SmallMachine40554Cycles.lean) | Deduces eventual repetition from arbitrarily late visits to a bounded set. |
-| [SmallMachineReturnCensus.lean](SmallMachineReturnCensus.lean) | Combines the 315 price and cycle list, transfers repetition to 28706 and incorporates 40554. Checks the 14 remaining tables and 12 representatives. |
+| [SmallMachineReturnCensus.lean](SmallMachineReturnCensus.lean) | Combines the 315 price and cycle list, transfers repetition to 28706 and incorporates 40554. Checks the earlier census of 14 tables and 12 representatives. |
 | [SmallMachine17169Cert.lean](SmallMachine17169Cert.lean) | Checks the 239-state credit certificate and proves eventual repetition. |
 | [SmallMachine17169Arithmetic.lean](SmallMachine17169Arithmetic.lean) | Derives the scalar recurrence and proves that it uniquely defines machine 17169. |
 | [SmallMachine17169.lean](SmallMachine17169.lean) | Proves the exact weighted classification, orbit bound, arithmetic repetition theorem and transfer to 5022 and 28935. |
@@ -394,6 +403,13 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachine14247Deadline SmallMachine14247Boundary SmallMachine14247Suffix SmallMachine14247Combined \
     SmallMachine14247Images SmallMachine14247Finite \
     SmallMachine40554 SmallMachine40554Entry SmallMachine40554Return SmallMachine40554Cycles SmallMachineReturnCensus \
+    SmallMachine13814Image SmallMachine13814Invariant SmallMachine13814Block SmallMachine13814Obstruction SmallMachine13814Six \
+    SmallMachine13814Columns SmallMachine13814Grammar SmallMachine13814Cycles SmallMachine13814Counts \
+    SmallMachine13814Window SmallMachine13814First SmallMachine13814Phase SmallMachine13814Digits \
+    SmallMachine13814Ranks SmallMachine13814Pruning SmallMachine13814Exit SmallMachine13814Wait \
+    SmallMachine13814Prefix SmallMachine13814Periodicity SmallMachine13814Barrier SmallMachine13814Motion \
+    SmallMachine13814Defect SmallMachine13814Streak SmallMachine13814Gap SmallMachine13814Drift \
+    SmallMachine13814Bound SmallMachine13814Termination SmallMachine13814Census \
     SmallMachineParents SmallMachineCopyRaw SmallMachineToy SmallMachineToyMinimal \
     SmallMachineFive SmallMachineFiveArithmetic SmallMachineSwitch \
     SmallMachineColumns SmallMachineDecision SmallMachineLift SmallMachineLiftWidth \

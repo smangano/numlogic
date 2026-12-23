@@ -4,6 +4,8 @@ A family certified by an affine identity applies to all lifts covered by that id
 
 ## Three-state integer recurrences
 
+Run `python3 -B experiments/SmallMachine13814Certificate.py` for the [matrix-to-counter calculation on 13814](../notes/13814-discovery.md). It replays the certificate and the example starting at 159485 and checks 49,152 phase and remainder pairs. Pass `--candidate FILE` to check the rewrite inequalities for another solver output in JSON.
+
 Run `python3 -B experiments/SmallMachine13814Windows.py` to check the first-block rank and witnesses, replay the calculation for [later blocks](../notes/13814-first-sync.md#later-blocks) and compare all 24,576 phase labels to the Lean file. Add `--write-ranks` to regenerate [the label table](../lean/SmallMachine13814Ranks.lean). The kernel checks each transition independently of the generator.
 
 Run `python3 -B experiments/SmallMachine13814Sync.py` to regenerate the [12–16-bit summary](../results/13814-synchronization.json). Add `--csv DIR` to export the seeds, individual block removals and pre-entry snapshots. The [experiment report](../notes/13814-synchronization.md) explains the separate waits and the test for a decrease across three extensions.
