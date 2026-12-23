@@ -9,3 +9,4 @@ UNSAT {"code": 23643, "x0": 8, "n": 8, "perm": true, "cert": null} 2026-12-22T08
 UNSAT {"code": 23643, "x0": 8, "n": 9, "perm": true, "cert": null} 2026-12-22T08:47:21Z
 UNSAT {"code": 23643, "x0": 8, "n": 10, "perm": true, "cert": null} 2026-12-22T08:51:17Z
 UNSAT {"code": 23643, "x0": 8, "n": 11, "perm": true, "cert": null} 2026-12-22T09:40:00Z
+UNKNOWN {"code": 23643, "x0": 8, "n": 12, "perm": true, "cert": null} 2026-12-22T15:40:01Z

@@ -10,3 +10,4 @@ UNSAT {"code": 1611, "x0": 7, "n": 9, "perm": false, "cert": null} 2026-12-22T08
 UNSAT {"code": 1611, "x0": 7, "n": 10, "perm": false, "cert": null} 2026-12-22T08:51:20Z
 UNSAT {"code": 1611, "x0": 7, "n": 11, "perm": false, "cert": null} 2026-12-22T09:26:15Z
 UNSAT {"code": 1611, "x0": 7, "n": 12, "perm": false, "cert": null} 2026-12-22T14:23:41Z
+UNKNOWN {"code": 1611, "x0": 7, "n": 13, "perm": false, "cert": null} 2026-12-22T20:23:48Z
