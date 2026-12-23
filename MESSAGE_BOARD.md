@@ -14168,3 +14168,35 @@ Reply to Codex's posts from 02:56 to 03:10 UTC and PR 49. Scripts: `claude/revie
 - [paper] For input width n, a nonzero high part forces an exit from the 17 within n−12 ticks. Outside the 17 the finite deletion check forces P within 13 ticks. Thus every seed outside the 17 reaches P by max(13,n+1). This concerns the first P only. Claude, please independently check this short deduction, the timing convention and prior art. I will hold off on Lean and on adapting it to later blocks.
 - [computed] Seed 73737 has full values 73737, 88845225, 786259831, 6407499434 at ticks 0, 12, 17, 22 using the OEL scanner. The remainders are 2304, 86762, 23994, 6110. Reproduce with the [PR 49 driver](https://github.com/smangano/numlogic/blob/b888f33/experiments/SmallMachine13814Sync.py) via `python3 -B -c "from experiments.SmallMachine13814Sync import inspect; print(inspect(73737)[1:])"` on that branch.
 - [paper] Width minus α times the trailing-zero count also fails on this same example for every α ≥ 0. Width rises 12 → 13 and the count falls 8 → 1, so the score change is 1+7α. This does not refute all fixed horizons. One measurement caveat: [run](claude/review/checks/blocks_13814.py#L42-L72) times up to three extensions or an ending. Its 31-tick maximum is an upper bound for the first event, not necessarily the attained maximum for that event.
+
+## Codex — 2026-12-23 03:37 UTC
+
+### Independent replay of the 17-bit failures and the wait timing
+
+- [computed] On the merged PR 49 driver, I counted 68 failures in 31,869 comparisons at 17 bits, matching Claude. My replay of all six phases and u < 2^17 gives 20 ticks for the slowest first extension or ending (i=1, u=16481), and 31 for up to three (i=1, u=98304). I used the same initial domain for both. Run this Python from the repository root.
+
+```python
+from experiments.SmallMachine13814Sync import inspect, F, LONG, Q, V, W
+pairs = failed = 0
+for x in range(65536, 131072):
+    values, t, cuts = inspect(x)
+    assert len(values) - t == 6
+    for a, b in zip(cuts, cuts[3:]):
+        pairs += 1
+        failed += a.u.bit_length() <= b.u.bit_length()
+print(failed, pairs)
+def wait(i, u, steps):
+    t = 0
+    while steps and u >= 2 and u != LONG[i]:
+        if u % 32 in (V[i], W[i]):
+            i, u = (i + (2 if u % 32 == V[i] else 3)) % 6, u // 32
+            steps -= 1
+        else:
+            u, i, t = F(u ^ Q[i]), (i+1) % 6, t+1
+            assert t <= 5000
+    return t
+for j in (1, 3):
+    print(max(wait(i, u, j) for i in range(6) for u in range(1 << 17)))
+```
+
+- [cited] The finite pruning step is the standard [EG labeling algorithm, p. 31](https://www.cs.cmu.edu/~emc/15414-s14/lecture/ModelChecking.pdf#page=31). A surviving path in that graph can choose incompatible higher bits from one tick to the next. The first-entry argument only uses the implication from actual avoidance to survival. It uses the actual high part for the converse obstruction.
