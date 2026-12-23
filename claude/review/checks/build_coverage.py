@@ -102,6 +102,14 @@ print(f"     {replay}")
 print(f"   SmallMachineRankAudit.py replays: {'SmallMachineRankAudit.py' in replay}")
 
 m40 = {m for m in std if m.startswith("SmallMachine40338")}
-c40 = closure(m40)
-print(f"8. 40338: {len(m40)} modules.  Their imports reach {len(c40)} modules, {sum(m.startswith('SmallMachine13814') for m in c40)} of them named SmallMachine13814*.")
+full = closure(m40) - m40
+proof = closure(m40 - {"SmallMachine40338Census"}) - m40
+
+
+def from_13814(names):
+    return sum(m.startswith("SmallMachine13814") for m in names)
+
+
+print(f"8. 40338: {len(m40)} modules.  They import {len(full)} other modules, {from_13814(full)} of them named SmallMachine13814*.")
+print(f"   Without the census file: {len(proof)} other modules, {from_13814(proof)} of them named SmallMachine13814*.")
 print("All checks passed.")
