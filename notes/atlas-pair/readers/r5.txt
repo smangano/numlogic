@@ -1,0 +1,19 @@
+1. Does every nonnegative seed eventually repeat under 13815, or is there a nonrepeating orbit? This remains open. After 40338 the Lean census leaves 12 tables and 10 representatives. See lean/SmallMachineBound.lean:13–14, notes/small-machine-families.md:100 and lean/SmallMachine40338Census.lean:13–24.
+
+2. 40374 starts the same scanner in C instead of A. Its states 0, 1, 2 correspond to C, A, B in 13815. Reading ordinary binary high to low, outputs forbid a maximal run of exactly two ones followed by zero. The least missing output is 6 (110₂). See claude/review/checks/pair_13815_40374.py:7–8,72–77 and notes/small-machine-arithmetic.md:134–138,149–158.
+
+3. Exhausting 0 ≤ x < 2^17 reached seven cycles, one each of least periods 2 and 13 and five of period 15. Through width 17, width-n seeds entered by tick n+3. The 1,573 larger samples through width 160 met n+1, leaving the general bound unproved. See MESSAGE_BOARD.md:15006–15010 and claude/review/checks/pair_13815_40374.py:42–58,95–125.
+
+4. The counterexample is 2 and 12. Both start even and have identical full values after one tick, so every subsequent reading agrees by determinism. See lean/SmallMachineFamilies.lean:95–124, collisions, partition and lost.
+
+5. Necessarily 390 divides p. Seeds 0, 15 and 2046 have checked least periods 2, 13 and 15 respectively. If any period fails to divide p, return fails at every cycle point regardless of delay, forcing impossible strict descent around that cycle. Their LCM is necessary and supplies no rank. See notes/open-machine-comparison.md:25–44,49–58.
+
+6. Delay 0–3, gap 1–4 and floor 0–6 are excluded. The grid reduces to either width at tick 6 or width at tick 7 being ≤ max(width at tick 3, 6) uniformly over seeds. Seed 48 violates both. See lean/SmallMachineWidthAudit.lean:13–17,65–67,80–103, grid_iff, checked and SmallMachineWidthAudit.outside.
+
+7. Run python3 -B claude/machines/audit_methods.py from the repository root. It builds temporary .olean files with lean -o, uses lean --stdin for #print axioms (allowing only propext, Quot.sound and Classical.choice) and evaluations, and checks examples. This runner performs no standalone leanchecker replay. See claude/machines/audit_methods.py:1–3,17,32–36,73,128–132 and claude/machines/audit_families.py:38–45,60–80.
+
+8. At 00:02 UTC on 23 December, exhaustive low-bit-first searches excluded ≤6 states at every gap of 1–6 ticks. Seven states at one tick had already completed negatively for 13815 across 256,182,290 shapes. Longer seven-state gaps were unresolved there. See MESSAGE_BOARD.md:13580–13590.
+
+9. Low first, 0^a 1^b 0^c 1^d changed lengths by (−4,+4,−4,+4) in four ticks. Increments of six crossed residue classes modulo four. --step=12 preserved them and recovered related rules. Seeds below 2^16 missed the four-run form, confirmed separately on 36 constructed inputs. This is sample evidence. See MESSAGE_BOARD.md:13564–13565,13681–13687.
+
+10. From initial phase A, at most k consecutive ticks are safe for k low cells. Safety requires constant output B at the cell above. Only B enters B on 1, so tracing back through the top ones forces at least one more top one each safe tick. All ones cannot be safe from A. This is a reviewed paper argument. Exhaustive maxima equaled ⌈k/3⌉ for k=1–16 only by computation. Generalizing that sharper pattern remains conjectural. See MESSAGE_BOARD.md:14965–14975,14979–14992 and claude/review/checks/pair_13815_40374.py:15–17.

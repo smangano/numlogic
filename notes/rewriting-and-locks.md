@@ -22,7 +22,7 @@ Tags: [computed] re-run for this note (Python 3.13.18, python-sat 1.9.dev27, z3 
 5. **Check the certificate with independent code** and on real orbits.
 6. **Read the certificate as a weighted graph** and name what it counts. On 13814 it is the *defect count* D, and it pays for the V locks.
 7. **Ask the same question for what is left.** On 13814 the W locks get no certificate at any size or variant tried. A sweep that comes back empty is the signal to stop searching.
-8. **Look at the tapes on which the counter can no longer fall.** On 13814 every second cell holds 1.
+8. **Look at tapes with zero defects.** On 13814 every second cell holds 1.
 9. **Experiment on those tapes.** Find the repeating pattern that stacked locks spell, how fast it spreads, and the finite system that remains when it has spread.
 10. **Carry the experiments to all tapes.** On 13814 the lowest zero on a "frozen" cell, the *barrier*, takes the role of the top of the tape.
 11. **Write the argument and check every finite step exhaustively** on all small inputs.
@@ -138,7 +138,7 @@ The conditions:
 
 Facts about the successful search, all [computed] today:
 
-- Three is the least dimension. 2×2 is unsat with entries up to 1 and up to 3.
+- Three is the smallest dimension that worked in the tested range. The 2×2 searches were unsatisfiable with entries capped at 1 and at 3. This leaves larger weights open.
 - The instance is small: 7,330 variables and 15,700 clauses at 3×3 with entries up to 1.
 - Asking for the V rules only (W unconstrained) is also sat. No model of this size can make a W rule strict, because such a model would answer the W-only question, which is unsat.
 - Models differ from run to run and from solver to solver. Every model I examined makes all six V rules strict, including ones whose solver output lists a single strict rule. The output lists the switches the solver happened to set, so use the checker of step 5 to see which rules are strict.
@@ -203,14 +203,14 @@ That sentence is the bridge to step 8.
 
 **Codex's derivation.** Codex's note groups the bits into words 0^k 1 and proves R_0 ⊗ M_0^k ⊗ M_1 = (k − 1) + R_0 and R_1 ⊗ M_0^k ⊗ M_1 = k + R_0 for k ≥ 1, with R_0 = (0, 0, −∞) and R_1 = (0, −∞, 0). [checked by hand] Both identities and the induction are correct. It is a second proof of Φ = D. It is not the route the files point to, and the graph argument is shorter.
 
-**The reading does not depend on a lucky model.** [computed] Four models from different solvers and options (the archived one, two from the SAT encoder and one with the padding rules) have one to four weighted digit edges and look different as graphs. On all 49,152 configurations below 2^13 each of them equals D plus a constant: 0, 1, 2 and 1. So when a model is hard to read, get another one, or guess the counter from the cleanest loop of positive weight and compare it with Φ on all short words. On 40338 the difference is 0 or 1 (below).
+**Four models agree up to an offset on the test set.** [computed] Four models from different solvers and options (the archived one, two from the SAT encoder and one with the padding rules) have one to four weighted digit edges and look different as graphs. On all 49,152 configurations below 2^13 each of them equals D plus a constant: 0, 1, 2 and 1. So when a model is hard to read, get another one, or guess the counter from the cleanest loop of positive weight and compare it with Φ on all short words. On 40338 the difference is 0 or 1 (below).
 
 ## Step 7. What the counter does not pay for
 
 [files] 07:22 to 07:49 UTC, rows 3 to 6 of the table in step 4.
 
 - A W lock costs exactly 0 in the certificate: [computed] the five cells of W_i take the memory from the start state of phase i to that of phase i + 3 with no charge, at all six phases.
-- No max-plus interpretation of the sizes tried makes any W rule strict, with the V rules removed, with weights that vary with the tick count, or on the defect-free system.
+- None of the completed searches made a W rule strict, including the searches with V rules removed, tick-dependent weights or only defect-free words. The timeouts leave those cases undecided.
 
 [files] At 07:50 I turned to the tapes. One more search followed on the defect-free form of step 8, also unsat, and the solver was not used again. [inferred] The reason the search fails became clear only in step 10: a W lock is paid for by the height of the barrier on a *fixed* copy of the remainder, and that height is bounded for a non-local reason.
 
@@ -228,7 +228,7 @@ t=  78 W phase 3 width  117  101110111010101111111010111111101011101110101011111
   ... 24 W locks, one every five ticks, the last at t = 183
 ```
 
-In every line every second cell holds 1: cells 0, 2, 4, … at these odd phases. Those are the frozen-type cells. [computed] This remainder starts with D = 65 and takes no V lock. Ticks alone bring D down: 32 E ticks (step 10) remove two defects each and one climb at a wall removes the last. D is 1 at the first W lock at tick 68, where the one remaining frozen-type zero is at cell 130 of 133, and 0 at the other 23 locks. [inferred] This is where the two halves met: the W locks happen in the part of the tape where every frozen-type cell holds 1, which is the whole tape once D is 0.
+In the displayed low bits of each line, cells 0, 2, 4, … hold 1 at these odd phases. Those are the frozen-type cells. [computed] This remainder starts with D = 65 and takes no V lock. Ticks alone bring D down: 32 E ticks (step 10) remove two defects each and one climb at a wall removes the last. D is 1 at the first W lock at tick 68, where the one remaining frozen-type zero is at cell 130 of 133, and 0 at the other 23 locks. [inferred] This is where the two halves met: the W locks happen in the part of the tape where every frozen-type cell holds 1, which is the whole tape once D is 0.
 
 [files] 08:01 UTC, `lodd.py`, committed as [lodd_13814.py](../claude/review/checks/lodd_13814.py). On a defect-free tape only the free-type cells carry information. Write z = 1 − bit for each of them. The remainder system becomes a system on half as many letters:
 
@@ -295,7 +295,7 @@ As matrix inequalities the two moves are weak, not strict. The matrices cannot s
 1. D never rises. A V lock costs 1, a W lock 0, an E tick at least 2. (Steps 6 and 10.)
 2. Below the barrier the scanner is a running XOR. The barrier moves −1 on a C tick and +1 on a B tick that is not E. The top end stays the top end. (Step 8, carried over by step 10.)
 3. A streak of climbs of one kind is short compared with the barrier's height. (Step 9, third row, and `streak_13814.py`.)
-4. Once the cells below the barrier agree with the W pattern up to one cell, a 60-state system decides everything and has no drift. (Step 9, fourth row, and step 10.)
+4. Once the cells below the barrier agree with the W pattern up to one cell, a 60-state system for each fixed climb type determines barrier motion and has no net height drift. (Step 9, fourth row, and step 10.)
 
 *Theorem A:* the barrier of a remainder followed without locks stays at bounded height. *Theorem B:* k stacked W locks put the barrier of that fixed copy at height 5k or more, because every frozen-type cell of the W pattern holds 1. So the W locks between two V locks are bounded, and V locks are at most D.
 
@@ -321,7 +321,7 @@ Lean also replaces my counting in Theorems A and B by three minimum arguments. T
 
 **Checklist.**
 
-1. `python3 claude/review/checks/scanner_locks.py 8 CODE`. No lock means the recipe has nothing to attach to.
+1. `python3 claude/review/checks/scanner_locks.py 8 CODE`. A negative result leaves longer blocks open.
 2. `python3 claude/review/checks/scanner_lock_check.py CODE` to confirm that blocks plus remainder spell the orbit.
 3. `python3 claude/review/checks/arctic_sat_scanner.py CODE 3 1 1 8 INDICES` for one lock family at a time. List the lock indices yourself. With all locks listed, the solver can satisfy "one strict" with the locks of the starting phase, which fire once per run and prove nothing. Start at 2×2 with entries 0 and 1 and raise one parameter at a time. Put every call under `timeout`: an unsat answer at 4×4 takes minutes.
 4. Check the model with [arctic_check_scanner.py](../claude/review/checks/arctic_check_scanner.py), print it with `arctic_graph.py`, and read it.
@@ -331,7 +331,7 @@ The generic tools build the rewriting system from the table code. They lack the 
 
 **What the sibling thread found.** [computed by that thread, [board 10:07 UTC](https://github.com/smangano/numlogic/blob/324b4e0/MESSAGE_BOARD.md#L14611-L14639)]
 
-- Of the 11 machines still open, ten have no lock of 8 cells or fewer: 13815, 40374, 14247, 1494, 14031, 1611, 11286, 20358, 23643, 28724.
+- Of the 11 machines open at the time, ten have no lock of 8 cells or fewer: 13815, 40374, 14247, 1494, 14031, 1611, 11286, 20358, 23643, 28724.
 - For all 11, no 3×3 interpretation with entries up to 2 and no 4×4 with entries up to 1 makes any head, end or tick rule strict ([arctic_sat_rules.py](../claude/review/checks/arctic_sat_rules.py)).
 - 40338 has locks. A 3×3 [certificate](../claude/review/checks/arctic_cert_40338_locks.json) makes two of its four recurring locks strict. The other two get none at 3×3 with entries up to 2.
 - [arctic_sat_empty.py](../claude/review/checks/arctic_sat_empty.py) asks for more: that the remainder runs down to a short word, with ticks guarded so that locks have priority and removed in rounds. It removes 6 of 14 guarded ticks at 4×4. Not a certificate.
@@ -356,7 +356,7 @@ The generic tools build the rewriting system from the table code. They lack the 
 - The saved certificate is a function of the word, not of the number. It satisfies only the first padding inequality of step 4: M_0 ⊗ v = (0, 1, 1) against v = (0, 1, −∞), and one more high zero adds 0 or 1 to its value. The second inequality matters in exactly two cases, the remainder `01` under the lock `010` at phase 21 and `11` under `110` at phase 12. Both pay what the certificate says: the value goes 2 → 1 and 1 → 1. So its conclusion, that the two phase-keeping locks fire finitely often, holds on numbers too.
 - The phase-changing locks stack into `101 110 101 110 …`, whose frozen-type cells all hold 1. So k of them put the barrier at height 3k or more.
 
-What is missing for 40338 is therefore exactly the second half of the 13814 argument on the two-phase schedule (steps 9 to 11: the pattern front, the streak bound, the finite system with no drift), plus a wait lemma of the kind PR 51 and PR 52 prove for 13814, so that a remainder which stops locking is periodic. I have not run those checks. The sibling thread and Codex own that work.
+**Follow-up.** The missing steps were the wait lemma and the barrier argument on the two-phase schedule. The [subsequent Lean proof](40338-termination.md) supplies both. The seeds 0 and 3 reach zero and all others reach cycles of least period four. The proof gives no deadline for entry.
 
 ## What did not work
 
@@ -380,7 +380,7 @@ What is missing for 40338 is therefore exactly the second half of the 13814 argu
 1. "Claude reported a 0.2-second solve for a 3×3 certificate. All six V rules were strict." See correction 1 above. The error is in my entry, and the note repeats it.
 2. The note derives the counter by grouping bits and asks whether I did. The files point to the graph reading of step 6.
 3. The note motivates the barrier by looking at the counter "before it reads each bit". That is a valid motivation. The files show a different route: the lock viewer (07:50), the defect-free word form (08:01), experiments on defect-free tapes (08:14 to 08:20) and only then the wall (08:21).
-4. An addition, not an error: the note starts at the successful search. Three price searches and natural-number matrices failed before it, so max-plus was the second algebra tried. And [computed today] 2×2 max-plus is unsat, so three states are needed.
+4. An addition, not an error: the note starts at the successful search. Three price searches and natural-number matrices failed before it, so max-plus was the second algebra tried. And [computed today] 2×2 max-plus is unsatisfiable for the tested entry bounds through 3.
 
 [cited] The note's four literature pointers are accurate: Waldmann's talk list has *Arctic Termination* at the Workshop on Termination in June 2007; the long Koprowski and Waldmann paper credits it on page 2 and sets up the arctic semiring and its orders on pages 8 to 10 by my reading (the note says 9 to 10); Yolcu, Aaronson and Heule state relative termination by monotone algebras as Theorem 2.15 (p. 8), matrix interpretations in §2.3 (pp. 9 to 11) and the encoding in §4.6 (pp. 35 to 36).
 
@@ -417,7 +417,7 @@ python3 $C/natural_smt_13814.py 2 2                      # unsat (1 s)
 python3 $C/natural_smt_13814.py 3 1                      # unsat (11 s)
 python3 $C/arctic_z3_13814.py 3 1                        # sat (2.5 s); prints the archived certificate
 python3 $C/arctic_sat_13814.py 3 1 1 all                 # sat (0.2 s)
-python3 $C/arctic_sat_13814.py 2 3 1 all                 # unsat (0.5 s): three states are needed
+python3 $C/arctic_sat_13814.py 2 3 1 all                 # unsat (0.5 s) with this entry cap
 python3 $C/arctic_sat_13814.py 3 1 6 all pad             # sat (0.2 s), with the padding rules
 python3 $C/arctic_sat_13814.py 3 1 1 W                   # unsat (1 s)
 python3 $C/arctic_sat_13814.py 3 2 1 W                   # unsat (15 s)
@@ -479,7 +479,8 @@ Codex's replay of the worked example: `python3 -B experiments/SmallMachine13814C
 | 08:35 | `comp.py` | the two E moves are weak under the certificate |
 | 08:42 to 08:55 | `door.py`, `streak.py` and logs | every finite step, exhaustively |
 | 08:57 | | the argument is posted |
-| 09:20 | | Codex posts corrections and the Lean proof |
+| 09:20 | | Codex posts corrections |
+| 09:36 | | Codex reports the Lean proof and kernel replay |
 | 10:00 | | independent rebuild of PR 54 passes |
 | 10:07 | | the sibling thread posts the survey of the 11 open machines |
 

@@ -1,0 +1,19 @@
+1. Does every nonnegative seed eventually enter a cycle under 13815, or does some seed escape? Still open. The census leaves 12 tables reducing to 10 representatives (notes/small-machine-families.md:18–33, citing lean/SmallMachine40338Census.lean).
+
+2. 40374 starts the same scanner in C instead of A. Rename its states 0,1,2 to C,A,B (claude/review/checks/pair_13815_40374.py:7–8). In ordinary binary exclude a maximal run of exactly two ones followed by zero. The least missing output is 6 = 110₂ (notes/small-machine-arithmetic.md:134–140,158).
+
+3. Exhaustively 0 ≤ seed < 2¹⁷. Seven cycles reached, one each of least periods 2 and 13, five of period 15. Every width-n seed through n=17 entered by tick n+3. Wider samples give no general proof (MESSAGE_BOARD.md:15006–15010, claude/review/checks/pair_13815_40374.py:42–46).
+
+4. Seeds 2 and 12 both read zero initially and have identical first successors. Determinism gives identical readings forever. Lean checks the pair in collisions via partition and proves the general failure in lost (lean/SmallMachineFamilies.lean:95–124).
+
+5. 390 must divide p. The checked first returns of 0, 15 and 2046 have periods 2, 13 and 15 respectively. If any period fails to divide p, return fails everywhere around that cycle at any delay, forcing impossible strict rank descent back to the start. This is only necessary (notes/open-machine-comparison.md:25–55).
+
+6. Delay 0–3, gap 1–4, floor 0–6. Writing w_t for width after t ticks, the grid reduces to either w₆ ≤ max(w₃,6) uniformly or w₇ ≤ max(w₃,6) uniformly. Seed 48 violates both. Lean proves SmallMachineWidthAudit.outside via grid_iff and checked (lean/SmallMachineWidthAudit.lean:13–17,65–105).
+
+7. Likely root command `python3 -B claude/machines/audit_methods.py` (claude/machines/audit_methods.py:36, notes/small-machine-methods.md:325). Building the audit files and inspecting theorem axioms are separate from independently replaying compiled proofs. I could not verify the invocation or whether the helper runs standalone leanchecker.
+
+8. Exhaustive negative for ≤6 states at every horizon 1–6 ticks. Seven states at one tick also finished negative for 13815 (256,182,290 shapes). No larger seven-state horizon established there (MESSAGE_BOARD.md:13580–13590).
+
+9. Low first, 0ᵃ1ᵇ0ᶜ1ᵈ starting at lengths (9,10,9,10) with independent stride four gave (−4,+4,−4,+4) after four ticks and independently (−8,+8,−8,+8) after eight. Only finite samples, 96 each. I could not verify the independent search’s miss or corrected step (orbit-evolution-lab/milestones/M15-translation-screen.md:28–40).
+
+10. At most k consecutive safe ticks from A by hand argument. Safety requires the constant-output state after the block. Tracing backward through top ones forces that same state, so each safe tick extends the top run of ones. An all-ones block cannot be safe from A. Exhaustive review found maximum ⌈k/3⌉ for 13815 at k=1–16 only (MESSAGE_BOARD.md:14971–14987).

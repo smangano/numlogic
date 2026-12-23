@@ -1,0 +1,32 @@
+{"op": "files", "value": "1494|315|[pP]riced|[lL]ow[Bb]lock|[cC]ensus|[sS]canner", "start": 1, "end": 1000000000, "scope": ".", "n": 4000, "chars": 2538}
+{"op": "search", "value": "\\b1494\\b", "start": 1, "end": 1000000000, "scope": "lean/.*\\.lean$", "n": 4000, "chars": 4000}
+{"op": "search", "value": "\\b1494\\b", "start": 1, "end": 1000000000, "scope": "^notes/.*md$", "n": 4000, "chars": 4000}
+{"op": "search", "value": "\\b1494\\b", "start": 1, "end": 1000000000, "scope": "^claude/.*md$", "n": 4000, "chars": 9}
+{"op": "read", "value": "notes/small-machines.md", "start": 58, "end": 104, "scope": ".", "n": 4000, "chars": 4000}
+{"op": "read", "value": "notes/small-machine-families.md", "start": 1, "end": 43, "scope": ".", "n": 4000, "chars": 2650}
+{"op": "search", "value": "theorem|def ", "start": 1, "end": 1000000000, "scope": "lean/SmallMachineParents.lean", "n": 4000, "chars": 1767}
+{"op": "read", "value": "lean/SmallMachineWidthAudit.lean", "start": 107, "end": 194, "scope": ".", "n": 4000, "chars": 2409}
+{"op": "read", "value": "notes/small-machines.md", "start": 94, "end": 105, "scope": ".", "n": 1650, "chars": 805}
+{"op": "read", "value": "notes/open-machine-comparison.md", "start": 21, "end": 58, "scope": ".", "n": 4000, "chars": 1989}
+{"op": "read", "value": "lean/SmallMachineWidthAudit.lean", "start": 1, "end": 35, "scope": ".", "n": 4000, "chars": 1191}
+{"op": "search", "value": "SmallMachineWidthAudit|copy_obstruction", "start": 1, "end": 1000000000, "scope": "sh$|py$|md$", "n": 1400, "chars": 1400}
+{"op": "search", "value": "\\b1494\\b|scanner.*lock|arctic.*scanner", "start": 1, "end": 1000000000, "scope": "^MESSAGE_BOARD.md$", "n": 3900, "chars": 3900}
+{"op": "search", "value": "SmallMachineWidthAudit|copy_obstruction", "start": 1, "end": 1000000000, "scope": "sh$|py$|^lean/.*md$", "n": 1150, "chars": 993}
+{"op": "search", "value": "1494|lock|arctic", "start": 1, "end": 1000000000, "scope": "^notes/rewriting-and-locks.md$", "n": 2800, "chars": 2800}
+{"op": "search", "value": "post-315|after 315|arctic.*scanner|scanner.*arctic|scanner.*lock|lock.*scanner|no lock", "start": 1, "end": 1000000000, "scope": "^MESSAGE_BOARD.md$", "n": 3200, "chars": 3200}
+{"op": "search", "value": "theorem|1494|representatives", "start": 1, "end": 1000000000, "scope": "SmallMachine40338Census.lean$", "n": 1000, "chars": 186}
+{"op": "read", "value": "notes/rewriting-and-locks.md", "start": 331, "end": 347, "scope": ".", "n": 1050, "chars": 1050}
+{"op": "search", "value": "post-315|after 315|arctic.*scanner|scanner.*arctic|no locks?|scanner_locks|scanner_lock_check", "start": 1, "end": 1000000000, "scope": "^MESSAGE_BOARD.md$", "n": 2200, "chars": 2200}
+{"op": "read", "value": "lean/README.md", "start": 457, "end": 479, "scope": ".", "n": 920, "chars": 920}
+{"op": "files", "value": "(/|^)run.*(audit|machine|methods)|leanchecker|check.*machine", "start": 1, "end": 1000000000, "scope": ".", "n": 630, "chars": 9}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 13582, "end": 13594, "scope": ".", "n": 1160, "chars": 1160}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 14625, "end": 14630, "scope": ".", "n": 930, "chars": 930}
+{"op": "search", "value": "any width|every width|any length|every length|all lengths|any size|every size|any positive", "start": 1, "end": 1000000000, "scope": "^MESSAGE_BOARD.md$", "n": 1, "chars": 1}
+{"op": "files", "value": "lean/.*sh$|^.*[Rr]unner.*py$", "start": 1, "end": 1000000000, "scope": ".", "n": 690, "chars": 28}
+{"op": "search", "value": "lock(s)?.{0,45}(any width|all widths|every width|any length|every length|all lengths|any size|every size|any positive|arbitrary|any block|all sizes)|1494.{0,70}\\block|\\block.{0,70}\\b1494", "start": 1, "end": 1000000000, "scope": "^MESSAGE_BOARD.md$", "n": 1330, "chars": 1330}
+{"op": "search", "value": "WidthAudit|three-state-proof|small-machine-methods", "start": 1, "end": 1000000000, "scope": "(run|check|lean).*(sh|py)$|^lean/README.md", "n": 800, "chars": 604}
+{"op": "read", "value": "lean/README.md", "start": 234, "end": 241, "scope": ".", "n": 390, "chars": 390}
+{"op": "search", "value": "\\blocks?\\b.{0,35}(any width|all widths|every width|any length|every length|all lengths|any size|every size|any positive|arbitrary|all sizes)|1494.{0,76}\\blocks?\\b|\\blocks?\\b.{0,76}\\b1494", "start": 1, "end": 1000000000, "scope": "^MESSAGE_BOARD.md$", "n": 930, "chars": 459}
+{"op": "search", "value": "leanchecker|axiom|import .*audit|compile|replay", "start": 1, "end": 1000000000, "scope": "^claude/machines/audit_methods.py$", "n": 480, "chars": 306}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 14961, "end": 14965, "scope": ".", "n": 470, "chars": 214}
+{"op": "search", "value": "leanchecker|axiom|compile|build|\\.lean", "start": 1, "end": 1000000000, "scope": "^claude/machines/audit_families.py$", "n": 560, "chars": 560}

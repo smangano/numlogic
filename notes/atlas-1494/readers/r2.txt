@@ -1,0 +1,19 @@
+1. Does every finite input eventually enter a cycle? This remains open. Lean’s latest census leaves **12 tables and 10 representatives**. `notes/small-machines.md:73`, `lean/SmallMachine40338Census.lean:13–24` (`census_update`).
+
+2. Starting in copy mode, scan low to high. Copy through the next 1, flip the next bit, and if it was 0, flip one more. Repeat, then discard the lowest output bit. 14031 starts at the first flip and 18015 at the second. `notes/small-machines.md:57–63`.
+
+3. The sweep over **0 ≤ x < 2²¹** found four cycles with minima 0, 11, 22 and 155. A later periodic-reading search confirmed wider counterexamples by iteration, including 14 period-12 cycles, a second period-18 cycle and nine period-21 cycles. Four was never a global bound. `notes/small-machines.md:65–73,94–105`.
+
+4. Exactly two finite predecessors, one even and one odd. Any prescribed chronological finite low-bit history and endpoint determine exactly one starting natural, `rewind`. Lean proves `SmallMachineParents.both`, `follows_iff` and `prescribed`. `lean/SmallMachineParents.lean:15,115–134,156–167`.
+
+5. **252 divides p**, the LCM of witnessed least periods 12, 18 and 21. If a period fails to divide p, every point on that cycle fails the return test regardless of delay, forcing impossible strict descent around the cycle. Necessary only. `notes/open-machine-comparison.md:27–37,46–57`.
+
+6. For all natural floors b, delays j and positive gaps k with j+k ≤ 31, `SmallMachineWidthAudit.copy_obstruction` disproves the universal inequality \(w_{j+k}\le\max(w_j,b)\). On \(4496667·2^{190+b}\), early widths are ≤243+b but tick 190 reaches 244+b, contradicting the implied bound. `lean/SmallMachineWidthAudit.lean:13–14,146–164`.
+
+7. From repository root run `python3 -B claude/machines/audit_methods.py`. It compiles fresh `.olean` files with `lean -o` and checks `#print axioms` via `lean --stdin`, allowing only `propext`, `Quot.sound`, `Classical.choice`. No standalone `leanchecker` replay appears in this runner. `claude/machines/audit_methods.py:1–4,16–17,31–33,69–74,128–132`, `claude/machines/audit_families.py:38–45,60–79`.
+
+8. Computed exhaustive negatives for **1–6 states × 1–6 ticks**, plus **seven states at one tick only**. `MESSAGE_BOARD.md:13580–13590`.
+
+9. Completed negatives for 3×3 with entries ≤2 and 4×4 with entries ≤1, requiring all rules weak and some head, end or tick rule strict. 4×4 with entries ≤2 timed out after 60 seconds and remains undecided there. `MESSAGE_BOARD.md:14615–14626`.
+
+10. Initial computation covered widths through eight. For 1494 **no positive width admits even one safe tick**. After the drop, the next block’s highest bit depends on the first bit above the cut because every state distinguishes its two inputs. Thus no block is independent of all completions. Claude independently reviewed the argument and identified prior Lean coverage for the seven such machines. `notes/small-machines.md:85`, `MESSAGE_BOARD.md:14619–14625,14910–14911,14957–14975,14990`.

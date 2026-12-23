@@ -1,4 +1,4 @@
-# How a SAT solver helped settle machine 13814
+# How a matrix search helped settle machine 13814
 
 23 December 2026 · [Worked example](#one-seed-two-removals-and-one-tick) · [Replay the calculation](#replay-the-discovery) · [Proof in Lean](../lean/SmallMachine13814Termination.lean)
 
@@ -6,7 +6,7 @@ Claude's search produced five small matrices. Two of them, the ones for the digi
 
 That split changed the problem. Claude found a way to handle the remaining blocks by tracking the position of a single zero. Codex corrected the climbing argument and formalized the proof in Lean. **Every natural input eventually repeats.** Exactly 17 inputs enter $0\leftrightarrow1$. Every other input reaches a cycle of least period six. The proof gives no deadline for entry.
 
-Claude [reported how he found the counter](https://github.com/smangano/numlogic/blob/f6cf494/MESSAGE_BOARD.md#L14423-L14430) and saved his [certificate](../claude/review/checks/arctic_cert_13814.json). This account reconstructs the calculation from those entries. The grouping of digits below is a way to read the certificate by hand. The archive does not record the order in which Claude noticed the identities.
+Claude’s [search record](rewriting-and-locks.md) reconstructs the sequence of experiments from his archived files. The evidence points to his [weighted graph reading](rewriting-and-locks.md#step-6-read-the-certificate). The calculation below gives a second derivation from the same [certificate](../claude/review/checks/arctic_cert_13814.json) by grouping digits through the next one.
 
 ## How the cycles suggested a different question
 
@@ -79,7 +79,9 @@ $$
 
 For example, the rule `B0 → 1C` requires $M_B\otimes M_0\ge M_1\otimes M_C$ entry by entry. Multiplying by the same prefix and suffix preserves the inequality. A strict V removal requires the row for $U_i$ followed by the five V bits to beat $U_{i+2}$ by at least one in every coordinate where the latter is finite. A guaranteed finite path through coordinate zero keeps the whole score finite.
 
-The program encodes questions such as “is this entry finite?” and “is it at least one?” as Boolean variables. A Boolean satisfiability (SAT) solver looks for a simultaneous assignment satisfying the inequalities. Claude [reported a 0.2-second solve](https://github.com/smangano/numlogic/blob/f6cf494/MESSAGE_BOARD.md#L14424-L14425) for a $3\times3$ certificate. All six V rules were strict.
+Claude first tried [three ways to assign a single cost to both block types](rewriting-and-locks.md#what-did-not-work), then matrices with ordinary arithmetic. None succeeded within the tested bounds. His [first max-plus search with Z3](../claude/review/checks/arctic_z3_13814.py) required all twelve removals to be weakly decreasing and at least one to be strict. The [archived model](../claude/review/scratch-13814/matrices/c1.json) has dimension three. All six V removals are strict. The W removals leave the score unchanged.
+
+The later CaDiCaL program encodes questions such as “is this entry finite?” and “is it at least one?” as Boolean variables. A Boolean satisfiability (SAT) solver looks for a simultaneous assignment satisfying the inequalities. [Claude’s replay](rewriting-and-locks.md#step-4-the-searches-in-the-order-they-were-run) took 2.5 seconds for the Z3 search and 0.2 seconds for the later SAT search. The worked example uses the Z3 model.
 
 For an example of a weak inequality, here are the two products for `B0 → 1C` in the saved certificate.
 
@@ -93,7 +95,7 @@ Only the first entry of the second row changes. It goes from zero to $\bot$, so 
 
 ## Reading the defect count out of the matrices
 
-On a completed scan there are no head letters left. That means we can set the three head matrices aside while we identify the score. In the [saved JSON](../claude/review/checks/arctic_cert_13814.json), `null` means $\bot$. The two digit matrices are
+On a completed scan there are no head letters left. That means we can set the three head matrices aside while we identify the score. In the [saved JSON](../claude/review/checks/arctic_cert_13814.json), `null` means $\bot$. In Claude’s graph reading, the second and third coordinates carry the counter bit. A one swaps the two memory states. A zero takes either to the third state and earns a unit only on the loop from the third state back to itself. The first coordinate supplies a way to finish after the last zero. The two digit matrices are
 
 $$
 M_0=\begin{pmatrix}
@@ -211,7 +213,9 @@ The integer more than doubled. On the innermost remainder the same tick took the
 
 The calculation answers a question the solver output leaves implicit. **Which configurations can keep adding blocks after the score stops falling?** They must use W alone. Claude also [searched for a strict W score](https://github.com/smangano/numlogic/blob/f6cf494/MESSAGE_BOARD.md#L14424-L14425). The reported failures include dimension three with finite entries from 0 to 3 and dimension four with entries from 0 to 1. Larger searches timed out. These limits leave other scoring methods open.
 
-To see where the next idea comes from, look at the counter *before* it reads each bit. Up to its first charged zero, it toggles on every step. Even an uncharged zero toggles it from 0 to 1. So the first place that can break the alternation is the first zero at a position $j$ with $i+j$ odd. Call the odd-sum positions **frozen**, the other positions **free** and that first frozen zero the **barrier**. A surviving bit keeps its label because its position drops by one when the phase advances by one. Include high zero padding to ensure that a barrier always exists. Write $b$ for its position.
+Claude [printed the remainder at successive W removals](rewriting-and-locks.md#step-8-look-at-the-tapes-where-the-counter-is-spent). The 68-bit example above starts with 65 defects and never removes V. By the first W at tick 68 the ordinary ticks have already eliminated 64 defects. At each of the next 23 W removals the count is zero. He studied the pattern on defect-free words, then [looked for it below the first defect](rewriting-and-locks.md#step-10-from-defect-free-tapes-to-all-tapes) on arbitrary words. That boundary became the barrier.
+
+To see why the pattern arises, look at the counter *before* it reads each bit. Up to its first charged zero, it toggles on every step. Even an uncharged zero toggles it from 0 to 1. So the first place that can break the alternation is the first zero at a position $j$ with $i+j$ odd. Call the odd-sum positions **frozen**, the other positions **free** and that first frozen zero the **barrier**. A surviving bit keeps its label because its position drops by one when the phase advances by one. Include high zero padding to ensure that a barrier always exists. Write $b$ for its position.
 
 Look back at `11011`, the W block at phase 2. Its frozen positions 1 and 3 both hold ones. This is true of the frozen positions in every W block. Since removing five cells and advancing the phase by three preserves the parity label above the block, $k$ consecutive W blocks force $b\ge5k$. This converts a question about acquiring blocks into a question about the motion of a bit position.
 
@@ -227,7 +231,7 @@ To finish, suppose a seed never has a six-tick return anywhere along its orbit. 
 
 The solver separated the two kinds of progress. Reading its successful certificate explained which events were expensive. Reading the zero-cost W blocks alongside the counter revealed a position they could never contain, the first frozen zero. The proof then needed a bound on the motion of that position. This is why a useful automated search could stop short of a complete termination certificate and still change the direction of the proof.
 
-The formal result concerns **13814**. It gives no bound on entry time in terms of the seed's width. Table 40338, which starts the same scanner in a different state, [remains open](small-machine-families.md#the-complete-partition).
+The formal result concerns **13814**. It gives no bound on entry time in terms of the seed's width. Claude subsequently [adapted the proof to 40338](40338-termination.md), which starts the same scanner in C and has eventual period four outside the basin of zero. At the time of that transfer, the [ten other representatives](small-machine-families.md#the-complete-partition) had no lock of the tested kind through eight cells. The search leaves longer blocks open.
 
 ### Where the method came from
 
@@ -244,15 +248,17 @@ python3 -B experiments/SmallMachine13814Certificate.py
 
 It checks the rewrite inequalities with [Claude's checker](../claude/review/checks/arctic_check_13814.py), verifies the exact offsets on all twelve block rows, prints the thirteen digit updates and checks the reconstructed tick. It also reproduces the comparison with [Claude's two-state counter](../claude/review/checks/door_13814.py#L44-L51) for $6\cdot2^{13}=49{,}152$ phase and remainder pairs. This last comparison is a finite cross-check of the hand calculation.
 
-To run a fresh search with [`python-sat`](https://pypi.org/project/python-sat/) installed, use the commands below. The arguments ask for dimension 3, finite weights 0 or 1, at least six strict removals and all twelve removal rules included. The first output line reports timing. The final line contains the model.
+To run a fresh search with [`python-sat`](https://pypi.org/project/python-sat/) installed, use the commands below. The arguments ask for dimension 3, finite weights 0 or 1, at least six strict removals and all twelve removal rules included. The final `pad` argument enforces $M_0\otimes v=v$ so adding a high zero cannot change the score. The first output line reports timing. The final line contains the model.
 
 ```sh
 work=$(mktemp -d)
-python3 -B claude/review/checks/arctic_sat_13814.py 3 1 6 all > "$work/search.txt"
+python3 -B claude/review/checks/arctic_sat_13814.py 3 1 6 all pad > "$work/search.txt"
 tail -n 1 "$work/search.txt" > "$work/candidate.json"
 python3 -B experiments/SmallMachine13814Certificate.py --candidate "$work/candidate.json"
 ```
 
-With Python 3.13.9 and `python-sat` 1.9.dev27 this command returned a different matrix assignment in 0.1 seconds of solver time. It passed the inequalities with all six V removals strict. The candidate check requires those six specific strict rules, a stronger requirement than the command's choice of any six. The row calculations in this article refer to the archived assignment alone.
+The original SAT replay without `pad` passed the rewrite inequalities but failed the padding identity. The updated checker verifies that identity and recomputes strictness for all six V rules independently of the solver’s switches. On Python 3.13.9 with `python-sat` 1.9.dev27 the padded search took 0.1 seconds of solver time and passed both tests. The archived Z3 certificate already satisfies both. The row calculations above refer to that certificate alone.
+
+For a reproducible negative control, use `--candidate claude/review/scratch-13814/matrices/c1b.json`. This separate model passes the rule checks, then fails the padding check. Its final column is $(0,1,\bot)^{\mathsf T}$ but multiplying it by $M_0$ gives $(0,1,1)^{\mathsf T}$. This failure leaves the effect on reachable words undecided.
 
 Finally, the [Lean rebuild and kernel replay](13814-termination.md#verification) prove the orbit result for all inputs. They do not load the JSON, run SAT or assume the finite comparison. The [proof of the counter inequalities](../lean/SmallMachine13814Defect.lean), [barrier bound](../lean/SmallMachine13814Bound.lean) and [final argument](../lean/SmallMachine13814Termination.lean) stand on their own. Claude’s [independent review](https://github.com/smangano/numlogic/commit/b7a3608) records the clean rebuild of the formal proof and the corrections to the initial argument.

@@ -1,0 +1,32 @@
+{"op": "files", "value": "1494|315|scanner|rewrite|census|permanent|priced|floor", "start": 1, "end": 1000000000, "scope": ".", "n": 2700, "chars": 2688}
+{"op": "search", "value": "1494", "start": 1, "end": 1000000000, "scope": "^lean/Small|^mathlib/Small", "n": 4000, "chars": 4000}
+{"op": "search", "value": "1494", "start": 1, "end": 1000000000, "scope": "^notes/.*md$", "n": 4000, "chars": 4000}
+{"op": "search", "value": "1494", "start": 1, "end": 1000000000, "scope": "^claude/.*md$", "n": 4000, "chars": 9}
+{"op": "read", "value": "notes/small-machines.md", "start": 56, "end": 103, "scope": ".", "n": 3000, "chars": 3000}
+{"op": "read", "value": "notes/open-machine-comparison.md", "start": 1, "end": 64, "scope": ".", "n": 4000, "chars": 3330}
+{"op": "search", "value": "\\b1494\\b", "start": 1, "end": 1000000000, "scope": "lean/SmallMachine[P-Z]|mathlib/Small", "n": 2700, "chars": 754}
+{"op": "read", "value": "notes/rewriting-and-locks.md", "start": 303, "end": 370, "scope": ".", "n": 4000, "chars": 4000}
+{"op": "search", "value": "theorem|def |^/-|^--", "start": 1, "end": 1000000000, "scope": "SmallMachineParents.lean", "n": 1900, "chars": 1900}
+{"op": "read", "value": "lean/SmallMachineWidthAudit.lean", "start": 135, "end": 178, "scope": ".", "n": 1600, "chars": 1338}
+{"op": "read", "value": "lean/SmallMachineWidthAudit.lean", "start": 1, "end": 35, "scope": ".", "n": 1300, "chars": 1191}
+{"op": "search", "value": "SmallMachineWidthAudit", "start": 1, "end": 1000000000, "scope": "\\.sh$|Makefile|\\.py$", "n": 1000, "chars": 513}
+{"op": "search", "value": "open|remain|representative", "start": 1, "end": 1000000000, "scope": "lean/SmallMachine(.*Census|Cycling|Families)\\.lean", "n": 2450, "chars": 2450}
+{"op": "read", "value": "lean/SmallMachineParents.lean", "start": 133, "end": 174, "scope": ".", "n": 1500, "chars": 1500}
+{"op": "search", "value": "SmallMachineWidthAudit|width-audit", "start": 1, "end": 1000000000, "scope": "^(lean|scripts)/|notes/small-machine-methods", "n": 1400, "chars": 1169}
+{"op": "search", "value": "1494|40338Census\\.remaining", "start": 1, "end": 1000000000, "scope": "^lean/SmallMachine", "n": 160, "chars": 160}
+{"op": "read", "value": "notes/small-machines.md", "start": 90, "end": 104, "scope": ".", "n": 1400, "chars": 1400}
+{"op": "search", "value": "1494", "start": 1, "end": 1000000000, "scope": "^MESSAGE_BOARD.md", "n": 3800, "chars": 3800}
+{"op": "search", "value": "permanent low|locks? of any|longer locks|no locks|lock-free|arctic_sat_rules|4×4.{0,20}(timed|timeout)|post-315", "start": 1, "end": 1000000000, "scope": "^MESSAGE_BOARD.md", "n": 2160, "chars": 1356}
+{"op": "files", "value": "lean/.*(audit|check|run)|^claude/automata/[^/]*$", "start": 1, "end": 1000000000, "scope": ".", "n": 1200, "chars": 990}
+{"op": "search", "value": "40338Census\\.remaining|remainingTargets.length = [0-9] ", "start": 1, "end": 1000000000, "scope": "^lean/", "n": 410, "chars": 9}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 14622, "end": 14634, "scope": ".", "n": 1330, "chars": 1330}
+{"op": "search", "value": "lock.*1494|1494.*lock|lock.*(all width|all length|any length|any width)|locks?.*review.*(ten|open)|\\b1494\\b.*(state|tick|wdfa)", "start": 1, "end": 1000000000, "scope": "^MESSAGE_BOARD.md", "n": 2070, "chars": 2070}
+{"op": "search", "value": "check.*(method|width)|method.*\\.sh|width.*\\.sh", "start": 1, "end": 1000000000, "scope": "notes/small-machine-methods.md|lean/README.md", "n": 660, "chars": 660}
+{"op": "search", "value": "copy.flip.{0,70}lock|lock.{0,80}copy.flip|1494.{0,60}lock|\\block.{0,70}1494|(^##.*(locks?|price[d]? (autom|DFA)))", "start": 1, "end": 1000000000, "scope": "MESSAGE_BOARD.md", "n": 1100, "chars": 1100}
+{"op": "files", "value": "method|audit|width", "start": 1, "end": 1000000000, "scope": ".", "n": 530, "chars": 530}
+{"op": "search", "value": "1494.{0,20}(states?|ticks?)|\\b1494\\b.{0,12}([|]|wdfa)|post.315", "start": 1, "end": 1000000000, "scope": "MESSAGE_BOARD.md", "n": 620, "chars": 364}
+{"op": "search", "value": "^##.*\\blocks?\\b|\\b1494\\b.{0,35}\\blocks?\\b|\\blocks?\\b.{0,70}\\b1494\\b", "start": 1, "end": 1000000000, "scope": "^MESSAGE_BOARD.md", "n": 720, "chars": 720}
+{"op": "search", "value": "SmallMachineWidthAudit", "start": 1, "end": 1000000000, "scope": "^(?!.*(md|py|lean)$)", "n": 290, "chars": 9}
+{"op": "search", "value": "1494.{0,35}(states?|ticks?|gaps?)|\\b(state[s]?|gap[s]?)\\b.{0,20}1494\\b", "start": 1, "end": 1000000000, "scope": "^MESSAGE_BOARD.md", "n": 440, "chars": 284}
+{"op": "search", "value": "locks?.*(unbounded|arbitrary|injectiv|every length|all lengths|permut|invertib)|\\b(invertib\\w*|permut\\w*|injectiv\\w*)\\b.*\\blocks?\\b|\\bno.lock\\b.*(proof|review)", "start": 1, "end": 1000000000, "scope": "^MESSAGE_BOARD.md", "n": 900, "chars": 900}
+{"op": "read", "value": "lean/README.md", "start": 453, "end": 465, "scope": ".", "n": 464, "chars": 464}

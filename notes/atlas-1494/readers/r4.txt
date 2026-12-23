@@ -1,0 +1,19 @@
+1. It remains open whether every finite input eventually enters a cycle. The latest Lean census I found leaves **12 tables and 10 representatives**. `notes/small-machines.md:73`, `lean/SmallMachine40338Census.lean:13–26`.
+
+2. Scan from low to high. Copy through the next 1 inclusive, flip the following bit, and flip one more if the first flipped bit was originally 0. Repeat, then discard the lowest output bit. 1494 starts copying, 14031 starts at the first flip, and 18015 at the second. `notes/small-machines.md:57–63`.
+
+3. The exhaustive sweep of \(0\le x<2^{21}\) found four cycles, with minima 0, 11, 22 and 155. Later periodic-reading searches confirmed by iteration found 14 period-12 cycles, two period-18 cycles and nine period-21 cycles, among others. These counterexamples refuted the conjecture of exactly four cycles. `notes/small-machines.md:65–73,94–103`.
+
+4. Exactly two finite predecessors, one per parity. A prescribed chronological finite low-bit history and endpoint determine exactly one finite start, given by `rewind`. Lean proves `both`, `follows_iff` and `prescribed` in `lean/SmallMachineParents.lean:91–115,127–166`.
+
+5. **\(252\mid p\)** from selected least periods 12, 18 and 21. If any period fails to divide \(p\), every point on that cycle fails the delayed return test for every delay. Strict descent around the entire cycle is impossible. This is necessary only. `notes/open-machine-comparison.md:25–58`.
+
+6. For every natural floor \(b\), delay \(j\) and positive gap \(k\) with \(j+k\le31\), the universal width comparison \(w(F^{j+k}x)\le\max(w(F^jx),b)\) fails. The padded input \(4496667\cdot2^{190+b}\) has early widths at most \(243+b\) but reaches \(244+b\) at tick 190, contradicting the implied bound. `lean/SmallMachineWidthAudit.lean:13–14,31–35,146–164`, `SmallMachineWidthAudit.copy_obstruction`.
+
+7. `lean/README.md:466` lists `SmallMachineWidthAudit` among the modules. I could not verify the runner command or its compilation, axiom-inspection and standalone replay coverage.
+
+8. I could not establish the priced-automaton search ranges or largest state count.
+
+9. The completed negative searches used **3×3 with cap 2** and **4×4 with cap 1**, requiring every rule weak and at least one head, end or tick rule strict. **4×4 with cap 2** timed out after 60 seconds. `MESSAGE_BOARD.md:14623–14626`.
+
+10. The initial computation excluded locks through **8 cells** inclusive. `MESSAGE_BOARD.md:14625`, `notes/rewriting-and-locks.md:324,332–335`. I could not establish the later unrestricted conclusion, mechanism or independent review within the retrieval budget.

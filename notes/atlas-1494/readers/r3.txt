@@ -1,0 +1,19 @@
+1. Does every finite input of 1494 eventually enter a cycle? This remains open. The latest Lean census leaves **12 tables and 10 representatives**. `notes/small-machines.md:73`, `lean/SmallMachine40338Census.lean:13–24` (`census_update`).
+
+2. Scan low bit first. Copy through the next 1 inclusive, flip the next bit and, if it was 0, flip one more. Repeat, then discard the lowest output bit. **1494** starts copying, **14031** at the first flip and **18015** at the second. `notes/small-machines.md:57–63,79–83`.
+
+3. The exhaustive sweep of **0 ≤ x < 2²¹** found four cycles, with minimum and period pairs (0,1), (11,3), (22,3), (155,18). Later periodic reading-word searches confirmed by iteration found 14 period-12 cycles, a second period-18 cycle and nine period-21 cycles. These wider counterexamples refute the four-cycle conjecture. The search used a finite tail filter. `notes/small-machines.md:65–75,94–105`.
+
+4. Exactly **two** finite parents, one even and one odd. Every prescribed finite low-bit history and endpoint determine exactly **one** starting natural, `rewind c bs y`. Lean proves `SmallMachineParents.both`, `follows_iff` and `prescribed` in `lean/SmallMachineParents.lean:15,115–119,156–167`.
+
+5. **252 divides p**, the LCM of selected verified least periods 12, 18 and 21. If any fails to divide p, delayed return fails everywhere on that cycle for every delay, forcing impossible strict descent around the cycle. Necessity alone gives no rank. `notes/open-machine-comparison.md:25–37,46–58`.
+
+6. For every natural floor b, delay j and positive gap k with **j+k ≤ 31**, Lean refutes the universal comparison \(w(F^{j+k}x)\le\max(w(F^jx),b)\). The seed \(4496667\cdot2^{190+b}\) has widths ≤243+b before j+k but reaches 244+b at tick 190, contradicting the implied bound. `lean/SmallMachineWidthAudit.lean:13–19,146–164` (`copy_obstruction`).
+
+7. Run `python3 -B claude/machines/audit_methods.py` from the repository root. It rebuilds with `lean -o`, then checks `#print axioms` via `lean --stdin`, allowing only `propext`, `Quot.sound`, `Classical.choice`. This runner does **no standalone `leanchecker` replay**. `claude/machines/audit_methods.py:1–4,16–17,31–33,69–74,130–132`, `claude/machines/audit_families.py:38–45,60–79`.
+
+8. Exhaustive computed negatives cover **1–6 states × 1–6 ticks**, plus **seven states at one tick only**. `MESSAGE_BOARD.md:13580–13590`.
+
+9. Completed negatives for all rules weak and one head, end or tick rule strict were **3×3 with cap 2** and **4×4 with cap 1**. **4×4 with cap 2** timed out after 60 seconds and remains inconclusive. `MESSAGE_BOARD.md:14621–14626`.
+
+10. The initial computation covered widths **1–8**. At every positive width k, 1494 admits **no single safe tick**, hence no permanent lock. Every row distinguishes inputs, so changing bit k above the block changes output bit k−1 after the drop. Claude independently reviewed this in `MESSAGE_BOARD.md:14957–14975,14979–14990,15000–15004`. See the initial screen at `MESSAGE_BOARD.md:14619–14625` and existing Lean basis in `lean/SmallMachineFamilies.lean:44,62–63,126,154–169` (`recover`, `retained`).

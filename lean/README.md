@@ -417,6 +417,10 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachine13814Prefix SmallMachine13814Periodicity SmallMachine13814Barrier SmallMachine13814Motion \
     SmallMachine13814Defect SmallMachine13814Streak SmallMachine13814Gap SmallMachine13814Drift \
     SmallMachine13814Bound SmallMachine13814Termination SmallMachine13814Census \
+    SmallMachine40338Phase SmallMachine40338Wait SmallMachine40338Prefix \
+    SmallMachine40338Barrier SmallMachine40338Motion SmallMachine40338Defect \
+    SmallMachine40338Gap SmallMachine40338Streak SmallMachine40338Drift \
+    SmallMachine40338Bound SmallMachine40338Termination SmallMachine40338Classification SmallMachine40338Census \
     SmallMachineParents SmallMachineCopyRaw SmallMachineToy SmallMachineToyMinimal \
     SmallMachineFive SmallMachineFiveArithmetic SmallMachineSwitch \
     SmallMachineColumns SmallMachineDecision SmallMachineLift SmallMachineLiftWidth \

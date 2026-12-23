@@ -48,7 +48,7 @@ and the return map to residue 2 is $2+4w\mapsto 2+4\,F(F(w)\oplus1)$. **[Lean]**
 
 ## What transfers from the 13814 proof
 
-The eight modules of the [defect and barrier argument](13814-termination.md) were copied and only their constants were changed. No proof step was redesigned.
+Seven modules of the [defect and barrier argument](13814-termination.md) carry over with changes to the phases, blocks and constants. The final contradiction uses the new four-tick return and the new entry theorem.
 
 | 13814 | 40338 |
 |---|---|
@@ -65,13 +65,13 @@ The eight modules of the [defect and barrier argument](13814-termination.md) wer
 
 Lines changed per ported module, out of the original length: Barrier 7 of 95, Motion 19 of 170, Defect 10 of 235, Gap 20 of 236, Streak 4 of 132, Drift 18 of 68, Bound 21 of 205. The defect counter, the frozen and free labels, the barrier, the exceptional event E, the climbing streak and the gap are word for word those of 13814. They concern the scanner and the parity of the phase, and both are shared.
 
-The modules below the barrier argument were rewritten, because 13814 needs 22 earlier modules for its first synchronization and 40338 needs none. Its base block is present from the moment the orbit enters residues 1 and 2.
+The first synchronization argument changes. The two-bit base block of 40338 is present as soon as the orbit enters residues 1 and 2. The proof still imports scanner lemmas from the 13814 development.
 
 ## Proof outline
 
 1. **Two-phase system.** A pair is a phase and a quotient $u$, with value $P_i+4u$. One tick sends $(i,u)$ to $(i+1,\,F(u\oplus q_i))$ with $q=(0,1)$. **[Lean]** [Phase](../lean/SmallMachine40338Phase.lean).
 2. **Blocks.** If the low three bits of $u$ are $V_i$ or $W_i$, they persist forever and the bits above them follow the same system. Removing V keeps the phase and removing W changes it. **[Lean]** `tick_V`, `tick_W`, `run_assemble`.
-3. **Wait.** From any pair of width $n$, an extension (V or W at the low end) or an exact ending ($u\le1$) occurs within $n+13$ ticks. The proof labels the 128 pairs of phase and six-bit window. Labels 1 to 7 count down to an extension. Higher labels rise by one per tick to 14, where the window is an ending. Consecutive ending windows force zeros above, because state C copies the high part. **[Lean]** [Wait](../lean/SmallMachine40338Wait.lean). **[experiment]** The largest wait found below $2^{14}$ exceeds the width by 3.
+3. **Wait.** From any pair of width $n$, an extension (V or W at the low end) or an exact ending ($u\le1$) occurs within $n+13$ ticks. The proof labels the 128 pairs of phase and six-bit window. Labels 1 to 7 count down to an extension. A label above 7 can drop to 7 or below. If both labels exceed 7, the new one is at least the old one plus one, capped at 14. For example, phase 0 with remainder 25 goes from 8 to 4, while remainder 6 goes from 8 to 12. Label 14 identifies an ending window. Consecutive ending windows force high zeros because the raw scan from C preserves divisibility by each power of two ([`zerosC`](../lean/SmallMachine13814First.lean)). **[Lean]** [Wait](../lean/SmallMachine40338Wait.lean). **[experiment]** The largest wait found below $2^{14}$ exceeds the width by 3.
 4. **Endings return.** The four exact endings return after four ticks. **[Lean]** `ending_returns`. So a seed with no four-tick return acquires blocks without end. **[Lean]** `reaches_depth`.
 5. **Defect.** The 13814 counter never rises on a tick, falls by one when V is removed and is unchanged when W is removed. The event E costs at least two. **[Lean]** [Defect](../lean/SmallMachine40338Defect.lean).
 6. **Bounded barrier on a fixed copy.** With no block removed, the first frozen zero eventually moves with period four and stays bounded. **[Lean]** [Bound](../lean/SmallMachine40338Bound.lean), through [Motion](../lean/SmallMachine40338Motion.lean), [Streak](../lean/SmallMachine40338Streak.lean), [Gap](../lean/SmallMachine40338Gap.lean) and [Drift](../lean/SmallMachine40338Drift.lean).

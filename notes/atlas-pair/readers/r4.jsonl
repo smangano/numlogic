@@ -1,0 +1,32 @@
+{"op": "files", "value": "40374|13815|census|m15|width|collision|lowbit|safe|priced", "start": 1, "end": 1000000000, "scope": ".", "n": 3200, "chars": 2271}
+{"op": "search", "value": "40374", "start": 1, "end": 1000000000, "scope": "^lean/", "n": 3400, "chars": 712}
+{"op": "search", "value": "40374", "start": 1, "end": 1000000000, "scope": "^notes/|^orbit-evolution-lab/milestones/", "n": 3000, "chars": 3000}
+{"op": "read", "value": "claude/review/checks/pair_13815_40374.py", "start": 1, "end": 160, "scope": ".", "n": 4000, "chars": 4000}
+{"op": "search", "value": "40374", "start": 1, "end": 1000000000, "scope": "MESSAGE_BOARD.md", "n": 4000, "chars": 4000}
+{"op": "read", "value": "lean/SmallMachineCycling.lean", "start": 1, "end": 57, "scope": ".", "n": 2450, "chars": 2450}
+{"op": "read", "value": "notes/small-machine-arithmetic.md", "start": 129, "end": 147, "scope": ".", "n": 1000, "chars": 1000}
+{"op": "files", "value": "(parity|Period|Recover|Audit)", "start": 1, "end": 1000000000, "scope": ".", "n": 2100, "chars": 2100}
+{"op": "search", "value": "40374", "start": 1, "end": 1000000000, "scope": "^mathlib/", "n": 1400, "chars": 9}
+{"op": "search", "value": "40374", "start": 1, "end": 1000000000, "scope": "M15|review/[^/]*md", "n": 2400, "chars": 1356}
+{"op": "search", "value": "2026-12-23 00:02|pair_13815|safe tick|step size|40374.{0,10}cycle", "start": 1, "end": 1000000000, "scope": "MESSAGE_BOARD", "n": 2300, "chars": 1510}
+{"op": "search", "value": "SmallMachineWidthAudit|leanchecker", "start": 1, "end": 1000000000, "scope": "\\.sh$", "n": 1500, "chars": 9}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 13580, "end": 13593, "scope": ".", "n": 1750, "chars": 1243}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 14970, "end": 14993, "scope": ".", "n": 1920, "chars": 1920}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 15006, "end": 15021, "scope": ".", "n": 1690, "chars": 1222}
+{"op": "search", "value": "SmallMachineWidthAudit", "start": 1, "end": 1000000000, "scope": "^(?!MESSAGE_BOARD)", "n": 1200, "chars": 1200}
+{"op": "search", "value": "parity|collision|period|width", "start": 1, "end": 1000000000, "scope": "notes/small-machine-methods.md", "n": 1800, "chars": 1800}
+{"op": "read", "value": "lean/SmallMachineMethodAudit.lean", "start": 1, "end": 112, "scope": ".", "n": 3540, "chars": 3540}
+{"op": "read", "value": "lean/SmallMachineWidthAudit.lean", "start": 49, "end": 127, "scope": ".", "n": 2580, "chars": 2580}
+{"op": "read", "value": "notes/open-machine-comparison.md", "start": 9, "end": 53, "scope": ".", "n": 1500, "chars": 1500}
+{"op": "search", "value": "widthaudit|leanchecker", "start": 1, "end": 1000000000, "scope": "^(?!lean/|claude/|MESSAGE_BOARD|notes/|experiments/|.*md$)", "n": 1800, "chars": 1299}
+{"op": "search", "value": "40374|stride|step", "start": 1, "end": 1000000000, "scope": "orbit-evolution-lab/milestones/M15-translation", "n": 1900, "chars": 1900}
+{"op": "search", "value": "theorem lost|def collisions|theorem collision|def unresolved|theorem census", "start": 1, "end": 1000000000, "scope": "^lean/SmallMachine", "n": 1020, "chars": 1020}
+{"op": "search", "value": "WidthAudit|leanchecker|axiom", "start": 1, "end": 1000000000, "scope": "^lean/.*\\.py$", "n": 1480, "chars": 9}
+{"op": "search", "value": "multi_laws|step 12|step 4|stride four", "start": 1, "end": 1000000000, "scope": "MESSAGE_BOARD", "n": 960, "chars": 960}
+{"op": "read", "value": "lean/SmallMachineFamilies.lean", "start": 99, "end": 123, "scope": ".", "n": 980, "chars": 980}
+{"op": "read", "value": "lean/README.md", "start": 458, "end": 470, "scope": ".", "n": 680, "chars": 680}
+{"op": "search", "value": "tables.*representative|representatives.*tables", "start": 1, "end": 1000000000, "scope": "^lean/README.md", "n": 600, "chars": 600}
+{"op": "search", "value": "multi_laws|--step=|step of (4|12)", "start": 1, "end": 1000000000, "scope": "^MESSAGE_BOARD", "n": 1080, "chars": 1080}
+{"op": "search", "value": "leanchecker|WidthAudit|#print axioms", "start": 1, "end": 1000000000, "scope": "^lean/[^.]+$", "n": 830, "chars": 9}
+{"op": "read", "value": "lean/SmallMachine13814Census.lean", "start": 1, "end": 25, "scope": ".", "n": 700, "chars": 700}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 13684, "end": 13684, "scope": ".", "n": 510, "chars": 510}

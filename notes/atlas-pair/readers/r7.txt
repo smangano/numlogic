@@ -1,0 +1,19 @@
+1. Does every nonnegative starting integer eventually repeat under 40374? This remains open. After 40338, 12 tables remain with 10 representatives (lean/SmallMachine40338Census.lean, census_update, notes/small-machine-families.md:18–23, lean/SmallMachineOrbitAudit.lean:5–10).
+
+2. In 13815’s naming, 40374 starts in C. Its states 0, 1, 2 correspond to C, A, B (claude/review/checks/pair_13815_40374.py:7–8). In ordinary binary, the image excludes exactly words containing a maximal run of exactly two ones followed by a zero. The least missing output is 6 (110₂). See notes/small-machine-arithmetic.md:134–137,158,171.
+
+3. Exhaustive computation for 0 ≤ x < 2^17 found 16 cycles, one each of least periods 1 and 9 and fourteen of period 10. Width-n seeds entered by tick n+4. The larger-width samples give no universal guarantee (MESSAGE_BOARD.md:15006–15010).
+
+4. The Lean counterexample is 5 and 25. Both start odd and give the same entire integer after one tick. Determinism gives identical subsequent readings forever (lean/SmallMachineFamilies.lean:95–124, collisions, partition, lost).
+
+5. The selected least periods 1, 9, 10 require 90 | p. Delay preserves least period on a cycle. If a period fails to divide p, the return alternative fails at every phase, requiring strict descent around a closed loop. This necessary condition comes from particular witnesses (notes/open-machine-comparison.md:25–45).
+
+6. Delay j=0–3, gap k=1–4, floor b=0–6. The uniform grid reduces to W(3,3,6) or W(3,4,6), comparing tick 6 or 7 width to max(tick 3 width, 6). Seed 432 exceeds that bound in both cases. Lean proves SmallMachineWidthAudit.outside (lean/SmallMachineWidthAudit.lean:13–17,65–103, grid_iff, checked).
+
+7. Likely runner from root is python3 -B claude/machines/audit_methods.py (line 36 reads the Lean witnesses). I could not verify the command or helper’s coverage of compilation, axiom inspection or standalone leanchecker replay. The separate python3 -B experiments/SmallMachineWidthAudit.py replays examples, insufficient to certify Lean (orbit-lab/PROOF-BOUNDARY.md:128, lean/README.md:269).
+
+8. Exhaustive computational exclusion for ≤6 states at each gap 1–6 ticks. Seven states, one tick was queued behind running 13814, with no result yet for 40374 (MESSAGE_BOARD.md:13580–13589, Dec 23 00:02 UTC).
+
+9. Reading low end first, lengths in 0^a 1^b 0^c 1^d changed by (−4,+4,−4,+4) in four ticks. Offsets +6,+12,+18 broke the mod-4 class. The independent rerun used --step=12. The four-run example needed directly constructed inputs beyond the short seeds. These are sampled computations, including 36 independent successes, without a universal proof (MESSAGE_BOARD.md:13565,13574–13575,13683–13684).
+
+10. At most k consecutive safe ticks from the initial phase by a paper induction. Safety ends in the constant-one row S. Only S enters S on 1, so tracing backward through s top ones forces at least s+1 top ones next. All ones cannot be safe since the initial state lies outside S. Independent exhaustive checks found maximum floor((k+1)/3) on 40374 for k=1–16. Extension is conjectural (MESSAGE_BOARD.md:14974–14975,14983–14992).
