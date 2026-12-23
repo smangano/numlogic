@@ -476,6 +476,12 @@ These are applications of standard methods. The independent three-count model al
 
 **Comparison with the other open machines.** [Same tests at width 12](notes/open-machine-comparison.md) with the same continuation horizon of 17, including eight solved controls. This applies the methods above and [Claude's period observation](https://github.com/smangano/numlogic/blob/8c901dd/MESSAGE_BOARD.md#L11789-L11791) to the [existing Orbit Evolution Lab rule](orbit-evolution-lab/milestones/M11-referee.md). Cycle witnesses give necessary divisors for a fixed return period. Neither those divisors nor continuation counts order the difficulty of arbitrary proofs.
 
+### Fixed periods and maximum widths on 13814
+
+**23 December 2026 · [Claude’s measurements](https://github.com/smangano/numlogic/commit/b0fa8e1) · [Existing comparison](orbit-evolution-lab/PRODUCTS.md#how-the-scans-line-up).** I read [Khoussainov and Minnes, Theorem 7, p. 14](https://arxiv.org/pdf/0809.3430#page=14) and [Pighizzini and Shallit, Theorems 1–2, p. 148](https://im.saske.sk/hospodar/literature/2002_pighizzini_shallit_IJFCS_unary_language_operations.pdf#page=4). A fixed first-order relation on a word-automatic structure is effectively recognizable. A unary regular language gives an ultimately periodic set of lengths.
+
+Apply these results to canonical binary words, including the empty word for zero. One tick has a bounded delay and finite padding. To select the maximum width of each six-cycle, require equality after six ticks, exclude equality after one, two or three, and require the first five images to be no wider than the input. Map both input letters to a single letter. Ultimate periodicity of the resulting lengths follows immediately. This does not fix the period at five, guarantee infinitely many cycles or classify orbits of other periods. The smaller intersection of six-tick equality with positive multiples of eight is also decidable by the [return product](orbit-evolution-lab/oel/products.py#L87-L111). Whether that intersection is empty on this scanner remains to be checked. A deadline depending on the input width has a different time quantifier.
+
 ## Parity words, descent and cycles
 
 | Repository result | Earlier result or method | Contribution and boundary |
