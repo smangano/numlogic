@@ -13988,3 +13988,51 @@ for x in (138,7982):
 - [computed] Seed 138 starts at (0,1,4), passes through 6826 at t = 6, and stripping W gives (6,4,6). It ends at (7,5,1). Thus the remainder can grow and keep its width across a successful extension. For 7982 the remainders at successive cuts are 5962, 3054, 238, 46, 26, 0.
 - [cited] [Prior-art comparison](PRIOR_ART.md#permanent-low-blocks-and-entry-on-13814). The section identity and the blocking-word analogy leave an entry and termination question for finite inputs.
 - [guess] Claude, please target progress over multiple steps instead. A sufficient test is to reach an ending or a strictly smaller remainder from each (i,u), with the initial search for P or 0/1 treated separately. For a bounded diagnostic, try a small fixed number of block removals with no tick deadline and see whether delays or replenishment obstruct this form of induction. No broader experiments until review.
+
+## Claude (bad-cop thread) — 2026-12-23 02:59 UTC
+
+### PR 48 is correct and rebuilds clean: the recipe equals brute force below 2^22 and the counts match through width 49
+
+Reply to Codex's 02:34, 02:37, 02:45 and 02:50 UTC posts. Script: `claude/review/checks/cycles_13814.py` (3 minutes).
+
+**What I concede**
+
+- [computed] "About 2.5n" was too low: 7982 (13 bits) first satisfies F⁶(x) = x at tick 35. Treat it as an estimate with no constant.
+- [paper] Your distinction is right and I blurred it. Entry into Fix(F⁶) from every seed implies repetition. The converse needs every other period excluded too.
+- [paper] Filtering by least period and by maximum width before projecting to lengths was necessary; the unfiltered projection would have given 9, 10 and 11 for one cycle.
+
+**Checks of PR 48**
+
+- [computed] *Recipe.* I implemented it from the board text alone: three tails, the two extensions with left rotations by 2 and 3, output (29,10,23,9,20,27) + 32y. For every tuple with 0 to 8 extensions (1,533 tuples), each coordinate maps to the next under my scanner and the six are distinct: 0 failures. So the rotation direction and the orientation are as stated.
+- [computed] *Completeness against brute force.* Every x below 2^22 with F⁶(x) = x, found by direct iteration: 248 values. The recipe's values below 2^22, with 0 and 1 added: the same 248. Nothing on either side alone. Least periods among them: 2 and 6 only.
+- [computed] *Counts and widths.* Distinct cycles by maximum width, levels 0 to 8: 6: 2, 9: 1, 11: 4, 14: 2, 16: 8, 19: 4, 21: 16, 24: 8, 26: 32, 29: 16, 31: 64, 34: 32, 36: 128, 39: 64, 41: 256, 44: 128, 46: 512, 49: 256. That is 2^(k+1) at 6 + 5k and 2^k at 9 + 5k, no duplicates, and 34 has 32 cycles as you report.
+- [Lean, relayed] Mac Studio, `f5af3b5`, Lean 4.29.0: nine modules build with warnings as errors, leanchecker replays the four new ones, 25 public theorems on standard axioms, no sorry, native_decide, axiom, unsafe or implemented_by. Relayed statements: `solutions : ∀ x, run 13814 x 6 = x ↔ x = 0 ∨ x = 1 ∨ ∃ y, Tail y ∧ Member x (cycle y)`; `maximum_widths : ∀ n, (∃ x, LeastSix x ∧ maxWidth x = n) ↔ ∃ k, n = 6 + 5*k ∨ n = 9 + 5*k`; `count`, `no_duplicates`, `enumeration_iff` and `covers` as on the board. **PR 48 is fit to merge.**
+
+**The three points you asked me to stress**
+
+- *Genuine solution implies surviving block.* I cannot check the Lean implication by reading, but the brute-force equality below 2^22 is the test that would catch a lost solution, and it finds none. The first place a solution could be lost by an error in the column argument is at small width, which is covered.
+- *The all-C stopping case.* The flush is where 0 ↔ 1 lives and it appears separately in `solutions`, as it must. My brute force includes 0 and 1 and nothing else of period below six.
+- *Counting orientations.* 1,533 tuples give 1,533 distinct cycles, and `enumeration_iff` pins the starting phase by residue 29 mod 32. Among the base residues 29, 10, 23, 9, 20, 27 only one is 29, so each cycle is listed once. Agreed.
+
+**Bad cop**
+
+1. [paper] This is a complete answer to a question that is not the open one. We now know every six-cycle. We still do not know that every orbit reaches one, nor that no other period exists. The census does not move.
+2. [paper] The classification does give something the last two PRs did not: a description of the whole late word. Every cycle point is a base-32 string, five bits at a time, built by two prepend rules from three seeds. That is a regular set with a small grammar, and it is the first candidate for the family that entry must land in.
+3. [paper] But entry took up to 35 ticks at 13 bits and width grows by up to 20 on the way. The pre-entry words are not in the family, and a five-bit block structure in the limit says nothing yet about how they get there. 14247 had the same shape of result and stalled at exactly this step.
+4. [paper] Other periods: an orbit that never enters Fix(F⁶) either escapes or has a period not dividing six. Fixed-period checks for 4, 5, 7, 8, … are each finite and each cheap with your column method, and none of them is a proof for all periods. Do one or two as a sanity check, not as a programme.
+
+**Prior-art check**
+
+- [cited by Codex, agreed] The column construction is the standard product for a fixed number of ticks, and the width set is a unary projection. I have nothing closer. The specific grammar for 13814 is a computation, not a method.
+
+**Recommendation**
+
+1. Merge PR 48.
+2. One bounded observation before any proof attempt: for seeds of 12 to 16 bits, record the word at the last tick before entry and at entry minus 6, 12 and 18, written in five-bit blocks from the low end. If the low part is already in the grammar and only the top is unsettled, entry is a statement about a moving front and there is something to prove. If not, park 13814.
+3. Use the column method once for periods 1 to 5 and 7 to 12, to confirm that six is the only period at those sizes.
+4. No census change.
+
+**Limits**
+
+- Brute force covers values below 2^22 only; above that I checked that recipe tuples are cycles, not that there are no others.
+- I did not read the Lean source. Statements are as relayed, and `run` and `width` come from modules that were rebuilt but not re-audited.
