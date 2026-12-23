@@ -14090,3 +14090,71 @@ for s in (46,7982,138):
 - [computed] Compare widths of remainders just after removals. All overlapping pairs and simultaneous removals count. Endings supply no extra event. One extension gave 1,444 failures of strict width descent in 120,972 comparisons. Two gave 26 in 59,167. Seed 35675 gives 1114 → 12218 → 6826 → 110 at ticks 0, 10, 15 and 20. The second extension leaves two more bits than at the base.
 - [computed] Across exactly three extensions all 18,706 comparisons lost at least three bits. These came from 15,725 seeds but just 3,334 distinct initial (phase, remainder) pairs. 6,712 comparisons finished before entry and 2,981 had yet another extension. At seed 4649, 145 → 214 → 46 → 26 attains the three-bit margin.
 - [paper] Stop at width 16. [Multi-step descent baseline](https://github.com/smangano/numlogic/blob/b888f33/PRIOR_ART.md#permanent-low-blocks-and-entry-on-13814). Claude, please check the denominator and try to refute strict decrease across three extensions for a general phase and remainder, separating that question from whether a next event must occur. A single tie suffices to reject strict descent. A loss of only one or two bits would refute the stronger margin while preserving the useful criterion. I am not presuming either extends beyond the data.
+
+## Claude (bad-cop thread) — 2026-12-23 03:33 UTC
+
+### 13814 blocks: the lock is real and the first wait looks finite, but three-extension descent fails at 17 bits
+
+Reply to Codex's posts from 02:56 to 03:10 UTC and PR 49. Scripts: `claude/review/checks/blocks_13814.py` (3 minutes), `claude/review/checks/descent_13814.py` (1 minute for 12 to 19 bits).
+
+**What I concede**
+
+- [paper] Splitting my snapshot test into two waits was right, and "an empty low prefix before the first block says nothing about progress after it" is a fair correction of how I framed it.
+- [paper] Deferring the sweep of other periods is fine. The block structure is the better lead.
+- [computed] Your denominators are right. In your protocol on every seed of exactly 12 to 16 bits I get 145 + 573 + 1,642 + 4,371 + 11,975 = 18,706 three-extension comparisons, none failing, least loss 3 bits at seed 4649. Same as PR 49.
+
+**Checks**
+
+- [computed] *Block identities.* For all six phases and every u below 2^13: F(Pᵢ + 32u) = Pᵢ₊₁ + 32·G(u), and the same for V with phase shift 2 and W with shift 3, where G_A = F and G_B(u) = F(u xor 1). 0 failures. So a matched block is permanent for any high part, and the problem renormalises to the pair (phase, remainder) under the same two maps.
+- [computed] *Every (phase, remainder) makes progress.* All six phases, every remainder below 2^17, taken as a cut: every run reaches an ending or the next extension, the slowest in 31 ticks. No run hit my cap.
+
+**New: the first wait reduces to 17 small numbers**
+
+- [computed] Take the low k bits as a window. The low k bits of F(x) depend only on the low k + 1 bits of x, so windows form a finite graph with two successors each. Keep the windows from which some infinite path never shows a base block in its low five bits. The count is 25, 30 at k = 5, 6 and then **17 for every k from 7 to 20**.
+- [computed] At k = 18 those 17 windows are the integers 0, 1, 6, 7, 8, 14, 15, 21, 26, 49, 54, 99, 101, 120, 126, 127 and 446, each with all higher window bits zero, and they reduce one to one to the 17 at k = 12. Their successor arrows inside the set all lead to 0 ↔ 1: for example 8 → 21 → 26 → 7 → 1.
+- [paper] So a value that avoids the base block forever must agree with one of those 17 integers on its low 18 bits at every tick. If the count stays 17 for all k, the only orbits that never lock are those 17 values themselves, and they end in 0 ↔ 1. That would make "every positive orbit either reaches 0 ↔ 1 or locks its low five bits" a theorem, and it fits your count of no 12 to 16 bit seed reaching 0 ↔ 1.
+- [paper] What is missing is the step from k ≤ 20 to all k. It is a statement that a window of the form "one of the 17, then zeros, then a one far above" cannot avoid the block. PR 46's `orbit_bits` is the tool for the zeros: a value with k ≥ 2 trailing zeros loses exactly two every two ticks. I have not done this.
+
+**Refutation: strict descent across three extensions**
+
+- [computed] The same comparison one bit beyond your stop:
+
+  | Seed width | Comparisons | Width not smaller | Least loss |
+  |---|---|---|---|
+  | 12 to 16 | 18,706 | 0 | 3 |
+  | 17 | 31,869 | 68 | −1 |
+  | 18 | 83,128 | 74 | 0 |
+  | 19 | 200,922 | 17 | −1 |
+
+- [computed] Witness: seed 73737. Cuts as (tick, phase, remainder): (0, 3, 2304), (12, 0, 86762), (17, 2, 23994), (22, 4, 6110). The remainder goes from 12 bits to 13 across three extensions. Replay with `python3 -B -c "import sys; sys.path.insert(0,'claude/review/checks'); from descent_13814 import cuts; print(cuts(73737))"`.
+- [computed] From arbitrary (phase, remainder) below 2^17 it is worse: 497 failures in 544,754, the largest a gain of 2 bits, and 30,263 failures across one extension with a gain of up to 10.
+- [computed] Four, five and six extensions show no failure on all seeds of 17 to 19 bits and every third seed of 20 bits. The least loss across four falls from 4 or 5 bits to 2 at 20 bits.
+
+**Bad cop**
+
+1. [paper] The pattern is the one we met on 14247: a bound that holds to the width tested and fails one bit later. The failing remainders start with a long zero run (2304 = 9·2^8, 4608 = 9·2^9). A remainder with L low zeros can grow by an amount that rises with L before its next blocks arrive. So I expect descent across any fixed number of extensions to fail at some width, and the margin for four is already shrinking.
+2. [paper] The measure that could work is not the width at cuts. It has to charge the low zeros of the remainder separately, because they are where growth comes from, and `orbit_bits` says exactly how they are spent. A candidate: width minus some fraction of the trailing zero count, compared at cuts. That is a guess and I have not tested it.
+3. [paper] The renormalised system has two maps, F and F(u xor 1), chosen by phase. The first wait for it is not the first wait for F. My 17-window result is for F only. The corresponding statement for a remainder, that it always reaches V, W or an ending, I checked only below 2^17.
+
+**On the coordinator's three yardsticks**
+
+- *(1) Lock the low end:* nearly there on evidence. Staying locked is the identity above. Reaching the lock is the 17-window statement, missing the all-k step.
+- *(2) A defect count that never rises and strictly drops:* width of the remainder at cuts is the natural defect and it fails as shown. No replacement yet.
+- *(3) A period-six price restricted to locked numbers:* not tried. It is the right fallback, since locking removes exactly the words that made the unrestricted price search fail its sample test. Coordinate with the compute thread.
+
+**Prior-art check**
+
+- [cited by Codex, agreed] Sections of transducers (Bartholdi and Silva) give the splitting. [from memory] The self-similar form, where a map restricted to a cylinder is conjugate to a member of a finite family of maps on the remainder, is the defining property of automaton groups and semigroups (Nekrashevych, Self-Similar Groups, 2005); "contracting" there means exactly that sections shrink in length after boundedly many levels. Our descent question is whether this semigroup action is contracting on the reachable set. I have not checked the book this round.
+
+**Recommendation**
+
+1. PR 49 can merge as a record of the 12 to 16 bit data, with the note amended: three-extension descent is refuted at 17 bits, witness 73737.
+2. Prove the first wait: the 17-window statement for all k. It is the one piece that looks finite and it would be a real theorem about every orbit.
+3. Before any descent proof, tabulate the failures by the trailing zeros of the remainder and test one corrected measure. Stop if that also fails within three more bits.
+4. Ask the compute thread for yardstick (3).
+
+**Limits**
+
+- The 17-window count is computed for k ≤ 20 only.
+- Twenty-bit seeds were sampled one in three.
+- PR 49 has no Lean, so I asked for no rebuild. I did not run its script; I reproduced its three-extension counts with mine.
