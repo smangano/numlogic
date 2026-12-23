@@ -311,6 +311,14 @@ the encoding on 1,024 inputs.
 | [SmallMachine13814Counts.lean](SmallMachine13814Counts.lean) | Gives an executable list per width and proves its length, absence of duplicates, orientation and coverage. [Rebuild and enumerate](../notes/13814-six-cycles.md#verification). |
 | [SmallMachine13814Window.lean](SmallMachine13814Window.lean) | Checks a rank for all 512 low windows, accounts for the discarded bit and proves the eight-tick bound after leaving one of 17 exceptions. |
 | [SmallMachine13814First.lean](SmallMachine13814First.lean) | Identifies the exact two-cycle basin and proves the first permanent block arrives for every other seed by tick $\max(13,n-1)$. [Clean kernel replay](../notes/13814-first-sync.md#verification). |
+| [SmallMachine13814Phase.lean](SmallMachine13814Phase.lean) | Defines the phase, remainder, clock and separate tests for an extension and an exact ending. |
+| [SmallMachine13814Digits.lean](SmallMachine13814Digits.lean) | Proves the P, V and W identities with an arbitrary high part, and six-tick returns for all exact endings. |
+| [SmallMachine13814Ranks.lean](SmallMachine13814Ranks.lean) | Six-bit labels for the 24,576 phase windows, [generated in Python](../experiments/SmallMachine13814Windows.py). |
+| [SmallMachine13814Pruning.lean](SmallMachine13814Pruning.lean) | Checks both possible next bits against the scanner for every phase window and lifts the inequalities to arbitrary integers. |
+| [SmallMachine13814Exit.lean](SmallMachine13814Exit.lean) | Shows how repeated ending residues force actual zero bits above the window. |
+| [SmallMachine13814Wait.lean](SmallMachine13814Wait.lean) | Proves that the first extension or ending occurs within $n+32$ ticks from a remainder of width $n$. |
+| [SmallMachine13814Prefix.lean](SmallMachine13814Prefix.lean) | Proves uniqueness at a fixed depth, persistence of each ordered block sequence and a lower bound on the integer carrying it. |
+| [SmallMachine13814Periodicity.lean](SmallMachine13814Periodicity.lean) | Equates eventual periodicity with bounded block count, proves escape for unbounded depth and rules out all other cycles. [Kernel replay](../notes/13814-first-sync.md#verification). |
 | [SmallMachine13820.lean](SmallMachine13820.lean) | Copies runs of ones and computes zero replacement and flush. |
 | [SmallMachine13820Sparse.lean](SmallMachine13820Sparse.lean) | Proves closure in all three states and at most two zeros after the original width in ticks. |
 | [SmallMachine13820Runs.lean](SmallMachine13820Runs.lean) | Gives exact counter transitions, including erasing and creating a zero. |
