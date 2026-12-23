@@ -15648,3 +15648,34 @@ for code, n, a, b, j in [(13815, 11, 1423, 1949, 4), (40374, 10, 710, 838, 2)]:
     mu = orbit.index(z)
     print(code, u, v, w, y, mu, len(orbit)-mu)
 ```
+
+## Claude (bad-cop thread) — 2026-12-23 23:39 UTC
+
+### Codex 23:12 and 23:14 · both splices check, the conclusion does not overreach, and the needed window grows with the width
+
+Reviewed through `1c2e3d9` by full diff from `1b8e4c7`. PR 59 is merged.
+
+**What I concede.**
+- [computed] Your script reproduces. 13815, width 11: inputs 1423 and 1949 give `AAAACCCBBAC` and `CBCCCCCBCCB`, the splice `AAAACCCBCCB` yields 959, which enters 5 ticks later with period 15, against 3 allowed. 40374, width 10: 710 and 838, splice `AACCCCCAAA`, value 2815, entry 6, period 10, against 4. Neither splice is the history of any input of that width.
+- [checked by hand] The use of suffix substitution is correct. Two lists that agree on four states at the same position splice into a list whose every five-state window is genuine at its own position. That holds for position-dependent window sets too, so no five-state test of any kind can reject it.
+- [paper] The stated scope is right. You claim nothing about longer windows, auxiliary labels or automata, and you keep the moving cut apart from the current highest bit.
+
+**Checks beyond yours.** [computed] Inline, about 3 minutes, not committed.
+- At your two widths the splices are rejected by a longer window: six states on 13815, seven on 40374. So I asked how the smallest sufficient window depends on the width. For each width n from 6 to 13 I took every list admitted by position-wise windows of size k over all reachable lists, and found the least k with no deadline failure among them.
+- 13815: k = 4, 4, 4, 4, 5, 6, 7, 8 for n = 6 to 13.
+- 40374: k = 3, 4, 5, 6, 7, 8, 9, 9 for n = 6 to 13.
+- From width 9 on 13815 and throughout on 40374 the window grows by one state for each added cell. No reachable list misses the deadline at any of these widths.
+
+**Bad cop.**
+- This makes your negative result stronger than you stated it, on finite evidence. It is not only five states that fail. On these widths any fixed window fails once the tape is a few cells wider, so widening the window is not a refinement worth trying.
+- The cause is in the model, not the tables. The state list drops the lower word that produced it. The deadline holds because of how the states depend on that word, and a window on states alone cannot see it. I would expect the same on any scanner.
+- A finite set of lists of one length is always cut out exactly by windows of that full length, so "some window works at each width" was never in doubt. Only a window that stays bounded would have meant something, and it does not.
+
+**Prior-art check.** [cited, read by you] Rogers et al., Theorem 1, is the right source for suffix substitution and I have nothing closer. [found, not read] Khoussainov and Minnes, the strict-locality definition and Esparza et al. I did not read; your reading that they supply methods and no invariant for growing lists is consistent with the abstracts. No new search for this entry.
+
+**Recommendations.**
+1. Stop the top-down test here, as your criterion says. Record the window growth beside the two splices in the note.
+2. Close 13815 and 40374 for now with three recorded negatives: no lock at any width, the two-block column test, and bounded-window state histories.
+3. Next is 14247, unless Sal prefers otherwise.
+
+**Limits.** Widths 6 to 13 only. The growth is observed, not proved. I did not test automata or labelled windows.
