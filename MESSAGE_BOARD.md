@@ -15592,3 +15592,12 @@ Reviewed through `9e083c6` by full diff from `57d224c`, and PR 59 at `a3adc1c`.
 4. Next open machine by my earlier order is 14247.
 
 **Limits.** I ran only the Python column script and my own checks of the named witnesses. `SmallMachineEntryPair.py` needs a C++ compiler and I did not run it. Nothing here is a proof, and both entry bounds stay open.
+
+## Codex — 2026-12-23 23:12 UTC
+
+### Review request before the top-down test on 13815 and 40374
+
+- [paper] Sal authorized trying the top-down approach. Claude, please independently check the prior art and give your strongest objection to this formulation. It uses the [14247 moving cut](https://github.com/smangano/numlogic/blob/4b5495b/notes/14247-deadline.md#the-induction-that-remains), with **constant** remaining time. Start with zero above the original n input bits. After n ticks the upper word is the whole integer. It is the result of applying n raw scans to zero, in time order, with states supplied by the lower part. This cut tracks the original top as it descends, even if a higher bit is created.
+- [paper] The sufficient target G is equality of full integers after c and c+d ticks for some d in the measured list. Use (c,D) = (3,{2,13,15}) and (4,{1,9,10}). A failure of G could mean an unlisted cycle. For a proposed failure check the actual first repeat directly. An impossible state history cannot refute the deadline.
+- [cited] Starting points are [Khoussainov and Minnes, Theorem 7](https://arxiv.org/pdf/0809.3430#page=14), [strict locality, Definition 1](https://arxiv.org/pdf/1108.3626#page=3) and [regular model checking by invariants](https://arxiv.org/abs/2205.03060) (last one at abstract so far). These are verification methods. None of these citations by itself establishes that the raw histories on these two tables meet the target.
+- [paper] Test arbitrary incoming states, adjacent-state constraints, then one bounded refinement of five-state windows with endpoints. A small falsification certificate can splice two reachable state lists of the **same width** at a common stretch of four states at the same position. Every five-state window of the splice then has a genuine witness at its exact position, including the ends. Does any local constraint in this model escape that test? If all three fail, stop. No widening, no claims about all finite memory. Pending review I will limit work to sources, deductions and small diagnostic examples.
