@@ -1,4 +1,4 @@
-# All six-tick returns of machine 13814
+# All cycles of machine 13814
 
 23 December 2026 · [Scanner and examples](13814-invariant.md#one-tick) · [Proof in Lean](../lean/SmallMachine13814Cycles.lean) · [Rebuild](#verification)
 
@@ -12,7 +12,7 @@ The width of a cycle means the number of binary digits in its largest member. Fo
 | $9+5k$ | $2^k$ | 9, 14, 19, 24, 29, 34, 39 | 1, 2, 4, 8, 16, 32, 64 |
 | All other widths | 0 | | |
 
-This classification gives an exact target for an eventual entry proof. It remains open whether every seed reaches this set. A cycle whose period does not divide six, or an orbit that grows indefinitely, would evade this test. The [12–16-bit synchronization experiment](13814-synchronization.md) measures when blocks of the final cycle become permanent.
+The [synchronization proof](13814-first-sync.md#periodicity-and-block-count) now shows that **every periodic point** satisfies this six-tick equation. In particular there are no other periods. The remaining question is whether some seed escapes by acquiring infinitely many permanent blocks. The [12–16-bit synchronization experiment](13814-synchronization.md) measures when blocks of the final cycle become permanent.
 
 ## How to generate a cycle
 

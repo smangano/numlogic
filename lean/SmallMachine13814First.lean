@@ -52,7 +52,7 @@ theorem above_exception (j r u : Nat) (hr : r ∈ exceptions) (bit : ¬ 2^j ∣ 
     · obtain ⟨t,ht,hit⟩ := odd_exit (u := u) hr (by omega)
       exact ⟨t,by omega,hit⟩
 
-private theorem fits (x : Nat) : x < 2^width x := by
+theorem fits (x : Nat) : x < 2^width x := by
   induction x using Nat.strongRecOn with
   | ind x ih =>
     by_cases hx : x = 0

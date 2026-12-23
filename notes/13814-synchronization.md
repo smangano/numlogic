@@ -29,7 +29,7 @@ G_{q_i}(W_i+32u)&=W_{i+1}+32G_{q_{i+3}}(u).
 \end{aligned}
 $$
 
-For each of the 18 cases the script checks the five emissions, the state reached and the next emission for both possible input bits. That sixth emission matters because a tick discards one bit. The remaining high part is arbitrary. A permanent block changes digits as its phase advances, while its identity as P, V or W persists. This local argument is separate from the [Lean proof of the cycle set](../lean/SmallMachine13814Cycles.lean).
+For each of the 18 cases the script checks the five emissions, the state reached and the next emission for both possible input bits. That sixth emission matters because a tick discards one bit. The remaining high part is arbitrary. A permanent block changes digits as its phase advances, while its identity as P, V or W persists. The [Lean block identities](../lean/SmallMachine13814Digits.lean) verify this for all high parts. The [prefix theorem](../lean/SmallMachine13814Prefix.lean) proves persistence of the entire ordered word.
 
 ## Initial synchronization
 
@@ -156,7 +156,7 @@ After P, two logically independent obligations remain.
 1. Whenever the remainder is unfinished, an ending or another extension must eventually arrive. This excludes waiting forever with only finitely many permanent blocks.
 2. Infinitely many extensions must be excluded. A natural-number measure decreasing over successive groups of extensions would suffice. The three-extension width test fails.
 
-A [separate phase-dependent argument](13814-first-sync.md#later-blocks) addresses the first obligation using both predecessors and successors. It awaits independent review. The second obligation remains open.
+The [phase-dependent Lean proof](13814-first-sync.md#later-blocks) settles the first obligation using both predecessors and successors. The [equivalence theorem](13814-first-sync.md#periodicity-and-block-count) shows that the second obligation is exactly what remains open.
 
 ## Reproduce
 
