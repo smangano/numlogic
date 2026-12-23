@@ -71,6 +71,54 @@ $$
 
 Two initial zeros put the two scans into C. C copies the remaining initial zeros, and reading 10 takes it through A to B. This leaves the high part to two scans from B. State B preserves an initial run of ones in reading order and emits one more at its end. An odd $w$ therefore produces at least three low ones after the two B scans. This proves the ending 11101, including when there are other bits above it. The earlier [whole-word shift](../lean/SmallMachine13814Block.lean#L113-L123) follows when $w$ consists entirely of ones.
 
+## Six ticks and multiples of eight
+
+**Zero is the only multiple of eight that returns to itself after six ticks.** This covers all input widths. Every point on a cycle whose period divides six also returns after six ticks. Thus every positive point on such a cycle has at most two trailing zeros. The [example above](#a-complete-example) attains the bound at 948. The exception matters because zero and one alternate.
+
+### Proof by halving
+
+1. **Look at the last seven bits.** Each tick discards one low output bit. Since the scanner reads from low to high, the first $m$ bits after $t$ ticks depend only on the first $m+t$ input bits. For the parity of $F^6(x)$ this gives seven bits. Among the sixteen possible multiples of eight modulo 128, only residue zero produces an even result. [Lean checks all sixteen cases and proves the reduction to seven bits](../lean/SmallMachine13814Six.lean#L15-L40).
+2. **Remove one zero.** The row for C gives $S_C(2u)=2S_C(u)$. The [two-zero rule](../lean/SmallMachine13814Block.lean#L58-L75) gives $F^2(4u)=S_C^2(u)$. Applying this rule three times gives $F^6(64u)=S_C^6(u)$, so [doubling commutes with six ticks on multiples of 64](../lean/SmallMachine13814Six.lean#L42-L71).
+
+   $$
+   F^6(128u)=S_C^6(2u)=2S_C^6(u)=2F^6(64u).
+   $$
+
+3. **Take the least positive witness.** It has an even result, so the first step forces it to be $128u$. The second step makes $64u$ a smaller positive witness, which is impossible. [Lean proves the equivalence and the bound at every phase](../lean/SmallMachine13814Six.lean#L73-L102).
+
+The proof leaves open how late a positive multiple of eight can occur during a transient or on a cycle of another period.
+
+### Independent finite-state check
+
+Run the following with Python 3 from `orbit-evolution-lab/`. The [existing comparator](../orbit-evolution-lab/oel/products.py#L87-L111) reads the required three zeros first, then either bit. A mismatch in an emitted bit is permanent. A positive canonical input can end only after a one. At each such end, `fails` flushes all six layers with twelve zero clocks and checks for a mismatch.
+
+```python
+from oel.products import _return_product
+
+rows = [divmod(13814 // 6**i % 6, 2) for i in range(6)]
+p = _return_product(rows, 0, 6, (), lambda *args: (), lambda s: False, [])
+s = p.initial
+for _ in range(3):
+    s = p.advance(s, 0, False)
+todo, seen = {s}, set()
+edges = ends = 0
+while todo:
+    s = todo.pop()
+    seen.add(s)
+    if s[0]:
+        ends += 1
+        assert p.fails(s)
+    for bit in (0, 1):
+        r = p.advance(s, bit, False)
+        if r[1]:
+            edges += 1
+            if r not in seen:
+                todo.add(r)
+print(len(seen), edges, ends)
+```
+
+The result is `15 15 7`. Of the 30 transitions from 15 reachable states, 15 preserve equality so far. All seven possible stopping states fail after padding. Exploring states instead of limiting the input width accounts for arbitrarily long runs of zeros.
+
 ## Scope and verification
 
 The [prior-art comparison](../PRIOR_ART.md#entry-conditions-for-13814) explains why fixed-depth image tests are standard. The contributions here are the explicit restrictions for this table, their formal verification, and the prediction for later values. We still lack a bound on how much the upper part can grow before and between visits. No machine changes classification.
@@ -82,16 +130,16 @@ cd lean
 export LEAN_PATH="$(mktemp -d)"
 set -- SmallMachineSlow SmallMachinePump SmallMachineRegular SmallMachineBound \
   SmallMachine13820 SmallMachine13814Image SmallMachine13814Invariant \
-  SmallMachine13814Block SmallMachine13814Obstruction
+  SmallMachine13814Block SmallMachine13814Obstruction SmallMachine13814Six
 for m do
   lean -DwarningAsError=true -o "$LEAN_PATH/$m.olean" "$m.lean" || exit 1
 done
 "$(lean --print-prefix)/bin/leanchecker" -v "$@"
 {
-  echo 'import SmallMachine13814Block'
+  echo 'import SmallMachine13814Six'
   echo 'import SmallMachine13814Obstruction'
   awk '/^theorem / {print "#print axioms SmallMachine13814." $2}' SmallMachine13814*.lean
 } | lean --stdin
 ```
 
-All nine modules replayed. The 36 named public theorems in the four new files used only subsets of `propext`, `Classical.choice` and `Quot.sound`. The finite checks use the Lean kernel.
+All ten modules replayed. The 44 named public theorems in the five 13814 files used only subsets of `propext`, `Classical.choice` and `Quot.sound`. The finite checks use the Lean kernel.
