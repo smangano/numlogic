@@ -42,6 +42,9 @@ def check_certificate(cert):
     weak = {(i, "W") for i in range(6)}
     ok, found = check_rules(cert, weak, strict)
     expect(ok, True, "rule inequalities including strict V")
+    # A word can gain high padding when matching a five-bit block.
+    # This identity makes the score independent of that choice.
+    expect(mv(matrices["0"], cert["v"]), cert["v"], "padding at the high end")
     print("Strict locks:", " ".join(f"{lab}{i}" for i, lab in found))
 
 
@@ -50,8 +53,7 @@ def row_text(row):
 
 
 def worked_example(cert):
-    matrices, start, end = cert["M"], cert["u"], cert["v"]
-    expect(mv(matrices["0"], end), end, "padding at the high end")
+    matrices, start = cert["M"], cert["u"]
     for i, bits, j, label in LOCK:
         row = start[i]
         for bit in bits:

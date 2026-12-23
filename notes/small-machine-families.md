@@ -27,10 +27,10 @@ each representative and classifies the width, weighted, Gray, ranking
 and growth tests that can be excluded.
 
 The [classification in Lean](../lean/SmallMachineFamilies.lean) checks the
-partition and the reductions. The [updated count](../lean/SmallMachine13814Census.lean)
+partition and the reductions. The [updated count](../lean/SmallMachine40338Census.lean)
 retains the original audit list for reproducibility. Including the original
-computational width certificates, the count is now 3,765 tables with cycling
-for all inputs, 398 with an escaping input, and 13 open, out of 4,176.
+computational width certificates, the count is now 3,766 tables with cycling
+for all inputs, 398 with an escaping input, and 12 open, out of 4,176.
 
 For comparison with shortcut Collatz there are two useful answers.
 
