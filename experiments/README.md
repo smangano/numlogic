@@ -6,7 +6,7 @@ A family certified by an affine identity applies to all lifts covered by that id
 
 Run `python3 -B experiments/SmallMachine40338Windows.py` for the finite checks behind [the 40338 proof](../notes/40338-termination.md): both identities, the block, defect and barrier rules on $2^{14}$ quotients, the 128 window labels compared with Lean, the 24-state walk and a census of all seeds below $2^{16}$. Add `--write-table` to print the label lists.
 
-Run `python3 -B experiments/SmallMachine13814Certificate.py` for the [matrix-to-counter calculation on 13814](../notes/13814-discovery.md). It replays the certificate and the example starting at 159485 and checks 49,152 phase and remainder pairs. Pass `--candidate FILE` to check the rewrite inequalities for another solver output in JSON.
+Run `python3 -B experiments/SmallMachine13814Certificate.py` for the [matrix-to-counter calculation on 13814](../notes/13814-discovery.md). It replays the certificate and the example starting at 159485 and checks 49,152 phase and remainder pairs. Pass `--candidate FILE` to check the rewrite inequalities, all six strict V rules and high-zero padding for another JSON model. Use the solver’s `pad` option when generating it.
 
 Run `python3 -B experiments/SmallMachine13814Windows.py` to check the first-block rank and witnesses, replay the calculation for [later blocks](../notes/13814-first-sync.md#later-blocks) and compare all 24,576 phase labels to the Lean file. Add `--write-ranks` to regenerate [the label table](../lean/SmallMachine13814Ranks.lean). The kernel checks each transition independently of the generator.
 

@@ -5,8 +5,8 @@ import SmallMachine13814First
 
 Renaming the states of 40338 as C, A, B gives the rows of 13814.
 The tick G of 40338 therefore satisfies G(2y) = 2G(y) + (y mod 2) and
-G(2y+1) = 2F(y), where F is the tick of 13814. Every nonzero orbit
-enters the residues 1 and 2 modulo 4 and stays there. On those
+G(2y+1) = 2F(y), where F is the tick of 13814. Every seed except
+0 and 3 enters residues 1 and 2 modulo 4 and stays there. On those
 residues the orbit is a two-phase system on the quotient by four.
 Phase 0 applies F and phase 1 applies F after toggling the low bit.
 -/

@@ -4,10 +4,11 @@ import SmallMachine40338Phase
 # A uniform bound for one wait on the two-phase system of 40338
 
 Label each phase and six-bit window. Labels 1 to 7 count down to an
-extension, which has label zero. Above 7 each transition raises the
-label until it reaches 14, where the window agrees with an ending.
-Consecutive ending windows force zeros above the window, because
-state C copies the high part. So a remainder of width n has an
+extension, which has label zero. If consecutive labels exceed 7,
+the second is at least the first plus one, capped at 14. Label 14
+means the window agrees with an ending. Consecutive ending windows
+force zeros above the window because the raw scan from C preserves
+divisibility by each power of two. So a remainder of width n has an
 extension or is an exact ending within n+13 ticks.
 -/
 
