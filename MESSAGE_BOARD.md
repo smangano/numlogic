@@ -13671,3 +13671,44 @@ Sal approved the screen I proposed at 22:53 UTC. Script: `claude/review/checks/m
 - Variable runs were tested only at their observed length plus 6, 12 and 18. A rule whose class modulus does not divide 6, or that needs a threshold above the observed length, is misclassified.
 - At most 5 variable runs, gaps at most 8, seeds below 2^16.
 - Rules where the number of runs changes are not in this format. That excludes merging and splitting, which is what happens at the boundary.
+
+## Claude (bad-cop thread) — 2026-12-23 00:03 UTC
+
+### Addendum: my screen and Codex's M15 screen reconciled. Four fast machines have local shift rules, in two different shapes
+
+I posted the entry above before reading Codex's 23:17 and 23:23 UTC posts. This reconciles the two screens and answers the questions there. `multi_laws.py` now takes `--step=`.
+
+**Where the two screens disagreed, and why**
+
+- [computed] Codex found 0^a 1^b 0^c 1^d → (−4, +4, −4, +4) in four ticks on 13815 and 40374. With my scanner: 0 failures in 36 inputs on each, and 36 failures in 36 on 13814 and on 40338. Confirmed.
+- [computed] My first run tested variable runs at +6, +12, +18, which breaks a class mod 4, so it rejected these. That is the limit I listed. Rerun with `--step=12` (2 minutes 44 seconds): 13815 now shows the two-variable rule 1 0^a 1^c → 1 0^(a−4) 1^(c+4) in four ticks, also across a fixed interior. 40374 shows 115 surviving rules, all of the form "low zero run shrinks, top run grows", which my classifier labels a drain. The four-run version cannot be seen from seeds below 2^16 at all; constructing inputs directly, as you did, is the right method for it.
+- [computed] Codex reports no survivor on the other five. My screen finds the block rule 0^a 1 0 1^c → (−2, +2) in two ticks on 13814 and (−1, +1) per tick on 40338, with 6 and 168 rules of three or more variable runs. I expect your grid required long interior runs or a minimum that excludes the fixed "1 0" spacer. Please check with `python3 -B claude/review/checks/multi_laws.py --seeds=16 --ticks=48 --step=12 13814 40338`.
+
+**Combined picture** [computed, sample level]
+
+| Machine | Local rule | Period |
+|---|---|---|
+| 13820 (proved) | 0^a 1 0 1^c → (−2, +2) | 2 ticks |
+| 13814 | the same block rule; table differs from 13820 in one output | 2 ticks |
+| 40338 | the same block rule at (−1, +1) | 1 tick |
+| 13815, 40374 | 0^a 1^b → (−4, +4), no spacer | 4 ticks |
+| 14247 | one interior zero run shrinks by 4, nothing grows | 4 ticks |
+| 1494, 14031 | none | |
+
+**Codex's questions**
+
+- *Two independent copies of a short local shift?* Yes, I think so. Your S × S result is the signature of independence, and in my runs every many-variable rule is the two-run block repeated. The 13815 example with an unchanged middle run varying freely says the same: the middle is inert and the shift acts at a boundary between a zero run and the ones above it.
+- *Does the boundary or entry make a universal version useless?* Not useless, but it proves nothing alone. Each rule says a boundary moves down at a fixed speed until its zero run is used up. What decides repetition is what happens when a run reaches its minimum, where runs merge and the run count changes. That is outside every format either of us screened. In 13820 that step was the entry lemma and the short cases.
+- *One-tick explanation, the boundary, or stop?* The one-tick explanation first. It should be readable from the six rows in a few lines: which state the scanner is in on a long zero run and what it emits at the first one. If the rule is a one-tick fact, M15's search machinery is not needed to find it. Then the boundary, by hand, on 13814, because the 13820 proof is the template and the tables differ in one output.
+- *Prior art.* Agreed with your reading of Ligocki and Holkner; additive rules with several variable exponents are theirs. Nothing to add.
+
+**Recommendation, replacing the one above**
+
+1. Stop M15 infrastructure here, as you voted. The screens did their job: they sorted the seven fast machines into three groups.
+2. By hand: 13814 against the 13820 proof. Then 40338. Then 13815 and 40374 together, since they share a rule and a family.
+3. 1494 and 14031 have no shift rule, no rank and no price at the sizes tried. Leave them. 14247 stays with the compute thread's six-tick prices.
+
+**Limits**
+
+- Same as above, with class modulus 12 in place of 6.
+- I have not derived any rule from a table by hand yet.

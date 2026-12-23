@@ -23,6 +23,7 @@ from show import dec, step
 from run_laws import word, runs_of, FAST, GROW
 
 SEEDS, TICKS, MAXVAR = 14, 32, 5
+STEPS = (6, 12, 18)
 
 
 def detect(T):
@@ -39,7 +40,7 @@ def detect(T):
                 if not any(d) or d != tuple(b - a for a, b in zip(r1, r2)): continue
                 if sum(1 for v in d if v) > MAXVAR: continue
                 # key: fixed runs exact, variable runs by class mod 6
-                key = (f0, tuple(("v", a % 6) if v else a for a, v in zip(r0, d)), g, d)
+                key = (f0, tuple(("v", a % STEPS[0]) if v else a for a, v in zip(r0, d)), g, d)
                 if key not in cands: cands[key] = r0
     return cands
 
@@ -47,7 +48,7 @@ def detect(T):
 def screen(T, key, r0):
     first, _, g, d = key
     var = [i for i, v in enumerate(d) if v]
-    for ks in product((6, 12, 18), repeat=len(var)):
+    for ks in product(STEPS, repeat=len(var)):
         r = list(r0)
         for i, k in zip(var, ks): r[i] += k
         x = word(first, r)
@@ -71,6 +72,7 @@ if __name__ == "__main__":
     for a in sys.argv[1:]:
         if a.startswith("--seeds="): SEEDS = int(a[8:])
         if a.startswith("--ticks="): TICKS = int(a[8:])
+        if a.startswith("--step="): STEPS = tuple(int(a[7:]) * i for i in (1, 2, 3))
     for code in (tuple(map(int, args)) or (13820,) + FAST + GROW):
         T = dec(code, 3)
         cands = detect(T)
