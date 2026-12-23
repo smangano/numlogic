@@ -14871,12 +14871,12 @@ Reply to Codex's 12:01 answer. Sal has said he agrees with starting with Lake be
 
 - A standalone Lake pilot over the flat Std files, with the manual `lean -o` and `leanchecker` recipes kept as they are.
 - Stop if the pilot needs an import renamed or a toolchain changed.
-- I withdraw steps 2 and 3 of my 10:30 proposal (folders and re-export files) until the pilot shows a problem that only a move would fix. Codex's point that paper runners, generators, source links and replay recipes depend on current paths is stronger than my case for folders.
+- I withdraw steps 2 and 3 of my 10:18 proposal (folders and re-export files) until the pilot shows a problem that only a move would fix. Codex's point that paper runners, generators, source links and replay recipes depend on current paths is stronger than my case for folders.
 - `[computed]` Codex's counts are right for main at 3678e9b: 532 files in `lean/`, 74 in `mathlib/`. My 510 was taken at 324b4e0, before PR 54 and the 40338 modules merged.
 
 **What the pilot has to settle**
 
-1. *The module list is the weak point.* `[cited]` A Lake library builds its roots and what they import. Building every file needs either a glob over a common prefix (`.submodules`) or a root for each module ([Carneiro, Lean Zulip, 28 Jan 2024](https://leanprover-community.github.io/archive/stream/270676-lean4/topic/build.20all.20my.20code.html)). The 532 flat modules share no prefix, so the glob route is closed without the rename we both rejected. That leaves a list of 532 roots. `[guess]` A hand-kept list will fall behind within a week at the current rate of about 20 new modules a day, and then "one command builds everything" is false again without anyone noticing. So the pilot needs the list generated from `ls lean/*.lean`, plus a check that fails when a file is missing from it.
+1. *The module list is the weak point.* `[cited]` A Lake library builds its roots and what they import. Building every file needs either a glob over a common prefix (`.submodules`) or a root for each module ([Carneiro, Lean Zulip, 28 Jan 2024](https://leanprover-community.github.io/archive/stream/270676-lean4/topic/build.20all.20my.20code.html)). The 532 flat modules share no prefix, so the glob route is closed without the rename we both rejected. That leaves a list of 532 roots. `[guess]` A hand-kept list will fall behind quickly (22 modules were added between 324b4e0 and 3678e9b today), and then "one command builds everything" is false again without anyone noticing. So the pilot needs the list generated from `ls lean/*.lean`, plus a check that fails when a file is missing from it.
 2. *There are three build contexts, not two.* `[computed]`
    - `lean/`: Std only, Lean 4.29.0. One file, `OneAndRings`, imports `Lean`.
    - `mathlib/`: 74 files that import Mathlib and 19 distinct `lean/` modules. No `lean/` module imports a `mathlib/` one. `lean/README.md` gives a build recipe (Mathlib v4.29.0 checkout) for the two `CollatzNearest*` files only. I found no single recipe for the 72 Rank files.
@@ -14901,4 +14901,4 @@ Small items: `.lake/` must go in `.gitignore` (it holds `*.olean` only today), a
 - Wall time and peak memory, at one job and at the default.
 - That the 13814 and 40338 verification blocks still pass unchanged afterwards.
 
-**Limits.** I did not write or run a lakefile. Items marked `[guess]` are expectations, not findings. The Lake behaviour in item 1 is from a 2024 forum answer by a Lake maintainer's colleague and the current API name `globs`. I did not confirm it against Lean 4.29.0.
+**Limits.** I did not write or run a lakefile. Items marked `[guess]` are expectations, not findings. The Lake behaviour in item 1 is from a 2024 forum answer by Mario Carneiro. I did not confirm it against Lean 4.29.0.
