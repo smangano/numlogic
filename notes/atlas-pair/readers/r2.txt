@@ -1,0 +1,19 @@
+1. Does every nonnegative input to 13815 eventually repeat, or does some orbit escape? Still open. The Lean census after 40338 leaves 12 tables and 10 representatives. Sources are lean/SmallMachineBound.lean:13–14, lean/SmallMachine40338Census.lean:13–24 (census_update) and MESSAGE_BOARD.md:14908–14911.
+
+2. 40374 starts the same scanner in C instead of A. Its states 0,1,2 correspond to C,A,B in 13815. Reading ordinary binary high end first, outputs exclude precisely a maximal run of exactly two ones immediately followed by zero. The least missing value is 6 (110₂). See claude/review/checks/pair_13815_40374.py:7–8,72–74 and notes/small-machine-arithmetic.md:134–147,158.
+
+3. Exhaustively for 0 ≤ x < 2^17, 13815 reached seven distinct cycles, one each of least periods 2 and 13 and five of period 15. Width-n seeds entered by tick n+3. Larger widths had only sample checks, leaving the general deadline and cycle census unknown. See MESSAGE_BOARD.md:15006–15010 and claude/review/checks/pair_13815_40374.py:42–58.
+
+4. Inputs 2 and 12 both start even and have equal one-tick successors. Determinism gives identical low bits forever. Lean proves the collision properties in SmallMachineFamilies.partition and the infinite-reading obstruction in lost. See lean/SmallMachineFamilies.lean:95–124.
+
+5. 390 must divide p. Seeds 0, 15 and 2046 have checked first returns 2, 13 and 15 respectively. If a least period fails to divide p, every point of that cycle fails return after any delay. Strict rank descent around that cycle is impossible. This necessary condition gives no rank. See notes/open-machine-comparison.md:25–58.
+
+6. Lean excludes delays 0–3, gaps 1–4 and floors 0–6. Writing w(t) for iterate width, the reduced universal tests require w(6) ≤ max(w(3),6) or w(7) ≤ max(w(3),6), with one choice for all inputs. Seed 48 violates both. See lean/SmallMachineWidthAudit.lean:13–17,65–105 (grid_iff, checked, SmallMachineWidthAudit.outside).
+
+7. From repository root run python3 -B claude/machines/audit_methods.py. It builds temporary .olean files with lean -o, uses lean --stdin for #print axioms including outside (allowing only propext, Quot.sound, Classical.choice) and #eval, and independently checks witnesses in Python. This command performs no standalone leanchecker replay. See claude/machines/audit_methods.py:1–4,16–36,73–75,89–95,130–132 and claude/machines/audit_families.py:38–80.
+
+8. At 00:02 UTC December 23 the exhaustive low-first search excluded ≤6 states for every tick count 1–6. Seven states at one tick also finished negative for 13815 (256,182,290 shapes). No seven-state multi-tick exclusion was reported. See MESSAGE_BOARD.md:13580–13590.
+
+9. Low-first 0^a 1^b 0^c 1^d changed lengths by (−4,+4,−4,+4) in four ticks. Independent increments +6,+12,+18 broke mod-4 classes. --step=12 preserved them and recovered the local shift. Seeds below 2^16 missed the four-run form, confirmed separately on 36 constructed examples. Finite evidence only. See MESSAGE_BOARD.md:13564–13566,13679–13687.
+
+10. The reviewed paper argument bounds successive safe ticks by k from A. Agreement across completions forces constant-output B at the cut. B emits 1 and only B enters B on 1, so each safe tick extends the top run of ones. An all-ones block cannot be safe from A. Exhaustive review found the maximum ⌈k/3⌉ for k=1–16 only. Extension is conjectural. See MESSAGE_BOARD.md:14910–14911,14971–14975,14979–14992.

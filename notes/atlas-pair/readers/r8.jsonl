@@ -1,0 +1,23 @@
+{"op": "read", "value": "INDEX.txt", "start": 1, "end": 21, "scope": ".", "n": 4000, "chars": 1715}
+{"op": "read", "value": "INDEX.txt", "start": 22, "end": 90, "scope": ".", "n": 4000, "chars": 4000}
+{"op": "read", "value": "INDEX.txt", "start": 68, "end": 88, "scope": ".", "n": 4000, "chars": 3964}
+{"op": "read", "value": "lean/SmallMachine40338Census.lean", "start": 1, "end": 45, "scope": ".", "n": 4000, "chars": 1381}
+{"op": "read", "value": "notes/open-machine-comparison.md", "start": 1, "end": 66, "scope": ".", "n": 4000, "chars": 3412}
+{"op": "read", "value": "lean/SmallMachineFamilies.lean", "start": 80, "end": 150, "scope": ".", "n": 4000, "chars": 3338}
+{"op": "read", "value": "notes/small-machine-arithmetic.md", "start": 96, "end": 162, "scope": ".", "n": 4000, "chars": 3142}
+{"op": "read", "value": "claude/review/checks/pair_13815_40374.py", "start": 1, "end": 27, "scope": ".", "n": 4000, "chars": 1752}
+{"op": "read", "value": "claude/review/checks/pair_13815_40374.py", "start": 120, "end": 195, "scope": ".", "n": 4000, "chars": 3872}
+{"op": "search", "value": "def (Cycles|Diverges) |40374", "start": 1, "end": 1000000000, "scope": "lean/SmallMachine(Bound|Families|Cycling)", "n": 850, "chars": 391}
+{"op": "read", "value": "lean/SmallMachineBound.lean", "start": 10, "end": 18, "scope": ".", "n": 4000, "chars": 304}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 14957, "end": 15026, "scope": ".", "n": 4000, "chars": 4000}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 13580, "end": 13602, "scope": ".", "n": 4000, "chars": 3275}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 13675, "end": 13711, "scope": ".", "n": 4000, "chars": 4000}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 13570, "end": 13579, "scope": ".", "n": 4000, "chars": 2648}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 15004, "end": 15018, "scope": ".", "n": 1480, "chars": 1480}
+{"op": "search", "value": "def |theorem |40374| ≤ |< .*width", "start": 1, "end": 1000000000, "scope": "lean/SmallMachineWidthAudit", "n": 2200, "chars": 2200}
+{"op": "search", "value": "import |inspect_modules|leanchecker|build|Width", "start": 1, "end": 1000000000, "scope": "claude/machines/audit_methods.py", "n": 1100, "chars": 1100}
+{"op": "read", "value": "claude/machines/audit_methods.py", "start": 1, "end": 5, "scope": ".", "n": 4000, "chars": 243}
+{"op": "read", "value": "claude/machines/audit_methods.py", "start": 66, "end": 78, "scope": ".", "n": 4000, "chars": 569}
+{"op": "search", "value": "inspect_modules|leanchecker|#print axioms|build|lean\"", "start": 1, "end": 1000000000, "scope": "claude/machines/audit_families.py", "n": 920, "chars": 758}
+{"op": "search", "value": "build\\(|leanchecker", "start": 1, "end": 1000000000, "scope": "claude/machines/audit_methods.py", "n": 190, "chars": 78}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 14911, "end": 14911, "scope": ".", "n": 235, "chars": 235}

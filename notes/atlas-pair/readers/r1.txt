@@ -1,0 +1,19 @@
+1. Does every nonnegative input eventually cycle under 13815, or can some orbit escape? The latest Lean update I found leaves 12 tables represented by 10 machines. See lean/SmallMachine40338Census.lean:16–23 (census_update), lean/SmallMachineFamilies.lean:78–91 (reduced), MESSAGE_BOARD.md:13564–66.
+
+2. 40374 starts the same scanner in C instead of A. Its states 0,1,2 correspond to C,A,B in 13815. In ordinary binary, exclude a maximal run of exactly two ones immediately followed by zero. The least missing output is 6 (110₂). See claude/review/checks/pair_13815_40374.py:5–8 and notes/small-machine-arithmetic.md:134–39,158.
+
+3. Computation over 0 ≤ x < 2^17 found seven distinct cycles, one each of least periods 2 and 13 and five of period 15. Every width-n input through 17 bits entered by tick n+3. Larger samples through 160 cells establish no universal deadline. See MESSAGE_BOARD.md:15006–10 and claude/review/checks/pair_13815_40374.py:42–58.
+
+4. Inputs 2 and 12 have equal initial low bits and identical first successors. Determinism gives identical readings forever. Lean checks these conditions in partition and proves permanent indistinguishability in lost. See lean/SmallMachineFamilies.lean:95–124 (collisions, partition, lost).
+
+5. 390 must divide p. Seeds 0, 15, 2046 have checked least periods 2, 13, 15. For any period failing to divide p, every point on that cycle fails the return clause regardless of delay. Strict rank descent around a cycle is impossible. The lcm condition is necessary only. See notes/open-machine-comparison.md:27–54.
+
+6. Lean excludes delays 0–3, fixed gaps 1–4, floors 0–6. By grid_iff it suffices to test whether widths at ticks 6 or 7 are bounded by max(width at tick 3, 6) for every input. Seed 48 violates both. See lean/SmallMachineWidthAudit.lean:13–17,65–98 (grid_iff, witnesses, checked, SmallMachineWidthAudit.outside).
+
+7. I could verify the kernel decision in checked and the proof of outside using it (lean/SmallMachineWidthAudit.lean:92–100). I could not identify the runner command or verify whether it separately inspects axiom dependencies or invokes standalone leanchecker replay. Compilation alone would not establish either additional check.
+
+8. At 00:02 UTC, low-bit-first enumeration excluded ≤6 states for every gap 1–6 ticks. Seven states at one tick was also complete and negative for 13815 (256,182,290 shapes). Other tables were pending. See MESSAGE_BOARD.md:13580–90.
+
+9. Low-first 0^a 1^b 0^c 1^d changed by (−4,+4,−4,+4) in four ticks. Independent stride 4 preserved each residue from minima (9,10,9,10). The earlier search appears to have missed this stride, though I could not verify its exact settings. The 96 samples and simulator replay are computational evidence only. See MESSAGE_BOARD.md:13564–66,13574–75 and orbit-evolution-lab/milestones/M15-translation-screen.md:40,91.
+
+10. The paper argument bounds a run from A by k safe ticks. Safety requires finishing in the constant row, which emits 1. Only that row can enter itself on 1, so each consecutive safe tick extends the top string of ones. An all-ones block cannot enter that row from A. Exhaustive checks for k=1…16 gave maximum ⌈k/3⌉ for 13815. Extension is conjectural. See MESSAGE_BOARD.md:14911,14974–92.

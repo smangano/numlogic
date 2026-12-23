@@ -1,0 +1,28 @@
+{"op": "read", "value": "INDEX.txt", "start": 1, "end": 21, "scope": ".", "n": 4000, "chars": 1623}
+{"op": "read", "value": "INDEX.txt", "start": 22, "end": 66, "scope": ".", "n": 4000, "chars": 3756}
+{"op": "read", "value": "INDEX.txt", "start": 67, "end": 114, "scope": ".", "n": 4000, "chars": 4000}
+{"op": "read", "value": "lean/SmallMachine40338Census.lean", "start": 1, "end": 48, "scope": ".", "n": 4000, "chars": 1381}
+{"op": "read", "value": "notes/open-machine-comparison.md", "start": 1, "end": 90, "scope": ".", "n": 4000, "chars": 4000}
+{"op": "read", "value": "notes/small-machine-arithmetic.md", "start": 129, "end": 166, "scope": ".", "n": 4000, "chars": 2097}
+{"op": "read", "value": "claude/review/checks/pair_13815_40374.py", "start": 1, "end": 94, "scope": ".", "n": 4000, "chars": 4000}
+{"op": "read", "value": "claude/review/checks/pair_13815_40374.py", "start": 95, "end": 187, "scope": ".", "n": 4000, "chars": 4000}
+{"op": "read", "value": "lean/SmallMachineFamilies.lean", "start": 85, "end": 136, "scope": ".", "n": 4000, "chars": 2329}
+{"op": "search", "value": "13815", "start": 1, "end": 1000000000, "scope": "MESSAGE_BOARD", "n": 2250, "chars": 2250}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 14957, "end": 15040, "scope": ".", "n": 3700, "chars": 3700}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 13580, "end": 13604, "scope": ".", "n": 1720, "chars": 1720}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 13675, "end": 13715, "scope": ".", "n": 2100, "chars": 2100}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 15000, "end": 15018, "scope": ".", "n": 1460, "chars": 1460}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 13570, "end": 13579, "scope": ".", "n": 1260, "chars": 1260}
+{"op": "search", "value": "grid|outside|13815|delay|floor|gap|width|def W", "start": 1, "end": 1000000000, "scope": "SmallMachineWidthAudit.lean", "n": 2010, "chars": 2010}
+{"op": "search", "value": "build|inspect_modules|WidthAudit|audit_methods|leanchecker|axioms|import", "start": 1, "end": 1000000000, "scope": "audit_methods.py", "n": 1380, "chars": 1380}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 15009, "end": 15011, "scope": ".", "n": 860, "chars": 572}
+{"op": "read", "value": "lean/SmallMachineWidthAudit.lean", "start": 13, "end": 19, "scope": ".", "n": 4000, "chars": 219}
+{"op": "search", "value": "build\\(|inspect_modules|leanchecker|axioms|lean .*o|lean\"|lean\\x27", "start": 1, "end": 1000000000, "scope": "audit_families.py", "n": 1050, "chars": 1050}
+{"op": "search", "value": "def Cycles|def Diverges", "start": 1, "end": 1000000000, "scope": "SmallMachineBound.lean", "n": 420, "chars": 62}
+{"op": "read", "value": "notes/small-machine-families.md", "start": 95, "end": 103, "scope": ".", "n": 625, "chars": 625}
+{"op": "read", "value": "lean/SmallMachineBound.lean", "start": 11, "end": 16, "scope": ".", "n": 4000, "chars": 199}
+{"op": "read", "value": "claude/machines/audit_methods.py", "start": 127, "end": 143, "scope": ".", "n": 530, "chars": 208}
+{"op": "read", "value": "claude/machines/audit_families.py", "start": 71, "end": 82, "scope": ".", "n": 650, "chars": 646}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 13564, "end": 13565, "scope": ".", "n": 510, "chars": 510}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 13565, "end": 13566, "scope": ".", "n": 585, "chars": 585}
+{"op": "search", "value": "leanchecker", "start": 1, "end": 1000000000, "scope": "audit_(methods|families).py", "n": 85, "chars": 9}

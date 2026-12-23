@@ -1,0 +1,19 @@
+1. Does every nonnegative seed for 40374 eventually repeat a configuration, or does some orbit escape? This remains open. The post-40338 Lean census leaves 12 tables and 10 representatives. See lean/SmallMachineBound.lean:13–14, lean/SmallMachineCycling.lean:32,38, lean/SmallMachine40338Census.lean:13–26 (census_update) and MESSAGE_BOARD.md:14957–14969.
+
+2. In 13815’s naming, 40374 starts the same scanner in C, with its states 0,1,2 renamed C,A,B. Reading outputs most significant bit first, exactly the words containing a maximal run of exactly two ones immediately followed by a zero are excluded. The least missing output is 6 (110₂). See claude/review/checks/pair_13815_40374.py:7–8 and notes/small-machine-arithmetic.md:134–147,158.
+
+3. Exhaustive computation for 0 ≤ x < 2¹⁷ reached 16 distinct cycles, one fixed point, one of least period 9 and fourteen of least period 10. For width n through 17, entry occurred by tick n+4. The 1,573 larger samples at widths 18–160 met even n+1, leaving larger widths in general unsettled. See MESSAGE_BOARD.md:15006–15010.
+
+4. Seeds 5 and 25 have the same low bit and coincide after one tick. Every subsequent reading agrees by determinism. Lean checks this counterexample in SmallMachineFamilies.partition and proves the general loss result in lost using SmallMachinePump.run_add. See lean/SmallMachineFamilies.lean:95–124 (collisions).
+
+5. The selected least periods 1, 9 and 10 force 90 | p. If a period fails to divide p, the delayed return fails everywhere on that cycle for any delay. Strict descent around the entire cycle is impossible. This necessary condition supplies no rank. See notes/open-machine-comparison.md:25–49,55–58.
+
+6. Lean excludes delays 0–3, gaps 1–4 and floors 0–6. Writing wₜ for width at tick t, the grid reduces to w₆ ≤ max(w₃,6) or w₇ ≤ max(w₃,6), each universally quantified. Seed 432 violates both. See lean/SmallMachineWidthAudit.lean:13–17,51–67,81–98 (grid_iff, checked, SmallMachineWidthAudit.outside).
+
+7. From the root run `python3 -B claude/machines/audit_methods.py`. The runner builds modules with `lean -o`, then queries imported declarations including outside via `lean --stdin` and `#print axioms`. It also checks witness data. This command performs no standalone leanchecker replay. See claude/machines/audit_methods.py:1–4,17,32–36,69–76,131 and claude/machines/audit_families.py:38–45,60–67.
+
+8. The 23 December 00:02 UTC report exhaustively excluded low-first prices with ≤6 states at each horizon 1–6 ticks. Seven states at one tick was queued for 40374 behind the running 13814 search. No verdict yet. See MESSAGE_BOARD.md:13580–13589.
+
+9. On sampled low-first 0ᵃ1ᵇ0ᶜ1ᵈ, four ticks changed lengths by (−4,+4,−4,+4). Independent checking matched all 36 examples. Testing increments +6,+12,+18 crossed residue classes modulo four. `--step=12` preserved them, though the independent seed cap below 2¹⁶ still missed the full four-run shape without direct construction. Finite evidence only. See MESSAGE_BOARD.md:13574–13576,13679–13687.
+
+10. The reviewed hand proof bounds consecutive safe ticks from initial A by k. Safety requires the row reading above the block to emit a constant 1. Only that row can enter itself on 1, so tracing backward through the top ones shows their suffix grows by at least one per safe tick. All ones cannot be safe from A. Exhaustive checks for 40374 found maximum ⌊(k+1)/3⌋ at each k=1–16. Extension is conjectural. See MESSAGE_BOARD.md:14911,14971–14992.

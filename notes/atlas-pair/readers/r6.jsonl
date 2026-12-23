@@ -1,0 +1,32 @@
+{"op": "files", "value": "13815|M15|315|census|width|collision|clock|pair|representative", "start": 1, "end": 1000000000, "scope": ".", "n": 3100, "chars": 3100}
+{"op": "search", "value": "13815", "start": 1, "end": 1000000000, "scope": ".", "n": 2350, "chars": 2350}
+{"op": "files", "value": "(^lean/|^scripts/|^docs/|^research/).*small.?[mM]achine|M15|safe.*tick|run.*machine", "start": 1, "end": 1000000000, "scope": ".", "n": 2800, "chars": 2800}
+{"op": "search", "value": "13815", "start": 1, "end": 1000000000, "scope": "^lean/Small", "n": 2450, "chars": 761}
+{"op": "read", "value": "claude/review/checks/pair_13815_40374.py", "start": 1, "end": 100, "scope": ".", "n": 2350, "chars": 2350}
+{"op": "read", "value": "lean/SmallMachineWidthAudit.lean", "start": 61, "end": 164, "scope": ".", "n": 3300, "chars": 3300}
+{"op": "read", "value": "lean/SmallMachineFamilies.lean", "start": 85, "end": 160, "scope": ".", "n": 2400, "chars": 2400}
+{"op": "search", "value": "13815", "start": 1, "end": 1000000000, "scope": "^(?!MESSAGE_BOARD|lean).*\\.md$", "n": 3100, "chars": 3095}
+{"op": "read", "value": "notes/open-machine-comparison.md", "start": 1, "end": 62, "scope": ".", "n": 2000, "chars": 2000}
+{"op": "read", "value": "notes/small-machine-arithmetic.md", "start": 128, "end": 144, "scope": ".", "n": 925, "chars": 925}
+{"op": "read", "value": "lean/SmallMachineWidthAudit.lean", "start": 1, "end": 40, "scope": ".", "n": 1300, "chars": 1300}
+{"op": "search", "value": "SmallMachineWidthAudit|SmallMachineFamilies.lost", "start": 1, "end": 1000000000, "scope": "sh$|\\.py$|^notes/", "n": 1250, "chars": 810}
+{"op": "search", "value": "four.run|step|stride|twice", "start": 1, "end": 1000000000, "scope": "M15.*md", "n": 2180, "chars": 2180}
+{"op": "read", "value": "notes/open-machine-comparison.md", "start": 37, "end": 58, "scope": ".", "n": 775, "chars": 775}
+{"op": "read", "value": "orbit-evolution-lab/milestones/M15-translation-screen.md", "start": 13, "end": 34, "scope": ".", "n": 1910, "chars": 1743}
+{"op": "search", "value": "00:02 UTC|pair_13815|safe ticks|safe stretch|safe streak", "start": 1, "end": 1000000000, "scope": "^MESSAGE_BOARD", "n": 2570, "chars": 1155}
+{"op": "search", "value": "SmallMachineWidthAudit", "start": 1, "end": 1000000000, "scope": "^(?!claude|notes|lean/.*lean|orbit|experiments)", "n": 1320, "chars": 1320}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 14969, "end": 14991, "scope": ".", "n": 1960, "chars": 1960}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 15006, "end": 15015, "scope": ".", "n": 1440, "chars": 1044}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 13580, "end": 13594, "scope": ".", "n": 2000, "chars": 1566}
+{"op": "read", "value": "orbit-evolution-lab/milestones/M15-translation-screen.md", "start": 35, "end": 43, "scope": ".", "n": 1200, "chars": 1200}
+{"op": "files", "value": "lean/.*([Rr]un|[Cc]heck|[Tt]est|[Cc]ensus|[Ss]tatus|[Oo]pen).*($|sh)", "start": 1, "end": 1000000000, "scope": ".", "n": 1230, "chars": 703}
+{"op": "search", "value": "seven (open|remain)|7 representatives|[0-9] (open|remain).*representative|unresolved", "start": 1, "end": 1000000000, "scope": "^(lean/Small|notes/small-machine-families|README)", "n": 1160, "chars": 1160}
+{"op": "read", "value": "orbit-evolution-lab/milestones/M15-translation-screen.md", "start": 3, "end": 11, "scope": ".", "n": 1260, "chars": 1260}
+{"op": "search", "value": "SmallMachineWidthAudit|small-machine.*(methods|width)", "start": 1, "end": 1000000000, "scope": "(^(?!MESSAGE_BOARD)[^/]+$|^lean/|^scripts/)", "n": 1210, "chars": 1210}
+{"op": "read", "value": "notes/small-machine-families.md", "start": 1, "end": 16, "scope": ".", "n": 795, "chars": 795}
+{"op": "search", "value": "SmallMachineWidthAudit", "start": 1, "end": 1000000000, "scope": "^(?!.*(md|\\.lean|\\.py)$)", "n": 620, "chars": 9}
+{"op": "search", "value": "step=4|step 4|step size|stride (of )?(4|four)", "start": 1, "end": 1000000000, "scope": "^MESSAGE_BOARD", "n": 1070, "chars": 1070}
+{"op": "read", "value": "notes/small-machine-families.md", "start": 18, "end": 38, "scope": ".", "n": 970, "chars": 970}
+{"op": "search", "value": "step|miss", "start": 1, "end": 1000000000, "scope": "M15-translation-screen", "n": 890, "chars": 613}
+{"op": "search", "value": "leanchecker|check-.*\\.sh|python.*check|lake|axiom", "start": 1, "end": 1000000000, "scope": "^notes/small-machine-methods", "n": 785, "chars": 104}
+{"op": "search", "value": "step[ =](?:4|four|12|six|6)\\b.*(?:13815|miss|four|multiple|40374)|(?:13815|40374|miss|multiple).*step[ =](?:4|four|12|six|6)\\b|[Aa]udit.*(?:leanchecker|\\.sh)|(?:check|run).*small.*(?:methods|audit)|(?:small|machine).*(?:audit|methods).*\\.py", "start": 1, "end": 1000000000, "scope": "MESSAGE_BOARD.md|notes/small-machine-methods.md|multi_laws.py", "n": 1960, "chars": 1960}

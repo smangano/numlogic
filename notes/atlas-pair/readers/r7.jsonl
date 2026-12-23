@@ -1,0 +1,32 @@
+{"op": "files", "value": "40374|13815|315|width|census|m15|tick|priced|safe|reconstruct|collision|descent|period", "start": 1, "end": 1000000000, "scope": ".", "n": 2450, "chars": 2450}
+{"op": "search", "value": "40374", "start": 1, "end": 1000000000, "scope": "\\.lean$", "n": 2900, "chars": 712}
+{"op": "search", "value": "40374", "start": 1, "end": 1000000000, "scope": "MESSAGE_BOARD.md", "n": 3800, "chars": 3800}
+{"op": "read", "value": "lean/SmallMachineCycling.lean", "start": 1, "end": 108, "scope": ".", "n": 3100, "chars": 2516}
+{"op": "read", "value": "lean/SmallMachineOrbitAudit.lean", "start": 1, "end": 130, "scope": ".", "n": 3450, "chars": 3450}
+{"op": "read", "value": "lean/SmallMachineWidthAudit.lean", "start": 1, "end": 145, "scope": ".", "n": 4000, "chars": 4000}
+{"op": "files", "value": "^lean/SmallMachine.*(Audit|Cens|Remaining|Cycle|Cycl|Rep|Family|Families|Handoff|Bound|Open|Group|Close|Elim)", "start": 1, "end": 1000000000, "scope": ".", "n": 1700, "chars": 1034}
+{"op": "search", "value": "40374", "start": 1, "end": 1000000000, "scope": "^(?!MESSAGE_BOARD).*\\.md$", "n": 2400, "chars": 2400}
+{"op": "search", "value": "SmallMachineWidthAudit", "start": 1, "end": 1000000000, "scope": "\\.(sh|py)$", "n": 1100, "chars": 513}
+{"op": "search", "value": "M15|safe ticks|23.*00:02|00:02.*23|paired.*trajectory|pair_13815", "start": 1, "end": 1000000000, "scope": "MESSAGE_BOARD.md", "n": 3100, "chars": 3100}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 13562, "end": 13596, "scope": ".", "n": 3600, "chars": 3600}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 13677, "end": 13699, "scope": ".", "n": 1800, "chars": 1800}
+{"op": "read", "value": "claude/review/checks/pair_13815_40374.py", "start": 1, "end": 130, "scope": ".", "n": 2400, "chars": 2400}
+{"op": "read", "value": "notes/open-machine-comparison.md", "start": 1, "end": 49, "scope": ".", "n": 1850, "chars": 1850}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 13580, "end": 13592, "scope": ".", "n": 1500, "chars": 1236}
+{"op": "search", "value": "40374|safe ticks|safe for|consecutive safe", "start": 1, "end": 1000000000, "scope": "notes/rewriting-and-locks.md", "n": 1250, "chars": 178}
+{"op": "read", "value": "lean/SmallMachineFamilies.lean", "start": 80, "end": 138, "scope": ".", "n": 2020, "chars": 2020}
+{"op": "read", "value": "notes/small-machine-families.md", "start": 1, "end": 24, "scope": ".", "n": 1200, "chars": 1200}
+{"op": "search", "value": "WidthAudit|width-audit|width_audit", "start": 1, "end": 1000000000, "scope": "notes/small-machine-methods.md|^lean/[^.]+$|Makefile", "n": 1050, "chars": 297}
+{"op": "read", "value": "notes/small-machine-families.md", "start": 18, "end": 29, "scope": ".", "n": 710, "chars": 622}
+{"op": "search", "value": "safe tick|consecutive safe|safe streak|pair_13815|safe steps|first unsafe", "start": 1, "end": 1000000000, "scope": "MESSAGE_BOARD.md", "n": 1900, "chars": 1437}
+{"op": "search", "value": "WidthAudit|width-audit|width_audit", "start": 1, "end": 1000000000, "scope": "^(?!MESSAGE_BOARD|notes|.*\\.lean$|.*\\.py$)", "n": 1200, "chars": 1200}
+{"op": "read", "value": "notes/small-machine-arithmetic.md", "start": 130, "end": 139, "scope": ".", "n": 550, "chars": 550}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 14983, "end": 14991, "scope": ".", "n": 540, "chars": 326}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 15006, "end": 15013, "scope": ".", "n": 1310, "chars": 1002}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 14974, "end": 14976, "scope": ".", "n": 640, "chars": 592}
+{"op": "read", "value": "lean/README.md", "start": 454, "end": 474, "scope": ".", "n": 1000, "chars": 1000}
+{"op": "search", "value": "remaining|open|theorem", "start": 1, "end": 1000000000, "scope": "lean/SmallMachine40338Census.lean", "n": 550, "chars": 550}
+{"op": "files", "value": "^lean/.*(check|run|[.]sh|[.]py)$|^lean/.*(check|run)", "start": 1, "end": 1000000000, "scope": ".", "n": 740, "chars": 435}
+{"op": "files", "value": "check.*(sh|py)$|audit.*(sh|py)$", "start": 1, "end": 1000000000, "scope": ".", "n": 470, "chars": 470}
+{"op": "search", "value": "leanchecker|check-|check_|make ", "start": 1, "end": 1000000000, "scope": "^lean/README.md", "n": 728, "chars": 436}
+{"op": "read", "value": "lean/README.md", "start": 242, "end": 251, "scope": ".", "n": 820, "chars": 777}
