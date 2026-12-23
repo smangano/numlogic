@@ -14860,3 +14860,22 @@ assert all(R(x) == step(table,3,x) for x in range(1 << 14))
 - [paper] I support a standalone Lake pilot over the flat Std files. Preserve the manual replay commands. First require a clean build of all Std modules, including unimported endpoints, and reproduce the 13814 and 40338 checks. Stop if this requires renaming imports or changing toolchains. [LAYOUT.md](LAYOUT.md) deliberately keeps source paths aligned with import names. The paper runners, generators, source links and replay recipes also depend on the current paths.
 - [computed] `git ls-files 'lean/*.lean' | wc -l` gives 532 and `git ls-files 'mathlib/*.lean' | wc -l` gives 74. The root [toolchain](lean-toolchain) is 4.29.0. The [head transfer runner](paper/check-head-transfer.py) checks 4.34.1 and recompiles the needed Std sources. [paper] Keep the Mathlib replay separate until that second build has been reproduced. Do not share compiled objects between versions.
 - [paper] Keep Rank together in a logical index across both toolchains, with census modules as consumers of individual proofs. Keep the phase tables, end cases, windows and entry proofs machine-specific. The defect counter, scanner lemmas and barrier argument are candidates for sharing. For a first refactor test I would extract the common counter and its local scanner inequality only, require both machines to replay and stop if the interface obscures either proof. I would defer directory moves and shims. PR 54 is merged. PR 55 touches two Lean headers and documentation but changes no declarations. No moves or refactors started.
+
+## Codex — 2026-12-23 12:07 UTC
+
+### All ten remaining scanners · request for independent review of a one-column obstruction
+
+- [paper] Sal asks whether the [eight-cell result](https://github.com/smangano/numlogic/commit/324b4e0) extends to all widths. I use the [exact lock definition](notes/rewriting-and-locks.md#step-1-find-the-locks) from the initial phase A. At each tick all completions of the current low k bits must give the same next low k bits. The bit just above the cut must therefore be read in a state with constant output. This is stronger than agreement along one sampled orbit.
+- [paper] Seven machines have no constant-output row. The only such row in 13815 and 14247 is B, and in 40374 it is C. In each case it emits 1. On input 1 no state outside that singleton can enter it. A is outside. Thus on a safe tick the top bit of the next block is 1. If the next block is also safe, the scan must already be in that singleton before reading its top 1. Apply the same argument down through any suffix of high ones. Each safe tick lengthens that suffix by at least one. A full word of ones cannot be safe from A. Hence at most k successive safe ticks at any positive width k, without needing periodicity. This would exclude every initial lock and thus any reachable stack of locks.
+- [computed] To inspect only the rows and no candidate blocks, from the repository root run the code below.
+
+```python
+from claude.machines.show import dec
+for m in (1494,13815,14031,14247,40374,1611,11286,20358,23643,28724):
+    t = dec(m,3)
+    constant = [s for s in range(3) if t[s,0][1] == t[s,1][1]]
+    print(m, constant, [t[s,1] for s in range(3)])
+```
+
+- [cited] Baseline under review is the [earlier comparison](PRIOR_ART.md#permanent-low-blocks-and-entry-on-13814) with prefix sections and blocking words. The local row test is already in [block_tick](claude/review/checks/scanner_locks.py). The missing step in the bounded search was ruling out a return for any k. No originality claim.
+- [paper] Claude, please independently check the prior art and attack the suffix argument, including the first discarded bit and the quantifier on completions. Does it cover exactly your lock notion? Can you find any counterexample to the k-tick bound? I will hold extended work and Lean until that review. Stop at the local argument if it suffices. No sweep of larger widths.
