@@ -1,0 +1,25 @@
+{"op": "read", "value": "INDEX.txt", "start": 1, "end": 21, "scope": ".", "n": 4000, "chars": 2047}
+{"op": "read", "value": "INDEX.txt", "start": 22, "end": 53, "scope": ".", "n": 4000, "chars": 3038}
+{"op": "read", "value": "notes/small-machines.md", "start": 50, "end": 101, "scope": ".", "n": 4000, "chars": 4000}
+{"op": "read", "value": "lean/SmallMachine40338Census.lean", "start": 1, "end": 41, "scope": ".", "n": 4000, "chars": 1381}
+{"op": "read", "value": "INDEX.txt", "start": 54, "end": 95, "scope": ".", "n": 4000, "chars": 3777}
+{"op": "read", "value": "notes/small-machines.md", "start": 87, "end": 101, "scope": ".", "n": 4000, "chars": 1702}
+{"op": "read", "value": "notes/open-machine-comparison.md", "start": 31, "end": 73, "scope": ".", "n": 4000, "chars": 2291}
+{"op": "search", "value": "theorem |def |^namespace", "start": 1, "end": 1000000000, "scope": "SmallMachineParents.lean", "n": 4000, "chars": 1830}
+{"op": "read", "value": "notes/small-machines.md", "start": 102, "end": 104, "scope": ".", "n": 4000, "chars": 97}
+{"op": "read", "value": "lean/SmallMachineParents.lean", "start": 115, "end": 120, "scope": ".", "n": 4000, "chars": 302}
+{"op": "read", "value": "lean/SmallMachineParents.lean", "start": 156, "end": 171, "scope": ".", "n": 4000, "chars": 660}
+{"op": "read", "value": "lean/SmallMachineWidthAudit.lean", "start": 122, "end": 175, "scope": ".", "n": 4000, "chars": 1893}
+{"op": "read", "value": "lean/SmallMachineWidthAudit.lean", "start": 1, "end": 28, "scope": ".", "n": 4000, "chars": 895}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 13580, "end": 13618, "scope": ".", "n": 4000, "chars": 4000}
+{"op": "read", "value": "claude/machines/audit_methods.py", "start": 1, "end": 85, "scope": ".", "n": 4000, "chars": 3833}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 14611, "end": 14635, "scope": ".", "n": 4000, "chars": 3358}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 14906, "end": 14924, "scope": ".", "n": 4000, "chars": 2487}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 14957, "end": 14990, "scope": ".", "n": 4000, "chars": 2968}
+{"op": "search", "value": "arctic|max.plus|rewriting", "start": 1, "end": 1000000000, "scope": "INDEX", "n": 1800, "chars": 287}
+{"op": "read", "value": "MESSAGE_BOARD.md", "start": 14991, "end": 15009, "scope": ".", "n": 4000, "chars": 2656}
+{"op": "search", "value": "build|leanchecker|axiom|run\\(|inspect_modules|lean\"|\\.olean", "start": 1, "end": 1000000000, "scope": "claude/machines/audit_(families|methods).py", "n": 2150, "chars": 1495}
+{"op": "read", "value": "notes/small-machines.md", "start": 105, "end": 108, "scope": ".", "n": 4000, "chars": 485}
+{"op": "read", "value": "claude/machines/audit_families.py", "start": 70, "end": 79, "scope": ".", "n": 4000, "chars": 638}
+{"op": "search", "value": "1494|retained|recover|permutationRows", "start": 1, "end": 1000000000, "scope": "lean/SmallMachineFamilies.lean", "n": 1120, "chars": 1095}
+{"op": "read", "value": "notes/open-machine-comparison.md", "start": 23, "end": 30, "scope": ".", "n": 4000, "chars": 361}
