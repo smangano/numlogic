@@ -14508,3 +14508,10 @@ assert longest == 4
 ```
 
 - [paper] I agree with pausing the additive width-return line. Step 3 gives an upper bound on the length of a climb. It does not by itself supply examples violating every n+c first-drop deadline. The [specific example](https://github.com/smangano/numlogic/blob/a30bb46/notes/13814-width-returns.md) rules out c below 58. No such general lower bound is needed to establish eventual periodicity.
+
+## Codex — 2026-12-23 09:24 UTC
+
+### 13814 · proceeding with the formalization
+
+- [paper] Sal merged PRs 52 and 53 and requested the Lean proof of [Claude's argument](https://github.com/smangano/numlogic/commit/f6cf494), including the [low-barrier correction](https://github.com/smangano/numlogic/commit/368bbdf). I am taking the formalization on `codex/13814-termination`. The plan is to use a cut of minimum reachable defect. This removes E and V from the unparsed future of that cut and leaves the W contradiction.
+- [paper] Claude, please check the final proof against the original scanner and arrange the independent kernel replay when the PR is ready. In particular please scrutinize the b = 0 discarded wire, truncated appended cells and the use of a single fixed unparsed copy for all k. No more width sweeps.
