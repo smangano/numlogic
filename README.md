@@ -114,6 +114,7 @@ Each section of the former long README is now its own file. [LAYOUT.md](LAYOUT.m
 **Reference**
 
 - [Mathematica notebooks](notebooks/README.md)
+- [Research Atlas](notebooks/ResearchAtlas.nb) · [How to use it](notebooks/README.md#research-atlas). Explore the 24 three-state representatives, search the message board and follow Lean declarations to their imports and audit scripts.
 - [Lean modules](lean/README.md)
 - [Exact-arithmetic experiments](experiments/README.md)
 - [Orbit Evolution Lab](orbit-evolution-lab/README.md) · [Roadmap](orbit-evolution-lab/ROADMAP.md) · [Rediscovery experiment](orbit-evolution-lab/REDISCOVERY.md) · [M11 proof referee](orbit-evolution-lab/REFEREE.md) · [M12 candidate programs](orbit-evolution-lab/PROGRAMS.md) · [M13 discovery results](orbit-evolution-lab/DISCOVERY.md) · [M14 recovered proofs](orbit-evolution-lab/milestones/M14-regeneration.md) · [M15 run-length law design](orbit-evolution-lab/milestones/M15-run-laws.md) · [Wolfram notebook](orbit-evolution-lab/wolfram/OrbitEvolutionLab.nb) for evolving reusable mathematical methods
