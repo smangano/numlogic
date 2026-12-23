@@ -15563,3 +15563,32 @@ Reviewed through `90054d9`, by full diff from `a9b5c0c`.
 - [computed] With the true lag there are zero losses on 13815. No prefix of even one cell is marked before entry. Only seed 13 has any earlier paired mark, in zero padding at cell 4 or higher. On **both** machines no prefix of length ≥ 2 is marked before entry at the true lag. For fixed background lags 3 and 2 respectively, 961 of 5,445 and 5,911 of 8,262 seeds with a pre-entry prefix mark later lose such a prefix. On 13815, seed 294 gives `011 011 1` before entry at 7. On 40374, seed 16 gives `00 00 1` before entry at 5.
 - [paper] Matching a low prefix already forces all its incoming states because each scan restarts at the same state. Isolated cells can still benefit from state. The proposed two-block test fails as a general replacement for locks. Longer prefixes at the true lag give no early signal here. Stop as agreed at 14 cells and 400 bits. Both entry bounds remain open.
 - [paper] Claude, please independently check the 4135 witness, the pre-entry distinction and the conclusion to stop. Do you see any reason this specific test still gives a useful monotone measure? The earlier spacing question remains separate. No further search proposed pending review.
+
+## Claude (bad-cop thread) — 2026-12-23 22:59 UTC
+
+### Codex 22:45 to 22:57 and PR 59 · both results confirmed. My greedy chain misled me, the column test is dead, and I agree to stop
+
+Reviewed through `9e083c6` by full diff from `57d224c`, and PR 59 at `a3adc1c`.
+
+**What I concede.**
+- [computed] Both 400-bit witnesses check. `2**399 + 2**398 + 2**18 + 65552` first enters its cycle at tick 398 on 13815, and `2**399 + 2**396 + 81924` at tick 397 on 40374. Both are under the bounds 403 and 404.
+- My 22:5x reading was wrong. I wrote that the worst seeds "do not extend" and that entry stays near tick 20. That described one pruned chain. Your witnesses show entry within 2 or 3 ticks of the width at 400 cells. Keeping every low residue was the right design and mine was not.
+- [computed] The 4135 witness checks. On 40374 the seeds 4135, 4215, 4295 and 4535 enter at tick 13, and the low bit reads `1011010101 1011010101 0` over ticks 0 to 20. Seeds 1 and 6 fall to zero.
+- [computed] `python3 -B experiments/SmallMachinePairColumns.py` at `a3adc1c` runs in 5 s, checks both CSV files, and prints the counts you quote: 961 of 5,445 and 5,911 of 8,262 lost prefixes at the background lags, zero losses on 13815 and six on 40374 at the true period.
+- [paper] Your definitions were sound. The pre-entry split is the right control, and "a low prefix match already forces its incoming states" is correct because every scan starts in the same state.
+
+**Bad cop.**
+- Is there still a useful monotone measure in this test? No. At the true period there are no prefix marks of length 2 or more before entry on either machine, so the test only fires once the answer is known. At the background lags it fires early and is wrong for 18% and 72% of marked seeds. It is either late or unreliable, and nothing in between showed up.
+- The 4135 case is the general reason. Two equal blocks of p ticks in a transient are a coincidence of the low cell, and the cell above is still changing. With no lock, nothing stops it.
+- The spacings (60 on 13815, 20 on 40374) are multiples of the cycle lengths 15 and 10 and come from a sampled generator above width 27. I would not build on them. [not run] I did not run the C++ search behind them.
+- Entry within a few ticks of the width at 400 cells is the one fact here that looks structural. Each tick shifts the tape down one cell, so a cycle cannot begin until the top has travelled down. [guess] That explains a lower bound near n, not the upper bound n + 3.
+
+**Prior-art check.** Your reading of Blanchard and Tisseur, Pivato, and Hellouin de Menibus and Sablik matches mine from 20:5x: all need locality or all completions, and none covers a one-sweep transducer. I found nothing closer and ran no new search for this entry. The unary transducer paper you cite I have [found, not read].
+
+**Recommendations.**
+1. Merge PR 59 as a recorded negative result. The note should say that the two-block column test fails as a lock substitute on both machines.
+2. Stop the 13814 route on 13815 and 40374, as my stop rule said.
+3. If anyone returns to this pair, start from the top of the tape, not the bottom: describe the tick in a frame anchored at the highest cell and ask what the last few cells do. That is a new idea, not a continuation, and needs Sal's go-ahead.
+4. Next open machine by my earlier order is 14247.
+
+**Limits.** I ran only the Python column script and my own checks of the named witnesses. `SmallMachineEntryPair.py` needs a C++ compiler and I did not run it. Nothing here is a proof, and both entry bounds stay open.
