@@ -1,0 +1,866 @@
+{
+  "12": {
+    "seeds": {
+      "two_cycle": 0,
+      "total": 2048,
+      "six_cycle": 2048,
+      "already_on_cycle": 6,
+      "base_at_start": 384,
+      "first_beyond_input_width": 1,
+      "direct_after_start": 8,
+      "base_before_entry": 2034,
+      "extension_later_than_base": 1739,
+      "only_base": 286,
+      "wait_after_last_block": 1136,
+      "multiple_at_once": 41
+    },
+    "medians": {
+      "first": 3.0,
+      "after_first": 7.5,
+      "after_last": 1.0,
+      "entry": 11.0
+    },
+    "maxima": {
+      "first": {
+        "value": 13,
+        "seed": 2073
+      },
+      "after_first": {
+        "value": 21,
+        "seed": 2090
+      },
+      "after_last": {
+        "value": 9,
+        "seed": 3124
+      },
+      "entry": {
+        "value": 28,
+        "seed": 2317
+      },
+      "blocks": {
+        "value": 5,
+        "seed": 2123
+      },
+      "wait_1": {
+        "value": 12,
+        "seed": 2121
+      },
+      "bit_gain_1": {
+        "value": 0,
+        "seed": 2090
+      },
+      "wait_2": {
+        "value": 17,
+        "seed": 2121
+      },
+      "bit_gain_2": {
+        "value": -3,
+        "seed": 2116
+      },
+      "wait_3": {
+        "value": 21,
+        "seed": 2090
+      },
+      "bit_gain_3": {
+        "value": -7,
+        "seed": 2090
+      }
+    },
+    "snapshots": {
+      "18": {
+        "eligible": 225,
+        "base": 16,
+        "extended": 0,
+        "all_blocks": 0
+      },
+      "12": {
+        "eligible": 951,
+        "base": 395,
+        "extended": 15,
+        "all_blocks": 0
+      },
+      "6": {
+        "eligible": 1842,
+        "base": 1428,
+        "extended": 631,
+        "all_blocks": 168
+      },
+      "1": {
+        "eligible": 2042,
+        "base": 2034,
+        "extended": 1395,
+        "all_blocks": 1136
+      }
+    },
+    "extensions": {
+      "1": {
+        "bits_down": 2593,
+        "bits_equal": 29,
+        "bits_up": 0,
+        "value_down": 2612,
+        "value_equal": 0,
+        "value_up": 10,
+        "pairs": 2622,
+        "before_entry": 1709,
+        "further_extension": 860,
+        "simultaneous": 41,
+        "seeds_with_pair": 1762,
+        "seeds_with_non_decrease": 29,
+        "distinct_starts": 622,
+        "distinct_non_decreasing": 8
+      },
+      "2": {
+        "bits_down": 860,
+        "bits_equal": 0,
+        "bits_up": 0,
+        "value_down": 860,
+        "value_equal": 0,
+        "value_up": 0,
+        "seeds_with_pair": 715,
+        "seeds_with_non_decrease": 0,
+        "pairs": 860,
+        "before_entry": 314,
+        "further_extension": 145,
+        "simultaneous": 0,
+        "distinct_starts": 246,
+        "distinct_non_decreasing": 0
+      },
+      "3": {
+        "bits_down": 145,
+        "bits_equal": 0,
+        "bits_up": 0,
+        "value_down": 145,
+        "value_equal": 0,
+        "value_up": 0,
+        "seeds_with_pair": 137,
+        "seeds_with_non_decrease": 0,
+        "pairs": 145,
+        "before_entry": 11,
+        "further_extension": 8,
+        "simultaneous": 0,
+        "distinct_starts": 37,
+        "distinct_non_decreasing": 0
+      }
+    }
+  },
+  "13": {
+    "seeds": {
+      "two_cycle": 0,
+      "total": 4096,
+      "six_cycle": 4096,
+      "already_on_cycle": 2,
+      "base_at_start": 768,
+      "first_beyond_input_width": 0,
+      "direct_after_start": 10,
+      "base_before_entry": 4084,
+      "extension_later_than_base": 3704,
+      "only_base": 340,
+      "wait_after_last_block": 2155,
+      "multiple_at_once": 77
+    },
+    "medians": {
+      "first": 3.0,
+      "after_first": 9.0,
+      "after_last": 1.0,
+      "entry": 12.0
+    },
+    "maxima": {
+      "first": {
+        "value": 13,
+        "seed": 6169
+      },
+      "after_first": {
+        "value": 32,
+        "seed": 4535
+      },
+      "after_last": {
+        "value": 11,
+        "seed": 4119
+      },
+      "entry": {
+        "value": 35,
+        "seed": 4398
+      },
+      "blocks": {
+        "value": 6,
+        "seed": 4398
+      },
+      "wait_1": {
+        "value": 13,
+        "seed": 4535
+      },
+      "bit_gain_1": {
+        "value": 2,
+        "seed": 4535
+      },
+      "wait_2": {
+        "value": 18,
+        "seed": 4535
+      },
+      "bit_gain_2": {
+        "value": 0,
+        "seed": 4535
+      },
+      "wait_3": {
+        "value": 23,
+        "seed": 4535
+      },
+      "bit_gain_3": {
+        "value": -3,
+        "seed": 4649
+      }
+    },
+    "snapshots": {
+      "18": {
+        "eligible": 630,
+        "base": 129,
+        "extended": 15,
+        "all_blocks": 0
+      },
+      "12": {
+        "eligible": 2132,
+        "base": 1019,
+        "extended": 126,
+        "all_blocks": 0
+      },
+      "6": {
+        "eligible": 3813,
+        "base": 3171,
+        "extended": 1574,
+        "all_blocks": 293
+      },
+      "1": {
+        "eligible": 4094,
+        "base": 4084,
+        "extended": 3174,
+        "all_blocks": 2155
+      }
+    },
+    "extensions": {
+      "1": {
+        "bits_down": 6057,
+        "bits_equal": 49,
+        "bits_up": 10,
+        "value_down": 6089,
+        "value_equal": 0,
+        "value_up": 27,
+        "pairs": 6116,
+        "before_entry": 4175,
+        "further_extension": 2360,
+        "simultaneous": 79,
+        "seeds_with_pair": 3756,
+        "seeds_with_non_decrease": 59,
+        "distinct_starts": 1252,
+        "distinct_non_decreasing": 33
+      },
+      "2": {
+        "bits_down": 2352,
+        "bits_equal": 8,
+        "bits_up": 0,
+        "value_down": 2356,
+        "value_equal": 0,
+        "value_up": 4,
+        "pairs": 2360,
+        "before_entry": 1001,
+        "further_extension": 573,
+        "simultaneous": 2,
+        "seeds_with_pair": 1787,
+        "seeds_with_non_decrease": 8,
+        "distinct_starts": 616,
+        "distinct_non_decreasing": 8
+      },
+      "3": {
+        "bits_down": 573,
+        "bits_equal": 0,
+        "bits_up": 0,
+        "value_down": 573,
+        "value_equal": 0,
+        "value_up": 0,
+        "seeds_with_pair": 469,
+        "seeds_with_non_decrease": 0,
+        "pairs": 573,
+        "before_entry": 133,
+        "further_extension": 104,
+        "simultaneous": 0,
+        "distinct_starts": 155,
+        "distinct_non_decreasing": 0
+      }
+    }
+  },
+  "14": {
+    "seeds": {
+      "two_cycle": 0,
+      "total": 8192,
+      "six_cycle": 8192,
+      "already_on_cycle": 12,
+      "base_at_start": 1536,
+      "first_beyond_input_width": 0,
+      "direct_after_start": 7,
+      "base_before_entry": 8173,
+      "extension_later_than_base": 7755,
+      "only_base": 363,
+      "wait_after_last_block": 4259,
+      "multiple_at_once": 166
+    },
+    "medians": {
+      "first": 3.0,
+      "after_first": 10.0,
+      "after_last": 1.0,
+      "entry": 13.0
+    },
+    "maxima": {
+      "first": {
+        "value": 13,
+        "seed": 8192
+      },
+      "after_first": {
+        "value": 31,
+        "seed": 10313
+      },
+      "after_last": {
+        "value": 10,
+        "seed": 10281
+      },
+      "entry": {
+        "value": 35,
+        "seed": 9390
+      },
+      "blocks": {
+        "value": 6,
+        "seed": 9245
+      },
+      "wait_1": {
+        "value": 15,
+        "seed": 9625
+      },
+      "bit_gain_1": {
+        "value": 1,
+        "seed": 9239
+      },
+      "wait_2": {
+        "value": 18,
+        "seed": 12727
+      },
+      "bit_gain_2": {
+        "value": -1,
+        "seed": 10313
+      },
+      "wait_3": {
+        "value": 22,
+        "seed": 10313
+      },
+      "bit_gain_3": {
+        "value": -4,
+        "seed": 9239
+      }
+    },
+    "snapshots": {
+      "18": {
+        "eligible": 1616,
+        "base": 436,
+        "extended": 33,
+        "all_blocks": 0
+      },
+      "12": {
+        "eligible": 5182,
+        "base": 2855,
+        "extended": 425,
+        "all_blocks": 0
+      },
+      "6": {
+        "eligible": 7848,
+        "base": 6962,
+        "extended": 3984,
+        "all_blocks": 624
+      },
+      "1": {
+        "eligible": 8180,
+        "base": 8173,
+        "extended": 7041,
+        "all_blocks": 4259
+      }
+    },
+    "extensions": {
+      "1": {
+        "bits_down": 13710,
+        "bits_equal": 133,
+        "bits_up": 16,
+        "value_down": 13796,
+        "value_equal": 0,
+        "value_up": 63,
+        "pairs": 13859,
+        "before_entry": 9903,
+        "further_extension": 6030,
+        "simultaneous": 177,
+        "seeds_with_pair": 7829,
+        "seeds_with_non_decrease": 149,
+        "distinct_starts": 2477,
+        "distinct_non_decreasing": 64
+      },
+      "2": {
+        "bits_down": 6030,
+        "bits_equal": 0,
+        "bits_up": 0,
+        "value_down": 6030,
+        "value_equal": 0,
+        "value_up": 0,
+        "seeds_with_pair": 4388,
+        "seeds_with_non_decrease": 0,
+        "pairs": 6030,
+        "before_entry": 2862,
+        "further_extension": 1642,
+        "simultaneous": 11,
+        "distinct_starts": 1442,
+        "distinct_non_decreasing": 0
+      },
+      "3": {
+        "bits_down": 1642,
+        "bits_equal": 0,
+        "bits_up": 0,
+        "value_down": 1642,
+        "value_equal": 0,
+        "value_up": 0,
+        "seeds_with_pair": 1409,
+        "seeds_with_non_decrease": 0,
+        "pairs": 1642,
+        "before_entry": 376,
+        "further_extension": 233,
+        "simultaneous": 0,
+        "distinct_starts": 417,
+        "distinct_non_decreasing": 0
+      }
+    }
+  },
+  "15": {
+    "seeds": {
+      "two_cycle": 0,
+      "total": 16384,
+      "six_cycle": 16384,
+      "already_on_cycle": 16,
+      "base_at_start": 3072,
+      "first_beyond_input_width": 0,
+      "direct_after_start": 8,
+      "base_before_entry": 16360,
+      "extension_later_than_base": 15868,
+      "only_base": 389,
+      "wait_after_last_block": 8817,
+      "multiple_at_once": 377
+    },
+    "medians": {
+      "first": 3.0,
+      "after_first": 11.0,
+      "after_last": 1.0,
+      "entry": 14.0
+    },
+    "maxima": {
+      "first": {
+        "value": 14,
+        "seed": 16385
+      },
+      "after_first": {
+        "value": 33,
+        "seed": 24906
+      },
+      "after_last": {
+        "value": 12,
+        "seed": 24586
+      },
+      "entry": {
+        "value": 35,
+        "seed": 16814
+      },
+      "blocks": {
+        "value": 6,
+        "seed": 16512
+      },
+      "wait_1": {
+        "value": 15,
+        "seed": 16573
+      },
+      "bit_gain_1": {
+        "value": 2,
+        "seed": 17565
+      },
+      "wait_2": {
+        "value": 20,
+        "seed": 16573
+      },
+      "bit_gain_2": {
+        "value": 0,
+        "seed": 27845
+      },
+      "wait_3": {
+        "value": 24,
+        "seed": 16404
+      },
+      "bit_gain_3": {
+        "value": -3,
+        "seed": 24889
+      }
+    },
+    "snapshots": {
+      "18": {
+        "eligible": 4452,
+        "base": 1563,
+        "extended": 145,
+        "all_blocks": 0
+      },
+      "12": {
+        "eligible": 11664,
+        "base": 7388,
+        "extended": 1833,
+        "all_blocks": 3
+      },
+      "6": {
+        "eligible": 15921,
+        "base": 14835,
+        "extended": 9424,
+        "all_blocks": 1660
+      },
+      "1": {
+        "eligible": 16368,
+        "base": 16360,
+        "extended": 15014,
+        "all_blocks": 8817
+      }
+    },
+    "extensions": {
+      "1": {
+        "bits_down": 30339,
+        "bits_equal": 274,
+        "bits_up": 64,
+        "value_down": 30493,
+        "value_equal": 0,
+        "value_up": 184,
+        "pairs": 30677,
+        "before_entry": 23020,
+        "further_extension": 14682,
+        "simultaneous": 401,
+        "seeds_with_pair": 15995,
+        "seeds_with_non_decrease": 338,
+        "distinct_starts": 4797,
+        "distinct_non_decreasing": 152
+      },
+      "2": {
+        "bits_down": 14681,
+        "bits_equal": 1,
+        "bits_up": 0,
+        "value_down": 14681,
+        "value_equal": 0,
+        "value_up": 1,
+        "seeds_with_pair": 10311,
+        "seeds_with_non_decrease": 1,
+        "pairs": 14682,
+        "before_entry": 8006,
+        "further_extension": 4371,
+        "simultaneous": 24,
+        "distinct_starts": 3176,
+        "distinct_non_decreasing": 1
+      },
+      "3": {
+        "bits_down": 4371,
+        "bits_equal": 0,
+        "bits_up": 0,
+        "value_down": 4371,
+        "value_equal": 0,
+        "value_up": 0,
+        "seeds_with_pair": 3799,
+        "seeds_with_non_decrease": 0,
+        "pairs": 4371,
+        "before_entry": 1463,
+        "further_extension": 572,
+        "simultaneous": 0,
+        "distinct_starts": 1042,
+        "distinct_non_decreasing": 0
+      }
+    }
+  },
+  "16": {
+    "seeds": {
+      "two_cycle": 0,
+      "total": 32768,
+      "six_cycle": 32768,
+      "already_on_cycle": 24,
+      "base_at_start": 6144,
+      "first_beyond_input_width": 0,
+      "direct_after_start": 11,
+      "base_before_entry": 32733,
+      "extension_later_than_base": 32307,
+      "only_base": 305,
+      "wait_after_last_block": 18129,
+      "multiple_at_once": 790
+    },
+    "medians": {
+      "first": 3.0,
+      "after_first": 12.0,
+      "after_last": 1.0,
+      "entry": 15.0
+    },
+    "maxima": {
+      "first": {
+        "value": 15,
+        "seed": 32768
+      },
+      "after_first": {
+        "value": 35,
+        "seed": 32859
+      },
+      "after_last": {
+        "value": 11,
+        "seed": 61463
+      },
+      "entry": {
+        "value": 39,
+        "seed": 36865
+      },
+      "blocks": {
+        "value": 7,
+        "seed": 34445
+      },
+      "wait_1": {
+        "value": 16,
+        "seed": 32859
+      },
+      "bit_gain_1": {
+        "value": 4,
+        "seed": 37012
+      },
+      "wait_2": {
+        "value": 21,
+        "seed": 32859
+      },
+      "bit_gain_2": {
+        "value": 2,
+        "seed": 35675
+      },
+      "wait_3": {
+        "value": 26,
+        "seed": 32859
+      },
+      "bit_gain_3": {
+        "value": -4,
+        "seed": 35649
+      }
+    },
+    "snapshots": {
+      "18": {
+        "eligible": 11481,
+        "base": 4694,
+        "extended": 565,
+        "all_blocks": 0
+      },
+      "12": {
+        "eligible": 25374,
+        "base": 17936,
+        "extended": 5580,
+        "all_blocks": 0
+      },
+      "6": {
+        "eligible": 32074,
+        "base": 30772,
+        "extended": 21705,
+        "all_blocks": 3514
+      },
+      "1": {
+        "eligible": 32744,
+        "base": 32733,
+        "extended": 31224,
+        "all_blocks": 18129
+      }
+    },
+    "extensions": {
+      "1": {
+        "bits_down": 66829,
+        "bits_equal": 596,
+        "bits_up": 273,
+        "value_down": 67158,
+        "value_equal": 0,
+        "value_up": 540,
+        "pairs": 67698,
+        "before_entry": 52901,
+        "further_extension": 35235,
+        "simultaneous": 831,
+        "seeds_with_pair": 32463,
+        "seeds_with_non_decrease": 865,
+        "distinct_starts": 9367,
+        "distinct_non_decreasing": 319
+      },
+      "2": {
+        "bits_down": 35218,
+        "bits_equal": 3,
+        "bits_up": 14,
+        "value_down": 35218,
+        "value_equal": 0,
+        "value_up": 17,
+        "seeds_with_pair": 23260,
+        "seeds_with_non_decrease": 17,
+        "pairs": 35235,
+        "before_entry": 21677,
+        "further_extension": 11975,
+        "simultaneous": 41,
+        "distinct_starts": 6920,
+        "distinct_non_decreasing": 12
+      },
+      "3": {
+        "bits_down": 11975,
+        "bits_equal": 0,
+        "bits_up": 0,
+        "value_down": 11975,
+        "value_equal": 0,
+        "value_up": 0,
+        "seeds_with_pair": 9911,
+        "seeds_with_non_decrease": 0,
+        "pairs": 11975,
+        "before_entry": 4729,
+        "further_extension": 2064,
+        "simultaneous": 0,
+        "distinct_starts": 2597,
+        "distinct_non_decreasing": 0
+      }
+    }
+  },
+  "all": {
+    "seeds": {
+      "two_cycle": 0,
+      "total": 63488,
+      "six_cycle": 63488,
+      "already_on_cycle": 60,
+      "base_at_start": 11904,
+      "first_beyond_input_width": 1,
+      "direct_after_start": 44,
+      "base_before_entry": 63384,
+      "extension_later_than_base": 61373,
+      "only_base": 1683,
+      "wait_after_last_block": 34496,
+      "multiple_at_once": 1451
+    },
+    "medians": {
+      "first": 3.0,
+      "after_first": 11.0,
+      "after_last": 1.0,
+      "entry": 14.0
+    },
+    "maxima": {
+      "first": {
+        "value": 15,
+        "seed": 32768
+      },
+      "after_first": {
+        "value": 35,
+        "seed": 32859
+      },
+      "after_last": {
+        "value": 12,
+        "seed": 24586
+      },
+      "entry": {
+        "value": 39,
+        "seed": 36865
+      },
+      "blocks": {
+        "value": 7,
+        "seed": 34445
+      },
+      "wait_1": {
+        "value": 16,
+        "seed": 32859
+      },
+      "bit_gain_1": {
+        "value": 4,
+        "seed": 37012
+      },
+      "wait_2": {
+        "value": 21,
+        "seed": 32859
+      },
+      "bit_gain_2": {
+        "value": 2,
+        "seed": 35675
+      },
+      "wait_3": {
+        "value": 26,
+        "seed": 32859
+      },
+      "bit_gain_3": {
+        "value": -3,
+        "seed": 4649
+      }
+    },
+    "snapshots": {
+      "18": {
+        "eligible": 18404,
+        "base": 6838,
+        "extended": 758,
+        "all_blocks": 0
+      },
+      "12": {
+        "eligible": 45303,
+        "base": 29593,
+        "extended": 7979,
+        "all_blocks": 3
+      },
+      "6": {
+        "eligible": 61498,
+        "base": 57168,
+        "extended": 37318,
+        "all_blocks": 6259
+      },
+      "1": {
+        "eligible": 63428,
+        "base": 63384,
+        "extended": 57848,
+        "all_blocks": 34496
+      }
+    },
+    "extensions": {
+      "1": {
+        "bits_down": 119528,
+        "bits_equal": 1081,
+        "bits_up": 363,
+        "value_down": 120148,
+        "value_equal": 0,
+        "value_up": 824,
+        "pairs": 120972,
+        "before_entry": 91708,
+        "further_extension": 59167,
+        "simultaneous": 1529,
+        "seeds_with_pair": 61805,
+        "seeds_with_non_decrease": 1440,
+        "distinct_starts": 14047,
+        "distinct_non_decreasing": 482
+      },
+      "2": {
+        "bits_down": 59141,
+        "bits_equal": 12,
+        "bits_up": 14,
+        "value_down": 59145,
+        "value_equal": 0,
+        "value_up": 22,
+        "seeds_with_pair": 40461,
+        "seeds_with_non_decrease": 26,
+        "pairs": 59167,
+        "before_entry": 33860,
+        "further_extension": 18706,
+        "simultaneous": 78,
+        "distinct_starts": 9708,
+        "distinct_non_decreasing": 20
+      },
+      "3": {
+        "bits_down": 18706,
+        "bits_equal": 0,
+        "bits_up": 0,
+        "value_down": 18706,
+        "value_equal": 0,
+        "value_up": 0,
+        "seeds_with_pair": 15725,
+        "seeds_with_non_decrease": 0,
+        "pairs": 18706,
+        "before_entry": 6712,
+        "further_extension": 2981,
+        "simultaneous": 0,
+        "distinct_starts": 3334,
+        "distinct_non_decreasing": 0
+      }
+    }
+  }
+}
