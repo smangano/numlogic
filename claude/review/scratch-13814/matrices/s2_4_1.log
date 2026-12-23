@@ -1,0 +1,1 @@
+asat D=4 c=1 locks=6 need=1: unsat (143.0s, 8325 vars, 19013 clauses)

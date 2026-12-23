@@ -64,6 +64,8 @@ if __name__ == "__main__":
     weak = {(i, lab) for (i, w, j, lab) in LOCK} - removed - strict_claim
     ok, strict = check_rules(cert, weak, strict_claim)
     print("rule inequalities hold:", ok, "| strict lock rules:", strict)
+    m0v = mv(cert["M"]["0"], cert["v"])
+    print("high zeros do not change the value (M_0 (x) v = v):", m0v == cert["v"])
     # real orbits: Phi never rises on a tick, and drops by >= 1 at each strict lock; locks taken greedily
     worst = 0; total_locks = 0; bad = 0; maxphi = 0; maxratio = 0.0
     for u0 in range(1 << N):

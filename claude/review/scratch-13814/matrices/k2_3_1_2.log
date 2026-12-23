@@ -1,0 +1,1 @@
+asatk D=3 c=1 k=2 locks=6 need=1: unsat (27.3s, 9433 vars, 20995 clauses)

@@ -1,0 +1,18 @@
+1. one-tick facts, every remainder below 2^14 at six phases
+   98304 ticks: defect count never rises; D = 0 exactly when there is no wall;
+   barrier moves -1 on a C tick and +1 on a B tick; E ticks remove at least two defects;
+   gap rule holds (C: g' <= max(g-2,0); B: g' <= max(g,1); exact update when g <= 1).
+   tick kinds: {'C': 36864, 'E': 30051, 'Bw': 30432, 'Bt': 957}
+   locks available: V 3066 (each lowers D by exactly 1, barrier at most 3), W 3072 (D unchanged, barrier at least 5)
+2. a locked block keeps cycling and the rest evolves on its own
+   40000 random checks: T_i(V_i + 32u) = V_{i+1} + 32 T_{i+2}(u) and T_i(W_i + 32u) = W_{i+1} + 32 T_{i+3}(u)
+   every frozen-type cell of the crystal U_i holds 1, so k stacked W blocks put the barrier at 5k or higher
+3. the finite system for gap <= 1
+   top end: 60 states, cycle lengths [6], net barrier change per cycle [0], largest climb before the cycle closes 5
+   wall, cell above the wall is 1: 60 states, cycle lengths [6], net barrier change per cycle [0], largest climb before the cycle closes 7
+   the finite system reproduces 14400 real ticks (crystal below the barrier, both barrier types)
+4. climbing streaks (consecutive B ticks of one kind) against the barrier height at their start
+   25476 starts, 3963264 ticks: longest streak minus barrier height at its start: wall 3, top end 3 (argument gives at most 6); longest streaks {'Bw': 8, 'Bt': 10}
+5. end to end: the barrier stays bounded and the remainder becomes 6-periodic
+   24576 remainders: all 6-periodic; largest (highest barrier - starting width) 20; longest time to the cycle 46 ticks
+all checks passed

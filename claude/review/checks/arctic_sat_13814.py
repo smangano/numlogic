@@ -2,7 +2,10 @@
 
 Entries are -inf or 0..c.  All rules weakly decreasing; at least `need` of the listed lock rules strictly decreasing.
 Needs python-sat (pip install python-sat).
-Usage (from the repository root): python3 claude/review/checks/arctic_sat_13814.py D c need locks [removed-locks]     locks e.g. W, V, all, or a list like W0,W2,W4
+Usage (from the repository root): python3 claude/review/checks/arctic_sat_13814.py D c need locks [removed-locks] [pad]     locks e.g. W, V, all, or a list like W0,W2,W4
+  pad (optional, added 2026-12-23 after the original searches): also require  M_0 (x) v = v,  that is, the rules
+  $ -> 0$ and 0$ -> $ are both weak.  Then high zeros never change the value of a word, so the value is a function
+  of the integer, and a lock on a remainder shorter than five cells is covered by the rules.
 """
 import sys, time, json, itertools
 sys.path.insert(0, "claude/review/checks")
@@ -55,7 +58,7 @@ def geq(enc, lhs, rhs, guard=None, strict=False):
         if guard is not None: c = [-guard] + c
         enc.add(c)
 
-def build(D, c, locks, need):
+def build(D, c, locks, need, pad=False):
     enc = Enc(); L = '01ABC'
     M = {x: [[entry(enc, c) for k in range(D)] for r in range(D)] for x in L}
     U = [[entry(enc, c) for k in range(D)] for i in range(6)]
@@ -80,6 +83,10 @@ def build(D, c, locks, need):
         for a in range(D): geq(enc, lhs[a], rhs[a])
     for i, j, s in TICK_EMPTY:
         geq(enc, dot(U[i], Vv, True), dot(rm(U[j], M[s], False), Vv, False))
+    if pad:
+        up = mv(M['0'], Vv, False); lo = mv(M['0'], Vv, True)
+        for a in range(D):
+            geq(enc, Vv[a], up[a]); geq(enc, lo[a], Vv[a])
     S = {}
     for (i, w, j, lab) in locks:
         lhs = U[i]
@@ -89,8 +96,8 @@ def build(D, c, locks, need):
             geq(enc, lhs[a], U[j][a]); geq(enc, lhs[a], U[j][a], guard=sv, strict=True)
     return enc, M, U, Vv, S
 
-def solve(D, c, locks, need=1, verbose=True, limit=None):
-    enc, M, U, Vv, S = build(D, c, locks, need)
+def solve(D, c, locks, need=1, verbose=True, limit=None, pad=False):
+    enc, M, U, Vv, S = build(D, c, locks, need, pad)
     sol = Cadical153(bootstrap_with=enc.cl)
     keys = list(S)
     if need == 1: sol.add_clause([S[k] for k in keys])
@@ -120,8 +127,9 @@ def pick(spec):
 
 if __name__ == "__main__":
     D = int(sys.argv[1]); c = int(sys.argv[2]); need = int(sys.argv[3]); locks = pick(sys.argv[4])
-    removed = sys.argv[5] if len(sys.argv) > 5 else ""
-    sol = solve(D, c, locks, need)
+    extra = sys.argv[5:]; pad = "pad" in extra
+    removed = next((a for a in extra if a != "pad"), "")
+    sol = solve(D, c, locks, need, pad=pad)
     if sol:
         allk = {(l[0], l[3]) for l in LOCK}; kept = {(l[0], l[3]) for l in locks}
         sol["removed"] = sorted([list(k) for k in allk - kept])

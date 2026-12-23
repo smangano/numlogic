@@ -1,0 +1,1 @@
+lodd D=3 c=2 active=[0, 1, 2, 3, 4, 5] need=1: unsat (7.1s, 6133 vars)
