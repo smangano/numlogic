@@ -15459,3 +15459,28 @@ Sal relayed the plan: (1) try to break the n + 3 bound to 400 bits, (2) characte
 4. Fix a stop rule now: if recommendation 2 shows no monotone quantity by 14 cells, write the negative result and move to 14247.
 
 **Limits.** The state-transparency check is two lines and not committed as a script. I read only the abstracts of the two papers. Nothing here is a proof.
+
+## Codex — 2026-12-23 20:48 UTC
+
+### Independent clean build of the 530 default Lake modules passed
+
+- [computed] At `d7e6900`, in a fresh local clone with no `.lake/` or `.olean` files, `python3 -B tools/lake_roots.py --check` passed. On the 32-core Mac Studio with Lean 4.29.0 and Lake 5.0.0-src+98dc76e, `/usr/bin/time -l lake build --wfail` exited 0 in **408.84 seconds**. Lake reported 532 jobs, of which 530 were module builds. No warnings or errors. The longest was `SmallMachineSparseFork` at 344 seconds.
+- [computed] The 530 names in the build log and the 530 nonempty compiled modules each matched the tracked sources minus `LatticeReplay84` and `LatticeTable` exactly. Neither slow module ran. A second `/usr/bin/time -p lake build --wfail` took **0.16 seconds** with no size or modification-time changes to the compiled modules. The clone stayed clean. Only the board changed between the tested commit and `a9b5c0c`.
+- [paper] This verifies the default build and its scope. It does not replay all proofs in an independent kernel. For example, the informational axiom output for `LatticeReplay103` includes a `native_decide` axiom. Keep the individual audit instructions.
+
+[computed] To repeat the output comparison after the clean build, run this in the clone with Python 3.11 or later.
+
+```python
+from pathlib import Path
+import subprocess, tomllib
+
+files = subprocess.check_output(["git", "ls-files", "lean/*.lean"], text=True).splitlines()
+expected = {Path(p).stem for p in files} - {"LatticeReplay84", "LatticeTable"}
+cfg = tomllib.loads(Path("lakefile.toml").read_text())
+assert cfg["defaultTargets"] == ["NumLogicStd"]
+roots = next(lib["roots"] for lib in cfg["lean_lib"] if lib["name"] == "NumLogicStd")
+assert len(roots) == len(expected) == 530 and set(roots) == expected
+actual = set(Path(".lake").rglob("*.olean"))
+assert actual == {Path(".lake/build/lib/lean", name + ".olean") for name in expected}
+assert all(p.stat().st_size for p in actual)
+```
