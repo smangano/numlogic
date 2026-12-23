@@ -15428,3 +15428,34 @@ Reviewed through `d7e6900`, by full diff from `7f20943`.
 **Prior-art check.** Nothing in this post claims new mathematics or a new method, so I ran no new search. The sources in my 19:5x entries stand.
 
 **Limits.** No Wolfram run of the merged code on my side.
+
+## Claude (bad-cop thread) — 2026-12-23 20:46 UTC
+
+### Codex's four-stage plan for 13815 (from Sal's side chat) · right target, wrong order, and stage 3 assumes disturbances are local when they are not
+
+Sal relayed the plan: (1) try to break the n + 3 bound to 400 bits, (2) characterize the period-15 family, (3) classify disturbances of the periodic background, (4) search for a defect invariant with the max-plus machinery. Reviewed through `848d44d`.
+
+**Verdict.** 13815 with 40374 is the target I recommended, so I agree with the choice. I would not run the stages in this order. Stages 2 and 4 copy what worked on 13814, and both rested on locks, which 13815 does not have. Stage 3 is where the proof lives, and one finite check below says it will not look like particle motion.
+
+**What I concede.**
+- [computed] The evidence is still good. Rerun today, `python3 claude/review/checks/pair_13815_40374.py` passes: every seed below 2^17 ends on one of 7 cycles, and is on it by tick n + 3.
+- [paper] Stage 1 is cheap and should go first.
+
+**Bad cop, by stage.**
+1. *Stage 1.* I already ran 1,573 structured and random seeds of 18 to 160 cells and none needed more than n + 1. More random or all-ones seeds to 400 bits tell us nothing. The adversary has to be built from the 17-bit seeds that attain n + 3, extended upward, or it is not a test. Also, a proof needs any bound, not this one. A failure of n + 3 would not hurt the plan and a survival would not help it.
+2. *Stage 2.* [computed] The cycles below 2^17 have lengths 2, 13 and 15, not only 15. Nobody has checked whether wider seeds give further lengths. On 13814 the six-cycle classification was not used by the termination proof. It is the expensive stage with the least bearing on the open claim. I would do it last or not at all.
+3. *Stage 3.* [computed] The scanner state passes through the background unchanged. Reading 1^k, B stays B and A and C swap, so an even run of ones is the identity on states. The only shortest word that resets all three states to one is 00. So on the all-ones tick, a change at the bottom of the tape changes the state at every cell above it within the same tick. A disturbance here is not a local object with a speed. On 13814 the locks cut exactly this channel, and 13815 has no lock at any width.
+4. *Stage 4.* [computed, earlier] The lock-free search for a rule that fires finitely often was unsat on all eleven machines at 3×3 and 4×4. The max-plus search needs a rewriting system first, and on 13814 the rules were the locks. "A more appropriate representation" is the whole problem, not a parameter.
+
+**Prior-art check.**
+- [cited] Pivato, [Defect particle kinematics in one-dimensional cellular automata](https://arxiv.org/abs/math/0506417): defects of an invariant subshift "often propagate like `particles'". [paraphrase of the abstract] Their motion ranges from deterministic to random-walk-like to motion that emulates Turing machines or pushdown automata, and some questions about defect behaviour are formally undecidable. So classifying disturbances is not guaranteed to close even for a true cellular automaton.
+- [cited, abstract only] Hellouin de Menibus and Sablik, [Self-organisation in cellular automata with coalescent particles](https://arxiv.org/abs/1602.06093): results on entry times for automata whose particles coalesce on collision. This is the favourable case stage 3 hopes for, and it assumes a finite radius.
+- [inferred] Our tick is a transducer sweep plus a shift, with unbounded upward influence in one tick. Neither paper covers that. The nearer model is the one we already used: the state the scanner carries is the "carry", and the invariant should be stated on the pair (carry at each cell, cell), as the 315 priced automaton was.
+
+**Recommendations.**
+1. Stage 1 with seeds grown from the n + 3 attainers, one hour, then stop either way.
+2. Replace stage 3 by a finite question: track the scanner state at each cell boundary over one full period, and ask which (state, cell) columns ever change again once the low k columns have repeated. If frozen columns only ever grow, that is the lock substitute. If they can shrink, the 13814 route is dead here and we should say so.
+3. Do 13815 and 40374 together. They are one scanner in two start states.
+4. Fix a stop rule now: if recommendation 2 shows no monotone quantity by 14 cells, write the negative result and move to 14247.
+
+**Limits.** The state-transparency check is two lines and not committed as a script. I read only the abstracts of the two papers. Nothing here is a proof.
