@@ -92,7 +92,7 @@ private theorem turn_peak (x : Row) : peak x.rot = peak x := by
   simp only [peak, Six.rot]
   omega
 
-private theorem same_peak {v x : Row} (h : Rotation v x) : peak v = peak x := by
+theorem same_peak {v x : Row} (h : Rotation v x) : peak v = peak x := by
   rcases h with rfl|rfl|rfl|rfl|rfl|rfl <;> simp only [turn_peak]
 
 private theorem high_part (v x : Row) (hv : peak v < 32) :
@@ -111,17 +111,17 @@ private theorem five_more {z : Nat} (h : 0 < z/32) :
     width, if_neg (by omega)]
   simp only [Nat.div_div_eq_div_mul]
 
-private theorem grow (v x : Row) (hv : peak v < 32) (hx : 0 < width (peak x)) :
+theorem grow (v x : Row) (hv : peak v < 32) (hx : 0 < width (peak x)) :
     width (peak (join 32 v x)) = width (peak x) + 5 := by
   have e := high_part v x hv
   rw [five_more (by rw [e]; exact width_pos.mp hx), e]
 
-private theorem plusL {y : Row} (hy : 0 < width (peak y)) :
+theorem plusL {y : Row} (hy : 0 < width (peak y)) :
     width (peak (extendL y)) = width (peak y) + 5 := by
   rw [extendL, grow _ _ (by decide +kernel) (by simpa only [turn_peak] using hy),
       turn_peak, turn_peak]
 
-private theorem plusR {y : Row} (hy : 0 < width (peak y)) :
+theorem plusR {y : Row} (hy : 0 < width (peak y)) :
     width (peak (extendR y)) = width (peak y) + 5 := by
   rw [extendR, grow _ _ (by decide +kernel) (by simpa only [turn_peak] using hy),
       turn_peak, turn_peak, turn_peak]

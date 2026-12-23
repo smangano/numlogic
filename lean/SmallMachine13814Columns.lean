@@ -1,4 +1,4 @@
-import SmallMachine13814Six
+import SmallMachine13814Invariant
 
 /-!
 # Reading six simultaneous scans on 13814

@@ -492,6 +492,8 @@ Apply these results to canonical binary words, including the empty word for zero
 
 **Fixed six-tick test, 23 December 2026.** The [return product](orbit-evolution-lab/oel/products.py#L87-L111) already decides whether any positive multiple of eight returns after six ticks. [Applying it to 13814](notes/13814-invariant.md#independent-finite-state-check) gives an empty intersection. The [Lean proof](lean/SmallMachine13814Six.lean) explains this particular answer using seven input bits and descent by halving. This settles the fixed-time test for this table. A deadline depending on the input width has a different time quantifier.
 
+**Complete six-tick classification, 23 December 2026.** After [Claude’s review](https://github.com/smangano/numlogic/commit/dd478e7) we evaluated the six simultaneous scan equations and retained their exact residual equations after five bit positions. This is an application of synchronous comparison. The [kernel-checked tables](lean/SmallMachine13814Grammar.lean#L21-L33) yield a [description of all solutions](notes/13814-six-cycles.md). Apart from zero and one, every solution has least period six. For $k \ge 0$, the exact maximum widths are $6+5k$ and $9+5k$, with respectively $2^{k+1}$ and $2^k$ cycles. The cited general results guarantee regularity and ultimate periodicity. The actual residues, starting widths and counts require evaluating this particular relation. We stop at the fixed-time classification. Eventual entry remains open.
+
 ## Parity words, descent and cycles
 
 | Repository result | Earlier result or method | Contribution and boundary |

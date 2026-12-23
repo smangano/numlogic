@@ -305,6 +305,10 @@ the encoding on 1,024 inputs.
 | [SmallMachine13814Block.lean](SmallMachine13814Block.lean) | Predicts the odd part modulo 32 after two ticks from the invariant. Tracks the high remainder through the block shift. |
 | [SmallMachine13814Obstruction.lean](SmallMachine13814Obstruction.lean) | Proves that every iterate from 298 avoids the 13820 entry condition. |
 | [SmallMachine13814Six.lean](SmallMachine13814Six.lean) | Proves by halving that zero is the only multiple of eight fixed by six ticks. Checks sharpness at 948. [Rebuild and check all five files](../notes/13814-invariant.md#scope-and-verification). |
+| [SmallMachine13814Columns.lean](SmallMachine13814Columns.lean) | Reads the six scans side by side. Proves that peeling a block preserves exactly the remaining equations. |
+| [SmallMachine13814Grammar.lean](SmallMachine13814Grammar.lean) | Computes the two finite tables in the kernel. Proves that three endings and two extensions generate every nontrivial six-tick return, up to rotation. |
+| [SmallMachine13814Cycles.lean](SmallMachine13814Cycles.lean) | Connects the grammar to the integer tick. Proves the complete solution set, least periods, exact maximum widths and a 34-bit example. |
+| [SmallMachine13814Counts.lean](SmallMachine13814Counts.lean) | Gives an executable list per width and proves its length, absence of duplicates, orientation and coverage. [Rebuild and enumerate](../notes/13814-six-cycles.md#verification). |
 | [SmallMachine13820.lean](SmallMachine13820.lean) | Copies runs of ones and computes zero replacement and flush. |
 | [SmallMachine13820Sparse.lean](SmallMachine13820Sparse.lean) | Proves closure in all three states and at most two zeros after the original width in ticks. |
 | [SmallMachine13820Runs.lean](SmallMachine13820Runs.lean) | Gives exact counter transitions, including erasing and creating a zero. |
