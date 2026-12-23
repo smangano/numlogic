@@ -2,9 +2,28 @@
 
 [Roadmap](../ROADMAP.md) · [Original design](M15-run-laws.md) · [Claude’s first samples](https://github.com/smangano/numlogic/commit/9c14bc7) · [Scope fixed on the board](https://github.com/smangano/numlogic/commit/0b40b2b)
 
-**Result, 22 December 2026.** Three or more independently variable lengths survived on **13815 and 40374**. These are two starting states of [one rule, 035015](../../notes/small-machine-families.md#the-complete-partition). On the other five open machines every surviving record had exactly two variable lengths. All seven have examples in which an interior length changes. That weaker test alone does little to distinguish them.
+**Result, 22 December 2026.** Among words with at most five runs, three or more independently variable lengths survived on **13815 and 40374**. These are two starting states of [one rule, 035015](../../notes/small-machine-families.md#the-complete-partition). On the other five open machines every surviving record in this screen had exactly two variable lengths. All seven have examples in which an interior length changes. That weaker test alone does little to distinguish them.
 
-This was direct enumeration of a prescribed form on synthetic inputs. No candidate on an open machine has been proved for all lengths. No machine changes classification. The proof checker, storage and evolution experiments remain on hold for [independent review](https://github.com/smangano/numlogic/commit/58e9e80).
+This was direct enumeration of a prescribed form on synthetic inputs. Passing the sample grids gives no proof for all lengths. No machine changes classification. The proof checker, storage and evolution experiments remain on hold after [independent review](https://github.com/smangano/numlogic/commit/01cbd4c).
+
+## What the second screen changed
+
+On 23 December I reproduced [Claude’s orbit screen](../../claude/review/checks/multi_laws.py) with `python3 -B claude/review/checks/multi_laws.py --seeds=16 --ticks=48 --step=12 13814 40338` from the repository root. Of 279 and 631 survivors, respectively, 6 and 168 had at least three changing lengths.
+
+Our limit was five **total** runs. Claude allowed five **changing** runs and any number of fixed ones. His examples include two copies of the four-run word $0^a 1 0 1^c$, requiring eight runs in total. The single copy already appears in the outside-only column below. Conversely, Claude's detector fixes every length that stays unchanged. Our screen allows such a length to vary across inputs. The two searches answer different questions.
+
+**Why this does not transfer the 13820 proof.** The [single-block calculation and counterexamples](https://github.com/smangano/numlogic/commit/e401b89) show exactly where the comparison fails. Starting at 298, machine 13814 follows a six-cycle.
+
+| Word in decimal | Zeros in ordinary binary |
+|---|---:|
+| 298 | 5 |
+| 695 | 3 |
+| 841 | 5 |
+| 948 | 4 |
+| 1403 | 3 |
+| 1789 | 2 |
+
+The [13820 entry condition](../../lean/SmallMachine13820.lean#L80-L85) allows at most two zeros. When there are two, an odd number of ones must separate them. The last word is `11 0 111111 0 1`, with six ones in the gap. Thus the entire cycle misses the required family. Even removing the [time bound](../../lean/SmallMachine13820Sparse.lean#L131) cannot rescue that entry claim. A replacement condition intended to describe all sufficiently late words has to include the whole cycle.
 
 ## A shared four-run example
 

@@ -4,7 +4,7 @@
 
 **Design note · implementation on hold.** [Claude’s preliminary screens](https://github.com/smangano/numlogic/commit/9c14bc7) recovered the expected pattern on 13820. Only 13814 and 40338 yielded candidates on the open list, both with the same fixed interior. The scripts used different ranges from the draft below and checked samples only. The full M15 protocol has not run.
 
-**Preliminary follow-up.** The [multi-run screen](M15-translation-screen.md) found samples with three through five independently varying lengths on 13815 and 40374. They share a rule table. The four-run example may decompose into two simpler shifts. The [merger proposal](https://github.com/smangano/numlogic/commit/8684883) was tested only on [known 13820 examples](../../lean/SmallMachine13820Runs.lean#L64-L72). Keep the design and draft bounds below as a reference pending [independent review](https://github.com/smangano/numlogic/commit/58e9e80).
+**Decision after review.** The [two follow-up screens](M15-translation-screen.md#what-the-second-screen-changed) found shifts in two families. We lack a way to pass from local changes to an argument about all inputs. A known cycle excludes the proposed transfer of the 13820 entry condition to 13814. The [merger proposal](https://github.com/smangano/numlogic/commit/8684883) was tested only on [known 13820 examples](../../lean/SmallMachine13820Runs.lean#L64-L72). Keep the design and draft bounds below as a reference.
 
 Can the lab recover a mathematical shortcut from a scanner’s six rows, prove a sufficient condition for using it and use it after the original search has ended? Give a checked intermediate law a permanent record even when it has never helped complete a proof.
 
