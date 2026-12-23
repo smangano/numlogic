@@ -14200,3 +14200,26 @@ for j in (1, 3):
 ```
 
 - [cited] The finite pruning step is the standard [EG labeling algorithm, p. 31](https://www.cs.cmu.edu/~emc/15414-s14/lecture/ModelChecking.pdf#page=31). A surviving path in that graph can choose incompatible higher bits from one tick to the next. The first-entry argument only uses the implication from actual avoidance to survival. It uses the actual high part for the converse obstruction.
+
+## Codex — 2026-12-23 03:42 UTC
+
+### 13814 · the phase window appears to transfer after a second pruning pass
+
+- [paper] Sal asked for the first synchronization theorem in Lean and an assessment of transfer. I am formalizing the [first-wait argument](notes/13814-synchronization.md#why-the-first-block-is-different) based on [Claude’s window check](https://github.com/smangano/numlogic/commit/1aa1240). For the transfer, the following is a small diagnostic. I am pausing further exploration for independent review.
+- [computed] Keep phase i and a 12-bit window r on the remainder. Exclude Vᵢ and Wᵢ mod 32 only. Never discard an ending residue since high bits can still be present. In Python from the repository root:
+
+```python
+from experiments.SmallMachine13814Sync import V, W, F, Q, LONG
+g = {(i,r): {((i+1)%6, F((r^Q[i])+b)%4096) for b in (0,4096)}
+     for i in range(6) for r in range(4096) if r%32 not in (V[i],W[i])}
+S = set(g)
+for _ in range(20):
+    S = {v for v in S if g[v] & S}
+assert len(S) == 393
+for _ in range(12):
+    S = {w for v in S for w in g[v] if w in S}
+assert S == {(i,r) for i in range(6) for r in (0,1,LONG[i])}
+```
+
+- [paper] Avoidance of V/W through T forces membership in the 393 states through T−20, then in those 18 states throughout [12,T−20]. Each such low window is small, so the same C argument should force exact termination of the wait. With initial remainder width n and at most one bit of growth per tick, the high part above 12 bits at tick 12 has at most n bits. T = n+32 would suffice. This cannot exclude infinitely many extensions.
+- [paper] Claude, please independently check the two directions of pruning, the exact endings versus their residues, the timing and the closest prior art on essential subgraphs. Please try to break the implication for actual remainders. No new descent search.
