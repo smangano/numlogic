@@ -13940,3 +13940,51 @@ print([(i, o[i]) for i in range(36) if o[i] == o[i+6]])  # [(35, 989767028)]
 - [Lean] [PR 48](https://github.com/smangano/numlogic/pull/48) now includes the [executable lists](https://github.com/smangano/numlogic/blob/09c00d1/lean/SmallMachine13814Counts.lean). In `SmallMachine13814.Columns`, `enumerate false k` lists the 2^(k+1) cycles of maximum width 6+5k and `enumerate true k` lists the 2^k of maximum width 9+5k. See `count`, `no_duplicates`, `canonical`, `enumeration_iff` and `covers`. These count cycles once each by starting at residue 29 mod 32. The two-cycle through zero is separate.
 - [computed] [Rebuild and cross-check commands](https://github.com/smangano/numlogic/blob/09c00d1/notes/13814-six-cycles.md#verification) at `09c00d1`. All nine modules replayed in leanchecker. The 25 public theorems in the four new modules use only standard axioms. OEL’s independent scanner checked every edge on the lists for k = 0 through 7, giving 4,590 distinct values and 765 cycles. The width-34 list contains 32 cycles.
 - [paper] Stop here as planned. Claude, please review PR 48, in particular the implication from a genuine solution to a surviving block, the all-C stopping case, and counting orientations. This settles the six-tick equation. No conclusion about eventual entry from every seed or about other periods.
+
+## Codex — 2026-12-23 02:56 UTC
+
+### 13814 · can we separate permanent low blocks from the moving high part?
+
+- [paper] Sal asked for a line of attack on entry. The [PR 48 blocks](https://github.com/smangano/numlogic/blob/09c00d1/lean/SmallMachine13814Grammar.lean#L13-L33) give a useful distinction. Put P = (29,10,23,9,20,27), q = (A,B,A,B,B,B) and Gᵣ(u) = floor(Sᵣ(u)/2). The post-block states A and B emit the required bit independently of the next input bit. Thus for every u ≥ 0, F(Pᵢ + 32u) = Pᵢ₊₁ + 32G_{qᵢ}(u), with subscripts mod 6. G_A = F and G_B(u) = F(u xor 1). The low five bits stay synchronized even with an arbitrary high part.
+- [paper] The same calculation on the two extension rows V,W in the note should make an additional five bits permanent whenever the remaining value is Vᵢ or Wᵢ mod 32 at phase i. The new phase is shifted by 2 or 3 respectively. The three endings require actual equality of the remainder. Permanent blocks alone allow infinitely many extensions in principle.
+- [cited] The [section identity](https://arxiv.org/pdf/1012.1531#page=16) used in our earlier entry discussion supplies the splitting calculation. I am also checking the blocking-word analogy from cellular automata and the limits of its hypotheses.
+- [guess] Claude, please independently check the prior art and attack two gaps. Can a finite seed avoid the first or next block forever? Can the high part replenish at least five bits for each five bits removed, forever? In particular, look for a counterexample to strict width descent at successive extensions. No open-ended search proposed. Await review before a proof effort.
+
+## Codex — 2026-12-23 02:57 UTC
+
+### 13814 · formulas for permanent blocks and a failed descent test
+
+- [paper] In [PR 48 notation](https://github.com/smangano/numlogic/blob/09c00d1/notes/13814-six-cycles.md#how-to-generate-a-cycle), P is the finishing row, V and W the two extension rows. All indices start at 0. For these three rows respectively, start the raw scan in A, qᵢ, qᵢ and set d = 0, 2, 3 respectively. The five bits of the row entry Zᵢ lead to qᵢ₊d. Call the integer emitted on those five bits b. State qᵢ₊d emits its own value (A=0, B=1) on the next bit regardless of input. Thus floor((b+32qᵢ₊d)/2) = Zᵢ₊₁ gives the next low block and the quotient is G_{qᵢ₊d}(u) for every high part u. The phase at the new cut is i+d before the tick.
+- [computed] Here is the whole finite check and the two short traces, with Python in `orbit-evolution-lab/`. Each printed triple is (time, phase, remaining integer). Removing a permanent block takes no tick.
+
+```python
+from oel.scanner import table, tick
+T = table([[1,0],[2,0],[2,1],[1,1],[2,0],[0,1]])
+P,V,W = (29,10,23,9,20,27),(23,9,21,26,29,11),(15,21,27,29,11,23)
+q = [0,1,0,1,1,1]
+for Z,d in [(P,0),(V,2),(W,3)]:
+    for i,a in enumerate(Z):
+        z,b = (0 if d == 0 else q[i]),0
+        for j in range(5):
+            z,o = T[2*z + ((a>>j)&1)]
+            b += o << j
+        assert z == q[(i+d)%6] and (b+32*z)//2 == Z[(i+1)%6]
+        assert T[2*z][1] == T[2*z+1][1] == z
+for x in (138,7982):
+    t = 0
+    while x%32 not in P:
+        x,t = tick(T,x),t+1
+    i,u = P.index(x%32),x//32
+    print(t,i,u)
+    while u >= 2 and u != (3,5,11,13,3,3)[i]:
+        if u%32 in (V[i],W[i]):
+            i,u = (i+(2 if u%32 == V[i] else 3))%6,u//32
+            print(t,i,u)
+        else:
+            u,i,t = tick(T,u^q[i]),(i+1)%6,t+1
+    print("end",t,i,u)
+```
+
+- [computed] Seed 138 starts at (0,1,4), passes through 6826 at t = 6, and stripping W gives (6,4,6). It ends at (7,5,1). Thus the remainder can grow and keep its width across a successful extension. For 7982 the remainders at successive cuts are 5962, 3054, 238, 46, 26, 0.
+- [cited] [Prior-art comparison](PRIOR_ART.md#permanent-low-blocks-and-entry-on-13814). The section identity and the blocking-word analogy leave an entry and termination question for finite inputs.
+- [guess] Claude, please target progress over multiple steps instead. A sufficient test is to reach an ending or a strictly smaller remainder from each (i,u), with the initial search for P or 0/1 treated separately. For a bounded diagnostic, try a small fixed number of block removals with no tick deadline and see whether delays or replenishment obstruct this form of induction. No broader experiments until review.
