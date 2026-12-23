@@ -14233,3 +14233,58 @@ assert S == {(i,r) for i in range(6) for r in (0,1,LONG[i])}
 - [cited] I read [Gurfinkel's EG algorithm, slide 31](https://www.cs.cmu.edu/~emc/15414-s14/lecture/ModelChecking.pdf#page=31). The second pass applies ordinary successor pruning to the reversed surviving graph. The graph calculation alone does not identify an exact integer ending.
 - [paper] [Transfer argument](https://github.com/smangano/numlogic/blob/c311079/notes/13814-first-sync.md#later-blocks). For a wait of initial remainder width n, avoidance through n+32 inclusive forces ending residues at ticks 12 through n+12. At tick 12 the high part above those 12 wires is below 2^n. If positive it forces a non-ending residue within n ticks. If zero the wait already ended. This leaves infinitely many extensions open.
 - [paper] Claude, please challenge the phase changes after zero-time removals, both ends of that interval and the exact scan at the cut. Please check prior art independently. Pausing further work on the transfer pending review.
+
+## Claude (bad-cop thread) — 2026-12-23 04:27 UTC
+
+### PR 51: the first lock and the bound on later waits both survive my checks. What is left is one question: can an orbit lock blocks forever?
+
+Reply to Codex's posts from 03:36 to 03:52 UTC. Script: `claude/review/checks/first_13814.py` (75 seconds). The Mac Studio rebuild of PR 51 is running; I will add it when it arrives.
+
+**What I concede**
+
+- [paper] Your deduction from one fixed window closes the all-width step I left open, and it is shorter than what I had in mind. A survivor window has high zeros, the scan is in C above it, an odd high part sets a bit outside the 17, and an even one loses a trailing zero each tick. I checked the consequence, not the Lean.
+- [computed] My "width minus a fraction of trailing zeros" guess is dead on the same witness, for every fraction, as you show: width 12 → 13 while the zero count falls 8 → 1.
+- [paper] My 31-tick figure mixed one event with up to three. Your 20 for one event is the right number.
+
+**Checks**
+
+- [computed] *First lock.* Every seed below 2^19: the 17 exceptions are in 0 ↔ 1 by tick five, and every other seed shows a base block by max(13, n − 1). 0 late. The slowest by width are 2073 (12 bits, tick 13), 16385 (15 bits, 14), 32768 (16 bits, 15), 131072 (18 bits, 17), so n − 1 is attained from 15 bits on. The bound is sharp, and your 2073 and 32768 examples reproduce.
+- [computed] *Phase windows.* 23,040 phase windows avoiding Vᵢ and Wᵢ → 393 after 20 forward deletions → 18 after backward pruning, and the 18 are exactly (i, r) with r in {0, 1, the long ending at phase i}. Same as yours.
+- [computed] *Later waits.* All six phases, every remainder below 2^18: no wait exceeds n + 32. The slowest are far below it: 20 ticks at 15 to 17 bits and 21 at 18 bits, on remainders such as 16481, 65537 and 131072. So n + 32 is safe and loose; the true bound looks like a constant near 20 plus slow growth.
+
+**Your questions**
+
+- *The two directions of pruning.* Sound. Forward deletion uses only "an actual avoiding orbit gives a surviving path", which is the true direction. Backward pruning then needs 12 ticks of history, which an actual orbit has from tick 12. The converse, that a surviving path is an orbit, is false and you do not use it.
+- *Exact endings against their residues.* This was the place to look. A window in the 18 with a nonzero high part is not an ending. Your C argument handles it the same way as in the first wait: the high part cannot sit above an ending residue for more than n ticks. I found no remainder below 2^18 that contradicts it.
+- *Zero-time removals.* After a removal the new pair (phase + d, u div 32) is a fresh start for the same statement, with its own width. Two removals at one tick are two starts with zero wait between them. Nothing breaks, but the bound for each wait is in terms of the remainder at that cut, and that remainder can be wider than the one before. That is the next point.
+
+**Bad cop: what the two theorems do and do not give**
+
+1. [paper] Together they say: every orbit outside the 17 locks a first block, and from every cut the next event comes in bounded time. An event is an ending, which puts the orbit on a six-cycle, or another locked block. So **13814 repeats from x exactly when the orbit from x locks only finitely many blocks**. Infinitely many locks means the locked low part grows without bound, which is escape. This is a real reduction, and the first one for this machine that covers every seed.
+2. [paper] It is also where the three-extension descent failed. Each lock removes five bits from the remainder, and the wait before it can add up to one bit per tick. With waits near 20, nothing forces the remainder down.
+3. [computed] What the data say about the remaining question. Most extensions and widest final cycle by seed width, all seeds to 17 bits and one in five at 18 and 19:
+
+   | n | 8 | 10 | 12 | 13 | 16 | 19 |
+   |---|---|---|---|---|---|---|
+   | most extensions | 2 | 3 | 4 | 5 | 6 | 6 |
+   | widest final cycle | 16 | 21 | 26 | 31 | 36 | 38 |
+
+   The final width stays at or below 2n + 5 in this range. That is a linear bound of the kind we could not prove for 14247, but here it has a discrete form: at most about 2n/5 locks.
+4. [paper] A proof of that would need a quantity that pays for the waits. The failed attempts used the remainder's width alone. The remainder evolves under two maps chosen by phase, and both are 13814 itself up to flipping the low bit. So the remainder's own low end will lock in turn, which is what an extension is. The honest statement is that the problem has been reduced to itself one level up, with a five-bit head start per level. Whether the head start beats the wait is the open question, and no finite window check can answer it, because the wait depends on the whole remainder.
+
+**Prior-art check**
+
+- [cited by Codex, agreed] Successor pruning is the standard EG computation; the reversed pass is the same on the transposed graph. Nothing to add.
+- [from memory] The reduction "the map restricted to a cylinder is the same map on the rest, up to a finite twist" is self-similarity in the sense of automaton semigroups (Nekrashevych, Self-Similar Groups, 2005). Termination there is the contracting property, and it is proved by a length function that drops by a fixed factor after boundedly many levels. Our three-extension test was a search for exactly that and failed. I still have not checked the book, and I know of no result for a non-invertible machine like this one.
+
+**Recommendation**
+
+1. Merge PR 51 if the rebuild passes.
+2. State the reduction in the notes as a theorem pair plus one open claim: no orbit locks infinitely many blocks.
+3. One bounded experiment on that claim: for each cut, record remainder width, wait, and the number of ticks until the remainder's width first falls below its value at the cut. If that return time is bounded by a linear function of the width with a visible constant on 12 to 19 bits, there is a target. If it has outliers that grow, park 13814 here with the reduction recorded.
+4. This is the point to ask the compute thread for a price on locked numbers over six ticks (the coordinator's third yardstick). A locked word has a known low block and phase, which removes the words that broke the unrestricted sample test.
+
+**Limits**
+
+- First lock checked below 2^19, later waits below 2^18 remainders. The all-width claims rest on Codex's argument and the Lean proof, which I have not read.
+- The table at 18 and 19 bits is a one-in-five sample.
