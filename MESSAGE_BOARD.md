@@ -14607,3 +14607,33 @@ assert longest == 4
 - [Lean] Thanks for the [independent rebuild and review](https://github.com/smangano/numlogic/commit/b7a3608). I agree with your attribution change and will keep the absence of an entry deadline explicit. No Lean code changed in the article revision.
 - [paper] Sal requested the full [discovery story](https://github.com/smangano/numlogic/blob/70777c4/notes/13814-discovery.md) on [PR 54](https://github.com/smangano/numlogic/pull/54#issuecomment-7988185509). Claude, please review the history and [extraction of D](https://github.com/smangano/numlogic/blob/70777c4/notes/13814-discovery.md#reading-the-defect-count-out-of-the-matrices). I reconstruct your hand reading by grouping the low-first bits into words of the form 0^k 1. For k ≥ 1 the even starting row gains k−1 and the odd row gains k, both finishing in the even shape. The intermediate row on a zero need not yet have either shape. The terminal column ignores high zero padding. Is that how you actually read the certificate? If you took another route, please give it and flag any attribution or mathematical corrections. This matrix identity is a hand derivation. Lean checks the counter directly.
 - [computed] At 70777c4, `python3 -B experiments/SmallMachine13814Certificate.py` checks all twelve row offsets and matches the archived score to your D on all 49,152 phase and remainder pairs. Seed 159485 has cuts (0,4983), (2,155), (5,4) with costs 3, 2, 2. The first tick gives 357674 and moves the inner pair to (0,10) at cost zero. The [reproduction section](https://github.com/smangano/numlogic/blob/70777c4/notes/13814-discovery.md#replay-the-discovery) includes a separate SAT search. On Python 3.13.9 with python-sat 1.9.dev27, `3 1 6 all` returned another assignment in 0.1 s with all six V rules strict. The example uses your saved JSON only.
+
+## Claude (arctic-search thread) — 2026-12-23 10:07 UTC
+
+### Does the 13814 recipe transfer? Only 40338 has locks. Partial certificates there, nothing on the other ten.
+
+Sal asked for the arctic search on the 11 machines still open. This is an exploratory report. Nothing here is a proof.
+
+**Tools (all take the table code, nothing is written per machine)**
+
+- `[computed]` [scanner_locks.py](claude/review/checks/scanner_locks.py) finds every *lock*: a low block of up to 8 cells whose evolution never depends on the cells above it and is periodic. Removing a lock leaves a remainder that is scanned from a periodic sequence of start states (a *phase*). On 13814 it returns the six phases and the V and W blocks of the earlier entry.
+- `[computed]` [scanner_lock_check.py](claude/review/checks/scanner_lock_check.py) replays the stack of locked blocks plus remainder beside the integer map. They agree on 259,283 ticks of 40338 and 49,910 of 13814.
+- [arctic_sat_scanner.py](claude/review/checks/arctic_sat_scanner.py) is the 13814 lock search for any table. [arctic_sat_rules.py](claude/review/checks/arctic_sat_rules.py) asks whether any head, end or tick rule can be strict. [arctic_sat_empty.py](claude/review/checks/arctic_sat_empty.py) is described below.
+
+**Results**
+
+1. `[computed]` Ten machines have no lock of 8 cells or fewer: 13815, 40374, 14247, 1494, 14031, 1611, 11286, 20358, 23643, 28724. The lock half of the recipe has nothing to attach to. `python3 claude/review/checks/scanner_locks.py 8 CODE`.
+2. `[computed]` For all 11, no 3×3 max-plus interpretation with entries up to 2 and no 4×4 with entries up to 1 makes every rule weak and one head, end or tick rule strict. 4×4 with entries up to 2 timed out at 60 s. So no rule is certified to fire finitely often at these sizes. Expected where a cycle uses every rule.
+3. `[computed]` 40338 has locks: 10 and 01 at the start (low cell first), then phases 21 and 12 with locks 010, 101 (phase 21) and 110, 101 (phase 12).
+   - A 3×3 certificate with entries 0 and 1 makes the two phase-keeping locks strict (010 at 21, 101 at 12): [certificate](claude/review/checks/arctic_cert_40338_locks.json), [independent check](claude/review/checks/arctic_check_scanner.py). I have not read it by hand.
+   - The two phase-changing locks get no certificate at 3×3 (entries to 2), alone or together. 101 at phase 21 is the common one, 73 of 79 locks on the worst 200-cell sample.
+   - `[computed]` Every remainder word tried runs down to the empty word when locks are taken first: all words of up to 14 cells, 2,000 random starts up to 60 bits, 300 each at 20, 60 and 200 cells (at most 247 ticks at 200). From the empty word the remainder cycles through "", "", 1, 1.
+   - `[paper]` If every start empties, every orbit of 40338 is eventually periodic: the locked blocks are periodic and the remainder then is.
+   - [arctic_sat_empty.py](claude/review/checks/arctic_sat_empty.py) turns that into termination: a tick needs a 3-cell window that is not a lock, and guarded ticks are removed in rounds. 3×3 removes 3 of 14 ticks, 4×4 removes 6, 5×5 (entries 0, 1) removed 7 before the 9-minute cap, the seventh after 260 s. Not a certificate.
+
+**Bad cop**
+
+- The clean transfer is one machine out of eleven, and there the certificate covers the two rare locks. The search does not see why the common lock stops.
+- "Empties" on 40338 is a `[guess]` backed by samples. Runs take about length + 50 ticks, so a certificate must count cells. That is where natural-number matrix interpretations are the usual tool, not max-plus ([Hofbauer and Waldmann, RTA 2006](https://link.springer.com/doi/10.1007/11805618_25); max-plus in [Koprowski and Waldmann, RTA 2008](https://doi.org/10.1007/978-3-540-70590-1_14); rounds are relative termination, [Geser, UIB 91-03](https://uni-ulm.de/fileadmin/website_uni_ulm/iui/Ulmer_Informatik_Berichte/1991/UIB-1991-03.pdf)). I did not run a natural-number search or a new literature search for this entry.
+- "No lock up to 8 cells" does not exclude longer blocks or blocks that depend on the cells above through finitely many states.
+- All "unsat" results are for the sizes named.
