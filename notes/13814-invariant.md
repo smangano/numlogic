@@ -1,0 +1,97 @@
+# Machine 13814 · a rule for every orbit after two ticks
+
+23 December 2026 · [Background on 13820](run-readings.md) · [The two screens](../orbit-evolution-lab/milestones/M15-translation-screen.md) · [Cycle catalogue](small-machine-methods.md)
+
+**Every orbit enters the following set by tick two and stays there.** Take the ordinary binary digits of the current value, append one zero on the right and allow as many leading zeros as needed. The resulting word must contain neither `1100` nor `001000`. These two tests define the replacement invariant. They apply to every starting integer from zero up. We have proved necessity without claiming that every passing word occurs after two ticks.
+
+There is a prediction about the next two ticks on the same orbit. Suppose a **positive** value at time $t ≥ 2$ has exactly $k ≥ 2$ trailing zeros. Write it as $2^k u$ with $u$ odd. Then
+
+$$
+u \equiv 5 \pmod 8, \qquad F^2(2^k u) = 2^{k-2} v, \qquad v \equiv 29 \pmod {32}.
+$$
+
+That is, the odd part ends in **101**. Two ticks later the odd part ends in **11101** and exactly two trailing zeros are gone. [Lean statement and proof](../lean/SmallMachine13814Block.lean#L87-L112).
+
+## A complete example
+
+The known cycle has least period six. All digits below are printed high bit first. The machine reads them in the opposite direction.
+
+| Tick from 298 | Value | Binary | Trailing zeros |
+|---:|---:|---|---:|
+| 0 | 298 | 100101010 | 1 |
+| 1 | 695 | 1010110111 | 0 |
+| 2 | 841 | 1101001001 | 0 |
+| 3 | 948 | 1110110100 | 2 |
+| 4 | 1403 | 10101111011 | 0 |
+| 5 | 1789 | 11011111101 | 0 |
+| 6 | 298 | 100101010 | 1 |
+
+At tick three, $948 = 4 · 237$ and $237$ ends in `101`. At tick five, $1789$ ends in `11101`. Its width has grown from ten to eleven. At tick nine the orbit is back at 948, complete with both trailing zeros. **The local change cannot by itself prove a global decrease.**
+
+The [earlier proof for 13820](../lean/SmallMachine13820Sparse.lean) required at most two zeros and an odd number of ones between them if both were present. The first five cycle values have more than two zeros. The last has six ones between its two zeros. [Lean checks that every iterate from 298 misses that set](../lean/SmallMachine13814Obstruction.lean). It also checks the failures of closure and timed entry on 255 and of the six-tick law on 383. The [new condition holds at every point of every cycle](../lean/SmallMachine13814Invariant.lean#L120-L130), including this one.
+
+## Why the rule works
+
+### One tick
+
+The [six rows](../lean/SmallMachineSlow.lean#L17-L58) give a new state and an emitted bit for each input bit. Start in A, read low bit first, and continue on zeros above the word until all further outputs are zero. Drop the first output. Write $S_q$ for the raw scan from state $q$, before this deletion, and $F$ for the tick.
+
+| State | Read 0 | Read 1 | Raw value on zero input |
+|---|---|---|---:|
+| A | B, 0 | C, 0 | 2 |
+| B | C, 1 | B, 1 | 1 |
+| C | C, 0 | A, 1 | 0 |
+
+The [existing image table](small-machine-arithmetic.md#exactly-which-outputs-occur) gives a five-state test for whether a word has a predecessor. Here is the same test in bits. **Avoid 1100 anywhere and 110 at the low end.** Equivalently, append a zero and avoid 1100 everywhere.
+
+[The Lean proof](../lean/SmallMachine13814Image.lean) also works backwards. Every raw output avoids 1100. For state A it must be even. For B it must be odd and cannot end in 1101. For C it cannot end in 110 or 11. The proof shows that these conditions suffice in each state by peeling off one target bit at a time, including the padded zero at the end. The discarded input position selects B or C for the remaining scan. Their union gives exactly the claimed image.
+
+### Two ticks
+
+Consider six consecutive emitted bits of a raw scan. The state at the beginning of this window may be A, B or C. Of the 192 state and input combinations, only two write `001000`.
+
+| Starting state | Six input bits | Six output bits |
+|---|---|---|
+| A | 011001 | 001000 |
+| C | 011000 | 001000 |
+
+Both inputs contain `1100`. No output of the first tick can supply those input bits. [The proof](../lean/SmallMachine13814Invariant.lean#L19-L73) lifts this finite calculation to every position in an arbitrarily long word, including windows extending into padding. It also shows that the two exclusions together survive raw scanning from any state and dropping a low bit.
+
+A always emits zero first, so $S_A(x) = 2F(x)$. Restoring that zero lets us apply the argument to the lowest window as well. The [equivalent test on the unmodified integer](../lean/SmallMachine13814Invariant.lean#L75-L106) excludes 1100 and 001000 everywhere plus 110 and 00100 at the low end. The deadline is sharp. At tick one, $49$ gives $8$, which contains 001000 after padding. Also $25$ gives $4$, which would pass if we forgot the discarded bit.
+
+### What the low bits force
+
+Immediately above any maximal run of at least three zeros in the restored word there must be a one. The bit above that must be zero, or we would have 1100. The next must be one, or we would have 001000. This forces 101. Restoring the low zero means that **two** actual trailing zeros suffice.
+
+Write $H(a,w)=2^a(1+4w)$. In reading order this is $a$ zeros followed by 10 and the digits of $w$. For the forced marker, $w$ is odd. The [two-tick rule](../lean/SmallMachine13814Block.lean#L46-L84) is
+
+$$
+F^2(H(a+2,w))=H(a,S_B(S_B(w))).
+$$
+
+Two initial zeros put the two scans into C. C copies the remaining initial zeros, and reading 10 takes it through A to B. This leaves the high part to two scans from B. State B preserves an initial run of ones in reading order and emits one more at its end. An odd $w$ therefore produces at least three low ones after the two B scans. This proves the ending 11101, including when there are other bits above it. The earlier [whole-word shift](../lean/SmallMachine13814Block.lean#L113-L123) follows when $w$ consists entirely of ones.
+
+## Scope and verification
+
+The [prior-art comparison](../PRIOR_ART.md#entry-conditions-for-13814) explains why fixed-depth image tests are standard. The contributions here are the explicit restrictions for this table, their formal verification, and the prediction for later values. We still lack a bound on how much the upper part can grow before and between visits. No machine changes classification.
+
+From the repository root, with the pinned Lean toolchain, run the following in a shell.
+
+```sh
+cd lean
+export LEAN_PATH="$(mktemp -d)"
+set -- SmallMachineSlow SmallMachinePump SmallMachineRegular SmallMachineBound \
+  SmallMachine13820 SmallMachine13814Image SmallMachine13814Invariant \
+  SmallMachine13814Block SmallMachine13814Obstruction
+for m do
+  lean -DwarningAsError=true -o "$LEAN_PATH/$m.olean" "$m.lean" || exit 1
+done
+"$(lean --print-prefix)/bin/leanchecker" -v "$@"
+{
+  echo 'import SmallMachine13814Block'
+  echo 'import SmallMachine13814Obstruction'
+  awk '/^theorem / {print "#print axioms SmallMachine13814." $2}' SmallMachine13814*.lean
+} | lean --stdin
+```
+
+All nine modules replayed. The 36 named public theorems in the four new files used only subsets of `propext`, `Classical.choice` and `Quot.sound`. The finite checks use the Lean kernel.

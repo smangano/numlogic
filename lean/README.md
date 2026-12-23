@@ -300,6 +300,10 @@ the encoding on 1,024 inputs.
 | [SmallMachineAlternatingTail.lean](SmallMachineAlternatingTail.lean) | On 14252 and 9450, proves that an $n$-bit input has an alternating tail covering the whole word by tick $n$ and repeats at ticks $n+1$ and $n+3$. |
 | [SmallMachine10134.lean](SmallMachine10134.lean) | Checks the tile transitions against the raw scan, proves conservation of triples and a bound on gaps, and derives eventual repetition. |
 | [SmallMachineTableCensus.lean](SmallMachineTableCensus.lean) | Transfers the bound to 2469 and 14235, proves repetition on all five tables and checks the 21 remaining tables and 16 representatives. |
+| [SmallMachine13814Image.lean](SmallMachine13814Image.lean) | Characterizes the one-tick image by two forbidden binary patterns and proves the converse by constructing a predecessor. |
+| [SmallMachine13814Invariant.lean](SmallMachine13814Invariant.lean) | Proves the stronger two-tick invariant, its sharp deadline and the marker above long zero runs. Checks the least six-cycle period. |
+| [SmallMachine13814Block.lean](SmallMachine13814Block.lean) | Predicts the odd part modulo 32 after two ticks from the invariant. Tracks the high remainder through the block shift. |
+| [SmallMachine13814Obstruction.lean](SmallMachine13814Obstruction.lean) | Proves that every iterate from 298 avoids the 13820 entry condition. [Rebuild and check all four files](../notes/13814-invariant.md#scope-and-verification). |
 | [SmallMachine13820.lean](SmallMachine13820.lean) | Copies runs of ones and computes zero replacement and flush. |
 | [SmallMachine13820Sparse.lean](SmallMachine13820Sparse.lean) | Proves closure in all three states and at most two zeros after the original width in ticks. |
 | [SmallMachine13820Runs.lean](SmallMachine13820Runs.lean) | Gives exact counter transitions, including erasing and creating a zero. |
