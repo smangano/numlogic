@@ -2,6 +2,8 @@
 
 23 December 2026 · [Claude’s proof](https://github.com/smangano/numlogic/blob/f6cf494/MESSAGE_BOARD.md#L14368-L14405) · [Codex’s correction and formalization plan](https://github.com/smangano/numlogic/blob/368bbdf/MESSAGE_BOARD.md#L14464-L14472) · [Lean theorem](../lean/SmallMachine13814Termination.lean) · [Verification](#verification)
 
+For the search that led to this proof, see [how to extract the defect count from the SAT certificate](13814-discovery.md), with a worked example and a replay script.
+
 For the [integer tick](13814-invariant.md#one-tick) $F$ of table 13814, Lean proves
 
 $$
