@@ -1,0 +1,19 @@
+1. Does every nonnegative seed eventually repeat under 40374, or can some seed escape? Still open. My best reading is 12 tables and 10 representatives, inferred from the 14/12 count and the subsequent 13814 and 40338 updates. I could not verify the final counts directly. See MESSAGE_BOARD.md:12551, lean/SmallMachine13814Census.lean:4–17, lean/SmallMachine40338Census.lean:census_update and MESSAGE_BOARD.md:14979–90.
+
+2. Start 13815 in C, renaming 40374 states 0,1,2 to C,A,B. Outputs exclude a maximal run of exactly two ones followed by zero in ordinary binary order. The least missing value is 6 (110). See claude/review/checks/pair_13815_40374.py:7–8,72–77 and notes/small-machine-arithmetic.md:134–38,158,171.
+
+3. Exhaustively for 0 ≤ x < 2^17, they reached 16 distinct cycles, one fixed point, one of least period 9 and fourteen of least period 10. Width n entered by tick n+4. Selected longer inputs through 160 cells provide only sample evidence. See MESSAGE_BOARD.md:15006–10 and claude/review/checks/pair_13815_40374.py:42–58,79–88.
+
+4. Inputs 5 and 25 are both odd and have equal first images. Determinism makes all subsequent readings identical. Lean proves the collision and perpetual loss in lean/SmallMachineFamilies.lean:100–117 (partition, lost), applied in lean/SmallMachineMethodAudit.lean:64–76 (parity_split).
+
+5. 90 must divide p. The selected least periods are 1, 9, 10. If any fails to divide p, return fails everywhere on that cycle regardless of delay, forcing impossible strict descent all the way around. Only a necessary condition. See notes/open-machine-comparison.md:25–45.
+
+6. The 112 uniform tests cover delays 0–3, positive gaps 1–4, floors 0–6. Both reduced inequalities w₆ ≤ max(w₃,6) and w₇ ≤ max(w₃,6) fail at 432, with wᵢ the width after i ticks. See notes/small-machine-methods.md:46 and lean/SmallMachineWidthAudit.lean:65–105 (grid_iff, checked, SmallMachineWidthAudit.outside).
+
+7. lean/README.md:466 lists SmallMachineWidthAudit for compilation. Its checked proof uses decide +kernel (lean/SmallMachineWidthAudit.lean:92–96). I could not verify the runner command, whether it prints the axioms of outside, or whether it separately replays the compiled module with leanchecker. Compilation alone establishes neither additional check.
+
+8. Exhaustively negative through six states for every tick count 1–6. Seven states at one tick was queued for 40374 behind the running 13814 job, still undecided. See MESSAGE_BOARD.md:13580–89.
+
+9. In four ticks the four lengths changed by (−4,+4,−4,+4), doubled at eight ticks. The independent +6,+12,+18 probes crossed residue classes modulo four. --step=12 preserved them. Short seeds below 2^16 also missed the four-run case. Finite screens only. See orbit-evolution-lab/examples/m15/examples.jsonl:11–12, orbit-evolution-lab/milestones/M15-translation-screen.md:40 and MESSAGE_BOARD.md:13623,13679–84.
+
+10. At most k consecutive safe ticks from the initial phase. Independence from the cell above requires the constant-output row after scanning the block. Only that row enters itself on a 1, so each safe tick extends the top ones by at least one. An all-ones block cannot reach that row from the start. This is a hand argument. Exhaustively for widths 1–16 the 40374 maximum was ⌊(k+1)/3⌋, conjectural beyond. See MESSAGE_BOARD.md:14971–92.

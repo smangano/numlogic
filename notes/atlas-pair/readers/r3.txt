@@ -1,0 +1,19 @@
+1. Does every nonnegative seed eventually repeat under 40374, or can one escape repetition? The latest Lean census leaves 12 tables and 10 representatives. See lean/SmallMachineBound.lean:13–14, lean/SmallMachine40338Census.lean:13–32 and MESSAGE_BOARD.md:14908–14911.
+
+2. In 13815’s naming, 40374 starts in C instead of A. Its states 0,1,2 correspond to C,A,B. Outputs exclude exactly the words containing a maximal run of exactly two ones followed by zero, reading most significant bit first. The least missing output is 6 (110₂). See claude/review/checks/pair_13815_40374.py:7,72–77 and notes/small-machine-arithmetic.md:134–138,146–149,158.
+
+3. Exhausting 0 ≤ x < 2^17 found 16 distinct cycles, one each of least periods 1 and 9 and fourteen of period 10. Width-n seeds were on a cycle by tick n+4. Larger widths had sample checks only, leaving the general claim open. See MESSAGE_BOARD.md:15006–15010 and claude/review/checks/pair_13815_40374.py:42–58,81–88.
+
+4. Seeds 5 and 25 agree in their initial low bit and have identical first successors. Determinism then gives identical readings forever. See lean/SmallMachineFamilies.lean:95–124, collisions, partition and lost.
+
+5. The proposed positive period p must satisfy 90 | p from selected first returns 1, 9, 10. A cycle length failing to divide p defeats return everywhere on that cycle for every delay. Strict decrease around the entire cycle is impossible. This necessary condition gives no sufficiency. See notes/open-machine-comparison.md:25–49.
+
+6. Delay 0–3, fixed gap 1–4 and floor 0–6 are excluded. Writing wᵢ for width at tick i, seed 432 violates both w₆ ≤ max(w₃,6) and w₇ ≤ max(w₃,6). See lean/SmallMachineWidthAudit.lean:13–17,65–103, grid_iff, checked and SmallMachineWidthAudit.outside.
+
+7. From the root run python3 -B claude/machines/audit_methods.py. It builds Lean modules with lean -o, imports them via lean --stdin for #print axioms including outside and #eval, and cross-checks witnesses in Python. This runner performs no standalone leanchecker replay. See claude/machines/audit_methods.py:1–4,16–36,73–95,130–132 and claude/machines/audit_families.py:38–67,75–76.
+
+8. At 00:02 UTC on 23 December the exhaustive low-bit-first search excluded ≤6 states at each horizon 1–6 ticks. Seven states at one tick was queued for 40374 behind the running 13814 search. No verdict yet. See MESSAGE_BOARD.md:13580–13589.
+
+9. In four ticks the sampled low-first runs 0^a 1^b 0^c 1^d changed lengths by (−4,+4,−4,+4). Independent increments +6,+12,+18 broke residue classes modulo four. --step=12 preserved them, revealing related shifts. Seeds below 2^16 missed the four-run version entirely. Direct replay passed 36/36, finite evidence only. See MESSAGE_BOARD.md:13574–13576,13679–13687.
+
+10. The reviewed paper argument gives at most k consecutive safe ticks from initial A for k>0. Agreement across all completions requires the constant-one row C (40374’s own names) at the cut. Only C can enter C on a one, so each safe tick extends the top run of ones by at least one. All ones cannot be safe from A. Independent exhaustive checks found maximum ⌊(k+1)/3⌋ for k=1–16 only. Its extension remains conjectural. See MESSAGE_BOARD.md:14910–14911,14971–14975,14979–14992.
