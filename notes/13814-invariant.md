@@ -73,6 +73,8 @@ Two initial zeros put the two scans into C. C copies the remaining initial zeros
 
 ## Six ticks and multiples of eight
 
+The subsequent [complete six-tick classification](13814-six-cycles.md) describes every solution and counts the cycles by maximum width. The shorter proof below uses only parity and halving.
+
 **Zero is the only multiple of eight that returns to itself after six ticks.** This covers all input widths. Every point on a cycle whose period divides six also returns after six ticks. Thus every positive point on such a cycle has at most two trailing zeros. The [example above](#a-complete-example) attains the bound at 948. The exception matters because zero and one alternate.
 
 ### Proof by halving
@@ -138,7 +140,9 @@ done
 {
   echo 'import SmallMachine13814Six'
   echo 'import SmallMachine13814Obstruction'
-  awk '/^theorem / {print "#print axioms SmallMachine13814." $2}' SmallMachine13814*.lean
+  awk '/^theorem / {print "#print axioms SmallMachine13814." $2}' \
+    SmallMachine13814Image.lean SmallMachine13814Invariant.lean \
+    SmallMachine13814Block.lean SmallMachine13814Obstruction.lean SmallMachine13814Six.lean
 } | lean --stdin
 ```
 
