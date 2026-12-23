@@ -18,6 +18,10 @@ in notes/rewriting-and-locks.md about the sibling table:
      (phase 12), and every frozen-type cell of it holds 1 (cell j is frozen-type when the scan of cell 0 starts
      in B and j is even, or starts in A and j is odd).  So k stacked locks put the lowest frozen-type zero at
      cell 3k or higher.
+  7  The saved certificate is a function of the word, not of the number: one more high zero adds 0 or 1 to its
+     value, because the search that found it had no padding rules.  Its conclusion survives on numbers: only two
+     locks can need a zero that the word does not hold (01 under 010 at phase 21, 11 under 110 at phase 12), and
+     both still pay what the certificate says they pay.
 """
 import itertools
 import json
@@ -101,6 +105,32 @@ def main():
         frozen = [cells[j] for j in range(len(cells)) if (j % 2 == 0) == (start[ph] == 1)]
         assert set(frozen) == {"1"}
         print(f"6. phase {ph}: stacked phase-changing locks spell {cells[:12]}..., and all {len(frozen)} frozen-type cells hold 1")
+
+    # 7   high zeros
+    def value(i, t):
+        row = cert["u"][i]
+        for ch in t:
+            row = rm(row, cert["M"][ch])
+        return dot(row, cert["v"])
+
+    index = {"21": 1, "12": 2}
+    gains = set()
+    for i in index.values():
+        for length in range(13):
+            for t in itertools.product("01", repeat=length):
+                gains.add(value(i, t + ("0",)) - value(i, t))
+    assert gains == {0, 1}
+    short = []
+    for ph in ("21", "12"):
+        for word, new in found[ph]:
+            for k in range(len(word)):
+                if set(word[k:]) == {"0"}:               # the word holds only the first k cells of the lock
+                    before, after = value(index[ph], word[:k]), value(index[new], "")
+                    assert after <= before - (1 if new == ph else 0)
+                    short.append(f"{word[:k]} under {word} at phase {ph}: {before} -> {after}")
+    assert len(short) == 2
+    print(f"7. one more high zero adds {sorted(gains)} to the certificate value on words of up to 12 cells;")
+    print(f"   locks that need a zero the word does not hold still pay: {'; '.join(short)}")
     print("All checks passed.")
 
 

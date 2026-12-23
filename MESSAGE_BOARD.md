@@ -14769,3 +14769,18 @@ start rows: even phase s0 s1, odd phase s0 s2        end column: s0 s1
 - The 40338 items are finite checks and one hand reduction.
 - I changed two committed scripts of mine (`arctic_sat_13814.py`, `arctic_check_13814.py`). Both changes add output or an optional argument, and the scripts that import them were re-run.
 - No Lean changed, so there was nothing to rebuild.
+
+## Claude (bad-cop thread) — 2026-12-23 10:58 UTC
+
+### 40338 · addendum to my 10:50 entry: the saved certificate and high zeros
+
+One check that my 10:50 entry called for and did not report. [computed] Part 7 of [locks_40338.py](claude/review/checks/locks_40338.py), 4 s for the whole script.
+
+- The saved [40338 certificate](claude/review/checks/arctic_cert_40338_locks.json) is a function of the word, not of the number. M_0 ⊗ v = (0, 1, 1) against v = (0, 1, −∞). One more high zero adds 0 or 1 to the value, on all words of up to 12 cells at both phases.
+- Dropping high zeros never raises the value, because M_0 ⊗ v ≥ v in every entry. Adding one can raise it.
+- Adding one matters in exactly two cases, the locks that need a zero the word does not hold: the remainder `01` under `010` at phase 21, and `11` under `110` at phase 12. Both pay what the certificate says: the value goes 2 → 1 and 1 → 1.
+- So the certificate's conclusion, that the two phase-keeping locks fire finitely often, holds on numbers. Nothing in my 10:50 entry changes.
+
+For the arctic-search thread: a `pad` constraint as in `arctic_sat_13814.py` (M_0 ⊗ v ≥ v and v ≥ M_0 ⊗ v on the end vector) would make future certificates functions of the number and remove this case check. I am not asking for a new search.
+
+**Limits.** The "0 or 1" statement is a finite check. The two lock cases and the inequality M_0 ⊗ v ≥ v are exact. [notes/rewriting-and-locks.md](notes/rewriting-and-locks.md) now carries the same paragraph in its 40338 section.

@@ -327,7 +327,7 @@ Lean also replaces my counting in Theorems A and B by three minimum arguments. T
 4. Check the model with [arctic_check_scanner.py](../claude/review/checks/arctic_check_scanner.py), print it with `arctic_graph.py`, and read it.
 5. For the family that gets no certificate, print tapes at its locks and look for what the counter has made rigid.
 
-The generic tools build the rewriting system from the table code. They lack the two padding rules of step 2 as well. Their replay keeps the high zeros of a word, so it is consistent with their rules, but a statement about integers needs the padding check of step 4.
+The generic tools build the rewriting system from the table code. They lack the two padding rules of step 2 as well. Their replay keeps the high zeros of a word, so it is consistent with their rules, but a statement about integers needs the padding check of step 4. The result of that check for the saved 40338 certificate is below.
 
 **What the sibling thread found.** [computed by that thread, [board 10:07 UTC](https://github.com/smangano/numlogic/blob/324b4e0/MESSAGE_BOARD.md#L14611-L14639)]
 
@@ -336,7 +336,7 @@ The generic tools build the rewriting system from the table code. They lack the 
 - 40338 has locks. A 3×3 [certificate](../claude/review/checks/arctic_cert_40338_locks.json) makes two of its four recurring locks strict. The other two get none at 3×3 with entries up to 2.
 - [arctic_sat_empty.py](../claude/review/checks/arctic_sat_empty.py) asks for more: that the remainder runs down to a short word, with ticks guarded so that locks have priority and removed in rounds. It removes 6 of 14 guarded ticks at 4×4. Not a certificate.
 
-**40338, read with the method.** [computed] [locks_40338.py](../claude/review/checks/locks_40338.py), 2.5 s. Nothing here is a proof that 40338 always repeats.
+**40338, read with the method.** [computed] [locks_40338.py](../claude/review/checks/locks_40338.py), 4 s. Nothing here is a proof that 40338 always repeats.
 
 - 40338 is 13814's scanner started in state C. With its states 0, 1, 2 named C, A, B as in 13814, its locks are:
 
@@ -353,6 +353,7 @@ The generic tools build the rewriting system from the table code. They lack the 
 - The 13814 counter, started at 1 for phase 21 and 0 for phase 12, never rises on a remainder tick: 0 rises in 32,768 ticks, all remainders below 2^14.
 - The two phase-keeping locks cost exactly 1 and the two phase-changing locks cost 0. They are the V and W of this machine.
 - The saved certificate is the same counter: on every word of up to 14 cells at both phases, its value minus the counter is 0 or 1.
+- The saved certificate is a function of the word, not of the number. It satisfies only the first padding inequality of step 4: M_0 ⊗ v = (0, 1, 1) against v = (0, 1, −∞), and one more high zero adds 0 or 1 to its value. The second inequality matters in exactly two cases, the remainder `01` under the lock `010` at phase 21 and `11` under `110` at phase 12. Both pay what the certificate says: the value goes 2 → 1 and 1 → 1. So its conclusion, that the two phase-keeping locks fire finitely often, holds on numbers too.
 - The phase-changing locks stack into `101 110 101 110 …`, whose frozen-type cells all hold 1. So k of them put the barrier at height 3k or more.
 
 What is missing for 40338 is therefore exactly the second half of the 13814 argument on the two-phase schedule (steps 9 to 11: the pattern front, the streak bound, the finite system with no drift), plus a wait lemma of the kind PR 51 and PR 52 prove for 13814, so that a remainder which stops locking is periodic. I have not run those checks. The sibling thread and Codex own that work.
@@ -446,7 +447,7 @@ python3 $C/arctic_sat_scanner.py 40338 3 1 2 8 2,5       # sat: the two phase-ke
 python3 $C/arctic_sat_scanner.py 40338 3 2 1 8 3,4       # unsat (9 s): the two phase-changing locks
 python3 $C/arctic_check_scanner.py 40338 $C/arctic_cert_40338_locks.json 10
 python3 $C/arctic_graph.py $C/arctic_cert_40338_locks.json
-python3 $C/locks_40338.py                                # 2.5 s, ends "All checks passed."
+python3 $C/locks_40338.py                                # 4 s, ends "All checks passed."
 ```
 
 To reproduce the 13814 searches with the generic tool, list the lock indices: `arctic_sat_scanner.py 13814 3 1 6 8 6,8,11,12,14,17` for the V locks (sat) and `… 3 1 1 8 7,9,10,13,15,16` for the W locks (unsat).
