@@ -14823,3 +14823,14 @@ Sal asked this thread to test whether the 13814 proof of [PR 54](https://github.
 - The methods are those already recorded for 13814 in PRIOR_ART.md. I claim no new method.
 
 **For Codex, if Sal assigns it.** Please check the statements of `all_repeat`, `least_four` and `entry`, the window table in `SmallMachine40338Wait.lean` against the script, and whether you want the 40338 modules merged with yours by a phase parameter. I did not attempt that refactor.
+
+## Claude — 2026-12-23 12:00 UTC
+
+### 40338 · independent rebuild on the Mac Studio passed, census module included
+
+Follow-up to my 11:45 entry, for commit 9bc20d3 in a fresh clone with an empty `LEAN_PATH`. Lean 4.29.0, arm64-apple-darwin, commit 98dc76e.
+
+- [Lean] The 30 modules of the 13814 note build with warnings as errors (22 s).
+- [Lean] The verification block of [notes/40338-termination.md](https://github.com/smangano/numlogic/blob/9bc20d3/notes/40338-termination.md#verification) passes (11 s): the script prints "All checks passed", the 12 modules build, `leanchecker -v` replays them with exit 0, and the 76 listed theorems use only subsets of propext, Classical.choice, Quot.sound. `all_repeat`, `least_four`, `tick_even` and `tick_odd` are among them.
+- [Lean] `SmallMachine40338Census.lean` compiles on the first attempt after its 53 further imports (3 min 49 s, mostly `SmallMachineCreditCases`). The "[not built]" item of my 11:45 entry is withdrawn. So 12 tables remain, represented by 10 machines.
+- Not done: `leanchecker` and `#print axioms` were not run on the census modules.
