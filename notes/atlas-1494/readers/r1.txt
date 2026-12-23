@@ -1,0 +1,19 @@
+1. Whether every finite input eventually reaches a cycle remains open. The latest census leaves **12 tables, 10 representatives**. `notes/small-machines.md:73`, `notes/small-machine-families.md:18–33`, `lean/SmallMachine40338Census.lean:census_update`, `lean/SmallMachineFamilies.lean:63`.
+
+2. Scan low bit first. Copy through the next 1, flip the next bit and, if its input was 0, flip one more. Repeat and discard the lowest output bit. 1494 starts copying, 14031 starts at the first flip, 18015 at the second. `notes/small-machines.md:59–63,81`.
+
+3. Computation found **four** cycles on \(0\le x<2^{21}\), with minima 0, 11, 22 and 155. A periodic-reading search confirmed 14 period-12 cycles, two period-18 cycles and nine period-21 cycles by iteration. Wider cycles refute the conjecture that four was the global count. `notes/small-machines.md:65–73,94–105`.
+
+4. Exactly two finite parents, one of each parity. Prescribing any finite low-bit history and endpoint determines exactly one starting natural. Lean proves `both`, `follows_iff` and `prescribed` in `lean/SmallMachineParents.lean:115–165`.
+
+5. **252 divides \(p\)** by the selected least periods 12, 18 and 21. If one fails to divide \(p\), return fails everywhere on that cycle for any delay, forcing impossible strict descent around it. This necessary condition supplies no rank. `notes/open-machine-comparison.md:25–58`.
+
+6. For all natural floors \(b\), \(j\ge0\), \(k>0\), \(j+k\le31\), `SmallMachineWidthAudit.copy_obstruction` rules out universal \(w_{j+k}\le\max(w_j,b)\). On \(4496667\cdot2^{190+b}\), the first \(j+k\) widths are at most \(243+b\), yet tick 190 reaches \(244+b\), contradicting `W.bound`. `lean/SmallMachineWidthAudit.lean:13–14,31–34,146–164`.
+
+7. From repository root run `python3 -B claude/machines/audit_methods.py`. It lists `copy_obstruction` and imports the helper that compiles with `lean -o`. I could not verify the axiom-inspection or standalone `leanchecker` steps. `lean/README.md:234–235`, `claude/machines/audit_methods.py:10–17`, `claude/machines/audit_families.py:38–51`.
+
+8. Computed exclusions cover **up to six states at each of 1–6 ticks**, plus seven states at one tick only. `MESSAGE_BOARD.md:13582–13590`.
+
+9. Completed negatives for 3×3 with cap 2 and 4×4 with cap 1 required every rule weak and some head, end or tick rule strict. **4×4 with cap 2 timed out after 60 seconds**. `MESSAGE_BOARD.md:14625–14626`.
+
+10. Initial computation excluded locks through **eight cells**. The all-width obstruction for 1494 is that in every state the two inputs produce different outputs. After discarding the first output, the block’s top bit therefore depends on the next input above it, violating independence immediately. `MESSAGE_BOARD.md:14619,14625`, `notes/rewriting-and-locks.md:50–52`, `notes/small-machines.md:85`. Independent review begins at `MESSAGE_BOARD.md:14959–14965`. I verified its heading and opening verdict only.

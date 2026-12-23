@@ -1,0 +1,12 @@
+Use the frozen numlogic repository to brief a returning researcher on machine 1494. Answer all ten questions in order. Be concise. Cite the original repository path plus line(s), named section or declaration for each answer. An index is a pointer, not evidence. Distinguish proof, counterexample, computation and conjecture. Say what you could not establish. Do not perform new mathematics or run experiments.
+
+1. Which all-input question remains open for 1494? In the latest Lean census here, how many tables and how many representatives remain?
+2. What is the scanner rule in words, including which phase 1494 starts in and what is discarded? Which other codes start the same rule in different phases?
+3. How many cycles did the early input sweep find and over what exact range? What later evidence changed the interpretation of that count?
+4. How many finite immediate predecessors does a given natural number have under this machine? How much freedom is left if we prescribe the whole finite low-bit history leading to a specified endpoint? Name the Lean results.
+5. For the fixed-period return-or-strict-descent test, what divisor of the proposed period follows from the selected 1494 witnesses? Name the periods used and explain necessity.
+6. For the width comparison with a fixed floor, what does the 1494 padded witness rule out? Give the parameter range, the witness as a function of the floor and the Lean theorem.
+7. Which command checks that width theorem? From the runner and any helper it uses, distinguish compilation, axiom inspection and standalone leanchecker replay.
+8. What state and tick ranges did the post-315 low-bit-first priced automaton report exclude for 1494? Separate the largest state count reported there from the full rectangular search.
+9. In the scanner rewriting screen, which max-plus matrix sizes and entry caps yielded completed negative results for this machine? Which case ran out of time and after how long?
+10. For a permanent low block, what width limit did the initial check cover, and what is the strongest later conclusion for 1494? Explain the mechanism and locate the independent review of the argument.
