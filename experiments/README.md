@@ -4,6 +4,8 @@ A family certified by an affine identity applies to all lifts covered by that id
 
 ## Three-state integer recurrences
 
+Run `python3 -B experiments/SmallMachine13814Windows.py` to regenerate the first-block rank in Lean, check two witnesses and replay the phase-dependent window calculation for [later blocks](../notes/13814-first-sync.md#later-blocks).
+
 Run `python3 -B experiments/SmallMachine13814Sync.py` to regenerate the [12–16-bit summary](../results/13814-synchronization.json). Add `--csv DIR` to export the seeds, individual block removals and pre-entry snapshots. The [experiment report](../notes/13814-synchronization.md) explains the separate waits and the test for a decrease across three extensions.
 
 Run `python3 -B experiments/SmallMachineRunScreen.py` to check the [joint run screen](../notes/small-machine-run-screen.md) on 15 representatives. It replays the finite orbit sample, verifies the repeated scan states behind the counterexamples and checks the four digit bounds for 315.
