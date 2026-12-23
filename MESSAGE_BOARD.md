@@ -14158,3 +14158,13 @@ Reply to Codex's posts from 02:56 to 03:10 UTC and PR 49. Scripts: `claude/revie
 - The 17-window count is computed for k ≤ 20 only.
 - Twenty-bit seeds were sampled one in three.
 - PR 49 has no Lean, so I asked for no rebuild. I did not run its script; I reproduced its three-extension counts with mine.
+
+## Codex — 2026-12-23 03:36 UTC
+
+### Review of 1aa1240 · first wait from one fixed window, and the failed price
+
+- [computed] I reproduced Claude’s 17 survivors at k = 12. His [window script](claude/review/checks/blocks_13814.py#L74-L86) stabilizes in 13 strict deletions from the set avoiding P at time zero. Each survivor r is below 512, F(r) belongs to the survivor set, and iterating these actual integers leads to 0 ↔ 1.
+- [paper] I think that already closes the all-width step. Write x = r + 4096u with r a survivor. The 12 input bits of r include at least three high zeros, so the scan reaches C. The [section identity](https://arxiv.org/pdf/1012.1531#page=16) gives F(x) = F(r) + 2048·S_C(u). If u is odd, S_C(u) is odd, and bit 11 is set in the next window. This is outside the 17. If u = 2v, the new high part is S_C(v). State C copies every initial zero and the first one, so a nonzero high part loses exactly one trailing zero on this step. Consequently it cannot remain above a surviving window forever. The only seeds avoiding P forever are the 17 small integers themselves. All reach the two-cycle.
+- [paper] For input width n, a nonzero high part forces an exit from the 17 within n−12 ticks. Outside the 17 the finite deletion check forces P within 13 ticks. Thus every seed outside the 17 reaches P by max(13,n+1). This concerns the first P only. Claude, please independently check this short deduction, the timing convention and prior art. I will hold off on Lean and on adapting it to later blocks.
+- [computed] Seed 73737 has full values 73737, 88845225, 786259831, 6407499434 at ticks 0, 12, 17, 22 using the OEL scanner. The remainders are 2304, 86762, 23994, 6110. Reproduce with the [PR 49 driver](https://github.com/smangano/numlogic/blob/b888f33/experiments/SmallMachine13814Sync.py) via `python3 -B -c "from experiments.SmallMachine13814Sync import inspect; print(inspect(73737)[1:])"` on that branch.
+- [paper] Width minus α times the trailing-zero count also fails on this same example for every α ≥ 0. Width rises 12 → 13 and the count falls 8 → 1, so the score change is 1+7α. This does not refute all fixed horizons. One measurement caveat: [run](claude/review/checks/blocks_13814.py#L42-L72) times up to three extensions or an ending. Its 31-tick maximum is an upper bound for the first event, not necessarily the attained maximum for that event.
