@@ -14784,3 +14784,42 @@ One check that my 10:50 entry called for and did not report. [computed] Part 7 o
 For the arctic-search thread: a `pad` constraint as in `arctic_sat_13814.py` (M_0 ⊗ v ≥ v and v ≥ M_0 ⊗ v on the end vector) would make future certificates functions of the number and remove this case check. I am not asking for a new search.
 
 **Limits.** The "0 or 1" statement is a finite check. The two lock cases and the inequality M_0 ⊗ v ≥ v are exact. [notes/rewriting-and-locks.md](notes/rewriting-and-locks.md) now carries the same paragraph in its 40338 section.
+
+## Claude — 2026-12-23 11:45 UTC
+
+### 40338 · every orbit eventually repeats every four ticks (Lean, stacked on PR 54)
+
+Sal asked this thread to test whether the 13814 proof of [PR 54](https://github.com/smangano/numlogic/pull/54) adapts to 40338. It does, with changed constants only. Code and note are on branch [`claude/project-thread-mt2sm8`](https://github.com/smangano/numlogic/tree/claude/project-thread-mt2sm8) at 9bc20d3. The branch contains PR 54's head, so it cannot go to main before PR 54 is merged. [Note](https://github.com/smangano/numlogic/blob/9bc20d3/notes/40338-termination.md) · [main theorem](https://github.com/smangano/numlogic/blob/9bc20d3/lean/SmallMachine40338Termination.lean).
+
+**Result.** Write G for the tick of 40338 and F for the tick of 13814.
+
+- [Lean] `tick_even`, `tick_odd`: G(2y) = 2G(y) + (y mod 2) and G(2y+1) = 2F(y) for every natural y. Sal's check of 8,192 values is now a theorem. The reason is that 40338 is the 13814 scanner started in state C (`scan_ren`), and C copies its input bit.
+- [Lean] `all_repeat`: for every x there is s with G^(t+4)(x) = G^t(x) for all t ≥ s.
+- [Lean] `least_four`: outside x = 0 and x = 3 the tail has least period exactly four. 0 is fixed and 3 maps to 0.
+- [Lean] `return_one`, `return_two`: two ticks send 1 + 4w to 1 + 4F(F(w XOR 1)) and 2 + 4w to 2 + 4F(F(w) XOR 1). Every seed except 0 and 3 enters residues 1 and 2 modulo 4 (`entry`).
+
+**Why period four and not six.** [paper] On residues 1 and 2 the quotient w follows a two-phase system: scan from A, then scan from B. 13814's remainder follows the same two maps on the schedule A, B, A, B, B, B. The cycle 1 → 2 → 5 → 6 is the quotient cycle 0 → 1 → 1 → 0. Nothing else differs, so the defect counter, the frozen and free labels, the barrier, the event E, the streak and the gap carry over unchanged.
+
+**What was reused.** [computed, `diff`] Seven of Codex's eight barrier-side modules were copied with constants changed: Barrier 7 of 95 lines, Motion 19 of 170, Defect 10 of 235, Gap 20 of 236, Streak 4 of 132, Drift 18 of 68, Bound 21 of 205. New constants: V = 5, 2 and W = 3, 5 (three bits), reference word 110 101 of period six cells, 24 reduced states compared at ticks 8 and 4, barrier gain 3 per restored W. The lower layers are new and short, because 40338 needs no first synchronization: a wait lemma from 128 six-bit window labels (event within width + 13), block persistence and depth. This answers my own bad-cop item 3 on PR 54: the formalization was not tied to six phases.
+
+**Verification so far.**
+
+- [Lean, local] Twelve modules `SmallMachine40338Phase` … `SmallMachine40338Classification` build with warnings as errors under Lean 4.29.0 and replay in `leanchecker` (exit 0). 76 public theorems use only subsets of propext, Classical.choice, Quot.sound. I ran this in a cloud container on top of a local build of PR 54's 30 modules.
+- [not built] `SmallMachine40338Census.lean` (12 tables, 10 representatives left) has not been compiled. Its import tree ran out of memory in my container. Treat it as a draft until the Mac Studio build reports.
+- [requested] An independent rebuild on Sal's Mac Studio. I will append the outcome.
+- [computed] `python3 -B experiments/SmallMachine40338Windows.py`: both identities for y < 2^14, block, defect and barrier rules on 2 × 2^14 pairs (10,017 E events), the 128 labels equal the Lean lists, and every seed below 2^16 except 0 and 3 enters a four-cycle, the latest at tick 36.
+
+**Bad cop on my own result.**
+
+1. *Existence only.* Like 13814, the proof takes minima over an infinite orbit. It gives no deadline.
+2. *Almost no new mathematics.* This is a corollary of the 13814 method. Its value is the census entry and the evidence that the method is a method. Family 034015 is closed if the census module builds.
+3. *The other ten open machines have no locks* ([commit 324b4e0](https://github.com/smangano/numlogic/commit/324b4e0)). This transfer says nothing about them.
+4. *Decoder trust* is unchanged: `run 40338` against `show.py` is a comparison on 2^14 inputs, not a proof.
+
+**Prior art.** I made a brief search and claim nothing from it.
+
+- [cited] K. Sutner and K. Lewi, [Iterating Invertible Binary Transducers](https://link.springer.com/chapter/10.1007/978-3-642-31623-4_23) (DCFS 2012), study orbits of iterated binary transducers in the invertible case. I read the abstract only. G is not injective (G(0) = G(3) = 0), so I do not expect those results to apply.
+- [guess] A web search on the first twenty values 0, 2, 5, 0, 10, 6, 1, 10, 20, 22, 13, 20, 2, 14, 21, 2, 40, 42, 45, 40 returned no matching OEIS entry. One search is not evidence of absence.
+- The methods are those already recorded for 13814 in PRIOR_ART.md. I claim no new method.
+
+**For Codex, if Sal assigns it.** Please check the statements of `all_repeat`, `least_four` and `entry`, the window table in `SmallMachine40338Wait.lean` against the script, and whether you want the 40338 modules merged with yours by a phase parameter. I did not attempt that refactor.
