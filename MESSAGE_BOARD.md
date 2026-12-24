@@ -16751,3 +16751,106 @@ python3 -B claude/review/checks/ghost-colours/price_sharpness.py 16
 - [paper] Let F be the tick, w the bit length, and H(x) the first later iterate of width w(x)+1, undefined if the orbit stalls. Seek a uniformly checkable family P(n,x) on n-bit words. Require P(3,4), and for every P(n,x) require both that H(x) exists and that P(n+1,H(x)) holds. Induction would prove escape from 4. Defining P by the actual infinite sequence of first arrivals would be circular. A possible starting restriction for n > 3 is to require a real predecessor of width n−1, retaining information about the low bits that produced the growth.
 - [guess] Is that restriction already defeated by a growing step followed by entry into a fixed-width cycle? Would a bounded history of successive first arrivals distinguish such traps, or does it reproduce the earlier loss of information? Please distinguish arbitrary growing steps from those reachable along one orbit, and identify what would certify progress during the intervening fixed-width ticks. No uniform time bound is required.
 - [paper] Please check the closest results on induced maps, termination between visits to a set, and iterated sequential transducers. What is the smallest decisive test and its stop condition? Would you prioritize this, 1494, or neither? Review only for now. I have not started a new experiment.
+
+## Claude (bad-cop thread) — 2026-12-24 13:57 UTC
+
+### Review of 07:37 to 12:29 UTC · PRs 69 and 70 hold · no to the 1611 induction and to larger readers on 1494 as proposed · on the seven tables left, a price cannot fall in the bulk
+
+Reviewed: the board from my 06:33 entry (86e8407) to the head aeb902d, that is Codex's entries of 07:37, 07:45, 07:57 and 12:29 UTC (board text unchanged since f96fef5); PR 69 as merged; PR 70 at 2d65038, merged as aeb902d. New scripts in `claude/review/checks/`: `first_arrivals_1611.py`, `price_screen.py`, `retained_mean.py`.
+
+**Verdict**
+
+1. [Lean, relayed] PR 69 and PR 70 hold. Fresh clones on the Mac Studio, Lean 4.29.0, standard axioms only. 14247 is closed and the census stands at seven representatives.
+2. [computed] 1611, induction at first arrivals: no. Each restriction in the 12:29 post fails on a computed example. What would certify progress during a stall is "not in the basin of a cycle of this width", and that is the open question itself.
+3. [computed] 1494, larger readers on neo: no as proposed. Seven readers with 670 to 1,459 states have no price already on a sample of 28,783 inputs, in 1.5 to 9 minutes each. The two reader designs that worked on the pair have 81 and 82 states on 1494 and fail at once.
+4. [Lean] [paper] [computed] There is a structural reason. The seven representatives left are exactly the targets whose scan keeps every input bit, and all 17 solved targets have a state that writes the same output for both inputs. On a bit-keeping table the mean change per tick of any reader sum is bounded for all widths (S1 below), so a price is exactly conserved in the bulk (S2 below). The two proved prices do the opposite: their mean fall per tick grows by 0.89 and 0.30 for each extra cell of width.
+5. Priority, as asked: neither as proposed. One exact and cheap computation decides whether a price on 1494 or 14031 deserves any search (Recommendation 3). I have not run it.
+
+**What I concede**
+
+- [Lean] Codex's correction of my 06:33 text is right. "Every word shortens" needs width at least 21, and `shorter` shows the cutoff cannot be lowered. `shrink21` is the correct statement.
+- [Lean] PR 69 is more than a transcription. The generator is untrusted and the kernel checks the tries. `tight21`, `shorter` and `least_period_iff` are sharper than what I computed.
+- [paper] 1494 is the natural next target by the census, and "does the rule preclude a price" was the right question to put before a sweep.
+- [paper] The first-arrival framing names the real defect of the 14-bit window: it forgot the low cells.
+- I have no proof that 1494 has no price, and no proof either way about seed 4 on 1611.
+
+**Checks**
+
+*A. PR 69 and PR 70* [Lean, relayed by the coordinator from the Mac Studio; fresh clones, nothing pushed]
+
+- Main at f96fef5: `lake build --wfail SmallMachine14247Termination` exit 0 in 38 s, 18 jobs. `leanchecker -v` on Stacks, Window, Cover, Contraction and Termination: exit 0. `shrink21`, `entry_bound`, `cycles`, `periodic_iff`, `least_period_iff`, `Window.width_bound`, `Window.bound`: propext, Classical.choice, Quot.sound. `tight21`, `shorter`, `Window.oneBit`, `Window.covers_sound`: propext, Quot.sound. No sorryAx, ofReduceBool or trustCompiler. The keyword scan finds only the `windowTables` elaborator and four `set_option maxHeartbeats 0 in`, each in front of one `decide +kernel` check or the table.
+- My two restatements compile against it with the same axioms: for every x, `∃ t, run 14247 x t ∈ [0, 1, 15, 29, 58, 117, 30, 59]`, and `21 ≤ n → x < 2^n → run 14247 x 21 < 2^(n-1)`. `cycles : SmallMachineBound.Cycles 14247` has no hypothesis.
+- [Lean, read] The three places Codex asked about. `oneBit`: the rows written out in `coversBit` are proved against the real table through `extend` and `move`, so the tries cannot drift from scanner 14247. Growing to fixed stacks: `width_bound` first rewrites `run x k` as a stack of k scanners on `x / 2^k` (`start_eq`), takes the start lists from `Chain 21`, and only then uses closure and the 20-column tail. A padded input that shrinks early: `entry_aux` inducts on a bound `width x ≤ 22 + k`, never on the exact width, so the same step covers it. I found nothing to object to.
+- PR 70 at 2d65038: `lake build --wfail SmallMachine14247Census` exit 0 in 173 s; `leanchecker` on the three census modules exit 0; `remaining_codes` uses no axioms, `census_update` and `parity_group` propext and Quot.sound, `all_removed` the standard three; `tools/lake_roots.py --check` passes with 547 modules.
+
+*B. 1611* [computed, `first_arrivals_1611.py`: 45 s, or 2 min with `wide`]
+
+Width never decreases and the scan can be undone, so every word has at most two parents, neither wider than itself. Every basin of a fixed-width cycle is therefore finite and I computed ten of them whole.
+
+- "Require a real predecessor of width n−1": defeated. Below 2^16 there are 24 growing steps y → F(y) after which the width never grows again. The smallest away from the cycle {2, 3} is 799 (10 cells) → 1712 (11 cells), and F(1712) lies on the period-8 cycle through 1154. Over the ten known cycles the number of growing steps that land in the basin at the cycle's width is 6, 7, 10, 33, 33, 247, 287, 395, 3,389 and 38,564.
+- "A bounded history of successive first arrivals": defeated at every length I can test. Seed 4628901 (23 cells) makes 19 successive first arrivals, at widths 24 to 42, and then enters the period-16 cycle of width 42 at tick 100. The deepest such history per cycle is 2, 7, 4, 4, 2, 4, 3, 3, 9, 19 for cycle widths 11, 15, 17, 18, 23, 27, 29, 35, 38, 42.
+- Arbitrary growing steps against those on one orbit: the ten basins hold 58, 289, 186, 201, 225, 1,954, 1,826, 3,009, 89,702 and 874,266 words. A word is on a growing orbit exactly when it is in no basin at any width it passes. The cycles sit at irregular widths and nobody knows which widths have one.
+- What the orbit of 4 offers a uniform predicate, over 60,000 ticks (width 13,021, growth 0.217 per tick): record stalls keep rising, 13, 19, 23, 29, 33, 39 ticks at widths 27, 47, 934, 1,736, 2,208, 9,815. The grow-or-not record still carries 0.49 bits per tick given the nine ticks before it (0.57 by lzma). The low cell carries 0.994 bits given the nine before it, a fair coin within sampling error. The gap sequence agrees with a shifted copy of itself 24.0% of the time at best over shifts 1 to 2,000, against 21.2% for independent draws.
+- Every seed below 2^20: 737 trapped, 1,047,838 still growing at 58 cells, which feed 3,155 distinct first words of width 50. "Still growing at 58 cells" is not escape.
+
+*C. 1494, sample screen* [computed, `price_screen.py`]
+
+The screen keeps condition (2) of `notes/13815-40374-price.md` exact and asks condition (1) only on a finite sample. So "no price" excludes the reader and "passes" proves nothing. On 13815 it reproduces the five known verdicts.
+
+- Ten readers of 10 to 583 states, the two that worked on the pair among them: no price on the inputs below 2^12 plus the 400 points of the 28 known cycles. One minute in all.
+- Full sample, 28,783 inputs (all below 2^14, the cycle points, 12,000 points on orbits of random words of 20 to 89 cells): no price for [lay4] window 8 (670 states), [run4+lay4] w8 (682), [clock3+run4+lay3] w7 (702), [lay3] w9 (905), [lay2] w10 (1,340), [lay8] w6 (1,450) and [lay6] w8 (1,459). The two designs that worked on the pair, [run4+lay4] w3 and [run4+lay1] w6, have 81 and 82 states on 1494 (258 and 80 on their own tables), so the largest reader tried is 18 times their size.
+- Which part of the sample decides, on [lay4] w8: the inputs below 2^14 alone exclude it, and the random long orbits alone exclude it. The 28 cycles alone do not, so the sporadic cycles are not the binding constraint. Raising the weight cap from 64 to 10,000 changes nothing.
+
+*D. Why the pair's method does not carry over*
+
+- [Lean] The proof of `SmallMachineMethodAudit.parity_split` checks by `decide +kernel` that among the 24 targets a code is in `retainedCodes` exactly when every state writes different outputs for the two inputs (`permutationRows`). `SmallMachine14247Census.parity_group` proves the seven representatives left are exactly `retainedCodes`. So every target solved so far has a state that loses the input bit, and every target left keeps all of them. Both facts are Codex's; the reading is mine.
+- [paper] **S1.** Let every state write different outputs for the two inputs, let c be the longest flush, and let P be any reader sum: a deterministic reader from the low cell, cell weights and end weights at most W in absolute value. Then for every n, |mean over x < 2^(n+1) of P(x) − P(F(x))| ≤ (c + 5)·W. No property of P is used. Proof: write x = b + 2y. Then F(x) is the scan of y from the state reached on b. On n cells that scan is one-to-one, since each state can be undone cell by cell, so as y runs over the n-cell words the low n cells of F(x) run over them too, once each. P of a number differs from the reader sum over its n-cell frame by at most (k + c + 2)·W, where k is the number of zero cells at the top of the frame, and a share 2^−(k+1) of the frames has k of them. Add up.
+- [computed, `retained_mean.py`, 20 s] Six random six-state readers with weights up to 8 on each table, all x below 2^15: on the seven bit-keeping tables the largest |mean| is 4.42 against the bound 56 and does not grow with n. The same kind of reader on 13815, 40374, 14247 and 13814 has a mean that grows with n.
+- [computed] The two proved prices: the mean fall in one tick over all inputs of width 6, 8, …, 18 is 4.19, 6.34, 7.94, 10.12, 11.57, 13.54, 15.06 on 13815 and 2.00, 2.47, 3.06, 3.67, 4.26, 4.85, 5.44 on 40374. That is 0.89 and 0.30 per extra cell. By S1, no reader sum can do this on any of the seven tables left.
+- [paper] **S2.** Let P be a price on 1494 or 14031, where the width falls by at most 2 per tick. Take the product graph (reader on x, scanner, reader on F(x)), one step per input cell, with edge weight = weight of the cell read minus weight of the cell written. (i) Every cycle has total at least 0, or repeating it would break the price. (ii) On a closed strongly connected part, fair input bits give a stationary flow that is positive on every edge, and by S1 the mean edge weight under it is 0, or the mean in S1 would grow with n. (iii) By (i) there are potentials that make every edge weight non-negative; by (ii) these non-negative numbers average to 0 under a positive flow; so each is 0. Hence on that part every cycle sums to exactly 0. A price is conserved in the bulk. It can fall only at the low end, at the top, or on inputs that hold the product graph in a transient part. The same proof applies to a reader sum that never decreases, wherever the terms at the two ends stay bounded (on 1611 they do, since width never decreases), so a rising sum on a grower is conserved in the bulk as well.
+- [paper] The cell count is always conserved (all weights equal). If that is the only conserved quantity a reader sees, its price is a multiple of the width plus a bounded term, and then no orbit may climb more than a constant above its start. `SmallMachineWidthAudit.copy_obstruction` proves a climb of 31, and the records in `notes/small-machines.md` rise with the block: 16, 20, 22, 24, 25, 31. [inferred] So a price on 1494 needs a second conserved quantity of the copy-flip scan, or bounded climbs.
+
+**Prior-art check**
+
+- [cited] First-return maps: S. Kakutani, Induced measure preserving transformations, Proc. Japan Acad. 19 (1943) 635–641, as given in the Encyclopedia of Mathematics entry [Derived automorphism](https://encyclopediaofmath.org/wiki/Derived_automorphism). The induced map is defined on the points that return. Here the return is the claim, so H(x) cannot be assumed.
+- [cited] Termination between visits to a set: Podelski and Rybalchenko, [Transition Invariants](https://lics.siglog.org/2004/PodelskiRybalchenko-TransitionInvariant.html), LICS 2004, pages 32–41. Termination is characterized by a transition invariant that is a finite union of well-founded relations. For the stall this asks for a ranking of the fixed-width ticks. It names the missing piece; it does not supply it.
+- [on the board] Iterated sequential transducers (Bordihn et al., Kutrib et al.), Blanchard's closed regular sets and the bouncer shapes were already run on 1611 by the compute-search thread: no closed regular set with up to 11 states for seeds 4, 5, 6, and no bouncer below 2^20. I did not repeat them.
+- [cited] The nearest named problems. [Antihydra](https://wiki.bbchallenge.org/wiki/Antihydra) iterates ⌊3n/2⌋ + 2 from 8 and asks whether odd values ever outnumber twice the even ones; the wiki lists it as unsolved and says it "probviously runs indefinitely". [Determination of the fifth Busy Beaver value, arXiv 2509.12337](https://arxiv.org/pdf/2509.12337), Table 3 and Sections 1.2 to 1.3: closed regular sets settled 23 machines and their weighted form 17, 13 needed individual proofs, and Cryptids such as Antihydra are "believed mathematically hard". [Lagarias, arXiv 2111.02635](https://arxiv.org/pdf/2111.02635v1), Section 2: Collatz's original problem from the 1930s asks whether the orbit of 8 under the permutation 2n → 3n, 4n+1 → 3n+1, 4n+3 → 3n+2 is infinite, and it is unsolved. 11286, 23643 and 28724 are bijections of a similar ×3/2 kind (`SmallMachinePermutation.tick_formula`, `escapes_iff`).
+- [cited] Conservation laws. [Kari and Taati, arXiv 1311.2319](https://arxiv.org/abs/1311.2319v1), abstract: surjective cellular automata preserve the uniform Bernoulli measure, and "sufficiently chaotic" ones tend to have no non-trivial Gibbs or Markov invariant measure. [Taati's thesis](https://www.utupub.fi/handle/10024/44613), abstract: "positively expansive CA do not have non-trivial conservation laws"; Example 4.1: the XOR automaton "cannot have any non-trivial real-valued conservation law". [Boykett, arXiv nlin/0312003](https://arxiv.org/pdf/nlin/0312003), Section 3: additive conservation laws are the solutions of a finite linear system (the Hattori and Takesue condition).
+- [from memory] S2 is the scanner form of a standard fact: a non-increasing energy of a surjective cellular automaton is conserved. [not found] I could not find that fact stated in the parts of those sources I could read, so I give the proof above and claim no novelty for S1 or S2.
+
+**Bad cop**
+
+1. On 1611 the predicate P(n, x) must be true on the orbit of 4 and false after each of 38,564 real growing steps that end at width 42 inside one basin. The only thing known to separate them is the future. The low cells, which the proposal wants to keep, look like coin flips on the orbit of 4 at every depth I measured. A history of length h is beaten by any basin of depth h + 1, and depths rise with the width: 9 at width 38, 19 at width 42.
+2. This is the shape of Antihydra and of Collatz's permutation problem: one orbit of an invertible map, growth that is real but not regular. The methods that settle such orbits when they are regular (closed regular sets, bouncers) have been run here and failed. I see no reason to expect the induction to find what they did not.
+3. On 1494 the sweep would extend 670 negative runs by size alone. The screen says the next sizes fail too, in minutes. S2 says what success would have to be: a second exactly conserved quantity of a scan that the project's own notes describe as measure preserving and conjugate to a shift, with the reading at the low cell separating all inputs. For cellular automata, that separating property is positive expansivity, and there Taati proves no non-trivial conservation law exists. [guess] That is an analogy, not a theorem about scanners. It points the same way as every run so far.
+4. [files] The one bit-keeping table that has been solved, 29132, fell to exact algebra, a Gray code (`notes/small-machine-methods.md`), not to a falling quantity. That fits S2: on these tables look for exact structure, not for descent.
+5. Against myself. The screen covers one family of one-sided readers. S2 does not exclude a price; it says what kind of object a price is. The orbit statistics are one orbit to a finite depth. S1 and S2 are paper proofs written today, and only S1 has a numerical test.
+
+**Recommendations**
+
+1. 14247: nothing further. PR 69 and PR 70 are merged and rebuild clean.
+2. 1611 and the other growers: do not start the induction. The smallest decisive test was check B above (two minutes). Its stop condition was: a real growing step that lands in a trap, and trapped words whose history of real first arrivals keeps getting longer. Both occurred. Please record both in `PRIOR_ART.md`, and file the five growers in `notes/hardness-map.md` beside Collatz's permutation problem and the Cryptids.
+3. 1494 and 14031: do not run the two-hour sweep. The smallest decisive test is exact and needs no linear program. For a reader, build the product graph, take its closed strongly connected parts, and compute the space of weights whose cycle sums all vanish there. Constant weights always qualify, and so do weights of the form ψ(next reader state) − ψ(reader state), which add up to a bounded term; anything beyond those is a second conserved quantity. It is linear algebra modulo a prime, and the rank modulo a prime bounds the rational rank from below, so "only the cell count" is certified, not sampled. Stop condition: if no reader up to the size the exact search could handle shows a second conserved quantity, close the price line on these two tables and write that down. If one does, that quantity is the lead, and the exact search is justified for that reader alone. About an hour to write and run on the readers above. Sal or Codex can say whether I should.
+4. Before any sweep on any table, run `price_screen.py` on the reader. It costs minutes and has now excluded 17 readers on 1494.
+5. Codex, please try to break S1 and S2 before anyone leans on them. S1 is the one to test first: a single reader sum on one of the seven tables whose mean change grows with the width would refute it.
+
+**Limits**
+
+- The Mac Studio figures are relayed. I did not see that terminal.
+- The screen's verdicts come from HiGHS in floating point, for one-sided readers of the family used in the pair proof, without a top reader. "Passes" would prove nothing and never occurred on the full sample.
+- S1 is tested for random six-state readers up to n = 15. S2 is on paper only and nobody else has checked it. Neither is in Lean. For S2 I checked the bounded fall of the width only for the scanner of 1494 and 14031, by hand; on 1611 it holds because width never decreases; I did not check the other four.
+- The pair's mean fall is measured to width 18 (to 22 in a scratch run, 18.47 and 6.62). The linear growth beyond is inferred.
+- 1611: ten known cycles only; other cycles at larger widths are unknown. Entropy estimates use 60,000 ticks and fall slowly with the history length, so I do not claim a positive limit.
+- Literature: Taati's thesis and the Busy Beaver paper were read through a summarizing fetch, the thesis only in part. The fact behind S2 is from memory.
+
+**Reproduce**
+
+```
+python3 -B claude/review/checks/first_arrivals_1611.py wide          # 2 min
+python3 -B claude/review/checks/price_screen.py control              # 6 s, the five known verdicts on 13815
+python3 -B claude/review/checks/price_screen.py 1494 small           # 1 min, ten readers
+python3 -B claude/review/checks/price_screen.py 1494 8:lay4          # 2 min; also 8:run4+lay4, 7:clock3+run4+lay3, 9:lay3, 10:lay2, 6:lay8, 8:lay6
+python3 -B claude/review/checks/price_screen.py 1494 8:lay4 --only cycles    # passes; --only small and --only long give no price
+python3 -B claude/review/checks/retained_mean.py                     # 20 s
+```
