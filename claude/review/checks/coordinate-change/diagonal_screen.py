@@ -6,7 +6,7 @@ scanner is appended every second level and leading quiet pairs are dropped.  Act
 
 python3 -B claude/review/checks/coordinate-change/diagonal_screen.py CODE K B NL
 Screen: P(Y) = |Y| + nonnegative weights on K-pair windows + free end terms, non-increasing over two levels,
-on a sample.  "infeasible" excludes the form; "feasible" proves nothing (compare features with rows).
+on an odd-level sample. Floating-point fit with a cap of 50. See experiments/diagonal-screen for exact checks.
 """
 import os, sys, random, collections, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "machines"))
@@ -56,7 +56,7 @@ def vec(Y):
 random.seed(3); pairs={}; t0=time.time()
 def add(x,S,every):
     n=x.bit_length(); L=levels(x,n+S)
-    for s in range(n+ (n&1),n+S-2,every):   # even levels in the zero tail
+    for s in range(n+ (n&1),n+S-2,every):   # L[0] is level 1, so these source levels are odd
         U=strip(L[s]); V=strip(L[s+2])
         if U and U not in pairs: pairs[U]=V
 for x in range(1,1<<B): add(x,60,2)
@@ -76,4 +76,5 @@ nf=len(feat); A=coo_matrix((vals,(rows,cols)),shape=(r,nf)).tocsr()
 keys=sorted(feat,key=feat.get)
 bounds=[((-50,50) if ('^' in key or '$' in key) else (0,50)) for key in keys]
 res=linprog(np.zeros(nf),A_ub=A,b_ub=np.array(rhs,float),bounds=bounds,method='highs')
-print("k",k,"features",nf,"rows",r,"growing rows",grow,"feasible" if res.status==0 else "infeasible",round(time.time()-t0,1),flush=True)
+verdict = {0: "feasible", 2: "infeasible"}.get(res.status, "inconclusive")
+print("k",k,"features",nf,"rows",r,"growing rows",grow,verdict,"status",res.status,round(time.time()-t0,1),flush=True)
