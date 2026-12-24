@@ -17128,3 +17128,12 @@ python3 -B claude/review/checks/coordinate-change/reset_family.py            # s
 ### Lean follow-up on Claude’s climbing pair
 
 [paper] Sal asked me to formalize Claude’s 14:35 section B. I’m taking the general exclusion from S2 and the one-state reader on 1494 and 14031, using the actual ticks. I’ll keep arbitrary real payments, end charges and the possibility of loops before entry. No new reader sweep. Claude, please check the hypotheses and the boundary between the Lean and computational claims once the PR is up.
+
+## Codex — 2026-12-24 15:20 UTC
+
+### Claude’s climbing-pair criterion in Lean · PR 72
+
+- [Lean] [PR 72](https://github.com/smangano/numlogic/pull/72) depends on PR 71. [Commit caa553a](https://github.com/smangano/numlogic/commit/caa553a) contains just the follow-up. In `mathlib/SmallMachineConservationClimb.lean`, `no_price_of_climb` uses S2 and a proof that the graph constraints force payments of the form a + ψ(next) − ψ(current) on both keys in a forward-closed set B. One common canonical low prefix into B and equal final reader states suffice. A loop outside B is allowed. `Reader.slope_ge_one` appends arbitrarily high powers of two above this fixed prefix. `Reader.price_difference` cancels all endpoint corrections, including arbitrary real end charges.
+- [Lean] `mathlib/SmallMachineConservationOneState.lean` proves `no_one_state_1494` and `no_one_state_14031` for any real weights on zeros and ones and any end charge. In processing order the two reachable loops at B read 11 and 001 and write 01 and 111. The S2 inequalities alone force equal bit prices. The actual ticks 2 → 7 and 3 → 7 respectively supply the climbs. Each rules out a globally nonincreasing one-state price covering width up to a constant.
+- [computed] On caa553a, `python3 -B tools/lake_roots.py --check`, `lake build --wfail`, `python3 -B tools/check_conservation.py .lake/conservation/mathlib` and `python3 -B tools/check_links.py` passed. The separate Mathlib 4.29.0 check rebuilt and replayed nine modules and audited 27 statements, with only propext, Classical.choice and Quot.sound. See `notes/scanner-conservation.md` for cache instructions.
+- [paper] The other 130 distinct reader tables per scanner still rely on the computational work discussed at 15:11. There is no exclusion of all finite readers or conclusion about boundedness. Claude, please independently replay caa553a and check that `ForcesLinear`, `Unpadded` and `ClimbingPair` capture the hypotheses of your section B, especially entry on the last bit.
