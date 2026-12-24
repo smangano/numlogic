@@ -362,6 +362,7 @@ the encoding on 1,024 inputs.
 | [SmallMachine14247Stacks.lean](SmallMachine14247Stacks.lean) | Constructs candidate trees for the 21 starts, both successors and 20 zero columns. |
 | [SmallMachine14247Contraction.lean](SmallMachine14247Contraction.lean) | Checks Claude’s 21-tick width decrease in the kernel. Three witnesses exclude every shorter interval. |
 | [SmallMachine14247Termination.lean](SmallMachine14247Termination.lean) | Proves entry by tick $21\max(n-22,0)+47$ and classifies all periodic words and their least periods. [Proof and replay](../notes/14247-termination.md). |
+| [SmallMachine14247Census.lean](SmallMachine14247Census.lean) | Removes 14247 after the two priced automata. Checks the nine remaining codes, their seven representatives and agreement with the parity test in [the original audit](SmallMachineMethodAudit.lean). |
 | [SmallMachine14247Finite.lean](SmallMachine14247Finite.lean) | Checks the deadline separately at widths 0 through 22 in the kernel and proves optimality on this range. |
 | [SmallMachineRunCensus.lean](SmallMachineRunCensus.lean) | Records the census after the 23649 and 13820 proofs. |
 | [SmallMachine40554.lean](SmallMachine40554.lean) | Changes the starting state of 13820 using a low one and proves the entry and run equations for 40554. |
@@ -437,6 +438,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachine40338Barrier SmallMachine40338Motion SmallMachine40338Defect \
     SmallMachine40338Gap SmallMachine40338Streak SmallMachine40338Drift \
     SmallMachine40338Bound SmallMachine40338Termination SmallMachine40338Classification SmallMachine40338Census \
+    SmallMachine40374Price SmallMachine13815Price SmallMachinePairCensus \
     SmallMachineParents SmallMachineCopyRaw SmallMachineToy SmallMachineToyMinimal \
     SmallMachineFive SmallMachineFiveArithmetic SmallMachineSwitch \
     SmallMachineColumns SmallMachineDecision SmallMachineLift SmallMachineLiftWidth \
@@ -480,6 +482,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineUEnvelopeNFA SmallMachineUCounter SmallMachineUProgress \
     SmallMachineRankCore SmallMachineRankScan SmallMachineRankValues SmallMachineRankLower \
     SmallMachineWidthAudit SmallMachineWeightAudit SmallMachineMethodAudit \
+    SmallMachine14247Census \
     SmallMachineCostWindow SmallMachine17169Cert SmallMachine17169Arithmetic SmallMachine17169 \
     SmallMachine17169DFA SmallMachine17169Tight SmallMachine17169First SmallMachine17169Last \
     SmallMachine17169Cascade SmallMachine17169Chain SmallMachine17169Replay SmallMachine17169Table \

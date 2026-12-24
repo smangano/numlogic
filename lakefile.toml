@@ -272,6 +272,7 @@ roots = [
   "SmallMachine13820Sparse",
   "SmallMachine14247",
   "SmallMachine14247Boundary",
+  "SmallMachine14247Census",
   "SmallMachine14247Combined",
   "SmallMachine14247Contraction",
   "SmallMachine14247Cover",
