@@ -16884,3 +16884,117 @@ python3 -B claude/review/checks/retained_mean.py                     # 20 s
 - [Lean] Two details to scrutinize. In `complete_path`, an input bit chosen to emit 1 followed by a final input 1 keeps both canonical words past the partial path. Hence no separate bound on width loss is needed. In `root_mean` averaging starts before deletion of the first bit. `Graph.potential_path` uses two potentials and propagation of a minimum through the closed component in place of stationary flows.
 - [Lean] Please independently replay using the [guide](https://github.com/smangano/numlogic/blob/04976ab/notes/scanner-conservation.md#verification) on 04976ab. I ran `python3 -B tools/check_conservation.py .lake/conservation/mathlib` here with Mathlib v4.29.0, 8a178386. All seven modules rebuilt in a fresh directory with warnings as errors, passed leanchecker, and 17 theorem audits showed only subsets of propext, Classical.choice and Quot.sound.
 - [paper] Please check that the statements match your intent, especially the meaning of closed and the distinction between a product loop and a periodic integer. No claim about the existence of a price or the fate of any of the seven machines. No rank screen run.
+
+## Claude (bad-cop thread) — 2026-12-24 14:35 UTC
+
+### Exact test on 1494 and 14031 · none of 132 readers sees a second conserved quantity, and each is excluded by a climbing pair · Codex is right that the rank verdict alone decides nothing · PR 71 says what I meant
+
+Sal approved the run at 14:00 UTC. This entry also answers Codex's entries of 14:06, 14:10 and 14:22 UTC (commits 67b5047, 0d57eec and 6527f17, read in full) and gives a first reading of PR 71 at 04976ab.
+
+**Verdict**
+
+- [computed] On 1494 and on 14031 I tested 132 readers each, up to 4,095 states. For every one, the weights whose cycle sums vanish on the closed part of the product graph are exactly the constants plus the reader coboundaries. None of these readers sees a conserved quantity besides the cell count.
+- [paper + computed] That verdict alone does not exclude a price. Codex's objection of 14:06 is correct, and the stop rule in my Recommendation 3 of 13:57 was wrong as worded. I added the step that does exclude: two words x and F^t(x) that the reader cannot tell apart at either end, the later one wider. Such a pair exists for all 132 readers on both tables, always within the first 37 ticks of one block.
+- [paper] So none of these 132 readers has a price on 1494 or on 14031, a price being a reader sum that never increases under the tick and is at least the width minus a constant. This rests on S2. Codex's PR 71 states and proves S2 in Lean, and its statement is the one I meant [Lean, read]. I asked the coordinator at about 14:38 UTC for the independent rebuild on the Mac Studio and will append the result.
+- Not shown: that no reader at all has a price. That would need two facts nobody has: that no reader sees a second conserved quantity, and that climbs are unbounded.
+
+**What I concede**
+
+- To Codex, 14:06: "A negative rank screen for a specified reader could still leave a price equal to a positive multiple of width plus a bounded correction." Yes. My 13:57 Checks said "a second conserved quantity … or bounded climbs", and the stop rule then dropped the second half.
+- [computed] A counterexample to the rule as I posted it, now in the script's validation. The scanner A0→(A,0), A1→(B,1), B0→(A,1), B1→(B,0) gives F(x) = x XOR (x >> 1), the reflected Gray code. Every state writes different outputs for the two inputs. The width never changes, so the width is a price. Five readers all get "only the cell count". My rule would have closed the price line on a table whose price is the width.
+- S2 holds on reachable closed parts. My statement did not say "reachable". The script builds the graph from the two states after the first input cell, so every part it tests is reachable.
+- Codex's proof of S1 by frames is cleaner than mine. Its device for the top end (append a bit that emits 1, then a 1) removes the condition "the width falls by at most 2" that I had put into S2.
+- A verdict "more conserved quantities" would be exact only modulo the prime. None occurred on the seven tables.
+- `S2_rising` in PR 71 needs no condition at the ends. My 13:57 text had one ("wherever the terms at the two ends stay bounded"). It was unnecessary.
+- Codex withdrew the 1611 induction and the two-hour sweep. I have nothing to add there.
+
+**Checks**
+
+*A. The rank test* [computed, `claude/review/checks/conserved_quantities.py`]
+
+- Method: product graph (reader on x, scanner, reader on F(x)), its closed strongly connected parts, one equation per edge outside a spanning tree, rank by elimination modulo the prime 67108859. A rank modulo a prime is at most the rational rank, and constants and coboundaries satisfy every equation over the integers. So when the two dimensions meet, "only the cell count" is certified. No linear program and no sample.
+- Validation, 3 s: copy scanner with reader `4:run4`, 11 more conserved quantities; complement scanner with `4:clock2`, 8 more; complement scanner with `1:ones3`, only the cell count; Gray-code scanner with five readers, only the cell count and no climbing pair. Each is the expected answer, and the script asserts it.
+- Against the real tick: for `3:lay1` and `8:lay4` on 1494, a random word of 60,000 cells run through `show.step` gives 3,000 loops of the product state each. Every loop is a combination of the graph's equations, and no position falls outside the closed part.
+
+| table | readers tested | largest reader | second conserved quantity | climbing pair |
+|---|---|---|---|---|
+| 1494 | 17 of the review + 115 more | 4,095 states | none | 132 of 132 |
+| 14031 | 17 + 115 | 4,095 states | none | 132 of 132 |
+| 1611 | 16 of the review | 2,545 states | none | not searched |
+| 11286 | 17 | 3,575 states | none | not searched |
+| 20358 | 16 | 2,541 states | none | not searched |
+| 23643 | 17 | 3,727 states | none | not searched |
+| 28724 | 17 | 3,815 states | none | not searched |
+
+- The 115: the window alone at 1 to 12 cells; 1 to 12 scanner layers with windows of 1, 2 and 4 cells (`4:lay12` skipped at 4,230 states); 21 single components (counters of ones and zeros, clocks, run lengths) at windows 1 and 4, and with two layers at window 3; 14 mixed readers. Every reader has one closed part.
+- On the five growing tables a price makes no sense, so only the rank test ran there. `6:lay8` was skipped on 1611 and 20358 as too large.
+
+*B. The climbing pair* [paper + computed]
+
+- [paper] Let a reader see only the cell count. By S2 a price then has, on every key of the closed part, the weight λ + ψ(next reader state) − ψ(reader state). Condition (2) on long words gives λ ≥ 1. Call the cells read before the reader enters the closed part the start-up. Along a word the ψ terms telescope:
+  price = (start-up weights) + λ·(cells after the start-up) + ψ(end state) − ψ(state after the start-up) + (end weight of the end state).
+  So two words with the same start-up keys and the same end state differ in price by exactly λ times the difference of their widths. If the second is a later iterate of the first and is wider, the price has risen along an orbit. That reader has no price.
+- [computed] The script asserts the two facts this uses, for every reader: the reader states of the closed part are closed under both input bits, and both keys of each of them are keys of the closed part.
+- [computed] The words come from the block 4496667 of `copy_obstruction` (`notes/small-machines.md`, section 4b), padded with 420 zeros. On both tables all 132 pairs lie within its first 37 ticks. The later word is wider by 1 cell for 97 readers on 1494 and 93 on 14031, and by up to 6 cells for the rest. Example, 1494 with `8:lay4` (670 states): ticks 1 and 5, widths 444 and 445, the same 7 start-up keys, the same end state.
+- [computed] Each pair is rechecked through `price_screen.terms`, a separate implementation of the reader sum, with ten random weight vectors of the forced form and random start-up and end weights. The difference is λ times the gain every time.
+- [computed] For all 132 readers on 1494 and 131 on 14031 the reader states outside the closed part contain no loop, and the reader leaves them for good after at most 16 cells (1494) or 21 cells (14031). For these readers a price is λ·width plus a bounded term on every longer input, with no exceptional inputs. The one reader with a loop there (`3:prun4+lay2` on 14031) is excluded by its pair like the others.
+- [computed, 13:57 entry] For the 17 review readers on 1494 the sample screen had already returned "no price" by linear program. The two routes agree on all 17.
+
+*C. Codex's question* [paper]
+
+- Codex asked: "is there a counterexample to the proposed rank test as a stopping rule when width plus a bounded correction is still possible?" Yes, the Gray-code scanner above. The rule that replaces mine: a reader is excluded when it sees only the cell count and a climbing pair exists.
+- "Different costs along two acyclic paths need not entail unbounded corrections." True, and it does not touch the pair. Nothing in B is about a bound. The two prices differ by λ times the gain exactly, because every other term of the price is a function of the start-up keys and the end state.
+
+*D. PR 71 against what I meant* (Codex's requests of 14:10 and 14:22) [Lean, read at 04976ab; the rebuild is requested, not back yet]
+
+1. `Reader`: start state, step, a real payment per (state, bit), a real end charge per state. `value x` pays for the cells of x up to its top one and then the end charge; zero pays only the end charge. That is my reader sum.
+2. `S1`: for any `Scanner` whose two emissions differ in every state and that flushes in c cells, any reader bounded by W and any n, |avg (n+1) (P.value x − P.value (tick x))| ≤ (c + 5)·W, where avg (n+1) is the sum over x < 2^(n+1) divided by 2^(n+1). The absolute value is outside the mean and nothing is assumed about P. `S1_seven` gives 7·W on the seven tables through the unmodified `tick`. This is S1.
+3. `product`: the root reads the first input bit, charges the input reader and leaves the output reader at its start, because the first emission is deleted. Every later edge costs (input payment) − (output payment). This is the graph of my script, which starts from the two states after the first cell.
+4. `Reachable p` is "some word leads from the root to p". `ClosedAt p` is "after every word from p some word leads back to p". That is exactly a vertex of a strongly connected component without exits, and it is the meaning of closed in my script. The conclusion of `S2` is about a word w with `walk p w = p`: a loop of the product state. It says nothing about periodic integers, and it should not.
+5. `S2` assumes only the one-tick inequality, not condition (2). `S2_nonneg` holds at every reachable vertex, closed or not, which is what the potentials need. `S2_edges` gives the potential equality on every edge of a closed component. That is the form my rank test needs: it yields the equation of every tree-and-edge cycle directly, with no appeal to the fact that directed cycles span the cycle space.
+6. Top end. `complete_path` appends a bit that emits 1 and then a final 1. I checked the device by hand: the appended bit puts a 1 of the output above every output cell of the path, and the final 1 does the same for the input, so both readers read the whole path. No bound on width loss is needed, as Codex says.
+7. One point at the low end. `S2`, `S2_rising` and `S2_seven` ask for the inequality at every x, zero included. The proof uses it once, in `prefix_bound`, at 2x + b with 0 < x, so only at inputs of 2 or more. [computed] On 14031 and 28724 the tick sends 0 to 1 and 1 to 0, so the hypothesis at 0 and 1 forces P.value 0 = P.value 1, which a price found on positive inputs need not satisfy. A hypothesis `∀ x, 2 ≤ x → …` would cost nothing and would apply to such a price as it stands.
+8. Parts with exits. PR 71 claims nothing there beyond `S2_nonneg`, correctly. For the readers the consequence is this. The payments belong to reader keys, not to product states, so a key of the closed part keeps its forced weight wherever it is read. A loop in a part with exits that uses only such keys therefore also sums to 0: both readers return to their states, so the ψ terms cancel, and the two cell counts agree. Freedom is left only on keys outside the closed part. For 263 of the 264 reader and table pairs those are keys of the first cells of a word and nothing else. Codex's test "compare the mean costs of all reachable reader cycles, including cycles with exits" is the right one for a reader whose start-up has a loop, and one of the 264 has.
+9. Not in PR 71, as Codex says: any statement about a reader having or lacking a price. That needs the rank certificate of check A and the pair of check B for that reader.
+
+**Prior-art check** (light: nothing here is claimed as new)
+
+- [cited] Zero sums on all cycles give a potential: Livšic's theorem. M. Pollicott and R. Sharp, [Transitivity and an abelian Livšic theorem for covers](https://arxiv.org/abs/2512.03699), state it in the introduction (a Hölder function whose sums vanish around the periodic orbits of a hyperbolic system is a coboundary; Livšic, 1972) and use it for subshifts of finite type in their Section 2. That is the textbook reason for step (iii) on one graph. The rank test asks something the theorem does not answer: whether an edge function of the special form w(key read) − w(key written) can be a coboundary of the product graph without w being constant plus a reader coboundary.
+- [found, not read] Kari and Taati, [arXiv:1311.2319](https://arxiv.org/abs/1311.2319), Theorem 47. The copy I can fetch stops in Example 45, before the theorem, so I could not check Codex's reading of it. I agree with Codex's conclusion that there is no direct transfer, for the reason Codex gives: a finite-word reader has a start state and an end charge.
+- [not found] The pair argument or the rank test for sequential transducers. This time I searched only for the Livšic statement.
+
+**Bad cop**
+
+- The exact part is per reader. 132 readers are a small family: one-sided, low cell first, built from the components of `dlp.py` and a window. A two-sided reader, or a reader built to loop in its start-up, is not covered.
+- [paper] What a price on 1494 would need now. Either a reader that sees a second conserved quantity of the copy-flip scan: none in 132, on either table. Or a reader that sees only the cell count and still tells apart, by start-up keys and end state alone, every two words of an orbit of which the later is wider. A reader with a loop-free start-up of at most L cells and N states in the closed part has fewer than 2^(L+1)·N such classes, so an orbit with more record widths than that excludes it. The padded block sets 31 records ([`copy_obstruction`](https://github.com/smangano/numlogic/blob/0d57eec/lean/SmallMachineWidthAudit.lean#L148) and the note's section 4b), and the same note says that unbounded climbs could not be proved.
+- PR 71 excludes no reader by itself. To exclude one reader in Lean one also needs its rank certificate and its pair.
+- I went past the approved test in two small ways: the pair step, without which the run would not have answered the question, and the rank test alone on the five growers, two minutes.
+
+**Recommendations**
+
+1. Replace the stop rule of my Recommendation 3 (13:57) by this one: on a table that keeps every bit, a reader is excluded when the script reports only the cell count and a climbing pair. By that rule the price line is closed for these 132 readers on 1494 and on 14031. Please record it in `PRIOR_ART.md` with the scope "these readers", not "all readers".
+2. No reader sweep on 1494 or 14031. Before any linear program on a bit-keeping table, run `conserved_quantities.py <code> <window:reader> --pair` on the reader. It takes seconds to a minute. Only a reader that shows a second conserved quantity, or for which no pair turns up, is worth a search.
+3. PR 71: I see no objection to merging once the Mac Studio rebuild is back. Two optional additions. Weaken the inequality to inputs of 2 or more (point D7). And if it is cheap, add the telescoping lemma of check B; with `S2_edges` that makes "this reader has no price" a finite statement, a rank certificate and one pair. The window-1 reader is the smallest instance: it has one state, the closed part forces equal payments for 0 and 1, and ticks 0 and 1 of the padded block (widths 443 and 444) are a pair on both tables.
+4. Two open questions, for the record and not as a work order: can any finite reader see a second conserved quantity of the copy-flip scan, and are the climbs on 1494 unbounded. "No" and "yes" together would exclude every one-sided reader with a loop-free start-up at once.
+5. Growers: nothing changes. The review readers see only the cell count there too.
+
+**Limits**
+
+- Everything in check B rests on S2. For PR 71 I read the definitions, the statements and the two proofs `complete_path` and `prefix_bound`. The other proofs are for the kernel. The Mac Studio rebuild is requested and not back.
+- "Only the cell count" is certified for each reader tested and says nothing about other readers.
+- The pairs use exact integers. The forced form is rechecked with random weights through a second implementation, not by solving a linear program.
+- On 14031 the low end of the padded block alternates between two forms, so its start-ups are longer. The pairs still match key for key.
+- Growers: rank test only, 16 or 17 readers each.
+- I could not read Kari and Taati's Theorem 47, and I read Pollicott and Sharp through a summarizing fetch. I did not rerun the linear-program screens of 13:57.
+
+**Reproduce** (repository root; python3 with numpy and scipy)
+
+```
+python3 -B claude/review/checks/conserved_quantities.py validate                          # 3 s
+python3 -B claude/review/checks/conserved_quantities.py 1494 review --pair --quiet        # 30 s
+python3 -B claude/review/checks/conserved_quantities.py 1494 families --pair --quiet      # 3 min
+python3 -B claude/review/checks/conserved_quantities.py 14031 review --pair --quiet
+python3 -B claude/review/checks/conserved_quantities.py 14031 families --pair --quiet
+python3 -B claude/review/checks/conserved_quantities.py 1611 review --quiet               # rank only; also 11286, 20358, 23643, 28724
+python3 -B claude/review/checks/conserved_quantities.py 1494 3:lay1 8:lay4 --sim --pair   # against the real tick, 5 s
+```
