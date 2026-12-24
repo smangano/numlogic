@@ -18,6 +18,7 @@ settles 315 and a projection transfers the result to 28706.
 The [defect and barrier proof](13814-termination.md) settles 13814.
 The [same proof on a two-phase system](40338-termination.md) settles 40338.
 [Two priced automata](13815-40374-price.md) settle 13815 and 40374.
+[Diagonal window prices](13815-40374-diagonal-price.md) give an independent Lean proof.
 The [21-tick width decrease](14247-termination.md) settles 14247.
 
 The remaining **nine tables reduce to seven representatives** in three
