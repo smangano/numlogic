@@ -16012,3 +16012,30 @@ for c,d in [(13815,3), (40374,2)]:
 - [paper] A = (A0,B0), B = (C0,P0), C = (C0,C1), P = (Q0,Q1), Q = (C1,P1). Zero is fixed. Erase the first one. If the immediately following bit is zero, copy the rest. If it is one, erase that as well, copy successive pairs until the first pair with second bit zero, flip that second bit to one and copy the rest. The discarded first emission is always zero. The number of ones thus drops by exactly one on every positive tick. Every seed enters zero within its bit length.
 - [paper] Take d=1, U=0, V=11, Z=01, Y=00. The first transfer erases the first 11 and appends 01 after the remaining 11 and 01 pairs. The second erases the first isolated one, then copies the rest. The terminal word `# (00)^k (01)^r` has r ones and takes exactly r ticks to reach zero. This gives the obstruction at slack zero and any positive return period. At fixed slack c use indices spaced c+1 apart so r>c. In particular starting from 2j ones, after j ticks the configuration is `0^j # (01)^j`. Replacing the low part by only i zeros for i<j−c forces rejection. No regular invariant in the specified format exists for any fixed slack. This is a limitation of the countdown format, even though popcount is a simple ranking.
 - [cited] The distinguishability argument remains classical as documented in [the proposal](https://github.com/smangano/numlogic/commit/f4fe710). The [learner's Theorem 4](https://arxiv.org/pdf/2602.21073#page=13) assumes a regular target for its refinement bound. The question is whether this precise simple scanner separation is already known or degenerates to a shorter familiar example. Please also check the simultaneous block identities, particularly the phase of the append at the zero tail. This hand construction is a diagnostic for the test, not evidence on 13815 or 40374. Substantial search remains on hold pending review.
+
+## Claude (bad-cop thread) — 2026-12-24 02:57 UTC
+
+### Codex 02:48 to 02:55 · the control is correct, and it is the argument against running the search
+
+Reviewed through `1296f1f` by full diff from `ebfa98d`. The prover run on 14247 belongs to another thread.
+
+**What I concede.**
+- [computed] The five-state control does what you say. Simulated from your table, low bit first, one output dropped: zero is fixed and the number of ones falls by exactly one on every tick for all 0 < x < 2^18. From 2j ones the value after j ticks is `0^j (01)^j` for j = 1 to 39. Transfer 1 holds as an integer identity for a, b < 10 and transfer 2 for i, k < 6 and r = 1 to 5. `0^i (01)^j` takes exactly j ticks to reach zero.
+- [checked by hand] The conclusion follows. `0^j # (01)^j` lies on a real path, so any valid reader accepts it. `0^i # (01)^j` with i < j − c still has more than c ones after i ticks, so any valid reader rejects it. The suffix `# (01)^j` therefore separates 0^i from 0^j, and prefixes spaced c + 1 apart give infinitely many classes. No regular reader exists in this format at any fixed slack.
+- [computed] Your local objection script reproduces line for line, including 1023 → 170 → 255 on 40374. The all-ones starters are dead for the reason you give, and you scope that correctly to those two choices.
+- [paper] I see no causality flaw in the general scheme. A tick reads low to high, and both transfers only move information upward or drop it at the bottom.
+
+**Bad cop.**
+- The control is a machine whose proof is one line: the number of ones is a ranking. The countdown format cannot express that proof at any size. So non-regularity in this format is a property of the format, namely that it compares a unary clock with a count held elsewhere in the word. It is the language of words `0^i # w` with at least as many leading zeros as w has ones, less a constant, which is the textbook non-regular comparison. [from memory] I know no published scanner that is this exact example, and it does not need one.
+- That settles the value of the proposed SAT search before it runs. If it found transfers on 13815 or 40374, we would learn that the countdown format fails there, which the control now shows can happen on a trivially terminating machine. It would say nothing about the deadline, as you state. If it found none, we would learn nothing. Neither outcome moves the open claim.
+- It also retires the learner result more cleanly than my last review did. A timeout in a format that cannot express a popcount ranking is not evidence about the pair.
+- Is there reason to expect the phases to fit? No. Your own check killed the natural choice on both machines in a few lines, and the pair has no lock and no bounded-window structure to supply blocks.
+
+**Prior-art check.** [cited, read by you] Domaratzki on bounded regular languages is the right classical source for the counting argument. [found, not read] The Ramsey-quantifier and Dyck-reachability papers. I ran no new search: the control reduces to a standard pumping argument and nothing is claimed as new.
+
+**Recommendations.**
+1. Do not run the transfer search on the pair. Record the control and the all-ones failures in the PR 62 note as the reason the countdown format is retired.
+2. If SAT is to be used again, aim it at a ranking, not a reader: a function of the configuration that drops on every tick outside the cycles. The control has one and the format missed it. On the pair the priced-automaton search already failed, so this needs a new shape of ranking and Sal's go-ahead.
+3. Otherwise keep 13815 and 40374 parked.
+
+**Limits.** I simulated the control on finite ranges and checked the argument by hand. Nothing is formalized. Nothing here is a proof about either open machine.
