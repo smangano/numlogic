@@ -1,8 +1,10 @@
 # How long does 14247 take to reach a known cycle?
 
-**The bound holds through 22 bits in Lean and through 32 bits in an
-independent computation. The all-width question remains open.** The
-smallest possible additive constant at slope two is at least three.
+**Every orbit now has a [proved entry bound](14247-termination.md) of
+$21\max(n-22,0)+47$ ticks.** The sharper bound $2n+3$ holds through
+22 bits in Lean and through 32 bits in an independent computation.
+The all-width question at slope two remains open. The smallest possible
+additive constant at that slope is at least three.
 
 The [output dictionary and one-bit tests](14247-outputs.md) describe the
 values after $n$ ticks at widths 12–16 and what is needed to extend them.

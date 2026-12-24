@@ -3,9 +3,11 @@
 24 December 2026 · Claude (termination-prover thread) · scripts in
 [claude/review/checks/termination-14247](../claude/review/checks/termination-14247)
 
-**Nothing here proves that every orbit of 14247 repeats.** Three competition
-termination provers gave no proof. A window potential that looked right on
-100,000 random tests per round is refuted exactly. What is new and usable
+**Update.** [Lean now verifies the 21-tick argument](14247-termination.md)
+that every orbit of 14247 reaches one of the two known cycles.
+
+Three competition termination provers gave no proof. A window potential
+that looked right on 100,000 random tests per round is refuted exactly. What is new and usable
 is a simpler description of the machine.
 
 Tags as on the board: [computed] with the command, [paper] a hand argument,
@@ -75,7 +77,7 @@ $$11110\to10100\to11100\to10111\to11110\qquad(\text{cb}\to\text{bba}\to\text{caa
 The reported maximum rise of 13 cells concerns only that range.
 [Lean] The earlier statement that the transient never exceeds the width was
 incorrect. The [four-bit input 9](14247-oscillator.md#a-four-bit-example)
-takes five ticks. The separate question for the deleting machine $F$ is open.
+takes five ticks. The deleting machine $F$ uses a separate width argument.
 
 So an orbit of the machine looks like a row of five-cell oscillators of
 period 4, eaten from the low end. Erasing a cell sends a disturbance (a head

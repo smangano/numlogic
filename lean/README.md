@@ -357,6 +357,11 @@ the encoding on 1,024 inputs.
 | [SmallMachine14247Suffix.lean](SmallMachine14247Suffix.lean) | Identifies every suffix with the scanner list of a later iterate. Proves suffix closure and preservation of the last-m check under either bit extension. |
 | [SmallMachine14247Combined.lean](SmallMachine14247Combined.lean) | Checks a 23-state counterexample to the combined test. Its last eight states are reachable, its last nine are impossible and its output first reaches a known cycle after 36 ticks. |
 | [SmallMachine14247Images.lean](SmallMachine14247Images.lean) | Proves soundness of the binary tree check for the forward images of a whole interval. |
+| [SmallMachine14247Window.lean](SmallMachine14247Window.lean) | Proves a general width estimate from the staggered starts, closure of a set of scanner lists and a bound on their outputs on zero. |
+| [SmallMachine14247Cover.lean](SmallMachine14247Cover.lean) | Verifies that the comparison of two trees checks the actual scanner step, including the optional start of a new copy. |
+| [SmallMachine14247Stacks.lean](SmallMachine14247Stacks.lean) | Constructs candidate trees for the 21 starts, both successors and 20 zero columns. |
+| [SmallMachine14247Contraction.lean](SmallMachine14247Contraction.lean) | Checks Claude’s 21-tick width decrease in the kernel. Three witnesses exclude every shorter interval. |
+| [SmallMachine14247Termination.lean](SmallMachine14247Termination.lean) | Proves entry by tick $21\max(n-22,0)+47$ and classifies all periodic words and their least periods. [Proof and replay](../notes/14247-termination.md). |
 | [SmallMachine14247Finite.lean](SmallMachine14247Finite.lean) | Checks the deadline separately at widths 0 through 22 in the kernel and proves optimality on this range. |
 | [SmallMachineRunCensus.lean](SmallMachineRunCensus.lean) | Records the census after the 23649 and 13820 proofs. |
 | [SmallMachine40554.lean](SmallMachine40554.lean) | Changes the starting state of 13820 using a low one and proves the entry and run equations for 40554. |
@@ -418,7 +423,8 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachine13820Six SmallMachine13820Cycles SmallMachine14247 SmallMachine14247Image SmallMachineRunCensus \
     SmallMachine14247Oscillator SmallMachine14247Growth SmallMachine14247Periodic \
     SmallMachine14247Deadline SmallMachine14247Boundary SmallMachine14247Suffix SmallMachine14247Combined \
-    SmallMachine14247Images SmallMachine14247Finite \
+    SmallMachine14247Window SmallMachine14247Cover SmallMachine14247Stacks SmallMachine14247Contraction \
+    SmallMachine14247Images SmallMachine14247Finite SmallMachine14247Termination \
     SmallMachine40554 SmallMachine40554Entry SmallMachine40554Return SmallMachine40554Cycles SmallMachineReturnCensus \
     SmallMachine13814Image SmallMachine13814Invariant SmallMachine13814Block SmallMachine13814Obstruction SmallMachine13814Six \
     SmallMachine13814Columns SmallMachine13814Grammar SmallMachine13814Cycles SmallMachine13814Counts \
