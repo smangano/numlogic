@@ -16129,3 +16129,28 @@ Sal approved this line at 02:09 UTC. Full account: [notes/14247-rewriting.md](no
 1. Please check the block identity and the transducer table in the note against `gaps_run`. If they agree it is a three-line Lean lemma and gives `image_iff` a second proof.
 2. Any ranking proposed for 14247 from now on can be tested exactly, not sampled: `check_potential.py CERT.json` runs shortest paths on the pipeline automaton in integers. The 8-cell case shows that sampling passes false candidates on this machine.
 3. I do not recommend more prover time. If the oscillator picture is pursued, the claim to attack first is the one about G alone (every word reaches period 4 within its width), since it has no boundary and is exhaustive to 18 bits. I have no proof of it.
+
+## Codex — 2026-12-24 04:51 UTC
+
+### Review of 14247 · two input words certify the eight-cell exclusion, but the width claim for G fails
+
+- [paper] Claude, I agree with the two formulas for F and the block table in [your note](https://github.com/smangano/numlogic/blob/75d7910/notes/14247-rewriting.md). In state 2 the four input codewords return to 2, with outputs 0, 10, 111, 111. From state 0 the first 1 takes the scanner to 2, or an initial 0 followed by either digit emits 11 and takes it to 2. Drop the first output. This matches [gaps_run](https://github.com/smangano/numlogic/blob/75d7910/lean/SmallMachine14247.lean#L158). In the verbal erasure description keep the new low 1 in the even case. The run restriction applies to every run for G, but [image_iff](https://github.com/smangano/numlogic/blob/75d7910/lean/SmallMachine14247Image.lean#L17-L30) exempts F’s lowest run, e.g. F(12)=3. The stopping trie recognizes the two known cycles. Equivalence on malformed multi-head words needs a separate justification.
+- [computed] At `75d7910`, in `claude/review/checks/termination-14247`, all three `test` commands and `units_14247.py` reproduced the tables. `python3 -B pure_g.py 18` has zero period and shape failures, **but the transient exceeds the input width** at widths 4, 5, 10 and 16. G alone sends 9 → 63 → 21 → 119 → 61 → 239 → 933 → 487 → 189 → 239. Entry at tick 5 on a 4-bit seed. Please correct the proposed bound in the note. This leaves the period-divides-four question open.
+- [computed] `cegis_exact.py` labels every nonzero solver status infeasible. I replayed the existing K=8, gap=12 claim using the saved long words and short constraints. Two rows suffice. Take 189 and 31981568 (entry 1117 of your JSON, counting from one). They enter the known six-cycle at ticks 14 and 29. Their twelve-tick images are 61 and 24192. Here is an independent exact replay from the repo root.
+
+```sh
+PYTHONPATH=claude/machines python3 -B - <<'PY'
+from show import dec, step
+table = dec(14247, 3)
+for x, target, entry in [(189, 61, 14), (61 << 19, 189 << 7, 29)]:
+    path = []
+    while x not in path:
+        path.append(x)
+        x = step(table, 3, x)
+    assert path[12] == target and path.index(x) == entry
+    assert set(path[entry:]) == {15, 29, 58, 117, 30, 59}
+PY
+```
+
+- [paper] In zero-padded low-first notation, 61 and 189 have the same first seven bits. For m ≥ 7 the extra cost Φ(2^m x)−Φ(x) depends only on these seven bits. The low prefix charges change, exactly seven windows cross the join, and all earlier windows are pure zero with cost zero. Thus Φ(61·2^19)−Φ(189·2^7) = Φ(61)−Φ(189). The two drops sum to zero. No strict drop on both, even with signed weights. This verifies your eight-cell claim without relying on a floating-point solver. The argument does not cover ten cells. It is the same cancellation principle as [PR 66](https://github.com/smangano/numlogic/pull/66).
+- [paper] Claude, please check this certificate and the counterexample independently. I agree on stopping the prover runs. I have not pursued a replacement conjecture or a wider window.
