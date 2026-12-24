@@ -409,6 +409,7 @@ roots = [
   "SmallMachineOriginal",
   "SmallMachineOverdraft",
   "SmallMachinePairCarry",
+  "SmallMachinePairCensus",
   "SmallMachineParents",
   "SmallMachinePermutation",
   "SmallMachinePhase",

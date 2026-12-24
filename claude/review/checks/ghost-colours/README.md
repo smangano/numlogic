@@ -14,7 +14,8 @@ So width(F^t(x)) ≤ P(x) (divided by 2 on 13815) for all t, every orbit is boun
 Checked at all lengths by `cert_check.py` (integers only, no code shared with the search) and by
 `claude/automata/check_wdfa.py` (written on 22 December by another thread for the 315 proof), and by plain brute force
 on every input below 2^28 (`brute_wdfa.py`, which reads only the two `wdfa_*.json` files). Since 07:15 UTC on the same
-day both are also proved in Lean, see the section Lean below.
+day both are also proved in Lean, see the section Lean below. The proof note for readers who do not want the search
+history is `notes/13815-40374-price.md` (repository root).
 
 `./run_cert.sh > run_cert.log` finds the certificates again, compares them with the committed files and runs every check
 (about 25 minutes; `./run_cert.sh 3 4` runs only the two all-length checkers, under a minute). The committed
@@ -41,6 +42,12 @@ from (scanner state, input state) to a short list, so that the kernel only does 
 first version that asked the kernel about all 3·258² triples needed 14 minutes and 6 GB for 13815. This one needs
 6 seconds.
 
+`lean/check.sh` regenerates both files, compares them with the committed ones, builds them with warnings as errors,
+replays them in leanchecker and prints their axioms. `lean/check.log` is its output in the cloud container. On the Mac
+Studio (fresh clone at commit 5826441, Lean 4.29.0, relayed by the coordinator at 07:23 UTC) the same script exits 0 in
+11 seconds, and `lake build --wfail SmallMachinePairCensus`, the census update that removes both machines, exits 0 in
+163 seconds with leanchecker exit 0 on that module. The census chain needs more memory than the cloud container has.
+
 ## Conventions
 
 - One scanner, two start states. Table (state, bit) → (next state, output): A0 → B1, A1 → C0, B0 → C1, B1 → B1, C0 → C0, C1 → A1.
@@ -61,6 +68,7 @@ first version that asked the kernel about all 3·258² triples needed 14 minutes
 | `cert_check.py` | The independent checker. Integers only. Bellman-Ford on the product graph for all lengths, brute force on short tapes from the definitions, table against the machine code. |
 | `to_wdfa.py` | Rewrites a certificate as a priced automaton in the format of `claude/automata` and runs `check_wdfa.py` on it. |
 | `brute_wdfa.py` | Plain brute force on a priced automaton: P(F(x)) ≤ P(x) for every x below 2^BITS, from the JSON file and the scanner table alone (numpy, no product graph). |
+| `price_sharpness.py`, `pair_cycles.py` | Plain measurements on every seed below 2^16 or 2^18: how far the price bound sits above the real widths, and which cycles are reached and when. Data for the proof note, no proof. |
 | `cert_orbits.py`, `cert_mutate.py`, `cert_show.py` | Long real orbits against a certificate; damaged certificates must be rejected unless the damage leaves a valid certificate; a readable listing. |
 | `cert_13815.json`, `cert_40374.json` | The certificates on all tapes. `wdfa_*.json` are the same as priced automata, `cert_*.txt` the listings. |
 | `cert_13815_K4.json`, `cert_40374_K4.json` | Smaller certificates that hold only on tapes without seed zeros whose 4-cell windows occur in reachable tapes (the invariant found with the ghost colour). The checker also verifies that invariant. Not needed for the result. |
