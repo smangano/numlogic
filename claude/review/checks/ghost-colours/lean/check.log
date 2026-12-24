@@ -1,0 +1,32 @@
+Lean (version 4.29.0, x86_64-unknown-linux-gnu, commit 98dc76e3c0a9b856c9b98726b713fb04fab16740, Release)
+machine 40374: 80 states, 355 joint states, credits from -3 to 5, offset 3, end charges raised on 23 states (largest 5); written to /tmp/tmp.TwhUghSGfP/SmallMachine40374Price.lean
+lean/SmallMachine40374Price.lean is the generator's output
+machine 13815: 258 states, 1533 joint states, credits from -10 to 24, offset 10, end charges raised on 64 states (largest 19); written to /tmp/tmp.TwhUghSGfP/SmallMachine13815Price.lean
+lean/SmallMachine13815Price.lean is the generator's output
+escape hatches (sorry, native_decide, ofReduceBool, axiom, unsafe, implemented_by): 0
+lakefile.toml lists all 540 modules in lean/ (538 default, 2 slow)
+lake_roots --check exit 0
+✔ [5/6] Built SmallMachine40374Price (3.7s)
+✔ [6/6] Built SmallMachine13815Price (9.1s)
+Build completed successfully (6 jobs).
+lake build --wfail exit 0, 9 s
+replaying SmallMachine40374Price
+leanchecker SmallMachine40374Price exit 0, 2 s
+SmallMachine40374Price.cycles : Cycles 40374
+SmallMachine40374Price.nonincrease : ∀ (x : Nat),
+  SmallMachine40374Price.price 0 (tick 40374 x) ≤ SmallMachine40374Price.price 0 x
+SmallMachine40374Price.run_bound : ∀ (x t : Nat), run 40374 x t < 2 ^ SmallMachine40374Price.price 0 x
+'SmallMachine40374Price.cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallMachine40374Price.nonincrease' depends on axioms: [propext, Quot.sound]
+'SmallMachine40374Price.run_bound' depends on axioms: [propext, Quot.sound]
+axiom file exit 0
+replaying SmallMachine13815Price
+leanchecker SmallMachine13815Price exit 0, 6 s
+SmallMachine13815Price.cycles : Cycles 13815
+SmallMachine13815Price.nonincrease : ∀ (x : Nat),
+  SmallMachine13815Price.price 0 (tick 13815 x) ≤ SmallMachine13815Price.price 0 x
+SmallMachine13815Price.run_bound : ∀ (x t : Nat), run 13815 x t < 2 ^ SmallMachine13815Price.price 0 x
+'SmallMachine13815Price.cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallMachine13815Price.nonincrease' depends on axioms: [propext, Quot.sound]
+'SmallMachine13815Price.run_bound' depends on axioms: [propext, Quot.sound]
+axiom file exit 0

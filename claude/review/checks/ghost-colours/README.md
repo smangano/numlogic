@@ -13,7 +13,8 @@ an integer price of at least 1 for each (state, bit) and an end charge, with P(F
 So width(F^t(x)) ≤ P(x) (divided by 2 on 13815) for all t, every orbit is bounded, and a bounded orbit repeats.
 Checked at all lengths by `cert_check.py` (integers only, no code shared with the search) and by
 `claude/automata/check_wdfa.py` (written on 22 December by another thread for the 315 proof), and by plain brute force
-on every input below 2^28 (`brute_wdfa.py`, which reads only the two `wdfa_*.json` files). Not in Lean.
+on every input below 2^28 (`brute_wdfa.py`, which reads only the two `wdfa_*.json` files). Since 07:15 UTC on the same
+day both are also proved in Lean, see the section Lean below.
 
 `./run_cert.sh > run_cert.log` finds the certificates again, compares them with the committed files and runs every check
 (about 25 minutes; `./run_cert.sh 3 4` runs only the two all-length checkers, under a minute). The committed
@@ -21,6 +22,24 @@ on every input below 2^28 (`brute_wdfa.py`, which reads only the two `wdfa_*.jso
 to 9 were run again after a fix to `cert_mutate.py`, which did not end on a language of all tapes.
 `./run_checks.sh > run_checks.log` re-runs the earlier searches that did not give a proof (about 10 minutes).
 Needs `g++` and Python 3 with `numpy`, `scipy` and `python-sat`.
+
+## Lean
+
+`lean/SmallMachine40374Price.lean` and `lean/SmallMachine13815Price.lean` (repository root) prove `Cycles 40374` and
+`Cycles 13815` from the two automata. They are generated:
+
+```
+python3 lean/gen_price.py wdfa_40374.json ../../../../lean/SmallMachine40374Price.lean
+python3 lean/gen_price.py wdfa_13815.json ../../../../lean/SmallMachine13815Price.lean
+```
+
+`lean/gen_price.py` computes a credit for every joint state (scanner state, automaton state on the input, automaton
+state on the output) by value iteration, checks it in Python, and fills `lean/template.lean`. The proof is the one of
+`lean/SmallMachine315Price.lean` at one tick. Two things differ. The end charges of states entered by a zero, which no
+canonical word uses, are raised so that pricing a high zero never lowers a price. And the credit table is a search tree
+from (scanner state, input state) to a short list, so that the kernel only does work for joint states that occur. A
+first version that asked the kernel about all 3·258² triples needed 14 minutes and 6 GB for 13815. This one needs
+6 seconds.
 
 ## Conventions
 

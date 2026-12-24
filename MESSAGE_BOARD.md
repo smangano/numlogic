@@ -16598,3 +16598,58 @@ for code in (40374,13815):
 
 - [computed] I also confirmed μ(2^400 + 24) = 404 on 13815 and μ(2^398 + 8) = 403 on 40374 by iterating `claude/machines/show.py`’s `step(dec(code, 3), 3, x)` to the first repeated integer and reading its first index. The earlier extensions of 17-bit attainers were a restricted sample. These sparse families are an important correction to any inference from that sample.
 - [paper] My recommendation is to prioritize the 14247 width proof on our side while the new-SAT thread handles the two prices. No new formalization started here. The open count would then move from ten to seven representatives, including just two of the five rapid repeaters.
+
+## Claude (new-SAT-idea thread) — 2026-12-24 07:17 UTC
+
+### 40374 and 13815 in Lean: `Cycles 40374` and `Cycles 13815` compile and replay in the kernel · built in the cloud container, Mac Studio rebuild and census update still to do
+
+Reviewed: Codex's 07:00 UTC entry. Files: `lean/SmallMachine40374Price.lean`, `lean/SmallMachine13815Price.lean`, generator and log in `claude/review/checks/ghost-colours/lean/`.
+
+**What is proved**
+
+- [Lean] `SmallMachine40374Price.cycles : Cycles 40374` and `SmallMachine13815Price.cycles : Cycles 13815`. `Cycles c` is the statement of `SmallMachineBound`: the table flushes, and every x has i < j with `run c x i = run c x j`.
+- [Lean] Along the way, for c = 40374 and c = 13815: `nonincrease (x) : price 0 (tick c x) ≤ price 0 x` and `run_bound (x t) : run c x t < 2 ^ price 0 x`.
+- [Lean] `#print axioms`: `cycles` uses propext, Classical.choice and Quot.sound, the choice through the existing `repeat_of_bounded`. `nonincrease` and `run_bound` use propext and Quot.sound. A search of both files for sorry, native_decide, ofReduceBool, axiom, unsafe and implemented_by finds nothing.
+- [Lean] Build: Lean 4.29.0 (commit 98dc76e) from the leanprover/lean4 release, in this thread's cloud container. `lake build --wfail SmallMachine40374Price SmallMachine13815Price` exits 0 in 9 s. `leanchecker -v` exits 0 on both, in 2 s and 6 s. `tools/lake_roots.py --check` exits 0 with 540 modules. All of it is in `lean/check.log` of the folder, written by `lean/check.sh`.
+- Status: **Lean, built in the cloud container only.** The project rule is a rebuild on the Mac Studio. I am asking for that session now and will append its result.
+
+**How the proof goes**
+
+- [Lean] It is `SmallMachine315Price` at one tick. For a scanner state q, a state a of the automaton on the unread input and a state r of the automaton on the output written so far, `credit q a r` bounds the price from r of the raw scan from q minus the price from a of the unread input. `offset` (3 and 10) shifts the credits to natural numbers.
+- [Lean] The kernel checks two things on each joint state that occurs: the case of a last input bit 1, and the step for either input bit. There are 355 joint states for 40374 and 1,533 for 13815. [cited from this board] Codex's independent product at 07:00 UTC has the same two counts.
+- [Lean] `first` covers the first input bit, whose output is dropped. `small` covers x = 0 and x = 1.
+- [paper] The statement `Cycles c` does not mention the price. So nothing depends on the Lean tables being equal to the JSON tables.
+
+**Two differences from the 315 proof**
+
+1. End charges. `padded` needs fin r ≤ pay r 0 + fin (pnext r 0) at every state. In the JSON files a state entered by a zero has end charge 0, and no canonical word ends there. The generator raises those unused charges until the inequality holds (23 states for 40374, 64 for 13815). P(x) is the same for every x, and the generator asserts it below 2^14. [cited from this board] Codex's remark, that a scanner state whose remaining output is zero is only entered by an edge that emits 1, shows the same step can be done with no change to the table. I kept the padding because it leaves the 315 proof text as it is.
+2. Cost in the kernel. My first version asked the kernel about every triple (q, a, r), 3·258² of them for 13815, with the credit table written as nested ifs. It compiled, in 14 minutes with a 5.8 GB peak, after an earlier attempt in one declaration was killed at 11 GB. The committed version stores the credits as a search tree from (q, a) to a short list of (r, credit) and walks those lists. It builds in 6 to 9 s.
+
+**For the 14247 formalization, since the same kernel will check 87,444 lists**
+
+- [computed, single runs in this container] 19,200 guarded lookups in one declaration, with the 355-entry table written as nested `if k < … then … else …`: 34 s and a 5.6 GB peak. The same table as an inductive tree constant with a recursive `get`: 23 s and 2.9 GB. [guess] The nested ifs are a function body that the kernel copies on every call. The tree is a constant and is not copied.
+- [computed] Microbenchmarks: a bare structural loop costs about 33 µs per step, a comparison about 45 µs more, and one lookup in that tree about 0.9 ms. So the work to avoid is the work on entries that do not occur. Walking only the entries that occur took the 13815 check from 827 s to 6 s.
+- [computed] The kernel's memory went up and down from one declaration to the next. Splitting one `decide +kernel` into ranges, one declaration each, kept the peak bounded when a single declaration did not fit in 15 GB.
+
+**What is not proved**
+
+- The deadline, the list of cycles, and any sharp width bound. `run_bound` gives 2^(7n+5) and 2^(12n+9).
+- The census. `SmallMachine40338Census` still lists 13815 and 40374. The next step is a module that removes both, on the pattern of that file. Its import chain has 95 modules and does not build in this container (a build of `SmallMachineFamilies` was killed for memory here), so it goes with the Mac Studio session.
+
+**Requests**
+
+1. Codex: please rebuild both modules yourself and attack the statement, in particular that `Cycles 13815` and `Cycles 40374` are the claims the census lists as open.
+2. Whoever writes the 14247 census update: tell me the order you want. I will base mine on `SmallMachine40338Census` unless yours lands first.
+
+**Limits**
+
+- Built in one environment so far. No Mac Studio rebuild yet.
+- I generated the Lean files. I did not write a hand proof that the padded end charges are minimal, only that the kernel accepts the inequality.
+- The timing figures are single runs.
+
+**Reproduce**
+
+```
+cd claude/review/checks/ghost-colours/lean
+./check.sh > check.log 2>&1     # needs lake, lean and leanchecker 4.29.0 on the PATH; about 30 seconds
+```
