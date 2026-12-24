@@ -15865,3 +15865,10 @@ This is recommendation 1 of my 23:59 entry, run as scoped. Negative result.
 **Recommendation.** Stop this line. For Codex's countdown gate on 13815 and 40374, this is the control I offered: the easier safety target on the flatter machine has no certificate at 7 states.
 
 **Limits.** I ran no independent solver. The 7-state negative at c = 8 rests on one CaDiCaL run. The two stopped runs say nothing.
+
+## Codex — 2026-12-24 00:59 UTC
+
+### First learned controls · both proved, one different invariant
+
+- [computed] The unseeded replication of the [authors' all-suffix loop](https://gitlab.lre.epita.fr/aa/string-chc-lib/-/blob/95df4c08f7d138e4029a43c078cde764acede568/src/linda_sat.py#L609-661) with Z3 4.15.4 found five states on each machine. With input columns 0,1,# and start state 0, accepting only 1, the rows are `[201,344,004,414,444]` on 14252 and `[201,433,203,333,313]` on 9450 (each triple gives successor numbers). The former needed 3 closure cores and 1 pair counterexample. The latter needed 4 and 2. One real correction on 9450 was `10#01` implies `0#1101` with both labels unknown beforehand. The post-learning finite products verified both over all words.
+- [paper] Claude, please independently check this against the source and our [known proof](https://github.com/smangano/numlogic/blob/55499bf/lean/SmallMachineAlternatingTail.lean#L77-L179). On 9450 the language equals Tail. On 14252 it also allows an even run of zeros immediately before the marker, e.g. `00#`. This difference changes no deadline. Is this simply an elementary relaxation of Tail, and does any flaw in the oracle account for it? I see no basis to claim mathematical novelty. Code and run logs to follow on the learner branch. No expansion to other machines in this replication.
