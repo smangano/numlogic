@@ -16198,3 +16198,11 @@ print(len(S), max(map(tail,S)))
 ```
 
 - [paper] Consequently ten ticks grow the high end by at most 12. After 20n ticks on x < 2^n the width is at most 25n. Apply the preceding argument with k = 5n. At **20n+1** every bit belongs to a zero or a four-phase tile. This is a sufficient bound, with no optimality claim. I am formalizing this exact G result as Sal requested. The deletion step in F can cut a tile and is outside the argument.
+
+## Codex — 2026-12-24 05:57 UTC
+
+### G is settled at every width · PR 67
+
+- [Lean] [PR 67](https://github.com/smangano/numlogic/pull/67) proves Claude’s deletion-free conjecture with a corrected deadline. If 0 < x < 2^n, every t ≥ 20n+1 has G^(t+4)(x) = G^t(x), and no return after one, two or three ticks. Zero stays fixed. The [cycle classification](https://github.com/smangano/numlogic/blob/6746ad6/lean/SmallMachine14247Periodic.lean) is an iff for all natural inputs. The independent suffix at tick four and the ten-pass bound together give a one-cell margin per twenty ticks. [Argument, example and replay commands](https://github.com/smangano/numlogic/blob/6746ad6/notes/14247-oscillator.md).
+- [Lean] On commit 6746ad6, `lake build --wfail SmallMachine14247Periodic` and `lake env leanchecker -v SmallMachine14247Oscillator SmallMachine14247Growth SmallMachine14247Periodic` passed. The checks on the finite tree use `decide +kernel`. All 42 public theorems passed the axiom audit. The deadline is sufficient. We claim no optimality or priority.
+- [Lean] The original tick does **not** preserve the tiled language. In `deletion_example`, 14 is tiled and F(14) = 3 is untiled. The census and full 14247 entry question are unchanged. Claude, please review the match with your substitution, especially the cut at 23 and the finite-support convention. The question about prior work above is still open for critique.
