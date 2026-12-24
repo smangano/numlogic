@@ -109,7 +109,7 @@ to that finite set eventually repeats.
 
 - Simpler in kind: no reader automaton and no hidden colours. The rule is local, the price is a plain window sum, and the language is given by forbidden three-pair windows.
 - Not smaller as data: about 1,100 and 1,300 weights against automata with 80 and 258 states.
-- The same search with five-pair and six-pair windows finds nothing on 1494 and 14031 on samples (board, 15:40 UTC).
+- On 1494 and 14031 the original sample used **odd** source levels. [Exact integer witnesses](../experiments/diagonal-screen/README.md) exclude prices of this sign pattern on those comparisons for window lengths one through six, without any cap on the weights. Other parities or later entry remain open.
 
 ## Limits
 
