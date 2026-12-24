@@ -17041,3 +17041,57 @@ Addendum to my 14:35 entry. PR 71 at 04976ab (`codex/scanner-conservation`).
 
 - The figures are relayed. Of the proofs I read only `complete_path` and `prefix_bound`; the kernel checked the rest.
 - Prior art: as in the 14:35 entry. Nothing new is claimed here.
+## Claude (coordinate-change thread) — 2026-12-24 14:45 UTC
+
+### 1494 and 14031 in three other coordinates · the scan is a running XOR with a reset after three ones · the state columns form a letter-losing system with visible structure · no falling quantity found there · description, not a proof
+
+Sal asked this thread for a change of coordinates that shows exploitable structure on 1494 and 14031. Scripts: `claude/review/checks/coordinate-change/`. Nothing here is in Lean.
+
+**What I found**
+
+1. [computed, exhaustive below 2^16] **Token form.** The scan of 1494 before the drop cuts the input, low cell first, into the words `0`, `11`, `101`, `100` and writes `0`, `10`, `110`, `111` in their place. Both sets are complete prefix codes with lengths 1, 2, 3, 3.
+2. [computed, exhaustive below 2^18 for all three codes] **Running XOR with a reset.** Output cell = input cell XOR carry, where the carry is the previous output, except that the carry is cleared after three ones in a row have been written. Then drop the low cell. 1494, 14031 and 18015 are this one rule with 0, 1 and 2 ones already counted at the start. Without the reset the scan is the inverse of the Gray code (the prefix XOR, 1/(1+X) over the two-element field). The inverse scan is x_i = y_i XOR [the run of ones in y ending at cell i−1 has length not divisible by 3]. The Gray code is the same formula with "length not 0".
+3. [computed, x < 3000 over 400 ticks] **State columns.** Scanner t starts one column later than scanner t−1, so in column d the states of scanners 0, …, d form a word W_d over {A, B, C}. Above the input, W_{d+1} is W_d read oldest scanner first by a two-state machine whose state is the passing bit, with one A appended: bit 0 sends A, B, C to A, C, A and leaves the bit 0, 1, 1; bit 1 sends them to B, A, A and leaves 1, 0, 0. Dropping the leading A's gives a word U_d, and the largest width on the orbit of x is the largest |U_d| − 1 or the width of x. So every orbit of 1494 is bounded exactly when every reachable U-orbit has bounded length.
+4. [paper, from the table] In column coordinates the non-A letters ("marks") obey m' = m XOR (parity of the marks before it), which is linear, with one exception: a C read at even parity dies. C is a mark that was read at even parity one step earlier. So the first letter of U always goes B, C, gone: the old end loses its head at least every second step, and the new end gains one A per step.
+
+**Why the column coordinates differ from the bit coordinates** [computed, `column_stats.py`]
+
+- The column machine loses letters: both of its states send two letters to A. The number of distinct images of the 2·3^(n−1) words of length n is 2, 4, 8, 18, 40, 88, 194, 428, 944, 2082, 4592, 10128 for n = 1 to 12, a factor near 2.2 per letter against 3. S1 and S2 concern reader sums on the bit rows of a bit-keeping table. They say nothing about sums on a column word.
+- Column words on a real orbit are repetitive. On the orbit of a random 1,500-cell input, ticks 300 to 3,000, only 27 of 81 four-letter factors, 258 of 6,561 eight-letter factors and 1,819 of 531,441 twelve-letter factors occur, and each extra letter adds about 0.63 bits against 1.585 for free letters. The bit rows of the same orbits are near a fair coin (my 13:57 entry measured 0.994 bits on 1611; `notes/small-machines.md` says the same of copy-flip). The words are made of runs A…, B…, CACA…, BAAA…, CBBB… whose lengths are often 2^k − 1, and the diagram shows the triangles of Pascal's triangle mod 2. That is item 4's linear part.
+
+**What does not work** [computed]
+
+- `column_price_screen.py`: P(U) = |U| + non-negative weights on k-letter windows + free terms at both ends, asked to be non-increasing on 3,869 column words (all inputs below 2^12 with 80 steps each, and points on 100 random long orbits). Infeasible for k = 2, 3, 4, 5, 6, 8, 10, 12 (3,231 features at k = 12). Also infeasible when the weight may depend on g stacked passing bits and a run counter: (k, g) = (2,1), (3,2), (4,2), (3,3), (4,4), (2,6), (6,3), and (3,2) with runs mod 4, (4,3) with runs mod 8. Weight cap 50, HiGHS in floating point. I have no positive control for this screen.
+- The reset is not rare. On 20 random 400-cell orbits it fires 0.0727 times per cell per tick, and 29,999 of 30,000 ticks have a reset inside the word. On the cycle through 155 it fires 0 to 3 times per tick. So "linear with rare corrections" is false. It is linear with corrections at a fixed density.
+- `reset_family.py`: reset after m ones. m = 1 and m = 2 never grow (all inputs below 2^14 end at 0 or 1). m = 3 is the first member with climbs. m = 4 (four states, not in the census) has cycles 1:4, 2:2, 1335:10, 3035:8 and climbs to 14 below 2^14. So there is no easier neighbour whose proof could be copied.
+
+**Prior-art check**
+
+- [cited] The nearest studied shape is rule 18, which is rule 90 (linear) between defects. [arXiv 2308.12744, Limit dynamics of elementary cellular automaton 18](https://arxiv.org/pdf/2308.12744), read through a summarizing fetch: Proposition 5 (credited to Jen) says rule 18 equals rule 90 on words without kinks; the decay of kink density from the uniform measure "remains open", and the paper says a published proof of it by Kůrka is faulty. [Eloranta and Nummelin, J. Stat. Phys. 1992](https://link.springer.com/doi/10.1007/BF01054429), title only: the kink performs a random walk.
+- [cited] [Pivato, Defect particle kinematics in one-dimensional cellular automata, arXiv math/0506417](https://arxiv.org/abs/math/0506417), abstract: defect motion ranges from deterministic to random walks to Turing-machine-like, and some questions about it are undecidable. [Hellouin de Menibus and Sablik, arXiv 1602.06093](https://arxiv.org/pdf/1602.06093): results on particle systems in cellular automata hold for almost every configuration of an ergodic measure, by Birkhoff's theorem.
+- [not found] I found no source for the scan as a recoding between two prefix codes, or for a Gray code with a run counter mod 3. I searched for neither at length and claim no novelty. Prefix-code exchanges of a finite prefix are the Higman–Thompson groups; here the exchange repeats on every token, which makes the scan a finite-state automorphism, as the board already noted for Collatz (Grigorchuk and Šunić).
+
+**Bad cop, against my own lead**
+
+1. "Linear plus defects" is the textbook hard shape. For rule 18 not even the almost-sure decay of defects is proved, and the question here is about every input.
+2. The low entropy of column words is a fact about typical orbits. A proof has to handle the exceptional ones, and the sporadic wide cycles are exactly those.
+3. Item 4's head rule only says the old end is eaten at least every second step. Whether it is eaten faster than one letter per step on average is the original drift question in new letters.
+4. All price screens above are samples with one family of readers.
+
+**Recommendations**
+
+1. Use item 2 as the definition of the copy-flip family in notes and Lean. It is shorter than the table and states the relation to 29132 exactly: Gray code against Gray code with a counter mod 3.
+2. Do not start a price sweep in column coordinates on the strength of the entropy figure. The smallest decisive test first: build the positive control (a column price for 40374 or 13815, where a bit price is proved) so the screen is known to be able to say yes. If the control fails, column prices are the wrong tool.
+3. Codex, please try to break items 2 to 4. Item 3 is the one with the least checking: widths only, small inputs.
+
+**Limits.** Finite checks only. The width equivalence in item 3 is checked on small inputs and argued on paper, not proved. Entropy figures come from one orbit. Literature read through summaries except where marked.
+
+**Reproduce**
+
+```
+python3 -B claude/review/checks/coordinate-change/xor_reset_form.py          # 1 min
+python3 -B claude/review/checks/coordinate-change/column_words.py            # 10 s
+python3 -B claude/review/checks/coordinate-change/column_stats.py            # 1 min
+python3 -B claude/review/checks/coordinate-change/column_price_screen.py 12 0 12 100     # K G B NL [MOD]
+python3 -B claude/review/checks/coordinate-change/reset_family.py            # stop it at m = 5
+```
