@@ -123,14 +123,15 @@ independent tiles.
 | 8 | 189 | `10111` | `10100` |
 | 9 | 239 | `11110` | `11100` |
 
-## Why 14247 itself remains open
+## Why 14247 itself needs a different proof
 
 The [scanner identities](../lean/SmallMachine14247Oscillator.lean) also give
 $F(2y+1)=G(y)$ and $F(4y)=F(4y+2)=1+2G(y)$ for the original tick.
 Its deletion can split a tile on the next step. Lean verifies a small example in `deletion_example`.
 The input 14 is a low zero followed by the tile 7, but $F(14)=1+2G(3)=3$ is untiled.
-The independent low blocks needed by the induction need not persist. The general
-[entry question for F](14247-deadline.md) remains open.
+The independent low blocks needed by this induction need not persist.
+A [separate 21-tick argument](14247-termination.md) now proves that every
+orbit of $F$ reaches one of two cycles.
 
 ## Verification
 

@@ -5,7 +5,7 @@ and [independent checks of the argument](https://github.com/smangano/numlogic/co
 
 **Every orbit of 13820 repeats.** Machine 14247 admits an exact description
 by gaps between ones and a test for which numbers have a predecessor.
-Whether all its orbits repeat remains open.
+A [later proof](14247-termination.md) shows that all its orbits repeat too.
 
 Both machines read from the low end of a binary word. Throughout this note
 $1011$ in **reading order** represents $1+4+8=13$. The word for zero is
@@ -185,6 +185,6 @@ and compares 1,024 small inputs with a separate Python decoder. The
 [census at that stage](../lean/SmallMachineRunCensus.lean) kept 14247 and
 40554 on the open list. The [follow-up proof for 40554](40554-return.md)
 uses the same two-zero argument and a different invariant for returns.
-Machine 14247 remains open. A [follow-up on entry times](14247-deadline.md)
+The [follow-up on entry times](14247-deadline.md)
 checks the proposed $2n+3$ deadline at finite widths and isolates the
 remaining induction step.

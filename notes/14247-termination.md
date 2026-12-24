@@ -89,7 +89,7 @@ For every shorter interval at least one of the following three inputs has
 lost no width by the end of that interval. The theorem `shorter` checks
 all the intervals, including those where an orbit first shrinks and then grows.
 
-| Input | Initial width | Intervals it rules out |
+| Input | Initial width | Intervals assigned to this witness |
 | ---: | ---: | --- |
 | 212499257711852255 | 58 | 1–16, 18, 19 |
 | 716902415977347807 | 60 | 17 |
