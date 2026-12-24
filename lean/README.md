@@ -2,6 +2,9 @@
 
 | File | Contents |
 | --- | --- |
+| [CountdownFive.lean](CountdownFive.lean) | Proves that the five-state scanner reaches zero in exactly the number of ones in its input. Checks zero extension and both repeating block identities. |
+| [CountdownCounter.lean](CountdownCounter.lean) | Implements a one-counter reader and proves its exact language on all marked words, including rejection of malformed inputs. |
+| [CountdownSeparation.lean](CountdownSeparation.lean) | Proves that one counter certifies this scanner’s deadline while every finite-state countdown reader fails at any fixed slack. [Worked example and replay](../notes/countdown-block-probe.md#lean-verification). |
 | [LatticeLongActive.lean](LatticeLongActive.lean) | Excludes all larger active counts using the lap product and an omitted residue modulo three. Includes short-period controls. |
 | [LatticeLongActiveEval.lean](LatticeLongActiveEval.lean) | Proves that every signed orbit of least period 84 or 103 has respectively 53 or 65 active ticks. |
 | [LatticeLongHeight.lean](LatticeLongHeight.lean) | Selects the active end of a maximizing plateau of the largest coordinate’s normalized height. |

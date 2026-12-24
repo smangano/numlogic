@@ -2,7 +2,7 @@
 
 **24 December 2026.** The control machine's stopping time is exactly the number of ones in its input. That is at most its bit length. Yet **no finite-state reader can prove this deadline in our marked representation**, even with any fixed number of extra ticks. A reader with one unbounded counter suffices.
 
-SAT recovered the four repeating blocks in this example. We designed the control by hand before asking the solver to recover them. The two open machines failed much earlier consistency checks at the tested block lengths. Both of their deadlines remain open.
+SAT recovered the four repeating blocks in this example. We designed the control by hand before asking the solver to recover them. [Lean verifies the separation](#lean-verification) directly from the five-state table. The two open machines failed much earlier consistency checks at the tested block lengths. Both of their deadlines remain open.
 
 ## The machine and the proof obligation
 
@@ -82,6 +82,34 @@ G(V) fixes U as its low d bits and Z as its remaining nonempty high part. Compar
 
 On 40374 only V = 1111 survives the first two equations. Then U = 11 and Z = 1. The third equation needs 127 to become 63, but the two ticks give 127 → 234 → 479. This exclusion uses necessary equations alone. It does not depend on the stronger sufficient loop template used for the positive control.
 
+## Lean verification
+
+The main theorem in [CountdownSeparation.lean](../lean/CountdownSeparation.lean) is
+
+```lean
+theorem separation (c : Nat) :
+    Valid c CountdownCounter.accepts ∧ ∀ L, Valid c L → ¬ Regular L
+```
+
+The order of the quantifiers matters. For each fixed slack `c`, the reader may choose its own language `L`. It can even do anything on malformed words. The three obligations still force infinitely many different states. In particular, `Reader.unbounded` proves that the states reached after 0, c+1, 2(c+1), … low zeros are all distinct. The same counter reader works for every c.
+
+- [CountdownFive.lean](../lean/CountdownFive.lean) starts with the ten table entries. It checks the two flush bits against arbitrary further zero padding, proves the exact stopping time and checks both block transfers for all their repeat counts. Only the first transfer is needed for the separation.
+- [CountdownCounter.lean](../lean/CountdownCounter.lean) gives the reader explicitly. Its low phase only increments the counter or leaves it unchanged. Its high phase only decrements it or leaves it unchanged. `accepts_iff` characterizes the language on every input.
+- [CountdownSeparation.lean](../lean/CountdownSeparation.lean) connects the counter to the padded encoding, proves the obstruction for arbitrary finite state sets and checks the worked example for 63 and 168. The terminal test allows **any** positive return period.
+
+From the repository root, run
+
+```sh
+lake build --wfail CountdownSeparation
+lake env leanchecker -v CountdownFive CountdownCounter CountdownSeparation
+lake env lean --stdin <<'EOF'
+import CountdownSeparation
+#print axioms CountdownFive.separation
+EOF
+```
+
+A clean Lean 4.29.0 build and replay passed. All 38 public theorems use only subsets of `propext`, `Classical.choice` and `Quot.sound`. The proof takes the table and the four concrete blocks as data. It has no dependency on SAT or the Python implementation.
+
 ## Reproduction and scope
 
 ```sh
@@ -89,6 +117,6 @@ python3.14 -B -O experiments/CountdownBlockProbe.py
 python3 -B -O experiments/CheckCountdownBlocks.py
 ```
 
-The [Boolean search](../experiments/CountdownBlockProbe.py) used Z3 4.15.4. The [independent check](../experiments/CheckCountdownBlocks.py) uses standard Python and the single-bit scanner. It checks all table weights, both transfer rules via their finite loops, the infinite zero extensions and every candidate V in the two small exclusions. No new Lean result is claimed.
+The [Boolean search](../experiments/CountdownBlockProbe.py) used Z3 4.15.4. The [independent check](../experiments/CheckCountdownBlocks.py) uses standard Python and the single-bit scanner. It checks all table weights, both transfer rules via their finite loops, the infinite zero extensions and every candidate V in the two small exclusions. The exclusions on 13815 and 40374 remain computational checks outside the Lean proof.
 
 [Chen et al., p. 5](https://anthonywlin.github.io/papers/fmcad17_full.pdf#page=5) discuss the possibility that only nonregular inductive invariants exist. The counting obstruction is classical, as in [Domaratzki, Theorems 3.3.2–3](https://cs.uwaterloo.ca/~shallit/domaratzki-thesis.pdf#page=49). This is a worked scanner example of the difference between proving termination by a ranking and expressing the proof with a marked countdown reader. See the [hand construction](https://github.com/smangano/numlogic/commit/1296f1f), [Claude's review](https://github.com/smangano/numlogic/commit/2db8c5b) and [scope decision](https://github.com/smangano/numlogic/commit/99a2264). We make no priority claim.
