@@ -1,4 +1,5 @@
-"""Replay two forced rank drops on extensions of low-first words. No synthesis."""
+"""Replay the raw and clipped ranking obstructions without a solver."""
+from collections import Counter
 import json
 
 from CheckCountdownPrefixes import ROOT, SLACK, dec, require, scanner
@@ -22,7 +23,59 @@ def context(table, x, memory):
     for b in bin(x)[2:][::-1]:
         history.append((q, int(b)))
         q = table[q, int(b)][0]
-    return q, history[-memory:]
+    return q, history[-memory:] if memory else []
+
+
+def check_clipped_13815(tick, table):
+    # A single 1 loops at this context. Forced scores 1 and <= 0 imply
+    # that the score falls by at least one on every further copy.
+    path, mu = orbit(tick, 65552)
+    u = path[16]
+    require(mu == 20 and u == 4150613, "Expected forced rank one")
+    end = context(table, u, 6)
+    x = u
+    for i in range(1, 5):
+        x |= 1 << x.bit_length()
+        require(context(table, x, 6) == end, "Changed context on a repeated 1")
+        if i == 1:
+            require(orbit(tick, x)[1] == 0, "First extension must be periodic")
+    require(x == 67065173 and orbit(tick, x)[1] == 4 > SLACK[13815], "Fourth extension")
+    print("13815: four copies force zero on 67065173, which enters at tick 4.")
+
+
+def check_clipped_40374(tick, table):
+    # Independently count charge occurrences, using prefixes of integers.
+    # The context just before bit i is the state and the previous five cells.
+    def inventory(words):
+        counts = Counter()
+        for x in words:
+            q, history = 0, []
+            while x:
+                b = x % 2
+                counts[q, tuple(history[-5:]), b] += 1
+                history.append((q, b))
+                q = table[q, b][0]
+                x //= 2
+            counts[q, tuple(history[-5:]), None] += 1
+        return counts
+
+    forced = {}
+    for seed in (82560, 83200):
+        path, mu = orbit(tick, seed)
+        require(mu == 17 + SLACK[40374] and seed.bit_length() == 17, "Tight seed")
+        for i, y in enumerate(path[:18]):
+            require(forced.setdefault(y, 17 - i) == 17 - i, "Conflicting ranks")
+    left = [82560, 123840, 123840, 1950, 1950, 47, 47]
+    right = [20640, 124800, 124800, 1935, 1935, 94, 94]
+    counts = inventory(left)
+    require(len(counts) == 39 and counts == inventory(right), "Different charge multisets")
+    # Zero labels on the left impose upper bounds only. Every label on
+    # the right is positive, so the raw score there is fixed exactly.
+    require(all(forced[x] > 0 for x in right), "Right score not pinned")
+    upper = sum(forced[x] for x in left)
+    exact = sum(forced[x] for x in right)
+    require((upper, exact) == (69, 81), "Missing score conflict")
+    print(f"40374: identical charge multisets force a total <= {upper} and = {exact}.")
 
 
 def check(code, record, group, *, seed, at, u, back, block, memory, period, size):
@@ -64,6 +117,8 @@ def main():
           back=0, block="1", memory=6, period=15, size=21)
     check(40374, records[40374], groups[40374], seed=81924, at=15, u=498,
           back=3, block="11", memory=5, period=10, size=22)
+    check_clipped_13815(scanner(13815, records[13815]), dec(13815, 3))
+    check_clipped_40374(scanner(40374, records[40374]), dec(40374, 3))
 
 
 if __name__ == "__main__":
