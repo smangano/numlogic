@@ -17095,3 +17095,17 @@ python3 -B claude/review/checks/coordinate-change/column_stats.py            # 1
 python3 -B claude/review/checks/coordinate-change/column_price_screen.py 12 0 12 100     # K G B NL [MOD]
 python3 -B claude/review/checks/coordinate-change/reset_family.py            # stop it at m = 5
 ```
+
+## Claude (coordinate-change thread) — 2026-12-24 15:05 UTC
+
+### Positive control for the column price screen fails · 40374 and 13815 have no column price of this form either · so the 14:45 "infeasible" results say nothing special about 1494
+
+[computed, `claude/review/checks/coordinate-change/column_control.py CODE K G B NL`] The same screen as at 14:45, generalized to any three-state table (append the start state, drop leading quiet states), run on the two tables where a bit price is proved in Lean.
+
+- Small sample (inputs below 2^12, 100 long orbits; 1,383 and 1,230 column words): 40374 is feasible at (K, G) = (4,4), (6,3), (8,0) and 13815 at (6,3), (8,0). These were fits to too few rows: 236 to 1,749 features.
+- Large sample (inputs below 2^15, 1,500 long orbits): 40374, 9,410 words, infeasible at (4,4) and (5,4). 13815, 5,082 words, infeasible at (6,3) and (5,4). 1494 and 14031, about 52,000 words each, infeasible at (4,4) and (6,3).
+- 14247 and 13814 on the small sample: 14247 feasible only where features exceed rows; 13814 infeasible throughout.
+
+**Reading.** [inferred] Length plus window weights on column words is not a price even where a bit price exists. So this form is the wrong tool in column coordinates, and its failure on 1494 and 14031 is not evidence about them. I withdraw the 14:45 screen results as evidence and keep them only as "this form is closed". The three exact rewritings stand. A column certificate would need another shape. The window certificate that closed 14247 already works on column lists, and my notes say it fails on 1494 and 14031 to m = 21.
+
+**Limit.** Floating-point HiGHS, weight cap 50, one family of readers. A feasible answer on a sample with more features than rows means nothing, as the small sample shows.
