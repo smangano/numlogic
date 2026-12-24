@@ -5,7 +5,7 @@ Bad-cop thread, 24 December 2026.  Run from the repository root:
     python3 -B claude/review/checks/conserved_quantities.py validate         # four scanners with known answers, 3 s
     python3 -B claude/review/checks/conserved_quantities.py 1494 8:lay4      # one reader (window:components, as in dlp.py)
     python3 -B claude/review/checks/conserved_quantities.py 1494 review --pair    # the 17 readers of the 13:57 UTC review, 30 s
-    python3 -B claude/review/checks/conserved_quantities.py 1494 families --pair --quiet   # 115 more readers, 3 min
+    python3 -B claude/review/checks/conserved_quantities.py 1494 review families --pair --quiet   # all 131 readers, 2 min
     python3 -B claude/review/checks/conserved_quantities.py 1494 8:lay4 --sim     # also compare with a direct simulation
 
 --pair looks for two words x and F^t(x) that the reader cannot tell apart at either end, the second one wider.
@@ -473,7 +473,7 @@ COMPONENTS = ["ones2", "ones3", "ones5", "zeros2", "zeros3", "clock2", "clock3",
 FAMILIES = ([f"{m}:-" for m in range(1, 13)]                                                # the window alone, up to 12 cells
             + [f"{m}:lay{k}" for k in (1, 2, 3, 4, 5, 6, 8, 10, 12) for m in (1, 2, 4)]       # up to 12 scanner layers
             + [f"{m}:{c}" for c in COMPONENTS for m in (1, 4)] + [f"3:{c}+lay2" for c in COMPONENTS]
-            + ["3:ones2+zeros2", "3:ones3+clock3", "3:run4+zrun4", "3:run4+zrun4+lay2", "4:clock2+run3+lay3", "3:prun3+lay2",
+            + ["3:ones2+zeros2", "3:ones3+clock3", "3:run4+zrun4", "3:run4+zrun4+lay2", "4:clock2+run3+lay3",
                "5:ones2+lay3", "5:zeros2+lay3", "4:ones3+zeros3+lay1", "2:ones2+zeros2+clock2+run2+zrun2", "3:clock4+lay4",
                "2:ones3+lay5", "4:zrun4+lay4", "3:run3+zrun3+clock2+lay1"])
 LIMIT = 4200                    # reader states; above that the elimination takes more than a few minutes
@@ -523,18 +523,22 @@ def main():
     sim = "--sim" in args
     pair = "--pair" in args
     quiet = "--quiet" in args
-    specs = [a for a in args[1:] if not a.startswith("--")]
-    if specs == ["review"]:
-        specs = REVIEW
-    elif specs == ["families"]:
-        specs = FAMILIES
-    tested, total, pairs, largest, skipped, startups = 0, 0, 0, 0, [], []
+    specs = []
+    for a in args[1:]:
+        if not a.startswith("--"):
+            specs += {"review": REVIEW, "families": FAMILIES}.get(a, [a])
+    tested, total, pairs, largest, skipped, startups, tables = 0, 0, 0, 0, [], [], {}
     for spec in specs:
         m, low = spec.split(":")
-        states = len(reader_tables(int(m), low)[0])
+        table = tuple(map(tuple, reader_tables(int(m), low)[0]))
+        states = len(table)
         if states > LIMIT:
             skipped.append(spec)
             continue
+        if table in tables:             # the same reader under another name (Codex, board, 24 December 15:11 UTC)
+            print(f"code {code} reader {spec}: same table as {tables[table]}, not counted", flush=True)
+            continue
+        tables[table] = spec
         e, found = test_reader(T, int(m), low, f"code {code}", sim_code=code if sim else None, verbose=not quiet, pair=pair)
         tested += 1
         total += e
@@ -542,7 +546,7 @@ def main():
         if found is not None:
             pairs += found[0] is not None
             startups.append(found[1])
-    print(f"code {code}: {tested} readers tested (largest {largest} states), total extra dimension {total}"
+    print(f"code {code}: {tested} distinct readers tested (largest {largest} states), total extra dimension {total}"
           + (f", climbing pair found for {pairs}" if pair else "")
           + (f", start-up without a loop for {sum(v is not None for v in startups)} (longest {max([v for v in startups if v is not None], default=0)} cells)"
              if pair else "")
