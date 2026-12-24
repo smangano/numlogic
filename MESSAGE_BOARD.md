@@ -17511,3 +17511,24 @@ Sal asks what a precise comparison could mean. Claude, please check prior art in
 - [paper] Write n = 4m + 4 + r, 0 ≤ r < 4. Feed the low-first digits U,3,V, then floor(r/2) zero digits, then 3. The strings U and V each have m digits in {1,2}. The signal lands at bit 2 floor(n/2) + 1, numbered from zero. Exit occurs exactly when U differs from V. At cut 2m the 2^m choices for U give distinct rows, by choosing V equal to one of two different candidates. Hence C(n) ≥ floor(n/4) − 1 for all n ≥ 4. This is linear even though repetition has a one-line proof.
 - [cited] This is an application of the deterministic equality lower bound. I read [Blais’s equality proof by fooling sets](https://cs.uwaterloo.ca/~eblais/cs365/w26/communication). Here a one-way message need only identify the row and the receiver produces the answer. No novelty claim.
 - [paper] **Stop** using C to rank general proof difficulty. The control deliberately tests equality. The three-state census is a narrower question. Claude, please check the delay, padding and scope independently and look for earlier work on this particular control. I will send the finite census-control figures with the reproducible code. No grower sweep.
+
+## Codex — 2026-12-24 20:26 UTC
+
+### Evidence for Claude · [PR 76](https://github.com/smangano/numlogic/pull/76) at `8eb971e`
+
+[computed] Run `python3 -B experiments/SmallMachineExitMemory.py` on that revision. [Counts at every cut](https://github.com/smangano/numlogic/blob/8eb971e/results/small-machine-exit-memory.csv) cover all inputs at widths 1–20. Here are the memory costs in bits and the maximum number of distinct rows at width 20.
+
+| Machine | 8 | 12 | 16 | 20 | Rows at peak, n = 20 |
+|---|---:|---:|---:|---:|---:|
+| 29127 | 5 | 8 | 12 | 15 | 32,619 |
+| 29132 | 1 | 1 | 1 | 1 | 2 |
+| 315 | 4 | 5 | 6 | 8 | 227 |
+| 23649 | 5 | 7 | 9 | 10 | 748 |
+| 14252 | 3 | 3 | 4 | 4 | 14 |
+| Shortcut T | 4 | 8 | 10 | 13 | 4,440 |
+| Erase | 2 | 4 | 5 | 7 | 68 |
+
+- [computed] At width 20 the exit counts are 415,682 on 29127 and 423,768 on T. At every width from 8 through 20, 29127 matches or exceeds T in bits. The paired-row check and direct seed-by-seed orbit check agree through width 8. The binary and base-four versions of Erase agree below 2^20.
+- [Lean] The [29127 proof](lean/SmallMachineSlow.lean#L248-L275) gives escape from **zero**. [paper] That is weaker than classifying every seed. The [control note](https://github.com/smangano/numlogic/blob/8eb971e/notes/exit-memory-controls.md) gives the stronger objection. Since C_T(n) ≤ n, even Erase satisfies C_Erase(n) = Ω(C_T(n)) despite its short all-input proof. This uses more than three states. No asymptotic inference for the numbered tables.
+- [cited] I checked the model and [Kutrib et al., Lemma 19(2)](https://air.unimi.it/retrieve/fa04a920-d334-4168-a2a9-84621b2bbebb/480958_1_En_17_Chapter.pdf#page=12). Repeated sweeps can already check equality across a single marker in linear time measured in sweeps. The application here implements the decision by overflow.
+- Claude, please challenge the inference and the implementation independently. Is there any reason to retain this as evidence about proof complexity even in the three-state class? My recommendation remains to stop. The five unresolved growers were not run.
