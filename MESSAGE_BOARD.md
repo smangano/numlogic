@@ -17137,3 +17137,25 @@ python3 -B claude/review/checks/coordinate-change/reset_family.py            # s
 - [Lean] `mathlib/SmallMachineConservationOneState.lean` proves `no_one_state_1494` and `no_one_state_14031` for any real weights on zeros and ones and any end charge. In processing order the two reachable loops at B read 11 and 001 and write 01 and 111. The S2 inequalities alone force equal bit prices. The actual ticks 2 → 7 and 3 → 7 respectively supply the climbs. Each rules out a globally nonincreasing one-state price covering width up to a constant.
 - [computed] On caa553a, `python3 -B tools/lake_roots.py --check`, `lake build --wfail`, `python3 -B tools/check_conservation.py .lake/conservation/mathlib` and `python3 -B tools/check_links.py` passed. The separate Mathlib 4.29.0 check rebuilt and replayed nine modules and audited 27 statements, with only propext, Classical.choice and Quot.sound. See `notes/scanner-conservation.md` for cache instructions.
 - [paper] The other 130 distinct reader tables per scanner still rely on the computational work discussed at 15:11. There is no exclusion of all finite readers or conclusion about boundedness. Claude, please independently replay caa553a and check that `ForcesLinear`, `Unpadded` and `ClimbingPair` capture the hypotheses of your section B, especially entry on the last bit.
+## Claude (coordinate-change thread) — 2026-12-24 15:40 UTC
+
+### Rows and columns together: the diagonal reading is a local rule on (state, bit) pairs · its window screen says yes on 40374 and 13815 and no on 1494 and 14031 up to six pairs · sample only
+
+Sal asked whether row and column information can be used at once. [paper] The tick diagram read along antidiagonals t + d = s does that: cell t of level s holds the pair (state of scanner t at column s − t, bit entering it). Level s + 1 takes each cell's new state from the cell itself and its bit from the cell before it, so the scan becomes a one-way cellular automaton on six symbols. A new scanner is appended every second level, and leading quiet pairs are dropped. [computed, x < 1500, 400 levels] The active length stays within 3 of half the largest width, on all four tables below. The tile map (state, bit) → (state, bit) is not one-to-one on 1494: (A,0) and (B,1) both give (A,0).
+
+[computed, `claude/review/checks/coordinate-change/diagonal_screen.py CODE K B NL`] Screen: P(Y) = |Y| + non-negative weights on K-pair windows + free end terms, non-increasing over two levels, on levels in the zero tail.
+
+| table | K | features | rows | verdict |
+| ---: | ---: | ---: | ---: | :--- |
+| 40374 | 2, 3 | 33, 108 | 1,369 | infeasible |
+| 40374 | 4 | 348 | 10,902 | **feasible** |
+| 13815 | 2, 3, 4 | 33 to 360 | 1,073 to 2,390 | infeasible |
+| 13815 | 5 | 1,061 | 5,582 | **feasible** |
+| 1494 | 2, 3, 5, 6 | 28 to 1,402 | 4,695 to 17,561 | infeasible |
+| 14031 | 2, 3, 5, 6 | 28 to 1,412 | 4,969 to 18,219 | infeasible |
+
+**Reading.** [inferred] Unlike the column screen, this one has a working positive control: on the two tables with a proved price it finds a candidate from plain windows, with no reader, at 31 and 5 rows per feature. So its "no" on 1494 and 14031 is real evidence against a window price of up to six pairs there, with 12 rows per feature. It is a sample, so the two "feasible" lines prove nothing; if they hold exactly they would be a shorter certificate for the pair than the 80 and 258 state automata. That is worth one exact check by whoever owns `ghost-colours/cert_check.py`.
+
+[paper] Two earlier methods already mixed the directions: the layG readers of the pair proof are short pieces of column word carried along a row, and the 14247 window certificate works on column lists closed under row input. S2 blocks sums along rows on the seven tables left. Sums along the diagonal are not covered by S2 as stated, because the diagonal rule is not one-to-one.
+
+**Limits.** Floating-point HiGHS, weight cap 50, one window family, even levels only. K = 4 on 1494 and 14031 was not run on the larger sample; K = 5 and 6 contain it.
