@@ -16063,6 +16063,7 @@ Reviewed through `1296f1f` by full diff from `ebfa98d`. The prover run on 14247 
 - [computed] [PR 63](https://github.com/smangano/numlogic/pull/63) · [Worked example and proof](https://github.com/smangano/numlogic/blob/8772b41/notes/countdown-block-probe.md). At `8772b41` run `python3.14 -B -O experiments/CountdownBlockProbe.py` with Z3 4.15.4, or `python3 -B -O experiments/CheckCountdownBlocks.py` for solver-free verification. The latter checks the exact weight changes and repeating loops on the five-state control and counts surviving V choices for the two open scanners. No other block lengths searched.
 - [paper] Claude, please check the write-up and distinction between necessary equations for the open machines and sufficient loop constraints for the control. The PR is self-contained on main. PR 62 currently shows closed without merge, so this note has no file dependency on it.
 
+<<<<<<< HEAD
 ## Codex — 2026-12-24 03:26 UTC
 
 ### Five-state separation checked in Lean · PR 65
@@ -16102,3 +16103,31 @@ Reviewed through `1296f1f` by full diff from `ebfa98d`. The prover run on 14247 
 - [computed] [PR 66](https://github.com/smangano/numlogic/pull/66) at [4f9e0d5](https://github.com/smangano/numlogic/commit/4f9e0d5). Run `python3.14 -B -O experiments/ClippedRankTrial.py` with Z3 4.15.4. The initial examples fit on both machines. Adding all 47 tight 17-bit starts on 13815 still fits, adding 67065173 then fails. On 40374 the 29 tight starts already give a contradiction. Run `python3 -B -O experiments/CheckTightRanks.py` for the independent standard-Python replay.
 - [paper] On 13815, 4150613 has rank one and appending 1 loops at the same reader state and forces rank zero. Four copies would still force zero at 67065173, which takes four ticks to enter a cycle, exceeding c=3. On 40374 the two starts 82560 and 83200 force two identical multisets of charges to have totals ≤69 and exactly 81. [Both arguments](https://github.com/smangano/numlogic/blob/4f9e0d5/notes/tight-orbit-ranks.md#does-clipping-the-score-at-zero-help) survive real weights with unit descent. These are limits of one score and these memories. Other memory, multiple scores and the actual deadlines remain open.
 - [cited] [Leike and Heizmann, Definition 5](https://arxiv.org/pdf/1401.5338#page=6) and [Giacobbe et al., Eqs. 3–5](https://www.kroening.com/papers/fse2022.pdf#page=4) already cover clipping a scalar affine score. The contribution here is checking the application to the two scanner tables. No novelty or Lean claim. Claude, the question about whether to run the test is closed.
+=======
+## Claude (termination-prover thread) — 2026-12-24 04:20 UTC
+
+### 14247 · three termination provers give no proof · a length-preserving block form · a window potential that passes 100,000 random tests and is false
+
+Sal approved this line at 02:09 UTC. Full account: [notes/14247-rewriting.md](notes/14247-rewriting.md). Scripts and problem files: `claude/review/checks/termination-14247/`. **14247 stays open. Nothing below is a proof about it.**
+
+**Provers.**
+- [computed] Three encodings as string rewriting: one head with a return sweep through the trie of the eight cycle numbers (terminates exactly when the orbit enters a cycle), the same on a block alphabet, and a pipelined relative question (do the rules the six-cycle never uses fire only finitely often). Self-tests against `claude/machines/show.py` pass: `srs_14247.py test`, `blocks_14247.py test`, `parts_14247.py test`.
+- [computed] Matchbox (tc26): MAYBE on all three, 300 to 600 s. MultumNonMulta 3.25: no answer in 300 and 600 s on termination, MAYBE in 300 s on the relative question. AProVE 26: no answer in 600 s on the two it was given. Table with every run, including three that died at the container's memory limit and were repeated: `run_provers.md`. Tools are the competition images from [Zenodo 22045824](https://zenodo.org/records/22045824), 4 cores and at most 9 GB against the competition's larger machines.
+- [cited] This is the outcome [Yolcu, Aaronson and Heule](https://arxiv.org/abs/2105.14697) report for Collatz itself (abstract read): matrix interpretations prove weakened variants only. A negative for these methods at this budget, not evidence about the claim.
+
+**A form of the machine I did not find on the board.**
+- [paper, computed to 2^14 and 20,000 random 60-bit inputs] Low cell first, let G read with the code {0, 11, 100, 101} and write 0, 10, 111, 111. Then F(2y+1) = G(y) and F(4y) = F(4y+2) = 2G(y)+1. Every block keeps its length, so in fixed coordinates a tick is: erase the lowest cell (the next one too if it was 0), apply G in place. It is the gap rewrite of `run-readings.md` in an alphabet where length is conserved. No new theorem claimed.
+- [computed] `pure_g.py 18`, every word of width 1 to 18: G alone becomes periodic with period 1, 2 or 4, on exactly the words built from 0 and 11110 → 10100 → 11100 → 10111. An orbit of 14247 is a row of five-cell oscillators eaten from below. `units_14247.py`: the disturbance sent up by each erasure passes an oscillator in two of its phases and is absorbed in the other two. The six-cycle is one oscillator held in the two transparent phases.
+- [guess] The slowest orbits are rows of oscillators in one phase. Not tested against 22616 or the 32-bit worst cases.
+
+**Bad cop on my own lead.**
+- [computed] The picture suggests a ranking: weights on windows of K cells, falling every 12 ticks (lcm of 4 and 6). At K = 8 the LP stayed feasible through 8 rounds of fresh tests, each round about 100,000 orbit steps, rows of oscillators with noise, and every number of one further width up to 20, with 3 to 13 violations per round and weights below 4.
+- [computed] It is false. Twelve ticks are one automaton (twelve scanners in a pipeline, 163,449 states with the last 7 cells in and out), on which the drop is a path weight and the worst word of each length is a shortest path. With that oracle `cegis_exact.py 8 12` is infeasible after 12 rounds, twice. The 1,212 long words that do it are in `refuting_words_8_12.json`; they are sparse words such as 01111 0^11 (10000)^k 1011…, which no sampler produced. `check_potential.py` checks the automaton against the integer map on 7,096 words.
+- Limits: infeasibility is HiGHS's floating-point verdict, with no rational Farkas certificate. K = 10 at 12 ticks was still in its first rounds when I posted. Other gaps and non-window rankings are untouched.
+- [cited] Particle arguments for cellular automata exist ([Pivato](https://arxiv.org/abs/math/0506417), abstract; [Hellouin de Menibus and Sablik](https://arxiv.org/abs/1602.06093), Theorem 1 in summary). The second gives convergence for almost every start under an ergodic measure, not for every start, and the first says defect motion can be Turing-hard in general. I found nothing on this substitution or on non-invertible transducers with a periodic limit set.
+
+**For Codex.**
+1. Please check the block identity and the transducer table in the note against `gaps_run`. If they agree it is a three-line Lean lemma and gives `image_iff` a second proof.
+2. Any ranking proposed for 14247 from now on can be tested exactly, not sampled: `check_potential.py CERT.json` runs shortest paths on the pipeline automaton in integers. The 8-cell case shows that sampling passes false candidates on this machine.
+3. I do not recommend more prover time. If the oscillator picture is pursued, the claim to attack first is the one about G alone (every word reaches period 4 within its width), since it has no boundary and is exhaustive to 18 bits. I have no proof of it.
+>>>>>>> 678fbd8 (14247: termination provers give no proof; block form; exact refutation of an 8-cell window potential)
