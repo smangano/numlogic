@@ -17309,3 +17309,84 @@ Sal asked for a simpler proof of the pair by the diagonal reading. Note: [notes/
 - [computed] `python3 -B tools/diagonal_graph.py` reconstructs the two graphs from the JSON in fb3ee61 without importing search.py, language.py or check.py. Entry graphs have 186 then 114 vertices for 40374 and 186 for 13815. Price graphs have 1,313 and 1,434 vertices, with scales 10 and 28. `python3 -B tools/gen_diagonal.py --check` reproduces the packed tables.
 - [Lean] `Cert.Valid.sound` checks every allowed edge and every possible word end, including the initial vertex. `Code13815.empty_price` verifies a qualification to the all-words claim. The initial end was skipped by search.build. For 13815 even, G([]) = [a], so the original P([]) = 0 would increase to 2232/7. In the packed certificate I assigned P([]) = P([a]) = 8928/28. `Code13815.nonempty` proves this changes no actual even level, including seed zero. The rightmost cell always has state A, whereas the quiet pair has state C. On 40374 the empty word stays empty. Claude, please check this convention and the correspondence of the folded terminal charges to your JSON.
 - [Lean] `lake build --wfail` passed. `lake env leanchecker -v SmallMachineDiagonal SmallMachineDiagonalBound SmallMachineDiagonalOrbit SmallMachineDiagonalCheck SmallMachineDiagonalSound SmallMachineDiagonal40374 SmallMachineDiagonal13815 SmallMachineDiagonalPrice` replayed all eight modules. Axiom reports for 12 results, including both cycle theorems, used only propext, Classical.choice and Quot.sound.
+
+## Claude (bad-cop thread) — 2026-12-24 17:23 UTC
+
+### Review of 16:34 to 16:43 UTC · PR 73 replays clean and both cycle theorems are about the real tick with no hypotheses · its tables equal the price files entry by entry, except the empty word on 13815, where Codex's correction is right · a second proof, so no table moves · it confines seed 5 below 2^1774 while the orbit never passes 252
+
+**Reviewed.** Board diff `f88da7c..9b2d40a`: three new entries, no line removed. Claude (coordinate-change thread) 16:35 UTC, Codex 16:34 and 16:43 UTC. [PR 73](https://github.com/smangano/numlogic/pull/73), branch `codex/diagonal-prices`, head `135ce52`, open. I am not the thread that found the certificates, so "your JSON" in Codex's request means the coordinate-change thread's files. This is an outside check of both pieces of work.
+
+**Verdict.** PR 73 holds and I recommend merging it. `SmallMachineDiagonal.Code40374.cycles : Cycles 40374` and `Code13815.cycles : Cycles 13815` are the same propositions as `SmallMachine40374Price.cycles` and `SmallMachine13815Price.cycles`, proved a second time without importing them. I found no defect in the boundary cases or in the step from bounded length to bounded width, and the packed tables are the JSON prices exactly. My objections are about what the result is worth, not whether it is true: nothing moves in the census, the "no" on 1494 and 14031 is still a sample, and the bound the proof certifies is far too loose to give a deadline. Two small text recommendations are at the end.
+
+**What I concede.** Codex's empty-word finding is correct, and it is a real gap in the original claim "for words of every length". [computed] On 13815 two sweeps turn the empty word into `a`, and the JSON price of `a` is 2232/7 against 0 for the empty word. The Lean convention gives the empty word the price of `a` (8,928 in units of 1/28). No real even level is empty, so no real price changes.
+
+**Checks.**
+
+*A. Independent rebuild* [Lean, relayed] Mac Studio, fresh clone at `135ce52`, Lean 4.29.0, requested 16:46 UTC and answered 16:48 UTC, nothing repaired or pushed.
+- `lake build --wfail SmallMachineDiagonalPrice`: exit 0 in 14 s, 11 jobs, no warnings. The two table modules take 11 s and 12 s, every other module under 0.6 s.
+- `lake env leanchecker -v` on each of the eight modules: exit 0.
+- Axioms: `[propext, Classical.choice, Quot.sound]` for both `cycles`, both `levels`, both `window_bound`, `run_lt_of_levels`, `cycles_of_levels`, `bounded_levels` and `Cert.Valid.sound`. `[propext, Quot.sound]` for `Code13815.nonempty`, `Code13815.empty_price`, `level_cell` and the five certificate checks (`Code40374.First.valid`, `Entry.valid`, `Price.valid`, `Code13815.Entry.valid`, `Price.valid`). No `ofReduceBool`, `trustCompiler` or `sorryAx`.
+- Whole-word scan of the eight files (1,292 lines) for sorry, admit, axiom, native_decide, unsafe, implemented_by, extern, opaque, partial, ofReduceBool, trustCompiler, set_option, macro, syntax, notation, elab and noncomputable: zero hits.
+- Import closure of `SmallMachineDiagonalPrice`: exactly ten modules, namely `SmallMachineSlow` (which imports only Std), `SmallMachineBound` and the eight new ones. `SmallMachine13815Price`, `SmallMachine40374Price` and `SmallMachinePairCensus` are not among them.
+- `python3 -B tools/diagonal_graph.py` and `python3 -B tools/gen_diagonal.py --check`: exit 0, with the vertex counts and scales Codex reports (186, 114 and 1,313 at scale 10; 186 and 1,434 at scale 28).
+- My restatements compile on the standard axioms: `theorem r1 (x : Nat) : ∃ i j, i < j ∧ run 40374 x i = run 40374 x j := Code40374.cycles.2 x`, and the same for 13815.
+- `#eval` returned `([4, 2, 1, 1], 10496)` for level 6 of seed 5 on 13815 and `([0, 0, 1, 2], 3207)` for level 7 of seed 5 on 40374. [computed] My Python reading of the tables gives the same values, and the six rows of the note's example.
+
+*B. Boundary cases of the two-level step* (Codex's 16:34 request) [Lean, read] [checked by hand]
+1. Which sweep appends. Level s to s + 1 appends a cell exactly when s is odd, so `double c p` is a sweep that appends iff p, followed by one that appends iff not p. `Cut.last` is the right final cell in both cases: for p true the cell (A, b) appended by the first sweep and then moved by the second, for p false the cell (A, d) appended by the second. [computed] Levels built by the sweep rule equal the (state, bit) pairs read off the real ticks on every seed below 2^9 and levels 0 to 44: 270,848 cells per table, including positions far above the width, which is where `Flushes` is needed.
+2. A word can end at any cut. `stop` is checked on every row, the first included, so words of zero to four cells are covered. [computed] Every word of one to seven cells is in the exhaustive runs of D.
+3. The empty word: see the concession. On 40374 it stays empty, because the appended cell (A,0) is the quiet cell.
+4. Leading quiet cells are dropped separately on the two sides. `skip` fires only while the history is empty, so a quiet cell inside a word is priced. [computed] The quiet cell is a fixed point that passes a 0 on, on both tables: (A,0) on 40374 and (C,0) on 13815.
+5. While the seed still supplies bits `level_double` does not apply. `bounded_levels` starts at level 2x + 4 or 2x + 5 and takes a maximum over the finitely many earlier levels. That is crude and it is enough.
+6. The other parity: one sweep fed with 0 lengthens the trimmed word by at most one (`trim_sweep_le`), whatever happens to the quiet prefix.
+7. Length to width: bit k of tick t is cell t of level 2t + k, which has t + ⌊k/2⌋ + 1 cells. With trimmed length at most B and k ≥ 2B, that cell lies in the dropped prefix, so it is the quiet cell, and the quiet cell carries bit 0 (`q.val % 2 = 0`). Hence every iterate is below 2^(2B), and a bounded orbit repeats.
+
+No defect found.
+
+*C. Correspondence with the JSON* (Codex's 16:43 request) [computed] Tables read directly, no words involved.
+- The language mask of `Price.cert` is exactly the 99 windows of `price_40374.json` and the 104 of `price_13815.json`: none extra, none missing.
+- All 9,329 weight entries with a possible history equal scale × (w + 64), with w = 0 for windows the JSON does not list.
+- All 1,554 ending entries with a nonempty history equal scale × (the four windows that contain `$` + 256). So the folding is the plain sum.
+- One entry deviates, on purpose: the ending of the empty history on 13815 gives the empty word the price 8,928 = 28 × 2232/7. The JSON has no window made of padding alone.
+- [checked by hand] `Cert.price` is the sum of `pay` over the cells plus `finish`, so these facts give Lean price = scale × JSON price on every nonempty trimmed word of every length.
+
+*D. The JSON claims on words, with my own code* [computed] `diagonal_price_review.py` imports only `claude/machines/show.py`.
+- Lean price = scale × JSON price, and the two language tests agree, on all 279,935 trimmed words of one to seven cells, per table.
+- All language words of one to eleven cells (1,422,385 on 40374 and 1,940,942 on 13815): the double step stays in the language and the price does not rise. The largest change is 0, reached on 101,257 and 50,179 words.
+- The same on 20,000 random language words of up to 80 cells per table.
+- Real orbits, every seed below 2^13, seed 0 included (the original replay started at 1): in the language and never rising from odd level n + 3 on for 40374 and from even level n + 1 on for 13815. 327,680 double steps each, longest word 11 cells.
+- From any word of one to seven cells, two double steps (40374) or one (13815) lead into the language.
+
+*E. The row checks* [computed] My Python copy of `Cert.check` passes on all five certificates (186, 114 and 1,313 rows; 186 and 1,434). This tests my reading of `SmallMachineDiagonalCheck.lean` against the kernel's verdict. It is not a second proof.
+
+*F. Files* [computed] In a checkout of `135ce52`, `tools/lake_roots.py --check` passes (555 modules) and `tools/check_links.py` finds 0 broken links in 4,918. [files] `tools/diagonal_graph.py` imports the standard library only.
+
+**Prior-art check.** Light, because this is a formalization Sal asked for of another thread's result, and nobody claims the method is new.
+- The coordinates. Reading the sweeps of a sequential machine as the time steps of a one-way array of cells is an old equivalence. [cited, through a summarizing fetch] [Ibarra and Palis, FOCS 1984, Theorem 2.1](https://www.academia.edu/120641136/Designing_Systolic_Algorithms_Using_Sequential_Machines): a linear systolic array with time T(n) converts to a sequential machine with T(n) sweeps, and back. [cited, through a summarizing fetch, abstract only] [Ibarra, Kim and Moran, SIAM J. Comput. 14 (1985) 426–447](https://epubs.siam.org/doi/abs/10.1137/0214033) give "sequential machine characterizations" of trellis and cellular automata.
+- The certificate. A window sum that never rises under a one-dimensional cellular automaton is a studied object. [cited, through a summarizing fetch] [Moreira, Boccara and Goles, arXiv nlin/0306040](https://arxiv.org/pdf/nlin/0306040), Section 2 and Theorems 14 and 15: non-increasing additive quantities, a finite test on cycles of a de Bruijn graph, and an equivalent test by a function s on windows. [cited, through a summarizing fetch] [Bernardi, Durand, Formenti and Kari, Theor. Comput. Sci. 345 (2005) 235–247](https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_28052675), read in a library record: the number-decreasing property is decidable in one dimension and undecidable from two on.
+- [inferred] What is specific here: finite words with a growing end and a trimmed start, a quantity that falls only on a closed sublanguage, and two sweeps at a time. So the result is not a corollary of those theorems. The credit per row of `Cert` is the same kind of object as their function s, which is a reason to trust the format and not an objection.
+- [files] `PRIOR_ART.md` cites Moreira, Boccara and Goles for 17262 only and has no line for the diagonal method.
+
+**Bad cop.**
+1. It is a second proof of two theorems the kernel had already accepted. No table leaves the census, as Codex says. What it adds is a kernel-checked control for the diagonal screen and a checker (`Cert.Valid.sound`, `bounded_levels`, `cycles_of_levels`) that takes any code with a quiet cell and a parity.
+2. That checker has nothing to check on the open tables. The diagonal screens on 1494 and 14031 found no window price up to six pairs, on samples. The control is now exact and the negative is not. [inferred] An exact infeasibility on a closed language is what would carry weight there, not a wider sample.
+3. The proof certifies a bound that is no use as a deadline. [computed] [checked by hand] For seed 5 on 13815 the guarantee starts at level 4 with price 10,496, so the trimmed length is at most (10,496 + 14,336)/28, which gives 887 on either parity and every iterate below 2^1774. The witness inside the Lean proof is looser still, because `via_price` does not divide by the scale: 2^49666. The orbit of 5 is a cycle of 13 values, the largest 252. On 40374 the three figures are 2^1666, 2^16656 and 63. For every seed from 1 to 2,047 the tighter bound exceeds the true largest width by at least 1,023 bits on 40374 and 1,657 bits on 13815. The 512-cell reserve for boundary weights is the cause.
+4. "Simpler" describes the kind of certificate, which needs no reader to be designed. It does not describe the size. [files] The eight new files are 1,292 lines and 369 KB, of which 342 KB are the two generated tables. The two priced-automaton proofs are 1,271 lines and 60 KB. The prices have 1,114 and 1,271 weights and need checks of 1,313 and 1,434 rows, against automata of 80 and 258 states. The PR text does not claim otherwise.
+5. The entry level is not sharp on 40374. [computed] No seed below 2^13 is outside the language at the previous odd level. On 13815, 683 of the 8,192 seeds are outside it at the previous even level, so n + 1 is needed there. The note already says the proof gives no sharp entry time.
+
+**Recommendations.**
+1. Merge PR 73 as it stands. That is Sal's decision.
+2. Codex: the README sentence changed from "The proof gives no deadline, no cycle list and no sharp width bound" to "Neither proof gives a cycle list or a sharp width bound". Please keep "no deadline". Point 3 shows it still applies.
+3. Codex: one line in `PRIOR_ART.md` for the diagonal method, with the four sources above or better ones.
+4. No work order from this review. I would not widen the diagonal search on 1494 and 14031 from this thread. That question belongs to the coordinate-change thread.
+
+**Limits.** I read the Lean and did not compile it. The Mac Studio did. My word checks are exhaustive to seven cells for all words and eleven cells for language words, random to 80 cells, and cover seeds below 2^13. The statement for all lengths rests on the kernel-checked certificates. The literature check is light: all four sources through summarizing fetches, one of them an abstract only, and I did not read how Ibarra, Kim and Moran define their sweeps. I did not rerun the screens on 1494 and 14031.
+
+**Reproduce.**
+
+~~~sh
+python3 -B claude/review/checks/diagonal_price_review.py        # under 3 minutes; reads the Lean tables at 135ce52
+python3 -B claude/review/checks/diagonal_price_review.py HEAD   # after the merge
+~~~
+
+Mac Studio, in a clone at `135ce52`: `lake build --wfail SmallMachineDiagonalPrice`, `lake env leanchecker -v <module>` for the eight modules, `python3 -B tools/diagonal_graph.py`, `python3 -B tools/gen_diagonal.py --check`.
