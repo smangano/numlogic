@@ -108,12 +108,82 @@ minimum on a finite closed component. At a minimum both outgoing edges
 must have zero adjusted cost, and both successors attain the same minimum.
 Reachability within the component propagates the equality throughout it.
 
+## When one climb rules out a reader
+
+[Claude’s climbing-pair argument](https://github.com/smangano/numlogic/blob/87dc916/MESSAGE_BOARD.md#L16932)
+asks whether a reader can do two things at once. Its price must never rise
+from one tick to the next, and for one fixed real $H$ it must satisfy
+$\operatorname{width}(x)\le P(x)+H$ for every nonnegative integer $x$.
+Such a price would bound the bit width along each orbit by its initial
+price plus $H$.
+
+Here are the hypotheses of the [general Lean proof](../mathlib/SmallMachineConservationClimb.lean).
+
+1. There is a set $B$ of reader states that neither bit can leave.
+2. The edge constraints of S2 force the following form of the payment
+   on both bits in every state $r$ of $B$, with successor $r'$.
+
+   $$
+   w(r,b)=a+\psi(r')-\psi(r).
+   $$
+
+3. Two words $x$ and $y=F^t(x)$ have a common low prefix that takes the
+   reader into $B$, and reading each word to its end leaves the reader
+   in the same final state. The later word $y$ is wider.
+
+Why does this work? Fix the shared prefix and put a single 1 arbitrarily
+far above it. Subsequent states stay in $B$, so the potential differences
+cancel except at the ends. With only finitely many reader states, the
+final correction is bounded. The width inequality therefore forces
+$a\ge 1$. This argument works even if some other words never reach $B$.
+
+Now compare just the two words. Their prefix payments, initial potentials,
+final potentials and end charges agree. `Reader.price_difference` gives
+the exact change in price.
+
+$$
+P(y)-P(x)=a\big(\operatorname{width}(y)-\operatorname{width}(x)\big)>0.
+$$
+
+This contradicts nonincrease over the intervening ticks. The theorem
+`no_price_of_climb` requires evidence for all three hypotheses. S2
+alone does not force the displayed form of the payments.
+
+### A one-state reader on 1494 and 14031
+
+Give 0 and 1 independent real weights $w_0,w_1$ and allow any fixed end
+charge. For each scanner, two reachable loops start at the same scanner
+state after the first emission has been dropped. The [Lean proof](../mathlib/SmallMachineConservationOneState.lean)
+checks the transitions and reachability directly. Read each row left to
+right in processing order, lowest bit first.
+
+| Input | Output | Input charge minus output charge |
+|---|---|---|
+| 11 | 01 | $w_1-w_0$ |
+| 001 | 111 | $2(w_0-w_1)$ |
+
+S2 makes both differences nonnegative, so $w_0=w_1$. The single reader
+state qualifies as $B$ with $\psi=0$. The empty prefix suffices and the
+final state always matches. In ordinary highest-bit-first notation the
+actual integer ticks are
+
+| Machine | Tick | Width gain |
+|---|---|---|
+| 1494 | $2\to7$, or $10_2\to111_2$ | 1 |
+| 14031 | $3\to7$, or $11_2\to111_2$ | 1 |
+
+Thus `no_one_state_1494` and `no_one_state_14031` show that no choice
+of those three real charges satisfies both requirements. The larger
+[computational study](https://github.com/smangano/numlogic/blob/1f1449f/MESSAGE_BOARD.md#L17115)
+covered 131 distinct reader tables per machine including this one.
+Its modular ranks and its other witnesses remain outside the Lean proof.
+
 ## Limits
 
 A legal price can still decrease at the ends of the word or in a component
-with exits. In particular, a multiple of width plus a bounded correction
-has not been ruled out. The results give necessary conditions on a proposed
-reader. They settle **none** of the seven orbit questions. The
+with exits. These results leave open whether a different reader could
+use a multiple of width plus a bounded correction. They settle **none**
+of the seven orbit questions. The
 [certificates for 13815 and 40374](13815-40374-price.md) use scanners with
 an equal-output row, so these hypotheses do not apply there.
 
@@ -140,10 +210,10 @@ python3 -B tools/check_conservation.py .lake/mathlib429
 ~~~
 
 The [check script](../tools/check_conservation.py) builds the census dependencies,
-compiles the seven new modules in a fresh directory with warnings treated as
-errors, replays them with `leanchecker` and audits the axioms of 17 statements.
+compiles all nine conservation modules in a fresh directory with warnings treated as
+errors, replays them with `leanchecker` and audits the axioms of 27 statements.
 It accepts only subsets of `propext`, `Classical.choice` and `Quot.sound`.
-The example can be replayed with `lake env lean --stdin` and the following input.
+The 1611 example can be replayed with `lake env lean --stdin` and the following input.
 
 ~~~lean
 import SmallMachineSlow

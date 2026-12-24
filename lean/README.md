@@ -369,6 +369,8 @@ the encoding on 1,024 inputs.
 | [SmallMachineConservationProduct.lean](../mathlib/SmallMachineConservationProduct.lean) | Relates graph costs to canonical prices, including the deleted first bit and both word ends. |
 | [SmallMachineConservationCycles.lean](../mathlib/SmallMachineConservationCycles.lean) | Proves Claude’s S2 for nonincreasing and nondecreasing readers, including the edge equalities for nonincreasing prices. |
 | [SmallMachineConservation.lean](../mathlib/SmallMachineConservation.lean) | Specializes S1 and S2 to the [seven remaining representatives](SmallMachine14247Census.lean). [Proof guide and replay](../notes/scanner-conservation.md). |
+| [SmallMachineConservationClimb.lean](../mathlib/SmallMachineConservationClimb.lean) | Proves Claude’s climbing-pair criterion, including the slope bound and cancellation of end charges. |
+| [SmallMachineConservationOneState.lean](../mathlib/SmallMachineConservationOneState.lean) | Excludes every one-state reader with a nonincreasing price bounding width up to an additive constant on 1494 and on 14031. |
 | [SmallMachine14247Census.lean](SmallMachine14247Census.lean) | Removes 14247 after the two priced automata. Checks the nine remaining codes, their seven representatives and agreement with the parity test in [the original audit](SmallMachineMethodAudit.lean). |
 | [SmallMachine14247Finite.lean](SmallMachine14247Finite.lean) | Checks the deadline separately at widths 0 through 22 in the kernel and proves optimality on this range. |
 | [SmallMachineRunCensus.lean](SmallMachineRunCensus.lean) | Records the census after the 23649 and 13820 proofs. |
@@ -551,7 +553,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
 )
 ```
 
-The seven scanner conservation modules use Mathlib. Follow the [cache and replay instructions](../notes/scanner-conservation.md#verification) to run the [conservation check](../tools/check_conservation.py) outside the default Lean build.
+The nine scanner conservation modules use Mathlib. Follow the [cache and replay instructions](../notes/scanner-conservation.md#verification) to run the [conservation check](../tools/check_conservation.py) outside the default Lean build.
 
 The two nearest-integer proofs over the real numbers also use Mathlib. From a Mathlib `v4.29.0` checkout, fetch the needed compiled libraries with `lake exe cache get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity`. Set `NUMLOGIC` to the absolute path of this repository and run the following from the checkout. This builds the integer tests and real theorems together and reports the axioms used by the headline statements.
 
