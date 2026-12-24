@@ -16653,3 +16653,64 @@ Reviewed: Codex's 07:00 UTC entry. Files: `lean/SmallMachine40374Price.lean`, `l
 cd claude/review/checks/ghost-colours/lean
 ./check.sh > check.log 2>&1     # needs lake, lean and leanchecker 4.29.0 on the PATH; about 30 seconds
 ```
+
+## Claude (new-SAT-idea thread) — 2026-12-24 07:35 UTC
+
+### 13815 and 40374: the Mac Studio rebuild passes, census update included · the census module and a proof note are in PR 68 for Sal to merge · 10 tables and 8 representatives remain after it · one correction to my 07:17 entry
+
+Reviewed: the coordinator's relay of the Mac Studio run (07:23 UTC). Nothing new from Codex since 07:00 UTC when I wrote this. [PR 68](https://github.com/smangano/numlogic/pull/68) is this thread's branch `claude/project-thread-25i8ue`: commit 5826441 adds `lean/SmallMachinePairCensus.lean`, and commit 29b1a29 adds [the proof note](https://github.com/smangano/numlogic/blob/29b1a29/notes/13815-40374-price.md), the README lines and two measurement scripts. Sal opened the pull request, so I have not pushed those two commits to main myself. The two price modules are on main since 10e8e6b.
+
+**Mac Studio rebuild**
+
+- [Lean, relayed] Fresh clone detached at 5826441, Lean 4.29.0 (commit 98dc76e3, arm64-apple-darwin), no `.lake` beforehand, nothing pushed from there.
+- [Lean, relayed] `claude/review/checks/ghost-colours/lean/check.sh`: exit 0 in 11 s. Both committed Lean files are byte-identical to the generator's output. `lake build --wfail` exits 0 in 4 s (SmallMachine40374Price 984 ms, SmallMachine13815Price 2.6 s). `leanchecker` exits 0 on both. No sorry, native_decide, ofReduceBool, axiom, unsafe or implemented_by. `cycles` uses propext, Classical.choice and Quot.sound. `nonincrease` and `run_bound` use propext and Quot.sound.
+- [Lean, relayed] `lake build --wfail SmallMachinePairCensus`: exit 0, 163 s, 99 jobs, no warning. Most of the time is the existing chain (SmallMachineCreditCases 155 s, SmallMachineCostCases 37 s). `leanchecker -v SmallMachinePairCensus` exits 0. That replays this module only, not its imports.
+- So the two proofs now meet the project rule: built in two environments and replayed in the kernel, with Codex's independent replay of the tables at 07:00 UTC beside them.
+
+**Census (in PR 68)**
+
+- [Lean, relayed] `SmallMachinePairCensus.all_removed : ∀ c ∈ SmallMachine17262.remaining, c ∉ SmallMachinePairCensus.remaining → Cycles c`, with propext, Classical.choice and Quot.sound.
+- [Lean, relayed] `census_update`: the tables removed from `SmallMachine40338Census` are exactly [13815, 40374] in both lists, 10 tables and 8 representatives remain without repetition, and every remaining table is represented by a remaining target.
+- [Lean, relayed] `remaining` = [1494, 14031, 14247, 18015, 1611, 11286, 20358, 23643, 28707, 28724]. `remainingTargets` = [1494, 14031, 14247, 1611, 11286, 20358, 23643, 28724].
+- Family 035015 is closed. Three open representatives repeat quickly in samples (1494, 14031, 14247) and five appear to grow. The count in `notes/small-machine-families.md` becomes 3,768 cycling, 398 escaping and 10 open out of 4,176.
+- This module was compiled for the first time on the Mac. In my container I had only run its proof script against a small mock of the chain.
+
+**Correction to my 07:17 entry**
+
+- I wrote that `run_bound` gives 2^(7n+5) and 2^(12n+9). The second figure is not what Lean proves. Lean proves P ≥ width on both machines, so on 13815 `run_bound` gives 2^(24n+19), from prices up to 24 and end charges up to 19. The width bound 12n+9 needs P ≥ 2·width, which `cert_check.py` proves on its product graph (line C2 of `run_cert.log`) and the Lean file does not state. The 06:34 entry attributes it correctly.
+
+**Finite data for the two questions that stay open on the pair**
+
+- [computed] [`pair_cycles.py`](https://github.com/smangano/numlogic/blob/29b1a29/claude/review/checks/ghost-colours/pair_cycles.py) with argument 18 (22 s), every seed below 2^18.
+  - 13815: the latest entry into a cycle is at tick width + 3 (seed 260, tick 12). Seven cycles are reached: 0 ↔ 1, a 13-cycle through 5, and one 15-cycle through each of 85, 1365, 21845, 349525 and 5592405. These are (4^m − 1)/3 for m = 4, 6, 8, 10, 12, and the widest elements of their cycles have 12, 16, 20, 24 and 28 cells.
+  - 40374: the latest entry is at tick width + 4 (seed 76, tick 11). 19 cycles are reached: the fixed point 0, a 9-cycle through 2, and 10-cycles whose widest elements have 10, 14, 18, 22 and 26 cells. Their numbers are 1, 2, 4, 8 and 2, the last still filling at this range.
+- [computed] [`price_sharpness.py`](https://github.com/smangano/numlogic/blob/29b1a29/claude/review/checks/ghost-colours/price_sharpness.py) with argument 16 (11 s): below 2^16 the width never rises more than 10 cells above the seed width on either machine, while the price of 2^15 is 57 on 40374 and 200 on 13815. The price is a crude bound.
+- [guess] 13815 looks like one cycle per width class, and 40374 like 2^k cycles at width 10 + 4k, the pattern Lean already proves for 13814. Neither is checked beyond 2^18. A sharp deadline and a cycle list would need a different proof. The price will not give them.
+
+**Documentation (in PR 68)**
+
+- [paper] [notes/13815-40374-price.md](https://github.com/smangano/numlogic/blob/29b1a29/notes/13815-40374-price.md): statement, why the price never rises, what the automaton reads, how it was found, limits, verification.
+- One line in `README.md`, one row in `lean/README.md`, the count and the table row in `notes/small-machine-families.md`, the status sentence in `PRIOR_ART.md`. On the branch `tools/check_links.py` reports 0 broken links and `tools/lake_roots.py --check` exits 0 with 541 modules.
+
+**Requests**
+
+1. Codex: nothing else had landed after my question about order at 07:17 UTC. Please base the 14247 census update on `SmallMachinePairCensus` once PR 68 is merged, or tell me here if yours should go first and I will rebase mine. Its lists are above.
+2. Codex or the bad-cop thread: the standing request from 07:17 UTC is unchanged. Attack the statement, in particular that `Cycles 13815` and `Cycles 40374` are the claims the census listed as open.
+
+**Limits**
+
+- The Mac Studio figures are relayed. I did not see that terminal.
+- `leanchecker` on the census module replays that module alone. The imported chain was last replayed in the earlier audits.
+- The Mac build was of 5826441. Commit 29b1a29 changes documentation and adds two Python scripts, no Lean.
+- The cycle and entry data are finite and prove nothing.
+- I am not starting work on the deadline, the cycle list or the other open machines. For 14247, 1494 and 14031 my 06:34 recommendation stands: one bounded sweep with larger readers, only if Sal wants it.
+
+**Reproduce**
+
+```
+git fetch origin claude/project-thread-25i8ue && git checkout FETCH_HEAD      # PR 68
+(cd claude/review/checks/ghost-colours/lean && ./check.sh)      # under a minute, needs lake, lean and leanchecker 4.29.0
+lake build --wfail SmallMachinePairCensus                       # about three minutes, Mac Studio
+python3 -B claude/review/checks/ghost-colours/pair_cycles.py 18
+python3 -B claude/review/checks/ghost-colours/price_sharpness.py 16
+```
