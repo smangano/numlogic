@@ -64,16 +64,18 @@ is the empty word. The cycle uses only the entries (S,b), (S,c), (P,c).
 
 ## 2. What G does alone
 
-[computed] `python3 pure_g.py 18`, every word of width 1 to 18: the orbit
-under $G$ alone (no erasing) becomes periodic with period 1, 2 or 4. The
-periodic words are exactly the concatenations of 0 and four five-cell words
+[Lean] The [proof for arbitrary widths](14247-oscillator.md) now gives a
+deadline of $20n+1$ ticks for an $n$-bit input. Zero stays fixed and every
+positive input to $G$ alone has eventual least period four. The periodic
+words are exactly the concatenations of 0 and the four five-cell words
 
 $$11110\to10100\to11100\to10111\to11110\qquad(\text{cb}\to\text{bba}\to\text{caa}\to\text{bc}).$$
 
-The transient is at most the width and the top rises by at most 13 cells.
-[paper] One direction is immediate: each of the five words is mapped to the
-next with the transducer entering and leaving in S. The other direction, and
-the bound on the transient, are computed only.
+[computed] The original test `python3 pure_g.py 18` covered widths 1–18.
+The reported maximum rise of 13 cells concerns only that range.
+[Lean] The earlier statement that the transient never exceeds the width was
+incorrect. The [four-bit input 9](14247-oscillator.md#a-four-bit-example)
+takes five ticks. The separate question for the deleting machine $F$ is open.
 
 So an orbit of the machine looks like a row of five-cell oscillators of
 period 4, eaten from the low end. Erasing a cell sends a disturbance (a head
