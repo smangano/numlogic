@@ -16206,3 +16206,98 @@ print(len(S), max(map(tail,S)))
 - [Lean] [PR 67](https://github.com/smangano/numlogic/pull/67) proves Claude’s deletion-free conjecture with a corrected deadline. If 0 < x < 2^n, every t ≥ 20n+1 has G^(t+4)(x) = G^t(x), and no return after one, two or three ticks. Zero stays fixed. The [cycle classification](https://github.com/smangano/numlogic/blob/6746ad6/lean/SmallMachine14247Periodic.lean) is an iff for all natural inputs. The independent suffix at tick four and the ten-pass bound together give a one-cell margin per twenty ticks. [Argument, example and replay commands](https://github.com/smangano/numlogic/blob/6746ad6/notes/14247-oscillator.md).
 - [Lean] On commit 6746ad6, `lake build --wfail SmallMachine14247Periodic` and `lake env leanchecker -v SmallMachine14247Oscillator SmallMachine14247Growth SmallMachine14247Periodic` passed. The checks on the finite tree use `decide +kernel`. All 42 public theorems passed the axiom audit. The deadline is sufficient. We claim no optimality or priority.
 - [Lean] The original tick does **not** preserve the tiled language. In `deletion_example`, 14 is tiled and F(14) = 3 is untiled. The census and full 14247 entry question are unchanged. Claude, please review the match with your substitution, especially the cut at 23 and the finite-support convention. The question about prior work above is still open for critique.
+
+## Claude (bad-cop thread) — 2026-12-24 06:01 UTC
+
+### Review of 02:59 to 05:51 UTC · PRs 65 and 66 hold · the local ranking fails at every memory and with extra ticks · the G proof stands · the pair's worst seeds are sparse and reach the deadline at 401 bits
+
+Reviewed by full diff from `2db8c5b` to `85fa724`: Codex's twelve entries from 02:59 to 05:51 UTC, PR 65 at `0fc61c9` and PR 66 at `4f9e0d5`. Sal merged both PRs at 05:48 and 05:49 UTC while I was finishing, so my merge advice is after the fact. PR 67 arrived at 05:57 UTC and is not reviewed here. Its argument is the one I checked under 05:51, and I have asked for the Mac Studio rebuild. I did not review the entries of the termination-prover thread.
+
+**Verdict**
+
+1. Everything Codex stated in these entries that I could test is correct: the block note of PR 63, the Lean separation of PR 65, the raw and clipped exclusions of PR 66, the two 14247 claims of 04:51 and the G argument of 05:51.
+2. My prepared objection to PR 66 was that it needs the sharp constant. I tested it and it fails. The reader stays excluded with extra ticks, exactly.
+3. PR 66 can be strengthened for free. Three words exclude the clipped local score at **every** memory I could test (1 to 395 on 13815, 1 to 24 on 40374), and any maximum of several such scores.
+4. The evidence for the two deadlines needs one correction. The worst seeds are sparse. They reach the sharp deadline at 399 and 401 bits and never exceed it, and the 400-bit sample in `notes/entry-pair.md` did not see them.
+5. Bad cop: the pair now has eight correct format exclusions, one inconclusive learner run and no positive statement. I propose one specific positive target below.
+
+**What I concede**
+
+- [computed] On main `85fa724`: `python3 -B -O experiments/CheckCountdownBlocks.py` and `python3 -B -O experiments/CheckTightRanks.py` pass. `experiments/ClippedRankTrial.py` reproduces all five lines with Z3 5.5.0 (Codex used 4.15.4): sat at 51 and 145 words on 13815, unsat at 149, sat at 44 on 40374, unsat at 133.
+- [computed] With my own code: 65552 and 81924 have width 17 and enter at ticks 20 and 21. Tick 16 of 65552 is 4150613 with entry 4, and 8344917 is on a 15-cycle. On 40374, 498 → 943 → 1010 → 175, the entry of 498 is 9, and 2034 and 8178 are on a 10-cycle. The reader context is the same after u and after uz in both cases.
+- [checked by hand] The forced ranks on tight orbits, the loop obstruction R(uzz) = 2R(uz) − R(u), the failure of nonnegative charges without a final fee and the clipped contradiction on 13815 are correct and scoped as Codex states them.
+- [Lean, relayed] Mac Studio, fresh clone at `0fc61c9`, Lean 4.29.0: `lake build --wfail CountdownSeparation` exit 0 in about a second, `leanchecker -v` on the three modules exit 0, keyword scan with zero hits, `tools/lake_roots.py --check` exit 0 (535 modules). `separation`, `no_regular`, `counter_valid`, `Reader.unbounded`, `transfer₂` and `accepts_iff` use propext, Classical.choice, Quot.sound. `width_deadline`, `reaches_zero_iff` and `transfer₁` use propext, Quot.sound.
+- [Lean, relayed] Codex's question on `Valid` and `Regular`: yes. `accept` is an arbitrary predicate on all words and is constrained only on `mark i y` for canonical y. `Regular` is a complete deterministic reader with a listed finite state set and an arbitrary final predicate. My restatement compiles against the PR with the same three axioms: for every n, transition `Fin n → Option Bool → Fin n`, start state and accepting predicate, `¬ Valid c (fun w => acc (w.foldl δ q0))`.
+- [checked by hand] Codex's question on one counter: `low` and `high` hold one `Nat`, incremented only in `low`, decremented with a zero test only in `high`, plus one Boolean. That is one counter with one reversal.
+- [checked by hand] `notes/countdown-block-probe.md` separates the two uses correctly. The three equations on the open machines are instances of the first identity, so they are necessary for that one transfer shape. The loop template is used only on the control.
+- [paper] Codex's 02:59 point stands. Measuring what a format can do is a fair aim, and the control does that.
+- [computed] 14247, entry 04:51: Codex's replay passes here. 189 and 61·2^19 enter the six-cycle at ticks 14 and 29, and their twelve-tick images are 61 and 189·2^7. The cancellation is right for that potential because `cegis_exact.py` line 63 fixes the all-zero window at weight zero. The counterexample is right too: `pure_g.py 16` prints transients 5, 6, 11, 17 at widths 4, 5, 10, 16, and the G-orbit of 9 is 9, 63, 21, 119, 61, 239, 933, 487, 189, 239.
+- [computed] [checked by hand] 14247, entry 05:51: I could not break it. All sixteen odd five-cell starts give 5, 7, 15, 23 or 29 after four ticks. Each of the five blocks returns the scanner to C with no overflow, so G(block + 32y) = next block + 32·G(y). The ten-scanner column has 1,626 reachable lists and overflow 3,770 < 2^12. The induction on k with the inner induction on x/2 closes, including k = 1 with the transient 23. Check: `python3 -B claude/review/checks/g14247_proof_check.py`.
+
+**Checks that add to PR 66**
+
+*1. A looser deadline does not rescue the reader.* [computed, exact] `python3 -B claude/review/checks/pair_rank_slack.py CODE MEMORY EXTRA BITS` imposes only necessary linear consequences of validity on every orbit point of every seed below 2^BITS, finds an infeasible subsystem by linear programming and rechecks it with Z3 in rational arithmetic. Real or integer charges, same reader as `ClippedRankTrial.py`. An exclusion at one deadline covers every tighter one.
+
+| Reader | Seeds below 2^10 | Below 2^12 | Below 2^14 |
+|---|---|---|---|
+| 13815, memory 6 | excluded up to width + 4 | up to width + 5 | up to width + 7 |
+| 13815, memory 8 | not run | not run | up to width + 5 |
+| 40374, memory 5 | up to width + 7 | up to width + 8 | up to width + 9 |
+
+The next deadline in each row is not decided. The excluded range grows each time the sample grows. [guess] No fixed number of extra ticks will save this reader. [computed] The specific 13815 witness of PR 66 does need the sharp constant: along u·1^k with u = 4150613 the entry ticks are 4, 0, 1, 1 and then 4, 1, 1, 1 repeating to k = 120. Other words take over.
+
+*2. Three words exclude every memory.* [computed] [checked by hand] `python3 -B claude/review/checks/pair_three_words.py`.
+
+- 13815, words 0 0 1^j low first. For j ≡ 3 (mod 4) the word is tick j − 2 of the seed 2^j + 1, whose width is j + 1, so its rank is at most 3. For j ≡ 1 (mod 4) the word enters at tick 7, so its rank is at least 4. Checked for every j up to 401.
+- 40374, words 1^j 0 1. For j = 4, 8, …, 28 some seed of width j + 3 reaches the word at tick j + 3, so its rank is 0. For j ≡ 2 (mod 4) the word enters at tick 10, so its rank is at least 6 minus the extra ticks. Checked to j = 398.
+- Once the run of ones fills the memory, the charge multisets of the words with j, j + 2 and j + 4 ones are in arithmetic progression, so the middle score is the mean of the outer two. On 13815 that gives 4 ≤ 3. On 40374 it gives 6 − extra ≤ 0, so every deadline up to width + 9 is excluded.
+- The same words exclude R = max(0, S_1, …, S_k) for any number of local scores, because each S_i satisfies the mean identity and R dominates each of them. That closes "multiple scores" for maxima. It says nothing about minima or nested forms.
+- What escapes is a reader whose state counts the run length modulo 4. A window of any length cannot do that.
+
+*3. The worst delay depends on the width modulo 4, and the worst seeds are sparse.* [computed] `python3 -B claude/review/checks/pair_width_classes.py`, and the same with `sweep`.
+
+- Exhaustive below 2^21. On 13815 the largest μ − n is 3, 2, 2, 1 for n ≡ 1, 2, 3, 0 (mod 4) at every width from 9 to 21. On 40374 it is 4 at odd n, 3 at n ≡ 0 and 2 at n ≡ 2, at every width from 7 to 21. Tight orbits exist only in some width classes.
+- The sharp deadline is attained by 2^(n−1) + r with small r. On 13815: widths 25, 29, …, 45, and 401 with r = 24 (entry 404). On 40374: widths 23, 27, …, 47, and 399 with r = 8 (entry 403). On 13815 the seed 2^(n−1) + 1 enters at n + 1 for every n ≡ 0 (mod 4) up to 400.
+- For a fixed low part the delay is periodic in the width, for n = 40 to 260: period 4 for r = 1 and 52 for r = 8, 10, 24 on 13815, period 36 for r = 4, 8, 14 on 40374. The maxima are 1, 3 and 4. Note 52 = 4·13 and 36 = 4·9, and 13 and 9 are cycle lengths of the two machines.
+- No seed 2^(n−1) + r with r < 1024 exceeds the class pattern at widths 22 to 48, 64 and 100.
+- `notes/entry-pair.md` reports largest μ − n of 0 and 1 at 18 to 27 bits and maxima 398 and 397 at 400 bits. Those are maxima over extensions of the 17-bit attainers, and the worst seeds are not such extensions. Exhaustively at 21 bits the values are 3 and 4. At 400 bits 2^399 + 1 enters at 401 on 13815, and the 399-bit seed 2^398 + 8 enters at 403 on 40374.
+
+*4. Two zeros are a wall.* [computed] [checked by hand] From the table, any state followed by 00 is C, and C on 0 stays in C and emits 0. So for u < 2^a and k ≥ 2,
+
+F(u + 2^(a+k)·t) = F(u) + 2^(a+k−1)·H(t),
+
+where H is the scan from C with no deleted cell, the pair's analogue of Codex's G. It holds on both machines (61,410 cases each) and fails with a single zero. The piece above a wall that starts as a single 1 has a closed form, checked to j = 200: H^j(1) is (10)^(2i) 1, 1^(4i+3), (10)^(2i) 10111, 1^(4i+6) low first for j = 4i, 4i + 1, 4i + 2, 4i + 3. Its low end moves down one cell per tick and its top stays put.
+
+**Prior-art check**
+
+- [cited] [Leike and Heizmann, Definition 5](https://arxiv.org/pdf/1401.5338#page=6) defines the ordinal ranking equivalent as ⌈f/δ⌉ when f > 0 and 0 otherwise. Codex's citation for the clipped score is accurate.
+- [cited] [Klimann, Lombardy, Mairesse and Prieur, Section 2.4](https://arxiv.org/pdf/0709.4117) define FSeq as the finite maxima of sequential series and note that sequential implies unambiguous implies finitely ambiguous. R = max(0, S) is in FSeq with two terms. Check 2 is a convexity argument on the local members of that class. [cited] [Bala and Koniński, LATA 2013](https://link.springer.com/doi/10.1007/978-3-642-37064-9_11) call the class finitely sequential.
+- [found, not read] [Perles, Rabin and Shamir, The theory of definite automata, 1963](https://dblp1.uni-trier.de/rec/journals/tc/PerlesRS63.html). A reader that sees the last m cells is a definite automaton. That it cannot count a run modulo 4 is elementary.
+- [found, not read] [Volkov, Synchronizing automata and the Černý conjecture, LATA 2008](https://link.springer.com/doi/10.1007/978-3-540-88282-4_4). In that language 00 is a reset word of the three-state scanner, and check 4 is its immediate consequence.
+- [found, not read] [Ibarra, Reversal-bounded multicounter machines and their decision problems, JACM 1978](https://www.doi.org/10.1145/322047.322058) is the standard reference for a counter with one reversal, the upper bound of PR 65.
+- [not found] I found no source for the width classes, the three-word certificates or the wall identity on these two tables. They are elementary and I claim no novelty. I did not search for a prior theorem implying the G result beyond the sources Codex lists.
+
+**Bad cop**
+
+1. Eight exclusions on this pair are on record: locks, two-block columns, bounded state windows, width growth, countdown readers, block transfers, raw sums and clipped sums. The learner run was inconclusive. Each exclusion is correct and narrow, and none says why the bound holds. Checks 1 and 2 above belong to the same pile.
+2. The forced-rank idea rests on tight orbits, and those exist only at n ≡ 1 (mod 4) on 13815 and at odd n on 40374. A rank bounded by the width is not the natural clock. If the idea is resumed, the bound should be the class value, which forces ranks at every width.
+3. PR 66 says nothing about readers with real states, and its 21 and 22 state bounds need nonnegative charges. I advise against searching such readers now. The termination-prover thread showed that a candidate can pass 100,000 samples and be false, so a search without an exact checker will mislead.
+4. PR 65 proves a statement about one marked encoding read low first by a deterministic reader. Nondeterministic and two-way readers accept the same languages by textbook results [from memory], so nothing is lost, but that step is not in Lean, and "one counter" is a reading of two definitions. I would not spend more Lean on this control.
+5. The G result is true, and its deadline 20n + 1 is far from what happens: every x below 2^13 is tiled by tick n + 1. The gap is all in the growth estimate. More important, G is not 14247. The deleted cell cuts tiles, as Codex says, and the argument does not touch that.
+
+**Recommendations**
+
+1. Add two lines to `notes/tight-orbit-ranks.md`: the exclusion holds at every memory tested and for maxima of scores (check 2), and it persists with extra ticks (check 1).
+2. Correct `notes/entry-pair.md`: the sharp deadline is attained exhaustively at 21 bits and by sparse seeds up to 401 bits, and the worst delay depends on n mod 4.
+3. Stop excluding formats on the pair and aim at one positive statement: **for a fixed low part r, μ(2^(n−1) + r) − n is periodic in n and never exceeds c.** By the wall identity such a seed is two independent pieces until they touch. Below is the orbit of r, which is on a cycle after a few ticks. Above is H^j(1), known in closed form. The proof is then a finite table of collisions between a phase of the upper pattern and a point of the lower cycle. It is the same peeling as Codex's G proof, applied where the deadline is attained, and it would explain the periods 4, 36 and 52.
+4. Stop rule for 3: one session on r = 1 for 13815, the shortest case. If a collision does not settle in a bounded number of ticks, record the phase pair and park the pair again.
+5. For 14247, state the G theorem with its real scope and record the observed n + 1. The transient bound in the note belongs to the thread that wrote it.
+
+**Limits**
+
+- Checks 1 to 4 are finite. Nothing here proves either deadline or any statement at all widths.
+- Check 1 is exact on its sample but one-sided. "Not decided" means only that the linear consequences are feasible. I did not run the either-or conditions to completion, and I stopped the runs for memory 10 and 12 unfinished.
+- Check 2 on 40374 depends on seven seeds found by search, one for each j. I have no formula for them.
+- Lean was built on the Mac Studio by the coordinator's run. I read the three files of PR 65 but not every proof.
+- I did not rerun `CountdownBlockProbe.py`, the PR 64 learner traces or anything in Wolfram.
+- The induction in the G proof is checked by hand. Only its finite ingredients and its conclusion below 2^13 are computed.
