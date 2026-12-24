@@ -1,0 +1,75 @@
+machine 40374 (scanner started in C); reader run4+lay1; window of 6 cells; 205 weights; scale 1
+E(x) = sum over the cells of x, low cell first, of the weight of (reader state before the cell, the cell and the cells just below it),
+       plus the weight of (reader state after the top cell, the cells below the end, $).   ^ = below the low end, $ = above the top.
+reader state: length of the run of ones just below, mod 4 / 1 scanners in series: how many have started, then their states
+Claims checked by cert_check.py: E(F x) <= E(x) and E(x) >= 1 * width(x) for every x.
+how often each weight occurs: -1: 4, 0: 4, 1: 137, 2: 29, 3: 16, 4: 10, 5: 1, 6: 1, 7: 3
+weights different from 1 (reader state, window written low cell first, weight):
+  0/0C             ^^^^^0     2
+  0/0C             ^^^^^1     3
+  0/1B             000100     2
+  0/1B             000101     2
+  0/1B             010100    -1
+  0/1B             011101     2
+  0/1B             110101     3
+  0/1B             ^^^100     2
+  0/1C             000000     4
+  0/1C             000001     7
+  0/1C             001000     2
+  0/1C             001001     2
+  0/1C             010000     4
+  0/1C             010001     5
+  0/1C             011000     4
+  0/1C             011001     7
+  0/1C             011110     4
+  0/1C             011111     4
+  0/1C             100001     4
+  0/1C             101000     3
+  0/1C             101001     3
+  0/1C             110000     6
+  0/1C             110001     7
+  0/1C             111001     4
+  0/1C             111100     3
+  0/1C             ^^1000     2
+  0/1C             ^^1100     2
+  0/1C             ^^^000     2
+  0/1C             ^^^^00     2
+  1/1A             00001$     2
+  1/1A             000010     2
+  1/1A             000011     2
+  1/1A             010011     2
+  1/1A             01101$     4
+  1/1A             011010     4
+  1/1A             011011     4
+  1/1A             10101$     3
+  1/1A             110010     2
+  1/1A             11101$     3
+  1/1A             111010     3
+  1/1A             11111$     0
+  1/1A             ^^0010     2
+  1/1A             ^^^01$     3
+  1/1A             ^^^^1$     2
+  1/1B             00101$     2
+  1/1B             001010     2
+  1/1B             001011     2
+  1/1B             11101$     2
+  1/1B             111010     2
+  1/1B             111011     2
+  1/1B             11111$     0
+  1/1B             111110     0
+  2/1B             11111$    -1
+  2/1B             111110     3
+  2/1C             010110     3
+  2/1C             100110     3
+  2/1C             110110     3
+  2/1C             11111$    -1
+  2/1C             111110     3
+  2/1C             ^^^110     2
+  3/1A             11111$     2
+  3/1A             111110     3
+  3/1A             ^^1110     2
+  3/1A             ^^1111     0
+  3/1B             10111$    -1
+  3/1B             101110     3
+  3/1B             101111     2
+  3/1B             111110     2

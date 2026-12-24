@@ -1,0 +1,156 @@
+== 1. controls: the exact test finds counts for three machines that already have proofs, and none without a reader
+start 23649 window 1 language all below [-] above [-]: infeasible (0.0s)
+start 23649 window 1 language all below [lay1] above [-]: FEASIBLE H=0.000 (0.0s)
+start 14252 window 2 language all below [-] above [-]: infeasible (0.0s)
+start 14252 window 2 language all below [lay1] above [-]: FEASIBLE H=0.000 (0.0s)
+start 14252 window 2 language all below [-] above [ones2]: FEASIBLE H=0.000 (0.0s)
+start 9450 window 2 language all below [-] above [-]: infeasible (0.0s)
+start 9450 window 2 language all below [ones2] above [-]: FEASIBLE H=0.000 (0.0s)
+start 9450 window 2 language all below [-] above [ones2]: FEASIBLE H=0.000 (0.0s)
+== 2. the pair on ALL tapes: where a count appears
+start C window 6 language all below [-] above [-]: infeasible (0.0s)
+start C window 6 language all below [lay1] above [-]: infeasible (0.0s)
+start C window 6 language all below [run4] above [-]: infeasible (0.0s)
+start C window 5 language all below [run4+lay1] above [-]: infeasible (0.0s)
+start C window 6 language all below [run4+lay1] above [-]: FEASIBLE H=0.000 (0.1s)
+start C window 5 language all below [clock4+lay1] above [-]: infeasible (0.1s)
+start C window 6 language all below [clock4+lay1] above [-]: FEASIBLE H=0.000 (0.5s)
+start C window 4 language all below [lay3] above [-]: infeasible (0.1s)
+start C window 5 language all below [lay3] above [-]: FEASIBLE H=0.000 (0.3s)
+start C window 4 language all below [clock4+lay2] above [-]: infeasible (0.2s)
+start C window 5 language all below [clock4+lay2] above [-]: FEASIBLE H=0.000 (0.9s)
+start C window 3 language all below [run4+lay3] above [-]: FEASIBLE H=0.000 (0.1s)
+start A window 6 language all below [-] above [-]: infeasible (0.0s)
+start A window 8 language all below [lay1] above [-]: infeasible (0.8s)
+start A window 7 language all below [clock4+lay1] above [-]: infeasible (2.9s)
+start A window 6 language all below [run4+lay2] above [-]: infeasible (0.5s)
+start A window 5 language all below [clock4+lay2] above [-]: infeasible (0.9s)
+start A window 6 language all below [clock4+lay2] above [-]: FEASIBLE H=0.000 (3.7s)
+start A window 6 language all below [lay3] above [-]: infeasible (1.2s)
+start A window 4 language all below [lay4] above [-]: infeasible (0.7s)
+start A window 5 language all below [lay4] above [-]: FEASIBLE H=0.000 (3.1s)
+start A window 3 language all below [lay4] above [-]: infeasible (0.2s)
+start A window 3 language all below [run4+lay3] above [-]: infeasible (0.1s)
+start A window 3 language all below [run4+lay4] above [-]: FEASIBLE H=0.000 (1.1s)
+start A window 5 language all below [clock4+run4+lay2] above [-]: FEASIBLE H=0.000 (2.9s)
+== 3. the committed certificates, checked by cert_check.py (integers only, shares no code with dlp.py)
+certificate cert_13815.json: machine 13815 (start A), language window 2, weight window 3, reader run4+lay4, 704 weights, scale 2
+A1 ok: every tape over o, 1 has all its windows in the list
+A2 ok: the coloured window language is closed under a tick (25 product states, 25 live)
+C0 ok: K is closed under a tick (1920 product states, 1920 live, 1207 accepting)
+C1 ok: E(F x) <= E(x) on K; the largest value of E(F x) - E(x) is 0
+C2 ok: E(x) >= 2 * width(x) on K; the least value of E(x) - 2 * width(x) is 0 (258 reader states)
+brute force ok: 65536 tapes of K up to width 16; largest E(F x) - E(x) = 0, least E(x) - 2 * width = 0; graph weights equal the direct values
+machine ok: the scanner started in A is machine 13815 on every input below 2^13
+seeds ok: for every seed below 2^12, no seed zero is left after width-many ticks, the tape is then in K, and every later tape has width at most E/2 of that tape until the orbit repeats (at most 18 more ticks)
+CERTIFICATE ACCEPTED
+certificate cert_40374.json: machine 40374 (start C), language window 2, weight window 6, reader run4+lay1, 205 weights, scale 1
+A1 ok: every tape over o, 1 has all its windows in the list
+A2 ok: the coloured window language is closed under a tick (25 product states, 25 live)
+C0 ok: K is closed under a tick (513 product states, 513 live, 271 accepting)
+C1 ok: E(F x) <= E(x) on K; the largest value of E(F x) - E(x) is 0
+C2 ok: E(x) >= 1 * width(x) on K; the least value of E(x) - 1 * width(x) is 0 (80 reader states)
+brute force ok: 65536 tapes of K up to width 16; largest E(F x) - E(x) = 0, least E(x) - 1 * width = 0; graph weights equal the direct values
+machine ok: the scanner started in C is machine 40374 on every input below 2^13
+seeds ok: for every seed below 2^12, no seed zero is left after width-many ticks, the tape is then in K, and every later tape has width at most E/1 of that tape until the orbit repeats (at most 14 more ticks)
+CERTIFICATE ACCEPTED
+== 4. the same certificates as priced automata, checked by claude/automata/check_wdfa.py (another thread's checker)
+cert_13815.json: priced automaton with 258 states, prices from 2 to 24, end charges from 0 to 19; written to /tmp/tmp.NklfXVSuOp/w13815.json
+check_wdfa.py: VALID {'nodes': 2753, 'live': 2062, 'edges': 5318, 'max_change': 0, 'max_price': 24, 'bound': 'width(F^t x) <= max(P(x), P(F x), ...)'}
+wdfa_13815.json is this automaton
+cert_40374.json: priced automaton with 80 states, prices from 1 to 7, end charges from 0 to 5; written to /tmp/tmp.NklfXVSuOp/w40374.json
+check_wdfa.py: VALID {'nodes': 588, 'live': 450, 'edges': 1224, 'max_change': 0, 'max_price': 7, 'bound': 'width(F^t x) <= max(P(x), P(F x), ...)'}
+wdfa_40374.json is this automaton
+== 5. the same pipeline from scratch: LP, rounding to integers, checker
+start A window 3 language all reader [run4+lay4]: 704 weights, common denominator 2, rounding error 0.00e+00, weights from -8 to 16, 489 equal to the scale; written to /tmp/tmp.NklfXVSuOp/a.json
+CERTIFICATE ACCEPTED
+start C window 6 language all reader [run4+lay1]: 205 weights, common denominator 1, rounding error 0.00e+00, weights from -1 to 7, 137 equal to the scale; written to /tmp/tmp.NklfXVSuOp/c.json
+CERTIFICATE ACCEPTED
+regenerated 13815 certificate is identical to the committed file
+regenerated 40374 certificate is identical to the committed file
+start A window 6 language all reader [clock4+lay2]: 1155 weights, common denominator 9, rounding error 2.31e-14, weights from -55 to 106, 799 equal to the scale; written to /tmp/tmp.NklfXVSuOp/a2.json
+CERTIFICATE ACCEPTED
+start C window 6 language all reader [clock4+lay1]: 526 weights, common denominator 5, rounding error 7.28e-14, weights from -35 to 80, 334 equal to the scale; written to /tmp/tmp.NklfXVSuOp/c2.json
+CERTIFICATE ACCEPTED
+== 6. long real orbits from the seed on (seeds up to 200 cells, and the two seeds that broke the return law)
+cert_13815.json on hA80.txt: 1 seeds, 38 tapes from the seed on; E never rises (it drops on 18 ticks) and is never below 2 * width; widest tape 92
+cert_13815.json on sparse.txt: 497 seeds, 20144 tapes from the seed on; E never rises (it drops on 10559 ticks) and is never below 2 * width; widest tape 212
+cert_13815.json on fam.txt: 498 seeds, 11631 tapes from the seed on; E never rises (it drops on 2535 ticks) and is never below 2 * width; widest tape 96
+cert_40374.json on hC80.txt: 1 seeds, 25 tapes from the seed on; E never rises (it drops on 9 ticks) and is never below 1 * width; widest tape 86
+cert_40374.json on sparse.txt: 497 seeds, 16991 tapes from the seed on; E never rises (it drops on 9887 ticks) and is never below 1 * width; widest tape 207
+cert_40374.json on fam.txt: 498 seeds, 8888 tapes from the seed on; E never rises (it drops on 2369 ticks) and is never below 1 * width; widest tape 94
+== (note added by hand: the first invocation, an earlier version of the script without a header line, was stopped here in section 7, because cert_mutate.py did not end on a language of all tapes; sections 7 to 10 below are later invocations)
+== run_cert.sh, sections 7, started 2026-12-24 06:25 UTC
+== 7. damaged certificates: verdicts of cert_check.py (a weight with slack can move by one and stay valid)
+cert_40374.json: one weight + 1: 11 x C1, 7 x a cycle of legal cells changes the count in the wrong direction without bound, 12 x accepted
+cert_40374.json: one weight - 1: 12 x C1, 16 x a cycle of legal cells changes the count in the wrong direction without bound, 2 x accepted
+cert_40374.json: the language is all tapes, so the window mutations do not apply
+cert_13815.json: one weight + 1: 7 x C1, 18 x a cycle of legal cells changes the count in the wrong direction without bound, 5 x accepted
+cert_13815.json: one weight - 1: 7 x C1, 18 x a cycle of legal cells changes the count in the wrong direction without bound, 5 x accepted
+cert_13815.json: the language is all tapes, so the window mutations do not apply
+cert_40374_K4.json: one weight + 1: 6 x C1, 6 x a cycle of legal cells changes the count in the wrong direction without bound, 8 x accepted
+cert_40374_K4.json: one weight - 1: 4 x C1, 15 x a cycle of legal cells changes the count in the wrong direction without bound, 1 x accepted
+cert_40374_K4.json: one window removed: 11 x A1, 9 x A2
+cert_40374_K4.json: one processed window added: 9 x A2, 11 x accepted
+cert_13815_K4.json: one weight + 1: 10 x C1, 5 x a cycle of legal cells changes the count in the wrong direction without bound, 5 x accepted
+cert_13815_K4.json: one weight - 1: 4 x C1, 11 x a cycle of legal cells changes the count in the wrong direction without bound, 5 x accepted
+cert_13815_K4.json: one window removed: 8 x A1, 12 x A2
+cert_13815_K4.json: one processed window added: 9 x A2, 11 x accepted
+== run_cert.sh, sections 8 9, started 2026-12-24 06:24 UTC
+== 8. the route through the invariant: on K4 (tapes without seed zeros whose 4-cell windows occur in reachable tapes) smaller counts exist
+start A window 6 language k4 below [clock4+lay1] above [-]: infeasible (0.2s)
+start A window 4 language k4 below [clock4+lay2] above [-]: infeasible (0.1s)
+start A window 5 language k4 below [clock4+lay2] above [-]: FEASIBLE H=0.000 (0.3s)
+start A window 4 language k4 below [clock4+lay3] above [-]: FEASIBLE H=0.000 (0.7s)
+start C window 5 language k4 below [clock4+lay1] above [-]: infeasible (0.0s)
+start C window 6 language k4 below [clock4+lay1] above [-]: FEASIBLE H=0.000 (0.1s)
+start C window 4 language k4 below [clock4+lay2] above [-]: FEASIBLE H=0.000 (0.1s)
+start C window 4 language k4 below [run4+lay2] above [-]: FEASIBLE H=0.000 (0.0s)
+start C window 5 language k4 below [lay3] above [-]: FEASIBLE H=0.000 (0.1s)
+certificate cert_13815_K4.json: machine 13815 (start A), language window 4, weight window 5, reader clock4+lay2, 464 weights, scale 1
+A1 ok: every tape over o, 1 has all its windows in the list
+A2 ok: the coloured window language is closed under a tick (146 product states, 146 live)
+C0 ok: K is closed under a tick (880 product states, 880 live, 335 accepting)
+C1 ok: E(F x) <= E(x) on K; the largest value of E(F x) - E(x) is 0
+C2 ok: E(x) >= 1 * width(x) on K; the least value of E(x) - 1 * width(x) is 0 (215 reader states)
+brute force ok: 26679 tapes of K up to width 20; largest E(F x) - E(x) = 0, least E(x) - 1 * width = 0; graph weights equal the direct values
+machine ok: the scanner started in A is machine 13815 on every input below 2^13
+seeds ok: for every seed below 2^12, no seed zero is left after width-many ticks, the tape is then in K, and every later tape has width at most E/1 of that tape until the orbit repeats (at most 18 more ticks)
+CERTIFICATE ACCEPTED
+certificate cert_40374_K4.json: machine 40374 (start C), language window 4, weight window 6, reader clock4+lay1, 284 weights, scale 1
+A1 ok: every tape over o, 1 has all its windows in the list
+A2 ok: the coloured window language is closed under a tick (133 product states, 133 live)
+C0 ok: K is closed under a tick (582 product states, 582 live, 225 accepting)
+C1 ok: E(F x) <= E(x) on K; the largest value of E(F x) - E(x) is 0
+C2 ok: E(x) >= 1 * width(x) on K; the least value of E(x) - 1 * width(x) is 0 (137 reader states)
+brute force ok: 16493 tapes of K up to width 20; largest E(F x) - E(x) = 0, least E(x) - 1 * width = 0; graph weights equal the direct values
+machine ok: the scanner started in C is machine 40374 on every input below 2^13
+seeds ok: for every seed below 2^12, no seed zero is left after width-many ticks, the tape is then in K, and every later tape has width at most E/1 of that tape until the orbit repeats (at most 14 more ticks)
+CERTIFICATE ACCEPTED
+cert_13815_K4.json on sparse.txt: 497 seeds, 7452 tapes after width-many ticks, all in K; E never rises (it drops on 0 ticks) and is never below 1 * width; widest tape 212
+cert_40374_K4.json on sparse.txt: 497 seeds, 4968 tapes after width-many ticks, all in K; E never rises (it drops on 0 ticks) and is never below 1 * width; widest tape 206
+== 9. Gray-code readers on the pair (running parity of the ones below or above a cell), alone and with scanner copies
+start A window 6 language all below [ones2] above [-]: infeasible (0.1s)
+start A window 6 language all below [-] above [ones2]: infeasible (0.1s)
+start A window 5 language all below [ones2+lay1] above [-]: infeasible (0.1s)
+start A window 5 language all below [lay1] above [ones2]: infeasible (0.1s)
+start A window 5 language k4 below [ones2] above [-]: infeasible (0.0s)
+start A window 5 language k4 below [-] above [ones2]: infeasible (0.0s)
+start C window 6 language all below [ones2] above [-]: infeasible (0.1s)
+start C window 6 language all below [-] above [ones2]: infeasible (0.1s)
+start C window 5 language all below [ones2+lay1] above [-]: infeasible (0.1s)
+start C window 5 language all below [lay1] above [ones2]: infeasible (0.1s)
+start C window 5 language k4 below [ones2] above [-]: infeasible (0.0s)
+start C window 5 language k4 below [-] above [ones2]: infeasible (0.0s)
+-- parity in place of the run counter, at the sizes of section 2 (compare the run4 and clock4 lines there)
+start C window 6 language all below [ones2+lay1] above [-]: infeasible (0.3s)
+start C window 6 language all below [lay1] above [ones2]: infeasible (0.3s)
+start C window 6 language all below [ones4+lay1] above [-]: infeasible (3.1s)
+start C window 3 language all below [ones2+lay3] above [-]: infeasible (0.3s)
+start A window 6 language all below [ones2+lay2] above [-]: infeasible (1.2s)
+start A window 3 language all below [ones2+lay4] above [-]: infeasible (2.6s)
+start A window 5 language all below [ones2+lay4] above [-]: FEASIBLE H=0.000 (69.2s)
+== run_cert.sh, sections 10, started 2026-12-24 06:27 UTC
+== 10. brute force on the two priced automata from the JSON files alone (numpy, no product graph): every x below 2^28
+wdfa_40374.json: machine 40374, 80 states: P(F(x)) <= P(x) for every x below 2^28 (268435456 inputs; largest P(F(x)) - P(x) is 0; it is negative on 259327413 inputs); table confirmed on 24096 inputs
+wdfa_13815.json: machine 13815, 258 states: P(F(x)) <= P(x) for every x below 2^28 (268435456 inputs; largest P(F(x)) - P(x) is 0; it is negative on 266588731 inputs); table confirmed on 24096 inputs

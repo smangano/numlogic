@@ -1,0 +1,3 @@
+start A N=8 n=7 E=8 k=3 low-first: vars 6742 clauses 107198 nodes 467 build 0.0s solve 8.3s -> UNSAT
+start A N=8 n=8 E=8 k=3 low-first: vars 7264 clauses 131204 nodes 467 build 0.0s solve 34.2s -> UNSAT
+start A N=8 n=9 E=8 k=3 low-first: vars 7792 clauses 157606 nodes 467 build 0.0s solve 98.2s -> UNSAT

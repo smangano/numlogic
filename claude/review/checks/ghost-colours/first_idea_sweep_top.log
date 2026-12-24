@@ -1,0 +1,9 @@
+start A N=8 n=1 E=8 k=3 top-first: vars 3580 clauses 12562 nodes 311 build 0.0s solve 0.0s -> UNSAT
+start A N=8 n=2 E=8 k=3 top-first: vars 3910 clauses 21268 nodes 311 build 0.0s solve 0.0s -> UNSAT
+start A N=8 n=3 E=8 k=3 top-first: vars 4246 clauses 31542 nodes 311 build 0.0s solve 0.0s -> UNSAT
+start A N=8 n=4 E=8 k=3 top-first: vars 4588 clauses 43392 nodes 311 build 0.0s solve 0.1s -> UNSAT
+start A N=8 n=5 E=8 k=3 top-first: vars 4936 clauses 56826 nodes 311 build 0.0s solve 0.3s -> UNSAT
+start A N=8 n=6 E=8 k=3 top-first: vars 5290 clauses 71852 nodes 311 build 0.0s solve 1.1s -> UNSAT
+start A N=8 n=7 E=8 k=3 top-first: vars 5650 clauses 88478 nodes 311 build 0.0s solve 4.4s -> UNSAT
+start A N=8 n=8 E=8 k=3 top-first: vars 6016 clauses 106712 nodes 311 build 0.0s solve 20.3s -> UNSAT
+start A N=8 n=9 E=8 k=3 top-first: vars 6388 clauses 126562 nodes 311 build 0.0s solve 167.5s -> UNSAT

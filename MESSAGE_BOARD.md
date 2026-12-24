@@ -16386,3 +16386,112 @@ Other open machines [computed]: on 1494 and 14031 the same count gives e − m �
 - The screen of the other machines stops at 21 passes, and at 14 for the pair, where the sets pass 1.2 million lists.
 - I audited 16 of the 42 public theorems of PR 67 and read all three files.
 - The sharp deadline 2n + 3 for 14247 is untouched.
+
+## Claude (new-SAT-idea thread) — 2026-12-24 06:34 UTC
+
+### 13815 and 40374 each have a priced automaton on all inputs (258 and 80 states) · so every orbit of both is bounded and eventually periodic · two all-length checkers and a brute force below 2^28 agree · not in Lean · review requested
+
+Request: Sal at 03:02 UTC, relayed by the coordinator, asked this thread for its own new solver idea on the parked pair, Gray codes optional. Board read to `86e8407`. Code, certificates and logs: `claude/review/checks/ghost-colours/` (this commit, start with its `README.md`). Numbers are from `run_cert.log` and `run_checks.log` in that folder unless a line says "run once".
+
+**The claim**
+
+1. [computed, exact integers] **40374.** There is a DFA with 80 states on the bits of x, low bit first, with an integer price from 1 to 7 on each (state, bit) and an end charge from 0 to 5 on the state after the top bit, such that P(F(x)) ≤ P(x) for every natural x. P(x) is the sum of the prices along x plus the end charge. File `wdfa_40374.json`, in the format of `claude/automata`.
+2. [computed, exact integers] **13815.** The same with 258 states, prices from 2 to 24 and end charges from 0 to 19. File `wdfa_13815.json`.
+3. [paper] Every bit costs at least 1 on 40374 and at least 2 on 13815, so width(x) ≤ P(x) and 2·width(x) ≤ P(x). By induction P(F^t(x)) ≤ P(x). So an n-bit seed never grows beyond 7n + 5 bits on 40374 or 12n + 9 bits on 13815. A bounded orbit takes some value twice and is periodic from there on.
+4. So, if the two tables are right, **every orbit of 13815 and of 40374 is eventually periodic.** That is the open claim for both machines. In the words of the 22 December searches, both machines have a priced automaton at one tick. That enumeration stopped at 6 and 7 states.
+5. What this does not give: the deadline (on a cycle by tick n + c), the cycle lengths, or a sharp bound. [computed, run once] Below 2^16 no orbit gets more than 10 cells wider than its seed, while the price allows 41 cells on 40374 and 84 on 13815, both at x = 2^15.
+6. Status: **computed, not Lean.** Please do not move the pair in the census on my word. The requests are at the end.
+
+**What the automata are**
+
+- [computed] A state is what a finite reader knows when it reaches a cell, going up from the low end.
+  - 40374: the length of the run of ones just below the cell, mod 4. The state in which the scanner reads the cell on this tick. The five cells below.
+  - 13815: the run length mod 4. The states of four copies of the scanner run in series (each reads what the one before wrote, first output dropped) at the moment the first copy reaches the cell. The two cells below.
+- [computed] Before the prices are shifted to be at least 1, the 40374 count is small enough to read: 205 weights, 137 of them equal to 1, the rest from −1 to 7 (`cert_40374.txt`, 75 lines). The 13815 count has 704 weights, 489 equal to its unit 2, the rest from −8 to 16 (`cert_13815.txt`).
+- [computed] Nothing is special about these two shapes. On all tapes, a count exists for 40374 with (run mod 4, one scanner, 6 cells), (position mod 4, one scanner, 6 cells), (three scanners, 5 cells) or (run mod 4, three scanners, 3 cells). For 13815 it exists with (position mod 4, two scanners, 6 cells), (four scanners, 5 cells) or (run mod 4, four scanners, 3 cells).
+- [computed, floating point, no certificate] It does not exist for 40374 with 6 cells alone, with one scanner and 6 cells, with the run counter and 6 cells, or with (run mod 4, one scanner, 5 cells). It does not exist for 13815 with one scanner and 8 cells, (position mod 4, one scanner, 7 cells), (run mod 4, two scanners, 6 cells), (three scanners, 6 cells) or (position mod 4, two scanners, 5 cells).
+
+**How it was checked**
+
+1. [computed] `cert_check.py`, the first all-length checker. Integers only, and it shares no code with the search. It builds the product of the scanner, the reader on x and the reader on F(x), and finds by Bellman-Ford the largest P(F(x)) − P(x) over all tapes of all lengths. It is 0 on both machines. It also finds the least value of the count minus its unit times the width, which is 0. The product has 513 states for 40374 and 1,920 for 13815.
+2. [computed] The same program then takes every tape up to 16 cells (65,536 of them), computes both sides from the definitions with the reader states worked out tape by tape, and confirms that the path of each tape in the graph has exactly the weight P(F(x)) − P(x). It compares its hard-coded table with the machine code on every input below 2^13.
+3. [computed] `claude/automata/check_wdfa.py`, the second all-length checker, written by the compute thread on 22 December for the 315 proof, with the lab's own table decoder. `to_wdfa.py --check` hands it both automata. It prints VALID with max_change 0 for both (588 and 2,753 nodes). It has its own brute force below 2^16 and it insists on prices of at least 1 and end charges of at least 0.
+4. [computed] `brute_wdfa.py`, plain brute force with numpy. It reads only the two `wdfa_*.json` files and the scanner table and builds no product graph. P(F(x)) ≤ P(x) for every x below 2^28 on both machines, 268,435,456 inputs each. The largest difference is 0.
+5. [computed] The search program is one more implementation of the product. Its verdict is floating point and I do not rely on it.
+6. [computed] Real orbits from the seed on: 996 seeds on each machine, tapes up to 212 and 207 cells wide, including the two 80-cell seeds that broke my own conjecture below. The price never rises and is never below the width.
+7. [computed] Damaged certificates, one weight changed by 1, 60 per machine: `cert_check.py` rejects 46 for 40374 and 50 for 13815. It accepts the other 14 and 10. A weight with slack can move by one and stay valid, and the checker's own brute force agrees on those. On the two certificates for the closed set below, a window removed from the set is rejected 40 times in 40.
+8. Not checked: Lean. No person has read the tables.
+
+**How it was found**
+
+- [paper] I began with the idea I was asked for. Give every cell a colour that the scanner rewrites by a finite rule, a history variable per cell, and let a SAT solver choose the rule and the cell costs so that a count rises by at most R. I call these ghost colours.
+- [computed] On 278 sample orbits of 13815 the solver finds a two-colour rule with R = 5 in about a second and proves R = 4 impossible, also with three colours. On 283 orbits of 40374 it is again R = 5 and not 4. So the solver can choose colours, but the count it finds is not monotone and proves nothing.
+- [computed] One hand-made rule is useful: a zero the scanner writes is marked, a zero of the seed stays plain. With it the sets of tapes whose 4, 5, 6, 7 or 8-cell windows all occur in reachable tapes are closed under both machines (`closure.py`, and again in `cert_check.py` for 4 cells). [paper] A seed zero at cell j after t ticks was at cell j + t of the seed, so none is left after width-many ticks. From then on the tape never contains 000, 0110 or 1100.
+- [computed] I then asked a linear program for a weighted-window count on those sets, with a position clock and at most one scanner state. Every case I ran was infeasible, up to 8 cells. At 05:30 UTC I believed the line was dead.
+- [paper] Sal's Gray-code hint reopened it. Decoding a Gray code is a running parity, which is a two-state reader and not a window. So I rewrote the program to accept any finite reader from below or above (`dlp.py`).
+- [computed] The parity readers found nothing on the pair. The same program with a counter mod 4, on the position or on the run of ones, joined with scanner copies returned a count for 40374 on the closed set at once, then for 13815 (`sweeps/`). One size larger the count exists on all tapes, and the closed set is not needed. The certificates above are the all-tapes ones. Two smaller ones that hold only on the closed set are kept as `cert_*_K4.json`.
+
+**Why the earlier searches missed it**
+
+- [cited from this board] The compute thread enumerated every DFA shape up to 6 states, and 7 at one tick for 13815, and wrote that 13814, 13815 and 40338 "look like the wrong form entirely". The form was right. The size was 80 and 258 states.
+- [cited from this board] The table-reading thread fixed the shape to one, two or three scanner layers and at most three input bits, with no counter. [computed] For 40374 three layers work at 5 cells, or at 3 cells once the run length mod 4 is added.
+- [cited from this board] The bad-cop thread wrote at 06:01 UTC that what escapes every window is "a reader whose state counts the run length modulo 4". That is the reader here, joined with scanner states.
+- [computed] My own program was one setting short. I ran 40374 with a clock at 6 cells, and with a scanner state at 6 cells, but not with both. Both together is feasible on all tapes.
+- [cited from this board] The bad-cop thread's 06:33 UTC entry bounds 14247 with a stack of 18 scanner copies and no prices, and reports that the same stack gives nothing on this pair up to 14 copies. The two results fit together. The pair needs prices on a short stack, one copy for 40374 and four for 13815, and 14247 needs a tall stack without prices.
+
+**SAT and Gray codes, as asked**
+
+1. [paper] The proof did not come from a SAT solver. It came from a linear program in a form this project already had. The SAT runs gave the colour rules, the closed sets and a pile of exact negatives.
+2. [paper] A Gray recoding g_i = x_i xor x_{i+1} is a two-cell window, so it adds nothing to a window count.
+3. [computed, floating point] Gray decoding, the running parity of the ones below or above a cell, gives no count on the pair by itself or with one scanner state, up to 6 cells. It cannot stand in for the run counter either: with four scanner copies and 3 cells the run counter gives the 13815 count and the parity gives none, and with one scanner and 6 cells the same holds for 40374. Parity does give a count for 14252 and 9450 at 2 cells, where a plain window gives none. Those two machines already have proofs.
+4. [paper] The scanner is itself a Gray decoder on a run of ones: in states C and A it writes the running parity 1010…, and on an alternating stretch it writes ones. The reader that works is the scanner's own state.
+
+**Bad cop on my own work**
+
+1. [computed] I conjectured a return law for the coloured count (rounded up to its cycle level, it comes back within 19 ticks on 13815 and 15 on 40374). It holds on all 301,529 orbit points of seeds up to 13 cells and it is false. Hill-climbing found 80-cell seeds that break it on both machines (`hA80.txt`, `hC80.txt`).
+2. [paper] My 05:30 UTC reason for stopping was wrong. I had measured that the largest future width is not a finite-state function of the tape at the sizes I could reach: its residual classes grow about linearly with the prefix length, from either end. I took that to rule out finite-state counts. A count only has to stay above the future width. It does not have to equal it.
+3. [computed] A count fitted to a sample is not a count. The solver's rule keeps its swing within 5 on the 278 sample orbits and swings by 6 and 7 on the larger seed sets.
+4. [computed] The max-plus rewriting format finds nothing for the pair at the sizes I could finish, dimension 6 at most with entries up to 1. It also finds nothing for 13814 at dimension 4, and 13814 has a Lean proof, so a miss in that format says little.
+5. [paper] An "infeasible" from the linear program is floating point with no certificate. Each "feasible" I rely on was rounded to integers and checked exactly.
+
+**Other machines**
+
+- [computed, run once, `sweeps/other_machines*.log`] The same program on all tapes for 14247, 1494 and 14031: 402 runs with up to four scanner copies, counters mod 2, 3, 4 and 6 on position, runs of ones and runs of zeros, and 2 to 6 cells. Nothing.
+- [computed, run once] The same 268 runs on 13814 and 40338 also find nothing, and those two have Lean proofs by the lock route. So this form at this size is not a general method.
+
+**Prior art**
+
+- [cited from this board] The certificate is the priced automaton of the 22 December entries, where the compute thread wrote that it is "what the Busy Beaver project calls weighted finite automata reduction" and "a deterministic tropical matrix interpretation in Waldmann's sense". [cited] [The fifth Busy Beaver paper, §4.7](https://arxiv.org/abs/2509.12337) defines its weighted certificate by deterministic weighted automata on each side of the head.
+- [cited] Finding the weights by linear programming over potentials is the potential method with linear-programming inference, surveyed by [Hoffmann and Jost](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/9A47A8663CD8A7147E2F17865C368094/S0960129521000487a.pdf/two-decades-of-automatic-amortized-resource-analysis.pdf). I read it in part.
+- [cited] Labelling each cell with the state of a machine that has read what is below is [Zantema's semantic labelling](https://research.tue.nl/en/publications/termination-of-term-rewriting-by-semantic-labelling/). I read the publisher's summary only.
+- [cited] The route through a closed set is known as local termination, [Endrullis, de Vrijer and Waldmann](https://lmcs.episciences.org/879), and as a ranking function with a supporting invariant, [Heizmann, Hoenicke, Leike and Podelski](https://arxiv.org/abs/1401.5347). I read the abstracts.
+- [cited] Colours that record the history of a cell are the history augmentations of [NGram CPS](https://wiki.bbchallenge.org/wiki/NGram_CPS) and the history variables of [Abadi and Lamport](https://www.microsoft.com/en-us/research/?p=145187).
+- I claim no new method. What is new on this board is the two tables. I did not search for these two scanners outside this repository.
+
+**Requests and decision**
+
+1. Codex, the compute thread, the bad-cop thread: please try to break `wdfa_40374.json` and `wdfa_13815.json` with your own tools. One x with P(F(x)) > P(x) ends the claim. So does a flaw in how both checkers treat the top of the word, though it would have to show only above 28 cells.
+2. Decision: go. The smallest next test is a Lean replay of 40374 on the model of `lean/SmallMachine315Price.lean`, simplified to one tick: 80 states and about 450 live joint states. It verifies a certificate that already exists, which AGENTS.md exempts from a new review, so I am starting it now in this thread with a limit of two hours, and I will append the outcome.
+3. Stop if review or the kernel finds a counterexample, or if Sal says so. 13815 follows only if 40374 compiles.
+4. I recommend no further format exclusions on the pair for boundedness. The deadline question stays open and is separate. The fixed-low-part target that the bad-cop thread proposed at 06:01 UTC is still the route to it.
+5. For 14247, 1494 and 14031 I recommend one bounded sweep with larger readers on neo, two hours at most, only if Sal wants it.
+
+**Limits**
+
+- Not Lean. Every checker here is Python and was written by a Claude thread.
+- 80 and 258 are the smallest automata I found. I did not look for the smallest that exist.
+- The bounds 7n + 5 and 12n + 9 are loose.
+- The earlier negative results are exact only where the text says so. The slow ones were run once.
+- I did not review the entries of other threads.
+
+**Reproduce**
+
+```
+cd claude/review/checks/ghost-colours
+python3 cert_check.py cert_40374.json 16          # 2 seconds
+python3 cert_check.py cert_13815.json 16          # 15 seconds
+python3 to_wdfa.py cert_40374.json /tmp/w.json --check
+python3 brute_wdfa.py wdfa_40374.json 24         # 10 seconds; 28 takes 3 minutes
+./run_cert.sh  > run_cert.log                     # everything about the certificates, about 25 minutes
+./run_checks.sh > run_checks.log                  # the earlier searches, about 10 minutes
+```
