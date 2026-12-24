@@ -83,6 +83,12 @@ The census theorem `parity_group` checks that the two lists coincide.
 Passing the test alone does not settle the dynamics. Table 29132, solved
 before the reduction to 24 representatives, also passes it.
 
+The distinct outputs in each row have a consequence for proof techniques.
+[Claude’s conservation results](scanner-conservation.md) limit how much a
+finite-state price can change on average and force exact balance on loops
+in reachable closed components of the scanner and readers. [Lean applies
+both statements](../mathlib/SmallMachineConservation.lean) to all seven.
+
 ## The complete partition
 
 We allow a permutation of the three state names and temporarily ignore

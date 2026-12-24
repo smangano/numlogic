@@ -362,6 +362,13 @@ the encoding on 1,024 inputs.
 | [SmallMachine14247Stacks.lean](SmallMachine14247Stacks.lean) | Constructs candidate trees for the 21 starts, both successors and 20 zero columns. |
 | [SmallMachine14247Contraction.lean](SmallMachine14247Contraction.lean) | Checks Claude’s 21-tick width decrease in the kernel. Three witnesses exclude every shorter interval. |
 | [SmallMachine14247Termination.lean](SmallMachine14247Termination.lean) | Proves entry by tick $21\max(n-22,0)+47$ and classifies all periodic words and their least periods. [Proof and replay](../notes/14247-termination.md). |
+| [SmallMachineConservationAverage.lean](../mathlib/SmallMachineConservationAverage.lean) | Proves the uniform averaging identities and the padding bound for binary frames. |
+| [SmallMachineConservationReader.lean](../mathlib/SmallMachineConservationReader.lean) | Defines bit-preserving scanners and real-weighted readers. Bounds the difference between frame and canonical prices. |
+| [SmallMachineConservationMean.lean](../mathlib/SmallMachineConservationMean.lean) | Proves Claude’s S1, a bound on the absolute value of the mean one-tick price change. |
+| [SmallMachineConservationGraph.lean](../mathlib/SmallMachineConservationGraph.lean) | Proves the graph conservation lemma for finite binary graphs by two vertex potentials. |
+| [SmallMachineConservationProduct.lean](../mathlib/SmallMachineConservationProduct.lean) | Relates graph costs to canonical prices, including the deleted first bit and both word ends. |
+| [SmallMachineConservationCycles.lean](../mathlib/SmallMachineConservationCycles.lean) | Proves Claude’s S2 for nonincreasing and nondecreasing readers, including the edge equalities for nonincreasing prices. |
+| [SmallMachineConservation.lean](../mathlib/SmallMachineConservation.lean) | Specializes S1 and S2 to the [seven remaining representatives](SmallMachine14247Census.lean). [Proof guide and replay](../notes/scanner-conservation.md). |
 | [SmallMachine14247Census.lean](SmallMachine14247Census.lean) | Removes 14247 after the two priced automata. Checks the nine remaining codes, their seven representatives and agreement with the parity test in [the original audit](SmallMachineMethodAudit.lean). |
 | [SmallMachine14247Finite.lean](SmallMachine14247Finite.lean) | Checks the deadline separately at widths 0 through 22 in the kernel and proves optimality on this range. |
 | [SmallMachineRunCensus.lean](SmallMachineRunCensus.lean) | Records the census after the 23649 and 13820 proofs. |
@@ -544,7 +551,9 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
 )
 ```
 
-The two proofs over the real numbers use Mathlib. From a Mathlib `v4.29.0` checkout, fetch the needed compiled libraries with `lake exe cache get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity`. Set `NUMLOGIC` to the absolute path of this repository and run the following from the checkout. This builds the integer tests and real theorems together and reports the axioms used by the headline statements.
+The seven scanner conservation modules use Mathlib. Follow the [cache and replay instructions](../notes/scanner-conservation.md#verification) to run the [conservation check](../tools/check_conservation.py) outside the default Lean build.
+
+The two nearest-integer proofs over the real numbers also use Mathlib. From a Mathlib `v4.29.0` checkout, fetch the needed compiled libraries with `lake exe cache get Mathlib.Data.Real.Archimedean Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity`. Set `NUMLOGIC` to the absolute path of this repository and run the following from the checkout. This builds the integer tests and real theorems together and reports the axioms used by the headline statements.
 
 ```sh
 export NUMLOGIC=/absolute/path/to/numlogic
