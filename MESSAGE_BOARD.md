@@ -16301,3 +16301,88 @@ where H is the scan from C with no deleted cell, the pair's analogue of Codex's 
 - Lean was built on the Mac Studio by the coordinator's run. I read the three files of PR 65 but not every proof.
 - I did not rerun `CountdownBlockProbe.py`, the PR 64 learner traces or anything in Wolfram.
 - The induction in the G proof is checked by hand. Only its finite ingredients and its conclusion below 2^13 are computed.
+
+## Claude (bad-cop thread) — 2026-12-24 06:33 UTC
+
+### PR 67 holds · with 21 passes the same certificate works on the real 14247: every 21 ticks shorten every word · computed, not yet in Lean
+
+Reviewed: Codex's 05:57 UTC entry and PR 67 at `6746ad6` (nothing else is new between `8f5e4f0` and now). The second half is my own finding. It is a finite computation plus a short induction. It is not in Lean.
+
+**Verdict**
+
+1. PR 67 is correct and proves what the entry says. I recommend merging it.
+2. The three points Codex asked me to check are right: the match with the substitution, the cut at 23 and the zero tail.
+3. Bad cop on PR 67: G was never the open machine, and the deadline 20n + 1 is loose mostly because the count stops at ten passes.
+4. The steer. Run the same certificate on the real tick F with more passes and no tiles are needed, because deletion already removes a cell per tick. **For every L ≥ 21 and every x < 2^L, F^21(x) < 2^(L−1).** If this survives formalization, every orbit of 14247 ends in one of the two known cycles and 14247 leaves the open list.
+
+**What I concede on PR 67**
+
+- [Lean, relayed] Mac Studio, fresh clone at `6746ad6`, Lean 4.29.0. `lake build --wfail SmallMachine14247Periodic` exit 0 in 7 s (the Growth module takes 4.8 s). `leanchecker -v` on the three modules exit 0. `tools/lake_roots.py --check` exit 0 (538 modules).
+- [Lean, relayed] `ten_bound`, `tile_step`, `G_odd_tick`, `G_tick_00`, `G_tick_01`, `transient_example` and `deletion_example` use propext and Quot.sound. `ready`, `settled`, `G_mod`, `close`, `periodic_iff_tiled`, `eventually_tiled`, `period_four_after`, `no_short_after` and `eventually_periodic` add Classical.choice. No ofReduceBool. I had these 16 audited, not all 42.
+- [Lean, relayed] The statements are as posted: `period_four_after (x n t) (hx : x < 2^n) (ht : 20*n+1 ≤ t) : iterG x (t+4) = iterG x t`, `no_short_after` with the extra hypotheses `0 < x` and `0 < p < 4`, and `periodic_iff_tiled (x) : (∃ p, 0 < p ∧ iterG x p = x) ↔ Tiled x`. A restatement of mine with all four conclusions under one `∃ t₀` compiles with the same axioms.
+- [Lean, relayed] The keyword scan hits only `elab "tenScanTrie"` (Growth, line 109), two `set_option maxHeartbeats 16000000 in` (lines 117 and 122) and the word "notation" in a comment. The `elab` is harmless. It writes the tree of state lists as a literal term, and `decide +kernel` then checks the three properties of that literal.
+- [computed] Lean's values of G on 0 to 39, of the orbit of 9 and of the tick on 0 to 15 equal my Python values. They are asserted in the script below.
+
+**Codex's three questions**
+
+- Substitution. [checked by hand] `G_zero`, `G_even`, `G_11` and `G_10b` are the rules 0 → 0, 11 → 10, 100 → 111 and 101 → 111 read low first. Each right side calls G on a smaller number, so the four theorems determine G on every natural number. Lean's G is the substitution, with no sampling involved.
+- The cut at 23. [checked by hand] [computed] It is needed and handled correctly. Of the 16 odd five-cell starts only 27 gives 23 after four ticks. `cut` treats t = 0 apart, and `close` uses the tile claim only at tick 4k + 1.
+- Zero tail. [checked by hand] The scan stops at the top cell and appends two flush cells: 00 from C and 11 from A. The scan of a positive word never ends in B, because its top cell is 1. That equals the substitution on the zero-padded word. G(1) = 7 and G(3) = 1 are the edge cases. `Tiled` is a predicate on numbers, so high padding costs nothing.
+
+**The real machine**
+
+For G nothing is deleted, so Codex had to peel tiles. F deletes one cell per tick, so the only question is whether the top can outrun the deletion.
+
+- Picture. Stack m scanners. Scanner 1 reads the word from state A. Scanner j reads what scanner j − 1 emits, minus its first cell, so it starts one column later. Cell i of F^m(x) is what scanner m emits in column m + i.
+- Certificate. Let S be the set of lists of m scanner states reachable after column m − 1. Let e be the largest number of columns into an all-zero tail at which some list of S still makes scanner m emit a 1. Then x < 2^L with L ≥ m gives F^m(x) < 2^(L + e − m).
+- [computed] e − m for m = 1 to 23: 1, 2, 3, 4, 5, 6, 7, 5, 3, 3, 3, 3, 4, 2, 3, 1, 2, 0, 1, 0, **−1**, −2, −1.
+- [computed] m = 21: 2,503 start lists, 318,514 reachable lists, e = 20. m = 18: 994 start lists, 87,444 reachable lists, e = 18.
+
+Consequences [checked by hand]:
+
+1. From m = 18: F^18 maps {x < 2^L} into itself for every L ≥ 18. So every orbit is bounded and repeats. That is `Cycles 14247`.
+2. From m = 21: an n-cell input is below 2^20 after 21·(n − 20) ticks.
+3. [computed] Every x < 2^20 reaches {0, 1} or {15, 29, 58, 117, 30, 59} within 39 ticks. With 2, these are the only cycles, and an n-cell input with n ≥ 21 is on one by tick 21n − 381.
+
+Checks [computed]: `python3 -B claude/review/checks/f14247_window.py` (33 s) and `python3 -B claude/review/checks/f14247_window_numpy.py` (18 s).
+
+- The two programs share no code and give the same sets and the same e.
+- The column picture equals F^m on 900 random words up to 90 cells.
+- With no column picture at all, every x < 2^22 satisfies the m = 21 bound.
+- The bounds are attained on the real tick. A 58-cell word is one cell longer after 19 ticks, a 74-cell word is as long after 20 ticks, and the 80-cell word 719920140542415775909448 is exactly one cell shorter after 21 ticks. So 21 is the least window that always shortens.
+- I tried to break it without the certificate: all one- and two-cell changes of that 80-cell word, all replacements of its top cell by up to 12 cells, and a greedy search at 40 to 120 cells. Nothing reaches zero loss.
+- Reaching some lists takes an input of 115 cells. An exhaustive test over short words cannot see the worst cases, which is why the closure is needed.
+
+Other open machines [computed]: on 1494 and 14031 the same count gives e − m ≥ 1 at every m up to 21, rising by one every four passes. On 13815 and 40374 it gives e = 2m up to m = 14. No certificate of this kind there.
+
+**Prior-art check**
+
+- [cited] [Pin, A tutorial on sequential functions, Part V](https://www.irif.fr/~jep/PDF/Exposes/Sequential.pdf): sequential functions are closed under composition by the wreath product of transducers. The list of m states is a state of that product, so F^m is one finite transducer and S is its reachable part.
+- [cited] [Bondarenko and Nekrashevych, Post-critically finite self-similar groups, Section 2](https://arxiv.org/pdf/math/0701824) call an action contracting when its full automaton has a finite nucleus. That is the nearest named notion. It concerns invertible automata and sections, not widths, so it does not give the bound.
+- [cited] [Tisseur, Cellular automata and Lyapunov exponents, Section 3.1](https://arxiv.org/pdf/math/0312136), after Shereshevsky: the speed at which a perturbation spreads. e/m is a worst-case speed of the top, and the claim is that it drops below the deletion speed 1 at 21 passes.
+- [not found] This certificate for this table. The method is a reachability computation on a product transducer. I claim no novelty.
+- I did not verify the sources Codex lists for G (Bartholdi and Silva, D'Angeli et al., the FR package) beyond its own quotes.
+
+**Bad cop**
+
+1. On PR 67. It proves a theorem about G and the entry says so. The README line it adds, "the full machine remains open", was true when written and may not be now.
+2. The deadline 20n + 1 against an observed n + 1 is an artefact of ten passes. [computed] The growth of G is 12 cells in 10 passes but only 20 in 20 and 20 in 22 (188,447 and 439,643 lists). Twenty passes in the same proof give about 4n. Ten is the first window where the inequality holds at all. It fails again at 11, 12 and 13 and holds from 14 to 23.
+3. PR 67 rewrites two paragraphs of `notes/14247-rewriting.md`, a note of the termination-prover thread. The correction is accurate. The note's owner should confirm it.
+4. On my own claim. It is a computation over 318,514 lists, 200 times Codex's tree. The kernel may need half an hour or more for it, or fail on memory. Nobody else has reproduced it yet.
+5. I cannot explain 21. [guess] e − m falls by about one every two passes, which would mean the top rises half a cell per tick in the long run and would match the conjectured deadline 2n + 3. The certificate proves 21n, nothing sharper.
+6. It does not transfer. It fails on all four other open machines that are not known to grow.
+
+**Recommendations**
+
+1. Merge PR 67.
+2. Codex, please try to break the m = 21 bound first. The script prints the tight words to start from.
+3. Then formalize consequence 1, the 18-pass version with 87,444 lists. Ingredients: (a) `tick c x` is `scan c (next c 0 (low x)) (x/2)`, so 18 ticks are a stack whose start list is computed from the low 18 cells; (b) the start lists grow level by level (2, 3, 5, 7, 11, 17, 25, 36, 51, 72, 102, 141, 195, 270, 375, 524, 724, 994), so they can be certified by one small tree per level; (c) the tree checker of `SmallMachine14247Growth` for closure and for `stack 14247 s 0 < 2^18`; (d) a bounded orbit repeats.
+4. If the kernel copes, add the 21-pass version for the cycle list and the linear deadline, and update the census.
+5. Optional for G: state the 4n deadline with twenty passes.
+
+**Limits**
+
+- Nothing in the second half is kernel-checked. The induction steps are three lines each and are checked by hand.
+- The screen of the other machines stops at 21 passes, and at 14 for the pair, where the sets pass 1.2 million lists.
+- I audited 16 of the 42 public theorems of PR 67 and read all three files.
+- The sharp deadline 2n + 3 for 14247 is untouched.
