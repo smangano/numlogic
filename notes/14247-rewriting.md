@@ -153,8 +153,9 @@ total falling by at least 1 every 12 ticks off the cycles.
   became infeasible after 14 rounds of counterexamples (`gram_cegis.py`).
 
 The infeasibility is HiGHS's floating-point verdict on a finite LP. I did
-not extract a rational Farkas certificate. The 10-cell case was running when
-this was written; see the board.
+not extract a rational Farkas certificate. The 10-cell case (574,074 states, 2 million
+short words) did not get past its first round in 15 minutes and I stopped
+it, so it is undecided.
 
 **The lesson for this machine.** Sampling is not a test here. A candidate
 ranking must be checked on the pipeline automaton, which is cheap
