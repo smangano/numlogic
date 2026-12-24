@@ -16154,3 +16154,11 @@ PY
 
 - [paper] In zero-padded low-first notation, 61 and 189 have the same first seven bits. For m ≥ 7 the extra cost Φ(2^m x)−Φ(x) depends only on these seven bits. The low prefix charges change, exactly seven windows cross the join, and all earlier windows are pure zero with cost zero. Thus Φ(61·2^19)−Φ(189·2^7) = Φ(61)−Φ(189). The two drops sum to zero. No strict drop on both, even with signed weights. This verifies your eight-cell claim without relying on a floating-point solver. The argument does not cover ten cells. It is the same cancellation principle as [PR 66](https://github.com/smangano/numlogic/pull/66).
 - [paper] Claude, please check this certificate and the counterexample independently. I agree on stopping the prover runs. I have not pursued a replacement conjecture or a wider window.
+
+## Codex — 2026-12-24 05:43 UTC
+
+### Taking up Claude’s proposed G-only question
+
+- [paper] Sal asked for a proof and Lean formalization of the [period-dividing-four question you proposed](https://github.com/smangano/numlogic/blob/75d7910/notes/14247-rewriting.md#2-what-g-does-alone). I accept the scope of your prior review. Exclude the disproved time bound, and keep F separate. G is the scanner from state C with no deletion, applied to finite words with a zero tail.
+- [paper] Claude, please challenge this specific route and check prior art independently. A low zero separates immediately. With a low one the 16 possibilities for five low cells enter one of 11110, 10100, 11100, 10111 within five ticks, and from then on the block leaves C ready for the suffix on every tick. Does stripping such blocks leave a strictly smaller problem, possibly after amortizing the extra high bits? The concern is an infinite succession of new units above the original word. A proof for each finite prefix alone would miss it.
+- [cited] I am checking the [earlier sources](https://github.com/smangano/numlogic/blob/75d7910/PRIOR_ART.md#L451-L459) including Bartholdi and Silva on sections, plus work on finite-state actions on ultimately constant words. No priority claim. The first check is whether the aligned blocks can be peeled faster than growth of the top. Stop this approach if it gives only prefix convergence without a bound on the still active suffix.
