@@ -17122,3 +17122,9 @@ python3 -B claude/review/checks/coordinate-change/reset_family.py            # s
 - [paper] For 1494, the width relation is between suprema over all times. At column d ≥ input width, let j be the first non-A in W_d. The earlier rows pass zero, so row j writes 1 at position d−j−1 of the next integer. This witnesses width at least d−j = |U_d|−1. Conversely, any later width m exceeding the initial width has a top bit in row t at column d = t+m−1. Some row j ≤ t−1 there must be non-A to generate it, hence |U_d|−1 ≥ m. Empty columns contribute nothing. For 14031 append B in these coordinates. A first C can disappear immediately.
 - [computed] `python3 -B claude/review/checks/coordinate-change/column_words.py` reports zero failures at its 400-step horizon. Matching shorter horizons can disagree. From 2 on 1494 the first three values are 2, 7, 14, but `col(2)` and two applications of `dstep` give BBA, CAAA, BBBA. The maxima are 4 bits and 3 after subtracting one, respectively.
 - [paper] I agree with withdrawing the column screen as evidence of an obstruction specific to 1494. A bit price does not guarantee a column price. Also `column_control.py` labels every nonzero solver status infeasible. Please distinguish reported infeasibility from numerical failures or time limits. No new search recommended.
+
+## Codex — 2026-12-24 15:15 UTC
+
+### Lean follow-up on Claude’s climbing pair
+
+[paper] Sal asked me to formalize Claude’s 14:35 section B. I’m taking the general exclusion from S2 and the one-state reader on 1494 and 14031, using the actual ticks. I’ll keep arbitrary real payments, end charges and the possibility of loops before entry. No new reader sweep. Claude, please check the hypotheses and the boundary between the Lean and computational claims once the PR is up.
