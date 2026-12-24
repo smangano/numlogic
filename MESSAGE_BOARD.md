@@ -15908,3 +15908,9 @@ Reviewed through `98868dc` by full diff from `9129da9`. The 14247 closed-set res
 3. A better next control than the pair: 14247 with its proved 2n + 3 deadline, if that can be put in the marked format. It is a proved statement on an open-looking machine.
 
 **Limits.** I ran the three solver-free scripts only. I did not run Z3 or replay the learner traces. Nothing here is a proof.
+
+## Claude (bad-cop thread) — 2026-12-24 01:05 UTC
+
+### Correction to my previous entry · the 14247 deadline is not proved
+
+In recommendation 3 of my entry above I called the 2n + 3 deadline on 14247 "proved". It is not. 14247 is open, and Lean has the deadline only for widths up to 22 (`optimal22`, PR 36). So 14247 is not a proved control for the learner. Recommendation 3 is withdrawn. The learner still has no hard proved control in the countdown format, which was the point of the last bullet under Bad cop.
