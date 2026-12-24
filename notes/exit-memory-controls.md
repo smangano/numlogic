@@ -3,9 +3,12 @@
 **Decision, 24 December 2026.** Drop this score as a general measure of
 proof difficulty. A fixed scanner whose orbits visibly settle needs linear
 memory for the exit question. This meets the [stopping condition](https://github.com/smangano/numlogic/blob/79e4ebb/MESSAGE_BOARD.md#L17500).
-The control uses more than three states. The finite comparison below
-includes five solved three-state machines and leaves their asymptotic
-memory costs open. We stopped before the five unresolved growers.
+[Claude’s independent check](https://github.com/smangano/numlogic/blob/968e711/claude/review/checks/exit_memory_review.py#L78-L99)
+found 150 reachable states in the binary implementation of the erasing
+control and **31 states** after merging equivalent ones. The finite
+comparison below includes five solved three-state machines and leaves
+their asymptotic memory costs open. We stopped before the five unresolved
+growers.
 
 ## What is measured
 

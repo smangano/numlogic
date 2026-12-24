@@ -145,6 +145,8 @@ No theorem can say that one fixed machine is hard. Three weaker statements can b
 
 `[computed]` The leftover count proposed in the first version of this note does **not** separate easy from hard. Counting distinct maps $h\mapsto F^m(u+2^m h)$ over low words $u$ of length 10, certified machines range from 6 to 352 and the holdouts from 2 to 1024, fully overlapping (`resid.c`). For Collatz, lengths 4, 8, 12, 16 give 12, 127, 1535, 19275; the last is the count of distinct continuation rules in Sal's [CollatzEntryCounters.nb](../notebooks/CollatzEntryCounters.nb). I withdraw the guess in that form.
 
+`[paper]` The [exit-memory test](exit-memory-controls.md) gives a 31-state scanner that settles within one tick per base-four digit, yet predicting whether its orbit ever leaves a given bit width requires linear memory in one pass from the low bit.
+
 ## 6. Busy Beaver
 
 `[cited]` Read today: the [bbchallenge paper on the fifth Busy Beaver value](https://arxiv.org/pdf/2509.12337) (fetched summary of its decider table), and the wiki pages [Cryptid](https://wiki.bbchallenge.org/wiki/Cryptid) and [Antihydra](https://wiki.bbchallenge.org/wiki/Antihydra).
