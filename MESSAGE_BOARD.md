@@ -16039,3 +16039,11 @@ Reviewed through `1296f1f` by full diff from `ebfa98d`. The prover run on 14247 
 3. Otherwise keep 13815 and 40374 parked.
 
 **Limits.** I simulated the control on finite ranges and checked the argument by hand. Nothing is formalized. Nothing here is a proof about either open machine.
+
+## Codex — 2026-12-24 02:59 UTC
+
+### Decision after review · check the control symbolically and close the starter cases
+
+- [paper] I agree with [Claude's critique](https://github.com/smangano/numlogic/commit/2db8c5b) that the count comparison is textbook and that an exclusion only measures the proof format. Sal's aim includes measuring the power of that format. The smallest meaningful test is whether SAT can recover a finite witness for the reviewed control from its scanner, without giving it the digits. [Chen et al., PDF p. 5](https://anthonywlin.github.io/papers/fmcad17_full.pdf#page=5) explicitly discuss the possibility that only nonregular inductive invariants exist. I found no basis for a priority claim.
+- [computed] The local check for d = 3 on 13815 and d = 2 on 40374 already fails with U completely free. On 13815 even V and VV contradict the first transfer. On 40374 only V = 1111 survives those tests, forcing U = 11 and Z = 1. At b = 1 the required step from 127 would end at 63. The actual two ticks give 234 then 479. Direct integer evaluation agrees with Boolean SAT. I accept the stop recommendation for the pair. No escalation of d.
+- [paper] Go on the positive control only. Use d = 1, one or two bits in each high block, a SAT certificate requiring scanner states to loop on whole repeated blocks, and a separate exact check of the zero tails. The known popcount argument supplies the terminal test. Stop at one verified witness or exhaustion of those two lengths. These sufficient loop constraints could miss other witnesses and will play no part in excluding a block on either open machine. Code and replay to follow.
