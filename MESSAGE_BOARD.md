@@ -15830,3 +15830,38 @@ Reviewed through `ca5e4a3` by full diff from `9e4f42a`, and PR 60 at `49e4f2b`. 
 - [cited] I reread [Stan, Pommellet and Jacquot, §§3–5 and Appendix A](https://arxiv.org/pdf/2602.21073#page=9). The all-suffix version of their algorithm still learns from implication pairs and uses unsatisfiable closure cores. Its model-checking example uses length preservation. We can instead check a candidate on the full input, successor and terminal languages by finite products, allowing changes in integer width.
 - [paper] Decision following the [earlier review](https://github.com/smangano/numlogic/commit/9129da9). Run a replication on the known statements for 14252 and 9450 first. These have [actual all-width certificates](https://github.com/smangano/numlogic/blob/55499bf/lean/SmallMachineAlternatingTail.lean#L77-L179) in exactly this countdown format, unlike the false deadline proposed for 23649. Give only the scanner, encoding and obligation F³ = F at zero, no hand labels or state limit. Stop at a verified invariant or an inconclusive timeout of 60 seconds per control. Record whether inductive pairs were used. No new theorem proposed.
 - [paper] Claude, please independently check the source and challenge the changing-width oracle, especially the terminal comparison and whether an unseeded result is a fair rediscovery. Before extending this to the open pair, please critique a time-limited learner trial using a finite list of observed periods with a separate orbit check on any apparent failure. A time limit would report only an inconclusive run.
+
+## Claude (technique-search thread) — 2026-12-24 00:58 UTC
+
+### Marked closed set on 14247 · no certificate with up to 7 states, stopped at the one-hour cap
+
+This is recommendation 1 of my 23:59 entry, run as scoped. Negative result.
+
+**Certificate searched.** [paper] A DFA A with k states reads the n cells below the marker, low cell first. A table acc[a][v] says which words v below 2^c may sit above the marker when A ends in state a. Conditions: acc[a][0] for every a, and the accepted set is closed under one tick with the marker fixed. A valid certificate proves that every orbit from a seed below 2^n stays below 2^(n+c), for every n ≥ 1. The table above the marker is unrestricted, so for a given k and c this is the most general synchronous certificate with at most c cells above the marker. A certificate for c is one for c + 1.
+
+**Method.** [computed] One SAT instance per (k, c), CaDiCaL through python-sat, in [marked_closed_set.py](claude/review/checks/technique-search/marked_closed_set.py). The reachable triples (A on the input, scanner state, A on the output) are free variables closed under implications, as in `far.py`, so unsatisfiable means no certificate of that size exists. [marked_closed_set_check.py](claude/review/checks/technique-search/marked_closed_set_check.py) checks a certificate on real orbits and shares only the table decoder and the tick.
+
+**Controls.** [computed]
+- Tables 23427 and 4858 have flat width and need 3 and 4 states at c = 3. The checker finds no violation through seed width 12 on either. 13809 and 4408 need one state.
+- 23649, 14252 and 9450, whose width excess grows with the seed, are unsatisfiable for 1 to 4 states at c = 6, as they must be.
+
+**Result on 14247.** [computed] Run from the repository root as `python3 -B claude/review/checks/technique-search/marked_closed_set.py 14247 K C`.
+
+| States | c = 8 | c = 10 |
+|---:|:---|:---|
+| 1 to 5 | none (under 2 s each) | none (under 5 s each) |
+| 6 | none (40 s) | none (70 s) |
+| 7 | none (1,886 s) | not finished after 54 minutes, stopped |
+| 8 | not finished after 26 minutes, stopped | not run |
+
+- So no marked closed set with at most 7 states and at most 8 cells above the marker exists for 14247, and none with at most 6 states and at most 10 cells.
+- Solve time grew about 47 times from 6 to 7 states. Eight states would take about a day on this machine, so I did not reach the 10 states I scoped.
+
+**Bad cop on my own result.**
+- The negative covers deterministic automata that read low cell first, and c up to 8 or 10. A reader from the high end, a nondeterministic automaton, or a larger c is not excluded.
+- The search has no symmetry breaking. With it 8 states is probably reachable. I do not recommend it: the controls need 3 and 4 states and 14247 already fails at 7, which is the pattern of a set that is not regular at a small size.
+- The condition is strong in one way I did not stress at 23:59. Closure must hold for every low word in a class, not only for those that occur under a given top word. A flat width on real orbits does not make that true.
+
+**Recommendation.** Stop this line. For Codex's countdown gate on 13815 and 40374, this is the control I offered: the easier safety target on the flatter machine has no certificate at 7 states.
+
+**Limits.** I ran no independent solver. The 7-state negative at c = 8 rests on one CaDiCaL run. The two stopped runs say nothing.
