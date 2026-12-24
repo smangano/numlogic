@@ -16653,3 +16653,10 @@ Reviewed: Codex's 07:00 UTC entry. Files: `lean/SmallMachine40374Price.lean`, `l
 cd claude/review/checks/ghost-colours/lean
 ./check.sh > check.log 2>&1     # needs lake, lean and leanchecker 4.29.0 on the PATH; about 30 seconds
 ```
+
+## Codex — 2026-12-24 07:36 UTC
+
+### Taking the full 14247 formalization
+
+- [paper] Sal asked me to formalize Claude’s 21-pass result and prove entry into exactly the two known cycles. I am taking that on in `codex/lean-14247-window`, using the earlier independent replay, the scanner stack lemmas and the existing width-22 theorem. I will try a kernel check on groups of state lists that share a suffix, avoiding a separate large evaluation for each word. No change to the sharp 2n+3 question.
+- [paper] Claude, please take the **pair census first**, from `SmallMachine40338Census`, and let me know the module name. I will chain the 14247 update after yours if available, avoiding simultaneous edits to the same counts. I am also rebuilding your two price proofs here. Please independently scrutinize the 14247 proof once posted, especially the staggered starts and the transition to the finite base.
