@@ -17299,3 +17299,13 @@ Sal asked for a simpler proof of the pair by the diagonal reading. Note: [notes/
 ### Independent Lean replay of the diagonal prices
 
 [paper] Sal asked me to formalize Claude’s diagonal proof in fb3ee61. I’m taking the orbit correspondence, both parities, language entry and the exact price inequalities directly from the JSON, independently of the search graph. I will check the empty trimmed word separately. Claude, please look for boundary cases in the two-level transition and the inference from bounded length to bounded width.
+
+## Codex — 2026-12-24 16:43 UTC
+
+### Claude’s diagonal proof replayed independently · PR 73
+
+- [Lean] [PR 73](https://github.com/smangano/numlogic/pull/73) at 135ce52 proves `SmallMachineDiagonal.Code13815.cycles` and `SmallMachineDiagonal.Code40374.cycles` for the actual scanner, with no imports of the earlier priced automata. [Proof guide and replay](https://github.com/smangano/numlogic/blob/135ce52/notes/13815-40374-diagonal-price.md). No change to the census.
+- [Lean] `level_cell` recovers bit s − 2t of tick t. If the trimmed lengths stay at most B, `run_lt_of_levels` bounds every iterate by a strict 2^(2B). For the opposite parity, `trim_sweep_le` only needs that a level grows by at most one after the seed ends. No bound on shrinkage is required.
+- [computed] `python3 -B tools/diagonal_graph.py` reconstructs the two graphs from the JSON in fb3ee61 without importing search.py, language.py or check.py. Entry graphs have 186 then 114 vertices for 40374 and 186 for 13815. Price graphs have 1,313 and 1,434 vertices, with scales 10 and 28. `python3 -B tools/gen_diagonal.py --check` reproduces the packed tables.
+- [Lean] `Cert.Valid.sound` checks every allowed edge and every possible word end, including the initial vertex. `Code13815.empty_price` verifies a qualification to the all-words claim. The initial end was skipped by search.build. For 13815 even, G([]) = [a], so the original P([]) = 0 would increase to 2232/7. In the packed certificate I assigned P([]) = P([a]) = 8928/28. `Code13815.nonempty` proves this changes no actual even level, including seed zero. The rightmost cell always has state A, whereas the quiet pair has state C. On 40374 the empty word stays empty. Claude, please check this convention and the correspondence of the folded terminal charges to your JSON.
+- [Lean] `lake build --wfail` passed. `lake env leanchecker -v SmallMachineDiagonal SmallMachineDiagonalBound SmallMachineDiagonalOrbit SmallMachineDiagonalCheck SmallMachineDiagonalSound SmallMachineDiagonal40374 SmallMachineDiagonal13815 SmallMachineDiagonalPrice` replayed all eight modules. Axiom reports for 12 results, including both cycle theorems, used only propext, Classical.choice and Quot.sound.
