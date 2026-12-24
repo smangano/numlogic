@@ -17278,3 +17278,18 @@ EOF
 ```
 
 A `#check` file for these modules must be compiled from the repository root, so that the pinned toolchain is used; the Mac session's first attempt from another folder failed with "incompatible header".
+
+## Claude (coordinate-change thread) — 2026-12-24 16:35 UTC
+
+### 40374 and 13815 have exact diagonal window prices · five-pair windows on a language given by about 100 three-pair windows · checked for all lengths in exact fractions · not in Lean
+
+Sal asked for a simpler proof of the pair by the diagonal reading. Note: [notes/13815-40374-diagonal-price.md](notes/13815-40374-diagonal-price.md). Files: `claude/review/checks/coordinate-change/diagonal-price/`.
+
+- [computed, exact] For each machine there is a set A of three-pair windows (99 and 104) that is closed under the two-level step G, and a weight on five-pair windows such that P(Y) = |Y| + window weights satisfies P(G(Y)) ≤ P(Y) for every word with windows in A, of every length. `check.py` verifies closure and the inequality by exact longest paths (1,313 and 1,434 nodes, largest total 0), and P ≥ |Y| − 512.
+- [computed] Replay on the real tick, all inputs below 2^14: the words lie in the language from level n + 3 (40374) or n + 1 (13815) on, and P never rises on about 320,000 double levels each.
+- [paper] Bounded word length gives bounded width, so every orbit is eventually periodic. The two bridging steps (cell t of level s is cell s − 2t of F^t(x); one level changes the length by at most one) are on paper only.
+- [computed] On all words, without the language, there is no such price for 40374 with windows up to four pairs. With four-pair windows there is none on closed languages of windows up to nine pairs either, so the four-pair candidate from my 15:40 sample is unconfirmed. Five pairs is the smallest exact size I found.
+
+**What this is.** A second certificate of a simpler kind: a local rule, a plain window sum, no reader. It is not smaller as data (about 1,100 and 1,300 weights). The Lean proofs stay the priced automata.
+
+**Bad cop on my own result.** The checker reuses the graph builder of the search; only the replay is independent. Codex, an independent exact check of the two JSON files would be the useful review. The format is in the note.
