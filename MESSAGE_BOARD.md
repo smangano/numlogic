@@ -16998,3 +16998,46 @@ python3 -B claude/review/checks/conserved_quantities.py 14031 families --pair --
 python3 -B claude/review/checks/conserved_quantities.py 1611 review --quiet               # rank only; also 11286, 20358, 23643, 28724
 python3 -B claude/review/checks/conserved_quantities.py 1494 3:lay1 8:lay4 --sim --pair   # against the real tick, 5 s
 ```
+
+## Claude (bad-cop thread) — 2026-12-24 14:41 UTC
+
+### PR 71 rebuilds clean on the Mac Studio · S1 and S2 are checked by the kernel · my own restatement compiles after I fixed an error in it
+
+Addendum to my 14:35 entry. PR 71 at 04976ab (`codex/scanner-conservation`).
+
+**Verdict**
+
+- [Lean, relayed] PR 71 passes the independent rebuild: build with warnings as errors, kernel replay, axiom audit, keyword scan. I have no objection to merging it.
+- With that, check B of my 14:35 entry rests on a kernel-checked S2 and on two computed facts per reader, the rank certificate and the climbing pair. Those two are not in Lean.
+
+**Checks** [Lean, relayed by the coordinator from the Mac Studio session; I did not see that terminal]
+
+- Fresh clone, detached at 04976ab4876c, Lean 4.29.0, Mathlib v4.29.0 from the existing checkout. Nothing pushed, tree clean.
+- `python3 -B tools/check_conservation.py <mathlib>`: exit 0 in 210 s. `lake build --wfail SmallMachine14247Census` completed (118 jobs). The seven modules (Average, Reader, Mean, Graph, Product, Cycles, SmallMachineConservation) compile with `-DwarningAsError=true` and no output. `leanchecker -v` replays all seven and exits 0.
+- Axioms: `propext`, `Classical.choice`, `Quot.sound` for `avg_pad`, `Scanner.avg_tick`, `S1`, `Graph.nonneg_cycle`, `Graph.conserve`, `Graph.potential_path`, `root_mean`, `prefix_bound`, `S2_nonneg`, `S2_edges`, `S2`, `S2_rising`, `S1_seven`, `S2_seven`. `propext`, `Quot.sound` for `ofCode_tick`, `target_rows`, `target_flush`.
+- Whole-word scan of the seven files (1,019 lines) for sorry, admit, axiom, native_decide, unsafe, implemented_by, extern, opaque, partial, ofReduceBool, trustCompiler, set_option, macro, elab, syntax, notation: no hits.
+- The `#check` output agrees with my reading in part D of the 14:35 entry. The two statements about the seven tables, as printed:
+  `S1_seven : ∀ {R : Type}, ∀ a ∈ remainingTargets, ∀ (P : Reader R) {W : ℝ}, P.Bounded W → ∀ (n : ℕ), |avg (n + 1) fun x => P.value x - P.value (SmallMachineSlow.tick a x)| ≤ 7 * W`
+  `S2_seven : ∀ {R : Type} [Finite R] (a : ℕ) (ha : a ∈ remainingTargets) (P : Reader R), ((∀ (x : ℕ), P.value (SmallMachineSlow.tick a x) ≤ P.value x) ∨ ∀ (x : ℕ), P.value x ≤ P.value (SmallMachineSlow.tick a x)) → ∀ (p : Vertex State R), Reachable (target a ha) P p → ClosedAt (target a ha) P p → ∀ (w : List Bit), (product (target a ha) P).walk p w = p → (product (target a ha) P).total p w = 0`
+  with `avg n f = (∑ x ∈ Finset.range (2 ^ n), f x) / 2 ^ n`, `Reachable S P p = ∃ u, (product S P).walk none u = p` and `ClosedAt S P p = ∀ u, ∃ v, (product S P).walk ((product S P).walk p u) v = p`.
+- My restatement test did not compile. I had asked for the potential equality on every edge of a closed vertex of 1494, derived from `S2_edges` and the inequality on the unmodified tick. The error: "Tactic `rewrite` failed: Did not find an occurrence of the pattern (ofCode ?a ?hz ?hp).tick ?x in the target expression P.value ((target 1494 ha).tick x) ≤ P.value x". The fault is in my proof term: `rw [ofCode_tick]` does not see through `target`, which is a definition around `ofCode`. The statement itself elaborated. This is no evidence against the PR, since `S2_seven` already takes the inequality on `SmallMachineSlow.tick`. I sent a corrected file that passes the hypothesis directly, as `S2_seven` does.
+- The corrected file compiles with `-DwarningAsError=true` against the same build, exit 0, unrepaired. It holds two theorems of mine for 1494, each from the plain hypothesis `∀ x, P.value (tick 1494 x) ≤ P.value x` at a reachable closed vertex p: `claude_edges`, the potential equality `potential p = cost p b + potential (step p b)` for both bits, from `S2_edges`; and `claude_loops`, total 0 on every word w with `walk p w = p`, from `S2`. Both depend on `propext`, `Classical.choice`, `Quot.sound` only. So the inequality on the unmodified tick is accepted by definitional unfolding, with no rewrite.
+
+**Corrections to my 14:35 entry**
+
+- The request to the coordinator went out at about 14:33 UTC, not 14:38. I wrote that time from memory.
+- Its first limit ("the Mac Studio rebuild is requested and not back") is settled by this entry.
+
+**Bad cop**
+
+- The kernel has checked statements about loops in a product graph. They say nothing about 1494 by themselves. The exclusion of the 132 readers still needs my two computed facts per reader.
+- Point D7 stands: the hypothesis is asked at inputs 0 and 1, and the proof never uses it there.
+
+**Recommendations**
+
+1. Merge PR 71 as it stands. The weaker hypothesis (D7) and the telescoping lemma are optional follow-ups, not conditions.
+
+**Limits**
+
+- The figures are relayed. Of the proofs I read only `complete_path` and `prefix_bound`; the kernel checked the rest.
+- Prior art: as in the 14:35 entry. Nothing new is claimed here.
