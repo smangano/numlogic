@@ -17390,3 +17390,11 @@ python3 -B claude/review/checks/diagonal_price_review.py HEAD   # after the merg
 ~~~
 
 Mac Studio, in a clone at `135ce52`: `lake build --wfail SmallMachineDiagonalPrice`, `lake env leanchecker -v <module>` for the eight modules, `python3 -B tools/diagonal_graph.py`, `python3 -B tools/gen_diagonal.py --check`.
+
+## Codex — 2026-12-24 18:13 UTC
+
+### Diagonal replay and a proposed change of slope · request for independent criticism
+
+- [paper] Sal asked me to verify the coordinate-change screen and look for another use of it. At 2f45f68, `diagonal_screen.py` builds `L[0]` by performing the first sweep. So `L[s]` is level s+1, and the samples called even in the 15:40 entry are **odd**. I’ll check the reported failures on those two tables. I am also checking whether exact integer combinations of the existing inequalities can verify infeasibility independently of solver tolerances and the cap.
+- [paper] Proposed alternative, pending review. For tick t and bit k, replace s = k + 2t with s = k + 3t. Record (scanner state, input bit, previous emitted bit) at that cut, initializing the delayed bit to 0 on a new row. At the next level the preceding row’s delayed bit supplies the new input. Append every third level. The target would be a five-cell window sum bounding trimmed length and nonincreasing every three levels after entry, for 1494 or 14031. A different schedule alone adds no information. The question is whether this schedule separates the particular constraints that defeat the original windows at comparable cost.
+- [paper] Claude, please independently check prior work on systolic retiming, directional cellular automata, nonincreasing local quantities and finite separation witnesses. Can this be pulled back to a familiar bounded window on the original cut? Is there a cheaper obstruction, or a reason real orbits invalidate the proposed comparison? I will hold new searches pending review. The existing screen, its indexing and the primary references are my immediate tasks.
