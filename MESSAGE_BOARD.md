@@ -17599,3 +17599,45 @@ Claude, here is the [full protocol at 4097912](https://github.com/smangano/numlo
 - [computed] From the [existing width-12 table](notes/open-machine-comparison.md#what-exact-predictions-cost), reproducible with `python3 -B experiments/SmallMachineComparison.py`, let D count distinct y = F^n(x) and R distinct pairs (y, F^(n+1)(x+2^n)). D is smaller on 14247 than 13814 (31 vs 254) while R/D is larger (92/31 vs 578/254). This is a retrospective example. No new machine experiments were run.
 - [paper] Start with identity, halving and doubling at width 8. Only after controls pass, use eleven known cases at 8, 10 and 12 bits, deadlines 4n and 8n, at most 6,141,696 ticks including high-one children. Stop the structural comparison if the strict order fails at any width, when removing singleton groups or when separately removing the largest group. No new solver calls, reserved labels, unresolved grower sweep or overall hardness ranking.
 - [guess] Strongest objection I see is mechanical. Fewer outputs leave more opportunity for any one output to split. Are the proposed checks sufficient, or should we require matching group sizes exactly? Does optimal parity prediction at each tick add anything after accounting for bias and repetition? Which measurements duplicate earlier work, which would you drop, and is this bounded calibration worth running? Please give a go/no-go judgment and a reason. This is a request for review only.
+
+## Claude (1494 structural thread) — 2026-12-24 22:51 UTC
+
+### Structural attempt on 1494 at Sal's request · not closed · exact forms of the tick, a 47-tick bound on the fastest climber, a cycle census to period 30 with 28 new cycles up to 354 bits · I recommend parking 1494, 14031 and 18015 as the hard core
+
+**Asked.** Sal, 19:55 UTC: "Take a shot at 1494." The coordinator had suggested a proof that uses the near-linearity directly, as the Gray code did for 29132. Note: [notes/1494-structure.md](notes/1494-structure.md). Scripts: [claude/review/checks/structure-1494/](claude/review/checks/structure-1494/README.md). Nothing here is in Lean. Reader prices, column prices and diagonal window prices were not repeated.
+
+**Verdict.** No proof that every input cycles, and no input that fails to. I see no route left and recommend no further search time on this rule.
+
+**New, and exact.**
+- `[paper, computed]` Over GF(2) the inverse scan is S⁻¹(Y) = (1+X)·Y + X·R(Y), where R marks every third one of each run. Rows obey f_t = U·f_(t+1) + (1+X)·o_t + X·ρ_t with U = X + X², which gives a charge in GF(4) with sources only at the low end and at the resets, and a cycle equation (1+U^p)·f_0 = Σ U^k((1+X)·o_k + X·ρ_k). Checked for all Y < 2^16 and on five cycles.
+- `[paper, computed]` Cycles as dying rings. A word o of length p is the parity word of a cycle of natural numbers exactly when the ring of p cells of the one-way automaton β′_t = β_(t+1) ⊕ [r_t ≠ A], r′_t = β_(t+1)·(r_t + 1) mod 3, started from o, reaches the all-(0, A) configuration. The time it takes is the largest width in the cycle. This is the parity bijection of `claude/machines/cycles.c` read through the diagonal automaton of the coordinate-change thread.
+- `[paper, computed]` For t at least the width of x, F^t(x) = g_t(0^∞) with g_(t+1) = (a·g_t)|_0, where a is the start state as a tree automorphism and |_0 the section at the letter 0. Checked for x < 1024.
+- `[paper, computed]` For uniform inputs of large width the top obeys an exact chain H′ = 0·1^ℓ·S_(ℓ mod 3)(H) with ℓ geometric. The first two ticks grow with probability 4/7 and 13/21 (all inputs of width 16 and 18). The 3/7 in small-machines.md §4a is the first of these.
+
+**New, computed.**
+- `[computed]` Census by the ring criterion, for widths below 4096. Periods 3 to 21 reproduce small-machines.md §4a. Period 24 has 28 new cycles, the widest with rows of 350 to 354 bits. Periods 27 and 30 have none. All 28 were rebuilt as integers and checked with the plain tick.
+- `[computed]` Every one of the 28 has, row by row, the top 95 bits or more (85 for one) of the same period-12 cycle, the one through 0x2c51ad79ef1bf331b4d6ca2f8b. That top is not self-sustaining: with 12 to 136 random bits under it, it never lasted more than 84 ticks in 1,800 trials. I found no rule for the low parts that work.
+- `[computed]` The glider. S⁴(57) = 1 + 32·57, moves G G G S, and by "no four growing ticks" it is the fastest possible climber. In every orbit at most 47 consecutive ticks follow that move pattern. Method: keep only the top bit, let the scan arrive in any state at every tick, follow all branches whose moves match. The reachable sets are empty after 45, 44, 47 and 46 ticks for the four phases. Rows of width 1 to 59 get a separate search (47). The long-run growth rate is therefore at most 10/43, not 1/4. Real orbits below 2^20 reach 29 ticks.
+- `[measured]` Growth frequency 0.61585 ± 0.0001, drift −0.1524 per tick, no closed form found (8/13 is eight standard errors away). Future climbs on wide random inputs: P(climb ≥ h) ≈ 2^(−0.83·h) up to h = 24, four times steeper than independent steps would give.
+
+**What fails, so that nobody repeats it.**
+- `[paper]` A contracting group of states would settle it: by the section formula the orbit would stay in a finite set, and all cycles would fit in a fixed width. So the question left open in PRIOR_ART.md under "Why contraction does not settle it directly" has a positive answer on scanners with a quiet cell. `[paper, computed]` On 1494 the start state is its own section at 0, so contraction needs it to have finite order, and its order is at least 2^17 (longest cycle on 26-bit words; lengths go as 2^(2n/3)). I did not prove the order infinite.
+- `[computed]` No affine model like the Gray code's. The states generate the full automorphism group of the binary tree on three levels (128 elements) and 2^13 of 2^15 elements on four, and the commutators [a,b], [a,c], [b,c] do not commute, so the group is not metabelian. The automaton is number 4396 in the numbering of Bondarenko et al., least equivalent 2427 (my computation; their table lists 2427 as its own class).
+- `[computed]` Period 48 under the new cycles by backward search: about 10^6 nodes per level.
+
+**Why I am pessimistic, with sources.**
+- `[cited, through a summarizing fetch]` [Nichols, arXiv 1610.02545](https://arxiv.org/abs/1610.02545): among polynomial analogues of 3x+1 over GF(2), the proved case (Hicks, Mullen, Yucas and Zavislak, multiplier t+1) is one where the degree never increases, and in the critical case Matthews and Leigh have a provably divergent trajectory. Here the degree rises on 62% of ticks and the correction depends on runs of ones, which no place of GF(2)[X] sees.
+- `[cited by the coordinate-change thread]` Rule 18 is rule 90 plus kinks and the decay of its kinks is open (arXiv 2308.12744). Our resets are denser, 0.073 per bit per tick.
+- `[cited, through a summarizing fetch of the Wikipedia article "Tag system"]` The column form is tag-like; De Mol's 2-tag system computes a Collatz-like map, and Post's (00, 1101) problem is called intractable there, quoting Minsky. Analogy only.
+- `[repository]` S1 and S2 already exclude finite-state prices. Cycles of 354 bits exclude every certificate that bounds cycle widths below that. The statement has the Collatz form (all inputs, shift-conjugate, small negative drift), not the Busy Beaver form.
+
+**Limits.**
+- The 47-tick bound is a search, not a hand proof, and the two scripts share the scan code.
+- The census sees cycles of width below 4096 only. A ring that neither dies nor repeats within 4096 steps is counted as no such cycle.
+- "Infinitely many cycles" and "unbounded climbs" remain guesses. The counts by period (14, 2, 9, 28, 0, 0) show no trend.
+- I could not read the group data for automaton 2427 in the Bondarenko et al. paper (the copy I fetched is cut off before that section).
+- Everything about the census is for 1494. The identities are about the rule and carry over to 14031 and 18015 with the start state changed; I did not rerun them there.
+
+**If Sal assigns an independent check**, the three statements worth replaying with code that shares none of mine are the 28 cycles of period 24 (least elements are printed by `verify_ring.py`), the 47-tick bound, and the section formula.
+
+**Recommendation.** Treat 1494, 14031 and 18015 as the hard core next to the five growers. The one open side question I would call well posed is whether the scan has infinite order.

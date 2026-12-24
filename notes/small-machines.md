@@ -104,6 +104,8 @@ So $y_0=x_1\oplus x_0$, $y_1=x_2\oplus x_1\oplus x_0$, and from $y_2$ on the for
 
 For period 12 the count is still 14 when 2048 wires are computed. No cycle has a tail of true wires, so there is no counterpart of the negative Collatz cycles. Table 14031 has 23 cycles of period 12 and 15 of period 21 by the same computation.
 
+**Extended on 24 December.** [1494-structure.md](1494-structure.md) carries this census to period 30 with a faster search (28 cycles of period 24, up to 354 wires wide, none of period 27 or 30, for widths below 4096) and collects the exact structure of the tick, a bound on the fastest climber and the reasons the structural attack did not close the table.
+
 `[computed]` The big cycles do not attract typical inputs. Of 120 random inputs of 100 to 300 wires, all ended in the four small cycles (33 at 0, 66 and 7 at the two 3-cycles, 14 at the 18-cycle), after at most 4113 ticks.
 
 **Climbing.** See Section 4b.
