@@ -2,7 +2,7 @@
 
 20 December 2026 · [Census](small-machine-families.md) · [Lean and replay](#reproduction)
 
-Twelve of these representatives now have all-input proofs. A four-bit score
+Seventeen of these representatives now have all-input proofs. A four-bit score
 settles [17169](17169-weighted.md). The longest run of binary zeros settles
 [321](321-zero-runs.md) and [25902 and 28350](25902-28350-zero-runs.md).
 All 64 weighted settings failed on each of the latter two machines.
@@ -19,9 +19,17 @@ settle 14252, 9450 and 10134. The [state prices](23649-state-price.md)
 settle 23649 and [the two-zero argument](run-readings.md) settles 13820.
 The [return invariant](40554-return.md) settles 40554 and a
 [two-tick price](315-independent.md) settles 315.
-Seven of those 15 remain open. The [comparison with 14247](open-machine-comparison.md)
-checks the periods required for return or descent and the cost of
-predicting outputs for all 12 open representatives and eight controls.
+The [comparison with 14247](open-machine-comparison.md) measured the periods
+required for return or descent and the cost of predicting outputs for
+the 12 representatives still open at that point and eight controls.
+
+Since that comparison, a moving barrier settled [13814](13814-termination.md)
+and [40338](40338-termination.md), priced automata settled
+[13815 and 40374](13815-40374-price.md), and a width decrease over
+21 ticks settled [14247](14247-termination.md). Only 1494 and 14031
+remain open from the 15 that repeated quickly. Together with the five
+apparent growers, they form exactly the [seven that retain the input
+bits in their parity readings](../lean/SmallMachine14247Census.lean).
 
 The [census](small-machine-families.md#why-fifteen-questions-disappear)
 reduced 39 open codes to 24 representatives in 16 rule families. Its

@@ -18,20 +18,24 @@ settles 315 and a projection transfers the result to 28706.
 The [defect and barrier proof](13814-termination.md) settles 13814.
 The [same proof on a two-phase system](40338-termination.md) settles 40338.
 [Two priced automata](13815-40374-price.md) settle 13815 and 40374.
-The remaining 10 tables reduce to **8 representatives**,
-three with rapid repetition in samples and five
-with apparent growth.
-We have no proof that those questions are independent.
+The [21-tick width decrease](14247-termination.md) settles 14247.
+
+The remaining **nine tables reduce to seven representatives** in three
+scanner families. Two repeat quickly in samples (1494 and 14031).
+Five appear to grow (1611, 11286, 20358, 23643 and 28724). The two
+[one-bit projections](../lean/SmallMachineFactors.lean) identify the escape
+question for 18015 with that for 1494 and for 28707 with that for 1611.
+We have no proof that the seven questions are independent.
 
 The [follow-up audit](small-machine-methods.md) gives a checked cycle for
 each representative and classifies the width, weighted, Gray, ranking
 and growth tests that can be excluded.
 
 The [classification in Lean](../lean/SmallMachineFamilies.lean) checks the
-partition and the reductions. The [updated count](../lean/SmallMachinePairCensus.lean)
+partition and the reductions. The [updated count](../lean/SmallMachine14247Census.lean)
 retains the original audit list for reproducibility. Including the original
-computational width certificates, the count is now 3,768 tables with cycling
-for all inputs, 398 with an escaping input, and 10 open, out of 4,176.
+computational width certificates, the count is now 3,769 tables with cycling
+for all inputs, 398 with an escaping input, and nine open, out of 4,176.
 
 For comparison with shortcut Collatz there are two useful answers.
 
@@ -67,11 +71,17 @@ Two distinct **positive** inputs have identical parity readings forever.
 For example, 11502 sends both 9 and 27 to 13. No later observation
 of that orbit can tell which odd input we used.
 
-For all ten remaining tables, each state emits different bits for 0 and
+For the other ten of the original forty tables, each state emits different bits for 0 and
 1. If the state and emitted bit are known, the input bit can be recovered.
 One parity reading restores the discarded input bit, determining the state
 that first emitted a retained bit. So each additional reading recovers
 one additional starting bit. The theorem `retained` checks this for every $k$.
+
+Among the original 24 representatives, the seven still open are exactly
+the seven that [passed this test](../lean/SmallMachineMethodAudit.lean).
+The census theorem `parity_group` checks that the two lists coincide.
+Passing the test alone does not settle the dynamics. Table 29132, solved
+before the reduction to 24 representatives, also passes it.
 
 ## The complete partition
 
@@ -97,7 +107,7 @@ both inputs. Starting in different states can change the dynamics.
 | 034111 | 1 | 9450, 14252 | [solved](three-table-arguments.md#14252-and-9450-write-an-alternating-tail) |
 | 034115 | 1 | 13820, 40554 | [13820 solved](run-readings.md), [40554 solved](40554-return.md) |
 | 035010 | 0 | 1494, 14031, 18015 | 1494, 14031 |
-| 035011 | 1 | 14247 | [14247](run-readings.md#14247-as-a-list-of-gaps) |
+| 035011 | 1 | 14247 | [solved](14247-termination.md) |
 | 035015 | 1 | 13815, 40374 | [solved](13815-40374-price.md) |
 | 035112 | 1 | 13173, 17262, 25803 | [solved](17262-zero-positions.md) |
 | 035411 | 1 | 2469, 10134, 14235 | [solved](three-table-arguments.md#10134-keeps-the-same-number-of-three-bit-blocks) |
@@ -225,7 +235,15 @@ the question of a single escaping input open.
 
 ## Verification
 
-From the repository root run
+To check the current lists, the parity comparison and the removal of
+14247, run these commands from the repository root.
+
+~~~sh
+lake build --wfail SmallMachine14247Census
+lake env leanchecker -v SmallMachinePairCensus SmallMachine14247Termination SmallMachineMethodAudit SmallMachine14247Census
+~~~
+
+The earlier audits reproduce the intermediate counts at each stage.
 
 ~~~sh
 python3 -B claude/machines/audit_families.py
