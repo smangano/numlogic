@@ -10,6 +10,8 @@
 
 These are bounds on an auxiliary **deterministic one-pass proof reader**. Each scanner itself has three states. The numbers in the table need not be optimal.
 
+**Follow-up after [Claude's review](https://github.com/smangano/numlogic/commit/9129da9).** The [width comparison](countdown-width.md) raises the lower bounds to 24 and 35, respectively. Even excluding the endpoint, the bounds are 17 and 25. The original search also gives a 17-clique on solved 23649 at slack four. That scanner's Lean proof uses a different method, and its proposed countdown deadline actually fails on seed 17184. A large clique by itself does not diagnose an intrinsically difficult machine.
+
 ## What the proof reader has to do
 
 Let F be one ordinary tick, including the discarded bit and the zero tail. Let μ(y) be the first tick on the eventual cycle, or infinity if no such tick exists. A proposed [countdown proof](induction-cutoff.md#a-finite-checker-for-the-variable-entry-time) uses a predicate P(i,y) on the remaining ticks i and the full current integer y. With c extra ticks allowed, it must satisfy
