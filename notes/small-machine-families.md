@@ -17,8 +17,9 @@ the other starting state in that family. The [two-tick price](315-independent.md
 settles 315 and a projection transfers the result to 28706.
 The [defect and barrier proof](13814-termination.md) settles 13814.
 The [same proof on a two-phase system](40338-termination.md) settles 40338.
-The remaining 12 tables reduce to **10 representatives**,
-five with rapid repetition in samples and five
+[Two priced automata](13815-40374-price.md) settle 13815 and 40374.
+The remaining 10 tables reduce to **8 representatives**,
+three with rapid repetition in samples and five
 with apparent growth.
 We have no proof that those questions are independent.
 
@@ -27,10 +28,10 @@ each representative and classifies the width, weighted, Gray, ranking
 and growth tests that can be excluded.
 
 The [classification in Lean](../lean/SmallMachineFamilies.lean) checks the
-partition and the reductions. The [updated count](../lean/SmallMachine40338Census.lean)
+partition and the reductions. The [updated count](../lean/SmallMachinePairCensus.lean)
 retains the original audit list for reproducibility. Including the original
-computational width certificates, the count is now 3,766 tables with cycling
-for all inputs, 398 with an escaping input, and 12 open, out of 4,176.
+computational width certificates, the count is now 3,768 tables with cycling
+for all inputs, 398 with an escaping input, and 10 open, out of 4,176.
 
 For comparison with shortcut Collatz there are two useful answers.
 
@@ -97,7 +98,7 @@ both inputs. Starting in different states can change the dynamics.
 | 034115 | 1 | 13820, 40554 | [13820 solved](run-readings.md), [40554 solved](40554-return.md) |
 | 035010 | 0 | 1494, 14031, 18015 | 1494, 14031 |
 | 035011 | 1 | 14247 | [14247](run-readings.md#14247-as-a-list-of-gaps) |
-| 035015 | 1 | 13815, 40374 | 13815, 40374 |
+| 035015 | 1 | 13815, 40374 | [solved](13815-40374-price.md) |
 | 035112 | 1 | 13173, 17262, 25803 | [solved](17262-zero-positions.md) |
 | 035411 | 1 | 2469, 10134, 14235 | [solved](three-table-arguments.md#10134-keeps-the-same-number-of-three-bit-blocks) |
 | 035513 | 2 | 10257, 13377, 25902 | [solved](25902-28350-zero-runs.md) |
