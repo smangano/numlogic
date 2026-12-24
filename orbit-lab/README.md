@@ -8,6 +8,8 @@ Orbit Lab traces a rule on exact nonnegative integers. Give it a JSON expression
 
 **[M10 · Choose a proof search](PROOF-SELECTION.md).** The new local driver learns from how circuits grow (G), a fixed Boolean circuit (B), short integer orbits (O) and their combinations. Run both proof methods, replay successes in Lean and refit on saved evidence without calling any AI service. The notebook includes a development run.
 
+**[Seven tests for comparing machines](MACHINE-COMPARISONS.md)** is a design for review. It separates growth, recurrence, partial prediction, information retention, bit sensitivity, the cost of adding a bit and the limits of particular proof methods. It includes an example using existing data.
+
 ## Start in Wolfram
 
 For M10, open [OrbitLab.nb](wolfram/OrbitLab.nb) and go to **[Choose a proof search](wolfram/README.md#choose-a-proof-search)**. Try scanners 315 and 321 on seed 21. Click **Open M10 example**, inspect a prediction, then **Reveal outcomes**. The [saved results](wolfram/proofs/) work offline.
