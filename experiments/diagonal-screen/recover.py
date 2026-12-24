@@ -4,6 +4,7 @@ SciPy suggests a support and tight constraints. An independent integer check
 is mandatory since a numerical solution alone is not a certificate.
 """
 
+import argparse
 from collections import Counter
 from fractions import Fraction
 from itertools import chain
@@ -14,7 +15,17 @@ import numpy as np
 from scipy.optimize import linprog
 from scipy.sparse import coo_matrix, vstack
 
-from check import counts, long_seeds, QUIET
+from check import HERE, counts, long_seeds, QUIET
+
+
+def late_sample(code, parity):
+    """Claude's complete slope-two sample, keeping each word's latest offset."""
+    sys.path.insert(0, str(HERE.parents[1] / "claude/review/checks"))
+    from diagonal_onset import sample as onset_sample
+
+    for (phase, u), (v, offset, (seed, level)) in onset_sample(code, 2).items():
+        if phase == parity and offset >= 301:
+            yield seed, level, u, v
 
 
 def sample(code):
@@ -82,8 +93,8 @@ def integer_ray(equations, n):
     return [int(d * values[j]) for j in range(n)]
 
 
-def recover(code):
-    pairs = list(sample(code))
+def recover(code, parity=None):
+    pairs = list(sample(code) if parity is None else late_sample(code, parity))
     windows = {}
     gain = []
     for i, (_, _, u, v) in enumerate(pairs):
@@ -130,4 +141,9 @@ def recover(code):
 
 
 if __name__ == "__main__":
-    recover(int(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("code", type=int, choices=QUIET)
+    parser.add_argument("--at-301", choices=("even", "odd"),
+                        help="use the specified parity from seed width + 301 onward")
+    args = parser.parse_args()
+    recover(args.code, {None: None, "even": 0, "odd": 1}[args.at_301])
