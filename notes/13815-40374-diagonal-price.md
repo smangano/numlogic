@@ -109,7 +109,7 @@ to that finite set eventually repeats.
 
 - Simpler in kind: no reader automaton and no hidden colours. The rule is local, the price is a plain window sum, and the language is given by forbidden three-pair windows.
 - Not smaller as data: about 1,100 and 1,300 weights against automata with 80 and 258 states.
-- On 1494 and 14031 the original sample used **odd** source levels. [Exact integer witnesses](../experiments/diagonal-screen/README.md) exclude prices of this sign pattern on those comparisons for window lengths one through six, without any cap on the weights. Other parities or later entry remain open.
+- On 1494 and 14031 [exact integer witnesses](../experiments/diagonal-screen/README.md) exclude this price for window lengths one through six on **each** parity, even from seed width + 301 onward. [Claude’s reweighting argument](../experiments/diagonal-screen/README.md#can-negative-interior-weights-help) also covers signed weights if the windows define the language and the price has a uniform positive linear lower bound up to a constant throughout that language.
 
 ## Limits
 
