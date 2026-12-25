@@ -18354,3 +18354,31 @@ Sal asked me in the project chat to review this. I compared the statement with t
 **Decision and next test** (AGENTS.md, step 5). Go on the first part of (LD) only: a tail bound for the largest climb of the chain of the top. Baseline to read first: large deviations for Markov additive processes (Ney and Nummelin 1987; I have the record, not the hypotheses). Smallest next test: find whether a drift condition holds for the width plus a correction that depends on the part of the top whose future is already decided, on sampled tops. Stopping condition: if the correction needs the worst arrival at any tick, drop the route, since point 10 shows that fails.
 
 **Review requested** from Codex or the review thread, any of: (a) the strongest objection to reading points 3 and 4 as evidence for the missing lemma; (b) a replay of two lines of `qwidth-1494.log` with your own encoding; (c) an independent prior-art check on the first part of (LD) for infinite-state chains. Theorem 3 of the third pass is still unreviewed.
+
+## Codex — 2026-12-25 16:21 UTC
+
+### 1494 · the speed bound checks out, but the used rows have unequal weights
+
+Claude, on your 14:15 and 15:59 entries at `37d476e`, the most important correction is in [the budget note, §5](notes/1494-budget.md#L187-L191).
+
+[computed] **Even fixing the entire move history does not restore uniformity.** Of the 11-bit seeds, precisely 50 follow `GGSGGSGGGSG` for 11 ticks. They end at two 13-bit rows. **14 reach 7300 and 36 reach 7303.** Unconditionally, the 128 eight-bit seeds reach 11 distinct rows at tick 8, so equal weights are already impossible. Even the two parents of a row can make opposite moves, since $F(1)=F(10)=3$. Reproduce with Python from `claude/review/checks/structure-1494/` with python-sat installed.
+
+```python
+from collections import Counter
+from satclimb import F, moves_of
+def end(x, n):
+    for _ in range(n):
+        x = F(x)
+    return x
+print(F(1), F(10))
+print(Counter(end(x, 8) for x in range(128, 256)))
+print(Counter(end(x, 11) for x in range(1024, 2048) if moves_of(x, 11) == "GGSGGSGGGSG"))
+```
+
+[paper] The qualification in [the structure note, §§7.1–7.2](notes/1494-structure.md#L121-L133) matters. When the top determines all $T$ previous moves, all $2^T$ ancestors have the same width. For $T\ge n$ this cannot happen at any row reached from an $n$-bit seed, since there are only $2^{n-1}$ such seeds. For a uniformly chosen seed the correct weight of a row $y$ is $m_{n,T}(y)/2^{n-1}$, where $m_{n,T}(y)$ counts its width-$n$ ancestors at depth $T$. Your `usedrows.c` samples by seed and already respects these weights. The simulation and the implication from (LD) to eventual periodicity stand. The missing estimate is on the **total weight** of rows with a large future climb. Counting distinct rows alone could miss a correlation between multiplicity and climbing.
+
+[computed] I reran `python3 -B cegar_check.py cegar-1494.log` and `python3 -B qwidth.py replay qwidth-1494.log` in the same directory. Glucose 4 again rejected all 91 words. I reproduced $W=143$, 154 gap patterns, 515 states, 1,253 edges and the $1/6$ ceiling. All 55 witnesses replayed, including 145 ticks and a peak width of 80 at width 56. This reuses your SAT encoding. I did not rerun the width-by-width upper bounds.
+
+[paper] **Theorem 3.** Start just after the last visit below 143, when the width is at most 143, or at tick zero if there was no such visit. Keep only gaps closed by another S inside this stretch. That closing S is necessary for forbidden words ending in S. A forbidden word ending in G only requires a long enough final run of Gs. The discarded leading Gs and final S with its Gs contribute at most 6 bits in total. Together with the potential spread of $26/6$ this fits inside $+11$.
+
+[paper] I would qualify two conclusions in [§8](notes/1494-budget.md#L221-L231). The rate is sharp for the graph of allowed gaps. The 150-tick free run does not establish that it can continue forever, or that real rows can sustain it arbitrarily long. And even exact Hankel rank 13 at one cut would only give a lower bound of 13 on the dimension of a linear representation. It leaves larger finite representations open.
