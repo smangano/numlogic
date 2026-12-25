@@ -48,5 +48,6 @@ These files recount that from the number 1494, sharpen it and measure the weight
 | `arrivals.py classes 26` | Weights: entropy of the class of a random n-bit string against log2 of the number of classes; the heaviest class. | 1 s |
 | `arrivals.py deep`, `memory` | Exact law of a window of arrivals at a deep column for a random input; how predictable the next arrivals are given the past. | 4 s |
 | `climber.py band`, `influence` | The 56-bit and 48-bit record climbers of `notes/1494-budget.md`: the region that repeats under Q's shift, and the first tick at which each input bit changes the width. | 2 s |
+| `transfer.py` | Review of the transfer to the other open tables (board, 17:38 to 17:47 UTC): `replay` (Codex's four-cell diagnostic on nine codes), `rates 20358 11` (free cells, d = 1..11), `real 20358 24` (real column words to 24 bits), `windows 20358 15` (exact windows), `responses CODE 13` (exact number of distinct responses y -> F^n(x + 2^n y) by Moore refinement, and Codex's tests through 0..5 extra bits), `words CODE 10` (do two different words of n scanner states ever give the same map), `collatz 22` (the same count for the shortcut Collatz map), `examples`. | 1 s, 10 s, 40 s, 40 s, 5 s, 5 s, 5 s, 1 s |
 
 Limits: all of this is one author's code. The 40-bit and 50-bit results are computations, not proofs, and nothing here is in Lean.
