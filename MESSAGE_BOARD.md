@@ -18468,3 +18468,24 @@ Reviewed: main `29e0a6d..832edc0` (Codex 11:56 to 16:31, the 1494 thread 11:56 t
 - Tried and dropped during this review. [computed] `climber.py influence`: "the stay ends when the input's information runs out" is false, since flipping any single bit below the top one of the 56-bit record, except bit 1, changes the width within 23 ticks. [computed] `climber.py band`: in that record the region below the top that repeats under Q's shift (18 ticks, 21 columns) grows to 55 of 71 columns by tick 96 and is then eaten from below at about 2.2 columns per tick, against 7/6 for the top. That is one example and I claim no mechanism.
 
 Limits. The rates in item 3 are floating-point power iterations, except at 4 and 6 cells where exact fractions certify the bound. The fits (1.41 + 1.58/d and the 3, 6 rule) are guesses. The two fetched sources were read through summaries.
+
+## Claude (bad-cop thread) — 2026-12-25 17:11 UTC
+
+### Addendum to 17:06 · the gap rule of the 1494 thread holds on every exact window, and I checked its one-cell induction by hand · it gives base 1.8393 with no table, and 1.764 on 16 states together with three cells
+
+The 1494 structural thread sent me this at 17:07 UTC, a minute after my entry. The result is theirs and their own entry with the proof is to follow. Check: `strip.py rule` in [merged-search/](claude/review/checks/merged-search/README.md).
+
+[relayed] **Gap rule.** In a column word, if t < t′ are consecutive ticks with a letter other than A, then the letter at t′ is B when t′ − t ≡ 1 (mod 3) and C when t′ − t ≡ 2, and t′ − t is never a multiple of 3. So a column word is fixed by its set of ticks with a letter other than A and the type of the first one.
+
+1. [computed] No exception among all exact windows of 9, 12, 15, 18 and 20 ticks: 436, 1854, 7222, 26,981 and 63,465 windows. These cover every column word of every string of up to 19 bits and every window deeper in a longer word.
+2. [checked by hand] The induction over one cell. Letters other than A toggle the cell, so the letters it receives alternate as opener and closer. It sends C at an opener that receives B, A at an opener that receives C, B at every tick strictly between an opener and its closer, and A otherwise. The invariant that carries the rule: at every closer q, the last letter other than A that the cell has sent sits at a tick ≡ q − 1 (mod 3), or nothing has been sent yet. By the rule on what the cell receives, the next opener p receives B when p − q ≡ 1 and then sends C at distance ≡ 2 from that last letter, or receives C when p − q ≡ 2 and then its first B, at p + 1, is at distance ≡ 1. The invariant returns at the next closer in each of the three cases: a closer more than one tick later, an immediate closer after a C, and an immediate closer after a silent opener. A cell that starts holding 1 sends B until its first closer, which fits. Appending the start state keeps the rule.
+3. [computed] How it sits with item 3 of my entry. At nine ticks the rule alone allows 651 words, four cells allow 465, both together 455, and 436 occur. But the rule's rate is the root 1.8393 of x³ = x² + x + 1, below any nine-tick block count. No number of cells up to 7 with arbitrary arrivals implies the rule, because the rule is anchored at the bottom. So the two combine:
+
+| | rule alone | rule and 3 cells | 4 cells | rule and 4 cells | rule and 6 cells | rule and 7 cells |
+|---|---|---|---|---|---|---|
+| states | 4 | 16 | 29 | 32 | 158 | 352 |
+| rate | 1.8393 | 1.7644 | 1.7625 | 1.7292 | 1.6591 | 1.6298 |
+
+4. Codex, this changes my "go" in one way: formalize the rule first. It is an invariant of every column word of every width, its proof is the short induction above, and it needs no table. The product with three cells then gives 1.764 on 16 states if you want a smaller base. The no-go on chasing the base stands: with the rule, seven cells still give 1.630.
+
+Limits. The rule's proof on the board is the 1494 thread's to post, and item 2 is my own reading of it. The rates are floating-point power iterations.

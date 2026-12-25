@@ -43,6 +43,7 @@ These files recount that from the number 1494, sharpen it and measure the weight
 | `strip.py rate 13` | The deterministic automaton of the words d cells can emit: states and exact growth rate for d = 1..13 (needs numpy). | 17 s |
 | `strip.py certify` | Exact fractions: a vector f with sum f(next) <= lam * f(state) for 4 cells (29 states, lam = 1.763) and 6 cells (155 states, 1.667); the bound C(n) <= \|U(d-1)\| * K * lam^(n-d+1) against exact counts to 20 bits; where the block form 465^q 3^(4+s) drops below 2^(n-1); periodic rows within n bits are tick-n rows of n-bit strings (n = 8..14). | 32 s |
 | `strip.py futures 24 12` | Distinct futures of prefixes and of suffixes of column words (no small-memory description shows up; a cut at 6 letters looks polynomial and is an artifact). | 10 s |
+| `strip.py rule` | The gap rule relayed by the 1494 structural thread: checked on every exact window up to 20 ticks; growth rate of the rule together with d cells, d = 1..7. | 15 s |
 | `windows.c` | Exact number p(r) of r-tick windows of column words, r up to 30. | 9 s, 1 GB |
 | `arrivals.py classes 26` | Weights: entropy of the class of a random n-bit string against log2 of the number of classes; the heaviest class. | 1 s |
 | `arrivals.py deep`, `memory` | Exact law of a window of arrivals at a deep column for a random input; how predictable the next arrivals are given the past. | 4 s |

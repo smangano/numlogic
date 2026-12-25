@@ -10,6 +10,8 @@ L_d(r) is the set of r-tick words it can emit.  Written from the number 1494 (ba
   python3 -B claude/review/checks/merged-search/strip.py certify      exact certificates for 4 and 6 cells; the bound on C(n);
                                                                       the corollary on periodic rows
   python3 -B claude/review/checks/merged-search/strip.py futures 22 6 distinct futures of prefixes and suffixes of column words
+  python3 -B claude/review/checks/merged-search/strip.py rule         the gap rule of the 1494 thread: check on exact windows, and its
+                                                                      product with the automaton of d cells
 """
 import itertools, sys, time
 from fractions import Fraction as Fr
@@ -199,6 +201,42 @@ def mode_futures(N, K):
             res.append(f"{L}:{len(fut)}/{len({frozenset(v) for v in fut.values()})}")
         print(f"  {side}, length:words/distinct futures  " + " ".join(res))
 
+def obeys(w):
+    """Gap rule (1494 structural thread): between consecutive letters other than A at ticks t < t', the later one is
+    B if t' - t = 1 mod 3, C if 2 mod 3, and t' - t is never 0 mod 3."""
+    last = None
+    for t, q in enumerate(w):
+        if q:
+            if last is not None and ((t - last) % 3 == 0 or q != (t - last) % 3): return False
+            last = t
+    return True
+
+def mode_rule():
+    for r in (9, 12, 15, 18, 20):
+        W = closure(U(r - 1)); f = []
+        for k in range(r): f.append(1 + sum(f[k - g] for g in range(1, k + 1) if g % 3))
+        print(f"r={r}: exact windows {len(W)}, breaking the rule {sum(not obeys(w) for w in W)}; words the rule alone allows {1 + 2 * sum(f)}")
+    L4 = outputs(4, 9); W9 = closure(U(8))
+    print(f"nine ticks: four cells {len(L4)}, of which obey the rule {sum(obeys(w) for w in L4)}, exact windows {len(W9)}")
+    for d in range(1, 8):
+        tr = dfa(d); first = (0, None); seen = {first: 0}; todo = [first]; edges = {}; breaks = False
+        while todo:                      # rule state: None before the first letter other than A, else ticks since it mod 3
+            a, c = todo.pop(); row = []
+            for q in range(3):
+                b = tr[a][q]
+                if b < 0: continue
+                if q == 0: c2 = c if c is None else (c + 1) % 3
+                elif c is None or (c + 1) % 3 == q: c2 = 0
+                else: breaks = True; continue
+                if (b, c2) not in seen: seen[(b, c2)] = len(seen); todo.append((b, c2))
+                row.append(seen[(b, c2)])
+            edges[seen[(a, c)]] = row
+        k = len(seen); v = [1.0] * k; hist = []
+        for m in range(400):
+            v = [sum(v[j] for j in edges[i]) for i in range(k)]; hist.append(v[0])
+            if m % 40 == 39: sc = max(v); v = [x / sc for x in v]; hist = [h / sc for h in hist]
+        print(f"d={d}: some word of d cells breaks the rule: {breaks}; rule and d cells together: {k} states, growth rate {(hist[-1] / hist[-31]) ** (1 / 30):.5f}")
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if not a or a[0] == "count": mode_count()
@@ -206,3 +244,4 @@ if __name__ == "__main__":
     elif a[0] == "rate": mode_rate(int(a[1]))
     elif a[0] == "certify": mode_certify()
     elif a[0] == "futures": mode_futures(int(a[1]), int(a[2]))
+    elif a[0] == "rule": mode_rule()
