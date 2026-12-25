@@ -3,7 +3,7 @@
 BeginPackage["ResearchAtlas`"];
 ResearchAtlas::usage = "ResearchAtlas[1494] opens the evidence browser for one of the 24 three-state representatives. Use the machine menu to switch.";
 AtlasIndex::usage = "AtlasIndex[code] builds a fresh index from the checkout. Inspect skippedFiles, skippedRows and skippedLinks for omissions. Supply \"PythonExecutable\" -> path to choose another Python 3.9+ interpreter.";
-AtlasSearch::usage = "AtlasSearch[index, text, kind] searches indexed titles, declarations and source text. The kind is All or \"Notes\", \"Board\", \"Lean\", \"Audit\", \"Python\", \"Census\".";
+AtlasSearch::usage = "AtlasSearch[index, text, kind, from, through] searches indexed titles, declarations and source text. The kind is All or \"Notes\", \"Board\", \"Lean\", \"Audit\", \"Python\", \"Census\". Optional dates are inclusive UTC days in YYYY-MM-DD format. Use \"\" for an open end.";
 AtlasMachines::usage = "AtlasMachines[] lists the original 24 codes, their rule keys and the status recorded in the local family guide.";
 Begin["`Private`"];
 
@@ -92,24 +92,40 @@ termHits[r_, term_] := Module[{src = lines[r["path"]], bounds},
 matches[r_, term_] := StringContainsQ[StringRiffle[Join[{r["title"], r["detail"], r["path"]},
     r["theorems"], r["imports"], r["audits"]], " "], term, IgnoreCase -> True] ||
     termHits[r, term] =!= {};
-AtlasSearch[data_Association, text_String:"", kind_:All] := Module[{term = StringTrim[text], rows},
-  rows = If[kind === All, data["records"], Select[data["records"], #["kind"] === kind &]];
+(* Check the round trip because DateObject normalizes e.g. February 30 into March. *)
+validDay[day_] := StringMatchQ[day, RegularExpression["[0-9]{4}-[0-9]{2}-[0-9]{2}"]] &&
+  Quiet[DateString[DateObject[FromDigits /@ StringSplit[day, "-"], TimeZone -> 0],
+    {"Year","-","Month","-","Day"}, TimeZone -> 0]] === day;
+dateRows[rows_, from_, through_] := Module[{lo = StringTrim[from], hi = StringTrim[through]},
+  If[lo === "" && hi === "", Return[rows]];
+  If[!AllTrue[{lo, hi}, # === "" || validDay[#] &],
+    Return[bad["Enter a valid date as YYYY-MM-DD or leave the field blank."]]];
+  If[lo === "", lo = "0000-01-01"];
+  If[hi === "", hi = "9999-12-31"];
+  If[!OrderedQ[{lo, hi}], Return[bad["From must be on or before Through."]]];
+  Select[rows, Function[r, With[{stamp = Lookup[r, "timestamp", ""]},
+    StringQ[stamp] && StringLength[stamp] >= 10 && OrderedQ[{lo, StringTake[stamp, 10], hi}]]]]
+];
+AtlasSearch[data_Association, text_String:"", kind_:All, from_String:"", through_String:""] :=
+ Module[{term = StringTrim[text], rows = dateRows[data["records"], from, through]},
+  If[FailureQ[rows], Return[rows]];
+  If[kind =!= All, rows = Select[rows, #["kind"] === kind &]];
   If[term === "", rows, Select[rows, matches[#, term] &]]
 ];
 AtlasSearch[f_Failure, ___] := f;
 
 (* Navigation is pure data. A file jump is local text only, never evaluation. *)
 initial[id_] := <|"code" -> id, "kind" -> "Notes", "query" -> "", "route" -> "All",
-  "pick" -> 1, "focus" -> 0, "jump" -> "", "map" -> False|>;
+  "from" -> "", "through" -> "", "pick" -> 1, "focus" -> 0, "jump" -> "", "map" -> False|>;
 move[state_, change_] := Which[
   KeyExistsQ[change, "code"], Join[initial[change["code"]], change],
-  AnyTrue[{"kind", "query", "route"}, KeyExistsQ[change, #] &],
+  AnyTrue[{"kind", "query", "route", "from", "through"}, KeyExistsQ[change, #] &],
     Join[state, <|"pick" -> 1, "focus" -> 0, "jump" -> "", "map" -> False|>, change],
   KeyExistsQ[change, "pick"] || KeyExistsQ[change, "jump"],
     Join[state, <|"focus" -> 0, "jump" -> "", "map" -> False|>, change],
   KeyExistsQ[change, "focus"], Join[state, <|"map" -> False|>,change],
   True, Join[state, change]];
-subset[d_, s_] := Module[{rs = AtlasSearch[d, s["query"], s["kind"]]},
+subset[rows_, s_] := Module[{rs = AtlasSearch[<|"records" -> rows|>, s["query"], s["kind"]]},
   Which[
     s["kind"] === "Notes", SortBy[rs, -Length[#["hits"]] &],
     s["kind"] === "Board" && s["route"] =!= "All",
@@ -141,15 +157,19 @@ section[title_] := Style[sans[title, 11, muted], Bold];
 tag[r_] := Switch[r["kind"], "Board", If[TrueQ[r["via"]], "Via script", "Direct"],
   "Census", r["detail"], "Notes", r["detail"], _, r["kind"]];
 shortTitle[r_] := StringReplace[r["title"], StartOfString ~~ "SmallMachine" -> ""];
+dateLabel[r_] := With[{stamp = Lookup[r, "timestamp", ""]},
+  If[StringQ[stamp] && stamp =!= "", Lookup[r, "timeSource", ""] <> "   " <> stamp <> " UTC",
+    "Date unavailable"]];
 buttonRow[r_, pos_, s_, send_] := With[
   {selected = pos == s["pick"], label = shortTitle[r], kind = tag[r]},
   Button[tile[Pane[Column[{
        Tooltip[sans[clip[label, 41], 12, If[selected, teal, ink]], label],
-       sans[clip[kind,36] <> "    ·    L" <> ToString[r["line"]], 10, muted]
-    }, Spacings -> .25], {260, 33}, Alignment -> {Left, Center}], If[selected,tint, White], 8, 4],
+       sans[clip[kind,36] <> "    ·    L" <> ToString[r["line"]], 10, muted],
+       sans[dateLabel[r], 10, muted]
+    }, Spacings -> .25], {260, 48}, Alignment -> {Left, Center}], If[selected,tint, White], 8, 4],
     send[<|"pick" -> pos|>], Appearance -> None, Method -> "Queued"]
 ];
-perPage = 8;
+perPage = 6;
 listPanel[rs_, s_, send_] := Module[{n = Length[rs], lo, hi},
   lo = 1 + perPage Quotient[Max[0,s["pick"]-1], perPage]; hi = Min[n, lo+perPage-1];
   Column[{
@@ -236,6 +256,7 @@ sourcePanel[d_, r_, s_, send_] := Module[
     Row[{If[s["jump"] =!= "", action["‹ Results", <|"jump" -> ""|>,send], Nothing],
       section[ToUpperCase[r["kind"]]], mono[clip[address,68],11,teal]},Spacer[9]],
     Tooltip[Pane[Style[sans[clip[r["title"],112],15], Bold],600], r["title"]],
+    If[r["kind"] === "Board" || r["kind"] === "Source", Nothing, sans[dateLabel[r],11,muted]],
     Tooltip[Pane[sans[clip[r["detail"],156],11,muted],600], r["detail"]],
     If[links === {}, Nothing, Row[links,Spacer[6]]],
     If[info === "", Nothing, sans[info,11,If[r["via"],ochre,muted]]],
@@ -281,31 +302,43 @@ omissions[d_] := Module[{files = d["skippedFiles"], rows = d["skippedRows"], lin
     "    ·    Rows skipped ",rows,"    ·    Links skipped ",links}], 11, ochre],
     Column[Prepend[Take[files,UpTo[8]], "Some sources or links could not be read. See AtlasIndex for details."]]]
 ];
-view[d_, cat_, s_, send_] := Module[{rs, current, opts, id=s["code"], n, tabs},
+view[d_, cat_, s_, send_] := Module[{dated, error, rs, current, opts, id=s["code"], n, tabs},
   If[FailureQ[d], Return[Column[{sans[d["MessageTemplate"],13,ochre],
      action["Retry", <|"reload"->True|>, send]}]]];
-  rs = subset[d,s]; n = Length[rs];
+  dated = dateRows[d["records"], s["from"], s["through"]];
+  error = If[FailureQ[dated], dated["MessageTemplate"], ""];
+  If[error =!= "", dated = {}];
+  rs = subset[dated,s]; n = Length[rs];
   current = Which[
     s["jump"] =!= "", reference[d,s["jump"],If[s["jump"] === guide,
       SelectFirst[cat, #["code"] == id &]["guideLine"],1]],
     n == 0, None, True, rs[[Min[s["pick"],n]]]];
-  opts = Counts[Lookup[d["records"],"kind"]];
+  opts = Counts[#["kind"] & /@ dated];
   tabs = Prepend[kinds,All];
   Column[{
     top[cat,d,s,send],
     omissions[d],
-    Row[Table[action[If[k === All, "All  " <> ToString[Length[d["records"]]],
+    Row[Table[action[If[k === All, "All  " <> ToString[Length[dated]],
        k <> "  " <> ToString[Lookup[opts,k,0]]], <|"kind"->k,"route"->"All"|>, send, s["kind"] === k],
        {k,tabs}], Spacer[5]],
     Row[{
       section["FIND"], InputField[Dynamic[s["query"],Function[v,send[<|"query" -> v|>]]],
         String, FieldHint -> "Title, source text or declaration", ImageSize -> 307, ContinuousAction -> False],
-      action["Clear", <|"query"->"", "route"->"All"|>, send],
+      action["Clear", <|"query"->"", "route"->"All", "from"->"", "through"->""|>, send],
       If[s["kind"] === "Board",
        Row[Table[action[route,<|"route"->route|>,send,s["route"]===route],
          {route,{"All","Direct","Via script"}}], Spacer[4]],
        sans["Press Return to search this view.", 11, muted]]
     }, Spacer[8]],
+    Row[{
+      section["FROM"], InputField[Dynamic[s["from"],Function[v,send[<|"from" -> v|>]]],
+        String, FieldHint -> "YYYY-MM-DD", ImageSize -> 120, ContinuousAction -> False],
+      section["THROUGH"], InputField[Dynamic[s["through"],Function[v,send[<|"through" -> v|>]]],
+        String, FieldHint -> "YYYY-MM-DD", ImageSize -> 120, ContinuousAction -> False],
+      action["All dates", <|"from"->"", "through"->""|>,send],
+      sans["Inclusive UTC dates. Leave either end blank.", 11, muted]
+    }, Spacer[8]],
+    If[error =!= "", sans[error, 12, ochre],
     Grid[{{Pane[listPanel[rs,s,send],{288,Automatic},Alignment->{Left,Top}],
       Pane[If[current === None, Column[{
           Style[sans["No matches in this view",16],Bold],
@@ -313,7 +346,7 @@ view[d_, cat_, s_, send_] := Module[{rs, current, opts, id=s["code"], n, tabs},
           action["Search all",<|"kind"->All,"route"->"All"|>,send]}],
         sourcePanel[d,current,s,send]],{622,Automatic},Alignment->{Left,Top}]}},
        Dividers -> {{False,rule,False},{rule,rule}}, Alignment -> {Left,Top},
-       Spacings -> {1.1,1.15}],
+       Spacings -> {1.1,1.15}]],
     exampleBar[send]
   }, Spacings -> 1.05]
 ];

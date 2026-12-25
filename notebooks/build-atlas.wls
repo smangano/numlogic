@@ -17,13 +17,17 @@ nb = Notebook[{
   Cell["Choose 40374 Lock review, then 1494 Via script. The same verdict names 40374 directly but reaches 1494 through a script about a group of machines. Open Scripts to inspect the connection before applying the conclusion to an individual member.", "Text"],
   heading["Reading the index"],
   Cell["Find searches this view when you press Return. Choose All to search across views. Green marks the current line and gold marks other matches. Use \:00b110 to read beyond the excerpt. Copy reference gives the local path and line number.", "Text"],
+  Cell["Enter From and Through as YYYY-MM-DD and press Return. Both days are included in UTC. Leave either field blank for an open range or enter the same date twice for one day. All dates keeps your search text. Clear resets both.", "Text"],
+  Cell["Posted comes from the board heading. Other entries use the latest Git commit for the whole file, including all sections of a note. File modified uses the local file time when a file has local changes or history is unavailable. Undated entries appear only with both dates blank.", "Text"],
   Cell["Machine labels follow the family guide. Click Family to inspect its row. The census counts come from Lean source. A census tip has no later importer among the listed censuses. A name match can be incidental and a missing entry says nothing about whether a proof exists.", "Text"],
   Cell["Keep the notebook in the repository beside ResearchAtlas.wl. Indexing uses local Python 3.9 or later and works offline. Refresh after edits or a Git pull. If needed, specify the interpreter in the input above using ResearchAtlas[1494, \"PythonExecutable\" -> \"/path/to/python3\"].", "Text"],
   heading["Use the index in your own cells"],
   Cell["These examples list the open representatives and retrieve the indirect board entry with the scripts it cites.", "Text"],
   Cell[BoxData["Lookup[Select[AtlasMachines[], #[\"status\"] == \"Open\" &], \"code\"]"], "Input"],
   Cell[BoxData["index = AtlasIndex[1494];"], "Input"],
-  Cell[BoxData["Lookup[AtlasSearch[index, \"No lock at any width\", \"Board\"], {\"title\", \"line\", \"via\", \"related\"}]"], "Input"]
+  Cell[BoxData["Lookup[AtlasSearch[index, \"No lock at any width\", \"Board\"], {\"title\", \"line\", \"via\", \"related\"}]"], "Input"],
+  Cell["List board posts from December 22 through 24, 2026, with their UTC posting times.", "Text"],
+  Cell[BoxData["Lookup[AtlasSearch[index, \"\", \"Board\", \"2026-12-22\", \"2026-12-24\"], {\"timestamp\", \"title\"}]"], "Input"]
 }, WindowTitle -> "Numlogic   \:00b7   Research Atlas", WindowSize -> {1130, 925},
   ShowCellLabel -> False, CellContext -> Notebook, StyleDefinitions -> "Default.nb",
   LightDark -> "Light", Background -> White];
