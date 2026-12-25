@@ -8,7 +8,7 @@ Orbit Lab traces a rule on exact nonnegative integers. Give it a JSON expression
 
 **[M10 · Choose a proof search](PROOF-SELECTION.md).** The new local driver learns from how circuits grow (G), a fixed Boolean circuit (B), short integer orbits (O) and their combinations. Run both proof methods, replay successes in Lean and refit on saved evidence without calling any AI service. The notebook includes a development run.
 
-**[Seven tests for comparing machines](MACHINE-COMPARISONS.md)** is a design for review. It separates growth, recurrence, partial prediction, information retention, bit sensitivity, the cost of adding a bit and the limits of particular proof methods. It includes an example using existing data.
+**[Comparing machines before cycle entry](MACHINE-COMPARISONS.md)** explains why the small-width comparison stopped. The revised design pairs 1494 and shortcut Collatz on identical wide seeds. It asks whether gains tend to cancel within 16 ticks, separates confirmed transients from unresolved traces and keeps proof evidence separate. The new pilot awaits independent review.
 
 ## Start in Wolfram
 
