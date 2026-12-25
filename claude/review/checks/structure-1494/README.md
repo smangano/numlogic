@@ -1,6 +1,6 @@
 # Checks for the structural note on machine 1494
 
-These scripts back [notes/1494-structure.md](../../../../notes/1494-structure.md). Standard library Python and plain C only. Nothing here is a proof in Lean. Timings are from a 4-core cloud container.
+These scripts back [notes/1494-structure.md](../../../../notes/1494-structure.md) and, for the third pass, [notes/1494-speed.md](../../../../notes/1494-speed.md). Standard library Python and plain C only, except the SAT scripts of the third pass, which need `pip install python-sat` (PySAT, with the solvers CaDiCaL 1.5.3 and Glucose 4 that it ships). Nothing here is a proof in Lean. Timings are from a 4-core cloud container.
 
 | File | What it checks | Time |
 |---|---|---|
@@ -25,6 +25,12 @@ These scripts back [notes/1494-structure.md](../../../../notes/1494-structure.md
 | `parity_blocks.py` | Note 7.4: the first 14 dropped bits are a bijection on 14-bit inputs; the blocks of dropped bits along 200 random orbits are pairwise different before the cycle. | 1 s |
 | `basin.c` | Note 8, backward census. `./basin P [MAXDEPTH] [list]` lists level by level every configuration of the ring of P cells that ever dies, starting from the dead one, and counts those that are parity words. No cap on the width. Memory is two levels of 8-byte configurations. | P = 21: 55 s; 24: 32 min, 2.5 GB; 27: 4 min; 30: 12 min |
 | `families.py` | Reads cycle lists (`ring ... list` or `basin ... list` output), groups the cycles by move word, reports the top bits shared inside each family and whether any cycle is exactly the top of another on every tick. | 5 s |
+| `satclimb.py` | Third pass. Exact questions about the first ticks, as SAT formulas. `word WORD WIDTH [free]`: longest prefix of a move word that some row follows. `rhythm`, `rhythmrange`: the same for the four phases of GGGS. `gain T WIDTH [free]`: largest gain after exactly T ticks, with a witness. `atleast T WIDTH GAIN [free]`: one question, two solvers. Default model: every input of exactly WIDTH bits. `free`: the top WIDTH bits of any wider row, with any scanner state arriving below them at every tick. `selftest` compares both models with plain enumeration. | selftest 40 s |
+| `oneslip.sh` | The ten one-slip words $C_h$ in both models (note Section 4). | 5 min |
+| `cegar.py` | Upper bound on the long-run speed by forbidden gap patterns: fastest cycle among the gap sequences that avoid every refuted word, refute that cycle, repeat. Appends each refuted word to a log. Stops when the fastest cycle is followed for the test length: after 91 words, at 1/6. | 20 min |
+| `cegar_check.py`, `cegar-1494.log` | Independent check of the log: every word unsatisfiable again with another solver, automaton rebuilt naively, ceiling certified by a potential on every edge with exact fractions. | 1 to 2 min |
+| `topsum.c`, `topsum_report.py` | Exact probabilities of all move patterns of T ticks for a wide random row, by enumeration of tops (note 7.2). The report prints how strongly the past changes the chance of a future pattern, the share of rows never below their starting width, and exponential moments. | 30 s for T = 8 |
+| `topgame.py` | Side experiment on the five growers (1611, 11286, 20358, 23643, 28724): keep the top K bits, let the scan arrive in any state and let any bits come into view from below; least change of width over many ticks. The game holds two of them to 6 bits of growth and makes the other three shrink, so the top alone cannot show growth. `test` checks the game against real orbits. | seconds to 1 min |
 
 ## Run
 
@@ -82,6 +88,48 @@ Backward census, dying configurations / deepest level / parity words:
 
 The parity-word counts are 1 (the fixed point) plus 3 per cycle of period 3, 12 per cycle of period 12 and so on, for each period dividing P. They agree with the forward census above.
 
+## Third pass: SAT checks
+
+~~~sh
+pip install python-sat
+python3 -B satclimb.py selftest
+python3 -B satclimb.py rhythm 8 16 free && python3 -B satclimb.py rhythm 40 48
+python3 -B satclimb.py rhythmrange 1 50                # 9 min
+sh oneslip.sh
+python3 -B satclimb.py gain 60 8 free
+python3 -B satclimb.py atleast 120 8 25 free           # the cap 1/5: both solvers must say IMPOSSIBLE, 4 min
+python3 -B satclimb.py atleast 80 8 18 free && python3 -B satclimb.py atleast 80 100 17
+python3 -B cegar_check.py cegar-1494.log
+python3 -B satclimb.py word $(python3 -c "print('SGGSGGSGGGSGGGSGGG'*8)") 48
+gcc -O3 -o topsum topsum.c && ./topsum 8 40 t8.bin && python3 -B topsum_report.py 8 40 t8.bin
+python3 -B cegar.py cegar-1494.log 150                 # reruns the last round from the log: Q survives 150 ticks, 80 s
+rm -f new.log && python3 -B cegar.py new.log 150      # the whole search from nothing, 91 rounds, 20 min
+python3 -B topgame.py test && python3 -B topgame.py 1611 16 1024   # side experiment on the growers, 1 min
+~~~
+
+Expected:
+
+    exact model against all inputs of widths 1 to 12, every word and every largest gain up to 7 ticks: pass
+    free model against a plain enumeration (1 to 5 kept bits, gains to 10 ticks, words to 8): pass
+    free model with one kept bit on the rhythm, phases GGSG GSGG GGGS: 45 44 46 (expected 45 44 46) pass
+    free width 8: rhythm followed for 41 40 39 38 ticks from phases GGSG GSGG SGGG GGGS
+    exact width 40: rhythm followed for 41 40 39 38 ticks from phases GGSG GSGG SGGG GGGS
+    exact widths 1 to 30: longest runs 43 42 41 40 at widths 21 22 23 21 (phases GGSG GSGG SGGG GGGS)
+    exact widths 31 to 50: longest runs 41 40 39 38
+    C_1 .. C_10, both models: 17 36 36 41 49 33 37 41 45 42 ticks
+    free width 8, 60 ticks: largest gain 15
+    free width 8, 120 ticks, gain at least 25: cadical153 IMPOSSIBLE, glucose4 IMPOSSIBLE
+    free width 8, 80 ticks, gain at least 18: IMPOSSIBLE twice;  exact width 100, 80 ticks, gain at least 17: possible twice
+    exact width 48: followed for 125 of 144 ticks (gain 20), by x = 0xfb8efda90c9c
+    91 refuted words: all unsatisfiable again (Glucose 4); longest 134 ticks; they apply to every row of at least 143 bits
+    154 forbidden gap patterns, 515 states, 1253 edges
+    ceiling 1/6 = 0.16667 bits per tick: certified by a potential on every edge (the potential varies by 4.3 bits)
+    attained by the gap cycle 32233 (18 ticks, gain 3), which this list does not exclude
+    T=8 D=40: undecided share of tops 1.791e-05; forward mass found 0.998768751 ... t= 8: share never below start so far 0.193552
+    round 0: 91 refuted words, 515 states; fastest cycle 1/6 = 0.16667, gaps 33322 ... the cycle is followed for 150 ticks: candidate ceiling 1/6
+    code 1611: 4000 random rows of 60 to 90 bits, 12 ticks: real change >= game value in every case (smallest margin 0)   (six such lines)
+    code 1611 K 16 after 1024 ticks: least change of width over tops: min 0, max 6, tops with change >= 1: 31049 of 32768
+
 ## Limits
 
 - The forward census (`ring.c`) finds cycles of width below CAP only. I used 4096. The widest cycle found has 354 bits. The backward census (`basin.c`) has no such limit and gives the same lists for every period up to 30, so those lists are complete.
@@ -89,3 +137,4 @@ The parity-word counts are 1 (the fixed point) plus 3 per cycle of period 3, 12 
 - "Spelled" in `spelled_words.py` means spelled by a top of at most DEPTH bits. A word that only longer tops spell would be missed; none shows up in the orbits.
 - The 47-tick bound comes from an exhaustive search over an over-approximation (any state may arrive from below). It is a computation, not a hand proof. The two scripts share the scan code.
 - The growth frequency and the climb tail are measurements.
+- Third pass: the free model allows more than real rows do, so its answers are upper bounds; the note says "exact" only where an exact-model witness is given too. Unsatisfiable formulas were solved by two solvers, but no proof files were produced or checked. `cegar.py` is a search: the log is the result, and `cegar_check.py` is the proof of the ceiling for that log.
