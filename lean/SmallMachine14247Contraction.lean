@@ -2,7 +2,7 @@ import SmallMachine14247Cover
 import SmallMachine14247Stacks
 
 /-!
-# The original 14247 tick shortens every word of width at least 21 in 21 steps
+# The original tick of 14247 loses one bit in 21 ticks and two in 22
 
 Claude's window argument, MESSAGE_BOARD.md, 24 December 2026, 06:33 UTC.
 The same inclusion checker treats the staggered starts, the two successors
@@ -17,60 +17,66 @@ open Column (Trie mem move visit visit_spec)
 
 namespace Window
 
-set_option maxHeartbeats 0 in
-private theorem grow_ok : ∀ i : Fin 21,
-    covers (layer i.val) (layer (i.val+1)) true = true := by
-  decide +kernel
-
-private theorem starts : Chain 21 invariant := by
-  have all (n : Nat) (hn : n ≤ 21) : Chain n (layer n) := by
-    induction n with
-    | zero => exact .base
-    | succ n ih =>
-      exact .step (ih (by omega)) (covers_sound _ _ _ (grow_ok ⟨n, hn⟩))
-  exact all 21 (Nat.le_refl _)
-
-set_option maxHeartbeats 0 in
-private theorem closed_ok : covers invariant invariant false = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-private theorem drain_ok : ∀ i : Fin 20,
-    coversBit false (layer (21+i.val)) (layer (21+i.val+1)) 0 = true := by
-  decide +kernel
-
 private def silent (s : List State) : Bool := decide (stack 14247 s 0 = 0)
 
-private theorem end_ok : visit silent (layer 41) [] = true := by decide +kernel
-
-/-- Following twenty more zero bits reaches a tree with silent zero tail.
-Each step backwards through these trees allows one more bit of output. -/
-private theorem drain_bound (k : Nat) (hk : k ≤ 20) (s : List State)
-    (hs : mem (layer (41-k)) s = true) : stack 14247 s 0 < 2^k := by
-  induction k generalizing s with
-  | zero =>
-    have ok : decide (stack 14247 s 0 = 0) = true := visit_spec silent _ [] s end_ok hs
-    rw [of_decide_eq_true ok]
-    decide
-  | succ k ih =>
-    have edge : coversBit false (layer (41-(k+1))) (layer (41-k)) 0 = true := by
-      have e := drain_ok ⟨19-k, by omega⟩
-      change coversBit false (layer (21+(19-k))) (layer (21+(19-k)+1)) 0 = true at e
-      rwa [show 21+(19-k) = 41-(k+1) by omega, show 41-(k+1)+1 = 41-k by omega] at e
-    have next : mem (layer (41-k)) (move s 0) = true := oneBit _ _ _ _ edge s hs
-    have half : stack 14247 s 0 / 2 < 2^k := by
-      rw [Column.step]
-      exact ih (by omega) _ next
-    rw [Nat.pow_succ]
-    omega
+/-- The same argument works for any stack height and zero-tail allowance.
+The last layer need only be silent on zero. Earlier layers are checked by
+one-column inclusions, with no assumption that the generator is correct. -/
+private theorem certificate (m cap : Nat) (tree : Nat → Trie)
+    (base : tree 0 = .leaf)
+    (grow : ∀ i : Fin m, covers (tree i.val) (tree (i.val+1)) true = true)
+    (closed : covers (tree m) (tree m) false = true)
+    (drain : ∀ i : Fin cap,
+      coversBit false (tree (m+i.val)) (tree (m+i.val+1)) 0 = true)
+    (last : visit silent (tree (m+cap)) [] = true)
+    (x n : Nat) (hn : m ≤ n) (hx : x < 2^n) :
+    run 14247 x m < 2^(n-m+cap) := by
+  have starts (i : Nat) (hi : i ≤ m) : Chain i (tree i) := by
+    induction i with
+    | zero => rw [base]; exact .base
+    | succ i ih =>
+      exact .step (ih (by omega)) (covers_sound _ _ _ (grow ⟨i, hi⟩))
+  have tail (k : Nat) (hk : k ≤ cap) (s : List State)
+      (hs : mem (tree (m+cap-k)) s = true) : stack 14247 s 0 < 2^k := by
+    induction k generalizing s with
+    | zero =>
+      have ok : decide (stack 14247 s 0 = 0) = true := visit_spec silent _ [] s last hs
+      rw [of_decide_eq_true ok]
+      decide
+    | succ k ih =>
+      have edge : coversBit false (tree (m+cap-(k+1))) (tree (m+cap-k)) 0 = true := by
+        have e := drain ⟨cap-(k+1), by omega⟩
+        change coversBit false (tree (m+(cap-(k+1)))) (tree (m+(cap-(k+1))+1)) 0 = true at e
+        rwa [show m+(cap-(k+1)) = m+cap-(k+1) by omega,
+             show m+cap-(k+1)+1 = m+cap-k by omega] at e
+      have next : mem (tree (m+cap-k)) (move s 0) = true := oneBit _ _ _ _ edge s hs
+      have half : stack 14247 s 0 / 2 < 2^k := by
+        rw [Column.step]
+        exact ih (by omega) _ next
+      rw [Nat.pow_succ]
+      omega
+  have endBound := tail cap (Nat.le_refl _)
+  rw [Nat.add_sub_cancel] at endBound
+  exact width_bound m cap _ (starts m (Nat.le_refl _)) (covers_sound _ _ _ closed)
+    endBound x n hn hx
 
 end Window
 
+set_option maxHeartbeats 0 in
 /-- The width may include arbitrarily many high padding zeros. -/
 theorem shrink21 (x n : Nat) (hn : 21 ≤ n) (hx : x < 2^n) :
-    run 14247 x 21 < 2^(n-1) :=
-  Window.bound Window.invariant Window.starts (Window.covers_sound _ _ _ Window.closed_ok)
-    (Window.drain_bound 20 (Nat.le_refl _)) x n hn hx
+    run 14247 x 21 < 2^(n-1) := by
+  rw [show n-1 = n-21+20 by omega]
+  exact Window.certificate 21 20 Window.layer rfl
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) x n hn hx
+
+set_option maxHeartbeats 0 in
+/-- Starting one more scan costs no extra zero-tail column. -/
+theorem shrink22 (x n : Nat) (hn : 22 ≤ n) (hx : x < 2^n) :
+    run 14247 x 22 < 2^(n-2) := by
+  rw [show n-2 = n-22+20 by omega]
+  exact Window.certificate 22 20 Window.layer22 rfl
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) x n hn hx
 
 /-- Claude's 80-bit witness loses just one bit. -/
 theorem tight21 :

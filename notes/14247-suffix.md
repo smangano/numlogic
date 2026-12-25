@@ -38,7 +38,7 @@ internally. This excludes the earlier $(BCC)^k BC$ example.
 
 ## What the combined rule misses
 
-At width 23, the first width above the [kernel-checked range](../lean/SmallMachine14247Finite.lean),
+At width 23, the first width above the original 22-bit cutoff,
 a list had to pass all three conditions.
 
 1. Every five consecutive states occur together somewhere in a real

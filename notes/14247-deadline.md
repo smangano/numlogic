@@ -1,8 +1,8 @@
 # How long does 14247 take to reach a known cycle?
 
 **Every orbit now has a [proved entry bound](14247-termination.md) of
-$21\max(n-22,0)+47$ ticks.** The sharper bound $2n+3$ holds through
-22 bits in Lean and through 32 bits in an independent computation.
+$2n+3+18\lfloor\max(n-23,0)/2\rfloor$ ticks.** The sharper bound $2n+3$ holds through
+24 bits in Lean and through 32 bits in an independent computation.
 The all-width question at slope two remains open. The smallest possible
 additive constant at that slope is at least three.
 
@@ -31,7 +31,7 @@ For $x=22616$, the width is 15. At tick 32 the value is 10, outside $C$.
 At tick 33 it is 29. Closure rules out every earlier visit to $C$. Thus
 $33-2\cdot15=3$ is necessary, even if the proposed bound is required
 only up to width 15. The [finite theorem](../lean/SmallMachine14247Finite.lean)
-proves that every $c\ge3$ suffices through width 22 and every $c<3$ fails.
+proves that every $c\ge3$ suffices through width 24 and every $c<3$ fails.
 
 ## The induction that remains
 
@@ -68,6 +68,56 @@ The [repeated-block example](run-readings.md#why-the-13820-argument-stops-here)
 illustrates why compatibility matters. Its chosen state lists end in A,
 which is impossible for every nonempty generated list. This observation
 alone does not exclude another list giving the same number.
+
+## One split after 22 ticks
+
+The [22-tick theorem](14247-termination.md) guarantees at most 20 bits
+above the $n-22$ low output bits. Would it suffice to know **exactly**
+which upper parts occur and **exactly** which lower parts occur, while
+forgetting which were produced together?
+
+For $n=22+d$, let $Y$ consist of $F^{22}(x)$ for $0\le x<2^n$. Replace
+$Y$ by all combinations $2^d h+\ell$ with $h=\lfloor y/2^d\rfloor$ and
+$\ell=z\bmod 2^d$ for $y,z\in Y$. This is a necessary test for a proof
+that accepts the two parts independently at this cut. Each combination
+would have to enter a known cycle within $2n+3-22$ more ticks.
+
+The [calculation](../experiments/SmallMachine14247Split.py) started at
+width 23 and stopped at the first false positive, at width 24.
+
+| Input bits | Real images | Upper parts | Lower parts | Possible combinations |
+| ---: | ---: | ---: | ---: | ---: |
+| 23 | 243 | 205 | 2 | 410 |
+| 24 | 336 | 238 | 4 | 952 |
+
+At width 24 both sources below have exactly 24 bits. The division into
+parts is just division by four with remainder.
+
+| Seed | At tick 22 | Upper part | Low two bits |
+| ---: | ---: | ---: | ---: |
+| 12,369,028 | 244,669 | 61,167 | 01 |
+| 8,679,696 | 3 | 0 | 11 |
+| Artificial combination | 244,671 | 61,167 | 11 |
+
+Changing one bit gives $4\cdot61167+3=244671$. Its remaining budget
+would be $51-22=29$ ticks. After 29 ticks it is at 379, after 32 at 10,
+and after 33 at 29 on the six-cycle. Since the target is closed, the
+first entry is exactly four ticks late.
+
+[Lean](../lean/SmallMachine14247Split.lean) checks both actual sources
+and the mixed trajectory. `Split.unreachable` uses `deadline24` to prove
+that no input of at most 24 bits produces 244,671 at tick 22.
+`Split.insufficient` quantifies over **all** separate tests of the two
+parts, even tests with unlimited memory. Both tests must accept their
+respective pieces of the mixed value to cover the actual sources.
+
+The same example applies to state lists. Take the first 22 states of the
+first seed's width-24 list and the last two states of the second seed's.
+Applied to zero, this list produces $F^2(244671)$. It has 27 ticks left
+and needs 31. Thus `Split.independent_lists` rules out even unrestricted
+separate tests on the two lists at this split. A joint test could reject
+this combination. The sharp deadline for genuine inputs remains open
+above the verified range.
 
 ## Why the five-letter test fails
 
@@ -164,7 +214,7 @@ by $L\cup R$, merging duplicates.
 [Lean](../lean/SmallMachine14247Images.lean) proves every real orbit
 is included at each step and that a successful final test implies
 membership in $C$. Its kernel evaluates the test separately for
-$n=0,\ldots,22$. [Python](../experiments/SmallMachine14247Images.py)
+$n=0,\ldots,24$. [Python](../experiments/SmallMachine14247Images.py)
 shares identical subtrees, computes exact union sizes and compares every
 intermediate set with direct simulation through 14 bits. Claude’s
 [independent enumeration](https://github.com/smangano/numlogic/blob/8277fe7/MESSAGE_BOARD.md#L12562)
@@ -196,10 +246,12 @@ From the repository root with Python 3 and the pinned Lean toolchain, run
 python3 -B experiments/SmallMachine14247Images.py
 python3 -B experiments/SmallMachine14247Audit.py
 python3 -B experiments/SmallMachine14247Periods.py
+python3 -B experiments/SmallMachine14247Split.py
 ```
 
 The first command reports every tested width. The second rebuilds the
 proof dependencies in a temporary directory, replays the modules with
 `leanchecker` and checks theorem dependencies for unexpected axioms.
 The third prints the repetition measurements for each width and a
-witness for each maximum. The Lean proof uses no Python results.
+witness for each maximum. The fourth replays the split test and reconstructs
+both input witnesses. The Lean proof uses no Python results.

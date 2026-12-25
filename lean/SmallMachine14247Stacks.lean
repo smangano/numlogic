@@ -2,7 +2,7 @@ import Lean.Elab.Term
 import SmallMachine14247Growth
 
 /-!
-# Finite data for the 21-tick certificate of scanner 14247
+# Finite data for the 21- and 22-tick certificates of scanner 14247
 
 These functions only generate candidates. The checker proves the initial
 inclusions, closure and tail bound from the resulting literal trees.
@@ -46,18 +46,18 @@ private def image (grow : Bool) : Trie → Bool → Trie
 
 private def both (grow : Bool) (s : Trie) := union (image grow s false) (image grow s true)
 
-/-- Levels 1 through 20 of the growing stack, then one set covering
+/-- Levels 1 through m−1 of the growing stack, then one set covering
 the last level and every subsequent column. -/
-private def generate : List Trie × Trie := Id.run do
+private def generate (m : Nat) : List Trie × Trie := Id.run do
   let mut levels := []
   let mut s := leaf
-  for _ in [:20] do
+  for _ in [1:m] do
     s := both true s
     levels := s :: levels
   let mut fresh := both true s
   let mut seen := fresh
-  -- At most 3^21 distinct lists. Incomplete closure would fail the proof.
-  for _ in [:3^21] do
+  -- At most 3^m distinct lists. Incomplete closure would fail the proof.
+  for _ in [:3^m] do
     fresh := diff (both false fresh) seen
     if let empty := fresh then break
     seen := union fresh seen
@@ -77,20 +77,24 @@ private def quoteTrie : Trie → Lean.Expr
   | node a b c =>
     Lean.mkApp3 (Lean.mkConst ``Trie.node) (quoteTrie a) (quoteTrie b) (quoteTrie c)
 
-elab "windowTables" : term => do
-  let (levels, s) := generate
+elab "windowTables " m:num : term => do
+  let (levels, s) := generate m.getNat
   let ts := leaf :: (levels ++ s :: drain s)
   return Lean.ShareCommon.shareCommon (← Lean.Meta.mkListLit (Lean.mkConst ``Trie) (ts.map quoteTrie))
 
 end Generate
 
-/- A literal certificate, with equal subtrees shared. Levels 0 to 20
-start the scans. Level 21 is closed under either bit. Each subsequent
-level accounts for another zero above the end of the input. -/
+/- In each list of literal tries, layer m is closed under either input.
+The next twenty layers consume the zero tail. Equal subtrees are shared. -/
 set_option maxHeartbeats 0 in
-noncomputable def tables : List Trie := windowTables
+noncomputable def tables : List Trie := windowTables 21
+
+set_option maxHeartbeats 0 in
+noncomputable def tables22 : List Trie := windowTables 22
 
 noncomputable def layer (i : Nat) : Trie := tables[i]?.getD empty
+
+noncomputable def layer22 (i : Nat) : Trie := tables22[i]?.getD empty
 
 noncomputable def invariant : Trie := layer 21
 

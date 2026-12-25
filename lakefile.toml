@@ -283,6 +283,7 @@ roots = [
   "SmallMachine14247Images",
   "SmallMachine14247Oscillator",
   "SmallMachine14247Periodic",
+  "SmallMachine14247Split",
   "SmallMachine14247Stacks",
   "SmallMachine14247Suffix",
   "SmallMachine14247Termination",

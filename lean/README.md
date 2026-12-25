@@ -367,9 +367,9 @@ the encoding on 1,024 inputs.
 | [SmallMachine14247Images.lean](SmallMachine14247Images.lean) | Proves soundness of the binary tree check for the forward images of a whole interval. |
 | [SmallMachine14247Window.lean](SmallMachine14247Window.lean) | Proves a general width estimate from the staggered starts, closure of a set of scanner lists and a bound on their outputs on zero. |
 | [SmallMachine14247Cover.lean](SmallMachine14247Cover.lean) | Verifies that the comparison of two trees checks the actual scanner step, including the optional start of a new copy. |
-| [SmallMachine14247Stacks.lean](SmallMachine14247Stacks.lean) | Constructs candidate trees for the 21 starts, both successors and 20 zero columns. |
-| [SmallMachine14247Contraction.lean](SmallMachine14247Contraction.lean) | Checks Claude’s 21-tick width decrease in the kernel. Three witnesses exclude every shorter interval. |
-| [SmallMachine14247Termination.lean](SmallMachine14247Termination.lean) | Proves entry by tick $21\max(n-22,0)+47$ and classifies all periodic words and their least periods. [Proof and replay](../notes/14247-termination.md). |
+| [SmallMachine14247Stacks.lean](SmallMachine14247Stacks.lean) | Constructs candidate trees for 21 and 22 starts, both successors and 20 zero columns. |
+| [SmallMachine14247Contraction.lean](SmallMachine14247Contraction.lean) | Checks a one-bit loss in 21 ticks and a two-bit loss in 22 ticks. Witnesses rule out shorter intervals. |
+| [SmallMachine14247Termination.lean](SmallMachine14247Termination.lean) | Proves entry by tick $2n+3+18\lfloor\max(n-23,0)/2\rfloor$ and classifies all periodic words and their least periods. [Proof and replay](../notes/14247-termination.md). |
 | [SmallMachineConservationAverage.lean](../mathlib/SmallMachineConservationAverage.lean) | Proves the uniform averaging identities and the padding bound for binary frames. |
 | [SmallMachineConservationReader.lean](../mathlib/SmallMachineConservationReader.lean) | Defines bit-preserving scanners and real-weighted readers. Bounds the difference between frame and canonical prices. |
 | [SmallMachineConservationMean.lean](../mathlib/SmallMachineConservationMean.lean) | Proves Claude’s S1, a bound on the absolute value of the mean one-tick price change. |
@@ -380,7 +380,8 @@ the encoding on 1,024 inputs.
 | [SmallMachineConservationClimb.lean](../mathlib/SmallMachineConservationClimb.lean) | Proves Claude’s climbing-pair criterion, including the slope bound and cancellation of end charges. |
 | [SmallMachineConservationOneState.lean](../mathlib/SmallMachineConservationOneState.lean) | Excludes every one-state reader with a nonincreasing price bounding width up to an additive constant on 1494 and on 14031. |
 | [SmallMachine14247Census.lean](SmallMachine14247Census.lean) | Removes 14247 after the two priced automata. Checks the nine remaining codes, their seven representatives and agreement with the parity test in [the original audit](SmallMachineMethodAudit.lean). |
-| [SmallMachine14247Finite.lean](SmallMachine14247Finite.lean) | Checks the deadline separately at widths 0 through 22 in the kernel and proves optimality on this range. |
+| [SmallMachine14247Finite.lean](SmallMachine14247Finite.lean) | Checks the deadline separately at widths 0 through 24 in the kernel and proves optimality on this range. |
+| [SmallMachine14247Split.lean](SmallMachine14247Split.lean) | Two full-width seeds rule out independent tests of the high and low parts at tick 22 and of the first 22 and last two scanner states at width 24. [Worked example](../notes/14247-deadline.md#one-split-after-22-ticks). |
 | [SmallMachineRunCensus.lean](SmallMachineRunCensus.lean) | Records the census after the 23649 and 13820 proofs. |
 | [SmallMachine40554.lean](SmallMachine40554.lean) | Changes the starting state of 13820 using a low one and proves the entry and run equations for 40554. |
 | [SmallMachine40554Entry.lean](SmallMachine40554Entry.lean) | Every orbit reaches zero or a single zero between an even low run of ones and an odd high run. |
@@ -442,7 +443,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachine14247Oscillator SmallMachine14247Growth SmallMachine14247Periodic \
     SmallMachine14247Deadline SmallMachine14247Boundary SmallMachine14247Suffix SmallMachine14247Combined \
     SmallMachine14247Window SmallMachine14247Cover SmallMachine14247Stacks SmallMachine14247Contraction \
-    SmallMachine14247Images SmallMachine14247Finite SmallMachine14247Termination \
+    SmallMachine14247Images SmallMachine14247Finite SmallMachine14247Split SmallMachine14247Termination \
     SmallMachine40554 SmallMachine40554Entry SmallMachine40554Return SmallMachine40554Cycles SmallMachineReturnCensus \
     SmallMachine13814Image SmallMachine13814Invariant SmallMachine13814Block SmallMachine13814Obstruction SmallMachine13814Six \
     SmallMachine13814Columns SmallMachine13814Grammar SmallMachine13814Cycles SmallMachine13814Counts \
