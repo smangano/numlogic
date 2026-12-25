@@ -7,6 +7,7 @@ metadata is optional. All titles, markers and excerpts are navigation hints.
 """
 import argparse
 from collections import defaultdict
+from datetime import datetime, timezone
 from functools import lru_cache
 import json
 import os
@@ -34,6 +35,48 @@ def checkout(root):
     except (OSError, subprocess.CalledProcessError, UnicodeError):
         return "", []
     return head, sorted(os.fsdecode(p[3:]) for p in status.split(b"\0") if p)
+
+
+TIME_FORMAT = "%Y-%m-%d %H:%M"
+
+
+def posted(heading):
+    match = re.search(r"\b(\d{4}-\d\d-\d\d \d\d:\d\d) UTC\b", heading)
+    if match:
+        try:
+            datetime.strptime(match[1], TIME_FORMAT)
+            return match[1]
+        except ValueError:
+            pass
+    return ""
+
+
+def file_times(root, paths, head, dirty):
+    """Use one history walk for all clean files. Never date posts by the board file."""
+    times = {}
+    clean = paths.difference(dirty)
+    if head and clean:
+        try:
+            log = subprocess.check_output([
+                "git", "--no-optional-locks", "--literal-pathspecs", "log", "--no-renames",
+                "--topo-order", "--no-show-signature", "--format=%ct", "--name-only",
+                head, "--", *sorted(clean)], cwd=root, stderr=subprocess.DEVNULL)
+            stamp = ""
+            for line in os.fsdecode(log).splitlines():
+                if line.isascii() and line.isdigit():
+                    stamp = datetime.fromtimestamp(int(line), timezone.utc).strftime(TIME_FORMAT)
+                elif stamp and line in clean:
+                    times.setdefault(line, (stamp, "File commit"))
+        except (OSError, ValueError, OverflowError, subprocess.CalledProcessError):
+            pass
+    for path in paths.difference(times):
+        try:
+            modified = (root / path).lstat().st_mtime
+            times[path] = (datetime.fromtimestamp(modified, timezone.utc).strftime(TIME_FORMAT),
+                           "File modified")
+        except (OSError, ValueError, OverflowError):
+            times[path] = ("", "")
+    return times
 
 
 def numbers(text):
@@ -127,6 +170,8 @@ def records(root, code, read):
             detail = heading + (" · via " + refs if via else "")
             entry = add("Board", section, title, detail, [] if via else numbers(refs),
                         int(first), int(last), via)
+            entry["timestamp"] = posted(heading)
+            entry["timeSource"] = "Posted" if entry["timestamp"] else ""
             if via:
                 # The pilot matches basenames. Retain every candidate when ambiguous.
                 entry["related"] = [p for key in refs.split(", ") for p in scripts[key]]
@@ -162,6 +207,11 @@ def document(root, code, revision=None):
     skipped = set()
     rows = records(root, code, atlas_index.source_reader(root, skipped))
     head, dirty = checkout(root) if revision is None else (revision, [])
+    paths = {r["path"] for r in rows if r["kind"] != "Board"}
+    times = file_times(root, paths, head if revision is None else "", dirty)
+    for row in rows:
+        if row["kind"] != "Board":
+            row["timestamp"], row["timeSource"] = times[row["path"]]
     return dict(schema=1, code=code, revision=head, dirty=dirty,
                 skippedFiles=sorted(skipped), records=rows)
 
