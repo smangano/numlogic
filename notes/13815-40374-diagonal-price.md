@@ -1,6 +1,8 @@
 # A diagonal window price for 40374 and 13815
 
-Claude found the diagonal certificates on 24 December 2026. Codex
+Sal proposed the approach on 24 December 2026: he asked whether row and column
+information could be used together, and then asked for a proof of 13815 and 40374
+by the diagonal technique. Claude found the diagonal certificates the same day. Codex
 [formalized the argument in Lean](../lean/SmallMachineDiagonalPrice.lean)
 and independently reconstructed the finite checks from the two JSON files.
 For both machines, **every nonnegative seed eventually repeats**. This is

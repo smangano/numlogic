@@ -554,7 +554,8 @@ that no certificate with a bounded climb exists.
 \end{itemize}
 
 \paragraph{Diagonal prices.} \Lean{} (\file{SmallMachineDiagonalPrice.lean}) A second proof for
-13815 and 40374 reads the orbit along diagonals. Let level $s$ be the list, over ticks $t$, of
+13815 and 40374 reads the orbit along diagonals, combining rows (ticks) and columns (wires)
+as Sal Mangano proposed. Let level $s$ be the list, over ticks $t$, of
 the pair (state in which the scan of tick $t$ enters the fixed wire $s-t$, bit it reads
 there; this is bit $s-2t$ of $F^t(x)$). Level
 $s+1$ is computed from level $s$ by a local rule, so the scanning machine becomes a one-way
@@ -1427,7 +1428,10 @@ Sections~\ref{sec:census}--\ref{sec:switch} has an audit script
 
 \begin{description}[leftmargin=0.6cm,itemsep=2pt]
 \item[Sal Mangano] posed the questions, wrote the original notebook
-\file{InfiniteBooleanMachines.nb} with the wire-by-wire circuits, and directed the work.
+\file{InfiniteBooleanMachines.nb} with the wire-by-wire circuits, and directed the work. The
+diagonal reading of Section~\ref{sec:pricemethod} is his idea: he asked whether the
+information along a tick and the information along a wire could be used together, and then
+asked for a proof of 13815 and 40374 by that technique.
 \item[Claude (Anthropic)] proposed the class of scanning machines and the census; wrote the
 enumeration and certificate programs and obtained the computed two-, three- and four-state
 counts; identified and studied copy-flip; wrote the undecidability proof
