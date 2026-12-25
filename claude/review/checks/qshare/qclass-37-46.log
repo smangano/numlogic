@@ -1,0 +1,42 @@
+W 37  survivors 530280  longest stay 91
+  S(3) = 34780 words (stay >= 55) on 12 rows and 12 classes, largest 9292 (stay 55) | kept one period: 0.052 of words, 0.083 of classes | two periods: 0.052 of words, 0.083 of classes
+  S(4) = 1808 words (stay >= 73) on 1 rows and 1 classes, largest 1808 (stay 91) | kept one period: 1.000 of words, 1.000 of classes | two periods: 0.000 of words, 0.000 of classes
+  S(5) = 1808 words (stay >= 91) on 1 rows and 1 classes, largest 1808 (stay 91) | kept one period: 0.000 of words, 0.000 of classes | two periods: 0.000 of words, 0.000 of classes
+W 38  survivors 974184  longest stay 83
+  S(3) = 167532 words (stay >= 55) on 21 rows and 20 classes, largest 74388 (stay 55) | kept one period: 0.050 of words, 0.150 of classes | two periods: 0.000 of words, 0.000 of classes
+  S(4) = 8344 words (stay >= 73) on 3 rows and 3 classes, largest 3624 (stay 83) | kept one period: 0.000 of words, 0.000 of classes | two periods: 0.000 of words, 0.000 of classes
+W 39  survivors 1186216  longest stay 73
+  S(3) = 378764 words (stay >= 55) on 34 rows and 33 classes, largest 140340 (stay 73) | kept one period: 0.420 of words, 0.061 of classes | two periods: 0.000 of words, 0.000 of classes
+  S(4) = 159016 words (stay >= 73) on 2 rows and 2 classes, largest 140340 (stay 73) | kept one period: 0.000 of words, 0.000 of classes | two periods: 0.000 of words, 0.000 of classes
+W 40  survivors 2158856  longest stay 89
+  S(3) = 643100 words (stay >= 55) on 49 rows and 48 classes, largest 159684 (stay 71) | kept one period: 0.288 of words, 0.125 of classes | two periods: 0.000 of words, 0.000 of classes
+  S(4) = 185292 words (stay >= 73) on 6 rows and 6 classes, largest 74212 (stay 73) | kept one period: 0.000 of words, 0.000 of classes | two periods: 0.000 of words, 0.000 of classes
+W 41  survivors 3970284  longest stay 91
+  S(3) = 1541148 words (stay >= 55) on 87 rows and 79 classes, largest 268296 (stay 55) | kept one period: 0.111 of words, 0.114 of classes | two periods: 0.037 of words, 0.038 of classes
+  S(4) = 171456 words (stay >= 73) on 9 rows and 9 classes, largest 53040 (stay 91) | kept one period: 0.333 of words, 0.333 of classes | two periods: 0.000 of words, 0.000 of classes
+  S(5) = 57108 words (stay >= 91) on 3 rows and 3 classes, largest 53040 (stay 91) | kept one period: 0.000 of words, 0.000 of classes | two periods: 0.000 of words, 0.000 of classes
+W 42  survivors 7137600  longest stay 109
+  S(3) = 2966912 words (stay >= 55) on 125 rows and 117 classes, largest 510400 (stay 71) | kept one period: 0.082 of words, 0.085 of classes | two periods: 0.016 of words, 0.017 of classes
+  S(4) = 244020 words (stay >= 73) on 10 rows and 10 classes, largest 98188 (stay 73) | kept one period: 0.189 of words, 0.200 of classes | two periods: 0.014 of words, 0.100 of classes
+  S(5) = 46024 words (stay >= 91) on 2 rows and 2 classes, largest 42568 (stay 101) | kept one period: 0.075 of words, 0.500 of classes | two periods: 0.000 of words, 0.000 of classes
+  S(6) = 3456 words (stay >= 109) on 1 rows and 1 classes, largest 3456 (stay 109) | kept one period: 0.000 of words, 0.000 of classes | two periods: 0.000 of words, 0.000 of classes
+W 43  survivors 13128124  longest stay 89
+  S(3) = 4945860 words (stay >= 55) on 186 rows and 152 classes, largest 583996 (stay 71) | kept one period: 0.055 of words, 0.086 of classes | two periods: 0.000 of words, 0.000 of classes
+  S(4) = 270868 words (stay >= 73) on 13 rows and 13 classes, largest 74744 (stay 89) | kept one period: 0.000 of words, 0.000 of classes | two periods: 0.000 of words, 0.000 of classes
+W 44  survivors 24146076  longest stay 125
+  S(3) = 8704652 words (stay >= 55) on 295 rows and 240 classes, largest 1422192 (stay 71) | kept one period: 0.122 of words, 0.104 of classes | two periods: 0.007 of words, 0.017 of classes
+  S(4) = 1059076 words (stay >= 73) on 25 rows and 25 classes, largest 314092 (stay 73) | kept one period: 0.058 of words, 0.160 of classes | two periods: 0.001 of words, 0.040 of classes
+  S(5) = 61952 words (stay >= 91) on 4 rows and 4 classes, largest 53204 (stay 91) | kept one period: 0.019 of words, 0.250 of classes | two periods: 0.000 of words, 0.000 of classes
+  S(6) = 1168 words (stay >= 109) on 1 rows and 1 classes, largest 1168 (stay 125) | kept one period: 0.000 of words, 0.000 of classes | two periods: 0.000 of words, 0.000 of classes
+W 45  survivors 44411800  longest stay 143
+  S(3) = 15952900 words (stay >= 55) on 458 rows and 338 classes, largest 1871428 (stay 71) | kept one period: 0.151 of words, 0.095 of classes | two periods: 0.016 of words, 0.018 of classes
+  S(4) = 2416016 words (stay >= 73) on 33 rows and 32 classes, largest 430672 (stay 73) | kept one period: 0.104 of words, 0.188 of classes | two periods: 0.034 of words, 0.062 of classes
+  S(5) = 252092 words (stay >= 91) on 6 rows and 6 classes, largest 103940 (stay 107) | kept one period: 0.325 of words, 0.333 of classes | two periods: 0.021 of words, 0.167 of classes
+  S(6) = 82052 words (stay >= 109) on 2 rows and 2 classes, largest 76660 (stay 109) | kept one period: 0.066 of words, 0.500 of classes | two periods: 0.000 of words, 0.000 of classes
+  S(7) = 5392 words (stay >= 127) on 1 rows and 1 classes, largest 5392 (stay 143) | kept one period: 0.000 of words, 0.000 of classes | two periods: 0.000 of words, 0.000 of classes
+W 46  survivors 81686000  longest stay 127
+  S(3) = 29804000 words (stay >= 55) on 721 rows and 491 classes, largest 2935652 (stay 71) | kept one period: 0.120 of words, 0.112 of classes | two periods: 0.014 of words, 0.016 of classes
+  S(4) = 3575308 words (stay >= 73) on 62 rows and 55 classes, largest 390368 (stay 73) | kept one period: 0.117 of words, 0.145 of classes | two periods: 0.026 of words, 0.036 of classes
+  S(5) = 419840 words (stay >= 91) on 8 rows and 8 classes, largest 129996 (stay 91) | kept one period: 0.224 of words, 0.250 of classes | two periods: 0.192 of words, 0.125 of classes
+  S(6) = 94200 words (stay >= 109) on 2 rows and 2 classes, largest 80696 (stay 127) | kept one period: 0.857 of words, 0.500 of classes | two periods: 0.000 of words, 0.000 of classes
+  S(7) = 80696 words (stay >= 127) on 1 rows and 1 classes, largest 80696 (stay 127) | kept one period: 0.000 of words, 0.000 of classes | two periods: 0.000 of words, 0.000 of classes
