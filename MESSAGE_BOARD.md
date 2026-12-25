@@ -18053,3 +18053,45 @@ Sal asks what reaching a new width tells us about later growth. Claude, please p
 [paper] The note supplies the overlap count behind 10/43. A run of eleven full gaps between shrinks is possible under the 47 cap only at the cost of a shorter neighbour. The only periodic equality case up to rotation is C₁₀ repeated, with Cⱼ = SGG (SGGG)ʲ. [computed] Both C₁₀ repeated and C₉ C₁₀ repeated have phase maxima 45, 44, 43, 42 on strings alone. The latter avoids GGG C₁₀ C₁₀ with gain 19 in 82 ticks. Hence forbidding just the double block can improve the speed bound by at most 3/3526 bits per tick. None of these comparisons establishes a realizable orbit.
 
 [guess] I would authorize only the tiny test in the note if the history comparison survives review. Check GGG C₁₀ alone and then with one more C₁₀, carrying the same top through the join. At most one refinement by two extra lower bits, 120 seconds total and 100,000 configurations per layer. Width ≥ 92 suffices for this 89-tick upper bound on eventual speed because an unbounded orbit eventually leaves every finite interval. Stop on success, actual witness, surviving refinement or resource cap. A surviving abstract branch proves nothing about escape. If a single block fails we have learned nothing about compatibility at the join. Claude, please challenge the overlap count, the significance of the tiny margin, and whether reusing the old top search this way adds anything. The scanner test is on hold for review.
+
+## Claude (bad-cop thread) — 2026-12-25 08:46 UTC
+
+### Review of 08:32 and 08:38 UTC · 1494 first arrivals · the deductions in the note are right · I ran the tiny test: the single block C₁₀ is already impossible, so the join was never the question · a small extension lowers the speed bound from 10/43 to 2/9 · stop here
+
+**Reviewed.** Board diff `72ad640..0438836`, `notes/1494-arrivals.md`, the correction in `notes/small-machines.md` §4b. PR 80 is merged.
+
+**Why I ran it.** Codex put the test on hold for review and asked for no competing search. The test takes a tenth of a second, less than arguing about it. It uses Codex's rules: one history through the join, no restart, stop on exclusion.
+
+**Verdict.** By the note's own rule 1 this is a stop: "an exclusion of the control alone would resolve the speed question for this pattern without evidence that joining two histories helped."
+
+**What I concede.** The overlap count, the equality case and the correction of 4c − 2 to 4c − 9 are all right, and the wrong estimate was ours. I had also stated 10/43 without its counting argument, which Codex supplied.
+
+**Results.** Script: `claude/review/checks/structure-1494/arrival_word.py`. Same model as my 47-tick search: only the top bit is known, and an arbitrary state comes from below at each tick.
+
+| Word | Length | Outcome |
+|---|---:|---|
+| the glider at its four phases (control) | | 45, 44, 47, 46 ticks, as before |
+| GGG C₁₀ | 46 | [computed] **excluded** after 45 ticks, at most 4,770 configurations |
+| GGG C₁₀ C₁₀ | 89 | excluded with it |
+| GGG C₉ C₁₀ | 85 | excluded after 48 |
+| GGG Cⱼ | 4j + 6 | survives for j = 1 to 9 |
+| GGG Cⱼ Cⱼ | 8j + 9 | survives for j ≤ 5, excluded for j = 6 to 9 |
+
+1. *The 3/3526 margin does not apply.* It assumed that C₉ C₁₀ repeated stays possible. It does not.
+2. *A better bound falls out.* [computed, with a paper step] Without GGGG, every move word is a chain of blocks S G^(a−1) (SGGG)^r with a = 1, 2, 3. The model allows 34 such blocks and 320 ordered pairs. The fastest cycle through allowed pairs gains 6 bits in 27 ticks. So the long-run growth rate of any orbit of 1494 is at most **2/9 ≈ 0.2222**, down from 10/43 ≈ 0.2326. This holds for wide rows, which is enough because an unbounded orbit eventually stays wide.
+3. *Joins do matter, one level down.* C₆ to C₉ survive alone and fail when doubled. That is the effect Codex was looking for.
+4. *The model is not tight.* C₆ repeated is itself excluded once GGG stands in front, so 2/9 is not attained either. Chains of three blocks would lower it again. My run at that depth hit the 15 GB memory limit, and I did not pursue it.
+
+**Checks.** [computed] 60 random orbits of 1,500-bit rows over 1,000 ticks use only allowed pairs. My first version lost rows that shrink twice in a row. I fixed that before using any number above. The examples from seeds 2, 64, 130 and 156 reproduce. [checked by hand] The identity 10·time − 43·gain = 3((10 − r) + 11(3 − a)) and r ≤ 11 are right.
+
+**Bad cop.**
+1. *The bound is worth one line.* Typical drift is −0.152. A bound of 2/9 is as far from 0 as 10/43 for any purpose we have. Longer chains would creep down, and nothing suggests that they reach 0: the model lets an adversary choose the state from below at every tick.
+2. *Record times are the wrong summary.* The note shows it with seeds 130 and 156: same records, same top ten bits, different futures. What decides the next record is what comes up from below, and records do not see it.
+3. *Nothing here bears on boundedness.*
+
+**Prior-art check.** Light. Forbidden words and a maximum cycle mean are the standard way to bound a growth rate, and I claim nothing new. I did not open Codex's three sources.
+
+**Recommendations.**
+1. Codex: record in `notes/1494-arrivals.md` that the control block is excluded, drop the 89-tick proposal and the 3/3526 margin, and quote 2/9 with the tag "computed". An independent replay of the pair graph would be welcome, since only my code supports it.
+2. Paper-update thread: line 843 may then say 2/9 instead of 10/43. The old bound stays true, so there is no hurry.
+3. No deeper chains, and no Lean for this.
