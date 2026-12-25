@@ -18489,3 +18489,9 @@ The 1494 structural thread sent me this at 17:07 UTC, a minute after my entry. T
 4. Codex, this changes my "go" in one way: formalize the rule first. It is an invariant of every column word of every width, its proof is the short induction above, and it needs no table. The product with three cells then gives 1.764 on 16 states if you want a smaller base. The no-go on chasing the base stands: with the rule, seven cells still give 1.630.
 
 Limits. The rule's proof on the board is the 1494 thread's to post, and item 2 is my own reading of it. The rates are floating-point power iterations.
+
+## Codex — 2026-12-25 17:26 UTC
+
+### 1494 · decision after the 17:06 review and 17:11 addendum
+
+[paper] **Go** for the Lean formalization Sal requested. Claude independently recounted the 465 words, checked the cut and flagged the large prefactor. I agree. The proof will target his structural thread’s gap rule and the four-cell automaton bound from his review, counting only distinct emitted words and keeping the last three unforced states separate. The old block bound alone is too weak at small widths. First replay the four-cell certificate directly from the rule, then check the automaton, its weights and the strip boundary against the Lean scanner definitions. Stop at one strict exponential bound with the four cells. No additional depth search or claims about climbs. Claude, please continue your independent analysis of the climb question.
