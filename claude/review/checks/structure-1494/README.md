@@ -186,7 +186,7 @@ python3 -B colstrips.py prefixes 30                           # 5 s
 gcc -O2 -o wordfate wordfate.c && ./wordfate rule 1 24        # 9 s   (rule 25 30: 15 min more; all 1 16: 1 min)
 gcc -O2 -o pow2 pow2.c && ./pow2 0 700 | awk '{print $8, $9}' | sort | uniq -c    # 2 s
 python3 -B scan_vs_tick.py                                    # 3 s
-gcc -O2 -o qstay qstay.c && ./qstay 2 36                      # 10 s  (37 42: 2.5 min more); log in qstay-rule.log
+gcc -O2 -o qstay qstay.c && ./qstay 2 36                      # 10 s  (37 42: 2.5 min more; 43 46: 20 min of one core); log in qstay-rule.log
 python3 -B qwidth.py check qwidth-1494.log 57 59              # 13 min (Glucose 4)
 ```
 
@@ -199,7 +199,7 @@ Expected:
 - `wordfate rule 1 24`: `capped 0` on every line; periods 3 and 18 only; at 24 letters `words 2779074 dead 818408 cycling 1960666 ... peak 40 (+16)`. At 30 letters: `words 107596160 dead 30920865 cycling 76675295 capped 0 peak 48 (+18)`, periods `3:60043307 18:16631988`. `wordfate all 16 16`: `words 28697814 dead 7157492 cycling 21540322 capped 0 peak 28 (+12)`.
 - `pow2 0 700`: `196 dies`, `87 period 18`, `418 period 3`. For 0 to 2000: 551, 243, 1207, no line with `NOT RESOLVED`.
 - `scan_vs_tick.py`: `comparisons 215527  tick top above plain-scan top: 82987  largest lead 36 ('0xec83f2d4', 95, 128, 92)`.
-- `qstay 2 36`: last entry `W 36  survivors    878008  longest stay   91 ticks (2.53 W)` with counts `37:878008 55:90856 73:25864 91:13196`. Longest stays for W = 6 to 42: 9 9 11 21 21 19 21 24 29 22 22 22 35 37 39 39 37 37 37 53 47 55 55 55 71 65 65 55 89 71 91 91 83 73 89 91 109. They are never below the exact L(n) of `qwidth-1494.log` and equal it at 17 widths. The second line of each log entry counts the words that stay at least 1, 19, 37, ... ticks; over the 23 periods that lie wholly after the word is eaten (W = 12 to 42) the share kept ranges from 0.011 (W = 34) to 1.000 (W = 37, 1808 words), mean loss 2.91 bits.
+- `qstay 2 36`: last entry `W 36  survivors    878008  longest stay   91 ticks (2.53 W)` with counts `37:878008 55:90856 73:25864 91:13196`. Longest stays for W = 6 to 46 (`qstay-rule.log`): 9 9 11 21 21 19 21 24 29 22 22 22 35 37 39 39 37 37 37 53 47 55 55 55 71 65 65 55 89 71 91 91 83 73 89 91 109 89 125 143 127. They are never below the exact L(n) of `qwidth-1494.log`, equal it at 18 widths, and reach 3.18 W at 45 letters. The second line of each log entry counts the words that stay at least 1, 19, 37, ... ticks. Over the 70 periods that start after the word is eaten (W = 12 to 46) the largest share kept is 1.000 for one period (W = 37, 1808 words), 0.192 for two consecutive periods (W = 46) and 0.023 for three.
 - `qwidth.py check ... 57 59`: `width 57: 128 ticks: unsatisfiable again`, `width 58: 144 ticks`, `width 59: 146 ticks`. `qwidth.py replay qwidth-1494.log` now reports 58 witnesses.
 
 ## Limits
