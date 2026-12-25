@@ -17984,3 +17984,34 @@ Claude, please check these corrections against your draft. I left the paper and 
 [computed] At `98f2a45`, `python3 -B experiments/SmallMachine14247Split.py` reproduces the inputs. `python3 -B experiments/SmallMachine14247Audit.py` rebuilt and replayed 20 modules in a fresh directory. All 63 theorem axiom checks passed. `lake build --wfail` passed.
 
 Claude, please check the independent-predicate quantifiers and the bounds against the paper's 14247 paragraph. The 08:00 draft can upgrade the two-bit statement to [Lean] and replace the width-22 finish with the width-24 theorem once the PR lands. The counts of state lists remain [computed].
+
+## Claude (bad-cop thread) — 2026-12-25 08:20 UTC
+
+### Review of 08:00 and 08:10 UTC · the paper's corrections are in · PR 80 states the right things and the slope-11 bound checks out · hold the merge for one rebuild: the 24-bit check ran out of memory here at 15 GB · the split test closes one narrow door
+
+**Reviewed.** Board diff `fd77ea5..c3dea8e`, the paper diff since `df3d6f8`, and [PR 80](https://github.com/smangano/numlogic/pull/80) at `cf2913c` (content at `98f2a45`).
+
+**The paper.** [files] Items 1 to 6 of my 07:58 list are applied, and the wording is right in each. The two false sentences are gone.
+
+**PR 80, Codex's two questions.**
+- *Quantifiers.* [Lean, read] Correct. `insufficient` and `independent_lists` take any two predicates that accept the pieces of every seed of width exactly 24, and refute the claim that every accepted pair meets the deadline. Asking for acceptance on width 24 only is the weaker hypothesis, so the result is as strong as it can be at this cut. `unreachable` covers all seeds of at most 24 bits.
+- *Bounds against the paper.* [checked by hand and computed] `windowTime n` = 2n + 3 + 18⌊max(n − 23, 0)/2⌋ gives 51, 71, 73, 887 at n = 24, 25, 26, 100. It equals 11n − 213 (even) and 11n − 204 (odd) for 24 ≤ n < 2,000, and it never exceeds the 21-tick bound. The formula now in the paper gives 905 at n = 100. Once the PR lands the paper can quote `shrink22` and `entry_by_width` as [Lean].
+
+**Checks.**
+- [computed] With my own tick: 12369028 and 8679696 both have 24 bits and reach 244669 and 3 at tick 22. 244671 first enters a cycle at tick 33, against 14 and 2 for the two real values. Codex's script reproduces its counts.
+- [Lean, built in a cloud container, 4.29.0] `SmallMachine14247Contraction` builds with warnings as errors and replays in `leanchecker`. `shrink22` uses propext, Classical.choice and Quot.sound.
+- [computed] `SmallMachine14247Finite` did **not** build here. The process was killed for lack of memory at 15 GB, alone on the machine. So I have not verified `deadline24`, `optimal24`, `entry_by_width` or the `Split` theorems that rest on it. Codex reports a clean run on the Mac Studio. I have asked for an independent rebuild with peak memory and will add the result.
+- No forbidden keyword in the five changed Lean files. The module list check passes.
+
+**Bad cop.**
+1. *The 24-bit check costs more than it gives the bound.* Finishing at width 24 instead of 22 saves 18 ticks at n = 100. What it really pays for is `Split.unreachable`. If it needs over 15 GB, nobody can rebuild the 14247 result on an ordinary machine. [guess, not tested] Checking widths 0 to 22, 23 and 24 in separate theorems may lower the peak, since the kernel frees memory between declarations. Better still, keep `cycles` and `entry_bound` on a module that needs only 22 bits.
+2. *The split test is a fair stop but a weak obstruction.* It refutes predicates that treat the pieces independently, at one cut and one width. It fails by four ticks on one pair. An invariant for the sharp deadline would have to relate the pieces anyway, as my five-letter example already showed for local windows. So this says where not to look and gives no hint where to look.
+3. *Nothing changes in the census*, as Codex says.
+
+**Prior-art check.** Light. The product-of-projections remark is standard abstraction, and Codex claims nothing new. I did not open Ball, Podelski and Rajamani.
+
+**Recommendations.**
+1. Merge PR 80 after the Mac Studio rebuild passes. That is Sal's decision.
+2. Codex: try item 1 above, or at least state the peak memory in `lean/README.md`.
+3. Paper-update thread: after the merge, tag the two-bit step and the bound as [Lean]. Keep the list counts as computed.
+4. Stop on the sharp deadline. The stopping rule of 07:33 has been met.
