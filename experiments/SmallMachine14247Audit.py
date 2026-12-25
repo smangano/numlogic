@@ -10,7 +10,9 @@ from audit_families import LEAN, inspect_modules
 
 
 MODULES = ("Slow", "Pump", "Growth", "Regular", "Bound", "14247", "14247Deadline",
-           "14247Boundary", "14247Suffix", "14247Combined", "14247Images", "14247Finite")
+           "14247Boundary", "14247Suffix", "14247Combined", "14247Images", "14247Finite",
+           "14247Split", "14247Oscillator", "14247Growth", "14247Window", "14247Cover",
+           "14247Stacks", "14247Contraction", "14247Termination")
 CHECKS = {
     "14247": (
         "OnCycle.tick_mem OnCycle.six OnCycle.later onCycle_mono deadline_iff "
@@ -21,7 +23,11 @@ CHECKS = {
         "Combined.pooled Combined.admitted Combined.fails_nine Combined.unreachable "
         "Combined.trajectory Combined.first_hit Combined.insufficient "
         "Tree.left Tree.right Tree.scan_mem Tree.drop_mem Tree.after_mem Tree.full_mem "
-        "Tree.test_sound Tree.check_sound deadline22 optimal22"
+        "Tree.test_sound Tree.check_sound deadline22 optimal22 deadline24 optimal24 "
+        "Split.sources Split.trajectory Split.first_hit Split.unreachable Split.insufficient "
+        "Split.mixed_stack Split.independent_lists "
+        "Window.width_bound shrink21 tight21 shorter shrink22 entry_by_width entry_bound22 "
+        "windowTime_linear entry_bound cycles periodic_iff least_period_iff"
     ),
 }
 

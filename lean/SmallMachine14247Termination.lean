@@ -4,8 +4,8 @@ import SmallMachine14247Contraction
 /-!
 # Entry and exact periods for the original tick of 14247
 
-Each 21-tick window removes at least one bit while the width exceeds 22.
-The existing finite theorem handles the last 22 bits in at most 47 ticks.
+Each 22-tick window removes at least two bits while the width exceeds 24.
+The finite theorem handles the last 23 or 24 bits in 49 or 51 ticks.
 This linear upper bound leaves the proposed sharp deadline 2n + 3 open.
 -/
 
@@ -50,24 +50,42 @@ theorem least_six {x : Nat} (hx : x ∈ [15,29,58,117,30,59]) : LeastPeriod x 6 
     exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hx)
   exact ⟨by decide, onCycle.six, fun t ht lt => table x hx ⟨t,lt⟩ ht⟩
 
-private theorem entry_aux (k x : Nat) (hx : width x ≤ 22 + k) :
-    OnCycle (run 14247 x (21*k + 47)) := by
-  induction k generalizing x with
-  | zero => exact onCycle_mono (deadline22 x (by omega)) (by omega)
-  | succ k ih =>
-    have short := shrink21 x (22 + k.succ) (by omega) ((width_iff _ _).mp hx)
-    have le := (width_iff _ _).mpr short
-    rw [show 21*k.succ + 47 = 21 + (21*k + 47) by omega, run_add]
-    exact ih _ (by omega)
+/-- Strip pairs of bits until at most 24 remain. Each pair costs 22 ticks
+instead of the four in the proposed sharp deadline. Natural subtraction
+gives no extra term for any width up to and including 24. -/
+def windowTime (n : Nat) : Nat := 2*n + 3 + 18*((n-23)/2)
 
+/-- A bound for the entire padded interval, including shorter words. -/
+theorem entry_by_width (n x : Nat) (hx : x < 2^n) :
+    OnCycle (run 14247 x (windowTime n)) := by
+  induction n using Nat.strongRecOn generalizing x with
+  | ind n ih =>
+    by_cases h : n ≤ 24
+    · have hw := (width_iff x n).mpr hx
+      exact onCycle_mono (deadline24 x (by omega)) (by unfold windowTime; omega)
+    · have short := shrink22 x n (by omega) hx
+      rw [show windowTime n = 22 + windowTime (n-2) by unfold windowTime; omega, run_add]
+      exact ih (n-2) (by omega) _ short
+
+/-- Entry time with leading coefficient 11 and a parity-dependent offset. -/
+theorem entry_bound22 (x : Nat) :
+    OnCycle (run 14247 x (windowTime (width x))) :=
+  entry_by_width _ _ ((width_iff _ _).mp (Nat.le_refl _))
+
+theorem windowTime_linear (n : Nat) (h : 24 ≤ n) :
+    windowTime n = 11*n - 213 + 9*(n%2) := by
+  unfold windowTime
+  omega
+
+/-- Retain the original 21-tick bound as a corollary. -/
 theorem entry_bound (x : Nat) :
     OnCycle (run 14247 x (21*(width x - 22) + 47)) :=
-  entry_aux _ x (by omega)
+  onCycle_mono (entry_bound22 x) (by unfold windowTime; omega)
 
 theorem cycles : Cycles 14247 := by
   refine ⟨flushes, fun x => ?_⟩
-  let t := 21*(width x - 22) + 47
-  exact ⟨t,t+6,by omega,by rw [run_add _ _ t 6]; exact (entry_bound x).six.symm⟩
+  let t := windowTime (width x)
+  exact ⟨t,t+6,by omega,by rw [run_add _ _ t 6]; exact (entry_bound22 x).six.symm⟩
 
 /-- The two listed cycles exhaust all periodic points. To see necessity,
 take a multiple of the return time at least as large as the entry bound. -/
@@ -79,7 +97,7 @@ theorem periodic_iff (x : Nat) :
       induction k with
       | zero => rfl
       | succ k ih => rw [Nat.mul_succ, run_add, ih, ret]
-    have hit := onCycle_mono (entry_bound x) (Nat.le_mul_of_pos_left _ hp)
+    have hit := onCycle_mono (entry_bound22 x) (Nat.le_mul_of_pos_left _ hp)
     rwa [back] at hit
   · exact fun h => ⟨6,by decide,h.six⟩
 
