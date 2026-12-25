@@ -174,6 +174,34 @@ Expected:
 
 The outputs of `chainclimb` and `usedrows` are tables of counts; the note quotes them in Section 4.
 
+## Fifth pass: column words
+
+Note: [notes/1494-columns.md](../../../../notes/1494-columns.md).
+
+```
+python3 -B colrule.py 22                                      # under 1 s
+python3 -B colbulk.py 24 hankel                               # 3 s, 0.3 GB
+python3 -B colstrips.py orbit                                 # 1 s
+python3 -B colstrips.py prefixes 30                           # 5 s
+gcc -O2 -o wordfate wordfate.c && ./wordfate rule 1 24        # 9 s   (rule 25 30: 15 min more; all 1 16: 1 min)
+gcc -O2 -o pow2 pow2.c && ./pow2 0 700 | awk '{print $8, $9}' | sort | uniq -c    # 2 s
+python3 -B scan_vs_tick.py                                    # 3 s
+gcc -O2 -o qstay qstay.c && ./qstay 2 36                      # 10 s  (37 42: 2.5 min more); log in qstay-rule.log
+python3 -B qwidth.py check qwidth-1494.log 57 59              # 13 min (Glucose 4)
+```
+
+Expected:
+
+- `colrule.py 22`: `17007 words (5158 at column 22), rule violations 0, pairing-form mismatches 0`; `kappa grows by 1 mod 3 per column above the input: ... exceptions 0`; allowed words `[3, 7, 15, 29, 55, 103, 191, 353, 651, 1199, 2207, 4061]`; `growth at length 40: 1.83929`.
+- `colbulk.py 24 hankel`: last table row `24   332530   16.6748   0.5565     9.269`; `h = 0.4866 bits per tick`; `gap rule on the 332530 words of 24 ticks: 0 violations`; ranks 14, 24, 44, 77, 87 for the five tables.
+- `colstrips.py orbit`: seven lines ending in `= Q` (columns 56 to 202), then a line whose last wait is 5; `mismatches 0`.
+- `colstrips.py prefixes 30`: 12, 356, 1604, 37236 prefixes at lengths 12, 18, 24, 30.
+- `wordfate rule 1 24`: `capped 0` on every line; periods 3 and 18 only; at 24 letters `words 2779074 dead 818408 cycling 1960666 ... peak 40 (+16)`. At 30 letters: `words 107596160 dead 30920865 cycling 76675295 capped 0 peak 48 (+18)`, periods `3:60043307 18:16631988`. `wordfate all 16 16`: `words 28697814 dead 7157492 cycling 21540322 capped 0 peak 28 (+12)`.
+- `pow2 0 700`: `196 dies`, `87 period 18`, `418 period 3`. For 0 to 2000: 551, 243, 1207, no line with `NOT RESOLVED`.
+- `scan_vs_tick.py`: `comparisons 215527  tick top above plain-scan top: 82987  largest lead 36 ('0xec83f2d4', 95, 128, 92)`.
+- `qstay 2 36`: last entry `W 36  survivors    878008  longest stay   91 ticks (2.53 W)` with counts `37:878008 55:90856 73:25864 91:13196`. Longest stays for W = 6 to 42: 9 9 11 21 21 19 21 24 29 22 22 22 35 37 39 39 37 37 37 53 47 55 55 55 71 65 65 55 89 71 91 91 83 73 89 91 109. They are never below the exact L(n) of `qwidth-1494.log` and equal it at 17 widths.
+- `qwidth.py check ... 57 59`: `width 57: 128 ticks: unsatisfiable again`, `width 58: 144 ticks`, `width 59: 146 ticks`. `qwidth.py replay qwidth-1494.log` now reports 58 witnesses.
+
 ## Limits
 
 - The forward census (`ring.c`) finds cycles of width below CAP only. I used 4096. The widest cycle found has 354 bits. The backward census (`basin.c`) has no such limit and gives the same lists for every period up to 30, so those lists are complete.
@@ -183,3 +211,4 @@ The outputs of `chainclimb` and `usedrows` are tables of counts; the note quotes
 - The growth frequency and the climb tail are measurements.
 - Third pass: the free model allows more than real rows do, so its answers are upper bounds; the note says "exact" only where an exact-model witness is given too. Unsatisfiable formulas were solved by two solvers, but no proof files were produced or checked. `cegar.py` is a search: the log is the result, and `cegar_check.py` is the proof of the ceiling for that log.
 - Fourth pass: `qcost.py`, `chainclimb.c` and `usedrows.c` are Monte Carlo. The splitting estimate loses its diversity after about 7 periods with 20,000 particles and after 12 with 400,000 (a period that costs 0 bits is the sign), so costs beyond 10 periods are not measured. The upper bounds of `qwidth-1494.log` are UNSAT answers of two solvers for widths 31 to 56 and exhaustive runs for most widths up to 30; no proof certificates were kept.
+- Fifth pass: `colbulk.py` works in floating point and drops words whose chance falls below 2^(-2T-30); the word counts agree with a dense computation over all 3^T words for T up to 10 (3, 7, 15, 27, 49, 87, 149, 257, 433, 703). The entropy rate 0.4866 is an extrapolation. `wordfate.c` and `pow2.c` detect a cycle by Brent's method, so "ticks" there is the time of detection, up to about twice the time of entry. The rows covered by `wordfate.c` are narrower than 49 bits and so lie inside the exhaustive search below 2^50 of `../merged-search/`.

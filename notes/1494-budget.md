@@ -47,6 +47,8 @@ exact model of `satclimb.py` gives it for every $n \le 56$ (`qwidth.py`, log in 
   (`qclass.c`) gives the same $L(n)$.
 - **Linear growth.** $L(n) \le 2.74\,n$ for all $n \le 56$, with equality at $n = 50$. The least width that stays
   $j$ whole periods is 11, 19, 30, 38, 41, 47, 50, 56 for $j = 1,\ldots,8$: about 6.4 more bits per period.
+  *Added in the fifth pass* ([1494-columns.md](1494-columns.md), Section 7): $L(57) = 127$, $L(58) = 143$,
+  $L(59) = 145$, so the bound holds for all $n \le 59$ and nine periods need at least 60 bits.
 - **Gain.** The best input of 56 bits, `0xcc431e79725be3`, follows $Q$ for 145 ticks; its width peaks at 80 bits at
   tick 144. The largest peak gain on $Q$ relative to the width is $22/50 = 0.44$, at 50 bits.
 - $L$ is not monotone: $L(30) = 65$ but $L(33) = 55$.
@@ -184,11 +186,18 @@ reaches width $n + h$. A bounded orbit of a deterministic map repeats. $\square$
   rigorously proved about upper bounds. What is proved for the real map is of the first kind: stopping-time
   densities (Terras) and almost-all statements (Tao, arXiv:1909.03562). The matching constant for 1494 would be
   about 1.55 in place of 2 `[guess]`.
-- **What 1494 has that $3x+1$ lacks** `[paper]`. $F$ is exactly two to one and both parents of a row make the same
-  move ([1494-structure.md](1494-structure.md), Section 7). So at tick $T$ the row is uniform on an explicit set: the
-  rows whose top spells a past of the right net gain. For $3x+1$ the conjugacy with the shift is known (`[cited]`
-  Bernstein and Lagarias 1996) but the values after $n$ steps have no such description. A proof of the missing
-  lemma would have to use this.
+- **What 1494 has that $3x+1$ lacks** `[paper]`. $F$ is exactly two to one, and the move into a row that contains
+  a zero is decided by the row ([1494-structure.md](1494-structure.md), Section 7). In the wide limit the row at
+  tick $T$ is uniform on an explicit set: the rows whose top spells a past of the right net gain. For $3x+1$ the
+  conjugacy with the shift is known (`[cited]` Bernstein and Lagarias 1996) but the values after $n$ steps have no
+  such description. A proof of the missing lemma would have to use this.
+  **Corrected on 25 December after Codex's review (board, 16:21 UTC).** An earlier version said that the row at
+  tick $T$ is uniform on that set and that both parents of a row make the same move. Neither holds in general. For
+  inputs of a fixed width the row is not uniform even when the whole move history is fixed: of the 11-bit inputs,
+  50 follow GGSGGSGGGSG and end on two rows, 14 on 7300 and 36 on 7303 (`[computed]` by Codex, rerun in the fifth pass). A row with no zero
+  can have parents that move in opposite ways: $F(1) = F(10) = 3$. The weight of a row $y$ is
+  $m_{n,T}(y)/2^{n-1}$, where $m_{n,T}(y)$ counts the inputs of width $n$ that reach $y$ at tick $T$. The missing
+  lemma is an estimate on the total weight of the rows with a large future climb.
 
 ## 6. The ceiling holds for 14031 and 18015 `[paper]` + `[computed]`
 
@@ -225,10 +234,13 @@ reaches width $n + h$. A bounded orbit of a deterministic map repeats. $\square$
   of chances of all 8-move words, cut as 4 moves by 4 moves, has 12 singular values above $10^{-3}$ and a 13th at
   $4.5 \cdot 10^{-4}$, out of at most 15, with no gap (`hankel.py` on the table of `topsum.c`, which is exact up to
   $2 \cdot 10^{-4}$) `[computed]`. So the
-  first part of (LD) needs a real proof about an infinite-state chain.
+  first part of (LD) needs a real proof about an infinite-state chain. *Qualified after Codex's review:* the rank
+  at one cut is a lower bound on the size of a hidden chain; it does not exclude a larger exact description.
 - **Certificates on a window of the top.** Any bound that reads a fixed number of top bits must allow the worst
-  arrivals from below, and with those the top climbs at $1/6$ for ever (third pass). The missing lemma cannot be
-  seen through a finite window.
+  arrivals from below, and with those the graph of allowed gaps has a cycle of rate exactly $1/6$ (third pass).
+  *Qualified after Codex's review:* the 150-tick free run does not show that the free top climbs at $1/6$ for
+  ever, nor that real rows sustain it; real rows reach it for 145 ticks. The missing lemma cannot be seen through
+  a finite window.
 - **One infinite top.** Rows of the same orbit one period apart share only 22 to 45 top bits, and the best inputs
   of different widths are not cuts of one object (third pass, Section 7). There is no traveling wave to analyse.
 - **The particle estimator** loses all diversity after about 7 periods with 20,000 particles and after 12 with
@@ -245,6 +257,9 @@ reaches width $n + h$. A bounded orbit of a deterministic map repeats. $\square$
    The concrete question is whether rows whose top spells a typical past are, below that top, uniformly distributed
    among the rows a fixed lower part can produce.
 3. Lean, when a statement above is worth it: the proposition of Section 5 and the transfer of Section 6 are short.
+
+*Fifth pass:* item 1 in the form "a price that falls on average" was tried and dropped, with the reason, in
+[1494-columns.md](1494-columns.md), Section 8.
 
 ## Reproduce
 
