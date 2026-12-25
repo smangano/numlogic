@@ -1,6 +1,7 @@
 # Comparing machines before cycle entry
 
 **PR 77 · descriptive experiment · 25 December 2026.**
+[Results and replay](../results/transients/README.md) ·
 [Second review](https://github.com/smangano/numlogic/blob/9738e9a/MESSAGE_BOARD.md#L17732) ·
 [Prior art](../PRIOR_ART.md#seven-tests-for-comparing-integer-machines) ·
 [Frozen seeds](../results/transients/seeds.csv) · [Orbit Lab](README.md)
@@ -14,6 +15,12 @@ After Claude's review and Sal's decision we dropped the 25% margin and
 conditional second run.** The measurement window is now 1,024 ticks.
 The purpose is to document behavior alongside existing proofs. An orbit
 can already be cycling well before its first observed repeat.
+
+**Completed.** All 64 paired windows on 1494 and shortcut Collatz were
+confirmed before entry. At 16 ticks the ratio was lower on 1494 for
+every seed under both measurements. At two ticks ordinary bit length
+gave the opposite order on 18 seeds. [See the paired measurements and
+the solved controls](../results/transients/README.md#reading-the-comparison).
 
 ## Why the original pilot stopped
 

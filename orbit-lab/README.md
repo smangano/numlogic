@@ -8,7 +8,7 @@ Orbit Lab traces a rule on exact nonnegative integers. Give it a JSON expression
 
 **[M10 · Choose a proof search](PROOF-SELECTION.md).** The new local driver learns from how circuits grow (G), a fixed Boolean circuit (B), short integer orbits (O) and their combinations. Run both proof methods, replay successes in Lean and refit on saved evidence without calling any AI service. The notebook includes a development run.
 
-**[Comparing machines before cycle entry](MACHINE-COMPARISONS.md)** uses 1,024-tick windows on 16 machines, including shortcut Collatz, solved controls and all seven open scanner representatives. It separates confirmed transients, windows touching a cycle and unresolved prefixes. The measurements describe the paths. Proofs are recorded separately.
+**[Comparing machines before cycle entry](MACHINE-COMPARISONS.md)** uses 1,024-tick windows on 16 machines, including shortcut Collatz, solved controls and all seven open scanner representatives. [Results, plot and replay](../results/transients/README.md) show how the measurement scale affects 1494 versus Collatz and why growing or flat widths can be misleading.
 
 ## Start in Wolfram
 
