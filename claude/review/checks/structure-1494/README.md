@@ -31,6 +31,16 @@ These scripts back [notes/1494-structure.md](../../../../notes/1494-structure.md
 | `cegar_check.py`, `cegar-1494.log` | Independent check of the log: every word unsatisfiable again with another solver, automaton rebuilt naively, ceiling certified by a potential on every edge with exact fractions. | 1 to 2 min |
 | `topsum.c`, `topsum_report.py` | Exact probabilities of all move patterns of T ticks for a wide random row, by enumeration of tops (note 7.2). The report prints how strongly the past changes the chance of a future pattern, the share of rows never below their starting width, and exponential moments. | 30 s for T = 8 |
 | `topgame.py` | Side experiment on the five growers (1611, 11286, 20358, 23643, 28724): keep the top K bits, let the scan arrive in any state and let any bits come into view from below; least change of width over many ticks. The game holds two of them to 6 bits of growth and makes the other three shrink, so the top alone cannot show growth. `test` checks the game against real orbits. | seconds to 1 min |
+| `qwidth.py`, `qwidth-1494.log` | Fourth pass ([notes/1494-budget.md](../../../../notes/1494-budget.md)). Longest stay on a periodic move word for every exact width in a range, by galloping and bisection on the exact model of `satclimb.py`. `check LOG LO HI` re-proves each upper bound of a log with Glucose 4. `replay LOG` replays every witness with a plain tick. The log holds the word $Q$ for widths 1 to 56. | widths 1 to 44: 2 min; 45 to 56: 20 min; check 31 to 56: 7 min |
+| `qclass.c` | `./qclass N`: over all N-bit inputs, the longest stay on $Q$, and at every 18th tick the inputs still on $Q$ and the distinct rows they have become. | 24 bits: 2 s; 28: 45 s; 30: 3 min |
+| `distinct.c` | `./distinct N TMAX`: the number of distinct rows $F^T(x)$ over all N-bit inputs $x$, for $T = 0, \ldots,$ TMAX. | 24 bits: 5 s; 28 bits: a few minutes, 2 GB |
+| `qcost.py` | Chance that an infinitely wide random row follows a periodic word, by multilevel splitting on the exact chain of the top. `test` compares the chain with the exact values 4/7, 13/21 and the 8-tick figure of `topsum.c`. | 20,000 particles, 12 periods: 13 s; 400,000: 6 min |
+| `chainclimb.c` | `./chainclimb SAMPLES BURN H SEED`: largest climb of the same chain during H ticks after BURN ticks, and the share of growth ticks (long-run value 0.6158). | 1.5 million samples: 26 min |
+| `usedrows.c` | `./usedrows N SAMPLES H SEED`: largest climb during H ticks of $F^N(x)$ for random N-bit $x$ (all bits used), and of a fresh random row of the same width. | 1.5 million samples of 96 bits: 11 min |
+| `sisters.py` | Tables 14031 and 18015 are 1494 with the scan started in state B and C (by renaming states), and a random test of the ceiling $w_t \le \max(w_0,143)+11+t/6$ on all three. | 15 s |
+| `dual.py` | Column words: `X NCOLS [STEP]` simulates input X (hex) in fixed columns and checks the rule $\sigma_{c+1} = \Phi(\sigma_c)$ on every column that starts empty. | 1 s |
+| `plainscan.py` | `T HMAX`: speed of the top under the plain scan (nothing dropped) for every odd start up to HMAX. | 45 s for 2048 255 |
+| `hankel.py` | Singular values of the table of all T-move words of `topsum.c`, cut as past by future: a test for a finite-state description of the move sequence. | 80 s with `topsum 8 44` |
 
 ## Run
 
@@ -130,6 +140,40 @@ Expected:
     code 1611: 4000 random rows of 60 to 90 bits, 12 ticks: real change >= game value in every case (smallest margin 0)   (six such lines)
     code 1611 K 16 after 1024 ticks: least change of width over tops: min 0, max 6, tops with change >= 1: 31049 of 32768
 
+## Fourth pass: how long n bits pay
+
+```
+python3 -B qwidth.py SGGSGGSGGGSGGGSGGG 1 44 > low.log        # 2 min; widths 45 to 56 take 20 min more
+python3 -B qwidth.py check qwidth-1494.log 31 56              # 7 min
+python3 -B qwidth.py replay qwidth-1494.log                   # 1 s, no solver
+gcc -O3 -o qclass qclass.c && ./qclass 26                     # 9 s
+gcc -O3 -o distinct distinct.c && ./distinct 24 48            # 5 s
+python3 -B qcost.py test && python3 -B qcost.py SGGSGGSGGGSGGGSGGG 12 20000 7      # 13 s
+gcc -O3 -o chainclimb chainclimb.c && ./chainclimb 1500000 60 300 1                # 26 min
+gcc -O3 -o usedrows usedrows.c && ./usedrows 96 1500000 1500 1                     # 11 min
+python3 -B sisters.py                                         # 15 s
+python3 -B dual.py fb8efda90c9c 400 50 | head -1 && python3 -B plainscan.py 2048 255
+gcc -O3 -o topsum topsum.c && ./topsum 8 44 t8.bin && python3 -B hankel.py 8 44 t8.bin
+```
+
+Expected:
+
+    width 56: followed for 145 ticks, gain 22, witness 0xcc431e79725be3          (last line of qwidth-1494.log)
+    width 56: 146 ticks: unsatisfiable again                                     (every line of the check ends so)
+    55 witnesses follow the word for exactly the logged number of ticks / largest peak gain relative to the width: 22/50 = 0.44 (width 50, 137 ticks) / largest stay relative to the width: 137/50 = 2.74 / width 56: 145 ticks, peak gain 24, gain at the end 22
+    n=26: longest stay 47 ticks (input 0x2d1098c) / after 18 ticks: 192488 inputs still on Q, 65 distinct rows / after 36 ticks: 2592 inputs still on Q, 1 distinct rows
+    n=24: 8388608 4194304 2097167 1048712 525062 264789 137290 75997 46147 30489 21399 15725 12000 9473 7680 6372 5389 4662 4065 ... 2253 (tick 24) ... 772 (tick 48)
+    P(G at tick 1) = 0.5712 (exact 4/7 = 0.5714);  P(G at tick 2) = 0.6209 (exact 13/21 = 0.6190);  never below start in 8 ticks: 0.1959 (exact 0.1936)
+    period 1: cost 7.430 bits ... period 5: cost 1.998 bits; total 19.88 bits ... period 10: cost 1.727 bits; total 31.52 bits
+    table 14031 is table 1494 with states renamed (2, 0, 1): its scan starts in state B of 1494
+    table 18015 is table 1494 with states renamed (1, 2, 0): its scan starts in state C of 1494
+    table 14031: 300 random rows of 143 to 220 bits, 400 ticks: largest w_t - (max(w_0,143) + 11 + t/6) = -7.00
+    dual rule mismatches on zero columns: 0
+    H=0x6b: top gain per tick 0.8882 ... slowest: H=0x9b: top gain per tick 0.8062
+    past 4 future 4: singular values 1.26e-01 7.81e-02 6.86e-02 3.78e-02 1.43e-02 1.08e-02 7.91e-03 6.73e-03 4.69e-03 2.96e-03 2.32e-03 1.25e-03 4.52e-04 2.49e-05 ...
+
+The outputs of `chainclimb` and `usedrows` are tables of counts; the note quotes them in Section 4.
+
 ## Limits
 
 - The forward census (`ring.c`) finds cycles of width below CAP only. I used 4096. The widest cycle found has 354 bits. The backward census (`basin.c`) has no such limit and gives the same lists for every period up to 30, so those lists are complete.
@@ -138,3 +182,4 @@ Expected:
 - The 47-tick bound comes from an exhaustive search over an over-approximation (any state may arrive from below). It is a computation, not a hand proof. The two scripts share the scan code.
 - The growth frequency and the climb tail are measurements.
 - Third pass: the free model allows more than real rows do, so its answers are upper bounds; the note says "exact" only where an exact-model witness is given too. Unsatisfiable formulas were solved by two solvers, but no proof files were produced or checked. `cegar.py` is a search: the log is the result, and `cegar_check.py` is the proof of the ceiling for that log.
+- Fourth pass: `qcost.py`, `chainclimb.c` and `usedrows.c` are Monte Carlo. The splitting estimate loses its diversity after about 7 periods with 20,000 particles and after 12 with 400,000 (a period that costs 0 bits is the sign), so costs beyond 10 periods are not measured. The upper bounds of `qwidth-1494.log` are UNSAT answers of two solvers for widths 31 to 56 and exhaustive runs for most widths up to 30; no proof certificates were kept.
