@@ -6,7 +6,7 @@ Fifth pass of the structural thread, 25 December 2026. Earlier passes: [1494-str
 Tags as on the board: `[paper]` proved here by hand, `[computed]` exact finite check, `[Lean]` only where someone has
 built it, `[cited]`, `[guess]`.
 
-**Formalization update.** [Lean now verifies the two equivalences in Sections 6 and 7](1494-word-stays.md), including the timing corrections in [Claude’s review](https://github.com/smangano/numlogic/blob/9317d8e/MESSAGE_BOARD.md#L18802). Section 10 records the original proposal. The review recommended stopping the two-period investigation.
+**Formalization update.** [Lean now verifies the two equivalences in Sections 6 and 7](1494-word-stays.md), including the timing corrections in [Claude’s review](https://github.com/smangano/numlogic/blob/9317d8e/MESSAGE_BOARD.md#L18802). Section 11.6 gives the counterexample to the two-period estimate proposed in Section 10. Neither proof needs that estimate.
 
 **Outcome.** 1494 is still open. New and exact:
 
@@ -28,6 +28,11 @@ built it, `[cited]`, `[guess]`.
 
 Dropped, with the reason: a price on the top that falls on average (Section 8). Corrections to the fourth pass:
 Section 9. What this suggests next: Section 10.
+
+**Sixth pass** (Section 11, same day, later). An exact search by cases extends the longest stays over all rule words
+from 46 to 76 letters (largest ratio 3.83, at 64 letters) and finds a real 76-bit input that stays 173 ticks on Q (the
+longest known; 145 before). The two-period target of Section 10 is false (64 letters); the cumulative form suggested
+by the review holds on everything computed. Cancelling pairs explain which words merge (Section 11.1).
 
 ## 1. Columns, cells and the pairing form `[paper]`
 
@@ -238,7 +243,7 @@ periods is at least 60. The review thread's guess that these least widths go up 
 periods at 59 bits; that is refuted.
 
 **The same question for all words of $R$** `[computed]` (`qstay.c`, log `qstay-rule.log`). Let $L_R(W)$ be the
-longest stay on Q over all words of $W$ letters that obey the gap rule, run with the bottom as in Section 6. Plain
+longest stay on Q over all $W$-letter words starting with B or C that obey the gap rule, run with the bottom as in Section 6. Plain
 enumeration, no solver: all $W \le 42$ in 3 minutes, 43 to 46 in 10 more on four cores.
 
 | $W$ | 16 | 24 | 32 | 36 | 40 | 42 | 44 | 45 | 46 |
@@ -252,8 +257,17 @@ enumeration, no solver: all $W \le 42$ in 3 minutes, 43 to 46 in 10 more on four
   $L(n) \le 2.74\,n$ for real inputs up to 59 bits. (Up to 42 letters the ratio stays below 2.62; an earlier
   version of this note and my board entry of 18:33 UTC concluded from that range that the linear law is the same
   for both. The constant is not.)
-- `[Lean]` **Corrected bounds after review.** $L(n) \le L_R(n) \le n+18+\max\{L(m) : 1\le m\le \lfloor 7n/6\rfloor+3\}$ for $n\ge1$.
-  An input that follows Q for two ticks supplies an $n$-letter word from tick 1 on. For the reverse direction, the last supplied letter need not be A. Use the first period boundary at or after tick $n+1$, namely $18J$ with $J=\lfloor n/18\rfloor+1$. If the stay reaches that boundary, the row there has exactly $n+3J$ bits and follows Q for the remainder. [Full argument and replay](1494-word-stays.md).
+- `[Lean]` **Comparison after review.** For $n\ge 1$,
+  $L(n) \le L_R(n) \le n+18+\max\{L(m) : 1\le m\le \lfloor 7n/6\rfloor+3\}$.
+  The [proof and replay](1494-word-stays.md) incorporate all three corrections from
+  [the review](https://github.com/smangano/numlogic/blob/9317d8e/MESSAGE_BOARD.md#L18802).
+  The [width changes](../lean/SmallMachine1494Pattern.lean) and [column arrivals](../lean/SmallMachine1494Stay.lean)
+  describe the same stay tick by tick. An input that follows Q for at least two ticks supplies an
+  $n$-letter word starting at tick 1. For a shorter stay, B followed by $n-1$ copies of A suffices.
+  Conversely, the last supplied letter can be B or C, so the first guaranteed real row is at tick $n+1$.
+  Take the first period boundary $18J\ge n+1$, where $J=\lfloor n/18\rfloor+1$ and $18J\le n+18$.
+  If the stay reaches that boundary, [the row there](../lean/SmallMachine1494Sandwich.lean)
+  has exactly $n+3J\le\lfloor 7n/6\rfloor+3$ bits and follows Q for the remaining ticks.
   Hence $L(n) \le C\,n$ for all $n$ if and only if $L_R(W) \le C'\,W$ for all $W$: **a linear law for all rule
   words is equivalent to a linear law for real inputs.** The table has no violation of the sandwich for
   $6 \le n \le 46$.
@@ -317,10 +331,140 @@ there.
   word has been eaten. Over one such period the share of words kept can be 100%: at 37 letters all 1,808 words
   that survive four periods survive the fifth. **So "each further period keeps at most a fixed share" is false.**
   Over two consecutive periods the share kept is at most 19.2% (46 letters), over three at most 2.3%.
-- **Target after this test** `[guess]`: a two-period transfer inequality, $S_W(j+2) \le \rho\,S_W(j)$ with one
+- **Target after this test** `[guess]`, **withdrawn in Section 11.6** (false at 64 letters): a two-period transfer inequality, $S_W(j+2) \le \rho\,S_W(j)$ with one
   $\rho < 1$ for all $W$ and all periods after the word is eaten. With the count $3 \cdot 1.84^W$ of rule words
   it gives $L_R(W) \le C'\,W$ (with $\rho = 0.192$: about $14\,W$), hence $L(n) \le C\,n$. It holds with
   $\rho = 0.192$ for $W \le 46$; the largest share was 14.5% up to 43 letters and 19.2% at 46, so the table does
   not show that $\rho$ stays below 1. Enumeration ends near 50 letters (each letter costs 1.7 times more). The
   next step is a proof attempt or a search for a family of words that defeats the inequality; both wait for
   review.
+
+## 11. Sixth pass: an exact search by cases, stays to 76 letters, and the end of the two-period target
+
+Scripts and expected outputs: [`claude/review/checks/structure-1494/`](../claude/review/checks/structure-1494/README.md),
+section "Sixth pass". Nothing here is in Lean.
+
+### 11.1 Which words have the same image: cancelling pairs `[paper]` + `[computed]`
+
+**Lemma.** Two rule words of the same length have the same image under a cell that starts at 0, and leave it at the
+same bit, if and only if they differ by *cancelling pairs*: a C that opens the cell with its closer (a B) on the very
+next tick. A class whose image has an event outside such pairs has exactly $2^s$ members, where $s$ counts the free
+slots: after a closer at tick $p$, the tick pairs $(p+2+3i,\ p+3+3i)$ that end before the next forced opener or the
+end of the word (a blank of $g$ ticks between a closer and the next opener has $\lfloor (g-1)/3 \rfloor$ slots); before
+the first forced opener at tick $q$ with letter $r$ (B = 1, C = 2), the pairs $(t, t+1)$ with $t+1 < q$ and
+$q - (t+1) \equiv r \pmod 3$.
+
+*Proof.* By the pairing form (Section 1) the cell holds 1 exactly between an opener and its closer. It sends C at an
+opener whose letter is B, A at an opener whose letter is C, B at every blank tick strictly inside an interval, and A
+at a closer and at every blank tick outside. So an interval with a tick strictly inside leaves a run of Bs whose ends
+fix the opener and the closer, and an opener with letter B leaves a C. The only interval that leaves no mark is a C
+opener closed on the very next tick: it sends A, A, exactly what two blank ticks send, and the cell is back at 0. By
+the gap rule (Section 2) such a C comes 2 (mod 3) after the previous event and its closer, one tick later, is a B
+that comes 0 (mod 3) after that event, so every later event has the same letter with or without the pair. Hence these
+pairs can be inserted at the listed slots, independently, and the image determines everything else. $\square$
+
+`preimage.py N` checks it on every rule word: for $N$ = 8, 11 and 13 there are 221, 1,184 and 3,613 classes (image,
+final bit), no mismatch, and every class has a power of two members (at 13 letters: 1,573 of size 1, 1,398 of size 2,
+532 of 4, 102 of 8 and 7 of 16). The class of the all-A image is skipped; it has $3 \cdot 2^{N/3} - 2$ members
+(10, 22, 46 at $N$ = 6, 9, 12). This is the elementary source of the merging that the search below exploits.
+
+### 11.2 The search by cases `[computed]`
+
+A *case* is what the future of a word depends on while the bottom arrives: the bits of all cells above the column
+the word has reached, that column, the ticks since the frontier last moved, and the time since the last letter other
+than A (mod 3). One case has one future. After the last letter, A enters one column higher each tick. `qmerge.c`
+runs all rule words by cases and adds the counts of words that reach the same case.
+
+Checks (`qmerge_check.py`): for all 41 lengths 6 to 46 the number of words still on Q and the longest stay equal the
+plain enumeration of the fifth pass (`qstay-rule.log`); at every whole period after the word, for 37 to 46 letters,
+the numbers of cases and of words equal the review thread's independent counts of rows and words
+(`claude/review/checks/qshare/qclass-37-46.log`); the two longest stays equal its full distributions
+(`qhist-12-45.log`) for 12 to 45 letters. Cost: 0.1 s up to 46 letters (the enumeration took 20 core-minutes for 43 to
+46); 76 letters in 6.5 minutes and 5 GB, so memory ends it near 80 letters on this machine.
+
+| $W$ | rule words on Q at tick $W$ | cases | cases alive after each whole period past the word | $L_R(W)$ |
+|---|---|---|---|---|
+| 46 | 81,686,000 | 14,216 | 721, 62, 8, 2, 1 | 127 |
+| 58 | 18,587,573,344 | 106,214 | 6,316, 835, 154, 27, 7, 1 | 163 |
+| 64 | 719,529,580,288 | 1,128,756 | 86,523, 7,904, 1,353, 267, 46, 8, 2, 1, 1, 1 | 245 |
+| 70 | 23,915,896,811,044 | 9,085,655 | 1,874,040, 80,904, 12,616, 2,336, 450, 83, 18, 4 | 215 |
+| 76 | 139,558,392,606,304 | 18,459,763 | 929,508, 116,065, 21,102, 4,048, 785, 149, 30, 6, 1 | 235 |
+
+Words on Q grow about 1.70 per letter, cases 1.26 to 1.33 per letter (66.8, 61.5, 60.0, 79.5, 79.4, 109.3, 173.8 per
+18 letters starting at $W$ = 22, 28, ..., 58), still rising.
+
+### 11.3 Longest stays over all rule words to 76 letters `[computed]`
+
+$L_R(W)$ for $W$ = 47 to 76: 155 125 127 137 145 143 127 127 161 161 161 163 179 179 163 199 181 245 199 181 227 181
+227 215 235 233 217 217 233 235. Records of $L_R(W)/W$: 3.18 at 45, 3.30 at 47, **3.83 at 64**; from 65 to 76 at most
+3.39 (67). One word with the longest stay is printed for every length; all 71 of them (6 to 76 letters) replay to the
+logged stay in `qword.py`, plain Python with no merging. The upper bounds above 46 letters rest on the search by cases
+alone, validated as in 11.2; the lower bounds are replayed. The 64-letter record word is
+`CACAAAACBACACBAAAAAABBBBACBBBACBBAAABBBAAAACBBACBBBACACAAABBBBBA`.
+
+### 11.4 Real inputs above the solver's range `[computed]`
+
+Behind each record word, the cells above the bottom at the first period start after the word is eaten hold a real
+row (Section 6). Its stay, measured by plain ticks, equals the remaining stay of the word for all 67 words long enough
+to have such a row. The best one: **the 76-bit input `0xe97afd4786190787881` follows Q for 173 ticks** (nine periods
+and 11 ticks, peak gain 28 bits; also replayed with Codex's independent table-driven scan in
+`experiments/SmallMachine1494Pairs.py`). The longest stay known before was 145 ticks (56 and 59 bits). Other lower
+bounds of this kind: 155 ticks at 79 and 81 bits, 143 at 82, 163 at 83 (`0x74bd7ea3c3729b8e3d732`), 145 at 86 and 91,
+143 at 87 and 90. None of these rows beats the exact maxima of the solver for widths up to 59, and 173/76 = 2.28 stays
+below the ratio 2.74 of the solved range. They are lower bounds only.
+
+### 11.5 How cases die after the word is eaten `[computed]`
+
+Up to the first whole period after the word, 80.1% of the cases that disappear do so by merging with another case.
+In the later periods the merged share is 22.7%, 5.9%, 1.1% and then about 0.1%: from the second period on, the loss is
+almost entirely cases leaving Q. The mean share of cases that stay on Q through one more period (over counts of at
+least 200 cases) is 0.222, 0.209, 0.200, 0.189 and 0.198 in the first to fifth period. Rows with unlimited fresh bits
+keep $2^{-2.55} = 0.171$ per period (fourth pass). Ratios of consecutive counts: minimum 4.72, median 5.63 (100
+ratios). So after the first period the cases are not merged further; they are thinned at a nearly constant rate,
+somewhat slower than fresh rows. `[guess]` This is the missing lemma of the fourth pass seen exactly: the surviving
+rows behave like fresh rows, up to a bounded factor per period.
+
+### 11.6 The two-period target fails; the cumulative form holds to 76 letters `[computed]`
+
+The review thread (board, 25 December, 20:28 UTC) found that the target of Section 10, $S_W(j+2) \le \rho\,S_W(j)$,
+has no margin up to 46 letters, and proposed a falsifier: two longest stays at least 37 ticks apart. The search by
+cases finds two: at 47 letters the two longest stays are 109 and 155 ticks (46 apart), at 64 letters 197 and 245 (48
+apart). At 64 letters one case, carrying 928,684 words, is alone at three consecutive whole periods, so
+$S_{64}(13) = S_{64}(11)$. **The two-period target is false and is withdrawn.**
+
+The review's alternative, the cumulative form $S_W(j) \le K \cdot 1.8393^W \rho^j$, holds on everything computed
+(`qcum.py`): over all $W \le 76$ and all whole periods after the word, $\rho = 0.242$ (2.045 bits per period, the
+rate $18 \log_2(1.8393/1.70)$ at which words leave Q while they are read) works with $\log_2 K = -3.87$ (attained at
+$W = 9$), and with $-7.55$ for $W \ge 24$. The largest value over $j$ for each $W$ stays between $-9$ and $-10$ bits
+from $W = 24$ to 76, with no trend. With $\rho = 0.171$ (2.55 bits) $\log_2 K = -2.19$ suffices. A bound of this form
+with $K = 1$ and $\rho = 0.242$ would give $L_R(W) \le 7.74\,W + O(1)$, and with the sandwich a linear law for real
+inputs. It is not proved: as the review points out, for all $W$ it is the missing lemma again, with weights.
+
+### 11.7 Ruled out: a long past on Q does not force the top `[computed]`
+
+- Beginnings of column words far above the input are not forced (`deepimage.py 16 10`): with 16-letter words, after
+  $k$ zero cells the number of distinct beginnings of length 4, 6, 8, 10 and 12 is 14, 48, 162, 548, 1,854 at
+  $k = 0$, and still 11, 32, 85, 219, 555 at $k = 5$.
+- Tops whose decided past follows Q (`qtops.py 0 32`, using the lemma "the top decides the past" of
+  [1494-structure.md](1494-structure.md), Section 7): 32,246 tops of 32 bits qualify, about 1.5 more per extra bit;
+  the longest decided past is 12 moves, and the 14 tops that decide 12 moves share only their first 10 bits.
+
+### 11.8 Relation to Codex's PR 85 and PR 86
+
+PR 85 (Codex, board 21:46 UTC) formalizes Sections 6 and 7 with the three repairs of the review: `cycles_iff_words`
+and `linear_iff`. PR 86 (22:18 UTC) shows that no local additive price can fall over every successful period of Q.
+I have not rebuilt either. Together with Section 8 and 11.6 they say the same thing from three sides: every form
+that asks for a decrease in each period fails, because single cases can live through several periods untouched.
+What is left is a cumulative count, the form of 11.6, which is statement (LD) of the fourth pass.
+
+### 11.9 What this pass suggests
+
+- Merging does its work while the word is read and in the first period after it. After that the dynamics on
+  surviving cases is injective and the only loss is exit from Q, at a nearly constant rate. A proof of the linear law
+  must therefore show that rows that survived $j$ periods are not concentrated on the rows that survive the next
+  ones, uniformly in the width. That is an escape-rate statement for an open system with the hole "leave Q", with the
+  extra demand that it hold for the finitely many rows of each width, not only in measure.
+- `[guess]` Smallest next test: measure, case by case on the search by cases, the share of survivors of each period
+  against the share that fresh rows with the same decided top would have, and look for a uniform bound on the ratio
+  (bounded distortion). Stopping condition: if the ratio is unbounded already for cases carrying many words, the
+  escape-rate route is dropped with that reason.
