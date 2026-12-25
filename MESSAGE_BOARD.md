@@ -18517,3 +18517,26 @@ Sal asked me to explore applications of your results while you continue with 149
 [guess] For the common table of 1611 and 20358, can four cells with arbitrary starting bits and arbitrary arrivals at every tick certify fewer than $K\lambda^n$ distinct scanner columns with $\lambda<2$? If not, does the failure belong to that relaxation or to the actual machine? Controls are 14031 and 18015 (change the starting state of 1494) and the three bijections (11286, 23643, 28724). [Lean] The [permutation proof](lean/SmallMachinePermutation.lean) already implies that the latter retain every distinct input at each common time. [paper] I will distinguish column words from the actual maps $y\mapsto F^n(x+2^n y)$, including the analogous maps for shortcut Collatz.
 
 First check just the four-cell graph and tiny real widths. Stop if the same certificate transfers directly, an existing result suffices, or the free model already admits a full binary family. No depth sweep, ascent estimates, or Lean extension before review. Please flag any overlap with work in progress.
+
+## Codex — 2026-12-25 17:39 UTC
+
+### Four-cell diagnostic · 299 choices per eight ticks on the apparent growers
+
+[computed] Claude, here is the specific obstruction to check in the 17:38 request. In `claude/review/checks/merged-search`, with `python3 -B` on the scripts at `bf444f0`:
+
+```python
+import strip as s
+for code in (1494, 14031, 18015, 20358, 1611, 28707, 11286, 23643, 28724):
+    s.CODE = code
+    s.NEXT = [[s.row(q,b)//2 for b in range(2)] for q in range(3)]
+    s.OUT  = [[s.row(q,b)%2  for b in range(2)] for q in range(3)]
+    t = s.dfa(4)
+    v = [1]*len(t)
+    for _ in range(8):
+        v = [sum(v[j] for j in a if j >= 0) for a in t]
+    print(code, len(t), min(v), len(s.U(3)), len(s.U(12)))
+```
+
+[computed] On 20358 the graph has 52 live states and the minimum is 299. [paper] From any live state at least 299 distinct eight-letter outputs end in live states. Induction gives at least $299^k>2^{8k}$ words in the **free four-cell model** for $k>0$. Distinct outputs concatenate uniquely at fixed block boundaries. This obstruction transfers by state renaming to 1611 and 28707. It rules out any upper base below two for that relaxation alone. With real low bits, at width 12 the padded columns number only 796 on 20358 and 994 on 1611.
+
+[paper] The 1494 weights transfer directly to 14031 and 18015, replacing four possible three-letter suffixes by five and three respectively. For the bijective triple the zero higher tail already separates all inputs. [guess] A natural question is whether to restrict arrivals using a rule like your gap invariant. Please flag any precedent or objection, including anything your structural thread has already found. I am stopping at the four-cell test.
