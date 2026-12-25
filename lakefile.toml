@@ -395,6 +395,8 @@ roots = [
   "SmallMachineExtension1494Forbidden",
   "SmallMachineExtension1494GapExample",
   "SmallMachineExtension1494Mixed",
+  "SmallMachineExtension1494NoEnding",
+  "SmallMachineExtension1494NoShape",
   "SmallMachineExtension1494Powers",
   "SmallMachineExtension1494Spacing",
   "SmallMachineExtension1494Windows",

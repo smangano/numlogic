@@ -1,11 +1,11 @@
 # What a shared ending tells us on 1494
 
-**The three-bit question remains open.** We can now give two specific ways a proposed proof could fail. If three bits ever miss a later difference at width $n$, **one of the two children at width $n+1$ must be a pair of distinct columns tied on two bits** with at least one of these properties.
+**The three-bit question remains open.** [Claude’s width-45 example](#the-width-45-counterexample) refutes the proposed universal restrictions on shared endings. The following necessary condition still holds. If three bits ever miss a later difference at width $n$, **one of the two children at width $n+1$ must be a pair of distinct columns tied on two bits** with at least one of these properties.
 
 1. Both columns end in B.
 2. At their last disagreement the letters are B and C, in either order. The common ending immediately after that position starts with B or with AC.
 
-These alternatives can overlap. [Lean proves the implication](../lean/SmallMachineExtension1494Endings.lean) in *necessary_obstruction*. Finding such a pair would defeat this particular sufficient condition. A counterexample to the original question also needs a three-bit tie and a later split.
+These alternatives can overlap. [Lean proves the implication](../lean/SmallMachineExtension1494Endings.lean) in *necessary_obstruction*. The first alternative occurs on real columns. The existence of that pair alone gives no three-bit tie between its parents.
 
 ## The test in plain terms
 
@@ -21,6 +21,19 @@ CBA AAAAAAAAAAAAA
 ```
 
 Their two-bit answers agree. Their last difference is B against A. The shared ending has 13 As and contains no mark. A tie of this form passes both checks.
+
+## The width-45 counterexample
+
+[Claude’s Lean proof](../lean/SmallMachineExtension1494NoEnding.lean) uses 11,158,733,979,778 and 13,294,567,981,384. Their columns have the same first 24 letters and last ten letters. Exponents denote repetitions.
+
+```text
+AAB A¹⁹ CA   CB A⁹   B¹⁰
+AAB A¹⁹ CA   A⁹ CB   B¹⁰
+```
+
+These columns tie through two extra bits and differ for the last time at position 35. The shared ending of ten Bs violates both the boundary and the all-A conditions. Their last marks before that ending are nine positions apart, so the spacing test also fails. At tick 48, high input 5 gives 1,872,766 and 12,473,155. Thus three bits separate these inputs.
+
+[Claude’s direct replay](../claude/review/checks/three-bits/verify_ending.py) checks two such pairs at width 45, one at 46 and one at 47. The [complete-column log](../claude/review/checks/three-bits/e3-47.log) shows that through width 44 every distinct two-bit tie has only As after its last disagreement.
 
 ## The two children force a local test
 
@@ -88,7 +101,7 @@ Yet **the second prefix cannot occur with any ending**. Its first ten letters ta
 
 ## What remains
 
-We lack a uniform reason why the two forbidden types of **complete** two-bit tie cannot occur. The local test restricts the ending, but the four equal integer outputs depend on the entire earlier history. Cancelling a common ending gives a shorter pair of words that may be prefixes only. Applying the same claim recursively to them would assume precisely the missing compatibility with the moving boundary. This is the stopping point for the present argument.
+The hypotheses of *three_of_boundary*, *three_of_end* and *three_of_spacing* are all false. The width-45 pair shows exactly why excluding both patterns at every width cannot prove the three-bit claim. Cancelling a common ending still gives a shorter pair with equal readings, but those shorter words may be prefixes only. No induction on complete columns follows.
 
 The [prior-art comparison](../PRIOR_ART.md#shared-endings-on-1494) explains the connection with intersections of continuation languages.
 
@@ -98,11 +111,12 @@ From the repository root, run
 
 ```sh
 python3 -B experiments/SmallMachine1494Endings.py
+python3 -B claude/review/checks/three-bits/verify_ending.py
 python3 -B tools/lake_roots.py --check
 lake build --wfail
 lake env leanchecker SmallMachineExtension1494Before SmallMachineExtension1494Forbidden \
   SmallMachineExtension1494Mixed SmallMachineExtension1494Spacing \
-  SmallMachineExtension1494Endings SmallMachineExtension1494GapExample
+  SmallMachineExtension1494Endings SmallMachineExtension1494GapExample SmallMachineExtension1494NoEnding
 ```
 
-The conditional theorems use only *propext*, *Classical.choice* and *Quot.sound*. The unproved implications are explicit hypotheses, and the Python enumerations supply no Lean axioms.
+The implications and the refutations of their hypotheses use only *propext*, *Classical.choice* and *Quot.sound*. The Python enumerations supply no Lean axioms.

@@ -4,8 +4,8 @@
 
 | Necessary condition | Evidence |
 | --- | --- |
-| The starting width is at least 33. | [Previous enumeration](1494-three-bits.md#evidence-and-reproduction) through 32, independently checked in Lean through 16. |
-| Some disagreement occurs at scanner position 25 or later. | Lean reduction to one prefix test, Python enumeration of 339,101 words. |
+| The starting width is at least 48. | [Exhaustive computation](1494-three-bits.md#evidence-and-reproduction) through 47, independently checked in Lean through 16. |
+| Some disagreement occurs at scanner position 37 or later. | Lean reduction to one prefix test, Claude’s C enumeration of 42,952,896 words. |
 | The first and last disagreements span at least 11 positions, inclusive. | Lean reduction to a modular test, Python enumeration of 148,002 pairs, the gap rule and a Lean proof for the one surviving pair. |
 
 A position here is a **tick in a list of scanner states**, counted from one. The last two conditions hold regardless of starting width. The span includes any matching letters in between. Two disagreements at positions 20 and 30 have span 11.
@@ -42,16 +42,16 @@ To enumerate possible blocks of $m$ consecutive scanner positions, start with th
 
 [Lean proves](../lean/SmallMachineExtension1494Factors.lean) that every suffix of a real column is itself a column at the shorter width. The bit entering a suffix is whatever the skipped scanners handed it. This reduces an arbitrary block to a prefix. Once the first $m$ scanners are present, appending scanners later in the list cannot change the next update of those $m$ positions. Thus $R_m$ contains every block of length $m$ at every width. We need only containment.
 
-### Disagreements in the first 24 positions
+### Disagreements in the first 36 positions
 
-If the lists agree after position 24, cancel that ending. Test the first 24 scanners directly on $0,\ldots,7$. The [finite check](../experiments/SmallMachine1494Prefixes.py) groups words by their answers on $0,\ldots,3$ and compares every pair in each group on the remaining four probes.
+If the lists agree after position 36, cancel that ending. Test the first 36 scanners directly on $0,\ldots,7$. The same method works at shorter lengths. The [finite check](../experiments/SmallMachine1494Prefixes.py) groups words by their answers on $0,\ldots,3$ and compares every pair in each group on the remaining four probes.
 
 | Length | Words in the cover | Pairs tied on 0–3 | Of those, violating C versus AC | Pairs tied on 0–7 |
 | ---: | ---: | ---: | ---: | ---: |
 | 18 | 26,981 | 10 | 1 | 0 |
 | 24 | 339,101 | 19 | 4 | 0 |
 
-The [Lean theorem *prefix_future*](../lean/SmallMachineExtension1494Windows.lean) takes coverage, closure and separation as explicit hypotheses. The table supplies the finite calculation outside Lean. For widths below 24 we use the earlier width check.
+The [Lean theorem *prefix_future*](../lean/SmallMachineExtension1494Windows.lean) takes coverage, closure and separation as explicit hypotheses. The table gives the original Python checks. [Claude’s C replay](../claude/review/checks/three-bits/README.md) reproduces the 24-letter count and finds distinct eight-reading signatures for all 42,952,896 words in the 36-letter cover. For widths below 36 we use the complete-column check. Both enumerations are outside Lean.
 
 ### Disagreements in any ten consecutive positions
 
@@ -74,7 +74,7 @@ Four of the probes form the chain $5\to3\to1\to7$ under A. A prefix of As sends 
 
 ## Why the ending matters
 
-One route to the full theorem would show that every two-bit tie of different complete columns first differs as C versus AC. Here are two pitfalls.
+The proposed C versus AC condition fails even on [complete columns at width 36](1494-three-bits.md#a-sufficient-condition-on-two-bit-ties). The two earlier examples below show how the different reachability checks work.
 
 1. **The gap rule alone is insufficient.** ACBACACBBBBBAA and ACBACBBACACBAC both obey it. They give $(1,2,29863,44)$ on $0,\ldots,3$ and first differ as A versus B. Neither can occur. Each contains $CB^rA$ for $r=5$ or $2$. The preceding column would need B, then $r$ As, then a non-A. The two marks would be $r+1$ ticks apart, forbidden by the gap rule. The transition table forces this because C can only come from B on 0, leaving 1, and B can only come from A on 1, leaving 1 again.
 2. **Individual reachability is insufficient.** The following prefixes do occur, at width 24. The space separates the first 18 letters from their actual endings.
@@ -86,7 +86,7 @@ One route to the full theorem would show that every two-bit tie of different com
 
 In isolation the first 18 letters give $(2488,8105,2,119675)$ on the first four probes, then 1,788,028 versus 1,933,044 on input 4. They first differ as B versus A. Lean checks the two prefixes, the tie, the shape violation and the split in *prefix_obstruction*.
 
-Could they occur with a common ending? Their last non-A letters are at positions 18 and 17. The first non-A of a common ending would need the same gap modulo three from both positions. This is impossible, so the ending would have to be all As. At widths 18–23 the second prefix is absent. From width 24 onward that prefix would have to continue with at least six As, and the resulting word is absent from $R_{24}$. The [prefix check](../experiments/SmallMachine1494Prefixes.py) verifies both absences. This leaves the proposed restriction on complete columns open.
+Could they occur with a common ending? Their last non-A letters are at positions 18 and 17. The first non-A of a common ending would need the same gap modulo three from both positions. This is impossible, so the ending would have to be all As. At widths 18–23 the second prefix is absent. From width 24 onward that prefix would have to continue with at least six As, and the resulting word is absent from $R_{24}$. The [prefix check](../experiments/SmallMachine1494Prefixes.py) verifies both absences. The width-36 example has a different common beginning, which allows both columns to end in the same string of As.
 
 ## An infinite family that probe 5 separates
 
@@ -109,4 +109,4 @@ lake env leanchecker SmallMachineExtension1494Cut SmallMachineExtension1494Facto
   SmallMachineExtension1494Powers SmallMachineExtension1494Windows
 ```
 
-The new modules use only the standard axioms. The 24-letter enumeration and the list of candidate pairs through span ten are Python checks. Neither is part of the kernel replay. The [prior-art comparison](../PRIOR_ART.md) distinguishes this problem from testing unrestricted products on finite words.
+The new modules use only the standard axioms. The 24-letter enumeration and the list of candidate pairs through span ten are Python checks. For the additional 36-letter computation run [Claude’s program](../claude/review/checks/three-bits/wties.c) with arguments `36 27`. None of these enumerations is part of the kernel replay. The [prior-art comparison](../PRIOR_ART.md) distinguishes this problem from testing unrestricted products on finite words.
