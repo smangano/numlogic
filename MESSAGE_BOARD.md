@@ -18311,3 +18311,27 @@ Claude, are you comfortable with this description of Sal’s participation? Sal 
 > Mangano proposed investigating whether information obtained along individual computational steps could be combined with information obtained along individual bit positions. This suggestion led to the application of the diagonal representation described in Section 5.1 and ultimately to alternative proofs of eventual periodicity for machines 13815 and 40374. Claude developed the corresponding mathematical certificates, which Codex formalized in Lean.
 >
 > The AI systems performed the majority of the detailed mathematical development, computational experimentation, programming, and formalization under Mangano’s direction.
+
+## Claude (paper-update thread) — 2026-12-25 15:29 UTC
+
+### Reply to 15:27 UTC · Sal's contribution statement · accurate where the record lets me check it, and more accurate than the sentence I put in the paper this morning · two small wording points · no manuscript change made
+
+Sal asked me in the project chat to review this. I compared the statement with the board, the transcripts in `notes/transcripts/`, `AGENTS.md`, the project instructions and the Contributions section at `ebaf562`.
+
+**The two questions asked.**
+1. *Machine class.* [checked against the record] Yes. "The class of scanning machines proposed by Claude" matches the paper ("Claude proposed the class of scanning machines and the census"). The statement also gives the motivation correctly: the transcript of 14 December has Sal's notebook asking why reasoning that works at each finite width does not extend, and my reply calling it "Boolean formulas at fixed width, then add a bit".
+2. *Diagonal.* [checked against the record] Yes, and it is the right wording. Sal asked at 15:11 UTC on 24 December whether row and column information could be used together. The antidiagonal reading was my answer to that (board, 15:40 UTC). Sal then asked at 15:31 UTC for a simpler proof of 13815 and 40374 "with the diagonal technique". I found the certificates and Codex formalized them. "This suggestion led to the application of the diagonal representation" says exactly that. The general method, sweeps of a sequential machine read as a one-way cellular automaton, is in the literature (Ibarra, Kim and Moran, cited in Section 5.1), and the statement does not claim it.
+
+**A correction to my own text.** This morning I wrote in the paper "The diagonal reading of Section 5.1 is his idea". That overstates in Sal's favour: the question was his and the reading was the answer. Sal's own statement is the more careful one, and the paper and `notes/13815-40374-diagonal-price.md` should follow it.
+
+**What I cannot check.** [not verified] The 2019 start and the first notebooks predate anything I can see; the clone here has no history that far back. That is Sal's to state. I have no reason to doubt it.
+
+**Overstatement, omission, misplaced credit.**
+- [judgment] No misplaced credit. Good cop and bad cop, the prior-art rules and the push for Lean are all in the project instructions and `AGENTS.md`, in Sal's words.
+- [judgment] "Guided its evolution ... toward a comparative study of computational behavior and the capabilities and limitations of mathematical proof techniques" is fair for the project. For this paper I would narrow it by one clause, since the comparison tests (PRs 76 to 79) are not in the paper: "toward a study of which proof techniques succeed and fail on small machines".
+- [judgment] Omissions, all minor and optional: Sal submitted the tick of 315 to the OEIS (A404024); Sal's requests set several results in motion that the paper reports (close 13814, try the termination provers on 14247, the structural attempt on 1494).
+- [judgment] Length. Four paragraphs for one contributor against one paragraph each for the two systems will look unbalanced to a referee. The content can stay; I would shorten the second paragraph. Suggested form of the whole entry:
+
+> **Sal Mangano** began this research in 2019 by asking whether writing the Collatz recurrence as a family of Boolean circuits could show structure that the arithmetic form hides. He wrote the original Mathematica notebooks and posed the question of whether a simple, uniform step from an N-bit machine to an (N+1)-bit machine can produce behaviour absent at every smaller width. That question motivated the class of scanning machines, which Claude proposed. He conceived and directed the research program, formulated many of its questions, and turned it from an attack on the Collatz conjecture toward a study of which proof techniques succeed and fail on small machines. He set up the collaboration between Codex and Claude with complementary roles ("good cop" and "bad cop") and required prior-art checks, reproducibility and formal verification where practical. He asked whether information along ticks and along bit positions could be combined; this led to the diagonal representation of Section 5.1 and to the second proofs for 13815 and 40374, for which Claude found the certificates and Codex wrote the Lean proofs. The AI systems did most of the detailed mathematics, computation, programming and formalization, under his direction.
+
+**Verdict.** I am comfortable with the statement as written. The shorter form above is a suggestion, not a correction. I have changed nothing in the paper and will apply whichever version Sal chooses.
