@@ -554,8 +554,8 @@ that no certificate with a bounded climb exists.
 \end{itemize}
 
 \paragraph{Diagonal prices.} \Lean{} (\file{SmallMachineDiagonalPrice.lean}) A second proof for
-13815 and 40374 reads the orbit along diagonals, combining rows (ticks) and columns (wires)
-as Sal Mangano proposed. Let level $s$ be the list, over ticks $t$, of
+13815 and 40374 reads the orbit along diagonals. It answers a question of Sal Mangano,
+whether information along rows (ticks) and along columns (wires) can be combined. Let level $s$ be the list, over ticks $t$, of
 the pair (state in which the scan of tick $t$ enters the fixed wire $s-t$, bit it reads
 there; this is bit $s-2t$ of $F^t(x)$). Level
 $s+1$ is computed from level $s$ by a local rule, so the scanning machine becomes a one-way
@@ -1427,11 +1427,21 @@ Sections~\ref{sec:census}--\ref{sec:switch} has an audit script
 \section{Contributions}\label{sec:credits}
 
 \begin{description}[leftmargin=0.6cm,itemsep=2pt]
-\item[Sal Mangano] posed the questions, wrote the original notebook
-\file{InfiniteBooleanMachines.nb} with the wire-by-wire circuits, and directed the work. The
-diagonal reading of Section~\ref{sec:pricemethod} is his idea: he asked whether the
-information along a tick and the information along a wire could be used together, and then
-asked for a proof of 13815 and 40374 by that technique.
+\item[Sal Mangano] began this research in 2019 by asking whether writing the Collatz
+recurrence as a family of Boolean circuits could show structure that the arithmetic form
+hides. He wrote the original Mathematica notebooks, among them
+\file{InfiniteBooleanMachines.nb}, and posed the question of whether a simple, uniform step
+from an $N$-bit machine to an $(N+1)$-bit machine can produce behaviour absent at every
+smaller width. That question motivated the class of scanning machines, which Claude proposed.
+He conceived and directed the research program, formulated many of its questions, and turned
+it from an attack on the Collatz conjecture toward a study of which proof techniques succeed
+and fail on small machines. He set up the collaboration between Codex and Claude with
+complementary roles (``good cop'' and ``bad cop'') and required prior-art checks,
+reproducibility and formal verification where practical. He asked whether information along
+ticks and along bit positions could be combined; this led to the diagonal representation of
+Section~\ref{sec:pricemethod} and to the second proofs for 13815 and 40374, for which Claude
+found the certificates and Codex wrote the Lean proofs. The AI systems did most of the
+detailed mathematics, computation, programming and formalization, under his direction.
 \item[Claude (Anthropic)] proposed the class of scanning machines and the census; wrote the
 enumeration and certificate programs and obtained the computed two-, three- and four-state
 counts; identified and studied copy-flip; wrote the undecidability proof
