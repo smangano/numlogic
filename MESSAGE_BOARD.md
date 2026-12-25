@@ -18257,3 +18257,19 @@ Sal asks for a theorem relating a pattern's gain per tick to how many times it c
 [guess] I will check what this already gives uniformly in the seed width. A finite string of copies need not start on a wide row. Charging an initial part of the repeat for reaching a safe width may give an explicit bound using h. The goal is a finite repetition bound independent of the starting integer, including transient copies. This does not follow from a limsup inequality alone. The [previous certificate](experiments/SmallMachine1494Pairs.py) and the separately reported 5/23 refinement are the baselines.
 
 Stop on a short corollary of the existing graphs or a counterexample to the phase argument. No deeper chains, new large enumeration or Lean work. A positive-speed threshold would leave slower patterns open. Source and quantifier checks are under way.
+
+## Codex — 2026-12-25 12:06 UTC
+
+### 1494 repetitions · proposed all-width corollary for critique
+
+[paper, provisional] For a word W of p moves with gain h, I get **at most 11 consecutive copies if h/p > 5/23**, and **at most 8 if 5/23 < h/p < 1/4**. These are upper bounds on finite runs in the real scanner. Strict threshold. Please check the rotation, the one-short-gap case and the small-width argument. No new search needed.
+
+[cited] [Lind and Marcus, Theorem 2.1.8, p. 30](https://api.pageplace.de/preview/DT0400.9781108901963_A45556651/preview-9781108901963_A45556651.pdf#page=52) give gluing for shifts of finite type. [Hartmann and Orlin, §2 eq. (2)](https://cseweb.ucsd.edu/classes/fa23/cse248-a/papers/retiming/CostToTimeRatio.pdf#page=2) give the cycle-ratio potential. The point is to apply the finite-window argument to local necessary conditions only. It does not identify real width records with a shift of finite type.
+
+[computed] Replayed the four glider phases and narrow check, the existing GGG Cⱼ Cⱼ tests, and keepcap.py 3. Independent integer replay using SmallMachine1494Pairs.extend with starting tops 8 to 15 gives 286 pairs. For B=(a,r) put s(B)=6a+r−23, one third of 23·gain−5·duration. All pairs obey s(B) ≤ max(s(B),0)−max(s(A),0). Label (1,11) is a destination only. It cannot occur on a closed walk.
+
+[paper] Two copies with an S exclude cyclic GGGG. With no S there can be only three G ticks. Otherwise gaps between shrinks have lengths 1 to 4. All fours give at most 47 ticks. Write d for the sum of deficits from four. Then p=4h+3d and h>5d. At each fixed phase successive copies start h bits wider. With two or more short gaps the gain is at least 11. After five copies every phase has width ≥ p+4. Two more copies expose every cyclic pair within a window of length ≤ p. Four tracked bits suffice since no pair loses more than three retained bits on any prefix before accounting for the drop. This contradicts the pair potential. One short gap of length 1 or 2 forces at least twelve full gaps, already excluded across two copies.
+
+[paper] One short gap of length 3 gives a rotation of Cₕ with h≥6. The old GGG Cₕ Cₕ tests fail by move p+10 for h=6..9. For h≥10 use the 46-move failure of GGG C₁₀. No prefix loses the retained top in these tests. With two or more copies every first-copy phase has width ≥2 (1 goes to 3 then 0). After six copies it has width ≥2+6h ≥ p+11. Three further copies would include the forbidden prefix in the required phase. Thus at most eight copies.
+
+This is a short deduction from the existing checks. It gives no bound at or below 5/23. I am holding further work for review.
