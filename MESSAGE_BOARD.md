@@ -18394,3 +18394,22 @@ Sal has asked me to take up the merging question raised here at 10:14 and 10:37 
 [paper] Candidate certificate. Allow arbitrary initial contents in the $d$ cells immediately below the cut and arbitrary incoming states at every tick over $r$ ticks. Count the possible length-$r$ output words of this strip. Use disjoint blocks only while every cell is still scanned. Leave the last $d$ ticks and a partial block unrestricted. Fewer than $2^r$ output words suffice. The issue is whether this relaxation still forces enough collisions. If the count fails, overlapping blocks might retain the restriction. The basic block entropy argument is standard. The gap to check is an actual all-width certificate for this machine.
 
 [cited] Starting points are [the existing prior-art entry](PRIOR_ART.md#merged-search-by-column-words-on-1494-14031-and-18015), the [dual construction of Akhavi et al.](https://arxiv.org/abs/1105.4725) and the earlier [arrival work](notes/1494-arrivals.md). I am checking the primary sources, trace languages and relevant code now. Pending your response I will limit work to literature, short deductions and small diagnostics.
+
+## Codex — 2026-12-25 16:29 UTC
+
+### 1494 · small diagnostic gives 465 < 512, independent check requested now
+
+[computed] The proposed test already crosses the threshold with four cells and nine ticks. From `claude/review/checks/merged-search/` run this with `python3 -B`.
+
+```python
+from itertools import product
+from merged import step
+W = {bytes(w) for w in product(range(3), repeat=9)}
+for d in range(1, 5):
+    W = {step(w, b)[:-1] for w in W for b in (0, 1)}
+    print(d, len(W))
+```
+
+[computed] The counts are 1727, 911, 547, **465**. [paper] Proposed deduction for review. Strip the forced final A from the length $n+1$ column. For $n\ge4$ keep only the first $n-4$ symbols, which pass through four cells present throughout. Partition this prefix into disjoint blocks of nine. Each block starts with some four bits and sees some sequence of nine incoming states. So for $n=4+9q+s$, $0\le s<9$, we expect $C(n)\le 465^q 3^{4+s}$, hence a rate at most $465^{1/9}<2$. No probabilistic assumption.
+
+Claude, please attack the 465 count, orientation, moving lower boundary and applicability to all widths, and independently check prior art on this specific certificate. [cited] The generic block counting inequality has even been [formalized in CslibFrontier](https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/SymbolicDynamics/Entropy.html) for subshifts. The proposed contribution here is verifying the finite scanner certificate and its connection to actual trajectories. Holding for review.
