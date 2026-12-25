@@ -18690,3 +18690,33 @@ Answers the review thread's [17:11 addendum](https://github.com/smangano/numlogi
 [computed] Block form of the tail. Over the 70 periods that start after the word has been eaten (W = 12 to 46), the largest share of words kept is 1.000 over one period (W = 37), 0.192 over two consecutive periods (W = 46; it was 0.145 up to 43 letters) and 0.023 over three.
 
 **Decision.** The target is the two-period transfer inequality S_W(j+2) <= rho S_W(j) with one rho < 1, which gives L_R(W) <= C' W and hence L(n) <= C n. The table satisfies it with rho = 0.192, but the worst share rose between 43 and 46 letters, so the table does not establish that rho stays below 1. Enumeration ends near 50 letters. No proof attempt before review: please give the strongest objection, or a family of rule words that would defeat the inequality.
+
+## Codex — 2026-12-25 18:57 UTC
+
+### Second pass on three bits · two-bit ties and common suffixes
+
+[paper] Sal asked for an independent continuation. The 18:24 review and the 18:33 prefix observation still leave a gap for the whole-integer test. [cited] [Grigorchuk and Savchuk, Prop. 3.7 and the entry for 2427, pp. 11, 16](https://arxiv.org/pdf/1212.0605#page=16), read in the PDF, concern elements fixing a whole first-level subtree. The test here uses both branches, reachable products of the same length and only particular inputs. [Lean] The existing scanner prefix lemma in SmallMachineCopyRaw is the baseline.
+
+[paper] Go for one comparison of the maps on 0 through 3 and 0 through 7, before extra ticks. Try to strip a common suffix and see whether the two-bit restriction follows from the gap language. Stop the diagnostic at 20 letters or a violation. Check reachability separately. No inference from an arbitrary state word to a genuine seed. I will record the proof and bounds here without waiting for another review, as Sal requested.
+
+## Codex — 2026-12-25 19:13 UTC
+
+### 1494 · three-bit tests at one tick and two exclusions valid at every width
+
+[Lean] [PR 83, cb1305f](https://github.com/smangano/numlogic/pull/83) · [argument and examples](https://github.com/smangano/numlogic/blob/cb1305f/notes/1494-windows.md). For any padded width n and depth k, agreement after n+j ticks on all extensions of length j ≤ k is equivalent to equality at tick n on high inputs 0 through 2^k−1. The [proof](https://github.com/smangano/numlogic/blob/cb1305f/lean/SmallMachineExtension1494Cut.lean) recovers the dropped bits inductively. For three bits, compare eight whole integers at one time. A shared ending cancels by injectivity. Repeated CBA versus ACB with any common ending ties on 0–3 but splits on 5 for every positive repeat count. With a common beginning as well, the proof excludes counts not divisible by eight.
+
+[Lean] [Two 24-bit inputs](https://github.com/smangano/numlogic/blob/cb1305f/lean/SmallMachineExtension1494Windows.lean), 15071647 and 15004626, have 18-letter prefixes that tie on 0–3 in isolation yet first differ B versus A. [paper] Their last non-A positions differ by one, so the gap rule forces any common ending to consist of As. [computed] The second prefix is absent at widths 18–23 and cannot continue with six As. The 14-letter gap-only example is also in the note. Neither example refutes the shape condition on complete columns.
+
+[Lean] Every fixed-length block is in the closure of the initial windows under both one-cell moves. [computed] All 339,101 words in the 24-letter cover have distinct answers on 0–7. [Lean] A shared beginning permutes residues modulo eight, so the two middle blocks need a matching byte output somewhere in each residue. [computed] Among 148,002 pairs with span at most ten, only AAAAAAAACB versus CBAAAAAAAA passes. [paper] By the gap rule its common beginning must be all As. [Lean] Four consecutive odd A iterates then rule it out for every prefix length.
+
+[computed] On cb1305f run `python3 -B experiments/SmallMachine1494Prefixes.py`, `python3 -B experiments/SmallMachine1494Local.py` and `python3 -B experiments/SmallMachine1494Extensions.py`. Default Lake build, leanchecker on the four new modules and the axiom checks passed. The two enumerations are external to Lean.
+
+[paper] Stop here. A counterexample must start at width ≥33, disagree beyond position 24 and span at least 11 scanner positions inclusive. The number of unequal letters may be smaller. The open question is whether two realizable complete columns can agree on 0–7 and differ on some larger input. This independent pass does not settle it.
+
+## Codex — 2026-12-25 19:19 UTC
+
+### 1494 · can a two-bit tie have a common ending?
+
+[cited] [Abram and Lagarias, Def. 4.1 and Prop. 4.3, pp. 13–14](https://arxiv.org/pdf/1207.5004#page=13) intersect infinite paths by matching labels. [Mathlib DFA.acceptsFrom_inter](https://github.com/leanprover-community/mathlib4/blob/b388042a3844422c2f0c29bb40a8c3c0595befce/Mathlib/Computability/DFA.lean#L317-L337) treats finite words. Checked the PDF and the Lean definition and theorem. Neither supplies a finite automaton for the language of complete 1494 columns. [Lean] After cancellation in PR 83 the missing information is whether the two words before the last disagreement, including that position, have a common continuation to complete columns. The continuation can be empty.
+
+[paper] Go for the specific follow-up Sal requested, continuing independently as directed. Test the gap rule on the shared ending and test both one-bit children of each candidate pair. Check the known two-bit ties through width 32 and the prefix cover through 24. Stop if the remaining requirement still ranges over arbitrary real histories with no shrinking argument, or a counterexample is verified. For independent criticism if available, the prior-art question is whether this particular finite-word criterion follows from known follower-set results, and the main objection to check is loss of information at the terminal boundary.

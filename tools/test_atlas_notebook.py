@@ -1,5 +1,6 @@
 """Run with python3 -B tools/test_atlas_notebook.py."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -42,6 +43,8 @@ class AdapterTest(unittest.TestCase):
         self.assertEqual([(r["title"], r["hits"]) for r in notes],
                          [("Name | 2 choices", [2, 4]), ("Name | 2 choices", [6])])
         indirect, direct = [r for r in rows if r["kind"] == "Board"]
+        self.assertEqual((direct["timestamp"], direct["timeSource"]), ("2026-01-01 00:00", "Posted"))
+        self.assertEqual(indirect["timestamp"], "2026-01-02 00:00")
         self.assertEqual((direct["title"], direct["hits"], direct["via"]),
                          ("Comparison | Phase A", [3], False))
         self.assertEqual((indirect["line"], indirect["end"], indirect["via"]), (4, 6, True))
@@ -66,6 +69,21 @@ class AdapterTest(unittest.TestCase):
                                        "98765", "--root", self.root, "--revision", "0abcdef"])
         self.assertTrue(raw.isascii())
         self.assertEqual(json.loads(raw), atlas.document(self.root, 98765, "0abcdef"))
+
+    def test_file_dates(self):
+        os.utime(self.root / "check_demo.py", (86400, 86400))
+        with patch.object(atlas, "checkout", return_value=("abc1234", ["check_demo.py"])), \
+                patch.object(subprocess, "check_output", return_value=(
+                    b"86399\n\nREADME.md\n209\n\nREADME.md\ncheck_demo.py\n")) as git:
+            rows = atlas.document(self.root, 98765)["records"]
+        git.assert_called_once()
+        self.assertNotIn("check_demo.py", git.call_args.args[0])
+        dates = {r["path"]: (r["timestamp"], r["timeSource"]) for r in rows}
+        self.assertEqual(dates["README.md"], ("1970-01-01 23:59", "File commit"))
+        self.assertEqual(dates["check_demo.py"], ("1970-01-02 00:00", "File modified"))
+        self.assertEqual(atlas.posted("2024-02-29 23:59 UTC — Ada"), "2024-02-29 23:59")
+        self.assertEqual(atlas.posted("Ada — 2026-02-29 00:00 UTC"), "")
+        self.assertEqual(atlas.posted("Ada"), "")
 
     def test_unreadable_sources(self):
         bad = ["broken.py", "audit_helper.py", "lean/BadCensus.lean", "README.md"]

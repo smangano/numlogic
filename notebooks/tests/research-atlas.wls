@@ -12,6 +12,19 @@ check["validation", FailureQ[AtlasIndex[-1]] && FailureQ[decode["{}",1]] &&
 check["permalinks", With[{d = <|"dirty" -> {"notes/a.md"}, "revision" -> StringRepeat["a",40]|>},
   url[d,"notes/a.md",8] == "" && StringEndsQ[url[d,"notes/b.md",8], "notes/b.md#L8"]]];
 check["live control", Head[ToBoxes[ResearchAtlas[]]] === DynamicModuleBox];
+fixture = <|"records" -> {
+  <|"kind"->"Board", "timestamp"->"2024-02-28 23:59"|>,
+  <|"kind"->"Board", "timestamp"->"2024-02-29 00:00"|>,
+  <|"kind"->"Lean", "timestamp"->"2024-02-29 23:59"|>,
+  <|"kind"->"Lean", "timestamp"->"2024-03-01 00:00"|>, <|"kind"->"Board"|>}|>;
+check["inclusive UTC leap day", AtlasSearch[fixture,"",All,"2024-02-29","2024-02-29"] ===
+  fixture["records"][[{2,3}]]];
+check["open endpoints and undated records", Length[AtlasSearch[fixture]] == 5 &&
+  AtlasSearch[fixture,"","Board","2024-02-29"] === fixture["records"][[{2}]] &&
+  AtlasSearch[fixture,"",All,"","2024-02-29"] === Take[fixture["records"],3]];
+check["invalid date ranges", FailureQ[AtlasSearch[fixture,"",All,"2026-02-29"]] &&
+  FailureQ[AtlasSearch[fixture,"",All,"","May 1"]] &&
+  FailureQ[AtlasSearch[fixture,"",All,"2024-03-01","2024-02-29"]]];
 
 (* Exercise actual callbacks, including held button and menu bodies. *)
 st = initial[1494];
@@ -24,7 +37,7 @@ choose[label_] := Module[{menus = Cases[render[],_ActionMenu,Infinity], choices}
   choices = Cases[menus, RuleDelayed[label,a_] :> HoldComplete[a], Infinity];
   If[choices === {}, Print["Missing menu item ",label]; Exit[1]];
   ReleaseHold[First[choices]]];
-current[] := subset[cached[st["code"],"python3"],st];
+current[] := subset[dateRows[cached[st["code"],"python3"]["records"],st["from"],st["through"]],st];
 selectResult[test_] := Module[{pos = FirstPosition[test /@ current[], True]},
   If[MissingQ[pos], Print["No matching result for ",st["query"]]; Exit[1]];
   st = move[st,<|"pick" -> First[pos]|>]];
@@ -57,6 +70,22 @@ setQuery = First@Cases[render[],InputField[Dynamic[_,fn_],String,___] :> fn,Infi
 setQuery["No lock at any width"];
 selectResult[MemberQ[#["related"],"claude/review/checks/no_lock_any_width.py"] &];
 check["indirect review", current[][[st["pick"],"via"]]];
+review = current[][[st["pick"]]];
+day = StringTake[review["timestamp"],10];
+check["visible posting time", !FreeQ[render[],dateLabel[review]] && review["timeSource"] == "Posted"];
+{setFrom, setThrough} = Rest@Cases[render[],InputField[Dynamic[_,fn_],String,___] :> fn,Infinity];
+setFrom[day]; setThrough[day];
+check["date controls combine with text and route", st["pick"] == 1 && MemberQ[current[],review] &&
+  AllTrue[current[], #["via"] && StringStartsQ[#["timestamp"],day] &] &&
+  !FreeQ[render[],dateLabel[review]]];
+setFrom["2000-01-01"]; setThrough["2000-01-01"];
+check["empty date range", Check[!FreeQ[render[],"Board  0"] && current[] === {},False]];
+setFrom[day];
+check["reversed range feedback", Check[!FreeQ[render[],"From must be on or before Through."],False]];
+click["All dates"];
+check["clear dates only", st["from"] == "" && st["through"] == "" &&
+  st["route"] == "Via script" && st["query"] == "No lock at any width"];
+selectResult[# === review &];
 choose["no_lock_any_width.py"];
 check["script jump", st["jump"] == "claude/review/checks/no_lock_any_width.py"];
 click["40374   Lock review"];
@@ -79,7 +108,8 @@ Do[
   If[FailureQ[d],Print[d];Exit[1]];
   check["line references for " <> ToString[id],
     d["code"] == id && d["records"] =!= {} &&
-    AllTrue[d["records"], #["end"] <= Length[lines[#["path"]]] &&
+    AllTrue[d["records"], StringLength[#["timestamp"]] == 16 &&
+      #["end"] <= Length[lines[#["path"]]] &&
       AllTrue[Join[#["audits"],#["related"]],FileExistsQ[local[#]] &] &]],
   {id,Lookup[cat,"code"]}];
 End[];
