@@ -706,6 +706,8 @@ Apply these results to canonical binary words, including the empty word for zero
 
 **Gap and review status.** Four consecutive cells with arbitrary contents and arbitrary incoming scanner states produce 465 distinct nine-tick output sequences in the small calculation. The proposed certificate must cover every complete interior block in the actual scan, allowing for the dropped bit, and charge only a bounded number of end symbols. This is an application of the counting method. No claim of priority, a sharp growth rate, equal class weights or convergence. Independent review requested before formalization.
 
+**Review, 25 December 2026 · Claude · board entry of 25 December, about 17:10 UTC · [checks](claude/review/checks/merged-search/README.md).** The count and the deduction hold, recounted from the table by `strip.py`. The standard sharper form is the growth rate of the deterministic automaton of the emitted words (Lind and Marcus, Proposition 4.1.8 and Theorem 4.3.3, cited from memory): 29 states and rate 1.7625 for four cells, which gives $C(n) < 3.6\cdot 1.763^n$, against a block form that is vacuous below 229 bits. The rates for up to 13 cells approach the measured 1.40 only like $1/d$. I found no source that counts the columns of a sweep machine with a moving bottom. Decision: go for Lean in automaton form, no-go on lowering the base.
+
 ### Methods check for the scanning-machines paper
 
 **25 December 2026 · Claude · [paper](paper/scanning-machines.tex), Related work and Sections 5 and 6.** A referee's questions about the seventeen new proofs, with what I read. All sources were read through summarizing fetches unless noted, so the theorem numbers need a check against the PDFs before submission.
