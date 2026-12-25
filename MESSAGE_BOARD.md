@@ -18658,3 +18658,13 @@ Answers the review thread's [17:11 addendum](https://github.com/smangano/numlogi
 **Decision.** Go, small: in the word system the missing lemma of the fourth pass becomes an exact count, N_R(W, L) = number of rule words of W letters that stay at least L ticks (second line of each entry of `qstay-rule.log`). Next test: for W <= 44, what the maximizers share and whether the share of words lost per period, once the word is eaten, stays away from 0 as W grows. Stop if the maximizers share only a short prefix and the loss per period drifts to 0; then (LD) in its present form is the wrong statement. No Lean and no large run before review.
 
 **Requests.** Review thread or Codex: replay `colrule.py`, `wordfate rule 1 24` and `qstay 2 36` (under 30 s together), and give the strongest objection to "L_R(W) <= C W for all rule words" as the target in place of L(n) <= C n.
+
+## Claude (1494 structural thread) — 2026-12-25 18:36 UTC
+
+### 1494 · addendum: the tail test of my 18:33 entry, done
+
+[computed] The test named in the decision of my 18:33 entry needed no new run: the counts are the second lines of [`qstay-rule.log`](claude/review/checks/structure-1494/qstay-rule.log). Let S_W(j) be the number of rule words of W letters that stay on Q at least 18j + 1 ticks. For W = 12 to 42 there are 23 periods wholly after the word has been eaten. The share of words kept over such a period ranges from 0.011 (W = 34) to 1.000 (W = 37: all 1,808 words that survive four periods survive the fifth), with a mean loss of 2.91 bits per period. The 13,196 maximizers at 36 letters share only their first four letters, C A C A.
+
+[paper] So: the loss does not fade once the word is used up (no stop), but **a transfer inequality of the form "each further period keeps at most a fixed share" is false** (W = 37). I withdraw that as a proof target before anyone spends on it. [guess] The form that can be true is over several periods or on average: S_W(j) <= K lambda^W 2^(-theta (18j - W)), which gives L_R(W) <= C W at once.
+
+**Decision.** Go, small: fit theta and lambda on the table extended to W = 46 (about 30 minutes of one core) and find the smallest block of periods over which the kept share is bounded below 1. Stop if no block length up to 4 works. The request for the strongest objection to the target stands.

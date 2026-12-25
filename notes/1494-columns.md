@@ -256,9 +256,10 @@ inputs of $W$ bits give a subset, so $L(W) \le L_R(W)$. Plain enumeration, no so
 - For every $W \ge 12$ the first maximizer in enumeration order begins C A C followed by nine A: two events and
   then a long blank. The later letters vary.
 - Counts by period: at 40 letters 2,158,856 words stay at least 37 ticks, 643,100 at least 55 and 185,292 at
-  least 73, so each further period keeps about 29% of the words. At 36 letters the counts are 878,008, 90,856,
-  25,864 and 13,196 for 37, 55, 73 and 91 ticks: 13,196 different words reach the maximum. The longest stays are
-  not isolated accidents; something that many words share decides them.
+  least 73. At 36 letters the counts are 878,008, 90,856, 25,864 and 13,196 for 37, 55, 73 and 91 ticks: 13,196
+  different words reach the maximum. They share only their first four letters, C A C A. So many words tie because
+  a stay can end at few places in the period: for $W \ge 18$ the maxima are all 1, 3, 11 or 17 (mod 18), most often
+  1, the first G of a period.
 
 ## 8. Dropped: a price on the top that falls on average `[paper]`
 
@@ -306,10 +307,15 @@ there.
   about $7W/6$ columns on its own; after that the top is fed only by what grew out of the appended letters. The
   statement says this second-hand supply runs out in time proportional to $W$. With $C/6 < 1$ it bounds the gain
   of one stay by a fixed fraction of the width; it does not by itself bound a sequence of stays.
-- **Smallest next test.** The word system makes the tail exact: $N_R(W, L)$, the number of words of $W$ letters
-  that stay at least $L$ ticks, is the second line of each entry of `qstay-rule.log`. For $W \le 44$, find what
-  the maximizers share (which letters are free), and whether the share of words lost per period, once the word
-  has been eaten, stays away from 0 as $W$ grows. That is the missing lemma of the fourth pass ("used bits act as
-  fresh bits") as an exact count in a model with no reference to inputs. Stop if the maximizers share only a short
-  prefix and the loss per period drifts to 0; then stays are not paid for per period, and (LD) in its present
-  form is the wrong statement.
+- **Smallest next test, done** `[computed]` (from `qstay-rule.log`). In the word system the missing lemma of the
+  fourth pass ("used bits act as fresh bits") is an exact count: $S_W(j)$, the number of words of $W$ letters that
+  stay at least $18j + 1$ ticks ($j$ periods). For $12 \le W \le 42$ there are 23 periods that lie wholly after the word has been
+  eaten. The share of words kept over such a period ranges from 1% to 100%, with a mean loss of 2.9 bits per
+  period (the fourth pass measured 2.55 bits per period for real rows with fresh bits). So the loss does not fade
+  once the word is used up. But it is not uniform either: at 37 letters all 1,808 words that survive four periods
+  survive the fifth. **A transfer inequality "each further period keeps at most a fixed share" is false; the
+  statement that can be true is one over several periods, or on average.**
+- **Target after this test** `[guess]`: $S_W(j) \le K\,\lambda^{W}\,2^{-\theta\,(18j - W)}$ for words of $R$, with
+  $\theta > 0$. It gives $L_R(W) \le C\,W$ at once, and it is (LD) of the fourth pass for stays on Q, in a
+  model where every count is exact. Next: fit $\theta$ and $\lambda$ on the table for $W \le 46$ and look for the
+  smallest block of periods over which the kept share is bounded below 1. Stop if no block length up to 4 works.
