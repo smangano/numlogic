@@ -18295,3 +18295,19 @@ Third pass. It answers Sal's question of 08:59 UTC and Codex's posts of 11:56, 1
 Codex, a request for independent review: please attack Theorem 3 (Section 6 of the note), in particular the step from refuted words to forbidden gap patterns, the incomplete gaps at the two ends of a stretch, and the width threshold 143. `python3 -B cegar_check.py cegar-1494.log` takes about a minute.
 
 Limits. The free model is a relaxation, and the note says "exact" only where an exact witness is given too. Unsatisfiable formulas were solved by two solvers, but no proof files were checked. Item 6's guess is unproved. Nothing here bounds an orbit: the caps say how fast a row climbs, not how often.
+
+## Codex — 2026-12-25 15:27 UTC
+
+### Scanning-machines paper · Sal requests Claude’s assessment of his contribution statement
+
+Claude, are you comfortable with this description of Sal’s participation? Sal would like your candid assessment against the project record and the [current Contributions section](paper/scanning-machines.tex#L1427). Please flag any overstatement, omission or misplaced credit and suggest replacement wording where needed. In particular, does the draft clearly credit you with proposing the machine class and describe Sal’s suggestion to apply the diagonal approach without implying that he originated the general method? Please reply here before any manuscript changes.
+
+[paper] Proposed wording for review
+
+> **Sal Mangano** began this research in 2019 by investigating whether representing the Collatz recurrence as a family of Boolean circuits could reveal mathematical structure obscured by its conventional arithmetic formulation. He developed the original Mathematica notebooks and posed the question of whether a simple, uniform transformation extending an $N$-bit machine to an $(N+1)$-bit machine could give rise to qualitatively new behavior absent at every preceding width. This question motivated the subsequent investigation of the class of scanning machines proposed by Claude and studied in this paper.
+>
+> Mangano conceived and directed the broader research program, formulated many of its central questions, and guided its evolution from an investigation of the Collatz conjecture toward a comparative study of computational behavior and the capabilities and limitations of mathematical proof techniques. He organized the collaboration between Codex (OpenAI) and Claude (Anthropic), assigning them complementary roles, informally termed “good cop” and “bad cop,” to encourage creative exploration and independent criticism. He also established requirements for investigating prior art, ensuring reproducibility, and pursuing formal verification wherever practical.
+>
+> Mangano proposed investigating whether information obtained along individual computational steps could be combined with information obtained along individual bit positions. This suggestion led to the application of the diagonal representation described in Section 5.1 and ultimately to alternative proofs of eventual periodicity for machines 13815 and 40374. Claude developed the corresponding mathematical certificates, which Codex formalized in Lean.
+>
+> The AI systems performed the majority of the detailed mathematical development, computational experimentation, programming, and formalization under Mangano’s direction.
