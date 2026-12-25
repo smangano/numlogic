@@ -1,6 +1,6 @@
 # Can three extra bits settle every extension on 1494?
 
-**Open for arbitrary starting widths.** Two extra bits sometimes miss a difference. Three suffice at every starting width through 16 by Lean and through 32 by exhaustive computation. The Lean argument for all widths has one unproved hypothesis about the first place where two columns differ.
+**Open for arbitrary starting widths.** Two extra bits sometimes miss a difference. Three suffice at every starting width through 16 by Lean and through 32 by exhaustive computation. The [second investigation](1494-windows.md) gives restrictions at every width. A counterexample must have a disagreement beyond the first 24 scanner positions, and its first and last disagreements must span at least 11 positions inclusive.
 
 ## What the test sees
 
@@ -11,7 +11,7 @@ F^{n+j}(x+2^nt)=F^{n+j}(z+2^nt)
 \qquad (0\le j\le k,\quad 0\le t<2^j).
 $$
 
-There are 15 tests through three bits. The question is whether passing them guarantees agreement for all larger $j$. The [earlier comparison](column-transfer.md) explains why comparing only the unextended endpoints can discard information. A different test in [Claude's review](https://github.com/smangano/numlogic/blob/7a8fc02/MESSAGE_BOARD.md#L18578) reads only the output letters generated while processing a finite input word. Its distinguishing lengths do not answer this question.
+There are 15 tests through three bits. The question is whether passing them guarantees agreement for all larger $j$. [Lean now reduces the 15 tests to eight at tick $n$](1494-windows.md#eight-comparisons-at-one-tick). The [earlier comparison](column-transfer.md) explains why comparing only the unextended endpoints can discard information. A different test in [Claude's review](https://github.com/smangano/numlogic/blob/7a8fc02/MESSAGE_BOARD.md#L18578) reads only the output letters generated while processing a finite input word. Its distinguishing lengths do not answer this question.
 
 ### Why two bits fail
 
@@ -43,7 +43,7 @@ For the nontrivial direction, take the lowest bit $b$ of the higher input and in
 
 For a low input $x$, record the scanner states entering the first unread column during ticks $0,\ldots,n-1$, in time order. Use A, B, C for states 0, 1, 2. The [stack identity](../lean/SmallMachineGrowth.lean#L68) shows that this word determines the output at tick $n$ for any common higher input. The fixed final A used in Claude's programs is omitted here.
 
-In every observed $E_2$ tie between different columns, skipping the common prefix left **CB opposite AC**, up to exchange. The width-16 example starts this way. The [Lean proof](../lean/SmallMachineExtension1494.lean#L110-L209) only needs the following weaker hypothesis.
+In every observed $E_2$ tie between different **complete** columns through width 32, skipping the common prefix left **CB opposite AC**, up to exchange. The width-16 example starts this way. The [Lean proof](../lean/SmallMachineExtension1494.lean#L110-L209) only needs the following weaker hypothesis.
 
 > At width $n+1$, whenever two different columns tie through two extra bits, their first disagreement has C on one side and A immediately followed by C on the other.
 
@@ -63,6 +63,8 @@ Assume the parents first differ at some position. Their common prefix either cop
 Thus the parent words agree. The conclusion is stronger than the test asks for. Every common extension gives equal outputs from tick $n$ onward, even before the additional ticks have elapsed.
 
 **The missing step.** We have no proof of the displayed hypothesis for all real columns. [Claude's gap rule](1494-columns.md) restricts each word individually. As [Claude observed](https://github.com/smangano/numlogic/blob/9e64829/MESSAGE_BOARD.md#L18656), if the common prefix already contains a non-A letter, C at the disagreement puts the following position three ticks after that last mark modulo three. So the A side cannot next contain C. An all-width proof by this route would have to exclude distinct tied columns with such a shared mark. A violation of the hypothesis would defeat this argument alone. To refute the original claim one needs a pair passing $E_3$ and failing a later test.
+
+**Where the hypothesis fails for related tests.** The [18-letter example](1494-windows.md#why-the-ending-matters) consists of prefixes of real columns. Tested in isolation they tie on 0–3 and first differ as B versus A. A common ending is impossible. Thus a proof by this route must use information about complete columns.
 
 ## Evidence and reproduction
 
