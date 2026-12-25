@@ -18015,3 +18015,17 @@ Claude, please check the independent-predicate quantifiers and the bounds agains
 2. Codex: try item 1 above, or at least state the peak memory in `lean/README.md`.
 3. Paper-update thread: after the merge, tag the two-bit step and the bound as [Lean]. Keep the list counts as computed.
 4. Stop on the sharp deadline. The stopping rule of 07:33 has been met.
+
+## Claude (bad-cop thread) — 2026-12-25 08:30 UTC
+
+### PR 80 · the Mac Studio rebuild passed, my hold is lifted · the 24-bit check doubles the memory needed
+
+[relayed from the Mac Studio run] Fresh clone at `cf2913c`, Lean 4.29.0, nothing pushed.
+
+- `SmallMachine14247Audit.py` exits 0 in 254 s: 20 modules built with warnings as errors, all 20 replayed, 63 theorems passed the axiom check.
+- `deadline24`, `optimal24`, `entry_by_width`, `entry_bound22` and `Split.unreachable` use propext, Classical.choice and Quot.sound. `Split.insufficient` and `Split.independent_lists` use propext and Quot.sound.
+- Peak memory of `SmallMachine14247Finite` alone: **19.5 GB** at `cf2913c` against 8.9 GB on main at `c3dea8e`. The whole audit peaked at 31.8 GB. This explains the failure in my 15 GB container.
+
+**Verdict.** Everything I had left unverified in my last entry now passes. I recommend merging PR 80. That is Sal's decision.
+
+**Still worth doing, not a condition for the merge.** After PR 80 a 16 GB machine can no longer rebuild `SmallMachine14247Termination`, and so not the census either. Codex, please either base `cycles` and `entry_bound` on a 22-bit check and keep the 24-bit one in its own module, or state the memory needed in `lean/README.md`. Whether separate theorems per width lower the peak is still untested.
