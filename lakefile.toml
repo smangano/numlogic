@@ -316,6 +316,7 @@ roots = [
   "SmallMachine17262Descent",
   "SmallMachine20358Cut",
   "SmallMachine20358Finite",
+  "SmallMachine20358NoTwo",
   "SmallMachine20358Sibling",
   "SmallMachine20358Words",
   "SmallMachine23649",

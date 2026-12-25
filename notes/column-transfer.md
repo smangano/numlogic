@@ -41,7 +41,7 @@ Each test applies $j$ more ticks to $R_{12,x}(t)$. Thus the number of different 
 
 This uses the previously reported test counts and the [small column calculation](https://github.com/smangano/numlogic/blob/c528273/MESSAGE_BOARD.md#L18523). Five is sufficient here. We have neither shown it is minimal nor obtained a bound independent of the starting width. The [permutation proof](../lean/SmallMachinePermutation.lean#L100) already explains the last row at every width. Distinct inputs remain distinct at equal times even without extra bits.
 
-**[Follow-up on 20358](20358-two-bits.md).** Two bits suffice at every starting width through 28, including width 12 where the table shows one bit fails. Lean checks through width 8 and gives a necessary condition for a failure at any width.
+**[Follow-up on 20358](20358-two-bits.md).** Two bits suffice through padded width 30 but fail at 31. Lean checks sufficiency through width 8 and verifies Claude’s counterexample at 31.
 
 ## What transfers at all widths
 

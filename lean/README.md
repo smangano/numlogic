@@ -269,7 +269,8 @@ the encoding on 1,024 inputs.
 | [SmallMachine20358Cut.lean](SmallMachine20358Cut.lean) | Reduces the full extension test for scanners that copy or flip a bit and flush on zeros to readings at a single tick. |
 | [SmallMachine20358Finite.lean](SmallMachine20358Finite.lean) | Proves that one bit first fails at padded width 5 and that two suffice through width 8 for every continuation on 20358. |
 | [SmallMachine20358Words.lean](SmallMachine20358Words.lean) | Checks a false match on unrestricted words, excludes CC and CBA in real columns and rules out CBB at a cut leaving zero. |
-| [SmallMachine20358Sibling.lean](SmallMachine20358Sibling.lean) | Proves the [necessary condition for a two-bit tie](../notes/20358-two-bits.md) using the last disagreement and the opposite input bit. The uniform conclusion is conditional. |
+| [SmallMachine20358Sibling.lean](SmallMachine20358Sibling.lean) | Proves the [necessary condition for a two-bit tie](../notes/20358-two-bits.md) using the last disagreement and the opposite input bit. The exclusion hypothesis fails. |
+| [SmallMachine20358NoTwo.lean](SmallMachine20358NoTwo.lean) | Claude’s two-bit counterexample at width 31 and an obstruction at child width 32 for every precision. |
 | [SmallMachine1611Window.lean](SmallMachine1611Window.lean) | Proves that a nonescaping orbit after reaching seven bits must eventually show 1001000 every fourth tick, and proves the converse. |
 | [SmallMachine1611Table.lean](SmallMachine1611Table.lean) | Verifies all 8,192 window ranks and counts the 579 survivors under freely chosen scanner states. |
 | [SmallMachine1611.lean](SmallMachine1611.lean) | Proves the sharp 16-tick bound and the [obstruction on seed 4](../notes/1611-window.md). Escape remains open. |
@@ -434,7 +435,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineGrowth SmallMachineGrowthCases SmallMachineRegular SmallMachineRegularCases \
     SmallMachine1494Gap SmallMachine1494Strip SmallMachine1494Boundary SmallMachine1494Merging \
     SmallMachinePrefix SmallMachineSweep SmallMachineDivergence SmallMachineRemainder \
-    SmallMachine20358Cut SmallMachine20358Finite SmallMachine20358Words SmallMachine20358Sibling \
+    SmallMachine20358Cut SmallMachine20358Finite SmallMachine20358Words SmallMachine20358Sibling SmallMachine20358NoTwo \
     SmallMachine1611Table SmallMachine1611Window SmallMachine1611 \
     SmallMachineBound SmallMachineCost SmallMachineCostCases SmallMachineCredit \
     SmallMachineCreditCases SmallMachineColumn SmallMachineCycling SmallMachineWindows \

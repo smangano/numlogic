@@ -12,11 +12,13 @@
 
 using Word = std::uint32_t;
 using Value = std::uint64_t;
-constexpr int limit = 28;
+using Wide = __uint128_t;
+constexpr int limit = 31;
 constexpr int witnessDepth = 3;
 // Each tick adds at most one bit after dropping the first output.
 // The direct check also needs room for that first bit.
-static_assert(2 * (limit + witnessDepth) + 1 <= 64 && limit < 32);
+static_assert(2 * (limit + witnessDepth) + 1 <= 128);
+static_assert(2 * limit + 2 <= 64 && limit < 32);
 
 struct Column {
     Word B = 0, C = 0;
@@ -67,23 +69,24 @@ struct Signature {
 };
 
 // Independently decode the integer table and apply complete ticks.
-Value tick(Value x) {
+Wide tick(Wide x) {
     Word q = 0;
-    Value out = 0;
+    Wide out = 0;
     for (int i = 0; q || x; ++i, x >>= 1) {
-        if (i >= 64) throw std::overflow_error("unfinished direct tick");
+        if (i >= 128) throw std::overflow_error("unfinished direct tick");
         Word digit = 20358;
         for (Word j = 0; j < 2*q + (x & 1); ++j) digit /= 6;
         digit %= 6;
-        out |= Value(digit % 2) << i;
+        out |= Wide(digit % 2) << i;
         q = digit / 2;
     }
     return out >> 1;
 }
 
-Value run(Value x, int n) {
+Value run(Wide x, int n) {
     for (int i = 0; i < n; ++i) x = tick(x);
-    return x;
+    if (x >> 64) throw std::overflow_error("response too large");
+    return Value(x);
 }
 
 // Include the last differing letter. Reverse the child whose bit
