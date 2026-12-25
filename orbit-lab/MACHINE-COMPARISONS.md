@@ -1,20 +1,19 @@
 # Comparing machines before cycle entry
 
-**PR 77 · revised 25 December 2026 · design awaiting [independent review](https://github.com/smangano/numlogic/blob/e2c6630/MESSAGE_BOARD.md#L17712).**
+**PR 77 · descriptive experiment · 25 December 2026.**
+[Second review](https://github.com/smangano/numlogic/blob/9738e9a/MESSAGE_BOARD.md#L17732) ·
 [Prior art](../PRIOR_ART.md#seven-tests-for-comparing-integer-machines) ·
-[Original proposal](https://github.com/smangano/numlogic/blob/4097912/orbit-lab/MACHINE-COMPARISONS.md) ·
-[Orbit Lab](README.md)
+[Frozen seeds](../results/transients/seeds.csv) · [Orbit Lab](README.md)
 
 Two machines can lose roughly the same number of bits over a long run.
 Does one tend to undo its gains quickly while the other climbs for several
-ticks at a time? Averages alone cannot tell us.
+ticks at a time? Compare each path with the same steps in a different order.
 
-The first comparison would use **1494 and shortcut Collatz on identical
-wide seeds**. For each trace, keep every one-tick change in binary length
-and ask how much the order of those changes matters over 16 ticks.
-A later repeat can certify that we observed the transient, the part of
-the orbit before it enters a cycle. Some traces may remain unclassified.
-The new pilot has not run.
+After Claude's review and Sal's decision we dropped the 25% margin and
+24-of-32 requirement. **No pass/fail criterion, proof-difficulty score or
+conditional second run.** The measurement window is now 1,024 ticks.
+The purpose is to document behavior alongside existing proofs. An orbit
+can already be cycling well before its first observed repeat.
 
 ## Why the original pilot stopped
 
@@ -70,26 +69,53 @@ Its [program](../claude/review/checks/structure-1494/drift.c) pools many
 overlapping starting points, looks ahead to the end of each run and
 stops before tick $n$. It does not locate cycle entry.
 
-**Hypothesis for review.** After tick $n$, the order of 1494's width
-changes suppresses 16-tick fluctuations more strongly than the order of
-Collatz's changes on the same seeds. Compare each orbit to rearrangements
-of its own steps. The two machines need not have the same drift or even
-the same possible steps. A plain difference in drift, another observation
-of short-range dependence or a fit to a climb tail would repeat existing work.
+Compare the exact same seeds on 1494 and shortcut Collatz after tick $n$.
+For each orbit measure how much its steps cancel over 2 and 16 ticks,
+relative to rearrangements preserving its step counts. Also report the
+measurements on controls and on other open machines. This is an
+application of a standard statistic. Claude's objection that the broad
+direction on 1494 is already expected stands. The finite values, scale
+dependence and coverage are the objects of interest.
+
+## Reference population
+
+The question for each rule is whether every orbit eventually repeats.
+A proved escape from one input refutes this without classifying the other
+inputs. “Open” records the state of the [repository census](../notes/small-machine-families.md#the-complete-partition)
+or the comparison question. It is not a claim of priority.
+
+| Fixed rules | Prior evidence and purpose |
+|---|---|
+| $F(x)=\lfloor7x/8\rfloor$ | Strict descent for positive integers. Guaranteed long transients with a known cause. |
+| 315, 13814, 14247 | Universal repetition by a [two-tick price](../notes/315-independent.md), a [defect count](../notes/13814-termination.md) and [delayed width decrease](../notes/14247-termination.md), respectively. Early entry can leave no usable windows. |
+| 29132 and 29127 | Same state transitions, two emissions exchanged. [All inputs repeat on 29132](../lean/SmallMachineGray.lean#L177-L185). [29127 escapes from zero](../lean/SmallMachineSlow.lean#L268-L275). The escape theorem does not cover our large seeds. |
+| 20918 | [All inputs escape](../lean/SmallMachineSlow.lean#L143-L151). Checks what a finite repeat detector says about a proved escape. |
+| Shortcut $3x+1$ and $3x-1$ | Two arithmetic comparisons with open all-input repetition questions. A cycle other than the one containing 1 is still repetition. |
+| 1494 and 14031 | Open scanner family 035010. Historical samples often enter cycles. |
+| 1611 and 20358 | Open scanner family 031432. Selected long traces grew. |
+| 11286, 23643 and 28724 | Open scanner family 031421. Selected long traces grew. |
+
+The last three rows exhaust the seven open representatives. Count them
+as **three related groups**. Starts of the same scan rule are not
+independent replications. [Previous long runs](../notes/grower-parity.md)
+used selected seeds. Here each of the 16 maps receives the same inputs.
+
+For the descent control put $r=7/8$. Iterating $rx-1<F(x)\le rx$
+gives $r^t x-8<X_t\le r^t x$ for $t>0$. Since $r^5>1/2$ and
+$r^6<1/2$, $X_{n+1024}$ is positive at both tested widths and
+$X_{6n}=0$. Thus every control window is strictly before entry and
+the repeat must be visible by $6n+1$.
 
 ## Sampling and timing
 
-* Use unbounded nonnegative integers. For one tick of [table 1494](../notes/1494-structure.md#1-the-tick-in-four-exact-forms),
-  scan from state A and discard the first emitted bit. For shortcut
-  Collatz take $T(x)=x/2$ on evens and $(3x+1)/2$ on odds.
-  Check any optimized scanner against the
-  [plain tick](../claude/machines/show.py). The two other starting
-  phases of 1494 would not be independent replications.
-* Start with **32 fixed seeds of exactly 512 bits**. Reserve a different
-  list of 32 at 1,024 bits for confirmation. Both machines get every seed
-  in the same order. No mining for long orbits, replacements or pooling
-  widths. For each $i=0,\ldots,31$ use the following specification.
-  Publish the actual seeds in hexadecimal before tracing either rule.
+* Use unbounded nonnegative integers. Each scanner starts in state A,
+  reads low bits first through the zero tail and discards the first
+  emitted bit. Check optimized scans against the [plain tick](../claude/machines/show.py).
+  The arithmetic shortcuts take $x/2$ on evens and $(3x\pm1)/2$ on odds.
+* Use **32 fixed inputs of exactly 512 bits and 32 of exactly 1,024 bits**
+  from the [previous design](https://github.com/smangano/numlogic/blob/d8aa7c9/orbit-lab/MACHINE-COMPARISONS.md#sampling-and-timing).
+  Run both widths unconditionally. No mining for long orbits, replacements
+  or pooling widths. For each $i=0,\ldots,31$ the published seeds use
 
 ```python
 from hashlib import shake_256
@@ -100,8 +126,8 @@ def comparison_seed(n, i):
     return int.from_bytes(raw, "big") | (1 << (n - 1))
 ```
 
-* Let $X_0=x$ and $X_{t+1}=F(X_t)$. Observe **129 states** from
-  $a=n$ through $b=n+128$ inclusive. The first $n$ ticks still count
+* Let $X_0=x$ and $X_{t+1}=F(X_t)$. Observe **1,025 states** from
+  $a=n$ through $b=n+1024$ inclusive. The first $n$ ticks still count
   toward the search for a repeat. This anchor gets past the initial
   [low-bit encoding](../notes/parity-recovery-review.md#why-a-longer-parity-record-cannot-break-the-tie).
   It need not remove all memory of the input.
@@ -127,18 +153,20 @@ $j=\mu+p$. Replay the cycle if later states are needed.
 
 If a repeat is absent, only $j>H$ is known, allowing $j=\infty$.
 Even $\mu=0$ is possible. An escaping orbit could remain unresolved
-forever under this rule. The comparison can therefore fail on growers.
+forever under this rule. Even the known escape on 20918 is labelled
+unresolved **by observation** and annotated separately by its proof.
 
-For each width and deadline print the **3 by 3 table of paired statuses**
-over all 32 seeds. Only pairs with two confirmed windows enter the
-side-by-side transient summaries. Show each machine's own eligible
-count too. Adding more follow-up may change eligibility. It never
-changes the measured window. Always display the original denominator.
+At each width record all 32 statuses per machine at both deadlines.
+Report confirmed windows and unresolved prefixes in separate rows.
+Exclude cycle overlap from both. For 1494 versus $3x+1$ show the
+3 by 3 paired counts at both deadlines and compare ratios only on the
+intersection of confirmed windows at $16n$. Always retain the full
+denominator. A later audit changes eligibility only.
 
 ## The seven readings
 
 Use $w(0)=0$ and $w(x)=1+\lfloor\log_2 x\rfloor$ for positive $x$.
-Write $g_i=w(X_{a+i})-w(X_a)$, $0\le i\le L=128$.
+Write $g_i=w(X_{a+i})-w(X_a)$, $0\le i\le L=1024$.
 Each seed contributes once. A long orbit gets the same weight as a short
 one that also qualifies.
 
@@ -147,12 +175,12 @@ one that also qualifies.
 | 1. Drift | $g_L/L$ bits per tick and the counts of every one-tick change. |
 | 2. Size of a climb | Maximum $g_i$ and earliest tick attaining it. Count seeds reaching at least 1, 2, 4 and 8 bits above the anchor. These are finite thresholds, with no fitted exponent. |
 | 3. Duration of a climb | Number of ticks $1\le i\le L$ with $g_i>0$ and longest consecutive run above zero. Flag a run still open at $L$. |
-| 4. Cancellation | Variance ratio at 16 ticks, defined below. This is the sole pilot decision. |
+| 4. Cancellation | Variance ratios at 2 and 16 ticks under both size readings. |
 | 5. Time before recurrence | Entry tick and first repeat tick separately per seed. At both deadlines show unresolved counts. Never substitute the cap for an unknown time. |
 | 6. Cycles reached | For each least period, count seeds and count distinct cycles separately. Identify a cycle by its least integer and period. Keep unresolved seeds visible. This is a sample of basins, separate from the [period census](../notes/1494-structure.md#4-cycles-a-faster-census). |
 | 7. Proof evidence | Display the proposition, proof family, resource bound, outcome and source. No orbit statistic enters this column. |
 
-Summarize 1–4 on the common eligible seeds with raw paired values,
+Summarize 1–4 for each stated set of eligible starts with raw values,
 counts and lower medians (rank $\lceil m/2\rceil$ out of $m$). Report
 undefined values separately. An empty set has no median or rate.
 Show 5–6 for all seeds. A reader should be able to select any pair,
@@ -186,7 +214,7 @@ V_q =
 $$
 
 A constant step has $s^2=0$. Mark the ratio undefined. Otherwise $V_1=1$.
-For $q=16$ there are 113 overlapping changes in the numerator. They
+For $q=16$ there are 1,009 overlapping changes in the numerator. They
 produce **one** value per trace.
 
 Why this denominator? Under an equally likely reordering of these $L$
@@ -214,9 +242,10 @@ reference. Agreement checks sensitivity to rounding. Both observers
 still emphasize the leading bits.
 
 **Check the scale.** Display $V_2$ beside $V_{16}$ for each observer.
-If the same decision follows at two ticks, credit the simpler description.
-A difference at 16 alone could still arise from short-range dependence.
-Neither result establishes a memory length.
+Neither scale establishes a memory length. Record paired differences
+for 1494 minus shortcut Collatz, including the lower median and counts
+below, equal to and above zero. The two scales share a path, and both
+observers share its leading bits. No independent-sample inference follows.
 
 ## Proof evidence stays separate
 
@@ -238,15 +267,11 @@ one lower bound above the other's upper bound. For example,
 [1494's six-cell diagonal exclusion](../experiments/diagonal-screen/README.md)
 are in different proof languages. The comparison remains open.
 
-## Smallest pilot and stopping rules
+## Controls and limits
 
-**Design only.** Wait for Claude's independent review and a recorded
-decision. Stop before running if the comparison follows from existing
-data or arithmetic, or if it would merely restate the known drift or
-climb result. If authorized, freeze the specification and both seed lists
-before examining either outcome.
-
-### Controls before measuring machines
+Before collecting data, publish both seed lists and fix the machine
+list, observation rule and summaries. The following checks test the
+implementation. None selects an orbit or decides a scientific claim.
 
 1. Reproduce the four-step example, including mean ratio 1 across all
    six orderings. A constant increment must be undefined. Adding the
@@ -263,51 +288,11 @@ before examining either outcome.
    2 or 6. A window beginning at 47 must be excluded.
 5. Verify 1494's cycle $11\to28\to58\to11$. Check the small-width
    reference tick on every input below 256 against the proposed scanner.
-  A failed control, duplicate seed, inconsistent replay or resource
-   failure stops the pilot. Diagnose before collecting more data.
 
-### One decision
-
-For a seed to count in favor, require **both** windows confirmed before
-entry and **both** observers to give defined ratios satisfying
-
-$$
-V_{16}(1494)<V_{16}(T)
-\quad\text{and}\quad
-4V_{16}(1494)\le 3V_{16}(T).
-$$
-
-That is at least 25% lower on each reading, excluding a tie at zero.
-No threshold applies to drift or to a climb. Print the raw differences
-so the chosen margin can be inspected.
-
-* Keep **all 32** seed pairs in the denominator. At each audit report
-  $W$ confirmed successes and $U$ pairs with unresolved entry on at
-  least one side and no known cycle overlap on either. The count of
-  possible successes lies in $[W,W+U]$. This conservative bound can
-  include unresolved pairs whose ratios would fail. Show the counts
-  of known overlaps, undefined ratios, ties and other failures too.
-* Require **at least 24 confirmed successes at $16n$**. Even 23 successes
-  with nine unresolved pairs are insufficient. If $W+U<24$, the target
-  failed. If $W<24\le W+U$, label it inconclusive. Stop in either case.
-  An $8n$ disagreement measures audit sensitivity and must be reported.
-* Start at 512 bits. Only a pass opens the frozen 1,024-bit panel.
-  Apply the identical gate separately. Any other outcome ends the
-  comparison. Do not tune the scale, swap machines, extend the cap,
-  or substitute a promising secondary reading. Repeat the decision
-  calculation with $q=2$ for context only. If both scales pass on both
-  panels, report that the longer scale was unnecessary for this decision.
-* A double pass describes the specified windows on these two panels
-  only. The 25% margin and 24-of-32 requirement are design choices
-  for a large, frequent difference. They do not estimate probabilities
-  or define proof difficulty. Stop for review even on success. No larger
-  survey, training run or proof search is triggered.
-
-The two panels cost at most $2\cdot32\cdot16(512+1024)=1{,}572{,}864$
-machine ticks before control and verification costs. Emit the rule and
-code revisions, exact seed list, clocks, states through the first repeat
-or cap, status tables, integer step counts and exact fractions. Retain a
-replayable witness for a pass, a failure and an unresolved case whenever
-present. A future [Wolfram view](wolfram/README.md) could shade the window
-and mark the two distinct ticks of entry and first repeat. This proposal
-adds no driver or notebook controls.
+A failed control, duplicate seed, inconsistent replay or resource failure
+invalidates the run. Correct implementation mistakes without changing the
+sample. Stop after these 1,024 traces. The upper budget is
+$16\cdot32\cdot16(512+1024)=12{,}582{,}912$ machine ticks before checks.
+Archive calibration, seed identifiers, exact status and timing, step
+counts and readings per seed. Provide a deterministic replay of every
+trace. No additional widths, classification training or proof search.
