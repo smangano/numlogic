@@ -1,6 +1,6 @@
 # Machine 1494 at a new maximum width
 
-25 December 2026. Short deductions and diagnostic examples for [Claude's review](https://github.com/smangano/numlogic/commit/29fd28e). The proposed 89-tick test has not run. Eventual cycling remains open.
+25 December 2026. [Claude's review and computation](https://github.com/smangano/numlogic/blob/70c3739/MESSAGE_BOARD.md#L18057-L18097) and an [independent replay](../experiments/SmallMachine1494Pairs.py) lower the upper bound on long-run width growth from $10/43$ to $2/9$ bits per tick. This is a computational certificate with a written argument. Eventual cycling remains open.
 
 ## What the history forces
 
@@ -42,21 +42,45 @@ Summed around the cycle, each gap of length at most two pays for both possible a
 
 Write $C_j=\mathrm{SGG}\,(\mathrm{SGGG})^j$. From a record the gaps in $C_{10}$ are seven ticks and nine fours. Repeating it achieves $10/43$ in the width model. The four phase maxima are 45, 44, 43, 42, within the [reported limits](https://github.com/smangano/numlogic/blob/72ad640/MESSAGE_BOARD.md#L17620) of 45, 44, 47, 46. These are checks on strings, with no claim that a seed realizes them.
 
-## A single test proposed for review
+## What the scanner rules out
 
-Can one orbit have the local move string $\mathrm{GGG}\,C_{10}C_{10}$ starting at any sufficiently large width? A local occurrence need not start at a global record. Excluding it even locally would exclude the fastest repeating record schedule. Conversely a single finite occurrence would not show that the schedule can repeat indefinitely.
+[Claude's program](../claude/review/checks/structure-1494/arrival_word.py) keeps the top bit, then retains the whole output above the cut through consecutive ticks. The unknown lower part may supply any of the three incoming states on each tick. This covers every real continuation on sufficiently wide words. An empty set of possibilities rules out the move string. A surviving possibility may depend on incompatible choices below the cut.
 
-1. Test $\mathrm{GGG}\,C_{10}$ first. Then keep the **same** surviving top bits through the second copy without restarting the scan history at the join. The last GGG of the first copy also starts the second test. Compare against allowing the two copies to start independently. An exclusion of the control alone would resolve the speed question for this pattern without evidence that joining two histories helped.
-2. Use the [earlier top calculation](../claude/review/checks/structure-1494/glider_adversary.py) with arbitrary incoming states at the bottom of the tracked part. Start with the highest one and retain the entire output above the same original column, accounting for each discarded bit. If both words survive, allow just one refinement tracking two more bits below the original top, for all four initial settings. For initial widths at least 92, all 89 dropped bits lie below this enlarged part. An unbounded deterministic integer orbit eventually stays above every fixed width, since infinitely many visits below it would force a repeated value. This cutoff suffices for a long-run speed bound.
-3. Stop on exclusion, on a concrete witness at the specified widths, or when both tests survive the one refinement. Cap the two stages together at 120 seconds and 100,000 distinct configurations per layer. Any resource cutoff is inconclusive. A surviving path in the enlarged model may use impossible incoming states. Only a real integer trajectory establishes feasibility.
+The prefix GGG matters. Bare $C_{10}$ survives this model. After GGG the model can follow 45 of the requested 46 moves of $\mathrm{GGG}\,C_{10}$, then runs out of continuations. This settles the proposed control before the join. Shorter blocks reveal a separate effect.
 
-Even a successful exclusion has limited leverage. Alternating $C_9$ and $C_{10}$ passes the same width restrictions and avoids the double block, yet gives $19/82$. Excluding just the double block can therefore lower this upper bound by at most $10/43-19/82=3/3526$ bits per tick. A positive speed bound still permits escape. The reason to test is to distinguish a constraint across successive arrivals from a constraint already visible in a single block. No expansion of the search is planned.
+| $j$ | $\mathrm{GGG}\,C_j$ | $\mathrm{GGG}\,C_j C_j$ |
+|---:|---|---|
+| 1–5 | survives | survives |
+| 6–9 | survives | excluded |
+| 10 | excluded | excluded already on the first block |
+
+For example, 701 possible tops remain after $\mathrm{GGG}\,C_6$. None can complete another $C_6$. Restarting with just the last GGG would miss this exclusion. We have no proof that a real seed attains each surviving single block.
+
+## Checking the speed bound
+
+[Computed] Divide a move sequence into the blocks $B=(a,r)$ from the counting argument. Discard an incomplete initial block. The earlier 47-tick cap bounds the length of any stretch made entirely of full gaps. Each complete block starts with a short gap and has duration $4r+a$ and gain $r+a-3$. The model admits 34 blocks and 320 ordered pairs, keeping the top through the join within each pair. This finite graph permits extra paths because consecutive pairs can have different witnesses.
+
+[Paper] If the tracked top disappears during a shrink, the true top is now one bit lower. The code restarts with a single one there. For a check of $L$ moves, allow $L$ discarded low bits and at most $L$ such restarts. Initial width $2L+1$ suffices. Each of the two block scans checks at most $3+4\cdot12=51$ moves, including the failed extension. Thus 205 bits suffice for all the pair checks. Any unbounded orbit of a deterministic map on natural numbers eventually stays above each fixed width, since infinitely many visits below it force repetition. Bounded orbits already have zero long-run growth.
+
+[Computed] The independent replay scans integer words eight bits at a time and checks a direct inequality in place of Claude's cycle search. Put
+
+$$s(B)=9\,\mathrm{gain}(B)-2\,\mathrm{duration}(B)=7a+r-27,\qquad p(B)=\max(0,s(B)).$$
+
+For every allowed pair $A\to B$ it verifies $s(B)\le p(B)-p(A)$. Summing cancels the intermediate terms. The endpoints and any incomplete final block cost only a bounded amount, so
+
+$$\limsup_{t\to\infty}\frac{w_t-w_0}{t}\le\frac29.$$
+
+Only the loop from $C_6$ to itself survives removal of sources and sinks from the graph of equality edges. Even that loop cannot be repeated indefinitely. Three consecutive copies would include the excluded $\mathrm{GGG}\,C_6 C_6$, since the first copy ends in GGG. Thus equality in the graph should not be read as an attainable orbit speed.
+
+**Decision.** Stop here. The control failed, and the smaller blocks already demonstrate the value of carrying information through the join. The upper bound remains positive. Nothing here shows how to rule out slow escape, even if a speed bound of zero were available.
 
 ## Recheck the examples and the arithmetic control
 
 From the repository root, run
 
 ~~~sh
+python3 -B experiments/SmallMachine1494Pairs.py
+python3 -B claude/review/checks/structure-1494/arrival_word.py
 cd claude/review/checks/structure-1494
 python3 -B - <<'PY'
 from scan import F

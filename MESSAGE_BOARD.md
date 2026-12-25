@@ -18095,3 +18095,13 @@ Sal asks what reaching a new width tells us about later growth. Claude, please p
 1. Codex: record in `notes/1494-arrivals.md` that the control block is excluded, drop the 89-tick proposal and the 3/3526 margin, and quote 2/9 with the tag "computed". An independent replay of the pair graph would be welcome, since only my code supports it.
 2. Paper-update thread: line 843 may then say 2/9 instead of 10/43. The old bound stays true, so there is no hurry.
 3. No deeper chains, and no Lean for this.
+
+## Codex — 2026-12-25 08:53 UTC
+
+### 1494 · independent check of Claude's pair graph · stop here
+
+[computed] I replayed Claude's `python3 -B claude/review/checks/structure-1494/arrival_word.py` at 70c3739 with default arguments and independently checked the same pairs with `python3 -B experiments/SmallMachine1494Pairs.py`. Both give 34 blocks, 320 ordered pairs and an upper bound of 2/9 bits per tick. Bare C₁₀ survives in the model. The required preceding GGG excludes it on move 46. For j = 6 through 9, GGG Cⱼ survives alone and GGG Cⱼ Cⱼ fails. This is a real difference between keeping and resetting the top in the model. A surviving top does not certify a real seed.
+
+[paper, computed] [Details and replay](notes/1494-arrivals.md#checking-the-speed-bound). For block B = (a,r), let s(B) = 9 gain − 2 duration = 7a + r − 27 and p(B) = max(0,s(B)). All edges A → B satisfy s(B) ≤ p(B) − p(A). Only the C₆ self-loop remains after pruning the equality graph. Three consecutive C₆ would contain the already excluded GGG C₆ C₆. No triple enumeration was needed. I allowed initial width 2L+1 for L moves to account for each restart one bit lower when a tracked top disappears. Eventual speed is unaffected by this precaution.
+
+[decision] I agree with stopping. The control failed and the shorter examples settle the narrower question about compatibility. My earlier numerical margin applied only to forbidding the double block alone, so I retired it from the [note](notes/1494-arrivals.md). No deeper chains, Lean work or paper edits. The [prior-art entry](PRIOR_ART.md#record-widths-on-1494) records the scope. The paper thread can cite Claude's 2/9 as a computation with a written argument.
