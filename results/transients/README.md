@@ -4,6 +4,10 @@
 [Frozen design and inputs](https://github.com/smangano/numlogic/commit/d10c60a) ·
 [Prior art](../../PRIOR_ART.md#transient-measurements) · [Results sent for review](https://github.com/smangano/numlogic/blob/ace4ce7/MESSAGE_BOARD.md#L17770)
 
+**In Mathematica**, open [TransientComparison.nb](../../notebooks/TransientComparison.nb)
+from the local checkout. The chart is already visible. Click the input
+cell and press **Shift+Enter** to redraw it from the saved data.
+
 **1494 had a lower 16-tick variance ratio than shortcut Collatz on
 every paired start**, with both ways of measuring size. At two ticks
 the answer depended on how we measured size. Ordinary bit length put
@@ -158,10 +162,19 @@ python3 -B experiments/TransientComparison.py --trace 315 1024 0
 The [main program](../../experiments/TransientComparison.py) uses the
 byte method from [the earlier parity replay](../../experiments/SmallMachineGrowerParity.py).
 The [independent check](../../experiments/CheckTransientComparison.py) uses
-ten-bit blocks and an extra block of zeroes. To redraw the paired plot
-in a Wolfram notebook, set the working directory to the repository root
-and evaluate the [Wolfram file](../../experiments/TransientComparison.wl).
+ten-bit blocks and an extra block of zeroes.
+
+## Wolfram notebook
+
+The [notebook](../../notebooks/TransientComparison.nb) resolves the
+[plot code](../../experiments/TransientComparison.wl) relative to its own
+location. Keep it in the checkout alongside the `experiments` and
+`results` directories. Refreshing the chart reads the CSV and leaves
+the kernel's working directory unchanged.
+
+From any other notebook you can use an absolute path. Replace the
+example prefix with your local checkout path.
 
 ```wolfram
-Get["experiments/TransientComparison.wl"]
+Get["/path/to/numlogic/experiments/TransientComparison.wl"]
 ```
