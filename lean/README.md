@@ -371,6 +371,10 @@ the encoding on 1,024 inputs.
 | [SmallMachine14247Contraction.lean](SmallMachine14247Contraction.lean) | Checks a one-bit loss in 21 ticks and a two-bit loss in 22 ticks. Witnesses rule out shorter intervals. |
 | [SmallMachine14247Termination.lean](SmallMachine14247Termination.lean) | Proves entry by tick $2n+3+18\lfloor\max(n-23,0)/2\rfloor$ and classifies all periodic words and their least periods. [Proof and replay](../notes/14247-termination.md). |
 | [SmallMachineConservationAverage.lean](../mathlib/SmallMachineConservationAverage.lean) | Proves the uniform averaging identities and the padding bound for binary frames. |
+| [SmallMachine1494Gap.lean](SmallMachine1494Gap.lean) | Proves Claude’s gap rule for the column of 1494. The positions of the non-A letters and the first such letter determine the entire column. |
+| [SmallMachine1494Strip.lean](SmallMachine1494Strip.lean) | Checks all transitions of a four-cell strip against the base-six table and verifies integer weights for a 29-state automaton plus a rejecting state. |
+| [SmallMachine1494Boundary.lean](SmallMachine1494Boundary.lean) | Splits the actual moving boundary into a four-cell prefix and one of four possible three-letter endings. |
+| [SmallMachine1494Merging.lean](SmallMachine1494Merging.lean) | Proves the [merging theorem](../notes/1494-merging.md), the strict saving at every width from 16 onward, equality of the future for any common high input, and the bound on periodic rows confined to a given width. |
 | [SmallMachineConservationReader.lean](../mathlib/SmallMachineConservationReader.lean) | Defines bit-preserving scanners and real-weighted readers. Bounds the difference between frame and canonical prices. |
 | [SmallMachineConservationMean.lean](../mathlib/SmallMachineConservationMean.lean) | Proves Claude’s S1, a bound on the absolute value of the mean one-tick price change. |
 | [SmallMachineConservationGraph.lean](../mathlib/SmallMachineConservationGraph.lean) | Proves the graph conservation lemma for finite binary graphs by two vertex potentials. |
@@ -424,6 +428,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     BooleanSmall BooleanTraceMemory BooleanBlocks BooleanExtensions BooleanRegeneration \
     SmallMachineSlow SmallMachineInjective SmallMachinePump SmallMachinePumpCases \
     SmallMachineGrowth SmallMachineGrowthCases SmallMachineRegular SmallMachineRegularCases \
+    SmallMachine1494Gap SmallMachine1494Strip SmallMachine1494Boundary SmallMachine1494Merging \
     SmallMachinePrefix SmallMachineSweep SmallMachineDivergence SmallMachineRemainder \
     SmallMachine1611Table SmallMachine1611Window SmallMachine1611 \
     SmallMachineBound SmallMachineCost SmallMachineCostCases SmallMachineCredit \
