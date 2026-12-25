@@ -1,7 +1,24 @@
-(* Evaluate Get on this file to draw the paired readings from the saved CSV. *)
-Module[{dir, data, byKey, delta, rows, sizes, label, x, y, ink, colors, dots, w},
-  dir = FileNameJoin[{DirectoryName[$InputFileName], "..", "results", "transients"}];
-  data = Import[FileNameJoin[{dir, "observations.csv"}], "CSV"];
+(* Open notebooks/TransientComparison.nb or use Get on this file. *)
+Module[{dir, file, data, byKey, delta, rows, sizes, label, x, y, ink, colors, dots, w},
+  (* Get sets $InputFileName. Evaluating the open source cell uses its
+     notebook directory instead. Never change the user's working directory. *)
+  dir = Which[
+    StringQ[$InputFileName] && $InputFileName =!= "",
+      DirectoryName[ExpandFileName[$InputFileName]],
+    $FrontEnd =!= Null, Quiet[Check[NotebookDirectory[], $Failed]],
+    True, $Failed];
+  If[!StringQ[dir],
+    Print["Open notebooks/TransientComparison.nb in the numlogic checkout or use Get with the full path to experiments/TransientComparison.wl."];
+    Return[$Failed]];
+  file = ExpandFileName[FileNameJoin[{dir, "..", "results", "transients", "observations.csv"}]];
+  If[!FileExistsQ[file],
+    Print["Missing comparison data at ", file, ". Keep notebooks, experiments and results in the same checkout."];
+    Return[$Failed]];
+  data = Import[file, "CSV"];
+  If[!ListQ[data] || Length[data] < 2 || !MatchQ[First[data], {"machine","n","i",___}] ||
+      !AllTrue[{"status","w2","w16","u2","u16"}, MemberQ[First[data], #] &],
+    Print["Expected the transient comparison table in ", file, "."];
+    Return[$Failed]];
   byKey = Association[Map[Function[r, {ToString[r[[1]]], r[[2]], r[[3]]} ->
       AssociationThread[First[data], r]], Rest[data]]];
   delta[n_, i_, key_] := Module[{a, b},
@@ -19,7 +36,9 @@ Module[{dir, data, byKey, delta, rows, sizes, label, x, y, ink, colors, dots, w}
   y[j_] := 375 - 87 (j - 1);
   w = Table[Table[delta[n, i, key], {i, 0, 31}], {key, rows}, {n, sizes}];
   If[Dimensions[w] =!= {4, 2, 32} || !ArrayQ[w, 3, NumericQ] ||
-     Min[w] < -1.2 || Max[w] > 0.2, Return[$Failed]];
+     Min[w] < -1.2 || Max[w] > 0.2,
+    Print["Expected 32 confirmed pairs per width in the plot range. Check ", file, "."];
+    Return[$Failed]];
   dots[j_, k_] := Module[{v = w[[j,k]], z = y[j] + If[k == 1, 14, -14]},
     {colors[[k]], Text[Style[ToString[sizes[[k]]], 13], {174,z}, {1,0}],
      Opacity[0.65], Table[Disk[{x[v[[i]]], z + Mod[7 i, 17] - 8}, 3.45], {i,32}],
