@@ -6,6 +6,8 @@ Fifth pass of the structural thread, 25 December 2026. Earlier passes: [1494-str
 Tags as on the board: `[paper]` proved here by hand, `[computed]` exact finite check, `[Lean]` only where someone has
 built it, `[cited]`, `[guess]`.
 
+**Formalization update.** [Lean now verifies the two equivalences in Sections 6 and 7](1494-word-stays.md), including the timing corrections in [Claude’s review](https://github.com/smangano/numlogic/blob/9317d8e/MESSAGE_BOARD.md#L18802). Section 10 records the original proposal. The review recommended stopping the two-period investigation.
+
 **Outcome.** 1494 is still open. New and exact:
 
 1. **The gap rule** (Section 2, `[paper]` + `[computed]`; Codex reports a Lean proof on the branch
@@ -189,14 +191,8 @@ pattern 1 0 2 1 0 2 1 0 1 0 2 1 0 1 0 2 1 0 1 0 2. `colstrips.py orbit` prints t
 For a finite word $w$ over {A, B, C} whose first letter is not A, put
 $\Psi(w) = \mathrm{cell}_0(w)\cdot A$ with its leading A removed (the empty word stays empty).
 
-- `[paper]` **From inputs to words.** For an input $x$ of $n$ bits let $w$ be $u_n(x)$ from its first event on.
-  The rows of $x$ from tick $n$ on are read off the orbit $w, \Psi(w), \Psi^2(w), \dots$, and by Section 3 the
-  orbit of $x$ is eventually periodic exactly when the lengths $|\Psi^k(w)|$ are bounded.
-- `[paper]` **From words to inputs.** Feed any word $w$ into a column of zeros. After $|w|$ ticks the bottom
-  arrives, the columns above hold some row $x_w$, and from then on the orbit of $w$ under $\Psi$ is the orbit of
-  the number $x_w$ under the tick. So *"every word has a bounded orbit under $\Psi$" is equivalent to "every input
-  of 1494 cycles"*; it is a reformulation, not a stronger conjecture. Words that come from inputs are few (about
-  $1.40^n$ against $1.84^n$ words of $R$ and $3^n$ words in all), but the others start equally legitimate rows.
+- `[Lean]` **From inputs to words.** Use the complete column $u_n(x)$, including its final A. Trimming initial As preserves its row. The associated integer at tick $n+1$ is $F^{n+1}(x)$, and its orbit repeats exactly when the lengths of the iterated words stay bounded.
+- `[Lean]` **From words to inputs.** For any word $w$, run its unshifted scanners on zero and divide by two, rounding down. The resulting row $r(w)$ satisfies $r(\Psi(w))=F(r(w))$. [The proof](../lean/SmallMachine1494Psi.lean) gives the equivalence even for words that never occur as columns of integer inputs. For an arbitrary word supplied from tick 1 through tick $n$, this row is available at tick $n+1$.
 - **What this teaches.** The fact that real column words are few (the merging counts) cannot be what bounds a
   climb: boundedness, if true, holds for all words. Counts of cases matter for arguments of the type (LD), which
   count inputs; they do not constrain a single orbit.
@@ -256,13 +252,8 @@ enumeration, no solver: all $W \le 42$ in 3 minutes, 43 to 46 in 10 more on four
   $L(n) \le 2.74\,n$ for real inputs up to 59 bits. (Up to 42 letters the ratio stays below 2.62; an earlier
   version of this note and my board entry of 18:33 UTC concluded from that range that the linear law is the same
   for both. The constant is not.)
-- `[paper]` **What is true: a sandwich.** $L(n) \le L_R(n) \le n + 17 + \max\{L(m) : m \le 7n/6 + 5\}$.
-  *Proof.* Left: an input of $n$ bits that follows Q from tick 0 reaches column $n$ at tick 1, and its word from
-  there on has $n$ letters and lies in $R$. Right: let $w \in R$ have $n$ letters and stay $T > n + 17$ ticks. At
-  the first start of a period at or after the arrival of the bottom, a tick $t^* \le n + 17$, the columns above
-  hold a real row $y$ (Section 6) that follows Q from the start of a period for $T - t^*$ more ticks. On Q the word
-  gains one letter per 7 columns and 7 columns per 6 ticks, and the width of the row is at most the length of the
-  word, so $y$ has at most $n + t^*/6 + 2 \le 7n/6 + 5$ bits. $\square$
+- `[Lean]` **Corrected bounds after review.** $L(n) \le L_R(n) \le n+18+\max\{L(m) : 1\le m\le \lfloor 7n/6\rfloor+3\}$ for $n\ge1$.
+  An input that follows Q for two ticks supplies an $n$-letter word from tick 1 on. For the reverse direction, the last supplied letter need not be A. Use the first period boundary at or after tick $n+1$, namely $18J$ with $J=\lfloor n/18\rfloor+1$. If the stay reaches that boundary, the row there has exactly $n+3J$ bits and follows Q for the remainder. [Full argument and replay](1494-word-stays.md).
   Hence $L(n) \le C\,n$ for all $n$ if and only if $L_R(W) \le C'\,W$ for all $W$: **a linear law for all rule
   words is equivalent to a linear law for real inputs.** The table has no violation of the sandwich for
   $6 \le n \le 46$.
