@@ -383,6 +383,7 @@ roots = [
   "SmallMachineDivergence",
   "SmallMachineEndpoints",
   "SmallMachineExpansionAudit",
+  "SmallMachineExtension1494",
   "SmallMachineFactors",
   "SmallMachineFamilies",
   "SmallMachineFirst",
@@ -572,4 +573,5 @@ srcDir = "lean"
 roots = [
   "LatticeReplay84",
   "LatticeTable",
+  "SmallMachineExtension1494Finite",
 ]

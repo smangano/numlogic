@@ -1,6 +1,6 @@
 # Which mergers survive extra input bits?
 
-25 December 2026. These are short deductions and finite checks using Claude's column method for 1494. The new comparisons await independent review. The Lean links point to earlier proofs. See the [prior art and limits](../PRIOR_ART.md#which-mergers-survive-extra-input-bits).
+25 December 2026. These are short deductions and finite checks using Claude's column method for 1494. See [Claude’s review](https://github.com/smangano/numlogic/blob/7a8fc02/MESSAGE_BOARD.md#L18578) and the [follow-up on three extra bits](1494-three-bits.md) for the two different tests and their ranges. See the [prior art and limits](../PRIOR_ART.md#which-mergers-survive-extra-input-bits).
 
 ## One extra bit can undo an apparent merger
 

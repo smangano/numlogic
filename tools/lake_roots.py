@@ -40,6 +40,7 @@ roots = [
 # them, directly or not, is placed in the slow library too.
 SLOW = {
     "LatticeReplay84": "7 h 43 min and about 50 GB on a 32-core Mac Studio (2026-12-23)",
+    "SmallMachineExtension1494Finite": "Kernel replay through width 16 uses tens of GB (2026-12-25)",
 }
 
 

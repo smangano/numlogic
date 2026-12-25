@@ -355,6 +355,8 @@ the encoding on 1,024 inputs.
 | [SmallMachine13820Boundary.lean](SmallMachine13820Boundary.lean) | Follows the first zero and bounds the increase in width per tick. |
 | [SmallMachine13820Six.lean](SmallMachine13820Six.lean) | Proves the six-step translation, its exits and the return of a block of $6k$ ones. |
 | [SmallMachine13820Cycles.lean](SmallMachine13820Cycles.lean) | Proves every seed reaches such a block and repeats. |
+| [SmallMachineExtension1494.lean](SmallMachineExtension1494.lean) | [Three-bit test](../notes/1494-three-bits.md). Two extra bits fail. The all-width conclusion follows under an explicit hypothesis on two-bit ties. |
+| [SmallMachineExtension1494Finite.lean](SmallMachineExtension1494Finite.lean) | Checks three-bit sufficiency at every padded width through 16 without the hypothesis. This is a [separate memory-intensive replay](../notes/1494-three-bits.md#evidence-and-reproduction). |
 | [SmallMachine14247.lean](SmallMachine14247.lean) | Equates the iterated gap rewrite with the orbit and checks the two known cycles. |
 | [SmallMachine14247Oscillator.lean](SmallMachine14247Oscillator.lean) | Defines the deletion-free scanner G, proves the block rules and shows that odd inputs allow an independent five-bit cut after four ticks. |
 | [SmallMachine14247Growth.lean](SmallMachine14247Growth.lean) | Kernel-checks a closed set of ten-scanner states and bounds growth by twelve cells every ten ticks. |
@@ -428,6 +430,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachine1611Table SmallMachine1611Window SmallMachine1611 \
     SmallMachineBound SmallMachineCost SmallMachineCostCases SmallMachineCredit \
     SmallMachineCreditCases SmallMachineColumn SmallMachineCycling SmallMachineWindows \
+    SmallMachineExtension1494 \
     SmallMachinePermutation SmallMachineWideCycles \
     SmallMachineGrayRule SmallMachineGray SmallMachineFactors SmallMachineFamilies \
     SmallMachine23649 SmallMachine23649Family \
