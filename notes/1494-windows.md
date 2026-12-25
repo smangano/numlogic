@@ -10,6 +10,8 @@
 
 A position here is a **tick in a list of scanner states**, counted from one. The last two conditions hold regardless of starting width. The span includes any matching letters in between. Two disagreements at positions 20 and 30 have span 11.
 
+The [follow-up on shared endings](1494-endings.md) shows what one of the two children of a counterexample must look like. It also proves the restriction on common endings in the 18-letter example below.
+
 ## Eight comparisons at one tick
 
 For a padded input $x<2^n$, let $w$ be the states entering the first unread bit at ticks $0,\ldots,n-1$. We omit the fixed final A. Write $S_w(t)$ for the result of sending $t$ through those scanners in order, keeping the full output of each scan. For example, $S_{CB}(t)=B(C(t))$. The [column identity](../lean/SmallMachineGrowth.lean#L68) gives

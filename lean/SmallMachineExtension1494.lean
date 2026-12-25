@@ -38,7 +38,7 @@ theorem two_insufficient : ¬ Sufficient 2 := by
   have eq := h 16 19450 56826 (by decide) (by decide) two_tied 3 3 (by decide) 5 (by decide)
   exact absurd (three_split.1.symm.trans (eq.trans three_split.2)) (by decide)
 
-private theorem fits {n x : Nat} (hx : x < 2^n) (b : Bit) :
+theorem fits {n x : Nat} (hx : x < 2^n) (b : Bit) :
     x + 2^n*b.val < 2^(n+1) := by
   rw [Nat.pow_succ]
   rcases (by decide : ∀ b : Bit, b.val = 0 ∨ b.val = 1) b with h|h <;>
@@ -100,7 +100,7 @@ private theorem start_mod (x n : Nat) :
       rw [← ih (x % 2^(n+1)), Nat.pow_succ, Nat.mod_mod_of_dvd _ (Nat.dvd_mul_right _ _), ih]
     rw [start, h, start, Nat.pow_succ, Nat.mod_mul_right_div_self, Nat.mod_mod]
 
-private theorem start_child {x n : Nat} (hx : x < 2^n) (b : Bit) :
+theorem start_child {x n : Nat} (hx : x < 2^n) (b : Bit) :
     start 1494 (x + 2^n*b.val) (n+1) = extend (start 1494 x n) b := by
   have e : start 1494 (x + 2^n*b.val) n = start 1494 x n := by
     rw [← start_mod (x + _), Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hx]
@@ -166,7 +166,7 @@ theorem recover {u v : List State} (len : u.length = v.length)
       · obtain ⟨b, no⟩ := expose p q eq u v
         exact (no (both b)).elim
 
-private theorem start_length (x n : Nat) : (start 1494 x n).length = n := by
+theorem start_length (x n : Nat) : (start 1494 x n).length = n := by
   have len : ∀ w : List State, ∀ b, (feed 1494 w b).1.length = w.length := by
     intro w
     induction w with

@@ -2,6 +2,8 @@
 
 **Open for arbitrary starting widths.** Two extra bits sometimes miss a difference. Three suffice at every starting width through 16 by Lean and through 32 by exhaustive computation. The [second investigation](1494-windows.md) gives restrictions at every width. A counterexample must have a disagreement beyond the first 24 scanner positions, and its first and last disagreements must span at least 11 positions inclusive.
 
+The [shared-ending argument](1494-endings.md) gives a different sufficient condition for every width. It isolates two patterns in the children of a hypothetical counterexample. The gap rule alone admits one of them, even with arbitrarily long common endings.
+
 ## What the test sees
 
 Let $F$ be one tick of scanner 1494. Pick a width $n$ and two numbers $0\le x,z<2^n$. We allow leading zeros. For each $0\le j\le k$, prepend each possible $j$-bit high part $t$ to **both initial inputs** and compare the entire resulting integers after $n+j$ ticks. Write $E_k(n,x,z)$ for agreement on all these tests,
