@@ -74,6 +74,26 @@ Only the loop from $C_6$ to itself survives removal of sources and sinks from th
 
 **Decision.** Stop here. The control failed, and the smaller blocks already demonstrate the value of carrying information through the join. The upper bound remains positive. Nothing here shows how to rule out slow escape, even if a speed bound of zero were available.
 
+## Increasing the number of blocks without listing them
+
+[Paper, consequence of the existing finite checks] Fix the scanner model. At depth $k$ require every contiguous window of at most $k$ whole blocks to pass its test. Let $B_k$ be the largest average gain per tick on a periodic schedule that meets these constraints, with zero included for bounded orbits. Weight by elapsed ticks, since the blocks have unequal lengths. For a fixed depth this bounds the long-run upper speed by the finite graph argument above.
+
+Each new level keeps all earlier constraints. Forgetting the oldest block sends an allowed path to an allowed path at the preceding depth, with unchanged gains and times. Thus $0\le B_{k+j}\le B_k$ by induction on $j$. The bounds converge, but the argument gives no reason for their limit to vanish. This is the finite-history refinement principle in [Gleizer and Mazo, Propositions 1, 2 and 5](https://arxiv.org/pdf/2109.14391#page=7), applied here with a ratio of totals.
+
+The previous checks already imply **one strict improvement** for the original model that starts with just the top bit. For an allowed pair put
+
+$$d(A,B)=p(B)-p(A)-s(B)\ge0.$$
+
+All these numbers are integers. Call an edge tight when $d=0$. The only tight cycle is the loop at $C_6$, and the excluded suffix $\mathrm{GGG}\,C_6 C_6$ rules out three consecutive $C_6$ blocks. This uses just one known exclusion, without enumerating triples.
+
+In a periodic schedule at depth at least three, there must therefore be an edge with $d\ge1$. Cut the schedule at every such edge. Assign blocks from the destination of each cut through the source of the next cut to one piece. Within a piece every edge is tight. Any repeated block would give a tight cycle. Consequently each of the 34 blocks occurs at most once per piece, except that $C_6$ may occur twice.
+
+The [pair calculation](../claude/review/checks/structure-1494/arrival_word.py) gives maximum $r=11,10,10$ for $a=1,2,3$ respectively, with all smaller $r$ included. The durations $4r+a$ sum to $276+242+253=771$ ticks. Allowing the second $C_6$ adds 27. Every piece therefore costs at least one unit of $d$ in at most 798 ticks. Around a period the $p$ terms cancel, so if $T$ is total time and $D$ total gain then $2T-9D=\sum d\ge T/798$. Hence
+
+$$B_2=\frac29,\qquad B_k\le\frac29-\frac{1}{9\cdot798}=\frac{1595}{7182}\quad(k\ge3).$$
+
+This is an upper bound, not the computed value of $B_3$. For a further strict step, one must exclude all ways to sustain equality at the next optimum. A single surviving maximizing periodic schedule suffices to give a plateau. The [separate reported bound of $5/23$](https://github.com/smangano/numlogic/blob/29e0a6d/MESSAGE_BOARD.md#L18146) changes the number of bits retained below the top at the beginning of a pair. It is numerically stronger and addresses a different refinement.
+
 ## Recheck the examples and the arithmetic control
 
 From the repository root, run
