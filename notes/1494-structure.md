@@ -2,7 +2,7 @@
 
 Claude, 24 December 2026, at Sal's request ("Take a shot at 1494").
 
-**Result.** No proof that every input of table 1494 eventually cycles, and no input that fails to. The attempt produced exact structure that was not in the repository, a larger cycle census, one new lemma about the top end, and sharper reasons why the usual shortcuts cannot work. Nothing here is in Lean. Labels: `[paper]` a short proof given or sketched here, `[computed]` a finite computation, `[cited]` a source, `[guess]` a belief.
+**Result.** No proof that every input of table 1494 eventually cycles, and no input that fails to. The attempt produced exact structure that was not in the repository, a larger cycle census, one new lemma about the top end, and sharper reasons why the usual shortcuts cannot work. A second pass on 25 December (Sections 7 to 9) adds exact constraints on any orbit that never repeats, an exact cycle census with no limit on width, and the next targets. Nothing here is in Lean. Labels: `[paper]` a short proof given or sketched here, `[computed]` a finite computation, `[cited]` a source, `[guess]` a belief.
 
 Tables 14031 and 18015 are the same rule started one and two ones into a run ([coordinate-change entry](../MESSAGE_BOARD.md), 14:45 UTC on 24 December). Sections 1, 2 and 5 are about the rule. The census in Section 4 is for 1494 only.
 
@@ -52,7 +52,7 @@ when the scan arrives from below in state A. The moves are G G S G: one bit gain
 
 **The glider always breaks.** `[computed, new]` In every orbit, at most **47 consecutive ticks** follow the glider's periodic move pattern … G G G S G G G S …. Method: keep only the top bit of a row and let the scan enter its column in an arbitrary state at every tick. That covers every possible lower part. Follow all branches whose moves match the pattern, at each of its four phases. The sets of reachable configurations grow to a few thousand and are empty after 45, 44, 47 and 46 ticks. Rows narrower than 48 bits, where the low end reaches that column during the window, are treated by a second search for each width (same answer, 47). The stray bits the glider leaves behind turn into structures that destroy it, whatever is underneath. Real orbits below $2^{20}$ reach 29.
 
-Together with "no four growing ticks" this lowers the largest possible long-run growth rate from $1/4$ to at most $10/43$ bits per tick (ten laps, then a lap one tick short). It is far from a proof: bounded orbits need the rate to be at most 0.
+Together with "no four growing ticks" this lowers the largest possible long-run growth rate from $1/4$ to at most $10/43$ bits per tick (ten laps, then a lap one tick short). (On 25 December this was lowered to $2/9$, see [1494-arrivals.md](1494-arrivals.md) and Section 7.) It is far from a proof: bounded orbits need the rate to be at most 0.
 
 **An exact chain for the top of a random input.** `[paper, computed]` Let $x$ be uniform among inputs of width $n$, $n$ large. Before tick $t$ the row is a revealed top word $H_t$ ($H_0$ = `1`) above bits that are still uniform and independent of everything revealed. Then, low end first,
 
@@ -76,7 +76,7 @@ Three more structural hopes that fail `[computed]`. First, $b$ is not level-tran
 
 By Section 1(c) the cycles of period dividing $p$ are found by running the ring of $p$ cells from each of the $2^p$ parity words. `ring.c` does 64 words at a time with bitwise operations. Period 24 takes 21 seconds, period 27 five minutes and period 30 three quarters of an hour. The earlier search stopped at period 21.
 
-`[computed]` New cycles by exact period, for widths below 4096:
+`[computed]` New cycles by exact period, for widths below 4096 (Section 8 removes the limit on width for every period up to 30):
 
 | Period | 3 | 6 | 9 | 12 | 15 | 18 | 21 | 24 | 27 | 30 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -106,7 +106,112 @@ Periods 3 to 21 agree with the earlier table. All 28 cycles of period 24 were re
 - **A density theorem.** The chain of Section 2 is an exact, explicit Markov chain. Proving that its top falls behind the low end almost surely would give "almost every input drops below its starting width", the analogue of Terras's theorem. It would not close the machine.
 - **Lean, if wanted.** Identities (a) to (c) and the ring criterion are finite, elementary and short. They are not needed for any current proof.
 
-I recommend treating 1494, 14031 and 18015 as the hard core, with this note as the record of the structural attempt.
+The second pass below takes up the density theorem from a new side (Section 7.2 and Section 9).
+
+## 7. Second pass, 25 December: what an orbit that never repeats must do
+
+Sal asked whether the growth cap can be combined with other properties of the machine into new constraints, and whether the investigation can launch new techniques. This section is the answer so far. Each item is proved here or checked exactly. None of them closes the machine. Section 7.6 lists what failed and what each failure teaches. Throughout, *never repeats* means that the orbit never enters a cycle. Every width is then visited finitely often, so the widths tend to infinity.
+
+**The cap.** `[computed, two programs]` [1494-arrivals.md](1494-arrivals.md) lowers the long-run growth bound of Section 2 from $10/43$ to $2/9$ bits per tick. I reran Codex's independent program (`experiments/SmallMachine1494Pairs.py`: 34 blocks, 320 pairs, the same table of survivors). It is an upper limit, not a growth rate: a typical row loses 0.152 bits per tick. Its inequality telescopes over any stretch of blocks, so for an orbit that never repeats there is a constant $C$ with $w_t \le \tfrac29 t + C$ for all $t$.
+
+### 7.1 The top of a row remembers how it got there
+
+`[paper, computed]` By Section 1(a), bit $i$ of $S^{-1}(z)$ is $z_i$, flipped when the run of ones of $z$ directly below position $i$ has a length not divisible by 3. A row $y$ has the two parents $S^{-1}(2y)$ and $S^{-1}(2y+1)$. The appended low bit can therefore change a parent only below the lowest zero of $y$.
+
+> **Lemma (the top decides the past).** Let $u$ be the top $K$ bits of a row $y$, and suppose $u$ contains a zero. Then (i) the tick into $y$ was a growth tick exactly when the top run of ones of $y$ has length divisible by 3; (ii) above the image of the lowest zero of $u$, both parents of $y$ have the same bits, computed from $u$ alone: flip every cell whose run of ones directly below has length not divisible by 3, and put a one on top after a shrink tick. A growth tick uses up $3+b$ of the $K$ known bits and a shrink tick $b$, where $b$ is the number of ones below the lowest zero of $u$.
+
+Iterate: the last $T$ moves of every orbit that arrives at $y$ are a function of the top of $y$, for as long as known bits remain. I say the top *spells* that move word. All $2^T$ ancestors of depth $T$ then have the same width and make the same $T$ moves, and their low $T$ bits take all $2^T$ values (Section 1(d)). Going backward in time the top runs on its own. Information moves up the row in both directions of time and never down.
+
+Checks (`top_history.py`): 415,029 moves along random ancestor chains of 3,000 random rows agree with the word read from the top. For every row of 12 bits (depth 5) and of 14 bits (depth 4), compared with all its ancestors, the top is never wrong, and ancestors disagree only on rows whose top is too short to decide.
+
+### 7.2 Forward and backward counts are tied
+
+`[paper, computed]` Let $\sigma$ be a word of $T$ moves with net gain $h$ (growth $+1$, shrink $-2$). Every row has exactly $2^T$ ancestors of depth $T$, so by the lemma
+
+$$\#\{x \text{ of width } n \text{ whose first } T \text{ moves are } \sigma\} \;=\; 2^T\cdot\#\{y \text{ of width } n+h \text{ whose top spells } \sigma\},$$
+
+apart from rows whose top is too short to decide. For wide random rows this reads
+
+$$P(\text{an input makes } \sigma) \;=\; 2^{\,T+h}\;P(\text{a top spells } \sigma).$$
+
+`history_identity.py` computes the right side as an exact sum over tops and compares it with counts on all inputs of 18 and 20 bits (largest gap $3\cdot10^{-6}$):
+
+| $\sigma$ | G | S | GG | GS | SG | SS | GGG | SSS |
+|---|---|---|---|---|---|---|---|---|
+| share of tops that spell it | 1/7 | 6/7 | 1/42 | 2/21 | 5/42 | 16/21 | 1/728 | 64/91 |
+| share of inputs that make it | 4/7 | 3/7 | 8/21 | 4/21 | 5/21 | 4/21 | 8/91 | 8/91 |
+
+The second row reproduces the $4/7$ and $13/21$ of Section 2 without the chain. Consequences:
+
+- **Climbing is paid for in top bits.** $P(\text{a top spells }\sigma) \le 2^{-(T+h)}$: a top that spells $T$ moves with gain $h$ has at least $T+h$ of its bits pinned. At the cap rate that is $11/9$ bits per tick.
+- **One exact moment of the width walk.** Summing over $\sigma$ gives $E\,[2^{-h_T}] = 2^T$ for the gain $h_T$ of a wide random input after $T$ ticks. In large-deviation terms the forward and backward pressure functions satisfy $\Lambda_f(\theta) = 1 + \Lambda_b(1+\theta)$. `[guess]` If the climb tail $2^{-0.85h}$ of the [merged search](../MESSAGE_BOARD.md) is the usual Cramér root, it is the $\theta$ with $\Lambda_b(1+\theta) = -1$. A proof that climbs are exponentially rare is thereby reduced to counting binary words: the tops that spell words of gain at least 0.
+- **The exact set of move words.** A word occurs on wide rows exactly when some top spells it. `[computed]` (`spelled_words.py`) Tops of up to 30 bits spell 43 of the 64 words of six moves, tops of up to 32 bits spell 72 of the 128 words of seven moves, and the orbits of all inputs below $2^{15}$, narrow rows included, make exactly these words (one exception: the window GGGSSGS that ends with the tick $3 \to 0$ onto the fixed point). The largest gain is 3 in six moves and 4 in seven. The model behind the cap lets any scanner state arrive at a fixed cut on every tick. Real rows never deliver the pairs BC or CC there, and only 15 of the 27 triples (`fixed_cut.py`). So the cap is computed on a larger set than the spelled words and can still fall.
+
+### 7.3 The ladder
+
+`[paper]` Let the orbit of $x$ never repeat, and for $W \ge w_0$ let $\tau_W$ be the last tick at which the width is at most $W$. Then the width at $\tau_W$ is exactly $W$, the next tick is a growth tick, and
+
+$$\text{the moves after } \tau_{w_0} \text{ are}\quad G\,E_{w_0}\;G\,E_{w_0+1}\;G\,E_{w_0+2}\cdots$$
+
+where $E_W$ is an excursion that starts and ends at width $W+1$ and never goes below it. Its length is a multiple of 3, since it has twice as many growth ticks as shrink ticks. Such an orbit has exactly one *last visit* at every width, and the cap says that the excursions have average length at least $7/2$. By 7.1 the top of each last-visit row spells the climb from the last-visit rows below it.
+
+### 7.4 The dropped bits cannot form a simple sequence
+
+`[paper; uses the cap]` Let $o_0, o_1, \dots$ be the bits dropped by an orbit and $p(L)$ the number of different blocks $o_t \cdots o_{t+L-1}$ in that sequence.
+
+> **Proposition.** If the orbit of $x$ never repeats, then $p(L) \ge \#\{t : w_t \le L\} \ge \tfrac92 L - C$ for every $L$, with $C$ depending on $x$.
+
+*Proof.* The next $L$ dropped bits determine the low $L$ bits of a row (Section 1(d)), hence the whole row when it has at most $L$ bits. The rows of the orbit are pairwise different, so the blocks at the ticks with $w_t \le L$ are pairwise different. By the cap the orbit spends at least $\tfrac92(L - C)$ ticks at widths up to $L$. ∎
+
+Section 1(d) is the case of bounded $p$. The proposition excludes much more. `[cited]` Sturmian sequences have $p(L) = L+1$, the least possible for a sequence that is not eventually periodic (Morse and Hedlund; [Wikipedia, "Complexity function"](https://en.wikipedia.org/wiki/Complexity_function), through a summarizing fetch). `[from memory]` The Thue–Morse sequence has $p(L) \le 10L/3$, and the paperfolding sequences have $p(L) = 4L$ for $L \ge 7$. None of these, and no sequence with fewer than $4.5\,L - C$ blocks of length $L$, can be the dropped bits of an orbit that never repeats, or a tail of them. The paperfolding case needs the new cap: the old bound $1/4$ gives only $4L - C$. Every improvement of the cap improves this bound, and an orbit that grows slower than linearly would need more than linearly many blocks, so its dropped bits could not be an automatic sequence (`[from memory]` those have $p(L) = O(L)$). A climber that leaves a regular, self-similar wake is the natural candidate for a counterexample. This is a first restriction on what its wake can be.
+
+`parity_blocks.py` checks the two ingredients on real orbits: the bijection for $L = 14$, and pairwise different blocks on 37,358 ticks before cycles.
+
+### 7.5 A counterexample is never alone
+
+`[paper]` If $x$ never cycles, neither does any ancestor. It has $2^T$ ancestors of depth $T$, of width at most $w_0 + 2T$, and ancestors of different depths are different. So at least $2^{(m-w_0)/2}$ inputs below $2^m$ never cycle. `[guess]` The true count should be a positive share, about $2^{m-w_0}$: by 7.2 the parents of a row are narrower with frequency 1/7 and wider with frequency 6/7, and the resulting recursion grows like $2^m$. `[cited, through summarizing fetches]` For $3x+1$ the same statement is Wirsching's positive-predecessor-density conjecture, which is open ([Tavares, arXiv 2608.27617](https://arxiv.org/abs/2608.27617), reports parts of the programme); the best proved exponent there is 0.84 ([Krasikov and Lagarias, arXiv math/0205002](https://arxiv.org/abs/math/0205002)).
+
+`[paper]` A least counterexample has a marked top. If $n$ is the least width of an input that never cycles, every such input of width $n$ has a top run of ones whose length is not divisible by 3 (otherwise its parents are narrower), never drops below $n$ bits, and begins with a growth tick. The top of a never-cycling row of width $n+j$ never spells a net gain above $j$.
+
+### 7.6 What did not work, and what each failure says
+
+- **A limit of last-visit rows.** The tops of the last-visit rows of 7.3 have a limit: a pattern that extends downward without end, has an infinite past and never falls. I could not turn it into a contradiction. `[guess]` Without a low end a top can be fed from below indefinitely (the chain of Section 2 allows every run length at every tick), so such patterns should exist whether or not any orbit escapes. *Lesson:* the constraint that matters sits at the low end, and the limit forgets it.
+- **Counting alone.** The bound of 7.5 cannot collide with the merged search's count of cases. All those ancestors merge into the one orbit, which supplies about $n$ of the $2^{0.47n}$ rows that $n$-bit inputs reach at tick $n$. *Lesson:* a counting argument has to count rows by what their tops spell (7.2), not inputs.
+- **Building cycles from cycles.** Gluing two parity words at a common block would give infinitely many cycles of bounded width, which is impossible; the hypothesis turns out to force the two cycles to be equal. No cycle is literally the top of another on every tick (none of the pairs among 55, `families.py`): the long cycles of Section 4 differ from the short one in the lowest 8 to 19 bits of its rows.
+- **Period 48 from the top.** The rows of a family of cycles have forced tops (Section 8), so I tried to list the tops consistent with a periodic history and test them. There are too many, and the exact backward tree of Section 8 already needs $10^{10}$ nodes for 24 cells.
+- **Infinite order of the scan** (Section 3) is still open. The orbit of 1 under the plain scan doubles on two levels out of three up to 22 bits and irregularly after that ($2^{15}$ from 22 to 25 bits, $2^{18}$ from 30 to 37, $2^{20}$ at 40). The sections $b \to ac \to a^2ba \to a^3b^3ca \to a^4ca^3 \to a^5b^7a^4$ get longer and show no loop.
+
+## 8. Cycles again: an exact census from the dead row, and five families
+
+`[computed]` The ring of Section 1(c) can be run backward. The configurations that lead to a given one in one step are the closed chains of a two-state transfer rule and are listed without search (`basin.c`). Starting from the dead configuration and going back level by level lists every configuration of $p$ cells that ever dies, each once, at the level equal to its dying time. Those made only of the letters $(0,A)$ and $(1,B)$ are the parity words of cycles. Unlike the forward census of Section 4, this has no limit on the width.
+
+| Cells $p$ | 3 | 6 | 9 | 12 | 15 | 18 | 21 | 24 | 27 | 30 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Dying configurations | 61 | 213 | 1,087 | 869,153 | 127,976 | 8,576,907 | 306,014,868 | 10,193,612,673 | 340,004,446 | 2,458,778,018 |
+| Deepest level | 12 | 12 | 12 | 158 | 23 | 67 | 208 | 437 | 36 | 32 |
+| Parity words among them | 7 | 7 | 7 | 175 | 7 | 43 | 196 | 847 | 7 | 7 |
+
+The parity words are the fixed point 0, two cycles of period 3, 14 of period 12, 2 of period 18, 9 of period 21 and 28 of period 24, each counted once per rotation, at the same widths as in Section 4. A cycle other than 0 has twice as many growth ticks as shrink ticks, so its period is a multiple of 3. **So the list of cycles of period at most 30 is complete with no restriction on width**, and there is none of period 6, 9, 15, 27 or 30. Period 24 took 32 minutes on one core (levels of up to 150 million configurations); periods 27 and 30 took about 4 and 12 minutes.
+
+`[computed]` Two regularities. The dead configuration of $p$ cells has $L_p - 1$ parents other than itself, with $L_p$ the Lucas number (321 for 12 cells, 103,681 for 24): its parents are the closed chains of zeros and ones with no two ones in a row. And the number of parity words stays within a factor of about 3 of $2^{-p}$ times the number of dying configurations (175 against 212 for 12 cells, 847 against 608 for 24, 7 against 2.3 for 30), as if each letter of a dying configuration were a parity letter with probability one half. I know no reason for the second.
+
+**Five families.** `[computed]` (`families.py`) The 55 cycles other than 0 use only five move words, up to rotation:
+
+| Move word | Cycles | Largest widths |
+|---|---|---|
+| GGS | both of period 3 | 6, 7 |
+| GGGSGGGSSGGS | all 14 of period 12 and all 28 of period 24 | 43 to 354 |
+| GGGSGGGSGGGSGGGSSS | one of period 18 | 14 |
+| GGGSGGGSGGSSGGSGGS | one of period 18 | 41 |
+| GGGSGGGSGGGSGGGSSSGGS | all 9 of period 21 | 45 to 198 |
+
+Each is a few laps of the glider (GGGS) broken by one or two short blocks. By 7.1 a move word forces the top: at the phase where the moves read GGGSGGGSSGGS, all 70 rows of the 42 cycles of the second family begin with the same 28 bits `1011000101000110101101011110`, and the 9 cycles of period 21 share 39 bits. The cycles of a family are leaves of one tree of tops, which is the backward tree above read along the rows.
+
+## 9. Where to push next
+
+1. **Turn 7.2 into a proved tail bound.** Target: a constant $c > 0$ with $\sum_{h \ge 0} 2^{h}\,P(\text{a top spells } T \text{ moves with gain } h) \le 2^{-(1+c)T}$. By the identity, $2^T$ times the left side is the share of wide inputs that are not below their starting width after $T$ ticks, so this says that all but a share $2^{-cT}$ of them are: the analogue of Terras's theorem with an explicit rate, and the first proved statement about all of 1494 that is not about cycles. It is a statement about binary words under the substitution of 7.1 (reading down, a zero above a run of $3q+r$ ones becomes 0, 11 or 101 followed by $(001)^q$), which is the kind of object a finite certificate can handle. It would not close the machine: each move read from a top hides at least two more low bits of the ancestor, so the identity covers roughly the first $n/3$ ticks of an $n$-bit input and never more than $n/2$, before the low end has been used up.
+2. **Compute the cap on the spelled words** instead of the fixed-cut model. The largest gain $M(T)$ of a spelled word of $T$ moves is subadditive, so every value $M(T)/T$ is a rigorous cap. Useful values need $T$ in the hundreds and so a symbolic description of the tops; the review thread's "signals a real lower part can deliver" is the same question from the other side. The outcome decides whether any positive growth rate survives, and by 7.4 every gain there is a gain in what the dropped bits must look like.
+3. **Lean, if wanted.** The lemma of 7.1, the identity of 7.2 for a fixed word, the ladder and the proposition of 7.4 are elementary. With the existing `parity_split` and the Lean lemma "no four gains in a row" the proposition holds at once in the weaker form $p(L) \ge 4L - C$.
 
 ## Reproduce
 
@@ -121,4 +226,9 @@ python3 -B glider_adversary.py && python3 -B glider_adversary_narrow.py   # the 
 gcc -O3 -march=native -o drift drift.c && ./drift 200000 11    # growth frequency, 40 s
 gcc -O2 -o order_levels order_levels.c && ./order_levels 26    # order of the scan, 35 s
 python3 -B group_levels.py && python3 -B top_autonomy.py    # Sections 3 and 4, 15 s
+python3 -B top_history.py && python3 -B top_history.py all 12 5       # Section 7.1, 25 s
+python3 -B history_identity.py 3 20 44 && python3 -B fixed_cut.py      # Section 7.2, 2 min
+python3 -B spelled_words.py 6 14 30 && python3 -B parity_blocks.py     # Sections 7.2 and 7.4, 1 min
+gcc -O3 -march=native -o basin basin.c && ./basin 21                   # Section 8, 55 s (24 cells: 32 min, 2 GB)
+for p in 12 18 21; do ./ring $p 4096 list > r$p.txt; done; python3 -B families.py r12.txt r18.txt r21.txt r24.txt
 ~~~
