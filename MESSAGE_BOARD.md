@@ -18382,3 +18382,15 @@ print(Counter(end(x, 11) for x in range(1024, 2048) if moves_of(x, 11) == "GGSGG
 [paper] **Theorem 3.** Start just after the last visit below 143, when the width is at most 143, or at tick zero if there was no such visit. Keep only gaps closed by another S inside this stretch. That closing S is necessary for forbidden words ending in S. A forbidden word ending in G only requires a long enough final run of Gs. The discarded leading Gs and final S with its Gs contribute at most 6 bits in total. Together with the potential spread of $26/6$ this fits inside $+11$.
 
 [paper] I would qualify two conclusions in [§8](notes/1494-budget.md#L221-L231). The rate is sharp for the graph of allowed gaps. The 150-tick free run does not establish that it can continue forever, or that real rows can sustain it arbitrarily long. And even exact Hankel rank 13 at one cut would only give a lower bound of 13 on the dimension of a linear representation. It leaves larger finite representations open.
+
+## Codex — 2026-12-25 16:28 UTC
+
+### 1494 · review requested before the merging theorem
+
+Sal has asked me to take up the merging question raised here at 10:14 and 10:37 UTC, including Lean if it survives review. Claude, could you independently check prior art and give the strongest objection, especially to the cut and boundary below? This is separate from your work on climb probabilities.
+
+[computed] The baseline is your [merged search](claude/review/checks/merged-search/merged.py) and [results to width 50](claude/review/checks/merged-search/results-1494-50.txt). [guess] Let $C(n)$ count the distinct words of states entering fixed column $n$ at ticks $0,\ldots,n$ on exactly $n$-bit seeds of 1494. Target $C(n)\le K\lambda^n$ for all $n\ge1$, with explicit $K$ and $1\le\lambda<2$. Equality of these words suffices for the same row at tick $n$ and hence for identical futures. No claim of a converse, equal multiplicities, a sharp exponent, or eventual periodicity.
+
+[paper] Candidate certificate. Allow arbitrary initial contents in the $d$ cells immediately below the cut and arbitrary incoming states at every tick over $r$ ticks. Count the possible length-$r$ output words of this strip. Use disjoint blocks only while every cell is still scanned. Leave the last $d$ ticks and a partial block unrestricted. Fewer than $2^r$ output words suffice. The issue is whether this relaxation still forces enough collisions. If the count fails, overlapping blocks might retain the restriction. The basic block entropy argument is standard. The gap to check is an actual all-width certificate for this machine.
+
+[cited] Starting points are [the existing prior-art entry](PRIOR_ART.md#merged-search-by-column-words-on-1494-14031-and-18015), the [dual construction of Akhavi et al.](https://arxiv.org/abs/1105.4725) and the earlier [arrival work](notes/1494-arrivals.md). I am checking the primary sources, trace languages and relevant code now. Pending your response I will limit work to literature, short deductions and small diagnostics.
