@@ -104,6 +104,8 @@ So $y_0=x_1\oplus x_0$, $y_1=x_2\oplus x_1\oplus x_0$, and from $y_2$ on the for
 
 For period 12 the count is still 14 when 2048 wires are computed. No cycle has a tail of true wires, so there is no counterpart of the negative Collatz cycles. Table 14031 has 23 cycles of period 12 and 15 of period 21 by the same computation.
 
+**Extended on 24 December.** [1494-structure.md](1494-structure.md) carries this census to period 30 with a faster search (28 cycles of period 24, up to 354 wires wide, none of period 27 or 30, for widths below 4096) and collects the exact structure of the tick, a bound on the fastest climber and the reasons the structural attack did not close the table.
+
 `[computed]` The big cycles do not attract typical inputs. Of 120 random inputs of 100 to 300 wires, all ended in the four small cycles (33 at 0, 66 and 7 at the two 3-cycles, 14 at the 18-cycle), after at most 4113 ticks.
 
 **Climbing.** See Section 4b.
@@ -144,6 +146,8 @@ No theorem can say that one fixed machine is hard. Three weaker statements can b
 3. **A known open problem reduces to it.** This is the only real hardness proof for a single machine. I have none for copy-flip. `[paper]` It cannot come from arithmetic below five states: a conditional affine map with a shrinking branch needs a start state, a copy state for the halving branch, and carry states for the multiplier, and $3x+c$ already needs three carry states. So shortcut Collatz and its relatives $(3x+c)/2$ are the smallest arithmetic machines with a cycle question, and anything hard below five states is a new kind of problem. This is an argument about one way of building machines, not a classification.
 
 `[computed]` The leftover count proposed in the first version of this note does **not** separate easy from hard. Counting distinct maps $h\mapsto F^m(u+2^m h)$ over low words $u$ of length 10, certified machines range from 6 to 352 and the holdouts from 2 to 1024, fully overlapping (`resid.c`). For Collatz, lengths 4, 8, 12, 16 give 12, 127, 1535, 19275; the last is the count of distinct continuation rules in Sal's [CollatzEntryCounters.nb](../notebooks/CollatzEntryCounters.nb). I withdraw the guess in that form.
+
+`[paper]` The [exit-memory test](exit-memory-controls.md) gives a 31-state scanner that settles within one tick per base-four digit, yet predicting whether its orbit ever leaves a given bit width requires linear memory in one pass from the low bit.
 
 ## 6. Busy Beaver
 

@@ -4,6 +4,8 @@ A family certified by an affine identity applies to all lifts covered by that id
 
 ## Three-state integer recurrences
 
+Run `python3 -B experiments/SmallMachineExitMemory.py` to replay the [one-pass exit test](../notes/exit-memory-controls.md) on five solved tables, shortcut Collatz and three controls through width 20. Add `--write` to regenerate the [per-cut counts](../results/small-machine-exit-memory.csv).
+
 Run `python3 -B experiments/SmallMachine40338Windows.py` for the finite checks behind [the 40338 proof](../notes/40338-termination.md): both identities, the block, defect and barrier rules on $2^{14}$ quotients, the 128 window labels compared with Lean, the 24-state walk and a census of all seeds below $2^{16}$. Add `--write-table` to print the label lists.
 
 Run `python3 -B experiments/SmallMachine13814Certificate.py` for the [matrix-to-counter calculation on 13814](../notes/13814-discovery.md). It replays the certificate and the example starting at 159485 and checks 49,152 phase and remainder pairs. Pass `--candidate FILE` to check the rewrite inequalities, all six strict V rules and high-zero padding for another JSON model. Use the solver’s `pad` option when generating it.
