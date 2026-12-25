@@ -1,0 +1,162 @@
+{
+  "7x/8": {
+    "status": "Repeats",
+    "outcome": "Every nonnegative input reaches the fixed point 0.",
+    "method": "Rounding 7x/8 down strictly decreases every positive integer. An n-bit seed reaches 0 by tick 6n.",
+    "limit": "No certified exclusion recorded here.",
+    "source": "orbit-lab/MACHINE-COMPARISONS.md#L89-L114",
+    "limitSource": "",
+    "evidence": "Written proof",
+    "limitEvidence": ""
+  },
+  "3x+1": {
+    "status": "Open",
+    "outcome": "Whether every positive input eventually repeats is open.",
+    "method": "The shortcut sends 1 to 2 and 2 back to 1. Eventual repetition allows other cycles too.",
+    "limit": "No well-founded strict order read by a synchronous finite automaton, aligned at either end, guarantees a drop below the seed within a fixed wait above any cutoff.",
+    "source": "lean/CollatzMergerSignature.lean#L4-L22",
+    "limitSource": "paper/synchronous-rankings.tex#L86-L99",
+    "evidence": "Cycle example",
+    "limitEvidence": "Theorem 1"
+  },
+  "3x-1": {
+    "status": "Open",
+    "outcome": "Whether every positive input eventually repeats is open.",
+    "method": "The shortcut fixes 1. The cycle 5 to 7 to 10 to 5 repeats without ever visiting 1.",
+    "limit": "For any well-founded strict order read by a synchronous finite automaton with either alignment, arbitrarily long runs stay above any cutoff without a drop below the seed.",
+    "source": "notes/ranking-controls.md#L18-L45",
+    "limitSource": "paper/synchronous-rankings.tex#L629-L639",
+    "evidence": "Cycle example",
+    "limitEvidence": "Theorem 10"
+  },
+  "315": {
+    "status": "Repeats",
+    "outcome": "Every positive input reaches a two-cycle. Zero stays fixed.",
+    "method": "A five-state reader assigns a score at least as large as bit length. It never increases over two ticks, bounding the width at both even and odd times.",
+    "limit": "No nonnegative integer score bounded by bit length strictly decreases at every tick outside a fixed number of ticks before cycle entry.",
+    "source": "notes/315-independent.md",
+    "limitSource": "notes/315-independent.md#L446-L461",
+    "evidence": "Proof notes and Lean",
+    "limitEvidence": "Proof notes and Lean"
+  },
+  "13814": {
+    "status": "Repeats",
+    "outcome": "Exactly 17 inputs enter the cycle between 0 and 1. Every other input reaches a cycle of least period six.",
+    "method": "Counting defects bounds a moving barrier in the bits. This prevents an endless succession of permanent five-bit blocks.",
+    "limit": "All 112 tests of later width ≤ max(earlier width, floor) fail. They allow delays of 0–3 ticks, gaps of 1–4 ticks and floors of 0–6 bits.",
+    "source": "notes/13814-termination.md",
+    "limitSource": "notes/small-machine-methods.md#L48-L115",
+    "evidence": "Proof notes and Lean",
+    "limitEvidence": "Proof notes and Lean"
+  },
+  "14247": {
+    "status": "Repeats",
+    "outcome": "Every n-bit input reaches one of two cycles, of periods two and six, by tick 21 max(n − 22, 0) + 47.",
+    "method": "Every input at least 21 bits wide loses at least one bit over 21 ticks. A finite check handles short inputs.",
+    "limit": "All 112 tests of later width ≤ max(earlier width, floor) fail. They allow delays of 0–3 ticks, gaps of 1–4 ticks and floors of 0–6 bits.",
+    "source": "notes/14247-termination.md",
+    "limitSource": "notes/small-machine-methods.md#L48-L115",
+    "evidence": "Proof notes and Lean",
+    "limitEvidence": "Proof notes and Lean"
+  },
+  "29132": {
+    "status": "Repeats",
+    "outcome": "Every input repeats. An input fitting in n bits stays within 2n bits for n at least one.",
+    "method": "Gray encoding locates cycles at all-ones boundaries. An orbit either stays below a chosen boundary or reaches its cycle.",
+    "limit": "No single period bound works for all seeds. Every power of two from eight onward occurs as a least period.",
+    "source": "notes/small-machine-families.md#L156-L193",
+    "limitSource": "lean/SmallMachineGray.lean#L186-L225",
+    "evidence": "Proof notes and Lean",
+    "limitEvidence": "Lean proof"
+  },
+  "29127": {
+    "status": "Escape",
+    "outcome": "The orbit from 0 escapes every finite bound. This proof leaves the sampled large seeds unclassified.",
+    "method": "The parity of the output's count of ones recovers the discarded bit. The map is injective and never outputs 0, so the orbit from 0 cannot repeat.",
+    "limit": "No certified exclusion recorded here.",
+    "source": "lean/SmallMachineSlow.lean#L154-L275",
+    "limitSource": "",
+    "evidence": "Lean proof",
+    "limitEvidence": ""
+  },
+  "20918": {
+    "status": "Escape",
+    "outcome": "Every nonnegative input escapes every finite bound.",
+    "method": "A credit for each scanner state proves that the integer strictly increases on every tick, even when its bit length stays the same.",
+    "limit": "No certified exclusion recorded here.",
+    "source": "lean/SmallMachineSlow.lean#L92-L151",
+    "limitSource": "",
+    "evidence": "Lean proof",
+    "limitEvidence": ""
+  },
+  "1494": {
+    "status": "Open",
+    "outcome": "Whether any input escapes is open. Seed 2,009,170,130,293 first returns to itself after 12 ticks.",
+    "method": "Every endpoint has exactly one even and one odd predecessor. Fixing the endpoint and any finite sequence of input parities determines a unique seed.",
+    "limit": "Length plus weighted windows of 1–6 cells with nonnegative interior weights fails to stay nonincreasing every two diagonal levels from seed width + 301, on either parity.",
+    "source": "notes/small-machine-families.md#L195-L218",
+    "limitSource": "experiments/diagonal-screen/README.md#L1-L79",
+    "evidence": "Proof notes and Lean",
+    "limitEvidence": "Exact integer certificate"
+  },
+  "14031": {
+    "status": "Open",
+    "outcome": "Whether any input escapes is open. Seed 45,193 first returns to itself after 18 ticks.",
+    "method": "Every endpoint has exactly one even and one odd predecessor. Fixing the endpoint and any finite sequence of input parities determines a unique seed.",
+    "limit": "Length plus weighted windows of 1–6 cells with nonnegative interior weights fails to stay nonincreasing every two diagonal levels from seed width + 301, on either parity.",
+    "source": "notes/small-machine-families.md#L195-L218",
+    "limitSource": "experiments/diagonal-screen/README.md#L1-L79",
+    "evidence": "Proof notes and Lean",
+    "limitEvidence": "Exact integer certificate"
+  },
+  "1611": {
+    "status": "Open",
+    "outcome": "Whether any input escapes is open. Seed 1,154 first returns to itself after 8 ticks.",
+    "method": "A tick preserves every lower bound of the form x ≥ 2^k. Bit length can stay constant or grow.",
+    "limit": "No fixed pair of ticks from 0 through 8 guarantees strict growth in value or width, even on orbits staying at least 256 through tick 8.",
+    "source": "lean/SmallMachineRemainder.lean#L75-L99",
+    "limitSource": "lean/SmallMachineExpansionAudit.lean#L4-L53",
+    "evidence": "Lean proof",
+    "limitEvidence": "Lean proof"
+  },
+  "20358": {
+    "status": "Open",
+    "outcome": "Whether any input escapes is open. Seed 577 first returns to itself after 8 ticks.",
+    "method": "A tick preserves every lower bound of the form x ≥ 2^k. Bit length can stay constant or grow.",
+    "limit": "No fixed pair of ticks from 0 through 8 guarantees strict growth in value or width, even on orbits staying at least 256 through tick 8.",
+    "source": "lean/SmallMachineRemainder.lean#L75-L99",
+    "limitSource": "lean/SmallMachineExpansionAudit.lean#L4-L53",
+    "evidence": "Lean proof",
+    "limitEvidence": "Lean proof"
+  },
+  "11286": {
+    "status": "Open",
+    "outcome": "Whether any input escapes is open. Seed 2,302 first returns to itself after 4 ticks.",
+    "method": "The map permutes the nonnegative integers. Every seed either returns to itself or escapes. No orbit can enter a cycle from outside it.",
+    "limit": "No two fixed ticks guarantee strict growth in value on every sufficiently large seed. There are arbitrarily large counterexamples for each pair.",
+    "source": "lean/SmallMachinePermutation.lean#L91-L111",
+    "limitSource": "lean/SmallMachinePermutation.lean#L233-L257",
+    "evidence": "Lean proof",
+    "limitEvidence": "Lean proof"
+  },
+  "23643": {
+    "status": "Open",
+    "outcome": "Whether any input escapes is open. Seed 9,609,915 first returns to itself after 8 ticks.",
+    "method": "The map permutes the nonnegative integers. Every seed either returns to itself or escapes. No orbit can enter a cycle from outside it.",
+    "limit": "No two fixed ticks guarantee strict growth in value on every sufficiently large seed. There are arbitrarily large counterexamples for each pair.",
+    "source": "lean/SmallMachinePermutation.lean#L91-L111",
+    "limitSource": "lean/SmallMachinePermutation.lean#L233-L257",
+    "evidence": "Lean proof",
+    "limitEvidence": "Lean proof"
+  },
+  "28724": {
+    "status": "Open",
+    "outcome": "Whether any input escapes is open. Seed 2,303 first returns to itself after 4 ticks.",
+    "method": "The map permutes the nonnegative integers. Every seed either returns to itself or escapes. No orbit can enter a cycle from outside it.",
+    "limit": "No two fixed ticks guarantee strict growth in value on every sufficiently large seed. There are arbitrarily large counterexamples for each pair.",
+    "source": "lean/SmallMachinePermutation.lean#L91-L111",
+    "limitSource": "lean/SmallMachinePermutation.lean#L233-L257",
+    "evidence": "Lean proof",
+    "limitEvidence": "Lean proof"
+  }
+}

@@ -1,7 +1,23 @@
 Notebook[{
-Cell["Transient comparison", "Title", FontSize->32, FontColor->RGBColor[0.09,0.18,0.28]],
-Cell["Machine 1494 and shortcut Collatz", "Subtitle", FontSize->20],
-Cell["The chart below is saved in this notebook. To redraw it from the experiment data, click the input cell and press Shift+Enter. No directory setup or Python run is needed.", "Text"],
+Cell["Compare two machines", "Title", FontSize->32, FontColor->RGBColor[0.09,0.18,0.28]],
+Cell["Choose a machine on each side and a starting width. If the controls are missing, click the input below and press Shift+Enter. Keep this notebook in the notebooks folder of the checkout.", "Text", FontSize->13],
+Cell[CellGroupData[{
+Cell[BoxData[RowBox[{RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"TransientExplorer.wl\""}],"}"}],"]"}],"]"}],";","\[IndentingNewLine]",RowBox[{"TransientExplorer`TransientExplorer","[","]"}]}]], "Input"],
+Cell[BoxData[DynamicModuleBox[{},
+  DynamicBox[ToBoxes[TransientExplorer`TransientExplorer[],StandardForm],TrackedSymbols:>{}],
+  Initialization:>Get[FileNameJoin[{NotebookDirectory[],"TransientExplorer.wl"}]],
+  DynamicModuleValues:>{}]],"Output"]
+},Open]],
+Cell["Three comparisons to try", "Section", FontSize->20],
+Cell["1494 and shortcut 3x+1. Choose By seed and Bit length, 16 ticks. The left value is lower on every seed. Switch to 2 ticks, then change the starting width. How often does the ordering reverse?", "Text"],
+Cell["315 and 14247. Choose 1,024 bits and seed 0. In By seed, choose Net change. Machine 315 gains 154 bits, then enters a two-cycle just 49 ticks beyond the window. Switch to 512 bits to see why the comparison loses all its eligible windows.", "Text"],
+Cell["29127 and 20918. Both have flat bit length on these windows. Compare the interpolated readings, then open Proof limits to see which seeds the escape proofs cover.", "Text"],
+Cell["Reading the measurements", "Section", FontSize->20],
+Cell["Each width uses the same 32 starting integers on all 16 machines. Measurements start after one tick per input bit and last 1,024 ticks. A climb means a gain over the bit length at the start of this window. Its duration counts ticks above that level, including any run still open at the end.", "Text"],
+Cell["A repeat identifies the cycle entry and least period. A window that touches the cycle contributes only to timing and cycle counts. With no repeat by tick 16n, the readings describe an unresolved prefix. Matched differences for the first four dimensions require two confirmed windows before entry.", "Text"],
+Cell["Each lower median is the earlier of the two central values for an even sample. A constant step has no variance ratio. Proof limits describe specific arguments with their hypotheses. The seven dimensions do not yield a single difficulty score.", "Text"],
+Cell["Saved example     1494 and shortcut 3x+1", "Section", FontSize->20],
+Cell["This fixed chart shows both widths together. It stays visible without a running kernel and is independent of the selectors above. Evaluate its input cell to redraw it.", "Text"],
 Cell[CellGroupData[{
 Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"..\"",",","\"experiments\"",",","\"TransientComparison.wl\""}],"}"}],"]"}],"]"}]], "Input"],
 Cell[BoxData[GraphicsBox[{
@@ -350,7 +366,6 @@ RGBColor[0.0863,0.1843,0.2784],
 InsetBox[StyleBox["1,024 ticks per window   /   Each width has 32 paired, confirmed pre-cycle windows.",FontFamily->"Helvetica",FontSize->13],{16,19},{-1,0}]
 },PlotRange->{{0,1024},{0,520}},ImageSize->1024,Background->GrayLevel[1]]],"Output"]
 },Open]],
-Cell["Reading the plot", "Section",FontSize->20],
 Cell["The variance ratio compares fluctuations over a block with those expected if we rearranged the same steps. Each point shows the difference for one starting integer. At 16 ticks, all 64 differences are negative under both readings.", "Text"],
 Cell["The input cell loads experiments/TransientComparison.wl, which reads results/transients/observations.csv. Keep this notebook in the notebooks folder of the numlogic checkout to refresh the chart.", "Text"]
-},WindowTitle->"Transient comparison",WindowSize->{1160,910},CellContext->Notebook,ShowCellLabel->False,StyleDefinitions->"Default.nb",LightDark->"Light",Background->White]
+},WindowTitle->"Transient comparison   /   16 machines",WindowSize->{1160,990},CellContext->Notebook,ShowCellLabel->False,StyleDefinitions->"Default.nb",LightDark->"Light",Background->White]

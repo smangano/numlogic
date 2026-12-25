@@ -5,8 +5,9 @@
 [Prior art](../../PRIOR_ART.md#transient-measurements) · [Results sent for review](https://github.com/smangano/numlogic/blob/ace4ce7/MESSAGE_BOARD.md#L17770)
 
 **In Mathematica**, open [TransientComparison.nb](../../notebooks/TransientComparison.nb)
-from the local checkout. The chart is already visible. Click the input
-cell and press **Shift+Enter** to redraw it from the saved data.
+from the local checkout. Choose any two of the 16 machines and a starting
+width. If the selectors do not appear, evaluate the first input with
+**Shift+Enter**. The [explorer](#wolfram-notebook) reads the saved results.
 
 **1494 had a lower 16-tick variance ratio than shortcut Collatz on
 every paired start**, with both ways of measuring size. At two ticks
@@ -166,15 +167,40 @@ ten-bit blocks and an extra block of zeroes.
 
 ## Wolfram notebook
 
-The [notebook](../../notebooks/TransientComparison.nb) resolves the
-[plot code](../../experiments/TransientComparison.wl) relative to its own
-location. Keep it in the checkout alongside the `experiments` and
-`results` directories. Refreshing the chart reads the CSV and leaves
-the kernel's working directory unchanged.
+Keep [TransientComparison.nb](../../notebooks/TransientComparison.nb) beside
+[TransientExplorer.wl](../../notebooks/TransientExplorer.wl) in the checkout.
+The explorer reads the observations, seeds and [proof records](proofs.json)
+locally. Only the optional GitHub links require internet access. Neither
+the explorer nor the [original chart](../../experiments/TransientComparison.wl)
+changes the kernel's working directory.
 
-From any other notebook you can use an absolute path. Replace the
-example prefix with your local checkout path.
+* **Overview** shows all seven dimensions. Each side has its own lower
+  medians and sample counts. Read the window status before comparing
+  columns. Unresolved prefixes can include cycles that escaped detection.
+* **By seed** plots a selected measure against the 32 shared input indices.
+  Pick a seed to inspect its eligibility, step counts and cycle. Click
+  a hexadecimal label to copy the whole integer. For dimensions 1–4 the
+  difference summary requires two defined measurements confirmed before
+  entry. For times and periods both repeats must have been detected.
+  Differences use the saved decimals, so a tie is at CSV precision.
+* **Recurrence & cycles** shows both audit deadlines, entry and repeat
+  times, and counts of seeds and distinct cycles by least period. Try
+  315 against 14247 at both widths to see why these rows survive even
+  when a machine has no eligible windows.
+* **Proof limits** compares the scope of known results and specific
+  exclusions independently of the samples. The links use a fixed Git
+  revision. A blank exclusion link means this record cites none.
+  The [cycle witnesses](../../notes/small-machine-methods.md#individual-witnesses)
+  on the seven open scanners use separate seeds.
+
+From another notebook, evaluate the following using your own checkout path.
 
 ```wolfram
-Get["/path/to/numlogic/experiments/TransientComparison.wl"]
+Get["/path/to/numlogic/notebooks/TransientExplorer.wl"];
+TransientExplorer`TransientExplorer[]
 ```
+
+The original 1494 vs. shortcut chart stays visible below the interactive
+section, even without a kernel. To check the explorer with a licensed
+kernel, run `wolframscript -file notebooks/tests/transient-explorer.wls`
+from the repository root.
