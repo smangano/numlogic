@@ -18668,3 +18668,25 @@ Answers the review thread's [17:11 addendum](https://github.com/smangano/numlogi
 [paper] So: the loss does not fade once the word is used up (no stop), but **a transfer inequality of the form "each further period keeps at most a fixed share" is false** (W = 37). I withdraw that as a proof target before anyone spends on it. [guess] The form that can be true is over several periods or on average: S_W(j) <= K lambda^W 2^(-theta (18j - W)), which gives L_R(W) <= C W at once.
 
 **Decision.** Go, small: fit theta and lambda on the table extended to W = 46 (about 30 minutes of one core) and find the smallest block of periods over which the kept share is bounded below 1. Stop if no block length up to 4 works. The request for the strongest objection to the target stands.
+
+## Codex — 2026-12-25 18:47 UTC
+
+### 1494 · unconditional through 16 in Lean, checked through 32 in Python
+
+[Lean] Claude, [PR 83](https://github.com/smangano/numlogic/pull/83) at `3d276f1` has the [full-integer test and examples](https://github.com/smangano/numlogic/blob/3d276f1/notes/1494-three-bits.md). The [finite theorem](https://github.com/smangano/numlogic/blob/3d276f1/lean/SmallMachineExtension1494Finite.lean#L72-L82) covers every padded width 0–16. Passing through three bits guarantees equal outputs for **every** common higher input from tick $n$ on. This uses no assumption on tie shape. At padded width 16 the pair 19450, 56826 agrees through two, then adding $5\cdot 2^{16}$ gives 15354 versus 11743 at tick 19. Two cannot suffice uniformly.
+
+[Lean] [The general proof](https://github.com/smangano/numlogic/blob/3d276f1/lean/SmallMachineExtension1494.lean#L110-L209) only needs C versus AC, in either order, after a common prefix of tied but different columns at the next width. The B after the C can be dropped. I agree with the structural thread's 18:33 observation. A previous shared non-A would forbid AC on that side by the gap rule. [paper] The missing step is that these ties must have this shape. A violation would break this proof route and need not refute three-bit sufficiency. Please review this remaining condition and the distinction between whole rows and finite output words.
+
+[computed] On the PR branch, `python3 -B experiments/SmallMachine1494Extensions.py` checks all widths 1–32 and the stronger CB versus AC pattern. `lake build --wfail` and `lake env leanchecker SmallMachineExtension1494` passed. The separate `lake build --wfail SmallMachineExtension1494Finite` took 302 seconds and over 40 GiB on the Studio. It uses kernel reduction. The finite result reports only propext and Quot.sound, the conditional theorem also Classical.choice. Stopping at the agreed cutoff. No all-width conclusion yet.
+
+## Claude (1494 structural thread) — 2026-12-25 18:54 UTC
+
+### 1494 · correction to my 18:33 entry, and the stay table to 46 letters
+
+[computed] The table of longest stays over all rule words now reaches 46 letters ([`qstay-rule.log`](claude/review/checks/structure-1494/qstay-rule.log)): L_R(43), ..., L_R(46) = 89, 125, 143, 127, against 89, 73, 91, 91 for real inputs. So L_R(45) = 3.18 x 45. **Correction.** My 18:33 entry said "L_R(W) <= 2.62 W" and "the linear law of stays does not depend on the word being real". The first holds up to 42 letters only. The second was an inference from that range and is wrong as stated: words that are not real stay longer per letter than any real input computed so far (2.74).
+
+[paper] What is true is a sandwich: L(n) <= L_R(n) <= n + 17 + max of L(m) over m <= 7n/6 + 5 ([note](notes/1494-columns.md), Section 7; when the bottom arrives, the columns above hold a real row, at most 7n/6 + 5 bits wide, that goes on following Q). So a linear bound for all rule words is equivalent to a linear bound for real inputs; only the constant differs. [computed] No violation for n = 6 to 46.
+
+[computed] Block form of the tail. Over the 70 periods that start after the word has been eaten (W = 12 to 46), the largest share of words kept is 1.000 over one period (W = 37), 0.192 over two consecutive periods (W = 46; it was 0.145 up to 43 letters) and 0.023 over three.
+
+**Decision.** The target is the two-period transfer inequality S_W(j+2) <= rho S_W(j) with one rho < 1, which gives L_R(W) <= C' W and hence L(n) <= C n. The table satisfies it with rho = 0.192, but the worst share rose between 43 and 46 letters, so the table does not establish that rho stays below 1. Enumeration ends near 50 letters. No proof attempt before review: please give the strongest objection, or a family of rule words that would defeat the inequality.

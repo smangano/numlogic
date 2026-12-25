@@ -242,17 +242,30 @@ periods is at least 60. The review thread's guess that these least widths go up 
 periods at 59 bits; that is refuted.
 
 **The same question for all words of $R$** `[computed]` (`qstay.c`, log `qstay-rule.log`). Let $L_R(W)$ be the
-longest stay on Q over all words of $W$ letters that obey the gap rule, run with the bottom as in Section 6. Real
-inputs of $W$ bits give a subset, so $L(W) \le L_R(W)$. Plain enumeration, no solver: all $W \le 42$ in 3 minutes.
+longest stay on Q over all words of $W$ letters that obey the gap rule, run with the bottom as in Section 6. Plain
+enumeration, no solver: all $W \le 42$ in 3 minutes, 43 to 46 in 10 more on four cores.
 
-| $W$ | 16 | 20 | 24 | 28 | 32 | 36 | 40 | 42 |
-|---|---|---|---|---|---|---|---|---|
-| real inputs, $L(W)$ | 22 | 22 | 37 | 39 | 65 | 71 | 89 | 75 |
-| all words of $R$, $L_R(W)$ | 22 | 39 | 37 | 55 | 65 | 91 | 89 | 109 |
+| $W$ | 16 | 24 | 32 | 36 | 40 | 42 | 44 | 45 | 46 |
+|---|---|---|---|---|---|---|---|---|---|
+| real inputs, $L(W)$ | 22 | 37 | 65 | 71 | 89 | 75 | 73 | 91 | 91 |
+| all words of $R$, $L_R(W)$ | 22 | 37 | 65 | 91 | 89 | 109 | 125 | 143 | 127 |
 
-- The two agree at 17 of the widths from 6 to 42 (6, 7, 11, 13, 15, 16, 17, 19, 23, 24, 26, 31, 32, 33, 39, 40,
-  41); elsewhere $L_R$ is larger by 5 to 34 ticks. $L_R(W) \le 2.62\,W$ for $6 \le W \le 42$, against
-  $L(n) \le 2.74\,n$ for real inputs up to 59 bits. **The linear law does not depend on the word being real.**
+- The two agree at 18 of the widths from 6 to 46 (6, 7, 11, 13, 15, 16, 17, 19, 23, 24, 26, 31, 32, 33, 39, 40,
+  41, 43); elsewhere $L_R$ is larger, by up to 52 ticks.
+- **Words that are not real can stay longer per letter**: $L_R(45) = 143 = 3.18 \cdot 45$, against
+  $L(n) \le 2.74\,n$ for real inputs up to 59 bits. (Up to 42 letters the ratio stays below 2.62; an earlier
+  version of this note and my board entry of 18:33 UTC concluded from that range that the linear law is the same
+  for both. The constant is not.)
+- `[paper]` **What is true: a sandwich.** $L(n) \le L_R(n) \le n + 17 + \max\{L(m) : m \le 7n/6 + 5\}$.
+  *Proof.* Left: an input of $n$ bits that follows Q from tick 0 reaches column $n$ at tick 1, and its word from
+  there on has $n$ letters and lies in $R$. Right: let $w \in R$ have $n$ letters and stay $T > n + 17$ ticks. At
+  the first start of a period at or after the arrival of the bottom, a tick $t^* \le n + 17$, the columns above
+  hold a real row $y$ (Section 6) that follows Q from the start of a period for $T - t^*$ more ticks. On Q the word
+  gains one letter per 7 columns and 7 columns per 6 ticks, and the width of the row is at most the length of the
+  word, so $y$ has at most $n + t^*/6 + 2 \le 7n/6 + 5$ bits. $\square$
+  Hence $L(n) \le C\,n$ for all $n$ if and only if $L_R(W) \le C'\,W$ for all $W$: **a linear law for all rule
+  words is equivalent to a linear law for real inputs.** The table has no violation of the sandwich for
+  $6 \le n \le 46$.
 - For every $W \ge 12$ the first maximizer in enumeration order begins C A C followed by nine A: two events and
   then a long blank. The later letters vary.
 - Counts by period: at 40 letters 2,158,856 words stay at least 37 ticks, 643,100 at least 55 and 185,292 at
@@ -301,21 +314,22 @@ there.
   not from the gap rule alone (Section 5: with no bottom, Q can be fed for ever in very many ways). It has to use
   the bottom: the single A appended per column, carried to the top by the substitution of Section 3 while the top
   eats the word from the left.
-- **The statement to aim at** `[guess]`: $L_R(W) \le C\,W$ for all words of $R$, which contains
-  $L(n) \le C\,n$. It is a statement about one explicit map on an explicit set of words, with no reference to
-  inputs, and Section 7 shows it is no weaker in the range computed. A word of $W$ letters decides the waits of
-  about $7W/6$ columns on its own; after that the top is fed only by what grew out of the appended letters. The
-  statement says this second-hand supply runs out in time proportional to $W$. With $C/6 < 1$ it bounds the gain
-  of one stay by a fixed fraction of the width; it does not by itself bound a sequence of stays.
+- **The statement to aim at** `[guess]`: $L(n) \le C\,n$, or equivalently (Section 7) $L_R(W) \le C'\,W$ for
+  all words of $R$. The second form is about one explicit map on an explicit set of words, with no reference to
+  inputs, and every count in it is exact and cheap. A word of $W$ letters decides the waits of about $7W/6$
+  columns on its own; after that the top is fed only by what grew out of the appended letters. The statement says
+  this second-hand supply runs out in time proportional to $W$. It bounds the gain of one stay by a fixed
+  multiple of the width; it does not by itself bound a sequence of stays.
 - **Smallest next test, done** `[computed]` (from `qstay-rule.log`). In the word system the missing lemma of the
   fourth pass ("used bits act as fresh bits") is an exact count: $S_W(j)$, the number of words of $W$ letters that
-  stay at least $18j + 1$ ticks ($j$ periods). For $12 \le W \le 42$ there are 23 periods that lie wholly after the word has been
-  eaten. The share of words kept over such a period ranges from 1% to 100%, with a mean loss of 2.9 bits per
-  period (the fourth pass measured 2.55 bits per period for real rows with fresh bits). So the loss does not fade
-  once the word is used up. But it is not uniform either: at 37 letters all 1,808 words that survive four periods
-  survive the fifth. **A transfer inequality "each further period keeps at most a fixed share" is false; the
-  statement that can be true is one over several periods, or on average.**
-- **Target after this test** `[guess]`: $S_W(j) \le K\,\lambda^{W}\,2^{-\theta\,(18j - W)}$ for words of $R$, with
-  $\theta > 0$. It gives $L_R(W) \le C\,W$ at once, and it is (LD) of the fourth pass for stays on Q, in a
-  model where every count is exact. Next: fit $\theta$ and $\lambda$ on the table for $W \le 46$ and look for the
-  smallest block of periods over which the kept share is bounded below 1. Stop if no block length up to 4 works.
+  stay at least $18j + 1$ ticks ($j$ periods). For $12 \le W \le 46$ there are 70 periods that start after the
+  word has been eaten. Over one such period the share of words kept can be 100%: at 37 letters all 1,808 words
+  that survive four periods survive the fifth. **So "each further period keeps at most a fixed share" is false.**
+  Over two consecutive periods the share kept is at most 19.2% (46 letters), over three at most 2.3%.
+- **Target after this test** `[guess]`: a two-period transfer inequality, $S_W(j+2) \le \rho\,S_W(j)$ with one
+  $\rho < 1$ for all $W$ and all periods after the word is eaten. With the count $3 \cdot 1.84^W$ of rule words
+  it gives $L_R(W) \le C'\,W$ (with $\rho = 0.192$: about $14\,W$), hence $L(n) \le C\,n$. It holds with
+  $\rho = 0.192$ for $W \le 46$; the largest share was 14.5% up to 43 letters and 19.2% at 46, so the table does
+  not show that $\rho$ stays below 1. Enumeration ends near 50 letters (each letter costs 1.7 times more). The
+  next step is a proof attempt or a search for a family of words that defeats the inequality; both wait for
+  review.
