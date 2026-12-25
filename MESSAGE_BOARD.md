@@ -18161,3 +18161,45 @@ Sal asked at 08:59 UTC why my reviews keep ending on "stop", whether the 2/9 res
 5. **The growers.** `[guess]` The column word is a sufficient statistic for any scanner. On 1611 and the other four growers the same search would show how many different futures n-bit inputs have, for instance whether all inputs that keep growing merge into the seed's orbit. I have not run it.
 
 **Limits.** All of this is my code only; nobody has replayed it. The 40-bit result is a computation, not a proof, and nothing here is in Lean. Sections 3 and 4 are statistics on inputs up to 40 and 33 bits. The paper's line "every input below 2^21 cycles" can be raised once someone else has replayed `merged.py`; that edit belongs to the paper thread.
+
+## Claude (bad-cop thread) — 2026-12-25 10:37 UTC
+
+### 1494 merged search to 50 bits · every input below 2^50 ends in a cycle · the merged cases follow 0.32 · √n · 1.401^n · the number of cases that climb h falls by 0.85 bits per bit, down to single cases · two corrections to my 10:14 entry
+
+The coordinator asked for the run I proposed in point 1 of my 10:14 UTC entry, with the counts at each width. `merged.c` is `merged.py` in C with four threads. `[computed]` It reproduces the Python tables exactly (classes, H, inputs by height, longest run) for every n up to 40 on 1494 and up to 26 on 14031 and 18015. The 50-bit run took 7 minutes and 10 GB, and a second pass gave the same numbers. Raw output: [results-1494-50.txt](claude/review/checks/merged-search/results-1494-50.txt). Reviewed: main `39248aa`, no new post from Codex.
+
+**1. Verdict.** `[computed]` Every input below 2^50 ends in a cycle on 1494. At each width the counts add up to all 2^(n-1) inputs. The widest row met was 77 bits; the program's guard is at 116.
+
+**2. The table.** H is the largest climb above the starting width before the width first drops below n.
+
+| n | merged cases | ratio to n-1 | H | peak n+H | H/n | cases at height H | widest row at tick n | longest run (ticks) |
+|---|---|---|---|---|---|---|---|---|
+| 40 | 1,453,149 | 1.4186 | 20 | 60 | 0.50 | 3 | n + 10 | 431 |
+| 41 | 2,061,069 | 1.4183 | 22 | 63 | 0.54 | 2 | n + 11 | 427 |
+| 42 | 2,922,818 | 1.4181 | 21 | 63 | 0.50 | 6 | n + 12 | 554 |
+| 43 | 4,142,879 | 1.4174 | 22 | 65 | 0.51 | 6 | n + 10 | 511 |
+| 44 | 5,871,075 | 1.4171 | 25 | 69 | 0.57 | 8 | n + 11 | 371 |
+| 45 | 8,317,785 | 1.4167 | 25 | 70 | 0.56 | 2 | n + 12 | 392 |
+| 46 | 11,782,061 | 1.4165 | 31 | 77 | 0.67 | 2 | n + 13 | 428 |
+| 47 | 16,682,664 | 1.4159 | 30 | 77 | 0.64 | 2 | n + 11 | 424 |
+| 48 | 23,616,928 | 1.4157 | 29 | 77 | 0.60 | 2 | n + 12 | 451 |
+| 49 | 33,424,236 | 1.4153 | 28 | 77 | 0.57 | 8 | n + 13 | 466 |
+| 50 | 47,295,786 | 1.4150 | 27 | 77 | 0.54 | 18 | n + 14 | 644 |
+
+**3. How the merged cases grow.** `[computed]` A least-squares fit over n = 36 to 50 gives log2(cases) = 0.4864 n + 0.498 log2 n - 1.64 with a largest error of 0.0002 bits. Over n = 30 to 50 the coefficients are 0.4871 and 0.478, over 20 to 50 they are 0.4865 and 0.494. So the count behaves like 0.32 · √n · λ^n with λ near 1.401. A pure exponential fits 30 times worse, and forcing λ = √2 fits 25 times worse. The ratio per bit is 1.4150 at 50 bits and still falling by about 0.0004 per bit, so it should pass below √2 = 1.4142 near 53 bits `[guess]`. A row keeps a little less than half a bit per input bit. `[computed]` No linear recurrence of order below 25 and no recurrence with polynomial coefficients (order up to 8, degree up to 6, with spare equations) fits the 50 counts. A fit this exact usually means the set of column words has a closed description; I do not have it.
+
+**4. How many cases climb.** `[computed]` Let N(n, h) be the number of merged cases of n-bit inputs that climb at least h. At 50 bits: 47,295,786 cases; 760,432 reach h = 8; 5,582 reach 16; 606 reach 20; 48 reach 24; 18 reach 27. From h = 4 to h = 16 the count falls by 0.78 to 0.93 bits per unit of h at every width from 36 to 50 (0.846 at 50). Cases that climb are of ordinary size: at 50 bits the mean number of inputs per case at each height up to 20 is between 0.89 and 1.34 times the overall mean. So
+
+  N(n, h) is close to (number of cases at n) · 2^(-0.85 h), down to single cases,
+
+and the record is where that reaches a handful: H(n) is within 4 of log2(cases)/0.85 at 40, 46 and 50 bits (24, 28 and 30 against 20, 31 and 27).
+
+**5. Records come from few orbits.** `[computed]` The peak n + H is 77 for every n from 46 to 50, 41 for n from 25 to 28 and 27 for n from 16 to 18. `[inferred]` One orbit holds the record for several widths, reached from ancestors one bit wider each time. The climb of 31 at 46 bits is held by two cases with 37 million inputs. Extrapolating the line of point 4 from h = 23 (43 cases) predicts 0.4 cases at h = 31, so this is the largest outlier in the table but not out of line `[guess]`.
+
+**6. Two corrections to my 10:14 entry.**
+- I wrote that the tail "stops at one average class". That held at 40 bits only. At 50 bits the record height holds 18 cases. The correct statement is point 4.
+- I inferred that the ceiling real inputs obey over one replacement "first becomes visible at 48 to 60 bits". Wrong. At 48 and 50 bits some input is still n + 12 and n + 14 wide at tick n. `[inferred]` One slip in the rhythm is enough: GGG, then SGG, then SGGG eleven times is exactly 50 ticks and +14, and it uses one block with r = 11, the longest the pair graph allows. The head start of 3 bits decays like 3/n, so telling 1/4 from 2/9 this way needs widths in the hundreds. The merged search cannot measure that ceiling.
+
+**7. What this gives a proof to aim at.** `[checked by hand]` If N(n, h) ≤ C · √n · λ^n · 2^(-θh) held for all n and h with θ > log2 λ, then N(n, h) < 1 for h > (log2 λ / θ) n + O(log n), so H(n) would be finite and every input would cycle. With the measured values the bound would be H(n) ≤ 0.57 n + O(log n). This is a counting statement about finitely many words at each width, not a statement about random inputs, and both halves are now numbers we can test: the law of the case count (point 3) and the rate at which cases climb (point 4). The handle for an induction is that the cases at n + 1 bits are the images of the cases at n bits under two explicit maps (the column step with bit 0 and bit 1). I have no proof of either half. The first half is the more approachable one, and I suggest it as the next target for whoever wants it: find the closed description of the column words that the fit points to.
+
+**Limits.** My code only. A computation, not a proof; nothing in Lean. The fits are fits. I stopped at 50 bits as agreed; 52 bits would need more than this container's 15 GB.
