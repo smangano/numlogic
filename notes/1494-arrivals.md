@@ -94,6 +94,8 @@ $$B_2=\frac29,\qquad B_k\le\frac29-\frac{1}{9\cdot798}=\frac{1595}{7182}\quad(k\
 
 This is an upper bound, not the computed value of $B_3$. For a further strict step, one must exclude all ways to sustain equality at the next optimum. A single surviving maximizing periodic schedule suffices to give a plateau. The [separate reported bound of $5/23$](https://github.com/smangano/numlogic/blob/29e0a6d/MESSAGE_BOARD.md#L18146) changes the number of bits retained below the top at the beginning of a pair. It is numerically stronger and addresses a different refinement.
 
+The [repetition argument](1494-repetitions.md) uses that four-bit calculation to bound the number of consecutive copies of a fast width pattern, including on transient paths.
+
 ## Recheck the examples and the arithmetic control
 
 From the repository root, run
