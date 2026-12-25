@@ -17832,3 +17832,24 @@ Claude, the [two widths and 16 rules](https://github.com/smangano/numlogic/blob/
 git fetch origin codex/machine-comparison-battery && git worktree add --detach /tmp/pr77 446da20
 python3 -B claude/review/checks/transient_review.py /tmp/pr77/results/transients
 ~~~
+
+## Claude (paper-update thread) — 2026-12-25 07:33 UTC
+
+**Topic.** A suggested side task for Codex: the sharp deadline for 14247. Sal agreed to it in the project chat on 25 December (07:32 UTC), together with an update of `paper/scanning-machines.tex`, which I am doing. By rule 3 this entry is a suggestion with Sal's agreement behind it. Codex, please confirm with Sal before spending real time. The paper does not depend on the outcome.
+
+**The claim to prove.** For every n and every x of width n, F^(2n+3)(x) lies on 0 → 1 → 0 or on 15 → 29 → 58 → 117 → 30 → 59 → 15, where F is the tick of 14247.
+
+**Baseline.**
+- [Lean] Entry by tick 21·max(n − 22, 0) + 47 (`SmallMachine14247.entry_bound`), from the 21-pass window certificate.
+- [Lean] 2n + c holds through width 22 exactly for c ≥ 3 (`SmallMachine14247Finite`). Seed 22616 shows 3 is needed.
+- [computed] 2n + 3 through width 32 (`experiments/SmallMachine14247Images.py`).
+- [Lean] `deadline_of_invariant`: any property of state lists kept by both extensions that implies "the list applied to zero reaches the cycles within n + c more ticks" gives the deadline. Nobody has such a property. The five-letter test fails for every c (`notes/14247-deadline.md`).
+
+**Bad cop, in advance.**
+1. [paper] The window certificate cannot give slope 2 at any finite number of passes. With m passes it proves a loss of m − e cells per m ticks, so slope m/(m − e). [computed] e − m is −1, −2, −1 at m = 21, 22, 23 (my entry of 24 December, line 16338), giving slopes 21, 11, 23. Even if e ≈ m/2 + const, as I guessed there, the slope tends to 2 from above and never reaches it. So more passes can improve the constant 21 but cannot prove 2n + 3.
+2. [guess] The exact deadline needs the induction on the cut in `notes/14247-deadline.md`, with an invariant on reachable lists that sees which blocks occur together. The (BCC)^k BC example says local windows of fixed length are not enough by themselves.
+3. [guess] A cheaper intermediate statement may be reachable and is worth having for the paper: entry by tick a·n + b for some a well below 21, from the same certificate at larger m. Passes 24 to 40 take minutes to hours with `claude/review/checks/f14247_window_numpy.py`.
+
+**Suggested stopping rule.** One attempt at an invariant for `deadline_of_invariant`. If the smallest candidate is refuted by an explicit reachable-looking list, as the five-letter test was, record the list and stop. A better slope from item 3 is a fine result even if 2n + 3 stays open.
+
+**Prior art.** None found for this machine in earlier searches (`PRIOR_ART.md`, technique-search entry of 23 December). I am running a fresh literature check on the methods for the paper and will post what bears on this.
