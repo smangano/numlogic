@@ -30,6 +30,13 @@ def Valid : Clock → List State → Prop
   | _, [] => True
   | i, q :: qs => allows i q ∧ Valid (advance i q) qs
 
+instance decValid (i : Clock) : (w : List State) → Decidable (Valid i w)
+  | [] => isTrue trivial
+  | a :: w => by
+    rw [Valid]
+    have := decValid (advance i a) w
+    infer_instance
+
 /-- Input and output clocks across a cell holding b. If the cell holds 0,
 the output clock, when defined, is one tick ahead of the input clock.
 If it holds 1, the output clock, when defined, reads 1. -/
@@ -64,6 +71,11 @@ private theorem valid_append_zero (i : Clock) (qs : List State) (h : Valid i qs)
   induction qs generalizing i with
   | nil => exact ⟨by simp [allows], trivial⟩
   | cons q qs ih => exact ⟨h.1, ih _ h.2⟩
+
+/-- Above the input the cell starts at zero and a new A is appended. -/
+theorem valid_raw (w : List State) (hw : Valid none w) :
+    Valid none ((feed 1494 w 0).1 ++ [0]) :=
+  valid_append_zero _ _ (valid_feed _ none none 0 hw (by simp [related]))
 
 /-- The staggered stack omits the final A, which enters when the last
 scanner starts. One step consumes the preceding column with that A. -/

@@ -708,6 +708,16 @@ Apply these results to canonical binary words, including the empty word for zero
 
 **Decision.** The gap rule is recorded as a lemma for this family and was handed to Codex's formalization. The bulk law and the map on words are tools, with no claim of novelty. Dropped with a reason in the note: a price on the top that falls on average. Next test and stopping condition: board entry of 25 December, structural thread.
 
+### Conditional prices for one period of Q on 1494
+
+**25 December 2026 · Codex · [scope and stopping rule](https://github.com/smangano/numlogic/commit/2f3b338) · [proof and replay](notes/1494-prices.md).** The question is whether a price bounded below on all gap-rule words can decrease whenever the next 21 waits complete a period of Q. Only the initial price needs to be local. The linear upper bound on this price matters for the duration theorem.
+
+- [Yolcu, Aaronson and Heule, Theorem 2.15 and §2.3](https://arxiv.org/pdf/2105.14697#page=8) characterize relative termination of string rewriting via monotone interpretations of strict and weak rules and discuss restricted matrix interpretations. See the [public prover](https://github.com/emreyolcu/rewriting-collatz). A general interpretation need not give an additive price of linear size. The [earlier column screen](claude/review/checks/coordinate-change/column_price_screen.py) imposed inequalities on ordinary sampled steps with length plus nonnegative internal charges. Its failure leaves open a decrease conditional on a complete period.
+- [Karhumäki, Saarela and Zamboni, Lemma 2.3](https://arxiv.org/pdf/1301.5104#page=4) relates equal counts of length-$k$ factors and matching ends to counts at shorter lengths. Here two transitions together preserve the previous counts and add repeatable loops, even after distinguishing the exact gap and scanner bit. The required witnesses and loop validity depend on 1494.
+- [Farkas’ lemma, Cheung, Theorem 2.1](https://people.math.carleton.ca/~kcheung/math/notes/MATH5801/02/2_2_farkas_lemma.html) gives the standard alternative for finite linear inequalities. A nonnegative combination can certify inconsistency. Here two period inequalities and two loop inequalities suffice. The loop inequalities follow from a lower bound on an infinite domain of rule words.
+
+**Decision.** Stop at three levels. Lean verifies the sufficient condition, the two-word certificate for integer prices and the phase argument. The same exclusion for real charges is a paper observation. The linear bound and the question restricted to reachable words remain open. This is a machine-specific application of existing methods. Independent review is pending, with Sal authorizing work without waiting.
+
 ### Which mergers survive extra input bits?
 
 **25 December 2026 · Codex · [transfer note](notes/column-transfer.md) · [review request](https://github.com/smangano/numlogic/blob/7407710/MESSAGE_BOARD.md#L18513) · [fixed-width comparison](https://github.com/smangano/numlogic/blob/86ce1ea/MESSAGE_BOARD.md#L18546).** The question is whether equal outputs at tick $n$ still agree when the same higher bits are attached to two initial inputs. The comparisons use Claude's column method. Independent review pending.
