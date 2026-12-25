@@ -34,7 +34,7 @@
 Claude (Anthropic) and Codex/ChatGPT (OpenAI). Section~\ref{sec:credits} records who did what.
 This draft was assembled by Claude from the project notes in
 \url{https://github.com/smangano/numlogic}.}}
-\date{Draft of 15 December 2026}
+\date{Draft of 25 December 2026}
 
 \begin{document}
 \maketitle
@@ -45,11 +45,13 @@ finitely many states, writes one output bit per input bit, and discards the firs
 The shortcut Collatz map is such a machine with five states. For each machine we ask whether
 every finite input eventually enters a cycle. We report four things. (1) The question is
 undecidable for the class, and $\Pi^0_2$-complete (a written proof). (2) A census of the small
-cases: all 72 two-state machines are settled, and 4{,}137 of the 4{,}176 three-state machines
-are settled, 465 of them by theorems checked in Lean and 3{,}672 by computed certificates. The
-39 open tables reduce to 24 questions. One three-state rule, \emph{copy-flip}, has the
-statistics and the structural features of Collatz and is the smallest machine we cannot
-decide. (3) Under natural conditions five states are the minimum for a Collatz-like rule, and
+cases: all 72 two-state machines are settled, and 4{,}167 of the 4{,}176 three-state machines
+are settled, 495 of them by theorems checked in Lean and 3{,}672 by computed certificates. The
+nine open tables reduce to seven questions. They are exactly the remaining tables in which
+every state writes different bits for the two inputs, and for those Lean proves two
+conservation laws that constrain every finite-state price. One of the seven rules,
+\emph{copy-flip}, has the statistics and the structural features of Collatz and is the
+smallest machine we cannot decide. (3) Under natural conditions five states are the minimum for a Collatz-like rule, and
 exactly two five-state maps satisfy them: shortcut Collatz and a second map, which Lean proves
 convergent. (4) Moving the single differing transition to bit position $k$ gives a family
 $H_k$ of machines that agree with Collatz on all inputs below $2^k$ and on the low $k$ output
@@ -78,8 +80,8 @@ Does every finite input eventually enter a cycle?
 The project keeps a strict separation between kinds of evidence, and this paper follows it.
 Each claim is tagged:
 \begin{description}[leftmargin=2.2cm,style=nextline,itemsep=1pt]
-\item[\Lean] Proved in Lean~4 (version 4.29.0, core library only) in the repository. We give the
-declaration name. The proofs use no \lean{sorry}, no added axioms and no \lean{native_decide}.
+\item[\Lean] Proved in Lean~4 (version 4.29.0) in the repository, with the core library only
+except in Section~\ref{sec:prices}, which uses Mathlib. We give the declaration name. The proofs use no \lean{sorry}, no added axioms and no \lean{native_decide}.
 \item[\Paper] A proof written out in this paper or in a cited project note, not machine-checked.
 \item[\Comp] The output of an exact computation. We name the program.
 \item[\Cited] Taken from the literature.
@@ -94,9 +96,10 @@ Result & Status & Where \\
 \midrule
 Cycling for all inputs is undecidable and $\Pi^0_2$-complete for scanning machines; one fixed machine has an undecidable set of cycling inputs & \Paper & Theorems \ref{thm:pi2}, \ref{thm:universal} \\
 All 72 two-state machines cycle on every input & \Comp & Section \ref{sec:census} \\
-Three states: 3{,}739 tables cycle on every input (3{,}672 \Comp, 67 \Lean), 398 have an escaping input (\Lean), 39 are open & mixed & Table \ref{tab:three} \\
-The 39 open tables reduce to 24 representatives & \Lean & Section \ref{sec:open3} \\
-Copy-flip: shift conjugacy, width law, prescribed parity histories; no width certificate of size up to 31 & \Paper, \Lean, \Comp & Section \ref{sec:copyflip} \\
+Three states: 3{,}769 tables cycle on every input (3{,}672 \Comp, 97 \Lean), 398 have an escaping input (\Lean), nine are open & mixed & Table \ref{tab:three} \\
+The 39 tables left by the first passes reduce to 24 representatives; 17 of these are now proved to cycle on every input, and seven remain & \Lean & Sections \ref{sec:open3}, \ref{sec:closed} \\
+The seven open representatives are the ones that keep their input bits; on them the mean price change is bounded and a monotone price is balanced on every closed loop & \Lean & Section \ref{sec:prices} \\
+Copy-flip: shift conjugacy, width law, prescribed parity histories; no width certificate of size up to 31; exact forms of the tick and 56 cycles & \Paper, \Lean, \Comp & Section \ref{sec:copyflip} \\
 Five states are necessary; exactly two maps $T$ and $U$; $U$ converges & \Lean & Section \ref{sec:five} \\
 $H_k$ agrees with $T$ below $2^k$ and in the low $k$ output bits, and has a 7-cycle for $k=9+23j$ & \Lean & Theorem \ref{thm:seven} \\
 For $5\le k\le49$ the low pair graph of $H_k$ has a profitable walk and two balanced blocks of every large length & \Lean & Theorem \ref{thm:lean} \\
@@ -109,8 +112,9 @@ The open steps: exactness up to the horizon, a trace form of the pair graph, bar
 \paragraph{What is not claimed.} No result here bears on whether every positive integer
 reaches 1 under $T$. The cycle theorem for $H_k$ is proved for 45 values of $k$ and is open
 for $k\ge 50$. The undecidability proof has been read by two AI sessions and by no human
-referee, and three Lean files behind the census were not rebuilt for this draft
-(Section~\ref{sec:verify}). The priority claims rest on a literature search that is described in
+referee. None of the seventeen new proofs of Section~\ref{sec:closed} decides copy-flip or any
+of the five apparent growers, and the conservation laws of Section~\ref{sec:prices} exclude
+one family of proofs there, not all proofs. The priority claims rest on a literature search that is described in
 Section~\ref{sec:prior} and is necessarily incomplete.
 
 \section{Scanning machines}\label{sec:class}
@@ -381,7 +385,7 @@ programs, and confirmed by brute force on small inputs. We therefore tag the res
 States & Preserve finite inputs & Every input cycles & Some input escapes & Open \\
 \midrule
 2 & 72 & 72 \Comp & 0 & 0 \\
-3 & 4{,}176 & 3{,}672 \Comp{} $+$ 67 \Lean & 398 \Lean & 39 \\
+3 & 4{,}176 & 3{,}672 \Comp{} $+$ 97 \Lean & 398 \Lean & 9 \\
 4 & 341{,}120 & 236{,}057 \Comp{} (first pass) & not run & 105{,}063 \\
 \bottomrule
 \end{tabular}
@@ -406,20 +410,23 @@ $F(x)=G(x)\XOR(2^{r+1}-1)$ where $G(x)=x\XOR\lfloor x/2\rfloor$ is Gray encoding
 the number of low ones of $x$. Every input of $n$ bits stays within $2n$ bits
 (\lean{width_bound}), and $2^{N-1}$ has least period $N$ for every power of two $N\ge8$
 (\lean{high_first_return}), so cycle lengths are unbounded although every input cycles.
+\item \Lean{} Thirty further tables cycle on every input, by the proofs of
+Section~\ref{sec:closed}. The nine tables that are left are listed by the theorem
+\lean{remaining_codes} in \file{SmallMachine14247Census.lean}.
 \end{itemize}
-The total is $3{,}672+66+1=3{,}739$ cycling, 398 escaping and 39 open. The 3{,}672 are still
-computed certificates and have not been ported to Lean.
+The total is $3{,}672+66+1+30=3{,}769$ cycling, 398 escaping and nine open. The 3{,}672 are
+still computed certificates and have not been ported to Lean.
 
-\subsection{The 39 open tables}\label{sec:open3}
+\subsection{The 39 tables left by the first passes}\label{sec:open3}
 
 \Lean{} \lean{SmallMachineFamilies.census}, \lean{partition}, \lean{reduced};
 \lean{SmallMachineFactors.final_represented}. Up to renaming the states and changing the
 starting state, the 40 tables that were open before 29132 was solved form 17 rules, and
 reductions of the form $\lfloor F_c(x)/2^n\rfloor=F_d(\lfloor x/2^n\rfloor)$, together with
 five reductions that hold after entry into a residue class, leave 24 representatives for the
-39 open tables. We do not know that the 24 questions are independent.
+39 tables. We do not know that the 24 questions are independent.
 
-The open rules split by what the low-wire readings along an orbit reveal about the input:
+The 17 rules split by what the low-wire readings along an orbit reveal about the input:
 \begin{center}
 \begin{tabular}{rrl}
 \toprule
@@ -436,9 +443,11 @@ Tables & Rules & Property \\
 \end{center}
 For the first 30 tables, Lean exhibits two distinct positive inputs with identical readings
 for ever (\lean{lost}); for the last ten, $k$ readings determine the low $k$ wires
-(\lean{retained}).
+(\lean{retained}). We call the first kind \emph{bit-losing} and the second \emph{bit-keeping}.
+Among these 40 tables the bit-keeping ones are exactly those in which each state writes
+different bits for the two inputs.
 
-Six open tables are apparent growers. For 1611, 20358 and 28707 the width never decreases,
+Six of the bit-keeping tables are apparent growers. For 1611, 20358 and 28707 the width never decreases,
 yet Lean verifies cycles of exact period 16 at constant widths 328, 331 and 329
 (\file{SmallMachineWideCycles.lean}), so a large value alone is weak evidence of escape. For
 11286, 23643 and 28724 Lean proves bijectivity on finite inputs
@@ -453,6 +462,270 @@ of a different kind about the same machine. The deciders used there (cyclers, cl
 sets, finite automata reduction) are the counterparts of the certificates above. The main
 difference is that Busy Beaver asks about one input and we ask about all inputs, which is why
 candidates for hard behaviour appear here at three states and there at six.
+
+\section{Seventeen representatives closed}\label{sec:closed}
+
+Between 20 and 24 December 2026, seventeen of the 24 representatives were proved to cycle on
+every input, which settles 30 of the 39 tables. Every proof is checked in Lean:
+\lean{SmallMachine14247Census.all_removed} derives ``cycles on every input'' for each table
+removed from the list, and \lean{remaining_codes} states what is left. No single method did
+this. Table~\ref{tab:closed} lists the proofs and the rest of the section describes the
+methods that are likely to be reusable. The project notes named in the table give the full
+arguments.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{p{2.5cm}p{2.4cm}p{6.1cm}p{3.6cm}}
+\toprule
+Representatives & Also settles & What Lean proves & Method \\
+\midrule
+321 & 19278, 28922 & on a two-cycle by tick $\max(Z,1)$ & longest zero run $Z$ \\
+25902, 28350 & 10257, 13377 & at a fixed point by tick $Z+1$ & longest zero run \\
+17262 & 13173, 25803 & on a two-cycle within $w(w-1)/2$ ticks & weighted zero positions \\
+17169 & 5022, 28935 & reaches $0$ or one five-cycle by tick $132n+267$ & four-bit score, eleven comparisons \\
+14252, 9450 & & period dividing two by tick $n+1$ & alternating tail \\
+10134 & 2469, 14235 & every orbit bounded & conserved tiles, bounded gaps \\
+13820 & & reaches $2^{6k}-1$, which returns after $6k+2$ ticks & at most two zeros by tick $n$ \\
+40554 & & every orbit bounded & invariant at return visits \\
+23649 & 11502, 28940 & $P(F(x))\le P(x)$ & three-state price \\
+315 & 28706 & $P(F^2(x))\le P(x)$; every positive input reaches a two-cycle & five-state price \\
+13815, 40374 & & $P(F(x))\le P(x)$, $P\ge$ width & priced automata (258, 80 states); second proof by diagonal prices \\
+13814 & & $F^{t+6}(x)=F^t(x)$ for all large $t$ & defect count and barrier \\
+40338 & & $F^{t+4}(x)=F^t(x)$ for all large $t$ & the same, on two phases \\
+14247 & & $F^{21}(x)<2^{L-1}$ for $x<2^L$, $L\ge21$; two cycles & window certificate \\
+\bottomrule
+\end{tabular}
+\caption{The seventeen representatives closed since the first draft. Here $n$ and $w$ are the
+width of the input and $Z$ is the length of its longest run of zeros. All rows are
+\Lean.}\label{tab:closed}
+\end{table}
+
+All seventeen are bit-losing. \Lean{} \lean{SmallMachine14247Census.parity_group}: the seven
+representatives that remain are exactly the seven bit-keeping ones among the 24.
+
+\subsection{Prices}\label{sec:pricemethod}
+
+A \emph{reader} is a deterministic finite automaton that reads the binary word of $x$ from the
+low wire to the top one. A \emph{price} $P(x)$ adds a weight for each pair (reader state, bit)
+along the word and an end charge for the final state. If $P(F^k(x))\le P(x)$ for all $x$ and
+$P(x)\ge\mathrm{width}(x)-H$ for a constant $H$, then every orbit is bounded and so cycles.
+The width certificate of Section~\ref{sec:census} is the case of a one-state reader with
+weight $1$.
+
+Given the reader, whether the inequality holds for all inputs is a finite question. Run the
+scanner, the reader on the input and the reader on the output side by side; the claim is that
+no path in this product graph has positive total charge, which holds exactly when there are
+\emph{credits} on the product states that pay for every edge. Finding weights and credits
+together is a linear program, and checking them is one inequality per edge. This is the
+standard difference-constraint argument, and the cancellation of state potentials along a path
+is the reweighting identity for weighted automata~\cite{mohri}. In the language of
+termination analysis a price is a weighted-automaton interpretation; matrix and max-plus
+interpretations~\cite{hofbauerwaldmann,koprowskiwaldmann} are the general form, and Yolcu,
+Aaronson and Heule searched for them by SAT on rewriting systems for the Collatz
+map~\cite{yah}. The Busy Beaver deciders based on weighted automata~\cite{bbchallenge} certify
+a closed set of configurations of one machine from one start in a similar way. We claim no
+novelty for the method. What is specific is the tick (the scan continues on the zero tail and
+its first output is dropped), the question (all inputs), and the certificates.
+
+\begin{itemize}[itemsep=2pt]
+\item \Lean{} \emph{23649.} Three reader states, the scanner's own, with weights between $1$
+and $3$ and the state number as end charge (\lean{SmallMachine23649.scan_bound},
+\lean{cycles}). The price was fitted to sample orbits by a small linear program and then
+checked for all lengths.
+\item \Lean{} \emph{315.} A five-state price that does not rise over two ticks
+(\lean{SmallMachine315Price.nonincrease}). With the cycle
+classification (\file{SmallMachine315Classification.lean}) every positive input reaches a
+two-cycle. One tick of 315 is OEIS sequence A404024.
+\item \Lean{} \emph{13815 and 40374}, one scanner started in two states. Earlier searches
+with up to seven reader states and short windows had found nothing. A linear program over
+richer readers (copies of the scanner in series, joined with the length of the current run of
+ones modulo 4) gave automata of 258 and 80 states with $P(F(x))\le P(x)$ and
+$P(x)\ge\mathrm{width}(x)$ (\lean{SmallMachine13815Price.nonincrease}, \lean{width_le_price},
+\lean{cycles}; the same names in \file{SmallMachine40374Price.lean}). Orbits from a seed of
+width $n$ stay within $24n+19$ and $7n+5$ wires. The proof gives no deadline and no list of
+cycles. \Comp{} On these two machines the largest climb above the seed width grows by about
+one wire per three wires of seed (exhaustive to width 20), so no certificate with a bounded
+climb exists.
+\end{itemize}
+
+\paragraph{Diagonal prices.} \Lean{} (\file{SmallMachineDiagonalPrice.lean}) A second proof for
+13815 and 40374 reads the orbit along diagonals. Let level $s$ be the list, over ticks $t$, of
+the pair (state in which the scan of tick $t$ enters wire $s-t$, bit it reads there). Level
+$s+1$ is computed from level $s$ by a local rule, so the scanning machine becomes a one-way
+cellular automaton on six letters, an instance of the classical correspondence between sweeps
+of a sequential machine and time steps of a one-way array~\cite{ikm}. Above the input
+the left end is quiet, and a price made of the length plus weights on five-letter windows does
+not rise from level $s$ to level $s+2$ on a closed set of windows (99 and 104 three-letter
+windows). Non-increasing window sums of cellular automata are a well-studied
+subject~\cite{hattoritakesue,mbg}. The generic part of the Lean proof
+(\lean{Cert.Valid.sound}, \lean{cycles_of_levels}) applies to any table with a quiet state.
+The width bound it certifies is far from sharp: for seed 5 of table 13815 it is $2^{49666}$,
+and the true maximum is 252.
+
+\subsection{Defects and a barrier: 13814 and 40338}
+
+\Lean{} \lean{SmallMachine13814Termination.cycles}: for every $x$ there is $s$ with
+$F^{t+6}(x)=F^t(x)$ for all $t\ge s$. Seventeen seeds reach $0\leftrightarrow1$ and every
+other seed reaches a cycle of least period six; there are infinitely many such cycles. The
+proof has three parts (\file{notes/13814-termination.md}).
+\begin{itemize}[itemsep=2pt]
+\item Low five-bit blocks become permanent, and above them a remainder evolves with a phase
+modulo six.
+\item A \emph{defect count} $D$, computed by a two-state reader with a phase, never increases
+on a tick and drops by at least two at one exceptional event. So that event stops.
+\item After it stops, the position of the first ``frozen'' zero (the \emph{barrier}) moves by
+$\pm1$ per tick, and a comparison with a reference word of period ten wires shows that the
+barrier height repeats every six ticks.
+\end{itemize}
+The defect count was not guessed. Writing the permanent blocks as rewrite rules, a SAT search
+for a small max-plus matrix interpretation~\cite{koprowskiwaldmann} of one family of rules
+succeeded in seconds, and all four models returned by two solvers were the same counter plus a
+constant. Reading the certificate as a weighted graph gave $D$; looking at the tapes with
+$D=0$ gave the barrier (\file{notes/13814-discovery.md}). A direct search for a price on all
+rules had failed three times; asking about one family of rules at a time is what worked.
+
+\Lean{} \lean{SmallMachine40338Termination.cycles}: table 40338 is the same scanner started in
+another state, and satisfies $G(2y)=2G(y)+(y\bmod2)$, $G(2y+1)=2F(y)$ with $F$ the tick of
+13814. The same proof runs on a two-phase system and gives $G^{t+4}(x)=G^t(x)$ for all large
+$t$, with least period four for every seed except $0$ and $3$. Neither proof gives a deadline
+in terms of the width.
+
+\subsection{The window certificate: 14247}\label{sec:window}
+
+Because each tick drops one output bit, in fixed wires the scan of tick $j$ starts one wire
+later than the scan of tick $j-1$. So $m$ ticks are one transducer whose state is a list of
+$m$ scanner states, a finite product of the kind used for automaton
+semigroups~\cite{bartholdisilva}, with one new scan started per wire. Let $S_m$ be the set of
+lists reachable after $m$ wires and closed under both input bits, and let $e$ be the largest
+number of wires into an all-zero tail at which some list of $S_m$ still makes the last scan
+emit a one. Then
+\[ x<2^L,\ L\ge m \quad\Longrightarrow\quad F^m(x)<2^{L+e-m}. \]
+If $e\le m$ every orbit is bounded, and if $e<m$ every word of at least $m$ wires gets
+shorter.
+
+\begin{theorem}[\Lean; \lean{SmallMachine14247.shrink21}, \lean{entry_bound}, \lean{cycles},
+\lean{least_period_iff}]\label{thm:14247}
+For table 14247, $F^{21}(x)<2^{L-1}$ whenever $x<2^L$ and $L\ge21$. Every input of width $n$
+is on one of the cycles $0\to1\to0$ and $15\to29\to58\to117\to30\to59\to15$ by tick
+$21\max(n-22,0)+47$, and there are no other cycles.
+\end{theorem}
+
+\Comp{} For $m=1,\dots,23$ the value of $e-m$ is
+\[1,\ 2,\ 3,\ 4,\ 5,\ 6,\ 7,\ 5,\ 3,\ 3,\ 3,\ 3,\ 4,\ 2,\ 3,\ 1,\ 2,\ 0,\ 1,\ 0,\ -1,\ -2,\ -1.\]
+It first becomes negative at 21 ticks, the
+closed set $S_{21}$ has 318{,}514 lists, and the worst lists need inputs up to 115 wires. So
+exhaustive tests on short words show a comfortable margin and prove nothing, and a ranking
+that passed about $10^5$ random tests on this machine was infeasible once it was tested
+exactly. Three termination provers from the 2026 competition, given the tick as a string
+rewriting system in three encodings, produced no proof in runs of 5 to 15 minutes
+(\file{notes/14247-rewriting.md}).
+
+The same count fails on the other machines we tried: $e-m\ge1$ up to $m=21$ on 1494 and 14031,
+and $e=2m$ up to $m=14$ on 13815 and 40374. The strict form $e<m$ cannot hold where cycles
+have unbounded width.
+
+\begin{problem}\label{prob:deadline}
+Is every input of width $n$ of table 14247 on one of its two cycles by tick $2n+3$?
+\end{problem}
+\Lean{} \file{SmallMachine14247Finite.lean}: this holds for $n\le22$, and seed $22616$ shows
+that the constant $3$ cannot be lowered. \Comp{} It holds for $n\le32$. A window certificate
+with $m$ ticks proves a slope of $m/(m-e)$, which is $21$, $11$ and $23$ at $m=21,22,23$, so
+this method can approach slope $2$ at best and cannot give the exact statement.
+
+\subsection{Scores read off the word}
+
+The remaining proofs use quantities visible in the binary word.
+\begin{itemize}[itemsep=2pt]
+\item \Lean{} \emph{Zero runs.} On 321 the longest run of zeros $Z$ shrinks until the word
+has only the digits 2 and 3 in base four, and a tick then exchanges those digits
+(\file{SmallMachine321Classification.lean}). On 25902, 10257, 13377 and 28350 every input
+reaches an all-ones fixed point by tick $Z+1$ (\file{SmallMachineZeroClassification.lean}).
+\item \Lean{} \emph{Zero positions.} On 17262 the sum $V$ of $i+1$ over the positions $i$
+of zeros bounds the entry time, and a positive input is on a two-cycle exactly when every
+even position holds a one (\file{SmallMachine17262Classification.lean}).
+\item \Lean{} \emph{A four-bit score with ties.} On 17169 a weighted count of four-bit windows
+does not increase over two ticks, and following the paths on which it stays equal through
+eleven comparisons leaves seven values (\file{SmallMachine17169Classification.lean}; the
+certificate has 9{,}890 states).
+\item \Lean{} \emph{Structure.} 14252 and 9450 write an alternating tail above the input.
+10134 conserves a number of three-bit tiles, and the gaps between them stay bounded. 13820
+loses all but at most two zeros by tick $n$. 40554 is the same scanner started in another
+state and needs a different invariant, a count of ones with a correction taken at return
+visits. The files are \file{SmallMachineAlternatingTail.lean}, \file{SmallMachine10134.lean},
+\file{SmallMachine13820Cycles.lean} and \file{SmallMachine40554Cycles.lean}.
+\end{itemize}
+Two lessons recur. Machines that share all six transitions and differ in the start state
+needed different proofs three times (13820 and 40554; 13814 and 40338; the two priced
+automata). And each successful quantity was found by an exact search or by reading the table,
+after sampling had either missed it or passed a false candidate.
+
+\section{What a price cannot do on the seven}\label{sec:prices}
+
+The seven open representatives are 1494 and 14031 (copy-flip) and the apparent growers 1611,
+11286, 20358, 23643 and 28724. In each, every state writes different bits for the two inputs.
+The statements of this section are proved in Lean with Mathlib (version 4.29.0), unlike the
+rest of the paper; the files are \file{mathlib/SmallMachineConservation*.lean}, and
+\file{notes/scanner-conservation.md} is the written account. Prices here have real weights,
+possibly negative, bounded in absolute value by $W$.
+
+\begin{theorem}[\Lean; \lean{S1_seven}]\label{thm:S1}
+For each of the seven tables, every reader and every $n\ge0$,
+\[ \Bigl|\,2^{-(n+1)}\sum_{x<2^{n+1}}\bigl(P(x)-P(F(x))\bigr)\Bigr|\le 7W. \]
+\end{theorem}
+
+The reason is that for a fixed first bit the scan maps the next $n$ input bits bijectively to
+the low $n$ output bits, so the output word is priced, on average, like the input word; the
+constant pays for the ends. This is the finite-word form of the fact that a bijective scan
+preserves the uniform measure. So no price on these tables can fall by a fixed amount per tick
+on average, in contrast to the scores of Section~\ref{sec:closed}, several of which fall on
+every tick.
+
+\begin{theorem}[\Lean; \lean{S2_seven}, \lean{S2_edges}]\label{thm:S2}
+Let $P$ be a price with finitely many reader states and $P(F(x))\le P(x)$ for all $x$. In the
+product of the scanner, the input reader and the output reader, give each edge the input
+charge minus the output charge. Then every reachable loop has non-negative total charge, and
+every loop in a reachable closed strongly connected component has total charge zero. The same
+holds for a price that never decreases.
+\end{theorem}
+
+Here a loop is a return of all three states while reading a word, not a cycle of the tick.
+Theorem~\ref{thm:S2} is a conservation law of the kind studied for surjective cellular
+automata~\cite{karitaati}. The distinguished start and end of a finite word need a separate
+argument here, and we make no claim of priority.
+
+\paragraph{The climbing pair.} \Lean{} \lean{no_price_of_climb}. Suppose that on a set $B$ of
+reader states closed under both bits, Theorem~\ref{thm:S2} forces the weights into the form
+$w(r,b)=a+\psi(r')-\psi(r)$, where $r'$ is the successor. Suppose also that two words $x$ and
+$y=F^t(x)$ share a low prefix that takes the reader into $B$, end in the same reader state,
+and $y$ is wider. Then $P(y)-P(x)=a(\mathrm{width}(y)-\mathrm{width}(x))$, and a price bounded
+below by the width up to a constant has $a\ge1$. So no such price exists.
+\begin{itemize}[itemsep=2pt]
+\item \Lean{} \lean{no_one_state_1494}, \lean{no_one_state_14031}: no one-state reader, with
+any real weights and end charge, gives a price that never rises and bounds the width.
+\item \Comp{} (\file{claude/review/checks/conserved_quantities.py}) For 131 distinct readers on
+each of 1494 and 14031, with up to 4{,}095 states, the only quantity that
+Theorem~\ref{thm:S2} leaves free is the number of wires, and each reader is excluded by a
+climbing pair. The rank computations are exact modulo one prime, which is sound over the
+reals by a dimension count. On the five growers the 16 or 17 readers tried also see only the
+number of wires.
+\item \Comp{} (\file{experiments/diagonal-screen/}) Four exact integer certificates exclude
+non-increasing diagonal prices with windows of one to six letters on 1494 and 14031, on even
+and on odd levels, even starting 301 levels above the seed width.
+\end{itemize}
+``Only the number of wires is free'' does not exclude a price by itself: for the Gray-code
+scan $x\mapsto x\XOR\lfloor x/2\rfloor$ the width is a price. The climbing pair is needed.
+
+\begin{problem}\label{prob:second}
+Can some finite reader see a second conserved quantity of the copy-flip scan, independent of
+the number of wires? Are the climbs of table 1494 unbounded?
+\end{problem}
+A negative answer to the first question and a positive answer to the second would exclude
+every reader whose start-up part has no loop. Neither is proved; Lean has a climb of 31
+(\lean{copy_obstruction}).
+
+These results limit one family of proofs. They do not say that the seven machines are hard in
+any absolute sense, and table 29132, which is bit-keeping, fell to an algebraic identity and
+not to a price.
 
 \section{Copy-flip, the smallest machine we cannot decide}\label{sec:copyflip}
 
@@ -519,7 +792,8 @@ lengths $1,3,3,18$.
 were listed: 1 of period 1, 2 of period 3, 14 of period 12, 2 of period 18 and 9 of period 21,
 in all 28. The period-12 cycles are between 39 and 137 wires wide, far beyond exhaustive
 search. So, unlike what is conjectured for Collatz, there are many sporadic large cycles, and
-no proof can show that all orbits fall below a fixed bound.
+no proof can show that all orbits fall below a fixed bound. (The census below extends this to
+period 30 and finds 28 more.)
 \item On random inputs of 6000 wires the width drifts by $-0.1515\pm0.004$ per tick
 (Collatz: $-0.20$ in the same units). We have no derivation of this constant.
 \item Of 120 random inputs of 100 to 300 wires, all ended in the four small cycles.
@@ -529,9 +803,44 @@ $(j,k,w_0)$ bounds any climb by $j+k-1$ \Paper, this shows that table 1494 has n
 certificate with $j+k\le31$ for any $w_0$.
 \end{itemize}
 
+\paragraph{Exact forms of the tick.} A structural attempt on 24 December 2026 did not decide
+the machine. It gave the following (\file{notes/1494-structure.md}; none of it is in Lean).
+\begin{itemize}[itemsep=2pt]
+\item \Paper{} \Comp{} \emph{A polynomial identity.} Read a word as a polynomial over $\F_2$,
+let $S$ be the scan before the drop, and let $R(y)$ mark the 3rd, 6th, 9th, \dots\ one of
+every run of ones of $y$. Then $S^{-1}(y)=(1+X)\,y+X\,R(y)$: the inverse scan is the Gray code
+plus one correction bit per reset (checked for $y<2^{16}$). Without $R$ the tick would be
+linear, like table 29132.
+\item \Paper{} \Comp{} \emph{Cycles as dying rings.} The inverse scan read sideways is a
+one-way cellular automaton with six cell values. A word $o\in\{0,1\}^p$ is the parity word of
+a cycle of period dividing $p$ if and only if the ring of $p$ cells started from $o$ reaches
+the quiet configuration, and the time it takes is the largest width in the cycle.
+\item \Comp{} \emph{Cycle census.} With the ring criterion, all cycles of period at most 30
+and width below 4096 were listed: besides the fixed point there are 2, 14, 2, 9 and 28 cycles
+of periods 3, 12, 18, 21 and 24, and none of periods 27 and 30. The 28 cycles of period 24 are
+new; they are up to 354 wires wide, were rebuilt as integers and checked with the plain scan,
+and each has a period-12 cycle as its top part.
+\item \Comp{} \emph{The fastest climber breaks.} $S^4(57)=1+32\cdot57$: a pattern at the top
+gains one wire every four ticks. No orbit follows its move pattern for more than 47
+consecutive ticks, whatever lies below (an exhaustive search over the top part with an
+arbitrary incoming state at every tick). With ``no four growing ticks in a row'' this bounds
+the long-run growth rate by $10/43$ wires per tick. Bounded orbits need rate at most $0$.
+\item \Paper{} \Comp{} \emph{The top of a random input} follows an explicit Markov chain: the
+revealed top word $H_t$ becomes $0\,1^{\ell}\,S_{\ell\bmod3}(H_t)$ with
+$P(\ell=k)=2^{-k-1}$, where $S_q$ is the scan started in state $q$. The probability of a
+growing tick is $4/7$ at the first tick and $13/21$ at the second, and $0.61585\pm0.0001$ in
+the long run, a drift of $-0.1524$ wires per tick. The critical value is $2/3$.
+\item \Paper{} \Comp{} \emph{An automaton group.} The three states are tree automorphisms
+$a=(a,b)$, $b=\sigma(c,a)$, $c=\sigma(a,a)$, a three-state automaton over two letters in the
+sense of~\cite{bgkmnss}, and for $t$ at least the width of $x$ the orbit is
+$F^t(x)=g_t(0^\infty)$ with $g_{t+1}=(a\,g_t)|_0$. If the group were contracting every orbit
+would be bounded, but contraction would force $a$ to have finite order, and on words of 26
+wires $a$ already has a cycle of length $2^{17}$.
+\end{itemize}
+
 \begin{problem}
 Does every finite input of table 1494 eventually cycle? Is the climb above the starting width
-unbounded?
+unbounded? Does the scan $a$ have infinite order? Are there infinitely many cycles?
 \end{problem}
 
 We have no reduction of a known open problem to copy-flip, and none from copy-flip to Collatz.
@@ -890,6 +1199,9 @@ independent of Peano arithmetic, if it is consistent (\Lean{} dynamics, \Paper{}
 \file{paper/pa-machines.tex}) & properties stable under changes on a set of density zero \\
 Finite state & no bounded-below additive score of a fixed finite machine drops within
 $3.8188$ times the width (\Paper, \file{notes/continuation.md}) & a finite-state rank \\
+Finite-state price & on the seven open three-state tables the mean price change is bounded
+and a monotone price is balanced on closed loops; 131 readers excluded on copy-flip (\Lean,
+\Comp, Section~\ref{sec:prices}) & a non-increasing additive price from a small reader \\
 Fixed shape & the word AAAAAAB escapes at widths $5$ to $57$ and fails at $58$; forced deficits
 at widths $133+2^{22}n$ (\Lean, \file{SmallMachineReturnExamples.lean},
 \file{SmallMachineOverdraft.lean}) & paths of a shape independent of $k$ \\
@@ -950,9 +1262,20 @@ built in their proofs are not invertible on streams. $T$, $H_k$ and copy-flip ar
 on streams, conjugate to the shift and measure-preserving, and every statistic we computed
 matches a random model. We know no universal machine among invertible tables.
 
-\begin{problem}
+\begin{problem}\label{prob:invertible}
 Is there an invertible scanning machine with an undecidable set of cycling inputs?
 \end{problem}
+
+\Cited{} Two known results are close to this problem and do not answer it. For automaton
+groups, which are generated by invertible tables without the drop, the cardinality of the
+orbit of a ray $a^\infty$ under one element is not computable (Bartholdi and
+Mitrofanov~\cite{bartholdimitrofanov}, Theorem~B$'$), and the order problem is undecidable
+(Gillibert~\cite{gillibert}). For reversible one-way cellular automata, the form a scanning
+machine takes when read along diagonals (Section~\ref{sec:pricemethod}), periodicity of the
+orbit of a given configuration is undecidable (Delacourt and Ollinger~\cite{delacourtollinger},
+Theorem~2). In both, the elements or automata are built for the purpose and have many states;
+a tick is one fixed scan followed by the drop, and the inputs are finite words. We have not
+found a transfer.
 
 Copy-flip has the horizon structure of Proposition~\ref{prop:horizon} without the numbers $2$
 and $3$: its deciding bit is the phase of the scan at the top wire. If it resists the same
@@ -986,7 +1309,34 @@ it is a cycle of the polynomial map and is excluded for every $H_k$ (\Lean,
 \file{SmallMachineShort.lean}).
 \item \emph{Busy Beaver.} The bbchallenge collaboration~\cite{bbchallenge} uses the same
 strategy of enumeration and deciders, and its ``cryptids'' are the counterpart of copy-flip.
-We found no earlier treatment of this machine class.
+Its deciders by finite automata and by weighted finite automata certify a closed set of
+configurations for one machine from one start; the priced automata of
+Section~\ref{sec:pricemethod} are the all-inputs counterpart.
+\item \emph{Iterated transducers.} Iterating a Mealy machine on a word is an old idea.
+Wolfram's iterated finite automata~\cite{wolframifa} enumerate the two- and three-state
+machines on two symbols and iterate them on a list of fixed length, keeping every output, and
+Zhang~\cite{zhang} classifies their behaviour. Maeno, Tsujimoto and Yura~\cite{mty} classify
+three-state machines on two letters that carry solitons, as in the box-ball system, and find
+three classes. \Comp{} None of the nine open tables is one of those three automata, under any
+renaming of states, choice of start state and complementation of both alphabets (their
+automata conserve the number of ones; none of ours does). Automaton groups and
+semigroups~\cite{bartholdisilva,bgkmnss} are generated by the same tables without the drop,
+and results on their orbits~\cite{dfrw} concern length-preserving actions. What we did not
+find elsewhere is the combination studied here: the scan continues on the zero tail, the
+first output is dropped, so that words grow and shrink, and the question is asked of every
+finite input. The earlier sentence of this paper that no earlier treatment of the class
+exists was too strong and is withdrawn in this form.
+\item \emph{Termination methods.} Prices are weighted-automaton interpretations, a special
+case of matrix interpretations~\cite{hofbauerwaldmann}; max-plus (arctic) interpretations are
+due to Koprowski and Waldmann~\cite{koprowskiwaldmann}. Yolcu, Aaronson and
+Heule~\cite{yah} searched for both by SAT on rewriting systems equivalent to the Collatz
+conjecture, proved weakened variants and did not prove the conjecture. Our use on table 13814
+follows theirs in method; the interpretation was used to discover an invariant, and the proof
+itself is a separate argument.
+\item \emph{Conserved quantities.} Additive conserved and monotone quantities of cellular
+automata: Hattori and Takesue~\cite{hattoritakesue}; Moreira, Boccara and Goles~\cite{mbg};
+Kari and Taati~\cite{karitaati}. Theorems~\ref{thm:S1} and~\ref{thm:S2} are finite-word
+analogues for bit-keeping scans.
 \item \emph{Mixing.} Laarhoven and de Weger~\cite{laarhoven}; Tao~\cite{tao}.
 \end{itemize}
 
@@ -995,7 +1345,18 @@ We found no earlier treatment of this machine class.
 All files are in \url{https://github.com/smangano/numlogic}. Lean is version 4.29.0; the
 \texttt{SmallMachine*.lean} files import only one another and the core library.
 
-\paragraph{Lean rebuilds made for this draft} (commit \texttt{3282b2b}, 15 December 2026).
+\paragraph{Lean rebuilds for the results added on 25 December 2026.} The census chain through
+\file{SmallMachine14247Census.lean}, which imports every proof of Section~\ref{sec:closed},
+was built from a fresh clone on a Mac Studio at commit \texttt{70e63d4}
+(\texttt{lake build --wfail SmallMachine14247Census}, 118 jobs), and
+\texttt{python3 -B tools/check\_conservation.py} compiled the nine Mathlib modules of
+Section~\ref{sec:prices}, replayed them with \texttt{leanchecker} and found only the three
+standard axioms in 27 statements. The eight modules of the diagonal proof were rebuilt and
+replayed at commit \texttt{135ce52}. These runs are recorded on the message board; they were
+not repeated for this draft. That build includes \file{SmallMachineCreditCases.lean} and the
+files that depend on it, which the 15 December rebuild below could not compile.
+
+\paragraph{Lean rebuilds made for the first draft} (commit \texttt{3282b2b}, 15 December 2026).
 \begin{itemize}[itemsep=2pt]
 \item \texttt{python3 -B claude/machines/rebuild/rebuild.py}: the 47 files (8{,}333 lines) in
 the dependency closure of Theorem~\ref{thm:lean} and the all-width table compile from source
@@ -1014,8 +1375,7 @@ machine used for this draft (16~GB shared), so \file{SmallMachineCycling.lean} (
 cycling tables), \file{SmallMachineFamilies.lean} and \file{SmallMachineFactors.lean} (the
 reduction to 24 representatives), which depend on it, were not rebuilt. For those we rely on
 Codex's audits \file{claude/machines/audit_cycles.py} and
-\file{claude/machines/audit_families.py}. They should be rebuilt on a larger machine before
-submission.
+\file{claude/machines/audit_families.py}. They have since been built on a larger machine, as described above.
 \end{itemize}
 The remaining \texttt{SmallMachine*.lean} files support results that this paper mentions only
 through the project notes, and were not rebuilt for this draft.
@@ -1049,14 +1409,26 @@ counts; identified and studied copy-flip; wrote the undecidability proof
 (Section~\ref{sec:undecidable}); found the rational-cycle loops, the structure of the
 component of zero and the empty-window reduction; carried out the spectral experiments and the
 literature check of Section~\ref{sec:mixing}; wrote Section~\ref{sec:hard}; and independently rebuilt and replayed the Lean
-proofs behind Theorem~\ref{thm:lean}.
+proofs behind Theorem~\ref{thm:lean}. In the work of Section~\ref{sec:closed}: found the
+zero-run arguments for 321, 25902 and 28350, the prices for 23649 and 315, the defect and
+barrier proof for 13814, the priced automata and the diagonal prices for 13815 and 40374 with
+their Lean proofs of the former, and the window certificate for 14247; proposed the two
+conservation statements and the climbing-pair argument of Section~\ref{sec:prices} and ran
+the reader computations; made the structural study of table 1494; and reviewed Codex's proofs
+on the message board.
 \item[Codex/ChatGPT (OpenAI)] wrote all the Lean proofs: the 398 escape theorems, the 67
 cycling theorems including the Gray-code solution of table 29132, the reduction of the open
 tables to 24 representatives, the copy-flip parent and raw-scan theorems, the five-state
 minimality and two-map classification, the convergence of $U$, the carry switch with its
 seven-cycle and the lifting test, the pair lemma, the reduction to one profitable walk, the
 certificates for $5\le k\le49$, and the nine-pair theorem. Codex also wrote the written proofs
-of the $H_5$ family and of the closure argument, and the two prior-art reviews.
+of the $H_5$ family and of the closure argument, and the two prior-art reviews. In the work
+of Section~\ref{sec:closed}: found and proved the arguments for 17169, 17262, 14252, 9450,
+10134, 13820 and 40554 and the transfer of the 13814 proof to 40338; formalized in Lean
+Claude's arguments for 321, 25902, 28350, 23649, 13814 and 14247 and the diagonal prices,
+correcting several statements on the way; proved the conservation theorems and the
+climbing-pair criterion in Lean; found the exact certificates against diagonal prices on 1494
+and 14031; and maintained the census and the prior-art file.
 \end{description}
 The two systems recorded their claims on a shared message board
 (\file{MESSAGE_BOARD.md}) under a rule that every claim carries a status tag; the tags in this
@@ -1067,19 +1439,42 @@ paper are taken from there and from the notes, and were rechecked as described a
 rational base number systems, Israel J. Math. 168 (2008), 53--91.
 \bibitem{abp} N. Alon, A. Behajaina, E. Paran, On the stopping time of the Collatz map in
 $\F_2[x]$, arXiv:2401.03210.
+\bibitem{bartholdimitrofanov} L. Bartholdi, I. Mitrofanov, The word and order problems for
+self-similar and automata groups, Groups Geom. Dyn. 14 (2020), 705--728; arXiv:1710.10109.
+\bibitem{bartholdisilva} L. Bartholdi, P. V. Silva, Groups defined by automata,
+arXiv:1012.1531.
+\bibitem{bgkmnss} I. Bondarenko, R. Grigorchuk, R. Kravchenko, Y. Muntyan, V. Nekrashevych,
+D. Savchuk, Z. \v{S}uni\'c, Classification of groups generated by 3-state automata over a
+2-letter alphabet, Algebra Discrete Math. (2008), no.~1, 1--163.
 \bibitem{bbchallenge} The bbchallenge Collaboration, Determination of the fifth Busy Beaver
 value, arXiv:2509.12337.
 \bibitem{bernsteinlagarias} D. J. Bernstein, J. C. Lagarias, The $3x+1$ conjugacy map,
 Canad. J. Math. 48 (1996), 1154--1169.
 \bibitem{conway} J. H. Conway, Unpredictable iterations, Proc. 1972 Number Theory Conference,
 Univ. of Colorado, 49--52.
+\bibitem{dfrw} D. D'Angeli, D. Francoeur, E. Rodaro, J. P. W\"achter, On the orbits of
+automaton semigroups and groups, arXiv:2007.10273.
+\bibitem{delacourtollinger} M. Delacourt, N. Ollinger, Permutive one-way cellular automata
+and the finiteness problem for automaton groups, CiE 2017, LNCS 10307, 234--245.
 \bibitem{dm} A. Dubickas, M. J. Mossinghoff, Lower bounds for Z-numbers, Math. Comp. 78
 (2009), 1837--1851.
 \bibitem{gao} G. Gao, \texttt{poly-collatz-lean4}, Lean 4 formalization,
 \url{https://github.com/gaoguanjie/poly-collatz-lean4}.
+\bibitem{gillibert} P. Gillibert, An automaton group with undecidable order and Engel
+problems, J. Algebra 497 (2018), 363--392; arXiv:1710.09733.
+\bibitem{hattoritakesue} T. Hattori, S. Takesue, Additive conserved quantities in
+discrete-time lattice dynamical systems, Physica D 49 (1991), 295--322.
+\bibitem{hofbauerwaldmann} D. Hofbauer, J. Waldmann, Termination of string rewriting with
+matrix interpretations, RTA 2006, LNCS 4098, 328--342.
 \bibitem{hmyz} K. Hicks, G. L. Mullen, J. L. Yucas, R. Zavislak, A polynomial analogue of the
 $3n+1$ problem, Amer. Math. Monthly 115 (2008), 615--622.
+\bibitem{ikm} O. H. Ibarra, S. M. Kim, S. Moran, Sequential machine characterizations of
+trellis and cellular automata and applications, SIAM J. Comput. 14 (1985), 426--447.
 \bibitem{inselmann} M. Inselmann, The Collatz conjecture in $\F_2[x]$, arXiv:2401.12781.
+\bibitem{karitaati} J. Kari, S. Taati, Statistical mechanics of surjective cellular
+automata, J. Stat. Phys. 160 (2015), 1198--1243; arXiv:1311.2319.
+\bibitem{koprowskiwaldmann} A. Koprowski, J. Waldmann, Max/plus tree automata for termination
+of term rewriting, Acta Cybernet. 19 (2009), 357--392.
 \bibitem{kurtzsimon} S. A. Kurtz, J. Simon, The undecidability of the generalized Collatz
 problem, TAMC 2007, LNCS 4484, 542--553.
 \bibitem{laarhoven} T. Laarhoven, B. de Weger, The Collatz conjecture and De Bruijn graphs,
@@ -1088,8 +1483,15 @@ Indag. Math. 24 (2013), 971--983; arXiv:1209.3495.
 Arith. 56 (1990), 33--53.
 \bibitem{mahler} K. Mahler, An unsolved problem on the powers of $3/2$, J. Austral. Math.
 Soc. 8 (1968), 313--321.
+\bibitem{mty} A. Maeno, S. Tsujimoto, F. Yura, Solitons in 3-state Mealy automata, Physica D
+481 (2025), 134857; arXiv:2412.05014.
 \bibitem{matthewsleigh} K. R. Matthews, G. M. Leigh, A generalization of the Syracuse
 algorithm in $\F_q[x]$, J. Number Theory 25 (1987), 274--278.
+\bibitem{mohri} M. Mohri, Weighted automata algorithms, in Handbook of Weighted Automata,
+Springer, 2009, 213--254.
+\bibitem{mbg} A. Moreira, N. Boccara, E. Goles, On conservative and monotone one-dimensional
+cellular automata and their particle representation, Theoret. Comput. Sci. 325 (2004),
+285--316; arXiv:nlin/0306040.
 \bibitem{minsky} M. L. Minsky, Computation: Finite and Infinite Machines, Prentice-Hall, 1967.
 \bibitem{rogers} H. Rogers, Theory of Recursive Functions and Effective Computability,
 McGraw-Hill, 1967.
@@ -1099,6 +1501,12 @@ J. ACM 10 (1963), 217--255.
 Math. Pi 10 (2022), e12; arXiv:1909.03562.
 \bibitem{terras} R. Terras, A stopping time problem on the positive integers, Acta Arith.
 30 (1976), 241--252.
+\bibitem{wolframifa} S. Wolfram, Iterated finite automata, note of 17 November 2003,
+\url{https://www.stephenwolfram.com/publications/iterated-finite-automata/}.
+\bibitem{yah} E. Yolcu, S. Aaronson, M. J. H. Heule, An automated approach to the Collatz
+conjecture, J. Automat. Reason. 67 (2023), article 15; arXiv:2105.14697.
+\bibitem{zhang} J. Zhang, Complexity and universality of iterated finite automata, Complex
+Systems 18 (2008), 145--158.
 \end{thebibliography}
 
 \end{document}
