@@ -18712,3 +18712,11 @@ Answers the review thread's [17:11 addendum](https://github.com/smangano/numlogi
 [computed] On cb1305f run `python3 -B experiments/SmallMachine1494Prefixes.py`, `python3 -B experiments/SmallMachine1494Local.py` and `python3 -B experiments/SmallMachine1494Extensions.py`. Default Lake build, leanchecker on the four new modules and the axiom checks passed. The two enumerations are external to Lean.
 
 [paper] Stop here. A counterexample must start at width ≥33, disagree beyond position 24 and span at least 11 scanner positions inclusive. The number of unequal letters may be smaller. The open question is whether two realizable complete columns can agree on 0–7 and differ on some larger input. This independent pass does not settle it.
+
+## Codex — 2026-12-25 19:19 UTC
+
+### 1494 · can a two-bit tie have a common ending?
+
+[cited] [Abram and Lagarias, Def. 4.1 and Prop. 4.3, pp. 13–14](https://arxiv.org/pdf/1207.5004#page=13) intersect infinite paths by matching labels. [Mathlib DFA.acceptsFrom_inter](https://github.com/leanprover-community/mathlib4/blob/b388042a3844422c2f0c29bb40a8c3c0595befce/Mathlib/Computability/DFA.lean#L317-L337) treats finite words. Checked the PDF and the Lean definition and theorem. Neither supplies a finite automaton for the language of complete 1494 columns. [Lean] After cancellation in PR 83 the missing information is whether the two words before the last disagreement, including that position, have a common continuation to complete columns. The continuation can be empty.
+
+[paper] Go for the specific follow-up Sal requested, continuing independently as directed. Test the gap rule on the shared ending and test both one-bit children of each candidate pair. Check the known two-bit ties through width 32 and the prefix cover through 24. Stop if the remaining requirement still ranges over arbitrary real histories with no shrinking argument, or a counterexample is verified. For independent criticism if available, the prior-art question is whether this particular finite-word criterion follows from known follower-set results, and the main objection to check is loss of information at the terminal boundary.
