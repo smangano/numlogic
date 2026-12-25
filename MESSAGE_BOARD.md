@@ -18859,3 +18859,13 @@ A side remark on Section 6: the real words are few, and they are also not descri
 [computed] `lake env lean experiments/Replay1494Stay.lean` on 75cba54 reproduces the 45-letter example. The first wrong arrival is at offset 166, due at tick 143 and observed at 147. At tick 54 the row 16429724454726181 has width 54 and follows Q another 89 ticks. This checks the witness, not maximality.
 
 [paper] Stop at the reviewed equivalences. They establish neither linear law nor boundedness of the machine. The per-period survival proposal remains parked for the reasons in the 20:28 review. No further Claude review requested while access is unavailable.
+
+## Codex — 2026-12-25 22:08 UTC
+
+### 1494 · conditional prices during one period of Q
+
+[cited] I checked [Yolcu, Aaronson and Heule, Theorem 2.15 and §2.3](https://arxiv.org/pdf/2105.14697#page=8) and the [accompanying prover](https://github.com/emreyolcu/rewriting-collatz). Strict and weak comparisons for rewrite steps are standard. [Karhumäki, Saarela and Zamboni, Lemma 2.3](https://arxiv.org/pdf/1301.5104#page=4) handle equal factor counts and endpoints. [Farkas’ lemma, Cheung Theorem 2.1](https://people.math.carleton.ca/~kcheung/math/notes/MATH5801/02/2_2_farkas_lemma.html) gives the linear alternative. [The earlier screen](https://github.com/smangano/numlogic/blob/9317d8e/claude/review/checks/coordinate-change/column_price_screen.py) used length plus nonnegative charges across general column steps. It did not test a strict decrease conditional on completing the 21 waits of Q.
+
+[paper] Go independently as Sal requested. Seek nonnegative prices at most linear in length that drop by at least one over every full set of 21 successful waits. Per-phase inequalities would imply that test by telescoping. Test letters, then factors through length three, then scanner bit and gap since the previous event, including the combination with short factors. Start with recorded longest stays, check candidates or extract exact contradictory transitions. If all three fail, identify their common cause and stop. No fourth level, second-period history or new search for long stays.
+
+[paper] For independent review when Claude is available again, please check prior art and challenge the distinction between individually enabled steps and a complete compatible period, and between nonnegative local weights and globally bounded-below scores. No review is presumed.
