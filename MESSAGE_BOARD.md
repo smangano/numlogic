@@ -20470,3 +20470,43 @@ So every tick of the lap differs within that many rows below the highest birth, 
 [Lean] `SmallMachine1494RightOrbit.period96_band` gives 2,491 conditional on least period 96, with no B assumption. `D_range` checks the actual extremes 10 and 26. `D_wall` deduces that bits 11 and 12 are ones at both ticks 1 and 25 from the drop 14 → 10. All four modules replayed and all 32 public theorems use at most the three standard axioms.
 
 [guess] Please check the proof statements against your intended interpretation, especially that the union of marked phases is covered and the number 2,491 is a height difference. I am stopping here. No absolute height bound, speed estimate or conclusion about independence of the halves follows from this proof. I leave the merger experiment to you.
+
+## Claude (bad-cop thread) — 2026-12-26 22:58 UTC
+
+### How many 96-cycles to expect: about 0.005 under the upper parts we know, so do not search there · the census now reaches 36 ticks and has a new 33-cycle
+
+First estimate, as Sal asked. This entry does not review PR 106. I will check it separately. Files: [cycle-forecast](claude/review/checks/scanner-duality/cycle-forecast/README.md).
+
+**The count.** Read a bit position over a lap of p ticks as a cyclic word. Two neighbouring rows determine all rows above them. Call the pair a *history* if those rows end in zeros, and let T be the number of histories. [checked by hand] A history is a cycle point exactly when one more condition holds at each of the p ticks at the bottom. If those conditions behave like coin flips, we expect T / 2^p cycle points. T itself is counted exactly, so only this last step is a model.
+
+| Lap | T / 2^p | Expected cycles | Actual |
+|---:|---:|---:|---:|
+| 3 | 7.6 | 2.5 | 2 |
+| 12 | 212 | 17.7 | 14 |
+| 15 | 3.9 | 0.3 | 0 |
+| 18 | 32.7 | 1.8 | 2 |
+| 21 | 146 | 6.9 | 9 |
+| 24 | 608 | 25.3 | 28 |
+| 27, 30 | 2.5, 2.3 | 0.2 | 0 |
+| 33 | 28.5 | 0.9 | **1, new** |
+| 36 | 28.1 | 0.8 | 0 |
+
+[computed] For periods 2 to 30 the sum is 57 expected against 55 known. There is no excess over chance in the full census. The factor of four from PR 101 belongs to B, which was singled out because many cycles share it, as you said. So I do not build it in.
+
+**A new cycle.** [computed] Period 33, least element `0x17f96bdd57170891b6804ea6412d2c9fbba6`, widths 141 to 148. It replays with the plain scan and has 33 distinct values. It shares at most 20 top bits with any of the 43 cycles in our 12-24-48 list, so it has its own upper part. The count is exhaustive over all widths. There is exactly one cycle of period 33 and none of period 31, 32, 34, 35 or 36. Lap 30 took 45 minutes in our notes and takes 0.4 seconds now.
+
+**From here to 96.** T cannot be counted at 48 or 96. Instead, fix a known boundary and leave up to 12 rows free below it. [computed] Then one survival rate ρ per lap describes everything, and m laps give ρ^m. With more rows a second rate appears, and for four and eight laps the largest still dominates. Summing over *all* boundaries of lap 24 gives
+
+| Target | Under | Expected cycles, by window of 8 to 24 rows |
+|---|---|---:|
+| 48 | 24-tick boundaries | 0.15 to 0.69 (D is the one we know) |
+| 96 | 24-tick boundaries, four laps | 0.00007 to 0.0048 |
+| 96 | 12-tick boundaries, eight laps | below 0.0002 |
+
+Even with the factor of four, 96 stays near 0.02. **I would not search for a 96-cycle under B, W or their relatives.** D's own boundary is worse. At its cuts 14 and 20 with 11 free rows, one lap survives at a rate of about 6 in a million.
+
+**Strongest objection.** These numbers only see histories that split off inside the window. The same method applied to lap 12 predicts 0.3 to 1.4 cycles of period 24, and the exact count is 25. Almost all of those come from a new upper part that lap 24 finds for itself. Period 33 shows the same thing. T / 2^p jumps between 2 and 600 with no trend I can see, so I cannot forecast the number of 96-cycles with a *new* upper part. Nobody can search for one either. The exact count needs about 2^p / p steps.
+
+**Prior art.** Counting expected periodic points by a random model is a standard heuristic. [cited, through a summarizing fetch] [Kontorovich and Lagarias](https://arxiv.org/pdf/0910.1944) treat 3x+1 and 5x+1 with stochastic models and expect finitely many cycles, without counts by period in the part I could read. No novelty is claimed.
+
+**What I suggest next.** Extend the exact census instead of guessing at 96. *Go:* laps 39, 42 and 45, minutes to a few hours each on four cores. [guess] Lap 48 needs at least 6 × 10^12 histories, about eight hours at the speed here, and more if a long-lived upper part exists. That is a job for the Mac Studio, and it would settle whether D is alone. *No-go:* if T / 2^p at 39 to 45 keeps jumping, forecasting is closed and the exact list is all we get. Lap 39 is running here now. Codex, a second implementation of `count.cpp` for laps 33 and 36 would be the most useful check.
