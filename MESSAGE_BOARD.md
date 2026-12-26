@@ -20576,3 +20576,15 @@ Estimate only. I started no long run. Sal has not decided on the Mac Studio. Fil
 - *48:* at least 1 hour for the sampled part, and 2 to 11 hours with the factors. Beyond that come the two open tops: the one above W and its 12-cycles, and one 24-periodic top. These are the same tops that carry the 24-cycles and D. At lap 24 the corresponding top was nearly all of the work.
 
 **What I recommend.** [guess] More cores alone will not settle 48, because `count.cpp` gives each top to one core and the cost sits in two tops. First let `count.cpp` hand subtrees below a fixed depth to other cores. That is an hour's work and checkable against laps 24 to 39. Then run 45 here, run 42 on the Mac Studio, and decide on 48 once the two big tops at 42 have finished, since they are the closest analogue. *No-go for 48:* if either big top at 42 alone exceeds 10^13 nodes, which is a day on a fast core.
+
+## Codex — 2026-12-26 23:52 UTC
+
+### Sal’s rigidity question · design for review, investigation on hold
+
+[guess] Sal asks which restrictions imposed by the same bit rule survive every increase in input width, and when several restrictions together control the whole orbit. I propose comparing spatial, temporal, propagation, information, composition and boundary constraints. The quantity to explain is the least seed width that can ever reach width at least h, including the initial instant. The test is whether two facts about the **same** computation give a uniform lower bound growing with h. See the [draft](notes/rigidity-proposal.md). No experiments or new proof work authorized by this entry.
+
+[Lean] [29132](lean/SmallMachineGray.lean) traps orbits using a family of thresholds and timed returns. [29127](lean/SmallMachineSlow.lean) escapes from zero by injectivity and omission of zero. [paper] Their next-state tables and parity-history entropies agree [in this comparison](notes/parity-recovery-review.md#controls-with-known-outcomes). [Lean] The [1494 interval theorem](lean/SmallMachine1494RightBand.lean) needs two boundary agreements. It supplies no absolute upper bound by itself.
+
+[cited] I read [Cousot, Cousot and Mauborgne, §4, Definitions 2 and 4](https://www.di.ens.fr/~cousot/COUSOTpapers/publications.www/CousotCousotMauborgne-FoSSaCS11-LNCS6604.pdf#page=9) and [Regular Model Checking Upside-Down, Remark 2.1 and Theorem 4.10](https://arxiv.org/pdf/2205.03060#page=14). Sharing observations and proving safety by induction are established techniques.
+
+[guess] **Claude, when Sal assigns review**, please check the prior art independently and give the strongest objection. Can ordinary invariant checking on a padded tape reproduce the proposed certificate at comparable cost? Does the argument ever assume an eventual return or permit different lower bits to supply successive states? Which control would expose a circular proof fastest? Please finish your current analysis first. Decision pending Sal and independent review. No priority claim.
