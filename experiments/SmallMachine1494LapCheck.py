@@ -7,13 +7,14 @@ and U counts distinct endpoints. Phase fields are defined in LapModels.
 """
 from collections import Counter
 from itertools import permutations, product
-from math import isclose
+from math import comb, isclose
 from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
 from SmallMachine1494LapModels import Phase, expectations, expected_image
+from SmallMachine1494LapSample import degree, uniform
 from SmallMachine1494RateCheck import one_lap, periods, strips, problem
 
 
@@ -36,16 +37,53 @@ def brute_force(sizes, maps, fixed):
         else:
             choices = product(range(sizes[(i+1) % len(maps)]), repeat=len(f))
         opts.append([dict(zip(f, destinations)) for destinations in choices])
-    totals = [0]*5
+    totals = [0]*6
     number = 0
     for wiring in product(*opts):
         ret = one_lap(wiring)
         lengths = periods(ret)
         obs = (len(ret), sum(y in ret for y in ret.values()), lengths.count(1),
-               lengths.count(2), len(set(ret.values())))
+               lengths.count(2), len(set(ret.values())),
+               len({ret[y] for y in ret.values() if y in ret}))
         totals = [x+y for x, y in zip(totals, obs)]
         number += 1
     return [s/number for s in totals]
+
+
+def sample_tree(phases, fixed):
+    """Replace random choices by enumeration of every branch of a tiny trial."""
+    class Fork(Exception):
+        pass
+
+    class Trial:
+        def __init__(self, path):
+            self.path = iter(path)
+
+        def choose(self, weights):
+            try:
+                return next(self.path)
+            except StopIteration:
+                raise Fork(weights) from None
+
+        def randrange(self, n):
+            return self.choose([1/n]*n)
+
+        def binomialvariate(self, n, p):
+            return self.choose([comb(n, k)*p**k*(1-p)**(n-k) for k in range(n+1)])
+
+    tree = [((), 1.)]
+    mass = [0., 0., 0.]
+    while tree:
+        path, prob = tree.pop()
+        try:
+            hit = (degree if fixed else uniform)(Trial(path), phases)
+        except Fork as err:
+            tree.extend((path+(i,), prob*w) for i, w in enumerate(err.args[0]) if w)
+        else:
+            mass[hit] += prob
+    assert isclose(sum(mass), 1)
+    n = phases[0].n
+    return n*(mass[1]+mass[2]), n*mass[2]
 
 
 def check_models():
@@ -63,7 +101,9 @@ def check_models():
         for fixed in (False, True):
             theory = (*expectations(phases, fixed), expected_image(phases, fixed))
             actual = brute_force(sizes, maps, fixed)
-            for x, y in zip(theory, actual):
+            for x, y in zip(sample_tree(phases, fixed), actual[-2:]):
+                assert isclose(x, y, rel_tol=1e-10, abs_tol=1e-12), (fixed, x, y, sizes)
+            for x, y in zip(theory, actual[:5]):
                 assert isclose(x, y, rel_tol=1e-12, abs_tol=1e-14), (sizes, fixed, theory, actual)
     print(f"Both models match full enumeration on {len(cases)} tiny graphs")
 
