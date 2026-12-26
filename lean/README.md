@@ -390,6 +390,7 @@ the encoding on 1,024 inputs.
 | [SmallMachine14247Contraction.lean](SmallMachine14247Contraction.lean) | Checks a one-bit loss in 21 ticks and a two-bit loss in 22 ticks. Witnesses rule out shorter intervals. |
 | [SmallMachine14247Termination.lean](SmallMachine14247Termination.lean) | Proves entry by tick $2n+3+18\lfloor\max(n-23,0)/2\rfloor$ and classifies all periodic words and their least periods. [Proof and replay](../notes/14247-termination.md). |
 | [SmallMachineConservationAverage.lean](../mathlib/SmallMachineConservationAverage.lean) | Proves the uniform averaging identities and the padding bound for binary frames. |
+| [SmallMachine1494LateColumns.lean](SmallMachine1494LateColumns.lean) | For every fixed delay after consuming the input, normalized column lengths tend to infinity along the seeds $2^n$. Supports the [cycle obstruction](../notes/1494-cycle-prices.md). |
 | [SmallMachine1494Psi.lean](SmallMachine1494Psi.lean) | Proves Claude’s [word reformulation](../notes/1494-word-stays.md) for 1494, including bounded word length exactly when the represented row eventually repeats. |
 | [SmallMachine1494Top.lean](SmallMachine1494Top.lean) | Proves that a nonzero row gains one bit or loses two in one tick. |
 | [SmallMachine1494Prefix.lean](SmallMachine1494Prefix.lean) | Reads each earlier row above a fixed column from the corresponding prefix of scanner states. |
@@ -499,7 +500,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachine40374Price SmallMachine13815Price SmallMachinePairCensus \
     SmallMachineDiagonal SmallMachineDiagonalOrbit SmallMachineDiagonalBound SmallMachineDiagonalCheck \
     SmallMachineDiagonalSound SmallMachineDiagonal40374 SmallMachineDiagonal13815 SmallMachineDiagonalPrice \
-    SmallMachineParents SmallMachineCopyRaw SmallMachineToy SmallMachineToyMinimal \
+    SmallMachineParents SmallMachineCopyRaw SmallMachine1494LateColumns SmallMachineToy SmallMachineToyMinimal \
     SmallMachineExtension1494Cut SmallMachineExtension1494Factors SmallMachineExtension1494Powers SmallMachineExtension1494Windows \
     SmallMachineExtension1494Before SmallMachineExtension1494Forbidden SmallMachineExtension1494Mixed \
     SmallMachineExtension1494Spacing SmallMachineExtension1494Endings SmallMachineExtension1494GapExample \
