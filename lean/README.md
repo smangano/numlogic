@@ -409,6 +409,10 @@ the encoding on 1,024 inputs.
 | [SmallMachine1494RegularNode.lean](SmallMachine1494RegularNode.lean) | Deterministic readers accepting only nodes must bound every prefix deficit. Every useful loop has length divisible by three. |
 | [SmallMachine1494RecordBand.lean](SmallMachine1494RecordBand.lean) | Kernel check excluding prefix deficits bounded by three at depths 21 and higher. |
 | [SmallMachine1494Branch.lean](SmallMachine1494Branch.lean) | [Branch restriction](../notes/1494-bounded-templates.md). Appended digits cannot eventually repeat periodically. No finite label can determine both the parent label and the appended digit. |
+| [SmallMachine1494Substitution.lean](SmallMachine1494Substitution.lean) | [One substitution round per child](../notes/1494-substitutions.md#one-round-per-extension) forces eventual periodicity of the appended bits and cannot work. |
+| [SmallMachine1494Inflation.lean](SmallMachine1494Inflation.lean) | [Blank-preserving inflation](../notes/1494-substitutions.md#scaling-up-several-levels-at-once) fails on the first three scaled words for every scale at least two. |
+| [SmallMachine1494Stream.lean](SmallMachine1494Stream.lean) | [Recursive stream test](../notes/1494-substitutions.md#generate-the-bits-recover-the-words). The bits determine a unique branch if they pass at every row. Two decoded rows cannot agree on a common tail. |
+| [SmallMachine1494StreamExample.lean](SmallMachine1494StreamExample.lean) | [Eight-letter example](../notes/1494-substitutions.md#the-candidate-rejected-at-digit-559). Ten substitution rounds force an impossible repeated block in a 559-digit prefix. |
 | [SmallMachine1494FixedClock.lean](SmallMachine1494FixedClock.lean) | Shows why bounded adaptive horizons imply a fixed horizon, why unrestricted existence is equivalent to cycling, and why the fixed horizon must be at least 212. |
 | [SmallMachine1494ClockFailure.lean](SmallMachine1494ClockFailure.lean) | Kernel replay of the [evolved price](../notes/1494-cycle-search.md) rising on the very first tick of a 151-bit test input. |
 | [SmallMachine1494Stay.lean](SmallMachine1494Stay.lean) | Verifies the 21 waits of Q and transfers real stays to words satisfying the gap rule. |
@@ -485,6 +489,8 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachine1494RecordTree SmallMachine1494RawExample SmallMachine1494RecordBlocks \
     SmallMachine1494Productive SmallMachine1494Phase SmallMachine1494RegularNode \
     SmallMachine1494RecordBand SmallMachine1494Branch \
+    SmallMachine1494Substitution SmallMachine1494Inflation \
+    SmallMachine1494Stream SmallMachine1494StreamExample \
     SmallMachine1494Stay SmallMachine1494Sandwich \
     SmallMachine1494QPrice SmallMachine1494PriceBarrier \
     SmallMachine1494LongPeriod SmallMachine1494MaxPrices \
