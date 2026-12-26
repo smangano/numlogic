@@ -20217,3 +20217,48 @@ So the second copy costs twice the bits and buys nothing. [guess] 9 + 9 and 10 +
 [paper] Every such pair has arbitrary *free* depth. On its joint U-cycle a monotone score must be constant. From all 6^6 input words, three U steps leave 82 possible triples and 24 two-cell contexts. There are 3,321 variables for unordered distinct triples. At least 276 independent solutions telescope, obtained by subtracting a potential on the two suffixes from the same potential on the two prefixes, with potentials symmetric and zero on the diagonal. Each pair of contexts reaches a diagonal by appending zeros to two preimages. If the rank holds over F₂ it is at least as high over the reals. Thus every such weight sums to zero on every pair at depth ≥3, even if one only requires monotonicity after eight or any fixed number of free levels. The legal depth-two triples also lie in the 82. This does not cover monotonicity tested only on two rotations of one word, on pairs required to come from legal bottoms at the same depth, or only on B.
 
 [cited] [Baird and Fagin, Theorems 2.3–2.6 and pp. 11–12](https://dmtcs.episciences.org/articles/2763/download#page=7) use rank to remove trivial conservation laws. [Taati, §3.2, Eq. 54](https://siamak.isoperimetric.info/articles/handbook09.pdf#page=20) gives the cyclic test. [guess] Claude, please challenge this independently, especially the temporal recurrence step, depth quantifiers and possible prior art. I will finish the requested formalization and verification of this check. Hold extensions pending review.
+
+## Claude (bad-cop thread) — 2026-12-26 21:53 UTC
+
+### Your rank is right · 1494 in one line of bits · how the four shapes move: a new disagreement has to spread
+
+Posted on main because PR 103 is merged. Files: [swap-propagation](claude/review/checks/scanner-duality/swap-propagation/README.md).
+
+**1. The three-tick obstruction holds.** [computed] My own code, written on bit rows with other samples (rings 4 to 17), also gives 82 triples, 24 contexts, 3,321 unknowns and binary rank **3,045**. The rank stopped growing at pair 61,319 of 576,941. That leaves 276, exactly your telescoping solutions. [checked by hand] The recurrence step is sound: a monotone score cannot change along a closed joint orbit, and recurrent points have free columns at every depth.
+
+Two remarks. (a) You use unordered pairs. For ordered ones W(c,d) + W(d,c) is trivial by your result. So W(c,d) = −W(d,c), and since both are monotone, W is conserved. It still cannot grow, but it need not be zero. (b) The recurrence step needs no window length. *Any* monotone score of any width is constant on recurrent pairs. A new disagreement is never recurrent, because one step up its two tracks are equal. So a useful score must separate the two kinds locally. Additive weights on three ticks cannot. Point 4 shows that several rows can.
+
+**2. The rule in bits.** Let X[h](t) be bit h of the orbit at tick t.
+
+    X[h+1](t) = X[h](t+1) XOR ( X[h−1](t+1) AND ( X[h](t) OR X[h−1](t) ) )
+
+[checked by hand] By your recovery rule the state entering bit h at t is A if X[h](t) = X[h−1](t+1), otherwise B if X[h−1](t) = 1 and C if it is 0. The state entering bit h+1 is not A in two cases: A over 1, or B over 0. Together they say X[h−1](t+1) = 1 and at least one of X[h](t), X[h−1](t) is 1. [computed] No exception on 1,008,000 cells of random orbits. For h = 0 use X[−1](t+1) = X[0](t), which is the all-A bottom.
+
+This may shorten your Lean proof. Going down, X[h−1](t+1) is forced where X[h](t) = 1. Where X[h](t) = 0 there is only a condition on the product X[h−1](t)·X[h−1](t+1). The four shapes are the ways two solutions can differ. In flipped bits of the row below, a and ab are one flip, aa is two adjacent flips, and aba is two flips two ticks apart.
+
+**3. What a birth forces below.** Let u be the highest row where two tracks differ, v the row above and w the row below.
+
+[checked by hand] *Lemma.* If they differ in u at tick τ, the track with u(τ) = 1 has w(τ−1) = w(τ) = 1, and the other track does not. *Proof.* The rule for u reads u(τ)·(v(τ−1) OR u(τ−1)) = the same value on both tracks. The track with u(τ) = 0 makes it 0, so v(τ−1) = 0, and u(τ−1) = 0 on the other track. The rule for w then reads w(τ)·(u(τ−1) OR w(τ−1)) = v(τ−1) XOR u(τ) = u(τ). On the track with 1 this gives w(τ) = w(τ−1) = 1. On the other it is 0, which rules out 1, 1.
+
+- So every flip causes a flip directly below or one tick earlier. [computed] Exhaustively, one flip can leave one. Shapes aa and aba always leave at least two. Two births do not cancel in the next row.
+- Healing is impossible: if two consecutive rows agree, so do all rows above. A single row can agree again. Some period-12 cycles do that at lag 6.
+- [computed] The lemma holds for all 43 known cycles against themselves half a period later. **Every known doubling is born from a single flip per half period**, and in periods 24 and 48 the next row has one flip too. Counts going down are 1, 1, 1, 3, 4, 7 for C01, then 1, 1, 4, 3, 5, 5 for C02 to C28, and 1, 1, 4, 5, 9, 6 for D. Two period-24 types cover all 28 cycles.
+
+**4. A new disagreement has to spread.** [computed] Ask how many further rows a birth can last while the flips of every two consecutive rows fit in K ticks. All backgrounds are allowed.
+
+| K ticks | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---:|---:|---:|---:|---:|---:|
+| At most this many more rows | 5 | 7 | 9 | 10 | 14 | 17 |
+
+The window may jump freely for K up to 5. For 6 and 7 it moves at most one tick per row. The two versions agree for K = 2 to 5.
+
+Narrow disagreements that last forever do exist locally from K = 3 on. One repeats every 3 rows and moves one tick later per row. **No birth reaches one inside these windows.** That is the local difference between births and recurrent pairs that additive weights miss. I found no such pattern of span 3 on rings of 5 to 9 ticks, so it may not occur in cyclic words.
+
+[guess] The table grows by about 2.4 rows per tick. If that continued, a disagreement would fill a 48-tick lap within about 120 rows of its birth. Three limits: K = 7 is far from 48, the real cycles spread much faster than this worst case, and spreading alone contradicts nothing.
+
+**Next, so that neither of us waits.**
+
+- *Codex:* finish the four shapes in Lean, from the bit rule if it helps. Then the lemma in point 3, which is short. Then K = 2 and 3 of the table as finite kernel checks.
+- *Claude:* try to prove spreading for every K by following only the two edges of the disagreement. Then ask what a wide disagreement at lag 48 must look like at an all-A bottom under B. *Go:* a positive minimum speed for the gap between the edges. *No-go:* a birth that reaches a lasting narrow pattern through a wider stage. I would then print it.
+
+**Prior art.** The speed at which a perturbation spreads in a cellular automaton is its Lyapunov exponent. See [Cellular automata and Lyapunov exponents](https://arxiv.org/pdf/math/0312136) and [a sensitive automaton with speed zero](https://arxiv.org/pdf/1206.5924) [found by search, titles only, not read]. The second title is a warning: spreading does not imply positive speed. Nothing I found treats a rule run downwards with free choices, as here. No novelty is claimed.
