@@ -398,6 +398,12 @@ the encoding on 1,024 inputs.
 | [SmallMachine1494Reserve.lean](SmallMachine1494Reserve.lean) | Proves cycle and reserve constraints, the need for 25 distinct reserve values, the 127-move obstruction and an exact criterion for variable horizons. |
 | [SmallMachine1494TopPrices.lean](SmallMachine1494TopPrices.lean) | Rules out every nonincreasing price with finite sublevel sets that ignores the entire 62nd–74th bit band from the high end, even above a fixed width cutoff. |
 | [SmallMachine1494LateRecord.lean](SmallMachine1494LateRecord.lean) | [Refutes the 212-tick price](../notes/1494-cycle-search.md#the-212-tick-hypothesis-is-false). A second input reaches its all-time maximum of 73 bits at tick 384, excluding all shorter fixed windows. |
+| [SmallMachine1494RawRecord.lean](SmallMachine1494RawRecord.lean) | With $k$ low zeros, width at tick $i\le k$ is $k-i$ plus the raw width. |
+| [SmallMachine1494Loop.lean](SmallMachine1494Loop.lean) | Every scanner tuple on a loop is reachable from a list of initial states. |
+| [SmallMachine1494Replay.lean](SmallMachine1494Replay.lean) | [Replays wide windows](../notes/1494-record-tree.md#removing-the-shift-exactly) on padded inputs. All fixed peak horizons fail iff each positive time has a compensated raw record. |
+| [SmallMachine1494RecordTree.lean](SmallMachine1494RecordTree.lean) | [Finite test at each depth](../notes/1494-record-tree.md#the-finite-test). One empty level implies universal eventual cycling. A level-ten node has no child. |
+| [SmallMachine1494RawExample.lean](SmallMachine1494RawExample.lean) | Checks a width record at tick 505 and nonempty levels through 505. |
+| [SmallMachine1494RecordBlocks.lean](SmallMachine1494RecordBlocks.lean) | [Repeated high bits in a record](../notes/1494-record-tree.md#why-a-fixed-repeated-ending-fails) are bounded in terms of block length and position. |
 | [SmallMachine1494FixedClock.lean](SmallMachine1494FixedClock.lean) | Shows why bounded adaptive horizons imply a fixed horizon, why unrestricted existence is equivalent to cycling, and why the fixed horizon must be at least 212. |
 | [SmallMachine1494ClockFailure.lean](SmallMachine1494ClockFailure.lean) | Kernel replay of the [evolved price](../notes/1494-cycle-search.md) rising on the very first tick of a 151-bit test input. |
 | [SmallMachine1494Stay.lean](SmallMachine1494Stay.lean) | Verifies the 21 waits of Q and transfers real stays to words satisfying the gap rule. |
@@ -468,6 +474,8 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineBound SmallMachineCost SmallMachineCostCases SmallMachineCredit \
     SmallMachine1494Psi SmallMachine1494Top SmallMachine1494Prefix SmallMachine1494Pattern \
     SmallMachine1494Reserve SmallMachine1494TopPrices SmallMachine1494FixedClock SmallMachine1494ClockFailure SmallMachine1494LateRecord \
+    SmallMachine1494RawRecord SmallMachine1494Loop SmallMachine1494Replay \
+    SmallMachine1494RecordTree SmallMachine1494RawExample SmallMachine1494RecordBlocks \
     SmallMachine1494Stay SmallMachine1494Sandwich \
     SmallMachine1494QPrice SmallMachine1494PriceBarrier \
     SmallMachineCreditCases SmallMachineColumn SmallMachineCycling SmallMachineWindows \

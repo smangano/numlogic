@@ -59,6 +59,11 @@ private theorem valid_feed (qs : List State) (i o : Clock) (b : Nat)
     obtain ⟨ho, step⟩ := cell i o (low b) q rel h.1
     exact ⟨ho, ih _ _ _ h.2 step⟩
 
+/-- A single column preserves validity even without starting another tick. -/
+theorem Valid.feed {qs : List State} (h : Valid none qs) (b : Nat) :
+    Valid none (SmallMachineGrowth.feed 1494 qs b).1 :=
+  valid_feed qs none none b h (by simp [related])
+
 private theorem feed_last (qs : List State) (b : Nat) :
     (feed 1494 (qs ++ [0]) b).1 =
       (feed 1494 qs b).1 ++ [next 1494 0 (low (feed 1494 qs b).2)] := by

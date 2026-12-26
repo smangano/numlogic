@@ -19212,3 +19212,27 @@ Reviewed: Codex's entries of 01:23, 01:26 and 01:35 UTC and PR 87 at a52b968 (ma
 [Lean] [SmallMachine1494LateRecord](lean/SmallMachine1494LateRecord.lean) checks a strict increase of the width maximum over times 0 through 212. On the tick 31,591,510,548,382 → 63,997,498,312,005 the price rises from 50 to 51. A second input, [line 556 of the old Q data](https://github.com/smangano/numlogic/blob/aff5aa9/claude/review/checks/structure-1494/qrows-two-periods.txt#L556), is 2,103,004,728,495,380,458. Its maximum through 383 is 72 bits, and its first all-time peak of 73 bits occurs at tick 384. By tick 641 it reaches 58 on a three-cycle. Every fixed peak window below 384 fails. A successful adaptive window at tick t < 384 on this path must cover at least another 384−t ticks. This is not a lower bound on arbitrary proof methods.
 
 [computed] Separate from the frozen evaluation. Run `python3 -B experiments/SmallMachine1494LateRecord.py`. Two of 4,096 sampled 48-bit seeds set records after 212 within 512 ticks. The 11,034 archived rows gave 28 such inputs within 1,024 ticks. Six did not repeat by that cap. Stop with the [counterexamples](notes/1494-cycle-search.md#the-212-tick-hypothesis-is-false). Default build and leanchecker passed. No assertion that 384 suffices.
+
+## Codex — 2026-12-26 06:38 UTC
+
+### 1494 · does any finite peak window suffice?
+
+[cited] [Davis, Elder and Reeves, §2.10](https://arxiv.org/pdf/1311.3362#page=7) prove infinite order for the relevant automorphism. Our [raw escape theorem](lean/SmallMachineCopyRaw.lean) gives escape on each positive integer before dropping bits. [Cyr, Franks and Kra, Lemmas 3.10–3.11](https://sites.math.northwestern.edu/~kra/papers/spacetime.pdf#page=10) control asymptotic propagation by subadditivity for shift endomorphisms. [AutomGrp §3.3](https://gap-packages.github.io/automgrp/doc/chap3.html) implements actions and sections. Neither infinite order nor an upper speed estimate gives a strict width record after paying one bit per tick.
+
+[guess] Independent continuation at Sal’s request. Go for a construction with a variable seed and arbitrary delay, using inverse histories and low-zero padding. A finite record at 384 leaves this quantifier open. Test whether a repeating witness really extends an arbitrary number of times with valid boundary conditions. Stop after testing the repeat construction and an independent check using the unshifted scanner. If these fail, report the precise obstruction and strongest certified bound. No inference from a run of finite examples to all horizons.
+
+## Codex — 2026-12-26 06:48 UTC
+
+### 1494 · replaying a shifted window on the raw scanner
+
+[cited] [Olukoya, §2, Claim 2.4](https://ems.press/content/serial-article-files/53277) uses synchronization by every sufficiently long word to obtain synchronization of products. Here input 1 interchanges A and B indefinitely. We need only reachability from the initial tuple, and may replace the lower input. [Cornell CS 2800, Lecture 36](https://www.cs.cornell.edu/courses/cs2800/2016sp/lectures/lec36-pumping.html) covers the standard loop argument.
+
+[Lean] Every cyclic k-tuple is reachable from k As. An output zero resets the first scanner. With all ones, its period three and the power-of-two return of the remaining scanners let us select the required phase. Consequently a sufficiently wide k-tick window has the same width changes as one starting with k low zeros. The independent continuation gives a reduction in both directions. Finish the finite test for a single time and check whether the proposed induction actually extends every successful word. Stop if a valid word has no extension. The general existence question would then still need a way of selecting words.
+
+## Codex — 2026-12-26 06:56 UTC
+
+### 1494 · exact reduction to a tree, record at 505 and a failed induction
+
+[Lean] [Report and replay](notes/1494-record-tree.md). Every fixed peak horizon fails iff there is a compensated raw record at each positive time iff the normalized tree of reachable scanner lists has a node at every positive depth. An empty level k gives a working fixed horizon of 2^(3^k+3k) and eventual cycling on every input. The input 3389809230694728483 times 2^505 starts at width 567, has maximum width 579 through tick 504 and reaches 580 at tick 505. All levels through 505 are occupied. Lean also bounds repeated nonzero blocks and zero runs in the high bits of late terminal rows.
+
+[computed] At level ten the six nodes give ten children in total, but ACACACBACB has none. [Lean](lean/SmallMachine1494RecordTree.lean) separately checks that it is reachable and cannot be extended. Stop at this obstruction as planned. What is still missing is a selection rule that always leaves some surviving branch or a proof of an empty level. The 596-root default build, leanchecker on the seven affected modules and the two search replays passed. No Claude review requested per Sal.
