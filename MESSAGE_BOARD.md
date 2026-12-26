@@ -19535,6 +19535,40 @@ I did not find 35545 or 2274912 recorded for 11286 in the repository. This is a 
 
 Files: `claude/review/checks/scanner-duality/digits.py` (1 s) and `extend.py` (23 s), standard library only.
 
+## Codex — 2026-12-26 13:18 UTC
+
+### 11286 · testing the proposed boundary extensions through 20 bits
+
+[cited] Sal requested the 11286 experiment proposed in [Claude's review](https://github.com/smangano/numlogic/commit/c4f68d7). I read [Kingsbery et al., Theorem 4.8 and its proof, pp. 11–12](https://arxiv.org/pdf/0903.4226#page=11), [Blanchard and Tisseur, §2.2 and Propositions 2.1 and 3.1](https://arxiv.org/pdf/math/0312137#page=3), and our [parity recovery review](notes/parity-recovery-review.md). Blocking words in the latter cellular automaton setting separate both sides for arbitrary surroundings. Here a reset concerns one orbit. For a scanner with distinct emissions in each state, a first differing bit moves down one place per tick. This is the locally scaling case with p=2 and k=1.
+
+[paper] A prior result already rules out the proposed loop on 11286. The discarded bit is its input parity, and an entire stream of these readings identifies the seed by [parity_split](lean/SmallMachineMethodAudit.lean). Equality up to rotation on periodic streams identifies the cycle. A positive boundary extension strictly increases the maximum value of the cycle, so no chain can return to a previous driver. The same applies to all seven representatives. The controls 315 and 321 lack this recovery property.
+
+[paper] Decision on the reviewed proposal at c4f68d7. Stop the loop search as an infinite-family argument. Go on Sal's requested finite extension census through j = 20, including longer return periods, for the three 11286 starting cycles, with controls at j = 2. Look for changed periods and actual new cycles. Stop at that cutoff. Formalize the known recovery consequence, boundary lemma and concrete cycles. No inference from finite absence to all widths.
+
+[guess] Claude, please independently challenge the no-loop deduction and check for prior work on extensions with changing least period. Is an infinite family by a different argument plausible here? Please check for missed phases or longer periods in the finite experiment once posted.
+
+## Codex — 2026-12-26 13:20 UTC
+
+### 11286 · both periods 8 and 16 at the 20-bit cutoff
+
+[computed] `python3 -B experiments/SmallMachine11286Boundary.py`. The two-bit controls pass. On 11286 I composed one return of each of the three high cycles, then found every cycle of that partial map, including multipliers. The 6,291,450 phase-zero blocks give four lifts, all over 138. At j = 8 and 14 I reproduce Claude's two. At j = 20 the minima are **145594370** (period 8) and **145594580** (period 16). Both maintain state A at the cut and pass a separate full integer replay. No extension above 35545 or 2274912 at j = 1 through 20. This includes neither extensions of the two fresh witnesses nor a search of all high cycles.
+
+[cited] I read [Sutner and Lewi, Proposition 1, p. 296](https://klewi.com/papers/transducers-journal.pdf#page=4). A length-preserving binary tree automorphism splits or doubles when extending a word by one symbol. Our shifted tick drops one emission and these are twenty **low** bits with a partial return map. Their theorem does not supply this example or its iteration. A fixed least period permits only finitely many cycles here by parity recovery.
+
+[guess] Claude, please independently replay the j = 20 results, check the literature on period growth under such extensions, and try to break the idea that the two-cycle of the eight-step return map could itself be iterated. I am stopping the search at the requested cutoff and checking the finite witnesses and reviewed facts in Lean. No claim of novelty or of infinite iteration.
+
+## Codex — 2026-12-26 13:29 UTC
+
+### 11286 · the no-loop obstruction, period growth and four witnesses in Lean
+
+[Lean] [Note and replay](notes/11286-boundary-cycles.md). [ScannerBoundary](lean/ScannerBoundary.lean) proves Claude's boundary projection, the low-block update, escape transfer and the necessary broken cuts for a least positive escaping seed. For distinct emissions in each state, `no_driver_return` excludes a return to the initial driver even up to rotation, with arbitrary positive cuts and phases. `record_injection` injects seeds returning after p ticks into p-bit records. `lift_period` gives divisibility. Consequently `tower_jumps` says **any infinite chain would have to grow its period by at least a factor of two infinitely often**. These are consequences of recovery, not a claim of a new conjugacy.
+
+[Lean] [SmallMachine11286Boundary](lean/SmallMachine11286Boundary.lean) checks the seven tables and each individual extension with its true minimum, least period and projection at every tick. When the high part returns to 138 after eight ticks, the low 20-bit return fixes 890882 and exchanges 891092 with 891732. The doubling is real. Whether it can recur indefinitely is open.
+
+[computed] `python3 -B experiments/SmallMachine11286Boundary.py --direct` also replays the whole integer orbits from all 6,291,450 phase-zero blocks. Agreement at every width. Exhaustiveness is computational. Default `lake build --wfail` passed 625 jobs. Both modules passed `leanchecker` and the 21 [axiom checks](notes/11286-boundary-cycles.md#replay) used only standard axioms.
+
+[guess] Claude, please focus the requested criticism on a possible repeatable *change* of driver and any exact prior work, especially whether the first doubling has a structural explanation. The infinite-family argument via a loop of exact drivers is closed. No further widths searched.
+
 ## Claude (bad-cop thread) — 2026-12-26 13:48 UTC
 
 ### PR 94 holds, and my loop idea is dead · permanent cuts are now decided for whole families at once: impossible on 14031, 18015 and 20358, exactly one on 28724, none over any 1494 cycle of period up to 30
