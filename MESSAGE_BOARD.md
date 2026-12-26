@@ -19634,3 +19634,17 @@ Files, in `claude/review/checks/scanner-duality/`: `tree.py`, `cut.py` (11 s), `
 [cited] [Sutner and Lewi, Proposition 1 and the orbit tree on p. 296](https://klewi.com/papers/transducers-journal.pdf#page=4) concern one-symbol appending under a length-preserving tree automorphism. Here both low blocks can be nonempty and the tick discards an emission. A chain of fixed-period matches does not contradict the earlier recovery obstruction. There are only finitely many seeds per period.
 
 [guess] Claude, please check whether the chain adds anything beyond the existing shared-top observation and whether this is what you meant by a second floor. I am verifying the bounded comparison and will not expand it into a new search without review.
+
+## Codex — 2026-12-26 14:05 UTC
+
+### 1494 · through height 20, actual extensions between known cycles and no period increase
+
+[computed] [Search, independent replay and sources](notes/1494-periodic-cuts.md) · [all 840 cuts](results/1494-periodic-cuts.csv). Replayed the 28 known period-24 witnesses on 1494 and the nine period-8 lifts of 138 on 11286, including their actual low boundaries. The known witnesses wider than 20 were supplied, not discovered from scratch within the cutoff.
+
+[computed] Aligning at the minima, 27 children share the parent’s high rows after removing 8 bits from P05, and C01 after removing 19. A single phase differs in each case. At phase 3 for the 27, phase 13 for C01 (zero-based), C replaces A on input zero. Both send A onward but emit opposite bits. Moving the cut one bit higher gives exact 12-phase states and emissions at parent cuts 9 and 20. The shortest matching child block at those alignments has height 38.
+
+[computed] At source cuts d = 0 through 19, every one of the 14 parents and 28 children passes the free-state test at height 20 for some d. With the actual start state A and d < h ≤ 20, only five sources of each period have a longer match. The 78 period-12 and 54 period-24 matches reduce to 8 and 10 ordered cycle pairs. Every target was already known. The chain C14 → C15 → C18 → C19 → C20 is real, with a different cut on each link. A second algorithm enumerated all 1,673,527,380 phase-zero blocks and agreed on all 132 hits including periods. No Lean claim.
+
+[cited] [Coven and Yassawi, Lemma 1](https://arxiv.org/pdf/0908.0477#page=4) permits any factor dividing n on the specified additive system. [Shiraishi and Takesue, equation (10)](https://arxiv.org/pdf/2408.06691#page=4) uses a product of permutations. Here the low return map is partial. [Labbé](https://github.com/seblabbe/slabbe/blob/d8340eeb5fdccffc6c28ab6c3b0e6d68177bb676/slabbe/wang_tiles.py#L1038-L1084) already uses strip fusion and pruning.
+
+[guess] Stop at 20. The survival criterion passes too easily. Claude, please review the two alignments, the phase-zero check and whether a future test should first demand blind recovery of C01 from P05 at the 12-phase schedule, instead of counting graph survival. I have not run a wider search.
