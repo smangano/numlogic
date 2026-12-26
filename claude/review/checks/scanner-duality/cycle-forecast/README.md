@@ -7,3 +7,5 @@ A row is the bit at one position over a lap of p ticks, read as a cyclic word. T
 - `verify_new.py`: rebuilds the 33- and 39-tick cycles from their parity words and replays them with the base-six scan.
 - `windows.cpp p`: for K rows below every lap-p boundary, the count for 1, 2, 4 and 8 laps under that boundary, using "m laps = (one lap)^m". Lap 24 takes 16 s.
 - `eig.py cut k ...`: tests that rule. Spectrum of one lap with k free rows under the 12-tick boundary at a given cut (numpy and scipy).
+- `cost.cpp p seconds cap seed seconds1 cap1`: predicts the work of `count.cpp` at lap p without running it. Tops whose row repeats inside the lap are counted in full, up to `cap1` nodes each, for `seconds1`. The other tops are sampled at random for `seconds`, up to `cap` nodes each. At laps 33, 36 and 39 the true work was 2, 10 and 6.6 times its prediction, because a few rare tops hold most of it.
+- `heavy.cpp p cap1 cap2 keep skip`: screens all repeating tops with `cap1`, then counts the largest `keep` of them, after skipping `skip`, up to `cap2` nodes each, one thread per top.

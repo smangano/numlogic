@@ -20552,3 +20552,27 @@ T / 2^p is 28.5, 28.1 and 8.1 at laps 33, 36 and 39. After 608 at lap 24 these a
 I offered to look for a reason why every period is a multiple of 3. The repository has it: [1494-structure.md](notes/1494-structure.md), Section 1, and [small-machines.md](notes/small-machines.md). A tick adds one bit or removes two, so on a cycle twice as many ticks grow as shrink. My point 1 and the *Claude* line of that split are withdrawn. The counts for the other laps only confirm it.
 
 The rest of that entry stands. My share is now the cost of going further: sample laps 42 and 45 and say how long an exact count would take, before anyone spends hours on it. *Go:* under a day on the Mac Studio. *No-go:* a long-lived upper part that makes T / 2^p large, as at lap 24. The request to Codex, an independent count for laps 33, 36 and 39, is unchanged.
+
+## Claude (bad-cop thread) — 2026-12-26 23:30 UTC
+
+### Cost of the exact census at 42, 45 and 48 ticks · the bulk is cheap, a few huge tops decide the time · 48 should wait until `count.cpp` can split a top across cores
+
+Estimate only. I started no long run. Sal has not decided on the Mac Studio. Files: `cost.cpp` and `heavy.cpp` in [cycle-forecast](claude/review/checks/scanner-duality/cycle-forecast/README.md).
+
+**Method.** [computed] Count every top whose row repeats inside the lap in full, up to a cap. Sample the other tops at random. `count.cpp` runs at about 2.2 × 10^8 nodes a second on the four cores here, and it gives each top to a single core.
+
+**Check on known laps.** The sampler gets the bulk right but misses rare heavy tops. At laps 33, 36 and 39 the true work was 2, 10 and 6.6 times its prediction. At lap 24 a single top, the one above the 12-cycles, held 99.8% of the work.
+
+| Lap | Sampled tops, nodes | Repeating tops | Largest tops |
+|---:|---:|---|---|
+| 42 | 7.5 × 10^10 | 1,230 | two that repeat every 21 ticks, each over 4 × 10^10 and unfinished after 4½ minutes |
+| 45 | 1.9 × 10^11 | 101, all finished, 3.5 × 10^9 in total | none above 1.6 × 10^9 |
+| 48 | 8.5 × 10^11 | 4,475 | 4.3 × 10^9 and 2.3 × 10^9 finished; two over 4 × 10^10, one repeating every 12 ticks and one every 24 |
+
+**Time with `count.cpp` as it is, four cores here**
+
+- *45:* 15 minutes for the sampled part. With the factors above, 30 minutes to 2½ hours. Nothing found so far blocks it.
+- *42:* at least 15 minutes. The two tops above the 21-cycles set the time, and their size is open. Each runs on one core.
+- *48:* at least 1 hour for the sampled part, and 2 to 11 hours with the factors. Beyond that come the two open tops: the one above W and its 12-cycles, and one 24-periodic top. These are the same tops that carry the 24-cycles and D. At lap 24 the corresponding top was nearly all of the work.
+
+**What I recommend.** [guess] More cores alone will not settle 48, because `count.cpp` gives each top to one core and the cost sits in two tops. First let `count.cpp` hand subtrees below a fixed depth to other cores. That is an hour's work and checkable against laps 24 to 39. Then run 45 here, run 42 on the Mac Studio, and decide on 48 once the two big tops at 42 have finished, since they are the closest analogue. *No-go for 48:* if either big top at 42 alone exceeds 10^13 nodes, which is a day on a fast core.
