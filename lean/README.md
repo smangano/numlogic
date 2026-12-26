@@ -398,6 +398,8 @@ the encoding on 1,024 inputs.
 | [SmallMachine1494Sandwich.lean](SmallMachine1494Sandwich.lean) | Transfers long stays back to real rows and proves [equivalence of the two linear bounds](../notes/1494-word-stays.md#the-bounds-and-their-time-origin). |
 | [SmallMachine1494QPrice.lean](SmallMachine1494QPrice.lean) | Checks a complete period of Q and bounds the duration by $18P(w)+19$ for any natural-valued price that drops on such periods. |
 | [SmallMachine1494PriceBarrier.lean](SmallMachine1494PriceBarrier.lean) | [Two words](../notes/1494-prices.md) preclude every additive integer price bounded below on rule words that uses triples, the scanner bit and the exact gap. Covers phase-dependent descent. |
+| [SmallMachine1494LongPeriod.lean](SmallMachine1494LongPeriod.lean) | For every width from 35 onward, a shift of 13576 gives a real input completing a period of Q. |
+| [SmallMachine1494MaxPrices.lean](SmallMachine1494MaxPrices.lean) | [Maxima of two and three prices](../notes/1494-max-prices.md) fit every finite sample with an adjustable cutoff. No bounded-below integer score of length alone works uniformly. |
 | [SmallMachine1494Gap.lean](SmallMachine1494Gap.lean) | Proves Claude’s gap rule for the column of 1494. The positions of the non-A letters and the first such letter determine the entire column. |
 | [SmallMachine1494Strip.lean](SmallMachine1494Strip.lean) | Checks all transitions of a four-cell strip against the base-six table and verifies integer weights for a 29-state automaton plus a rejecting state. |
 | [SmallMachine1494Boundary.lean](SmallMachine1494Boundary.lean) | Splits the actual moving boundary into a four-cell prefix and one of four possible three-letter endings. |
@@ -463,6 +465,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachine1494Psi SmallMachine1494Top SmallMachine1494Prefix SmallMachine1494Pattern \
     SmallMachine1494Stay SmallMachine1494Sandwich \
     SmallMachine1494QPrice SmallMachine1494PriceBarrier \
+    SmallMachine1494LongPeriod SmallMachine1494MaxPrices \
     SmallMachineCreditCases SmallMachineColumn SmallMachineCycling SmallMachineWindows \
     SmallMachineExtension1494 \
     SmallMachinePermutation SmallMachineWideCycles \

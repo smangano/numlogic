@@ -37,6 +37,7 @@ The formal work uses the shortcut map $T(n)=n/2$ on even inputs and $T(n)=(3n+1)
 
 ## Main results
 
+- **[Why two prices can fit any finite sample on 1494](notes/1494-max-prices.md)** Two prices pass all 7,517 tested transitions by counting down to a chosen length. Lean verifies the construction and proves that every bounded-below integer score using length alone fails at some real input.
 - **[Why three local prices fail on 1494](notes/1494-prices.md)** Lean verifies that a decreasing price of at most linear size would bound the time spent in Q. Two words rule out additive prices combining adjacent triples, the scanner bit and the exact gap, even with signed charges and different scores at each phase.
 - **[When can words replace integers on 1494?](notes/1494-word-stays.md)** Lean verifies Claude’s two equivalences. Every integer eventually repeats exactly when each finite word stays bounded under one explicit rule. A linear bound on the duration of the growth pattern Q for integers is equivalent to a linear bound for words obeying the gap rule. Whether these bounds exist remains open.
 - **[How many futures can 1494 distinguish?](notes/1494-merging.md)** Lean proves that the number of column words for $n$-bit inputs is at most $3.6(1.763)^n$. Equal words guarantee identical orbits from tick $n$ onward, even when both inputs have the same arbitrary higher bits added. The bound beats counting inputs from 16 bits on. Whether every orbit eventually repeats remains open.
