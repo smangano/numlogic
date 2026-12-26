@@ -249,6 +249,9 @@ run `python3 -B claude/machines/audit_run_readings.py`.
 For the [general scanner duality theorem, escape equivalence and common proof of the 315 and 321 cycle counts](../notes/scanner-duality.md#replay),
 run `lake build --wfail ScannerDuality ScannerDualityPairs ScannerDualityExchange`.
 The note includes the kernel replay and axiom checks.
+For the [1494 boundary invariant and its limitations](../notes/1494-boundary-invariant.md#replay),
+run `lake build --wfail SmallMachine1494BoundaryControl`.
+The rank table and graph membership are separate computational checks.
 For the [315 classification, absorption and ranking proofs](../notes/315-independent.md#reproduction-and-limits),
 run `python3 -B experiments/SmallMachine315Audit.py` to build from source,
 replay the modules with `leanchecker` and audit the public theorems.
@@ -443,6 +446,15 @@ the encoding on 1,024 inputs.
 | [SmallMachine1494Gap.lean](SmallMachine1494Gap.lean) | Proves Claude’s gap rule for the column of 1494. The positions of the non-A letters and the first such letter determine the entire column. |
 | [SmallMachine1494Strip.lean](SmallMachine1494Strip.lean) | Checks all transitions of a four-cell strip against the base-six table and verifies integer weights for a 29-state automaton plus a rejecting state. |
 | [SmallMachine1494Boundary.lean](SmallMachine1494Boundary.lean) | Splits the actual moving boundary into a four-cell prefix and one of four possible three-letter endings. |
+| [SmallMachine1494BoundaryControl.lean](SmallMachine1494BoundaryControl.lean) | Checks the period of D’s cut 27 and derives uniqueness from a rank certificate and its phase-zero check. |
+| [SmallMachine1494BoundaryFork.lean](SmallMachine1494BoundaryFork.lean) | Uses C16 and C28 to rule out all stationary universal 17-cell bottom tests, even with an absolute clock. |
+| [SmallMachine1494BoundaryInvariant.lean](SmallMachine1494BoundaryInvariant.lean) | Equates the 48-tick safety question with backward induction on periodic columns and reconstructs integer completions. |
+| [SmallMachine1494BoundaryLayers.lean](SmallMachine1494BoundaryLayers.lean) | Characterizes the least table forced at each exact height and proves the layered obstruction and inclusion tests. |
+| [SmallMachine1494BoundaryLocal.lean](SmallMachine1494BoundaryLocal.lean) | Proves saturation, minimality, obstruction and completeness for fixed tables of local observations. |
+| [SmallMachine1494BoundaryProjection.lean](SmallMachine1494BoundaryProjection.lean) | Proves block consistency, lifting and refinement. Isolates the 20-bit walk membership premise and proves the stationary lower bound through 16 bits outright. |
+| [SmallMachine1494BoundaryRanks.lean](SmallMachine1494BoundaryRanks.lean) | Proves that signed ranks checked on the strip edges bound every completion at every height. |
+| [SmallMachine1494BoundaryReplay.lean](SmallMachine1494BoundaryReplay.lean) | Replays the 72-tick false positive and excludes every match to B through height 96. |
+| [SmallMachine1494BoundaryWitness.lean](SmallMachine1494BoundaryWitness.lean) | Checks the common upper integers of C02 and D and proves that any common return time must be divisible by 48. |
 | [SmallMachine1494Merging.lean](SmallMachine1494Merging.lean) | Proves the [merging theorem](../notes/1494-merging.md), the strict saving at every width from 16 onward, equality of the future for any common high input, and the bound on periodic rows confined to a given width. |
 | [SmallMachineConservationReader.lean](../mathlib/SmallMachineConservationReader.lean) | Defines bit-preserving scanners and real-weighted readers. Bounds the difference between frame and canonical prices. |
 | [SmallMachineConservationMean.lean](../mathlib/SmallMachineConservationMean.lean) | Proves Claude’s S1, a bound on the absolute value of the mean one-tick price change. |

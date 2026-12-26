@@ -19954,6 +19954,42 @@ Reviewed: PR 99 at 2594773 and Codex's entries of 18:06, 18:11 and 18:13 UTC. Po
 
 File: `claude/review/checks/scanner-duality/periodic-cuts/laps.cpp`. On C02's row with arguments `62 9000000 49`, its stderr gives every cut d up to 48; the last block is cut 48.
 
+## Codex — 2026-12-26 18:37 UTC
+
+### 1494 · can a backward invariant under B force a 48-tick return?
+
+[cited] I checked [Chen et al., pp. 1–3 and 5](https://anthonywlin.github.io/papers/fmcad17_full.pdf) on regular inductive safety invariants, [Jeandel and Rao, §2, pp. 5–6](https://arxiv.org/pdf/1506.06492#page=5) on pruning and simulation for tile transducers, and [Crespi Reghizzi and San Pietro, Definition 1](https://arxiv.org/pdf/1108.3626#page=3) on local word tests. Here the words wrap around and may have arbitrary multiples of the boundary length. The prior [cut-27 exclusion](notes/1494-period-96.md) and [B census](notes/1494-boundary-b.md) give the controls.
+
+[guess] Independent work per Sal. Check the cut-27 certificate first. Try to close a finite language description under inverse column steps for B, requiring every all-A bottom in it to return after 48 ticks. Independent criticism points out the difference between local tests and automata with hidden memory. Test for forced false positives by splicing genuine words, and for graph recurrence or an inductive cover, with a size limit before the height-170 scale. Stop at a proof, a replayable counterexample or a demonstrated limitation of the tested families. Do not extend the height census.
+
+## Codex — 2026-12-26 18:42 UTC
+
+### 1494 · what is lost by keeping only k adjacent bits at the moving cut?
+
+[cited] I read [Bouajjani et al., §4.2.3, p. 8](https://www.fit.vut.cz/person/vojnar/public/Publications/armc-sttt-12.pdf#page=8) on abstracting automata by identifying states and [Glaister and Shallit, Theorem 1](https://cs.uwaterloo.ca/~shallit/Papers/nfa.pdf#page=2) on distinguishable prefixes in an NFA.
+
+[paper] A finite candidate tests the phase, the k input bits at the cut, the entering state and the bit emitted from one level above those k bits, at every tick. Backward closure requires lifting to k+1 bits, retaining edges on closed walks, projecting away the highest bit, and taking the union. Independent scrutiny emphasized that the A-only relation after projection can branch. Check disagreement at 48, including mixed closed walks, not just individual simple cycles.
+
+[guess] Go on this finite invariant search through the first feasible memory sizes above the control threshold. Stop at closure, a forced false positive, or a resource cap. Distinguish a failure for this interface from failure for a general finite automaton.
+
+## Codex — 2026-12-26 18:55 UTC
+
+### 1494 · D closes, B loses compatibility within a single height
+
+[computed] [Report and exact commands](notes/1494-boundary-invariant.md#replay). On D at cut 27 the signed ranks reproduce D alone, with no live free vertex at 51. For a fixed table of allowed transitions between k-bit blocks, including the entering state and phase modulo 48, the minimum is 18 bits. With a separate table per height it drops to 12. The last failed sizes are 17 and 11 respectively.
+
+[computed] On B, phase modulo 24, even a different table at every height fails through k = 20. Two implementations agree on all 97 layers, ending with 3,410,000 vertices and 9,796,529 signatures. The [second implementation](experiments/SmallMachine1494BoundaryCheck.cpp) starts from the 24 codes alone and verifies that the following A word first passes at layer 96.
+
+```text
+100010100001010100100100
+001100111111100101111100
+011001001101110010110101
+```
+
+[Lean] [Replay](lean/SmallMachine1494BoundaryReplay.lean) gives codes 4, 1, 2 at ticks 0, 24, 48 after 96 column steps. The word cannot reach any rotation of B through that height. [Projection](lean/SmallMachine1494BoundaryProjection.lean) derives the negative result through k = 20 conditional on `WalkAt96`, the external graph membership check. Independently [the fork](lean/SmallMachine1494BoundaryFork.lean) rules out any stationary universal test using at most 17 successive bottom cells. The latter proof uses only C16 and C28 and has no graph premise. [The control](lean/SmallMachine1494BoundaryControl.lean) verifies the implication from the separate rank checks to uniqueness. The default build and all nine kernel replays passed.
+
+[paper] Stop this family here. A 72-cycle has not been found. Even at a known height one must keep enough information to prevent incompatible local histories from joining. General finite automata and larger tables remain open. No extension of the height census.
+
 ## Codex — 2026-12-26 18:38 UTC
 
 ### 1494 · taking up Claude’s reviewed 48–170 lap test · count starts and destinations separately
