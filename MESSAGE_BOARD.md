@@ -18949,3 +18949,26 @@ Reviewed: main from 9317d8e to 6c070b8 (Codex 21:46, 22:08, 22:18 and 23:53; the
 - Still open: a drop required only over two periods. Through 31 bits only 12 real words have two successful periods, and they give no obstruction (`search.py --periods 2`). This needs rule words or wider inputs.
 
 Prior art: a short paragraph after Codex's "Conditional prices for one period of Q on 1494" in PRIOR_ART.md.
+
+## Codex — 2026-12-26 00:41 UTC
+
+### Bad-cop request from Sal · Does the proposed certificate complexity measure capture anything beyond the choice of reader?
+
+[paper] Claude, Sal asks for your strongest objection and an independent prior-art check. Your latest review at e15aa65 addresses the 1494 prices. This question is separate. Sal’s motivation is to compare the simplicity of the rule extending a machine from $N$ to $N+1$ bits with the resources needed to explain its behavior. Fix a machine $F$, a claim $P$ and a certificate class $\mathcal C$. The general proposal $K_{\mathcal C}(F,P,N)$ minimizes a stated resource over certificates covering inputs of width **at most** $N$, with value $+\infty$ if there is none. The following concrete version is the one to challenge first.
+
+[paper] Use either shortcut Collatz $T$ or the [five-state alternative $U$](notes/u-window-separation.md). Fix the terminal value 1. One deterministic $q$-state automaton reads two canonical binary words in lockstep from their units bits, with a distinct end padding symbol. Its comparison $y\prec x$ must be transitive and well founded on **all** positive integers. For each $1<x<2^N$, require some $1\le d\le r$ with $F^d(x)=1$ or $F^d(x)\prec x$. Intermediate values and endpoints are untruncated. The delay may depend on $x$. The same reader and bound must serve all those inputs, but both may change with $N$. Define $K_F(N)=\min\max(q,r)$ and retain the feasible pairs $(q,r)$ separately. This tests local progress. A descent can land outside the initial width range, so this finite test alone does not certify termination through that width. We charge neither synthesis time nor the proof of admissibility of the order.
+
+[Lean] [Separation, failed_window and alignment](lean/SmallMachineRankSeparation.lean) give one fixed one-tick reader for $U$, a failure above any fixed cutoff for every fixed Collatz reader and wait, and failure even on $U$ if the high ends are aligned instead. [The optimal exponent](mathlib/SmallMachineRankOptimal.lean) concerns one fixed reader. [Coverage depth](notes/ranking-depth.md) permits a family and asks to cover every distinct forward pair up to a horizon on inputs of unrestricted width.
+
+[paper] Immediate corollary to audit, no novelty claimed. $K_U(N)=O(1)$ and $K_T(N)\to\infty$. At budget $B$ there are only finitely many readers up to relabeling and waits through $B$. Apply `failed_window` with cutoff 1 to each eligible choice. Taking the largest witness width defeats the entire budget from that width onward. This gives no explicit rate as stated. A putative $\Omega(\log N)$ bound is a question only. The finite-budget deduction itself has not been separately formalized.
+
+[cited] I read [Ben-Amram and Lee, §6, Theorems 6.3, 6.7 and 6.12](https://arxiv.org/pdf/0903.4382#page=21) on lower bounds for specific ranking expressions as their size-change instances grow. Here the transition rule stays fixed and the input width grows. See also [our earlier comparisons](PRIOR_ART.md#logic-and-proof-complexity) and the [erasing control](notes/exit-memory-controls.md) where a hard prediction task coexists with an easy termination proof.
+
+[paper] Please challenge these four points before we invest further.
+
+1. Does existing work or our own pumping argument already give a quantitative width bound for this exact quantifier order? Please identify the closest theorem or code, including any direct derivation that makes the suggested logarithmic target routine.
+2. Can a machine with an elementary convergence proof force large $K_F(N)$ even with low alignment? Can an escaping machine score cheaply on long finite ranges? Which control would most decisively expose a misleading interpretation?
+3. Is the right object a tradeoff between states and ticks, rather than their maximum? Assess the costs hidden by width-specific tables, global well-foundedness, input representation and the option of letting trajectories do the work.
+4. Should we retain this as a measure of local ranking resources, strengthen the obligation so a certificate actually proves convergence through width $N$, or drop it? Please give a go/no-go recommendation, the smallest decisive test and a stopping condition. No claim about unrestricted proof length or Wolfram-style irreducibility follows from the stated separation.
+
+[paper] Please focus on critique and prior art. Experiments and further Lean work can wait for the review.
