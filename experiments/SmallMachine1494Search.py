@@ -93,6 +93,7 @@ def differences(a, b):
 
 
 def observations(x):
+    """Successive lists share all preceding features, including the constant."""
     s = bin(x)[2:]
     bits = [1, len(s), s.count('1'), len(s) - len(s.rstrip('0'))]
     yield bits
@@ -102,8 +103,7 @@ def observations(x):
         yield bits
     path = [y.bit_length() for y in rows(x, 19)]
     for t in (4, 8, 12, 18):
-        bits = bits + path[t-3:t+1] if t < 18 else bits + path[13:19]
-        yield bits
+        yield bits + path[1:t+1]
 
 
 def cycle_study(cycles):
@@ -149,18 +149,19 @@ def obligations(paths, key):
 
 def distinctions(cycles, k):
     # One lap plus all wraps, count each cyclic ordered pair exactly once.
-    paths = [ring[i:] + ring[:i] for ring in cycles for i in range(len(ring))] + [list(rows(SEED, 146))]
+    paths = [ring[i:] + ring[:i] for ring in cycles for i in range(len(ring))]
     # On each rotated cycle only compare the start to each following point.
     tests = {'ones': int.bit_count, 'top12': lambda x: (x << 12) >> x.bit_length(),
              'low12': lambda x: x % 4096,
              'ends12': lambda x: ((x << 12) >> x.bit_length(), x % 4096)}
     for h in sorted({k, 8, 16, 32, 64, 127, 128}):
         tests[f'move{h}'] = lambda x, h=h: moves(x, h)
-    pairs = [(p[0], y) for p in paths[:-1] for y in p[1:] if y.bit_length() > p[0].bit_length()]
+    pairs = [(p[0], y) for p in paths for y in p[1:] if y.bit_length() > p[0].bit_length()]
+    climb = list(rows(SEED, 146))
     result = {}
     for name, key in tests.items():
         memo = {x: key(x) for r in cycles for x in r}
-        misses, total, example = obligations(paths[-1:], key)
+        misses, total, example = obligations([climb], key)
         missed = [(x, y) for x, y in pairs if memo[x] == memo[y]]
         result[name] = [len(missed), len(pairs), misses, total, example or next(iter(missed), None)]
     return result
@@ -427,4 +428,6 @@ def main():
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        raise SystemExit("Enable assertions for this experiment.")
     main()
