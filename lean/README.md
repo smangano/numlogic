@@ -390,6 +390,12 @@ the encoding on 1,024 inputs.
 | [SmallMachine14247Contraction.lean](SmallMachine14247Contraction.lean) | Checks a one-bit loss in 21 ticks and a two-bit loss in 22 ticks. Witnesses rule out shorter intervals. |
 | [SmallMachine14247Termination.lean](SmallMachine14247Termination.lean) | Proves entry by tick $2n+3+18\lfloor\max(n-23,0)/2\rfloor$ and classifies all periodic words and their least periods. [Proof and replay](../notes/14247-termination.md). |
 | [SmallMachineConservationAverage.lean](../mathlib/SmallMachineConservationAverage.lean) | Proves the uniform averaging identities and the padding bound for binary frames. |
+| [SmallMachine1494Psi.lean](SmallMachine1494Psi.lean) | Proves Claude’s [word reformulation](../notes/1494-word-stays.md) for 1494, including bounded word length exactly when the represented row eventually repeats. |
+| [SmallMachine1494Top.lean](SmallMachine1494Top.lean) | Proves that a nonzero row gains one bit or loses two in one tick. |
+| [SmallMachine1494Prefix.lean](SmallMachine1494Prefix.lean) | Reads each earlier row above a fixed column from the corresponding prefix of scanner states. |
+| [SmallMachine1494Pattern.lean](SmallMachine1494Pattern.lean) | Characterizes following Q by the running maximum of the absolute top position. |
+| [SmallMachine1494Stay.lean](SmallMachine1494Stay.lean) | Verifies the 21 waits of Q and transfers real stays to words satisfying the gap rule. |
+| [SmallMachine1494Sandwich.lean](SmallMachine1494Sandwich.lean) | Transfers long stays back to real rows and proves [equivalence of the two linear bounds](../notes/1494-word-stays.md#the-bounds-and-their-time-origin). |
 | [SmallMachine1494Gap.lean](SmallMachine1494Gap.lean) | Proves Claude’s gap rule for the column of 1494. The positions of the non-A letters and the first such letter determine the entire column. |
 | [SmallMachine1494Strip.lean](SmallMachine1494Strip.lean) | Checks all transitions of a four-cell strip against the base-six table and verifies integer weights for a 29-state automaton plus a rejecting state. |
 | [SmallMachine1494Boundary.lean](SmallMachine1494Boundary.lean) | Splits the actual moving boundary into a four-cell prefix and one of four possible three-letter endings. |
@@ -452,6 +458,8 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachine20358Cut SmallMachine20358Finite SmallMachine20358Words SmallMachine20358Sibling SmallMachine20358NoTwo \
     SmallMachine1611Table SmallMachine1611Window SmallMachine1611 \
     SmallMachineBound SmallMachineCost SmallMachineCostCases SmallMachineCredit \
+    SmallMachine1494Psi SmallMachine1494Top SmallMachine1494Prefix SmallMachine1494Pattern \
+    SmallMachine1494Stay SmallMachine1494Sandwich \
     SmallMachineCreditCases SmallMachineColumn SmallMachineCycling SmallMachineWindows \
     SmallMachineExtension1494 \
     SmallMachinePermutation SmallMachineWideCycles \
