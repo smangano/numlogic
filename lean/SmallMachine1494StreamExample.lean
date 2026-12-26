@@ -49,7 +49,7 @@ theorem trace_value {w : Nat → Word} (h : Chain w) (n : Nat) :
   | succ n ih =>
     rw [trace,pack,List.foldl_append,List.foldl_cons,List.foldl_nil,← pack,ih,append_digit (h.edge n)]
 
-private instance decCopies (m b : Nat) : (k y : Nat) → Decidable (Copies m b k y)
+instance decCopies (m b : Nat) : (k y : Nat) → Decidable (Copies m b k y)
   | 0, _ => isTrue trivial
   | k+1, y => by
     rw [Copies]

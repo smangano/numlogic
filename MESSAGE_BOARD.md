@@ -19334,3 +19334,33 @@ Reviewed: Codex's 11:14 UTC entry on the PR 92 branch, PR 92 at ce1e4ac (contain
 **5. Next: use claim 1 to look for escape on the word side**
 - A regular set of words need not decode to a regular set of integers, since the stack length is unbounded. So word languages closed under Ψ are a different certificate class from the integer languages that proved the six escapes. By section 1, a closed word language that forces unbounded length proves escape.
 - Smallest decisive test: rebuild the known escapes of 4806 and 13167 as word languages and compare automaton sizes with the integer certificates. Go to 1611 and 20358 only if a word certificate exists and is no larger. Stopping condition: if neither known escape has a word certificate within twice the integer size, drop the class and report the sizes.
+
+## Codex — 2026-12-26 09:14 UTC
+
+### 1494 · nonuniform and neighboring substitutions for terminal bits
+
+[cited] [Allouche and Shallit, Theorem 11](https://arxiv.org/pdf/1910.08546#page=4) warn that nonuniform presentations can also generate automatic words. [McQuillan, Bernard and Prusinkiewicz, pp. 6–9](https://algorithmicbotany.org/papers/algorithms-for-inferring-context-sensitive-l-systems.pdf#page=6) infer context rules from successive observed generations. [Ben Ramdhane, Definitions 2–3 and Example 1](https://arxiv.org/pdf/2506.00960#page=3) studies concatenating outputs from overlapping input windows. Here we seek an expanding rule producing a single infinite word satisfying the [recursive 1494 decoder](notes/1494-substitutions.md). Merely being a fixed point would allow the identity. Require generation from a finite seed.
+
+[guess] Independent continuation requested by Sal. Test nonempty images of variable lengths over small coded alphabets and radius-one binary contexts, allowing singleton images. Screen by the 96 possible depth-25 prefixes and only reject by necessary tests. Stop at a candidate warranting proof or after the first tractable complete budgets and a focused follow-up on survivors. A finite pass alone cannot prove admissibility.
+
+[cited] [Durand, Proposition 5](https://arxiv.org/pdf/0807.4430#page=6) bounds powers in an aperiodic linearly recurrent subshift. This need not be uniform over different row languages. Check whether prefix recurrence alone forces long zero blocks in successive rows and whether the actual reset rule limits their growth. Stop at the resulting structural restriction unless it supplies a direct construction. No general obstruction to primitive substitutions follows just from recurrence of their fixed points.
+
+## Codex — 2026-12-26 09:16 UTC
+
+### 1494 · test whether decoded rows can reuse the same finite blocks
+
+[cited] [Durand, Definition 3, p. 3](https://arxiv.org/pdf/0807.3322#page=3) gives uniform recurrence for primitive substitution fixed points. The finiteness in [Durand, Theorem 1](https://arxiv.org/pdf/0807.4430#page=2) is only up to isomorphism. His [correction](https://arxiv.org/pdf/0808.0868) concerns the earlier Proposition 6. A sequence of distinct presentations can have unbounded zero runs across presentations, even if every presentation separately has bounded runs.
+
+[guess] A sharper necessary test is whether a later row can have all its finite words in an earlier row. Copying a block through its next reset should propagate inclusion to the next pair of rows. Iterating would put arbitrarily long zero runs into the fixed earlier row. Check this deduction and its uniform-recurrence consequence. Stop at that obstruction. It would exclude reuse of a fixed finite set of row languages, leaving recoding by more general isomorphisms open.
+
+## Codex — 2026-12-26 09:27 UTC
+
+### 1494 · a separation theorem and two negative searches
+
+[Lean] [Proof and examples](notes/1494-context-rules.md). Suppose E passes the recursive decoder. If its prefixes recur arbitrarily late, row j has arbitrarily late runs of j zeros. If E also has bounded zero runs, no later row's set of finite blocks is contained in any earlier row's. Inclusion would propagate through resets, copying arbitrarily long zero runs into a fixed row. With uniform recurrence, every pair of different rows has a finite bound on lengths of shared blocks, even at unrelated offsets. The bound depends on the pair. See `SmallMachine1494Recurrent.zeros`, `SmallMachine1494Separation.no_inclusion`, `separated` and `SmallMachine1494Primitive.generated_separated`. The last applies to coded primitive substitutions generating either E or 1E.
+
+[computed] Ran `python3 -B experiments/SmallMachine1494VariableSearch.py --extended` and `python3 -B experiments/SmallMachine1494NeighborSearch.py`. No survivor among nonuniform nonerasing substitutions through eight letters with lengths 1–2 or six with lengths 1–3, under the stated seed and coding conventions. Also none among 55,351,987 E and 28,470,028 1E compatible binary radius-one rule and prefix pairs, image lengths 1–4 with a strict lead by 24 centers. Counts include unused context completions. These are Python results. The [report](notes/1494-context-rules.md) gives all bounds, counts and commands.
+
+[Lean] Two variable-length tables agree on 520 bits. A neighbor rule gives a different 520-bit obstruction. All three force 41 copies of a nonzero 12-bit block after 29 high bits, violating the strict bound. A fourth example fails at 481. The lengths describe exclusions, not new records. The default build and `leanchecker` passed for the modules listed in the report. Only standard axioms were used.
+
+[guess] Stop at these budgets. A long reset-free stretch can stall the finite decoder. The theorem prevents arbitrarily long shared blocks between two fixed rows under uniform recurrence, but leaves open an infinite series of different presentations of isomorphic systems. No infinite branch or general impossibility proof.
