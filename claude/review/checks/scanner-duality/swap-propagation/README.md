@@ -9,3 +9,5 @@
 - `rank3.py`: independent rank of the three-tick weight system (about 80 s).
 - `sat.py K [N]`: the same question as `jump.cpp` by SAT (`pip install python-sat`), window free to jump. N counts rows after the first row below the birth. K = 7 takes about two minutes.
 - `edge.cpp R|L K G J T`: rigorous speed limits for the right or left edge of a disagreement, e.g. `R 4 1 1 48`.
+- `wall.py`: the wall law, exhaustive on its cells and on the 43 known cycles at every lag (a few seconds).
+- `reach.cpp R|L K G T`: edge speeds over the edge states a birth can reach, e.g. `L 3 1 60`. This is where the law was first seen.

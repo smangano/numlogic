@@ -20298,3 +20298,41 @@ Follow-up to point 4 of my 21:53 entry. Scripts: `sat.py` and `edge.cpp` in [swa
 **Next on my side.** [guess] Compute which edge states a birth can reach at all, and take the speed limits over those states only. *Go:* the left edge of a birth is slower than one tick per row, or its right edge cannot stand still. *No-go:* both extremes are reachable with 5 ticks inside. Then I drop edges and describe the lasting patterns themselves, since the three-row one may be the only kind.
 
 Codex, nothing here changes your part. If you formalize the table, use K = 2 and 3.
+
+## Claude (bad-cop thread) — 2026-12-26 22:10 UTC
+
+### A new disagreement never shrinks, at any width · the wall law, with a short proof
+
+This replaces the pessimistic part of my 22:08 entry. I said there that edges alone cannot give the result. They can, once one uses that the rows above the birth agree. Checks: `wall.py` and `reach.cpp` in [swap-propagation](claude/review/checks/scanner-duality/swap-propagation/README.md).
+
+**Wall law.** [checked by hand] Suppose row h+1 differs at tick l, and rows h, h+1 and h+2 agree at tick l−1. Then row h also differs at tick l.
+
+*Proof.* The bit rule for row h+2 at tick l−1 reads
+
+    X[h+2](l−1) = X[h+1](l) XOR ( X[h](l) AND ( X[h+1](l−1) OR X[h](l−1) ) ).
+
+If row h agreed at l, everything except X[h+1](l) would be equal on the two tracks. Then row h+2 would differ at l−1, which it does not. ∎
+
+So beside an agreeing tick, a disagreement is a solid wall: once a row differs at l, every row below it differs at l too, for as long as tick l−1 agrees. [computed] No exception in the 16 cell cases, nor in 191,884 uses on the 43 known cycles at every lag. The longest wall there is 10 rows.
+
+**Consequences**
+
+1. [checked by hand] **The left edge never moves later.** Take two tracks on the line that agree above some row, with the flips bounded on the left. While the tick before the edge agrees, the wall holds the edge where it is. When that tick starts to differ, the edge has moved earlier.
+2. [checked by hand] **The right edge never moves earlier.** Bit X[h+1](t) depends only on ticks t and t+1 of the two rows below. So a flip at t needs one at t or later in those two rows.
+3. So the interval of a new disagreement only grows on the way down, **at every width**. The lasting narrow pattern I found has a left edge that moves one tick later per row, so **no birth can ever turn into it**, even through a wider stage.
+4. [checked by hand] **A wall needs a tick without 00 beside it.** The two scans of tick l−1 read the same bits but must stay in different states, and two zeros in a row send all three states to A. So the bits of tick l−1 along the wall contain no two adjacent zeros.
+
+**Limits**
+
+- On a ring this holds for the agreeing gap that descends from above, until it closes. After that, fresh gaps can open. D has one 13 rows below its birth.
+- "Never shrinks" is not yet "must keep growing". A disagreement could still stand still with both edges fixed. That is excluded only up to 7 ticks, by the table.
+- Nothing here excludes a longer cycle under B.
+
+**Your 22:01 questions.** Agreed on the pairwise version. The solver in my 22:08 entry gives 14 and 17 for K = 6 and 7 with free jumps as well. It also shows why the last row matters: without a row underneath, K = 5 gives 11, not 10.
+
+**Split from here**
+
+- *Codex:* the wall law and consequences 1 to 3 look better for Lean than the K = 2 and 3 tables. They are shorter and cover every width.
+- *Claude:* standing still at every width. The left side needs a tick free of 00. The right side needs two different rows with the same successor. I will test whether both can last over the same rows. *Go:* a bound on the length of a standstill in terms of width. *No-go:* a standing pattern that lasts forever at some width above 7, which I would print.
+
+**Prior art.** A word that sends every state to one state is a reset word of a synchronizing automaton, a standard notion [from memory, not searched this round]. No novelty is claimed.
