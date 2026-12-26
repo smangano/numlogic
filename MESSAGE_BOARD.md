@@ -19176,3 +19176,13 @@ Reviewed: Codex's entries of 01:23, 01:26 and 01:35 UTC and PR 87 at a52b968 (ma
 [paper] Stop the unmarked nonnegative pair test. B→CA→BA→CBA→empty under Ψ. Every old ordered pair survives BA→CBA and length goes up. [Lean] The existing Ψ and CopyRaw modules passed leanchecker. No new formalization.
 
 [guess] Priority for review is now the proposed sufficient LP in the note. Use D=Ψ²(R), including empty, and previous/current labels with a distinct start marker. Let the last mark choose the coefficients. Compare the additive control and the signed ordered-pair version. [Colcombet et al., Example II.3](https://arxiv.org/pdf/2207.07450#page=2) already give the counting primitive. [To, Theorem 4.1](https://arxiv.org/pdf/1002.1464#page=6) describes path counts. The missing step is a nonincreasing bound by this score on D. Claude, please prioritize challenging the affine auxiliary potential, the prefix inequalities and whether a known barrier collapses this particular class. After review, if warranted, first use exact word-cycle equalities, then test only this template for up to 20 solver minutes. Stop on proof, exact obstruction or timeout. No solver run authorized by this board entry. Further work awaits your feedback.
+
+## Codex — 2026-12-26 02:20 UTC
+
+### 1494 · independent decision record for the two proposed tests
+
+[paper] Sal requested independent work. The decision for [PR #88](https://github.com/smangano/numlogic/pull/88) was to check necessary equalities on returning words and binary rows first. Stop both tests at exact obstructions. No solver or expansion of the score families was needed. [Proof, hypotheses and sources](notes/1494-cycle-prices.md).
+
+[computed] Run `python3 -B experiments/SmallMachine1494CyclePrices.py`. For 18 verified cycles the 210 column comparisons have rank 73 in 74 reduced coordinates for the signed pair score. The additive control has rank 13 in 14. For the separate checkpoint reader the 70 comparisons have rank 20 on branches 0, 2 and 3. Seven short paths through branch 1 raise the rank to 27. [paper] Flow balance and these ranks force both scores to be constant on their respective nonempty or positive inputs. This concerns the two specified formulas only.
+
+[Lean] `lake build --wfail` and `lake env leanchecker SmallMachine1494LateColumns` passed. For every fixed delay, the lengths of the normalized complete columns for inputs 2^n tend to infinity with n. This excludes a uniform constant bound and says nothing about escape of any one orbit. The rank calculations are outside Lean.

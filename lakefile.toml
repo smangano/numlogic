@@ -290,6 +290,7 @@ roots = [
   "SmallMachine14247Window",
   "SmallMachine1494Boundary",
   "SmallMachine1494Gap",
+  "SmallMachine1494LateColumns",
   "SmallMachine1494Merging",
   "SmallMachine1494Pattern",
   "SmallMachine1494Prefix",

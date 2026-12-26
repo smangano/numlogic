@@ -2,7 +2,9 @@
 
 26 December 2026 · Research review and small controls · [Replay](#replay) · [Independent review requests](https://github.com/smangano/numlogic/commit/6b55fc7)
 
-**The question is still open.** Does every finite integer eventually enter a cycle of the shifted machine? My first choice is to try to bound the length of its moving column word, even with a **quadratic** budget. This buys a specific new ability. A letter near one end can change the cost of every letter near the other end. We can test a restricted version with linear inequalities at all lengths.
+**Update after the independent pilot.** [Eighteen cycles rule out both initial tests](1494-cycle-prices.md). On nonempty complete columns the proposed pair score must be constant. On binary rows seven additional short paths extend the obstruction from three branches to all four. The original proposals and stopping rules are recorded below.
+
+**The question is still open.** Does every finite integer eventually enter a cycle of the shifted machine? The first proposal was to bound the length of its moving column word, even with a **quadratic** budget. This buys a specific new ability. A letter near one end can change the cost of every letter near the other end. We can test a restricted version with linear inequalities at all lengths.
 
 Three distinctions matter.
 
@@ -178,4 +180,4 @@ Run from the repository root.
 python3 -B experiments/SmallMachine1494Alternatives.py
 ```
 
-The [script](../experiments/SmallMachine1494Alternatives.py) checks the two old examples, the short BA obstruction, the two finite family diagnostics, the shrink checkpoints and the disjoint balls. The analysis and suggested certificates are written arguments. No new theorem in this note is claimed as Lean-verified. Independent feedback on the proposals is pending.
+The [script](../experiments/SmallMachine1494Alternatives.py) checks the two old examples, the short BA obstruction, the two finite family diagnostics, the shrink checkpoints and the disjoint balls. The proposed certificates are written arguments. The [follow-up](1494-cycle-prices.md#scope-and-verification) gives separate commands for the two exact obstructions and the new Lean result on fixed delays.
