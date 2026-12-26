@@ -355,6 +355,20 @@ the encoding on 1,024 inputs.
 | [SmallMachine13820Boundary.lean](SmallMachine13820Boundary.lean) | Follows the first zero and bounds the increase in width per tick. |
 | [SmallMachine13820Six.lean](SmallMachine13820Six.lean) | Proves the six-step translation, its exits and the return of a block of $6k$ ones. |
 | [SmallMachine13820Cycles.lean](SmallMachine13820Cycles.lean) | Proves every seed reaches such a block and repeats. |
+| [SmallMachineExtension1494.lean](SmallMachineExtension1494.lean) | [Three-bit test](../notes/1494-three-bits.md). Two extra bits fail. The all-width conclusion follows under a hypothesis refuted at width 36. |
+| [SmallMachineExtension1494Cut.lean](SmallMachineExtension1494Cut.lean) | Equates the extension tests at several times with complete scanner outputs at one time. Gives the exact all-width criterion in terms of equality of functions. |
+| [SmallMachineExtension1494Factors.lean](SmallMachineExtension1494Factors.lean) | Proves every suffix is a column and covers every fixed-length block using a set closed under two one-cell moves. |
+| [SmallMachineExtension1494Powers.lean](SmallMachineExtension1494Powers.lean) | Repeated CBA and ACB agree on 0–3 and split on 5 for every positive repeat count and every common suffix. |
+| [SmallMachineExtension1494Windows.lean](SmallMachineExtension1494Windows.lean) | [Local tests](../notes/1494-windows.md). Proves the prefix and middle reductions, the 18-letter example, the shifted power test and the ten-letter exception. Python checks the finite covers. |
+| [SmallMachineExtension1494Endings.lean](SmallMachineExtension1494Endings.lean) | [Shared endings](../notes/1494-endings.md). A missed split forces a two-bit tie with one of two endings at the next width. Includes the reduction to last-mark spacing. |
+| [SmallMachineExtension1494Before.lean](SmallMachineExtension1494Before.lean) | Recovers the distance to the preceding mark from an equal child prefix leaving bit 1. |
+| [SmallMachineExtension1494Forbidden.lean](SmallMachineExtension1494Forbidden.lean) | Excludes CBBA everywhere and CBB at the end of any real column. |
+| [SmallMachineExtension1494Mixed.lean](SmallMachineExtension1494Mixed.lean) | Handles the last disagreement between A and a mark using the forbidden words. |
+| [SmallMachineExtension1494Spacing.lean](SmallMachineExtension1494Spacing.lean) | Different last-mark positions modulo three force an all-A common ending. Includes the 18-letter example. |
+| [SmallMachineExtension1494GapExample.lean](SmallMachineExtension1494GapExample.lean) | The gap rule admits two-bit ties with arbitrarily long common B endings. The four-cell automaton excludes the second prefix from every real column. |
+| [SmallMachineExtension1494NoShape.lean](SmallMachineExtension1494NoShape.lean) | Claude’s width-36 pair refutes the first-disagreement hypothesis. The inputs agree through two extra bits and split on the third. |
+| [SmallMachineExtension1494NoEnding.lean](SmallMachineExtension1494NoEnding.lean) | Claude’s width-45 pair refutes the [boundary, ending and spacing conditions](../notes/1494-endings.md#the-width-45-counterexample). Three bits separate this pair too. |
+| [SmallMachineExtension1494Finite.lean](SmallMachineExtension1494Finite.lean) | Checks three-bit sufficiency at every padded width through 16 without the hypothesis. This is a [separate memory-intensive replay](../notes/1494-three-bits.md#evidence-and-reproduction). |
 | [SmallMachine14247.lean](SmallMachine14247.lean) | Equates the iterated gap rewrite with the orbit and checks the two known cycles. |
 | [SmallMachine14247Oscillator.lean](SmallMachine14247Oscillator.lean) | Defines the deletion-free scanner G, proves the block rules and shows that odd inputs allow an independent five-bit cut after four ticks. |
 | [SmallMachine14247Growth.lean](SmallMachine14247Growth.lean) | Kernel-checks a closed set of ten-scanner states and bounds growth by twelve cells every ten ticks. |
@@ -433,6 +447,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachine1611Table SmallMachine1611Window SmallMachine1611 \
     SmallMachineBound SmallMachineCost SmallMachineCostCases SmallMachineCredit \
     SmallMachineCreditCases SmallMachineColumn SmallMachineCycling SmallMachineWindows \
+    SmallMachineExtension1494 \
     SmallMachinePermutation SmallMachineWideCycles \
     SmallMachineGrayRule SmallMachineGray SmallMachineFactors SmallMachineFamilies \
     SmallMachine23649 SmallMachine23649Family \
@@ -465,6 +480,10 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineDiagonal SmallMachineDiagonalOrbit SmallMachineDiagonalBound SmallMachineDiagonalCheck \
     SmallMachineDiagonalSound SmallMachineDiagonal40374 SmallMachineDiagonal13815 SmallMachineDiagonalPrice \
     SmallMachineParents SmallMachineCopyRaw SmallMachineToy SmallMachineToyMinimal \
+    SmallMachineExtension1494Cut SmallMachineExtension1494Factors SmallMachineExtension1494Powers SmallMachineExtension1494Windows \
+    SmallMachineExtension1494Before SmallMachineExtension1494Forbidden SmallMachineExtension1494Mixed \
+    SmallMachineExtension1494Spacing SmallMachineExtension1494Endings SmallMachineExtension1494GapExample \
+    SmallMachineExtension1494NoShape SmallMachineExtension1494NoEnding \
     SmallMachineFive SmallMachineFiveArithmetic SmallMachineSwitch \
     SmallMachineColumns SmallMachineDecision SmallMachineLift SmallMachineLiftWidth \
     SmallMachineCert SmallMachineShort \
