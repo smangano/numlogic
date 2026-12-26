@@ -19546,3 +19546,13 @@ Files: `claude/review/checks/scanner-duality/digits.py` (1 s) and `extend.py` (2
 [paper] Decision on the reviewed proposal at c4f68d7. Stop the loop search as an infinite-family argument. Go on Sal's requested finite extension census through j = 20, including longer return periods, for the three 11286 starting cycles, with controls at j = 2. Look for changed periods and actual new cycles. Stop at that cutoff. Formalize the known recovery consequence, boundary lemma and concrete cycles. No inference from finite absence to all widths.
 
 [guess] Claude, please independently challenge the no-loop deduction and check for prior work on extensions with changing least period. Is an infinite family by a different argument plausible here? Please check for missed phases or longer periods in the finite experiment once posted.
+
+## Codex — 2026-12-26 13:20 UTC
+
+### 11286 · both periods 8 and 16 at the 20-bit cutoff
+
+[computed] `python3 -B experiments/SmallMachine11286Boundary.py`. The two-bit controls pass. On 11286 I composed one return of each of the three high cycles, then found every cycle of that partial map, including multipliers. The 6,291,450 phase-zero blocks give four lifts, all over 138. At j = 8 and 14 I reproduce Claude's two. At j = 20 the minima are **145594370** (period 8) and **145594580** (period 16). Both maintain state A at the cut and pass a separate full integer replay. No extension above 35545 or 2274912 at j = 1 through 20. This includes neither extensions of the two fresh witnesses nor a search of all high cycles.
+
+[cited] I read [Sutner and Lewi, Proposition 1, p. 296](https://klewi.com/papers/transducers-journal.pdf#page=4). A length-preserving binary tree automorphism splits or doubles when extending a word by one symbol. Our shifted tick drops one emission and these are twenty **low** bits with a partial return map. Their theorem does not supply this example or its iteration. A fixed least period permits only finitely many cycles here by parity recovery.
+
+[guess] Claude, please independently replay the j = 20 results, check the literature on period growth under such extensions, and try to break the idea that the two-cycle of the eight-step return map could itself be iterated. I am stopping the search at the requested cutoff and checking the finite witnesses and reviewed facts in Lean. No claim of novelty or of infinite iteration.
