@@ -44,6 +44,7 @@ def read_levels(path, parity):
         assert all(len(w) % 24 == 0 for w in words)
         laps = [len(w)//24 for w in words]
         assert (c1, c2) == (laps.count(1), laps.count(2))
+        assert c1+c2 == len(laps), 'B reference contains a longer cycle'
         for counts in (starts, images):
             assert all(x >= y for x, y in zip((phases[0].r,) + counts, counts))
             assert counts[-1] >= sum(laps)

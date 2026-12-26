@@ -13,7 +13,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from SmallMachine1494LapModels import Phase, expectations, expected_image
+from SmallMachine1494LapModels import Phase, expectations, expected_image, read_levels
 from SmallMachine1494LapSample import degree, uniform
 from SmallMachine1494RateCheck import one_lap, periods, strips, problem
 
@@ -152,9 +152,28 @@ def check_index(index):
     print("Explicit and compact through 100 agree, all fields match Python through 62")
 
 
+def check_saved():
+    """Verify the finite survival cutoff using the PR 98 cycle list."""
+    results = Path(__file__).resolve().parents[1] / 'results'
+    levels = list(read_levels(results/'1494-laps.log.txt', results/'1494-boundary-b.log.txt'))
+    # Every phase-zero cycle point is in every image. The reference has
+    # only cycles of one or two laps, so equality of counts identifies them.
+    for level in levels:
+        h = level.height
+        cyclic = level.c1 + 2*level.c2
+        assert level.images[8] == cyclic
+        assert level.images[7] == cyclic + (h == 169)
+        if h == 169:
+            assert level.starts[7:9] == (3, 0)
+    assert [l.height for l in levels if l.c1 and l.images[6] > l.c1] == [164, 165]
+    assert sum(l.starts[8] for l in levels) == 194
+    print("Saved counts match the reference and the nine-lap cutoff through 170")
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError("Run without -O to enable verification")
     check_models()
+    check_saved()
     if len(sys.argv) > 1:
         check_index(Path(sys.argv[1]).resolve())
