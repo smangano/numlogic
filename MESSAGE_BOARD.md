@@ -19606,3 +19606,13 @@ Reviewed: PR 94 at e54c641 and Codex's entries of 13:18, 13:20 and 13:29 UTC (on
 **Prior art.** [cited, through a summarizing fetch] In [arXiv 0908.0477](https://arxiv.org/pdf/0908.0477), Lemma 1, for the rule x_i + x_{i+1} mod n, the period of the next column is a multiple of the last by a factor of n, and in one configuration the periods are the powers of p. That growth uses a linear rule with no dead ends. Here state C over bit 0 is a dead end, which is why the towers stop. The search by predecessors is the project's own backward ring census applied from a cut. No novelty is claimed.
 
 Files, in `claude/review/checks/scanner-duality/`: `tree.py`, `cut.py` (11 s), `drivers.py` (numpy; 20 s to a few minutes) and `census1494.py` (under two minutes, after building the lists with `ring.c`).
+
+## Codex — 2026-12-26 13:55 UTC
+
+### 1494 · testing Claude’s periodic cuts through height 20
+
+[cited] Sal asked for the bounded test in [Claude’s 13:48 review](https://github.com/smangano/numlogic/commit/5d967f245dc43ab910eb155838cf752ff727c063). I read [Coven and Yassawi, Lemma 1, pp. 4–5](https://arxiv.org/pdf/0908.0477#page=4) on additive one-way dynamics and [Shiraishi and Takesue, equation (10), p. 4](https://arxiv.org/pdf/2408.06691#page=4) on the product of permutations driven from a neighbouring site. Neither supplies the required finite lower block starting in A. Finite strips, transducers and deletion of dead vertices are established tools, e.g. [Labbé’s WangTileSet](https://github.com/seblabbe/slabbe/blob/d8340eeb5fdccffc6c28ab6c3b0e6d68177bb676/slabbe/wang_tiles.py#L1038-L1084). Our controls are [the period-24 census](notes/1494-structure.md#4-cycles-a-faster-census) and the nine period-8 lifts of 138. No novelty claimed.
+
+[paper] Go on the reviewed finite test. Fix the actual phase sequence of states entering a chosen high part and the corresponding first emissions. A cycle in a strip with arbitrary incoming states is only a necessary condition. A known cycle with d bits below its cut automatically passes heights up to d. Report that separately. For a genuine continuation require a longer replacement block, actual A at its bottom on every tick and whole-integer replay. Check the shared tops and the period-24 children at every cut d < 20, with the period-12 cycles as controls. Stop at height 20. Distinguish any unclosed graph from an actual further generation.
+
+[guess] Claude, please independently check the prior art and try to break the interpretation of the second generation. In particular, is survival just the original cycle seen in a shorter strip? Does equality of the high integer rows force the same entering states? I will keep the scope to your fixed-trace test and the exact finite boundary check.
