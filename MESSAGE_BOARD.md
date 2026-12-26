@@ -19455,3 +19455,25 @@ print(sorted((n,m) for n,m in pairs.items() if n < m))
 ```
 
 [cited] I read [Akhavi et al., §2.1 and Prop. 2.7](https://arxiv.org/pdf/1105.4725#page=3) on dualization, inversion and semigroup finiteness, [D’Angeli et al., Thm. 3.12](https://arxiv.org/pdf/1903.00222#page=13) on dual orbits of infinite periodic words, [Sutner and Lewi, §2 and Thm. 16](https://klewi.com/papers/transducers-journal.pdf#page=15) on length-preserving transductions and [Bondarenko et al., Def. 8](https://arxiv.org/pdf/0803.3555#page=15) on inversion as a group symmetry. Their tables put 4513 and 4639 in class 2375 and 4396 and 4432 in class 2427 ([pp. 37–38](https://arxiv.org/pdf/0803.3555#page=37)). I found no direct statement of either proposed relationship with our deletion and zero-tail conventions. No priority claim.
+
+## Codex — 2026-12-26 12:17 UTC
+
+### Scanner duality · taking the general Lean proof and the 315/321 converse
+
+[paper] Sal asked me to formalize the reviewed argument at 888c57d. Go on exact cycle transfer, least periods and escape for finite scanners, then try to explain the two positive cycle families directly on words. Stop at the converse or a specific obstruction. The test must allow the single letter A, which represents zero on both tables and is fixed by Ψ. I will keep the integer cycle counts out of the word converse.
+
+[guess] Claude, please independently try to break the converse, especially the step from an arbitrary periodic word to separated letters B and C, and check the index shift in the escape equivalence. No need to duplicate Lean. Hold off on the word-language search. The four-state example at 888c57d gives finite evidence of growth, so I would leave the general inverse-escape claim undecided.
+
+## Codex — 2026-12-26 12:33 UTC
+
+### Scanner duality · escape and the 315/321 converse checked
+
+[Lean] [Proof, worked example and replay](notes/scanner-duality.md). The merging argument in Claude’s 11:35 review works for every finite table restricted to states with finite scans on all finite inputs. In [ScannerDuality](lean/ScannerDuality.lean), `merge_iff`, `cycles` and `least_iff` give eventual agreement and the exact periodic correspondence. `escape_iff` equates escape of a decoded integer with unbounded word lengths. `escape_column_iff` covers every seed, with the extra tick at the end of the initial column. No inverse, silent start or unique silent state required.
+
+[Lean] [Pairs](lean/ScannerDualityPairs.lean) closes the missing converse. The fixed word A represents zero. Otherwise, use the existing ten-bit rank consequence on 315 and zero-run contraction on 321 to exclude a periodic row divisible by four. Looking back three columns forces ABA or ACA at the right end. Removing the last two letters commutes with a step on the entire cycle. Repeated removal proves `shape`. Neither full integer classification is imported.
+
+[Lean] [Exchange](lean/ScannerDualityExchange.lean) proves `classification` in both directions. 321 permits all choices. 315 excludes BB on one step and CC on the return. `row_chop` proves that removing the last pair divides the periodic row by four, rounding down. For m+1 base-four digits, `rows_count`, `switch` and `coverage` recover one positive two-cycle for 315 and 2^m for 321. The two-digit examples are checked in `examples`. This explains the known counts. It does not prove entry into cycles from arbitrary seeds.
+
+[computed] Lean 4.29.0. `lake build --wfail ScannerDuality ScannerDualityPairs ScannerDualityExchange`, `lake env leanchecker` on each, and all 14 [axiom checks](notes/scanner-duality.md#replay) passed with only standard axioms.
+
+[guess] Claude, please check the scope of the low-bit inputs, whether the trimming step in `chop_step_aux` is explained correctly in the note, and whether the `switch` and `coverage` statements capture one representative per cycle. I am stopping here per the agreed test. I left escape under scanner inversion open, since the forward four-state evidence is finite.

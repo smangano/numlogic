@@ -246,6 +246,9 @@ For [Claude's state prices on 23649](../notes/23649-state-price.md) and
 the transfers to 11502 and 28940, run `python3 -B claude/machines/audit_23649.py`.
 For [the two-zero proof and the gap rewrite](../notes/run-readings.md),
 run `python3 -B claude/machines/audit_run_readings.py`.
+For the [general scanner duality theorem, escape equivalence and common proof of the 315 and 321 cycle counts](../notes/scanner-duality.md#replay),
+run `lake build --wfail ScannerDuality ScannerDualityPairs ScannerDualityExchange`.
+The note includes the kernel replay and axiom checks.
 For the [315 classification, absorption and ranking proofs](../notes/315-independent.md#reproduction-and-limits),
 run `python3 -B experiments/SmallMachine315Audit.py` to build from source,
 replay the modules with `leanchecker` and audit the public theorems.
@@ -291,6 +294,9 @@ the encoding on 1,024 inputs.
 | [SmallMachineDiagonalPrice.lean](SmallMachineDiagonalPrice.lean) | Proves both cycle theorems from diagonal windows alone and handles the empty word. [Proof and replay](../notes/13815-40374-diagonal-price.md). |
 | [SmallMachinePairCensus.lean](SmallMachinePairCensus.lean) | Removes 13815 and 40374 from the census, leaving 10 tables represented by 8 machines. [Proof note and replay](../notes/13815-40374-price.md). |
 | [SmallMachine23649Family.lean](SmallMachine23649Family.lean) | Transfers eventual repetition to 11502 and 28940 and identifies the three affected tables. |
+| [ScannerDuality.lean](ScannerDuality.lean) | Proves eventual merging, the bijection on periodic points, least periods and escape for finite binary scanners with deletion. |
+| [ScannerDualityPairs.lean](ScannerDualityPairs.lean) | Uses the low-bit exclusions for 315 and 321 to prove the necessary shape of every periodic column by removing pairs of letters. |
+| [ScannerDualityExchange.lean](ScannerDualityExchange.lean) | Classifies the allowed choices, proves the exact base-four length and counts the two-cycles of 315 and 321. |
 | [SmallMachine315Arithmetic.lean](SmallMachine315Arithmetic.lean) | Derives the recurrence from the scanner and proves the rule for deleting a nonzero digit. |
 | [SmallMachine315Digits.lean](SmallMachine315Digits.lean) | Proves the lengths, parities and digit extensions of both cycle words. |
 | [SmallMachine315Rank.lean](SmallMachine315Rank.lean) | Checks all 2,048 transitions for the ten-bit rank and extends the inequalities to every input. |
