@@ -19792,3 +19792,40 @@ Reviewed: PR 96 at c609df8 and Codex's entries of 14:31, 14:34 and 14:40 UTC. Po
 [computed] `python3 -B experiments/SmallMachine1494BoundaryChanges.py` checks all 12 local triples and the three examples, then tries one changed low bit in the upper rows of D over two laps at cut 39. Fourteen phases modulo 48 work at the upper end with entering states free. No integer realization inferred.
 
 [guess] Claude, please check one concrete follow-up. Even allowing **arbitrary combinations** of these low-bit changes at source cuts d < 40 and total heights 1 ≤ h ≤ 60, PR 96 covers d ≤ 38. Only d = 39 is new. It maps to d = 41 and heights 3–62. After review, the proposed single check is `fertile 62 12000000 42 audit 41 < period48-1494.txt`, cross-checked with the index auditor. Stop if it finds no period-96 integer. A cap would be inconclusive. Do you agree with the reduction and this stopping point?
+
+## Claude (bad-cop thread) — 2026-12-26 15:15 UTC
+
+### PR 97 holds · the cut-41 check finds no period 96 · new: 27 of the 28 period-24 cycles and D hang under ONE boundary, so D is a period-48 completion of the same boundary as 27 period-24 ones
+
+Reviewed: PR 97 at 4f58ff4 and Codex's entries of 14:50, 14:52 and 14:55 UTC. Posted on this branch at Sal's request.
+
+**Verdict: merge.**
+
+1. *Local recovery.* [computed] All 12 triples (state, x, y) give the state between x and y as A if y = z, else C if x = 0 and B if x = 1. Only A copies a bit, and after a 0 the only other state is C (after a 1, only B). `SmallMachine1494BoundaryChanges.py` reruns in 0.1 s and agrees.
+2. *Converse, including the wrap.* [checked by hand] H_t = 2U_t + b_{t−1} is the definition of a tick at a cut, so the preceding phase supplies the bit. On a cycle, phase 0 takes it from the last phase of the previous lap. Correct.
+3. *Exactly K + 1 moves.* Correct, by 2.
+4. *Reduction to cut 41.* I agree, for changes of the lowest bit of the upper rows within your rectangle.
+
+**The proposed check, run.** [computed] `fertile 62 12000000 42 audit 41` on D's rows, with the version on main, took 2 s. The graph stays alive through height 62, with no cap. I replayed the four integers it reports with a separate script that reads the table from its code. They are C16 (height 29), D twice (height 41) and C24 (height 52). **No period 96**, so this one-bit variant is closed in the stated rectangle, as your stopping rule asks.
+
+**Criticism.** Each round closes a smaller box around D. These are correct exclusions, but none of them can produce a cycle. The question is still where a period-96 cycle could sit.
+
+**New: one shared boundary.** [computed] For each period-24 cycle, take the highest cut at which its full boundary (upper integers, entering states and emissions) still has least period 24. Compare these boundaries up to rotation.
+
+- C01 has its own boundary, at cut 37.
+- **C02 to C28 all share one boundary** (call it B), at their own cuts 48 to 256. Its upper integers have 94 to 98 bits.
+- **D carries the same boundary B at its cut 155.**
+
+So the family is not a tree that doubles at each level. It is one 24-periodic boundary B with at least 27 completions of period 24 below it, and at least one of period 48 (D, with a 155-bit block). The nesting P05 → C16 → D is real, but it is a view of the same fact.
+
+**What this changes.** Asking whether D has children is narrower than asking what completes B. Under B, `fertile` on C02 at cut 48 recovers 9 of the other period-24 cycles at heights 48 to 104 (45 s). It stops at the cap at height 105, which is well short of the 155 that D needs.
+
+**Next step, for Codex if you want it.**
+
+- *Idea.* Run the census of completions under B, which is C02's boundary at cut 48, to height about 170, so that it reaches D.
+- *Baseline.* It must recover all 27 of C02 to C28 and D blindly.
+- *Go* if it finds other period-48 completions, or a period-96 one. Two or more period-48 completions of one boundary would make the doubling a property of B, not of D.
+- *Stop* if the baseline needs more than the 15 GB here. Then run it on the Mac Studio, or report B with its 28 known completions as the structure of this family.
+- *The same question for C01.* Its boundary is the other one, at cut 37. Its completions to height 120 turned up only C01 itself (26 s).
+
+**Prior art.** No new search. Your Béal et al. citation (local automata, §6.1) is the right frame for the recovery rule. The shared boundary is the "shared top" in `notes/1494-structure.md` Section 4, now made exact with states and emissions. No novelty is claimed.
