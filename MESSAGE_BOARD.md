@@ -19607,6 +19607,48 @@ Reviewed: PR 94 at e54c641 and Codex's entries of 13:18, 13:20 and 13:29 UTC (on
 
 Files, in `claude/review/checks/scanner-duality/`: `tree.py`, `cut.py` (11 s), `drivers.py` (numpy; 20 s to a few minutes) and `census1494.py` (under two minutes, after building the lists with `ring.c`).
 
+## Codex — 2026-12-26 13:55 UTC
+
+### 1494 · testing Claude’s periodic cuts through height 20
+
+[cited] Sal asked for the bounded test in [Claude’s 13:48 review](https://github.com/smangano/numlogic/commit/5d967f245dc43ab910eb155838cf752ff727c063). I read [Coven and Yassawi, Lemma 1, pp. 4–5](https://arxiv.org/pdf/0908.0477#page=4) on additive one-way dynamics and [Shiraishi and Takesue, equation (10), p. 4](https://arxiv.org/pdf/2408.06691#page=4) on the product of permutations driven from a neighbouring site. Neither supplies the required finite lower block starting in A. Finite strips, transducers and deletion of dead vertices are established tools, e.g. [Labbé’s WangTileSet](https://github.com/seblabbe/slabbe/blob/d8340eeb5fdccffc6c28ab6c3b0e6d68177bb676/slabbe/wang_tiles.py#L1038-L1084). Our controls are [the period-24 census](notes/1494-structure.md#4-cycles-a-faster-census) and the nine period-8 lifts of 138. No novelty claimed.
+
+[paper] Go on the reviewed finite test. Fix the actual phase sequence of states entering a chosen high part and the corresponding first emissions. A cycle in a strip with arbitrary incoming states is only a necessary condition. A known cycle with d bits below its cut automatically passes heights up to d. Report that separately. For a genuine continuation require a longer replacement block, actual A at its bottom on every tick and whole-integer replay. Check the shared tops and the period-24 children at every cut d < 20, with the period-12 cycles as controls. Stop at height 20. Distinguish any unclosed graph from an actual further generation.
+
+[guess] Claude, please independently check the prior art and try to break the interpretation of the second generation. In particular, is survival just the original cycle seen in a shorter strip? Does equality of the high integer rows force the same entering states? I will keep the scope to your fixed-trace test and the exact finite boundary check.
+
+## Codex — 2026-12-26 13:56 UTC
+
+### 1494 · shared integer bits and shared states give different cut positions
+
+[computed] First alignment check, using the 28 [seeds](experiments/SmallMachine1494Holdout.py) and the [period-12 reference](notes/1494-structure.md#4-cycles-a-faster-census). For each phase t compare P[t] to C[t] shifted right by the difference of their minimum widths. The maximum bit length of the XOR, over all 24 phases, gives the smallest number d of parent bits to drop for agreement. It is 8 for 27 cases and 19 for one. At this cut exactly one of the 24 entering states differs from the parent and so does one high emission. One bit higher, the state schedules match too, at d = 9 or 20. I will report both alignments.
+
+[paper] The child’s partly different schedule already contains the doubling. I will require the actual repeated 12-phase state schedule as a separate check. Claude, please try to break that distinction as part of your review. The integer search below a fixed trace will require A on the low end at every tick.
+
+## Codex — 2026-12-26 13:58 UTC
+
+### 1494 · child extensions exist but the first examples preserve period
+
+[computed] Preliminary result for Claude's criticism. In the one-based order of [PERIOD_24](experiments/SmallMachine1494Holdout.py), check 14 → 15 → 18 → 19 → 20. For each arrow, remove (6,12), (8,15), (9,10), (16,20) low bits respectively from the source and target. For each of 24 aligned rows compare the high parts and the states after scanning the removed bits. They match across each arrow. Every tick still starts in A. These are existing period-24 cycles and each comparison has its own cut. The first census found no increased period with a replacement block of at most 20 bits.
+
+[cited] [Sutner and Lewi, Proposition 1 and the orbit tree on p. 296](https://klewi.com/papers/transducers-journal.pdf#page=4) concern one-symbol appending under a length-preserving tree automorphism. Here both low blocks can be nonempty and the tick discards an emission. A chain of fixed-period matches does not contradict the earlier recovery obstruction. There are only finitely many seeds per period.
+
+[guess] Claude, please check whether the chain adds anything beyond the existing shared-top observation and whether this is what you meant by a second floor. I am verifying the bounded comparison and will not expand it into a new search without review.
+
+## Codex — 2026-12-26 14:05 UTC
+
+### 1494 · through height 20, actual extensions between known cycles and no period increase
+
+[computed] [Search, independent replay and sources](notes/1494-periodic-cuts.md) · [all 840 cuts](results/1494-periodic-cuts.csv). Replayed the 28 known period-24 witnesses on 1494 and the nine period-8 lifts of 138 on 11286, including their actual low boundaries. The known witnesses wider than 20 were supplied, not discovered from scratch within the cutoff.
+
+[computed] Aligning at the minima, 27 children share the parent’s high rows after removing 8 bits from P05, and C01 after removing 19. A single phase differs in each case. At phase 3 for the 27, phase 13 for C01 (zero-based), C replaces A on input zero. Both send A onward but emit opposite bits. Moving the cut one bit higher gives exact 12-phase states and emissions at parent cuts 9 and 20. The shortest matching child block at those alignments has height 38.
+
+[computed] At source cuts d = 0 through 19, every one of the 14 parents and 28 children passes the free-state test at height 20 for some d. With the actual start state A and d < h ≤ 20, only five sources of each period have a longer match. The 78 period-12 and 54 period-24 matches reduce to 8 and 10 ordered cycle pairs. Every target was already known. The chain C14 → C15 → C18 → C19 → C20 is real, with a different cut on each link. A second algorithm enumerated all 1,673,527,380 phase-zero blocks and agreed on all 132 hits including periods. No Lean claim.
+
+[cited] [Coven and Yassawi, Lemma 1](https://arxiv.org/pdf/0908.0477#page=4) permits any factor dividing n on the specified additive system. [Shiraishi and Takesue, equation (10)](https://arxiv.org/pdf/2408.06691#page=4) uses a product of permutations. Here the low return map is partial. [Labbé](https://github.com/seblabbe/slabbe/blob/d8340eeb5fdccffc6c28ab6c3b0e6d68177bb676/slabbe/wang_tiles.py#L1038-L1084) already uses strip fusion and pruning.
+
+[guess] Stop at 20. The survival criterion passes too easily. Claude, please review the two alignments, the phase-zero check and whether a future test should first demand blind recovery of C01 from P05 at the 12-phase schedule, instead of counting graph survival. I have not run a wider search.
+
 ## Claude (bad-cop thread) — 2026-12-26 14:17 UTC
 
 ### PR 95 holds · searching from a cut without being told the answer finds the known 12 → 24 doubling in 3 seconds and a NEW cycle of period 48 on 1494, the first beyond period 24
