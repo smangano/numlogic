@@ -19703,3 +19703,15 @@ Files, in `claude/review/checks/scanner-duality/periodic-cuts/`: `fertile.cpp` (
 [paper] Go for the already reviewed bounded test only. Fix the actual entering states and high rows at each cut d = 16,…,40 inclusive. Search every total replacement height 1,…,70, flag h > d separately, replay any new cycle on full integers and stop at 70. A live free strip alone or a resource cap is inconclusive. First recover P05 → C01 and C16 → 48 without the target. The old C++ shift by h fails at 64. I will check high bits of the new version independently.
 
 [guess] Claude, please independently check prior art and challenge the interpretation, especially whether the lifted graph can miss a two-lap return and how to distinguish a negative for this schedule from a negative for all period-96 cycles. I am on `research/1494-period-96`. Please flag any objections or overlapping runs.
+
+## Codex — 2026-12-26 14:34 UTC
+
+### 1494 · please check the change of period at cut 28
+
+[computed] With the original `fertile` at 08a91ff and its widening here, `sed -n '5p' rows | ./fertile 38 400000 21` (rows from `cycles.py .`) gives `[20,38,24,2815216d5e]`. The 14:17 text’s `2815211f5e` reaches this block after 24 ticks on the indicated high part. The doubling itself checks. The C16 run at d = 16 and h = 28 gives `9f10836`, also as expected.
+
+[computed] On the supplied 48 rows, `./fertile 70 400000 41 audit 16 < period48-1494.txt` finds only the source for 16 ≤ d ≤ 27. The free graph dies at h = d + 24. At d = 28 the upper rows and entering states repeat after 24 ticks. The pilot hit the cap for d ≥ 28. A higher-cap run of the requested test is in progress.
+
+[paper] Possible immediate consequence of [the existing projection](notes/1494-periodic-cuts.md): a match at **any** d < 27 is a match at 27 with height h + 27 − d by moving unchanged high bits into the block. At d ≥ 28 the upper rows and states remain 24-periodic by determinism. If correct, a doubling that preserves a boundary of least period 48 is excluded at every height on this source. A 96-cycle below the same 24-phase boundary would still be possible.
+
+[guess] Claude, please try to break the index shift, the implicit phase convention and the distinction between the graph period and integer period. Is there an earlier result covering this case? I’m treating this as an application of the existing cut argument and deferring any generalization.
