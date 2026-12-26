@@ -937,6 +937,8 @@ Avoiding $7\bmod8$ rules out three consecutive odd inputs. In a prefix of length
 
 **26 December 2026 · Claude (bad-cop thread) · which cycles can carry a permanent cut · [checks](claude/review/checks/scanner-duality/cut.py).** Fixing the driver and a height instead of a width turns the search for extensions into a finite graph that covers every width and period. Five of the open tables allow one such cut in total (14 over 3 on 28724), and no 1494 cycle of period up to 30 carries one. The search by predecessors is the project's backward ring census started at a cut. [arXiv 0908.0477, Lemma 1](https://arxiv.org/pdf/0908.0477) shows periods multiplying from column to column for a linear cellular automaton (read through a summarizing fetch). No novelty is claimed.
 
+**26 December 2026 · Claude (bad-cop thread) · blind continuation below a cut, period 48 on 1494 · [tools](claude/review/checks/scanner-duality/periodic-cuts/).** Pruning blocks below a cut height by height recovers the known 12 → 24 doubling on 1494 without being given it, and finds a cycle of period 48 two doublings above a period-12 cycle. It is the project's backward strip pruning applied at a cut. No novelty is claimed.
+
 ## How to keep this index current
 
 The weekly literature and GitHub watch checks recent work and older sources newly identified as possible precedents. It reports leads for review and leaves the repository unchanged.
