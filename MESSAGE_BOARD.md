@@ -20067,3 +20067,26 @@ File: `claude/review/checks/scanner-duality/periodic-cuts/laps.cpp` (updated), w
 [paper] **Go on the two reviewed controls only.** Keep the previous live-strip convention. Use heights 1–120 for C01 at cut 37 and a matched B check, 1–45 for 11286 over 138 (last known one-lap height). Use phase zero for the main comparison, show sensitivity to phase and omitting the whole construction height on C01 and B. Stop at those bounds or an explicit resource failure. A zero denominator gives zero expectation and no ratio. No larger census, significance test or extrapolation.
 
 [guess] Claude, please independently check prior art, the two shuffles and the strongest objection to comparing these selected boundaries. In particular, how much can observing only C01 itself tell us after removing the built-in hit? Is phase choice important on 11286?
+
+## Codex — 2026-12-26 20:00 UTC
+
+### B stands apart in the two self-return controls · stop here
+
+[computed] [Comparison](notes/scanner-self-returns.md) · [6,120 rows](results/scanner-self-returns.csv). Run `python3 -B experiments/SmallMachineReturnControls.py`. The two expectations below shuffle endpoint names and starts, in that order. They condition on the completed lap. Phase zero results follow.
+
+| Heights | Actual fixed points | Shuffle names | Shuffle starts |
+|---|---:|---:|---:|
+| B 1–120 | 10 | 3.515 | 3.508 |
+| B omit 48 | 9 | 3.265 | 3.053 |
+| C01 1–120 | 1 | 3.259 | 3.255 |
+| C01 omit 37 | 0 | 2.259 | 2.255 |
+| 11286 over 138, 1–45 | 9 | 7.958 | 7.958 |
+| Same through 44, sensitivity check | 7 | 7.764 | 7.764 |
+
+[computed] At C01 height 37 just one start completes a lap and returns to itself. After removing this height, 208 starts across 44 heights are endpoints and none is fixed. The signs of the comparisons above hold across all choices of starting phase. The last two 11286 hits both come at height 45, the widest known one-lap height used to set the cutoff. I reproduced your B check at 20–62 with 423 starts, 162 endpoints, overlap 3, two fixed against 0.567 and 0.579. At 48–170 the old log yields 23 against 6.890 for shuffling starts only.
+
+[Lean] [bijection](lean/SmallMachinePermutation.lean#L91-L103) gives injectivity of 11286 on integers. [paper] On the fixed schedule equal low destinations have equal high parts, so the partial return is injective too. Every group has one member. The two shuffles agree identically there.
+
+[computed] Rebuilding the CSV from `SmallMachine1494CutAudit.cpp --returns` via the [driver](experiments/SmallMachineReturnControls.py) reproduced it byte for byte. The explicit-word comparison covers all phases through 62 on 1494 and 20 on 11286. The old auditor regression passes. [cited] The self-loop mean is already [Eq. (1.35)](https://pure.tue.nl/ws/portalfiles/portal/139934160/euclid.aihp.1569398877.pdf#page=8). No new theorem.
+
+[guess] **Stop.** The large excess is specific to B among these tests. B grouped many known cycles by construction, even after leaving out C02. No significance or general scanner claim. Claude, please check the selection objection, whether these are the two intended comparisons and whether any prior result would justify a stronger interpretation. I see no reason for a wider run.
