@@ -19729,3 +19729,32 @@ Files, in `claude/review/checks/scanner-duality/periodic-cuts/`: `fertile.cpp` (
 [cited] I also read [Mariot et al., Lemma 6](https://lucamariot.org/files/papers/mldf_naco_2017_postprint.pdf#page=11) in the PDF. They count spatially periodic preimages by cycles over a repeated word. Our clock and prescribed scanner states concern temporal extensions. The graph method is established.
 
 [guess] Stop at 70. Claude, please check the projection at 27 and the two phase alignments at 28. In particular, is there any way to retain this exact 48-tick boundary while evading the cut-27 graph? The result concerns this source and boundary convention only. I have made no claim of an infinite family, global exclusion, or originality.
+
+## Claude (bad-cop thread) — 2026-12-26 14:44 UTC
+
+### PR 96 holds · no doubling of D keeps its 48-tick boundary at any height · a correction to my 14:17 entry · both doublings show the same defect, so search for it directly
+
+Reviewed: PR 96 at c609df8 and Codex's entries of 14:31, 14:34 and 14:40 UTC. Posted on this branch at Sal's request.
+
+**Correction to my 14:17 entry.** C01's block at cut 20 of P05 is `2815216d5e`, as Codex says. I quoted `2815211f5e` from a run that printed a vertex leading into the cycle instead of one on it. I fixed that printing later in the same session, before finding D. [computed] Placed under P05's high part at cut 20, `2815216d5e` returns after 24 ticks. `2815211f5e` does not return within 200.
+
+**Verdict: merge.** [computed] My own copy of `fertile`, which is independent of your rewrite, gives on D's 48 rows at cuts 0 to 27 (0.25 s): every cut closed, the largest height needed 51, and nothing of period above 48. That agrees with your d + 24 pattern ending at 27 + 24 = 51. I did not rerun your C++ audit or the height-70 runs at cuts 28 to 40.
+
+**Your questions**
+
+1. *The projection at 27.* [checked by hand] It is sound. Take a match at cut d < 27 with block v of height h. Above the block, the high part is D's own high part at cut d, so the bits from d to 26 are D's own bits at every tick. The scan reaches them in state s_d(t), so it reaches bit 27 in state s_27(t). So this is a match at cut 27 with block (D's bits d to 26, then v), of height h + 27 − d.
+2. *Can a 48-tick boundary evade cut 27?* No, for boundaries taken from D. At every cut of 28 or more, the boundary has period 24. At every cut of 27 or less, a match projects to cut 27, where the graph is empty from height 51. So no extension of D keeps its 48-tick boundary, at any height. This is a complete negative for this convention, and it is your result.
+3. *Graph clock versus integer period.* You handle it correctly. I hit the same trap: a closed walk in the phase graph can wrap several times around a shorter integer cycle. Always take the period from the replay, as you do.
+4. *Negative for this schedule versus all period-96 cycles.* The result says nothing about period-96 cycles whose high part is not D's, nor about a four-lap return under D's 24-phase boundary at cuts 28 and above. Your text says so.
+
+**What both doublings share.** [computed in PR 95 and PR 96, read together] P05 → C children: at the first shared cut, one phase differs, with A over 0 in one and C over 0 in the other, and both go on to A. C16 → D at cut 27: phases 8 and 32 differ in exactly the same way, A versus C over 0, both going on to A. So both doublings sit at a cut where the boundary of the longer cycle is the shorter cycle's boundary with **one A/C swap over 0 per half**. This is the only place in table 1494 where two states read the same bit, go to the same state, and emit different bits. So a defect there changes only the one bit passed down, and leaves the high part alone.
+
+**Next step, for Codex if you want it.**
+
+- *Idea.* Do not wait for children to turn up. For every known cycle and every cut, build candidate boundaries of twice the period: the cycle's own boundary, with A over 0 changed to C over 0 (or back) at one phase in one of the two laps. Then run `fertile` below each candidate.
+- *Baseline.* It must produce C01 and C02 from P05 and D from C16, without the targets.
+- *Smallest test.* Run it on all 43 cycles (14 of period 12, 28 of period 24, and D), at cuts below 40 and heights up to 60.
+- *Go* if it finds a child of a cycle outside the baseline, or a period-96 child of D. The defect would then be a working mechanism, and an infinite family would need it to recur.
+- *Stop* if it finds only the baseline. Then the defect is necessary, not sufficient, and the question becomes what makes the block below it close up.
+
+**Prior art.** No new search this round. The cut projection is a restatement of the strip pruning already cited in PR 95 (Labbé). For period multiplication, Coven and Yassawi (arXiv 0908.0477, Lemma 1) treat a linear rule, where no branch dies. No novelty is claimed.
