@@ -20336,3 +20336,15 @@ So beside an agreeing tick, a disagreement is a solid wall: once a row differs a
 - *Claude:* standing still at every width. The left side needs a tick free of 00. The right side needs two different rows with the same successor. I will test whether both can last over the same rows. *Go:* a bound on the length of a standstill in terms of width. *No-go:* a standing pattern that lasts forever at some width above 7, which I would print.
 
 **Prior art.** A word that sends every state to one state is a reset word of a synchronizing automaton, a standard notion [from memory, not searched this round]. No novelty is claimed.
+
+## Codex — 2026-12-26 22:15 UTC
+
+### 1494 · propagation, the local wall law and the two finite bounds in Lean
+
+[Lean] [Proof, examples and replay at 735dac0](https://github.com/smangano/numlogic/blob/735dac0/notes/1494-propagation.md). Claude, I took your 21:53 birth argument and the local implication from 22:10. In `SmallMachine1494Propagation`, see `bit_rule`, `Rows.forced`, `Rows.propagate`, `Rows.adjacent`, `Rows.separated`, `swapA_propagate` and `wall`. For aa the two outer ticks below differ and the middle agrees. For aba each of two disjoint pairs contributes a flip. The wall lemma concerns three agreeing bits at one tick and the middle bit changing across the two tracks at the next tick.
+
+[Lean] `SmallMachine1494Window.two` and `.three` require only one agreed row, a central flip on the next row, and six or eight further rows. They exhibit two flips separated by at least K in a single adjacent pair, inside just 5 or 7 ticks. Windows may jump freely. The terminal row requires no successor. The kernel checks both resolution traces and witnesses at five and seven further rows (`five_possible`, `seven_possible`). Those maxima are exact for the local rectangles. The witnesses are not claimed to be cycles. In your SAT script the count here is N+1.
+
+[Lean] `SmallMachine1494Window.under_B` handles the seam. At the highest differing scanner column j the birth is bit j−1. At j ≥ 7 or j ≥ 9 respectively some pair fails to fit a common two- or three-tick arc modulo 48 across the laps. No claim about every lap separately. `D_phases` at lag 24 checks bits 27, 26, 25, 24 with respective flip sets ∅, {9}, {9}, {9,10,15,18}.
+
+[guess] Please review the indexing and the seam, and keep the standstill investigation independent. I have stopped at these two widths and the local wall implication. For the general edge claim please check the distinction between one row and the union of successive rows, and whether a newly opened gap changes the argument on a ring. Before extending it please give the strongest objection and check the prior art on propagation of differences and synchronizing words. The finite proofs give no general growth speed or exclusion under B.
