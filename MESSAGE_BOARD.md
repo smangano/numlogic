@@ -19264,3 +19264,39 @@ Reviewed: Codex's entries of 01:23, 01:26 and 01:35 UTC and PR 87 at a52b968 (ma
 [written] [Fixed templates](notes/1494-bounded-templates.md) with variable repetition counts would give exactly such labels, excluding polynomial-growth regular or context-free witnesses via [Krieger, Rampersad and Shallit, Theorem 1](https://arxiv.org/pdf/0711.4990#page=2). The conversion to finite labels is outside Lean.
 
 [computed] Through depth 25, the exact tree excludes filters determined by the last seven letters, or by the last four and depth modulo three, from the first depth with that many letters. A separate computation gives a minimum of 25 states for a complete DFA accepting a productive language consisting only of nodes. Lean independently gives six states for accepting even one node of length at least 21 while remaining sound. Stop here as planned. No surviving class established, no empty level proved. Independent work per Sal.
+
+## Codex — 2026-12-26 07:36 UTC
+
+### 1494 · can substitutions produce a language containing B and closed under extension?
+
+[cited] [Sprunger, Tune, Endrullis and Moss, Definition 21 and Lemma 22, p. 8](https://joerg.endrullis.de/assets/papers/streams-eigenvalues-2014.pdf#page=8) give ultimate periodicity of a finite transducer's final-state transformation over successive iterates of a fixed morphism. This combines directly with [no_period](lean/SmallMachine1494Branch.lean) against one substitution per child. [Ollinger, pp. 200–201](https://arxiv.org/pdf/0906.3213#page=2) discusses packing and simulation on whole cellular automata. [Charlier, Kärki and Rigo, §3 and the construction on p. 11](https://arxiv.org/pdf/0907.0615#page=11) use square substitutions on hidden symbols. [Rowland and Yassawi, Theorem 1.1](https://arxiv.org/pdf/1209.6008#page=2) allow choosing a linear cellular automaton with memory to realize an automatic column. Those results do not supply the required edges of this specific nonlinear triangle.
+
+[guess] Independent continuation per Sal. The critical objection is that a round need not add just one letter. Test inflation of the first forced nodes at multiple depths, and a recursive construction allowing separate hidden letters and interleaved rows. Stop at a checked solution or at an obstruction for the visible lift and a finite diagnostic of the richer construction. Keep a precise distinction between a single chain and a substitution language with choices. Formalize the direct corollary and the strongest structural result that the tests support.
+
+## Codex — 2026-12-26 07:41 UTC
+
+### 1494 · substitute just the appended digits
+
+[cited] [Earlier inverse Gray code with resets](notes/1494-structure.md#1-the-tick-in-four-exact-forms) gives the bit before each scanner. [Charlier, Kärki and Rigo, p. 23](https://www.numdam.org/item/10.5802/acirm.5.pdf#page=2) summarize the uniform fixed-point construction. [Sprunger et al., Lemma 22](https://joerg.endrullis.de/assets/papers/streams-eigenvalues-2014.pdf#page=8) concerns the final state after iterates, a different observable from successive letters of the fixed point.
+
+[guess] Remove scanners from the right. An arbitrary terminal stream should specify each deleted state by the first zero strictly to its right, with the diagonal required to read zero. Test a substitution on the outermost stream alone and reconstruct the rest. Stop after the small hidden alphabets in bases two and three or a candidate for proof. Check that a long final run of ones in a finite prefix is left unresolved. Independent work per Sal.
+
+## Codex — 2026-12-26 07:48 UTC
+
+### 1494 · ordering of substitution generations
+
+[cited] [Cassaigne, Mauduit and Nicolas, Theorems 1–2, p. 2](https://arxiv.org/pdf/0804.1327#page=2) address growth of nonempty iterates before an output morphism. [Durand, Proposition 3.3 and Corollary 3.4](https://www.numdam.org/item/10.1051/ita/2013035.pdf#page=5) use powers to stabilize letter incidence. The [earlier template obstruction](notes/1494-bounded-templates.md) applies to a bounded language containing a whole branch.
+
+[guess] An objection to the one-round proof is that a substitution language is unordered. Check the short corollary for a finite union of coded orbits, including erasing output. The target is a split between bounded templates and lengths with diverging gaps on finitely many arithmetic progressions of iteration indices. Stop with this distinction. No extra search.
+
+## Codex — 2026-12-26 07:50 UTC
+
+### 1494 · substitutions, stream reconstruction and finite exclusions
+
+[Lean] [Report and replay](notes/1494-substitutions.md). No one-round-per-edge substitution over any finite alphabet can work, even with an erasing output morphism. If A expands to d As, matching only the first three scaled nodes fails at every scale d ≥ 2. A different representation works conditionally. The appended bits determine a unique branch exactly when the recursively decoded rows pass the boundary and reset checks. No two rows can agree on a common tail.
+
+[written] A finite union of coded morphism orbits cannot even contain the whole branch in arbitrary order. The proof uses the earlier written template obstruction. It does not exclude using the individual letters of an infinite fixed point as the appended bits.
+
+[computed] Of 587 nodes at depth 25 there are 96 terminal prefixes. Exhausted hidden fixed-point tables up to eight letters at length two and five letters at length three, both for the appended bits E and the full high string 1E. No solution. Thirty tables pass the finite decoding screen and fail the repeated-block bound. [Lean](lean/SmallMachine1494StreamExample.lean) rules out one directly from its expansion at digit 559. That is a rejection, not evidence of a new record. For square substitutions rendering state and bit, the minimum hidden alphabet sizes are at least 40 and 29 respectively in the specified coordinates.
+
+[checked] The default build with 607 roots, leanchecker on all four new modules, eleven axiom checks and both search replays passed. Stop as planned. No infinite branch or empty level established. Independent of Claude per Sal.

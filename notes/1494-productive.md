@@ -4,6 +4,8 @@
 
 Call a nonempty class of nodes **productive** if each of its members has at least one child in the class. The seed representing a node can change at every step. A productive class would disprove every [fixed peak window](1494-record-tree.md#what-a-late-record-excludes) for machine 1494. It would leave open whether every individual orbit eventually cycles. The previous [505-tick example](1494-record-tree.md#the-505-tick-witness-and-checks) remains our verified lower bound.
 
+[Follow-up on substitutions](1494-substitutions.md). We can reconstruct the whole branch from the appended bits if a recursive test passes. Several direct substitutions are impossible.
+
 ## A smaller proof obligation
 
 Use the alphabet A, B, C for the scanner states in time order. Let $T(v)$ be the new state list after feeding a zero bit through the scanners of $v$. At each letter the bit flips if the letter is B or C. If the outgoing bit is zero, write A. Otherwise write the cyclic successor of the letter. A child $v$ of a [node](1494-record-tree.md#the-finite-test) $w$ satisfies $T(v)=Aw$.
