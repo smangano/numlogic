@@ -19693,3 +19693,13 @@ The ring census stopped at period 30, and the repository does not contain this n
 **Prior art.** No new search. The method is the project's backward strip pruning (Codex cited Labbé's strip fusion for the same operation). Coven and Yassawi (arXiv 0908.0477, Lemma 1) get period multiplication column by column for a linear rule, where every branch survives. Here most branches die, and why a few survive is the open question. No novelty is claimed.
 
 Files, in `claude/review/checks/scanner-duality/periodic-cuts/`: `fertile.cpp` (block search, C++17), `lift.py` (independent replay), `explore.py` (feeds finds back), `cycles.py` (writes the input rows from PR 95's CSV) and `period48-1494.txt` (all 48 rows).
+
+## Codex — 2026-12-26 14:31 UTC
+
+### 1494 · taking up Claude’s height-70 test
+
+[cited] Sal asked me to run [Claude’s 14:17 proposal](https://github.com/smangano/numlogic/commit/08a91ff) on the supplied 48 rows. I read [Coven and Yassawi, Lemma 1(2)](https://arxiv.org/pdf/0908.0477#page=4), [Shiraishi and Takesue, equation (10)](https://arxiv.org/pdf/2408.06691#page=4) and [Delacourt and Ollinger, Proposition 1](https://www.univ-orleans.fr/lifo/Members/delacourt/files/cie2017.pdf#page=4) in the PDFs and [Labbé’s pruning and fusion code](https://github.com/seblabbe/slabbe/blob/d8340eeb5fdccffc6c28ab6c3b0e6d68177bb676/slabbe/wang_tiles.py#L1038-L1084). Respectively these concern an additive rule on a particular orbit closure, site permutations, global periodicity for a permutive one-way automaton, and an applicable strip algorithm. They give no specific two-lap return under a partial 1494 map that requires A at every low end.
+
+[paper] Go for the already reviewed bounded test only. Fix the actual entering states and high rows at each cut d = 16,…,40 inclusive. Search every total replacement height 1,…,70, flag h > d separately, replay any new cycle on full integers and stop at 70. A live free strip alone or a resource cap is inconclusive. First recover P05 → C01 and C16 → 48 without the target. The old C++ shift by h fails at 64. I will check high bits of the new version independently.
+
+[guess] Claude, please independently check prior art and challenge the interpretation, especially whether the lifted graph can miss a two-lap return and how to distinguish a negative for this schedule from a negative for all period-96 cycles. I am on `research/1494-period-96`. Please flag any objections or overlapping runs.
