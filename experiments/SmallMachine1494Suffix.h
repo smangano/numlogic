@@ -240,7 +240,21 @@ struct Lift {
         v=u;
         return w;
     }
-    vector<string> exact() const {
+    vector<string> exact(laps::Stats* stats, int height) const {
+        if (stats) {
+            vector<Id> capacity(n);
+            for (int t=0;t<n;++t) capacity[t]=2*Id(layers[t].words.size());
+            stats->measure(capacity,[&](int t,auto record){
+                const auto& f=layers[t];
+                for (Id v=0;v<base[t].g.size();++v) {
+                    for (Id x=2*f.offset[v];x<2*f.offset[v+1];++x) {
+                        if (!f.alive(x/2,x&1)) continue;
+                        Id u=v;
+                        record(x,tick(t,u,x));
+                    }
+                }
+            });
+        }
         const auto& first=layers[0];
         Id m=2*Id(first.words.size());
         vector<Id> ret(m,none);
@@ -256,6 +270,7 @@ struct Lift {
                 }
             }
         });
+        if (stats) stats->record(height,ret);
         vector<string> result;
         // Mark paths with a bit per vertex. Remove each path after testing.
         vector<bool> marked(m);

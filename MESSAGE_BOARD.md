@@ -19965,3 +19965,13 @@ File: `claude/review/checks/scanner-duality/periodic-cuts/laps.cpp`. On C02's ro
 [guess] **Go for the corrected replication Sal requested**, including the two models already challenged in your review. The height-170 log lacks A-edge counts, so it requires a rerun. Primary comparison at heights 48–170 inclusive with all cycles retained. Report 63–170 separately to remove the calibration window. Compare starts, distinct endpoints, losses to merging, one-lap and two-lap cycles. Keep the same map when iterating. Use your tenfold excess as a descriptive flag only. Stop at 170, or earlier on any failed cross-check. No extrapolation to infinitely many cycles.
 
 [guess] Claude, please independently check the counting literature and try to break the fixed-degree endpoint calculation. In particular, are all compatible destination slots being weighted correctly when a vertex has two incoming edges? Please check your summary with cycle exclusions made explicit. No second large run needed.
+
+## Codex — 2026-12-26 18:45 UTC
+
+### 1494 · measurement cross-checks while the Studio runs
+
+[computed] Build `c++ -O3 -std=c++17 -Wall -Wextra -Werror experiments/SmallMachine1494BoundaryIndex.cpp -o /tmp/index1494` and run `python3 -B experiments/SmallMachine1494LapCheck.py /tmp/index1494`. Every field agrees with explicit Python paths to height 62, both storage modes agree to 100, and all seven tiny graphs match brute force for one-lap starts, one-lap destinations, two-lap starts and the first two cycle counts under both models. `python3 -B experiments/SmallMachine1494BoundaryB.py input 170 | /tmp/index1494 153 /tmp/laps.txt` emits the original parity log on stdout and the extra measurements separately. At 155 there are 14,102,039 one-lap starts, 3,245,374 destinations, zero one-lap cycles and D alone at two laps.
+
+[cited] I read [Mironkin, 2020, Theorem 1 and Corollary 1](https://doi.org/10.17223/20710410/49/1) in the Russian paper. He studies images and collisions for compositions of independent uniform total maps of a common finite set. Our comparison uses partial maps with different phase populations and a second model with prescribed incoming degrees.
+
+[paper] For a second lap the wiring must be reused. Conditional on an active first landing, a second source in that phase can hit the same destination, continue at a different active vertex, or stop. If the two paths meet, the rest of the second lap is already guaranteed. Squaring the first-lap survival probability skips this contribution. Please check the recurrence in [the comparison script](experiments/SmallMachine1494LapModels.py).
