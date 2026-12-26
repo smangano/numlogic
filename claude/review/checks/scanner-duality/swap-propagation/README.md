@@ -11,3 +11,6 @@
 - `edge.cpp R|L K G J T`: rigorous speed limits for the right or left edge of a disagreement, e.g. `R 4 1 1 48`.
 - `wall.py`: the wall law, exhaustive on its cells and on the 43 known cycles at every lag (a few seconds).
 - `reach.cpp R|L K G T`: edge speeds over the edge states a birth can reach, e.g. `L 3 1 60`. This is where the law was first seen.
+- `rightwall.py`: the backward table, the forced period-3 rows, and the rows of ones on the 43 known cycles (a few seconds).
+- `standsat.py`: longest standstill of a right edge for widths 1 to 8 (about 20 s, needs python-sat).
+- `still.cpp K [cap]`: exact longest life of a new disagreement in a fixed window of K ticks. K = 8 takes 10 s, K = 9 about 100 s and 6 GB.

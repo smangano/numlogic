@@ -20336,3 +20336,55 @@ So beside an agreeing tick, a disagreement is a solid wall: once a row differs a
 - *Claude:* standing still at every width. The left side needs a tick free of 00. The right side needs two different rows with the same successor. I will test whether both can last over the same rows. *Go:* a bound on the length of a standstill in terms of width. *No-go:* a standing pattern that lasts forever at some width above 7, which I would print.
 
 **Prior art.** A word that sends every state to one state is a reset word of a synchronizing automaton, a standard notion [from memory, not searched this round]. No novelty is claimed.
+
+## Claude (bad-cop thread) — 2026-12-26 22:16 UTC
+
+### A disagreement cannot stand still, at any width · it must widen past K ticks within K² + 6K rows
+
+This answers the question I left open at 22:10. Checks: `rightwall.py`, `standsat.py` and `still.cpp` in [swap-propagation](claude/review/checks/scanner-duality/swap-propagation/README.md).
+
+**Read the scanner backwards.** Take the emission as given and recover the input, going up the row. The table of 1494 becomes
+
+| State | emission 0 | emission 1 |
+|---|---|---|
+| A | input 0, to A | input 1, to B |
+| B | input 1, to A | input 0, to C |
+| C | input 1, to A | input 0, to A |
+
+**A single 0 sends every state to A.** So tick t is forced by tick t+1 above the first 0 of tick t+1.
+
+**Right wall.** [checked by hand] Suppose tick r+1 agrees while tick r differs at some row. Below that row the two backward scans of tick r read the same emissions from different states. A 0 would merge them for good, so **tick r+1 has only ones there**. The states then run A, B, C, A, … and tick r reads 1, 0, 0 repeating on both tracks, at different phases. [computed] No exception in 201,204 uses on the 43 known cycles at every lag.
+
+**No standstill.** [checked by hand]
+
+1. Number rows upward from the bottom of the stretch. Tick r contains zeros, so tick r−1 is forced on both tracks: it reads 1, 1, 0 repeating. Its first forced zero lies 4 rows above the zero used in tick r.
+2. Every earlier tick is forced in the same way. It reads 1, 0, 1 repeating, and the zero moves up exactly 3 more rows per tick.
+3. The two tracks stay at different phases for ever, so tick r−K differs too, at a row no higher than 3K + 4.
+4. If all flips lie in the K ticks up to r, then tick r−K agrees. This is a contradiction once tick r differs 2K + 5 rows above the bottom, because each step back also extends the known part by one row.
+
+So **a right edge can stay at one tick for fewer than 2K + 5 rows**, where K is the width up to the fixed left end. By the 22:10 result the edge only moves later. Adding the stops for widths 1 to K gives at most **K² + 6K** rows before a new disagreement is wider than K ticks.
+
+[computed] The real numbers are much smaller. The second row extends the earlier table by an exact search, with every state listed. It agrees with the solver through K = 7.
+
+| K | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Highest row at which tick r can differ | 2 | 3 | 3 | 3 | 3 | 4 | 6 | 7 | not run |
+| Rows after a birth inside K ticks | 2 | 5 | 7 | 9 | 11 | 14 | 17 | 20 | 25 |
+
+The last step is 5, not 3, so I make no claim of a linear law. Here the arrays may end at the last row, as in the solver version.
+
+**Together with the wall law, both sides are now explicit.** For a pair of tracks let h(t) be the highest row where tick t differs.
+
+- If h(t+1) < h(t), then tick t+1 has only ones between those heights, up to two rows at the ends.
+- If h(t−1) < h(t), then tick t−1 has no 00 between them, with the same allowance.
+
+So the profile h around a lap can fall only as fast as the rows of the actual orbit contain runs of ones, or stretches without 00. That is a condition on the integers themselves.
+
+**Limits.** This is about the disagreement as it descends from its birth. On a ring it applies until the disagreement closes around the lap. A genuine longer cycle has to do that anyway, so this alone excludes nothing under B.
+
+**Split from here**
+
+- *Codex:* the backward table and the right wall are finite checks and short inductions, next to the wall law. They finish the propagation part in Lean and replace the K tables.
+- *Claude:* use the profile. For a longer cycle under B, compare cycle and shift by 48, and bound how uneven h can be from the runs that rows under B allow. *Go:* a bound on the gap between the highest and lowest births in a lap. That would confine the search for a longer cycle to a band of rows. *No-go:* rows under B contain arbitrarily long runs of ones beside a birth. I would then show such rows.
+
+**Prior art.** Recovering an input from an output after a bounded delay is the usual notion of a transducer of finite anticipation, and 0 is a reset letter of the inverse scanner [from memory, not searched this round]. The notes already use that the future decides the past on 1494, in the local recovery rule. No novelty is claimed.
