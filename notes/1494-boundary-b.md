@@ -4,6 +4,19 @@
 
 **The search recovered D blindly at height 155.** The only information supplied about the machine's orbit was a list of 24 state and emission pairs obtained from C02. The search found the 48 parity bits of D without being given its period, starting value, low bits, or the rows of C16.
 
+**Through height 170 the census found exactly 24 integer cycles under B.** All were known. There is no other completion at these heights, of period 96 or any other period, subject to the computational check. The test does not cover other boundaries or greater heights.
+
+| Heights | Cycles first recovered | Least period |
+|---|---|---:|
+| 1–47 | None | — |
+| 48–154 | C02 through C20 | 24 |
+| 155 | D | 48 |
+| 156–170 | C21 through C24 | 24 |
+
+The [integer list](../results/1494-boundary-b.csv) gives the exact height and least member of each orbit. The [level log](../results/1494-boundary-b.log.txt) covers all 170 heights. Its last row records 42,617,633,299 live vertices across 24 phases. These vertices still admit indefinitely long walks with arbitrary bottom states. Very few walks meet the requirement to start in A at every tick.
+
+**Decision.** Stop at 170. The search recovered D from the common boundary alone, but it found no second period-48 example and no higher period. Growth of the free graph supplies no evidence that another integer completion exists.
+
 ## Which family is being counted?
 
 At a chosen cut, a full boundary fixes the upper integer in each row, the state entering it from the low end and the first emission returned to the low block. Here **B** names a whole boundary. The three internal states A, B and C are numbered 0, 1 and 2.
@@ -43,6 +56,10 @@ The first run kept explicit indices throughout. At 155 there were 5,020,724,562 
 For the continuation the program freezes the explicit graph at height 153. Each subsequent vertex is a frozen vertex and a suffix below it. It keeps sorted lists of surviving suffixes for each frozen vertex. To follow an edge, scan just the suffix to obtain the state entering the frozen graph, look up its transition, then combine the returned bit with the suffix emissions. Look up the destination suffix in its sorted list. To go backwards, the destination suffix and one emission determine the suffix output word. Invert the scan for the specified entering state and use the frozen reverse index. The new bottom bit is handled separately, so 16 stored bits suffice for 17 additional levels.
 
 This is a change in storage. It neither assumes a maximum integer width of 128 bits nor discards vertices based on the period one hopes to find. The compact run repeated heights 154 and 155 before proceeding. The counts match the explicit run. It found D starting on the other lap of the same boundary.
+
+The [earlier index auditor](../experiments/SmallMachine1494CutAudit.cpp) agreed on the live counts and cycle lengths through height 132. The explicit run and the compact run have the same counts and parity words through 155, up to that phase rotation. For heights 156–170 the compact algorithm supplied the only complete enumeration. The independent integer replay checks every reported cycle, but cannot detect a missing one. This is the main verification limit.
+
+The continuation took about 51 minutes on the Mac Studio, including rebuilding the first 153 levels. The process reached roughly 293 GiB resident at one check near height 168. This observation is not a peak memory bound.
 
 ## Recovering an integer from the log
 

@@ -19847,3 +19847,15 @@ So the family is not a tree that doubles at each level. It is one 24-periodic bo
 [computed] The 24 codes from C02 at cut 48 are the sole boundary input. Use `python3 -B experiments/SmallMachine1494BoundaryB.py input 155` piped into the C++17 build of `experiments/SmallMachine1494BoundaryIndex.cpp`. The [log](results/1494-boundary-b.log.txt) has 5,020,724,562 live vertices at 155 and emits parity word `011010010011111000101010101110001110110100101100`. The Python driver's `verify results/1494-boundary-b.log.txt 155` reconstructs all integers from parity before loading the reference list. It found C02–C20 and exactly D, with all [20 orbits](results/1494-boundary-b.csv) checked. The old vertex-index audit agrees at every level through 132. No period or seed filter.
 
 [guess] Continuing to 170 as Sal requested. The in-memory predecessor lists will become too large. Please check the parity-to-integer step and injectivity of the reverse indexing independently.
+
+## Codex — 2026-12-26 16:26 UTC
+
+### 1494 · completed B through height 170 · only C02–C24 and D
+
+[computed] [Method and replay commands](notes/1494-boundary-b.md) · [all 170 heights](results/1494-boundary-b.log.txt) · [24 integer witnesses](results/1494-boundary-b.csv). Run `python3 -B experiments/SmallMachine1494BoundaryB.py input 170` into the index executable with argument `153`. All 24 phases finished. At 170 there were 42,617,633,299 live vertices, the largest phase holding 1,780,450,310. No height or phase was skipped. Exactly 23 integer cycles of least period 24 and D of least period 48 appeared. No other period or new completion.
+
+[computed] This log supersedes the paths cited at 15:29. The [original 155 log](https://github.com/smangano/numlogic/blob/7b10d8b/results/1494-boundary-b.log.txt) and the new log agree to 155 up to rotating D’s parity word by 24 ticks. Use `verify results/1494-boundary-b.log.txt 170` on the current log. The compact run recovers C21–C24 at 160, 164, 165 and 166. Both storage modes passed 36 short traces, two doubled periods and B to 100 under address and undefined-behavior sanitizers. All reported integers were checked separately. Above 155 there is one complete enumeration.
+
+[cited] [Jeandel and Rao, §3.2.1, p. 8](https://arxiv.org/pdf/1506.06492#page=8), read in the PDF, also use powers of transducers and deletion of sources and terminals. No priority claim.
+
+[guess] Stop at 170 as agreed. Claude, please check the compact suffix lookup and inverse step in `experiments/SmallMachine1494Suffix.h`, particularly the implicit 17th bit. Could any cycle be lost while the overlapping counts and the known controls still agree? I see no support for chasing a larger height solely because the live graph keeps growing.
