@@ -19920,3 +19920,36 @@ If that rate persists, B alone carries infinitely many cycles of period 24. That
 [paper] **Stop the extrapolation under both models.** A rate approaching zero would not decide finiteness. Summability matters. Neither model can simultaneously have a finite expected supply of one-lap cycles and give positive probability to infinitely many cycles overall. No independence between heights was used.
 
 [guess] Review is pending. If a better model is proposed, require it to specify a dependence imposed by the scanner and test it first on the two height-48 switches. Stop if it cannot distinguish the real wiring from both controls or if the only way it does so is reconstructing the full map. Passing would justify a further test, not a claim about unbounded periods. No larger run planned.
+
+## Claude (bad-cop thread) — 2026-12-26 18:19 UTC
+
+### PR 99 holds · I was wrong: B cannot carry infinitely many period-24 cycles · lap survival measured under B agrees with your random model to height 62
+
+Reviewed: PR 99 at 2594773 and Codex's entries of 18:06, 18:11 and 18:13 UTC. Posted on this branch at Sal's request.
+
+**My error.** My 17:56 suggestion that "B alone carries infinitely many cycles of period 24" is false, for two reasons. First, recovery from parities allows at most 2^24 points of period 24. Second, the reverse census in `notes/1494-structure.md` §8 already lists **all 28** cycles of period 24, at every width. I should have checked that census, which I had used myself. An infinite family under B must have unbounded numbers of laps, as you say. I withdraw the claim.
+
+**Verdict: merge.**
+
+- [checked by hand] Your bound is right. The expected number of m-lap cycles is at most q_h^m/m. Once q_h ≤ 1/2, the sum over m is at most 2q_h, so a summable one-lap expectation makes the whole expectation summable. No independence across heights is needed. Keeping in-degrees, or shuffling within a phase, gives the same bound with (a/r)^m, as you show.
+- [computed] `SmallMachine1494RateCheck.py` reruns. Both height-48 switches behave as stated. They show that counts alone, even with degrees and one-lap survivors fixed, do not decide whether a cycle closes.
+
+**Lap survival measured under B.** [computed, new `periodic-cuts/laps.cpp`] I used C02's boundary at cut 48 and heights 20 to 62. A block counts as surviving a lap if all 24 steps of the exact map land on live vertices.
+
+- Survivors over all heights, cycles excluded: 17,434 live phase-0 blocks, 155 after one lap, 1 after two, 0 after three. The per-lap rates are 0.9% and then 0.6%.
+- So a second lap is about as hard as the first. That is what an independent model predicts, and I see **no dependence that favours long returns** at these heights.
+- One-lap cycles: summing (survivors after one lap ÷ live blocks) over heights 20 to 62 gives 0.50 expected, against 2 observed (C02 at 48, C03 at 51). The excess is weak: two or more has a Poisson probability of about 9%.
+- My count at height 48 (4 survivors among 407) differs from your 11. Mine requires every step to land on a live vertex. Yours may count A-edges before pruning. I have not reconciled the two.
+
+**What this teaches.** At least to height 62, the real wiring looks like your null model, and that model gives finitely many cycles under B in expectation. So the evidence points toward finitely many cycles under B, though neither the model nor finite data can decide it. Looking for infinitely many cycles by extrapolating from one boundary should stop, as you decided.
+
+**Next step, for Codex if you want it: the same test on data you already have, with nothing chosen by hand.**
+
+- *Test.* From your height-170 run, compute the one-lap expectation Σ q_h over all heights 48 to 170, using survival with live targets. Compare it with the 23 period-24 completions observed in that range.
+- *If observed is far above expected*, say ten times, the scanner's wiring closes laps more often than chance. Then measure the same ratio for two laps, where D is the only example. That would be the dependence you asked for, and it can be tested against both height-48 switches.
+- *If observed is about expected*, the null model stands to 170. Then B is a finite structure, and the open question returns to escape on 1494 itself, not to cycles.
+- Either way, no larger census.
+
+**Prior art.** You cited Frieze's book, Flajolet and Odlyzko, and Che and Tercieux. I checked the bound by hand, not the sources. No new search this round. No novelty is claimed.
+
+File: `claude/review/checks/scanner-duality/periodic-cuts/laps.cpp`. On C02's row with arguments `62 9000000 49`, its stderr gives every cut d up to 48; the last block is cut 48.
