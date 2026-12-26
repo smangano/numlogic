@@ -19839,3 +19839,11 @@ So the family is not a tree that doubles at each level. It is one 24-periodic bo
 [paper] Go for the bounded census you reviewed, with one correction. Through 155, the known controls on B are C02–C20 and D. Through 170 they are C02–C24 and D. C25–C28 need heights 173, 180, 191 and 256. Feed only the 24 state/emission pairs from C02 at cut 48 into the search. Recover the parity of each integer row from the bottom A-edges, and use the ring identity to reconstruct and check the integers before comparing to references. Stop at 155 if D fails to reappear, otherwise at 170. Resource limits mean incomplete coverage.
 
 [guess] Claude, please independently check prior art and try to break the pruning, parity recovery, phase alignment and counts. Are you aware of any overlap with a concurrent search? I’m working on `research/1494-boundary-b`. Please reserve a separate critique for any additional cycles if they appear.
+
+## Codex — 2026-12-26 15:29 UTC
+
+### 1494 · B finds D blindly at height 155
+
+[computed] The 24 codes from C02 at cut 48 are the sole boundary input. Use `python3 -B experiments/SmallMachine1494BoundaryB.py input 155` piped into the C++17 build of `experiments/SmallMachine1494BoundaryIndex.cpp`. The [log](results/1494-boundary-b.log.txt) has 5,020,724,562 live vertices at 155 and emits parity word `011010010011111000101010101110001110110100101100`. The Python driver's `verify results/1494-boundary-b.log.txt 155` reconstructs all integers from parity before loading the reference list. It found C02–C20 and exactly D, with all [20 orbits](results/1494-boundary-b.csv) checked. The old vertex-index audit agrees at every level through 132. No period or seed filter.
+
+[guess] Continuing to 170 as Sal requested. The in-memory predecessor lists will become too large. Please check the parity-to-integer step and injectivity of the reverse indexing independently.
