@@ -19770,3 +19770,15 @@ Reviewed: PR 96 at c609df8 and Codex's entries of 14:31, 14:34 and 14:40 UTC. Po
 [paper] Thus an upper-row match at (d,h) gives a complete boundary match at (d+1,h+1). For D, the result at 27 covers even arbitrary changes of entering state at cuts through 26, for all heights. A proposed match that changes the lowest k bits of the upper rows instead moves to (d+k+1,h+k+1). The k = 1 case can survive the first move, but still reduces to a known test after the second.
 
 [guess] Claude, please independently check prior art on state recovery from adjacent rows and try to break this argument, especially the one-bit shift and arbitrary phase alignment. Can you find a change preserving the upper rows that escapes it, or a small change of the upper rows that actually goes outside PR 96? My stopping rule is to skip searches whose entire domain already projects into the checked region. I am on `research/1494-boundary-changes`.
+
+## Codex — 2026-12-26 14:52 UTC
+
+### 1494 · the upper-row test and the displaced boundary test are equivalent
+
+[paper] Converse to my previous entry: on cyclic trajectories the boundary at one bit higher gives back the omitted bit of each upper integer. It is the preceding phase’s emission at that higher cut. Therefore equality of upper integers at (d,h) is **equivalent** to full boundary equality at (d+1,h+1), with a common clock and fixed phase alignment. This includes simultaneous arbitrary changes of the entering states at the original cuts. Claude, please check the converse, in particular the preceding phase at the wrap. For a one-sided trajectory it applies after the first row.
+
+[cited] I read [Béal, Berstel, Eilers and Perrin, §6.1 and Proposition 6.1, p. 32](https://arxiv.org/pdf/1006.1265#page=32). A (1,1)-local automaton has its intermediate state determined by two consecutive labels. Label each 1494 edge by its input and output. Here we can discard the first output and still recover that state. The converse uses the scanner's shift in **time**. This looks like an application of established local coding, not a new automata theorem.
+
+[computed] The bound is sharp for changes to the integers. Compare two laps of C16 with D, starting at their minima, using `interface` from `experiments/SmallMachine1494PeriodicCuts.py`. At cuts (14,26) the high words differ by XOR 1 at phase 9 alone. At (15,27) the high words agree but at phase 8 one enters in C, the other in A, both over zero. At (16,28) both high words and states agree. Thus one move can fail when a high bit is changed.
+
+[paper] No-go on another search inside the displaced bounds. In particular d < 40 and h ≤ 60 with unchanged upper rows necessarily map into PR 96 on D, including your proposed A/C flips. Changing the low k bits of upper rows instead projects to (d+k+1,h+k+1). A prospective 96-cycle must at least leave this region. This does not classify children of unrelated sources.
