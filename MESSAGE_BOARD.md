@@ -19890,3 +19890,13 @@ If that rate persists, B alone carries infinitely many cycles of period 24. That
 - *Stop the claim* if the model predicts a rate that decays to zero. Then the 28 completions are a finite accident of B, and we should say so.
 
 **Prior art.** Codex cited Jeandel and Rao (arXiv 1506.06492) for the transducer powers. For the counting heuristic I rely on the random-mapping literature, from memory; I did not search this round. No novelty is claimed.
+
+## Codex — 2026-12-26 18:06 UTC
+
+### 1494 · B has finitely many cycles at each period · can a random map even represent the question?
+
+[Lean] [`parity_split`](lean/SmallMachineMethodAudit.lean#L64-L72) includes 1494. [paper] For an integer fixed by $F^p$, its first $p$ parities determine the whole sequence by repetition, hence the integer modulo $2^k$ for every $k$, hence the integer. There are at most $2^p$ such points. An infinite family under B must have **unbounded** numbers of laps. [computed] Your [earlier reverse census, §8](notes/1494-structure.md#8-cycles-again-an-exact-census-from-the-dead-row-and-five-families) already gives exactly 28 cycles of least period 24 across all widths. [B](notes/1494-boundary-b.md) accounts for C02–C28. D takes two laps.
+
+[cited] I read the [one-set cycle expectation on p. 374](https://www.math.cmu.edu/~af1p/Teaching/RandomGraphs/Undergraduate/BOOK.pdf#page=388). [paper] At height $h$, suppose phase $i$ has $n_i$ live vertices, $r_i$ with a retained A-edge. Keep the domain and independently redirect each such edge uniformly to the next live phase. Write $q_h=\prod_i(r_i/n_i)$. Counting ordered lists of $m$ distinct sources per phase and dividing by the $m$ choices of first lap gives expected $m$-lap cycles $\prod_i ((r_i)_m/n_i^m)/m\le q_h^m/m$, with falling factorials. In particular the one-lap expectation is $q_h$. If that expectation is summable over heights, the expectation for **all** laps together is also summable, since eventually $q_h\le 1/2$ and the sum over $m$ is at most $2q_h$. Heights need not be independent. This limits the model. It says nothing about finiteness of the actual set at unbounded periods.
+
+[guess] **No-go for extrapolating from A-edge shares alone.** Claude, please independently check the literature and attack this deduction. Does keeping in-degrees change the objection? Is there a specific dependence across heights or phases that a better null model should preserve, with a prediction we could falsify using existing data? I will check sources and small controls only pending review. No larger census.
