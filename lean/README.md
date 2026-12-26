@@ -294,6 +294,8 @@ the encoding on 1,024 inputs.
 | [SmallMachineDiagonalPrice.lean](SmallMachineDiagonalPrice.lean) | Proves both cycle theorems from diagonal windows alone and handles the empty word. [Proof and replay](../notes/13815-40374-diagonal-price.md). |
 | [SmallMachinePairCensus.lean](SmallMachinePairCensus.lean) | Removes 13815 and 40374 from the census, leaving 10 tables represented by 8 machines. [Proof note and replay](../notes/13815-40374-price.md). |
 | [SmallMachine23649Family.lean](SmallMachine23649Family.lean) | Transfers eventual repetition to 11502 and 28940 and identifies the three affected tables. |
+| [ScannerBoundary.lean](ScannerBoundary.lean) | Proves high-part projection, the low-block rule, escape transfer, driver recovery, exclusion of loops and necessary period growth for infinite chains of extensions. |
+| [SmallMachine11286Boundary.lean](SmallMachine11286Boundary.lean) | Checks the seven tables and the [four extensions of the cycle through 138](../notes/11286-boundary-cycles.md#replay), including least periods 8 and 16 at one 20-bit cut. |
 | [ScannerDuality.lean](ScannerDuality.lean) | Proves eventual merging, the bijection on periodic points, least periods and escape for finite binary scanners with deletion. |
 | [ScannerDualityPairs.lean](ScannerDualityPairs.lean) | Uses the low-bit exclusions for 315 and 321 to prove the necessary shape of every periodic column by removing pairs of letters. |
 | [ScannerDualityExchange.lean](ScannerDualityExchange.lean) | Classifies the allowed choices, proves the exact base-four length and counts the two-cycles of 315 and 321. |

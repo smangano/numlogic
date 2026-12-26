@@ -1,10 +1,12 @@
 """Exhaustive permanent-A extensions of the three specified table 11286 cycles.
 
 Run python3 -B experiments/SmallMachine11286Boundary.py (no packages).
+Add --direct for a second exhaustive pass using whole integer orbits.
 Claude's extend.py uses (phase, block) pairs. Here we instead compose one
 full period, then find *all* cycles of that partial return map, including
 period multipliers. No orbit cutoff. Bit zero is read first.
 """
+from argparse import ArgumentParser
 from array import array
 from collections import Counter
 
@@ -131,7 +133,7 @@ def direct(rules, high, j):
     return found
 
 
-def experiment(code, seeds, limit):
+def experiment(code, seeds, limit, check_all=False):
     rules = table(code)
     inputs = [cycle(rules, x, p) for x, p in seeds]
     hits = []
@@ -140,7 +142,7 @@ def experiment(code, seeds, limit):
             lifted = list(extensions(rules, high, j, valid))
             ids = {(c[0], len(c)) for c in lifted}
             assert len(ids) == len(lifted)
-            if j <= 8:
+            if check_all or j <= 8:
                 assert ids == direct(rules, high, j)
             for c in lifted:
                 hits.append((high[0], j, c[0], len(c)))
@@ -152,11 +154,16 @@ def experiment(code, seeds, limit):
 
 
 if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--direct", action="store_true", help="repeat every width on full inputs")
+    args = parser.parse_args()
+    if not __debug__:
+        parser.error("enable Python assertions to run this experiment")
     assert list(rings([1, 0, -1, 1, 5, 6, 5])) == [[0, 1], [5, 6]]
     for code, expected in ((315, [9]), (321, [10, 11])):
         lifts = experiment(code, [(2, 2)], 2)
         assert sorted(lifts) == [(2, 2, x, 2) for x in expected]
-    lifts = experiment(11286, [(138, 8), (35545, 8), (2274912, 8)], 20)
+    lifts = experiment(11286, [(138, 8), (35545, 8), (2274912, 8)], 20, args.direct)
     print("periods", dict(Counter(p for _, _, _, p in lifts)))
     assert sorted(lifts) == [
         (138, 8, 35545, 8),
@@ -164,3 +171,5 @@ if __name__ == "__main__":
         (138, 20, 145594370, 8),
         (138, 20, 145594580, 16),
     ]
+    if args.direct:
+        print("Direct whole-integer replay agrees at all widths.")
