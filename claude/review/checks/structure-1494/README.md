@@ -218,6 +218,7 @@ python3 -B qword.py CACAAAACBACACBAAAAAABBBBACBBBACBBAAABBBAAAACBBACBBBACACAAABB
 python3 -B qtops.py 0 32                                      # 7 s
 ./qmerge 64 30 word detail rows > /tmp/rows64.log             # 9 s
 python3 -B qrows.py /tmp/rows64.log 36 qrows-two-periods.txt  # 35 s (the committed row file)
+python3 -B qlayers.py qrows-two-periods.txt 60 54            # 7 s  (100 90: 1 s)
 ```
 
 Expected:
@@ -230,6 +231,8 @@ Expected:
 - `qtops.py 0 32`: last depth `32:32246(12)`, then `tops of 32 bits that decide 12 moves: 14; their common beginning: '1110100101' (10 bits)`.
 
 - `qrows.py` on the 30 to 64 letter rows: `rows checked: 336879; lengths 30 to 64`, both lists of disagreements empty, `distinct rows staying at least 36 ticks from a period start: 11034, widths 40 to 97`. The file `qrows-two-periods.txt` has one line per row: width, ticks on Q from the period start, row in hexadecimal. Stays in it: 37 (6,707 rows), 47 (773), 53 (1,375), 55 (1,419), 65 to 91 (722), 101 to 173 (38, the longest three of 76 bits and 173 ticks).
+
+- `qlayers.py ... 60 54`: `760 rows staying at least 60 ticks`, then `16:1 17:1 18:1 19:1 20:1 21:13 22:13 23:13 24:24 25:24 26:24 27:30 28:37 29:39 30:106 35:195 40:297 50:426 60:510` and `word at depth 20: BAAAABBCBBAABACBBB...  (smallest period 18)`. With `100 90`: 38 rows, `20:1 21:14 ... 60:24`, the same word at depth 20.
 
 Log format (`qmerge-1494.log`): one line per length W: number of cases and of words still on Q at tick W; with
 `detail`, for every whole period after the word the cases alive, how many left Q and how many merged during that

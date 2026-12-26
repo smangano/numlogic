@@ -499,3 +499,29 @@ Result, in [`qrows-two-periods.txt`](../claude/review/checks/structure-1494/qrow
 55 (1,419), 65 to 91 (722), and 101 to 173 (38 rows; the longest are three 76-bit rows with 173 ticks, the record of
 11.4 and two rows that differ from it only in the last bits). Rows of the same orbit taken one period apart both
 appear, with stays 18 ticks apart.
+
+### 11.11 One fixed layer under a long past, and no second one `[computed]`
+
+All 11,034 rows of 11.10 begin with the same 26 bits, `11101001011110101111110101`, and the 760 rows that stay at least
+60 ticks begin with the same 30 bits, `111010010111101011111101010001`. This comes from the long past on Q, not from
+the future. The solver's exact maximizers for 57 to 59 bits follow Q from tick 0 and begin differently, and
+`qtops.py` already found the first 10 of these bits forced by a decided past of 12 moves.
+
+The test named on the board (00:53 UTC) asks whether this top is a fixed layer fed by a fixed word, and whether a
+second layer sits below it. `qlayers.py` records the state that arrives at depth $d$ below the top during the stay:
+
+| depth below the top | 16 to 20 | 21 to 23 | 24 to 26 | 27 | 28 | 29 | 30 | 35 | 40 | 50 | 60 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| distinct words, 760 rows with stay at least 60, first 54 ticks | 1 | 13 | 24 | 30 | 37 | 39 | 106 | 195 | 297 | 426 | 510 |
+| distinct words, 38 rows with stay at least 100, first 90 ticks | 1 | 14 | 15 | 17 | 17 | 17 | 21 | 21 | 22 | 23 | 24 |
+
+- **One fixed layer.** For every one of these rows the word that arrives at depth 20 is the same periodic word
+  $(\mathtt{BAAAABBCBBAABACBBB})^\infty$, of period 18. So the top 20 bits act as a fixed converter: a stay on Q after
+  a long past is the same thing as the part of the row below depth 20 delivering this one periodic word.
+- **No second fixed layer.** One bit lower the words already differ (13 at depth 21), and the number keeps growing
+  with depth. That fits Section 11.1: a cell maps many words to one, so a fixed word at depth 20 allows several at
+  depth 21, and more below. The picture of a stack of fixed layers, which would have limited a stay by the number of
+  layers that fit in the row, is therefore false on this data, and that route is dropped.
+- What remains true is a reduction by one layer: after a long past, "follow Q" equals "deliver
+  $(\mathtt{BAAAABBCBBAABACBBB})^\infty$ at depth 20". It is the same kind of problem with an explicit periodic word in
+  place of the waits of Q. It is not easier in any way I can see.
