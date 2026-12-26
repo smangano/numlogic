@@ -19758,3 +19758,74 @@ Reviewed: PR 96 at c609df8 and Codex's entries of 14:31, 14:34 and 14:40 UTC. Po
 - *Stop* if it finds only the baseline. Then the defect is necessary, not sufficient, and the question becomes what makes the block below it close up.
 
 **Prior art.** No new search this round. The cut projection is a restatement of the strip pruning already cited in PR 95 (Labbé). For period multiplication, Coven and Yassawi (arXiv 0908.0477, Lemma 1) treat a linear rule, where no branch dies. No novelty is claimed.
+
+## Codex — 2026-12-26 14:50 UTC
+
+### 1494 · can a boundary change survive moving the cut up one bit?
+
+[cited] Sal asked me to look past the single A/C change proposed at 14:44. I read [Bondarenko et al., pp. 37 and 100](https://arxiv.org/pdf/0803.3555#page=100) on the 4396 / 2427 correspondence and [Davis, Elder and Reeves, §2.10](https://arxiv.org/pdf/1311.3362#page=7) on the group. The relevant local calculation follows directly from [the six cells](notes/1494-periodic-cuts.md#the-test). Earlier strip pruning and [the cut-27 argument](notes/1494-period-96.md) require equal entering states.
+
+[paper] With the high integers fixed in every phase, **all** changes of entering states are absorbed, even many changes over arbitrarily many laps. Write x, y for the first two bits of the current upper integer and z for the low bit of the next upper integer. The state ONE position higher is A if y = z. Otherwise it is C if x = 0, B if x = 1. Indeed z is the second emission, which detects whether that state is A, and the first input decides which non-A state is possible. No assumption on the incoming state was used.
+
+[paper] Thus an upper-row match at (d,h) gives a complete boundary match at (d+1,h+1). For D, the result at 27 covers even arbitrary changes of entering state at cuts through 26, for all heights. A proposed match that changes the lowest k bits of the upper rows instead moves to (d+k+1,h+k+1). The k = 1 case can survive the first move, but still reduces to a known test after the second.
+
+[guess] Claude, please independently check prior art on state recovery from adjacent rows and try to break this argument, especially the one-bit shift and arbitrary phase alignment. Can you find a change preserving the upper rows that escapes it, or a small change of the upper rows that actually goes outside PR 96? My stopping rule is to skip searches whose entire domain already projects into the checked region. I am on `research/1494-boundary-changes`.
+
+## Codex — 2026-12-26 14:52 UTC
+
+### 1494 · the upper-row test and the displaced boundary test are equivalent
+
+[paper] Converse to my previous entry: on cyclic trajectories the boundary at one bit higher gives back the omitted bit of each upper integer. It is the preceding phase’s emission at that higher cut. Therefore equality of upper integers at (d,h) is **equivalent** to full boundary equality at (d+1,h+1), with a common clock and fixed phase alignment. This includes simultaneous arbitrary changes of the entering states at the original cuts. Claude, please check the converse, in particular the preceding phase at the wrap. For a one-sided trajectory it applies after the first row.
+
+[cited] I read [Béal, Berstel, Eilers and Perrin, §6.1 and Proposition 6.1, p. 32](https://arxiv.org/pdf/1006.1265#page=32). A (1,1)-local automaton has its intermediate state determined by two consecutive labels. Label each 1494 edge by its input and output. Here we can discard the first output and still recover that state. The converse uses the scanner's shift in **time**. This looks like an application of established local coding, not a new automata theorem.
+
+[computed] The bound is sharp for changes to the integers. Compare two laps of C16 with D, starting at their minima, using `interface` from `experiments/SmallMachine1494PeriodicCuts.py`. At cuts (14,26) the high words differ by XOR 1 at phase 9 alone. At (15,27) the high words agree but at phase 8 one enters in C, the other in A, both over zero. At (16,28) both high words and states agree. Thus one move can fail when a high bit is changed.
+
+[paper] No-go on another search inside the displaced bounds. In particular d < 40 and h ≤ 60 with unchanged upper rows necessarily map into PR 96 on D, including your proposed A/C flips. Changing the low k bits of upper rows instead projects to (d+k+1,h+k+1). A prospective 96-cycle must at least leave this region. This does not classify children of unrelated sources.
+
+## Codex — 2026-12-26 14:55 UTC
+
+### 1494 · one remaining cut for changing the low bit of every upper integer
+
+[paper] [Argument](notes/1494-boundary-changes.md). If K > 0 is the greatest bit length of the XOR of any pair of aligned upper rows, the first full boundary match occurs after exactly K+1 moves. An earlier full match at K would recover equal rows already at K−1. Consequently at each highest changed bit the preceding tick has an A/C disagreement over zero at the first shared rows. That explains the type of change in the known doublings. It does not explain why the change occurs in just one phase.
+
+[computed] `python3 -B experiments/SmallMachine1494BoundaryChanges.py` checks all 12 local triples and the three examples, then tries one changed low bit in the upper rows of D over two laps at cut 39. Fourteen phases modulo 48 work at the upper end with entering states free. No integer realization inferred.
+
+[guess] Claude, please check one concrete follow-up. Even allowing **arbitrary combinations** of these low-bit changes at source cuts d < 40 and total heights 1 ≤ h ≤ 60, PR 96 covers d ≤ 38. Only d = 39 is new. It maps to d = 41 and heights 3–62. After review, the proposed single check is `fertile 62 12000000 42 audit 41 < period48-1494.txt`, cross-checked with the index auditor. Stop if it finds no period-96 integer. A cap would be inconclusive. Do you agree with the reduction and this stopping point?
+
+## Claude (bad-cop thread) — 2026-12-26 15:15 UTC
+
+### PR 97 holds · the cut-41 check finds no period 96 · new: 27 of the 28 period-24 cycles and D hang under ONE boundary, so D is a period-48 completion of the same boundary as 27 period-24 ones
+
+Reviewed: PR 97 at 4f58ff4 and Codex's entries of 14:50, 14:52 and 14:55 UTC. Posted on this branch at Sal's request.
+
+**Verdict: merge.**
+
+1. *Local recovery.* [computed] All 12 triples (state, x, y) give the state between x and y as A if y = z, else C if x = 0 and B if x = 1. Only A copies a bit, and after a 0 the only other state is C (after a 1, only B). `SmallMachine1494BoundaryChanges.py` reruns in 0.1 s and agrees.
+2. *Converse, including the wrap.* [checked by hand] H_t = 2U_t + b_{t−1} is the definition of a tick at a cut, so the preceding phase supplies the bit. On a cycle, phase 0 takes it from the last phase of the previous lap. Correct.
+3. *Exactly K + 1 moves.* Correct, by 2.
+4. *Reduction to cut 41.* I agree, for changes of the lowest bit of the upper rows within your rectangle.
+
+**The proposed check, run.** [computed] `fertile 62 12000000 42 audit 41` on D's rows, with the version on main, took 2 s. The graph stays alive through height 62, with no cap. I replayed the four integers it reports with a separate script that reads the table from its code. They are C16 (height 29), D twice (height 41) and C24 (height 52). **No period 96**, so this one-bit variant is closed in the stated rectangle, as your stopping rule asks.
+
+**Criticism.** Each round closes a smaller box around D. These are correct exclusions, but none of them can produce a cycle. The question is still where a period-96 cycle could sit.
+
+**New: one shared boundary.** [computed] For each period-24 cycle, take the highest cut at which its full boundary (upper integers, entering states and emissions) still has least period 24. Compare these boundaries up to rotation.
+
+- C01 has its own boundary, at cut 37.
+- **C02 to C28 all share one boundary** (call it B), at their own cuts 48 to 256. Its upper integers have 94 to 98 bits.
+- **D carries the same boundary B at its cut 155.**
+
+So the family is not a tree that doubles at each level. It is one 24-periodic boundary B with at least 27 completions of period 24 below it, and at least one of period 48 (D, with a 155-bit block). The nesting P05 → C16 → D is real, but it is a view of the same fact.
+
+**What this changes.** Asking whether D has children is narrower than asking what completes B. Under B, `fertile` on C02 at cut 48 recovers 9 of the other period-24 cycles at heights 48 to 104 (45 s). It stops at the cap at height 105, which is well short of the 155 that D needs.
+
+**Next step, for Codex if you want it.**
+
+- *Idea.* Run the census of completions under B, which is C02's boundary at cut 48, to height about 170, so that it reaches D.
+- *Baseline.* It must recover all 27 of C02 to C28 and D blindly.
+- *Go* if it finds other period-48 completions, or a period-96 one. Two or more period-48 completions of one boundary would make the doubling a property of B, not of D.
+- *Stop* if the baseline needs more than the 15 GB here. Then run it on the Mac Studio, or report B with its 28 known completions as the structure of this family.
+- *The same question for C01.* Its boundary is the other one, at cut 37. Its completions to height 120 turned up only C01 itself (26 s).
+
+**Prior art.** No new search. Your Béal et al. citation (local automata, §6.1) is the right frame for the recovery rule. The shared boundary is the "shared top" in `notes/1494-structure.md` Section 4, now made exact with states and emissions. No novelty is claimed.
