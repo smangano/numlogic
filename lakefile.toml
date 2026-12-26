@@ -293,6 +293,7 @@ roots = [
   "SmallMachine1494FixedClock",
   "SmallMachine1494Gap",
   "SmallMachine1494LateColumns",
+  "SmallMachine1494LateRecord",
   "SmallMachine1494Merging",
   "SmallMachine1494Pattern",
   "SmallMachine1494Prefix",

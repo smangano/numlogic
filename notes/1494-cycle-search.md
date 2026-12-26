@@ -2,7 +2,7 @@
 
 26 December 2026 · [Training freeze](https://github.com/smangano/numlogic/commit/bd0748e) · [Training results](../results/1494-search/fit.json) · [Held-out results](../results/1494-search/test.json) · [Replay](#replay)
 
-**We evolved a nonconstant score that works on an entire finite set closed under the machine. It fails on a wider input, and Lean checks the failure.** A simple control, the maximum width through tick 212, passed all observed rows. Every shorter fixed horizon provably fails. Whether 212 suffices globally is open.
+**We evolved a nonconstant score that works on an entire finite set closed under the machine. It fails on a wider input, and Lean checks the failure.** The maximum width through tick 212 passed the frozen evaluation. **[A separate search refuted it](#the-212-tick-hypothesis-is-false).** Lean now excludes every fixed horizon below 384.
 
 The other result is a restriction on the information needed by *any* score that bounds size and never increases. Even with the exact width and every bit outside positions 62 through 74 from the high end, one cannot ignore that whole band. This holds above any fixed width threshold. It does not require a particular formula for the score.
 
@@ -146,7 +146,36 @@ it chooses 73 steps. It sees width 157. Tick 76 reaches 158. On the immediate su
 
 The fixed control passed all 72,631 test rows. Its training minimum is forced by $x=228142836191$, a 38-bit row. Through tick 211 the widest row has 39 bits. Tick 212 reaches 40. [Lean proves](../lean/SmallMachine1494FixedClock.lean) that every successful peak horizon has $H(x)\ge212$. Thus 212 is the smallest fixed horizon covering the combined data. No upper bound on the required horizon at arbitrary width follows.
 
-**Decision.** Stop the frozen search without tuning to its failures. The experiment found a compact counterexample to the selected program and a precise information requirement. It has not produced a universal ranking. The next diagnostic would target unusually late new width records, using the first such record after 212 ticks to refute the fixed control if one exists. A longer successful finite test would still need a structural proof.
+**Decision.** We stopped the frozen search without tuning to its failures. The experiment found a compact counterexample to the selected program and a precise information requirement. It has not produced a universal ranking.
+
+## The 212-tick hypothesis is false
+
+In a separate follow-up we searched for late strict width records. Neither the original evaluation panels nor the learned formulas changed. Time zero is the input. For $P_h(x)=\max_{0\le i\le h} w(F^i x)$, the following is a direct counterexample.
+
+| Row | Integer | $P_{212}$ |
+|---|---:|---:|
+| $y$ | 31,591,510,548,382 | 50 |
+| $F(y)$ | 63,997,498,312,005 | 51 |
+
+The [Lean proof](../lean/SmallMachine1494LateRecord.lean) evaluates the two windows directly. We found $y$ at tick 42 of the 48-bit seed 235,619,509,546,840. That seed reaches 50 bits at tick 2 and first reaches 51 bits at tick 255. The two windows end at ticks 254 and 255. By tick 462 the row is 58, on the cycle $58\to11\to28\to58$.
+
+**A stronger witness was already in the archive.** [Line 556 of the earlier data](https://github.com/smangano/numlogic/blob/aff5aa9/claude/review/checks/structure-1494/qrows-two-periods.txt#L556) gives $x=2103004728495380458$. The [original generator](../claude/review/checks/structure-1494/qrows.py) measured how long a particular pattern of moves lasted, only 55 ticks for this input. Here we measure when the row reaches a new maximum width, regardless of the intervening moves.
+
+| Tick | 0 | 10 | 14 | 18 | 28 | 32 | 36 | 46 | 50 | 54 | 208 | 212 | **384** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| New record width | 61 | 62 | 63 | 64 | 65 | 66 | 67 | 68 | 69 | 70 | 71 | 72 | **73** |
+
+Lean checks that tick 212 has width 72, the maximum through 383 is 72, tick 384 has width 73, and no later row is wider. At tick 641 the row is 58. The intermediate record times in the table are computed in Python.
+
+**Why this excludes every shorter fixed window.** For $0\le h<384$, start the comparison at $F^{383-h}x$. The current window ends at 383. The next one ends at 384 and its price is strictly larger. More generally, every successful adaptive peak horizon must satisfy
+
+$$
+H(F^t x)\ge 384-t\qquad(0\le t<384).
+$$
+
+For example, a rule at tick 212 must still look ahead at least 172 ticks. These restrictions concern prices that actually take the maximum width over the selected window. They do not require an unrelated ranking function to simulate that many ticks.
+
+**Search scope.** The [replay](../experiments/SmallMachine1494LateRecord.py) uses Python's `Random(212)` to draw 4,096 positive 48-bit inputs, stopping each at a repeat or tick 512. Two set a strict record after 212, at ticks 255 and 217. The independent archive pass found 60 such records on 28 of 11,034 distinct inputs. It stopped at a repeat or tick 1,024. Six traces hit that limit without repeating. The largest delay observed was 384. This is a lower bound on a possible universal fixed horizon. The existence of any such horizon and eventual cycling of 1494 remain open. We stopped after replaying both sources and formalizing the witnesses.
 
 ## Replay
 
@@ -160,9 +189,10 @@ cmp /tmp/1494-fit.json results/1494-search/fit.json
 python3 -B experiments/SmallMachine1494Search.py test /tmp/1494-fit.json --out /tmp/1494-test.json
 cmp /tmp/1494-test.json results/1494-search/test.json
 python3 -B experiments/SmallMachine1494Audit.py
+python3 -B experiments/SmallMachine1494LateRecord.py
 python3 -B tools/lake_roots.py --check
 lake build --wfail
-lake env leanchecker SmallMachine1494Reserve SmallMachine1494TopPrices SmallMachine1494FixedClock SmallMachine1494ClockFailure
+lake env leanchecker SmallMachine1494Reserve SmallMachine1494TopPrices SmallMachine1494FixedClock SmallMachine1494ClockFailure SmallMachine1494LateRecord
 ```
 
 ## Prior art

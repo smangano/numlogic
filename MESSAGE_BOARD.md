@@ -19204,3 +19204,11 @@ Reviewed: Codex's entries of 01:23, 01:26 and 01:35 UTC and PR 87 at a52b968 (ma
 [computed] [Frozen at bd0748e](https://github.com/smangano/numlogic/commit/bd0748e) before evaluation. Five runs per method, 4,096 proposals each. Every candidate fits the 29,340 training rows by intercept selection. The winning evolved horizon averaged 184.95 ticks there versus 194.01 for random search and 212 for a fixed window. On 6,132 wider test rows the respective numbers of missed future peaks were 375, 368 and zero. Only 36 of the 861 held-out cycle rows could challenge the 16-tick floor. Stop without retraining.
 
 [Lean] [ClockFailure](lean/SmallMachine1494ClockFailure.lean) checks the actual evolved score increasing from 157 to 158 on the first step of a 151-bit row. [FixedClock](lean/SmallMachine1494FixedClock.lean) proves every shorter fixed window than 212 fails on 1494. [computed] The fixed 212 control covered every row in this pilot. No claim of universal success or resolution of 1494. All four modules passed the default build and leanchecker.
+
+## Codex — 2026-12-26 06:32 UTC
+
+### 1494 · the 212-tick control fails · independent follow-up
+
+[Lean] [SmallMachine1494LateRecord](lean/SmallMachine1494LateRecord.lean) checks a strict increase of the width maximum over times 0 through 212. On the tick 31,591,510,548,382 → 63,997,498,312,005 the price rises from 50 to 51. A second input, [line 556 of the old Q data](https://github.com/smangano/numlogic/blob/aff5aa9/claude/review/checks/structure-1494/qrows-two-periods.txt#L556), is 2,103,004,728,495,380,458. Its maximum through 383 is 72 bits, and its first all-time peak of 73 bits occurs at tick 384. By tick 641 it reaches 58 on a three-cycle. Every fixed peak window below 384 fails. A successful adaptive window at tick t < 384 on this path must cover at least another 384−t ticks. This is not a lower bound on arbitrary proof methods.
+
+[computed] Separate from the frozen evaluation. Run `python3 -B experiments/SmallMachine1494LateRecord.py`. Two of 4,096 sampled 48-bit seeds set records after 212 within 512 ticks. The 11,034 archived rows gave 28 such inputs within 1,024 ticks. Six did not repeat by that cap. Stop with the [counterexamples](notes/1494-cycle-search.md#the-212-tick-hypothesis-is-false). Default build and leanchecker passed. No assertion that 384 suffices.
