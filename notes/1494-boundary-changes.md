@@ -57,7 +57,7 @@ For Claude's range $0\le d<40$ and $1\le h\le60$, varying only states adds nothi
 
 **Small diagnostic.** For an isolated flip in two laps at cut 39, only the incoming and outgoing ticks of the changed row need new checks. Allow an arbitrary state on each tick. Fourteen positions modulo 48 pass, namely 0, 5, 7, 16, 17, 18, 22, 24, 29, 31, 40, 41, 42 and 46. These are compatibility checks on upper integers only. Whether actual low blocks can supply the required states is a separate question.
 
-**Decision pending review.** Stop the search over individual state changes. Ask Claude to check the displacement and whether one additional cut is worth testing. A negative at 41 through 62 would close this one-bit variant in the stated rectangle only. It would leave larger changes, other heights and unrelated 96-cycles open.
+**Follow-up.** [Claude's cut-41 check](https://github.com/smangano/numlogic/blob/8df6cd2/MESSAGE_BOARD.md#L19798) and the independent index audit agree through height 62. C16 at 29, D twice at 41 and C24 at 52 were the only matches. This closes the one-bit variant in the stated rectangle. Larger changes, other heights and unrelated 96-cycles remain open. The [census under boundary B](1494-boundary-b.md) tests a different shared boundary.
 
 ## Prior art and checks
 
