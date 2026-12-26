@@ -418,6 +418,12 @@ the encoding on 1,024 inputs.
 | [SmallMachine1494Primitive.lean](SmallMachine1494Primitive.lean) | Derives uniform recurrence and row separation for coded seed iterates with a common return to the seed letter, including primitive substitutions. |
 | [SmallMachine1494VariableExample.lean](SmallMachine1494VariableExample.lean) | Two substitutions with different image lengths give the [same impossible 520 digits](../notes/1494-context-rules.md#why-520-digits-can-be-misleading). |
 | [SmallMachine1494NeighborExample.lean](SmallMachine1494NeighborExample.lean) | Two neighbor rules append fixed blocks after round two. Their candidates violate the repetition bound at 520 and 481 digits. |
+| [SmallMachine1494BlockCode.lean](SmallMachine1494BlockCode.lean) | [One-sided conjugacy](../notes/1494-row-conjugacy.md#what-counts-as-the-same-system) by finite-window codes on orbit closures. |
+| [SmallMachine1494TwoSided.lean](SmallMachine1494TwoSided.lean) | Lifts the codes to bi-infinite sequences and extends each recurrent generating row to a two-sided point. |
+| [SmallMachine1494FirstReset.lean](SmallMachine1494FirstReset.lean) | The [first exceptional reset](../notes/1494-row-conjugacy.md#how-the-inverse-works) in row 1 is guaranteed at positions 8 and 9 by a finite check through depth 12. |
+| [SmallMachine1494WindowCost.lean](SmallMachine1494WindowCost.lean) | Any local rule taking row j into a fixed row's orbit closure needs at least j−K bits of anticipation. Assumes uniform recurrence of the outer row. |
+| [SmallMachine1494Conjugacy.lean](SmallMachine1494Conjugacy.lean) | Under uniform recurrence, [all row systems are conjugate](../notes/1494-row-conjugacy.md) despite their disjoint languages of sufficiently long words. Gives the two-sided window bound too. |
+| [SmallMachine1494Peel.lean](SmallMachine1494Peel.lean) | The conjugacy retains the initial bit. [The decoder that drops it](../notes/1494-row-conjugacy.md#what-the-usual-decoder-loses) identifies two points in each one-sided row closure. |
 | [SmallMachine1494FixedClock.lean](SmallMachine1494FixedClock.lean) | Shows why bounded adaptive horizons imply a fixed horizon, why unrestricted existence is equivalent to cycling, and why the fixed horizon must be at least 212. |
 | [SmallMachine1494ClockFailure.lean](SmallMachine1494ClockFailure.lean) | Kernel replay of the [evolved price](../notes/1494-cycle-search.md) rising on the very first tick of a 151-bit test input. |
 | [SmallMachine1494Stay.lean](SmallMachine1494Stay.lean) | Verifies the 21 waits of Q and transfers real stays to words satisfying the gap rule. |
@@ -498,6 +504,8 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachine1494Stream SmallMachine1494StreamExample \
     SmallMachine1494Recurrent SmallMachine1494Separation SmallMachine1494Primitive \
     SmallMachine1494VariableExample SmallMachine1494NeighborExample \
+    SmallMachine1494BlockCode SmallMachine1494TwoSided SmallMachine1494FirstReset \
+    SmallMachine1494WindowCost SmallMachine1494Conjugacy SmallMachine1494Peel \
     SmallMachine1494Stay SmallMachine1494Sandwich \
     SmallMachine1494QPrice SmallMachine1494PriceBarrier \
     SmallMachine1494LongPeriod SmallMachine1494MaxPrices \
