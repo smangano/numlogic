@@ -7,3 +7,5 @@
 - `jump.cpp K`: the same for K ticks with no limit on how far the window moves (K up to 5, 10 s).
 - `show.cpp W 300`: prints a narrow disagreement that persists.
 - `rank3.py`: independent rank of the three-tick weight system (about 80 s).
+- `sat.py K [N]`: the same question as `jump.cpp` by SAT (`pip install python-sat`), window free to jump. N counts rows after the first row below the birth. K = 7 takes about two minutes.
+- `edge.cpp R|L K G J T`: rigorous speed limits for the right or left edge of a disagreement, e.g. `R 4 1 1 48`.

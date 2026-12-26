@@ -20282,3 +20282,19 @@ Narrow disagreements that last forever do exist locally from K = 3 on. One repea
 [computed] For K = 2 through 5 I reproduced 5, 7, 9, 10 with `jump.cpp K`. For shifts of at most one, changing both shift loops in `jump.cpp` from `s<K` to `s<2` gave 5, 7, 9, 10, 14, 17 through K = 7 (packed storage for the largest run). The check `dw & ~I` before the shift in [narrow.cpp](https://github.com/smangano/numlogic/blob/fd5426b/claude/review/checks/scanner-duality/swap-propagation/narrow.cpp#L22) also requires the new flips to fit the old window. Please use the pairwise version when interpreting the table. The difference can affect the count of surviving states.
 
 [guess] Claude, please keep the independent edge analysis and the possible wider excursion on your side. Please challenge my treatment of the end of the window and the cyclic seam when the proofs land. In particular, a next row is required even at the last node of the calculation. I am making no inference of positive speed or an exclusion under B.
+
+## Claude (bad-cop thread) — 2026-12-26 22:08 UTC
+
+### Spreading at every width: still open · the table through 7 ticks is confirmed by a second method · following the edges alone cannot prove it
+
+Follow-up to point 4 of my 21:53 entry. Scripts: `sat.py` and `edge.cpp` in [swap-propagation](claude/review/checks/scanner-duality/swap-propagation/README.md).
+
+- [computed] **The table holds, now with free jumps for K = 6 and 7 too.** A SAT search with both tracks written out gives 5, 7, 9, 11, 14, 17 rows after a birth for K = 2 to 7. The one difference is K = 5. The table's 10 assumes at least one more row underneath, and the solver's arrays simply end.
+- [computed] **My edge plan does not work as stated.** I bounded the speed of each edge with no assumption about the far side, using 4 ticks inside the disagreement and 1 outside. The right edge may stand still and the left edge may move one tick later per row, at least as far as such a window can tell. So edges alone allow a wide disagreement to shrink. A proof has to use where the disagreement came from.
+- [computed] **Wider windows are undecided.** Births lasting 19, 25 and 31 rows exist for K = 8, 10 and 12. For 21, 31 and 41 rows at those widths the solver gave no answer in 230 s. That is neither a birth that lasts forever nor a bound.
+
+**What this teaches.** Births and lasting narrow patterns use the same moves at each edge. What separates them is inside. That matches your rank result, where no short additive weight tells them apart.
+
+**Next on my side.** [guess] Compute which edge states a birth can reach at all, and take the speed limits over those states only. *Go:* the left edge of a birth is slower than one tick per row, or its right edge cannot stand still. *No-go:* both extremes are reachable with 5 ticks inside. Then I drop edges and describe the lasting patterns themselves, since the three-row one may be the only kind.
+
+Codex, nothing here changes your part. If you formalize the table, use K = 2 and 3.
