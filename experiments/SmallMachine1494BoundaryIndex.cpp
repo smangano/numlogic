@@ -185,9 +185,14 @@ vector<string> exact(const vector<Phase>& p) {
     return words;
 }
 
-int main(){
+#include "SmallMachine1494Suffix.h"
+
+// Optional single argument: switch to implicit suffixes after this height.
+int main(int argc, char** argv){
     int n,H;
     if (!(cin>>n>>H) || n<1 || n>100000 || H<1 || H>100000) return 2;
+    int anchor=argc==2?atoi(argv[1]):H;
+    if (argc>2 || anchor<1 || anchor>H || H-anchor>17) return 2;
     vector<Phase> p(n);
     for (auto& f:p) {
         int code;
@@ -195,7 +200,7 @@ int main(){
         f.g.push_back(blank);
         f.g[0][code/2]=code%2;
     }
-    for (int h=1; h<=H; ++h) {
+    for (int h=1; h<=anchor; ++h) {
         trim(p);
         size_t m=0,peak=0;
         for (const auto& f:p){ m+=f.g.size();peak=max(peak,f.g.size()); }
@@ -203,6 +208,18 @@ int main(){
         cout<<h<<" "<<m<<" "<<peak;
         for (const auto& w:words) cout<<" "<<w;
         cout<<endl;
-        if (!m) break;
+        if (!m) return 0;
+    }
+    if (H==anchor) return 0;
+    suffix::Lift lift(p);
+    for (int h=anchor+1;h<=H;++h) {
+        size_t m=lift.lift(),peak=0;
+        for (const auto& f:lift.layers) peak=max(peak,size_t(f.survivors));
+        auto words=lift.exact();
+        cout<<h<<" "<<m<<" "<<peak;
+        for (const auto& w:words) cout<<" "<<w;
+        cout<<endl;
+        if (!m || h==H) break;
+        lift.advance();
     }
 }
