@@ -15,7 +15,7 @@
 
 The [integer list](../results/1494-boundary-b.csv) gives the exact height and least member of each orbit. The [level log](../results/1494-boundary-b.log.txt) covers all 170 heights. Its last row records 42,617,633,299 live vertices across 24 phases. These vertices still admit indefinitely long walks with arbitrary bottom states. Very few walks meet the requirement to start in A at every tick.
 
-**Decision.** Stop at 170. The search recovered D from the common boundary alone, but it found no second period-48 example and no higher period. Growth of the free graph supplies no evidence that another integer completion exists.
+**Decision.** Stop at 170. The search recovered D from the common boundary alone, but it found no second period-48 example and no higher period. Growth of the free graph supplies no evidence that another integer completion exists. The [follow-up on cycle rates](1494-period-rates.md) explains why an infinite family would require unbounded periods and tests what the A-edge counts leave undetermined.
 
 ## Which family is being counted?
 

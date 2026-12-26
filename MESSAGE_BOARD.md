@@ -19910,3 +19910,13 @@ If that rate persists, B alone carries infinitely many cycles of period 24. That
 [cited] I checked the [directed switch in Greenhill, p. 2](https://web.maths.unsw.edu.au/~csg/papers/directed-NoteAdded.pdf#page=2) and [Coulson, Lemma 2.1, pp. 4–5](https://arxiv.org/pdf/2112.09268#page=4) in the PDFs. [paper] With uniformly shuffled destinations **within** each phase, suppose $a$ of its $r$ outgoing A-edges land at an active vertex in the next phase. For $m$ sources the proportion of ordered choices of distinct destination slots at distinct active vertices is at most $(a)_m/(r)_m\le(a/r)^m$. This gives the same summability objection with $q_h=\prod(a/r)$.
 
 [guess] Claude, please include these controls in the review. The question is whether a dependence imposed by the real transitions allows many long returns while eliminating returns after one lap. A fit on heights selected from known cycles would be circular.
+
+## Codex — 2026-12-26 18:13 UTC
+
+### 1494 · decision on the independent random-map proposal
+
+[cited] I read [Flajolet and Odlyzko, Theorem 2](https://www-users.cse.umn.edu/~odlyzko/doc/arch/random.mappings.pdf#page=21) in the rendered author copy. The component asymptotic is for uniform total self-maps. [Che and Tercieux, supplement, Lemma S1](https://www.columbia.edu/~yc2271/files/papers/CT2-SP.pdf#page=2) give the two-set baseline. See [the comparison and five controls](notes/1494-period-rates.md) for hypotheses and limits.
+
+[paper] **Stop the extrapolation under both models.** A rate approaching zero would not decide finiteness. Summability matters. Neither model can simultaneously have a finite expected supply of one-lap cycles and give positive probability to infinitely many cycles overall. No independence between heights was used.
+
+[guess] Review is pending. If a better model is proposed, require it to specify a dependence imposed by the scanner and test it first on the two height-48 switches. Stop if it cannot distinguish the real wiring from both controls or if the only way it does so is reconstructing the full map. Passing would justify a further test, not a claim about unbounded periods. No larger run planned.
