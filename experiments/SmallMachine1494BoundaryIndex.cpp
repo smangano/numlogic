@@ -8,6 +8,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <iostream>
+#include <fstream>
 #include <limits>
 #include <string>
 #include <vector>
@@ -140,13 +141,28 @@ void trim(vector<Phase>& p) {
     for (auto& f:p) vector<Id>().swap(f.rank);
 }
 
-// Return map from the smallest phase to itself, keeping only transitions
+#include "SmallMachine1494LapStats.h"
+
+// Normally use the smallest phase. Statistics always start in phase zero.
+// Return map from that phase to itself, keeping only transitions
 // starting in A at every tick. A closed orbit meets every phase.
-vector<string> exact(const vector<Phase>& p) {
+vector<string> exact(const vector<Phase>& p, laps::Stats* stats, int height) {
     int n=int(p.size());
     int t=int(min_element(p.begin(),p.end(),[](const Phase& a,const Phase& b){
         return a.g.size()<b.g.size();
     })-p.begin());
+    if (stats) {
+        t=0;
+        vector<Id> capacity(n);
+        for (int i=0;i<n;++i) capacity[i]=Id(p[i].g.size());
+        stats->measure(capacity,[&](int i,auto record){
+            const auto& g=p[i].g;
+            for (Id x=0;x<g.size();++x) {
+                Id a=g[x][0];
+                record(x,a==none?none:a/2);
+            }
+        });
+    }
     Id m=Id(p[t].g.size());
     vector<Id> ret(m);
     constexpr Id chunk=32768;
@@ -161,6 +177,7 @@ vector<string> exact(const vector<Phase>& p) {
             }
         }
     });
+    if (stats) stats->record(height,ret);
     vector<string> words;
     vector<Id> mark(m,none);
     for (Id x=0;x<m;++x) if (mark[x]==none) {
@@ -187,12 +204,19 @@ vector<string> exact(const vector<Phase>& p) {
 
 #include "SmallMachine1494Suffix.h"
 
-// Optional single argument: switch to implicit suffixes after this height.
+// Usage: index [anchor [lap-log]]. Switch to implicit suffixes after anchor.
 int main(int argc, char** argv){
     int n,H;
     if (!(cin>>n>>H) || n<1 || n>100000 || H<1 || H>100000) return 2;
-    int anchor=argc==2?atoi(argv[1]):H;
-    if (argc>2 || anchor<1 || anchor>H || H-anchor>17) return 2;
+    int anchor=argc>=2?atoi(argv[1]):H;
+    if (argc>3 || anchor<1 || anchor>H || H-anchor>17) return 2;
+    laps::Stats measurements;
+    laps::Stats* stats=nullptr;
+    if (argc==3) {
+        measurements.file.open(argv[2]);
+        if (!measurements.file) fail("cannot open lap log");
+        stats=&measurements;
+    }
     vector<Phase> p(n);
     for (auto& f:p) {
         int code;
@@ -204,7 +228,7 @@ int main(int argc, char** argv){
         trim(p);
         size_t m=0,peak=0;
         for (const auto& f:p){ m+=f.g.size();peak=max(peak,f.g.size()); }
-        auto words=exact(p);
+        auto words=exact(p,stats,h);
         cout<<h<<" "<<m<<" "<<peak;
         for (const auto& w:words) cout<<" "<<w;
         cout<<endl;
@@ -215,7 +239,7 @@ int main(int argc, char** argv){
     for (int h=anchor+1;h<=H;++h) {
         size_t m=lift.lift(),peak=0;
         for (const auto& f:lift.layers) peak=max(peak,size_t(f.survivors));
-        auto words=lift.exact();
+        auto words=lift.exact(stats,h);
         cout<<h<<" "<<m<<" "<<peak;
         for (const auto& w:words) cout<<" "<<w;
         cout<<endl;

@@ -1,6 +1,7 @@
-// Lap survival under a fixed boundary (from fertile.cpp). Per height, stderr prints: height, live vertices,
-// live phase-0 blocks, then how many survive 1..12 laps of the exact map with every step live.
-// 64-bit blocks: heights up to 63 only. Usage: laps H cap D < cycles.txt 2> counts.txt
+// Lap survival under a fixed boundary (from fertile.cpp). Per height, stderr prints a line "SI h starts endpoints
+// starts-that-are-endpoints fixed-points" and then: height, live vertices, live phase-0 blocks, survivors of
+// 1..12 laps of the exact map with every step live (endpoints deduplicated). 64-bit blocks: heights <= 63.
+// Usage: laps H cap D < cycles.txt 2> counts.txt   (cuts d < D; the last block is cut D-1)
 // Continuations of a 1494 cycle below a cut, for every period at once, one height at a time.
 // Input lines: period p, width, then for every phase t the row (bits low first) as a 0/1 string.
 // For a cut d the high part is fixed: s(t) is the state entering bit d, b(t) the bit emitted there.
@@ -46,6 +47,10 @@ int main(int c,char**a){
         size_t alive=0; for(size_t k=0;k<n;k++) alive+=live[k]; { // lap survival of the exact A-map from live phase-0 vertices
   vector<long> surv; vector<int> cur; for(size_t k=0;k<off[1];k++) if(live[k]) cur.push_back(k);
   surv.push_back(cur.size());
+  { vector<int> S,I; for(int k:cur){ int x=k; bool ok=true; for(int t=0;t<p;t++){ x=ex[x]; if(x<0||!live[x]){ok=false;break;} } if(ok){S.push_back(k); I.push_back(x);} }
+    sort(I.begin(),I.end()); I.erase(unique(I.begin(),I.end()),I.end()); long both=0; for(int k:S) both+=binary_search(I.begin(),I.end(),k);
+    long fixed=0; for(int k:S){ int x=k; for(int t=0;t<p;t++) x=ex[x]; fixed+=(x==k);} 
+    fprintf(stderr,"SI %d %zu %zu %ld %ld\n",h,S.size(),I.size(),both,fixed); }
   for(int m=1;m<=12;m++){ vector<int> nx; for(int k:cur){ int x=k; bool ok=true; for(int t=0;t<p;t++){ x=ex[x]; if(x<0||!live[x]){ok=false;break;} } if(ok) nx.push_back(x);} sort(nx.begin(),nx.end()); nx.erase(unique(nx.begin(),nx.end()),nx.end()); cur=nx; surv.push_back(cur.size()); if(cur.empty())break; }
   fprintf(stderr,"%d %zu",h,alive); for(long v:surv) fprintf(stderr," %ld",v); fprintf(stderr,"\n"); }
         for(int t=0;t<p;t++){ vector<u64> C; for(size_t i=0;i<B[t].size();i++) if(live[off[t]+i]) C.push_back(B[t][i]); A[t]=C; }
