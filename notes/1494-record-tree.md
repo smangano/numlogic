@@ -2,6 +2,8 @@
 
 **Open.** The [previous lower bound](1494-cycle-search.md#the-212-tick-hypothesis-is-false) was 384. Lean now excludes every fixed peak horizon below **505**. More importantly, it reduces the question to whether an explicit tree of scanner states has a node at every depth. One empty level would prove eventual cycling for **every** input. The first attempt to show that every node extends fails at depth ten.
 
+[Follow-up on choosing a branch](1494-productive.md). Every node at a depth divisible by three has a child. Some of these nodes have no grandchildren. Lean also reduces the selection problem to one local equation on arbitrary words.
+
 ## What a late record excludes
 
 Let $A$ be the unshifted scan from state A, $F(x)=\lfloor A(x)/2\rfloor$, and $w(x)$ the binary width, with $w(0)=0$. Time zero is the input. The candidate price is

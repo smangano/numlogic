@@ -44,14 +44,14 @@ theorem walk_length (qs : List State) (u : List Bit) :
 
 /-! ## Separating the first scanner -/
 
-private def finish (q : State) (u : List Bit) : State :=
+def finish (q : State) (u : List Bit) : State :=
   u.foldl (next 1494) q
 
-private def send : State → List Bit → List Bit
+def send : State → List Bit → List Bit
   | _, [] => []
   | q, b :: u => low (out 1494 q b) :: send (next 1494 q b) u
 
-private theorem separate (q : State) (qs : List State) (u : List Bit) :
+theorem separate (q : State) (qs : List State) (u : List Bit) :
     walk (q :: qs) u = finish q u :: walk qs (send q u) := by
   induction u generalizing q qs with
   | nil => rfl
@@ -152,12 +152,12 @@ private theorem power_period (qs : List State) (u : List Bit) (hu : u ≠ [])
 
 /-! ## Prescribing the first scanner's output -/
 
-private def phase (q : State) (b : Bit) : State :=
+def phase (q : State) (b : Bit) : State :=
   if b = 0 then 0 else ⟨(q.val + 1) % 3, by omega⟩
 
-private def control (q : State) (v : List Bit) : State := v.foldl phase q
+def control (q : State) (v : List Bit) : State := v.foldl phase q
 
-private theorem control_send (q : State) (u : List Bit) :
+theorem control_send (q : State) (u : List Bit) :
     control q (send q u) = finish q u := by
   induction u generalizing q with
   | nil => rfl
@@ -169,7 +169,7 @@ private theorem control_send (q : State) (u : List Bit) :
     rw [step, ih]
     rfl
 
-private theorem choose_input (q : State) (v : List Bit) :
+theorem choose_input (q : State) (v : List Bit) :
     ∃ u, send q u = v := by
   induction v generalizing q with
   | nil => exact ⟨[], rfl⟩
@@ -180,7 +180,7 @@ private theorem choose_input (q : State) (v : List Bit) :
     obtain ⟨u, hu⟩ := ih (next 1494 q a)
     exact ⟨a :: u, by rw [send, ha, hu]⟩
 
-private theorem control_append (q : State) (u v : List Bit) :
+theorem control_append (q : State) (u v : List Bit) :
     control q (u ++ v) = control (control q u) v := List.foldl_append
 
 private theorem reset (q r : State) (v : List Bit) (h : 0 ∈ v) :

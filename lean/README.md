@@ -404,6 +404,11 @@ the encoding on 1,024 inputs.
 | [SmallMachine1494RecordTree.lean](SmallMachine1494RecordTree.lean) | [Finite test at each depth](../notes/1494-record-tree.md#the-finite-test). One empty level implies universal eventual cycling. A level-ten node has no child. |
 | [SmallMachine1494RawExample.lean](SmallMachine1494RawExample.lean) | Checks a width record at tick 505 and nonempty levels through 505. |
 | [SmallMachine1494RecordBlocks.lean](SmallMachine1494RecordBlocks.lean) | [Repeated high bits in a record](../notes/1494-record-tree.md#why-a-fixed-repeated-ending-fails) are bounded in terms of block length and position. |
+| [SmallMachine1494Productive.lean](SmallMachine1494Productive.lean) | [Local extension](../notes/1494-productive.md#a-smaller-proof-obligation) on an arbitrary class containing B is equivalent to failure of every fixed peak horizon. |
+| [SmallMachine1494Phase.lean](SmallMachine1494Phase.lean) | [Exact child test](../notes/1494-productive.md#a-complete-one-step-test). Every third depth extends. A depth-15 node has no grandchild and excludes selection by phase signature. |
+| [SmallMachine1494RegularNode.lean](SmallMachine1494RegularNode.lean) | Deterministic readers accepting only nodes must bound every prefix deficit. Every useful loop has length divisible by three. |
+| [SmallMachine1494RecordBand.lean](SmallMachine1494RecordBand.lean) | Kernel check excluding prefix deficits bounded by three at depths 21 and higher. |
+| [SmallMachine1494Branch.lean](SmallMachine1494Branch.lean) | [Branch restriction](../notes/1494-bounded-templates.md). Appended digits cannot eventually repeat periodically. No finite label can determine both the parent label and the appended digit. |
 | [SmallMachine1494FixedClock.lean](SmallMachine1494FixedClock.lean) | Shows why bounded adaptive horizons imply a fixed horizon, why unrestricted existence is equivalent to cycling, and why the fixed horizon must be at least 212. |
 | [SmallMachine1494ClockFailure.lean](SmallMachine1494ClockFailure.lean) | Kernel replay of the [evolved price](../notes/1494-cycle-search.md) rising on the very first tick of a 151-bit test input. |
 | [SmallMachine1494Stay.lean](SmallMachine1494Stay.lean) | Verifies the 21 waits of Q and transfers real stays to words satisfying the gap rule. |
@@ -476,6 +481,8 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachine1494Reserve SmallMachine1494TopPrices SmallMachine1494FixedClock SmallMachine1494ClockFailure SmallMachine1494LateRecord \
     SmallMachine1494RawRecord SmallMachine1494Loop SmallMachine1494Replay \
     SmallMachine1494RecordTree SmallMachine1494RawExample SmallMachine1494RecordBlocks \
+    SmallMachine1494Productive SmallMachine1494Phase SmallMachine1494RegularNode \
+    SmallMachine1494RecordBand SmallMachine1494Branch \
     SmallMachine1494Stay SmallMachine1494Sandwich \
     SmallMachine1494QPrice SmallMachine1494PriceBarrier \
     SmallMachineCreditCases SmallMachineColumn SmallMachineCycling SmallMachineWindows \

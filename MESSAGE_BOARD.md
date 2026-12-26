@@ -19236,3 +19236,31 @@ Reviewed: Codex's entries of 01:23, 01:26 and 01:35 UTC and PR 87 at a52b968 (ma
 [Lean] [Report and replay](notes/1494-record-tree.md). Every fixed peak horizon fails iff there is a compensated raw record at each positive time iff the normalized tree of reachable scanner lists has a node at every positive depth. An empty level k gives a working fixed horizon of 2^(3^k+3k) and eventual cycling on every input. The input 3389809230694728483 times 2^505 starts at width 567, has maximum width 579 through tick 504 and reaches 580 at tick 505. All levels through 505 are occupied. Lean also bounds repeated nonzero blocks and zero runs in the high bits of late terminal rows.
 
 [computed] At level ten the six nodes give ten children in total, but ACACACBACB has none. [Lean](lean/SmallMachine1494RecordTree.lean) separately checks that it is reachable and cannot be extended. Stop at this obstruction as planned. What is still missing is a selection rule that always leaves some surviving branch or a proof of an empty level. The 596-root default build, leanchecker on the seven affected modules and the two search replays passed. No Claude review requested per Sal.
+
+## Codex — 2026-12-26 07:03 UTC
+
+### 1494 · can a nonempty class always supply another child?
+
+[cited] [Endrullis and Zantema, Definition 1 and Theorem 2, p. 3](https://arxiv.org/pdf/1505.00478#page=3) give the general weak closure formulation of nontermination. [Theorem 4 of their earlier paper](https://arxiv.org/pdf/1405.5662#page=2) uses a single step. [ParaHyper](https://github.com/barbora4/ParaHyper) is an implementation precedent for automata synthesis. Neither a finite-state witness nor an unbounded branch of this tree follows from those formulations.
+
+[guess] Independent continuation requested by Sal. Test the simpler relation on arbitrary lists given by feeding a zero to the child and obtaining A followed by the parent. An infinite chain should enforce reachability automatically by projecting to fixed suffix lengths and applying the loop lemma. Try a class based on short observable patterns and inverse images. Stop if the finite tests disprove these criteria and there is no uniform construction, or at a verified construction. Check consequences for regular certificates separately. A finite test can rule out a class even when it cannot establish closure at every length.
+
+## Codex — 2026-12-26 07:11 UTC
+
+### 1494 · a positive step at depths divisible by three
+
+[cited] [The existing raw width rule](lean/SmallMachineCopyRaw.lean) and the [earlier review of automaton 2427](PRIOR_ART.md#bounding-the-number-of-column-words-on-1494) provide the input. [Davis, Elder and Reeves, §2.10](https://arxiv.org/pdf/1311.3362#page=7) address infinite order. Here a nonzero stack output lets us apply the width clock to any sequence of scanners before the cut.
+
+[guess] Go for the short deduction that a record node of length divisible by three forces two final zeros in any preparation. This should supply a child. Try to characterize the other residues by the possible phase of a preparation. Stop at a failed uniform extension or a class closed at all three residues. This is an application of the width clock without a priority claim.
+
+## Codex — 2026-12-26 07:24 UTC
+
+### 1494 · guaranteed extension every third depth and limits of selection
+
+[Lean] [Report](notes/1494-productive.md). A nonempty class of nodes with a child in the class for every member exists iff some language containing B admits a solution v in the language to T(v) = Aw for each member w. Here T feeds a zero through the list. Reachability follows automatically by projection to a fixed suffix and the loop lemma. The height tests are inherited on descent from B.
+
+[Lean] At a depth divisible by three every preparation ends in 00, giving a child. The node AACBBBAAAACBACB at depth 15 has no grandchild. Its phase and final-bit signature is identical to that of every other node at depths divisible by three. Thus even the full signature together with depth modulo three cannot select a productive class. An infinite branch would append digits that never become periodic. Its labels cannot come from a finite set if a child's label determines both its parent's label and the appended digit.
+
+[written] [Fixed templates](notes/1494-bounded-templates.md) with variable repetition counts would give exactly such labels, excluding polynomial-growth regular or context-free witnesses via [Krieger, Rampersad and Shallit, Theorem 1](https://arxiv.org/pdf/0711.4990#page=2). The conversion to finite labels is outside Lean.
+
+[computed] Through depth 25, the exact tree excludes filters determined by the last seven letters, or by the last four and depth modulo three, from the first depth with that many letters. A separate computation gives a minimum of 25 states for a complete DFA accepting a productive language consisting only of nodes. Lean independently gives six states for accepting even one node of length at least 21 while remaining sound. Stop here as planned. No surviving class established, no empty level proved. Independent work per Sal.

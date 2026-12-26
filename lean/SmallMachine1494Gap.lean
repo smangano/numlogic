@@ -20,10 +20,10 @@ abbrev Clock := Option State
 
 private def inc (s : State) : State := ⟨(s.val + 1) % 3, by omega⟩
 
-private def allows (i : Clock) (q : State) : Bool :=
+def allows (i : Clock) (q : State) : Bool :=
   q == 0 || i == none || i == some q
 
-private def advance (i : Clock) (q : State) : Clock :=
+def advance (i : Clock) (q : State) : Clock :=
   if q = 0 then i.map inc else some 1
 
 def Valid : Clock → List State → Prop

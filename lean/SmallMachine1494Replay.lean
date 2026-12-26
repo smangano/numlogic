@@ -89,11 +89,11 @@ private theorem blank (x k : Nat) :
     change tick 1494 (2^(k+1)*x) = 2^k * _ at step
     rw [step, ih]
 
-private def pack : List Bit → Nat → Nat
+def pack : List Bit → Nat → Nat
   | [], z => z
   | b::bs, z => b.val + 2 * pack bs z
 
-private theorem prepare (k : Nat) (s : List Bit) (z : Nat) :
+theorem prepare (k : Nat) (s : List Bit) (z : Nat) :
     ∃ r, 2^k*r / 2^(s.length+k) = z ∧
       column (2^k*r) s.length k = walk (List.replicate k 0) s := by
   have advance (x c : Nat) (u : List Bit)
@@ -119,7 +119,7 @@ private theorem prepare (k : Nat) (s : List Bit) (z : Nat) :
 /-! A finite column alphabet. The numerical pigeonhole proof is the one in
 SmallMachineRankCutCollision, here reused also for a row orbit. -/
 
-private theorem pigeon (n : Nat) (g : Nat → Nat) (bound : ∀ i, i ≤ n → g i < n) :
+theorem pigeon (n : Nat) (g : Nat → Nat) (bound : ∀ i, i ≤ n → g i < n) :
     ∃ i j, i < j ∧ j ≤ n ∧ g i = g j := by
   induction n generalizing g with
   | zero => have := bound 0 (by omega); omega
@@ -144,18 +144,18 @@ private theorem pigeon (n : Nat) (g : Nat → Nat) (bound : ∀ i, i ≤ n → g
     unfold shift at eq
     split at eq <;> split at eq <;> omega
 
-private def code : List State → Nat
+def code : List State → Nat
   | [] => 0
   | q :: w => q.val + 3 * code w
 
-private theorem code_bound (w : List State) : code w < 3^w.length := by
+theorem code_bound (w : List State) : code w < 3^w.length := by
   induction w with
   | nil => decide
   | cons q w ih =>
     rw [code, List.length_cons, Nat.pow_succ]
     omega
 
-private theorem code_inj {u v : List State} (len : u.length = v.length)
+theorem code_inj {u v : List State} (len : u.length = v.length)
     (e : code u = code v) : u = v := by
   induction u generalizing v with
   | nil => cases v <;> simp_all
@@ -182,7 +182,7 @@ theorem reachable (x k : Nat) :
   rw [Nat.add_sub_of_le (by omega : i ≤ 3^k)] at tail
   exact ⟨s++v, by rw [walk_append,start,tail]⟩
 
-private theorem width_high (x d : Nat) : width (x/2^d) = width x - d := by
+theorem width_high (x d : Nat) : width (x/2^d) = width x - d := by
   induction d with
   | zero => simp
   | succ d ih =>
@@ -367,7 +367,7 @@ cut matters. Each prefix of the tuple acts on an initially empty top. -/
 def Good (w : List State) (k : Nat) : Prop :=
   ∀ i < k, width (stack 1494 (w.take i) 0) + k < width (stack 1494 w 0) + i
 
-private theorem prefix_high (x c k i : Nat) (hi : i ≤ k) :
+theorem prefix_high (x c k i : Nat) (hi : i ≤ k) :
     run 1494 x i / 2^(c+k-i) =
       stack 1494 ((column x c k).take i) (x/2^(c+k)) := by
   induction k generalizing i x with
@@ -382,7 +382,7 @@ private theorem prefix_high (x c k i : Nat) (hi : i ≤ k) :
       rw [high_step] at eq
       exact eq
 
-private theorem test {x c n : Nat} (top : width x ≤ c+(n+1)) :
+theorem test {x c n : Nat} (top : width x ≤ c+(n+1)) :
     Good (column x c (n+1)) (n+1) ↔
       Record x n ∧ c+(n+1) < width (run 1494 x (n+1)) := by
   have calc_top (i : Nat) (hi : i ≤ n+1) :

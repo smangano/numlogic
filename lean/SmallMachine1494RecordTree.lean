@@ -15,7 +15,7 @@ open SmallMachineSlow SmallMachineGrowth SmallMachine1494Loop
 open SmallMachine1494Top SmallMachine1494Replay SmallMachine1494FixedClock
 open SmallMachineCopyRaw (hf)
 open SmallMachine1494RawRecord (RawRecord)
-open SmallMachine1494Gap (Valid)
+open SmallMachine1494Gap (Clock Valid allows advance)
 
 def Reach (w : List State) : Prop :=
   ∃ s, walk (List.replicate w.length 0) s = w
@@ -28,10 +28,10 @@ def Node (w : List State) : Prop :=
 
 def up (w : List State) := (feed 1494 w 0).1
 
-private theorem length_up (w : List State) : (up w).length = w.length :=
+theorem length_up (w : List State) : (up w).length = w.length :=
   walk_length w [0]
 
-private theorem prefix_up (w : List State) (i : Nat) :
+theorem prefix_up (w : List State) (i : Nat) :
     (up w).take i = up (w.take i) := by
   suffices ∀ b, (feed 1494 w b).1.take i = (feed 1494 (w.take i) b).1 from this 0
   induction w generalizing i with
@@ -41,7 +41,7 @@ private theorem prefix_up (w : List State) (i : Nat) :
     | zero => simp [feed]
     | succ i => simp only [feed, List.take_succ_cons, ih, implies_true]
 
-private theorem height_up (w : List State) : height (up w) = height w - 1 := by
+theorem height_up (w : List State) : height (up w) = height w - 1 := by
   have eq : stack 1494 w 0 / 2 = stack 1494 (up w) 0 := by
     have step := stack_step hf w 0
     change stack 1494 w 0 = (feed 1494 w 0).2 + 2 * stack 1494 (up w) 0 at step
@@ -172,26 +172,38 @@ theorem stuck_node : Node stuck := by
   intro i hi
   exact (by decide +kernel : ∀ i : Fin 10, height (stuck.take i.val) ≤ i.val) ⟨i,hi⟩
 
-/-- Reverse a single column, allowing any incoming stack. -/
-private def pre (b : Nat) : List State → List (List State)
+/-- For a fixed bit and desired outgoing state, list possible
+incoming states together with the new bit. -/
+private def incoming (b : Bit) (a : State) : List (State × Nat) :=
+  if b = 0 then
+    if a = 0 then [(0,0),(2,1)] else if a = 2 then [(1,1)] else []
+  else
+    if a = 0 then [(1,0),(2,0)] else if a = 1 then [(0,1)] else []
+
+private theorem lookup : ∀ (b : Bit) (r : State),
+    (r, out 1494 r b) ∈ incoming b (next 1494 r b) := by decide +kernel
+
+/-- Inverse cell transition, filtered by the three-phase gap clock. -/
+def pre (b : Nat) (i : Clock) : List State → List (List State)
   | [] => [[]]
-  | a::u => [0,1,2].flatMap fun q =>
-    if next 1494 q (low b) = a then
-      (pre (out 1494 q (low b)) u).map (q :: ·)
+  | a::u => (incoming (low b) a).flatMap fun e =>
+    if allows i e.1 then
+      (pre e.2 (advance i e.1) u).map (e.1 :: ·)
     else []
 
-private theorem pre_complete (b : Nat) (w : List State) :
-    w ∈ pre b (feed 1494 w b).1 := by
-  induction w generalizing b with
+theorem pre_complete (b : Nat) (i : Clock) (w : List State) (ok : SmallMachine1494Gap.Valid i w) :
+    w ∈ pre b i (feed 1494 w b).1 := by
+  induction w generalizing b i with
   | nil => simp [feed,pre]
-  | cons q w ih =>
+  | cons r w ih =>
+    rw [SmallMachine1494Gap.Valid] at ok
     rw [feed,pre]
     apply List.mem_flatMap.mpr
-    refine ⟨q,(by decide : ∀ a : State, a ∈ [0,1,2]) q,?_⟩
-    simp only [if_true]
-    exact List.mem_map_of_mem (ih _)
+    refine ⟨_,lookup (low b) r,?_⟩
+    simp only [ok.1,if_true]
+    exact List.mem_map_of_mem (ih _ _ ok.2)
 
-private theorem valid {w : List State} (h : Reach w) : Valid none w := by
+theorem valid {w : List State} (h : Reach w) : Valid none w := by
   have start (n : Nat) : Valid none (List.replicate n 0) := by
     induction n with
     | zero => trivial
@@ -206,13 +218,13 @@ private theorem valid {w : List State} (h : Reach w) : Valid none w := by
   obtain ⟨s,e⟩ := h
   exact e ▸ step s _ (start w.length)
 
-private def blocked : Nat → List State → Bool
+def blocked : Nat → List State → Bool
   | 0, _ => false
   | d+1, w =>
     !decide (Valid none w) || w != List.replicate w.length 0 &&
-      (pre 0 w ++ pre 1 w).all (blocked d)
+      (pre 0 none w ++ pre 1 none w).all (blocked d)
 
-private theorem possible (w : List State) (h : Reach w) (d : Nat) :
+theorem possible (w : List State) (h : Reach w) (d : Nat) :
     blocked d w = false := by
   induction d generalizing w with
   | zero => rfl
@@ -227,14 +239,14 @@ private theorem possible (w : List State) (h : Reach w) (d : Nat) :
       rw [walk_append,walk_cons,walk_nil] at e
       let u := walk (List.replicate w.length 0) s
       have reach : Reach u := ⟨s,by rw [show u.length = w.length by simp [u,walk_length]]⟩
-      have mem : u ∈ pre 0 w ++ pre 1 w := by
-        have step : u ∈ pre b.val w := by
-          have hh := pre_complete b.val u
+      have mem : u ∈ pre 0 none w ++ pre 1 none w := by
+        have step : u ∈ pre b.val none w := by
+          have hh := pre_complete b.val none u (valid reach)
           rwa [show (feed 1494 u b.val).1 = w from e] at hh
         rcases (show b.val = 0 ∨ b.val = 1 by omega) with hb|hb
         · rw [hb] at step; exact List.mem_append_left _ step
         · rw [hb] at step; exact List.mem_append_right _ step
-      have no : (pre 0 w ++ pre 1 w).all (blocked d) = false := by
+      have no : (pre 0 none w ++ pre 1 none w).all (blocked d) = false := by
         apply Bool.eq_false_iff.mpr
         intro yes
         have bad := List.all_eq_true.mp yes u mem
