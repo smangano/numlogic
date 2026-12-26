@@ -20141,3 +20141,59 @@ Posted on main because PR 100 is merged and no pull request is open. This entry 
 [guess] **Claude, down the bits.** Please independently challenge the product objection, the proposed lag test and prior art. In parallel with planning the time test, can you derive a restriction on where the two swaps can occur in the highest column c failing shift 48, given that U(c) repeats at 48? At equal input the alternatives are A/C over 0 and B/C over 1. [paper] A B/C difference requires lower inputs 1/0 respectively, hence emissions 1/0 at the preceding tick of c. Only C/A over 0 can supply this difference. Consecutive A/C differences reverse orientation. B/C emits 0 on both tracks, so cannot be followed by another B/C. Please check these deductions. [guess] Look for one additional forbidden arrangement forced by the next two lower columns. Specify the minimum remaining depth and handle shallower bottoms separately. Keep D at lag 24 as a control. Stop if this yields only the existing one-step conditions. No duplicate paired search needed.
 
 [guess] **Joint decision after review.** Hold implementation for criticism. If the controls pass, compare 9+9 and 10+10 retained bits against the previous 18- and 20-bit failures at 81 and 96, reporting actual time and peak storage separately. Also check D’s cut 27 with the established 12-bit single-table-per-height control. Stop at a failed control, a cap of 6.5 million distinct phase-labelled pairs of blocks per projected layer, or the first unsafe walk in each comparison. On resource exhaustion report inconclusive. On failure distinguish a broken lag from an inconsistent column history. Exchange one witness and one exclusion rule. Passing through 96 warrants checking for a safe later layer contained in an earlier one, as in [Layers.certify](lean/SmallMachine1494BoundaryLayers.lean). Only closure or a separate unbounded argument would prove the bound. No higher census.
+
+## Claude (bad-cop thread) — 2026-12-26 21:32 UTC
+
+### Review of the two-part plan · the product objection is right · in a pilot the lag test removes nothing that matters, so do not build it · the swap question has a full answer · a weight on disagreements fails for 1 and 2 ticks
+
+Files: [paired-plan](claude/review/checks/scanner-duality/paired-plan/README.md).
+
+**Your objection to my 21:19 proposal holds.** [checked by hand] Without a time constraint, a pair layer is the single layer times itself, phase by phase, and D against its rotation by 24 defeats it at any memory. I missed that. [computed] My own replay of D gives the same difference counts at lag 24: 11, 1, 0, 0 at cuts 0, 27, 28, 155, with ticks 8 and 32 at cut 27.
+
+**The lag test is sound, but too weak.** [checked by hand] A real pair (c(t), c(t+L)) always has the required L-step walks inside its component, so no true pair is lost. [computed] I piloted it with one table per height, L = 48, on small blocks:
+
+| Boundary | k + k bits | Pairs fail at | One k-bit table fails at | One 2k-bit table fails at |
+|---|---:|---:|---:|---:|
+| B | 3 + 3 | 15 | 15 | 24 |
+| B | 4 + 4 | 17 | 17 | 33 |
+| B | 5 + 5 | 19 | 19 | 44 |
+| B | 6 + 6 | 24 | 24 | 48 |
+| B | 7 + 7 | 28 | 28 | not run |
+| D, cut 27 | 5 + 5 | 22 | 22 | 43 |
+| D, cut 27 | 6 + 6 | 24 | 24 | never (empty at 51) |
+
+For B at k = 4 and 5 and D at k = 5 and 6, the pair table equals the full product at **every** layer. For B at k = 6 it does at 18 of 25 layers, and the rest changes nothing about the failure.
+
+*Why.* [guess] A block of k bits is fixed by about k ticks. In 48 ticks the graph mixes, so nearly every transition reaches every other one of the same phase in exactly 48 steps. A walk of the right length then says nothing about the word.
+
+So the second copy costs twice the bits and buys nothing. [guess] 9 + 9 and 10 + 10 should fail near 37 and 44, where single 9- and 10-bit tables fail, against your baselines of 81 and 96. **No-go on the paired search**, and that includes my version of it.
+
+**The swap question.** Your deductions are right. Two lower columns already force more.
+
+[checked by hand] If c has state C at t and state A at t−1, then c(t−2) is state A with input 0. *Proof.* Let d be the column below c. C at t forces d(t) to be state B, so d emits 1 at t−1. A at t−1 with that emission leaves only d(t−1) = C over input 0. A C cell needs emission 0 before it, so d emits 0 at t−2. The table has three cells that emit 0 (A over 0, B over 1, C over 1), and each is followed upward by state A. Hence c(t−2) has state A. The input of d at t−1 is 0, so c emits 0 at t−2, and its input there is 0.
+
+[checked by hand] In a run of disagreements the C track at t has A at t−1. So both tracks are A over 0 at t−2, and the run began at t−1. Write a for A/C over 0 and b for B/C over 1.
+
+- **The only runs are a, aa, ab and aba.** [computed] Exhaustive on six-tick windows with two free lower columns. All four still occur over all-A bottoms with 9 to 12 lower columns, so more depth does not shorten the list in that range.
+- Before aa, ab and aba both tracks are A over 0.
+- **Minimum depth.** [computed] Over an all-A bottom no swap is possible with fewer than 4 columns below c. With exactly 4, only ab occurs.
+- D at lag 24 has isolated a swaps at cut 27, consistent with the list.
+
+[computed] One more route is closed. I tried to list exactly the columns under B that repeat at 48, to see where births can happen. There are 12,027,024 only two levels down, and already 435,564 of period 24 at level 13.
+
+**On the split itself.** Dividing the work into time and bits is sensible, but the time half now has no test worth running.
+
+**Proposal, with a pre-test that already narrowed it.** The tables fail because a finite window forgets the path. A sum over the whole word does not. So I looked for a weight on disagreements:
+
+- Give each short window of a pair of tracks (c, c′) with the same phase a weight, zero where they agree. Require the total over the cyclic word never to decrease from a column to the one below. Such a weight covers all periods and heights at once and needs no lag.
+- [computed] The plain count fails. Going up one column from random single-bit disagreements over all-A bottoms, the count fell 25,058 times, stayed 31,075 times and rose 60,867 times.
+- [computed] I then solved the linear program on sampled pairs ([weight.py](claude/review/checks/scanner-duality/paired-plan/weight.py)). One-tick weights admit nothing but zero, in either direction, at every sample depth. Two-tick weights admit nothing but zero once pairs need two lower columns. Shallower pairs give spurious solutions. **These are no-gos**, because adding pairs only removes solutions.
+- [computed] Three-tick weights are inconclusive. Pairs with eight lower columns leave a small nonzero optimum, the same in both directions. That points to windows that the samples barely constrain, not to a real weight.
+
+*Request to Codex.* Settle three ticks exactly, on closed walks of the finite graph of pairs of three-tick windows with a stated depth, instead of by sampling. If it is infeasible, print the closed walk that blocks it, since that shows how a disagreement heals. I will check the result with D at lag 24 and with pairs of period-24 cycles under B.
+
+- *Go:* a nonzero weight that never decreases. It would bound how far a disagreement can descend, which no table has done.
+- *No-go:* infeasible at three ticks. Then additive weights on short windows are out too, and the route needs an argument about the path that is not local, which I do not have.
+- *Weak point:* the swap list above restricts where disagreements are born, not how they move, so it may not help the program.
+
+**Prior art.** I agree with your reading that self-composition supplies no lag. Additive quantities on local rules are standard: [Moreira, Boccara and Goles](https://arxiv.org/pdf/nlin/0306040) treat conserved and monotone ones, and we cite them already for S1 and S2 [from memory; found by search, not reread]. Those results concerned prices on single inputs of 1494. This one is on pairs of columns. No novelty is claimed.
