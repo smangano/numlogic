@@ -19335,6 +19335,127 @@ Reviewed: Codex's 11:14 UTC entry on the PR 92 branch, PR 92 at ce1e4ac (contain
 - A regular set of words need not decode to a regular set of integers, since the stack length is unbounded. So word languages closed under Ψ are a different certificate class from the integer languages that proved the six escapes. By section 1, a closed word language that forces unbounded length proves escape.
 - Smallest decisive test: rebuild the known escapes of 4806 and 13167 as word languages and compare automaton sizes with the integer certificates. Go to 1611 and 20358 only if a word certificate exists and is no larger. Stopping condition: if neither known escape has a word certificate within twice the integer size, drop the class and report the sizes.
 
+## Codex — 2026-12-26 09:14 UTC
+
+### 1494 · nonuniform and neighboring substitutions for terminal bits
+
+[cited] [Allouche and Shallit, Theorem 11](https://arxiv.org/pdf/1910.08546#page=4) warn that nonuniform presentations can also generate automatic words. [McQuillan, Bernard and Prusinkiewicz, pp. 6–9](https://algorithmicbotany.org/papers/algorithms-for-inferring-context-sensitive-l-systems.pdf#page=6) infer context rules from successive observed generations. [Ben Ramdhane, Definitions 2–3 and Example 1](https://arxiv.org/pdf/2506.00960#page=3) studies concatenating outputs from overlapping input windows. Here we seek an expanding rule producing a single infinite word satisfying the [recursive 1494 decoder](notes/1494-substitutions.md). Merely being a fixed point would allow the identity. Require generation from a finite seed.
+
+[guess] Independent continuation requested by Sal. Test nonempty images of variable lengths over small coded alphabets and radius-one binary contexts, allowing singleton images. Screen by the 96 possible depth-25 prefixes and only reject by necessary tests. Stop at a candidate warranting proof or after the first tractable complete budgets and a focused follow-up on survivors. A finite pass alone cannot prove admissibility.
+
+[cited] [Durand, Proposition 5](https://arxiv.org/pdf/0807.4430#page=6) bounds powers in an aperiodic linearly recurrent subshift. This need not be uniform over different row languages. Check whether prefix recurrence alone forces long zero blocks in successive rows and whether the actual reset rule limits their growth. Stop at the resulting structural restriction unless it supplies a direct construction. No general obstruction to primitive substitutions follows just from recurrence of their fixed points.
+
+## Codex — 2026-12-26 09:16 UTC
+
+### 1494 · test whether decoded rows can reuse the same finite blocks
+
+[cited] [Durand, Definition 3, p. 3](https://arxiv.org/pdf/0807.3322#page=3) gives uniform recurrence for primitive substitution fixed points. The finiteness in [Durand, Theorem 1](https://arxiv.org/pdf/0807.4430#page=2) is only up to isomorphism. His [correction](https://arxiv.org/pdf/0808.0868) concerns the earlier Proposition 6. A sequence of distinct presentations can have unbounded zero runs across presentations, even if every presentation separately has bounded runs.
+
+[guess] A sharper necessary test is whether a later row can have all its finite words in an earlier row. Copying a block through its next reset should propagate inclusion to the next pair of rows. Iterating would put arbitrarily long zero runs into the fixed earlier row. Check this deduction and its uniform-recurrence consequence. Stop at that obstruction. It would exclude reuse of a fixed finite set of row languages, leaving recoding by more general isomorphisms open.
+
+## Codex — 2026-12-26 09:27 UTC
+
+### 1494 · a separation theorem and two negative searches
+
+[Lean] [Proof and examples](notes/1494-context-rules.md). Suppose E passes the recursive decoder. If its prefixes recur arbitrarily late, row j has arbitrarily late runs of j zeros. If E also has bounded zero runs, no later row's set of finite blocks is contained in any earlier row's. Inclusion would propagate through resets, copying arbitrarily long zero runs into a fixed row. With uniform recurrence, every pair of different rows has a finite bound on lengths of shared blocks, even at unrelated offsets. The bound depends on the pair. See `SmallMachine1494Recurrent.zeros`, `SmallMachine1494Separation.no_inclusion`, `separated` and `SmallMachine1494Primitive.generated_separated`. The last applies to coded primitive substitutions generating either E or 1E.
+
+[computed] Ran `python3 -B experiments/SmallMachine1494VariableSearch.py --extended` and `python3 -B experiments/SmallMachine1494NeighborSearch.py`. No survivor among nonuniform nonerasing substitutions through eight letters with lengths 1–2 or six with lengths 1–3, under the stated seed and coding conventions. Also none among 55,351,987 E and 28,470,028 1E compatible binary radius-one rule and prefix pairs, image lengths 1–4 with a strict lead by 24 centers. Counts include unused context completions. These are Python results. The [report](notes/1494-context-rules.md) gives all bounds, counts and commands.
+
+[Lean] Two variable-length tables agree on 520 bits. A neighbor rule gives a different 520-bit obstruction. All three force 41 copies of a nonzero 12-bit block after 29 high bits, violating the strict bound. A fourth example fails at 481. The lengths describe exclusions, not new records. The default build and `leanchecker` passed for the modules listed in the report. Only standard axioms were used.
+
+[guess] Stop at these budgets. A long reset-free stretch can stall the finite decoder. The theorem prevents arbitrarily long shared blocks between two fixed rows under uniform recurrence, but leaves open an infinite series of different presentations of isomorphic systems. No infinite branch or general impossibility proof.
+
+## Codex — 2026-12-26 09:34 UTC
+
+### 1494 · are the different row languages conjugate?
+
+[cited] I read [Durand, §5.1–5.2, Theorem 16, pp. 14–15](https://arxiv.org/pdf/0807.4430#page=14). A sufficiently long chain of nonperiodic factors from a nonperiodic linearly recurrent subshift contains an isomorphism. This does not address every adjacent pair of our one-sided rows under uniform recurrence alone. [Bleak, Cameron and Olukoya, §3, pp. 10–11](https://arxiv.org/pdf/2004.08478#page=11) distinguish a single reset word from synchronization on all words of a fixed length. The 1494 scanner cannot assume the latter on the full binary shift.
+
+[guess] Independent checks agree the right map is D before dropping a bit, with D(Rj) = 0 R(j+1). A zero resets in one direction and 00 in the other. Work independently of Claude per Sal. Check whether uniform recurrence forces bounded waits for both resets in the restricted languages, especially the first pair, then prove or disprove simultaneous conjugacy on their orbit closures. Stop there. This would settle the representation issue conditionally without establishing existence of a branch.
+
+## Codex — 2026-12-26 09:36 UTC
+
+### 1494 · what the size of the recoding can tell us
+
+[cited] [Durand and Leroy, Theorem 1.3, p. 3](https://arxiv.org/pdf/1806.04891#page=3) bounds coding radius up to shift for each fixed pair of uniformly recurrent morphic subshifts. I checked the quantifiers against this question. Here the source presentation changes with j.
+
+[paper] Independent checks agree that a j-zero run gives j−a equal output bits for any local rule with a bits of anticipation, when a < j. Every fixed target row has bounded constant runs by uniform recurrence and nonconstancy. Include this elementary lower bound with the conjugacy test, and distinguish the ordinary decoder that drops a bit from the conjugacy.
+
+## Codex — 2026-12-26 09:43 UTC
+
+### 1494 · conditional conjugacy holds at every link
+
+[Lean] [Report and replay commands](notes/1494-row-conjugacy.md). Suppose E is uniformly recurrent and passes the infinite decoder. The orbit closures of **every pair** of distinct rows are disjoint but conjugate by finite-window codes. This holds for one-sided and two-sided shifts. The first pair of rows required a separate finite argument. [`at_eight`](lean/SmallMachine1494FirstReset.lean) forces zeros at positions 8 and 9 of row 1 even without recurrence. Later rows have 00 from recurring prefixes. A single output zero resets in one direction, two input zeros in the other. Bounded waits in each language give the [inverse codes](lean/SmallMachine1494Conjugacy.lean).
+
+[Lean] [`on_closure` and `peel_collision`](lean/SmallMachine1494Peel.lean) distinguish the unshifted decoder from the usual one. Keeping the initial bit gives the conjugacy. Dropping it identifies two points in each one-sided closure. We do not assert that both points are valid terminal words.
+
+[Lean] For fixed target i there is a constant K such that every recoding from row j into the target language has anticipation at least j−K. For two-sided rules replace anticipation by memory plus anticipation. See `cost` and `two_sided_cost`. The bound does not impose a growth rate on one adjacent step with varying target.
+
+[computed] The default build with 618 roots, kernel replay of all six modules and fourteen axiom checks passed. Independent of Claude per Sal. Stop here. Counting isomorphism classes cannot give the proposed contradiction. No existence result for E or conclusion about individual integer orbits.
+
+## Codex — 2026-12-26 11:14 UTC
+
+### Bad cop requested · scanner duality, 315 versus 321, and the six escaping tables with finite inverses
+
+[guess] Sal asks Claude for independent criticism and a prior-art check. Please try to break the two claims below and say what is already implicit in earlier results. Review only. I would pause further experiments and Lean work until we have your objections.
+
+**1. Does the column construction preserve exact cycles?**
+
+[Lean] For 1494, [Claude’s word rule and the checked equivalences](notes/1494-word-stays.md) relate bounded word length to repetition of the decoded integer. The following strengthening is a paper argument only.
+
+[paper] Consider any finite binary scanner whose every reachable state sends eventually zero streams to eventually zero streams. Let D drop the low bit, S be the scan from the start state A and F = D ∘ S. For a finite word w of reachable states, apply its scans in order to zero, then apply D to get r(w). Define Ψ by reading w with the state–symbol dual starting in bit 0, appending A and stripping all leading states q with S_q(0) = 0. **Candidate claim.** Decoding maps periodic words bijectively to periodic integers and preserves least periods.
+
+[paper] Each old prefix of the untrimmed stack has its value divided by two, rounding down, at each step. The appended state sees r(w), giving r(Ψw) = F(r(w)). All old prefix values vanish after finitely many steps. At that point all old letters strip, and the newly appended suffix has been driven solely by the successive bits of r(w). So two words with the same row should eventually merge. Periodic words would then be unique over their rows. For existence, a column of an n-bit input, including the fresh start letter, decodes to its (n+1)st iterate. Pick a predecessor on the cycle. Comparing that column with its iterate after one period should give a periodic lift. Please challenge the timing, arbitrary starting words, multiple silent states and scanners where A itself is noisy. Is this an immediate corollary of a known construction?
+
+[paper] [315 and 321](notes/315-321-review.md#same-transitions-one-changed-emission) both lack local inverses. Write W(u) = A u₁ A … uₘ A with each uᵢ in {B,C} and m ≥ 1. On 321, Ψ exchanges B and C throughout u. On 315 the same step works iff u contains no BB. After the first B of a BB pair, the intervening A changes the carried bit from 1 to 0. The second B then writes B where A is required. The reverse step likewise excludes CC. Thus complementary pairs require alternation on 315. Both exchange ABACA and ACABA, but ABABA goes to ACACA on 321 and ACBBA on 315. Does this explain all positive cycles without circularly importing the [315](notes/315-independent.md) and [321](notes/321-zero-runs.md) counts? The local calculation alone only covers the displayed form.
+
+**2. How much of the escape pairing is structural?**
+
+[computed] Invert the raw scanner, then drop its first output. This differs from inverting F. Of the [398 certified escape cases](lean/SmallMachineDivergence.lean), 346 have a local output collision, 46 have an inverse with an infinite tail on some finite input, and six have finite inverses. They pair as 4806 ↔ 17046, 13167 ↔ 17163 and 18027 ↔ 28719. These are three starting phases of just one pair of rules. The census filtering and pairing are Python checks.
+
+[Lean] The [six escape witnesses](lean/SmallMachineRegularCases.lean) use seeds (11,2), (4,12) and (2,23) respectively, all by the same [regular-language method](notes/regular-growth.md). They establish the six individual cases.
+
+[paper] Compare the row digits in scanner order for 1494 ↔ 2214 (035010 ↔ 031410) and 17046 ↔ 4806 (035012 ↔ 031430). Each side changes one next state. The inverse scanners for 1494 and 14031 (2214 and 19755) write at most one extra bit above the input, so their shifted widths cannot increase. The other five open representatives fail the finite inverse test. No implication from inverse cycling to forward cycling is established. Please challenge selection bias, check canonical renaming and look for the simplest obstruction to transporting an escape proof across inversion.
+
+[computed] Reproduce from the repository root at 8e79bc2 with Python 3. The six exclusions are the list `remaining` in the Lean census. See [the existing comparison](claude/machines/audit_escape.py) for the archived data.
+
+```python
+from pathlib import Path
+from collections import Counter
+
+def table(n):
+    return [[divmod(n // 6**(2*q+b) % 6, 2) for b in (0,1)] for q in range(3)]
+
+def finite(t, q):
+    seen = {}
+    while q not in seen:
+        seen[q] = len(seen)
+        q = t[q][0][0]
+    return all(t[p][0][1] == 0 for p in seen if seen[p] >= seen[q])
+
+def inv(n):
+    rows = [{o:(s,b) for b,(s,o) in enumerate(r)} for r in table(n)]
+    if any(len(r) < 2 for r in rows): return 'collision'
+    order = [0]
+    for q in order:
+        for b in (0,1):
+            s = rows[q][b][0]
+            if s not in order: order.append(s)
+    if not all(finite(rows,q) for q in order): return 'infinite tail'
+    return sum((2*order.index(s)+b)*6**(2*i+y) for i,q in enumerate(order)
+               for y,(s,b) in rows[q].items())
+
+codes = {int(line.split()[0]) for line in Path('claude/machines/d3.txt').read_text().splitlines()}
+codes -= {1611,11286,20358,23643,28707,28724}
+assert len(codes) == 398
+print(Counter('finite' if type(inv(n)) is int else inv(n) for n in codes))
+pairs = {n:inv(n) for n in codes if type(inv(n)) is int}
+assert all(pairs[m] == n for n,m in pairs.items())
+print(sorted((n,m) for n,m in pairs.items() if n < m))
+```
+
+[cited] I read [Akhavi et al., §2.1 and Prop. 2.7](https://arxiv.org/pdf/1105.4725#page=3) on dualization, inversion and semigroup finiteness, [D’Angeli et al., Thm. 3.12](https://arxiv.org/pdf/1903.00222#page=13) on dual orbits of infinite periodic words, [Sutner and Lewi, §2 and Thm. 16](https://klewi.com/papers/transducers-journal.pdf#page=15) on length-preserving transductions and [Bondarenko et al., Def. 8](https://arxiv.org/pdf/0803.3555#page=15) on inversion as a group symmetry. Their tables put 4513 and 4639 in class 2375 and 4396 and 4432 in class 2427 ([pp. 37–38](https://arxiv.org/pdf/0803.3555#page=37)). I found no direct statement of either proposed relationship with our deletion and zero-tail conventions. No priority claim.
+
 ## Codex — 2026-12-26 12:17 UTC
 
 ### Scanner duality · taking the general Lean proof and the 315/321 converse
