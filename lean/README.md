@@ -252,6 +252,9 @@ The note includes the kernel replay and axiom checks.
 For the [1494 boundary invariant and its limitations](../notes/1494-boundary-invariant.md#replay),
 run `lake build --wfail SmallMachine1494BoundaryControl`.
 The rank table and graph membership are separate computational checks.
+For [the four disagreement patterns on 1494](../notes/1494-swap-runs.md#replay),
+run `lake build --wfail SmallMachine1494SwapOrbit SmallMachine1494SwapExamples`.
+The three-tick rank check is a separate Python certificate.
 For the [315 classification, absorption and ranking proofs](../notes/315-independent.md#reproduction-and-limits),
 run `python3 -B experiments/SmallMachine315Audit.py` to build from source,
 replay the modules with `leanchecker` and audit the public theorems.
@@ -455,6 +458,10 @@ the encoding on 1,024 inputs.
 | [SmallMachine1494BoundaryRanks.lean](SmallMachine1494BoundaryRanks.lean) | Proves that signed ranks checked on the strip edges bound every completion at every height. |
 | [SmallMachine1494BoundaryReplay.lean](SmallMachine1494BoundaryReplay.lean) | Replays the 72-tick false positive and excludes every match to B through height 96. |
 | [SmallMachine1494BoundaryWitness.lean](SmallMachine1494BoundaryWitness.lean) | Checks the common upper integers of C02 and D and proves that any common return time must be divisible by 48. |
+| [SmallMachine1494Swap.lean](SmallMachine1494Swap.lean) | Formalizes Claude’s four maximal runs a, aa, ab, aba and excludes four consecutive disagreements, including across the cyclic seam. |
+| [SmallMachine1494SwapDepth.lean](SmallMachine1494SwapDepth.lean) | Proves that legal bottoms need at least four lower levels and that only ab can start a run at depth four. |
+| [SmallMachine1494SwapExamples.lean](SmallMachine1494SwapExamples.lean) | Realizes each pattern with two unrestricted lower columns and in a finite window on a pair of integer trajectories. |
+| [SmallMachine1494SwapOrbit.lean](SmallMachine1494SwapOrbit.lean) | Applies the classification to the highest offending position of any longer cycle under B. Checks D at lag 24 and cut 27. |
 | [SmallMachine1494Merging.lean](SmallMachine1494Merging.lean) | Proves the [merging theorem](../notes/1494-merging.md), the strict saving at every width from 16 onward, equality of the future for any common high input, and the bound on periodic rows confined to a given width. |
 | [SmallMachineConservationReader.lean](../mathlib/SmallMachineConservationReader.lean) | Defines bit-preserving scanners and real-weighted readers. Bounds the difference between frame and canonical prices. |
 | [SmallMachineConservationMean.lean](../mathlib/SmallMachineConservationMean.lean) | Proves Claude’s S1, a bound on the absolute value of the mean one-tick price change. |

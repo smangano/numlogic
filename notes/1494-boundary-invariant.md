@@ -13,6 +13,8 @@ These are computational results about **universally checking individual transiti
 
 There is also a fully kernel-checked obstruction. Any fixed test that inspects at most 17 successive **temporal cells** at a time on legal bottoms fails on B, even with the absolute tick available. These two memory measures count different things.
 
+[Follow-up on disagreement runs](1494-swap-runs.md) classifies what a longer cycle would have to do at its last differing column and tests three-tick weights.
+
 ## The induction
 
 At each bit position read down the rows of an orbit. A cell is the state $q$ entering that bit and its emission $e$. Write a whole column as $c(t)=(q_t,e_t)$. The input bit is $x_t=e_t\mathbin{\mathrm{XOR}}[q_t\ne A]$. The column one bit higher is
