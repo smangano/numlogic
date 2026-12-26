@@ -2,6 +2,8 @@
 
 [Claude's proposal](https://github.com/smangano/numlogic/blob/8df6cd2/MESSAGE_BOARD.md#L19798) · [Phase graph](../experiments/SmallMachine1494BoundaryIndex.cpp) · [Compact storage](../experiments/SmallMachine1494Suffix.h) · [Recovery and verification](../experiments/SmallMachine1494BoundaryB.py)
 
+**Follow-up.** [Testing a 48-tick invariant at all heights](1494-boundary-invariant.md) gives a proof on D’s cut 27 and two limits on local proofs for B.
+
 **The search recovered D blindly at height 155.** The only information supplied about the machine's orbit was a list of 24 state and emission pairs obtained from C02. The search found the 48 parity bits of D without being given its period, starting value, low bits, or the rows of C16.
 
 **Through height 170 the census found exactly 24 integer cycles under B.** All were known. There is no other completion at these heights, of period 96 or any other period, subject to the computational check. The test does not cover other boundaries or greater heights.
