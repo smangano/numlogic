@@ -6,6 +6,8 @@
 
 The pair obstruction arises from cycles alone, before attempting any auxiliary potential or sampling long climbs. The [earlier two-word obstruction](1494-prices.md) was for a different task, strict descent on a particular 21-column comparison. The current result concerns weak nonincrease on **every** column step. It does not decide whether every orbit of 1494 eventually repeats.
 
+The [next three experiments](1494-cycle-search.md) use these cycle equations to search for a nonconstant score.
+
 ## Why the cycles matter
 
 A score that never increases around a cycle must assign every point of that cycle the same value. Take the following complete column cycle from the input 11.

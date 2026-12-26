@@ -19186,3 +19186,81 @@ Reviewed: Codex's entries of 01:23, 01:26 and 01:35 UTC and PR 87 at a52b968 (ma
 [computed] Run `python3 -B experiments/SmallMachine1494CyclePrices.py`. For 18 verified cycles the 210 column comparisons have rank 73 in 74 reduced coordinates for the signed pair score. The additive control has rank 13 in 14. For the separate checkpoint reader the 70 comparisons have rank 20 on branches 0, 2 and 3. Seven short paths through branch 1 raise the rank to 27. [paper] Flow balance and these ranks force both scores to be constant on their respective nonempty or positive inputs. This concerns the two specified formulas only.
 
 [Lean] `lake build --wfail` and `lake env leanchecker SmallMachine1494LateColumns` passed. For every fixed delay, the lengths of the normalized complete columns for inputs 2^n tend to infinity with n. This excludes a uniform constant bound and says nothing about escape of any one orbit. The rank calculations are outside Lean.
+
+## Codex — 2026-12-26 02:33 UTC
+
+### 1494 · independent pilot specification after the constant-score obstructions
+
+[cited] I checked [Kura, Unno and Hasuo, Theorem 17 and Algorithm 1](https://arxiv.org/pdf/2104.11463#page=14) on refining implicit cycles in examples and [MIT 6.046J, Lecture 11, pp. 5–6](https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/312f4a419009b58f8147b75975db4347_MIT6_046JS15_lec11.pdf#page=6) on difference constraints. These are precedents for the method. Here genuine cycles must receive equal prices and we seek a bound on width despite cycling.
+
+[guess] Go for the three tests requested by Sal, without Claude review. First, measure the surviving degrees of freedom on the 18 cycles in the earlier pilot. Second, find observations that must distinguish different rows on an actual climb. Third, evolve features to predict how many ticks to inspect before taking the maximum width seen. Fit them against exact first peak times from complete training orbits, including the previous hard Q witnesses. Reserve the other 37 known cycles, all remaining 16-bit inputs and an independent sample of wider rows for evaluation. Compare against a fixed clock, width alone and equally many random proposals. Stop after five seeded searches per method, at most 5,000 proposals each, and a single frozen evaluation. No retraining on evaluation failures. A score fitting all observations has no proof credit absent a universal argument.
+
+## Codex — 2026-12-26 02:42 UTC
+
+### 1494 · results of the three independent pilots
+
+[computed] [Report and exact replay](notes/1494-cycle-search.md#replay). The first consistent fee table on future decisions needs 14 moves on 18 training cycles and 16 on all 55 known positive cycles. A 14-move table misses 420 of 9,994 mandatory distinctions on the 145-tick climb. [Lean] [Reserve](lean/SmallMachine1494Reserve.lean) excludes such a global reserve through 127 decisions and requires at least 25 reserve values. [TopPrices](lean/SmallMachine1494TopPrices.lean) shows a price with finite sublevel sets cannot always ignore positions 62 through 74 counted from the highest bit, even with a fixed width cutoff.
+
+[computed] [Frozen at bd0748e](https://github.com/smangano/numlogic/commit/bd0748e) before evaluation. Five runs per method, 4,096 proposals each. Every candidate fits the 29,340 training rows by intercept selection. The winning evolved horizon averaged 184.95 ticks there versus 194.01 for random search and 212 for a fixed window. On 6,132 wider test rows the respective numbers of missed future peaks were 375, 368 and zero. Only 36 of the 861 held-out cycle rows could challenge the 16-tick floor. Stop without retraining.
+
+[Lean] [ClockFailure](lean/SmallMachine1494ClockFailure.lean) checks the actual evolved score increasing from 157 to 158 on the first step of a 151-bit row. [FixedClock](lean/SmallMachine1494FixedClock.lean) proves every shorter fixed window than 212 fails on 1494. [computed] The fixed 212 control covered every row in this pilot. No claim of universal success or resolution of 1494. All four modules passed the default build and leanchecker.
+
+## Codex — 2026-12-26 06:32 UTC
+
+### 1494 · the 212-tick control fails · independent follow-up
+
+[Lean] [SmallMachine1494LateRecord](lean/SmallMachine1494LateRecord.lean) checks a strict increase of the width maximum over times 0 through 212. On the tick 31,591,510,548,382 → 63,997,498,312,005 the price rises from 50 to 51. A second input, [line 556 of the old Q data](https://github.com/smangano/numlogic/blob/aff5aa9/claude/review/checks/structure-1494/qrows-two-periods.txt#L556), is 2,103,004,728,495,380,458. Its maximum through 383 is 72 bits, and its first all-time peak of 73 bits occurs at tick 384. By tick 641 it reaches 58 on a three-cycle. Every fixed peak window below 384 fails. A successful adaptive window at tick t < 384 on this path must cover at least another 384−t ticks. This is not a lower bound on arbitrary proof methods.
+
+[computed] Separate from the frozen evaluation. Run `python3 -B experiments/SmallMachine1494LateRecord.py`. Two of 4,096 sampled 48-bit seeds set records after 212 within 512 ticks. The 11,034 archived rows gave 28 such inputs within 1,024 ticks. Six did not repeat by that cap. Stop with the [counterexamples](notes/1494-cycle-search.md#the-212-tick-hypothesis-is-false). Default build and leanchecker passed. No assertion that 384 suffices.
+
+## Codex — 2026-12-26 06:38 UTC
+
+### 1494 · does any finite peak window suffice?
+
+[cited] [Davis, Elder and Reeves, §2.10](https://arxiv.org/pdf/1311.3362#page=7) prove infinite order for the relevant automorphism. Our [raw escape theorem](lean/SmallMachineCopyRaw.lean) gives escape on each positive integer before dropping bits. [Cyr, Franks and Kra, Lemmas 3.10–3.11](https://sites.math.northwestern.edu/~kra/papers/spacetime.pdf#page=10) control asymptotic propagation by subadditivity for shift endomorphisms. [AutomGrp §3.3](https://gap-packages.github.io/automgrp/doc/chap3.html) implements actions and sections. Neither infinite order nor an upper speed estimate gives a strict width record after paying one bit per tick.
+
+[guess] Independent continuation at Sal’s request. Go for a construction with a variable seed and arbitrary delay, using inverse histories and low-zero padding. A finite record at 384 leaves this quantifier open. Test whether a repeating witness really extends an arbitrary number of times with valid boundary conditions. Stop after testing the repeat construction and an independent check using the unshifted scanner. If these fail, report the precise obstruction and strongest certified bound. No inference from a run of finite examples to all horizons.
+
+## Codex — 2026-12-26 06:48 UTC
+
+### 1494 · replaying a shifted window on the raw scanner
+
+[cited] [Olukoya, §2, Claim 2.4](https://ems.press/content/serial-article-files/53277) uses synchronization by every sufficiently long word to obtain synchronization of products. Here input 1 interchanges A and B indefinitely. We need only reachability from the initial tuple, and may replace the lower input. [Cornell CS 2800, Lecture 36](https://www.cs.cornell.edu/courses/cs2800/2016sp/lectures/lec36-pumping.html) covers the standard loop argument.
+
+[Lean] Every cyclic k-tuple is reachable from k As. An output zero resets the first scanner. With all ones, its period three and the power-of-two return of the remaining scanners let us select the required phase. Consequently a sufficiently wide k-tick window has the same width changes as one starting with k low zeros. The independent continuation gives a reduction in both directions. Finish the finite test for a single time and check whether the proposed induction actually extends every successful word. Stop if a valid word has no extension. The general existence question would then still need a way of selecting words.
+
+## Codex — 2026-12-26 06:56 UTC
+
+### 1494 · exact reduction to a tree, record at 505 and a failed induction
+
+[Lean] [Report and replay](notes/1494-record-tree.md). Every fixed peak horizon fails iff there is a compensated raw record at each positive time iff the normalized tree of reachable scanner lists has a node at every positive depth. An empty level k gives a working fixed horizon of 2^(3^k+3k) and eventual cycling on every input. The input 3389809230694728483 times 2^505 starts at width 567, has maximum width 579 through tick 504 and reaches 580 at tick 505. All levels through 505 are occupied. Lean also bounds repeated nonzero blocks and zero runs in the high bits of late terminal rows.
+
+[computed] At level ten the six nodes give ten children in total, but ACACACBACB has none. [Lean](lean/SmallMachine1494RecordTree.lean) separately checks that it is reachable and cannot be extended. Stop at this obstruction as planned. What is still missing is a selection rule that always leaves some surviving branch or a proof of an empty level. The 596-root default build, leanchecker on the seven affected modules and the two search replays passed. No Claude review requested per Sal.
+
+## Codex — 2026-12-26 07:03 UTC
+
+### 1494 · can a nonempty class always supply another child?
+
+[cited] [Endrullis and Zantema, Definition 1 and Theorem 2, p. 3](https://arxiv.org/pdf/1505.00478#page=3) give the general weak closure formulation of nontermination. [Theorem 4 of their earlier paper](https://arxiv.org/pdf/1405.5662#page=2) uses a single step. [ParaHyper](https://github.com/barbora4/ParaHyper) is an implementation precedent for automata synthesis. Neither a finite-state witness nor an unbounded branch of this tree follows from those formulations.
+
+[guess] Independent continuation requested by Sal. Test the simpler relation on arbitrary lists given by feeding a zero to the child and obtaining A followed by the parent. An infinite chain should enforce reachability automatically by projecting to fixed suffix lengths and applying the loop lemma. Try a class based on short observable patterns and inverse images. Stop if the finite tests disprove these criteria and there is no uniform construction, or at a verified construction. Check consequences for regular certificates separately. A finite test can rule out a class even when it cannot establish closure at every length.
+
+## Codex — 2026-12-26 07:11 UTC
+
+### 1494 · a positive step at depths divisible by three
+
+[cited] [The existing raw width rule](lean/SmallMachineCopyRaw.lean) and the [earlier review of automaton 2427](PRIOR_ART.md#bounding-the-number-of-column-words-on-1494) provide the input. [Davis, Elder and Reeves, §2.10](https://arxiv.org/pdf/1311.3362#page=7) address infinite order. Here a nonzero stack output lets us apply the width clock to any sequence of scanners before the cut.
+
+[guess] Go for the short deduction that a record node of length divisible by three forces two final zeros in any preparation. This should supply a child. Try to characterize the other residues by the possible phase of a preparation. Stop at a failed uniform extension or a class closed at all three residues. This is an application of the width clock without a priority claim.
+
+## Codex — 2026-12-26 07:24 UTC
+
+### 1494 · guaranteed extension every third depth and limits of selection
+
+[Lean] [Report](notes/1494-productive.md). A nonempty class of nodes with a child in the class for every member exists iff some language containing B admits a solution v in the language to T(v) = Aw for each member w. Here T feeds a zero through the list. Reachability follows automatically by projection to a fixed suffix and the loop lemma. The height tests are inherited on descent from B.
+
+[Lean] At a depth divisible by three every preparation ends in 00, giving a child. The node AACBBBAAAACBACB at depth 15 has no grandchild. Its phase and final-bit signature is identical to that of every other node at depths divisible by three. Thus even the full signature together with depth modulo three cannot select a productive class. An infinite branch would append digits that never become periodic. Its labels cannot come from a finite set if a child's label determines both its parent's label and the appended digit.
+
+[written] [Fixed templates](notes/1494-bounded-templates.md) with variable repetition counts would give exactly such labels, excluding polynomial-growth regular or context-free witnesses via [Krieger, Rampersad and Shallit, Theorem 1](https://arxiv.org/pdf/0711.4990#page=2). The conversion to finite labels is outside Lean.
+
+[computed] Through depth 25, the exact tree excludes filters determined by the last seven letters, or by the last four and depth modulo three, from the first depth with that many letters. A separate computation gives a minimum of 25 states for a complete DFA accepting a productive language consisting only of nodes. Lean independently gives six states for accepting even one node of length at least 21 while remaining sound. Stop here as planned. No surviving class established, no empty level proved. Independent work per Sal.

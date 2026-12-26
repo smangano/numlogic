@@ -20,10 +20,10 @@ abbrev Clock := Option State
 
 private def inc (s : State) : State := ⟨(s.val + 1) % 3, by omega⟩
 
-private def allows (i : Clock) (q : State) : Bool :=
+def allows (i : Clock) (q : State) : Bool :=
   q == 0 || i == none || i == some q
 
-private def advance (i : Clock) (q : State) : Clock :=
+def advance (i : Clock) (q : State) : Clock :=
   if q = 0 then i.map inc else some 1
 
 def Valid : Clock → List State → Prop
@@ -58,6 +58,11 @@ private theorem valid_feed (qs : List State) (i o : Clock) (b : Nat)
     rw [Valid] at h
     obtain ⟨ho, step⟩ := cell i o (low b) q rel h.1
     exact ⟨ho, ih _ _ _ h.2 step⟩
+
+/-- A single column preserves validity even without starting another tick. -/
+theorem Valid.feed {qs : List State} (h : Valid none qs) (b : Nat) :
+    Valid none (SmallMachineGrowth.feed 1494 qs b).1 :=
+  valid_feed qs none none b h (by simp [related])
 
 private theorem feed_last (qs : List State) (b : Nat) :
     (feed 1494 (qs ++ [0]) b).1 =
