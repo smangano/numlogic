@@ -6,48 +6,195 @@
 // Vertices at height h+1 lie over vertices at height h, so the sets stay small enough to go deep.
 // At every height the map with entering state A is followed exactly: its cycles are integers.
 // Those with more than p ticks are printed as [d, h, period, bits of v at phase 0].
-// Usage: fertile H cap D < cycles.txt      (cuts d < D; a cut stops at cap vertices)
-#include <bits/stdc++.h>
+// Usage: fertile H [cap [D [longer|all|audit [first]]]] < cycles.txt
+// Cuts first <= d < D. "all" includes same-period alternatives as in explore.py.
+// "audit" includes the source itself too, with per-height counts on stderr.
+#include <algorithm>
+#include <array>
+#include <charconv>
+#include <climits>
+#include <iostream>
+#include <string>
+#include <vector>
 using namespace std;
-typedef unsigned long long u64;
-int NX[3][2]={{0,1},{2,0},{0,0}}, OT[3][2]={{0,1},{1,0},{1,0}};   // 1494
-int main(int c,char**a){
-  int H=atoi(a[1]); bool all=c>4;   // a fourth argument also prints other cycles of the same period
-  size_t cap=c>2?atol(a[2]):400000; int p,W; int id=0;
-  while(cin>>p>>W){
-    vector<string> r(p); for(auto&x:r)cin>>x; id++;
-    printf("cycle %d period %d width %d:",id,p,W); string open; int maxd=0; long exact=0; map<int,int> hist;
-    vector<int> s(p,0);
-    int D=c>3?atoi(a[3]):W; for(int d=0;d<W&&d<D;d++){
-      // s = states entering bit d
-      vector<int> b(p); for(int t=0;t<p;t++) b[t]=OT[s[t]][r[t][d]-'0'];
-      vector<vector<u64>> A(p,vector<u64>(1,0)); int dead=0; bool over=false; string st;
-      for(int h=1;h<=H;h++){
-        vector<vector<u64>> B(p); 
-        for(int t=0;t<p;t++){ for(u64 v:A[t]) for(int l=0;l<2;l++) B[t].push_back(v<<1|l); sort(B[t].begin(),B[t].end()); }
-        vector<size_t> off(p+1,0); for(int t=0;t<p;t++) off[t+1]=off[t]+B[t].size(); size_t n=off[p];
-        vector<array<int,3>> E(n); vector<int> outd(n,0),ind(n,0); vector<vector<int>> R(n);
-        vector<int> ex(n,-1);
-        for(int t=0;t<p;t++) for(size_t i=0;i<B[t].size();i++){ size_t k=off[t]+i; E[k]={-1,-1,-1};
-          for(int q0=0;q0<3;q0++){ int q=q0; u64 o=0; for(int j=0;j<h;j++){int x=B[t][i]>>j&1; o|=(u64)OT[q][x]<<j; q=NX[q][x];}
-            if(q!=s[t]) continue; u64 w=(o|(u64)b[t]<<h)>>1; int u=(t+1)%p; auto it=lower_bound(B[u].begin(),B[u].end(),w);
-            if(it==B[u].end()||*it!=w) continue; int m=off[u]+(it-B[u].begin());
-            if(q0==0) ex[k]=m;
-            bool dup=false; for(int z=0;z<outd[k];z++) dup|=E[k][z]==m; if(!dup){E[k][outd[k]++]=m; ind[m]++; R[m].push_back(k);} } }
-        // exact blocks of h bits: cycles of ex with length > p
-        { vector<int> mark(n,0); for(size_t k=0;k<off[1];k++) if(!mark[k]){ int x=k,step=0; vector<int> path; while(x>=0&&!mark[x]){mark[x]=k+1; path.push_back(x); x=ex[x];}
-            if(x>=0&&mark[x]==(int)k+1){ int a0=find(path.begin(),path.end(),x)-path.begin(), L=path.size()-a0; int k0=path[(a0+p-1)/p*p<(int)path.size()?(a0+p-1)/p*p:0]; { u64 own=0; if(L==p) for(int z=0;z<h&&z<d;z++) own|=(u64)(r[0][d-1-z]-'0')<<(h-1-z); if(L==p&&(!all||(h==d&&own==B[0][k0]))) continue; exact++; printf(" [%d,%d,%d,%llx]",d,h,L,(unsigned long long)B[0][k0]);} } } }
-        // prune to vertices with infinite past and future
-        vector<char> live(n,1); vector<int> q; vector<int> od=outd,id2=ind; for(size_t k=0;k<n;k++) if(!od[k]||!id2[k]){live[k]=0;q.push_back(k);}
-        while(q.size()){ int k=q.back(); q.pop_back(); for(int z=0;z<outd[k];z++){int m=E[k][z]; if(live[m]&&--id2[m]==0){live[m]=0;q.push_back(m);}} for(int m:R[k]) if(live[m]&&--od[m]==0){live[m]=0;q.push_back(m);} }
-        size_t alive=0; for(size_t k=0;k<n;k++) alive+=live[k];
-        for(int t=0;t<p;t++){ vector<u64> C; for(size_t i=0;i<B[t].size();i++) if(live[off[t]+i]) C.push_back(B[t][i]); A[t]=C; }
-        if(!alive){dead=h; break;}
-        if(alive>cap){over=true; dead=h; break;}
-      }
-      if(!dead||over){ size_t m=0; for(auto&x:A)m+=x.size(); open+=" "+to_string(d)+(over?"(cap at "+to_string(dead)+")":"("+to_string(m)+")"); hist[99]++; } else { hist[dead]++; maxd=max(maxd,dead);} 
-      for(int t=0;t<p;t++) s[t]=NX[s[t]][r[t][d]-'0'];
+
+using Block = unsigned __int128;  // GCC and Clang
+using Layers = vector<vector<Block>>;
+constexpr int NX[3][2] = {{0,1},{2,0},{0,0}}, OT[3][2] = {{0,1},{1,0},{1,0}};
+
+string hex_block(Block v) {
+    string s;
+    do {
+        s += "0123456789abcdef"[v & 15];
+        v >>= 4;
+    } while (v);
+    reverse(s.begin(), s.end());
+    return s;
+}
+
+// For each starting block in phase 0, follow the partial map with entering state A.
+// All cycles visit phase 0, and each is reported once, even with incoming trees.
+void report(const vector<int>& exact, const vector<Block>& starts, int p, int d, int h,
+            const string& mode, Block own) {
+    vector<int> mark(exact.size(), 0), path;
+    for (int k = 0; k < int(starts.size()); ++k) {
+        if (mark[k]) continue;
+        path.clear();
+        int x = k;
+        while (x >= 0 && !mark[x]) {
+            mark[x] = k + 1;
+            path.push_back(x);
+            x = exact[x];
+        }
+        if (x < 0 || mark[x] != k + 1) continue;
+        int start = find(path.begin(), path.end(), x) - path.begin();
+        int length = int(path.size()) - start;
+        while (start % p) ++start;
+        Block v = starts[path[start]];
+        if (length == p && (mode == "longer" || (mode == "all" && h == d && own == v)))
+            continue;
+        cout << " [" << d << ',' << h << ',' << length << ',' << hex_block(v) << ']';
     }
-    printf(" closed cuts %d, largest height needed %d | still open:%s\n",min(W,D)-hist[99],maxd,open.empty()?" none":open.c_str()); fflush(stdout);
-  }
+}
+
+// Remove sources and sinks recursively. Paths between cycles can remain.
+vector<char> prune(const vector<array<int,3>>& edges, const vector<vector<int>>& incoming,
+                   vector<int>& degree) {
+    int n = int(edges.size());
+    vector<int> indegree(n), queue;
+    vector<char> live(n, true);
+    auto remove_vertex = [&](int k) {
+        live[k] = false;
+        queue.push_back(k);
+    };
+    for (int k = 0; k < n; ++k) {
+        indegree[k] = int(incoming[k].size());
+        if (!degree[k] || !indegree[k]) remove_vertex(k);
+    }
+    while (!queue.empty()) {
+        int k = queue.back();
+        queue.pop_back();
+        for (int v : edges[k])
+            if (v >= 0 && live[v] && --indegree[v] == 0) remove_vertex(v);
+        for (int v : incoming[k])
+            if (live[v] && --degree[v] == 0) remove_vertex(v);
+    }
+    return live;
+}
+
+int number(const char* arg) {
+    int value;
+    string s(arg);
+    auto end = s.data() + s.size();
+    auto result = from_chars(s.data(), end, value);
+    return result.ec == errc{} && result.ptr == end ? value : -1;
+}
+
+int main(int argc, char** argv) {
+    int H = argc > 1 ? number(argv[1]) : -1;
+    int cap = argc > 2 ? number(argv[2]) : 400000;
+    int D = argc > 3 ? number(argv[3]) : INT_MAX;
+    string mode = argc > 4 ? argv[4] : "longer";
+    int first = argc > 5 ? number(argv[5]) : 0;
+    if (argc > 6 || H < 1 || H > 128 || cap < 1 || first < 0 || D <= first ||
+        (mode != "longer" && mode != "all" && mode != "audit")) {
+        cerr << "Usage: fertile H [cap [D [longer|all|audit [first]]]], 1 <= H <= 128\n";
+        return 2;
+    }
+    if (mode == "audit") cerr << "cycle,cut,height,candidates,live,status\n";
+    int p, W, id = 0;
+    while (cin >> p >> W) {
+        if (p <= 0 || W <= first) return 2;
+        vector<string> rows(p);
+        for (auto& row : rows)
+            if (!(cin >> row) || int(row.size()) != W || row.find_first_not_of("01") != string::npos)
+                return 2;
+        cout << "cycle " << ++id << " period " << p << " width " << W << ':';
+        string open;
+        int closed = 0, max_dead = 0;
+        vector<int> state(p, 0), bit(p);
+        for (int d = 0; d < min(D, W); ++d) {
+            if (d > 0)
+                for (int t = 0; t < p; ++t)
+                    state[t] = NX[state[t]][rows[t][d-1] - '0'];
+            if (d < first) continue;
+            for (int t = 0; t < p; ++t) bit[t] = OT[state[t]][rows[t][d] - '0'];
+            Block own = 0;
+            if (d <= H)
+                for (int j = d-1; j >= 0; --j) own = (own << 1) | (rows[0][j] - '0');
+
+            Layers kept(p, vector<Block>(1, 0));
+            for (int h = 1; h <= H; ++h) {
+                Layers blocks(p);
+                vector<size_t> off(p+1, 0);
+                for (int t = 0; t < p; ++t) {
+                    for (Block v : kept[t]) {
+                        blocks[t].push_back(v << 1);
+                        blocks[t].push_back(v << 1 | 1);
+                    }
+                    off[t+1] = off[t] + blocks[t].size();
+                }
+                if (off[p] > INT_MAX) {
+                    cerr << "Graph too large for vertex indices\n";
+                    return 2;
+                }
+                int n = int(off[p]);
+                vector<array<int,3>> edges(n, {-1,-1,-1});
+                vector<vector<int>> incoming(n);
+                vector<int> degree(n, 0), exact(n, -1);
+                for (int t = 0; t < p; ++t) {
+                    const auto& next = blocks[(t+1) % p];
+                    for (size_t i = 0; i < blocks[t].size(); ++i) {
+                        int k = int(off[t] + i);
+                        for (int q0 = 0; q0 < 3; ++q0) {
+                            int q = q0;
+                            Block out = 0;
+                            for (int j = 0; j < h; ++j) {
+                                int x = (blocks[t][i] >> j) & 1;
+                                out |= Block(OT[q][x]) << j;
+                                q = NX[q][x];
+                            }
+                            if (q != state[t]) continue;
+                            // Drop before inserting the upper bit. Even h=128 fits.
+                            Block w = (out >> 1) | (Block(bit[t]) << (h-1));
+                            auto it = lower_bound(next.begin(), next.end(), w);
+                            if (it == next.end() || *it != w) continue;
+                            int m = int(off[(t+1) % p] + (it - next.begin()));
+                            if (q0 == 0) exact[k] = m;
+                            auto& row = edges[k];
+                            if (find(row.begin(), row.end(), m) == row.end()) {
+                                row[degree[k]++] = m;
+                                incoming[m].push_back(k);
+                            }
+                        }
+                    }
+                }
+                report(exact, blocks[0], p, d, h, mode, own);
+                auto live = prune(edges, incoming, degree);
+                int alive = 0;
+                for (int t = 0; t < p; ++t) {
+                    kept[t].clear();
+                    for (size_t i = 0; i < blocks[t].size(); ++i)
+                        if (live[off[t]+i]) kept[t].push_back(blocks[t][i]);
+                    alive += int(kept[t].size());
+                }
+                if (mode == "audit")
+                    cerr << id << ',' << d << ',' << h << ',' << n << ',' << alive << ','
+                         << (!alive ? "dead" : alive > cap ? "cap" : h == H ? "limit" : "live") << '\n';
+                if (!alive) {
+                    ++closed;
+                    max_dead = max(max_dead, h);
+                    break;
+                }
+                if (alive > cap || h == H) {
+                    open += " " + to_string(d) + "(" +
+                            (alive > cap ? "cap at " + to_string(h) : to_string(alive)) + ")";
+                    break;
+                }
+            }
+        }
+        cout << " closed cuts " << closed << ", largest height needed " << max_dead
+             << " | still open:" << (open.empty() ? " none" : open) << endl;
+    }
+    return id && cin.eof() ? 0 : 2;
 }

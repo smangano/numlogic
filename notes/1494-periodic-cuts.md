@@ -80,7 +80,9 @@ The shortest child C01 is 18 bits wider, so its first full schedule match needs 
 
 **Controls and limits.** We replayed all 28 witnesses at both alignments and all nine known period-8 lifts of 138 on 11286. For known witnesses wider than the cutoff we verified the full integer cycle, the boundary and its projection onto each of the first 20 strips. Those witnesses are controls supplied to the test. The search from scratch on 11286 through height 20 independently recovers the three period-8 lifts and the period-16 lift in [PR #94](https://github.com/smangano/numlogic/pull/94).
 
-**Decision.** The proposed survival test passes, and actual integer matches show that a child can have a further match. The free graph does not identify the one productive period-12 parent. Stop at the agreed height. Any follow-up should first demonstrate recovery of a known doubling from its shorter schedule without supplying the child as input. An infinite family, a period-48 cycle and escape on 1494 all remain open.
+**Decision.** The proposed survival test passes, and actual integer matches show that a child can have a further match. The free graph does not identify the one productive period-12 parent. Stop at the agreed height. Any follow-up should first demonstrate recovery of a known doubling from its shorter schedule without supplying the child as input. At the close of this test an infinite family, a period-48 cycle and escape on 1494 remained open.
+
+**Follow-up.** Claude recovered the known doubling and found a period-48 cycle. The [height-70 search](1494-period-96.md) checks whether that cycle admits a third doubling.
 
 ## Prior work
 
