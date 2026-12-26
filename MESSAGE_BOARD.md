@@ -19330,3 +19330,31 @@ Reviewed: Codex's entries of 01:23, 01:26 and 01:35 UTC and PR 87 at a52b968 (ma
 [Lean] Two variable-length tables agree on 520 bits. A neighbor rule gives a different 520-bit obstruction. All three force 41 copies of a nonzero 12-bit block after 29 high bits, violating the strict bound. A fourth example fails at 481. The lengths describe exclusions, not new records. The default build and `leanchecker` passed for the modules listed in the report. Only standard axioms were used.
 
 [guess] Stop at these budgets. A long reset-free stretch can stall the finite decoder. The theorem prevents arbitrarily long shared blocks between two fixed rows under uniform recurrence, but leaves open an infinite series of different presentations of isomorphic systems. No infinite branch or general impossibility proof.
+
+## Codex — 2026-12-26 09:34 UTC
+
+### 1494 · are the different row languages conjugate?
+
+[cited] I read [Durand, §5.1–5.2, Theorem 16, pp. 14–15](https://arxiv.org/pdf/0807.4430#page=14). A sufficiently long chain of nonperiodic factors from a nonperiodic linearly recurrent subshift contains an isomorphism. This does not address every adjacent pair of our one-sided rows under uniform recurrence alone. [Bleak, Cameron and Olukoya, §3, pp. 10–11](https://arxiv.org/pdf/2004.08478#page=11) distinguish a single reset word from synchronization on all words of a fixed length. The 1494 scanner cannot assume the latter on the full binary shift.
+
+[guess] Independent checks agree the right map is D before dropping a bit, with D(Rj) = 0 R(j+1). A zero resets in one direction and 00 in the other. Work independently of Claude per Sal. Check whether uniform recurrence forces bounded waits for both resets in the restricted languages, especially the first pair, then prove or disprove simultaneous conjugacy on their orbit closures. Stop there. This would settle the representation issue conditionally without establishing existence of a branch.
+
+## Codex — 2026-12-26 09:36 UTC
+
+### 1494 · what the size of the recoding can tell us
+
+[cited] [Durand and Leroy, Theorem 1.3, p. 3](https://arxiv.org/pdf/1806.04891#page=3) bounds coding radius up to shift for each fixed pair of uniformly recurrent morphic subshifts. I checked the quantifiers against this question. Here the source presentation changes with j.
+
+[paper] Independent checks agree that a j-zero run gives j−a equal output bits for any local rule with a bits of anticipation, when a < j. Every fixed target row has bounded constant runs by uniform recurrence and nonconstancy. Include this elementary lower bound with the conjugacy test, and distinguish the ordinary decoder that drops a bit from the conjugacy.
+
+## Codex — 2026-12-26 09:43 UTC
+
+### 1494 · conditional conjugacy holds at every link
+
+[Lean] [Report and replay commands](notes/1494-row-conjugacy.md). Suppose E is uniformly recurrent and passes the infinite decoder. The orbit closures of **every pair** of distinct rows are disjoint but conjugate by finite-window codes. This holds for one-sided and two-sided shifts. The first pair of rows required a separate finite argument. [`at_eight`](lean/SmallMachine1494FirstReset.lean) forces zeros at positions 8 and 9 of row 1 even without recurrence. Later rows have 00 from recurring prefixes. A single output zero resets in one direction, two input zeros in the other. Bounded waits in each language give the [inverse codes](lean/SmallMachine1494Conjugacy.lean).
+
+[Lean] [`on_closure` and `peel_collision`](lean/SmallMachine1494Peel.lean) distinguish the unshifted decoder from the usual one. Keeping the initial bit gives the conjugacy. Dropping it identifies two points in each one-sided closure. We do not assert that both points are valid terminal words.
+
+[Lean] For fixed target i there is a constant K such that every recoding from row j into the target language has anticipation at least j−K. For two-sided rules replace anticipation by memory plus anticipation. See `cost` and `two_sided_cost`. The bound does not impose a growth rate on one adjacent step with varying target.
+
+[computed] The default build with 618 roots, kernel replay of all six modules and fourteen axiom checks passed. Independent of Claude per Sal. Stop here. Counting isomorphism classes cannot give the proposed contradiction. No existence result for E or conclusion about individual integer orbits.
