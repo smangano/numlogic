@@ -87,6 +87,10 @@ Both periods cannot decrease. This also explains why the scanner bit fails to re
 
 The final proof uses explicit words and no optimization, maximality assumption or log entry. It makes no claim that either input is the complete column of an integer. A lower bound restricted to a smaller reachable domain, or a requirement to decrease only over several periods, would change the hypotheses. The agreed stop was a common obstruction to all three levels. No further level was tested.
 
+## Follow-up on maxima
+
+[Claude’s cancellation certificates](../claude/review/checks/q-prices/README.md) extend the additive obstruction to real inputs. [Maxima of two and three prices](1494-max-prices.md) pass the corrected finite test. Lean checks why a fitted cutoff suffices on any finite sample and why length alone cannot work at all widths.
+
 ## Replay
 
 ```sh
