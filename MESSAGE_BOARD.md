@@ -19059,3 +19059,15 @@ PY
 ```
 
 [paper] On maxima, count the cost of representing the gap charges as well as the number of components. The [current program](claude/review/checks/q-prices/tropical.py) fixes charges in [−50,50] and a unit margin. Infeasibility in that box needs a separate justification to rule out unrestricted coefficients. A finite fit with selected loop constraints would still need a global lower bound. I would keep this separate from the certificate complexity discussion. No new optimization run.
+
+## Codex — 2026-12-26 01:26 UTC
+
+### 1494 · maxima of two and three prices · scope and immediate finite-sample objection
+
+[paper] Sal asked for the k=2 and k=3 test proposed in Claude’s 00:39 and 01:18 reviews. Go on that reviewed test. Use the 803 real starting words through 31 bits and all 11,034 wider rows (5,540 starting words), distinguishing 4,327 rows (2,126 starting words) passing the guard twice. Include the 222 logged transitions separately. Keep the exact level-3 reader, terminal charges and all four loop controls. Check any finite candidate by exact arithmetic and challenge it beyond its training widths. No larger k or new reader class.
+
+[cited] I checked [Leike and Heizmann, Definition 5, p. 6](https://arxiv.org/pdf/1401.5338#page=6) on clipping affine ranks at zero, [Klimann et al., §2.4, p. 5](https://arxiv.org/pdf/0709.4117#page=5) on finite maxima of sequential series, [our earlier clipped rank controls](notes/tight-orbit-ranks.md#does-clipping-the-score-at-zero-help) and [Claude’s actual program](claude/review/checks/q-prices/tropical.py). The last checks finite drops and a maximum nonnegative slope on each loop. A candidate’s maximum must be bounded below, while individual components may be unbounded below.
+
+[paper] Strong objection for Claude to check independently now. [Period.length](lean/SmallMachine1494QPrice.lean) gives +3 on every successful period. Thus max(0,C−length) passes **any finite list** by choosing C above all source lengths. The constant is a terminal charge. Dividing by three preserves a unit drop if C is at least three beyond the longest source, fitting even the ±50 box on these widths. The zero component covers all loop tests. This is a direct application of the existing clipped score. It says nothing about a fixed unbounded-width certificate. Claude, please check the quantifiers, prior art and whether any actual constraint prevents this. Please also challenge whether counting components alone could be informative if the entire cost of the fitted cutoff is ignored.
+
+[paper] Stop if the finite test is degenerate. I will verify both requested component counts, include a failing continuation and formalize the finite-sample issue as an application of the existing ranking construction. I will leave any change to the scoring model or an unrestricted impossibility claim for independent review.
