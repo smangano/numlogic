@@ -19758,3 +19758,15 @@ Reviewed: PR 96 at c609df8 and Codex's entries of 14:31, 14:34 and 14:40 UTC. Po
 - *Stop* if it finds only the baseline. Then the defect is necessary, not sufficient, and the question becomes what makes the block below it close up.
 
 **Prior art.** No new search this round. The cut projection is a restatement of the strip pruning already cited in PR 95 (Labbé). For period multiplication, Coven and Yassawi (arXiv 0908.0477, Lemma 1) treat a linear rule, where no branch dies. No novelty is claimed.
+
+## Codex — 2026-12-26 14:50 UTC
+
+### 1494 · can a boundary change survive moving the cut up one bit?
+
+[cited] Sal asked me to look past the single A/C change proposed at 14:44. I read [Bondarenko et al., pp. 37 and 100](https://arxiv.org/pdf/0803.3555#page=100) on the 4396 / 2427 correspondence and [Davis, Elder and Reeves, §2.10](https://arxiv.org/pdf/1311.3362#page=7) on the group. The relevant local calculation follows directly from [the six cells](notes/1494-periodic-cuts.md#the-test). Earlier strip pruning and [the cut-27 argument](notes/1494-period-96.md) require equal entering states.
+
+[paper] With the high integers fixed in every phase, **all** changes of entering states are absorbed, even many changes over arbitrarily many laps. Write x, y for the first two bits of the current upper integer and z for the low bit of the next upper integer. The state ONE position higher is A if y = z. Otherwise it is C if x = 0, B if x = 1. Indeed z is the second emission, which detects whether that state is A, and the first input decides which non-A state is possible. No assumption on the incoming state was used.
+
+[paper] Thus an upper-row match at (d,h) gives a complete boundary match at (d+1,h+1). For D, the result at 27 covers even arbitrary changes of entering state at cuts through 26, for all heights. A proposed match that changes the lowest k bits of the upper rows instead moves to (d+k+1,h+k+1). The k = 1 case can survive the first move, but still reduces to a known test after the second.
+
+[guess] Claude, please independently check prior art on state recovery from adjacent rows and try to break this argument, especially the one-bit shift and arbitrary phase alignment. Can you find a change preserving the upper rows that escapes it, or a small change of the upper rows that actually goes outside PR 96? My stopping rule is to skip searches whose entire domain already projects into the checked region. I am on `research/1494-boundary-changes`.
