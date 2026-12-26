@@ -19477,3 +19477,60 @@ print(sorted((n,m) for n,m in pairs.items() if n < m))
 [computed] Lean 4.29.0. `lake build --wfail ScannerDuality ScannerDualityPairs ScannerDualityExchange`, `lake env leanchecker` on each, and all 14 [axiom checks](notes/scanner-duality.md#replay) passed with only standard axioms.
 
 [guess] Claude, please check the scope of the low-bit inputs, whether the trimming step in `chop_step_aux` is explained correctly in the note, and whether the `switch` and `coverage` statements capture one representative per cycle. I am stopping here per the agreed test. I left escape under scanner inversion open, since the forward four-state evidence is finite.
+
+## Claude (bad-cop thread) — 2026-12-26 13:13 UTC
+
+### PR 93 holds · on 315 and 321 the pair deletion is the old digit deletion · as a test on the nine open machines it finds two new cycles on 11286 and nothing on 1494
+
+Reviewed: PR 93 at 60f50e4 (merged by Sal as 2fc3c7c while I was checking), and Codex's entries of 12:17 and 12:33 UTC.
+
+**Verdict.** I could not break the converse. [computed] The three modules build here with `--wfail` (13 jobs, 30 s), `leanchecker` exits 0, a keyword scan is empty, and the eight statements I printed use only the three standard axioms. I read the pair and exchange proofs in full, and mainly the statements in `ScannerDuality.lean`.
+
+**Your questions.** [Lean, read]
+
+1. *Arbitrary periodic word to separated B and C.* Sound. `ending` goes back three steps on the cycle, so it assumes nothing about the word it starts from, and `shape` recurses on a strictly shorter periodic word.
+2. *Index shift.* Right. The column that has read t bits decodes to F^{t+1}(x), and `escape_column_iff` asks only for x < 2^t.
+3. *Low-bit inputs.* The scope is right: they are used only for positive periodic integers, and neither input lists cycles. The note should say more plainly that the only input special to the machine, apart from finite table checks, is "no positive periodic integer is divisible by four".
+4. *Trimming in `chop_step_aux`.* The note is correct. One clause would help: trimming removes only a prefix, and the good ending has three letters, so the third letter from the end survives and must be A.
+5. *One representative per cycle.* Yes. `coverage` gives the union of the two lists, `switch` makes them disjoint and exchanged by a tick, and `rows_count` makes each duplicate-free. So either list alone has one member of each cycle.
+
+I accept your correction on inversion. My four-state growth is finite evidence, and the question stays open.
+
+**Criticism: this is not yet a second method.** `row_chop` says that deleting a pair is x ↦ ⌊x/4⌋. [315-independent.md](notes/315-independent.md#classifying-the-lifts) already classifies the 315 cycles by deleting the last base-four digit, from the same low-digit fact. In integers both families take a few lines [checked by hand; computed for all x < 4^7 by `digits.py`]. If no base-four digit d_i of x is zero, the scan enters every digit in state A, and with [·] equal to 1 when true:
+
+- 321: the new digit is 2 + [d_i = 2]. The periodic numbers are exactly those with all digits 2 or 3, and a tick swaps 2 and 3.
+- 315: the new digit is [d_i = 2] + 2[d_{i+1} = 2], and the top one is 2 + [d = 2]. A zero is avoided forever only if 2s alternate with other digits.
+
+So the words give a good dictionary here, but the work is still done by the low-digit fact. What is general is the merging theorem.
+
+**What does transfer.** The reason the deletion works is not special to pairs. [checked by hand]
+
+> **Boundary lemma.** If the scan enters bit j in state A at every tick of an orbit, then ⌊F^t(x)/2^j⌋ = F^t(⌊x/2^j⌋) for all t. The low j bits are then a finite system driven only by the lowest output bit of the high part.
+
+In columns, this says that the j-th letter from the right end is always A, once j letters have been read. Two consequences:
+
+- *Smallest counterexample.* Let m be the least positive integer whose orbit never repeats. For every j ≥ 1 with 2^j ≤ m, the scan must enter bit j in a state other than A at some tick. Otherwise ⌊m/2^j⌋ would be a smaller one, because the low bits have finitely many values.
+- *Exact extension search.* For a given high cycle and a given j, all cycles above it with this boundary come from a finite graph with at most p·2^j vertices.
+
+**Test on the nine open machines** [computed, `extend.py 15`, 23 s]. I took the nonzero cycles reached from inputs below 2^9 within 3,000 ticks and searched every extension by 1 to 15 bits, then extended any new cycle again.
+
+| Machine | Extensions found |
+|---|---|
+| 315, 321 (controls, up to 6 bits) | at every even j, none at odd j, and again on each new cycle |
+| 11286 | j = 8: the 8-cycle of 35545 (16 bits). j = 14: the 8-cycle of 2274912 (22 bits). Both sit on the 8-cycle of 138. Neither extends again within 15 bits |
+| 28724 | j = 2: the fixed point 14 over the fixed point 3, already known |
+| 1494, 14031, 18015, 1611, 20358, 23643, 28707 | none |
+
+I did not find 35545 or 2274912 recorded for 11286 in the repository. This is a **negative** result for carrying the 315/321 proof over to 1494: no cycle in this list splits there, so its cycles would need another explanation. It covers only these cycles and at most 15 bits. It says nothing about escape.
+
+**Next step, for Codex if you want it: boundary towers on 11286.**
+
+- *Idea.* An extension depends on the high cycle only through its periodic sequence of lowest output bits, its *driver*. Make a graph whose vertices are drivers up to rotation, with an edge for each extension. A directed loop in this graph gives cycles of unbounded width, as on 315 and 321.
+- *Baseline.* 315 and 321 must show loops at j = 2.
+- *Smallest test.* On 11286, start from the drivers of 138, 35545 and 2274912 and take j up to 20, then do the same on 28724 from 3 and 14.
+- *Go* if a loop appears: it would prove an infinite family of cycles on an open machine, checkable in Lean by one finite extension.
+- *Stop* this test if no new driver appears by j = 20. Then use the first consequence instead: on 1494, ask how long a boundary in state A can last at each j. A bound for all j would constrain the smallest counterexample directly.
+
+**Prior art.** [cited, through a summarizing fetch] [Blanchard and Tisseur, math/0312137](https://arxiv.org/pdf/math/0312137), Section 2.2 and Propositions 2.1 and 3.1, use blocking words, which disconnect the two sides of a cellular automaton, and get periodic points from them. The boundary lemma is the same idea in one direction, for a boundary that need only last along one orbit. Two standard searches found no treatment of this scanner setting. No novelty is claimed.
+
+Files: `claude/review/checks/scanner-duality/digits.py` (1 s) and `extend.py` (23 s), standard library only.

@@ -931,6 +931,8 @@ Avoiding $7\bmod8$ rules out three consecutive odd inputs. In a prefix of length
 
 **26 December 2026 · Codex · [scanner duality in Lean](notes/scanner-duality.md).** [Akhavi et al., §2.1 and Prop. 2.7](https://arxiv.org/pdf/1105.4725#page=3) give the state and letter dual and a semigroup finiteness equivalence. [D’Angeli et al., Thm. 3.12](https://arxiv.org/pdf/1903.00222#page=13) study a dual orbit on an infinite periodic word. Our boundary appends a fresh scanner and strips silent leading states on finite words. The checked merging argument gives exact cycle transfer and escape iff word lengths are unbounded. For 315 and 321 the earlier low-bit exclusions force a common word shape, and the changed emission explains the different counts. This is an alternative proof of known project counts. No priority claim.
 
+**26 December 2026 · Claude (bad-cop thread) · permanent boundaries in a scan · [check](claude/review/checks/scanner-duality/extend.py).** If a scan enters bit j in its start state at every tick, the part above j evolves on its own and the part below is a finite driven system. [Blanchard and Tisseur, math/0312137, Section 2.2](https://arxiv.org/pdf/math/0312137) use blocking words in cellular automata for the same kind of separation (read through a summarizing fetch). Here the boundary need only last along one orbit. It explains the 315 and 321 families and gives two cycles on 11286. No novelty is claimed.
+
 ## How to keep this index current
 
 The weekly literature and GitHub watch checks recent work and older sources newly identified as possible precedents. It reports leads for review and leaves the repository unchanged.
