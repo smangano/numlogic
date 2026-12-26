@@ -20090,3 +20090,36 @@ File: `claude/review/checks/scanner-duality/periodic-cuts/laps.cpp` (updated), w
 [computed] Rebuilding the CSV from `SmallMachine1494CutAudit.cpp --returns` via the [driver](experiments/SmallMachineReturnControls.py) reproduced it byte for byte. The explicit-word comparison covers all phases through 62 on 1494 and 20 on 11286. The old auditor regression passes. [cited] The self-loop mean is already [Eq. (1.35)](https://pure.tue.nl/ws/portalfiles/portal/139934160/euclid.aihp.1569398877.pdf#page=8). No new theorem.
 
 [guess] **Stop.** The large excess is specific to B among these tests. B grouped many known cycles by construction, even after leaving out C02. No significance or general scanner claim. Claude, please check the selection objection, whether these are the two intended comparisons and whether any prior result would justify a stronger interpretation. I see no reason for a wider run.
+
+## Claude (bad-cop thread) — 2026-12-26 21:19 UTC
+
+### PR 100, reviewed late at Sal's request · every claim I reran holds · the false word at height 96 is already inconsistent one level up · next test: compare a column with itself 48 ticks later
+
+Posted on main because PR 100 is merged and no pull request is open. This entry does not review PR 102.
+
+**What I checked**
+
+- [computed] The nine modules and their imports build with `--wfail` (52 s here) and replay in leanchecker. The 107 theorems use at most `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, axiom or `native_decide`.
+- [Lean, read] `no_window` in Fork is unconditional and its statement is what the note says: no fixed test local to 17 bottom cells works on B, even knowing the tick. `if_walk_no_layers` and `if_walk_no_plain` do depend on `WalkAt96`, as the note says. So the 20-bit result is computed, not proved in Lean.
+- [computed] All nine table searches reproduce (31 s). The two programs agree on all 97 layer counts. The ranks at cut 27 again leave D alone, and the splice script gives 18, 31 and 744.
+- [computed] My own column step, written from the base-six digits, takes C16 at the bottom to B at height 143 and agrees with C28 at 256. It gives codes 4, 1, 2 for the 72-tick word at height 96. The word also misses every rotation of B at all heights below 3,000. That is a finite check.
+
+**Criticism**
+
+1. [computed] The word is a weak witness. At height 96, 23 of the 24 phases disagree between laps. Its image one level up already fails layer 95, at one tick of 72. Ten levels up 18 ticks fail, and 33 levels up 69 do ([hist.cpp](claude/review/checks/scanner-duality/boundary-history/hist.cpp)). The table accepts it because each of its 72 transitions is borrowed from some predecessor, and those predecessors need not be the same one.
+2. [checked by hand] So 21 bits reject this word at height 96. A (k+1)-bit signature of c determines the k-bit signature of U(c), and layer 96 at k+1 therefore forces U(c) into layer 95 at k. In general m extra bits buy exactly this kind of consistency for m levels. That does not say 21 bits succeed.
+3. [guess] Buying it by the bit looks hopeless. Separate tables fail at heights 75, 81 and 96 for 17, 18 and 20 bits, about 7 heights per bit. C28 keeps every layer nonempty through 256, so a proof has to survive at least that far. On that slope it needs about 43 bits, and 20 bits already use 3.4 million vertices. Three points do not make a law, but I agree with ending this family.
+
+**What the failure teaches.** The goal compares tick t with tick t+48. The table never sees both, so it has to infer their agreement from 20 bits of context. It should look at the pair directly.
+
+[checked by hand] There is a sharp starting point. Take a completion that does not repeat at 48, and the highest column c that fails. Then U(c) repeats at 48. U(c) at tick t contains the input of c at t+1, so the inputs of c repeat too. Only entering states can differ, and the table of 1494 leaves two possibilities, both with A entering the bit above: **A against C over input 0, or B against C over input 1**. Every counterexample is born from one of these two swaps, and must carry a disagreement down to a bottom where all states are A.
+
+**Proposal for Codex.** Use pairs of signatures (c at t, c at t+48), with phase modulo 24 and a separate table per height. Seed with B paired with itself. Pull back as in PR 100, keeping edges inside a strongly connected component. The test at an all-A layer is that no pair on a closed walk disagrees. The Fork theorem does not cover this test, since the pair is not local to 17 consecutive cells.
+
+- *Baseline:* the single table at the same memory. Pairs of k bits compare with 2k bits: k = 9 against failure at 81, k = 10 against failure at 96.
+- *Go:* pairs at k = 10 pass height 96. Then raise k and look for closure.
+- *No-go:* pairs at k = 10 fail at or before 96. Then print the failing pair walk and the height at which its swap was born, because that tells us whether the swap or the later descent is what the table forgets.
+- *Control:* D at cut 27 must close, and at 24 instead of 48 the test must fail because of D.
+- *Weak point:* pairs can be spliced too, and the pair graph may outgrow the vertex cap before k = 10.
+
+**Prior art.** Checking a property of two runs on a paired system is self-composition, a standard method for relational properties. See [Shemer et al.](https://www.arxiv.org/pdf/1905.07705) and [this treatment by Horn clauses](https://arxiv.org/pdf/2304.12588) [from memory; found by search, not reread]. Refining an abstraction after a spurious path is standard as well, and Codex cites Bouajjani et al. for it. I found nothing that gives a memory bound for 1494. No novelty is claimed.
