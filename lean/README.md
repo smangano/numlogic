@@ -396,6 +396,8 @@ the encoding on 1,024 inputs.
 | [SmallMachine1494Pattern.lean](SmallMachine1494Pattern.lean) | Characterizes following Q by the running maximum of the absolute top position. |
 | [SmallMachine1494Stay.lean](SmallMachine1494Stay.lean) | Verifies the 21 waits of Q and transfers real stays to words satisfying the gap rule. |
 | [SmallMachine1494Sandwich.lean](SmallMachine1494Sandwich.lean) | Transfers long stays back to real rows and proves [equivalence of the two linear bounds](../notes/1494-word-stays.md#the-bounds-and-their-time-origin). |
+| [SmallMachine1494QPrice.lean](SmallMachine1494QPrice.lean) | Checks a complete period of Q and bounds the duration by $18P(w)+19$ for any natural-valued price that drops on such periods. |
+| [SmallMachine1494PriceBarrier.lean](SmallMachine1494PriceBarrier.lean) | [Two words](../notes/1494-prices.md) preclude every additive integer price bounded below on rule words that uses triples, the scanner bit and the exact gap. Covers phase-dependent descent. |
 | [SmallMachine1494Gap.lean](SmallMachine1494Gap.lean) | Proves Claude’s gap rule for the column of 1494. The positions of the non-A letters and the first such letter determine the entire column. |
 | [SmallMachine1494Strip.lean](SmallMachine1494Strip.lean) | Checks all transitions of a four-cell strip against the base-six table and verifies integer weights for a 29-state automaton plus a rejecting state. |
 | [SmallMachine1494Boundary.lean](SmallMachine1494Boundary.lean) | Splits the actual moving boundary into a four-cell prefix and one of four possible three-letter endings. |
@@ -460,6 +462,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachineBound SmallMachineCost SmallMachineCostCases SmallMachineCredit \
     SmallMachine1494Psi SmallMachine1494Top SmallMachine1494Prefix SmallMachine1494Pattern \
     SmallMachine1494Stay SmallMachine1494Sandwich \
+    SmallMachine1494QPrice SmallMachine1494PriceBarrier \
     SmallMachineCreditCases SmallMachineColumn SmallMachineCycling SmallMachineWindows \
     SmallMachineExtension1494 \
     SmallMachinePermutation SmallMachineWideCycles \

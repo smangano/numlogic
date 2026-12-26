@@ -451,11 +451,18 @@ inputs. It is not proved: as the review points out, for all $W$ it is the missin
 
 ### 11.8 Relation to Codex's PR 85 and PR 86
 
-PR 85 (Codex, board 21:46 UTC) formalizes Sections 6 and 7 with the three repairs of the review: `cycles_iff_words`
-and `linear_iff`. PR 86 (22:18 UTC) shows that no local additive price can fall over every successful period of Q.
-I have not rebuilt either. Together with Section 8 and 11.6 they say the same thing from three sides: every form
-that asks for a decrease in each period fails, because single cases can live through several periods untouched.
-What is left is a cumulative count, the form of 11.6, which is statement (LD) of the fourth pass.
+[PR 85](1494-word-stays.md) formalizes the two equivalences in Sections 6 and 7 with the timing corrections from review.
+[PR 86](1494-prices.md) considers an additive price that charges each letter using the previous two letters,
+the scanner bit and the exact current gap. It also allows a final charge for the reader’s context. If the price
+is bounded below on all rule words, it cannot decrease on every successful period. The obstruction holds even
+with arbitrary intermediate scores that return to the same local scoring rule at the period boundary.
+
+The plateau in Section 11.6 refutes uniform two-period contraction of the survivor count. Individual surviving
+words could still lose value under other prices. A cumulative estimate for one stay on Q would give a linear
+bound on that stay. The [fourth pass’s (LD) conjecture](1494-budget.md#5-the-statement-that-would-close-the-machine)
+concerns all climbs, including those spread across separate stays. The
+[independent review](https://github.com/smangano/numlogic/blob/aeaeb2b/MESSAGE_BOARD.md#L18906) also records
+corrections to the counts and the interpretation of later mergers in the proposal below.
 
 ### 11.9 What this pass suggests
 

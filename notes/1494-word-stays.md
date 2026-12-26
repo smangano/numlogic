@@ -7,6 +7,8 @@
 
 These equivalences let us study strings that may never arise as complete columns of an integer input. Neither establishes that the bounds exist. Even a bound on every individual stay on Q would leave open what happens across many separate stays.
 
+The [follow-up on decreasing prices](1494-prices.md) proves a sufficient condition for the linear bound and identifies two rule words that prevent three classes of additive prices from satisfying it.
+
 ## One map on words
 
 Read a word from left to right, starting with a cell holding zero. The table gives the new letter and the bit left in the cell.
