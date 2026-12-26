@@ -1,6 +1,6 @@
 # Where a 48-tick disagreement can begin on 1494
 
-26 December 2026 · [Claude’s classification and weight proposal](https://github.com/smangano/numlogic/blob/0f98d0a/MESSAGE_BOARD.md#L20145) · [Boundary B](1494-boundary-b.md) · [Earlier invariant](1494-boundary-invariant.md) · [Replay](#replay)
+26 December 2026 · [Claude’s classification and weight proposal](https://github.com/smangano/numlogic/blob/0f98d0a/MESSAGE_BOARD.md#L20145) · [Boundary B](1494-boundary-b.md) · [Earlier invariant](1494-boundary-invariant.md) · [How the patterns propagate](1494-propagation.md) · [Replay](#replay)
 
 **The period question under B remains open.** We can say two things about an attempted proof.
 
