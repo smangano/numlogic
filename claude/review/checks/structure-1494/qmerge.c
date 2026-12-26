@@ -10,7 +10,8 @@
    WFROM on the number of cases still alive after each whole period (ticks 18, 36, ... that lie after the word)
    and the longest stay; with a third argument also one word of that length with the longest stay (replay it
    with qword.py); with a fourth argument also, after each count, how many cases left Q and how many merged
-   with another case during that period.  gcc -O2 -o qmerge qmerge.c.  ./qmerge 46 6 takes 0.1 s and must agree with
+   with another case during that period; with a fifth argument also, at each whole period, the row held by every
+   case alive there, in binary from the top ("ROW W tick words bits"; the rows are real rows, see qrows.py).  gcc -O2 -o qmerge qmerge.c.  ./qmerge 46 6 takes 0.1 s and must agree with
    qstay-rule.log; ./qmerge 76 6 word takes 7 minutes and 5 GB (log: qmerge-1494.log). */
 #include <stdio.h>
 #include <stdlib.h>
@@ -55,8 +56,8 @@ static int cascade(Cls *c, int x, int krel){
 }
 static void shift1(uint64_t *b){ for (int i = 0; i < NW; i++) b[i] = (b[i] >> 1) | (i + 1 < NW ? b[i + 1] << 63 : 0); }
 int main(int argc, char **argv){
-    if (argc < 2){ fprintf(stderr, "usage: qmerge WMAX [WFROM [word [detail]]]\n"); return 1; }
-    int wmax = atoi(argv[1]), wfrom = argc > 2 ? atoi(argv[2]) : 1, keep = argc > 3, detail = argc > 4;
+    if (argc < 2){ fprintf(stderr, "usage: qmerge WMAX [WFROM [word [detail [rows]]]]\n"); return 1; }
+    int wmax = atoi(argv[1]), wfrom = argc > 2 ? atoi(argv[2]) : 1, keep = argc > 3, detail = argc > 4, rows = argc > 5;
     Node **lev = calloc(wmax + 2, sizeof(Node *));      /* with "word": one parent and one letter per case and length */
     Tab cur; tinit(&cur, 16);
     if (keep) lev[1] = malloc(2 * sizeof(Node));
@@ -87,6 +88,11 @@ int main(int argc, char **argv){
                 free(e.a); e = f; last = t; t++;
                 if (t % 18 == 0){
                     if (e.n) printf(" %llu", (unsigned long long)e.n);
+                    if (rows) for (uint64_t i = 0; i < e.cap; i++) if (e.a[i].used){   /* the real row held by each case */
+                        const Cls *c = &e.a[i]; int tb = topbit(c->b); printf("\nROW %d %d %.0f ", m, t, c->cnt);
+                        for (int j = tb; j >= 0; j--) putchar('0' + (int)((c->b[j >> 6] >> (j & 63)) & 1));
+                    }
+                    if (rows) printf("\nEND");
                     if (e.n && detail){
                         double alive = 0; for (uint64_t i = 0; i < e.cap; i++) if (e.a[i].used) alive += e.a[i].cnt;
                         printf("(%llu left Q, %llu merged, %.0f words)", died, merged, alive);

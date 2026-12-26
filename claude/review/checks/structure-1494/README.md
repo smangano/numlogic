@@ -216,6 +216,8 @@ python3 -B qmerge_check.py qmerge-1494.log                    # under 1 s
 python3 -B qcum.py qmerge-1494.log                            # under 1 s
 python3 -B qword.py CACAAAACBACACBAAAAAABBBBACBBBACBBAAABBBAAAACBBACBBBACACAAABBBBBA   # replay one word
 python3 -B qtops.py 0 32                                      # 7 s
+./qmerge 64 30 word detail rows > /tmp/rows64.log             # 9 s
+python3 -B qrows.py /tmp/rows64.log 36 qrows-two-periods.txt  # 35 s (the committed row file)
 ```
 
 Expected:
@@ -223,13 +225,17 @@ Expected:
 - `preimage.py 13`: `length 13: 7471 rule words, 3613 classes (image, final bit), mismatches 0, class sizes [(1, 1573), (2, 1398), (4, 532), (8, 102), (16, 7)], skipped 1`. For 8 and 11: 221 and 1184 classes, no mismatch.
 - `deepimage.py 16 10`: `k 0 ... beginnings of length {4: 14, 6: 48, 8: 162, 10: 548, 12: 1854}`, `k 5 ... {4: 11, 6: 32, 8: 85, 10: 219, 12: 555}`.
 - `qmerge_check.py` on the 76-letter log: `compared with the enumeration: 41, disagreements: []`, `champion words replayed without merging: 71, mismatches: []`, `real rows behind the champions ...: 67, mismatches: []`, `widths where such a row beats the exact maximum of the solver (must be none): []`, `longest stay of a real row found this way: 173 ticks, width 76, peak gain 28, input 0xe97afd4786190787881`, `largest stay per letter: 245/64 = 3.83`, `cases and words at the whole periods against the review thread's enumeration (37 to 46 letters): compared 10, disagreements: []`, `two longest stays against the review thread's distributions (12 to 45 letters): compared 34, disagreements: []`, `lengths where the longest stay is at least 37 ticks above the next one ...: [(47, 109, 155), (64, 197, 245)]`. On the 46-letter log the same first lines with 41 words, and no length in the last list.
-- `qcum.py`: first line `c = 2.045 bits per period, rho = 0.242:  W >= 6: -3.87 (W = 9, j = 1);  W >= 24: -7.55 (W = 27, j = 3); ...`, last line `... 7.74 W`.
+- `qcum.py`: first line `c = 2.045 bits per period, rho = 0.242:  W >= 6: -3.87 (W = 9, j = 1);  W >= 24: -7.55 (W = 27, j = 3); ...`, then `entries 278; entries with S_W(j) > 1.8393^W * 0.242^j (exact integers): []`, `first rate, largest value over j for each W >= 24: from -11.307 (W = 37) to -7.546 (W = 27)`, last line `... 7.74 W`. (Corrected on 26 December: the first version started j one period early when 18 divides W.)
 - `qword.py` on the 64-letter word: `stay 245 ticks`.
 - `qtops.py 0 32`: last depth `32:32246(12)`, then `tops of 32 bits that decide 12 moves: 14; their common beginning: '1110100101' (10 bits)`.
 
+- `qrows.py` on the 30 to 64 letter rows: `rows checked: 336879; lengths 30 to 64`, both lists of disagreements empty, `distinct rows staying at least 36 ticks from a period start: 11034, widths 40 to 97`. The file `qrows-two-periods.txt` has one line per row: width, ticks on Q from the period start, row in hexadecimal. Stays in it: 37 (6,707 rows), 47 (773), 53 (1,375), 55 (1,419), 65 to 91 (722), 101 to 173 (38, the longest three of 76 bits and 173 ticks).
+
 Log format (`qmerge-1494.log`): one line per length W: number of cases and of words still on Q at tick W; with
 `detail`, for every whole period after the word the cases alive, how many left Q and how many merged during that
-period, and the words they carry; the longest and the second longest stay; one word with the longest stay.
+period, and the words they carry; the longest and the second longest stay; one word with the longest stay. With
+`rows`, also one line `ROW W tick words bits` per case at each whole period: the bits are S(x), the scan of the real
+row x at that period start before its lowest bit is dropped, so x = Sinv(bits) (`qrows.py` does this and checks it).
 
 ## Limits
 
@@ -242,3 +248,4 @@ period, and the words they carry; the longest and the second longest stay; one w
 - Fourth pass: `qcost.py`, `chainclimb.c` and `usedrows.c` are Monte Carlo. The splitting estimate loses its diversity after about 7 periods with 20,000 particles and after 12 with 400,000 (a period that costs 0 bits is the sign), so costs beyond 10 periods are not measured. The upper bounds of `qwidth-1494.log` are UNSAT answers of two solvers for widths 31 to 56 and exhaustive runs for most widths up to 30; no proof certificates were kept.
 - Fifth pass: `colbulk.py` works in floating point and drops words whose chance falls below 2^(-2T-30); the word counts agree with a dense computation over all 3^T words for T up to 10 (3, 7, 15, 27, 49, 87, 149, 257, 433, 703). The entropy rate 0.4866 is an extrapolation. `wordfate.c` and `pow2.c` detect a cycle by Brent's method, so "ticks" there is the time of detection, up to about twice the time of entry. The rows covered by `wordfate.c` are narrower than 49 bits and so lie inside the exhaustive search below 2^50 of `../merged-search/`.
 - Sixth pass: above 46 letters the upper bounds (longest stays, counts) rest on `qmerge.c` alone. It agrees exactly with the plain enumeration for 6 to 46 letters and with the review thread's independent counts at the whole periods for 37 to 46; every lower bound (record word, real row) is replayed without merging. The cumulative bound of `qcum.py` is a check on the computed range, not a proof. `qtops.py` counts tops of a fixed depth; deeper tops can decide more moves.
+- `qrows.py` takes the rows from the search by cases and checks them two ways (the best tick + stay equals the longest stay of the log; the survivors of each count, moved 18 plain ticks on, are exactly the next count's rows). Every stay in `qrows-two-periods.txt` is measured by plain ticks, so the file does not depend on the search being complete.

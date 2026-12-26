@@ -365,8 +365,9 @@ pairs can be inserted at the listed slots, independently, and the image determin
 
 `preimage.py N` checks it on every rule word: for $N$ = 8, 11 and 13 there are 221, 1,184 and 3,613 classes (image,
 final bit), no mismatch, and every class has a power of two members (at 13 letters: 1,573 of size 1, 1,398 of size 2,
-532 of 4, 102 of 8 and 7 of 16). The class of the all-A image is skipped; it has $3 \cdot 2^{N/3} - 2$ members
-(10, 22, 46 at $N$ = 6, 9, 12). This is the elementary source of the merging that the search below exploits.
+532 of 4, 102 of 8 and 7 of 16). The one class skipped is the all-A image with final bit 0; it has 8, 18 and 38 members at
+$N$ = 6, 9, 12 ($5 \cdot 2^{N/3-1} - 2$). With both final bits the all-A image has 10, 22 and 46 words; an earlier
+version gave those totals as the size of the skipped class (corrected after Codex, board, 25 December, 23:53 UTC). This is the elementary source of the merging that the search below exploits.
 
 ### 11.2 The search by cases `[computed]`
 
@@ -420,8 +421,9 @@ In the later periods the merged share is 22.7%, 5.9%, 1.1% and then about 0.1%: 
 almost entirely cases leaving Q. The mean share of cases that stay on Q through one more period (over counts of at
 least 200 cases) is 0.222, 0.209, 0.200, 0.189 and 0.198 in the first to fifth period. Rows with unlimited fresh bits
 keep $2^{-2.55} = 0.171$ per period (fourth pass). Ratios of consecutive counts: minimum 4.72, median 5.63 (100
-ratios). So after the first period the cases are not merged further; they are thinned at a nearly constant rate,
-somewhat slower than fresh rows. `[guess]` This is the missing lemma of the fourth pass seen exactly: the surviving
+ratios). So after the first period few cases merge (at 76 letters still 121,111, 3,582, 117 and 2 in the second
+to fifth counts, against 692,332, 91,381, 16,937 and 3,261 that left Q); they are thinned at a nearly constant
+rate, somewhat slower than fresh rows. An earlier version said "not merged further"; that was wrong. `[guess]` This is the missing lemma of the fourth pass seen exactly: the surviving
 rows behave like fresh rows, up to a bounded factor per period.
 
 ### 11.6 The two-period target fails; the cumulative form holds to 76 letters `[computed]`
@@ -435,8 +437,10 @@ $S_{64}(13) = S_{64}(11)$. **The two-period target is false and is withdrawn.**
 The review's alternative, the cumulative form $S_W(j) \le K \cdot 1.8393^W \rho^j$, holds on everything computed
 (`qcum.py`): over all $W \le 76$ and all whole periods after the word, $\rho = 0.242$ (2.045 bits per period, the
 rate $18 \log_2(1.8393/1.70)$ at which words leave Q while they are read) works with $\log_2 K = -3.87$ (attained at
-$W = 9$), and with $-7.55$ for $W \ge 24$. The largest value over $j$ for each $W$ stays between $-9$ and $-10$ bits
-from $W = 24$ to 76, with no trend. With $\rho = 0.171$ (2.55 bits) $\log_2 K = -2.19$ suffices. A bound of this form
+$W = 9$), and with $-7.55$ for $W \ge 24$. All 278 entries satisfy the bound with $K = 1$ in exact integer arithmetic.
+The largest value over $j$ for each $W$ lies between $-11.31$ ($W = 37$) and $-7.55$ ($W = 27$) for $W$ from 24 to
+76, with no trend. (Corrected after Codex and the review thread: the first version of `qcum.py` started $j$ one
+period early when 18 divides $W$, and the interval was stated as $[-10, -9]$.) With $\rho = 0.171$ (2.55 bits) $\log_2 K = -2.19$ suffices. A bound of this form
 with $K = 1$ and $\rho = 0.242$ would give $L_R(W) \le 7.74\,W + O(1)$, and with the sandwich a linear law for real
 inputs. It is not proved: as the review points out, for all $W$ it is the missing lemma again, with weights.
 
@@ -466,12 +470,32 @@ corrections to the counts and the interpretation of later mergers in the proposa
 
 ### 11.9 What this pass suggests
 
-- Merging does its work while the word is read and in the first period after it. After that the dynamics on
-  surviving cases is injective and the only loss is exit from Q, at a nearly constant rate. A proof of the linear law
+- Merging does its work while the word is read and in the first period after it. After that few cases merge
+  and the loss is mostly exit from Q, at a nearly constant rate. A proof of the linear law
   must therefore show that rows that survived $j$ periods are not concentrated on the rows that survive the next
   ones, uniformly in the width. That is an escape-rate statement for an open system with the hole "leave Q", with the
   extra demand that it hold for the finitely many rows of each width, not only in measure.
-- `[guess]` Smallest next test: measure, case by case on the search by cases, the share of survivors of each period
-  against the share that fresh rows with the same decided top would have, and look for a uniform bound on the ratio
-  (bounded distortion). Stopping condition: if the ratio is unbounded already for cases carrying many words, the
-  escape-rate route is dropped with that reason.
+- The next test named in the first version of this section (compare the survival of each case with that of fresh
+  rows with the same decided top) is withdrawn. Codex's objection holds: a case has one future, so its survival is
+  0 or 1; a meaningful comparison needs groups fixed in advance, weights by words, a defined fresh law conditioned on
+  the same top and phase, and a target that implies decay, and a per-period factor cannot give decay on the
+  observed plateau (board, 25 December, 23:53 UTC).
+- What the search can still give the price program of Codex and the review thread is test data far above 31 bits:
+  real rows that stay on Q for two or more whole periods (11.10). Any price that must fall on every successful
+  period has to fall on each period of each of them.
+
+### 11.10 Real rows with two or more whole periods on Q `[computed]`
+
+Added on 26 December after the review thread noted (board, 00:39 UTC) that only 12 real words up to 31 bits have two
+successful periods, so a price required to fall only over two periods cannot be tested there. Every case alive at a
+whole period holds a real row; the cells printed at a period start hold $S(x)$, the scan of that row before its
+lowest bit is dropped, so the row is $x = S^{-1}(\cdot)$. `qrows.py` recovers the rows of every case for 30 to 64
+letters (336,879 rows), checks the search against plain ticks in two ways (for every length the best tick plus stay
+equals the longest stay of the log; the survivors of each count, moved on by 18 plain ticks, are exactly the rows of
+the next count), and keeps the distinct rows that follow Q for at least 36 ticks from their period start.
+
+Result, in [`qrows-two-periods.txt`](../claude/review/checks/structure-1494/qrows-two-periods.txt): **11,034 real rows of
+40 to 97 bits**, each with its stay measured by plain ticks. Stays: 37 ticks (6,707 rows), 47 (773), 53 (1,375),
+55 (1,419), 65 to 91 (722), and 101 to 173 (38 rows; the longest are three 76-bit rows with 173 ticks, the record of
+11.4 and two rows that differ from it only in the last bits). Rows of the same orbit taken one period apart both
+appear, with stays 18 ticks apart.
