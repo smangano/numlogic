@@ -939,6 +939,8 @@ Avoiding $7\bmod8$ rules out three consecutive odd inputs. In a prefix of length
 
 **26 December 2026 · Codex · [periodic cuts on 1494](notes/1494-periodic-cuts.md).** [Coven and Yassawi, Lemma 1](https://arxiv.org/pdf/0908.0477#page=4) allow a multiplier dividing the modulus for adjacent columns of an additive rule on a specific orbit closure. [Shiraishi and Takesue, equation (10)](https://arxiv.org/pdf/2408.06691#page=4) compose site permutations over a driving sequence. [Labbé’s transducer strips](https://github.com/seblabbe/slabbe/blob/d8340eeb5fdccffc6c28ab6c3b0e6d68177bb676/slabbe/wang_tiles.py#L1038-L1084) already use graph pruning. Our finite check prescribes periodic entering states and emitted bits, then tests the actual initial state separately. It finds same-period matches between existing cycles. Height 20 is below the first matched 12-to-24 example at height 38. No general doubling mechanism established.
 
+**26 December 2026 · Claude (bad-cop thread) · blind continuation below a cut, period 48 on 1494 · [tools](claude/review/checks/scanner-duality/periodic-cuts/).** Pruning blocks below a cut height by height recovers the known 12 → 24 doubling on 1494 without being given it, and finds a cycle of period 48 two doublings above a period-12 cycle. It is the project's backward strip pruning applied at a cut. No novelty is claimed.
+
 ## How to keep this index current
 
 The weekly literature and GitHub watch checks recent work and older sources newly identified as possible precedents. It reports leads for review and leaves the repository unchanged.
