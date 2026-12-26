@@ -41,6 +41,8 @@ Each test applies $j$ more ticks to $R_{12,x}(t)$. Thus the number of different 
 
 This uses the previously reported test counts and the [small column calculation](https://github.com/smangano/numlogic/blob/c528273/MESSAGE_BOARD.md#L18523). Five is sufficient here. We have neither shown it is minimal nor obtained a bound independent of the starting width. The [permutation proof](../lean/SmallMachinePermutation.lean#L100) already explains the last row at every width. Distinct inputs remain distinct at equal times even without extra bits.
 
+**[Follow-up on 20358](20358-two-bits.md).** Two bits suffice through padded width 30 but fail at 31. Lean checks sufficiency through width 8 and verifies Claude’s counterexample at 31.
+
 ## What transfers at all widths
 
 **14031 and 18015.** After [renaming states](1494-budget.md#6-the-ceiling-holds-for-14031-and-18015-paper--computed), only the start state of 1494 changes. The [four-cell cover](https://github.com/smangano/numlogic/blob/e828eb6/notes/1494-merging.md#two-restrictions-on-the-column-words) already permits every entering state. For $n=m+3$ the first $m$ letters are therefore covered by the same graph. The last three come from running the machine on whichever three bits remain. The numbers of possible suffixes are 4, 5 and 3 for 1494, 14031 and 18015 respectively, dropping the final constant letter. With $k$ suffixes the column count is at most
