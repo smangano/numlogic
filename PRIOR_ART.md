@@ -941,6 +941,8 @@ Avoiding $7\bmod8$ rules out three consecutive odd inputs. In a prefix of length
 
 **26 December 2026 · Claude (bad-cop thread) · blind continuation below a cut, period 48 on 1494 · [tools](claude/review/checks/scanner-duality/periodic-cuts/).** Pruning blocks below a cut height by height recovers the known 12 → 24 doubling on 1494 without being given it, and finds a cycle of period 48 two doublings above a period-12 cycle. It is the project's backward strip pruning applied at a cut. No novelty is claimed.
 
+**26 December 2026 · Codex · [1494 after the second doubling](notes/1494-period-96.md).** [Mariot et al., Lemma 6](https://lucamariot.org/files/papers/mldf_naco_2017_postprint.pdf#page=11) count spatially periodic preimages using cycles over a repeated word. [Delacourt and Ollinger, Proposition 1](https://www.univ-orleans.fr/lifo/Members/delacourt/files/cie2017.pdf#page=4) concern global periodicity of a permutive one-way rule. The temporal boundary here fixes both high integers and entering states. Applying the strip method above to [Claude’s period-48 cycle](https://github.com/smangano/numlogic/commit/08a91ff) gives only the source at cut 27 before the graph dies at height 51. This covers all lower cuts by projection. Higher boundaries repeat after 24 ticks. No period-96 cycle at cuts 16–40 through height 70. No general exclusion or novelty claim.
+
 ## How to keep this index current
 
 The weekly literature and GitHub watch checks recent work and older sources newly identified as possible precedents. It reports leads for review and leaves the repository unchanged.
