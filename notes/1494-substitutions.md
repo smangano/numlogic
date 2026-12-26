@@ -2,6 +2,8 @@
 
 **Open.** We did not construct an infinite branch. We can now specify a candidate by **one infinite binary word**. If it works, it determines every scanner at every depth. The first two natural ways of directly substituting scanner words run into proofs of impossibility. Generating just the binary word leaves more freedom.
 
+The [follow-up on variable lengths and neighboring letters](1494-context-rules.md) tests two broader families and proves that, under uniform recurrence, two different decoded rows cannot share arbitrarily long blocks even at different offsets.
+
 The target is the [local extension equation](1494-productive.md#a-smaller-proof-obligation). Feed a zero bit through a word of scanners A, B, C in order. Call the new word $T(v)$ and the outgoing bit $e(v)$. We want a language containing B where, for each member $w$, some member $v$ satisfies
 
 $$T(v)=Aw.$$

@@ -413,6 +413,11 @@ the encoding on 1,024 inputs.
 | [SmallMachine1494Inflation.lean](SmallMachine1494Inflation.lean) | [Blank-preserving inflation](../notes/1494-substitutions.md#scaling-up-several-levels-at-once) fails on the first three scaled words for every scale at least two. |
 | [SmallMachine1494Stream.lean](SmallMachine1494Stream.lean) | [Recursive stream test](../notes/1494-substitutions.md#generate-the-bits-recover-the-words). The bits determine a unique branch if they pass at every row. Two decoded rows cannot agree on a common tail. |
 | [SmallMachine1494StreamExample.lean](SmallMachine1494StreamExample.lean) | [Eight-letter example](../notes/1494-substitutions.md#the-candidate-rejected-at-digit-559). Ten substitution rounds force an impossible repeated block in a 559-digit prefix. |
+| [SmallMachine1494Recurrent.lean](SmallMachine1494Recurrent.lean) | If prefixes return arbitrarily late, row j contains [arbitrarily late runs of j zeros](../notes/1494-context-rules.md#why-the-rows-must-separate). |
+| [SmallMachine1494Separation.lean](SmallMachine1494Separation.lean) | For a uniformly recurrent terminal word, any two distinct rows have a finite bound on the lengths of their common blocks, even at unrelated offsets. |
+| [SmallMachine1494Primitive.lean](SmallMachine1494Primitive.lean) | Derives uniform recurrence and row separation for coded seed iterates with a common return to the seed letter, including primitive substitutions. |
+| [SmallMachine1494VariableExample.lean](SmallMachine1494VariableExample.lean) | Two substitutions with different image lengths give the [same impossible 520 digits](../notes/1494-context-rules.md#why-520-digits-can-be-misleading). |
+| [SmallMachine1494NeighborExample.lean](SmallMachine1494NeighborExample.lean) | Two neighbor rules append fixed blocks after round two. Their candidates violate the repetition bound at 520 and 481 digits. |
 | [SmallMachine1494FixedClock.lean](SmallMachine1494FixedClock.lean) | Shows why bounded adaptive horizons imply a fixed horizon, why unrestricted existence is equivalent to cycling, and why the fixed horizon must be at least 212. |
 | [SmallMachine1494ClockFailure.lean](SmallMachine1494ClockFailure.lean) | Kernel replay of the [evolved price](../notes/1494-cycle-search.md) rising on the very first tick of a 151-bit test input. |
 | [SmallMachine1494Stay.lean](SmallMachine1494Stay.lean) | Verifies the 21 waits of Q and transfers real stays to words satisfying the gap rule. |
@@ -491,6 +496,8 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachine1494RecordBand SmallMachine1494Branch \
     SmallMachine1494Substitution SmallMachine1494Inflation \
     SmallMachine1494Stream SmallMachine1494StreamExample \
+    SmallMachine1494Recurrent SmallMachine1494Separation SmallMachine1494Primitive \
+    SmallMachine1494VariableExample SmallMachine1494NeighborExample \
     SmallMachine1494Stay SmallMachine1494Sandwich \
     SmallMachine1494QPrice SmallMachine1494PriceBarrier \
     SmallMachine1494LongPeriod SmallMachine1494MaxPrices \
