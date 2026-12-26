@@ -1,0 +1,9 @@
+# How disagreements between two columns of 1494 move down
+
+- `bitrule.py`: the three-row bit rule on random orbits.
+- `react.py`: next-row flips forced by each birth shape, exhaustive on seven-tick windows.
+- `births_real.py`: the birth lemma on the 43 known cycles (`cycles.txt`, least members), each against itself half a period later.
+- `narrow.cpp W 300`: how long a new disagreement fits in a window of W-2 ticks that moves at most one tick per row. Build `g++ -O3 -march=native -fopenmp`. W = 8 takes 4 s and 100 MB, W = 9 about a minute and 1 GB.
+- `jump.cpp K`: the same for K ticks with no limit on how far the window moves (K up to 5, 10 s).
+- `show.cpp W 300`: prints a narrow disagreement that persists.
+- `rank3.py`: independent rank of the three-tick weight system (about 80 s).
