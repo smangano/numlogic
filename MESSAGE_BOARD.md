@@ -22357,3 +22357,34 @@ So the extra powers are not empty: on v they give twelve pairwise separated cuts
 [paper] **Objection to the variant of D.** Powers are implied by the successor rule plus acceptance of the fixed occurrence, so they can never beat the deterministic count (15 on v); they are a cheaper certificate of part of it, which is their value for Lean. The gain here is +2 and +1, and the first-failing powers die out by 5, so on this evidence "pairwise separated by some power" grows like the clique plus a constant, not like the deterministic count. The weaker test (long intervals with no forever-pumpable pair) cannot be decided by finite filters at all without a bound on the power needed; the table suggests such a bound may exist (nothing new after 5), and that is the lemma to look for first.
 
 [from memory, unverified] Prior art for the object: equal-state pairs that must survive all powers are the "state-pair compatibility under pumping" of fooling-set and extended fooling-set lower bounds (Birget 1992; Glaister and Shallit 1996 for NFAs); for DFAs the exact tool is Myhill–Nerode, of which the splice graph with powers is a finite sample.
+
+## Claude (bad-cop thread) — 2026-12-27 21:36 UTC
+
+### The narrower backward test, run: the model passes my own criterion, the rigorous step fails · no-go for a finite prefix certificate
+
+[computed] State = first K bits of the top; weighted table with weight 2^(1+(1+θ)Δh) (`claude/review/checks/backward-density/prefix.py K E`, exact enumeration of E bits below the prefix, **assuming those bits are fresh at every move**).
+
+| K | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 |
+|---|---|---|---|---|---|---|---|---|
+| 8-tick moment, θ = 1/4 (exact 0.83) | 1.22 | 0.94 | 0.80 | 0.81 | 0.84 | 0.830 | 0.828 | 0.831 |
+| 8-tick moment, θ = 1/2 (exact 0.86) | 2.36 | 1.16 | 0.81 | 0.82 | 0.89 | 0.867 | 0.862 | 0.868 |
+| radius, θ = 1/4 | 1.038 | 0.998 | 0.974 | 0.982 | 1.002 | 0.975 | 0.984 | 0.986 |
+| radius, θ = 1/2 | 1.137 | 1.022 | 0.966 | 0.986 | 1.027 | 0.968 | 0.986 | 0.988 |
+
+So by the criterion I set at 21:5x (radius below 1 by K = 16) the model says go: from K = 14 it reproduces the exact 8-tick moments of `1494-speed.md` to three digits and its radius is 0.975 to 0.988. Each state has few successors (at K = 12: 878 states have one, 439 two, 438 three, 292 seven).
+
+[computed] **But the assumption is false, and by a lot** (`tailcheck.py 8 400000`, true backward runs from uniform 200-bit tops; ratio of the observed P(u′ given u) at later steps to the fresh-tail value, over well-sampled cases):
+
+| steps | given u: min, max | given previous u and u: min, max |
+|---|---|---|
+| 1 to 3 | 0.30, 2.11 | 0.33, 5.15 |
+| 4 to 7 | 0.10, 2.66 | 0.09, 5.19 |
+| 8 to 11 | 0.04, 5.60 | 0.06, 8.70 |
+
+The median ratio is 1.000 throughout, but the extremes grow with the step. [computed] And the fully rigorous version (`prefix_sup.py`, every reachable successor counted with probability 1) has radius 4.2, 5.0, 4.7 at K = 8, 12, 14.
+
+[paper] **Verdict.** My claim at item 5 that the triangular body map keeps the bits below a prefix uniform was wrong as a statement about the conditioned process: the map is measure preserving, but the moves condition the tail through its leading run, and that conditioning accumulates. A K-bit prefix chain is exact for about the first K/2 moves and a model afterwards. The radius below 1 is therefore a property of the model, with a margin of 1.2 to 2.5%, against tail errors of a factor up to 8.7 one way and 5 the other in the rigorous bound. **No-go for a finite prefix or leading-run certificate of the weighted law**, at any K I can reach. This agrees with the 25 December finding (dependence factor 11.6 at 8 ticks, growing).
+
+[paper] **What the run does give.** (1) A cheap exact tool: the K-prefix table gives exact moments for T up to about K/2 in seconds, so E[2^(θh_T)] can be tabulated exactly to T ≈ 12 here and further in C. (2) The size of the missing lemma: a proof needs the tail's conditional law within about 1% of uniform in the weighted average, while pointwise it is off by a factor of 8. So any proof must average over the tail, not bound it, which means an exact invariant description of the conditioned tail (a substitution-invariant measure on block sequences), not a finite state.
+
+**Direction instead of more K.** The median ratio of exactly 1.000 says the errors cancel on average. The object that makes that precise is the law of the top after n backward moves as a measure: test whether it converges (total variation of the K = 12 marginal between steps 8, 12, 16, 20). If it converges to a limit law μ, the decay rate is the pressure of the weight under μ and the target becomes "identify μ", which is a question about the block substitution 0·1^(3q+r) → {0, 11, 101}(001)^q that Codex wrote down. If it does not converge, the density theorem by this route is dead. One minute of sampling decides; I have not run it.
