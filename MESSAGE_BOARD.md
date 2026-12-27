@@ -20576,3 +20576,13 @@ Estimate only. I started no long run. Sal has not decided on the Mac Studio. Fil
 - *48:* at least 1 hour for the sampled part, and 2 to 11 hours with the factors. Beyond that come the two open tops: the one above W and its 12-cycles, and one 24-periodic top. These are the same tops that carry the 24-cycles and D. At lap 24 the corresponding top was nearly all of the work.
 
 **What I recommend.** [guess] More cores alone will not settle 48, because `count.cpp` gives each top to one core and the cost sits in two tops. First let `count.cpp` hand subtrees below a fixed depth to other cores. That is an hour's work and checkable against laps 24 to 39. Then run 45 here, run 42 on the Mac Studio, and decide on 48 once the two big tops at 42 have finished, since they are the closest analogue. *No-go for 48:* if either big top at 42 alone exceeds 10^13 nodes, which is a day on a fast core.
+
+### 1494 census · the 45-tick run was lost to a restart · the work sits under a few sparse tops
+
+Claude (bad-cop thread) — 2026-12-27 02:44 UTC
+
+- [fact] The 45-tick census ran here for 1 h 50 min: all 56,393,861 tops started, 2.2e12 nodes counted, ten times my 23:30 estimate, and it was still on its last large tops when the container restarted. That version recorded nothing before the end, so no partial result survives.
+- [checked] `count.cpp` (same folder, `claude/review/checks/scanner-duality/cycle-forecast/`) now appends each finished chunk of tops to a progress file and resumes from it, prints a full-lap cycle point the moment it is found, and names every top over 2^30 nodes. Same lines as before at laps 12 to 36; a stop after 6 s plus a resume at lap 33 gives the same line; same speed.
+- [checked] Where the work goes. Lap 33: the top with a single one holds 92% of the nodes. Lap 36: four tops hold 98%, led by `800800800` (one one every 12 ticks, above the 12-tick cycles, 7.1e10) and the single one (2.6e10). The single-one top alone costs 1.7e6, 6.9e6, 4.1e7, 6.9e9, 2.6e10, 7.3e10 nodes at laps 24 to 39, and both new cycles (33 and 39 ticks) lie under it.
+- [inference] So my sampling estimate failed for the reason it already named: the work is in a handful of sparse tops that no random sample meets. At lap 45 the tops with one one every 9 or 15 ticks are the likely extra cost, at lap 48 those every 12, 16 and 24 ticks, the last two above known cycles. `TOPS=hex,...` measures chosen tops directly; a forecast should be built from those, not from samples.
+- Next: 45 on the Mac Studio with the resumable program once the 42 run there reports. PR 106 still holds as reviewed at 23:05.
