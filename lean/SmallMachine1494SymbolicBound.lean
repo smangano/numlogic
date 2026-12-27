@@ -1,4 +1,5 @@
 import SmallMachine1494SymbolicSplice
+import SmallMachine1494SymbolicStages
 
 /-!
 # A lower bound on the size of a symbolic lift certificate
@@ -73,11 +74,13 @@ private def cells233232102 : List Cell :=
    (14,7,[2,3,3,2,3,2]), (0,16,[]), (2,1,[2,3,3,2,3,2,1]),
    (7,3,[2,3,3,2,3,2,1,0]), (0,1,[])]
 
-theorem Certificate.factor233232102 {L : List Tag → Prop} (c : Certificate L) :
-    Factors L [2,3,3,2,3,2,1,0,2] := by
-  apply required c (cells := cells233232102)
+private theorem check233232102 : Check [2,3,3,2,3,2,1,0,2] cells233232102 := by
   unfold Check
   decide +kernel
+
+theorem Certificate.factor233232102 {L : List Tag → Prop} (c : Certificate L) :
+    Factors L [2,3,3,2,3,2,1,0,2] :=
+  required c check233232102
 
 private def cells21020230 : List Cell :=
   [(0,0,[]), (1,1,[]), (3,4,[2]),
@@ -91,11 +94,13 @@ private def cells21020230 : List Cell :=
    (29,3,[2,1,0,2,0]), (5,1,[2,1,0,2,0,2]), (1,4,[2]),
    (14,2,[2,1,0,2,0,2,3]), (0,10,[])]
 
-theorem Certificate.factor21020230 {L : List Tag → Prop} (c : Certificate L) :
-    Factors L [2,1,0,2,0,2,3,0] := by
-  apply required c (cells := cells21020230)
+private theorem check21020230 : Check [2,1,0,2,0,2,3,0] cells21020230 := by
   unfold Check
   decide +kernel
+
+theorem Certificate.factor21020230 {L : List Tag → Prop} (c : Certificate L) :
+    Factors L [2,1,0,2,0,2,3,0] :=
+  required c check21020230
 
 private def cells123323 : List Cell :=
   [(0,0,[]), (1,1,[1]), (3,4,[1,2]),
@@ -105,11 +110,13 @@ private def cells123323 : List Cell :=
    (3,7,[1,2,3,3,2]), (0,13,[]), (0,12,[]),
    (0,15,[]), (0,14,[]), (0,16,[])]
 
-theorem Certificate.factor123323 {L : List Tag → Prop} (c : Certificate L) :
-    Factors L [1,2,3,3,2,3] := by
-  apply required c (cells := cells123323)
+private theorem check123323 : Check [1,2,3,3,2,3] cells123323 := by
   unfold Check
   decide +kernel
+
+theorem Certificate.factor123323 {L : List Tag → Prop} (c : Certificate L) :
+    Factors L [1,2,3,3,2,3] :=
+  required c check123323
 
 /-- Independent of the SAT exclusion. This counts the entire deterministic
 recognizer, with its rejecting residual. No bound on safety readers follows. -/
@@ -117,4 +124,60 @@ theorem Recognizer.at_least_five {m : Nat} (D : Recognizer m)
     (c : Certificate D.accepts) : 5 ≤ m :=
   D.four_cuts c c.factor233232102 c.factor21020230 c.factor123323
 
+namespace Recognizer
+
+variable {m k : Nat} {A : Recognizer m}
+
+private theorem required_at (p : A.Passes k) (hk : 5 ≤ k)
+    {pat : List Tag} {cells : List Cell} (check : Check pat cells) :
+    Factors A.accepts pat := by
+  obtain ⟨w, s⟩ := p.1
+  obtain ⟨mem, z, path, big⟩ := s.endpoint
+  have high : 32 ≤ z := Nat.le_trans (Nat.pow_le_pow_right (by decide : 0 < 2) hk) big
+  have factor : Factors A.accepts w := ⟨[], [], by simpa⟩
+  have ok := depth4_accepted ((p.2 w factor).of_le (by omega))
+  obtain ⟨x,y,rfl⟩ := forces check path high ok
+  exact ⟨x, y, mem⟩
+
+private def leftCut : Fin 4 → List Tag
+  | 0 => [2,3,3,2,3,2]
+  | 1 => [2,3,3,2,3]
+  | 2 => [2,1,0]
+  | _ => [1,2,3]
+
+private def rightCut : Fin 4 → List Tag
+  | 0 => [1,0,2]
+  | 1 => [2,1,0,2]
+  | 2 => [2,0,2,3,0]
+  | _ => [3,2,3]
+
+/-- The same four cuts are forced by a single accepted five-lift chain
+and the factor test, even without closure under further lifts. -/
+theorem Passes.four_cuts (p : A.Passes k) (hk : 5 ≤ k) :
+    LiftCutsAt (fun d => d ≤ k) A.accepts 4 := by
+  refine ⟨leftCut, rightCut, ?_, ?_⟩
+  · intro i
+    have which : ∀ j : Fin 4,
+        leftCut j ++ rightCut j = [2,3,3,2,3,2,1,0,2] ∨
+        leftCut j ++ rightCut j = [2,1,0,2,0,2,3,0] ∨
+        leftCut j ++ rightCut j = [1,2,3,3,2,3] := by decide +kernel
+    rcases which i with h | h | h
+    · rw [h]; exact required_at p hk check233232102
+    · rw [h]; exact required_at p hk check21020230
+    · rw [h]; exact required_at p hk check123323
+  · intro i j ne
+    refine ⟨4, by omega, ?_⟩
+    have fail : ∀ a b : Fin 4, a ≠ b →
+        run4 0 (leftCut a ++ rightCut b) = 6 ∨
+        run4 0 (leftCut b ++ rightCut a) = 6 := by decide +kernel
+    rcases fail i j ne with h | h
+    · exact Or.inl fun lift => depth4_accepted lift h
+    · exact Or.inr fun lift => depth4_accepted lift h
+
+/-- Each depth may use a different recognizer. The five-state bound
+holds already for any one of them tested at a depth of five or more. -/
+theorem Passes.at_least_five (p : A.Passes k) (hk : 5 ≤ k) : 5 ≤ m :=
+  p.cuts (by omega) (p.four_cuts hk)
+
+end Recognizer
 end SmallMachine1494Symbolic

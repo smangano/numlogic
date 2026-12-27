@@ -16,13 +16,13 @@ open SmallMachineSlow SmallMachine1494Exchange
 
 /-- Structural recursion makes the base-six scan easy to evaluate.
 At the end of the padded input, retain both output bits of the flush. -/
-private def padded : Nat → State → Nat → Nat
+def padded : Nat → State → Nat → Nat
   | 0, q, _ => flush 1494 q
   | n+1, q, x =>
     if x = 0 then flush 1494 q
     else out 1494 q (low x) + 2 * padded n (next 1494 q (low x)) (x/2)
 
-private theorem padded_eq (n : Nat) (q : State) (x : Nat) (fits : x < 2^n) :
+theorem padded_eq (n : Nat) (q : State) (x : Nat) (fits : x < 2^n) :
     padded n q x = scan 1494 q x := by
   induction n generalizing q x with
   | zero =>
