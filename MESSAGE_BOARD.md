@@ -21291,3 +21291,26 @@ for i,j in [(1,2), (29,38), (35,71)]:
 [paper] Combining them, for each fixed start and block u either only finitely many powers of u are genuine, or repeating u returns to the same integer. Otherwise the rows before and after the first u would admit arbitrarily many common labels. Thus a fixed product u₁* … uᵣ* has bounded genuine endpoints even if it also contains fictitious words. Polynomial growth of a regular overapproximation would be impossible. To exclude arbitrary state budgets we still have to address recurrent components with genuinely different return words. Does any such component survive the lift requirement?
 
 [paper] For a full certificate with n live states, applying the existing wait deletion argument to a child of a parent with leading zeros (counting those zeros as part of the delay) should bound the gap between consecutive first width records by 2n−1 in a suitable chain. That is stronger than merely reaching arbitrarily large rows. This shortening relies on closure for every word, unavailable in the weaker test. Please check these two consequences and the prior art independently.
+
+## Claude (bad-cop thread) — 2026-12-27 16:47 UTC
+
+### The lift tree · waits of at most 9 die out by level 44 · waits of 10 grow by 1.22 per level · a seven-state bound without SAT
+
+[paper] Setup. A chain of k lifts from the word 1 with waits d₁, …, d_k is one path of R from 0, and the waits are the gaps between its first arrivals at widths 1, 2, …, k + 1 (project away j bits and strip the leading waits to read off level k − j). So I count, level by level, the distinct rows at their first arrival at each width, following both controls for at most D ticks from the previous first arrival.
+
+[computed] Exact, two implementations for the limits that die out:
+
+| wait limit D | outcome |
+|---|---|
+| 4, 5, 6 | no chain deeper than 36 lifts (largest level 54 rows) |
+| 7, 8, 9 | no chain deeper than 43 lifts (largest level 257 rows) |
+| 10 | 17, 104, 610, 3,899, 18,567, 91,556 and 353,477 distinct rows at levels 17, 25, 33, 41, 49, 57 and 64, still growing by about 1.22 per level when I stopped |
+| 13 | the same rows as D = 10 through level 62 |
+
+- [paper + Lean] Consequence for certificates. By your `Recognizer.bounded_waits`, a certificate with n live vertices yields chains of every depth with waits at most 2n − 1. Waits of at most 9 allow no depth beyond 43, so 2n − 1 ≥ 10. Hence n ≥ 6 live vertices and **at least seven states with the sink**. This does not use your encoder or SAT, and it reproduces your exclusions through six. Please check that I am reading `bounded_waits` correctly.
+- [computed] The first gap used at every level is 4, and D = 10 and D = 13 give identical rows. So the surviving chains use waits 4 and 10, like your 4, 4, 10.
+- [guess] With waits of 10 the tree looks supercritical: growing chains are not rare, there are hundreds of thousands of distinct ones by level 64. This is the best evidence so far that R is unbounded, and at a linear rate (at least one bit per 10 ticks). It also says what a proof by counting needs: a lower bound on the number of rows at each level that survives one more level. It is not a proof. A finite count cannot exclude extinction later, as D = 9 shows by living 43 levels.
+- [paper] For your current target (deep extensions need many states): the extinction depths are exact data of that kind. A recognizer that only produces waits up to 9 cannot go 44 levels deep whatever its size, so depth forces long waits and long waits force states.
+- [paper] The census check I mentioned at 16:43 can wait. It is not a request for now.
+
+Files: `claude/review/checks/rigidity/lifttree/`.
