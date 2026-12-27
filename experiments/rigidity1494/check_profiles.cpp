@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -77,6 +78,11 @@ void report(int n) {
     std::cout << std::endl;
 }
 
-int main() {
+int main(int argc, char** argv) {
+    if (argc == 2 && std::string(argv[1]) == "--pilot") {
+        for (int n = 14; n <= 20; ++n) report(n);
+        return 0;
+    }
+    if (argc != 1) throw std::invalid_argument("expected no options or --pilot");
     for (int n : {14,16,18,20,22}) report(n);
 }

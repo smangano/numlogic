@@ -64,3 +64,42 @@ python3 -B experiments/rigidity1494/partitions.py 5 uniform 3 --adjacent
 ~~~
 
 At widths 1–6 the saved standalone tables came from checking the direct conflict coloring. At 7–14 they came from SAT. [widening.py](widening.py) compares linked summaries. It lifts incompatibility backward using the two common choices of the next higher bit, searches for a clique with a greedy coloring bound, and verifies each reported pair against the direct graph at an explicit larger or equal width. For upper bounds it refines the present label by both child labels and checks closure and deterministic update at every width. No claim of optimal proof memory follows from a lifted clique alone.
+
+## Measuring every cut, widths 14 through 20
+
+[Results and limits](../../notes/1494-all-cuts.md) · [Recorded runs](../../results/rigidity1494/coarsened/trials.csv) · [All cuts](../../results/rigidity1494/coarsened/cuts.csv)
+
+The fast check needs only Python 3.10 or later. It covers both sets of saved graphs and replays a height witness for each width. The last command verifies the 18-bit certificate again for 17-bit starts, after removing two always-zero bits.
+
+~~~sh
+D=results/rigidity1494/coarsened
+python3 -B experiments/rigidity1494/verify_coarsening.py --self-test --pilot "$D"/*.json
+python3 -B experiments/rigidity1494/verify_coarsening.py --pilot --reuse-at 17 "$D"/n18.json
+~~~
+
+[verify_coarsening.py](verify_coarsening.py) decodes the raw base-six table in [SmallMachineSlow.lean](../../lean/SmallMachineSlow.lean). There is no dependency on the generator. Each file lists pairs of child IDs in increasing order of bit position, starting at node 0 in layer 0. After $c=2N+1$ bits, terminals 0 and 1 mean reject and accept. IDs are local to each layer. Distinct child pairs and reachability of each listed node are checked, so the reported widths count distinct residuals. The empty residual counts whenever it occurs.
+
+* Counting paths with all high inputs fixed to zero checks that all $2^N$ starts are present. Repeating this count with different numbers of free bits finds the maximum admitted height.
+* The verifier reads every possible input symbolically. Its state is the input node, the scanner state and the node reached on the output. The output reader is one bit behind because the tick drops the first emission. All prefixes at the same position with the same triple have identical remaining tests. At the end it runs the zero tail, checks that no extra one crosses the ceiling and checks acceptance of the completed output. The self-test compares all 256 languages of three-bit words against literal ticks, including overflows.
+* The optional column comparison checks equality of partitions by testing a bijection between reachable scanner columns and decision nodes at successive cuts. A matching number of states by itself would be insufficient.
+
+### Reproduce the search
+
+Run from the repository root with a C++17 compiler. The driver builds in a temporary directory, checks every completed trial and writes the winning certificates and CSVs after the sweep. Use `--output` to leave the recorded files intact.
+
+~~~sh
+python3 -B experiments/rigidity1494/run_coarsening.py --seconds 1800 --output /tmp/1494-replay
+c++ -std=c++17 -O3 experiments/rigidity1494/coarsen.cpp -o /tmp/coarsen1494
+/tmp/coarsen1494 20 project single 442 /tmp/width20.json
+/tmp/coarsen1494 20 subset /tmp/width20-subset.json
+python3 -B experiments/rigidity1494/verify_coarsening.py --pilot /tmp/width20*.json
+~~~
+
+[check_profiles.cpp](check_profiles.cpp) with `--pilot` enumerates the exact orbits for each width. The generator independently closes the set of starts by iterating symbolic images. The driver requires agreement on cardinality and every cut before recording results. It aborts on timeout, overflow in a proposed forward closure, failed verification or resource error. The graph manager has a five-million-node allocation guard and discards scratch graphs between rounds. No skipped candidate counts as evidence of impossibility.
+
+The main sweep uses two initial sets, two policies and three seeds (42, 442, 8442). The two widths within two states of saving another bit were retried with both starts, the `both` policy and seeds 0–15. These follow-ups are marked separately. Each trial stops at the first round without improvement or after 16 rounds. The primary score is the maximum layer width, with the sum of squared widths breaking ties. The first exact tie wins. Trial seeds determine ordering only.
+
+* `exact` starts at the reachable set. `project` also considers merging **all** profiles at one cut, then deleting rows whose successors leave the envelope until closed. We try cuts 1 through $\lfloor N/2\rfloor+2$, including the widest original layer at every tested width, and keep the best start.
+* `single` considers one-sided additions and deletions. `both` also allows them simultaneously with repair by forward closure or backward deletion. In the CSV, step names are `add`, `remove`, `close` or `trim` and the digit denotes the ordering rule. Modes 0, 1 and 2 process requests in shuffled order, largest required set first or least slack first. They prefer the compatible set with smallest symmetric difference from the requirement. Modes 3, 4 and 5 use the same orders and take the first compatible set. We prefer a compatible group already indexed by that requirement. At the first bit we only share identical requirements. The order is shuffled before stable sorting with a fixed Mersenne Twister seed for each mode and round.
+* `subset` is a separate control. It considers the widest layers first and redirects profiles to existing supersets only when every incoming prefix permits the change. This cannot increase any layer. Its certificates have filenames starting with `subset-`.
+* In `cuts.csv`, `projected` is the separate best projection, even when the winning search started from the exact set. The `final` column reports each width's own search. Transfer from a larger width is checked separately. The plot can be regenerated from that CSV with `python3 experiments/rigidity1494/plot_coarsening.py` and Matplotlib.

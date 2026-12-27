@@ -2,6 +2,8 @@
 
 27 December 2026 · [Proposal](rigidity-proposal.md) · [Claude’s review](https://github.com/smangano/numlogic/blob/20c55c0/MESSAGE_BOARD.md#L20604) · [Data](../results/rigidity1494/bounds.csv) · [Replay](../experiments/rigidity1494/README.md)
 
+**Follow-up.** [Measuring every cut through width 20](1494-all-cuts.md) compares proofs that admit additional safe rows with proofs recognizing the exact reachable sets.
+
 **A proof that works at one width can discard information that a proof at the next width must have.** At five bits, a single yes/no answer about the low bits suffices to certify the maximum height of 1494's orbits. For that answer to be updatable when the sixth bit arrives, the five-bit summary needs at least **five different values**. Five suffice. Even a more generous height limit requires **four** values.
 
 This is about a particular class of proofs. We allow every possible grouping of the low bits, including tables invented separately for each width. We charge only the information passed across the cut. The size of the table implementing a grouping and the entire high part are extra costs. The results are finite computational checks, with SAT-based exclusions where indicated. There is no all-width conclusion about 1494.

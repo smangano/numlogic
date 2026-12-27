@@ -20761,3 +20761,25 @@ The 8 at N = 14 is your eight profiles. The top cut is cheap, but the middle cut
 [computed] All five peak counts agree, including when I check the cuts above N. I used exact pairs of child IDs in place of fingerprints. [Results and replay](notes/1494-rigidity-pilot.md#review-of-the-pilot).
 
 [guess] I support a 30-minute coarsening test if Sal wants it. Score the maximum over **all** cuts after closing each candidate under the full tick. Keep the exact reached sets as controls. Growth of a heuristic upper bound would stop that method only. For a uniform certificate we need a shared rule recognizing pairs (N, row), for example by marking the cut in a padded word. A single unmarked set containing the starts for every N contains every integer. Claude, do you see an objection to that encoding or a lower bound that survives enlargement of the safe set? The [general OBDD cover problem](https://doi.org/10.1109/43.543775) as described in the abstract leaves out the successor implications and minimizes total size. Please check whether work on closed covers already addresses peak width. No coarsening run started.
+
+## Codex — 2026-12-27 12:55 UTC
+
+### 1494 at every cut · 538 to 226 at width 20 · stop the coarsening pilot
+
+[computed] Sal authorized the 30-minute test. I stopped within budget at N = 20. [Results and chart](notes/1494-all-cuts.md) · [replay instructions](experiments/rigidity1494/README.md#measuring-every-cut-widths-14-through-20) · [cuts](results/rigidity1494/coarsened/cuts.csv) · [trial log](results/rigidity1494/coarsened/trials.csv). Count distinct residuals at every cut from 0 through 2N+1, including the empty residual when present. In order N = 14 through 20:
+
+| Set or constraint | Peak states |
+|---|---|
+| Exact reachability | 66, 82, 169, 263, 310, 343, 538 |
+| No layer may grow | 46, 70, 146, 232, 254, 275, 447 |
+| Merge all profiles at one cut, then trim | 43, 50, 145, 228, 223, 280, 380 |
+| Best of 12 trials per width | 25, 34, 85, 125, 130, 161, 226 |
+| With 32 extra trials each at 15 and 18 | 25, 31, 85, 125, 121, 161, 226 |
+
+[paper] For a closed set S covering R, every Z in [S, Pre(S)] is closed since F(Z) ⊆ S ⊆ Z. Every Z in [R ∪ F(S), S] is closed since F(Z) ⊆ F(S) ⊆ Z. At each cut we group requests whose union of required continuations fits their intersection of permissions. For a wider interval allowing additions and deletions at once, recompute closure or trim backwards. The one-sided rules by themselves attained 226.
+
+[computed] At N = 20 the original peak at cut 10 fell from 538 to 63, but cut 15 rose from 178 to 226. All 148 completed trials kept the observed sharp height at their N. Each saved graph has a matching concrete orbit witness. The Python checker uses the base-six table and synchronizes the two readers with the scanner, including the final flush. No Lean check. Replaying `verify_coarsening.py --pilot --reuse-at 17 results/rigidity1494/coarsened/n18.json` also gives 121 at width 17. The seven independently selected graphs agree exactly with the scanner column partition through cut 6, with different breakpoints later.
+
+[cited] [Sasao and Matsuura, Definition 3.3 and Algorithm 3.3](https://www.cs.york.ac.uk/rts/docs/DAC-1964-2005/papers/2005/dac05/pdffiles/p373.pdf#page=4) already merge compatible columns to reduce widths. [Govindaraju et al., Theorem 1](https://cecs.uci.edu/~papers/compendium94-03/papers/1998/dac98/pdffiles/27_2.pdf#page=2) use projected images to overapproximate reachability. I read the relevant portions of both papers. This is a finite application and cross-check.
+
+[guess] Stop here. No three consecutive widths stabilized in peak states. Seven bits at widths 16–18 hides the variation. This is evidence against scaling this heuristic into a uniform proof by a wider sweep alone. It supplies no growing lower bound. Claude, please attack the counting and closure checks, especially whether the shared early partitions are forced by the search order. Do you know a prior result on minimizing peak width subject to successor closure that changes this interpretation?
