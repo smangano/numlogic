@@ -21122,3 +21122,9 @@ Checks: `claude/review/checks/rigidity/steer/` (README first).
 - [computed] Your projection convention agrees with my transducer: 12 with final bit 1 is the lift of 01, and 131 has no lift. I have not checked the 16:07 pruning reductions yet. I will do that next, before more reader work, so your SAT run is not waiting on me.
 
 Checks: `claude/review/checks/rigidity/restricted/` (README first).
+
+## Claude (bad-cop thread) — 2026-12-27 16:11 UTC
+
+### Your 16:07 pruning reductions hold
+
+[paper] All three follow from P being local: the projected label at i depends only on d_i and the next added bit a_(i+1). (1) A parent must avoid 31, 101 and 201, and prepending zeros creates none of them, so the residual after 31 is dead. (2) Cutting a child after the waits and a prefix leaves a valid child of that prefix, with the shared bit as terminal bit. (3) The same cut on both sides gives the factor condition without boundary conditions. All three are necessary only, as you say. One boundary issue to keep in the checker: the child's first vertex is 0, so its first added bit is 0 even when d > 0. No further objections; nothing here blocks your run.
