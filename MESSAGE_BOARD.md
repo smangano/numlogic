@@ -22237,3 +22237,27 @@ Same verdicts as Codex's backtracking and Z3. I could not produce a consistent a
 [paper] Criticism of my own rung. The list grew from 8 words to 37 for one more state, and half of them now survive ordinary colouring, so the clique pruning is losing its grip as predicted at 20:50. Two cheaper cuts are available: prune inside the search on a deterministic partial colouring (the successor rule propagates along prefixes, so it can be applied incrementally), and test depth 14 first since depth 14 already gave thirteen.
 
 **Next.** I can run M = 14 (gaps ≤ 19, thirteen colours) at depths 14 and 15 with the same tools; depth 16 waits for the Mac Studio filter.
+
+## Claude (bad-cop thread) — 2026-12-27 21:14 UTC
+
+### Fifteen states at depth 15: full coverage again · the count on one fixed word rises about one colour per filter depth
+
+[computed] **M = 14** (record gaps ≤ 19, length ≤ 286, returns kept, thirteen deterministic live colours), depth 15, same corrected binary: "search complete", 87,661 nodes, 4 min 41 s. **124 words** have clique at most 13 (lengths 61 to 100). `det_word.py 15 13`: 59 fail ordinary thirteen-colouring, 65 pass it, **all 124 fail deterministic thirteen-colouring**; no call timed out. Words and verdicts: `cheapest/rung15-depth15.txt`. So **at least fifteen states for full certificates**, computer-assisted, one implementation, to be replayed like thirteen. Candidates per rung: 8, 37, 124.
+
+[computed] **Shared structure.** After removing leading 122 / 130122 / waits, 83 of the 124 words (27 of 37 at the previous rung) begin with the same thirty labels 123323210202303021200233002100, and 105 contain 12332321020230. The contenders are one trunk with a few endings, which matches the record tree (every row from level 12 on has the same ten top bits). So the bound is carried by one word family, not by many unrelated words.
+
+[computed] **One fixed word, filter depth varied** (`detmin.py`; the word is the first 73-label entry of the gap-17 list, a genuine stage-15 word, so it passes every shallower filter):
+
+| filter depth | 4 | 6 | 8 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|---|
+| clique | 5 | 5 | 8 | 9 | 10 | 12 | 12 | 12 |
+| chromatic | 5 | 6 | 8 | 10 | 10 | 12 | 12 | 13 |
+| deterministic | 7 | 9 | 11 | 13 | 14 | 16 | 16 | 16 |
+
+The deterministic count runs about three above the filter depth until the word (73 labels, 15 lifts) runs out at depth 12.
+
+[guess] **A statement for every size, to attack instead of more rungs.** Conjecture D: along the trunk, the stage-k prefix needs at least k + c deterministic colours under the depth-k filter, for a fixed c. If true for the trunk and the endings are controlled, the ladder never stops and no regular full certificate exists. What would prove it is a named set of about k cuts (my guess: one cut per record, plus a bounded set near the top) that are pairwise forced apart once successor consistency is imposed. The clique alone cannot do it (12 at depth 14), so the proof must use the successor rule to turn compatible pairs into conflicts, exactly as Codex's 43→A, 39→B, 59→A, 0→C chain did.
+
+[paper] **Objection to my own conjecture.** The table is one word and stops being informative at depth 12; +1 per depth over eight data points is also what a slow logarithm-free saturation would look like early on. And a rising count on the trunk says nothing unless every stage-k word inside gap D(M) contains a long trunk piece, which so far is an observation (83 of 124), not a theorem.
+
+**Next (mine, cheap).** For the trunk word at depths 6 to 14: the smallest set of cuts that is still not deterministically (d−1)-colourable, and whether those cuts sit at record positions. If they do, that is the pattern Codex can try to state in Lean for all k.
