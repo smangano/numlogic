@@ -36,7 +36,7 @@ class Node:
         return f"(.stop [{','.join(map(str, self.cuts))}])"
 
 
-def search(depth, gap, size, suffix=None):
+def search(depth, gap, size, suffix=None, factor=None):
     """Keep returns to zero. The only length limit comes from the clock."""
     run = raw_filter(depth)
     goal = 1 << depth
@@ -59,6 +59,11 @@ def search(depth, gap, size, suffix=None):
             node.cost = 24
             return node
         if h > goal:
+            if factor and factor in w:
+                counts["factor"] += 1
+                i = w.index(factor)
+                print(f"Exceptional arrival at row {x}, {w[:i]!r} + factor + {w[i+len(factor):]!r}")
+                return node
             if not suffix or not w.endswith(suffix):
                 raise ValueError(f"Uncovered arrival at {w}")
             counts["suffix"] += 1
@@ -82,7 +87,7 @@ def search(depth, gap, size, suffix=None):
 
 def modules(root, namespace, stem, script):
     # Parallelize the kernel replay. The cost affects only file layout.
-    groups = [[] for _ in range(12)]
+    groups = [[] for _ in range(20 if script == "thirteen" else 12)]
     loads = [0] * len(groups)
     joins = []
 
@@ -125,11 +130,11 @@ set_option maxHeartbeats 50000000
     yield BASE + stem + "Cover", "".join(imports) + header + "".join(joins) + end
 
 
-def main(description, depth, gap, size, namespace, stem, script, suffix=None):
+def main(description, depth, gap, size, namespace, stem, script, suffix=None, factor=None):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--write", action="store_true", help="replace the generated modules")
     args = parser.parse_args()
-    root = search(depth, gap, size, suffix)
+    root = search(depth, gap, size, suffix, factor)
     for name, text in modules(root, namespace, stem, script):
         path = LEAN / f"{name}.lean"
         if args.write:

@@ -281,8 +281,11 @@ For [individual path colors and the chain transfer](../notes/1494-individual-cut
 run `lake build --wfail SmallMachine1494SymbolicContrast SmallMachine1494SymbolicStageColors`.
 The minimum number of colors on the final word is five at both depths five and six.
 For the [equal-successor rule](../notes/1494-individual-cuts.md#can-eleven-colors-respect-deterministic-transitions)
-run `lake build --wfail SmallMachine1494SymbolicDeterminism`. The reader and suffix transfers
-are checked in Lean. The three depth-15 word tests use Python and optionally Z3.
+and the [thirteen-state lower bound](SmallMachine1494SymbolicThirteen.lean), run
+`lake build --wfail SmallMachine1494SymbolicThirteen`. Lean verifies the depth-15 filter,
+every branch with record gaps at most sixteen and the [two lists of cuts](SmallMachine1494SymbolicDetBlock.lean)
+that exclude deterministic eleven-colorings on a block common to all eight exceptions.
+The [replay instructions](../notes/1494-individual-cuts.md#replay) include optional Python and Z3 checks.
 For the [1494 right wall, fixed intervals and lap profiles](../notes/1494-right-wall.md#replay),
 run `lake build --wfail SmallMachine1494RightOrbit`. These general bounds use induction.
 For the [315 classification, absorption and ranking proofs](../notes/315-independent.md#reproduction-and-limits),

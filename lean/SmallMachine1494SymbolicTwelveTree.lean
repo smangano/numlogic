@@ -18,7 +18,8 @@ abbrev Tree := RecordTree.Tree
 def reject (w : List Tag) (cuts : List Nat) : Bool :=
   Crossing.reject step14 18 10 w cuts || core.isSuffixOf w
 
-abbrev test : Test := ⟨14, 14, 10, reject⟩
+abbrev test : Test :=
+  ⟨14, 14, fun w => WordColorable w 14 10, fun h sub => h.segment sub (Nat.le_refl _), reject⟩
 abbrev Safe := RecordTree.Safe test
 abbrev FilterOK := (∀ {w : List Tag}, LiftDepth 14 w → w.foldl step14 0 ≠ 18) ∧
   ¬ WordColorable core 14 10

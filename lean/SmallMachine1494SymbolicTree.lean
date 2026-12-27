@@ -14,17 +14,18 @@ In particular, returning to row zero does not end a branch.
 namespace SmallMachine1494Symbolic.RecordTree
 open SmallMachineSlow SmallMachine1494Free SmallMachine1494Lift
 
-/-- The two replays use different deadlines, depths and leaf tests.
-Only a successful leaf check needs to imply impossibility. -/
+/-- Each replay fixes a deadline, depth and hereditary coloring condition.
+A leaf may reject a prefix only if that condition or liftability fails. -/
 structure Test where
   gap : Nat
   depth : Nat
-  colors : Nat
+  paint : List Tag → Prop
+  segment : ∀ {w a}, paint w → a <:+: w → paint a
   reject : List Tag → List Nat → Bool
 
 def Valid (t : Test) : Prop :=
   ∀ {w cuts}, t.reject w cuts = true → LiftDepth t.depth w →
-    WordColorable w t.depth t.colors → False
+    t.paint w → False
 
 structure Node where
   rev : List Tag
@@ -42,7 +43,7 @@ def child (s : Node) (b : Bit) : Node :=
 
 def Safe (s : Node) : Prop :=
   ∀ u, Walk p.gap (2^p.depth) s.x s.h s.f u → LiftDepth p.depth (s.rev.reverse ++ u) →
-    WordColorable (s.rev.reverse ++ u) p.depth p.colors → False
+    p.paint (s.rev.reverse ++ u) → False
 
 theorem fork_safe (s : Node) (below : s.h ≤ 2^p.depth)
     (left : Safe p (child p s 0)) (right : Safe p (child p s 1)) : Safe p s := by
@@ -89,7 +90,7 @@ theorem sound (check : Valid p) (s : Node) (tree : Tree)
       | nil => exact Nat.not_lt_of_ge below walk
       | cons t ts => exact (Nat.ne_of_gt walk.2.2.1) expired
     · have sub : s.rev.reverse <:+: s.rev.reverse ++ u := ⟨[],u,rfl⟩
-      exact check bad (valid.segment sub) (paint.segment sub (Nat.le_refl _))
+      exact check bad (valid.segment sub) (p.segment paint sub)
 
 end SmallMachine1494Symbolic.RecordTree
 
@@ -97,7 +98,8 @@ namespace SmallMachine1494Symbolic.Eleven
 open SmallMachine1494Lift RecordTree
 
 abbrev Tree := RecordTree.Tree
-abbrev test : Test := ⟨13, 12, 9, reject⟩
+abbrev test : Test :=
+  ⟨13, 12, fun w => WordColorable w 12 9, fun h sub => h.segment sub (Nat.le_refl _), reject⟩
 abbrev Safe := RecordTree.Safe test
 abbrev FilterOK := ∀ {w : List Tag}, LiftDepth 12 w → w.foldl step12 0 ≠ 15
 
