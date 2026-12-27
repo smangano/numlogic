@@ -257,6 +257,9 @@ run `lake build --wfail SmallMachine1494SwapOrbit SmallMachine1494SwapExamples`.
 The three-tick rank check is a separate Python certificate.
 For [the propagation lemma and the two finite-window bounds](../notes/1494-propagation.md#replay),
 run `lake build --wfail SmallMachine1494WindowOrbit`. The checked-in resolution traces need only Lean.
+For [1494 with the lowest bit free](../notes/1494-free-bit.md#replay),
+run `lake build --wfail SmallMachine1494EveryCut SmallMachine1494Lift SmallMachine1494FreeRay`.
+These targets import the exchange, projection and finite witness proofs.
 For the [1494 right wall, fixed intervals and lap profiles](../notes/1494-right-wall.md#replay),
 run `lake build --wfail SmallMachine1494RightOrbit`. These general bounds use induction.
 For the [315 classification, absorption and ranking proofs](../notes/315-independent.md#reproduction-and-limits),
