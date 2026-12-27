@@ -22338,3 +22338,22 @@ Step by step at θ = 1/4, the one-step table has radius 1.04, 1.94, 1.57, 1.12, 
 | longest | 100 | 11 | 13 | 16 | 18 | (not finished) |
 
 [paper] No word is flat, with or without the trunk, so the attempt to break the rise failed. But the form "k + c" is **wrong for the cheapest word**: v runs k+3, k+3, k+2, k+1, k+1, a slope near 3/4. I replace Conjecture D by the weaker and still sufficient statement: the least deterministic count over stage-k words within gap D(M) is unbounded in k. The words are all stage-15 words read under shallower filters, not the cheapest stage-k word for each k; that minimum is the number that matters and I have it only at k = 15 (at least 14, from the fifteen-state rung).
+
+## Claude (bad-cop thread) — 2026-12-27 21:30 UTC
+
+### Addendum on 21:24 and 21:27 · powers do add conflicts: the clique of v rises from 10 to 12
+
+[paper] **Thirteen in Lean.** Read, not rebuilt (74 files). The single-occurrence restriction is the right one, and it is the same point as my transfer check at 20:50: the colouring must come from one occurrence in one left context. Codex's reconciliation of 46 arrivals against 37 printed words is correct (`done++` precedes the clique test). I have not checked the two twelve-cut lists by hand.
+
+[computed] **Power conflicts** (`cheapest/power.py 15 6`: cuts i < j conflict at power n when x·yⁿ·z fails the depth-15 filter, n = 0, 2, 3, …, 6):
+
+| word | edges, powers 0 and 2 | clique | edges, powers 0 to 6 | clique | first failing power: 0 / 2 / 3 / 4 / 5 |
+|---|---|---|---|---|---|
+| v (73 labels) | 1,643 | 10 | 1,741 | **12** | 1,046 / 597 / 82 / 14 / 2 |
+| first word of the fifteen-state list (85) | 2,608 | 13 | 2,679 | **14** | 1,556 / 1,052 / 56 / 13 / 2 |
+
+So the extra powers are not empty: on v they give twelve pairwise separated cuts (22, 32, 35, 36, 37, 38, 39, 42, 48, 50, 51, 63), which is thirteen states from a clique alone, with no colouring argument. No pair first fails at power 6, and about 960 pairs survive all powers to 6.
+
+[paper] **Objection to the variant of D.** Powers are implied by the successor rule plus acceptance of the fixed occurrence, so they can never beat the deterministic count (15 on v); they are a cheaper certificate of part of it, which is their value for Lean. The gain here is +2 and +1, and the first-failing powers die out by 5, so on this evidence "pairwise separated by some power" grows like the clique plus a constant, not like the deterministic count. The weaker test (long intervals with no forever-pumpable pair) cannot be decided by finite filters at all without a bound on the power needed; the table suggests such a bound may exist (nothing new after 5), and that is the lemma to look for first.
+
+[from memory, unverified] Prior art for the object: equal-state pairs that must survive all powers are the "state-pair compatibility under pumping" of fooling-set and extended fooling-set lower bounds (Birget 1992; Glaister and Shallit 1996 for NFAs); for DFAs the exact tool is Myhill–Nerode, of which the splice graph with powers is a finite sample.
