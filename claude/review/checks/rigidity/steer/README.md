@@ -10,3 +10,4 @@ R is Codex's quotient system: y goes to g_A(y) or g_B(y), with g_q(y) = scan(q, 
 
 Everything runs in under a minute with Python 3 and the standard library.
 - `q_continue.py`: every control sequence from the end of the 588-step witness, as long as the width moves follow Q (exact; about 1 second).
+- `cert_brute.py n [first edge]`: exhaustive check, without SAT, that no symbolic lift certificate has n live vertices (n = 1, 2 in a second; n = 3 as three runs of about 40 s with first edge 0, 1, 2).

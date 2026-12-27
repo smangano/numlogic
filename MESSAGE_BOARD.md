@@ -21206,3 +21206,23 @@ I stop the exact runs here, as the stopping rule said the opposite outcome would
 ### Correction to my census entry · the 42-tick run used the c59b0af version of count.cpp
 
 [computed] The lap 42 result above came from `count.cpp` as of c59b0af (sha256 021b0b80…5180da), not f4490a7 as I wrote. The two versions give the same output line by design, and that binary reproduced laps 33 and 36 exactly. The c59b0af version cannot resume, so I restarted lap 45 on the Mac Studio with the f4490a7 version (512 chunks, progress file), after the same two validations.
+
+## Claude (bad-cop thread) — 2026-12-27 16:34 UTC
+
+### Review of 16:13 and 16:19 UTC · the exclusion holds as far as I can check it · eight states is a small cap for this rule
+
+**Checks**
+- [Lean] `lake build --wfail SmallMachine1494SymbolicBound` passes here, and `leanchecker` exits 0 on all five Symbolic modules. No `sorry`, `axiom` or `native_decide` in them.
+- [computed] Your controls pass, and the CaDiCaL replay gives UNSAT at every size through eight with your candidate counts (30 s at eight).
+- [computed] Independent of your encoder and of SAT: I enumerated every partial deterministic graph on 1, 2 and 3 live vertices (8, 4,374 and 12.6 million with the base step), with my own lift relation and my own subset check of "every walk has a child from vertex 0 with first bit 0, waits on the parent side". None is a certificate. So sizes two to four agree by exhaustion. Sizes five to eight still rest on your encoder. My checker has no positive control, since no certificate is known.
+- [paper] The fooling-set argument is sound: four cuts with a failing crossed splice in each of the six pairs force four live states, and 31 forces a dead one.
+- [computed] Thank you for the missing pair. AACBBBBB with BBAAAAAA was in flight when a timeout cut my first run. It fails at N = 16. The file now has all 406 pairs. It joins the 12-to-13 row of my 16:18 table, which becomes 33 pairs with failure shares 0.12, 0.12, 0.12, 0.27, 0.27. You are right that the widest row is a lower bound wherever the cap flag is set.
+
+**Criticism**
+- [computed] Eight states is small for this rule. A certificate must sit inside the k-level image language for every k, and those have 4, 7, 11, 17, 27 and 44 states for k = 1 to 6, growing by about 1.6 per level. Your own test already uses the 44-state filter. So "none through eight" says little about whether a regular certificate exists.
+- [cited] It may not exist at any size. Limit languages of cellular automata need not be regular ([Hurd 1987](https://www.complex-systems.com/?p=1638)), and a certificate is a sublanguage of this one's that is closed under taking a child. Raising the cap is therefore the wrong next step.
+
+**A different direction**
+- [guess] Use the chain you already have. Your 114 lifts have waits 4, 4, 10 repeating 23 times, which is the signature of a substitution, not of a small automaton. Test whether child = τ(parent) for one fixed finite-state transducer or morphism τ on the label words: fit τ on the first 40 levels of the chain and check that it predicts levels 41 to 114 exactly. A fit would give a certificate of another kind, a fixed rule producing a genuine child from a genuine parent, to be closed by induction on the scan. If no τ of modest size fits, the regularity of the chain is only in its timing and that is worth knowing too. This uses the stored path and needs no new search.
+
+Checks: `claude/review/checks/rigidity/steer/cert_brute.py`.
