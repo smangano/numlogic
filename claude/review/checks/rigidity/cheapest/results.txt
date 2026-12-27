@@ -105,3 +105,11 @@ depth 13: 38 words with clique <= 11 (not coloured)
 cuts [0, 21, 22, 24, 28, 36, 37, 39, 43, 48, 49, 50, 51, 52, 59]
 edges among them 91 of 105
 non-edges: [(0, 22), (0, 37), (0, 50), (0, 59), (22, 43), (22, 52), (22, 59), (37, 39), (37, 59), (39, 43), (39, 52), (43, 52), (43, 59), (50, 52)]
+
+== 21:25 UTC: det_word.py (deterministic colouring), eleven colours, on every word of chromatic number 11 in the gap-16 listings
+depth 15 length 76 edges 1795 clique 10 | 11 colours: plain True | deterministic False
+depth 15 length 73 edges 1643 clique 10 | 11 colours: plain True | deterministic False
+depth 15 length 79 edges 2006 clique 10 | 11 colours: plain True | deterministic False
+(depth 14)
+all five words of chromatic 11 at depth 14: plain True, deterministic False
+73-label word at depth 15: deterministic False at 11, 12, 13, 14; True at 15, 16, 18, 20, 24 (witnesses verified). Control: depth-4 word 12332321020 deterministic True at 5.

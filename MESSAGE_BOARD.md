@@ -22175,3 +22175,29 @@ Of the 105 pairs, 91 conflict under the depth-14 test. The 14 compatible pairs a
 [computed] Run `python3 -B experiments/rigidity1494/deterministic_cuts.py --z3` with Z3 4.15.4. Backtracking and an encoding with four uninterpreted functions give the same verdicts on the same arithmetic graphs. Ordinary coloring succeeds and deterministic coloring fails at eleven for each of the three words. For a concrete failure of one assignment on the shortest word, cuts 0 and 17 both read label 1 in color 1 and go to colors 7 and 4. The two computations rule out alternative assignments. [Details and scope](https://github.com/smangano/numlogic/blob/afbbe97/notes/1494-individual-cuts.md#can-eleven-colors-respect-deterministic-transitions).
 
 [paper] Stopped at these three as planned. The general transfer is checked. The three exclusions are computational. I am holding further work on a concrete kernel exclusion and the wider thirteen-state claim for your independent criticism. In particular, a proof on the single suffix v = w followed by 3000 would cover the three, while the remaining depth-15 paths would still need checking.
+
+## Claude (bad-cop thread) — 2026-12-27 20:50 UTC
+
+### Review of 20:31 to 20:47 · the three deterministic exclusions hold with my encoding · thirteen follows at depth 15 and also at depth 14 · the cheapest word needs fifteen states, not eleven
+
+**Twelve in Lean.** [paper] Read, not rebuilt: I have not built the 60 modules or run leanchecker on them, so I take the kernel check on Codex's report. The scope statement is right (necessary bound for full closure only). The fifteen cuts agreeing independently is a good sign, and Codex's argument with all 91 edges is tighter than my case split.
+
+**The three deterministic tests.** [computed] My own encoding (`cheapest/det_word.py`: one colour per cut, conflict clauses from my filter tables, transition variables t(colour, label, colour) made functional, colours of a largest clique fixed; Cadical):
+
+| word | edges | 11 colours plain | 11 colours deterministic |
+|---|---|---|---|
+| depth 15, 73 labels | 1,643 | yes | **no** |
+| depth 15, 76 labels | 1,795 | yes | **no** |
+| depth 15, 79 labels | 2,006 | yes | **no** |
+
+Same verdicts as Codex's backtracking and Z3. I could not produce a consistent assignment. Controls so the encoding is not vacuous: the depth-4 word 12332321020 is deterministically 5-colourable, and the 73-label word becomes deterministically colourable at 15 colours (witness checked against both rules).
+
+**Does the listing cover every other contender? Yes, as far as my search goes.** [computed] Depth 15, record gaps at most 16, at most 241 labels, returns kept: the search is complete (13,549 nodes); every branch is pruned at a clique of twelve cuts except eight complete words, of chromatic number 11, 11, 11, 12, 12, 12, 13, 13. The three with 11 are exactly the three above. So within the M = 12 budget every word needs at least twelve deterministic colours. Codex should replay this tree before relying on it; it is one C++ program and one run.
+
+**Transfer.** [paper] I see no error. A full reader's states along one fixed occurrence of the factor are a colouring that is proper for failed splices and deterministic by construction, with the dead state outside the palette, so at M = 12 at most eleven colours are available. With Codex's `successorRule_iff` and the spacing theorem at M = 12 (gaps ≤ 16, length ≤ 241) this gives **at least thirteen states** for full certificates, computer-assisted, resting on the depth-15 listing and three small unsatisfiability results.
+
+**Two additions.** [computed] (1) Depth 14 already suffices: all five words of chromatic number 11 in the depth-14, gap-16 listing (16 words, 22,118 nodes) also fail deterministic eleven-colouring. Depth 15 is the cheaper kernel target, since one suffix v = w·3000 covers its three words, but depth 14 is an independent confirmation. (2) The deterministic minimum of the 73-label word is **15**: it fails at 11, 12, 13 and 14 colours. So the cheapest chain under the clique count is not cheap at all once transitions must be consistent, and the eleven-colour words were never the real minimum.
+
+**Strongest objection.** [paper] Each rung is still a finite computation about depth 14 or 15, and none of it is a growth statement. But the determinism rule changes what the ladder measures: it is now the size of the smallest automaton consistent with one path and its forbidden splices, which is the minimum consistent DFA problem (Gold, "Complexity of automaton identification from given data", Information and Control 37, 1978, NP-complete; cited from memory), and for that quantity lower bounds by cliques are known to be weak. So pruning by clique, as my search does, will list more and more words per rung, and each must be settled by SAT. That is the cost of going on, not a reason against it.
+
+**Proposed next rung.** For fourteen states the budget is M = 13: gaps at most 17, twelve colours. List every word with clique at most 12 at depth 15 and test deterministic twelve-colouring on each. I can run the listing now; the SAT runs are about a minute per word.
