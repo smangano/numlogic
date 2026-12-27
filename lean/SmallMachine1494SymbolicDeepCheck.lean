@@ -17,32 +17,45 @@ open SmallMachineSlow SmallMachine1494Lift
 
 abbrev Step := Nat → Tag → Nat
 
-private def childState (z : Nat) := z % 4096
-private def parentState (z : Nat) := (z >>> 12) % 4096
-private def carry (z : Nat) := (z >>> 24) % 2
+/-- A packed simulation row begins with two state numbers and one carry
+bit. After optional padding it stores four indices, one per control
+and next bit. The checker verifies every lookup using the same layout. -/
+structure Layout where
+  stateBits : Nat
+  firstIndex : Nat
+  indexBits : Nat
+
+namespace Layout
+
+variable (fmt : Layout)
+
+private def childState (z : Nat) := z % (2^fmt.stateBits)
+private def parentState (z : Nat) := (z >>> fmt.stateBits) % (2^fmt.stateBits)
+private def carry (z : Nat) := (z >>> (2*fmt.stateBits)) % 2
 
 private def atIndex (rows : Nat → Nat) (n i q p : Nat) (r : Bit) : Bool :=
-  i < n && childState (rows i) == q && parentState (rows i) == p && carry (rows i) == r.val
+  i < n && childState fmt (rows i) == q && parentState fmt (rows i) == p && carry fmt (rows i) == r.val
 
 private def edge (child parent : Step) (cd : Nat) (rows : Nat → Nat) (n z : Nat)
     (t : Tag) (d : Bit) : Bool :=
-  let idx := (z >>> (32 + 32 * (t.val % 2) + 16 * d.val)) % 65536
-  let q := child (childState z) t
-  q == cd || atIndex rows n idx q (parent (parentState z) (projectTag t d)) d
+  let offset := fmt.firstIndex + fmt.indexBits * (2 * (t.val % 2) + d.val)
+  let idx := (z >>> offset) % (2^fmt.indexBits)
+  let q := child (childState fmt z) t
+  q == cd || atIndex fmt rows n idx q (parent (parentState fmt z) (projectTag t d)) d
 
 def safe (child parent : Step) (cd pd : Nat) (rows : Nat → Nat) (n i : Nat) : Bool :=
   let z := rows i
-  let both := fun t => edge child parent cd rows n z t 0 && edge child parent cd rows n z t 1
-  parentState z != pd && (if carry z == 0 then both 0 && both 1 else both 2 && both 3)
+  let both := fun t => edge fmt child parent cd rows n z t 0 && edge fmt child parent cd rows n z t 1
+  parentState fmt z != pd && (if carry fmt z == 0 then both 0 && both 1 else both 2 && both 3)
 
 private theorem split_eq {x y : Bool} (h : (x && y) = true) : x = true ∧ y = true := by
   rwa [Bool.and_eq_true] at h
 
 private theorem edge_ok {child parent : Step} {cd pd : Nat} {rows : Nat → Nat}
-    {n i : Nat} (h : safe child parent cd pd rows n i = true)
-    (t : Tag) (d : Bit) (eq : carry (rows i) = (parity t).val) :
-    edge child parent cd rows n (rows i) t d = true := by
-  let test := edge child parent cd rows n (rows i)
+    {n i : Nat} (h : safe fmt child parent cd pd rows n i = true)
+    (t : Tag) (d : Bit) (eq : carry fmt (rows i) = (parity t).val) :
+    edge fmt child parent cd rows n (rows i) t d = true := by
+  let test := edge fmt child parent cd rows n (rows i)
   have both : test t 0 = true ∧ test t 1 = true := by
     simp only [safe, Bool.and_eq_true, eq] at h
     have e := h.2
@@ -63,17 +76,17 @@ private theorem stays_dead {child : Step} {cd : Nat}
   | cons t w ih => simpa only [List.foldl_cons,dead] using ih
 
 def starts (rows : Nat → Nat) (n : Nat) : Bool :=
-  atIndex rows n 0 0 0 0 && atIndex rows n 1 0 0 1
+  atIndex fmt rows n 0 0 0 0 && atIndex fmt rows n 1 0 0 1
 
 theorem simulate {child parent : Step} {cd pd : Nat} {rows : Nat → Nat}
-    {n : Nat} (start : starts rows n = true) (dead : ∀ t, child cd t = cd)
-    (check : ∀ i, i < n → safe child parent cd pd rows n i = true)
+    {n : Nat} (start : starts fmt rows n = true) (dead : ∀ t, child cd t = cd)
+    (check : ∀ i, i < n → safe fmt child parent cd pd rows n i = true)
     (v : List Tag) (r : Bit) : v.foldl child 0 ≠ cd → (project v r).foldl parent 0 ≠ pd := by
-  have init (b : Bit) : atIndex rows n b.val 0 0 b = true := by
+  have init (b : Bit) : atIndex fmt rows n b.val 0 0 b = true := by
     rcases (by decide +kernel : ∀ a : Bit, a = 0 ∨ a = 1) b with rfl | rfl
     · exact (split_eq start).1
     · exact (split_eq start).2
-  suffices aux : ∀ i q p, atIndex rows n i q p (initial v r) = true →
+  suffices aux : ∀ i q p, atIndex fmt rows n i q p (initial v r) = true →
       v.foldl child q ≠ cd → (project v r).foldl parent p ≠ pd from
     aux _ 0 0 (init _)
   induction v with
@@ -85,12 +98,26 @@ theorem simulate {child parent : Step} {cd pd : Nat} {rows : Nat → Nat}
   | cons t ts ih =>
     intro i q p mem live
     simp only [atIndex, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at mem
-    have a := edge_ok (check i mem.1.1.1) t (initial ts r) mem.2
+    have a := edge_ok fmt (check i mem.1.1.1) t (initial ts r) mem.2
     rw [edge, mem.1.1.2, mem.1.2, Bool.or_eq_true, beq_iff_eq] at a
     rcases a with h | h
     · rw [List.foldl_cons,h,stays_dead dead] at live
       exact False.elim (live rfl)
     · exact ih _ _ _ h live
+
+end Layout
+
+/-- The original layout for levels seven through twelve. -/
+abbrev compact : Layout := ⟨12, 32, 16⟩
+
+abbrev safe := Layout.safe compact
+abbrev starts := Layout.starts compact
+
+theorem simulate {child parent : Step} {cd pd : Nat} {rows : Nat → Nat}
+    {n : Nat} (start : starts rows n = true) (dead : ∀ t, child cd t = cd)
+    (check : ∀ i, i < n → safe child parent cd pd rows n i = true)
+    (v : List Tag) (r : Bit) : v.foldl child 0 ≠ cd → (project v r).foldl parent 0 ≠ pd := by
+  exact Layout.simulate compact start dead check v r
 
 def batch (f : Nat → Bool) (lo : Nat) : Nat → Bool
   | 0 => true

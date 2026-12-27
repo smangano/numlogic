@@ -2,43 +2,49 @@ import SmallMachine1494SymbolicDeepTable
 import SmallMachine1494SymbolicIndividual
 
 /-!
-# Checking a depth-twelve obstruction on one word
+# Checking a cut obstruction on one word
 
-An empty hint asks for rejection of the word itself. A ten-position
-hint asks for a failed splice in at least one direction for each pair.
-The cuts need not be sorted. Each one splits the same word in two.
+An empty hint asks for rejection of the word itself. Otherwise the
+hint must give one more cut than the color budget and a failed splice
+in at least one direction for each pair. The cuts need not be sorted.
+Each one splits the same word in two. Cache the filter state after the
+left part, so only the right part is replayed for each splice.
 -/
 
-namespace SmallMachine1494Symbolic.Eleven
+namespace SmallMachine1494Symbolic
 open SmallMachine1494Lift
+
+namespace Crossing
 
 private abbrev Split := Nat × List Tag
 
-private def splitAt (w : List Tag) (i : Nat) : Split :=
-  ((w.take i).foldl step12 0, w.drop i)
+private def splitAt (step : Nat → Tag → Nat) (w : List Tag) (i : Nat) : Split :=
+  ((w.take i).foldl step 0, w.drop i)
 
-private def conflict (a b : Split) : Bool :=
-  b.2.foldl step12 a.1 == 15 || a.2.foldl step12 b.1 == 15
+private def conflict (step : Nat → Tag → Nat) (dead : Nat) (a b : Split) : Bool :=
+  b.2.foldl step a.1 == dead || a.2.foldl step b.1 == dead
 
-private def complete : List Split → Bool
+private def complete (step : Nat → Tag → Nat) (dead : Nat) : List Split → Bool
   | [] => true
-  | a :: xs => xs.all (conflict a) && complete xs
+  | a :: xs => xs.all (conflict step dead a) && complete step dead xs
 
-def reject (w : List Tag) (cuts : List Nat) : Bool :=
-  if cuts.isEmpty then w.foldl step12 0 == 15
-  else cuts.length == 10 && complete (cuts.map (splitAt w))
+def reject (step : Nat → Tag → Nat) (dead colors : Nat) (w : List Tag) (cuts : List Nat) : Bool :=
+  if cuts.isEmpty then w.foldl step 0 == dead
+  else cuts.length == colors + 1 && complete step dead (cuts.map (splitAt step w))
 
-private theorem complete_sound {xs : List Split} (h : complete xs = true) :
-    xs.Pairwise (fun a b => conflict a b = true) := by
+private theorem complete_sound {step : Nat → Tag → Nat} {dead : Nat} {xs : List Split}
+    (h : complete step dead xs = true) :
+    xs.Pairwise (fun a b => conflict step dead a b = true) := by
   induction xs with
   | nil => exact .nil
   | cons a xs ih =>
     rw [complete, Bool.and_eq_true, List.all_eq_true] at h
     exact List.pairwise_cons.mpr ⟨h.1, ih h.2⟩
 
-theorem reject_sound (filter : ∀ {w : List Tag}, LiftDepth 12 w → w.foldl step12 0 ≠ 15)
-    {w : List Tag} {cuts : List Nat} (ok : reject w cuts = true)
-    (valid : LiftDepth 12 w) (paint : WordColorable w 12 9) : False := by
+theorem reject_sound {step : Nat → Tag → Nat} {dead colors d : Nat}
+    (filter : ∀ {w : List Tag}, LiftDepth d w → w.foldl step 0 ≠ dead)
+    {w : List Tag} {cuts : List Nat} (ok : reject step dead colors w cuts = true)
+    (valid : LiftDepth d w) (paint : WordColorable w d colors) : False := by
   unfold reject at ok
   split at ok
   · exact filter valid (eq_of_beq ok)
@@ -47,11 +53,10 @@ theorem reject_sound (filter : ∀ {w : List Tag}, LiftDepth 12 w → w.foldl st
   let pos (i : Fin cuts.length) := cuts[i.val]
   obtain ⟨c,good⟩ := paint cuts.length (fun i => w.take (pos i)) (fun i => w.drop (pos i))
     (fun i => by rw [List.take_append_drop]; exact List.infix_refl _)
-  let f (i : Nat) := if h : i < cuts.length then (c ⟨i,h⟩).val else 0
-  obtain ⟨i,j,lt,bound,same⟩ := Recognizer.collision 9 f (by
-    intro t; unfold f; split
-    · exact Fin.isLt _
-    · decide)
+  -- For indices beyond the cut list, reuse the first cut's color.
+  let f (i : Nat) := if h : i < cuts.length then c ⟨i,h⟩ else c ⟨0,by omega⟩
+  obtain ⟨i,j,lt,bound,same⟩ := Recognizer.collision colors (fun t => (f t).val)
+    (fun t => (f t).isLt)
   have hi : i < cuts.length := by omega
   have hj : j < cuts.length := by omega
   simp only [f, dif_pos hi, dif_pos hj] at same
@@ -68,4 +73,18 @@ theorem reject_sound (filter : ∀ {w : List Tag}, LiftDepth 12 w → w.foldl st
     rw [List.foldl_append]
     exact right
 
-end SmallMachine1494Symbolic.Eleven
+end Crossing
+
+namespace Eleven
+
+/-- The depth-twelve replay uses the ten-cut test with nine colors. -/
+def reject (w : List Tag) (cuts : List Nat) : Bool :=
+  Crossing.reject step12 15 9 w cuts
+
+theorem reject_sound (filter : ∀ {w : List Tag}, LiftDepth 12 w → w.foldl step12 0 ≠ 15)
+    {w : List Tag} {cuts : List Nat} (ok : reject w cuts = true)
+    (valid : LiftDepth 12 w) (paint : WordColorable w 12 9) : False :=
+  Crossing.reject_sound filter ok valid paint
+
+end Eleven
+end SmallMachine1494Symbolic

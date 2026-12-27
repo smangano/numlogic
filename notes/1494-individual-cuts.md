@@ -51,6 +51,10 @@ Even the successful five-color assignment shows why a reader might need more mem
 
 [With at most thirteen ticks per record gap](1494-symbolic-depth.md#general-spacing-and-the-eleven-state-lower-bound), every word reaching 4,096 and admitting twelve free lifts needs at least ten colors. The clock starts after the initial step to 1. A full certificate with at most ten states would supply such a word with only nine colors. The shorter finite-chain requirement gives no comparable control over record gaps.
 
+## Why a clique can miss a necessary color
+
+At depth fourteen with record gaps of at most fourteen ticks, the search found three exceptions to the eleven-cut test. All contain the [same fifteen-cut obstruction](1494-symbolic-depth.md#the-three-exceptions) to using ten colors. Thus any full certificate requires at least eleven live colors and a dead state. The proof does not require a solver or assume that a coloring can be implemented by a reader.
+
 ## Replay
 
 Run at the repository root with Python 3.10 or later and the pinned Lean toolchain.

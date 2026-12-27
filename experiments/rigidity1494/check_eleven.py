@@ -13,12 +13,12 @@ from free_bit import scan
 from symbolic_cuts import raw_filter
 
 
-def ten_clique(forward, backward):
+def find_clique(forward, backward, size):
     # A prefix can join a suffix iff their possible low rows intersect.
     # Identical pairs are compatible twins. Keep an original index for each.
     index = {(p, s): i for i, (p, s) in enumerate(zip(forward, backward, strict=True))}
     pairs = list(index)
-    if len(pairs) < 10:
+    if len(pairs) < size:
         return None
     adj = [0] * len(pairs)
     for i, j in combinations(range(len(pairs)), 2):
@@ -54,7 +54,7 @@ def ten_clique(forward, backward):
             pool ^= 1 << i
         return None
 
-    return find((1 << len(pairs)) - 1, 10)
+    return find((1 << len(pairs)) - 1, size)
 
 
 def main():
@@ -72,7 +72,7 @@ def main():
             assert width < 13
             return
         back = run(w, True)
-        cuts = ten_clique(f, back)
+        cuts = find_clique(f, back, 10)
         if cuts is not None:
             # Check all 45 conflicts on actual positions before pruning.
             assert len(set(cuts)) == 10

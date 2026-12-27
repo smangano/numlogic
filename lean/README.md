@@ -263,11 +263,13 @@ These targets import the exchange, projection and finite witness proofs.
 For the [symbolic lift criterion and the direct five-state lower bound](../notes/1494-symbolic-search.md#replay),
 run `lake build --wfail SmallMachine1494SymbolicBound`. The SAT exclusion through eight states is separate.
 For [the 1494 memory bounds and exact first-record thresholds](../notes/1494-symbolic-depth.md#replay),
-run `lake build --wfail SmallMachine1494SymbolicSix SmallMachine1494SymbolicEleven`.
-Lean checks the general record-gap bound, the depth-twelve filter and the exhaustive
-[eleven-state lower bound](SmallMachine1494SymbolicEleven.lean) for full certificates,
-as well as the nine-tick exclusion and both positive paths. The
-[tree](SmallMachine1494SymbolicTree.lean) includes both choices after returns to zero.
+build `SmallMachine1494SymbolicSix`, `SmallMachine1494SymbolicEleven` and
+`SmallMachine1494SymbolicTwelve` with `lake build --wfail`. Lean checks the general record-gap
+bound, both control choices after returns to zero, the nine-tick exclusion and both positive paths.
+The [eleven-state proof](SmallMachine1494SymbolicEleven.lean) uses ten incompatible cuts.
+The [twelve-state proof](SmallMachine1494SymbolicTwelve.lean) checks the depth-14
+filter and exhausts the tree with eleven-cut witnesses or a
+[fifteen-cut coloring obstruction](SmallMachine1494SymbolicCore.lean) on a common suffix.
 For the exponential word count and fixed-product obstruction, run
 `lake build --wfail SmallMachine1494SymbolicGrowth SmallMachine1494SymbolicProducts`.
 The [fixed-sample cut counts](../notes/1494-symbolic-cuts.md) are separate Python checks.

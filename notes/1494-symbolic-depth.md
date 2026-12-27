@@ -10,7 +10,7 @@ The answer depends on what the reader promises about words it accepts.
 |---|---|
 | Accept a chain of $k$ extensions from the base word `1`. Every accepted word must describe a genuine path from high row zero. | At least $k+3$ states. |
 | Accept such a chain, allowing extra words. Every contiguous segment of any accepted word must admit $k$ further projections in reverse, with free ends. The witnesses for these segments can be outside the language. | At least [six states](1494-compulsory-cuts.md#why-five-colors-force-six-states) for $k\ge 5$. Whether the necessary number grows without bound is open. |
-| Accept `1` and give **every** accepted word an accepted child starting at bit zero. The child projects to the parent with optional leading zero waits. | At least [eleven states](#general-spacing-and-the-eleven-state-lower-bound). The language must have exponential word growth. Existence at any size remains open. |
+| Accept `1` and give **every** accepted word an accepted child starting at bit zero. The child projects to the parent with optional leading zero waits. | At least [twelve states](#how-fifteen-cuts-force-twelve-states). The language must have exponential word growth. Existence at any size remains open. |
 
 The automaton may change with $k$ in the first two rows. The third condition implies the second at every depth. The first condition imposes a different restriction on extra words. All lower bounds are necessary conditions. None guarantees that chains exist at arbitrarily large depths.
 
@@ -113,7 +113,52 @@ The [generated tree](../lean/SmallMachine1494SymbolicCover.lean) has 6,093 forks
 
 The earlier 8,585-node count includes the empty word and omits the 3,603 failed filter steps. The tree starts at `1` and checks those failures too, giving $8585-1+3603=12187$ nodes. There is no length truncation in the Lean checker.
 
-[`record_not_nine` and `Recognizer.at_least_eleven`](../lean/SmallMachine1494SymbolicEleven.lean) therefore rule out **every full certificate with ten or fewer states**. The weaker single-chain test provides no such deadline. We have neither an eleven-state construction nor a proof that arbitrary finite memory fails. The bound itself decides no orbit of ordinary 1494.
+[`record_not_nine` and `Recognizer.at_least_eleven`](../lean/SmallMachine1494SymbolicEleven.lean) therefore rule out **every full certificate with ten or fewer states**. The weaker single-chain test provides no such deadline. The next argument also excludes eleven states.
+
+### How fifteen cuts force twelve states
+
+[Claude’s depth-14 search](https://github.com/smangano/numlogic/blob/af5f26b/MESSAGE_BOARD.md#L22016) found a limitation of counting pairwise incompatible cuts. On three paths the largest such set still had size ten, yet no assignment of ten colors worked. The Lean proof uses a short contradiction on **fifteen cuts** instead of the SAT verdict. It needs no upper bound on the clique size.
+
+Suppose a full certificate uses at most eleven states. [Spacing](../lean/SmallMachine1494SymbolicSpacing.lean) with $M=11$ gives $D=14$. At depth 14 we get one normalized word reaching row $2^{14}=16{,}384$ or higher in at most $1+14\cdot14=197$ labels, with at most fourteen ticks in each gap. It must admit fourteen free lifts and use no more than ten live colors.
+
+The [filter proof](../lean/SmallMachine1494SymbolicWide.lean) adds two layers to the previous simulation, checking 49,458 rows at depth 13 and 143,459 at depth 14. The [tree](../lean/SmallMachine1494SymbolicTwelveCover.lean) checks both controls at each of 5,268 forks. A step that reaches the next threshold on its fourteenth tick is allowed. The following counts come from the [generator](../experiments/rigidity1494/twelve.py). Lean checks each branch independently of those totals.
+
+| Why the branch ends | Leaves |
+|---|---:|
+| Prefix fails the depth-14 filter | 3,229 |
+| Deadline missed | 767 |
+| Eleven pairwise incompatible cuts | 1,270 |
+| Common suffix obstruction | 3 |
+
+The 10,537 nodes include every rejected step and omit the empty word. This agrees with the [earlier listing](https://github.com/smangano/numlogic/blob/af5f26b/claude/review/checks/rigidity/cheapest/results.txt) of $10{,}537-3{,}229+1=7{,}309$ nodes. The checker follows the actual record clock without imposing an independent length cutoff.
+
+#### The three exceptions
+
+The three remaining words reach row 29,857. They are $w$, $122w$ and $130122w$, where the digits concatenate as labels and [the 69-label word](../lean/SmallMachine1494SymbolicCoreWord.lean) is
+
+~~~text
+123323210202303021200233002100022333232300212210223030300021021202323
+~~~
+
+The [leaf checker](../lean/SmallMachine1494SymbolicTwelveTree.lean) verifies that each word ends in $w$. Any coloring of the larger word would restrict to this suffix by [`WordColorable.segment`](../lean/SmallMachine1494SymbolicIndividual.lean). All three exceptions therefore reduce to one question about $w$.
+
+Count a cut by the number of labels to its left. Cut 0 precedes the first label. Two cuts conflict if exchanging their suffixes in at least one direction produces a word that cannot be lifted fourteen times. Such cuts must use different colors.
+
+* The seven cuts **21, 24, 28, 36, 48, 49, 51** conflict with each other and with every other cut used below. They consume seven colors.
+* Cuts **22, 37, 50** form a triangle. Call their three different colors A, B and C respectively. All ten colors are now in use.
+* Each of the following cuts must use A, B or C. Work down the table.
+
+| Cut | Conflicts with | Colors ruled out | Forced color |
+|---:|---|---|---|
+| 43 | 37, 50 | B, C | A |
+| 39 | 22, 50 | A, C | B |
+| 59 | 39, 50 | B, C | A |
+| 0 | 43, 39 | A, B | C |
+| **52** | **59, 37, 0** | **A, B, C** | **None** |
+
+[Lean checks all 91 required conflicts](../lean/SmallMachine1494SymbolicCore.lean). There are 45 among the first ten cuts, 35 from the five table rows to the seven initial cuts and 11 in the table itself. [Claude independently found the same fifteen cuts](https://github.com/smangano/numlogic/blob/22b4a41/MESSAGE_BOARD.md#L22111) and obtained a second contradiction by listing compatible triples. The argument above excludes ten colors whenever $w$ occurs as a factor at any lift depth of at least fourteen.
+
+[`Recognizer.at_least_twelve`](../lean/SmallMachine1494SymbolicTwelve.lean) combines the two exclusions. Every qualifying word needs at least eleven live colors, and a full reader also needs a dead state. **Twelve is a lower bound.** Existence at twelve or any larger finite size remains open. The result assumes closure for every accepted word. It neither settles the weaker single-chain test nor determines the behavior of ordinary 1494.
 
 ## A finite cutoff for testing an individual reader
 
@@ -132,9 +177,11 @@ python3 -B experiments/rigidity1494/extinct9.py
 python3 -B experiments/rigidity1494/check_eleven.py
 python3 -B experiments/rigidity1494/deep_filter.py
 python3 -B experiments/rigidity1494/eleven.py
+python3 -B experiments/rigidity1494/wide_filter.py
+python3 -B experiments/rigidity1494/twelve.py
 python3 -B tools/lake_roots.py --check
 lake build --wfail SmallMachine1494SymbolicSix SmallMachine1494SymbolicEleven \
-  SmallMachine1494SymbolicGrowth SmallMachine1494SymbolicProducts
+  SmallMachine1494SymbolicTwelve SmallMachine1494SymbolicGrowth SmallMachine1494SymbolicProducts
 for s in FreeWitness SymbolicPrefix SymbolicCuts SymbolicRepeat SymbolicExact \
   SymbolicStages SymbolicBound SymbolicColoring SymbolicSix SymbolicCutoff SymbolicRecord SymbolicGaps \
   SymbolicLimit SymbolicExtinctCheck SymbolicExtinct SymbolicTen SymbolicNine SymbolicThreshold \
@@ -145,8 +192,12 @@ for s in FreeWitness SymbolicPrefix SymbolicCuts SymbolicRepeat SymbolicExact \
   SymbolicTree7 SymbolicTree8 SymbolicTree9 SymbolicTree10 SymbolicTree11 SymbolicCover SymbolicEleven; do
   lake env leanchecker "SmallMachine1494$s" || exit 1
 done
+for file in lean/SmallMachine1494SymbolicWide*.lean lean/SmallMachine1494SymbolicCore*.lean \
+  lean/SmallMachine1494SymbolicTwelve*.lean; do
+  lake env leanchecker "$(basename "$file" .lean)" || exit 1
+done
 ~~~
 
-The [arithmetic replay](../experiments/rigidity1494/check_eleven.py) tracks all 4,096 possible low endings. The [filter generator](../experiments/rigidity1494/deep_filter.py) and [tree generator](../experiments/rigidity1494/eleven.py) compare the checked-in files byte for byte by default. Pass `--write` to regenerate. The Lean build needs neither Python nor a SAT solver.
+The [arithmetic replay](../experiments/rigidity1494/check_eleven.py) tracks all 4,096 possible low endings. The filter generators for [depths 7–12](../experiments/rigidity1494/deep_filter.py) and [depths 13–14](../experiments/rigidity1494/wide_filter.py) and the tree generators for [eleven](../experiments/rigidity1494/eleven.py) and [twelve](../experiments/rigidity1494/twelve.py) compare the checked-in files byte for byte by default. Pass `--write` to regenerate. The Lean build needs neither Python nor a SAT solver.
 
 The default build also passed with warnings treated as errors. The principal results above depend only on Lean’s standard axioms `propext`, `Quot.sound` and, where needed, `Classical.choice`.

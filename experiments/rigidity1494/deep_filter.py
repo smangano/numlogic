@@ -70,16 +70,17 @@ end SmallMachine1494Symbolic
 """
 
 
-def simulation(child, parent):
+def simulation(child, parent, state_bits=12, first_index=32, index_bits=16):
     """Reachable live triples with four destination hints each."""
+    assert 2 * state_bits < first_index
     c, cd = child
     p, pd = parent
     cells = [(0, 0, 0), (0, 0, 1)]
     ids = {v: i for i, v in enumerate(cells)}
     packed = []
     for x, y, b in cells:
-        assert x != cd and y != pd and max(x, y) < 4096
-        z = x + (y << 12) + (b << 24)
+        assert x != cd and y != pd and max(x, y) < 1 << state_bits
+        z = x + (y << state_bits) + (b << (2 * state_bits))
         for a in range(2):
             t = 2 * b + a
             if c[x][t] == cd:
@@ -89,8 +90,8 @@ def simulation(child, parent):
                 if new not in ids:
                     ids[new] = len(cells)
                     cells.append(new)
-                assert ids[new] < 65536
-                z |= ids[new] << (32 + 32 * a + 16 * d)
+                assert ids[new] < 1 << index_bits
+                z |= ids[new] << (first_index + index_bits * (2 * a + d))
         packed.append(z)
     return packed
 
