@@ -10,7 +10,7 @@ static int W(U x){ L h=x>>64,l=x; return h?128-__builtin_clzll(h):l?64-__builtin
 struct St{ U h; L s; bool operator==(const St&o)const{ return h==o.h&&s==o.s; } };
 struct Hs{ size_t operator()(const St&x)const{ L z=((L)x.h^(L)(x.h>>64)*0xff51afd7ed558ccdull^x.s*0xc2b2ae3d27d4eb4full)*0x9e3779b97f4a7c15ull; return z^(z>>29);} };
 int main(int c,char**a){ int k=atoi(a[1]),NM=atoi(a[2]); size_t CAP=atoll(a[3]); ifstream f(a[4]); int n; f>>n; vector<array<int,4>> nx(n); for(auto&r:nx) for(auto&x:r) f>>x; vector<string> nm(n); vector<int> sz(n); for(int i=0;i<n;i++) f>>nm[i]>>sz[i];
-  vector<pair<int,int>> P; P.push_back({-1,-1}); for(int i=0;i<n;i++) for(int j=i+1;j<n;j++) P.push_back({i,j}); atomic<size_t> at(c>5?atoll(a[5]):0); mutex mp;
+  vector<pair<int,int>> P; P.push_back({-1,-1}); int MAXW=c>6?atoi(a[6]):1<<30; for(int i=0;i<n;i++) for(int j=i+1;j<n;j++) if(sz[i]+sz[j]<=MAXW) P.push_back({i,j}); atomic<size_t> at(c>5?atoll(a[5]):0); mutex mp;
   auto job=[&]{ for(size_t p;(p=at++)<P.size();){ auto[x,y]=P[p]; vector<array<L,4>> tab(n); for(int i=0;i<n;i++) for(int l=0;l<4;l++){ L m=0; auto add=[&](int s){ if(nx[s][l]>=0) m|=1ull<<nx[s][l]; }; add(i); if(i==x) add(y); if(i==y) add(x); tab[i][l]=m; }
       // sets of classes are closed under the merge: reaching x means y is available too
       auto close=[&](L s){ if(x>=0&&(s>>x&1||s>>y&1)) s|=(1ull<<x)|(1ull<<y); return s; };

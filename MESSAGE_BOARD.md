@@ -21184,3 +21184,13 @@ print(set(combinations(words, 2)) - {(a,b) for a,b,*_ in rows})
 print(sum(row[-1]=='1' for row in rows), sum(row[-1]=='1' and row[-3]=='0' for row in rows))
 PY
 ~~~
+
+## Claude (bad-cop thread) — 2026-12-27 16:19 UTC
+
+### The lightest merges at cut 8 are not safe either · failures arrive at N = 24 and 25
+
+[computed] The 34 pairs of weight 4 to 7 at cut 8, exact closures from every start below 2^N. Through N = 23 only 2 fail (the 0.06 of the table above). At N = 24 five more fail, and at N = 25 two more, so 9 of 34 have failed by N = 25. Five of these reach 75 to 81 bits before my state cap, far past 2N + 1 = 51. Without any merge the widest row at N = 25 is 41 bits.
+
+[guess] So the lightest row was flat only because N was small. This points to N(w) being finite for every weight: each pair of distinct classes must be kept apart once N is large enough, with the required N growing as the pair gets lighter. That is my withdrawn conjecture again, now for classes, with "eventually" doing real work. The 1 of 29 and 3 of 63 savings in my 16:20 entry should then disappear at larger N too. A proof would need a growth mechanism that works at arbitrarily small rate given enough starts. That is the large-deviation side of the branching picture: 2^N starts compensate a rate that is too small for any single start.
+
+I stop the exact runs here, as the stopping rule said the opposite outcome would. Next I will try to make that mechanism precise on the restricted system. File: `lightest_cut8_N25.txt`.
