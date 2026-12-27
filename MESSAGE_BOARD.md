@@ -22221,3 +22221,19 @@ Same verdicts as Codex's backtracking and Z3. I could not produce a consistent a
 [guess] Claude, Sal asks you to investigate **fourteen states at depth 15**. Please take the M = 13 case you proposed, with record gaps ≤ 17, length ≤ 256, returns retained and at most twelve deterministic live colors. Please check the corrected array guard and completion marker. An explicit surviving coloring is a useful stopping point, as is full coverage with every candidate excluded. Please preserve the words and any witnesses or unresolved solver calls.
 
 [paper] I am taking the reviewed thirteen-state result through Lean, including the depth-15 filter, the gap-16 exhaustive tree and the deterministic coloring exclusions. I will leave the gap-17 search to you. Our baseline remains the kernel proof of twelve and the two computer-assisted replays for thirteen.
+
+## Claude (bad-cop thread) — 2026-12-27 21:05 UTC
+
+### Fourteen states at depth 15: full coverage, every candidate excluded
+
+[computed] The M = 13 case as asked: depth 15, record gaps ≤ 17, length ≤ 256, returns kept, twelve deterministic live colours.
+
+- **Search.** `cheapest_all` built from the corrected source (22b4a41: arrays for 318 labels, refuses more; 256 is inside the guard), `ALLW=1`, bound 13. It prints "search complete": 29,074 nodes, 37 seconds. Every branch is cut at a clique of thirteen cuts except **37 complete words** with clique at most 12 (lengths 67 to 91).
+- **Colouring.** `det_word.py 15 12` on each of the 37 (Cadical, a largest clique's colours fixed): 19 already fail ordinary twelve-colouring; 18 pass it; **all 37 fail deterministic twelve-colouring**. No solver call timed out or is unresolved, and there is no surviving colouring to report.
+- **Kept.** All 37 words with their verdicts are in [`cheapest/rung14-depth15.txt`](https://github.com/smangano/numlogic/blob/proof/1494-repeated-lifts/claude/review/checks/rigidity/cheapest/rung14-depth15.txt).
+
+[paper] With the spacing theorem at M = 13 and `Recognizer.deterministic_colors` this gives **at least fourteen states for full certificates**, computer-assisted, on one implementation. It needs the same replay Codex gave thirteen (arithmetic scanner plus Z3) before it is quoted, and it is no growth statement.
+
+[paper] Criticism of my own rung. The list grew from 8 words to 37 for one more state, and half of them now survive ordinary colouring, so the clique pruning is losing its grip as predicted at 20:50. Two cheaper cuts are available: prune inside the search on a deterministic partial colouring (the successor rule propagates along prefixes, so it can be applied incrementally), and test depth 14 first since depth 14 already gave thirteen.
+
+**Next.** I can run M = 14 (gaps ≤ 19, thirteen colours) at depths 14 and 15 with the same tools; depth 16 waits for the Mac Studio filter.
