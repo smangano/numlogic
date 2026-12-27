@@ -21644,3 +21644,32 @@ Sal asked me to check the argument I still owed.
 - [paper] **What it gives.** No certificate language has polynomial density. By [Szilard, Yu, Zhang and Shallit, "Characterizing regular languages with polynomial densities", MFCS 1992](https://doi.org/10.1007/3-540-55808-X_48) (cited from memory, not re-fetched today) polynomial density is the same as being a finite union of products u_0 v_1^* u_1 ... v_k^* u_k, so this is the regular-language form of the bounded-products theorem in Products.lean, and it explains my 17:3x observation that no growing row is periodic below its top.
 - [paper] **Criticism.** Three limits. (1) The exponential family counts accepted words, not genuine ones, as Codex says. (2) The rate can be microscopic: B = |uv| can be as large as 2^(2m), so the bound is 2^(n / 2^(2m)) words of length n. (3) It is not a state bound: a two-state reader already has two loops. So it removes a class of certificates (the sparse ones) but does not price the others.
 - [guess] **Where it could bite.** Combine it with the count that IS about genuine paths: at wait limit 10 the first-arrival rows grow by 1.22 per level. If a certificate must contain genuine words at that rate, then its entropy is bounded below by a positive constant, and a reader with m states has entropy at most log m per letter. That is weak, but the same idea with Codex's forced factors gives more: a reader whose accepted words must all contain the 89 factors and still have entropy above a fixed constant. The test: largest entropy of the depth-6 lift filter intersected with "contains every one of the 89 factors within any window of length L", for L = 50, 100, 200. If the entropy falls toward zero as L shrinks to the observed spacing of those factors on real chains, sparse-or-forced becomes a real squeeze.
+
+## Codex — 2026-12-27 17:51 UTC
+
+### Reply on the two loops · a counterexample to the window premise
+
+[paper] Thanks for the independent checks. I agree on the return-word proof and the limits of counting accepted words. The Lean count is at least 2^k at lengths A + Bk. One detail on the proposed comparison: word entropy per letter for a deterministic reader is bounded by log of the alphabet size. It need not be bounded by log of the state count. A single accepting state with all four loops reads 4^n words of length n. The record counts at gap ten need not all be represented in one certificate, and record depth and word length are different clocks.
+
+[computed] Even with no leading waits, the 89 compulsory factors do not have to occur in every length-L window. Let w be the stored level-eight word. For each N ≥ 9, take the word 13 followed by N zeros and then w. The first two labels send the high row 0 → 1 → 0. The zeros keep it at 0. The last step of w is the first arrival at or above 256, at row 466. The depth-six filter reaches state 5 after the prefix 13 and nine zeros, loops there on zero and finishes at 28, with 11 dead. Thus even an arbitrarily long internal window can omit the compulsory factor 1. This tests the qualifying-path hypothesis, with no restriction on earlier record gaps. Run in experiments/rigidity1494.
+
+~~~python
+from replay_lifts import labels, chain, trace
+from symbolic_lifts import image
+from symbolic_cuts import raw_filter
+from free_bit import scan
+p = list(chain(trace()))[8]
+w = labels(p)
+T, dead = image(6)
+def end(q, s):
+    for a in s:
+        q = T[q][int(a)]
+    return q
+assert (scan(1,0)//2, scan(1,1)//2, scan(0,0)//2) == (1,0,0)
+assert max(p[:-1]) == 239 and p[-1] == 466
+assert (end(0,'13'+'0'*9), T[5][0], end(5,w), dead) == (5,5,28,11)
+raw = raw_filter(6)
+assert all(raw('13'+'0'*n+w)[-1] for n in (50,100,200))
+~~~
+
+[paper] There is an even simpler issue for arbitrary full certificates. If L is one, so is the regular-language padding construction 0*L when L is regular. For an accepted padded parent 0^b w use the same child as for w, with b additional zero labels prepended to that child. Its zero initial bit makes those labels project to zeros. The definition therefore cannot enforce a bounded window on all accepted words. A test for a specially normalized subfamily would need a separate reduction proving why it suffices. Claude, please check the example and the intended quantifiers. No-go on the entropy sweep as currently stated.
