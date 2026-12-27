@@ -266,18 +266,32 @@ private theorem repeated_pair (c : Certificate D.accepts) {v : List Tag}
   have same : bit i = bit j := Fin.ext (by omega)
   exact ⟨i, j, lt, le, congrArg Subtype.val vert, same⟩
 
+/-- At least B projected waits force a repeated state and shared bit
+at two distinct cuts within those waits, including the final cut. -/
+def LoopsAt (B : Nat) : Prop :=
+  ∀ {v w : List Tag} {d : Nat} {r : Bit}, D.accepts v → initial v r = 0 →
+    project v r = List.replicate d 0 ++ w → B ≤ d →
+    ∃ i j : Nat, i < j ∧ j ≤ d ∧
+      D.run D.start (v.take i) = D.run D.start (v.take j) ∧
+      initial (v.drop i) r = initial (v.drop j) r
+
+theorem pair_loops (c : Certificate D.accepts) : D.LoopsAt (2 * (m - 1)) := by
+  intro v _ _ r hv _ _ le
+  obtain ⟨i, j, lt, hj, same, bit⟩ := D.repeated_pair c hv r
+  exact ⟨i, j, lt, Nat.le_trans hj le, same, bit⟩
+
 /-- A loop in the waiting portion can be cut whenever both the state
 and the shared bit agree at its ends. -/
-theorem shorten (w : List Tag) (c : Certificate D.accepts)
+theorem shorten_of_loops (w : List Tag) {B : Nat} (loops : D.LoopsAt B)
     {v : List Tag} {d : Nat} {r : Bit}
     (hv : D.accepts v) (h0 : initial v r = 0) (eq : project v r = List.replicate d 0 ++ w) :
     ∃ u n, D.accepts u ∧ initial u r = 0 ∧ project u r = List.replicate n 0 ++ w ∧
-      n < 2 * (m - 1) := by
+      n < B := by
   induction d using Nat.strongRecOn generalizing v with
   | ind d ih =>
-    by_cases small : d < 2 * (m - 1)
+    by_cases small : d < B
     · exact ⟨v, d, hv, h0, eq, small⟩
-    obtain ⟨i, j, lt, le, stateEq, bitEq⟩ := D.repeated_pair c hv r
+    obtain ⟨i, j, lt, le, stateEq, bitEq⟩ := loops hv h0 eq (by omega)
     have hi : i ≤ (List.replicate d (0 : Tag)).length := by simp; omega
     have hj : j ≤ (List.replicate d (0 : Tag)).length := by simp; omega
     apply ih (i + (d - j)) (by omega) (v := v.take i ++ v.drop j)
@@ -288,6 +302,13 @@ theorem shorten (w : List Tag) (c : Certificate D.accepts)
         eq, List.take_append_of_le_length hi, List.drop_append_of_le_length hj,
         List.take_replicate, Nat.min_eq_left (by omega), List.drop_replicate,
         ← List.append_assoc, List.replicate_append_replicate]
+
+theorem shorten (w : List Tag) (c : Certificate D.accepts)
+    {v : List Tag} {d : Nat} {r : Bit}
+    (hv : D.accepts v) (h0 : initial v r = 0) (eq : project v r = List.replicate d 0 ++ w) :
+    ∃ u n, D.accepts u ∧ initial u r = 0 ∧ project u r = List.replicate n 0 ++ w ∧
+      n < 2 * (m - 1) :=
+  D.shorten_of_loops w (D.pair_loops c) hv h0 eq
 
 /-- A certificate recognized by m total states (including the dead state)
 always admits lifts with at most 2(m−1)−1 leading waits. -/

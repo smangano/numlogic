@@ -139,8 +139,8 @@ namespace Recognizer
 
 variable {m : Nat} (A : Recognizer m)
 
-private theorem chains (c : Certificate A.accepts) (k : Nat) :
-    ∃ b w y, A.accepts (List.replicate b 0 ++ w) ∧ Chain (2*(m-1)-1) k w y := by
+private theorem chains (c : Certificate A.accepts) {B : Nat} (loops : A.LoopsAt B) (k : Nat) :
+    ∃ b w y, A.accepts (List.replicate b 0 ++ w) ∧ Chain (B-1) k w y := by
   induction k with
   | zero => exact ⟨0, [1], 1, c.base, .base⟩
   | succ k ih =>
@@ -148,17 +148,23 @@ private theorem chains (c : Certificate A.accepts) (k : Nat) :
     obtain ⟨v, d, r, hv, h0, proj⟩ := c.closed _ hw
     -- Include the parent's old padding in the amount we shorten.
     rw [← List.append_assoc, List.replicate_append_replicate] at proj
-    obtain ⟨s, n, hs, zero, eq, bound⟩ := A.shorten w c hv h0 proj
+    obtain ⟨s, n, hs, zero, eq, bound⟩ := A.shorten_of_loops w loops hv h0 proj
     obtain ⟨a, u, rfl, next⟩ := extend_chain p (by omega) zero eq
     exact ⟨a, u, _, hs, next⟩
+
+/-- Any threshold for repeated state-bit pairs in projected padding
+gives a strict bound on the record gaps available at every depth. -/
+theorem records_of_loops (c : Certificate A.accepts) {B : Nat} (loops : A.LoopsAt B) (k : Nat) :
+    ∃ x, Record (B-1) k x := by
+  obtain ⟨_, _, x, _, p⟩ := A.chains c loops k
+  exact ⟨x, chain_record p⟩
 
 /-- For each depth the certificate supplies a first-arrival path with
 every gap bounded by twice the number of available live states minus one.
 The paths at different depths need not extend each other in time. -/
 theorem records (c : Certificate A.accepts) (k : Nat) :
-    ∃ x, Record (2*(m-1)-1) k x := by
-  obtain ⟨_, _, x, _, p⟩ := A.chains c k
-  exact ⟨x, chain_record p⟩
+    ∃ x, Record (2*(m-1)-1) k x :=
+  A.records_of_loops c (A.pair_loops c) k
 
 end Recognizer
 end SmallMachine1494Symbolic
