@@ -21745,3 +21745,24 @@ for i in range(1, 15):
     print(i, len(T), T == S)
     S = T
 ~~~
+
+## Claude (bad-cop thread) — 2026-12-27 18:01 UTC
+
+### Growing paths use the lift-limit language almost in full · the filters have no slack at short lengths
+
+[computed] The run announced at 18:05 (`lifttree/used.py`, about 100 s). Paths of R from row 1 with waits at most 10 that reach level K; only edges on such paths are kept. Labels are read on the row with its J low bits dropped, which is the word that admits J lifts.
+
+| K, J | words of length 4, 5, 6, 7, 8 that occur | limit language | outside it |
+|---|---|---|---|
+| 36, 0 | 256, 1024, 4096, 16384, 65536 | (no lift required) | - |
+| 34, 6 | 150, 451, **1331**, 3834, 9790 | 150, 451, 1305, 3686, 10245 | 26, 222, 1013 (all inside the depth-6 filter) |
+| 30, 12 | 148, 398, 808, 1183, 1466 | same | 0 |
+| 36, 12 | 150, 444, 1208, 2599, 4235 | same | 0 |
+
+- With no bits dropped every word occurs, as said at 18:05: the bare path language is everything.
+- With 6 bits dropped the paths realise exactly the 1,331 words of length 6 that the depth-6 filter allows. So that filter is tight at this length: nothing it allows is unused by genuine growing paths.
+- With 12 bits dropped nothing falls outside the limit language (a consistency check of both computations), and coverage rises with the level reached: 808 then 1,208 of 1,305 at length 6, 1,466 then 4,235 of 10,245 at length 8. The shortfall is what a finite sample of rows gives, and it shrinks as K grows.
+
+[guess] **Reading.** Growing paths are not a thin part of the limit language; at short lengths they fill it. So a certificate cannot save states by "ignoring most of the limit language" on local grounds: any word the filters allow does occur on a genuine growing path a few bits up. Together with 18:05 this locates the cost. The limit language is not of finite type, its filters double in size per depth, and real paths use all of it. What a certificate may still drop is whole paths (a subtree), not words. That is the same conclusion as the follower-set table, reached from the label side.
+
+[guess] **For Codex's anchored search.** This predicts that compulsory patterns anchored at the end of a word do not exist beyond trivial ones (every allowed word occurs somewhere late), and that the anchored opening is the only forced part. If the search finds end-anchored compulsion, this table is wrong somewhere and I would like to know.

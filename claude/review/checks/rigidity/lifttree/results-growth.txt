@@ -171,3 +171,26 @@ e=14: level rows extendable distinct_follower_sets least_w
 exit 0
 
 == periodic 10 62: no row of levels 48, 56, 62 has period 1..20 below its top 12, 20 or 28 bits (level 40: one row, below the top 28 only)
+
+== used.py 10 34 12 6 (PYTHONPATH=experiments/rigidity1494)
+nodes 47841 on paths to level 34 : 13760
+length 1 limit language 4 used on paths 4 used after level 16 4 used but not allowed 0
+length 2 limit language 15 used on paths 15 used after level 16 15 used but not allowed 0
+length 3 limit language 50 used on paths 50 used after level 16 50 used but not allowed 0
+length 4 limit language 150 used on paths 150 used after level 16 150 used but not allowed 0
+length 5 limit language 451 used on paths 451 used after level 16 451 used but not allowed 0
+length 6 limit language 1305 used on paths 1331 used after level 16 1331 used but not allowed 26
+length 7 limit language 3686 used on paths 3834 used after level 16 3825 used but not allowed 222
+length 8 limit language 10245 used on paths 9790 used after level 16 9742 used but not allowed 1013
+== used.py 10 30 12 12
+nodes 20172 on paths to level 30 : 6137
+length 1 limit language 4 used on paths 4 used after level 16 4 used but not allowed 0
+length 2 limit language 15 used on paths 15 used after level 16 15 used but not allowed 0
+length 3 limit language 50 used on paths 50 used after level 16 50 used but not allowed 0
+length 4 limit language 150 used on paths 148 used after level 16 148 used but not allowed 0
+length 5 limit language 451 used on paths 398 used after level 16 396 used but not allowed 0
+length 6 limit language 1305 used on paths 808 used after level 16 793 used but not allowed 0
+length 7 limit language 3686 used on paths 1183 used after level 16 1148 used but not allowed 0
+length 8 limit language 10245 used on paths 1466 used after level 16 1422 used but not allowed 0
+== used.py 10 36 12 12: used 4 15 50 150 444 1208 2599 4235 of 4 15 50 150 451 1305 3686 10245, none outside
+== used.py 10 36 (no bits dropped): all 4^L words occur, L = 1..8
