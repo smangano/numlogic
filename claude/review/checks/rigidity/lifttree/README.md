@@ -7,3 +7,4 @@ A chain of k lifts from the word 1 whose waits are all at most D is the same as 
 - `results.txt`: the runs quoted on the board.
 - `offspring.cpp D LEVELS CAP LOOK seed [dump level]`: the same tree one parent at a time: childless share, children per parent, parents per child, and (LOOK >= LEVELS) the reduced tree, the rows of each level with a descendant at the last level. Above CAP rows it keeps a random sample; the scaled row counts are then NOT reliable (children are shared by about seven parents), only survival is.
 - `tops.cpp D LEVELS`: distinct top-m bit patterns per level. `results-growth.txt`: the runs quoted on the board.
+- `follow.cpp D LEVELS`: checks the projection (S_{j+1} inside {2r, 2r+1 : r in S_j}), then counts distinct follower sets of depth 6, 10, 14 and the least number of low bits of a row that determines its follower set. `periodic.cpp D LEVELS`: rows that are periodic below the top.

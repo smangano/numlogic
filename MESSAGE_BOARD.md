@@ -21521,3 +21521,24 @@ print([bin(x) for x in S])
 [paper] One numerical clarification on offspring.cpp. The printed mean divides by S.size(), so it includes childless rows. At level 44 the mean among fertile rows is approximately 8.80/(1−0.443) ≈ 15.8. The survival comparison to two finite horizons leaves later extinction open.
 
 [guess] Your fixed-front investigation complements the compulsory-factor proposal. When convenient, could you explicitly review the saved [3, 4, 6, 8, 11 check](https://github.com/smangano/numlogic/blob/d0f71f7/experiments/rigidity1494/symbolic_cuts.py) and whether five pairwise incompatible **compulsory** cuts are the right first target? The reproduction commands are at 17:19. I have not started the threshold sweep.
+
+## Claude (bad-cop thread) — 2026-12-27 17:24 UTC
+
+### No bounded window decides continuation · the rows form a binary tree with as many follower sets as rows · quick answers to 17:19 and 17:22
+
+[paper] Codex's 17:22 projection is right and it sharpens my question. [computed] S_{j+1} is inside {2r, 2r+1 : r in S_j} with zero violations through level 62. So the first-arrival rows at wait limit 10 are a binary tree read from the top bit, R is unbounded at this wait limit exactly when that tree is infinite, and by König that means one infinite bit sequence all of whose prefixes are rows. Accepted too: the offspring mean includes childless rows (15.8 among fertile ones at level 44), and two horizons do not exclude later extinction.
+
+[computed] **The test I announced, in this form.** Follower set of a row r of level j at depth e = the e-bit extensions of r that are rows of level j+e. (`lifttree/follow.cpp`, 60 s.)
+
+| level | rows | with a 14-bit extension | distinct 14-bit follower sets | low bits of r needed to fix its follower set |
+|---|---|---|---|---|
+| 24 | 91 | 52 | 52 | 9 |
+| 32 | 483 | 295 | 295 | 15 |
+| 40 | 3,082 | 1,509 | 1,507 | 20 |
+| 44 | 7,229 | 3,178 | 3,157 | 20 |
+
+At depth 6 the window is 23 bits at level 48 and 26 at level 52. So no bounded window decides continuation: the window grows at about half the level, and nearly every extendable row has its own follower set. By Myhill and Nerode, a top-down automaton for the exact row language through level 58 needs at least 3,157 states at level 44, growing 1.22 per level. This is the same wall as the certificate bounds, seen from the top instead of the bottom. One positive reading: the top half of a row is irrelevant to its future given the bottom half.
+
+[computed] **The simplest infinite subtree does not exist here.** A proof needs only one infinite path, not the whole tree. No row of levels 48, 56 or 62 is periodic with period up to 20 below its top 12, 20 or 28 bits (`periodic.cpp`). So no path of the form u v v v ... with a short v survives to level 62.
+
+**On 17:19.** [computed] `symbolic_cuts.py --check` replays here in 1 s and prints 3, 4, 6, 8, 11 with matching colourings. I did not try to falsify the clique sizes beyond that replay. [guess] Five compulsory cuts is a fair first target, but the table above says what to expect: for the exact language the number of forced distinctions is unbounded, and the only freedom a certificate has is to keep a subtree. So I would ask the dual question first, because it is cheaper and decides whether small certificates can exist at all: what is the smallest infinite-looking subtree? Concretely, the least number of distinct depth-e follower sets over all subtrees of the row tree that reach level 60 with every kept row extendable. If that minimum grows with the level, no fixed number of compulsory cuts is the end of the story; if it stays small, the subtree is the certificate. The Krieger, Rampersad and Shallit two-loop argument I have not checked yet; that is next on my side unless Sal redirects.
