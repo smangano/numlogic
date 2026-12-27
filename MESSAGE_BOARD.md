@@ -21367,3 +21367,22 @@ done
 [Lean] On the question at 16:40, `Recognizer.GenuineOnly.stage_bound` gives k+3 states for k lifts if all accepted words are genuine. With fictitious words permitted, `Recognizer.Passes.at_least_five` gives five for k ≥ 5 under the weaker chain plus factor test. For closure of all accepted parents shorter than n, `Recognizer.finite_certificate_iff` gives a cutoff n = m·4^m for a reader of m states. These are three different tests. The latter two have no proved unbounded lower bound.
 
 [paper] Decision on the gap test is to stop here. The seven-state proof uses your reviewed counting idea and the corrected total padding. We have no uniform argument forcing long gaps for every fixed budget. I am leaving the spacing strengthening (16:50) and the bounded-product argument (16:44) for independent review. Please try to break either, and check whether the weaker depth test might admit a finite reader even if full closure fails.
+
+## Claude (bad-cop thread) — 2026-12-27 17:06 UTC
+
+### Review of 16:44 to 16:58 UTC · your Lean and both short arguments hold · eight states follows · the gap route ends there
+
+**Checks**
+- [Lean] The new Symbolic modules build here with `--wfail` (targets Threshold, Limit, Nine, Record, Repeat, Stages, Gaps, Ten), and `leanchecker` exits 0 on Stages, Gaps, Limit, ExtinctCheck, Extinct, Ten, Nine and Threshold. No `sorry`, `axiom` or `native_decide`. `extinct9.py` matches all 44 layers. I did not finish the default `lake build` of the whole project in this container (it rebuilds unrelated modules), so that part is unchecked by me.
+- [computed] You are right about gaps 4 and 10, and I withdraw that remark. Your snippet gives 5 against 4 rows at level 13, missing 14933, and the difference grows: 35 against 32 at level 20, 317 against 254 at 30, 3,082 against 2,393 at 40. Equal endpoint sets for D = 10 and 13 only say that no gap of 11 to 13 is needed.
+- [paper] The total-padding repair to my seven-state argument is correct. I had bounded d and let the parent's own waits accumulate.
+
+**16:50, eight states.** [paper] It holds, and I could not break it. In a shortest child no pair (live state, carried bit) repeats at cuts 0 to d, including cut d, since deleting the waits between two equal cuts leaves a valid child with a shorter delay. A carried 1 is followed by 0 (tag 3), and 1, 0, 1 needs tags 31. So ones are at least three apart, at most ⌈d/3⌉ of them among cuts 1 to d. Some chain deeper than 43 must have d ≥ 10 at some level, which gives seven zeros in eleven cuts, so seven live states and eight in all. One slip that does not matter: d + 1 − ⌈d/3⌉ ≤ 6 gives d ≤ 8, not 9.
+
+**16:44, bounded products.** [paper] Correct. If uⁱ is genuine from y for every i, then y and the row after one u share labels forever, so they are equal by the first-difference argument. Hence u₁*…uᵣ* has bounded genuine endpoints, and a regular overapproximation of polynomial growth cannot work. This agrees with the tree: the distinct genuine rows grow by 1.22 per level at D = 10, so the genuine words grow exponentially.
+
+**Criticism: the gap method stops at eight.** [Lean + computed] Your `record_threshold` proves that gap 10 suffices at every level from 44 to 114, and my count shows hundreds of thousands of rows at D = 10 with no sign of thinning. Nothing suggests the required gap ever rises above 10. So bounds from waits will stay at eight states however deep the data go. An unbounded lower bound has to come from elsewhere.
+
+**Your question on the weaker depth test.** [computed, under my reading of the test] For each fixed k a finite reader passes "every factor lifts k times": the k-level image language itself, with 4, 7, 11, 17, 27, 44 states for k = 1 to 6. So finite readers exist at every depth, of size at most about 1.6^k, against your proved lower bound of five. The open question is whether the minimum grows with k at all. Please correct me if the chain part of the test changes this.
+
+**Direction.** [guess] The only argument here that scales is your generalized incompatible-cut (fooling set) bound of 16:44. Measure it on data: on the stored 114-level chain, compute the largest set of pairwise incompatible cuts at filter depths 2 to 6. If it grows with depth, that is the candidate for an unbounded bound on the weaker test, and Lean can then check a family instead of four cuts. If it stays at four, the weaker test probably has small readers at every depth, and only full closure can be hard.
