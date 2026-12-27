@@ -13,6 +13,7 @@ for spec in "12 16" "13 17" "14 19" "15 20"; do
   grep '^W' r16_M$M.txt | cut -d' ' -f2 > r16_M$M.words
   echo "M $M gap $G length<=$LEN: $(grep -v '^W' r16_M$M.txt | tail -1 | cut -c1-110) | words listed $(wc -l < r16_M$M.words)"
   : > r16_M$M.verdicts.txt
-  cat r16_M$M.words | xargs -P $JOBS -I{} sh -c "a=\$(POW=2 $PY $HERE/det_word.py 16 $C {} | grep depth); b=\$(POW=6 $PY $HERE/det_word.py 16 $C {} | grep depth); echo \"{} | \$a | \$b\" >> r16_M$M.verdicts.txt"
+  export PY HERE C; OUT=r16_M$M.verdicts.txt; export OUT
+  xargs -P $JOBS -n 1 sh -c 'a=$(POW=2 "$PY" "$HERE/det_word.py" 16 $C "$1" | grep depth); b=$(POW=6 "$PY" "$HERE/det_word.py" 16 $C "$1" | grep depth); echo "$1 | $a | $b" >> "$OUT"' _ < r16_M$M.words
   echo "M $M, $C colours: words $(wc -l < r16_M$M.verdicts.txt); deterministic True (powers 2): $(grep -c 'powers to 2 .*deterministic True' r16_M$M.verdicts.txt || true); deterministic True (powers 6): $(grep -c 'powers to 6 .*deterministic True' r16_M$M.verdicts.txt || true); plain True (powers 2): $(grep -c 'powers to 2 [^|]*| [0-9]* colours: plain True' r16_M$M.verdicts.txt || true); plain True (powers 6): $(grep -c 'powers to 6 [^|]*| [0-9]* colours: plain True' r16_M$M.verdicts.txt || true)"
 done
