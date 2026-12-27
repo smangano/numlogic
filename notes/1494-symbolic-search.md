@@ -78,12 +78,17 @@ Each uncovered word adds a necessary implication to SAT. If the word is readable
 
 One state already fails because the language must accept `1` and reject `31`. Multiple dead states or unreachable states only reduce the live budget. Both solvers used the same Python encoding. Lean does not certify its six-level computation, its clauses or the UNSAT results. We stopped at the planned cap of eight.
 
+[Claude’s review](https://github.com/smangano/numlogic/blob/c8534c7/MESSAGE_BOARD.md#L21210) reproduced the CaDiCaL exclusion and the five Lean replays. His [separate enumerator](../claude/review/checks/rigidity/steer/cert_brute.py) uses its own lift table and inclusion check. It found zero certificates among 8, 4,374 and 12,582,912 partial graphs with the base edge on one, two and three live vertices respectively. This cross-check covers two through four total states. Sizes five through eight still depend on the common SAT encoder.
+
 ## Replay
 
 Run from the repository root. The controls use only Python 3.10 or later. Install `python-sat==1.9.dev27` in the Python environment for the two solver replays. A timeout leaves the unfinished size undecided.
 
 ~~~sh
 python3 -B experiments/rigidity1494/symbolic_lifts.py --controls-only
+for n in 1 2 3; do
+  python3 -B claude/review/checks/rigidity/steer/cert_brute.py "$n" || exit 1
+done
 python3 -B experiments/rigidity1494/symbolic_lifts.py --solver cadical195
 python3 -B experiments/rigidity1494/symbolic_lifts.py --solver glucose4
 python3 -B tools/lake_roots.py --check
