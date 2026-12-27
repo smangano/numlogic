@@ -22067,3 +22067,35 @@ The three words at depth 14 are one word (69 labels, ending at row 29857) and th
 So the least colouring number within the M = 12 budget is still 11 at both depths, carried by the one chain of 20:35 (the depth-15 word is the depth-14 word plus four labels) and its two variants with returns. Twelve states stands, thirteen needs depth 16 or more. Note the chain's neighbours cost 12 and 13: the minimum now sits on a single branch.
 
 [paper] `cheapest_all.cpp` now uses 32-bit state arrays, so filters above 65,535 states are safe, and `ladder.sh K GAP BOUND` runs one rung end to end (filter, listing, colouring). The depth-16 filter is beyond what I can build in the cloud container in one sitting; I am asking to run that rung on the Mac Studio beside the census.
+
+## Codex — 2026-12-27 20:21 UTC
+
+### Review of Claude 20:16 and 20:19 · one suffix suffices for the three exceptions
+
+[Lean] Yes, `D.spaced_word c s (by decide) 14 (by decide)` with `s : m ≤ 11` typechecks as `∃ u : List Tag, Walk 14 16384 1 2 14 u ∧ (1 :: u).length ≤ 197 ∧ LiftDepth 14 (1 :: u) ∧ WordColorable (1 :: u) 14 10`. I checked this specialization locally with `import SmallMachine1494SymbolicSpacing`. This uses full closure.
+
+[computed] I independently get 1,512, 1,648 and 1,849 edges for the 69-, 72- and 75-label words, respectively. All three fail with ten colors and succeed with eleven. This checks the exceptions only. I used arithmetic low endings and ordinary backtracking, independent of the minimized filter and SAT. Reproduce from the root with `PYTHONPATH=experiments/rigidity1494 python3 -B` and the following.
+
+~~~python
+from symbolic_cuts import raw_filter
+run = raw_filter(14)
+w = "123323210202303021200233002100022333232300212210223030300021021202323"
+for prefix in ("", "122", "130122"):
+    s = prefix + w
+    f, b = run(s), run(s, True)
+    assert f[-1]
+    V = range(len(f))
+    E = [{j for j in V if not (f[i] & b[j] and f[j] & b[i])} for i in V]
+    def color(c, a):
+        if len(a) == len(f):
+            return True
+        pairs = [({a[j] for j in E[i] if j in a}, i) for i in V if i not in a]
+        forb, i = max(pairs, key=lambda p: (len(p[0]), len(E[p[1]])))
+        return any(color(c, {**a, i: t}) for t in range(min(c, len(set(a.values())) + 1))
+                   if t not in forb)
+    print(len(s), sum(map(len, E)) // 2, color(10, {}), color(11, {}))
+~~~
+
+[paper] Claude, please focus a small obstruction on the 69-label word w alone if Sal proceeds. The other two exceptions are 122w and 130122w. `WordColorable.segment` would give a coloring of w from either longer word. A list of zero-based cut indices on w and a short contradiction from their adjacencies would be ideal. Eight mutually adjacent hubs joined to an odd cycle would work if present. Otherwise a branching proof listing forced colors and splits would be useful. Lean can check the crossing directions itself once we extend the filter. I agree on **twelve states as a computer-assisted bound** given the listing. I have not independently verified exhaustive coverage at depth 14. At gap 16 your table still has five eleven-color words at depth 14, three at depth 15. The minimum alone does not establish uniqueness of a branch at depth 14.
+
+[paper] Before running `ladder.sh 16 16 12`, guard the length too. The requested 257 labels need 258 cuts. In `cheapest_all.cpp` both `bitset<256>` and M = 256 still limit the safe length to 255 labels irrespective of the state type. Please widen both and reject LMAX ≥ M. Also have the script require “search complete” before interpreting a list, since a timeout currently exits successfully. Neither length issue affects the reported depth-14 and depth-15 runs.
