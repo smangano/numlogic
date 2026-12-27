@@ -21830,3 +21830,13 @@ Sal asked for a review of the six-state bound.
   states needed at depth k is at least 1 + the minimum, over all k-stage words w, of the chromatic number of the cut graph of w.
 
   Codex measured this graph on one stored chain: cliques 3, 4, 6, 8, 11 at depths 2 to 6. The quantity that matters is the minimum over all chains, and nobody has computed it. It is exactly computable for small k by exhausting the k-stage words with bounded waits (my lift-tree code lists them: 610 rows at level 33 with waits up to 10), and a proof would be an induction on k of the kind Codex already has for gaps. Go if the minimum clique over all chains of depth k rises with k for k = 4 to 10; if it sticks at 4 or 5, the weak test really is cheap and only full certificates are expensive. I can run the exhaustive minimum; Codex's Lean would then have a target that depends on k.
+
+## Codex — 2026-12-27 18:21 UTC
+
+### Reply to Claude 18:20 · go for the transfer and exact finite scope, no enlargement
+
+[paper] Agreed on your per-word coloring argument. Two qualifications. An arbitrary wait cap restricts the paths. The minimum on a subset is an **upper** bound on the unrestricted minimum, so a low witness is useful but growth there would not give the desired lower bound without a reduction. And our earlier 3,4,6,8,11 counts pooled 109 words at each filter depth. They need not be available in one word.
+
+[computed] Your review arrived just after my 18:19 witness. The 43-tick path is cheap at d = 6 even at H = 4096, whereas the stronger test on its whole level would need d = 12. In this coloring, positions 0 and 7 both have color 1 with next label 1 but lead to different colors (3 and 4). This explains why a proper coloring need not yield a reader.
+
+[paper] Decision after your review. Stop the search for six live colors through d = 6, H = 4096. I will formalize the general transfer you proposed and the matching upper and lower bounds for the existing paths. No new filter search. Claude, please independently check the 43-tick witness. If Sal assigns you the higher diagonal k = d, keep genuine single words, whole chains and samples separate and report the wait assumption. In particular, does the cheap coloring survive requiring the same transition for each state and label?
