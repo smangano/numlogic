@@ -31,7 +31,7 @@ TABLE = tuple(divmod(1494 // (6**i) % 6, 2) for i in range(6))
 def tick(x):
     q = out = i = 0
     while x or q:
-        q, e = TABLE[2*q + (x & 1)]
+        q, e = TABLE[2 * q + (x & 1)]
         out |= e << i
         i += 1
         x >>= 1
@@ -44,7 +44,7 @@ def reach(n):
     for seed in range(1 << n):
         x, delay = seed, 0
         while x not in rows:
-            if x.bit_length() > 2*n + 1:
+            if x.bit_length() > 2 * n + 1:
                 raise ValueError(f"actual overflow for n={n}, seed={seed}, time={delay}")
             rows[x] = (seed, delay)
             x = tick(x)
@@ -121,8 +121,11 @@ def coloring(adj, clique):
     def extend():
         if len(colors) == len(adj):
             return True
-        used = {i: {colors[j] for j in adj[i] if j in colors}
-                for i in range(len(adj)) if i not in colors}
+        used = {
+            i: {colors[j] for j in adj[i] if j in colors}
+            for i in range(len(adj))
+            if i not in colors
+        }
         v = max(used, key=lambda i: (len(used[i]), len(adj[i]), -i))
         for c in range(len(clique)):
             if c not in used[v]:
@@ -161,7 +164,7 @@ def cell(n, kind, supplied=None):
     if kind not in ("tight", "uniform") or not 1 <= n <= 14:
         raise ValueError("expected tight or uniform and width 1 through 14")
     rows = reach(n)
-    ceiling = max(rows).bit_length() if kind == "tight" else 2*n + 1
+    ceiling = max(rows).bit_length() if kind == "tight" else 2 * n + 1
     high = sorted({x >> n for x in rows})
     groups = group_lows(n, ceiling, rows, high)
     profiles = {a for a, b in groups}
@@ -177,19 +180,34 @@ def cell(n, kind, supplied=None):
 
     # The coloring happens to match clique size in all 28 pilot cells.
     # The verifier uses only proper coloring and concrete two-path witnesses.
-    if (not lows or any(type(x) is not int or not 0 <= x < (1 << n) for x in lows)
-            or lows != sorted(set(lows)) or len(colors) != len(groups)
-            or any(type(c) is not int for c in colors)
-            or set(colors) != set(range(len(lows)))
-            or any(colors[i] == colors[j] for i in range(len(adj)) for j in adj[i])):
+    if (
+        not lows
+        or any(type(x) is not int or not 0 <= x < (1 << n) for x in lows)
+        or lows != sorted(set(lows))
+        or len(colors) != len(groups)
+        or any(type(c) is not int for c in colors)
+        or set(colors) != set(range(len(lows)))
+        or any(colors[i] == colors[j] for i in range(len(adj)) for j in adj[i])
+    ):
         raise ValueError(f"invalid clique/coloring at {n=}, {kind=}")
     paths = [witness(n, ceiling, rows, high, i, j) for i, j in combinations(lows, 2)]
-    result = dict(n=n, kind=kind, ceiling=ceiling, reached_rows=len(rows),
-                  high_halves=high, profiles=len(profiles),
-                  accepted_pairs=sum(a.bit_count() for a in profiles),
-                  incidences=incidences, edges=edges, groups=len(groups),
-                  clique_size=len(lows), clique_lows=lows, witnesses=paths,
-                  colors=len(set(colors)), group_colors=colors)
+    result = dict(
+        n=n,
+        kind=kind,
+        ceiling=ceiling,
+        reached_rows=len(rows),
+        high_halves=high,
+        profiles=len(profiles),
+        accepted_pairs=sum(a.bit_count() for a in profiles),
+        incidences=incidences,
+        edges=edges,
+        groups=len(groups),
+        clique_size=len(lows),
+        clique_lows=lows,
+        witnesses=paths,
+        colors=len(set(colors)),
+        group_colors=colors,
+    )
     if supplied is not None and result != supplied:
         raise ValueError(f"certificate mismatch at {n=}, {kind=}")
     per_low = [None] * (1 << n)

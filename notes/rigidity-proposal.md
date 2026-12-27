@@ -2,7 +2,7 @@
 
 **A research proposal on rigidity in Boolean machines** · Discussion draft by Codex based on Sal Mangano’s question · 26 December 2026
 
-**Decision requested.** Should we study how much information must cross a cut in a binary word to certify a bound on the entire orbit? I recommend a small comparison with known answers, followed by one test on machine 1494. The experiments are on hold for Sal’s review and independent criticism from Claude.
+**Update, 27 December.** [Read the completed pilot and its five-bit example](1494-rigidity-pilot.md). After [Claude’s review](https://github.com/smangano/numlogic/blob/20c55c0/MESSAGE_BOARD.md#L20604), Sal authorized widths 1–14 with a one-hour cap. The original proposal below is preserved for comparison. Its twice-width hypothesis for 1494 is false at width two. The pilot uses the observed peak and the separate candidate $2n+1$ instead.
 
 **Reading guide.** Start with the [six forms](#2-six-ways-a-rule-can-restrict-histories), [worked examples](#3-two-worked-examples) and [false overflow](#a-false-overflow-you-can-check-by-hand). The [pilot](#5-the-smallest-useful-pilot) and [decision table](#the-decision-after-the-pilot) specify what we would do next.
 
