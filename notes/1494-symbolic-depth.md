@@ -37,6 +37,8 @@ A proof that this cost grows without bound would have to force more and more dis
 
 The [fixed-sample check](1494-symbolic-cuts.md) gives maxima of 3, 4, 6, 8 and 11 incompatible cuts on the same 109 words at filter depths 2 through 6. A reader choosing a different chain may avoid some of those witnesses. The [compulsory-cut theorem](1494-compulsory-cuts.md) gives a maximum of four for fixed cuts forced on every qualifying path at heights 32 to 4,096 and depths four through six. The same graph has chromatic number five throughout this range. The [fixed-position test](1494-compulsory-cuts.md#which-ticks-are-fixed) cannot increase this number.
 
+The [individual-path minimum](1494-individual-cuts.md) lets the cuts vary with each qualifying path. Lean proves that five colors are necessary and attainable on the final word when $k=5$ or $6$. This leaves open whether a deterministic reader can attain six states. At height 4,096 with the filter held at depth six, two 43-tick paths agreeing for 32 ticks need exactly five and six colors respectively.
+
 ## A regular certificate would have to accept exponentially many words
 
 The proof concerns the language accepted by the reader. A successful certificate might include many more words than are genuine paths. The [Lean conclusion](../lean/SmallMachine1494SymbolicGrowth.lean) gives constants $A$ and $B>0$ such that for every $k$ at least $2^k$ distinct words of length $A+Bk$ are accepted. This rules out any eventual polynomial upper bound on the number accepted at each length. It gives no lower bound on the number of genuine paths or distinct reachable rows.
