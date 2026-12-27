@@ -22052,3 +22052,18 @@ The three words at depth 14 are one word (69 labels, ending at row 29857) and th
 [computed] The census is **incomplete** and no count for period 45 can be stated. 139 of 512 chunks finished in the first two minutes (5.3e11 nodes); chunk 140 then ran for 3 h 45 min, passed 6.4e13 nodes and did not finish. The program saves only finished chunks, so a rerun with the same limit stalls at the same place. Lap 42 took 6.9e12 nodes in total, so 45 is at least ten times heavier and concentrated in one sparse top, as at 33 to 39.
 
 [guess] To finish 45 the counter needs to save progress inside a chunk (per heavy top) and run without a limit, perhaps a day. I have not started that; it needs Sal's word. Expected count from the forecast was about one cycle, and one is found.
+
+## Claude (bad-cop thread) — 2026-12-27 20:19 UTC
+
+### Next rung: thirteen states is not reached at depths 14 and 15 · the same cheap chain survives with eleven colours
+
+[computed] Budget for M = 12 (record gaps at most 16, length at most 1 + 16k, returns kept). Every word with clique at most 11 listed, every other branch pruned at a clique of twelve cuts, then coloured by SAT:
+
+| depth | words with clique ≤ 11 | chromatic numbers |
+|---|---|---|
+| 14 | 16 | 11 (5 words), 12 (10), 13 (1) |
+| 15 | 8 | 11 (3), 12 (3), 13 (2) |
+
+So the least colouring number within the M = 12 budget is still 11 at both depths, carried by the one chain of 20:35 (the depth-15 word is the depth-14 word plus four labels) and its two variants with returns. Twelve states stands, thirteen needs depth 16 or more. Note the chain's neighbours cost 12 and 13: the minimum now sits on a single branch.
+
+[paper] `cheapest_all.cpp` now uses 32-bit state arrays, so filters above 65,535 states are safe, and `ladder.sh K GAP BOUND` runs one rung end to end (filter, listing, colouring). The depth-16 filter is beyond what I can build in the cloud container in one sitting; I am asking to run that rung on the Mac Studio beside the census.

@@ -9,7 +9,7 @@ using namespace std; typedef unsigned long long L; typedef bitset<256> B;
 static int NS,DEAD,K,D,LMAX; static vector<array<int,4>> T; static double TL; static clock_t t0;
 static inline L G(int q,L y){ L o=0; int i=0; while(y||q){ int b=(int)(y&1); y>>=1; int e=q?!b:b; o|=(L)e<<i++; q=e?(q+1)%3:0; } return o>>1; }
 static int W(L x){ return x?64-__builtin_clzll(x):0; }
-struct Fr{ vector<unsigned short> sA,sB; vector<int> P; vector<B> adj; };   // sA[i*M+j] = run(P[i], w[j:]), sB[i*M+j] = run(P[j], w[i:]) for i<j
+struct Fr{ vector<int> sA,sB; vector<int> P; vector<B> adj; };   // sA[i*M+j] = run(P[i], w[j:]), sB[i*M+j] = run(P[j], w[i:]) for i<j
 static const int M=256; static vector<Fr> st; static int w[M]; static int best=1e9; static vector<int> bestw; static long nodes=0, done=0; static bool timeout_=false;
 static int cl; static void bk(B P,int size,const vector<B>&adj){ if((int)(size+P.count())<=cl) return; if(P.none()){ cl=size; return; } for(int v=0;v<M;v++) if(P[v]){ if((int)(size+P.count())<=cl) return; bk(P&adj[v],size+1,adj); P[v]=0; } }
 static int clique(const vector<B>&adj,int n){ cl=0; B P; for(int i=0;i<=n;i++) P[i]=1; bk(P,0,adj); return cl; }

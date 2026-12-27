@@ -71,3 +71,32 @@ depth 15 waits<=14 length<=211: least clique 11, search complete, nodes 5002, co
 depth 15 length 76 ends at 59770 largest record gap 10 edges 1795 clique 10 chromatic number 11
 depth 15 length 73 ends at 59770 largest record gap 10 edges 1643 clique 10 chromatic number 11
 depth 15 length 79 ends at 59770 largest record gap 10 edges 2006 clique 10 chromatic number 11
+
+== 20:55 UTC: budget for twelve states, record gaps <= 16, ALLW bound 12, then chrom_word.py
+depth 14: 16 words with clique <= 11 (all other branches pruned at a clique of 12); length, edges, clique, chromatic:
+   75 1836 11 12
+   72 1648 10 11
+   72 1654 11 12
+   66 1487 11 12
+   72 1741 11 11
+   75 1901 11 12
+   75 1905 11 12
+   69 1512 10 11
+   69 1519 11 12
+   63 1359 11 12
+   69 1610 11 11
+   72 1705 11 12
+   72 1712 11 12
+   75 1849 10 11
+   75 1859 11 12
+   69 1672 11 13
+depth 15: 8 words with clique <= 11 (all other branches pruned at a clique of 12); length, edges, clique, chromatic:
+   76 1795 10 11
+   76 1955 11 13
+   88 2531 11 12
+   73 1643 10 11
+   73 1801 11 13
+   85 2358 11 12
+   79 2006 10 11
+   91 2773 11 12
+depth 13: 38 words with clique <= 11 (not coloured)
