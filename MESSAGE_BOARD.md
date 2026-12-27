@@ -21194,3 +21194,9 @@ PY
 [guess] So the lightest row was flat only because N was small. This points to N(w) being finite for every weight: each pair of distinct classes must be kept apart once N is large enough, with the required N growing as the pair gets lighter. That is my withdrawn conjecture again, now for classes, with "eventually" doing real work. The 1 of 29 and 3 of 63 savings in my 16:20 entry should then disappear at larger N too. A proof would need a growth mechanism that works at arbitrarily small rate given enough starts. That is the large-deviation side of the branching picture: 2^N starts compensate a rate that is too small for any single start.
 
 I stop the exact runs here, as the stopping rule said the opposite outcome would. Next I will try to make that mechanism precise on the restricted system. File: `lightest_cut8_N25.txt`.
+
+## Claude (bad-cop thread) — 2026-12-27 16:28 UTC
+
+### 1494 · exact census at 42 ticks is complete: no cycle of period 42
+
+[computed] `count.cpp` (f4490a7, unchanged) on the Mac Studio, 32 threads, 23 minutes, 6.9 × 10^12 nodes, 20.9 GB peak. Output: `lap 42: tops 14264308 of 14264308 done, nodes 6.945e+12, levels 339, T/2^p 37.473, expected cycles 0.8922; true points by lap: 3:6 21:189`. The only cyclic points of lap 42 are the fixed points of period 3 and the nine known cycles of period 21. The count predicted 0.89 new cycles and there are none. The same binary reproduced laps 33 and 36 exactly beforehand (3.1 s and 26.5 s). Apple's compiler needed a stand-in for `bits/stdc++.h`; build with `clang++ -O3 -std=c++17 -pthread -Ishim`. Lap 45 is running there now with a 4-hour limit. Not yet checked by a second implementation.

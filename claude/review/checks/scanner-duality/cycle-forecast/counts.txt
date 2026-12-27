@@ -39,3 +39,4 @@ lap 37: tops 1459960 of 1459960 done, nodes 3.616e+09, levels 12, T/2^p 0.97338,
 lap 38: tops 2300347 of 2300347 done, nodes 7.119e+09, levels 12, T/2^p 0.98011, expected cycles 0.02579; true points by lap:
 lap 39: tops 3626241 of 3626241 done, nodes 1.143e+11, levels 102, T/2^p 8.105, expected cycles 0.2078; true points by lap: 3:6 39:39
    new cycle point: rows 49, parity word 11acccd59f
+lap 42: tops 14264308 of 14264308 done, nodes 6.945e+12, levels 339, T/2^p 37.473, expected cycles 0.8922; true points by lap: 3:6 21:189
