@@ -1,4 +1,5 @@
 import SmallMachine1494SymbolicPlateau
+import SmallMachine1494SymbolicSix
 
 /-!
 # Five colors suffice for all compulsory cuts through height 4096 and depth six
@@ -71,5 +72,24 @@ theorem compulsory_five_colorable {H d n : Nat} (hi : H ≤ 4096) (depth : d ≤
     exact right _ (same ▸ left)
   apply ((accepted_depth6 pass).of_le depth).segment
   exact ⟨a, b, by simp only [List.append_assoc]⟩
+
+/-- Every finite list of compulsory cuts can be colored, with all
+same-color crossings admitting d free lifts. -/
+def CutsColorable (H d r : Nat) : Prop :=
+  ∀ (n : Nat) (u v : Fin n → List Tag), (∀ i, Compulsory H d (u i ++ v i)) →
+    ∃ c : Fin n → Fin r, ∀ i j, c i = c j → LiftDepth d (u i ++ v j)
+
+/-- Exact for cut conflicts, without a claim that any coloring is a DFA. -/
+theorem compulsory_chromatic_five {H d : Nat} (lo : 32 ≤ H) (hi : H ≤ 4096)
+    (shallow : 4 ≤ d) (deep : d ≤ 6) :
+    CutsColorable H d 5 ∧ ¬ CutsColorable H d 4 := by
+  refine ⟨fun _ => compulsory_five_colorable hi deep, ?_⟩
+  intro four
+  obtain ⟨u,v,required,impossible⟩ := seven_on_each
+  have must (i : Fin 7) : Compulsory H d (u i ++ v i) := by
+    intro w z path high lifts
+    exact required w z path (Nat.le_trans lo high) (depth4_accepted (lifts.of_le shallow)) i
+  obtain ⟨c,ok⟩ := four 7 u v must
+  exact impossible c fun i j bad same => depth4_accepted ((ok i j same).of_le shallow) bad
 
 end SmallMachine1494Symbolic

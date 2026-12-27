@@ -360,6 +360,7 @@ roots = [
   "SmallMachine1494SwapExamples",
   "SmallMachine1494SwapOrbit",
   "SmallMachine1494Symbolic",
+  "SmallMachine1494SymbolicAnchors",
   "SmallMachine1494SymbolicBound",
   "SmallMachine1494SymbolicBranch",
   "SmallMachine1494SymbolicCeiling",

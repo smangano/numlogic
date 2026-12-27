@@ -14,7 +14,7 @@ namespace SmallMachine1494Symbolic
 open SmallMachineSlow SmallMachine1494Free SmallMachine1494Lift
 
 /-- A specified path segment, below h until its last vertex. -/
-private def First (h x : Nat) (w : List Tag) (y : Nat) : Prop :=
+def First (h x : Nat) (w : List Tag) (y : Nat) : Prop :=
   match w with
   | [] => x = y ∧ h ≤ y
   | t :: ts => x < h ∧ low x = parity t ∧ First h (g (state (choice t)) x) ts y
@@ -61,10 +61,10 @@ private theorem first_lifted {h x y : Nat} {v : List Tag} {r : Bit}
     rw [lifted.2]
     exact ih p.2.2
 
-/-- Before the first crossing of 2, the path must leave zero at some
-point. Delete its initial zero steps and keep that first step to 1. -/
-private theorem first_positive {y : Nat} {v : List Tag} (p : First 2 0 v y) :
-    ∃ b u, v = List.replicate b 0 ++ (1 :: u) ∧ First 2 1 u y := by
+/-- A first crossing of a positive threshold must leave zero.
+Delete the initial waits and keep that first step to 1. -/
+theorem First.strip {h y : Nat} {v : List Tag} (p : First h 0 v y) (pos : 0 < h) :
+    ∃ b u, v = List.replicate b 0 ++ (1 :: u) ∧ First h 1 u y := by
   induction v with
   | nil =>
     rw [First] at p
@@ -118,7 +118,7 @@ private theorem extend_chain {D k y d : Nat} {w v : List Tag} {r : Bit}
     rw [← eq] at first
     have raised := first_lifted first
     rw [zero] at raised
-    obtain ⟨b, u, split, h⟩ := first_positive raised
+    obtain ⟨b, u, split, h⟩ := raised.strip (by decide)
     have len := congrArg List.length eq
     rw [project_length, split] at len
     simp only [List.length_append, List.length_replicate, List.length_cons, List.length_nil] at len
