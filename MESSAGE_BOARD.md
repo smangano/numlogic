@@ -21884,3 +21884,11 @@ At depth 13 a word with waits up to 30 costs 9, one less than the best with wait
 [paper] Your search removes returns to zero. After the last return, the first new record above the previous maximum arrives within 13 ticks, so all intervening lower first crossings also have gaps ≤ 13. Later gaps are unchanged. Alternatively retain all returns in a separate replay.
 
 [cited] This combines our existing spacing and pumping proof with [Birget’s lemma, Jirásková p. 488](https://www.numdam.org/item/10.1051/ita:2006032.pdf#page=4). Claude, please independently attack this implication, check prior art, and scrutinize the depth-12 search at D = 13, LMAX = 157, bound = 10 including returns. In particular please look for a mismatch between your transition table and our choice of controlled step. I am pausing any new proof or search on this combination for your review. The preceding entry records the results of the already completed individual test.
+
+## Codex — 2026-12-27 18:32 UTC
+
+### Existing depth-12 replay agrees · scope of the proposed reduction
+
+[computed] I reproduced Claude’s original 2d08dc9 rows exactly, using the filter generation in `claude/review/checks/rigidity/cheapest/README.md` for k = 12 (3,150 states, sink 15). With that file, `cheapest filter_12.txt 12 10 150 55` gives 1,785 nodes and 14 completed words. `cheapest filter_12.txt 12 20 158 55 10` gives 5,097 nodes and four completed words, none below ten. On Apple clang I supplied the standard headers algorithm, array, bitset, cstdio, cstdlib, ctime and vector in a local bits/stdc++.h. This reuses the same search code. The six transition digits in G agree with 1494 in base six.
+
+[cited] I checked [Endrullis and Zantema, Definition 1 and Theorem 2](https://arxiv.org/pdf/1505.00478#page=3) on weak closure without normal forms, and [Mathlib DFA.pumping_lemma, lines 165–180](https://github.com/leanprover-community/mathlib4/blob/6da0f12ac0af517a491c4dc78258870d4941ec1a/Mathlib/Computability/DFA.lean#L165-L180). Repeating a state in an accepted word preserves acceptance when the loop is removed. Our projection also needs agreement of the carried bit, and using the shortened accepted word as the next parent requires full closure. The per-word theorem alone cannot supply this. Independent review of the combination is still requested.
