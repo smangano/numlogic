@@ -1,0 +1,149 @@
+n,stage,start,policy,seed,baseline,height,initial,peak,bits,admitted,cuts,steps,saved
+14,main,exact,single,42,66,19,66,27,5,22142,10,add2 add2 add3 add0 remove4 add4 remove0 add2,0
+14,main,exact,single,442,66,19,66,47,6,20775,8 9,add0 add0,0
+14,main,exact,single,8442,66,19,66,26,5,23326,9 10,add2 add2 add1 add3 add4 remove0 add2 remove4 add1 remove1 remove0 add0,0
+14,main,exact,both,42,66,19,66,26,5,22662,10,add2 add2 trim0 close4 close1 add5 add1 remove1,0
+14,main,exact,both,442,66,19,66,26,5,24008,9 10,add0 add0 trim1 close2 close4 close2 add2 close0 add2,0
+14,main,exact,both,8442,66,19,66,26,5,22357,9 10,add2 trim5 trim1 trim5 trim5 close4 trim1 remove1,0
+14,main,project,single,42,66,19,43,27,5,26873,10 11,add4 add2 remove0 add1 add2,0
+14,main,project,single,442,66,19,43,28,5,23253,10,add5 remove0 remove4 add1,0
+14,main,project,single,8442,66,19,43,26,5,27330,10 11,add4 remove5 add2 add3 add0,0
+14,main,project,both,42,66,19,43,25,5,23273,9 10,trim1 remove1 trim2 close2 close5 trim2 add2,1
+14,main,project,both,442,66,19,43,28,5,27135,10,add5 remove0 remove4 close1 add4 remove4 add4,0
+14,main,project,both,8442,66,19,43,26,5,27330,10 11,add4 remove5 add2 add3 add0,0
+15,main,exact,single,42,82,21,82,35,6,45521,10 11,add3 add5 add4 add2 add1 remove4 add1 remove2 remove5 add1 remove5 add2,0
+15,main,exact,single,442,82,21,82,36,6,48060,11,add1 add2 add4 add4 add2 remove4 add2 remove5 add1 remove4 add2 remove4 add5,0
+15,main,exact,single,8442,82,21,82,35,6,49031,10 11,add1 add2 add0 add5 remove4 add4 remove5 add1 add1 remove2 remove4 remove4 add2,0
+15,main,exact,both,42,82,21,82,35,6,45580,10,add3 trim4 trim0 trim5 close2 trim2 add2 add4 add2 remove4,0
+15,main,exact,both,442,82,21,82,35,6,46761,10,add1 trim1 add2 add2 trim4 add0 remove5 add4 add3 remove4,0
+15,main,exact,both,8442,82,21,82,34,6,46037,10 11 12,add1 add2 trim5 add1 trim5 trim4 close2 add2 add4 remove1 add0 remove4 add2,0
+15,main,project,single,42,82,21,50,40,6,72493,10 11,add4 add1,0
+15,main,project,single,442,82,21,50,40,6,66919,10 11,add2 add1,0
+15,main,project,single,8442,82,21,50,40,6,63078,10 11,add2 add1,0
+15,main,project,both,42,82,21,50,40,6,72493,10 11,add4 add1,0
+15,main,project,both,442,82,21,50,40,6,66919,10 11,add2 add1,0
+15,main,project,both,8442,82,21,50,40,6,63078,10 11,add2 add1,0
+15,followup,exact,both,0,82,21,82,35,6,53322,11,add4 trim4 add4 add2 trim2 add2 remove1 close5 close5 trim4,0
+15,followup,exact,both,1,82,21,82,35,6,46597,10,add1 add5 trim5 add4 trim5 trim5 close2 add4 close1 add2 close0,0
+15,followup,exact,both,2,82,21,82,34,6,48076,10 11,add4 trim3 add4 trim5 trim2 trim5 close2 close2 close1 add4,0
+15,followup,exact,both,3,82,21,82,34,6,56416,11,add0 add3 add3 trim4 trim4 trim4 add2 add2 add2,0
+15,followup,exact,both,4,82,21,82,35,6,45750,11,add4 trim3 trim1 add0 close4 trim2 close4 close4 remove4 add2,0
+15,followup,exact,both,5,82,21,82,35,6,50837,11,add4 trim3 close4 trim5 trim0 add4 remove1 add4,0
+15,followup,exact,both,6,82,21,82,36,6,48932,11 12,add1 add3 add1 add4 close2 trim2 remove1 trim5 add2 add5,0
+15,followup,exact,both,7,82,21,82,36,6,45115,11,add1 trim4 add1 trim5 close2 add4 close5 close2,0
+15,followup,exact,both,8,82,21,82,36,6,45842,11,add1 trim0 trim1 close2 close1 add0 remove2 close1 close2 add4 remove4 add2,0
+15,followup,exact,both,9,82,21,82,34,6,48365,10 11,add4 trim4 trim5 add5 trim3 close4 add0 remove4 add2 remove4 add5,0
+15,followup,exact,both,10,82,21,82,36,6,46279,11,add0 trim1 trim4 add2 trim3 close2 close2 trim1 add5 remove4 add2,0
+15,followup,exact,both,11,82,21,82,37,6,46345,11,add4 trim2 trim0 add4 close5 remove0 add0 trim5 trim3 add2,0
+15,followup,exact,both,12,82,21,82,36,6,45211,10,add1 trim0 trim5 add4 close2 add0 remove1,0
+15,followup,exact,both,13,82,21,82,35,6,47547,10 11,add4 trim3 add5 add3 trim2 trim5 close2 trim4 add0 add1,0
+15,followup,exact,both,14,82,21,82,34,6,49945,10,add1 trim2 trim1 trim4 close2 add5 remove4 add4 add2,0
+15,followup,exact,both,15,82,21,82,35,6,45773,11,add4 trim0 trim4 trim2 close5 trim5 close2 close4,0
+15,followup,project,both,0,82,21,50,40,6,70596,10 11,add2 add4,0
+15,followup,project,both,1,82,21,50,32,5,67954,11,add5 add4 remove5 add1 add2 add2 add2 remove3 trim5 add4 add1,0
+15,followup,project,both,2,82,21,50,40,6,72228,10,add4 add2,0
+15,followup,project,both,3,82,21,50,32,5,67790,10 11,add2 add0 add2 trim5 add0 remove2 add0,0
+15,followup,project,both,4,82,21,50,31,5,67015,9 10 11,add5 add2 add2 remove2 add2 trim2 add3 add2 trim2 add0 add1,0
+15,followup,project,both,5,82,21,50,40,6,60897,10 11,add2 add1,0
+15,followup,project,both,6,82,21,50,31,5,61559,10,add5 add0 add0 trim5 add0 remove5 add0 add2 remove1 add1 add3 remove1 add1,1
+15,followup,project,both,7,82,21,50,36,6,75751,10,add4 add1 remove5 add1 add3 add0,0
+15,followup,project,both,8,82,21,50,34,6,66637,10,add5 add2 add0 remove4 add2 add4 add2,0
+15,followup,project,both,9,82,21,50,41,6,62873,11,add2 add1,0
+15,followup,project,both,10,82,21,50,34,6,62607,10 11,add5 add1 add2 remove4 add2 add2 add2,0
+15,followup,project,both,11,82,21,50,40,6,66209,10 11,add5 add5,0
+15,followup,project,both,12,82,21,50,38,6,80105,10 11,add5 add2 add4 add2 add1,0
+15,followup,project,both,13,82,21,50,36,6,56373,10,add4 add1 remove1 remove4 add1,0
+15,followup,project,both,14,82,21,50,39,6,77048,10 11,add5 add2 add4,0
+15,followup,project,both,15,82,21,50,39,6,76333,10,add5 add2 add0 add1,0
+16,main,exact,single,42,169,27,169,91,7,94190,12,add5 add5 add2 add4 add2 add1 remove1 add5 remove4 add4 remove4 add0 remove4 remove4 remove1,0
+16,main,exact,single,442,169,27,169,87,7,101023,12,add5 add2 add2 add2 add2 add1 remove2 add4 remove2 add4 remove4 add2 remove2 add1,0
+16,main,exact,single,8442,169,27,169,89,7,100147,12,add2 add2 add2 add2 remove5 add1 add1 remove0 add4 remove5 add0 add0 remove2 remove4 add4,0
+16,main,exact,both,42,169,27,169,85,7,92520,12 13,add5 add5 trim5 trim4 close2 trim2 add3 add2 remove2 add2 add2 add2 add2 add2 remove4 remove3,1
+16,main,exact,both,442,169,27,169,94,7,92890,12,add5 add2 trim4 trim3 trim2 add1 trim4 remove4,0
+16,main,exact,both,8442,169,27,169,92,7,113006,12 13,add2 add2 add2 trim2 trim5 add4 trim1 add4 add3,0
+16,main,project,single,42,169,27,145,88,7,100531,12,add2 add1 add2 remove4 add4 add4 remove4 add4 add1 remove5 remove4 add3,0
+16,main,project,single,442,169,27,145,86,7,94210,12 13,add2 add5 add2 remove5 add1 remove4 remove4 add0 remove1 add3 remove4,0
+16,main,project,single,8442,169,27,145,88,7,116549,12,add1 add0 add4 remove2 add5 add4 remove4 add2 add2 add2,0
+16,main,project,both,42,169,27,145,91,7,95295,12,close2 add1 add3 remove1 remove4 trim5 remove5,0
+16,main,project,both,442,169,27,145,87,7,96250,12 13,close2 add1 add2 add4 remove1 add2 remove2,0
+16,main,project,both,8442,169,27,145,86,7,109051,12 13,close2 add2 add5 add4 add4 add1 add3 remove3 remove4 add2 add2 add2,0
+17,main,exact,single,42,263,27,263,132,8,195174,13,add2 add5 add4 add4 add1 remove5 add1 add5 remove5 add1 add1 remove5 add0 remove1 add1 remove4,0
+17,main,exact,single,442,263,27,263,132,8,185008,13,add2 add0 add0 add4 add2 remove4 add3 remove1 add2 add4 add3 remove2 remove2 add2 remove4 remove5,0
+17,main,exact,single,8442,263,27,263,162,8,185193,12,add2 add4 add4 add5 add2 remove2,0
+17,main,exact,both,42,263,27,263,127,7,225566,13,add2 add5 add4 trim2 add2 trim5 trim5 add1 add1 remove5 add4 remove4 add5 add4,0
+17,main,exact,both,442,263,27,263,133,8,211462,13,add2 add0 trim0 trim0 add5 add0 remove4 close5 trim5 add4,0
+17,main,exact,both,8442,263,27,263,126,7,193076,13,add2 add4 trim5 trim5 add5 trim2 trim1 trim2 add4 add4 add1 add5 add2 remove5 add0 remove4,0
+17,main,project,single,42,263,27,228,138,8,278435,13,add5 add2 remove5 add2 add1 remove4 add3 add1 add2 add2 add2,0
+17,main,project,single,442,263,27,228,131,8,225100,14,add1 add2 add5 add2 remove2 add5 add2 remove4 add2,0
+17,main,project,single,8442,263,27,228,127,7,231699,13,add2 add2 add5 remove5 add1 add4 add3 remove5 add2 remove4 add2 add5,0
+17,main,project,both,42,263,27,228,129,8,237002,13,trim2 trim1 close5 add4 remove3 add1 add2 add2 add2,0
+17,main,project,both,442,263,27,228,137,8,247290,13,trim5 add3 add4 add2 add4 remove5 add2 add5,0
+17,main,project,both,8442,263,27,228,125,7,242664,13,trim5 add5 add5 remove4 add1 add3 remove5 add4 remove4 add4 add2 remove4 add4,1
+18,main,exact,single,42,310,27,310,138,8,435703,14,add2 add2 add1 add4 add0 add2 add1 remove2 add5 remove5 remove4 add5 add2 add2,0
+18,main,exact,single,442,310,27,310,136,8,407399,13,add2 add1 add0 add4 add1 remove2 add4 remove5 add5 add5 remove3 add5 remove4 add2 remove4 add5,0
+18,main,exact,single,8442,310,27,310,133,8,418328,13 14,add2 add1 add5 add5 add3 add5 remove5 add2 remove2 add2 add2 remove5 add2 add5 add2 add2,0
+18,main,exact,both,42,310,27,310,132,8,423762,13,add2 add2 add1 trim0 trim2 add2 add4 remove5 add2 remove1 add2 remove4 add2 add2 remove1 add4,0
+18,main,exact,both,442,310,27,310,141,8,371628,13 14,add2 add1 add0 add4 trim5 trim2 add5 add2 remove4,0
+18,main,exact,both,8442,310,27,310,144,8,375457,13,add2 add1 trim2 trim1 add4 add1 trim4 add4 remove5,0
+18,main,project,single,42,310,27,223,130,8,396232,13,add2 add2 add4 add2 remove5 add5 remove5 add2 add2 remove4 add2 remove5 add2,0
+18,main,project,single,442,310,27,223,146,8,418377,14,add2 add2 add3 remove4 add5,0
+18,main,project,single,8442,310,27,223,137,8,489229,14,add2 add2 add5 add2 remove4 add2 add2 add1,0
+18,main,project,both,42,310,27,223,130,8,396232,13,add2 add2 add4 add2 remove5 add5 remove5 add2 add2 remove4 add2 remove5 add2,0
+18,main,project,both,442,310,27,223,132,8,463139,13,trim0 add4 add2 add2 remove4 add1 remove5 add1 remove4 add1 add4,0
+18,main,project,both,8442,310,27,223,137,8,489229,14,add2 add2 add5 add2 remove4 add2 add2 add1,0
+18,followup,exact,both,0,310,27,310,142,8,398508,13,add3 add1 trim5 trim0 trim2 add5 add2 add5 add4 remove2 add5,0
+18,followup,exact,both,1,310,27,310,145,8,408087,13,add2 add2 add4 trim2 trim4 trim5 trim5 add2,0
+18,followup,exact,both,2,310,27,310,137,8,408222,13,add5 add1 add1 add2 trim2 trim2 add2 add2 remove1 add2 remove4 add2 add2 add2 add2 add2,0
+18,followup,exact,both,3,310,27,310,139,8,409847,13 14,add0 add4 trim2 trim1 add5 add5 add5 remove4 add4 remove4 add0 remove5 add4,0
+18,followup,exact,both,4,310,27,310,137,8,383886,13,add2 add1 add4 trim2 trim2 add4 add5 remove4 add1 remove4 add2 remove2 add2 add2 add2 remove4,0
+18,followup,exact,both,5,310,27,310,135,8,392954,13,add2 add4 trim2 trim2 trim1 trim2 add5 add5 add2 add2 add5 add2 remove2 add2 remove4 add5,0
+18,followup,exact,both,6,310,27,310,139,8,358434,13,add2 add2 add4 trim2 trim2 close0 add1 add2 remove2 add2 remove5,0
+18,followup,exact,both,7,310,27,310,134,8,404085,14,add5 add4 trim2 add3 add1 add0 add1 remove1 add2 add5 remove5 add2 add2,0
+18,followup,exact,both,8,310,27,310,135,8,379578,13 14,add5 add3 trim5 trim1 trim1 add4 add1 remove2 add0 remove1 add1 remove5 add2 remove1 remove1 add2,0
+18,followup,exact,both,9,310,27,310,125,7,386217,13,add2 add2 add1 add4 trim5 trim5 trim2 add3 remove4 add5 remove4 add5 remove4 add2 remove4 add2,0
+18,followup,exact,both,10,310,27,310,132,8,401626,14,add2 add4 add3 add1 add2 trim2 trim2 add4 remove1 add1 remove4 add1 remove4 add2 add2,0
+18,followup,exact,both,11,310,27,310,138,8,423827,14,add2 add4 add4 add4 add4 add2 remove5 add5 remove5 add1 remove5 add2 add2 remove4 add2 add2,0
+18,followup,exact,both,12,310,27,310,143,8,368767,13,add2 add2 add5 trim2 add2 add2 add5 remove4 add0 remove5,0
+18,followup,exact,both,13,310,27,310,131,8,363400,13,add5 add4 add0 add4 trim2 trim2 trim4 add5 remove5 add2 add2 add2 remove1 add2 remove1,0
+18,followup,exact,both,14,310,27,310,135,8,360113,13,add2 add4 trim2 trim1 trim5 trim2 add2 trim2 add2 trim2 add4 remove5 add2,0
+18,followup,exact,both,15,310,27,310,140,8,387539,13 14,add5 add1 add5 add2 trim5 trim2 add4 remove5 add2 remove5 remove3 add2,0
+18,followup,project,both,0,310,27,223,124,7,387893,14,add2 add4 add2 remove4 add5 add2 remove4 add2 add2 add2 remove4 add5 remove4 add5 add2 add2,0
+18,followup,project,both,1,310,27,223,142,8,429013,14,add2 add2 add3 remove1 add4 remove4 add5,0
+18,followup,project,both,2,310,27,223,133,8,428809,14,add2 add1 add5 add1 remove1 add2 remove4 add2 add5 add2,0
+18,followup,project,both,3,310,27,223,121,7,381573,13 14,add2 add2 add1 remove5 remove4 add4 add1 remove1 add1 remove4 add2 add2 remove5 add3 remove4 add2,1
+18,followup,project,both,4,310,27,223,130,8,396513,13,add2 add4 add4 remove4 add5 add2 remove5 add5 add2 add2,0
+18,followup,project,both,5,310,27,223,126,7,397341,13,add2 add1 add2 remove4 add1 add4 remove5 add5 add2 remove4 add2 add2 remove5 add3 remove4 add2,0
+18,followup,project,both,6,310,27,223,129,8,427346,13 14,add2 add0 add1 remove2 add4 add2 add4 add2 add2 remove4 add4 remove1 add2 add2 add2,0
+18,followup,project,both,7,310,27,223,131,8,433102,13,add2 add1 add5 remove2 add1 add5 add4 remove2 add5 add5 add2,0
+18,followup,project,both,8,310,27,223,127,7,376948,13 14,add2 add5 add3 remove2 add1 add2 remove0 add0 add5 remove5 add2 remove2,0
+18,followup,project,both,9,310,27,223,127,7,368130,13,add2 add1 remove2 add2 add2 add5 remove1 add5 add2 remove5 add2 remove2,0
+18,followup,project,both,10,310,27,223,128,7,407771,13,add2 add4 add3 remove5 add2 add4 add5 add2 remove1 add5 add4 remove1 add4 add1 add5 remove4,0
+18,followup,project,both,11,310,27,223,126,7,405750,13,add2 add1 add5 add4 remove5 add1 add2 add2 add2 remove4 add2 add1 remove4 add5 add2,0
+18,followup,project,both,12,310,27,223,131,8,415443,14,add2 add2 add4 remove4 add5 remove5 add2 add1 add2 remove1 add5 add2,0
+18,followup,project,both,13,310,27,223,132,8,400718,13,add2 add2 add4 remove1 add5 add0 remove2 add5 add2 remove4 add2,0
+18,followup,project,both,14,310,27,223,126,7,378607,13,add2 add4 add4 remove4 add3 remove4 add5 add2 remove4 add2 add2 remove5 add2,0
+18,followup,project,both,15,310,27,223,130,8,392149,13 14,add2 add5 add5 remove4 add1 add5 remove4 add2 add2 add2 remove1 add5 add2,0
+19,main,exact,single,42,343,28,343,162,8,811667,14,add2 add5 add4 add5 add4 add2 remove5 add2 add2 remove1 add2 remove0 add4,0
+19,main,exact,single,442,343,28,343,164,8,757974,14,add2 add2 add5 add5 add2 add4 add1 remove5 add2 add2 add2 remove5 add4 remove2,0
+19,main,exact,single,8442,343,28,343,169,8,919229,14,add2 add5 add5 add3 add2 add4 add5 remove3 add5 add2 add5,0
+19,main,exact,both,42,343,28,343,161,8,783269,13 14,add2 add5 add4 trim2 trim2 add2 add1 add5 add2 remove5 add2 remove0 add5,1
+19,main,exact,both,442,343,28,343,164,8,757974,14,add2 add2 add5 add5 add2 add4 add1 remove5 add2 add2 add2 remove5 add4 remove2,0
+19,main,exact,both,8442,343,28,343,169,8,919229,14,add2 add5 add5 add3 add2 add4 add5 remove3 add5 add2 add5,0
+19,main,project,single,42,343,28,280,176,8,1086378,14 15,add1 add5 add1 remove2 add4 add2 remove4 add2 add4,0
+19,main,project,single,442,343,28,280,185,8,1135760,15,add5 add5 add5 add2 add2 add2 add2,0
+19,main,project,single,8442,343,28,280,176,8,1081306,15,add5 add4 add5 remove1 add2 add3,0
+19,main,project,both,42,343,28,280,176,8,1086378,14 15,add1 add5 add1 remove2 add4 add2 remove4 add2 add4,0
+19,main,project,both,442,343,28,280,185,8,1135760,15,add5 add5 add5 add2 add2 add2 add2,0
+19,main,project,both,8442,343,28,280,176,8,1081306,15,add5 add4 add5 remove1 add2 add3,0
+20,main,exact,single,42,538,30,538,238,8,1518214,15,add2 add2 add5 add1 add1 add2 add2 remove4 add3 add4 add4 remove1 remove4 add4 add4 remove3,0
+20,main,exact,single,442,538,30,538,271,9,1477657,14,add2 add4 add5 add1 add4 add5 add1 remove2 remove4,0
+20,main,exact,single,8442,538,30,538,242,8,1536697,15,add5 add2 add2 add5 add5 add2 add4 remove2 remove2 add5 add4 add4 remove2 add4 remove4,0
+20,main,exact,both,42,538,30,538,240,8,1563557,15,add2 add2 add5 add1 add1 trim2 add5 remove5 add2 remove5 add1 add3 remove4 add5 add4 remove4,0
+20,main,exact,both,442,538,30,538,271,9,1477657,14,add2 add4 add5 add1 add4 add5 add1 remove2 remove4,0
+20,main,exact,both,8442,538,30,538,242,8,1536697,15,add5 add2 add2 add5 add5 add2 add4 remove2 remove2 add5 add4 add4 remove2 add4 remove4,0
+20,main,project,single,42,538,30,380,230,8,1566039,15,add2 add2 add1 add2 remove5 add4 remove5 remove4 add4,0
+20,main,project,single,442,538,30,380,226,8,1619366,15,add2 add5 add1 remove2 add4 remove2 remove5 add5 add2 add2 add2,1
+20,main,project,single,8442,538,30,380,230,8,1442870,15,add5 add4 add4 remove4 add4 remove2 add1 remove5 add2 remove1 add4 remove2,0
+20,main,project,both,42,538,30,380,230,8,1566039,15,add2 add2 add1 add2 remove5 add4 remove5 remove4 add4,0
+20,main,project,both,442,538,30,380,226,8,1619366,15,add2 add5 add1 remove2 add4 remove2 remove5 add5 add2 add2 add2,0
+20,main,project,both,8442,538,30,380,230,8,1442870,15,add5 add4 add4 remove4 add4 remove2 add1 remove5 add2 remove1 add4 remove2,0
