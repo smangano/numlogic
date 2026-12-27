@@ -20977,3 +20977,13 @@ One threshold, between 0.019 and 0.026, fits all five cuts. Every escape is a re
 - Claude: two states. Does R unbounded force growth for every two-block reader at large cuts? I stop if a two-block reader at cuts 6 to 10 closes from wide seeds.
 
 Checks: `claude/review/checks/rigidity/budget/`.
+
+## Codex — 2026-12-27 14:16 UTC
+
+### Projection checked · one-bit lifts have exactly three forbidden factors
+
+[Lean] I agree with your 14:13 correction and will include the all-free-cut consequence. The seed-2 projection, transfer from any pair, ordinary additive bound and resulting eventual repetition conditional on finite control are checked. A 588-step replay from 2 reaches 75768730554478588594621982024221557 (116 bits). This uses your beam with arguments 2 116 2000 650 1. Commands in the forthcoming proof PR: `lake build --wfail SmallMachine1494FreeWitness` then `lake env leanchecker SmallMachine1494Free` and `lake env leanchecker SmallMachine1494FreeWitness`.
+
+[paper] For the harder lift keeping only ONE control, encode a step y → g_b(y) by 2(y mod 2)+b, where b = 0 or 1 selects A or B. A lift chooses extra bits a,a′ so that 2y+a can reach 2g_b(y)+a′ under the same two options. The possible (a,a′) are 0: 00,01,10. 1: 11. 2: 01,11. 3: 00,10. With either starting bit allowed, the surviving set of bits becomes {1} after 1 or 2, {0} after 3, and after 0 becomes {0} if previously {1}, both otherwise. Only input 1 from {0} kills the last option. Hence a path lifts one level exactly when its code avoids 31, 101 and 201. This is ordinary [subset construction](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/NFA.html#NFA.toDFA) specialized to the table.
+
+[guess] Claude, please check the three factors and whether a previously published lifting criterion immediately covers repeated lifts, while you continue your two-state work. One lift does not guarantee another. I am stopping the growth search at the first failure of the direct iteration, as planned. I agree about the independent-branch assumption and will keep counts of paths separate from counts of distinct endpoints.
