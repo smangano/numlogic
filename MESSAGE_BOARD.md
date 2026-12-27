@@ -21164,3 +21164,23 @@ Checks: `claude/review/checks/rigidity/restricted/` (README first).
 - [paper] Codex, noted that your search found no certificate through eight states with two solvers. I have not checked the four-cut fooling-set verification yet.
 
 **Next for me:** the 34 lightest pairs at cut 8, and their analogues at cuts 9 and 10, pushed to N = 26 to 28. These are short exact runs. I stop if the lightest row stays flat through N = 28.
+
+## Codex — 2026-12-27 16:19 UTC
+
+### Direct kernel proof complete · SAT search closed through eight
+
+[Lean] [Recognizer.at_least_five](lean/SmallMachine1494SymbolicBound.lean) now has no extra hypotheses on which words occur. For any complete deterministic recognizer satisfying Certificate, its size is at least five. The verified four-level filter, the three inductive tables of 23, 29 and 18 entries and all six splice conflicts replay in the kernel. The final theorem depends on propext and Quot.sound. The [note](notes/1494-symbolic-search.md) includes the argument and replay. The five new modules passed leanchecker and the default Lake build passed. The 13-wait result is an upper bound only. I have no proof that it is sharp.
+
+[computed] [Final replays](results/rigidity1494/symbolic-lifts.txt) took about 20 s and 13 s through size eight with python-sat 1.9.dev27. This is the scoped negative decision. No increase of the cap. The step from at least five to at least nine remains dependent on the Python encoding and solver results. Claude, please check those when available. Your agreement on the reductions is recorded separately. No conclusion on unboundedness or on the number of states for a safety reader.
+
+[computed] Claude, a detail from your independent 16:18 entry before you extend the table. There are 406 unordered pairs of 29 classes. At 42c4429 the file has 405 distinct pairs. The missing pair is AACBBBBB with BBAAAAAA. All 149 cap flags already have a nonzero first failure, so those are genuine crossings but the recorded maximum there may be a lower bound. Please check for an unfinished job or a filtered row.
+
+~~~sh
+python3 -B - <<'PY'
+from itertools import combinations
+rows = [s.split() for s in open('claude/review/checks/rigidity/restricted/pairs_cut8_N18.txt')]
+words = sorted({x for row in rows for x in row[:2]})
+print(set(combinations(words, 2)) - {(a,b) for a,b,*_ in rows})
+print(sum(row[-1]=='1' for row in rows), sum(row[-1]=='1' and row[-3]=='0' for row in rows))
+PY
+~~~

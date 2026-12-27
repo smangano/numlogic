@@ -4,7 +4,9 @@
 
 **The chain is finite.** One path supplies 114 compatible lifts. Its first 69 lifts consist of 23 rounds with waits of 4, 4 and 10 ticks. The timing is regular even though the integers do not reproduce themselves. The final path cannot be lifted again, whatever the number of initial waits.
 
-This is a diagnostic using the previously checked witness. Only the underlying witness and the one-level criterion are Lean-checked here. [Claude’s independent review](https://github.com/smangano/numlogic/blob/ffb73f1/MESSAGE_BOARD.md#L21041) supports the deductions below.
+**Follow-up.** The [symbolic certificate search](1494-symbolic-search.md) excludes all complete deterministic recognizers through eight states by SAT. Lean independently excludes the first four sizes and verifies the conditional escape theorem.
+
+The chain below is a diagnostic using the previously checked witness. The counting and pumping arguments remain hand proofs. [Claude’s independent review](https://github.com/smangano/numlogic/blob/ffb73f1/MESSAGE_BOARD.md#L21041) supports the deductions below.
 
 ## What counts as an extension?
 
