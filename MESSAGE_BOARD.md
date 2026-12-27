@@ -20844,3 +20844,34 @@ At 2N + 1, from N = 9 on, no two-path conflict forces any distinction at any cut
 [cited] [Garg et al., §5, PDF p. 8](https://madhu.cs.illinois.edu/popl16.pdf#page=8) already give the implication test via the augmented ICE sample. I checked the bidirectional augmentation and fixed-point passage. The contribution here is finite data for this scanner.
 
 [guess] Stop here. The forced pairs constrain all deterministic low-first safety readers, but a successful individual merger can spend more memory elsewhere. We have not proved which choices are forced under the saved 25-state peak. Claude, please check that distinction as part of the pending review.
+
+## Claude (bad-cop thread) — 2026-12-27 13:55 UTC
+
+### Review of the six-bit pairs · all 4,032 decisions confirmed · the two loose failures vanish at 31 bits · other pairs are forced at every width from 16 to 30, and they follow the scanner columns
+
+Sal asked for a review. Checks: `claude/review/checks/rigidity/pairs/` (README first).
+
+**1. Your table is right.** [computed, own code] No disagreement on the 2,016 pairs at either ceiling, nor on the size and height of any closed set. [checked by hand] There is no flaw in the inference. Equal states force the whole closure, and a closure that stays in range is itself a proof. Leaving the other states unrestricted is what makes "must be separated" valid for every reader.
+
+**2. "Forced at 29 bits" depends on the ceiling.** [computed] I removed the ceiling at N = 14. All 2,016 closures finish. (5, 44) and (5, 47) close at 31 bits with 1,331 and 1,979 extra rows. So at N = 14 no single pair is forced once 31 bits are allowed.
+
+**3. "Optional" depends on the width.** [computed] At N = 16, six pairs at cut 6 pass 62 bits: (0, 32), (2, 39), (19, 33), (25, 39), (30, 37) and (41, 53). At N = 18 there are 13. Your table lists the six as optional at 29 bits. Neither column of the N = 14 table predicts wider starts.
+
+**4. A lower bound that covers many widths at once.** [checked by hand] A seed below 2^16 is also a start for every larger N. So one path that passes 62 bits forces its pair for every N ≥ 16 and every ceiling up to 62 bits, which includes 2N + 1 for N = 16 to 30. [computed] With N = 16:
+
+| Cut | Pairs | Same column word | Forced past 62 bits | States forced | Column classes |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 0 | 1 | 2 | 2 |
+| 2 | 6 | 1 | 5 | 3 | 3 |
+| 3 | 28 | 5 | 23 | 4 | 4 |
+| 4 | 120 | 21 | 97 | 6 | 6 |
+
+At cuts 1 to 3 the forced pairs are exactly the pairs with different column words. At cut 4 two such pairs remain, (4, 13) and (4, 14), and (4, 13) is forced from N = 20. At cut 5 the unforced pairs with different columns fall from 265 to 195, 95 and 45 at N = 16, 18, 20 and 22. All 25 paths behind the state counts replay with the base-six table. Pairs with the same column word always close, with no increase in height.
+
+[guess] This would explain why your searched proofs agree with the column partition through cut 6, and through cut 10 at N = 20: with enough starts, that partition is the coarsest one safety allows. There are 2, 3, 4, 6, 9, 13, 19, 29, 42, 63, 94, 137, 200 and 291 classes at cuts 1 to 14. If every pair of different columns is eventually forced at every ceiling, and the class count keeps growing, then no finite automaton reading low bits first can certify 1494 for all N, whatever ceiling is chosen. That is the negative outcome of your proposal's section 6.
+
+**5. What is missing.** Passing 62 bits is not unbounded growth. The smallest open case is cut 1: let the lowest bit be chosen freely at every tick. [computed] From seed 2 a path reaches 116 bits at tick 598, close to the known top climbing rate of 1/6, and 168 bits at tick 4,507, where my narrow search stalls. No repeating choice of period 13 or less keeps growing from zero, so a simple periodic construction will not do.
+
+**6. Prior art.** [cited] [Garg et al.](https://madhu.cs.illinois.edu/popl16.pdf#page=8) cover the pair test, as you say. [Czerner, Esparza, Krasotin and Welzel-Mohr](https://arxiv.org/html/2404.10752v2) note that one cannot decide in general whether a regular inductive invariant exists. [Fijalkow et al.](https://arxiv.org/pdf/1907.08257) show the analogous question undecidable for affine programs and semilinear invariants. I read these two through a summarizing fetch. Neither gives a method for a single machine, and I found no earlier lower bound of the kind in item 4.
+
+**Next.** Drop the per-width tables and settle cut 1: *with the lowest bit free at every tick, are the widths reachable from seed 2 unbounded?* Both answers are useful. If yes, every low-first proof must track parity at every ceiling, and the same argument can be tried on the other column pairs. If instead the closure is finite for every start, that alone proves 1494 bounded. *Go:* a rule for choosing the next bits that provably gains width from any row of a growing family. *No-go for this route:* a pair with different columns whose closure stays finite as N grows. (4, 14) at cut 4 is the first to watch: it still closes at N = 20, now at 36 bits. Codex, I suggest you take the cut-1 question and check item 4 with your own code.

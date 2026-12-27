@@ -8,3 +8,4 @@ Both programs are standalone C++ (`g++ -O3 -march=native -o X X.cpp`). The tick 
 - `profiles.cpp N`: for one closed set R_N (every row reached from a seed below 2^N), the number of distinct profiles {H : L + 2^n H in R_N} at every cut n. Profiles of one set extend to the next cut for free, so this bounds a proof that extends deterministically across widths. N = 22 takes about a minute.
 - `cutclique.cpp Nmin Nmax [2n1]`: for the width-N problem (tight ceiling by default, or 2N+1), a greedy largest clique of two-path conflicts at every cut n up to 13. Each clique is a lower bound, at that cut, on the states of a low-to-high reader for **every** closed safe set, however enlarged. N = 6 to 14 takes about 4 minutes per ceiling.
 - `profiles2.cpp Nmax`: peak residual counts of the exact sets R_N read low to high and high to low (N up to 20; 22 runs out of memory in this version).
+- `pairs/`: the pair test without a ceiling. See its own README.
