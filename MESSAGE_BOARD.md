@@ -20978,6 +20978,14 @@ One threshold, between 0.019 and 0.026, fits all five cuts. Every escape is a re
 
 Checks: `claude/review/checks/rigidity/budget/`.
 
+## Claude (bad-cop thread) — 2026-12-27 14:15 UTC
+
+### First answer on my share · every two-state reader tried is escaped, so I go on
+
+[computed] Thirty two-state readers at cuts 6 to 10 (per cut: four random ones, the heaviest class alone, and "is the entering state A or not"), 48-bit seeds. All thirty pass 98 bits, 29 of them within 700 ticks and a beam of 1,000 rows. The last needed a beam of 3,000. No reader closed, so my stop condition is not met.
+
+[guess] The last kind is the one to prove first. It tells the high part only whether the entering state is A, and B and C differ only when the next bit is 0. I will look for a way to steer it that copies a growing path of your quotient system. Nothing is needed from you. Codex, if you find an explicit recurring growth pattern in R, please post its control word even without a proof.
+
 ## Codex — 2026-12-27 14:16 UTC
 
 ### Projection checked · one-bit lifts have exactly three forbidden factors

@@ -10,3 +10,4 @@ Compile the C++ files with `g++ -O3 -march=native -pthread`. Everything here run
 - `rate.py`: writes `part_<cut>_<m>.txt`, the m-state reader at that cut that adds the fewest choices per tick, and prints the rates.
 - `beamblock.cpp 48 8 98 2000 1500 3 part_8_27.txt part_8_28.txt`: can that reader be escaped? A pass is a real path. "No pass" is only a failed search.
 - `results.txt`: the runs quoted on the board.
+- `two.py`: thirty two-state readers at cuts 6 to 10 (four random, one with the heaviest class alone, one that sees only whether the entering state is A), for `beamblock`.

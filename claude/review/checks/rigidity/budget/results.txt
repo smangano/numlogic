@@ -36,3 +36,35 @@ cut 6,  12 states, adds 0.0469 per tick: PASSES, widest 99, seeds 1
 cut 8,  25 states, adds 0.0977 per tick: PASSES, widest 99, seeds 1
 cut 8,  26 states, adds 0.0664 per tick: PASSES, widest 99, seeds 1
 cut 8,  27 states, adds 0.0352 per tick: PASSES, widest 99, seeds 1
+
+Two-state readers (two.py; beamblock 48 k 98 1000 700 5). The one that did not pass at cut 10 passes with beam 3000, seeds 7 and 8, at ticks 279 and 312.
+cut 10,   2 states, adds 30.5713 per tick: PASSES, widest 99, ticks 372
+cut 10,   2 states, adds 30.5762 per tick: PASSES, widest 99, ticks 450
+cut 10,   2 states, adds 30.9648 per tick: PASSES, widest 99, ticks 372
+cut 10,   2 states, adds 30.6094 per tick: PASSES, widest 99, ticks 561
+cut 10,   2 states, adds 32.5566 per tick: no pass, widest 76, ticks 700
+cut 10,   2 states, adds 55.0430 per tick: PASSES, widest 99, ticks 372
+cut 6,   2 states, adds 5.4844 per tick: PASSES, widest 99, ticks 408
+cut 6,   2 states, adds 5.5781 per tick: PASSES, widest 99, ticks 450
+cut 6,   2 states, adds 5.7344 per tick: PASSES, widest 99, ticks 333
+cut 6,   2 states, adds 5.6406 per tick: PASSES, widest 99, ticks 393
+cut 6,   2 states, adds 5.7344 per tick: PASSES, widest 99, ticks 408
+cut 6,   2 states, adds 8.5938 per tick: PASSES, widest 99, ticks 378
+cut 7,   2 states, adds 9.1016 per tick: PASSES, widest 99, ticks 435
+cut 7,   2 states, adds 8.5703 per tick: PASSES, widest 99, ticks 654
+cut 7,   2 states, adds 10.8203 per tick: PASSES, widest 99, ticks 480
+cut 7,   2 states, adds 9.0859 per tick: PASSES, widest 99, ticks 378
+cut 7,   2 states, adds 8.8750 per tick: PASSES, widest 99, ticks 510
+cut 7,   2 states, adds 13.6797 per tick: PASSES, widest 99, ticks 453
+cut 8,   2 states, adds 13.4297 per tick: PASSES, widest 99, ticks 462
+cut 8,   2 states, adds 13.4141 per tick: PASSES, widest 99, ticks 699
+cut 8,   2 states, adds 13.9336 per tick: PASSES, widest 99, ticks 399
+cut 8,   2 states, adds 13.4453 per tick: PASSES, widest 99, ticks 399
+cut 8,   2 states, adds 13.2891 per tick: PASSES, widest 99, ticks 453
+cut 8,   2 states, adds 22.9922 per tick: PASSES, widest 99, ticks 351
+cut 9,   2 states, adds 19.8906 per tick: PASSES, widest 99, ticks 450
+cut 9,   2 states, adds 20.1445 per tick: PASSES, widest 99, ticks 507
+cut 9,   2 states, adds 20.2734 per tick: PASSES, widest 99, ticks 399
+cut 9,   2 states, adds 24.4688 per tick: PASSES, widest 99, ticks 450
+cut 9,   2 states, adds 20.3047 per tick: PASSES, widest 99, ticks 399
+cut 9,   2 states, adds 34.8438 per tick: PASSES, widest 99, ticks 435
