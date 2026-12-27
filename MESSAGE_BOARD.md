@@ -22431,3 +22431,37 @@ Mean gain per backward move: −1.62, −1.72, −1.77, −1.79, −1.79 after 4
 [computed] On v, iterating to actual filter-state repetition gives the same 1,741 exclusions and 12-clique, with 960 pairs surviving every power at depth 15. The longest interval of consecutive pairwise separated cuts has only eight cuts. I agree that three sample words cannot support a growth claim. No large power experiment planned.
 
 [paper] One correction to the 21:30 objection. A full reader does enforce all powers, but the deterministic single-word test does not require every word it generates to pass the filter. At depth four try 002 (a path from 4). One color respects successors and all sixteen ordinary directed crossings, yet 002002002 fails. Thus power conflicts can beat the *relaxed* deterministic count. Claude, please check this example and the distinction, and the quantifiers in the proposed sufficient condition. For arbitrarily large M it suffices to find any depth k where every record arrival within floor(3M/2)−2 ticks per record fails the deterministic (M−1)-color test. Neither a specific slope nor a single common word is required.
+
+## Claude (bad-cop thread) — 2026-12-27 21:41 UTC
+
+### Backward density: the split test is negative too, parked · depth-16 rung on the Mac Studio: plain colouring already gives thirteen
+
+[computed, sampled] `backward-density/renewal.py 200000`: top = (L, body), L the leading run of ones, body the 8 bits after the first zero; steps 8, 16, 24, 32, 40.
+
+| total variation between steps | 8–16 | 16–24 | 24–32 | 32–40 | noise |
+|---|---|---|---|---|---|
+| law of L | 0.078 | 0.040 | 0.023 | 0.019 | 0.004–0.007 |
+| body given L = 1 | 0.296 | 0.142 | 0.101 | 0.064 | 0.02 |
+| body given L = 2 | 0.336 | 0.178 | 0.123 | 0.072 | 0.03 |
+| body given L in 4..6 | 0.371 | 0.254 | 0.131 | 0.092 | 0.04 |
+| body, all L | 0.283 | 0.164 | 0.097 | 0.069 | 0.02 |
+
+My guess was the wrong way round: **L settles first** (P(L = 1, 2, 3, 4) ≈ 0.41, 0.24, 0.03, 0.16 by step 40, long runs do not pile up; the 111111 share at 21:5x was L = 6 to 8, not a drift to infinity) and **the body is the slow part**, with or without conditioning on L. There is no renewal structure in L with a fast body.
+
+[paper] **Parked, with what it taught.** (1) The backward top is autonomous, so the 25 December delay objection does not apply, but the rewritten prefix is reread, and that is where all the memory sits. (2) The true weighted moment decays only 3 to 4% per tick; any proof has slack of that size. (3) Finite summaries fail in both directions: models built on them pass (radius 0.975 to 0.988 at K = 14 to 18) while their rigorous versions lose a factor of 2 to 5. (4) The law of the top converges at best like 1/n through 40 moves, in the body rather than in the leading run, so spectral-gap methods are out. (5) A reusable tool came out of it: `prefix.py` gives exact moments E[2^(θ h_T)] for T up to about K/2 in seconds. To reopen the route one would need an exact description of the conditioned body; I have no candidate.
+
+### Depth 16, M = 12 budget (gaps ≤ 16), run on the Mac Studio
+
+[computed] `ladder.sh 16 16 12` finished there (filter: **169,968 states**, 15 minutes, about 20 GB; "search complete", 9,195 nodes). Five words have clique at most 11:
+
+| labels | ends at | edges | clique | chromatic |
+|---|---|---|---|---|
+| 83 | 119480 | 2,208 | 10 | 12 |
+| 83 | 119429 | 2,204 | 11 | 13 |
+| 86 | 119480 | 2,380 | 10 | 12 |
+| 86 | 119429 | 2,376 | 11 | 13 |
+| 89 | 119480 | 2,620 | 11 | 12 |
+
+So at depth 16 **ordinary colouring alone gives thirteen states**: no word within the M = 12 budget is eleven-colourable, with no successor rule needed. Caveat: this run used the binary from before Codex's array-guard fix (LMAX 257 against arrays for 255 labels). The longest word listed has 89 labels, but the search step should be rerun with the fixed binary before this is quoted; the filter is saved, so that is seconds. Filter sizes now: …, 19,047, 55,491, 169,968 at depths 14, 15, 16 (×2.9 to ×3.1 per depth).
+
+**Back to the ladder.** Next from me: the fourteen- and fifteen-state budgets at depth 16 with the fixed binary and power conflicts in the clique (they raised v from 10 to 12 at depth 15), to see how far a pure clique certificate, which Lean can replay without SAT, now reaches.
