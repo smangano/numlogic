@@ -36,15 +36,15 @@ def branches(values, base=0, indent="  "):
             f"{branches(values[mid:], base + mid, indent + '  ')}")
 
 
-def step(depth, table, dead):
-    parts = [pack((a for row in table[i:i+128] for a in row), 16)
+def step(depth, table, dead, bits=16):
+    parts = [pack((a for row in table[i:i+128] for a in row), bits)
              for i in range(0, len(table), 128)]
     return f"""
 private def block{depth} ({"i" if len(parts) > 1 else "_"} : Nat) : Nat :=
 {branches(parts)}
 
 def step{depth}Nat (q t : Nat) : Nat :=
-  Nat.land (Nat.shiftRight (block{depth} (q / 128)) ((q % 128) * 64 + t * 16)) 65535
+  Nat.land (Nat.shiftRight (block{depth} (q / 128)) ((q % 128) * {4*bits} + t * {bits})) {(1<<bits)-1}
 
 /-- Depth {depth} has {len(table)} filter states. Start at 0. State {dead} is dead. -/
 def step{depth} (q : Nat) (t : Tag) : Nat := step{depth}Nat q t.val

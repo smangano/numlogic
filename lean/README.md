@@ -292,6 +292,10 @@ These check the restart after returns to zero, the table of impossible continuat
 the depth-15 record tree, all 22 coloring exclusions and a general bound at fixed depth.
 The [replay instructions](../notes/1494-deterministic-memory.md#replay) also give the independent
 arithmetic and Z3 checks and the separate positive coloring example.
+For the [sixteen-state lower bound](../notes/1494-deterministic-memory.md#sixteen-states-at-depth-16),
+run `lake build --wfail SmallMachine1494SymbolicSixteen`. The [main theorem](SmallMachine1494SymbolicSixteen.lean)
+uses the depth-16 filter, both children of each fork and 23 deterministic coloring exclusions.
+Neither the candidate list nor any solver result enters as a premise.
 For the [1494 right wall, fixed intervals and lap profiles](../notes/1494-right-wall.md#replay),
 run `lake build --wfail SmallMachine1494RightOrbit`. These general bounds use induction.
 For the [315 classification, absorption and ranking proofs](../notes/315-independent.md#reproduction-and-limits),

@@ -1,4 +1,4 @@
-import SmallMachine1494SymbolicBlind
+import SmallMachine1494SymbolicFifteenTree
 
 /-!
 # Table of states that cannot complete a positive walk
@@ -123,6 +123,6 @@ private def entry (i : Nat) : State × Nat × Nat :=
   let atBit := fun j : Nat => (z >>> j) % 65536
   (⟨atBit 0, atBit 16, atBit 32, atBit 48⟩, atBit 64, atBit 80)
 
-def table : Table := ⟨9066, entry⟩
+def table : Table Fifteen.cfg := ⟨9066, entry⟩
 
 end SmallMachine1494Symbolic.Blind

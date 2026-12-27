@@ -1,6 +1,6 @@
 # How much memory can one record path force?
 
-**A full symbolic lift certificate for 1494 needs at least fifteen states.** [Lean proves the bound](../lean/SmallMachine1494SymbolicFifteen.lean) for a complete deterministic reader, including its rejecting state. It does not construct such a reader or decide whether 1494 grows without bound. The proof is about the [particular language of control sequences used to certify growth](1494-symbolic-search.md#the-condition-we-tested).
+**A full symbolic lift certificate for 1494 needs at least sixteen states.** [Lean proves the bound](../lean/SmallMachine1494SymbolicSixteen.lean) for a complete deterministic reader, including its rejecting state. It does not construct such a reader or decide whether 1494 grows without bound. The proof is about the [particular language of control sequences used to certify growth](1494-symbolic-search.md#the-condition-we-tested).
 
 ## What we count
 
@@ -13,7 +13,7 @@ A cut is a place between labels, including both ends. Imagine writing the state 
 
 The [spacing theorem](1494-symbolic-depth.md#general-spacing-and-the-eleven-state-lower-bound) turns a full certificate with at most $M$ states into a test on one path. At any depth $k$, some path reaches $2^k$ with maximum gap $D(M)=\lfloor3M/2\rfloor-2$. It admits $k$ lifts and has a coloring satisfying both conditions with at most $M-1$ colors. All three claims hold on **the same occurrence** inside an accepted word. The local test permits a different transition table for each candidate path.
 
-## Independent reproduction
+## Fourteen and fifteen states at depth 15
 
 Claude supplied the searches for [fourteen](https://github.com/smangano/numlogic/blob/08d1034/MESSAGE_BOARD.md#L22227) and [fifteen](https://github.com/smangano/numlogic/blob/4b97b87/MESSAGE_BOARD.md#L22243) states. The [arithmetic replay](../experiments/rigidity1494/check_next.py) tracks all 32,768 low endings directly, tries both controls, keeps returns to zero and uses Z3 on four-bit colors. Claude's files serve as comparison data. The new replay uses neither his search program nor its minimized filter.
 
@@ -28,13 +28,13 @@ Claude supplied the searches for [fourteen](https://github.com/smangano/numlogic
 
 The words, edge counts, clique sizes and both verdicts agree entry by entry. The node count omits attempted steps that immediately fail the lift filter. The record deadlines themselves bound the length by $1+15D$. There is no further cutoff.
 
-## What Lean actually checks
+### What Lean actually checks
 
-One proof for the larger deadline and palette implies both bounds. The Lean replay uses a smaller search tree than either independent enumeration.
+[One proof for the larger deadline and palette](../lean/SmallMachine1494SymbolicFifteen.lean) implies both bounds. The Lean replay uses a smaller search tree than either independent enumeration.
 
 1. **Start after the last return to zero.** A late return might leave only a few ticks before the next record. The [restart lemma](../lean/SmallMachine1494SymbolicRestart.lean) inserts the lower record thresholds again. Each inserted crossing grants a fresh clock. A single step cannot skip a whole width, so the restart respects every original deadline. The retained suffix inherits the coloring.
 2. **Eliminate impossible futures.** A [table](../lean/SmallMachine1494SymbolicBlind.lean) stores 9,066 combinations of current row, next threshold, remaining ticks and depth-15 filter state. Lean checks the successors for both controls. Induction on the remaining word justifies rejection even when table entries refer to one another.
-3. **Check every remaining branch.** At 3,828 forks the [tree proof](../lean/SmallMachine1494SymbolicFifteenTree.lean) checks both children. Of 3,829 leaves, 2,938 fail the continuation test, 862 exhibit fourteen mutually incompatible cuts and 29 end with a verified forbidden block. The counts describe the generated data. The kernel proves coverage from the initial node without assuming those counts.
+3. **Check every remaining branch.** At 3,828 forks the [tree proof](../lean/SmallMachine1494SymbolicRecordTree.lean) checks both children. Of 3,829 leaves, 2,938 fail the continuation test, 862 exhibit fourteen mutually incompatible cuts and 29 end with a verified forbidden block. The counts describe the generated data. The kernel proves coverage from the initial node without assuming those counts.
 4. **Refute the exceptional colorings.** The [22 blocks](../experiments/rigidity1494/blocks15.txt) are 61 to 88 labels long. Each of the original 161 table entries also contains at least one. The kernel checks membership where the tree uses it, so an omitted block would leave a failed proof.
 
 ### A pattern in the exclusions
@@ -45,11 +45,54 @@ The [general checker](../lean/SmallMachine1494SymbolicDerivation.lean) repeats t
 
 **Eighteen blocks need at most one simultaneous assumption in these proofs. The other four use two.** The 1,070 terminal contradictions comprise 265 conflicts within a group and 805 sets of fourteen incompatible groups. The largest proof has 601 endings. This is a bound on the nesting in the supplied proofs, with no minimality claim. It is different from the number of states forced on the reader.
 
+## Sixteen states at depth 16
+
+Suppose a complete reader with at most 15 states supplies a full certificate. Its record path must reach at least $2^{16}=65{,}536$ with gaps of at most $D(15)=20$ ticks. A crossing exactly 20 ticks after the preceding record is allowed. The first departure and sixteen gaps allow at most 321 labels. The rejecting state leaves at most 14 colors for the cuts of this path. Even allowing a separate transition table for each path, **none can be colored**.
+
+### Two ways to check the exclusion
+
+[Claude's search](https://github.com/smangano/numlogic/blob/1b0afa8/MESSAGE_BOARD.md#L22661) uses a minimized filter, a C++ search and CaDiCaL. The [independent replay](../experiments/rigidity1494/check_sixteen.py) computes possible low endings directly from the scanner, keeping all 65,536 possibilities available. At each cut it intersects the forward and backward sets to test a splice. The program tries both controls and retains returns to zero. Z3 assigns a four-bit variable to each cut, limits its value to 0 through 13 and enforces equal successors on matching labels. The [comparison data](../results/rigidity1494/depth16.tsv) are read only after the search.
+
+| Depth-16 check with gap 20 | Count |
+|---|---:|
+| Visited prefixes including the empty word | 106,271 |
+| First arrivals reaching the final clique check | 175 |
+| Remaining after the clique check | 149 |
+| Colorable with ordinary conflicts alone | 74 |
+| Colorable with ordinary conflicts and determinism | **0** |
+
+The two computations agree on every listed word, edge count, maximum clique size and pair of coloring verdicts. Claude also reported that checking additional loop repetitions through six copies reduced the 74 to 16 before determinism. The independent replay and the theorem use only the ordinary crossings and equal successors. The additional loop tests are unnecessary for this bound.
+
+### What the kernel proves
+
+The [depth-16 simulation](../lean/SmallMachine1494SymbolicFilter16.lean) checks 1,585,884 rows relating the preceding filter to the new 169,968-state filter. Each row carries a boundary bit. Checking both controls and both choices for the next bit proves that **every word admitting sixteen lifts passes**. This direction is enough to justify rejection. The filter's state count is the size of an auxiliary calculation, distinct from the 16-state lower bound on a certificate.
+
+The [shared tree checker](../lean/SmallMachine1494SymbolicRecordTree.lean) uses the restart lemma and a [table of 15,857 impossible continuations](../lean/SmallMachine1494SymbolicBlindD16Rows.lean). It checks both children at 3,951 forks. Of the 3,952 leaves, 3,071 fail by the filter, positivity, deadline or continuation table, 854 exhibit fifteen pairwise incompatible cuts and 27 end in a checked forbidden block. Those are counts in the generated proof. Lean establishes coverage from the starting node without taking the counts or the 149-word list as hypotheses.
+
+The 149 listed paths reduce to 49 distinct words after restart. The [23 blocks](../experiments/rigidity1494/blocks16.txt) range from 64 to 95 labels. In the supplied derivations, 16 use one simultaneous equality assumption and seven use two. The generator limits nesting to two. Its success establishes sufficiency for these blocks only. Of 4,448 terminal contradictions, 1,364 detect a conflict within one group and 3,084 exhibit fifteen mutually incompatible groups. Two blocks account for 1,952 and 1,214 endings respectively.
+
+The [main proof](../lean/SmallMachine1494SymbolicSixteen.lean) establishes `record_not_fourteen`, the deterministic path exclusion, and applies the spacing theorem to obtain `Recognizer.at_least_sixteen`. This does not assert that sixteen states suffice.
+
+### A word where determinism decides the case
+
+[Block 18](../experiments/rigidity1494/blocks16.txt#L19) is itself an 80-label candidate. Its 2,294 ordinary conflicts admit a 14-coloring. The [entire deterministic refutation](../lean/SmallMachine1494SymbolicSixteenColor10.lean) uses one case split. Number the cuts from zero, before the first label.
+
+* **Suppose cuts 14 and 53 differ.** Among the following 15 cuts, every pair except $(14,53)$ already has a failed splice.
+
+  `0 11 12 14 35 36 40 51 53 54 55 56 72 73 75`
+
+  The one additional inequality would require a fifteenth color.
+* **Suppose cuts 14 and 53 agree.** Each is followed by `2303`. Determinism forces the next four pairs to agree as well. Treat each parenthesized pair below as a single group.
+
+  `0 1 11 12 (14,53) (15,54) (16,55) (17,56) (18,57) 36 40 46 47 72 75`
+
+  Between any two of these 15 groups there is a failed splice. The cut witnessing a conflict can depend on the other group. For example, in the group $(14,53)$, cut 53 conflicts with cut 1 even though cut 14 does not. Again 14 colors cannot suffice.
+
 ## What it would take to establish unbounded memory
 
-Write $S(D,k,r)$ when **every** first arrival at $2^k$ within gap $D$ fails the deterministic $r$-color test at lift depth $k$. This is [`Separated`](../lean/SmallMachine1494SymbolicSeparation.lean). Our result is $S(19,15,13)$. Two useful implications are now checked in Lean.
+Write $S(D,k,r)$ when **every** first arrival at $2^k$ within gap $D$ fails the deterministic $r$-color test at lift depth $k$. This is [`Separated`](../lean/SmallMachine1494SymbolicSeparation.lean). We have $S(19,15,13)$ and $S(20,16,14)$. Two useful implications are now checked in Lean.
 
-* **Persistence.** Every deeper arrival has an earlier first-arrival prefix. Restrict its coloring to that prefix and lower the lift depth. Thus $S(19,k,13)$ holds for all $k\ge15$, and the same bound holds with any stricter deadline or smaller palette. The argument does not supply an additional color at the next height.
+* **Persistence.** Every deeper arrival has an earlier first-arrival prefix. Restrict its coloring to that prefix and lower the lift depth. Thus $S(20,k,14)$ holds for all $k\ge16$, and the same bound holds with any stricter deadline or smaller palette. The argument does not supply an additional color at the next height.
 * **Sufficient condition.** For arbitrarily large $M$, find some $k$ with $S(D(M),k,M-1)$. [`unbounded_of_separations`](../lean/SmallMachine1494SymbolicSeparation.lean) then rules out every full finite certificate. By the [finite closure cutoff](1494-symbolic-depth.md#a-finite-cutoff-for-testing-an-individual-reader), for each budget there would be a finite parent-length test defeating every reader of that size or smaller. No fixed slope in $k$ is required. The hypothesis is open.
 
 A plausible induction would cover **each** qualifying path by a block admitting a growing set of forbidden equalities. A different block may serve on each branch. The short proofs above suggest looking for a rule carrying a small number of simultaneous equality assumptions across the next record. The missing step is to force another incompatible group on *every* continuation while the allowed gap increases. Counts on one favored word cannot do that.
@@ -60,7 +103,7 @@ For a liftable block of length $L$, $L+1$ colors always suffice. Give each cut i
 
 [Lean proves an exact consequence](../lean/SmallMachine1494SymbolicBoundedDepth.lean). Using only test depths at most $K$, arbitrarily large budgets can be excluded **if and only if no first arrival at depth $K$ admits $K$ lifts at any finite deadline**. In the other direction a single such arrival eventually fits the allowed time and palette, and its prefixes cover every smaller depth. Thus an unbounded coloring obstruction on surviving paths would require both growing depths and growing blocks.
 
-**Concrete limit at depth 15, computational.** The earlier word $v$ reaches 59,770 in 73 ticks, with maximum gap 10. A [15-color assignment](../experiments/rigidity1494/positive15.py) passes all 410 ordered same-color splices and 215 applicable successor checks, including identical cuts. At $M=16$ the test permits 15 colors and gap 22. Consequently this local test through depth 15 can force a state lower bound of **at most 16**. We have proved 15. The exact best bound between these two is undecided here. A coloring of one word does not supply a full reader.
+**Concrete limit at depth 15, computational.** The earlier word $v$ reaches 59,770 in 73 ticks, with maximum gap 10. A [15-color assignment](../experiments/rigidity1494/positive15.py) passes all 410 ordered same-color splices and 215 applicable successor checks, including identical cuts. At $M=16$ the test permits 15 colors and gap 22. Consequently this local test through depth 15 can force a state lower bound of **at most 16**. At depth 15 alone we have proved 15. Whether depth 15 alone can give 16 is undecided here. Depth 16 gives 16 independently. A coloring of one word does not supply a full reader.
 
 ### Testing all powers of an intervening word
 
@@ -80,19 +123,23 @@ On $v$, 960 pairs survive **every** power at depth 15. This gives no promise at 
 
 ## Replay
 
-The default build needs only the pinned Lean toolchain. The optional diagnostic scripts need Python 3.10 or later. The full arithmetic search calls Z3. Regenerating the color proofs uses a C++17 compiler supporting unsigned 128-bit integers. The Lean proofs trust neither program.
+The build needs only the pinned Lean toolchain. The depth-16 simulation is memory intensive. On machines with less headroom set `LEAN_NUM_THREADS=2` before invoking Lake to limit concurrent work. The optional diagnostic scripts need Python 3.10 or later. The full arithmetic search calls Z3. Regenerating the color proofs uses a C++17 compiler supporting unsigned 128-bit integers. The Lean proofs trust neither program.
 
 ~~~sh
 lake build --wfail SmallMachine1494SymbolicFifteen SmallMachine1494SymbolicBoundedDepth
-for file in lean/SmallMachine1494Symbolic{Blind*,Merge,Derivation,Restart,Separation,FixedDepth,BoundedDepth,Fifteen*}.lean; do
+lake build --wfail SmallMachine1494SymbolicSixteen SmallMachine1494SymbolicSixteenChecks
+for file in lean/SmallMachine1494Symbolic{Blind*,Merge,Derivation,Restart,Separation,FixedDepth,BoundedDepth,RecordTree,Fifteen*,Filter16*,Sixteen*}.lean; do
   lake env leanchecker "$(basename "$file" .lean)" || exit 1
 done
 python3 -B experiments/rigidity1494/check_next.py
+python3 -B experiments/rigidity1494/check_sixteen.py
 python3 -B experiments/rigidity1494/positive15.py
 python3 -B experiments/rigidity1494/power_examples.py
 python3 -B experiments/rigidity1494/blind15.py
 python3 -B experiments/rigidity1494/fifteen.py
 python3 -B experiments/rigidity1494/color15.py
+python3 -B experiments/rigidity1494/filter16.py
+python3 -B experiments/rigidity1494/sixteen.py
 ~~~
 
-The last three commands compare generated Lean sources byte for byte. Add `--write` only to regenerate. The principal theorems use only `propext`, `Classical.choice` and `Quot.sound`.
+The [checker controls](../lean/SmallMachine1494SymbolicSixteenChecks.lean) exercise expiry and the rejection of malformed evidence. The last five commands compare generated Lean sources byte for byte. Add `--write` only to regenerate. The principal theorems use only `propext`, `Classical.choice` and `Quot.sound`.

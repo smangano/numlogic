@@ -1,15 +1,18 @@
-"""Produce hints for replaying the depth-15, 13-color exclusions in Lean.
+"""Produce hints for replaying deterministic coloring exclusions in Lean.
 
 Python 3.10+ and a C++17 compiler with unsigned __int128.  No SAT solver.
-The factors below were chosen for reuse among Claude's 124 words at
-4b97b87.  This file does not prove coverage of the search tree.  Lean
-checks both the individual derivations and the coverage independently.
+The default factors cover Claude's depth-15 list at 4b97b87. The 23
+depth-16 factors supplied by sixteen.py cover the 149 words of 1b0afa8.
+For the latter, remove the prefix through the last return to zero, then
+use either a shared factor or the remaining word itself. Lean checks
+both the individual derivations and coverage independently of the lists.
 
 A proof is (steps, groups).  Each (i, j, n, proof) in steps forbids
 giving i and j equal colors.  Its subproof may use all earlier exclusions
 and assume equal colors at i+t and j+t for 0 <= t <= n, by determinism
 through a shared n-letter word.  A group walks those assumed equalities.
-The terminal groups exhibit either an internal conflict or a 14-clique.
+The terminal groups exhibit either an internal conflict or a clique
+of the target size (14 by default, 15 for the depth-16 proof).
 """
 
 from itertools import combinations
@@ -56,7 +59,7 @@ def size(proof):
     return 1 + sum(size(p) for i, j, n, p in proof[0])
 
 
-def prune(word, proof, direct):
+def prune(word, proof, direct, target=14):
     """Trace dependencies backwards and retain only used exclusions."""
 
     def visit(node, available, links):
@@ -77,7 +80,7 @@ def prune(word, proof, direct):
             local[key] = n, short, deps
             costs[key] = size(short) + sum(costs[d] for d in deps)
 
-        assert len(groups) in (1, 14)
+        assert len(groups) in (1, target)
         need = set()
         pairs = combinations(groups, 2) if len(groups) > 1 else [(groups[0], groups[0])]
         for left, right in pairs:
@@ -100,8 +103,8 @@ def prune(word, proof, direct):
     return result
 
 
-def certificates(factors=FACTORS, *, run=None):
-    """Return a list of (factor, proof) in the requested order."""
+def certificates(factors=FACTORS, *, run=None, target=14):
+    """Return (factor, proof) pairs in order. Target is one plus the palette size."""
     factors = tuple(factors)
     if run is None:
         run = raw_filter(15)
@@ -117,7 +120,7 @@ def certificates(factors=FACTORS, *, run=None):
         exe = Path(tmp) / "derive_cuts"
         subprocess.run(["c++", "-O3", "-std=c++17", Path(__file__).with_suffix(".cpp"),
                         "-o", exe], check=True)
-        output = subprocess.run([exe], input="\n".join(rows), check=True, text=True,
+        output = subprocess.run([exe, str(target)], input="\n".join(rows), check=True, text=True,
                                 stdout=subprocess.PIPE).stdout
 
     results = []
@@ -125,7 +128,7 @@ def certificates(factors=FACTORS, *, run=None):
         proof = json.loads(line)
         if proof is None:
             raise ValueError(f"no derivation found for {w}")
-        results.append((w, prune(w, proof, direct[w])))
+        results.append((w, prune(w, proof, direct[w], target)))
     return results
 
 

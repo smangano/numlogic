@@ -56,7 +56,7 @@ private def verify (w : List Tag) (direct : Nat → Nat → Bool) (r : Nat) (eqs
     verify w direct r (extend i j n eqs) ne absurd && verify w direct r eqs ((i,j) :: ne) next
 
 /-- Start with no equality assumptions or previously excluded pairs. -/
-def check (w : List Tag) (r : Nat) (p : Proof) : Bool := verify w (apart w) r [] [] p
+def check (step : Nat → Tag → Nat) (dead : Nat) (w : List Tag) (r : Nat) (p : Proof) : Bool := verify w (apart step dead w) r [] [] p
 
 variable {direct : Nat → Nat → Bool} {w : List Tag} {r : Nat} {c : Nat → Fin r} {eqs ne : Pairs}
 
@@ -164,11 +164,13 @@ private theorem verify_sound (rule : SuccessorRule w c)
     · exact diff
     · exact unequal _ old
 
+variable {step : Nat → Tag → Nat} {dead k : Nat}
+
 theorem check_sound {w : List Tag} {r : Nat} {p : Proof}
-    (filter : ∀ {v : List Tag}, LiftDepth 15 v → v.foldl step15 0 ≠ 18)
-    (ok : check w r p = true) : ¬ DeterministicColors w 15 r := by
+    (filter : ∀ {v : List Tag}, LiftDepth k v → v.foldl step 0 ≠ dead)
+    (ok : check step dead w r p = true) : ¬ DeterministicColors w k r := by
   rintro ⟨c, rule, splice⟩
-  exact verify_sound (direct := apart w) rule (fun _ _ => apart_sound filter rule splice)
+  exact verify_sound (direct := apart step dead w) rule (fun _ _ => apart_sound filter rule splice)
     (eqs := []) (ne := []) (p := p) (by simp [Equal]) (by simp [Unequal]) ok
 
 /- For large proofs, check each listed direct conflict once. The
@@ -177,9 +179,9 @@ Out-of-range and diagonal bits cannot supply an inequality. -/
 private def bit (edges : List Nat) (i j : Nat) : Bool :=
   ((edges[i]?).getD 0).testBit j
 
-private def validate (w : List Tag) (edges : List Nat) : Bool :=
+private def validate (step : Nat → Tag → Nat) (dead : Nat) (w : List Tag) (edges : List Nat) : Bool :=
   (List.range (w.length+1)).all fun j =>
-    (List.range j).all fun i => !bit edges i j || apart w i j
+    (List.range j).all fun i => !bit edges i j || apart step dead w i j
 
 private def indexed (len : Nat) (edges : List Nat) (i j : Nat) : Bool :=
   if i < j then decide (j ≤ len) && bit edges i j
@@ -188,12 +190,12 @@ private def indexed (len : Nat) (edges : List Nat) (i j : Nat) : Bool :=
 /-- Row i, bit j asserts a conflict between cuts i and j (i < j).
 The list can omit unused conflicts. Every claimed conflict available
 to the checker must first pass the splice test on this word. -/
-def cachedCheck (w : List Tag) (r : Nat) (p : Proof) (edges : List Nat) : Bool :=
-  validate w edges && verify w (indexed w.length edges) r [] [] p
+def cachedCheck (step : Nat → Tag → Nat) (dead : Nat) (w : List Tag) (r : Nat) (p : Proof) (edges : List Nat) : Bool :=
+  validate step dead w edges && verify w (indexed w.length edges) r [] [] p
 
 theorem cachedCheck_sound {w : List Tag} {r : Nat} {p : Proof} {edges : List Nat}
-    (filter : ∀ {v : List Tag}, LiftDepth 15 v → v.foldl step15 0 ≠ 18)
-    (ok : cachedCheck w r p edges = true) : ¬ DeterministicColors w 15 r := by
+    (filter : ∀ {v : List Tag}, LiftDepth k v → v.foldl step 0 ≠ dead)
+    (ok : cachedCheck step dead w r p edges = true) : ¬ DeterministicColors w k r := by
   rintro ⟨c, rule, splice⟩
   rw [cachedCheck, Bool.and_eq_true] at ok
   have checked := ok.1

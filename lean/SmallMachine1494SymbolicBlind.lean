@@ -1,9 +1,8 @@
 import SmallMachine1494SymbolicRestart
-import SmallMachine1494SymbolicFilter15Table
 import SmallMachine1494SymbolicDeepCheck
 
 /-!
-# Checking impossible continuations of the depth-fifteen walk
+# Checking impossible continuations of a bounded-gap walk
 
 Only the row, next record threshold, remaining ticks and current filter
 state are needed here. Each checked entry rules out both next choices.
@@ -14,6 +13,19 @@ word. A return to zero is a reason to stop only for a positive walk.
 namespace SmallMachine1494Symbolic.Blind
 open SmallMachineSlow SmallMachine1494Free SmallMachine1494Lift
 
+/-- Keep the same depth, deadline and palette throughout a checked tree.
+Only a one-sided filter is needed. Its transfer theorem is supplied
+separately, so parts of the tree can be checked in parallel. -/
+structure Config where
+  depth : Nat
+  gap : Nat
+  colors : Nat
+  step : Deep.Step
+  dead : Nat
+  absorbing : ∀ a, step dead a = dead
+
+abbrev Config.goal (cfg : Config) := 2^cfg.depth
+
 structure State where
   x : Nat
   h : Nat
@@ -21,36 +33,38 @@ structure State where
   q : Nat
   deriving DecidableEq
 
-def child (s : State) (b : Bit) : State :=
+def child (cfg : Config) (s : State) (b : Bit) : State :=
   let y := g (state b) s.x
-  ⟨y, if s.h ≤ y then 2*s.h else s.h, if s.h ≤ y then 19 else s.f-1,
-    step15 s.q (tag (low s.x) b)⟩
+  ⟨y, if s.h ≤ y then 2*s.h else s.h, if s.h ≤ y then cfg.gap else s.f-1,
+    cfg.step s.q (tag (low s.x) b)⟩
 
-structure Table where
+structure Table (cfg : Config) where
   size : Nat
   entry : Nat → State × Nat × Nat
 
+variable {cfg : Config}
+
 /-- A failed lift can reject even a completed word. The other three
 reasons to stop are valid only before crossing the final threshold. -/
-def stops (t : Table) (s : State) (i : Nat) : Bool :=
-  s.q == 18 || (decide (s.h ≤ 32768) &&
+def stops (t : Table cfg) (s : State) (i : Nat) : Bool :=
+  s.q == cfg.dead || (decide (s.h ≤ cfg.goal) &&
     (s.x == 0 || s.f == 0 || (decide (i < t.size) && (t.entry i).1 == s)))
 
-def test (t : Table) (i : Nat) : Bool :=
+def test (t : Table cfg) (i : Nat) : Bool :=
   let r := t.entry i
-  decide (r.1.h ≤ 32768) && stops t (child r.1 0) r.2.1 && stops t (child r.1 1) r.2.2
+  decide (r.1.h ≤ cfg.goal) && stops t (child cfg r.1 0) r.2.1 && stops t (child cfg r.1 1) r.2.2
 
-private theorem stays_dead (u : List Tag) : u.foldl step15 18 = 18 := by
+private theorem stays_dead (cfg : Config) (u : List Tag) : u.foldl cfg.step cfg.dead = cfg.dead := by
   induction u with
   | nil => rfl
   | cons a u ih =>
-    rw [List.foldl_cons, show ∀ a, step15 18 a = 18 by decide +kernel]
+    rw [List.foldl_cons, cfg.absorbing]
     exact ih
 
-theorem stops_sound {t : Table} (ok : Deep.RangeChecked (test t) 0 t.size)
+theorem stops_sound {t : Table cfg} (ok : Deep.RangeChecked (test t) 0 t.size)
     {s : State} {i : Nat} (stop : stops t s i = true) {u : List Tag}
-    (walk : Walk 19 32768 s.x s.h s.f u) (pos : StaysPositive s.x u)
-    (live : u.foldl step15 s.q ≠ 18) : False := by
+    (walk : Walk cfg.gap cfg.goal s.x s.h s.f u) (pos : StaysPositive s.x u)
+    (live : u.foldl cfg.step s.q ≠ cfg.dead) : False := by
   induction u generalizing s i with
   | nil =>
     rw [stops, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at stop
@@ -62,12 +76,12 @@ theorem stops_sound {t : Table} (ok : Deep.RangeChecked (test t) 0 t.size)
     rw [StaysPositive] at pos
     simp only [stops, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at stop
     rcases stop with dead | ⟨_, (zero | expired) | ⟨bound, same⟩⟩
-    · exact live (dead.symm ▸ stays_dead (a :: u))
+    · exact live (dead.symm ▸ stays_dead cfg (a :: u))
     · exact Nat.ne_of_gt pos.1 zero
     · exact Nat.ne_of_gt walk.2.2.1 expired
     · have checked := ok i (Nat.zero_le i) bound
       simp only [test, Bool.and_eq_true, same] at checked
-      have next : ∃ j, stops t (child s (choice a)) j = true := by
+      have next : ∃ j, stops t (child cfg s (choice a)) j = true := by
         rcases (show ∀ b : Bit, b = 0 ∨ b = 1 by decide) (choice a) with h | h
         · rw [h]; exact ⟨_, checked.1.2⟩
         · rw [h]; exact ⟨_, checked.2⟩

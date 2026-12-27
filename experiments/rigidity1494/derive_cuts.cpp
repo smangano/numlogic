@@ -1,4 +1,5 @@
 // Hint search for derive_cuts.py. An unsuccessful search is inconclusive.
+// The optional argument is the size of the forbidden clique.
 // Input per row: word, edge count, then unordered pairs of conflicting cuts.
 // Output: a JSON derivation per word, or null if the search did not succeed.
 #include <algorithm>
@@ -12,7 +13,7 @@
 using namespace std;
 using Mask = unsigned __int128;
 constexpr Mask bit(int i) { return Mask(1) << i; }
-constexpr int target = 14;
+int target = 14;  // size of an impossible clique, one larger than the palette
 
 int first(Mask m) {  // m is nonzero
     if (uint64_t(m)) return __builtin_ctzll(uint64_t(m));
@@ -66,7 +67,7 @@ struct Graph {
 // Greedily color the remaining graph with independent sets. A clique of
 // size k needs k colors. Visit vertices in decreasing color order so that
 // the color at each position still bounds the unvisited prefix.
-using Witness = array<int, target>;
+using Witness = array<int, 128>;
 bool clique(const Graph &g, Mask pool, int k, Witness &result) {
     if (k == 0) return true;
     int order[128], bound[128], n = 0, color = 0;
@@ -101,11 +102,37 @@ string group_json(Mask members) {
     return s + "]";
 }
 
-string finish(const Graph &g) {
+// After identifying cuts in a graph with no target clique, a new clique
+// must contain one of the affected classes. Try each such class first.
+// After forbidding a pair, a new clique must contain both endpoints.
+string finish(const Graph &g, int x = -1, int y = -1, int match = -1) {
     Witness result;
-    if (!clique(g, g.active, target, result)) return "";
+    if (target == 14 || x < 0) {
+        // Keep the original clique order for the depth-15 derivations.
+        if (!clique(g, g.active, target, result)) return "";
+    } else if (match >= 0) {
+        Mask pool = g.active;
+        bool found = false;
+        for (int t = 0; t <= match; ++t) {
+            int v = first(g.same[x+t]);
+            if (!(bit(v) & pool)) continue;
+            pool &= ~bit(v);
+            if (clique(g, pool & g.adjacent[v], target-1, result)) {
+                result[target-1] = v;
+                found = true;
+                break;
+            }
+        }
+        if (!found) return "";
+    } else {
+        if (!clique(g, g.active & g.adjacent[x] & g.adjacent[y], target-2, result))
+            return "";
+        result[target-1] = x;
+        result[target-2] = y;
+    }
     string s = "[";
-    for (int i : result) {
+    for (int k = 0; k < target; ++k) {
+        int i = result[k];
         if (s.size() > 1) s += ",";
         s += group_json(g.same[i]);
     }
@@ -114,11 +141,11 @@ string finish(const Graph &g) {
 
 using Trials = vector<tuple<int, int, int>>;  // (match length, left, right)
 
-// Search in rounds. Within a round every trial starts from the same
-// graph, avoiding long chains of dependencies on freshly learned edges.
-// The last round level allows one further nested contradiction.
-string solve(Graph g, const Trials &trials, int depth) {
-    string hit = finish(g);
+// Start the single-assumption trials from the same graph in each round.
+// For depth 16 also try one-letter matches in the outer trials, and
+// allow the nested refutations to use all newly learned exclusions.
+string solve(Graph g, const Trials &trials, int depth, int a = -1, int match = -1) {
+    string hit = finish(g, a, -1, match);
     if (!hit.empty()) return "[[]," + hit + "]";
     string steps = "[[";
     for (int level = 0; level <= depth; ++level) {
@@ -128,18 +155,18 @@ string solve(Graph g, const Trials &trials, int depth) {
             const Graph start = g;
             for (auto [n, i, j] : trials) {
                 if (g.apart(i, j) || g.same[i] == g.same[j]) continue;
-                if (level > 0 && n < 2) break;
-                Graph trial = start;
+                if (level > 0 && n < 2 && target == 14) break;
+                Graph trial = level > 0 && target != 14 ? g : start;
                 Mask bad = trial.merge(i, j, n);
                 string proof = bad ? "[[],[" + group_json(bad) + "]]"
-                                   : solve(trial, trials, level - 1);
+                                   : solve(trial, trials, level - 1, i, n);
                 if (proof.empty()) continue;
                 if (steps.size() > 2) steps += ",";
                 steps += "[" + to_string(i) + "," + to_string(j) + "," +
                          to_string(n) + "," + proof + "]";
                 g.forbid(i, j);
                 changed = true;
-                hit = finish(g);
+                hit = finish(g, i, j);
                 if (!hit.empty()) return steps + "]," + hit + "]";
             }
         }
@@ -147,7 +174,12 @@ string solve(Graph g, const Trials &trials, int depth) {
     return "";
 }
 
-int main() {
+int main(int argc, char **argv) {
+    if (argc > 2) return 1;
+    if (argc == 2) {
+        target = stoi(argv[1]);
+        if (target < 2 || target > 127) return 1;
+    }
     string word;
     while (cin >> word) {
         if (word.size() >= 127) return 1;

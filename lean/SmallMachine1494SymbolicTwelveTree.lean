@@ -11,16 +11,16 @@ its obstruction even if it has no set of eleven incompatible cuts.
 -/
 
 namespace SmallMachine1494Symbolic.Twelve
-open SmallMachine1494Lift RecordTree
+open SmallMachine1494Lift WithReturns
 
-abbrev Tree := RecordTree.Tree
+abbrev Tree := WithReturns.Tree
 
 def reject (w : List Tag) (cuts : List Nat) : Bool :=
   Crossing.reject step14 18 10 w cuts || core.isSuffixOf w
 
 abbrev test : Test :=
   ⟨14, 14, fun w => WordColorable w 14 10, fun h sub => h.segment sub (Nat.le_refl _), reject⟩
-abbrev Safe := RecordTree.Safe test
+abbrev Safe := WithReturns.Safe test
 abbrev FilterOK := (∀ {w : List Tag}, LiftDepth 14 w → w.foldl step14 0 ≠ 18) ∧
   ¬ WordColorable core 14 10
 
@@ -35,10 +35,10 @@ theorem valid (filter : FilterOK) : Valid test := by
 
 theorem sound (filter : FilterOK) (s : Node) (tree : Tree)
     (ok : verify test s tree = true) : Safe s :=
-  RecordTree.sound test (valid filter) s tree ok
+  WithReturns.sound test (valid filter) s tree ok
 
 theorem join_safe (s : Node) {a b : Node} (l : Safe a) (r : Safe b)
     (ok : s.h ≤ 16384 ∧ child test s 0 = a ∧ child test s 1 = b) : Safe s :=
-  RecordTree.join_safe test s l r ok
+  WithReturns.join_safe test s l r ok
 
 end SmallMachine1494Symbolic.Twelve

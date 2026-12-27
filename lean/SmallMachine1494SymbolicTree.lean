@@ -8,10 +8,11 @@ A node records the reversed prefix, current row, next threshold and
 remaining ticks. A cut list certifies rejection of the prefix. The only
 other stop is an expired clock before the final threshold. An internal
 node must still be below the goal and must account for both choices.
-In particular, returning to row zero does not end a branch.
+In particular, returning to row zero does not end a branch. The
+separate RecordTree checker uses restart to restrict to positive walks.
 -/
 
-namespace SmallMachine1494Symbolic.RecordTree
+namespace SmallMachine1494Symbolic.WithReturns
 open SmallMachineSlow SmallMachine1494Free SmallMachine1494Lift
 
 /-- Each replay fixes a deadline, depth and hereditary coloring condition.
@@ -92,23 +93,23 @@ theorem sound (check : Valid p) (s : Node) (tree : Tree)
     · have sub : s.rev.reverse <:+: s.rev.reverse ++ u := ⟨[],u,rfl⟩
       exact check bad (valid.segment sub) (p.segment paint sub)
 
-end SmallMachine1494Symbolic.RecordTree
+end SmallMachine1494Symbolic.WithReturns
 
 namespace SmallMachine1494Symbolic.Eleven
-open SmallMachine1494Lift RecordTree
+open SmallMachine1494Lift WithReturns
 
-abbrev Tree := RecordTree.Tree
+abbrev Tree := WithReturns.Tree
 abbrev test : Test :=
   ⟨13, 12, fun w => WordColorable w 12 9, fun h sub => h.segment sub (Nat.le_refl _), reject⟩
-abbrev Safe := RecordTree.Safe test
+abbrev Safe := WithReturns.Safe test
 abbrev FilterOK := ∀ {w : List Tag}, LiftDepth 12 w → w.foldl step12 0 ≠ 15
 
 theorem sound (filter : FilterOK) (s : Node) (tree : Tree)
     (ok : verify test s tree = true) : Safe s :=
-  RecordTree.sound test (fun ok valid paint => reject_sound filter ok valid paint) s tree ok
+  WithReturns.sound test (fun ok valid paint => reject_sound filter ok valid paint) s tree ok
 
 theorem join_safe (s : Node) {a b : Node} (l : Safe a) (r : Safe b)
     (ok : s.h ≤ 4096 ∧ child test s 0 = a ∧ child test s 1 = b) : Safe s :=
-  RecordTree.join_safe test s l r ok
+  WithReturns.join_safe test s l r ok
 
 end SmallMachine1494Symbolic.Eleven

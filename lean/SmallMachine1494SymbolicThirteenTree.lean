@@ -12,9 +12,9 @@ three offsets. If they miss a block the leaf check will fail.
 -/
 
 namespace SmallMachine1494Symbolic.Thirteen
-open SmallMachine1494Lift RecordTree
+open SmallMachine1494Lift WithReturns
 
-abbrev Tree := RecordTree.Tree
+abbrev Tree := WithReturns.Tree
 
 def block : List Tag := Twelve.core.take 67
 
@@ -25,7 +25,7 @@ def reject (w : List Tag) (cuts : List Nat) : Bool :=
 abbrev test : Test :=
   ⟨16, 15, fun w => WordColorable w 15 11 ∧ DeterministicColors w 15 11,
     fun h sub => ⟨h.1.segment sub (Nat.le_refl _), h.2.segment sub (Nat.le_refl _)⟩, reject⟩
-abbrev Safe := RecordTree.Safe test
+abbrev Safe := WithReturns.Safe test
 abbrev FilterOK := (∀ {w : List Tag}, LiftDepth 15 w → w.foldl step15 0 ≠ 18) ∧
   ¬ DeterministicColors block 14 11
 
@@ -41,10 +41,10 @@ theorem valid (filter : FilterOK) : Valid test := by
 
 theorem sound (filter : FilterOK) (s : Node) (tree : Tree)
     (ok : verify test s tree = true) : Safe s :=
-  RecordTree.sound test (valid filter) s tree ok
+  WithReturns.sound test (valid filter) s tree ok
 
 theorem join_safe (s : Node) {a b : Node} (l : Safe a) (r : Safe b)
     (ok : s.h ≤ 32768 ∧ child test s 0 = a ∧ child test s 1 = b) : Safe s :=
-  RecordTree.join_safe test s l r ok
+  WithReturns.join_safe test s l r ok
 
 end SmallMachine1494Symbolic.Thirteen

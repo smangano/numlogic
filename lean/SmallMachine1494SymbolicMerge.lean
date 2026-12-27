@@ -1,5 +1,4 @@
 import SmallMachine1494SymbolicDetTransfer
-import SmallMachine1494SymbolicFilter15Table
 
 /-!
 # Excluding a merge by reading repeated labels
@@ -29,34 +28,36 @@ theorem advance (rule : SuccessorRule w c) {i j n : Nat}
       List.append_singleton_inj, List.getElem_drop, List.getElem_drop] at labels
     exact rule (i+n) (j+n) hi hj (ih (by omega) (by omega) labels.1) labels.2
 
+variable (step : Nat → Tag → Nat) (dead : Nat)
+
 private def failed (w : List Tag) (i j : Nat) : Bool :=
-  (w.drop j).foldl step15 ((w.take i).foldl step15 0) == 18
+  (w.drop j).foldl step ((w.take i).foldl step 0) == dead
 
 private def probe (w : List Tag) (i d : Nat) : Nat → Nat → Bool
   | 0, _ => false
   | fuel+1, j =>
-    failed w i j || failed w j i ||
+    failed step dead w i j || failed step dead w j i ||
       (decide (j+d ≤ w.length) && (w.drop i).take d == (w.drop j).take d &&
         probe w i d fuel (j+d))
 
 private def ordered (w : List Tag) (i j : Nat) : Bool :=
-  decide (i < j) && decide (j ≤ w.length) && probe w i (j-i) (w.length-j+1) j
+  decide (i < j) && decide (j ≤ w.length) && probe step dead w i (j-i) (w.length-j+1) j
 
 /-- A failed crossing, possibly after several copies of the block,
 excludes this pair of cuts in either order. -/
 def apart (w : List Tag) (i j : Nat) : Bool :=
-  if i ≤ j then ordered w i j else ordered w j i
+  if i ≤ j then ordered step dead w i j else ordered step dead w j i
 
-variable (filter : ∀ {v : List Tag}, LiftDepth 15 v → v.foldl step15 0 ≠ 18)
+variable {step dead} {k : Nat} (filter : ∀ {v : List Tag}, LiftDepth k v → v.foldl step 0 ≠ dead)
     (rule : SuccessorRule w c)
     (splice : ∀ i j, i ≤ w.length → j ≤ w.length →
-      c i = c j → LiftDepth 15 (w.take i ++ w.drop j))
+      c i = c j → LiftDepth k (w.take i ++ w.drop j))
 
 include filter rule splice
 
 private theorem probe_sound {i d : Nat} (hi : i+d ≤ w.length) (loop : c i = c (i+d))
     {fuel j : Nat} (hj : j ≤ w.length) (same : c i = c j)
-    (h : probe w i d fuel j = true) : False := by
+    (h : probe step dead w i d fuel j = true) : False := by
   induction fuel generalizing j with
   | zero => contradiction
   | succ fuel ih =>
@@ -72,14 +73,14 @@ private theorem probe_sound {i d : Nat} (hi : i+d ≤ w.length) (loop : c i = c 
       obtain ⟨⟨bound, labels⟩, rest⟩ := next
       exact ih bound (loop.trans (advance rule hi bound labels same)) rest
 
-private theorem ordered_sound {i j : Nat} (h : ordered w i j = true) : c i ≠ c j := by
+private theorem ordered_sound {i j : Nat} (h : ordered step dead w i j = true) : c i ≠ c j := by
   intro same
   simp only [ordered, Bool.and_eq_true, decide_eq_true_eq] at h
   obtain ⟨⟨lt, bound⟩, test⟩ := h
   have loop : c i = c (i+(j-i)) := by rwa [Nat.add_sub_of_le (Nat.le_of_lt lt)]
   exact probe_sound filter rule splice (by omega) loop bound same test
 
-theorem apart_sound {i j : Nat} (h : apart w i j = true) : c i ≠ c j := by
+theorem apart_sound {i j : Nat} (h : apart step dead w i j = true) : c i ≠ c j := by
   unfold apart at h
   split at h
   · exact ordered_sound filter rule splice h
