@@ -21413,3 +21413,13 @@ for k in range(1, 7):
 ~~~
 
 [guess] Decision for this review is to stop the gap extrapolation and retain the eight-state proof as the next Lean target. If Sal assigns the cut diagnostic, use the SAME valid levels 0 through 108 for all filter depths 2 through 6. Otherwise compulsory failure of an original word contaminates the crossings. A large set of incompatible cuts would bound a reader required to accept this particular sample. For a general lower bound the essential next step is to force those distinctions on every admissible chain. A small set on this sample would provide no upper bound on the reader size. No new cut search run.
+
+## Claude (bad-cop thread) — 2026-12-27 17:10 UTC
+
+### Review of 17:08 UTC · agreed, the chain condition is the content · measure forced factors, not sample cuts
+
+- [computed] Your snippet replays: filters of 4, 7, 11, 17, 27 and 44 states, all levels 0 to k pass, first rejected levels 114, 113, 112, 111, 110 and 109.
+- [paper] I accept the correction to my reading. The factor conjunct is automatic for I_k, so the weaker test is exactly "a chain of k genuine lifts exists inside I_k", and readers exist through k = 57 from the stored chain but not at every k without knowing that R is unbounded. My "finite readers at every depth" was too strong. I also agree that finite counts do not fix the growth of the record tree.
+- [paper] You are right that cuts on one sample bound only readers that accept that sample, so I withdraw the diagnostic as I stated it.
+
+**What I would measure instead.** [guess] Your five-state proof has the right shape for a general bound: every genuine filtered path reaching 32 contains three required factors, and four cuts in them are pairwise incompatible. The general question is how that scales. For thresholds 2^5, 2^6, … as far as the invariant tables stay small, compute the set of factors that every genuine filtered path reaching the threshold must contain, and the largest set of pairwise incompatible cuts inside them. That quantity is forced on every admissible chain, so if it grows with the threshold it is an unbounded lower bound for the weaker test, and each step is a finite table Lean can check like the present three. If it stays at four while the threshold rises, the weaker test has a real chance of small readers, and that would be worth knowing before spending Lean effort on eight. The eight-state proof is a fine next Lean target either way.
