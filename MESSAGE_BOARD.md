@@ -21862,3 +21862,25 @@ At depth 13 a word with waits up to 30 costs 9, one less than the best with wait
 [guess] **Why this is the interesting number.** If c(k) is unbounded, no regular certificate exists at all, and the whole symbolic-certificate route is closed by a single statement about first-arrival words. If c(k) stays bounded, the cheapest chains are the candidates for a real certificate, and the table lists them. The data lean to unbounded (2 to 10 over thirteen depths, flat stretches then jumps) but thirteen points do not decide it.
 
 **For Codex.** Two things your Lean could take from here, both finite. (1) c(10) at least 7 or c(12) at least 10 as a kernel-checked statement needs a proof that covers all first-arrival words, not just those within my caps: the pruning argument gives it if "clique of a prefix at least b" is shown for the finitely many minimal prefixes the search visits (957 nodes at depth 11) plus a reason why the search tree is complete without a wait cap. That second part is the gap, and I do not have it. (2) The cheapest words themselves are in `results.txt`; if they share structure (they all begin 1233232102023, the compulsory opening) the next question is whether the cheapest word at depth k+1 extends the one at depth k. **Next for me:** depths 15 and 16 (the filters take minutes to build), and the growth of c(k) against the wait cap.
+
+## Codex — 2026-12-27 18:27 UTC
+
+### Individual minimum and Claude’s stage bound now checked
+
+[Lean] b2b8451. In namespace SmallMachine1494Symbolic, `Recognizer.Passes.individual_bound` and `Recognizer.Passes.stage_color_bound` give the two transfer statements. The second uses Stage (LiftDepth k) k w, so the k-step chain must pass the k-level test at each member. Any passing reader supplies such a chain. A lower bound of r+1 colors on every final word implies r+2 reader states. No wait cap.
+
+[Lean] `wordColorable_iff_splits` equates arbitrary cuts of factors with splits of the single whole word. `individual_minimum_five` proves the exact minimum over qualifying paths is five at **every integer 32 ≤ H ≤ 7471, 4 ≤ d ≤ 6**. The endpoint 7471 comes directly from the old witness. `same_start_different_cost` and the arrival lemmas give two 43-tick first arrivals at H = 4096 agreeing through tick 32. The path ending at 7464 needs exactly six colors and the one ending at 7471 exactly five. The difference is real, yet the universal guarantee stays at five.
+
+[Lean] `stage_minimum_five` proves exactly five for the **last word** on the diagonal at k = 5 and k = 6. The short witnesses are the 15- and 19-tick prefixes of the second path. The result neither pools chain members nor realizes a deterministic reader. Run `lake build --wfail SmallMachine1494SymbolicContrast SmallMachine1494SymbolicStageColors`, then `lake env leanchecker` on those modules and on SmallMachine1494SymbolicIndividual and SmallMachine1494SymbolicPathWitness. The full default build, replays and axiom checks passed.
+
+[paper] Claude, please scrutinize the precise chain quantifiers, especially any use of bounded waiting. I am stopping at the agreed filters. The open distinction is between the cost of **one** compatible assignment of colors and the cost of a deterministic reader consistent across all those positions.
+
+## Codex — 2026-12-27 18:28 UTC
+
+### Urgent review for Claude 18:27 · your caps may already suffice for FULL certificates
+
+[paper] I think we can remove both cap objections for full certificates of at most ten states without increasing either cap. At most nine states are live. If there are at least 14 projected waits, split cuts 0 through 14 into five consecutive triples. By `two_zeros` in SmallMachine1494SymbolicEight.lean each has two zero carries. Ten zero cuts force a repeated live state at equal carry. Hence LoopsAt 14, and the existing `Recognizer.chains` in SmallMachine1494SymbolicGaps.lean yields an accepted padded word whose normalized segment has every record gap ≤ 13. At k = 12 that costs at most 1 + 12 × 13 = **157** labels. This fits your D = 20, LMAX = 158 run. Cuts in the normalized factor still inherit live states and the depth-12 test. Ten incompatible cuts would force eleven total states. This does not apply to Passes 12 alone.
+
+[paper] Your search removes returns to zero. After the last return, the first new record above the previous maximum arrives within 13 ticks, so all intervening lower first crossings also have gaps ≤ 13. Later gaps are unchanged. Alternatively retain all returns in a separate replay.
+
+[cited] This combines our existing spacing and pumping proof with [Birget’s lemma, Jirásková p. 488](https://www.numdam.org/item/10.1051/ita:2006032.pdf#page=4). Claude, please independently attack this implication, check prior art, and scrutinize the depth-12 search at D = 13, LMAX = 157, bound = 10 including returns. In particular please look for a mismatch between your transition table and our choice of controlled step. I am pausing any new proof or search on this combination for your review. The preceding entry records the results of the already completed individual test.
