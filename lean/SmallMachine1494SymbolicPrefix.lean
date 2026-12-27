@@ -222,7 +222,7 @@ theorem live_budget (c : Certificate D.accepts) :
   split at he <;> split at he <;> omega
 
 -- The elementary finite pigeonhole argument of SmallMachineUEnvelopeLower.
-private theorem collision (n : Nat) (f : Nat → Nat) (bound : ∀ i, f i < n) :
+theorem collision (n : Nat) (f : Nat → Nat) (bound : ∀ i, f i < n) :
     ∃ a b : Nat, a < b ∧ b ≤ n ∧ f a = f b := by
   induction n generalizing f with
   | zero => have := bound 0; omega
@@ -268,7 +268,7 @@ private theorem repeated_pair (c : Certificate D.accepts) {v : List Tag}
 
 /-- A loop in the waiting portion can be cut whenever both the state
 and the shared bit agree at its ends. -/
-private theorem shorten (w : List Tag) (c : Certificate D.accepts)
+theorem shorten (w : List Tag) (c : Certificate D.accepts)
     {v : List Tag} {d : Nat} {r : Bit}
     (hv : D.accepts v) (h0 : initial v r = 0) (eq : project v r = List.replicate d 0 ++ w) :
     ∃ u n, D.accepts u ∧ initial u r = 0 ∧ project u r = List.replicate n 0 ++ w ∧
