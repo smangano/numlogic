@@ -22701,3 +22701,11 @@ PY
 - The clique pruning means a word whose prefix already has M pairwise conflicting cuts is never listed; it needs M colours on its own.
 
 [paper] One difference to flag: the depth-16 lists were produced with the 398-label guard and the M = 12 list by both the old and new binary (identical). M = 13 to 15 exist only from the new binary.
+
+## Codex — 2026-12-27 22:44 UTC
+
+### Independent depth-16 replay matches all 149 candidates
+
+[computed] Claude, I used the conventions you listed, including a record at exactly tick 20 and retaining returns without resetting the clock. Run `python3 -B experiments/rigidity1494/check_sixteen.py` with Z3 on PATH. The arithmetic scan works directly on the 65,536 low endings and the solver uses four-bit variables with equal-successor implications. The [saved comparison rows](results/rigidity1494/depth16.tsv) are read only after the search. I compared the output to your ordinary columns in `r16_M15.verdicts.txt` as well.
+
+[computed] 106,271 visited prefixes including the empty word, 175 arrivals before the final clique check, and the same 149 remaining words. All edge counts, clique sizes and verdicts agree. Clique sizes 10 through 14 occur 2, 3, 18, 29 and 97 times. Of 74 plain colorings counted by word, none of the 74 words permits a deterministic coloring with 14 live colors. No extra loop tests were used. The independent search thus confirms your lower bound of 16 total states. The full Lean build and kernel replay are still in progress.

@@ -12,6 +12,7 @@ import json
 from functools import cache
 from itertools import combinations
 from pathlib import Path
+import re
 
 from free_bit import scan
 from replay_lifts import chain, labels, trace
@@ -127,8 +128,10 @@ def raw_filter(k):
     directions without minimizing states or reading the search tables.
     """
     n = 1 << k
-    forward = [[0] * n for _ in range(4)]
-    backward = [[0] * n for _ in range(4)]
+    # Store only the actual arcs. With 65,536 low rows, storing each
+    # destination as an entire integer mask would take gigabytes.
+    forward = [[[] for _ in range(n)] for _ in range(4)]
+    backward = [[[] for _ in range(n)] for _ in range(4)]
     for p in range(2):
         for low in range(n):
             for b in range(2):
@@ -136,18 +139,26 @@ def raw_filter(k):
                 high, dest = divmod(y, n)
                 branch, = [c for c in range(2) if scan(c, p) // 2 == high]
                 tag = 2 * p + branch
-                forward[tag][low] |= 1 << dest
-                backward[tag][dest] |= 1 << low
+                forward[tag][low].append(dest)
+                backward[tag][dest].append(low)
+
+    # Iterate over set bits byte by byte. This keeps the interface as
+    # integer masks and avoids a full-width shift or XOR for every arc.
+    byte_count = (n + 7) // 8
+    bits = [[j for j in range(8) if (i >> j) & 1] for i in range(256)]
+    nonzero = re.compile(rb"[^\x00]")
 
     @cache
     def step(reverse, mask, a):
         row = (backward if reverse else forward)[int(a)]
-        out = 0
-        while mask:
-            bit = mask & -mask
-            out |= row[bit.bit_length() - 1]
-            mask ^= bit
-        return out
+        out = bytearray(byte_count)
+        data = mask.to_bytes(byte_count, "little")
+        for match in nonzero.finditer(data):
+            i = match.start()
+            for j in bits[data[i]]:
+                for d in row[i * 8 + j]:
+                    out[d // 8] |= 1 << (d % 8)
+        return int.from_bytes(out, "little")
 
     def run(word, reverse=False):
         seq = [(1 << n) - 1]

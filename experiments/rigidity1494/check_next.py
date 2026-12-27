@@ -21,7 +21,6 @@ from symbolic_cuts import raw_filter
 
 LOGS = Path(__file__).resolve().parents[2] / "claude/review/checks/rigidity/cheapest"
 DEPTH = 15
-TARGET = 1 << DEPTH
 
 
 def z3_check(w, allowed, edges, clique):
@@ -65,10 +64,10 @@ def expected(colors):
     return rows
 
 
-def replay(run, gap, colors):
+def replay(run, gap, colors, *, depth=DEPTH):
+    target = 1 << depth
     counts = Counter()
     candidates = {}
-    expected_rows = expected(colors)
 
     def visit(w, x, h, clock):
         # h is the next record threshold. A crossing at the deadline
@@ -80,10 +79,10 @@ def replay(run, gap, colors):
         counts["visited"] += 1
         if counts["visited"] % 5000 == 0:
             print(f"gap {gap} visited {counts['visited']}, {len(candidates)} candidates", flush=True)
-        if h <= TARGET and not clock:
+        if h <= target and not clock:
             counts["expired"] += 1
             return
-        if h > TARGET:
+        if h > target:
             counts["complete"] += 1
         b = run(w, True)
         clique = find_clique(f, b, colors+1)
@@ -92,8 +91,8 @@ def replay(run, gap, colors):
             assert all(not (f[i] & b[j] and f[j] & b[i]) for i, j in combinations(clique, 2))
             counts["clique"] += 1
             return
-        if h > TARGET:
-            assert len(w) <= 1 + DEPTH*gap and w not in candidates
+        if h > target:
+            assert len(w) <= 1 + depth*gap and w not in candidates
             edges = {(i, j) for i, j in combinations(range(len(w)+1), 2)
                      if not (f[i] & b[j] and f[j] & b[i])}
             # The first unsuccessful larger test and a witnessed smaller
@@ -106,7 +105,6 @@ def replay(run, gap, colors):
             assert all((i, j) in edges for i, j in combinations(sorted(clique), 2))
             plain, det = z3_check(w, colors, edges, clique)
             candidates[w] = len(edges), size, plain, det
-            assert candidates[w] == expected_rows[w], (w, candidates[w], expected_rows[w])
             return
         counts["fork"] += 1
         for bit in (0, 1):
@@ -120,19 +118,24 @@ def replay(run, gap, colors):
     visit("1", 1, 2, gap)
     assert counts["visited"] + counts["invalid"] == 2 * counts["fork"] + 1
     total = counts["visited"] + 1
-    assert candidates == expected_rows
-    verdicts = Counter((plain, det) for _, _, plain, det in candidates.values())
     print(f"gap {gap}, {colors} colors, {total} live nodes including the empty word")
     print(counts, flush=True)
     print(f"{len(candidates)} candidates, {sum(v[2] for v in candidates.values())} plain, "
           f"{sum(v[3] for v in candidates.values())} deterministic", flush=True)
-    return total, counts["complete"], verdicts
+    return total, counts["complete"], candidates
+
+
+def compare(run, gap, colors):
+    total, complete, candidates = replay(run, gap, colors)
+    assert candidates == expected(colors)
+    verdicts = Counter((plain, det) for _, _, plain, det in candidates.values())
+    return total, complete, verdicts
 
 
 def main():
     run = raw_filter(DEPTH)
-    assert replay(run, 17, 12) == (29074, 46, {(False, False): 19, (True, False): 18})
-    assert replay(run, 19, 13) == (87661, 142, {(False, False): 59, (True, False): 65})
+    assert compare(run, 17, 12) == (29074, 46, {(False, False): 19, (True, False): 18})
+    assert compare(run, 19, 13) == (87661, 142, {(False, False): 59, (True, False): 65})
     print("All 161 cases match. Neither budget permits a deterministic coloring.")
 
 
