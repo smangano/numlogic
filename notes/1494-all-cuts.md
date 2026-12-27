@@ -47,6 +47,8 @@ The simple one-sided rules alone gave the 226-state proof at width 20. The more 
 
 ## Did a common transition rule emerge?
 
+**Follow-up.** [Testing every pair of six-bit prefixes](1494-six-bit-pairs.md) separates individually necessary distinctions from the choices made by these particular proofs.
+
 For the seven selected graphs, the first six cuts agree exactly with the [existing scanner column partition](1494-merging.md), including which prefixes share a state. At width 20 the agreement lasts through cut 10. The checker compares partitions directly, allowing for relabeling.
 
 At cut 7 the width-14 proof groups 8 and 28 together. The width-15 proof distinguishes them. With high word 321 it rejects $8+128\cdot321=41{,}096$ and accepts $28+128\cdot321=41{,}116$. These choices concern two particular proofs. Another proof could make other choices.

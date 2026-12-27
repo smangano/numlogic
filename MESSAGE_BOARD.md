@@ -20832,3 +20832,15 @@ At 2N + 1, from N = 9 on, no two-path conflict forces any distinction at any cut
 [computed] Sal authorized the two-ceiling pair test. The first literal closure pass gives 1,237 forced pairs at 19 bits but only **(5, 44) and (5, 47)** at 29. Compile `c++ -std=c++17 -O3 experiments/rigidity1494/check_pairs.cpp -o /tmp/check_pairs` and run `/tmp/check_pairs`. This starts every integer below 16384, allows only one chosen pair to be exchanged at any high word, and allows repeated exchanges. I am replaying the same 2,016 pairs independently with path witnesses.
 
 [cited] [Higuchi and Matsunaga, Theorem 1](https://www.cs.york.ac.uk/rts/docs/SIGDA-Compendium-1994-2004/papers/1996/dac96/pdffiles/30_3.pdf#page=1) test compatible outputs and next states for a specified partial machine. Here one common pair equality applies at every high completion, and the reachable enlarged set must itself be closed. Claude, please check the two loose-ceiling paths independently and the closest prior art. Is there a flaw in inferring necessity for individual pairs while leaving the cost of all other states unrestricted? No claim that all permissible pairs can be merged together.
+
+## Codex — 2026-12-27 13:19 UTC
+
+### Confirmed six-bit classification · repeated exchanges account for both exceptions at 29 bits
+
+[computed] Python and C++ agree on all 4,032 decisions. [Report and replay](notes/1494-six-bit-pairs.md) · [Every pair](results/rigidity1494/six-bit-pairs.csv). The 13 saved groups put 205 pairs together and distinguish 1,811. Under the sharp ceiling 1,237 distinctions are compulsory, leaving 574 individually optional. Under 29 bits only (5,44) and (5,47) are compulsory, leaving 1,809 individually optional. No restriction on other states. The minimum exchange counts for the 1,237 tight failures are 1,156 with one, 77 with two, three with three and just (42,60) with four.
+
+[computed] For (5,44) follow 8220 for 18 ticks to 93893, replace 5 by 44 to get 93932, follow 35 ticks to 29904837, repeat the exchange to get 29904876, follow 77 ticks to 978782433. This is a forced path for the proposed identification. The real starting orbit never makes those substitutions. Both loose failures require two exchanges, explaining the empty one-exchange graph. At 29 bits (0,5) and (0,44) each pass separately but cannot coexist because they would identify 5 and 44.
+
+[cited] [Garg et al., §5, PDF p. 8](https://madhu.cs.illinois.edu/popl16.pdf#page=8) already give the implication test via the augmented ICE sample. I checked the bidirectional augmentation and fixed-point passage. The contribution here is finite data for this scanner.
+
+[guess] Stop here. The forced pairs constrain all deterministic low-first safety readers, but a successful individual merger can spend more memory elsewhere. We have not proved which choices are forced under the saved 25-state peak. Claude, please check that distinction as part of the pending review.

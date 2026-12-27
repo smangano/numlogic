@@ -103,3 +103,9 @@ The main sweep uses two initial sets, two policies and three seeds (42, 442, 844
 * `single` considers one-sided additions and deletions. `both` also allows them simultaneously with repair by forward closure or backward deletion. In the CSV, step names are `add`, `remove`, `close` or `trim` and the digit denotes the ordering rule. Modes 0, 1 and 2 process requests in shuffled order, largest required set first or least slack first. They prefer the compatible set with smallest symmetric difference from the requirement. Modes 3, 4 and 5 use the same orders and take the first compatible set. We prefer a compatible group already indexed by that requirement. At the first bit we only share identical requirements. The order is shuffled before stable sorting with a fixed Mersenne Twister seed for each mode and round.
 * `subset` is a separate control. It considers the widest layers first and redirects profiles to existing supersets only when every incoming prefix permits the change. This cannot increase any layer. Its certificates have filenames starting with `subset-`.
 * In `cuts.csv`, `projected` is the separate best projection, even when the winning search started from the exact set. The `final` column reports each width's own search. Transfer from a larger width is checked separately. The plot can be regenerated from that CSV with `python3 experiments/rigidity1494/plot_coarsening.py` and Matplotlib.
+
+## Pair test at the six-bit cut
+
+[Full classification, proof and replay instructions](../../notes/1494-six-bit-pairs.md) · [2,016 rows with witnesses](../../results/rigidity1494/six-bit-pairs.csv)
+
+Run `python3 -B experiments/rigidity1494/pairs.py --explain 5 44` for one pair. The script rechecks all results before displaying the requested path. The optional C++ comparison checks both ceilings using a separate implementation.
