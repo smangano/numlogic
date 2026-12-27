@@ -15,9 +15,9 @@ minimality of the supplied automata is needed.
 namespace SmallMachine1494Symbolic
 open SmallMachineSlow SmallMachine1494Lift
 
-private abbrev Triple := Nat × Nat × Bit
+abbrev Triple := Nat × Nat × Bit
 
-private def Checks (child parent : Nat → Tag → Nat) (cd pd : Nat)
+def Checks (child parent : Nat → Tag → Nat) (cd pd : Nat)
     (triples : List Triple) : Prop :=
   (∀ r : Bit, (0, 0, r) ∈ triples) ∧
   ∀ z ∈ triples,
@@ -25,7 +25,7 @@ private def Checks (child parent : Nat → Tag → Nat) (cd pd : Nat)
     ∀ (t : Tag) (d : Bit), parity t = z.2.2 →
       (child z.1 t, parent z.2.1 (projectTag t d), d) ∈ triples
 
-private theorem simulate {child parent : Nat → Tag → Nat} {cd pd : Nat}
+theorem simulate {child parent : Nat → Tag → Nat} {cd pd : Nat}
     {triples : List Triple} (cert : Checks child parent cd pd triples)
     (v : List Tag) (r : Bit) : v.foldl child 0 ≠ cd → (project v r).foldl parent 0 ≠ pd := by
   suffices aux : ∀ q p, (q, p, initial v r) ∈ triples →
@@ -39,12 +39,12 @@ private theorem simulate {child parent : Nat → Tag → Nat} {cd pd : Nat}
     intro q p mem
     exact ih _ _ ((cert.2 _ mem).2 t (initial ts r) rfl)
 
-private def row (t : Tag) (a b c d : Nat) : Nat :=
+def row (t : Tag) (a b c d : Nat) : Nat :=
   if t.val = 0 then a else if t.val = 1 then b else if t.val = 2 then c else d
 
-private def step0 (_ : Nat) (_ : Tag) : Nat := 0
+def step0 (_ : Nat) (_ : Tag) : Nat := 0
 
-private def step1 (q : Nat) (t : Tag) : Nat :=
+def step1 (q : Nat) (t : Tag) : Nat :=
   match q with
   | 0 => row t 0 1 1 2
   | 1 => row t 2 1 1 2
@@ -59,7 +59,7 @@ private theorem sim1 : Checks step0 step1 1 3 triples1 := by
   unfold Checks
   decide +kernel
 
-private def step2 (q : Nat) (t : Tag) : Nat :=
+def step2 (q : Nat) (t : Tag) : Nat :=
   match q with
   | 0 => row t 0 1 1 2
   | 1 => row t 3 1 1 2
@@ -80,7 +80,7 @@ private theorem sim2 : Checks step1 step2 3 5 triples2 := by
   unfold Checks
   decide +kernel
 
-private def step3 (q : Nat) (t : Tag) : Nat :=
+def step3 (q : Nat) (t : Tag) : Nat :=
   match q with
   | 0 => row t 0 1 1 2
   | 1 => row t 3 1 1 2

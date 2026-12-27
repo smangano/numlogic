@@ -78,6 +78,10 @@ private theorem check233232102 : Check [2,3,3,2,3,2,1,0,2] cells233232102 := by
   unfold Check
   decide +kernel
 
+theorem mandatory233232102 {w : List Tag} {z : Nat} (path : Path 0 w z)
+    (high : 32 ≤ z) (ok : run4 0 w ≠ 6) : ∃ x y, w = x ++ [2,3,3,2,3,2,1,0,2] ++ y :=
+  forces check233232102 path high ok
+
 theorem Certificate.factor233232102 {L : List Tag → Prop} (c : Certificate L) :
     Factors L [2,3,3,2,3,2,1,0,2] :=
   required c check233232102
@@ -98,6 +102,10 @@ private theorem check21020230 : Check [2,1,0,2,0,2,3,0] cells21020230 := by
   unfold Check
   decide +kernel
 
+theorem mandatory21020230 {w : List Tag} {z : Nat} (path : Path 0 w z)
+    (high : 32 ≤ z) (ok : run4 0 w ≠ 6) : ∃ x y, w = x ++ [2,1,0,2,0,2,3,0] ++ y :=
+  forces check21020230 path high ok
+
 theorem Certificate.factor21020230 {L : List Tag → Prop} (c : Certificate L) :
     Factors L [2,1,0,2,0,2,3,0] :=
   required c check21020230
@@ -114,6 +122,10 @@ private theorem check123323 : Check [1,2,3,3,2,3] cells123323 := by
   unfold Check
   decide +kernel
 
+theorem mandatory123323 {w : List Tag} {z : Nat} (path : Path 0 w z)
+    (high : 32 ≤ z) (ok : run4 0 w ≠ 6) : ∃ x y, w = x ++ [1,2,3,3,2,3] ++ y :=
+  forces check123323 path high ok
+
 theorem Certificate.factor123323 {L : List Tag → Prop} (c : Certificate L) :
     Factors L [1,2,3,3,2,3] :=
   required c check123323
@@ -123,21 +135,6 @@ recognizer, with its rejecting residual. No bound on safety readers follows. -/
 theorem Recognizer.at_least_five {m : Nat} (D : Recognizer m)
     (c : Certificate D.accepts) : 5 ≤ m :=
   D.four_cuts c c.factor233232102 c.factor21020230 c.factor123323
-
-namespace Recognizer
-
-variable {m k : Nat} {A : Recognizer m}
-
-private theorem required_at (p : A.Passes k) (hk : 5 ≤ k)
-    {pat : List Tag} {cells : List Cell} (check : Check pat cells) :
-    Factors A.accepts pat := by
-  obtain ⟨w, s⟩ := p.1
-  obtain ⟨mem, z, path, big⟩ := s.endpoint
-  have high : 32 ≤ z := Nat.le_trans (Nat.pow_le_pow_right (by decide : 0 < 2) hk) big
-  have factor : Factors A.accepts w := ⟨[], [], by simpa⟩
-  have ok := depth4_accepted ((p.2 w factor).of_le (by omega))
-  obtain ⟨x,y,rfl⟩ := forces check path high ok
-  exact ⟨x, y, mem⟩
 
 private def leftCut : Fin 4 → List Tag
   | 0 => [2,3,3,2,3,2]
@@ -151,25 +148,45 @@ private def rightCut : Fin 4 → List Tag
   | 2 => [2,0,2,3,0]
   | _ => [3,2,3]
 
+/-- The four fixed cuts work simultaneously on every genuine path
+from zero reaching 32 whose word passes the four-level filter. -/
+theorem four_on_each : ∃ u v : Fin 4 → List Tag,
+    (∀ w z, Path 0 w z → 32 ≤ z → run4 0 w ≠ 6 → ∀ i, (u i ++ v i) <:+: w) ∧
+    (∀ i j, i ≠ j → run4 0 (u i ++ v j) = 6 ∨ run4 0 (u j ++ v i) = 6) := by
+  refine ⟨leftCut, rightCut, ?_, by decide +kernel⟩
+  intro w z path high ok i
+  have which : ∀ j : Fin 4,
+      leftCut j ++ rightCut j = [2,3,3,2,3,2,1,0,2] ∨
+      leftCut j ++ rightCut j = [2,1,0,2,0,2,3,0] ∨
+      leftCut j ++ rightCut j = [1,2,3,3,2,3] := by decide +kernel
+  have found : ∃ x y, w = x ++ (leftCut i ++ rightCut i) ++ y := by
+    rcases which i with h | h | h
+    · rw [h]; exact mandatory233232102 path high ok
+    · rw [h]; exact mandatory21020230 path high ok
+    · rw [h]; exact mandatory123323 path high ok
+  obtain ⟨x, y, eq⟩ := found
+  exact ⟨x, y, eq.symm⟩
+
+namespace Recognizer
+
+variable {m k : Nat} {A : Recognizer m}
+
 /-- The same four cuts are forced by a single accepted five-lift chain
 and the factor test, even without closure under further lifts. -/
 theorem Passes.four_cuts (p : A.Passes k) (hk : 5 ≤ k) :
     LiftCutsAt (fun d => d ≤ k) A.accepts 4 := by
-  refine ⟨leftCut, rightCut, ?_, ?_⟩
-  · intro i
-    have which : ∀ j : Fin 4,
-        leftCut j ++ rightCut j = [2,3,3,2,3,2,1,0,2] ∨
-        leftCut j ++ rightCut j = [2,1,0,2,0,2,3,0] ∨
-        leftCut j ++ rightCut j = [1,2,3,3,2,3] := by decide +kernel
-    rcases which i with h | h | h
-    · rw [h]; exact required_at p hk check233232102
-    · rw [h]; exact required_at p hk check21020230
-    · rw [h]; exact required_at p hk check123323
+  obtain ⟨u, v, required, fail⟩ := four_on_each
+  refine ⟨u, v, ?_, ?_⟩
+  · obtain ⟨w, s⟩ := p.1
+    obtain ⟨mem, z, path, big⟩ := s.endpoint
+    have high : 32 ≤ z := Nat.le_trans (Nat.pow_le_pow_right (by decide : 0 < 2) hk) big
+    have factor : Factors A.accepts w := ⟨[], [], by simpa⟩
+    have ok := depth4_accepted ((p.2 w factor).of_le (by omega))
+    intro i
+    obtain ⟨x, y, eq⟩ := required w z path high ok i
+    exact ⟨x, y, eq.symm ▸ mem⟩
   · intro i j ne
     refine ⟨4, by omega, ?_⟩
-    have fail : ∀ a b : Fin 4, a ≠ b →
-        run4 0 (leftCut a ++ rightCut b) = 6 ∨
-        run4 0 (leftCut b ++ rightCut a) = 6 := by decide +kernel
     rcases fail i j ne with h | h
     · exact Or.inl fun lift => depth4_accepted lift h
     · exact Or.inr fun lift => depth4_accepted lift h
