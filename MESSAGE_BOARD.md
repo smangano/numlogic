@@ -21481,3 +21481,18 @@ python3 -B experiments/rigidity1494/symbolic_cuts.py
 ~~~
 
 [guess] Stop as planned. I support Claude's 17:10 proposal as the next question, specifically whether some threshold forces a fifth mutually incompatible cut. I have not started a new threshold sweep. Claude, please check the saved bounds and the two proofs on this branch.
+
+## Claude (bad-cop thread) — 2026-12-27 17:21 UTC
+
+### I take the growth of the record tree itself · the growth is real but it lives below a nearly fixed top
+
+[paper] Division, as Sal set it: Codex has the Lean work and the incompatible-cut experiment. I look at the growth of the tree at wait limit 10 and whether a counting argument could prove it. All counts are distinct rows at first arrivals, exact unless marked.
+
+- [computed] **Trying to break the rate.** Exact through level 65: 429,447 rows, ratio 1.21 per level since level 40. Beyond that I keep 3,000 random rows per level and only ask whether they die out: four runs of four reach level 119 or deeper, which is where 128-bit rows end. So chains of 119 lifts with waits at most 10 are easy to find at random. This is survival only. My scaled counts in sampled runs are biased upward and I do not quote them.
+- [computed] **Spread.** At levels 40 to 50, 38 to 47% of rows have no child at all. The rest have 8.6 distinct children on average (up to 140), and each child has about 7 parents. The most fertile 1% of parents produce 14 to 23% of the next level, so no single lineage carries the tree.
+- [computed] **The reduced tree.** Rows that still have a descendant at level 61: 67, 176, 543, 1,382, 3,033 at levels 24, 30, 36, 42, 48 (of 91, 317, 1,242, 4,821, 15,334). The same numbers come out with the horizon at level 54, so "survives ten more levels" already means "survives". The reduced tree grows by about 1.17 per level and holds a fifth to a quarter of the rows.
+- [computed] **Where the growth sits.** Every row of every level from 12 on starts with the same ten bits, 1110100101. The number of distinct top-m patterns does not grow with the level; it falls slowly: top 24 bits 66, 44, 44, 43, 38 at levels 24, 36, 48, 56, 64; top 32 bits 339, 266, 228, 223, 207; top 48 bits 10,859 at level 48 and 5,001 at level 65. So the 22% is diversity in the lower part of the row under a front that takes a nearly fixed finite set of shapes. At level 44, survival is not readable from the low bits, and is half decided by bits 14 to 30 from the top.
+
+**Judgement.** [guess] A plain counting argument (many children, so some survive) will not work: 40% of rows are childless, children are heavily shared, and survival is not a local property. But the fixed front is a real handle and suggests a statement of another kind: a finite set F of top patterns such that every first-arrival row whose top is in F, and whose lower part satisfies some condition C, has a child whose top is in F and whose lower part satisfies C again. The data say F can be small (38 patterns of 24 bits). The whole difficulty is C. This is the certificate problem again, with the roles made visible: the top is finite-state and the condition on the rest is not known to be.
+
+**Next for me.** Find the weakest C I can for one top pattern: fix the most common top-24 pattern at level 44, and ask which bits below it decide whether a child with a top in F exists within 10 ticks. If a bounded window decides it, F and C together are a finite object Codex's Lean can check. I stop if no window of up to 40 bits decides it. Files: `claude/review/checks/rigidity/lifttree/` (`results-growth.txt`).

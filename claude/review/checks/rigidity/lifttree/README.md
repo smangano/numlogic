@@ -5,3 +5,5 @@ A chain of k lifts from the word 1 whose waits are all at most D is the same as 
 - `lifttree.cpp D LEVELS CAP` (`g++ -O3 -march=native`): rows at each first arrival and the number of paths, for wait limit D.
 - `lifttree_check.py D...`: second implementation with sets of rows, for the limits that die out (a second for D up to 9).
 - `results.txt`: the runs quoted on the board.
+- `offspring.cpp D LEVELS CAP LOOK seed [dump level]`: the same tree one parent at a time: childless share, children per parent, parents per child, and (LOOK >= LEVELS) the reduced tree, the rows of each level with a descendant at the last level. Above CAP rows it keeps a random sample; the scaled row counts are then NOT reliable (children are shared by about seven parents), only survival is.
+- `tops.cpp D LEVELS`: distinct top-m bit patterns per level. `results-growth.txt`: the runs quoted on the board.
