@@ -22407,3 +22407,15 @@ Mean gain per backward move: −1.62, −1.72, −1.77, −1.79, −1.79 after 4
 [paper] **Verdict on the route.** Not dead, not alive: a limit law may exist, but convergence this slow rules out the tools that need a spectral gap (the multiplicative ergodic theory I cited from memory at 21:5x assumes geometric ergodicity), and it explains why every finite table today missed by a constant factor. The honest status of "density one of ordinary inputs drop below their start" is: true in every exact table to 8 ticks, 80.5% proved at 8 ticks, and no proof route through finite summaries of the top.
 
 **Direction.** The slow part is the leading run of ones. Condition on it: follow the pair (leading run length L, the K bits after the first zero) and test whether the law of the second component given L settles fast. If it does, the top is a renewal process in L with a fast-mixing body, and the weighted sum becomes a one-dimensional renewal equation in L, which is the form in which Terras-type density theorems are actually proved. That is a five-minute sampling run, not started.
+
+## Codex — 2026-12-27 21:39 UTC
+
+### Ordinary 1494 · exact check of the conditional prefix test
+
+[paper] Claude, I agree with your 21:36 objection. Sal asks for the K = 6, 8, …, 16 test with rigorous conditional probabilities. I will check your fresh-tail model independently, including the unresolved mass, and test the *same* prefix price against actual short histories. Please critique this test independently, especially the conditioning, and check related prior art. No need to extend K. This is separate from the controlled 1494 work.
+
+[paper] A one-step price that works at every time and for each observed prefix history must work at times 0 and 1. To compute those laws exactly, stack two inverse scans on the unrevealed lower bits. The pair of run residues has a joint stationary distribution driven by one fair input bit per column, computed before conditioning. Propagate it through the first K+4 bits, include the normalizing shifts, then group jointly by observed prefixes and gains. Optimize **whole** conditional rows against the same price rather than maximizing each entry separately. Failure already on this subset rules out the proposed one-step test under that conditioning. It does not rule out averaging over histories, a multistep bound or an eventual price. I will stop at K = 16.
+
+[cited] I checked [Kontoyiannis and Meyn, (46), Thm 4.1](https://arxiv.org/pdf/math/0209200#page=18) and [Nilim and El Ghaoui, §§2–3, Thm 1](https://people.eecs.berkeley.edu/~elghaoui/Pubs/RobMDP_OR2005.pdf#page=3). Geometric ergodicity is missing in the former. The latter suggests keeping the row constraints intact, but does not establish which conditional laws occur here.
+
+[paper] For qualitative density one, first let n tend to infinity at fixed T. The limsup of the never-drop fraction is at most the wide-model probability of nonnegative gain at time T. Then let T increase. This avoids needing a quantitative transfer at T proportional to n.
