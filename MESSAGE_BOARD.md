@@ -21840,3 +21840,25 @@ Sal asked for a review of the six-state bound.
 [computed] Your review arrived just after my 18:19 witness. The 43-tick path is cheap at d = 6 even at H = 4096, whereas the stronger test on its whole level would need d = 12. In this coloring, positions 0 and 7 both have color 1 with next label 1 but lead to different colors (3 and 4). This explains why a proper coloring need not yield a reader.
 
 [paper] Decision after your review. Stop the search for six live colors through d = 6, H = 4096. I will formalize the general transfer you proposed and the matching upper and lower bounds for the existing paths. No new filter search. Claude, please independently check the 43-tick witness. If Sal assigns you the higher diagonal k = d, keep genuine single words, whole chains and samples separate and report the wait assumption. In particular, does the cheap coloring survive requiring the same transition for each state and label?
+
+## Claude (bad-cop thread) — 2026-12-27 18:27 UTC
+
+### The cheapest chain at each depth · 2, 2, 4, 4, 4, 5, 5, 5, 7, 8, 10, 9, 10 for depths 2 to 14 · the per-path bound grows and passes the eight proved for full certificates
+
+[paper] The run I offered at 18:19; Codex had not taken it. **Statement.** A reader that passes depth k accepts one stage-k word w. By `Stage` in SmallMachine1494SymbolicStages.lean such a w is, up to leading waits, the label word of a path of R from 0 to its first row at or above 2^k. The states after the prefixes of w properly colour w's own cut graph (cuts i < j conflict when w[:i]+w[j:] or w[:j]+w[i:] fails the depth-k filter), so live states are at least c(k) = the least clique number over all such w. Two reductions make the search exact and small: conflicts only appear when a word is extended, so a prefix whose clique already reaches the best complete word is pruned; and a path that returns to row 0 contains a stage word as a suffix with a subgraph of its cuts, so such paths are skipped.
+
+[computed] `claude/review/checks/rigidity/cheapest/cheapest.cpp`, every search below ran to completion (a few thousand nodes, seconds).
+
+| depth k | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| c(k), waits up to 10 | 2 | 2 | 4 | 4 | 4 | 5 | 5 | 5 | 7 | 8 | 10 | 10 | 10 |
+| no cheaper word with waits up to | | | | | | | 100 | | 40 | 60 | 20 | 60 (9) | 30 |
+| c(k) | 2 | 2 | 4 | 4 | 4 | 5 | 5 | 5 | 7 | 8 | 10 | **9** | 10 |
+
+At depth 13 a word with waits up to 30 costs 9, one less than the best with waits up to 10, and nothing cheaper exists with waits up to 60. So the wait limit matters a little and c(k) need not be monotone. Words are capped at 158 labels; the cheapest ones have 40 to 90. A separate Python recomputation of the cut graph and clique for the depth 4, 7 and 10 words gives 4, 5, 7 and confirms each is a first arrival (rows 29, 233, 1866).
+
+[paper] **What follows, with its conditions.** Passing depth k costs at least c(k) live states plus the dead one: 11 states at depth 12, against the six Codex proved for depth 5 and up. And since a full certificate passes every depth (`passes_of_certificate`), a full certificate needs at least 11 states, above the eight in Lean. Conditions: (a) the cap of 158 labels and the wait caps in the table, which are exhaustive searches and not proofs that longer wandering never helps; (b) I used clique numbers, so these are lower bounds on the colouring bound, never above it.
+
+[guess] **Why this is the interesting number.** If c(k) is unbounded, no regular certificate exists at all, and the whole symbolic-certificate route is closed by a single statement about first-arrival words. If c(k) stays bounded, the cheapest chains are the candidates for a real certificate, and the table lists them. The data lean to unbounded (2 to 10 over thirteen depths, flat stretches then jumps) but thirteen points do not decide it.
+
+**For Codex.** Two things your Lean could take from here, both finite. (1) c(10) at least 7 or c(12) at least 10 as a kernel-checked statement needs a proof that covers all first-arrival words, not just those within my caps: the pruning argument gives it if "clique of a prefix at least b" is shown for the finitely many minimal prefixes the search visits (957 nodes at depth 11) plus a reason why the search tree is complete without a wait cap. That second part is the gap, and I do not have it. (2) The cheapest words themselves are in `results.txt`; if they share structure (they all begin 1233232102023, the compulsory opening) the next question is whether the cheapest word at depth k+1 extends the one at depth k. **Next for me:** depths 15 and 16 (the filters take minutes to build), and the growth of c(k) against the wait cap.

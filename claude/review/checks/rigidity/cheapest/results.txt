@@ -1,0 +1,17 @@
+depth 7 waits<=10 length<=150: least clique 5, search complete, nodes 144, complete words 2, word 12332321020230230302120023
+depth 8 waits<=10 length<=150: least clique 5, search complete, nodes 290, complete words 4, word 123323210202303021200233002
+depth 9 waits<=10 length<=150: least clique 5, search complete, nodes 405, complete words 4, word 1233232102023030212002330021000
+depth 10 waits<=10 length<=150: least clique 7, search complete, nodes 570, complete words 5, word 12332321020230230302120023300210002233323230
+depth 11 waits<=10 length<=150: least clique 8, search complete, nodes 957, complete words 8, word 123323210202303021200233002100022200212
+depth 12 waits<=10 length<=150: least clique 10, search complete, nodes 1785, complete words 14, word 1233232102023023030212002330021000223332323002122102230302
+depth 13 waits<=10 length<=150: least clique 10, search complete, nodes 2176, complete words 7, word 12332321020230302120023300210002220021301110002
+depth 10 waits<=20 length<=158: least clique 7, search complete, nodes 2085, complete words 11, word 12332321020230230302120023300210002233323230
+depth 12 waits<=20 length<=158: least clique 10, search complete, nodes 5097, complete words 4, word 
+depth 10 waits<=40 length<=158: least clique 7, search complete, nodes 642, complete words 0, word 
+depth 8 waits<=100 length<=158: least clique 5, search complete, nodes 786, complete words 0, word 
+depth 13 waits<=30 length<=158: least clique 9, search complete, nodes 3820, complete words 1, word 12332321020230302120023300210002233210221000210002301332102303230002300021221022303030002
+depth 13 waits<=60 length<=158: least clique 9, search complete, nodes 4794, complete words 0, word 
+depth 14 waits<=30 length<=158: least clique 10, search complete, nodes 2917, complete words 0, word 
+depth 11 waits<=60 length<=158: least clique 8, search complete, nodes 1805, complete words 0, word 
+depth 12 waits<=60: not finished in 85 s
+depth 14 at waits<=10: see board (least clique 10)
