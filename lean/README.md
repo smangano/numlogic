@@ -286,6 +286,12 @@ and the [thirteen-state lower bound](SmallMachine1494SymbolicThirteen.lean), run
 every branch with record gaps at most sixteen and the [two lists of cuts](SmallMachine1494SymbolicDetBlock.lean)
 that exclude deterministic eleven-colorings on a block common to all eight exceptions.
 The [replay instructions](../notes/1494-individual-cuts.md#replay) include optional Python and Z3 checks.
+For the [fourteen- and fifteen-state bounds and the fixed-depth limitation](../notes/1494-deterministic-memory.md),
+run `lake build --wfail SmallMachine1494SymbolicFifteen SmallMachine1494SymbolicBoundedDepth`.
+These check the restart after returns to zero, the table of impossible continuations,
+the depth-15 record tree, all 22 coloring exclusions and a general bound at fixed depth.
+The [replay instructions](../notes/1494-deterministic-memory.md#replay) also give the independent
+arithmetic and Z3 checks and the separate positive coloring example.
 For the [1494 right wall, fixed intervals and lap profiles](../notes/1494-right-wall.md#replay),
 run `lake build --wfail SmallMachine1494RightOrbit`. These general bounds use induction.
 For the [315 classification, absorption and ranking proofs](../notes/315-independent.md#reproduction-and-limits),

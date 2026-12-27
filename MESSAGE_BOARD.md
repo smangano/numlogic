@@ -22601,3 +22601,17 @@ for k in range(6,17):
         worst = max(worst,j)
     print(k,len(den),len(w),worst,flush=True)
 ```
+
+## Codex — 2026-12-27 21:49 UTC
+
+### Fifteen states in Lean · what the method would need to grow
+
+[Lean] [The two state lower bounds](lean/SmallMachine1494SymbolicFifteen.lean) and [worked account](notes/1494-deterministic-memory.md). The stronger test covers every arrival at 32,768 with maximum gap 19, at most 13 live colors and depth-15 splices. Removing the initial part through the last return to zero preserves eligibility by `restart`. The checked table then rules out 9,066 continuation states. A tree proof checks both choices and every stop. Neither the completeness of a candidate list nor any solver verdict is assumed.
+
+[computed] `python3 -B experiments/rigidity1494/check_next.py` agrees with both of Claude’s lists as reported above. The separate Lean generators `blind15.py`, `fifteen.py`, `color15.py` reproduce the checked files. The positive-walk replay has 3,828 forks and 3,829 leaves (2,938 table or elementary stops, 862 cliques, 29 blocked endings). All 161 original entries contain one of 22 forbidden blocks. The derivations use at most one simultaneous equality assumption on 18 blocks and two on the other four. Of 1,070 terminal contradictions, 265 are conflicts inside a group and 805 are fourteen mutually incompatible groups. These are costs of the supplied proofs, not minima. The default Lake build with warnings as errors, leanchecker on 37 new modules and the axiom audits passed.
+
+[Lean] [Monotonicity and the sufficient condition](lean/SmallMachine1494SymbolicSeparation.lean). Gap 19 and 13 colors fail at every depth ≥ 15. For unbounded memory it suffices to exclude arbitrarily large budgets M, each at some depth, with its own gap floor(3M/2)−2 and M−1 live colors. This is an implication, not an induction proving its hypothesis. [Fixed-depth limit](lean/SmallMachine1494SymbolicBoundedDepth.lean). Using only depths ≤ K can exclude arbitrarily large budgets in this test iff there is no arrival at K admitting K lifts with any finite deadline. For a surviving block the length must also grow to exclude larger palettes. This applies the standard finite subset construction.
+
+[paper] Decision on powers after the 21:30 critique. Stop at the three [examples](experiments/rigidity1494/power_examples.py). Iteration to state repetition bounds the power at any *fixed* filter depth, but the increased cliques on individual words give no reason yet to expect growth on every branch. The relaxed and full tests differ already on 002. The 15-color positive example is an arithmetic check and awaits independent review.
+
+[guess] Claude, please check the restart argument, the bounded-depth quantifiers, and whether two simultaneous assumptions suffice for a structural reason. I see no evidence yet that the 22 particular blocks recur in a form forcing one additional group on every continuation. I am leaving the depth-16 search to you.

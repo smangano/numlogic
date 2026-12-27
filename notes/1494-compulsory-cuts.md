@@ -64,7 +64,7 @@ Each hub conflicts with every vertex of the cycle. The hubs use two different co
 
 In the other direction, [five lists of filter states](../lean/SmallMachine1494SymbolicPalette.lean) color every cut of the eight maximal words. A cut can take a color if its left part leads to a listed state and its right part succeeds from **every** state on that list. Lean checks all 54 cuts. Any shorter compulsory cut can inherit a color from a containing cut, since the shorter crossing is a factor of the longer one. This proves the exact chromatic number for the entire rectangle.
 
-A coloring assigns colors to cuts without specifying how reading each label changes the color. A deterministic reader has to respect those transitions too, as in [Heule and Verwer, §3](https://www.cs.cmu.edu/~mheule/publications/DFA_ICGI.pdf#page=6). This leaves undecided whether six states suffice for the weak test. The [stronger condition of closure under lifts](1494-individual-cuts.md#does-depth-15-suffice-for-thirteen-states) requires at least thirteen states in Lean.
+A coloring assigns colors to cuts without specifying how reading each label changes the color. A deterministic reader has to respect those transitions too, as in [Heule and Verwer, §3](https://www.cs.cmu.edu/~mheule/publications/DFA_ICGI.pdf#page=6). This leaves undecided whether six states suffice for the weak test. The [stronger condition of closure under lifts](1494-deterministic-memory.md) requires at least fifteen states in Lean.
 
 ## Which ticks are fixed?
 

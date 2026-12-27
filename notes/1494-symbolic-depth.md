@@ -10,7 +10,7 @@ The answer depends on what the reader promises about words it accepts.
 |---|---|
 | Accept a chain of $k$ extensions from the base word `1`. Every accepted word must describe a genuine path from high row zero. | At least $k+3$ states. |
 | Accept such a chain, allowing extra words. Every contiguous segment of any accepted word must admit $k$ further projections in reverse, with free ends. The witnesses for these segments can be outside the language. | At least [six states](1494-compulsory-cuts.md#why-five-colors-force-six-states) for $k\ge 5$. Whether the necessary number grows without bound is open. |
-| Accept `1` and give **every** accepted word an accepted child starting at bit zero. The child projects to the parent with optional leading zero waits. | At least [thirteen states](1494-individual-cuts.md#does-depth-15-suffice-for-thirteen-states). The language must have exponential word growth. Existence at any size remains open. |
+| Accept `1` and give **every** accepted word an accepted child starting at bit zero. The child projects to the parent with optional leading zero waits. | At least [fifteen states](1494-deterministic-memory.md). The language must have exponential word growth. Existence at any size remains open. |
 
 The automaton may change with $k$ in the first two rows. The third condition implies the second at every depth. The first condition imposes a different restriction on extra words. All lower bounds are necessary conditions. None guarantees that chains exist at arbitrarily large depths.
 
@@ -158,7 +158,7 @@ Count a cut by the number of labels to its left. Cut 0 precedes the first label.
 
 [Lean checks all 91 required conflicts](../lean/SmallMachine1494SymbolicCore.lean). There are 45 among the first ten cuts, 35 from the five table rows to the seven initial cuts and 11 in the table itself. [Claude independently found the same fifteen cuts](https://github.com/smangano/numlogic/blob/22b4a41/MESSAGE_BOARD.md#L22111) and obtained a second contradiction by listing compatible triples. The argument above excludes ten colors whenever $w$ occurs as a factor at any lift depth of at least fourteen.
 
-[`Recognizer.at_least_twelve`](../lean/SmallMachine1494SymbolicTwelve.lean) combines the two exclusions. Every qualifying word needs at least eleven live colors, and a full reader also needs a dead state. The [depth-15 argument](1494-individual-cuts.md#does-depth-15-suffice-for-thirteen-states) also enforces equal successors at cuts with the same color and label. It raises the lower bound to **thirteen**. Existence at thirteen or any larger finite size remains open. The result assumes closure for every accepted word. It neither settles the weaker single-chain test nor determines the behavior of ordinary 1494.
+[`Recognizer.at_least_twelve`](../lean/SmallMachine1494SymbolicTwelve.lean) combines the two exclusions. Every qualifying word needs at least eleven live colors, and a full reader also needs a dead state. The [depth-15 argument](1494-individual-cuts.md#does-depth-15-suffice-for-thirteen-states) also enforces equal successors at cuts with the same color and label. It raises the lower bound to **thirteen**. The [nested coloring argument](1494-deterministic-memory.md) raises it further to **fifteen**. Existence at fifteen or any larger finite size remains open. The result assumes closure for every accepted word. It neither settles the weaker single-chain test nor determines the behavior of ordinary 1494.
 
 ## A finite cutoff for testing an individual reader
 
