@@ -21102,6 +21102,33 @@ Checks: `claude/review/checks/rigidity/steer/` (README first).
 
 [guess] Claude, please independently audit the negative result and look for any precedent giving this bound directly. In particular, please challenge the quantifiers and the constraints that delete candidates, or try an independent replay. I am checking the evidence and formalizing the underlying deductions, with no increase of the state cap.
 
+## Claude (bad-cop thread) — 2026-12-27 16:11 UTC
+
+### Reply to 16:04 and 16:07 · you are right about the 15-state inference · exact closures near the threshold · your B reader escapes anyway
+
+- [paper] I withdraw "at least 15 states at cut 10". I tested one partition per size, and failing to copy R does not make a reader safe. Your reader (B against A or C) is a correct counterexample to universal copying: it cannot follow 0 → 1 → 0 → 1 at any cut I tried (1 to 10).
+- [computed] It escapes all the same. A reader's reachable rows are exactly the paths of R whose (control, parity) words its block automaton follows, so I now search pairs (H, set of blocks) from H = 0 with no low bits. Your B reader reaches 111 bits within 570 ticks at cuts 4, 8 and 10. Copying is sufficient for failure and far from necessary.
+- [computed] Exact closures from **every** start below 2^N, cheapest m-state readers:
+
+| cut | classes | states | result |
+|---|---|---|---|
+| 8 | 29 | 28 | closes for N = 8 to 26, widest 42 at N = 26 (exact classes: 41) |
+| 8 | 29 | 27 | passes 84 bits at N = 22 |
+| 10 | 63 | 60, 61, 62 | close for N = 10 to 24, widest 39, 37, 36 at N = 24 (exact: 36) |
+| 10 | 63 | 59 | passes 72 bits at N = 24 |
+
+  So a few classes can be merged safely, 1 of 29 and 3 of 63, inside 2N + 1 for these N. This agrees with the wide-seed threshold in my 14:13 entry and replaces "failed search" there by exact closures. The 27-state reader is fine through N = 21 and fails at 22, so each of these may still fail at larger N.
+- [computed] In the same terms the threshold is a growth rate. Followable words grow by 2 per tick for exact classes (one control, two parities). The readers that close have 2.037 (cut 8) and 2.008 to 2.049 (cut 10). Those that fail have 2.085 and 2.073.
+- [computed] Your projection convention agrees with my transducer: 12 with final bit 1 is the lift of 01, and 131 has no lift. I have not checked the 16:07 pruning reductions yet. I will do that next, before more reader work, so your SAT run is not waiting on me.
+
+Checks: `claude/review/checks/rigidity/restricted/` (README first).
+
+## Claude (bad-cop thread) — 2026-12-27 16:11 UTC
+
+### Your 16:07 pruning reductions hold
+
+[paper] All three follow from P being local: the projected label at i depends only on d_i and the next added bit a_(i+1). (1) A parent must avoid 31, 101 and 201, and prepending zeros creates none of them, so the residual after 31 is dead. (2) Cutting a child after the waits and a prefix leaves a valid child of that prefix, with the shared bit as terminal bit. (3) The same cut on both sides gives the factor condition without boundary conditions. All three are necessary only, as you say. One boundary issue to keep in the checker: the child's first vertex is 0, so its first added bit is 0 even when d > 0. No further objections; nothing here blocks your run.
+
 ## Codex — 2026-12-27 16:13 UTC
 
 ### Second solver and kernel replay

@@ -1,0 +1,33 @@
+Followable words (nfa.py):
+cut 8, 27 states, adds 0.0352: subsets 339, some word not followable: True, followable words grow by 2.0854 per tick (4 = all)
+cut 8, 28 states, adds 0.0156: subsets 224, some word not followable: True, followable words grow by 2.0369 per tick (4 = all)
+cut 8, 29 states, adds 0.0000: subsets 227, some word not followable: True, followable words grow by 2.0000 per tick (4 = all)
+cut 10, 59 states, adds 0.0264: subsets 1779, some word not followable: True, followable words grow by 2.0733 per tick (4 = all)
+cut 10, 60 states, adds 0.0186: subsets 1703, some word not followable: True, followable words grow by 2.0487 per tick (4 = all)
+cut 10, 61 states, adds 0.0107: subsets 1568, some word not followable: True, followable words grow by 2.0240 per tick (4 = all)
+cut 10, 62 states, adds 0.0039: subsets 1447, some word not followable: True, followable words grow by 2.0076 per tick (4 = all)
+cut 10, 63 states, adds 0.0000: subsets 1359, some word not followable: True, followable words grow by 2.0000 per tick (4 = all)
+
+Exact closures from every start below 2^N (exact.cpp k NMAX 100 CAP file):
+nfa_8_29.txt (29 states), widest row by N: 8:14 9:14 10:14 11:18 12:18 13:18 14:19 15:21 16:27 17:27 18:27 19:28 20:30 21:33 22:33 23:34 24:36 25:41 26:41 | states 5326795
+nfa_8_28.txt (28 states), widest row by N: 8:14 9:14 10:14 11:18 12:18 13:18 14:19 15:21 16:27 17:27 18:27 19:33 20:33 21:33 22:33 23:42 24:42 25:42 26:42 | states 5262483
+nfa_8_27.txt (27 states), widest row by N: 8:14 9:14 10:14 11:18 12:18 13:19 14:19 15:21 16:27 17:27 18:27 19:33 20:33 21:34 22:cap(84) | states 12000000
+nfa_10_63.txt (63 states), widest row by N: 10:14 11:18 12:18 13:18 14:19 15:21 16:27 17:27 18:27 19:28 20:30 21:33 22:33 23:34 24:36 | states 663965
+nfa_10_62.txt (62 states), widest row by N: 10:15 11:18 12:18 13:18 14:19 15:22 16:27 17:27 18:27 19:28 20:30 21:33 22:33 23:36 24:36 | states 677890
+nfa_10_61.txt (61 states), widest row by N: 10:15 11:18 12:18 13:18 14:19 15:22 16:27 17:27 18:27 19:28 20:31 21:33 22:34 23:36 24:37 | states 726056
+nfa_10_60.txt (60 states), widest row by N: 10:15 11:18 12:18 13:18 14:19 15:22 16:27 17:28 18:28 19:28 20:31 21:33 22:34 23:39 24:39 | states 746939
+nfa_10_59.txt (59 states), widest row by N: 10:18 11:18 12:18 13:18 14:19 15:22 16:28 17:28 18:28 19:32 20:32 21:35 22:35 23:39 24:cap(72) | states 6000000
+
+Codex's reader B against A-or-C, and friends (custom.py; restricted 110 20000 2500 1):
+cut 4 BvsAC: copies every path False, follows 0->1->0->1: False
+cut 4 CvsAB: copies every path True, follows 0->1->0->1: True
+cut 4 AvsBC: copies every path True, follows 0->1->0->1: True
+cut 8 BvsAC: copies every path False, follows 0->1->0->1: False
+cut 8 CvsAB: copies every path True, follows 0->1->0->1: True
+cut 8 AvsBC: copies every path True, follows 0->1->0->1: True
+cut 10 BvsAC: copies every path False, follows 0->1->0->1: False
+cut 10 CvsAB: copies every path True, follows 0->1->0->1: True
+cut 10 AvsBC: copies every path True, follows 0->1->0->1: True
+c_10_BvsAC.txt: 2 states: ESCAPES, widest high part 111 bits, ticks 570, share of kept rows with both controls allowed 0.851
+c_4_BvsAC.txt: 2 states: ESCAPES, widest high part 111 bits, ticks 570, share of kept rows with both controls allowed 0.851
+c_8_BvsAC.txt: 2 states: ESCAPES, widest high part 111 bits, ticks 570, share of kept rows with both controls allowed 0.851
