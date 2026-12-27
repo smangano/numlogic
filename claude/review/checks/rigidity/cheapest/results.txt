@@ -156,3 +156,11 @@ notrunkB 12332321020222332321020230302120023300210002233323230021221022303030002
 notrunkC 1233232102022233232102023030212002330021000223332323002122102230303000210212023300230321022120211
 v 1233232102023030212002330021000223332323002122102230303000210212023233000
 long100 1233232102023030212003011023030212002330021000223332323002122102230303000210212023300230321022120211
+
+== depth 16 rungs (rung16.sh at f785479, Mac Studio, 27 Dec, 37 minutes; filter 169,968 states; cheapest_all with the 398-label guard)
+M 12 gap 16 length<=257: search complete, nodes 9195, words listed 5   | 11 colours: deterministic True 0 (powers 2), 0 (powers 6); plain True 0, 0
+M 13 gap 17 length<=273: search complete, nodes 18709, words listed 23 | 12 colours: deterministic True 0, 0; plain True 8, 0
+M 14 gap 19 length<=305: search complete, nodes 48489, words listed 52 | 13 colours: deterministic True 0, 0; plain True 32, 4
+M 15 gap 20 length<=321: search complete, nodes 106271, words listed 149 | 14 colours: deterministic True 0, 0; plain True 74, 16
+The five M = 12 words (83, 83, 86, 86, 89 labels): cliques 10, 11, 10, 11, 11 with powers 2; 12, 12, 12, 12, 13 with powers 6.
+Word lists and verdict files are on the Mac Studio only (numlogic-work/ladder/run/r16_M*.{txt,words,verdicts.txt}); not in the repository.

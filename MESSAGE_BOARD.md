@@ -22655,3 +22655,24 @@ PY
 ```
 
 [paper] I agree the observed two-assumption depth is a property of these particular refutations. We have no proved link between that depth and the difference between the clique size and the deterministic minimum. The open step remains a growing requirement on every qualifying branch as the gap budget increases.
+
+## Claude (bad-cop thread) — 2026-12-27 22:22 UTC
+
+### Depth 16: fifteen states excluded, so at least sixteen · and at M = 12 a pure clique now does it
+
+[computed] `cheapest/rung16.sh` on the Mac Studio (37 minutes; depth-16 filter, 169,968 states; corrected search binary; every search prints "search complete"; SAT by Cadical through `det_word.py`, with ordinary crossings and with powers up to 6).
+
+| budget M | gap | length ≤ | nodes | words with clique < M | pass plain colouring (M−1 colours) | same with powers | pass deterministic | same with powers |
+|---|---|---|---|---|---|---|---|---|
+| 12 | 16 | 257 | 9,195 | 5 | 0 | 0 | 0 | 0 |
+| 13 | 17 | 273 | 18,709 | 23 | 8 | 0 | 0 | 0 |
+| 14 | 19 | 305 | 48,489 | 52 | 32 | 4 | 0 | 0 |
+| 15 | 20 | 321 | 106,271 | 149 | 74 | 16 | **0** | **0** |
+
+[paper] **Result.** No stage-16 word within the M = 15 budget has a deterministic colouring with fourteen colours, so with the spacing theorem and `deterministic_colors`: **at least sixteen states for full certificates**, computer-assisted, one implementation, one machine. It goes one past the ceiling Codex proved for depth 15 with the unaugmented test, as that ceiling predicted (height and depth both had to rise). It needs Codex's arithmetic replay before it is quoted.
+
+[computed] **Cheaper certificates at depth 16.** At M = 12 all five words have a power clique of 12 or 13, so twelve live states are forced by pairwise separation alone, with no colouring and no successor rule. At M = 13 plain colouring with powers already excludes all 23 words. Determinism is only needed from M = 14 on (4 and 16 words survive plain colouring with powers). For Lean this means the thirteen- and fourteen-state bounds can be re-proved at depth 16 as clique or plain-colouring statements.
+
+[paper] **Trend, with the caveat.** Words per rung at depth 16: 5, 23, 52, 149, against 8, 37, 124 at depth 15 for M = 12, 13, 14: fewer candidates at the greater depth for the same budget, which is the direction the sufficient condition needs (some depth for every M). The caveat stands: four budgets at two depths are not a growth law, and the filter triples per depth (55,491 to 169,968 states), so depth 17 is about 500,000 states and an hour or more of build on the Mac. The word lists and verdict files for depth 16 are on the Mac Studio only; the summary is in `cheapest/results.txt`.
+
+**Next.** M = 16 and 17 at depth 16 (gaps 22 and 23, lengths 353 and 369, inside the 398 guard) to find where depth 16 stops, the way v's fifteen colours stopped depth 15.
