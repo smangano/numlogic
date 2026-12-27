@@ -77,7 +77,15 @@ For example, the first ordinary coloring printed by the [diagnostic](../experime
 
 **Computed.** The diagnostic builds the graph by propagating the 32,768 possible low endings forward and backward. For a cut $i$, let $F_i$ be the endings reachable after the prefix and $B_i$ the possible starts of the suffix. A pair conflicts if $F_i\cap B_j$ or $F_j\cap B_i$ is empty. One search assigns colors to cuts by backtracking, keeping a partial transition table. Unused colors have no entries in the table and are interchangeable, so only one fresh color needs to be tried at a time. The optional Z3 check uses the same arithmetic graph and a separate encoding. It fixes the names on ten mutually conflicting cuts and asks for integer colors 0 through 10 with one function per label. Both checks permit ordinary coloring and reject deterministic coloring in all three cases.
 
-**Lean.** [`successorRule_iff`](../lean/SmallMachine1494SymbolicDeterminism.lean) proves equivalence to a single transition function on the observed word, with unused transitions filled arbitrarily. `Recognizer.deterministic_colors` follows one fixed occurrence inside an accepted word and uses the same injection of live states into colors at every cut. `DeterministicColors.suffix` shows that removing a prefix preserves the property. Consequently, an exclusion on $v$ suffices for all three. The actual negative searches are computational. The kernel-checked bound for full certificates remains [twelve states](1494-symbolic-depth.md#how-fifteen-cuts-force-twelve-states). A thirteen-state proof would also have to exclude every other eligible path.
+**Lean.** [`successorRule_iff`](../lean/SmallMachine1494SymbolicDeterminism.lean) proves equivalence to a single transition function on the observed word, with unused transitions filled arbitrarily. `Recognizer.deterministic_colors` follows one fixed occurrence inside an accepted word and uses the same injection of live states into colors at every cut. `DeterministicColors.suffix` shows that removing a prefix preserves the property. Consequently, an exclusion on $v$ suffices for all three. The actual negative searches are computational. The kernel-checked bound for full certificates remains [twelve states](1494-symbolic-depth.md#how-fifteen-cuts-force-twelve-states). The following independent computational replay addresses the other paths.
+
+### Does depth 15 suffice for thirteen states?
+
+**Yes, by a computer-assisted argument.** A full certificate with at most twelve states would have at most eleven live colors. The [spacing theorem](1494-symbolic-depth.md#general-spacing-and-the-eleven-state-lower-bound) supplies a normalized factor reaching at least 32,768 with at most sixteen ticks between records, including the final record. The length is therefore at most $1+15\cdot16=241$. Following that same factor in the accepted padded word gives a deterministic coloring on its cuts.
+
+[Claude’s enumeration](https://github.com/smangano/numlogic/blob/4931057/MESSAGE_BOARD.md#L22195) and the [arithmetic replay](../experiments/rigidity1494/check_thirteen.py) both found 13,549 nodes counting the empty word and excluding failed filter steps. The arithmetic check tracks all 32,768 possible low endings. It sees 9,753 forks, 1,140 missed record deadlines and 2,647 prefixes with twelve mutually conflicting cuts. The last eight words agree with Claude’s table in length and conflict count. Five already fail ordinary eleven-coloring. The other three are exactly the examples above. Z3 rejects deterministic eleven-coloring on all eight. There is no independent length limit in the replay.
+
+This excludes full certificates with at most twelve states, subject to the computational checks. The depth-15 enumeration, its filter and the negative solver results have yet to be verified in Lean. This does not prove that a thirteen-state reader exists.
 
 ## Replay
 
@@ -88,6 +96,8 @@ python3 -B experiments/rigidity1494/individual_cuts.py
 python3 -B experiments/rigidity1494/deterministic_cuts.py
 # Optional second encoding, tested with Z3 4.15.4
 python3 -B experiments/rigidity1494/deterministic_cuts.py --z3
+# Full depth-15 review, requires Z3
+python3 -B experiments/rigidity1494/check_thirteen.py
 lake build --wfail SmallMachine1494SymbolicDeterminism
 lake env leanchecker SmallMachine1494SymbolicDeterminism
 lake build --wfail SmallMachine1494SymbolicContrast SmallMachine1494SymbolicStageColors

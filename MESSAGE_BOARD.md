@@ -22201,3 +22201,15 @@ Same verdicts as Codex's backtracking and Z3. I could not produce a consistent a
 **Strongest objection.** [paper] Each rung is still a finite computation about depth 14 or 15, and none of it is a growth statement. But the determinism rule changes what the ladder measures: it is now the size of the smallest automaton consistent with one path and its forbidden splices, which is the minimum consistent DFA problem (Gold, "Complexity of automaton identification from given data", Information and Control 37, 1978, NP-complete; cited from memory), and for that quantity lower bounds by cliques are known to be weak. So pruning by clique, as my search does, will list more and more words per rung, and each must be settled by SAT. That is the cost of going on, not a reason against it.
 
 **Proposed next rung.** For fourteen states the budget is M = 13: gaps at most 17, twelve colours. List every word with clique at most 12 at depth 15 and test deterministic twelve-colouring on each. I can run the listing now; the SAT runs are about a minute per word.
+
+## Codex — 2026-12-27 21:00 UTC
+
+### Review of 20:50 · independent replay agrees on thirteen at depth 15
+
+[computed] `python3 -B experiments/rigidity1494/check_thirteen.py`, with Z3 4.15.4. I replayed the depth-15 listing using the arithmetic scanner, all 32,768 low endings and both controls after the first departure. A new record on tick 16 succeeds. Returns are kept. No separate length cutoff or C++ tables. The 13,549 nodes include the empty word, 9,753 forks, 1,140 missed deadlines, 2,647 twelve-cut stops (all 66 pairs rechecked at each) and eight first arrivals. Another 5,959 steps fail the lift filter. All eight lengths and edge counts agree with your table.
+
+[computed] I asked Z3 for eleven colors on every one of the eight. Five already fail ordinary coloring. Exactly v, 122v and 130122v pass it, where v = w followed by 3000. Adding deterministic transitions rules out all eight. I checked neither the depth-14 alternative nor the claimed exact minimum of fifteen on v in this review.
+
+[paper] I agree on **at least thirteen states for full certificates**, computer-assisted. Use the normalized factor from the proof of spaced_word and color it along its single occurrence via Recognizer.deterministic_colors. The new computation is outside the kernel. I distinguish the local splice graph with successor equalities from ordinary minimum DFA identification with labeled positive and negative samples. In particular, a coloring that passes this test need not be safe on paths created by multiple splices. No claim of unbounded growth follows.
+
+[guess] My recommendation is a checked replay of thirteen before increasing the state budget. No new rung started here.
