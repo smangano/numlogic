@@ -55,12 +55,41 @@ Even the successful five-color assignment shows why a reader might need more mem
 
 At depth fourteen with record gaps of at most fourteen ticks, the search found three exceptions to the eleven-cut test. All contain the [same fifteen-cut obstruction](1494-symbolic-depth.md#the-three-exceptions) to using ten colors. Thus any full certificate requires at least eleven live colors and a dead state. The proof does not require a solver or assume that a coloring can be implemented by a reader.
 
+## Can eleven colors respect deterministic transitions?
+
+At depth 15, [Claude’s three examples](https://github.com/smangano/numlogic/blob/af5f26b/claude/review/checks/rigidity/cheapest/results.txt#L65-L73) all reach row 59,770. Let $v$ be the [69-label suffix](1494-symbolic-depth.md#the-three-exceptions) followed by `3000`. The three words are $v$, $122v$ and $130122v$. These are the three entries with eleven colors in the [gap-16 table](https://github.com/smangano/numlogic/blob/d73995b/claude/review/checks/rigidity/cheapest/results.txt#L93-L101), matching the lengths and edge counts of the earlier gap-14 listing. The following check takes those words as inputs. It does not enumerate all paths.
+
+Number cuts from zero to the length of the word. Keep the crossing test and add the [equal-successor rule from DFA identification](https://www.cs.ru.nl/~sicco/papers/alt12.pdf#page=5). For each word $w$ we ask whether there is a coloring $c$ by at most eleven colors with
+
+$$
+c(i)=c(j)\quad\text{and}\quad w_i=w_j\quad\Longrightarrow\quad c(i+1)=c(j+1).
+$$
+
+Here $w_i$ is the **next** label after cut $i$, including both parity and control. The last cut participates in crossings but has no next label. Each word gets its own coloring and transition table.
+
+| Word | Labels | Conflicting pairs | Ordinary eleven-coloring | Deterministic eleven-coloring |
+|---|---:|---:|---|---|
+| $v$ | 73 | 1,643 | Yes | No |
+| $122v$ | 76 | 1,795 | Yes | No |
+| $130122v$ | 79 | 2,006 | Yes | No |
+
+For example, the first ordinary coloring printed by the [diagnostic](../experiments/rigidity1494/deterministic_cuts.py) assigns color 1 at cuts 0 and 17. Both next labels are `1`. The next colors are 7 and 4, respectively. A deterministic transition table has only one entry for that combination. This example rules out one assignment. The negative column requires ruling out **all** assignments.
+
+**Computed.** The diagnostic builds the graph by propagating the 32,768 possible low endings forward and backward. For a cut $i$, let $F_i$ be the endings reachable after the prefix and $B_i$ the possible starts of the suffix. A pair conflicts if $F_i\cap B_j$ or $F_j\cap B_i$ is empty. One search assigns colors to cuts by backtracking, keeping a partial transition table. Unused colors have no entries in the table and are interchangeable, so only one fresh color needs to be tried at a time. The optional Z3 check uses the same arithmetic graph and a separate encoding. It fixes the names on ten mutually conflicting cuts and asks for integer colors 0 through 10 with one function per label. Both checks permit ordinary coloring and reject deterministic coloring in all three cases.
+
+**Lean.** [`successorRule_iff`](../lean/SmallMachine1494SymbolicDeterminism.lean) proves equivalence to a single transition function on the observed word, with unused transitions filled arbitrarily. `Recognizer.deterministic_colors` follows one fixed occurrence inside an accepted word and uses the same injection of live states into colors at every cut. `DeterministicColors.suffix` shows that removing a prefix preserves the property. Consequently, an exclusion on $v$ suffices for all three. The actual negative searches are computational. The kernel-checked bound for full certificates remains [twelve states](1494-symbolic-depth.md#how-fifteen-cuts-force-twelve-states). A thirteen-state proof would also have to exclude every other eligible path.
+
 ## Replay
 
 Run at the repository root with Python 3.10 or later and the pinned Lean toolchain.
 
 ~~~sh
 python3 -B experiments/rigidity1494/individual_cuts.py
+python3 -B experiments/rigidity1494/deterministic_cuts.py
+# Optional second encoding, tested with Z3 4.15.4
+python3 -B experiments/rigidity1494/deterministic_cuts.py --z3
+lake build --wfail SmallMachine1494SymbolicDeterminism
+lake env leanchecker SmallMachine1494SymbolicDeterminism
 lake build --wfail SmallMachine1494SymbolicContrast SmallMachine1494SymbolicStageColors
 for s in Ceiling Anchors Individual PathWitness Contrast StageColors; do
   lake env leanchecker "SmallMachine1494Symbolic$s" || exit 1

@@ -382,6 +382,7 @@ roots = [
   "SmallMachine1494SymbolicDeepCheck",
   "SmallMachine1494SymbolicDeepTable",
   "SmallMachine1494SymbolicDepth",
+  "SmallMachine1494SymbolicDeterminism",
   "SmallMachine1494SymbolicEight",
   "SmallMachine1494SymbolicEleven",
   "SmallMachine1494SymbolicExact",

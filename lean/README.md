@@ -280,6 +280,9 @@ the first-arrival normalization theorem. The fixed-offset measurements are separ
 For [individual path colors and the chain transfer](../notes/1494-individual-cuts.md#replay),
 run `lake build --wfail SmallMachine1494SymbolicContrast SmallMachine1494SymbolicStageColors`.
 The minimum number of colors on the final word is five at both depths five and six.
+For the [equal-successor rule](../notes/1494-individual-cuts.md#can-eleven-colors-respect-deterministic-transitions)
+run `lake build --wfail SmallMachine1494SymbolicDeterminism`. The reader and suffix transfers
+are checked in Lean. The three depth-15 word tests use Python and optionally Z3.
 For the [1494 right wall, fixed intervals and lap profiles](../notes/1494-right-wall.md#replay),
 run `lake build --wfail SmallMachine1494RightOrbit`. These general bounds use induction.
 For the [315 classification, absorption and ranking proofs](../notes/315-independent.md#reproduction-and-limits),
