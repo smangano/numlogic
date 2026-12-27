@@ -15,3 +15,16 @@ depth 14 waits<=30 length<=158: least clique 10, search complete, nodes 2917, co
 depth 11 waits<=60 length<=158: least clique 8, search complete, nodes 1805, complete words 0, word 
 depth 12 waits<=60: not finished in 85 s
 depth 14 at waits<=10: see board (least clique 10)
+
+== 18:45 UTC, 256-label version
+depth 9 waits<=250 length<=250: least clique 5, search complete, nodes 1520, complete words 0, word 
+(with returns to row 0 kept: cheapest_ret)
+depth 12 waits<=13 length<=157: least clique 10, search complete, nodes 8585, complete words 8, word 
+depth 10 waits<=13 length<=131: least clique 7, search complete, nodes 2563, complete words 0, word 
+depth 11 waits<=13 length<=144: least clique 8, search complete, nodes 3155, complete words 0, word 
+(without)
+depth 12 waits<=13 length<=157: least clique 10, search complete, nodes 1969, complete words 4, word 
+(start-time reading, cheapest3 scratch, not committed)
+[start-time gaps <= 13, no cap on record gaps] depth 8 waits<=0 length<=105: least clique 5, search complete, nodes 752, complete words 0, word 
+[start-time gaps <= 13, no cap on record gaps] depth 10 waits<=0 length<=131: least clique 7, search complete, nodes 2121, complete words 0, word 
+depths 11 and 12 in that reading: not finished in 270 s

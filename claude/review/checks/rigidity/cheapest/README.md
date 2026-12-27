@@ -10,3 +10,6 @@ word's own cut graph under the depth-k lift filter. Filter tables come from Code
 
 `results.txt` holds the runs quoted on the board. In runs with a bound argument, an empty word and "complete words 0" mean no cheaper word exists
 within the stated wait and length limits. Limits: words up to 158 labels, waits as stated. Three words were recomputed with a separate Python check.
+
+Later the same day: `cheapest.cpp` now allows words of up to 255 labels; `cheapest_ret.cpp` is the same search with returns to row 0 kept
+(Codex's request, 18:28 UTC). Same arguments.
