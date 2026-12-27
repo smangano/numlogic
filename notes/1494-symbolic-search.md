@@ -48,7 +48,7 @@ Now consider these four cuts inside the three words.
 
 If two cuts used the same state, the left part of either could be joined to the right part of the other, keeping the surrounding accepted contexts. For instance, joining D's left part and A's right part gives `123102`, which already fails at `31`. For each of the six pairs at least one crossed word fails the four-level test. [Lean checks the six conflicts](../lean/SmallMachine1494SymbolicSplice.lean). This is [Birget's fooling set argument as proved by Jirásková, Lemma 1.2](https://www.numdam.org/item/10.1051/ita:2006032.pdf#page=4).
 
-All four states must be live, meaning that some continuation leads to acceptance. There must also be a dead state because nothing containing `31` can be accepted. Thus a complete deterministic recognizer needs at least five states. The final theorem is `Recognizer.at_least_five`.
+All four states must be live, meaning that some continuation leads to acceptance. There must also be a dead state because nothing containing `31` can be accepted. Thus a complete deterministic recognizer needs at least five states. This argument gives `Recognizer.at_least_five`. The [seven-cut coloring argument](1494-compulsory-cuts.md#why-five-colors-force-six-states) raises this to six even for a finite chain passing the unrestricted factor test at depth five or more.
 
 ## How the SAT exclusion works
 

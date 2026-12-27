@@ -9,7 +9,7 @@ The answer depends on what the reader promises about words it accepts.
 | Requirement | Bound verified in Lean |
 |---|---|
 | Accept a chain of $k$ extensions from the base word `1`. Every accepted word must describe a genuine path from high row zero. | At least $k+3$ states. |
-| Accept such a chain, allowing extra words. Every contiguous segment of any accepted word must admit $k$ further projections in reverse, with free ends. The witnesses for these segments can be outside the language. | At least five states for $k\ge 5$. Whether the necessary number grows without bound is open. |
+| Accept such a chain, allowing extra words. Every contiguous segment of any accepted word must admit $k$ further projections in reverse, with free ends. The witnesses for these segments can be outside the language. | At least [six states](1494-compulsory-cuts.md#why-five-colors-force-six-states) for $k\ge 5$. Whether the necessary number grows without bound is open. |
 | Accept `1` and give **every** accepted word an accepted child starting at bit zero. The child projects to the parent with optional leading zero waits. | At least eight states. The language must have exponential word growth. A [separate SAT calculation](1494-symbolic-search.md#how-the-sat-exclusion-works) excludes through eight. Existence at any size remains open. |
 
 The automaton may change with $k$ in the first two rows. The third condition implies the second at every depth. The first condition imposes a different restriction on extra words. All lower bounds are necessary conditions. None guarantees that chains exist at arbitrarily large depths.
@@ -31,11 +31,11 @@ At depth 114 this gives 117 states for **any** such chain. The particular [589-s
 
 After a loop is repeated the new word might describe an impossible sequence of parities. The state equality then gives no equality of actual rows. A different argument is needed.
 
-For the second test in the table, we can still cross the left and right parts of words at two cuts that share a state. Any such crossed segment has to pass the factor test. If at least one crossing fails, those positions are distinguishable. This is [Birget’s fooling-set argument, Jirásková, Lemma 1.2, p. 488](https://www.numdam.org/item/10.1051/ita:2006032.pdf#page=4). [Lean checks the argument for any number of cuts](../lean/SmallMachine1494SymbolicCuts.lean), including crossings that fail at different depths. Four [specific cuts](1494-symbolic-search.md#a-direct-proof-of-the-first-four-exclusions) are compulsory from depth five onward, even for this weaker test. See [`Passes.at_least_five`](../lean/SmallMachine1494SymbolicBound.lean).
+For the second test in the table, we can still cross the left and right parts of words at two cuts that share a state. Any such crossed segment has to pass the factor test. If at least one crossing fails, those positions are distinguishable. This is [Birget’s fooling-set argument, Jirásková, Lemma 1.2, p. 488](https://www.numdam.org/item/10.1051/ita:2006032.pdf#page=4). [Lean checks the argument for any number of cuts](../lean/SmallMachine1494SymbolicCuts.lean), including crossings that fail at different depths. Four [specific cuts](1494-symbolic-search.md#a-direct-proof-of-the-first-four-exclusions) are compulsory from depth five onward, even for this weaker test. Seven cuts in the same three words do better. Two adjacent vertices connected to a five-cycle require five live colors. Adding the dead state gives [`Passes.at_least_six`](../lean/SmallMachine1494SymbolicSix.lean).
 
 A proof that this cost grows without bound would have to force more and more distinctions **on every candidate language**. A large automaton for a filter on all words does not do that. A candidate could use just a small part of the filter.
 
-The [fixed-sample check](1494-symbolic-cuts.md) gives maxima of 3, 4, 6, 8 and 11 incompatible cuts on the same 109 words at filter depths 2 through 6. A reader choosing a different chain may avoid some of those witnesses. The [compulsory-cut theorem](1494-compulsory-cuts.md) gives a maximum of four for fixed cuts forced on every qualifying path at heights 32 to 4,096 and depths four through six.
+The [fixed-sample check](1494-symbolic-cuts.md) gives maxima of 3, 4, 6, 8 and 11 incompatible cuts on the same 109 words at filter depths 2 through 6. A reader choosing a different chain may avoid some of those witnesses. The [compulsory-cut theorem](1494-compulsory-cuts.md) gives a maximum of four for fixed cuts forced on every qualifying path at heights 32 to 4,096 and depths four through six. The same graph has chromatic number five throughout this range. The [fixed-position test](1494-compulsory-cuts.md#which-ticks-are-fixed) cannot increase this number.
 
 ## A regular certificate would have to accept exponentially many words
 
@@ -90,10 +90,10 @@ From the repository root, with the pinned Lean toolchain and Python 3.10 or late
 ~~~sh
 python3 -B experiments/rigidity1494/extinct9.py
 python3 -B tools/lake_roots.py --check
-lake build --wfail SmallMachine1494SymbolicBound SmallMachine1494SymbolicEight \
+lake build --wfail SmallMachine1494SymbolicSix SmallMachine1494SymbolicEight \
   SmallMachine1494SymbolicGrowth SmallMachine1494SymbolicProducts
 for s in FreeWitness SymbolicPrefix SymbolicCuts SymbolicRepeat SymbolicExact \
-  SymbolicStages SymbolicBound SymbolicCutoff SymbolicRecord SymbolicGaps \
+  SymbolicStages SymbolicBound SymbolicColoring SymbolicSix SymbolicCutoff SymbolicRecord SymbolicGaps \
   SymbolicLimit SymbolicExtinctCheck SymbolicExtinct SymbolicTen SymbolicNine SymbolicThreshold \
   SymbolicEight SymbolicProducts SymbolicBranch SymbolicRate SymbolicGrowth; do
   lake env leanchecker "SmallMachine1494$s" || exit 1

@@ -263,14 +263,15 @@ These targets import the exchange, projection and finite witness proofs.
 For the [symbolic lift criterion and the direct five-state lower bound](../notes/1494-symbolic-search.md#replay),
 run `lake build --wfail SmallMachine1494SymbolicBound`. The SAT exclusion through eight states is separate.
 For [the 1494 memory bounds and exact first-record thresholds](../notes/1494-symbolic-depth.md#replay),
-run `lake build --wfail SmallMachine1494SymbolicBound SmallMachine1494SymbolicEight`.
+run `lake build --wfail SmallMachine1494SymbolicSix SmallMachine1494SymbolicEight`.
 Lean checks the eight-state lower bound, the nine-tick exclusion and both positive paths.
 For the exponential word count and fixed-product obstruction, run
 `lake build --wfail SmallMachine1494SymbolicGrowth SmallMachine1494SymbolicProducts`.
 The [fixed-sample cut counts](../notes/1494-symbolic-cuts.md) are separate Python checks.
-For [the exact four-cut result on all qualifying paths](../notes/1494-compulsory-cuts.md#replay),
-run `lake build --wfail SmallMachine1494SymbolicPlateau`. This also verifies the
-depth-six filter in both directions and the exact list of 89 nonempty factors.
+For [the four-cut clique, five-color theorem and six-state lower bound](../notes/1494-compulsory-cuts.md#replay),
+run `lake build --wfail SmallMachine1494SymbolicAnchors`. This also checks the
+depth-six filter in both directions, the exact list of 89 nonempty factors and
+the first-arrival normalization theorem. The fixed-offset measurements are separate Python checks.
 For the [1494 right wall, fixed intervals and lap profiles](../notes/1494-right-wall.md#replay),
 run `lake build --wfail SmallMachine1494RightOrbit`. These general bounds use induction.
 For the [315 classification, absorption and ranking proofs](../notes/315-independent.md#reproduction-and-limits),
