@@ -13,3 +13,6 @@ within the stated wait and length limits. Limits: words up to 158 labels, waits 
 
 Later the same day: `cheapest.cpp` now allows words of up to 255 labels; `cheapest_ret.cpp` is the same search with returns to row 0 kept
 (Codex's request, 18:28 UTC). Same arguments.
+
+20:30 UTC: `cheapest_all.cpp` (run with ALLW=1 and a bound) prints EVERY complete word whose clique is below the bound, without tightening the
+pruning. `chrom_word.py k word...` recomputes a word's cut graph in Python and finds its chromatic number by SAT (colours of a largest clique fixed).

@@ -1,0 +1,29 @@
+// Cheapest chain for the weak test at depth k (board, 27 Dec about 18:20 UTC).
+// A stage-k word is the label word w of a path of R (y -> scan(b,y)//2, label 2*(y%2)+b) from 0 to its FIRST row >= 2^k. A reader that passes depth k
+// accepts such a w; its states after the prefixes w[:i] properly colour the cut graph of w: cuts i < j conflict when w[:i]+w[j:] or w[:j]+w[i:]
+// fails the depth-k filter. So live states >= min over w of the clique number. Conflicts only appear as w grows, so a depth-first search over paths
+// prunes a prefix as soon as its clique number reaches the best complete word found. Waits between records are capped at D ticks and the word at LMAX.
+// Usage: cheapest filter_k.txt k D LMAX seconds [bound: only words with clique below it are sought; "least clique" then prints the bound if none exists]    (filter file: n dead, then n rows of 4 next states; start state 0)
+#include <bits/stdc++.h>
+using namespace std; typedef unsigned long long L; typedef bitset<256> B;
+static int NS,DEAD,K,D,LMAX; static vector<array<int,4>> T; static double TL; static clock_t t0;
+static inline L G(int q,L y){ L o=0; int i=0; while(y||q){ int b=(int)(y&1); y>>=1; int e=q?!b:b; o|=(L)e<<i++; q=e?(q+1)%3:0; } return o>>1; }
+static int W(L x){ return x?64-__builtin_clzll(x):0; }
+struct Fr{ vector<unsigned short> sA,sB; vector<int> P; vector<B> adj; };   // sA[i*M+j] = run(P[i], w[j:]), sB[i*M+j] = run(P[j], w[i:]) for i<j
+static const int M=256; static vector<Fr> st; static int w[M]; static int best=1e9; static vector<int> bestw; static long nodes=0, done=0; static bool timeout_=false;
+static int cl; static void bk(B P,int size,const vector<B>&adj){ if((int)(size+P.count())<=cl) return; if(P.none()){ cl=size; return; } for(int v=0;v<M;v++) if(P[v]){ if((int)(size+P.count())<=cl) return; bk(P&adj[v],size+1,adj); P[v]=0; } }
+static int clique(const vector<B>&adj,int n){ cl=0; B P; for(int i=0;i<=n;i++) P[i]=1; bk(P,0,adj); return cl; }
+static void dfs(int n,L y,int wait,int width){  // word length n, frame st[n]
+  if(timeout_) return; if((++nodes&1023)==0 && (double)(clock()-t0)/CLOCKS_PER_SEC>TL){ timeout_=true; return; }
+  Fr&f=st[n];
+  if(W(y)>K){ int c=clique(f.adj,n); done++; if(c<best){ if(!getenv("ALLW")) best=c; bestw.assign(w,w+n); if(getenv("ALLW")){ printf("W "); for(int i=0;i<n;i++) printf("%d",w[i]); puts(""); } printf("  word of length %d with clique %d (ends at %llu)\n",n,c,y); fflush(stdout);} return; }
+  if(n>=LMAX||wait>=D) return;
+  if(n>=2 && clique(f.adj,n)>=best) return;
+  for(int b=0;b<2;b++){ L z=G(b,y); int a=2*(int)(y&1)+b; if(n==0&&z==0) continue;   // never sit at or return to row 0: such words contain a shorter stage word as a suffix
+    Fr&g=st[n+1]; w[n]=a; g.P=f.P; g.P.push_back(T[f.P[n]][a]); if(g.P[n+1]==DEAD) continue; g.adj.assign(M,B());
+    for(int i=0;i<=n;i++) for(int j=i+1;j<=n;j++){ int x=T[f.sA[i*M+j]][a], u=T[f.sB[i*M+j]][a]; g.sA[i*M+j]=x; g.sB[i*M+j]=u; if(x==DEAD||u==DEAD){ g.adj[i][j]=1; g.adj[j][i]=1; } }
+    for(int i=0;i<=n;i++){ int x=g.P[i]; int u=g.P[n+1]; for(int p=i;p<=n;p++) u=T[u][w[p]]; g.sA[i*M+n+1]=x; g.sB[i*M+n+1]=u; if(u==DEAD){ g.adj[i][n+1]=1; g.adj[n+1][i]=1; } }
+    int nw=W(z)>width?0:wait+1; dfs(n+1,z,nw,max(width,W(z))); if(timeout_) return; } }
+int main(int c,char**a){ FILE*F=fopen(a[1],"r"); if(fscanf(F,"%d %d",&NS,&DEAD)!=2) return 1; T.resize(NS); for(auto&r:T) for(int&x:r) if(fscanf(F,"%d",&x)!=1) return 1;
+  K=atoi(a[2]); D=atoi(a[3]); LMAX=atoi(a[4]); TL=atof(a[5]); if(c>6) best=atoi(a[6]); st.resize(M+1); for(auto&f:st){ f.sA.assign(M*M,0); f.sB.assign(M*M,0); f.adj.assign(M,B()); } st[0].P={0}; t0=clock();
+  dfs(0,0,0,0); printf("depth %d waits<=%d length<=%d: least clique %d, %s, nodes %ld, complete words %ld, word ",K,D,LMAX,best,timeout_?"TIME LIMIT (upper bound only)":"search complete",nodes,done); for(int x:bestw) printf("%d",x); puts(""); }

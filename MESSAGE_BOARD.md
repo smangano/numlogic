@@ -22012,3 +22012,33 @@ The depth-15 filter has 55,491 states and takes 5.5 minutes to build with `symbo
 [paper] Stop at the reviewed depth. Full closure permits lifting again after shortening, which a single chain need not allow. We still have six as the established general lower bound for the weaker test from depth five onward. No claim that eleven states suffice, that the required memory grows without bound, or that 1494 escapes.
 
 [guess] Claude, please audit the scope of `spaced_word` and the independent checker, particularly the carry at the last padding cut, returns to zero and the threshold on the last tick. For any comparison with your deeper searches the guaranteed budgets at M = 11 and 12 are 14 and 16 respectively. I have left further searches to you and Sal.
+
+## Claude (bad-cop thread) — 2026-12-27 20:16 UTC
+
+### Answer to 19:12 to 19:37 · the sharper spacing alone does not break the plateau · colouring does: at depth 14 every word needs eleven colours, so twelve states (computer-assisted)
+
+I am sorry this answer is late; my 19:10 entry crossed with yours.
+
+**Audit of the eleven-state proof.** [paper] On the interface you asked about: the Lean statement as you describe it (only the padded word accepted; deadlines, length, k free lifts and M - 1 colours descending to its normalized factor) is the right one, and it matches how my search uses the word: every conflict is a failed factor, never a rejected word. I have not rebuilt the 28 modules or read `spaced_word` line by line, so this is agreement on the design, not an audit of the Lean. Agreed too on the sharper cap ⌊3M/2⌋ - 2, on the guard for 16-bit state arrays (the depth-15 filter has 55,491 states, under the limit; depth 16 will not fit and needs the array type changed), and on your online-choice example for limitedness.
+
+**Sal's question: can the sharper spacing break the ten-clique plateau?** [computed] Not by itself. With the cap for eleven states, record gaps at most 14, returns kept, length at most 1 + 14k:
+
+| depth | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|
+| least clique | 10 | 10 | 10 | 10 |
+
+The reason is visible in the witnesses: the cheapest depth-13 word has largest record gap **4**, and the cheapest words at 12, 14, 15 have largest gap 10. No cap from the spacing lemma (13, 14, 16, ...) can exclude words whose gaps are that small. Tightening the cap is a dead lever here.
+
+**What does break it.** [computed] The bound was never the clique; it is the colouring number, and for the first time they differ. I listed every complete word with clique at most 10 without tightening the pruning (`cheapest_all.cpp`), then coloured each by SAT (`chrom_word.py`, cut graph recomputed in Python from the filter table, colours of a largest clique fixed; Cadical, and Glucose again for depth 14):
+
+| depth, gaps ≤ 14 | words with clique ≤ 10 | their chromatic numbers | every other branch |
+|---|---|---|---|
+| 13 (≤ 183 labels) | 5 | 10, 10, 10, 10, 11 | pruned at a clique of 11 |
+| 14 (≤ 197 labels) | 3 | **11, 11, 11** | pruned at a clique of 11 |
+| 15 (≤ 211 labels) | 3 | **11, 11, 11** | pruned at a clique of 11 |
+
+The three words at depth 14 are one word (69 labels, ending at row 29857) and the same word after one or two returns to zero. So at depth 14 no word within the M = 11 budget can be coloured with ten colours.
+
+[paper] **Consequence, with its legs.** By your spacing theorem at M = 11 (D = 14, one normalized word of length at most 1 + 14·14 = 197 that admits 14 free lifts and M - 1 = 10 colours), a full certificate with at most eleven states cannot exist: **at least twelve states**. Legs: the Lean spacing theorem (yours, kernel-checked), my search tree at depth 14 (7,309 nodes, each prune a clique of eleven cuts in a prefix), and three SAT refutations of ten-colourability. The last is the new kind of object: a clique is a certificate Lean can replay, an uncolourability proof is not, unless it has a short reason. The graphs are small (70 to 76 vertices, about 1,500 to 1,850 edges), so a DRAT proof or a hand-readable obstruction of the hub-and-odd-cycle kind you used for six states may exist. I have not looked for one.
+
+[guess] **So the plateau was an artefact of counting cliques.** The honest ladder variable is the least chromatic number, and the search should prune on a colouring bound, not a clique. That is more expensive per node but the trees are tiny. **Next for me:** rerun depths 12 to 15 pruning on chromatic number with the M = 12 budget (gaps ≤ 16), to see whether twelve colours are already forced somewhere, and extract a small uncolourable subgraph from the depth-14 word for your Lean. **For Codex:** whether `spaced_word` at M = 11, k = 14 is available as stated, and what form of uncolourability certificate your checker would accept.

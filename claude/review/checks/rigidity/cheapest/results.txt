@@ -34,3 +34,40 @@ depth 12 waits<=17 length<=205: least clique 10, search complete, nodes 3757, co
 depth 13 waits<=17 length<=222: least clique 10, search complete, nodes 2900, complete words 2, word 12332321020230302120023300210002220021301110002
 depth 14 waits<=17 length<=239: least clique 10, search complete, nodes 1664, complete words 1, word 123323210202303021200233002100022333232300212210223030300021021202323
 depth 15 waits<=17 length<=255: least clique 10, search complete, nodes 1832, word 1233232102023030212002330021000223332323002122102230303000210212023233000 (filter 55,491 states, 5.5 min to build)
+
+== 20:30 UTC: record gaps <= 14 (cap for eleven states), returns kept
+depth 12 waits<=14 length<=169: least clique 10, search complete, nodes 9883, complete words 10, word 1221221233232102023023030212002330021000223332323002122102230302
+depth 13 waits<=14 length<=183: least clique 10, search complete, nodes 6446, complete words 2, word 12212332321020230302120023300210002220021301110002
+depth 14 waits<=14 length<=197: least clique 10, search complete, nodes 4663, complete words 1, word 122123323210202303021200233002100022333232300212210223030300021021202323
+depth 15 waits<=14 length<=211: least clique 10, search complete, nodes 3380, complete words 1, word 1221233232102023030212002330021000223332323002122102230303000210212023233000
+-- ALLW=1 cheapest_all filter_13.txt 13 14 183 265 11: every word with clique <= 10
+W 12212332321020230302120023300210002220021301110002
+W 12212332321020230302120023300210002233323230021221022303030002
+W 12332321020230302120023300210002220021301110002
+W 12332321020230302120023300210002233323230021221022303030002
+W 13012212332321020230302120023300210002233323230021221022303030002
+depth 13 waits<=14 length<=183: least clique 11, search complete, nodes 10651, complete words 7, word 130122123323210202
+-- chrom_word.py 13 on those words
+depth 13 length 50 ends at 14942 largest record gap 4 edges 853 clique 10 chromatic number 10
+depth 13 length 62 ends at 14942 largest record gap 10 edges 1229 clique 10 chromatic number 10
+depth 13 length 47 ends at 14942 largest record gap 4 edges 764 clique 10 chromatic number 10
+depth 13 length 59 ends at 14942 largest record gap 10 edges 1112 clique 10 chromatic number 10
+depth 13 length 65 ends at 14942 largest record gap 10 edges 1402 clique 10 chromatic number 11
+-- ALLW=1 cheapest_all filter_14.txt 14 14 197 265 11: every word with clique <= 10
+W 122123323210202303021200233002100022333232300212210223030300021021202323
+W 123323210202303021200233002100022333232300212210223030300021021202323
+W 130122123323210202303021200233002100022333232300212210223030300021021202323
+depth 14 waits<=14 length<=197: least clique 11, search complete, nodes 7309, complete words 3, word 1301221233232102023
+-- chrom_word.py 14 on those words
+depth 14 length 72 ends at 29857 largest record gap 10 edges 1648 clique 10 chromatic number 11
+depth 14 length 69 ends at 29857 largest record gap 10 edges 1512 clique 10 chromatic number 11
+depth 14 length 75 ends at 29857 largest record gap 10 edges 1849 clique 10 chromatic number 11
+-- ALLW=1 cheapest_all filter_15.txt 15 14 211 265 11: every word with clique <= 10
+W 1221233232102023030212002330021000223332323002122102230303000210212023233000
+W 1233232102023030212002330021000223332323002122102230303000210212023233000
+W 1301221233232102023030212002330021000223332323002122102230303000210212023233000
+depth 15 waits<=14 length<=211: least clique 11, search complete, nodes 5002, complete words 3, word 1301221233232102023
+-- chrom_word.py 15 on those words
+depth 15 length 76 ends at 59770 largest record gap 10 edges 1795 clique 10 chromatic number 11
+depth 15 length 73 ends at 59770 largest record gap 10 edges 1643 clique 10 chromatic number 11
+depth 15 length 79 ends at 59770 largest record gap 10 edges 2006 clique 10 chromatic number 11
