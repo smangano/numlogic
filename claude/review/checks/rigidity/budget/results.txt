@@ -1,0 +1,38 @@
+cut 6,   1 states, adds 12.0000 per tick: PASSES, widest 99, ticks 300
+cut 6,   2 states, adds 5.0312 per tick: PASSES, widest 99, ticks 300
+cut 6,   4 states, adds 1.9375 per tick: PASSES, widest 99, ticks 285
+cut 6,   8 states, adds 0.5156 per tick: PASSES, widest 99, ticks 285
+cut 6,  13 states, adds 0.0000 per tick: no pass, widest 57, ticks 1500
+cut 7,  15 states, adds 0.1953 per tick: PASSES, widest 99, ticks 285
+cut 7,  16 states, adds 0.1328 per tick: PASSES, widest 99, ticks 294
+cut 7,  17 states, adds 0.0703 per tick: PASSES, widest 99, ticks 357
+cut 7,  18 states, adds 0.0312 per tick: PASSES, widest 99, ticks 1152
+cut 8,   1 states, adds 28.0000 per tick: PASSES, widest 99, ticks 360
+cut 8,   4 states, adds 5.3711 per tick: PASSES, widest 99, ticks 372
+cut 8,   8 states, adds 2.1797 per tick: PASSES, widest 99, ticks 300
+cut 8,  16 states, adds 0.6406 per tick: PASSES, widest 99, ticks 285
+cut 8,  22 states, adds 0.2148 per tick: PASSES, widest 99, ticks 285
+cut 8,  28 states, adds 0.0156 per tick: no pass, widest 57, ticks 1500
+cut 8,  29 states, adds 0.0000 per tick: no pass, widest 57, ticks 1500
+cut 9,  37 states, adds 0.0684 per tick: PASSES, widest 99, ticks 399
+cut 9,  38 states, adds 0.0488 per tick: PASSES, widest 99, ticks 381
+cut 9,  39 states, adds 0.0332 per tick: PASSES, widest 99, ticks 609
+cut 9,  40 states, adds 0.0176 per tick: no pass, widest 57, ticks 1500
+cut 9,  41 states, adds 0.0078 per tick: no pass, widest 57, ticks 1500
+cut 10,   2 states, adds 27.5264 per tick: PASSES, widest 99, ticks 483
+cut 10,   8 states, adds 5.7900 per tick: PASSES, widest 99, ticks 300
+cut 10,  32 states, adds 0.7393 per tick: PASSES, widest 99, ticks 300
+cut 10,  48 states, adds 0.2070 per tick: PASSES, widest 99, ticks 285
+cut 10,  57 states, adds 0.0459 per tick: PASSES, widest 99, ticks 585
+cut 10,  58 states, adds 0.0342 per tick: PASSES, widest 99, ticks 807
+cut 10,  59 states, adds 0.0264 per tick: PASSES, widest 99, ticks 1107
+cut 10,  60 states, adds 0.0186 per tick: no pass, widest 62, ticks 1200
+cut 10,  61 states, adds 0.0107 per tick: no pass, widest 57, ticks 1200
+
+Best-first search (wideblock, same question, 150,000 rows per seed), the four readers not run with the beam:
+cut 6,  10 states, adds 0.2188 per tick: PASSES, widest 99, seeds 1
+cut 6,  11 states, adds 0.1094 per tick: PASSES, widest 99, seeds 1
+cut 6,  12 states, adds 0.0469 per tick: PASSES, widest 99, seeds 1
+cut 8,  25 states, adds 0.0977 per tick: PASSES, widest 99, seeds 1
+cut 8,  26 states, adds 0.0664 per tick: PASSES, widest 99, seeds 1
+cut 8,  27 states, adds 0.0352 per tick: PASSES, widest 99, seeds 1

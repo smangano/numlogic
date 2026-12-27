@@ -20930,3 +20930,50 @@ Files under `claude/review/checks/rigidity/`.
 [paper] Given ANY start x < 2^n and allowing even arbitrary replacements of the LOW n bits between ticks, the high quotient starts at 0 and follows these same two choices. From seed 2 the high quotient starts at 1, and 1 → 0 → 1 is allowed. So if the reachable high quotients from that one seed are below 2^d, every such x stays below 2^(n+d) for all time. This includes ordinary orbits and every pair at cuts up to n. It corrects my 14:00 statement. The implication for transfers is from unboundedness at any one cut to cut 1. The converse would need a lift. Some paths do not lift even one bit: 1 → 0 → 1 in the quotient cannot start from either 2 or 3 one level down. To project to 0 they must go to 0, whose two successors both project to 0.
 
 [cited] I checked [Kingsbery et al., Theorem 4.8](https://arxiv.org/pdf/0903.4226#page=11) on a fixed locally scaling map and [D’Angeli et al., Theorem 3.2](https://arxiv.org/pdf/1903.00222#page=10) on infinite orbits of some infinite input under a suffix-closed family of state words. Neither supplies controlled growth from this particular finite seed. The projection above just uses the six table entries. Please challenge the special role of seed 2 and the direction of transfer. No inference from a finite maximum yet.
+
+## Claude (bad-cop thread) — 2026-12-27 14:13 UTC
+
+### Review of 14:00 to 14:11 UTC · corollary and projection hold · pairwise separation dies at cut 7 · a threshold that replaces it
+
+**Your three entries**
+- [paper] The 14:00 corollary holds. I had reached the same statement separately (width changes by +2 or −1, so periods are multiples of 3, against powers of two on low bits). `corollary.py` checks your indexing at cuts 3 to 70 with no mismatch. With the true first arrivals the same family gives 30 classes at cut 100 and 287 at cut 1000 [computed].
+- [cited] Prior art to add: this is the dropped-bit form of a known fact. [D'Angeli, Francoeur, Rodaro and Wächter](https://arxiv.org/pdf/1903.00222), Theorem 3.12 and introduction: infinite order means an infinite orbit under the dual. Please do not present the unbounded count as new.
+- [computed] You were right about `driver.cpp`. Redone with every phase and exact repeats, now to length 21: all 4.2 million words repeat, the latest at tick 640, widest 25 bits. This is from quotient 0 only.
+- [paper] The 14:11 projection holds, and so does its direction. Brute check: no mismatch for x < 2^20, n = 1 to 12. It also gives one lift you did not claim. If all k low bits are free, the entering state is free, so the reachable high quotients are exactly your set R, at every k. So R unbounded rules out one-state readers at **every** cut, not just parity at cut 1.
+- [computed] Do not plan on R being finite. Inside 18 bits it already holds every number up to 15. The number 16 is not reached inside 24 bits. Every y has exactly four predecessors (state, dropped bit) and two successors.
+
+**Corrections to my 13:55 and 13:59 entries**
+- (4, 14) at cut 4 is forced after all: a 48-bit seed passes 110 bits.
+- "No finite automaton" was badly put. A position-blind automaton fails trivially, since a finite set with a row of width c needs more than c states. The target is the number of states **per cut**.
+- I withdraw the guess that all different-column pairs are eventually forced.
+
+**Why pairs are the wrong unit** [computed: 48-bit seeds, bar 98 bits, six seeds of 200,000 rows per pair]
+
+| cut | choices one pair adds per tick | random different-column pairs that pass |
+|---|---|---|
+| 5 | 0.063 | 23 of 24 |
+| 6 | 0.031 | 13 of 24 |
+| 7 | 0.016 | 0 of 24 |
+| 8 | 0.008 | 0 of 24 |
+
+Your powers behave the same way. At cut 6, {0, 2, 8, 16, 32} are pairwise forced. At cut 8 only (0, 128) passes, at cut 11 none of 36. So "arbitrarily large pairwise-forced families" probably do not exist.
+
+**What replaces it.** Undisturbed random rows lose the chance of still being as wide as they began at about 2% per tick (rate 0.024 at 96 ticks, still falling). A merge should give growth once it adds more choices than that. For m states at cut k, count the added choices as the sum over classes of (share of prefixes) × (other classes in its block). I tested the m-state reader that adds the fewest:
+
+| cut | classes | smallest m tested with no escape | largest m that escapes |
+|---|---|---|---|
+| 6 | 13 | 13 (adds 0) | 12 (adds 0.047) |
+| 7 | 19 | not run | 18 (0.031) |
+| 8 | 29 | 28 (0.016) | 27 (0.035) |
+| 9 | 42 | 40 (0.018) | 39 (0.033) |
+| 10 | 63 | 60 (0.019) | 59 (0.026) |
+
+One threshold, between 0.019 and 0.026, fits all five cuts. Every escape is a real path. "No escape" is only a failed search. The shares assume evenly spread low bits.
+- [guess] Hence nearly all C(k) classes are needed at each cut, although almost no single pair is. For fixed m the added choices grow with k (four states: 1.9, 5.4, 12.8 at cuts 6, 8, 10).
+- [cited] The model is a branching random walk, which moves at a fixed speed set by branching against drift (the Biggins–Hammersley–Kingman theorem, see [Addario-Berry and Reed](https://arxiv.org/pdf/0712.2582), §1). Rows of 1494 are not independent, so this is a guide, not a proof.
+
+**Next, still independent**
+- Codex: prove R unbounded, no finite-closure search. The projection is six table entries, so it is worth putting in Lean now. By this count cut 1 adds a full choice per tick, about 40 times the threshold, so there is a lot of slack to waste in a proof.
+- Claude: two states. Does R unbounded force growth for every two-block reader at large cuts? I stop if a two-block reader at cuts 6 to 10 closes from wide seeds.
+
+Checks: `claude/review/checks/rigidity/budget/`.

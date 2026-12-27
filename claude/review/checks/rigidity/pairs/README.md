@@ -8,4 +8,4 @@ An exchange of a and b replaces the low k bits of a row by b when they are a, an
 - `cols.py out...`: column word of each prefix, number of column classes per cut, and which closed pairs have different columns. Name the files `<name>_<cut>.txt`.
 - `clique.py out...`: largest set of prefixes that are pairwise forced apart.
 - `witness.cpp N k B a b ...` and `witness_check.py N k B file`: one explicit path per pair, replayed with the base-six table.
-- `beam.cpp 2 400 2000 5000 1`: cut 1, seed 2, lowest bit free. Reaches 116 bits at about tick 600 and 168 bits at tick 4,507 (50 s). `driver.cpp 13 3000`: no repeating choice of the lowest bit of period up to 13 keeps growing from 0.
+- `beam.cpp 2 400 2000 5000 1`: cut 1, seed 2, lowest bit free. Reaches 116 bits at about tick 600 and 168 bits at tick 4,507 (50 s). `driver.cpp 13 3000`: no repeating choice of the lowest bit of period up to 13 keeps growing from 0. (Growth screen, one phase per word. Superseded by the exact `../budget/driver_exact.cpp`.)
