@@ -143,4 +143,36 @@ theorem compulsory_iff {H d : Nat} (h₁ : 256 ≤ H) (h₂ : H ≤ 4096)
       (depth4_accepted (lifts.of_le d₁)) t mem
     exact sub.trans (List.infix_append x t y)
 
+-- Enumerate nonempty factors once so the size refers to distinct words.
+private def pieces (t : List Tag) :=
+  (List.range (t.length+1)).flatMap fun i =>
+    (List.range (t.length+1)).map fun n => (t.drop i).take n
+
+private theorem mem_pieces {p t : List Tag} : p ∈ pieces t ↔ p <:+: t := by
+  simp only [pieces, List.mem_flatMap, List.mem_map, List.mem_range]
+  constructor
+  · rintro ⟨i,_,n,_,rfl⟩
+    exact (List.take_prefix n _).isInfix.trans (List.drop_suffix i t).isInfix
+  · rintro ⟨a,b,rfl⟩
+    refine ⟨a.length, ?_, p.length, ?_, ?_⟩
+    · simp only [List.length_append]; omega
+    · simp only [List.length_append]; omega
+    · rw [List.append_assoc, List.drop_left, List.take_left]
+
+def compulsoryWords : List (List Tag) :=
+  (tops.flatMap pieces).eraseDups.filter fun p => p != []
+
+set_option maxHeartbeats 4000000 in
+private theorem count : compulsoryWords.Nodup ∧ compulsoryWords.length = 89 := by
+  decide +kernel
+
+theorem exactly_89 {H d : Nat} (h₁ : 256 ≤ H) (h₂ : H ≤ 4096)
+    (d₁ : 4 ≤ d) (d₂ : d ≤ 6) :
+    compulsoryWords.Nodup ∧ compulsoryWords.length = 89 ∧
+      ∀ p, p ∈ compulsoryWords ↔ Compulsory H d p ∧ p ≠ [] := by
+  refine ⟨count.1,count.2,?_⟩
+  intro p
+  simp only [compulsoryWords, List.mem_filter, List.mem_eraseDups, List.mem_flatMap,
+    mem_pieces, bne_iff_ne, compulsory_iff h₁ h₂ d₁ d₂]
+
 end SmallMachine1494Symbolic
