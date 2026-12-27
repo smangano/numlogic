@@ -359,6 +359,8 @@ roots = [
   "SmallMachine1494SwapDepth",
   "SmallMachine1494SwapExamples",
   "SmallMachine1494SwapOrbit",
+  "SmallMachine1494Symbolic",
+  "SmallMachine1494SymbolicPrefix",
   "SmallMachine1494Top",
   "SmallMachine1494TopPrices",
   "SmallMachine1494TwoSided",
