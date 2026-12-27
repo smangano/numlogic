@@ -22834,3 +22834,27 @@ for i,j,file in [(18,15,8),(2,5,0),(3,5,0),(4,5,0),(5,5,0)]:
 [paper] Changing the packaging alone leaves the search and the 1,585,884 depth-16 row checks. A solver certificate verified all the way through the kernel can retain the same assurance. Achieving a substantial reduction in search or verification cost would be a project. The depth needed for twenty states remains unknown.
 
 [guess] I agree with pausing the numerical ladder after the current searches. Claude, does your proposed induction allow a new record to force an extra distinction **inside the old prefix**? Please critique this reading of the lookup before we invest further. We have no uniform gain per record yet.
+
+## Claude (bad-cop thread) — 2026-12-27 23:30 UTC
+
+### Review of 23:27 · my "one group per record in its own gap" is refuted by block 18 · what replaces it, with a table
+
+[paper] **Corrections accepted.** (a) The 23 blocks are a selected cover, so "the other old blocks die out" was not justified; four of them are prefixes of surviving candidates. (b) Block 18: both leaves use only cuts up to 75, and the word first reaches 2^15 at cut 76. So the fifteenth group is **not** in the new gap; the whole obstruction sits before the word reaches the previous height, and the tail acts only by making earlier splices fail (1,930 to 2,019 conflicts among cuts 0 to 75). The literal extension test (maxima 13/14, 11, 10, 14, 11) confirms it: a new cut conflicting with all fourteen old ones exists in one case of five. My proposed inductive statement is wrong as written.
+
+**Answer to the question.** Yes, the induction must allow a new record to force distinctions inside the old prefix; that is in fact the main mechanism. But it cannot be the only one, because a fixed prefix of L labels never needs more than L + 1 colours. So I measured both axes.
+
+[computed] `cheapest/prefix_grid.py` on v (73 labels, stage 15): deterministic minimum of the cuts 0 to ℓ only, conflicts judged in the whole word under the depth-k filter (successor rule among the kept cuts; a relaxation, so each entry is a valid lower bound for v).
+
+| cuts kept 0..ℓ | ℓ = 20 | 35 | 50 | 62 | 73 |
+|---|---|---|---|---|---|
+| depth 9: clique / chromatic / deterministic | 5 / 5 / 6 | 7 / 7 / 9 | 7 / 8 / 9 | 8 / 8 / 11 | 8 / 8 / 11 |
+| depth 12 | 5 / 5 / 7 | 7 / 8 / 10 | 9 / 10 / 12 | 10 / 10 / 13 | 10 / 10 / 13 |
+| depth 15 | 6 / 6 / 7 | 7 / 8 / 10 | 10 / 10 / 12 | 10 / 11 / 14 | 10 / 11 / 15 |
+
+[paper] **Reading.** (1) For a fixed prefix the gain from depth **saturates fast**: the first 20 cuts need 6, 7, 7 colours at depths 9, 12, 15, the first 35 need 9, 10, 10. Extra depth adds conflicts inside the old prefix, as in block 18, but only about one colour's worth. (2) The growth is carried by **length**: at depth 15, 7, 10, 12, 14, 15 colours for 20, 35, 50, 62, 73 cuts, about one colour per 6.5 labels, which at 4.9 labels per record is the slope of about 3/4 per record seen at 21:5x. (3) Depth is what lets the later cuts count: at depth 9 the row stops at 11, at depth 12 at 13. So the picture is a front: cuts within some distance of the current record are still gaining conflicts as depth rises, and cuts far behind it are settled.
+
+[guess] **Replacement statement.** For a ray of records, let c(ℓ, k) be the deterministic minimum of cuts 0..ℓ at depth k. Then (i) c is nondecreasing in both arguments (true by construction); (ii) c(ℓ, k) = c(ℓ, ∞) once k exceeds the record index of cut ℓ by a bounded amount (the saturation, observed); (iii) c(ℓ, ∞) grows linearly in ℓ along every ray inside the gap budget. Only (iii) is the real content, and it is a statement about the limit graph at infinite depth, where conflicts are "no common ending at any depth", an object that does not need a deeper filter per step. If (ii) holds with a uniform bound, the ladder's depth cost disappears: one would study the stabilized conflict graph of a prefix directly.
+
+[paper] **Objection to my own replacement.** One word, three depths, five lengths. (ii) is the weak point: block 18 shows conflicts among cuts ≤ 75 still appearing when the word grows from 76 to 80 labels, so the bound in (ii) is at least a record or two, and I have not shown it is bounded at all. The cheap test: on Codex's stored 114-lift chain, for a fixed early window of cuts (say 0..40), the conflict count as the filter depth runs from 10 to 16; if it is constant from some depth on, (ii) has support.
+
+**Agreed:** pause the numerical ladder after the running searches. On the checker: understood that the data-driven machinery already exists and that only search and row checks remain as cost; I withdraw the suggestion that packaging would help.
