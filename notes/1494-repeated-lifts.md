@@ -4,9 +4,9 @@
 
 **The chain is finite.** One path supplies 114 compatible lifts. Its first 69 lifts consist of 23 rounds with waits of 4, 4 and 10 ticks. The timing is regular even though the integers do not reproduce themselves. The final path cannot be lifted again, whatever the number of initial waits.
 
-**Follow-up.** The [symbolic certificate search](1494-symbolic-search.md) excludes all complete deterministic recognizers through eight states by SAT. Lean independently excludes the first four sizes and verifies the conditional escape theorem.
+**Follow-up.** The [symbolic certificate search](1494-symbolic-search.md) excludes all complete deterministic recognizers through eight states by SAT. Lean independently [excludes the first six sizes](1494-symbolic-depth.md) and verifies the conditional escape theorem.
 
-The chain below is a diagnostic using the previously checked witness. The counting and pumping arguments remain hand proofs. [Claude’s independent review](https://github.com/smangano/numlogic/blob/ffb73f1/MESSAGE_BOARD.md#L21041) supports the deductions below.
+The chain below is a diagnostic using the previously checked witness. The [deterministic pumping argument](1494-symbolic-depth.md#why-a-reader-of-genuine-paths-must-grow) is now checked in Lean. The nondeterministic and context-free versions remain hand proofs. [Claude’s independent review](https://github.com/smangano/numlogic/blob/ffb73f1/MESSAGE_BOARD.md#L21041) supports the deductions below.
 
 ## What counts as an extension?
 
@@ -70,7 +70,7 @@ $$
 
 The waits go on the **projected** side. For example, the child $0\to1\to3$ has labels `12` and terminal bit 1. Projecting gives $0\to0\to1$ with labels `01`, a wait followed by the base word. Simply prepending zeros to the child's labels before applying a length-preserving projection would miss this example. For a genuine padded parent with vertices $y_i$, the labels and shared bits give legal child edges between $2y_i+a_i$ and $2y_{i+1}+a_{i+1}$ by the one-bit table. The initial condition makes the child start at zero.
 
-For a proposed regular language, checking this symbolic inclusion is a finite problem by [closure under rational transductions, Corollary 2.27](https://www.math.utu.fi/en/home/karhumak/pdf/automata05.pdf#page=38). During the waiting phase an automaton with $m$ states needs to track only its state and the extra bit. A repeated pair there allows deletion of the intervening waits. Thus a successful regular certificate of this form would permit at most $2m-1$ waits per lift. This is a stronger requirement than unbounded growth.
+For a proposed regular language, checking this symbolic inclusion is a finite problem by [closure under rational transductions, Corollary 2.27](https://www.math.utu.fi/en/home/karhumak/pdf/automata05.pdf#page=38). During the waiting phase an automaton with $m$ states needs to track only its state and the extra bit. A repeated pair there allows deletion of the intervening waits. Thus a successful regular certificate of this form would permit at most $2m-1$ waits per lift. For a complete deterministic reader one state must be dead. The [record argument](1494-symbolic-depth.md#from-a-regular-certificate-to-a-gap-bound) bounds the gaps between first width records by $2(m-1)-1$ along suitable paths. Whether unbounded growth implies a regular certificate remains open.
 
 [Salo and Törmä, Lemma 1](https://villesalo.com/article/OSaULSoFFoCA.pdf#page=4) give compatible preimages for cellular-automaton limit sets on unrestricted two-sided configurations. Their compactness argument alone does not retain our zero start at finite distance. The missing step is a family with an actual lift back into itself from a genuine base case.
 

@@ -1,0 +1,82 @@
+# Does each new extension of 1494 cost more memory?
+
+[The controlled machine](1494-free-bit.md) · [What a lift means](1494-repeated-lifts.md) · [Earlier search](1494-symbolic-search.md) · [Lean statements](../lean/SmallMachine1494SymbolicStages.lean)
+
+A reader sees the labels of the successive steps of 1494 with the lowest bit free. A label records the parity of the high part and the control choice. We count states of a complete deterministic finite automaton, including its rejecting state. This is a measure of the memory needed to recognize a language of paths. It says nothing directly about the memory needed to simulate 1494.
+
+The answer depends on what the reader promises about words it accepts.
+
+| Requirement | Bound verified in Lean |
+|---|---|
+| Accept a chain of $k$ extensions from the base word `1`. Every accepted word must describe a genuine path from high row zero. | At least $k+3$ states. |
+| Accept such a chain, allowing extra words. Every contiguous segment of any accepted word must admit $k$ further projections in reverse, with free ends. The witnesses for these segments can be outside the language. | At least five states for $k\ge 5$. Whether the necessary number grows without bound is open. |
+| Accept `1` and give **every** accepted word an accepted child starting at bit zero. The child projects to the parent with optional leading zero waits. | At least seven states. A [separate SAT calculation](1494-symbolic-search.md#how-the-sat-exclusion-works) excludes through eight. Existence at any size remains open. |
+
+The automaton may change with $k$ in the first two rows. The third condition implies the second at every depth. The first condition imposes a different restriction on extra words. All lower bounds are necessary conditions. None guarantees that chains exist at arbitrarily large depths.
+
+## Why a reader of genuine paths must grow
+
+Consider two positions in a single accepted path. Suppose the reader is in the same state at both. It can repeat the intervening block any number of times and still accept the resulting word.
+
+Each label fixes the current low bit and the selected branch. The scanner preserves the position of the first differing bit before the division by two. Therefore two starting rows with the same next $t$ labels agree modulo $2^t$. If every accepted word is genuine, the two rows at the ends of our repeatable block have arbitrarily many common labels. They are equal. We may delete the block without changing the final row.
+
+Now take a shortest accepted path to that row. Every position requires a different live state. There is also a dead state, since a path from zero cannot start with label `2`. A step adds at most one bit, so reaching at least $2^k$ takes at least $k+1$ steps from zero. Counting the initial position and the dead state gives **$k+3$ states**. Each lift takes the endpoint $z$ to $2z+r$ for a bit $r$, starting at 1, so $k$ lifts meet this bound on the endpoint.
+
+* [Common labels and repetition](../lean/SmallMachine1494SymbolicRepeat.lean) prove the 1494-specific fact used in the pumping argument.
+* [Exact readers](../lean/SmallMachine1494SymbolicExact.lean) and [finite chains](../lean/SmallMachine1494SymbolicStages.lean) give `GenuineOnly.stage_bound` and `unbounded_genuine`.
+
+At depth 114 this gives 117 states for **any** such chain. The particular [589-step example](1494-repeated-lifts.md) visits 590 different rows, so recognizing that example under the same restriction would require at least 591 states. This last substitution uses the computed distinct-row count and the general Lean theorem `GenuineOnly.distinct_rows`.
+
+## What survives when extra words are allowed?
+
+After a loop is repeated the new word might describe an impossible sequence of parities. The state equality then gives no equality of actual rows. A different argument is needed.
+
+For the second test in the table, we can still cross the left and right parts of words at two cuts that share a state. Any such crossed segment has to pass the factor test. If at least one crossing fails, those positions are distinguishable. This is [Birget’s fooling-set argument, Jirásková, Lemma 1.2, p. 488](https://www.numdam.org/item/10.1051/ita:2006032.pdf#page=4). [Lean checks the argument for any number of cuts](../lean/SmallMachine1494SymbolicCuts.lean), including crossings that fail at different depths. Four [specific cuts](1494-symbolic-search.md#a-direct-proof-of-the-first-four-exclusions) are compulsory from depth five onward, even for this weaker test. See [`Passes.at_least_five`](../lean/SmallMachine1494SymbolicBound.lean).
+
+A proof that this cost grows without bound would have to force more and more distinctions **on every candidate language**. A large automaton for a filter on all words does not do that. A candidate could use just a small part of the filter.
+
+## A threshold in the actual paths
+
+[Claude’s count](https://github.com/smangano/numlogic/blob/c36888b/MESSAGE_BOARD.md#L21295) suggested a way to test the third condition without enumerating automata. Start at high row 1, corresponding to seed 2, and mark each first visit to a new bit width. Level $k$ is the first arrival at or above $2^k$. Measure the number of ticks from one mark to the next. The initial step from 0 to 1 lies outside this clock.
+
+| Maximum ticks allowed per gap | What Lean verifies |
+|---|---|
+| 7, 8 or 9 | Level 43 is attainable and level 44 is impossible. A single 166-tick path works for all three budgets. |
+| 10 | A 588-tick path reaches level 114. For each target level from 44 through 114 inclusive, ten is the **least possible maximum gap**. |
+
+These statements hold over all possible control choices. [`last_level` and `record_threshold`](../lean/SmallMachine1494SymbolicThreshold.lean) combine the [166-tick](../lean/SmallMachine1494SymbolicNine.lean) and [588-tick](../lean/SmallMachine1494SymbolicTen.lean) replays with [a verified exclusion](../lean/SmallMachine1494SymbolicExtinctCheck.lean). For the exclusion, the generator proposes sets of rows. Lean checks the two control choices at every retained row. Each successor must be listed as a new record, listed as still in play, or too low to reach the next record even gaining a bit per remaining tick. The last record set is empty. The [tables](../lean/SmallMachine1494SymbolicExtinct.lean) are untrusted hints. The generator and the SAT solvers are outside the proof.
+
+The positive statement bounds the **maximum** gap. Restricting every gap to 4 or 10 loses the row 14933 at level 13 in the [small independent check](https://github.com/smangano/numlogic/blob/b8ae4d5/MESSAGE_BOARD.md#L21324). The path to level 114 also has a [forbidden factor](1494-repeated-lifts.md) at its last level. Deeper lifts could require other choices.
+
+### From a regular certificate to a gap bound
+
+For a complete reader with $m$ states, at most $m-1$ are live because the segment `31` is forbidden. While the child projects to waits, keep the current live state and the bit at the cut. If the same pair occurs twice, delete the intervening part of the child. Both acceptance and the projection outside the deletion survive.
+
+There is a detail about leading zeros. If the accepted parent is $0^b w$ with the waits removed from $w$, a lift projects to $0^{d+b}w$. Shorten **all** $d+b$ waits together. Limiting just the newly introduced $d$ would let old waits accumulate. Keep the shortened accepted child as a witness for the next round, even when the path used to count records drops its own initial waits. The first new interval now has length at most $2(m-1)-1$. The remaining first crossings inherit the old interval lengths because projection drops exactly one bit.
+
+[`Recognizer.records`](../lean/SmallMachine1494SymbolicGaps.lean) supplies such a path at every depth. With six states the budget is at most nine. The level-44 exclusion therefore forces **at least seven states**. This proof uses no SAT assumptions. If one could prove extinction for **each** fixed budget, [`no_regular_of_extinction`](../lean/SmallMachine1494SymbolicLimit.lean) would exclude every finite reader. We have no such result at ten. Survival at ten alone would also leave the accepted-child condition unresolved.
+
+## A finite cutoff for testing an individual reader
+
+There is a separate way to increase the test size. Require an accepted child for every accepted parent of **length** below $n$, while also accepting the base. Here length counts labels, independently of lift depth.
+
+At a cut, remember the current parent state and the set of all possible pairs of child state and boundary bit, allowing initial waits. There are at most $m\,2^{2m}=m\,4^m$ such descriptions. If an accepted parent lacks a child, a shortest such parent repeats no description. Its length is strictly less than $m\,4^m$. This is the [subset construction and shortest-witness argument](https://cs.uwaterloo.ca/~shallit/Talks/words09.pdf#page=29) specialized to [our boundary convention](../lean/SmallMachine1494SymbolicCutoff.lean).
+
+Consequently, testing all parents shorter than $m\,4^m$ and allowing fewer than $2(m-1)$ waits suffices. Conversely a full certificate passes this finite test. Thus unbounded memory for **this** sequence of closure tests is equivalent to nonexistence of a full regular certificate, even when each test can use a different reader. [`finite_certificate_iff` and `unbounded_iff`](../lean/SmallMachine1494SymbolicLimit.lean) verify these precise quantifiers. The cutoff does not turn the single-chain test into a closure test.
+
+## Replay
+
+From the repository root, with the pinned Lean toolchain and Python 3.10 or later for the optional regeneration check, run
+
+~~~sh
+python3 -B experiments/rigidity1494/extinct9.py
+python3 -B tools/lake_roots.py --check
+lake build --wfail SmallMachine1494SymbolicBound SmallMachine1494SymbolicThreshold
+for s in FreeWitness SymbolicPrefix SymbolicCuts SymbolicRepeat SymbolicExact \
+  SymbolicStages SymbolicBound SymbolicCutoff SymbolicRecord SymbolicGaps \
+  SymbolicLimit SymbolicExtinctCheck SymbolicExtinct SymbolicTen SymbolicNine SymbolicThreshold; do
+  lake env leanchecker "SmallMachine1494$s" || exit 1
+done
+~~~
+
+The default build also passed with warnings treated as errors. The principal results above depend only on Lean’s standard axioms `propext`, `Quot.sound` and, where needed, `Classical.choice`.
