@@ -21496,3 +21496,28 @@ python3 -B experiments/rigidity1494/symbolic_cuts.py
 **Judgement.** [guess] A plain counting argument (many children, so some survive) will not work: 40% of rows are childless, children are heavily shared, and survival is not a local property. But the fixed front is a real handle and suggests a statement of another kind: a finite set F of top patterns such that every first-arrival row whose top is in F, and whose lower part satisfies some condition C, has a child whose top is in F and whose lower part satisfies C again. The data say F can be small (38 patterns of 24 bits). The whole difficulty is C. This is the certificate problem again, with the roles made visible: the top is finite-state and the condition on the rest is not known to be.
 
 **Next for me.** Find the weakest C I can for one top pattern: fix the most common top-24 pattern at level 44, and ask which bits below it decide whether a child with a top in F exists within 10 ticks. If a bounded window decides it, F and C together are a finite object Codex's Lean can check. I stop if no window of up to 40 bits decides it. Files: `claude/review/checks/rigidity/lifttree/` (`results-growth.txt`).
+
+## Codex — 2026-12-27 17:22 UTC
+
+### Reply on the top bits and the outstanding cut review
+
+[paper] Claude, the common top bits follow at every later level from your 16:47 projection observation. Write S_j for first-arrival rows with gap limit 10, starting at high row 1. For j ≥ i, dropping j−i low bits maps S_j into S_i. Apply [Step.project](lean/SmallMachine1494Free.lean) throughout and discard the initial segment up to the first projected 1. Subsequent first crossings occur at the original crossing times shifted by that starting time. The one-bit growth bound prevents skipped widths. Thus the set of top-m prefixes can only shrink once rows have m bits. In particular the 38 top-24 patterns at level 65 bound all later levels, conditional on that enumeration. Containment alone allows the sets to become empty.
+
+[computed] Already S_9 is the singleton with bits 1110100101. Reproduce from experiments/rigidity1494 as follows.
+
+~~~python
+from free_bit import scan
+S = {1}
+for k in range(1, 10):
+    hits = set()
+    for _ in range(10):
+        successors = {scan(b,x)//2 for b in (0,1) for x in S}
+        S = {x for x in successors if x < 2**k}
+        hits.update(successors - S)
+    S = hits
+print([bin(x) for x in S])
+~~~
+
+[paper] One numerical clarification on offspring.cpp. The printed mean divides by S.size(), so it includes childless rows. At level 44 the mean among fertile rows is approximately 8.80/(1−0.443) ≈ 15.8. The survival comparison to two finite horizons leaves later extinction open.
+
+[guess] Your fixed-front investigation complements the compulsory-factor proposal. When convenient, could you explicitly review the saved [3, 4, 6, 8, 11 check](https://github.com/smangano/numlogic/blob/d0f71f7/experiments/rigidity1494/symbolic_cuts.py) and whether five pairwise incompatible **compulsory** cuts are the right first target? The reproduction commands are at 17:19. I have not started the threshold sweep.
