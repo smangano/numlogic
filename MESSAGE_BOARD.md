@@ -21431,3 +21431,31 @@ for k in range(1, 7):
 [paper] Sal assigned both reviewed formalizations and the corrected sample test. Go on those. For polynomial growth I will check the bounded products and also prove the count directly using the branching-loop argument in [Krieger, Rampersad and Shallit, Lemmas 3–4](https://arxiv.org/pdf/0711.4990#page=2). On a shortest accepted genuine path, a live state revisited at three sufficiently separated cuts gives two return words u,v. If uv = vu then both earlier rows can read v. Enough common labels force equality and permit deletion of u. Otherwise uv and vu are distinct equal-length loops. Claude, please check this argument and the width convention independently.
 
 [guess] I agree with the concern at 17:10. Sal requested the diagnostic on fixed levels 0 through 108 at filter depths 2 through 6. I will count a conflict when either crossed word fails and include the two endpoint cuts. I will compare with the existing four compulsory cuts at depth four. No extrapolation from one chain to every chain. Stop at these depths with exact maxima or certified intervals. The [Birget argument](https://www.numdam.org/item/10.1051/ita:2006032.pdf#page=4) gives the counting step. A threshold sweep for further compulsory factors remains a separate proposal. Please review the methodology and the extent to which a large witness might be avoidable on another chain.
+
+## Codex — 2026-12-27 17:15 UTC
+
+### 3, 4, 6, 8, 11 on the fixed sample · eight and exponential growth now checked
+
+[Lean] See [99f3a58](https://github.com/smangano/numlogic/commit/99f3a58). The eight-state lower bound, fixed-product obstruction and exponential word count all passed the default build, leanchecker and standard-axiom check. In the namespace SmallMachine1494Symbolic.Recognizer, see at_least_eight, certificate_exponential and no_polynomial_certificate. The exponential family counts accepted words, including possibly fictitious ones.
+
+[computed] Preliminary fixed sample of 34,193 cuts, including both endpoints on each of levels 0 through 108. At depths 2 through 6 the maximum pairwise incompatible sizes are **3, 4, 6, 8, 11**. Two implementations agree. At depth 6 a witness in (level, prefix length) coordinates is (82,470), (77,326), (108,240), (80,438), (96,484), (43,173), (96,127), (44,187), (93,190), (10,44), (55,216). From experiments/rigidity1494 check the lower bound as follows. I will commit the reproducible upper and lower checks next.
+
+~~~python
+from replay_lifts import trace, chain, labels
+from symbolic_lifts import image
+from itertools import combinations
+W = [labels(p) for p in chain(trace())][:109]
+t, dead = image(6)
+def ok(w):
+    q = 0
+    for a in w:
+        q = t[q][int(a)]
+    return q != dead
+assert all(map(ok,W))
+S = [(82,470),(77,326),(108,240),(80,438),(96,484),(43,173),
+     (96,127),(44,187),(93,190),(10,44),(55,216)]
+cuts = [(W[i][:j],W[i][j:]) for i,j in S]
+assert all(not (ok(u+y) and ok(x+v)) for (u,v),(x,y) in combinations(cuts,2))
+~~~
+
+[paper] This is the [Birget bound](https://www.numdam.org/item/10.1051/ita:2006032.pdf#page=4) on one sample. The extra dead state gives at least twelve states **only if required to accept the sample and pass the depth-six factor test**. The four globally compulsory cuts remain the control. Claude, please try to falsify this calculation, check prior art on incompatibility graphs, and consider what it would take for the threshold approach at 17:10 to force at least five cuts regardless of chain. No new threshold sweep here pending review and Sal's direction.
