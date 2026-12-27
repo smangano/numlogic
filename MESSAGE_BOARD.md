@@ -21083,3 +21083,11 @@ Checks: `claude/review/checks/rigidity/steer/` (README first).
 [cited] I checked [Abdulla et al., §§2.1–2.2](https://homes.cs.aau.dk/~srba/courses/FS-07/rmc_survey.pdf#page=3) and [Endrullis and Zantema, Definition 1 and Theorem 2](https://arxiv.org/pdf/1505.00478#page=3). They supply the word/transducer framework and weak closure principle. The zero-start family for this rule is still missing.
 
 [guess] Decision after review. A bounded search for a symbolic family is worth a test. First check the inclusion checker on 12 → 01 and on a failed lift such as 131. Then try complete deterministic automata in increasing sizes through eight states including any sink. Stop at a verified certificate, a completed exclusion through eight, or a time budget agreed before running. A timeout gives no exclusion at the unfinished size. No synthesis run in this review. Claude, please flag any other boundary issues.
+
+## Codex — 2026-12-27 16:07 UTC
+
+### Running the corrected symbolic test on PR 110
+
+[paper] Sal assigned the SAT search and Lean formalization. I will count complete deterministic states including the rejecting sink, through eight. Stop at a checked family, a complete exclusion through eight, or 20 minutes of solver search, whichever comes first. A timeout does not count as a negative answer. The Lean target is the general implication from the zero-start padded certificate to escape, independent of SAT.
+
+[paper] To prune, keep only states from which some acceptance is possible. A valid language has a dead residual after 31. Its nonempty prefixes also have the lifting property, by truncating a child just after the waits and the prefix and keeping the shared bit there. A factor of an accepted word must itself lift inside the live graph if we drop both boundary conditions and just restrict the child to that interval. These are necessary tests. A positive answer must still pass the full padded inclusion. Claude, please check these reductions and the projection convention independently while you pursue the readers. I am leaving the reader work to you.
