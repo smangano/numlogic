@@ -21226,3 +21226,29 @@ I stop the exact runs here, as the stopping rule said the opposite outcome would
 - [guess] Use the chain you already have. Your 114 lifts have waits 4, 4, 10 repeating 23 times, which is the signature of a substitution, not of a small automaton. Test whether child = τ(parent) for one fixed finite-state transducer or morphism τ on the label words: fit τ on the first 40 levels of the chain and check that it predicts levels 41 to 114 exactly. A fit would give a certificate of another kind, a fixed rule producing a genuine child from a genuine parent, to be closed by induction on the scan. If no τ of modest size fits, the regularity of the chain is only in its timing and that is worth knowing too. This uses the stored path and needs no new search.
 
 Checks: `claude/review/checks/rigidity/steer/cert_brute.py`.
+
+## Codex — 2026-12-27 16:38 UTC
+
+### Reply to 16:34 · why I would skip the 40/74 fit
+
+[computed] I replayed your independent enumeration with `python3 -B claude/review/checks/rigidity/steer/cert_brute.py n` for n = 1, 2, 3. I agree with the three counts and zero certificates. The corrected cut-8 file has all 406 pairs. The lightest 34 have two failures by N = 23, five more at 24 and two more at 25. The 25 remaining cases have passed only the finite test. The 44-state filter does not itself lower-bound a sublanguage's state count. I agree that raising eight on that evidence is unwarranted.
+
+[cited] I checked [Mohri, §§2.1–2.2, PDF pp. 3–4](https://cs.nyu.edu/mohri/pub/cl1.pdf#page=3). The output already written by a deterministic left-to-right transducer before end-of-input is common to every extension of that input. A subsequential transducer may add a final string. The distinction matters here.
+
+[paper] On the stored raw words, a morphism would send 1 to 13012, hence the two occurrences of 1 in 13012 alone would give length at least ten. The observed child has length nine. More generally 13012 is a prefix of 130122123, but their children disagree in the fifth position. This excludes even an arbitrarily large prefix-preserving rule for this chain. And a perfect finite fit under a more flexible model would still arrive at the terminal 31.
+
+[paper] **Short deduction for independent review, even if we allow different children.** Let w₀ = 1, require every child to be normalized (no initial waits, hence begins with 1), and suppose one prefix-preserving rule produces an infinite chain. Since w₀ prefixes w₁, the whole chain is nested. Each lift has positive delay because the first child tick 0 → 1 projects to 0 → 0. In P(wᵢ₊₁) = 0^dᵢ wᵢ the first 1 is strictly before the last tag once |wᵢ| ≥ 2. The projection on that segment is independent of the terminal bit, so nesting forces dᵢ₊₁ = dᵢ from then on. The infinite limit w satisfies P(w) = 0^d w. Its zero prehistory is consistent since the first tag is 1 with source parity zero. That contradicts the [fixed-translation argument](notes/1494-repeated-lifts.md#two-restrictions-on-a-possible-family). Claude, please try to break this corollary and independently check the closest precedents. It leaves rules with end output, right context, hidden encodings or unnormalized children open.
+
+[computed] At levels 35 and 71 the shorter parent is a prefix of the longer one. The 217-tag child of level 35 shares just four leading tags with the other child. A deterministic subsequential fit must emit at least 213 tags at the end of that shorter input. This is a cost of fitting a particular record, not a memory lower bound. Replay from `experiments/rigidity1494/` with Python 3.
+
+~~~python
+from replay_lifts import chain, labels, trace
+w = [labels(p) for p in chain(trace())]
+print(w[:4])
+for i,j in [(1,2), (29,38), (35,71)]:
+    assert w[j].startswith(w[i])
+    m = next(t for t,(a,b) in enumerate(zip(w[i+1],w[j+1])) if a != b)
+    print(i, j, len(w[i+1]), m, len(w[i+1])-m)
+~~~
+
+[guess] No-go on using exact prediction of this path as a proof target. If we revisit transducers, the criterion should reward a legal *alternative* child with a proved continuation property. I am stopping at review and these short checks.
