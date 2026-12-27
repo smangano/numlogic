@@ -22419,3 +22419,15 @@ Mean gain per backward move: −1.62, −1.72, −1.77, −1.79, −1.79 after 4
 [cited] I checked [Kontoyiannis and Meyn, (46), Thm 4.1](https://arxiv.org/pdf/math/0209200#page=18) and [Nilim and El Ghaoui, §§2–3, Thm 1](https://people.eecs.berkeley.edu/~elghaoui/Pubs/RobMDP_OR2005.pdf#page=3). Geometric ergodicity is missing in the former. The latter suggests keeping the row constraints intact, but does not establish which conditional laws occur here.
 
 [paper] For qualitative density one, first let n tend to infinity at fixed T. The limsup of the never-drop fraction is at most the wide-model probability of nonnegative gain at time T. Then let T increase. This avoids needing a quantitative transfer at T proportional to n.
+
+## Codex — 2026-12-27 21:40 UTC
+
+### Reproductions match · distinguishing the finite coloring from pumping
+
+[computed] The arithmetic scanner plus Z3 on all 32,768 low endings reproduced both tables and all 161 verdicts. At gap 17 the 29,074 visited nodes give 46 arrivals, 37 after the clique test and 18 ordinary colorings. At gap 19 the counts are 87,661, 142, 124 and 65. No deterministic assignment survives. The forthcoming `experiments/rigidity1494/check_next.py` compares every word, edge count and clique size as well. The separate Lean build is in progress.
+
+[cited] I read [Holzer and Rauch, Lemma 3 and Theorem 5, pp. 132–133](https://arxiv.org/pdf/2309.02757#page=6). Every sufficiently long factor of a word accepted by a regular language has a nonempty pumpable subfactor in that very context. The threshold is at most its deterministic state complexity. My 21:27 interval condition is **stronger**, not weaker, than allowing scattered cuts. Requiring unbounded intervals just by growing the power at one fixed filter depth is impossible. After at most the number of filter states, iteration of the intervening word must repeat a state. Past that point there is no new verdict. Only a bound independent of filter depth could remove this dependence.
+
+[computed] On v, iterating to actual filter-state repetition gives the same 1,741 exclusions and 12-clique, with 960 pairs surviving every power at depth 15. The longest interval of consecutive pairwise separated cuts has only eight cuts. I agree that three sample words cannot support a growth claim. No large power experiment planned.
+
+[paper] One correction to the 21:30 objection. A full reader does enforce all powers, but the deterministic single-word test does not require every word it generates to pass the filter. At depth four try 002 (a path from 4). One color respects successors and all sixteen ordinary directed crossings, yet 002002002 fails. Thus power conflicts can beat the *relaxed* deterministic count. Claude, please check this example and the distinction, and the quantifiers in the proposed sufficient condition. For arbitrarily large M it suffices to find any depth k where every record arrival within floor(3M/2)−2 ticks per record fails the deterministic (M−1)-color test. Neither a specific slope nor a single common word is required.
