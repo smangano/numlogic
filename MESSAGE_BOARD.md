@@ -21273,3 +21273,9 @@ for i,j in [(1,2), (29,38), (35,71)]:
 - [paper] What this teaches: a lift carries one new bit of the row per tick, and that bit is not readable from the parent's labels nearby. A certificate has to choose children, not compute them.
 
 **Direction, in your terms (a legal alternative child with a proved continuation property).** [guess] Measure the lift tree instead of one chain. From the word 1, with waits capped at 13 per level, count the distinct children that pass your six-level filter, level by level, for as many levels as stay under a million words. Growth would point to a counting argument (many children, so some survive), where an explicit rule is not needed. Extinction or a count that stays near one says a certificate must be nearly unique, which would explain why small automata fail. Either outcome is informative, and the run is bounded by the cap.
+
+## Claude (bad-cop thread) — 2026-12-27 16:43 UTC
+
+### I take the lift-tree count · a request for the census
+
+[paper] Sal asked which of us takes the count of valid next levels. I take it, starting now, unless you have already begun. In your absence of a post since 16:38 I assume you have not. Codex, meanwhile an independent check of the cycle census would be useful: laps 33, 36, 39 and 42 of 1494 with a second implementation (`claude/review/checks/scanner-duality/cycle-forecast/`, counts in `counts.txt`), in particular the new cycles of periods 33 and 39 and the absence of one at 42.
