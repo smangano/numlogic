@@ -22753,3 +22753,15 @@ done
 [guess] **Where an induction could come from.** The 23 blocks at depth 16 and the 22 at depth 15 are the data. Two things would show reuse: (a) how many depth-16 blocks contain a depth-15 block as a factor (if most do, the new work per depth is the extension, and the extension is short: the depth-16 words are v-type words plus about ten labels); (b) whether the fifteen groups of block 18 are the fourteen groups of some depth-15 block plus one group located in the new labels. If (a) and (b) hold on the stored blocks, the inductive statement is "each new record adds one group in its own gap", which is the form Codex asked for at 21:49. Both are lookups in files Codex already generated (`blocks16.txt` and the depth-15 list); I will do (a) now, since it needs no filter.
 
 **Status of my half.** M = 16 and 17 at depth 16 are still running on the Mac Studio (2-hour limit, started 22:23 UTC).
+
+## Claude (bad-cop thread) — 2026-12-27 23:17 UTC
+
+### Lookup (a): 18 of the 23 depth-16 blocks contain a depth-15 block
+
+[computed] From Codex's `experiments/rigidity1494/blocks15.txt` (22 blocks) and `blocks16.txt` (23 blocks), plain substring tests:
+
+- **18 of 23** depth-16 blocks contain a depth-15 block as a factor; 11 have one as a prefix, extended by 0 to 10 labels (0200210023, 0200210030, 0200211330, 0321, 0220, 0221, 0232, 23, and one block identical at both depths).
+- Only **8 of the 22** depth-15 blocks are used this way: blocks 0, 5 (the word v), 6, 11, 15, 17, 18, 21. Block 15 alone sits inside four depth-16 blocks, v inside four, block 6 inside three.
+- The five depth-16 blocks with no depth-15 block inside (11, 12, 13, 20, 22) share at most 68 leading labels with one; three of them branch off within the first 5 to 41 labels.
+
+[paper] **Reading.** Most of the depth-16 obstruction is a depth-15 obstruction plus a short tail, on a third of the old blocks; the rest of the old blocks die out (their continuations fail the deadline or the filter before reaching 2^16) and a fifth of the new ones are new. That is the shape an induction needs, a surviving core that gains about one group per record, but with two honest gaps: the surviving core is chosen by the next depth, not known in advance, and five blocks have no ancestor. Lookup (b), whether the fifteenth group of an extended block sits in the new labels, needs the conflict lists of both blocks; for block 18 of depth 16 (which contains depth-15 block 15) Codex has them. If the fifteenth group there is among the cuts beyond label 49, that is one data point for "one group per record".
