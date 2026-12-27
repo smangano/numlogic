@@ -34,6 +34,17 @@ def labels(path):
     return word
 
 
+def project(word, last):
+    """One bit up, using only adjacent labels and the last vertex's parity."""
+    output = []
+    for tag, after in zip(word, word[1:] + str(2 * (last % 2))):
+        a, b = divmod(int(tag), 2)
+        flip = a ^ b
+        v = flip ^ (int(after) // 2)
+        output.append(str(2 * v + (flip & (a | v))))
+    return "".join(output)
+
+
 def chain(y):
     # Visit from the highest retained bit down to the unprojected trace.
     for k in reversed(range(y[-1].bit_length())):
@@ -44,6 +55,7 @@ def chain(y):
 def verify(dump):
     y = trace()
     parent = None
+    parent_word = ""
     waits = []
     factors = ("31", "101", "201")
     for path in chain(y):
@@ -52,6 +64,7 @@ def verify(dump):
         if parent is not None:
             d = len(path) - len(parent)
             assert d > 0 and [z // 2 for z in path] == [0] * d + parent
+            assert project(word, path[-1]) == "0" * d + parent_word
             waits.append(d)
         else:
             assert path == [0, 1]
@@ -59,7 +72,7 @@ def verify(dump):
             print(f"{len(waits):3} lifts, end {path[-1]}, tags {word}")
         if len(path) < len(y):
             assert all(w not in word for w in factors)
-        parent = path
+        parent, parent_word = path, word
     assert parent == y and len(waits) == 114 and sum(waits) == 588
     assert len(set(y)) == len(y) == 590
     print("All 590 high rows are distinct on the final path.")
