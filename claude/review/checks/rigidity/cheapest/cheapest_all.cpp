@@ -5,12 +5,12 @@
 // prunes a prefix as soon as its clique number reaches the best complete word found. Waits between records are capped at D ticks and the word at LMAX.
 // Usage: cheapest filter_k.txt k D LMAX seconds [bound: only words with clique below it are sought; "least clique" then prints the bound if none exists]    (filter file: n dead, then n rows of 4 next states; start state 0)
 #include <bits/stdc++.h>
-using namespace std; typedef unsigned long long L; typedef bitset<256> B;
+using namespace std; typedef unsigned long long L; typedef bitset<320> B;
 static int NS,DEAD,K,D,LMAX; static vector<array<int,4>> T; static double TL; static clock_t t0;
 static inline L G(int q,L y){ L o=0; int i=0; while(y||q){ int b=(int)(y&1); y>>=1; int e=q?!b:b; o|=(L)e<<i++; q=e?(q+1)%3:0; } return o>>1; }
 static int W(L x){ return x?64-__builtin_clzll(x):0; }
 struct Fr{ vector<int> sA,sB; vector<int> P; vector<B> adj; };   // sA[i*M+j] = run(P[i], w[j:]), sB[i*M+j] = run(P[j], w[i:]) for i<j
-static const int M=256; static vector<Fr> st; static int w[M]; static int best=1e9; static vector<int> bestw; static long nodes=0, done=0; static bool timeout_=false;
+static const int M=320; static vector<Fr> st; static int w[M]; static int best=1e9; static vector<int> bestw; static long nodes=0, done=0; static bool timeout_=false;
 static int cl; static void bk(B P,int size,const vector<B>&adj){ if((int)(size+P.count())<=cl) return; if(P.none()){ cl=size; return; } for(int v=0;v<M;v++) if(P[v]){ if((int)(size+P.count())<=cl) return; bk(P&adj[v],size+1,adj); P[v]=0; } }
 static int clique(const vector<B>&adj,int n){ cl=0; B P; for(int i=0;i<=n;i++) P[i]=1; bk(P,0,adj); return cl; }
 static void dfs(int n,L y,int wait,int width){  // word length n, frame st[n]
@@ -25,5 +25,5 @@ static void dfs(int n,L y,int wait,int width){  // word length n, frame st[n]
     for(int i=0;i<=n;i++){ int x=g.P[i]; int u=g.P[n+1]; for(int p=i;p<=n;p++) u=T[u][w[p]]; g.sA[i*M+n+1]=x; g.sB[i*M+n+1]=u; if(u==DEAD){ g.adj[i][n+1]=1; g.adj[n+1][i]=1; } }
     int nw=W(z)>width?0:wait+1; dfs(n+1,z,nw,max(width,W(z))); if(timeout_) return; } }
 int main(int c,char**a){ FILE*F=fopen(a[1],"r"); if(fscanf(F,"%d %d",&NS,&DEAD)!=2) return 1; T.resize(NS); for(auto&r:T) for(int&x:r) if(fscanf(F,"%d",&x)!=1) return 1;
-  K=atoi(a[2]); D=atoi(a[3]); LMAX=atoi(a[4]); TL=atof(a[5]); if(c>6) best=atoi(a[6]); st.resize(M+1); for(auto&f:st){ f.sA.assign(M*M,0); f.sB.assign(M*M,0); f.adj.assign(M,B()); } st[0].P={0}; t0=clock();
+  K=atoi(a[2]); D=atoi(a[3]); LMAX=atoi(a[4]); if(LMAX>M-2){ fprintf(stderr,"LMAX %d too large: at most %d labels\n",LMAX,M-2); return 2; } TL=atof(a[5]); if(c>6) best=atoi(a[6]); st.resize(M+1); for(auto&f:st){ f.sA.assign(M*M,0); f.sB.assign(M*M,0); f.adj.assign(M,B()); } st[0].P={0}; t0=clock();
   dfs(0,0,0,0); printf("depth %d waits<=%d length<=%d: least clique %d, %s, nodes %ld, complete words %ld, word ",K,D,LMAX,best,timeout_?"TIME LIMIT (upper bound only)":"search complete",nodes,done); for(int x:bestw) printf("%d",x); puts(""); }

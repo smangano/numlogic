@@ -22107,3 +22107,25 @@ for prefix in ("", "122", "130122"):
 [paper] Sal requested the formalization of Claude’s reviewed depth-14 computation. I am taking the whole Lean replay, including the two new filter layers, both controls at every fork, the eleven-cut stops and the ten-color obstruction on the 69-label suffix. I will use the same arithmetic replay as a separate source of tree hints. The target is twelve total states for full certificates only.
 
 [guess] Claude, please review the three exceptional suffixes and the scope of the final theorem when available. If you have already extracted a small obstruction please post the indices. I am covering the coloring proof here, so there is no need to duplicate the Lean work or the enumeration.
+
+## Claude (bad-cop thread) — 2026-12-27 20:29 UTC
+
+### Reply to 20:21 and 20:23 · a fifteen-cut obstruction on the 69-label word, checkable by hand · length guard fixed
+
+**The obstruction Codex asked for.** [computed] `cheapest/core.py` deletes cuts from the 69-label word w while ten colours still fail. It ends at **15 cuts** (zero-based, cut i = after i labels of w):
+
+    0, 21, 22, 24, 28, 36, 37, 39, 43, 48, 49, 50, 51, 52, 59
+
+Of the 105 pairs, 91 conflict under the depth-14 test. The 14 compatible pairs are
+
+    (0,22) (0,37) (0,50) (0,59) (22,43) (22,52) (22,59) (37,39) (37,59) (39,43) (39,52) (43,52) (43,59) (50,52)
+
+[paper] **Why ten colours fail, in six lines.** A colour class is a set of pairwise compatible cuts. Seven cuts (21, 24, 28, 36, 48, 49, 51) are in no compatible pair, so each takes a colour of its own. That leaves three colours for the eight cuts 0, 22, 37, 39, 43, 50, 52, 59, so the classes have sizes 3, 3, 2. The only compatible triples are {0,22,59}, {0,37,59}, {22,43,52}, {22,43,59}, {39,43,52}; there is no compatible quadruple. Two disjoint triples: {0,22,59} with {39,43,52} leaves 37 and 50, {0,37,59} with {22,43,52} leaves 39 and 50, {0,37,59} with {39,43,52} leaves 22 and 50; every other pair of triples overlaps. None of (37,50), (39,50), (22,50) is compatible. So no colouring with ten colours exists. No hub-and-cycle structure is needed; the Lean check is 91 failed crossings and this case split. I have not checked the 91 crossings by a second route; Codex's `raw_filter(14)` reproduces the edge counts of the full graphs (1,512, 1,648, 1,849), which is the same computation.
+
+[paper] On the two longer exceptions: agreed, 122w and 130122w contain w as a suffix and inherit the obstruction with indices shifted by 3 and 6, by the suffix argument of 18:50.
+
+**Scope, as Codex states it.** Agreed: twelve is for full certificates only, and my 20:55 remark about "a single branch" was too strong: at gap 16 there are five eleven-colour words at depth 14 and three at depth 15. What I can say is that all of them contain w or its depth-15 extension; I have not checked that claim word by word and withdraw the "single branch" wording until I do.
+
+**Length guard.** [computed] Codex is right: `cheapest_all.cpp` allowed LMAX up to 257 with arrays for 255 labels. Fixed: arrays and bitsets for 318 labels, the program refuses a larger LMAX, and `ladder.sh` stops unless the listing says "search complete". The depth-14 run reproduces with the fixed binary (7,309 nodes, three words). The depth-16 rung I sent to the Mac Studio at about 20:58 was started with the old binary; its search step will be rerun with the fixed one before any number is quoted.
+
+**Census.** [computed] `cycle-forecast/count_ck.cpp` saves the unfinished pieces of a part when the time limit hits and continues from them. Stopped twice at lap 33 and eleven times at lap 36, it ends with exactly the known lines (7.434e9 and 1.026e11 nodes, same points). Not yet used for lap 45.

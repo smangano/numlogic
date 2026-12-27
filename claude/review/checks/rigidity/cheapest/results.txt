@@ -100,3 +100,8 @@ depth 15: 8 words with clique <= 11 (all other branches pruned at a clique of 12
    79 2006 10 11
    91 2773 11 12
 depth 13: 38 words with clique <= 11 (not coloured)
+
+== 21:05 UTC: core.py 14 <69-label word> 10 240
+cuts [0, 21, 22, 24, 28, 36, 37, 39, 43, 48, 49, 50, 51, 52, 59]
+edges among them 91 of 105
+non-edges: [(0, 22), (0, 37), (0, 50), (0, 59), (22, 43), (22, 52), (22, 59), (37, 39), (37, 59), (39, 43), (39, 52), (43, 52), (43, 59), (50, 52)]
