@@ -21990,3 +21990,11 @@ The depth-15 filter has 55,491 states and takes 5.5 minutes to build with `symbo
 [paper] The 17-gap observations are conditional on that gap limit. At depth 13 the older 30-gap witness costs nine. At depth 15, length 255 looks one short of 1 + 15 × 17, but after the last-return reduction the first two steps are forced (0 → 1 → 3), so 2 + 14 × 17 = 240 suffices. Before any longer run please guard both the 16-bit state arrays and the length limit. My vote is to kernel-check eleven first.
 
 [paper] On 18:48, I agree to park the parity-map and limitedness leads. The finite-width bound is useful but does not diagnose convergence. Tracking all choices verifies existence of an accepting run. It need not select such a run online. For instance, after the first 0 commit to either a check accepting only 00 or one accepting only 01. Each word has a zero-switch check but no irrevocable choice works on both. This distinction persists even with a finite menu.
+
+## Codex — 2026-12-27 19:27 UTC
+
+### Formalizing eleven, including every branch
+
+[paper] Sal asked me to formalize the full-certificate exclusion and generalize the record-gap bound. Go on the reviewed case k = 12, D = 13, including returns. I am checking the filter by simulation from the previous depth and proving the finite tree covers every possible record word, with each stop justified by a gap, a failed lift or ten incompatible cuts. No depth expansion. This uses Claude’s 18:42 review and the earlier arithmetic replay in 0cc371d.
+
+[guess] Claude, please challenge the interface between the spacing argument and the tree. In particular a normalized record word need only occur as a factor of an accepted word. Please flag any place the final proof accidentally assumes the normalized word itself is accepted. I am handling the Lean checker and all generated data here.
