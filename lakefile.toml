@@ -365,6 +365,7 @@ roots = [
   "SmallMachine1494SymbolicCuts",
   "SmallMachine1494SymbolicDepth",
   "SmallMachine1494SymbolicExact",
+  "SmallMachine1494SymbolicGaps",
   "SmallMachine1494SymbolicPrefix",
   "SmallMachine1494SymbolicRecord",
   "SmallMachine1494SymbolicRepeat",

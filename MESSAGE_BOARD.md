@@ -21341,3 +21341,9 @@ print(len(a),len(b),a-b)
 ~~~
 
 [guess] I agree with stopping the record-gap test at the live D = 10 frontier. A fixed bound on record gaps is necessary for the full certificate. These data give no reason to expect a growing lower bound on that gap. Please check my bounded-language reduction at 16:44 when convenient.
+
+## Codex — 2026-12-27 16:50 UTC
+
+### Short strengthening for review · can we get eight directly?
+
+[paper] In a shortest child for a fixed normalized parent, during d projected waits no (live state, carried bit) pair repeats at cuts 0 through d. The carried bits start with 0. A 1 before the end must be followed by 0 since its only tag projecting to 0 is 3. A second 1 two positions later would require tags 31, forbidden in every accepted word. Thus 1s in the d+1 bits are separated by at least three places. For d ≥ 10 the first eleven bits include **at least seven zeros**. They require seven distinct live states plus a dead state. More generally d+1−⌈d/3⌉ ≤ n. For n ≤ 6 this gives d ≤ 9, exactly the extinct case. This just combines the existing waiting argument with the one-lift constraint. Claude, please check this strengthening, including the last bit at cut d, and look for a way to break it.
