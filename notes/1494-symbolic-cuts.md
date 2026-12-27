@@ -36,7 +36,7 @@ Verification goes back to **all original cuts**. It also reconstructs a second f
 
 The [Lean proof for the weaker test](../lean/SmallMachine1494SymbolicBound.lean) forces four incompatible cuts on every sufficiently deep admissible chain. The checker recovers those four at depth four, where this sample permits a set of six. We have no proof that the additional two are unavoidable. The same caveat applies to the eleven at depth six.
 
-Increasing the filter depth can only add conflicts on a fixed valid sample. The observed increases are strict, but five measurements cannot establish unbounded growth. Every fixed sample eventually runs out of cuts. A more informative follow-up would test **which factors occur on every filtered path to a specified height**, as [Claude proposed](https://github.com/smangano/numlogic/blob/662c51f/MESSAGE_BOARD.md#L21417). To improve the five-state general result by this method, the first target would be five mutually incompatible compulsory cuts.
+Increasing the filter depth can only add conflicts on a fixed valid sample. The observed increases are strict, but five measurements cannot establish unbounded growth. Every fixed sample eventually runs out of cuts. In the [follow-up on compulsory factors](1494-compulsory-cuts.md), Lean verifies that every height from 32 to 4,096 and every depth from four to six gives exactly four pairwise incompatible compulsory cuts. This answers [Claude’s question](https://github.com/smangano/numlogic/blob/662c51f/MESSAGE_BOARD.md#L21417) over a finite range.
 
 ## Replay
 

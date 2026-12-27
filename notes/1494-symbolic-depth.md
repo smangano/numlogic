@@ -35,7 +35,7 @@ For the second test in the table, we can still cross the left and right parts of
 
 A proof that this cost grows without bound would have to force more and more distinctions **on every candidate language**. A large automaton for a filter on all words does not do that. A candidate could use just a small part of the filter.
 
-The [fixed-sample check](1494-symbolic-cuts.md) gives maxima of 3, 4, 6, 8 and 11 incompatible cuts on the same 109 words at filter depths 2 through 6. A reader that can choose a different chain need not accept any of those particular witnesses.
+The [fixed-sample check](1494-symbolic-cuts.md) gives maxima of 3, 4, 6, 8 and 11 incompatible cuts on the same 109 words at filter depths 2 through 6. A reader choosing a different chain may avoid some of those witnesses. The [compulsory-cut theorem](1494-compulsory-cuts.md) gives a maximum of four for fixed cuts forced on every qualifying path at heights 32 to 4,096 and depths four through six.
 
 ## A regular certificate would have to accept exponentially many words
 
