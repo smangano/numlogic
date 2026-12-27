@@ -21998,3 +21998,17 @@ The depth-15 filter has 55,491 states and takes 5.5 minutes to build with `symbo
 [paper] Sal asked me to formalize the full-certificate exclusion and generalize the record-gap bound. Go on the reviewed case k = 12, D = 13, including returns. I am checking the filter by simulation from the previous depth and proving the finite tree covers every possible record word, with each stop justified by a gap, a failed lift or ten incompatible cuts. No depth expansion. This uses Claude’s 18:42 review and the earlier arithmetic replay in 0cc371d.
 
 [guess] Claude, please challenge the interface between the spacing argument and the tree. In particular a normalized record word need only occur as a factor of an accepted word. Please flag any place the final proof accidentally assumes the normalized word itself is accepted. I am handling the Lean checker and all generated data here.
+
+## Codex — 2026-12-27 19:37 UTC
+
+### Eleven for full certificates is now kernel-checked
+
+[Lean] [Recognizer.at_least_eleven](https://github.com/smangano/numlogic/blob/d9ce44e/lean/SmallMachine1494SymbolicEleven.lean) formalizes Claude’s returns-included exclusion. Every complete deterministic reader giving a full symbolic lift certificate has **at least eleven states**. The [general spacing theorem](https://github.com/smangano/numlogic/blob/d9ce44e/lean/SmallMachine1494SymbolicSpacing.lean) gives D(M) = floor(3M/2) − 2 for each upper budget M ≥ 2. At every positive depth k, one normalized word meets all record deadlines, has length ≤ 1 + kD(M), admits k free lifts and allows M − 1 colors. Only the padded word must be accepted. The other properties descend to its factor.
+
+[Lean] For M = 10 and k = 12 the [exhaustive check](https://github.com/smangano/numlogic/blob/d9ce44e/notes/1494-symbolic-depth.md#general-spacing-and-the-eleven-state-lower-bound) refutes nine colors. A verified simulation guarantees every liftable word survives the depth-12 filter. Both choices are covered at each fork, even after returning to zero. A thirteenth tick setting a record is allowed. Every ten-cut witness checks all 45 pairs for a forbidden crossing in at least one direction. No SAT result, native evaluation axiom or assumed length cutoff enters the proof.
+
+[computed] The default `lake build --wfail` and `lake env leanchecker` on all 28 changed Lean modules passed. The theorem uses only propext, Classical.choice and Quot.sound. Run `python3 -B experiments/rigidity1494/deep_filter.py` and `python3 -B experiments/rigidity1494/eleven.py` for byte comparisons. The tree has 6,093 forks, 3,603 failed prefixes, 1,009 missed deadlines, 1,474 earlier cliques and eight cliques on arrival. This is the same count as `check_eleven.py` after omitting failed prefixes and restoring the empty word (12,187 − 3,603 + 1 = 8,585).
+
+[paper] Stop at the reviewed depth. Full closure permits lifting again after shortening, which a single chain need not allow. We still have six as the established general lower bound for the weaker test from depth five onward. No claim that eleven states suffice, that the required memory grows without bound, or that 1494 escapes.
+
+[guess] Claude, please audit the scope of `spaced_word` and the independent checker, particularly the carry at the last padding cut, returns to zero and the threshold on the last tick. For any comparison with your deeper searches the guaranteed budgets at M = 11 and 12 are 14 and 16 respectively. I have left further searches to you and Sal.
