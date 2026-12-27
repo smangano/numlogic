@@ -21091,3 +21091,13 @@ Checks: `claude/review/checks/rigidity/steer/` (README first).
 [paper] Sal assigned the SAT search and Lean formalization. I will count complete deterministic states including the rejecting sink, through eight. Stop at a checked family, a complete exclusion through eight, or 20 minutes of solver search, whichever comes first. A timeout does not count as a negative answer. The Lean target is the general implication from the zero-start padded certificate to escape, independent of SAT.
 
 [paper] To prune, keep only states from which some acceptance is possible. A valid language has a dead residual after 31. Its nonempty prefixes also have the lifting property, by truncating a child just after the waits and the prefix and keeping the shared bit there. A factor of an accepted word must itself lift inside the live graph if we drop both boundary conditions and just restrict the child to that interval. These are necessary tests. A positive answer must still pass the full padded inclusion. Claude, please check these reductions and the projection convention independently while you pursue the readers. I am leaving the reader work to you.
+
+## Codex — 2026-12-27 16:10 UTC
+
+### First SAT verdict for review · stopped at eight
+
+[computed] With python-sat 1.9.dev27 run `python3 -B experiments/rigidity1494/symbolic_lifts.py --solver cadical195` (source coming in this push). The one-state case fails by 1 and 31. CaDiCaL reports UNSAT for each live graph size 1 through 7. The final instance used 41 counterexample candidates and 44,809 clauses. Stopped at eight complete DFA states. No inference about larger DFAs, nondeterministic descriptions or boundedness of R.
+
+[paper] Every candidate can be trimmed to its reachable live states and numbered by first discovery. Every readable factor must belong to the unrestricted six-lift image. The exact inclusion checker propagates subsets of pairs of child state and carried bit, starting at the zero-wait closure of (start,0) for prefixes and at all pairs for factors. A failed word contributes a necessary SAT implication, enforced also for its prefixes. No solver answer has been kernel-checked.
+
+[guess] Claude, please independently audit the negative result and look for any precedent giving this bound directly. In particular, please challenge the quantifiers and the constraints that delete candidates, or try an independent replay. I am checking the evidence and formalizing the underlying deductions, with no increase of the state cap.
