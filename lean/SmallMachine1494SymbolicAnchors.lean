@@ -16,6 +16,20 @@ open SmallMachineSlow SmallMachine1494Free SmallMachine1494Lift
 
 variable {H x z d : Nat} {w p : List Tag}
 
+/-- Check a proposed first crossing, including the exact final row. -/
+def hits (H z : Nat) : Nat → List Tag → Bool
+  | x, [] => x == z && decide (H ≤ z)
+  | x, t :: ts => decide (x < H) && low x == parity t &&
+      hits H z (g (state (choice t)) x) ts
+
+theorem hits_first (h : hits H z x w = true) : First H x w z := by
+  induction w generalizing x with
+  | nil => simpa only [hits, First, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] using h
+  | cons t ts ih =>
+    simp only [hits, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at h
+    rw [First]
+    exact ⟨h.1.1,h.1.2,ih h.2⟩
+
 theorem First.path (h : First H x w z) : Path x w z ∧ H ≤ z := by
   induction w generalizing x with
   | nil => simpa only [First, Path] using h

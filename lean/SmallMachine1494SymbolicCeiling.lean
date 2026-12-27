@@ -66,6 +66,11 @@ private def others : List (List Tag) :=
 private def caps : List Nat :=
   [6,9,8,7,6,5,8,7,6,5,7,6,5,4,3,3,5,4,3,3,5,4,3,2,3,3,3,2,2,3,2,1,1,3,3,3,3,2,1,3,2,1,1,0]
 
+/-- The first and eighth paths in the existing witness table, named
+for their endpoints so the individual cut tests reuse the same data. -/
+def word7464 : List Tag := anchor
+def word7471 : List Tag := others[6]'(by decide +kernel)
+
 private def valid (w : List Tag) : Bool := reaches 0 w && run6 0 w != 11
 
 private theorem witnesses : (anchor :: others).all valid = true := by
