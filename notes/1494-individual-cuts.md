@@ -47,6 +47,10 @@ The 7,471 example suffices for every smaller threshold. Stop it at the first cro
 
 Even the successful five-color assignment shows why a reader might need more memory. At positions 0 and 7 in the 7,471 example, color 1 sees the same next label `1`. The following colors are 3 and 4. This assignment therefore fails the deterministic transition condition. The example leaves open whether some other assignment works. It also leaves open the effect of requiring all chain members to share one reader.
 
+## What changes at depth twelve?
+
+[With at most thirteen ticks per record gap](1494-symbolic-depth.md#general-spacing-and-the-eleven-state-lower-bound), every word reaching 4,096 and admitting twelve free lifts needs at least ten colors. The clock starts after the initial step to 1. A full certificate with at most ten states would supply such a word with only nine colors. The shorter finite-chain requirement gives no comparable control over record gaps.
+
 ## Replay
 
 Run at the repository root with Python 3.10 or later and the pinned Lean toolchain.

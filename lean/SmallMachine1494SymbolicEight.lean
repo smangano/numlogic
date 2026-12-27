@@ -25,7 +25,7 @@ private theorem spaced : ∀ (a b : Tag) (t : Bit),
 
 /-- Among any three consecutive cuts in the projected padding, at
 least two carry zero. The last cut may be exactly the end of padding. -/
-private theorem two_zeros (c : Certificate D.accepts)
+theorem two_zeros (c : Certificate D.accepts)
     {v w : List Tag} {r : Bit} {d : Nat} (hv : D.accepts v)
     (eq : project v r = List.replicate d 0 ++ w) (i : Nat) (le : i + 2 ≤ d) :
     ∃ j k : Nat, i ≤ j ∧ j < k ∧ k ≤ i + 2 ∧

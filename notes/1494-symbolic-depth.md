@@ -10,7 +10,7 @@ The answer depends on what the reader promises about words it accepts.
 |---|---|
 | Accept a chain of $k$ extensions from the base word `1`. Every accepted word must describe a genuine path from high row zero. | At least $k+3$ states. |
 | Accept such a chain, allowing extra words. Every contiguous segment of any accepted word must admit $k$ further projections in reverse, with free ends. The witnesses for these segments can be outside the language. | At least [six states](1494-compulsory-cuts.md#why-five-colors-force-six-states) for $k\ge 5$. Whether the necessary number grows without bound is open. |
-| Accept `1` and give **every** accepted word an accepted child starting at bit zero. The child projects to the parent with optional leading zero waits. | At least eight states. The language must have exponential word growth. A [separate SAT calculation](1494-symbolic-search.md#how-the-sat-exclusion-works) excludes through eight. Existence at any size remains open. |
+| Accept `1` and give **every** accepted word an accepted child starting at bit zero. The child projects to the parent with optional leading zero waits. | At least [eleven states](#general-spacing-and-the-eleven-state-lower-bound). The language must have exponential word growth. Existence at any size remains open. |
 
 The automaton may change with $k$ in the first two rows. The third condition implies the second at every depth. The first condition imposes a different restriction on extra words. All lower bounds are necessary conditions. None guarantees that chains exist at arbitrarily large depths.
 
@@ -75,7 +75,45 @@ There is a detail about leading zeros. If the accepted parent is $0^b w$ with th
 
 During projected waits a carried one forces the next bit to be zero. The only remaining way to fit two ones in three successive cuts would be `101`, which requires the forbidden pair of tags `31`. Now consider the first nine waits. Cut 0 carries zero. Each of the triples 1–3, 4–6 and 7–9 supplies at least two more zeros, including the terminal cut if needed. The seven zero cuts would have to occupy just six live states in a seven-state reader. Some state and bit repeat, so we can shorten the total padding to at most eight waits. This contradicts the level-44 exclusion.
 
-[Lean therefore forces at least eight states](../lean/SmallMachine1494SymbolicEight.lean). The additional exclusion of size eight itself still relies on SAT. If one could prove extinction for **each** fixed budget, [`no_regular_of_extinction`](../lean/SmallMachine1494SymbolicLimit.lean) would exclude every finite reader. We have no such result at ten. Survival at ten alone would also leave the accepted-child condition unresolved.
+[Lean therefore forces at least eight states](../lean/SmallMachine1494SymbolicEight.lean). If one could prove extinction for **each** fixed budget, [`no_regular_of_extinction`](../lean/SmallMachine1494SymbolicLimit.lean) would exclude every finite reader. The ten-tick gap budget remains open. Even survival at that budget would leave the accepted-child condition unresolved.
+
+### General spacing and the eleven-state lower bound
+
+Suppose a full certificate uses at most $M$ states, with $M\ge 2$. [The spacing lemma](../lean/SmallMachine1494SymbolicSpacing.lean) gives a record path at each depth $k$ with at most
+
+$$
+D(M)=\left\lfloor\frac{3M}{2}\right\rfloor-2
+$$
+
+ticks per gap. This is a sufficient budget. A particular certificate could allow shorter gaps.
+
+* For $M=2r$, group the first $3r$ cuts into $r$ triples starting at cut 0. At least $2r$ cuts carry zero.
+* For $M=2r+1$, use cut 0 on its own and start the $r$ triples at cut 1. At least $2r+1$ cuts carry zero.
+
+Either way the first $\lfloor 3M/2\rfloor$ cuts supply $M$ zeros. At most $M-1$ live states are available. Two of the zero cuts have the same state. Writing $C=\lfloor 3M/2\rfloor$, we can therefore shorten any padding of $C-1$ or more waits. Repeating until no further shortening is needed leaves at most $C-2$ waits.
+
+For example, fourteen waits expose cuts 0 through 14. Each of the five triples contributes at least two zeros. With ten states we can shorten to **at most thirteen waits**. At depth twelve, the first step and twelve gaps thus take at most $1+12\cdot 13=157$ ticks.
+
+The important point in [`Recognizer.spaced_word`](../lean/SmallMachine1494SymbolicSpacing.lean) is that a ten-state certificate would supply **one and the same word** meeting the deadlines, admitting twelve further free-boundary lifts and allowing all its cuts to be colored with nine live states. To see why, keep the accepted word with its leading waits when building the chain. The normalized record word is a factor of that word. The lift and coloring conditions pass to factors, even if the normalized word itself is rejected. Shortening a child and lifting it again uses closure for every accepted word.
+
+[Claude’s depth-12 search with returns to zero](https://github.com/smangano/numlogic/blob/d36d397/MESSAGE_BOARD.md#L21924) found that these three conditions cannot coexist. Here is the kernel proof.
+
+1. Starting from the depth-six filter, [a simulation](../lean/SmallMachine1494SymbolicDeepCheck.lean) verifies each added layer through [depth twelve](../lean/SmallMachine1494SymbolicDeep.lean). At each layer Lean checks both possible starting bits and the transitions between triples of child state, parent state and carried bit. The direction needed is that **every liftable word survives**. Thus a rejected crossing really is impossible. No assumption about minimality of the tables is needed.
+2. Starting immediately after the first step, [the tree checker](../lean/SmallMachine1494SymbolicTree.lean) branches on both controls, including after a return to zero. It resets the thirteen-tick clock only on reaching the next threshold. A crossing on the last allowed tick succeeds. The search cannot dismiss a completed path by expiration or branch past the target.
+3. At a live prefix, [the cut checker](../lean/SmallMachine1494SymbolicClique.lean) can rule out nine colors by exhibiting ten positions. For each of the 45 pairs it verifies that exchanging the two suffixes fails the filter in at least one direction. Equal colors would allow both crossings. The positions can differ between branches. Since the obstruction passes to extensions, the branch can stop there.
+
+The [generated tree](../lean/SmallMachine1494SymbolicCover.lean) has 6,093 forks and 6,094 leaves after the forced first step. The following are counts from the generator. Lean verifies coverage and the reason for each stop independently of the counts.
+
+| Why the branch ends | Leaves |
+|---|---:|
+| Prefix fails the filter | 3,603 |
+| Deadline missed | 1,009 |
+| Ten incompatible cuts before reaching 4,096 | 1,474 |
+| Ten incompatible cuts on first reaching 4,096 | 8 |
+
+The earlier 8,585-node count includes the empty word and omits the 3,603 failed filter steps. The tree starts at `1` and checks those failures too, giving $8585-1+3603=12187$ nodes. There is no length truncation in the Lean checker.
+
+[`record_not_nine` and `Recognizer.at_least_eleven`](../lean/SmallMachine1494SymbolicEleven.lean) therefore rule out **every full certificate with ten or fewer states**. The weaker single-chain test provides no such deadline. We have neither an eleven-state construction nor a proof that arbitrary finite memory fails. The bound itself decides no orbit of ordinary 1494.
 
 ## A finite cutoff for testing an individual reader
 
@@ -91,15 +129,24 @@ From the repository root, with the pinned Lean toolchain and Python 3.10 or late
 
 ~~~sh
 python3 -B experiments/rigidity1494/extinct9.py
+python3 -B experiments/rigidity1494/check_eleven.py
+python3 -B experiments/rigidity1494/deep_filter.py
+python3 -B experiments/rigidity1494/eleven.py
 python3 -B tools/lake_roots.py --check
-lake build --wfail SmallMachine1494SymbolicSix SmallMachine1494SymbolicEight \
+lake build --wfail SmallMachine1494SymbolicSix SmallMachine1494SymbolicEleven \
   SmallMachine1494SymbolicGrowth SmallMachine1494SymbolicProducts
 for s in FreeWitness SymbolicPrefix SymbolicCuts SymbolicRepeat SymbolicExact \
   SymbolicStages SymbolicBound SymbolicColoring SymbolicSix SymbolicCutoff SymbolicRecord SymbolicGaps \
   SymbolicLimit SymbolicExtinctCheck SymbolicExtinct SymbolicTen SymbolicNine SymbolicThreshold \
-  SymbolicEight SymbolicProducts SymbolicBranch SymbolicRate SymbolicGrowth; do
+  SymbolicEight SymbolicProducts SymbolicBranch SymbolicRate SymbolicGrowth \
+  SymbolicWalk SymbolicSpacing SymbolicDeepTable SymbolicDeepCheck SymbolicDeep7 SymbolicDeep8 \
+  SymbolicDeep9 SymbolicDeep10 SymbolicDeep11 SymbolicDeep SymbolicClique SymbolicTree \
+  SymbolicTree0 SymbolicTree1 SymbolicTree2 SymbolicTree3 SymbolicTree4 SymbolicTree5 SymbolicTree6 \
+  SymbolicTree7 SymbolicTree8 SymbolicTree9 SymbolicTree10 SymbolicTree11 SymbolicCover SymbolicEleven; do
   lake env leanchecker "SmallMachine1494$s" || exit 1
 done
 ~~~
+
+The [arithmetic replay](../experiments/rigidity1494/check_eleven.py) tracks all 4,096 possible low endings. The [filter generator](../experiments/rigidity1494/deep_filter.py) and [tree generator](../experiments/rigidity1494/eleven.py) compare the checked-in files byte for byte by default. Pass `--write` to regenerate. The Lean build needs neither Python nor a SAT solver.
 
 The default build also passed with warnings treated as errors. The principal results above depend only on Lean’s standard axioms `propext`, `Quot.sound` and, where needed, `Classical.choice`.

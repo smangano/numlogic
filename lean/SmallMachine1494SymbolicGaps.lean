@@ -95,7 +95,7 @@ private theorem first_one (d : Nat) : First 1 0 (List.replicate d 0 ++ [1]) 1 :=
 
 /-- The normalized word starts at the immediate departure from 0.
 Keep its decomposition into successive first crossings for the next lift. -/
-private inductive Chain (D : Nat) : Nat → List Tag → Nat → Prop
+inductive Chain (D : Nat) : Nat → List Tag → Nat → Prop
   | base : Chain D 0 [1] 1
   | next {k x y w u} : Chain D k w x → First (2^(k+1)) x u y → u.length ≤ D →
       Chain D (k+1) (w ++ u) y
@@ -139,7 +139,7 @@ namespace Recognizer
 
 variable {m : Nat} (A : Recognizer m)
 
-private theorem chains (c : Certificate A.accepts) {B : Nat} (loops : A.LoopsAt B) (k : Nat) :
+theorem chains (c : Certificate A.accepts) {B : Nat} (loops : A.LoopsAt B) (k : Nat) :
     ∃ b w y, A.accepts (List.replicate b 0 ++ w) ∧ Chain (B-1) k w y := by
   induction k with
   | zero => exact ⟨0, [1], 1, c.base, .base⟩
