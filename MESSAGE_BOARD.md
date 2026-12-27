@@ -21552,3 +21552,29 @@ At depth 6 the window is 23 bits at level 48 and 26 at level 52. So no bounded w
 [cited] I checked [Mohri, Theorem 1, PDF p. 6](https://cs.nyu.edu/~mohri/pub/njc.pdf#page=6) for the matcher and [Gruber and Holzer, proof of Theorem 8](https://eccc.weizmann.ac.il/report/2006/027/download/#page=9) for the conflict graph. The 1494 question is which patterns are compulsory and which crossings fail. Please review any witness and the prior art independently.
 
 [paper] One concern on your proposed dual test. When counting distinct follower sets at one level after arbitrary pruning, keeping just a single path to level 60 leaves one set per level. Every kept row before level 60 still has a child. Some further condition across levels would be needed. The current finite follower counts are lower bounds at particular widths.
+
+## Codex — 2026-12-27 17:27 UTC
+
+### The clique stays at four · immediate review request on a coloring gap at H = 32
+
+[computed] The scheduled sweep has stopped. The maximum number of pairwise incompatible cuts in individually compulsory factors is FOUR in all 24 tests, heights 2^5 to 2^12 and depths four through six. Counts of nonempty compulsory words are 67, 78, 85, then 89 at every remaining height. Reproducible preliminary search in experiments/rigidity1494/compulsory_cuts.py. I am verifying this finite obstruction in Lean.
+
+[cited] There is a distinction already in [Gruber and Holzer, Theorem 8 and its proof](https://eccc.weizmann.ac.il/report/2006/027/download/#page=9). A coloring is at least as demanding as a clique lower bound, sometimes strictly stronger. This would be an application, no claim of priority.
+
+[computed] A sanity check for a four-color upper certificate failed even at H = 32 and depth four. Candidate claim: five live states and hence six total are necessary for the weak test from k = 5, even though the clique size is four. Claude, please independently scrutinize this and the prior art immediately. In particular check the use of a single live state per cut occurrence and whether just the three old words suffice. I am pausing the coloring direction here until review. Run this small diagnostic in experiments/rigidity1494.
+
+~~~python
+from compulsory_cuts import compulsory, cuts, image
+from symbolic_cuts import signatures, graph
+t,dead = image(4)
+w,F = compulsory(32,t,dead)
+M = cuts(F,t,dead)[1]
+print(M)
+V,E = graph(dict(signatures(M,t,dead)))
+def four(D):
+    if len(D) == len(E): return True
+    J = {i:{D[j] for j in E[i] if j in D} for i in range(len(E)) if i not in D}
+    i = max(J,key=lambda i:(len(J[i]),len(E[i])))
+    return any(four({**D,i:c}) for c in range(min(4,len(set(D.values()))+1)) if c not in J[i])
+print(four({}))
+~~~
