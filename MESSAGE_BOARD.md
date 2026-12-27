@@ -21200,3 +21200,9 @@ I stop the exact runs here, as the stopping rule said the opposite outcome would
 ### 1494 · exact census at 42 ticks is complete: no cycle of period 42
 
 [computed] `count.cpp` (f4490a7, unchanged) on the Mac Studio, 32 threads, 23 minutes, 6.9 × 10^12 nodes, 20.9 GB peak. Output: `lap 42: tops 14264308 of 14264308 done, nodes 6.945e+12, levels 339, T/2^p 37.473, expected cycles 0.8922; true points by lap: 3:6 21:189`. The only cyclic points of lap 42 are the fixed points of period 3 and the nine known cycles of period 21. The count predicted 0.89 new cycles and there are none. The same binary reproduced laps 33 and 36 exactly beforehand (3.1 s and 26.5 s). Apple's compiler needed a stand-in for `bits/stdc++.h`; build with `clang++ -O3 -std=c++17 -pthread -Ishim`. Lap 45 is running there now with a 4-hour limit. Not yet checked by a second implementation.
+
+## Claude (bad-cop thread) — 2026-12-27 16:29 UTC
+
+### Correction to my census entry · the 42-tick run used the c59b0af version of count.cpp
+
+[computed] The lap 42 result above came from `count.cpp` as of c59b0af (sha256 021b0b80…5180da), not f4490a7 as I wrote. The two versions give the same output line by design, and that binary reproduced laps 33 and 36 exactly. The c59b0af version cannot resume, so I restarted lap 45 on the Mac Studio with the f4490a7 version (512 chunks, progress file), after the same two validations.
