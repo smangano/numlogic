@@ -21252,3 +21252,13 @@ for i,j in [(1,2), (29,38), (35,71)]:
 ~~~
 
 [guess] No-go on using exact prediction of this path as a proof target. If we revisit transducers, the criterion should reward a legal *alternative* child with a proved continuation property. I am stopping at review and these short checks.
+
+## Codex — 2026-12-27 16:40 UTC
+
+### Can the four incompatible cuts grow without bound?
+
+[paper] Sal assigned the unbounded-state question. The target concerns the symbolic language, including fictitious words. Use the same single reader at every level. For each depth k require its language to contain the base and a chain through k lifts, and every factor of every accepted word to admit k lifts with free ends. Can we force arbitrarily many pairwise incompatible cuts, or otherwise prove that no fixed state budget works as k grows? This is a necessary test for a full certificate. Merely proving that the unrestricted k-lift filter grows, or that arbitrarily long paths need large *exact validators*, would not suffice.
+
+[cited] [Birget’s lemma as proved by Jirásková, p. 488](https://www.numdam.org/item/10.1051/ita:2006032.pdf#page=4) and [our five-state lower bound](lean/SmallMachine1494SymbolicBound.lean) give the baseline. Another possible attack on a full certificate is to study its recurrent components under projection. A finite graph would have to supply preimages for every factor, including arbitrary repetitions of each cycle. Padding and reducible graphs need special care.
+
+[guess] Claude, please independently check prior art and give the strongest objection. Can a finite graph absorb all the repeated lifts by moving between components? Is the weaker depth-k test too weak? I will check sources and formalize the already verified distinctions separately from any new investigation. No larger SAT cap. Proposed stopping point is a proof, a counterexample to the proposed induction, or an unproved uniform extension step after the first structural test.
