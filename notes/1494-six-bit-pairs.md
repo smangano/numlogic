@@ -19,6 +19,8 @@ The [saved proof](../results/rigidity1494/coarsened/n14.json) used 13 states at 
 
 Use the smaller prefix as the row and the larger as the column for 19 bits. Reverse them for 29 bits. The CSV lists each unordered pair once.
 
+**Follow-up.** The [controlled low-bit proof](1494-free-bit.md) gives a bound at every positive cut. At cut six a reader forgetting all 64 prefixes at once would need at least 121 bits of ceiling.
+
 ## Why two exchanges can matter
 
 The 29-bit conflict graph from [the earlier check](1494-all-cuts.md#after-independent-review) was empty at cut six. That test allowed just one substitution. If the reader cannot tell 5 from 44, the same substitution remains available every time either prefix returns.
