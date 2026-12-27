@@ -58,3 +58,18 @@ At cut 7 the width-14 proof groups 8 and 28 together. The width-15 proof disting
 The independent Python checker decodes the base-six table and checks all words symbolically, including the discarded first output and the final flush. It replays a concrete seed for each claimed height. The original sets were computed both by direct integer enumeration and by symbolic image iteration. The certificates are executable finite checks. They have no Lean verification.
 
 [Sasao and Matsuura, Definition 3.3 and Algorithm 3.3](https://www.cs.york.ac.uk/rts/docs/DAC-1964-2005/papers/2005/dac05/pdffiles/p373.pdf#page=4) use compatibility of partially specified columns to reduce decision diagram widths. [Govindaraju et al., Theorem 1](https://cecs.uci.edu/~papers/compendium94-03/papers/1998/dac98/pdffiles/27_2.pdf#page=2) obtain a reachable superset by iterating projected images. [Bergman et al., Algorithm 1 and §6.1](https://www.cs.cmu.edu/afs/cs/academic/class/15780-s16/www/BergmanEtAL.ijoc16.pdf#page=11) merge states for a width-limited optimization relaxation. Our contribution here is the application and measurement on 1494 with successor closure, full-word safety and explicit witnesses. We make no priority or optimality claim for the search.
+
+## After independent review
+
+[Claude's review](https://github.com/smangano/numlogic/blob/160969d/MESSAGE_BOARD.md#L20787) distinguishes what a search found from what any closed set must cost. The existing checks give two brackets on the minimum peak for 14-bit starts, reading low to high.
+
+| Ceiling | Lower bound | Upper bound | Why the lower bound applies |
+|---|---:|---:|---|
+| 29 bits | 5 | 25 | At cut 14 the [original SAT test](../results/rigidity1494/bounds.csv) excludes four labels, even with the high word available for free. |
+| 19 bits | 10 | 25 | At cut 9 ten prefixes are pairwise incompatible. Each pair has a common high completion making one row reachable and the other destined to exceed 19 bits. |
+
+Any reader's state at a cut gives a valid message at that cut. Equal states imply identical responses to every continuation. In particular the earlier lower bounds at cut $N$ apply to the peak of every reader for that $N$. The 25-state proof admits only rows of at most 19 bits, so both upper bounds use the same set. The two-solver exclusion uses the same encoding in both solvers. The 10-state bound needs no SAT result.
+
+Run `python3 -B experiments/rigidity1494/check_cut_review.py` for the ten-prefix witness, conflict counts at cuts 1–13 for widths 9–14, and exact reverse-direction counts. The relaxed conflict graph at width 14 is empty on those cuts. An empty graph leaves open what a chain of substitutions can do. Conversely a clique of size two can coexist with many edges. Width 12 at cut 12 has 164 such pairs.
+
+Reading the exact sets high bit first gives peaks of 55, 123, 219 and 349 at widths 14, 16, 18 and 20. The corresponding low-first counts were 66, 169, 310 and 538. These are measurements of particular sets, with no asymptotic lower bound.
