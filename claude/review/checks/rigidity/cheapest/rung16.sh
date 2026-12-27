@@ -6,8 +6,11 @@ set -e
 HERE=$(cd "$(dirname "$0")" && pwd); RUN=$1; PY=${2:-python3}; JOBS=${3:-6}
 ${CXX:-c++} ${CXXFLAGS:--O3 -std=c++17} -o "$RUN/cheapest_all_fixed" "$HERE/cheapest_all.cpp"
 cd "$RUN"; test -s filter_16.txt
-for spec in "12 16" "13 17" "14 19" "15 20"; do
-  set -- $spec; M=$1; G=$2; LEN=$((1 + 16 * G)); C=$((M - 1))
+# SPECS: budgets as "M gap" pairs separated by commas (gap = floor(3M/2) - 2); default the four budgets 12..15
+SPECS=${SPECS:-12 16,13 17,14 19,15 20}
+OLDIFS=$IFS; IFS=,
+for spec in $SPECS; do
+  IFS=$OLDIFS; set -- $spec; M=$1; G=$2; LEN=$((1 + 16 * G)); C=$((M - 1))
   ALLW=1 ./cheapest_all_fixed filter_16.txt 16 $G $LEN 3000 $M > r16_M$M.txt
   grep -q "search complete" r16_M$M.txt || { echo "M $M: search NOT complete"; tail -1 r16_M$M.txt | cut -c1-120; continue; }
   grep '^W' r16_M$M.txt | cut -d' ' -f2 > r16_M$M.words
