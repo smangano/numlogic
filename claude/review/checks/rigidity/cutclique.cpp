@@ -14,7 +14,7 @@ static bool bad(L x){ vector<L> path; unordered_set<L> on; char r=1; L y=x; for(
 int main(int c,char**a){ int code=1494; for(int q=0;q<3;q++) for(int b=0;b<2;b++){ int k=2*q+b,v=code; for(int j=0;j<k;j++) v/=6; E[q][b]=v%6; }
   int N0=atoi(a[1]),N1=atoi(a[2]); bool two=c>3&&string(a[3])=="2n1";
   for(int N=N0;N<=N1;N++){ unordered_set<L> R; int mw=0; for(L s=0;s<(1ull<<N);s++){ L x=s; while(R.insert(x).second){ mw=max(mw,W(x)); x=F(x); } }
-    C=two?2*N+1:mw; memo.clear(); printf("N %2d ceiling %d: largest conflict clique by cut n = 1..%d:",N,C,min(N+4,13)); 
+    C=two?2*N+1:mw; memo.clear(); printf("N %2d ceiling %d: largest conflict clique by cut n = 1..%d:",N,C,min(N+4,13));
     for(int n=1;n<=min(N+4,13);n++){ size_t V=1ull<<n, Wd=(V+63)/64; vector<vector<L>> adj(V,vector<L>(Wd,0)); unordered_map<L,vector<L>> byH; for(L y:R) byH[y>>n].push_back(y&(V-1));
       for(auto&[H,As]:byH){ vector<L> Am(Wd,0),Bm(Wd,0); vector<L> Bs; for(L l:As) Am[l>>6]|=1ull<<(l&63); for(L l=0;l<V;l++) if(bad(l+(H<<n))){ Bs.push_back(l); Bm[l>>6]|=1ull<<(l&63); }
         if(Bs.empty()) continue; for(L x:As) for(size_t w=0;w<Wd;w++) adj[x][w]|=Bm[w]; for(L x:Bs) for(size_t w=0;w<Wd;w++) adj[x][w]|=Am[w]; }
