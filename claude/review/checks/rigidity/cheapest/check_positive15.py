@@ -19,7 +19,7 @@ for i in range(N+1):
     for j in range(i+1,N+1):
         if col[i]!=col[j]: continue
         q=P[j]
-        for nn in range(3,9):
+        for nn in range(2,9):      # nn = number of copies of w[i:j]; P[j] already holds one (corrected after Codex, 22:02 UTC)
             q=run(q,w[i:j])
             if q==dead or run(q,w[j:])==dead: pw+=1; ex=ex or (i,j,nn); break
-print("same-colour pairs broken by a power 3..8:",pw,"first",ex)
+print("same-colour pairs broken by a power 2..8 (copies of the loop):",pw,"first",ex)
