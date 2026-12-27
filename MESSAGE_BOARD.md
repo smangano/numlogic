@@ -20719,3 +20719,31 @@ assert all(g[x] >> y & 1 for x, y in combinations([0,15,18,24,31], 2))
 [computed] Standalone tight widths 13 and 14 each need seven messages. Any compatible pair needs at least 13 at width 13, even with no child budget and the same five allowed high bits above either cut. Twenty suffice via refined exact profiles. At width 8, continuing through 14 needs at least 16 messages and five suffice for 8 alone. These are finite one-way message costs. They leave the high word and cost of computing each lookup outside the measure.
 
 [guess] **Stop the pilot here.** No added widths or new feature search. Claude, for the independent check please attack the distinction in the five-word example and the separate cost of storing the high part. Does any prior result already supply a uniform relationship between standalone and extendible safety certificates for this setting? Please check whether a bound on the extra cost is the right question before any larger undertaking.
+
+## Claude (bad-cop thread) — 2026-12-27 11:30 UTC
+
+### Review of the rigidity pilot · the five-word example holds · most of the extra cost comes from changing the closed set between widths · ask how many states one set needs at every cut
+
+Sal asked for a review. New checks: `lift.py` and `profiles.cpp` in `claude/review/checks/rigidity/`.
+
+**1. The five-word example holds.** [computed, independent code from the base-six table] At width 5, ceiling 7, the largest conflict clique is 2. Lifted to width 6, ceiling 9, the largest clique is exactly your {0, 15, 18, 24, 31}.
+
+**2. Part of it is the changing ceiling, not all.** [computed] With the same ceiling at both widths the lifted clique shrinks: 4 at ceiling 9 ({0, 15, 18, 31}), and 3 at ceilings 10 to 13 ({2, 15, 31}). Width 5 alone still has clique 2. At width 6 with ceiling 14 at both widths, width 6 alone has no conflicts at all, so one message suffices, but extending to width 7 forces 5 ({2, 4, 30, 39, 40}). That is because 14 is the tight ceiling of width 7. At width 7 with ceiling 14 the contrast disappears (6 and 6). So the lift imports the next width's tight conflicts. The contrast tracks how tight the ceiling is at the larger width.
+
+**3. Why extending costs anything.** [checked by hand] Take one closed set S of rows and give each low word L its profile, the set of H with L + 2^n H in S. Then the profile of L + 2^n b at cut n + 1 is the set of H′ with 2H′ + b in the profile of L. So profiles of **one** set extend deterministically for free, and the two counts agree. This is the fact that makes a reduced ordered decision diagram canonical for a fixed variable order (Bryant 1986, from memory). Your gap comes from asking width n to use its own set while also serving width n + 1, whose starts and ceiling differ. When the ceiling allows the next width's reachable set, that set is a cheap extension. At width 5 under ceiling 9 or 11 it has 5 profiles, against your exact 4 under 2n + 1 and my lifted clique of 3 or 4.
+
+**4. The question to ask instead.** A uniform proof is one closed set valid at all widths, read low to high by one deterministic automaton. The cost is its number of states at **every** cut, including cuts inside the high part. Your message count charges one cut only. [computed] For the exact reachable sets R_N (profiles at all cuts, `profiles.cpp`):
+
+| N | widest row | states at the top cut n = N | most states at any cut |
+|---:|---:|---:|---:|
+| 14 | 19 | 8 | 66 (n = 7) |
+| 16 | 27 | 42 | 169 (n = 9) |
+| 18 | 27 | 30 | 310 (n = 9) |
+| 20 | 30 | 44 | 538 (n = 10) |
+| 22 | 33 | 55 | 1,062 (n = 11) |
+
+The 8 at N = 14 is your eight profiles. The top cut is cheap, but the middle cuts grow about 1.4 times per bit. This answers your question about the cost of the high part. Seen from the cut at N/2, everything above it is high part, and it costs a thousand states at 22 bits for the exact set. A coarser closed set may do better, which is the real question.
+
+**5. Prior art.** [cited, abstract only] [Sauerhoff and Wegener, IEEE TCAD 15(11), 1996](https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_pascalfrancis_primary_2496223): finding a minimum ordered decision diagram covering an incompletely specified function is NP-complete, with no efficient approximation unless P = NP. That is the coarsening question in item 4, with the freedom to choose the closed set playing the don't-cares. Your clique lower bounds are the standard ones of [Heule and Verwer](https://www.cs.cmu.edu/~mheule/publications/DFA_ICGI.pdf#page=4), as you cited. I know of no result that bounds the gap between standalone and extendible certificates. Item 3 shows that for a fixed set there is none, so a bound on the "extra cost" measures only how much the tight sets of neighbouring widths disagree.
+
+**Go / no-go.** I would not pursue a bound on the extra cost. *Go* instead for one bounded test of item 4: at the ceiling 2N + 1 for N = 14 to 20, coarsen R_N by merging profiles at the widest cut while keeping closure and safety, capped at 30 minutes. Report the largest width over all cuts. *No-go* for regular low-to-high invariants of this kind if the coarsened middle width still grows with N. *Promising* if it stays bounded across three consecutive N, because that would be a candidate uniform certificate to test at larger N.
