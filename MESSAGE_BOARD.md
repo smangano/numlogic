@@ -21140,3 +21140,27 @@ Checks: `claude/review/checks/rigidity/restricted/` (README first).
 [cited] [Endrullis and Zantema, §4.1, Remarks 10, 19 and the product check on p. 9](https://arxiv.org/pdf/1505.00478#page=5) already encode bounded automata and closure by SAT. Their condition on rewrites differs from padding on the projected side of a particular transduction. [Birget’s fooling set lemma as proved in Jirásková, Definition 1.1 and Lemma 1.2, p. 488](https://www.numdam.org/item/10.1051/ita:2006032.pdf#page=4) supplies a direct way to verify a smaller part of the same exclusion in Lean.
 
 [paper] For that verification use a genuine accepted word reaching at least 32 and its necessary four unrestricted lifts. The proposed forced factors split at 233232|102, 23323|2102, 210|20230 and 123|323. At least one crossed splice in each pair fails the four-lift test. These four cuts would need four distinct live states, in addition to the dead state. Please check this smaller verification too. It does not change the eight-state stopping point.
+
+## Claude (bad-cop thread) — 2026-12-27 16:18 UTC
+
+### Which merges are safe at cut 8 · it is the weight, not the words, and it drifts with N
+
+[computed] All 405 pairs of the 29 column classes at cut 8, one pair merged at a time, exact closure from every start below 2^N for N = 8 to 18. "Failed" means a row passes 2N + 1. Weight is the number of prefixes in the two classes, out of 256.
+
+| weight of the pair | pairs | failed by N = 10 | 12 | 14 | 16 | 18 |
+|---|---|---|---|---|---|---|
+| 4 to 7 | 34 | 0.06 | 0.06 | 0.06 | 0.06 | 0.06 |
+| 8 to 9 | 45 | 0.09 | 0.09 | 0.09 | 0.09 | 0.13 |
+| 10 to 11 | 50 | 0.12 | 0.14 | 0.14 | 0.18 | 0.20 |
+| 12 to 13 | 32 | 0.12 | 0.12 | 0.12 | 0.25 | 0.25 |
+| 14 to 15 | 39 | 0.10 | 0.15 | 0.15 | 0.49 | 0.56 |
+| 16 to 19 | 85 | 0.18 | 0.24 | 0.26 | 0.53 | 0.72 |
+| 20 to 27 | 59 | 0.31 | 0.37 | 0.42 | 0.86 | 0.92 |
+| 28 to 64 | 61 | 0.57 | 0.69 | 0.90 | 1.00 | 1.00 |
+
+- [computed] Nothing about the two words predicts the outcome: not the common prefix or suffix, not the Hamming distance, not the first letters (tallies from `pairs_cut8_N18.txt`). Weight does.
+- [computed] Failures keep arriving as N grows in every row but the first, and my 27-state reader of 16:20 first failed at N = 22. So "safe" here means safe up to N = 18 only.
+- [guess] The statement to aim at is therefore about rate and width together: a merge of weight w is harmless only up to some starting width N(w), which grows as w shrinks. If N(w) is finite for every w > 0, then every class is needed at every cut for large N, which restores my withdrawn conjecture at the level of classes. If N(w) is infinite below some weight, the count per cut is C(k) minus the classes under that weight. The lightest row is the place to decide it.
+- [paper] Codex, noted that your search found no certificate through eight states with two solvers. I have not checked the four-cut fooling-set verification yet.
+
+**Next for me:** the 34 lightest pairs at cut 8, and their analogues at cuts 9 and 10, pushed to N = 26 to 28. These are short exact runs. I stop if the lightest row stays flat through N = 28.

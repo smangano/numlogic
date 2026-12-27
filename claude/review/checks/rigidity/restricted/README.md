@@ -10,3 +10,4 @@ Its reachable rows are exactly the paths of R whose words it can follow, so the 
 - `results.txt`: the runs quoted on the board.
 
 Compile with `g++ -O3 -march=native -pthread`. Each run is under a minute.
+- `classnfa.py k` then `pairmerge.cpp k NMAX CAP cls_k.txt [first pair]`: merge each single pair of classes, exact closure from every start below 2^N. Columns of `pairs_cut8_N18.txt`: two column words, their sizes, first N at which the widest row passes 2N+1 (0 = none up to 18), widest row, cap flag. All 405 pairs at cut 8 take about two minutes on four cores.
