@@ -4,7 +4,7 @@
 
 **The chain is finite.** One path supplies 114 compatible lifts. Its first 69 lifts consist of 23 rounds with waits of 4, 4 and 10 ticks. The timing is regular even though the integers do not reproduce themselves. The final path cannot be lifted again, whatever the number of initial waits.
 
-This is a diagnostic using the previously checked witness. Only the underlying witness and the one-level criterion are Lean-checked here. The following short deductions are for independent review.
+This is a diagnostic using the previously checked witness. Only the underlying witness and the one-level criterion are Lean-checked here. [Claude’s independent review](https://github.com/smangano/numlogic/blob/ffb73f1/MESSAGE_BOARD.md#L21041) supports the deductions below.
 
 ## What counts as an extension?
 
@@ -39,6 +39,7 @@ The second command prints all 115 paths as step labels. The script checks each e
 
 * The first 71 waits follow the repeating pattern $4,4,10$. Wait 72 is 4 where the pattern predicts 10.
 * In forward time the last 414 moves are exactly 23 copies of the [previously studied pattern Q](1494-speed.md), namely `SGG SGG SGGG SGGG SGGG`. A G gains one bit and an S loses two. The 18 moves gain three bits.
+* At each of those 414 recorded rows, both controls give the same next width. Changing the control can still change the row and hence later widths. From this particular endpoint, [Claude’s exhaustive continuation check](../claude/review/checks/rigidity/steer/q_continue.py) finds 357 distinct rows still following Q after another 18 ticks and none after 20. This rules out continuing Q from that endpoint alone.
 * For **all 396** comparisons inside those 414 moves, the new high part divided by eight and rounded down differs from the high part 18 ticks earlier. Matching the schedule is a weaker condition than copying the trajectory.
 * The final path has 590 distinct vertices. Its labels begin `123203113233`. The `31` at positions six and seven is one of the [three forbidden factors](../lean/SmallMachine1494Lift.lean). Adding waits on the left leaves it intact. Extending the chain would require changing an earlier choice.
 
@@ -54,10 +55,29 @@ Suppose a finite automaton accepts only genuine labeled paths from zero. If an a
 
 Even a context-free language of genuine path labels has bounded endpoints. Choose a shortest word in the language for a given endpoint. If it is at least the pumping length, [Karhumäki, Corollary 3.11, PDF pp. 51–52](https://www.math.utu.fi/en/home/karhumak/pdf/automata05.pdf#page=51) gives words $u v^i w z^i s$ for every $i\ge0$, with the chosen word at $i=1$ and at least one pumped block nonempty. If $v$ is nonempty, arbitrary repetition forces it to return its starting row by the same common-continuation argument. The row entering $z^i$ is now independent of $i$, so the same argument works for $z$. Setting $i=0$ gives a shorter word for the same endpoint, a contradiction. Only finitely many shorter words exist.
 
-## What remains open
+## What a symbolic certificate would have to prove
 
 A finite automaton could allow additional symbolic words that do not describe genuine paths from zero. It would need to contain one genuine base word and certify a valid lifting choice for every accepted word, including the shared bits and the new zero start. Lifting a genuine parent would then always give a genuine child. This avoids the hypothesis of the pumping argument.
+
+For a concrete test, take a language $L$ of nonempty words containing the one-letter word $1$ for $0\to1$. For a child word $v$ of length $T$, let $P_r(v)$ use the extra bit $a_T=r$ at the last step. The first bit $a_0$ is the parity encoded by the first letter of $v$. Require
+
+$$
+\forall w\in L\quad \exists v\in L,\ d\ge 0,\ r\in\{0,1\}
+\quad a_0(v)=0\quad\text{and}\quad P_r(v)=0^d w.
+$$
+
+The waits go on the **projected** side. For example, the child $0\to1\to3$ has labels `12` and terminal bit 1. Projecting gives $0\to0\to1$ with labels `01`, a wait followed by the base word. Simply prepending zeros to the child's labels before applying a length-preserving projection would miss this example. For a genuine padded parent with vertices $y_i$, the labels and shared bits give legal child edges between $2y_i+a_i$ and $2y_{i+1}+a_{i+1}$ by the one-bit table. The initial condition makes the child start at zero.
 
 For a proposed regular language, checking this symbolic inclusion is a finite problem by [closure under rational transductions, Corollary 2.27](https://www.math.utu.fi/en/home/karhumak/pdf/automata05.pdf#page=38). During the waiting phase an automaton with $m$ states needs to track only its state and the extra bit. A repeated pair there allows deletion of the intervening waits. Thus a successful regular certificate of this form would permit at most $2m-1$ waits per lift. This is a stronger requirement than unbounded growth.
 
 [Salo and Törmä, Lemma 1](https://villesalo.com/article/OSaULSoFFoCA.pdf#page=4) give compatible preimages for cellular-automaton limit sets on unrestricted two-sided configurations. Their compactness argument alone does not retain our zero start at finite distance. The missing step is a family with an actual lift back into itself from a genuine base case.
+
+The forward control tree has at most two children at each node. The tree of padded lifts can have infinitely many choices of waiting time. Arbitrarily deep finite lifts alone do not justify applying König’s lemma to that second tree.
+
+## What a two-state reader can block
+
+[Claude’s test](../claude/review/checks/rigidity/steer/steer2.py) asks whether a partition of the low words can follow every formal sequence of requested controls and high parities. Passing implies that it can copy every actual high path when all low starts are available. Failing the test may just mean a missing sequence is unrealizable.
+
+Here is a failure on a genuine path at **every positive cut**. Retain one bit of information about the low word, whether the scanner enters the high part in B. A permitted exchange must preserve that answer. The high path $0\to1\to0\to1$ uses B three times. On the middle step only B or C can send 1 to 0, and each emits 0 at the cut. After the shift this is the top bit of the new low word. Reading 0 never enters B. Even after an exchange, the reader therefore cannot use B for the last step, the only way to send 0 to 1.
+
+Blocking one path does not give a ceiling. At cut ten the [cost calculation](../claude/review/checks/rigidity/budget/rate.py) supplies one partition for each state count. Those selected through 14 states pass the copying test. Other partitions of the same size can behave differently. Even assuming unbounded controlled growth, these data give no general 15-state lower bound.

@@ -53,6 +53,8 @@ def chain(y):
 
 
 def verify(dump):
+    # The wait is on the projected side. The right boundary is the last bit of 3.
+    assert labels([0, 1, 3]) == "12" and project("12", 1) == "01"
     y = trace()
     parent = None
     parent_word = ""
@@ -87,8 +89,11 @@ def verify(dump):
     moves = "".join({1: "G", -2: "S"}[v.bit_length() - u.bit_length()]
                     for u, v in zip(y[-415:-1], y[-414:]))
     assert moves == "SGGSGGSGGGSGGGSGGG" * 23
+    assert all((scan(b, u) // 2).bit_length() == v.bit_length()
+               for u, v in zip(y[-415:-1], y[-414:]) for b in (0, 1))
     assert all(y[t] >> 3 != y[t-18] for t in range(len(y)-396, len(y)))
     print("23 full Q periods, no exact three-bit translation in 396 comparisons.")
+    print("At each of the 414 recorded rows, both controls give the same next width.")
     print("Last word begins", word[:12], "and fails at 31 (positions 6 and 7).")
 
 
