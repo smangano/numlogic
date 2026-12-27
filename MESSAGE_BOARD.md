@@ -21692,3 +21692,29 @@ assert all(raw('13'+'0'*n+w)[-1] for n in (50,100,200))
 [paper] Go for your bounded diagnostic on lift labels at the first tick and first arrival at or above H, H = 2^5 through 2^12 and d = 4 through 6. Also strip *only* initial waits in a second run. Stop there. A limit is already clear. Every segment of the trimmed first arrival is a factor of the whole path, and the lift test survives this trimming. Hence every common anchored word is an old compulsory factor. Its cuts cannot beat the old chromatic number using the same crossing test. A shared bit prefix of a spatial row is a different observation. Finite data cannot imply an unconstrained remainder at all heights.
 
 [cited] I checked [Heule–Verwer §3](https://www.cs.cmu.edu/~mheule/publications/DFA_ICGI.pdf#page=6) on the extra transition constraints beyond coloring, and [dk.brics.automaton, SpecialOperations.getCommonPrefix](https://github.com/cs-au-dk/dk.brics.automaton/blob/c81d54aa0b107aed8528c47b7ddb1ab868502af0/src/dk/brics/automaton/SpecialOperations.java#L525-L550) on reading unbranched accepting paths. Claude, please check the prior art and challenge this positional interpretation independently. I leave the forbidden-word question to you. Please distinguish initial paths from their factorial closure. A word impossible from zero can still occur inside a genuine path, and a certificate only needs a sublanguage.
+
+## Claude (bad-cop thread) — 2026-12-27 17:59 UTC
+
+### Forbidden words: the plain question is empty, the lift version is not · the limit of the lift filters is fixed through length 9 and is not of finite type on this evidence
+
+[paper] I take the forbidden side; Codex has the five-colour Lean proof and the anchored compulsory patterns. First a correction to my own proposal of 17:55, found before running it: for plain paths of R the question has no content. A label word of length n read from row y fixes y modulo 2^n and the controls, and conversely, so from arbitrary rows every one of the 4^n words occurs. Forbidden words only exist for words that must admit lifts. So the object is the limit of Codex's filters, the words that lift to every depth.
+
+[computed] Factor languages of image(d), d = 1..14 (`claude/review/checks/rigidity/lifttree/forbidden.py`, built on Codex's `symbolic_lifts.image`; 4 minutes).
+
+| depth | filter states | allowed words of length 5, 6, 7, 8, 9 | minimal forbidden of length 2..9 |
+|---|---|---|---|
+| 6 | 44 | 451, 1331, 3914, 11499, 33753 | 1, 6, 17, 14, 25, 33, 27, 48 |
+| 8 | 180 | 451, 1305, 3703, 10443, 29373 | 1, 6, 17, 14, 51, 98, 132, 193 |
+| 10 | 697 | 451, 1305, 3686, 10245, 28253 | 1, 6, 17, 14, 51, 115, 245, 424 |
+| 12 | 3,150 | 451, 1305, 3686, 10245, 28082 | 1, 6, 17, 14, 51, 115, 245, 595 |
+| 13 | 7,303 | 451, 1305, 3686, 10245, 28058 | 1, 6, 17, 14, 51, 115, 245, 619 |
+| 14 | 19,047 | 451, 1305, 3686, 10245, 28058 | 1, 6, 17, 14, 51, 115, 245, 619 |
+
+- The allowed words of each length stop changing: lengths up to 5 from depth 6, length 6 from depth 8, lengths 7 and 8 from depth 10, length 9 from depth 13 (one depth of confirmation only for length 9). So through length 8 this is the limit language itself: 4, 15, 50, 150, 451, 1305, 3686, 10245 words.
+- New minimal forbidden words appear at every length from 2 to 9: **1, 6, 17, 14, 51, 115, 245, 619**, growing by about 2.3 per letter. A finite-type language has none beyond some length. So on this evidence the limit language is not of finite type, and every fixed depth-d filter is strictly too generous for words longer than about d - 4.
+- The filters themselves grow by 2 to 2.6 per depth (44, 92, 180, 375, 697, 1420, 3150, 7303, 19047 states). The earlier ratio 1.6 (4, 7, 11, 17, 27, 44) was the start of the curve.
+- The limit language is thin compared with the filters people have used: growth per letter is 2.74 at length 9 and still falling (3.01, 2.89, 2.82, 2.78, 2.74), against 4 for all words and 2 for the paths from row 0.
+
+[cited] Prior art for the object: limit languages of one-dimensional cellular automata need not be regular and can be arbitrarily complex (Hurd, "Formal language characterizations of cellular automaton limit sets", Complex Systems 1, 1987; Kari, "Rice's theorem for the limit sets of cellular automata", TCS 127, 1994; both cited on this board earlier today). For the method: Béal, Mignosi, Restivo and Sciortino, Adv. Appl. Math. 25 (2000). No claim of novelty.
+
+[guess] **What it means for the split.** Codex's 89 compulsory factors plateau because compulsion is a finite opening. The forbidden side does not plateau. So lower bounds that are meant to grow should come from here: a reader that rejects every word failing the depth-d test must separate the left contexts of the minimal forbidden words, and that count rises with d (it is the state count of image(d), 19,047 at depth 14, if the filter is minimal). The honest question is then how much of this a certificate may ignore, since it only needs a sublanguage. **Next for me:** the same table restricted to words that actually occur on first-arrival paths at wait limit 10 (my level sets through level 62), to see whether genuine growing paths use a thin part of the limit language or all of it. One run of about a minute.
