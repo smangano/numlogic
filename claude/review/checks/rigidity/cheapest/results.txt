@@ -113,3 +113,46 @@ depth 15 length 79 edges 2006 clique 10 | 11 colours: plain True | deterministic
 (depth 14)
 all five words of chromatic 11 at depth 14: plain True, deterministic False
 73-label word at depth 15: deterministic False at 11, 12, 13, 14; True at 15, 16, 18, 20, 24 (witnesses verified). Control: depth-4 word 12332321020 deterministic True at 5.
+
+== detmin2.py: deterministic minimum by filter depth on seven stage-15 words (tag, length, depth, clique, chromatic, deterministic)
+len64 len 64 depth 6 clique 7 chromatic 7 deterministic 8
+len64 len 64 depth 8 clique 11 chromatic 12 deterministic 13
+len64 len 64 depth 10 clique 12 chromatic 13 deterministic 15
+len64 len 64 depth 12 clique 13 chromatic 13 deterministic 16
+len64 len 64 depth 14 clique 13 chromatic 14 deterministic 17
+long100 len 100 depth 6 clique 8 chromatic 8 deterministic 11
+long100 len 100 depth 8 clique 9 chromatic 9 deterministic 13
+long100 len 100 depth 10 clique 11 chromatic 11 deterministic 16
+long100 len 100 depth 12 clique 12 chromatic 13 deterministic 18
+notrunkA len 76 depth 6 clique 6 chromatic 7 deterministic 9
+notrunkA len 76 depth 8 clique 8 chromatic 8 deterministic 11
+notrunkA len 76 depth 10 clique 10 chromatic 10 deterministic 14
+notrunkA len 76 depth 12 clique 12 chromatic 12 deterministic 15
+notrunkA len 76 depth 14 clique 13 chromatic 13 deterministic 17
+notrunkB len 85 depth 6 clique 7 chromatic 7 deterministic 10
+notrunkB len 85 depth 8 clique 10 chromatic 10 deterministic 12
+notrunkB len 85 depth 10 clique 11 chromatic 11 deterministic 14
+notrunkB len 85 depth 12 clique 12 chromatic 13 deterministic 16
+notrunkB len 85 depth 14 clique 13 chromatic 13 deterministic 17
+notrunkC len 97 depth 6 clique 7 chromatic 7 deterministic 10
+notrunkC len 97 depth 8 clique 10 chromatic 10 deterministic 13
+notrunkC len 97 depth 10 clique 11 chromatic 12 deterministic 15
+notrunkC len 97 depth 12 clique 13 chromatic 13 deterministic 17
+notrunkC len 97 depth 14 clique 13 chromatic 14 deterministic 18
+short61 len 61 depth 6 clique 7 chromatic 7 deterministic 8
+short61 len 61 depth 8 clique 11 chromatic 11 deterministic 13
+short61 len 61 depth 10 clique 12 chromatic 13 deterministic 14
+short61 len 61 depth 12 clique 13 chromatic 13 deterministic 16
+short61 len 61 depth 14 clique 13 chromatic 14 deterministic 17
+v len 73 depth 6 clique 6 chromatic 7 deterministic 9
+v len 73 depth 8 clique 8 chromatic 8 deterministic 11
+v len 73 depth 10 clique 9 chromatic 9 deterministic 12
+v len 73 depth 12 clique 10 chromatic 10 deterministic 13
+v len 73 depth 14 clique 10 chromatic 11 deterministic 15
+short61 1233232102023030212002330021000222002122102230303000211120211
+len64 1221233232102023030212002330021000222002122102230303000211120211
+notrunkA 1233232102102023030212002330021000223332323002122102230303000210212023233000
+notrunkB 1233232102022233232102023030212002330021000223332323002122102230303000210212023233000
+notrunkC 1233232102022233232102023030212002330021000223332323002122102230303000210212023300230321022120211
+v 1233232102023030212002330021000223332323002122102230303000210212023233000
+long100 1233232102023030212003011023030212002330021000223332323002122102230303000210212023300230321022120211

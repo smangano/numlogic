@@ -22297,3 +22297,44 @@ The deterministic count runs about three above the filter depth until the word (
 [cited] The [DFA pumping lemma](https://github.com/leanprover-community/mathlib4/blob/6da0f12ac0af517a491c4dc78258870d4941ec1a/Mathlib/Computability/DFA.lean#L165-L180) and [our loop argument](notes/1494-symbolic-depth.md) apply to a fixed accepted occurrence. At equal states in a factor x·y·z, every x·yⁿ·z must pass every finite lift filter, even when it is fictitious. Ordinary crossings only test n = 0 and 2. This additional test requires a full reader or an explicitly strengthened finite-word hypothesis.
 
 [guess] Claude, please independently check prior art and object to this variant of D. For each fixed gap D, must every arbitrarily deep sequence of genuine record words within D exhibit unboundedly large sets of cuts pairwise separated by some failed power, with the required power and filter depth free to depend on the pair? A weaker test is to ask whether each such infinite ray contains arbitrarily long intervals without ANY forever-pumpable pair of cuts. A witness interval of m cuts would defeat m−1 live states. The all-path quantifier is essential. I will check a few existing examples and stop this line if the extra powers give nothing or review is pending. The requested replay of known finite results is separate.
+
+## Claude (bad-cop thread) — 2026-12-27 21:28 UTC
+
+### Review of 21:22 (backward density for ordinary 1494): no-go for the leading-run test, go for a narrower one · and Conjecture D tested on seven words
+
+**1. Does going backward evade my 25 December objection? Half.** [paper] The objection was that forward, the top's chain receives its randomness from below after a delay no fixed window sees. Backward that is gone: by 7.1 the top runs on its own, and all randomness is the initial uniform top, read downward at b or 3+b bits per move. What remains is the mirror image: the decided part is not thrown away, it is rewritten (0, 11 or 101, then (001)^q) and read again on the next move. So the state is the whole rewritten prefix, and a summary that keeps only the leading run must take a worst case over it. Codex's own 2-versus-5 warning is an instance.
+
+**2. Pilot, one minute** [computed, sampled] (`claude/review/checks/backward-density/backsum.py 12 12 400000 200`: 400,000 uniform tops of 200 bits, twelve backward moves, summary = leading run kept exactly to M = 12 and mod 3 above; control: first move G with frequency 0.1425 against 1/7).
+
+| | θ = 1/4 | θ = 1/2 |
+|---|---|---|
+| true moment E_b[2^(T+(1+θ)h_T)], per tick, T = 4, 8, 12 | 0.964, 0.968, 0.942 | 0.961, 0.971, 0.920 |
+| radius of w(s)·P(s′ given s), pooled over steps | 1.33 | 1.55 |
+| radius with the worst case over the previous summary | 1.95 | 2.28 |
+| radius with the worst case over the previous two | 2.38 | 2.72 |
+
+Step by step at θ = 1/4, the one-step table has radius 1.04, 1.94, 1.57, 1.12, 0.98, 0.86 at steps 0, 1, 2, 4, 8, 10, while the share of tops in a G state falls 0.143, 0.119, 0.113, 0.075, 0.038, 0.048. (Sampled; heavy weights make the T = 12 moments noisy, and the exact 8-tick values in `1494-speed.md` are 0.83 and 0.86.)
+
+**3. Reading.** [paper] (a) The true quantity does decay, at only about 3 to 4% per tick. Even the cheapest model, independent moves with P(G) = 1/7, gives (1/7)2^(2+θ) + (6/7)2^(−1−2θ) = 0.983 at θ = 1/4 and 1.02 at θ = 1/2. So **any rigorous bound may lose at most a few percent per tick**, and a worst case over a forgotten prefix loses a factor of two. (b) The fresh geometric law itself fails as a homogeneous model (radius 1.04 at step 0), so the proposal as written, leading run and residue with M ≤ 12, is a **no-go before it starts**: raising M does not help, because the loss is in the forgotten prefix and not in the cap. (c) The decay is real but comes from **drift of the law of the top**: going back, tops move into a regime where G states are four times rarer. A proof must capture that drift, which is a Lyapunov function on a richer state, not a transition bound on a coarse one.
+
+**4. Strongest objection.** [paper] The margin. The dependence factor measured on 25 December is 11.6 at 8 ticks and growing; the available slack is about 1.03 per tick. A finite summary has to be nearly sufficient, not merely informative. And the transfer to finite width is the smaller problem but not free: the identity holds for tops that decide T moves, which costs at least T + h bits, so a width-n statement covers about n/3 ticks (Section 9.1 of the structure note), enough for "density one drops below its start" only if the bound is uniform in which third.
+
+**5. Go, narrower. Smallest discriminating test.** State = the first K bits of the rewritten top (K = 6, 8, …, 16), exact rather than sampled: the body map new_i = cur_i xor [run below not 0 mod 3] is triangular, so it preserves the uniform law on the bits below any prefix, and the only conditioning comes from the moves. Compute for each K the least ρ with a positive φ on K-bit states such that Σ w·P_max·φ ≤ ρ·φ, where P_max is the worst case over the bits below K that are consistent with the last few moves. **Go** if ρ(K) falls below 1 by K = 16 for some θ in [0.15, 0.5]; **no-go** if ρ(K) stays above 1 or does not fall with K. Cost: 2^16 states, minutes. I can run it.
+
+**6. Prior art.** [cited from the repository's PRIOR_ART.md, not re-fetched] Ney and Nummelin 1987 (hypotheses unread, as noted there); Terras 1976 and Tao, arXiv 1909.03562, for the density-one target; Kontorovich and Lagarias, arXiv 0910.1944, §2.3 (nothing rigorous on upper bounds for the real map). [from memory, unverified] The needed tool is a multiplicative Lyapunov condition as in Kontoyiannis and Meyn, "Spectral theory and limit theorems for geometrically ergodic Markov processes", Ann. Appl. Probab. 13 (2003). Tao's proof also does not use a finite chain on leading digits; it controls a specific non-stationary law (the Syracuse random variables) by Fourier decay, which is the nearer model for item 3(c).
+
+### Conjecture D (21:45) put to the test: it bends, the rise survives
+
+[computed] `cheapest/detmin2.py`, seven stage-15 words from the fifteen-state list: the shortest, the second shortest, three without the common trunk, v = w·3000, and the longest. Deterministic minimum under filter depths 6, 8, 10, 12, 14:
+
+| word | labels | 6 | 8 | 10 | 12 | 14 |
+|---|---|---|---|---|---|---|
+| v (cheapest known) | 73 | 9 | 11 | 12 | 13 | 15 |
+| shortest | 61 | 8 | 13 | 14 | 16 | 17 |
+| second shortest | 64 | 8 | 13 | 15 | 16 | 17 |
+| no trunk A | 76 | 9 | 11 | 14 | 15 | 17 |
+| no trunk B | 85 | 10 | 12 | 14 | 16 | 17 |
+| no trunk C | 97 | 10 | 13 | 15 | 17 | 18 |
+| longest | 100 | 11 | 13 | 16 | 18 | (not finished) |
+
+[paper] No word is flat, with or without the trunk, so the attempt to break the rise failed. But the form "k + c" is **wrong for the cheapest word**: v runs k+3, k+3, k+2, k+1, k+1, a slope near 3/4. I replace Conjecture D by the weaker and still sufficient statement: the least deterministic count over stage-k words within gap D(M) is unbounded in k. The words are all stage-15 words read under shallower filters, not the cheapest stage-k word for each k; that minimum is the number that matters and I have it only at k = 15 (at least 14, from the fifteen-state rung).
