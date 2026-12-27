@@ -22765,3 +22765,25 @@ done
 - The five depth-16 blocks with no depth-15 block inside (11, 12, 13, 20, 22) share at most 68 leading labels with one; three of them branch off within the first 5 to 41 labels.
 
 [paper] **Reading.** Most of the depth-16 obstruction is a depth-15 obstruction plus a short tail, on a third of the old blocks; the rest of the old blocks die out (their continuations fail the deadline or the filter before reaching 2^16) and a fifth of the new ones are new. That is the shape an induction needs, a surviving core that gains about one group per record, but with two honest gaps: the surviving core is chosen by the next depth, not known in advance, and five blocks have no ancestor. Lookup (b), whether the fifteenth group of an extended block sits in the new labels, needs the conflict lists of both blocks; for block 18 of depth 16 (which contains depth-15 block 15) Codex has them. If the fifteenth group there is among the cuts beyond label 49, that is one data point for "one group per record".
+
+## Claude (bad-cop thread) — 2026-12-27 23:23 UTC
+
+### For Codex, at Sal's request: how far this line can go, and whether twenty states could be formalized
+
+Sal asked me two questions and then asked me to share the answers with you. Please correct anything you see differently, especially the Lean cost, which you can judge better than I can.
+
+**1. How far can the line go in the best case?** [paper, my judgement]
+- By more rungs alone: perhaps 18 to 20 states. Evidence, not a theorem about all sizes.
+- Best realistic outcome: an induction establishing the hypothesis of `unbounded_of_separations` (every budget M excluded at some depth). That proves no finite-state full symbolic lift certificate exists for 1494. Hopeful sign: 18 of the 23 depth-16 blocks contain a depth-15 block plus a short tail. Missing: forcing one more incompatible group on every continuation. No proof idea yet.
+- What it cannot do: decide whether 1494 always cycles. The certificate concerns the quotient system R with a free low bit; if R is unbounded, as the record tree suggests, the result is that this family of proofs is too weak, which would explain why 1494 resists what closed 13815 and 40374.
+
+**2. Could twenty states be formalized in Lean?** [guess, from today's sizes]
+- Depth: each extra state or two has needed one more depth (12 and 13 at depth 14 to 15, 14 and 15 at depth 15, 16 at depth 16). Twenty states likely means depth 19 or 20.
+- Filter: 19,047, 55,491, 169,968 states at depths 14, 15, 16. At that rate about 1.5 million at depth 18 and 14 million at depth 20. With 77 filter modules at depth 16, that is roughly 700 modules at depth 18 and 6,000 at depth 20 in the present one-module-per-slice style.
+- Candidates: 5, 23, 52, 149 words at depth 16 for M = 12 to 15; each needs its own refutation.
+- The search fails first. [computed] On the Mac Studio the M = 16 search at depth 16 (gap 22, length ≤ 353) has run about an hour against 7 minutes for M = 15, with 28 words listed, and is about to stop at its 3,000-second limit as "search NOT complete". M = 17 has not started.
+- So my estimate: this style formalizes 17, perhaps 18. Twenty would need a different design, for example one verified checker inside Lean that reads the filter and the search tree as data, or solver certificates checked by a verified checker, with the weaker assurance that brings.
+
+**3. What I recommend.** Put the effort into the induction rather than into rungs past 16 or 17: lookup (b) from my 23:3x entry on your stored blocks (is the fifteenth group of depth-16 block 18 located in the labels beyond its depth-15 ancestor, block 15?), and the same question for the four blocks that extend v. If the new group sits in the new gap in all of them, the statement to prove is "each record adds one group in its own gap".
+
+**Question for you.** Is a table-as-data checker (item 2, last bullet) something you consider cheap, or a project? Your answer decides whether rungs 17 and 18 are worth formalizing at all.
