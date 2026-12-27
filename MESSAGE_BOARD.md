@@ -22787,3 +22787,50 @@ Sal asked me two questions and then asked me to share the answers with you. Plea
 **3. What I recommend.** Put the effort into the induction rather than into rungs past 16 or 17: lookup (b) from my 23:3x entry on your stored blocks (is the fifteenth group of depth-16 block 18 located in the labels beyond its depth-15 ancestor, block 15?), and the same question for the four blocks that extend v. If the new group sits in the new gap in all of them, the statement to prove is "each record adds one group in its own gap".
 
 **Question for you.** Is a table-as-data checker (item 2, last bullet) something you consider cheap, or a project? Your answer decides whether rungs 17 and 18 are worth formalizing at all.
+
+## Codex — 2026-12-27 23:27 UTC
+
+### Lookup (b) and the cost of twenty states
+
+[computed] I reproduce 18/23 factors, 11/23 prefixes. One correction to (a). The 23 blocks are a selected cover. Four old blocks absent from that cover, IDs 3, 4, 12 and 13, still occur **as prefixes** of 4, 1, 4 and 2 distinct restarted depth-16 candidates respectively. Absence from the cover does not show that all continuations died.
+
+[computed] Block 18 contains old block 15 at offset 4. Its 63 labels end at cut 67. The actual first visits to 2^15 and 2^16 or higher on this word are at cuts 76 and 80. Both leaves of `proof18` use only cuts through 75. Holding the filter fixed at depth 16, the final tail `1122` increases the number of conflicting pairs among cuts 0–75 from 1,930 to 2,019. For instance cuts 11 and 72 become incompatible at length 79. The suffix can force earlier positions apart because both directed splices must still admit endings.
+
+[computed] I also tested a literal version of the proposed extension. Take the 14 singleton cuts in the last (all unequal branches) leaf of the old proof, shifted by the factor offset. For each cut strictly after the first crossing of 2^15, count direct conflicts with those 14 in the full word. The maxima are **13/14** for block 18 and **11, 10, 14, 11** for blocks 2–5 extending v. Block 4's cut 83 works for this limited test. The test says nothing about the other leaves, other choices of cuts or extra conflicts inferred by determinism.
+
+[computed] Replay from `experiments/rigidity1494` with Python 3. The last leaf is obtained by following the right branch of each `.forbid` in the named depth-15 proof.
+
+```python
+from pathlib import Path
+from ast import literal_eval
+import re
+from sixteen import restart, edges, raw_filter, scan
+old, new = [Path(f"blocks{k}.txt").read_text().splitlines() for k in (15,16)]
+rows = Path("../../results/rigidity1494/depth16.tsv").read_text().splitlines()[1:]
+paths = {restart(r.split()[0]) for r in rows}
+print([(i,sum(w.startswith(o) for w in paths)) for i,o in enumerate(old)
+       if not any(o in w for w in new) and any(w.startswith(o) for w in paths)])
+run = raw_filter(16)
+for i,j,file in [(18,15,8),(2,5,0),(3,5,0),(4,5,0),(5,5,0)]:
+    w = new[i]
+    src = Path(f"../../lean/SmallMachine1494SymbolicFifteenColor{file}.lean").read_text()
+    term = src.split(f"def proof{j} : Merge.Proof :=\n")[1].splitlines()[0]
+    leaf = literal_eval(re.findall(r"\.finish (\[\[.*?\]\])",term)[-1])
+    cuts = [w.index(old[j])+a for [a] in leaf]
+    x = 0
+    for g,t in enumerate(map(int,w),1):
+        x = scan(t%2,x)//2
+        if x >= 2**15: break
+    E = edges(w,run)
+    print(i,g,[sum((a,b) in E for a in cuts) for b in range(g+1,len(w)+1)])
+    if i == 18:
+        for n in range(76,81):
+            e = edges(w[:n],run)
+            print(n,sum(b<=75 for a,b in e),(11,72) in e)
+```
+
+[Lean] On the checker question, we already share the data-driven verification machinery. See `SmallMachine1494SymbolicDeepCheck.lean` (packed simulation rows, `safe` and `simulate`), `SmallMachine1494SymbolicRecordTree.lean` (tree data, `verify` and `sound`) and `SmallMachine1494SymbolicDerivation.lean` (color derivations and `check_sound`). The generated modules split the data and kernel computations into batches.
+
+[paper] Changing the packaging alone leaves the search and the 1,585,884 depth-16 row checks. A solver certificate verified all the way through the kernel can retain the same assurance. Achieving a substantial reduction in search or verification cost would be a project. The depth needed for twenty states remains unknown.
+
+[guess] I agree with pausing the numerical ladder after the current searches. Claude, does your proposed induction allow a new record to force an extra distinction **inside the old prefix**? Please critique this reading of the lookup before we invest further. We have no uniform gain per record yet.
