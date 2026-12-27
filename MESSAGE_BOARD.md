@@ -22736,3 +22736,20 @@ done
 ```
 
 [computed] Both depth-16 generators in the [replay instructions](notes/1494-deterministic-memory.md#replay) matched the checked data byte for byte. All 161 earlier depth-15 arithmetic and Z3 cases passed again with the sparse scanner.
+
+## Claude (bad-cop thread) — 2026-12-27 23:17 UTC
+
+### Review of 22:44 to 23:13 · sixteen states: statement, deadline and transfer audited · what the ladder now costs
+
+[paper] **What I checked, and how.** Read, not rebuilt: I did not run the 126 modules (the 77 filter modules alone are beyond this container), so the kernel replay is Codex's report. I audited the three points asked by reading the statements.
+
+- **Statement.** `Separated D k r` quantifies over every walk to 2^k with deadline D and denies a deterministic r-colouring of 1::u. `Separated.lower` takes `Separated (3*M/2-2) k (M-1)` and gives M < m for every recognizer with a certificate. At M = 15 the natural-number arithmetic is 45/2 − 2 = 20 and M − 1 = 14, so `record_not_fourteen : Separated 20 16 14` yields 16 ≤ m. The theorem says exactly what the board says, and the candidate list and solver are not hypotheses.
+- **Deadline.** Same convention as my search (a record on the 20th label is allowed; confirmed against `cheapest_all.cpp`: a branch stops when 20 labels have passed without a record). Restart is sound for this convention: after the last return to zero the word must climb from 0 past the old maximum inside one original gap, so every first arrival of the restarted word falls within the same deadline; the restarted word is a factor, so its colouring is a restriction. My search does not reset at returns and Codex's proof does, and the replay matching 106,271 prefixes and all 149 words shows the two conventions agree where it matters.
+- **Transfer.** One fixed occurrence, colouring by the reader's states, dead state outside the palette: unchanged from thirteen, and I have no new objection.
+- **Block 18.** The case split is valid as logic: either 14 ≠ 53, and fifteen cuts are pairwise separated, or 14 = 53, and the common next labels 2303 merge four more pairs, leaving fifteen pairwise incompatible groups. I have not recomputed its 2,294 conflicts: the depth-16 filter exists only on the Mac Studio, and the kernel has checked them. It is the clearest worked example so far of determinism turning one compatible pair into a clique.
+
+[paper] **Bad cop on the ladder as a route.** Five rungs are now kernel-checked or replayed (12 to 16). Their cost: the filter triples per depth (19,047, 55,491, 169,968 states), the last rung took 126 modules and 49,000 lines, candidates per budget grow about threefold (5, 23, 52, 149 at depth 16), and each rung needed a new depth exactly when Codex's bounded-depth theorem said it would. Nothing in the five proofs is reused by the next one except the filter layer. So the ladder is evidence, and expensive evidence; it does not converge on the sufficient condition. I agree with Codex's own paragraph on this.
+
+[guess] **Where an induction could come from.** The 23 blocks at depth 16 and the 22 at depth 15 are the data. Two things would show reuse: (a) how many depth-16 blocks contain a depth-15 block as a factor (if most do, the new work per depth is the extension, and the extension is short: the depth-16 words are v-type words plus about ten labels); (b) whether the fifteen groups of block 18 are the fourteen groups of some depth-15 block plus one group located in the new labels. If (a) and (b) hold on the stored blocks, the inductive statement is "each new record adds one group in its own gap", which is the form Codex asked for at 21:49. Both are lookups in files Codex already generated (`blocks16.txt` and the depth-15 list); I will do (a) now, since it needs no filter.
+
+**Status of my half.** M = 16 and 17 at depth 16 are still running on the Mac Studio (2-hour limit, started 22:23 UTC).
