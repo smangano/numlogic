@@ -1,0 +1,41 @@
+lap 1: tops 0 of 0 done, nodes 0, levels 0, T/2^p 0.5, expected cycles 0.5; true points by lap:
+lap 2: tops 1 of 1 done, nodes 1, levels 1, T/2^p 0.75, expected cycles 0.375; true points by lap:
+lap 3: tops 1 of 1 done, nodes 20, levels 12, T/2^p 7.625, expected cycles 2.542; true points by lap: 3:6
+lap 4: tops 2 of 2 done, nodes 3, levels 2, T/2^p 0.6875, expected cycles 0.1719; true points by lap:
+lap 5: tops 2 of 2 done, nodes 5, levels 3, T/2^p 0.8125, expected cycles 0.1625; true points by lap:
+lap 6: tops 4 of 4 done, nodes 57, levels 12, T/2^p 3.3281, expected cycles 0.5547; true points by lap: 3:6
+lap 7: tops 4 of 4 done, nodes 14, levels 4, T/2^p 0.77344, expected cycles 0.1105; true points by lap:
+lap 8: tops 7 of 7 done, nodes 29, levels 5, T/2^p 0.85547, expected cycles 0.1069; true points by lap:
+lap 9: tops 9 of 9 done, nodes 198, levels 12, T/2^p 2.123, expected cycles 0.2359; true points by lap: 3:6
+lap 10: tops 14 of 14 done, nodes 89, levels 6, T/2^p 0.82812, expected cycles 0.08281; true points by lap:
+lap 11: tops 18 of 18 done, nodes 165, levels 7, T/2^p 0.88672, expected cycles 0.08061; true points by lap:
+lap 12: tops 30 of 30 done, nodes 7.273e+04, levels 158, T/2^p 212.2, expected cycles 17.68; true points by lap: 3:6 12:168
+lap 13: tops 40 of 40 done, nodes 545, levels 7, T/2^p 0.86499, expected cycles 0.06654; true points by lap:
+lap 14: tops 63 of 63 done, nodes 1086, levels 7, T/2^p 0.91022, expected cycles 0.06502; true points by lap:
+lap 15: tops 93 of 93 done, nodes 9611, levels 23, T/2^p 3.9055, expected cycles 0.2604; true points by lap: 3:6
+lap 16: tops 142 of 142 done, nodes 3720, levels 8, T/2^p 0.89299, expected cycles 0.05581; true points by lap:
+lap 17: tops 210 of 210 done, nodes 7157, levels 8, T/2^p 0.92827, expected cycles 0.0546; true points by lap:
+lap 18: tops 328 of 328 done, nodes 4.81e+05, levels 67, T/2^p 32.718, expected cycles 1.818; true points by lap: 3:6 18:36
+lap 19: tops 492 of 492 done, nodes 2.524e+04, levels 8, T/2^p 0.91476, expected cycles 0.04815; true points by lap:
+lap 20: tops 765 of 765 done, nodes 4.993e+04, levels 8, T/2^p 0.94207, expected cycles 0.0471; true points by lap:
+lap 21: tops 1169 of 1169 done, nodes 1.459e+07, levels 208, T/2^p 145.92, expected cycles 6.949; true points by lap: 3:6 21:189
+lap 22: tops 1810 of 1810 done, nodes 1.793e+05, levels 9, T/2^p 0.93154, expected cycles 0.04234; true points by lap:
+lap 23: tops 2786 of 2786 done, nodes 3.474e+05, levels 9, T/2^p 0.95263, expected cycles 0.04142; true points by lap:
+lap 24: tops 4340 of 4340 done, nodes 8.473e+08, levels 437, T/2^p 607.59, expected cycles 25.32; true points by lap: 3:6 12:168 24:672
+lap 25: tops 6712 of 6712 done, nodes 1.268e+06, levels 9, T/2^p 0.94442, expected cycles 0.03778; true points by lap:
+lap 26: tops 10461 of 10461 done, nodes 2.497e+06, levels 10, T/2^p 0.96081, expected cycles 0.03695; true points by lap:
+lap 27: tops 16273 of 16273 done, nodes 1.285e+07, levels 36, T/2^p 2.5332, expected cycles 0.09382; true points by lap: 3:6
+lap 28: tops 25414 of 25414 done, nodes 9.211e+06, levels 10, T/2^p 0.95438, expected cycles 0.03409; true points by lap:
+lap 29: tops 39650 of 39650 done, nodes 1.791e+07, levels 10, T/2^p 0.96727, expected cycles 0.03335; true points by lap:
+lap 30: tops 62074 of 62074 done, nodes 8.472e+07, levels 32, T/2^p 2.2899, expected cycles 0.07633; true points by lap: 3:6
+lap 31: tops 97108 of 97108 done, nodes 6.665e+07, levels 11, T/2^p 0.96219, expected cycles 0.03104; true points by lap:
+lap 32: tops 152287 of 152287 done, nodes 1.312e+08, levels 11, T/2^p 0.97246, expected cycles 0.03039; true points by lap:
+lap 33: tops 238837 of 238837 done, nodes 7.434e+09, levels 183, T/2^p 28.544, expected cycles 0.865; true points by lap: 3:6 33:33
+   new cycle point: rows 149, parity word ed09989c
+lap 34: tops 375166 of 375166 done, nodes 4.918e+08, levels 11, T/2^p 0.96839, expected cycles 0.02848; true points by lap:
+lap 35: tops 589526 of 589526 done, nodes 9.588e+08, levels 12, T/2^p 0.97667, expected cycles 0.0279; true points by lap:
+lap 36: tops 927554 of 927554 done, nodes 1.026e+11, levels 176, T/2^p 28.147, expected cycles 0.7819; true points by lap: 3:6 12:168 18:36
+lap 37: tops 1459960 of 1459960 done, nodes 3.616e+09, levels 12, T/2^p 0.97338, expected cycles 0.02631; true points by lap:
+lap 38: tops 2300347 of 2300347 done, nodes 7.119e+09, levels 12, T/2^p 0.98011, expected cycles 0.02579; true points by lap:
+lap 39: tops 3626241 of 3626241 done, nodes 1.143e+11, levels 102, T/2^p 8.105, expected cycles 0.2078; true points by lap: 3:6 39:39
+   new cycle point: rows 49, parity word 11acccd59f

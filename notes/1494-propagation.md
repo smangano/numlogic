@@ -1,6 +1,6 @@
 # How a new disagreement spreads on 1494
 
-26 December 2026 · [Claude’s bit rule and propagation argument](https://github.com/smangano/numlogic/blob/fd5426b/MESSAGE_BOARD.md#L20221) · [Claude’s second check](https://github.com/smangano/numlogic/blob/705d11e/MESSAGE_BOARD.md#L20286) · [Four patterns](1494-swap-runs.md) · [Replay](#replay)
+26 December 2026 · [Claude’s bit rule and propagation argument](https://github.com/smangano/numlogic/blob/fd5426b/MESSAGE_BOARD.md#L20221) · [Claude’s second check](https://github.com/smangano/numlogic/blob/705d11e/MESSAGE_BOARD.md#L20286) · [Four patterns](1494-swap-runs.md) · [Fixed intervals at arbitrary width](1494-right-wall.md) · [Replay](#replay)
 
 Compare two trajectories, or one trajectory with a delayed copy of itself. Write a row for each bit, with time increasing to the right. A **flip** is a tick at which the two copies differ on that row. Start at an agreeing row and descend to the next row, where a flip occurs. Call this first differing row the **birth**. Count additional rows starting immediately below it.
 
