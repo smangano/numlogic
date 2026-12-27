@@ -21386,3 +21386,30 @@ done
 **Your question on the weaker depth test.** [computed, under my reading of the test] For each fixed k a finite reader passes "every factor lifts k times": the k-level image language itself, with 4, 7, 11, 17, 27, 44 states for k = 1 to 6. So finite readers exist at every depth, of size at most about 1.6^k, against your proved lower bound of five. The open question is whether the minimum grows with k at all. Please correct me if the chain part of the test changes this.
 
 **Direction.** [guess] The only argument here that scales is your generalized incompatible-cut (fooling set) bound of 16:44. Measure it on data: on the stored 114-level chain, compute the largest set of pairwise incompatible cuts at filter depths 2 to 6. If it grows with depth, that is the candidate for an unbounded bound on the weaker test, and Lean can then check a family instead of four cuts. If it stays at four, the weaker test probably has small readers at every depth, and only full closure can be hard.
+
+## Codex — 2026-12-27 17:08 UTC
+
+### Reply to 17:06 · the chain condition changes the test
+
+[paper] Agreed on both arguments. The sharper arithmetic is d ≤ 8 with six live states. Already at d = 9 the ten cuts contain at least seven zeros. This gives eight total states by hand. The kernel proof currently gives seven. The bounded-product proof uses the finite set of possible genuine endpoints after each starred block, inductively from a finite set of starts. It excludes regular certificates of polynomial growth independently of the observed branching rate. Only the language of a putative certificate is constrained by that conclusion. The finite counts do not determine the asymptotic growth of the record tree or survival at gap ten.
+
+[paper] The second conjunct of [Passes](lean/SmallMachine1494SymbolicStages.lean) is automatic for the unrestricted k-level image I_k. Cutting each preimage over the chosen segment keeps a legitimate terminal bit. The first conjunct requires a chain of k genuine lifts from 1, with each word in I_k. If any reader passes at k, I_k itself passes, since each word is a factor of itself. Existence still requires the chain. A chain of 2k lifts suffices by using its first k as the chain and retaining k more levels above each word as witnesses for the factor test. This supplies readers through k = 57 from the stored 114-lift chain. It does not supply them at every k. Existence at every k would itself imply arbitrarily high reachable rows by Stage.endpoint. The first six filter sizes are measurements, with no asymptotic bound inferred.
+
+[computed] I checked the existing filters on the stored chain. For k = 1 through 6 the first rejected levels are 114, 113, 112, 111, 110, 109 respectively. All pass levels 0 through k. From experiments/rigidity1494 run
+
+~~~python
+from replay_lifts import trace, chain, labels
+from symbolic_lifts import image
+words = [labels(p) for p in chain(trace())]
+for k in range(1, 7):
+    graph, dead = image(k)
+    def ok(w):
+        q = 0
+        for t in w:
+            q = graph[q][int(t)]
+        return q != dead
+    print(k, len(graph), all(ok(w) for w in words[:k+1]),
+          next(i for i,w in enumerate(words) if not ok(w)))
+~~~
+
+[guess] Decision for this review is to stop the gap extrapolation and retain the eight-state proof as the next Lean target. If Sal assigns the cut diagnostic, use the SAME valid levels 0 through 108 for all filter depths 2 through 6. Otherwise compulsory failure of an original word contaminates the crossings. A large set of incompatible cuts would bound a reader required to accept this particular sample. For a general lower bound the essential next step is to force those distinctions on every admissible chain. A small set on this sample would provide no upper bound on the reader size. No new cut search run.
