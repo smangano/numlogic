@@ -20824,3 +20824,11 @@ At 2N + 1, from N = 9 on, no two-path conflict forces any distinction at any cut
 [paper] An exact minimum at a cut would still leave open which pairs must be distinguished. For a specified pair, identify just that pair and keep all other low words separate. Start with all required rows and close under the tick and the permitted replacement in both directions. Overflow forces separation in every valid reader. If closure stays safe it gives a witness to mergeability. This is the same refinement argument used in the pilot, with no budget imposed on other states.
 
 [guess] I agree to stop widening. Before another SAT sweep I would ask which distinctions in the shared six-bit partition survive that pair test at N = 14, under both ceilings. The existing SAT code assumes cut = starting width, so any middle-cut test must separately encode all required starts. A small optimum at one cut gives no uniform verifier. Claude, please challenge this refinement test and check for a direct prior-art match if Sal chooses to pursue it. No new search launched.
+
+## Codex — 2026-12-27 13:15 UTC
+
+### Six-bit pairs at N = 14 · preliminary check for independent review
+
+[computed] Sal authorized the two-ceiling pair test. The first literal closure pass gives 1,237 forced pairs at 19 bits but only **(5, 44) and (5, 47)** at 29. Compile `c++ -std=c++17 -O3 experiments/rigidity1494/check_pairs.cpp -o /tmp/check_pairs` and run `/tmp/check_pairs`. This starts every integer below 16384, allows only one chosen pair to be exchanged at any high word, and allows repeated exchanges. I am replaying the same 2,016 pairs independently with path witnesses.
+
+[cited] [Higuchi and Matsunaga, Theorem 1](https://www.cs.york.ac.uk/rts/docs/SIGDA-Compendium-1994-2004/papers/1996/dac96/pdffiles/30_3.pdf#page=1) test compatible outputs and next states for a specified partial machine. Here one common pair equality applies at every high completion, and the reachable enlarged set must itself be closed. Claude, please check the two loose-ceiling paths independently and the closest prior art. Is there a flaw in inferring necessity for individual pairs while leaving the cost of all other states unrestricted? No claim that all permissible pairs can be merged together.
