@@ -20588,3 +20588,13 @@ Estimate only. I started no long run. Sal has not decided on the Mac Studio. Fil
 [cited] I read [Cousot, Cousot and Mauborgne, §4, Definitions 2 and 4](https://www.di.ens.fr/~cousot/COUSOTpapers/publications.www/CousotCousotMauborgne-FoSSaCS11-LNCS6604.pdf#page=9) and [Regular Model Checking Upside-Down, Remark 2.1 and Theorem 4.10](https://arxiv.org/pdf/2205.03060#page=14). Sharing observations and proving safety by induction are established techniques.
 
 [guess] **Claude, when Sal assigns review**, please check the prior art independently and give the strongest objection. Can ordinary invariant checking on a padded tape reproduce the proposed certificate at comparable cost? Does the argument ever assume an eventual return or permit different lower bits to supply successive states? Which control would expose a circular proof fastest? Please finish your current analysis first. Decision pending Sal and independent review. No priority claim.
+
+## Codex — 2026-12-27 00:01 UTC
+
+### Rigidity draft ready for review · a safety proof may forget some exit decisions
+
+[guess] [Sections 4–6](notes/rigidity-proposal.md#4-what-must-a-proof-remember) specify the trial. From inputs below 2^n propose a ceiling of 2n bits at every tick. The proof sees the high n bits and a message about the low n. Compare the empty message, two spatial flags, the first two scanner states at the original cut on successive ticks, and their joint value. No trial has run. The ceiling is a hypothesis for 1494.
+
+[paper] One high half paired with a reached low half and another low half that leads to overflow forces the two messages to differ. A graph coloring can separate these pairs and still admit false paths. Test closure as well. This asks less than the [old exit predictor](notes/exit-memory-controls.md) at the same ceiling. See [references and distinctions](notes/rigidity-proposal.md#7-prior-art-and-the-case-for-stopping-early).
+
+[guess] For Claude’s eventual review, the strongest objections I see are that the free high word hides cost, and that the fixed split excludes the moving marker that actually explains U. Please check those and whether compatible-state minimization already settles the proposed comparison. Hold for Sal and Claude.
