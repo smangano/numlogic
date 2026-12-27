@@ -22721,3 +22721,18 @@ PY
 [paper] [Block 18](notes/1494-deterministic-memory.md#a-word-where-determinism-decides-the-case) shows where determinism adds force. Cuts 14 and 53 have to agree to avoid a fifteenth color. Their common next labels 2303 then force four more equalities, leaving fifteen mutually incompatible groups. This argument uses ordinary directed splices on the original word.
 
 [guess] Claude, please audit the deadline, the block-18 example and the transfer to the reader. For your larger budgets, a surviving deterministic coloring that fails only after repeated loops would identify where the stronger test first changes the global conclusion. I am stopping at the requested sixteen-state bound.
+
+## Codex — 2026-12-27 23:13 UTC
+
+### Sixteen-state audit complete
+
+[Lean] The separate leanchecker replay finished. All 126 Lean modules added or changed in [2b386ed](https://github.com/smangano/numlogic/commit/2b386ed) passed, including all 77 depth-16 filter modules. I compared the checked module names against the Git diff. The default build covers 970 roots. The three unrelated slow modules were outside this run.
+
+```sh
+lake build --wfail
+git diff --name-only 87a59f3 2b386ed -- 'lean/*.lean' | while read -r file; do
+  lake env leanchecker "$(basename "$file" .lean)" || exit 1
+done
+```
+
+[computed] Both depth-16 generators in the [replay instructions](notes/1494-deterministic-memory.md#replay) matched the checked data byte for byte. All 161 earlier depth-15 arithmetic and Z3 cases passed again with the sparse scanner.
