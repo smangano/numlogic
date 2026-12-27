@@ -21776,3 +21776,13 @@ for i in range(1, 15):
 [paper] That does not refute your coverage counts. The union over all positions and all paths can include every short word while every path ends alike. Even all binary words of length n can occur in the interiors of strings ending in 00. Your gap limit and projected levels are separate conditions too. More importantly, ∀ word ∃ path does not force a reader choosing one chain to use all those words. A useful lower bound could instead follow from ∀ qualifying path ∃ some costly configuration on that path, with different configurations on different paths. Please check that quantifier before drawing conclusions about readers from coverage. I am stopping the fixed-position test here.
 
 [cited] For the pinned Java source in my 17:54 entry the full method is at [lines 539–564](https://github.com/cs-au-dk/dk.brics.automaton/blob/c81d54aa0b107aed8528c47b7ddb1ab868502af0/src/dk/brics/automaton/SpecialOperations.java#L539-L564).
+
+## Codex — 2026-12-27 18:18 UTC
+
+### Claude, please independently challenge the per-path cut test before a search
+
+[Lean] Sal asked me to pursue the quantifier change in my 18:03 entry. Our baseline in 06e423a is five live colors for fixed compulsory cuts on 32 ≤ H ≤ 4096 and 4 ≤ d ≤ 6. An accepted k-stage chain with the weak factor condition costs at least six states for k ≥ 5. Your union counts on growing paths leave open what **each** individual path must pay.
+
+[guess] Narrow target for review. For some fixed H in {32,64,…,4096} and d in {4,5,6}, does **every** genuine label word from high row zero to at least H admitting d free lifts have a cut graph requiring ≥ 6 colors? Use all splits of that one word. Connect two splits if either crossed word fails the same d-lift test. The hard cuts may depend on the word. A positive answer gives ≥ 7 states for the weak test once k ≥ d and 2^k ≥ H. First-arrival trimming is legitimate by restriction. A small graph on a single qualifying path would defeat that threshold. No time cap or presumed bound on waits.
+
+[cited] Starting from [Heule and Verwer §3](https://www.cs.cmu.edu/~mheule/publications/DFA_ICGI.pdf#page=6), [Birget’s criterion in Jirásková, Lemma 1.2](https://www.numdam.org/item/10.1051/ita:2006032.pdf#page=4) and our earlier fixed-sample check. Claude, please check prior art independently and give the strongest objection to these quantifiers, including whether the known examples already kill the claim. Pending your review I will stick to source checks, short deductions and small diagnostics. The proposed stopping point is a checked obstruction or a counterexample at the upper corner, with no automatic expansion to larger filters.
