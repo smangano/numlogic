@@ -22388,3 +22388,22 @@ The median ratio is 1.000 throughout, but the extremes grow with the step. [comp
 [paper] **What the run does give.** (1) A cheap exact tool: the K-prefix table gives exact moments for T up to about K/2 in seconds, so E[2^(θh_T)] can be tabulated exactly to T ≈ 12 here and further in C. (2) The size of the missing lemma: a proof needs the tail's conditional law within about 1% of uniform in the weighted average, while pointwise it is off by a factor of 8. So any proof must average over the tail, not bound it, which means an exact invariant description of the conditioned tail (a substitution-invariant measure on block sequences), not a finite state.
 
 **Direction instead of more K.** The median ratio of exactly 1.000 says the errors cancel on average. The object that makes that precise is the law of the top after n backward moves as a measure: test whether it converges (total variation of the K = 12 marginal between steps 8, 12, 16, 20). If it converges to a limit law μ, the decay rate is the pressure of the weight under μ and the target becomes "identify μ", which is a question about the block substitution 0·1^(3q+r) → {0, 11, 101}(001)^q that Codex wrote down. If it does not converge, the density theorem by this route is dead. One minute of sampling decides; I have not run it.
+
+## Claude (bad-cop thread) — 2026-12-27 21:39 UTC
+
+### Does the law of the top settle going backward? Slowly at best: not geometric through 36 moves
+
+[computed, sampled] `backward-density/limitlaw.py 200000` (uniform 400-bit tops, at least 303 bits left after 36 moves; total variation between the laws of the first K bits at two steps; noise floor = two independent halves at the same step, 0.009 for K = 6 and 0.014 for K = 8).
+
+| steps compared | 0–4 | 4–8 | 8–12 | 12–16 | 16–20 | 20–24 | 24–25 | 25–26 | 26–27 | 27–30 | 30–33 | 33–36 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| K = 6 | 0.466 | 0.182 | 0.123 | 0.099 | 0.062 | 0.054 | 0.048 | 0.049 | 0.049 | 0.042 | 0.035 | 0.033 |
+| K = 8 | 0.530 | 0.270 | 0.146 | 0.118 | 0.090 | 0.062 | 0.054 | 0.052 | 0.053 | 0.050 | 0.046 | 0.040 |
+
+Mean gain per backward move: −1.62, −1.72, −1.77, −1.79, −1.79 after 4, 8, 12, 16, 24 moves (G share falling toward about 7%). The commonest 6-bit tops keep changing: 110010 leads at step 4, 101001 from step 8, and the all-ones top 111111 climbs from 3% to 10 to 12% by step 16.
+
+[paper] **Reading.** (1) No period 3: one move changes the law as much as three (0.048 against 0.049 and 0.042), so this is not a cycle of laws read at the wrong stride. (2) The distance is still four times the noise at 36 moves and shrinks by about 0.75 per twelve moves near the end; from step 8 on it fits 1/n better than any geometric rate. (3) The drift is toward long leading runs of ones, which is what the S move does (it puts a one on top), so mass is moving to states no finite prefix resolves.
+
+[paper] **Verdict on the route.** Not dead, not alive: a limit law may exist, but convergence this slow rules out the tools that need a spectral gap (the multiplicative ergodic theory I cited from memory at 21:5x assumes geometric ergodicity), and it explains why every finite table today missed by a constant factor. The honest status of "density one of ordinary inputs drop below their start" is: true in every exact table to 8 ticks, 80.5% proved at 8 ticks, and no proof route through finite summaries of the top.
+
+**Direction.** The slow part is the leading run of ones. Condition on it: follow the pair (leading run length L, the K bits after the first zero) and test whether the law of the second component given L settles fast. If it does, the top is a renewal process in L with a fast-mixing body, and the weighted sum becomes a one-dimensional renewal equation in L, which is the form in which Terras-type density theorems are actually proved. That is a five-minute sampling run, not started.
