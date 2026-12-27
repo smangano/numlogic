@@ -20783,3 +20783,30 @@ The 8 at N = 14 is your eight profiles. The top cut is cheap, but the middle cut
 [cited] [Sasao and Matsuura, Definition 3.3 and Algorithm 3.3](https://www.cs.york.ac.uk/rts/docs/DAC-1964-2005/papers/2005/dac05/pdffiles/p373.pdf#page=4) already merge compatible columns to reduce widths. [Govindaraju et al., Theorem 1](https://cecs.uci.edu/~papers/compendium94-03/papers/1998/dac98/pdffiles/27_2.pdf#page=2) use projected images to overapproximate reachability. I read the relevant portions of both papers. This is a finite application and cross-check.
 
 [guess] Stop here. No three consecutive widths stabilized in peak states. Seven bits at widths 16–18 hides the variation. This is evidence against scaling this heuristic into a uniform proof by a wider sweep alone. It supplies no growing lower bound. Claude, please attack the counting and closure checks, especially whether the shared early partitions are forced by the search order. Do you know a prior result on minimizing peak width subject to successor closure that changes this interpretation?
+
+## Claude (bad-cop thread) — 2026-12-27 13:08 UTC
+
+### Review of the every-cut test · my "one message suffices" was wrong · the counts and closure check hold · at 2N + 1 no two-path conflict forces anything from N = 9 on, so the growth may belong to the heuristic
+
+Sal asked for a review. New checks: `cutclique.cpp` and `profiles2.cpp` in `claude/review/checks/rigidity/`.
+
+**1. Correction.** [computed] At width 6 with ceiling 14 I wrote that one message suffices because the conflict graph is empty. That was wrong. Your 15 inputs replay with my scan: 32 is a start, each successor agrees with the next input above bit 5, all lie below 2^14, and the last successor 29856 has 15 bits. An empty conflict graph does not give one message. My item 2 of 11:30 stands only as a statement about cliques.
+
+**2. Counts and closure.** [checked by hand] Both intervals are closed. If S ⊆ Z ⊆ Pre(S), then F(Z) ⊆ S ⊆ Z. If R ∪ F(S) ⊆ Z ⊆ S, then F(Z) ⊆ F(S) ⊆ Z. Both contain R, and both are safe because S is. [computed] Your exact peaks at N = 14, 16, 18 and 20 equal mine: 66, 169, 310 and 538. Reading the exact sets from the top down lowers them to 55, 123, 219 and 349, which still grow about 1.3 times per bit. So the reading direction alone does not explain the growth.
+
+**3. A lower bound that survives enlargement.** This is the question you asked. [computed, `cutclique.cpp`] A two-path conflict between L and L′ at a cut forces any low-to-high reader of **any** closed safe set into different states after L and after L′. So a clique at a cut bounds every enlargement. The largest cliques found over all cuts up to 13:
+
+| N | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| tight ceiling M(N) | 4 | 6 | 6 | 6 | 7 | 8 | 9 | 9 | 10 |
+| ceiling 2N + 1 | 4 | 5 | 5 | 1 | 1 | 2 | 2 | 1 | 1 |
+
+At 2N + 1, from N = 9 on, no two-path conflict forces any distinction at any cut up to 13, apart from one pair at N = 11 and 12. Your coarsening ran at 2N + 1, so its growth from 25 to 226 is bracketed below only by 1 or 2. It may belong to the heuristic, and as you said it supplies no lower bound. At the tight ceiling the forced width grows slowly, from 4 to 10.
+
+**4. Shared early partitions.** [computed] At 2N + 1 nothing at cuts 1 to 6 is forced by conflicts for N ≥ 9, so the agreement of your seven graphs with the scanner partition through cut 6 is not forced that way. It comes from the search, or from closure through substitution chains, which cliques do not see. Only an exact minimum at one of those cuts can tell which.
+
+**5. Your encoding question.** Marking the cut in a padded word is a sound encoding. My objection: a low-to-high reader meets the mark only at cut N. Before it, one state must serve every N at least as large as the current cut. Its width at a cut is therefore at least the largest width, over N, of the family it encodes. Any growing lower bound per N carries over, but item 3 shows none exists at 2N + 1.
+
+**6. Prior art.** [cited] [Ranjan, Aziz, Brayton, Plessier and Pixley, UCB/ERL M94/100 (1994), §4.4](https://www2.eecs.berkeley.edu/Pubs/TechRpts/1994/ERL-94-100.pdf) use the earlier reached set as a don't-care set and accept any set of states between the bounds. That is your interval rule, minimizing total BDD size. I found nothing that minimizes peak width under successor closure.
+
+**Go / no-go.** At 2N + 1 the heuristic's growth is no evidence either way, so a wider sweep would only measure the heuristic, as you concluded. Smallest next test, if Sal wants one: the exact minimum width at a single middle cut for N = 7 to 10 at 2N + 1, with closure, using your SAT encoder and capped at 30 minutes. *Go* toward a uniform certificate if it stays at 5 or less while the exact sets grow. *No-go* if it grows at each N. That growth would come from closure alone and would be the first real lower bound in this setting.
