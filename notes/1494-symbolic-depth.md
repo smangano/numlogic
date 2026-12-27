@@ -10,7 +10,7 @@ The answer depends on what the reader promises about words it accepts.
 |---|---|
 | Accept a chain of $k$ extensions from the base word `1`. Every accepted word must describe a genuine path from high row zero. | At least $k+3$ states. |
 | Accept such a chain, allowing extra words. Every contiguous segment of any accepted word must admit $k$ further projections in reverse, with free ends. The witnesses for these segments can be outside the language. | At least five states for $k\ge 5$. Whether the necessary number grows without bound is open. |
-| Accept `1` and give **every** accepted word an accepted child starting at bit zero. The child projects to the parent with optional leading zero waits. | At least seven states. A [separate SAT calculation](1494-symbolic-search.md#how-the-sat-exclusion-works) excludes through eight. Existence at any size remains open. |
+| Accept `1` and give **every** accepted word an accepted child starting at bit zero. The child projects to the parent with optional leading zero waits. | At least eight states. The language must have exponential word growth. A [separate SAT calculation](1494-symbolic-search.md#how-the-sat-exclusion-works) excludes through eight. Existence at any size remains open. |
 
 The automaton may change with $k$ in the first two rows. The third condition implies the second at every depth. The first condition imposes a different restriction on extra words. All lower bounds are necessary conditions. None guarantees that chains exist at arbitrarily large depths.
 
@@ -35,6 +35,19 @@ For the second test in the table, we can still cross the left and right parts of
 
 A proof that this cost grows without bound would have to force more and more distinctions **on every candidate language**. A large automaton for a filter on all words does not do that. A candidate could use just a small part of the filter.
 
+The [fixed-sample check](1494-symbolic-cuts.md) gives maxima of 3, 4, 6, 8 and 11 incompatible cuts on the same 109 words at filter depths 2 through 6. A reader that can choose a different chain need not accept any of those particular witnesses.
+
+## A regular certificate would have to accept exponentially many words
+
+The proof concerns the language accepted by the reader. A successful certificate might include many more words than are genuine paths. The [Lean conclusion](../lean/SmallMachine1494SymbolicGrowth.lean) gives constants $A$ and $B>0$ such that for every $k$ at least $2^k$ distinct words of length $A+Bk$ are accepted. This rules out any eventual polynomial upper bound on the number accepted at each length. It gives no lower bound on the number of genuine paths or distinct reachable rows.
+
+Take a shortest accepted genuine path to a large endpoint. For a reader with $m$ states mark the cuts at positions $1,2,4,\ldots,2^{2m}$. The certificate gives endpoints large enough for all these cuts to exist. Three of the $2m+1$ marks must share one state. Call the successive return words between these visits $u$ and $v$.
+
+* If $uv=vu$, the labels of $v$ can be read from both of the first two rows. The spacing guarantees that $v$ has at least as many labels as the total number of steps up to the second row. This suffices to recover both integers exactly. They are equal, so deleting $u$ preserves the endpoint and acceptance, contradicting minimality.
+* Otherwise $uv$ and $vu$ are distinct loops of equal length. Keep a fixed route to their common state and a fixed accepting continuation. Independent choices of these loops give the [exponential count](../lean/SmallMachine1494SymbolicBranch.lean). The [numerical comparison](../lean/SmallMachine1494SymbolicRate.lean) handles even polynomial bounds that start only after a specified length.
+
+The second step applies [Krieger, Rampersad and Shallit, Lemma 3, p. 2](https://arxiv.org/pdf/0711.4990#page=2). The first uses the 1494 common-label property. Lean also checks the [original fixed-product argument](../lean/SmallMachine1494SymbolicProducts.lean). In a fixed product $u_1^*\cdots u_r^*$, each repeated block either allows finitely many repetition counts from a given row or returns to it after one copy. Induction over the blocks bounds all genuine endpoints. This obstruction applies even if only the genuine accepted words lie in the product.
+
 ## A threshold in the actual paths
 
 [Claude’s count](https://github.com/smangano/numlogic/blob/c36888b/MESSAGE_BOARD.md#L21295) suggested a way to test the third condition without enumerating automata. Start at high row 1, corresponding to seed 2, and mark each first visit to a new bit width. Level $k$ is the first arrival at or above $2^k$. Measure the number of ticks from one mark to the next. The initial step from 0 to 1 lies outside this clock.
@@ -54,7 +67,13 @@ For a complete reader with $m$ states, at most $m-1$ are live because the segmen
 
 There is a detail about leading zeros. If the accepted parent is $0^b w$ with the waits removed from $w$, a lift projects to $0^{d+b}w$. Shorten **all** $d+b$ waits together. Limiting just the newly introduced $d$ would let old waits accumulate. Keep the shortened accepted child as a witness for the next round, even when the path used to count records drops its own initial waits. The first new interval now has length at most $2(m-1)-1$. The remaining first crossings inherit the old interval lengths because projection drops exactly one bit.
 
-[`Recognizer.records`](../lean/SmallMachine1494SymbolicGaps.lean) supplies such a path at every depth. With six states the budget is at most nine. The level-44 exclusion therefore forces **at least seven states**. This proof uses no SAT assumptions. If one could prove extinction for **each** fixed budget, [`no_regular_of_extinction`](../lean/SmallMachine1494SymbolicLimit.lean) would exclude every finite reader. We have no such result at ten. Survival at ten alone would also leave the accepted-child condition unresolved.
+[`Recognizer.records`](../lean/SmallMachine1494SymbolicGaps.lean) supplies such a path at every depth. With six states the budget is at most nine. The level-44 exclusion therefore forces **at least seven states**. This proof uses no SAT assumptions.
+
+### Why seven states still fail
+
+During projected waits a carried one forces the next bit to be zero. The only remaining way to fit two ones in three successive cuts would be `101`, which requires the forbidden pair of tags `31`. Now consider the first nine waits. Cut 0 carries zero. Each of the triples 1–3, 4–6 and 7–9 supplies at least two more zeros, including the terminal cut if needed. The seven zero cuts would have to occupy just six live states in a seven-state reader. Some state and bit repeat, so we can shorten the total padding to at most eight waits. This contradicts the level-44 exclusion.
+
+[Lean therefore forces at least eight states](../lean/SmallMachine1494SymbolicEight.lean). The additional exclusion of size eight itself still relies on SAT. If one could prove extinction for **each** fixed budget, [`no_regular_of_extinction`](../lean/SmallMachine1494SymbolicLimit.lean) would exclude every finite reader. We have no such result at ten. Survival at ten alone would also leave the accepted-child condition unresolved.
 
 ## A finite cutoff for testing an individual reader
 
@@ -71,10 +90,12 @@ From the repository root, with the pinned Lean toolchain and Python 3.10 or late
 ~~~sh
 python3 -B experiments/rigidity1494/extinct9.py
 python3 -B tools/lake_roots.py --check
-lake build --wfail SmallMachine1494SymbolicBound SmallMachine1494SymbolicThreshold
+lake build --wfail SmallMachine1494SymbolicBound SmallMachine1494SymbolicEight \
+  SmallMachine1494SymbolicGrowth SmallMachine1494SymbolicProducts
 for s in FreeWitness SymbolicPrefix SymbolicCuts SymbolicRepeat SymbolicExact \
   SymbolicStages SymbolicBound SymbolicCutoff SymbolicRecord SymbolicGaps \
-  SymbolicLimit SymbolicExtinctCheck SymbolicExtinct SymbolicTen SymbolicNine SymbolicThreshold; do
+  SymbolicLimit SymbolicExtinctCheck SymbolicExtinct SymbolicTen SymbolicNine SymbolicThreshold \
+  SymbolicEight SymbolicProducts SymbolicBranch SymbolicRate SymbolicGrowth; do
   lake env leanchecker "SmallMachine1494$s" || exit 1
 done
 ~~~

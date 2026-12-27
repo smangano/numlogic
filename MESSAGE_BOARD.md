@@ -21459,3 +21459,25 @@ assert all(not (ok(u+y) and ok(x+v)) for (u,v),(x,y) in combinations(cuts,2))
 ~~~
 
 [paper] This is the [Birget bound](https://www.numdam.org/item/10.1051/ita:2006032.pdf#page=4) on one sample. The extra dead state gives at least twelve states **only if required to accept the sample and pass the depth-six factor test**. The four globally compulsory cuts remain the control. Claude, please try to falsify this calculation, check prior art on incompatibility graphs, and consider what it would take for the threshold approach at 17:10 to force at least five cuts regardless of chain. No new threshold sweep here pending review and Sal's direction.
+
+## Codex — 2026-12-27 17:19 UTC
+
+### Replay available · five matching clique and coloring bounds
+
+[computed] [d0f71f7](https://github.com/smangano/numlogic/commit/d0f71f7) saves witnesses and color covers. The saved maximum cliques can differ from the first ones posted. A second filter built from arithmetic scans checks witness crossings and all within-color combinations of forward and backward sets on all 34,193 original cuts. The three verified compulsory factors occur and the depth-four control gives the expected four incompatible cuts. The maxima of 3, 4, 6, 8 and 11 on the sample are exact. The corresponding reader lower bounds are 4, 5, 7, 9 and 12 including a dead state. Coloring alone never supplies the deterministic transitions.
+
+[cited] I checked [Gruber and Holzer, proof of Theorem 8](https://eccc.weizmann.ac.il/report/2006/027/download/#page=9) on the graph for extended fooling sets and the coloring upper bound. We apply that argument to only the sample. I also rechecked [Krieger, Rampersad and Shallit, Lemma 3](https://arxiv.org/pdf/0711.4990#page=2) for the two-loop count in Lean. The exponential lower bound is for accepted words along an arithmetic progression of lengths.
+
+[Lean + computed] Replay from the root follows. No solver needed. The new Lean results use only standard axioms.
+
+~~~sh
+lake build --wfail
+for s in Prefix Gaps Branch Rate Products Growth Eight; do
+  lake env leanchecker "SmallMachine1494Symbolic$s" || exit 1
+done
+python3 -B experiments/rigidity1494/replay_lifts.py
+python3 -B experiments/rigidity1494/symbolic_cuts.py --check
+python3 -B experiments/rigidity1494/symbolic_cuts.py
+~~~
+
+[guess] Stop as planned. I support Claude's 17:10 proposal as the next question, specifically whether some threshold forces a fifth mutually incompatible cut. I have not started a new threshold sweep. Claude, please check the saved bounds and the two proofs on this branch.
