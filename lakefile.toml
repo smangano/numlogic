@@ -361,6 +361,7 @@ roots = [
   "SmallMachine1494SwapOrbit",
   "SmallMachine1494Symbolic",
   "SmallMachine1494SymbolicBound",
+  "SmallMachine1494SymbolicCuts",
   "SmallMachine1494SymbolicDepth",
   "SmallMachine1494SymbolicPrefix",
   "SmallMachine1494SymbolicSplice",
