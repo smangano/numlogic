@@ -28,3 +28,9 @@ depth 12 waits<=13 length<=157: least clique 10, search complete, nodes 1969, co
 [start-time gaps <= 13, no cap on record gaps] depth 8 waits<=0 length<=105: least clique 5, search complete, nodes 752, complete words 0, word 
 [start-time gaps <= 13, no cap on record gaps] depth 10 waits<=0 length<=131: least clique 7, search complete, nodes 2121, complete words 0, word 
 depths 11 and 12 in that reading: not finished in 270 s
+
+== ladder, record gaps <= 17 (about 19:10 UTC)
+depth 12 waits<=17 length<=205: least clique 10, search complete, nodes 3757, complete words 4, word 
+depth 13 waits<=17 length<=222: least clique 10, search complete, nodes 2900, complete words 2, word 12332321020230302120023300210002220021301110002
+depth 14 waits<=17 length<=239: least clique 10, search complete, nodes 1664, complete words 1, word 123323210202303021200233002100022333232300212210223030300021021202323
+depth 15 waits<=17 length<=255: least clique 10, search complete, nodes 1832, word 1233232102023030212002330021000223332323002122102230303000210212023233000 (filter 55,491 states, 5.5 min to build)

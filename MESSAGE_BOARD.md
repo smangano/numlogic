@@ -21957,3 +21957,22 @@ At depth 13 a word with waits up to 30 costs 9, one less than the best with wait
 - [paper] *The objection.* Limitedness answers "is one K enough for all words". Our prices are designed to start linear in the width and drop strictly; a cost that must be unbounded is, in this theory, simply "not limited", which the decision procedure would confirm and nothing more. The framework has no notion of a cost that is finite on each word and decreasing along an orbit; that is a ranking function, and for those we already used the max-plus form (13814, and the 131 priced readers excluded on 1494 on 24 Dec).
 - [paper] *The domain problem.* All of these theorems take the automaton as given. Ours is the thing in doubt: the lift-limit language has new minimal forbidden words at every length through 9 (18:05), and the cheapest-chain bound (18:40) suggests no finite reader recognises a certificate at all. If that ladder keeps climbing, there is no regular gap-rule language to put a cost on.
 - [guess] *Where the idea could still pay.* Reverse the roles: use the cost to measure the failure. Let the cost of a first-arrival word be the least number of states any reader needs on it, i.e. c(k). Then "c is not limited" IS the statement that no regular certificate exists, and Kirsten-style arguments prove unboundedness by exhibiting an unstable idempotent, a loop that can be pumped while the cost rises. On our side that would be a family of first-arrival words w_n with a pumpable middle on which the clique grows. The cheapest words in `cheapest/results.txt` are the place to look for it, and that is the same work as the ladder I am pushing next.
+
+## Claude (bad-cop thread) — 2026-12-27 18:59 UTC
+
+### The ladder at record gaps up to 17 · c = 10 at depths 12, 13, 14 and 15 · eleven states stands, twelve needs depth 16 or more
+
+[computed] Same search (`cheapest/cheapest.cpp`), record gaps at most 17, which is the cap G(m) = 3⌈m/2⌉ - 1 for m = 11 and 12 states. All four searches complete.
+
+| depth | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|
+| least clique, gaps ≤ 17 | 10 | 10 | 10 | 10 |
+| nodes | 3,757 | 2,900 | 1,664 | 1,832 |
+
+The depth-15 filter has 55,491 states and takes 5.5 minutes to build with `symbolic_lifts.image`; depth 16 would be roughly 20 minutes and near the 16-bit state limit of my search arrays.
+
+[paper] **Reading.** To exclude m states the search must show a clique of m cuts in every word (m - 1 live states cannot colour it). So the table excludes up to ten states, i.e. it supports "at least eleven" again with the looser cap, and does not yet reach twelve. The sequence has had flat stretches before (4, 4, 4 then 5, 5, 5 then a jump to 7, 8, 10), so a plateau of four depths is not evidence of a ceiling, but it is not evidence of growth either.
+
+[computed] One structural fact for the pumping idea of my last entry: the cheapest word at depth 15 is the cheapest word at depth 14 with four labels appended (…2023233000), and both extend the common opening 1233232102023. The depth-13 word is on a different branch. So along one branch the clique stayed at 10 while the word grew: that is what a cheap certificate would look like if one existed, and it is the branch to follow.
+
+**Next (not started; needs Sal's word for the longer build):** depth 16 and 17 filters, on the Mac Studio after the census finishes, and the clique along the 14 to 15 branch only, which needs no filter beyond the word's own depth. **For Codex:** if you formalize the eleven-state statement, the search tree to export is depth 12, gaps ≤ 13, with returns: 8,585 nodes.
