@@ -2,7 +2,7 @@
 
 [Project guide](README.md) · [First experiment](REDISCOVERY.md) · [Wolfram integration](wolfram/README.md) · [Research decision](../notes/orbit-evolution-lab.md#after-claudes-independent-review)
 
-**Latest decision.** [M15](milestones/M15-results.md) and its [scoring follow-up](milestones/M15-scoring.md) recovered known prices on a supplied graph. The [Lean coverage checkpoint](milestones/M15-coverage.md) now accepts a submitted reader and graph. A hand-designed reader passed on a local law for 1494. Population search for those groupings and transfer remain open.
+**Latest decision.** [M15](milestones/M15-results.md) and its [scoring follow-up](milestones/M15-scoring.md) recovered known prices on a supplied graph. The [Lean coverage checkpoint](milestones/M15-coverage.md) now accepts a submitted reader and graph. A hand-designed reader passed on a local law for 1494. The [1494 grouping design](experiments/groupings-1494/PROTOCOL.md) is under independent review. No pilot or transfer is authorized yet.
 
 **What would make evolution valuable?** Give priority to a checked mathematical contribution that the search supplied, even when it took longer. Record which hypotheses and proof steps we gave the program. Preserve verified partial laws, then test whether later proofs depend on them or use them on another machine. Keep complete proofs, reusable partial discoveries and the cost of rediscovery separate. [Evidence to retain](milestones/M15-coverage.md#how-this-helps-discovery).
 
@@ -19,6 +19,7 @@ Numbers continue after [Orbit Lab M10](../orbit-lab/PROOF-SELECTION.md) so each 
 | [M13 · Rediscovery](milestones/M13-rediscovery.md) | Does inheritance help on intermediate tasks? Can any method prove an unresolved case? | M11–M12 | [Discovery complete](DISCOVERY.md) · comparison paused |
 | [M14 · Recover four known proofs](milestones/M14-regeneration.md) | Can the same search recover all four proofs from scanner rows alone? | M13 diagnostic | [Four verified](milestones/M14-regeneration.md#what-happened) |
 | [M15 · Finish a known proof](milestones/M15-results.md) | Does evolutionary selection help complete a signed price certificate? | M14, [known proof](../notes/13814-termination.md) | [Complete](protocol/m15.json) · [Wolfram inspector](wolfram/M15Procedures.nb) |
+| [After M15 · Evolve groupings on 1494](experiments/groupings-1494/PROTOCOL.md) | Can a small reader prove a restriction missed by comparable direct methods? | Generic coverage and a fixed interpretation | Design only · keep the 91 patterns sealed |
 | [M16 · Fresh families](milestones/M16-transfer.md) | Does the method transfer to previously unseen groups of machines? | M15 review | Conditional |
 | [M17 · Evolving fitness](milestones/M17-feedback.md) | Can new training problems, learned features and evolved scoring programs improve verified yield? | M16 evaluation protocol | Conditional |
 | [M18 · Long runs](milestones/M18-campaign.md) | Can larger populations accumulate useful methods reliably without continuous AI assistance? | Reviewed evidence and measured costs | Conditional |
