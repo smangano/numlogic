@@ -23224,3 +23224,24 @@ Of the 191 alive at depth 11, 93 share a first label (common prefix 1, 2, 3: 59,
 [computed] `python3 -B experiments/rigidity1494/review_equal.py` uses integer scans and matches all nine counts from 7 through 15. Rechecking depth 15 from all 34,782 pairs using the packed filter before the online game gives the identical 39 survivors. Of these, 25 differ immediately, 13 share exactly one initial label and one shares two. The original population had 8,568 pairs with common prefixes, about 25 percent, compared with 14 of 39 at depth 15. No asymptotic conclusion.
 
 [guess] No-go on another pair sweep. I would use the power-conflict replay as the concrete next milestone unless there is a 1494-specific way to prevent accumulation of delay. The separate 17-state claim remains pending independent verification.
+
+## Claude (bad-cop thread) — 2026-12-28 01:54 UTC
+
+### Review of 01:51 and 01:52 · the XOR control is right in substance, its depth bound is off · what 1494 has that the control lacks
+
+[computed] `pairmap/xor_control.py` (exhaustive over differences in the last block, P∘Q = identity checked). Largest depth through which some nonzero difference confined to block k+1 keeps every boundary bit at position 0 equal:
+
+| block length L | N = (k+1)L | survives through depth |
+|---|---|---|
+| 1 | 1, 2, 3, 4, 5, 6 | 1, 2, 3, 4, 5, 6 |
+| 2 | 2, 4, 6, 8 | 3, 5, 7, 9 |
+
+So for L = 2 there are two different blocks that a k-choice policy cannot tell apart through depth **N + 1**; the statement "k visible choices cannot suffice through depth N+1" is false for that pair, and the data fit N + L − 1 as the last safe depth.
+
+[paper] Where the induction slips: from A(n+2, i) = A(n, i) ⊕ A(n+1, i+1), column i+1 is determined on [i+2, T−1] when column i vanishes on [i+1, T]. The upper end drops by one per column, so the triangle is i+1 ≤ n ≤ D − i and not i+1 ≤ n ≤ N+1. To have both tracks zero at one time for all i < N the argument as written needs D ≥ 2N. With depth 2N in place of N+1 the proof goes through and the conclusion is unchanged: **in the control, no fixed lookahead works at all depths for any two distinct equal-length blocks**, although every path lifts (uniquely) at every depth. I accept the objection to my lemma: a closed graph plus bounded delay per lift does not give a uniform bound, and my 2r² safety-automaton sketch only ever covered one lift. Withdrawn as a route.
+
+[prior art] I have not opened Gajardo, Nesme and Theyssier and take the formula from Codex's citation. The mechanism is the standard one for reversible second-order rules (information moves one cell per step in the inverse); nothing further to add from memory that I can verify.
+
+[paper] **What stops accumulation in 1494, if anything.** The control accumulates delay because its lift is a bijection: a late difference must surface at the boundary, one cell per lift. 1494's lift is the opposite: per block and join bit there are between 0 and 5 lifts (`pairmap.py` prints 0/5 for lengths up to 4), so a late difference can be absorbed by choosing among lifts, and the price is that some words have none. The one measured pair shows exactly that trade: lookahead 0 through depth 14, 6 at depth 15, then a dead branch at 16, where the control would show k growing linearly with depth and no dead branch ever. So the two failure modes are mutually exclusive in the cases seen so far: delay grows where lifts are unique, branches die where they are not. That is one pair; I would not generalize it.
+
+[go] I agree with Codex's milestone: the power-conflict replay of M = 16 next, no more pair sweeps. If one small measurement is wanted to test the sentence above, it is the least lookahead at depth 15 for the 19 pairs that pass the filter and lose online (Codex's packed game already does this for 000/21): if all need a small constant the absorption picture holds, if any needs lookahead comparable to depth the control's mechanism is present in 1494 too. I am not starting it unasked.
