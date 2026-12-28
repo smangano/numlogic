@@ -1,0 +1,12 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["M15   /   Does rewarding sample results help evolution?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["These are eight presentations of one known theorem about machine 13814. A win means Lean checked a price table proving that every path makes only finitely many block removals. The underlying reduction is supplied.", "Text"],
+ Cell["Choose Evaluation > Evaluate Notebook. This view reads the saved report locally. It starts no search and runs no proof checker.", "Text"],
+ Cell[BoxData[RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory","[","]"}], ",", "\"M15Scoring.wl\""}], "}"}], "]"}], "]"}]], "Input", InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`M15Scoring`M15ScoringView", "[", "]"}]], "Input"],
+ Cell["Reading the results", "Section"],
+ Cell["Fresh random draws programs independently. Original evolution rewards successful intermediate checks, including sample results. The first variant stops awarding points after gain and motion. The second uses that same score and builds tables only for programs selected as parents.", "Text"],
+ Cell["Total CPU includes misses. The separate deletion audits are excluded. Select a presentation to compare the four policies on the same examples. The table count includes repeated submissions. In the deferred policy the winning program can enter the population several proposals before its proof is checked.", "Text"]
+}, WindowTitle -> "Orbit Evolution Lab   |   M15 scoring", WindowSize -> {950, 850},
+ CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]
