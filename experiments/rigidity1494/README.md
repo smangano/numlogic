@@ -2,7 +2,7 @@
 
 [Results and interpretation](../../notes/1494-rigidity-pilot.md) · [Pilot table](../../results/rigidity1494/bounds.csv) · [Original design](../../notes/rigidity-proposal.md)
 
-Run from the repository root with Python 3.10 or later. Keep assertions enabled. No Python packages are required.
+Run from the repository root with Python 3.10 or later. Keep assertions enabled. No Python packages are required for the pilot. The separate [symbolic lift search and both solver replays](../../notes/1494-symbolic-search.md#replay) use python-sat.
 
 ~~~sh
 python3 -B experiments/rigidity1494/controls.py | cmp results/rigidity1494/controls.json -

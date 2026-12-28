@@ -4,6 +4,8 @@
 
 **Open.** Start at 2. Before each tick we may leave the low bit alone or flip it. Can we reach arbitrarily large integers? Lean verifies a **116-bit** endpoint and an exact test for extending a path by one bit. The same test can fail on every extension the next time around.
 
+**Follow-up.** [Replaying the witness as 114 successive lifts](1494-repeated-lifts.md) reveals 23 rounds of the same wait pattern and a specific obstruction to one more lift.
+
 There is a reason to care about either answer.
 
 * **If bounded**, every ordinary orbit of 1494 eventually repeats. One constant bounds the number of bits any seed can gain, regardless of how wide it was to start with.

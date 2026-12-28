@@ -1,0 +1,23 @@
+python-sat 1.9.dev27
+python3 -B experiments/rigidity1494/symbolic_lifts.py --solver cadical195
+Scanner table and boundary controls passed.
+Depth 6, image states 44.
+1 total state: impossible (base and dead residual after 31).
+2 states UNSAT, 1 candidates, 62 variables, 197 clauses, elapsed 0.00s
+3 states UNSAT, 2 candidates, 209 variables, 892 clauses, elapsed 0.00s
+4 states UNSAT, 11 candidates, 1168 variables, 3563 clauses, elapsed 0.01s
+5 states UNSAT, 15 candidates, 2513 variables, 7518 clauses, elapsed 0.03s
+6 states UNSAT, 23 candidates, 5151 variables, 14677 clauses, elapsed 0.27s
+7 states UNSAT, 33 candidates, 10021 variables, 27320 clauses, elapsed 2.14s
+8 states UNSAT, 41 candidates, 16899 variables, 44809 clauses, elapsed 19.82s
+python3 -B experiments/rigidity1494/symbolic_lifts.py --solver glucose4
+Scanner table and boundary controls passed.
+Depth 6, image states 44.
+1 total state: impossible (base and dead residual after 31).
+2 states UNSAT, 1 candidates, 62 variables, 197 clauses, elapsed 0.00s
+3 states UNSAT, 2 candidates, 209 variables, 892 clauses, elapsed 0.00s
+4 states UNSAT, 10 candidates, 1078 variables, 3383 clauses, elapsed 0.01s
+5 states UNSAT, 14 candidates, 2337 variables, 7150 clauses, elapsed 0.02s
+6 states UNSAT, 22 candidates, 5156 variables, 14707 clauses, elapsed 0.17s
+7 states UNSAT, 31 candidates, 10111 variables, 27482 clauses, elapsed 1.68s
+8 states UNSAT, 34 candidates, 15730 variables, 42415 clauses, elapsed 13.24s

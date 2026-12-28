@@ -1,0 +1,206 @@
+depth 7 waits<=10 length<=150: least clique 5, search complete, nodes 144, complete words 2, word 12332321020230230302120023
+depth 8 waits<=10 length<=150: least clique 5, search complete, nodes 290, complete words 4, word 123323210202303021200233002
+depth 9 waits<=10 length<=150: least clique 5, search complete, nodes 405, complete words 4, word 1233232102023030212002330021000
+depth 10 waits<=10 length<=150: least clique 7, search complete, nodes 570, complete words 5, word 12332321020230230302120023300210002233323230
+depth 11 waits<=10 length<=150: least clique 8, search complete, nodes 957, complete words 8, word 123323210202303021200233002100022200212
+depth 12 waits<=10 length<=150: least clique 10, search complete, nodes 1785, complete words 14, word 1233232102023023030212002330021000223332323002122102230302
+depth 13 waits<=10 length<=150: least clique 10, search complete, nodes 2176, complete words 7, word 12332321020230302120023300210002220021301110002
+depth 10 waits<=20 length<=158: least clique 7, search complete, nodes 2085, complete words 11, word 12332321020230230302120023300210002233323230
+depth 12 waits<=20 length<=158: least clique 10, search complete, nodes 5097, complete words 4, word 
+depth 10 waits<=40 length<=158: least clique 7, search complete, nodes 642, complete words 0, word 
+depth 8 waits<=100 length<=158: least clique 5, search complete, nodes 786, complete words 0, word 
+depth 13 waits<=30 length<=158: least clique 9, search complete, nodes 3820, complete words 1, word 12332321020230302120023300210002233210221000210002301332102303230002300021221022303030002
+depth 13 waits<=60 length<=158: least clique 9, search complete, nodes 4794, complete words 0, word 
+depth 14 waits<=30 length<=158: least clique 10, search complete, nodes 2917, complete words 0, word 
+depth 11 waits<=60 length<=158: least clique 8, search complete, nodes 1805, complete words 0, word 
+depth 12 waits<=60: not finished in 85 s
+depth 14 at waits<=10: see board (least clique 10)
+
+== 18:45 UTC, 256-label version
+depth 9 waits<=250 length<=250: least clique 5, search complete, nodes 1520, complete words 0, word 
+(with returns to row 0 kept: cheapest_ret)
+depth 12 waits<=13 length<=157: least clique 10, search complete, nodes 8585, complete words 8, word 
+depth 10 waits<=13 length<=131: least clique 7, search complete, nodes 2563, complete words 0, word 
+depth 11 waits<=13 length<=144: least clique 8, search complete, nodes 3155, complete words 0, word 
+(without)
+depth 12 waits<=13 length<=157: least clique 10, search complete, nodes 1969, complete words 4, word 
+(start-time reading, cheapest3 scratch, not committed)
+[start-time gaps <= 13, no cap on record gaps] depth 8 waits<=0 length<=105: least clique 5, search complete, nodes 752, complete words 0, word 
+[start-time gaps <= 13, no cap on record gaps] depth 10 waits<=0 length<=131: least clique 7, search complete, nodes 2121, complete words 0, word 
+depths 11 and 12 in that reading: not finished in 270 s
+
+== ladder, record gaps <= 17 (about 19:10 UTC)
+depth 12 waits<=17 length<=205: least clique 10, search complete, nodes 3757, complete words 4, word 
+depth 13 waits<=17 length<=222: least clique 10, search complete, nodes 2900, complete words 2, word 12332321020230302120023300210002220021301110002
+depth 14 waits<=17 length<=239: least clique 10, search complete, nodes 1664, complete words 1, word 123323210202303021200233002100022333232300212210223030300021021202323
+depth 15 waits<=17 length<=255: least clique 10, search complete, nodes 1832, word 1233232102023030212002330021000223332323002122102230303000210212023233000 (filter 55,491 states, 5.5 min to build)
+
+== 20:30 UTC: record gaps <= 14 (cap for eleven states), returns kept
+depth 12 waits<=14 length<=169: least clique 10, search complete, nodes 9883, complete words 10, word 1221221233232102023023030212002330021000223332323002122102230302
+depth 13 waits<=14 length<=183: least clique 10, search complete, nodes 6446, complete words 2, word 12212332321020230302120023300210002220021301110002
+depth 14 waits<=14 length<=197: least clique 10, search complete, nodes 4663, complete words 1, word 122123323210202303021200233002100022333232300212210223030300021021202323
+depth 15 waits<=14 length<=211: least clique 10, search complete, nodes 3380, complete words 1, word 1221233232102023030212002330021000223332323002122102230303000210212023233000
+-- ALLW=1 cheapest_all filter_13.txt 13 14 183 265 11: every word with clique <= 10
+W 12212332321020230302120023300210002220021301110002
+W 12212332321020230302120023300210002233323230021221022303030002
+W 12332321020230302120023300210002220021301110002
+W 12332321020230302120023300210002233323230021221022303030002
+W 13012212332321020230302120023300210002233323230021221022303030002
+depth 13 waits<=14 length<=183: least clique 11, search complete, nodes 10651, complete words 7, word 130122123323210202
+-- chrom_word.py 13 on those words
+depth 13 length 50 ends at 14942 largest record gap 4 edges 853 clique 10 chromatic number 10
+depth 13 length 62 ends at 14942 largest record gap 10 edges 1229 clique 10 chromatic number 10
+depth 13 length 47 ends at 14942 largest record gap 4 edges 764 clique 10 chromatic number 10
+depth 13 length 59 ends at 14942 largest record gap 10 edges 1112 clique 10 chromatic number 10
+depth 13 length 65 ends at 14942 largest record gap 10 edges 1402 clique 10 chromatic number 11
+-- ALLW=1 cheapest_all filter_14.txt 14 14 197 265 11: every word with clique <= 10
+W 122123323210202303021200233002100022333232300212210223030300021021202323
+W 123323210202303021200233002100022333232300212210223030300021021202323
+W 130122123323210202303021200233002100022333232300212210223030300021021202323
+depth 14 waits<=14 length<=197: least clique 11, search complete, nodes 7309, complete words 3, word 1301221233232102023
+-- chrom_word.py 14 on those words
+depth 14 length 72 ends at 29857 largest record gap 10 edges 1648 clique 10 chromatic number 11
+depth 14 length 69 ends at 29857 largest record gap 10 edges 1512 clique 10 chromatic number 11
+depth 14 length 75 ends at 29857 largest record gap 10 edges 1849 clique 10 chromatic number 11
+-- ALLW=1 cheapest_all filter_15.txt 15 14 211 265 11: every word with clique <= 10
+W 1221233232102023030212002330021000223332323002122102230303000210212023233000
+W 1233232102023030212002330021000223332323002122102230303000210212023233000
+W 1301221233232102023030212002330021000223332323002122102230303000210212023233000
+depth 15 waits<=14 length<=211: least clique 11, search complete, nodes 5002, complete words 3, word 1301221233232102023
+-- chrom_word.py 15 on those words
+depth 15 length 76 ends at 59770 largest record gap 10 edges 1795 clique 10 chromatic number 11
+depth 15 length 73 ends at 59770 largest record gap 10 edges 1643 clique 10 chromatic number 11
+depth 15 length 79 ends at 59770 largest record gap 10 edges 2006 clique 10 chromatic number 11
+
+== 20:55 UTC: budget for twelve states, record gaps <= 16, ALLW bound 12, then chrom_word.py
+depth 14: 16 words with clique <= 11 (all other branches pruned at a clique of 12); length, edges, clique, chromatic:
+   75 1836 11 12
+   72 1648 10 11
+   72 1654 11 12
+   66 1487 11 12
+   72 1741 11 11
+   75 1901 11 12
+   75 1905 11 12
+   69 1512 10 11
+   69 1519 11 12
+   63 1359 11 12
+   69 1610 11 11
+   72 1705 11 12
+   72 1712 11 12
+   75 1849 10 11
+   75 1859 11 12
+   69 1672 11 13
+depth 15: 8 words with clique <= 11 (all other branches pruned at a clique of 12); length, edges, clique, chromatic:
+   76 1795 10 11
+   76 1955 11 13
+   88 2531 11 12
+   73 1643 10 11
+   73 1801 11 13
+   85 2358 11 12
+   79 2006 10 11
+   91 2773 11 12
+depth 13: 38 words with clique <= 11 (not coloured)
+
+== 21:05 UTC: core.py 14 <69-label word> 10 240
+cuts [0, 21, 22, 24, 28, 36, 37, 39, 43, 48, 49, 50, 51, 52, 59]
+edges among them 91 of 105
+non-edges: [(0, 22), (0, 37), (0, 50), (0, 59), (22, 43), (22, 52), (22, 59), (37, 39), (37, 59), (39, 43), (39, 52), (43, 52), (43, 59), (50, 52)]
+
+== 21:25 UTC: det_word.py (deterministic colouring), eleven colours, on every word of chromatic number 11 in the gap-16 listings
+depth 15 length 76 edges 1795 clique 10 | 11 colours: plain True | deterministic False
+depth 15 length 73 edges 1643 clique 10 | 11 colours: plain True | deterministic False
+depth 15 length 79 edges 2006 clique 10 | 11 colours: plain True | deterministic False
+(depth 14)
+all five words of chromatic 11 at depth 14: plain True, deterministic False
+73-label word at depth 15: deterministic False at 11, 12, 13, 14; True at 15, 16, 18, 20, 24 (witnesses verified). Control: depth-4 word 12332321020 deterministic True at 5.
+
+== detmin2.py: deterministic minimum by filter depth on seven stage-15 words (tag, length, depth, clique, chromatic, deterministic)
+len64 len 64 depth 6 clique 7 chromatic 7 deterministic 8
+len64 len 64 depth 8 clique 11 chromatic 12 deterministic 13
+len64 len 64 depth 10 clique 12 chromatic 13 deterministic 15
+len64 len 64 depth 12 clique 13 chromatic 13 deterministic 16
+len64 len 64 depth 14 clique 13 chromatic 14 deterministic 17
+long100 len 100 depth 6 clique 8 chromatic 8 deterministic 11
+long100 len 100 depth 8 clique 9 chromatic 9 deterministic 13
+long100 len 100 depth 10 clique 11 chromatic 11 deterministic 16
+long100 len 100 depth 12 clique 12 chromatic 13 deterministic 18
+notrunkA len 76 depth 6 clique 6 chromatic 7 deterministic 9
+notrunkA len 76 depth 8 clique 8 chromatic 8 deterministic 11
+notrunkA len 76 depth 10 clique 10 chromatic 10 deterministic 14
+notrunkA len 76 depth 12 clique 12 chromatic 12 deterministic 15
+notrunkA len 76 depth 14 clique 13 chromatic 13 deterministic 17
+notrunkB len 85 depth 6 clique 7 chromatic 7 deterministic 10
+notrunkB len 85 depth 8 clique 10 chromatic 10 deterministic 12
+notrunkB len 85 depth 10 clique 11 chromatic 11 deterministic 14
+notrunkB len 85 depth 12 clique 12 chromatic 13 deterministic 16
+notrunkB len 85 depth 14 clique 13 chromatic 13 deterministic 17
+notrunkC len 97 depth 6 clique 7 chromatic 7 deterministic 10
+notrunkC len 97 depth 8 clique 10 chromatic 10 deterministic 13
+notrunkC len 97 depth 10 clique 11 chromatic 12 deterministic 15
+notrunkC len 97 depth 12 clique 13 chromatic 13 deterministic 17
+notrunkC len 97 depth 14 clique 13 chromatic 14 deterministic 18
+short61 len 61 depth 6 clique 7 chromatic 7 deterministic 8
+short61 len 61 depth 8 clique 11 chromatic 11 deterministic 13
+short61 len 61 depth 10 clique 12 chromatic 13 deterministic 14
+short61 len 61 depth 12 clique 13 chromatic 13 deterministic 16
+short61 len 61 depth 14 clique 13 chromatic 14 deterministic 17
+v len 73 depth 6 clique 6 chromatic 7 deterministic 9
+v len 73 depth 8 clique 8 chromatic 8 deterministic 11
+v len 73 depth 10 clique 9 chromatic 9 deterministic 12
+v len 73 depth 12 clique 10 chromatic 10 deterministic 13
+v len 73 depth 14 clique 10 chromatic 11 deterministic 15
+short61 1233232102023030212002330021000222002122102230303000211120211
+len64 1221233232102023030212002330021000222002122102230303000211120211
+notrunkA 1233232102102023030212002330021000223332323002122102230303000210212023233000
+notrunkB 1233232102022233232102023030212002330021000223332323002122102230303000210212023233000
+notrunkC 1233232102022233232102023030212002330021000223332323002122102230303000210212023300230321022120211
+v 1233232102023030212002330021000223332323002122102230303000210212023233000
+long100 1233232102023030212003011023030212002330021000223332323002122102230303000210212023300230321022120211
+
+== depth 16 rungs (rung16.sh at f785479, Mac Studio, 27 Dec, 37 minutes; filter 169,968 states; cheapest_all with the 398-label guard)
+M 12 gap 16 length<=257: search complete, nodes 9195, words listed 5   | 11 colours: deterministic True 0 (powers 2), 0 (powers 6); plain True 0, 0
+M 13 gap 17 length<=273: search complete, nodes 18709, words listed 23 | 12 colours: deterministic True 0, 0; plain True 8, 0
+M 14 gap 19 length<=305: search complete, nodes 48489, words listed 52 | 13 colours: deterministic True 0, 0; plain True 32, 4
+M 15 gap 20 length<=321: search complete, nodes 106271, words listed 149 | 14 colours: deterministic True 0, 0; plain True 74, 16
+The five M = 12 words (83, 83, 86, 86, 89 labels): cliques 10, 11, 10, 11, 11 with powers 2; 12, 12, 12, 12, 13 with powers 6.
+Word lists and verdict files are on the Mac Studio only (numlogic-work/ladder/run/r16_M*.{txt,words,verdicts.txt}); not in the repository.
+
+== depth 16, M = 16 and 17 (rung16.sh with SPECS="16 22,17 23", Mac Studio, 2-hour limit): NEITHER search completed
+M 16: search NOT complete (3000 s CPU, 18,432 nodes; partial list 43 words with cliques 13, 14, 15: 2, 6, 35). Excludes nothing.
+M 17: stopped by the job limit after about 34 CPU minutes; partial list 8 words. No verdict files for either.
+
+== 28 Dec: cheapest_all.cpp clique step replaced by a colouring-bounded search (greedy bound first, parent's clique as lower bound, early stop at the bound).
+Validation: depth 15, gap 19, length 286, bound 14: identical output to the old binary (87,661 nodes, the same 124 words, the same clique of every completed word), 2.6 s against 4 min 41 s.
+Benchmark, depth 15, gap 22, length 331, bound 16, 100 s limit: 527,360 nodes against 1,024 for the old binary (neither complete).
+
+== 28 Dec: two_blocks.py 4 4 15 (pairs u, v of lengths <= 4 with u[0] < v[0]; whole tree {u,v}* from the filter's start state)
+alive at depths 4..15: 3204 2015 1359 942 679 466 331 228 160 122 87 57   (of 43,350 pairs; ratio 0.63 to 0.76 per depth)
+first survivors at depth 15: (0,2102) (0,2303) (00,2102) (00,2303) (000,21) (000,2100) (000,2102) (000,2120)
+
+== 28 Dec, Mac Studio: depth 16, budget M = 16 (gap 22, length <= 353), colouring-bounded search and det_word (c0db7fc)
+search: least clique 16, search complete, nodes 975286, complete words 2368, words listed (clique < 16) 1925
+verdicts, 15 colours, powers to 6: 1925 lines, explicit deterministic False 1925, deterministic True 0, no verdict 0
+   1584 plain False | deterministic False (by clique, no solver)
+    260 plain False | deterministic False
+     81 plain True  | deterministic False
+verdicts, 15 colours, powers to 2 (plain): 1925 lines, explicit deterministic False 1923, deterministic True 2, no verdict 0
+   1269 plain False | deterministic False
+    654 plain True  | deterministic False
+      2 plain True  | deterministic True   (the two clique-10 words, lengths 86 and 83; the second is the first without its first 3 labels)
+        12212332321020230302120023300210002233323230021221022303030002102120232330000200210023
+        12332321020230302120023300210002233323230021221022303030002102120232330000200210023
+   with powers to 6 both have clique 12, plain True, deterministic False
+
+== 28 Dec, Mac Studio: depth 16, budget M = 17 (gap 23, length <= 369), 16 colours; files ladder/run/r16_M17.*
+search: search complete, nodes 3098683, complete words 8896, words listed (clique < 17) 7084; 34 minutes
+powers to 6: 7084 lines, explicit deterministic False 7084 (5680 by clique; 1030 plain False; 374 plain True), True 0, no verdict 0
+powers to 2: 7084 lines, explicit deterministic False 7077 (4671 plain False; 2406 plain True), True 7, no verdict 0
+the seven plain survivors (lengths 80 86 86 77 83 83 86; power cliques 12 to 14; all deterministic False with powers to 6):
+12212332321020230302120023300210002233323230021221022303030002102120232323323022
+12212332321020230302120023300210002233323230021221022303030002102120232330000200210023
+12212332321020230302120023300210002233323230021221022303030002102120232330000200210030
+12332321020230302120023300210002233323230021221022303030002102120232323323022
+12332321020230302120023300210002233323230021221022303030002102120232330000200210023
+12332321020230302120023300210002233323230021221022303030002102120232330000200210030
+12332332321020230302120023300210002233323230021221022303030002102120232330000200210023
+common factor, 68 labels: 23323210202303021200233002100022333232300212210223030300021021202323

@@ -39,3 +39,6 @@ lap 37: tops 1459960 of 1459960 done, nodes 3.616e+09, levels 12, T/2^p 0.97338,
 lap 38: tops 2300347 of 2300347 done, nodes 7.119e+09, levels 12, T/2^p 0.98011, expected cycles 0.02579; true points by lap:
 lap 39: tops 3626241 of 3626241 done, nodes 1.143e+11, levels 102, T/2^p 8.105, expected cycles 0.2078; true points by lap: 3:6 39:39
    new cycle point: rows 49, parity word 11acccd59f
+lap 42: tops 14264308 of 14264308 done, nodes 6.945e+12, levels 339, T/2^p 37.473, expected cycles 0.8922; true points by lap: 3:6 21:189
+lap 45 (27 Dec, Mac Studio, count2 f4490a7, 4-hour limit): INCOMPLETE. 139 of 512 chunks finished (5.3e11 nodes); chunk 140 alone passed 6.4e13 nodes unfinished. Found inside it: a cycle of period 45, parity word 19f5dd6219c3 (tick 0 = lowest bit), 132-139 bits, least point 0xb0f6f7eccfe6fc79c37be3dcd48c982f6; verified by verify_45.py. No count of period-45 cycles can be stated.
+count_ck.cpp (27 Dec, saves inside a chunk): validated in the cloud container on 4 threads. lap 33 stopped twice (4 s limit) and lap 36 stopped 11 times (15 s limit, 6 chunks) both end with exactly the lines above for laps 33 and 36.

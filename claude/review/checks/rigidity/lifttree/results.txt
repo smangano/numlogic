@@ -1,0 +1,36 @@
+== lifttree 7 200 6000000
+level  43: rows        42  paths 1.7693e+37  rate 2.878  first gap 4  peak 331
+level  44: rows         0  paths 0.0000e+00  rate 0.000  first gap 0  peak 221
+extinct
+== lifttree 9 200 6000000
+level  42: rows        90  paths 1.4893e+40  rate 3.177  first gap 4  peak 841
+level  43: rows        42  paths 9.1254e+38  rate 3.010  first gap 4  peak 483
+level  44: rows         0  paths 0.0000e+00  rate 0.000  first gap 0  peak 355
+extinct
+== lifttree 10 200 6000000 (stopped by a 55 s limit)
+D = 10. level: distinct rows, paths, log2(paths)/level, smallest gap used
+level   4: rows         1  paths 2.1163e+06  rate 5.253  first gap 1  peak 6
+level   8: rows         1  paths 1.7279e+12  rate 5.082  first gap 4  peak 15
+level  12: rows         5  paths 3.9265e+18  rate 5.147  first gap 4  peak 30
+level  16: rows        14  paths 4.3470e+23  rate 4.908  first gap 4  peak 64
+level  20: rows        35  paths 6.9795e+29  rate 4.957  first gap 4  peak 115
+level  24: rows        91  paths 1.0002e+36  rate 4.983  first gap 4  peak 166
+level  28: rows       193  paths 3.9057e+42  rate 5.053  first gap 4  peak 352
+level  32: rows       483  paths 1.1041e+49  rate 5.091  first gap 4  peak 882
+level  36: rows      1242  paths 6.0375e+55  rate 5.147  first gap 4  peak 2130
+level  40: rows      3082  paths 3.6610e+62  rate 5.196  first gap 4  peak 4646
+level  44: rows      7229  paths 2.2904e+69  rate 5.237  first gap 4  peak 11221
+level  48: rows     15334  paths 1.9237e+76  rate 5.279  first gap 4  peak 25919
+level  52: rows     33188  paths 1.1950e+83  rate 5.307  first gap 4  peak 59189
+level  56: rows     75301  paths 6.9621e+89  rate 5.329  first gap 4  peak 133525
+level  60: rows    159541  paths 3.8151e+96  rate 5.347  first gap 4  peak 288535
+level  64: rows    353477  paths 1.7629e+103  rate 5.359  first gap 4  peak 602979
+level  64: rows    353477  paths 1.7629e+103  rate 5.359  first gap 4  peak 602979
+== lifttree 13 200 6000000 (stopped by a 55 s limit), last line
+level  62: rows    238196  paths 1.8796e+106  rate 5.694  first gap 4  peak 601804
+== lifttree_check.py 4 6 7 8 9
+D 4: extinct at level 37 | rows at levels 33, 41, 43: [43, None, None] | largest level size 54
+D 6: extinct at level 37 | rows at levels 33, 41, 43: [43, None, None] | largest level size 54
+D 7: extinct at level 44 | rows at levels 33, 41, 43: [148, 145, 42] | largest level size 257
+D 8: extinct at level 44 | rows at levels 33, 41, 43: [148, 145, 42] | largest level size 257
+D 9: extinct at level 44 | rows at levels 33, 41, 43: [148, 145, 42] | largest level size 257

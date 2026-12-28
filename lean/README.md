@@ -260,6 +260,61 @@ run `lake build --wfail SmallMachine1494WindowOrbit`. The checked-in resolution 
 For [1494 with the lowest bit free](../notes/1494-free-bit.md#replay),
 run `lake build --wfail SmallMachine1494EveryCut SmallMachine1494Lift SmallMachine1494FreeRay`.
 These targets import the exchange, projection and finite witness proofs.
+For the [symbolic lift criterion and the direct five-state lower bound](../notes/1494-symbolic-search.md#replay),
+run `lake build --wfail SmallMachine1494SymbolicBound`. The SAT exclusion through eight states is separate.
+For [the 1494 memory bounds and exact first-record thresholds](../notes/1494-symbolic-depth.md#replay),
+build `SmallMachine1494SymbolicSix`, `SmallMachine1494SymbolicEleven` and
+`SmallMachine1494SymbolicTwelve` with `lake build --wfail`. Lean checks the general record-gap
+bound, both control choices after returns to zero, the nine-tick exclusion and both positive paths.
+The [eleven-state proof](SmallMachine1494SymbolicEleven.lean) uses ten incompatible cuts.
+The [twelve-state proof](SmallMachine1494SymbolicTwelve.lean) checks the depth-14
+filter and exhausts the tree with eleven-cut witnesses or a
+[fifteen-cut coloring obstruction](SmallMachine1494SymbolicCore.lean) on a common suffix.
+For the exponential word count and fixed-product obstruction, run
+`lake build --wfail SmallMachine1494SymbolicGrowth SmallMachine1494SymbolicProducts`.
+The [fixed-sample cut counts](../notes/1494-symbolic-cuts.md) are separate Python checks.
+For [the four-cut clique, five-color theorem and six-state lower bound](../notes/1494-compulsory-cuts.md#replay),
+run `lake build --wfail SmallMachine1494SymbolicAnchors`. This also checks the
+depth-six filter in both directions, the exact list of 89 nonempty factors and
+the first-arrival normalization theorem. The fixed-offset measurements are separate Python checks.
+For [individual path colors and the chain transfer](../notes/1494-individual-cuts.md#replay),
+run `lake build --wfail SmallMachine1494SymbolicContrast SmallMachine1494SymbolicStageColors`.
+The minimum number of colors on the final word is five at both depths five and six.
+For the [equal-successor rule](../notes/1494-individual-cuts.md#can-eleven-colors-respect-deterministic-transitions)
+and the [thirteen-state lower bound](SmallMachine1494SymbolicThirteen.lean), run
+`lake build --wfail SmallMachine1494SymbolicThirteen`. Lean verifies the depth-15 filter,
+every branch with record gaps at most sixteen and the [two lists of cuts](SmallMachine1494SymbolicDetBlock.lean)
+that exclude deterministic eleven-colorings on a block common to all eight exceptions.
+The [replay instructions](../notes/1494-individual-cuts.md#replay) include optional Python and Z3 checks.
+For the [fourteen- and fifteen-state bounds and the fixed-depth limitation](../notes/1494-deterministic-memory.md),
+run `lake build --wfail SmallMachine1494SymbolicFifteen SmallMachine1494SymbolicBoundedDepth`.
+These check the restart after returns to zero, the table of impossible continuations,
+the depth-15 record tree, all 22 coloring exclusions and a general bound at fixed depth.
+The [replay instructions](../notes/1494-deterministic-memory.md#replay) also give the independent
+arithmetic and Z3 checks and the separate positive coloring example.
+For the [sixteen-state lower bound](../notes/1494-deterministic-memory.md#sixteen-states-at-depth-16),
+run `lake build --wfail SmallMachine1494SymbolicSixteen`. The [main theorem](SmallMachine1494SymbolicSixteen.lean)
+uses the depth-16 filter, both children of each fork and 23 deterministic coloring exclusions.
+Neither the candidate list nor any solver result enters as a premise.
+For the [seventeen-state lower bound](../notes/1494-deterministic-memory.md#seventeen-states-by-repeating-a-loop),
+run `LEAN_NUM_THREADS=2 lake build --wfail SmallMachine1494SymbolicSeventeen SmallMachine1494SymbolicPowerChecks`.
+The [transfer](SmallMachine1494SymbolicPowerTransfer.lean) uses the closed ray to justify every power
+of a loop. The [main proof](SmallMachine1494SymbolicSeventeen.lean) checks the gap-22 tree and
+133 block exclusions using powers up to six. The two ordinary splice survivors are separate
+[computational controls](../experiments/rigidity1494/check_seventeen.py).
+For the [infinite-path criterion](../notes/1494-deterministic-memory.md#one-infinite-path-for-a-fixed-budget),
+run `lake build --wfail SmallMachine1494SymbolicRayCuts SmallMachine1494SymbolicRayLifts SmallMachine1494SymbolicFalseLoop`.
+These prove compactness for fixed deadlines and colors, the obstruction to bounded starts,
+and coherent lifts for each individual crossing. Exclusion of all finite palettes remains open.
+For the [1494 two-loop criterion and short exclusions](../notes/1494-two-loops.md#replay),
+run `lake build --wfail SmallMachine1494SymbolicLoopBranches SmallMachine1494SymbolicLoopChecks SmallMachine1494SymbolicLoopBound`.
+These check closure under observed transitions, infinite histories for individual branches,
+the bound on graph return lengths and the exclusion of noncommuting returns of length at most two.
+For the [1494 lookahead game](../notes/1494-lookahead.md#replay),
+run `lake build --wfail SmallMachine1494LookaheadControl SmallMachine1494LookaheadLimit`.
+The kernel verifies the fixed-depth game, block reductions, compactness and the exact
+`000` / `21` threshold for every depth and window. The numerical proof packs sets of
+boundaries into integers and has no external solver or Python dependency.
 For the [1494 right wall, fixed intervals and lap profiles](../notes/1494-right-wall.md#replay),
 run `lake build --wfail SmallMachine1494RightOrbit`. These general bounds use induction.
 For the [315 classification, absorption and ranking proofs](../notes/315-independent.md#reproduction-and-limits),

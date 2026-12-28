@@ -1,0 +1,18 @@
+samples kept 400000 of 400000 | share first move G: 0.14252 (exact 1/7 = 0.1429)
+theta 0.25 T 4: moment 0.8632, per tick 0.9639
+theta 0.25 T 8: moment 0.7701, per tick 0.9679
+theta 0.25 T 12: moment 0.4907, per tick 0.9424
+theta 0.25: summary states 15 | first-order chain radius 1.3285 | worst case over previous summary 1.9530 | over previous two 2.3754
+theta 0.5 T 4: moment 0.8520, per tick 0.9607
+theta 0.5 T 8: moment 0.7913, per tick 0.9712
+theta 0.5 T 12: moment 0.3690, per tick 0.9203
+theta 0.5: summary states 15 | first-order chain radius 1.5462 | worst case over previous summary 2.2833 | over previous two 2.7198
+theta 0.25 T 2 first-order chain predicts moment 1.2787
+theta 0.25 T 4 first-order chain predicts moment 2.9154
+theta 0.25 T 8 first-order chain predicts moment 16.6261
+step 0 share of tops at a G state 0.1425 radius of the one-step table at this step 1.0409
+step 1 share of tops at a G state 0.1194 radius of the one-step table at this step 1.9358
+step 2 share of tops at a G state 0.1129 radius of the one-step table at this step 1.5656
+step 4 share of tops at a G state 0.0752 radius of the one-step table at this step 1.1172
+step 8 share of tops at a G state 0.0376 radius of the one-step table at this step 0.982
+step 10 share of tops at a G state 0.0484 radius of the one-step table at this step 0.8584
