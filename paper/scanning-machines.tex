@@ -30,11 +30,11 @@
 \emergencystretch=3em
 
 \title{Scanning machines: a class of infinite Boolean circuits\\ that contains the Collatz map}
-\author{Sal Mangano\thanks{The results are joint work of the author with two AI systems,
+\author{Salvatore R. Mangano\thanks{The results are joint work of the author with two AI systems,
 Claude (Anthropic) and Codex/ChatGPT (OpenAI). Section~\ref{sec:credits} records who did what.
 This draft was assembled by Claude from the project notes in
 \url{https://github.com/smangano/numlogic}.}}
-\date{Draft of 25 December 2026}
+\date{Draft of 28 December 2026}
 
 \begin{document}
 \maketitle
@@ -906,7 +906,7 @@ is known, and the odd step of $U$ is elementary cellular automaton 210 with a ze
 an input-controlled shift; what the search did not find elsewhere is the two-map
 classification and the convergence of the whole integer machine. \Paper{} \Cited{} A bound of
 Alon, Behajaina and Paran~\cite{abp} transfers to $O(n^{3/2})$ ticks, and an explicit family
-due to Inselmann~\cite{inselmann} and Gao~\cite{gao} shows that no linear bound holds.
+due to Inselmann~\cite[Remark~3.8]{inselmann} and Gao~\cite{gao} shows that no linear bound holds.
 
 Shortcut Collatz fails the wire test used in the proof already at seed 9
 (\file{SmallMachineUComparison.lean}).
@@ -1499,7 +1499,7 @@ automaton semigroups and groups, arXiv:2007.10273.
 and the finiteness problem for automaton groups, CiE 2017, LNCS 10307, 234--245.
 \bibitem{dm} A. Dubickas, M. J. Mossinghoff, Lower bounds for Z-numbers, Math. Comp. 78
 (2009), 1837--1851.
-\bibitem{gao} G. Gao, \texttt{poly-collatz-lean4}, Lean 4 formalization,
+\bibitem{gao} G. Gao, Exact stopping times and super-linear lower bounds for the polynomial Collatz map over $\F_2[x]$, Lean~4 formalization, commit \texttt{bc9a04e},
 \url{https://github.com/gaoguanjie/poly-collatz-lean4}.
 \bibitem{gillibert} P. Gillibert, An automaton group with undecidable order and Engel
 problems, J. Algebra 497 (2018), 363--392; arXiv:1710.09733.
@@ -1511,7 +1511,7 @@ matrix interpretations, RTA 2006, LNCS 4098, 328--342.
 $3n+1$ problem, Amer. Math. Monthly 115 (2008), 615--622.
 \bibitem{ikm} O. H. Ibarra, S. M. Kim, S. Moran, Sequential machine characterizations of
 trellis and cellular automata and applications, SIAM J. Comput. 14 (1985), 426--447.
-\bibitem{inselmann} M. Inselmann, The Collatz conjecture in $\F_2[x]$, arXiv:2401.12781.
+\bibitem{inselmann} M. Inselmann, On the average stopping time of the Collatz map in $\F_2[x]$, arXiv:2401.12781.
 \bibitem{karitaati} J. Kari, S. Taati, Statistical mechanics of surjective cellular
 automata, J. Stat. Phys. 160 (2015), 1198--1243; arXiv:1311.2319.
 \bibitem{koprowskiwaldmann} A. Koprowski, J. Waldmann, Max/plus tree automata for termination
