@@ -77,7 +77,7 @@ The [histograms](../examples/m15/procedures/histograms.json) label three choices
 
 Under [fresh generation](../oel/m15program.py#L13-L51) these fields have four, two and two equally likely choices. Thus 1/16 is the probability of these **three fields**. A proof also depends on the reader, word construction, period, context and successful verification. We identified the combination after seeing the winners. Observing it in every win establishes neither its necessity nor a 1/16 chance of a proof.
 
-Evolution produced many more programs with feasible sampled prices, yet fewer with the observed combination. The relative share of that combination was about a quarter of its share in fresh random search. The two searches also spent different amounts of time per proposal. Rejection, caching, graph construction and stopping at the first win all affect these counts. The run does not isolate the effects of the fitness score, edits or computation time. Claude suggested testing the effect of removing the sample-based rewards. That comparison has not run.
+Evolution produced many more programs with feasible sampled prices, yet fewer with the observed combination. The relative share of that combination was about a quarter of its share in fresh random search. The two searches also spent different amounts of time per proposal. Rejection, caching, graph construction and stopping at the first win all affect these counts. The run does not isolate the effects of the fitness score, edits or computation time. Claude suggested testing the effect of removing the sample-based rewards. The [follow-up comparison](M15-scoring.md) reached 8/8 with the simpler score and recovered the same eight winners when table building was deferred.
 
 ### Separate deletion checks
 

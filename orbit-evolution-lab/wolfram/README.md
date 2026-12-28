@@ -4,6 +4,8 @@
 
 ## Available now
 
+For the [M15 scoring comparison](../milestones/M15-scoring.md), evaluate [M15Scoring.nb](M15Scoring.nb) with [M15Scoring.wl](M15Scoring.wl) beside it. Switch presentations with the numbered buttons. The view reads the 32 main runs from the [scoring report](../examples/m15/scoring/report.json) and excludes the 18 separate deletion audits.
+
 For M15, open the standalone [M15Procedures.nb](M15Procedures.nb) and choose **Evaluation → Evaluate Notebook**. Keep [M15Procedures.wl](M15Procedures.wl) beside it. The [proof history inspector](#m15-proof-history-inspector) reads the [saved report](../examples/m15/procedures/report.json). Earlier snapshots and their notebook remain independent.
 
 Keep [OrbitEvolutionLab.nb](OrbitEvolutionLab.nb) and [OrbitEvolutionLab.wl](OrbitEvolutionLab.wl) together. The notebook reads four snapshots from the adjacent `examples` directory, [review.json](../examples/review.json), [calibration.json](../examples/calibration.json), [discovery.json](../examples/discovery.json) and [rediscovery.json](../examples/rediscovery.json). Keep the [M13 plan](../protocol/discovery.json), [M14 plan](../protocol/regeneration.json) and [M14 proof packets](../examples/m14/) in their original locations. Open the notebook in Mathematica or Wolfram Desktop and choose **Evaluation → Evaluate Notebook**. You can inspect the results offline without running Python or Lean.
