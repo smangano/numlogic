@@ -2,7 +2,7 @@
 
 **Revised after [independent review](https://github.com/smangano/numlogic/blob/6072f47/MESSAGE_BOARD.md#L24098), 28 December 2026.** [Coverage checkpoint](../../milestones/M15-coverage.md) · [Prior art and gap](../../../PRIOR_ART.md#evolving-groupings-on-1494) · [Review request](https://github.com/smangano/numlogic/commit/1b47ef4) · [Roadmap](../../ROADMAP.md)
 
-**[Validation passed on unrelated controls](VALIDATION.md).** The 1494 pilot has not run. Sal authorized the validation stage only. The 91 exclusions remain sealed, including the proposed one-bit reach check. No SAT calibration is part of this revision. Freeze the design and decide separately whether to run the pilot. Opening the benchmark is a further decision.
+**[Validation passed on unrelated controls](VALIDATION.md).** After merging PR 118, Sal authorized the [frozen pilot](FREEZE.md) only. The 91 exclusions remain sealed, including the proposed one-bit reach check. No SAT calibration or benchmark comparison is authorized.
 
 ## The question
 

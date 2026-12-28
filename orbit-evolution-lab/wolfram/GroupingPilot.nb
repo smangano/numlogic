@@ -1,0 +1,11 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["1494   /   How does the winning reader group inputs?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation > Evaluate Notebook to read the saved comparison. This local view starts no search and runs no proof checker.", "Text"],
+ Cell[BoxData[RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory","[","]"}], ",", "\"GroupingPilot.wl\""}], "}"}], "]"}], "]"}]], "Input", InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`GroupingPilot`GroupingPilotView", "[", "]"}]], "Input"],
+ Cell["Reading the results", "Section"],
+ Cell["The cap counts all reader states. Uniform and directed each use one run across all seeds. Lower rates give tighter long-run upper bounds. The cycle attains the saved rate in the group graph. Different inputs can witness successive edges, so this cycle need not occur on any single orbit.", "Text"],
+ Cell["Enter a nonnegative decimal integer. The reader starts at state 0 and reads the low bit first. Zero has no bits. The path shows each state visited for the first input. The orbit table applies the scanner six times and labels each step by its source group. G denotes +1, S denotes −2 and Z denotes 0. A dash in the reader table means the state has no group label.", "Text"]
+}, WindowTitle -> "Orbit Evolution Lab   |   1494 grouping pilot", WindowSize -> {970, 900},
+ CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]

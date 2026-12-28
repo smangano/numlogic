@@ -4,6 +4,8 @@
 
 ## Available now
 
+For the [1494 grouping pilot](../experiments/groupings-1494/RESULTS.md), open [GroupingPilot.nb](GroupingPilot.nb) and choose **Evaluation → Evaluate Notebook**. Keep [GroupingPilot.wl](GroupingPilot.wl) beside it. The offline [view](../experiments/groupings-1494/verified/view.json) contains the winners and their ancestors. Start with seed 2 and cap 32. Compare Evolution and Directed, expand the two histories and trace a nonnegative input. The cap applies to the reported reader. The evolved reader has a larger ancestor. Rate and K give the slope and extra allowance in the upper bound on width. A counts the possible growth and shrinkage sequences through length eight. Lower values are better. The abstract cycle need not occur along an actual orbit.
+
 For the [M15 scoring comparison](../milestones/M15-scoring.md), evaluate [M15Scoring.nb](M15Scoring.nb) with [M15Scoring.wl](M15Scoring.wl) beside it. Switch presentations with the numbered buttons. The view reads the 32 main runs from the [scoring report](../examples/m15/scoring/report.json) and excludes the 18 separate deletion audits.
 
 For M15, open the standalone [M15Procedures.nb](M15Procedures.nb) and choose **Evaluation → Evaluate Notebook**. Keep [M15Procedures.wl](M15Procedures.wl) beside it. The [proof history inspector](#m15-proof-history-inspector) reads the [saved report](../examples/m15/procedures/report.json). Earlier snapshots and their notebook remain independent.

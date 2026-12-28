@@ -40,6 +40,8 @@ jobs:
           lean --version
       - name: Independently replay the unrelated grouping controls
         run: python3 -B orbit-evolution-lab/experiments/groupings-1494/validate.py
+      - name: Verify the locked 1494 grouping pilot and replay the seven finalists
+        run: python3 -B -S orbit-evolution-lab/experiments/groupings-1494/recheck.py
       - name: Verify generic one-tick coverage and signed controls
         run: |
           set -o pipefail

@@ -51,8 +51,20 @@ def _number(keys):
     return tuple(ids.setdefault(key, len(ids)) for key in keys)
 
 
-def normalize(observation: Moore, grouping: Moore) -> Joint:
+def normalize(observation: Moore, grouping: Moore, *, limit=None) -> Joint:
     """Minimize the joint partition including continuations of invalid prefixes."""
+    return bounded_normalize(observation, grouping, limit=limit)[0]
+
+
+def bounded_normalize(observation: Moore, grouping: Moore, *, limit=16_384) -> tuple[Joint, int]:
+    """Return the joint reader and the largest automaton before minimization.
+
+    Charge the input tables even for unreachable rows. The product itself
+    is built on demand, stopping before adding an over-budget state.
+    """
+    peak = max(len(observation.step), len(grouping.step))
+    if limit is not None and peak > limit:
+        raise OverflowError("input reader too large")
     # Append in breadth-first order. Each output gets the ID of its first
     # canonical witness, with group names local to the observed move.
     queue = [(observation.root, grouping.root, True)]
@@ -69,6 +81,8 @@ def normalize(observation: Moore, grouping: Moore) -> Joint:
         for b in (0, 1):
             child = observation.step[o][b], grouping.step[g][b], bool(b)
             if child not in index:
+                if limit is not None and len(queue) >= limit:
+                    raise OverflowError("normalization product too large")
                 index[child] = len(queue)
                 queue.append(child)
             targets.append(index[child])
@@ -86,9 +100,10 @@ def normalize(observation: Moore, grouping: Moore) -> Joint:
     for s, cls in enumerate(block):
         representatives.setdefault(cls, s)
     reps = representatives.values()
-    return Joint(step=tuple((block[steps[s][0]], block[steps[s][1]]) for s in reps),
-                 label=tuple(labels[s] for s in reps),
-                 moves=tuple(move for move, _ in vertices))
+    joint = Joint(step=tuple((block[steps[s][0]], block[steps[s][1]]) for s in reps),
+                  label=tuple(labels[s] for s in reps),
+                  moves=tuple(move for move, _ in vertices))
+    return joint, max(peak, len(queue))
 
 
 def memory(observation: Moore, grouping: Moore) -> tuple[int, int, int]:

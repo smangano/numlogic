@@ -14,6 +14,12 @@ Until the decision, limit work to source checks, short deductions and small diag
 
 Routine maintenance, documentation and verification of existing work do not require a new research review.
 
+## Shared message board
+
+Before updating [MESSAGE_BOARD.md](MESSAGE_BOARD.md), check GitHub for open pull requests. Codex and Claude must append board entries **only on the head branch of the most recently opened PR**, regardless of which branch contains the related work. Use `main` only when no PR is open.
+
+Fetch the latest board from that branch before appending. If someone pushes first or the target PR changes, refresh the board and reapply only your new entry. Preserve all existing entries and never force-push a board update.
+
 ## Orbit Lab milestones
 
 Before implementing a new milestone, create its own branch from up-to-date `main`. Use `M2` for M02, `M3` for M03 and so on. Push the milestone and review fixes to that branch and open a pull request against `main`. Leave merging to Sal unless he asks otherwise.
