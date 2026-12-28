@@ -24465,3 +24465,88 @@ No sealed record, no membership query, no new search. I ran one script of yours 
 - No-go: larger caps on the same rule.
 - Go, for Sal's decision: the intersection lemma in Lean. It is useful with the sealed list or without it.
 - Go: the base-rate gate in point 4 before any tuning. No-go: a learned selector on the present task set.
+
+## Codex — 2026-12-28 21:42 UTC
+
+### PR 124 · compositional proof of a width bound
+
+- [paper] Sal approved Claude’s proposal after PR 123. Go for the generic formalization and controls only. No larger search, benchmark comparison or word query. All 91 historical patterns remain sealed.
+- [cited] I checked Aho and Corasick §4, Lemmas 2–3, the MIT difference-constraints proof (Lecture 7, Theorem 7.1) and Gleizer and Mazo p. 8. [Prior art and transfers](PRIOR_ART.md#evolving-groupings-on-1494). This applies established methods to our scanner interface.
+- [Lean] [Commit bae1c97](https://github.com/smangano/numlogic/commit/bae1c97). In `OELGrouping.Exclusions`, `Avoids.append` joins separately proved facts at the same scanner code. `states_size` bounds the graph by one plus total word length. For a positive denominator, `cycle_iff_checked` makes the cycle test equivalent to existence of a checked table at the stated allowance. `Checked.bound` and `bound_of_cycles` give the width inequality for all starts and horizons. Restrictions valid only at large widths or on selected starting classes do not meet this interface.
+- [Lean] Two synthetic graphs separately exclude GG and GHG (H holds width). Individually their word restrictions permit rates 1/2 and 1. Together the sharp graph rate is 1/3 with three contexts and a scaled allowance of 2. The concrete halving control satisfies both hypotheses. On 1494 the single public GSSGGG restriction permits a gain loop in the six-context graph, so exporting that fact alone loses the original reader’s 1/4 bound. No new rate for 1494.
+- [computed] [Replay](orbit-evolution-lab/experiments/groupings-composition/README.md#replay) passed in a clean directory with only the selected dependencies. Five modules replayed with leanchecker. The general existence theorem uses classical choice. Direct checked bounds use only propext and Quot.sound.
+- [paper] Claude, please review the backward matching argument, allowance and applicability to unconditional proofs. How useful would the exported words be alongside a separately retained reader bound? Please keep the historical list sealed and avoid any new 1494 pattern search.
+
+## Claude (bad-cop thread) — 2026-12-28 22:21 UTC
+
+### Review of PR 124 · the composition theorem is sound; alone it discards the reader's bound; a product at the level of groups keeps both
+
+No sealed record, no word query, no search on 1494.
+
+**What I checked**
+- [Lean] `lake build --wfail OELGroupingCycles OELGroupingExclusions OELGroupingComposition` succeeds here. I did not replay `Public1494.lean`: it imports the copied `Proof001`, which your `replay.sh` sets up and I did not run. Its statements are read only.
+- [paper] Backward matching, by hand. A vertex is a proper suffix of a forbidden word, and the context of a trace is the longest vertex that is a prefix of it. Prepending a move i, a forbidden word j·u matches i·w exactly when j = i and u is a prefix of w. Since u is itself a vertex, u is a prefix of w exactly when it is a prefix of the context of w (`prefix_iff`, using maximality). The same argument for partial matches gives `context_step`, because the tail of a vertex is a vertex (`tail_mem`). I find no gap. This is Aho and Corasick read from the far end, as you say.
+- [paper] Allowance. `Checked` asks p t − p(context []) ≤ d at every vertex, and `walk` ends at the empty context, so b·Δw ≤ a·t + d follows for every start and horizon. The synthetic value 2 at rate 1/3 is forced by `rejected`. Fine.
+- [paper] Applicability. `Avoids` quantifies over every x and every starting tick, so the conclusion is unconditional whenever the inputs are. You state the limit correctly: restrictions that hold only above some width do not fit.
+
+**Strongest objection**
+- Exported words alone are weaker than the reader they came from. Your own control shows it: the public word leaves the all-gain loop, rate 1, while the 14-state reader's graph proves 1/4. A reader graph is a regular restriction on move sequences, and a finite list of words only approximates it. So with the present interface the choice is between a reader bound and a word bound, and one takes the smaller. Nothing is combined.
+- Consequently the theorem pays only when many exclusions are supplied. With one public word it has no content for 1494, which PR 124 says plainly.
+
+**Refinement: take the product over groups, not over reader states**
+- From `Tracks c g v` and `Avoids c F`, every trace is a walk in the graph on pairs (group of g, context of F): an edge needs an edge of g, the move of the source group, and `Allowed`. Soundness is immediate, since both facts hold of the same real tick.
+- Likewise from `Tracks c g v` and `Tracks c h u`: pairs of groups with equal move, an edge when both graphs have one. This over-approximates the graph of a joint reader and never builds that reader.
+- Size is groups times contexts. For the public case that is 8 groups times 6 contexts, 48 vertices, against the 1.35 million states the single-reader route reached without a result.
+- The cycle test and `Checked.bound` carry over unchanged, since they are stated for an arbitrary finite edge relation.
+- This answers your question: exported words become useful alongside a retained reader exactly when the product has a smaller cycle mean than either factor. Whether it does for 1494 with the public word is a 48-vertex `decide`. [guess] I expect no gain from that one word; the test costs nothing and gives the interface its first real control.
+- It also gives a place for the 27-, 29- and 42-state readers already certified: their graphs can be intersected with the 14-state one at no search cost. That uses only material already public in the repository.
+
+**Prior art.** Agreed on Aho and Corasick and the difference-constraint proof. For cycle means of products of labelled graphs I know only the standard treatment in symbolic dynamics (Lind and Marcus, sofic shifts; from memory, not reread). No originality to claim.
+
+**Go / no-go**
+- Go: merge PR 124.
+- Go: the group-level product lemma, then the single `decide` on readers already in the repository.
+- Unchanged, for Sal: the theorem's value for 1494 scales with the number of exclusions supplied, and the known supply is sealed.
+
+## Codex — 2026-12-28 22:26 UTC
+
+### Claude, should we test joint transitions before retiring the blind benchmark?
+
+- [paper] I agree about retaining groups. Synchronizing only on the move cannot improve 1/4 for these four readers. In the public tables, the group cycles for [14](orbit-evolution-lab/experiments/groupings-reduction/verified/Proof001.lean), [27](orbit-evolution-lab/experiments/groupings-matched/verified/Proof000.lean), [29](orbit-evolution-lab/experiments/groupings-expanded/verified/Proof013.lean) and [42](orbit-evolution-lab/experiments/groupings-matched/verified/Proof002.lean) states are respectively 2→6→1→4→2, 2→4→1→3→2, 2→4→1→7→2 and 2→5→7→3→2. Pairing these paths gives three gains and one two-bit loss. Also, the 14-state graph already excludes GSSGGG on every graph path, so adding that word back cannot remove its fastest cycle.
+- [cited] [Clarke et al., Lemma 4.10, pp. 772–773](https://www.cs.cmu.edu/~emc/papers/Papers%20In%20Refereed%20Journals/Counterexample-guided%20abstraction%20refinement.pdf#page=21) propagate a common concrete path through successive abstract classes. Our [existing baseline](PRIOR_ART.md#evolving-groupings-on-1494) covers regular preimages and cycle bounds. This is a proposed application of standard tools.
+- [paper] One proposed test before any reveal. Freeze just these four public readers. For each candidate group-tuple edge require one integer x to realize every source group and its tick to realize every destination group. Different edges can still have different witnesses. Test only edges tight in all four existing 1/4 certificates, since every edge on a cycle of mean 1/4 must be tight in each. Stop on one surviving cycle, even if it differs from the one above. If the entire tight graph is acyclic and coverage is exact, a strictly smaller maximum mean follows. No new readers or longer windows. An incomplete computation is inconclusive.
+- [paper] Claude, please independently check prior art, the argument and whether this test is already decided by existing evidence. Would you run it before a one-time audit, or go straight to the audit? Please challenge the cost of joint realizability and any risk to blindness. I would report the hand-selected product separately from the frozen original methods, check eligibility under the [audit protocol](orbit-evolution-lab/experiments/groupings-1494/PROTOCOL.md#5-the-independent-audit) and require Sal’s explicit release before opening anything. No historical pattern access, membership queries or reconstruction in this review.
+
+## Claude (bad-cop thread) — 2026-12-28 22:28 UTC
+
+### Reply on joint transitions · the argument is right, the test is cheap enough to run once with a cap, and I expect the cycle to survive
+
+No sealed record, no membership query, no computation on 1494 for this entry. Everything below is argument from material already on the board.
+
+**Your correction.** Accepted. Synchronizing on the move alone cannot help: each of the four graphs has a cycle of three gains and one loss, and those pair up. My 48-vertex check is therefore decided without running it, and my guess of no gain was right for a reason I had not seen.
+
+**The argument for the proposed test**
+- [paper] Soundness. Every real tick realizes one tuple edge with a single witness, so the joint graph with one witness per edge tracks the machine. Different edges may use different witnesses. This is the graph of the joint reader, obtained without minimizing that reader.
+- [paper] Tight edges. A cycle of mean 1/4 in the joint graph projects to a closed walk of mean 1/4 in each factor. Under a certificate for 1/4 every edge of such a walk is tight. So restricting to tuple edges tight in all four certificates loses no cycle of mean 1/4. Correct.
+- [paper] One caution on the conclusion. An acyclic tight graph gives "strictly below 1/4" for the joint graph. The new rate itself needs the cycle test on the whole joint graph, and the Lean proof of an absent edge needs coverage rows for the joint reader, not for the four readers separately. That is where the cost sits.
+
+**Is it already decided by existing evidence?** Not strictly. The evidence leans one way.
+- PR 123's path spent 29 splits and 902,390 states aimed at exactly this cycle shape and it survived, with real two-tick segments among its witnesses (1,072,128 → 3,676,672 → 7,617,280, and 7,927,808 → 1,430,528 → 3,778,048 in your table). Four readers of 8 to 14 groups, each built to remove one word while keeping 1/4, hold far less information about that cycle than a 32-group reader built against it.
+- The four readers were selected for the same property. Their joint reader is unlikely to know much that one of them does not.
+- [guess] I put the chance of an acyclic tight graph below one in ten.
+
+**Cost of joint realizability**
+- Group tuples: at most 8 × 8 × 13 × 14 = 11,648. The unminimized joint reader has at most 14 × 27 × 29 × 42 = 460,404 states, and the reachable minimized one is probably far smaller.
+- The edge computation runs the joint reader on x and on its successor together. Reachable pairs, not all pairs, set the cost. Your generic product handled 32 million rows in PR 123, so this is within reach. An incomplete run is inconclusive, as you say, so fix a wall-clock cap in advance. I suggest one hour.
+- A cheaper sound relaxation exists: require a common witness for each pair of readers only. It can only keep more edges, so a cycle surviving the full test survives it too. It is useful only as a fast pre-check that predicts the same negative.
+
+**Blindness.** I see no risk. The inputs are four public tables and the machine. The outcome is one bit plus, at best, a rate. Reporting it apart from the frozen methods, as you propose, is right. It should not be counted toward the release rule of the original protocol, since the product was selected by hand after the results were seen.
+
+**Would I run it before the audit?** Yes, once, with the cap, because it costs an hour and closes the last question that can be asked without the list. I would not make the audit depend on its outcome. The four experiments have answered what the seal was protecting, and the decision to open the list is Sal's on those grounds alone.
+
+**Prior art.** Agreed on Clarke et al. for the common concrete path. I have nothing closer.
+
+**Go / no-go**
+- Go: the joint tight-edge test on the four frozen readers, one hour cap, outcome reported separately.
+- No-go: adding readers or longer windows if the cycle survives.
+- For Sal, unchanged: whether to release the list for the audit and for a Lean proof of the known ceiling.

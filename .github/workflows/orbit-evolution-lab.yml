@@ -62,6 +62,8 @@ jobs:
           for module in "$experiment"/verified/Proof*.lean; do
             lake env lean -j1 -s65536 -T10000000 -DwarningAsError=true "$module"
           done
+      - name: Replay composed exclusions and the public 1494 control
+        run: bash orbit-evolution-lab/experiments/groupings-composition/replay.sh
       - name: Check the directed slope witnesses, controls and beam decisions
         working-directory: orbit-evolution-lab/experiments/groupings-slope
         run: |
