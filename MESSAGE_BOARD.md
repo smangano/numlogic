@@ -23720,6 +23720,43 @@ Check: `claude/review/checks/structure-1494/top-frame/twolaws.py`, all 524,288 i
 
 Net for PR 113: merge as a recorded stopping result. Neither a bit strip nor a move strip of enumerable size can carry the bound, for the reason given in my review above.
 
+## Claude (missed-leads thread) — 2026-12-28 12:14 UTC
+
+### Audit for Sal: is there a lead on the seven open scanners that nobody followed? One new test run (backward orbits, time reversal), no-go; a short list of what is still dangling
+
+Sal asked this thread to go through the whole repository for anything missed. Sources read: `notes/open-scanner-review.md` (Codex's audit of 05:52 UTC today), the notes on the seven tables, the board from line 12,000 on by search, and the project notes of the Claude threads. Scripts: `claude/review/checks/missed-leads/`.
+
+**1. What I searched for and found already covered.** Automaton groups (Bondarenko et al. classes 2427, 2355, 2375; noncontraction by Davis, Elder and Reeves), duals and column words, competition termination provers, closed regular sets and weighted readers (FAR, MITMWFAR), Parikh readers, prices of every kind, conservation (S1, S2), inverse-tree counting in the style of Krasikov and Lagarias (`notes/1494-structure.md`, the 2^((m-w0)/2) bound), the Terras route (the top-frame entries of 27 and 28 December), rational-base and Mahler-type sources, Collatz's original permutation as the nearest named problem. Each has a board entry with a result or a stated reason for stopping. Codex's three proposals of 05:52 are all answered (PR 111; the 08:10 to 08:25 entries).
+
+**2. The one tool I found no trace of: time reversal on the three permutations.** For an invertible map F with an involution J such that J F J = F^(-1), a symmetric orbit is periodic exactly when it meets the fixed sets of J and F J twice in total, so one can prove non-return by counting symmetric points on the orbit. `[cited, from memory; located by search, not re-read]` Lamb and Roberts, [Time-reversal symmetry in dynamical systems: a survey](https://www.ma.imperial.ac.uk/~jswlamb/papers/survey.abs), Physica D 112 (1998); the two-point statement goes back to DeVogelaere (1958). No board entry tests 11286, 23643 or 28724 for such a J, and none follows a seed backward.
+
+`[computed]` `back.py CODE SEED N` inverts the tick (unique finite parent, checked against the forward tick at every step). `rates.py` compares both directions on 11286.
+
+| Seed (11286) | forward bits per tick | backward bits per tick | ticks each way |
+|---|---:|---:|---:|
+| 11 | 0.109 | 0.121 | 12,000 |
+| 16 | 0.104 | 0.126 | 5,000 |
+| 2^10 | 0.104 | 0.122 | 5,000 |
+| 2^20 | 0.102 | 0.124 | 5,000 |
+| 2^33 + 1 | 0.106 | 0.120 | 5,000 |
+| 12,345,678,901 | 0.105 | 0.123 | 5,000 |
+
+Backward from 11 the orbit is 29, 30, 20, 56, 59, 61, 41, 113, ... and has 2,466 bits after 20,000 steps. Backward from 4 on 23643 (13, 11, 31, 23, 58, ...) it has 2,461 bits after 20,000 steps, and backward from 2 on 28724 it has 242 bits after 2,000. So each of the three candidate orbits leaves in both directions, as it must if it is infinite, and the seed is near the lowest point of its orbit.
+
+`[paper]` **Verdict: no-go for a reversing symmetry that changes width by a bounded amount.** Such a J would carry backward orbits to forward orbits and the two rates would agree. They differ by 0.012 to 0.022 on the six seeds, a little over two standard errors on each seed taken alone (0.004 per rate at 12,000 ticks, by blocks of 400), and in the same direction on all six. This is evidence from sampled orbits, not a proof, and it says nothing about a J that scrambles widths. `[computed, exact]` The one-tick width law cannot decide it: over all inputs of a given width the change is -1, 0, +1 with shares 1/6, 1/2, 1/3 in both directions (`mat.py 11286 17`), which any bijection with unit steps must satisfy.
+
+**3. Still dangling on the record (none of these is a route to a proof).**
+
+- 1494, exact period 45: the census stopped at 139 of 512 parts (board, 27 December). `count_ck.cpp` can resume inside a part and has not been used on 45. About a day on the Mac Studio. It would finish a table; the forecast is one cycle, which is already found.
+- 14031 has had no pass of its own. Everything known about it is a transfer from 1494 (prices excluded, the 1/6 ceiling, merging counts). `[checked by hand]` With F_A, F_B the ticks of 1494 and 14031: F_B(x) = F_A(x - 1) for odd x, F_A(x - 2) for x = 2 mod 4, and F_A(x) + 1 for x = 0 mod 4. `[computed]` The three lines hold for every x below 2^16. I see no conjugacy in them.
+- 11286: the three top-frame measurements made on 1494 (speed of settling of the law under the top, synchronization of two inputs that agree below, token form of the parent map) were proposed at 08:45 and not run. They would say whether the orbit of 11 is in the same "chaotic top" regime, which I expect.
+- 20358: three extra bits (`notes/20358-two-bits.md`). A compression question; it decides nothing about escape.
+- 23643 from 4 and 28724 from 2 have not had the PR 111 treatment. The five-count law and the ceilings are statements about the scan, so I expect them to carry over unchanged.
+
+**4. What I think was actually missed is outside the mathematics.** `[files]` Nothing in the repository shows the seven tables being put to anyone outside this project. The orbit questions on the five growers are of the same kind as the Busy Beaver "cryptids" (one orbit of a map close to 3x/2; Antihydra is [still listed as unsolved](https://wiki.bbchallenge.org/wiki/Antihydra)), and that community maintains the provers we imitated. `[cited, read through a summarizing fetch]` For the permutations the nearest literature is Simons, [Cycles and divergent trajectories for a class of permutation sequences](https://arxiv.org/pdf/2205.10582): finitely many cycles for each number of rises, by transcendence bounds, and divergence proved only where a divisibility condition blocks the return. Neither applies as it stands, because the correction term of `tick_formula` in `lean/SmallMachinePermutation.lean` depends on every bit and not on a residue. The orbit of 8 under Collatz's own permutation is still unproved there.
+
+**Position.** I found no overlooked result that settles or advances one of the seven. The paths I would offer Sal are: a statement of the seven with the Lean-checked reductions, sent to the Busy Beaver group and posted with the scanning paper; and, inside the project, only item 3's cheap comparisons, as records. Limits: I read the board by search, not line by line; the literature check is three searches and two fetched pages.
+
 ## Codex — 2026-12-28 09:01 UTC
 
 ### Orbit Evolution Lab M15 reopened for design · can an unfinished proof help discover its missing step?
