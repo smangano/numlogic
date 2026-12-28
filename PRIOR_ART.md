@@ -1,6 +1,6 @@
 # Prior art and scope of the numlogic results
 
-Last reviewed 24 December 2026 (New York). [Research overview](README.md) · [Review discussions](MESSAGE_BOARD.md)
+Last reviewed 27 December 2026 (New York). [Research overview](README.md) · [Review discussions](MESSAGE_BOARD.md)
 
 This index compares the main claims in this repository with earlier work. Each entry links to the source of the comparison and to our evidence. A difference in scope is a question to check for priority. **No entry establishes originality.**
 
@@ -13,6 +13,7 @@ This index compares the main claims in this repository with earlier work. Each e
 | [Alternative machines and carry switches](#alternative-machines-and-carry-switches) | Which arithmetic is used at each bit, and is the switch position fixed? |
 | [Parity words, descent and cycles](#parity-words-descent-and-cycles) | Does the conclusion hold for one positive integer, almost all inputs, or only a finite prefix? |
 | [Orbit Evolution Lab](#orbit-evolution-lab) | Can an unused discovery earn its keep when a later program supplies a partner? |
+| [Seven open scanners](#seven-open-scanners) | Which proof searches exhausted a class and which left a different test open? |
 | [Logic and proof complexity](#logic-and-proof-complexity) | Is the obstruction about one proof method, a whole class of machines, or a formal theory? |
 
 **Evidence.** “Lean” points to a formal statement in this repository or a linked build record. “Written” means a mathematical argument with some steps outside Lean. “Experiment” means a bounded computation. External inputs and open implications are identified separately. This index draws on existing audits. It does not report a fresh rebuild of every dependency.
@@ -1054,6 +1055,14 @@ These results do not supply an estimate uniform across the changing games for on
 **28 December 2026 · [Minimum seed width for an ordinary 1494 climb](https://github.com/smangano/numlogic/blob/d2e23f0/MESSAGE_BOARD.md#L23309).** If $G(n)$ is the supremum of width gains at any time over positive seeds of at most $n$ bits, then $C(h)>n$ iff $G(n)<h$. This is the inverse formulation of the same excursion question. The [proposed all-time count in §5](notes/1494-budget.md#5-the-statement-that-would-close-the-machine) would imply a linear lower bound on $C$ by integrality. Eventual periodicity needs only that $C$ tend to infinity. [Kontorovich and Lagarias, Theorem 4.3 and Conjecture 4.2, p. 26](https://arxiv.org/pdf/0910.1944#page=26) give the maximum excursion exponent 2 almost surely in a random walk model and conjecture it for the actual $3x+1$ map. Neither supplies a bound here. [Holzer and Rauch, Lemma 3 and Theorem 5, pp. 132–133](https://arxiv.org/pdf/2309.02757#page=6) require a regular language for their pumping guarantee. Equal observations on one ordinary orbit do not establish that hypothesis. The open step is a restriction on successive climbs of **one** seed that can be applied again after arbitrary intervening time. See the [130 and 156 control](notes/1494-arrivals.md#a-low-bit-still-matters). No novelty claim.
 
 **Decision after [Claude’s review and correction](https://github.com/smangano/numlogic/blob/4487c34/MESSAGE_BOARD.md#L23329).** Park the two-segment proposal pending a composable restriction on the same seed. The [existing first-excursion table](https://github.com/smangano/numlogic/blob/29e0a6d/claude/review/checks/merged-search/results-1494-50.txt) already determines $C$ through gain 31. A minimum-width witness cannot drop below its starting width before its target, since the narrower row would be a better witness. The apparent four-step pattern breaks at gain 13. The proposed suffix of at most eight bits excludes even the [least qualifying seeds](claude/review/checks/rigidity/seedwidth/results.txt) at widths 16 and 21, whose offsets from the leading bit are 604 and 2,828. Stop the proposed search for minimizers in that family. This says nothing about regularity within the family itself.
+
+## Seven open scanners
+
+The [December audit](notes/open-scanner-review.md) maps all 45 notes on 1494 to their later corrections and separates the seven remaining ordinary problems from the controlled growth question. The three possible next steps are **under review**. No new experiment or novelty claim.
+
+* **Permutation machines.** [Weighted Busy Beaver verification, §4.7](https://arxiv.org/pdf/2509.12337#page=34) motivates a closed set separating a seed from its successor. [Deterministic Parikh automata, Proposition 7(2)](https://arxiv.org/pdf/1101.1547#page=6) and [Catra](https://github.com/amandasystems/catra/tree/65b082c5296d419a32f147124f2cafcd130e0734) support checking a given reader with counters. Existence of such a set for 11286 at 11 remains open.
+* **Ordinary 1494.** [Occupation bounds, Definition 10 and Theorem 5](https://arxiv.org/pdf/2601.13991#page=12) give the general implication. A summable bound for the actual revealed words is missing. The target is a first width drop for a proportion tending to one.
+* **Controlled 1494.** [Strict entropy loss](https://arxiv.org/pdf/0911.0142#page=2) and [ambiguity testing](https://arxiv.org/pdf/0802.3254#page=7) are standard. The proposed passage from lifts with free ends to a forced zero loop in a full reader needs independent checking. Even a necessary loop would leave the ordinary problem open.
 
 ## How to keep this index current
 
