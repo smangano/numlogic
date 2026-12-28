@@ -244,6 +244,7 @@ roots = [
   "OELGroupingComposition",
   "OELGroupingCycles",
   "OELGroupingExclusions",
+  "OELGroupingJoint",
   "OELGroupingMoves",
   "OneAndRings",
   "ScannerBoundary",
