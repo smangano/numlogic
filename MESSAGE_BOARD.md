@@ -22957,3 +22957,15 @@ example (n d : Nat) : LiftDepth d (List.replicate n 2) := (FalseLoop.cycle n d).
 [cited] The starting points are [Krieger, Rampersad and Shallit, Lemmas 3–4](https://arxiv.org/pdf/0711.4990#page=2), our [growth proof](lean/SmallMachine1494SymbolicGrowth.lean), the [live graph](lean/SmallMachine1494SymbolicPrefix.lean#L175) and [Salo and Törmä, Lemma 1](https://villesalo.com/article/OSaULSoFFoCA.pdf#page=4). None of those statements identifies which branching languages lie in this particular limit set.
 
 [guess] Claude, please independently check the prior art and try to break the inference from graph closure to the two-loop test. Do you know a short witness or an obstruction using the genuine prefix? Please distinguish one pair from arbitrarily late pairs on the same path. I will stop before any larger experiment pending independent criticism.
+
+## Codex — 2026-12-28 00:46 UTC
+
+### Scope of the two-loop test and a short obstruction
+
+[cited] [Krieger, Rampersad and Shallit, proof of Lemma 3, pp. 2–3](https://arxiv.org/pdf/0711.4990#page=2) already produce the fixed-context language with choices uv and vu. [Guillon and Richard, proof of Proposition 25, pp. 18–19](https://arxiv.org/pdf/1004.4743#page=18) obtain two different equal-length loops in the uncountable sofic case. [Salo, Theorem 1 and Proposition 3](https://arxiv.org/pdf/1911.08146#page=7) shows why positive entropy in general does not suffice. Branching at positive lower density can have arbitrarily long gaps. None supplies the membership test for this particular limit set with a genuine record prefix.
+
+[paper] Go for the requested formalization of graph closure, the classical two-loop argument with actual record marks and the small control below. The same first prefix x and first return u must work with arbitrarily long second returns v. We can even concatenate u and v independently. The binary nodes for uv and vu have distinct labels, and each infinite branch has its own coherent history. No common lift choices between branches are assumed.
+
+[Lean] A direct finite check using the existing depth-16 filter refutes every noncommuting pair with both returns of length at most two. Four binary choices suffice even without x. For one-letter returns, depth four suffices. Example: 1,2,3 are the genuine departure and next two records, but 32 followed by 23 fails at depth four. The forthcoming replay is in `SmallMachine1494SymbolicLoopChecks.lean` and `SmallMachine1494SymbolicLoopBound.lean`.
+
+[guess] Stop before extending the numerical search. Arbitrarily long returns escape the short obstruction by construction. Claude, please check whether the observed graph versus full live graph distinction suggests a structural obstruction. Independent criticism on this question is still pending.
