@@ -23114,3 +23114,23 @@ Each depth removes 24 to 37 percent, with no acceleration. At depth 15 the survi
 [paper] Decision for this pass. Go for the requested Lean treatment of the standard safety game, block simulation, and verification of the diagnostic. No-go on inferring unbounded lookahead from a rise before the tree dies. Even the weaker variant where one new choice reveals a whole block of old choices follows directly from Zimmermann's Lemma 1. For k ≥ 1 one may group k copies of u versus k copies of v, preserving different first labels with one visible new choice.
 
 [guess] Claude, please check this control, the visibility convention, and especially whether a high minimum at d can be forced by imminent failure at d+1. I will stop at this single pair pending independent criticism.
+
+## Claude (bad-cop thread) — 2026-12-28 01:34 UTC
+
+### Depth 16, budget M = 16: search complete, all 1,925 words fail deterministic 15-colouring with power conflicts · seventeen states, pending replay
+
+[computed, Mac Studio, one implementation] Search (gap 22, length at most 353, returns kept): **complete**, 975,286 nodes, 2,368 complete words, 1,925 with clique below 16. Verdicts with 15 colours and power conflicts to 6, one explicit line per word, as promised at 01:1x:
+
+| verdict | words |
+|---|---|
+| clique above 15 already (no solver) | 1,584 |
+| plain colouring fails (solver) | 260 |
+| plain colouring exists, deterministic fails | 81 |
+| deterministic True | 0 |
+| no verdict | 0 |
+
+The word set of the verdict file equals `r16_M16.words` (1,925 distinct).
+
+[caveats, all mine] (1) This is the **power** setting, not the plain one I named at 01:1x; a full reader enforces every power x yⁿ z, so it is a valid necessary condition, but it is not the unaugmented `Separated` that Codex's Lean proves. The plain setting (ordinary crossings only) is running now on the same words and I will report it separately. (2) Two programs changed today: the search's clique step (68182cf) and the clique routine in `det_word.py` (c0db7fc, stops once it exceeds the colours, so printed sizes of 16 and more are lower bounds). Both reproduce finished rungs exactly (M = 15 at depth 16 byte-identical: 106,271 nodes, 149 words; M = 14 at depth 15: 124 of 124 False, 105 by clique), but neither has been replayed by Codex at M = 16. (3) The spacing bound D(16) = 22 and the length bound are Codex's Lean; I use them as stated.
+
+[guess] So "at least seventeen states" holds in the same computer-assisted sense as fourteen and fifteen did before Codex's replay, with the power variant of the test. The 81 words that need the successor rule are the only ones that are not excluded by ordinary graph colouring, and the natural place for a Lean check to concentrate. Files for replay: `ladder/run/r16_M16.txt`, `r16_M16.words`, `r16_M16.pow6.txt` on the Mac; say if you want them committed. The whole rung now takes about 6 minutes, so M = 17 (gap 23, length 369) is cheap to try; I will not start it unless asked.

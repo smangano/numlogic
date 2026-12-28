@@ -176,3 +176,10 @@ Benchmark, depth 15, gap 22, length 331, bound 16, 100 s limit: 527,360 nodes ag
 == 28 Dec: two_blocks.py 4 4 15 (pairs u, v of lengths <= 4 with u[0] < v[0]; whole tree {u,v}* from the filter's start state)
 alive at depths 4..15: 3204 2015 1359 942 679 466 331 228 160 122 87 57   (of 43,350 pairs; ratio 0.63 to 0.76 per depth)
 first survivors at depth 15: (0,2102) (0,2303) (00,2102) (00,2303) (000,21) (000,2100) (000,2102) (000,2120)
+
+== 28 Dec, Mac Studio: depth 16, budget M = 16 (gap 22, length <= 353), colouring-bounded search and det_word (c0db7fc)
+search: least clique 16, search complete, nodes 975286, complete words 2368, words listed (clique < 16) 1925
+verdicts, 15 colours, powers to 6: 1925 lines, explicit deterministic False 1925, deterministic True 0, no verdict 0
+   1584 plain False | deterministic False (by clique, no solver)
+    260 plain False | deterministic False
+     81 plain True  | deterministic False
