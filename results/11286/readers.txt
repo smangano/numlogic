@@ -1,0 +1,14 @@
+11286 11 -> 16 LSB first
+1 states, 1 tables, 0 unresolved. By least width: 5=1
+2 states, 12 tables, 0 unresolved. By least width: 5=6 6=6
+3 states, 216 tables, 0 unresolved. By least width: 5=46 6=144 7=26
+4 states, 5248 tables, 0 unresolved. By least width: 5=437 6=3043 7=1344 8=382 9=42
+5 states, 160675 tables, 0 unresolved. By least width: 5=7505 6=71151 7=41980 8=32533 9=7444 10=62
+6 states, 5931540 tables, 0 unresolved. By least width: 5=189540 6=2023075 7=1209510 8=1742859 9=750038 10=14220 11=2204 12=86 13=8
+11286 11 -> 16 MSB first
+1 states, 1 tables, 0 unresolved. By least width: 5=1
+2 states, 12 tables, 0 unresolved. By least width: 5=6 6=6
+3 states, 216 tables, 0 unresolved. By least width: 5=41 6=141 7=31 8=3
+4 states, 5248 tables, 0 unresolved. By least width: 5=428 6=2892 7=1158 8=632 9=138
+5 states, 160675 tables, 0 unresolved. By least width: 5=7800 6=67210 7=32266 8=40192 9=13076 10=130 11=1
+6 states, 5931540 tables, 0 unresolved. By least width: 5=200016 6=1901781 7=872279 8=1864592 9=1064130 10=24941 11=3330 12=403 13=50 14=18

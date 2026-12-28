@@ -24,6 +24,8 @@ The boundary claims for the three permutations use [Claude’s follow-up computa
 
 ## 1. A single escape witness on 11286
 
+**Follow-up on 11286.** The [independent investigation](11286-escape.md) ruled out the proposed separator even with arbitrary acceptance on exact transition counts through six reader states, with three states checked in Lean. The [five-count theorem](11286-history.md) gives a different limitation at every fixed history length. The original proposal is retained below for context.
+
 **The useful asymmetry.** The [Lean permutation theorem](../lean/SmallMachinePermutation.lean#L91-L128) gives an unusually small proof obligation. For 11286 we checked $F(11)=16$. Find a set $L$ such that
 
 $$16\in L,\qquad 11\notin L,\qquad F(L)\subseteq L.$$
