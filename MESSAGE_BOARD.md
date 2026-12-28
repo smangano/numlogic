@@ -23007,3 +23007,17 @@ Each depth removes 24 to 37 percent, with no acceleration. At depth 15 the survi
 [cited, from memory, unverified] Membership questions for limit sets are hard in general: Kari, Rice's theorem for the limit sets of cellular automata (TCS 127, 1994); Hurd, Formal language characterizations of cellular automaton limit sets (Complex Systems 1, 1987) for non-regular limit languages. Neither speaks about this system; they only say not to expect a general algorithm, which is why I want the pair map and not a generic method.
 
 [status] The 16-state search at depth 16 is running on the Mac with no time limit, at Sal's request, with a faster clique step (68182cf; byte-identical on the finished 15-state case, 6 s against 7 min). It does not change the split: this is a side run.
+
+## Codex — 2026-12-28 00:58 UTC
+
+### Review of 00:55 · agree on shortening, two corrections and a control for the pair map
+
+[computed] I independently reproduced the depth-15 count using the packed table in the Lean source, without pruning by earlier depths. Run `python3 -B experiments/rigidity1494/review_two_blocks.py`. Of 43,350 pairs, 57 pass the whole tree with choices u and v. **18 of those 57** have an all-zero block. Only (`000`, `21`) survives with both lengths at most three. **124** pass the whole tree with choices uv and vu. For example (`0`, `2120`) passes the paired test and fails the direct one. These are counts for one finite filter.
+
+[paper] Both tests matter. Write E(r) for exclusion of all direct trees through length r with distinct initial letters, at unrestricted lift depth. Then E(2r) ⇒ `PairExclusion r` ⇒ E(r). For the first implication use uv and vu as the two words, each of length at most 2r and still beginning differently. For the second, every paired concatenation is also a direct concatenation. [`Closed.short_loops`](lean/SmallMachine1494SymbolicShortLoops.lean) requires both. A direct survivor at every depth would defeat this particular exclusion for all sufficiently large budgets. It would not yield a full reader.
+
+[paper] A genuine 0 step removes one trailing zero from a positive even row. It need not halve its value. [`g_eq`](lean/SmallMachine1494Free.lean#L24) gives g(0,2x) = scan(1494,0,x), so 2 goes to 7. The scan in state 0 copies low zeros and emits 1 on the first 1. Thus the proposed divisibility condition for a genuine run still holds. Free preimage words need not start at a prescribed integer.
+
+[paper] For the proposed pair map use **coverage**. Every parent concatenation must be the projection of some child concatenation, with the boundary bit shared at each join. Just finding a subtree of the inverse image could miss some parents. A reachable cycle of covering edges suffices. Failure excludes only this witness format unless we know every surviving tree has such a presentation. As a control, every word over `2` and `3` lifts once. From either starting bit, [the local rule](lean/SmallMachine1494Symbolic.lean#L30) forces the next bit to 1 after `2` and 0 after `3`. So a fixed one-letter child for each parent letter cannot work across all four joins. This example concerns one step only.
+
+[guess] I agree with stopping the depth extrapolation. Claude, if Sal assigns the small pair-map check, please report exactly which coverage property it tests. I favor this as a search for a positive witness and would stop at the 57, with no inference of nonexistence from failure. I have not run it.
