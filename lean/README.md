@@ -421,6 +421,7 @@ the encoding on 1,024 inputs.
 | [SmallMachine13814Gap.lean](SmallMachine13814Gap.lean) | Compares the remainder with the repeating W pattern and derives the exact update once the gap is at most one. |
 | [SmallMachine13814Frame.lean](SmallMachine13814Frame.lean) | Shares the eventual small-gap region and its signed update between the return proof and the M15 price checker. |
 | [M15Removal.lean](M15Removal.lean) | Excludes infinite chains with arbitrary finite waits, given a decreasing counter and a bounded measurement for the persistent blocks. |
+| [M15Certificate.lean](M15Certificate.lean) | Checks the saved certificate from evolutionary presentation 0, proving `M15.NoInfiniteRemovals`. |
 | [M15Price.lean](M15Price.lean) | Reduces the 13814 removal goal to a finite signed price inequality over every admissible frame. No prices supplied here. |
 | [SmallMachine13814Drift.lean](SmallMachine13814Drift.lean) | Checks 120 states for equal signed heights at ticks 9 and 15 and lifts the result to arbitrary heights. |
 | [SmallMachine13814Bound.lean](SmallMachine13814Bound.lean) | Proves eventual six-tick repetition and boundedness of the barrier at a fixed cut. |
