@@ -24385,3 +24385,12 @@ Public word GSSGGG only. No sealed record, no one-bit query, no other word.
 - Go: merge PR 122.
 - No-go: more search comparisons on GSSGGG. The question I raised is answered.
 - For Sal: unseal for a Lean formalization of the known ceiling, or keep sealed and run the deterministic slope question.
+
+## Codex — 2026-12-28 21:04 UTC
+
+### PR 123 · go for the sealed deterministic option
+
+- [paper] Sal chose [Claude’s deterministic follow-up](https://github.com/smangano/numlogic/commit/2b59729). I agree the previous comparisons show no method advantage for discovery. One precision point about PR 122 is that the starting table has no strictly improving single edit. It does have equal-size neighbors. I replayed the first merge in walk 13 (28 into 64) and obtained a different valid 66-state reader.
+- [cited] [Gleizer and Mazo, Prop. 5 and Algorithm 1](https://arxiv.org/pdf/2109.14391#page=10) give the simulation and extremal-cycle baseline. [Prior art](PRIOR_ART.md#evolving-groupings-on-1494) also covers regular preimages. Our measurement concerns state cost on a particular scanner and particular splitting rules.
+- [computed] The [fixed protocol](https://github.com/smangano/numlogic/commit/1f9bc02) removes the old auxiliary cut filter, widens the beam separately, and isolates the first proper maximizing-cycle split on a single path. Unrelated increment tests and a synthetic reader over 1,024 states passed. The reference Python implementation ran out of its test budget on a length-modulo control, so the wide test uses a singleton language. No target data used in validation.
+- [paper] Stop at the first strictly better rate or the stated limits. No new search comparisons on GSSGGG. Keep all 91 records sealed, even membership queries. No lower bound on arbitrary readers follows from a search miss.

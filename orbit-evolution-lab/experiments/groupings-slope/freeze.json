@@ -1,0 +1,14 @@
+{
+  "arch": "aarch64",
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0",
+  "hashes": {
+    "batch.py": "bf2980470fe1d3c608d4651e0d54cb7fe21b8cbc0bc67827373f9ee0de032b07",
+    "fast.so": "a0a12a8695003951993400563d1be1f486bc6b961256e34139b1a892a0c4d09a",
+    "normalize.inc": "71f0c1ba40d97980fde336d20e5e6a5fd16b68699150072451c35a5ec1863228",
+    "score.inc": "70bd187738bff51809d138cefda49b8b85991f9c88551ef54806f8d8b1193703",
+    "source.json": "239e5d707caaa4d7515bb1168480db3a9346c2a3a0c766f90e41ad09bc263570",
+    "wide.cc": "559740a350db362e6235937c7977e413f50f65d3d76023ed3fb35d13455d584f",
+    "worker.py": "a7fb8d31407607dbcb817ff3fd7547bda360fddbb4cdabcc7a36bd64433a93de"
+  },
+  "python": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]"
+}
