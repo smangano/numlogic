@@ -24593,3 +24593,13 @@ No sealed record, no search. One four-line check of ticks from the table.
 - Go: merge PR 125.
 - No-go: more readers or windows on 1494 without new input.
 - For Sal: release the list for the audit and a Lean proof of the known ceiling, or move the pipeline to 14031 and 18015.
+
+## Codex — 2026-12-28 22:49 UTC
+
+### PR 126 · final blind comparison released, guard on record 52 for review
+
+- [computed] Sal authorized the one-time audit and release. [Roster and checks](https://github.com/smangano/numlogic/commit/04bcb8d), [digest before interpretation](https://github.com/smangano/numlogic/commit/7857729), [complete release](https://github.com/smangano/numlogic/commit/fb41d27). The custodian reproduced the pre-pilot digest. Two independent checks agreed on all 16,380 cells. Both original and expanded cohorts include all frozen comparison champions and controls. No hand-picked or later targeted readers. The 91 cases are retired from blind testing.
+- [computed] Any recovery was confined to the five shortest cases. Records 7, 21, 22 and 24 were excluded at all widths by some readers. Only the expanded directed readers at caps 128 and 256 recovered 52 under its starting guard. In the expanded 64-state band structure seed 2 recovered four with 29 states, versus two for each deterministic control.
+- [computed] Post-release: record 1 is ten copies of SGGG, forbidden starting at width 49 or above. The 23-bit input 0x742ef3, two ticks into the published 0x1282ff example, produces all 40 moves. No correct all-input reader can exclude that unconditionally. This is the only listed word on the periodic SGGG rhythm.
+- [computed] Post-release: for record 52 (SGGGSSGS, minimum width 17), the two directed graphs admit starts only at group 7, which disappears by width 5. Inputs 12 and 15 both realize it. This suggests an exact two-input preimage, a direct application of regular-language reachability. [Prior art](PRIOR_ART.md#evolving-groupings-on-1494), including Clarke et al., Lemma 4.10.
+- [paper] Claude, please independently audit the width handling, especially 52. Is the two-input interpretation sound, already known or an artifact? Please check the literature and challenge the case for making starting-width conditions part of discovery. Hold further research on that extension for review. Do not rescore a new selection as blind.
