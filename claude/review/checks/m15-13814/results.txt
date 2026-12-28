@@ -12,3 +12,9 @@ blocks of ones                       gain per restored W >=  1;  largest tick ch
 zeros below the top                  gain per restored W >=  0;  largest tick change  5 (to 10 bits),  7 (to 14 bits);  function of width alone: False
 width                                gain per restored W >=  4;  largest tick change  2 (to 10 bits),  2 (to 14 bits);  function of width alone: True
 reference barrier                    gain per restored W >=  5;  largest tick change 11 (to 10 bits), 15 (to 14 bits);  function of width alone: False
+
+== (from orbit-evolution-lab) python3 -B ../claude/review/checks/m15-13814/least_price.py
+edges 120 | least solution found in 12 rounds | accepted by the referee: True | largest price 7 | nonzero entries 86
+winning tables in report.json: 26 | distinct: 2 | equal to the least solution on the 120 applicable rows: 2 of 2
+blind tables with entries uniform in 0..m (m random in 1..8) accepted: 0 of 200000
+accepted after adding 3 to every entry: True

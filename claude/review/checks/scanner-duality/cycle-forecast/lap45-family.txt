@@ -1,0 +1,31 @@
+(1) shared top, in columns (cells), best rotation; diagonal = width of the widest row
+  cycle 1:  139    2    2    2    2    2    2    2    2
+  cycle 2:    2  183   24   24   24   24   24   24   24
+  cycle 3:    2   24  246   81   62   62   62   62   62
+  cycle 4:    2   24   81  273   62   62   62   62   62
+  cycle 5:    2   24   62   62  260  228  228  228  228
+  cycle 6:    2   24   62   62  228  429  290  290  286
+  cycle 7:    2   24   62   62  228  290  465  426  286
+  cycle 8:    2   24   62   62  228  290  426  450  286
+  cycle 9:    2   24   62   62  228  286  286  286  508
+(2) levels where all 45 states are 0 (above the bottom), and what sits above them
+  cycle 1: none
+  cycle 2: none
+  cycle 3: none
+  cycle 4: none
+  cycle 5: none
+  cycle 6: none
+  cycle 7: none
+  cycle 8: none
+  cycle 9: none
+(3) shared bottom columns (best rotation)
+  cycle 1:  140    0    0    0    0    0    0    0    0
+  cycle 2:    0  184    0    0    0    0    0    0    0
+  cycle 3:    0    0  247    0    0    0    0    0    0
+  cycle 4:    0    0    0  274    0    0    0    0    0
+  cycle 5:    0    0    0    0  261    0    0    0    0
+  cycle 6:    0    0    0    0    0  430    0    0    0
+  cycle 7:    0    0    0    0    0    0  466    0    0
+  cycle 8:    0    0    0    0    0    0    0  451    0
+  cycle 9:    0    0    0    0    0    0    0    0  509
+(4) longest common block of consecutive columns that is neither at the shared top nor at the bottom (best rotation): length, level in a, level in b
