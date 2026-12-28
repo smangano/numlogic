@@ -31,8 +31,11 @@ for word in sys.argv[3:]:
             if len(R) + len(Pm) <= len(best): return
             ext(R + [u], Pm & E[u]); Pm = Pm - {u}
     ext([], set(range(N + 1)))
+    if len(best) > C:    # more mutually conflicting cuts than colours: no colouring, no solver needed
+        print("depth", k, "powers to", POW, "length", N, "edges", sum(map(len, E)) // 2, "clique", len(best), "|", C, "colours: plain False | deterministic False (by clique, no solver)", flush=True); continue
     res = {}
     for det in (False, True):
+        if det and not res[False]: res[True] = False; continue    # a deterministic colouring is in particular a proper colouring
         s = Cadical153(); x = lambda i, c: i * C + c + 1; t = lambda c, a, d: (N + 1) * C + (c * 4 + a) * C + d + 1
         for c, u in enumerate(best[:C]): s.add_clause([x(u, c)])
         for i in range(N + 1):
