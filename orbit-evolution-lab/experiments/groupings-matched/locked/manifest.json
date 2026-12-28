@@ -1,0 +1,727 @@
+{
+  "budget": 20000,
+  "code": 1494,
+  "elapsed": 17.0741856219247,
+  "runs": [
+    {
+      "attempts": 20000,
+      "cpu": 10.694974160000001,
+      "elapsed": 10.704721889458597,
+      "name": "score-8",
+      "sha256": "3ec480b4995578d82534a999db2edf6b85851068def5c3fe04e154e82e68d1b4",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 15764,
+          "sha256": "bbd2aff29079f126ff742abb7d36d91232cdc0e59a676604781505236ccc7ec7"
+        },
+        "256": {
+          "at": 15764,
+          "sha256": "bbd2aff29079f126ff742abb7d36d91232cdc0e59a676604781505236ccc7ec7"
+        },
+        "64": {
+          "at": 15764,
+          "sha256": "bbd2aff29079f126ff742abb7d36d91232cdc0e59a676604781505236ccc7ec7"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 11.156292839999999,
+      "elapsed": 11.167729729786515,
+      "name": "coin-8",
+      "sha256": "6b9dab635aa138552ac329c96f865c70c4f6009b73c46d7d11c49d14c097191c",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 12162,
+          "sha256": "2bc587d529fd38cdfbafa85a6bf9b4db5bda3a8d5ac66da97a3fa1ed89625c1e"
+        },
+        "256": {
+          "at": 12162,
+          "sha256": "2bc587d529fd38cdfbafa85a6bf9b4db5bda3a8d5ac66da97a3fa1ed89625c1e"
+        },
+        "64": {
+          "at": 12162,
+          "sha256": "2bc587d529fd38cdfbafa85a6bf9b4db5bda3a8d5ac66da97a3fa1ed89625c1e"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 11.12188456,
+      "elapsed": 11.132642360404134,
+      "name": "score-9",
+      "sha256": "aa2a499380cf9acdfa51fdfa3144bf3068cf4fd4ac6f71199ea111b1b496c55b",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 9740,
+          "sha256": "ccbdf69bf6d6c96155e2c20949938dfb7e84630bf4e3d83ee4c2b2c2abdd1ca2"
+        },
+        "256": {
+          "at": 9740,
+          "sha256": "ccbdf69bf6d6c96155e2c20949938dfb7e84630bf4e3d83ee4c2b2c2abdd1ca2"
+        },
+        "64": {
+          "at": 9740,
+          "sha256": "ccbdf69bf6d6c96155e2c20949938dfb7e84630bf4e3d83ee4c2b2c2abdd1ca2"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 11.1785318,
+      "elapsed": 11.189259054139256,
+      "name": "coin-9",
+      "sha256": "e36b8367f5a0050be517eca9920e708a12d249c555ae5caa2b557bf5735056ac",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 1683,
+          "sha256": "396414ee60e16b5a8348b5ca26749f48468cb73a15b04ec90a8e4ec96e5ca81c"
+        },
+        "256": {
+          "at": 1683,
+          "sha256": "396414ee60e16b5a8348b5ca26749f48468cb73a15b04ec90a8e4ec96e5ca81c"
+        },
+        "64": {
+          "at": 1683,
+          "sha256": "396414ee60e16b5a8348b5ca26749f48468cb73a15b04ec90a8e4ec96e5ca81c"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 10.264333559999999,
+      "elapsed": 10.27474385779351,
+      "name": "score-10",
+      "sha256": "b3fb076e5b7f7700adf03242b81cd1bb766fd4af55934dc9a690007f0f0565f8",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 51,
+          "sha256": "60b2a6222711602e3113e948cb605a0a25230c4e94f744d30e3544a869019cdf"
+        },
+        "256": {
+          "at": 51,
+          "sha256": "60b2a6222711602e3113e948cb605a0a25230c4e94f744d30e3544a869019cdf"
+        },
+        "64": {
+          "at": 1913,
+          "sha256": "b95a63c23d3930c22e8f87965eac1916c1867d7567c43244cf7c2c49c20f7caf"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 11.121124759999999,
+      "elapsed": 11.131359480321407,
+      "name": "coin-10",
+      "sha256": "d9f9713dd51cf3faf8efa4196d5859211d6e3e0b9e0b53d56c889fa4f5aa2334",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 1614,
+          "sha256": "b676771f921d542d9840c238b4bfb9924af03b70fe73feb23e6f06ff100be098"
+        },
+        "256": {
+          "at": 1614,
+          "sha256": "b676771f921d542d9840c238b4bfb9924af03b70fe73feb23e6f06ff100be098"
+        },
+        "64": {
+          "at": 15910,
+          "sha256": "d54887edf05f2611e448d7036d9ddfdb1f71cdc31b9fc2db2bf7502c402ece20"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 10.597224240000001,
+      "elapsed": 10.607625225558877,
+      "name": "score-11",
+      "sha256": "3d93009d11a2cfdde542b7b946da6b759cb097fc51d2fae959d859da254e1f07",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 1623,
+          "sha256": "5b31c444c03ca50ff59c8197604b1ae54b909730d8ef704da01b45012a1f393d"
+        },
+        "256": {
+          "at": 17954,
+          "sha256": "b17032b25c0e9d3a98d5af785b5604509dc1dfad81d62b2ec0fb791b0891ee37"
+        },
+        "64": {
+          "at": 1623,
+          "sha256": "5b31c444c03ca50ff59c8197604b1ae54b909730d8ef704da01b45012a1f393d"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 11.51537776,
+      "elapsed": 11.526887542568147,
+      "name": "coin-11",
+      "sha256": "cee5d50bc01a5237d53556b15bcb05d1645fdab0d27e34d0d811f8f857b852c6",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 955,
+          "sha256": "c0457494f5086dc629e6c0d16b6743d77e74d93a6009d8575a03cd4cf6dd87a9"
+        },
+        "256": {
+          "at": 955,
+          "sha256": "c0457494f5086dc629e6c0d16b6743d77e74d93a6009d8575a03cd4cf6dd87a9"
+        },
+        "64": {
+          "at": 955,
+          "sha256": "c0457494f5086dc629e6c0d16b6743d77e74d93a6009d8575a03cd4cf6dd87a9"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 10.4765658,
+      "elapsed": 10.486455673351884,
+      "name": "score-12",
+      "sha256": "acecc460334e2a04bf56321c57ee5e8815a158e32484914ab83610cdc1864549",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 14034,
+          "sha256": "17454a0f7cab2f7c9872b3b449795ee6dfa26f6d435e0e5e5fca8a75ca037da7"
+        },
+        "256": {
+          "at": 14034,
+          "sha256": "17454a0f7cab2f7c9872b3b449795ee6dfa26f6d435e0e5e5fca8a75ca037da7"
+        },
+        "64": {
+          "at": 4527,
+          "sha256": "e7bc0937396f141bce6f87d26354aac72a2004255864d60fa35c37dbd83fdf92"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 11.312742159999999,
+      "elapsed": 11.323377008549869,
+      "name": "coin-12",
+      "sha256": "81f493fc3958785b53240ce4d00fb10abfdfba52349171b1df2927903fa7bd89",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 1070,
+          "sha256": "590d9255567241ada77d1aba754879f67a046dffe0999bcb4696b37bf4c14671"
+        },
+        "256": {
+          "at": 1070,
+          "sha256": "590d9255567241ada77d1aba754879f67a046dffe0999bcb4696b37bf4c14671"
+        },
+        "64": {
+          "at": 1070,
+          "sha256": "590d9255567241ada77d1aba754879f67a046dffe0999bcb4696b37bf4c14671"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 11.25020208,
+      "elapsed": 11.260599993169308,
+      "name": "score-13",
+      "sha256": "2ac7b3352595669b25a62a9df07706e01ade119f256cb3a8bc17a80cd2166416",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 4486,
+          "sha256": "d3ced39bf49e24b7d6454e2219c6f4a02921f8ab9bf3afd25e323cf2939f1b82"
+        },
+        "256": {
+          "at": 4486,
+          "sha256": "d3ced39bf49e24b7d6454e2219c6f4a02921f8ab9bf3afd25e323cf2939f1b82"
+        },
+        "64": {
+          "at": 10650,
+          "sha256": "b7906e287dd3c15440269bc8889b881db675631eb16b79e03a520a684c629450"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 11.54498556,
+      "elapsed": 11.555889310315251,
+      "name": "coin-13",
+      "sha256": "5702dfff18fd247b82c5afff8f1d789ff04386bd155472232c5a9f7012c03bab",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 1,
+          "sha256": "5ed187fc4c59ca9eb73de36bc9ced46b58f5d1cc05419a10031f414dc52dbb5b"
+        },
+        "256": {
+          "at": 17114,
+          "sha256": "8682a34f9e9824ed795bd57a33e3ae2252b68f505c627a3ba51eca8eb6a46a74"
+        },
+        "64": {
+          "at": 1,
+          "sha256": "5ed187fc4c59ca9eb73de36bc9ced46b58f5d1cc05419a10031f414dc52dbb5b"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 10.63527124,
+      "elapsed": 10.645208274014294,
+      "name": "score-14",
+      "sha256": "3696426887770903e3901786983d67598bb2339875561f198bdd3c3f2b60887f",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 5919,
+          "sha256": "ff8c2d1c41d8192e5fdf9039565ba9e0073e9eb24801af4f6b61f262da87b5a8"
+        },
+        "256": {
+          "at": 5018,
+          "sha256": "f3ba98b847b8ffb32b0fbbd8747817d0a617ad208852124896e500b828cc79dc"
+        },
+        "64": {
+          "at": 5919,
+          "sha256": "ff8c2d1c41d8192e5fdf9039565ba9e0073e9eb24801af4f6b61f262da87b5a8"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 11.13560348,
+      "elapsed": 11.146092883311212,
+      "name": "coin-14",
+      "sha256": "4303f4c8eabceaf278fa37465edd008756a54239986723b3c8f44321d81fd07c",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 17067,
+          "sha256": "8485508bd4c95d440252b5720b131273761c10c43c02c4433d730ca6dad54b43"
+        },
+        "256": {
+          "at": 17067,
+          "sha256": "8485508bd4c95d440252b5720b131273761c10c43c02c4433d730ca6dad54b43"
+        },
+        "64": {
+          "at": 17067,
+          "sha256": "8485508bd4c95d440252b5720b131273761c10c43c02c4433d730ca6dad54b43"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 11.037486240000002,
+      "elapsed": 11.048041618429124,
+      "name": "score-15",
+      "sha256": "2d9a1bf700a66d4a253eb4e457cfc1ccad27cdc0e5fc13efabe584d4c4b972c5",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 5867,
+          "sha256": "7e838cd40a5b1feb0e2c79d8ce553bbd3b885c7a212bfdcec4cc16b10d22f5d6"
+        },
+        "256": {
+          "at": 5867,
+          "sha256": "7e838cd40a5b1feb0e2c79d8ce553bbd3b885c7a212bfdcec4cc16b10d22f5d6"
+        },
+        "64": {
+          "at": 5867,
+          "sha256": "7e838cd40a5b1feb0e2c79d8ce553bbd3b885c7a212bfdcec4cc16b10d22f5d6"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 11.36258624,
+      "elapsed": 11.373359021730721,
+      "name": "coin-15",
+      "sha256": "ca0d5c9311e69ea983c3324af11fd47461e59979c373be110a0ed63a1cf838f0",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 14429,
+          "sha256": "5cefe215a5052cf14e80e64859cb641850785817b5702c46404f5316a3b506ee"
+        },
+        "256": {
+          "at": 14429,
+          "sha256": "5cefe215a5052cf14e80e64859cb641850785817b5702c46404f5316a3b506ee"
+        },
+        "64": {
+          "at": 14429,
+          "sha256": "5cefe215a5052cf14e80e64859cb641850785817b5702c46404f5316a3b506ee"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 11.141058,
+      "elapsed": 11.153351844288409,
+      "name": "score-16",
+      "sha256": "493491d58edcdf4ca83941b93302b58cffbde58112bd5b512f2943e43d05856f",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 11223,
+          "sha256": "870994d69a53f03917952cb9948fd1195e7adbc5911a85fdbc237cc801399fa8"
+        },
+        "256": {
+          "at": 11223,
+          "sha256": "870994d69a53f03917952cb9948fd1195e7adbc5911a85fdbc237cc801399fa8"
+        },
+        "64": {
+          "at": 11223,
+          "sha256": "870994d69a53f03917952cb9948fd1195e7adbc5911a85fdbc237cc801399fa8"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 11.74332584,
+      "elapsed": 11.756224880926311,
+      "name": "coin-16",
+      "sha256": "fd32a6ad5bc83c42299f004774faf5b2a1fb161ffa4359fdac503c6b0f3224cb",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 460,
+          "sha256": "71865af66873c3cf3c2c872b31646cec987d48e4731769415e4fac9b09d6b02d"
+        },
+        "256": {
+          "at": 460,
+          "sha256": "71865af66873c3cf3c2c872b31646cec987d48e4731769415e4fac9b09d6b02d"
+        },
+        "64": {
+          "at": 460,
+          "sha256": "71865af66873c3cf3c2c872b31646cec987d48e4731769415e4fac9b09d6b02d"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 10.73815832,
+      "elapsed": 10.748484380543232,
+      "name": "score-17",
+      "sha256": "8ea2f17a1e47d01acc30465bf867c292fc551c5bb3c539078508646281c972ff",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 16885,
+          "sha256": "6807eb400cb8d73cd0f52f636dcdfeefd76e012eee7e39779c911b15fcd805b8"
+        },
+        "256": {
+          "at": 16885,
+          "sha256": "6807eb400cb8d73cd0f52f636dcdfeefd76e012eee7e39779c911b15fcd805b8"
+        },
+        "64": {
+          "at": 16885,
+          "sha256": "6807eb400cb8d73cd0f52f636dcdfeefd76e012eee7e39779c911b15fcd805b8"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 11.29324628,
+      "elapsed": 11.303844964131713,
+      "name": "coin-17",
+      "sha256": "8f559d1d45584b5e3e7c5d4031e6a24a2f18c81fd7ba508093e19a7f6cc2e955",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 11983,
+          "sha256": "9cfdcae1631ab21610b5a3a129beb6208bb0c134c32503123888a4f8801057cf"
+        },
+        "256": {
+          "at": 11983,
+          "sha256": "9cfdcae1631ab21610b5a3a129beb6208bb0c134c32503123888a4f8801057cf"
+        },
+        "64": {
+          "at": 11983,
+          "sha256": "9cfdcae1631ab21610b5a3a129beb6208bb0c134c32503123888a4f8801057cf"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 10.981782200000001,
+      "elapsed": 10.99218496400863,
+      "name": "score-18",
+      "sha256": "334ab83f490cff03cf3904e1b6988aa07baa85df00fa12af964dfd9ae401c91b",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 16481,
+          "sha256": "d3238213ee0ccd61c782d8485300c2194244c6c1a70c2f161af24cdef846dbca"
+        },
+        "256": {
+          "at": 16481,
+          "sha256": "d3238213ee0ccd61c782d8485300c2194244c6c1a70c2f161af24cdef846dbca"
+        },
+        "64": {
+          "at": 14371,
+          "sha256": "b99e875189827a72835dcdf914089a9d016fe0070e4be8c589a20b3572b777d6"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 11.12973944,
+      "elapsed": 11.140183082781732,
+      "name": "coin-18",
+      "sha256": "9afd9cfff2292f3558709f63bfa9aac3c14f66e721d70428f005a9108b3f203e",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 8079,
+          "sha256": "74fa112c8aff8bcd4a159c482eb9a0cbb7cbb6c9d9dccab6db923351a325f81c"
+        },
+        "256": {
+          "at": 8079,
+          "sha256": "74fa112c8aff8bcd4a159c482eb9a0cbb7cbb6c9d9dccab6db923351a325f81c"
+        },
+        "64": {
+          "at": 8079,
+          "sha256": "74fa112c8aff8bcd4a159c482eb9a0cbb7cbb6c9d9dccab6db923351a325f81c"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 11.04903436,
+      "elapsed": 11.061148820444942,
+      "name": "score-19",
+      "sha256": "668afcab26e56c7f29586e76927d9455f5e7ffb0e77c893d5ef56b68cc3b8f13",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 7193,
+          "sha256": "ee940811cb46bcc9bbaa93474731908841d482c5bbb50f373fcd205b3338cee6"
+        },
+        "256": {
+          "at": 7705,
+          "sha256": "535aff9bb8f74fdb092f2c3ae9700e451335a677417d0384b8159387d68240a1"
+        },
+        "64": {
+          "at": 7193,
+          "sha256": "ee940811cb46bcc9bbaa93474731908841d482c5bbb50f373fcd205b3338cee6"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 11.32169056,
+      "elapsed": 11.334218732081354,
+      "name": "coin-19",
+      "sha256": "05fd3a4684c975f7a5d76a79b1c00c903e6783d1b509b8a529e9c6eb67d3e585",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 18301,
+          "sha256": "fcc62853435e142114f22e5dbae794f1461650f201e8fb9323c5df8bd22d3692"
+        },
+        "256": {
+          "at": 18301,
+          "sha256": "fcc62853435e142114f22e5dbae794f1461650f201e8fb9323c5df8bd22d3692"
+        },
+        "64": {
+          "at": 4217,
+          "sha256": "763a5afbf4b655e531425dad6f74ae760d5cb0437c497a901ebf198c9f79070a"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 10.939560759999999,
+      "elapsed": 10.95044859405607,
+      "name": "score-20",
+      "sha256": "a84447e5c5f3fd1b6c8a46d8d5578d9d86c8bb1f49ad3d3235df23d046986b40",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 14074,
+          "sha256": "2f83e58291968b71ecdcf057b7b274980e02f94efdb5eebb5c4e22bd83a53481"
+        },
+        "256": {
+          "at": 14074,
+          "sha256": "2f83e58291968b71ecdcf057b7b274980e02f94efdb5eebb5c4e22bd83a53481"
+        },
+        "64": {
+          "at": 14074,
+          "sha256": "2f83e58291968b71ecdcf057b7b274980e02f94efdb5eebb5c4e22bd83a53481"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 10.81444336,
+      "elapsed": 10.826164321042597,
+      "name": "coin-20",
+      "sha256": "964db647feddee239127afc1591280f2ff2f1b730d13d9fdea81e6480f1a1c93",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 6006,
+          "sha256": "96ff542d1aebe869987629074820a7a1ffec2827a477998c0b8746a5d3ff1060"
+        },
+        "256": {
+          "at": 6006,
+          "sha256": "96ff542d1aebe869987629074820a7a1ffec2827a477998c0b8746a5d3ff1060"
+        },
+        "64": {
+          "at": 1,
+          "sha256": "5ed187fc4c59ca9eb73de36bc9ced46b58f5d1cc05419a10031f414dc52dbb5b"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 10.19610372,
+      "elapsed": 10.207543082535267,
+      "name": "score-21",
+      "sha256": "6d30da2572377bdd1b910da58ac903ba31cdb60fd6270e0455efc0189196f700",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 12353,
+          "sha256": "8ae61daa213bdea6c96f72e5e4f315e1fd0d15106306e7561a721f405d8eadee"
+        },
+        "256": {
+          "at": 12353,
+          "sha256": "8ae61daa213bdea6c96f72e5e4f315e1fd0d15106306e7561a721f405d8eadee"
+        },
+        "64": {
+          "at": 12353,
+          "sha256": "8ae61daa213bdea6c96f72e5e4f315e1fd0d15106306e7561a721f405d8eadee"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 10.899991640000001,
+      "elapsed": 10.90999270323664,
+      "name": "coin-21",
+      "sha256": "3f0aed4cd56c9faa2d6c2565016d8ad17f0a693dbd2c4e4fc7586cb936c6236d",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 14052,
+          "sha256": "24c548f76673b672045ca490901c254a75b2ad78bc5d1855d0d1aeaeaee07c3d"
+        },
+        "256": {
+          "at": 14052,
+          "sha256": "24c548f76673b672045ca490901c254a75b2ad78bc5d1855d0d1aeaeaee07c3d"
+        },
+        "64": {
+          "at": 14052,
+          "sha256": "24c548f76673b672045ca490901c254a75b2ad78bc5d1855d0d1aeaeaee07c3d"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 10.38613972,
+      "elapsed": 10.395623169839382,
+      "name": "score-22",
+      "sha256": "84e2e608a55f0726fca360eb29a3777ed42199804772e70113242b7137cedd1d",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 2110,
+          "sha256": "bb1568d17fdeae136bd656bd1888e3f48ce459cb909daa807bdf31b7eb6911da"
+        },
+        "256": {
+          "at": 2110,
+          "sha256": "bb1568d17fdeae136bd656bd1888e3f48ce459cb909daa807bdf31b7eb6911da"
+        },
+        "64": {
+          "at": 2110,
+          "sha256": "bb1568d17fdeae136bd656bd1888e3f48ce459cb909daa807bdf31b7eb6911da"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 11.371241920000001,
+      "elapsed": 11.38366206549108,
+      "name": "coin-22",
+      "sha256": "91248ac1c98ba02dd5d99b4ecb4597374130db8ad97cb6fb23c4feabafae83ba",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 361,
+          "sha256": "ebfce8065332059088e4f7d99b9e5a1dcb479b1127a375fe2f6c539581609ab9"
+        },
+        "256": {
+          "at": 361,
+          "sha256": "ebfce8065332059088e4f7d99b9e5a1dcb479b1127a375fe2f6c539581609ab9"
+        },
+        "64": {
+          "at": 361,
+          "sha256": "ebfce8065332059088e4f7d99b9e5a1dcb479b1127a375fe2f6c539581609ab9"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 10.707895200000001,
+      "elapsed": 10.719805732369423,
+      "name": "score-23",
+      "sha256": "4b7c05a3b3bd5d4c0ea31398d89cd3c5b6b6fe6f8474c2acc2d73b66b857accd",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 4670,
+          "sha256": "b9df257a4254bf45f5ab61edc60c4d69c9a2c9ad35007a730e4819843a6ee4d2"
+        },
+        "256": {
+          "at": 4670,
+          "sha256": "b9df257a4254bf45f5ab61edc60c4d69c9a2c9ad35007a730e4819843a6ee4d2"
+        },
+        "64": {
+          "at": 4670,
+          "sha256": "b9df257a4254bf45f5ab61edc60c4d69c9a2c9ad35007a730e4819843a6ee4d2"
+        }
+      }
+    },
+    {
+      "attempts": 20000,
+      "cpu": 10.76762776,
+      "elapsed": 10.779455908574164,
+      "name": "coin-23",
+      "sha256": "6ceeaf5f7ef8fe86540987568badb0af3d160d9d0c589c9abb308dbb596da3e1",
+      "stop": "attempts",
+      "winners": {
+        "128": {
+          "at": 215,
+          "sha256": "b95a63c23d3930c22e8f87965eac1916c1867d7567c43244cf7c2c49c20f7caf"
+        },
+        "256": {
+          "at": 215,
+          "sha256": "b95a63c23d3930c22e8f87965eac1916c1867d7567c43244cf7c2c49c20f7caf"
+        },
+        "64": {
+          "at": 215,
+          "sha256": "b95a63c23d3930c22e8f87965eac1916c1867d7567c43244cf7c2c49c20f7caf"
+        }
+      }
+    }
+  ],
+  "runtime": {
+    "arch": "aarch64",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0",
+    "isolation": "unshare from util-linux 2.37.2",
+    "python": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]",
+    "sha256": {
+      "batch.py": "b9bb9b54db75f81faf3add829ef45cfdbb2d1f18253206b445323bfeecf234a8",
+      "fast.cc": "a2e31a005d906f939cfec8a46754620a2d98b1d6bf58652bd8ba954a86d3177e",
+      "fast.so": "faf7eab1fc4f856fe872d270b4f7d91762ddfa02cfe4da6b8d232c15af4c91a7",
+      "normalize.inc": "71f0c1ba40d97980fde336d20e5e6a5fd16b68699150072451c35a5ec1863228",
+      "product.inc": "5f735a3a99936df2899e1b463713f8b9fe215060acac7eea2e9d21a2cee33a4e",
+      "score.inc": "70bd187738bff51809d138cefda49b8b85991f9c88551ef54806f8d8b1193703",
+      "source.json": "e08f2fbc4f3f45ef90dd0fb9b210f73e6a350b134ecf9dac198d6cca08f613c2",
+      "worker.py": "50443ae882db7aea269c775c32bc3272588a64a460af2086372fdc0df2dd387f"
+    }
+  }
+}

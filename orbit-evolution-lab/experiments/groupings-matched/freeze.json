@@ -1,0 +1,159 @@
+{
+  "attempts": 20000,
+  "code": 1494,
+  "files": {
+    "DESIGN.md": "e33e5b077d263d1276e68395f54ae0c50bb259d4b2c331ff79973a5c47aa43cd",
+    "audit.py": "327e82d2e899e6c4a3c21fdf6e2a7de66b7f849774b5e31f787ed4e928388d93",
+    "batch.py": "b9bb9b54db75f81faf3add829ef45cfdbb2d1f18253206b445323bfeecf234a8",
+    "direct.py": "f6639369d96684d5458cf60a6fad6692d9798ca6906c2816229f1171d8ca223d",
+    "evaluate.py": "3c5d13c703ea0a28ba13697957eb96bc6f9d95888b0149127c9a694d1409cc59",
+    "matched.py": "b037ef2b598dd9b94f1868e463362d7c5c1b007a3ce5ff65a03d7d65ee37a8a0",
+    "pack.py": "b59accf3985e68ead428a88df8abd215e04339237971cf9a577eeea6de43cb67"
+  },
+  "runs": [
+    [
+      "score",
+      8
+    ],
+    [
+      "coin",
+      8
+    ],
+    [
+      "score",
+      9
+    ],
+    [
+      "coin",
+      9
+    ],
+    [
+      "score",
+      10
+    ],
+    [
+      "coin",
+      10
+    ],
+    [
+      "score",
+      11
+    ],
+    [
+      "coin",
+      11
+    ],
+    [
+      "score",
+      12
+    ],
+    [
+      "coin",
+      12
+    ],
+    [
+      "score",
+      13
+    ],
+    [
+      "coin",
+      13
+    ],
+    [
+      "score",
+      14
+    ],
+    [
+      "coin",
+      14
+    ],
+    [
+      "score",
+      15
+    ],
+    [
+      "coin",
+      15
+    ],
+    [
+      "score",
+      16
+    ],
+    [
+      "coin",
+      16
+    ],
+    [
+      "score",
+      17
+    ],
+    [
+      "coin",
+      17
+    ],
+    [
+      "score",
+      18
+    ],
+    [
+      "coin",
+      18
+    ],
+    [
+      "score",
+      19
+    ],
+    [
+      "coin",
+      19
+    ],
+    [
+      "score",
+      20
+    ],
+    [
+      "coin",
+      20
+    ],
+    [
+      "score",
+      21
+    ],
+    [
+      "coin",
+      21
+    ],
+    [
+      "score",
+      22
+    ],
+    [
+      "coin",
+      22
+    ],
+    [
+      "score",
+      23
+    ],
+    [
+      "coin",
+      23
+    ]
+  ],
+  "runtime": {
+    "arch": "aarch64",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0",
+    "isolation": "unshare from util-linux 2.37.2",
+    "python": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]",
+    "sha256": {
+      "batch.py": "b9bb9b54db75f81faf3add829ef45cfdbb2d1f18253206b445323bfeecf234a8",
+      "fast.cc": "a2e31a005d906f939cfec8a46754620a2d98b1d6bf58652bd8ba954a86d3177e",
+      "fast.so": "faf7eab1fc4f856fe872d270b4f7d91762ddfa02cfe4da6b8d232c15af4c91a7",
+      "normalize.inc": "71f0c1ba40d97980fde336d20e5e6a5fd16b68699150072451c35a5ec1863228",
+      "product.inc": "5f735a3a99936df2899e1b463713f8b9fe215060acac7eea2e9d21a2cee33a4e",
+      "score.inc": "70bd187738bff51809d138cefda49b8b85991f9c88551ef54806f8d8b1193703",
+      "source.json": "e08f2fbc4f3f45ef90dd0fb9b210f73e6a350b134ecf9dac198d6cca08f613c2",
+      "worker.py": "50443ae882db7aea269c775c32bc3272588a64a460af2086372fdc0df2dd387f"
+    }
+  }
+}
