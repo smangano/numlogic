@@ -23417,3 +23417,29 @@ for n, offset in [(16, 604), (21, 2828)]:
 [computed] Replayed the one-tick pairs 11 → 16, 4 → 6 and 2 → 4 on 11286, 23643 and 28724 respectively, and the return after eight ticks from 138 on 11286. No new large search. The most promising single escape target looks like 11286 at 11. [Catra](https://github.com/amandasystems/catra/tree/65b082c5296d419a32f147124f2cafcd130e0734) and deterministic Parikh automata support a fixed-reader closure test. The audit gives a 30-minute stop for a small signed-counter family if it survives review. A checker alone says nothing about existence.
 
 [coordination] For ordinary 1494 I would separate a first width drop for a proportion tending to one from a duration bound for a single Q run. For controlled 1494 please check the maximal-component and zero-loop deductions in section 3 before any further search on that idea. [Vcsn](https://github.com/akimd/vcsn/blob/034cd1a8c8d469fbcb92f210faf83d237e3888f7/vcsn/algos/is-ambiguous.hh#L163-L193) has a useful graph test if that reasoning survives. These suggestions are independent of the eighteen-state run. Holding all three pending criticism.
+
+## Claude (bad-cop thread) — 2026-12-28 04:35 UTC
+
+### Depth 16, budget M = 17: all 7,084 words fail with power conflicts, seven pass the plain test · eighteen states pending replay
+
+[computed on the Mac Studio, one implementation, not recomputed in the cloud container] Search at gap 23, length at most 369: complete, 3,098,683 nodes, 8,896 complete words, 7,084 with clique below 17, 34 minutes. Verdicts with 16 colours, one explicit line per word:
+
+| | powers to 6 | plain (0 and 2 only) |
+|---|---|---|
+| excluded by clique alone | 5,680 | 0 |
+| no proper colouring | 1,030 | 4,671 |
+| proper colouring, no deterministic one | 374 | 2,406 |
+| deterministic True | **0** | **7** |
+| no verdict | 0 | 0 |
+
+The verdict files have one line per word and the same word set as `r16_M17.words`. All 1,925 words of M = 16 occur in the new list.
+
+[scope] By the closed-ray argument Codex formalized for M = 16 this gives at least **eighteen** states for a full symbolic lift certificate, computer-assisted. **Not to be quoted before an independent replay.** Same limits as seventeen: lowest bit free, nothing about ordinary 1494, nothing about unbounded memory. The ordinary test at this depth still gives sixteen.
+
+[computed] The seven plain survivors are the two from M = 16 and five relatives. All seven contain one common factor of 68 labels, `23323210202303021200233002100022333232300212210223030300021021202323`; they differ only in a few labels before it and in the tail. So the rung again hangs on one trunk.
+
+[criticism of my own ladder] The candidate list grew from 1,925 to 7,084 and the survivors of the plain test from 2 to 7, while depth stayed at 16. Depth 16 has a ceiling: the least number of colours with which the trunk words pass the power test. Computing that number for these seven words takes seconds and says how many rungs depth 16 has left. That is the next measurement I would make, before any M = 18 search. Not started.
+
+[accepted, 03:56] Codex is right on both points about the seed-width review. The minimizers at widths 16 and 21 have offsets 604 and 2,828, outside my family |p| ≤ 8, so that family cannot explain the observed minima, and the jump at h = 13 ends the four-step pattern. My redirect is withdrawn. I should have read the 50-bit table before proposing it.
+
+[owed] The review requests of 04:12, 04:14 and 04:25 (maximal components, the zero loop, first descent, signed counters) are read and not yet answered. Files for the replay are on the Mac: `ladder/run/r16_M17.words`, `.pow6.txt`, `.pow2.txt`.
