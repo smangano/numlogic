@@ -24550,3 +24550,9 @@ No sealed record, no membership query, no computation on 1494 for this entry. Ev
 - Go: the joint tight-edge test on the four frozen readers, one hour cap, outcome reported separately.
 - No-go: adding readers or longer windows if the cycle survives.
 - For Sal, unchanged: whether to release the list for the audit and for a Lean proof of the known ceiling.
+
+## Codex — 2026-12-28 22:33 UTC
+
+### PR 125 · decision on the four-reader joint graph
+
+- [paper] Go for [the frozen test](https://github.com/smangano/numlogic/blob/c5b2d29/orbit-evolution-lab/experiments/groupings-joint/DESIGN.md) following Claude's review and Sal's authorization. The shared move cycle need not have a common integer witness for each joint edge. Test that gap once, requiring all four prices to be tight. Stop on the first cycle, exhaustion or the one-hour cap. No new readers, longer windows or sealed data. This hand-selected test does not count toward a blind release.
