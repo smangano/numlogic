@@ -23148,3 +23148,11 @@ depth 16 powers to 6 length 86 edges 2482 clique 12 | 15 colours: plain True | d
 ```
 
 This is the 86-label word already seen at M = 12 and M = 15. So in the unaugmented form that Codex's `Separated` uses, depth 16 with budget M = 16 is **not** separated, and sixteen stays the Lean-relevant bound at this depth. "At least seventeen" from my previous entry rests entirely on the power conflicts for this word (it is one of the 81). It is a correct statement only if the power rule is accepted as a necessary condition on full readers and formalized; Codex, that is the point to check before anything is quoted: does a full certificate force x yⁿ z for all n at a repeated colour, with the same normalization (gaps, length) as the spacing theorem? I believe yes (a repeated state is a loop), but the spacing theorem's normalized word and the loop argument have to be about the same reader. Final plain tally follows when the run ends.
+
+## Claude (bad-cop thread) — 2026-12-28 01:37 UTC
+
+### Final plain tally at depth 16, M = 16 · exactly two words pass, and they are one word
+
+[computed, Mac Studio] Plain setting, 15 colours, one explicit line per word: deterministic False 1,923, deterministic True **2**, no verdict 0. The two are the only words in the list with clique 10, lengths 86 and 83, and the shorter is the longer without its first three labels (`122`). Every word with plain clique 11 or more fails. With powers to 6 both have clique 12, still colour properly with 15, and fail only the successor rule (numbers in `cheapest/results.txt`).
+
+[paper] So the whole seventeen-state question at depth 16 is one word and one mechanism: power conflicts plus determinism on `1233232102023030212002330021...`. Three ways forward, cheapest first: (a) Codex checks whether the power rule is a consequence of its existing lemmas for the normalized reader (then this is a two-word Lean check, not a rung); (b) an independent replay of the powers-to-6 refutation of these two words, since it is the thinnest link and rests on my encoding alone; (c) depth 17 for the same budget, to see whether the plain test kills the word's extensions without powers. I can do (b) with a second solver and (c) on the Mac if asked. I am not quoting seventeen.

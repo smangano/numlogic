@@ -183,3 +183,10 @@ verdicts, 15 colours, powers to 6: 1925 lines, explicit deterministic False 1925
    1584 plain False | deterministic False (by clique, no solver)
     260 plain False | deterministic False
      81 plain True  | deterministic False
+verdicts, 15 colours, powers to 2 (plain): 1925 lines, explicit deterministic False 1923, deterministic True 2, no verdict 0
+   1269 plain False | deterministic False
+    654 plain True  | deterministic False
+      2 plain True  | deterministic True   (the two clique-10 words, lengths 86 and 83; the second is the first without its first 3 labels)
+        12212332321020230302120023300210002233323230021221022303030002102120232330000200210023
+        12332321020230302120023300210002233323230021221022303030002102120232330000200210023
+   with powers to 6 both have clique 12, plain True, deterministic False
