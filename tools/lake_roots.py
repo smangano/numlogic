@@ -36,9 +36,14 @@ roots = [
 {roots}]
 """
 
+# Only this computation kernel needs native code during elaboration. Keeping
+# it in a separate library avoids precompiling the entire Std-only tree.
+PRECOMPILED = {"SmallMachine1494Strip15Graph"}
+
 # Modules too slow for a routine build, with the reason. Every module that imports one of
 # them, directly or not, is placed in the slow library too.
 SLOW = {
+    "SmallMachine1494Strip15Eval": "Rebuild and verify the 3,529,203-node strip graph",
     "LatticeReplay84": "7 h 43 min and about 50 GB on a 32-core Mac Studio (2026-12-23)",
     "SmallMachineExtension1494Finite": "Kernel replay through width 16 uses tens of GB (2026-12-25)",
 }
@@ -80,7 +85,12 @@ def library(name, roots):
 
 def render():
     fast, slow = split()
-    return HEADER + library("NumLogicStd", fast) + library("NumLogicSlow", slow)
+    regular = [m for m in fast if m not in PRECOMPILED]
+    native = [m for m in fast if m in PRECOMPILED]
+    config = HEADER + library("NumLogicStd", regular)
+    if native:
+        config += library("NumLogicGraph", native) + "precompileModules = true\n"
+    return config + library("NumLogicSlow", slow)
 
 
 def main():

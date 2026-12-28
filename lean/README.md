@@ -535,6 +535,15 @@ the encoding on 1,024 inputs.
 | [SmallMachine1494RightBand.lean](SmallMachine1494RightBand.lean) | Proves the fixed-interval bound K²+6K, the bound on a single drop and the periodic profile spread bound (g−1)(g+5). |
 | [SmallMachine1494RightOrbit.lean](SmallMachine1494RightOrbit.lean) | Applies the bounds to periodic 1494 trajectories. Checks D’s true spread of 16 and the conditional bound 2,491 for a 96-cycle at lag 48. |
 | [SmallMachine1494Merging.lean](SmallMachine1494Merging.lean) | Proves the [merging theorem](../notes/1494-merging.md), the strict saving at every width from 16 onward, equality of the future for any common high input, and the bound on periodic rows confined to a given width. |
+| [SmallMachine1494Endings.lean](SmallMachine1494Endings.lean) | Splits a column at arbitrary strip width and kernel-checks the 291 distinct padded endings for fourteen letters. |
+| [SmallMachine1494Strip15Scan.lean](SmallMachine1494Strip15Scan.lean) | Relates each row of a strip to the column operations and proves the gap-clock simulation. |
+| [SmallMachine1494Strip15Graph.lean](SmallMachine1494Strip15Graph.lean) | Generates the subset graph and checks its coverage and weight inequalities independently. Lake precompiles these routines. |
+| [SmallMachine1494Strip15Table.lean](SmallMachine1494Strip15Table.lean) | Derives all 32,768 three-way transitions from the 1494 scanner and defines the replay. |
+| [SmallMachine1494Strip15Paths.lean](SmallMachine1494Strip15Paths.lean) | Counts paths that end at or above the minimum positive weight. |
+| [SmallMachine1494Strip15Sound.lean](SmallMachine1494Strip15Sound.lean) | Proves that passing the checker suffices for the prefix estimate. |
+| [SmallMachine1494Strip15Eval.lean](SmallMachine1494Strip15Eval.lean) | Rebuilds and verifies the graph of 3,529,203 live nodes in one slow `native_decide`. |
+| [SmallMachine1494Merging15.lean](SmallMachine1494Merging15.lean) | Converts the prefix and ending estimates to all-width bounds and compares them with four cells and input counting. |
+| [SmallMachine1494MergingBound.lean](SmallMachine1494MergingBound.lean) | Combines the checked graph and endings for the [improved merging theorem](../notes/1494-merging.md#replaying-the-fifteen-cell-proof). Run `lake build --wfail SmallMachine1494MergingBound`. |
 | [SmallMachineConservationReader.lean](../mathlib/SmallMachineConservationReader.lean) | Defines bit-preserving scanners and real-weighted readers. Bounds the difference between frame and canonical prices. |
 | [SmallMachineConservationMean.lean](../mathlib/SmallMachineConservationMean.lean) | Proves Claude’s S1, a bound on the absolute value of the mean one-tick price change. |
 | [SmallMachineConservationGraph.lean](../mathlib/SmallMachineConservationGraph.lean) | Proves the graph conservation lemma for finite binary graphs by two vertex potentials. |
