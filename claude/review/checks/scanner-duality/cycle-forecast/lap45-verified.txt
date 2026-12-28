@@ -1,0 +1,19 @@
+rows 140 word 19f5dd6219c3: F^45(x) = x, least period 45, width of x 139, widths on the cycle 132..139, cycle #1 (new in this list)
+rows 184 word 10943283d94e: F^45(x) = x, least period 45, width of x 183, widths on the cycle 175..183, cycle #2 (new in this list)
+rows 247 word cd13baf63a2: F^45(x) = x, least period 45, width of x 246, widths on the cycle 238..246, cycle #3 (new in this list)
+rows 274 word d4ea9303954: F^45(x) = x, least period 45, width of x 273, widths on the cycle 265..273, cycle #4 (new in this list)
+rows 261 word 171d662c3cac: F^45(x) = x, least period 45, width of x 260, widths on the cycle 252..260, cycle #5 (new in this list)
+rows 430 word 11f402f48c5b: F^45(x) = x, least period 45, width of x 429, widths on the cycle 421..429, cycle #6 (new in this list)
+rows 466 word 5fad4a287cc: F^45(x) = x, least period 45, width of x 465, widths on the cycle 457..465, cycle #7 (new in this list)
+rows 451 word 238f13242f6: F^45(x) = x, least period 45, width of x 450, widths on the cycle 442..450, cycle #8 (new in this list)
+rows 509 word 1146eaddc5e2: F^45(x) = x, least period 45, width of x 508, widths on the cycle 500..508, cycle #9 (new in this list)
+distinct cycles among the points: 9
+ cycle #1: least member 0xb0f6f7eccfe6fc79c37be3dcd48c982f6
+ cycle #2: least member 0x58446a711a939de61155b866daa0d440d9e4fa0dfa81
+ cycle #3: least member 0x2c22353881d59eb602a75199d65892ec7f9dc457b11fb596d350b1bc8f3d
+ cycle #4: least member 0x16111a9c40eacf5b01505f87c357a1352d3db4fa5a612aeecb4a2c61e658cce8a90
+ cycle #5: least member 0xb088d4e207567ad854cb337b96e9941443930747e3a7942ca18a7b5b61ad1b4
+ cycle #6: least member 0x16111a9c40eacf5b0a99666f72dd3282887260e8fc74f28594314f6b6c35a2c3da39c24e20bc1892a5b43b0058f8438b9bb656ca0c
+ cycle #7: least member 0x16111a9c40eacf5b0a99666f72dd3282887260e8fc74f28594314f6b6c35a2c3da39c24e20bce77763ba5306a61a358e337f5c694a6894dee2a
+ cycle #8: least member 0x2c22353881d59eb61532ccdee5ba650510e4c1d1f8e9e50b28629ed6d86b4587b473849c4179ceeec774a60d4c346b1c66feb8d294d129a
+ cycle #9: least member 0xb088d4e207567ad854cb337b96e9941443930747e3a7942ca18a7b5b61ad161ed1ce1271052f7b6c53342f0c363e366c12278f0b5274b85856a10dec0fc27
