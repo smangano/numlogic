@@ -24,13 +24,23 @@ for word in sys.argv[3:]:
                     if q == dead or (n >= 3 and run(q, w[j:]) == dead): bad = True; break
                     if n < 3: pass
             if bad: E[i].add(j); E[j].add(i)
-    best = []
+    # Largest clique by branch and bound with a greedy colouring bound (Tomita and Seki), on bit masks; it stops as soon as a
+    # clique larger than C is found, since that already excludes C colours (the printed size is then a lower bound).
+    adj = [sum(1 << j for j in E[i]) for i in range(N + 1)]; best = []
     def ext(R, Pm):
-        if len(R) > len(best): best[:] = R
-        for u in sorted(Pm, key=lambda u: -len(E[u] & Pm)):
-            if len(R) + len(Pm) <= len(best): return
-            ext(R + [u], Pm & E[u]); Pm = Pm - {u}
-    ext([], set(range(N + 1)))
+        if len(best) > C: return
+        if not Pm:
+            if len(R) > len(best): best[:] = R
+            return
+        order = []; left = Pm; c = 0
+        while left:
+            c += 1; avail = left
+            while avail:
+                v = (avail & -avail).bit_length() - 1; order.append((v, c)); left &= ~(1 << v); avail &= ~adj[v] & ~(1 << v)
+        for v, c in reversed(order):
+            if len(R) + c <= len(best) or len(best) > C: return
+            ext(R + [v], Pm & adj[v]); Pm &= ~(1 << v)
+    ext([], (1 << (N + 1)) - 1)
     if len(best) > C:    # more mutually conflicting cuts than colours: no colouring, no solver needed
         print("depth", k, "powers to", POW, "length", N, "edges", sum(map(len, E)) // 2, "clique", len(best), "|", C, "colours: plain False | deterministic False (by clique, no solver)", flush=True); continue
     res = {}
