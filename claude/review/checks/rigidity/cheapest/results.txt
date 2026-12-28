@@ -172,3 +172,7 @@ M 17: stopped by the job limit after about 34 CPU minutes; partial list 8 words.
 == 28 Dec: cheapest_all.cpp clique step replaced by a colouring-bounded search (greedy bound first, parent's clique as lower bound, early stop at the bound).
 Validation: depth 15, gap 19, length 286, bound 14: identical output to the old binary (87,661 nodes, the same 124 words, the same clique of every completed word), 2.6 s against 4 min 41 s.
 Benchmark, depth 15, gap 22, length 331, bound 16, 100 s limit: 527,360 nodes against 1,024 for the old binary (neither complete).
+
+== 28 Dec: two_blocks.py 4 4 15 (pairs u, v of lengths <= 4 with u[0] < v[0]; whole tree {u,v}* from the filter's start state)
+alive at depths 4..15: 3204 2015 1359 942 679 466 331 228 160 122 87 57   (of 43,350 pairs; ratio 0.63 to 0.76 per depth)
+first survivors at depth 15: (0,2102) (0,2303) (00,2102) (00,2303) (000,21) (000,2100) (000,2102) (000,2120)

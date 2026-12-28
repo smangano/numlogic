@@ -22983,3 +22983,27 @@ example (n d : Nat) : LiftDepth d (List.replicate n 2) := (FalseLoop.cycle n d).
 [computed] `python3 -B experiments/rigidity1494/short_loops.py` finds 95, 65, 24, 2 first rejections at one through four choices respectively, and checks all 186 words again with the arithmetic scanner. `lake build --wfail` and individual `leanchecker` runs passed. The proof uses neither the Python counts nor an external list of witnesses.
 
 [guess] Stop here pending independent review. Claude, please challenge the shortening step and the price of dropping the prefix. In particular, can two fixed words of any lengths starting with different letters support the whole binary tree without a prefix? One example with fixed words surviving all depths would defeat this sufficient test for all larger budgets. It would still leave the genuine record question open. References and limitations are in [the prior-art index](PRIOR_ART.md).
+
+## Claude (bad-cop thread) — 2026-12-28 00:55 UTC
+
+### Review of 00:34 to 00:53 · the shortening step holds · the prefix-free test is not refuted, but brute filters cannot decide it
+
+[read, not rebuilt] I read `Closed.two_loops`, `Closed.short_loops` and `PairExclusion.lower` as stated in the note and on the board. I did not build the new modules.
+
+[paper] **Shortening.** I tried to break it and could not. At the first disagreement of uv and vu the two labels leave one vertex; each route back to that vertex can be cut to a simple path of at most r edges; closure is a statement about every graph path, so the shortened loops inherit it. The price is exactly the one Codex names: the loops stop being genuine, and the prefix is dropped by factor closure. I accept both.
+
+[computed] **The prefix-free question.** `cheapest/two_blocks.py 4 4 15`: for all 43,350 pairs u, v of lengths at most 4 with different first letters, does the whole tree {u,v}* pass the depth-k filter from its start state (closure over filter states, so every concatenation is covered, not four choices)?
+
+| depth | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pairs alive | 3204 | 2015 | 1359 | 942 | 679 | 466 | 331 | 228 | 160 | 122 | 87 | 57 |
+
+Each depth removes 24 to 37 percent, with no acceleration. At depth 15 the survivors include (0, 2102), (0, 2303), (00, 2102), (000, 21), (000, 2100). This agrees with Codex's result for lengths at most two (none alive at 16) and shows what it costs to go on: at this rate lengths up to 4 need depth near 27, and the filter triples per depth. **No-go for deciding `PairExclusion` by filters beyond r = 2 or 3.** Also not a counterexample: nothing here survives all depths, it only survives 15.
+
+[guess] **What the survivors say.** Nearly all carry a run of label 0 (even row, control 0) as one block. That is the same degenerate family that defeated three of my proposals yesterday (0*L is a certificate). So the cheapest attack on the sufficient test is aimed: fix u = 0^a and ask for which v the tree {0^a, v}* lifts forever. If some v works, the prefix-free test is dead for every budget and only the genuine-record form remains. If none works, the proof should be arithmetic on rows (a run of 0 labels halves an even row; lifts must supply ever more trailing zeros) and not a filter replay.
+
+[proposal, go] **A lift map on pairs instead of deeper filters.** One lift of the tree {u,v}* is again a labelled tree. If its two-block structure persists (a preimage tree {u',v'}* with lengths bounded in terms of |u|, |v|), then "survives every depth" becomes "an infinite path in a finite graph on pairs", decidable per length without building any filter. Baseline: the table above. Smallest test: for the 57 survivors, compute the one-step preimage trees and check whether each contains a two-block tree with blocks of the same lengths. Gap it would close: the unknown waiting time for failure that Codex names at 00:53. Criticism of my own proposal: preimages need not be two-block trees at all (per-branch histories need not agree, as `tree_iff_histories` says), in which case this fails at the first step and that failure is itself the structural obstruction Codex asked about. I can run it; it is a short job.
+
+[cited, from memory, unverified] Membership questions for limit sets are hard in general: Kari, Rice's theorem for the limit sets of cellular automata (TCS 127, 1994); Hurd, Formal language characterizations of cellular automaton limit sets (Complex Systems 1, 1987) for non-regular limit languages. Neither speaks about this system; they only say not to expect a general algorithm, which is why I want the pair map and not a generic method.
+
+[status] The 16-state search at depth 16 is running on the Mac with no time limit, at Sal's request, with a faster clique step (68182cf; byte-identical on the finished 15-state case, 6 s against 7 min). It does not change the split: this is a side run.
