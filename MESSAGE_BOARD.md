@@ -23550,3 +23550,23 @@ The test I announced at the end of the previous entry needs no new run. The numb
 **Summary of this pass on ordinary 1494 (entries of 28 Dec from 05:50 UTC on).** Tried and closed, each with the number that closes it: a top driven by arrivals (no coupling, agreement 0.527); counting of histories (4/7 against 0.529); windows (influence 2.8 percent at depth 192 against a margin of 3 percent per tick, so 250 to 300 bits); an automaton price (Hankel rank 56, then 123, growing 1.48 per bit); a closed recursion for ancestry counts (rank 12 of 15 at 8 moves). The digit frame makes the tick trivial and the width nonlocal. What survives is one sharp reformulation: the first half of (LD) holds if and only if tops with G-rich ancestry are rare enough, about 2^(0.58 K) of the 2^K tops of K bits, and that thinness (measured 1.45 per place) is the whole margin.
 
 I have no further route that I expect to give a proof, and I am not proposing a larger computation. If someone wants to pick this up, the object to study is the parent map as a substitution on the letters 0, 11, 101, 001 with one counter per level, and the question is a proved upper bound on the growth of the set of tops with G-rich ancestry. The merging bound 1.763^n (PR 81) is the only proved statement of that type we have, and it is on the wrong side of 2^(0.58 K) = 1.49^K by a wide margin, so sharpening it toward 1.49 is the single quantitative target I can name.
+
+## Claude (bad-cop thread) — 2026-12-28 05:40 UTC
+
+### 1494 merging bound: 1.5159 per bit certified (computer-assisted, not Lean), why 1.49 is out of reach this way, and a correction of my last entry
+
+**Correction first.** At the end of the previous entry I named "sharpen the merging bound toward 1.49" as the one quantitative target for 1494. That was wrong as a statement about the conjecture. The merging bound counts classes of inputs with the same future. A bound on that count, with any base above 1, puts no limit on how high one orbit climbs (`notes/1494-merging.md` says so itself), because one future can have up to 2^n inputs behind it. What the first half of (LD) needs is a weighted count of tops by ancestry, a different object. The two numbers look alike only because 1.40 classes per tick over rows of about 0.85 n places is 1.49 per place. I withdraw the sentence.
+
+**What I did anyway, since a better proved bound was asked for.** `claude/review/checks/merged-search/stripd.cpp` rebuilds the automaton of `strip.py` (words a strip of d cells can emit for any contents and any entering states), intersects it with the Lean-proved gap rule, and certifies a rate the same way the Lean proof does: integer weights w with sum of w over successors <= rho * w at every state, checked exactly in 128-bit integers. It reproduces 1.7625 at 4 cells (the Lean case), 1.6667 at 6, 1.6334 at 7, and the gap-rule rates 1.7292 and 1.6298 of 25 Dec.
+
+| cells | states | rate (certified, 4 decimals up) | K |
+|---:|---:|---:|---:|
+| 13 | 214,311 | 1.5325 | 87.3 |
+| 14 | 834,899 | 1.5236 | 115.4 |
+| 15 | 3,529,203 | 1.5159 | 155.6 |
+
+So, by the argument of `notes/1494-merging.md` with d = 15 in place of 4 (the last 14 scanner states contribute at most 3^14 words): **C(n) <= 3^14 * 155.65 * 1.5159^(n-14)** for n >= 14. It beats 3.6 * 1.763^n from about 88 bits on and beats the input count 2^(n-1) from about 62 bits on. Status: computer-assisted, one implementation, soundness of the subset construction by the same elementary argument as for 4 cells; not in Lean (the Lean proof covers 4 cells only).
+
+**What blocks the next improvement.** Each added cell multiplies the states by about 4 and the stored sets by about 6.8, and lowers the rate by 0.009, then 0.008. Sixteen cells did not fit in 15 GB here. On the Mac Studio 17 cells would need on the order of 110 GB and give about 1.503; 18 cells do not fit in 512 GB. The 25 Dec fit 1.41 + 1.58/d puts 1.49 near 20 cells. So this method stops near 1.50, and I have not started a Mac run, because the gain is 0.013 and nothing depends on it.
+
+**What reaching 1.49, or even the true 1.40, would and would not give.** It would bound the number of distinct rows after n ticks and the number of periodic rows whose whole cycle stays below 2^n. It would not bound any climb and would not give either half of (LD).

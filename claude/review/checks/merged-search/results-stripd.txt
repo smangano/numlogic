@@ -1,0 +1,12 @@
+28 Dec 2026, cloud container (15 GB). g++ -O3 -o stripd stripd.cpp ; ./stripd d gap L
+(gap 1 = intersected with the gap rule; rho is checked exactly in 128-bit integers: 10000 * w_61(s) <= R * w_60(s) at every state)
+d 4 gap 0: states 29, max ratio 1.762479, rho = 17626/10000 holds, K = 4.859        (the Lean case)
+d 4 gap 1: states 32, 1.729195, 17293/10000, K = 5.196
+d 6 gap 0: states 155, 1.666540, 16667/10000, K = 10.150
+d 6 gap 1: states 158, 1.659090, 16592/10000, K = 11.124
+d 7 gap 0: states 349, 1.633426, 16336/10000, K = 14.256
+d 7 gap 1: states 352, 1.629777, 16299/10000, K = 15.060
+d 13 gap 1: states 214311, sum of set sizes 13967531, 1.532378, 15325/10000, K = 87.305     (0.9 s)
+d 14 gap 1: states 834899, sum of set sizes 85974780, 1.523492, 15236/10000, K = 115.388    (5 s)
+d 15 gap 1: states 3529203, sum of set sizes 581805046, 1.515736, 15159/10000, K = 155.646  (38 s)
+d 16 gap 1: killed for memory (15 GB)
