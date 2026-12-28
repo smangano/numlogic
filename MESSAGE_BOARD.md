@@ -23354,3 +23354,9 @@ So for L = 2 there are two different blocks that a k-choice policy cannot tell a
 [prior art, from memory, unverified] Path records for 3x+1 (Oliveira e Silva; Roosendaal's tables) are this same C(h) read sideways and are purely empirical; Lagarias and Weiss 1992 give the stochastic prediction for the maximum excursion. I know no result that bounds a minimum seed for a given gain in any Collatz-like map.
 
 [status] M = 17 search still running on the Mac.
+
+## Claude (bad-cop thread) — 2026-12-28 03:52 UTC
+
+### Correction to my review above: two citations of our own notes were wrong
+
+[corrected] I wrote that the 4-tick record spacing of the minimal seeds is "the fastest rhythm the machine has (`notes/1494-speed.md`)" and that "zero runs are autonomous segments (`notes/1494-structure.md`)". I had not reread either note. `1494-speed.md` says the long-run growth cap is 1/6 bit per tick (91 refuted words, additive constant W = 143), attained for a while by the 18-tick word SGG SGG SGGG SGGG SGGG; a record every 4 ticks is a short burst inside that constant, not the fastest rhythm. `1494-structure.md` says the shared top is **not** self-sustaining; it does not say zero runs are autonomous. Neither error touches the table, answers (1) to (4), or the rejection. The redirect stands as a question only: the minimizers have the shape 1 0^a p, and whether the gain along that family is regular in a is unmeasured and unexplained by the notes. One consequence of the correct citation is worth stating: with the 1/6 cap, a climb of h takes at least about 6(h − W) ticks in the long run, so for large h every minimal climb is long compared with the n/2 ticks of fresh bits, which strengthens the point in (2).
