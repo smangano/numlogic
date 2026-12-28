@@ -42,6 +42,11 @@ jobs:
         run: python3 -B orbit-evolution-lab/experiments/groupings-1494/validate.py
       - name: Verify the locked 1494 grouping pilot and replay the seven finalists
         run: python3 -B -S orbit-evolution-lab/experiments/groupings-1494/recheck.py
+      - name: Check the expanded 1494 controls and replay the six-move exclusion
+        run: |
+          python3 -B -S -m unittest discover -s orbit-evolution-lab/experiments/groupings-expanded -p 'test_*.py'
+          lake build --wfail OELGroupingMoves OELCoverageIndex
+          lake env lean -j1 -s65536 -T10000000 -DwarningAsError=true orbit-evolution-lab/experiments/groupings-expanded/verified/Proof013.lean
       - name: Verify generic one-tick coverage and signed controls
         run: |
           set -o pipefail
