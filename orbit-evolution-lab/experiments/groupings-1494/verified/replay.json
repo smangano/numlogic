@@ -1,0 +1,567 @@
+{
+  "budget_seconds": 1782.906460001,
+  "certificates": [
+    {
+      "checked": true,
+      "keys": [
+        "directed-0-16",
+        "evolution-0-16",
+        "evolution-0-32",
+        "evolution-0-64",
+        "evolution-1-16",
+        "evolution-1-32",
+        "evolution-1-64",
+        "evolution-2-16",
+        "evolution-3-16",
+        "evolution-3-32",
+        "evolution-3-64",
+        "evolution-4-16",
+        "evolution-5-16",
+        "evolution-5-32",
+        "evolution-5-64",
+        "evolution-6-16",
+        "evolution-6-32",
+        "evolution-6-64",
+        "evolution-7-16",
+        "evolution-7-32",
+        "evolution-7-64",
+        "neutral-0-16",
+        "neutral-0-32",
+        "neutral-0-64",
+        "neutral-1-16",
+        "neutral-1-32",
+        "neutral-1-64",
+        "neutral-2-16",
+        "neutral-3-16",
+        "neutral-3-32",
+        "neutral-3-64",
+        "neutral-4-16",
+        "neutral-4-32",
+        "neutral-4-64",
+        "neutral-5-16",
+        "neutral-6-16",
+        "neutral-6-32",
+        "neutral-7-16",
+        "random-0-16",
+        "random-0-32",
+        "random-0-64",
+        "random-1-16",
+        "random-1-32",
+        "random-1-64",
+        "random-2-16",
+        "random-2-32",
+        "random-2-64",
+        "random-3-16",
+        "random-3-32",
+        "random-3-64",
+        "random-4-16",
+        "random-4-32",
+        "random-4-64",
+        "random-5-16",
+        "random-5-32",
+        "random-5-64",
+        "random-6-16",
+        "random-6-32",
+        "random-6-64",
+        "random-7-16",
+        "random-7-32",
+        "random-7-64",
+        "uniform-0-16"
+      ],
+      "module": "Proof000",
+      "rows": 23,
+      "sha256": "a78167d4c38cab6f58f31cbd87f239fff1e07f5b6419ea2ac92830b0f76f0642",
+      "words": []
+    },
+    {
+      "checked": true,
+      "keys": [
+        "directed-0-32",
+        "directed-0-64",
+        "evolution-2-32",
+        "evolution-2-64",
+        "evolution-4-32",
+        "evolution-4-64"
+      ],
+      "module": "Proof001",
+      "rows": 79,
+      "sha256": "d5b2b6e7059a3b57fca9ba6f98dd3c42262c0f1de7dee7fe8c97ef491516bf93",
+      "words": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "checked": true,
+      "keys": [
+        "neutral-2-32",
+        "neutral-2-64"
+      ],
+      "module": "Proof002",
+      "rows": 242,
+      "sha256": "caff8c56fc7f3305687f90ecf85ea7b5b0c941896d47843a6d82d23c06b998b3",
+      "words": []
+    },
+    {
+      "checked": true,
+      "keys": [
+        "neutral-5-32",
+        "neutral-5-64"
+      ],
+      "module": "Proof003",
+      "rows": 79,
+      "sha256": "8fca2ed0582742410d3edbe7cdfbdf622a0c9b82f2710c79782541d149943de4",
+      "words": []
+    },
+    {
+      "checked": true,
+      "keys": [
+        "neutral-6-64"
+      ],
+      "module": "Proof004",
+      "rows": 166,
+      "sha256": "95458e70643653aa5a38cce0ed7f3efd7a13a5cf2d14cdfe50818ead9a5a5208",
+      "words": []
+    },
+    {
+      "checked": true,
+      "keys": [
+        "neutral-7-32",
+        "neutral-7-64"
+      ],
+      "module": "Proof005",
+      "rows": 79,
+      "sha256": "1fee4422661e66e5ed09eb52612246c4ec7f4fd546b4b9ee4919890d90cbbfc1",
+      "words": []
+    },
+    {
+      "checked": true,
+      "keys": [
+        "uniform-0-32",
+        "uniform-0-64"
+      ],
+      "module": "Proof006",
+      "rows": 111,
+      "sha256": "063be2882bdd3f99b8c0a998d4b327316048a2ac10d784b5e87d10e1f02354e6",
+      "words": []
+    }
+  ],
+  "code": 1494,
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--print-prefix"
+      ],
+      "cpu_limit": 1781,
+      "cpu_seconds": 0.06824199999999969,
+      "elapsed_seconds": 0.10802137572318316,
+      "output": "/Users/salmangano/.elan/toolchains/leanprover--lean4---v4.29.0\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "cpu_limit": 1781,
+      "cpu_seconds": 0.05282300000000184,
+      "elapsed_seconds": 0.06926845852285624,
+      "output": "Lean (version 4.29.0, arm64-apple-darwin24.6.0, commit 98dc76e3c0a9b856c9b98726b713fb04fab16740, Release)\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "SmallMachineSlow.olean",
+        "SmallMachineSlow.lean"
+      ],
+      "cpu_limit": 1781,
+      "cpu_seconds": 0.9652380000000012,
+      "elapsed_seconds": 1.0418706247583032,
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "SmallMachineSlow"
+      ],
+      "cpu_limit": 1780,
+      "cpu_seconds": 0.8309290000000011,
+      "elapsed_seconds": 0.9893695004284382,
+      "output": "replaying SmallMachineSlow\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "SmallMachineRegular.olean",
+        "SmallMachineRegular.lean"
+      ],
+      "cpu_limit": 1779,
+      "cpu_seconds": 1.0697700000000019,
+      "elapsed_seconds": 1.179476791061461,
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "SmallMachineRegular"
+      ],
+      "cpu_limit": 1778,
+      "cpu_seconds": 0.8833360000000035,
+      "elapsed_seconds": 1.0610677087679505,
+      "output": "replaying SmallMachineRegular\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "OELCoverage.olean",
+        "OELCoverage.lean"
+      ],
+      "cpu_limit": 1778,
+      "cpu_seconds": 0.7953979999999987,
+      "elapsed_seconds": 0.8695912500843406,
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "OELCoverage"
+      ],
+      "cpu_limit": 1777,
+      "cpu_seconds": 0.6814610000000023,
+      "elapsed_seconds": 0.8027536673471332,
+      "output": "replaying OELCoverage\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "OELCoverageIndex.olean",
+        "OELCoverageIndex.lean"
+      ],
+      "cpu_limit": 1776,
+      "cpu_seconds": 0.42336799999999997,
+      "elapsed_seconds": 0.4844011254608631,
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "OELCoverageIndex"
+      ],
+      "cpu_limit": 1776,
+      "cpu_seconds": 0.5492279999999994,
+      "elapsed_seconds": 0.6254635006189346,
+      "output": "replaying OELCoverageIndex\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "OELGrouping.olean",
+        "OELGrouping.lean"
+      ],
+      "cpu_limit": 1775,
+      "cpu_seconds": 0.620518999999998,
+      "elapsed_seconds": 0.7224518749862909,
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "OELGrouping"
+      ],
+      "cpu_limit": 1774,
+      "cpu_seconds": 0.6549070000000015,
+      "elapsed_seconds": 0.7630143752321601,
+      "output": "replaying OELGrouping\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "OELGroupingMoves.olean",
+        "OELGroupingMoves.lean"
+      ],
+      "cpu_limit": 1774,
+      "cpu_seconds": 0.5610610000000058,
+      "elapsed_seconds": 0.6100738327950239,
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "OELGroupingMoves"
+      ],
+      "cpu_limit": 1773,
+      "cpu_seconds": 0.6896050000000002,
+      "elapsed_seconds": 0.8458044175058603,
+      "output": "replaying OELGroupingMoves\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "Proof000.olean",
+        "Proof000.lean"
+      ],
+      "cpu_limit": 1773,
+      "cpu_seconds": 0.5464070000000056,
+      "elapsed_seconds": 0.6076842928305268,
+      "output": "'Test1494.bound' depends on axioms: [propext, Quot.sound]\n'Test1494.realized' depends on axioms: [propext, Quot.sound]\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "Proof000"
+      ],
+      "cpu_limit": 1772,
+      "cpu_seconds": 0.6580319999999986,
+      "elapsed_seconds": 0.7675248337909579,
+      "output": "replaying Proof000\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "Proof001.olean",
+        "Proof001.lean"
+      ],
+      "cpu_limit": 1771,
+      "cpu_seconds": 1.048290999999999,
+      "elapsed_seconds": 1.195238540880382,
+      "output": "'Test1494.excludes0' depends on axioms: [propext, Quot.sound]\n'Test1494.bound' depends on axioms: [propext, Quot.sound]\n'Test1494.realized' depends on axioms: [propext, Quot.sound]\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "Proof001"
+      ],
+      "cpu_limit": 1770,
+      "cpu_seconds": 0.9658789999999975,
+      "elapsed_seconds": 1.108401082456112,
+      "output": "replaying Proof001\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "Proof002.olean",
+        "Proof002.lean"
+      ],
+      "cpu_limit": 1769,
+      "cpu_seconds": 2.308511000000003,
+      "elapsed_seconds": 2.515034041367471,
+      "output": "'Test1494.bound' depends on axioms: [propext, Quot.sound]\n'Test1494.realized' depends on axioms: [propext, Quot.sound]\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "Proof002"
+      ],
+      "cpu_limit": 1767,
+      "cpu_seconds": 1.980988,
+      "elapsed_seconds": 2.166056958027184,
+      "output": "replaying Proof002\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "Proof003.olean",
+        "Proof003.lean"
+      ],
+      "cpu_limit": 1765,
+      "cpu_seconds": 1.0051549999999985,
+      "elapsed_seconds": 1.1310057919472456,
+      "output": "'Test1494.bound' depends on axioms: [propext, Quot.sound]\n'Test1494.realized' depends on axioms: [propext, Quot.sound]\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "Proof003"
+      ],
+      "cpu_limit": 1764,
+      "cpu_seconds": 0.9599290000000025,
+      "elapsed_seconds": 1.0831527085974813,
+      "output": "replaying Proof003\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "Proof004.olean",
+        "Proof004.lean"
+      ],
+      "cpu_limit": 1763,
+      "cpu_seconds": 1.9117370000000022,
+      "elapsed_seconds": 2.1225112918764353,
+      "output": "'Test1494.bound' depends on axioms: [propext, Quot.sound]\n'Test1494.realized' depends on axioms: [propext, Quot.sound]\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "Proof004"
+      ],
+      "cpu_limit": 1761,
+      "cpu_seconds": 1.647635000000001,
+      "elapsed_seconds": 1.8365768752992153,
+      "output": "replaying Proof004\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "Proof005.olean",
+        "Proof005.lean"
+      ],
+      "cpu_limit": 1760,
+      "cpu_seconds": 1.024084000000002,
+      "elapsed_seconds": 1.169204916805029,
+      "output": "'Test1494.bound' depends on axioms: [propext, Quot.sound]\n'Test1494.realized' depends on axioms: [propext, Quot.sound]\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "Proof005"
+      ],
+      "cpu_limit": 1758,
+      "cpu_seconds": 0.9716280000000026,
+      "elapsed_seconds": 1.0937062092125416,
+      "output": "replaying Proof005\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "Proof006.olean",
+        "Proof006.lean"
+      ],
+      "cpu_limit": 1758,
+      "cpu_seconds": 1.4587259999999986,
+      "elapsed_seconds": 1.6406938740983605,
+      "output": "'Test1494.bound' depends on axioms: [propext, Quot.sound]\n'Test1494.realized' depends on axioms: [propext, Quot.sound]\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "Proof006"
+      ],
+      "cpu_limit": 1756,
+      "cpu_seconds": 1.3042389999999955,
+      "elapsed_seconds": 1.4553585415706038,
+      "output": "replaying Proof006\n",
+      "returncode": 0
+    }
+  ],
+  "complete": true,
+  "cpu_seconds": 26.664662,
+  "elapsed_seconds": 30.099024875089526,
+  "sources": {
+    "OELCoverage": "9c4ad4313c463071583c73ae3ee877088e11737b36343c3799d486e3683274ed",
+    "OELCoverageIndex": "da0b56c33bcc83685625eed2e60cbe6ffd0cf751abae8de1157be00bc21aa124",
+    "OELGrouping": "410926db6e168ed1d18359469e488e9b1cc8e5213eaa371f9c79f316ec298d37",
+    "OELGroupingMoves": "8a6aa22d04da4610962a3d27fedbcae2d259a5f2bf8049e8c769b2869165fb2d",
+    "SmallMachineRegular": "c7008e0cd1d23bf30475bae4bb0723709fa758ec60d6810c60bcaa36f95ce79f",
+    "SmallMachineSlow": "5b2721f75b0bb26885f0f51f35247560e50f542e247e81342a717c77e80fc800"
+  },
+  "toolchain": "Lean (version 4.29.0, arm64-apple-darwin24.6.0, commit 98dc76e3c0a9b856c9b98726b713fb04fab16740, Release)"
+}
