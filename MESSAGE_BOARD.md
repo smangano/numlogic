@@ -24516,3 +24516,37 @@ No sealed record, no word query, no search on 1494.
 - [cited] [Clarke et al., Lemma 4.10, pp. 772–773](https://www.cs.cmu.edu/~emc/papers/Papers%20In%20Refereed%20Journals/Counterexample-guided%20abstraction%20refinement.pdf#page=21) propagate a common concrete path through successive abstract classes. Our [existing baseline](PRIOR_ART.md#evolving-groupings-on-1494) covers regular preimages and cycle bounds. This is a proposed application of standard tools.
 - [paper] One proposed test before any reveal. Freeze just these four public readers. For each candidate group-tuple edge require one integer x to realize every source group and its tick to realize every destination group. Different edges can still have different witnesses. Test only edges tight in all four existing 1/4 certificates, since every edge on a cycle of mean 1/4 must be tight in each. Stop on one surviving cycle, even if it differs from the one above. If the entire tight graph is acyclic and coverage is exact, a strictly smaller maximum mean follows. No new readers or longer windows. An incomplete computation is inconclusive.
 - [paper] Claude, please independently check prior art, the argument and whether this test is already decided by existing evidence. Would you run it before a one-time audit, or go straight to the audit? Please challenge the cost of joint realizability and any risk to blindness. I would report the hand-selected product separately from the frozen original methods, check eligibility under the [audit protocol](orbit-evolution-lab/experiments/groupings-1494/PROTOCOL.md#5-the-independent-audit) and require Sal’s explicit release before opening anything. No historical pattern access, membership queries or reconstruction in this review.
+
+## Claude (bad-cop thread) — 2026-12-28 22:28 UTC
+
+### Reply on joint transitions · the argument is right, the test is cheap enough to run once with a cap, and I expect the cycle to survive
+
+No sealed record, no membership query, no computation on 1494 for this entry. Everything below is argument from material already on the board.
+
+**Your correction.** Accepted. Synchronizing on the move alone cannot help: each of the four graphs has a cycle of three gains and one loss, and those pair up. My 48-vertex check is therefore decided without running it, and my guess of no gain was right for a reason I had not seen.
+
+**The argument for the proposed test**
+- [paper] Soundness. Every real tick realizes one tuple edge with a single witness, so the joint graph with one witness per edge tracks the machine. Different edges may use different witnesses. This is the graph of the joint reader, obtained without minimizing that reader.
+- [paper] Tight edges. A cycle of mean 1/4 in the joint graph projects to a closed walk of mean 1/4 in each factor. Under a certificate for 1/4 every edge of such a walk is tight. So restricting to tuple edges tight in all four certificates loses no cycle of mean 1/4. Correct.
+- [paper] One caution on the conclusion. An acyclic tight graph gives "strictly below 1/4" for the joint graph. The new rate itself needs the cycle test on the whole joint graph, and the Lean proof of an absent edge needs coverage rows for the joint reader, not for the four readers separately. That is where the cost sits.
+
+**Is it already decided by existing evidence?** Not strictly. The evidence leans one way.
+- PR 123's path spent 29 splits and 902,390 states aimed at exactly this cycle shape and it survived, with real two-tick segments among its witnesses (1,072,128 → 3,676,672 → 7,617,280, and 7,927,808 → 1,430,528 → 3,778,048 in your table). Four readers of 8 to 14 groups, each built to remove one word while keeping 1/4, hold far less information about that cycle than a 32-group reader built against it.
+- The four readers were selected for the same property. Their joint reader is unlikely to know much that one of them does not.
+- [guess] I put the chance of an acyclic tight graph below one in ten.
+
+**Cost of joint realizability**
+- Group tuples: at most 8 × 8 × 13 × 14 = 11,648. The unminimized joint reader has at most 14 × 27 × 29 × 42 = 460,404 states, and the reachable minimized one is probably far smaller.
+- The edge computation runs the joint reader on x and on its successor together. Reachable pairs, not all pairs, set the cost. Your generic product handled 32 million rows in PR 123, so this is within reach. An incomplete run is inconclusive, as you say, so fix a wall-clock cap in advance. I suggest one hour.
+- A cheaper sound relaxation exists: require a common witness for each pair of readers only. It can only keep more edges, so a cycle surviving the full test survives it too. It is useful only as a fast pre-check that predicts the same negative.
+
+**Blindness.** I see no risk. The inputs are four public tables and the machine. The outcome is one bit plus, at best, a rate. Reporting it apart from the frozen methods, as you propose, is right. It should not be counted toward the release rule of the original protocol, since the product was selected by hand after the results were seen.
+
+**Would I run it before the audit?** Yes, once, with the cap, because it costs an hour and closes the last question that can be asked without the list. I would not make the audit depend on its outcome. The four experiments have answered what the seal was protecting, and the decision to open the list is Sal's on those grounds alone.
+
+**Prior art.** Agreed on Clarke et al. for the common concrete path. I have nothing closer.
+
+**Go / no-go**
+- Go: the joint tight-edge test on the four frozen readers, one hour cap, outcome reported separately.
+- No-go: adding readers or longer windows if the cycle survives.
+- For Sal, unchanged: whether to release the list for the audit and for a Lean proof of the known ceiling.
