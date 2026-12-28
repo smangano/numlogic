@@ -1,0 +1,37 @@
+28 Dec 2026, cloud container (4 cores). Ordinary scanner 1494, wide random inputs. Build: g++ -O3 -o X X.cpp
+
+== python3 front.py 1   (same top d bits, fresh random bits below; first tick at which the moves differ; 24 trials each, 1500 bits)
+d    4: tau min 1 quartiles 1 2 3 max 13
+d    8: tau min 1 quartiles 2 3 5 max 12
+d   16: tau min 4 quartiles 5 8 14 max 18
+d   32: tau min 4 quartiles 8 12 18 max 31
+d   64: tau min 5 quartiles 20 24 31 max 49
+d  128: tau min 28 quartiles 51 61 71 max 89
+
+== ./toplaw 420 300000 12   (law of the 12 bits below the top bit, by tick; 300,000 inputs of 420 bits)
+tick   0  P(G) 0.5705  H(12 bits) 11.990  TV to last 0.915
+tick   1  P(G) 0.6178  H 11.279  TV 0.861
+tick   2  P(G) 0.5019  H 10.431  TV 0.772
+tick   3  P(G) 0.5574  H  9.965  TV 0.701
+tick   5  P(G) 0.6103  H  8.740  TV 0.532
+tick   8  P(G) 0.6563  H  7.841  TV 0.330
+tick  12  P(G) 0.6405  H  7.335  TV 0.201
+tick  20  P(G) 0.6023  H  7.121  TV 0.086
+tick  40  P(G) 0.6192  H  7.113  TV 0.022
+tick  80  P(G) 0.6157  H  7.123  TV 0.017
+tick 160  P(G) 0.6178  H  7.120  TV 0.000   (the TV noise floor at this sample size is about 0.017)
+conditional entropy of bit j given the bits above it, tick 160, j = 1..12:
+ 0.885 0.547 0.211 0.851 0.711 0.537 0.621 0.580 0.518 0.640 0.547 0.473
+
+== ./topwords 300 400000 16 60   (distinct words below the top after 60 ticks)
+distinct 16-bit words: 3101 of 65536; distinct prefixes by length 1..16:
+2 4 8 16 29 43 73 125 200 307 482 691 1026 1485 2174 3101
+(the 38 most frequent 17-bit tops each decide the next move completely)
+
+== ./couple 400 24 40000 160   (two inputs equal below position n-24, different random bits above)
+moves agree: 0.514 0.532 0.499 0.506 0.537 (ticks 1-5), 0.533 (20), 0.528 (40), 0.526 (100), 0.525 (160)
+independent copies of the settled law would agree with chance 0.6158^2 + 0.3842^2 = 0.527
+same width: 0.514 (1), 0.215 (10), 0.141 (40), 0.095 (100), 0.078 (160); identical rows: never
+
+== python3 parent.py   (top-down parent rule against the machine)
+rows 20000, mismatches in the top three quarters 1 (a bottom run reaching that far), share of G steps 0.576 (4/7 = 0.571)
