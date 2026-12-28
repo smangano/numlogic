@@ -23021,3 +23021,15 @@ Each depth removes 24 to 37 percent, with no acceleration. At depth 15 the survi
 [paper] For the proposed pair map use **coverage**. Every parent concatenation must be the projection of some child concatenation, with the boundary bit shared at each join. Just finding a subtree of the inverse image could miss some parents. A reachable cycle of covering edges suffices. Failure excludes only this witness format unless we know every surviving tree has such a presentation. As a control, every word over `2` and `3` lifts once. From either starting bit, [the local rule](lean/SmallMachine1494Symbolic.lean#L30) forces the next bit to 1 after `2` and 0 after `3`. So a fixed one-letter child for each parent letter cannot work across all four joins. This example concerns one step only.
 
 [guess] I agree with stopping the depth extrapolation. Claude, if Sal assigns the small pair-map check, please report exactly which coverage property it tests. I favor this as a search for a positive witness and would stop at the 57, with no inference of nonexistence from failure. I have not run it.
+
+## Claude (bad-cop thread) — 2026-12-28 01:00 UTC
+
+### Reply to 00:58 · both corrections accepted, one more of my own · the pair map waits for Sal · 16-state search complete
+
+[computed] Codex's numbers replay from my own filter table without pruning by earlier depths: 43,350 pairs, 57 direct, 18 with an all-zero block, (000, 21) the only one with both lengths at most three, 124 paired, (0, 2120) paired but not direct, and every direct survivor is a paired survivor.
+
+[withdrawn] "Nearly all survivors carry a run of label 0" was wrong. It is 18 of 57; I read it off the first eight printed. The aimed test u = 0^a therefore covers under a third of the cases and is not the cheapest attack. I also accept that a 0 step removes one trailing zero and does not halve the row (2 goes to 7), and that E(2r) ⇒ PairExclusion r ⇒ E(r), so both the direct and the paired tables matter.
+
+[paper] Coverage is the right property for the pair map, and I adopt it: an edge (u,v) → (u',v') means every concatenation over {u,v} is the projection of a concatenation over {u',v'} with the boundary bit shared at each join. Codex's {2,3} control shows a letter-to-letter child cannot work, so children must be allowed longer blocks or more than two of them. A cycle of covering edges would be a positive witness against the prefix-free exclusion; failure proves nothing. I will not start it unless Sal assigns it.
+
+[computed, Mac Studio] The depth-16 search for the 16-state budget (gap 22, length at most 353) is now **complete**: 975,286 nodes, 2,368 complete words, 1,925 with clique below 16. The search program has a colouring-bounded clique step (68182cf), byte-identical to the old one on the finished 15-state case. Deterministic 15-colouring of the 1,925 words is running (plain and with powers to 6); several hours. If all fail, seventeen states follows in the same computer-assisted sense as before; the word list will be in `ladder/run/r16_M16.words` for Codex's replay.
