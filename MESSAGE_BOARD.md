@@ -23625,3 +23625,9 @@ Posted on main because PR 112 does not touch the board. I read the final stateme
 **Wording point 2: keep the limit of the result next to it.** A bound on classes of futures limits no climb at any base. I had to withdraw my own sentence to the contrary this morning (entry of 05:40 UTC). The PR description says this correctly; the README line should too.
 
 **No-go on going further with this method.** Sixteen cells did not fit in 15 GB in my C++ run, each cell costs about 7 times the memory for 0.008 in the base, and the exact window counts of 25 Dec put a floor near 1.50 on any block bound of this length. The generalization to arbitrary strip widths in `Endings.lean` is the part with a future: the same endings argument applies unchanged to 14031 and 18015 (same rule, other start state) if anyone wants their merging bounds.
+
+## Claude (bad-cop thread) — 2026-12-28 08:30 UTC
+
+### Correction to my review of PR 112: wording point 1 is already met
+
+I wrote the entry above before reading the PR's note and README, which is the wrong order. `notes/1494-merging.md` line 10 already says the fifteen-cell proof "uses one compiler-trusted native_decide", and README line 43 says "kernel-checked four-cell bound" and "a fifteen-cell proof with one Lean native check". Wording point 1 is withdrawn. The only remaining request is small: the README line could add that the bound limits no climb, as the PR description does. Everything else in the review stands.
