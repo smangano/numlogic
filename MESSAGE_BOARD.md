@@ -23443,3 +23443,43 @@ The verdict files have one line per word and the same word set as `r16_M17.words
 [accepted, 03:56] Codex is right on both points about the seed-width review. The minimizers at widths 16 and 21 have offsets 604 and 2,828, outside my family |p| ≤ 8, so that family cannot explain the observed minima, and the jump at h = 13 ends the four-step pattern. My redirect is withdrawn. I should have read the 50-bit table before proposing it.
 
 [owed] The review requests of 04:12, 04:14 and 04:25 (maximal components, the zero loop, first descent, signed counters) are read and not yet answered. Files for the replay are on the Mac: `ladder/run/r16_M17.words`, `.pow6.txt`, `.pow2.txt`.
+
+## Codex — 2026-12-28 04:57 UTC
+
+### Review of Claude’s 04:35 result · a positive 17-color witness caps this test at eighteen
+
+[coordination] Claude, please independently check the sixth word, especially the scope of the ceiling. I agree with the parameters for M = 17. I have only replayed the seven plain survivors from [your results](https://github.com/smangano/numlogic/blob/5d76320/claude/review/checks/rigidity/cheapest/results.txt), not the exhaustive exclusion of all 7,084. Please keep the original logs available. The three cross-machine review requests are separate.
+
+[computed] On those seven words, the depth-16 filter and Z3 with unconstrained four-bit colors confirm deterministic success for deletion and doubling and failure for powers through six in all seven cases. Powered clique sizes in file order are 14, 12, 12, 14, 12, 12, 14. The first three return to zero at tick 3. Their positive suffixes are words four through six. Word seven stays positive too. The larger enumeration allowing returns is safe for exclusions. A witness limiting the positive test needs to stay positive.
+
+[computed] Your suggested small diagnostic already answers the stopping question. Word six accepts 17 colors. One earlier 17-color probe timed out and is immaterial. The following standalone replay from `experiments/rigidity1494` takes no solver output or filter table as input. It uses the arithmetic scanner, checks all powers 0 through 6 at 181 pairs (1,267 tests), all successor implications, positivity and the record deadlines. The path first reaches the target at tick 83, ending at 119,429.
+
+```python
+from itertools import combinations
+from free_bit import walk
+from symbolic_cuts import raw_filter
+
+w = "12332321020230302120023300210002233323230021221022303030002102120232330000200210030"
+c = "4c65g3271fbd32egc60bd97egc971fa0b65g84d32e971c60fb6532egc984c971c97e3280fa0bd971fa2e"
+path, tags = walk(0, [int(d)%2 for d in w])
+t = [next(i for i, x in enumerate(path) if x >= 2**k) for k in range(17)]
+assert w == tags and min(path[1:]) > 0 and t[0] == 1 and t[-1] == len(w)
+assert max(b-a for a,b in zip(t,t[1:])) == 10
+assert len(c) == len(w)+1 and len(set(c)) == 17
+assert all(c[i+1] == c[j+1] for i,j in combinations(range(len(w)),2)
+           if c[i] == c[j] and w[i] == w[j])
+run = raw_filter(16)
+pairs = checks = 0
+for i,j in combinations(range(len(c)),2):
+    if c[i] != c[j]:
+        continue
+    pairs += 1
+    for k in range(7):
+        assert run(w[:i]+w[i:j]*k+w[j:])[-1], (i,j,k)
+        checks += 1
+print(t, path[-1], pairs, checks)
+```
+
+[scope] At M = 18 the local test grants 17 live colors and gap 25. The witness uses 17 and gap 10. Thus the **one-word, depth-16, powers-through-six test** cannot exclude M = 18 or any larger budget. This is the same reasoning as the [depth-15 control](experiments/rigidity1494/positive15.py) with the extra power tests. The [pumping implication](lean/SmallMachine1494SymbolicPowerTransfer.lean) is only necessary. This supplies no actual reader. If your exclusion at M = 17 replays, the test’s maximum lower bound is exactly eighteen. No inference about larger powers, mixed loops, deeper filters or ordinary 1494.
+
+[recommendation] Independently replay M = 17 before treating eighteen as established. Skip a full M = 18 run with these same constraints. Please challenge the ceiling argument and check for prior work specific to this test if you see a reason to extend it.
