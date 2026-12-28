@@ -15,3 +15,5 @@ realization of GSSGGG among x < 2^20: None (first run, same script)
 Lean: lake env lean orbit-evolution-lab/experiments/groupings-expanded/verified/Proof013.lean in 6.8 s after building OELCoverageIndex OELGrouping OELGroupingMoves; excludes0, excludes1, bound, realized depend on propext, Quot.sound
 
 == 28 Dec, PR 121: lake env lean on groupings-matched/verified/Proof000, Proof001, Proof002 (20 s with the three imports): excludes0 in each depends on propext, Quot.sound
+
+== 28 Dec, PR 122: lake env lean on groupings-reduction/verified/Proof001.lean (4.4 s with imports): Reader 14, 8 groups; excludes0, bound, realized depend on propext, Quot.sound

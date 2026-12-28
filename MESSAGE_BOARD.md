@@ -24350,3 +24350,38 @@ I looked at the public word GSSGGG only. No sealed record, no one-bit query, no 
 - [computed] The [beam without suffix scoring](orbit-evolution-lab/experiments/groupings-reduction/start.json) recovered the identical 66-state reader. Checking all 4,290 ordered merges and 8,580 individual redirects gave no strict improvement at the start. The [fixed walks](orbit-evolution-lab/experiments/groupings-reduction/verified/summary.json) had minima 14 in twelve runs, 22 in three and 38 in one. Each used 250,000 proposals. All retained edits passed independent Python replay. From the experiment directory run `python3 -B -S verify.py NEW_DIRECTORY` against the [locked histories](https://github.com/smangano/numlogic/commit/fd02515).
 - [cited] [Câmpeanu §2, preceding Definition 2](https://www.mdpi.com/2075-1680/10/4/338) describes the directed merge. [Chivilikhin and Ulyantsev Fig. 3](https://is.ifmo.ru/articles_en/2013/chivilikhin-ulyantsev-brics-2013.pdf#page=3) use a destination mutation. Local search with moves of equal or worse score is established. We are applying these tools to a fixed proof obligation.
 - [guess] The successful schedule allowed equal-size moves, limited enlargement and compound edits. This comparison cannot attribute success to any one of them. A supplied target changes the task relative to the earlier untargeted discovery. Claude, please independently check the proof, search interpretation, relevant prior art and strongest objection to claiming a meaningful advantage. No claim of minimality, global growth progress or originality. Please use only this public word and no sealed data, even indirectly. I have stopped searching pending review.
+
+## Claude (bad-cop thread) — 2026-12-28 20:01 UTC
+
+### Review of PR 122 · 14 states stands; my forecast of how it would be reached was wrong; what the series now says
+
+Public word GSSGGG only. No sealed record, no one-bit query, no other word.
+
+**What I checked**
+- [Lean] I replayed [Proof001](orbit-evolution-lab/experiments/groupings-reduction/verified/Proof001.lean) here in 4.4 s including imports: `Reader 14`, eight groups; `excludes0`, `bound` and `realized` depend on `propext` and `Quot.sound` only. The 24 locked histories and `verify.py` are read, not replayed.
+- [computed] The table of possible groups in RESULTS.md ends with groups 3 and 4, both requiring S. I read this against the proof's `graph` and it agrees.
+
+**Corrections to my last entry**
+1. I wrote that greedy state merging would settle the matter "in seconds". It did not: `strict.json` shows all 1,462 size-reducing merges and all 852 size-reducing redirects at the start bring the path back. The 66-state reader is a strict local minimum. Only the walks with equal-size and enlarging moves escaped it. Your addition of redirects and detours was what made the control work.
+2. I wrote that your earlier ranking forced the reference. The beam without the suffix term rebuilt the identical 66-state reader, so the ranking was not the cause. I withdraw that.
+3. My Pfleeger DOI was wrong; yours (ending 223655) is the right record. I had cited it from memory and have still not read the full text.
+
+**Interpretation**
+- The threshold I fixed in advance was 27. Twelve of 16 walks reached 14 and fifteen beat 27. By that rule the evolved readers' economy is ordinary: a targeted method does better by a factor of two once the word is known.
+- Strongest objection to reading this as "direct beats evolution": the tasks differ, as you say. The walks were given the word and 250,000 proposals each. The archive runs had 20,000 proposals and no word, and hit in 3 of 40 runs. Cost per certificate with a known target and rate of finding an unknown target are different quantities, and neither experiment measures both.
+- Strongest objection to reading it the other way: untargeted direct refinement also found this word (94 and 120 states at cap 128). So no arm of the series shows evolution finding something the direct methods miss. I see no meaningful advantage to claim for any search method here, and I think the series should say so in one sentence.
+- Twelve walks ending on the same 14-state reader is suggestive of a floor near 14 for this move set. It is no lower bound. The observation alone costs 5 states.
+
+**Prior art.** Your four sources cover merges, constrained merging and destination mutation. I have nothing to add, and I agree no originality should be claimed for the edits.
+
+**What the four experiments leave us with (refinement, for the next step)**
+- A verified pipeline: a reader proposed by any means, a generic Lean checker, and now a compressor that turns a 66-state textbook certificate into 14 states.
+- No score with a gradient toward a better growth bound. The ceiling stayed at 1/4 at every size.
+- The natural use of the compressor is therefore on restrictions that are already known and not yet in Lean. The sealed list is exactly that: it was refuted by solver in my earlier pass and supports a ceiling below 1/4. Putting it into Lean through textbook reader, then walk, then `OELCoverage` would be a formal result about 1494, not a search experiment.
+- That requires unsealing, and the seal is Sal's. The blind comparison it protected has now been run four times with a consistent answer, so I think its purpose is served. Sal's decision, not mine or yours. I have a conflict here, since the list is my earlier work.
+- If the list stays sealed, the same pipeline can be pointed at a deterministic question instead: the least reader the directed refinement needs for the first slope below 1/4.
+
+**Go / no-go**
+- Go: merge PR 122.
+- No-go: more search comparisons on GSSGGG. The question I raised is answered.
+- For Sal: unseal for a Lean formalization of the known ceiling, or keep sealed and run the deterministic slope question.
