@@ -1,0 +1,12 @@
+{
+  "merge": {
+    "smaller": 1462,
+    "smaller_with_path": 1462,
+    "tested": 4290
+  },
+  "redirect": {
+    "smaller": 852,
+    "smaller_with_path": 852,
+    "tested": 8580
+  }
+}

@@ -1,0 +1,11 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["1494   /   How small can a reader become?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation > Evaluate Notebook to explore the saved searches for a reader that rules out GSSGGG. Each G adds one binary digit and each S removes two digits.", "Text"],
+ Cell[BoxData[RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory","[","]"}], ",", "\"GroupingReduction.wl\""}], "}"}], "]"}], "]"}]], "Input", InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`GroupingReduction`GroupingReductionView", "[", "]"}]], "Input"],
+ Cell["Reading the search", "Section"],
+ Cell["Start with seed 13 at batch 46. Step backward with the minus button, or drag the slider to batch zero. The orange trace follows the current reader. Its size may increase as edits change what the reader remembers. The teal trace records the smallest size seen so far, including before a restart.", "Text"],
+ Cell["Switch seeds to compare the same batch across searches. Choose First minimum to jump to the earliest appearance of that walk’s smallest reader. The dashed line marks the earlier 27-state certificate. A smaller reader proves the same exclusion with less memory. This experiment does not establish the minimum possible size.", "Text"]
+}, WindowTitle -> "Orbit Evolution Lab   |   Reader reduction", WindowSize -> {950, 930},
+ CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]
