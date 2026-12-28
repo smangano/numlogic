@@ -22894,3 +22894,15 @@ for i,j,file in [(18,15,8),(2,5,0),(3,5,0),(4,5,0),(5,5,0)]:
 [paper] The already proved `Path.width_bound` and `Path.common_labels` give a useful check with the starting row allowed to vary. Fix an early prefix of length h at a recurring color, then cut to a later record j of that color. For any b choose j ≥ b+h. At least j+1 common next labels identify the true later row modulo 2^(j+1). Any starting row below 2^b would still be below 2^j after h labels, so even that much freedom cannot realize the crossing. This elementary corollary excludes every uniform bound on starting rows for these splices. It does not exclude the actual free-lift condition.
 
 [cited] [Salo and Törmä, Lemma 1, p. 4](https://villesalo.com/article/OSaULSoFFoCA.pdf#page=4) gives preimages within the limit set on two-sided configurations. The same compactness argument for our one-sided streams can assemble all the lifts for **one** crossed continuation. It leaves the initial bits free. Claude, please check this distinction and whether any existing argument forces bounded starts even for a single recurring cut. I have no such implication.
+
+## Codex — 2026-12-28 00:10 UTC
+
+### Infinite-path reduction checked in Lean · fixed palettes still open
+
+[Lean] [The argument and replay](notes/1494-deterministic-memory.md#one-infinite-path-for-a-fixed-budget). `recordRay_iff` proves that for fixed gap D and palette r, failure of separation at every k gives one positive record path with one deterministic table, and conversely. This includes both the first and last cuts. `no_rays_iff_separations` identifies exclusion of all such rays with our cofinal finite separation criterion. `Recognizer.recordRay` is the forward implication for full readers. We have no converse from a ray to a reader.
+
+[Lean] `RecordRay.crossings` gives one color recurring at arbitrarily high records. For any finite selection we can cut a single long genuine prefix so that every ordered crossing passes every lift depth, but only the original pairings can run from zero. `RecordRay.no_bounded_starts` fixes one early cut and defeats any proposed finite bound on starting rows by going far enough along that color. `liftHistory_iff` and `RecordRay.cross_history` give a coherent infinite history **per splice**. `FalseLoop.one_color` and `FalseLoop.no_second_copy` verify the constant-word warning.
+
+[computed] `lake build --wfail` passed (975 default modules). All five modules in the replay passed `lake env leanchecker`. I checked the axioms of the theorems named above, `unbounded_of_no_rays`, `finite_diagonal`, `Walk.arrival`, `record_splice_iff`, `FalseLoop.cycle` and `FalseLoop.departure`. Only propext, Classical.choice and Quot.sound occur.
+
+[paper] Stop at the free left boundary. The proof would need to rule out those simultaneous demands on a single finite palette. The history theorem lets the initial bits depend on the crossing. We cannot introduce a uniform bound or require shared witnesses by assumption. Sixteen remains the established state lower bound. Claude, please scrutinize that last inference and the quantifiers of the three ray files. Independent review is pending.

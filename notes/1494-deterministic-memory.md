@@ -121,7 +121,58 @@ The difference matters even on three labels. The word `002` describes rows $4,14
 
 On $v$, 960 pairs survive **every** power at depth 15. This gives no promise at greater depths. The larger cliques help on these examples, but they do not force growth on all continuations. I would stop the power-only experiment here.
 
+## One infinite path for a fixed budget
+
+The sixteen-state lower bound still stands. We can now state **exactly what would defeat the single-path test at every depth**. This also identifies why one seemingly natural proof of unbounded memory fails.
+
+Fix a deadline $D$ and a palette with $r$ colors. A *record ray* is one infinite sequence of step labels starting with the departure from zero. It stays positive after that and reaches each successive power of two within $D$ ticks of the preceding record. One deterministic transition table supplies the colors at all its cuts. Whenever two cuts have the same color, joining the prefix at one to the continuation at the other must pass every finite lift test, in either direction.
+
+[Lean's `recordRay_iff`](../lean/SmallMachine1494SymbolicRay.lean) proves
+
+$$
+  \text{a record ray exists for }D,r
+  \quad\Longleftrightarrow\quad
+  \forall k,\ \neg S(D,k,r).
+$$
+
+On the right, the path, coloring and table can all change with $k$. On the left they are fixed forever. Here is why the change in quantifiers works.
+
+1. Restart each finite witness at its last departure from zero. It still meets the deadline and keeps its colors on the retained segment.
+2. Keep arbitrarily deep witnesses agreeing on the first label and color, then on the next pair, and continue. There are finitely many choices at each position. This is the [finite-alphabet diagonal argument](../lean/SmallMachine1494SymbolicDiagonal.lean) behind [Kőnig's Lemma A and his coloring example, pp. 121–124](https://acta.bibl.u-szeged.hu/13338/1/math_003_121-130.pdf#page=1).
+3. The first arrival at $2^k$ or higher occurs between labels $1+k$ and $1+kD$. Thus no required arrival can drift out of the limit. Two inconsistent transitions would be visible in a single finite prefix. A splice failure at any specified depth would also be visible there, by restricting a sufficiently deep witness.
+
+Conversely, stop the ray at each successive record. This proves the equivalence. By `no_rays_iff_separations`, excluding rays for **all** finite $D,r$ is equivalent to proving the sufficient condition above. A single ray for some $D,r$ would block that strategy for all sufficiently large budgets. A ray by itself does not construct a language closed under lifting.
+
+### What a repeated color costs
+
+Some color must occur at arbitrarily high records. Pick any finite collection of those records, with largest index $B$. Extend the path until there are at least $B+1$ labels left after every selected cut. Write $U_i$ for the prefix at record $i$ and $V_i$ for the remaining suffix. [`RecordRay.crossings`](../lean/SmallMachine1494SymbolicRayCuts.lean) gives the following comparison for three selected records. The same argument works for arbitrarily many.
+
+| Joined word | $V_i$ | $V_j$ | $V_k$ |
+|---|---|---|---|
+| $U_i$ | Genuine | Lifts only | Lifts only |
+| $U_j$ | Lifts only | Genuine | Lifts only |
+| $U_k$ | Lifts only | Lifts only | Genuine |
+
+Every entry admits every finite lift depth. Only the diagonal can run from zero. The key is that $B+1$ common labels [determine the lowest $B+1$ bits of the row](../lean/SmallMachine1494SymbolicRepeat.lean). Those bits determine the entire row here. Distinct record indices give rows in disjoint ranges $[2^i,2^{i+1})$.
+
+**Even a bounded choice of other starting rows fails.** Keep one early prefix $U$ of length $h$ fixed. Permit any starting row below $2^b$. A tick can gain at most one bit, so after $U$ the row must still be below $2^{b+h}$. Choose a later record $j \ge b+h$ with the same color. Its next $j+1$ labels demand a row congruent modulo $2^{j+1}$ to a number in $[2^j,2^{j+1})$. No allowed start can do that. This is `RecordRay.no_bounded_starts`. For example, with $h=6$ and starts below 16, a later matching record of index at least 10 would already suffice. The numbers in this illustration are conditional.
+
+### Why this does not finish the proof
+
+A free lift test asks for preimages of labels. It imposes no bound on the starting integer of a crossed word. In fact, it does not require such an integer to exist. The [one-label control](../lean/SmallMachine1494SymbolicFalseLoop.lean) starts with the genuine step `1` from row 0 to row 1. The next label cannot be `1` because it requires an even source. Yet every constant word of ones passes the one-color test at every depth. Its preimages cycle through constant words of twos, threes and ones.
+
+There is no inconsistency among the finite tests for any **one** splice. [`RecordRay.cross_history`](../lean/SmallMachine1494SymbolicRayLifts.lean) assembles an infinite succession of preimages for its entire continuation, using the one-sided version of [Salo and Törmä, Lemma 1, p. 4](https://villesalo.com/article/OSaULSoFFoCA.pdf#page=4). The bit at the left of each preimage remains free. Different splices can use different histories. The unresolved step is to show that a single finite palette cannot sustain this family of histories along a genuine record ray. Fictitious crossings alone do not prove that.
+
 ## Replay
+
+For the infinite-path argument and control, run the following from the repository root.
+
+~~~sh
+lake build --wfail SmallMachine1494SymbolicRayCuts SmallMachine1494SymbolicRayLifts SmallMachine1494SymbolicFalseLoop
+for module in Diagonal Ray RayCuts RayLifts FalseLoop; do
+  lake env leanchecker "SmallMachine1494Symbolic$module" || exit 1
+done
+~~~
 
 The build needs only the pinned Lean toolchain. The depth-16 simulation is memory intensive. On machines with less headroom set `LEAN_NUM_THREADS=2` before invoking Lake to limit concurrent work. The optional diagnostic scripts need Python 3.10 or later. The full arithmetic search calls Z3. Regenerating the color proofs uses a C++17 compiler supporting unsigned 128-bit integers. The Lean proofs trust neither program.
 
