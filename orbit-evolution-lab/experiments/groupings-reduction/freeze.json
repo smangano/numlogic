@@ -1,0 +1,135 @@
+{
+  "code": 1494,
+  "files": {
+    "../groupings-matched/direct.py": "f6639369d96684d5458cf60a6fad6692d9798ca6906c2816229f1171d8ca223d",
+    "DESIGN.md": "ec6f740d45e8ef36dbb950ca40a4994615b57306b4fe9daf90b2079b523ff1f6",
+    "batch.py": "a02892eda18b133232ebc6ab1bd02a712855fb92d4e7be1a68354bd77d8fbba5",
+    "beam.py": "c52020f0917bc69a9fb0e1ef12c58634614d67a006b5d0c9092c366cea82e789",
+    "prepare.py": "ec0fe7479383d7ebaf4b8290953dfae7efe7d324b5dddbf298e959136cd29654",
+    "replay.py": "bc9987f484955d31f564e29365a4064f62ae43f0f5ae790726cc19b0c6daf73a",
+    "search.py": "ce6317a51ca3fca20a61edd0202e927523c8d96772ae189b0cdbbdeefb7a5dbd",
+    "worker.py": "6692f9d9afb3306fa1a17d3a71b6e3c54ea9d71519215a441e65aaee98662c23"
+  },
+  "jobs": [
+    [
+      "merge",
+      0
+    ],
+    [
+      "merge",
+      1
+    ],
+    [
+      "merge",
+      2
+    ],
+    [
+      "merge",
+      3
+    ],
+    [
+      "redirect",
+      0
+    ],
+    [
+      "redirect",
+      1
+    ],
+    [
+      "redirect",
+      2
+    ],
+    [
+      "redirect",
+      3
+    ],
+    [
+      "walk",
+      0
+    ],
+    [
+      "walk",
+      1
+    ],
+    [
+      "walk",
+      2
+    ],
+    [
+      "walk",
+      3
+    ],
+    [
+      "walk",
+      4
+    ],
+    [
+      "walk",
+      5
+    ],
+    [
+      "walk",
+      6
+    ],
+    [
+      "walk",
+      7
+    ],
+    [
+      "walk",
+      8
+    ],
+    [
+      "walk",
+      9
+    ],
+    [
+      "walk",
+      10
+    ],
+    [
+      "walk",
+      11
+    ],
+    [
+      "walk",
+      12
+    ],
+    [
+      "walk",
+      13
+    ],
+    [
+      "walk",
+      14
+    ],
+    [
+      "walk",
+      15
+    ]
+  ],
+  "runtime": {
+    "arch": "aarch64",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0",
+    "isolation": "unshare from util-linux 2.37.2",
+    "python": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]",
+    "sha256": {
+      "batch.py": "a02892eda18b133232ebc6ab1bd02a712855fb92d4e7be1a68354bd77d8fbba5",
+      "fast.cc": "a2e31a005d906f939cfec8a46754620a2d98b1d6bf58652bd8ba954a86d3177e",
+      "fast.so": "faf7eab1fc4f856fe872d270b4f7d91762ddfa02cfe4da6b8d232c15af4c91a7",
+      "normalize.inc": "71f0c1ba40d97980fde336d20e5e6a5fd16b68699150072451c35a5ec1863228",
+      "product.inc": "5f735a3a99936df2899e1b463713f8b9fe215060acac7eea2e9d21a2cee33a4e",
+      "score.inc": "70bd187738bff51809d138cefda49b8b85991f9c88551ef54806f8d8b1193703",
+      "source.json": "9a1ecb589e1356f0be1ed1387b6dba7297a1da676e618a8cc68acac04495cbb3",
+      "worker.py": "6692f9d9afb3306fa1a17d3a71b6e3c54ea9d71519215a441e65aaee98662c23"
+    }
+  },
+  "word": [
+    1,
+    -2,
+    -2,
+    1,
+    1,
+    1
+  ]
+}

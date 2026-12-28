@@ -6,6 +6,8 @@
 
 Orbit Evolution Lab will evolve small programs that investigate integer machines. They can propose a new way to read a word of bits, a relationship between two machines, a quantity that decreases, or a way of assembling a proof. Future generations can reuse their work. Each claim carries its own evidence.
 
+**[Reducing a proof reader for 1494](experiments/groupings-reduction/RESULTS.md).** Given GSSGGG in advance, 12 of 16 searches reached the same [14-state Lean certificate](experiments/groupings-reduction/verified/Proof001.lean). No single merge or redirect could immediately shrink the 66-state starting reader while keeping the exclusion. Explore the detours in [GroupingReduction.nb](wolfram/GroupingReduction.nb). The growth bound is unchanged and all 91 historical patterns remain sealed.
+
 **[Matched replication on 1494](experiments/groupings-matched/RESULTS.md).** Score and random replacement each recovered the GSSGGG exclusion once in 16 runs. The latter found a 27-state reader. The targeted construction used 66. The paired test is inconclusive. [Compare seeds in Wolfram](wolfram/MatchedGrouping.nb) · [How the direct construction works](experiments/groupings-matched/DIRECT.md).
 
 **[Expanded 1494 experiment](experiments/groupings-expanded/RESULTS.md).** Grouping by the structure of the inputs gave a 29-state reader that rules out GSSGGG for every input. None of the 108,167 distinct control readers up to 64 states detected that restriction. Both direct methods detected it at the next reporting cap. The best growth rate remains 1/4. [Trace the six moves in Wolfram](wolfram/ExpandedGrouping.nb).

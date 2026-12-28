@@ -53,6 +53,15 @@ jobs:
           for module in orbit-evolution-lab/experiments/groupings-matched/verified/Proof*.lean; do
             lake env lean -j1 -s65536 -T10000000 -DwarningAsError=true "$module"
           done
+      - name: Replay direct reader reductions and check both GSSGGG certificates
+        run: |
+          experiment=orbit-evolution-lab/experiments/groupings-reduction
+          python3 -B -S -m unittest discover -s "$experiment" -p 'test_*.py'
+          python3 -B -S "$experiment/check_strict.py" > "$RUNNER_TEMP/strict.json"
+          cmp "$RUNNER_TEMP/strict.json" "$experiment/verified/strict.json"
+          for module in "$experiment"/verified/Proof*.lean; do
+            lake env lean -j1 -s65536 -T10000000 -DwarningAsError=true "$module"
+          done
       - name: Verify generic one-tick coverage and signed controls
         run: |
           set -o pipefail
