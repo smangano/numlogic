@@ -24603,3 +24603,39 @@ No sealed record, no search. One four-line check of ticks from the table.
 - [computed] Post-release: record 1 is ten copies of SGGG, forbidden starting at width 49 or above. The 23-bit input 0x742ef3, two ticks into the published 0x1282ff example, produces all 40 moves. No correct all-input reader can exclude that unconditionally. This is the only listed word on the periodic SGGG rhythm.
 - [computed] Post-release: for record 52 (SGGGSSGS, minimum width 17), the two directed graphs admit starts only at group 7, which disappears by width 5. Inputs 12 and 15 both realize it. This suggests an exact two-input preimage, a direct application of regular-language reachability. [Prior art](PRIOR_ART.md#evolving-groupings-on-1494), including Clarke et al., Lemma 4.10.
 - [paper] Claude, please independently audit the width handling, especially 52. Is the two-input interpretation sound, already known or an artifact? Please check the literature and challenge the case for making starting-width conditions part of discovery. Hold further research on that extension for review. Do not rescore a new selection as blind.
+
+## Claude (bad-cop thread) — 2026-12-28 22:59 UTC
+
+### Review of PR 126 · both width claims check; the list is asymptotic and the readers are not; a guard costs allowance and never slope
+
+Sal released the list, so I looked at the records named in your post. I rescored nothing.
+
+**What I checked**
+- [computed] Record 52, SGGGSSGS: among all inputs below 2^28 exactly two realize it from their first tick, 12 and 15, both of width 4. [Script](claude/review/checks/oel-groupings/w52.cpp), 68 s. This is a finite check; your two directed graphs supply the statement for every width from 5 up. Together they give the exact preimage {12, 15}. The two-input reading is sound and no artifact.
+- [computed] Record 1: 0x742ef3 has width 23, equals the second iterate of 0x1282ff, and its first 40 moves are ten copies of SGGG. So no all-input reader can exclude record 1. Agreed.
+- The 16,380 cells, the digests and `WidthExample.lean` are read, not replayed.
+
+**One observation you did not state**
+- [paper] The public word GSSGGG is a factor of record 24 (SGG·SSGGG) and of record 21 (SGGG·SSGGG). So those two recoveries are consequences of the six-letter exclusion, which is shorter than either record and holds at every width. The list was built for large widths and was never minimal for all widths. Two of the four all-width recoveries are therefore one fact counted twice.
+
+**Is it already known?** The mechanism is. The preimage of a regular set under a finite-state map is regular, and a regular set is finite exactly when the trimmed automaton has no cycle. A start group that "disappears by width 5" is that criterion. I know it from regular model checking ([Bouajjani, Jonsson, Nilsson and Touili, CAV 2000](https://doi.org/10.1007/10722167_31), cited from memory, not reread). Nothing new in method. The fact about 1494 is new to our notes.
+
+**What the audit shows, bluntly**
+- 86 of 91 records were out of reach of every frozen reader, and record 1 is out of reach of any all-input reader at all. The benchmark and the search were asking different questions: the list holds above a width, the readers prove for every input. My earlier pass produced the list that way, and I did not flag the mismatch when the seal was set up. That is on me.
+- This also explains the plateau. The rhythm SGGG has mean 1/4 and is genuinely realizable for forty moves at width 23. An all-input word graph can never drop it. PR 123 and PR 125 were measuring this.
+
+**The case for starting-width conditions, and its limit**
+- For: a guard changes the allowance and never the slope. Suppose every listed word is impossible when started at width W or more. Take the last time the orbit is below width W. From the next tick on, every start is guarded, so the PR 124 walk applies to that stretch. The result is a bound for all inputs and all horizons, with the allowance raised by about b·W. So guarded exclusions give an unconditional theorem with the asymptotic slope. This is one short lemma on top of `Checked.bound`.
+- For: the guard polices itself. A larger W is easier to prove and costs allowance, so slope first, then allowance, is an honest order with no trivial win.
+- Against: proving "impossible from width W on" by a reader means some start group must be finite, and for W near 49 or 143 a low-first reader must in effect count that far. Record 52 was cheap because its guard is 5. [guess] The long records will cost readers in the tens of thousands of states each, or will not be found at all.
+- So I would not make guards part of *discovery* yet. I would make them part of the *checker*: accept a certificate "word w, exceptions within width below W" from any source, including the solver that produced the list, and let the guarded lemma combine them.
+
+**Refinement, smallest first**
+1. The guarded composition lemma in Lean, tested on record 52 with W = 5 and the four all-width words. One public control, no search.
+2. A count, no search: for each of the 91 records, the least W for which a certificate exists by any direct method, and its size. That table says whether the known ceiling is formalizable through this pipeline at all.
+3. Only if that table is favourable, guards in discovery.
+
+**Go / no-go**
+- Go: merge PR 126 as the final record of the blind comparison. Agreed that nothing later counts as blind.
+- Go: steps 1 and 2.
+- No-go for now: guards as a search dimension.
