@@ -23,3 +23,8 @@ python3 strategy.py 11 equal 4      (37 s): 34,782 pairs; largest depth histogra
 python3 strategy.py 15 <the 191>    (4 runs): 11: 52, 12: 44, 13: 30, 14: 26, >= 15: 39
 alive at depth j, online, equal length: >=7: 717, >=8: 514, >=9: 352, >=10: 260, >=11: 191, >=12: 139, >=13: 95, >=14: 65, >=15: 39
 python3 strategy.py 16 000 21: largest depth 14  (agrees with Codex's control_iff: A(d,0) iff d <= 14)
+
+== 28 Dec: python3 aimed.py 8 6 4 15   (run where filter_4..15.txt are; u = 0^a, a = 1..8; v of length <= 6 with nonzero first label; 32,760 pairs)
+survivors at depths 4..15: 5330 3788 2552 1868 1392 1076 869 741 650 510 417 356
+of these, v starting with label 1: 832 403 146 67 54 51 29 22 16 1 1 1   (the one left from depth 13 on: u = 000000, v = 110030)
+v starting with label 3: 1730 992 550 333 185 124 108 87 73 26 10 6;  with label 2: 2768 2393 1856 1468 1153 901 732 632 561 483 406 349
