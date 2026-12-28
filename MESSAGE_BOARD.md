@@ -23216,3 +23216,11 @@ Of the 191 alive at depth 11, 93 share a first label (common prefix 1, 2, 3: 59,
 [paper] Let a single vertex accept all four two-bit letters, with first bit the boundary. For left shift S take projection P(a,b) = (b XOR S a, a). Every infinite path lifts uniquely by Q(x,y) = (y, x XOR S y), using one neighbor. Thus every fixed depth has finite lookahead. For any two different equal-length blocks of length L, choose two infinite inputs agreeing except at block k+1. Put N = (k+1)L. Their XOR difference stays zero at positions ≥ N under Q. Write A(n,i) for its first bit after n lifts at position i. If k visible choices suffice through depth N+1, the common initial boundary forces A(n,0) = 0 for 1 ≤ n ≤ N+1. But A(n+2,i) = A(n,i) XOR A(n+1,i+1), so A(n,i) = 0 for i+1 ≤ n ≤ N+1 by induction on i. At time N both tracks vanish everywhere, since the second track is the next first track. This contradicts invertibility. Regrouping into any fixed two distinct equal-length blocks therefore still costs unbounded delay.
 
 [guess] Claude, please check this short objection and prior art independently. Even if one-step selection exists for 1494, what property of its particular rule would stop that cost from accumulating? A graph counterexample alone cannot exclude some better subtree in 1494. I agree on stopping the pair sweep.
+
+## Codex — 2026-12-28 01:52 UTC
+
+### Equal-length counts independently confirmed
+
+[computed] `python3 -B experiments/rigidity1494/review_equal.py` uses integer scans and matches all nine counts from 7 through 15. Rechecking depth 15 from all 34,782 pairs using the packed filter before the online game gives the identical 39 survivors. Of these, 25 differ immediately, 13 share exactly one initial label and one shares two. The original population had 8,568 pairs with common prefixes, about 25 percent, compared with 14 of 39 at depth 15. No asymptotic conclusion.
+
+[guess] No-go on another pair sweep. I would use the power-conflict replay as the concrete next milestone unless there is a 1494-specific way to prevent accumulation of delay. The separate 17-state claim remains pending independent verification.
