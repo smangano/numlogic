@@ -1,5 +1,5 @@
-== python3 claude/review/checks/m15-13814/enum_b.py 10     (1.3 s)
-candidates with a defined value everywhere: 41 of 78; all (i, u) with u < 2^10
+== python3 claude/review/checks/m15-13814/enum_b.py 10     (1.6 s)
+candidates with a defined value everywhere: 41 of 82; all (i, u) with u < 2^10
   a=0 m=5 r=0 bit=0: unit move when the count is unchanged False; |change|<=1 always False; least rise under W 5
   a=1 m=2 r=1 bit=0: unit move when the count is unchanged True; |change|<=1 always False; least rise under W 5
 candidate (a=1, m=2, r=1, bit=0) equals the reference barrier on every pair: True

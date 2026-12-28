@@ -4,7 +4,7 @@
 
 **Demonstration.** Freeze the library, then use it on a previously unseen family whose members were never chosen or inspected by the reviewers.
 
-Transfer the procedure that reads [earlier proof attempts](M15-13814.md#what-an-attempt-contains) and proposes a second argument. Recheck every resulting law on the new rows or provide a separately verified transfer theorem. Exclude 13814 and 40338 together. Compare against the best direct procedure and a restart that can still learn from its own failures.
+Transfer the procedure that reads [earlier proof attempts](M15-13814.md#what-an-attempt-contains) and proposes a second argument. Recheck every resulting law on the new rows or provide a separately verified transfer theorem. Exclude 13814 and 40338 together. Check that changed inputs produce different verified steps beyond mere renaming. Include fixed-output replay, the best direct procedure and a fresh search that can learn from its own failures.
 
 ## Deliverables
 
