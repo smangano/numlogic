@@ -1064,6 +1064,10 @@ The [December audit](notes/open-scanner-review.md) maps all 45 notes on 1494 to 
 * **Ordinary 1494.** [Occupation bounds, Definition 10 and Theorem 5](https://arxiv.org/pdf/2601.13991#page=12) give the general implication. A summable bound for the actual revealed words is missing. The target is a first width drop for a proportion tending to one.
 * **Controlled 1494.** [Strict entropy loss](https://arxiv.org/pdf/0911.0142#page=2) and [ambiguity testing](https://arxiv.org/pdf/0802.3254#page=7) are standard. The proposed passage from lifts with free ends to a forced zero loop in a full reader needs independent checking. Even a necessary loop would leave the ordinary problem open.
 
+### 11286 follow-up · 28 December 2026
+
+The [transition-count test](notes/11286-escape.md#the-original-separator-test) excludes the proposed separator through six states even with arbitrary membership tests on the count vector. The preceding references supply related verification methods. The [sharp six-count inequality](notes/11286-history.md) uses a potential on a finite graph, as in [scanner conservation](notes/scanner-conservation.md). The all-horizons argument uses the [raw image theorem](lean/SmallMachinePermutation.lean), a signed span calculation, stationary edge flows and Euler circuits. The [finite-ceiling argument](notes/11286-escape.md#why-a-fixed-ceiling-always-has-a-finite-test) builds on the bounded-language idea from [1494](notes/1494-bounded-templates.md). The scope here is a single observable of 11286. Priority for these applications has not been investigated. No claim of originality or solution of the orbit question.
+
 ## How to keep this index current
 
 The weekly literature and GitHub watch checks recent work and older sources newly identified as possible precedents. It reports leads for review and leaves the repository unchanged.
