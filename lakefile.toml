@@ -313,6 +313,7 @@ roots = [
   "SmallMachine1494Branch",
   "SmallMachine1494ClockFailure",
   "SmallMachine1494Conjugacy",
+  "SmallMachine1494Endings",
   "SmallMachine1494EveryCut",
   "SmallMachine1494Exchange",
   "SmallMachine1494FirstReset",
@@ -340,6 +341,7 @@ roots = [
   "SmallMachine1494Loop",
   "SmallMachine1494MaxPrices",
   "SmallMachine1494Merging",
+  "SmallMachine1494Merging15",
   "SmallMachine1494NeighborExample",
   "SmallMachine1494Pattern",
   "SmallMachine1494Peel",
@@ -371,6 +373,10 @@ roots = [
   "SmallMachine1494Stream",
   "SmallMachine1494StreamExample",
   "SmallMachine1494Strip",
+  "SmallMachine1494Strip15Paths",
+  "SmallMachine1494Strip15Scan",
+  "SmallMachine1494Strip15Sound",
+  "SmallMachine1494Strip15Table",
   "SmallMachine1494Substitution",
   "SmallMachine1494Swap",
   "SmallMachine1494SwapDepth",
@@ -1071,10 +1077,20 @@ roots = [
 ]
 
 [[lean_lib]]
+name = "NumLogicGraph"
+srcDir = "lean"
+roots = [
+  "SmallMachine1494Strip15Graph",
+]
+precompileModules = true
+
+[[lean_lib]]
 name = "NumLogicSlow"
 srcDir = "lean"
 roots = [
   "LatticeReplay84",
   "LatticeTable",
+  "SmallMachine1494MergingBound",
+  "SmallMachine1494Strip15Eval",
   "SmallMachineExtension1494Finite",
 ]

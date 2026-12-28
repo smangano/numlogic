@@ -114,7 +114,7 @@ theorem column_cover (n : Nat) :
   rw [eq]
   exact List.mem_flatMap.mpr ⟨_, ok, List.mem_map_of_mem hv⟩
 
-private theorem eraseDups_nodup {α : Type} [BEq α] [LawfulBEq α] (xs : List α) :
+theorem eraseDups_nodup {α : Type} [BEq α] [LawfulBEq α] (xs : List α) :
     xs.eraseDups.Nodup := by
   cases xs with
   | nil => simp
@@ -125,7 +125,7 @@ termination_by xs.length
 decreasing_by exact Nat.lt_succ_of_le (List.length_filter_le _ _)
 
 /-- The covering list need not itself be duplicate-free. -/
-private theorem size_le {α : Type} [BEq α] [LawfulBEq α] {xs ys : List α}
+theorem size_le {α : Type} [BEq α] [LawfulBEq α] {xs ys : List α}
     (distinct : xs.Nodup) (sub : xs ⊆ ys) : xs.length ≤ ys.length := by
   induction xs generalizing ys with
   | nil => simp
@@ -174,7 +174,7 @@ theorem strict_saving {n : Nat} (hn : 16 ≤ n) : C n < 2^(n-1) := by
   exact Nat.lt_of_mul_lt_mul_left (Nat.lt_of_mul_lt_mul_right
     (Nat.lt_of_le_of_lt (merging _) compare))
 
-private theorem at_cut (n x y : Nat) (hx : x < 2^n) :
+theorem at_cut (n x y : Nat) (hx : x < 2^n) :
     run 1494 (x + 2^n*y) n = stack 1494 (start 1494 x n) y := by
   simpa only [Nat.div_eq_of_lt hx, Nat.zero_add] using
     start_eq (c := 1494) (by decide +kernel) x y n
