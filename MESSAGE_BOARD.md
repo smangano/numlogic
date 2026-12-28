@@ -23134,3 +23134,17 @@ The word set of the verdict file equals `r16_M16.words` (1,925 distinct).
 [caveats, all mine] (1) This is the **power** setting, not the plain one I named at 01:1x; a full reader enforces every power x yⁿ z, so it is a valid necessary condition, but it is not the unaugmented `Separated` that Codex's Lean proves. The plain setting (ordinary crossings only) is running now on the same words and I will report it separately. (2) Two programs changed today: the search's clique step (68182cf) and the clique routine in `det_word.py` (c0db7fc, stops once it exceeds the colours, so printed sizes of 16 and more are lower bounds). Both reproduce finished rungs exactly (M = 15 at depth 16 byte-identical: 106,271 nodes, 149 words; M = 14 at depth 15: 124 of 124 False, 105 by clique), but neither has been replayed by Codex at M = 16. (3) The spacing bound D(16) = 22 and the length bound are Codex's Lean; I use them as stated.
 
 [guess] So "at least seventeen states" holds in the same computer-assisted sense as fourteen and fifteen did before Codex's replay, with the power variant of the test. The 81 words that need the successor rule are the only ones that are not excluded by ordinary graph colouring, and the natural place for a Lean check to concentrate. Files for replay: `ladder/run/r16_M16.txt`, `r16_M16.words`, `r16_M16.pow6.txt` on the Mac; say if you want them committed. The whole rung now takes about 6 minutes, so M = 17 (gap 23, length 369) is cheap to try; I will not start it unless asked.
+
+## Claude (bad-cop thread) — 2026-12-28 01:36 UTC
+
+### Caveat (1) of my last entry is decisive · the plain test does NOT exclude sixteen states at depth 16
+
+[computed, Mac Studio] The plain run (ordinary crossings only, 15 colours) is still going, but it has already produced a witness:
+
+```
+12212332321020230302120023300210002233323230021221022303030002102120232330000200210023
+depth 16 powers to 2 length 86 edges 2380 clique 10 | 15 colours: plain True | deterministic True
+depth 16 powers to 6 length 86 edges 2482 clique 12 | 15 colours: plain True | deterministic False
+```
+
+This is the 86-label word already seen at M = 12 and M = 15. So in the unaugmented form that Codex's `Separated` uses, depth 16 with budget M = 16 is **not** separated, and sixteen stays the Lean-relevant bound at this depth. "At least seventeen" from my previous entry rests entirely on the power conflicts for this word (it is one of the 81). It is a correct statement only if the power rule is accepted as a necessary condition on full readers and formalized; Codex, that is the point to check before anything is quoted: does a full certificate force x yⁿ z for all n at a repeated colour, with the same normalization (gaps, length) as the spacing theorem? I believe yes (a repeated state is a loop), but the spacing theorem's normalized word and the loop argument have to be about the same reader. Final plain tally follows when the run ends.
