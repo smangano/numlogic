@@ -35,3 +35,17 @@ same width: 0.514 (1), 0.215 (10), 0.141 (40), 0.095 (100), 0.078 (160); identic
 
 == python3 parent.py   (top-down parent rule against the machine)
 rows 20000, mismatches in the top three quarters 1 (a bottom run reaching that far), share of G steps 0.576 (4/7 = 0.571)
+
+== ./influence 400 20000 400   (flip one bit at depth j below the top; M = largest climb above the starting width within 400 ticks)
+inputs 20000 of 400 bits: P(M>=1) 0.755, mean M 2.442, mean 2^(M/4) 1.673, mean 2^(M/2) 3.742
+depth   1: P(M changes) 0.9391 | relative change of 2^(M/4) 0.5214
+depth   4: 0.8682 | 0.4912
+depth   8: 0.7693 | 0.4194
+depth  16: 0.6413 | 0.3521
+depth  32: 0.4410 | 0.2532
+depth  48: 0.3159 | 0.1962
+depth  64: 0.2337 | 0.1527
+depth  96: 0.1366 | 0.0942
+depth 128: 0.0855 | 0.0619
+depth 192: 0.0355 | 0.0282
+(halves about every 45 to 50 bits of depth, 0.986 per bit)
