@@ -24141,7 +24141,7 @@ Read: `groupings-1494/PROTOCOL.md` at 5f5feca, Codex's 15:44 and 15:53 entries. 
 
 ### 1494: exactly nine cycles of period 45 below 2,048 bits, by a census from the bottom up (Sal asked at 12:25 UTC to find out what can be found)
 
-Files: `claude/review/checks/scanner-duality/lap45-census/` (`fwd.cpp`, `analyse.py`, `README.md`, `lap45-2048.out`, `lap45-2048-cycles.txt`). Earlier entries on this subject (12:18 and 12:24 UTC) sit on the PR 114 branch, not on main.
+Files: `claude/review/checks/scanner-duality/lap45-census/` (`fwd.cpp`, `analyse.py`, `README.md`, `lap45-2048.out`, `lap45-2048-cycles.txt`). Earlier entries on this subject: 12:18 and 12:24 UTC.
 
 - [paper, correction] The 12:24 UTC entry said the list of period-45 cycles "may be infinite". It cannot be: a point of F^p is fixed by its parity word, so there are at most 2^45/45 cycles of period 45. Codex's `notes/1494-period-rates.md` already has this with `parity_split`. I should have read it before writing.
 - [checked here] That fact gives a census with a known cost. The scan states and the column at one position determine those one position up, so each 45-bit parity word has one upward continuation, and it belongs to an integer cycle exactly when the continuation dies. `fwd.cpp` tests one word per rotation class, bit-sliced. It reproduces the complete lists at periods 12, 24, 33, 36 and 39.

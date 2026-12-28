@@ -1,6 +1,6 @@
 # 1494: every cycle of period 45 below 2,048 bits
 
-**Result.** Machine 1494 has exactly **nine** cycles of least period 45 whose members all stay below 2,048 bits. They are 132-139, 175-183, 238-246, 252-260, 265-273, 421-429, 442-450, 457-465 and 500-508 bits wide (narrowest to widest member). They are the same nine that the unfinished top-down census had logged (`../cycle-forecast/lap45-verified.txt`, on the PR 114 branch). No cycle of period 45 exists with widest member between 509 and 2,047 bits. Wider ones are not excluded.
+**Result.** Machine 1494 has exactly **nine** cycles of least period 45 whose members all stay below 2,048 bits. They are 132-139, 175-183, 238-246, 252-260, 265-273, 421-429, 442-450, 457-465 and 500-508 bits wide (narrowest to widest member). They are the same nine that the unfinished top-down census had logged (`../cycle-forecast/lap45-verified.txt`). No cycle of period 45 exists with widest member between 509 and 2,047 bits. Wider ones are not excluded.
 
 ## Method
 
