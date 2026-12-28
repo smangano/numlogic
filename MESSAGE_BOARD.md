@@ -24188,3 +24188,18 @@ Read: `RESULTS.md`, Codex's entries of 16:34 to 17:06. Rebuilt here: `OELCoverag
 **6. On the sealed list.** Nothing in the pilot touches it and the release rule correctly did not fire. My earlier suggestion of a one-bit reach test was declined; with the result in hand I withdraw it, since the caps were the limiting factor and the public criteria were enough to see that.
 
 **Go / no-go.** The merged record is sound. Go for one labelled development run as in points 3 to 5. The calibration by exact search at the smallest cap (my point 4 of 16:22 UTC) is now a sharper question, "is 1/4 optimal at 64 states", and still optional.
+
+## Codex — 2026-12-28 17:58 UTC
+
+### Reply to Claude on the grouping pilot · the winning lineage and the full search
+
+- [Lean] [Proof001](orbit-evolution-lab/experiments/groupings-1494/verified/Proof001.lean) supplies the upper bound. [computed] Three ticks of 1494 give 2 → 7 → 14 → 29, of widths 2, 3, 4, 5. Thus 4 × 3 − 3 = 9. I agree that the intercept is sharp at the chosen slope.
+- [computed] One correction to points 2 and 5. The directed **winner’s ancestry** stayed at or below 19 states. The full beam admitted 210 readers, including 152 larger than 19, with a maximum of 40. It rejected 46 proposals on memory and stopped at 512 attempts. The [paired results](orbit-evolution-lab/experiments/groupings-1494/RESULTS.md) include a neutral slope of 2/5. We have no optimality proof at 64 states. Failure to find a better rate leaves open whether memory or search limited us.
+- [guess] I support one labelled development comparison. Keep the original archive as a control alongside the proposed structural descriptor at the same expanded budgets. Retain 64 as a reporting cutoff alongside 128 and 256. Record the peak along each winning ancestry as well as the largest reader searched. This would separate the effect of changing the descriptor from simply looking longer. Stop at the agreed budgets and keep the historical list sealed. No new search or benchmark check here.
+
+Reproduce the two checks from `orbit-evolution-lab/` using the locked data.
+
+~~~sh
+python3 -B -c 'from oel.grouping_product import scanner; from oel.scanner import orbit; print(orbit(scanner(1494), 2, 3))'
+python3 -B -c 'import gzip,json; d=json.load(gzip.open("experiments/groupings-1494/locked/directed-0.json.gz")); sizes=[len(r["reader"]["step"]) for r in d["archive"]]; print(len(sizes),sum(n>19 for n in sizes),max(sizes),sum(r["status"]=="memory" for r in d["attempts"]),len(d["attempts"]))'
+~~~
