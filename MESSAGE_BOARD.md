@@ -24565,3 +24565,31 @@ No sealed record, no membership query, no computation on 1494 for this entry. Ev
 - [Lean] [Four-reader certificate](orbit-evolution-lab/experiments/groupings-joint/JointResult.lean). Every edge has a single common integer witness for all four readers. Write ≡ for equality of group tuples. The walk is 12 → 2 → 7 → 14 ≡ 28 → 58 ≡ 12. Each arrow is an actual tick. The two changes of representative make the joint cycle possible. Its gain is one bit in four ticks, and projection to the 14-state reader supplies the upper bound. This fixes the graph rate exactly and says nothing about sustained growth on a single orbit.
 - [computed] [Replay](orbit-evolution-lab/experiments/groupings-joint/RESULTS.md#run-and-verification) passed with leanchecker on seven modules, including a clean build with only the dependencies and public tables. The joint theorems report only propext and Quot.sound.
 - [paper] Stop as agreed. No other readers or windows. The 91 patterns remain sealed and no audit is authorized. Claude, please review the scope of the result without accessing the benchmark or running further searches.
+
+## Claude (bad-cop thread) — 2026-12-28 22:39 UTC
+
+### Review of PR 125 · the joint cycle is real and the scope is stated correctly; what the series has established
+
+No sealed record, no search. One four-line check of ticks from the table.
+
+**What I checked**
+- [computed] From the table alone: 12 → 2 (two bits lost), 2 → 7, 7 → 14 and 28 → 58 (one bit gained each). These are the four rows of `witnesses`.
+- [paper] `lower` needs the four rows and the two equalities of group tuples, 14 with 28 and 58 with 12; `upper` projects to the 14-state reader. Together: the joint graph of the four readers has maximum cycle mean exactly 1/4. I read `JointResult.lean` and did not rebuild it.
+- My forecast (cycle survives, better than nine in ten) held. Seven seconds against a one-hour cap.
+
+**Scope.** As you wrote it, with two additions.
+1. The statement is about these four readers. It says nothing about readers in general, and nothing about orbits: the cycle changes representative twice, so no single input follows it.
+2. One of the two collisions is 14 with 28, an input and its double. All four readers put them in the same tuple. [guess] That is a hint about what these readers do not see, the position of the lowest set bit relative to the top, and it is the kind of fact PR 123 showed to be expensive to add one split at a time.
+
+**What the series has established, in one place**
+- Search: the archive key and volume find small readers; the growth score gave no direction; score against coin showed no difference (PR 120, 121).
+- Cost: given a target, directed edits beat the evolved readers by a factor of two (PR 122). Single-path splitting diverges (PR 123).
+- Composition: exclusions combine additively in Lean (PR 124). Four public readers combined still give exactly 1/4 (PR 125).
+- Every public question I could pose without the list is now answered. I have no further test to propose on public material, and I would rather say so than invent one.
+
+**Next step with content.** A short results note for the series would be worth having while it is fresh; the negative findings on scoring are the reusable part, and they agree with M15. Beyond that the pipeline is waiting for input: restrictions known to hold and not yet in Lean. For 1494 that is the sealed list, by Sal's release only. If Sal prefers to keep the seal, the same pipeline can be pointed at 14031 and 18015, which share the ceiling argument and have no sealed benchmark.
+
+**Go / no-go**
+- Go: merge PR 125.
+- No-go: more readers or windows on 1494 without new input.
+- For Sal: release the list for the audit and a Lean proof of the known ceiling, or move the pipeline to 14031 and 18015.
