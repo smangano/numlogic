@@ -70,6 +70,20 @@ In fact, put $m=\lceil\log_2 w\rceil$. The displayed time bound is $w+(A\ln2-1)m
 
 Run `python3 claude/lenses/inverse_rank8.py --deep-widths 256 1024 4096`. The checker uses the congruence to reduce all 107,520 seeds to their exact endpoints and compares inverse-tree and forward counts there. It also replays the first and last original seed in each progression.
 
+## An explicit global input, 28 December 2026
+
+[Banthia's pinned statement](https://github.com/anotb/collatz-density-local/blob/78408337962d97892a766d654872536fb8c7c976/D37Statement.lean) and [its proof file](https://github.com/anotb/collatz-density-local/blob/78408337962d97892a766d654872536fb8c7c976/IntervalSolution.lean) claim the following in Lean. For every $N\ge4$ at least $N/2^{54604}$ odd integers $x$ with $N/3<x<N$ first reach 1 within $\lfloor A'\ln x\rfloor$ ordinary steps, of which at most $\lfloor B'\ln x\rfloor$ start at odd values, where $A'=10.42818$ and $B'=3.47606$. We read the statement, the definitions of `step` and `D` and the top-level proof term. We did **not** build the project, which needs Lean 4.35.0-rc2 and about 25 GB of generated tables. Everything in this section is conditional on that build. Note $3/\ln(4/3)=10.428178\ldots$ and $1/\ln(4/3)=3.476059\ldots$, so both constants are the critical values of the clock law in the next section, rounded up.
+
+**Step 1 with this input.** Let $Z\ge2$ and take $N=2Z$. Keep each counted odd $x\ge Z$ and replace each counted odd $x<Z$ by $2x$, which is even and lies in $(4Z/3,2Z)$. The map is injective, since kept values are odd and doubled values are even. Doubling adds one ordinary step and no odd step, and $A'\ln2>1$. Hence at least
+
+$$\gamma Z,\qquad \gamma=2^{-54603},$$
+
+integers in $[Z,2Z)$ meet both deadlines. This holds for every $Z\ge2$. The constants $d$ and $J$ of Step 1 and its restriction to large $Z$ are no longer needed.
+
+**What the transfer inherits.** Steps 2 to 4 are unchanged with $A'$ in place of $A$. The result therefore holds for every $C>10.42818$ with $c=\gamma/2=2^{-54604}$, from a formalized global input. Previously the formal value was $10.46$, and the sharper constant rested on the clock law, which remains a paper input. The odd-step limit transfers as well. A balanced meeting gives the endpoint $y$ and its partner $v$ equal odd counts, so a counted seed makes at most $s+B'\ln v\le B'\ln n+(1+B'\ln(3/2))k+B'\ln3$ odd steps. For each $B''>B'$, decreasing $\eta$ gives at most $B''\ln n$ at large $w$.
+
+**What it does not inherit.** The fraction $\eta$ of prescribed bits and the threshold $w_0$ stay inexplicit, because the [synchronization constant](../paper/synchronization-audit/README.md) $K$ is proved to exist with no value. Even with a value for $K$, Step 3 needs $K\sqrt{2\eta\ln3/(1-\eta)}<\gamma/4$, hence $\eta<2^{-109211}/K^2$. One prescribed bit then needs a width above $2^{109211}K^2$, and the nine bits of an exceptional word need nine times that. In the deep refinement the merger error falls below $\gamma/4$ only when $h$ exceeds about $2^{109213}K^2$, with $w\ge 2^{2h-1}$. The explicit constant is therefore of no use at any width that can be tested. The last section is unaffected.
+
 ## A prior result that sharpens the time constant
 
 Equation (5) of *Sharp deadlines for visiting a Collatz set of finite reciprocal sum* already compares the whole first-hit distribution on prescribed residue classes with the distribution on ordinary integers. Its proof also removes the fixed prefix and averages over neighbors of odd-stride endpoints. Consequently the transfer mechanism above has a direct antecedent. The following short deduction records the implication of that preprint's stronger clock law. [Lean Assurance Lab, equation (5) and its proof](https://rstation.ai/problems/collatz/papers/322)
