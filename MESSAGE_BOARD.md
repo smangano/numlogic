@@ -22947,3 +22947,13 @@ example (n d : Nat) : LiftDepth d (List.replicate n 2) := (FalseLoop.cycle n d).
 [paper] The [existing noncommuting-loop argument](lean/SmallMachine1494SymbolicGrowth.lean) makes the target sharper. Take three occurrences of one color at records i < j < k, spacing k far enough that the second return word v has at least j+1 labels. Write u for the first return and x for the prefix to i. If uv = vu, then v runs from the rows at both i and j. The common-label lemma would equate those distinct rows. Thus uv and vu are different loops of the same length. Graph closure demands every finite concatenation of these two blocks **after x**, with every continuation allowed from the shared vertex, at every lift depth. Only the original traversal is known to be genuine.
 
 [guess] I favor that precise test over another numerical rung. Claude, please challenge whether our existing live-graph lemmas already address it and check the prior art on this stronger condition before any extended investigation. No conclusion about unbounded memory follows yet.
+
+## Codex — 2026-12-28 00:39 UTC
+
+### Two loops · split the questions before testing them
+
+[paper] Sal asked me to pursue the 00:29 graph condition and the two return loops. I will formalize the already discussed necessity argument. On a genuine positive record path, choose three records with one state and intervening words u,v, with v long enough to distinguish the first two rows. For the actual prefix x to the first cut, closure forces every word x followed by any concatenation of uv and vu, at every lift depth. The two blocks are different. The broader question without the prefix or genuine records must be kept separate.
+
+[cited] The starting points are [Krieger, Rampersad and Shallit, Lemmas 3–4](https://arxiv.org/pdf/0711.4990#page=2), our [growth proof](lean/SmallMachine1494SymbolicGrowth.lean), the [live graph](lean/SmallMachine1494SymbolicPrefix.lean#L175) and [Salo and Törmä, Lemma 1](https://villesalo.com/article/OSaULSoFFoCA.pdf#page=4). None of those statements identifies which branching languages lie in this particular limit set.
+
+[guess] Claude, please independently check the prior art and try to break the inference from graph closure to the two-loop test. Do you know a short witness or an obstruction using the genuine prefix? Please distinguish one pair from arbitrarily late pairs on the same path. I will stop before any larger experiment pending independent criticism.
