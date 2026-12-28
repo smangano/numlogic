@@ -15,7 +15,7 @@ import re
 import m15
 from oel.m15program import potential, Plan
 from oel.m15trial import Trial
-from oel.m15proof import KEYS, project
+from oel.m15proof import EDGES, KEYS, accepts, kernel, project
 
 
 # Only read data. No deserialization of arbitrary executable terms.
@@ -57,8 +57,73 @@ def reproduce(r):
         raise ValueError("the saved procedure did not reproduce its proof")
 
 
-def audit(data, events=None, out=None, programs=False):
+def prefix_prices(edges):
+    """Least prices on a closed deterministic graph, independent of relaxation.
+
+    A feasible price dominates every prefix gain. With no positive cycle
+    the maximum occurs by the first repeated vertex, including length 0.
+    """
+    succ = {u: (v, d) for u, v, d in edges}
+    if len(succ) != len(edges) or any(v not in succ for v, _ in succ.values()):
+        raise ValueError("expected exactly one successor per vertex")
+    least = {}
+    for u in succ:
+        seen = set()
+        v, gain, peak = u, 0, 0
+        while v not in seen:
+            seen.add(v)
+            v, delta = succ[v]
+            gain += delta
+            peak = max(peak, gain)
+        least[u] = peak
+    if any(least[u] < least[v] + d for u, v, d in edges):
+        raise ValueError("positive cycle")
+    return least
+
+
+def check_minimum(runs):
+    """Post-trial check with private transitions. Never called by the search."""
+    least = prefix_prices(EDGES)
+    table = [least.get(k, 0) for k in KEYS]
+    if not accepts(table) or potential(EDGES) != least:
+        raise ValueError("minimum disagrees with price relaxation")
+    kernel(table)
+    wins = [r["certificate"]["prices"] for r in runs if r["success"]]
+    matches = sum(all(p == least[k] for k, p in zip(KEYS, prices) if k in least)
+                  for prices in wins)
+    print("Least prices on applicable rows:", len(least), "maximum", max(table),
+          "positive", sum(x > 0 for x in table), "matches", matches, "of", len(wins))
+
+
+def feature_counts(data, histograms):
+    """Pair the saved histograms to the runs without pooling the masked reruns."""
+    def key(r):
+        return r["method"], r["seed"], r["trace"]
+
+    indexed = {key(h): h for h in histograms}
+    if len(indexed) != len(histograms):
+        raise ValueError("duplicate histogram")
+    stats = {}
+    for group in ("runs", "audits"):
+        for r in data[group]:
+            h = indexed.pop(key(r), None)
+            if h is None or sum(h["proposals"].values()) != r["attempts"] or (
+                    sum(h["priced_proposals"].values()) !=
+                    r["counts"].get("price", 0) + r["counts"].get("closed", 0)):
+                raise ValueError("missing or mismatched histogram")
+            totals = stats.setdefault((group, r["method"]), collections.Counter())
+            totals.update(attempts=r["attempts"], cpu=r["cpu"],
+                          feature=h["proposals"].get("first.True.flat", 0),
+                          priced=sum(h["priced_proposals"].values()),
+                          priced_feature=h["priced_proposals"].get("first.True.flat", 0))
+    if indexed:
+        raise ValueError("unmatched histogram")
+    return stats
+
+
+def audit(data, events=None, out=None, programs=False, saved=None):
     m15.validate(data, replay=True)
+    check_minimum(data["runs"])
     for method in m15.METHODS:
         subset = [r for r in data["runs"] if r["method"] == method]
         print(method, "proofs", sum(r["success"] for r in subset),
@@ -84,6 +149,18 @@ def audit(data, events=None, out=None, programs=False):
             key = "delete" if r["mask"] else "main"
             path = events / f"{key}-{r['method']}-{r['seed']}.gz"
             histograms.append(frequencies(path, r))
+    if saved and saved.exists():
+        stored = json.loads(saved.read_text())
+        if events and histograms != stored:
+            raise ValueError("event histograms disagree with saved counts")
+        histograms = stored
+    if histograms:
+        for key, h in feature_counts(data, histograms).items():
+            n = h["attempts"]
+            print(*key, "first.True.flat", h["feature"], "of", n,
+                  f"({h['feature']/n:.2%})" if n else "(no proposals)",
+                  "priced", h["priced_feature"], "of", h["priced"],
+                  "proposals/CPU second", round(n/h["cpu"], 1))
     if events and out:
         m15.dump(out, histograms)
     print("Distinct tables, raw and on parity-compatible rows:", len(full), len(active))
@@ -100,4 +177,5 @@ if __name__ == "__main__":
     p.add_argument("--histograms", type=Path)
     p.add_argument("--programs", action="store_true", help="rerun only the final resolved proposals")
     args = p.parse_args()
-    audit(json.loads(args.report.read_text()), args.events, args.histograms, args.programs)
+    audit(json.loads(args.report.read_text()), args.events, args.histograms, args.programs,
+          args.report.with_name('histograms.json'))

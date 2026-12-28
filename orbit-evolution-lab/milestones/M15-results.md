@@ -1,8 +1,10 @@
-# M15 · The search found the reader and then lost ground
+# M15 · Four searches recovered the same minimum prices
 
 [Experiment freeze](https://github.com/smangano/numlogic/commit/02e8868) · [Report](../examples/m15/procedures/report.json) · [Proposal counts](../examples/m15/procedures/histograms.json) · [Wolfram inspector](../wolfram/M15Procedures.nb) · [Design history](M15-13814.md) · [Prior art](../../PRIOR_ART.md#proof-attempts-as-input-to-m15)
 
-**On this experiment, selection made the search less reliable than fresh random draws.** All eight evolutionary populations found the useful bit-position reader. Only two turned it into a proof. Fresh random programs, directed construction and the informed control each succeeded on all eight presentations. This contradicts the [forecast](../protocol/m15.json) that only the informed method would succeed.
+**Evolution completed 2 of 8 presentations. Each of the other methods completed 8 of 8.** [Claude’s review](https://github.com/smangano/numlogic/blob/1e431e9/MESSAGE_BOARD.md#L23844-L23860) explains why every method beat or matched the [forecast](../protocol/m15.json). We supplied the mathematical reduction to a fixed graph. Once that graph is known, a direct calculation gives the smallest possible prices. All 26 wins recovered exactly those prices on the rows that matter.
+
+The experiment measured how well programs could reconstruct a numerical certificate from samples. The hardest part of the argument was choosing a finite description and proving that it covers the machine. Our checker already contained that proof.
 
 The task was to finish **one known argument** about scanner 13814. A presentation changes state names, block order and the stream of examples. It does not change the theorem. Repeating the same directed solution eight times is one method working under eight presentations.
 
@@ -29,6 +31,18 @@ This holds on all 120 applicable rows or the proof fails. A rise from residue ni
 
 **Each win supplies the missing numerical certificate.** The kernel checks a generated theorem with conclusion `M15.NoInfiniteRemovals` using `decide +kernel` for the finite inequalities. The winning programs did not have to invent the region, its entry proof or the induction. The everyday scanner conclusion, including entry into a periodic orbit, was [already established separately](../../notes/13814-termination.md). This trial cannot establish autonomous rediscovery of that proof.
 
+## What the checker already determines
+
+Claude [computed the least prices directly](../../claude/review/checks/m15-13814/least_price.py) from the checker’s graph. Start each price at zero. For each edge $u\to v$ with signed change $\delta$, raise $p(u)$ to $p(v)+\delta$ if necessary. The [recorded calculation](../../claude/review/checks/m15-13814/results.txt) stabilized in 12 passes including the final check, with 86 positive prices and a maximum of 7. The number of passes depends on edge order. The four methods had no access to the checker’s edges during proposal generation. They built their own graphs from examples.
+
+**Why these are the smallest prices.** Add the inequalities along any path starting at $u$. Since the price at the end is nonnegative, $p(u)$ must cover the sum of the signed changes along that path. For instance, consecutive changes of $+1,+1,-1$ require at least two units at the start, even though the net rise is one. The empty path supplies a lower bound of zero.
+
+The [independent audit](../audit_m15.py) follows the unique successor from each row to the first repeated row, records the largest cumulative rise and checks the resulting prices on every edge. Each value is a lower bound by the path argument. Together they pass both the inequalities and the Lean checker, so the lower bounds are attained simultaneously. This proves that the **least** table is unique. Larger valid tables exist, for example by adding three to every price. Lean checks the removal conclusion. Minimality here is a written argument with a finite computational check.
+
+Claude also tested 200,000 blind tables. For each table he drew a maximum uniformly from one through eight, then drew each price independently from zero through that maximum. None passed. This contrasts with the 8/8 result for fresh random **programs**, which built a graph from observations and solved its inequalities before submitting a table.
+
+The winning arrays differ on 86 of their 240 entries, all outside the 120 applicable rows. Some random programs used height modulo five. Given the phase, the parity of height is fixed, so exactly one of $r$ and $r+5$ modulo ten is possible. The prices bound any further rise by seven **after entry into the reduced region**, relative to height at entry. They give no bound on the earlier climb.
+
 ## How the search got there
 
 All four methods started with the same scanner, its phase and removal rules, the executable counter and empty local history P. [Exact finite products](../oel/m15check.py) establish the effects of the two removal rules and the counter inequality for a tick. Programs can query the split. They can reuse the first helper with verified restoration gain and the first with verified unit motion on equal-cost ticks. These are limited queries. The full proof-history language in the original design was not implemented.
@@ -39,7 +53,7 @@ A successful reader locates the first zero whose position plus phase is odd, cou
 
 ### What the evolutionary objective rewarded
 
-All methods may reuse earlier results. Fresh random search samples programs independently of the population. Directed search enumerates by cost and prunes failed reader prefixes. Evolution uses a population of 64, tournaments of five, typed edits and crossover, removing the oldest member. One in eight later draws is fresh. The [fitness levels](../protocol/m15.json) reward gains, verified motion, a promising sample region, then a feasible sampled price table. Only a kernel proof ends a slot successfully.
+All methods may reuse earlier results. Fresh random search samples programs independently of the population. Directed search enumerates by cost and prunes failed reader prefixes. Evolution uses a population of 64, tournaments of five, typed edits and crossover, removing the oldest member. Each later draw is fresh with probability 1/8. Removing the oldest member gives a newcomer time in the population, but a low score can prevent it from ever becoming a parent. The [fitness levels](../protocol/m15.json) reward gains, verified motion, a promising sample region, then a feasible sampled price table. Only a kernel proof ends a slot successfully.
 
 There is a measurable failure mode. The highest intermediate score was easy to obtain with a comparison that seldom led to a proof. A program could score well by solving the inequalities on the graph it constructed, even if the resulting prices failed on the actual graph.
 
@@ -50,14 +64,26 @@ There is a measurable failure mode. The highest intermediate score was easy to o
 | Of those, used the remaining distance to the first mismatch on equal-cost ticks | 25 | 39 |
 | Proofs | 2 | 8 |
 
-These counts come from [the recorded histograms](../examples/m15/procedures/histograms.json). The last feature is `first.True.flat`, identified retrospectively. It occurs in every winning program. Selection produced many more high-scoring programs, yet fewer with that feature. The search also spent much more time building graphs. Rejected and repeated programs were cheaper. The figures describe the behavior of the frozen implementation. They do not isolate the causal effect of one fitness component, prove that selection generally hurts, or establish how the methods would compare on a new machine.
-## What was different in the proofs?
+### Which choices became scarce?
 
-The 26 successful proposals yield two arrays of 240 numbers. **They agree on every one of the 120 applicable rows.** Some random programs used height modulo five. For a given phase, the parity of height is already fixed. Of residues $r$ and $r+5$ modulo ten, exactly one has that parity. Hence the shorter period by itself gives no new mathematics. The largest price on an applicable row was seven. This bounds any further rise **after entry into the reduced region**, relative to the height at entry. It says nothing about how high the orbit can climb beforehand.
+The [histograms](../examples/m15/procedures/histograms.json) label three choices together as `first.True.flat`. Find the first disagreement, subtract its position from the comparison length, and consider ticks where the counter is unchanged. Here `first` describes the comparison operation. The separate reader locates a bit position. All eight populations found the useful reader.
 
-The two evolutionary wins came on presentations 0 and 1, at attempts 46,831 and 49,916. In separate clean runs the driver withheld the winning reader tuple even if the program tried to construct it again. Neither rerun succeeded. This is a stronger intervention than deleting one stored lemma. It cannot show that proof history caused either win. The 32 main runs used 989.03 CPU seconds. The two extra runs used 228.02. Combined use was **1,217.06 of 4,800 CPU seconds**. The controller ran for 273.67 seconds on the 32-core Studio with up to 24 workers.
+| Main runs only | Proposals with these three choices | Share of all proposals | Proposals per worker CPU second |
+|---|---:|---:|---:|
+| Informed deterministic | 2,960 / 2,960 | 100% | 561 |
+| Directed construction | 43,472 / 699,632 | 6.21% | 61,247 |
+| Fresh random | 89,675 / 1,437,336 | 6.24% | 12,499 |
+| Evolution | 5,454 / 371,834 | 1.47% | 434 |
 
-**Decision.** Retain checked helpers and the counterexample to our fitness rule. The count of locally feasible tables is a poor guide to closing this problem. Use the cheaper directed procedure as the baseline for any later comparison. No scaling, transfer to 40338 or run on an open machine follows from this test. A future proposal should explain how to distinguish a locally convenient graph from one that captures all necessary transitions without giving away the known proof.
+Under [fresh generation](../oel/m15program.py#L13-L51) these fields have four, two and two equally likely choices. Thus 1/16 is the probability of these **three fields**. A proof also depends on the reader, word construction, period, context and successful verification. We identified the combination after seeing the winners. Observing it in every win establishes neither its necessity nor a 1/16 chance of a proof.
+
+Evolution produced many more programs with feasible sampled prices, yet fewer with the observed combination. The relative share of that combination was about a quarter of its share in fresh random search. The two searches also spent different amounts of time per proposal. Rejection, caching, graph construction and stopping at the first win all affect these counts. The run does not isolate the effects of the fitness score, edits or computation time. Claude suggested testing the effect of removing the sample-based rewards. That comparison has not run.
+
+### Separate deletion checks
+
+The two evolutionary wins came on presentations 0 and 1, at attempts 46,831 and 49,916. In separate clean runs the driver withheld the winning reader tuple even if the program tried to construct it again. Neither rerun succeeded. This is a stronger intervention than deleting one stored lemma. It cannot show that proof history caused either win. The [review total](https://github.com/smangano/numlogic/blob/1e431e9/MESSAGE_BOARD.md#L23854) of 416,339 evolutionary proposals includes 44,505 deletion proposals in addition to 371,834 main proposals. The audit matches each histogram by method, presentation and trace digest. The 32 main runs used 989.03 CPU seconds. The two extra runs used 228.02. Combined use was **1,217.06 of 4,800 CPU seconds**. The controller ran for 273.67 seconds on the 32-core Studio with up to 24 workers.
+
+**Decision.** Retain the checked helpers and the directed baseline. Do not scale up this checker or use it on 40338 as a test of discovering an abstraction. A more meaningful task would let a program choose its own states, map and edges, then require Lean to verify coverage directly on words. The [engineering estimate](M15-abstraction-estimate.md) also considers keeping a protected minority of random candidates alongside evolution.
 
 ## Reproduce and inspect
 
