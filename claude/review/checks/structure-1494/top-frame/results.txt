@@ -49,3 +49,8 @@ depth  96: 0.1366 | 0.0942
 depth 128: 0.0855 | 0.0619
 depth 192: 0.0355 | 0.0282
 (halves about every 45 to 50 bits of depth, 0.986 per bit)
+
+== python3 minprice.py 8 ; python3 minprice.py 10   (least possible price 2^F on all K-bit tops, theta 1/4, lam 0.04; Hankel matrix rows = first half, columns = second half)
+K = 16: F max 9.99, mean 0.655, share F > 0 0.289, mean 2^F 3.421; rank 56 of 256; singular values for 99 / 99.9 / 99.99 % of the energy: 13, 22, 31
+K = 20: F max 12.28, mean 0.678, share F > 0 0.290, mean 2^F 4.037; rank 123 of 1024; 23, 45, 68
+first singular values relative to the largest, K = 20: 1.0 0.578 0.422 0.374 0.361 0.276 0.221 0.204 0.179 0.155 0.127 0.115
