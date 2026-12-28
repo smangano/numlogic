@@ -1,0 +1,52 @@
+28 Dec 2026, cloud container: g++ -O3 -o selfsim selfsim.cpp && ./selfsim 40 4096 400000   (6.5 s; self-test on the orbit of 11 passes)
+11    no return in 39179 ticks, width 4096; first arrival ticks: 64@400 128@1230 256@2341 512@4855 1024@9422 2048@19022 4096@39179
+2^1   cycle of period 13, largest width 5
+2^2   cycle of period 13, largest width 5
+2^3   cycle of period 4, largest width 5
+2^4   no return in 39178 ticks, width 4096; first arrival ticks: 64@399 128@1229 256@2340 512@4854 1024@9421 2048@19021 4096@39178
+2^5   no return in 38949 ticks, width 4096; first arrival ticks: 64@449 128@969 256@2389 512@4810 1024@9495 2048@19260 4096@38949
+2^6   no return in 38940 ticks, width 4096; first arrival ticks: 64@440 128@960 256@2380 512@4801 1024@9486 2048@19251 4096@38940
+2^7   no return in 38824 ticks, width 4096; first arrival ticks: 64@415 128@1011 256@2164 512@4503 1024@9379 2048@19122 4096@38824
+2^8   no return in 40952 ticks, width 4096; first arrival ticks: 64@803 128@1276 256@2322 512@5383 1024@10290 2048@20980 4096@40952
+2^9   no return in 40793 ticks, width 4096; first arrival ticks: 64@405 128@1039 256@2062 512@4667 1024@10192 2048@20380 4096@40793
+2^10  no return in 38607 ticks, width 4096; first arrival ticks: 64@471 128@996 256@2354 512@4871 1024@9626 2048@19182 4096@38607
+2^11  no return in 39656 ticks, width 4096; first arrival ticks: 64@411 128@1028 256@2278 512@4898 1024@9913 2048@19633 4096@39656
+2^12  no return in 39146 ticks, width 4096; first arrival ticks: 64@464 128@1170 256@2185 512@4673 1024@9597 2048@19828 4096@39146
+2^13  no return in 39685 ticks, width 4096; first arrival ticks: 64@720 128@1434 256@2849 512@5487 1024@10281 2048@19740 4096@39685
+2^14  no return in 40326 ticks, width 4096; first arrival ticks: 64@307 128@828 256@2050 512@4603 1024@10030 2048@20004 4096@40326
+2^15  no return in 39184 ticks, width 4096; first arrival ticks: 64@356 128@1078 256@2385 512@4686 1024@9835 2048@20179 4096@39184
+2^16  no return in 39121 ticks, width 4096; first arrival ticks: 64@415 128@939 256@2177 512@4423 1024@9282 2048@19862 4096@39121
+2^17  no return in 39041 ticks, width 4096; first arrival ticks: 64@492 128@1131 256@2490 512@5022 1024@9950 2048@19344 4096@39041
+2^18  no return in 38610 ticks, width 4096; first arrival ticks: 64@298 128@934 256@1986 512@4263 1024@9188 2048@19084 4096@38610
+2^19  no return in 40346 ticks, width 4096; first arrival ticks: 64@543 128@1212 256@2596 512@5185 1024@9994 2048@20396 4096@40346
+2^20  no return in 37656 ticks, width 4096; first arrival ticks: 64@487 128@951 256@2278 512@4794 1024@9403 2048@18626 4096@37656
+2^21  no return in 38011 ticks, width 4096; first arrival ticks: 64@493 128@1169 256@2334 512@4879 1024@9612 2048@18961 4096@38011
+2^22  no return in 39398 ticks, width 4096; first arrival ticks: 64@326 128@882 256@2027 512@4733 1024@9973 2048@19989 4096@39398
+2^23  no return in 39534 ticks, width 4096; first arrival ticks: 64@363 128@1184 256@2444 512@5006 1024@9425 2048@19397 4096@39534
+2^24  no return in 38389 ticks, width 4096; first arrival ticks: 64@452 128@1045 256@2428 512@5021 1024@10037 2048@19616 4096@38389
+2^25  no return in 38506 ticks, width 4096; first arrival ticks: 64@530 128@1037 256@2640 512@5185 1024@10025 2048@19832 4096@38506
+2^26  no return in 40150 ticks, width 4096; first arrival ticks: 64@421 128@1105 256@2366 512@4631 1024@10159 2048@19661 4096@40150
+2^27  no return in 38406 ticks, width 4096; first arrival ticks: 64@342 128@919 256@1990 512@4265 1024@9525 2048@19323 4096@38406
+2^28  no return in 38801 ticks, width 4096; first arrival ticks: 64@295 128@771 256@2323 512@4384 1024@8517 2048@18749 4096@38801
+2^29  no return in 39083 ticks, width 4096; first arrival ticks: 64@332 128@925 256@2026 512@4679 1024@9125 2048@20016 4096@39083
+2^30  no return in 37778 ticks, width 4096; first arrival ticks: 64@323 128@904 256@1971 512@4495 1024@9415 2048@18630 4096@37778
+2^31  no return in 40257 ticks, width 4096; first arrival ticks: 64@271 128@862 256@2235 512@4144 1024@9115 2048@19342 4096@40257
+2^32  no return in 38785 ticks, width 4096; first arrival ticks: 64@246 128@739 256@1987 512@4394 1024@9411 2048@19203 4096@38785
+2^33  no return in 40937 ticks, width 4096; first arrival ticks: 64@446 128@1008 256@2298 512@4841 1024@9900 2048@20937 4096@40937
+2^34  no return in 39345 ticks, width 4096; first arrival ticks: 64@297 128@916 256@2330 512@4710 1024@9768 2048@19588 4096@39345
+2^35  no return in 40166 ticks, width 4096; first arrival ticks: 64@287 128@866 256@2153 512@4447 1024@9231 2048@19167 4096@40166
+2^36  no return in 38867 ticks, width 4096; first arrival ticks: 64@414 128@912 256@2391 512@5008 1024@10197 2048@19148 4096@38867
+2^37  no return in 38841 ticks, width 4096; first arrival ticks: 64@202 128@656 256@1735 512@4086 1024@9326 2048@19088 4096@38841
+2^38  no return in 39683 ticks, width 4096; first arrival ticks: 64@216 128@765 256@1879 512@4302 1024@9366 2048@19993 4096@39683
+2^39  no return in 38751 ticks, width 4096; first arrival ticks: 64@240 128@1026 256@2385 512@5486 1024@10069 2048@19855 4096@38751
+2^40  no return in 38774 ticks, width 4096; first arrival ticks: 64@172 128@679 256@1957 512@4141 1024@9154 2048@19028 4096@38774
+
+Per scale over the 38 growing seeds (rows at first arrival):
+scale    64: ones 0.515; longest periodic stretch max 17, median 10
+scale   128: ones 0.495; periodic max 16, median 12; common top with an earlier record max 14 bits; common bottom max 4
+scale   256: ones 0.508; periodic max 18, median 12; top 14; bottom 8
+scale   512: ones 0.503; periodic max 19, median 13; top 14; bottom 6
+scale  1024: ones 0.500; periodic max 20, median 16; top 14; bottom 10
+scale  2048: ones 0.500; periodic max 24, median 15; top 15; bottom 9
+scale  4096: ones 0.500; periodic max 25, median 17; top 12; bottom 12
+random rows (38 each): periodic stretch max 14, 16, 19, 22 and median 9, 12, 14, 16 at widths 64, 256, 1024, 4096
