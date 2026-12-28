@@ -1,0 +1,70 @@
+{
+  "format": "oel.proof-history.plan.draft.v2",
+  "status": "design-only",
+  "review": "pending",
+  "execution_enabled": false,
+  "evaluator_only": {
+    "known_control": 13814,
+    "same_family_adaptation": 40338,
+    "reference_revision": "8d9a57d",
+    "landmarks": ["counter extraction", "position and its motion", "conditional bound", "unconditional bound", "assembly"],
+    "calibration_only": ["first counter split", "reference reader check", "elementary restored width growth and recodings", "artificial clocks"],
+    "scanner_goal": "SmallMachine13814.Sync.all_repeat",
+    "prohibited_as_premise": "target or any equivalent finishing result",
+    "reserved_scanners_opened": 0
+  },
+  "track": "scaffolded",
+  "public_goal": "No infinite chain of legal removals with arbitrary finite waits, including zero, from any phase and finite remainder.",
+  "inputs": {
+    "G": "ordered scanner rows and semantics",
+    "B": "Boolean unrollings constructed from G",
+    "O": "budgeted concrete observations from G",
+    "P": "initially empty, then each method's own earlier typed attempts, case links, evidence and failures"
+  },
+  "supplied": ["anonymous phase system", "anonymous block rules", "executable counter on canonical words"],
+  "withheld": ["strictness split", "illustrations", "reference route", "negative fixtures", "other runs", "future attempts", "human annotations"],
+  "procedures": {
+    "inputs": ["G", "B", "O", "P", "open goal"],
+    "outputs": ["candidate claims", "proof plans", "bounded programs"],
+    "edits": ["insert", "delete", "replace", "typed crossover", "abstract helper"],
+    "credit": ["checked lemma", "verified downstream progress beyond initial counter split", "complete removal proof"],
+    "keep": ["unused checked steps", "producers", "consumers", "premises", "remaining obligations", "failed claims and evidence"]
+  },
+  "comparison": {
+    "requires": ["independent review and board decision", "frozen protocol", "isolated reference replay", "negative controls"],
+    "paired_seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+    "vary": ["consistent names", "observation streams"],
+    "shared_language": ["evolution", "fresh_random", "directed_construction"],
+    "additional_control": "informed_deterministic",
+    "skip_on_control_success": false,
+    "cpu_seconds_per_method_per_seed": 120,
+    "include": ["setup", "queries", "generation", "library operations", "solver children", "checking", "replay"],
+    "projection": "freeze rules for labels, counter values, elementary width constraint and proposed state measurement before search",
+    "primary": "another program uses a generated lemma to prove progress on the residual infinite-chain problem, independently replayed with a dependency check",
+    "secondary": "full public goal",
+    "audit": {
+      "selection": "earliest qualifying cited lemma in the first successful evolutionary composition per presentation",
+      "remove": ["selected lemma", "known aliases", "descendants", "aggregate query answers", "caches"],
+      "check": "submitted derivation loses a necessary step",
+      "fresh_reruns_per_seed_at_same_budget": 1,
+      "allow_rediscovery": true
+    },
+    "max_cpu_seconds_including_reruns": 4800,
+    "scope": "one known proof, no causal estimate for P, no population inference"
+  },
+  "before_freeze": [
+    "board decision",
+    "checker for allowed obligations and supported induction rules",
+    "typed vocabulary, encoding, fuel, costs, population, generators, selection and edit policy",
+    "input manifest, probe policy, deterministic scheduling and independent streams",
+    "private fixtures, process isolation, deletion checks, archive retention and replay commands",
+    "runtime environment, memory and wall limits"
+  ],
+  "later_adaptation": {
+    "requires_separate_review": true,
+    "freeze_procedure_before_change": true,
+    "fresh_history": true,
+    "require": "changed checked mathematical step beyond state renaming, compared with a fixed-output replay"
+  },
+  "stop_on": ["leakage", "unsound verdict", "failed replay", "broken cost accounting", "budget exhaustion", "new result requiring review", "stage boundary"]
+}

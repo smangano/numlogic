@@ -1,0 +1,18 @@
+(* Read-only M15 comparison and reference examples. *)
+Notebook[{
+  Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+  Cell["M15   /   Can a program build on an unfinished proof?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+  Cell["Open this notebook in Wolfram Desktop or Mathematica. Choose Evaluation > Evaluate Notebook. Keep M15Procedures.wl beside it and report.json in ../examples/m15/procedures. Neither panel starts a search.", "Text"],
+  Cell["1   Compare the four methods", "Section"],
+  Cell["A tick transforms the current word. A removal discards a permanent five-bit block and takes no time. Can a method prove that every path from every starting phase and finite word makes only finitely many removals, regardless of the waits between them?", "Text"],
+  Cell["Each method seeks a table of numbers called prices. The verifier supplies an existing argument that reduces the question to 120 inequalities. A win means the submitted prices complete this proof. The experiment measures how well a method finds the missing table.", "Text"],
+  Cell["Each slot has up to 120 CPU seconds. A checked intermediate claim can influence future proposals. Only a complete proof earns a win. A dash in the proof grid means the method did not close the goal in this run.", "Text"],
+  Cell[BoxData[RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory","[","]"}], ",", "\"M15Procedures.wl\""}], "}"}], "]"}], "]"}]], "Input", InitializationCell -> True],
+  Cell[BoxData[RowBox[{"OrbitEvolutionLab`M15`M15Review", "[", "]"}]], "Input"],
+  Cell["Try a presentation in the grid. Expand the attempt outcomes or inspect all 120 price inequalities on a winning slot. Move through its highlights and click an earlier premise to inspect the claim it supplied. Reveal later uses to see whether another recorded step cited it. The snapshot is selective. It does not contain every proposal or rerun the proof checker.", "Text"],
+  Cell["2   Examine the known argument", "Section"],
+  Cell["Reveal the reference to inspect two examples separately from the search. In 159485 the cut moves across two blocks without a tick. In 73737 three removals leave a longer word than the initial remainder. Compare the moving cut with the fixed one at the same tick.", "Text"],
+  Cell[BoxData[RowBox[{"OrbitEvolutionLab`M15`M15Reference", "[", "]"}]], "Input"],
+  Cell["G shows the generator, B shows the bit wires for one tick and O shows the orbit events. P in the comparison panel is the history of proof attempts. The examples here illustrate individual inputs. The experiment compares procedures on one known theorem.", "Text"]
+}, WindowTitle -> "Orbit Evolution Lab   |   M15", WindowSize -> {965, 950},
+   CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]

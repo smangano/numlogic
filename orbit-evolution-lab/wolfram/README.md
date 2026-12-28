@@ -4,6 +4,8 @@
 
 ## Available now
 
+For M15, open the standalone [M15Procedures.nb](M15Procedures.nb) and choose **Evaluation → Evaluate Notebook**. Keep [M15Procedures.wl](M15Procedures.wl) beside it. The [proof history inspector](#m15-proof-history-inspector) reads the [saved report](../examples/m15/procedures/report.json). Earlier snapshots and their notebook remain independent.
+
 Keep [OrbitEvolutionLab.nb](OrbitEvolutionLab.nb) and [OrbitEvolutionLab.wl](OrbitEvolutionLab.wl) together. The notebook reads four snapshots from the adjacent `examples` directory, [review.json](../examples/review.json), [calibration.json](../examples/calibration.json), [discovery.json](../examples/discovery.json) and [rediscovery.json](../examples/rediscovery.json). Keep the [M13 plan](../protocol/discovery.json), [M14 plan](../protocol/regeneration.json) and [M14 proof packets](../examples/m14/) in their original locations. Open the notebook in Mathematica or Wolfram Desktop and choose **Evaluation → Evaluate Notebook**. You can inspect the results offline without running Python or Lean.
 
 1. **Try to break a claim.** Switch between the four machines. Use **Previous** and **Next** to move the highlight. Check **Reveal reference** for the measurement, counterexample and proposed proof procedure. For 321 and 25902, compare ticks 4 and 5. For 17169, compare ticks 0 and 2. For 17262, watch the zero mask stay positive on a cycle.
@@ -122,6 +124,33 @@ If[FailureQ[run], run,
 
 `ReadRediscovery[path]` and `RediscoveryReview[path]` read a local `oel.rediscovery.v1` snapshot. Keep its `m14` subdirectory beside the snapshot. The reader checks control identities, six rows, counts, reader parameters and each proof packet's SHA-256 digest. The 2 MiB limit applies per file. The panel computes a single orbit segment and its scores from the stored reader. The independent referee checks the universal claim. Use **Reload snapshot** to inspect a replacement.
 
+## M15 proof history inspector
+
+The [comparison](../milestones/M15-13814.md) asks whether any starting phase and finite word can allow infinitely many block removals. Ticks can separate removals by any finite time, including zero. A run wins only with a complete, independently checked proof excluding such a path. Intermediate claims can guide further search. The [protocol](../protocol/m15.json) supplies the proof that reduces the public goal to a finite set of price inequalities. The producer has to find a price table. A win does not demonstrate discovery of the whole argument from the six rows.
+
+**Try evolution on presentations 0 and 2.** Both runs checked 18 intermediate claims. On presentation 0, choose **Last**. Record 27 is the proof from Lean. Click premise 26 to see the preceding finite graph proposal, then **Reveal later uses** to bring the proof alongside it. Open the deletion run to see what happened without that reader. Presentation 2 reached guidance level 5 and produced 16,451 candidate tables without closing the goal. Neither a high guidance level nor the number of tables determines a win.
+
+1. In [M15Procedures.nb](M15Procedures.nb), choose **Complete proof**, **CPU seconds**, **Attempts** or **Checked claims**. Columns 0 through 7 are paired presentations of one known problem. A dash in the proof view means the method did not close the goal. The right column always counts complete proofs. The first CPU total covers the 32 main slots, each capped at 120 CPU seconds. The second includes the separate deletion runs.
+2. Click a cell to compare evolution, fresh random programs, directed construction and the informed deterministic control. The selected run shows its status and totals. Changing the metric keeps the selection. Open **Attempt outcomes and calls to earlier helpers** to compare the number of duplicate or rejected proposals with the number of promising proposals. The best guidance level affects which programs get retried. It is separate from the proof verdict.
+3. On a win, open **Check the 120 signed inequalities**. The notebook independently rebuilds [the finite transition rule](../../lean/SmallMachine13814Frame.lean#L21-L25) and checks the saved prices on all 120 admissible rows. Each price compensates for the change in height. When the height falls from a multiple of ten, the new table index ends in nine, but the change in height is still −1. Move the slider to see the calculation for one row. This check covers [the price inequalities](../../lean/M15Price.lean), while the full proof requires the verified link between the scanner and those rows.
+4. Move through the highlights in **P**, the saved proof history. The slider indexes recorded highlights. Proposal numbers show where they occurred in the search. Click a numbered premise to inspect it. **Reveal later uses** adds links to subsequent records that cite the selected step. Linkage shows a recorded dependency. On an evolutionary win, open **Deletion run for this presentation** to inspect the result of withholding the winning reader and starting again. A failed rerun cannot establish logical necessity.
+5. In the separate teaching panel, check **Reveal reference**. At **159485** the base and two further removals occur at tick zero. With **Move cut**, the defect count changes from 3 to 2 to 2. With **Keep cut fixed**, the remainder above the base stays at 4983 at all three events. At **73737**, the moving remainder sizes at ticks 0, 12, 17 and 22 are 12, 17, 15 and 13 bits. This disproves strict width descent after three removals.
+6. Select **G** to inspect the scanner and block tables, **B** to follow the bits through one hypothetical tick at the selected cut and **O** to inspect the orbit events. The notebook reconstructs these examples directly from the six base-six digits of 13814 and the [phase and block rules](../../notes/13814-synchronization.md#how-to-recognize-a-permanent-block). They are separate from the search records and establish only the displayed finite examples.
+
+After loading the package, the following calls also work in a separate notebook.
+
+~~~wl
+report = ReadM15[];
+If[FailureQ[report], report,
+  CountsBy[report["runs"], {#["method"], #["success"]} &]]
+M15Review[]
+M15Reference[]
+~~~
+
+`ReadM15[path]` and `M15Review[path]` accept a local `oel.m15.v3` report of up to 16 MiB. The reader checks the roster, paired observation digests, CPU limits, attempt totals, outcome flags, prices on winning slots, deletion masks, unique record IDs and links to earlier records in the same slot. It never evaluates proposal text. **Reload snapshot** replaces the panel with fresh results or a read error. The notebook cannot authenticate the file, verify proofs or run a population. Use the experiment driver for independent replay.
+
+To check the reader, notebook inputs, comparison buttons, record links and reference examples from this directory, run `WolframKernel -noinit -script test-m15.wls`. Add `--fixture-only` to test the interface before any report exists.
+
 ## Planned integration
 
 The notebook reads saved records. Each view can be delivered independently of the milestone's mathematical checks. A display problem never changes a verdict or prevents the command-line experiment from proceeding.
@@ -129,7 +158,7 @@ The notebook reads saved records. Each view can be delivered independently of th
 | Deliver with | Mathematica interaction | Independent check |
 |---|---|---|
 | Delayed reuse, on hold | Review anonymous helpers, export nominations and later inspect replay lineages. | Physically separate nomination inputs from later outcomes. |
-| [M15 · Run-length laws](../milestones/M15-run-laws.md) | Vary both run lengths, step through the changing word and inspect the archived premises of a second application. | Recompute integer ticks, test each guard separately and verify the snapshot links. |
+| [Earlier M15 · Run-length laws, on hold](../milestones/M15-run-laws.md) | Vary both run lengths, step through the changing word and inspect the archived premises of a second application. | Recompute integer ticks, test each guard separately and verify the snapshot links. |
 | Original language comparison, on hold | Compare the four combinations of language version and inheritance. | Use identical task keys and flag missing partners. |
 | M16 | Inspect the released family split and gain over baseline. | Display only published groups. Never query a sealed store. |
 | M17 | Follow one failed prediction into a new feature and a checked result. | Relate every score to the precise model and training split. |
@@ -137,7 +166,7 @@ The notebook reads saved records. Each view can be delivered independently of th
 
 ### M15 inspector design
 
-Load a versioned read-only summary with a small local set of linked proof records. Compare the [three producers](../milestones/M15-run-laws.md#the-busy-beaver-producer) by cost and checked coverage. For the Busy Beaver example, highlight ticks 1, 7 and 13 from 16,383 on a timeline. Keep the intervening visits visible. Plot the three pairs of outside lengths on the grid so the reader can see that they lie on a single diagonal.
+**Earlier run-length design, on hold.** Load a versioned read-only summary with a small local set of linked proof records. Compare the [three producers](../milestones/M15-run-laws.md#the-busy-beaver-producer) by cost and checked coverage. For the Busy Beaver example, highlight ticks 1, 7 and 13 from 16,383 on a timeline. Keep the intervening visits visible. Plot the three pairs of outside lengths on the grid so the reader can see that they lie on a single diagonal.
 
 Show the source of each proposal, sampled pairs, exact verdict, fraction of the displayed grid covered and the separate all-length coverage result. Let the reader choose a law and move each length independently, including outside its guard. Keep low bits on the left. Label tick zero and show temporary extra zeros during the passage.
 

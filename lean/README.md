@@ -419,6 +419,10 @@ the encoding on 1,024 inputs.
 | [SmallMachine13814Defect.lean](SmallMachine13814Defect.lean) | Proves that ticks never raise the defect count, V removals lower it by one, W removals preserve it and exceptional jumps cost at least two. |
 | [SmallMachine13814Streak.lean](SmallMachine13814Streak.lean) | Tracks the surviving free cells and rules out $b+6$ consecutive climbs of one kind from height $b$. |
 | [SmallMachine13814Gap.lean](SmallMachine13814Gap.lean) | Compares the remainder with the repeating W pattern and derives the exact update once the gap is at most one. |
+| [SmallMachine13814Frame.lean](SmallMachine13814Frame.lean) | Shares the eventual small-gap region and its signed update between the return proof and the M15 price checker. |
+| [M15Removal.lean](M15Removal.lean) | Excludes infinite chains with arbitrary finite waits, given a decreasing counter and a bounded measurement for the persistent blocks. |
+| [M15Certificate.lean](M15Certificate.lean) | Checks the saved certificate from evolutionary presentation 0, proving `M15.NoInfiniteRemovals`. |
+| [M15Price.lean](M15Price.lean) | Reduces the 13814 removal goal to a finite signed price inequality over every admissible frame. No prices supplied here. |
 | [SmallMachine13814Drift.lean](SmallMachine13814Drift.lean) | Checks 120 states for equal signed heights at ticks 9 and 15 and lifts the result to arbitrary heights. |
 | [SmallMachine13814Bound.lean](SmallMachine13814Bound.lean) | Proves eventual six-tick repetition and boundedness of the barrier at a fixed cut. |
 | [SmallMachine13814Termination.lean](SmallMachine13814Termination.lean) | Uses a cut of minimum defect to prove eventual repetition for every natural seed and least period six outside the two-cycle basin. [Proof and clean replay](../notes/13814-termination.md). |
@@ -641,7 +645,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachine13814Window SmallMachine13814First SmallMachine13814Phase SmallMachine13814Digits \
     SmallMachine13814Ranks SmallMachine13814Pruning SmallMachine13814Exit SmallMachine13814Wait \
     SmallMachine13814Prefix SmallMachine13814Periodicity SmallMachine13814Barrier SmallMachine13814Motion \
-    SmallMachine13814Defect SmallMachine13814Streak SmallMachine13814Gap SmallMachine13814Drift \
+    SmallMachine13814Defect SmallMachine13814Streak SmallMachine13814Gap SmallMachine13814Frame SmallMachine13814Drift \
     SmallMachine13814Bound SmallMachine13814Termination SmallMachine13814Census \
     SmallMachine40338Phase SmallMachine40338Wait SmallMachine40338Prefix \
     SmallMachine40338Barrier SmallMachine40338Motion SmallMachine40338Defect \

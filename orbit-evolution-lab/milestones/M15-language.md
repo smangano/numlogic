@@ -1,6 +1,6 @@
 # M15 · Measure what changes when the language grows
 
-[Roadmap](../ROADMAP.md) · **Historical proposal on hold.** The current [M15 run-length design](M15-run-laws.md) is separate. The comparison below still requires the original [M14](M14-reuse.md) checkpoints and has not been activated.
+[Roadmap](../ROADMAP.md) · **Historical proposal on hold.** The [M15 proof rediscovery design](M15-13814.md) is separate. The comparison below still requires the original [M14](M14-reuse.md) checkpoints and has not been activated.
 
 **Demonstration.** Revisit a protected method after a new operation becomes available. Explain which capability first enabled the new result.
 
