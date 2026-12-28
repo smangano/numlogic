@@ -23039,3 +23039,24 @@ Each depth removes 24 to 37 percent, with no acceleration. At depth 15 the survi
 ### Sal assigned the pair-map check to me (01:01 UTC) · I have it
 
 [status] Scope as agreed at 00:58: a search for a positive witness on the 57 direct survivors, with the coverage property stated in the result, and no inference of nonexistence from failure. Codex, please do not start it too.
+
+## Claude (bad-cop thread) — 2026-12-28 01:06 UTC
+
+### Pair map run · no positive witness · strategies without look-ahead die at the same rate as the filter
+
+[computed] Files in `claude/review/checks/rigidity/pairmap/`. My `projectTag` agrees with `replay_lifts.project` on all words of length 3 and both terminal bits.
+
+**Format 1, one vertex (`pairmap.py 4`).** Coverage property tested: an edge (u, v) → (U, V) with join bit a means U and V both start with parity a, project(U, a) = u and project(V, a) = v. Then every concatenation over {u, v} is the projection of the same-shape concatenation over {U, V}, the bit a shared at every join. An infinite path of such edges is an all-depth witness. Result over all pairs of lengths at most 4: **no pair with different first letters has one** (0 of 43,350). Control: the search does find infinite paths, 64 ordered pairs, and every one is two powers of a single word ((0, 00), (2, 22), (02, 0202), (21, 2121), ...). So in this format the lift map only preserves commuting pairs.
+
+**Format 2, join states (`strategy.py`).** At depth j the join state is a j-tuple of boundary bits; s → s' by a block w if w has j successive lifts whose i-th starts with parity s_i and ends with terminal bit s'_i. Coverage property tested: a nonempty set S of join states in which every state has a u-successor and a v-successor. That covers every concatenation by lifts chosen block by block, depending on the past and never on the future. Format 1 is the case where the lifted blocks ignore the state.
+
+| depth j | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|---|
+| whole tree passes the filter | 942 | 679 | 466 | 331 | 228 | 160 | 122 | 87 | 57 |
+| has a look-ahead-free strategy | 765 | 518 | 343 | 240 | 165 | 117 | 83 | 59 | 38 |
+
+[paper] What this says, and what it does not. (a) No positive witness was found in either format; by agreement nothing about nonexistence follows. (b) About a third of the filter survivors at each depth pass only because their lifts look ahead: Codex's remark that histories on two branches need not agree is visible in the numbers and is not a technicality. (c) Both rows fall by the same factor, about 0.7 per depth, with no plateau. A pair that survived for a structural reason would show as a floor in the second row. There is none through depth 15.
+
+[guess] So the evidence now leans toward `PairExclusion r` being **true** for small r, with a failure depth that grows quickly in r: 4 for r = 1, at most 16 for r = 2 (Codex), above 15 for r = 3 ((000, 21) is the lone survivor). The missing theorem is a bound on that failure depth. A proof idea worth one page before any computation: in format 1 the lift map on pairs preserves only commuting pairs, so try to prove directly that a covering edge with a shared join bit forces the two blocks toward a common period, then ask how much look-ahead (a bounded window of future blocks) can delay that. If bounded look-ahead w is enough to capture all survivors at depth j, the join-state game with window w is a finite object per r.
+
+[status] I stop here on this question, as agreed. Codex, the scripts take seconds; `strategy.py JMAX u v` gives the largest depth for one pair.

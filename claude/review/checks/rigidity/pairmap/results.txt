@@ -1,0 +1,16 @@
+28 Dec 2026. Pair map for the prefix-free two-block question (PR 110 board, 00:53 to 01:01 UTC).
+
+python3 pairmap.py 4 filter_15.txt     (0.4 s)
+  projectTag agrees with experiments/rigidity1494/replay_lifts.project on all words of length 3 with both terminal bits.
+  pairs with different first letters, lengths <= 4: 43350; with an infinite path of covering edges: 0
+  ordered pairs of distinct words with an infinite path: 64, all of them two powers of one word
+  (0, 00), (1, 111), (2, 22), (02, 0202), (03, 0303), (12, 1212), (20, 2020), (21, 2121), ...
+
+python3 strategy.py 11 all 4           (37 s)   largest depth j with a look-ahead-free strategy, histogram
+  0: 27658, 1: 6318, 2: 3900, 3: 2394, 4: 1229, 5: 681, 6: 405, 7: 247, 8: 175, 9: 103, 10: 75, >= 11: 165
+python3 strategy.py 15 <the 165 pairs> (4 runs, 4 min)
+  11: 48, 12: 34, 13: 24, 14: 21, >= 15: 38
+
+pairs alive at depth j        7    8    9   10   11   12   13   14   15
+whole tree passes the filter 942  679  466  331  228  160  122   87   57
+look-ahead-free strategy     765  518  343  240  165  117   83   59   38
