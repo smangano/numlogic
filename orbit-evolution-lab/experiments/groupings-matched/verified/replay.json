@@ -1,0 +1,362 @@
+{
+  "budget_seconds": 1800,
+  "certificates": [
+    {
+      "checked": true,
+      "keys": [
+        "coin-17-first",
+        "coin-17-smallest_at"
+      ],
+      "module": "Proof000",
+      "rows": 125,
+      "sha256": "02c14dcc6ab306a7031158ebc62207162cfd6a92dc83da0547c498a0920e0d16",
+      "words": [
+        [
+          1,
+          -2,
+          -2,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "checked": true,
+      "keys": [
+        "direct"
+      ],
+      "module": "Proof001",
+      "rows": 288,
+      "sha256": "a1904282e87699c551452412aa96322bbfb2f1ac0abb39f64122a0f4b28062e6",
+      "words": [
+        [
+          1,
+          -2,
+          -2,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "checked": true,
+      "keys": [
+        "score-19-first",
+        "score-19-smallest_at"
+      ],
+      "module": "Proof002",
+      "rows": 242,
+      "sha256": "7824892c19c8b4862309089fe1f769aeba2b329a60350d30f1080db3c2a740db",
+      "words": [
+        [
+          1,
+          -2,
+          -2,
+          1,
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "code": 1494,
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--print-prefix"
+      ],
+      "cpu_limit": 1798,
+      "cpu_seconds": 0.06468800000000002,
+      "elapsed_seconds": 0.0696444995701313,
+      "output": "/Users/salmangano/.elan/toolchains/leanprover--lean4---v4.29.0\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "cpu_limit": 1798,
+      "cpu_seconds": 0.05789300000000003,
+      "elapsed_seconds": 0.06255691684782505,
+      "output": "Lean (version 4.29.0, arm64-apple-darwin24.6.0, commit 98dc76e3c0a9b856c9b98726b713fb04fab16740, Release)\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "SmallMachineSlow.olean",
+        "SmallMachineSlow.lean"
+      ],
+      "cpu_limit": 1798,
+      "cpu_seconds": 0.9734559999999999,
+      "elapsed_seconds": 1.0127168335020542,
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "SmallMachineSlow"
+      ],
+      "cpu_limit": 1797,
+      "cpu_seconds": 0.726728,
+      "elapsed_seconds": 0.7786192502826452,
+      "output": "replaying SmallMachineSlow\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "SmallMachineRegular.olean",
+        "SmallMachineRegular.lean"
+      ],
+      "cpu_limit": 1797,
+      "cpu_seconds": 1.019704,
+      "elapsed_seconds": 1.1115004997700453,
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "SmallMachineRegular"
+      ],
+      "cpu_limit": 1796,
+      "cpu_seconds": 0.7779500000000001,
+      "elapsed_seconds": 0.8326992504298687,
+      "output": "replaying SmallMachineRegular\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "OELCoverage.olean",
+        "OELCoverage.lean"
+      ],
+      "cpu_limit": 1795,
+      "cpu_seconds": 0.7105730000000001,
+      "elapsed_seconds": 0.7537918323650956,
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "OELCoverage"
+      ],
+      "cpu_limit": 1794,
+      "cpu_seconds": 0.6306210000000005,
+      "elapsed_seconds": 0.6763127082958817,
+      "output": "replaying OELCoverage\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "OELCoverageIndex.olean",
+        "OELCoverageIndex.lean"
+      ],
+      "cpu_limit": 1794,
+      "cpu_seconds": 0.4431989999999999,
+      "elapsed_seconds": 0.4678329164162278,
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "OELCoverageIndex"
+      ],
+      "cpu_limit": 1793,
+      "cpu_seconds": 0.5367829999999998,
+      "elapsed_seconds": 0.599004709161818,
+      "output": "replaying OELCoverageIndex\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "OELGrouping.olean",
+        "OELGrouping.lean"
+      ],
+      "cpu_limit": 1793,
+      "cpu_seconds": 0.6507540000000009,
+      "elapsed_seconds": 0.7232472077012062,
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "OELGrouping"
+      ],
+      "cpu_limit": 1792,
+      "cpu_seconds": 0.5918819999999991,
+      "elapsed_seconds": 0.6421923749148846,
+      "output": "replaying OELGrouping\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "OELGroupingMoves.olean",
+        "OELGroupingMoves.lean"
+      ],
+      "cpu_limit": 1791,
+      "cpu_seconds": 0.5655229999999989,
+      "elapsed_seconds": 0.6117730000987649,
+      "output": "",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "OELGroupingMoves"
+      ],
+      "cpu_limit": 1791,
+      "cpu_seconds": 0.6202260000000006,
+      "elapsed_seconds": 0.6770897498354316,
+      "output": "replaying OELGroupingMoves\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "Proof000.olean",
+        "Proof000.lean"
+      ],
+      "cpu_limit": 1790,
+      "cpu_seconds": 1.4917669999999994,
+      "elapsed_seconds": 1.6081901658326387,
+      "output": "'Test1494.excludes0' depends on axioms: [propext, Quot.sound]\n'Test1494.bound' depends on axioms: [propext, Quot.sound]\n'Test1494.realized' depends on axioms: [propext, Quot.sound]\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "Proof000"
+      ],
+      "cpu_limit": 1789,
+      "cpu_seconds": 1.2322419999999994,
+      "elapsed_seconds": 1.291500166989863,
+      "output": "replaying Proof000\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "Proof001.olean",
+        "Proof001.lean"
+      ],
+      "cpu_limit": 1787,
+      "cpu_seconds": 3.8855179999999994,
+      "elapsed_seconds": 4.073866583406925,
+      "output": "'Test1494.excludes0' depends on axioms: [propext, Quot.sound]\n'Test1494.bound' depends on axioms: [propext, Quot.sound]\n'Test1494.realized' depends on axioms: [propext, Quot.sound]\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "Proof001"
+      ],
+      "cpu_limit": 1784,
+      "cpu_seconds": 3.3793659999999974,
+      "elapsed_seconds": 3.581656666472554,
+      "output": "replaying Proof001\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-s65536",
+        "-T10000000",
+        "-DwarningAsError=true",
+        "-o",
+        "Proof002.olean",
+        "Proof002.lean"
+      ],
+      "cpu_limit": 1780,
+      "cpu_seconds": 2.8376620000000017,
+      "elapsed_seconds": 2.9937144173309207,
+      "output": "'Test1494.excludes0' depends on axioms: [propext, Quot.sound]\n'Test1494.bound' depends on axioms: [propext, Quot.sound]\n'Test1494.realized' depends on axioms: [propext, Quot.sound]\n",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "Proof002"
+      ],
+      "cpu_limit": 1777,
+      "cpu_seconds": 2.3206679999999977,
+      "elapsed_seconds": 2.4459512094035745,
+      "output": "replaying Proof002\n",
+      "returncode": 0
+    }
+  ],
+  "complete": true,
+  "cpu_seconds": 23.529598999999997,
+  "elapsed_seconds": 25.03141445759684,
+  "sources": {
+    "OELCoverage": "9c4ad4313c463071583c73ae3ee877088e11737b36343c3799d486e3683274ed",
+    "OELCoverageIndex": "da0b56c33bcc83685625eed2e60cbe6ffd0cf751abae8de1157be00bc21aa124",
+    "OELGrouping": "410926db6e168ed1d18359469e488e9b1cc8e5213eaa371f9c79f316ec298d37",
+    "OELGroupingMoves": "8a6aa22d04da4610962a3d27fedbcae2d259a5f2bf8049e8c769b2869165fb2d",
+    "SmallMachineRegular": "c7008e0cd1d23bf30475bae4bb0723709fa758ec60d6810c60bcaa36f95ce79f",
+    "SmallMachineSlow": "5b2721f75b0bb26885f0f51f35247560e50f542e247e81342a717c77e80fc800"
+  },
+  "toolchain": "Lean (version 4.29.0, arm64-apple-darwin24.6.0, commit 98dc76e3c0a9b856c9b98726b713fb04fab16740, Release)"
+}

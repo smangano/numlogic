@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-S",
+    "direct.py"
+  ],
+  "cpu": 0.1406,
+  "elapsed": 0.14663354214280844,
+  "python": "3.15.2",
+  "sha256": "5c0628beb59b043b029c162ddd8e419927a1ef31c3a4cf90790d0e74a5fda9d3"
+}

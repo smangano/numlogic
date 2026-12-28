@@ -1,0 +1,4039 @@
+{
+  "attempts": 170,
+  "beam_hits": [
+    82
+  ],
+  "best": {
+    "at": 5,
+    "lineage": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "reader": {
+      "label": [
+        0,
+        null,
+        1,
+        null,
+        2,
+        null,
+        3,
+        null,
+        4,
+        null,
+        3,
+        null,
+        4,
+        null,
+        5,
+        null,
+        3,
+        1,
+        4,
+        null,
+        3,
+        null,
+        null,
+        1,
+        null,
+        1,
+        null,
+        null,
+        3,
+        null,
+        6,
+        null,
+        null,
+        null,
+        2,
+        null,
+        null,
+        3,
+        null,
+        1,
+        null,
+        null,
+        null,
+        2,
+        null,
+        null,
+        3,
+        3,
+        null,
+        4,
+        null,
+        null,
+        3,
+        1,
+        null,
+        2,
+        null,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "moves": [
+        0,
+        1,
+        1,
+        -2,
+        1,
+        -2,
+        -2
+      ],
+      "root": 0,
+      "step": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          11,
+          17
+        ],
+        [
+          11,
+          18
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          21,
+          16
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          11,
+          18
+        ],
+        [
+          26,
+          16
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          31,
+          23
+        ],
+        [
+          32,
+          23
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          35,
+          16
+        ],
+        [
+          31,
+          23
+        ],
+        [
+          36,
+          30
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          29,
+          37
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          40,
+          23
+        ],
+        [
+          41,
+          8
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          11,
+          17
+        ],
+        [
+          44,
+          43
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          33,
+          28
+        ],
+        [
+          11,
+          47
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          50,
+          43
+        ],
+        [
+          51,
+          52
+        ],
+        [
+          41,
+          53
+        ],
+        [
+          54,
+          49
+        ],
+        [
+          11,
+          55
+        ],
+        [
+          56,
+          47
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          15,
+          52
+        ],
+        [
+          11,
+          57
+        ],
+        [
+          41,
+          53
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          58,
+          14
+        ],
+        [
+          7,
+          34
+        ],
+        [
+          59,
+          20
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          56,
+          10
+        ],
+        [
+          60,
+          16
+        ],
+        [
+          61,
+          52
+        ],
+        [
+          62,
+          52
+        ],
+        [
+          63,
+          43
+        ],
+        [
+          64,
+          53
+        ],
+        [
+          54,
+          46
+        ],
+        [
+          65,
+          39
+        ],
+        [
+          41,
+          8
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          11,
+          57
+        ]
+      ]
+    }
+  },
+  "coarsened": [
+    [
+      5,
+      5
+    ],
+    [
+      82,
+      82
+    ]
+  ],
+  "code": 1494,
+  "log": [
+    {
+      "at": 1,
+      "cuts": 23,
+      "edges": 6,
+      "groups": 3,
+      "kind": "move",
+      "operands": [],
+      "parent": null,
+      "paths": 2,
+      "peak": 16,
+      "sha256": "e396abd16da89cd438ae8fce2632ba139b79d1ea06ed6a779f3c4578985680a9",
+      "states": 5,
+      "status": "admitted"
+    },
+    {
+      "at": 2,
+      "cuts": 45,
+      "edges": 8,
+      "groups": 4,
+      "kind": "reference",
+      "operands": [
+        4
+      ],
+      "parent": 1,
+      "paths": 3,
+      "peak": 29,
+      "sha256": "0a3f6aec1768f9176cfdd11d48ed575411cf361f7ab5160b1dcb70df963190ea",
+      "states": 10,
+      "status": "admitted"
+    },
+    {
+      "at": 3,
+      "cuts": 79,
+      "edges": 9,
+      "groups": 5,
+      "kind": "reference",
+      "operands": [
+        3
+      ],
+      "parent": 2,
+      "paths": 1,
+      "peak": 50,
+      "sha256": "d39c4558fa103099f10bc2087bce7c7e583aca9a992ea47483577bc4da15d307",
+      "states": 19,
+      "status": "admitted"
+    },
+    {
+      "at": 4,
+      "cuts": 160,
+      "edges": 11,
+      "groups": 6,
+      "kind": "reference",
+      "operands": [
+        2
+      ],
+      "parent": 3,
+      "paths": 2,
+      "peak": 102,
+      "sha256": "307bf5a4b1ffcb8c1f180a79963a03377c509f77d50224703e48ae90b17cd89b",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 5,
+      "cuts": 288,
+      "edges": 12,
+      "groups": 7,
+      "kind": "reference",
+      "operands": [
+        1
+      ],
+      "parent": 4,
+      "paths": 0,
+      "peak": 189,
+      "sha256": "9aa1016b0b893898075886e8c0938a2e665e9b1d74d94f517b118fa0422a0ae3",
+      "states": 66,
+      "status": "admitted"
+    },
+    {
+      "at": 6,
+      "cuts": 45,
+      "edges": 8,
+      "exact": 2,
+      "groups": 4,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          1
+        ]
+      ],
+      "parent": 1,
+      "paths": 3,
+      "peak": 66,
+      "sha256": "0a3f6aec1768f9176cfdd11d48ed575411cf361f7ab5160b1dcb70df963190ea",
+      "states": 10,
+      "status": "admitted"
+    },
+    {
+      "at": 7,
+      "cuts": 45,
+      "edges": 8,
+      "groups": 4,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          2
+        ]
+      ],
+      "parent": 1,
+      "paths": 3,
+      "peak": 29,
+      "sha256": "0a3f6aec1768f9176cfdd11d48ed575411cf361f7ab5160b1dcb70df963190ea",
+      "states": 10,
+      "status": "duplicate"
+    },
+    {
+      "at": 8,
+      "cuts": 45,
+      "edges": 8,
+      "exact": 1,
+      "groups": 4,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1
+        ]
+      ],
+      "parent": 1,
+      "paths": 3,
+      "peak": 66,
+      "sha256": "33af740481cee100b3e4f7177dbd9fb6dca47422898f55719028755d10e79697",
+      "states": 10,
+      "status": "admitted"
+    },
+    {
+      "at": 9,
+      "cuts": 57,
+      "edges": 8,
+      "exact": 1,
+      "groups": 4,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          2
+        ]
+      ],
+      "parent": 1,
+      "paths": 3,
+      "peak": 66,
+      "sha256": "776e3c55f8e5b0b603299b0843b6425ec2d8a610b9b3903a1be8a024f18a3211",
+      "states": 12,
+      "status": "admitted"
+    },
+    {
+      "at": 10,
+      "cuts": 79,
+      "edges": 9,
+      "exact": 3,
+      "groups": 5,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1
+        ]
+      ],
+      "parent": 6,
+      "paths": 1,
+      "peak": 66,
+      "sha256": "d39c4558fa103099f10bc2087bce7c7e583aca9a992ea47483577bc4da15d307",
+      "states": 19,
+      "status": "admitted"
+    },
+    {
+      "at": 11,
+      "cuts": 79,
+      "edges": 9,
+      "groups": 5,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          2
+        ]
+      ],
+      "parent": 6,
+      "paths": 1,
+      "peak": 50,
+      "sha256": "d39c4558fa103099f10bc2087bce7c7e583aca9a992ea47483577bc4da15d307",
+      "states": 19,
+      "status": "duplicate"
+    },
+    {
+      "at": 12,
+      "cuts": 79,
+      "edges": 10,
+      "exact": 2,
+      "groups": 5,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          2
+        ]
+      ],
+      "parent": 6,
+      "paths": 4,
+      "peak": 66,
+      "sha256": "671662a2d7e42a3c6da019b001f88eb6095b07d6fef8e3d1fee588815e51cb51",
+      "states": 19,
+      "status": "admitted"
+    },
+    {
+      "at": 13,
+      "cuts": 57,
+      "edges": 10,
+      "exact": 2,
+      "groups": 5,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          3
+        ]
+      ],
+      "parent": 6,
+      "paths": 4,
+      "peak": 66,
+      "sha256": "87034d45fe211cd4c608305e4656e5ac7138e966f13e1a9160b0f0b9438371f3",
+      "states": 12,
+      "status": "admitted"
+    },
+    {
+      "at": 14,
+      "cuts": 45,
+      "edges": 10,
+      "exact": 2,
+      "groups": 5,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          1
+        ]
+      ],
+      "parent": 8,
+      "paths": 4,
+      "peak": 66,
+      "sha256": "b275ee4645eae2c36559c05c23093423cf8353170250c290e54c2d33863e02aa",
+      "states": 10,
+      "status": "admitted"
+    },
+    {
+      "at": 15,
+      "cuts": 79,
+      "edges": 10,
+      "exact": 1,
+      "groups": 5,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          2
+        ]
+      ],
+      "parent": 8,
+      "paths": 4,
+      "peak": 66,
+      "sha256": "20c00c8875b769e3f7dbcb33dce739f72bfd4fa6bae1b64d244f7764d42e2153",
+      "states": 19,
+      "status": "admitted"
+    },
+    {
+      "at": 16,
+      "cuts": 79,
+      "edges": 10,
+      "exact": 1,
+      "groups": 5,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          3
+        ]
+      ],
+      "parent": 8,
+      "paths": 4,
+      "peak": 66,
+      "sha256": "217a7303087c962974dd81af52a3c8b8066fa93e489e58db3de0c97908a3cfd5",
+      "states": 19,
+      "status": "admitted"
+    },
+    {
+      "at": 17,
+      "cuts": 93,
+      "edges": 10,
+      "exact": 1,
+      "groups": 5,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          3
+        ]
+      ],
+      "parent": 8,
+      "paths": 4,
+      "peak": 68,
+      "sha256": "4399ce4bb77fce356f133878babe580d47b56822f5f37ece52054662917e39e9",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 18,
+      "cuts": 57,
+      "edges": 10,
+      "groups": 5,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          1
+        ]
+      ],
+      "parent": 9,
+      "paths": 4,
+      "peak": 37,
+      "sha256": "87034d45fe211cd4c608305e4656e5ac7138e966f13e1a9160b0f0b9438371f3",
+      "states": 12,
+      "status": "duplicate"
+    },
+    {
+      "at": 19,
+      "cuts": 90,
+      "edges": 10,
+      "exact": 1,
+      "groups": 5,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          2
+        ]
+      ],
+      "parent": 9,
+      "paths": 4,
+      "peak": 66,
+      "sha256": "c3c658de2b881478ecf134e876ca75059e425c6b741d35b8fffd6d310f5e13e9",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 20,
+      "cuts": 90,
+      "edges": 10,
+      "exact": 1,
+      "groups": 5,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          3
+        ]
+      ],
+      "parent": 9,
+      "paths": 4,
+      "peak": 66,
+      "sha256": "efbbb2e34e00245470abb36f5d61329cb661165f1185826edf9a1aa41304f0cb",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 21,
+      "cuts": 57,
+      "edges": 10,
+      "exact": 1,
+      "groups": 5,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1
+        ]
+      ],
+      "parent": 9,
+      "paths": 4,
+      "peak": 66,
+      "sha256": "bf2eab882ed4bcaaad063b02d1ed2d2ef7ed4e6c7b28e13baee0b6f31c5a3917",
+      "states": 12,
+      "status": "admitted"
+    },
+    {
+      "at": 22,
+      "cuts": 106,
+      "edges": 10,
+      "exact": 1,
+      "groups": 5,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          2
+        ]
+      ],
+      "parent": 9,
+      "paths": 4,
+      "peak": 70,
+      "sha256": "45cff1317665fb2d69a121d79f9149644794cc0292987cf80ecf88a3c4b58522",
+      "states": 25,
+      "status": "admitted"
+    },
+    {
+      "at": 23,
+      "cuts": 160,
+      "edges": 11,
+      "exact": 4,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          2
+        ]
+      ],
+      "parent": 10,
+      "paths": 2,
+      "peak": 102,
+      "sha256": "307bf5a4b1ffcb8c1f180a79963a03377c509f77d50224703e48ae90b17cd89b",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 24,
+      "cuts": 90,
+      "edges": 11,
+      "exact": 3,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          3
+        ]
+      ],
+      "parent": 10,
+      "paths": 2,
+      "peak": 66,
+      "sha256": "d3b03477214d1cc1a51a503f834e611970747f63784dae667d51c8531049999c",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 25,
+      "cuts": 79,
+      "edges": 12,
+      "exact": 2,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          3
+        ]
+      ],
+      "parent": 14,
+      "paths": 5,
+      "peak": 66,
+      "sha256": "6bcfb3c16e97d5a1ca4ff7fb9f0774b8206656b622a4b954b6cb39ebf6ee66d2",
+      "states": 19,
+      "status": "admitted"
+    },
+    {
+      "at": 26,
+      "cuts": 79,
+      "edges": 12,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          4
+        ]
+      ],
+      "parent": 14,
+      "paths": 5,
+      "peak": 50,
+      "sha256": "6bcfb3c16e97d5a1ca4ff7fb9f0774b8206656b622a4b954b6cb39ebf6ee66d2",
+      "states": 19,
+      "status": "duplicate"
+    },
+    {
+      "at": 27,
+      "cuts": 79,
+      "edges": 11,
+      "exact": 3,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1
+        ]
+      ],
+      "parent": 14,
+      "paths": 2,
+      "peak": 66,
+      "sha256": "d99500f6aa75644724c605cfe0c91b0374ce56753e15e9ba39dee64b36ff32a8",
+      "states": 19,
+      "status": "admitted"
+    },
+    {
+      "at": 28,
+      "cuts": 79,
+      "edges": 11,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          2
+        ]
+      ],
+      "parent": 14,
+      "paths": 2,
+      "peak": 50,
+      "sha256": "d99500f6aa75644724c605cfe0c91b0374ce56753e15e9ba39dee64b36ff32a8",
+      "states": 19,
+      "status": "duplicate"
+    },
+    {
+      "at": 29,
+      "cuts": 93,
+      "edges": 12,
+      "exact": 2,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          4
+        ]
+      ],
+      "parent": 14,
+      "paths": 5,
+      "peak": 68,
+      "sha256": "ca5503071f0eed753311686fefc625ce73b2d7f41daa325378c4fd830c8c07eb",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 30,
+      "cuts": 79,
+      "edges": 11,
+      "exact": 2,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        4,
+        [
+          2
+        ]
+      ],
+      "parent": 14,
+      "paths": 4,
+      "peak": 66,
+      "sha256": "ecec40c892255a7154d65bbacd952e05344f279b12d7db40e98defb30f6e145b",
+      "states": 19,
+      "status": "admitted"
+    },
+    {
+      "at": 31,
+      "cuts": 90,
+      "edges": 12,
+      "exact": 2,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          3
+        ]
+      ],
+      "parent": 13,
+      "paths": 5,
+      "peak": 66,
+      "sha256": "3dbc0be9da2c11d73c23ceddc50ee56644173dd05c4dd12a8000cfe6a3990aac",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 32,
+      "cuts": 90,
+      "edges": 12,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          4
+        ]
+      ],
+      "parent": 13,
+      "paths": 5,
+      "peak": 58,
+      "sha256": "3dbc0be9da2c11d73c23ceddc50ee56644173dd05c4dd12a8000cfe6a3990aac",
+      "states": 21,
+      "status": "duplicate"
+    },
+    {
+      "at": 33,
+      "cuts": 90,
+      "edges": 11,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1
+        ]
+      ],
+      "parent": 13,
+      "paths": 2,
+      "peak": 58,
+      "sha256": "d3b03477214d1cc1a51a503f834e611970747f63784dae667d51c8531049999c",
+      "states": 21,
+      "status": "duplicate"
+    },
+    {
+      "at": 34,
+      "cuts": 90,
+      "edges": 11,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          2
+        ]
+      ],
+      "parent": 13,
+      "paths": 2,
+      "peak": 58,
+      "sha256": "d3b03477214d1cc1a51a503f834e611970747f63784dae667d51c8531049999c",
+      "states": 21,
+      "status": "duplicate"
+    },
+    {
+      "at": 35,
+      "cuts": 90,
+      "edges": 12,
+      "exact": 2,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          2
+        ]
+      ],
+      "parent": 13,
+      "paths": 5,
+      "peak": 66,
+      "sha256": "9b9ba520642354d6955f662da7f7f2059fa357d35a6b9b539f15e6b15b894ead",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 36,
+      "cuts": 106,
+      "edges": 12,
+      "exact": 2,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        4,
+        [
+          3
+        ]
+      ],
+      "parent": 13,
+      "paths": 5,
+      "peak": 70,
+      "sha256": "337af3f72092503f1e6147deca56a0ead2e9eebb3ec17be78e7988e0994b8535",
+      "states": 25,
+      "status": "admitted"
+    },
+    {
+      "at": 37,
+      "cuts": 79,
+      "edges": 12,
+      "exact": 2,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          3
+        ]
+      ],
+      "parent": 12,
+      "paths": 5,
+      "peak": 66,
+      "sha256": "4a616c0d2845ddd406656050077e0c86bc3174bdf3dcd231f080eb43f7a3585a",
+      "states": 19,
+      "status": "admitted"
+    },
+    {
+      "at": 38,
+      "cuts": 79,
+      "edges": 12,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          4
+        ]
+      ],
+      "parent": 12,
+      "paths": 5,
+      "peak": 50,
+      "sha256": "4a616c0d2845ddd406656050077e0c86bc3174bdf3dcd231f080eb43f7a3585a",
+      "states": 19,
+      "status": "duplicate"
+    },
+    {
+      "at": 39,
+      "cuts": 79,
+      "edges": 11,
+      "exact": 3,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1
+        ]
+      ],
+      "parent": 12,
+      "paths": 2,
+      "peak": 66,
+      "sha256": "463c050097a629a16d430de2eea21d623b4be030f0c769b668de9533f7ded6ee",
+      "states": 19,
+      "status": "admitted"
+    },
+    {
+      "at": 40,
+      "cuts": 79,
+      "edges": 11,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          2
+        ]
+      ],
+      "parent": 12,
+      "paths": 2,
+      "peak": 50,
+      "sha256": "463c050097a629a16d430de2eea21d623b4be030f0c769b668de9533f7ded6ee",
+      "states": 19,
+      "status": "duplicate"
+    },
+    {
+      "at": 41,
+      "cuts": 160,
+      "edges": 12,
+      "exact": 2,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          4
+        ]
+      ],
+      "parent": 12,
+      "paths": 5,
+      "peak": 102,
+      "sha256": "94a11da5c86c3037b581fa8932d5b843525f31221f8e338eb609d9190c5efeb3",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 42,
+      "cuts": 57,
+      "edges": 12,
+      "exact": 2,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          1
+        ]
+      ],
+      "parent": 21,
+      "paths": 5,
+      "peak": 66,
+      "sha256": "e77cadd6be27d5a9994f85fea8a54825884ff64860994a9ba321e537d1331bec",
+      "states": 12,
+      "status": "admitted"
+    },
+    {
+      "at": 43,
+      "cuts": 57,
+      "edges": 11,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          2
+        ]
+      ],
+      "parent": 21,
+      "paths": 3,
+      "peak": 66,
+      "sha256": "4f25be44c577411d1c96bc75353a10f155133c365ceb5d6b171dbc640a63a43e",
+      "states": 12,
+      "status": "admitted"
+    },
+    {
+      "at": 44,
+      "cuts": 90,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          3
+        ]
+      ],
+      "parent": 21,
+      "paths": 5,
+      "peak": 66,
+      "sha256": "92fb031ceb5d0f4c6e04911644bace9b2e598ed8b33ba8c4e2825207f94b7e55",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 45,
+      "cuts": 90,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          4
+        ]
+      ],
+      "parent": 21,
+      "paths": 5,
+      "peak": 66,
+      "sha256": "1c7b6a4742689fd0c51b7d9ae37171ae93b53bc98e7a3106764c74796029092a",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 46,
+      "cuts": 98,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        4,
+        [
+          3
+        ]
+      ],
+      "parent": 21,
+      "paths": 5,
+      "peak": 68,
+      "sha256": "633c56a93ff963c82207f6c0cfae356cf7f341174ad4a40d9fe400f05537c453",
+      "states": 22,
+      "status": "admitted"
+    },
+    {
+      "at": 47,
+      "cuts": 160,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          1
+        ]
+      ],
+      "parent": 16,
+      "paths": 5,
+      "peak": 102,
+      "sha256": "c45b9fbe7438eafb495638720c50f59336d53af2fc19d73c26183050511f81ad",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 48,
+      "cuts": 79,
+      "edges": 12,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          1,
+          4
+        ]
+      ],
+      "parent": 16,
+      "paths": 5,
+      "peak": 50,
+      "sha256": "6bcfb3c16e97d5a1ca4ff7fb9f0774b8206656b622a4b954b6cb39ebf6ee66d2",
+      "states": 19,
+      "status": "duplicate"
+    },
+    {
+      "at": 49,
+      "cuts": 79,
+      "edges": 12,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          2
+        ]
+      ],
+      "parent": 16,
+      "paths": 5,
+      "peak": 50,
+      "sha256": "6bcfb3c16e97d5a1ca4ff7fb9f0774b8206656b622a4b954b6cb39ebf6ee66d2",
+      "states": 19,
+      "status": "duplicate"
+    },
+    {
+      "at": 50,
+      "cuts": 160,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          4
+        ]
+      ],
+      "parent": 16,
+      "paths": 5,
+      "peak": 102,
+      "sha256": "ca6968f33a0f9cc8e0e4519cd3eb0af030ec5a96177e8209a244540104512961",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 51,
+      "cuts": 93,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          3
+        ]
+      ],
+      "parent": 16,
+      "paths": 5,
+      "peak": 68,
+      "sha256": "98d254ace9b315efd36bd9a3bb76031bee27566823d418c6d5b934ce751e6e1e",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 52,
+      "cuts": 160,
+      "edges": 11,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          1
+        ]
+      ],
+      "parent": 16,
+      "paths": 4,
+      "peak": 102,
+      "sha256": "15f0a68c9bbab739a211eab991d60256a438a7ed53b3841d4d39ccc65212395c",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 53,
+      "cuts": 160,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1
+        ]
+      ],
+      "parent": 15,
+      "paths": 5,
+      "peak": 102,
+      "sha256": "de6f4df9f54e5b8d899db60c716b1d58753725e77d99297ab66b500557fa1000",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 54,
+      "cuts": 79,
+      "edges": 12,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1,
+          2
+        ]
+      ],
+      "parent": 15,
+      "paths": 5,
+      "peak": 50,
+      "sha256": "6bcfb3c16e97d5a1ca4ff7fb9f0774b8206656b622a4b954b6cb39ebf6ee66d2",
+      "states": 19,
+      "status": "duplicate"
+    },
+    {
+      "at": 55,
+      "cuts": 160,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          2
+        ]
+      ],
+      "parent": 15,
+      "paths": 5,
+      "peak": 102,
+      "sha256": "7c14117ad2793097265fd6978774685b784ec1f0ade6bedad33a5a1098069853",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 56,
+      "cuts": 79,
+      "edges": 12,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          4
+        ]
+      ],
+      "parent": 15,
+      "paths": 5,
+      "peak": 50,
+      "sha256": "6bcfb3c16e97d5a1ca4ff7fb9f0774b8206656b622a4b954b6cb39ebf6ee66d2",
+      "states": 19,
+      "status": "duplicate"
+    },
+    {
+      "at": 57,
+      "cuts": 93,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          4
+        ]
+      ],
+      "parent": 15,
+      "paths": 5,
+      "peak": 68,
+      "sha256": "14555ed0ab7cedfce280aed75d9c51072b8891ca4326e2742caf37083590bdc8",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 58,
+      "cuts": 160,
+      "edges": 11,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        4,
+        [
+          2
+        ]
+      ],
+      "parent": 15,
+      "paths": 4,
+      "peak": 102,
+      "sha256": "6534b923639e9655fbefc03ec961281226d9d036f254a94ff7f0f6fbaf3180ad",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 59,
+      "cuts": 93,
+      "edges": 12,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          1
+        ]
+      ],
+      "parent": 17,
+      "paths": 5,
+      "peak": 59,
+      "sha256": "ca5503071f0eed753311686fefc625ce73b2d7f41daa325378c4fd830c8c07eb",
+      "states": 21,
+      "status": "duplicate"
+    },
+    {
+      "at": 60,
+      "cuts": 169,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          2
+        ]
+      ],
+      "parent": 17,
+      "paths": 5,
+      "peak": 107,
+      "sha256": "51ce4eb7e1dc12b612431225227e5959882bbd407a10ca83756d0f8aa8552ec4",
+      "states": 37,
+      "status": "admitted"
+    },
+    {
+      "at": 61,
+      "cuts": 93,
+      "edges": 12,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          3
+        ]
+      ],
+      "parent": 17,
+      "paths": 5,
+      "peak": 59,
+      "sha256": "98d254ace9b315efd36bd9a3bb76031bee27566823d418c6d5b934ce751e6e1e",
+      "states": 21,
+      "status": "duplicate"
+    },
+    {
+      "at": 62,
+      "cuts": 169,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          4
+        ]
+      ],
+      "parent": 17,
+      "paths": 5,
+      "peak": 107,
+      "sha256": "646dd32e393940c6415380b3e6e30d157bbd8a58338d7845ae4f2f07a766c730",
+      "states": 37,
+      "status": "admitted"
+    },
+    {
+      "at": 63,
+      "cuts": 160,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          1
+        ]
+      ],
+      "parent": 20,
+      "paths": 5,
+      "peak": 102,
+      "sha256": "bad97f2abbfae8021a6cf10e6a0790ea92986a78955e7ca0ed462a691f84ffa6",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 64,
+      "cuts": 90,
+      "edges": 12,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          1,
+          4
+        ]
+      ],
+      "parent": 20,
+      "paths": 5,
+      "peak": 58,
+      "sha256": "3dbc0be9da2c11d73c23ceddc50ee56644173dd05c4dd12a8000cfe6a3990aac",
+      "states": 21,
+      "status": "duplicate"
+    },
+    {
+      "at": 65,
+      "cuts": 90,
+      "edges": 12,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          2
+        ]
+      ],
+      "parent": 20,
+      "paths": 5,
+      "peak": 58,
+      "sha256": "3dbc0be9da2c11d73c23ceddc50ee56644173dd05c4dd12a8000cfe6a3990aac",
+      "states": 21,
+      "status": "duplicate"
+    },
+    {
+      "at": 66,
+      "cuts": 160,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          4
+        ]
+      ],
+      "parent": 20,
+      "paths": 5,
+      "peak": 102,
+      "sha256": "96552d3e0283c61b430198c17d11a8c9cb4ac8ddcfb0a62b19ced10e0b78f66a",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 67,
+      "cuts": 175,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1
+        ]
+      ],
+      "parent": 20,
+      "paths": 5,
+      "peak": 113,
+      "sha256": "9bc5b9dd43d0e016b9250cf503164b354fce4ed1f5afb33126fcc636d62dbd7c",
+      "states": 39,
+      "status": "admitted"
+    },
+    {
+      "at": 68,
+      "cuts": 106,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          2
+        ]
+      ],
+      "parent": 20,
+      "paths": 5,
+      "peak": 70,
+      "sha256": "e85bb2c182827894fae2f5aa80c3e3f706fd9ec94b3388f69fc9067857e2cbde",
+      "states": 25,
+      "status": "admitted"
+    },
+    {
+      "at": 69,
+      "cuts": 160,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1
+        ]
+      ],
+      "parent": 19,
+      "paths": 5,
+      "peak": 102,
+      "sha256": "cd95fa5667589a43759e97eeeebfd0c4c7b669eafe78fae04d610b4a606a472d",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 70,
+      "cuts": 90,
+      "edges": 12,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1,
+          2
+        ]
+      ],
+      "parent": 19,
+      "paths": 5,
+      "peak": 58,
+      "sha256": "3dbc0be9da2c11d73c23ceddc50ee56644173dd05c4dd12a8000cfe6a3990aac",
+      "states": 21,
+      "status": "duplicate"
+    },
+    {
+      "at": 71,
+      "cuts": 160,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          2
+        ]
+      ],
+      "parent": 19,
+      "paths": 5,
+      "peak": 102,
+      "sha256": "a823a0269136f6fed05647c2c5c1aac4da33c5c6d3139c9c0b2016f98ab41541",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 72,
+      "cuts": 90,
+      "edges": 12,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          4
+        ]
+      ],
+      "parent": 19,
+      "paths": 5,
+      "peak": 58,
+      "sha256": "3dbc0be9da2c11d73c23ceddc50ee56644173dd05c4dd12a8000cfe6a3990aac",
+      "states": 21,
+      "status": "duplicate"
+    },
+    {
+      "at": 73,
+      "cuts": 175,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          2
+        ]
+      ],
+      "parent": 19,
+      "paths": 5,
+      "peak": 113,
+      "sha256": "24d818a9cf69e55830a347fcf655a6e02a395d89d6b73597f626cc32adb066ed",
+      "states": 39,
+      "status": "admitted"
+    },
+    {
+      "at": 74,
+      "cuts": 106,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        4,
+        [
+          3
+        ]
+      ],
+      "parent": 19,
+      "paths": 5,
+      "peak": 70,
+      "sha256": "5855ed00432bc20bd087bfa7c632c06a753a6cf075bde12322aa1f9448029dbe",
+      "states": 25,
+      "status": "admitted"
+    },
+    {
+      "at": 75,
+      "cuts": 106,
+      "edges": 12,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          1
+        ]
+      ],
+      "parent": 22,
+      "paths": 5,
+      "peak": 70,
+      "sha256": "337af3f72092503f1e6147deca56a0ead2e9eebb3ec17be78e7988e0994b8535",
+      "states": 25,
+      "status": "duplicate"
+    },
+    {
+      "at": 76,
+      "cuts": 106,
+      "edges": 12,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          2
+        ]
+      ],
+      "parent": 22,
+      "paths": 5,
+      "peak": 70,
+      "sha256": "5855ed00432bc20bd087bfa7c632c06a753a6cf075bde12322aa1f9448029dbe",
+      "states": 25,
+      "status": "duplicate"
+    },
+    {
+      "at": 77,
+      "cuts": 178,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          3
+        ]
+      ],
+      "parent": 22,
+      "paths": 5,
+      "peak": 114,
+      "sha256": "44232c866de83d41ae750552c8386ad7e9a6139c7dd720d94878105d0cf9bb99",
+      "states": 39,
+      "status": "admitted"
+    },
+    {
+      "at": 78,
+      "cuts": 178,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          4
+        ]
+      ],
+      "parent": 22,
+      "paths": 5,
+      "peak": 114,
+      "sha256": "c5b8221c9891159fde1f35b6e44d2ee12b3cd11c7334efd1e2b93c9ee4c7b1ec",
+      "states": 39,
+      "status": "admitted"
+    },
+    {
+      "at": 79,
+      "cuts": 106,
+      "edges": 12,
+      "exact": 1,
+      "groups": 6,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1
+        ]
+      ],
+      "parent": 22,
+      "paths": 5,
+      "peak": 70,
+      "sha256": "6bc7981eb84c897c38d0585b10dc2c66a1de3554875335aa88d1d379f9788935",
+      "states": 25,
+      "status": "admitted"
+    },
+    {
+      "at": 80,
+      "cuts": 288,
+      "edges": 13,
+      "exact": 4,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          3
+        ]
+      ],
+      "parent": 23,
+      "paths": 2,
+      "peak": 189,
+      "sha256": "428de8431ee30c2c19caa7f73f5a1cd5be9f3df627e355ab8d28fe067edadb90",
+      "states": 66,
+      "status": "admitted"
+    },
+    {
+      "at": 81,
+      "cuts": 288,
+      "edges": 13,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          5
+        ]
+      ],
+      "parent": 23,
+      "paths": 2,
+      "peak": 189,
+      "sha256": "428de8431ee30c2c19caa7f73f5a1cd5be9f3df627e355ab8d28fe067edadb90",
+      "states": 66,
+      "status": "duplicate"
+    },
+    {
+      "at": 82,
+      "cuts": 288,
+      "edges": 12,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          5
+        ]
+      ],
+      "parent": 23,
+      "paths": 0,
+      "peak": 189,
+      "sha256": "9aa1016b0b893898075886e8c0938a2e665e9b1d74d94f517b118fa0422a0ae3",
+      "states": 66,
+      "status": "admitted"
+    },
+    {
+      "at": 83,
+      "cuts": 79,
+      "edges": 13,
+      "exact": 3,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          3
+        ]
+      ],
+      "parent": 39,
+      "paths": 2,
+      "peak": 66,
+      "sha256": "22e0c33e692776dacf0ff9b9a7fdcf445dea53b64726254989d0242525c6f034",
+      "states": 19,
+      "status": "admitted"
+    },
+    {
+      "at": 84,
+      "cuts": 79,
+      "edges": 13,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          5
+        ]
+      ],
+      "parent": 39,
+      "paths": 2,
+      "peak": 50,
+      "sha256": "22e0c33e692776dacf0ff9b9a7fdcf445dea53b64726254989d0242525c6f034",
+      "states": 19,
+      "status": "duplicate"
+    },
+    {
+      "at": 85,
+      "cuts": 160,
+      "edges": 13,
+      "exact": 3,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          5
+        ]
+      ],
+      "parent": 39,
+      "paths": 3,
+      "peak": 102,
+      "sha256": "e18c5f79da24839019fbb7b5da0a49de7350aacabefc02929b8a0e33678bcc1b",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 86,
+      "cuts": 160,
+      "edges": 13,
+      "exact": 4,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        5,
+        [
+          2
+        ]
+      ],
+      "parent": 39,
+      "paths": 3,
+      "peak": 102,
+      "sha256": "c9d105830b713c2a726446fefc2e2211cafa7b64394978123ce4495bf746bbea",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 87,
+      "cuts": 79,
+      "edges": 13,
+      "exact": 3,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          3
+        ]
+      ],
+      "parent": 27,
+      "paths": 2,
+      "peak": 66,
+      "sha256": "fb2fa49c6cca9d705bde98475a8f09aca8bb47c2c07e690b61a5a179b83342c1",
+      "states": 19,
+      "status": "admitted"
+    },
+    {
+      "at": 88,
+      "cuts": 79,
+      "edges": 13,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          5
+        ]
+      ],
+      "parent": 27,
+      "paths": 2,
+      "peak": 50,
+      "sha256": "fb2fa49c6cca9d705bde98475a8f09aca8bb47c2c07e690b61a5a179b83342c1",
+      "states": 19,
+      "status": "duplicate"
+    },
+    {
+      "at": 89,
+      "cuts": 93,
+      "edges": 13,
+      "exact": 3,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          5
+        ]
+      ],
+      "parent": 27,
+      "paths": 3,
+      "peak": 68,
+      "sha256": "a562fd5f570ec60d1bdf4b4fa0411ff3e5722a10852aa363833f03fc75328798",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 90,
+      "cuts": 160,
+      "edges": 13,
+      "exact": 4,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        5,
+        [
+          2
+        ]
+      ],
+      "parent": 27,
+      "paths": 3,
+      "peak": 102,
+      "sha256": "f64817848a3a769bd0b5ce45dc95b9b724694c239153d8dad3dab825a7c37d9e",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 91,
+      "cuts": 90,
+      "edges": 13,
+      "exact": 3,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          3
+        ]
+      ],
+      "parent": 24,
+      "paths": 2,
+      "peak": 66,
+      "sha256": "fe7d2d5b0ff5226fe331f36f911007a12ee881852e8da5bfa9ebeda7c9606aca",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 92,
+      "cuts": 90,
+      "edges": 13,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          5
+        ]
+      ],
+      "parent": 24,
+      "paths": 2,
+      "peak": 58,
+      "sha256": "fe7d2d5b0ff5226fe331f36f911007a12ee881852e8da5bfa9ebeda7c9606aca",
+      "states": 21,
+      "status": "duplicate"
+    },
+    {
+      "at": 93,
+      "cuts": 160,
+      "edges": 13,
+      "exact": 4,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          2
+        ]
+      ],
+      "parent": 24,
+      "paths": 3,
+      "peak": 102,
+      "sha256": "d4188c937d6f82a58f35b49d4364706e88be23e6c8ca86b3aabec1aa4916458a",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 94,
+      "cuts": 106,
+      "edges": 13,
+      "exact": 3,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        5,
+        [
+          3
+        ]
+      ],
+      "parent": 24,
+      "paths": 3,
+      "peak": 70,
+      "sha256": "fdd0b33bb34224bd78c53beb72fee73caafe5eb7abc7035f5b77286ae1891c03",
+      "states": 25,
+      "status": "admitted"
+    },
+    {
+      "at": 95,
+      "cuts": 79,
+      "edges": 13,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          3
+        ]
+      ],
+      "parent": 30,
+      "paths": 5,
+      "peak": 66,
+      "sha256": "157a19f5a9de54e7ee85b1e3fbbf01e136c4ff03e481a5ca27a54338043adb81",
+      "states": 19,
+      "status": "admitted"
+    },
+    {
+      "at": 96,
+      "cuts": 79,
+      "edges": 13,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          5
+        ]
+      ],
+      "parent": 30,
+      "paths": 5,
+      "peak": 50,
+      "sha256": "157a19f5a9de54e7ee85b1e3fbbf01e136c4ff03e481a5ca27a54338043adb81",
+      "states": 19,
+      "status": "duplicate"
+    },
+    {
+      "at": 97,
+      "cuts": 79,
+      "edges": 12,
+      "exact": 3,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1
+        ]
+      ],
+      "parent": 30,
+      "paths": 2,
+      "peak": 66,
+      "sha256": "5187085f1c912b0b3cc239fc9a76a105d34422d7a944a253035f88fd923e460a",
+      "states": 19,
+      "status": "admitted"
+    },
+    {
+      "at": 98,
+      "cuts": 79,
+      "edges": 12,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          2
+        ]
+      ],
+      "parent": 30,
+      "paths": 2,
+      "peak": 50,
+      "sha256": "5187085f1c912b0b3cc239fc9a76a105d34422d7a944a253035f88fd923e460a",
+      "states": 19,
+      "status": "duplicate"
+    },
+    {
+      "at": 99,
+      "cuts": 160,
+      "edges": 13,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          5
+        ]
+      ],
+      "parent": 30,
+      "paths": 5,
+      "peak": 102,
+      "sha256": "f103a44e805499a208d651d2b45064c613253cfaa720a0cd57827563469d52d0",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 100,
+      "cuts": 57,
+      "edges": 13,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          3
+        ]
+      ],
+      "parent": 42,
+      "paths": 4,
+      "peak": 66,
+      "sha256": "ef6125ff433e3fc35c6dbade0f1fabf3776a0d47ea054cb8149b0c0782aa0f6f",
+      "states": 12,
+      "status": "admitted"
+    },
+    {
+      "at": 101,
+      "cuts": 90,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          4
+        ]
+      ],
+      "parent": 42,
+      "paths": 6,
+      "peak": 66,
+      "sha256": "654d085f560466761cd6228750bc930d419a2570adaa9f9303ce533d9fc8f6c0",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 102,
+      "cuts": 90,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          5
+        ]
+      ],
+      "parent": 42,
+      "paths": 6,
+      "peak": 66,
+      "sha256": "05f1aca82b1d9e68f904ca39da4e79e462fedecf3561dc2d7e3551fdb9623433",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 103,
+      "cuts": 90,
+      "edges": 13,
+      "exact": 3,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1
+        ]
+      ],
+      "parent": 42,
+      "paths": 3,
+      "peak": 66,
+      "sha256": "59fe5f0655eba028ed189ef86f2d91c62813d60c05622c96fb3168fd83790edf",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 104,
+      "cuts": 90,
+      "edges": 13,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          2
+        ]
+      ],
+      "parent": 42,
+      "paths": 3,
+      "peak": 58,
+      "sha256": "59fe5f0655eba028ed189ef86f2d91c62813d60c05622c96fb3168fd83790edf",
+      "states": 21,
+      "status": "duplicate"
+    },
+    {
+      "at": 105,
+      "cuts": 90,
+      "edges": 13,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        4,
+        [
+          2
+        ]
+      ],
+      "parent": 42,
+      "paths": 5,
+      "peak": 66,
+      "sha256": "377c85f5bd887858becca322e8a1acfecbf93616f66b718f2343d62ee908224c",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 106,
+      "cuts": 98,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        5,
+        [
+          4
+        ]
+      ],
+      "parent": 42,
+      "paths": 6,
+      "peak": 68,
+      "sha256": "497405349b2907038833f7ff6eda3952de63cf5bc67bc6b2be4a06ab70d18ace",
+      "states": 22,
+      "status": "admitted"
+    },
+    {
+      "at": 107,
+      "cuts": 160,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1
+        ]
+      ],
+      "parent": 37,
+      "paths": 6,
+      "peak": 102,
+      "sha256": "3bc814b2fba70a2de6003f9c3e786deb3e70f3ba70d5763fa498486aaaa9129f",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 108,
+      "cuts": 79,
+      "edges": 13,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          2
+        ]
+      ],
+      "parent": 37,
+      "paths": 2,
+      "peak": 50,
+      "sha256": "22e0c33e692776dacf0ff9b9a7fdcf445dea53b64726254989d0242525c6f034",
+      "states": 19,
+      "status": "duplicate"
+    },
+    {
+      "at": 109,
+      "cuts": 160,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          5
+        ]
+      ],
+      "parent": 37,
+      "paths": 6,
+      "peak": 102,
+      "sha256": "6698673983922decb617f9c70c447ee4d11c3f536e42f840e32d4427a55cc429",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 110,
+      "cuts": 160,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          4
+        ]
+      ],
+      "parent": 37,
+      "paths": 6,
+      "peak": 102,
+      "sha256": "9842e6c43e6632aab7f060531400dcb54eda55eead0d28b87c2e7baf811757b5",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 111,
+      "cuts": 160,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1
+        ]
+      ],
+      "parent": 25,
+      "paths": 6,
+      "peak": 102,
+      "sha256": "74470bf046c05cb0f3872c2b74f4308b2d88f36587aef497a68709fec96de994",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 112,
+      "cuts": 79,
+      "edges": 13,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          2
+        ]
+      ],
+      "parent": 25,
+      "paths": 2,
+      "peak": 50,
+      "sha256": "fb2fa49c6cca9d705bde98475a8f09aca8bb47c2c07e690b61a5a179b83342c1",
+      "states": 19,
+      "status": "duplicate"
+    },
+    {
+      "at": 113,
+      "cuts": 160,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          5
+        ]
+      ],
+      "parent": 25,
+      "paths": 6,
+      "peak": 102,
+      "sha256": "8e9a79319a1a72761c6b3cc87a1a5f44fe991a244db3af8613dea0c66c6cae73",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 114,
+      "cuts": 93,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          4
+        ]
+      ],
+      "parent": 25,
+      "paths": 6,
+      "peak": 68,
+      "sha256": "2341699ce1f69b68c484798ce45a83fe71dc4d81a3997d4ae02e1364e5ea73d1",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 115,
+      "cuts": 79,
+      "edges": 13,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        4,
+        [
+          2
+        ]
+      ],
+      "parent": 25,
+      "paths": 5,
+      "peak": 50,
+      "sha256": "157a19f5a9de54e7ee85b1e3fbbf01e136c4ff03e481a5ca27a54338043adb81",
+      "states": 19,
+      "status": "duplicate"
+    },
+    {
+      "at": 116,
+      "cuts": 169,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          3
+        ]
+      ],
+      "parent": 29,
+      "paths": 6,
+      "peak": 107,
+      "sha256": "90fe084cad247d3af66e64b2fdf05501206b036dea175d3cb08a89c27358629c",
+      "states": 37,
+      "status": "admitted"
+    },
+    {
+      "at": 117,
+      "cuts": 93,
+      "edges": 14,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          4
+        ]
+      ],
+      "parent": 29,
+      "paths": 6,
+      "peak": 59,
+      "sha256": "2341699ce1f69b68c484798ce45a83fe71dc4d81a3997d4ae02e1364e5ea73d1",
+      "states": 21,
+      "status": "duplicate"
+    },
+    {
+      "at": 118,
+      "cuts": 169,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          5
+        ]
+      ],
+      "parent": 29,
+      "paths": 6,
+      "peak": 107,
+      "sha256": "ae96382461e128c77fc2d4cb36b3f3a6f80232da08ec95840b29c42b40488cef",
+      "states": 37,
+      "status": "admitted"
+    },
+    {
+      "at": 119,
+      "cuts": 93,
+      "edges": 13,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1
+        ]
+      ],
+      "parent": 29,
+      "paths": 3,
+      "peak": 59,
+      "sha256": "a562fd5f570ec60d1bdf4b4fa0411ff3e5722a10852aa363833f03fc75328798",
+      "states": 21,
+      "status": "duplicate"
+    },
+    {
+      "at": 120,
+      "cuts": 93,
+      "edges": 13,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          2
+        ]
+      ],
+      "parent": 29,
+      "paths": 3,
+      "peak": 59,
+      "sha256": "a562fd5f570ec60d1bdf4b4fa0411ff3e5722a10852aa363833f03fc75328798",
+      "states": 21,
+      "status": "duplicate"
+    },
+    {
+      "at": 121,
+      "cuts": 93,
+      "edges": 13,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        4,
+        [
+          2
+        ]
+      ],
+      "parent": 29,
+      "paths": 5,
+      "peak": 68,
+      "sha256": "c2e840a3c19830efadc79d100a12571f0c5d45785680c2e4a022857e2099a661",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 122,
+      "cuts": 160,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1
+        ]
+      ],
+      "parent": 31,
+      "paths": 6,
+      "peak": 102,
+      "sha256": "88a2a9c49032c64ab2307fb53c7dd64a5fc5dc4dbd07f716afa7e2c1c52b318c",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 123,
+      "cuts": 90,
+      "edges": 13,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          2
+        ]
+      ],
+      "parent": 31,
+      "paths": 2,
+      "peak": 58,
+      "sha256": "fe7d2d5b0ff5226fe331f36f911007a12ee881852e8da5bfa9ebeda7c9606aca",
+      "states": 21,
+      "status": "duplicate"
+    },
+    {
+      "at": 124,
+      "cuts": 160,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          5
+        ]
+      ],
+      "parent": 31,
+      "paths": 6,
+      "peak": 102,
+      "sha256": "8b5d30e654c4f725fd53f3c094712834bb0b8b5557832843d1768f9266aad453",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 125,
+      "cuts": 90,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          2
+        ]
+      ],
+      "parent": 31,
+      "paths": 6,
+      "peak": 66,
+      "sha256": "0fec07652ae1dfe6582480706977d5df14ab740ac9605a9e441bdb6c25586de0",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 126,
+      "cuts": 106,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        4,
+        [
+          3
+        ]
+      ],
+      "parent": 31,
+      "paths": 6,
+      "peak": 70,
+      "sha256": "4cdbb8aad8a1f078539d01961c9aed88797b327ec1ec382219b2e23c6fcaaa19",
+      "states": 25,
+      "status": "admitted"
+    },
+    {
+      "at": 127,
+      "cuts": 90,
+      "edges": 13,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          3
+        ]
+      ],
+      "parent": 35,
+      "paths": 4,
+      "peak": 66,
+      "sha256": "fb989e9d7dc500e1a1d279e639d5d0108f0c3e1c0bbcd446ef477ce3e8651e8a",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 128,
+      "cuts": 90,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          4
+        ]
+      ],
+      "parent": 35,
+      "paths": 6,
+      "peak": 66,
+      "sha256": "c028637888ec1b3bc5c08096a3369de07fa764e0a9ebed99aca96041f2cbd883",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 129,
+      "cuts": 90,
+      "edges": 14,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          5
+        ]
+      ],
+      "parent": 35,
+      "paths": 6,
+      "peak": 58,
+      "sha256": "0fec07652ae1dfe6582480706977d5df14ab740ac9605a9e441bdb6c25586de0",
+      "states": 21,
+      "status": "duplicate"
+    },
+    {
+      "at": 130,
+      "cuts": 90,
+      "edges": 13,
+      "exact": 3,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1
+        ]
+      ],
+      "parent": 35,
+      "paths": 3,
+      "peak": 66,
+      "sha256": "2484947d1e18d5799ec73f00ffc604f2dd48490c24f611ae214e26d0e58ae239",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 131,
+      "cuts": 90,
+      "edges": 13,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          2
+        ]
+      ],
+      "parent": 35,
+      "paths": 3,
+      "peak": 58,
+      "sha256": "2484947d1e18d5799ec73f00ffc604f2dd48490c24f611ae214e26d0e58ae239",
+      "states": 21,
+      "status": "duplicate"
+    },
+    {
+      "at": 132,
+      "cuts": 160,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        5,
+        [
+          4
+        ]
+      ],
+      "parent": 35,
+      "paths": 6,
+      "peak": 102,
+      "sha256": "6fa3c6abc48cac1cf9469ca095979653f9fa6aa9c5ae33087fc0f3694f9adefa",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 133,
+      "cuts": 106,
+      "edges": 14,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          3
+        ]
+      ],
+      "parent": 36,
+      "paths": 6,
+      "peak": 70,
+      "sha256": "4cdbb8aad8a1f078539d01961c9aed88797b327ec1ec382219b2e23c6fcaaa19",
+      "states": 25,
+      "status": "duplicate"
+    },
+    {
+      "at": 134,
+      "cuts": 178,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          4
+        ]
+      ],
+      "parent": 36,
+      "paths": 6,
+      "peak": 114,
+      "sha256": "0aca0dafce07a4420ec72ee26c41cd3700bf8858d0a3b5ca26a7cd65d7466152",
+      "states": 39,
+      "status": "admitted"
+    },
+    {
+      "at": 135,
+      "cuts": 178,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          5
+        ]
+      ],
+      "parent": 36,
+      "paths": 6,
+      "peak": 114,
+      "sha256": "c2f912b04ac2232d6efe057e8e269048e50e5e0716cd7349b6b1031ad9f32b3e",
+      "states": 39,
+      "status": "admitted"
+    },
+    {
+      "at": 136,
+      "cuts": 106,
+      "edges": 13,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1
+        ]
+      ],
+      "parent": 36,
+      "paths": 3,
+      "peak": 70,
+      "sha256": "fdd0b33bb34224bd78c53beb72fee73caafe5eb7abc7035f5b77286ae1891c03",
+      "states": 25,
+      "status": "duplicate"
+    },
+    {
+      "at": 137,
+      "cuts": 106,
+      "edges": 13,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          2
+        ]
+      ],
+      "parent": 36,
+      "paths": 3,
+      "peak": 70,
+      "sha256": "fdd0b33bb34224bd78c53beb72fee73caafe5eb7abc7035f5b77286ae1891c03",
+      "states": 25,
+      "status": "duplicate"
+    },
+    {
+      "at": 138,
+      "cuts": 106,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          2
+        ]
+      ],
+      "parent": 36,
+      "paths": 6,
+      "peak": 70,
+      "sha256": "4a85f22af1e277f0c21ac5eaad6bcf9a7d17b279102fec30dc8908e928f55766",
+      "states": 25,
+      "status": "admitted"
+    },
+    {
+      "at": 139,
+      "cuts": 288,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          3
+        ]
+      ],
+      "parent": 41,
+      "paths": 6,
+      "peak": 189,
+      "sha256": "66c777d7fd477fb6dcde901f224e78c373bf3acfc6d219ddbb19a4a333d75ba8",
+      "states": 66,
+      "status": "admitted"
+    },
+    {
+      "at": 140,
+      "cuts": 160,
+      "edges": 14,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          4
+        ]
+      ],
+      "parent": 41,
+      "paths": 6,
+      "peak": 102,
+      "sha256": "9842e6c43e6632aab7f060531400dcb54eda55eead0d28b87c2e7baf811757b5",
+      "states": 36,
+      "status": "duplicate"
+    },
+    {
+      "at": 141,
+      "cuts": 288,
+      "edges": 14,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          5
+        ]
+      ],
+      "parent": 41,
+      "paths": 6,
+      "peak": 189,
+      "sha256": "134b7a07a2819e1e105992670e6238f1cfdb90be9a9357900aed97c4bd189f9b",
+      "states": 66,
+      "status": "admitted"
+    },
+    {
+      "at": 142,
+      "cuts": 160,
+      "edges": 13,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1
+        ]
+      ],
+      "parent": 41,
+      "paths": 3,
+      "peak": 102,
+      "sha256": "e18c5f79da24839019fbb7b5da0a49de7350aacabefc02929b8a0e33678bcc1b",
+      "states": 36,
+      "status": "duplicate"
+    },
+    {
+      "at": 143,
+      "cuts": 160,
+      "edges": 13,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          2
+        ]
+      ],
+      "parent": 41,
+      "paths": 3,
+      "peak": 102,
+      "sha256": "e18c5f79da24839019fbb7b5da0a49de7350aacabefc02929b8a0e33678bcc1b",
+      "states": 36,
+      "status": "duplicate"
+    },
+    {
+      "at": 144,
+      "cuts": 57,
+      "edges": 13,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          2
+        ]
+      ],
+      "parent": 43,
+      "paths": 4,
+      "peak": 37,
+      "sha256": "ef6125ff433e3fc35c6dbade0f1fabf3776a0d47ea054cb8149b0c0782aa0f6f",
+      "states": 12,
+      "status": "duplicate"
+    },
+    {
+      "at": 145,
+      "cuts": 90,
+      "edges": 13,
+      "exact": 1,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          4
+        ]
+      ],
+      "parent": 43,
+      "paths": 4,
+      "peak": 66,
+      "sha256": "f70b826294ece8f31dbe8fbd00733c2e24e47a6f5a86a58ffb65388c2354054a",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 146,
+      "cuts": 90,
+      "edges": 13,
+      "exact": 1,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          5
+        ]
+      ],
+      "parent": 43,
+      "paths": 4,
+      "peak": 66,
+      "sha256": "4f038490b61b2db6daa5d21a58b41f2acf5dfc58004e8cdc006b2ed7f7d14aff",
+      "states": 21,
+      "status": "admitted"
+    },
+    {
+      "at": 147,
+      "cuts": 70,
+      "edges": 12,
+      "exact": 1,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        4,
+        [
+          2
+        ]
+      ],
+      "parent": 43,
+      "paths": 3,
+      "peak": 67,
+      "sha256": "c94b47c3b989ee2dd5868d22a4c248e32e6638ac3ab9745af2ea7abcf883a96d",
+      "states": 16,
+      "status": "admitted"
+    },
+    {
+      "at": 148,
+      "cuts": 98,
+      "edges": 13,
+      "exact": 1,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        5,
+        [
+          4
+        ]
+      ],
+      "parent": 43,
+      "paths": 4,
+      "peak": 68,
+      "sha256": "b7294f20d97b56c1418805025bc265f172f591c4ed7b9b08b90f1eb53aebcbbe",
+      "states": 22,
+      "status": "admitted"
+    },
+    {
+      "at": 149,
+      "cuts": 160,
+      "edges": 13,
+      "exact": 1,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          1
+        ]
+      ],
+      "parent": 52,
+      "paths": 5,
+      "peak": 102,
+      "sha256": "dfff9afd34c032b5b84857c7d1aa4e1e5b92aeb31667afc149d8943506a81058",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 150,
+      "cuts": 160,
+      "edges": 13,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          1,
+          4
+        ]
+      ],
+      "parent": 52,
+      "paths": 5,
+      "peak": 102,
+      "sha256": "5e91cc29f87b53d25f6220417ebcaef5bd7a2f2da04fa0eb11a9114ba2ddb130",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 151,
+      "cuts": 160,
+      "edges": 13,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          2
+        ]
+      ],
+      "parent": 52,
+      "paths": 5,
+      "peak": 102,
+      "sha256": "5e91cc29f87b53d25f6220417ebcaef5bd7a2f2da04fa0eb11a9114ba2ddb130",
+      "states": 36,
+      "status": "duplicate"
+    },
+    {
+      "at": 152,
+      "cuts": 160,
+      "edges": 13,
+      "exact": 1,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        1,
+        [
+          4
+        ]
+      ],
+      "parent": 52,
+      "paths": 5,
+      "peak": 102,
+      "sha256": "bb62a58bacf46ac28ec64cc7ed91f85b9dd1a17f84c0d3763c9b1e9d8b0efa94",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 153,
+      "cuts": 296,
+      "edges": 13,
+      "exact": 1,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          3
+        ]
+      ],
+      "parent": 52,
+      "paths": 5,
+      "peak": 194,
+      "sha256": "4c8774d72c76ba6f49eec0b7c95703fd34cea0e8a9e8d269d272cd9ca92de740",
+      "states": 67,
+      "status": "admitted"
+    },
+    {
+      "at": 154,
+      "cuts": 160,
+      "edges": 13,
+      "exact": 1,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1
+        ]
+      ],
+      "parent": 58,
+      "paths": 5,
+      "peak": 102,
+      "sha256": "bdd730fb45b0c6658c98bf71a967321e08a76a76769b0d7e380bf9ae3232d08e",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 155,
+      "cuts": 160,
+      "edges": 13,
+      "exact": 2,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          1,
+          2
+        ]
+      ],
+      "parent": 58,
+      "paths": 5,
+      "peak": 102,
+      "sha256": "756ebba4d4e96b80a7e3a5a6df140d48ac84f2fb553fa183c13e7b7dfcdfe09f",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 156,
+      "cuts": 160,
+      "edges": 13,
+      "exact": 1,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          2
+        ]
+      ],
+      "parent": 58,
+      "paths": 5,
+      "peak": 102,
+      "sha256": "7f71b716c385d3343d003f1b868faf377484ee48136a47302640ec9291c7543c",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 157,
+      "cuts": 160,
+      "edges": 13,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        2,
+        [
+          5
+        ]
+      ],
+      "parent": 58,
+      "paths": 5,
+      "peak": 102,
+      "sha256": "756ebba4d4e96b80a7e3a5a6df140d48ac84f2fb553fa183c13e7b7dfcdfe09f",
+      "states": 36,
+      "status": "duplicate"
+    },
+    {
+      "at": 158,
+      "cuts": 296,
+      "edges": 13,
+      "exact": 1,
+      "groups": 7,
+      "kind": "split",
+      "operands": [
+        3,
+        [
+          5
+        ]
+      ],
+      "parent": 58,
+      "paths": 5,
+      "peak": 194,
+      "sha256": "fbd5513ba6c5db5fc56b58e17604c329028a5d68aa12d0a1e165cd211c11161b",
+      "states": 67,
+      "status": "admitted"
+    },
+    {
+      "at": 159,
+      "cuts": 288,
+      "edges": 12,
+      "groups": 6,
+      "kind": "merge",
+      "operands": [
+        1,
+        2
+      ],
+      "parent": 5,
+      "paths": 4,
+      "peak": 189,
+      "sha256": "dd232cbf26853b6ef95498005e73f56e8eac7d5462c6b452ab92e68f8190e141",
+      "states": 66,
+      "status": "admitted"
+    },
+    {
+      "at": 160,
+      "cuts": 288,
+      "edges": 11,
+      "groups": 6,
+      "kind": "merge",
+      "operands": [
+        1,
+        4
+      ],
+      "parent": 5,
+      "paths": 3,
+      "peak": 189,
+      "sha256": "14408a186cf4e7b8fa7fd12c48b56d8ac1f81fc9ce56f2fc5fe7b2d01221b79c",
+      "states": 66,
+      "status": "admitted"
+    },
+    {
+      "at": 161,
+      "cuts": 288,
+      "edges": 12,
+      "groups": 6,
+      "kind": "merge",
+      "operands": [
+        2,
+        4
+      ],
+      "parent": 5,
+      "paths": 4,
+      "peak": 189,
+      "sha256": "2889b16a126f3bdf201de78da907501ab867dc977130e803ffcd85d2331788dc",
+      "states": 66,
+      "status": "admitted"
+    },
+    {
+      "at": 162,
+      "cuts": 288,
+      "edges": 11,
+      "groups": 6,
+      "kind": "merge",
+      "operands": [
+        3,
+        5
+      ],
+      "parent": 5,
+      "paths": 1,
+      "peak": 189,
+      "sha256": "848f90b97b65a8f8aa8421a3ecb91a9de2621bb9d4a1ee453d82a1132436437d",
+      "states": 66,
+      "status": "admitted"
+    },
+    {
+      "at": 163,
+      "cuts": 160,
+      "edges": 11,
+      "groups": 6,
+      "kind": "merge",
+      "operands": [
+        3,
+        6
+      ],
+      "parent": 5,
+      "paths": 2,
+      "peak": 102,
+      "sha256": "307bf5a4b1ffcb8c1f180a79963a03377c509f77d50224703e48ae90b17cd89b",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 164,
+      "cuts": 288,
+      "edges": 12,
+      "groups": 6,
+      "kind": "merge",
+      "operands": [
+        5,
+        6
+      ],
+      "parent": 5,
+      "paths": 4,
+      "peak": 189,
+      "sha256": "4452587909c8e5c381f51ae7337b8ac3ee356621fafcb4d0e82e12cb6aea15f4",
+      "states": 66,
+      "status": "admitted"
+    },
+    {
+      "at": 165,
+      "cuts": 288,
+      "edges": 12,
+      "groups": 6,
+      "kind": "merge",
+      "operands": [
+        1,
+        2
+      ],
+      "parent": 82,
+      "paths": 4,
+      "peak": 189,
+      "sha256": "dd232cbf26853b6ef95498005e73f56e8eac7d5462c6b452ab92e68f8190e141",
+      "states": 66,
+      "status": "admitted"
+    },
+    {
+      "at": 166,
+      "cuts": 288,
+      "edges": 11,
+      "groups": 6,
+      "kind": "merge",
+      "operands": [
+        1,
+        4
+      ],
+      "parent": 82,
+      "paths": 3,
+      "peak": 189,
+      "sha256": "14408a186cf4e7b8fa7fd12c48b56d8ac1f81fc9ce56f2fc5fe7b2d01221b79c",
+      "states": 66,
+      "status": "admitted"
+    },
+    {
+      "at": 167,
+      "cuts": 288,
+      "edges": 12,
+      "groups": 6,
+      "kind": "merge",
+      "operands": [
+        2,
+        4
+      ],
+      "parent": 82,
+      "paths": 4,
+      "peak": 189,
+      "sha256": "2889b16a126f3bdf201de78da907501ab867dc977130e803ffcd85d2331788dc",
+      "states": 66,
+      "status": "admitted"
+    },
+    {
+      "at": 168,
+      "cuts": 288,
+      "edges": 11,
+      "groups": 6,
+      "kind": "merge",
+      "operands": [
+        3,
+        5
+      ],
+      "parent": 82,
+      "paths": 1,
+      "peak": 189,
+      "sha256": "848f90b97b65a8f8aa8421a3ecb91a9de2621bb9d4a1ee453d82a1132436437d",
+      "states": 66,
+      "status": "admitted"
+    },
+    {
+      "at": 169,
+      "cuts": 160,
+      "edges": 11,
+      "groups": 6,
+      "kind": "merge",
+      "operands": [
+        3,
+        6
+      ],
+      "parent": 82,
+      "paths": 2,
+      "peak": 102,
+      "sha256": "307bf5a4b1ffcb8c1f180a79963a03377c509f77d50224703e48ae90b17cd89b",
+      "states": 36,
+      "status": "admitted"
+    },
+    {
+      "at": 170,
+      "cuts": 288,
+      "edges": 12,
+      "groups": 6,
+      "kind": "merge",
+      "operands": [
+        5,
+        6
+      ],
+      "parent": 82,
+      "paths": 4,
+      "peak": 189,
+      "sha256": "4452587909c8e5c381f51ae7337b8ac3ee356621fafcb4d0e82e12cb6aea15f4",
+      "states": 66,
+      "status": "admitted"
+    }
+  ],
+  "reference": {
+    "at": 5,
+    "lineage": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "reader": {
+      "label": [
+        0,
+        null,
+        1,
+        null,
+        2,
+        null,
+        3,
+        null,
+        4,
+        null,
+        3,
+        null,
+        4,
+        null,
+        5,
+        null,
+        3,
+        1,
+        4,
+        null,
+        3,
+        null,
+        null,
+        1,
+        null,
+        1,
+        null,
+        null,
+        3,
+        null,
+        6,
+        null,
+        null,
+        null,
+        2,
+        null,
+        null,
+        3,
+        null,
+        1,
+        null,
+        null,
+        null,
+        2,
+        null,
+        null,
+        3,
+        3,
+        null,
+        4,
+        null,
+        null,
+        3,
+        1,
+        null,
+        2,
+        null,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "moves": [
+        0,
+        1,
+        1,
+        -2,
+        1,
+        -2,
+        -2
+      ],
+      "root": 0,
+      "step": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          11,
+          17
+        ],
+        [
+          11,
+          18
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          21,
+          16
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          11,
+          18
+        ],
+        [
+          26,
+          16
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          31,
+          23
+        ],
+        [
+          32,
+          23
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          35,
+          16
+        ],
+        [
+          31,
+          23
+        ],
+        [
+          36,
+          30
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          29,
+          37
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          40,
+          23
+        ],
+        [
+          41,
+          8
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          11,
+          17
+        ],
+        [
+          44,
+          43
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          33,
+          28
+        ],
+        [
+          11,
+          47
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          50,
+          43
+        ],
+        [
+          51,
+          52
+        ],
+        [
+          41,
+          53
+        ],
+        [
+          54,
+          49
+        ],
+        [
+          11,
+          55
+        ],
+        [
+          56,
+          47
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          15,
+          52
+        ],
+        [
+          11,
+          57
+        ],
+        [
+          41,
+          53
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          58,
+          14
+        ],
+        [
+          7,
+          34
+        ],
+        [
+          59,
+          20
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          56,
+          10
+        ],
+        [
+          60,
+          16
+        ],
+        [
+          61,
+          52
+        ],
+        [
+          62,
+          52
+        ],
+        [
+          63,
+          43
+        ],
+        [
+          64,
+          53
+        ],
+        [
+          54,
+          46
+        ],
+        [
+          65,
+          39
+        ],
+        [
+          41,
+          8
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          11,
+          57
+        ]
+      ]
+    }
+  },
+  "word": [
+    1,
+    -2,
+    -2,
+    1,
+    1,
+    1
+  ]
+}
