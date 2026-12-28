@@ -1,0 +1,14 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["1494   /   Blind audit of the locked readers", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation > Evaluate Notebook to load the released results.csv. Pick a study, reporting cap and seed. Choose a method below the table and click any record number to compare that record across all methods above.", "Text"],
+ Cell[BoxData[RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory","[","]"}], ",", "\"BlindAudit.wl\""}], "}"}], "]"}], "]"}]], "Input", InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`BlindAudit`BlindAuditView", "[", "]"}]], "Input"],
+ Cell["Try three records", "Section"],
+ Cell["Start with record 21 in the expanded study at seed 2 and cap 64. Structure excludes this word, as well as record 24, by ruling out their shared ending GSSGGG. Choose cap 128 and record 52 to see an exclusion that needs the starting width. Record 1 remains open for every reader. A real 23-bit input produces it, while the historical exclusion begins at 49 bits.", "Text"],
+ Cell["Reading the results", "Section"],
+ Cell["G adds one bit of binary width and S removes two. All widths means the graph excludes the sequence from every starting group. Width only means it excludes the sequence after restricting the initial groups to the record’s minimum width. The width restriction applies only at the start. Open means an abstract path survives. Different integers can witness its edges, so the path gives no evidence that a single orbit follows it.", "Text"],
+ Cell["The pilot and expanded development run used different search budgets. The reporting cap limits the chosen reader’s total state count, including the five fixed states. Several methods, seeds or caps can select the same reader. Matching hashes identify those repetitions across both studies. Proof numbers refer to the corresponding study’s verified directory.", "Text"],
+ Cell["The records are related examples from one machine. Record numbers preserve their original order and multiplicity. The counts describe recovery on this list. They do not estimate how often a method will succeed on new machines.", "Text"]
+}, WindowTitle -> "Orbit Evolution Lab   |   1494 blind audit", WindowSize -> {1060, 930},
+ CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]
