@@ -3,8 +3,8 @@
 Write $F$ for one tick of table 1494. For each positive $n$, partition the $2^{n-1}$ inputs of exactly $n$ bits by their column words. If $C(n)$ counts these classes, Lean proves
 
 $$
-C(n) \le \min\left\{\frac{18}{5}\left(\frac{1763}{1000}\right)^n,\;
-134\left(\frac{15159}{10000}\right)^n\right\}.
+C(n) \le \min\left\lbrace \frac{18}{5}\left(\frac{1763}{1000}\right)^n,\quad
+134\left(\frac{15159}{10000}\right)^n\right\rbrace.
 $$
 
 The [four-cell proof](../lean/SmallMachine1494Merging.lean) uses only the standard Lean axioms. The [fifteen-cell proof](../lean/SmallMachine1494MergingBound.lean) uses one compiler-trusted `native_decide` for a graph with 3,529,203 live nodes. The count of 291 possible endings and the proof that the checker suffices are kernel-checked independently of that computation.
@@ -55,7 +55,7 @@ After each observed output letter, retain the set of all possible new contents o
 Assign each live state $s$ a positive integer weight $w(s)$ and the rejecting state zero. The weights were obtained by counting 16-tick paths from each state. The minimum live weight is 5,073 and the initial weight is 24,655. Lean verifies the entries directly by checking a local inequality at every state, where $s_a$ is the successor on letter $a$.
 
 $$
-1000\bigl(w(s_A)+w(s_B)+w(s_C)\bigr)\le1763\,w(s).
+1000\bigl(w(s_A)+w(s_B)+w(s_C)\bigr)\le 1763 \cdot w(s).
 $$
 
 Induction gives at most $(24655/5073)(1763/1000)^m$ surviving words of length $m$ from the initial state. This uses only integer inequalities.
@@ -67,18 +67,18 @@ C(n)\le 4\frac{24655}{5073}\left(\frac{1763}{1000}\right)^{n-3}
 \le \frac{18}{5}\left(\frac{1763}{1000}\right)^n.
 $$
 
-For smaller widths the input count suffices. The same cover works for all $0\le x<2^n$, including shorter seeds.
+For smaller widths the input count suffices. The same cover works for all $0\le x\lt 2^n$, including shorter seeds.
 
 ## Fifteen cells and the 291 endings
 
 [Claude’s fifteen-cell calculation](https://github.com/smangano/numlogic/blob/4195131/claude/review/checks/merged-search/stripd.cpp) keeps the possible contents of the strip together with the gap clock of its **output**. The first node allows all $2^{15}$ contents. For each incoming state and each possible content, scan the fifteen bits from low to high. The observed outgoing letter selects an edge. Discard moves forbidden by the gap clock. On a real column the [single-cell gap theorem](../lean/SmallMachine1494Gap.lean) guarantees that no actual move is discarded.
 
-The [Lean generator and checker](../lean/SmallMachine1494Strip15Graph.lean) reconstruct the graph using a [table derived from 1494](../lean/SmallMachine1494Strip15Table.lean). Node zero is an extra dead node. Sixty rounds of path counting supply candidate weights. The checker verifies the following facts with integers, including the initial and minimum weight conditions for some $s>0$.
+The [Lean generator and checker](../lean/SmallMachine1494Strip15Graph.lean) reconstruct the graph using a [table derived from 1494](../lean/SmallMachine1494Strip15Table.lean). Node zero is an extra dead node. Sixty rounds of path counting supply candidate weights. The checker verifies the following facts with integers, including the initial and minimum weight conditions for some $s\gt 0$.
 
 $$
 w(\mathrm{initial})\le155.65s,\quad
 w(i)\ge s\ \text{for every nonempty node},\quad
-10000\sum_{a\in\{A,B,C\}}w(i_a)\le15159w(i).
+10000\sum_{a\in\lbrace A,B,C\rbrace}w(i_a)\le15159w(i).
 $$
 
 It also checks each possible content under all three incoming letters. Whenever the output is allowed, the successor must have the correct clock and contain the updated bits. [Soundness](../lean/SmallMachine1494Strip15Sound.lean) needs only inclusion. Extra contents or edges could weaken the bound but cannot invalidate it. The [strip simulation](../lean/SmallMachine1494Strip15Scan.lean) and [path count](../lean/SmallMachine1494Strip15Paths.lean) now give at most $155.65(1.5159)^m$ possible prefixes of length $m$.
@@ -94,10 +94,10 @@ For example, the padded two-bit inputs 00, 01, 10 and 11 produce AA, CB, BB and 
 Multiplying by this count gives the sharper form `merging15_exact` for $m\ge0$.
 
 $$
-C(m+14)\le291\cdot155.65\,(1.5159)^m.
+C(m+14)\le291 \cdot 155.65 \cdot (1.5159)^m.
 $$
 
-The coefficient after dividing by $1.5159^{14}$ is about $133.8611$. Rounding up to $134$ and using the input count for $n<14$ gives the simpler all-width bound. At 50 bits the sharper form gives 144,604,570,705 classes at most.
+The coefficient after dividing by $1.5159^{14}$ is about $133.8611$. Rounding up to $134$ and using the input count for $n\lt 14$ gives the simpler all-width bound. At 50 bits the sharper form gives 144,604,570,705 classes at most.
 
 ## Consequences and limits
 
