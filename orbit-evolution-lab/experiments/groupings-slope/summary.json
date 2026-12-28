@@ -1,0 +1,376 @@
+{
+  "beams": [
+    {
+      "admitted": 42698,
+      "attempts": 100000,
+      "bestA": 304,
+      "bestAllowance": "9/4",
+      "bestAt": 72083,
+      "bestGroups": 144,
+      "bestRate": "1/4",
+      "bestStates": 598,
+      "cap": 1024,
+      "maxCuts": 5987,
+      "maxStates": 1024,
+      "policy": "beam",
+      "rates": {
+        "1": 28,
+        "1/4": 42670
+      },
+      "rounds": 178
+    },
+    {
+      "admitted": 42837,
+      "attempts": 100000,
+      "bestA": 304,
+      "bestAllowance": "9/4",
+      "bestAt": 72083,
+      "bestGroups": 144,
+      "bestRate": "1/4",
+      "bestStates": 598,
+      "cap": 65536,
+      "maxCuts": 10048,
+      "maxStates": 1644,
+      "policy": "wide",
+      "rates": {
+        "1": 28,
+        "1/4": 42809
+      },
+      "rounds": 176
+    }
+  ],
+  "code": 1494,
+  "cycle": [
+    {
+      "K": "0",
+      "cuts": 23,
+      "cycleLength": 1,
+      "edges": 6,
+      "forward": 16,
+      "groups": 3,
+      "rate": "1",
+      "splits": 0,
+      "states": 5
+    },
+    {
+      "K": "0",
+      "cuts": 45,
+      "cycleLength": 1,
+      "edges": 8,
+      "forward": 29,
+      "groups": 4,
+      "rate": "1",
+      "splits": 1,
+      "states": 10
+    },
+    {
+      "K": "9/4",
+      "cuts": 79,
+      "cycleLength": 4,
+      "edges": 9,
+      "forward": 50,
+      "groups": 5,
+      "rate": "1/4",
+      "splits": 2,
+      "states": 19
+    },
+    {
+      "K": "9/4",
+      "cuts": 160,
+      "cycleLength": 4,
+      "edges": 11,
+      "forward": 102,
+      "groups": 6,
+      "rate": "1/4",
+      "splits": 3,
+      "states": 36
+    },
+    {
+      "K": "9/4",
+      "cuts": 288,
+      "cycleLength": 4,
+      "edges": 13,
+      "forward": 189,
+      "groups": 7,
+      "rate": "1/4",
+      "splits": 4,
+      "states": 66
+    },
+    {
+      "K": "9/4",
+      "cuts": 539,
+      "cycleLength": 4,
+      "edges": 15,
+      "forward": 364,
+      "groups": 8,
+      "rate": "1/4",
+      "splits": 5,
+      "states": 115
+    },
+    {
+      "K": "9/4",
+      "cuts": 539,
+      "cycleLength": 4,
+      "edges": 16,
+      "forward": 364,
+      "groups": 9,
+      "rate": "1/4",
+      "splits": 6,
+      "states": 115
+    },
+    {
+      "K": "9/4",
+      "cuts": 967,
+      "cycleLength": 4,
+      "edges": 18,
+      "forward": 669,
+      "groups": 10,
+      "rate": "1/4",
+      "splits": 7,
+      "states": 197
+    },
+    {
+      "K": "9/4",
+      "cuts": 1681,
+      "cycleLength": 4,
+      "edges": 20,
+      "forward": 1204,
+      "groups": 11,
+      "rate": "1/4",
+      "splits": 8,
+      "states": 334
+    },
+    {
+      "K": "9/4",
+      "cuts": 2952,
+      "cycleLength": 4,
+      "edges": 22,
+      "forward": 2197,
+      "groups": 12,
+      "rate": "1/4",
+      "splits": 9,
+      "states": 553
+    },
+    {
+      "K": "9/4",
+      "cuts": 5060,
+      "cycleLength": 4,
+      "edges": 23,
+      "forward": 3837,
+      "groups": 13,
+      "rate": "1/4",
+      "splits": 10,
+      "states": 904
+    },
+    {
+      "K": "9/4",
+      "cuts": 8518,
+      "cycleLength": 4,
+      "edges": 25,
+      "forward": 6591,
+      "groups": 14,
+      "rate": "1/4",
+      "splits": 11,
+      "states": 1454
+    },
+    {
+      "K": "9/4",
+      "cuts": 14208,
+      "cycleLength": 4,
+      "edges": 27,
+      "forward": 11255,
+      "groups": 15,
+      "rate": "1/4",
+      "splits": 12,
+      "states": 2305
+    },
+    {
+      "K": "9/4",
+      "cuts": 23495,
+      "cycleLength": 4,
+      "edges": 29,
+      "forward": 18927,
+      "groups": 16,
+      "rate": "1/4",
+      "splits": 13,
+      "states": 3612
+    },
+    {
+      "K": "9/4",
+      "cuts": 38722,
+      "cycleLength": 4,
+      "edges": 30,
+      "forward": 31584,
+      "groups": 17,
+      "rate": "1/4",
+      "splits": 14,
+      "states": 5665
+    },
+    {
+      "K": "9/4",
+      "cuts": 63604,
+      "cycleLength": 4,
+      "edges": 32,
+      "forward": 52559,
+      "groups": 18,
+      "rate": "1/4",
+      "splits": 15,
+      "states": 8817
+    },
+    {
+      "K": "9/4",
+      "cuts": 103165,
+      "cycleLength": 4,
+      "edges": 34,
+      "forward": 86536,
+      "groups": 19,
+      "rate": "1/4",
+      "splits": 16,
+      "states": 13681
+    },
+    {
+      "K": "9/4",
+      "cuts": 167418,
+      "cycleLength": 4,
+      "edges": 36,
+      "forward": 141849,
+      "groups": 20,
+      "rate": "1/4",
+      "splits": 17,
+      "states": 21103
+    },
+    {
+      "K": "9/4",
+      "cuts": 167418,
+      "cycleLength": 4,
+      "edges": 37,
+      "forward": 141849,
+      "groups": 21,
+      "rate": "1/4",
+      "splits": 18,
+      "states": 21103
+    },
+    {
+      "K": "9/4",
+      "cuts": 269226,
+      "cycleLength": 4,
+      "edges": 39,
+      "forward": 229400,
+      "groups": 22,
+      "rate": "1/4",
+      "splits": 19,
+      "states": 32416
+    },
+    {
+      "K": "9/4",
+      "cuts": 428623,
+      "cycleLength": 4,
+      "edges": 41,
+      "forward": 368505,
+      "groups": 23,
+      "rate": "1/4",
+      "splits": 20,
+      "states": 49539
+    },
+    {
+      "K": "9/4",
+      "cuts": 679841,
+      "cycleLength": 4,
+      "edges": 43,
+      "forward": 589437,
+      "groups": 24,
+      "rate": "1/4",
+      "splits": 21,
+      "states": 75568
+    },
+    {
+      "K": "9/4",
+      "cuts": 1077312,
+      "cycleLength": 4,
+      "edges": 44,
+      "forward": 939179,
+      "groups": 25,
+      "rate": "1/4",
+      "splits": 22,
+      "states": 114928
+    },
+    {
+      "K": "9/4",
+      "cuts": 1696784,
+      "cycleLength": 4,
+      "edges": 46,
+      "forward": 1488047,
+      "groups": 26,
+      "rate": "1/4",
+      "splits": 23,
+      "states": 174320
+    },
+    {
+      "K": "9/4",
+      "cuts": 2663832,
+      "cycleLength": 4,
+      "edges": 48,
+      "forward": 2351627,
+      "groups": 27,
+      "rate": "1/4",
+      "splits": 24,
+      "states": 263782
+    },
+    {
+      "K": "9/4",
+      "cuts": 4170435,
+      "cycleLength": 4,
+      "edges": 50,
+      "forward": 3698345,
+      "groups": 28,
+      "rate": "1/4",
+      "splits": 25,
+      "states": 398205
+    },
+    {
+      "K": "9/4",
+      "cuts": 4170435,
+      "cycleLength": 4,
+      "edges": 51,
+      "forward": 3698345,
+      "groups": 29,
+      "rate": "1/4",
+      "splits": 26,
+      "states": 398205
+    },
+    {
+      "K": "9/4",
+      "cuts": 4170435,
+      "cycleLength": 4,
+      "edges": 53,
+      "forward": 3698345,
+      "groups": 30,
+      "rate": "1/4",
+      "splits": 27,
+      "states": 398205
+    },
+    {
+      "K": "9/4",
+      "cuts": 6505053,
+      "cycleLength": 4,
+      "edges": 55,
+      "forward": 5793442,
+      "groups": 31,
+      "rate": "1/4",
+      "splits": 28,
+      "states": 600014
+    },
+    {
+      "K": "9/4",
+      "cuts": 10107627,
+      "cycleLength": 4,
+      "edges": 57,
+      "forward": 9045785,
+      "groups": 32,
+      "rate": "1/4",
+      "splits": 29,
+      "states": 902390
+    }
+  ],
+  "nextStates": 1354627
+}

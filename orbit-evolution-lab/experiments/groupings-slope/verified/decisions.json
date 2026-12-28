@@ -1,0 +1,51 @@
+{
+  "beam": {
+    "attempts": 100000,
+    "best": 72083,
+    "duplicate_rebuilds": 882,
+    "final_frontier": [
+      99959,
+      99936,
+      99937
+    ],
+    "parents": 838,
+    "reconstructed": 841,
+    "rounds": 178,
+    "statuses": {
+      "duplicate": 16102,
+      "empty": 41055,
+      "memory": 145,
+      "ok": 42698
+    },
+    "tie_groups": 221,
+    "tie_readers": 7502,
+    "unprocessed": 534
+  },
+  "cycle": {
+    "genericCoverageThroughSplit": 18
+  },
+  "wide": {
+    "attempts": 100000,
+    "best": 72083,
+    "duplicate_rebuilds": 883,
+    "final_frontier": [
+      99987,
+      99975,
+      99988,
+      99990,
+      99991,
+      99992
+    ],
+    "parents": 842,
+    "reconstructed": 848,
+    "rounds": 176,
+    "statuses": {
+      "duplicate": 16134,
+      "empty": 41029,
+      "ok": 42837
+    },
+    "tie_groups": 226,
+    "tie_readers": 8006,
+    "unprocessed": 1624
+  }
+}
