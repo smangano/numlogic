@@ -1,0 +1,14 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["1494   /   Comparing two archives and four controls", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation > Evaluate Notebook to read the saved statistics and move graphs. Uniform and Directed each use a single run shared across seeds.", "Text"],
+ Cell[BoxData[RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory","[","]"}], ",", "\"ExpandedGrouping.wl\""}], "}"}], "]"}], "]"}]], "Input", InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`ExpandedGrouping`ExpandedGroupingView", "[", "]"}]], "Input"],
+ Cell["Reading the comparison", "Section"],
+ Cell["Start with seed 2 at 64 states. Follow the row for Structure from left to right, then switch to 128 states and compare Uniform and Directed. G adds one bit and S removes two bits. Start includes every group in the winning graph. Each column counts the groups still reachable after that prefix. A zero proves impossibility. A positive number leaves the question open because successive edges may come from different inputs.", "Text"],
+ Cell["Open the ancestry table at seed 2 and cap 64. Compare attempts 3444 and 5438. The extra state bought no immediate improvement. The largest group fell from 63 to 59, so the structural archive kept the new reader separately. Its child at 14281 rules out GSSGGG. Equal Word set numbers within a table mean identical missing sequences through length five. G, S and Zero count groups with each move on inputs 0–255.", "Text"],
+ Cell["A cap of 128, for example, includes readers with up to 128 states. Memory counts states, including the five fixed states. First hits give the earliest attempt at each rate threshold within the cap. A dash means no hit. Ancestry counts the winner and each distinct ancestor once. Peak gives their largest state count. Search could reach 1,024 states even for a small winner.", "Text"],
+ Cell["The first method wins a pair when its exact rate ρ is lower for the same seed and cap. K is the additive allowance in the width bound. A counts admitted sequences of gains and shrinks through length eight. K and A help rank individual readers but do not break rate ties in this table.", "Text"],
+ Cell["Archive groups readers by the exact set of missing move sequences through length five. Structure uses counts of input groups per move and the largest group size on inputs 0–255. Both keys include a memory band. The two cell columns count occupied keys for the same admitted readers across the whole run. The last three columns count distinct parents sampled, joins attempted and distinct children admitted from joins.", "Text"]
+}, WindowTitle -> "Orbit Evolution Lab   |   Expanded 1494 comparison", WindowSize -> {1040, 900},
+ CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]

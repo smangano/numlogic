@@ -1,0 +1,64 @@
+{
+  "concrete_edges_checked": 649002,
+  "direct": {
+    "directed": {
+      "128": {
+        "admits": false,
+        "states": 120
+      },
+      "256": {
+        "admits": false,
+        "states": 218
+      },
+      "64": {
+        "admits": true,
+        "states": 19
+      }
+    },
+    "uniform": {
+      "128": {
+        "admits": false,
+        "states": 94
+      },
+      "256": {
+        "admits": false,
+        "states": 170
+      },
+      "64": {
+        "admits": true,
+        "states": 26
+      }
+    }
+  },
+  "distinct": 108167,
+  "first_occurrence": {
+    "directed-0": 706,
+    "neutral-0": 6689,
+    "neutral-1": 5963,
+    "neutral-2": 5487,
+    "neutral-3": 6251,
+    "neutral-4": 5588,
+    "neutral-5": 6212,
+    "neutral-6": 5498,
+    "neutral-7": 5365,
+    "random-0": 8188,
+    "random-1": 7737,
+    "random-2": 7584,
+    "random-3": 7606,
+    "random-4": 7442,
+    "random-5": 7395,
+    "random-6": 7180,
+    "random-7": 7274,
+    "uniform-0": 2
+  },
+  "key": "structure-2-64",
+  "paths_sha256": "5ae7e1e641850174026c92bfdf7a7f7cd49f39de5d7250cfbaaf321fa2faf67d",
+  "word": [
+    1,
+    -2,
+    -2,
+    1,
+    1,
+    1
+  ]
+}

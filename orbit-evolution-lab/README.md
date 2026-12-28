@@ -6,6 +6,8 @@
 
 Orbit Evolution Lab will evolve small programs that investigate integer machines. They can propose a new way to read a word of bits, a relationship between two machines, a quantity that decreases, or a way of assembling a proof. Future generations can reuse their work. Each claim carries its own evidence.
 
+**[Expanded 1494 experiment](experiments/groupings-expanded/RESULTS.md).** Grouping by the structure of the inputs gave a 29-state reader that rules out GSSGGG for every input. None of the 108,167 distinct control readers up to 64 states detected that restriction. Both direct methods detected it at the next reporting cap. The best growth rate remains 1/4. [Trace the six moves in Wolfram](wolfram/ExpandedGrouping.nb).
+
 **[1494 grouping pilot](experiments/groupings-1494/RESULTS.md).** Evolution recovered the same 19-state proof reader as directed refinement in two of eight runs. No evolved winner improved the direct rate or excluded a sequence missed by the controls. The 91 historical patterns remain sealed. [Compare all five methods and trace a winning lineage in Wolfram](wolfram/GroupingPilot.nb).
 
 **[Lean coverage checkpoint](milestones/M15-coverage.md).** A program can now submit its own grouping of words and graph of allowed transitions. Lean checks every guarded tick at arbitrary width. The hand-supplied 1494 example is a control. [How to assess discovery separately from speed](milestones/M15-coverage.md#how-this-helps-discovery).

@@ -1,0 +1,55 @@
+import OELGroupingMoves
+import OELCoverageIndex
+open SmallMachineSlow
+open SmallMachineRegular (width)
+open OELCoverage (Reader last Index Indexed)
+open OELGrouping
+
+namespace Test1494
+
+def witness (_i _j : Fin 8) : Option Nat :=
+  match _i.val with | 0 => (match _j.val with | 0 => some 0 | 1 => none | 2 => none | 3 => none | 4 => none | 5 => none | 6 => none | _ => none) | 1 => (match _j.val with | 0 => none | 1 => none | 2 => some 1 | 3 => none | 4 => some 2 | 5 => some 4 | 6 => none | _ => none) | 2 => (match _j.val with | 0 => some 3 | 1 => some 6 | 2 => some 201 | 3 => some 29 | 4 => some 25 | 5 => some 412 | 6 => some 50 | _ => some 233) | 3 => (match _j.val with | 0 => none | 1 => some 5 | 2 => some 10 | 3 => none | 4 => some 164 | 5 => some 82 | 6 => some 41 | _ => none) | 4 => (match _j.val with | 0 => none | 1 => none | 2 => none | 3 => none | 4 => none | 5 => some 7 | 6 => none | _ => none) | 5 => (match _j.val with | 0 => none | 1 => none | 2 => some 14 | 3 => none | 4 => none | 5 => none | 6 => none | _ => none) | 6 => (match _j.val with | 0 => none | 1 => some 15 | 2 => some 23 | 3 => some 30 | 4 => some 185 | 5 => some 2972 | 6 => some 121 | _ => some 242) | _ => (match _j.val with | 0 => none | 1 => none | 2 => none | 3 => none | 4 => some 47 | 5 => some 94 | 6 => none | _ => none)
+
+def graph : Graph 8 where
+  move _i := match _i.val with | 0 => 0 | 1 => 1 | 2 => -2 | 3 => -2 | 4 => 1 | 5 => 1 | 6 => -2 | _ => 1
+  edge i j := (witness i j).isSome
+
+def label (_i : Fin 24) : Fin 8 := match _i.val with | 0 => 0 | 1 => 0 | 2 => 1 | 3 => 1 | 4 => 0 | 5 => 2 | 6 => 0 | 7 => 2 | 8 => 3 | 9 => 4 | 10 => 0 | 11 => 3 | 12 => 5 | 13 => 0 | 14 => 6 | 15 => 0 | 16 => 0 | 17 => 6 | 18 => 0 | 19 => 5 | 20 => 4 | 21 => 7 | 22 => 2 | _ => 2
+def reader : Reader 24 where
+  root := 0
+  step _i b := match _i.val with | 0 => if b = 0 then 1 else 2 | 1 => if b = 0 then 1 else 3 | 2 => if b = 0 then 4 else 5 | 3 => if b = 0 then 6 else 7 | 4 => if b = 0 then 1 else 8 | 5 => if b = 0 then 1 else 9 | 6 => if b = 0 then 10 else 11 | 7 => if b = 0 then 1 else 12 | 8 => if b = 0 then 1 else 2 | 9 => if b = 0 then 13 else 14 | 10 => if b = 0 then 15 else 2 | 11 => if b = 0 then 1 else 3 | 12 => if b = 0 then 16 else 17 | 13 => if b = 0 then 10 else 17 | 14 => if b = 0 then 18 else 19 | 15 => if b = 0 then 1 else 2 | 16 => if b = 0 then 1 else 14 | 17 => if b = 0 then 18 else 20 | 18 => if b = 0 then 1 else 21 | 19 => if b = 0 then 16 else 22 | 20 => if b = 0 then 13 else 23 | 21 => if b = 0 then 13 else 14 | 22 => if b = 0 then 1 else 3 | _ => if b = 0 then 1 else 2
+  pay _ _ := 1
+  finish _ := 0
+  label u := (label u).val
+
+def vertex (x : Nat) := label (last reader reader.root x)
+def pairs : List (State × Fin 24) := [(0, 1), (1, 2), (1, 3), (2, 4), (0, 5), (2, 6), (0, 7), (0, 8), (1, 9), (0, 10), (0, 11), (1, 12), (2, 13), (0, 14), (0, 15), (2, 16), (0, 17), (0, 18), (1, 19), (1, 20), (1, 21), (0, 22), (0, 23)]
+def tree : Index 24 := (.node (.node (.node (.node (.node (.node (.node (.node .nil (⟨0, 1, 0, false⟩, -1) .nil) (⟨0, 1, 0, true⟩, -1) (.node .nil (⟨0, 1, 1, false⟩, -1) .nil)) (⟨0, 1, 2, true⟩, -3) (.node (.node .nil (⟨0, 1, 3, true⟩, -3) .nil) (⟨0, 1, 5, false⟩, -1) .nil)) (⟨0, 1, 5, true⟩, -1) (.node (.node (.node .nil (⟨0, 1, 7, false⟩, -1) .nil) (⟨0, 1, 7, true⟩, -1) .nil) (⟨0, 1, 8, true⟩, -3) (.node (.node .nil (⟨0, 1, 9, true⟩, -3) .nil) (⟨0, 1, 10, false⟩, -1) .nil))) (⟨0, 1, 11, true⟩, -3) (.node (.node (.node (.node .nil (⟨0, 1, 12, true⟩, -3) .nil) (⟨0, 1, 14, true⟩, -3) .nil) (⟨0, 1, 15, false⟩, -1) (.node (.node .nil (⟨0, 1, 17, true⟩, -3) .nil) (⟨0, 1, 19, true⟩, -3) .nil)) (⟨0, 1, 20, true⟩, -3) (.node (.node (.node .nil (⟨0, 1, 21, true⟩, -3) .nil) (⟨0, 1, 22, false⟩, -1) .nil) (⟨0, 1, 22, true⟩, -1) (.node (.node .nil (⟨0, 1, 23, false⟩, -1) .nil) (⟨0, 1, 23, true⟩, -1) .nil)))) (⟨0, 5, 0, true⟩, -2) (.node (.node (.node (.node (.node .nil (⟨0, 5, 1, false⟩, -1) .nil) (⟨0, 5, 8, true⟩, -2) .nil) (⟨0, 5, 11, true⟩, -2) (.node (.node .nil (⟨0, 5, 14, true⟩, -2) .nil) (⟨0, 5, 17, true⟩, -2) .nil)) (⟨0, 5, 18, false⟩, -1) (.node (.node (.node .nil (⟨0, 5, 22, true⟩, -2) .nil) (⟨0, 5, 23, true⟩, -2) .nil) (⟨0, 7, 2, true⟩, -2) (.node (.node .nil (⟨0, 7, 3, true⟩, -2) .nil) (⟨0, 7, 4, false⟩, -1) .nil))) (⟨0, 7, 6, false⟩, -1) (.node (.node (.node (.node .nil (⟨0, 7, 9, true⟩, -2) .nil) (⟨0, 7, 12, true⟩, -2) .nil) (⟨0, 7, 13, false⟩, -1) (.node (.node .nil (⟨0, 7, 16, false⟩, -1) .nil) (⟨0, 7, 21, true⟩, -2) .nil)) (⟨0, 8, 2, true⟩, -2) (.node (.node (.node .nil (⟨0, 8, 3, true⟩, -2) .nil) (⟨0, 8, 4, false⟩, -1) .nil) (⟨0, 8, 6, false⟩, -1) (.node (.node .nil (⟨0, 8, 13, false⟩, -1) .nil) (⟨0, 8, 16, false⟩, -1) .nil))))) (⟨0, 8, 19, true⟩, -2) (.node (.node (.node (.node (.node (.node .nil (⟨0, 8, 20, true⟩, -2) .nil) (⟨0, 10, 9, false⟩, -1) .nil) (⟨0, 10, 9, true⟩, -1) (.node (.node .nil (⟨0, 10, 12, false⟩, -1) .nil) (⟨0, 10, 12, true⟩, -1) .nil)) (⟨0, 10, 19, false⟩, -1) (.node (.node (.node .nil (⟨0, 10, 19, true⟩, -1) .nil) (⟨0, 10, 20, false⟩, -1) .nil) (⟨0, 10, 20, true⟩, -1) (.node (.node .nil (⟨0, 11, 1, false⟩, -1) .nil) (⟨0, 11, 5, true⟩, -2) .nil))) (⟨0, 11, 7, true⟩, -2) (.node (.node (.node (.node .nil (⟨0, 11, 14, true⟩, -2) .nil) (⟨0, 11, 17, true⟩, -2) .nil) (⟨0, 11, 18, false⟩, -1) (.node (.node .nil (⟨0, 14, 2, true⟩, -2) .nil) (⟨0, 14, 3, true⟩, -2) .nil)) (⟨0, 14, 4, false⟩, -1) (.node (.node (.node .nil (⟨0, 14, 6, false⟩, -1) .nil) (⟨0, 14, 13, false⟩, -1) .nil) (⟨0, 14, 16, false⟩, -1) (.node (.node .nil (⟨0, 14, 19, true⟩, -2) .nil) (⟨0, 14, 20, true⟩, -2) .nil)))) (⟨0, 14, 21, true⟩, -2) (.node (.node (.node (.node (.node .nil (⟨0, 15, 9, true⟩, -2) .nil) (⟨0, 15, 12, true⟩, -2) .nil) (⟨0, 15, 13, false⟩, -1) (.node (.node .nil (⟨0, 15, 16, false⟩, -1) .nil) (⟨0, 15, 19, true⟩, -2) .nil)) (⟨0, 15, 20, true⟩, -2) (.node (.node (.node .nil (⟨0, 17, 1, false⟩, -1) .nil) (⟨0, 17, 5, true⟩, -2) .nil) (⟨0, 17, 7, true⟩, -2) (.node (.node .nil (⟨0, 17, 8, true⟩, -2) .nil) (⟨0, 17, 11, true⟩, -2) .nil))) (⟨0, 17, 14, true⟩, -2) (.node (.node (.node (.node .nil (⟨0, 17, 17, true⟩, -2) .nil) (⟨0, 17, 18, false⟩, -1) .nil) (⟨0, 18, 1, false⟩, -1) (.node (.node .nil (⟨0, 18, 2, true⟩, -3) .nil) (⟨0, 18, 3, true⟩, -3) .nil)) (⟨0, 18, 5, true⟩, -3) (.node (.node (.node .nil (⟨0, 18, 7, true⟩, -3) .nil) (⟨0, 18, 8, true⟩, -3) .nil) (⟨0, 18, 10, false⟩, -1) (.node (.node .nil (⟨0, 18, 11, true⟩, -3) .nil) (⟨0, 18, 14, true⟩, -3) .nil)))))) (⟨0, 18, 17, true⟩, -3) (.node (.node (.node (.node (.node (.node (.node .nil (⟨0, 18, 19, true⟩, -3) .nil) (⟨0, 18, 20, true⟩, -3) .nil) (⟨0, 18, 21, true⟩, -3) (.node (.node .nil (⟨0, 22, 1, false⟩, -1) .nil) (⟨0, 22, 8, true⟩, -2) .nil)) (⟨0, 22, 11, true⟩, -2) (.node (.node (.node .nil (⟨0, 22, 14, true⟩, -2) .nil) (⟨0, 22, 17, true⟩, -2) .nil) (⟨0, 22, 18, false⟩, -1) (.node (.node .nil (⟨0, 23, 3, true⟩, -2) .nil) (⟨0, 23, 6, false⟩, -1) .nil))) (⟨0, 23, 13, false⟩, -1) (.node (.node (.node (.node .nil (⟨0, 23, 21, true⟩, -2) .nil) (⟨1, 2, 0, false⟩, -1) .nil) (⟨1, 2, 0, true⟩, -1) (.node (.node .nil (⟨1, 2, 8, false⟩, -1) .nil) (⟨1, 2, 8, true⟩, -1) .nil)) (⟨1, 2, 11, false⟩, -1) (.node (.node (.node .nil (⟨1, 2, 11, true⟩, -1) .nil) (⟨1, 2, 14, false⟩, -1) .nil) (⟨1, 2, 14, true⟩, -1) (.node (.node .nil (⟨1, 2, 17, false⟩, -1) .nil) (⟨1, 2, 17, true⟩, -1) .nil)))) (⟨1, 2, 22, false⟩, -1) (.node (.node (.node (.node (.node .nil (⟨1, 2, 22, true⟩, -1) .nil) (⟨1, 2, 23, false⟩, -1) .nil) (⟨1, 2, 23, true⟩, -1) (.node (.node .nil (⟨1, 3, 2, false⟩, -1) .nil) (⟨1, 3, 2, true⟩, -1) .nil)) (⟨1, 3, 3, false⟩, -1) (.node (.node (.node .nil (⟨1, 3, 3, true⟩, -1) .nil) (⟨1, 3, 9, false⟩, -1) .nil) (⟨1, 3, 9, true⟩, -1) (.node (.node .nil (⟨1, 3, 12, false⟩, -1) .nil) (⟨1, 3, 12, true⟩, -1) .nil))) (⟨1, 3, 21, false⟩, -1) (.node (.node (.node (.node .nil (⟨1, 3, 21, true⟩, -1) .nil) (⟨1, 9, 3, false⟩, -1) .nil) (⟨1, 9, 3, true⟩, -1) (.node (.node .nil (⟨1, 9, 21, false⟩, -1) .nil) (⟨1, 9, 21, true⟩, -1) .nil)) (⟨1, 12, 8, false⟩, -1) (.node (.node (.node .nil (⟨1, 12, 8, true⟩, -1) .nil) (⟨1, 12, 11, false⟩, -1) .nil) (⟨1, 12, 11, true⟩, -1) (.node (.node .nil (⟨1, 12, 14, false⟩, -1) .nil) (⟨1, 12, 14, true⟩, -1) .nil))))) (⟨1, 12, 17, false⟩, -1) (.node (.node (.node (.node (.node (.node .nil (⟨1, 12, 17, true⟩, -1) .nil) (⟨1, 19, 8, false⟩, -1) .nil) (⟨1, 19, 8, true⟩, -1) (.node (.node .nil (⟨1, 19, 11, false⟩, -1) .nil) (⟨1, 19, 11, true⟩, -1) .nil)) (⟨1, 19, 14, false⟩, -1) (.node (.node (.node .nil (⟨1, 19, 14, true⟩, -1) .nil) (⟨1, 19, 17, false⟩, -1) .nil) (⟨1, 19, 17, true⟩, -1) (.node (.node .nil (⟨1, 20, 3, false⟩, -1) .nil) (⟨1, 20, 3, true⟩, -1) .nil))) (⟨1, 20, 21, false⟩, -1) (.node (.node (.node (.node .nil (⟨1, 20, 21, true⟩, -1) .nil) (⟨1, 21, 2, false⟩, -1) .nil) (⟨1, 21, 2, true⟩, -1) (.node (.node .nil (⟨1, 21, 3, false⟩, -1) .nil) (⟨1, 21, 3, true⟩, -1) .nil)) (⟨2, 4, 2, false⟩, -1) (.node (.node (.node .nil (⟨2, 4, 2, true⟩, -1) .nil) (⟨2, 4, 3, false⟩, -1) .nil) (⟨2, 4, 3, true⟩, -1) (.node (.node .nil (⟨2, 4, 19, false⟩, -1) .nil) (⟨2, 4, 19, true⟩, -1) .nil)))) (⟨2, 4, 20, false⟩, -1) (.node (.node (.node (.node (.node .nil (⟨2, 4, 20, true⟩, -1) .nil) (⟨2, 6, 5, false⟩, -1) .nil) (⟨2, 6, 5, true⟩, -1) (.node (.node .nil (⟨2, 6, 7, false⟩, -1) .nil) (⟨2, 6, 7, true⟩, -1) .nil)) (⟨2, 6, 14, false⟩, -1) (.node (.node (.node .nil (⟨2, 6, 14, true⟩, -1) .nil) (⟨2, 6, 17, false⟩, -1) .nil) (⟨2, 6, 17, true⟩, -1) (.node (.node .nil (⟨2, 13, 5, false⟩, -1) .nil) (⟨2, 13, 5, true⟩, -1) .nil))) (⟨2, 13, 7, false⟩, -1) (.node (.node (.node (.node .nil (⟨2, 13, 7, true⟩, -1) .nil) (⟨2, 13, 14, false⟩, -1) .nil) (⟨2, 13, 14, true⟩, -1) (.node (.node .nil (⟨2, 16, 2, false⟩, -1) .nil) (⟨2, 16, 2, true⟩, -1) .nil)) (⟨2, 16, 3, false⟩, -1) (.node (.node (.node .nil (⟨2, 16, 3, true⟩, -1) .nil) (⟨2, 16, 19, false⟩, -1) .nil) (⟨2, 16, 19, true⟩, -1) (.node (.node .nil (⟨2, 16, 20, false⟩, -1) .nil) (⟨2, 16, 20, true⟩, -1) .nil)))))))
+def potential (_i : Fin 8) : Int := match _i.val with | 0 => 0 | 1 => 9 | 2 => 0 | 3 => 0 | 4 => 6 | 5 => 3 | 6 => 0 | _ => 9
+
+theorem exactMoves : MoveCheck 1494 reader (fun u => graph.move (label u)) pairs := by
+  decide +kernel
+theorem complete : Indexed 1494 reader (fun _ => true) graph.table tree 0 := by
+  decide +kernel
+theorem tracks : Tracks 1494 graph vertex :=
+  of_coverage complete.checked.sound (fun _ => rfl) exactMoves.sound
+
+-- No fictitious edges. A concrete input witnesses each submitted pair.
+theorem realized : ∀ i j, graph.edge i j = true →
+    let x := (witness i j).getD 0
+    vertex x = i ∧ vertex (tick 1494 x) = j := by
+  decide +kernel
+
+theorem feasible : Certificate graph (1) 4 9 potential := by decide +kernel
+theorem bound (x t : Nat) :
+    4 * ((width (run 1494 x t) : Int) - width x) ≤ (1) * t + 9 :=
+  tracks.bound feasible x t
+
+
+theorem excludes0 (x t : Nat) : trace 1494 x t ≠ [1, 1, 1, 1] :=
+  tracks.excludes (by decide +kernel) x t
+#print axioms excludes0
+
+#print axioms bound
+#print axioms realized
+end Test1494
