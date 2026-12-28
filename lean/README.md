@@ -304,6 +304,11 @@ For the [1494 two-loop criterion and short exclusions](../notes/1494-two-loops.m
 run `lake build --wfail SmallMachine1494SymbolicLoopBranches SmallMachine1494SymbolicLoopChecks SmallMachine1494SymbolicLoopBound`.
 These check closure under observed transitions, infinite histories for individual branches,
 the bound on graph return lengths and the exclusion of noncommuting returns of length at most two.
+For the [1494 lookahead game](../notes/1494-lookahead.md#replay),
+run `lake build --wfail SmallMachine1494LookaheadControl SmallMachine1494LookaheadLimit`.
+The kernel verifies the fixed-depth game, block reductions, compactness and the exact
+`000` / `21` threshold for every depth and window. The numerical proof packs sets of
+boundaries into integers and has no external solver or Python dependency.
 For the [1494 right wall, fixed intervals and lap profiles](../notes/1494-right-wall.md#replay),
 run `lake build --wfail SmallMachine1494RightOrbit`. These general bounds use induction.
 For the [315 classification, absorption and ranking proofs](../notes/315-independent.md#reproduction-and-limits),

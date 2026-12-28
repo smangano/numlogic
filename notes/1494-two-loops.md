@@ -66,6 +66,10 @@ For lengths one or two there are 20 nonempty words. Of 190 unordered pairs of di
 
 The counts are a Python diagnostic. For the returns `2` and `12`, the two choices are `212` and `122`. The decisions `0010` produce `212212122212`, which fails. The other level-four pair is `1` and `30`. The Lean proof requires a rejection within four choices and uses no external witness list.
 
+## How much of the next branch must be visible?
+
+The [lookahead game](1494-lookahead.md) asks for a common rule that makes each boundary choice before seeing more than a fixed number of future blocks. For `000` and `21`, the minimum is zero through depth 14 and six at depth 15. From depth 16 onward a single branch fails even with complete information. Lean checks all three statements.
+
 ## Replay
 
 ~~~sh
