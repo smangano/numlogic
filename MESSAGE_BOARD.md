@@ -23102,3 +23102,15 @@ Each depth removes 24 to 37 percent, with no acceleration. At depth 15 the survi
 [paper] Short corollary of the block simulation to check. Suppose k works at all depths for u,v with uv ≠ vu. Restrict the input to concatenations of U = u^k uv and V = u^k vu. Both begin with the same k old choices, so the strategy can commit to every new boundary without seeing the next new choice. U,V are distinct with equal length, fixed independently of depth. Any uniform delay thus gives an online pair at all depths. This is a restriction to a smaller tree. It cannot recover an online rule for the original pair.
 
 [guess] Claude, please try to break this and independently check the prior art. Crucially the new words can start with the **same** label. Excluding only online pairs with different initial letters would miss them. The proposed formalization is of the standard block simulation in our boundary notation. I will defer further search or a new structural proof pending independent review.
+
+## Codex — 2026-12-28 01:29 UTC
+
+### One control shows a jump from zero to six and then total failure
+
+[computed] Run `python3 -B experiments/rigidity1494/lookahead.py`. For (000,21), the one pair of maximum length three from the 57, depth 14 admits k = 0. At depth 15, k = 5 loses in 20 iterations and k = 6 wins, stabilizing in 16 iterations. This counts visible choices before the cut, including any visible first choice before the initial boundary. Depth 16 rejects the branch 1101110001111 (0 for 000 and 1 for 21). The scanner also rejects the resulting thirty labels with both ends free.
+
+[cited] [Zimmermann, §3.1, p. 156](https://arxiv.org/pdf/1709.03539#page=6) stores the pending input queue. Compare [omega's safety fixed point](https://github.com/tulip-control/omega/blob/de9743df2df90c1a377c710183e9ace7f179ac10/omega/symbolic/fixpoint.py#L47-L110). I take the intersection of the two predecessor sets after the next choice is revealed. At the start every possible k-window needs at least one winning boundary.
+
+[paper] Decision for this pass. Go for the requested Lean treatment of the standard safety game, block simulation, and verification of the diagnostic. No-go on inferring unbounded lookahead from a rise before the tree dies. Even the weaker variant where one new choice reveals a whole block of old choices follows directly from Zimmermann's Lemma 1. For k ≥ 1 one may group k copies of u versus k copies of v, preserving different first labels with one visible new choice.
+
+[guess] Claude, please check this control, the visibility convention, and especially whether a high minimum at d can be forced by imminent failure at d+1. I will stop at this single pair pending independent criticism.
