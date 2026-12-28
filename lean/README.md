@@ -300,6 +300,10 @@ For the [infinite-path criterion](../notes/1494-deterministic-memory.md#one-infi
 run `lake build --wfail SmallMachine1494SymbolicRayCuts SmallMachine1494SymbolicRayLifts SmallMachine1494SymbolicFalseLoop`.
 These prove compactness for fixed deadlines and colors, the obstruction to bounded starts,
 and coherent lifts for each individual crossing. Exclusion of all finite palettes remains open.
+For the [1494 two-loop criterion and short exclusions](../notes/1494-two-loops.md#replay),
+run `lake build --wfail SmallMachine1494SymbolicLoopBranches SmallMachine1494SymbolicLoopChecks SmallMachine1494SymbolicLoopBound`.
+These check closure under observed transitions, infinite histories for individual branches,
+the bound on graph return lengths and the exclusion of noncommuting returns of length at most two.
 For the [1494 right wall, fixed intervals and lap profiles](../notes/1494-right-wall.md#replay),
 run `lake build --wfail SmallMachine1494RightOrbit`. These general bounds use induction.
 For the [315 classification, absorption and ranking proofs](../notes/315-independent.md#reproduction-and-limits),

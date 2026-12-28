@@ -163,6 +163,8 @@ A free lift test asks for preimages of labels. It imposes no bound on the starti
 
 There is no inconsistency among the finite tests for any **one** splice. [`RecordRay.cross_history`](../lean/SmallMachine1494SymbolicRayLifts.lean) assembles an infinite succession of preimages for its entire continuation, using the one-sided version of [Salo and Törmä, Lemma 1, p. 4](https://villesalo.com/article/OSaULSoFFoCA.pdf#page=4). The bit at the left of each preimage remains free. Different splices can use different histories. The unresolved step is to show that a single finite palette cannot sustain this family of histories along a genuine record ray. Fictitious crossings alone do not prove that.
 
+The [two-loop test](1494-two-loops.md) strengthens the necessary condition for a full reader. All paths in the graph of observed transitions must lift, including every combination of two different return blocks after one genuine prefix. With $r$ live colors each of the two underlying loops can be shortened to at most $r$ labels in that graph. Lean rules out every noncommuting pair of lengths at most two. Longer loops remain open.
+
 ## Replay
 
 For the infinite-path argument and control, run the following from the repository root.
