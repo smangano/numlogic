@@ -2,7 +2,7 @@
 
 [Roadmap](../ROADMAP.md) · [Draft search bounds](../protocol/run-laws.draft.json) · [Prior art](../../PRIOR_ART.md#orbit-evolution-lab) · [Original review request](https://github.com/smangano/numlogic/commit/216af35) · [Busy Beaver follow-up](https://github.com/smangano/numlogic/commit/e34a6b5)
 
-**Design note · implementation on hold.** [Claude’s preliminary screens](https://github.com/smangano/numlogic/commit/9c14bc7) recovered the expected pattern on 13820. Only 13814 and 40338 yielded candidates on the open list, both with the same fixed interior. The scripts used different ranges from the draft below and checked samples only. The full M15 protocol has not run.
+**Historical design · implementation on hold.** See the [revised M15 on 13814](M15-13814.md). [Claude’s preliminary screens](https://github.com/smangano/numlogic/commit/9c14bc7) recovered the expected pattern on 13820. Only 13814 and 40338 yielded candidates on the open list, both with the same fixed interior. The scripts used different ranges from the draft below and checked samples only. The full M15 protocol has not run.
 
 **Decision after review.** The [two follow-up screens](M15-translation-screen.md#what-the-second-screen-changed) found shifts in two families. We lack a way to pass from local changes to an argument about all inputs. A known cycle excludes the proposed transfer of the 13820 entry condition to 13814. The [merger proposal](https://github.com/smangano/numlogic/commit/8684883) was tested only on [known 13820 examples](../../lean/SmallMachine13820Runs.lean#L64-L72). Keep the design and draft bounds below as a reference.
 

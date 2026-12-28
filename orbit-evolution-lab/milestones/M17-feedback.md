@@ -4,11 +4,11 @@
 
 **Demonstration.** A scoring program confidently recommends a bad method. The lab saves the counterexample, proposes a new measurement and checks whether the next generation makes better use of its budget.
 
-For [run-length rules](M15-run-laws.md), a concrete choice is which repeated pattern, domain or pair of compatible rules to examine next. Track newly covered cases on predeclared obligations and downstream uses in replayed proofs. Rewarding the number of rules alone would favor duplicates and arbitrarily narrow restrictions. Keep promising unused rules in the archive independently of their current score.
+For [proof attempts](M15-13814.md#what-an-attempt-contains), a concrete choice is which unresolved case to study and what new quantity to measure. Track newly covered cases on predeclared obligations and downstream uses in replayed proofs. Rewarding the number of rules alone would favor duplicates and arbitrarily narrow restrictions. Keep promising unused rules in the archive independently of their current score.
 
 ## Deliverables
 
-1. Begin with the fixed selection rule and archived failure cases. Fit simple trees using permitted generator, circuit and orbit information. Compare with a fixed schedule, random selection and directed search. Keep data collection, feature generation, fitting and search costs visible.
+1. Begin with the fixed selection rule and archived failure cases. Compare simple trees using generator, circuit and orbit information with trees that can also inspect earlier proof attempts. Exclude later results and withheld evidence. Compare with a fixed schedule, random selection and directed search. Keep data collection, feature generation, fitting and search costs visible.
 2. Search for new measurements and scoring programs on development groups. Combine useful features with earlier ones and refit. Test whether the evolved features add anything over the same learner under equal budgets. A checked training label can describe a particular proof procedure’s result. It cannot turn a timed-out search into a mathematical impossibility.
 3. Separately test evolving new machines that expose mistakes. Keep easy and intermediate examples in the mix. Compare a fixed curriculum, recorded challenges replayed in order and live generation. Log which generator created each task.
 4. Only combine changes that survived individual comparisons. Keep the independent verification rules, evidence ledger and hidden evaluation tasks outside the evolving populations.

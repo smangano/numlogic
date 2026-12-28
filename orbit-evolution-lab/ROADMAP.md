@@ -2,7 +2,7 @@
 
 [Project guide](README.md) · [First experiment](REDISCOVERY.md) · [Wolfram integration](wolfram/README.md) · [Research decision](../notes/orbit-evolution-lab.md#after-claudes-independent-review)
 
-**Current objective.** Build on [Shawn and Terry Ligocki’s Busy Beaver proof system](https://github.com/sligocki/busy-beaver/blob/8c498b4604c471f5a43a1318e96cb024aa5ffe3d/Code/Macro/Proof_System.py#L1079-L1146). Let a program recognize a repeated pattern on one orbit, prove a rule for a whole family of words and save the rule as an operation that later proofs can call. Start with [one known law on 13820](milestones/M15-run-laws.md). The long-term question is whether the library lets an evolving population build arguments that would otherwise be out of reach.
+**Current objective.** [M15 · Rediscover the proof of 13814](milestones/M15-13814.md). Can a later program use what an earlier argument left unresolved to invent a second measurement and prove it stays bounded? Give programs a fourth input **P**, the history of proof attempts, alongside the generator **G**, Boolean machine **B** and observations **O**. [Design under review](https://github.com/smangano/numlogic/commit/2883136). No experiments authorized by this roadmap.
 
 **Why these stages?** [Syntax-guided synthesis and Syndicate](../PRIOR_ART.md#orbit-evolution-lab) give precedents for proposing expressions, checking them and using counterexamples or invariants to improve them. The [M11 calibration](milestones/M11-referee.md#calibration-results) establishes proof generation for four supplied measurements. The later question is whether preserving a helper that has yet to solve anything changes what the search can prove after a new operation is available.
 
@@ -16,7 +16,7 @@ Numbers continue after [Orbit Lab M10](../orbit-lab/PROOF-SELECTION.md) so each 
 | [M12 · Candidate programs](milestones/M12-programs.md) | Can proposals reach the checker in budget, and can our controls distinguish methods? | M11 | [Ceiling reached](milestones/M12-programs.md#results-on-the-studio) |
 | [M13 · Rediscovery](milestones/M13-rediscovery.md) | Does inheritance help on intermediate tasks? Can any method prove an unresolved case? | M11–M12 | [Discovery complete](DISCOVERY.md) · comparison paused |
 | [M14 · Recover four known proofs](milestones/M14-regeneration.md) | Can the same search recover all four proofs from scanner rows alone? | M13 diagnostic | [Four verified](milestones/M14-regeneration.md#what-happened) |
-| [M15 · Discover and reuse run-length laws](milestones/M15-run-laws.md) | Can a Busy Beaver style search recover a law on 13820 and use it after a restart? | M14 review | [Screens reviewed](milestones/M15-translation-screen.md#what-the-second-screen-changed) · On hold |
+| [M15 · Rediscover 13814](milestones/M15-13814.md) | Can earlier proof attempts help a search bound the motion of a bit position? | M14, [known proof](../notes/13814-termination.md) | [Design only](protocol/proof-history.draft.json) · Independent review pending |
 | [M16 · Fresh families](milestones/M16-transfer.md) | Does the method transfer to previously unseen groups of machines? | M15 review | Conditional |
 | [M17 · Evolving fitness](milestones/M17-feedback.md) | Can new training problems, learned features and evolved scoring programs improve verified yield? | M16 evaluation protocol | Conditional |
 | [M18 · Long runs](milestones/M18-campaign.md) | Can larger populations accumulate useful methods reliably without continuous AI assistance? | Reviewed evidence and measured costs | Conditional |
@@ -35,36 +35,27 @@ Numbers continue after [Orbit Lab M10](../orbit-lab/PROOF-SELECTION.md) so each 
 
 **M14.** The [regeneration test](milestones/M14-regeneration.md) recovered four proofs with two missing reader families. [Review](https://github.com/smangano/numlogic/commit/33e5e51) also ruled out the proposed low-bit transfers on the twelve open representatives within the tested limits. The four proofs alone provide no evidence about inheritance.
 
-#### From observations to reusable proof rules
+#### M15 · From partial progress to a second argument
 
-**Decision after review.** The [two screens](milestones/M15-translation-screen.md#what-the-second-screen-changed) identified local shifts in two families. The four-run sample on 13815 and 40374 fits two copies of a shorter change. Repeated blocks on 13814 and 40338 share a shift with 13820, but both have cycles that avoid the family used in its proof. Pause the implementation below and the proposed merger search. Reconsider if a hand argument identifies a condition that arbitrary words enter and explains what happens when a run vanishes.
+The [run-length screens](milestones/M15-translation-screen.md#what-the-second-screen-changed) found local changes, but the cycle through 298 refuted the proposed transfer from 13820. A [later proof](../notes/13814-discovery.md) settled 13814. One argument ruled out endlessly adding one kind of permanent block. The blocks it could not handle suggested a position whose movement became the subject of a second proof. This gives us a known example of two discoveries working together.
 
-The [Ligockis’ simulator](../PRIOR_ART.md#orbit-evolution-lab) recognizes familiar arrangements of tape blocks, proves rules about their lengths and uses earlier rules in new arguments. OEL will adapt that sequence to whole-word scanners. A scanner reads one finite binary word per tick, resets its state and discards the first output bit. The tape simulator’s time units and conclusions about halting do not carry over.
-
-| Stage | OEL deliverable | Test before advancing |
+| Stage | Evidence to recover | Boundary |
 |---|---|---|
-| **M15A · Recognize** | Find three visits to the same arrangement of runs at equal intervals on one orbit. Infer the change in lengths. | Compare this producer with matching across seeds and direct enumeration. Give each only the six scanner rows and common bounds. |
-| **M15B · Prove** | Infer minimum lengths and congruence conditions, then check the rule for all allowed lengths. | A trace may keep the total length constant. Verify both parameters independently and reject a false change with a concrete input. |
-| **M15C · Preserve** | Index checked rules by scanner, pattern and conditions. Keep narrower rules, their evidence and their origins even with zero immediate reward. | Rebuild the index after a restart. Two complementary rules should jointly cover a domain neither covers alone. |
-| **M15D · Compose** | Let a separate consumer use saved rules as proof steps. Check each intermediate condition and cite the exact premises. | Derive a twelve-tick result from two six-tick steps. Reject an illegal second step and a missing premise. |
+| A · Read | A counter from an anonymous matrix certificate, including what it leaves unchanged | Calibration on a supplied partial result |
+| B · Locate | A position that moves higher when an uncharged block is restored | Compare two direct ways to find it |
+| C1 · Constrain | Bound that position on a fixed copy when it falls infinitely often | First scored comparison, after review and a direct check |
+| C2 · Complete | Remove the assumption about falls | Separate review of the unbounded-time argument |
+| D · Compose | Recover eventual six-tick repetition for all inputs | List every supplied premise separately from regenerated ones |
 
-For example, starting at **16,383**, ticks 1, 7 and 13 have a single zero between runs of ones. The outside lengths go from **(13, 1)** to **(7, 7)** to **(1, 13)**. The machine also returns to this pattern between these visits. Looking only at successive returns can miss the six-tick rule. The [M15 design](milestones/M15-run-laws.md#the-busy-beaver-producer) explains how the lab will recognize it and where the shortcut must stop.
+[The trial](milestones/M15-13814.md#experiment-and-stopping-rules) asks whether the **structure** of earlier attempts helps beyond having their counterexamples. It also compares evolution with direct and random search. Stop at a sufficient direct solution or a failed validity check. Retain an inspectable record of verified steps, unfinished cases and false starts in the [Wolfram design](wolfram/README.md#m15-proof-history-inspector).
 
-**Handoff.** Stop after 13820. Report all three producers’ observations, coverage, costs and replay results. If a simpler producer is better, use it as the baseline. A dependency in a proof demonstrates use. Testing whether storage helped requires a separate comparison with access to the rule removed and rediscovery permitted. [Review requested](https://github.com/smangano/numlogic/commit/e34a6b5).
-
-#### Candidate next steps after review
-
-1. **Repeat a rule safely.** Generalize two uses to a variable number. On 13820, recover the [known slide lemma](../lean/SmallMachine13820Six.lean#L41-L48). Prove the conditions before every application, the elapsed ticks and the exact exit into a short run. Compare against repeated single applications. Count shortened simulations separately from new mathematical conclusions.
-2. **Combine different rules.** Freeze the earlier library. A new proof may call checked rules, reconcile their domains and handle boundary cases. Require an acyclic list of dependencies and independent replay. For 13820 the [three short-run exits](../lean/SmallMachine13820Six.lean#L22-L39) illustrate why one translation alone cannot settle all inputs.
-3. **Test a gain before scaling.** Withhold a candidate rule, aliases and dependent caches. Allow fresh proofs and retries at equal total cost. Compare against the best direct search. Only then consider transfer on fresh families. An inductive rule that calls itself on smaller inputs would require its own base case, decrease proof and separate checker review.
-
-Each step needs its own decision. This sequence follows [Ligocki’s distinction between using proved rules and induction](https://www.sligocki.com/2022/06/14/counter-induction.html#inductive-rules-vs-meta-rules). No new machine search is scheduled.
+The [original M15 plan](milestones/M15-run-laws.md) adapting the [Ligockis’ proof system](https://github.com/sligocki/busy-beaver/blob/8c498b4604c471f5a43a1318e96cb024aa5ffe3d/Code/Macro/Proof_System.py#L1079-L1146) stays available with its [draft limits](protocol/run-laws.draft.json). Its run-length experiment and merger search remain on hold. The redesigned M15 is a retrospective study. The [40338 adaptation](../notes/40338-termination.md) belongs to the same family and cannot count as fresh transfer.
 
 **Earlier comparison on hold.** [Delayed reuse](milestones/M14-reuse.md) and [language growth](milestones/M15-language.md) retain their original checkpoints, protected nominations, matched continuations and two-phase stopping rule. The revised milestones satisfy neither the activation condition nor either phase of that experiment. Keep the [frozen extension](protocol/revisit.json) disabled.
 
 ### 3. Is it worth scaling? · M16–M18
 
-**M16** tests whether a way of *finding* or *combining* rules transfers. A law tied to six specific rows needs fresh evidence on a different machine. **M17** can evolve the choice of patterns, conditions or combinations to try next. Reward additional checked coverage and contributions to later proofs, with a separate record of cost and failed attempts. **M18** scales only after interruption, independent replay and cost checks. A single independently useful theorem can justify investigation even if average performance is flat.
+**M16** tests whether a way of finding or combining proof steps transfers. A law tied to six specific rows needs fresh evidence on a different machine. **M17** can evolve how programs select unresolved cases, measurements and combinations to try next. Reward additional checked coverage and contributions to later proofs, with a separate record of cost and failed attempts. **M18** scales only after interruption, independent replay and cost checks. A single independently useful theorem can justify investigation even if average performance is flat.
 
 **Separate benchmark to consider later.** [Nashida’s classification](../PRIOR_ART.md#what-the-reader-is-allowed-to-see) could supply known answers about whether a particular numerical ranking exists for maps with specified affine branches. Establish the hypotheses on any proposed test population and obtain independent review first. Keep this separate from the scanner repetition pilot and its scores.
 
@@ -79,6 +70,7 @@ Each step needs its own decision. This sequence follows [Ligocki’s distinction
 | Claim | Assumptions, quantified conclusion, obligations and supporting evidence | A candidate can submit an unfamiliar claim for later review. |
 | Library | Reusable executable helpers and checked lemmas with explicit domains | Keep compatible versions callable. Log every attempted use. |
 | Protected collection | Reviewer, reasons, predicted partner, date, snapshot and release history | At most 12 protected helpers at a time. Sal controls release. Retain the program and dependencies in the archive after release. |
+| [Proof attempts P](milestones/M15-13814.md#what-an-attempt-contains) | Typed claims, hypotheses, proof dependencies, covered and unresolved cases, verdicts and costs | Later programs may query earlier records. Only checked premises in scope may support a proof. |
 | Failure archive | Counterexamples, unsupported forms, resource limits and errors | A single failed proposal never rules out an entire method. |
 | Experiment | Frozen manifests, costs, checkpoints, random states, checker versions, audit and outputs | Make a result independently replayable without the live search process. |
 

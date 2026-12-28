@@ -1,0 +1,72 @@
+{
+  "format": "oel.proof-history.plan.draft.v1",
+  "status": "design-only",
+  "review": "pending",
+  "execution_enabled": false,
+  "evaluator_only": {
+    "known_control": 13814,
+    "same_family_adaptation": 40338,
+    "reference_revision": "8d9a57d",
+    "target": "SmallMachine13814.Sync.all_repeat",
+    "prohibited_as_premise": "target or any equivalent finishing result",
+    "reserved_scanners_opened": 0
+  },
+  "inputs": {
+    "G": "ordered scanner rows and semantics",
+    "B": "Boolean unrollings constructed from G",
+    "O": "concrete replayable observations",
+    "P": "earlier typed attempts with checked premises, case links, unresolved goals and failures"
+  },
+  "track": "scaffolded",
+  "common_premises": ["phase system", "block rules", "verified counter and tick and removal inequalities"],
+  "common_feedback": "All arms may query completed local attempts after restart and retry. Only the carried archive varies between views.",
+  "prelude": {
+    "allowed": ["width descent proposals", "rule splits", "strictness checks"],
+    "exclude": ["position", "gap", "climbing argument", "finite motion table", "future attempts", "human prose"],
+    "views": {
+      "full": "earlier records, dependency links and case outcomes",
+      "witnesses": "raw test cases without proof structure plus local retries",
+      "reset": "common premises and observations, no prelude, fresh local retries"
+    }
+  },
+  "stages": {
+    "A": "certificate to counter or verified alternative",
+    "B": "growth under block restoration and tick motion on equal cost",
+    "C1": "B and conditional bounded motion with nonvacuity, or stronger unconditional bound",
+    "C2": "B and unconditional bounded motion on each fixed copy",
+    "D": "compose entry, persistence, waiting, endings and the contradiction"
+  },
+  "first_target": "C1",
+  "direct_screen": {
+    "cpu_seconds": 300,
+    "on_success": "keep direct solution and stop for review before C2"
+  },
+  "comparison": {
+    "requires": ["independent review and board decision", "frozen protocol", "reference replay", "negative controls", "direct screen short of C1"],
+    "paired_seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+    "arms": [
+      {"search": "evolution", "view": "full"},
+      {"search": "evolution", "view": "witnesses"},
+      {"search": "evolution", "view": "reset"},
+      {"search": "random", "view": "full"},
+      {"search": "directed", "view": "full"}
+    ],
+    "cpu_seconds_per_arm_per_seed": 120,
+    "include": ["shared setup", "prelude when used", "proposal", "queries", "solver children", "verification", "replay"],
+    "outcome": "independently replayed C1 or stronger within the slot",
+    "history_baselines": ["evolution/witnesses", "evolution/reset"],
+    "evolution_baselines": ["random/full", "directed/full"],
+    "minimum_net_paired_wins_per_baseline": 2,
+    "claim_scope": "engineering decision for a single known case",
+    "dependency_audit": "one equal-cost replay per successful full-history evolutionary seed using a prior record, remove earliest used nonmandatory prelude record, aliases and descendants, allow rediscovery"
+  },
+  "before_freeze": [
+    "review decision",
+    "checker for each allowed obligation and the supported induction rules",
+    "typed operations, costs, size limits, probe policy, generators and edit distribution",
+    "observation schedule, prelude generation and content allowlists",
+    "negative fixtures, process isolation, dependency deletion policy and replay commands",
+    "runtime environment, memory and wall limits, immutable input digests"
+  ],
+  "stop_on": ["leakage", "unsound verdict", "failed replay", "unmatched cost", "budget exhaustion", "stage boundary"]
+}

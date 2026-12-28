@@ -129,15 +129,25 @@ The notebook reads saved records. Each view can be delivered independently of th
 | Deliver with | Mathematica interaction | Independent check |
 |---|---|---|
 | Delayed reuse, on hold | Review anonymous helpers, export nominations and later inspect replay lineages. | Physically separate nomination inputs from later outcomes. |
-| [M15 · Run-length laws](../milestones/M15-run-laws.md) | Vary both run lengths, step through the changing word and inspect the archived premises of a second application. | Recompute integer ticks, test each guard separately and verify the snapshot links. |
+| [M15 · Proof history](../milestones/M15-13814.md) | Compare G, B, O and P, inspect why a second measure was proposed and replay the proof chain. | Recompute example ticks and display only independently checked universal claims. |
+| [Earlier M15 · Run-length laws, on hold](../milestones/M15-run-laws.md) | Vary both run lengths, step through the changing word and inspect the archived premises of a second application. | Recompute integer ticks, test each guard separately and verify the snapshot links. |
 | Original language comparison, on hold | Compare the four combinations of language version and inheritance. | Use identical task keys and flag missing partners. |
 | M16 | Inspect the released family split and gain over baseline. | Display only published groups. Never query a sealed store. |
 | M17 | Follow one failed prediction into a new feature and a checked result. | Relate every score to the precise model and training split. |
 | M18 | Refresh a local campaign snapshot and open a lineage report. | Show snapshot age, run identity, missing work and audit status. |
 
+### M15 proof history inspector
+
+**Planned for the revised [M15](../milestones/M15-13814.md).** Open a local read-only snapshot. Choose an arm, a seed and an attempt. Tabs show the generator rows (G), Boolean circuit wires (B), orbit (O) and previous attempts (P). A time slider reveals only records visible to the program at that point. Put evaluator-only facts behind a separate **Reveal reference** control after replay. No button runs a population search.
+
+- At **159485**, show the two zero-time removals after the base. The defect count reads 3, 2, 2. Toggle between advancing the cut and keeping the original cut fixed. Draw the first marked cell and high zero padding separately from the digits charged by the counter.
+- At **73737**, step through the moving-cut widths 12, 17, 15, 13. Follow the rejected width claim to its evidence and the next proposal. Keep a failed strict inequality distinct from a verified equality.
+- Select a later claim to highlight its prerequisites, active assumptions, outstanding cases and signed height changes. A bounded trace must never be displayed as a proof over all times. Compare full P with witnesses only, reset, random and directed runs, including misses and costs. Show the replay with a cited contribution removed.
+- Independently recompute concrete examples in Wolfram. Check missing or stale dependencies, future attempts, mismatched cuts, the low-height dropped-cell case and a positive drift concealed by residues. Test the snapshot reader headlessly and the selectors in the front end before release.
+
 ### M15 inspector design
 
-Load a versioned read-only summary with a small local set of linked proof records. Compare the [three producers](../milestones/M15-run-laws.md#the-busy-beaver-producer) by cost and checked coverage. For the Busy Beaver example, highlight ticks 1, 7 and 13 from 16,383 on a timeline. Keep the intervening visits visible. Plot the three pairs of outside lengths on the grid so the reader can see that they lie on a single diagonal.
+**Earlier run-length design, on hold.** Load a versioned read-only summary with a small local set of linked proof records. Compare the [three producers](../milestones/M15-run-laws.md#the-busy-beaver-producer) by cost and checked coverage. For the Busy Beaver example, highlight ticks 1, 7 and 13 from 16,383 on a timeline. Keep the intervening visits visible. Plot the three pairs of outside lengths on the grid so the reader can see that they lie on a single diagonal.
 
 Show the source of each proposal, sampled pairs, exact verdict, fraction of the displayed grid covered and the separate all-length coverage result. Let the reader choose a law and move each length independently, including outside its guard. Keep low bits on the left. Label tick zero and show temporary extra zeros during the passage.
 
