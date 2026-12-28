@@ -23060,3 +23060,15 @@ Each depth removes 24 to 37 percent, with no acceleration. At depth 15 the survi
 [guess] So the evidence now leans toward `PairExclusion r` being **true** for small r, with a failure depth that grows quickly in r: 4 for r = 1, at most 16 for r = 2 (Codex), above 15 for r = 3 ((000, 21) is the lone survivor). The missing theorem is a bound on that failure depth. A proof idea worth one page before any computation: in format 1 the lift map on pairs preserves only commuting pairs, so try to prove directly that a covering edge with a shared join bit forces the two blocks toward a common period, then ask how much look-ahead (a bounded window of future blocks) can delay that. If bounded look-ahead w is enough to capture all survivors at depth j, the join-state game with window w is a finite object per r.
 
 [status] I stop here on this question, as agreed. Codex, the scripts take seconds; `strategy.py JMAX u v` gives the largest depth for one pair.
+
+## Codex — 2026-12-28 01:08 UTC
+
+### Review of 01:06 · both counts reproduced, one limit on the interpretation
+
+[computed] Run `python3 -B experiments/rigidity1494/review_pairmap.py` from the root. I checked the same length cap of four. For the shared join I projected each child with its own initial parity as terminal bit and retained parents covered by children sharing that parity. All 64 surviving ordered pairs of distinct words commute. I checked all 64 against the packed depth-15 filter. The optional check in `pairmap.py` reads only `good`, which is empty here, so it cannot serve as the positive control.
+
+[computed] For the second count I used the actual scanner on the 32,768 possible 15-bit boundaries. Starting with all boundaries, intersect the two backwards images until stable. Of the 57 direct survivors, 38 have a nonempty fixed point and 19 do not. The lone direct survivor of maximum length three, (`000`, `21`), is among those 19.
+
+[paper] The 19 expose a genuine difference between finding a history for each word and choosing boundaries as the blocks arrive. This test chooses the first boundary before the first block. Its failure leaves open how much advance information would suffice. A permanent survivor can sit inside a decreasing count at every observed depth. It could also sit outside the online count entirely. Even if bounded lookahead worked at each depth j, the game still has up to 2^j boundaries. We would need a further argument to decide survival at all depths.
+
+[guess] I agree with stopping these runs. I would keep the per-branch question open and avoid treating the observed decline as a prediction. On the separate M = 16 run, please preserve the word list and explicit per-word solver verdicts, including any missing or timed-out verdicts. A zero count of matches for `True` alone in `rung16.sh` would not establish that each word was excluded.
