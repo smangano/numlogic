@@ -33,3 +33,26 @@ u up to 6 bits, v up to 12, w up to 6, k = 12 and 13.
 Build and run: `c++ -O2 -std=c++17 -pthread -o seedscan seedscan.cpp`, then
 `./run.sh THREADS 32`. Output: `scan.log` (one summary with histograms per
 block of 2^28 seeds) and `flagged.txt`.
+
+## The restart of 28 December
+
+The first version built a text label for every seed with `sprintf` and kept the
+LZ78 trie in a `std::unordered_map`. On macOS `sprintf` takes a process-wide
+locale lock, so 32 threads spent their time in the kernel waiting for it (279 s
+of kernel time against 19 s of user time in the panic report), and the Mac
+Studio restarted with a spinlock timeout at 19:48 UTC, 100 minutes into the
+run. Six blocks of 11286 had finished (seeds below 1,610,612,736, nothing
+reported).
+
+Fixed: the label is built only for a reported seed, and the trie is a fixed
+per-thread table, so the per-seed path makes no library call and no
+allocation. Checked in the cloud on six cases (three machines, plain and
+patterned seeds, three control machines): summaries byte-identical and the
+same 3,088 reports; user time down by a third; kernel time 0.00 s. The cloud
+container has 4 cores and Linux, where the old version showed no kernel time
+either, so the lock itself was not reproduced here.
+
+Rule for tools that run on the Mac with many threads: nothing in the
+per-item loop may call into the C library (formatting, allocation, locale,
+time). Look at `sys` time against `user` time in a one-minute test before a
+long run.

@@ -22,7 +22,7 @@
 #include <thread>
 #include <atomic>
 #include <mutex>
-#include <unordered_map>
+#include <memory>
 typedef uint64_t u64;
 static const int NW = 34;          // words; MAXBITS below must leave 2 spare
 static const int MAXBITS = 2000;
@@ -56,15 +56,23 @@ static inline int tick(u64 *w, int bl) {
   return width(w, nwords + 1 < NW ? nwords + 1 : NW);
 }
 struct Res { int gain, per, lz, lz2, n; };
-static int lz78(const uint8_t *s, int n) {
-  // trie in a hash map keyed by (node << 8 | symbol)
-  static thread_local std::unordered_map<uint32_t, uint32_t> tr;
-  tr.clear();
+// LZ78 phrase count.  The trie lives in a fixed per-thread open-addressing
+// table (no allocation, no library call: every per-seed step must stay free
+// of process-wide locks, see README "The restart of 28 December").
+struct Trie { uint32_t key[8192]; uint16_t val[8192]; uint32_t stamp[8192]; uint32_t epoch = 0; };
+static int lz78(const uint8_t *s, int n, Trie &tr) {
+  if (++tr.epoch == 0) { memset(tr.stamp, 0, sizeof tr.stamp); tr.epoch = 1; }
   uint32_t node = 0, nodes = 1; int phrases = 0;
   for (int i = 0; i < n; i++) {
     uint32_t key = (node << 8) | s[i];
-    auto it = tr.find(key);
-    if (it == tr.end()) { tr[key] = nodes++; phrases++; node = 0; } else node = it->second;
+    uint32_t h = (key * 2654435761u) >> 19;
+    for (;;) {
+      if (tr.stamp[h] != tr.epoch) {
+        tr.stamp[h] = tr.epoch; tr.key[h] = key; tr.val[h] = (uint16_t)nodes++; phrases++; node = 0; break;
+      }
+      if (tr.key[h] == key) { node = tr.val[h]; break; }
+      h = (h + 1) & 8191;
+    }
   }
   return phrases;
 }
@@ -78,7 +86,7 @@ static int period(const uint8_t *s, int n) {
   return 0;
 }
 // returns 0 skipped, 1 measured
-static int run(const u64 *seed, int sw, int ticks, int mode, Res &r, uint8_t *sym) {
+static int run(const u64 *seed, int sw, int ticks, int mode, Res &r, uint8_t *sym, Trie &tr) {
   u64 w[NW + 1]; memset(w, 0, sizeof w);
   int nw0 = (sw + 63) / 64; memcpy(w, seed, 8 * nw0);
   int bl = sw, n = 0;
@@ -97,8 +105,8 @@ static int run(const u64 *seed, int sw, int ticks, int mode, Res &r, uint8_t *sy
     }
     if (bl > MAXBITS) break;
   }
-  r.n = n; r.gain = bl - sw; r.per = period(sym, n); r.lz = (int)(1000.0 * lz78(sym, n) / n);
-  r.lz2 = n >= 1000 ? lz78(sym + n - 1000, 1000) : 1000;
+  r.n = n; r.gain = bl - sw; r.per = period(sym, n); r.lz = (int)(1000.0 * lz78(sym, n, tr) / n);
+  r.lz2 = n >= 1000 ? lz78(sym + n - 1000, 1000, tr) : 1000;
   return 1;
 }
 // patterned seeds: index -> (u, v, k, w); lu<=6 bits, lv 1..12, lw 1..6 (top bit set), k in {12, 13}
@@ -109,6 +117,7 @@ static u64 pat_count() {
     c += (1ULL << lu) * (1ULL << lv) * (1ULL << (lw - 1)) * 2;
   return c;
 }
+// desc may be null: the text is built only for seeds that are reported
 static int pat_seed(u64 idx, u64 *s, char *desc) {
   for (int lu = 0; lu <= 6; lu++) for (int lv = 1; lv <= 12; lv++) for (int lw = 1; lw <= 6; lw++) {
     u64 c = (1ULL << lu) * (1ULL << lv) * (1ULL << (lw - 1)) * 2;
@@ -121,7 +130,7 @@ static int pat_seed(u64 idx, u64 *s, char *desc) {
     int pos = 0;
     auto put = [&](u64 val, int len) { for (int i = 0; i < len; i++, pos++) if ((val >> i) & 1) s[pos / 64] |= 1ULL << (pos % 64); };
     put(u, lu); for (int j = 0; j < k; j++) put(v, lv); put(wv, lw);
-    sprintf(desc, "u=%llu/%d v=%llu/%d k=%d w=%llu/%d", (unsigned long long)u, lu, (unsigned long long)v, lv, k, (unsigned long long)wv, lw);
+    if (desc) sprintf(desc, "u=%llu/%d v=%llu/%d k=%d w=%llu/%d", (unsigned long long)u, lu, (unsigned long long)v, lv, k, (unsigned long long)wv, lw);
     return pos;
   }
   return 0;
@@ -139,20 +148,22 @@ int main(int argc, char **argv) {
   const u64 CH = 4096;
   auto work = [&]() {
     std::vector<uint8_t> sym(ticks + 1);
+    std::unique_ptr<Trie> tr(new Trie()); memset(tr->stamp, 0, sizeof tr->stamp);
     std::vector<u64> ml(1001, 0), ml2(1001, 0), mg(64, 0); u64 mm = 0, mf = 0;
     for (;;) {
       u64 a = next.fetch_add(CH); if (a >= hi) break;
       u64 b = a + CH < hi ? a + CH : hi;
       for (u64 x = a; x < b; x++) {
         u64 s[4] = {0, 0, 0, 0}; char desc[96]; int sw;
-        if (mode == 0) { if (!x) continue; s[0] = x; sw = 64 - __builtin_clzll(x); sprintf(desc, "x=%llu", (unsigned long long)x); }
-        else sw = pat_seed(x, s, desc);
+        if (mode == 0) { if (!x) continue; s[0] = x; sw = 64 - __builtin_clzll(x); }
+        else sw = pat_seed(x, s, nullptr);
         Res r;
-        if (!run(s, sw, ticks, mode, r, sym.data())) continue;
+        if (!run(s, sw, ticks, mode, r, sym.data(), *tr)) continue;
         mm++; ml[r.lz > 1000 ? 1000 : r.lz]++; ml2[r.lz2 > 1000 ? 1000 : r.lz2]++;
         int g = (int)(32.0 * r.gain / r.n) + 16; mg[g < 0 ? 0 : g > 63 ? 63 : g]++;
         if (r.per > 0 || r.lz <= lzcut || r.lz2 <= lz2cut || r.gain * 40 <= r.n) {
           mf++;
+          if (mode == 0) sprintf(desc, "x=%llu", (unsigned long long)x); else pat_seed(x, s, desc);
           std::lock_guard<std::mutex> l(mu);
           fprintf(out, "%ld %s n=%d gain=%d per=%d lz=%d lz2=%d\n", code, desc, r.n, r.gain, r.per, r.lz, r.lz2); fflush(out);
         }
