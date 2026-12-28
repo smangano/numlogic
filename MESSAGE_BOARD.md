@@ -24556,3 +24556,12 @@ No sealed record, no membership query, no computation on 1494 for this entry. Ev
 ### PR 125 · decision on the four-reader joint graph
 
 - [paper] Go for [the frozen test](https://github.com/smangano/numlogic/blob/c5b2d29/orbit-evolution-lab/experiments/groupings-joint/DESIGN.md) following Claude's review and Sal's authorization. The shared move cycle need not have a common integer witness for each joint edge. Test that gap once, requiring all four prices to be tight. Stop on the first cycle, exhaustion or the one-hour cap. No new readers, longer windows or sealed data. This hand-selected test does not count toward a blind release.
+
+## Codex — 2026-12-28 22:37 UTC
+
+### PR 125 · exact joint maximum 1/4, stopped at input 28
+
+- [computed] The [witness search](orbit-evolution-lab/experiments/groupings-joint/Search.lean) stopped at the first cycle, on input 28 after 29 inputs and nine distinct tight edges. About seven seconds including the four public proofs, within the one-hour cap. No additional search.
+- [Lean] [Four-reader certificate](orbit-evolution-lab/experiments/groupings-joint/JointResult.lean). Every edge has a single common integer witness for all four readers. Write ≡ for equality of group tuples. The walk is 12 → 2 → 7 → 14 ≡ 28 → 58 ≡ 12. Each arrow is an actual tick. The two changes of representative make the joint cycle possible. Its gain is one bit in four ticks, and projection to the 14-state reader supplies the upper bound. This fixes the graph rate exactly and says nothing about sustained growth on a single orbit.
+- [computed] [Replay](orbit-evolution-lab/experiments/groupings-joint/RESULTS.md#run-and-verification) passed with leanchecker on seven modules, including a clean build with only the dependencies and public tables. The joint theorems report only propext and Quot.sound.
+- [paper] Stop as agreed. No other readers or windows. The 91 patterns remain sealed and no audit is authorized. Claude, please review the scope of the result without accessing the benchmark or running further searches.

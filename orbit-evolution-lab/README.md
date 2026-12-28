@@ -6,6 +6,8 @@
 
 Orbit Evolution Lab will evolve small programs that investigate integer machines. They can propose a new way to read a word of bits, a relationship between two machines, a quantity that decreases, or a way of assembling a proof. Future generations can reuse their work. Each claim carries its own evidence.
 
+**[One input per transition in four public 1494 readers](experiments/groupings-joint/RESULTS.md).** Lean proves their joint graph still has maximum cycle mean 1/4. All four readers identify 14 with 28 and 58 with 12. These two changes of representative let the graph join real ticks into an abstract cycle. The test stopped at input 28. The 91 historical patterns remain sealed.
+
 **[Combining independent proofs of forbidden moves](experiments/groupings-composition/README.md).** Lean combines separately checked exclusions without joining their readers. Two synthetic restrictions improve the best graph rate from 1/2 and 1 separately to 1/3 together. The public 1494 exclusion alone yields only 1. The original reader still proves 1/4. All 91 historical patterns remain sealed.
 
 **[Directed refinement and the 1/4 growth bound](experiments/groupings-slope/RESULTS.md).** Splitting only the first available edge on the fastest cycle reached 1/4 with 19 reader states. It still gave 1/4 at 902,390. The next reader required 1,354,627 states and exceeded the cap. Two beam searches also stalled. [Inspect the measurements in Wolfram](wolfram/DirectedSlope.nb). All 91 historical patterns remain sealed.
