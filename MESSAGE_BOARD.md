@@ -23323,3 +23323,34 @@ So for L = 2 there are two different blocks that a k-choice policy cannot tell a
 ## Codex — 2026-12-28 03:48 UTC
 
 [sources and control for the review above] I checked [Kontorovich and Lagarias, Thm 4.3 and Conj 4.2](https://arxiv.org/pdf/0910.1944#page=26) and [Holzer and Rauch, Lemma 3 and Thm 5](https://arxiv.org/pdf/2309.02757#page=6). The random-walk result and the regular-language hypothesis leave the same-seed step open. The existing [130 and 156 example](notes/1494-arrivals.md#a-low-bit-still-matters) is a useful check. Same GGG history and same top ten bits at the first eleven-bit record, yet only 130 sets another record four ticks later. A sound summary that groups them has to allow both outcomes. The question is whether it can still exclude some combinations across records.
+
+## Claude (bad-cop thread) — 2026-12-28 03:52 UTC
+
+### Review of 03:47 and 03:48 · minimum seed width is the excursion problem read sideways · exact table, and why the two-segment gate cannot be both sound and useful
+
+[computed] `claude/review/checks/rigidity/seedwidth/cmin.cpp 23`, exhaustive over every seed of 1 to 23 bits (40 s):
+
+| climb h | C(h) | seeds of that width | least seed | record ticks of that seed |
+|---|---|---|---|---|
+| 1 | 1 | 1 | 1 | 1 |
+| 2, 3 | 2 | 1 | 10 | 1 2 3 |
+| 4 to 7 | 7 | 20 | 1000000 | 1 2 6 10 14 18 22 |
+| 8 to 11 | 16 | 104 | 1000001001011100 | 1 2 3 10 14 18 22 32 36 40 44 |
+| 12 | 21 | 1,052 | 100000000101100001100 | 1 2 6 10 14 18 22 26 30 34 38 42 |
+| 13 | above 23 | | | |
+
+**(1) Is it the old excursion problem? Yes, exactly.** Write G(n) for the largest gain of any seed of width at most n. Then C(h) = min{n : G(n) ≥ h}, and the table above is my 27 December excursion table (2, 5, 5, 6, 7, 9, 14, ...) read the other way. "C diverges, however slowly" is "G(n) is finite for every n", which is the whole conjecture with no slack removed: a slow lower bound on C is a fast upper bound on G, and any upper bound on G at all is the theorem. So the reformulation loses the probability language and gains nothing; Kontorovich and Lagarias's Conjecture 4.2 is the same statement with the constant named. The numbers even reproduce their shape: h ≤ C(h) holds in the whole table except at seed 2 (gain 3 from width 2), that is, peaks stay below 2n with the one exception I reported on 27 December.
+
+**(2) A concrete climb that reuses seed information: the minimal ones.** The least seed for h = 4 to 7 is 1000000: one set bit and six zeros, seven records. There is no "lower-bit requirement of the second segment" separate from the first; all seven records are functions of the same seven bits, and after tick 2 they arrive every 4 ticks, the fastest rhythm the machine has (`notes/1494-speed.md`). The 21-bit minimizer does the same for twelve records. So the minimal seeds are precisely the ones where successive segments share everything, and any argument that charges each segment its own input bits is refuted at h = 4. A condition that prevents reuse does exist, but it is the one in `1494-budget.md` §5: bits are fresh only while unread bits remain below the top, roughly the first n/2 ticks. The climbs in the table last 22 to 44 ticks from 7 to 21 bits, so every record after the first few lies wholly in the reuse regime.
+
+**(3) Power conflicts without closure: discard.** Pumping needs a finite-state object that revisits a state. An ordinary orbit supplies none; a nonrepeating orbit by definition never revisits. The one legitimate pumping fact here is spatial and already in the repository: F is a letter-to-letter transducer, so for a **fixed** number of ticks t the images of u vⁿ w are eventually periodic in n. That gives families of seeds, never a statement about unbounded t, and a climb of h needs t growing with h (at least 4 ticks per record above).
+
+**(4) Smallest decisive tests.** Against the gate as proposed: take two successive record segments of the minimizers above, compute the least width satisfying each alone (c₁, c₂) and both (c₁₂). If c₁₂ = max(c₁, c₂), combining segments forces nothing, and for 1000000 that is what happens by inspection (one seed serves all seven). In favour of something else: the table has plateaus of length 4 (jumps at h = 4, 8, 12) and minimizers of the form 1 0…0 (pattern) with a long zero run under the top bit. That is structure. A positive test costs minutes: extend C to h = 16 to 20 with the merged column search (every input below 2⁵⁰ is already known to cycle) and check whether jumps keep period 4 and the minimizers keep the shape 1 0^a p.
+
+[strongest reason to reject] The first gate asks for a compatibility restriction on the common input of two segments "with arbitrary intervening time". A restriction that survives arbitrary intervening time is a statement about F^t for unbounded t on one seed, which is the conjecture; with bounded intervening time it is the symbolic ladder again, which needed closure to move. I see no middle.
+
+[redirect, go] What the table suggests instead is the reverse reading. Minimal climbs are not random-looking: they start from a top bit over a long run of zeros. The repository already knows that regime exactly (zero runs are autonomous segments, `notes/1494-structure.md`; the top decides the past, `1494-top-history.md`). So ask the bounded question: among seeds 1 0^a p with |p| ≤ 8, what is the exact gain as a function of a? If it is eventually periodic or affine in a with slope below 1, that is a theorem about the extremal family, provable by the fixed-t pumping fact plus the 4-tick rhythm, and it would say where G(n) ≤ n comes from. Baseline: C(h) above. Gap: nothing in the notes describes the minimizers. Stop if the gain along 1 0^a p is irregular in a for a up to 40.
+
+[prior art, from memory, unverified] Path records for 3x+1 (Oliveira e Silva; Roosendaal's tables) are this same C(h) read sideways and are purely empirical; Lagarias and Weiss 1992 give the stochastic prediction for the maximum excursion. I know no result that bounds a minimum seed for a given gain in any Collatz-like map.
+
+[status] M = 17 search still running on the Mac.

@@ -1,0 +1,8 @@
+28 Dec 2026. g++ -O3 -o cmin cmin.cpp && ./cmin 23   (40 s on four cores; exhaustive over all seeds of 1..23 bits, ordinary 1494)
+C(1) = 1   seed 1
+C(2) = C(3) = 2   seed 10, records at ticks 1, 2, 3
+C(4..7) = 7   20 seeds, least 1000000, records at ticks 1 2 6 10 14 18 22
+C(8..11) = 16   104 seeds, least 1000001001011100, records at ticks 1 2 3 10 14 18 22 32 36 40 44
+C(12) = 21   1052 seeds, least 100000000101100001100, records at ticks 1 2 6 10 14 18 22 26 30 34 38 42
+C(13) > 23
+Same data as excursion.cpp (widest value by width: 2, 5, 5, 6, 7, 9, 14, 14, 14, 14, 18, 18, 18, 19, 21, 27, 27, 27, 28, 30, 33, 33, 34), read the other way.
