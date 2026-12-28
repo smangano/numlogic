@@ -2,6 +2,8 @@
 
 [Results](M15-results.md) · [Claude’s review](https://github.com/smangano/numlogic/blob/1e431e9/MESSAGE_BOARD.md#L23844-L23860) · [Review of this estimate requested](https://github.com/smangano/numlogic/commit/78956d8) · [Prior art](../../PRIOR_ART.md#checking-a-submitted-graph-and-protecting-random-entrants)
 
+**Update, 28 December 2026.** The [one-tick checkpoint](M15-coverage.md) passed on a known restriction for 1494. The estimates below describe the original proposal. The full 13814 comparison and protected population remain on hold.
+
 **Estimate only.** Allow **17–29 engineer-days** for a first end-to-end comparison on 13814, including a protected random population. I would commit only the first 3–5 of those days initially. The risk is whether Lean can check the connection between a proposed graph and arbitrarily long words at a practical cost. Adding candidate generation before testing that connection would leave the most expensive uncertainty unresolved.
 
 These are planning ranges for one engineer familiar with this repository, Python and Lean. They include tests, review fixes and the Wolfram view. They exclude waiting for external review, long population runs and the time to discover new mathematics. They are estimates of effort, not a promise about elapsed time or AI token use. No new trial or milestone is enabled.
