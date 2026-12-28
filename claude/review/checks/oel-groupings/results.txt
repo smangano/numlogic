@@ -1,0 +1,2 @@
+inputs below 2^14 where the reader's label differs from the real move: 0
+reachable states 7 | states after Moore minimization: 5
