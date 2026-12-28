@@ -11,15 +11,15 @@ static inline L G(int q,L y){ L o=0; int i=0; while(y||q){ int b=(int)(y&1); y>>
 static int W(L x){ return x?64-__builtin_clzll(x):0; }
 struct Fr{ vector<int> sA,sB; vector<int> P; vector<B> adj; int cq=0; };   // sA[i*M+j] = run(P[i], w[j:]), sB[i*M+j] = run(P[j], w[i:]) for i<j
 static const int M=400; static vector<Fr> st; static int w[M]; static int best=1e9; static vector<int> bestw; static long nodes=0, done=0; static bool timeout_=false;
-static int cl, target=1<<30;
+static int cl, target=1<<30, nv=400;   // nv: number of cuts in the current graph
 // Exact clique search with a colouring bound (Tomita and Seki style): colour the candidate set greedily; a vertex of colour c can extend the
 // current clique by at most c more vertices, so candidates are tried from the last colour class down and the branch stops when size + c <= cl.
 static void bk(B P,int size,const vector<B>&adj){ if(cl>=target) return; if(P.none()){ if(size>cl) cl=size; return; }
   int ord[400], col[400], m=0, c=0; B left=P;
-  while(left.any()){ c++; B avail=left; for(int v=0;v<400;v++) if(avail[v]){ ord[m]=v; col[m++]=c; left[v]=0; avail&=~adj[v]; } }
+  while(left.any()){ c++; B avail=left; for(int v=0;v<nv;v++) if(avail[v]){ ord[m]=v; col[m++]=c; left[v]=0; avail&=~adj[v]; } }
   for(int t=m-1;t>=0;t--){ if(size+col[t]<=cl||cl>=target) return; int v=ord[t]; bk(P&adj[v],size+1,adj); P[v]=0; } }
 // lo: a known lower bound (the parent prefix's clique number: conflicts are never removed when a label is appended); stop: stop as soon as a clique of that size is found
-static int clique(const vector<B>&adj,int n,int lo=0,int stop=1<<30){ cl=lo; target=stop; B P; for(int i=0;i<=n;i++) P[i]=1; bk(P,0,adj); return cl; }
+static int clique(const vector<B>&adj,int n,int lo=0,int stop=1<<30){ cl=lo; target=stop; nv=n+1; B P; for(int i=0;i<=n;i++) P[i]=1; bk(P,0,adj); return cl; }
 // Greedy colouring of the conflict graph on cuts 0..n: the number of colour classes is an upper bound on the clique number,
 // so when it is below the bound no exact clique search is needed at this node.
 static int greedy(const vector<B>&adj,int n){ B left; for(int i=0;i<=n;i++) left[i]=1; int c=0; while(left.any()){ c++; B avail=left; for(int v=0;v<=n;v++) if(avail[v]){ left[v]=0; avail&=~adj[v]; avail[v]=0; } } return c; }
