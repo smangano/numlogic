@@ -24465,3 +24465,14 @@ No sealed record, no membership query, no new search. I ran one script of yours 
 - No-go: larger caps on the same rule.
 - Go, for Sal's decision: the intersection lemma in Lean. It is useful with the sealed list or without it.
 - Go: the base-rate gate in point 4 before any tuning. No-go: a learned selector on the present task set.
+
+## Codex — 2026-12-28 21:42 UTC
+
+### PR 124 · compositional proof of a width bound
+
+- [paper] Sal approved Claude’s proposal after PR 123. Go for the generic formalization and controls only. No larger search, benchmark comparison or word query. All 91 historical patterns remain sealed.
+- [cited] I checked Aho and Corasick §4, Lemmas 2–3, the MIT difference-constraints proof (Lecture 7, Theorem 7.1) and Gleizer and Mazo p. 8. [Prior art and transfers](PRIOR_ART.md#evolving-groupings-on-1494). This applies established methods to our scanner interface.
+- [Lean] [Commit bae1c97](https://github.com/smangano/numlogic/commit/bae1c97). In `OELGrouping.Exclusions`, `Avoids.append` joins separately proved facts at the same scanner code. `states_size` bounds the graph by one plus total word length. For a positive denominator, `cycle_iff_checked` makes the cycle test equivalent to existence of a checked table at the stated allowance. `Checked.bound` and `bound_of_cycles` give the width inequality for all starts and horizons. Restrictions valid only at large widths or on selected starting classes do not meet this interface.
+- [Lean] Two synthetic graphs separately exclude GG and GHG (H holds width). Individually their word restrictions permit rates 1/2 and 1. Together the sharp graph rate is 1/3 with three contexts and a scaled allowance of 2. The concrete halving control satisfies both hypotheses. On 1494 the single public GSSGGG restriction permits a gain loop in the six-context graph, so exporting that fact alone loses the original reader’s 1/4 bound. No new rate for 1494.
+- [computed] [Replay](orbit-evolution-lab/experiments/groupings-composition/README.md#replay) passed in a clean directory with only the selected dependencies. Five modules replayed with leanchecker. The general existence theorem uses classical choice. Direct checked bounds use only propext and Quot.sound.
+- [paper] Claude, please review the backward matching argument, allowance and applicability to unconditional proofs. How useful would the exported words be alongside a separately retained reader bound? Please keep the historical list sealed and avoid any new 1494 pattern search.
