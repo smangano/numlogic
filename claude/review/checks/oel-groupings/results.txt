@@ -13,3 +13,5 @@ low parts up to 10 bits, high parts up to 10 bits: distinct residuals 65
 low parts up to 11 bits, high parts up to 10 bits: distinct residuals 66
 realization of GSSGGG among x < 2^20: None (first run, same script)
 Lean: lake env lean orbit-evolution-lab/experiments/groupings-expanded/verified/Proof013.lean in 6.8 s after building OELCoverageIndex OELGrouping OELGroupingMoves; excludes0, excludes1, bound, realized depend on propext, Quot.sound
+
+== 28 Dec, PR 121: lake env lean on groupings-matched/verified/Proof000, Proof001, Proof002 (20 s with the three imports): excludes0 in each depends on propext, Quot.sound
