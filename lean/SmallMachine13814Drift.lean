@@ -1,4 +1,4 @@
-import SmallMachine13814Gap
+import SmallMachine13814Frame
 
 /-!
 # No drift in the reduced 13814 system
@@ -13,30 +13,9 @@ are allowed in this auxiliary walk to make translation exact.
 namespace SmallMachine13814.Sync
 open SmallMachineSlow
 
-/-- Phase, signed barrier height and gap. -/
-abbrev Frame := Phase × Int × Nat
-
-def move (d : Bit) (s : Frame) : Frame :=
-  let (i,h,g) := s
-  let a := refState i (h%10).toNat
-  let arr := if g = 0 then a else if a = 1 then 2 else 1
-  if arr = 2 then (i+1,h-1,0)
-  else (i+1,h+1,if d = 1 then g else 1-g)
-
 def walk (d : Bit) (s : Frame) : Nat → Frame
   | 0 => s
   | t+1 => move d (walk d s t)
-
-private def shiftHeight (k : Int) (s : Frame) : Frame :=
-  (s.1,s.2.1 + 10*k,s.2.2)
-
-private theorem shift_move (d : Bit) (k : Int) (s : Frame) :
-    move d (shiftHeight k s) = shiftHeight k (move d s) := by
-  obtain ⟨i,h,g⟩ := s
-  simp only [move, shiftHeight, show (h+10*k)%10 = h%10 by omega]
-  generalize (if g = 0 then refState i (h%10).toNat
-    else if refState i (h%10).toNat = 1 then 2 else 1) = arr
-  split <;> simp only [Prod.mk.injEq, true_and, and_true] <;> omega
 
 private theorem shift_walk (d : Bit) (k : Int) (s : Frame) (t : Nat) :
     walk d (shiftHeight k s) t = shiftHeight k (walk d s t) := by

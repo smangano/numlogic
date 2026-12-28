@@ -1,0 +1,54 @@
+{
+  "version": 3,
+  "decision": "Sal approved closed-goal scoring after Claude review 2de2efb",
+  "objective": "M15.NoInfiniteRemovals",
+  "success": "A candidate price vector replays in the Lean kernel under M15.verify. No credit for samples, lemmas, or P use.",
+  "prediction": "Only the informed deterministic method will close a goal in its slot. No statistical generalization.",
+  "methods": [
+    "evolution",
+    "fresh_random",
+    "directed_construction",
+    "informed_deterministic"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "slot_seconds": 120,
+  "search_stop_cpu": 114,
+  "max_attempts": 4000000,
+  "total_seconds": 4800,
+  "max_audits": 8,
+  "stop": "First kernel proof, exhaustion, proposal cap, 114 CPU seconds plus verification and log reserve. Halt on broken replay, costs or leakage.",
+  "audit": "Each evolutionary win triggers a clean same-seed rerun excluding the winning reader, including P aliases. Fresh generation can replace it.",
+  "inputs": "Synchronized scanner, anonymous phase-specific removal rules and executable first counter. Empty per-slot P, checked rule classification at startup. Private verifier supplies frame entry, coverage, induction and signed lifting.",
+  "search": "64 individuals, 5-way tournament; replace oldest. 1/8 fresh. Typed mutation/crossover/transform edits otherwise. Lexicographic level from evidence, deterministic ties by sample order. Archive shared within each slot only.",
+  "levels": [
+    "no verified or sample gain",
+    "sample gain",
+    "exact gain",
+    "exact gain and motion",
+    "empirical region",
+    "empirical table",
+    "verified proof"
+  ],
+  "costs": "CPU from process start plus waited children, measured per slot. No budget transfer. Fixed build, tests, calibration and post-report checks outside slots.",
+  "machine_revision": "7b5bcb7",
+  "files": {
+    "m15.py": "24d68a0dcef694d01035b23b6dce84b35115740421fad22317ffb37069e496b5",
+    "oel/m15trial.py": "4ae5fc2181ca77b55d376821550c75fcce04fb00d774c629449b6381828aca53",
+    "oel/m15program.py": "ad6b5ee5b3536205b5d85ceb4ad12c3977695ef5a342b74c306e4e5a6443d103",
+    "oel/m15proof.py": "e6036cc838fa37345551162245a759f66d7fa08c9223266704cebdd72b2cc17f",
+    "oel/m15check.py": "b61c10382ab70bd57d8b816e6ce9c6f5704f8edc3523f194ea377aba12aad385",
+    "../lean/M15Removal.lean": "cd2031ddb4eb6e3dd375fe8faa37f271dbd409dc60b74acbfd9fe6b57ce13bc7",
+    "../lean/M15Price.lean": "bfc56d34798e27d61c8558674ec68ca9a05d25473060c28d61040118bce0fff0",
+    "../lean/SmallMachine13814Frame.lean": "e176443bafb2eb0017200f0071815fa7c4427299931267b5644a80fa2375365d",
+    "../lean-toolchain": "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2"
+  }
+}

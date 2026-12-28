@@ -87,7 +87,7 @@ set -- SmallMachineSlow SmallMachinePump SmallMachineRegular SmallMachineBound \
   SmallMachine13814Pruning SmallMachine13814Exit SmallMachine13814Wait \
   SmallMachine13814Prefix SmallMachine13814Periodicity \
   SmallMachine13814Barrier SmallMachine13814Motion SmallMachine13814Defect \
-  SmallMachine13814Gap SmallMachine13814Streak SmallMachine13814Drift \
+  SmallMachine13814Gap SmallMachine13814Streak SmallMachine13814Frame SmallMachine13814Drift \
   SmallMachine13814Bound SmallMachine13814Termination
 for m do
   lean -DwarningAsError=true -o "$LEAN_PATH/$m.olean" "$m.lean" || exit 1
@@ -95,7 +95,7 @@ done
 "$(lean --print-prefix)/bin/leanchecker" -v "$@" || exit 1
 {
   echo 'import SmallMachine13814Termination'
-  for m in Barrier Motion Defect Gap Streak Drift Bound Termination; do
+  for m in Barrier Motion Defect Gap Streak Frame Drift Bound Termination; do
     awk '/^theorem / {print "#print axioms SmallMachine13814.Sync." $2}' "SmallMachine13814$m.lean"
   done
 } | lean --stdin
