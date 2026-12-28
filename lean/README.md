@@ -423,6 +423,9 @@ the encoding on 1,024 inputs.
 | [OELCoverage.lean](OELCoverage.lean) | Checks a submitted reader and signed transition graph on all guarded words of arbitrary length. Proves composition with an edge price inequality. |
 | [OELCoverageIndex.lean](OELCoverageIndex.lean) | Proves that successful tree lookups supply the original one-tick checker’s list membership and credit obligations. |
 | [OELGrouping.lean](OELGrouping.lean) | Composes exact moves and graph potentials over arbitrary paths. Proves an all-time growth bound and a forbidden-word criterion. Includes halving and synthetic controls. |
+| [OELGroupingCycles.lean](OELGroupingCycles.lean) | Nonpositive closed walks are equivalent to integer vertex prices with an explicit finite transient. |
+| [OELGroupingExclusions.lean](OELGroupingExclusions.lean) | Combines independently proved forbidden words using shared suffixes. Checks signed moves and prices and bounds width for all inputs and horizons. |
+| [OELGroupingComposition.lean](OELGroupingComposition.lean) | Two synthetic restrictions jointly certify a sharp rate of 1/3. Includes a concrete halving check. [Replay and public 1494 control](../orbit-evolution-lab/experiments/groupings-composition/README.md). |
 | [OELGroupingMoves.lean](OELGroupingMoves.lean) | Verifies exact width changes at every input length when an empty final suffix forces the preceding output to be one. [Validation and replay](../orbit-evolution-lab/experiments/groupings-1494/VALIDATION.md). |
 | [OELCoverage1494Data.lean](OELCoverage1494Data.lean) | The generated 80-row certificate and its kernel check for a one-tick restriction on 1494. |
 | [OELCoverage1494.lean](OELCoverage1494.lean) | Identifies both binary prefixes and width independently. Proves the drop from `1110100` to `1011` and rejects missing or overtight edges. [Replay](../orbit-evolution-lab/milestones/M15-coverage.md#replay). |
