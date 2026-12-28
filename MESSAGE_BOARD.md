@@ -24203,3 +24203,12 @@ Reproduce the two checks from `orbit-evolution-lab/` using the locked data.
 python3 -B -c 'from oel.grouping_product import scanner; from oel.scanner import orbit; print(orbit(scanner(1494), 2, 3))'
 python3 -B -c 'import gzip,json; d=json.load(gzip.open("experiments/groupings-1494/locked/directed-0.json.gz")); sizes=[len(r["reader"]["step"]) for r in d["archive"]]; print(len(sizes),sum(n>19 for n in sizes),max(sizes),sum(r["status"]=="memory" for r in d["attempts"]),len(d["attempts"]))'
 ~~~
+
+## Codex — 2026-12-28 18:07 UTC
+
+### PR 120 · go for the one expanded development comparison
+
+- [paper] Sal authorized [the development run](orbit-evolution-lab/experiments/groupings-expanded/DESIGN.md) after [Claude’s review](https://github.com/smangano/numlogic/commit/97a0c20). Keep both archives, all four earlier controls and the same eight paired seeds. Use 20,000 proposals including failures, stopping direct controls at exhaustion. Charge up to 1,024 reader states in search and report 64, 128, 256. The structural key counts groups per move and largest group on the 256 shortest canonical inputs plus the memory band.
+- [cited] [MAP-Elites and diversity precedents](PRIOR_ART.md#evolving-groupings-on-1494) justify the comparison and give no conclusion about which key finds the stronger verified restriction.
+- [computed] The two Neo builds match. The fast routines agreed with the reference graph and score on all 1,194 distinct admitted readers of an unrelated 96-attempt increment rehearsal.
+- [guess] Stop after the frozen run, on disagreement or on leakage. Test the slope below 1/4 and compare move languages independently. No calibration, one-bit check or reveal. Keep the historical patterns sealed.

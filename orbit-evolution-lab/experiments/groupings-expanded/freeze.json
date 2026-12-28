@@ -1,0 +1,165 @@
+{
+  "attempts": 20000,
+  "code": 1494,
+  "files": {
+    "DESIGN.md": "31477ce78e736ff679108f0a17b726ef9f07fc970c6a0c4196cbaa500ff40ad3",
+    "check.py": "02551e6509de3330556971db3df64cc22c807aed91abe26475f6a32e3ce325fc",
+    "expanded.py": "4da5769e12eef2de9d25d64acdefcc073d74b038ad4f0ec8887d9385d7bcbebd",
+    "pack.py": "a975ebd8c0e02e7db159487489e9384f0150bf114a124333682d0d1980325fbc",
+    "stats.py": "ced883325eb9656693a2e8c03dc7d8b4ff256e03f0ed3972c93b4a67725e074e"
+  },
+  "runs": [
+    [
+      "directed",
+      0
+    ],
+    [
+      "uniform",
+      0
+    ],
+    [
+      "random",
+      0
+    ],
+    [
+      "neutral",
+      0
+    ],
+    [
+      "evolution",
+      0
+    ],
+    [
+      "structure",
+      0
+    ],
+    [
+      "random",
+      1
+    ],
+    [
+      "neutral",
+      1
+    ],
+    [
+      "evolution",
+      1
+    ],
+    [
+      "structure",
+      1
+    ],
+    [
+      "random",
+      2
+    ],
+    [
+      "neutral",
+      2
+    ],
+    [
+      "evolution",
+      2
+    ],
+    [
+      "structure",
+      2
+    ],
+    [
+      "random",
+      3
+    ],
+    [
+      "neutral",
+      3
+    ],
+    [
+      "evolution",
+      3
+    ],
+    [
+      "structure",
+      3
+    ],
+    [
+      "random",
+      4
+    ],
+    [
+      "neutral",
+      4
+    ],
+    [
+      "evolution",
+      4
+    ],
+    [
+      "structure",
+      4
+    ],
+    [
+      "random",
+      5
+    ],
+    [
+      "neutral",
+      5
+    ],
+    [
+      "evolution",
+      5
+    ],
+    [
+      "structure",
+      5
+    ],
+    [
+      "random",
+      6
+    ],
+    [
+      "neutral",
+      6
+    ],
+    [
+      "evolution",
+      6
+    ],
+    [
+      "structure",
+      6
+    ],
+    [
+      "random",
+      7
+    ],
+    [
+      "neutral",
+      7
+    ],
+    [
+      "evolution",
+      7
+    ],
+    [
+      "structure",
+      7
+    ]
+  ],
+  "runtime": {
+    "arch": "aarch64",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0",
+    "isolation": "unshare from util-linux 2.37.2",
+    "python": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]",
+    "sha256": {
+      "batch.py": "11a6bd5322bcd0cf16d2bc7b1dc0ad3e2ce91e3dfee0c55fb99a8de16eee19cf",
+      "fast.cc": "a2e31a005d906f939cfec8a46754620a2d98b1d6bf58652bd8ba954a86d3177e",
+      "fast.so": "faf7eab1fc4f856fe872d270b4f7d91762ddfa02cfe4da6b8d232c15af4c91a7",
+      "normalize.inc": "71f0c1ba40d97980fde336d20e5e6a5fd16b68699150072451c35a5ec1863228",
+      "product.inc": "5f735a3a99936df2899e1b463713f8b9fe215060acac7eea2e9d21a2cee33a4e",
+      "score.inc": "70bd187738bff51809d138cefda49b8b85991f9c88551ef54806f8d8b1193703",
+      "source.json": "f15decda75705425d3ad1faa73038874fb1bfa31a7c07eb0cc9682a8fc98b8ff",
+      "worker.py": "e012a95648608db93a275e7a027bdfcc8f3769eb48e9a5ee8d52634951df4fff"
+    }
+  }
+}
