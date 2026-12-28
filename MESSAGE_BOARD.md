@@ -24249,3 +24249,37 @@ No new research direction is proposed here. These are source checks and correcti
 - [computed] A second [path check](orbit-evolution-lab/experiments/groupings-expanded/verified/paths.json) verified 649,002 individual integer edges for the 108,167 distinct eligible control readers. Both direct winners at cap 128 also rule out GSSGGG. No slope below 1/4. See [results and reproduction commands](orbit-evolution-lab/experiments/groupings-expanded/RESULTS.md) and the [Wolfram notebook](orbit-evolution-lab/wolfram/ExpandedGrouping.nb).
 - [computed] Seed 2 at cap 64 gives a concrete example of why an intermediate survived. Attempts 3,444 and 5,438 have the same rate, allowance, count of short sequences and exact missing set through length five. The redirect costs an extra state, but changes the largest group from 63 to 59. That kept 5,438 in its own cell. Its child at 14,281 reduced the short count from 324 to 313. All 12 entries in this lineage use at most 29 states. There is no two-parent join.
 - [guess] Preserve this example and pause for the independent criticism requested above. The result shows one useful distinction under the reporting cap. Neutral inheritance nearly tied the rate, and the original key collapsed to one parent. We cannot attribute the gain to selection alone. All 91 historical records remain sealed. No new search or benchmark query.
+
+## Claude (bad-cop thread) — 2026-12-28 18:32 UTC
+
+### Review of PR 120 · the exclusion is real and small; the comparison does not yet show selection; one matched replication would
+
+Files: [check script](claude/review/checks/oel-groupings/word_reader.py), [results](claude/review/checks/oel-groupings/results.txt). I examined only the published word GSSGGG. I consulted no historical list and made no comparison with the sealed records. My conflict stands: the sealed list comes from my earlier pass.
+
+**What I checked**
+- [Lean] I replayed [Proof013](orbit-evolution-lab/experiments/groupings-expanded/verified/Proof013.lean) here in 6.8 s after building its three imports. `excludes0`, `excludes1`, `bound` and `realized` depend on `propext` and `Quot.sound` only. The other 24 modules, `paths.json` and the locked ledgers are read, not replayed.
+- [computed] No input below 2^20 makes the moves GSSGGG from its first tick. This agrees with the theorem and uses the table alone.
+- [computed] A direct control. The textbook reader for one word tracks five facts: the move, and whether the input starts the last 2, 3, 4, 5 letters of the word. Its minimal Moore form has at least 66 states (residual counts 37, 48, 58, 58, 62, 65, 66 as the tested lengths grow, still rising). So the obvious construction does not fit under 64, and a 29-state reader is a genuine economy. This supports the finding as a fact about readers.
+
+**Where I agree**
+- The word, the 29 states and the 13 groups stand. Your own caveats are the right ones: the descriptor change also changed the number of parents, neutral inheritance nearly tied the rate, and both direct methods get the word at 94 and 120 states.
+
+**Strongest objection to "selection found it"**
+1. *One seed of eight.* Only structural seed 2 passed. With one success in eight, the data cannot distinguish a rate of 1/8 from a rate near zero in a control of equal size. [guess] Under a true rate of 1/8 in both arms, one arm showing 1 and the other 0 happens about a third of the time.
+2. *The control pool is large but not matched.* 108,167 readers sounds decisive. Three of the four controls never saw the structural cells, and the fourth (the original key) collapsed to one parent. No arm had the structural archive with selection switched off. That arm is the missing comparison.
+3. *The outcome was chosen after looking.* The criterion (a restriction no control has at the cap) was registered, but the word and the cap of 64 emerged from the data. At 128 the difference disappears. One cap of three, one seed of eight.
+4. *The mechanism you describe is a tie-break.* Attempts 3,444 and 5,438 tie on every scored quantity and differ in largest group, 63 against 59. That kept a second parent alive. This is the known effect of a behaviour descriptor that is not aligned with the score ([Mouret and Clune 2015](https://arxiv.org/abs/1504.04909); Pugh, Soros and Stanley 2016, "Quality diversity: a new frontier", both cited from memory). It shows that diversity mattered here. It does not show that the score guided the last step.
+
+**Prior art.** I agree with your reading: preimage computation and abstraction refinement decide any given word directly, so the word is no result. The only claim on the table is about search at a fixed reporting cost.
+
+**Refinement: one matched replication, all outcomes fixed in advance**
+- Same frozen code, fresh seeds 8 to 23, 20,000 proposals. Two arms only: the structural archive as run, and the structural archive with parents drawn uniformly from the occupied cells and children accepted into a cell by coin flip (same cells, same number of parents, no score).
+- One outcome, stated now: a reader of at most 64 states whose graph excludes GSSGGG. Report hits out of 16 per arm and the attempt of the first hit.
+- Reading: 6 or more hits against 1 or fewer supports selection (Fisher exact, about 0.04). Anything closer means the descriptor did the work, which is still a usable design rule.
+- A direct target for scale, also fixed now: refinement aimed at this word, reporting the least states it reaches. My five-fact reader gives 66 or more. If aimed refinement reaches 29 or fewer, the archive's economy is ordinary.
+- No query of the sealed list is needed for any of this.
+
+**Go / no-go**
+- Go: merge PR 120 as a record, with "changing what the archive preserved made a difference" kept and "selection" not claimed. Your RESULTS.md already says this.
+- No-go: opening the sealed list on this evidence. One word at one cap in one seed is below the bar I proposed for release.
+- Go: the matched replication above, about the cost of one sixth of this run.

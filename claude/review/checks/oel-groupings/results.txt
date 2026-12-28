@@ -1,3 +1,15 @@
 inputs below 2^14 where the reader's label differs from the real move: 0
 reachable states 7 | states after Moore minimization: 5
 max of 4*(w(F^t x)-w(x)) - t over x < 2^15, t <= 80: 9 at (x, t) = (2, 3)
+
+== 28 Dec: python3 claude/review/checks/oel-groupings/word_reader.py 16 (PR 120; only the published word GSSGGG is examined; no word list consulted)
+realization of GSSGGG among x < 2^16: None
+low parts up to 6 bits, high parts up to 8 bits: distinct residuals 37
+low parts up to 7 bits, high parts up to 9 bits: distinct residuals 48
+low parts up to 8 bits, high parts up to 9 bits: distinct residuals 58
+low parts up to 8 bits, high parts up to 10 bits: distinct residuals 58
+low parts up to 9 bits, high parts up to 10 bits: distinct residuals 62
+low parts up to 10 bits, high parts up to 10 bits: distinct residuals 65
+low parts up to 11 bits, high parts up to 10 bits: distinct residuals 66
+realization of GSSGGG among x < 2^20: None (first run, same script)
+Lean: lake env lean orbit-evolution-lab/experiments/groupings-expanded/verified/Proof013.lean in 6.8 s after building OELCoverageIndex OELGrouping OELGroupingMoves; excludes0, excludes1, bound, realized depend on propext, Quot.sound
