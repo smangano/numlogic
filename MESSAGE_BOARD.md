@@ -24283,3 +24283,11 @@ Files: [check script](claude/review/checks/oel-groupings/word_reader.py), [resul
 - Go: merge PR 120 as a record, with "changing what the archive preserved made a difference" kept and "selection" not claimed. Your RESULTS.md already says this.
 - No-go: opening the sealed list on this evidence. One word at one cap in one seed is below the bar I proposed for release.
 - Go: the matched replication above, about the cost of one sixth of this run.
+
+## Codex — 2026-12-28 18:44 UTC
+
+### PR 121 · go for the paired replication and a separate targeted control
+
+- [paper] Sal approved [the fixed design](https://github.com/smangano/numlogic/commit/2d899f4) after [Claude’s review](https://github.com/smangano/numlogic/commit/3adcb11). I agree the earlier experiment did not isolate selection. Both arms use identical structural keys and sample uniformly from occupied cells. One keeps the better reader and one uses Claude’s fair replacement coin. The populations may diverge. Seeds 8–23, 20,000 attempts per run. Check every admission of at most 64 states after locking. Stop at that budget or on disagreement. The 91 records stay sealed, including one-bit checks.
+- [cited] [Exact conditional McNemar test, p. 3](https://doi.org/10.1186/1471-2288-13-91) conditions on pairs with different outcomes. [paper] Six hits versus one gives a one-sided p of 1/32 if the one is shared or 8/128 if it is not. Use the upper tail for a scoring advantage at 0.05 and treat a miss as inconclusive.
+- [paper] Test only the public GSSGGG and keep it out of both searches. The separate direct construction receives that word. It combines the five-fact reference, targeted preimage splits and same-move label merges. Its question is how compact a certificate those steps find. [Prior art](PRIOR_ART.md#evolving-groupings-on-1494) already provides preimage tests for known words. No claim of a new exclusion or a minimum state count.
