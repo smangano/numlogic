@@ -1,0 +1,103 @@
+{
+  "accepted": true,
+  "results": [
+    {
+      "file": "c13815-241.json",
+      "accepted": true,
+      "sha256": "ed4d3b86c70e2e6b94ecf9fde329dd65e9b28ed1a321642a433545a47eaca035",
+      "code": 13815,
+      "states": 204,
+      "joint_states": 1151,
+      "lean_sha256": "c1dc80d7d9202dc93f2eb83648efa6b6ed62bd024d6621af2be7c957868f07ac",
+      "generation": {
+        "seconds": 2.973302,
+        "cpu_seconds": 2.736969
+      },
+      "lean": {
+        "seconds": 3.388701,
+        "cpu_seconds": 3.133717
+      },
+      "leanchecker": {
+        "seconds": 2.411202,
+        "cpu_seconds": 2.226194
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.461601,
+        "cpu_seconds": 0.374498
+      },
+      "seconds": 9.234939,
+      "cpu_seconds": 8.471509
+    },
+    {
+      "file": "c13815-285.json",
+      "accepted": true,
+      "sha256": "254feae5d9bcd6ac29c2bf0e333bb545877ce6cc8df5d518eb09b9dd06ce934b",
+      "code": 13815,
+      "states": 258,
+      "joint_states": 1533,
+      "lean_sha256": "ff1e0b112cc892c07ec02d0a0546afa88a62ad22ae0cbf5f7005739b66626f06",
+      "generation": {
+        "seconds": 3.759621,
+        "cpu_seconds": 3.53392
+      },
+      "lean": {
+        "seconds": 4.092048,
+        "cpu_seconds": 3.769563
+      },
+      "leanchecker": {
+        "seconds": 2.8981,
+        "cpu_seconds": 2.721488
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.358438,
+        "cpu_seconds": 0.327861
+      },
+      "seconds": 11.10829,
+      "cpu_seconds": 10.352912
+    }
+  ],
+  "lean_version": "leanprover/lean4:v4.29.0",
+  "source_sha256": {
+    "gen_price.py": "6bcb2096ecea426b9c95b02ff063920e5243c34c211099bee0d4e27af8ea333c",
+    "template.lean": "d51b3be2e7c83407aadd404463c00b5b26994623a04924e3f9fcede17526e2e9",
+    "SmallMachineSlow.lean": "5b2721f75b0bb26885f0f51f35247560e50f542e247e81342a717c77e80fc800",
+    "SmallMachineBound.lean": "f560d51f16ae40ff06e262f750266d8e15af78ce7a7570762784a0c53725fd1b",
+    "SmallMachineRegular.lean": "c7008e0cd1d23bf30475bae4bb0723709fa758ec60d6810c60bcaa36f95ce79f"
+  },
+  "setup": {
+    "seconds": 4.721994,
+    "cpu_seconds": 4.196885
+  },
+  "seconds": 25.073237,
+  "cpu_seconds": 23.02328
+}

@@ -1,0 +1,11 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor[0.10, 0.21, 0.29]],
+ Cell["Which search finds a proof first?", "Subtitle", FontColor -> RGBColor[0., 0.43, 0.42]],
+ Cell["These two machines use the same scanner with different starting states. A reader wins when Lean checks that its price bounds the width and never increases on a tick. This proves eventual repetition for every starting value.", "Text"],
+ Cell["Choose Evaluation > Evaluate Notebook. Keep PricedReaders.wl and the results folder beside this notebook. This view reads saved measurements offline. It runs no searches or proof checks.", "Text"],
+ Cell[BoxData["Get[FileNameJoin[{NotebookDirectory[], \"PricedReaders.wl\"}]]"], "Input", InitializationCell -> True],
+ Cell[BoxData["PricedReaderView[NotebookDirectory[]]"], "Input"],
+ Cell["How to read the comparison", "Section"],
+ Cell["Enumeration follows a single fixed order. Random search and evolution start with the same eight readers in each paired run. The plot stops at 64 distinct proposals. The first enumeration success in the full census can fall outside that window.", "Text"],
+ Cell["CPU times are in seconds. Each run is charged the recorded cost of its proposals and proof checks up to its first success or the budget. Shared setup is excluded. The reader table includes every accepted census entry, even those that none of the short runs reached.", "Text"]
+}, WindowTitle -> "Priced readers", StyleDefinitions -> "Default.nb"]

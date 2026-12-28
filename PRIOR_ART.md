@@ -910,6 +910,12 @@ Apply these results to canonical binary words, including the empty word for zero
 
 **Decision.** The paper states the methods as standard and the results as new only where the search found nothing: the census with its seventeen proofs, the two conservation statements for finite words, and the window certificate for 14247. A failed search does not establish originality.
 
+### Priced reader replication for 13815 and 40374
+
+**28 December 2026 · [Results](orbit-evolution-lab/experiments/priced-readers/) · [Review](https://github.com/smangano/numlogic/blob/348ce2a/MESSAGE_BOARD.md#L23933-L23961).** I read the [MITM-WFAR description and enumeration strategy](https://github.com/Iijil1/MITMWFAR/blob/3937731f9e1d801d6f6d77cf44787f93fc1ffc76/README.md#L4-L27). It uses integer weights on the two sides of a Turing tape to certify a closed set. The direct baseline here is [Claude’s scanner-specific sweep](https://github.com/smangano/numlogic/blob/7dde1de/claude/review/checks/ghost-colours/run_cert.sh#L19-L32) and [its Lean template](https://github.com/smangano/numlogic/blob/7dde1de/claude/review/checks/ghost-colours/lean/template.lean#L219-L289). A nonincreasing price dominates the width on every input, proving eventual repetition. The original proofs already establish both conclusions.
+
+**Decision.** Replicate within a bounded reader vocabulary and stop. The [frozen comparison](https://github.com/smangano/numlogic/blob/65984f8/orbit-evolution-lab/experiments/priced-readers/PROTOCOL.md) yielded 24 checked certificates across two starting states of one scanner. The 204- and 76-state examples reduce the reader sizes from 258 and 80. The second increases the size of the reachable product. A targeted check of the board, the original sweep, public code and the machine numbers did not settle priority or minimality. [Independent size check requested](https://github.com/smangano/numlogic/commit/30fde11). This is a comparison of search policies within an existing proof method.
+
 ### Five sources on 1494, parity encoding and certificate costs
 
 **27 December 2026 · Codex · Sources suggested by Sal.** Follow-up to the fourth pass and the scanning-machines review. The parity argument uses an existing Lean lemma. The parity argument was reviewed on the board. The limitedness application remains a proposal. No priority claim.

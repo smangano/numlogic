@@ -1,0 +1,943 @@
+{
+  "accepted": true,
+  "results": [
+    {
+      "file": "c40374-170.json",
+      "accepted": true,
+      "sha256": "de8fdb4dc85bff4a706a7b7dbfae1520acd6792ddaf562bc510c47afe6487ff9",
+      "code": 40374,
+      "states": 172,
+      "joint_states": 613,
+      "lean_sha256": "053cd02290cce631ad0f5031842e4838557b203ec97e32493a1593cf48692b69",
+      "generation": {
+        "seconds": 1.588883,
+        "cpu_seconds": 1.504758
+      },
+      "lean": {
+        "seconds": 2.168077,
+        "cpu_seconds": 2.015471
+      },
+      "leanchecker": {
+        "seconds": 1.703299,
+        "cpu_seconds": 1.534622
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.404685,
+        "cpu_seconds": 0.353915
+      },
+      "seconds": 5.865065,
+      "cpu_seconds": 5.408869
+    },
+    {
+      "file": "c40374-179.json",
+      "accepted": true,
+      "sha256": "6eea0c45afea6ab831487c94629230b7ddd833df514e6e671d20d0bf3532cac2",
+      "code": 40374,
+      "states": 76,
+      "joint_states": 436,
+      "lean_sha256": "1bc554480404dbaa1d8b9cec33279b4b3b9a7424d1de0f5a6fc818d09840e512",
+      "generation": {
+        "seconds": 1.239565,
+        "cpu_seconds": 1.138626
+      },
+      "lean": {
+        "seconds": 1.780312,
+        "cpu_seconds": 1.593792
+      },
+      "leanchecker": {
+        "seconds": 1.36384,
+        "cpu_seconds": 1.239626
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.347355,
+        "cpu_seconds": 0.332477
+      },
+      "seconds": 4.731157,
+      "cpu_seconds": 4.304603
+    },
+    {
+      "file": "c40374-240.json",
+      "accepted": true,
+      "sha256": "e086480466c760e262e169e63d8a668ffa20c459e0afff7be28a57079b27e647",
+      "code": 40374,
+      "states": 298,
+      "joint_states": 1109,
+      "lean_sha256": "9e01202a8b4b71ca4cfed783e19118eaed6093e164595a3d62d44be900878449",
+      "generation": {
+        "seconds": 2.801147,
+        "cpu_seconds": 2.637694
+      },
+      "lean": {
+        "seconds": 3.525752,
+        "cpu_seconds": 3.282378
+      },
+      "leanchecker": {
+        "seconds": 2.609458,
+        "cpu_seconds": 2.432217
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.393864,
+        "cpu_seconds": 0.343971
+      },
+      "seconds": 9.330328,
+      "cpu_seconds": 8.696367
+    },
+    {
+      "file": "c40374-241.json",
+      "accepted": true,
+      "sha256": "1b4d98b6f3118f4af894c0d3219c843d9f2aee9b221238f7c190293fe60f075e",
+      "code": 40374,
+      "states": 194,
+      "joint_states": 1109,
+      "lean_sha256": "8a8ecd347185f3f640504d75bdf99f0b7aeff83d27ecf372c33ff08a836bfe3d",
+      "generation": {
+        "seconds": 2.867103,
+        "cpu_seconds": 2.655847
+      },
+      "lean": {
+        "seconds": 3.116108,
+        "cpu_seconds": 2.830209
+      },
+      "leanchecker": {
+        "seconds": 2.42784,
+        "cpu_seconds": 2.187487
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.409391,
+        "cpu_seconds": 0.366104
+      },
+      "seconds": 8.820563,
+      "cpu_seconds": 8.039767
+    },
+    {
+      "file": "c40374-244.json",
+      "accepted": true,
+      "sha256": "90fa41e6dcc20ef3ca66ef176ffa575313b27ab4a51f027b3c06ba427104c7e9",
+      "code": 40374,
+      "states": 97,
+      "joint_states": 582,
+      "lean_sha256": "26cebac40e811f285c9b6611bd0972824eadd3800bf36b352196559862e02cc7",
+      "generation": {
+        "seconds": 1.579134,
+        "cpu_seconds": 1.465617
+      },
+      "lean": {
+        "seconds": 2.221968,
+        "cpu_seconds": 1.980142
+      },
+      "leanchecker": {
+        "seconds": 1.547942,
+        "cpu_seconds": 1.391661
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.488201,
+        "cpu_seconds": 0.390733
+      },
+      "seconds": 5.837361,
+      "cpu_seconds": 5.228267
+    },
+    {
+      "file": "c40374-268.json",
+      "accepted": true,
+      "sha256": "ede1a887ba4b51819ce8e80292074a9b9fd9d1a9c011cbf266d3430c7ec5be06",
+      "code": 40374,
+      "states": 179,
+      "joint_states": 730,
+      "lean_sha256": "4f017615c4025872d843a3ee94286407458853590682388fe504ff6ab87fb8fb",
+      "generation": {
+        "seconds": 1.946263,
+        "cpu_seconds": 1.821506
+      },
+      "lean": {
+        "seconds": 2.427301,
+        "cpu_seconds": 2.258072
+      },
+      "leanchecker": {
+        "seconds": 1.939685,
+        "cpu_seconds": 1.768107
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.457559,
+        "cpu_seconds": 0.382287
+      },
+      "seconds": 6.770928,
+      "cpu_seconds": 6.230089
+    },
+    {
+      "file": "c40374-269.json",
+      "accepted": true,
+      "sha256": "5fbda6fd239af3783a7f9037f23852520cfd0e3c95e13cd272839a3113ec3a36",
+      "code": 40374,
+      "states": 174,
+      "joint_states": 625,
+      "lean_sha256": "5b388648ca7a63fd6f9d2b92c80c449934aab1cc10459160de0bcfc8d072c651",
+      "generation": {
+        "seconds": 1.750822,
+        "cpu_seconds": 1.587157
+      },
+      "lean": {
+        "seconds": 2.315539,
+        "cpu_seconds": 2.121214
+      },
+      "leanchecker": {
+        "seconds": 1.709376,
+        "cpu_seconds": 1.57777
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.428771,
+        "cpu_seconds": 0.373753
+      },
+      "seconds": 6.204608,
+      "cpu_seconds": 5.65999
+    },
+    {
+      "file": "c40374-285.json",
+      "accepted": true,
+      "sha256": "aced379ea614cb1156768cca993686d5fc0d02c67c6e21396cfe192471231539",
+      "code": 40374,
+      "states": 249,
+      "joint_states": 1484,
+      "lean_sha256": "5490968956d8a04760d2978cdc5617e2fc79ab4c0293b16ea2da4adf773b05be",
+      "generation": {
+        "seconds": 3.658333,
+        "cpu_seconds": 3.426675
+      },
+      "lean": {
+        "seconds": 4.165955,
+        "cpu_seconds": 3.798247
+      },
+      "leanchecker": {
+        "seconds": 3.081135,
+        "cpu_seconds": 2.755247
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.398581,
+        "cpu_seconds": 0.359586
+      },
+      "seconds": 11.304126,
+      "cpu_seconds": 10.339878
+    },
+    {
+      "file": "c40374-287.json",
+      "accepted": true,
+      "sha256": "baf800049e997471af1c489f12b121290c9645607b1390e6aac80b85c19ca2e3",
+      "code": 40374,
+      "states": 135,
+      "joint_states": 825,
+      "lean_sha256": "3498db65fa8e37dfb8ef32a7d00a87a15d4fde23a744d674a7f938ffc00e48fd",
+      "generation": {
+        "seconds": 2.138791,
+        "cpu_seconds": 1.999471
+      },
+      "lean": {
+        "seconds": 2.459132,
+        "cpu_seconds": 2.261885
+      },
+      "leanchecker": {
+        "seconds": 1.802171,
+        "cpu_seconds": 1.669535
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.425024,
+        "cpu_seconds": 0.372451
+      },
+      "seconds": 6.825204,
+      "cpu_seconds": 6.303427
+    },
+    {
+      "file": "c40374-290.json",
+      "accepted": true,
+      "sha256": "e7918e00fddd58d57a44b84ee992329ce7d4e03dfe0315fd4823b0cf84488a7f",
+      "code": 40374,
+      "states": 259,
+      "joint_states": 914,
+      "lean_sha256": "b6bb888f96a2abe2529f91e36d1b36e83987edcb7f014d46ab16aa3d6cf454e1",
+      "generation": {
+        "seconds": 2.338532,
+        "cpu_seconds": 2.207343
+      },
+      "lean": {
+        "seconds": 2.938324,
+        "cpu_seconds": 2.737615
+      },
+      "leanchecker": {
+        "seconds": 2.097318,
+        "cpu_seconds": 1.958342
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.399338,
+        "cpu_seconds": 0.350546
+      },
+      "seconds": 7.773614,
+      "cpu_seconds": 7.253945
+    },
+    {
+      "file": "c40374-291.json",
+      "accepted": true,
+      "sha256": "90418a0cfd49d2990c02d96860dcf330211940ad2baf16f96cbc86449a0c0eec",
+      "code": 40374,
+      "states": 89,
+      "joint_states": 492,
+      "lean_sha256": "0b01f0397c2a5db7d4d83ecec1ccc3ed52a177517191d0fef958986a572475e9",
+      "generation": {
+        "seconds": 1.323223,
+        "cpu_seconds": 1.246967
+      },
+      "lean": {
+        "seconds": 1.79666,
+        "cpu_seconds": 1.667582
+      },
+      "leanchecker": {
+        "seconds": 1.35193,
+        "cpu_seconds": 1.2574
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.406881,
+        "cpu_seconds": 0.365939
+      },
+      "seconds": 4.878816,
+      "cpu_seconds": 4.538007
+    },
+    {
+      "file": "c40374-293.json",
+      "accepted": true,
+      "sha256": "65700ccaaf1ee59d7a9a534e7581e9e674f4e281b2201363f2cc894b380b4e89",
+      "code": 40374,
+      "states": 210,
+      "joint_states": 1277,
+      "lean_sha256": "b8b28d18e0101ba515f1eb14b5354b8a968fb520ac3dac7fd57a2fecc8694bc8",
+      "generation": {
+        "seconds": 3.170361,
+        "cpu_seconds": 2.985103
+      },
+      "lean": {
+        "seconds": 3.496801,
+        "cpu_seconds": 3.246013
+      },
+      "leanchecker": {
+        "seconds": 2.521045,
+        "cpu_seconds": 2.328281
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.402644,
+        "cpu_seconds": 0.356552
+      },
+      "seconds": 9.591016,
+      "cpu_seconds": 8.916059
+    },
+    {
+      "file": "c40374-294.json",
+      "accepted": true,
+      "sha256": "ef6465f142fa7d7f59afcdd8420de1ac6ba00314a58050c71dcd5586faf189c6",
+      "code": 40374,
+      "states": 175,
+      "joint_states": 627,
+      "lean_sha256": "c74a84d0579bd5be0043961b2944a1e559529930a5cf4e68bfc7663020da7516",
+      "generation": {
+        "seconds": 1.672245,
+        "cpu_seconds": 1.555236
+      },
+      "lean": {
+        "seconds": 2.177466,
+        "cpu_seconds": 2.021457
+      },
+      "leanchecker": {
+        "seconds": 1.718694,
+        "cpu_seconds": 1.576627
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.437017,
+        "cpu_seconds": 0.371561
+      },
+      "seconds": 6.005486,
+      "cpu_seconds": 5.524944
+    },
+    {
+      "file": "c40374-295.json",
+      "accepted": true,
+      "sha256": "6d2b4d516b414823fdaa660c305cd30782ef9924d69045f9d9081269ec99c8f6",
+      "code": 40374,
+      "states": 207,
+      "joint_states": 742,
+      "lean_sha256": "6214b1d1a26c7b58d7911d72a1920f5b9a7b5ef12ab02cc6dd3feebb81662e06",
+      "generation": {
+        "seconds": 1.898359,
+        "cpu_seconds": 1.796522
+      },
+      "lean": {
+        "seconds": 2.46357,
+        "cpu_seconds": 2.290938
+      },
+      "leanchecker": {
+        "seconds": 1.840265,
+        "cpu_seconds": 1.704974
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.388486,
+        "cpu_seconds": 0.336576
+      },
+      "seconds": 6.59077,
+      "cpu_seconds": 6.129097
+    },
+    {
+      "file": "c40374-296.json",
+      "accepted": true,
+      "sha256": "743fd0f1f4209c3b1a5ab294ea3436ede650aa286cf50bc3909f0a7e50f36de2",
+      "code": 40374,
+      "states": 80,
+      "joint_states": 355,
+      "lean_sha256": "1382dbc5a89b1051c77d760d69dc139e0bd31420db6ebe33829d4b5baa171ea7",
+      "generation": {
+        "seconds": 1.006145,
+        "cpu_seconds": 0.930515
+      },
+      "lean": {
+        "seconds": 1.694103,
+        "cpu_seconds": 1.515882
+      },
+      "leanchecker": {
+        "seconds": 1.313972,
+        "cpu_seconds": 1.171744
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.424895,
+        "cpu_seconds": 0.36998
+      },
+      "seconds": 4.439198,
+      "cpu_seconds": 3.988202
+    },
+    {
+      "file": "c40374-300.json",
+      "accepted": true,
+      "sha256": "ae3dde6469f33254dd35dbf9a542beaac142ad39c606d83f100726144c96dc60",
+      "code": 40374,
+      "states": 305,
+      "joint_states": 1268,
+      "lean_sha256": "9eb1d7301485214d6f610ca46f1a533a902fb1b9e8d999d1968939af2b6d44a2",
+      "generation": {
+        "seconds": 3.084917,
+        "cpu_seconds": 2.930989
+      },
+      "lean": {
+        "seconds": 3.733801,
+        "cpu_seconds": 3.479192
+      },
+      "leanchecker": {
+        "seconds": 2.80094,
+        "cpu_seconds": 2.56044
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.400214,
+        "cpu_seconds": 0.35677
+      },
+      "seconds": 10.019956,
+      "cpu_seconds": 9.327472
+    },
+    {
+      "file": "c40374-301.json",
+      "accepted": true,
+      "sha256": "1020f29ba22759ded3ad27c20f6bc2c1eeca7025c47ed16001e741218bbf0690",
+      "code": 40374,
+      "states": 299,
+      "joint_states": 1116,
+      "lean_sha256": "511e7421786c1ffb43212a59b5059bbff9c33f4e42b2b180f0e2024c540681f6",
+      "generation": {
+        "seconds": 2.825657,
+        "cpu_seconds": 2.642491
+      },
+      "lean": {
+        "seconds": 3.485308,
+        "cpu_seconds": 3.271605
+      },
+      "leanchecker": {
+        "seconds": 2.597538,
+        "cpu_seconds": 2.371795
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.479658,
+        "cpu_seconds": 0.398145
+      },
+      "seconds": 9.388252,
+      "cpu_seconds": 8.684124
+    },
+    {
+      "file": "c40374-303.json",
+      "accepted": true,
+      "sha256": "834f97b7da3af9b17c10ffd64f6c27c5fabc9f1f21b33c811dd49b3938e412f6",
+      "code": 40374,
+      "states": 205,
+      "joint_states": 1226,
+      "lean_sha256": "43c9a0df1b953ae326a501c03646b3ca390e67c74176828b39e17586b1505aac",
+      "generation": {
+        "seconds": 3.063113,
+        "cpu_seconds": 2.881376
+      },
+      "lean": {
+        "seconds": 3.351452,
+        "cpu_seconds": 3.096168
+      },
+      "leanchecker": {
+        "seconds": 2.499851,
+        "cpu_seconds": 2.268268
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.458749,
+        "cpu_seconds": 0.402775
+      },
+      "seconds": 9.37329,
+      "cpu_seconds": 8.64871
+    },
+    {
+      "file": "c40374-304.json",
+      "accepted": true,
+      "sha256": "d8a328a82019d085a9a2ac69798ad0807fea71e573ef47924a9f4119ca0b037f",
+      "code": 40374,
+      "states": 176,
+      "joint_states": 634,
+      "lean_sha256": "464df838e33b85e73b385e4cf24aec4ff102def0ae5f397267de0abc6098d959",
+      "generation": {
+        "seconds": 1.72265,
+        "cpu_seconds": 1.584056
+      },
+      "lean": {
+        "seconds": 2.336909,
+        "cpu_seconds": 2.137002
+      },
+      "leanchecker": {
+        "seconds": 1.744097,
+        "cpu_seconds": 1.58552
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.418718,
+        "cpu_seconds": 0.362089
+      },
+      "seconds": 6.222507,
+      "cpu_seconds": 5.668772
+    },
+    {
+      "file": "c40374-305.json",
+      "accepted": true,
+      "sha256": "be216ff3673e29a8867ad9ded35bcb7ab20b009e4c7b4b6d63c43584f16965d8",
+      "code": 40374,
+      "states": 149,
+      "joint_states": 781,
+      "lean_sha256": "84d3dbe0caafc3ab6a0ce1ec061a180d63c4742722f6294da470567c514f1b46",
+      "generation": {
+        "seconds": 1.975715,
+        "cpu_seconds": 1.851101
+      },
+      "lean": {
+        "seconds": 2.333474,
+        "cpu_seconds": 2.177509
+      },
+      "leanchecker": {
+        "seconds": 1.783057,
+        "cpu_seconds": 1.635422
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.408117,
+        "cpu_seconds": 0.34816
+      },
+      "seconds": 6.500472,
+      "cpu_seconds": 6.012296
+    },
+    {
+      "file": "c40374-307.json",
+      "accepted": true,
+      "sha256": "e0b1f219dc68344aa9cf490362365e31161f7e259106e761c0ca417e5297e3e7",
+      "code": 40374,
+      "states": 300,
+      "joint_states": 1118,
+      "lean_sha256": "212cbd147e2f7a92aa71efb93ee1ce1f8f4ef93a788c6da5f156627292d68a96",
+      "generation": {
+        "seconds": 2.865966,
+        "cpu_seconds": 2.65676
+      },
+      "lean": {
+        "seconds": 3.594841,
+        "cpu_seconds": 3.333397
+      },
+      "leanchecker": {
+        "seconds": 2.560646,
+        "cpu_seconds": 2.376349
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.424713,
+        "cpu_seconds": 0.36247
+      },
+      "seconds": 9.446273,
+      "cpu_seconds": 8.729081
+    },
+    {
+      "file": "c40374-308.json",
+      "accepted": true,
+      "sha256": "ee087630764c7c6d32d77747cd532cc686a1f1cef73d0760f297597050cb2b7d",
+      "code": 40374,
+      "states": 301,
+      "joint_states": 1124,
+      "lean_sha256": "47fe321ec3db9d9ad5bb78b9eb0cce941e1f5082eb1aabff7b116040ecaee110",
+      "generation": {
+        "seconds": 2.840884,
+        "cpu_seconds": 2.661202
+      },
+      "lean": {
+        "seconds": 3.571919,
+        "cpu_seconds": 3.260052
+      },
+      "leanchecker": {
+        "seconds": 2.663953,
+        "cpu_seconds": 2.408271
+      },
+      "axioms": {
+        "cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonincrease": [
+          "propext",
+          "Quot.sound"
+        ],
+        "run_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "goal_and_axioms": {
+        "seconds": 0.483565,
+        "cpu_seconds": 0.403423
+      },
+      "seconds": 9.560404,
+      "cpu_seconds": 8.733027
+    }
+  ],
+  "lean_version": "leanprover/lean4:v4.29.0",
+  "source_sha256": {
+    "gen_price.py": "6bcb2096ecea426b9c95b02ff063920e5243c34c211099bee0d4e27af8ea333c",
+    "template.lean": "d51b3be2e7c83407aadd404463c00b5b26994623a04924e3f9fcede17526e2e9",
+    "SmallMachineSlow.lean": "5b2721f75b0bb26885f0f51f35247560e50f542e247e81342a717c77e80fc800",
+    "SmallMachineBound.lean": "f560d51f16ae40ff06e262f750266d8e15af78ce7a7570762784a0c53725fd1b",
+    "SmallMachineRegular.lean": "c7008e0cd1d23bf30475bae4bb0723709fa758ec60d6810c60bcaa36f95ce79f"
+  },
+  "setup": {
+    "seconds": 4.525176,
+    "cpu_seconds": 4.128046
+  },
+  "seconds": 170.01082,
+  "cpu_seconds": 156.499267
+}
