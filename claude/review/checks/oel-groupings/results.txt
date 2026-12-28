@@ -1,2 +1,3 @@
 inputs below 2^14 where the reader's label differs from the real move: 0
 reachable states 7 | states after Moore minimization: 5
+max of 4*(w(F^t x)-w(x)) - t over x < 2^15, t <= 80: 9 at (x, t) = (2, 3)
