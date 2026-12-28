@@ -109,7 +109,7 @@ def move_pairs(rows, joint):
     return tuple(pairs)
 
 
-def certify(code, joint, witnesses):
+def certify(code, joint, witnesses, *, limit=None):
     """Check the actual observation, every included edge and all omissions."""
     rows = scanner(code)
     pairs = move_pairs(rows, joint)
@@ -123,5 +123,5 @@ def certify(code, joint, witnesses):
     # Invalid outputs belong only to noncanonical intermediate words.
     reader = Reader(0, joint.step, ((1, 1),)*joint.states, (0,)*joint.states,
                     tuple(v if v is not None else 0 for v in joint.label))
-    _, cuts = produce(code, reader, range(joint.states), graph)
+    _, cuts = produce(code, reader, range(joint.states), graph, limit=limit)
     return pairs, cuts

@@ -1,0 +1,146 @@
+{
+  "attempts": 512,
+  "bands": [
+    16,
+    32,
+    64
+  ],
+  "code": 1494,
+  "files": {
+    "lean-toolchain": "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2",
+    "lean/OELCoverage.lean": "9c4ad4313c463071583c73ae3ee877088e11737b36343c3799d486e3683274ed",
+    "lean/OELCoverageIndex.lean": "da0b56c33bcc83685625eed2e60cbe6ffd0cf751abae8de1157be00bc21aa124",
+    "lean/OELGrouping.lean": "410926db6e168ed1d18359469e488e9b1cc8e5213eaa371f9c79f316ec298d37",
+    "lean/OELGroupingMoves.lean": "8a6aa22d04da4610962a3d27fedbcae2d259a5f2bf8049e8c769b2869165fb2d",
+    "lean/SmallMachineRegular.lean": "c7008e0cd1d23bf30475bae4bb0723709fa758ec60d6810c60bcaa36f95ce79f",
+    "lean/SmallMachineSlow.lean": "5b2721f75b0bb26885f0f51f35247560e50f542e247e81342a717c77e80fc800",
+    "orbit-evolution-lab/experiments/groupings-1494/PROTOCOL.md": "c067cac6612f1827b2e6050bfb2fbe7bf70555fc81cdb9101134cfecab0fdefd",
+    "orbit-evolution-lab/experiments/groupings-1494/compare.py": "783e8c44eca6108fbf1a1649d5dd717348143a3ea321789bdb3afcc65f4a975b",
+    "orbit-evolution-lab/experiments/groupings-1494/custody/SHA256": "1232d299ab2085fbec904d5dea5788c2690a20f70403045c07d5236b8283558b",
+    "orbit-evolution-lab/experiments/groupings-1494/pilot.py": "dd0cae1710fc17e6d2c3fbe9359ccee9c1ef23de24b9a3ab5e80139cd2a4c214",
+    "orbit-evolution-lab/experiments/groupings-1494/prove.py": "f03e7ea2ddd2918cc9efee6834de6cb05dafb2a70e23dada9e58ea430700dd5b",
+    "orbit-evolution-lab/experiments/groupings-1494/worker.py": "b96c8e948c5fa68528fd83efafedb931a553a78d2cbed29034ee04fd3f375e29",
+    "orbit-evolution-lab/oel/__init__.py": "c6c62141de8943b18d70cdbce73c27fcfc69e69d5470083294076554b28bdf23",
+    "orbit-evolution-lab/oel/coverage.py": "1e3dae64921dd8c12666419c1d3125cd2dcaada2ea56b0e2159333d0680a65b6",
+    "orbit-evolution-lab/oel/grouping_edits.py": "296c62fdb2f9df566fd139756ac332a65c45771d082f64eff8c4a3b45693c8d7",
+    "orbit-evolution-lab/oel/grouping_graph.py": "a57055608c683bab79f7f3daeec2bea733cca248a6685f8b5a04cf65bd754d4f",
+    "orbit-evolution-lab/oel/grouping_policy.py": "6b81501286fe40f9c6db143fb27bf40d13b50055fcb0ecf22c137ec98ba603c4",
+    "orbit-evolution-lab/oel/grouping_product.py": "fcc23da5bacdc93ee7777580c845019b09992c0e490e11861e42156c2daac652",
+    "orbit-evolution-lab/oel/grouping_reader.py": "8ba935aa7fc6c960e9c23b162efddc2babd084ff7ec74027a101ce583d762a4a",
+    "orbit-evolution-lab/oel/grouping_replay.py": "2413cd0557055142d90a6ddd55d68a026f0383ab7b517cad9e67f89c51341d7e",
+    "orbit-evolution-lab/oel/grouping_search.py": "00abf98240cd306d29f2574fbc95a9ffb92a5cabda49c57ca5a69cc324d2c993",
+    "orbit-evolution-lab/oel/products.py": "2e0e36a0edd9538e7f7fca285a9e46df5d3fc6d9b9d7e90d498dfb1152c7bc62",
+    "orbit-evolution-lab/oel/scanner.py": "e2a43595cdbb0e73ac721d7b9e7e4dc1f9132f225f17c98110d91d31ba6d8037"
+  },
+  "fixed": 5,
+  "image": "sha256:1c734ccc667dc73c156e6f9f00c6325728c77577949cd794544e05630b0ed83a",
+  "prefix": 32,
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "runs": [
+    [
+      "uniform",
+      0
+    ],
+    [
+      "directed",
+      0
+    ],
+    [
+      "random",
+      0
+    ],
+    [
+      "neutral",
+      0
+    ],
+    [
+      "evolution",
+      0
+    ],
+    [
+      "random",
+      1
+    ],
+    [
+      "neutral",
+      1
+    ],
+    [
+      "evolution",
+      1
+    ],
+    [
+      "random",
+      2
+    ],
+    [
+      "neutral",
+      2
+    ],
+    [
+      "evolution",
+      2
+    ],
+    [
+      "random",
+      3
+    ],
+    [
+      "neutral",
+      3
+    ],
+    [
+      "evolution",
+      3
+    ],
+    [
+      "random",
+      4
+    ],
+    [
+      "neutral",
+      4
+    ],
+    [
+      "evolution",
+      4
+    ],
+    [
+      "random",
+      5
+    ],
+    [
+      "neutral",
+      5
+    ],
+    [
+      "evolution",
+      5
+    ],
+    [
+      "random",
+      6
+    ],
+    [
+      "neutral",
+      6
+    ],
+    [
+      "evolution",
+      6
+    ],
+    [
+      "random",
+      7
+    ],
+    [
+      "neutral",
+      7
+    ],
+    [
+      "evolution",
+      7
+    ]
+  ],
+  "source": "dd2388472e6355cd4c5c5fdeedee3b29506a1f68c99753fdbc9f3da4c8470f8f"
+}

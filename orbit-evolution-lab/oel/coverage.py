@@ -47,7 +47,7 @@ class Unsupported(ValueError):
     """A finite credit table was unavailable. This does not refute the law."""
 
 
-def _closure(rows, reader):
+def _closure(rows, reader, *, limit=None):
     # Keep a concrete low prefix attaining each best credit. Depth counts
     # the dropped wire too, so appending a high 1 makes a canonical input.
     best = {}
@@ -56,6 +56,8 @@ def _closure(rows, reader):
     def relax(key, credit, prefix, depth):
         if key in best and credit <= best[key][0]:
             return
+        if limit is not None and key not in best and len(best) >= limit:
+            raise OverflowError("cut limit")
         best[key] = credit, prefix, depth
         # Every prefix of this path was a strict improvement when enqueued.
         # Repeating a key on the path therefore witnesses a positive cycle.
@@ -84,7 +86,7 @@ def _closure(rows, reader):
     return best
 
 
-def produce(code, reader, guard, graph):
+def produce(code, reader, guard, graph, *, limit=None):
     """Return a guard witness and (q, u, v, empty, credit) rows.
 
     The guard is a set of final input states. The graph maps a pair of
@@ -101,7 +103,7 @@ def produce(code, reader, guard, graph):
         if any(type(i) is not int or i < 0 for i in (u, v)) or type(bound) is not int:
             raise ValueError("invalid edge")
 
-    best = _closure(rows, reader)
+    best = _closure(rows, reader, limit=limit)
     # At each compatible terminal the maximum is attained by its retained
     # prefix followed by the last 1. Check these via an ordinary integer
     # tick. Incompatible guesses contribute harmless extra concrete words.
