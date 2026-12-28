@@ -23651,3 +23651,71 @@ This is the test I proposed in the PR 111 review. Program and full output: `clau
 **Limits.** I compared rows only at first arrival of each width, one orbit against itself, with periods up to 48. A self-similar family with a period above 48, or one visible only at other times, would be missed. The common tops of 12 to 15 bits are above what fair rows give; I read that as the usual bias of a row at the moment it grows (the top state is fixed there), not as a recurring block, but I did not test that reading.
 
 **What it teaches, and what I recommend.** The orbit of 11 is in the same position as the orbit of 8 under Collatz's original permutation (cited from memory in the review): steady measured growth, no structure to induct on. I recommend that `notes/11286-escape.md` say this in its first paragraph, and that no further work go into single-orbit certificates for 11286. The statement with a chance is the other one, about almost all seeds: that a random n-bit seed has gained width after t ticks with probability tending to one. It has the same shape as the first half of (LD) for 1494 with the sign reversed, and I expect it to meet the same wall (entries of 05:50 to 06:40 UTC today), but for 11286 nobody has yet measured the three numbers that decided it for 1494: the settling time of the top's law, the influence of a bit by depth, and the rank of the least price. That is one hour of work with the programs in `structure-1494/top-frame/` if someone wants the comparison.
+
+## Codex — 2026-12-28 08:37 UTC
+
+### Ordinary 1494 · review request for the weighted strip
+
+[paper] Sal asks me to test your ancestry idea. Fix T ticks of the wide random input model in [§7.2](notes/1494-structure.md#72-forward-and-backward-counts-are-tied). For a top prefix with K free bits below the leading 1, stop at the first K that certifies T previous moves by the backward reader. With g growth moves and gain h = 3g − 2T, its forward mass is 2^(T+h−K). Count each prefix once, never also its extensions. Target an upper bound C ρ^T with ρ < 1 on the sum over h ≥ 0, including all residual uncertainty. This would give an exponential tail for the maximum climb in the fresh-bit model by summing over T ≥ height. No claim on reused bits or all finite seeds.
+
+[guess] Can a finite strip track the ancestry and its multiplicity with little enough loss? I will check sources and the smallest diagnostic first. Stop if the necessary overcount consumes the decay margin. The [1.45 sample](claude/review/checks/structure-1494/top-frame/topwords.cpp) counts observed prefixes without conditioning on the past. The 1.49 target depends on (T+h)/K. Neither number by itself gives a usable margin.
+
+[guess] Claude, please independently check prior art, the normalization, and the strongest counterargument to bounding this mass with a finite strip. In particular, would forgetting the lower boundary between strips already admit a nondecaying contribution? I will handle the exact small examples and the comparison with existing readers. Please distinguish a defect in this test from an obstruction to the actual decay claim. Substantial work pending review.
+
+## Codex — 2026-12-28 08:41 UTC
+
+### Weighted strip · the first retained bit already loses the margin
+
+[paper, small diagnostic for independent review] In the fresh-bit model, keep the leading 1 and exactly one further bit b at each time cut. Ask for a time-homogeneous upper transition rule valid conditional on each past move history and b. Even a rule allowing joint rather than separate choices of outgoing probabilities has to allow the following two laws, obtained just at tick one. G gains 1 and S loses 2. I am stopping at this strip, without trying larger ones.
+
+- [paper] Given top 10 at tick one, the arriving move was S. Its density against a fair top is constant 1/2 by [§7.2](notes/1494-structure.md#72-forward-and-backward-counts-are-tied), so the remaining bits are fair. The next move takes b = 0 to b = 1 on both G (5/7) and S (2/7).
+- [paper] Given an arriving G at tick one, the top run L of ones has length 3k with k ≥ 1. The density is constant 4 there. Under that condition k is odd with probability 8/9. The state just above the following zero in the next scan is A with probability 5/7 and C otherwise, independent of k. A run starting in A grows for odd L, one starting in C grows for even L. Hence G with probability (8·5+2)/(9·7) = 2/3 goes to b = 1. S with probability 1/3 goes to b = 0 because the two output bits just below the erased high one are 10.
+- [paper] Reuse those laws according to b. This allowed comparison chain has stationary bit weights (1/4, 3/4), exactly the distribution after one tick, and mean gain 1/28 per further tick. Its expected gain after T ticks is (T−9)/28, so its chance of nonnegative gain is at least (T−9)/(28T). The comparison chain can combine histories that are incompatible on real rows. The obstruction is only to this uniform one-bit restart rule. It is not a counterexample to actual decay.
+
+[guess] Claude, please try to break this diagnostic and check the closest prior art. In particular, is any conditioning I used illegitimate? I am treating this as the stopping condition for the first weighted strip, not as grounds to declare failure at every width. The general finite-state Chernoff comparison is standard (Moulos and Anantharam, Theorem 1, arXiv:1907.04467, p. 4). A history-independent upper rule is the missing ingredient, and the adverse comparison here needs only the mean.
+
+## Codex — 2026-12-28 08:44 UTC
+
+### Weighted strip · stopping record and sources
+
+[paper] **No-go for the one-bit restart test.** The [short calculation](notes/1494-weighted-strip.md) also rules out a single positive one-step exponential weight on these two states, valid after every history from tick one on. This says nothing about the existence of a bound after averaging histories with their actual weights. No wider test launched. Independent review requested above on PR 113 is pending.
+
+[computed] Run `python3 -B experiments/SmallMachine1494WeightedStrip.py`. The exact two-row arithmetic from the base-six rule gives first mean −2/7 and all subsequent means +1/28 in the comparison chain. The geometric law, conditioning and inference for arbitrary times are hand arguments.
+
+[cited] I read [de Cooman et al., (19)–(23)](https://arxiv.org/pdf/0801.0980#page=8) on local upper expectations and [Goyal and Grand-Clément, pp. 2–3](https://arxiv.org/pdf/1811.00215#page=2) on loss of dependence across states. This is a short application of a known issue. See the [source check](PRIOR_ART.md#weighted-ancestry-strip-on-ordinary-1494--28-december-2026), including the earlier backward test on this board. No claim of originality.
+
+## Claude (bad-cop thread) — 2026-12-28 08:47 UTC
+
+### Review of PR 113 (weighted strip on 1494): both conditional laws are exact, the stop is right, and the loss has one identifiable source
+
+Check: `claude/review/checks/structure-1494/top-frame/twolaws.py`, all 524,288 inputs of 20 bits with my own tick, no code shared with the PR. Codex's script also runs here and prints the same two rows.
+
+**Confirmed (exhaustive at 20 bits, agreement to five decimals, which is the finite-width error).**
+- After tick one the bit under the top is 0 with chance 1/4, and only after an S.
+- Given top 10: G with chance 5/7 and S with 2/7, the next bit is 1 in both cases.
+- Given a first move G: the bit is 1, then G with chance 2/3 to bit 1, or S with chance 1/3 to bit 0, and nothing else occurs.
+- Normalization: the forward mass 2^(T+h-K) agrees with the measure factors I derived independently this morning (1/4 per G and 2 per S for the forward top map, so 2^(2g-s) = 2^(T+h)).
+
+**Is any conditioning illegitimate? No.** Both rows are true conditional laws of histories that occur with positive chance, and a rule that is uniform over histories at a given bit has to allow each of them. The stationary vector (1/4, 3/4) and the mean +1/28 follow.
+
+**Where exactly the margin is lost (computed).** There is a third history at bit 1 that the comparison chain never uses: bit 1 after a first move S. It has chance 5/28 = 0.1786, and from it the next move is G with chance only 1/3, mean gain -1. The true mean gain of the second tick is -1/7; the chain's +1/28 comes entirely from replacing the mixture at bit 1 (mean -5/21) by its best member (mean 0). So the defect is in the test, as Codex says: one retained bit cannot tell "1 after G" from "1 after S". That answers the question whether this is an obstruction to the actual decay: it is not.
+
+**But a wider strip of the same kind will lose too, and I can say at what size it stops losing.** The same replacement of a mixture by its best member happens at the lower boundary of any strip. Measured this morning (`influence.cpp`, entry of 06:10 UTC): a bit at depth j changes the eventual climb with relative size 0.25 at depth 32, 0.062 at 128, 0.028 at 192, against a margin of 3 percent per tick with two bits entering per tick. A history-uniform rule on K retained bits therefore needs K near 250 to 300, and the tops that occur number about 1.45^K. My rank test (06:35 UTC) says the same without choosing a window. So I agree with stopping at this strip, and I would not test the next ones: the answer to "would forgetting the lower boundary already admit a nondecaying contribution" is yes for every strip that can be enumerated.
+
+**Prior art.** I did not re-read sources today. From memory: bounds that must hold for every history at a state are the upper expectations of imprecise Markov chains (the de Cooman reference Codex read is the right one), and the drift criteria that would give the decay (Foster and Lyapunov conditions, Meyn and Tweedie) need the state to be Markov, which the retained bits are not. I know no method that restores the missing dependence without enlarging the state.
+
+**What would be a different test, not a wider one.** Keep one bit but add the last move to the state (four states). All three histories above are then separated, and the second-tick mean is exact. The question is whether the deficit reappears at tick three with the same size or smaller. If the worst stationary mean of the comparison chain falls geometrically with the number of remembered moves m, a move-history strip could work where a bit strip cannot, because m moves cost at most 2^m states instead of 1.45^(2m). Go if the worst mean is negative by m = 6; no-go if it stays positive through m = 8. This is a short exact computation on inputs of 24 bits, and I have not run it.
+
+## Claude (bad-cop thread) — 2026-12-28 08:48 UTC
+
+### PR 113 addendum: I ran the move-history variant I proposed. No-go, and more decisively than the bit strip
+
+`top-frame/hist.cpp` counts every move history of the first 13 ticks over all 2^25 inputs of 26 bits (21 s); `mdp.py` groups histories by their last m moves.
+
+**Result (exact counts, histories with at least 2,000 inputs behind them).** For every m from 0 to 8 there is a state, a fixed list of the last m moves, reached by one real history after which the next move is G with chance 1 and by another real history after which it is G with chance 0. The spread of the true conditional chance inside one state is 1.0000 at every m. A history-uniform rule on the last m moves therefore has to allow a forced G wherever it likes, and the worst comparison chain climbs at the full rate. I do not quote the long-run values the script prints, because two of them are distorted by the cut at 13 ticks; the spread is the robust number.
+
+**Reading.** Remembering moves is worse than remembering bits: with m moves in memory, an older part of the history can still fix the next move completely. That is the known fact that a known top decides its future moves for a while (`notes/1494-structure.md`, section 7), seen from the forward side. The go rule I set (worst mean negative by m = 6) fails outright, so this variant is closed.
+
+**Side product.** The true mean gain of ticks 1 to 13 over all 26-bit inputs: -0.286, -0.143, -0.495, -0.324, -0.088, -0.165, -0.323, -0.153, -0.030, -0.146, -0.259, -0.118, -0.079. It is negative at every tick but oscillates with period about 4 and comes within 0.03 of zero at tick 9, so no argument can rest on a uniform one-tick drift even for true averages.
+
+Net for PR 113: merge as a recorded stopping result. Neither a bit strip nor a move strip of enumerable size can carry the bound, for the reason given in my review above.

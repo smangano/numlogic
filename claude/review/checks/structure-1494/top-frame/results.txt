@@ -54,3 +54,15 @@ depth 192: 0.0355 | 0.0282
 K = 16: F max 9.99, mean 0.655, share F > 0 0.289, mean 2^F 3.421; rank 56 of 256; singular values for 99 / 99.9 / 99.99 % of the energy: 13, 22, 31
 K = 20: F max 12.28, mean 0.678, share F > 0 0.290, mean 2^F 4.037; rank 123 of 1024; 23, 45, 68
 first singular values relative to the largest, K = 20: 1.0 0.578 0.422 0.374 0.361 0.276 0.221 0.204 0.179 0.155 0.127 0.115
+
+== python3 twolaws.py 20   (PR 113: Codex's two conditional laws, all 524,288 inputs of 20 bits, my own tick)
+P(first move G) 0.571428 (4/7); bit under the top after tick one is 0 with chance 0.25, always after an S
+given top 10 after an S: G then bit 1 0.71428 (5/7), S then bit 1 0.28572 (2/7), bit 0 never
+given first move G: G then bit 1 0.66667 (2/3), S then bit 0 0.33333 (1/3), nothing else
+bit 1 after a first move S (chance 0.1786): next move G with chance 0.33334
+true mean gain of the second tick -0.14286 (= -1/7); the comparison chain gives +1/28
+
+== ./hist 26 13 > h26.txt ; python3 mdp.py h26.txt   (move-history strip; all 2^25 inputs of 26 bits, 13 ticks; histories with fewer than 2000 inputs ignored)
+true mean gain by tick: -0.2857 -0.1429 -0.4945 -0.3242 -0.0882 -0.1650 -0.3227 -0.1533 -0.0297 -0.1458 -0.2587 -0.1184 -0.0790
+largest spread of P(G | history) among histories with the same last m moves: 1.0000 for every m = 0..8
+(the long-run values printed by mdp.py for m = 4 and m = 8 are distorted by the cut at 13 ticks and are not quoted)
