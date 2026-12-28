@@ -28,7 +28,7 @@ theorem record_not_thirteen : Separated 19 15 13 := by
   rw [List.foldl_cons,step] at live
   exact Fifteen.covered
     ⟨depth15_accepted, Blind.all_checked, Fifteen.exclude_blocks depth15_accepted⟩
-    v walk pos live det.live det.word_colorable det
+    v walk pos live det.live det.word_colorable (fun _ sub => det.segment sub (Nat.le_refl _))
 
 theorem record_not_twelve : Separated 17 15 12 :=
   record_not_thirteen.mono (by decide) (by decide) (by decide)

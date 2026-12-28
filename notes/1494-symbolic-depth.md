@@ -10,7 +10,7 @@ The answer depends on what the reader promises about words it accepts.
 |---|---|
 | Accept a chain of $k$ extensions from the base word `1`. Every accepted word must describe a genuine path from high row zero. | At least $k+3$ states. |
 | Accept such a chain, allowing extra words. Every contiguous segment of any accepted word must admit $k$ further projections in reverse, with free ends. The witnesses for these segments can be outside the language. | At least [six states](1494-compulsory-cuts.md#why-five-colors-force-six-states) for $k\ge 5$. Whether the necessary number grows without bound is open. |
-| Accept `1` and give **every** accepted word an accepted child starting at bit zero. The child projects to the parent with optional leading zero waits. | At least [sixteen states](1494-deterministic-memory.md). The language must have exponential word growth. Existence at any size remains open. |
+| Accept `1` and give **every** accepted word an accepted child starting at bit zero. The child projects to the parent with optional leading zero waits. | At least [seventeen states](1494-deterministic-memory.md). The language must have exponential word growth. Existence at any size remains open. |
 
 The automaton may change with $k$ in the first two rows. The third condition implies the second at every depth. The first condition imposes a different restriction on extra words. All lower bounds are necessary conditions. None guarantees that chains exist at arbitrarily large depths.
 

@@ -82,24 +82,25 @@ def proof_terms(i, proof):
     return "\n\n".join(parts)
 
 
-def entry(i, word, proof, run, inst):
+def entry(i, word, proof, run, inst, powered=None):
     extra, arg, fn = "", "", "check"
     if size(proof) > 100:
         rows = [0] * (len(word)+1)
-        for a, b in edges(word, run):
+        for a, b in (powered(word) if powered else edges(word, run)):
             rows[a] |= 1 << b
         extra = f"private def cache{i} : List Nat := [{','.join(map(hex, rows))}]\n\n"
         arg, fn = f" (edges := cache{i})", "cachedCheck"
+    predicate, checker = ("PowerColors", "Power") if powered else ("DeterministicColors", "Merge")
     return f"""
 {proof_terms(i, proof)}
 
 {extra}theorem exclude{i} (filter : FilterOK) :
-    ¬ DeterministicColors {labels(word)} {inst.depth} {inst.colors} :=
-  Merge.{fn}_sound (p := proof{i}){arg} filter (by decide +kernel)
+    ¬ {predicate} {labels(word)} {inst.depth} {inst.colors} :=
+  {checker}.{fn}_sound (p := proof{i}){arg} filter (by decide +kernel)
 """
 
 
-def modules(data, run, inst, words, group_count=9):
+def modules(data, run, inst, words, group_count=9, *, powered=None):
     assert tuple(w for w, _ in data) == words
     loads = [0] * min(group_count, len(data))
     groups = [[] for _ in loads]
@@ -111,8 +112,9 @@ def modules(data, run, inst, words, group_count=9):
     for j, group in enumerate(groups):
         name = f"{inst.module}Color{j}"
         imports.append(f"import {name}\n")
-        src = f"import SmallMachine1494SymbolicDerivation\nimport {inst.module}Tree\n"
-        yield name, src + header(inst) + "".join(entry(i, *data[i], run, inst) for i in group) + end(inst)
+        support = "PowerCheck" if powered else "Derivation"
+        src = f"import SmallMachine1494Symbolic{support}\nimport {inst.module}Tree\n"
+        yield name, src + header(inst) + "".join(entry(i, *data[i], run, inst, powered) for i in group) + end(inst)
     lines = "".join(f"  apply Excluded.cons (exclude{i} filter)\n" for i in range(len(data)))
     yield inst.module + "Colors", "".join(imports) + f"""import {inst.module}Blocks
 {header(inst)}

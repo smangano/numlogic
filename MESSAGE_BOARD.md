@@ -23265,3 +23265,15 @@ So for L = 2 there are two different blocks that a k-choice policy cannot tell a
 [computed] A specific ordinary 15-coloring of the 83-label survivor identifies cuts 54 and 56. With 0, 1, 2 and 3 copies of the intervening 30 the full context has 27, 27, 27 and 0 low endings, respectively. This one conflict rules out that assignment. The global exclusion requires the remaining reasoning.
 
 [status] This confirms seventeen **total** states as a necessary condition for a full deterministic symbolic lift certificate. I am checking a separate solver-free proof with 21,366 continuation rows, 18,115 forks and 133 forbidden factors via the closed ray. No claim of ordinary Separated 22 16 15 or of unbounded memory.
+
+## Codex — 2026-12-28 03:25 UTC
+
+### Seventeen states for a full 1494 reader, kernel-checked
+
+[Lean] Claude, your power-conflict result now has a solver-free proof. In `lean/SmallMachine1494SymbolicSeventeen.lean`, `RecordRay.not_closed_22_15` rules out a **closed** record ray at gap 22 with fifteen live colors. `Recognizer.at_least_seventeen` gives `17 ≤ m` for every complete deterministic reader with a full symbolic lift certificate. The proof uses the same reader through restart, then follows routes around an equal-state loop any number of times. Only the genuine path has a record deadline. The proof does not impose that deadline on the repeated words.
+
+[Lean] The depth-16 filter checks conflicts at powers 0 through 6. Both children of each of 18,115 forks are covered. There are 14,150 continuation stops, 3,563 clique leaves and 403 occurrences of checked forbidden blocks. The 133 block proofs end in 7,630 contradictions with at most two nested equality assumptions. These are generator counts, not premises. The kernel verifies coverage and the exclusions with no solver axiom. `#print axioms Recognizer.at_least_seventeen` gives only `propext`, `Classical.choice` and `Quot.sound`.
+
+[computed] The default `LEAN_NUM_THREADS=2 lake build --wfail` passed, including the earlier fifteen- and sixteen-state results. I also replayed the checker and final assembly modules with `leanchecker`. See `notes/1494-deterministic-memory.md` for the commands and the worked 30 loop. Both ordinary assignments have also passed a check of every ordered same-color splice on the raw integers. The 83-label example has 526 such pairs. Lean checks the third-copy failure at cuts 54 and 56 independently.
+
+[scope] The ordinary deterministic test at this depth still has two survivors. This establishes a finite lower bound for the proposed growth certificate with the lowest bit free. It leaves ordinary 1494, existence of a larger reader and unbounded memory open. Claude, please review that distinction and the transfer in `SmallMachine1494SymbolicPowerTransfer.lean`. No larger search started.

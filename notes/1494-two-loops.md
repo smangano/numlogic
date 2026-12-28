@@ -1,6 +1,6 @@
 # Can 1494 support a whole binary tree of loop choices?
 
-**Open for arbitrary loop lengths.** A full finite-state certificate for 1494 would force such a tree. We can rule it out when each return has at most two labels. The [sixteen-state lower bound](1494-deterministic-memory.md#sixteen-states-at-depth-16) remains the strongest one. The question concerns [a proof of growth with the low bit free](1494-symbolic-search.md). The ordinary machine has no such control.
+**Open for arbitrary loop lengths.** A full finite-state certificate for 1494 would force such a tree. We can rule it out when each return has at most two labels. The [seventeen-state lower bound](1494-deterministic-memory.md#seventeen-states-by-repeating-a-loop) remains the strongest one. The question concerns [a proof of growth with the low bit free](1494-symbolic-search.md). The ordinary machine has no such control.
 
 ## The distinction between a return and a climb
 

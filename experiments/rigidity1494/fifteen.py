@@ -85,7 +85,7 @@ class Node:
         return f"(.fork {a.tree()} {b.tree()})"
 
 
-def search(inst, words, table):
+def search(inst, words, table, *, clique_fn=clique):
     counts = Counter()
 
     def visit(w, s):
@@ -96,7 +96,7 @@ def search(inst, words, table):
         if w.endswith(words):
             counts["factor"] += 1
             return Node(w, s, ".factor")
-        cuts = clique(w, inst)
+        cuts = clique_fn(w, inst)
         if cuts is not None:
             counts["clique"] += 1
             return Node(w, s, f"(.clique [{','.join(map(str,cuts))}])", cost=35)

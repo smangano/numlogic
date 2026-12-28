@@ -29,7 +29,7 @@ theorem record_not_fourteen : Separated 20 16 14 := by
   rw [List.foldl_cons, step] at live
   exact Sixteen.covered
     ⟨depth16_accepted, Blind.D16.all_checked, Sixteen.exclude_blocks depth16_accepted⟩
-    v walk pos live det.live det.word_colorable det
+    v walk pos live det.live det.word_colorable (fun _ sub => det.segment sub (Nat.le_refl _))
 
 /-- The same deadline and palette fail at every greater depth. -/
 theorem record_not_fourteen_later {k : Nat} (deep : 16 ≤ k) : Separated 20 k 14 :=

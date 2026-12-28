@@ -2,7 +2,7 @@
 
 [The extension rule](1494-repeated-lifts.md#what-a-symbolic-certificate-would-have-to-prove) · [SAT search](../experiments/rigidity1494/symbolic_lifts.py) · [Replay log](../results/rigidity1494/symbolic-lifts.txt)
 
-**The search excluded every complete deterministic word automaton through eight states** for the certificate defined below. CaDiCaL and Glucose agree using the same encoder. **Lean independently proves that at least sixteen states are necessary** in the [follow-up on deterministic cut colors](1494-deterministic-memory.md). The four cuts below already force five even for a weaker finite-depth test. Lean also proves that any such certificate would imply a single escaping control sequence for 1494 with the lowest bit free.
+**The search excluded every complete deterministic word automaton through eight states** for the certificate defined below. CaDiCaL and Glucose agree using the same encoder. **Lean independently proves that at least seventeen states are necessary** in the [follow-up on deterministic cut colors](1494-deterministic-memory.md). The four cuts below already force five even for a weaker finite-depth test. Lean also proves that any such certificate would imply a single escaping control sequence for 1494 with the lowest bit free.
 
 These results concern a proposed proof of growth. They leave open whether controlled heights are unbounded, whether a larger certificate exists and how the ordinary machine behaves. The states counted here read **step labels in time**. A safety reader instead scans the bits of an integer at a fixed time. Neither lower bound here applies to that reader.
 

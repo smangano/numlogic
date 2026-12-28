@@ -112,6 +112,10 @@ def check(rows):
         assert all(colors[i] != colors[j] for i, j in ordinary)
         assert all(colors[i+1] == colors[j+1] for i, j in combinations(range(len(w)), 2)
                    if colors[i] == colors[j] and w[i] == w[j])
+        # Recheck every same-color splice directly on the 65,536 low rows.
+        forward, backward = run(w), run(w, True)
+        assert all(forward[i] & backward[j]
+                   for i, a in enumerate(colors) for j, b in enumerate(colors) if a == b)
         # An explicit obstruction to this particular coloring. Arithmetic
         # replay counts distinct low endings, independent of the Lean table.
         i, j = 57-offset, 59-offset

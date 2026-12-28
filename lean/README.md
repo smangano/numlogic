@@ -296,6 +296,12 @@ For the [sixteen-state lower bound](../notes/1494-deterministic-memory.md#sixtee
 run `lake build --wfail SmallMachine1494SymbolicSixteen`. The [main theorem](SmallMachine1494SymbolicSixteen.lean)
 uses the depth-16 filter, both children of each fork and 23 deterministic coloring exclusions.
 Neither the candidate list nor any solver result enters as a premise.
+For the [seventeen-state lower bound](../notes/1494-deterministic-memory.md#seventeen-states-by-repeating-a-loop),
+run `LEAN_NUM_THREADS=2 lake build --wfail SmallMachine1494SymbolicSeventeen SmallMachine1494SymbolicPowerChecks`.
+The [transfer](SmallMachine1494SymbolicPowerTransfer.lean) uses the closed ray to justify every power
+of a loop. The [main proof](SmallMachine1494SymbolicSeventeen.lean) checks the gap-22 tree and
+133 block exclusions using powers up to six. The two ordinary splice survivors are separate
+[computational controls](../experiments/rigidity1494/check_seventeen.py).
 For the [infinite-path criterion](../notes/1494-deterministic-memory.md#one-infinite-path-for-a-fixed-budget),
 run `lake build --wfail SmallMachine1494SymbolicRayCuts SmallMachine1494SymbolicRayLifts SmallMachine1494SymbolicFalseLoop`.
 These prove compactness for fixed deadlines and colors, the obstruction to bounded starts,

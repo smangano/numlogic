@@ -103,16 +103,16 @@ def prune(word, proof, direct, target=14):
     return result
 
 
-def certificates(factors=FACTORS, *, run=None, target=14):
+def certificates(factors=FACTORS, *, run=None, target=14, edge_fn=None):
     """Return (factor, proof) pairs in order. Target is one plus the palette size."""
     factors = tuple(factors)
-    if run is None:
+    if run is None and edge_fn is None:
         run = raw_filter(15)
     rows = []
     direct = {}
     for w in factors:
         assert 0 < len(w) < 127 and set(w) <= set("0123")
-        direct[w] = edges(w, run)
+        direct[w] = edge_fn(w) if edge_fn else edges(w, run)
         data = " ".join(f"{x} {y}" for x, y in sorted(direct[w]))
         rows.append(f"{w} {len(direct[w])} {data}")
 

@@ -174,6 +174,7 @@ string solve(Graph g, const Trials &trials, int depth, int a = -1, int match = -
     return "";
 }
 
+#ifndef RIGIDITY_CUT_LIBRARY
 int main(int argc, char **argv) {
     if (argc > 2) return 1;
     if (argc == 2) {
@@ -205,3 +206,4 @@ int main(int argc, char **argv) {
         cout << (proof.empty() ? "null" : proof) << '\n';
     }
 }
+#endif

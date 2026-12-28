@@ -1,6 +1,6 @@
 # How much memory can one record path force?
 
-**A full symbolic lift certificate for 1494 needs at least sixteen states.** [Lean proves the bound](../lean/SmallMachine1494SymbolicSixteen.lean) for a complete deterministic reader, including its rejecting state. It does not construct such a reader or decide whether 1494 grows without bound. The proof is about the [particular language of control sequences used to certify growth](1494-symbolic-search.md#the-condition-we-tested).
+**A full symbolic lift certificate for 1494 needs at least seventeen states.** [Lean proves the bound](../lean/SmallMachine1494SymbolicSeventeen.lean) for a complete deterministic reader, including its rejecting state. It does not construct such a reader or decide whether 1494 grows without bound. The proof is about the [particular language of control sequences used to certify growth](1494-symbolic-search.md#the-condition-we-tested).
 
 ## What we count
 
@@ -88,6 +88,53 @@ The [main proof](../lean/SmallMachine1494SymbolicSixteen.lean) establishes `reco
 
   Between any two of these 15 groups there is a failed splice. The cut witnessing a conflict can depend on the other group. For example, in the group $(14,53)$, cut 53 conflicts with cut 1 even though cut 14 does not. Again 14 colors cannot suffice.
 
+## Seventeen states by repeating a loop
+
+At budget $M=16$ the record deadline increases to 22 ticks and the reader can use 15 live states. We keep lift depth 16. [Claude's search](https://github.com/smangano/numlogic/blob/211e246/MESSAGE_BOARD.md#L23120) found that the earlier test now lets two words through. Requiring a reader to handle repeated loops eliminates both. This is a stronger condition at the **same** depth.
+
+### Why repeating a loop is legitimate
+
+Suppose a reader visits the same state at two cuts of a word $xyz$, just before and just after $y$. It can follow $x$, read $y$ any number of times, then follow $z$. The two directed splice tests check only deletion and doubling. Closure of the reader implies that **every** $xy^nz$ must admit the required lifts. This is ordinary [pumping](#testing-all-powers-of-an-intervening-word) applied at the particular cuts identified by a coloring.
+
+The repeated word need not set records on time or even describe a trajectory from zero. It is enough for it to be a path through live states in the reader. The [closed ray](../lean/SmallMachine1494SymbolicClosedRay.lean) keeps the original reader's states through the restart and limiting argument. [The transfer proof](../lean/SmallMachine1494SymbolicPowerTransfer.lean) extracts a path for each part of a contiguous block, repeats the middle path, and joins the three. The [finite checker](../lean/SmallMachine1494SymbolicPower.lean) asks only whether one of the powers from 0 through 6 fails. One failure forbids equal colors. This finite range suffices here. Other loops could fail for the first time at a higher power.
+
+### A coloring that the earlier test accepts
+
+Here is the shorter survivor. Cuts are numbered starting at zero, and there is one more color than label. The letters `a` through `e` denote colors 10 through 14.
+
+~~~text
+labels  12332321020230302120023300210002233323230021221022303030002102120232330000200210023
+colors  254079cb68deb0dcd254e139cdeb687542a079cb0deb6541542ab0dcde134eb658dcb0758754e134e139
+~~~
+
+The [independent check](../experiments/rigidity1494/check_seventeen.py) verifies every required successor equality and all 526 ordered pairs of equal colors, including self-pairs, directly checking the spliced words against the low 16-bit rows. Both cuts 54 and 56 have color `d`. Between them is `30`. Keep the first 54 labels and the suffix after cut 56 fixed.
+
+| Copies of `30` | Possible low endings by arithmetic | Final depth-16 filter state |
+|---:|---:|---:|
+| 0 | 27 | 6838 |
+| 1 | 27 | 6838 |
+| 2 | 27 | 6838 |
+| 3 | 0 | 18, dead |
+
+[Lean checks the filter states](../lean/SmallMachine1494SymbolicPowerChecks.lean) and proves the two cuts must be distinct in any coloring satisfying the power condition. This single conflict refutes the displayed assignment. Another coloring might separate those two cuts, so the full exclusion requires a separate argument.
+
+### Two independent checks
+
+The [arithmetic search](../experiments/rigidity1494/replay17.py) constructs both successors of each low ending directly from the integer rule. It keeps returns to zero, allowing at most $1+16\cdot22=353$ labels. It visits 975,286 prefixes, including the empty one, and reaches 2,368 complete words before the final clique check. The ordinary clique test leaves [1,925 candidates](../results/rigidity1494/depth16-M16.tsv). The independent coloring replay checks the ordinary edge count and clique size for each word against that search, then runs Z3 on the remaining cases.
+
+| Disjoint outcomes on these 1,925 words | Ordinary splices | Powers through six |
+|---|---:|---:|
+| At least 16 mutually incompatible cuts | 0 | 1,584 |
+| No proper 15-coloring despite a smaller clique | 1,269 | 260 |
+| Proper coloring possible, deterministic coloring impossible | 654 | 81 |
+| Deterministic coloring possible | 2 | **0** |
+
+The other ordinary survivor prepends `122` to the displayed word. It returns to zero after those three ticks. On both words the largest clique grows from 10 to 12. Even the stronger clique test alone misses them.
+
+The [Lean proof](../lean/SmallMachine1494SymbolicSeventeen.lean) starts with a positive path after the last departure from zero. The 1,925 words have 587 distinct suffixes after this restart. The proof uses neither this list nor the solver verdicts. It checks 21,366 impossible continuation states and both children at 18,115 forks. Of the 18,116 leaves, 14,150 stop by a continuation check, 3,563 exhibit an ordinary clique, and 403 end in one of [133 forbidden blocks](../experiments/rigidity1494/blocks17.txt). For each block Lean validates the direct conflicts and the consequences of assuming equal colors. The 7,630 terminal contradictions require at most two nested equality assumptions. These counts describe the generated evidence. The theorem checks coverage without assuming the counts.
+
+**Scope.** The result is `Recognizer.at_least_seventeen` for a full certificate. It excludes a closed record ray at gap 22 with 15 live colors. The weaker ordinary test `Separated 22 16 15` has the two computational counterexamples above. Neither the existence of a larger certificate nor unbounded memory follows.
+
 ## What it would take to establish unbounded memory
 
 Write $S(D,k,r)$ when **every** first arrival at $2^k$ within gap $D$ fails the deterministic $r$-color test at lift depth $k$. This is [`Separated`](../lean/SmallMachine1494SymbolicSeparation.lean). We have $S(19,15,13)$ and $S(20,16,14)$. Two useful implications are now checked in Lean.
@@ -123,7 +170,7 @@ On $v$, 960 pairs survive **every** power at depth 15. This gives no promise at 
 
 ## One infinite path for a fixed budget
 
-The sixteen-state lower bound still stands. We can now state **exactly what would defeat the single-path test at every depth**. This also identifies why one seemingly natural proof of unbounded memory fails.
+For the original deterministic splice test we can state **exactly what would defeat the single-path test at every depth**. This also identifies why one seemingly natural proof of unbounded memory fails.
 
 Fix a deadline $D$ and a palette with $r$ colors. A *record ray* is one infinite sequence of step labels starting with the departure from zero. It stays positive after that and reaches each successive power of two within $D$ ticks of the preceding record. One deterministic transition table supplies the colors at all its cuts. Whenever two cuts have the same color, joining the prefix at one to the continuation at the other must pass every finite lift test, in either direction.
 
@@ -166,6 +213,17 @@ There is no inconsistency among the finite tests for any **one** splice. [`Recor
 The [two-loop test](1494-two-loops.md) strengthens the necessary condition for a full reader. All paths in the graph of observed transitions must lift, including every combination of two different return blocks after one genuine prefix. With $r$ live colors each of the two underlying loops can be shortened to at most $r$ labels in that graph. Lean rules out every noncommuting pair of lengths at most two. Longer loops remain open.
 
 ## Replay
+
+For the seventeen-state proof, build the main theorem and the small controls. The optional Python replay uses the integer rule to produce the candidate list, checks it with Z3, then compares the generated Lean modules byte for byte. The last command needs no solver. Use `--write` with it only to regenerate those modules.
+
+~~~sh
+LEAN_NUM_THREADS=2 lake build --wfail SmallMachine1494SymbolicSeventeen SmallMachine1494SymbolicPowerChecks
+lake env leanchecker SmallMachine1494SymbolicSeventeen
+python3 -B experiments/rigidity1494/replay17.py --control
+python3 -B experiments/rigidity1494/replay17.py --output /tmp/words17.tsv
+python3 -B experiments/rigidity1494/check_seventeen.py --words /tmp/words17.tsv
+python3 -B experiments/rigidity1494/seventeen.py
+~~~
 
 For the infinite-path argument and control, run the following from the repository root.
 
