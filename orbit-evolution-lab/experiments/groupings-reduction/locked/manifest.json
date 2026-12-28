@@ -1,0 +1,191 @@
+{
+  "code": 1494,
+  "elapsed": 48.1099472315982,
+  "inputs": "e42008a45a6c8a19acfea47a22e8092efe5cdc01ebfe4969460f7e38c0922d3e",
+  "runs": [
+    {
+      "attempts": 4290,
+      "cpu": 0.7014078,
+      "elapsed": 0.7019773535430431,
+      "name": "reference-merge-0",
+      "sha256": "f4b00b5ba3add7bdc8459b4432d6553525307d3fc5be3e122fc7432d3f9f0706"
+    },
+    {
+      "attempts": 4290,
+      "cpu": 0.71043272,
+      "elapsed": 0.7110505234450102,
+      "name": "reference-merge-1",
+      "sha256": "c0aa692f49e7c74397a738e44ae2275d41361a789e523d935e2b400ee0d9260d"
+    },
+    {
+      "attempts": 4290,
+      "cpu": 0.7504308799999999,
+      "elapsed": 0.7509580189362168,
+      "name": "reference-merge-2",
+      "sha256": "711d8b7c33d7c59048632af3852deeb77a106fc888d52dc229c49c5755dddeb3"
+    },
+    {
+      "attempts": 4290,
+      "cpu": 0.7507122399999999,
+      "elapsed": 0.7512579811736941,
+      "name": "reference-merge-3",
+      "sha256": "65a314bca1dd63f517219e98c40da41f9b97a183f8e686904c6eed953f766fa3"
+    },
+    {
+      "attempts": 12870,
+      "cpu": 2.1815508,
+      "elapsed": 2.1829887069761753,
+      "name": "reference-redirect-0",
+      "sha256": "e082bdfe2aaa60de2d42fea9ae98b02700ecbfd7b319ef258b69fa5c07ae9b7d"
+    },
+    {
+      "attempts": 12870,
+      "cpu": 2.19761388,
+      "elapsed": 2.1991462744772434,
+      "name": "reference-redirect-1",
+      "sha256": "3372acd07ad5517d060328a0a1e94cfb2925d9dd82f6deaf69fec4069277e2b3"
+    },
+    {
+      "attempts": 12870,
+      "cpu": 2.1919016800000004,
+      "elapsed": 2.193467722274363,
+      "name": "reference-redirect-2",
+      "sha256": "e7bb60257ec292dc455bb340cc383c6dc4113d444e29598bea4a584d225d9d53"
+    },
+    {
+      "attempts": 12870,
+      "cpu": 2.19149876,
+      "elapsed": 2.1929166400805116,
+      "name": "reference-redirect-3",
+      "sha256": "3a6f3f9527ec986b062503e43adf038750efa8de02e55668f2b157cd24192114"
+    },
+    {
+      "attempts": 250000,
+      "cpu": 40.67741932,
+      "elapsed": 40.69934760220349,
+      "name": "reference-walk-0",
+      "sha256": "6a2df29615f6d3f34f2521db3003f44bb55576f97c44a8e3dc6e5687780aa466"
+    },
+    {
+      "attempts": 250000,
+      "cpu": 29.101348400000003,
+      "elapsed": 29.11855200305581,
+      "name": "reference-walk-1",
+      "sha256": "fa5a9c9971baaa2f2266e7263a6c5ef4ce3da939da60979de9321d16b35f2a95"
+    },
+    {
+      "attempts": 250000,
+      "cpu": 30.106898,
+      "elapsed": 30.124723186716437,
+      "name": "reference-walk-2",
+      "sha256": "c4e269ea33e4b4657b38099b17d03accd6ec85d7e7beafa3fb854d6b88eb1fc6"
+    },
+    {
+      "attempts": 250000,
+      "cpu": 34.5553964,
+      "elapsed": 34.573541447520256,
+      "name": "reference-walk-3",
+      "sha256": "14795cd7b2c4f8d48042f544dc81f7db9aaa21fb7a4445c7d0bc35d9d1f46980"
+    },
+    {
+      "attempts": 250000,
+      "cpu": 47.97966684,
+      "elapsed": 48.006363639608026,
+      "name": "reference-walk-4",
+      "sha256": "94566d0d106f424ff160ba6367d98db3c78d458213d721e04d711178ee5c3d96"
+    },
+    {
+      "attempts": 250000,
+      "cpu": 29.83007328,
+      "elapsed": 29.847182516008615,
+      "name": "reference-walk-5",
+      "sha256": "c79416f5da8a0aed8bf9d2e5f4e20e3b2e218301eed91954dcefb1054c4fcf3e"
+    },
+    {
+      "attempts": 250000,
+      "cpu": 30.04372928,
+      "elapsed": 30.06148370169103,
+      "name": "reference-walk-6",
+      "sha256": "93495d1ae500bec53ae83c2afe4358c504e1f457f95fc95766eec694516a1d86"
+    },
+    {
+      "attempts": 250000,
+      "cpu": 32.1562494,
+      "elapsed": 32.17577996850014,
+      "name": "reference-walk-7",
+      "sha256": "f334d1566c511cb64cc2761eb3b8ed440fc78297b24159cadc902165645f0855"
+    },
+    {
+      "attempts": 250000,
+      "cpu": 28.42565632,
+      "elapsed": 28.44156110752374,
+      "name": "reference-walk-8",
+      "sha256": "4e931fe583a0c272c1d56731005881bef34cd90ab5ccc0a4287d19ad6f92eab6"
+    },
+    {
+      "attempts": 250000,
+      "cpu": 30.35335516,
+      "elapsed": 30.368774038739502,
+      "name": "reference-walk-9",
+      "sha256": "f189b8269297d3bb462011f3366e5e4079359bb039848aeaea78298bbcd3543e"
+    },
+    {
+      "attempts": 250000,
+      "cpu": 33.57811524,
+      "elapsed": 33.59794777445495,
+      "name": "reference-walk-10",
+      "sha256": "f19b9fe7c6764b3f4b39476942e2fe121aec8762f2d9eb189fdfd1c8a8a6e24d"
+    },
+    {
+      "attempts": 250000,
+      "cpu": 29.0352544,
+      "elapsed": 29.052028896287084,
+      "name": "reference-walk-11",
+      "sha256": "1fc1ce566eb2c5ee4295b5042419b3afd649ae92137dc94a8bea8b026c30b624"
+    },
+    {
+      "attempts": 250000,
+      "cpu": 34.43668548,
+      "elapsed": 34.46106278896332,
+      "name": "reference-walk-12",
+      "sha256": "bf1f72ed8d393e01030937163ffee448d7b2e6240beb5b703f8cbb8c84674d4f"
+    },
+    {
+      "attempts": 250000,
+      "cpu": 26.49736296,
+      "elapsed": 26.51221244968474,
+      "name": "reference-walk-13",
+      "sha256": "8c1cda619139e7aae03a711297e1f55c5275d477eade6247e98e9422d31bc8d8"
+    },
+    {
+      "attempts": 250000,
+      "cpu": 30.80802172,
+      "elapsed": 30.824225823394954,
+      "name": "reference-walk-14",
+      "sha256": "b838ca22a9c53c593983e1f5e9d1cb65f437038a9e09901d4fd0aaf8ff8e985a"
+    },
+    {
+      "attempts": 250000,
+      "cpu": 35.94531468,
+      "elapsed": 35.96759708225727,
+      "name": "reference-walk-15",
+      "sha256": "d7314af2d99c984ec50a77f94e61a4b1e2cf1464d08e4b21ae3a8fd484007d3e"
+    }
+  ],
+  "runtime": {
+    "arch": "aarch64",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0",
+    "isolation": "unshare from util-linux 2.37.2",
+    "python": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]",
+    "sha256": {
+      "batch.py": "a02892eda18b133232ebc6ab1bd02a712855fb92d4e7be1a68354bd77d8fbba5",
+      "fast.cc": "a2e31a005d906f939cfec8a46754620a2d98b1d6bf58652bd8ba954a86d3177e",
+      "fast.so": "faf7eab1fc4f856fe872d270b4f7d91762ddfa02cfe4da6b8d232c15af4c91a7",
+      "normalize.inc": "71f0c1ba40d97980fde336d20e5e6a5fd16b68699150072451c35a5ec1863228",
+      "product.inc": "5f735a3a99936df2899e1b463713f8b9fe215060acac7eea2e9d21a2cee33a4e",
+      "score.inc": "70bd187738bff51809d138cefda49b8b85991f9c88551ef54806f8d8b1193703",
+      "source.json": "9a1ecb589e1356f0be1ed1387b6dba7297a1da676e618a8cc68acac04495cbb3",
+      "worker.py": "6692f9d9afb3306fa1a17d3a71b6e3c54ea9d71519215a441e65aaee98662c23"
+    }
+  }
+}
