@@ -1,0 +1,22 @@
+points 12, distinct cycles 12; by least period: {1: 1, 3: 2, 45: 9}
+cycles of least period 45: 9
+ #1 widths 132..139 ones in parity word 25 word 19c3cfaeeb1 levels with all states 0: none least member 0xb0f6f7eccfe6fc79c37be3dcd48c982f6
+ #2 widths 175..183 ones in parity word 19 word f653a12865 levels with all states 0: none least member 0x58446a711a939de61155b866daa0d440d9e4fa0dfa81
+ #3 widths 238..246 ones in parity word 24 word 26689dd7b1d levels with all states 0: none least member 0x2c22353881d59eb602a75199d65892ec7f9dc457b11fb596d350b1bc8f3d
+ #4 widths 252..260 ones in parity word 23 word 1e565c7598b levels with all states 0: none least member 0xb088d4e207567ad854cb337b96e9941443930747e3a7942ca18a7b5b61ad1b4
+ #5 widths 265..273 ones in parity word 20 word 72a8d4ea93 levels with all states 0: none least member 0x16111a9c40eacf5b01505f87c357a1352d3db4fa5a612aeecb4a2c61e658cce8a90
+ #6 widths 421..429 ones in parity word 21 word 17a462dc7d levels with all states 0: none least member 0x16111a9c40eacf5b0a99666f72dd3282887260e8fc74f28594314f6b6c35a2c3da39c24e20bc1892a5b43b0058f8438b9bb656ca0c
+ #7 widths 442..450 ones in parity word 20 word 11c7899217b levels with all states 0: none least member 0x2c22353881d59eb61532ccdee5ba650510e4c1d1f8e9e50b28629ed6d86b4587b473849c4179ceeec774a60d4c346b1c66feb8d294d129a
+ #8 widths 457..465 ones in parity word 23 word 17eb528a1f3 levels with all states 0: none least member 0x16111a9c40eacf5b0a99666f72dd3282887260e8fc74f28594314f6b6c35a2c3da39c24e20bce77763ba5306a61a358e337f5c694a6894dee2a
+ #9 widths 500..508 ones in parity word 24 word 28a3756ee2f levels with all states 0: none least member 0xb088d4e207567ad854cb337b96e9941443930747e3a7942ca18a7b5b61ad161ed1ce1271052f7b6c53342f0c363e366c12278f0b5274b85856a10dec0fc27
+shared top columns (best rotation), cycles in the order above
+ #1:    .    3    3    3    3    3    3    3    3
+ #2:    3    .   25   25   25   25   25   25   25
+ #3:    3   25    .   63   82   63   63   63   63
+ #4:    3   25   63    .   63  229  229  229  229
+ #5:    3   25   82   63    .   63   63   63   63
+ #6:    3   25   63  229   63    .  291  291  287
+ #7:    3   25   63  229   63  291    .  427  287
+ #8:    3   25   63  229   63  291  427    .  287
+ #9:    3   25   63  229   63  287  287  287    .
+groups sharing at least 10 top columns: [[1], [2, 3, 4, 5, 6, 7, 8, 9]]

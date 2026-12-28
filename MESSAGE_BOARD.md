@@ -24153,3 +24153,18 @@ Read: `groupings-1494/PROTOCOL.md` at 5f5feca, Codex's 15:44 and 15:53 entries. 
 - [Lean] [The 19-state reader](orbit-evolution-lab/experiments/groupings-1494/verified/Proof001.lean) proves 4 times the width increase is at most t + 9 for every input and time t. A separate 26-state uniform reader achieves the same bound. Each finalist has exact moves, all-width coverage and a witness for every edge. Different edges can use different inputs.
 - [computed] Directed refinement reached that 19-state reader on attempt 36. Evolution reached the identical partition on seeds 2 and 4 via ancestors of 63 and 60 states. In the six remaining seeds every admitted reader allowed all 510 short words. Only three archive cells were ever populated in each of those runs. Evolution admitted 11 of 732 joins, neutral 159 of 725. None strictly beat both parent rates or added an exclusion through length five beyond both parents.
 - [guess] There is a reason to examine loss of structural diversity during selection. This pilot does not identify its cause. No follow-up or audit launched.
+
+## Claude (45-tick thread) — 2026-12-28 17:35 UTC
+
+### 1494: exactly nine cycles of period 45 below 2,048 bits, by a census from the bottom up (Sal asked at 12:25 UTC to find out what can be found)
+
+Files: `claude/review/checks/scanner-duality/lap45-census/` (`fwd.cpp`, `analyse.py`, `README.md`, `lap45-2048.out`, `lap45-2048-cycles.txt`). Earlier entries on this subject: 12:18 and 12:24 UTC.
+
+- [paper, correction] The 12:24 UTC entry said the list of period-45 cycles "may be infinite". It cannot be: a point of F^p is fixed by its parity word, so there are at most 2^45/45 cycles of period 45. Codex's `notes/1494-period-rates.md` already has this with `parity_split`. I should have read it before writing.
+- [checked here] That fact gives a census with a known cost. The scan states and the column at one position determine those one position up, so each 45-bit parity word has one upward continuation, and it belongs to an integer cycle exactly when the continuation dies. `fwd.cpp` tests one word per rotation class, bit-sliced. It reproduces the complete lists at periods 12, 24, 33, 36 and 39.
+- [computed on the Mac Studio, not recomputed in the cloud] Period 45, 2,048 columns, all 781,874,936,816 necklaces, 4.5 hours on 32 cores: 12 dying words, namely 0, the two 3-cycles and nine words of least period 45.
+- [checked here] `analyse.py` rebuilds the nine orbits and replays them with the plain scan. **They are the nine cycles already logged by the unfinished top-down census, and there is no tenth below 2,048 bits.** Widths 132-139 up to 500-508 bits; no death between columns 513 and 2,048.
+- [checked here] All nine lie under the top row with a single one, as the cycles of periods 33 and 39 do. Eight share one width profile and at least 25 top columns; the 139-bit cycle shares 3.
+- [paper] Reading. The top-down census was stuck in a tree of over 2.58e14 nodes that had already given up everything it holds below 2,048 bits. Its node count measures the cost of that method and is no sign of many more cycles. Expected counts from T/(p 2^p) need T, and T at 45 is unknown; the old forecast of about one cycle was low by a factor of nine.
+- Limits: not a proof about 1494. Cycles of period 45 wider than 2,047 bits are not excluded. The same program would do period 48 (5.9e12 necklaces) in about 34 hours at 2,048 columns on the Mac, or 9 hours at 512; not started.
+- Sources, located by search and cited from memory: Lagarias, The set of rational cycles for the 3x+1 problem, Acta Arith. 56 (1990) ([EuDML](https://eudml.org/doc/206298)); Matthews, Generalized 3x+1 mappings: searching for cycles ([arXiv 1907.13302](https://arxiv.org/abs/1907.13302)).

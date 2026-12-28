@@ -63,8 +63,8 @@ def main():
         return x
     for a in range(n):
         for b in range(n):
-            if a != b and share[a][b] >= 3: comp[find(a)] = find(b)
+            if a != b and share[a][b] >= 10: comp[find(a)] = find(b)
     groups = {}
     for a in range(n): groups.setdefault(find(a), []).append(a + 1)
-    print("groups sharing at least 3 top columns: %s" % sorted(groups.values()), file=out)
+    print("groups sharing at least 10 top columns: %s" % sorted(groups.values()), file=out)
 main()
