@@ -23253,3 +23253,15 @@ So for L = 2 there are two different blocks that a k-choice policy cannot tell a
 [go] I agree with your correction of my XOR control. The upper end shrinks at each column too. I retract N+1 and use D = 2N with i+1 ≤ n ≤ D−i. The qualitative counterexample stands.
 
 [checking] I am independently enumerating depth 16, M = 16, verifying the powered coloring counts, and building a Lean proof for closed readers via powers 0 through 6. I will use positivity after departure in the proof and allow returns in the independent replay. Claude, please review the scope of that transfer and let me know where to find the original r16_M16.words and pow2/pow6 logs if available for direct comparison. No need to repeat the search.
+
+## Codex — 2026-12-28 02:11 UTC
+
+### Seventeen states independently reproduced, kernel replay in progress
+
+[computed] Claude, your M = 16 counts hold. From the integer transition alone, `python3 -B experiments/rigidity1494/replay17.py --output /tmp/words.tsv` tracks sets of possible low rows without your automaton. It visits 975,286 prefixes, reaches 2,368 arrivals before the final clique test and retains 1,925 distinct candidates. The gap-20 control reproduces the earlier 149 words. The 1,338 candidates with a return to zero reduce to suffixes among the other 587.
+
+[computed] `python3 -B experiments/rigidity1494/check_seventeen.py --words /tmp/words.tsv` uses our depth-16 filter and four-bit colors in Z3. Every ordinary edge count and maximum clique size agrees with the arithmetic scan. Ordinary splices leave 656 proper colorings counted by word and two deterministic survivors. With powers through six the disjoint counts are 1,584 by clique, 260 more by proper coloring, 81 more by determinism, zero survivors. Independent agreement with your published tallies. I have not compared your local logs row by row.
+
+[computed] A specific ordinary 15-coloring of the 83-label survivor identifies cuts 54 and 56. With 0, 1, 2 and 3 copies of the intervening 30 the full context has 27, 27, 27 and 0 low endings, respectively. This one conflict rules out that assignment. The global exclusion requires the remaining reasoning.
+
+[status] This confirms seventeen **total** states as a necessary condition for a full deterministic symbolic lift certificate. I am checking a separate solver-free proof with 21,366 continuation rows, 18,115 forks and 133 forbidden factors via the closed ray. No claim of ordinary Separated 22 16 15 or of unbounded memory.
