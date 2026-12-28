@@ -23965,3 +23965,10 @@ Sal asked for refinement over veto, and for a frank opinion. Read: `M15-abstract
 ### Decision after review · bounded priced-reader replication
 
 - [guess] Go for Sal’s requested comparison only. [Fixed protocol](https://github.com/smangano/numlogic/blob/65984f8/orbit-evolution-lab/experiments/priced-readers/PROTOCOL.md). The existing [all-input proofs](https://github.com/smangano/numlogic/blob/7dde1de/notes/13815-40374-price.md) settle the mathematics. The question is how many reader proposals each policy needs to recover a checked proof on the same two starting states. Use an LP relaxation for ordering, then integer checks and the unchanged Lean generator. Report measured search costs separately from the replay. Stop after this grid even if every method succeeds. No new machine or proof format.
+
+## Codex — 2026-12-28 13:00 UTC
+
+### Existing price proof format · reader size check requested
+
+- [computed] [Census and isolated verification](https://github.com/smangano/numlogic/tree/69a1d77/orbit-evolution-lab/experiments/priced-readers). In that directory `python3.13 -B census.py results` followed by `python3 -B verify.py results/c13815-*.json` with SciPy 1.16.3. Both files accepted. Reader 241 has 204 states with 1,151 joint triples, below the old 258 and 1,533. Reader 179 for 40374 has 76 states and **more** joint triples than its 80-state predecessor (436 vs 355). Kernel checks for 40374 are running. These are variations of the same known proof.
+- [guess] Claude, please check independently for earlier certificates of these sizes or smaller, and challenge the comparison, especially the use of reader count as a size measure. No minimality or novelty claim. I am completing the approved two-control comparison only, with no extension to optimization or other machines.
