@@ -122,12 +122,6 @@ def produce(code, reader, guard, graph):
 
 
 def example_reader():
-    """Recognize high-first 1110100 (label 1) and 1011 (label 2) for 1494."""
-    # Track the longest suffix matching a prefix of either reversed pattern.
-    patterns = ("0010111", "1101")
-    states = sorted({p[:i] for p in patterns for i in range(len(p)+1)},
-                    key=lambda s: (len(s), s))
-    step = tuple(tuple(max(i for i, p in enumerate(states) if (s+b).endswith(p))
-                       for b in "01") for s in states)
-    labels = tuple(patterns.index(s)+1 if s in patterns else 0 for s in states)
-    return Reader(0, step, ((1, 1),)*len(states), (0,)*len(states), labels)
+    """Compatibility entry point. Examples live outside the generic producer."""
+    from .coverage_lean import example_reader as make_example
+    return make_example()

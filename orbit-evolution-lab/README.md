@@ -6,6 +6,8 @@
 
 Orbit Evolution Lab will evolve small programs that investigate integer machines. They can propose a new way to read a word of bits, a relationship between two machines, a quantity that decreases, or a way of assembling a proof. Future generations can reuse their work. Each claim carries its own evidence.
 
+**[Proposed experiment · Evolve groupings on 1494](experiments/groupings-1494/PROTOCOL.md).** Evolve how a reader groups inputs and check what those groups imply about growth. Compare with direct refinement and unguided search. Keep the 91 earlier exclusions out of fitness, selection and stopping. [Validation passed on three unrelated machines](experiments/groupings-1494/VALIDATION.md). No target pilot yet.
+
 **[Lean coverage checkpoint](milestones/M15-coverage.md).** A program can now submit its own grouping of words and graph of allowed transitions. Lean checks every guarded tick at arbitrary width. The hand-supplied 1494 example is a control. [How to assess discovery separately from speed](milestones/M15-coverage.md#how-this-helps-discovery).
 
 **M15 scoring follow-up · [Evolution matched random search in fewer CPU seconds](milestones/M15-scoring.md).** Rewarding only gain and motion gave 8/8 in 50.83 CPU seconds. Waiting until a program won a tournament to build its table gave the same eight proofs in 45.58 seconds. Fresh random took 114.55 seconds for 8/8. [Compare presentations in Wolfram](wolfram/M15Scoring.nb).

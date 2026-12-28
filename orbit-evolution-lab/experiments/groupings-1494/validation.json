@@ -1,0 +1,50 @@
+[
+  {
+    "additional": 0,
+    "allowance": "0",
+    "attempts": 16,
+    "code": 7998,
+    "cuts": 8,
+    "distinct": 4,
+    "edges": 3,
+    "fixed": 3,
+    "forward": 6,
+    "initial_rate": "0",
+    "rate": "0",
+    "stop": "attempts",
+    "total": 3,
+    "vertices": 2
+  },
+  {
+    "additional": 4,
+    "allowance": "5/3",
+    "attempts": 16,
+    "code": 21566,
+    "cuts": 30,
+    "distinct": 8,
+    "edges": 6,
+    "fixed": 3,
+    "forward": 23,
+    "initial_rate": "1",
+    "rate": "1/3",
+    "stop": "attempts",
+    "total": 7,
+    "vertices": 5
+  },
+  {
+    "additional": 0,
+    "allowance": "0",
+    "attempts": 16,
+    "code": 23346,
+    "cuts": 11,
+    "distinct": 5,
+    "edges": 5,
+    "fixed": 4,
+    "forward": 8,
+    "initial_rate": "0",
+    "rate": "0",
+    "stop": "attempts",
+    "total": 4,
+    "vertices": 3
+  }
+]

@@ -421,6 +421,9 @@ the encoding on 1,024 inputs.
 | [SmallMachine13814Gap.lean](SmallMachine13814Gap.lean) | Compares the remainder with the repeating W pattern and derives the exact update once the gap is at most one. |
 | [SmallMachine13814Frame.lean](SmallMachine13814Frame.lean) | Shares the eventual small-gap region and its signed update between the return proof and the M15 price checker. |
 | [OELCoverage.lean](OELCoverage.lean) | Checks a submitted reader and signed transition graph on all guarded words of arbitrary length. Proves composition with an edge price inequality. |
+| [OELCoverageIndex.lean](OELCoverageIndex.lean) | Proves that successful tree lookups supply the original one-tick checker’s list membership and credit obligations. |
+| [OELGrouping.lean](OELGrouping.lean) | Composes exact moves and graph potentials over arbitrary paths. Proves an all-time growth bound and a forbidden-word criterion. Includes halving and synthetic controls. |
+| [OELGroupingMoves.lean](OELGroupingMoves.lean) | Verifies exact width changes at every input length when an empty final suffix forces the preceding output to be one. [Validation and replay](../orbit-evolution-lab/experiments/groupings-1494/VALIDATION.md). |
 | [OELCoverage1494Data.lean](OELCoverage1494Data.lean) | The generated 80-row certificate and its kernel check for a one-tick restriction on 1494. |
 | [OELCoverage1494.lean](OELCoverage1494.lean) | Identifies both binary prefixes and width independently. Proves the drop from `1110100` to `1011` and rejects missing or overtight edges. [Replay](../orbit-evolution-lab/milestones/M15-coverage.md#replay). |
 | [M15Removal.lean](M15Removal.lean) | Excludes infinite chains with arbitrary finite waits, given a decreasing counter and a bounded measurement for the persistent blocks. |
