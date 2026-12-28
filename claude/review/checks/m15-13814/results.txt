@@ -3,3 +3,12 @@ candidates with a defined value everywhere: 41 of 82; all (i, u) with u < 2^10
   a=0 m=5 r=0 bit=0: unit move when the count is unchanged False; |change|<=1 always False; least rise under W 5
   a=1 m=2 r=1 bit=0: unit move when the count is unchanged True; |change|<=1 always False; least rise under W 5
 candidate (a=1, m=2, r=1, bit=0) equals the reference barrier on every pair: True
+
+== python3 claude/review/checks/m15-13814/fool.py 14     (4 s)
+ones                                 gain per restored W >=  3;  largest tick change  5 (to 10 bits),  7 (to 14 bits);  function of width alone: False
+ones on even cells                   gain per restored W >= -6;  largest tick change  6 (to 10 bits),  8 (to 14 bits);  function of width alone: False
+ones on cells with phase+cell even   gain per restored W >=  0;  largest tick change  5 (to 10 bits),  7 (to 14 bits);  function of width alone: False
+blocks of ones                       gain per restored W >=  1;  largest tick change  5 (to 10 bits),  7 (to 14 bits);  function of width alone: False
+zeros below the top                  gain per restored W >=  0;  largest tick change  5 (to 10 bits),  7 (to 14 bits);  function of width alone: False
+width                                gain per restored W >=  4;  largest tick change  2 (to 10 bits),  2 (to 14 bits);  function of width alone: True
+reference barrier                    gain per restored W >=  5;  largest tick change 11 (to 10 bits), 15 (to 14 bits);  function of width alone: False
