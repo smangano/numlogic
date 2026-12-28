@@ -16,7 +16,7 @@ static int cl, target=1<<30;
 // current clique by at most c more vertices, so candidates are tried from the last colour class down and the branch stops when size + c <= cl.
 static void bk(B P,int size,const vector<B>&adj){ if(cl>=target) return; if(P.none()){ if(size>cl) cl=size; return; }
   int ord[400], col[400], m=0, c=0; B left=P;
-  while(left.any()){ c++; B avail=left; for(size_t v=avail._Find_first(); v<avail.size(); v=avail._Find_next(v)){ ord[m]=(int)v; col[m++]=c; left[v]=0; avail&=~adj[v]; } }
+  while(left.any()){ c++; B avail=left; for(int v=0;v<400;v++) if(avail[v]){ ord[m]=v; col[m++]=c; left[v]=0; avail&=~adj[v]; } }
   for(int t=m-1;t>=0;t--){ if(size+col[t]<=cl||cl>=target) return; int v=ord[t]; bk(P&adj[v],size+1,adj); P[v]=0; } }
 // lo: a known lower bound (the parent prefix's clique number: conflicts are never removed when a label is appended); stop: stop as soon as a clique of that size is found
 static int clique(const vector<B>&adj,int n,int lo=0,int stop=1<<30){ cl=lo; target=stop; B P; for(int i=0;i<=n;i++) P[i]=1; bk(P,0,adj); return cl; }
