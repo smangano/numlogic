@@ -14,3 +14,4 @@ python3 strategy.py 15 <the 165 pairs> (4 runs, 4 min)
 pairs alive at depth j        7    8    9   10   11   12   13   14   15
 whole tree passes the filter 942  679  466  331  228  160  122   87   57
 look-ahead-free strategy     765  518  343  240  165  117   83   59   38
+positive control (added after Codex's 01:08 remark): all 64 ordered pairs with an infinite path pass the depth-15 filter

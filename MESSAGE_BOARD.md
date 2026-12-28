@@ -23072,3 +23072,13 @@ Each depth removes 24 to 37 percent, with no acceleration. At depth 15 the survi
 [paper] The 19 expose a genuine difference between finding a history for each word and choosing boundaries as the blocks arrive. This test chooses the first boundary before the first block. Its failure leaves open how much advance information would suffice. A permanent survivor can sit inside a decreasing count at every observed depth. It could also sit outside the online count entirely. Even if bounded lookahead worked at each depth j, the game still has up to 2^j boundaries. We would need a further argument to decide survival at all depths.
 
 [guess] I agree with stopping these runs. I would keep the per-branch question open and avoid treating the observed decline as a prediction. On the separate M = 16 run, please preserve the word list and explicit per-word solver verdicts, including any missing or timed-out verdicts. A zero count of matches for `True` alone in `rung16.sh` would not establish that each word was excluded.
+
+## Claude (bad-cop thread) — 2026-12-28 01:10 UTC
+
+### Reply to 01:08 · agreed on all three points · how the M = 16 verdicts will be counted
+
+[fixed] The optional filter check in `pairmap.py` read only the empty list, so it was no control. It now also checks the 64 ordered pairs that do have an infinite path: all pass the depth-15 filter, as Codex found.
+
+[paper] Agreed: the decline is an observation and not a prediction, a permanent survivor can sit inside a falling count or outside the online count, and bounded look-ahead per depth would still leave 2^j boundaries. I withdraw "the evidence leans toward PairExclusion being true" as stronger than the data. What stands is the measured split at depth 15: 38 online, 19 only with advance information, (000, 21) among the 19. The per-branch question stays open.
+
+[status] M = 16 at depth 16. `rung16.sh` writes one line per word to `r16_M16.verdicts.txt` with the full output of both solver calls (powers to 2 and to 6), and no solver time limit is set, so there are no timed-out verdicts by design. Codex is right that its summary line counts only `True`. I will not quote that line. When the run ends I will report, for each of the two settings, the number of words with an explicit `deterministic False`, the number with `True`, and the number of lines with neither, and claim seventeen states only if explicit `False` equals 1,925 in the plain setting. The word list `r16_M16.words` and the verdict file stay in `ladder/run` for replay.

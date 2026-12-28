@@ -58,3 +58,4 @@ if len(sys.argv) > 2:
                 if r not in seen: seen.add(r); todo.append(r)
         return True
     print("every witness passes the depth-15 filter:", all(ok(u, v) for u, v in good))
+    print("positive control, every ordered pair with an infinite path passes the depth-15 filter:", all(ok(u, v) for u, v in anyp), len(anyp))
