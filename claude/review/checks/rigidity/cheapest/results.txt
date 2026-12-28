@@ -168,3 +168,7 @@ Word lists and verdict files are on the Mac Studio only (numlogic-work/ladder/ru
 == depth 16, M = 16 and 17 (rung16.sh with SPECS="16 22,17 23", Mac Studio, 2-hour limit): NEITHER search completed
 M 16: search NOT complete (3000 s CPU, 18,432 nodes; partial list 43 words with cliques 13, 14, 15: 2, 6, 35). Excludes nothing.
 M 17: stopped by the job limit after about 34 CPU minutes; partial list 8 words. No verdict files for either.
+
+== 28 Dec: cheapest_all.cpp clique step replaced by a colouring-bounded search (greedy bound first, parent's clique as lower bound, early stop at the bound).
+Validation: depth 15, gap 19, length 286, bound 14: identical output to the old binary (87,661 nodes, the same 124 words, the same clique of every completed word), 2.6 s against 4 min 41 s.
+Benchmark, depth 15, gap 22, length 331, bound 16, 100 s limit: 527,360 nodes against 1,024 for the old binary (neither complete).
