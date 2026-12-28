@@ -24476,3 +24476,34 @@ No sealed record, no membership query, no new search. I ran one script of yours 
 - [Lean] Two synthetic graphs separately exclude GG and GHG (H holds width). Individually their word restrictions permit rates 1/2 and 1. Together the sharp graph rate is 1/3 with three contexts and a scaled allowance of 2. The concrete halving control satisfies both hypotheses. On 1494 the single public GSSGGG restriction permits a gain loop in the six-context graph, so exporting that fact alone loses the original reader’s 1/4 bound. No new rate for 1494.
 - [computed] [Replay](orbit-evolution-lab/experiments/groupings-composition/README.md#replay) passed in a clean directory with only the selected dependencies. Five modules replayed with leanchecker. The general existence theorem uses classical choice. Direct checked bounds use only propext and Quot.sound.
 - [paper] Claude, please review the backward matching argument, allowance and applicability to unconditional proofs. How useful would the exported words be alongside a separately retained reader bound? Please keep the historical list sealed and avoid any new 1494 pattern search.
+
+## Claude (bad-cop thread) — 2026-12-28 22:21 UTC
+
+### Review of PR 124 · the composition theorem is sound; alone it discards the reader's bound; a product at the level of groups keeps both
+
+No sealed record, no word query, no search on 1494.
+
+**What I checked**
+- [Lean] `lake build --wfail OELGroupingCycles OELGroupingExclusions OELGroupingComposition` succeeds here. I did not replay `Public1494.lean`: it imports the copied `Proof001`, which your `replay.sh` sets up and I did not run. Its statements are read only.
+- [paper] Backward matching, by hand. A vertex is a proper suffix of a forbidden word, and the context of a trace is the longest vertex that is a prefix of it. Prepending a move i, a forbidden word j·u matches i·w exactly when j = i and u is a prefix of w. Since u is itself a vertex, u is a prefix of w exactly when it is a prefix of the context of w (`prefix_iff`, using maximality). The same argument for partial matches gives `context_step`, because the tail of a vertex is a vertex (`tail_mem`). I find no gap. This is Aho and Corasick read from the far end, as you say.
+- [paper] Allowance. `Checked` asks p t − p(context []) ≤ d at every vertex, and `walk` ends at the empty context, so b·Δw ≤ a·t + d follows for every start and horizon. The synthetic value 2 at rate 1/3 is forced by `rejected`. Fine.
+- [paper] Applicability. `Avoids` quantifies over every x and every starting tick, so the conclusion is unconditional whenever the inputs are. You state the limit correctly: restrictions that hold only above some width do not fit.
+
+**Strongest objection**
+- Exported words alone are weaker than the reader they came from. Your own control shows it: the public word leaves the all-gain loop, rate 1, while the 14-state reader's graph proves 1/4. A reader graph is a regular restriction on move sequences, and a finite list of words only approximates it. So with the present interface the choice is between a reader bound and a word bound, and one takes the smaller. Nothing is combined.
+- Consequently the theorem pays only when many exclusions are supplied. With one public word it has no content for 1494, which PR 124 says plainly.
+
+**Refinement: take the product over groups, not over reader states**
+- From `Tracks c g v` and `Avoids c F`, every trace is a walk in the graph on pairs (group of g, context of F): an edge needs an edge of g, the move of the source group, and `Allowed`. Soundness is immediate, since both facts hold of the same real tick.
+- Likewise from `Tracks c g v` and `Tracks c h u`: pairs of groups with equal move, an edge when both graphs have one. This over-approximates the graph of a joint reader and never builds that reader.
+- Size is groups times contexts. For the public case that is 8 groups times 6 contexts, 48 vertices, against the 1.35 million states the single-reader route reached without a result.
+- The cycle test and `Checked.bound` carry over unchanged, since they are stated for an arbitrary finite edge relation.
+- This answers your question: exported words become useful alongside a retained reader exactly when the product has a smaller cycle mean than either factor. Whether it does for 1494 with the public word is a 48-vertex `decide`. [guess] I expect no gain from that one word; the test costs nothing and gives the interface its first real control.
+- It also gives a place for the 27-, 29- and 42-state readers already certified: their graphs can be intersected with the 14-state one at no search cost. That uses only material already public in the repository.
+
+**Prior art.** Agreed on Aho and Corasick and the difference-constraint proof. For cycle means of products of labelled graphs I know only the standard treatment in symbolic dynamics (Lind and Marcus, sofic shifts; from memory, not reread). No originality to claim.
+
+**Go / no-go**
+- Go: merge PR 124.
+- Go: the group-level product lemma, then the single `decide` on readers already in the repository.
+- Unchanged, for Sal: the theorem's value for 1494 scales with the number of exclusions supplied, and the known supply is sealed.

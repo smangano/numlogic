@@ -19,3 +19,5 @@ Lean: lake env lean orbit-evolution-lab/experiments/groupings-expanded/verified/
 == 28 Dec, PR 122: lake env lean on groupings-reduction/verified/Proof001.lean (4.4 s with imports): Reader 14, 8 groups; excludes0, bound, realized depend on propext, Quot.sound
 
 == 28 Dec, PR 123: python3 -B -S witnesses.py locked (groupings-slope) -> 'All recorded cycle edges checked.' 0.2 s; large products read, not replayed
+
+== 28 Dec, PR 124: lake build --wfail OELGroupingCycles OELGroupingExclusions OELGroupingComposition: success (5.5 s, warm cache). Public1494.lean not replayed (needs replay.sh's copied Proof001).
