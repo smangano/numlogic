@@ -6,6 +6,8 @@
 
 Orbit Evolution Lab will evolve small programs that investigate integer machines. They can propose a new way to read a word of bits, a relationship between two machines, a quantity that decreases, or a way of assembling a proof. Future generations can reuse their work. Each claim carries its own evidence.
 
+**[Directed refinement and the 1/4 growth bound](experiments/groupings-slope/RESULTS.md).** Splitting only the first available edge on the fastest cycle reached 1/4 with 19 reader states. It still gave 1/4 at 902,390. The next reader required 1,354,627 states and exceeded the cap. Two beam searches also stalled. [Inspect the measurements in Wolfram](wolfram/DirectedSlope.nb). All 91 historical patterns remain sealed.
+
 **[Reducing a proof reader for 1494](experiments/groupings-reduction/RESULTS.md).** Given GSSGGG in advance, 12 of 16 searches reached the same [14-state Lean certificate](experiments/groupings-reduction/verified/Proof001.lean). No single merge or redirect could immediately shrink the 66-state starting reader while keeping the exclusion. Explore the detours in [GroupingReduction.nb](wolfram/GroupingReduction.nb). The growth bound is unchanged and all 91 historical patterns remain sealed.
 
 **[Matched replication on 1494](experiments/groupings-matched/RESULTS.md).** Score and random replacement each recovered the GSSGGG exclusion once in 16 runs. The latter found a 27-state reader. The targeted construction used 66. The paired test is inconclusive. [Compare seeds in Wolfram](wolfram/MatchedGrouping.nb) · [How the direct construction works](experiments/groupings-matched/DIRECT.md).

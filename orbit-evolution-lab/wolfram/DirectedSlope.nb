@@ -1,0 +1,11 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["1494   /   What does each extra split buy?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation > Evaluate Notebook to explore the saved directed splits and compare two beam searches.", "Text"],
+ Cell[BoxData[RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory","[","]"}], ",", "\"DirectedSlope.wl\""}], "}"}], "]"}], "]"}]], "Input", InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`DirectedSlope`DirectedSlopeView", "[", "]"}]], "Input"],
+ Cell["Reading the charts", "Section"],
+ Cell["Choose First 1/4 and move the slider forward. Each vertical grid interval on the left represents a tenfold increase in reader states. The nearly straight rise shows roughly exponential growth. The chart on the right tracks the cycle rate for the same splits.", "Text"],
+ Cell["Compare the state cap with the peak size actually reached in each beam search. Both searches found the same best rate. These runs leave open whether another search could improve it.", "Text"]
+}, WindowTitle -> "Orbit Evolution Lab   |   Directed slope", WindowSize -> {950, 930},
+ CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]

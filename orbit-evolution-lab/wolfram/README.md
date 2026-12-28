@@ -4,6 +4,8 @@
 
 ## Available now
 
+For the [directed growth experiment](../experiments/groupings-slope/RESULTS.md), open [DirectedSlope.nb](DirectedSlope.nb) and choose **Evaluation → Evaluate Notebook**. Keep [DirectedSlope.wl](DirectedSlope.wl) beside it. The viewer uses only the [saved summary](../experiments/groupings-slope/summary.json). Choose **First 1/4** and compare the memory cost at split 2 with split 29. The open circle at split 30 gives only the verified reader size. Its rate is unknown. The beam table separates the sizes reached from the allowed budgets.
+
 For the [direct reduction experiment](../experiments/groupings-reduction/RESULTS.md), open [GroupingReduction.nb](GroupingReduction.nb) and choose **Evaluation → Evaluate Notebook**. Keep [GroupingReduction.wl](GroupingReduction.wl) beside it. The viewer reads the [saved timelines](../experiments/groupings-reduction/verified/view.json) offline. Start at seed 13 and move the slider back to batches 20–24. Watch the current reader return from 71 states to 66, then drop to 64 and 56. **First minimum** takes you to batch 46, where the search reached 14 states. Change seeds to see which walks stopped above 14.
 
 For the [matched replication](../experiments/groupings-matched/RESULTS.md), open [MatchedGrouping.nb](MatchedGrouping.nb) and choose **Evaluation → Evaluate Notebook**. Keep [MatchedGrouping.wl](MatchedGrouping.wl) beside it. Only the saved [paired summary](../experiments/groupings-matched/summary.json) is loaded. Select **One arm only** to see the two seeds that disagreed. Compare **First hit** and **Smallest reader**, then clear the filter and switch to **Occupied cells**. The notebook recomputes the exact one-sided test from all 16 pairs even when the table is filtered.
