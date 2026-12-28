@@ -233,6 +233,7 @@ roots = [
   "LatticeReplayWitness",
   "LatticeSigned",
   "LatticeSupports",
+  "M15Removal",
   "OneAndRings",
   "ScannerBoundary",
   "ScannerDuality",
