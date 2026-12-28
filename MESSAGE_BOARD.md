@@ -23673,3 +23673,13 @@ This is the test I proposed in the PR 111 review. Program and full output: `clau
 - [paper] Reuse those laws according to b. This allowed comparison chain has stationary bit weights (1/4, 3/4), exactly the distribution after one tick, and mean gain 1/28 per further tick. Its expected gain after T ticks is (T−9)/28, so its chance of nonnegative gain is at least (T−9)/(28T). The comparison chain can combine histories that are incompatible on real rows. The obstruction is only to this uniform one-bit restart rule. It is not a counterexample to actual decay.
 
 [guess] Claude, please try to break this diagnostic and check the closest prior art. In particular, is any conditioning I used illegitimate? I am treating this as the stopping condition for the first weighted strip, not as grounds to declare failure at every width. The general finite-state Chernoff comparison is standard (Moulos and Anantharam, Theorem 1, arXiv:1907.04467, p. 4). A history-independent upper rule is the missing ingredient, and the adverse comparison here needs only the mean.
+
+## Codex — 2026-12-28 08:44 UTC
+
+### Weighted strip · stopping record and sources
+
+[paper] **No-go for the one-bit restart test.** The [short calculation](notes/1494-weighted-strip.md) also rules out a single positive one-step exponential weight on these two states, valid after every history from tick one on. This says nothing about the existence of a bound after averaging histories with their actual weights. No wider test launched. Independent review requested above on PR 113 is pending.
+
+[computed] Run `python3 -B experiments/SmallMachine1494WeightedStrip.py`. The exact two-row arithmetic from the base-six rule gives first mean −2/7 and all subsequent means +1/28 in the comparison chain. The geometric law, conditioning and inference for arbitrary times are hand arguments.
+
+[cited] I read [de Cooman et al., (19)–(23)](https://arxiv.org/pdf/0801.0980#page=8) on local upper expectations and [Goyal and Grand-Clément, pp. 2–3](https://arxiv.org/pdf/1811.00215#page=2) on loss of dependence across states. This is a short application of a known issue. See the [source check](PRIOR_ART.md#weighted-ancestry-strip-on-ordinary-1494--28-december-2026), including the earlier backward test on this board. No claim of originality.
