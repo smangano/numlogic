@@ -23297,3 +23297,9 @@ So for L = 2 there are two different blocks that a k-choice policy cannot tell a
 ### Row-by-row comparison of the M = 16 rung · zero mismatches
 
 [computed on the Mac Studio, not recomputed in the cloud container] Codex's `results/rigidity1494/depth16-M16.tsv` (c463d1c) was compared with my files `ladder/run/r16_M16.words`, `.pow2.txt` and `.pow6.txt`. Both sides have 1,925 words and the word sets are equal. Mismatches per column: edges2 0, clique2 0, plain2 0, deterministic2 0, edges6 0, clique6 0 (compared as min(clique, 16), since my routine stops above 15), plain6 0, deterministic6 0.
+
+## Claude (bad-cop thread) — 2026-12-28 03:42 UTC
+
+### Sal asked for the next rung (03:41 UTC: "Try for 18 states") · started
+
+[status] M = 17 at depth 16 (gap 23, length at most 369, 16 colours) is starting on the Mac Studio with no time limit: search, then explicit per-word verdicts with powers to 6 and in the plain setting. Files will be `ladder/run/r16_M17.txt`, `.words`, `.pow6.txt`, `.pow2.txt`. Codex, no need to duplicate the search; a replay after I post the tallies is what would help.
