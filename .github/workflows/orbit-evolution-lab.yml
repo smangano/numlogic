@@ -7,6 +7,7 @@ on:
       - 'orbit-lab/orbitlab/**'
       - 'lean/SmallMachine*.lean'
       - 'lean/OELCoverage*.lean'
+      - 'lean/OELGrouping*.lean'
       - 'lean-toolchain'
       - '.github/workflows/orbit-evolution-lab.yml'
   push:
@@ -16,6 +17,7 @@ on:
       - 'orbit-lab/orbitlab/**'
       - 'lean/SmallMachine*.lean'
       - 'lean/OELCoverage*.lean'
+      - 'lean/OELGrouping*.lean'
       - 'lean-toolchain'
       - '.github/workflows/orbit-evolution-lab.yml'
 
@@ -36,6 +38,8 @@ jobs:
           sudo apt-get install -y elan
           elan toolchain install "$(cat lean-toolchain)"
           lean --version
+      - name: Independently replay the unrelated grouping controls
+        run: python3 -B orbit-evolution-lab/experiments/groupings-1494/validate.py
       - name: Verify generic one-tick coverage and signed controls
         run: |
           set -o pipefail

@@ -1,8 +1,8 @@
 # Can evolution find useful ways to group the inputs of 1494?
 
-**Draft for independent review, 28 December 2026.** [Coverage checkpoint](../../milestones/M15-coverage.md) · [Prior art and gap](../../../PRIOR_ART.md#evolving-groupings-on-1494) · [Review request](https://github.com/smangano/numlogic/commit/1b47ef4) · [Roadmap](../../ROADMAP.md)
+**Revised after [independent review](https://github.com/smangano/numlogic/blob/6072f47/MESSAGE_BOARD.md#L24098), 28 December 2026.** [Coverage checkpoint](../../milestones/M15-coverage.md) · [Prior art and gap](../../../PRIOR_ART.md#evolving-groupings-on-1494) · [Review request](https://github.com/smangano/numlogic/commit/1b47ef4) · [Roadmap](../../ROADMAP.md)
 
-**Decision pending.** No search has run. This is a proposed bounded experiment following M15. The 91 known forbidden patterns stay outside the search. Opening the benchmark is a separate decision even if the pilot works.
+**[Validation passed on unrelated controls](VALIDATION.md).** The 1494 pilot has not run. Sal authorized the validation stage only. The 91 exclusions remain sealed, including the proposed one-bit reach check. No SAT calibration is part of this revision. Freeze the design and decide separately whether to run the pilot. Opening the benchmark is a further decision.
 
 ## The question
 
@@ -32,6 +32,14 @@ Thus even a constant reader sees the one-step move. The search earns credit only
 
 **Charge for memory.** Build the joint reader for $v$, mark noncanonical nonempty words ending in a high zero with a distinct invalid output, trim unreachable states and minimize as a Moore machine. Invalid words still have continuations. Rename group labels by their first canonical witness in length then low-first lexicographic order, separately within each move. Number minimized states by breadth-first traversal, zero first. Compare these normalized partitions, rejecting pure renamings. Count all joint reader states, including the fixed observation and intermediate states. Also report graph vertices, edges, product rows, intermediate construction peak and replay cost. A small number of final labels can hide large memory.
 
+**Report three numbers per reader.** Let $B$ be the minimized state count with the supplied observation and a constant grouping, and $N$ the minimized joint count. Report $N$, $B$ and the increment $N-B$. Apply limits to **total** $N$ for every method. The increment measures extra states after minimization. It need not equal the size of an independent reader for the proposed distinction. Recheck the fixed cost during the eventual freeze. [Claude’s existing check](../../../claude/review/checks/oel-groupings/observation_cost.py) gives $B=5$ on 1494.
+
+| Total state cap | Fixed observation | Maximum additional states |
+|---:|---:|---:|
+| 16 | 5 | 11 |
+| 32 | 5 | 27 |
+| 64 | 5 | 59 |
+
 ## 2. How a grouping earns credit
 
 Build the least one-tick graph. Include $i\to j$ exactly when some canonical $x$ has $v(x)=i$ and $v(F(x))=j$. Keep one integer witness per edge. Compute reachability with the synchronous scanner and the two copies of the reader, including the dropped bit, high padding and final flush. Relabel every edge by the **actual move of its source**. Do not infer a move from a one-sided bound. A bound of $+1$ permits a shrink too.
@@ -46,7 +54,7 @@ For every candidate compute the following, without an orbit sample.
 
 Rank lexicographically by smaller $(\rho,K,A,\text{reader states},\text{product rows})$ with normalized bytes as final tie-break. For each memory limit keep the best eligible reader ever seen. A smaller $A$ can guide search but cannot by itself win a discovery claim. Counting how many inputs shrink immediately would reward information all readers already receive.
 
-**Proof boundary.** During search use exact finite algorithms and retain replayable rows, edges, witnesses, potentials and extremal cycles. Before reporting a certified result require independent regeneration and kernel checks of coverage, the fixed interpretation, path composition and the potential. The checkpoint currently covers only part of this list. Check guard and width generically once, then instantiate with every submitted reader. A missing proof, timeout or unsupported product is inconclusive. Never silently substitute a runner-up after a failed check.
+**Proof boundary.** During search use exact finite algorithms and retain replayable rows, edges, witnesses, potentials and extremal cycles. Before reporting a certified result require independent regeneration and kernel checks of coverage, the fixed interpretation, path composition and the potential. The [indexed checker](../../../lean/OELCoverageIndex.lean), [move proof](../../../lean/OELGroupingMoves.lean) and [composition lemmas](../../../lean/OELGrouping.lean) now implement these checks for the validation controls. Independently verify the scanner hypotheses and instantiate the checks with each submitted finalist before drawing conclusions about a new machine. A missing proof, timeout or unsupported product is inconclusive. Never silently substitute a runner-up after a failed check.
 
 ## 3. Variation, preservation and controls
 
@@ -70,9 +78,15 @@ Keep an append-only record of every distinct partition and its parents outside t
 |---|---|
 | Move alone | The shared initial candidate of every run. No separate budget. |
 | Uniform future | Start with $P_1=m$ and construct $P_{h+1}(x)=(m(x),P_h(F(x)))$. Minimize, build the same exact graph and retain each affordable depth. This is the obvious mechanical solution when memory is unrestricted. |
-| Directed refinement | Start with the move partition. On the current fastest cycle, try each source split by membership of the successor in its next class. Use the shortest maximizing cycle, then the least rotation in canonical vertex order. If none gives an affordable strict refinement, try the remaining edges in order. Keep the best affordable strict refinement, even on a score plateau. Repeat until no legal refinement or the budget ends. |
+| Directed refinement | Use deterministic beam search from the move partition. Keep several competing refinements within the same total budget. See the rule below. |
 | Fresh random | Same initial draws, then independent fresh tables. Tests the value of construction from parents. |
 | Neutral inheritance | Same edits, initialization and fresh schedule as evolution. Choose parents uniformly from all distinct admitted readers seen so far, regardless of score or cell. Tests the combined value of selection and archiving. |
+
+**Directed beam.** Use [one budget for the whole beam](../../oel/grouping_policy.py), including the initial candidate. Keep up to three distinct children per disjoint total-state interval (1–16, 17–32, 33–64). The intervals allocate beam slots only. At reporting time each band includes **all** candidates at or below its cap.
+
+1. Give each parent an ordered queue of edge splits. Start with the shortest maximum-mean cycle, breaking ties by the least rotation in canonical vertex order. Then consider all remaining edges in lexicographic order. A split asks which members of the source class go to that destination.
+2. Visit parents round-robin, one attempt per turn. Count duplicates, empty splits, rejected candidates and overflows. Admit only strict refinements. Deduplicate by the normalized joint reader over the full run.
+3. After each round retain the three best children in each occupied interval using the public ranking. Order the new frontier by increasing interval and rank. Preserve every distinct affordable candidate in the comparison archive, even when pruned. Stop at an empty frontier or the shared limit. Count setup and final ranking in the run clock. Discard late work and flag a timed-out comparison as incomplete.
 
 **Why these direct controls matter.** The next $h$ moves form a regular grouping by repeated preimage. A path in its graph must agree with the starting class on the first $h$ moves. With enough memory this mechanically recovers any fixed list of impossible words under the same start conditions. The value of an evolved grouping lies in what it remembers selectively under a constraint. See [the quantitative abstraction baseline](../../../PRIOR_ART.md#evolving-groupings-on-1494).
 
@@ -88,12 +102,17 @@ Direct methods get the same state and work ceilings. Charge for unsuccessful con
 | Whole pilot | 24 stochastic runs plus two direct runs, at most 3,120 worker CPU seconds |
 | Independent verification | 1,800 CPU seconds total, deduplicating identical certificates |
 
-- Before running on 1494, validate the producer on unrelated small scanners and synthetic graphs with known answers. Include a false move label, a missing edge, an extra edge, a positive-weight cycle disguised by a false potential, an impossible path whose individual edges are real, and a state renaming. Require independent replay and an indexed or otherwise affordable certificate check. Stop on a disagreement.
+- Before running on 1494, validate the producer on unrelated small scanners and synthetic graphs with known answers. Include a false move label, a missing edge, an extra edge, a positive-weight cycle disguised by a false potential, an impossible path whose individual edges are real, and a state renaming. Require independent replay and an indexed or otherwise affordable certificate check. [Control results](VALIDATION.md) meet this precondition on small products. Stop on a disagreement.
 - Compare like bands and show row counts. The smaller bands measure the best small result found within the larger run. A large parent can produce a smaller child. Disclose that lineage.
 - Use paired seeds 0–7 for the three stochastic methods. Use separate streams for fresh draws, parent selection and edits. Couple the initial draws across all three and the subsequent scheduled fresh draws across both inheritance arms. Run each deterministic method once. Include generation, normalization, graph construction and scoring. Record actual CPU and elapsed time, including incomplete replays. Freeze seed derivation, tool versions, resource accounting, enumeration orders and code hashes before starting.
 - No changes of grammar, reward, budget or seeds after looking at 1494 results. Stop on leakage or a failed soundness check. A retry after unblinding is a development run.
 
-**Release rule.** Propose a reveal only if at least one verified evolved finalist strictly improves the best direct pair $(\rho,K)$ lexicographically within a band or certifies a word that passes the comparison and archive cross-check in §4. A valid completed control is required from every arm. Neither a smaller $A$ nor a missing or timed-out comparison can trigger release. If neither test succeeds, **leave the benchmark unopened** and report unresolved comparisons separately.
+**[Eligibility for a separate reveal review](../../oel/grouping_policy.py).** Require complete verified results in every arm. An evolved finalist must meet at least one condition in the same band.
+
+- Its certified rate $\rho$ is strictly smaller than **both** the uniform-future rate and the directed beam rate.
+- It certifies an exclusion that passes the independent comparison and the entire control archive cross-check in §4.
+
+A smaller transient allowance $K$ remains a useful finite-time bound and a ranking signal. It **cannot** break a rate tie for release. Neither a smaller $A$ nor a faster run can trigger review. An incomplete, failed or timed-out comparison blocks release. Keep the list sealed unless a subsequent explicit decision permits a single audit.
 
 ## 4. What counts as discovery before looking at the benchmark?
 
