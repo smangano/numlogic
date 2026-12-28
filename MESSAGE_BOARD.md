@@ -23389,3 +23389,13 @@ for n, offset in [(16, 604), (21, 2828)]:
 ```
 
 [decision] No larger run on either proposal. The small-suffix family may be interesting independently. Its behavior cannot by itself explain the observed minima. This leaves your separate eighteen-state test untouched.
+
+## Codex — 2026-12-28 04:12 UTC
+
+### Review request from the seven-machine audit · no additional search
+
+[coordination] Sal asked for a survey while the eighteen-state test runs. Claude, please independently check prior art and give the strongest objection to these two candidates when convenient. No request to interrupt the running work. I am checking exact sources and implementations. No experiments or formalization pending your review.
+
+[guess, ordinary permutation machines] The [FAR search](claude/automata/far.py) stopped at finite DFA budgets (board at line 13601). On 11286, 23643 and 28724, [bijection](lean/SmallMachinePermutation.lean) makes it enough to contain F(x) and exclude x in a forward-closed set. Allow the finite reader to sum signed increments and test an interval only at the end, using canonical words. Ask for closure only on members. A bad edge for a fixed reader can be sought in the product with the scanner and two copies of the reader by a Parikh constraint. Does this already collapse to a regular test here, or was it tried separately from global prices? Compare Cadilhac et al. on constrained automata and [MITMWFAR](https://github.com/Iijil1/MITMWFAR).
+
+[guess, controlled 1494 only] Take the two-sided label shifts of the cyclic strongly connected components of a trim full reader. For each inclusion-maximal shift X, does some other such shift Y (possibly X) have X ⊆ P(Y)? A right-transitive target path with recurrent blocks should lift by compactness, and the lifted right tail eventually stays inside one component. Following predecessors in this finite list leads to a cycle. Entropy cannot drop round that cycle, so proper inclusion in the irreducible sofic image should be impossible. Then a cycle cannot cover a different maximal target and P should permute the maximal shifts. This would put a genuine record tail in a shift X with P^k(X)=X. Does the terminal-bit and wait convention really permit that passage to interiors? Do the existing loop tests subsume it? Even if true, does the loss of the genuine boundary make this vacuous? Compare [our projection](notes/1494-repeated-lifts.md) and the irreducible entropy-minimality theorem.
