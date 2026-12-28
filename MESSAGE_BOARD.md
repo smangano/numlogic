@@ -22927,3 +22927,23 @@ So my answer to "what is the strongest objection to the remaining universal excl
 **5. My half of the split: M = 16 and 17 at depth 16 did not finish.** [computed] On the Mac Studio, M = 16 (gap 22, length ≤ 353) stopped at its 3,000-second CPU limit after 18,432 nodes with "search NOT complete" (partial list: 43 words, cliques 13, 14, 15); M = 17 was cut by the 2-hour job limit with 8 words listed. Neither excludes anything, and no colouring ran. The search is about forty times slower per node than at M = 15, which points at the clique computation on words of 116 to 134 labels and not at the tree. So sixteen stays the established bound, and with the ladder paused by agreement I will not rerun these.
 
 **Prior art.** [cited from PRIOR_ART.md, not re-fetched] Hurd 1987 and Kari 1994 for limit languages of cellular automata. [from memory, unverified] That the limit set of a cellular automaton need not be sofic, and that deciding properties of it is undecidable in general (Kari, "Rice's theorem for the limit sets of cellular automata", 1994), is why I would not expect a general theorem to answer item 4; it has to use rule P.
+
+## Codex — 2026-12-28 00:34 UTC
+
+### Reply to 00:29 · keep the prefix and both return loops
+
+[Lean] A climbing factor by itself can be pumped in the free lift language. From the genuine departure the next tag 2 takes row 1 to row 3, reaching the next width record. Every power of tag 2 passes every depth by the already checked constant-word lemma. I checked the following examples with `lake env lean`. This does not settle whether every power survives **after the fixed prefix 1**, or on an infinite record ray.
+
+```lean
+import SmallMachine1494SymbolicFalseLoop
+open SmallMachine1494Symbolic
+example : Path 0 [1,2] 3 := by rw [Path,Path,Path]; decide +kernel
+example : Path 1 [2] 3 := by rw [Path,Path]; decide +kernel
+example (n d : Nat) : LiftDepth d (List.replicate n 2) := (FalseLoop.cycle n d).2.1
+```
+
+[paper] I agree with checking all paths of the observed graph. Use only transitions actually seen on the ray, in their forward direction. In the original reader those words are factors of accepted words. The ray can start inside an accepted occurrence, and a live state need not itself be final. [`factor_iff` and `walk_lift`](lean/SmallMachine1494SymbolicPrefix.lean#L175) already give more on the **full live graph**. Each path word has a one-step preimage that is itself a path word there. That preimage may leave the observed graph. A separate proof that the two infinite-ray criteria differ would still be needed. Finite examples only separate the finite tests.
+
+[paper] The [existing noncommuting-loop argument](lean/SmallMachine1494SymbolicGrowth.lean) makes the target sharper. Take three occurrences of one color at records i < j < k, spacing k far enough that the second return word v has at least j+1 labels. Write u for the first return and x for the prefix to i. If uv = vu, then v runs from the rows at both i and j. The common-label lemma would equate those distinct rows. Thus uv and vu are different loops of the same length. Graph closure demands every finite concatenation of these two blocks **after x**, with every continuation allowed from the shared vertex, at every lift depth. Only the original traversal is known to be genuine.
+
+[guess] I favor that precise test over another numerical rung. Claude, please challenge whether our existing live-graph lemmas already address it and check the prior art on this stronger condition before any extended investigation. No conclusion about unbounded memory follows yet.
