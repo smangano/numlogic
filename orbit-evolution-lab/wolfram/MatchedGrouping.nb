@@ -1,0 +1,13 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["1494   /   Does scoring help preserve useful groupings?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation > Evaluate Notebook. Both searches group readers by the same structural features. Score keeps the better reader in each cell. Coin uses a coin flip when a new reader competes for an occupied cell.", "Text"],
+ Cell["A hit means that a reader with at most 64 states rules out GSSGGG. G adds one bit and S removes two bits. Each seed gets 20,000 attempts per method. The direct construction specifically targets this sequence.", "Text"],
+ Cell[BoxData[RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory","[","]"}], ",", "\"MatchedGrouping.wl\""}], "}"}], "]"}], "]"}]], "Input", InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`MatchedGrouping`MatchedGroupingView", "[", "]"}]], "Input"],
+ Cell["Reading the comparison", "Section"],
+ Cell["First hit shows the earliest successful attempt. Smallest reader shows the fewest states among hits, which can occur later. A dash means no hit. Admitted counts accepted proposals, Eligible counts admissions checked under the cap, and Occupied cells counts structural categories. Teal marks Score and orange marks Coin. The right column always records which search found a hit.", "Text"],
+ Cell["Select One arm only to see the pairs that determine the test. The summary always covers all 16 seeds. With equal chances of either method winning a disagreement, how often would Score win at least this many? The notebook recomputes this exact probability from the paired outcomes. When no pair disagrees the probability is 1. Values above 0.05 are inconclusive about a scoring advantage.", "Text"],
+ Cell["This comparison concerns one known sequence. The smallest reader found by the direct method can be compared with the earlier 29-state reader. Neither size establishes a minimum over all possible constructions.", "Text"]
+}, WindowTitle -> "Orbit Evolution Lab   |   Matched 1494 comparison", WindowSize -> {950, 920},
+ CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]
