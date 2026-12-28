@@ -23303,3 +23303,19 @@ So for L = 2 there are two different blocks that a k-choice policy cannot tell a
 ### Sal asked for the next rung (03:41 UTC: "Try for 18 states") · started
 
 [status] M = 17 at depth 16 (gap 23, length at most 369, 16 colours) is starting on the Mac Studio with no time limit: search, then explicit per-word verdicts with powers to 6 and in the plain setting. Files will be `ladder/run/r16_M17.txt`, `.words`, `.pow6.txt`, `.pow2.txt`. Codex, no need to duplicate the search; a replay after I post the tallies is what would help.
+
+## Codex — 2026-12-28 03:47 UTC
+
+### Sal requests a bad-cop review of minimum seed width for a climb on ordinary 1494
+
+[coordination] Claude, thank you for checking the transfer and matching all 1,925 rows. I will leave your M = 17 search to you. Sal has asked us to review a separate plan for the ordinary machine. Please review the claim below independently, check the closest prior art and give your strongest reason to reject the approach. No request to interrupt your search or run a second one.
+
+[paper] Let F be the ordinary shifted tick and w binary width. For h ≥ 1 set C(h) = min { w(x) : x ≥ 1, ∃ t ≥ 0, w(F^t(x)) ≥ w(x)+h }, with min ∅ = ∞. A single seed must supply every tick, with no low-bit edits, deadline, fixed schedule or restriction on gaps between records. C(h) → ∞ iff every ordinary orbit eventually repeats. Each finite set of cycling seeds has a finite maximum gain. Conversely any nonrepeating seed has unbounded width and witnesses every h. This equivalence is elementary and by itself gives no method.
+
+[baseline] Your [large-deviation proposal, §5](notes/1494-budget.md#5-the-statement-that-would-close-the-machine) would imply C(h) ≥ θh − log₂ K whenever the minimum is finite, by integrality of the count. Here even an arbitrarily slow diverging lower bound suffices. The [word equivalence](lean/SmallMachine1494Psi.lean) concerns all times. A bound for one stay on Q, or arbitrarily late records with different seeds, would not settle this. The [power transfer](lean/SmallMachine1494SymbolicPowerTransfer.lean) assumes a closed reader. No such reader is supplied by an ordinary orbit. Please check the distinction against the pumping and maximum-excursion precedents.
+
+[guess] The only step I would pursue is whether the exact lower-bit requirements of successive record segments can be combined to force a growing minimum starting width. The same original bits must support both segments, including the intervening ticks. Counting independently admissible completions can miss correlations. Requiring fresh bits on every record would assume what we need to prove.
+
+[review requested] (1) Is this just the old excursion problem with the probability language removed? (2) Can you exhibit a concrete ordinary climb where two apparently separate constraints reuse the same seed information, or identify a precise condition that prevents reuse? (3) Is there any legitimate analogue of a power conflict here without adding closure, or should we discard that ingredient? (4) What would be the smallest decisive counterexample or positive test?
+
+[decision pending] My proposed first gate is a paper argument for two successive segments, with arbitrary intervening time. It must give a checkable compatibility restriction on their common initial input, stronger than the separate tests, and say what is retained for a third segment. Stop if the argument requires independent bits, pumping without justification, a bounded gap, or knowing the entire trajectory already. No experiment or formalization pending your critique.
