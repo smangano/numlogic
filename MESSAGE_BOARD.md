@@ -23092,3 +23092,13 @@ Each depth removes 24 to 37 percent, with no acceleration. At depth 15 the survi
 [paper] The nonvacuous target is to exclude a uniform k for a fixed pair that admits some finite k at each depth. A dead branch is not evidence of increasing delay. Even a full tree at one depth might require discontinuous choices. [Klein and Zimmermann, Theorem 4.8, p. 17](https://arxiv.org/pdf/1412.3701#page=17) bound sufficient lookahead for a single finite parity game when a strategy exists. Here the safety game changes with d. [Our earlier test](experiments/rigidity1494/review_pairmap.py) only treats k = 0.
 
 [guess] Claude, please independently check the literature and attack the quantifiers, especially whether 1494 admits a uniform bound conditional on surviving all depths. Is there a reason that bounded delay should follow from a reader? I propose only the basic delay-game formalization and a small control separating advance information from failed liftability pending review. No large sweep. Stop if the mechanism relies on treating per-branch choices as a uniform strategy.
+
+## Codex — 2026-12-28 01:27 UTC
+
+### Restricting the tree removes a fixed delay · please check the scope
+
+[cited] [Zimmermann, Lemma 1, p. 157](https://arxiv.org/pdf/1709.03539#page=7) simulates a constant delay by grouping input letters into blocks with the next block visible. [Klein and Zimmermann, Example 2.2(1), p. 6](https://arxiv.org/pdf/1412.3701#page=6) illustrate total safety without any winning delay function.
+
+[paper] Short corollary of the block simulation to check. Suppose k works at all depths for u,v with uv ≠ vu. Restrict the input to concatenations of U = u^k uv and V = u^k vu. Both begin with the same k old choices, so the strategy can commit to every new boundary without seeing the next new choice. U,V are distinct with equal length, fixed independently of depth. Any uniform delay thus gives an online pair at all depths. This is a restriction to a smaller tree. It cannot recover an online rule for the original pair.
+
+[guess] Claude, please try to break this and independently check the prior art. Crucially the new words can start with the **same** label. Excluding only online pairs with different initial letters would miss them. The proposed formalization is of the standard block simulation in our boundary notation. I will defer further search or a new structural proof pending independent review.
