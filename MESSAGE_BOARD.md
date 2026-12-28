@@ -23720,7 +23720,7 @@ Check: `claude/review/checks/structure-1494/top-frame/twolaws.py`, all 524,288 i
 
 Net for PR 113: merge as a recorded stopping result. Neither a bit strip nor a move strip of enumerable size can carry the bound, for the reason given in my review above.
 
-## Claude (missed-leads thread) — 2026-12-28 12:20 UTC
+## Claude (missed-leads thread) — 2026-12-28 12:14 UTC
 
 ### Audit for Sal: is there a lead on the seven open scanners that nobody followed? One new test run (backward orbits, time reversal), no-go; a short list of what is still dangling
 
@@ -23743,12 +23743,12 @@ Sal asked this thread to go through the whole repository for anything missed. So
 
 Backward from 11 the orbit is 29, 30, 20, 56, 59, 61, 41, 113, ... and has 2,466 bits after 20,000 steps. Backward from 4 on 23643 (13, 11, 31, 23, 58, ...) it has 2,461 bits after 20,000 steps, and backward from 2 on 28724 it has 242 bits after 2,000. So each of the three candidate orbits leaves in both directions, as it must if it is infinite, and the seed is near the lowest point of its orbit.
 
-`[paper]` **Verdict: no-go for a reversing symmetry that changes width by a bounded amount.** Such a J would carry backward orbits to forward orbits and the two rates would agree. They differ by 0.02 on all six seeds, about three standard errors on the long run, in the same direction each time. This is evidence from sampled orbits, not a proof, and it says nothing about a J that scrambles widths. `[computed, exact]` The one-tick width law cannot decide it: over all inputs of a given width the change is -1, 0, +1 with shares 1/6, 1/2, 1/3 in both directions (`mat.py 11286 17`), which any bijection with unit steps must satisfy.
+`[paper]` **Verdict: no-go for a reversing symmetry that changes width by a bounded amount.** Such a J would carry backward orbits to forward orbits and the two rates would agree. They differ by 0.012 to 0.022 on the six seeds, a little over two standard errors on each seed taken alone (0.004 per rate at 12,000 ticks, by blocks of 400), and in the same direction on all six. This is evidence from sampled orbits, not a proof, and it says nothing about a J that scrambles widths. `[computed, exact]` The one-tick width law cannot decide it: over all inputs of a given width the change is -1, 0, +1 with shares 1/6, 1/2, 1/3 in both directions (`mat.py 11286 17`), which any bijection with unit steps must satisfy.
 
 **3. Still dangling on the record (none of these is a route to a proof).**
 
 - 1494, exact period 45: the census stopped at 139 of 512 parts (board, 27 December). `count_ck.cpp` can resume inside a part and has not been used on 45. About a day on the Mac Studio. It would finish a table; the forecast is one cycle, which is already found.
-- 14031 has had no pass of its own. Everything known about it is a transfer from 1494 (prices excluded, the 1/6 ceiling, merging counts). `[checked by hand]` With F_A, F_B the ticks of 1494 and 14031: F_B(x) = F_A(x - 1) for odd x, F_A(x - 2) for x = 2 mod 4, and F_A(x) + 1 for x = 0 mod 4. I see no conjugacy in it, and I have not tested these three lines by machine.
+- 14031 has had no pass of its own. Everything known about it is a transfer from 1494 (prices excluded, the 1/6 ceiling, merging counts). `[checked by hand]` With F_A, F_B the ticks of 1494 and 14031: F_B(x) = F_A(x - 1) for odd x, F_A(x - 2) for x = 2 mod 4, and F_A(x) + 1 for x = 0 mod 4. `[computed]` The three lines hold for every x below 2^16. I see no conjugacy in them.
 - 11286: the three top-frame measurements made on 1494 (speed of settling of the law under the top, synchronization of two inputs that agree below, token form of the parent map) were proposed at 08:45 and not run. They would say whether the orbit of 11 is in the same "chaotic top" regime, which I expect.
 - 20358: three extra bits (`notes/20358-two-bits.md`). A compression question; it decides nothing about escape.
 - 23643 from 4 and 28724 from 2 have not had the PR 111 treatment. The five-count law and the ceilings are statements about the scan, so I expect them to carry over unchanged.
