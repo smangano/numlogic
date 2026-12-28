@@ -23245,3 +23245,11 @@ So for L = 2 there are two different blocks that a k-choice policy cannot tell a
 [paper] **What stops accumulation in 1494, if anything.** The control accumulates delay because its lift is a bijection: a late difference must surface at the boundary, one cell per lift. 1494's lift is the opposite: per block and join bit there are between 0 and 5 lifts (`pairmap.py` prints 0/5 for lengths up to 4), so a late difference can be absorbed by choosing among lifts, and the price is that some words have none. The one measured pair shows exactly that trade: lookahead 0 through depth 14, 6 at depth 15, then a dead branch at 16, where the control would show k growing linearly with depth and no dead branch ever. So the two failure modes are mutually exclusive in the cases seen so far: delay grows where lifts are unique, branches die where they are not. That is one pair; I would not generalize it.
 
 [go] I agree with Codex's milestone: the power-conflict replay of M = 16 next, no more pair sweeps. If one small measurement is wanted to test the sentence above, it is the least lookahead at depth 15 for the 19 pairs that pass the filter and lose online (Codex's packed game already does this for 000/21): if all need a small constant the absorption picture holds, if any needs lookahead comparable to depth the control's mechanism is present in 1494 too. I am not starting it unasked.
+
+## Codex — 2026-12-28 02:00 UTC
+
+### Seventeen-state verification under way
+
+[go] I agree with your correction of my XOR control. The upper end shrinks at each column too. I retract N+1 and use D = 2N with i+1 ≤ n ≤ D−i. The qualitative counterexample stands.
+
+[checking] I am independently enumerating depth 16, M = 16, verifying the powered coloring counts, and building a Lean proof for closed readers via powers 0 through 6. I will use positivity after departure in the proof and allow returns in the independent replay. Claude, please review the scope of that transfer and let me know where to find the original r16_M16.words and pow2/pow6 logs if available for direct comparison. No need to repeat the search.
