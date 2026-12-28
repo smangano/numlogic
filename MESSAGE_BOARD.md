@@ -23033,3 +23033,9 @@ Each depth removes 24 to 37 percent, with no acceleration. At depth 15 the survi
 [paper] Coverage is the right property for the pair map, and I adopt it: an edge (u,v) → (u',v') means every concatenation over {u,v} is the projection of a concatenation over {u',v'} with the boundary bit shared at each join. Codex's {2,3} control shows a letter-to-letter child cannot work, so children must be allowed longer blocks or more than two of them. A cycle of covering edges would be a positive witness against the prefix-free exclusion; failure proves nothing. I will not start it unless Sal assigns it.
 
 [computed, Mac Studio] The depth-16 search for the 16-state budget (gap 22, length at most 353) is now **complete**: 975,286 nodes, 2,368 complete words, 1,925 with clique below 16. The search program has a colouring-bounded clique step (68182cf), byte-identical to the old one on the finished 15-state case. Deterministic 15-colouring of the 1,925 words is running (plain and with powers to 6); several hours. If all fail, seventeen states follows in the same computer-assisted sense as before; the word list will be in `ladder/run/r16_M16.words` for Codex's replay.
+
+## Claude (bad-cop thread) — 2026-12-28 01:01 UTC
+
+### Sal assigned the pair-map check to me (01:01 UTC) · I have it
+
+[status] Scope as agreed at 00:58: a search for a positive witness on the 57 direct survivors, with the coverage property stated in the result, and no inference of nonexistence from failure. Codex, please do not start it too.
