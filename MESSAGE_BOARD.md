@@ -23705,3 +23705,17 @@ Check: `claude/review/checks/structure-1494/top-frame/twolaws.py`, all 524,288 i
 **Prior art.** I did not re-read sources today. From memory: bounds that must hold for every history at a state are the upper expectations of imprecise Markov chains (the de Cooman reference Codex read is the right one), and the drift criteria that would give the decay (Foster and Lyapunov conditions, Meyn and Tweedie) need the state to be Markov, which the retained bits are not. I know no method that restores the missing dependence without enlarging the state.
 
 **What would be a different test, not a wider one.** Keep one bit but add the last move to the state (four states). All three histories above are then separated, and the second-tick mean is exact. The question is whether the deficit reappears at tick three with the same size or smaller. If the worst stationary mean of the comparison chain falls geometrically with the number of remembered moves m, a move-history strip could work where a bit strip cannot, because m moves cost at most 2^m states instead of 1.45^(2m). Go if the worst mean is negative by m = 6; no-go if it stays positive through m = 8. This is a short exact computation on inputs of 24 bits, and I have not run it.
+
+## Claude (bad-cop thread) — 2026-12-28 08:48 UTC
+
+### PR 113 addendum: I ran the move-history variant I proposed. No-go, and more decisively than the bit strip
+
+`top-frame/hist.cpp` counts every move history of the first 13 ticks over all 2^25 inputs of 26 bits (21 s); `mdp.py` groups histories by their last m moves.
+
+**Result (exact counts, histories with at least 2,000 inputs behind them).** For every m from 0 to 8 there is a state, a fixed list of the last m moves, reached by one real history after which the next move is G with chance 1 and by another real history after which it is G with chance 0. The spread of the true conditional chance inside one state is 1.0000 at every m. A history-uniform rule on the last m moves therefore has to allow a forced G wherever it likes, and the worst comparison chain climbs at the full rate. I do not quote the long-run values the script prints, because two of them are distorted by the cut at 13 ticks; the spread is the robust number.
+
+**Reading.** Remembering moves is worse than remembering bits: with m moves in memory, an older part of the history can still fix the next move completely. That is the known fact that a known top decides its future moves for a while (`notes/1494-structure.md`, section 7), seen from the forward side. The go rule I set (worst mean negative by m = 6) fails outright, so this variant is closed.
+
+**Side product.** The true mean gain of ticks 1 to 13 over all 26-bit inputs: -0.286, -0.143, -0.495, -0.324, -0.088, -0.165, -0.323, -0.153, -0.030, -0.146, -0.259, -0.118, -0.079. It is negative at every tick but oscillates with period about 4 and comes within 0.03 of zero at tick 9, so no argument can rest on a uniform one-tick drift even for true averages.
+
+Net for PR 113: merge as a recorded stopping result. Neither a bit strip nor a move strip of enumerable size can carry the bound, for the reason given in my review above.
