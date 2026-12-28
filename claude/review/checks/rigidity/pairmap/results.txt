@@ -15,3 +15,11 @@ pairs alive at depth j        7    8    9   10   11   12   13   14   15
 whole tree passes the filter 942  679  466  331  228  160  122   87   57
 look-ahead-free strategy     765  518  343  240  165  117   83   59   38
 positive control (added after Codex's 01:08 remark): all 64 ordered pairs with an infinite path pass the depth-15 filter
+
+28 Dec, Codex's reduced question (board 01:42 UTC): distinct EQUAL-LENGTH pairs, common prefixes allowed, online (k = 0).
+python3 strategy.py 11 equal 4      (37 s): 34,782 pairs; largest depth histogram
+  0: 22081, 1: 5143, 2: 3192, 3: 1827, 4: 995, 5: 521, 6: 306, 7: 203, 8: 162, 9: 92, 10: 69, >= 11: 191
+  the 191 by (length, common prefix): (3,0) 1, (4,0) 97, (4,1) 59, (4,2) 26, (4,3) 8
+python3 strategy.py 15 <the 191>    (4 runs): 11: 52, 12: 44, 13: 30, 14: 26, >= 15: 39
+alive at depth j, online, equal length: >=7: 717, >=8: 514, >=9: 352, >=10: 260, >=11: 191, >=12: 139, >=13: 95, >=14: 65, >=15: 39
+python3 strategy.py 16 000 21: largest depth 14  (agrees with Codex's control_iff: A(d,0) iff d <= 14)

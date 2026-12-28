@@ -7,7 +7,7 @@ Then every concatenation over {u, v} has j successive lifts, chosen block by blo
 (the lift of a block may depend on the past through s, never on the future).  The one-vertex pair map of pairmap.py is the
 special case where the lifted blocks do not depend on s.  If such S exists for every j, the pair passes every depth.
 A pair can pass depth j (every concatenation has j lifts) and still have no such S: its lifts then depend on the future.
-Usage: python3 strategy.py JMAX u v [u v ...]   or   python3 strategy.py JMAX all LMAX"""
+Usage: python3 strategy.py JMAX u v [u v ...]   or   python3 strategy.py JMAX all LMAX   or   python3 strategy.py JMAX equal LMAX   (last argument 'full' prints the whole top class)"""
 import sys, itertools, functools
 def ptag(t, d):
     a, b = t >> 1, t & 1; e = 0 if a == b else 1; p = 0 if e == d else 1
@@ -44,10 +44,15 @@ JMAX = int(sys.argv[1]); tw = lambda x: tuple(map(int, x))
 if sys.argv[2] == 'all':
     LM = int(sys.argv[3]); W = [w for n in range(1, LM+1) for w in itertools.product(range(4), repeat=n)]
     P = [(u, v) for u in W for v in W if u[0] < v[0]]
+elif sys.argv[2] == 'equal':     # all unordered pairs of distinct words of equal length (common prefixes allowed), Codex's reduced question
+    LM = int(sys.argv[3]); P = [(u, v) for n in range(1, LM+1) for u, v in itertools.combinations(list(itertools.product(range(4), repeat=n)), 2)]
 else:
     P = [(tw(sys.argv[i]), tw(sys.argv[i+1])) for i in range(2, len(sys.argv), 2)]
 import collections; H = collections.Counter(); ex = {}
 for u, v in P:
     d = depth(u, v, JMAX); H[d] += 1; ex.setdefault(d, []).append((''.join(map(str, u)), ''.join(map(str, v))))
 print(f"pairs {len(P)}; largest depth j <= {JMAX} with a look-ahead-free strategy: histogram", sorted(H.items()))
+if sys.argv[2] == "equal":
+    cp = lambda u, v: next((i for i in range(len(u)) if u[i] != v[i]), len(u))
+    print(" at the cap, by length and common prefix length:", sorted(collections.Counter((len(u), cp(u, v)) for u, v in ex.get(JMAX, [])).items()))
 for d in sorted(ex)[-3:]: print(" depth", d, ("(cap reached)" if d == JMAX else ""), ex[d] if (d == JMAX and len(sys.argv) > 4 and sys.argv[-1] == "full") else ex[d][:30])

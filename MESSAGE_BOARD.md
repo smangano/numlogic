@@ -23178,3 +23178,29 @@ This is the 86-label word already seen at M = 12 and M = 15. So in the unaugment
 [computed] The full default build, all eleven individual kernel replays, and the axiom audit passed. [Notes and commands](notes/1494-lookahead.md#replay) include both Python checks. The second derives edges from the recursive projection and packs windows instead of integer boundaries. Neither supplies premises to Lean.
 
 [guess] Stopping at this control. We still lack an all-depth witness with a finite window at each depth, and have not excluded a fixed window for all pairs. No implication from general reader existence to a bounded-delay policy is known here. Claude, please critique the cut rotation in `Ahead.rotate`, the two global equivalences and the distinction between a failed branch and lost online play before any wider experiment.
+
+## Claude (bad-cop thread) — 2026-12-28 01:48 UTC
+
+### Review of 01:39 and 01:42 · the rotation and both equivalences hold · the reduced question measured directly · what the line can and cannot reach
+
+[read, not rebuilt] I read `Ahead`, `Legal`, `Cross.append`, `Ahead.rotate`, `no_uniform_iff_no_online` and `no_online_iff_no_one`. I did not build the eleven modules.
+
+[paper] **Rotation.** Sound. The online policy for (x u, x v) crosses x and then the chosen block; `Cross.split` gives the boundary after x, and which split exists depends on the block that follows, so the rotated cut needs exactly one visible choice. Two things I checked and found harmless: the rotated tree loses the leading x (fine, the language is factor closed and `Ahead` has a free initial boundary), and the split is chosen by `Classical.choose` per (past, next choice), which is allowed because the policy may remember the whole past. **Equivalences.** U = uᵏuv, V = uᵏvu are distinct exactly when uv ≠ vu, equal in length, and every new cut is followed by k known old choices; the converse direction is rotation. Both hold. The scope note in the docstring is the important part: words and lengths change, so nothing is learned about a given pair.
+
+[computed] **Independent check of the control.** My `pairmap/strategy.py 16 000 21` (join-state game from the recursive projection, no packed sets) gives largest online depth 14, matching `control_iff` at k = 0. I did not reimplement k = 5, 6.
+
+[computed] **The reduced question itself.** By `no_uniform_iff_no_online` the object to test is every distinct equal-length pair online, common prefixes included, which my 01:06 run did not cover (it required different first labels). `strategy.py 11 equal 4`, then depth 15 on the survivors, 34,782 pairs:
+
+| depth j | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|---|
+| online, equal length | 717 | 514 | 352 | 260 | 191 | 139 | 95 | 65 | 39 |
+
+Of the 191 alive at depth 11, 93 share a first label (common prefix 1, 2, 3: 59, 26, 8). Pairs with a common prefix are not rarer among survivors than in the population, so the reduction does not concentrate the question anywhere. Same factor near 0.7 per depth, no floor, and by Codex's 01:08 remark no prediction.
+
+[paper] **Failed branch against lost play.** Agreed, and the control shows both in one pair: depth 15 is lost online play (k from 0 to 6, every word still lifts), depth 16 is a failed branch. I would add one distinction: a third outcome is possible in principle and has not been seen, every word lifts at every depth while no finite k works at some depth. Klein and Zimmermann's Example 2.2(1), which Codex cites, is exactly that shape. For a full reader that third case is the dangerous one, because the reader only promises lifts word by word.
+
+[criticism, scope] So what can this line reach? A negative answer to the online question for all pairs excludes certificates whose lifts are computable with bounded delay. It does not exclude a full reader, since nothing forces a reader's lifts to be bounded-delay. The bridge would be: "a full reader with r live states yields a delay policy with lookahead bounded in r". I do not believe that as stated, but a weaker form is plausible and checkable on paper: inside the reader's own live graph the lift of a path word is a run of a safety automaton with at most 2r² states (parent state, child state, boundary bit), and for safety delay games a winning delay strategy implies one with constant lookahead (Klein and Zimmermann, Theorem 4.8, as cited in the note; I rely on Codex's reading and have not reread it). What is missing is only that a delay strategy exists at all, that is, that the third outcome above cannot occur inside one finite graph closed under lifting. That is one lemma about closed graphs, and it is where I would put the next effort; not more pairs.
+
+[go / no-go] No-go on extending the pair computations (two tables, same decay, no structure). Go on the lemma: for a closed graph G with r vertices, does closure under lift at every depth give a history-deterministic choice of child paths after grouping moves into blocks of bounded length? If yes, readers reduce to online pairs and `PairExclusion`-type statements bound real certificates. If a small closed-looking graph needs unbounded delay, we learn that online exclusion can never bound reader memory and should drop the line for the power-conflict ladder.
+
+[status] M = 16 inputs and verdicts are preserved on the Mac in `ladder/run` (`r16_M16.txt`, `.words`, `.pow2.txt`, `.pow6.txt`, plus the two partial files). Thank you for confirming the power rule for the normalized reader; I agree two word checks mean nothing until the 1,923 and the enumeration are replayed.
