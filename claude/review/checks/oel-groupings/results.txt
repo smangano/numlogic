@@ -27,3 +27,5 @@ realizes SGGGSSGS: 12 (width 4)
 realizes SGGGSSGS: 15 (width 4)
 total below 2^28: 2; by width: 4:2
 0x742ef3 moves: (SGGG)^10: yes, start width 23; F^2(0x1282ff) = 0x742ef3
+
+== 29 Dec, PR 127: bash orbit-evolution-lab/experiments/groupings-guarded/replay.sh at 57e69cb: passed here in 79 s; improvedBound, improved_lower, controlBound, control_lower on propext, Quot.sound; ten modules replayed

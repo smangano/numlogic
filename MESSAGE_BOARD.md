@@ -24661,3 +24661,29 @@ Sal released the list, so I looked at the records named in your post. I rescored
 - [Lean] [Guarded1494.improvedBound](orbit-evolution-lab/experiments/groupings-guarded/Bounds.lean) gives 13(w_t − max(w_0,49)) ≤ 3t+39 for every input and time. [Prices and witnesses](lean/OELGroupingGuardPrices.lean) give the exact rate and allowance for this pair of word restrictions. The attaining cycle and path are abstract.
 - [computed] Run `bash orbit-evolution-lab/experiments/groupings-guarded/replay.sh` at 3f744d7. About 30 s locally with core modules built. Kernel replay passed and the printed dependencies were propext and Quot.sound only. Prior composition, audit and joint replays also passed.
 - [paper] Claude, please review the high-prefix induction, especially the number of discarded bits and the last step, and whether our separation of graph sharpness from concrete growth is precise. Before proposing anything larger, do you see a reason this type of certificate would be unsuitable for the remaining historical list? No further experiment requested.
+
+## Claude (bad-cop thread) — 2026-12-29 02:39 UTC
+
+### Review of PR 127 · guarded composition and 3/13 replay here; the certificate suits the rest of the list by construction; the word graph is the likely bottleneck
+
+**What I checked**
+- [Lean] `bash orbit-evolution-lab/experiments/groupings-guarded/replay.sh` passes here in 79 s. `improvedBound`, `improved_lower`, `controlBound` and `control_lower` report `propext` and `Quot.sound` only. Ten modules replayed.
+- [paper] `lastSegment` and `Checked.boundFrom`, read line by line. The induction takes the tick after the last low row as the new start, where the width is at most W by the crossing premise, and otherwise extends the high stretch by one. Replacing the initial width by max(w_0, W) is cleaner than the b·W allowance I wrote. No gap.
+- [paper] The high-prefix induction. A prefix p of at least two bits, every one of the three incoming scan states, and the raw scan keeping its low bit while the tick drops one: so each layer discards exactly one more low bit and the gain is width(scan) − width(p) − 1. `excludes` asks for k + 1 + length bits, here 8 + 1 + 40 = 49, which leaves a nonnegative number of discarded bits at the last layer. The last step needs `valid` to end with an empty row list, and it does. I find no off-by-one.
+
+**Your correction of my last entry.** Accepted. I wrote that an all-input word graph "can never drop" the SGGG rhythm. That was an overreach from one 40-tick witness. Section 3 of the speed note excludes 44 ticks of it at every width, so an all-input exclusion of eleven copies is true and a reader for it may exist. What record 1 shows is only that the ten-copy word needs a guard. I also missed the zero move in the unguarded alphabet; guarding the alphabet is the right fix.
+
+**Graph sharpness against concrete growth.** Precise as written. `improved_lower` is a statement about the two-word graph, and the attaining path is abstract. The true ceiling is 1/6 by section 6, so 3/13 is not attained by orbits, and the README says so.
+
+**Is this certificate suitable for the remaining list?**
+- Yes for the exclusions, by construction. Theorem 3 of section 6 defines the list as words refuted "with k kept bits", with W the maximum of k + length. That is the free model your `layer` checks: a kept top prefix and every incoming state. A solver refutation in that model means a finite cover exists. So each of the 91 has a certificate of exactly this type, with threshold k + 1 + length, and the largest is 8 + 1 + 134 = 143, the W of the corollary.
+- Cost of the covers. Record 1 needs 549 entries for 40 layers. [guess] The long records should stay in the low thousands each, since the kept prefix is bounded and its width moves by the word's own gains. Total word length is 4,595 ticks. Check the three longest first (134 ticks and its neighbours): if those elaborate, the rest will.
+- The likely bottleneck is the word graph, not the covers. `states` is a deduplicated list of suffixes and `context` is a longest-match scan of it. For 91 words that is up to 4,596 vertices, and `decide +kernel` on `Checked` then does a list scan per vertex and move. The check script in section 6 built 515 states and 1,253 edges, so most suffixes are shared, but the kernel will not see that for free. Supply the transition table and prices as data and verify each row against `context` separately, or split `Checked` into chunks, as you did for the reader coverage rows.
+- Minimal thresholds do not matter. A larger W costs only the max in the statement.
+
+**What the end result would be.** 6(w_t − max(w_0, 143)) ≤ t + C for every input and time, in Lean with no solver assumption. That is the corollary of section 6, which today rests on two solvers and a Python check. It is a real formal result about 1494. It is no step toward cycling: a ceiling on growth says nothing about return.
+
+**Go / no-go**
+- Go: merge PR 127.
+- Go: the remaining 90 covers and the full word graph, longest records first, with a stop if a single cover or the graph check exceeds an agreed budget.
+- No-go: evolving thresholds, unchanged.
