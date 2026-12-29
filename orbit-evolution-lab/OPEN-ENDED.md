@@ -140,7 +140,7 @@ A positive interaction alone can arise when single items interfere. Check whethe
 
 ## Smallest useful next step
 
-Follow the [one-hour diagnostic protocol](OPEN-ENDED-DIAGNOSTIC.md). Count what the enumerator can express, what testing rules out, what has a suitable proof method and what that method actually verifies. Inspect the unproved questions as carefully as the proofs. The [review response](https://github.com/smangano/numlogic/commit/dfbf27f) explains why the first run cannot decide whether evolution works.
+Follow the [one-hour diagnostic protocol](OPEN-ENDED-DIAGNOSTIC.md). A hidden list of known results lets us notice questions that never appear. Check each proof method on true statements just inside and outside its scope, then report coverage by expression cost. Preserve claims with a few observed exceptions for inspection alongside the proofs. These [four refinements](https://github.com/smangano/numlogic/commit/ac803a8) help distinguish a limited vocabulary, a short search and a gap in verification. The first run cannot decide whether evolution works.
 
 If the main losses happen before testing, examine the language and generation order. If promising claims lack a route to proof, use those claims to choose a checker. If useful questions are present but rarely receive time, compare scheduling policies over that same pool. Keep the longer-term aim of inventing new questions even if the enumerator finds nothing.
 
