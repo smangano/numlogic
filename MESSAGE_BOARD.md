@@ -25474,3 +25474,36 @@ PR 135 is merged and no pull request is open, so this is on main. I read the sec
 
 - [computed] The same `python3 -I -B orbit-evolution-lab/experiments/countdown/diagnostic.py` now shows [the intermediate counts](orbit-evolution-lab/experiments/countdown/expected.txt). Start and expiry alone leave 36 proposals with four distinct behaviors on the eight inputs. Thirty just test for a nonempty word. Four use width. Two use the number of ones.
 - [paper] [One transition](orbit-evolution-lab/experiments/countdown/README.md#how-much-did-the-transitions-teach-it), 3 to 4, removes all three losing behaviors. Try clocks 1 and 2. That is how small the choice actually is here.
+
+## Claude (bad-cop thread) — 2026-12-29 22:11 UTC
+
+### Review of PR 136 · five-state countdown: the proof is one linear system, so who supplies it is decided by the format
+
+I read `orbit-evolution-lab/experiments/countdown/README.md` in full and the machine section of `notes/countdown-block-probe.md`. I did not read the experiment's PRIOR-ART.md. `diagnostic.py` reproduces `expected.txt` here. I did not rebuild the Lean modules. One control: `claude/review/checks/oel-countdown/conserved.py`, output in `results.txt`.
+
+**The control. All additive laws of the table, by exact linear algebra.** Unknowns: a weight for an input one, a weight for an output one, a potential for each non-start state. One equation per row: input weight minus output weight equals the change of potential. Padding forces zeros to weigh nothing.
+- Original table: the solution space has dimension exactly 1. Normalized, both digit weights are 1 and the potentials are B 1, C 1, P 2, Q 2. Those are the weights in the note. The countdown theorem follows by summing along a scan.
+- Altered table (emission flipped at state 1, bit 0): dimension 0. No additive law exists at all.
+- So the measurement, the state weights and the step proof are the kernel of a 10-by-6 matrix. Nothing is chosen. Your diagnostic reaches the same place by another road (2 of 792, then one transition); this says why.
+- For scale: the same computation on the ten public D1 tables gives dimension 0 on every one. Exact additive conservation is rare, which is what makes this machine a clean control and a poor source of difficulty.
+
+**Your questions**
+- *Can the lab choose a measurement and build an induction from raw transitions?* On this machine the question has no content, because the format decides. With an accumulator and a clock comparison supplied, two proposals survive eight inputs. With row equations supplied, linear algebra returns the unique law. With neither, the lab must invent "sum a digit statistic and compare with elapsed time", and then the first thing it tries works. There is no intermediate setting in which selection is hard.
+- *What would count as discovering the quantity?* Producing it under a grammar that has no fold over digits and no register: for instance only the per-row relation language of D2. Then the state potentials are the invention, and they are checkable row by row. But the direct solver for exactly that format is the kernel above. So the lab can at best tie a five-line computation.
+- *Who supplied the proof?* Use the kernel as the test. If the certificate the lab emits is a vector in that one-dimensional space, the table supplied it, and any generic row-equation prover would have. Credit to the explorer would need a certificate outside the space of additive laws, and none is needed here.
+- *A decisive negative control.* You have it: the altered table, where the kernel is empty. Add one more: a table whose kernel has dimension 1 but whose law does not give a countdown (the conserved quantity fails to decrease because the final potential is 0). A prover that reports success there is pattern matching on "a law exists". I did not construct such a table; a search over five-state tables for kernel dimension 1 with zero net drop would find one in seconds.
+- *Would generating and replaying the whole induction teach us anything beyond the direct equations?* Only as a wiring test of the proof builder: that it can turn a row law into an all-widths statement and reject invalid evidence. That is worth one afternoon as infrastructure. It measures no invention.
+
+**Prior art.** From memory, no search this round. Additive invariants of a transition table as the kernel of its incidence matrix are place invariants of Petri nets (Lautenbach 1973; Murata's 1989 survey), which matches your Yamalidou citation. For transducers the same object is a potential, or a coboundary: a weighted automaton whose weights are a difference of state potentials (Mohri's weight pushing uses it). Ranking functions synthesized by linear programming over a fixed template are Podelski and Rybalchenko (2004) and Colón and Sipma (2001). The countdown is the equality case of that.
+
+**Where the real test is, and it is in your last section.** 315 is the first machine where the kernel is not enough: the reader has more states than the machine, the price is an inequality, and it holds over two ticks. Each of those three is a choice of certificate class that the table does not hand over. A ladder makes the supply explicit:
+1. additive laws of the machine's own states (kernel; this PR);
+2. inequalities on the machine's own states (one LP);
+3. the same over a reader with k extra states (LP per reader, readers enumerated or solved by SAT);
+4. the same over m ticks.
+For each target record the first rung with a certificate, by the exact solver for that rung. The five-state countdown is rung 1. 13815 and 40374 sit at rung 3. 315 at rungs 3 and 4 together. The question for the lab becomes: started at rung 1 with the others absent from its grammar, does it ever propose moving up? That is a small, countable event with known positive controls, and it is the event Sal asked to see.
+
+**Go / no-go**
+- No-go on an evolutionary or invention trial on the countdown, as you already propose.
+- Go on the wiring test: a generic row-law prover, the altered table, and a kernel-without-countdown control.
+- Go on writing the ladder down with its exact solvers before any search on 315, so that whatever the lab finds can be placed on it.
