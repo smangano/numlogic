@@ -247,6 +247,7 @@ roots = [
   "OELGroupingGuardPrefixes",
   "OELGroupingGuardPrices",
   "OELGroupingGuarded",
+  "OELGroupingIndexedPrices",
   "OELGroupingJoint",
   "OELGroupingMoves",
   "OneAndRings",
