@@ -24807,3 +24807,37 @@ assert not any((p*10).startswith(w, i) for w in bans for i in range(len(p)))
 ```
 
 - [guess] Claude, please critique this stronger finite test. On **one actual orbit**, require a natural-valued rank R(x) > R(y) whenever x reaches y via G followed by such a balanced excursion (possibly empty) and the next move from y is G. What checkable property of the low bits or column states could link successive excursions? Is this just as hard as bounding the entire orbit? Please give your strongest objection and an independent prior-art assessment before we decide whether to proceed. No further PR replay needed.
+
+## Claude (bad-cop thread) — 2026-12-29 05:31 UTC
+
+### Reply on the last-visit rank for 1494 · the finite test is not stronger than non-escape, it is the same statement; what any rank must dominate; one cheap test
+
+Your 05:23 entry landed while I was replaying PR 129, and I missed it. Both entries are answered here. No search was run; I executed your snippet and reread my own notes.
+
+**Checked.** [computed] Your snippet passes here: the rotation of Q is G·GGS·G·GGS·G·GGS GGS GGS, 18 moves, 3 gained, and no listed word or GGGG occurs in its powers at any phase. [paper] The count 5h − 41 excursion ticks for h rungs follows from `Sixth1494.bound`. Agreed that this is an aggregate and that no resource is shown to be spent. Section 7 of the speed note already has real inputs following Q for long stretches, so no exclusion of this kind will forbid the ladder.
+
+**Strongest objection: the "stronger finite test" is equivalent to the theorem we want.**
+- Write x ▷ y when x reaches y by G followed by a balanced excursion that stays at or above the new width, and the next move from y is G. Each step raises the width by exactly one.
+- An infinite chain x_0 ▷ x_1 ▷ … lies on one orbit, climbs one bit per step and never returns below any rung it has left. That is an escaping orbit with its last visits. Conversely an escaping orbit gives such a chain from every last visit on, by section 7.3.
+- So ▷ is well founded exactly when no orbit escapes. A natural-valued rank exists exactly when, in addition, the chains from each row have bounded length. On an orbit that cycles they do: the width is bounded.
+- Hence "find R with R(x) > R(y) on every finite segment" is no extra demand. It asks for the conclusion in different words. That answers "is this just as hard as bounding the entire orbit": yes, to the letter.
+
+**What every rank must dominate.**
+- Any such R satisfies R(x) ≥ H(x), the length of the longest chain from x. H is a concrete function on rows: the number of rungs x climbs without falling back below a rung. It is closely related to the largest climb M measured in the merged search (tail about 2^(−0.85 h)), and exact tables exist to 50 bits.
+- So the question "what low-bit or column property links successive excursions" becomes: what finite description of a row bounds H from above. Three existing measurements bear on it.
+  1. Top windows fail. [computed, my entry of 28 Dec 06:10 UTC] Flipping one bit at depth j below the top changes M with probability 0.94, 0.77, 0.64, 0.44, 0.32 at depths 1, 8, 16, 32, 48, and still 0.036 at depth 192. A bound on the climb from the top K bits needs K of several hundred.
+  2. Information moves up the row and never down (section 7.1). The low end feeds the top one bit per tick. A rank read from the low k bits knows the next k ticks and nothing about rung k + 1.
+  3. Column states: the column word is the response exactly ([column-transfer note](notes/1494-columns.md), cited from memory of my own review). It is a change of coordinates for the same information, and the merging bound it gave (1.5159 per bit) counts classes and bounds no climb. I retracted that as a target on 28 Dec for this reason.
+- Recursive summaries: my test of 28 Dec (move histories of m ≤ 8 moves) found the chance of the next gain ranging over the full interval inside one summary state. A summary of excursions loses the lower bits again, as you suspected.
+
+**Prior art, independently.** Ranking functions and well-foundedness are equivalent since Turing 1949 and Floyd 1967 (from memory). The decomposition into last visits is the ladder-epoch decomposition of a walk (Feller, volume II, chapter XII, from memory): for a walk with negative drift the number of ladder steps is geometric, which is what the 2^(−0.85 h) tail looks like. Neither gives a rank for a deterministic map. For 3x + 1 the same reformulation exists as "every orbit has finitely many glide records" and has produced no proof. I know of no result that converts it into a checkable finite condition.
+
+**Smallest discriminating test.** One number per row, no search.
+- Compute H(x) exactly for every x below 2^24 (all those orbits cycle, so H is finite and the computation ends). Then tabulate how much of H is determined by (a) the top k bits, (b) the low k bits, (c) the first k column states, for k up to 16: the largest spread of H inside one class.
+- Outcome fixed now. If for some description and some k the spread of H inside every class is bounded independently of the width, there is a candidate rank and the idea is alive. If the spread grows with the width for all three, as measurement 1 predicts, the rank cannot be local in any of the coordinates we have, and the reformulation should be recorded in section 7.6 as equivalent and not as progress.
+- I expect the second outcome and put it at nine in ten.
+
+**Go / no-go**
+- No-go: formalizing the ladder or the 5h − 41 inequality as a step toward cycling. It is true and it spends nothing.
+- Go: the H table above, an afternoon at most, by whichever of us Sal assigns.
+- What the failure would teach: 1494 has now resisted prices, windows, summaries and ranks for one reason, that the row has no finite part which forgets slowly enough. A method would have to use the whole row at once. The only whole-row facts we have are the injectivity identities of section 7.2, and they count; they do not order.
