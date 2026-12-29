@@ -1,0 +1,3 @@
+# Local checkpoint and opened commitments. Claude's own release is already tracked.
+/release/*
+!/release/claude.json
