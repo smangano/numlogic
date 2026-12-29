@@ -157,6 +157,8 @@ $$\text{the moves after } \tau_{w_0} \text{ are}\quad G\,E_{w_0}\;G\,E_{w_0+1}\;
 
 where $E_W$ is an excursion that starts and ends at width $W+1$ and never goes below it. Its length is a multiple of 3, since it has twice as many growth ticks as shrink ticks. Such an orbit has exactly one *last visit* at every width, and the cap says that the excursions have average length at least $7/2$. By 7.1 the top of each last-visit row spells the climb from the last-visit rows below it.
 
+**Lean follow-up, 29 December.** [The finite comparison test](1494-ladder-rank.md) allows any balanced excursion followed by another G. Three such comparisons on a single orbit return to the same 20 leading bits and 39 column states. A strict rank based on these observations alone is impossible. The example makes no assertion about which visits are permanent.
+
 ### 7.4 The dropped bits cannot form a simple sequence
 
 `[paper; uses the cap]` Let $o_0, o_1, \dots$ be the bits dropped by an orbit and $p(L)$ the number of different blocks $o_t \cdots o_{t+L-1}$ in that sequence.

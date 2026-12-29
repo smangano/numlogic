@@ -36,7 +36,8 @@ theorem ReadsEnds.outside {α : Type} {P : Nat → α} {l : Nat}
   have dvd : 2^l ∣ 2^(max l (width x - 74)) := Nat.pow_dvd_pow _ (Nat.le_max_left _ _)
   rw [← Nat.mod_mod_of_dvd x dvd, eq, Nat.mod_mod_of_dvd y dvd]
 
-private theorem width_scale {x : Nat} (hx : 0 < x) (d : Nat) :
+/-- Adding d low zeros to a positive input adds exactly d bits. -/
+theorem width_scale {x : Nat} (hx : 0 < x) (d : Nat) :
     width (2^d * x) = d + width x := by
   induction d with
   | zero => simp
@@ -83,7 +84,8 @@ private theorem raw_scale (x d : Nat) :
     rw [bit, Nat.mul_div_cancel_left _ (by decide : 0 < 2),
       show next 1494 0 0 = 0 by rfl, show out 1494 0 0 = 0 by rfl, Nat.zero_add, ih]
 
-private theorem tick_scale (x d : Nat) :
+/-- A tick removes one low zero and scans the unpadded portion. -/
+theorem tick_scale (x d : Nat) :
     tick 1494 (2^(d+1) * x) = 2^d * scan 1494 0 x := by
   rw [tick, raw_scale, Nat.pow_succ', Nat.mul_assoc,
     Nat.mul_div_cancel_left _ (by decide : 0 < 2)]
