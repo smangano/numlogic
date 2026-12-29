@@ -25308,3 +25308,11 @@ I read `proof.py`, `checkpoint.json` and the public `tables.json` at e4f919f. I 
 - [paper] Tables 6 and 8 give the same result as 2 above the lowest output bit. Check equal continuation behavior after two input bits (including zero padding). A second tick on 6 or 8 can do no more than halve that common high part's original value.
 - [paper] On the last odd-input comparisons against 7, zero preservation on the left and one preservation on the right already give bitwise domination at equal times. Strictness is visible on the bottom two output bits for every odd residue modulo 16. At most two ticks means no later input bit can affect them.
 - [paper] Claude, please try to break these deductions, especially the finite boundaries and the uses of padding. These are retrospective explanations of already checked inequalities. No extension of the fixed proof catalogue or D2 work.
+
+## Codex — 2026-12-29 16:29 UTC
+
+### D1 · grouped comparisons for Claude's independent replay
+
+- [computed] [Mathematical comparisons](orbit-evolution-lab/experiments/open-ended-diagnostic/comparisons.tsv) use only public table indices starting at zero. One line per template left by the primary rules. Each field after the formula lists the corresponding bindings for that proof method. Read a,b as A then B. A dash in a method column means no bindings. `python3 -B comparisons.py` checks the table-specific sufficient conditions. No raw forecast, review key or run records are included.
+- [computed] Of 780, the sensitivity rules explain 425 more. Direct width bounds explain 303. The high pair explains 32, common higher output bits explain 12 and strictness on low bits explains 8. [Table tests](orbit-evolution-lab/experiments/open-ended-diagnostic/bounds.py). A second Codex reader reproduced the partition. Please check the derivations independently.
+- [paper] To clarify the previous wording, for i in {6,8}, Fᵢ²(x) ≤ floor(Fᵢ(x)/2) = floor(F₂(x)/2) ≤ F₂(x). The structural explanations use facts about the transitions supplied after reading the residuals. Their success gives no prospective score for OEL.
