@@ -163,25 +163,39 @@ private theorem run_succ (c x t : Nat) : run c x (t+1) = run c (tick c x) t := b
   | zero => rfl
   | succ t ih => exact congrArg (tick c) ih
 
-theorem walk (ha : Alphabet c A) (hf : Avoids c F) (a b : Int) (x t : Nat) :
+/-- Only the sources of the edges traversed need to satisfy the premises.
+The final vertex may leave the permitted region. -/
+theorem walkOn {P : Nat → Prop} (ha : ∀ x, P x → gain c x ∈ A)
+    (hf : ∀ w ∈ F, ∀ x t, P x → trace c x t ≠ w) (a b : Int) (x t : Nat)
+    (region : ∀ k, k < t → P (run c x k)) :
     Walk (Edge A F a b) (context F (trace c x t)) (context F [])
       (b * ((width (run c x t) : Int) - width x) - a * t) := by
   induction t generalizing x with
   | zero => simpa [trace, run] using Walk.nil (E := Edge A F a b) (context F [])
   | succ t ih =>
+    have here : P x := region 0 (by omega)
     let i := gain c x
     let w := trace c (tick c x) t
     have ok : Allowed F i w := by
       intro u hu hp
-      exact hf u hu x u.length (prefix_trace (x := x) (t := t+1) hp).symm
+      exact hf u hu x u.length here (prefix_trace (x := x) (t := t+1) hp).symm
     have e : Edge A F a b (context F (i :: w)) (b * i - a) (context F w) :=
-      ⟨i, ha x, (allowed_iff F i w).mpr ok, (context_step F i w).symm, rfl⟩
+      ⟨i, ha x here, (allowed_iff F i w).mpr ok, (context_step F i w).symm, rfl⟩
     have eq : b * ((width (run c x (t+1)) : Int) - width x) - a * (↑(t+1) : Int) =
         (b * i - a) + (b * ((width (run c (tick c x) t) : Int) - width (tick c x)) - a * t) := by
       simp only [run_succ, i, gain, Int.mul_sub, Int.natCast_succ, Int.mul_add, Int.mul_one]
       omega
     rw [eq]
-    exact .cons e (ih _)
+    refine .cons e (ih _ ?_)
+    intro k hk
+    rw [← run_succ]
+    exact region _ (by omega)
+
+theorem walk (ha : Alphabet c A) (hf : Avoids c F) (a b : Int) (x t : Nat) :
+    Walk (Edge A F a b) (context F (trace c x t)) (context F [])
+      (b * ((width (run c x t) : Int) - width x) - a * t) :=
+  walkOn (P := fun _ => True) (fun y _ => ha y) (fun w hw y j _ => hf w hw y j)
+    a b x t (fun _ _ => trivial)
 
 /-- A finite check, one inequality per legal context and move. Only the
 difference from the empty context matters, so prices may be signed. -/

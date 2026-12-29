@@ -68,6 +68,8 @@ jobs:
         run: bash orbit-evolution-lab/experiments/groupings-joint/replay.sh
       - name: Verify the released 1494 audit and kernel-check its width example
         run: bash orbit-evolution-lab/experiments/groupings-audit/replay.sh
+      - name: Replay guarded composition, the sharp five-bit threshold and the 3/13 bound
+        run: bash orbit-evolution-lab/experiments/groupings-guarded/replay.sh
       - name: Check the directed slope witnesses, controls and beam decisions
         working-directory: orbit-evolution-lab/experiments/groupings-slope
         run: |
