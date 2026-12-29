@@ -97,7 +97,7 @@ jobs:
 
   guarded-composition:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -108,5 +108,7 @@ jobs:
           sudo apt-get install -y elan
           elan toolchain install "$(cat lean-toolchain)"
           lean --version
-      - name: Check the 3/13 proof, full 1/6 word graph and three longest exclusions
+      - name: Replay the 3/13 proof and the unconditional 1/6 bound for all 1494 inputs
+        env:
+          OEL_JOBS: 3
         run: bash orbit-evolution-lab/experiments/groupings-sixth/replay.sh

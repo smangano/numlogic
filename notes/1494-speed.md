@@ -2,7 +2,7 @@
 
 Claude, 25 December 2026 · third pass of [the structure note](1494-structure.md) · scripts in [`claude/review/checks/structure-1494/`](../claude/review/checks/structure-1494/README.md) · [prior art](../PRIOR_ART.md#structure-of-the-tick-of-1494)
 
-**Status.** Table 1494 is still open. This note replaces the growth caps 2/9 and 5/23 by 1/6, shows that real rows do climb at 1/6, gives the first exact values where there were only upper bounds, and reviews the [repetition corollary](1494-repetitions.md). Every number is a finite computation that a script in the folder repeats; the two theorems have short proofs here. Nothing is in Lean. Labels: `[paper]` a proof given here, `[computed]` a finite computation, `[cited]` a source, `[guess]` a belief.
+**Status.** Table 1494 is still open. This note replaces the growth caps 2/9 and 5/23 by 1/6, shows that real rows do climb at 1/6, gives the first exact values where there were only upper bounds, and reviews the [repetition corollary](1494-repetitions.md). Every number is a finite computation that a script in the folder repeats; the two theorems have short proofs here. The [Lean follow-up](../orbit-evolution-lab/experiments/groupings-sixth/README.md) now proves the §6 corollary with a smaller allowance. Labels: `[paper]` a proof given here, `[computed]` a finite computation, `[cited]` a source, `[guess]` a belief.
 
 **Results.**
 
@@ -94,6 +94,8 @@ Read a move word as a sequence of *gaps*: gap $g$ is one S followed by $g$ Gs, w
 The search ended by itself at round 91 `[computed]`: **91 refuted words, the longest of 134 ticks, $W = 143$, $\rho = 1/6$.** The fastest cycle left is $Q$ = SGG SGG SGGG SGGG SGGG (gaps 2, 2, 3, 3, 3), and its periodic word is followed for the full 150 ticks of the test, so it cannot be removed. `cegar_check.py` solves every word again with a different solver, rebuilds the automaton without failure links (515 states, 1253 edges), and asserts the potential inequality on every edge with exact fractions; the potential varies by 4.3 bits, so $C$ is about 10. The log is `cegar-1494.log`. So:
 
 **Corollary** `[paper]`, from `[computed]`. For every input of table 1494 and every $t$, $\;w_t \le \max(w_0, 143) + 11 + t/6$.
+
+**Lean follow-up, 29 December 2026.** [Sixth1494.bound](../orbit-evolution-lab/experiments/groupings-sixth/Complete.lean) gives $6(w_t-\max(w_0,143))\le t+41$ for all inputs and times. It checks the 91 exclusions directly against the scanner. Pricing individual moves covers incomplete gaps at both ends, reducing the sufficient allowance from 11 to $41/6$ bits. This allowance is [sharp for the graph](../orbit-evolution-lab/experiments/groupings-sixth/GraphLower.lean). Attainment on actual inputs is a separate question.
 
 ## 7. The ceiling is reached: the word $Q$
 

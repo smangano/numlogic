@@ -37,3 +37,7 @@ rate 16/97: positive cycle True; least allowance (scaled by 97) None
 rate 1/7: positive cycle True; least allowance (scaled by 7) None
 rate 3/13: positive cycle False; least allowance (scaled by 13) 39
 bash orbit-evolution-lab/experiments/groupings-sixth/replay.sh at 97887f9: passed here in 6 min 36 s; verified, bound_if on propext, Quot.sound
+
+== 29 Dec, PR 129: OEL_JOBS=4 bash orbit-evolution-lab/experiments/groupings-sixth/replay.sh at 0673a2a: exit 0 here in about 28 min (4 cores); 82 of 82 covers compressed, 0 fallbacks; Sixth1494.verifiedRemaining, verifiedAll, bound on propext, Quot.sound
+word list: 91 Lean records equal fixture.json in order, and equal the 91 words of claude/review/checks/structure-1494/cegar-1494.log; max length + 9 = 143
+numeric: largest 6(w_t - max(w_0,143)) - t over 300 random inputs of 150-300 bits, 400 ticks: 21 (theorem: at most 41)
