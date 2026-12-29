@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**[D2 proposal · Inventing mathematical concepts](D2-CONCEPT-INVENTION.md)** · [Four rediscovery benchmarks](D2-BENCHMARKS.md) · [Prior art and controls](D2-PRIOR-ART.md). Can the lab choose definitions and prove laws before seeing any downstream comparisons? The proof builder must then work from the frozen library without access to the machines. Independent review is pending.
+
 **[D1 results and explanations](experiments/open-ended-diagnostic/README.md)** · [One-hour protocol](OPEN-ENDED-DIAGNOSTIC.md) · [Let the lab choose the questions](OPEN-ENDED.md) · [Prior art](OPEN-ENDED-PRIOR-ART.md). The generator exhausted its grammar. Only 2,962 of 206,966 surviving questions fit the proof method. Of 2,028 verified statements that distinguished tables, 355 survived the two fixed sets of implications. Retrospective arguments from the transitions explain all 355.
 
 [Roadmap and milestones](ROADMAP.md) · [Rediscovery experiment](REDISCOVERY.md) · [Open the Wolfram notebook](wolfram/OrbitEvolutionLab.nb) · [Notebook guide](wolfram/README.md) · [Priced reader comparison](experiments/priced-readers/) · [Inspect searches in Wolfram](experiments/priced-readers/PricedReaders.nb)
