@@ -1,0 +1,28 @@
+Seed scan for a regular escaping orbit, Mac Studio, 28-29 December 2026.
+Computed on the Mac Studio (24 threads after the resume); not recomputed in
+the cloud. Commit of the tool: 6b85e13 for the first six blocks of 11286,
+8bae64f for everything else (same results on six test cases, see README).
+Finished 2026-12-29 03:10:16 UTC. flagged.txt: 0 lines. run.err: empty.
+
+Every seed below 2^32, 3,000 ticks, cuts lz <= 215, lz2 <= 240, gain <= ticks/40,
+exact period <= 700 of the last half:
+
+code   seeds measured   reported  lz range  lz2 range  gain per tick (1/32)
+11286  1,160,902,763    0         236-249   278-307    1-4
+23643  1,160,883,725    0         234-249   277-307    1-4
+28724  1,160,897,919    0         235-249   277-307    1-4
+
+Patterned seeds u v^k w (u <= 6 bits, v <= 12, w <= 6, k = 12, 13), 131,056,380 per machine:
+
+11286  131,056,380      0         236-249   279-307    1-4
+23643  131,056,380      0         236-249   278-306    1-4
+28724  131,056,380      0         236-249   279-307    1-4
+
+"Measured" = seeds that neither returned to themselves nor fell below
+themselves within 3,000 ticks (27% of all seeds below 2^32). The others are
+cycles or lie on the orbit of a smaller seed, which was scanned.
+Lowest scores seen: lz 234 (one seed, 23643, below 2^28), lz2 277 (two seeds).
+Control growers score 36 to 140, so nothing came within 90 of a regular orbit.
+Seeds with top bits 111 at 32 bits all fall below themselves at the first
+tick (checked here on 20,000 random seeds per machine with mach.py), which is
+why block [3758096384, 4026531840) measured none.
