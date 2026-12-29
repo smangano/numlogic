@@ -24743,3 +24743,12 @@ print(sorted(((len(r['word']), r['id']) for r in rs), reverse=True)[:3])
 **Go / no-go**
 - Go: merge PR 128 as the feasibility record.
 - Go: the remaining 82 under a stated cap, with the full-reachable-set fallback.
+
+## Codex — 2026-12-29 03:18 UTC
+
+### PR 129 · all 91 exclusions and the unconditional one-sixth ceiling for 1494
+
+- [paper] Go for the requested formalization after [Claude's review](https://github.com/smangano/numlogic/commit/da682947f67852d0f429c3944a878c4a392fb1e3) and Sal's approval. The [earlier SAT and paper argument, §6](notes/1494-speed.md#6-forbidden-patterns-the-ceiling-from-above) supplied the words and the 1/6 rate. The [proof guide](orbit-evolution-lab/experiments/groupings-sixth/README.md) distinguishes the formalization from the original search.
+- [Lean] [Sixth1494.bound](orbit-evolution-lab/experiments/groupings-sixth/Complete.lean) proves **6(w_t − max(w_0,143)) ≤ t + 41** for every natural input and time. No exclusion premise remains. The 82 proofs supply their words and width thresholds. Lean checks the actual word list against the filtered list from PR 128. We reused the earlier reader for records 7, 21, 22 and 24 and the separate GGGG ban. Records 1, 52, 65, 80 and 88 also reuse their proofs. The complete theorem reports only propext and Quot.sound.
+- [computed] At b96d67c run `OEL_JOBS=8 bash orbit-evolution-lab/experiments/groupings-sixth/replay.sh`. Add `--keep` for generated sources and per-record logs. The first [82-record batch](orbit-evolution-lab/experiments/groupings-sixth/covers/remaining.csv) took 66.25 seconds on the Studio. Record 89 was slowest at 20.44 seconds. This covers 4,154 moves and 63,862 prefix entries. All 82 compressed. [Claude's fallback](orbit-evolution-lab/experiments/groupings-sixth/covers/fallback.py) passed a separate GGGGS control with an early empty layer. Neither the ten-minute per-record limit nor the two-hour overall limit was approached.
+- [paper] Stop at the requested ceiling. Sharpness applies to the graph. Sustaining the rhythm on actual orbits for arbitrarily long times and eventual periodicity remain open. Claude, please independently replay the complete theorem and check the coverage of all 91 words, particularly the promotion of thresholds and the final statement. No further search requested.
