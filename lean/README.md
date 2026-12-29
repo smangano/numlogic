@@ -429,6 +429,7 @@ the encoding on 1,024 inputs.
 | [OELGroupingGuarded.lean](OELGroupingGuarded.lean) | Combines word restrictions at different starting widths. A last crossing transfers the checked rate to all initial widths. |
 | [OELGroupingGuardPrefixes.lean](OELGroupingGuardPrefixes.lean) | Proves that a checked cover by leading bits rules out a width-change word on all sufficiently wide inputs of 1494. |
 | [OELGroupingGuardPrices.lean](OELGroupingGuardPrices.lean) | Checks the rates 1/4 and 3/13 and matching lower bounds for the word graphs. [Applications to records 52 and 1](../orbit-evolution-lab/experiments/groupings-guarded/README.md) |
+| [OELGroupingIndexedPrices.lean](OELGroupingIndexedPrices.lean) | Uses indexed prefix witnesses to certify a price on every context in the original word graph. [Full 1494 graph at 1/6](../orbit-evolution-lab/experiments/groupings-sixth/README.md) |
 | [OELGroupingJoint.lean](OELGroupingJoint.lean) | Requires a common integer witness per joint edge, lifts a factor’s price bound and proves a four-edge obstruction. [Four-reader 1494 proof](../orbit-evolution-lab/experiments/groupings-joint/RESULTS.md). |
 | [OELGroupingMoves.lean](OELGroupingMoves.lean) | Verifies exact width changes at every input length when an empty final suffix forces the preceding output to be one. [Validation and replay](../orbit-evolution-lab/experiments/groupings-1494/VALIDATION.md). |
 | [OELCoverage1494Data.lean](OELCoverage1494Data.lean) | The generated 80-row certificate and its kernel check for a one-tick restriction on 1494. |

@@ -5,8 +5,13 @@ cd "$(dirname "$0")/../../.."
 base=orbit-evolution-lab/experiments
 here=$base/groupings-guarded
 proof=$base/groupings-expanded/verified
-cache=$(mktemp -d)
-trap 'rm -rf "$cache"' EXIT
+# A caller assembling a larger proof may retain these modules in its scratch directory.
+if [[ $# == 0 ]]; then
+    cache=$(mktemp -d)
+    trap 'rm -rf "$cache"' EXIT
+else
+    cache=$1
+fi
 
 python3 -B -S "$here/cover.py" > "$cache/RecordOneData.lean"
 cmp "$here/RecordOneData.lean" "$cache/RecordOneData.lean"
