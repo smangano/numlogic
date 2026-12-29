@@ -8,7 +8,7 @@ Give the lab a world of small integer machines and the means to do mathematics i
 
 **The proof checker may end up choosing the mathematics.** If a program proposes a striking relationship but the checker can only handle familiar rankings, selecting successful proofs will discard the relationship. Conversely, a better checker can do little if the generator produces only trivialities.
 
-The first proposed experiment therefore gives [one simple enumerator one CPU-hour](OPEN-ENDED-DIAGNOSTIC.md). Save the questions before filtering, then find out which survive testing and which can be checked. Defer the four-way comparison, evolving priorities and experiments on long-term reuse. The pilot has not run. The frozen experiments, M10 reserve and conditional M16 transfer study are unchanged.
+The [one-hour diagnostic](OPEN-ENDED-DIAGNOSTIC.md) recorded each question before filtering. [D1 exhausted its small grammar](experiments/open-ended-diagnostic/README.md). Its checker covered 1.43% of surviving questions. The pilot used one enumerator. The four-way comparison, evolving priorities and experiments on long-term reuse remain deferred. The frozen experiments, M10 reserve and conditional M16 transfer study are unchanged.
 
 ## A small example of the difference
 

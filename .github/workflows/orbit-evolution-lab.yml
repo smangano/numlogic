@@ -25,6 +25,15 @@ permissions:
   contents: read
 
 jobs:
+  scanner-diagnostic-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - name: Test the scanner diagnostic on controls only
+        working-directory: orbit-evolution-lab/experiments/open-ended-diagnostic
+        run: python3 -B -m unittest discover -v
+
   referee:
     runs-on: ubuntu-24.04
     # Both M12 proof replays run sequentially and can take over six minutes together.

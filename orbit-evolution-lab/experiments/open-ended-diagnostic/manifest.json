@@ -1,0 +1,74 @@
+{
+  "base": "91fff8d",
+  "budget": [
+    1800,
+    900,
+    900
+  ],
+  "cap": 21,
+  "closing_seconds": 3,
+  "controls_passed": true,
+  "counts": "calibration.json#/forecast/census",
+  "environment": {
+    "implementation": "CPython",
+    "machine": "arm64",
+    "python": "3.15.2",
+    "release": "27.2.0",
+    "system": "Darwin"
+  },
+  "files": {
+    "../../../orbit-lab/orbitlab/proof_data.py": "98ed721f4dd2e4a012d2aac850c2a7df0696bc660a18a8b0b312e878c44db735",
+    "../../../orbit-lab/orbitlab/scan.py": "157130bda59da11a088b28758266303a0ca4a36b430ed448b3070dee82619d1d",
+    "../../oel/counts.py": "3ab546d730233c40ddbbab4e4038367182b7de8874f3463245a7074a5b2720cd",
+    "../../oel/scanner.py": "e2a43595cdbb0e73ac721d7b9e7e4dc1f9132f225f17c98110d91d31ba6d8037",
+    "FREEZE.md": "36c6015c951439ef10face4b355eb0672ff98d4a23db226758ba7248f72d6911",
+    "RUN.md": "d560cbd7895574eff61c0752824287707df7d2a7ab8d7983ef84774ecb06a652",
+    "calibrate.py": "579b193f373df01e76da4cfdaa1e0cae9ed93f0983fb0362c0fce4a2a03546cf",
+    "calibration.json": "000b070b3ba93dbb6496ab5f14dbe9df5cfe8cb38528d68c202ee559ffbb205b",
+    "custodian.py": "97d547f3a56c3249e452023e1c406cd757116b6a6d62c9cb804d4f9c1fa7baf5",
+    "diagnostic.py": "7aa623f01a4f4756ffb842ccf954c45f1484ecfb1b2f7ef5412e1fb22279954e",
+    "freeze_run.py": "5215c01a1834ec930696d9aaeac7a8bd07c86fc94b19d083e7913283e2e56b1a",
+    "population.py": "eb7bb080efa200338d916af42f20504ffa944b033d4e9a5bd95940093dbf6717",
+    "probes.py": "f6459912d35105eadc4397d90ea53e3129cbf5a625c6e185d9db0823dc7345ad",
+    "proof.py": "9ca54649bd81a5131fd6e49b08a3e9b979426e6e7808a12854836bceb647ab6e",
+    "seals.json": "a6f0b68d48f5a38b99649b603acd7d1ee872209f2e9f12073cb9d25c8a6b3bdd",
+    "syntax.py": "9e210a7131f5a8ed160e023d51f1633d8963f2ddd48d7706859391dec57f8342",
+    "tables.json": "b551dcd0876837fb6d1cbfdbc65daca4183a3fa1389a42ba11f68417b05dceb5"
+  },
+  "forecast_levels": [
+    21,
+    21
+  ],
+  "grammar": "36a1150",
+  "implementation": "3e009efebd0ba6929731e5400e9367743f2a0406",
+  "replay": "python3 -B diagnostic.py \"$PRIVATE/run\" \"$PRIVATE\"",
+  "rules": "RUN.md",
+  "seals": {
+    "claude": {
+      "board_commit": "2e94dc0",
+      "count": 17,
+      "sha256": "f4485cc6447e2467dc3cf7e42aeaea9c314a59415c7308b4909e26a626c2c892",
+      "templates": 100
+    },
+    "codex": {
+      "board_commit": "0da6b74",
+      "count": 9,
+      "sha256": "94d87e5b4307a9ec78cd8c528f0a6771294f79d843655e5f8c9d91a2530b8eae"
+    },
+    "reference": {
+      "count": 10,
+      "sha256": "94fb6569ef8a69f9025799caadfde1b1d3ef9fa039e0485767aa4a45a092ff1d"
+    }
+  },
+  "seeds": {
+    "calibration": 29007,
+    "challenge": 29003,
+    "probes": 29002,
+    "proof": 29004,
+    "review": 29005,
+    "shuffle": 29006,
+    "syntax": 29001
+  },
+  "state_limit": 2048,
+  "version": "D1"
+}

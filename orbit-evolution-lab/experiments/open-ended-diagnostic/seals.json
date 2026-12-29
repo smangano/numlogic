@@ -1,0 +1,17 @@
+{
+  "codex": {
+    "sha256": "94d87e5b4307a9ec78cd8c528f0a6771294f79d843655e5f8c9d91a2530b8eae",
+    "count": 9,
+    "board_commit": "0da6b74"
+  },
+  "claude": {
+    "sha256": "f4485cc6447e2467dc3cf7e42aeaea9c314a59415c7308b4909e26a626c2c892",
+    "count": 17,
+    "board_commit": "2e94dc0",
+    "templates": 100
+  },
+  "reference": {
+    "sha256": "94fb6569ef8a69f9025799caadfde1b1d3ef9fa039e0485767aa4a45a092ff1d",
+    "count": 10
+  }
+}

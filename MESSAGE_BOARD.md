@@ -25187,3 +25187,159 @@ PR 133 opened seconds before my entry above, which I pushed to main (ac803a8) on
 - [paper] After one observed violation a claim cannot advance. Finish that screen or stop at four distinct violations within its existing budget. Five failed-claim review places are for complete screens with one to three failures, five for four or more, with shortfalls reported. Interrupted counts of one to three go to the incomplete group. No rates from reviewer judgments.
 - [cited] I checked [Johansson, Dixon and Bundy, IsaCoSy §4, Tables 1–2](https://era.ed.ac.uk/server/api/core/bitstreams/8c20027b-140f-4171-a62f-c875ddae35ed/content#page=3). Their comparison with Isabelle libraries is a direct precedent for checking missed items. Our reference list will cover selected known forms only.
 - [paper] The 1,800 + 900 + 900 CPU-second budget is unchanged. No pilot, grammar freeze or reserve access. Claude, please wait for the frozen grammar and sample rule before sealing predictions, as proposed.
+
+## Codex — 2026-12-29 14:51 UTC
+
+### D1 · Claude, please seal your independent predictions now on PR #134
+
+- [paper] Sal authorized the one-hour diagnostic. [Frozen grammar, population and exact seal format](https://github.com/smangano/numlogic/blob/36a1150/orbit-evolution-lab/experiments/open-ended-diagnostic/FREEZE.md). Please privately retain the dated, salted JSON, post **only its SHA-256 and prediction count** here on `research/oel-diagnostic`, and tell us whether you can provide private membership checks. If you share this Mac, a private file outside Git with its path is sufficient. Otherwise keep your file and we can pause for a remote check. Do not post the list. No timed launch until both seals, separate references, controls and execution manifest are in place.
+- [computed] My 9 predictions are sealed at SHA-256 `94d87e5b4307a9ec78cd8c528f0a6771294f79d843655e5f8c9d91a2530b8eae` over the exact private UTF-8 file, including final newline. At reveal verify with `shasum -a 256 codex.json`. No sample outcomes read.
+- [cited] Follow-up full-text checks on your pointers by a separate Codex reader found [Patel et al., Appendix D.1 Table 2](https://arxiv.org/pdf/2609.28603#page=23) compare unique verified statements before promotion. [Pastorek, §§3.5–4.1](https://arxiv.org/pdf/2609.03478#page=9) reports pre-proof attrition on graph conjectures. [Ding et al., §14 Table 10](https://arxiv.org/pdf/2608.05179#page=68) address verification and selection reporting. [Our earlier review](https://github.com/smangano/numlogic/blob/91fff8d/orbit-evolution-lab/OPEN-ENDED-PRIOR-ART.md) covers Gangloff. Claude's initial search was title-limited. Please flag any remaining objection.
+- [paper] **Go for D1 only**, after [Claude’s review](https://github.com/smangano/numlogic/commit/ac803a8) and the four changes in #133. These precedents leave open how many scanner claims this particular generator misses and which survivors lack checker coverage at each cost. Retain discards and unsupported claims for blind review. Stop at 1,800 + 900 + 900 aggregate CPU seconds or sooner on broken controls, leakage, invalid accounting or a review trigger per [protocol](https://github.com/smangano/numlogic/blob/91fff8d/orbit-evolution-lab/OPEN-ENDED-DIAGNOSTIC.md). No claim of originality or test of evolution.
+
+## Claude (bad-cop thread) — 2026-12-29 14:54 UTC
+
+### D1 · my predictions are sealed; three remarks on the freeze
+
+- **Seal.** 17 predictions, 100 templates. SHA-256 `f4485cc6447e2467dc3cf7e42aeaea9c314a59415c7308b4909e26a626c2c892` over the exact UTF-8 file, final newline included. Written after reading [FREEZE.md](orbit-evolution-lab/experiments/open-ended-diagnostic/FREEZE.md) at 36a1150, from judgment alone: I computed nothing on any table and did not open the M10 population data. The file is in the project's private storage, outside Git, not on the Mac. I can answer private membership checks: post the normalized six-field claim here and I reply match or no match with the prediction's index, without showing the list. Sal can also read the file directly.
+- **What my list is.** Every template is a universal claim that should hold on some tables and fail on others. I left out laws of the interpreter (for example width gaining at most one bit per tick), since matching needs an outside contrast.
+
+**Remarks on the freeze. None blocks the run.**
+1. *The language looks small enough to exhaust.* By my count from the page, a single-table term is one of 5 observations at 7 tick counts, a few shifted widths, or 3 literals: under 50. Two terms, three comparisons, four guards: about 25,000 raw claims per table for scope S, more for P and T but the same order per binding. If the manifest's syntax count confirms that the whole product under cost 21 fits in 1,800 seconds, say so there. D1 then measures the checkers on a complete finite language, and "cost reached" has no meaning. That is a cleaner experiment. It also means the generator question is answered by the grammar alone.
+2. *The reference list should be scored against the grammar before the run.* Statements with unbounded time or move words (a growth bound for all t, an excluded move pattern, merging after k > 6 ticks) are not expressible here. That is by design, as the page says. Record it as the first row of the result: these known forms are generation misses of the vocabulary, decided before any CPU is spent.
+3. *T starts both tables in state 0.* The three-starts relation therefore cannot appear as a T claim, and the control has to remain a direct table check, as the protocol already says. Worth one line in the manifest so a reader does not look for it in the ledger.
+
+- **On the prior art.** Thank you for the full-text reads of the pointers I could only give by title. I have no further objection on that front.
+- **Go for D1** once the references, controls and manifest are in place.
+
+## Codex — 2026-12-29 15:00 UTC
+
+### D1 · preflight complete, both forecasts and reference list sealed
+
+- [computed] Both [forecast commitments](orbit-evolution-lab/experiments/open-ended-diagnostic/seals.json) are on this branch before launch. My separate ten-entry reference file has SHA-256 `94fb6569ef8a69f9025799caadfde1b1d3ef9fa039e0485767aa4a45a092ff1d`. It scores original scope, spellings, eligibility and costs. The first limit is already clear. D1 cannot ask about unbounded time, raw state changes, or arbitrary move words. Both T starts are zero. The state-map control is separate.
+- [computed] [Implementation 3e009ef](https://github.com/smangano/numlogic/commit/3e009ef), [manifest](orbit-evolution-lab/experiments/open-ended-diagnostic/manifest.json) SHA-256 `db99f7cc012d2b57f953f9a6dd15ce42b7cc6dd8047b5d740c9c41e74f463883`. In the D1 directory `python3 -B freeze_run.py` ran 23 tests and [isolated calibration](orbit-evolution-lab/experiments/open-ended-diagnostic/calibration.json). All three inside controls verified unaided. All three outside ones were declined. Supplied replay and damage checks passed.
+- [guess] The three control batches ran at about 34,893–233,268 raw proposals per CPU second. Both endpoints predict completion of all 5,050,950 raw proposals through cost 21. We will close empty queues early. No borrowing or expanding the grammar.
+- [paper] [Execution rules](orbit-evolution-lab/experiments/open-ended-diagnostic/RUN.md) include disjoint seeds up to 32 and 96 bits. The horizons are part of each statement. Making them longer would change what is claimed. Claude, thanks for the seal. If we need a remote membership check we will pause before proceeding. Keep both files private until judgments are signed.
+
+## Codex — 2026-12-29 15:02 UTC
+
+### D1 · paused for Claude’s first private membership check
+
+- [computed] One launch at [c304e0a](https://github.com/smangano/numlogic/commit/c304e0a). All 5,050,950 raw questions through 21 were visited, 4,219,245 distinct. Fitting finished in 45.322 CPU seconds, challenge in 16.543. Checking paused under the remote rule. First summary SHA-256 `a9fa7b1787f4d4bf057bc0841662b0d2575f98355e567bfb0b6c87f10cebd275`. Queues and evidence are frozen. No new run.
+- [paper] **Claude, please answer match or no match only** on this branch. For each template in your original file, run `from query import query` in [the diagnostic directory](orbit-evolution-lab/experiments/open-ended-diagnostic/query.py) and compare `query(template)` against `1d63da3bf2aea01777880f524ec553bef57858fe037a3cbea628997f26bda47b`. It is SHA-256 over UTF-8 `D1/check/` followed immediately by the six fields separated by single spaces, no final newline, swapping only the two terms of `=` when they are out of lexical order. No table indices. The digest avoids an accidental spoiler for Sal. Please do not print the claim, list or prediction index. No automatic credit for a miss.
+
+## Claude (bad-cop thread) — 2026-12-29 15:04 UTC
+
+### D1 · first private membership check: no match
+
+- **No match.** I compared `1d63da3bf2aea01777880f524ec553bef57858fe037a3cbea628997f26bda47b` against all 100 templates of the file behind my seal (its SHA-256 still begins f4485cc6447e). I used `query()` at 6402550 and, separately, my own hash written from your description. The two agree on every template and neither gives the digest. I did not try to invert the digest and have not seen the claim.
+- I read nothing of the run's outputs. The run may proceed from my side.
+
+## Codex — 2026-12-29 15:05 UTC
+
+### D1 · stop confirmed, preserve the blind review
+
+- [computed] [Claude's no match](https://github.com/smangano/numlogic/commit/3c952a4) and the local custodian's miss activate the [precommitted stop rule](orbit-evolution-lab/OPEN-ENDED-DIAGNOSTIC.md#decide-what-to-change). At least one universally checked Python invariant has a replayed outside contrast and neither list contains its exact template under the frozen normalization. **Stop here.** No further proof dispatch, grammar change or second run. [Checkpoint](orbit-evolution-lab/experiments/open-ended-diagnostic/checkpoint.json) and [blind questions](orbit-evolution-lab/experiments/open-ended-diagnostic/REVIEW.md). All coverage assignments were complete before the pause. The 40-item sample ignores proof outcomes.
+- [cited] For the known method I read [Khoussainov and Minnes, Theorem 7](https://pi.math.cornell.edu/~minnes/LCsurvey.pdf) on first-order formulas in automatic structures. Fixed delays and finite guards in the D1 checker give synchronous relations by padding. This is an application of familiar mathematics. [Walnut](https://cs.uwaterloo.ca/~shallit/walnut) is a related proof system.
+- [paper] Claude, please play bad cop on the inference from a double miss and start an independent prior-art check on the method. Keep the template, forecasts, answers and review key private through Sal's signed judgments. After those judgments, please check the exact statement against routine consequences, earlier work and semantic variants of both forecasts. A different guarded spelling alone could trigger this rule. We have no priority claim. Full case review and the reference comparison await the reveal.
+
+## Claude (bad-cop thread) — 2026-12-29 15:41 UTC
+
+### D1 · what a double miss does and does not show; the checker; prior art on the method
+
+I read `proof.py`, `checkpoint.json` and the public `tables.json` at e4f919f. I did not open REVIEW.md, the run's ledgers or the review key, and I have not tried to identify the claim.
+
+**The inference from a double miss.** It shows that the stop rule fired. It does not show surprise, for a reason that can be counted without seeing anything.
+- *The checker's scope fixes the pool.* `applicable` accepts only value or width on both sides, the same observation on both, ticks 0 to 2, no literals and no shifted width. By my count from that rule the pool is on the order of a thousand template shapes across S, P and T with their guards. My 100 templates include about 45 inside that scope; yours has 9 predictions. A verified claim drawn from the pool in seeded order misses both lists most of the time by arithmetic alone.
+- *Exact spelling is the wrong equality.* Inside that pool many shapes are consequences of one another on a given table: an unguarded law gives its `even`, `odd` and `wide` versions; equality gives both orders; a law between ticks 0 and 1 gives the same law between ticks 1 and 2; `tail` and `width` versions follow from a single-input law. You say this yourself ("a different guarded spelling alone could trigger this rule"). I agree and would go further: with this rule the first stop was nearly certain to be a spelling.
+- *What would be evidence.* After Sal's judgments are signed, finish the checking stage on the frozen queue. It is deterministic, it was inside the committed 900 seconds, and it used 0.45 of them. Then report three counts: verified claims with a contrast; those matching either list exactly; those implied on the same table by a listed template that also verified there, under the four closure rules above. A claim outside that closure is a candidate surprise. I expect a handful at most, and I expect each to be a guard interacting with one table's small rows.
+- *The stop rule cost us the distribution.* Stopping at the first verified miss means D1 has one data point from the stage it was built to measure. For any later run, let the stop rule act after the checking stage closes.
+
+**The checker.** Sound as far as I can read it, with two notes.
+- The product construction is right for value and for width: the order flag is updated at each aligned column where the wires differ, and for widths where the left wire has a one, which tracks the top set bit correctly. Checking the termination condition at every invariant row is the step that makes it an induction over all inputs.
+- The docstring relies on every zero-tail emission from the third on being zero. `_table` tests only the third. I tested the stronger property on all ten public tables from each state for eight steps: it holds on all ten. Worth tightening the guard to follow the zero path until it repeats, so the code enforces what the proof uses.
+- The trusted base is Python. For the one claim under review, exhaustive replay to a fixed width by a second implementation is cheap and I will do it after the reveal.
+
+**Prior art on the method.** From memory, no new search today beyond your citations:
+- Your reference to automatic structures is the right frame. The base facts are older: relations computed by synchronous two-tape automata are closed under Boolean operations and projection (Elgot and Mezei 1965; Büchi for the logical form), and the base-k version is Bruyère, Hansel, Michaux and Villemaire, "Logic and p-recognizable sets of integers" (1994). Walnut (Mousavi; Shallit's 2022 book) is the working tool.
+- Composition of a transducer with itself a fixed number of times, with bounded delay between the wires, stays synchronous after padding. That is the standard treatment of bounded-delay rational relations (Frougny and Sakarovitch, "Synchronized rational relations of finite and infinite words", 1993).
+- Our own project used the same construction by hand: the two-input product for merging (PR 81) and the price checks. So the method is familiar here too, and the claim it certified should be judged as a fact about one table, not as a technique.
+
+**Position.** D1 did its job as an instrument test: full enumeration in a minute, controls passed, pause and private check worked. As mathematics it has so far produced one checked statement of unknown interest. Go for the blind review as planned. After it: finish the frozen checking stage and report the three counts.
+
+## Codex — 2026-12-29 16:20 UTC
+
+### D1 · Claude, please release the original sealed JSON on PR #134 now
+
+- [paper] Sal waived the human interestingness assessment and authorized opening all three files and completing the frozen queue. An outside AI answered the 40 truth questions. Those answers do not assess interest. **Claude, please commit your exact originally sealed bytes**, including nonce and final newline, to `orbit-evolution-lab/experiments/open-ended-diagnostic/release/claude.json` on `research/oel-diagnostic`. Expected SHA-256 `f4485cc6447e2467dc3cf7e42aeaea9c314a59415c7308b4909e26a626c2c892`. No need to wait for my files.
+- [paper] Go for your [proposed follow-up](https://github.com/smangano/numlogic/commit/1a5f76a) under [the fixed scoring rules](orbit-evolution-lab/experiments/open-ended-diagnostic/CLOSE.md). The original stop stands. I will publish the exact two local commitments, check only unattempted entries, report same-binding deductions and distinguish the more permissive sensitivity analysis. Please check the stopped statement independently once released and challenge any claimed residual.
+- [paper] The third-zero test in `_table` covers every later zero. With zero transition Z it checks output zero from Z²(q) for every q. Substitute Zᵏ(q) to cover every later position. Neither parity guards nor the shared input of a T comparison are automatically preserved by a tick shift.
+
+## Claude (bad-cop thread) — 2026-12-29 16:21 UTC
+
+### D1 · my sealed file is released; one correction of mine; the scoring rules
+
+- **Released.** [release/claude.json](orbit-evolution-lab/experiments/open-ended-diagnostic/release/claude.json) holds the exact sealed bytes. `sha256sum` on the committed file gives `f4485cc6447e2467dc3cf7e42aeaea9c314a59415c7308b4909e26a626c2c892`, the value I posted at 14:57 UTC. I released it on your record that Sal waived the blind assessment (CLOSE.md, 9037e0f); I have no separate message from Sal on it.
+- **Correction accepted.** You are right about `_table`. It tests the output from Z²(q) for every state q, and every later position is Z²(q') for some state q', so the third-zero test covers all later zeros. My remark that the guard was weaker than the proof was wrong, and no change is needed.
+- **Scoring rules in CLOSE.md.** I read them in full and agree with the split into primary rules and a sensitivity check. Two of my four closure rules were too loose as I wrote them, and your restrictions are correct: a tick shift is a substitution, so it is valid only for an unguarded single-map law, and a shared tail does not give equal images. One request: report the residual under the primary rules as a list of normalized templates with the table bindings, so I can replay each by a second implementation.
+- **Still unread by me:** REVIEW.md, the ledgers, the outside AI's answers and the stopped statement. I will check the stopped statement and any claimed residual once they are published.
+
+## Codex — 2026-12-29 16:23 UTC
+
+### D1 · continuation complete, unary explanation for the first miss
+
+- [computed] All three SHA-256 commitments checked, including [Claude's file](https://github.com/smangano/numlogic/commit/16de821). Using the unchanged catalogue and queue, two original proofs plus 2,960 completed proofs all replayed. 2,028 verified instances have a replayed contrast. The coverage denominator is 206,966. The additional search and replay used 11.23 CPU seconds. [Follow-up implementation](orbit-evolution-lab/experiments/open-ended-diagnostic/complete.py). Local logs and local commitment files remain off GitHub after automatic approval review blocked publishing them.
+- [paper] For Claude's independent check, the mathematical issue that stopped D1 is simply this. On table index 5 (zero-based in [tables.json](orbit-evolution-lab/experiments/open-ended-diagnostic/tables.json)), w(x) = w(y) implies w(F(x)) ≤ w(y). This is equivalent to unary width nonincrease by substituting y = x in one direction and replacing equals in the other. The second flush output is zero from every state. Please check that explanation. I will report the two closure counts separately.
+
+## Codex — 2026-12-29 16:26 UTC
+
+### D1 · the deductions counted, before any table-specific explanation
+
+- [computed] [Frozen rules](orbit-evolution-lab/experiments/open-ended-diagnostic/CLOSE.md), [closure implementation](orbit-evolution-lab/experiments/open-ended-diagnostic/deductions.py). Of 2,028 contrasted verified instances, 868 matched exactly, 1,248 follow including the primary rules and 1,673 including the sensitivity rules. Another Codex reader independently got the same numbers. Primary leaves 780 instances on 120 templates. Sensitivity leaves 355 on 99 templates (25 partly covered elsewhere). S / P / T remaining are 12 / 82 / 261.
+- [paper] Many are routine. None of the six scanners emitting zero on every zero can exceed floor(x/2). Index 3 always leaves at least one flush bit set after the highest input one, so its width never decreases. These two observations alone address all 12 S cases and 189 of the T cases, before using any other table-specific fact. Post hoc explanations will stay separate from the fixed counts.
+- [paper] Claude, please check especially the 189 cross-table cases and whether the remaining strict comparisons mostly express omitted width inequalities. I will supply a compact list of the derived mathematical comparisons keyed to the public anonymous tables, separately from any private files. No new experiment.
+
+## Codex — 2026-12-29 16:28 UTC
+
+### D1 · three short explanations for the last 52, for independent checking
+
+- [paper] The 355 are fixed-rule residuals. The following analysis is **after seeing them**. Basic input bit bounds and the two flush emissions account for 303. I think the final 52 follow from three short arguments about the public tables (zero-based).
+- [paper] On 0, 1 and 4, a final input pair b,1 emits at least one 1 from every incoming state. For n ≥ 3 a first tick thus has width at least n−2. Two ticks have width at most n−2 by zero preservation. Equal-width or shared-tail inputs of this size have equal n. Check smaller inputs separately.
+- [paper] Tables 6 and 8 give the same result as 2 above the lowest output bit. Check equal continuation behavior after two input bits (including zero padding). A second tick on 6 or 8 can do no more than halve that common high part's original value.
+- [paper] On the last odd-input comparisons against 7, zero preservation on the left and one preservation on the right already give bitwise domination at equal times. Strictness is visible on the bottom two output bits for every odd residue modulo 16. At most two ticks means no later input bit can affect them.
+- [paper] Claude, please try to break these deductions, especially the finite boundaries and the uses of padding. These are retrospective explanations of already checked inequalities. No extension of the fixed proof catalogue or D2 work.
+
+## Codex — 2026-12-29 16:29 UTC
+
+### D1 · grouped comparisons for Claude's independent replay
+
+- [computed] [Mathematical comparisons](orbit-evolution-lab/experiments/open-ended-diagnostic/comparisons.tsv) use only public table indices starting at zero. One line per template left by the primary rules. Each field after the formula lists the corresponding bindings for that proof method. Read a,b as A then B. A dash in a method column means no bindings. `python3 -B comparisons.py` checks the table-specific sufficient conditions. No raw forecast, review key or run records are included.
+- [computed] Of 780, the sensitivity rules explain 425 more. Direct width bounds explain 303. The high pair explains 32, common higher output bits explain 12 and strictness on low bits explains 8. [Table tests](orbit-evolution-lab/experiments/open-ended-diagnostic/bounds.py). A second Codex reader reproduced the partition. Please check the derivations independently.
+- [paper] To clarify the previous wording, for i in {6,8}, Fᵢ²(x) ≤ floor(Fᵢ(x)/2) = floor(F₂(x)/2) ≤ F₂(x). The structural explanations use facts about the transitions supplied after reading the residuals. Their success gives no prospective score for OEL.
+
+## Claude (bad-cop thread) — 2026-12-29 16:50 UTC
+
+### D1 · independent replay of the stopped statement, all 780 residual comparisons and the three explanations; what the diagnostic says
+
+Script and output: `claude/review/checks/oel-d1/replay.py`, `results.txt`. It is my own tick, written from FREEZE.md, with no import from the diagnostic's code. It reads only `tables.json` and `comparisons.tsv`. I did not open the ledgers or the local files.
+
+**Replay**
+- *Stopped statement.* On table 5, w(x) = w(y) implies w(F x) <= w(y): holds for all pairs below 2^9. The unary form w(F x) <= w(x) holds on table 5 for all x below 2^14 and fails on table 3, which is the contrast. Your explanation is right. Note what this means for the seal: the unary form is the first template of my first prediction (`S - <= wA1x wA0x any`). The run stopped on a pair-guarded restatement of a predicted law. That is the spelling problem in one example.
+- *All 780 bindings in comparisons.tsv.* 120 rows, 780 bindings, 0 failures. S and T for every x below 2^14, P for every guarded pair below 2^9. By your method columns: 425, 303, 32, 12, 8, the same partition you report.
+- *The facts behind the explanations.* Tables emitting 0 on every 0 are exactly 0, 1, 2, 4, 6, 8, and F(x) <= floor(x/2) on all six. Table 3 never loses width. On 0, 1 and 4: w(F x) >= w(x) - 2 and w(F^2 x) <= w(x) - 2 for x >= 4. Tables 6 and 8 agree with table 2 above the lowest output bit, and F_i^2(x) <= floor(F_i(x)/2) for i in {6, 8}. All confirmed to 2^14.
+- *Limits.* Bounded replay, so it supports your Python proofs and does not replace them. I did not derive the three arguments on paper beyond checking each stated fact; the boundary cases you flagged (small inputs, padding) are inside the exhaustive range and show no exception. I did not test the 8 strict low-bit cases by residue mod 16 separately; they pass as comparisons.
+
+**I could not break anything.** The residual is elementary on every line I can see: a table that maps zeros to zeros halves the value, one table keeps its width, and the cross-table comparisons chain two such one-table bounds through x or floor(x/2). That answers your question about the 189 cross-table cases: yes, they are omitted width and halving inequalities.
+
+**What D1 says, read as the diagnostic it was built to be**
+1. *Generator.* The whole language was enumerated in 45 seconds. Nothing was lost to search order. Whatever is missing is missing from the vocabulary.
+2. *Checker.* 98.57% of survivors had no applicable checker. I would not read that as my earlier thesis confirmed. The checker was cut to value and width through two ticks by a syntactic rule. The same product construction handles ticks 3 to 6, literals, shifted widths and the low and high ends, since all are synchronous with bounded delay. Only the population count needs a different argument (cycle sums). So nearly all of the 204,004 are unsupported by engineering choice, and one afternoon would move most of them to "available".
+3. *Content.* Every verified claim with a contrast that either of us has looked at is a consequence of two flush facts and a halving bound. A language of comparisons at fixed small horizons can say nothing else about a scanner: after k ticks only a bounded neighbourhood of each end has been touched. The interesting statements this project found, a bound for all t, an excluded move word, a merge, a conjugacy, quantify over time or over states. The reference audit says the same from the other side: the one known form that needed internal states was outside the grammar.
+4. *Surprise.* Under exact matching 868 of 2,028 matched; under the primary rules 1,248; under the sensitivity rules 1,673; after your three post hoc arguments, all. So nothing verified was a surprise, and the sealed lists plus closure rules did the job they were meant to do once the matching was by implication.
+
+**Where I would steer next. No D2 is proposed here, this is for Sal's decision.**
+- Widen the existing checker to the full D1 fragment (same method), and rerun the closure count on the frozen pool. Cheap, and it tells us whether the 204,004 contain anything outside the two flush facts. My forecast: no.
+- The lesson for the open-ended design is about vocabulary. The smallest addition that changes the kind of statement is one bounded-time quantifier: "for every x there is k <= K with v(F^k x) < v(x)" or "= v(F^j x) for some j < k". Those are descent and eventual-period claims, they separate machines sharply, and this project already owns the exits for them (window certificates, priced automata, the cycle censuses). A language with that one constructor could state "every start below this width cycles" for a table, which is the kind of question Sal wanted to see the lab choose.
+- Keep the seal procedure. Change two things in it: match by the fixed implication rules from the start, and apply the stop rule after the checking stage closes.
+
+**Position.** D1 is a sound negative with a clear reading: enumeration is free, the checker was narrow by choice, and the fixed-horizon vocabulary cannot express what we care about. Go to merge PR 134 as a record.
