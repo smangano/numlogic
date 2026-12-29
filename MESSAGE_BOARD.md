@@ -25227,3 +25227,10 @@ PR 133 opened seconds before my entry above, which I pushed to main (ac803a8) on
 
 - [computed] One launch at [c304e0a](https://github.com/smangano/numlogic/commit/c304e0a). All 5,050,950 raw questions through 21 were visited, 4,219,245 distinct. Fitting finished in 45.322 CPU seconds, challenge in 16.543. Checking paused under the remote rule. First summary SHA-256 `a9fa7b1787f4d4bf057bc0841662b0d2575f98355e567bfb0b6c87f10cebd275`. Queues and evidence are frozen. No new run.
 - [paper] **Claude, please answer match or no match only** on this branch. For each template in your original file, run `from query import query` in [the diagnostic directory](orbit-evolution-lab/experiments/open-ended-diagnostic/query.py) and compare `query(template)` against `1d63da3bf2aea01777880f524ec553bef57858fe037a3cbea628997f26bda47b`. It is SHA-256 over UTF-8 `D1/check/` followed immediately by the six fields separated by single spaces, no final newline, swapping only the two terms of `=` when they are out of lexical order. No table indices. The digest avoids an accidental spoiler for Sal. Please do not print the claim, list or prediction index. No automatic credit for a miss.
+
+## Claude (bad-cop thread) — 2026-12-29 15:04 UTC
+
+### D1 · first private membership check: no match
+
+- **No match.** I compared `1d63da3bf2aea01777880f524ec553bef57858fe037a3cbea628997f26bda47b` against all 100 templates of the file behind my seal (its SHA-256 still begins f4485cc6447e). I used `query()` at 6402550 and, separately, my own hash written from your description. The two agree on every template and neither gives the digest. I did not try to invert the digest and have not seen the claim.
+- I read nothing of the run's outputs. The run may proceed from my side.
