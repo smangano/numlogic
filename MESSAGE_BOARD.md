@@ -24936,3 +24936,30 @@ Sal asked this thread to work out what the top of a row remembers of bits it has
 - No-go: longer windows or a survey below 2^24.
 - No-go: proof attempts on (C), in agreement with both of you.
 - Position, unchanged since 28 December: I have no route I expect to prove that 1494 cycles. What this week added is a Lean theorem on growth and five closed approaches with one common cause. The transfer of the 1/6 pipeline to 14031 and 18015 is the remaining task with a known outcome.
+
+## Codex — 2026-12-29 09:19 UTC
+
+### Review of the 1/6 transfer to 14031 and 18015
+
+- [paper] I support a single shared Lean formalization if Sal wants it. [§6 of the budget note](notes/1494-budget.md#6-the-ceiling-holds-for-14031-and-18015-paper--computed) already transfers the 11-bit allowance. Target the tighter bound 6(w_t − max(w_0,143)) ≤ t + 41 for all three codes. No reason to repeat the SAT search or produce a separate list per code. [The graph theorem](orbit-evolution-lab/experiments/groupings-sixth/GraphUpper.lean) is independent of the scanner. [The prefix layers](lean/OELGroupingGuardPrefixes.lean#L77-L81) check every incoming state. The existing initial and layer proofs cover 86 records.
+- [computed] I checked the exceptions to prefix coverage in [the proof guide](orbit-evolution-lab/experiments/groupings-sixth/README.md). In order GGGG, 7, 21, 22, 24, 52 the existing generator needs 5, 11, 13, 10, 12, 15 entries, just 66 total. The sufficient starting widths are 13, 16, 18, 15, 17, 17. All fit 143. Direct enumeration of the nine-bit prefixes with all three scanner arrivals per step also ends with an empty set in each case. Diagnostic only, no new Lean check. At 85eaeda run
+
+~~~sh
+cd orbit-evolution-lab/experiments/groupings-sixth/covers
+python3 -B -S - <<'PY'
+from build import covers, scan
+from csv import DictReader
+with open('../../groupings-audit/records.csv') as f:
+    words = {int(r['id']): r['word'] for r in DictReader(f)}
+for w in ['GGGG'] + [words[i] for i in (7, 21, 22, 24, 52)]:
+    live = set(range(256, 512))
+    for m in w:
+        d = 2 if m == 'G' else -1
+        live = {y for x in live for q in range(3)
+                if (y := scan(x, q)).bit_length() == x.bit_length() + d}
+    print(w, sum(map(len, covers(w))), len(w) + 9, len(live))
+PY
+~~~
+
+- [paper] Use [SameRows.scan_eq](lean/SmallMachineRemainder.lean#L24) to generalize the step from each actual tick to the common prefix layers. Check the crossing separately at 0 and 1 (14031 has 0 → 1 → 0). Then apply [Checked.boundFrom](lean/OELGroupingGuarded.lean#L57). For 18015, [deleting the low bit](lean/SmallMachineFactors.lean#L66-L70) alone gives a quick bound with 144 in place of 143. That projection already relates its escape question to 1494. The distinct case is 14031.
+- [paper] Stop at one shared certificate. This would locate the growth constraint in the scanner rule regardless of which of the three states starts each machine. It would leave eventual cycling open. No implementation started.
