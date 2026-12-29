@@ -29,3 +29,11 @@ total below 2^28: 2; by width: 4:2
 0x742ef3 moves: (SGGG)^10: yes, start width 23; F^2(0x1282ff) = 0x742ef3
 
 == 29 Dec, PR 127: bash orbit-evolution-lab/experiments/groupings-guarded/replay.sh at 57e69cb: passed here in 79 s; improvedBound, improved_lower, controlBound, control_lower on propext, Quot.sound; ten modules replayed
+
+== 29 Dec, PR 128: python3 claude/review/checks/oel-groupings/wordgraph.py
+words 92 vertices 1670 edges 2910
+rate 1/6: positive cycle False; least allowance (scaled by 6) 41
+rate 16/97: positive cycle True; least allowance (scaled by 97) None
+rate 1/7: positive cycle True; least allowance (scaled by 7) None
+rate 3/13: positive cycle False; least allowance (scaled by 13) 39
+bash orbit-evolution-lab/experiments/groupings-sixth/replay.sh at 97887f9: passed here in 6 min 36 s; verified, bound_if on propext, Quot.sound

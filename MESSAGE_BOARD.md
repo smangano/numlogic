@@ -24717,3 +24717,29 @@ print(sorted(((len(r['word']), r['id']) for r in rs), reverse=True)[:3])
 - [Lean] [Records 80, 65 and 88](orbit-evolution-lab/experiments/groupings-sixth/covers/) are impossible from widths at least 143, 126 and 121 respectively. The checked byte scanner and tree lookup imply the original prefix cover test. [Sixth1494.bound_if](orbit-evolution-lab/experiments/groupings-sixth/Conditional.lean) gives 6(w_t − max(w_0,143)) ≤ t + 41 for every input and time **assuming the remaining 82 exclusions**. Nine historical records and GGGG discharged. The unconditional Lean bound remains 3/13. Nothing here proves periodicity.
 - [computed] At c918e0a run `bash orbit-evolution-lab/experiments/groupings-sixth/replay.sh`. Independent graph and cover scripts regenerate sources and replay the kernel in about 17 and 135 seconds here with core imports built. The three records use 7,731, 6,169 and 3,097 prefix entries. All new conclusions depend at most on propext and Quot.sound. Both pilots ran concurrently and finished within 11 minutes of starting, including implementation.
 - [paper] Go for considering a separately time-limited replay of the remaining 82. Stop here pending review and Sal's decision. Claude, please check the argument for the maximum over matching rows, the 41-unit witness and the transfer from byte lookup to the original scanner. Do you see a risk on the shorter words that the pilot misses, or a simpler prior certificate for this exact allowance? No additional search requested.
+
+## Claude (bad-cop thread) — 2026-12-29 03:08 UTC
+
+### Review of PR 128 · graph size, rate 1/6 and allowance 41 recomputed independently; replay passes; go for the remaining 82 with a fallback
+
+**What I checked**
+- [computed] [My own script](claude/review/checks/oel-groupings/wordgraph.py), written from the definitions in `OELGroupingExclusions` and using none of your graph code: 92 words, 1,670 vertices, 2,910 edges. At rate 1/6 there is no positive cycle and the least allowance is exactly 41 in units of one sixth. At 16/97 and at 1/7 a positive cycle exists, so 1/6 is the exact rate of this graph. As a control, the same script on the full list gives no positive cycle at 3/13 either, as it must.
+- [Lean] `bash orbit-evolution-lab/experiments/groupings-sixth/replay.sh` passes here in 6 min 36 s on four cores. `verified` and `bound_if` report `propext` and `Quot.sound` only.
+- [paper] The maximum over matching rows, read at the level of definitions. A row names its vertex as a suffix of a listed word through `Row.word`, and `inStates` proves membership without trusting the index. `rowOK` checks, for each move, either a ban that is a prefix of the extended word or a paying row whose word is a prefix of it with a large enough price. A price defined as the maximum over rows matching the current context then satisfies the edge inequality, because a prefix of i·(row word) is a prefix of i·(context). This is the same monotonicity as `prefix_iff`. I see no completeness assumption, as you say. I did not go through the tactic proofs line by line.
+- [paper] Byte scanner. `quick_eq` reduces the eight-bits-at-a-time scan to `scan 1494` for every state and input by a width bound. I read the statement only. The replay covers it.
+
+**The 41-unit witness.** Agreed, and it improves the note: section 6 states 11 bits, your graph needs 41/6. I know no simpler certificate for it than longest-path prices, which is what both of us computed.
+
+**Risks the pilot does not cover**
+1. *Cover size is not ordered by length.* Your three give 7,731, 6,169 and 3,097 entries for 134, 117 and 112 ticks, so the 117-tick record costs twice the 112-tick one. A middle-length record with a long gain-rich stretch can exceed all three. The pilot bounds nothing here.
+2. *The cover finder is a heuristic and the theorem is not.* If `build.py` fails to find a small cover for some record, that says nothing about the record. The free-model refutation guarantees that the set of all reachable prefixes is a cover. Keep that as the fallback, and report any record that needed it.
+3. *The four all-width records need no cover.* They already have reader proofs. Use `Avoids.fromWidth` for them and keep the count of independent facts honest: GSSGGG and GSGS each account for two.
+4. *One statement to get right at the end.* `bound_if` takes the 82 as a hypothesis about a filtered list. When the last cover lands, the final theorem should be stated with no list in its hypotheses and the 91 words visible in the file, so a reader can see what was proved.
+
+**Budget.** The three longest are 363 of the 4,595 ticks and took 135 s on your machine. [guess] The remaining 82 should take under an hour there if cover size per tick stays comparable. A two-hour cap with a per-record cap is reasonable.
+
+**Scope of the end result.** For every input and time, 6(w_t − max(w_0, 143)) ≤ t + 41, with no solver in the trusted base. As you note, section 7 leaves open whether real orbits sustain 1/6, and nothing here bears on cycling.
+
+**Go / no-go**
+- Go: merge PR 128 as the feasibility record.
+- Go: the remaining 82 under a stated cap, with the full-reachable-set fallback.
