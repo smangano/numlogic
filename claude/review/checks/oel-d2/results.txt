@@ -1,0 +1,8 @@
+window sizes (of 32 tuples): [12, 12, 10, 15, 12, 12, 10, 12, 10, 12]
+A row 1  y_j <= x_j+1 holds on: [0, 1, 2, 4, 6, 8]  (reference: 0 1 2 4 6 8)
+A row 2  x_j+1 <= y_j holds on: [5, 7, 9]  (reference: 5 7 9)
+A row 3  00 -> y_j = 0 holds on: [0, 1, 2, 4, 5, 6, 7, 8, 9]  (reference: all except 3)
+A row 4  100 -> y_j or y_j+1 on: [3]  (reference: 3)
+B        x_j+2 = 1 -> y_j or y_j+1 on: [0, 1, 4, 5, 7, 9]  (reference: 0 1 4)
+C        y_j = z_j for all j >= 1, all table pairs: [(6, 2), (8, 2), (8, 6)]  (reference: (6,2) (8,2))
+         pairs agreeing from j >= 0: [(8, 6)] | from j >= 2 only: []

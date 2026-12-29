@@ -1,6 +1,15 @@
 # Orbit Evolution Lab roadmap
 
-**Next proposal · [One-hour diagnostic](OPEN-ENDED-DIAGNOSTIC.md)** · [Open-ended mathematical discovery](OPEN-ENDED.md) · [Prior art](OPEN-ENDED-PRIOR-ART.md#why-start-with-enumeration). Following [Claude’s follow-up](https://github.com/smangano/numlogic/commit/ac803a8), compare one enumerator’s output against a hidden reference list. Calibrate checker scope, report coverage by cost and inspect near misses. Use the findings to choose between changing the language, extending verification or testing a scheduler. Defer the four-way comparison and later tests of reuse. M16–M18 remain conditional. No pilot has started.
+**Next proposal · [D2 concept invention](D2-CONCEPT-INVENTION.md)** · [Benchmarks](D2-BENCHMARKS.md) · [Prior art](D2-PRIOR-ART.md). [D1](experiments/open-ended-diagnostic/README.md) finished. Four arguments supplied afterwards explained all 355 bindings left by the extended deductions. D2 asks whether the lab can supply those ideas itself before seeing the comparisons.
+
+| Checkpoint | Decision |
+|---|---|
+| Independent critique | [Claude's control](D2-BENCHMARKS.md#what-the-window-check-settles) reproduced. Short windows, pair reachability and anchored residues suffice for all four reference tests. |
+| Proposed examiner controls | Check that hand proofs work, aliases earn nothing and missing premises leave detectable gaps. |
+| Timed D1 comparison | Retired before running. Preserve the four mechanisms as calibration cases. |
+| Possible next test | [Test whether an invented invariant closes a failed induction](D2-CONCEPT-INVENTION.md#decision-after-independent-criticism). Choosing a harder target still needs review. Preserve independently nominated discoveries. |
+
+The [open-ended architecture](OPEN-ENDED.md) remains a longer-term proposal. M16–M18 remain conditional.
 
 [Project guide](README.md) · [First experiment](REDISCOVERY.md) · [Wolfram integration](wolfram/README.md) · [Research decision](../notes/orbit-evolution-lab.md#after-claudes-independent-review)
 

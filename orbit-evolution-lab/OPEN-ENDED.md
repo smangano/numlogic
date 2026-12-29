@@ -4,6 +4,8 @@
 
 [One-hour diagnostic](OPEN-ENDED-DIAGNOSTIC.md) · [Prior art and comparison](OPEN-ENDED-PRIOR-ART.md) · [Roadmap](ROADMAP.md) · [Existing referee](REFEREE.md)
 
+**Proposed next step.** [D2](D2-CONCEPT-INVENTION.md) isolates concept invention. [Four arguments from D1](D2-BENCHMARKS.md) supply a retrospective test. [Prior work](D2-PRIOR-ART.md) motivates testing a direct competitor first.
+
 Give the lab a world of small integer machines and the means to do mathematics in it. Let it decide which machines belong together, what to observe, which questions to pursue, which examples would distinguish two explanations, and which tools to keep. **The unit of work is a question with a history.** A theorem, a counterexample, an illuminating definition and a better way to ask the next question are all possible outputs.
 
 **The proof checker may end up choosing the mathematics.** If a program proposes a striking relationship but the checker can only handle familiar rankings, selecting successful proofs will discard the relationship. Conversely, a better checker can do little if the generator produces only trivialities.
