@@ -1,0 +1,4 @@
+33 43 widths 60 61 moves GGGSGGSGGS least width after the first G: 61 next move G
+43 47 widths 61 62 moves GGGS least width after the first G: 62 next move G
+47 51 widths 62 63 moves GGGS least width after the first G: 63 next move G
+leading bits in common: 20 | column states in common: 39 BBAAABACACAAAACBBBBAAAAAAAAAACBBBAAAAAA
