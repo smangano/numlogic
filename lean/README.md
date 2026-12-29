@@ -484,6 +484,7 @@ the encoding on 1,024 inputs.
 | [SmallMachine14247Contraction.lean](SmallMachine14247Contraction.lean) | Checks a one-bit loss in 21 ticks and a two-bit loss in 22 ticks. Witnesses rule out shorter intervals. |
 | [SmallMachine14247Termination.lean](SmallMachine14247Termination.lean) | Proves entry by tick $2n+3+18\lfloor\max(n-23,0)/2\rfloor$ and classifies all periodic words and their least periods. [Proof and replay](../notes/14247-termination.md). |
 | [SmallMachineConservationAverage.lean](../mathlib/SmallMachineConservationAverage.lean) | Proves the uniform averaging identities and the padding bound for binary frames. |
+| [SmallMachine1494Ladder.lean](SmallMachine1494Ladder.lean) | Three [finite ladder steps](../notes/1494-ladder-rank.md) rule out strict descent using 20 high bits and 39 column states jointly. A separate family excludes any fixed low suffix alone. |
 | [SmallMachine1494LateColumns.lean](SmallMachine1494LateColumns.lean) | For every fixed delay after consuming the input, normalized column lengths tend to infinity along the seeds $2^n$. Supports the [cycle obstruction](../notes/1494-cycle-prices.md). |
 | [SmallMachine1494Psi.lean](SmallMachine1494Psi.lean) | Proves Claude’s [word reformulation](../notes/1494-word-stays.md) for 1494, including bounded word length exactly when the represented row eventually repeats. |
 | [SmallMachine1494Top.lean](SmallMachine1494Top.lean) | Proves that a nonzero row gains one bit or loses two in one tick. |
@@ -621,7 +622,7 @@ Use Lean 4.29.0 and its bundled `Std` library. Under elan, the `lean-toolchain` 
     SmallMachine1611Table SmallMachine1611Window SmallMachine1611 \
     SmallMachineBound SmallMachineCost SmallMachineCostCases SmallMachineCredit \
     SmallMachine1494Psi SmallMachine1494Top SmallMachine1494Prefix SmallMachine1494Pattern \
-    SmallMachine1494Reserve SmallMachine1494TopPrices SmallMachine1494FixedClock SmallMachine1494ClockFailure SmallMachine1494LateRecord \
+    SmallMachine1494Reserve SmallMachine1494TopPrices SmallMachine1494Ladder SmallMachine1494FixedClock SmallMachine1494ClockFailure SmallMachine1494LateRecord \
     SmallMachine1494RawRecord SmallMachine1494Loop SmallMachine1494Replay \
     SmallMachine1494RecordTree SmallMachine1494RawExample SmallMachine1494RecordBlocks \
     SmallMachine1494Productive SmallMachine1494Phase SmallMachine1494RegularNode \

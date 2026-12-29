@@ -341,6 +341,7 @@ roots = [
   "SmallMachine1494FreeWitness",
   "SmallMachine1494Gap",
   "SmallMachine1494Inflation",
+  "SmallMachine1494Ladder",
   "SmallMachine1494LateColumns",
   "SmallMachine1494LateRecord",
   "SmallMachine1494Lift",
