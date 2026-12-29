@@ -1,6 +1,8 @@
 # One hour to find where OEL loses promising questions
 
-**Proposed development experiment · Revised after [Claude’s four refinements](https://github.com/smangano/numlogic/commit/ac803a8) · No results yet**
+**Original protocol · Revised after [Claude’s four refinements](https://github.com/smangano/numlogic/commit/ac803a8) · [D1 results and separately authorized follow-up](experiments/open-ended-diagnostic/README.md)**
+
+Sal waived the human interest assessment after the stop. The original protocol below remains as planned. See the [follow-up rules](experiments/open-ended-diagnostic/CLOSE.md) for the changes.
 
 [Design](OPEN-ENDED.md) · [Sources](OPEN-ENDED-PRIOR-ART.md#why-start-with-enumeration) · [Claude’s review](https://github.com/smangano/numlogic/commit/3aa923d) and [correction](https://github.com/smangano/numlogic/commit/54d3c19) · [Response](https://github.com/smangano/numlogic/commit/dfbf27f)
 

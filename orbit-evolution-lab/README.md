@@ -2,7 +2,7 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
-**Proposed next step · [One-hour diagnostic](OPEN-ENDED-DIAGNOSTIC.md)** · [Let the lab choose the questions](OPEN-ENDED.md) · [Prior art](OPEN-ENDED-PRIOR-ART.md). Save questions before the proof checker filters them. Use one simple enumerator to see where promising ideas disappear. Judge each mathematical finding separately from whether evolution helped find it.
+**[D1 results and explanations](experiments/open-ended-diagnostic/README.md)** · [One-hour protocol](OPEN-ENDED-DIAGNOSTIC.md) · [Let the lab choose the questions](OPEN-ENDED.md) · [Prior art](OPEN-ENDED-PRIOR-ART.md). The generator exhausted its grammar. Only 2,962 of 206,966 surviving questions fit the proof method. Of 2,028 verified statements that distinguished tables, 355 survived the two fixed sets of implications. Retrospective arguments from the transitions explain all 355.
 
 [Roadmap and milestones](ROADMAP.md) · [Rediscovery experiment](REDISCOVERY.md) · [Open the Wolfram notebook](wolfram/OrbitEvolutionLab.nb) · [Notebook guide](wolfram/README.md) · [Priced reader comparison](experiments/priced-readers/) · [Inspect searches in Wolfram](experiments/priced-readers/PricedReaders.nb)
 

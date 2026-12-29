@@ -6,8 +6,7 @@ templates, including instances for which no outside contrast was observed.
 Derived facts keep a first-derivation DAG. A template may be explained on
 some, all or none of its contrasting bindings.
 """
-from collections import Counter, defaultdict
-from itertools import combinations
+from collections import defaultdict
 import json
 from pathlib import Path
 import sys
