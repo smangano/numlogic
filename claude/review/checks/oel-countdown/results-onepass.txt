@@ -1,0 +1,3 @@
+x < 2^16: scanner end states with remaining output up to its last one: [(0, (1,)), (2, (0, 1))]
+one-pass price differs from P(x) + P(F x) on 0 inputs; max of Q(F x) - Q(x): 0
+reachable one-pass states: 18 (bound 76, including first-digit states)

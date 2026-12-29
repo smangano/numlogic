@@ -1,0 +1,16 @@
+images [0, 0, 0, 4, 0, 2, 8, 6]
+after start and expiry 36
+30 le (0, 1, 1, 1, 1, 1, 1, 1) first failed step (input, clock) (3, 1)
+2 le (0, 1, 1, 2, 1, 2, 2, 3) first failed step (input, clock) None
+2 le (0, 1, 2, 2, 3, 3, 3, 3) first failed step (input, clock) (3, 2)
+2 eq (0, 1, 2, 2, 3, 3, 3, 3) first failed step (input, clock) (2, 2)
+attempts 792 survivors 2
+(4, ['add', ['u'], ['digit', ['bit']]], 'le', (0, 1, 1, 2, 1, 2, 2, 3))
+(4, ['add', ['digit', ['bit']], ['u']], 'le', (0, 1, 1, 2, 1, 2, 2, 3))
+images [0, 1, 2, 4, 4, 3, 8, 6]
+after start and expiry 36
+30 le (0, 1, 1, 1, 1, 1, 1, 1) first failed step (input, clock) (1, 1)
+2 le (0, 1, 1, 2, 1, 2, 2, 3) first failed step (input, clock) (1, 1)
+2 le (0, 1, 2, 2, 3, 3, 3, 3) first failed step (input, clock) (1, 1)
+2 eq (0, 1, 2, 2, 3, 3, 3, 3) first failed step (input, clock) (1, 1)
+attempts 792 survivors 0

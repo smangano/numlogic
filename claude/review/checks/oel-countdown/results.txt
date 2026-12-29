@@ -1,0 +1,2 @@
+original | dimension of the space of additive laws: 1 | basis (a, b, phi_B, phi_C, phi_P, phi_Q): [['1/2', '1/2', '1/2', '1/2', '1', '1']]
+altered | dimension of the space of additive laws: 0 | basis (a, b, phi_B, phi_C, phi_P, phi_Q): []
