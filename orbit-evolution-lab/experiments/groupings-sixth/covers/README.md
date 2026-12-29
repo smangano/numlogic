@@ -1,6 +1,8 @@
-# Three long exclusions for scanner 1494
+# Prefix covers for scanner 1494
 
-These are the three longest words in the [released list](../../groupings-audit/fixture.json).
+The [pilot](../Conditional.lean) checks the three longest words in the
+[released list](../../groupings-audit/fixture.json). The [complete proof](../Complete.lean)
+uses these, the earlier six exclusions and [82 additional covers](remaining.csv).
 Each theorem rules out the corresponding word at every starting width
 at or above its threshold. The historical thresholds are sufficient.
 We did not test their minimality.
@@ -36,6 +38,23 @@ Recognizing the second case saves repeated searches through tails that
 always succeed. Lean uses only the proposed blocking prefixes. It does
 not rely on the generator classifying a live prefix correctly.
 
+## Fallback and time limits
+
+The [batch driver](batch.py) gives each record 600 seconds from the
+start of generation through the end of `leanchecker`. If compression
+fails or the generator exceeds 90 seconds, [Claude's fallback](fallback.py)
+retains every distinct reachable high prefix. It starts with all 256
+nine-bit possibilities and applies each required move to all three
+incoming states. If the last layer is empty, the same Lean checker can
+validate the resulting lists. Both methods share one deadline. A guard
+stops the fallback above a million entries to limit memory use. Reaching
+a limit is inconclusive and makes the replay fail.
+
+All 82 records succeeded with compression. As an independent control
+the full replay also runs the fallback on GGGGS. The numbers of reachable
+prefixes before successive ticks are 256, 147, 101, 30 and 0. This tests
+the case where the set is already empty before the last tick.
+
 ## Checking the proposal
 
 [FastScan.lean](FastScan.lean) checks the packed transition table for all
@@ -48,9 +67,15 @@ false match. The generated proofs check one layer at a time and combine
 them using the original `Prefix.valid` definition.
 
 From the repository root with Python 3.10+ and the pinned Lean toolchain,
-run
+the [full replay](../README.md#replay) builds the three pilot proofs,
+checks the control, then generates and checks all 82 additional proofs.
+The [manifest](remaining.csv) records the word length, sufficient width,
+method, total prefix count, largest layer, maximum retained bit count
+and SHA-256 of each generated Lean file. To inspect one of them or
+replay only the three pilot records, use
 
 ~~~sh
+python3 -B -S orbit-evolution-lab/experiments/groupings-sixth/covers/build.py 73 > /tmp/Long73.lean
 bash orbit-evolution-lab/experiments/groupings-sixth/covers/replay.sh
 ~~~
 

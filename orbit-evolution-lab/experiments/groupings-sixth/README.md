@@ -1,7 +1,20 @@
-# Checking the 1/6 graph for machine 1494
+# A kernel-checked growth bound for machine 1494
 
-[Graph upper bound](GraphUpper.lean) · [Matching witnesses](GraphLower.lean) ·
-[Three longest exclusions](covers/) · [What remains conditional](Conditional.lean)
+[All-input theorem](Complete.lean) · [The 91 words](SixthWords.lean) ·
+[Graph certificate](GraphUpper.lean) · [Matching graph witnesses](GraphLower.lean) ·
+[Exclusion proofs](covers/) · [Replay](#replay)
+
+Let $w_t$ be the binary width after $t$ ticks, with zero assigned width
+zero. For **every natural number as input and every time**,
+[`Sixth1494.bound`](Complete.lean) proves
+
+$$
+6\bigl(w_t-\max(w_0,143)\bigr)\le t+41.
+$$
+
+For example, an input of 200 bits can have at most 225 bits after
+109 ticks, since $(109+41)/6=25$. This ceiling still permits unbounded
+growth. Whether every orbit eventually repeats remains open.
 
 There are two different proof obligations in
 [the earlier SAT and paper argument, §6](../../../notes/1494-speed.md#6-forbidden-patterns-the-ceiling-from-above).
@@ -11,11 +24,35 @@ There are two different proof obligations in
 2. Which of those exclusions hold on the **actual scanner**, for every
    starting input above the stated threshold?
 
-Lean certifies the full answer to the first question. For the second, this
-pilot tests the three longest records alongside six already checked. The
-historical list is public. This is a formalization and feasibility check.
+Lean now checks both parts. The historical search supplied the words.
+The proof does not assume any SAT refutation, the correctness of the
+search, or the completeness of the list as a catalogue of impossible moves.
 
-## Feasibility decision
+## How the 91 exclusions fit together
+
+| Records | Count | Proof |
+|---|---:|---|
+| 7, 21, 22, 24 | 4 | [One reader](../groupings-guarded/Record52.lean) excludes these at every width. |
+| 52 | 1 | The same reader and a [small-input check](../groupings-guarded/Record52.lean) give a sharp threshold of 5. |
+| 1 | 1 | [Leading prefixes](../groupings-guarded/RecordOne.lean) suffice from width 49. |
+| 65, 80, 88 | 3 | The [pilot](covers/) checks widths 126, 143 and 121 respectively. |
+| [Remaining records](covers/remaining.csv) | 82 | For each word of length $L$, [prefix covers](covers/build.py) suffice from width $9+L$. |
+
+The separate ban on GGGG holds at every width. The [pilot theorem](Conditional.lean)
+removed the first nine records by filtering the list. In [Complete.lean](Complete.lean)
+each new proof supplies its own word and starting width. Lean checks that
+every threshold is at most 143 and that the list of actual words is equal
+to the entire filtered list, in order. A mistaken record number or an
+omitted word cannot justify the conclusion.
+
+To allow small inputs, [the last crossing argument](../../../lean/OELGroupingGuarded.lean)
+uses only the final stretch that stays at or above 143 bits. A move can
+gain at most one bit, so a crossing from below enters at exactly 143.
+If the orbit finishes below the threshold the bound already holds.
+The earlier [3/13 bound](../groupings-guarded/README.md) still has a
+smaller starting threshold and can be tighter at short times.
+
+## Timing and scope
 
 Both checks passed. Each had a 30-minute budget, run in parallel on the
 Mac Studio. From the start of the pilot at 02:44:36 UTC on 29 December
@@ -24,10 +61,16 @@ and check. The three exclusions finished kernel replay after 10 minutes
 32 seconds. With the core Lake modules already built, separate replays
 took about 17 seconds for the graph and 135 seconds for the exclusions.
 
-The result supports a separate, time-limited attempt on the other 82
-records. The largest layer here belongs to the second-longest word.
-We cannot assume the shorter words all have cheaper proofs.
-The pilot stopped after the three specified cases.
+After [independent review](https://github.com/smangano/numlogic/commit/da682947f67852d0f429c3944a878c4a392fb1e3),
+the follow-up had two hours total and ten minutes per new record,
+including any fallback. Eight workers generated, compiled and replayed
+all 82 records in 66.25 seconds. Record 89 took the longest at 20.44
+seconds. The 4,154 moves required 63,862 prefix entries. Record 73 had
+the largest cover (2,552 entries) and record 55 the largest single layer
+(77 entries). All 82 used compressed covers. The fallback was exercised
+on a synthetic control only. The complete theorem passed kernel replay
+at 03:14:35 UTC, under four minutes after the follow-up began, with
+the old proofs replayed in parallel.
 
 ## Full move graph
 
@@ -98,40 +141,21 @@ go to Lean. A [verified byte table](covers/FastScan.lean) speeds up
 the same scanner, and a [tree lookup proof](covers/CoverTree.lean)
 maps successful searches back to the original list check.
 
-## Logical boundary
-
-The GGGG ban is a separate, unconditional premise already proved in
-[the guarded experiment](../groupings-guarded/Record52.lean). In addition
-to records 1, 7, 21, 22, 24 and 52, this pilot checks 65, 80 and 88.
-[The bridge](Conditional.lean) checks the word identities and counts the
-remaining 82. If all 82 exclusions hold from width 143, then Lean proves
-for all nonnegative starting integers and all times
-
-$$
-6\bigl(w_t-\max(w_0,143)\bigr)\le t+41.
-$$
-
-The condition occurs explicitly in `bound_if`. The historical SAT
-results are not inserted as axioms. Until the remaining cases are
-checked, the [unconditional 3/13 proof](../groupings-guarded/README.md)
-continues to apply. Even the tighter ceiling allows positive growth.
-
 ## Replay
 
 From the repository root, use Python 3.10+ and the pinned Lean toolchain.
 
 ~~~sh
-bash orbit-evolution-lab/experiments/groupings-sixth/graph-replay.sh
-bash orbit-evolution-lab/experiments/groupings-sixth/covers/replay.sh
-~~~
-
-Alternatively run the following once to replay both checks together with
-the guarded proofs and the conditional application.
-
-~~~sh
 bash orbit-evolution-lab/experiments/groupings-sixth/replay.sh
 ~~~
 
-The scripts regenerate the data, compare the files byte for byte, compile
-with warnings treated as errors, print axiom dependencies and independently
-replay the new modules with `leanchecker`. No SAT solver is required.
+The script uses two workers by default. Set `OEL_JOBS=8` to reproduce
+the local parallelism. Add `--keep` to retain the temporary directory
+with all 82 generated Lean modules and per-record logs. For just the
+earlier feasibility checks use `--pilot`.
+
+The scripts regenerate the data, compare the sources to checked-in files
+or their [recorded hashes](covers/remaining.csv), compile with warnings
+treated as errors and independently replay each proof with `leanchecker`.
+The hashes check reproducibility only. The final theorem reports just
+`propext` and `Quot.sound`. No SAT solver is required.
