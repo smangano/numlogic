@@ -1,0 +1,6 @@
+1. stopped statement, table 5: holds | unary w(F x) <= w(x): holds | a table where it fails: 3
+2. rows 120, bindings replayed 780, failures 0; by method {'extended': 425, 'width_bounds': 303, 'top_pair': 32, 'common_high_part': 12, 'strict_low_bits': 8}; S/T to 2^14, P to 2^9
+3. tables emitting 0 on every 0: [0, 1, 2, 4, 6, 8] | F(x) <= x//2 on them: True
+   table 3 width never decreases: True
+   tables 0,1,4: w(F x) >= w(x) - 2 for w >= 3: True | w(F^2 x) <= w(x) - 2: {0: True, 1: True, 4: True}
+   tables 6, 8 equal table 2 above the lowest output bit: {6: True, 8: True} | F_i^2(x) <= F_i(x)//2: {6: True, 8: True}
