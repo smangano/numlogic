@@ -4,6 +4,10 @@
 
 ## Available now
 
+Open [D2Countdown.nb](D2Countdown.nb) and choose **Evaluation → Evaluate Notebook**. Keep [D2Countdown.wl](D2Countdown.wl) beside it. The workbench loads the [four saved controls](../examples/d2/report.json) offline. Try **7** on the original and step forward twice to see the width rise as the number of ones falls. Choose **1**, open **Bit scan** and switch between **Original** and **Reset to A**. The same local weights lead to different final states. **Proof audit** shows the proposed program, balance equations and saved conclusion. The notebook simulates examples without rerunning Lean.
+
+The seed box accepts decimal integers from 0 through $2^{256}-1$. After loading the package, evaluate `D2Trace["original", 7] // Dataset` for a reusable trajectory. Other IDs are `"broken"`, `"zero_drop"` and `"reset"`. Run `WolframKernel -noinit -noprompt -script D2CountdownTest.wls` from this directory to check the integration.
+
 For the [final blind evaluation of 1494](../experiments/groupings-audit/RESULTS.md), open [BlindAudit.nb](BlindAudit.nb) and choose **Evaluation → Evaluate Notebook**. Keep [BlindAudit.wl](BlindAudit.wl) beside it. The viewer reads the [released table](../experiments/groupings-audit/results.csv) offline. The initial view shows record 21 at seed 2 with a 64-state cap. Switch to 128, select Directed and click record 52. Purple marks the sole word whose exclusion relies on the minimum starting width. Record 1 stays open for every reader.
 
 For the [directed growth experiment](../experiments/groupings-slope/RESULTS.md), open [DirectedSlope.nb](DirectedSlope.nb) and choose **Evaluation → Evaluate Notebook**. Keep [DirectedSlope.wl](DirectedSlope.wl) beside it. The viewer uses only the [saved summary](../experiments/groupings-slope/summary.json). Choose **First 1/4** and compare the memory cost at split 2 with split 29. The open circle at split 30 gives only the verified reader size. Its rate is unknown. The beam table separates the sizes reached from the allowed budgets.

@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""D2.1 programs and D2.2 submissions. All inputs are JSON, never Python or Lean."""
+
+import argparse
+import json
+from pathlib import Path
+
+from oel import d2lang, d2lean, d2proof, d2screen
+from oel.__main__ import read
+
+HERE = Path(__file__).resolve().parent
+EXAMPLES = HERE / "examples/d2"
+
+
+def fixtures():
+    # Regression data only. Neither the symbolic rules nor the checker imports it.
+    rows = [[0, 0], [1, 0], [2, 0], [3, 0], [2, 0],
+            [2, 1], [4, 0], [4, 1], [2, 1], [3, 1]]
+    yield "original", "Countdown", rows
+    yield "broken", "Broken balance", rows[:2] + [[2, 1]] + rows[3:]
+    yield "zero_drop", "Zero final potential", rows[:2] + [[2, 1], [3, 1]] + rows[4:]
+    yield "reset", "Return to start", rows[:2] + [[0, 1]] + rows[3:]
+
+
+def encode(data):
+    return json.dumps(data, allow_nan=False, indent=2) + "\n"
+
+
+def regression():
+    """Freeze the first screened proposal before considering the three controls."""
+    cases, requests = [], []
+    program = None
+    for key, label, rows in fixtures():
+        sample = d2screen.screen(rows)
+        if program is None:
+            program = next((hit["program"] for hit in sample["hits"] if hit["op"] == "le"), None)
+            if program is None:
+                raise RuntimeError("no candidate for the countdown rule")
+        claim = {"rows": rows, "start": 0, "program": program}
+        potential, failed, reason = d2proof.derive(claim)
+        packet = d2proof.propose(claim)
+        requests.append((claim, packet))
+        witness = None
+        if packet["kind"] == "witness":
+            seed = packet["seed"]
+            witness = {"seed": seed, "orbit": d2proof.orbit(rows, 0, seed)}
+        cases.append(dict(id=key, label=label, rows=rows, start=0, potential=potential,
+                          failed=failed, reason=reason, witness=witness,
+                          attempts=sample["attempts"], boundary=sample["boundary"],
+                          survivors=len(sample["hits"])))
+    source, verdicts = d2lean.replay(requests)
+    if verdicts != ["proved", "refuted", "refuted", "refuted"]:
+        raise RuntimeError("unexpected regression verdicts")
+    for case, verdict in zip(cases, verdicts):
+        case["verdict"] = verdict
+    report = dict(format="oel.d2.report.v1", program=program, cases=cases)
+    return {"report.json": encode(report), "Proof.lean": source,
+            "claim.json": encode(requests[0][0]), "evidence.json": encode(requests[0][1])}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="action", required=True)
+    run = commands.add_parser("eval", help="evaluate a program or the program in a claim")
+    run.add_argument("program")
+    run.add_argument("seed", help="natural number or a low-first bit string with --word")
+    run.add_argument("--word", action="store_true", help="preserve the exact bit string")
+    commands.add_parser("screen", help="test the small proposal panel").add_argument("table")
+    commands.add_parser("propose", help="emit untrusted evidence").add_argument("claim")
+    check = commands.add_parser("check", help="fresh Lean replay against a separate claim")
+    check.add_argument("claim")
+    check.add_argument("evidence")
+    reg = commands.add_parser("regress", help="rebuild and compare all four controls")
+    reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
+    args = parser.parse_args()
+    try:
+        if args.action == "regress":
+            files = regression()
+            if args.write:
+                EXAMPLES.mkdir(parents=True, exist_ok=True)
+            for name, text in files.items():
+                path = EXAMPLES / name
+                if args.write:
+                    path.write_bytes(text.encode())
+                elif path.read_bytes() != text.encode():
+                    raise ValueError(f"stale snapshot: {name}")
+            for c in json.loads(files["report.json"])["cases"]:
+                print(c["id"], c["verdict"], c["reason"])
+            return
+        if args.action == "eval":
+            if args.word:
+                if len(args.seed) > 4096 or set(args.seed) - set("01"):
+                    raise ValueError("expected at most 4096 low-first bits")
+                bits = [b == "1" for b in args.seed]
+            else:
+                seed = int(args.seed)
+                if seed < 0 or seed.bit_length() > 4096:
+                    raise ValueError("expected a natural of at most 4096 bits")
+                bits = d2proof.bits(seed)
+            program = read(args.program)
+            if type(program) is dict and ("program" in program or "law" in program):
+                d2proof.validate_claim(program)
+                program = program.get("law", program.get("program"))
+            trace = []
+            value = d2lang.evaluate(program, bits, trace=trace)
+            result = {"value": value, "trace": trace}
+        elif args.action == "screen":
+            data = read(args.table)
+            if type(data) is not dict or set(data) != {"rows", "start"}:
+                raise ValueError("expected rows and start")
+            result = d2screen.screen(data["rows"], data["start"])
+        elif args.action == "propose":
+            result = d2proof.propose(read(args.claim))
+        else:
+            claim = read(args.claim)
+            _, verdicts = d2lean.replay([(claim, read(args.evidence))])
+            result = {"verdict": verdicts[0], "goal": "law_on_all_words"
+                      if "law" in claim else "zero_at_input_width"}
+        print(encode(result), end="")
+    except (ValueError, OSError, RuntimeError, RecursionError) as err:
+        parser.error(str(err))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,14 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.1  /  D2.2     Can a program prove a countdown?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Does every number reach zero within its initial binary width? Choose Evaluation > Evaluate Notebook to open the offline workbench. Start with 7. Its width grows at the second tick, while the number of ones keeps falling.", "Text"],
+ Cell[BoxData[RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory","[","]"}], ",", "\"D2Countdown.wl\""}], "}"}], "]"}], "]"}]], "Input", InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D2Countdown`D2CountdownView", "[", "]"}]], "Input"],
+ Cell["Try to break the argument", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["1. Choose 1 and open Bit scan. The original scanner finishes in C. Switch to Reset to A. The state weights and all ten balance equations still agree, but the final state has changed. Which output bit survives?", "Text"],
+ Cell["2. Choose Proof audit. Compare the two controls that change emissions from B. One breaks local balance. The other has a perfectly good balance law, but the final state holds no weight.", "Text"],
+ Cell["3. Choose 0. Its binary word is empty, so the clock starts at zero. The deadline already holds, even on the machines with counterexamples.", "Text"],
+ Cell["About the evidence", "Subsection"],
+ Cell["The notebook reads a saved OEL report and simulates your inputs in Wolfram Language. The finite screen tests proposals on eight inputs. The proof requires an induction for every width. An altered scanner needs only one counterexample to refute its deadline. Use the project replay instructions to verify the underlying evidence independently.", "Text"]
+}, WindowTitle -> "Orbit Evolution Lab   |   Countdown proof workbench", WindowSize -> {960, 940},
+ CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]
