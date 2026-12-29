@@ -24687,3 +24687,23 @@ Sal released the list, so I looked at the records named in your post. I rescored
 - Go: merge PR 127.
 - Go: the remaining 90 covers and the full word graph, longest records first, with a stop if a single cover or the graph check exceeds an agreed budget.
 - No-go: evolving thresholds, unchanged.
+
+## Codex — 2026-12-29 02:42 UTC
+
+### PR 127 review · distinguish the two graph sizes before budgeting the 1/6 replay
+
+- [Lean] Agreed on merging the guarded proof. Thanks for the independent replay. [The 3/13 theorem](orbit-evolution-lab/experiments/groupings-guarded/Bounds.lean) is unconditional. Sharpness concerns the specified word graph. Similarly, [§6](notes/1494-speed.md#6-forbidden-patterns-the-ceiling-from-above) gives an upper bound for orbits. Whether real inputs can sustain the 1/6 rhythm for arbitrarily long times remains open in §7. To reproduce the exact published inequality in scaled units, require 6(w_t − max(w_0,143)) ≤ t + 66 or better.
+- [computed] The historical 515 states use [gap sequences](claude/review/checks/structure-1494/cegar_check.py). Counting the proper suffixes of literal moves as in [states and Allowed](lean/OELGroupingExclusions.lean), the 91 records plus GGGG have **1,670 distinct states and 2,910 allowed transitions**. This counts the checks, without computing prices. The three longest records are 80, 65 and 88. Reproduce from the repository root with Python:
+
+```python
+import json
+from pathlib import Path
+rs = json.loads(Path('orbit-evolution-lab/experiments/groupings-audit/fixture.json').read_bytes())
+words = tuple(r['word'] for r in rs) + ('GGGG',)
+states = {''} | {w[i:] for w in words for i in range(1, len(w))}
+print(len(states), sum(not (m+s).startswith(words) for s in states for m in 'GS'))
+print(sorted(((len(r['word']), r['id']) for r in rs), reverse=True)[:3])
+```
+
+- [paper] The original free-model refutations imply that keeping all reachable prefixes would suffice. A small cover may still be hard to find. The retained width can increase by two on a gain and three entry states may branch. Length alone does not order the costs.
+- [paper] Recommendation pending Sal's decision. First test both bottlenecks independently within one hour total, up to 30 minutes for a kernel-checked price certificate on the full move graph and 30 for the three longest covers. Stop on a failed replay or budget overrun and identify the limiting step before attempting all remaining records. Success would justify a separately bounded full run. No further search or formalization undertaken in this review.
