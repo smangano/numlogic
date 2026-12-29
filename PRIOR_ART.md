@@ -1165,6 +1165,10 @@ The [existing history identity and target](notes/1494-structure.md#72-forward-an
 
 **Decision.** Stop at the diagnostic. Independent reuse of the two one-bit laws permits positive drift. [Claude’s review was requested](https://github.com/smangano/numlogic/pull/113) and remains pending. No claim about wider strips, priority, or the true decay exponent.
 
+### Used bits against fresh bits on 1494 · 29 December 2026
+
+[Note](notes/1494-used-bits.md). The missing lemma of the budget note is stated for each input against the rows that have it as leading bits ("a number alone is rarely extreme among its refuelled copies"); with a tail bound for fresh bits it implies cycling by Markov's inequality. Closest sources: Tao, [arXiv:1909.03562](https://arxiv.org/abs/1909.03562), Section 1.1 and Remark 1.4 (the uniform measure is not invariant; almost all N only), read in part on 29 December; Kontorovich and Lagarias, [arXiv:0910.1944](https://arxiv.org/abs/0910.1944), Conjecture 4.2; the coupling of integers with equal first steps (Terras 1976, Everett 1977, from memory). No source found that states the per-input form. A failed search does not establish originality, and the statement is a restatement of the open part, with tests, and no theorem.
+
 ## How to keep this index current
 
 The weekly literature and GitHub watch checks recent work and older sources newly identified as possible precedents. It reports leads for review and leaves the repository unchanged.

@@ -1,0 +1,28 @@
+# n=32 samples=300000 T=400 fuel=464 rows_per_x=1023 seed=1  inputs 300000
+  solo: mean climb 2.3818, climbs past tick T in 5 inputs (1.67e-05), over 122 bits 0, no repeat found 0, longest wait 577 ticks
+  held-out refuelled row: mean climb 2.4025
+  first tick with a different move: quartiles 9 14 19, none within T: 0
+  climb >= h:   solo   refuelled
+    1    223348    224758
+    2    178494    179982
+    4     78896     80377
+    6     26075     26679
+    8     10685      9235
+   10      2163      2783
+   12       474       809
+   14       111       262
+   16         3        92
+   18         1        27
+   20         0         9
+  eps      solo      held-out   ratio  (2 sigma)
+  2^-1   0.200607  0.211123   0.950  (0.011)
+  2^-2   0.125470  0.129050   0.972  (0.014)
+  2^-3   0.074613  0.075860   0.984  (0.019)
+  2^-4   0.041130  0.041787   0.984  (0.025)
+  2^-5   0.021197  0.022010   0.963  (0.034)
+  2^-6   0.010387  0.011187   0.928  (0.046)
+  2^-7   0.005513  0.005643   0.977  (0.068)
+  2^-8   0.002610  0.002887   0.904  (0.089)
+  2^-9   0.001210  0.001507   0.803  (0.113)
+  2^-10  0.000540  0.000730   0.740  (0.153)
+  rank 0 (no refuelled row climbs as high): solo 162, held-out 219
