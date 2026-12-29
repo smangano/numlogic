@@ -9,7 +9,14 @@ worth investigating even if it turns out to be false.
 [Run instructions](RUN.md) · [Manifest](manifest.json) ·
 [Controls and counts](calibration.json) · [Seals](seals.json)
 
-## What reached the proof stage?
+## Why the run stopped
+
+The [remote custodian confirmed a miss](https://github.com/smangano/numlogic/commit/3c952a4).
+The first result with an independently replayed universal proof, a replayed
+violation on a different table and no match on either sealed list ended the
+run. **This measures surprise under the agreed matching rule.** Equality
+reversal is recognized. Other logically equivalent formulations can still
+trigger a stop. Assess the actual mathematics after the blind review.
 
 The [first checkpoint](checkpoint.json) covers a single run on ten
 anonymous scanners in four development groups. Both forecasts were
@@ -29,12 +36,12 @@ seconds through the checkpoint. A separate membership query used 0.70
 seconds, charged to checking. A phase's unused allowance expires. A small
 grammar can run out of questions well before the hour runs out.
 
-Checking paused at the first template requiring a [remote membership
-check](https://github.com/smangano/numlogic/commit/6402550). A stop is a
-request for review. It establishes neither mathematical significance nor
-priority. The decisions used for the [blind draw](blind.py) were already
+The [membership query](https://github.com/smangano/numlogic/commit/6402550)
+identified the template by digest. No further proofs were attempted.
+The decisions used for the [blind draw](blind.py) were already
 complete. No group depended on the outcome of a proof attempt. One review
 group had no eligible entries, so the packet contains 40 questions.
+The trigger itself has no reserved place in the draw.
 
 The private logs and sample key remain sealed pending review. The receipt
 commits to the full summary, three compressed logs, public packet and
