@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild the 1494 ceiling in a fresh directory. No historical SAT data is trusted.
+# Rebuild the shared ceiling in a fresh directory. No historical SAT data is trusted.
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
 base=orbit-evolution-lab/experiments
@@ -27,6 +27,12 @@ check_module() {
 check_module "$here" Conditional
 if [[ ${1:-} == --pilot ]]; then exit 0; fi
 
+# One state relabeling per code and one set of covers for all three.
+lake build --wfail SmallMachineRemainder
+lake env leanchecker -v SmallMachineRemainder
+check_module "$here" ScannerStarts
+check_module "$here" ShortCovers
+
 # Test the fallback on a synthetic word with an empty penultimate layer.
 # This certificate is deliberately absent from the imports of Complete.
 (
@@ -43,4 +49,5 @@ PY
 check_module "$cache" FallbackControl
 LEAN_NUM_THREADS=1 lake env python3 -B -S "$here/covers/batch.py" "$cache" \
     --jobs "${OEL_JOBS:-2}"
-check_module "$here" Complete
+check_module "$here" Complete | tee "$cache/Complete.log"
+grep -Fxq "'Sixth1494.sharedBound' depends on axioms: [propext, Quot.sound]" "$cache/Complete.log"

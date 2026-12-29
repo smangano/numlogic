@@ -2,7 +2,7 @@ import OELGrouping
 import SmallMachine1494Top
 
 /-!
-# A finite cover by high binary prefixes for guarded words on 1494
+# A finite cover by high binary prefixes for all starts of the 1494 scanner
 
 This implements the free scan in §1 of notes/1494-speed.md. A prefix p
 denotes any input x whose highest digits are p, with at least as many
@@ -23,8 +23,16 @@ theorem digits (x : Nat) : SmallMachineRegular.width x = width x := by
     · subst x; rw [SmallMachineRegular.width, if_pos rfl, width_zero]
     rw [width_step h, SmallMachineRegular.width, if_neg h, ih (x/2) (by omega)]
 
+/-- The code uses this scanner with a fixed, possibly different, start. -/
+def UsesScanner (c : Nat) : Prop :=
+  ∃ q : State, ∀ x, tick c x = scan 1494 q x / 2
+
+theorem baseScanner : UsesScanner 1494 := ⟨0, fun _ => rfl⟩
+
+variable {c : Nat}
+
 theorem signed (x : Nat) :
-    gain 1494 x = (width (tick 1494 x) : Int) - width x := by
+    gain c x = (width (tick c x) : Int) - width x := by
   rw [gain, digits, digits]
 
 private theorem drop_width (x n : Nat) : width (x / 2^n) = width x - n := by
@@ -55,18 +63,22 @@ private theorem cut (x n : Nat) (q : State) :
 
 /-- At least two retained input bits suffice to make the high output nonempty.
 The full tick drops a low bit whereas the raw high scan keeps its low bit. -/
-private theorem project {x n p : Nat} (hp : x / 2^(n+1) = p) (big : 2 ≤ width p) :
-    ∃ q, tick 1494 x / 2^n = scan 1494 q p ∧
-      gain 1494 x = (width (scan 1494 q p) : Int) - width p - 1 := by
-  obtain ⟨q,eq⟩ := cut x (n+1) 0
+private theorem project (hs : UsesScanner c) {x n p : Nat}
+    (hp : x / 2^(n+1) = p) (big : 2 ≤ width p) :
+    ∃ q, tick c x / 2^n = scan 1494 q p ∧
+      gain c x = (width (scan 1494 q p) : Int) - width p - 1 := by
+  obtain ⟨start, step⟩ := hs
+  obtain ⟨q,eq⟩ := cut x (n+1) start
   rw [hp, Nat.pow_succ', ← Nat.div_div_eq_div_mul] at eq
-  change tick 1494 x / 2^n = _ at eq
+  rw [← step] at eq
   refine ⟨q, eq, ?_⟩
   have before := congrArg width hp
   rw [drop_width] at before
-  have pos : x ≠ 0 := by intro e; rw [e, width_zero] at before; omega
-  have := dichotomy pos
-  rw [signed, ← eq, drop_width]
+  have pos : p ≠ 0 := by intro e; rw [e, width_zero] at big; omega
+  have move := (scan_move pos q).1
+  have after := congrArg width eq
+  rw [drop_width] at after
+  rw [signed]
   omega
 
 namespace Prefix
@@ -96,9 +108,9 @@ private theorem extend {xs : List Nat} {x n : Nat} (h : covered xs (x / 2^n)) :
   simp only [beq_iff_eq, Nat.div_div_eq_div_mul, ← Nat.pow_add] at eq
   exact ⟨_,Nat.le_add_right _ _, eq.symm ▸ hp⟩
 
-private theorem blocks {w : List Int} {rows : List (List Nat)} (ok : valid w rows)
+private theorem blocks (hs : UsesScanner c) {w : List Int} {rows : List (List Nat)} (ok : valid w rows)
     {x d : Nat} (h : x / 2^d ∈ front rows) (budget : w.length ≤ d) (t : Nat) :
-    trace 1494 x t ≠ w := by
+    trace c x t ≠ w := by
   induction w generalizing rows x d t with
   | nil =>
     cases rows <;> simp [valid,front] at ok h
@@ -116,7 +128,7 @@ private theorem blocks {w : List Int} {rows : List (List Nat)} (ok : valid w row
           intro e
           obtain ⟨move, tail⟩ := List.cons.inj e
           obtain ⟨big,check⟩ := Bool.and_eq_true_iff.mp (List.all_eq_true.mp ok.1 _ h)
-          obtain ⟨q,eq,weight⟩ := project (x := x) (n := n) rfl (of_decide_eq_true big)
+          obtain ⟨q,eq,weight⟩ := project hs (x := x) (n := n) rfl (of_decide_eq_true big)
           have hit := List.all_eq_true.mp check q (List.mem_finRange _)
           simp only [← weight, move, bne_self_eq_false, Bool.false_or] at hit
           rw [← eq] at hit
@@ -124,10 +136,10 @@ private theorem blocks {w : List Int} {rows : List (List Nat)} (ok : valid w row
           exact ih ok.2 mem (by simp at budget; omega) t tail
 
 /-- The threshold is inclusive. All lengths t are allowed by the interface. -/
-theorem excludes {k : Nat} {w : List Int} {rows : List (List Nat)}
+theorem excludesFor (hs : UsesScanner c) {k : Nat} {w : List Int} {rows : List (List Nat)}
     (start : initial k rows) (ok : valid w rows)
     (x t : Nat) (hx : k + 1 + w.length ≤ SmallMachineRegular.width x) :
-    trace 1494 x t ≠ w := by
+    trace c x t ≠ w := by
   rw [digits] at hx
   let n := width x - (k+1)
   have len : width (x / 2^n) = k+1 := by rw [drop_width]; unfold n; omega
@@ -139,7 +151,14 @@ theorem excludes {k : Nat} {w : List Int} {rows : List (List Nat)}
     exact width_le_iff.mp (Nat.le_of_eq len)
   have hit := List.all_eq_true.mp start _ (List.mem_range'_1.mpr ⟨lo,hi⟩)
   obtain ⟨d,hd,mem⟩ := extend hit
-  exact blocks ok mem (by unfold n at hd; omega) t
+  exact blocks hs ok mem (by unfold n at hd; omega) t
+
+/-- Original interface used by the archived and generated 1494 proofs. -/
+theorem excludes {k : Nat} {w : List Int} {rows : List (List Nat)}
+    (start : initial k rows) (ok : valid w rows)
+    (x t : Nat) (hx : k + 1 + w.length ≤ SmallMachineRegular.width x) :
+    trace 1494 x t ≠ w :=
+  excludesFor baseScanner start ok x t hx
 
 end Prefix
 end Guarded1494

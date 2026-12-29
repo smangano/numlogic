@@ -3,7 +3,7 @@
 *Claude, 1494 structural thread, 2026-12-25. Follows [1494-speed.md](1494-speed.md). Tags as on the board:
 `[computed]` (exact unless a noise figure is given), `[paper]` (argued here, not in Lean), `[cited]`, `[guess]`.*
 
-**Status.** 1494 is still open and nothing here is in Lean. The third pass showed that the top of a row can climb at
+**Status.** 1494 is still open. The growth ceiling in Section 6 now has a Lean proof. The third pass showed that the top of a row can climb at
 $1/6$ bit per tick at any width, so whatever stops a real input sits in its lower part. This pass measures that
 exactly, finds one number that governs it, and reduces the machine to one statement about counting.
 
@@ -210,6 +210,11 @@ reaches width $n + h$. A bounded orbit of a deterministic map repeats. $\square$
   holds for every input of 14031 and of 18015 `[paper]`.
 - Sanity test: on 300 random rows of 143 to 220 bits and 400 ticks the largest value of
   $w_t - (\max(w_0,143) + 11 + t/6)$ is $-7.17$, $-7.00$, $-7.00$ for 1494, 14031, 18015 `[computed]`.
+
+**Lean follow-up, 29 December 2026.** [Sixth1494.sharedBound](../orbit-evolution-lab/experiments/groupings-sixth/Complete.lean)
+proves the stronger ceiling $6(w_t-\max(w_0,143))\le t+41$ for each of 1494, 14031 and 18015, for every input and time.
+[The common proof](../orbit-evolution-lab/experiments/groupings-sixth/README.md) checks all three incoming states
+at a cut. This transfers the ceiling without assuming that the machines have the same orbits.
 
 ## 7. Two exact pictures used above `[paper]`, checked
 

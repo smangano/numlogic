@@ -108,7 +108,7 @@ jobs:
           sudo apt-get install -y elan
           elan toolchain install "$(cat lean-toolchain)"
           lean --version
-      - name: Replay the 3/13 proof and the unconditional 1/6 bound for all 1494 inputs
+      - name: Replay 3/13 for 1494 and the shared 1/6 bound for 1494, 14031 and 18015
         env:
           OEL_JOBS: 3
         run: bash orbit-evolution-lab/experiments/groupings-sixth/replay.sh
