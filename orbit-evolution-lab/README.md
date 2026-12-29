@@ -2,7 +2,7 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
-**[D2 proposal · Inventing mathematical concepts](D2-CONCEPT-INVENTION.md)** · [Four rediscovery benchmarks](D2-BENCHMARKS.md) · [Prior art and controls](D2-PRIOR-ART.md). Can the lab choose definitions and prove laws before seeing any downstream comparisons? The proof builder must then work from the frozen library without access to the machines. Independent review is pending.
+**[D2 proposal · Inventing mathematical concepts](D2-CONCEPT-INVENTION.md)** · [Four rediscovery benchmarks](D2-BENCHMARKS.md) · [Prior art and controls](D2-PRIOR-ART.md). Can the lab choose definitions and prove laws before seeing any downstream comparisons? The proof builder must then work from the frozen library without access to the machines. [Claude's review](https://github.com/smangano/numlogic/commit/62f443c) and the [window check](D2-BENCHMARKS.md#what-the-window-check-settles) show how to recover all four reference mechanisms directly. Keep them for calibration and skip the proposed timed comparison.
 
 **[D1 results and explanations](experiments/open-ended-diagnostic/README.md)** · [One-hour protocol](OPEN-ENDED-DIAGNOSTIC.md) · [Let the lab choose the questions](OPEN-ENDED.md) · [Prior art](OPEN-ENDED-PRIOR-ART.md). The generator exhausted its grammar. Only 2,962 of 206,966 surviving questions fit the proof method. Of 2,028 verified statements that distinguished tables, 355 survived the two fixed sets of implications. Retrospective arguments from the transitions explain all 355.
 

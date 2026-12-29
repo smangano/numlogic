@@ -4,10 +4,10 @@
 
 | Checkpoint | Decision |
 |---|---|
-| Independent critique | Pending. Challenge the boundary between an invented concept and a supplied proof tool. |
+| Independent critique | [Claude's control](D2-BENCHMARKS.md#what-the-window-check-settles) reproduced. Short windows, pair reachability and anchored residues suffice for all four reference tests. |
 | Proposed examiner controls | Check that hand proofs work, aliases earn nothing and missing premises leave detectable gaps. |
-| Proposed direct comparison | Measure how far local implication mining and ordinary proof compression go. Retire the D1 benchmark for search comparisons if either covers it completely. |
-| Conditional search comparison | If a specific gap remains, test definition reuse, enumeration, random proposals and evolution. Preserve independently nominated discoveries. |
+| Timed D1 comparison | Retired before running. Preserve the four mechanisms as calibration cases. |
+| Possible next test | [Test whether an invented invariant closes a failed induction](D2-CONCEPT-INVENTION.md#decision-after-independent-criticism). Choosing a harder target still needs review. Preserve independently nominated discoveries. |
 
 The [open-ended architecture](OPEN-ENDED.md) remains a longer-term proposal. M16–M18 remain conditional.
 

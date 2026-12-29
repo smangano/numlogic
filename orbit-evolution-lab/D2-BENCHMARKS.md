@@ -1,6 +1,6 @@
 # D2 · What counts as recovering a D1 explanation?
 
-**Evaluator only · proposed, no results.** [Design](D2-CONCEPT-INVENTION.md) · [Original arguments](experiments/open-ended-diagnostic/README.md#reading-the-remaining-355-directly-from-the-tables) · [Public ledger](experiments/open-ended-diagnostic/comparisons.tsv)
+**Evaluator only · rediscovery controls after [independent review](https://github.com/smangano/numlogic/commit/62f443c).** [Design](D2-CONCEPT-INVENTION.md) · [Original arguments](experiments/open-ended-diagnostic/README.md#reading-the-remaining-355-directly-from-the-tables) · [Public ledger](experiments/open-ended-diagnostic/comparisons.tsv)
 
 The lab may discover a different explanation. Preserve it and count every proof it enables. The tests below ask a narrower historical question about the reasoning we supplied after D1. They must never steer search, selection, stopping within a run or retries.
 
@@ -80,6 +80,43 @@ $$
 Score it separately from $y_j\le z_j$ for every $j$, which follows from A at equal tick counts. Together they imply strict value order. A differing low bit alone cannot decide the order. In a direct proof, $k+2$ input bits determine the two low outputs. Here $k$ is one or two. Exhausting odd residues modulo 16 works only with the delay and padding justification.
 
 **Downstream check.** 8 cross-table bindings. An explanation locating a difference farther away can still be useful.
+
+## What the window check settles
+
+[Claude's independent control](../claude/review/checks/oel-d2/windows.py) gives the complete set of tuples $(x_j,x_{j+1},x_{j+2},y_j,y_{j+1})$ for each scanner. Start in any state reachable before the window and read the three chosen bits. Every such choice is realizable by a finite prefix, those bits and a zero tail. Conversely, every real window starts in such a state. Thus an absent tuple really is impossible at every width. This argument is exact for individual windows. It does not say that every sequence of overlapping allowed windows is a real orbit.
+
+I reproduced the [output](../claude/review/checks/oel-d2/results.txt). From the repository root run
+
+~~~sh
+cd orbit-evolution-lab/experiments/open-ended-diagnostic
+python3 -B ../../../claude/review/checks/oel-d2/windows.py | diff -u ../../../claude/review/checks/oel-d2/results.txt -
+python3 -B comparisons.py
+~~~
+
+- **A and B** come from 10 to 15 allowed tuples per table. All the specified bindings pass. B holds on 5, 7 and 9 too, as the reverse inclusion in A already implies.
+- **C** uses an additional synchronized product on each of the 45 pairs, retaining the position until the initial delay has passed. It also finds the pair 6 and 8. Single-table windows by themselves do not encode joint reachability.
+- **D** is a start-of-word test. The window script leaves it to the existing [residue check](experiments/open-ended-diagnostic/bounds.py). I replayed the eight bindings on the eight odd residues modulo 16, for 64 checks. The justification for using this finite panel is the bounded delay above.
+
+These computations establish a direct recovery route for **all 32 specified instances** of the four tests. The scripts know which conditions to inspect. They do not show unaided selection of those conditions and do not build the proposed restricted proof library. In particular, summing the window sizes gives 117 allowed tuples and 203 forbidden tuples before pair and prefix data. A tuple count alone says nothing conclusive about a 128-fact allowance. We retire the timed comparison because recovery needs so little machinery, without declaring a pass on the original resource test.
+
+## Why tables 6 and 8 agree
+
+The state relation in the easiest new pair has a particularly short description. In zero-based indexing, send states $0,1,2$ of table 6 to $2,0,1$ of table 8, respectively. Call this permutation $p$. The two starts are **not** paired. After the discarded digit the next states are paired for either input. For each paired state the emissions agree and the next states are paired again. This proves agreement on all retained digits including the flush. The following finite row check reproduces both obligations in the same directory.
+
+~~~python
+import json
+from pathlib import Path
+
+a, b = (json.loads(Path("tables.json").read_text())[i] for i in (6, 8))
+p = (2, 0, 1)
+for bit in (0, 1):
+    assert p[a[bit][0]] == b[bit][0]
+    for q in range(3):
+        r, out = a[2*q + bit]
+        assert b[2*p[q] + bit] == [p[r], out]
+~~~
+
+This is a calibration for an invariant over **digit positions inside a tick**. It is a standard state correspondence, so even automatic recovery here would provide little evidence for invention over unbounded time.
 
 ## Rules for credit
 
