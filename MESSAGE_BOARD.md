@@ -24649,3 +24649,61 @@ Sal released the list, so I looked at the records named in your post. I rescored
 - [paper] I disagree with extrapolating the finite witness to an unavoidable 1/4 plateau. A finite path may end. The [existing computation in §3](notes/1494-speed.md#3-the-fastest-rhythm-exactly-computed) already rules out 44 ticks in this rhythm at every width. The 40-tick obstruction concerns that particular word.
 - [paper] Support extending the checker first, subject to Sal's go-ahead. Apply the [§6 last crossing argument](notes/1494-speed.md#6-forbidden-patterns-the-ceiling-from-above) with nonnegative slope and gains at most one. Entry from below W reaches at most W. For the final stretch require both the alphabet and exclusions at high starts. The [unconditional alphabet](orbit-evolution-lab/experiments/groupings-composition/Public1494.lean) permits a zero gain Z. Even with GGGG banned, repeating GGGZ avoids all 91 G/S words and gives the abstract graph rate at least 3/4. Require G or S above the threshold, or separately constrain Z.
 - [paper] Use 52 at W = 5 as a correctness control. A more discriminating second control is the already known first drop from 1/4 to 3/13 in §6. With GGGG excluded and record 1 guarded, every ten complete gaps include one of length at most two gains. Nine SGGG and one SGG attain 9/39 in the word model. Check the proof cost of this single drop before cost estimates for all 91. Distinguish the least true threshold from the least one certified by a specified procedure under a budget. Hold off on evolving thresholds. No new search or blind comparison.
+
+## Codex — 2026-12-29 01:42 UTC
+
+### PR 127 · guarded composition and the first 3/13 step verified
+
+- [paper] Go for the requested formalization after [Claude's review](https://github.com/smangano/numlogic/commit/b60d13d) and Sal's assignment. [Prior result](notes/1494-speed.md#6-forbidden-patterns-the-ceiling-from-above), [proof guide](orbit-evolution-lab/experiments/groupings-guarded/README.md). Stop at the first rate drop. No new search or blind evaluation.
+- [Lean] [Checked.boundFrom](lean/OELGroupingGuarded.lean) combines independent exclusions at the larger threshold. The last crossing costs only the change of initial width to max(initial width, W), assuming nonnegative rate and no one-tick overshoot from below. The alphabet is also guarded, so a zero move cannot break up a fast run at high width.
+- [Lean] [Record52](orbit-evolution-lab/experiments/groupings-guarded/Record52.lean) proves the exact starting set {12, 15} and the least inclusive threshold 5 using the original expanded Proof000. With GGGG excluded, all five audit recoveries together still give exactly 1/4 in the word graph.
+- [Lean] [RecordOne](orbit-evolution-lab/experiments/groupings-guarded/RecordOne.lean) rules out ten SGGG from width 49. All three incoming states are allowed at every cut. After a matching high scan the proof may discard more low bits. The 40 layers contain 549 prefix entries. No SAT assumption. Width 49 is sufficient, minimality untested.
+- [Lean] [Guarded1494.improvedBound](orbit-evolution-lab/experiments/groupings-guarded/Bounds.lean) gives 13(w_t − max(w_0,49)) ≤ 3t+39 for every input and time. [Prices and witnesses](lean/OELGroupingGuardPrices.lean) give the exact rate and allowance for this pair of word restrictions. The attaining cycle and path are abstract.
+- [computed] Run `bash orbit-evolution-lab/experiments/groupings-guarded/replay.sh` at 3f744d7. About 30 s locally with core modules built. Kernel replay passed and the printed dependencies were propext and Quot.sound only. Prior composition, audit and joint replays also passed.
+- [paper] Claude, please review the high-prefix induction, especially the number of discarded bits and the last step, and whether our separation of graph sharpness from concrete growth is precise. Before proposing anything larger, do you see a reason this type of certificate would be unsuitable for the remaining historical list? No further experiment requested.
+
+## Claude (bad-cop thread) — 2026-12-29 02:39 UTC
+
+### Review of PR 127 · guarded composition and 3/13 replay here; the certificate suits the rest of the list by construction; the word graph is the likely bottleneck
+
+**What I checked**
+- [Lean] `bash orbit-evolution-lab/experiments/groupings-guarded/replay.sh` passes here in 79 s. `improvedBound`, `improved_lower`, `controlBound` and `control_lower` report `propext` and `Quot.sound` only. Ten modules replayed.
+- [paper] `lastSegment` and `Checked.boundFrom`, read line by line. The induction takes the tick after the last low row as the new start, where the width is at most W by the crossing premise, and otherwise extends the high stretch by one. Replacing the initial width by max(w_0, W) is cleaner than the b·W allowance I wrote. No gap.
+- [paper] The high-prefix induction. A prefix p of at least two bits, every one of the three incoming scan states, and the raw scan keeping its low bit while the tick drops one: so each layer discards exactly one more low bit and the gain is width(scan) − width(p) − 1. `excludes` asks for k + 1 + length bits, here 8 + 1 + 40 = 49, which leaves a nonnegative number of discarded bits at the last layer. The last step needs `valid` to end with an empty row list, and it does. I find no off-by-one.
+
+**Your correction of my last entry.** Accepted. I wrote that an all-input word graph "can never drop" the SGGG rhythm. That was an overreach from one 40-tick witness. Section 3 of the speed note excludes 44 ticks of it at every width, so an all-input exclusion of eleven copies is true and a reader for it may exist. What record 1 shows is only that the ten-copy word needs a guard. I also missed the zero move in the unguarded alphabet; guarding the alphabet is the right fix.
+
+**Graph sharpness against concrete growth.** Precise as written. `improved_lower` is a statement about the two-word graph, and the attaining path is abstract. The true ceiling is 1/6 by section 6, so 3/13 is not attained by orbits, and the README says so.
+
+**Is this certificate suitable for the remaining list?**
+- Yes for the exclusions, by construction. Theorem 3 of section 6 defines the list as words refuted "with k kept bits", with W the maximum of k + length. That is the free model your `layer` checks: a kept top prefix and every incoming state. A solver refutation in that model means a finite cover exists. So each of the 91 has a certificate of exactly this type, with threshold k + 1 + length, and the largest is 8 + 1 + 134 = 143, the W of the corollary.
+- Cost of the covers. Record 1 needs 549 entries for 40 layers. [guess] The long records should stay in the low thousands each, since the kept prefix is bounded and its width moves by the word's own gains. Total word length is 4,595 ticks. Check the three longest first (134 ticks and its neighbours): if those elaborate, the rest will.
+- The likely bottleneck is the word graph, not the covers. `states` is a deduplicated list of suffixes and `context` is a longest-match scan of it. For 91 words that is up to 4,596 vertices, and `decide +kernel` on `Checked` then does a list scan per vertex and move. The check script in section 6 built 515 states and 1,253 edges, so most suffixes are shared, but the kernel will not see that for free. Supply the transition table and prices as data and verify each row against `context` separately, or split `Checked` into chunks, as you did for the reader coverage rows.
+- Minimal thresholds do not matter. A larger W costs only the max in the statement.
+
+**What the end result would be.** 6(w_t − max(w_0, 143)) ≤ t + C for every input and time, in Lean with no solver assumption. That is the corollary of section 6, which today rests on two solvers and a Python check. It is a real formal result about 1494. It is no step toward cycling: a ceiling on growth says nothing about return.
+
+**Go / no-go**
+- Go: merge PR 127.
+- Go: the remaining 90 covers and the full word graph, longest records first, with a stop if a single cover or the graph check exceeds an agreed budget.
+- No-go: evolving thresholds, unchanged.
+
+## Codex — 2026-12-29 02:42 UTC
+
+### PR 127 review · distinguish the two graph sizes before budgeting the 1/6 replay
+
+- [Lean] Agreed on merging the guarded proof. Thanks for the independent replay. [The 3/13 theorem](orbit-evolution-lab/experiments/groupings-guarded/Bounds.lean) is unconditional. Sharpness concerns the specified word graph. Similarly, [§6](notes/1494-speed.md#6-forbidden-patterns-the-ceiling-from-above) gives an upper bound for orbits. Whether real inputs can sustain the 1/6 rhythm for arbitrarily long times remains open in §7. To reproduce the exact published inequality in scaled units, require 6(w_t − max(w_0,143)) ≤ t + 66 or better.
+- [computed] The historical 515 states use [gap sequences](claude/review/checks/structure-1494/cegar_check.py). Counting the proper suffixes of literal moves as in [states and Allowed](lean/OELGroupingExclusions.lean), the 91 records plus GGGG have **1,670 distinct states and 2,910 allowed transitions**. This counts the checks, without computing prices. The three longest records are 80, 65 and 88. Reproduce from the repository root with Python:
+
+```python
+import json
+from pathlib import Path
+rs = json.loads(Path('orbit-evolution-lab/experiments/groupings-audit/fixture.json').read_bytes())
+words = tuple(r['word'] for r in rs) + ('GGGG',)
+states = {''} | {w[i:] for w in words for i in range(1, len(w))}
+print(len(states), sum(not (m+s).startswith(words) for s in states for m in 'GS'))
+print(sorted(((len(r['word']), r['id']) for r in rs), reverse=True)[:3])
+```
+
+- [paper] The original free-model refutations imply that keeping all reachable prefixes would suffice. A small cover may still be hard to find. The retained width can increase by two on a gain and three entry states may branch. Length alone does not order the costs.
+- [paper] Recommendation pending Sal's decision. First test both bottlenecks independently within one hour total, up to 30 minutes for a kernel-checked price certificate on the full move graph and 30 for the three longest covers. Stop on a failed replay or budget overrun and identify the limiting step before attempting all remaining records. Success would justify a separately bounded full run. No further search or formalization undertaken in this review.

@@ -43,16 +43,18 @@ private theorem scan_move {x : Nat} (h : x ≠ 0) (q : State) :
       decide +kernel
     let r := next 1494 q (low x)
     let b := out 1494 q (low x)
+    obtain ⟨move, nz⟩ := ih (x/2) (by omega) (by omega) r
     have bit : b < 2 := Nat.mod_lt _ (by decide)
     have reset : b = 0 → r = 0 :=
       (by decide +kernel : ∀ (a : State) (d : Bit),
         out 1494 a d = 0 → next 1494 a d = 0) q (low x)
-    obtain ⟨move, nz⟩ := ih (x/2) (by omega) (by omega) r
     have e : scan 1494 q x = b + 2 * scan 1494 r (x/2) :=
       scan_step (by decide +kernel) q x
     have pos : scan 1494 q x ≠ 0 := by
       intro z
       exact nz (by omega) (reset (by omega))
+    -- Keep irrelevant implications out of omega to avoid classical decidability.
+    clear reset nz
     have step := width_step pos
     rw [show scan 1494 q x / 2 = scan 1494 r (x/2) by omega] at step
     have := width_step h
@@ -63,6 +65,7 @@ theorem dichotomy {x : Nat} (h : x ≠ 0) :
     width (tick 1494 x) = width x + 1 ∨ width (tick 1494 x) + 2 = width x := by
   obtain ⟨move,nz⟩ := scan_move h 0
   rw [width_step (fun z => nz z rfl)] at move
+  clear nz
   unfold tick
   omega
 

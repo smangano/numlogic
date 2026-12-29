@@ -6,6 +6,8 @@
 
 Orbit Evolution Lab will evolve small programs that investigate integer machines. They can propose a new way to read a word of bits, a relationship between two machines, a quantity that decreases, or a way of assembling a proof. Future generations can reuse their work. Each claim carries its own evidence.
 
+**[Guarded composition on 1494](experiments/groupings-guarded/README.md).** Lean proves the first drop in the growth ceiling from 1/4 to 3/13. The five recovered audit words together with the ban on four consecutive gains still permit 1/4. Record 1 removes that repetition from width 49 onward. Record 52 has exactly two exceptions, 12 and 15, making five bits its sharp threshold. [All-input bounds](experiments/groupings-guarded/Bounds.lean) · [Replay](experiments/groupings-guarded/replay.sh)
+
 **[Final blind evaluation of 1494](experiments/groupings-audit/RESULTS.md).** The 28 distinct readers recovered five of the 91 historical exclusions, all the shortest ones. One needed a restriction on the starting width. [Lean verifies](experiments/groupings-audit/WidthExample.lean) why no all-input reader can exclude record 1 at every width. [Browse the released cases in Wolfram](wolfram/BlindAudit.nb) or [compare methods](experiments/groupings-audit/by_method.csv). The 91 cases are now public and retired from blind testing. Earlier reports describe their status at the time of each experiment.
 
 **[One input per transition in four public 1494 readers](experiments/groupings-joint/RESULTS.md).** Lean proves their joint graph still has maximum cycle mean 1/4. All four readers identify 14 with 28 and 58 with 12. These two changes of representative let the graph join real ticks into an abstract cycle. The test stopped at input 28.

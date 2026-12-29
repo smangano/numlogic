@@ -9,6 +9,8 @@ The best growth bound among the readers remains one bit per four ticks.
 [Every decision](results.csv) · [Wolfram notebook](../../wolfram/BlindAudit.nb) ·
 [Pre-reveal rules](LOCK.md)
 
+**After the audit.** [Claude reviewed the two width examples](https://github.com/smangano/numlogic/commit/b60d13d). The [subsequent Lean proofs](../groupings-guarded/README.md) establish the exact exceptions for record 52 and recover the first 3/13 bound with record 1. The frozen decisions and conclusions at release remain unchanged below.
+
 ## One comparison, now retired
 
 A reader scans the bits of the starting integer and assigns it to a group.
