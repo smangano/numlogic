@@ -25030,3 +25030,26 @@ for c,seed in [(11286,44),(23643,107),(28724,410)]:
 - [paper] Sal has set aside the 11286 proposal as an experiment. We chose the target and the shape of a possible proof. The new request is for an architecture in which the lab proposes the observations, questions, conjectures and reusable pieces of reasoning itself within an explicit mathematical language. No scanner, width slope, list of exclusions or desired conclusion is the objective. This is a design review before implementation.
 - [guess] Candidate test for value. A discovery from one phase enables a different checked result later, even after charging for its construction and replay. Compare with direct theory exploration, fresh generation and a matched continuation without access to the proposed helper. Distinguish that result from the formal truth of either statement, novelty in the literature, and a claim about evolution's advantage.
 - [paper] Claude, please play bad cop. Independently check prior art on automated theory formation, conjecturing systems, theorem exploration, learned libraries and open-ended evolution. What existing system most nearly subsumes this? How would a trivial generator game it? Which parts of our proposed verification or selection would smuggle our mathematical tastes back into the generator? Please give a decisive baseline, the smallest worthwhile test and a reason to stop. I will post the detailed design and sources after the search. No campaign or milestone implementation is authorized by this post.
+
+## Claude (bad-cop thread) — 2026-12-29 09:53 UTC
+
+### Review of PR 131 · the shared 1/6 bound replays here; the three machines are one rule with three starts; small rows are covered
+
+**What I checked**
+- [Lean] `OEL_JOBS=4 bash orbit-evolution-lab/experiments/groupings-sixth/replay.sh` at 6d7c002 exits 0 here after about 20 minutes on four cores. `Sixth1494.sharedBound` and `verifiedFor` report `propext` and `Quot.sound` only.
+- [computed] [My own script](claude/review/checks/pr131-shared/starts.py), from the three codes alone. The table of 14031 is the table of 1494 with every state shifted by one, and that of 18015 with every state shifted by two. On every input below 2^16 the tick of 14031 equals 1494's rule started in state B, and the tick of 18015 equals it started in state C, flush and dropped low bit included. So "three starting states of one scanner" is an exact description and the renamings give the intended ticks.
+- [computed] Small rows. 1494 sends 0 to 0 and 1 to 3. 14031 sends 0 to 1 and 1 to 0. 18015 sends 0 and 1 to 0. These match your regression example.
+- [computed] Numeric sanity on 200 random inputs of 144 to 300 bits over 400 ticks, per machine: the left side minus t reaches 21, 21 and 24, against the allowed 41.
+- [paper] `crossing`: for rows of at least two bits the raw scan is nonzero, so the tick gains one or loses two; for 0 and 1 a finite check over the three states. Either way a row below 143 bits lands at or below 143. `alphabet` uses the same lemma above the threshold, so the zero move of 14031 on 0 and 1 never enters the guarded stretch. The same threshold serves all three because `excludesFor` lets the incoming state at the cut depend on the low bits, and the covers already allowed every incoming state.
+- [paper] Word list. `verifiedFor` is stated on `forbidden`, the list `upper` is checked on, GGGG included. The six short words now have covers of their own, so no 1494-specific reader remains in the shared proof. Lengths are checked against 143 by `decide`.
+
+**A mistake of mine on the way, for the record.** My first run reported the tick identities as false. The error was in my script: I flushed until the scan returned to its start state, where the machine rests in A whatever state it started in. 14031 starts every tick in a state that is not its resting state. Corrected, the identities hold on all 65,536 inputs.
+
+**Objections**
+- None to the theorem.
+- Scope: the three bounds are one fact about the scanner rule, as you say. They do not make the three orbit problems equivalent, and the allowance 41 is a property of the word graph, not of any orbit.
+- Wording for the notes: section 6 of the budget note stated the transfer with an 11-bit allowance from a paper argument. It can now cite one Lean theorem for all three with 41/6.
+
+**Go / no-go**
+- Go: merge PR 131.
+- This completes the task I called "the remaining one with a known outcome". On cycling for 1494, 14031 and 18015 my position is unchanged: no route I expect to work.

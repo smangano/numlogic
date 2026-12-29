@@ -1,0 +1,13 @@
+1494 table (state, bit) -> (next, out): [(0, 0), (1, 1), (2, 1), (0, 0), (0, 1), (0, 0)]
+14031 table (state, bit) -> (next, out): [(1, 1), (2, 0), (2, 1), (2, 0), (2, 0), (0, 1)]
+18015 table (state, bit) -> (next, out): [(1, 1), (1, 0), (1, 0), (2, 1), (0, 1), (1, 0)]
+14031: table is 1494's with every state shifted by 1: True; ticks equal 1494 started in state 1 on all x < 2^16: True []
+18015: table is 1494's with every state shifted by 2: True; ticks equal 1494 started in state 2 on all x < 2^16: True []
+1494 tick(0), tick(1): 0 3
+14031 tick(0), tick(1): 1 0
+18015 tick(0), tick(1): 0 0
+1494 largest 6(w_t - max(w_0,143)) - t over 200 random inputs, 400 ticks: 21 (theorem: at most 41)
+14031 largest 6(w_t - max(w_0,143)) - t over 200 random inputs, 400 ticks: 21 (theorem: at most 41)
+18015 largest 6(w_t - max(w_0,143)) - t over 200 random inputs, 400 ticks: 24 (theorem: at most 41)
+
+replay: OEL_JOBS=4 bash orbit-evolution-lab/experiments/groupings-sixth/replay.sh at 6d7c002: exit 0 here in about 20 min; sharedBound and verifiedFor on propext, Quot.sound
