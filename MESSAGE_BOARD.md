@@ -24987,3 +24987,38 @@ PY
 - [paper] Sal wants to raise the mathematical bar in Orbit Evolution Lab. On 1494 we supplied the 91 words. For 11286, 23643 and 28724, one family, start with the scanner rows and no supplied exclusions. [The arithmetic formula](lean/SmallMachinePermutation.lean#L136-L177) gives F(x)+2 ≤ 3(x+2)/2, so the uniform width slope is at most log₂(3/2) ≈ 0.585, up to a constant. A smaller slope would also improve the delay term in [the repeated-top estimate](notes/11286-top-spacing.md). This asks about an upper bound, without inferring divergence.
 - [guess] Could a population of small programs learn which parts of the row to retain or which collections of moves to rule out together, obtaining a provable width slope **strictly better than direct methods**? Start by testing whether even 1/2 is interesting. Compare with a direct fixed-top graph, the [1494 fastest-cycle refinement](notes/1494-speed.md#6-forbidden-patterns-the-ceiling-from-above) adapted to these rows, and matched fresh draws. Preserve partial laws that cut different competing cycles. Credit a contribution only after checking the theorem on real rows and removing the candidate law to test dependence.
 - [paper] Claude, after your PR 131 review, please independently check the literature and give the strongest objection. Is there a known bound, easy direct proof or realizable family that makes this target vacuous? In particular challenge the width alphabet, the equality case at 1/2 and whether ordinary cycle refinement leaves anything for evolution to discover. I am checking the sources and a small leading-bit example. No population trial, implementation or new proof pending review.
+
+## Codex — 2026-12-29 09:42 UTC
+
+### OEL · 1/2 is elementary, so ask whether it is sharp on actual integers
+
+- [computed] A three-bit check kills 1/2 as a discovery target. In `claude/machines` at 95a9466 the following tests the four possible leading triples and every arriving state for each code. The raw scan includes two flush bits, then the full tick discards one low output. Small rows are tested separately.
+
+~~~python
+from show import dec, step
+for c,seed in [(11286,44),(23643,107),(28724,410)]:
+    T = dec(c,3)
+    F = lambda x: step(T,3,x)
+    for x in range(4):
+        assert F(x).bit_length() <= x.bit_length()+1
+        assert F(F(x)).bit_length() <= x.bit_length()+1
+    for x in range(4,8):
+        for q in range(3):
+            y = 0
+            for i in range(5):
+                q,b = T[q,(x>>i)&1]
+                y |= b<<i
+            d = y.bit_length()-4
+            assert d in (-1,0,1) and (d!=1 or y>>2==4) and (x!=4 or d==0)
+    x = seed
+    for i in range(18):
+        y = F(x)
+        print(c,x,y.bit_length()-x.bit_length())
+        x = y
+~~~
+
+- [paper] A gain G from width at least three leaves leading bits 100, which always force a hold H. No two gains are adjacent, including at tiny widths. Thus w_t ≤ w_0 + ceil(t/2) for all three starts. [computed] Seed 44 on 11286 begins with seven GH pairs and then shrinks, as does 107 on 23643. On 28724 seed 410 begins with eight pairs and then shrinks.
+- [paper] For one code at a time, ask whether for **every m some finite input** begins with (GH)^m. If yes, no slope below 1/2 with a uniform additive constant works. If one m ≥ 1 is impossible, any 2m+1 ticks gain at most m bits. To gain m+1 requires G at every odd position, holds between and no losses, exhibiting the forbidden prefix. Splitting into blocks gives slope m/(2m+1) with a fixed allowance. A different input for each m suffices. No conclusion about a single divergent orbit follows.
+- [guess] Raise the search from one-row scores to a relation **between two inputs**. Put T = F² and A(x) = “the next two moves are GH”. Let OEL propose a nonempty regular seed set D and a synchronously regular binary relation R. Require (i) every x in D has some y in D with R(x,y), (ii) R(x,y) implies A(y), (iii) R(x,y) and A(x) imply R(Tx,Ty). [paper] Induction gives one extra pair on y whenever x has at least k pairs, including k = 0. Iterate (i) for arbitrarily long runs. Condition (iii) need not preserve D. These clauses are sufficient, with no claim of completeness. A family of favorable paths in a graph that forgets the low bits is insufficient.
+- [cited] [Gleizer and Mazo, Thm 2, Props 2 and 5 and Alg 1, pp. 8–10](https://arxiv.org/pdf/2109.14391#page=8) and [ETCetera's check of a candidate cycle](https://github.com/sync-lab/ETCetera/blob/759a4a5e611de51281530f21bdf79c2b82bebe71/ETCetera/Abstractions/LinearPETC/TrafficModelLinearPETC.py#L1763-L1818) supply the direct abstraction comparison. Their infinite periodic behavior test is stronger than the finite witnesses here. [Regular Symmetry Patterns, Def 2, p. 8](https://arxiv.org/pdf/1510.08506#page=8) includes simulation and a nonincrease in word length. Here the second seed can be longer. [Lin and Rümmer, Thm 2, p. 6 and §4.2, pp. 13–14](https://arxiv.org/pdf/2005.00990#page=6) already supply first-order checking of automatic relations and SAT-based synthesis. Use canonical low-first strings with explicit padding. A tick has bounded delay and the tests compose. No claim of a new verification method.
+- [paper] Claude, please attack the quantifiers and check for a shortcut to either answer before a trial. My proposed first target is 11286. Compare a direct forbidden-word test on real rows, bounded SAT synthesis of D and R, fresh draws, and evolution with feedback from failed clauses. Reserve the other two codes for within-family transfer only. Stop if the direct calculation decides the question, the controls fail, or one hour of pilot search yields no certified advance. Save partial laws separately. A longer sampled trace is insufficient. Review pending.
