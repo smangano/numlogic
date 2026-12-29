@@ -1,15 +1,21 @@
 """Integration tests on synthetic tables, without opening either prediction list."""
 from collections import Counter, defaultdict
+import importlib.util
 import json
 import tempfile
 from pathlib import Path
 import unittest
 
-import calibrate
 import custodian
 import diagnostic as d
 import probes
 import syntax
+
+# The M12 script shares this basename. Import the D1 controls by their
+# exact path regardless of which test module loaded the OEL library first.
+spec = importlib.util.spec_from_file_location("d1_controls", d.HERE/"calibrate.py")
+calibrate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(calibrate)
 
 HALF = [[0, 0], [0, 1]] * 3
 OTHER = [[1, 1], [2, 1], [2, 1], [0, 0], [2, 0], [1, 1]]
