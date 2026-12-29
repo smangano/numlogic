@@ -4,6 +4,8 @@
 
 ## Available now
 
+For the [final blind evaluation of 1494](../experiments/groupings-audit/RESULTS.md), open [BlindAudit.nb](BlindAudit.nb) and choose **Evaluation → Evaluate Notebook**. Keep [BlindAudit.wl](BlindAudit.wl) beside it. The viewer reads the [released table](../experiments/groupings-audit/results.csv) offline. The initial view shows record 21 at seed 2 with a 64-state cap. Switch to 128, select Directed and click record 52. Purple marks the sole word whose exclusion relies on the minimum starting width. Record 1 stays open for every reader.
+
 For the [directed growth experiment](../experiments/groupings-slope/RESULTS.md), open [DirectedSlope.nb](DirectedSlope.nb) and choose **Evaluation → Evaluate Notebook**. Keep [DirectedSlope.wl](DirectedSlope.wl) beside it. The viewer uses only the [saved summary](../experiments/groupings-slope/summary.json). Choose **First 1/4** and compare the memory cost at split 2 with split 29. The open circle at split 30 gives only the verified reader size. Its rate is unknown. The beam table separates the sizes reached from the allowed budgets.
 
 For the [direct reduction experiment](../experiments/groupings-reduction/RESULTS.md), open [GroupingReduction.nb](GroupingReduction.nb) and choose **Evaluation → Evaluate Notebook**. Keep [GroupingReduction.wl](GroupingReduction.wl) beside it. The viewer reads the [saved timelines](../experiments/groupings-reduction/verified/view.json) offline. Start at seed 13 and move the slider back to batches 20–24. Watch the current reader return from 71 states to 66, then drop to 64 and 56. **First minimum** takes you to batch 46, where the search reached 14 states. Change seeds to see which walks stopped above 14.

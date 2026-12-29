@@ -66,6 +66,8 @@ jobs:
         run: bash orbit-evolution-lab/experiments/groupings-composition/replay.sh
       - name: Verify the joint transition cycle in the four public readers
         run: bash orbit-evolution-lab/experiments/groupings-joint/replay.sh
+      - name: Verify the released 1494 audit and kernel-check its width example
+        run: bash orbit-evolution-lab/experiments/groupings-audit/replay.sh
       - name: Check the directed slope witnesses, controls and beam decisions
         working-directory: orbit-evolution-lab/experiments/groupings-slope
         run: |
