@@ -1,0 +1,191 @@
+{
+ "date": "2026-12-29",
+ "nonce": "b6ff35000410843bf774d165388b39203c4db71d93cf5920",
+ "predictions": [
+  {
+   "example": "Some table never gains a bit in one tick (its last flush output is 0).",
+   "templates": [
+    "S - <= wA1x wA0x any",
+    "S - < wA1x +wA0x any",
+    "S wide <= wA1x wA0x any",
+    "S wide < wA1x +wA0x any",
+    "S even <= wA1x wA0x any",
+    "S odd <= wA1x wA0x any"
+   ]
+  },
+  {
+   "example": "Some table gains exactly one bit every tick, so every start escapes.",
+   "templates": [
+    "S - = wA1x +wA0x any",
+    "S - < wA0x wA1x any",
+    "S wide = wA1x +wA0x any",
+    "S wide < wA0x wA1x any",
+    "S - <= +wA0x wA1x any"
+   ]
+  },
+  {
+   "example": "Some table sends every input to 0 within a few ticks.",
+   "templates": [
+    "S - = vA1x 0 any",
+    "S - = vA2x 0 any",
+    "S - = vA3x 0 any",
+    "S - = wA1x 0 any",
+    "S - = pA1x 0 any",
+    "S - <= vA1x 0 any",
+    "S - < vA1x 1 any"
+   ]
+  },
+  {
+   "example": "Some table's tick is idempotent or eventually constant: a further tick changes nothing.",
+   "templates": [
+    "S - = vA2x vA1x any",
+    "S - = vA3x vA2x any",
+    "S - = vA4x vA3x any",
+    "S - = vA3x vA1x any",
+    "S - = vA4x vA2x any",
+    "S - = vA6x vA5x any",
+    "S - = vA5x vA4x any"
+   ]
+  },
+  {
+   "example": "Some table's tick is an involution or has a short universal period.",
+   "templates": [
+    "S - = vA2x vA0x any",
+    "S - = vA3x vA0x any",
+    "S - = vA4x vA0x any",
+    "S - = vA6x vA0x any",
+    "S - = vA1x vA0x any"
+   ]
+  },
+  {
+   "example": "Some table's tick never increases the value (a shift-like map).",
+   "templates": [
+    "S - <= vA1x vA0x any",
+    "S wide < vA1x vA0x any",
+    "S wide <= vA1x vA0x any",
+    "S odd < vA1x vA0x any",
+    "S odd <= vA1x vA0x any"
+   ]
+  },
+  {
+   "example": "Some table's tick never decreases the value or the width.",
+   "templates": [
+    "S - <= vA0x vA1x any",
+    "S - <= wA0x wA1x any",
+    "S wide <= wA0x wA1x any",
+    "S wide <= vA0x vA1x any"
+   ]
+  },
+  {
+   "example": "Some table preserves the width exactly.",
+   "templates": [
+    "S - = wA1x wA0x any",
+    "S wide = wA1x wA0x any",
+    "S - = wA2x wA0x any"
+   ]
+  },
+  {
+   "example": "Some table never increases, or exactly preserves, the number of ones.",
+   "templates": [
+    "S - <= pA1x pA0x any",
+    "S - = pA1x pA0x any",
+    "S - <= pA0x pA1x any",
+    "S - <= pA1x wA0x any",
+    "S - <= pA1x +wA0x any"
+   ]
+  },
+  {
+   "example": "Some table's result ignores the lowest input bit.",
+   "templates": [
+    "P tail = vA1x vA1y any",
+    "P tail = vA2x vA2y any",
+    "P tail = wA1x wA1y any",
+    "P tail = pA1x pA1y any",
+    "P tail = lA1x lA1y any",
+    "P tail = hA1x hA1y any"
+   ]
+  },
+  {
+   "example": "Some table's width after a tick depends only on the input width.",
+   "templates": [
+    "P width = wA1x wA1y any",
+    "P width = wA2x wA2y any",
+    "P tail = wA2x wA2y any"
+   ]
+  },
+  {
+   "example": "Two sampled tables compute the same tick map from state 0, or agree in an observation of it.",
+   "templates": [
+    "T - = vA1x vB1x any",
+    "T - = vA2x vB2x any",
+    "T - = wA1x wB1x any",
+    "T - = pA1x pB1x any",
+    "T - = lA1x lB1x any",
+    "T - = hA1x hB1x any",
+    "T - = wA2x wB2x any",
+    "T wide = vA1x vB1x any",
+    "T even = vA1x vB1x any",
+    "T odd = vA1x vB1x any"
+   ]
+  },
+  {
+   "example": "One sampled table is pointwise below another, in value, width or number of ones.",
+   "templates": [
+    "T - <= vA1x vB1x any",
+    "T - <= vB1x vA1x any",
+    "T - <= wA1x wB1x any",
+    "T - <= wB1x wA1x any",
+    "T - <= pA1x pB1x any",
+    "T - <= pB1x pA1x any"
+   ]
+  },
+  {
+   "example": "Some table's result has a fixed low end.",
+   "templates": [
+    "S - = lA1x 0 any",
+    "S - <= lA1x 1 any",
+    "S - <= lA1x 2 any",
+    "S - = lA2x 0 any",
+    "S - <= lA2x 1 any",
+    "S even = lA1x 0 any",
+    "S odd = lA1x 0 any",
+    "S - = lA1x lA0x any"
+   ]
+  },
+  {
+   "example": "Some table has a bounded image.",
+   "templates": [
+    "S - <= vA1x 1 any",
+    "S - <= vA1x 2 any",
+    "S - <= wA1x 1 any",
+    "S - <= wA1x 2 any",
+    "S - <= pA1x 1 any",
+    "S - <= pA1x 2 any",
+    "S - <= vA2x 1 any",
+    "S - <= vA2x 2 any",
+    "S - <= wA2x 1 any",
+    "S - <= wA2x 2 any"
+   ]
+  },
+  {
+   "example": "Some table keeps the low or high end fixed between two times.",
+   "templates": [
+    "S - = lA2x lA1x any",
+    "S - = lA3x lA2x any",
+    "S - = lA3x lA1x any",
+    "S - = hA2x hA1x any",
+    "S - = hA1x hA0x any",
+    "S wide = hA1x hA0x any"
+   ]
+  },
+  {
+   "example": "Some table loses at least one bit per tick on rows of four or more.",
+   "templates": [
+    "S wide < wA1x wA0x any",
+    "S wide < wA2x wA0x any",
+    "S wide < wA2x wA1x any",
+    "S wide <= +wA1x wA0x any"
+   ]
+  }
+ ]
+}
