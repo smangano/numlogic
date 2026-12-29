@@ -6,7 +6,7 @@
 
 Orbit Evolution Lab will evolve small programs that investigate integer machines. They can propose a new way to read a word of bits, a relationship between two machines, a quantity that decreases, or a way of assembling a proof. Future generations can reuse their work. Each claim carries its own evidence.
 
-**[Unconditional growth bound for 1494](experiments/groupings-sixth/README.md).** [Lean](experiments/groupings-sixth/Complete.lean) now proves $6(w_t-\max(w_0,143))\le t+41$ for every input and time. The original search supplied the 91 words. The proof verifies them directly against the scanner and reduces the additive allowance from 11 to $41/6$ bits. Eventual cycling remains open.
+**[Shared growth bound for 1494, 14031 and 18015](experiments/groupings-sixth/README.md).** [Lean](experiments/groupings-sixth/Complete.lean) now proves $6(w_t-\max(w_0,143))\le t+41$ for every input and time. The original search supplied the 91 words. The proof checks all three starting states of the same scanner and reduces the additive allowance from 11 to $41/6$ bits. Eventual cycling remains open.
 
 **[Guarded composition on 1494](experiments/groupings-guarded/README.md).** Lean proves the first drop in the growth ceiling from 1/4 to 3/13. The five recovered audit words together with the ban on four consecutive gains still permit 1/4. Record 1 removes that repetition from width 49 onward. Record 52 has exactly two exceptions, 12 and 15, making five bits its sharp threshold. [All-input bounds](experiments/groupings-guarded/Bounds.lean) · [Replay](experiments/groupings-guarded/replay.sh)
 

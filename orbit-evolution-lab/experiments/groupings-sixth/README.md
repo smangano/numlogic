@@ -1,12 +1,12 @@
-# A kernel-checked growth bound for machine 1494
+# One growth bound for machines 1494, 14031 and 18015
 
 [All-input theorem](Complete.lean) · [The 91 words](SixthWords.lean) ·
 [Graph certificate](GraphUpper.lean) · [Matching graph witnesses](GraphLower.lean) ·
 [Exclusion proofs](covers/) · [Replay](#replay)
 
-Let $w_t$ be the binary width after $t$ ticks, with zero assigned width
-zero. For **every natural number as input and every time**,
-[`Sixth1494.bound`](Complete.lean) proves
+Fix any of the three machines. Let $w_t$ be the binary width after $t$
+ticks, with zero assigned width zero. For **every natural number as
+input and every time**, [`Sixth1494.sharedBound`](Complete.lean) proves
 
 $$
 6\bigl(w_t-\max(w_0,143)\bigr)\le t+41.
@@ -15,6 +15,29 @@ $$
 For example, an input of 200 bits can have at most 225 bits after
 109 ticks, since $(109+41)/6=25$. This ceiling still permits unbounded
 growth. Whether every orbit eventually repeats remains open.
+
+## Why the same proof works three times
+
+All three machines scan from the low bit, then discard the low output.
+After [renaming states](ScannerStarts.lean), 1494 starts each scan in A,
+14031 in B and 18015 in C. The renaming also checks what the scanner
+emits on the zeros above the input. Each machine keeps its own start
+state throughout the orbit.
+
+When a proof keeps only the leading bits, the unexamined lower bits
+determine which state arrives at the cut. The [prefix check](../../../lean/OELGroupingGuardPrefixes.lean)
+already tests **every** incoming state on each move. Changing the start
+therefore requires no change to the stored prefix layers. For example,
+the first layer for four consecutive gains (GGGG) keeps just the
+binary prefixes `10` and `11`. A first gain yields `1110` or `1111`,
+so the proof keeps just `111`. Two more gains force `11101` and then
+`1110100`. No arrival state then permits a fourth gain. This cover
+suffices from width 13, well below the common threshold of 143.
+
+The differences at small widths matter. On 14031 the integers 0 and 1
+form a two-cycle. The proof checks both small inputs in all three
+scanner states. From width two onward each tick gains one bit or loses
+two, so a row crossing 143 from below must hit 143 exactly.
 
 There are two different proof obligations in
 [the earlier SAT and paper argument, §6](../../../notes/1494-speed.md#6-forbidden-patterns-the-ceiling-from-above).
@@ -32,29 +55,34 @@ search, or the completeness of the list as a catalogue of impossible moves.
 
 | Records | Count | Proof |
 |---|---:|---|
-| 7, 21, 22, 24 | 4 | [One reader](../groupings-guarded/Record52.lean) excludes these at every width. |
-| 52 | 1 | The same reader and a [small-input check](../groupings-guarded/Record52.lean) give a sharp threshold of 5. |
+| 7, 21, 22, 24 | 4 | [Short covers](ShortCovers.lean) suffice from widths 16, 18, 15 and 17 respectively. |
+| 52 | 1 | A short cover suffices from width 17. |
 | 1 | 1 | [Leading prefixes](../groupings-guarded/RecordOne.lean) suffice from width 49. |
 | 65, 80, 88 | 3 | The [pilot](covers/) checks widths 126, 143 and 121 respectively. |
 | [Remaining records](covers/remaining.csv) | 82 | For each word of length $L$, [prefix covers](covers/build.py) suffice from width $9+L$. |
 
-The separate ban on GGGG holds at every width. The [pilot theorem](Conditional.lean)
-removed the first nine records by filtering the list. In [Complete.lean](Complete.lean)
-each new proof supplies its own word and starting width. Lean checks that
-every threshold is at most 143 and that the list of actual words is equal
-to the entire filtered list, in order. A mistaken record number or an
-omitted word cannot justify the conclusion.
+The five short records and the separate GGGG ban use 66 prefix entries.
+For 1494 alone, [the original reader](../groupings-guarded/Record52.lean)
+also proves the GGGG ban and four exclusions at every width and the
+sharp threshold of 5 for record 52. The [pilot](Conditional.lean) retains
+these stronger statements for that machine.
+
+In [Complete.lean](Complete.lean) Lean removes the six short words from
+the graph list and compares the remaining 86 with the words of the
+existing covers, in order. It checks $9+L \le 143$ for every word of
+length $L$. The longest has 134 moves. No sharp threshold for the
+other two machines is required.
 
 To allow small inputs, [the last crossing argument](../../../lean/OELGroupingGuarded.lean)
 uses only the final stretch that stays at or above 143 bits. A move can
 gain at most one bit, so a crossing from below enters at exactly 143.
 If the orbit finishes below the threshold the bound already holds.
-The earlier [3/13 bound](../groupings-guarded/README.md) still has a
+On 1494 the earlier [3/13 bound](../groupings-guarded/README.md) still has a
 smaller starting threshold and can be tighter at short times.
 
 ## Timing and scope
 
-Both checks passed. Each had a 30-minute budget, run in parallel on the
+The original 1494 pilot had two checks with 30-minute budgets, run in parallel on the
 Mac Studio. From the start of the pilot at 02:44:36 UTC on 29 December
 2026 the graph and matching witnesses took under seven minutes to develop
 and check. The three exclusions finished kernel replay after 10 minutes
@@ -154,8 +182,9 @@ the local parallelism. Add `--keep` to retain the temporary directory
 with all 82 generated Lean modules and per-record logs. For just the
 earlier feasibility checks use `--pilot`.
 
-The scripts regenerate the data, compare the sources to checked-in files
-or their [recorded hashes](covers/remaining.csv), compile with warnings
-treated as errors and independently replay each proof with `leanchecker`.
-The hashes check reproducibility only. The final theorem reports just
-`propext` and `Quot.sound`. No SAT solver is required.
+The scripts regenerate the graph and long covers, compare the sources to
+checked-in files or their [recorded hashes](covers/remaining.csv), compile
+with warnings treated as errors and replay each proof with `leanchecker`.
+Lean checks the six short covers directly from [their lists](ShortCovers.lean).
+The hashes check reproducibility only. The replay checks that the shared
+theorem reports just `propext` and `Quot.sound`. No SAT solver is required.

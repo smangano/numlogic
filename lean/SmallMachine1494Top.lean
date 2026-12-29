@@ -32,7 +32,9 @@ theorem width_step {x : Nat} (h : x ≠ 0) : width x = width (x/2) + 1 := by
 
 theorem zero : tick 1494 0 = 0 := by decide +kernel
 
-private theorem scan_move {x : Nat} (h : x ≠ 0) (q : State) :
+/-- The raw width alternatives hold for every starting state, before
+discarding the low output bit. Only a non-A start can erase the row. -/
+theorem scan_move {x : Nat} (h : x ≠ 0) (q : State) :
     (width (scan 1494 q x) = width x + 2 ∨ width (scan 1494 q x) + 1 = width x) ∧
     (scan 1494 q x = 0 → q ≠ 0) := by
   induction x using Nat.strongRecOn generalizing q with

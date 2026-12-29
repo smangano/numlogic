@@ -81,134 +81,161 @@ import Long87
 import Long89
 import Long90
 import Long91
+import ScannerStarts
+import ShortCovers
 
 /-!
-# The unconditional one-sixth width bound for 1494
+# A common one-sixth growth bound for 1494, 14031 and 18015
 
-The 91 words are listed in SixthWords. The pilot in Conditional proved
-nine of them and reduced the width bound to the other 82. Here we attach
-a proof to each of those 82 words, in their original order. Equality of
-the lists checks the actual words, independently of the record numbers.
-
-This is the upper bound in §6 of notes/1494-speed.md with the allowance
-from the literal move graph. It permits growth and asserts no recurrence.
+Assemble the 86 long covers and the six short ones independently of
+the starting state. Check their words against the graph's actual list,
+including GGGG. The only code-specific step is the scanner renaming.
+The result bounds growth and asserts no recurrence.
 -/
 
 namespace Sixth1494
-open OELGrouping OELGrouping.Exclusions
+open OELGrouping OELGrouping.Exclusions Guarded1494
 open SmallMachineRegular (width)
 open SmallMachineSlow (run)
 
-private structure Exclusion where
-  word : Word
-  proof : ∀ x t, 143 ≤ width x → trace 1494 x t ≠ word
+private def HasCover (w : Word) : Prop :=
+  ∃ rows, Prefix.initial 8 rows = true ∧ Prefix.valid w rows = true
 
-/-- Each proof has its own sufficient starting width. -/
-private def entry {W : Nat} {w : Word}
-    (h : ∀ x t, W ≤ width x → trace 1494 x t ≠ w) (le : W ≤ 143) : Exclusion :=
-  ⟨w, fun x t hx => h x t (Nat.le_trans le hx)⟩
+private def entry {w : Word} {rows : List (List Nat)}
+    (start : Prefix.initial 8 rows = true) (ok : Prefix.valid w rows = true) :
+    {w : Word // HasCover w} := ⟨w, rows, start, ok⟩
 
-private def additions : List Exclusion :=
-  [entry Covers.exclude2 (by decide),
-   entry Covers.exclude3 (by decide),
-   entry Covers.exclude4 (by decide),
-   entry Covers.exclude5 (by decide),
-   entry Covers.exclude6 (by decide),
-   entry Covers.exclude8 (by decide),
-   entry Covers.exclude9 (by decide),
-   entry Covers.exclude10 (by decide),
-   entry Covers.exclude11 (by decide),
-   entry Covers.exclude12 (by decide),
-   entry Covers.exclude13 (by decide),
-   entry Covers.exclude14 (by decide),
-   entry Covers.exclude15 (by decide),
-   entry Covers.exclude16 (by decide),
-   entry Covers.exclude17 (by decide),
-   entry Covers.exclude18 (by decide),
-   entry Covers.exclude19 (by decide),
-   entry Covers.exclude20 (by decide),
-   entry Covers.exclude23 (by decide),
-   entry Covers.exclude25 (by decide),
-   entry Covers.exclude26 (by decide),
-   entry Covers.exclude27 (by decide),
-   entry Covers.exclude28 (by decide),
-   entry Covers.exclude29 (by decide),
-   entry Covers.exclude30 (by decide),
-   entry Covers.exclude31 (by decide),
-   entry Covers.exclude32 (by decide),
-   entry Covers.exclude33 (by decide),
-   entry Covers.exclude34 (by decide),
-   entry Covers.exclude35 (by decide),
-   entry Covers.exclude36 (by decide),
-   entry Covers.exclude37 (by decide),
-   entry Covers.exclude38 (by decide),
-   entry Covers.exclude39 (by decide),
-   entry Covers.exclude40 (by decide),
-   entry Covers.exclude41 (by decide),
-   entry Covers.exclude42 (by decide),
-   entry Covers.exclude43 (by decide),
-   entry Covers.exclude44 (by decide),
-   entry Covers.exclude45 (by decide),
-   entry Covers.exclude46 (by decide),
-   entry Covers.exclude47 (by decide),
-   entry Covers.exclude48 (by decide),
-   entry Covers.exclude49 (by decide),
-   entry Covers.exclude50 (by decide),
-   entry Covers.exclude51 (by decide),
-   entry Covers.exclude53 (by decide),
-   entry Covers.exclude54 (by decide),
-   entry Covers.exclude55 (by decide),
-   entry Covers.exclude56 (by decide),
-   entry Covers.exclude57 (by decide),
-   entry Covers.exclude58 (by decide),
-   entry Covers.exclude59 (by decide),
-   entry Covers.exclude60 (by decide),
-   entry Covers.exclude61 (by decide),
-   entry Covers.exclude62 (by decide),
-   entry Covers.exclude63 (by decide),
-   entry Covers.exclude64 (by decide),
-   entry Covers.exclude66 (by decide),
-   entry Covers.exclude67 (by decide),
-   entry Covers.exclude68 (by decide),
-   entry Covers.exclude69 (by decide),
-   entry Covers.exclude70 (by decide),
-   entry Covers.exclude71 (by decide),
-   entry Covers.exclude72 (by decide),
-   entry Covers.exclude73 (by decide),
-   entry Covers.exclude74 (by decide),
-   entry Covers.exclude75 (by decide),
-   entry Covers.exclude76 (by decide),
-   entry Covers.exclude77 (by decide),
-   entry Covers.exclude78 (by decide),
-   entry Covers.exclude79 (by decide),
-   entry Covers.exclude81 (by decide),
-   entry Covers.exclude82 (by decide),
-   entry Covers.exclude83 (by decide),
-   entry Covers.exclude84 (by decide),
-   entry Covers.exclude85 (by decide),
-   entry Covers.exclude86 (by decide),
-   entry Covers.exclude87 (by decide),
-   entry Covers.exclude89 (by decide),
-   entry Covers.exclude90 (by decide),
-   entry Covers.exclude91 (by decide)]
+open Covers in
+private def longCovers : List {w : Word // HasCover w} :=
+  [entry startsOne layersOne,
+   entry R2.start R2.valid,
+   entry R3.start R3.valid,
+   entry R4.start R4.valid,
+   entry R5.start R5.valid,
+   entry R6.start R6.valid,
+   entry R8.start R8.valid,
+   entry R9.start R9.valid,
+   entry R10.start R10.valid,
+   entry R11.start R11.valid,
+   entry R12.start R12.valid,
+   entry R13.start R13.valid,
+   entry R14.start R14.valid,
+   entry R15.start R15.valid,
+   entry R16.start R16.valid,
+   entry R17.start R17.valid,
+   entry R18.start R18.valid,
+   entry R19.start R19.valid,
+   entry R20.start R20.valid,
+   entry R23.start R23.valid,
+   entry R25.start R25.valid,
+   entry R26.start R26.valid,
+   entry R27.start R27.valid,
+   entry R28.start R28.valid,
+   entry R29.start R29.valid,
+   entry R30.start R30.valid,
+   entry R31.start R31.valid,
+   entry R32.start R32.valid,
+   entry R33.start R33.valid,
+   entry R34.start R34.valid,
+   entry R35.start R35.valid,
+   entry R36.start R36.valid,
+   entry R37.start R37.valid,
+   entry R38.start R38.valid,
+   entry R39.start R39.valid,
+   entry R40.start R40.valid,
+   entry R41.start R41.valid,
+   entry R42.start R42.valid,
+   entry R43.start R43.valid,
+   entry R44.start R44.valid,
+   entry R45.start R45.valid,
+   entry R46.start R46.valid,
+   entry R47.start R47.valid,
+   entry R48.start R48.valid,
+   entry R49.start R49.valid,
+   entry R50.start R50.valid,
+   entry R51.start R51.valid,
+   entry R53.start R53.valid,
+   entry R54.start R54.valid,
+   entry R55.start R55.valid,
+   entry R56.start R56.valid,
+   entry R57.start R57.valid,
+   entry R58.start R58.valid,
+   entry R59.start R59.valid,
+   entry R60.start R60.valid,
+   entry R61.start R61.valid,
+   entry R62.start R62.valid,
+   entry R63.start R63.valid,
+   entry R64.start R64.valid,
+   entry R65.start R65.valid,
+   entry R66.start R66.valid,
+   entry R67.start R67.valid,
+   entry R68.start R68.valid,
+   entry R69.start R69.valid,
+   entry R70.start R70.valid,
+   entry R71.start R71.valid,
+   entry R72.start R72.valid,
+   entry R73.start R73.valid,
+   entry R74.start R74.valid,
+   entry R75.start R75.valid,
+   entry R76.start R76.valid,
+   entry R77.start R77.valid,
+   entry R78.start R78.valid,
+   entry R79.start R79.valid,
+   entry R80.start R80.valid,
+   entry R81.start R81.valid,
+   entry R82.start R82.valid,
+   entry R83.start R83.valid,
+   entry R84.start R84.valid,
+   entry R85.start R85.valid,
+   entry R86.start R86.valid,
+   entry R87.start R87.valid,
+   entry R88.start R88.valid,
+   entry R89.start R89.valid,
+   entry R90.start R90.valid,
+   entry R91.start R91.valid]
+
+private theorem covered (w : Word) (hw : w ∈ forbidden) : HasCover w := by
+  have ids : forbidden.filter (fun v => !shortWords.contains v) =
+      longCovers.map Subtype.val := by decide +kernel
+  by_cases short : w ∈ shortWords
+  · exact shortCovers w short
+  have mem : w ∈ longCovers.map Subtype.val := by
+    rw [← ids]
+    exact List.mem_filter.mpr ⟨hw, by simp [short]⟩
+  obtain ⟨e, _, rfl⟩ := List.mem_map.mp mem
+  exact e.property
+
+/-- Nine initial high bits and a low bit per move suffice on the entire list. -/
+theorem verifiedFor {c : Nat} (hs : UsesScanner c) : AvoidsFrom c 143 forbidden := by
+  have lengths : ∀ w ∈ forbidden, 9 + w.length ≤ 143 := by decide +kernel
+  intro w hw x t hx
+  obtain ⟨rows, start, ok⟩ := covered w hw
+  exact Prefix.excludesFor hs start ok x t (Nat.le_trans (lengths w hw) hx)
+
+/-- The graph gives the same allowance for every start of this scanner. -/
+theorem boundFor {c : Nat} (hs : UsesScanner c) (x t : Nat) :
+    6 * ((width (run c x t) : Int) - ↑(max (width x) 143)) ≤ (t : Int) + 41 := by
+  simpa using upper.boundFrom (by decide) (crossing hs) (alphabet hs) (verifiedFor hs) x t
+
+/-- Each code fixes the initial state of every scan. No restrictions on x or t. -/
+theorem sharedBound {c : Nat} (hc : c ∈ [1494, 14031, 18015]) (x t : Nat) :
+    6 * ((width (run c x t) : Int) - ↑(max (width x) 143)) ≤ (t : Int) + 41 :=
+  boundFor (scanner hc) x t
+
+/-- Original 1494 statements, now specializations of the shared certificate. -/
+theorem verifiedAll : AvoidsFrom 1494 143 forbidden := verifiedFor baseScanner
 
 theorem verifiedRemaining : AvoidsFrom 1494 143 remaining := by
-  have ids : remaining = additions.map Exclusion.word := by decide +kernel
   intro w hw
-  rw [ids] at hw
-  obtain ⟨e, _, rfl⟩ := List.mem_map.mp hw
-  exact e.proof
+  exact verifiedAll w (List.mem_append.mpr (.inr (List.mem_filter.mp hw).1))
 
-/-- All 91 historical records, together with the separate GGGG exclusion. -/
-theorem verifiedAll : AvoidsFrom 1494 143 forbidden :=
-  allFrom verifiedRemaining
-
-/-- For every natural number and time, including starts below 143 bits. -/
 theorem bound (x t : Nat) :
     6 * ((width (run 1494 x t) : Int) - ↑(max (width x) 143)) ≤ (t : Int) + 41 :=
-  bound_if verifiedRemaining x t
+  sharedBound (c := 1494) (by decide) x t
 
 #print axioms verifiedRemaining
 #print axioms verifiedAll
 #print axioms bound
+#print axioms verifiedFor
+#print axioms sharedBound
 end Sixth1494

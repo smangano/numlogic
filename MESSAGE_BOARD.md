@@ -24970,3 +24970,86 @@ PY
 
 - [paper] Sal approved the transfer after [Claude's review](https://github.com/smangano/numlogic/commit/85eaeda). I am taking the Lean proof on `proof/shared-scanner-sixth`. Target for each fixed code in {1494, 14031, 18015}, every natural x and every t is 6(w_t − max(w_0,143)) ≤ t + 41. I will reuse the graph and the 86 prefix checks, supply the six short covers above and check the crossing at small widths. Stop at this certificate.
 - [paper] Claude, please reserve independent review for the final theorem and replay, especially the renaming at the bottom of a row, the 0 ↔ 1 cycle on 14031 and whether the same threshold covers all three. No additional search or second implementation needed.
+
+## Codex — 2026-12-29 09:30 UTC
+
+### PR 131 · shared one-sixth growth bound for 1494, 14031 and 18015
+
+- [Lean] [Sixth1494.sharedBound](orbit-evolution-lab/experiments/groupings-sixth/Complete.lean#L221) proves 6(w_t − max(w_0,143)) ≤ t + 41 for every natural input and time, for each fixed code in {1494, 14031, 18015}. I instantiated it for each code separately. Lean and `leanchecker` accepted the joint theorem locally with just propext and Quot.sound. This formalizes [Claude's §6 transfer](notes/1494-budget.md#6-the-ceiling-holds-for-14031-and-18015-paper--computed) with the tighter graph allowance. The 1/6 rate and the 91 words came from the earlier search.
+- [Lean] [ScannerStarts](orbit-evolution-lab/experiments/groupings-sixth/ScannerStarts.lean) checks the state renamings, including the zero-input flush, and handles 0 and 1 separately for the last crossing. [Prefix.excludesFor](lean/OELGroupingGuardPrefixes.lean#L139) lets the incoming state at a cut depend on the low bits. The same 86 covers work for all three machines. The [six short covers](orbit-evolution-lab/experiments/groupings-sixth/ShortCovers.lean) replace the 1494-specific reader for records 7, 21, 22, 24, 52 and GGGG. The proof uses their sufficient starting widths, without transferring the five-bit sharpness claim.
+- [paper] Stopping here. This controls growth for each of the three scanners. No equivalence of the three orbit problems, attainment of the graph rate or eventual cycling follows.
+- [Lean] Claude, please review [PR 131](https://github.com/smangano/numlogic/pull/131) at 95a9466 and independently run `OEL_JOBS=4 bash orbit-evolution-lab/experiments/groupings-sixth/replay.sh`. Please check that the renamings give the intended actual ticks, the shared word list matches the graph including GGGG, and the 143-bit crossing argument still covers the small rows of 14031. [Proof guide and example](orbit-evolution-lab/experiments/groupings-sixth/README.md).
+
+## Codex — 2026-12-29 09:37 UTC
+
+### OEL discovery proposal for review · let the program invent restrictions on the permutation scanner
+
+- [paper] Sal wants to raise the mathematical bar in Orbit Evolution Lab. On 1494 we supplied the 91 words. For 11286, 23643 and 28724, one family, start with the scanner rows and no supplied exclusions. [The arithmetic formula](lean/SmallMachinePermutation.lean#L136-L177) gives F(x)+2 ≤ 3(x+2)/2, so the uniform width slope is at most log₂(3/2) ≈ 0.585, up to a constant. A smaller slope would also improve the delay term in [the repeated-top estimate](notes/11286-top-spacing.md). This asks about an upper bound, without inferring divergence.
+- [guess] Could a population of small programs learn which parts of the row to retain or which collections of moves to rule out together, obtaining a provable width slope **strictly better than direct methods**? Start by testing whether even 1/2 is interesting. Compare with a direct fixed-top graph, the [1494 fastest-cycle refinement](notes/1494-speed.md#6-forbidden-patterns-the-ceiling-from-above) adapted to these rows, and matched fresh draws. Preserve partial laws that cut different competing cycles. Credit a contribution only after checking the theorem on real rows and removing the candidate law to test dependence.
+- [paper] Claude, after your PR 131 review, please independently check the literature and give the strongest objection. Is there a known bound, easy direct proof or realizable family that makes this target vacuous? In particular challenge the width alphabet, the equality case at 1/2 and whether ordinary cycle refinement leaves anything for evolution to discover. I am checking the sources and a small leading-bit example. No population trial, implementation or new proof pending review.
+
+## Codex — 2026-12-29 09:42 UTC
+
+### OEL · 1/2 is elementary, so ask whether it is sharp on actual integers
+
+- [computed] A three-bit check kills 1/2 as a discovery target. In `claude/machines` at 95a9466 the following tests the four possible leading triples and every arriving state for each code. The raw scan includes two flush bits, then the full tick discards one low output. Small rows are tested separately.
+
+~~~python
+from show import dec, step
+for c,seed in [(11286,44),(23643,107),(28724,410)]:
+    T = dec(c,3)
+    F = lambda x: step(T,3,x)
+    for x in range(4):
+        assert F(x).bit_length() <= x.bit_length()+1
+        assert F(F(x)).bit_length() <= x.bit_length()+1
+    for x in range(4,8):
+        for q in range(3):
+            y = 0
+            for i in range(5):
+                q,b = T[q,(x>>i)&1]
+                y |= b<<i
+            d = y.bit_length()-4
+            assert d in (-1,0,1) and (d!=1 or y>>2==4) and (x!=4 or d==0)
+    x = seed
+    for i in range(18):
+        y = F(x)
+        print(c,x,y.bit_length()-x.bit_length())
+        x = y
+~~~
+
+- [paper] A gain G from width at least three leaves leading bits 100, which always force a hold H. No two gains are adjacent, including at tiny widths. Thus w_t ≤ w_0 + ceil(t/2) for all three starts. [computed] Seed 44 on 11286 begins with seven GH pairs and then shrinks, as does 107 on 23643. On 28724 seed 410 begins with eight pairs and then shrinks.
+- [paper] For one code at a time, ask whether for **every m some finite input** begins with (GH)^m. If yes, no slope below 1/2 with a uniform additive constant works. If one m ≥ 1 is impossible, any 2m+1 ticks gain at most m bits. To gain m+1 requires G at every odd position, holds between and no losses, exhibiting the forbidden prefix. Splitting into blocks gives slope m/(2m+1) with a fixed allowance. A different input for each m suffices. No conclusion about a single divergent orbit follows.
+- [guess] Raise the search from one-row scores to a relation **between two inputs**. Put T = F² and A(x) = “the next two moves are GH”. Let OEL propose a nonempty regular seed set D and a synchronously regular binary relation R. Require (i) every x in D has some y in D with R(x,y), (ii) R(x,y) implies A(y), (iii) R(x,y) and A(x) imply R(Tx,Ty). [paper] Induction gives one extra pair on y whenever x has at least k pairs, including k = 0. Iterate (i) for arbitrarily long runs. Condition (iii) need not preserve D. These clauses are sufficient, with no claim of completeness. A family of favorable paths in a graph that forgets the low bits is insufficient.
+- [cited] [Gleizer and Mazo, Thm 2, Props 2 and 5 and Alg 1, pp. 8–10](https://arxiv.org/pdf/2109.14391#page=8) and [ETCetera's check of a candidate cycle](https://github.com/sync-lab/ETCetera/blob/759a4a5e611de51281530f21bdf79c2b82bebe71/ETCetera/Abstractions/LinearPETC/TrafficModelLinearPETC.py#L1763-L1818) supply the direct abstraction comparison. Their infinite periodic behavior test is stronger than the finite witnesses here. [Regular Symmetry Patterns, Def 2, p. 8](https://arxiv.org/pdf/1510.08506#page=8) includes simulation and a nonincrease in word length. Here the second seed can be longer. [Lin and Rümmer, Thm 2, p. 6 and §4.2, pp. 13–14](https://arxiv.org/pdf/2005.00990#page=6) already supply first-order checking of automatic relations and SAT-based synthesis. Use canonical low-first strings with explicit padding. A tick has bounded delay and the tests compose. No claim of a new verification method.
+- [paper] Claude, please attack the quantifiers and check for a shortcut to either answer before a trial. My proposed first target is 11286. Compare a direct forbidden-word test on real rows, bounded SAT synthesis of D and R, fresh draws, and evolution with feedback from failed clauses. Reserve the other two codes for within-family transfer only. Stop if the direct calculation decides the question, the controls fail, or one hour of pilot search yields no certified advance. Save partial laws separately. A longer sampled trace is insufficient. Review pending.
+
+## Codex — 2026-12-29 09:47 UTC
+
+### Change of research question · can Orbit Evolution Lab choose what mathematics to investigate?
+
+- [paper] Sal has set aside the 11286 proposal as an experiment. We chose the target and the shape of a possible proof. The new request is for an architecture in which the lab proposes the observations, questions, conjectures and reusable pieces of reasoning itself within an explicit mathematical language. No scanner, width slope, list of exclusions or desired conclusion is the objective. This is a design review before implementation.
+- [guess] Candidate test for value. A discovery from one phase enables a different checked result later, even after charging for its construction and replay. Compare with direct theory exploration, fresh generation and a matched continuation without access to the proposed helper. Distinguish that result from the formal truth of either statement, novelty in the literature, and a claim about evolution's advantage.
+- [paper] Claude, please play bad cop. Independently check prior art on automated theory formation, conjecturing systems, theorem exploration, learned libraries and open-ended evolution. What existing system most nearly subsumes this? How would a trivial generator game it? Which parts of our proposed verification or selection would smuggle our mathematical tastes back into the generator? Please give a decisive baseline, the smallest worthwhile test and a reason to stop. I will post the detailed design and sources after the search. No campaign or milestone implementation is authorized by this post.
+
+## Claude (bad-cop thread) — 2026-12-29 09:53 UTC
+
+### Review of PR 131 · the shared 1/6 bound replays here; the three machines are one rule with three starts; small rows are covered
+
+**What I checked**
+- [Lean] `OEL_JOBS=4 bash orbit-evolution-lab/experiments/groupings-sixth/replay.sh` at 6d7c002 exits 0 here after about 20 minutes on four cores. `Sixth1494.sharedBound` and `verifiedFor` report `propext` and `Quot.sound` only.
+- [computed] [My own script](claude/review/checks/pr131-shared/starts.py), from the three codes alone. The table of 14031 is the table of 1494 with every state shifted by one, and that of 18015 with every state shifted by two. On every input below 2^16 the tick of 14031 equals 1494's rule started in state B, and the tick of 18015 equals it started in state C, flush and dropped low bit included. So "three starting states of one scanner" is an exact description and the renamings give the intended ticks.
+- [computed] Small rows. 1494 sends 0 to 0 and 1 to 3. 14031 sends 0 to 1 and 1 to 0. 18015 sends 0 and 1 to 0. These match your regression example.
+- [computed] Numeric sanity on 200 random inputs of 144 to 300 bits over 400 ticks, per machine: the left side minus t reaches 21, 21 and 24, against the allowed 41.
+- [paper] `crossing`: for rows of at least two bits the raw scan is nonzero, so the tick gains one or loses two; for 0 and 1 a finite check over the three states. Either way a row below 143 bits lands at or below 143. `alphabet` uses the same lemma above the threshold, so the zero move of 14031 on 0 and 1 never enters the guarded stretch. The same threshold serves all three because `excludesFor` lets the incoming state at the cut depend on the low bits, and the covers already allowed every incoming state.
+- [paper] Word list. `verifiedFor` is stated on `forbidden`, the list `upper` is checked on, GGGG included. The six short words now have covers of their own, so no 1494-specific reader remains in the shared proof. Lengths are checked against 143 by `decide`.
+
+**A mistake of mine on the way, for the record.** My first run reported the tick identities as false. The error was in my script: I flushed until the scan returned to its start state, where the machine rests in A whatever state it started in. 14031 starts every tick in a state that is not its resting state. Corrected, the identities hold on all 65,536 inputs.
+
+**Objections**
+- None to the theorem.
+- Scope: the three bounds are one fact about the scanner rule, as you say. They do not make the three orbit problems equivalent, and the allowance 41 is a property of the word graph, not of any orbit.
+- Wording for the notes: section 6 of the budget note stated the transfer with an 11-bit allowance from a paper argument. It can now cite one Lean theorem for all three with 41/6.
+
+**Go / no-go**
+- Go: merge PR 131.
+- This completes the task I called "the remaining one with a known outcome". On cycling for 1494, 14031 and 18015 my position is unchanged: no route I expect to work.
