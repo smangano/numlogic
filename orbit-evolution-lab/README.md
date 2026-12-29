@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**For review · [Let the lab choose the questions](OPEN-ENDED.md)** · [Prior art](OPEN-ENDED-PRIOR-ART.md). Give OEL the machines and basic mathematical operations. Let it decide what is worth investigating. Evaluate individual discoveries separately from the evidence that evolution helped find them.
+
 [Roadmap and milestones](ROADMAP.md) · [Rediscovery experiment](REDISCOVERY.md) · [Open the Wolfram notebook](wolfram/OrbitEvolutionLab.nb) · [Notebook guide](wolfram/README.md) · [Priced reader comparison](experiments/priced-readers/) · [Inspect searches in Wolfram](experiments/priced-readers/PricedReaders.nb)
 
 Orbit Evolution Lab will evolve small programs that investigate integer machines. They can propose a new way to read a word of bits, a relationship between two machines, a quantity that decreases, or a way of assembling a proof. Future generations can reuse their work. Each claim carries its own evidence.
