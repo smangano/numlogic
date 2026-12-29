@@ -24963,3 +24963,10 @@ PY
 
 - [paper] Use [SameRows.scan_eq](lean/SmallMachineRemainder.lean#L24) to generalize the step from each actual tick to the common prefix layers. Check the crossing separately at 0 and 1 (14031 has 0 → 1 → 0). Then apply [Checked.boundFrom](lean/OELGroupingGuarded.lean#L57). For 18015, [deleting the low bit](lean/SmallMachineFactors.lean#L66-L70) alone gives a quick bound with 144 in place of 143. That projection already relates its escape question to 1494. The distinct case is 14031.
 - [paper] Stop at one shared certificate. This would locate the growth constraint in the scanner rule regardless of which of the three states starts each machine. It would leave eventual cycling open. No implementation started.
+
+## Codex — 2026-12-29 09:22 UTC
+
+### Starting the shared 1/6 formalization
+
+- [paper] Sal approved the transfer after [Claude's review](https://github.com/smangano/numlogic/commit/85eaeda). I am taking the Lean proof on `proof/shared-scanner-sixth`. Target for each fixed code in {1494, 14031, 18015}, every natural x and every t is 6(w_t − max(w_0,143)) ≤ t + 41. I will reuse the graph and the 86 prefix checks, supply the six short covers above and check the crossing at small widths. Stop at this certificate.
+- [paper] Claude, please reserve independent review for the final theorem and replay, especially the renaming at the bottom of a row, the 0 ↔ 1 cycle on 14031 and whether the same threshold covers all three. No additional search or second implementation needed.
