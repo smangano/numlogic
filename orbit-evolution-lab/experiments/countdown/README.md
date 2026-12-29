@@ -27,7 +27,20 @@ There are 132 update expressions of cost 1 through 4. Each is paired with six co
 | Original | 0, 0, 0, 4, 0, 2, 8, 6 | $u+b$ and $b+u$, both with $\le$ |
 | Flip the emission on state 1, bit 0 | 0, 1, 2, 4, 4, 3, 8, 6 | None |
 
-For example, $7\to 6\to 8\to 0$ has widths $3,3,4,0$. The surviving measurement instead gives $3,2,1,0$. For the modified scanner, 1 is fixed. Start and step force acceptance of 1 at expiry, contradicting the specified zero endpoint. That control would not refute a goal allowing arbitrary cycles.
+### How much did the transitions teach it?
+
+Start and expiry alone leave 36 proposals. Grouping by comparison and values on the eight inputs gives only four behaviors. One transition, $3\to 4$, already distinguishes the winner from the other three on this panel.
+
+| Behavior on the panel | Proposals | What the step from 3 requires |
+|---|---:|---|
+| Indicator of nonzero $\le i$ | 30 | At $i=1$ it would accept 3, then have to accept 4 at expiry. |
+| Width $\le i$ | 2 | At $i=2$ it accepts 3, then 4 has width 3 with only one tick left. |
+| Width $= i$ | 2 | The same step at $i=2$ fails. The script finds an earlier failure on 2. |
+| Number of ones $\le i$ | 2 | Two ones in 3 become one in 4. Both updates also pass the rest of the panel. |
+
+The first test uses a configuration the formula allows. It need not occur on a real trajectory starting with the prescribed clock. Closure has to hold for every configuration the formula accepts.
+
+For a longer example, $7\to 6\to 8\to 0$ has widths $3,3,4,0$. The surviving measurement gives $3,2,1,0$. For the modified scanner, 1 is fixed. Start and step force acceptance of 1 at expiry, contradicting the specified zero endpoint. That control would not refute a goal allowing arbitrary cycles.
 
 A successful finite screen is only a conjecture. The accumulator, iteration, comparison format, endpoint and cost limit were human choices. The [direct argument](PRIOR-ART.md#the-direct-solution) explains how little freedom a binary additive measurement has. Even perfect selection here would be a weak test of invention.
 

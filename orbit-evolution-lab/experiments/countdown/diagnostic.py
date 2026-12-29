@@ -1,6 +1,7 @@
 """Eight-input diagnostic only. Uses the existing M12 grammar and evaluator."""
 import itertools
 import operator
+from collections import Counter
 from pathlib import Path
 import sys
 
@@ -30,6 +31,7 @@ def screen(rows):
     print("images", images)
     zeros = ["n", 0]
     hits = []
+    groups = Counter()
     attempts = 0
     for cost in range(1, 5):
         for update in enumerate_small(RULES, "update", cost):
@@ -43,9 +45,15 @@ def screen(rows):
                     continue
                 if any(op(vals[x], 0) for x in PANEL if x):
                     continue
-                if all(not op(vals[x], i) or op(vals[images[x]], i-1)
-                       for x, i in itertools.product(PANEL, range(1, 4))):
-                    hits.append((cost, update, op.__name__, [vals[x] for x in PANEL]))
+                signature = tuple(vals[x] for x in PANEL)
+                failure = next(((x, i) for x, i in itertools.product(PANEL, range(1, 4))
+                                if op(vals[x], i) and not op(vals[images[x]], i-1)), None)
+                groups[op.__name__, signature, failure] += 1
+                if failure is None:
+                    hits.append((cost, update, op.__name__, signature))
+    print("after start and expiry", sum(groups.values()))
+    for (op, values, failure), n in groups.items():
+        print(n, op, values, "first failed step (input, clock)", failure)
     print("attempts", attempts, "survivors", len(hits))
     for hit in hits:
         print(hit)
