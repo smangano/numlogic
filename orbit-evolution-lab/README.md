@@ -2,7 +2,7 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
-**For review · [Let the lab choose the questions](OPEN-ENDED.md)** · [Prior art](OPEN-ENDED-PRIOR-ART.md). Give OEL the machines and basic mathematical operations. Let it decide what is worth investigating. Evaluate individual discoveries separately from the evidence that evolution helped find them.
+**Proposed next step · [One-hour diagnostic](OPEN-ENDED-DIAGNOSTIC.md)** · [Let the lab choose the questions](OPEN-ENDED.md) · [Prior art](OPEN-ENDED-PRIOR-ART.md). Save questions before the proof checker filters them. Use one simple enumerator to see where promising ideas disappear. Judge each mathematical finding separately from whether evolution helped find it.
 
 [Roadmap and milestones](ROADMAP.md) · [Rediscovery experiment](REDISCOVERY.md) · [Open the Wolfram notebook](wolfram/OrbitEvolutionLab.nb) · [Notebook guide](wolfram/README.md) · [Priced reader comparison](experiments/priced-readers/) · [Inspect searches in Wolfram](experiments/priced-readers/PricedReaders.nb)
 

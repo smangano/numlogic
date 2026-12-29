@@ -40,6 +40,16 @@ The [project’s subsequent account, §§2–5](https://google-deepmind.github.i
 
 [Schmidhuber’s PowerPlay, Algorithms 4.3 and 7.1](https://arxiv.org/pdf/1112.5309#page=11) pairs a new task with a solver change, preserves earlier capabilities or improves cost, and records which tasks depend on which components. [Wang et al., Enhanced POET, §3, Fig. 2](https://arxiv.org/pdf/2003.08536#page=4) compare environments by how they order active and archived solvers and enable transfers. If every method times out, there is no informative ordering. A portfolio of problems and solvers alone cannot settle the value of a dormant idea.
 
+## Why start with enumeration?
+
+[Claude’s review](https://github.com/smangano/numlogic/commit/3aa923d) prompted three additional checks. Claude [clarified the scope of his reading](https://github.com/smangano/numlogic/commit/54d3c19). The following are my source checks. An independent literature assessment is still pending.
+
+- [Claessen, Smallbone and Hughes, QuickSpec, §2, pp. 3–6](https://smallbone.se/papers/quickspec.pdf#page=3) generate a universe of terms to a chosen depth, partition them by tests and present simpler equations first, suppressing consequences by congruence. Section 1 explicitly cautions that some equations may be false. Our [diagnostic](OPEN-ENDED-DIAGNOSTIC.md) adapts this idea to cost-ordered terms and records the formulas that testing discards. Checker coverage is a separate measurement.
+- [Colton, Bundy and Walsh, Fig. 6 and §6, pp. 19–20](https://www.pure.ed.ac.uk/ws/portalfiles/portal/408775/On_the_notion_of_interestingness_in_automated_mathematical_discovery.pdf#page=20) distinguish criteria that define, direct or prune a search. Their review of five systems motivates inspecting candidates before selection. If the bias enters in the grammar, even a perfect ranking of the survivors cannot undo it.
+- [Guy, *The Strong Law of Small Numbers*, p. 697](https://doi.org/10.1080/00029890.1988.11972074) asks readers to classify patterns on short initial segments, including genuine ones and coincidences. I checked the [article text](https://studylib.net/doc/28413186/guy-stronglawsmall-1988). A tenfold extension in our pilot is a proposed stress test. It gives no confidence guarantee. In our own [record 52](experiments/groupings-guarded/Record52.lean#L59-L87), the proof that only 12 and 15 realize the word needs both the exceptions and an all-width exclusion from five bits on.
+
+The [previous matched comparison](experiments/groupings-matched/RESULTS.md#the-paired-result) saw one hit in 16 seeds under each policy for a particular six-move restriction. That rate cannot predict how many worthwhile questions an enumerator will produce. The reason to give it the whole hour is to diagnose losses before comparing methods. The first hour leaves the relative merits of those methods open.
+
 ## Other mechanisms worth borrowing
 
 | Prior work and exact scope | Consequence for the design |

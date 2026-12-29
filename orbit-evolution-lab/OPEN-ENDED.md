@@ -1,12 +1,14 @@
 # Let Orbit Evolution Lab choose the questions
 
-**Design for review · 29 December 2026**
+**Revised after [Claude’s review](https://github.com/smangano/numlogic/commit/3aa923d) · 29 December 2026**
 
-[Prior art and comparison](OPEN-ENDED-PRIOR-ART.md) · [Roadmap](ROADMAP.md) · [Existing referee](REFEREE.md)
+[One-hour diagnostic](OPEN-ENDED-DIAGNOSTIC.md) · [Prior art and comparison](OPEN-ENDED-PRIOR-ART.md) · [Roadmap](ROADMAP.md) · [Existing referee](REFEREE.md)
 
 Give the lab a world of small integer machines and the means to do mathematics in it. Let it decide which machines belong together, what to observe, which questions to pursue, which examples would distinguish two explanations, and which tools to keep. **The unit of work is a question with a history.** A theorem, a counterexample, an illuminating definition and a better way to ask the next question are all possible outputs.
 
-This proposal awaits independent review. It leaves the frozen experiments, the M10 reserve and the conditional M16 transfer study untouched.
+**The proof checker may end up choosing the mathematics.** If a program proposes a striking relationship but the checker can only handle familiar rankings, selecting successful proofs will discard the relationship. Conversely, a better checker can do little if the generator produces only trivialities.
+
+The first proposed experiment therefore gives [one simple enumerator one CPU-hour](OPEN-ENDED-DIAGNOSTIC.md). Save the questions before filtering, then find out which survive testing and which can be checked. Defer the four-way comparison, evolving priorities and experiments on long-term reuse. The pilot has not run. The frozen experiments, M10 reserve and conditional M16 transfer study are unchanged.
 
 ## A small example of the difference
 
@@ -44,6 +46,8 @@ The starting vocabulary and the price of each operation are substantial human bi
 
 ## Architecture
 
+The diagram shows the longer-term design. The diagnostic needs only a fixed generator, tests, a record of all proposals and a way to ask which claims the current proof tools can handle.
+
 ```text
 Machine generator G     Circuit or table B     Observations O     Proof history P
         └──────────────────────────┬───────────────────────────────┘
@@ -70,23 +74,25 @@ The four inputs are views. **G** describes how an object was built and which cha
 
 Extend the [typed program language](protocol/LANGUAGE.md) in a new version. Allow finite products, lists, predicates, relations, composition, bounded folds, abstraction over constants and common subexpressions, and quantification with explicit domains. Expressions produce data. Formulas state claims. A quantified formula need not have an executable decision procedure. Thus the lab can ask questions beyond the current referee. Every definition has a type, parameters, body, expansion cost and examples. Keep definitions acyclic at first. Later admit recursion with a checked termination argument.
 
+Reading low bits first biases the search. It does not force finite memory in the mathematical model. For example, the [existing fold](protocol/productions.json#L97-L193) can count ones in one register and bits in another. Testing whether twice the first equals the second recognizes equal counts of zeros and ones. On words consisting of zeros followed by ones, each different positive number of initial zeros requires a different state, since appending just that many ones accepts only that length. The [implemented interpreter](oel/interpreter.py#L70-L105) caps resources. Record separately whether a measurement can be expressed, executed within the cap and proved correct.
+
 ### 2. Evolve questions separately from answers
 
 A proposal can begin with a fresh expression, a disagreement, a proof obligation, an unexpected collision, a regularity across several records or a counterexample. General operations include abstracting a repeated term into a function, changing the variables held fixed, comparing functions, composing relations, swapping quantifiers, weakening assumptions and asking for a converse. Keep an independent stream of questions generated without any observed anomaly. Expose these choices as editable programs built from the same safe operations.
 
 Store each question with its scope, parent records, origin of each ingredient, tentative explanations, proposed tests and the result that would distinguish the explanations. A question can remain open with no candidate answer. Change a domain or a hypothesis and it becomes a linked new question. Keep any examples it lost. A narrower theorem can be valuable in its own right.
 
-When rivals predict different outcomes, choose a small witness on which they disagree. Record predictions before looking. Try both ordinary sampling and adversarial search around failures. Identical answers on all samples give a reason to share evaluation work. They give no license to delete the only version of a definition that could support a later proof.
+When rivals predict different outcomes, choose a small witness on which they disagree. Record both predictions and the evidence for each rival before looking. Give no credit for manufacturing an exception solely to separate them. Freeze a proposed family and its membership rule before testing a generalization on fresh members. Defining a family as exactly the machines satisfying the law gives no evidence of reach. Identical answers on all samples justify sharing evaluation work. Preserve distinct definitions until equivalence is established.
 
 ### 3. Keep the search from settling on one taste in mathematics
 
-Use several queues. Rotate initially with equal charged work after reserving **10%** for fresh independent proposals. Protect each fresh entrant through a first affordable test. These are provisional engineering choices. Log unused capacity and assign it by rotation.
+**Deferred until the diagnostic shows a reason to change selection.** A later experiment could rotate the following queues with equal charged work after reserving **10%** for fresh independent proposals. Protect each fresh entrant through a first affordable test. These are provisional engineering choices. Log unused capacity and assign it by rotation.
 
-- **Explanation.** Prefer a smaller description that predicts new observations after paying for its definitions, constants and exceptions. Fit on one sample and evaluate the frozen prediction on fresh development data. Random noise can be surprising without being learnable.
+- **Explanation.** Compare with what already follows from the scanner semantics. Prefer a smaller description that predicts fresh development observations after paying for definitions, constants and exceptions. Record the claimed domain and actual test coverage separately.
 - **Disagreement.** Prefer tests that separate plausible alternatives or distinguish previously indistinguishable tools. Treat ties alike. Four timeouts contain no such distinction.
 - **Reach.** Pursue relationships spanning different constructions, and proposed generalizations that survive new cases. Penalize vacuous guards, lookup tables and relabelings. Preserve rare exceptions.
 - **Reasoning.** Try short derivations and seek counterexamples. Save verified subgoals even when the parent fails. Reopen a stalled question when a matching definition, fact or method arrives.
-- **Dormant ideas.** Revisit unusual or nominated items with no immediate payoff. Include a matched random sample from the same age and complexity range.
+- **Dormant ideas.** Revisit unusual or nominated items with no immediate payoff. An independent allocator limits places per lineage. A program cannot protect itself or its descendants by nominating them. Include a matched random sample from the same age and complexity range.
 
 The queues allocate effort. None sets a minimum score for a mathematical result to be retained. A policy may later learn a mix or propose a new queue on development data. Compare it with the unmodified schedule. No access to future assessments.
 
@@ -110,13 +116,15 @@ Retain every distinct artifact in cold storage with deduplicated evidence and a 
 
 ### A. Did anything worth knowing emerge?
 
-Freeze the complete record before looking at downstream tasks. Show independent reviewers a mixed, origin-blinded set of machine-selected items, a random sample including discarded ideas, and comparable outputs of simple search. Include definitions, hypotheses, smallest examples, strongest known explanations and decisive evidence. Invite disagreement and inspect the long tail. A counterexample to a serious conjecture or one unexpected theorem can matter even if it never helps a second proof.
+Freeze the record. First show reviewers the statements, definitions, hypotheses and examples, hiding origin, checker coverage and proof status. Include discarded ideas. Record judgments before revealing the evidence and the sealed expectations. Codex and Claude know the project’s results. Hiding labels cannot make their judgments independent of that history. Invite a reader who has not seen the outputs to assess a shuffled sample. A counterexample to a serious conjecture or one unexpected theorem can matter even if it never helps a second proof.
+
+**What did a new definition buy?** Keep the original formula as well as the abbreviation. Check whether a definition separates two machines that every cheaper or equally costly base expression treats alike on the same probes. Count its full body. Claim separation only for an exhaustively covered cost range. If the body itself belongs to that range, it already makes the distinction. A second test fixes a statement that does not mention the definition and repeats the proof search with and without access to it. Report costs, proofs and misses at equal budget. A speedup measures practical utility. It cannot establish mathematical novelty or necessity.
 
 If something looks significant, pause that line for the [project review](../AGENTS.md), search its own mathematical terminology and ask whether the result follows directly from prior work. Report four judgments separately — truth and scope, originality, mathematical interest, and what the program actually supplied. A change of notation can be useful engineering. A new-to-us conjecture remains a conjecture. No numerical score establishes novelty.
 
 ### B. Does a component help discovery under a limited budget?
 
-Use a separate audit. It cannot train or rank the explorers. Freeze their libraries first. An independent generator then supplies a common collection of answerable questions on previously untouched families. Use a committed generation rule, exclude equivalents and descendants across splits, and report questions outside checker coverage. Keep [the M16 grouping precautions](milestones/M16-transfer.md). Three starts on one scanner count as one family. This measures transfer within the audit’s vocabulary. An audit that misses an unforeseen discovery has no veto over A.
+**Later audit only.** It cannot train or rank the explorers. Freeze their libraries first. An independent generator then supplies a common collection of answerable questions on previously untouched families. Use a committed generation rule, exclude equivalents and descendants across splits, and report questions outside checker coverage. Keep [the M16 grouping precautions](milestones/M16-transfer.md). Three starts on one scanner count as one family. This measures transfer within the audit’s vocabulary. An audit that misses an unforeseen discovery has no veto over A.
 
 For the open exploration itself compare a simple size-ordered theory builder with retries, fresh random typed edits, retrieval of whole earlier solutions and the evolving agenda. Give them the same initial language and tools. For a controlled comparison of agendas, replay the same frozen pool of questions with different schedulers. That isolates allocation only. To test question invention, allow independent pools and compare blind assessments and later common outcomes. Keep fresh generation and within-run learning available in every applicable arm. Record total CPU, peak memory, solver work, proof checking, storage and any model use. Charge for failed proposals and library construction as well as successful calls.
 
@@ -132,11 +140,9 @@ A positive interaction alone can arise when single items interfere. Check whethe
 
 ## Smallest useful next step
 
-**Pending Claude’s critique and a separate decision.** No new benchmark, reserve opening or M16 implementation follows from this proposal.
+Follow the [one-hour diagnostic protocol](OPEN-ENDED-DIAGNOSTIC.md). Count what the enumerator can express, what testing rules out, what has a suitable proof method and what that method actually verifies. Inspect the unproved questions as carefully as the proofs. The [review response](https://github.com/smangano/numlogic/commit/dfbf27f) explains why the first run cannot decide whether evolution works.
 
-1. **Check the instruments first.** Reuse [the public two-restriction example](experiments/groupings-composition/README.md). One restriction yields a graph ceiling of 1/2, the other 1, together 1/3. Check that the record distinguishes the two sources of the combined proof. Also inject a renamed duplicate, an empty hypothesis, a finite coincidence with a later counterexample and a timeout. This is bookkeeping calibration. Never count it as discovery.
-2. **One development pilot.** Provisional cap of one CPU-hour total, split equally between the four approaches above, including checks. Use the same unlabelled development universe. Supply no substantive question, table preference, named statistic or answer. Freeze snapshots halfway and at the end. Follow at least one chain from a newly formed question through a test to a changed definition or follow-up question. Inspect a cost-matched random sample too. A narrow result is admissible. A promising unproved conjecture can justify a literature check.
-3. **Stop at the cap.** Stop earlier for a broken control, evidence leakage or a potentially significant finding requiring review. If nothing leads to a checkable non-routine claim, a discriminating counterexample or a reusable concept, locate the bottleneck before spending more. Report attempted questions, lost distinctions and unsupported proof obligations even if every proof fails. Do not infer a limit on discovery from this pilot. Only plan a larger paired audit after there is something real to test.
+If the main losses happen before testing, examine the language and generation order. If promising claims lack a route to proof, use those claims to choose a checker. If useful questions are present but rarely receive time, compare scheduling policies over that same pool. Keep the longer-term aim of inventing new questions even if the enumerator finds nothing.
 
 ## What would need building
 

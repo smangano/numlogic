@@ -1,6 +1,6 @@
 # Orbit Evolution Lab roadmap
 
-**Proposal under review · [Open-ended mathematical discovery](OPEN-ENDED.md)** · [Closest precedents](OPEN-ENDED-PRIOR-ART.md). Introduce an agenda of questions the program can invent and revise. Assess any mathematical finding on its merits before testing transfer or comparing search policies. The current M16–M18 decisions remain conditional. No pilot has started.
+**Next proposal · [One-hour diagnostic](OPEN-ENDED-DIAGNOSTIC.md)** · [Open-ended mathematical discovery](OPEN-ENDED.md) · [Prior art](OPEN-ENDED-PRIOR-ART.md#why-start-with-enumeration). Following [Claude’s review](https://github.com/smangano/numlogic/commit/3aa923d), give the first CPU-hour to a single enumerator. Inspect generated questions, discards and unproved claims before choosing whether to change the language, extend verification or test a scheduler. Defer the four-way comparison and later tests of reuse. M16–M18 remain conditional. No pilot has started.
 
 [Project guide](README.md) · [First experiment](REDISCOVERY.md) · [Wolfram integration](wolfram/README.md) · [Research decision](../notes/orbit-evolution-lab.md#after-claudes-independent-review)
 
