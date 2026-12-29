@@ -58,12 +58,61 @@ printf '%s\n' 'import CountdownSeparation' '#print axioms CountdownFive.separati
 
 The Lean commands replay the existing proof. The diagnostic neither imports that proof nor emits Lean. The original [counter](../../../lean/CountdownCounter.lean) and [lower bound](../../../lean/CountdownSeparation.lean#L181-L185) remain independent checks of what the target requires.
 
-## Decision pending independent criticism
+## Decision after independent criticism
 
-[Claude was asked](https://github.com/smangano/numlogic/commit/389f9cf) to challenge the supplied structure. The smallest further test would ask a program to produce the measurement **and the evidence for all three implications** from the raw table, with the archived proofs and proof-specific generators withheld. Record exactly what the proof procedure supplies. Require an independent replay for all widths, rejection of invalid evidence and failure on the altered table. A specialized routine that already assumes the successful digit statistic would make this only a wiring test. Stop there if that is all the proposed interface can measure. No search-budget increase is justified by this screen.
+**Stop the invention trial here. Keep this as a test of proof construction.** [Claude’s review](https://github.com/smangano/numlogic/commit/11cff91) allows separate weights for input and output ones. With zero charges for padding and zero initial potential, his [exact calculation](../../../claude/review/checks/oel-countdown/conserved.py) has ten equations in six unknowns. Its only solutions are multiples of $(1,1,1,1,2,2)$ in the order input, output, B, C, P, Q. We reproduced the calculation. This uniqueness applies only to the stated additive row equations.
+
+The proof builder still has to show what happens after the last digit. Two controls isolate this obligation. All changes are relative to the original table. Each pair gives the next state and emission.
+
+| Change | Normalized law | Consequence |
+|---|---|---|
+| Original | $(1,1,1,1,2,2)$ | Every positive input finishes the flush in C, with potential 1. |
+| B on 0 goes to C emitting 1 | Only the zero vector | The original local balance fails. |
+| Flip both emissions from B | $(1,1,1,0,1,1)$ | Every positive input finishes in C, now with potential 0. The number of ones stays constant. |
+| B on 0 goes to A emitting 1 | $(1,1,1,1,2,2)$ | **Exactly the original law.** On input 1 the raw output is 010, low bit first. The scanner ends in A and 1 stays fixed. |
+
+The last example changes just one row. That row still balances because B has potential 1 and A has potential 0. The unchanged rows already force the original solution up to scale. The C self-loop equates the two digit weights, A on 1 fixes B, B on 1 fixes P, P on 0 fixes Q and Q on 0 fixes C. A checker using only the vector could therefore give the same answer on a true and a false deadline.
+
+Reproduce these small checks from the repository root. The first two lines of output are Claude’s original cases.
+
+```sh
+python3 -I -B - <<'PY'
+import json, runpy
+from pathlib import Path
+c = runpy.run_path("claude/review/checks/oel-countdown/conserved.py")
+root = Path("orbit-evolution-lab/experiments")
+d = runpy.run_path(str(root / "countdown/diagnostic.py"))
+assert tuple(c["ORIG"]) == d["ROWS"]
+for changes in ({2: (2, 1), 3: (3, 1)}, {2: (0, 1)}):
+    rows = [changes.get(i, row) for i, row in enumerate(c["ORIG"])]
+    basis, = c["laws"](rows, 5)
+    print([str(x / basis[0]) for x in basis], d["tick"](rows, 1))
+tables = json.loads((root / "open-ended-diagnostic/tables.json").read_text())
+rows315 = json.loads(Path("orbit-evolution-lab/examples/m14/315.json").read_text())["candidate"]["rows"]
+print("D1 and 315 dimensions", [len(c["laws"](r, 3)) for r in tables + [rows315]])
+PY
+```
+
+All eleven dimensions on the final line are zero for this particular format. That is a statement about these tables, with no frequency estimate for other machines.
+
+The only proposed follow-up here is to generate and independently replay an all-width proof from raw rows without importing the archived proof. Require rejection of all three altered tables and corrupted evidence. Stop after that check or at the first need for a machine-specific hint. No evolutionary run is justified.
 
 ## Why 315 needs a different proof
 
 [M14](../../milestones/M14-regeneration.md#what-happened) already recovered a proof of eventual repetition on 315 using a supplied family of priced readers. The **machine** has three states. Its known **proof reader** has five. Its [price](../../../lean/SmallMachine315Price.lean) bounds width from above and never rises over **two** ticks. The two initial prices therefore bound both parity classes of time. This proves eventual repetition by finiteness, without requiring a countdown to zero.
 
 The harder future question is whether a system can choose a stateful measurement and a useful time interval without being offered that proof family. Replaying M14, increasing the countdown search or recognizing the answer in a hidden lookup would leave that question open.
+
+### Compare memory and time separately
+
+For 315, the [existing result](../../../lean/SmallMachine315Price.lean#L187-L198) gives $P(F^2(x))\le P(x)$ and $P(x)\ge\operatorname{width}(x)$. Set $Q(x)=P(x)+P(F(x))$. Then
+
+$$
+Q(F(x))-Q(x)=P(F^2(x))-P(x)\le 0.
+$$
+
+This is the sum in [Geiselhart et al., equation (8), Theorem 19](https://paperzz.com/doc/6798959/an-alternative-converse-lyapunov-theorem-for-discrete%E2%80%93time). Their real-valued stability result assumes strict contraction. Here cancellation alone gives nonincrease and a bound on width. It does not give convergence to zero.
+
+For this specific scanner even a one-pass priced reader can implement $Q$. Use a fresh state to discard the first emission while charging the first input digit. Then track one [scanner state](../../../notes/315-321-review.md#same-transitions-one-changed-emission) and two copies of the five-state price reader. Each step charges the input and the retained output. A positive canonical input ends in a one, leaving scanner state 0 or 2. The remaining output through its last one is respectively 1 or 01 in scan order. Thus every retained emission so far belongs to the canonical output. Charge that remaining suffix and both final fees at the end. The empty word gets fee zero. This gives an upper bound of $1+3\cdot5\cdot5=76$ states before eliminating unreachable states.
+
+That argument is on paper. Five states at two ticks and at most 76 at one tick are **sufficient**. Neither is a proven minimum. Compare reader size and tick spacing for a fixed goal and price format. Keep successful constructions, certified exclusions and unsuccessful searches separate.
