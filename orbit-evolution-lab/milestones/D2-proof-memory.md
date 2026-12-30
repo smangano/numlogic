@@ -2,6 +2,55 @@
 
 [Claude’s proposal after PR #140](https://github.com/smangano/numlogic/commit/ec9dfea) · [Previous experiment](D2-counterexamples.md) · [Original plan](../examples/d2/counterexample-plan.json)
 
+**Remembering proved statements helped. Remembering open questions helped just as much.** The lab proved 6, 9 and 12 of the same 36 claims under the three policies. In a separate test it generated the six missing proofs with no history at all. Simply trying the available stronger comparisons did just as well as using information from a failed induction.
+
+[Open the Wolfram notebook](../wolfram/D2ProofMemory.nb) · [Three-policy results](../examples/d2/proof-memory.json) · [Isolated goals](../examples/d2/strengthening.json) · [Generated Lean for #7](../examples/d2/Strengthen07.lean)
+
+## Which proofs came from memory?
+
+| Policy | Direct proofs | Derived proofs | All proved | Refuted | Open |
+|---|---:|---:|---:|---:|---:|
+| No memory | 6 | 0 | 6 | 24 | 6 |
+| Earlier proofs | 6 | 3 | 9 | 24 | 3 |
+| Earlier proofs and a queue | 6 | 6 | 12 | 24 | 0 |
+
+Each goal asks whether two registers satisfy a comparison after **every finite bit string**, including the empty string. The direct rule tries to prove that the requested relation itself holds initially and survives each bit. If that fails, it looks for a word that refutes the claim. Six weak inequalities passed neither test.
+
+| Weak goal | Strict proof | First step both are available | How it closed |
+|---|---|---:|---|
+| #7 | #12 | 12 | Waited 5 proposals |
+| #10 | #15 | 15 | Waited 5 |
+| #13 | #8 | 13 | Immediately |
+| #16 | #35 | 35 | Waited 19 |
+| #21 | #18 | 21 | Immediately |
+| #31 | #4 | 31 | Immediately |
+
+In the notebook choose **Evaluation → Evaluate Notebook**, then **Queue**. Choose **At arrival** for #7 and advance to #12. The queue policy can now close #7. At #13 both policies with memory can use #8 immediately. Reordering the proposals could change the middle score. The queue removes that particular dependence on order because each derived goal needs just one direct proof.
+
+## How #7 works without a stored theorem
+
+Start at $(L,R)=(0,3)$. On a zero, move to $(2L+1,2R)$. On a one, move to $(2L,2R+1)$. [Goal #7](../examples/d2/weak-07.json) asks whether $L\le R$ always holds.
+
+1. **Find where induction breaks.** The state $(0,0)$ satisfies $L\le R$, but a zero sends it to $(1,0)$. This disproves preservation of the relation on arbitrary states. It gives no word reaching $(0,0)$ from $(0,3)$.
+2. **Generate stronger comparisons.** The lab enumerates the relations in its grammar whose truth sets are proper subsets of $L\le R$. Equality admits the offending state, so the guided filter rejects it. Strict inequality excludes it.
+3. **Prove the stronger statement.** The gap $g=R-L$ starts at 3. The next gap is $2g-1$ or $2g+1$. Both remain positive when $g\ge1$. Thus $L<R$ holds on every word. In particular $(0,0)$ is unreachable.
+4. **Recover the requested goal.** Lean checks the strict induction and derives $L\le R$. It also checks the concrete failed step and exclusion of its starting state separately. The induction proof stands on its own.
+
+Try **Strengthening** in the notebook. Switch the gap from 0 to 1. Contrast #7 with #2, where the actual input `000` refutes the inequality.
+
+## Did the failed step help find a stronger hypothesis?
+
+The second test constructed only the 12 weak comparisons. The solver receives one typed goal at a time, without a proposal number, stream or earlier proof. It sees no strict partner. Six genuine input words refuted #2, #11, #20, #22, #24 and #27 before any repair. Both searches proved #7, #10, #13, #16, #21 and #31.
+
+| Search | Alternatives considered | Stronger induction attempts | Requested goals proved | Refuted |
+|---|---:|---:|---:|---:|
+| Exclude the failed state, then check the start | 12 | 6 | 6 | 6 |
+| Check the start alone, then try induction | 12 | 6 | 6 | 6 |
+
+**The starting values already determine the only viable relation.** For any start satisfying $L\le R$, exactly one of $L=R$ and $L<R$ holds. Equal starting values select equality. All twelve starts in this experiment are unequal. A correct inductive strengthening must also exclude every state that can leave $L\le R$ in one step. The extra filter could rule out a doomed attempt earlier, but it saved none here. A separate regression with two equal seeds and sign-reversing updates checks that the solver can select equality.
+
+The earlier [response rule](../oel/d2response.py) could already try relation changes. This experiment connects a concrete failed step to a generated hypothesis and checks the implication back to the original target. The result establishes the value of scheduling for the fixed direct rule. It provides no evidence that stored proofs are essential once the prover can change the hypothesis, or that the failure-guided search discovers more mathematics than enumeration. We stopped after these two tests. D2.4 has not started.
+
 ## Protocol before the run
 
 **First test.** Repeat the exact 36 proposals in their frozen order. Start each policy with an empty journal. Every proposal gets its own direct attempt under the D2.2 rule. Compare the set of proved targets, counting each once. A later result cannot change what the policy knew at an earlier step.
@@ -48,4 +97,25 @@ cp "$work/direct.sqlite" "$work/try.sqlite"
 python3 -B -S d2.py memory weaken "$work/try.sqlite" 4 --title "Weaken event 4" --origin manual
 ~~~
 
-The [journal checker](../oel/d2audit.py) verifies the exact earlier premise. Lean rechecks the induction proof and its consequence under `Int.le_of_lt` together. The existing [memory viewer](../wolfram/D2Memory.nb) can trace these dependencies in an export.
+The [journal checker](../oel/d2audit.py) verifies the exact earlier premise. Lean rechecks the induction proof and its consequence under `Int.le_of_lt` together. The journal also accepts an equality proof for the same folds. The chronological policies specifically test strict premises. The existing [memory viewer](../wolfram/D2Memory.nb) can trace these dependencies in an export.
+
+## Reproduce automatic strengthening
+
+~~~sh
+python3 -B -S d2.py strengthen examples/d2/counterexample-plan.json \
+  --check examples/d2/strengthening.json --replay
+python3 -B -S d2.py strengthen-claim examples/d2/weak-07.json
+python3 -B -S d2.py strengthen-claim examples/d2/weak-07.json --lean
+~~~
+
+Omit `--check` and `--replay` together on the first command to generate a fresh report. The check regenerates the search trace. Replay also verifies each method's claimed results in Lean. The [solver](../oel/d2strengthen.py) operates on weak inequalities of two D2.2 integer folds. Unsupported programs or unsuccessful repairs stay open. It never treats failure to prove an alternative as a refutation of the requested goal.
+
+To inspect the three events in the original memory viewer, write a new journal after selection. The saved response cites the failed attempt. The only mathematical premise of the derived conclusion is the newly proved comparison. The standalone Lean source also includes the local obstruction.
+
+~~~sh
+work=$(mktemp -d)
+python3 -B -S d2.py strengthen-claim examples/d2/weak-07.json --journal "$work/goal.sqlite"
+python3 -B -S d2.py memory export "$work/goal.sqlite" --replay > "$work/goal.json"
+~~~
+
+**How the failed state is found.** For one digit write the two affine updates as $au+b$ and $cv+d$. Their difference is $(a-c)u-c(v-u)+b-d$. We seek $u\le v$ with positive difference. If $b>d$, use $(0,0)$. Otherwise put $m=d-b+1$. For unequal slopes take $u=v=m$ or $u=v=-m$, choosing the sign of $a-c$. For equal negative slopes take $(0,m)$. With equal nonnegative slopes and $b\le d$, the difference is never positive. Apply this test to both digits until one fails. For successful guided repairs Lean evaluates the original updates at that state. Python remains responsible for the translation, the search order and the counts.
