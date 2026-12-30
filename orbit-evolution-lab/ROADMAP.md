@@ -1,6 +1,8 @@
 # Orbit Evolution Lab roadmap
 
-**Current work · [D2.6 learning what to measure](milestones/D26-invention.md)** · [Wolfram notebook](wolfram/D26Invention.nb). Both the learned rules and the direct gap calculation support short proofs on all 100 test machines. Within budget they found 99 and 100 respectively. The [frozen criterion](milestones/D26-protocol.md) stops the pilot here.
+**Current work · [D2.7 rediscovering a proof on 315](milestones/D27-discovery.md)** · [Wolfram notebook](wolfram/D27Discovery.nb). All three searches passed on the real scanner. Lean verifies that both archived prices give the same two-tick change. One run leaves the value of evolutionary guidance undecided. The [frozen protocol](milestones/D27-protocol.md) stops here.
+
+**Previous work · [D2.6 learning what to measure](milestones/D26-invention.md)** · [Wolfram notebook](wolfram/D26Invention.nb). Both the learned rules and the direct gap calculation support short proofs on all 100 test machines. Within budget they found 99 and 100 respectively. The [frozen criterion](milestones/D26-protocol.md) stops the pilot here.
 
 **[D2.5c Houdini and short proofs](milestones/D25c-houdini.md)** · [Wolfram notebook](wolfram/D25Houdini.nb). All 360 held-out machines have short Lean-checked proofs. Three require a helper in the original language even with unlimited clauses. A supplied threshold of five removes that requirement.
 
@@ -26,6 +28,7 @@
 | D2.5b | [Generated training problems](milestones/D25b-generated.md) | Implemented for one to three extra clauses. Lean checks the supplied proof. Python and Wolfram independently rule out every shorter candidate in the declared grammar. |
 | D2.5c | [Deterministic comparison](milestones/D25c-houdini.md) | Implemented. Compare coverage with all six earlier methods and distinguish the need for a helper from a reduction in proof size. |
 | D2.6 | [Transfer of learned measurements](milestones/D26-invention.md) | Implemented. The first four rules reproduce the direct gap directions. The learner beat random additions and size order but gained no coverage over the direct method. No scanner trial. |
+| D2.7 | [Proof discovery on scanner 315](milestones/D27-discovery.md) | Implemented. Three verified readers, two archived prices and one proof up to a phase. Two [history-counter regressions](milestones/D27-history.md) also admit wider visible proofs. |
 
 **Earlier design · [D2 concept invention](D2-CONCEPT-INVENTION.md)** · [Benchmarks](D2-BENCHMARKS.md) · [Prior art](D2-PRIOR-ART.md). [D1](experiments/open-ended-diagnostic/README.md) finished. Four arguments supplied afterwards explained all 355 bindings left by the extended deductions.
 

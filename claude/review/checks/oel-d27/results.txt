@@ -1,0 +1,28 @@
+guided: states 6; width <= P: True; max P(F^2 x) - P(x): 0; max P(F x) - P(x): 2
+random: states 6; width <= P: True; max P(F^2 x) - P(x): 0; max P(F x) - P(x): 2
+ordered: states 5; width <= P: True; max P(F^2 x) - P(x): 0; max P(F x) - P(x): 2
+guided == random on all x: True
+P2(x) - P1(Fx) values: [(0, 60109), (4, 5159), (8, 264), (12, 3)]
+P2(x) - P1(x) values: [(-2, 21845), (2, 43690)]
+P1(x) - P2(Fx) values: [(0, 60109), (4, 5159), (8, 264), (12, 3)]
+[P1(x)+P1(Fx)] - [P2(x)+P2(Fx)] values: [(0, 65535)]
+x < 2^18: values of d on x >= 1: [-2, 2]; d(Fx) = -d(x) everywhere: True; d(0) = 0
+product states with bounded running difference: 13 | outputs at state ends: [-3, -2, -1, 0, 1, 2]
+minimal Moore machine for d (all low-first words): 13 states
+  state 0 value 0 on 0 -> 3 on 1 -> 7
+  state 1 value -2 on 0 -> 4 on 1 -> 6
+  state 2 value 2 on 0 -> 5 on 1 -> 7
+  state 3 value -1 on 0 -> 10 on 1 -> 1
+  state 4 value -3 on 0 -> 8 on 1 -> 1
+  state 5 value 1 on 0 -> 9 on 1 -> 2
+  state 6 value -2 on 0 -> 11 on 1 -> 11
+  state 7 value 2 on 0 -> 12 on 1 -> 12
+  state 8 value -2 on 0 -> 4 on 1 -> 1
+  state 9 value 2 on 0 -> 5 on 1 -> 2
+  state 10 value 0 on 0 -> 3 on 1 -> 2
+  state 11 value -2 on 0 -> 8 on 1 -> 6
+  state 12 value 2 on 0 -> 9 on 1 -> 7
+start state: 0
+first values d(1..24): [2, -2, 2, 2, 2, -2, 2, -2, 2, -2, 2, 2, 2, -2, 2, 2, 2, -2, 2, 2, 2, -2, 2, -2]
+x < 2^20: P2(x) - P1(x) == 2*(-1)^v2(x): True
+x < 2^20: v2(F x) and v2(x) have opposite parity: True | F(x) = 0 for some x >= 1: False
