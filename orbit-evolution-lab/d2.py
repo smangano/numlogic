@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from oel import d2lang, d2lean, d2memory_cli, d2proof, d2proofmemory, d2screen, d2strengthen
-from oel import d24, d24lang, d24lean, d25
+from oel import d24, d24lang, d24lean, d25, d25b, d25bgen
 from oel.__main__ import read
 
 HERE = Path(__file__).resolve().parent
@@ -65,6 +65,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
+    generate = commands.add_parser("generate", help="D2.5b machines with minimum clause counts")
+    experiment = commands.add_parser("generated-learning", help="train and compare on D2.5b machines")
+    for cmd in (generate, experiment):
+        cmd.add_argument("plan")
+        if cmd is experiment:
+            cmd.add_argument("corpus")
+        cmd.add_argument("--check", help="reconstruct an existing output file")
+        cmd.add_argument("--replay", action="store_true", help="with --check, verify proofs in Lean")
+        cmd.add_argument("--workers", type=int, choices=range(1, 5), default=1,
+                         help="parallel independent Lean workspaces")
+    trace = commands.add_parser("generated-trace", help="reconstruct one D2.5b history")
+    trace.add_argument("corpus")
+    trace.add_argument("report")
+    trace.add_argument("machine")
+    trace.add_argument("method", choices=d25.METHODS)
+    trace.add_argument("replica", type=int)
     learn = commands.add_parser("learn", help="rank parents from the D2.4 proof histories")
     learn.add_argument("plan")
     level = learn.add_mutually_exclusive_group()
@@ -110,6 +126,34 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "generated-trace":
+            result = d25b.trace(read(args.corpus), read(args.report), args.machine,
+                                args.method, args.replica)
+            print(encode(result), end="")
+            return
+        if args.action in ("generate", "generated-learning"):
+            if args.replay and not args.check:
+                raise ValueError("--replay requires --check")
+            def progress(*xs):
+                print(*xs, file=sys.stderr, flush=True)
+            plan = read(args.plan)
+            options = dict(workers=args.workers, progress=progress)
+            if args.action == "generate":
+                if args.check:
+                    corpus = read(args.check)
+                    n = d25bgen.verify(plan, corpus, replay=args.replay, **options)
+                    print(encode(dict(machines=len(corpus["cases"]), replayed=n)), end="")
+                else:
+                    corpus = d25bgen.generate(plan, progress)
+                    d25bgen.prove(d25bgen.references(corpus), **options)
+                    print(d25b.encode(corpus), end="")
+            elif args.check:
+                result = d25b.verify(plan, read(args.corpus), read(args.check),
+                                     replay=args.replay, **options)
+                print(encode(result), end="")
+            else:
+                print(d25b.encode(d25b.run(plan, read(args.corpus), **options)), end="")
+            return
         if args.action == "learn":
             inputs = (read(args.plan), read(EXAMPLES / "evolution.json"),
                       read(EXAMPLES / "evolution-deletions.json"))

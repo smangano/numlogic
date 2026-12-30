@@ -116,8 +116,12 @@ def render(requests):
     return "".join(parts), audit, verdicts
 
 
-def replay(requests):
+def replay(requests, *, with_grind=False):
     """Accept the batch only after compilation, kernel replay and axiom audit."""
     source, targets, verdicts = render(requests)
+    if with_grind:
+        # Some integer implications need a cut omega cannot find. Only adjust
+        # the tactic in our own generated proof, never the theorem or audit.
+        source = source.replace("<;> omega\n", "<;> (first | omega | grind)\n")
     d2lean._check_generated(source, targets)
     return source, verdicts

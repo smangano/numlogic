@@ -4,6 +4,16 @@
 
 ## Available now
 
+Open [D25Generated.nb](D25Generated.nb) in this directory and choose **Evaluation → Evaluate Notebook**. The [generated comparison](../milestones/D25b-generated.md) uses 1,800 training machines and 360 test machines. Change the budget to compare successful test runs in **Comparison** and distinct machines proved in **Coverage**. Filter **Pairs** by minimum clause count and click a gain or loss to inspect its proof. **Training** shows the population split and the weights learned from the earlier searches.
+
+In **Coverage**, **Exclusive** counts machines only one policy solved by the selected budget, considering both replicas. Choose **All** and **Full budget** to see the 103 distinct machines solved across all policies. Click **M0180** in the Guided row under **Example** to inspect replica 2, where Guided found a proof at proposal 54.
+
+In **Machine**, type **M1441** and press Return. Open **Minimum** to see why every pair of clauses in the fixed grammar that accepts the sampled prefixes still admits at least four states it must exclude. Pick another helper to see how the shorter candidate changes. **Word trace** follows concrete inputs from the real start. The viewer reads the [population](../examples/d2/generated.json) and [results](../examples/d2/generated-learning.json) locally. It needs [D24Evolution.wl](D24Evolution.wl) and [D25Generated.wl](D25Generated.wl) beside the notebook.
+
+Open **Training** and click **M1629 #66** to compare two three-clause proofs. The search replaced the reference bound $R\le 0$ with $2L+R\le 1$, admitting additional states while preserving both gap constraints.
+
+Run `WolframKernel -noinit -noprompt -script D25GeneratedTest.wls` here to test the notebook. Append `--lower` to check all 2,160 lower certificates separately in Wolfram. The [Python and Lean replay](../milestones/D25b-generated.md) checks the search histories and the actual proofs.
+
 Open [D25Learning.nb](D25Learning.nb) in this directory and choose **Evaluation → Evaluate Notebook**. The [comparison](../milestones/D25-learning.md) uses the saved D2.5 runs and D2.4 histories. Choose **Ratio**, click **79** for Retained on seed 7, then choose **This decision**. Use **Decisions** to compare the first disagreement at proposal 33 with Winners on the same seed. **Weights** shows the excluded tasks and feature weights. **Earlier failures** replays what happens when a shared clause is removed from a D2.4 proof. For the proof found by the simpler policy, choose **Two phases** and click **46** for Low cost on seed 6.
 
 Use `D25LearningData[]` for the bundled [comparison](../examples/d2/learning.json) or `D25LearningView[path]` for a local report with the same plan and training history. The [viewer](D25Learning.wl) checks recorded parent votes, reconstructs the Winners and Retained weights and verifies the concrete failures. Use the Python driver to reconstruct the shuffle and search and to replay the proofs in Lean. Test here with `WolframKernel -noinit -noprompt -script D25LearningTest.wls`.

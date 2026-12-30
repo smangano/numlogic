@@ -27,6 +27,19 @@ permissions:
   contents: read
 
 jobs:
+  generated-histories:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Rebuild minimum bounds, training statistics and every D2.5b trial
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py generated-learning examples/d2/generated-plan.json \
+            examples/d2/generated.json --check examples/d2/generated-learning.json
+
   scanner-diagnostic-controls:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
