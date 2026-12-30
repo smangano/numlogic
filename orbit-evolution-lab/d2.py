@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from oel import d2lang, d2lean, d2memory_cli, d2proof, d2proofmemory, d2screen, d2strengthen
+from oel import d24, d24lang, d24lean
 from oel.__main__ import read
 
 HERE = Path(__file__).resolve().parent
@@ -64,6 +65,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
+    evolve = commands.add_parser("evolve", help="search for D2.4 word invariants")
+    evolve.add_argument("plan")
+    mode = evolve.add_mutually_exclusive_group()
+    mode.add_argument("--check", help="audit an existing report")
+    mode.add_argument("--controls", help="check separate hand certificates without searching")
+    evolve.add_argument("--replay", action="store_true", help="also replay recorded results in Lean")
+    deletion = commands.add_parser("evolve-deletions", help="check all subsets of recorded winning clauses")
+    deletion.add_argument("plan")
+    deletion.add_argument("report")
+    task = commands.add_parser("evolve-task", help="convert a D2.2 word inequality to a D2.4 task")
+    task.add_argument("claim")
+    task.add_argument("--name", required=True)
+    certificate = commands.add_parser("evolve-proof", help="emit a checked D2.4 certificate in Lean")
+    certificate.add_argument("task")
+    certificate.add_argument("evidence", help="JSON containing a candidate or a refuting word")
     compare = commands.add_parser("proof-memory", help="compare direct, lookup and revisit policies")
     compare.add_argument("--journals", help="keep new SQLite journals in this directory")
     strengthen = commands.add_parser("strengthen", help="isolate weak goals and try stronger hypotheses")
@@ -88,6 +104,29 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "evolve-deletions":
+            print(encode(d24.deletions(read(args.plan), read(args.report))), end="")
+            return
+        if args.action == "evolve-task":
+            print(encode(d24lang.from_claim(args.name, read(args.claim))), end="")
+            return
+        if args.action == "evolve-proof":
+            print(d24lean.replay([(read(args.task), read(args.evidence))])[0], end="")
+            return
+        if args.action == "evolve":
+            plan = read(args.plan)
+            if args.check:
+                print(encode(d24.verify(plan, read(args.check), replay=args.replay)), end="")
+            elif args.replay:
+                raise ValueError("--replay requires --check")
+            elif args.controls:
+                print(encode(d24.controls(plan, read(args.controls))), end="")
+            else:
+                def report_progress(run):
+                    print(run["task"], run["seed"], run["method"], len(run["log"]),
+                          "attempts", file=sys.stderr, flush=True)
+                print(d24.encode(d24.run(plan, report_progress)), end="")
+            return
         if args.action == "strengthen-claim":
             row, source = d2strengthen.solve(read(args.claim), journal=args.journal)
             if args.lean and source is None:

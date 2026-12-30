@@ -149,4 +149,4 @@ WolframKernel -noinit -noprompt -script wolfram/D2MemoryTest.wls
 WolframKernel -noinit -noprompt -script wolfram/D2CountdownTest.wls
 ~~~
 
-D2.4 remains pending. Before evaluating evolution, freeze the policy, tasks, budgets and seeds. Keep fresh proposals available on both sides. Compare matched successes and losses at those budgets, and record the alternatives found when memory is withheld. An import count alone cannot show whether a policy improved discovery.
+[D2.4](D24-evolution.md) follows this checkpoint. Before evaluating evolution, freeze the policy, tasks, budgets and seeds. Keep fresh proposals available on both sides. Compare matched successes and losses at those budgets, and record the alternatives found when memory is withheld. An import count alone cannot show whether a policy improved discovery.

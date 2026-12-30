@@ -2,7 +2,7 @@
 
 **Implementation update.** [D2.1](milestones/D2-language.md) and [D2.2](milestones/D2-proof.md) build on the induction proposal below. The initial implementation checks two kinds of statements. The wider discovery experiment and the two-room evaluation remain proposals.
 
-**Design after [Claude's critique](https://github.com/smangano/numlogic/commit/62f443c).** Keep the four D1 explanations as rediscovery controls. Skip the timed contest on D1. The [window check](D2-BENCHMARKS.md#what-the-window-check-settles) already shows how to recover every reference mechanism with elementary tools. No D2 search has run.
+**Design after [Claude's critique](https://github.com/smangano/numlogic/commit/62f443c).** Keep the four D1 explanations as rediscovery controls. Skip the timed contest on D1. The [window check](D2-BENCHMARKS.md#what-the-window-check-settles) already shows how to recover every reference mechanism with elementary tools. The [D2.4 calibration](milestones/D24-evolution.md) later tested directed proof search on separate word examples. The blind concept experiment remains open.
 
 [D1 results](experiments/open-ended-diagnostic/README.md) · [Roadmap](ROADMAP.md) · [Decision and next test](#decision-after-independent-criticism)
 

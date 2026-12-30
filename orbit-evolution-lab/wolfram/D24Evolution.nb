@@ -1,0 +1,15 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.4     Which hypotheses survive induction?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation > Evaluate Notebook. The viewer uses the saved experiment. No external processes run when you move the controls.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D24Evolution.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D24Evolution`D24EvolutionView","[","]"}]],"Input"],
+ Cell["What changed between proposals 16 and 33?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["At full budget choose Ratio in Comparison and click 33 under seed 1 for Guided evolution. This proposal repairs #16. Follow #16 in Lineage, open Step test and switch between 0 and 1. From L = R = 2, bit 1 sends the registers to L = 0 and R = −2. This defeats #16.", "Text"],
+ Cell["Choose Last to try #33 on that same state. The added condition R − 2L ≥ −1 excludes the state, since 2 − 4 = −2. Why does this suffice? The earlier condition −2L − R ≡ 0 (mod 2) makes R even. Then R − 2L is even too, so a lower bound of −1 implies a lower bound of 0. Compare this with the shorter hand proof in Reference.", "Text"],
+ Cell["How to read the experiment", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Every bit changes two integer registers L and R and a state s. The goal asks whether L ≤ R after every finite string of bits. A candidate invariant keeps that goal and adds conditions intended to make the induction work. A helper register H can summarize information from the bits already read.", "Text"],
+ Cell["A state that breaks the induction may be impossible to reach. Only a word that leads from the given start to L > R refutes the goal. Try 00 on Broken phase in Refutations. A successful proof covers words of every length.", "Text"],
+ Cell["The budget counts proposals, including duplicates. Pairs compares guided evolution with the three other methods on matching targets and seeds. Archive shows one candidate per combination of features at the current budget. A high score alone earns no proof credit. The supplied hand solutions were kept separate from the search.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.4   •   Invariant search",WindowSize -> {1000,975},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]

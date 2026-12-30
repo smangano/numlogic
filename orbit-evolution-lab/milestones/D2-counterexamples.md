@@ -77,7 +77,7 @@ The audit regenerates the stream, eligibility of earlier words, comparisons, sou
 
 ## Protocol fixed before the calibration
 
-Implement the counterexample filter proposed in the review of PR #139. Sal also requested the extension to different expressions on the same domain. This is an engineering replication of a known technique. D2.4 remains on hold.
+Implement the counterexample filter proposed in the review of PR #139. Sal also requested the extension to different expressions on the same domain. This is an engineering replication of a known technique. [D2.4](D24-evolution.md) followed the proof-memory comparison.
 
 **One stream.** Take every combination of a multiplier $a$ in {1, 2}, a preferred digit $d$ in {0, 1}, and a starting advantage $k$ in {1, 2, 3}. Start the two registers at $L=0$ and $R=k$. Reading a bit $b$ changes them to
 

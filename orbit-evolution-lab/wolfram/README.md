@@ -4,6 +4,10 @@
 
 ## Available now
 
+Open [D24Evolution.nb](D24Evolution.nb) beside [D24Evolution.wl](D24Evolution.wl) and choose **Evaluation → Evaluate Notebook**. In **Comparison** select **Ratio**, then click **33** for guided evolution on seed 1. In **Lineage** follow parent #16. In **Step test** try each bit, then choose **Last** to see how #33 excludes the state that broke #16. Compare the hand solution in **Reference**. Change the budget to see how the paired outcomes and archive change. **Word trace** follows up to 32 actual bits from the start.
+
+Use `D24EvolutionData[]` for the [saved run](../examples/d2/evolution.json) or `D24EvolutionView[path]` for a local report. The offline viewer checks the schedule, links, archives, failed steps, refuting words and counts. Use the [driver](../milestones/D24-evolution.md) for search reconstruction and Lean replay. Test here with `WolframKernel -noinit -noprompt -script D24EvolutionTest.wls`.
+
 Open [D2ProofMemory.nb](D2ProofMemory.nb) beside [D2ProofMemory.wl](D2ProofMemory.wl) and choose **Evaluation → Evaluate Notebook**. In **Queue**, choose **At arrival** for #7. Step forward to #12 and follow its proof link. **Comparison** counts only proofs available by the selected step of the [three-policy run](../examples/d2/proof-memory.json). In **Strengthening** the lab gets [each weak inequality in isolation](../examples/d2/strengthening.json). Change the gap from 0 to 1 on #7, compare the two searches, then try #2 for an actual refuting word.
 
 Use `D2ProofMemoryData[]` and `D2StrengtheningData[]` for the two reports or `D2ProofMemoryView[proofPath, strengtheningPath]` for another matching pair. Inspect the [generated Lean proof for #7](../examples/d2/Strengthen07.lean). The offline viewer checks the arithmetic, proof dependencies and counts. Use the [driver](../milestones/D2-proof-memory.md) for Lean replay. Run `WolframKernel -noinit -noprompt -script D2ProofMemoryTest.wls` here for the notebook tests.

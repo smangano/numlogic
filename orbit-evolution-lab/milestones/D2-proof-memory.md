@@ -49,7 +49,7 @@ The second test constructed only the 12 weak comparisons. The solver receives on
 
 **The starting values already determine the only viable relation.** For any start satisfying $L\le R$, exactly one of $L=R$ and $L<R$ holds. Equal starting values select equality. All twelve starts in this experiment are unequal. A correct inductive strengthening must also exclude every state that can leave $L\le R$ in one step. The extra filter could rule out a doomed attempt earlier, but it saved none here. A separate regression with two equal seeds and sign-reversing updates checks that the solver can select equality.
 
-The earlier [response rule](../oel/d2response.py) could already try relation changes. This experiment connects a concrete failed step to a generated hypothesis and checks the implication back to the original target. The result establishes the value of scheduling for the fixed direct rule. It provides no evidence that stored proofs are essential once the prover can change the hypothesis, or that the failure-guided search discovers more mathematics than enumeration. We stopped after these two tests. D2.4 has not started.
+The earlier [response rule](../oel/d2response.py) could already try relation changes. This experiment connects a concrete failed step to a generated hypothesis and checks the implication back to the original target. The result establishes the value of scheduling for the fixed direct rule. It provides no evidence that stored proofs are essential once the prover can change the hypothesis, or that the failure-guided search discovers more mathematics than enumeration. We stopped after these two tests. [D2.4](D24-evolution.md) subsequently expanded the hypothesis language.
 
 ## Protocol before the run
 
