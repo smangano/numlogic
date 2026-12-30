@@ -1,14 +1,16 @@
 Notebook[{
  Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
  Cell["D2.3     What did the lab know at each step?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
- Cell["Choose Evaluation > Evaluate Notebook. Select a record in the menu below the tabs. Move the slider back in time to see which helpers, proofs and counterexamples were available then.", "Text"],
+ Cell["Choose Evaluation > Evaluate Notebook. The first slider limits the history. Use the menu below the tabs to select a record. Comparison has a second slider for the number of proof attempts.", "Text"],
  Cell[BoxData[RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory","[","]"}], ",", "\"D2Memory.wl\""}], "}"}], "]"}], "]"}]], "Input", InitializationCell -> True],
  Cell[BoxData[RowBox[{"OrbitEvolutionLab`D2Memory`D2MemoryView", "[", "]"}]], "Input"],
- Cell["Follow an idea", "Section", FontColor -> RGBColor["#19364B"]],
- Cell["1. Select #1 and open Definitions. Move the slider from 1 to 2. The lab protects double before any proof uses it. Compare #8 at the end of the history. Can the entry expression reach its parity helper?", "Text"],
- Cell["2. Open Connections on #3. Move the slider from 3 to 6. The claim remains open, but later programs import its helper. At 7 select Combine both bounds. Click either proved premise to see where it came from.", "Text"],
- Cell["3. Choose Latest and open Evidence. Compare the counterexample at #10 with the open claim at #3. How does the rejected certificate at #13 differ from both?", "Text"],
- Cell["About the history", "Subsection"],
- Cell["The slider limits every view to the selected prefix. Filtering only changes which records you can select. Following a link clears the filters. The full export is local, so use a separate earlier export for blind review. This viewer reads the saved evidence offline. Use the project replay tools to check the proofs.", "Text"]
+ Cell["What did the failure teach us?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["1. Select #4 under Evidence. On the word 0, Append gives 0 and Fill gives 1, refuting equality. Under Connections follow the two responses, #6 and #14. Both comparisons work on that word. Which one fails on the empty word?", "Text"],
+ Cell["2. In #6 compare the response, parent and helper links. Follow #7 to its two proof premises. Move the history back to 6 and see which links disappear. Choose Latest to inspect the replay receipt under Provenance.", "Text"],
+ Cell["Did memory help?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["3. Choose Latest and open Comparison. At 8 attempts compare the known countdown update from #10 with the unrelated update from #4. Try 15 attempts, then Full budget. Expand a helper to see how spending one attempt on it can help or delay success.", "Text"],
+ Cell["These are controls on a previously solved problem. The lab is given the helper to try. The experiment measures the effect of trying it first.", "Text"],
+ Cell["Reading the evidence", "Subsection"],
+ Cell["This offline viewer displays recorded outcomes. A dated receipt reports a Lean replay of the full export. Use the project driver for independent verification. The slider hides later records, so use a separate earlier export for blind review.", "Text"]
 }, WindowTitle -> "Orbit Evolution Lab   |   Mathematical memory", WindowSize -> {960, 940},
  CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]

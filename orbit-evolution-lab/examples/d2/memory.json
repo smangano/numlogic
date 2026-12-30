@@ -21,10 +21,10 @@
       "seq": 1,
       "status": "saved",
       "target": null,
-      "time": "2026-12-30T01:52:23Z",
+      "time": "2026-12-30T02:35:40Z",
       "title": "Twice the length",
       "uses": [],
-      "id": "3b3bb1ac2006ce28d1ed6798b97c0223a0f16a3efb67a72953da46f68df253e8",
+      "id": "0e9bd40dd8b6a3417e99d56234965f53e5caaf24107d9934e10d9b2cd93cc939",
       "claim": null,
       "draft": null,
       "helpers": [
@@ -109,15 +109,15 @@
       "parents": [],
       "partner": "Digit accumulation",
       "premises": [],
-      "previous": "3b3bb1ac2006ce28d1ed6798b97c0223a0f16a3efb67a72953da46f68df253e8",
+      "previous": "0e9bd40dd8b6a3417e99d56234965f53e5caaf24107d9934e10d9b2cd93cc939",
       "reason": "Keep doubling available before it earns a proof.",
       "seq": 2,
       "status": "protected",
       "target": 1,
-      "time": "2026-12-30T01:52:23Z",
+      "time": "2026-12-30T02:35:40Z",
       "title": "Protect double",
       "uses": [],
-      "id": "440736ae01dbb36d2718a95f565865a1fc65c81b53ff6afab61657b8b76f5561",
+      "id": "002d7e96674268469ae7b3ba118e11dd77017c4c7e93d44e2f1bdb07b14d2243",
       "claim": null,
       "draft": null,
       "helpers": [],
@@ -141,18 +141,18 @@
       "parents": [],
       "partner": "",
       "premises": [],
-      "previous": "440736ae01dbb36d2718a95f565865a1fc65c81b53ff6afab61657b8b76f5561",
+      "previous": "002d7e96674268469ae7b3ba118e11dd77017c4c7e93d44e2f1bdb07b14d2243",
       "reason": "The comparison alone is not inductive. No witness through length six.",
       "seq": 3,
       "status": "open",
       "supplied": false,
       "target": null,
-      "time": "2026-12-30T01:52:23Z",
+      "time": "2026-12-30T02:35:40Z",
       "title": "Doubling and tripling from zero",
       "uses": [
         1
       ],
-      "id": "8edf06250497fc4e111be714aee88aad7b1efd42c0818505f3c746b47f6c5453",
+      "id": "cda9d6e5395044e8e91c6de4bc639874f669b42901d11dfd44dfe07a63d639cd",
       "claim": {
         "law": {
           "body": [
@@ -617,7 +617,7 @@
       "artifact": "45c96c9a0e8f9507c0bc7806f76bfe65e4f9d74f5f38bdde107cb20c67fca089",
       "basis": "1b869bb8427aaee65f6e76711100b2dd4841f07ba68822d35b3be6a45a888659",
       "checker": "leanprover/lean4:v4.29.0",
-      "elapsed_ms": 1701,
+      "elapsed_ms": 1964,
       "failed": null,
       "goal": "word",
       "helper_id": "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1",
@@ -628,18 +628,18 @@
       "parents": [],
       "partner": "",
       "premises": [],
-      "previous": "8edf06250497fc4e111be714aee88aad7b1efd42c0818505f3c746b47f6c5453",
+      "previous": "cda9d6e5395044e8e91c6de4bc639874f669b42901d11dfd44dfe07a63d639cd",
       "reason": "",
       "seq": 4,
       "status": "refuted",
       "supplied": false,
       "target": null,
-      "time": "2026-12-30T01:52:25Z",
+      "time": "2026-12-30T02:35:42Z",
       "title": "Does every digit act like one?",
       "uses": [
         3
       ],
-      "id": "a9842ec6875354b6bae676fb14cf631fa05f7889bcfb6509ec779aa89cb57177",
+      "id": "c2baa5a632775153b932503087d8b6cca4f0163297dfe99277f35387797e2965",
       "claim": {
         "law": {
           "body": [
@@ -1295,7 +1295,7 @@
       "artifact": "b1ed2c104b7ab3932df4055bf01d8a860876076c2d120a560e3e5695ef7ef776",
       "basis": "1b869bb8427aaee65f6e76711100b2dd4841f07ba68822d35b3be6a45a888659",
       "checker": "leanprover/lean4:v4.29.0",
-      "elapsed_ms": 1713,
+      "elapsed_ms": 1970,
       "failed": null,
       "goal": "word",
       "helper_id": "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1",
@@ -1306,18 +1306,18 @@
       "parents": [],
       "partner": "",
       "premises": [],
-      "previous": "a9842ec6875354b6bae676fb14cf631fa05f7889bcfb6509ec779aa89cb57177",
+      "previous": "c2baa5a632775153b932503087d8b6cca4f0163297dfe99277f35387797e2965",
       "reason": "",
       "seq": 5,
       "status": "proved",
       "supplied": false,
       "target": null,
-      "time": "2026-12-30T01:52:26Z",
+      "time": "2026-12-30T02:35:44Z",
       "title": "Accumulation stays nonnegative",
       "uses": [
         4
       ],
-      "id": "90dfaf0761ef94b4042465eeea07e19b44cb6d30c455033e3601d982b407f316",
+      "id": "4d16996e87210d567f0341950f1967ea61822bb435ba3959697c3f2e81941947",
       "claim": {
         "law": {
           "body": [
@@ -1966,7 +1966,7 @@
       "artifact": "0e1cd7fa81b5afec4b7b73e403cdc55292af052dc32c922bd668a8c9874c7157",
       "basis": "1b869bb8427aaee65f6e76711100b2dd4841f07ba68822d35b3be6a45a888659",
       "checker": "leanprover/lean4:v4.29.0",
-      "elapsed_ms": 1705,
+      "elapsed_ms": 2005,
       "failed": null,
       "goal": "word",
       "helper_id": "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1",
@@ -1979,18 +1979,30 @@
       ],
       "partner": "",
       "premises": [],
-      "previous": "90dfaf0761ef94b4042465eeea07e19b44cb6d30c455033e3601d982b407f316",
+      "previous": "4d16996e87210d567f0341950f1967ea61822bb435ba3959697c3f2e81941947",
       "reason": "",
+      "response": {
+        "from": "eq",
+        "kind": "word",
+        "left": 0,
+        "passed": true,
+        "right": 1,
+        "seq": 4,
+        "to": "le",
+        "word": [
+          false
+        ]
+      },
       "seq": 6,
       "status": "proved",
       "supplied": false,
       "target": null,
-      "time": "2026-12-30T01:52:28Z",
+      "time": "2026-12-30T02:35:46Z",
       "title": "Replace equality with an upper bound",
       "uses": [
         3
       ],
-      "id": "69fe5ccd2bdc05f184df97337c6c564fe4a0460b42e9075ad7f3751480347857",
+      "id": "1df7dab17a918883aad0047fb6d352a4614e0fc1592ef30037a6cc16667936aa",
       "claim": {
         "law": {
           "body": [
@@ -2639,7 +2651,7 @@
       "artifact": "35052fd5e53fa52d8c1251ec1cbf39dcba033b283a29df6c98901b70fa4ee594",
       "basis": "1b869bb8427aaee65f6e76711100b2dd4841f07ba68822d35b3be6a45a888659",
       "checker": "leanprover/lean4:v4.29.0",
-      "elapsed_ms": 1759,
+      "elapsed_ms": 2052,
       "failed": null,
       "goal": "word",
       "helper_id": null,
@@ -2653,7 +2665,7 @@
         5,
         6
       ],
-      "previous": "69fe5ccd2bdc05f184df97337c6c564fe4a0460b42e9075ad7f3751480347857",
+      "previous": "1df7dab17a918883aad0047fb6d352a4614e0fc1592ef30037a6cc16667936aa",
       "reason": "Transitivity of \u2264 on integers.",
       "requested": [
         5,
@@ -2662,10 +2674,10 @@
       "seq": 7,
       "status": "proved",
       "target": null,
-      "time": "2026-12-30T01:52:30Z",
+      "time": "2026-12-30T02:35:48Z",
       "title": "Combine both bounds",
       "uses": [],
-      "id": "722e2dc5e1a91202f6c027e3ae5ff805b7e8f939c8064b7c07c1ce33397c6831",
+      "id": "2b1e5d2e5c72b82bea5b5cc30f888343fa04a0a3661edd156fb62f24b2ed9396",
       "claim": {
         "law": {
           "body": [
@@ -3082,15 +3094,15 @@
       "parents": [],
       "partner": "",
       "premises": [],
-      "previous": "722e2dc5e1a91202f6c027e3ae5ff805b7e8f939c8064b7c07c1ce33397c6831",
+      "previous": "2b1e5d2e5c72b82bea5b5cc30f888343fa04a0a3661edd156fb62f24b2ed9396",
       "reason": "",
       "seq": 8,
       "status": "saved",
       "target": null,
-      "time": "2026-12-30T01:52:30Z",
+      "time": "2026-12-30T02:35:48Z",
       "title": "An unused parity helper",
       "uses": [],
-      "id": "a538a1bac8a3140b6689c0b3dadcdc4623f7653c602d2023c312c09f1e14c4b1",
+      "id": "b2bc635abc48b0a049791ba7904fa8e534666a13cd46eac48e06e08c4c5e9030",
       "claim": null,
       "draft": null,
       "helpers": [
@@ -3161,7 +3173,7 @@
       "artifact": "ea71830aed1e39c755c136f5e33c92c4b3646d15695fabe39b651467681fd257",
       "basis": "1b869bb8427aaee65f6e76711100b2dd4841f07ba68822d35b3be6a45a888659",
       "checker": "leanprover/lean4:v4.29.0",
-      "elapsed_ms": 1768,
+      "elapsed_ms": 2035,
       "failed": null,
       "goal": "deadline",
       "helper_id": null,
@@ -3179,16 +3191,16 @@
         2
       ],
       "premises": [],
-      "previous": "a538a1bac8a3140b6689c0b3dadcdc4623f7653c602d2023c312c09f1e14c4b1",
+      "previous": "b2bc635abc48b0a049791ba7904fa8e534666a13cd46eac48e06e08c4c5e9030",
       "reason": "Balance and the final state give an exact loss of one on positive inputs.",
       "seq": 9,
       "status": "proved",
       "supplied": false,
       "target": null,
-      "time": "2026-12-30T01:52:31Z",
+      "time": "2026-12-30T02:35:50Z",
       "title": "Countdown",
       "uses": [],
-      "id": "a4b4b03efd2a72debcba6dd404311f59d3be62296f083c3fedf5cb4979096546",
+      "id": "19207195b0bc034f06e12ecd7f93064adaedcb5b106d3082a08d357d8d220de5",
       "claim": {
         "program": {
           "body": [
@@ -3461,7 +3473,7 @@
       "artifact": "a7ec6e8665890a9ad92f0e713e51d7cab918f1b1054e27ef08855aa0291ddce9",
       "basis": "1b869bb8427aaee65f6e76711100b2dd4841f07ba68822d35b3be6a45a888659",
       "checker": "leanprover/lean4:v4.29.0",
-      "elapsed_ms": 1689,
+      "elapsed_ms": 1944,
       "failed": "balance",
       "goal": "deadline",
       "helper_id": null,
@@ -3475,16 +3487,16 @@
       "partner": "",
       "potential": [],
       "premises": [],
-      "previous": "a4b4b03efd2a72debcba6dd404311f59d3be62296f083c3fedf5cb4979096546",
+      "previous": "19207195b0bc034f06e12ecd7f93064adaedcb5b106d3082a08d357d8d220de5",
       "reason": "State 4 on 0 requires potential 1 at 2 (already assigned 0).",
       "seq": 10,
       "status": "refuted",
       "supplied": false,
       "target": null,
-      "time": "2026-12-30T01:52:33Z",
+      "time": "2026-12-30T02:35:52Z",
       "title": "Broken balance",
       "uses": [],
-      "id": "9bee16a4ad0b51a1d7797d9ede4c2a80bfee798fa3cd0e3eb0198e5424efe179",
+      "id": "849adbb02b799be6f96fee263640f155a6cee5bc6a0c9076795361a5130669a7",
       "claim": {
         "program": {
           "body": [
@@ -3757,7 +3769,7 @@
       "artifact": "0ca4b3156760b7f49cc27d7b4b8e39284270f7274e66936e18e1d1e0788af734",
       "basis": "1b869bb8427aaee65f6e76711100b2dd4841f07ba68822d35b3be6a45a888659",
       "checker": "leanprover/lean4:v4.29.0",
-      "elapsed_ms": 1690,
+      "elapsed_ms": 1998,
       "failed": "finish",
       "goal": "deadline",
       "helper_id": null,
@@ -3777,16 +3789,16 @@
         1
       ],
       "premises": [],
-      "previous": "9bee16a4ad0b51a1d7797d9ede4c2a80bfee798fa3cd0e3eb0198e5424efe179",
+      "previous": "849adbb02b799be6f96fee263640f155a6cee5bc6a0c9076795361a5130669a7",
       "reason": "State 1 finishes at potential 0, not 1.",
       "seq": 11,
       "status": "refuted",
       "supplied": false,
       "target": null,
-      "time": "2026-12-30T01:52:35Z",
+      "time": "2026-12-30T02:35:54Z",
       "title": "Zero final potential",
       "uses": [],
-      "id": "94031dba9d7b32c598b353c8dd782a77a1495b2a889ce10fbc14ebe704ac45e9",
+      "id": "93868d6991c60d9f3b50af8b105e923c4516a48e21e453858dccf60d03c98b10",
       "claim": {
         "program": {
           "body": [
@@ -4059,7 +4071,7 @@
       "artifact": "dac5e4004fc563978baa5c685e69ca46e3eb4b32a990a2e7cd976f1e1ced0914",
       "basis": "1b869bb8427aaee65f6e76711100b2dd4841f07ba68822d35b3be6a45a888659",
       "checker": "leanprover/lean4:v4.29.0",
-      "elapsed_ms": 1687,
+      "elapsed_ms": 2013,
       "failed": "finish",
       "goal": "deadline",
       "helper_id": null,
@@ -4079,16 +4091,16 @@
         2
       ],
       "premises": [],
-      "previous": "94031dba9d7b32c598b353c8dd782a77a1495b2a889ce10fbc14ebe704ac45e9",
+      "previous": "93868d6991c60d9f3b50af8b105e923c4516a48e21e453858dccf60d03c98b10",
       "reason": "State 1 on 0 re-enters the initial state.",
       "seq": 12,
       "status": "refuted",
       "supplied": false,
       "target": null,
-      "time": "2026-12-30T01:52:37Z",
+      "time": "2026-12-30T02:35:56Z",
       "title": "Return to start",
       "uses": [],
-      "id": "5cbc9a080ac9909c848edb99fcea611cd905dce1faa6b0651bbd33415ed6aaf8",
+      "id": "bea950bd5c45f5711b3187ddefc9b159c5961005e6154527511dde2f0465f47e",
       "claim": {
         "program": {
           "body": [
@@ -4360,7 +4372,7 @@
       "alias": "",
       "artifact": "2e66672d4b406b69bf5f57eae5331c1ebba6d1a814c1a64d2a6c69687bffea60",
       "checker": null,
-      "elapsed_ms": 802,
+      "elapsed_ms": 906,
       "failed": "submission",
       "goal": "deadline",
       "helper_id": null,
@@ -4380,16 +4392,16 @@
         2
       ],
       "premises": [],
-      "previous": "5cbc9a080ac9909c848edb99fcea611cd905dce1faa6b0651bbd33415ed6aaf8",
+      "previous": "bea950bd5c45f5711b3187ddefc9b159c5961005e6154527511dde2f0465f47e",
       "reason": "Lean rejected the proposed certificate or witness",
       "seq": 13,
       "status": "rejected",
       "supplied": true,
       "target": null,
-      "time": "2026-12-30T01:52:37Z",
+      "time": "2026-12-30T02:35:57Z",
       "title": "Alter one price in a valid proof",
       "uses": [],
-      "id": "ea6f3663f56264bffe7efb104022b8e42323dfaf97c9ef172802cf2586b4105b",
+      "id": "e35e43ca3a22e69b6359afb310c98aab1b918a1c325010c0f51b7d857ddc0a7b",
       "claim": {
         "program": {
           "body": [
@@ -4656,7 +4668,639 @@
       },
       "source": null,
       "witness": null
+    },
+    {
+      "alias": "",
+      "artifact": "fa7a74aa8fc5c16ef2a2013e69103527b6bcd198047a2209a4727b1b59a2691d",
+      "basis": "1b869bb8427aaee65f6e76711100b2dd4841f07ba68822d35b3be6a45a888659",
+      "checker": "leanprover/lean4:v4.29.0",
+      "elapsed_ms": 1961,
+      "failed": null,
+      "goal": "word",
+      "helper_id": null,
+      "kind": "attempt",
+      "language": "D2.1",
+      "name": "",
+      "origin": "D2.3 fixture",
+      "parents": [
+        4
+      ],
+      "partner": "",
+      "premises": [],
+      "previous": "e35e43ca3a22e69b6359afb310c98aab1b918a1c325010c0f51b7d857ddc0a7b",
+      "reason": "",
+      "response": {
+        "from": "eq",
+        "kind": "word",
+        "left": 0,
+        "passed": true,
+        "right": 1,
+        "seq": 4,
+        "to": "lt",
+        "word": [
+          false
+        ]
+      },
+      "seq": 14,
+      "status": "refuted",
+      "supplied": false,
+      "target": null,
+      "time": "2026-12-30T02:35:59Z",
+      "title": "Try a strict upper bound",
+      "uses": [],
+      "id": "17bc08f89f0e416f024ff1e7a3811526391939cfce20d10d47e8a8730a017dc2",
+      "claim": {
+        "law": {
+          "body": [
+            "lt",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "append"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "fill"
+            ]
+          ],
+          "defs": [
+            {
+              "body": [
+                "mul",
+                [
+                  "int",
+                  2
+                ],
+                [
+                  "var",
+                  "x"
+                ]
+              ],
+              "name": "double",
+              "params": [
+                [
+                  "x",
+                  "int"
+                ]
+              ]
+            },
+            {
+              "body": [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              "name": "zero",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ]
+            },
+            {
+              "body": [
+                "add",
+                [
+                  "call",
+                  "double",
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "digit",
+                  [
+                    "var",
+                    "digit"
+                  ]
+                ]
+              ],
+              "name": "append",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "digit",
+                  "bool"
+                ]
+              ]
+            },
+            {
+              "body": [
+                "add",
+                [
+                  "call",
+                  "double",
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "int",
+                  1
+                ]
+              ],
+              "name": "fill",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "digit",
+                  "bool"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "draft": null,
+      "helpers": [
+        {
+          "definition": {
+            "body": [
+              "mul",
+              [
+                "int",
+                2
+              ],
+              [
+                "var",
+                "x"
+              ]
+            ],
+            "name": "double",
+            "params": [
+              [
+                "x",
+                "int"
+              ]
+            ]
+          },
+          "dependencies": [],
+          "id": "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1",
+          "name": "double",
+          "result": "int",
+          "used": true
+        },
+        {
+          "definition": {
+            "body": [
+              "call",
+              "double",
+              [
+                "var",
+                "u"
+              ]
+            ],
+            "name": "zero",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [
+            "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1"
+          ],
+          "id": "487809624cdbb879745edf68f01c25ccab5741aff11bc5a5eda3476f5891bc9a",
+          "name": "zero",
+          "result": "int",
+          "used": false
+        },
+        {
+          "definition": {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "digit"
+                ]
+              ]
+            ],
+            "name": "append",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [
+            "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1"
+          ],
+          "id": "fe2e482bf3a65ba415e6cc8bb24d168e38f2d1897587000afbbcff34a96651f0",
+          "name": "append",
+          "result": "int",
+          "used": true
+        },
+        {
+          "definition": {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "int",
+                1
+              ]
+            ],
+            "name": "fill",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [
+            "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1"
+          ],
+          "id": "073ad44cbcefba21cac4747663e279ec0a7a79cfc03805da3d42bcaab1a94084",
+          "name": "fill",
+          "result": "int",
+          "used": true
+        }
+      ],
+      "packet": {
+        "claim": {
+          "law": {
+            "body": [
+              "lt",
+              [
+                "fold",
+                [
+                  "input"
+                ],
+                [
+                  "int",
+                  0
+                ],
+                "append"
+              ],
+              [
+                "fold",
+                [
+                  "input"
+                ],
+                [
+                  "int",
+                  0
+                ],
+                "fill"
+              ]
+            ],
+            "defs": [
+              {
+                "body": [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "x"
+                  ]
+                ],
+                "name": "double",
+                "params": [
+                  [
+                    "x",
+                    "int"
+                  ]
+                ]
+              },
+              {
+                "body": [
+                  "call",
+                  "double",
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                "name": "zero",
+                "params": [
+                  [
+                    "u",
+                    "int"
+                  ],
+                  [
+                    "b",
+                    "bool"
+                  ]
+                ]
+              },
+              {
+                "body": [
+                  "add",
+                  [
+                    "call",
+                    "double",
+                    [
+                      "var",
+                      "u"
+                    ]
+                  ],
+                  [
+                    "digit",
+                    [
+                      "var",
+                      "digit"
+                    ]
+                  ]
+                ],
+                "name": "append",
+                "params": [
+                  [
+                    "u",
+                    "int"
+                  ],
+                  [
+                    "digit",
+                    "bool"
+                  ]
+                ]
+              },
+              {
+                "body": [
+                  "add",
+                  [
+                    "call",
+                    "double",
+                    [
+                      "var",
+                      "u"
+                    ]
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ],
+                "name": "fill",
+                "params": [
+                  [
+                    "u",
+                    "int"
+                  ],
+                  [
+                    "digit",
+                    "bool"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "format": "oel.d2.evidence.v1",
+        "kind": "word",
+        "word": []
+      },
+      "program": {
+        "body": [
+          "lt",
+          [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "append"
+          ],
+          [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "fill"
+          ]
+        ],
+        "defs": [
+          {
+            "body": [
+              "mul",
+              [
+                "int",
+                2
+              ],
+              [
+                "var",
+                "x"
+              ]
+            ],
+            "name": "double",
+            "params": [
+              [
+                "x",
+                "int"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "call",
+              "double",
+              [
+                "var",
+                "u"
+              ]
+            ],
+            "name": "zero",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "digit"
+                ]
+              ]
+            ],
+            "name": "append",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "int",
+                1
+              ]
+            ],
+            "name": "fill",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          }
+        ]
+      },
+      "source": "import OELCountdown\n\n-- Generated by oel.d2lean from typed JSON.\nopen OELCountdown\n\nnamespace D2Trial0\n\ndef left (u : Int) (b : Bool) : Int := if b then (((2) * u) + 1) else (((2) * u) + 0)\ndef right (u : Int) (b : Bool) : Int := if b then (((2) * u) + (1)) else (((2) * u) + (1))\n\ndef witness : Bits := []\n\ntheorem result : \u00ac (\u2200 x : Bits, x.foldl left (0) < x.foldl right (0)) := by\n  intro h\n  exact (by decide +kernel : \u00ac (witness.foldl left (0) < witness.foldl right (0))) (h witness)\n\nend D2Trial0\n",
+      "witness": {
+        "word": []
+      }
     }
   ],
-  "head": "ea6f3663f56264bffe7efb104022b8e42323dfaf97c9ef172802cf2586b4105b"
+  "head": "17bc08f89f0e416f024ff1e7a3811526391939cfce20d10d47e8a8730a017dc2",
+  "replay": {
+    "format": "oel.d2.replay.v1",
+    "head": "17bc08f89f0e416f024ff1e7a3811526391939cfce20d10d47e8a8730a017dc2",
+    "time": "2026-12-30T02:36:17Z",
+    "checker": "leanprover/lean4:v4.29.0",
+    "basis": "1b869bb8427aaee65f6e76711100b2dd4841f07ba68822d35b3be6a45a888659",
+    "events": [
+      {
+        "seq": 4,
+        "id": "c2baa5a632775153b932503087d8b6cca4f0163297dfe99277f35387797e2965",
+        "status": "refuted"
+      },
+      {
+        "seq": 5,
+        "id": "4d16996e87210d567f0341950f1967ea61822bb435ba3959697c3f2e81941947",
+        "status": "proved"
+      },
+      {
+        "seq": 6,
+        "id": "1df7dab17a918883aad0047fb6d352a4614e0fc1592ef30037a6cc16667936aa",
+        "status": "proved"
+      },
+      {
+        "seq": 7,
+        "id": "2b1e5d2e5c72b82bea5b5cc30f888343fa04a0a3661edd156fb62f24b2ed9396",
+        "status": "proved"
+      },
+      {
+        "seq": 9,
+        "id": "19207195b0bc034f06e12ecd7f93064adaedcb5b106d3082a08d357d8d220de5",
+        "status": "proved"
+      },
+      {
+        "seq": 10,
+        "id": "849adbb02b799be6f96fee263640f155a6cee5bc6a0c9076795361a5130669a7",
+        "status": "refuted"
+      },
+      {
+        "seq": 11,
+        "id": "93868d6991c60d9f3b50af8b105e923c4516a48e21e453858dccf60d03c98b10",
+        "status": "refuted"
+      },
+      {
+        "seq": 12,
+        "id": "bea950bd5c45f5711b3187ddefc9b159c5961005e6154527511dde2f0465f47e",
+        "status": "refuted"
+      },
+      {
+        "seq": 14,
+        "id": "17bc08f89f0e416f024ff1e7a3811526391939cfce20d10d47e8a8730a017dc2",
+        "status": "refuted"
+      }
+    ]
+  }
 }

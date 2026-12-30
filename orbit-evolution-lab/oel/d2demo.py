@@ -1,5 +1,5 @@
 """Hand-authored fixtures for exercising the D2.3 archive, with live Lean checks."""
-from . import d2journal, d2memory
+from . import d2journal, d2memory, d2response
 from .__main__ import read
 
 
@@ -39,8 +39,10 @@ def build(path, examples, fixtures):
                 "refuted", use=(3, "double", "double"))
         attempt(compare(defs, "le", "zero", "append"), "Accumulation stays nonnegative",
                 "proved", use=(4, "double", "double"))
-        attempt(compare(defs, "le", "append", "fill"), "Replace equality with an upper bound",
-                "proved", parents=[4], use=(3, "double", "double"))
+        # Select the relation from the failure before asking the proof producer.
+        relation = d2response.suggest(m.get(4))["law"]["body"][0]
+        attempt(compare(defs, relation, "append", "fill"), "Replace equality with an upper bound",
+                "proved", parents=[4], use=(3, "double", "double"), responds_to=4)
         expect(m.compose(5, 6, title="Combine both bounds", origin=origin), "proved")
         unused = dict(name="parity", params=[["u", "int"]],
                       body=["mod", ["var", "u"], ["int", 2]])
@@ -54,4 +56,8 @@ def build(path, examples, fixtures):
         bad = read(examples / "evidence.json")
         bad["potential"][1] = 0
         attempt(claim, "Alter one price in a valid proof", "rejected", parents=[9], evidence=bad)
+        # This alternative fixes the same witness as #6 but fails on the empty word.
+        strict = m.get(4)["claim"]
+        strict["law"]["body"][0] = "lt"
+        attempt(strict, "Try a strict upper bound", "refuted", parents=[4], responds_to=4)
         return m.snapshot()

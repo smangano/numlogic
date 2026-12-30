@@ -5,7 +5,8 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from . import d2compose, d2helpers, d2journal, d2lean, d2memory, d2proof, weighted_kernel
+from . import (d2compose, d2helpers, d2journal, d2lean, d2memory, d2proof,
+               d2receipt, d2response, weighted_kernel)
 
 KINDS = {
     "note": ("recorded",), "import": ("rejected", "error"),
@@ -70,6 +71,10 @@ def _inspect(e, prior, replay):
     require(e["goal"] == goal[kind], "goal mismatch")
     if kind == "attempt":
         require(claim is not None, "missing claim")
+    if "response" in e:
+        require(kind == "attempt" and type(e["response"]) is dict, "invalid response link")
+        earlier = before(e["response"]["seq"])
+        require(same(e["response"], d2response.check(earlier, claim)), "incorrect failure response")
     if kind == "program":
         require(program is not None, "missing program")
     if kind not in ("attempt", "composition"):
@@ -130,6 +135,7 @@ def verify(snapshot, *, replay=False, head=None):
             raise ValueError(f"invalid event #{n}: {err}") from err
     require(snapshot.get("head") == previous, "unexpected history head")
     active = d2memory.protected(prior)
+    d2receipt.validate(snapshot)
     return dict(head=previous, events=len(prior), protected=list(active),
                 replayed=checked if replay else [], mode="Lean" if replay else "integrity")
 

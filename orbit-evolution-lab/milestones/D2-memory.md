@@ -2,11 +2,11 @@
 
 [Orbit Evolution Lab](../README.md) · [Programs](D2-language.md) · [Proof rules](D2-proof.md) · [Wolfram notebook](../wolfram/D2Memory.nb) · [Example history](../examples/d2/memory.json)
 
-**Can a failed proof contribute to a later success?** The lab can now keep a program from an unsuccessful attempt, call one of its definitions in a later program and show exactly where that happened. It can also combine two earlier proofs. These are different kinds of reuse.
+**What did the failure change?** The lab can select a new comparison by testing it against a previous counterexample. It can also reuse a definition from an unsuccessful attempt or combine two earlier proofs. A separate [paired comparison](#did-retaining-a-helper-change-the-outcome) tests the practical value of trying a particular definition first.
 
 ## Follow one definition
 
-Open [D2Memory.nb](../wolfram/D2Memory.nb) and choose **Evaluation → Evaluate Notebook**. The example is a hand-written integration test. The [fixture](../oel/d2demo.py) chooses the questions and which definitions to reuse. Lean checks the submitted mathematics.
+Open [D2Memory.nb](../wolfram/D2Memory.nb) and choose **Evaluation → Evaluate Notebook**. The [fixture](../oel/d2demo.py) supplies the questions, candidate vocabulary and imports. The response rule selects the comparison in #6. Lean checks the submitted mathematics.
 
 Start with three measurements of a finite bit string. Each starts at zero and processes bits in the given order. If the current value is $u$ and the next bit is $b$, the updates are
 
@@ -23,13 +23,29 @@ All three use the same helper, `double`. The example records the following histo
 | 1–2 | Save and protect `double` before any proof wins. | Its code and type. Protection reserves a place for future consideration. |
 | 3 | Compare doubling with tripling, starting at zero. Both stay zero. Equality alone fails as an induction hypothesis because equal inputs of 1 give 2 and 3. | The submitted proof remains **open**. The code is available. |
 | 4 | Import `double` from #3 and ask if Append equals Fill. Lean refutes it on the single bit 0. | The counterexample and the executable definitions survive together. |
-| 5–6 | Import `double` from #4 for Zero ≤ Append, and from #3 for Append ≤ Fill. The second idea also credits #4 as a parent. | Two separately checked inequalities on all finite words. |
+| 5–6 | Import `double` from #4 for Zero ≤ Append, and from #3 for Append ≤ Fill. The second comparison responds to the failure at #4. | Two separately checked inequalities on all finite words. |
 | 7 | Derive Zero ≤ Fill. | Lean uses both results in `Int.le_trans`. |
 | 8 | Save an unrelated parity helper that the program never calls. | The library keeps it even with zero uses. |
 | 9–12 | Apply the same measurement to the countdown and its three altered tables. | The original meets the width deadline. Each control fails on seed 1 with orbit 1 → 1. |
 | 13 | Change one state price in the valid certificate for #9. | Lean rejects that submission. The theorem at #9 remains proved. |
+| 14 | Ask if Append < Fill. It passes #4’s example because $0 < 1$. | Lean refutes it on the empty word. Both measurements start at zero. |
 
 Select #3, choose **Connections** and move the history slider from 3 to 6. Now jump to #6. Its parent, source of code and proof dependencies answer three different questions. At #7 follow the two premises. The view only shows events through the selected time. For a blind handoff, export a physical prefix since the slider can move forward again.
+
+## Which failures were addressed?
+
+Under **Evidence**, compare #6 and #14. Both respond to #4 and agree on its counterexample, the single zero digit. Their universal conclusions differ. The [response check](../oel/d2response.py) preserves the same two folds, definitions, seeds and domain. It recomputes the old failure and both values on the witness, then checks the proposed change of relation. The link grants no proof status. The journal also records compatible changes that still fail the witness.
+
+For an open closure obligation, the check repeats the old failure and tests whether the replacement comparison meets the D2.2 rule for initial values and preservation under **both** digit updates. In #3 the slopes differ. Changing the relation alone cannot close that obligation. In particular #6 addresses #4, not the open induction in #3.
+
+Use `memory respond` to try equality, weak order and strict order in that order, skipping the old relation. It submits the first locally successful alternative to the usual proof checker. If none passes, it reports that limit. Use `memory attempt ... --responds-to N` to submit a particular revision yourself. Here is a way to reproduce both outcomes after running the demo below.
+
+~~~sh
+python3 -B d2.py memory respond "$work/live.db" 4 --title 'First local repair' --origin manual
+python3 -B d2.py memory show "$work/live.db" 14 --field claim > "$work/strict.json"
+python3 -B d2.py memory attempt "$work/live.db" "$work/strict.json" --responds-to 4 \
+  --title 'Try strict order' --origin manual
+~~~
 
 ## Resume before the next proof
 
@@ -83,9 +99,49 @@ The [SQLite journal](../oel/d2journal.py) stores identical content bundles once 
 
 Each event includes a UTC timestamp, elapsed milliseconds before writing, origin, exact typed subject, evidence where applicable and a SHA-256 link to its predecessor. The [integrity check](../oel/d2audit.py) checks hashes, earlier references, helper imports, protection rules and regenerated source. Hashes detect changes relative to a known head. They cannot establish authorship. **Use `--replay` for mathematical verification.** The checker regenerates Lean from typed data, compares against the recorded source, checks the [semantic module](../../lean/OELCountdown.lean) digest and runs the D2.2 kernel replay and axiom audit. It never runs submitted source text. Python validation and translation remain trusted. Unchecked records remain historical observations.
 
+## Reading a replay report
+
+A plain export carries the historical verdicts. **Recorded as proved** tells you what the journal says. A dated **Lean replay reported** label identifies an export whose accompanying report lists that event. The driver creates a report only after fresh replay of every recorded proof and refutation. The [report](../oel/d2receipt.py) binds the ordered event IDs and statuses, history head, toolchain, semantic module and UTC time. It lives outside the append-only history. Restoring a checkpoint restores the events and drops the old report.
+
+~~~sh
+python3 -B d2.py memory export "$work/live.db" --replay > "$work/replayed.json"
+python3 -B d2.py memory verify examples/d2/memory.json --replay --receipt > "$work/rechecked.json"
+~~~
+
+An offline viewer cannot authenticate a replay. The driver rejects stale or incomplete reports and never skips proof checking on account of an attached report. The dated label and comparison are visible at **Latest** only. The bundled history head is `17bc08f89f0e416f024ff1e7a3811526391939cfce20d10d47e8a8730a017dc2`.
+
+## Did retaining a helper change the outcome?
+
+The [review of D2.3](https://github.com/smangano/numlogic/commit/8ddb43b) pointed out that a definition can appear throughout a proof history and still be dispensable. The [comparison](../oel/d2pairs.py) checks two separate questions.
+
+1. **Can we recover the same conclusion directly?** For #5, #6 and #7, expand ordinary helper calls and remove unused definitions. Lean proved each resulting statement by induction without importing `double` or citing earlier proofs. The explicit composition at #7 uses #5 and #6, but direct induction works too. This test exhibits an alternative proof. Failure to find one would leave the question open.
+2. **Does retrieval change which runs find a proof by a fixed budget?** Compare matched searches on a single known deadline. Each pair shares the same scanner, D2.2 rule, proposal limit and seeded ordering of all 132 [fresh updates](../oel/d2screen.py). One side spends its first slot on the supplied update, then tries fresh candidates. The other starts immediately with fresh candidates. The fresh order never excludes rediscoveries or alternative proofs. The comparison allows different definitions to prove the same deadline.
+
+### Calibration results
+
+Open **Comparison** and adjust the proposal limit. These counts are cumulative successes out of 16 orders of the same pool on **one** problem.
+
+| Proposal limit | Without history | Try `advance` first | Try `append` first |
+|---:|---:|---:|---:|
+| 1 | 0 | 16 | 0 |
+| 8 | 1 | 16 | 1 |
+| 15 | 4 | 16 | 2 |
+| 133 | 16 | 16 | 16 |
+
+The controls deliberately make the expected effect clear. We supplied the exact counting update from #10, a failed deadline on another table. That update was already known to work at #9. It succeeds in one proposal. The distracting update from #4 moves each fresh success one slot later. At 15 proposals it costs two successes. The control side still rediscovers the counting rule under the full budget. These 16 orders cannot tell us how often a learned policy would select useful memories on new problems.
+
+The [plan](../examples/d2/pair-plan.json) fixes the scanner rows and start, helpers, direct checks, seeds and cap. Fresh proposals are ordered by a digest of the format tag, seed and proposal index. Every update examined costs one slot, including retrieval and duplicates. Each run stops at the first candidate that meets the additive rule, exhaustion or the cap. Every distinct positive candidate and direct reconstruction must pass Lean or the entire comparison aborts. Proof replay is shared after search. The budget measures proposals, not elapsed time. Absence of a hit leaves the deadline undecided by that search.
+
+~~~sh
+python3 -B d2.py memory compare examples/d2/memory.json examples/d2/pair-plan.json \
+  --check examples/d2/comparison.json
+~~~
+
+Omit `--check` to emit a fresh report. In a custom plan, give the target only `rows` and `start`. Each selected definition must take an integer and a bit and return an integer. Retrieval imports its dependencies without its enclosing claim, verdict or prices. A custom helper can exceed the fresh grammar. Report that asymmetry when interpreting results. The [saved report](../examples/d2/comparison.json) identifies the input history, plan, proposal pool, winning programs and first successful slots. Use `D2MemoryView[historyPath, comparisonPath]` to load a matching pair. The comparison independently checks its new successes. Use `memory verify --replay` for the underlying history.
+
 ## Acceptance and handoff
 
-Built from [merged PR #137](https://github.com/smangano/numlogic/commit/c9ceff5) on Apple silicon with Python 3.15.2 and Lean 4.29.0. The 13-event fixture took 14.6 seconds locally. Fresh replay checked four proofs and four refutations. Restoring through #6 and recomposing #7 left the first six events byte-identical. The [memory tests](../tests/test_d2memory.py) also cover restarts, quota rollback, altered exports, protection limits and the separation of failed attempts from proof dependencies.
+Refined from [merged PR #138](https://github.com/smangano/numlogic/commit/e8aa919) on Apple silicon with Python 3.15.2 and Lean 4.29.0. The 14-event fixture took 19.0 seconds locally. Fresh replay of four proofs and five refutations took 17.9 seconds. Rebuilding the 32 matched pairs and checking six distinct successful programs took 2.5 seconds. The [tests](../tests/test_d2memory.py) cover restarts, quota rollback, altered exports, protection limits and the separation of responses from proof dependencies.
 
 ~~~sh
 python3 -B -m unittest discover -s tests
@@ -93,4 +149,4 @@ WolframKernel -noinit -noprompt -script wolfram/D2MemoryTest.wls
 WolframKernel -noinit -noprompt -script wolfram/D2CountdownTest.wls
 ~~~
 
-D2.3 establishes that a later program **can** use surviving definitions and checked results. The example supplies the imports. It leaves the choice of what to retrieve and recombine to D2.4. Determining whether a helper improved discovery will require matched runs with and without it.
+D2.4 remains pending. Before evaluating evolution, freeze the policy, tasks, budgets and seeds. Keep fresh proposals available on both sides. Compare matched successes and losses at those budgets, and record the alternatives found when memory is withheld. An import count alone cannot show whether a policy improved discovery.
