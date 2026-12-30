@@ -1,0 +1,696 @@
+{
+  "format": "oel.d2.strengthening.v1",
+  "plan_id": "52bcd443f58e71e772dea9fe113fa589549c2647f2db8cefdd27e9897aaacf74",
+  "claims": [
+    {
+      "seq": 2,
+      "pair": 2,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 7,
+      "pair": 9,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 10,
+      "pair": 8,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        2,
+        2,
+        0,
+        1
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 11,
+      "pair": 1,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 13,
+      "pair": 7,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 16,
+      "pair": 12,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 20,
+      "pair": 3,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        3,
+        1,
+        0,
+        1
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 21,
+      "pair": 10,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 22,
+      "pair": 5,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 24,
+      "pair": 4,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 27,
+      "pair": 6,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        3,
+        1,
+        1,
+        0
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 31,
+      "pair": 11,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "op": "le"
+    }
+  ],
+  "arms": [
+    {
+      "method": "guided",
+      "rows": [
+        {
+          "seq": 2,
+          "initial": "refuted",
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "step": null,
+          "candidates": [],
+          "selected": null,
+          "status": "refuted"
+        },
+        {
+          "seq": 7,
+          "initial": "open",
+          "word": null,
+          "step": {
+            "before": [
+              0,
+              0
+            ],
+            "bit": false,
+            "after": [
+              1,
+              0
+            ]
+          },
+          "candidates": [
+            {
+              "op": "eq",
+              "outcome": "state"
+            },
+            {
+              "op": "lt",
+              "outcome": "proved"
+            }
+          ],
+          "selected": "lt",
+          "status": "proved"
+        },
+        {
+          "seq": 10,
+          "initial": "open",
+          "word": null,
+          "step": {
+            "before": [
+              0,
+              0
+            ],
+            "bit": false,
+            "after": [
+              1,
+              0
+            ]
+          },
+          "candidates": [
+            {
+              "op": "eq",
+              "outcome": "state"
+            },
+            {
+              "op": "lt",
+              "outcome": "proved"
+            }
+          ],
+          "selected": "lt",
+          "status": "proved"
+        },
+        {
+          "seq": 11,
+          "initial": "refuted",
+          "word": [
+            false,
+            false
+          ],
+          "step": null,
+          "candidates": [],
+          "selected": null,
+          "status": "refuted"
+        },
+        {
+          "seq": 13,
+          "initial": "open",
+          "word": null,
+          "step": {
+            "before": [
+              0,
+              0
+            ],
+            "bit": false,
+            "after": [
+              1,
+              0
+            ]
+          },
+          "candidates": [
+            {
+              "op": "eq",
+              "outcome": "state"
+            },
+            {
+              "op": "lt",
+              "outcome": "proved"
+            }
+          ],
+          "selected": "lt",
+          "status": "proved"
+        },
+        {
+          "seq": 16,
+          "initial": "open",
+          "word": null,
+          "step": {
+            "before": [
+              0,
+              0
+            ],
+            "bit": true,
+            "after": [
+              1,
+              0
+            ]
+          },
+          "candidates": [
+            {
+              "op": "eq",
+              "outcome": "state"
+            },
+            {
+              "op": "lt",
+              "outcome": "proved"
+            }
+          ],
+          "selected": "lt",
+          "status": "proved"
+        },
+        {
+          "seq": 20,
+          "initial": "refuted",
+          "word": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "step": null,
+          "candidates": [],
+          "selected": null,
+          "status": "refuted"
+        },
+        {
+          "seq": 21,
+          "initial": "open",
+          "word": null,
+          "step": {
+            "before": [
+              0,
+              0
+            ],
+            "bit": true,
+            "after": [
+              1,
+              0
+            ]
+          },
+          "candidates": [
+            {
+              "op": "eq",
+              "outcome": "state"
+            },
+            {
+              "op": "lt",
+              "outcome": "proved"
+            }
+          ],
+          "selected": "lt",
+          "status": "proved"
+        },
+        {
+          "seq": 22,
+          "initial": "refuted",
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "step": null,
+          "candidates": [],
+          "selected": null,
+          "status": "refuted"
+        },
+        {
+          "seq": 24,
+          "initial": "refuted",
+          "word": [
+            true,
+            true
+          ],
+          "step": null,
+          "candidates": [],
+          "selected": null,
+          "status": "refuted"
+        },
+        {
+          "seq": 27,
+          "initial": "refuted",
+          "word": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "step": null,
+          "candidates": [],
+          "selected": null,
+          "status": "refuted"
+        },
+        {
+          "seq": 31,
+          "initial": "open",
+          "word": null,
+          "step": {
+            "before": [
+              0,
+              0
+            ],
+            "bit": true,
+            "after": [
+              1,
+              0
+            ]
+          },
+          "candidates": [
+            {
+              "op": "eq",
+              "outcome": "state"
+            },
+            {
+              "op": "lt",
+              "outcome": "proved"
+            }
+          ],
+          "selected": "lt",
+          "status": "proved"
+        }
+      ],
+      "summary": {
+        "proved": [
+          7,
+          10,
+          13,
+          16,
+          21,
+          31
+        ],
+        "refuted": [
+          2,
+          11,
+          20,
+          22,
+          24,
+          27
+        ],
+        "open": [],
+        "candidates": 12,
+        "attempts": 6
+      }
+    },
+    {
+      "method": "enumerate",
+      "rows": [
+        {
+          "seq": 2,
+          "initial": "refuted",
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "step": null,
+          "candidates": [],
+          "selected": null,
+          "status": "refuted"
+        },
+        {
+          "seq": 7,
+          "initial": "open",
+          "word": null,
+          "step": null,
+          "candidates": [
+            {
+              "op": "eq",
+              "outcome": "initial"
+            },
+            {
+              "op": "lt",
+              "outcome": "proved"
+            }
+          ],
+          "selected": "lt",
+          "status": "proved"
+        },
+        {
+          "seq": 10,
+          "initial": "open",
+          "word": null,
+          "step": null,
+          "candidates": [
+            {
+              "op": "eq",
+              "outcome": "initial"
+            },
+            {
+              "op": "lt",
+              "outcome": "proved"
+            }
+          ],
+          "selected": "lt",
+          "status": "proved"
+        },
+        {
+          "seq": 11,
+          "initial": "refuted",
+          "word": [
+            false,
+            false
+          ],
+          "step": null,
+          "candidates": [],
+          "selected": null,
+          "status": "refuted"
+        },
+        {
+          "seq": 13,
+          "initial": "open",
+          "word": null,
+          "step": null,
+          "candidates": [
+            {
+              "op": "eq",
+              "outcome": "initial"
+            },
+            {
+              "op": "lt",
+              "outcome": "proved"
+            }
+          ],
+          "selected": "lt",
+          "status": "proved"
+        },
+        {
+          "seq": 16,
+          "initial": "open",
+          "word": null,
+          "step": null,
+          "candidates": [
+            {
+              "op": "eq",
+              "outcome": "initial"
+            },
+            {
+              "op": "lt",
+              "outcome": "proved"
+            }
+          ],
+          "selected": "lt",
+          "status": "proved"
+        },
+        {
+          "seq": 20,
+          "initial": "refuted",
+          "word": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "step": null,
+          "candidates": [],
+          "selected": null,
+          "status": "refuted"
+        },
+        {
+          "seq": 21,
+          "initial": "open",
+          "word": null,
+          "step": null,
+          "candidates": [
+            {
+              "op": "eq",
+              "outcome": "initial"
+            },
+            {
+              "op": "lt",
+              "outcome": "proved"
+            }
+          ],
+          "selected": "lt",
+          "status": "proved"
+        },
+        {
+          "seq": 22,
+          "initial": "refuted",
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "step": null,
+          "candidates": [],
+          "selected": null,
+          "status": "refuted"
+        },
+        {
+          "seq": 24,
+          "initial": "refuted",
+          "word": [
+            true,
+            true
+          ],
+          "step": null,
+          "candidates": [],
+          "selected": null,
+          "status": "refuted"
+        },
+        {
+          "seq": 27,
+          "initial": "refuted",
+          "word": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "step": null,
+          "candidates": [],
+          "selected": null,
+          "status": "refuted"
+        },
+        {
+          "seq": 31,
+          "initial": "open",
+          "word": null,
+          "step": null,
+          "candidates": [
+            {
+              "op": "eq",
+              "outcome": "initial"
+            },
+            {
+              "op": "lt",
+              "outcome": "proved"
+            }
+          ],
+          "selected": "lt",
+          "status": "proved"
+        }
+      ],
+      "summary": {
+        "proved": [
+          7,
+          10,
+          13,
+          16,
+          21,
+          31
+        ],
+        "refuted": [
+          2,
+          11,
+          20,
+          22,
+          24,
+          27
+        ],
+        "open": [],
+        "candidates": 12,
+        "attempts": 6
+      }
+    }
+  ]
+}

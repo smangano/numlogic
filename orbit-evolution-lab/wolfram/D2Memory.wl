@@ -37,7 +37,7 @@ responseQ[e_,a_,i_] := Module[{r = e["response"],j,source},
 weakeningQ[e_,source_] := With[{law = source["program"],out = e["program"]},
   source["kind"] === "attempt" && source["goal"] === "word" &&
   source["packet"]["kind"] === "induction" && source["claim"]["law"] === law &&
-  MatchQ[law["body"],{"lt",{"fold",{"input"},{"int",_Integer},_String},
+  MatchQ[law["body"],{"lt"|"eq",{"fold",{"input"},{"int",_Integer},_String},
     {"fold",{"input"},{"int",_Integer},_String}}] &&
   e["claim"]["law"] === out && out === ReplacePart[law,{Key["body"],1} -> "le"]];
 eventQ[e_, i_, all_] := With[{before = Function[j,IntegerQ[j] && 1 <= j < i], t = e["target"]},

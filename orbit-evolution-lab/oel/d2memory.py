@@ -181,7 +181,7 @@ class Memory(d2journal.Journal):
         records = [self.get(n) for n in requested]
         render, reason = {
             "composition": (d2compose.render, "Transitivity of ≤ on integers."),
-            "weakening": (d2compose.render_weaken, "A strict inequality implies its weak form."),
+            "weakening": (d2compose.render_weaken, "The proved comparison implies the weak inequality."),
         }[kind]
         try:
             claim, source, targets = render(*(_direct(e) for e in records))

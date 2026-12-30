@@ -33,7 +33,7 @@ def parser(commands):
     for op in ("save", "attempt", "compose", "weaken", "respond"):
         p = command(op, {"save": "save a typed program", "attempt": "try a claim in Lean",
                          "respond": "select a new comparison using an earlier failure",
-                         "weaken": "derive ≤ from a direct proof of < on the same word folds",
+                         "weaken": "derive ≤ from a direct proof of < or = on the same word folds",
                          "compose": "derive a word inequality from two earlier proofs"}[op])
         p.add_argument("--title", required=True)
         p.add_argument("--origin", required=True, help="person, generator or run identifier")

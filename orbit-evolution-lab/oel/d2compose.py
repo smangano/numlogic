@@ -1,6 +1,6 @@
 """D2.3 reuse of direct D2.2 induction proofs on the same finite word.
 
-Weakening changes only < to ≤. Transitivity requires matching ordered
+Weakening changes only < or = to ≤. Transitivity requires matching ordered
 definitions and an identical middle fold, including its seed.
 """
 from copy import deepcopy
@@ -8,15 +8,15 @@ from copy import deepcopy
 from . import d2lean, d2proof
 
 
-def _premise(packet, relation):
+def _premise(packet, *relations):
     if type(packet) is not dict or packet.get("kind") != "induction":
         raise ValueError("expected a D2.2 induction packet")
     claim = packet.get("claim")
     d2proof.submission(claim, packet)
     law = claim["law"]
-    if law["body"][0] != relation:
-        if relation == "lt":
-            raise ValueError("weakening requires a strict word inequality")
+    if law["body"][0] not in relations:
+        if "lt" in relations:
+            raise ValueError("weakening requires a strict word inequality or equality")
         raise ValueError("transitivity requires weak word inequalities")
     return law
 
@@ -60,22 +60,24 @@ def compose(left_packet, right_packet):
 
 def weaken_conclusion(packet):
     """Preview the weaker claim with both folds and their seeds unchanged."""
-    law = deepcopy(_premise(packet, "lt"))
+    law = deepcopy(_premise(packet, "lt", "eq"))
     law["body"][0] = "le"
     return {"law": law}
 
 
 def render_weaken(packet):
-    """Generate both the strict induction and its consequence for replay."""
+    """Generate both the stronger induction and its consequence for replay."""
     claim = weaken_conclusion(packet)
     source, targets, _ = d2lean.render([(packet["claim"], packet)])
     _, left, right = claim["law"]["body"]
+    reason = ("Int.le_of_lt (D2Trial0.result x)" if packet["claim"]["law"]["body"][0] == "lt"
+              else "by rw [D2Trial0.result x]; exact Int.le_refl _")
     source += f"""
 namespace D2Weakening
 
 theorem result (x : Bits) :
     x.foldl D2Trial0.left ({left[2][1]}) ≤ x.foldl D2Trial0.right ({right[2][1]}) :=
-  Int.le_of_lt (D2Trial0.result x)
+  {reason}
 
 end D2Weakening
 """
@@ -84,7 +86,7 @@ end D2Weakening
 
 
 def weaken(packet):
-    """Check the direct strict premise and its weakening together in Lean."""
+    """Check the direct premise and its weakening together in Lean."""
     claim, source, targets = render_weaken(packet)
     d2lean._check_generated(source, targets)
     return claim, source
