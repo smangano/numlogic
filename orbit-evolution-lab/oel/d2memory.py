@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 from time import monotonic_ns
 
-from . import d2compose, d2helpers, d2journal, d2lang, d2lean, d2proof, weighted_kernel
+from . import d2compose, d2helpers, d2journal, d2lang, d2lean, d2proof, d2response, weighted_kernel
 
 CHECKED = {"proved", "refuted"}
 PROTECTION_LIMIT = 12
@@ -132,7 +132,8 @@ class Memory(d2journal.Journal):
         item["program"] = self._program(item, program, use)
         return self._finish(item, start)
 
-    def attempt(self, claim, *, title, origin, parents=(), use=None, evidence=None):
+    def attempt(self, claim, *, title, origin, parents=(), use=None, evidence=None,
+                responds_to=None):
         """Only the local checker may grant a verified status. Keep failed submissions."""
         start = monotonic_ns()
         if type(claim) is not dict or not ("law" in claim or "program" in claim):
@@ -145,6 +146,8 @@ class Memory(d2journal.Journal):
             return self._finish(item, start)
         claim = dict(claim, **{key: program})
         d2proof.validate_claim(claim)
+        if responds_to is not None:
+            item["response"] = d2response.check(self.get(responds_to), claim)
         item.update(claim=claim, program=program, supplied=evidence is not None, packet=evidence)
         try:
             if goal == "deadline":

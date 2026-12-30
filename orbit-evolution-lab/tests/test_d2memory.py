@@ -143,6 +143,28 @@ class JournalTests(unittest.TestCase):
         snap = cli("export", self.path, "--at", "1")
         self.assertEqual(d2audit.verify(snap)["events"], 1)
 
+    def test_cli_response_and_receipt_are_independently_replayable(self):
+        def cli(*args):
+            p = subprocess.run([sys.executable, "-B", "-S", d2.__file__, "memory", *args],
+                               text=True, capture_output=True, cwd=self.path.parent)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            return json.loads(p.stdout)
+        with d2memory.Memory(self.path) as m:
+            self.assertEqual(m.attempt(read(SNAPSHOT)["events"][3]["claim"],
+                                       **META)["status"], "refuted")
+        response = cli("respond", self.path, "1", "--origin", "test", "--title", "Try again")
+        self.assertEqual((response["status"], response["premises"]), ("proved", []))
+        self.assertEqual(response["response"]["seq"], 1)
+        self.assertTrue(response["response"]["passed"])
+        plain = cli("export", self.path)
+        self.assertNotIn("replay", plain)
+        path = self.path.parent / "plain.json"
+        path.write_text(json.dumps(plain))
+        checked = cli("verify", path, "--replay", "--receipt", "--head", plain["head"])
+        self.assertEqual(plain["head"], checked["replay"]["head"])
+        self.assertEqual([e["status"] for e in checked["replay"]["events"]], ["refuted", "proved"])
+        self.assertEqual(d2audit.verify(checked)["replayed"], [])
+
     def test_restore_partial_budget_failure_and_independent_continuation(self):
         with d2memory.Memory(self.path) as m:
             m.save(simple(), **META)
@@ -170,21 +192,27 @@ class SnapshotTests(unittest.TestCase):
         events = snapshot["events"]
         self.assertEqual([e["status"] for e in events],
                          ["saved", "protected", "open", "refuted", "proved", "proved", "proved",
-                          "saved", "proved", "refuted", "refuted", "refuted", "rejected"])
+                          "saved", "proved", "refuted", "refuted", "refuted", "rejected", "refuted"])
         self.assertEqual(events[3]["witness"], {"word": [False]})
         self.assertEqual(events[4]["uses"], [4])
         self.assertEqual(events[5]["parents"], [4])
         self.assertEqual(events[5]["uses"], [3])
+        self.assertEqual(events[5]["response"], {"seq": 4, "kind": "word",
+                         "word": [False], "from": "eq", "to": "le", "left": 0,
+                         "right": 1, "passed": True})
         self.assertEqual(events[6]["premises"], [5, 6])
+        self.assertTrue(events[13]["response"]["passed"])
+        self.assertEqual(events[13]["witness"], {"word": []})
         for e, (_, _, rows) in zip(events[8:12], d2.fixtures()):
             self.assertEqual(e["claim"]["rows"], rows)
             self.assertEqual(e["program"], events[8]["program"])
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "restored"
             self.assertEqual(d2audit.restore(snapshot, path)["replayed"],
-                             [4, 5, 6, 7, 9, 10, 11, 12])
+                             [4, 5, 6, 7, 9, 10, 11, 12, 14])
             with d2memory.Memory(path) as m:
-                self.assertEqual(m.snapshot(), snapshot)
+                self.assertEqual(m.snapshot(), {k: v for k, v in snapshot.items() if k != "replay"})
+                self.assertEqual(snapshot["replay"]["head"], snapshot["head"])
 
     def test_checksum_links_and_forged_source(self):
         snapshot = read(SNAPSHOT)
@@ -195,6 +223,7 @@ class SnapshotTests(unittest.TestCase):
                        {"parents": [True]}, {"source": "untrusted"}, {"origin": ""}):
             # Even if the sender recomputes every digest, structural checks must run.
             snapshot = read(SNAPSHOT)
+            del snapshot["replay"]
             del snapshot["events"][7:]
             e = snapshot["events"][-1]
             e.update(change)
@@ -202,4 +231,17 @@ class SnapshotTests(unittest.TestCase):
             e["id"] = snapshot["head"] = d2journal.digest(
                 {k: v for k, v in e.items() if k not in d2journal.CONTENT and k != "id"})
             with self.assertRaises(ValueError):
+                d2audit.verify(snapshot)
+
+    def test_response_recomputed_even_if_link_is_rehashed(self):
+        for change in ({"seq": 3}, {"seq": 6}, {"passed": False}, {"left": False},
+                       {"right": 2}, {"to": "lt"}, {"word": [True]}):
+            snapshot = read(SNAPSHOT)
+            del snapshot["replay"]
+            del snapshot["events"][6:]
+            e = snapshot["events"][-1]
+            e["response"].update(change)
+            e["id"] = snapshot["head"] = d2journal.digest(
+                {k: v for k, v in e.items() if k not in d2journal.CONTENT and k != "id"})
+            with self.subTest(change=change), self.assertRaises(ValueError):
                 d2audit.verify(snapshot)

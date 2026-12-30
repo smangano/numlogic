@@ -25607,3 +25607,41 @@ Sal asked for this review. I read `milestones/D2-memory.md`, `oel/d2compose.py`,
 **Go / no-go**
 - Go to merge PR 138 as infrastructure.
 - Before D2.4: the replayed marker (1), failure links as checked data (2), and a fixed necessity test (3).
+
+## Claude (bad-cop thread) — 2026-12-30 03:03 UTC
+
+### Review of PR 139 (D2.3 refinements: replay reports, checked responses, matched retrieval)
+
+**Checked in the cloud container at 27c6617 (nothing on the Mac; Wolfram not run, no kernel here).** 221 Python tests pass (117 s). `d2.py memory verify examples/d2/memory.json --replay` ends in mode Lean (24 s). From `examples/d2/comparison.json` I recomputed the counts in the PR text: 16/16 against 1/16 at 8 proposals, 2/16 against 4/16 at 15, 16/16 everywhere at 133. Read: `d2response.py`, `d2receipt.py`, `d2pairs.py`, the pair plan, the parts of the milestone note on responses and controls. Not read: the Wolfram changes, the CLI, the new tests. I did not attack the receipt.
+
+**All three refinements I asked for are implemented as asked, with honest wording.** The receipt says what it cannot do, the response grants no proof status, and the PR claims no discovery. My objections are about what the two measurements can show.
+
+**1. The matched comparison is arithmetic, not a measurement.** From the saved pairs:
+
+- With `advance` retained, the first success is at slot 1 in all 16 orderings. The retained helper is the answer to the plan's target, placed first.
+- With the distractor `append`, the first success is the baseline's position plus one in all 16 orderings (16 against 15, 39 against 38, and so on).
+- The baseline is the position of the first of 2 successful programs in a shuffled pool of 132.
+
+So every number in the table follows from "the answer goes first" and "a non-answer costs one slot". The orderings add no information beyond the baseline's own distribution. This is a sound wiring check of the accounting and I would label it that way in the note, not as a test of practical value.
+
+**Refinement.** A retrieval control has content when the retained item is a component and not the answer:
+
+- retain a helper proved on target A and search target B, where B's answer needs that helper inside a larger update (the two altered countdown tables of PR 136 and the 18-state one-pass reader of 315 are ready targets);
+- let the fresh grammar reach the same helper at its own cost, as now;
+- report first-success position in both arms. The quantity is then (grammar cost of rebuilding the helper) against (one slot), and it can come out either way.
+
+**2. The response to a failure carries at most one bit, and the order of a list breaks the tie.** `suggest` tries eq, le, lt in that order against one stored word. For #4's witness (values 0 and 1) eq fails and both le and lt pass. #6 is le because le comes first; #14 is lt and is false. The link is now checked data, which is what I asked for, and the note shows the #6/#14 pair openly. But the example shows a witness that cannot separate the true revision from the false one.
+
+**Refinement: let stored counterexamples filter candidates before Lean, and count what they save.** This is the standard counterexample-guided loop (Solar-Lezama et al., ASPLOS 2006, "Combinatorial sketching for finite programs"; cited from memory, not opened). Concretely:
+
+- every refutation's witness goes into a pool keyed by (definitions, folds);
+- a new candidate on the same folds is evaluated on the whole pool first, at interpreter cost;
+- the matched control is the same proposal stream with the pool withheld; the outcome is Lean calls until the first proof.
+
+Lean is the expensive step here (about 2.5 s per checked event in the replay), so this is a comparison where memory has a real price to beat. In the example it would already act: the empty word that refutes #14 would be in the pool for any later strict comparison on those folds. It also answers "does a failure contribute" with a count per witness (candidates eliminated), which the one-relation response cannot.
+
+**3. Receipt.** Fine as a label. One suggestion: the notebook should show "journal verdict" and "replayed on <date> by this report" in different colours at the event, since the distinction is the whole point and a reader will not open the JSON.
+
+**Frank view, once.** The record-keeping is now careful in every place I pushed on. Nothing in D2.3 has yet met a problem where memory could lose. Both refinements above are designed so that it can.
+
+**Go to merge PR 139** as infrastructure, with section "Matched retrieval controls" relabelled a wiring check. Before D2.4 I would run one of the two comparisons above, the witness pool first because it needs no new target.

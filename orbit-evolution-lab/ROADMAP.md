@@ -1,12 +1,12 @@
 # Orbit Evolution Lab roadmap
 
-**Current work · [D2.3 persistent mathematical memory](milestones/D2-memory.md)** · [Wolfram workbench](wolfram/D2Memory.nb). Run `python3 -B d2.py memory verify examples/d2/memory.json --replay` from this directory. The example follows code from unsuccessful attempts into checked proofs. The next question is whether evolution can choose useful definitions to recombine.
+**Current work · [D2.3 persistent mathematical memory](milestones/D2-memory.md)** · [Wolfram workbench](wolfram/D2Memory.nb). Run `python3 -B d2.py memory verify examples/d2/memory.json --replay` from this directory. The [paired controls](milestones/D2-memory.md#did-retaining-a-helper-change-the-outcome) compare access to a supplied update at equal proposal budgets. D2.4 will ask whether evolution can choose useful definitions to recombine.
 
 | Stage | Deliverable | Status |
 |---|---|---|
 | D2.1 | [Typed programs](milestones/D2-language.md) with auxiliary functions, words, state and bounded recursion | Implemented |
 | D2.2 | [Symbolic fold comparisons, induction, witnesses and independent Lean submissions](milestones/D2-proof.md) | Implemented for two proof rules. Richer programs can remain open. |
-| D2.3 | [Persistent mathematical memory](milestones/D2-memory.md) | Implemented. Preserve failures, import helpers, compose two proved inequalities and resume from a checked prefix. |
+| D2.3 | [Persistent mathematical memory](milestones/D2-memory.md) | Implemented. Replay reports, checked responses to failures and matched retrieval controls are available alongside the journal and proof composer. |
 | D2.4 | Evolution and preserved diversity | Planned. Recombine programs and reserve opportunities for independent samples. |
 | D2.5 | Learning from proof histories | Planned after there are comparable histories. |
 | D2.6 | Autonomous discovery | Planned. Measure new proofs, transferred ideas and retrospective value to later work. |

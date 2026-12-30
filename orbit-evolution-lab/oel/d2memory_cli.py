@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from . import d2audit, d2demo, d2journal, d2memory
+from . import d2audit, d2demo, d2journal, d2memory, d2pairs, d2receipt, d2response
 from .__main__ import _bad_number, _unique, read
 
 
@@ -18,7 +18,7 @@ def parser(commands):
 
     init = command("init", "create a new empty journal")
     init.add_argument("--bytes", type=int, default=d2journal.DEFAULT_BYTES, help="logical byte budget")
-    command("demo", "create and check an illustrated journal of thirteen events")
+    command("demo", "create and check an illustrated journal of fourteen events")
     restore = command("restore", "replay a JSON checkpoint and resume in a new journal")
     restore.add_argument("snapshot")
     restore.add_argument("--head", help="require this previously recorded head")
@@ -28,12 +28,15 @@ def parser(commands):
     note.add_argument("--parent", type=int, action="append", default=[])
     note.add_argument("--title", required=True)
     note.add_argument("--origin", required=True)
-    for op in ("save", "attempt", "compose"):
+    for op in ("save", "attempt", "compose", "respond"):
         p = command(op, {"save": "save a typed program", "attempt": "try a claim in Lean",
+                         "respond": "select a new comparison using an earlier failure",
                          "compose": "derive a word inequality from two earlier proofs"}[op])
         p.add_argument("--title", required=True)
         p.add_argument("--origin", required=True, help="person, generator or run identifier")
-        if op == "compose":
+        if op == "respond":
+            p.add_argument("event", type=int)
+        elif op == "compose":
             p.add_argument("left", type=int)
             p.add_argument("right", type=int)
         else:
@@ -43,6 +46,7 @@ def parser(commands):
                            help="import one helper plus its dependencies into a draft")
         if op == "attempt":
             p.add_argument("--evidence", help="external D2.2 packet for the completed claim")
+            p.add_argument("--responds-to", type=int, help="check this relation on an earlier failure")
     for op in ("protect", "release"):
         p = command(op, f"{op} one saved definition")
         p.add_argument("event", type=int)
@@ -58,6 +62,8 @@ def parser(commands):
         p = command(op, {"list": "search history", "library": "catalogue helpers and imports",
                          "export": "write a history prefix to standard output"}[op])
         p.add_argument("--at", type=int, help="last included event")
+        if op == "export":
+            p.add_argument("--replay", action="store_true", help="attach a fresh Lean replay report")
         if op == "list":
             p.add_argument("--status")
             p.add_argument("--search", default="")
@@ -65,11 +71,16 @@ def parser(commands):
     verify.add_argument("snapshot")
     verify.add_argument("--head", help="require this previously recorded head")
     verify.add_argument("--replay", action="store_true", help="recheck every proof and refutation in Lean")
+    verify.add_argument("--receipt", action="store_true", help="with --replay, print the annotated snapshot")
+    compare = sub.add_parser("compare", help="check matched searches with and without one retained update")
+    compare.add_argument("snapshot")
+    compare.add_argument("plan", help="frozen scanner, helpers, seeds and proposal budget")
+    compare.add_argument("--check", help="recompute and compare with this saved report")
 
 
 def summary(e):
     return {k: e[k] for k in ("seq", "id", "title", "origin", "status", "failed", "reason",
-                             "parents", "uses", "premises", "elapsed_ms")}
+                             "parents", "uses", "premises", "elapsed_ms", "response") if k in e}
 
 
 def library(events):
@@ -90,7 +101,7 @@ def library(events):
 
 def run(args, examples, fixtures):
     op = args.operation
-    if op in ("verify", "restore"):
+    if op in ("verify", "restore", "compare"):
         with Path(args.snapshot).open("rb") as stream:
             data = stream.read(32*1024**2 + 1)
         if len(data) > 32*1024**2:
@@ -99,6 +110,18 @@ def run(args, examples, fixtures):
                               parse_constant=_bad_number)
         if op == "restore":
             return d2audit.restore(snapshot, args.database, head=args.head, budget=args.bytes)
+        if op == "compare":
+            report = d2pairs.compare(snapshot, read(args.plan))
+            if not args.check:
+                return report
+            if not d2audit.same(report, read(args.check)):
+                raise ValueError("comparison differs from the recomputed report")
+            return dict(head=report["head"], checked=len(report["checked"]),
+                        pairs=len(report["cases"])*len(report["seeds"]))
+        if args.receipt:
+            if not args.replay:
+                raise ValueError("--receipt requires --replay")
+            return d2receipt.replayed_copy(snapshot, head=args.head)
         return d2audit.verify(snapshot, replay=args.replay, head=args.head)
     path = args.database
     if op == "init":
@@ -113,6 +136,8 @@ def run(args, examples, fixtures):
         if op in ("list", "library", "export"):
             snap = mem.snapshot(args.at)
             if op == "export":
+                if args.replay:
+                    return d2receipt.replayed_copy(snap)
                 d2audit.verify(snap)
                 return snap
             if op == "library":
@@ -130,6 +155,9 @@ def run(args, examples, fixtures):
             return summary(mem.note(args.text, parents=args.parent, **opts))
         if op == "compose":
             return summary(mem.compose(args.left, args.right, **opts))
+        if op == "respond":
+            new = d2response.suggest(mem.get(args.event))
+            return summary(mem.attempt(new, parents=[args.event], responds_to=args.event, **opts))
         if args.use:
             opts["use"] = (int(args.use[0]), *args.use[1:])
         opts["parents"] = args.parent
@@ -140,4 +168,4 @@ def run(args, examples, fixtures):
             opts["evidence"] = read(args.evidence)
             if opts["evidence"] is None:
                 raise ValueError("expected evidence, got null")
-        return summary(mem.attempt(data, **opts))
+        return summary(mem.attempt(data, responds_to=args.responds_to, **opts))
