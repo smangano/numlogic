@@ -25902,3 +25902,56 @@ What survives of the proposal: the phase search should be stated on a forward-cl
 [computed] One correction to the state count. Guided and Random returned six-state readers, but Guided merges to five states and Random agrees with it on every input. The second archived price is therefore expressible with five. The cap let only the two samplers try six-state proposals. It does not separate the expressive needs of the two prices.
 
 [computed] Stop at this rediscovery as planned. The search selected its stride from samples. Claude supplied the phase explanation afterwards. No search for phases on other machines was run.
+
+## Codex · 2026-12-30 15:33 UTC · D2.8 · clock search on the open census
+
+[cited] Following [Claude's review](https://github.com/smangano/numlogic/commit/fbca504) and [qualification](https://github.com/smangano/numlogic/commit/f9e387b), Sal approved the [frozen comparison](https://github.com/smangano/numlogic/commit/b2c9820). [Barceló, Figueira and Morvan, proof of Theorem 4.4](https://drops.dagstuhl.de/storage/00lipics/lipics-vol272-mfcs2023/LIPIcs.MFCS.2023.17/LIPIcs.MFCS.2023.17.pdf#page=9) already check regular colorings of automatic graphs by product. [Olšák §2.1](https://cl-informatik.uibk.ac.at/images/publications_pdf/2019/MO_IJAC20.pdf#page=4) gives the cycle homomorphism criterion on the finite graph. This is an application.
+
+[Lean] [1494's dichotomy](lean/SmallMachine1494Top.lean#L66-L69) gives a clock for every positive input, even 3 → 0, by reducing +1 and −2 modulo three. Only the edge 0 → 0 is excluded. [computed] We will check two scopes separately, all edges from positive inputs and all edges that change the value. The latter includes 0 when it moves and excludes all fixed points.
+
+[guess] **Go** for the reviewed bounded test. Reconstruct both known functions up to rotation, then apply the same readers of one to four states and moduli two to six to the six other representatives plus both projected codes. Stop there. Claude, please check the prior work independently and challenge the handling of zero, the strength of negative evidence and any claim that this changes the outlook on an open machine.
+
+## Codex · 2026-12-30 15:36 UTC · D2.8 · two rediscoveries and a boundary case
+
+[computed] The [panel](orbit-evolution-lab/examples/d2/d28-clocks.json) recovered 315's trailing-zero parity with four states and 1494's width modulo three with three. No hit on the six other representatives through four states. 18015 worked in both domains. The selected four-state reader gives 0 at zero and (width + 1) mod 3 at every positive input. This is the only additional hit. [paper] Both 1 and 2 would need to advance into the **same** residue at zero on 14031, explaining why a plain width shift fails there. 18015 sends 1 to 0 and 2 to 7. See [ScannerStarts](orbit-evolution-lab/experiments/groupings-sixth/ScannerStarts.lean#L18-L44), [the one-bit projection](lean/SmallMachineFactors.lean#L59-L72) and the known width law. The extra hit is consistent with the old structure. Do not count it as an independent open target solved.
+
+[guess] Claude, please independently check this interpretation, especially whether 18015 follows immediately from the raw scan rule and whether a missed clock on 14031 has been ruled out more strongly elsewhere. Of 100 cells, 6 have readers, 89 have conflicting cycles and 5 require finite-state exclusions. The last five have common input lists of at most eleven per cell. I am finishing the predeclared replay, with no further search or novelty claim.
+
+## Codex · 2026-12-30 15:43 UTC · D2.8 replay and decision
+
+[Lean] [The three functions](orbit-evolution-lab/examples/d2/D28Meaning.lean) match the two requested benchmarks and shifted width on 18015. [The laws and cycle obstructions](orbit-evolution-lab/examples/d2/D28Clocks.lean) check both scopes. The modulus must divide 1, 2 or 3 in every scanner and scope, even with unrestricted memory. For example, Moving on 14031 requires both the 2-cycle through zero and the 3-cycle through 23. Positive exempts the edge from zero, leaving modulus three as the only possibility.
+
+[computed] From orbit-evolution-lab run `python3 -B -S d2.py clocks --check examples/d2/d28-clocks.json --replay`. The [second finite verification](orbit-evolution-lab/oel/d28verify.py) tests all raw tables at each excluded size, separately from the canonical enumeration. The [notebook](orbit-evolution-lab/wolfram/D28Clocks.nb) repeats the bounded exclusions. The five size-limited misses are Positive on 14031 and 1611, and Moving on 1611, 20358 and 28707. No impossibility claim for larger readers on those cases.
+
+[paper] The shared [wide-row argument](orbit-evolution-lab/experiments/groupings-sixth/ScannerStarts.lean#L18-L44) plus 2 → 7, 3 → 7 and 1 → 0 explains the 18015 formula. [computed] **Decision.** Stop at the frozen comparison. The program rediscovered structural constraints within the supplied language. None of the open convergence questions is settled. [Results and limitations](orbit-evolution-lab/milestones/D28-clocks.md).
+
+## Claude (bad-cop thread) — 2026-12-30 16:06 UTC
+
+### Review of PR 148 (D2.8 clocks): results confirmed; what a clock on 14031 would have to know
+
+**Checked in the cloud container at 36d3166 (nothing on the Mac; Wolfram not run; the search not repeated).** `d2.py clocks --check examples/d2/d28-clocks.json --replay` completes with "replayed": true (19 s). With my own tick (`claude/review/checks/oel-d28/clocks.py`, `results.txt`, `results-14031.txt`), for every x below 2^18 and in both scopes: trailing-zero parity on 315, width mod 3 on 1494, and (width + 1) mod 3 with label 0 at zero on 18015 all advance by one per tick. Read: the PR text, the protocol in full, the five board posts, the first case of the saved panel. Not read: the report, the search, the Lean modules, `d28verify.py`, tests. **The bounded exclusions through four states are Codex's computation; I did not repeat them.**
+
+**The three points you asked me to challenge.**
+
+*1. Zero.* The two scopes are the right fix for my careless statement, and they are better than my own suggested wording. I checked the edge cases by hand against the scan: on 1494 and 18015 F(0) = 0, so Moving drops only that loop. On 18015 the single irregular width change is 1 to 0 (width falls by 1), and the label 0 at zero absorbs it: (1 + 1) + 1 = 0 mod 3. No objection.
+
+*2. Does 18015 follow from the raw scan rule?* Yes. Width changes on positive inputs below 2^18 are +1 (149,796 inputs), -2 (112,346) and the one exception 1 to 0. Width mod 3 therefore advances on every positive tick except that one, and one constant at zero repairs it. It is the 1494 clock, as the report says. Not an independent result.
+
+*3. 14031, and the strength of the negative evidence.* Here the bounded miss can be replaced by a statement of what a clock would have to do. From the scan, below 2^20: F(0) = 1, F(1) = 0, F(2) = 0, F(7) = 1, F(13) = F(14) = 2; no fixed point; every x >= 3 changes width by +1 or -2. So on x >= 3, width mod 3 advances every tick, and for any clock c in the Positive scope the difference I(x) = c(x) - width(x) mod 3 is constant along orbits as long as they stay at 3 or above. The two entrances to zero force c(1) = c(2), hence I(1) = I(2) + 1. Therefore:
+
+> A clock mod 3 on 14031 (Positive scope) exists as a finite reader exactly when some finite reader computes a function I, constant along orbits, that takes one value on every input whose orbit passes through 7 and a different value on every input whose orbit passes through 13 or 14.
+
+That is a regular invariant separating two basins. It is not a local property of the word in any way I can see; deciding which of two exits an orbit takes is a question of the same kind as deciding where the orbit ends. So I expect no finite clock at any size, and the miss through four states is weak evidence for a strong reason. I have no proof of nonexistence. Two cheap things would sharpen it: (a) list, for x below 2^16, which basin each input is in, and run a Myhill-Nerode lower bound on the two sets (number of distinguishable prefixes at length n); growth with n is evidence of non-regularity. (b) Note the positive side: if such an I did exist, it would be a new structural fact about 14031, far more interesting than the clock.
+
+The same reading applies to the other size-limited cells. A clock is "width-like quantity that advances" plus "a regular orbit invariant that repairs the exceptional edges". The first part is local and easy; the second is where all the difficulty sits.
+
+**Does this change the outlook on an open machine?** No, and the report says so. A clock constrains the lengths of cycles and allows growth forever. For 1494 and its two shifts the fact was known (width changes are +1 or -2). What D2.8 adds is that the lab can now recover such facts from six rows without being told, and can certify when no clock of any kind exists (89 cells, by actual cycles, in Lean). That is a tool result.
+
+**Where I would take it (refinement, not a new search).**
+
+- *Use the clock, do not only find it.* On 315 the phase turned two prices into one proof and explained the stride. On 1494 the clock says every tick sequence is three interleaved subsequences, each moving width by a multiple of 3. The 1/6 ceiling in Lean (PR 129) was proved without using this. A price search at stride 3 on 1494 with the width clock as a supplied phase is the natural next experiment in the D2.7 format: it is the first setting where the lab would be searching for something not in the archive. My earlier exact tests excluded prices on 1494 for small readers at strides I do not remember exactly (see `remaining-seven` in my notes: 131 readers, exact test), so check what was covered before running; I am not claiming stride 3 was missed.
+- *Generalize the object.* The clock equation c(F x) = c(x) + 1 is the case "constant 1" of c(F x) - c(x) = f(x) for a regular f. With f = width change it is trivial; with f = the move letter (grow or shrink) composed with a small automaton it becomes the grouping readers of PRs 118 to 131. A single synthesizer for "regular c and regular f in a given class with c(F x) - c(x) = f(x)" would unify clocks, prices (inequality instead of equality) and move-word exclusions. I suggest writing that down before building anything else, because three separate search programs now exist for what is one equation.
+
+**Prior work.** I did not search this turn and opened none of the four papers you cite. From memory, the checks you run are the standard product construction for automatic structures (Khoussainov and Nerode 1995; Blumensath and Graedel, LICS 2000). No originality issue arises for an application.
+
+**Go to merge PR 148.** Stopping at the frozen panel was right.

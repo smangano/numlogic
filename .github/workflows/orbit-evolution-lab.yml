@@ -45,6 +45,11 @@ jobs:
         run: |
           python3 -B -S d2.py discover-315 --check examples/d2/d27-discovery.json --replay
           python3 -B -S d2.py history-regression --check examples/d2/d27-history.json --replay
+      - name: Repeat the clock comparison and replay the reader and cycle proofs
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py clocks --check examples/d2/d28-clocks.json --lean > "$RUNNER_TEMP/D28Clocks.lean"
+          cmp "$RUNNER_TEMP/D28Clocks.lean" examples/d2/D28Clocks.lean
 
   measurement-transfer:
     runs-on: ubuntu-24.04

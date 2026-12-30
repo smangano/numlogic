@@ -1,0 +1,5 @@
+315: g = 2; positive scope holds: True; moving scope holds: True; F(0) = 0; width changes: [(0, 158441), (1, 103702)]
+1494: g = 3; positive scope holds: True; moving scope holds: True; F(0) = 0; width changes: [(-2, 112347), (1, 149796)]
+18015: g = 3; positive scope holds: True; moving scope holds: True; F(0) = 0; width changes: [(-2, 112346), (-1, 1), (1, 149796)]
+14031: F(0), F(1), F(2), F(3) = 1 0 0 7 | width changes on x >= 1: [(-2, 28086), (-1, 1), (1, 37448)]
+14031: positive x with F(x) = 0: [1, 2]

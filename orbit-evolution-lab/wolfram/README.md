@@ -4,6 +4,14 @@
 
 ## Available now
 
+Open [D28Clocks.nb](D28Clocks.nb) here and choose **Evaluation → Evaluate Notebook**. The [clock search](../milestones/D28-protocol.md) asks whether a reader can label every integer so that each eligible step advances the label by one modulo $g$. Click any cell in **Results** to inspect its evidence. A clock restricts the lengths of cycles whose steps are all eligible. It leaves eventual repetition open.
+
+1. On **315** select **Positive** at $g=2$ and choose **Follow the clock**. The four-state reader tracks the parity of the trailing zero count. Click a tick in **Orbit** to see how **Bit scan** discards the first emission and trims high zeros.
+2. On **1494** at $g=3$, try **11** and then **3**. The phase is width modulo three. Both scopes require the step $3→0$ and skip $0→0$. On **18015** the phase is $(\mathrm{width}+1)\bmod 3$ on positive inputs and zero at zero.
+3. On **14031** at $g=3$ choose **Moving**. The cycle $0→1→0$ rules out a clock of any size. Switch to **Positive**. The step from zero is exempt. Nine inputs exclude readers through four states. **Evidence** shows how many transition tables still permit some phase assignment after each input.
+
+Keep [D28Clocks.wl](D28Clocks.wl) and [D24Evolution.wl](D24Evolution.wl) beside the notebook. The viewer reads the [published panel](../examples/d2/d28-clocks.json) offline, verifies the six successful clocks, checks 89 cycle obstructions and reconstructs the finite tests for minimum sizes and five bounded misses. Enter decimal seeds from 0 through $2^{256}-1$. Run `WolframKernel -noinit -noprompt -script D28ClocksTest.wls` here for native tests. From the lab directory, run `python3 -B -S d2.py clocks --check examples/d2/d28-clocks.json --replay` to reproduce the search counts and replay the [Lean proofs](../examples/d2/D28Clocks.lean).
+
 Open [D27Discovery.nb](D27Discovery.nb) here and choose **Evaluation → Evaluate Notebook**. The [D2.7 test on scanner 315](../milestones/D27-discovery.md) asks whether a search given just six scanner rows can build a price that proves every orbit eventually repeats. **Comparison** shows where Guided, Random and Size order found their first proof. The earlier [M14 reader](../examples/m14/315.json) is a separate reference.
 
 1. In **Prices** choose **68**. The next values are 102 and 153. Guided and Random charge 14, 8 and 10. Size order and M14 charge 12, 10 and 8. With 2, 1 and 0 trailing zero bits, the price difference is +2, −2 and +2. Both prices fall by 4 over two ticks. Their adjacent sums $Q$ agree and fall from 22 to 18. Choose **0** to see the fixed point.
