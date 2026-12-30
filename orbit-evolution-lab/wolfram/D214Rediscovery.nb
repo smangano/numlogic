@@ -12,6 +12,6 @@ Notebook[{
  Cell["In Comparison, equality and strict decrease both prevent a rise. Allowing a decrease or a tie admits more pairs. These finite checks reject proposed proof steps. Only a general proof establishes the claim for every input and time.", "Text"],
  Cell["What did the search contribute?", "Section", FontColor -> RGBColor["#19364B"]],
  Cell["The designers chose the reader model, the arithmetic menu, the induction method, the tests for boundedness and nonincrease, the proof rules and the goal. Search selected a sufficient set of hypotheses and connected the rules. In Proof, follow the final step back to the pigeonhole principle and the need for strictly increasing sample times.", "Text"],
- Cell["This is a guided reconstruction of a known argument. The M14 readers are supplied applications. The viewer checks the local record and calculates traces. Lean checks the general theorem and both applications separately through the driver.", "Text"]
+ Cell["Three of 3,600 template settings survived. They differ only in how the prices are compared. This tests the proof checker. The strategy came from the designers. The viewer calculates traces, and the separate Lean driver checks the general theorem before it loads either M14 reader.", "Text"]
 },WindowTitle -> "Orbit Evolution Lab   |   D2.14   •   Pricing and repetition",WindowSize -> {1000,975},
  CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]

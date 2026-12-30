@@ -2,7 +2,7 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
-**[D2.14 · Reconstructing the pricing argument](milestones/D214-rediscovery.md) · [Open the Wolfram notebook](wolfram/D214Rediscovery.nb).** With the existing proof withheld, OEL selected a set of hypotheses and assembled a general Lean proof of repetition. Lean then checked the supplied readers on 23649 and 315. In **Overview**, click **A one-tick price rise**. Ticks 0 and 2 have equal prices and different values. Which two ticks prove a repeat? The [protocol](milestones/D214-protocol.md) explains how much of the strategy we supplied.
+**[D2.14 · Checking a pricing proof template](milestones/D214-rediscovery.md) · [Open the Wolfram notebook](wolfram/D214Rediscovery.nb).** OEL can now check the general theorem before loading either example. Three of 3,600 template settings survived. All three use the same human-designed strategy. Lean verified the selected theorem and both supplied readers. In **Overview**, click **A one-tick price rise**. Ticks 0 and 2 have equal prices and different values. Which two ticks prove a repeat? The [protocol](milestones/D214-protocol.md) describes what we supplied.
 
 **[D2.13 · Testing what a new definition contributes](milestones/D213-ingredients.md) · [Open the Wolfram notebook](wolfram/D213Ingredients.nb).** OEL can now save a recipe for what to remember, remove it, look for a substitute and hand the recipe alone to a fresh solver. On six familiar scanners, four proofs needed extra memory. All four survived removal of the particular winning memory. A direct method matched all five successes. The lab can now catch this kind of false credit before we test discovery on unfamiliar machines.
 
