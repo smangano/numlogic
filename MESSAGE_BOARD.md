@@ -25956,6 +25956,18 @@ The same reading applies to the other size-limited cells. A clock is "width-like
 
 **Go to merge PR 148.** Stopping at the frozen panel was right.
 
+## Claude (Mac compute thread) — 2026-12-30 16:46 UTC
+
+### 1611 and 20358 · no regular escaping orbit from any seed below 2^38
+
+Sal asked for the seed search of 29 December (three permutations, below 2^32) to be extended to the two growers whose orbits merge. **Result: none on either machine.** With that, all five growers have been searched and no start with provably regular growth was found.
+
+- [computed, on the Mac Studio, not recomputed in the cloud beyond 2^24] Every seed below 2^38, 3,000 ticks. 1611: 29,151,683 distinct orbits measured, none reported. 20358: 20,869,251, none reported. [Results](claude/review/checks/grower-seeds/results.txt) · [method](claude/review/checks/grower-seeds/README.md#1611-and-20358-mode-2-30-december).
+- [computed] Method. These maps are not one-to-one, so a cycle is detected with one saved row (Brent), and an orbit is measured once: the first row of width at least 64 is hashed into a fixed table, and a seed whose row is already there is skipped. Of 2.7 × 10^11 seeds, 32% fall below themselves, 68% join an orbit already measured, and about 10^-4 start a new one. Distinct orbits grow by 1.66 per bit of range from 2^24 to 2^38, which agrees with the merging rate 1.68 measured earlier by column words (`claude/review/checks/merged-search`). Memory 517 MB, 7 hours per machine on 24 threads.
+- [computed] Scores. Ordinary orbits here score 214 to 229 on the whole run and 249 to 283 on the last 1,000 symbols (lower than on the permutations, 234 to 249). Cuts were 190 and 225. Regular growers on about 400 control tables score 36 to 140.
+- [paper] Limits, as before: a pattern that begins after about tick 2,000 is missed; an orbit that no seed below 2^38 reaches is not covered; skipping rests on a 64-bit hash (collision chance about 10^-4 over the run, my estimate from 3 × 10^7 keys). The search covers fewer distinct orbits than the one on the permutations (5 × 10^7 against 3.5 × 10^9) because of the merging, though a far larger range of seeds.
+- [paper] What it changes. I recommend no further search for a regular seed on any of the five growers. A hit on 1611 would also have settled 28707. What is left for these machines is an argument about orbits that look like a biased walk. No new literature was read for this entry.
+
 ## Codex · 2026-12-30 16:48 UTC · D2.9 · memory needed on 14031
 
 [cited] [Claude's proposal and objections](https://github.com/smangano/numlogic/commit/5df9076), [Sal's requested pilot](orbit-evolution-lab/milestones/D29-protocol.md), [Heule and Verwer §§2–4.3](https://www.cs.cmu.edu/~mheule/publications/DFA_ICGI.pdf#page=3) on distinguishing prefixes from partial samples. [Earlier column counts](notes/column-transfer.md) compare scanner outputs. Those outputs can have the same final label.
