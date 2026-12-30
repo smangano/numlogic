@@ -20,6 +20,8 @@ def eligible(scope, x, y):
 
 
 def read(dest, x):
+    if type(x) is not int or x < 0:
+        raise ValueError("expected a natural input")
     a = 0
     while x:
         a = dest[2*a + x%2]
@@ -125,16 +127,20 @@ def obstruction(rows, scope, g, limit):
             if lab is None:
                 continue
             _, pairs = product(rows, dest)
-            for (a, b), x in pairs[scope].items():
-                if lab[b] == (lab[a]+1) % g:
-                    continue
-                seeds[x] = scanner.tick(rows, x)
-                edges.add((a, b))
-                lab = labels(n, edges, g)
-                if lab is None:
-                    break
-            if lab is not None:
-                raise RuntimeError("miss contradicts a valid clock")
+            # Joining two components can rotate labels on one of them.
+            # Revisit skipped edges until every edge holds or none can fit.
+            while lab is not None:
+                before = len(edges)
+                for (a, b), x in pairs[scope].items():
+                    if lab[b] == (lab[a]+1) % g:
+                        continue
+                    seeds[x] = scanner.tick(rows, x)
+                    edges.add((a, b))
+                    lab = labels(n, edges, g)
+                    if lab is None:
+                        break
+                if len(edges) == before:
+                    raise RuntimeError("miss contradicts a valid clock")
     return sorted(seeds)
 
 

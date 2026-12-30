@@ -1,0 +1,20 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.8     Which scanners admit a clock?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. Click any cell in Results to see a reader, a cycle or a finite list of tests. The notebook checks the saved evidence locally.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D28Clocks.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D28Clocks`D28ClocksView","[","]"}]],"Input"],
+ Cell["What does a clock tell us?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["A scanner sends x to F(x). A separate reader starts in state 0, reads x from its lowest bit through its highest 1 and returns the label of its final state. Zero uses the empty word. We ask for a reader whose label advances by one modulo g each time the rule applies.", "Text"],
+ Cell["If a cycle of length n obeys the rule at every step, the phase must advance n places and finish where it started. So g divides n. This constrains possible returns. It leaves open whether the scanner will ever return.", "Text"],
+ Cell["Read three clocks", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["On 315 select Positive at g = 2 and choose Follow the clock. The first values are 68, 102 and 153. They have 2, 1 and 0 trailing zeros. The four-state reader records the parity of this count. Click a tick to compare how the reader processes the input and the image.", "Text"],
+ Cell["On 1494 at g = 3 the phase is width modulo three. Try 11 to see a cycle, then 3 to see a step to zero. The rule applies from 3 to 0 in both scopes and skips the next step from 0 to 0. The two benchmarks match their known clocks on every positive input.", "Text"],
+ Cell["The four-state reader for 18015 at g = 3 assigns phase 0 to zero and (width + 1) modulo three to each positive value. This comparison was made after the search. Start at 22 and inspect the width changes.", "Text"],
+ Cell["Two ways to rule out a clock", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["On 14031 at g = 3 choose Moving. The two steps 0 → 1 → 0 both change the value. The phase cannot get back to its starting point in two steps. This rules out a clock of any size under Moving. Switch to Positive. The step from 0 is exempt, so this cycle no longer settles the question.", "Text"],
+ Cell["The Positive cell says Limit. Each input rules out some choices of transitions and labels. Read the last column down to see when the final four-state table fails. This excludes readers through four states. A larger one might still work.", "Text"],
+ Cell["What the notebook checks", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["The viewer checks each published reader on all finite inputs by following reachable configurations of the scanner and the two reader runs. It verifies the cycle edges, the minimum reader sizes and the exclusions through four states using the supplied inputs. Use the driver to reproduce the full search counts or replay the proofs in Lean.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.8   •   Finite-state clocks",WindowSize -> {1000,975},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]

@@ -1,5 +1,7 @@
 """D2.8 panel and post-search comparison. Reference clocks never enter synthesis."""
-from . import d28clock as clock
+import json
+
+from . import d2journal, d28clock as clock, d28lean, d28verify
 from .rank_search import shapes
 
 FORMAT = "oel.d28.clocks.v1"
@@ -61,3 +63,26 @@ def build(codes=PANEL, progress=None):
         if progress:
             progress(case)
     return report
+
+
+def encode(report):
+    """Stable layout, one scanner per line."""
+    head = '{"format":' + json.dumps(report["format"]) + ',"shapes":' + json.dumps(report["shapes"])
+    cases = "\n,".join(json.dumps(c, separators=(",", ":")) for c in report["cases"])
+    return head + ',"cases":[\n' + cases + "\n]}\n"
+
+
+def verify(submitted, *, replay=False, export=False):
+    """Recompute the full panel, independently test the evidence and optionally
+    compile the regenerated proofs. No text from a submitted file reaches Lean.
+    """
+    expected = build()
+    if d2journal.encode(submitted) != d2journal.encode(expected):
+        raise ValueError("the saved clocks do not reproduce the fixed D2.8 comparison")
+    result = d28verify.check_evidence(expected)
+    result["replayed"] = replay or export
+    if replay or export:
+        source = d28lean.replay(expected)
+        if export:
+            return source
+    return result
