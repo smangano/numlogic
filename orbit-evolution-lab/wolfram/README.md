@@ -4,6 +4,10 @@
 
 ## Available now
 
+Open [D2Memory.nb](D2Memory.nb) and choose **Evaluation → Evaluate Notebook**. Keep [D2Memory.wl](D2Memory.wl) beside it. In the [saved history](../examples/d2/memory.json), select #3 and open **Connections**. Move the slider from 3 to 6 to see later imports of the helper from an open attempt. Select #7 at the next step to follow its two verified premises. **Definitions** shows which helpers the program can reach, including branches never taken. **Evidence** shows the failed obligations, witnesses and Lean text where available.
+
+After loading the package, use `D2MemoryView[path]` for another local JSON export up to 32 MiB, or `D2MemoryHistory[6, path] // Dataset` for its first six events. Omit the path for the bundled example. The slider hides later events in the view. For blind review, export only the intended prefix. The viewer checks the layout and links. Use the driver for replay. Test with `WolframKernel -noinit -noprompt -script D2MemoryTest.wls` from this directory.
+
 Open [D2Countdown.nb](D2Countdown.nb) and choose **Evaluation → Evaluate Notebook**. Keep [D2Countdown.wl](D2Countdown.wl) beside it. The workbench loads the [four saved controls](../examples/d2/report.json) offline. Try **7** on the original and step forward twice to see the width rise as the number of ones falls. Choose **1**, open **Bit scan** and switch between **Original** and **Reset to A**. The same local weights lead to different final states. **Proof audit** shows the proposed program, balance equations and saved conclusion. The notebook simulates examples without rerunning Lean.
 
 The seed box accepts decimal integers from 0 through $2^{256}-1$. After loading the package, evaluate `D2Trace["original", 7] // Dataset` for a reusable trajectory. Other IDs are `"broken"`, `"zero_drop"` and `"reset"`. Run `WolframKernel -noinit -noprompt -script D2CountdownTest.wls` from this directory to check the integration.

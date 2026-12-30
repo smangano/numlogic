@@ -1,12 +1,12 @@
 # Orbit Evolution Lab roadmap
 
-**Current work · [D2.1 programs](milestones/D2-language.md) and [D2.2 checked proofs](milestones/D2-proof.md)** · [Wolfram workbench](wolfram/D2Countdown.nb). Run `python3 -B d2.py regress` from this directory. The countdown is a test of construction and independent checking. The next question is which intermediate results can help with other proofs.
+**Current work · [D2.3 persistent mathematical memory](milestones/D2-memory.md)** · [Wolfram workbench](wolfram/D2Memory.nb). Run `python3 -B d2.py memory verify examples/d2/memory.json --replay` from this directory. The example follows code from unsuccessful attempts into checked proofs. The next question is whether evolution can choose useful definitions to recombine.
 
 | Stage | Deliverable | Status |
 |---|---|---|
-| D2.1 | Typed programs with auxiliary functions, words, state and bounded recursion | Implemented |
-| D2.2 | Symbolic fold comparisons, induction, witnesses and independent Lean submissions | Implemented for two proof rules. Richer programs can remain open. |
-| D2.3 | Persistent mathematical memory | Planned. Track definitions, evidence, failed obligations and dependencies. |
+| D2.1 | [Typed programs](milestones/D2-language.md) with auxiliary functions, words, state and bounded recursion | Implemented |
+| D2.2 | [Symbolic fold comparisons, induction, witnesses and independent Lean submissions](milestones/D2-proof.md) | Implemented for two proof rules. Richer programs can remain open. |
+| D2.3 | [Persistent mathematical memory](milestones/D2-memory.md) | Implemented. Preserve failures, import helpers, compose two proved inequalities and resume from a checked prefix. |
 | D2.4 | Evolution and preserved diversity | Planned. Recombine programs and reserve opportunities for independent samples. |
 | D2.5 | Learning from proof histories | Planned after there are comparable histories. |
 | D2.6 | Autonomous discovery | Planned. Measure new proofs, transferred ideas and retrospective value to later work. |

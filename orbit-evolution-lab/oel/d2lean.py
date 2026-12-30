@@ -139,6 +139,12 @@ def render(requests):
 def replay(requests):
     """Never accept a compiled object or Lean source supplied in a packet."""
     source, targets, verdicts = render(requests)
+    _check_generated(source, targets)
+    return source, verdicts
+
+
+def _check_generated(source, targets):
+    """Only for source generated locally from typed packets, never archived text."""
     with weighted_kernel._workspace() as (_, compile_module, check_modules):
         compile_module("OELCountdown", (ROOT / "lean/OELCountdown.lean").read_bytes())
         try:
@@ -146,7 +152,9 @@ def replay(requests):
         except ValueError as err:
             raise ValueError("Lean rejected the proposed certificate or witness") from err
         except RuntimeError as err:
-            if "error: Tactic `decide` proved that the proposition" not in str(err):
+            failures = ("error: Tactic `decide` proved that the proposition",
+                        "error: omega could not prove the goal")
+            if not any(msg in str(err) for msg in failures):
                 raise
             raise ValueError("Lean rejected the proposed certificate or witness") from err
         check_modules(["OELCountdown", "D2Trial"])
@@ -162,4 +170,3 @@ def replay(requests):
                 raise RuntimeError(f"unexpected Lean report: {line}")
             if not set(line[len(prefix):-1].split(", ")) <= weighted_kernel._AXIOMS:
                 raise RuntimeError(f"unexpected axioms: {line}")
-    return source, verdicts

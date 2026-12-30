@@ -1,0 +1,4662 @@
+{
+  "format": "oel.d2.memory.v1",
+  "events": [
+    {
+      "alias": "",
+      "artifact": "a93c74b3b1be21eb99eb4642ec040e114d9deb0ee784272593f06b74f2cae7e1",
+      "checker": null,
+      "elapsed_ms": 0,
+      "failed": null,
+      "goal": "program",
+      "helper_id": null,
+      "kind": "program",
+      "language": "D2.1",
+      "name": "",
+      "origin": "D2.3 fixture",
+      "parents": [],
+      "partner": "",
+      "premises": [],
+      "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reason": "",
+      "seq": 1,
+      "status": "saved",
+      "target": null,
+      "time": "2026-12-30T01:52:23Z",
+      "title": "Twice the length",
+      "uses": [],
+      "id": "3b3bb1ac2006ce28d1ed6798b97c0223a0f16a3efb67a72953da46f68df253e8",
+      "claim": null,
+      "draft": null,
+      "helpers": [
+        {
+          "definition": {
+            "body": [
+              "mul",
+              [
+                "int",
+                2
+              ],
+              [
+                "var",
+                "x"
+              ]
+            ],
+            "name": "double",
+            "params": [
+              [
+                "x",
+                "int"
+              ]
+            ]
+          },
+          "dependencies": [],
+          "id": "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1",
+          "name": "double",
+          "result": "int",
+          "used": true
+        }
+      ],
+      "packet": null,
+      "program": {
+        "body": [
+          "call",
+          "double",
+          [
+            "length",
+            [
+              "input"
+            ]
+          ]
+        ],
+        "defs": [
+          {
+            "body": [
+              "mul",
+              [
+                "int",
+                2
+              ],
+              [
+                "var",
+                "x"
+              ]
+            ],
+            "name": "double",
+            "params": [
+              [
+                "x",
+                "int"
+              ]
+            ]
+          }
+        ]
+      },
+      "source": null,
+      "witness": null
+    },
+    {
+      "alias": "",
+      "artifact": "0cb936e8faa929cde43c3b4c59f8a0ff758c91786aa73a9dcc40b0e76612f252",
+      "checker": null,
+      "elapsed_ms": 0,
+      "failed": null,
+      "goal": "review",
+      "helper_id": "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1",
+      "kind": "protect",
+      "language": "D2.1",
+      "name": "double",
+      "origin": "D2.3 fixture",
+      "parents": [],
+      "partner": "Digit accumulation",
+      "premises": [],
+      "previous": "3b3bb1ac2006ce28d1ed6798b97c0223a0f16a3efb67a72953da46f68df253e8",
+      "reason": "Keep doubling available before it earns a proof.",
+      "seq": 2,
+      "status": "protected",
+      "target": 1,
+      "time": "2026-12-30T01:52:23Z",
+      "title": "Protect double",
+      "uses": [],
+      "id": "440736ae01dbb36d2718a95f565865a1fc65c81b53ff6afab61657b8b76f5561",
+      "claim": null,
+      "draft": null,
+      "helpers": [],
+      "packet": null,
+      "program": null,
+      "source": null,
+      "witness": null
+    },
+    {
+      "alias": "double",
+      "artifact": "a1d241ac7251b30000de2bc8c1c40bf09b46b254a0f757ff4bcbbe9f3538f4e0",
+      "checker": null,
+      "elapsed_ms": 0,
+      "failed": "closure",
+      "goal": "word",
+      "helper_id": "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1",
+      "kind": "attempt",
+      "language": "D2.1",
+      "name": "double",
+      "origin": "D2.3 fixture",
+      "parents": [],
+      "partner": "",
+      "premises": [],
+      "previous": "440736ae01dbb36d2718a95f565865a1fc65c81b53ff6afab61657b8b76f5561",
+      "reason": "The comparison alone is not inductive. No witness through length six.",
+      "seq": 3,
+      "status": "open",
+      "supplied": false,
+      "target": null,
+      "time": "2026-12-30T01:52:23Z",
+      "title": "Doubling and tripling from zero",
+      "uses": [
+        1
+      ],
+      "id": "8edf06250497fc4e111be714aee88aad7b1efd42c0818505f3c746b47f6c5453",
+      "claim": {
+        "law": {
+          "body": [
+            "eq",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "zero"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "triple"
+            ]
+          ],
+          "defs": [
+            {
+              "body": [
+                "mul",
+                [
+                  "int",
+                  2
+                ],
+                [
+                  "var",
+                  "x"
+                ]
+              ],
+              "name": "double",
+              "params": [
+                [
+                  "x",
+                  "int"
+                ]
+              ]
+            },
+            {
+              "body": [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              "name": "zero",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ]
+            },
+            {
+              "body": [
+                "mul",
+                [
+                  "int",
+                  3
+                ],
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              "name": "triple",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "draft": {
+        "body": [
+          "eq",
+          [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "zero"
+          ],
+          [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "triple"
+          ]
+        ],
+        "defs": [
+          {
+            "body": [
+              "call",
+              "double",
+              [
+                "var",
+                "u"
+              ]
+            ],
+            "name": "zero",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "mul",
+              [
+                "int",
+                3
+              ],
+              [
+                "var",
+                "u"
+              ]
+            ],
+            "name": "triple",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          }
+        ]
+      },
+      "helpers": [
+        {
+          "definition": {
+            "body": [
+              "mul",
+              [
+                "int",
+                2
+              ],
+              [
+                "var",
+                "x"
+              ]
+            ],
+            "name": "double",
+            "params": [
+              [
+                "x",
+                "int"
+              ]
+            ]
+          },
+          "dependencies": [],
+          "id": "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1",
+          "name": "double",
+          "result": "int",
+          "used": true
+        },
+        {
+          "definition": {
+            "body": [
+              "call",
+              "double",
+              [
+                "var",
+                "u"
+              ]
+            ],
+            "name": "zero",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [
+            "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1"
+          ],
+          "id": "487809624cdbb879745edf68f01c25ccab5741aff11bc5a5eda3476f5891bc9a",
+          "name": "zero",
+          "result": "int",
+          "used": true
+        },
+        {
+          "definition": {
+            "body": [
+              "mul",
+              [
+                "int",
+                3
+              ],
+              [
+                "var",
+                "u"
+              ]
+            ],
+            "name": "triple",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [],
+          "id": "205adde254387e9edcf8828169634913425689c7619547ddc9cfeb14e636b958",
+          "name": "triple",
+          "result": "int",
+          "used": true
+        }
+      ],
+      "packet": {
+        "claim": {
+          "law": {
+            "body": [
+              "eq",
+              [
+                "fold",
+                [
+                  "input"
+                ],
+                [
+                  "int",
+                  0
+                ],
+                "zero"
+              ],
+              [
+                "fold",
+                [
+                  "input"
+                ],
+                [
+                  "int",
+                  0
+                ],
+                "triple"
+              ]
+            ],
+            "defs": [
+              {
+                "body": [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "x"
+                  ]
+                ],
+                "name": "double",
+                "params": [
+                  [
+                    "x",
+                    "int"
+                  ]
+                ]
+              },
+              {
+                "body": [
+                  "call",
+                  "double",
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                "name": "zero",
+                "params": [
+                  [
+                    "u",
+                    "int"
+                  ],
+                  [
+                    "b",
+                    "bool"
+                  ]
+                ]
+              },
+              {
+                "body": [
+                  "mul",
+                  [
+                    "int",
+                    3
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                "name": "triple",
+                "params": [
+                  [
+                    "u",
+                    "int"
+                  ],
+                  [
+                    "b",
+                    "bool"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "failed": "closure",
+        "format": "oel.d2.evidence.v1",
+        "kind": "open",
+        "reason": "The comparison alone is not inductive. No witness through length six."
+      },
+      "program": {
+        "body": [
+          "eq",
+          [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "zero"
+          ],
+          [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "triple"
+          ]
+        ],
+        "defs": [
+          {
+            "body": [
+              "mul",
+              [
+                "int",
+                2
+              ],
+              [
+                "var",
+                "x"
+              ]
+            ],
+            "name": "double",
+            "params": [
+              [
+                "x",
+                "int"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "call",
+              "double",
+              [
+                "var",
+                "u"
+              ]
+            ],
+            "name": "zero",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "mul",
+              [
+                "int",
+                3
+              ],
+              [
+                "var",
+                "u"
+              ]
+            ],
+            "name": "triple",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          }
+        ]
+      },
+      "source": null,
+      "witness": null
+    },
+    {
+      "alias": "double",
+      "artifact": "45c96c9a0e8f9507c0bc7806f76bfe65e4f9d74f5f38bdde107cb20c67fca089",
+      "basis": "1b869bb8427aaee65f6e76711100b2dd4841f07ba68822d35b3be6a45a888659",
+      "checker": "leanprover/lean4:v4.29.0",
+      "elapsed_ms": 1701,
+      "failed": null,
+      "goal": "word",
+      "helper_id": "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1",
+      "kind": "attempt",
+      "language": "D2.1",
+      "name": "double",
+      "origin": "D2.3 fixture",
+      "parents": [],
+      "partner": "",
+      "premises": [],
+      "previous": "8edf06250497fc4e111be714aee88aad7b1efd42c0818505f3c746b47f6c5453",
+      "reason": "",
+      "seq": 4,
+      "status": "refuted",
+      "supplied": false,
+      "target": null,
+      "time": "2026-12-30T01:52:25Z",
+      "title": "Does every digit act like one?",
+      "uses": [
+        3
+      ],
+      "id": "a9842ec6875354b6bae676fb14cf631fa05f7889bcfb6509ec779aa89cb57177",
+      "claim": {
+        "law": {
+          "body": [
+            "eq",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "append"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "fill"
+            ]
+          ],
+          "defs": [
+            {
+              "body": [
+                "mul",
+                [
+                  "int",
+                  2
+                ],
+                [
+                  "var",
+                  "x"
+                ]
+              ],
+              "name": "double",
+              "params": [
+                [
+                  "x",
+                  "int"
+                ]
+              ]
+            },
+            {
+              "body": [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              "name": "zero",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ]
+            },
+            {
+              "body": [
+                "add",
+                [
+                  "call",
+                  "double",
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "digit",
+                  [
+                    "var",
+                    "digit"
+                  ]
+                ]
+              ],
+              "name": "append",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "digit",
+                  "bool"
+                ]
+              ]
+            },
+            {
+              "body": [
+                "add",
+                [
+                  "call",
+                  "double",
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "int",
+                  1
+                ]
+              ],
+              "name": "fill",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "digit",
+                  "bool"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "draft": {
+        "body": [
+          "eq",
+          [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "append"
+          ],
+          [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "fill"
+          ]
+        ],
+        "defs": [
+          {
+            "body": [
+              "call",
+              "double",
+              [
+                "var",
+                "u"
+              ]
+            ],
+            "name": "zero",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "digit"
+                ]
+              ]
+            ],
+            "name": "append",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "int",
+                1
+              ]
+            ],
+            "name": "fill",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          }
+        ]
+      },
+      "helpers": [
+        {
+          "definition": {
+            "body": [
+              "mul",
+              [
+                "int",
+                2
+              ],
+              [
+                "var",
+                "x"
+              ]
+            ],
+            "name": "double",
+            "params": [
+              [
+                "x",
+                "int"
+              ]
+            ]
+          },
+          "dependencies": [],
+          "id": "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1",
+          "name": "double",
+          "result": "int",
+          "used": true
+        },
+        {
+          "definition": {
+            "body": [
+              "call",
+              "double",
+              [
+                "var",
+                "u"
+              ]
+            ],
+            "name": "zero",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [
+            "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1"
+          ],
+          "id": "487809624cdbb879745edf68f01c25ccab5741aff11bc5a5eda3476f5891bc9a",
+          "name": "zero",
+          "result": "int",
+          "used": false
+        },
+        {
+          "definition": {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "digit"
+                ]
+              ]
+            ],
+            "name": "append",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [
+            "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1"
+          ],
+          "id": "fe2e482bf3a65ba415e6cc8bb24d168e38f2d1897587000afbbcff34a96651f0",
+          "name": "append",
+          "result": "int",
+          "used": true
+        },
+        {
+          "definition": {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "int",
+                1
+              ]
+            ],
+            "name": "fill",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [
+            "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1"
+          ],
+          "id": "073ad44cbcefba21cac4747663e279ec0a7a79cfc03805da3d42bcaab1a94084",
+          "name": "fill",
+          "result": "int",
+          "used": true
+        }
+      ],
+      "packet": {
+        "claim": {
+          "law": {
+            "body": [
+              "eq",
+              [
+                "fold",
+                [
+                  "input"
+                ],
+                [
+                  "int",
+                  0
+                ],
+                "append"
+              ],
+              [
+                "fold",
+                [
+                  "input"
+                ],
+                [
+                  "int",
+                  0
+                ],
+                "fill"
+              ]
+            ],
+            "defs": [
+              {
+                "body": [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "x"
+                  ]
+                ],
+                "name": "double",
+                "params": [
+                  [
+                    "x",
+                    "int"
+                  ]
+                ]
+              },
+              {
+                "body": [
+                  "call",
+                  "double",
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                "name": "zero",
+                "params": [
+                  [
+                    "u",
+                    "int"
+                  ],
+                  [
+                    "b",
+                    "bool"
+                  ]
+                ]
+              },
+              {
+                "body": [
+                  "add",
+                  [
+                    "call",
+                    "double",
+                    [
+                      "var",
+                      "u"
+                    ]
+                  ],
+                  [
+                    "digit",
+                    [
+                      "var",
+                      "digit"
+                    ]
+                  ]
+                ],
+                "name": "append",
+                "params": [
+                  [
+                    "u",
+                    "int"
+                  ],
+                  [
+                    "digit",
+                    "bool"
+                  ]
+                ]
+              },
+              {
+                "body": [
+                  "add",
+                  [
+                    "call",
+                    "double",
+                    [
+                      "var",
+                      "u"
+                    ]
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ],
+                "name": "fill",
+                "params": [
+                  [
+                    "u",
+                    "int"
+                  ],
+                  [
+                    "digit",
+                    "bool"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "format": "oel.d2.evidence.v1",
+        "kind": "word",
+        "word": [
+          false
+        ]
+      },
+      "program": {
+        "body": [
+          "eq",
+          [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "append"
+          ],
+          [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "fill"
+          ]
+        ],
+        "defs": [
+          {
+            "body": [
+              "mul",
+              [
+                "int",
+                2
+              ],
+              [
+                "var",
+                "x"
+              ]
+            ],
+            "name": "double",
+            "params": [
+              [
+                "x",
+                "int"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "call",
+              "double",
+              [
+                "var",
+                "u"
+              ]
+            ],
+            "name": "zero",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "digit"
+                ]
+              ]
+            ],
+            "name": "append",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "int",
+                1
+              ]
+            ],
+            "name": "fill",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          }
+        ]
+      },
+      "source": "import OELCountdown\n\n-- Generated by oel.d2lean from typed JSON.\nopen OELCountdown\n\nnamespace D2Trial0\n\ndef left (u : Int) (b : Bool) : Int := if b then (((2) * u) + 1) else (((2) * u) + 0)\ndef right (u : Int) (b : Bool) : Int := if b then (((2) * u) + (1)) else (((2) * u) + (1))\n\ndef witness : Bits := [false]\n\ntheorem result : \u00ac (\u2200 x : Bits, x.foldl left (0) = x.foldl right (0)) := by\n  intro h\n  exact (by decide +kernel : \u00ac (witness.foldl left (0) = witness.foldl right (0))) (h witness)\n\nend D2Trial0\n",
+      "witness": {
+        "word": [
+          false
+        ]
+      }
+    },
+    {
+      "alias": "double",
+      "artifact": "b1ed2c104b7ab3932df4055bf01d8a860876076c2d120a560e3e5695ef7ef776",
+      "basis": "1b869bb8427aaee65f6e76711100b2dd4841f07ba68822d35b3be6a45a888659",
+      "checker": "leanprover/lean4:v4.29.0",
+      "elapsed_ms": 1713,
+      "failed": null,
+      "goal": "word",
+      "helper_id": "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1",
+      "kind": "attempt",
+      "language": "D2.1",
+      "name": "double",
+      "origin": "D2.3 fixture",
+      "parents": [],
+      "partner": "",
+      "premises": [],
+      "previous": "a9842ec6875354b6bae676fb14cf631fa05f7889bcfb6509ec779aa89cb57177",
+      "reason": "",
+      "seq": 5,
+      "status": "proved",
+      "supplied": false,
+      "target": null,
+      "time": "2026-12-30T01:52:26Z",
+      "title": "Accumulation stays nonnegative",
+      "uses": [
+        4
+      ],
+      "id": "90dfaf0761ef94b4042465eeea07e19b44cb6d30c455033e3601d982b407f316",
+      "claim": {
+        "law": {
+          "body": [
+            "le",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "zero"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "append"
+            ]
+          ],
+          "defs": [
+            {
+              "body": [
+                "mul",
+                [
+                  "int",
+                  2
+                ],
+                [
+                  "var",
+                  "x"
+                ]
+              ],
+              "name": "double",
+              "params": [
+                [
+                  "x",
+                  "int"
+                ]
+              ]
+            },
+            {
+              "body": [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              "name": "zero",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ]
+            },
+            {
+              "body": [
+                "add",
+                [
+                  "call",
+                  "double",
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "digit",
+                  [
+                    "var",
+                    "digit"
+                  ]
+                ]
+              ],
+              "name": "append",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "digit",
+                  "bool"
+                ]
+              ]
+            },
+            {
+              "body": [
+                "add",
+                [
+                  "call",
+                  "double",
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "int",
+                  1
+                ]
+              ],
+              "name": "fill",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "digit",
+                  "bool"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "draft": {
+        "body": [
+          "le",
+          [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "zero"
+          ],
+          [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "append"
+          ]
+        ],
+        "defs": [
+          {
+            "body": [
+              "call",
+              "double",
+              [
+                "var",
+                "u"
+              ]
+            ],
+            "name": "zero",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "digit"
+                ]
+              ]
+            ],
+            "name": "append",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "int",
+                1
+              ]
+            ],
+            "name": "fill",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          }
+        ]
+      },
+      "helpers": [
+        {
+          "definition": {
+            "body": [
+              "mul",
+              [
+                "int",
+                2
+              ],
+              [
+                "var",
+                "x"
+              ]
+            ],
+            "name": "double",
+            "params": [
+              [
+                "x",
+                "int"
+              ]
+            ]
+          },
+          "dependencies": [],
+          "id": "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1",
+          "name": "double",
+          "result": "int",
+          "used": true
+        },
+        {
+          "definition": {
+            "body": [
+              "call",
+              "double",
+              [
+                "var",
+                "u"
+              ]
+            ],
+            "name": "zero",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [
+            "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1"
+          ],
+          "id": "487809624cdbb879745edf68f01c25ccab5741aff11bc5a5eda3476f5891bc9a",
+          "name": "zero",
+          "result": "int",
+          "used": true
+        },
+        {
+          "definition": {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "digit"
+                ]
+              ]
+            ],
+            "name": "append",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [
+            "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1"
+          ],
+          "id": "fe2e482bf3a65ba415e6cc8bb24d168e38f2d1897587000afbbcff34a96651f0",
+          "name": "append",
+          "result": "int",
+          "used": true
+        },
+        {
+          "definition": {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "int",
+                1
+              ]
+            ],
+            "name": "fill",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [
+            "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1"
+          ],
+          "id": "073ad44cbcefba21cac4747663e279ec0a7a79cfc03805da3d42bcaab1a94084",
+          "name": "fill",
+          "result": "int",
+          "used": false
+        }
+      ],
+      "packet": {
+        "claim": {
+          "law": {
+            "body": [
+              "le",
+              [
+                "fold",
+                [
+                  "input"
+                ],
+                [
+                  "int",
+                  0
+                ],
+                "zero"
+              ],
+              [
+                "fold",
+                [
+                  "input"
+                ],
+                [
+                  "int",
+                  0
+                ],
+                "append"
+              ]
+            ],
+            "defs": [
+              {
+                "body": [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "x"
+                  ]
+                ],
+                "name": "double",
+                "params": [
+                  [
+                    "x",
+                    "int"
+                  ]
+                ]
+              },
+              {
+                "body": [
+                  "call",
+                  "double",
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                "name": "zero",
+                "params": [
+                  [
+                    "u",
+                    "int"
+                  ],
+                  [
+                    "b",
+                    "bool"
+                  ]
+                ]
+              },
+              {
+                "body": [
+                  "add",
+                  [
+                    "call",
+                    "double",
+                    [
+                      "var",
+                      "u"
+                    ]
+                  ],
+                  [
+                    "digit",
+                    [
+                      "var",
+                      "digit"
+                    ]
+                  ]
+                ],
+                "name": "append",
+                "params": [
+                  [
+                    "u",
+                    "int"
+                  ],
+                  [
+                    "digit",
+                    "bool"
+                  ]
+                ]
+              },
+              {
+                "body": [
+                  "add",
+                  [
+                    "call",
+                    "double",
+                    [
+                      "var",
+                      "u"
+                    ]
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ],
+                "name": "fill",
+                "params": [
+                  [
+                    "u",
+                    "int"
+                  ],
+                  [
+                    "digit",
+                    "bool"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "format": "oel.d2.evidence.v1",
+        "kind": "induction"
+      },
+      "program": {
+        "body": [
+          "le",
+          [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "zero"
+          ],
+          [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "append"
+          ]
+        ],
+        "defs": [
+          {
+            "body": [
+              "mul",
+              [
+                "int",
+                2
+              ],
+              [
+                "var",
+                "x"
+              ]
+            ],
+            "name": "double",
+            "params": [
+              [
+                "x",
+                "int"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "call",
+              "double",
+              [
+                "var",
+                "u"
+              ]
+            ],
+            "name": "zero",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "digit"
+                ]
+              ]
+            ],
+            "name": "append",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "int",
+                1
+              ]
+            ],
+            "name": "fill",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          }
+        ]
+      },
+      "source": "import OELCountdown\n\n-- Generated by oel.d2lean from typed JSON.\nopen OELCountdown\n\nnamespace D2Trial0\n\ndef left (u : Int) (b : Bool) : Int := if b then ((2) * u) else ((2) * u)\ndef right (u : Int) (b : Bool) : Int := if b then (((2) * u) + 1) else (((2) * u) + 0)\n\ntheorem result (x : Bits) : x.foldl left (0) \u2264 x.foldl right (0) := by\n  apply fold_induction (R := (\u00b7 \u2264 \u00b7))\n  \u00b7 decide +kernel\n  \u00b7 intro u v bit h\n    cases bit <;> simp only [left, right, Bool.false_eq_true, \u2193reduceIte] <;> omega\n\nend D2Trial0\n",
+      "witness": null
+    },
+    {
+      "alias": "double",
+      "artifact": "0e1cd7fa81b5afec4b7b73e403cdc55292af052dc32c922bd668a8c9874c7157",
+      "basis": "1b869bb8427aaee65f6e76711100b2dd4841f07ba68822d35b3be6a45a888659",
+      "checker": "leanprover/lean4:v4.29.0",
+      "elapsed_ms": 1705,
+      "failed": null,
+      "goal": "word",
+      "helper_id": "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1",
+      "kind": "attempt",
+      "language": "D2.1",
+      "name": "double",
+      "origin": "D2.3 fixture",
+      "parents": [
+        4
+      ],
+      "partner": "",
+      "premises": [],
+      "previous": "90dfaf0761ef94b4042465eeea07e19b44cb6d30c455033e3601d982b407f316",
+      "reason": "",
+      "seq": 6,
+      "status": "proved",
+      "supplied": false,
+      "target": null,
+      "time": "2026-12-30T01:52:28Z",
+      "title": "Replace equality with an upper bound",
+      "uses": [
+        3
+      ],
+      "id": "69fe5ccd2bdc05f184df97337c6c564fe4a0460b42e9075ad7f3751480347857",
+      "claim": {
+        "law": {
+          "body": [
+            "le",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "append"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "fill"
+            ]
+          ],
+          "defs": [
+            {
+              "body": [
+                "mul",
+                [
+                  "int",
+                  2
+                ],
+                [
+                  "var",
+                  "x"
+                ]
+              ],
+              "name": "double",
+              "params": [
+                [
+                  "x",
+                  "int"
+                ]
+              ]
+            },
+            {
+              "body": [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              "name": "zero",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ]
+            },
+            {
+              "body": [
+                "add",
+                [
+                  "call",
+                  "double",
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "digit",
+                  [
+                    "var",
+                    "digit"
+                  ]
+                ]
+              ],
+              "name": "append",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "digit",
+                  "bool"
+                ]
+              ]
+            },
+            {
+              "body": [
+                "add",
+                [
+                  "call",
+                  "double",
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "int",
+                  1
+                ]
+              ],
+              "name": "fill",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "digit",
+                  "bool"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "draft": {
+        "body": [
+          "le",
+          [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "append"
+          ],
+          [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "fill"
+          ]
+        ],
+        "defs": [
+          {
+            "body": [
+              "call",
+              "double",
+              [
+                "var",
+                "u"
+              ]
+            ],
+            "name": "zero",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "digit"
+                ]
+              ]
+            ],
+            "name": "append",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "int",
+                1
+              ]
+            ],
+            "name": "fill",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          }
+        ]
+      },
+      "helpers": [
+        {
+          "definition": {
+            "body": [
+              "mul",
+              [
+                "int",
+                2
+              ],
+              [
+                "var",
+                "x"
+              ]
+            ],
+            "name": "double",
+            "params": [
+              [
+                "x",
+                "int"
+              ]
+            ]
+          },
+          "dependencies": [],
+          "id": "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1",
+          "name": "double",
+          "result": "int",
+          "used": true
+        },
+        {
+          "definition": {
+            "body": [
+              "call",
+              "double",
+              [
+                "var",
+                "u"
+              ]
+            ],
+            "name": "zero",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [
+            "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1"
+          ],
+          "id": "487809624cdbb879745edf68f01c25ccab5741aff11bc5a5eda3476f5891bc9a",
+          "name": "zero",
+          "result": "int",
+          "used": false
+        },
+        {
+          "definition": {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "digit"
+                ]
+              ]
+            ],
+            "name": "append",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [
+            "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1"
+          ],
+          "id": "fe2e482bf3a65ba415e6cc8bb24d168e38f2d1897587000afbbcff34a96651f0",
+          "name": "append",
+          "result": "int",
+          "used": true
+        },
+        {
+          "definition": {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "int",
+                1
+              ]
+            ],
+            "name": "fill",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [
+            "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1"
+          ],
+          "id": "073ad44cbcefba21cac4747663e279ec0a7a79cfc03805da3d42bcaab1a94084",
+          "name": "fill",
+          "result": "int",
+          "used": true
+        }
+      ],
+      "packet": {
+        "claim": {
+          "law": {
+            "body": [
+              "le",
+              [
+                "fold",
+                [
+                  "input"
+                ],
+                [
+                  "int",
+                  0
+                ],
+                "append"
+              ],
+              [
+                "fold",
+                [
+                  "input"
+                ],
+                [
+                  "int",
+                  0
+                ],
+                "fill"
+              ]
+            ],
+            "defs": [
+              {
+                "body": [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "x"
+                  ]
+                ],
+                "name": "double",
+                "params": [
+                  [
+                    "x",
+                    "int"
+                  ]
+                ]
+              },
+              {
+                "body": [
+                  "call",
+                  "double",
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                "name": "zero",
+                "params": [
+                  [
+                    "u",
+                    "int"
+                  ],
+                  [
+                    "b",
+                    "bool"
+                  ]
+                ]
+              },
+              {
+                "body": [
+                  "add",
+                  [
+                    "call",
+                    "double",
+                    [
+                      "var",
+                      "u"
+                    ]
+                  ],
+                  [
+                    "digit",
+                    [
+                      "var",
+                      "digit"
+                    ]
+                  ]
+                ],
+                "name": "append",
+                "params": [
+                  [
+                    "u",
+                    "int"
+                  ],
+                  [
+                    "digit",
+                    "bool"
+                  ]
+                ]
+              },
+              {
+                "body": [
+                  "add",
+                  [
+                    "call",
+                    "double",
+                    [
+                      "var",
+                      "u"
+                    ]
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ],
+                "name": "fill",
+                "params": [
+                  [
+                    "u",
+                    "int"
+                  ],
+                  [
+                    "digit",
+                    "bool"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "format": "oel.d2.evidence.v1",
+        "kind": "induction"
+      },
+      "program": {
+        "body": [
+          "le",
+          [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "append"
+          ],
+          [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "fill"
+          ]
+        ],
+        "defs": [
+          {
+            "body": [
+              "mul",
+              [
+                "int",
+                2
+              ],
+              [
+                "var",
+                "x"
+              ]
+            ],
+            "name": "double",
+            "params": [
+              [
+                "x",
+                "int"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "call",
+              "double",
+              [
+                "var",
+                "u"
+              ]
+            ],
+            "name": "zero",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "digit"
+                ]
+              ]
+            ],
+            "name": "append",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "int",
+                1
+              ]
+            ],
+            "name": "fill",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          }
+        ]
+      },
+      "source": "import OELCountdown\n\n-- Generated by oel.d2lean from typed JSON.\nopen OELCountdown\n\nnamespace D2Trial0\n\ndef left (u : Int) (b : Bool) : Int := if b then (((2) * u) + 1) else (((2) * u) + 0)\ndef right (u : Int) (b : Bool) : Int := if b then (((2) * u) + (1)) else (((2) * u) + (1))\n\ntheorem result (x : Bits) : x.foldl left (0) \u2264 x.foldl right (0) := by\n  apply fold_induction (R := (\u00b7 \u2264 \u00b7))\n  \u00b7 decide +kernel\n  \u00b7 intro u v bit h\n    cases bit <;> simp only [left, right, Bool.false_eq_true, \u2193reduceIte] <;> omega\n\nend D2Trial0\n",
+      "witness": null
+    },
+    {
+      "alias": "",
+      "artifact": "35052fd5e53fa52d8c1251ec1cbf39dcba033b283a29df6c98901b70fa4ee594",
+      "basis": "1b869bb8427aaee65f6e76711100b2dd4841f07ba68822d35b3be6a45a888659",
+      "checker": "leanprover/lean4:v4.29.0",
+      "elapsed_ms": 1759,
+      "failed": null,
+      "goal": "word",
+      "helper_id": null,
+      "kind": "composition",
+      "language": "D2.1",
+      "name": "",
+      "origin": "D2.3 fixture",
+      "parents": [],
+      "partner": "",
+      "premises": [
+        5,
+        6
+      ],
+      "previous": "69fe5ccd2bdc05f184df97337c6c564fe4a0460b42e9075ad7f3751480347857",
+      "reason": "Transitivity of \u2264 on integers.",
+      "requested": [
+        5,
+        6
+      ],
+      "seq": 7,
+      "status": "proved",
+      "target": null,
+      "time": "2026-12-30T01:52:30Z",
+      "title": "Combine both bounds",
+      "uses": [],
+      "id": "722e2dc5e1a91202f6c027e3ae5ff805b7e8f939c8064b7c07c1ce33397c6831",
+      "claim": {
+        "law": {
+          "body": [
+            "le",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "zero"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "fill"
+            ]
+          ],
+          "defs": [
+            {
+              "body": [
+                "mul",
+                [
+                  "int",
+                  2
+                ],
+                [
+                  "var",
+                  "x"
+                ]
+              ],
+              "name": "double",
+              "params": [
+                [
+                  "x",
+                  "int"
+                ]
+              ]
+            },
+            {
+              "body": [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              "name": "zero",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ]
+            },
+            {
+              "body": [
+                "add",
+                [
+                  "call",
+                  "double",
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "digit",
+                  [
+                    "var",
+                    "digit"
+                  ]
+                ]
+              ],
+              "name": "append",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "digit",
+                  "bool"
+                ]
+              ]
+            },
+            {
+              "body": [
+                "add",
+                [
+                  "call",
+                  "double",
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "int",
+                  1
+                ]
+              ],
+              "name": "fill",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "digit",
+                  "bool"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "draft": null,
+      "helpers": [
+        {
+          "definition": {
+            "body": [
+              "mul",
+              [
+                "int",
+                2
+              ],
+              [
+                "var",
+                "x"
+              ]
+            ],
+            "name": "double",
+            "params": [
+              [
+                "x",
+                "int"
+              ]
+            ]
+          },
+          "dependencies": [],
+          "id": "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1",
+          "name": "double",
+          "result": "int",
+          "used": true
+        },
+        {
+          "definition": {
+            "body": [
+              "call",
+              "double",
+              [
+                "var",
+                "u"
+              ]
+            ],
+            "name": "zero",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [
+            "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1"
+          ],
+          "id": "487809624cdbb879745edf68f01c25ccab5741aff11bc5a5eda3476f5891bc9a",
+          "name": "zero",
+          "result": "int",
+          "used": true
+        },
+        {
+          "definition": {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "digit"
+                ]
+              ]
+            ],
+            "name": "append",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [
+            "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1"
+          ],
+          "id": "fe2e482bf3a65ba415e6cc8bb24d168e38f2d1897587000afbbcff34a96651f0",
+          "name": "append",
+          "result": "int",
+          "used": false
+        },
+        {
+          "definition": {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "int",
+                1
+              ]
+            ],
+            "name": "fill",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [
+            "83c53b124caf1c46c35e3e40737659616f810cee6112675b152abc1bf23ed6c1"
+          ],
+          "id": "073ad44cbcefba21cac4747663e279ec0a7a79cfc03805da3d42bcaab1a94084",
+          "name": "fill",
+          "result": "int",
+          "used": true
+        }
+      ],
+      "packet": null,
+      "program": {
+        "body": [
+          "le",
+          [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "zero"
+          ],
+          [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "fill"
+          ]
+        ],
+        "defs": [
+          {
+            "body": [
+              "mul",
+              [
+                "int",
+                2
+              ],
+              [
+                "var",
+                "x"
+              ]
+            ],
+            "name": "double",
+            "params": [
+              [
+                "x",
+                "int"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "call",
+              "double",
+              [
+                "var",
+                "u"
+              ]
+            ],
+            "name": "zero",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "digit"
+                ]
+              ]
+            ],
+            "name": "append",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          },
+          {
+            "body": [
+              "add",
+              [
+                "call",
+                "double",
+                [
+                  "var",
+                  "u"
+                ]
+              ],
+              [
+                "int",
+                1
+              ]
+            ],
+            "name": "fill",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "digit",
+                "bool"
+              ]
+            ]
+          }
+        ]
+      },
+      "source": "import OELCountdown\n\n-- Generated by oel.d2lean from typed JSON.\nopen OELCountdown\n\nnamespace D2Trial0\n\ndef left (u : Int) (b : Bool) : Int := if b then ((2) * u) else ((2) * u)\ndef right (u : Int) (b : Bool) : Int := if b then (((2) * u) + 1) else (((2) * u) + 0)\n\ntheorem result (x : Bits) : x.foldl left (0) \u2264 x.foldl right (0) := by\n  apply fold_induction (R := (\u00b7 \u2264 \u00b7))\n  \u00b7 decide +kernel\n  \u00b7 intro u v bit h\n    cases bit <;> simp only [left, right, Bool.false_eq_true, \u2193reduceIte] <;> omega\n\nend D2Trial0\n\nnamespace D2Trial1\n\ndef left (u : Int) (b : Bool) : Int := if b then (((2) * u) + 1) else (((2) * u) + 0)\ndef right (u : Int) (b : Bool) : Int := if b then (((2) * u) + (1)) else (((2) * u) + (1))\n\ntheorem result (x : Bits) : x.foldl left (0) \u2264 x.foldl right (0) := by\n  apply fold_induction (R := (\u00b7 \u2264 \u00b7))\n  \u00b7 decide +kernel\n  \u00b7 intro u v bit h\n    cases bit <;> simp only [left, right, Bool.false_eq_true, \u2193reduceIte] <;> omega\n\nend D2Trial1\n\nnamespace D2Composition\n\ntheorem result (x : Bits) :\n    x.foldl D2Trial0.left (0) \u2264 x.foldl D2Trial1.right (0) :=\n  Int.le_trans (D2Trial0.result x) (D2Trial1.result x)\n\nend D2Composition\n",
+      "witness": null
+    },
+    {
+      "alias": "",
+      "artifact": "420f3932cb616b5f7f055d2b66a9008b04bfafd8b32c8e5017d74b9ee900b290",
+      "checker": null,
+      "elapsed_ms": 0,
+      "failed": null,
+      "goal": "program",
+      "helper_id": null,
+      "kind": "program",
+      "language": "D2.1",
+      "name": "",
+      "origin": "D2.3 fixture",
+      "parents": [],
+      "partner": "",
+      "premises": [],
+      "previous": "722e2dc5e1a91202f6c027e3ae5ff805b7e8f939c8064b7c07c1ce33397c6831",
+      "reason": "",
+      "seq": 8,
+      "status": "saved",
+      "target": null,
+      "time": "2026-12-30T01:52:30Z",
+      "title": "An unused parity helper",
+      "uses": [],
+      "id": "a538a1bac8a3140b6689c0b3dadcdc4623f7653c602d2023c312c09f1e14c4b1",
+      "claim": null,
+      "draft": null,
+      "helpers": [
+        {
+          "definition": {
+            "body": [
+              "mod",
+              [
+                "var",
+                "u"
+              ],
+              [
+                "int",
+                2
+              ]
+            ],
+            "name": "parity",
+            "params": [
+              [
+                "u",
+                "int"
+              ]
+            ]
+          },
+          "dependencies": [],
+          "id": "9bd311d503221e98f34fbb39ad810f35a4883a2640b57bb334a6e25fde2b0e8a",
+          "name": "parity",
+          "result": "int",
+          "used": false
+        }
+      ],
+      "packet": null,
+      "program": {
+        "body": [
+          "length",
+          [
+            "input"
+          ]
+        ],
+        "defs": [
+          {
+            "body": [
+              "mod",
+              [
+                "var",
+                "u"
+              ],
+              [
+                "int",
+                2
+              ]
+            ],
+            "name": "parity",
+            "params": [
+              [
+                "u",
+                "int"
+              ]
+            ]
+          }
+        ]
+      },
+      "source": null,
+      "witness": null
+    },
+    {
+      "alias": "",
+      "artifact": "ea71830aed1e39c755c136f5e33c92c4b3646d15695fabe39b651467681fd257",
+      "basis": "1b869bb8427aaee65f6e76711100b2dd4841f07ba68822d35b3be6a45a888659",
+      "checker": "leanprover/lean4:v4.29.0",
+      "elapsed_ms": 1768,
+      "failed": null,
+      "goal": "deadline",
+      "helper_id": null,
+      "kind": "attempt",
+      "language": "D2.1",
+      "name": "",
+      "origin": "D2.3 fixture",
+      "parents": [],
+      "partner": "",
+      "potential": [
+        0,
+        1,
+        1,
+        2,
+        2
+      ],
+      "premises": [],
+      "previous": "a538a1bac8a3140b6689c0b3dadcdc4623f7653c602d2023c312c09f1e14c4b1",
+      "reason": "Balance and the final state give an exact loss of one on positive inputs.",
+      "seq": 9,
+      "status": "proved",
+      "supplied": false,
+      "target": null,
+      "time": "2026-12-30T01:52:31Z",
+      "title": "Countdown",
+      "uses": [],
+      "id": "a4b4b03efd2a72debcba6dd404311f59d3be62296f083c3fedf5cb4979096546",
+      "claim": {
+        "program": {
+          "body": [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "advance"
+          ],
+          "defs": [
+            {
+              "body": [
+                "add",
+                [
+                  "var",
+                  "u"
+                ],
+                [
+                  "digit",
+                  [
+                    "var",
+                    "b"
+                  ]
+                ]
+              ],
+              "name": "advance",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ]
+            }
+          ]
+        },
+        "rows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "start": 0
+      },
+      "draft": null,
+      "helpers": [
+        {
+          "definition": {
+            "body": [
+              "add",
+              [
+                "var",
+                "u"
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "b"
+                ]
+              ]
+            ],
+            "name": "advance",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [],
+          "id": "3ed9f85da77bbb61fd51c0a649d0d93e6007d5a686b13090e52c5beb4f699f76",
+          "name": "advance",
+          "result": "int",
+          "used": true
+        }
+      ],
+      "packet": {
+        "claim": {
+          "program": {
+            "body": [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "advance"
+            ],
+            "defs": [
+              {
+                "body": [
+                  "add",
+                  [
+                    "var",
+                    "u"
+                  ],
+                  [
+                    "digit",
+                    [
+                      "var",
+                      "b"
+                    ]
+                  ]
+                ],
+                "name": "advance",
+                "params": [
+                  [
+                    "u",
+                    "int"
+                  ],
+                  [
+                    "b",
+                    "bool"
+                  ]
+                ]
+              }
+            ]
+          },
+          "rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "start": 0
+        },
+        "format": "oel.d2.evidence.v1",
+        "kind": "additive",
+        "potential": [
+          0,
+          1,
+          1,
+          2,
+          2
+        ]
+      },
+      "program": {
+        "body": [
+          "fold",
+          [
+            "input"
+          ],
+          [
+            "int",
+            0
+          ],
+          "advance"
+        ],
+        "defs": [
+          {
+            "body": [
+              "add",
+              [
+                "var",
+                "u"
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "b"
+                ]
+              ]
+            ],
+            "name": "advance",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          }
+        ]
+      },
+      "source": "import OELCountdown\n\n-- Generated by oel.d2lean from typed JSON.\nopen OELCountdown\n\nnamespace D2Trial0\n\ndef edges : List (Fin 5 \u00d7 Bool) := [(0, false), (1, false), (2, false), (3, false), (2, false), (2, true), (4, false), (4, true), (2, true), (3, true)]\n\ndef step : Table 5 := fun q b => edges.getD (2*q.val + b.toNat) (0, false)\ndef start : Fin 5 := 0\n\ndef potential (q : Fin 5) : Nat := [0, 1, 1, 2, 2].getD q.val 0\n\ntheorem valid : Valid step start potential := by decide +kernel\n\ndef update (u : Int) (b : Bool) : Int := if b then (u + 1) else (u + 0)\n\ntheorem update_ok (u : Int) (b : Bool) : update u b = u + b.toNat := by\n  cases b\n  \u00b7 change (u + 0) = u + 0\n    omega\n  \u00b7 change (u + 1) = u + 1\n    omega\n\ntheorem fold_ok (x : Bits) (u : Int) :\n    x.foldl update u = u + (x.count true : Int) := by\n  induction x generalizing u with\n  | nil => simp\n  | cons b xs ih =>\n    rw [List.foldl_cons, ih, update_ok]\n    cases b <;> simp <;> omega\n\ntheorem exact_time (x : Bits) (hx : Canonical x) (t : Nat) :\n    run step start t x = [] \u2194 x.foldl update 0 \u2264 (t : Int) := by\n  rw [reaches_iff valid hx, fold_ok]\n  omega\n\ndef holds (i : Nat) (x : Bits) : Prop :=\n  Canonical x \u2227 x.foldl update 0 \u2264 (i : Int)\n\ntheorem rewrite_goal (i : Nat) (x : Bits) : holds i x \u2194 invariant i x := by\n  simp [holds, invariant, fold_ok]\n\ntheorem result (x : Bits) (hx : Canonical x) :\n    run step start x.length x = [] := by\n  apply countdown (I := holds) (f := tick step start) (goal := fun w => w = [])\n  \u00b7 intro i y hy\n    exact (rewrite_goal _ _).mpr (advance valid i y ((rewrite_goal _ _).mp hy))\n  \u00b7 intro y hy\n    exact expiry y ((rewrite_goal _ _).mp hy)\n  \u00b7 exact (rewrite_goal _ _).mpr (initial hx)\n\nend D2Trial0\n",
+      "witness": null
+    },
+    {
+      "alias": "",
+      "artifact": "a7ec6e8665890a9ad92f0e713e51d7cab918f1b1054e27ef08855aa0291ddce9",
+      "basis": "1b869bb8427aaee65f6e76711100b2dd4841f07ba68822d35b3be6a45a888659",
+      "checker": "leanprover/lean4:v4.29.0",
+      "elapsed_ms": 1689,
+      "failed": "balance",
+      "goal": "deadline",
+      "helper_id": null,
+      "kind": "attempt",
+      "language": "D2.1",
+      "name": "",
+      "origin": "D2.3 fixture",
+      "parents": [
+        9
+      ],
+      "partner": "",
+      "potential": [],
+      "premises": [],
+      "previous": "a4b4b03efd2a72debcba6dd404311f59d3be62296f083c3fedf5cb4979096546",
+      "reason": "State 4 on 0 requires potential 1 at 2 (already assigned 0).",
+      "seq": 10,
+      "status": "refuted",
+      "supplied": false,
+      "target": null,
+      "time": "2026-12-30T01:52:33Z",
+      "title": "Broken balance",
+      "uses": [],
+      "id": "9bee16a4ad0b51a1d7797d9ede4c2a80bfee798fa3cd0e3eb0198e5424efe179",
+      "claim": {
+        "program": {
+          "body": [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "advance"
+          ],
+          "defs": [
+            {
+              "body": [
+                "add",
+                [
+                  "var",
+                  "u"
+                ],
+                [
+                  "digit",
+                  [
+                    "var",
+                    "b"
+                  ]
+                ]
+              ],
+              "name": "advance",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ]
+            }
+          ]
+        },
+        "rows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "start": 0
+      },
+      "draft": null,
+      "helpers": [
+        {
+          "definition": {
+            "body": [
+              "add",
+              [
+                "var",
+                "u"
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "b"
+                ]
+              ]
+            ],
+            "name": "advance",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [],
+          "id": "3ed9f85da77bbb61fd51c0a649d0d93e6007d5a686b13090e52c5beb4f699f76",
+          "name": "advance",
+          "result": "int",
+          "used": true
+        }
+      ],
+      "packet": {
+        "claim": {
+          "program": {
+            "body": [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "advance"
+            ],
+            "defs": [
+              {
+                "body": [
+                  "add",
+                  [
+                    "var",
+                    "u"
+                  ],
+                  [
+                    "digit",
+                    [
+                      "var",
+                      "b"
+                    ]
+                  ]
+                ],
+                "name": "advance",
+                "params": [
+                  [
+                    "u",
+                    "int"
+                  ],
+                  [
+                    "b",
+                    "bool"
+                  ]
+                ]
+              }
+            ]
+          },
+          "rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "start": 0
+        },
+        "format": "oel.d2.evidence.v1",
+        "kind": "witness",
+        "seed": 1
+      },
+      "program": {
+        "body": [
+          "fold",
+          [
+            "input"
+          ],
+          [
+            "int",
+            0
+          ],
+          "advance"
+        ],
+        "defs": [
+          {
+            "body": [
+              "add",
+              [
+                "var",
+                "u"
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "b"
+                ]
+              ]
+            ],
+            "name": "advance",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          }
+        ]
+      },
+      "source": "import OELCountdown\n\n-- Generated by oel.d2lean from typed JSON.\nopen OELCountdown\n\nnamespace D2Trial0\n\ndef edges : List (Fin 5 \u00d7 Bool) := [(0, false), (1, false), (2, true), (3, false), (2, false), (2, true), (4, false), (4, true), (2, true), (3, true)]\n\ndef step : Table 5 := fun q b => edges.getD (2*q.val + b.toNat) (0, false)\ndef start : Fin 5 := 0\n\ndef witness : Bits := [true]\n\ntheorem counterexample :\n    Canonical witness \u2227 run step start witness.length witness \u2260 [] := by\n  unfold Canonical\n  decide +kernel\n\ntheorem result : \u00ac (\u2200 x : Bits, Canonical x \u2192 run step start x.length x = []) :=\n  fun h => counterexample.2 (h witness counterexample.1)\n\nend D2Trial0\n",
+      "witness": {
+        "orbit": [
+          1,
+          1
+        ],
+        "seed": 1
+      }
+    },
+    {
+      "alias": "",
+      "artifact": "0ca4b3156760b7f49cc27d7b4b8e39284270f7274e66936e18e1d1e0788af734",
+      "basis": "1b869bb8427aaee65f6e76711100b2dd4841f07ba68822d35b3be6a45a888659",
+      "checker": "leanprover/lean4:v4.29.0",
+      "elapsed_ms": 1690,
+      "failed": "finish",
+      "goal": "deadline",
+      "helper_id": null,
+      "kind": "attempt",
+      "language": "D2.1",
+      "name": "",
+      "origin": "D2.3 fixture",
+      "parents": [
+        9
+      ],
+      "partner": "",
+      "potential": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "premises": [],
+      "previous": "9bee16a4ad0b51a1d7797d9ede4c2a80bfee798fa3cd0e3eb0198e5424efe179",
+      "reason": "State 1 finishes at potential 0, not 1.",
+      "seq": 11,
+      "status": "refuted",
+      "supplied": false,
+      "target": null,
+      "time": "2026-12-30T01:52:35Z",
+      "title": "Zero final potential",
+      "uses": [],
+      "id": "94031dba9d7b32c598b353c8dd782a77a1495b2a889ce10fbc14ebe704ac45e9",
+      "claim": {
+        "program": {
+          "body": [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "advance"
+          ],
+          "defs": [
+            {
+              "body": [
+                "add",
+                [
+                  "var",
+                  "u"
+                ],
+                [
+                  "digit",
+                  [
+                    "var",
+                    "b"
+                  ]
+                ]
+              ],
+              "name": "advance",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ]
+            }
+          ]
+        },
+        "rows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "start": 0
+      },
+      "draft": null,
+      "helpers": [
+        {
+          "definition": {
+            "body": [
+              "add",
+              [
+                "var",
+                "u"
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "b"
+                ]
+              ]
+            ],
+            "name": "advance",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [],
+          "id": "3ed9f85da77bbb61fd51c0a649d0d93e6007d5a686b13090e52c5beb4f699f76",
+          "name": "advance",
+          "result": "int",
+          "used": true
+        }
+      ],
+      "packet": {
+        "claim": {
+          "program": {
+            "body": [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "advance"
+            ],
+            "defs": [
+              {
+                "body": [
+                  "add",
+                  [
+                    "var",
+                    "u"
+                  ],
+                  [
+                    "digit",
+                    [
+                      "var",
+                      "b"
+                    ]
+                  ]
+                ],
+                "name": "advance",
+                "params": [
+                  [
+                    "u",
+                    "int"
+                  ],
+                  [
+                    "b",
+                    "bool"
+                  ]
+                ]
+              }
+            ]
+          },
+          "rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "start": 0
+        },
+        "format": "oel.d2.evidence.v1",
+        "kind": "witness",
+        "seed": 1
+      },
+      "program": {
+        "body": [
+          "fold",
+          [
+            "input"
+          ],
+          [
+            "int",
+            0
+          ],
+          "advance"
+        ],
+        "defs": [
+          {
+            "body": [
+              "add",
+              [
+                "var",
+                "u"
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "b"
+                ]
+              ]
+            ],
+            "name": "advance",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          }
+        ]
+      },
+      "source": "import OELCountdown\n\n-- Generated by oel.d2lean from typed JSON.\nopen OELCountdown\n\nnamespace D2Trial0\n\ndef edges : List (Fin 5 \u00d7 Bool) := [(0, false), (1, false), (2, true), (3, true), (2, false), (2, true), (4, false), (4, true), (2, true), (3, true)]\n\ndef step : Table 5 := fun q b => edges.getD (2*q.val + b.toNat) (0, false)\ndef start : Fin 5 := 0\n\ndef witness : Bits := [true]\n\ntheorem counterexample :\n    Canonical witness \u2227 run step start witness.length witness \u2260 [] := by\n  unfold Canonical\n  decide +kernel\n\ntheorem result : \u00ac (\u2200 x : Bits, Canonical x \u2192 run step start x.length x = []) :=\n  fun h => counterexample.2 (h witness counterexample.1)\n\nend D2Trial0\n",
+      "witness": {
+        "orbit": [
+          1,
+          1
+        ],
+        "seed": 1
+      }
+    },
+    {
+      "alias": "",
+      "artifact": "dac5e4004fc563978baa5c685e69ca46e3eb4b32a990a2e7cd976f1e1ced0914",
+      "basis": "1b869bb8427aaee65f6e76711100b2dd4841f07ba68822d35b3be6a45a888659",
+      "checker": "leanprover/lean4:v4.29.0",
+      "elapsed_ms": 1687,
+      "failed": "finish",
+      "goal": "deadline",
+      "helper_id": null,
+      "kind": "attempt",
+      "language": "D2.1",
+      "name": "",
+      "origin": "D2.3 fixture",
+      "parents": [
+        9
+      ],
+      "partner": "",
+      "potential": [
+        0,
+        1,
+        1,
+        2,
+        2
+      ],
+      "premises": [],
+      "previous": "94031dba9d7b32c598b353c8dd782a77a1495b2a889ce10fbc14ebe704ac45e9",
+      "reason": "State 1 on 0 re-enters the initial state.",
+      "seq": 12,
+      "status": "refuted",
+      "supplied": false,
+      "target": null,
+      "time": "2026-12-30T01:52:37Z",
+      "title": "Return to start",
+      "uses": [],
+      "id": "5cbc9a080ac9909c848edb99fcea611cd905dce1faa6b0651bbd33415ed6aaf8",
+      "claim": {
+        "program": {
+          "body": [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "advance"
+          ],
+          "defs": [
+            {
+              "body": [
+                "add",
+                [
+                  "var",
+                  "u"
+                ],
+                [
+                  "digit",
+                  [
+                    "var",
+                    "b"
+                  ]
+                ]
+              ],
+              "name": "advance",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ]
+            }
+          ]
+        },
+        "rows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "start": 0
+      },
+      "draft": null,
+      "helpers": [
+        {
+          "definition": {
+            "body": [
+              "add",
+              [
+                "var",
+                "u"
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "b"
+                ]
+              ]
+            ],
+            "name": "advance",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [],
+          "id": "3ed9f85da77bbb61fd51c0a649d0d93e6007d5a686b13090e52c5beb4f699f76",
+          "name": "advance",
+          "result": "int",
+          "used": true
+        }
+      ],
+      "packet": {
+        "claim": {
+          "program": {
+            "body": [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "advance"
+            ],
+            "defs": [
+              {
+                "body": [
+                  "add",
+                  [
+                    "var",
+                    "u"
+                  ],
+                  [
+                    "digit",
+                    [
+                      "var",
+                      "b"
+                    ]
+                  ]
+                ],
+                "name": "advance",
+                "params": [
+                  [
+                    "u",
+                    "int"
+                  ],
+                  [
+                    "b",
+                    "bool"
+                  ]
+                ]
+              }
+            ]
+          },
+          "rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "start": 0
+        },
+        "format": "oel.d2.evidence.v1",
+        "kind": "witness",
+        "seed": 1
+      },
+      "program": {
+        "body": [
+          "fold",
+          [
+            "input"
+          ],
+          [
+            "int",
+            0
+          ],
+          "advance"
+        ],
+        "defs": [
+          {
+            "body": [
+              "add",
+              [
+                "var",
+                "u"
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "b"
+                ]
+              ]
+            ],
+            "name": "advance",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          }
+        ]
+      },
+      "source": "import OELCountdown\n\n-- Generated by oel.d2lean from typed JSON.\nopen OELCountdown\n\nnamespace D2Trial0\n\ndef edges : List (Fin 5 \u00d7 Bool) := [(0, false), (1, false), (0, true), (3, false), (2, false), (2, true), (4, false), (4, true), (2, true), (3, true)]\n\ndef step : Table 5 := fun q b => edges.getD (2*q.val + b.toNat) (0, false)\ndef start : Fin 5 := 0\n\ndef witness : Bits := [true]\n\ntheorem counterexample :\n    Canonical witness \u2227 run step start witness.length witness \u2260 [] := by\n  unfold Canonical\n  decide +kernel\n\ntheorem result : \u00ac (\u2200 x : Bits, Canonical x \u2192 run step start x.length x = []) :=\n  fun h => counterexample.2 (h witness counterexample.1)\n\nend D2Trial0\n",
+      "witness": {
+        "orbit": [
+          1,
+          1
+        ],
+        "seed": 1
+      }
+    },
+    {
+      "alias": "",
+      "artifact": "2e66672d4b406b69bf5f57eae5331c1ebba6d1a814c1a64d2a6c69687bffea60",
+      "checker": null,
+      "elapsed_ms": 802,
+      "failed": "submission",
+      "goal": "deadline",
+      "helper_id": null,
+      "kind": "attempt",
+      "language": "D2.1",
+      "name": "",
+      "origin": "D2.3 fixture",
+      "parents": [
+        9
+      ],
+      "partner": "",
+      "potential": [
+        0,
+        1,
+        1,
+        2,
+        2
+      ],
+      "premises": [],
+      "previous": "5cbc9a080ac9909c848edb99fcea611cd905dce1faa6b0651bbd33415ed6aaf8",
+      "reason": "Lean rejected the proposed certificate or witness",
+      "seq": 13,
+      "status": "rejected",
+      "supplied": true,
+      "target": null,
+      "time": "2026-12-30T01:52:37Z",
+      "title": "Alter one price in a valid proof",
+      "uses": [],
+      "id": "ea6f3663f56264bffe7efb104022b8e42323dfaf97c9ef172802cf2586b4105b",
+      "claim": {
+        "program": {
+          "body": [
+            "fold",
+            [
+              "input"
+            ],
+            [
+              "int",
+              0
+            ],
+            "advance"
+          ],
+          "defs": [
+            {
+              "body": [
+                "add",
+                [
+                  "var",
+                  "u"
+                ],
+                [
+                  "digit",
+                  [
+                    "var",
+                    "b"
+                  ]
+                ]
+              ],
+              "name": "advance",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ]
+            }
+          ]
+        },
+        "rows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "start": 0
+      },
+      "draft": null,
+      "helpers": [
+        {
+          "definition": {
+            "body": [
+              "add",
+              [
+                "var",
+                "u"
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "b"
+                ]
+              ]
+            ],
+            "name": "advance",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          },
+          "dependencies": [],
+          "id": "3ed9f85da77bbb61fd51c0a649d0d93e6007d5a686b13090e52c5beb4f699f76",
+          "name": "advance",
+          "result": "int",
+          "used": true
+        }
+      ],
+      "packet": {
+        "claim": {
+          "program": {
+            "body": [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "advance"
+            ],
+            "defs": [
+              {
+                "body": [
+                  "add",
+                  [
+                    "var",
+                    "u"
+                  ],
+                  [
+                    "digit",
+                    [
+                      "var",
+                      "b"
+                    ]
+                  ]
+                ],
+                "name": "advance",
+                "params": [
+                  [
+                    "u",
+                    "int"
+                  ],
+                  [
+                    "b",
+                    "bool"
+                  ]
+                ]
+              }
+            ]
+          },
+          "rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "start": 0
+        },
+        "format": "oel.d2.evidence.v1",
+        "kind": "additive",
+        "potential": [
+          0,
+          0,
+          1,
+          2,
+          2
+        ]
+      },
+      "program": {
+        "body": [
+          "fold",
+          [
+            "input"
+          ],
+          [
+            "int",
+            0
+          ],
+          "advance"
+        ],
+        "defs": [
+          {
+            "body": [
+              "add",
+              [
+                "var",
+                "u"
+              ],
+              [
+                "digit",
+                [
+                  "var",
+                  "b"
+                ]
+              ]
+            ],
+            "name": "advance",
+            "params": [
+              [
+                "u",
+                "int"
+              ],
+              [
+                "b",
+                "bool"
+              ]
+            ]
+          }
+        ]
+      },
+      "source": null,
+      "witness": null
+    }
+  ],
+  "head": "ea6f3663f56264bffe7efb104022b8e42323dfaf97c9ef172802cf2586b4105b"
+}
