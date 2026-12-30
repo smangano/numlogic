@@ -66,6 +66,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
+    ingredients = commands.add_parser("ingredients", help="D2.13 isolate reusable prefix definitions")
+    inputs = ingredients.add_mutually_exclusive_group()
+    inputs.add_argument("--task", help="JSON containing only rows and the goal cycles")
+    inputs.add_argument("--check", help="reconstruct the saved regression and every control")
+    ingredients.add_argument("--use", help="JSON containing just definition, for use with --task")
+    ingredients.add_argument("--save-definition", type=Path, help="write a generated ingredient to a new file")
+    ingredients.add_argument("--replay", action="store_true", help="audit each distinct price in Lean")
+    ingredients.add_argument("--lean", type=Path, metavar="DIR", help="audit and export proofs to a new directory")
     directions = commands.add_parser("directions", help="D2.12 compare low-first and high-first readers on 14031")
     directions.add_argument("--check", help="rebuild every graph, check the evidence and compare with the archive")
     gaps = commands.add_parser("gaps", help="D2.11 first hits and 401-state bounds on 14031")
@@ -170,6 +178,34 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "ingredients":
+            from oel import d213
+            if args.use is not None and args.task is None:
+                parser.error("--use requires --task")
+            if args.save_definition and (args.task is None or args.use is not None):
+                parser.error("--save-definition requires --task without --use")
+            if args.task is not None:
+                task = read(args.task)
+                result = d213.solve(task) if args.use is None else d213.reuse(task, read(args.use))
+                if args.replay or args.lean:
+                    result["lean"] = d213.replay([result], args.lean)
+                if args.save_definition:
+                    term = d213.extract(result)
+                    if term is None:
+                        parser.error("no generated ingredient to export")
+                    with args.save_definition.open("x", encoding="utf-8") as stream:
+                        stream.write(encode(term))
+            else:
+                from oel import d213panel
+                if args.check is not None:
+                    result = d213panel.verify(read(args.check), replay=args.replay, export=args.lean)
+                else:
+                    result = d213panel.build()
+                    if args.replay or args.lean:
+                        n = d213.replay(result["cases"], args.lean)
+                        print(f"Lean replayed {n} distinct certificates", file=sys.stderr)
+            print(d213.encode(result), end="")
+            return
         if args.action == "directions":
             from oel import d212
             if args.check:

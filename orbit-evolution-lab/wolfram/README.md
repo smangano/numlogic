@@ -4,6 +4,14 @@
 
 ## Available now
 
+Open [D213Ingredients.nb](D213Ingredients.nb) and choose **Evaluation → Evaluate Notebook**. The [D2.13 comparison](../milestones/D213-ingredients.md) asks which part of a proof the search supplied on six familiar scanner tables. The lab provides the operations, the price solver and the proof test. **Generate** selects a memory definition and fits its charges.
+
+1. In **Tables** on **23649**, compare the scanner rows with the three states of `scan(bit)`. Choose **Follow this reader**. For input **1** the reader charges one for the bit and two for ending in state 2. Click **Read** at tick 1. The image **2** has two bits and no end fee. Both prices are 3. Try **68** to see the value grow to 102 while the price falls from 15 to 12.
+2. In **Search**, click **× 2** under **Remove** on **23649**. Both gaps fail on input 1. Switch the run to **Restore**, then **Without**. The five-state replacement `lag(scan(bit))` charges the same price as Generate on every input. On **25902** choose **Without** and click **Read x = 21** to compare two genuinely different prices. Open the **M11** section in Search for the separate marked-run checks.
+3. In **Transfer**, keep **23649** as the target row. Click the counts under **From 11502** and **From 25902** to compare `scan(bit)` with `parity(bit)`. Only the definition travels. The target fits its own prices. On **7998** the base already works, so none of the borrowed definitions gets tried. On **315** every run ends without a proof under this budget. D2.7 below uses a different search.
+
+Keep [D213Ingredients.wl](D213Ingredients.wl), D28Clocks.wl and D24Evolution.wl together. The viewer checks the [local report](../examples/d2/d213-ingredients.json), rebuilds the memories and verifies the saved price-rise examples and comparisons with Generate. Enter decimal inputs from 0 through $2^{256}-1$. Run `WolframKernel -noinit -noprompt -script D213IngredientsTest.wls` here to exercise all 62 runs and the navigation controls. The notebook displays Python’s proof verdicts. Search and Lean replay run separately.
+
 Open [D212Directions.nb](D212Directions.nb) and choose **Evaluation → Evaluate Notebook**. The [matched comparison](../milestones/D212-protocol.md) reverses the order seen by the reader while keeping the scanner, 65,535 starting inputs and first-hit labels from D2.9 fixed.
 
 1. In **Bounds** choose width **16**, **Allow empty** and **Clock**. The largest clique has size 100 low first. High first reaches 114 with a ceiling of 225. This proves a strict difference in maximum clique size on this sample. It leaves the minimum reader sizes open. Click **38** for the high-first comparison at cut 9 or **23** for low first at cut 8.

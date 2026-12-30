@@ -1,0 +1,19 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.13     Which parts of a proof did the search supply?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. Start in Tables to compare the six scanner rows with the reader found by the search. Choose Follow this reader and enter a decimal input. Click Read on any tick to follow its bits.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D213Ingredients.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D213Ingredients`D213IngredientsView","[","]"}]],"Input"],
+ Cell["What is already built in?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["The six rows determine the next integer F(x). The lab supplies the idea of reading bits with a finite memory, charging a positive amount for each bit and adding an end fee. It also supplies the fitting procedure and the proof test. Generate searches for a memory definition and prices that pass that test.", "Text"],
+ Cell["Try input 1 on 23649. Its single bit costs one and its end fee is two. The next value is 2. Click Read on tick 1 to see two bits cost three with no end fee. Now try 68. Its price falls from 15 to 12 as its value rises to 102.", "Text"],
+ Cell["Can the search do without that definition?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Search compare Generate with Remove and Restore. Remove takes away all generated definitions. Restore lets the solver use the winning definition alongside the base. Without instead keeps searching while excluding that definition and its aliases. Another success would show the original choice was replaceable in this search.", "Text"],
+ Cell["Click the Without count on 23649. The search replaces scan(bit) with lag(scan(bit)). Five reader states give the same price as the original three on every input. Now choose 25902 and Without. Click Read x = 21. Generate charges eight and the replacement charges six.", "Text"],
+ Cell["In Transfer read down a column to follow one definition across target scanners. The target can fit fresh charges. A proof on a familiar table need not be evidence that transfer helped. Compare the same target in Base.", "Text"],
+ Cell["What does the price prove?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["A reader prices only the canonical word, low bit first. Zero is the empty word. The scanner still takes two flush steps on zero. Open Read bits and enter 0 to see how these rules interact.", "Text"],
+ Cell["For gap g the test requires P(Fᵍ(x)) ≤ P(x) for every nonnegative integer x. At gap two, the price can rise after one tick. Compare even ticks to even ticks and odd ticks to odd ticks. Each starting price bounds the width of every later word in that class, since every bit costs at least one. The orbit stays in a finite set of integers, so it must eventually repeat.", "Text"],
+ Cell["The notebook checks the saved records and recomputes the selected example locally. A check mark reports the Python result for all inputs. The notebook does not run the search or replay Lean.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.13   •   Proof ingredients",WindowSize -> {1000,975},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]
