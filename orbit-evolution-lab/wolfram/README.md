@@ -4,6 +4,10 @@
 
 ## Available now
 
+Open [D25Learning.nb](D25Learning.nb) in this directory and choose **Evaluation → Evaluate Notebook**. The [comparison](../milestones/D25-learning.md) uses the saved D2.5 runs and D2.4 histories. Choose **Ratio**, click **79** for Retained on seed 7, then choose **This decision**. Use **Decisions** to compare the first disagreement at proposal 33 with Winners on the same seed. **Weights** shows the excluded tasks and feature weights. **Earlier failures** replays what happens when a shared clause is removed from a D2.4 proof. For the proof found by the simpler policy, choose **Two phases** and click **46** for Low cost on seed 6.
+
+Use `D25LearningData[]` for the bundled [comparison](../examples/d2/learning.json) or `D25LearningView[path]` for a local report with the same plan and training history. The [viewer](D25Learning.wl) checks recorded parent votes, reconstructs the Winners and Retained weights and verifies the concrete failures. Use the Python driver to reconstruct the shuffle and search and to replay the proofs in Lean. Test here with `WolframKernel -noinit -noprompt -script D25LearningTest.wls`.
+
 Open [D24Evolution.nb](D24Evolution.nb) beside [D24Evolution.wl](D24Evolution.wl) and choose **Evaluation → Evaluate Notebook**. In **Comparison** select **Ratio**, then click **33** for guided evolution on seed 1. In **Lineage** follow parent #16. In **Step test** try each bit, then choose **Last** to see how #33 excludes the state that broke #16. Compare the hand solution in **Reference**. Change the budget to see how the paired outcomes and archive change. **Word trace** follows up to 32 actual bits from the start.
 
 Use `D24EvolutionData[]` for the [saved run](../examples/d2/evolution.json) or `D24EvolutionView[path]` for a local report. The offline viewer checks the schedule, links, archives, failed steps, refuting words and counts. Use the [driver](../milestones/D24-evolution.md) for search reconstruction and Lean replay. Test here with `WolframKernel -noinit -noprompt -script D24EvolutionTest.wls`.

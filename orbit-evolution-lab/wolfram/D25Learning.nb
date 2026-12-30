@@ -1,0 +1,15 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.5     Can a failed attempt help on another task?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. The comparison uses saved runs. Moving the controls changes which results are visible and launches no search.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D25Learning.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D25Learning`D25LearningView","[","]"}]],"Input"],
+ Cell["One gain from crediting failed attempts", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["At full budget choose Ratio, then click 79 under seed 7 in the Retained row. Choose This decision. The original score favors parent #39. The learned weights favor #73. Follow #73, then its child #79, to see how the proof took shape. In Pairs compare Retained with Winners and Guided. Guided also solved this case.", "Text"],
+ Cell["To find the first fork in the search, open Decisions for Ratio, seed 7. Choose proposal 33 in Retained, then select Winners and choose 33 again. Parents #15 and #8 differ in just one feature. The weight for Three clauses changes from −78 in Winners to +11 in Retained. That flips the choice from #8 to #15. Later decisions can also change the outcome.", "Text"],
+ Cell["Open Weights. All earlier Ratio attempts were excluded from this model. In Earlier failures choose the Ratio example #16 → #33, then change the target to Mirror. The same earlier failure can now count toward training. Removing its parity condition from that earlier proof breaks induction at L = R = 1.", "Text"],
+ Cell["When a simpler choice wins", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Choose Two phases in Comparison and click 46 under seed 6 for Low cost. The difference R − L stays positive. In state 1 it must also be even, so it is at least two. Follow #32. The last mutation changed the parity test from L to L − R. Only Low cost proved this task in the saved runs.", "Text"],
+ Cell["Each policy had the same limit of 80 proposals per target and seed. The six targets were already public. These runs test whether a ranking changes search outcomes on those examples. Generalization to new mathematics remains open.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.5   •   Learning from proof histories",WindowSize -> {1000,975},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]
