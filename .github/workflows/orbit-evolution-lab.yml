@@ -67,6 +67,9 @@ jobs:
           for source in "$RUNNER_TEMP"/d211/*.lean; do
             cmp "$source" "examples/d2/$(basename "$source")"
           done
+      - name: Replay the D2.12 reader comparison and check every clique and coloring
+        working-directory: orbit-evolution-lab
+        run: python3 -B -S d2.py directions --check examples/d2/d212-directions.json
 
   measurement-transfer:
     runs-on: ubuntu-24.04

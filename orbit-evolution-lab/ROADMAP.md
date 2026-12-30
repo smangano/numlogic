@@ -1,6 +1,8 @@
 # Orbit Evolution Lab roadmap
 
-**Current work · [D2.11 gap certificates on 14031](milestones/D211-gaps.md)** · [Wolfram notebook](wolfram/D211Gaps.nb). Lean checks the lifting theorem and gaps 1–400 for each task. Any low-first route reader or nontrivial Positive clock needs at least 401 states. Whether a finite reader exists remains open.
+**Current work · [D2.12 matched reading directions](milestones/D212-directions.md)** · [Wolfram notebook](wolfram/D212Directions.nb). The same 16-bit sample forces at least 114 states for a high-first clock and 68 for a high-first route separator. For the clock the two maximum clique sizes provably differ. The route intervals overlap. Stop at the D2.9 width limit.
+
+**Previous work · [D2.11 gap certificates on 14031](milestones/D211-gaps.md)** · [Wolfram notebook](wolfram/D211Gaps.nb). Lean checks the lifting theorem and gaps 1–400 for each task. Any low-first route reader or nontrivial Positive clock needs at least 401 states. Whether a finite reader exists remains open.
 
 **Previous work · [D2.10 recursive continuations on 14031](milestones/D210-continuations.md)** · [Wolfram notebook](wolfram/D210Continuations.nb). The inverse scanner moves a witnessed distance between zero prefixes to any position. The archived inputs cover distances 1–13 for routes and 1–12 for clock phases. Proving unbounded memory by this test requires a witnessed multiple of every possible period.
 
@@ -41,6 +43,7 @@
 | D2.9 | [Separating routes into zero on 14031](milestones/D29-routes.md) | Implemented. Common high bits force different states after 23 equal-length prefixes or 84 and 99 prefixes of mixed lengths. |
 | D2.10 | [Reusing distinguishing endings](milestones/D210-continuations.md) | Implemented. The diagnostic separates first choices from forced endings. A recursive construction preserves a fixed gap at arbitrary depth. |
 | D2.11 | [First hits and lifted gaps](milestones/D211-gaps.md) | Verified. Lean certifies 560 paths and two 401-state lower bounds. The notebook constructs a common ending and replays both first hits. |
+| D2.12 | [High-first and low-first readers](milestones/D212-directions.md) | Computed. Both directions, two suffix conventions, the same D2.9 inputs. The notebook compares bounds and replays individual witnesses. |
 
 **Earlier design · [D2 concept invention](D2-CONCEPT-INVENTION.md)** · [Benchmarks](D2-BENCHMARKS.md) · [Prior art](D2-PRIOR-ART.md). [D1](experiments/open-ended-diagnostic/README.md) finished. Four arguments supplied afterwards explained all 355 bindings left by the extended deductions.
 

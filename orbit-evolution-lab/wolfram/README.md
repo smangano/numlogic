@@ -4,6 +4,14 @@
 
 ## Available now
 
+Open [D212Directions.nb](D212Directions.nb) and choose **Evaluation → Evaluate Notebook**. The [matched comparison](../milestones/D212-protocol.md) reverses the order seen by the reader while keeping the scanner, 65,535 starting inputs and first-hit labels from D2.9 fixed.
+
+1. In **Bounds** choose width **16**, **Allow empty** and **Clock**. The largest clique has size 100 low first. High first reaches 114 with a ceiling of 225. This proves a strict difference in maximum clique size on this sample. It leaves the minimum reader sizes open. Click **38** for the high-first comparison at cut 9 or **23** for low first at cut 8.
+2. Choose **Route**. Low first reaches 85. High first found 66 directly, and the 68-prefix set from **Nonempty only** still works when empty endings are allowed. The high-first ceiling of 135 leaves the intervals overlapping.
+3. With **Route** and **Allow empty**, click **Inspect pair** on the high-first row. The prefixes 1 and 10 already force different entrances, so ε works. Enter `01` as the suffix and press Return. Open **Append one suffix bit at a time** to see how padding changes the starts to 5 and 9. Click either input for its full **Orbit**.
+
+Keep [D212Directions.wl](D212Directions.wl), D29Routes.wl, D28Clocks.wl and D24Evolution.wl together. The viewer checks the [published report](../examples/d2/d212-directions.json) offline. Run `WolframKernel -noinit -noprompt -script D212DirectionsTest.wls --full` here to reconstruct all 65,535 starts and check 148,918 prefix pairs, counting repeats across cuts, directions and suffix rules. The 401-state low-first bounds below use longer inputs outside this comparison.
+
 Open [D211Gaps.nb](D211Gaps.nb) and choose **Evaluation → Evaluate Notebook**. On 14031 a low-first reader needs **at least 401 states** to distinguish the two entrances to the first zero. A Positive three-phase clock needs **at least 401 states** too. The gap between any two distinct lengths from 0 through 400 appears in the [witness table](../examples/d2/d211-gaps.csv). Appending the same ending to both runs of zeros can force different answers, so the reader must remember which prefix it saw. The bound leaves open whether a finite reader works at every width.
 
 1. In **Compare** choose **0 and 1**. For **Route** the ending 1 gives 1 and 2. Both hit zero in one tick. Switch to **Clock**. The ending 5 gives 5 and 10, with first hits after 3 and 7 ticks and forced phases 0 and 2.
