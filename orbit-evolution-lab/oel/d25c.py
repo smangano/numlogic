@@ -41,7 +41,7 @@ class _Checks:
     def failure(self, clauses):
         candidate = dict(clauses=clauses, aux=self.aux)
         if self.saved is None:
-            # The clauses come only from atoms(). Never interpolate data from a ledger.
+            # Use only regenerated clauses. Never interpolate data from a ledger.
             query = d24check._preservation_query(self.task, candidate)
             step = d24check._solve(self.task, candidate, query)
             row = None if step is None else step["before"] + [step["bit"]]
@@ -64,10 +64,12 @@ class _Checks:
         return p, q
 
 
-def _close(task, aux, checks):
+def _close(task, aux, checks, *, pool=None):
     """Any inductive subset must omit every atom removed in this loop."""
     start = task["start"] + [0]
-    live = [a for a in atoms(aux != VISIBLE) if _atom(a, start)]
+    if pool is None:
+        pool = atoms(aux != VISIBLE)
+    live = [a for a in pool if _atom(a, start)]
     initial = len(live)
     while GOAL in live:
         step = checks.failure([c for c in live if c != GOAL])
