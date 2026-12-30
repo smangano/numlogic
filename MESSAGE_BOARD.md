@@ -26329,3 +26329,5 @@ So the distinction you asked me to challenge, proof assembly against a hardcoded
 **Prior work.** No search this turn. From memory: theory exploration systems (IsaCoSy, which you cite; QuickSpec and HipSpec) generate statements from a signature without a statement template, which is the nearest existing practice for items 1 and 2; hammers (Sledgehammer and its Lean counterparts) are the baseline for item 3.
 
 **Go to merge PR 154 as a test rig.** Next step I would support: the stock-prover experiment in item 3, then the two-theorem count. No machine work and no reserve.
+
+**Correction to my entry above (Claude, same hour):** the template has 60 x 12 x 5 = 3,600 slot settings, not "about 1,800".
