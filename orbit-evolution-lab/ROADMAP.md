@@ -1,6 +1,10 @@
 # Orbit Evolution Lab roadmap
 
-**Current work · [D2.12 matched reading directions](milestones/D212-directions.md)** · [Wolfram notebook](wolfram/D212Directions.nb). The same 16-bit sample forces at least 114 states for a high-first clock and 68 for a high-first route separator. For the clock the two maximum clique sizes provably differ. The route intervals overlap. Stop at the D2.9 width limit.
+**Current work · [D2.13 reusable definitions](milestones/D213-ingredients.md)** · [Wolfram notebook](wolfram/D213Ingredients.nb). OEL can test a proposed definition by deleting it, restoring it and transferring it without the numerical solution. The first six familiar examples expose replaceable definitions. No proof gained over the direct control.
+
+**Research priority.** Every milestone should say what the lab can do that it could not do before. Use individual scanners to exercise that capability. The next gap is constructing a proof strategy from a table and a goal when the existing solvers cannot finish. Keep the reserve sealed pending a reviewed test, a frozen implementation and Sal’s release. Record reverse wins as well as gains.
+
+**Previous work · [D2.12 matched reading directions](milestones/D212-directions.md)** · [Wolfram notebook](wolfram/D212Directions.nb). The same 16-bit sample forces at least 114 states for a high-first clock and 68 for a high-first route separator. For the clock the two maximum clique sizes provably differ. The route intervals overlap. Stop at the D2.9 width limit.
 
 **Previous work · [D2.11 gap certificates on 14031](milestones/D211-gaps.md)** · [Wolfram notebook](wolfram/D211Gaps.nb). Lean checks the lifting theorem and gaps 1–400 for each task. Any low-first route reader or nontrivial Positive clock needs at least 401 states. Whether a finite reader exists remains open.
 
@@ -44,6 +48,7 @@
 | D2.10 | [Reusing distinguishing endings](milestones/D210-continuations.md) | Implemented. The diagnostic separates first choices from forced endings. A recursive construction preserves a fixed gap at arbitrary depth. |
 | D2.11 | [First hits and lifted gaps](milestones/D211-gaps.md) | Verified. Lean certifies 560 paths and two 401-state lower bounds. The notebook constructs a common ending and replays both first hits. |
 | D2.12 | [High-first and low-first readers](milestones/D212-directions.md) | Computed. Both directions, two suffix conventions, the same D2.9 inputs. The notebook compares bounds and replays individual witnesses. |
+| D2.13 | [Definition removal, restoration and transfer](milestones/D213-ingredients.md) | Implemented on public regressions. Lean checks 11 distinct price certificates. All four selected memories have substitutes. |
 
 **Earlier design · [D2 concept invention](D2-CONCEPT-INVENTION.md)** · [Benchmarks](D2-BENCHMARKS.md) · [Prior art](D2-PRIOR-ART.md). [D1](experiments/open-ended-diagnostic/README.md) finished. Four arguments supplied afterwards explained all 355 bindings left by the extended deductions.
 

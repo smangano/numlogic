@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**[D2.13 · Testing what a new definition contributes](milestones/D213-ingredients.md) · [Open the Wolfram notebook](wolfram/D213Ingredients.nb).** OEL can now save a recipe for what to remember, remove it, look for a substitute and hand the recipe alone to a fresh solver. On six familiar scanners, four proofs needed extra memory. All four survived removal of the particular winning memory. A direct method matched all five successes. The lab can now catch this kind of false credit before we test discovery on unfamiliar machines.
+
 **[D2.12 · Reading 14031 in opposite directions](milestones/D212-directions.md) · [Open the Wolfram notebook](wolfram/D212Directions.nb).** On the same 65,535 starts, the clock test separates 114 high-first prefixes. The largest low-first set has size 100. This compares what the prefix test can establish. The minimum reader sizes remain open. In **Route**, append `01` to `1` and `10` to see why preserving the length of a suffix matters.
 
 **[D2.11 · Two 401-state lower bounds on 14031](milestones/D211-gaps.md) · [Open the Wolfram notebook](wolfram/D211Gaps.nb).** [Lean proves](examples/d2/D211Meaning.lean) that every 401 consecutive positions on the zero transition must be distinct for either a low-first route reader or a nontrivial Positive clock. Compare **0 and 400** and switch tasks. The clock witness enters through 2 on both paths. The first hitting times separate them.
