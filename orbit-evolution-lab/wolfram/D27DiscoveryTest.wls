@@ -27,6 +27,9 @@ check[NestList[tick,4,4]==={4,6,9,14,9} && (price[ref,#]& /@ NestList[tick,4,4])
 check[NestList[tick,68,2]==={68,102,153} &&
   Table[price[ps[m]["args"],#]& /@ {68,102,153},{m,Keys[ps]}]==={{14,8,10},{14,8,10},{12,10,8},{12,10,8}},
   "prices at 68"];
+check[AllTrue[Join[Range[0,127],{2^255,2^256-1}],Function[x,
+  phase[tick[x]]===-phase[x] && price[ps["guided"]["args"],x]-price[ref,x]===2 phase[x]]],
+  "phase flip and price offset on sample inputs"];
 check[seedValue["1+1"]===$Failed && seedValue["-1"]===$Failed && seedValue[""]===$Failed &&
   seedValue[IntegerString[2^256]]===$Failed && seedValue[IntegerString[2^256-1]]===2^256-1,"literal decimal input"];
 samePrice[p_,x_] := Total[Times@@@featureRows[p["program"],x]]===price[p["args"],x];
@@ -56,6 +59,11 @@ controls=FirstCase[viewer,HoldPattern[Dynamic[z_Which,___]]:>HoldComplete[z],$Fa
 show[t_,m_,part_:body,x_:"68"] := Block[{tab=t,method=m,case=1,helper=1,k=0,seed=x,omit=False},ReleaseHold[part]];
 Do[check[Check[MemberQ[{Column,DynamicModule},Head[show[t,m]]] &&
   MemberQ[{String,Row,Column},Head[show[t,m,controls]]],False],{t,m}],{t,tabs},{m,Keys[ps]}];
+phaseDisplay[seed_] := With[{v=show["Prices",reference,body,seed]},
+  {FirstCase[v,Grid[g_,___]/;Dimensions[g]==={10,7}:>g[[4;;6,4;;6]],$Failed,Infinity],
+   FirstCase[v,Row[{_,_,a_Integer,_,_,b_Integer}]:>{a,b},$Failed,Infinity]}];
+check[phaseDisplay["68"]==={{{2,1,0},{1,-1,1},{2,-2,2}},{22,18}} &&
+  phaseDisplay["0"]==={{{"—","—","—"},{0,0,0},{0,0,0}},{0,0}},"phase and Q in Prices"];
 check[Head[show["Orbit",reference,body,"2/0"]]===Style,"invalid seed in panel"];
 click[obj_] := With[{f=FirstCase[obj,HoldPattern[Button[_,action_,___]]:>HoldComplete[action],$Failed,Infinity]},
   Block[{tab="",method="",k=3,seed="68",omit=True},ReleaseHold[f];{tab,method,k,seed,omit}]];
@@ -65,5 +73,5 @@ check[click[show["Comparison",reference]]==={"Measurement","guided",0,"4",False}
 certBody=FirstCase[show["Certificate","guided"],HoldPattern[Dynamic[z_certificateRow,___]]:>HoldComplete[z],$Failed,Infinity];
 check[Block[{i=1},Head[ReleaseHold[certBody]]===Column],"certificate navigation"];
 Print["D2.7 notebook passed both input cells, all search summaries, ",Length[ps]," readers, ",
-  Length[priceClasses[ps]]," distinct prices, all graph bounds, history fixtures, navigation and tamper checks."];
+  Length[priceClasses[ps]]," prices related by phase, all graph bounds, history fixtures, navigation and tamper checks."];
 End[];Exit[0];

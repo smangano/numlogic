@@ -1,6 +1,6 @@
 # D2.7 · What did the search discover on 315?
 
-**OEL recovered both previously recorded ways of measuring 315.** All three searches produced Lean-checked proofs that every nonnegative input eventually repeats. Guided search reached a proof first in this run. Random search recovered the very same measurement. The experiment therefore passes a real-machine rediscovery test and leaves the case for evolution as a discovery method open.
+**OEL recovered one proof in two forms.** [Claude's review](https://github.com/smangano/numlogic/commit/fbca504) identified the precise relation between the archived prices. Lean now checks that their changes over any two ticks are identical. All three searches produced Lean-checked proofs that every nonnegative input eventually repeats. Guided search reached a proof first in this run. Random search recovered the very same measurement. The experiment therefore passes a real-machine rediscovery test and leaves the case for evolution as a discovery method open.
 
 [Wolfram notebook](../wolfram/D27Discovery.nb) · [Protocol frozen before the searches](https://github.com/smangano/numlogic/blob/52174f5/orbit-evolution-lab/milestones/D27-protocol.md) · [Records](../examples/d2/d27-discovery.json) · [Synthetic regressions](D27-history.md)
 
@@ -12,7 +12,7 @@ A tick of machine 315 reads the binary digits of an integer from low to high, em
 
 **What the program supplied.** It chose the memory transitions, observations, coefficients and comparison interval. The [stride heuristic](../oel/d27program.py) looks for the most frequent observed return period. Of the seeds 0 through 63, one ended at a fixed point and 63 showed period two within 32 ticks. That chose two. The proof checker supports strides one and two. We knew the heuristic's choice before freezing the comparison. The program received no answer tables or initial population taken from earlier proofs. All three winners used only event counts and a final-state test.
 
-## Three searches, two measurements
+## Three searches, two prices, one proof
 
 | Search | Distinct memories tried | LP calls | All-input submissions | Returned states | Lean result |
 |---|---:|---:|---:|---:|---|
@@ -38,6 +38,20 @@ The [archive test](../tests/test_d27.py) compares the recorded decimals exactly.
 
 The [agreement check](../lean/OELPriceAgreement.lean) uses seven reachable state pairs for Guided and Random. At any pair, appending a final one fixes the difference that can remain between their charges. Both possible next bits must preserve that difference after accounting for the charge on the bit. The empty word is checked separately. This is a canonical-word application of the reweighting identity in [Mohri, Pereira and Riley, PDF p. 8, equations (1)–(3)](https://cs.nyu.edu/~mohri/postscript/hbka.pdf#page=8).
 
+### Why both prices give the same proof
+
+Write $P_1$ for Size order and $P_2$ for Guided. For a positive integer $x$, let $c(x)$ be $+1$ when the number of trailing zeros in its binary expansion is even and $-1$ when it is odd. Set $c(0)=0$. The [formal comparison](../examples/d2/D27Agreement.lean) checks Claude's explanation for every input.
+
+$$
+P_2(x)-P_1(x)=2c(x),\qquad c(F(x))=-c(x).
+$$
+
+The first identity follows by reading the two prices together. Eight possible pairs of reader states suffice. For each pair, the difference on a positive remaining input has the form $a+b c(x)$. A low zero negates the slope and a low one fixes the sign. The checker verifies each transition and the final one.
+
+The second identity follows from [315's scanner alone](../lean/OELPriceAgreement.lean). Before discarding the first output bit, starting states 0, 1 and 2 give output signs $+1$, $c(x)$ and $-1$ respectively. The six scanner rows preserve these formulas when the next input bit is read. In particular, every return of a positive input takes an even number of ticks. This is a weaker conclusion than the existing [cycle classification](../../lean/SmallMachine315Classification.lean) and uses no price.
+
+The offset cancels when we add consecutive prices. Both readers therefore give the same quantity $Q(x)=P(x)+P(F(x))$. Its one-tick change is $P(F^2(x))-P(x)$, identical for both readers. They can order two seeds differently yet give precisely the same proof of nonincrease. This explanation came after the frozen experiment. The search chose two ticks by sampling and did not discover the phase law.
+
 ### Try 68 in the notebook
 
 | Value along the orbit | 68 | 102 | 153 |
@@ -45,6 +59,10 @@ The [agreement check](../lean/OELPriceAgreement.lean) uses seven reachable state
 | Binary width | 7 | 7 | 8 |
 | First price, Size order and M14 | 12 | 10 | 8 |
 | Second price, Guided and Random | 14 | 8 | 10 |
+| Trailing zeros | 2 | 1 | 0 |
+| Second price minus first | +2 | −2 | +2 |
+
+In **Prices**, both readers lose four units over two ticks. Their adjacent sums agree at both positions, falling from 22 to 18.
 
 Reading 68 low bit first gives 0, 0, 1, 0, 0, 0, 1. The Guided reader charges 1, 2, 3, 1, 2, 2, 3 and finishes with no extra fee. The sum is 14. Check this in **Bit scan**. The next two values have prices 8 and 10. The increase from 8 to 10 is allowed. What matters is that 10 is at most 14.
 
@@ -82,4 +100,4 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -B d2.py disc
 
 Without `--check` the command emits a new report and checks all winners in Lean. To export one checked Lean file use `--check examples/d2/d27-discovery.json --lean guided`. Choose **Evaluation → Evaluate Notebook** in [D27Discovery.nb](../wolfram/D27Discovery.nb) for the offline comparison.
 
-**Decision.** The real-machine proof and verification infrastructure worked. The old archive accounts for both measurements. No new proof principle or repeatable advantage for guided evolution has been established. Stop at this comparison.
+**Decision.** The real-machine proof and verification infrastructure worked. Both archived prices reduce to one proof under the phase comparison. No new proof principle or repeatable advantage for guided evolution has been established. Stop at this comparison.

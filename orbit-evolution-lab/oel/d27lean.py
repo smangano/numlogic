@@ -172,10 +172,37 @@ theorem reversed :
 theorem shift_test :
     tick 315 68 = 102 ∧ price guided 0 68 = 14 ∧
     price M14 0 (tick 315 68) = 10 := by decide +kernel
+
+-- Claude's post-run observation. These eight suffix equations check it
+-- against the frozen readers, independently of the scanner calculation.
+def phasePairs : List PhaseRow := [
+  ⟨0,0,2,0⟩, ⟨1,1,-2,1⟩, ⟨2,2,0,0⟩, ⟨3,3,2,0⟩,
+  ⟨4,0,0,0⟩, ⟨5,4,0,0⟩, ⟨3,1,0,1⟩, ⟨1,3,0,0⟩]
+
+theorem price_phase (x : Nat) :
+    (price guided 0 x : Int) - price ordered 0 x = 2 * phase x :=
+  PhaseMatch.difference (show PhaseMatch guided ordered phasePairs by decide +kernel) x
+
+theorem common_sum (x : Nat) :
+    price guided 0 x + price guided 0 (tick 315 x) =
+    price ordered 0 x + price ordered 0 (tick 315 x) := by
+  have := price_phase x
+  have step := price_phase (tick 315 x)
+  rw [phase_flip] at step
+  omega
+
+theorem same_change (x : Nat) :
+    (price guided 0 (tick 315 (tick 315 x)) : Int) - price guided 0 x =
+    (price ordered 0 (tick 315 (tick 315 x)) : Int) - price ordered 0 x := by
+  have first := common_sum x
+  have := common_sum (tick 315 x)
+  omega
 """)
     source = "\n".join(parts)
     if replay:
-        _replay(source, ("guided_random", "guided_compact", "ordered_old", "reversed", "shift_test"),
+        _replay(source, ("guided_random", "guided_compact", "ordered_old", "reversed", "shift_test",
+                         "OELPrice.phase_flip", "OELPrice.even_return", "price_phase",
+                         "common_sum", "same_change"),
                 agreement=True)
     return source
 

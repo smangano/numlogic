@@ -369,23 +369,32 @@ D27DiscoveryData[path_String:reportFile] := Quiet[Check[Module[{d=raw[path],h=ra
   Join[d,<|"readers"->Append[ps,reference->ref],"history"->h["cases"]|>]],$Failed]];
 
 priceClasses[ps_] := Gather[Keys[ps],priceDifference[ps[#1]["args"],ps[#2]["args"]]===None&];
-pricesView[ps_,x_,go_] := Module[{classes=priceClasses[ps],xs=NestList[tick,x,2],scores},
+trailing[0]="—";
+trailing[x_Integer?Positive] := IntegerExponent[x,2];
+phase[0]=0;
+phase[x_Integer?Positive] := (-1)^trailing[x];
+pricesView[ps_,x_,go_] := Module[{classes=priceClasses[ps],xs=NestList[tick,x,2],scores,offset,q},
   scores[m_] := price[ps[m]["args"],#]& /@ xs;
+  offset=scores["guided"]-scores[reference];
+  q=Total /@ Partition[scores[reference],2,1];
   Column[{
-    title["When do different readers give the same price?"],
-    line["Compare the two changing states together. At any pair of states, appending a final 1 fixes how far apart the charges so far can be if the completed prices are to agree. Check this on every arrival and check the empty word separately."],
-    table[{"Distinct prices","Same on every input"},MapIndexed[
+    title["Two archived prices give one proof"],
+    line["For a positive input, count its trailing zero bits. The phase c is +1 for an even count and −1 for an odd count. Each tick flips the sign. At zero, both prices and the phase stay zero."],
+    table[{"Price","Readers agreeing on every input"},MapIndexed[
       {Style[FromCharacterCode[64+First[#2]],Bold,violet],Row[Lookup[labels,#1],"   ·   "]}&,classes]],
-    line[hint["Readers in one row agree on every canonical word. Different rows have a concrete disagreement. Select 1 or 68 to compare the published readers."]],
-    title["Charges on three consecutive values"],
+    line["Claude observed that the Guided price equals the M14 price plus 2c. After two ticks the offset returns to its starting value. Compare the last column to see the same change for every reader."],
     table[{"Reader","States","Nodes","Start","One tick","Two ticks","Change in two"},
       Join[{{hint["Value"],"","",Sequence@@(short /@ xs),""},
-        {hint["Width"],"","",Sequence@@(Length[bits[#]]& /@ xs),""}},
+        {hint["Width"],"","",Sequence@@(Length[bits[#]]& /@ xs),""},
+        {hint["Trailing zeros"],"","",Sequence@@(trailing /@ xs),""},
+        {hint["Phase c"],"","",Sequence@@(phase /@ xs),""},
+        {hint["Guided − M14"],"","",Sequence@@offset,Last[offset]-First[offset]}},
         Table[With[{u=m,v=scores[m],p=ps[m]},Join[
           {Button[Style[labels[u],teal,Bold],go[u],Appearance->"Frameless"],Length[p["args"]["end"]],
             Length[p["body"]["nodes"]]},v,{Style[Last[v]-First[v],teal,Bold]}]],{m,Keys[ps]}]]],
     line[hint["The Guided and Random readers both have identical rows and fees at states 0 and 5. Merging those states in Guided recovers the second price in Claude’s earlier five-state search."]],
-    note["A price can rise in one tick. Each row must stay level or fall over two ticks. A different price for the same orbit can prove the same eventual repetition."]
+    note[Row[{"Add adjacent prices to get Q. The offsets cancel for every reader.     ",
+      Style["Q(x) = ",Bold,teal],First[q],"     →     ",Style["Q(F(x)) = ",Bold,teal],Last[q]}],mint]
   },Spacings->.85]];
 
 tabs={"Comparison","Prices","Measurement","Orbit","Bit scan","Certificate","Regressions"};
@@ -400,7 +409,7 @@ comparison[d_,go_] := Module[{runs=d["runs"],readers=d["readers"],n=Length[d["re
       Map[Function[r,With[{m=r["method"],s=r["stats"],win=r["status"]==="proved"},
         {If[win,link[m],labels[m]],Column[{r["attempts"],bar[r["attempts"],budget,If[win,teal,rust]]},Alignment->Center],s["screened"],s["fit_calls"],s["no_fit"],r["submitted"],
           If[win,Style["Proved",Bold,teal],Style["At cap",rust]],If[win,compare[m],"—"]}]],runs],Center],
-    line[hint["Bars show the share of 144,261 proposals used. A memory can need two fits, first through input 63 and then 511. Screened counts proposals rejected by a conflict. Same means identical prices on all inputs."]],
+    line[hint["Bars show the share of 144,261 proposals used. A memory can need two fits, first through input 63 and then 511. Screened counts proposals rejected by a conflict. Same means identical prices on all inputs. Open Prices to see why both versions give one proof."]],
     title["How the proposals differ"],
     table[{"Method","Choice of memory"},
       {{"Guided",Pane["Mutate and combine candidates, favoring fewer conflicts on small examples.",515]},
