@@ -1,0 +1,16 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.15     Which parts of the proof transferred?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. Start in Transfer with Clock selected. Click Compare tactics on Clock to see what happens when Lean receives the statement directly. Choose Clock in the top row for an example.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D215Transfer.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D215Transfer`D215TransferView","[","]"}]],"Input"],
+ Cell["What does the generator know how to say?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["The price theorem concludes that a value repeats. The clock theorem assumes that a value repeats and asks what divides the return time. The unchanged D2.14 generator lacks the form of that second statement. Unsupported records this limitation. The clock extension supplies the statement and the new proof steps.", "Text"],
+ Cell["In Transfer, switch between Physical lines and UTF-8 bytes. Both bars start at zero. Compare the extension with a direct Lean proof. These are measurements of one implementation. They cannot tell us how short another implementation might be.", "Text"],
+ Cell["How far did each tactic get?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Tactics, select a result in the Clock row with Std, then the same column with D214Base. Open means a tactic received the goal but left it unsolved. Limit marks a resource cutoff. Check the two controls in the same column. Below the matrix a person has already chosen an induction variable.", "Text"],
+ Cell["Why must the modulus divide a return time?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Clock, keep modulus 3 and starting label 2. At tick 3 the label returns to 2 but the value is 3. At tick 6 the value returns to 0 and its label agrees. Change the return tick to 5. The final step now requires label 1 on value 0, which already has label 2. Try tick 0 to check the case with no steps.", "Text"],
+ Cell["The notebook reads the local comparison and computes the clock example. The driver runs the tactics and verifies the Lean proofs separately.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.15   •   Proof transfer",WindowSize -> {1000,975},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]

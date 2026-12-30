@@ -4,6 +4,14 @@
 
 ## Available now
 
+Open [D215Transfer.nb](D215Transfer.nb) and choose **Evaluation → Evaluate Notebook**. [D2.15](../milestones/D215-protocol.md) checks whether the unchanged D2.14 generator can handle a second statement. The price theorem concludes that a value repeats. The clock theorem assumes a return and asks what divides its time.
+
+1. In **Transfer**, **Unsupported** means that the frozen generator cannot state the clock goal. Compare the [clock extension](../oel/d215clock.py) with the [direct Lean proof](../lean/D215Direct.lean) in **Physical lines** and **UTF-8 bytes**. The extension adds three proof steps. It reuses the code that connects rules and none of the mathematical steps in the price argument.
+2. Choose **Compare tactics on Clock**. Click any **Open** result. Lean received the statement but that invocation left a goal unsolved. Compare **Std** with **D214Base** in the same column, then inspect both controls. In the three separate induction trials a person specifies the induction variable.
+3. In **Clock**, keep modulus **3** and starting label **2**. At tick 3 the label returns but the value differs. At tick 6 both return. Choose return tick **5** to see why the final step cannot assign label 1 to a value that already has label 2. Try **0** to check the case with no steps. Open **Proof steps supplied by the clock extension** to follow the general argument.
+
+Keep [D215Transfer.wl](D215Transfer.wl) and D24Evolution.wl beside the notebook. The viewer reads the [saved report](../examples/d2/d215/report.json) offline. Run `WolframKernel -noinit -noprompt -script D215TransferTest.wls` here to check the notebook, all 33 trials, both source sizes and 273 clock settings. The driver runs Lean separately.
+
 Open [D214Rediscovery.nb](D214Rediscovery.nb) and choose **Evaluation → Evaluate Notebook**. [D2.14](../milestones/D214-protocol.md) asks whether a guided search can reconstruct the known argument that a finite-state price forces a repetition. The designers supplied the reader model, the tests, the induction method and the proof rules. **Overview** shows what the search selected. The two M14 readers enter after the general proof.
 
 1. Click **A one-tick price rise**. On **315**, starting from **4**, the values are 4, 6, 9 and the prices are 4, 6, 4. Choose tick **1**. Its price exceeds the starting price. The proof samples every second tick. The value 9 repeats at ticks 2 and 4. Switch to **23649** and watch the value rise from 68 to 102 as the price falls from 15 to 12. Open the bit table to inspect the charges.
