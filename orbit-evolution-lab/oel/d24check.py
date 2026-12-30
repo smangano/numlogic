@@ -50,6 +50,11 @@ def _invariant(clauses, state, l, r, h):
 def _query(task, candidate):
     lang.validate_task(task)
     lang.validate_candidate(candidate)
+    return _preservation_query(task, candidate)
+
+
+def _preservation_query(task, candidate):
+    """Only for validated arithmetic or internally generated Houdini atoms."""
     head = "(set-logic QF_LIA)\n" + "".join(f"(declare-const {v} Int)\n" for v in "slrhb")
     cs = candidate["clauses"]
     m, z, o = candidate["aux"]
@@ -76,7 +81,10 @@ def _z3(text):
 
 def solver_step(task, candidate):
     """Find a preservation failure over all integers. Replay each model locally."""
-    query = _query(task, candidate)
+    return _solve(task, candidate, _query(task, candidate))
+
+
+def _solve(task, candidate, query):
     if _z3(query) == "unsat":
         return None
     output = _z3(query + "(get-value (s l r h b))\n")

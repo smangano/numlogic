@@ -1,5 +1,7 @@
 # D2.5b · Generated machines and minimum proof size
 
+**Follow-up.** [D2.5c](D25c-houdini.md) reuses these held-out tables. A deterministic control with a different search budget found proofs within the original clause limit on all 360 machines.
+
 **Giving credit to useful failures changed which machines OEL proved, with little change in the number of wins.** Across 720 matched trials, Retained won 24 that Guided missed and lost 23 that Guided won. The extra win came from a gain of five on the simplest problems and a loss of four where a proof needs two extra clauses.
 
 [Open the Wolfram notebook](../wolfram/D25Generated.nb) · [See a parity proof](#a-bound-becomes-a-parity-condition) · [Inspect the training example](#a-different-three-clause-proof) · [Check the minimum on M1441](#an-example-to-inspect) · [Replay the results](#reproduction)

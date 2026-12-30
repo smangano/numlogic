@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from oel import d2lang, d2lean, d2memory_cli, d2proof, d2proofmemory, d2screen, d2strengthen
-from oel import d24, d24lang, d24lean, d25, d25b, d25bgen
+from oel import d24, d24lang, d24lean, d25, d25b, d25bgen, d25c
 from oel.__main__ import read
 
 HERE = Path(__file__).resolve().parent
@@ -65,6 +65,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
+    houdini = commands.add_parser("houdini", help="D2.5c fixed vocabulary and short proofs")
+    houdini.add_argument("corpus")
+    houdini.add_argument("--check", help="reconstruct recorded elimination and reduction steps")
+    houdini.add_argument("--replay", action="store_true", help="with --check, replay short proofs in Lean")
+    houdini.add_argument("--z3", action="store_true", help="with --check, retest all recorded UNSAT answers")
+    houdini.add_argument("--lean", metavar="MACHINE", help="with --check, emit one checked Lean proof")
+    houdini.add_argument("--alternative", action="store_true",
+                         help="with --lean, select the supplementary no-helper certificate")
+    houdini.add_argument("--workers", type=int, choices=range(1, 5), default=1)
     generate = commands.add_parser("generate", help="D2.5b machines with minimum clause counts")
     experiment = commands.add_parser("generated-learning", help="train and compare on D2.5b machines")
     for cmd in (generate, experiment):
@@ -126,6 +135,30 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "houdini":
+            if args.alternative and not args.lean:
+                raise ValueError("--alternative requires --lean")
+            if (args.replay or args.z3 or args.lean) and not args.check:
+                raise ValueError("--replay, --z3 and --lean require --check")
+            corpus = read(args.corpus)
+            options = dict(workers=args.workers,
+                           progress=lambda *xs: print(*xs, file=sys.stderr, flush=True))
+            if args.check:
+                report = read(args.check)
+                summary = d25c.verify(corpus, report, replay=args.replay, recheck=args.z3, **options)
+                if args.lean:
+                    jobs = [job for job in d25c.proofs(corpus, report, alternatives=args.alternative)
+                            if job[0]["name"] == args.lean]
+                    if len(jobs) != 1:
+                        raise ValueError("no matching held-out certificate")
+                    source = (d25c.replay_visible(jobs) if args.alternative
+                              else d24lean.replay(jobs, with_grind=True)[0])
+                    print(source, end="")
+                else:
+                    print(encode(summary), end="")
+            else:
+                print(d25b.encode(d25c.run(corpus, **options)), end="")
+            return
         if args.action == "generated-trace":
             result = d25b.trace(read(args.corpus), read(args.report), args.machine,
                                 args.method, args.replica)

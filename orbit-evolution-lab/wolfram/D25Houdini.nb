@@ -1,0 +1,21 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.5c     How does Houdini find a proof?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. These controls read local files. They replay the recorded eliminations without launching a solver.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D25Houdini.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D25Houdini`D25HoudiniView","[","]"}]],"Input"],
+ Cell["Which proofs did the earlier searches miss?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Each machine starts with two integer registers L and R. The goal is L ≤ R after every finite sequence of input bits. Coverage counts machines once, even if several attempts succeeded. Each method saw 120 machines at each minimum size. All of them were constructed to admit a proof in this language.", "Text"],
+ Cell["A step that rules out an entire language of proofs", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Elimination, enter M1360 and press Return. Choose Last on the first attempt. The state s = 1 with L = 1 and R = 2 passes every remaining condition. One zero makes L = 1 and R = 0. Even the goal itself must go. This rules out a proof by any conjunction of the 528 available conditions without a helper. It gives no actual input that reaches this state.", "Text"],
+ Cell["Change Attempt to 2. The 1,650 available conditions can now mention H. Here both input bits set H to −1. Together 422 conditions survive, but reduction cannot obtain a proof with just two extra conditions. Choose Proof attempt to see the last set. In Short proof inspect the two conditions that work when zero sets H to −1 and one sets it to 0.", "Text"],
+ Cell["Use Word trace to follow 0101 from the given start. The last registers are L = 22 and R = 43. H returns to zero. Switch between the supplied and recovered proof to compare the checks.", "Text"],
+ Cell["What if we allow one more condition?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["The impossibility result depends on the set of allowed conditions. Lean rules out every conjunction of the 528 conditions without H on M1305, M1360 and M1425. Their inequality thresholds run from −2 through 3. Add just L + R ≥ 5 and all three machines admit the same proof without H. Both L ≥ 1 and L + R ≥ 5 hold initially and together with L ≤ R survive either input bit. In particular, the troublesome state (L, R) = (1, 2) is now excluded.", "Text"],
+ Cell["We supplied this extra condition by hand using the D2.5b generator. Adding its two helper bounds cancels H. Lean checked the resulting proof separately from the searches displayed here.", "Text"],
+ Cell["When a helper makes a proof shorter", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Try M1300. The first attempt already has 135 surviving conditions including the goal. Open Short proof to compare two clauses using H with three without H. On M1321 a proof without H requires four extra clauses, beyond the original search limit. In Word trace select Without H and follow the same run. Try M1441 for a three-clause proof without a helper.", "Text"],
+ Cell["What the checks establish", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Wolfram reconstructs the removals. Z3 checks the full surviving sets. Lean independently checks the short proofs. A separate finite calculation establishes the minimum within this grammar. The experiment compares coverage at different computational costs.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.5c   •   Houdini",WindowSize -> {1000,975},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]
