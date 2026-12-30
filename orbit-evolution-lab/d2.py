@@ -66,6 +66,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
+    schema = commands.add_parser("schema", help="D2.14 generate and replay the pricing argument")
+    output = schema.add_mutually_exclusive_group()
+    output.add_argument("--write", type=Path, metavar="DIR", help="save checked sources in a new directory")
+    output.add_argument("--check", type=Path, metavar="DIR", help="rebuild and compare a saved result")
     ingredients = commands.add_parser("ingredients", help="D2.13 isolate reusable prefix definitions")
     inputs = ingredients.add_mutually_exclusive_group()
     inputs.add_argument("--task", help="JSON containing only rows and the goal cycles")
@@ -178,6 +182,10 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "schema":
+            from oel import d214
+            print(encode(d214.run(write=args.write, check=args.check)), end="")
+            return
         if args.action == "ingredients":
             from oel import d213
             if args.use is not None and args.task is None:

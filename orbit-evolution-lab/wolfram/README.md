@@ -4,6 +4,14 @@
 
 ## Available now
 
+Open [D214Rediscovery.nb](D214Rediscovery.nb) and choose **Evaluation → Evaluate Notebook**. [D2.14](../milestones/D214-protocol.md) asks whether a guided search can reconstruct the known argument that a finite-state price forces a repetition. The designers supplied the reader model, the tests, the induction method and the proof rules. **Overview** shows what the search selected. The two M14 readers enter after the general proof.
+
+1. Click **A one-tick price rise**. On **315**, starting from **4**, the values are 4, 6, 9 and the prices are 4, 6, 4. Choose tick **1**. Its price exceeds the starting price. The proof samples every second tick. The value 9 repeats at ticks 2 and 4. Switch to **23649** and watch the value rise from 68 to 102 as the price falls from 15 to 12. Open the bit table to inspect the charges.
+2. In **Bit price** compare the last two rows under $2^n$. An input of 1 breaks the bound if a bit can cost zero. In **Sampling**, see why $i g$ needs $g>0$. In **Comparison**, allowing a tie or a decrease admits 10 of the 16 tested pairs. The table below shows what happened when the search lost one option or rule at a time.
+3. In **Proof** follow step **11** back to **10** and **2**. The pigeonhole principle gives equal sampled values. Strictly increasing sample times put them at distinct ticks in the original sequence. The [generated Lean theorem](../examples/d2/d214/D214Schema.lean) applies to arbitrary sequences of natural numbers satisfying the hypotheses.
+
+Keep [D214Rediscovery.wl](D214Rediscovery.wl), D213Ingredients.wl, D28Clocks.wl and D24Evolution.wl together. The viewer reads only the [D2.14 report](../examples/d2/d214/report.json), checks the saved choices and rejection examples, and computes traces locally. Enter decimal starts from 0 through $2^{256}-1$ and press Return. Run `WolframKernel -noinit -noprompt -script D214RediscoveryTest.wls` here to check the notebook and controls. The search and Lean replay run separately.
+
 Open [D213Ingredients.nb](D213Ingredients.nb) and choose **Evaluation → Evaluate Notebook**. The [D2.13 comparison](../milestones/D213-ingredients.md) asks which part of a proof the search supplied on six familiar scanner tables. The lab provides the operations, the price solver and the proof test. **Generate** selects a memory definition and fits its charges.
 
 1. In **Tables** on **23649**, compare the scanner rows with the three states of `scan(bit)`. Choose **Follow this reader**. For input **1** the reader charges one for the bit and two for ending in state 2. Click **Read** at tick 1. The image **2** has two bits and no end fee. Both prices are 3. Try **68** to see the value grow to 102 while the price falls from 15 to 12.
