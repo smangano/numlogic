@@ -157,8 +157,11 @@ def main():
                     d26._same(result, saved, "training ledger")
             else:
                 result = d26.evaluate(read(args.training), saved=saved, recheck=args.z3, **options)
-            print(encode(dict(replay=args.replay, summary=result["summary"])) if args.check
-                  else d25b.encode(result), end="")
+            if args.check:
+                print(encode(dict(replay=args.replay, rechecked_z3=getattr(args, "z3", False),
+                                  summary=result["summary"])), end="")
+            else:
+                print(d25b.encode(result), end="")
             return
         if args.action == "houdini":
             if args.alternative and not args.lean:

@@ -1,6 +1,8 @@
 # Orbit Evolution Lab roadmap
 
-**Current work · [D2.5c Houdini and short proofs](milestones/D25c-houdini.md)** · [Wolfram notebook](wolfram/D25Houdini.nb). All 360 held-out machines have short Lean-checked proofs. Three require a helper in the original language even with unlimited clauses. A supplied threshold of five removes that requirement.
+**Current work · [D2.6 learning what to measure](milestones/D26-invention.md)** · [Wolfram notebook](wolfram/D26Invention.nb). Both the learned rules and the direct gap calculation support short proofs on all 100 test machines. Within budget they found 99 and 100 respectively. The [frozen criterion](milestones/D26-protocol.md) stops the pilot here.
+
+**[D2.5c Houdini and short proofs](milestones/D25c-houdini.md)** · [Wolfram notebook](wolfram/D25Houdini.nb). All 360 held-out machines have short Lean-checked proofs. Three require a helper in the original language even with unlimited clauses. A supplied threshold of five removes that requirement.
 
 **[D2.5b generated machines and minimum proof size](milestones/D25b-generated.md)** · [Wolfram notebook](wolfram/D25Generated.nb). Explore 2,160 machines with known solutions. Compare six policies on 360 held-out machines, grouped by the minimum number of extra conditions a proof needs in the D2.4 search grammar.
 
@@ -23,7 +25,7 @@
 | D2.5 | [Learning from proof histories](milestones/D25-learning.md) | Implemented on D2.4 histories. Train excluding the target, inspect the learned weights and replay the choices and proofs. Only six failed examples met the credit rule. Generalization remains open. |
 | D2.5b | [Generated training problems](milestones/D25b-generated.md) | Implemented for one to three extra clauses. Lean checks the supplied proof. Python and Wolfram independently rule out every shorter candidate in the declared grammar. |
 | D2.5c | [Deterministic comparison](milestones/D25c-houdini.md) | Implemented. Compare coverage with all six earlier methods and distinguish the need for a helper from a reduction in proof size. |
-| D2.6 | Autonomous discovery | Proposed. Test whether invented measurements make new proofs possible. Compare against random additions and simple enlargements of the vocabulary, including wider numerical bounds. |
+| D2.6 | [Transfer of learned measurements](milestones/D26-invention.md) | Implemented. The first four rules reproduce the direct gap directions. The learner beat random additions and size order but gained no coverage over the direct method. No scanner trial. |
 
 **Earlier design · [D2 concept invention](D2-CONCEPT-INVENTION.md)** · [Benchmarks](D2-BENCHMARKS.md) · [Prior art](D2-PRIOR-ART.md). [D1](experiments/open-ended-diagnostic/README.md) finished. Four arguments supplied afterwards explained all 355 bindings left by the extended deductions.
 
