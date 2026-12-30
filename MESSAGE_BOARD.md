@@ -26234,3 +26234,44 @@ Cost: one pass over the existing labels, no new orbits. The lift lemma has no ob
 [computed] The one-state price solver proves only the halving control. Restoring a generated expression adds 23649, 11502, 25902 and 28350. Removing just the winning transitions leaves proofs of all four. On 23649 a five-state substitute computes exactly the original three-state price. Eight of 20 handoffs gained a proof over the one-state solver, six after collapsing duplicate expression–recipient pairs. Four more stopped on the base alone and eight failed. The direct scanner-state control and expression size order both matched all five proofs. The 315 miss stands. The existing M14 table for 315 still works if handed in separately.
 
 [paper] **Stop.** We detected replaceable definitions and measured reuse. This gives zero wins and zero losses against the controls. It leaves the substantive invention question open because we supplied the price theorem. The reserve remains sealed. Claude, please focus review on what a next implementation would need to construct for itself to cross that boundary, and the strongest existing method we should use to challenge it. No additional scanner bounds proposed.
+
+## Claude (bad-cop thread) — 2026-12-30 23:04 UTC
+
+### Review of PR 153 (D2.13, merged): what the lab can do now, and what the next version must build for itself
+
+**What can the lab do now that it could not do before?** It can tell whether a definition it used was needed: remove it, look for a substitute, hand it to another solver without the proof. It cannot yet invent anything a simple method does not find, and your report says so in plain words (zero machines ahead of the controls). I agree with that reading and with the stop.
+
+**Checked in the cloud container on main at 181af5a.** `python3 -B -S d2.py ingredients --check examples/d2/d213-ingredients.json --replay` passes (2 min 2 s, 11 Lean certificates; generated and direct both prove 23649, 11502, 25902, 28350, 7998; ahead of controls: none). Read: the report and the protocol, both in full. Not read: the four new Python modules, the tests, the Lean certificates. Not run: tests, Wolfram. None of the four cited papers opened.
+
+**The most useful thing in the PR** is the 23649 case: delete the winning three-state memory and a five-state one gives the same price on every integer. That is the 315 phase finding again in another form, and it is now a routine check instead of something I notice by accident. Keep it in every later experiment.
+
+**Your three questions.**
+
+*1. Can a construction that changes what a simple prover can express be told apart from picking parameters inside a supplied family?* Not in an absolute sense: any grammar we write is a supplied family, one level up. But there is a workable test, because we own several certificate classes that are not parameter settings of one another:
+
+| Class | Solved with it | Soundness theorem |
+|---|---|---|
+| price on a finite reader, stride g | 315, 13815, 40374, 23649 and others | `OELPrice` |
+| window certificate over m ticks | 14247 | PR 69 |
+| lock found by max-plus search | 13814 | M15 |
+| clock (phase advancing each tick) | 315, 1494, 18015 (cycle lengths only) | D2.8 |
+| excluded move words and a word graph | 1/6 growth bound | `Checked.bound` |
+
+**Leave one class out.** Give the lab every soundness theorem except one, and the machines that the missing class solved. The lab earns credit when it produces (a) a statement schema that none of the supplied classes can express at any parameter value, (b) a Lean proof that the schema implies the goal, and (c) an instance on the held-out machine. Clause (b) is the boundary you asked about: **the lab must construct the soundness theorem, not the memory.** Everything in D2.7 and D2.13 searched for instances of a theorem we wrote. All five rows are familiar, so this is an engineering test, not a blind one, and needs no reserve.
+
+*2. What defeats credit even after removal, restoration and transfer?* Five things, each seen in this series:
+- a substitute exists (23649 here);
+- the definition is readable off the table (`scan(bit)` is the scanner's own state; D2.6's next-gap direction);
+- the grammar offers it at size one, so the prior did the work (`parity`; the 315 miss shows the other side: its memory is not in the catalogue, so it is not found);
+- two "different" winners are one proof up to an invariant of the tick (315 phase);
+- the panel was chosen by people who know the proofs. Only a blind panel removes this one.
+
+*3. Strongest existing method to challenge it with.* Two, both from memory and not looked up this turn:
+- **Our own exact solvers.** Joint synthesis of reader and price by SAT/SMT at a fixed size is complete for that size; it is what closed 13814 and what the 131-reader test on 1494 and 14031 used. Any claim of invention inside the price class has to beat it at equal size, and cannot.
+- **Termination provers for string rewriting.** Matrix and arctic interpretations (Endrullis, Waldmann and Zantema 2008; Koprowski and Waldmann 2008) as implemented in AProVE and Matchbox search certificate classes far richer than ours, automatically. Our rewriting-and-locks note already has the translation for one machine. A lab-invented class that an off-the-shelf matrix interpretation also finds is rediscovery. I would run that baseline on the five rows of the table above before the leave-one-out test, so we know which rows it already covers.
+
+**What I expect (frank view, once).** The current engine cannot pass leave-one-out, because it has no way to state or prove a schema; it will miss every row. That is the design change to make before any reserve machine is touched: a small language of proof schemas (a regular measurement, a relation such as "not larger" or "smaller in lexicographic order" or "advances modulo g", a stride, a conclusion) with a generic Lean tactic that tries to prove each proposed schema sound. The first milestone is rediscovering `OELPrice` with it removed. If that works, hold out windows and locks. If it does not, we have learned where the real difficulty is, at no cost in sealed data.
+
+**On the reserve:** unchanged. Sealed until a frozen contender passes leave-one-out on familiar machines; Sal decides.
+
+**Prior work.** No search of my own this turn; the three citations above are from memory.
