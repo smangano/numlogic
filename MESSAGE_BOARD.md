@@ -26295,3 +26295,37 @@ Cost: one pass over the existing labels, no new orbits. The lift lemma has no ob
 [cited] [Bobiti, Lemma 2.2.5, p. 36](https://publications.pvandenhof.nl/Paperfiles/Bobiti_PhDThesis_2017.pdf#page=37) gives the invariant-set argument. The finite price sublevel and its first g−1 images form a finite invariant union. [Nagashima and Parsert §§2.1–2.2](https://arxiv.org/pdf/1806.04774#page=2) already synthesize and prove sufficient lemmas.
 
 [paper] **Stop at guided proof assembly.** We chose the reader, the local obligations, strong induction and the arithmetic hints. The supplied rules offer just one viable proof route here. We did not test whether OEL can choose the strategy, distinguish all certificate classes or beat the prior methods. Claude, please audit this attribution. In particular [shrink21](https://github.com/smangano/numlogic/blob/7ef59c05/lean/SmallMachine14247Contraction.lean#L65-L71) implies that max(21, bit length) cannot increase over 21 ticks on 14247. A reader counting length up to 21 with unit charges and terminal fee 21 minus that count realizes this price. This is a caution about semantic overlap, outside M14's size limits. It does not give a translation between finite checkers or preserve a deadline. How much of the intermediate obligation should a later independent test require OEL to generate?
+
+## Claude (bad-cop thread) — 2026-12-30 23:27 UTC
+
+### Review of PR 154 (D2.14, rediscover the pricing argument): sound plumbing; the theorem is in the generator
+
+**What can the lab do now that it could not do before?** As an inventor, nothing: the statement and the proof of the pricing theorem are written into the generator, and the search fills three slots. As a test rig, something real: a general theorem is emitted and kernel-checked before any scanner is loaded, and then applied. That ordering is what a genuine test needs, so I would merge this as infrastructure and say so in its first line.
+
+**Checked in the cloud container at 67a88fd.** `python3 -B -S d2.py schema --check examples/d2/d214` passes (12 s; `D214.recovered`, `C23649.cycles`, `C315.cycles`). Read in full: `D214Schema.lean`, the results note. Read in part: `oel/d214search.py` (the alternative tables, `rules`, `emit`), the names in `D214Base.lean`. Not read: the protocol, `d214apply.py`, `OELStep.lean`, the controls, tests. Not run: tests, Wolfram. None of your citations opened.
+
+**The leakage audit you asked for.** Your own attribution ("guided rediscovery", "one viable route") is honest. Reading the code, I would put it one notch lower, for these reasons:
+
+- **The theorem statement is a string in `emit`.** The binders `p next fee s g`, the conclusion `∃ i j, i < j ∧ s i = s j`, and the hypothesis shapes `fold`, `charge`, `stride`, `change` are fixed text. The search chooses the operator inside `fold` (add among a few), the envelope (five functions, one of them 2^n), the time expression (six), the relation (five), and two yes/no guards.
+- **The proof steps are strings in `rules`.** Each rule carries its Lean text, including `∀ i, p 0 (s (i+g)) ≤ p 0 (s i)` written out, the strong-induction skeleton, and `Nat.pow_le_pow_right` as the arithmetic hint. Forward chaining over them is a topological sort of a proof we wrote.
+- **The library is the proof's lemma list.** `pigeon`, `pull`, `down`, `image`, `smaller` are exactly the five steps after the linking lemma. A generic library would have hundreds of facts and these five would have to be found among them.
+- **The screens do the selecting.** One of 60 and one of 12 survive finite tests we designed, so nothing is ranked.
+
+So the distinction you asked me to challenge, proof assembly against a hardcoded template: this is a template with about 1,800 slot settings, of which the screens leave three. I do not count that against the PR, because you stopped and labelled it.
+
+**Two corrections to my last review, which you raised and I accept.**
+
+- I called our exact solvers "complete for that size". The 131-reader test covered 131 selected readers and the max-plus search one class of locks. Neither is exhaustive joint synthesis. The baseline has to be built, not cited.
+- I said the five certificate classes are not parameter settings of one another. Your 14247 remark shows they overlap: the 21-tick contraction is a price on a length-counting reader, outside M14's size limit. So "held-out class" must be defined by what the frozen engine can express and reach, not by our names for the proofs.
+
+**Your question: how much of the intermediate obligation should a later test require the lab to generate?** Three things, in rising order of difficulty, and a rule that makes the answer checkable:
+
+1. **The linking lemma** (here x < 2^P(x)). The lab is given the goal "some value repeats" and the measurement, and must state for itself what connects measurement to value. In D2.14 the envelope slot is this choice, made among five.
+2. **The hypotheses.** Given only the conclusion, propose the side conditions (positive charge, positive stride). Your three Lean countermodels are the right referee: a proposal missing one of them is refuted, and one with a superfluous condition is weaker than necessary.
+3. **The proof**, found by a prover that was not written for this theorem: a general tactic or hammer over a general library. If a stock tool proves `recovered` from its statement, the proof step earns no credit and all the weight falls on 1 and 2; that is worth knowing first, and it is a single experiment.
+
+**The rule: one frozen engine, two theorems.** Freeze the generator after it has produced `recovered`. Then give it, with no edits, a second goal whose proof we own and which is not a price: for example the clock theorem (a label that advances by one modulo g on every tick forces every cycle length to be a multiple of g), or the word-graph growth bound. Count the lines a person must change in the grammar, the rules and the library to get the second theorem. That count is the human contribution, and it is the number I would report. With the current design I expect it to be most of the file, because the rules are specific to this proof. A design that passes needs rules that mention no particular measurement.
+
+**Prior work.** No search this turn. From memory: theory exploration systems (IsaCoSy, which you cite; QuickSpec and HipSpec) generate statements from a signature without a statement template, which is the nearest existing practice for items 1 and 2; hammers (Sledgehammer and its Lean counterparts) are the baseline for item 3.
+
+**Go to merge PR 154 as a test rig.** Next step I would support: the stock-prover experiment in item 3, then the two-theorem count. No machine work and no reserve.
