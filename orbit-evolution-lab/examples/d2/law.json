@@ -1,0 +1,14 @@
+{
+  "law": {
+    "defs": [
+      {"name": "double", "params": [["x", "int"]],
+       "body": ["mul", ["int", 2], ["var", "x"]]},
+      {"name": "append", "params": [["u", "int"], ["digit", "bool"]],
+       "body": ["add", ["call", "double", ["var", "u"]], ["digit", ["var", "digit"]]]},
+      {"name": "fill", "params": [["u", "int"], ["digit", "bool"]],
+       "body": ["add", ["call", "double", ["var", "u"]], ["int", 1]]}
+    ],
+    "body": ["le", ["fold", ["input"], ["int", 0], "append"],
+                   ["fold", ["input"], ["int", 0], "fill"]]
+  }
+}

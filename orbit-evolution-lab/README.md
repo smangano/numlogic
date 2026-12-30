@@ -2,7 +2,7 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
-**[D2 · What should a five-state scanner count?](experiments/countdown/README.md)** On eight inputs, the existing expression language picks out the count of ones. We supplied the accumulator and comparison to the clock. [Direct solutions](experiments/countdown/PRIOR-ART.md) show why constructing and independently checking the proof is the more informative test.
+**[D2.1 · Compositional programs](milestones/D2-language.md) · [D2.2 · Proof construction](milestones/D2-proof.md) · [Open the Wolfram workbench](wolfram/D2Countdown.nb).** The new language supports named functions, words, state and bounded iteration. Submit comparisons of two measurements for induction or try the five-state deadline. Lean checked the [generated proof and all three counterexamples](examples/d2/Proof.lean). The [eight-input diagnostic](experiments/countdown/README.md) selected the number of ones. We supplied the induction rules and the form of the countdown argument.
 
 **[D2 proposal · Inventing mathematical concepts](D2-CONCEPT-INVENTION.md)** · [Four rediscovery benchmarks](D2-BENCHMARKS.md) · [Prior art and controls](D2-PRIOR-ART.md). Can the lab choose definitions and prove laws before seeing any downstream comparisons? The proof builder must then work from the frozen library without access to the machines. [Claude's review](https://github.com/smangano/numlogic/commit/62f443c) and the [window check](D2-BENCHMARKS.md#what-the-window-check-settles) show how to recover all four reference mechanisms directly. Keep them for calibration and skip the proposed timed comparison.
 

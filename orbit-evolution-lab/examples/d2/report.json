@@ -1,0 +1,303 @@
+{
+  "format": "oel.d2.report.v1",
+  "program": {
+    "defs": [
+      {
+        "name": "advance",
+        "params": [
+          [
+            "u",
+            "int"
+          ],
+          [
+            "b",
+            "bool"
+          ]
+        ],
+        "body": [
+          "add",
+          [
+            "var",
+            "u"
+          ],
+          [
+            "digit",
+            [
+              "var",
+              "b"
+            ]
+          ]
+        ]
+      }
+    ],
+    "body": [
+      "fold",
+      [
+        "input"
+      ],
+      [
+        "int",
+        0
+      ],
+      "advance"
+    ]
+  },
+  "cases": [
+    {
+      "id": "original",
+      "label": "Countdown",
+      "rows": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "start": 0,
+      "potential": [
+        0,
+        1,
+        1,
+        2,
+        2
+      ],
+      "failed": null,
+      "reason": "Balance and the final state give an exact loss of one on positive inputs.",
+      "witness": null,
+      "attempts": 792,
+      "boundary": 36,
+      "survivors": 2,
+      "verdict": "proved"
+    },
+    {
+      "id": "broken",
+      "label": "Broken balance",
+      "rows": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "start": 0,
+      "potential": [],
+      "failed": "balance",
+      "reason": "State 4 on 0 requires potential 1 at 2 (already assigned 0).",
+      "witness": {
+        "seed": 1,
+        "orbit": [
+          1,
+          1
+        ]
+      },
+      "attempts": 792,
+      "boundary": 36,
+      "survivors": 0,
+      "verdict": "refuted"
+    },
+    {
+      "id": "zero_drop",
+      "label": "Zero final potential",
+      "rows": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "start": 0,
+      "potential": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "failed": "finish",
+      "reason": "State 1 finishes at potential 0, not 1.",
+      "witness": {
+        "seed": 1,
+        "orbit": [
+          1,
+          1
+        ]
+      },
+      "attempts": 792,
+      "boundary": 36,
+      "survivors": 0,
+      "verdict": "refuted"
+    },
+    {
+      "id": "reset",
+      "label": "Return to start",
+      "rows": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "start": 0,
+      "potential": [
+        0,
+        1,
+        1,
+        2,
+        2
+      ],
+      "failed": "finish",
+      "reason": "State 1 on 0 re-enters the initial state.",
+      "witness": {
+        "seed": 1,
+        "orbit": [
+          1,
+          1
+        ]
+      },
+      "attempts": 792,
+      "boundary": 36,
+      "survivors": 0,
+      "verdict": "refuted"
+    }
+  ]
+}

@@ -2,7 +2,9 @@
 
 [Orbit Evolution Lab](../../README.md) · [Known theorem](../../../notes/countdown-block-probe.md) · [Direct solutions and prior art](PRIOR-ART.md) · [Eight-input check](diagnostic.py) · [Output](expected.txt)
 
-**The smallest screen already recovers the number of ones.** Two of 792 proposals survive on inputs 0 through 7. They differ only in the order of addition. This is a diagnostic with an integer accumulator and a comparison to the clock supplied in advance. It tests selection within that format. No experiment with evolution or automatic proof construction has run here.
+**Follow-up · [D2.1 and D2.2](../../milestones/D2-proof.md)** now generate and independently check the countdown proof and three refutations. [Open the interactive workbench](../../wolfram/D2Countdown.nb). This page records the earlier measurement screen and the decision that led to those tests.
+
+**The smallest screen already recovers the number of ones.** Two of 792 proposals survive on inputs 0 through 7. They differ only in the order of addition. This is a diagnostic with an integer accumulator and a comparison to the clock supplied in advance. It tests selection within that format. That first screen did not attempt evolution or proof construction.
 
 ## What the program sees
 
@@ -95,7 +97,7 @@ PY
 
 All eleven dimensions on the final line are zero for this particular format. That is a statement about these tables, with no frequency estimate for other machines.
 
-The only proposed follow-up here is to generate and independently replay an all-width proof from raw rows without importing the archived proof. Require rejection of all three altered tables and corrupted evidence. Stop after that check or at the first need for a machine-specific hint. No evolutionary run is justified.
+The agreed follow-up was to generate and independently replay an all-width proof from raw rows without importing the archived proof. Require rejection of all three altered tables and corrupted evidence. Stop after that check or at the first need for a machine-specific hint. No evolutionary run is justified.
 
 ## Why 315 needs a different proof
 
