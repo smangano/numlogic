@@ -1,6 +1,8 @@
 # Orbit Evolution Lab roadmap
 
-**Current work · [D2.9 memory on 14031](milestones/D29-routes.md)** · [Wolfram notebook](wolfram/D29Routes.nb). The [width-16 pilot](milestones/D29-protocol.md) establishes lower bounds of 84 states for separating the two routes into zero and 99 for any Positive clock. Both leave existence open.
+**Current work · [D2.10 recursive continuations on 14031](milestones/D210-continuations.md)** · [Wolfram notebook](wolfram/D210Continuations.nb). The inverse scanner moves a witnessed distance between zero prefixes to any position. The archived inputs cover distances 1–13 for routes and 1–12 for clock phases. Proving unbounded memory by this test requires a witnessed multiple of every possible period.
+
+**Previous work · [D2.9 memory on 14031](milestones/D29-routes.md)** · [Wolfram notebook](wolfram/D29Routes.nb). The [width-16 pilot](milestones/D29-protocol.md) establishes lower bounds of 84 low-first states for separating the two routes into zero and 99 low-first states for any Positive clock. Both leave existence open.
 
 **Previous work · [D2.8 finite-state clocks](milestones/D28-clocks.md)** · [Wolfram notebook](wolfram/D28Clocks.nb). Both benchmark clocks were recovered. Six of 100 cases have readers, 89 are impossible by cycles and five need at least five states if a clock exists. The [protocol](milestones/D28-protocol.md) stops at four.
 
@@ -35,6 +37,7 @@
 | D2.7 | [Proof discovery on scanner 315](milestones/D27-discovery.md) | Implemented. Three verified readers, two archived prices and one proof up to a phase. Two [history-counter regressions](milestones/D27-history.md) also admit wider visible proofs. |
 | D2.8 | [Clock discovery on the scanner census](milestones/D28-clocks.md) | Implemented. Lean checks the functions and cycle obstructions. Python and Wolfram check minimum state counts and bounded exclusions. No inference of convergence. |
 | D2.9 | [Separating routes into zero on 14031](milestones/D29-routes.md) | Implemented. Common high bits force different states after 23 equal-length prefixes or 84 and 99 prefixes of mixed lengths. |
+| D2.10 | [Reusing distinguishing endings](milestones/D210-continuations.md) | Implemented. The diagnostic separates first choices from forced endings. A recursive construction preserves a fixed gap at arbitrary depth. |
 
 **Earlier design · [D2 concept invention](D2-CONCEPT-INVENTION.md)** · [Benchmarks](D2-BENCHMARKS.md) · [Prior art](D2-PRIOR-ART.md). [D1](experiments/open-ended-diagnostic/README.md) finished. Four arguments supplied afterwards explained all 355 bindings left by the extended deductions.
 

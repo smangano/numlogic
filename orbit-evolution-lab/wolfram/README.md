@@ -4,6 +4,14 @@
 
 ## Available now
 
+Open [D210Continuations.nb](D210Continuations.nb) and choose **Evaluation → Evaluate Notebook**. The [D2.10 audit](../milestones/D210-continuations.md) revisits the D2.9 sets that mix prefix lengths. It asks which positive high parts $h$ distinguish two prefixes when appended to both. **Route** compares the entrances to the first zero. **Clock** compares the forced starting phases $-t \bmod 3$ from the first hitting times $t$.
+
+1. In **Recurrence** at 16 bits, **First 1** gives 600 route pairs. Click **600**. The empty prefix and a single zero produce 1 and 2. Enter 3 for $h$ to see another distinction. Click either number for its **Orbit**. Choose **Only choice** to browse the seven pairs for which 1 is the only separating ending at this width. **Endings** shows where each $h$ recurs and which values differ only by a binary shift.
+2. In **Zero prefixes** choose **0 and 6**. Of 90 endings that make both paths hit zero, 26 force opposite entrances. The first is 9. Compare **6 and 12**. In the 16-bit window only 9 gives two hits and their entrances agree.
+3. In **Lift** choose $K=6$. Taking six inverse steps from 9 under the unshifted 1494 scanner gives $h=85$. The inputs 5,440 and 348,160 recover 9 and 576 at tick 6. At $K=5$, doubling $h$ gives the same inputs. These examples keep one gap fixed and include starts outside the panel. They leave open whether any finite reader works at every width.
+
+The [viewer](D210Continuations.wl) uses [D29Routes.wl](D29Routes.wl) and its dependencies. It checks both [D2.9](../examples/d2/d29-routes.json) and [D2.10](../examples/d2/d210-continuations.json) locally. Run `WolframKernel -noinit -noprompt -script D210ContinuationsTest.wls --full` here to check the controls, all 13 Lift positions, 20,962 mixed-set pairs and 676 zero-prefix pairs across widths 4–16.
+
 Open [D29Routes.nb](D29Routes.nb) here and choose **Evaluation → Evaluate Notebook**. The [14031 comparison](../milestones/D29-routes.md) asks how many states a reader needs to recognize the last step before the first zero, or to advance a three-phase clock on every step from a positive input.
 
 1. Choose **Work through 6 and 7**. With low bits first, append 1 to the prefixes 01 and 11. The paths $6 \to 14 \to 2 \to 0$ and $7 \to 1 \to 0$ force different routes and different phases. Enter 2 for the high part $h$ to see the same prefixes give matching answers on 10 and 11. Click a starting number for its full **Orbit**.

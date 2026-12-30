@@ -1,6 +1,6 @@
 # D2.9 · How much memory do the two routes into zero require?
 
-**At least 84 states to distinguish the routes. At least 99 for a clock.** Both bounds are [kernel-checked in Lean](../examples/d2/D29Routes.lean). A machine with six bits of state has at most 64 states. Even the simpler of these tasks therefore takes at least seven bits in our model.
+**A low-first reader needs at least 84 states to distinguish the routes and at least 99 for a clock.** Both bounds are [kernel-checked in Lean](../examples/d2/D29Routes.lean). A machine with six bits of state has at most 64 states. Even the simpler of these tasks therefore takes at least seven bits in our model.
 
 [Wolfram notebook](../wolfram/D29Routes.nb) · [Frozen protocol and sources](https://github.com/smangano/numlogic/blob/bbc8669/orbit-evolution-lab/milestones/D29-protocol.md) · [All prefix sets](../examples/d2/d29-routes.json) · [Proof checker](../lean/OELRoutes.lean) · [Invariant and clock corollaries](../examples/d2/D29Meaning.lean)
 
