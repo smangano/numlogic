@@ -71,6 +71,9 @@ def main():
     mode.add_argument("--check", help="audit an existing report")
     mode.add_argument("--controls", help="check separate hand certificates without searching")
     evolve.add_argument("--replay", action="store_true", help="also replay recorded results in Lean")
+    deletion = commands.add_parser("evolve-deletions", help="check all subsets of recorded winning clauses")
+    deletion.add_argument("plan")
+    deletion.add_argument("report")
     task = commands.add_parser("evolve-task", help="convert a D2.2 word inequality to a D2.4 task")
     task.add_argument("claim")
     task.add_argument("--name", required=True)
@@ -101,6 +104,9 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "evolve-deletions":
+            print(encode(d24.deletions(read(args.plan), read(args.report))), end="")
+            return
         if args.action == "evolve-task":
             print(encode(d24lang.from_claim(args.name, read(args.claim))), end="")
             return

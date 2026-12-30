@@ -166,7 +166,7 @@ def search(task, method, seed, budget, oracle=d24check.solver_step):
         # the amount of random work done on earlier proposals.
         rng = Random(int(d2journal.digest(["d24", seed, i]), 16))
         if i == 1:
-            kind, parents, candidate = "direct", [], lang.BARE
+            kind, parents, candidate = "direct", [], _make([], lang.ZERO)
         elif method == "enumerate":
             kind, parents, candidate = "enumerate", [], next(ordered)
         elif method == "random" or i <= 9 or i % 10 == 0:

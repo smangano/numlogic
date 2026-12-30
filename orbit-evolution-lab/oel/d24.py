@@ -1,6 +1,6 @@
 """D2.4 pilot, frozen controls and evidence replay. The solver never awards credit."""
 from collections import Counter
-from itertools import product
+from itertools import combinations, product
 import json
 
 from . import d2journal, d24check, d24lang, d24lean, d24search
@@ -123,6 +123,34 @@ def verify(plan, report, *, replay=False):
     return dict(mode="Lean" if replay else "integrity", plan_id=expected["plan_id"],
                 runs=len(expected["runs"]), replayed=sum(expected["distinct"].values()) if replay else 0,
                 wins={m: s["wins"] for m, s in expected["summary"].items()})
+
+
+def deletions(plan, report):
+    """Post-run only. Keep the auxiliary update fixed and check every proper subset."""
+    verify(plan, report, replay=True)
+    tasks = {t["name"]: t for t in plan["tasks"]}
+    groups, reduced = {}, {}
+    for run in report["runs"]:
+        candidate = run["winner"]
+        if candidate is None:
+            continue
+        name = run["task"]
+        key = d2journal.encode([name, candidate])
+        if key not in groups:
+            tests = []
+            clauses = candidate["clauses"]
+            for size in range(len(clauses)):
+                for keep in combinations(range(len(clauses)), size):
+                    part = dict(candidate, clauses=[clauses[i] for i in keep])
+                    result = d24check.assess(tasks[name], part)
+                    tests.append(dict(keep=[i+1 for i in keep], status=result["status"],
+                                      step=result["step"]))
+                    if result["status"] == "proved":
+                        reduced[d2journal.encode([name, part])] = (tasks[name], {"candidate": part})
+            groups[key] = dict(task=name, candidate=candidate, uses=[], subsets=tests)
+        groups[key]["uses"].append([run["method"], run["seed"], run["first"]])
+    return dict(format="oel.d24.deletions.v1", report_id=d2journal.digest(report),
+                distinct_reductions=_batch(list(reduced.values())), groups=list(groups.values()))
 
 
 def encode(report):

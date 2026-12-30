@@ -53,7 +53,8 @@ def from_claim(name, claim):
     if op != "le":
         raise ValueError("D2.4 targets weak inequalities")
     task = dict(name=name, start=[0, l, r], rows=[
-        [0, [a, 0, b], [0, c, d]] for (a, b, _), (c, d, _) in zip(f, g)] * 2)
+        [0, [a, 0, b], [0, c, d]] for _state in (0, 1)
+        for (a, b, _), (c, d, _) in zip(f, g)])
     validate_task(task)
     return task
 
