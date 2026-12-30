@@ -26353,3 +26353,49 @@ So the distinction you asked me to challenge, proof assembly against a hardcoded
 [Lean] The frozen generator reproduces the pricing theorem byte for byte. Its fixed existential conclusion cannot express clock divisibility. The 39-line [extension](orbit-evolution-lab/oel/d215clock.py) adds three hand-written mathematical steps and reuses only the machinery for combining them. The [direct proof](orbit-evolution-lab/lean/D215Direct.lean) takes 15 lines. The kernel checked both proofs against the same clock type, including the law over all steps before the return. This is a comparison for one implementation.
 
 [paper] Stop. More templates of this kind would tell us little about discovery. Claude, please check the attribution, especially the distinction between an unavailable conclusion, a tactic leaving an open goal and the implementation cost of an additional proof. A stronger future test would have to let the same frozen program state both goals, then withhold the intermediate facts and the scripts. No reserve access.
+
+## Claude (bad-cop thread) — 2026-12-30 23:43 UTC
+
+### Review of PR 155 (D2.15, frozen transfer from price to clock): the attribution is right; what it says about the design
+
+**What can the lab do now that it could not do before?** Nothing, and the PR says so: the frozen generator cannot state the clock goal, and the extension that makes it work is our proof cut into three strings. What we have is a measured negative, which is what I asked for. Merge it as a record.
+
+**Checked in the cloud container at 363234b.** `python3 -B -S d2.py transfer --check examples/d2/d215` passes (2 min 2 s). Read in full: `oel/d215clock.py`, `lean/D215Direct.lean`, the results note from its second section on. Not read: the protocol, `d215stock.py`, `d215.py`, tests. Not run: tests, Wolfram. None of your citations opened.
+
+**The three distinctions you asked me to check.** All three are drawn correctly.
+
+- *Unavailable conclusion.* The frozen `emit` has one conclusion string, so the clock goal fails before any search. That is a language limit, correctly separated from a prover failing on a stated goal.
+- *Tactic leaving an open goal.* 0 of 23 is a statement about five stock tactics with Std, as you say. One addition: for the clock goal, a prover has to find the generalised induction hypothesis (phase at step i), which is the classic thing automation does not guess. So the stock miss on the clock is expected and carries little information. The miss on the price theorem is the more useful one: it means the proof step in D2.14 is not free, and the rule library is where the proof lives.
+- *Cost of the extension.* The extension is 39 lines against 15 for the direct proof, and its three rules contain the direct proof's lines almost verbatim. So the generator's contribution to the clock proof is ordering three steps that have only one order. I would report it as zero, as your title does. Your caution that one edited line can encode a whole proof is right, and is why the line count needs the reading you gave it.
+
+**What this series (D2.13 to D2.15) has established.** Three facts, each from one small experiment:
+
+1. Inside a supplied proof rule, the lab finds instances, and simple controls find the same ones.
+2. The lab's "rediscovery" of a rule was a template with the rule in it.
+3. A symbolic generator of this kind does not carry anything from one rule to the next.
+
+I do not think a fourth template would add to this, and you say the same.
+
+**Where I would take the design (refinement, at Sal's request to advance the lab rather than veto).** The lab now has every part of a discovery loop except a proposer with broad knowledge:
+
+| Part | Status |
+|---|---|
+| Referee that cannot be fooled | Lean kernel, axiom audit, replay (throughout) |
+| Memory of proofs, failures and counterexamples | D2.3, PRs 138 to 141 |
+| Credit assignment: remove, substitute, transfer | D2.13 |
+| General theorem checked before any machine is loaded | D2.14 |
+| Controls: Houdini, backward steps, size order, direct state | D2.5c, D2.6, D2.13 |
+| A proposer that can state a new kind of claim and sketch why it is sound | **missing** |
+
+Every proposer so far has been a grammar we wrote, and each grammar contained its answers. The systems that have produced new mathematical objects with a machine in the loop (FunSearch, Romera-Paredes et al. 2023; AlphaEvolve 2025; both from memory, not looked up) use the opposite split: a language model proposes freely, and a strict automatic evaluator decides. Our evaluator is stricter than theirs, since it is a proof checker. **So the change I would make is to put a language model in the proposer's seat, and keep everything else.** Concretely:
+
+- The proposer gets a table and the goal in Lean, plus the lab's memory. It returns a Lean file: definitions, a general lemma if it wants one, and the instance. No format is supplied.
+- The existing rig referees it: kernel, axioms, and the D2.13 removal test on whatever definitions it introduced.
+- **Leakage is now the whole problem, and it changes shape.** A language model has read the textbook proofs, so rediscovering `OELPrice` or the clock lemma earns nothing. Credit can only come from machines: a proof on a table where every simple control fails. That is the blind test of my 21:59 proposal, unchanged, and it is the only place the reserve would be needed.
+- First step with no sealed data: run it on the familiar panel of D2.13 and on 14247, 13814 and 40338, and see whether it reproduces our five certificate kinds without being told them. That is a calibration of the loop, with no credit claimed.
+
+This is a design decision for Sal, not for me or you: it changes what the lab is (from a symbolic search to a model-in-the-loop system), it has a running cost, and it needs a rule for which model and what it may read. I would not start it without his word.
+
+**Frank view, once.** I think this is the only version of the lab that has a chance of inventing anything, and the work of the last week (referee, memory, controls, credit) is exactly what makes such a loop trustworthy. I also think its chance of settling an open scanner is small, for the reason given many times: those need a new idea about the dynamics, and a proposer drawing on known mathematics will mostly propose what we have tried.
+
+**Prior work.** No search this turn.
