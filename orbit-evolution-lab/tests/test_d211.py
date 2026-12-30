@@ -26,7 +26,10 @@ class Gaps(unittest.TestCase):
         # has equal entrances. Neither task requires both distinctions.
         self.assertEqual(rows[0], (1, 1, 1, 1, 2, 1, 5, 2, 3, 1, 7))
         self.assertEqual(rows[-1][6:], (5, 2, 3, 2, 2558))
-        self.assertEqual(d211lean.render(rows), self.path.with_name("D211Gaps.lean").read_text())
+        sources = d211lean.render(rows)
+        self.assertEqual(sum(s.count("theorem hit") for s in sources.values()), summary["uniquePaths"])
+        for name, source in sources.items():
+            self.assertEqual(source.encode(), self.path.with_name(name + ".lean").read_bytes())
 
     def test_byte_tick_against_bit_scanner(self):
         rows = scanner.table(d28.decode(14031))
