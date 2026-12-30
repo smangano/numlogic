@@ -26,3 +26,26 @@ Control growers score 36 to 140, so nothing came within 90 of a regular orbit.
 Seeds with top bits 111 at 32 bits all fall below themselves at the first
 tick (checked here on 20,000 random seeds per machine with mach.py), which is
 why block [3758096384, 4026531840) measured none.
+
+----------------------------------------------------------------------
+1611 and 20358, every seed below 2^38 (mode 2), Mac Studio, 30 December 2026.
+Computed on the Mac Studio (24 threads, 517 MB); not recomputed in the cloud
+beyond 2^24 (where the counts 23,932 and 17,117 agree on both machines).
+Tool commit 06e924d. Cuts lz <= 190, lz2 <= 225, gain <= ticks/40, exact
+period <= 700. flagged-merging.txt: 0 lines. run-merging.err: empty.
+
+code    orbits measured  reported  lz range  lz2 range  gain per tick (1/32)  finished (UTC)
+1611    29,151,683       0         215-229   249-283    5-8                   09:12:29
+20358   20,869,251       0         214-229   250-282    5-8                   16:14:50
+
+Skipped seeds     fell below the seed   cycle within 3,000 ticks   same orbit as an earlier seed
+1611              87,468,354,651        272,072                    187,380,128,537
+20358             87,434,756,816        126,535                    187,422,154,341
+
+"Orbits measured" = distinct first rows of width >= 64 among the seeds that
+neither fell below themselves nor cycled; key table 29.2 and 20.9 million of
+67.1 million entries, so it never filled. Distinct orbits by range (1611 /
+20358): 2^24 23,932 / 17,117; 2^28 181,872 / 130,629; 2^30 501,362 / 360,520;
+2^38 29,151,683 / 20,869,251 (x1.66 per bit throughout).
+Control growers score 36 to 140; nothing came within 70 of that.
+Each machine took 7 h 2 min.
