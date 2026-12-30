@@ -66,6 +66,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
+    gaps = commands.add_parser("gaps", help="D2.11 first hits and 401-state bounds on 14031")
+    gaps.add_argument("--check", required=True, help="validate the 400-row witness CSV")
+    proof = gaps.add_mutually_exclusive_group()
+    proof.add_argument("--replay", action="store_true", help="also replay the Lean certificates")
+    proof.add_argument("--lean", action="store_true", help="replay and export the generated Lean proof")
     cont = commands.add_parser("continuations", help="D2.10 reuse and transport of 14031 witnesses")
     action = cont.add_mutually_exclusive_group()
     action.add_argument("--check", help="rebuild the saved audit from D2.9")
@@ -163,6 +168,14 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "gaps":
+            from oel import d211, d211lean
+            rows, summary = d211.verify(args.check)
+            if args.replay or args.lean:
+                source = d211lean.replay(rows)
+                summary.update(replayed=True, routeLowerBound=401, clockLowerBound=401)
+            print(source if args.lean else encode(summary), end="")
+            return
         if args.action == "continuations":
             if args.lift:
                 print(encode(d210.example(*args.lift, mode=args.task or "route")), end="")

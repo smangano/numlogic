@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**[D2.11 · Two 401-state lower bounds on 14031](milestones/D211-gaps.md) · [Open the Wolfram notebook](wolfram/D211Gaps.nb).** [Lean proves](examples/d2/D211Meaning.lean) that every 401 consecutive positions on the zero transition must be distinct for either a low-first route reader or a nontrivial Positive clock. Compare **0 and 400** and switch tasks. The clock witness enters through 2 on both paths. The first hitting times separate them.
+
 **[D2.10 · Recursive endings on 14031](milestones/D210-continuations.md) · [Open the Wolfram notebook](wolfram/D210Continuations.nb).** In **Zero prefixes**, select lengths 6 and 12 at width 16. No ending works in the sample. In **Lift**, choose position 6. The inverse scanner constructs the missing ending, 85. The same rule works at every position. The distance between the prefixes stays fixed, so unbounded memory remains open.
 
 **[D2.9 · How much must a reader remember on 14031?](milestones/D29-routes.md) · [Open the Wolfram notebook](wolfram/D29Routes.nb).** A low-first reader needs at least **84 states** to distinguish the two routes into zero and at least **99** to implement a nontrivial Positive clock. Choose **Work through 6 and 7** to see how one shared final bit forces a distinction. In **Pair**, try the empty prefix and a single zero to see why routes and clocks need separate tests.

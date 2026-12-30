@@ -77,7 +77,7 @@ For example 1 is selected first for 600 route pairs but is the only choice for j
 
 ## Scope and reproduction
 
-The new induction is a written argument with executable examples. It has not been formalized in Lean. The finite comparisons use two independent implementations and cover 20,962 mixed pairs and 676 pairs of zero prefixes, counting repeated comparisons across widths. No wider census was run.
+D2.10 supplied a written induction with executable examples. The finite comparisons used two independent implementations and covered 20,962 mixed pairs and 676 pairs of zero prefixes, counting repeated comparisons across widths. No wider census was run. [D2.11](D211-gaps.md) subsequently formalized the induction in Lean and used individual orbits to raise both bounds to 401.
 
 From `orbit-evolution-lab` run
 

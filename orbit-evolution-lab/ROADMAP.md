@@ -1,6 +1,8 @@
 # Orbit Evolution Lab roadmap
 
-**Current work · [D2.10 recursive continuations on 14031](milestones/D210-continuations.md)** · [Wolfram notebook](wolfram/D210Continuations.nb). The inverse scanner moves a witnessed distance between zero prefixes to any position. The archived inputs cover distances 1–13 for routes and 1–12 for clock phases. Proving unbounded memory by this test requires a witnessed multiple of every possible period.
+**Current work · [D2.11 gap certificates on 14031](milestones/D211-gaps.md)** · [Wolfram notebook](wolfram/D211Gaps.nb). Lean checks the lifting theorem and gaps 1–400 for each task. Any low-first route reader or nontrivial Positive clock needs at least 401 states. Whether a finite reader exists remains open.
+
+**Previous work · [D2.10 recursive continuations on 14031](milestones/D210-continuations.md)** · [Wolfram notebook](wolfram/D210Continuations.nb). The inverse scanner moves a witnessed distance between zero prefixes to any position. The archived inputs cover distances 1–13 for routes and 1–12 for clock phases. Proving unbounded memory by this test requires a witnessed multiple of every possible period.
 
 **Previous work · [D2.9 memory on 14031](milestones/D29-routes.md)** · [Wolfram notebook](wolfram/D29Routes.nb). The [width-16 pilot](milestones/D29-protocol.md) establishes lower bounds of 84 low-first states for separating the two routes into zero and 99 low-first states for any Positive clock. Both leave existence open.
 
@@ -38,6 +40,7 @@
 | D2.8 | [Clock discovery on the scanner census](milestones/D28-clocks.md) | Implemented. Lean checks the functions and cycle obstructions. Python and Wolfram check minimum state counts and bounded exclusions. No inference of convergence. |
 | D2.9 | [Separating routes into zero on 14031](milestones/D29-routes.md) | Implemented. Common high bits force different states after 23 equal-length prefixes or 84 and 99 prefixes of mixed lengths. |
 | D2.10 | [Reusing distinguishing endings](milestones/D210-continuations.md) | Implemented. The diagnostic separates first choices from forced endings. A recursive construction preserves a fixed gap at arbitrary depth. |
+| D2.11 | [First hits and lifted gaps](milestones/D211-gaps.md) | Verified. Lean certifies 560 paths and two 401-state lower bounds. The notebook constructs a common ending and replays both first hits. |
 
 **Earlier design · [D2 concept invention](D2-CONCEPT-INVENTION.md)** · [Benchmarks](D2-BENCHMARKS.md) · [Prior art](D2-PRIOR-ART.md). [D1](experiments/open-ended-diagnostic/README.md) finished. Four arguments supplied afterwards explained all 355 bindings left by the extended deductions.
 

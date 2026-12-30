@@ -73,6 +73,36 @@ theorem Via.phase {x t e : Nat} (hx : Via x t e) {r : Reader n} (law : Clock r) 
         ← Nat.mod_add_mod, ih (by omega), Nat.mod_add_mod, Nat.add_assoc]
   simpa only [hx.2.1] using phase t (Nat.le_refl t)
 
+/-- An invariant is preserved as far as the last positive input. -/
+theorem lastLabel (r : Reader n) (step : ∀ x, 2 < x → r.label (tick 14031 x) = r.label x)
+    {x t e : Nat} (via : Via x t e) : r.label x = r.label e := by
+  have same (i : Nat) (hi : i < t) :
+      r.label x = r.label (run 14031 x i) := by
+    induction i with
+    | zero => rfl
+    | succ i ih =>
+      have next := via.2.2.2 _ hi
+      have pos := via.2.2.2 i (by omega)
+      rw [run] at next ⊢
+      have large : 2 < run 14031 x i := by
+        rcases show run 14031 x i = 1 ∨ run 14031 x i = 2 ∨ 2 < run 14031 x i
+          by omega with h | h | h
+        · rw [h, show tick 14031 1 = 0 by decide +kernel] at next
+          omega
+        · rw [h, show tick 14031 2 = 0 by decide +kernel] at next
+          omega
+        · exact h
+      exact (ih (by omega)).trans (step _ large).symm
+  rw [← via.2.2.1]
+  exact same _ (Nat.sub_lt via.1 (by decide))
+
+theorem modulus_three {g : Nat} (hg : 2 ≤ g) (dvd : g ∣ 3) : g = 3 := by
+  have small := Nat.le_of_dvd (by decide : 0 < 3) dvd
+  rcases show g = 2 ∨ g = 3 by omega with h | h
+  · subst g
+    exact False.elim (by revert dvd; decide)
+  · exact h
+
 /-! A checked four-bit table for replaying many orbit segments. -/
 
 private def block (q : State) (p : Nat) : Nat → Nat × State
@@ -288,7 +318,7 @@ private theorem Distinguishes.distinct {a b : Row} (hab : Distinguishes m a b)
   | clock => exact clk law diff
   | both => exact Or.elim law (fun h => sep h diff.1) (fun h => clk h diff.2)
 
-private theorem count (xs ys : List (Fin n)) (nd : xs.Nodup) (sub : xs ⊆ ys) :
+theorem countStates (xs ys : List (Fin n)) (nd : xs.Nodup) (sub : xs ⊆ ys) :
     xs.length ≤ ys.length := by
   induction xs generalizing ys with
   | nil => simp
@@ -311,6 +341,6 @@ theorem Valid.bound (h : Valid m rows) (r : Reader n) (law : m.Law r) : rows.len
     rw [List.Nodup, List.pairwise_map]
     exact h.2.imp_of_mem fun {a b} ha hb diff => Distinguishes.distinct diff (h.1 a ha) (h.1 b hb) r law
   have sub : states ⊆ List.finRange n := by intro x _; simp
-  simpa only [states, List.length_map, List.length_finRange] using count _ _ nd sub
+  simpa only [states, List.length_map, List.length_finRange] using countStates _ _ nd sub
 
 end OELRoutes
