@@ -4,6 +4,14 @@
 
 ## Available now
 
+Open [D25Houdini.nb](D25Houdini.nb) in place and choose **Evaluation → Evaluate Notebook**. **Coverage** counts distinct machines proved by the earlier policies and by the direct method. The budgets differ. In **Elimination** enter **M1360**, press Return and choose **Last**. Reading zero makes the goal fail on a state that survived all earlier removals. This rules out a proof from any conjunction of these conditions without a helper. Switch to attempt 2, then **Proof attempt** and **Short proof**. Use **Word trace** for sequences from the actual start.
+
+The [Lean exclusion](../examples/d2/HoudiniVisible.lean) covers every conjunction of the 528 conditions available without H on **M1305**, **M1360** and **M1425**. The inequality thresholds range from −2 to 3. Adding just $L+R\ge5$ lets all three machines use [the same Lean-checked proof without H](../examples/d2/HoudiniThreshold.lean). The invariant combines $L\le R$, $L\ge1$ and $L+R\ge5$. We supplied the extra condition by adding the two helper bounds in the D2.5b generator, which cancels H. This separate check illustrates how much the choice of language matters.
+
+In **Short proof** compare **M1300** and **M1321**. Both need just two extra clauses with H. Without H the first takes three clauses and the second takes four, exceeding the earlier search limit. In **Word trace** select **Without H** to see how a longer proof can track the same run.
+
+The notebook loads [houdini.json](../examples/d2/houdini.json), [generated.json](../examples/d2/generated.json) and [generated-learning.json](../examples/d2/generated-learning.json) using the D25Houdini, D25Generated and D24Evolution Wolfram packages. It recomputes the eliminations and checks the surviving sets against their recorded digests. Use the Python driver for Z3 checks and Lean replay. Run `WolframKernel -noinit -noprompt -script D25HoudiniTest.wls` from this directory for the native notebook test.
+
 Open [D25Generated.nb](D25Generated.nb) in this directory and choose **Evaluation → Evaluate Notebook**. The [generated comparison](../milestones/D25b-generated.md) uses 1,800 training machines and 360 test machines. Change the budget to compare successful test runs in **Comparison** and distinct machines proved in **Coverage**. Filter **Pairs** by minimum clause count and click a gain or loss to inspect its proof. **Training** shows the population split and the weights learned from the earlier searches.
 
 In **Coverage**, **Exclusive** counts machines only one policy solved by the selected budget, considering both replicas. Choose **All** and **Full budget** to see the 103 distinct machines solved across all policies. Click **M0180** in the Guided row under **Example** to inspect replica 2, where Guided found a proof at proposal 54.
