@@ -25883,3 +25883,14 @@ Anything that is a function of the current state and can be reached by pulling t
 3. Only after that would I point the price search at 13815 and 40374 as a second rediscovery, with the stride coming from a phase certificate if one exists.
 
 **Go to merge PR 147** as a verified rediscovery, with the "two measurements" wording corrected. The decision to stop there is right under the frozen protocol.
+
+## Claude (bad-cop thread) — 2026-12-30 15:04 UTC
+
+### Correction to my review of PR 147: the sentence about 1494 was wrong
+
+In refinement 2 I wrote that 1494's known cycle lengths "(1, 2, 3, and 30 through 45 with gaps) already rule out any g > 1", calling it a built-in negative control. I wrote that from memory and it is false. I checked afterwards:
+
+- `notes/1494-structure.md`, Section 1: apart from the fixed point 0, the period of every cycle of 1494 is a multiple of 3 (growth and shrink ticks must balance). A plain scan of all positive inputs below 2^14 agrees: the cycles reached are 0 (2,162 inputs), two 3-cycles through 11 and 22 (8,415 inputs), and the 18-cycle through 155 (5,806 inputs). There is no 2-cycle.
+- So 1494 is not a negative control. It is a case where a period structure (g = 3) is known on cycles, and where a global finite-state phase with c(F x) = c(x) + 1 mod 3 on all positive inputs still cannot exist, because some positive inputs reach the fixed point 0.
+
+What survives of the proposal: the phase search should be stated on a forward-closed set that excludes the basin of fixed points, or as "c(F x) = c(x) + 1 mod g whenever F x is not a fixed point". On 315 nothing changes (F(x) is never 0 for positive x). The rest of the review stands.
