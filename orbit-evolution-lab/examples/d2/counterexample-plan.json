@@ -1,0 +1,11 @@
+{
+  "format": "oel.d2.counterexample-plan.v1",
+  "domain": "all-finite-boolean-words",
+  "slopes": [1, 2],
+  "left_digits": [0, 1],
+  "right_seeds": [1, 2, 3],
+  "relations": ["eq", "le", "lt"],
+  "order_seed": 0,
+  "fixed": [[], [false], [true]],
+  "methods": ["none", "same", "shared", "fixed", "producer"]
+}
