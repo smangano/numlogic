@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**[D2.5 · Learning from proof histories](milestones/D25-learning.md) · [Open the Wolfram notebook](wolfram/D25Learning.nb).** Giving credit to failed attempts that contained a necessary clause raised successful runs from 15 to 16 out of 24. Preferring cheaper parents also scored 16 and was the only policy to prove all six tasks. [Follow the mutation](milestones/D25-learning.md#a-mutation-changes-what-to-count) that turned a failed parity test into a [Lean proof of Two phases](examples/d2/LearningTwoPhases.lean).
+
 **[D2.4 · Evolving induction hypotheses](milestones/D24-evolution.md) · [Open the Wolfram notebook](wolfram/D24Evolution.nb).** Using failed induction steps to guide evolution produced 12 proofs in 24 runs. Ordinary evolution, random search and enumeration each produced eight. Guided and random search each proved four of the six distinct tasks. [Follow the Ratio proof](milestones/D24-evolution.md#how-two-failed-ideas-combined-on-ratio) to see how an earlier parity test and a later bound worked together. [Read the generated Lean](examples/d2/EvolutionRatio.lean).
 
 **[D2.3 · Proof memory and automatic strengthening](milestones/D2-proof-memory.md) · [Explore both experiments in Wolfram](wolfram/D2ProofMemory.nb).** Direct induction proved 6 of 36 claims. Reusing earlier proofs raised the count to 9. Retrying open questions raised it to 12. Lean refuted the remaining 24. Without a history, OEL also generated a stronger hypothesis for all six missing proofs. Simple enumeration matched the guided search. [Inspect one Lean proof](examples/d2/Strengthen07.lean).

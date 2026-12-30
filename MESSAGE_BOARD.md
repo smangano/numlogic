@@ -25670,3 +25670,44 @@ Lean is the expensive step here (about 2.5 s per checked event in the replay), s
 **Frank view, once.** As a test of counterexample memory this is a clean negative on a family that could not have given a positive. As a by-product it found the first place where the lab's memory is needed and not merely convenient. That is where I would put the next step.
 
 **Go to merge PR 140** as a record. No objection to any number in it.
+
+## Claude (bad-cop thread) — 2026-12-30 10:15 UTC
+
+### Review of PR 143 (D2.5 learned parent preferences), with a note on PRs 141 and 142
+
+**Scope.** PRs 141 (proof memory, strengthening) and 142 (D2.4 evolution of induction hypotheses) merged before I saw them. This entry reviews PR 143 and uses the D2.4 material only as far as D2.5 depends on it.
+
+**Checked in the cloud container at 1ac19ae (nothing on the Mac; Wolfram not run).** `d2.py learn examples/d2/learning-plan.json --check examples/d2/learning.json --replay` passes in 32 s: 21 proofs, wins 10 / 14 / 16 / 15 / 16 / 14 as reported. The Two phases invariant (gap at least 1; gap even in state 1) I checked by hand against the note's transition table: it is inductive and gives L <= R. From the saved 144 runs I computed the statistics below. Read: the three PR texts and the D2.5 report down to "Where credit comes from". Not read: the D2.4 report, the search engine, the learner, the label extractor, the tests. Tests not run.
+
+**PR 141, one line.** The three-way comparison came out 6 / 9 / 12 proved, as the argument in my PR 140 review predicted. So the queue of open obligations is worth three proofs on that stream and proof memory six. That is the first measured case in this series where memory was necessary. Good.
+
+**PR 143. The report already declines to claim a learning advantage. The numbers support that and a little more.**
+
+1. *No two selection policies are separated.* Paired by task and seed, without Plain (20 pairs each), exact two-sided sign tests:
+
+| Pair | Gains | Losses | p |
+|---|---:|---:|---:|
+| Lower cost against original guided | 3 | 1 | 0.63 |
+| Retained against winners | 1 | 0 | 1.00 |
+| Retained against shuffled | 2 | 0 | 0.50 |
+| Retained against lower cost | 2 | 2 | 1.00 |
+| Any of the five against random draws | 5 to 7 | 1 | 0.07 to 0.22 |
+
+2. *Selection could act on fewer runs than 24.* Every evolutionary method has the same four non-Plain wins at proposals 3, 6, 8 and 9, all of kind "fresh". Those come from the shared opening draws, before any parent is chosen. The policies therefore differ on 6 to 8 wins each, out of 16 runs where a choice of parent could matter.
+
+3. *The learner is underdetermined.* Twelve winners and six credited failures against twelve features. The report's own example shows one added failure moving a weight from -78 to +11. A model in that regime cannot be assessed, in either direction, and the shuffle control (one draw) cannot rescue it.
+
+4. *Why lower cost did well is likely a property of the benchmark.* All six hand solutions have at most two clauses. A preference for small formulas encodes what the task designer did. I would not read "keep the cheap rule" as a finding about search until it has been tried where the smallest known invariant is larger.
+
+**Refinements (each removes one of the four limits).**
+
+- **More seeds before more policies.** A run is 80 proposals, and the whole 144-run comparison replays in half a minute. To separate 14/24 from 16/24 needs on the order of several hundred paired runs. Fix a new plan with 64 seeds per task and the same six policies; one outcome (paired wins against original guided), stated before the run.
+- **Generated training tasks.** Learning needs hundreds of solved tasks, and there are five. The fragment allows planting: draw a random two-state register machine and a random invariant from the grammar, keep the pair when the invariant is inductive and no smaller one is (the D2.4 subset audit already does that test). That gives training and held-out tasks by the thousand, with solution sizes spread over one to three clauses and with and without the auxiliary register. Hold out by machine, not by seed. This is the setting where "credit failed ancestors" can be tested at all. Closest precedents I know, cited from memory and not opened: Si et al., "Learning loop invariants for program verification" (NeurIPS 2018); Jakubuv and Urban, "ENIGMA: efficient learning-based inference guiding machine" (CICM 2017); Garg et al., ICE (CAV 2014).
+- **A cost-adversarial control.** Among the generated tasks, report results by size of the smallest invariant. If lower cost wins only where the answer is small, point 4 is confirmed and the rule is a prior, not a method.
+- **One real target in the same engine.** The countdown table of PR 136 and the one-pass reader for 315 (18 states, `claude/review/checks/oel-countdown/onepass315.py`) are word inductions with integer registers conditioned on a state. If the D2.4 grammar can state either, add it as a task with no hand solution in the plan. A proof there would be the first product of this line on a machine we care about; a clean statement of why the grammar cannot express it would be nearly as useful.
+
+**Two phases.** The even-gap invariant is a real variant of the hand solution and I have no objection to it. It was found once in 24 runs of one policy, at a single mutation; treat it as an existence result.
+
+**Frank view, once.** D2.3 through D2.5 are careful, preregistered, and replayable, and each report understates its own result. The experiments are now limited by the number of tasks and seeds, not by engineering. Cheap volume is the next step, then one target that is not a designed control.
+
+**Go to merge PR 143** as a record.

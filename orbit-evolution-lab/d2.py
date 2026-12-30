@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from oel import d2lang, d2lean, d2memory_cli, d2proof, d2proofmemory, d2screen, d2strengthen
-from oel import d24, d24lang, d24lean
+from oel import d24, d24lang, d24lean, d25
 from oel.__main__ import read
 
 HERE = Path(__file__).resolve().parent
@@ -65,6 +65,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
+    learn = commands.add_parser("learn", help="rank parents from the D2.4 proof histories")
+    learn.add_argument("plan")
+    level = learn.add_mutually_exclusive_group()
+    level.add_argument("--check", help="reconstruct all training folds and decisions")
+    level.add_argument("--models", action="store_true", help="fit only, without a new search")
+    learn.add_argument("--replay", action="store_true", help="with --check, replay in Lean")
     evolve = commands.add_parser("evolve", help="search for D2.4 word invariants")
     evolve.add_argument("plan")
     mode = evolve.add_mutually_exclusive_group()
@@ -104,6 +110,18 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "learn":
+            inputs = (read(args.plan), read(EXAMPLES / "evolution.json"),
+                      read(EXAMPLES / "evolution-deletions.json"))
+            if args.check:
+                print(encode(d25.verify(*inputs, read(args.check), replay=args.replay)), end="")
+            elif args.replay:
+                raise ValueError("--replay requires --check")
+            elif args.models:
+                print(encode(d25.train(*inputs)), end="")
+            else:
+                print(d24.encode(d25.run(*inputs)), end="")
+            return
         if args.action == "evolve-deletions":
             print(encode(d24.deletions(read(args.plan), read(args.report))), end="")
             return
