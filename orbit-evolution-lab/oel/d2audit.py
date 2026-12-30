@@ -13,7 +13,9 @@ KINDS = {
     "program": ("saved",), "protect": ("protected",), "release": ("released",),
     "attempt": ("proved", "refuted", "open", "rejected", "error"),
     "composition": ("proved", "rejected", "error"),
+    "weakening": ("proved", "rejected", "error"),
 }
+DERIVATIONS = {"composition": 2, "weakening": 1}
 
 
 def require(ok, message):
@@ -67,7 +69,8 @@ def _inspect(e, prior, replay):
         require(same(program, claim.get("law", claim.get("program"))), "claim mismatch")
     goal = {"protect": "review", "release": "review", "program": "program",
             "import": "program", "note": "note",
-            "composition": "word", "attempt": "word" if claim and "law" in claim else "deadline"}
+            "composition": "word", "weakening": "word",
+            "attempt": "word" if claim and "law" in claim else "deadline"}
     require(e["goal"] == goal[kind], "goal mismatch")
     if kind == "attempt":
         require(claim is not None, "missing claim")
@@ -77,15 +80,16 @@ def _inspect(e, prior, replay):
         require(same(e["response"], d2response.check(earlier, claim)), "incorrect failure response")
     if kind == "program":
         require(program is not None, "missing program")
-    if kind not in ("attempt", "composition"):
+    if kind != "attempt" and kind not in DERIVATIONS:
         require(claim is None and (kind == "program" or program is None), "unexpected claim or program")
     if kind != "attempt":
         require(packet is None, "unexpected packet")
-    if kind == "composition":
-        left, right = e["requested"]
-        before(left)
-        before(right)
-    if kind != "composition" or status != "proved":
+    if kind in DERIVATIONS:
+        require(type(e["requested"]) is list and len(e["requested"]) == DERIVATIONS[kind],
+                "wrong number of requested premises")
+        for n in e["requested"]:
+            before(n)
+    if kind not in DERIVATIONS or status != "proved":
         require(not e["premises"], "unearned proof dependency")
     if status not in d2memory.CHECKED:
         require(e["source"] is None and e["checker"] is None and e["witness"] is None,
@@ -96,10 +100,10 @@ def _inspect(e, prior, replay):
         return
     require(e["checker"] == weighted_kernel._PIN and e["basis"] == d2memory.basis(),
             "incompatible checker or semantics")
-    if kind == "composition":
-        require(e["premises"] == [left, right], "premise substitution")
-        a, b = (d2memory._direct(before(n)) for n in e["premises"])
-        conclusion, source, targets = d2compose.render(a, b)
+    if kind in DERIVATIONS:
+        require(e["premises"] == e["requested"], "premise substitution")
+        render = d2compose.render_weaken if kind == "weakening" else d2compose.render
+        conclusion, source, targets = render(*(d2memory._direct(before(n)) for n in e["premises"]))
         require(same(conclusion, claim) and e["witness"] is None, "wrong derived claim")
     else:
         source, targets, (verdict,) = d2lean.render([(claim, packet)])

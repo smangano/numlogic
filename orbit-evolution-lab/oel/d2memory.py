@@ -169,18 +169,27 @@ class Memory(d2journal.Journal):
         return self._finish(item, start)
 
     def compose(self, left, right, *, title, origin):
+        return self._derive("composition", [left, right], title, origin)
+
+    def weaken(self, event, *, title, origin):
+        return self._derive("weakening", [event], title, origin)
+
+    def _derive(self, kind, requested, title, origin):
         start = monotonic_ns()
-        item = _item("composition", "word", "proved", title, origin)
-        item["requested"] = [left, right]
-        first, second = self.get(left), self.get(right)
+        item = _item(kind, "word", "proved", title, origin)
+        item["requested"] = requested
+        records = [self.get(n) for n in requested]
+        render, reason = {
+            "composition": (d2compose.render, "Transitivity of ≤ on integers."),
+            "weakening": (d2compose.render_weaken, "A strict inequality implies its weak form."),
+        }[kind]
         try:
-            a, b = _direct(first), _direct(second)
-            claim = d2compose.conclusion(a, b)
+            claim, source, targets = render(*(_direct(e) for e in records))
             item.update(claim=claim, program=claim["law"])
-            _, source = d2compose.compose(a, b)
-            item.update(source=source, premises=[left, right], reason="Transitivity of ≤ on integers.")
+            d2lean._check_generated(source, targets)
+            item.update(source=source, premises=requested.copy(), reason=reason)
         except ValueError as err:
-            item.update(status="rejected", failed="composition", reason=str(err))
+            item.update(status="rejected", failed=kind, reason=str(err))
         except (RuntimeError, OSError, RecursionError) as err:
             item.update(status="error", failed="checker", reason=str(err))
         return self._finish(item, start)

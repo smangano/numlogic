@@ -1,28 +1,29 @@
-"""D2.3 reuse of two D2.2 induction proofs on the same finite word.
+"""D2.3 reuse of direct D2.2 induction proofs on the same finite word.
 
-Only weak inequalities with identical ordered definitions and a syntactically
-identical middle fold (including its seed) are accepted. No renaming, domain
-conversion, or appeal to sampled equality is implicit in this rule.
+Weakening changes only < to ≤. Transitivity requires matching ordered
+definitions and an identical middle fold, including its seed.
 """
 from copy import deepcopy
 
 from . import d2lean, d2proof
 
 
-def _premise(packet):
+def _premise(packet, relation):
     if type(packet) is not dict or packet.get("kind") != "induction":
         raise ValueError("expected a D2.2 induction packet")
     claim = packet.get("claim")
     d2proof.submission(claim, packet)
     law = claim["law"]
-    if law["body"][0] != "le":
+    if law["body"][0] != relation:
+        if relation == "lt":
+            raise ValueError("weakening requires a strict word inequality")
         raise ValueError("transitivity requires weak word inequalities")
     return law
 
 
 def conclusion(left_packet, right_packet):
     """Preview the derived claim. Valid packet shapes are no proof of truth."""
-    left, right = _premise(left_packet), _premise(right_packet)
+    left, right = _premise(left_packet, "le"), _premise(right_packet, "le")
     if left["defs"] != right["defs"]:
         raise ValueError("transitivity requires identical ordered definitions")
     if left["body"][2] != right["body"][1]:
@@ -53,5 +54,37 @@ end D2Composition
 def compose(left_packet, right_packet):
     """Replay both premises and prove their transitive consequence in Lean."""
     claim, source, targets = render(left_packet, right_packet)
+    d2lean._check_generated(source, targets)
+    return claim, source
+
+
+def weaken_conclusion(packet):
+    """Preview the weaker claim with both folds and their seeds unchanged."""
+    law = deepcopy(_premise(packet, "lt"))
+    law["body"][0] = "le"
+    return {"law": law}
+
+
+def render_weaken(packet):
+    """Generate both the strict induction and its consequence for replay."""
+    claim = weaken_conclusion(packet)
+    source, targets, _ = d2lean.render([(packet["claim"], packet)])
+    _, left, right = claim["law"]["body"]
+    source += f"""
+namespace D2Weakening
+
+theorem result (x : Bits) :
+    x.foldl D2Trial0.left ({left[2][1]}) ≤ x.foldl D2Trial0.right ({right[2][1]}) :=
+  Int.le_of_lt (D2Trial0.result x)
+
+end D2Weakening
+"""
+    targets.append("D2Weakening.result")
+    return claim, source, targets
+
+
+def weaken(packet):
+    """Check the direct strict premise and its weakening together in Lean."""
+    claim, source, targets = render_weaken(packet)
     d2lean._check_generated(source, targets)
     return claim, source

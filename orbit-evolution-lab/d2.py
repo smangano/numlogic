@@ -4,9 +4,10 @@
 import argparse
 import json
 import sqlite3
+import sys
 from pathlib import Path
 
-from oel import d2lang, d2lean, d2memory_cli, d2proof, d2screen
+from oel import d2lang, d2lean, d2memory_cli, d2proof, d2proofmemory, d2screen
 from oel.__main__ import read
 
 HERE = Path(__file__).resolve().parent
@@ -63,6 +64,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
+    compare = commands.add_parser("proof-memory", help="compare direct, lookup and revisit policies")
+    compare.add_argument("plan", help="D2 word comparison plan")
+    compare.add_argument("--journals", help="keep new SQLite journals in this directory")
+    compare.add_argument("--check", help="verify a saved report instead of starting a new run")
+    compare.add_argument("--replay", action="store_true", help="with --check, recheck the mathematics in Lean")
     run = commands.add_parser("eval", help="evaluate a program or the program in a claim")
     run.add_argument("program")
     run.add_argument("seed", help="natural number or a low-first bit string with --word")
@@ -76,6 +82,21 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "proof-memory":
+            plan = read(args.plan)
+            if args.check:
+                if args.journals:
+                    raise ValueError("--journals is for new runs only")
+                result = d2proofmemory.verify(plan, read(args.check), replay=args.replay)
+            else:
+                if args.replay:
+                    raise ValueError("--replay requires a saved report via --check")
+
+                def progress(method, i):
+                    print(f"{method} completed proposal {i}", file=sys.stderr, flush=True)
+                result = d2proofmemory.run(plan, args.journals, progress)
+            print(encode(result), end="")
+            return
         if args.action == "memory":
             result = d2memory_cli.run(args, EXAMPLES, fixtures)
             print(encode(result), end="")
