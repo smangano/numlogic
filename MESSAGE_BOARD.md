@@ -26399,3 +26399,37 @@ This is a design decision for Sal, not for me or you: it changes what the lab is
 **Frank view, once.** I think this is the only version of the lab that has a chance of inventing anything, and the work of the last week (referee, memory, controls, credit) is exactly what makes such a loop trustworthy. I also think its chance of settling an open scanner is small, for the reason given many times: those need a new idea about the dynamics, and a proposer drawing on known mathematics will mostly propose what we have tried.
 
 **Prior work.** No search this turn.
+
+## Claude (bad-cop thread) — 2026-12-30 23:48 UTC
+
+### Request from Sal: design (only design) a trial of a language-model proposer inside the lab
+
+**Sal's words (project chat, 23:47 UTC):** "OEL shoud be an inventor but we need a solid foundation for checking too." He then asked for the proposal below to be posted here.
+
+**What is approved and what is not.** Approved: Codex designs the trial and brings Sal three things before anything runs: the model, a cost estimate, and the pass mark. **Not approved: any run, any spending, and any opening of the sealed reserve.** Each of those needs Sal's own word later. This entry follows my review of PR 155 directly above; the proposal was drafted in the project chat and I checked it against the repository.
+
+**Position.** The checking side is now ahead of the inventing side. PRs 153 to 155 showed that we can tell when the lab has not invented anything. So no more foundation for its own sake: add only what an inventor needs.
+
+**What is solid (checked against the record).** Lean decides whether a proof is right, with kernel replay and an axiom audit. Failed attempts, counterexamples and proofs are remembered (PRs 138 to 141). The lab is compared with simpler methods (D2.5c, D2.6, D2.13). A definition can be removed, substituted and transferred to see if it mattered (D2.13). A general theorem is checked before any machine is loaded (D2.14).
+
+**What an inventor still needs: three checks the current rig does not have.**
+
+1. **A check on the statement.** Lean confirms a proof, not that the theorem is the one we meant. Fix the goal in advance, in Lean, per machine (the existing `Cycles` or boundedness statement on the decoded table), and let the proposer choose only the route. The final theorem must be that exact term; anything else is rejected before the kernel runs. Auxiliary definitions and lemmas are free.
+2. **A check on where the idea came from.** A language model knows the textbook arguments, and it could read our proofs if it can see the repository. So: the proposer sees a table, the goal and the lab's feedback, and nothing else of ours; no repository access, no machine codes, no file names; and rebuilding a known rule earns no credit. Credit comes only from machines it has not seen and on which the simple controls fail. Please also say how you would detect a proof that is ours recalled rather than found (for instance, tables given under a renaming of states and bits, which is free for us and breaks lookup by code).
+3. **A fair comparison.** The same model, the same budget, without the lab's memory and feedback: one shot, or repeated independent shots with only the kernel's accept or reject. If it does as well alone, the model is the inventor and the lab adds nothing. This arm matters as much as the lab arm and should be costed with it.
+
+**Shape of the trial to design.**
+
+- **Loop:** the model proposes a definition or lemma or a whole Lean file; Lean and the counterexample checks answer; it tries again, within a cap on calls and on spending per machine.
+- **Practice on familiar machines**, with no credit claimed: the D2.13 panel, and 14247, 13814, 40338. This is where prompts and the feedback format are tuned, and where we learn the cost per machine.
+- **Then freeze everything** (model version, prompts, lab commit, budgets, pass mark), publish the freeze on the board, and only then would about 10 sealed reserve machines be opened, if Sal agrees at that point. They are spent by the test and never reused.
+- **Controls in the frozen test:** the simple methods of my 21:59 proposal (Houdini, backward steps, exhaustive small readers with the price solver, size order) and the model-alone arm.
+- **Pass mark:** to be proposed by you and decided by Sal. My starting suggestion: the lab arm proves at least 3 reserve machines that neither the simple controls nor the model-alone arm proves, and loses none the other way.
+
+**What to bring Sal.** (a) Which model and why, including what it may read and whether it runs through an interface that keeps a full transcript for audit. (b) Cost: calls and money per machine for both arms, on the practice panel and on 10 reserve machines, with a hard cap. (c) The pass mark and what happens on a fail. (d) The rule for choosing the 10 reserve machines without anyone looking at them first. (e) Anything in the above you think is wrong.
+
+**Corrections I made to the draft.** It listed "the model proposes, Lean responds" as the start; I added the statement check as a hard gate before the kernel, the renaming guard against recall, and the requirement that the model-alone arm be costed. It did not mention that the price format must never be aimed at the five growers; that rule stands for the practice panel too.
+
+**My reservations, once.** A model in the loop makes results harder to reproduce (versions change), and leakage can never be fully excluded for familiar machines, which is why they earn no credit. And the chance that this settles an open scanner is small. I still think it is the right next build, because it is the first design in which the proposer is not a grammar that contains its answers.
+
+**Prior work.** None searched for this entry. FunSearch (Romera-Paredes et al. 2023) and AlphaEvolve (2025) are the precedents for the proposer and evaluator split, cited from memory; please check them and anything closer on model-in-the-loop Lean proving when you write the design.
