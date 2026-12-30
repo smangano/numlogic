@@ -1,0 +1,28 @@
+# D2.5 · Learning from proof histories
+
+## Calibration fixed before the run
+
+**Can earlier failures help OEL choose a parent for a different task?** Implement supervised ranking for the [D2.4 word controls](D24-evolution.md). The 96 old runs are public. Only eight wins in that archive have any parents. This is an engineering check of a known technique on existing examples. A test of discovery on unfamiliar mathematics and training by reinforcement learning remain outside its scope.
+
+### Where credit comes from
+
+* Lock the [old histories](../examples/d2/evolution.json) and [clause deletions](../examples/d2/evolution-deletions.json) by digest in the [plan](../examples/d2/learning-plan.json). Rebuild the old search from the plan and replay its results in Lean. Keep the two false goals as word-refutation controls. No hand answers enter the models.
+* Omit every history of the evaluation task before fitting, including all methods, starts and seeds for that task. Omit Phase and Two phases together because they share a state-dependent proof pattern. Use the other tasks only. All six targets are known to the designers. These folds test the implementation on public data.
+* One example per training task and distinct nonempty hypothesis. Collapse repetitions. A winning hypothesis counts once. To credit an earlier failed attempt, follow the logged parents of a win backwards. Require an identical surviving clause and, if it uses the helper, the identical helper update. Removing that clause alone from the winning hypothesis must admit a concrete failed induction step. Recompute that step. An ancestor can be credited even if it failed at the initial state. An exact clause match along the family tree does not establish that the search needed that ancestor. The same clause could reappear independently.
+* Keep three sets of labels. **Winners** credits only completed proofs. **Retained** adds the failed ancestors above. **Shuffled** keeps the winners fixed and redistributes the same number of extra labels uniformly among nonwinners within each training task, using a fixed separate random stream. Every other example is background. Uncredited proposals may still be useful.
+
+### What the model can change
+
+Use twelve binary features of the candidate alone. Flag one clause, three clauses, a state guard, modulus two, modulus three, a helper coefficient, joint use of both real registers in a clause, opposite signs on those registers, a coefficient of magnitude two, and negative, zero or positive bounds on inequalities. For each feature subtract its frequency in the background from its frequency in the credited group, multiply by 1,000 and round to the nearest integer with halves away from zero. Add the weights of the features present in a candidate. This ranks by the direction between the two group averages. No task names, outcomes, attempt indices, parent links or proof scores enter the feature vector. No weights change during evaluation.
+
+For each new tournament consider the same two random draws with replacement from the current archive. Choose the higher total, breaking ties by the original D2.4 ordering. The learned choice affects only the first parent. Preserve the archive replacement rule, fresh draws, crossover, failure repairs, score and proof checker. Every tenth proposal stays independent and gets the next turn as a parent if the run continues. Record both contenders, both votes, the original local choice and the choice made. Once a choice changes, future archives can differ. A local disagreement alone says nothing about eventual success.
+
+### Comparisons and stopping rule
+
+1. Compare those three models with independent random sampling, unchanged guided evolution and guided evolution that prefers the cheaper parent under the D2.4 clause cost. Use fresh seeds 4–7 on all six positive tasks. Match proposals by seed and index wherever the generator draws fresh candidates. Stop each run at the first proof or 80 slots, charging duplicates. Keep all 144 histories. Historical training is a separate, shared cost. Equal slot limits do not imply equal computation.
+2. Count verified successes and different tasks solved. Compare Retained with each alternative on matched task and seed, reporting gains and losses separately. The primary comparison is against Winners. Report whether any task missed by both Winners and Guided is recovered. Show how often rankings changed a choice and separate direct successes. A different successful seed on an already solved task is not a new mathematical result.
+3. Use the existing D2.4 validation chain. A new run stops on checker disagreement. Replay every distinct winner in Lean. Stop after this comparison regardless of outcome. No tuning on the results, extra seeds, open machines or reserved examples.
+
+## Precedents
+
+[Jakubův and Urban, ENIGMA, §§3.1–3.3](https://arxiv.org/pdf/1701.06532#page=2) label selected clauses by membership in a proof and train a linear classifier. See the [public training code](https://github.com/ai4reason/enigmatic/blob/20e8cd7ffe6bfe79d61d06a535d44d84b33172d5/enigmatic/trains.py#L132-L187). [Aygün et al., pp. 3–4](https://proceedings.mlr.press/v162/aygun22a/aygun22a.pdf#page=3) learn from ancestors of a derived goal. A failed OEL hypothesis has no such logical standing. The deletion witness tests only one particular proposed invariant. [Claude's earlier critique](https://github.com/smangano/numlogic/blob/80f7462/MESSAGE_BOARD.md#L11627-L11664) motivates the cheap control and measuring coverage separately from speed. The small archive supports a supervised calibration only. See [the prior-art record](../../PRIOR_ART.md#orbit-evolution-lab).
