@@ -19,13 +19,15 @@ _MAX_PRICE = 10**9
 _MAX_NODES = 2 * 2 * 4**2 * 5**2
 
 
-def validate(args):
+def validate(args, *, max_states=5):
     if type(args) is not dict or set(args) != {"next", "pay", "end", "gap"}:
         raise ValueError("expected next, pay, end and gap")
     if type(args["gap"]) is not int or args["gap"] not in (1, 2):
         raise ValueError("expected a gap of one or two")
-    if type(args["end"]) is not list or not 1 <= len(args["end"]) <= 5:
-        raise ValueError("expected a reader with one to five states")
+    if type(max_states) is not int or not 1 <= max_states <= 24:
+        raise ValueError("invalid state budget")
+    if type(args["end"]) is not list or not 1 <= len(args["end"]) <= max_states:
+        raise ValueError("reader exceeds the state budget or is empty")
     n = len(args["end"])
     for field, size, lo, hi in (("next", 2*n, 0, n-1), ("pay", 2*n, 1, _MAX_PRICE),
                                 ("end", n, 0, _MAX_PRICE)):
@@ -35,8 +37,8 @@ def validate(args):
             raise ValueError(f"invalid price reader field {field}")
 
 
-def _binding(rows, args):
-    validate(args)
+def _binding(rows, args, max_states=5):
+    validate(args, max_states=max_states)
     return [*_scanner(rows), args["gap"], len(args["end"]),
             *args["next"], *args["pay"], *args["end"]]
 
@@ -132,9 +134,9 @@ def _graph(rows, args):
             [(u, v, w) for u, v, w in edges if v in live], ends, sorted(live))
 
 
-def produce(rows, args):
+def produce(rows, args, *, max_states=5):
     """Find the tightest prefix bounds by integer longest-path relaxation."""
-    binding = _binding(rows, args)
+    binding = _binding(rows, args, max_states)
     roots, edges, ends, nodes = _graph(rows, args)
     best = dict(roots)
     for _ in nodes:
@@ -152,9 +154,10 @@ def produce(rows, args):
     return {"binding": binding, "nodes": [[*u, best[u]] for u in nodes]}
 
 
-def check(rows, args, body):
+def check(rows, args, body, *, max_states=5):
     """Check all local inequalities without solving for the credits."""
-    binding = _binding(rows, args)
+    binding = _binding(rows, args, max_states)
+    limit = 2 * 2 * 4**2 * max_states**2
     if type(body) is not dict or set(body) != {"binding", "nodes"}:
         raise ValueError("expected price binding and nodes")
     data = body["binding"]
@@ -162,7 +165,7 @@ def check(rows, args, body):
             any(type(v) is not int for v in data) or data != binding):
         raise ValueError("wrong price claim or scanner")
     entries = body["nodes"]
-    if type(entries) is not list or not 1 <= len(entries) <= _MAX_NODES:
+    if type(entries) is not list or not 1 <= len(entries) <= limit:
         raise ValueError("invalid price certificate size")
     roots, edges, ends, nodes = _graph(rows, args)
     if len(entries) != len(nodes):
@@ -171,7 +174,7 @@ def check(rows, args, body):
     for u, row in zip(nodes, entries):
         if (type(row) is not list or len(row) != len(u) + 1 or
                 any(type(v) is not int for v in row) or tuple(row[:-1]) != u or
-                abs(row[-1]) > 2 * _MAX_NODES * _MAX_PRICE):
+                abs(row[-1]) > 2 * limit * _MAX_PRICE):
             raise ValueError("invalid price node or credit")
         bound[u] = row[-1]
     if any(bound[u] != c for u, c in roots.items()):
