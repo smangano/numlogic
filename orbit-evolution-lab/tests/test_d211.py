@@ -35,6 +35,15 @@ class Gaps(unittest.TestCase):
         for x in seeds:
             self.assertEqual(d211._tick(x), scanner.tick(rows, x), x)
 
+    def test_axiom_audit(self):
+        names = ["lift", "route"]
+        good = "'lift' does not depend on any axioms\n'route' depends on axioms: [propext, Quot.sound]\n"
+        d211lean._check_axioms(good, names)
+        for bad in (good.splitlines()[0], good.replace("route", "other"),
+                    good.replace("Quot.sound", "sorryAx"), good + good):
+            with self.assertRaises(RuntimeError):
+                d211lean._check_axioms(bad, names)
+
     def reject(self, records, reason):
         with TemporaryDirectory() as temp:
             path = Path(temp) / "gaps.csv"

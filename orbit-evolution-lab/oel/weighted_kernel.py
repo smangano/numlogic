@@ -78,11 +78,6 @@ theorem nonincrease (x : Nat) :
 
 def _audit(output, small):
     names = ["repeats", "exceptions"] + (["nonincrease"] if small else [])
-    check_axioms(output, names)
-
-
-def check_axioms(output, names):
-    """Require one axiom report per expected theorem and only standard Lean axioms."""
     lines = output.splitlines()
     if len(lines) != len(names):
         raise RuntimeError(f"unexpected Lean report: {output[:500]}")
@@ -97,7 +92,7 @@ def check_axioms(output, names):
 
 
 @contextmanager
-def _workspace(*, timeout=120):
+def _workspace():
     """Fresh Lean directory and pinned, single-threaded compiler."""
     if (_REPO / "lean-toolchain").read_text().strip() != _PIN:
         raise RuntimeError("Lean toolchain pin changed since the M11 dependency audit")
@@ -110,7 +105,7 @@ def _workspace(*, timeout=120):
 
         def run(*command, candidate=False):
             try:
-                result = subprocess.run(command, cwd=folder, env=env, timeout=timeout,
+                result = subprocess.run(command, cwd=folder, env=env, timeout=120,
                                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                         encoding="utf-8")
             except (OSError, subprocess.TimeoutExpired) as err:

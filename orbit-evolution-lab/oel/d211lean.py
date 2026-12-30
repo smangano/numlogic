@@ -66,6 +66,21 @@ set_option maxRecDepth 8192"""
     return "\n\n".join([header, *hits, *gaps, *blocks, proof, "end D211Gaps\n"])
 
 
+def _check_axioms(output, names):
+    """Audit D2.11 names locally. The M13 protocol pins weighted_kernel.py."""
+    lines = output.splitlines()
+    if len(lines) != len(names):
+        raise RuntimeError("incomplete D2.11 axiom audit")
+    for name, line in zip(names, lines):
+        if line == f"'{name}' does not depend on any axioms":
+            continue
+        prefix = f"'{name}' depends on axioms: ["
+        if not line.startswith(prefix) or not line.endswith("]"):
+            raise RuntimeError(f"unexpected Lean report: {line}")
+        if not set(line[len(prefix):-1].split(", ")) <= weighted_kernel._AXIOMS:
+            raise RuntimeError(f"unexpected axioms: {line}")
+
+
 def replay(rows):
     """Check generated paths, recombine the gaps and replay every project module."""
     source = render(rows)
@@ -83,9 +98,9 @@ def replay(rows):
              "D211Meaning.route", "D211Meaning.invariant", "D211Meaning.positiveClock"]
     audit = "import D211Meaning\n" + "".join(f"#print axioms {name}\n" for name in names)
     # The 560 packed first-hit proofs are compiled together.
-    with weighted_kernel._workspace(timeout=360) as (_, compile_module, check_modules):
+    with weighted_kernel._workspace() as (_, compile_module, check_modules):
         for name, data in modules.items():
             compile_module(name, data)
         check_modules(list(modules))
-        weighted_kernel.check_axioms(compile_module("D211Audit", audit.encode()), names)
+        _check_axioms(compile_module("D211Audit", audit.encode()), names)
     return source
