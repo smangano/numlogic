@@ -1,0 +1,10 @@
+[
+  {"task":"Plain","candidate":{"aux":[0,0,0],"clauses":[]}},
+  {"task":"Doubling","candidate":{"aux":[0,0,0],"clauses":[[-1,-1,1,0,2,1]]}},
+  {"task":"Ratio","candidate":{"aux":[0,0,0],"clauses":[[-1,-2,1,0,0,0]]}},
+  {"task":"Phase","candidate":{"aux":[0,0,0],"clauses":[[1,-1,1,0,0,1]]}},
+  {"task":"Two phases","candidate":{"aux":[0,0,0],"clauses":[[0,-1,1,0,0,1],[1,-1,1,0,0,2]]}},
+  {"task":"Mirror","candidate":{"aux":[1,1,0],"clauses":[[-1,1,0,-1,0,0],[-1,0,-1,1,0,0]]}},
+  {"task":"False start","word":[]},
+  {"task":"Broken phase","word":[0,0]}
+]
