@@ -4,6 +4,10 @@
 
 ## Available now
 
+Open [D2Counterexamples.nb](D2Counterexamples.nb) beside [D2Counterexamples.wl](D2Counterexamples.wl) and choose **Evaluation → Evaluate Notebook**. The [saved run](../examples/d2/counterexamples.json) compares five treatments of the same proposal stream. In **Overview**, vary the prefix and compare Lean calls, recorded proofs and elapsed time. **Filters** identifies disagreements and adds an untimed comparison with the shortest words available at the same pool size. **First transfer across pairs** opens a claim screened out by a word from another pair of expressions. Follow the source number to see the earlier refutation, or use **Word ledger** to find later uses. **Claim** accepts up to 64 literal bits and traces both measurements. Leave the field blank for the empty word.
+
+Use `D2CounterexamplesView[path]` to open a local report or `D2CounterexamplesData[]` to obtain the bundled data. The viewer checks the recorded links, totals and arithmetic on the words. Independent proof verification remains in the driver. Test with `WolframKernel -noinit -noprompt -script D2CounterexamplesTest.wls` from this directory.
+
 Open [D2Memory.nb](D2Memory.nb) and choose **Evaluation → Evaluate Notebook**. Keep [D2Memory.wl](D2Memory.wl) beside it. Try three views of the [saved history](../examples/d2/memory.json).
 
 1. Select #6 under **Provenance**. At history 6 the viewer shows the recorded verdict. Choose **Latest** to see the date on the full export's Lean replay receipt. The offline viewer checks the receipt's links. To check the proofs independently run `python3 -B d2.py memory verify examples/d2/memory.json --replay` in `orbit-evolution-lab/`.
