@@ -66,6 +66,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
+    directions = commands.add_parser("directions", help="D2.12 compare low-first and high-first readers on 14031")
+    directions.add_argument("--check", help="rebuild every graph, check the evidence and compare with the archive")
     gaps = commands.add_parser("gaps", help="D2.11 first hits and 401-state bounds on 14031")
     gaps.add_argument("--check", required=True, help="validate the 400-row witness CSV")
     proof = gaps.add_mutually_exclusive_group()
@@ -168,6 +170,13 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "directions":
+            from oel import d212
+            if args.check:
+                print(encode(d212.verify(read(args.check))), end="")
+            else:
+                print(d29.encode(d212.build()), end="")
+            return
         if args.action == "gaps":
             from oel import d211, d211lean
             rows, summary = d211.verify(args.check)

@@ -1,0 +1,19 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.12     Does it matter which bit the reader sees first?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. Compare the two reading orders on exactly the same starts for 14031. Click a state count in Best one cut or choose Inspect pair to reconstruct the required answers.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D212Directions.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D212Directions`D212DirectionsView","[","]"}]],"Input"],
+ Cell["Two orders, one set of inputs", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["The scanner always processes the low bits first. The change is in the reader that predicts an answer from the starting integer. Route predicts the last positive value before the first zero. Clock predicts the forced starting phase −t modulo three when the first hit takes t ticks and zero has phase 0.", "Text"],
+ Cell["Only first hits give answers here. The paths stop at the first zero, the first nonzero repeat or tick 1,024. Allowing arbitrary answers on the remaining starts can only make the reader’s task easier.", "Text"],
+ Cell["What makes two prefixes incompatible?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["A deterministic reader has no separate length or position counter. If it reaches the same state after two prefixes, reading identical bits from then on gives identical answers. One common suffix that forces two different answers therefore proves that the prefixes need different states.", "Text"],
+ Cell["At width 16 with Route and Allow empty, click Inspect pair for High first. The prefixes 1 and 10 separate even with no suffix. Now enter 01 and press Return. Open Append one suffix bit at a time. After 1 the suffix 01 gives 101, or 5. Omitting its first zero gives 11, or 3. After an empty prefix the suffix must itself spell a positive integer without extra high zeros.", "Text"],
+ Cell["Choose Allow empty, Cuts and the largest cut. Select Inspect pair. With no room left, the empty suffix ε is the only possible distinction. Nonempty only omits that cut. It also excludes ε at every shorter cut.", "Text"],
+ Cell["How to interpret the bounds", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Every pair in a saved clique is incompatible. The number of prefixes in the clique gives a lower bound on states. A graph coloring bounds the size of the largest such clique. It does not give the transitions of a reader. Only disjoint intervals prove a strict comparison between maximum clique sizes.", "Text"],
+ Cell["At 16 bits with empty suffixes allowed, the Clock clique has maximum size 100 low first. High first reaches at least 114, so the largest high-first clique is strictly larger. For Route the intervals overlap. The 68 high-first prefixes found with nonempty suffixes still work when empty suffixes are allowed, even though the separate search found 66.", "Text"],
+ Cell["Widths 4 through 16 reuse D2.9. The 401-state low-first result in D2.11 uses larger inputs. The finite comparison here leaves open the existence of a finite reader at all widths.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.12   •   Reading direction",WindowSize -> {1000,975},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]
