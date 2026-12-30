@@ -1,6 +1,8 @@
 # Orbit Evolution Lab roadmap
 
-**Current work · [D2.13 reusable definitions](milestones/D213-ingredients.md)** · [Wolfram notebook](wolfram/D213Ingredients.nb). OEL can test a proposed definition by deleting it, restoring it and transferring it without the numerical solution. The first six familiar examples expose replaceable definitions. No proof gained over the direct control.
+**Current work · [D2.14 checking a proof template](milestones/D214-rediscovery.md)** · [Wolfram notebook](wolfram/D214Rediscovery.nb). The lab can fill a template and check a general implication before seeing the examples. Lean verified it on 23649 and 315. The human designers still chose the intermediate goals of nonincrease and a finite range of values. The next gap is learning which intermediate goals to pursue.
+
+**Previous work · [D2.13 reusable definitions](milestones/D213-ingredients.md)** · [Wolfram notebook](wolfram/D213Ingredients.nb). OEL can test a proposed definition by deleting it, restoring it and transferring it without the numerical solution. The first six familiar examples expose replaceable definitions. No proof gained over the direct control.
 
 **Research priority.** Every milestone should say what the lab can do that it could not do before. Use individual scanners to exercise that capability. The next gap is constructing a proof strategy from a table and a goal when the existing solvers cannot finish. Keep the reserve sealed pending a reviewed test, a frozen implementation and Sal’s release. Record reverse wins as well as gains.
 

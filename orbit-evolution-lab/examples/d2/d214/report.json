@@ -1,0 +1,1010 @@
+{
+  "cases": [
+    {
+      "code": 23649,
+      "credits": 9,
+      "gap": 1,
+      "reader": {
+        "end": [
+          0,
+          1,
+          2
+        ],
+        "gap": 1,
+        "next": [
+          1,
+          2,
+          1,
+          0,
+          0,
+          1
+        ],
+        "pay": [
+          2,
+          1,
+          3,
+          1,
+          2,
+          1
+        ]
+      },
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "code": 315,
+      "credits": 38,
+      "gap": 2,
+      "reader": {
+        "end": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "gap": 2,
+        "next": [
+          1,
+          2,
+          3,
+          0,
+          4,
+          4,
+          1,
+          0,
+          3,
+          2
+        ],
+        "pay": [
+          2,
+          1,
+          1,
+          2,
+          1,
+          1,
+          3,
+          1,
+          1,
+          3
+        ]
+      },
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "format": "oel.d214.rediscovery.v1",
+  "search": {
+    "ablations": [
+      {
+        "proved": false,
+        "remove": "add"
+      },
+      {
+        "proved": false,
+        "remove": "pow2"
+      },
+      {
+        "proved": false,
+        "remove": "i*g"
+      },
+      {
+        "proved": false,
+        "remove": "down"
+      },
+      {
+        "proved": false,
+        "remove": "image"
+      },
+      {
+        "proved": false,
+        "remove": "smaller"
+      },
+      {
+        "proved": false,
+        "remove": "pigeon"
+      },
+      {
+        "proved": false,
+        "remove": "pull"
+      }
+    ],
+    "chosen": {
+      "envelope": "pow2",
+      "guard": "positive",
+      "index": "i*g",
+      "op": "add",
+      "relation": "le",
+      "stride": "positive"
+    },
+    "facts": 16,
+    "folds": [
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 0
+        },
+        "envelope": "id",
+        "guard": "any",
+        "op": "fee"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "succ",
+        "guard": "any",
+        "op": "fee"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "linear",
+        "guard": "any",
+        "op": "fee"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "square",
+        "guard": "any",
+        "op": "fee"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "pow2",
+        "guard": "any",
+        "op": "fee"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 0,
+          "x": 0
+        },
+        "envelope": "id",
+        "guard": "positive",
+        "op": "fee"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 1,
+          "x": 2
+        },
+        "envelope": "succ",
+        "guard": "positive",
+        "op": "fee"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 1,
+          "x": 3
+        },
+        "envelope": "linear",
+        "guard": "positive",
+        "op": "fee"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 1,
+          "x": 2
+        },
+        "envelope": "square",
+        "guard": "positive",
+        "op": "fee"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 1,
+          "x": 2
+        },
+        "envelope": "pow2",
+        "guard": "positive",
+        "op": "fee"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 0
+        },
+        "envelope": "id",
+        "guard": "any",
+        "op": "tail"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "succ",
+        "guard": "any",
+        "op": "tail"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "linear",
+        "guard": "any",
+        "op": "tail"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "square",
+        "guard": "any",
+        "op": "tail"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "pow2",
+        "guard": "any",
+        "op": "tail"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 0,
+          "x": 0
+        },
+        "envelope": "id",
+        "guard": "positive",
+        "op": "tail"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "succ",
+        "guard": "positive",
+        "op": "tail"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "linear",
+        "guard": "positive",
+        "op": "tail"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "square",
+        "guard": "positive",
+        "op": "tail"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "pow2",
+        "guard": "positive",
+        "op": "tail"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 0
+        },
+        "envelope": "id",
+        "guard": "any",
+        "op": "min"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "succ",
+        "guard": "any",
+        "op": "min"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "linear",
+        "guard": "any",
+        "op": "min"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "square",
+        "guard": "any",
+        "op": "min"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "pow2",
+        "guard": "any",
+        "op": "min"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 0,
+          "x": 0
+        },
+        "envelope": "id",
+        "guard": "positive",
+        "op": "min"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "succ",
+        "guard": "positive",
+        "op": "min"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "linear",
+        "guard": "positive",
+        "op": "min"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "square",
+        "guard": "positive",
+        "op": "min"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "pow2",
+        "guard": "positive",
+        "op": "min"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 0
+        },
+        "envelope": "id",
+        "guard": "any",
+        "op": "max"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "succ",
+        "guard": "any",
+        "op": "max"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "linear",
+        "guard": "any",
+        "op": "max"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "square",
+        "guard": "any",
+        "op": "max"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "pow2",
+        "guard": "any",
+        "op": "max"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 0,
+          "x": 0
+        },
+        "envelope": "id",
+        "guard": "positive",
+        "op": "max"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 1,
+          "x": 2
+        },
+        "envelope": "succ",
+        "guard": "positive",
+        "op": "max"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 1,
+          "x": 3
+        },
+        "envelope": "linear",
+        "guard": "positive",
+        "op": "max"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 1,
+          "x": 2
+        },
+        "envelope": "square",
+        "guard": "positive",
+        "op": "max"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 1,
+          "x": 2
+        },
+        "envelope": "pow2",
+        "guard": "positive",
+        "op": "max"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 0
+        },
+        "envelope": "id",
+        "guard": "any",
+        "op": "mul"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "succ",
+        "guard": "any",
+        "op": "mul"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "linear",
+        "guard": "any",
+        "op": "mul"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "square",
+        "guard": "any",
+        "op": "mul"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "pow2",
+        "guard": "any",
+        "op": "mul"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 0,
+          "x": 0
+        },
+        "envelope": "id",
+        "guard": "positive",
+        "op": "mul"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "succ",
+        "guard": "positive",
+        "op": "mul"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "linear",
+        "guard": "positive",
+        "op": "mul"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "square",
+        "guard": "positive",
+        "op": "mul"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "pow2",
+        "guard": "positive",
+        "op": "mul"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 0
+        },
+        "envelope": "id",
+        "guard": "any",
+        "op": "add"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "succ",
+        "guard": "any",
+        "op": "add"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "linear",
+        "guard": "any",
+        "op": "add"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "square",
+        "guard": "any",
+        "op": "add"
+      },
+      {
+        "counterexample": {
+          "fee": 0,
+          "tail": 0,
+          "x": 1
+        },
+        "envelope": "pow2",
+        "guard": "any",
+        "op": "add"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 0,
+          "x": 0
+        },
+        "envelope": "id",
+        "guard": "positive",
+        "op": "add"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 1,
+          "x": 3
+        },
+        "envelope": "succ",
+        "guard": "positive",
+        "op": "add"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 1,
+          "x": 5
+        },
+        "envelope": "linear",
+        "guard": "positive",
+        "op": "add"
+      },
+      {
+        "counterexample": {
+          "fee": 1,
+          "tail": 3,
+          "x": 17
+        },
+        "envelope": "square",
+        "guard": "positive",
+        "op": "add"
+      },
+      {
+        "counterexample": null,
+        "envelope": "pow2",
+        "guard": "positive",
+        "op": "add"
+      }
+    ],
+    "relations": [
+      {
+        "counterexample": {
+          "new": 1,
+          "old": 0
+        },
+        "permitted": 16,
+        "relation": "any"
+      },
+      {
+        "counterexample": {
+          "new": 1,
+          "old": 0
+        },
+        "permitted": 10,
+        "relation": "ge"
+      },
+      {
+        "counterexample": null,
+        "permitted": 10,
+        "relation": "le"
+      },
+      {
+        "counterexample": null,
+        "permitted": 4,
+        "relation": "eq"
+      },
+      {
+        "counterexample": null,
+        "permitted": 6,
+        "relation": "lt"
+      }
+    ],
+    "steps": [
+      {
+        "fact": "Every value is below its measurement envelope.",
+        "id": 1,
+        "rule": "induction",
+        "uses": []
+      },
+      {
+        "fact": "Each sample is later than its predecessor.",
+        "id": 2,
+        "rule": "arithmetic",
+        "uses": []
+      },
+      {
+        "fact": "Samples are exactly g ticks apart.",
+        "id": 3,
+        "rule": "arithmetic",
+        "uses": []
+      },
+      {
+        "fact": "The comparison implies nonincrease over g ticks.",
+        "id": 4,
+        "rule": "comparison",
+        "uses": []
+      },
+      {
+        "fact": "The sampled values lie below their envelopes.",
+        "id": 5,
+        "rule": "specialize",
+        "uses": [
+          1
+        ]
+      },
+      {
+        "fact": "The sampled measurements never rise.",
+        "id": 6,
+        "rule": "rewrite",
+        "uses": [
+          4,
+          3
+        ]
+      },
+      {
+        "fact": "The sampled measurements are bounded above.",
+        "id": 7,
+        "rule": "down",
+        "uses": [
+          6
+        ]
+      },
+      {
+        "fact": "The sampled envelopes have finite range.",
+        "id": 8,
+        "rule": "image",
+        "uses": [
+          7
+        ]
+      },
+      {
+        "fact": "The sampled values have finite range.",
+        "id": 9,
+        "rule": "smaller",
+        "uses": [
+          5,
+          8
+        ]
+      },
+      {
+        "fact": "Two sampled values are equal.",
+        "id": 10,
+        "rule": "pigeon",
+        "uses": [
+          9
+        ]
+      },
+      {
+        "fact": "Two values at strictly ordered original times are equal.",
+        "id": 11,
+        "rule": "pull",
+        "uses": [
+          2,
+          10
+        ]
+      }
+    ],
+    "timing": [
+      {
+        "alignment": {
+          "g": 0,
+          "i": 0
+        },
+        "collision": null,
+        "guard": "any",
+        "index": "i"
+      },
+      {
+        "alignment": {
+          "g": 2,
+          "i": 0
+        },
+        "collision": null,
+        "guard": "positive",
+        "index": "i"
+      },
+      {
+        "alignment": {
+          "g": 1,
+          "i": 0
+        },
+        "collision": {
+          "g": 0,
+          "i": 0
+        },
+        "guard": "any",
+        "index": "g"
+      },
+      {
+        "alignment": {
+          "g": 1,
+          "i": 0
+        },
+        "collision": {
+          "g": 1,
+          "i": 0
+        },
+        "guard": "positive",
+        "index": "g"
+      },
+      {
+        "alignment": {
+          "g": 0,
+          "i": 0
+        },
+        "collision": null,
+        "guard": "any",
+        "index": "i+g"
+      },
+      {
+        "alignment": {
+          "g": 2,
+          "i": 0
+        },
+        "collision": null,
+        "guard": "positive",
+        "index": "i+g"
+      },
+      {
+        "alignment": {
+          "g": 0,
+          "i": 0
+        },
+        "collision": {
+          "g": 1,
+          "i": 0
+        },
+        "guard": "any",
+        "index": "i%g"
+      },
+      {
+        "alignment": {
+          "g": 1,
+          "i": 0
+        },
+        "collision": {
+          "g": 1,
+          "i": 0
+        },
+        "guard": "positive",
+        "index": "i%g"
+      },
+      {
+        "alignment": {
+          "g": 0,
+          "i": 0
+        },
+        "collision": null,
+        "guard": "any",
+        "index": "i*2"
+      },
+      {
+        "alignment": {
+          "g": 1,
+          "i": 0
+        },
+        "collision": null,
+        "guard": "positive",
+        "index": "i*2"
+      },
+      {
+        "alignment": null,
+        "collision": {
+          "g": 0,
+          "i": 0
+        },
+        "guard": "any",
+        "index": "i*g"
+      },
+      {
+        "alignment": null,
+        "collision": null,
+        "guard": "positive",
+        "index": "i*g"
+      }
+    ]
+  },
+  "sha256": {
+    "D214Examples.lean": "ae2a212967c532abed979f9f1647004bf089d1c86177870ef9cfb48c1a9e8b6d",
+    "D214Local.lean": "39a97c0c8553f7dbce6c173447e5f751154a665fc2f3ccd084dd64bbdd6b1cde",
+    "D214Schema.lean": "31faf076828cf23609ed1572c955850544ea14ceedcc1f31a780a57515179db6"
+  }
+}
