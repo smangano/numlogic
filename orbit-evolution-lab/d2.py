@@ -9,7 +9,7 @@ from pathlib import Path
 
 from oel import d2lang, d2lean, d2memory_cli, d2proof, d2proofmemory, d2screen, d2strengthen
 from oel import d24, d24lang, d24lean, d25, d25b, d25bgen, d25c, d26
-from oel import d27, d27history, d27lean, d27search, d28, d29
+from oel import d27, d27history, d27lean, d27search, d28, d29, d210
 from oel.__main__ import read
 
 HERE = Path(__file__).resolve().parent
@@ -66,6 +66,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
+    cont = commands.add_parser("continuations", help="D2.10 reuse and transport of 14031 witnesses")
+    action = cont.add_mutually_exclusive_group()
+    action.add_argument("--check", help="rebuild the saved audit from D2.9")
+    action.add_argument("--lift", type=int, nargs=2, metavar=("POSITION", "GAP"),
+                        help="replay a gap witness after POSITION low zeros")
+    cont.add_argument("--task", choices=d210.MODES, help="with --lift, defaults to route")
     for name, description in (("clocks", "D2.8 exhaustive clock search on the scanner census"),
                               ("routes", "D2.9 memory bounds for the two exits on 14031")):
         panel = commands.add_parser(name, help=description)
@@ -157,6 +163,16 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "continuations":
+            if args.lift:
+                print(encode(d210.example(*args.lift, mode=args.task or "route")), end="")
+            elif args.task:
+                raise ValueError("--task requires --lift")
+            elif args.check:
+                print(encode(d210.verify(read(args.check))), end="")
+            else:
+                print(d210.encode(d210.build()), end="")
+            return
         if args.action in ("clocks", "routes"):
             experiment = d28 if args.action == "clocks" else d29
             if args.check:

@@ -1,0 +1,16 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.10     Which endings keep working on 14031?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. Start with Recurrence at width 16. Click a number in First 1 or Only 1 to inspect the two prefixes and their paths. The notebook reads both D2.9 and D2.10 locally.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D210Continuations.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D210Continuations`D210ContinuationsView","[","]"}]],"Input"],
+ Cell["First choice or only choice?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["A deterministic reader sees low bits first. Two prefixes require different states if appending the same high bits forces different answers. In D2.9 each pair in a saved set has at least one such ending. Here we use only the sets that allow different prefix lengths, with every positive high part h that fits the selected width.", "Text"],
+ Cell["Choose Route, Pair, First h = 1 and All. For pair 1, h = 1 gives 1 and 2. They enter zero through different values, both in one tick. Enter 3 to see another distinction on the same prefixes. Click either input for its full orbit. Clock compares −t modulo 3, where t is the first tick at zero. Other cycles and paths unresolved at 1,024 ticks supply no labels here.", "Text"],
+ Cell["At 16 bits, h = 1 comes first for 600 route pairs and is the only choice for 7. Select Only choice to browse those 7. In Endings, compare 1, 2, 4 and 8. All have odd part 1. A recurring ending need not serve the same pair twice.", "Text"],
+ Cell["What if the reader has seen only zeros?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["At width 16, open Zero prefixes and choose 0 and 6. Appending 9 gives 9 and 576, which enter zero through 1 and 2. Try 0 and 12, then 6 and 12. In the last case only h = 9 takes both paths to zero in the sample, and their entrances agree.", "Text"],
+ Cell["Lift keeps the length difference at six. A is the unshifted scanner of 1494 and F is one tick on 14031. For even m the shift identity Fᵐ(2ᵐ x) = Aᵐ(x) lets us recover the same two inputs after m steps. At m = 6 take six inverse steps from 9 to get h = 85. It yields 5,440 and 348,160. The second input falls outside the published panel.", "Text"],
+ Cell["Choose K = 5. Rounding up to m = 6 gives the same inverse steps. Double 85 to append 170 instead. Its extra low zero makes the same starts as K = 6. The Lift examples never enter the counts. Moving one gap to other positions leaves the remaining gaps open. Neither these examples nor the finite panel settles whether a finite reader works at every width.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.10   •   Shared endings",WindowSize -> {1000,975},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]

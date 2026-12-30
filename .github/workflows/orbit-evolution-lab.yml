@@ -55,6 +55,11 @@ jobs:
         run: |
           python3 -B -S d2.py routes --check examples/d2/d29-routes.json --lean > "$RUNNER_TEMP/D29Routes.lean"
           cmp "$RUNNER_TEMP/D29Routes.lean" examples/d2/D29Routes.lean
+      - name: Reproduce the D2.10 witness audit and lift a six-bit gap
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py continuations --check examples/d2/d210-continuations.json
+          python3 -B -S d2.py continuations --lift 6 6
 
   measurement-transfer:
     runs-on: ubuntu-24.04
