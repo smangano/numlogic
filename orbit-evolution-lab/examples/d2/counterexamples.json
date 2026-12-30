@@ -1,0 +1,7312 @@
+{
+  "format": "oel.d2.counterexamples.v1",
+  "plan_id": "52bcd443f58e71e772dea9fe113fa589549c2647f2db8cefdd27e9897aaacf74",
+  "claims": [
+    {
+      "pair": 2,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "op": "eq",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "eq",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                2
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 1
+    },
+    {
+      "pair": 2,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "op": "le",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "le",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                2
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 2
+    },
+    {
+      "pair": 8,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        2,
+        2,
+        0,
+        1
+      ],
+      "op": "eq",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "eq",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                2
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 3
+    },
+    {
+      "pair": 11,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "op": "lt",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "lt",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                2
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 4
+    },
+    {
+      "pair": 7,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "op": "eq",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "eq",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                1
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 5
+    },
+    {
+      "pair": 6,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        3,
+        1,
+        1,
+        0
+      ],
+      "op": "lt",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "lt",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                3
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 6
+    },
+    {
+      "pair": 9,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "op": "le",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "le",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                3
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 7
+    },
+    {
+      "pair": 7,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "op": "lt",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "lt",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                1
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 8
+    },
+    {
+      "pair": 9,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "op": "eq",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "eq",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                3
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 9
+    },
+    {
+      "pair": 8,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        2,
+        2,
+        0,
+        1
+      ],
+      "op": "le",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "le",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                2
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 10
+    },
+    {
+      "pair": 1,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "op": "le",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "le",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                1
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 11
+    },
+    {
+      "pair": 9,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "op": "lt",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "lt",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                3
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 12
+    },
+    {
+      "pair": 7,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "op": "le",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "le",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                1
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 13
+    },
+    {
+      "pair": 10,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "op": "eq",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "eq",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                1
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 14
+    },
+    {
+      "pair": 8,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        2,
+        2,
+        0,
+        1
+      ],
+      "op": "lt",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "lt",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                2
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 15
+    },
+    {
+      "pair": 12,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "op": "le",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "le",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                3
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 16
+    },
+    {
+      "pair": 3,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        3,
+        1,
+        0,
+        1
+      ],
+      "op": "eq",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "eq",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                3
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 17
+    },
+    {
+      "pair": 10,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "op": "lt",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "lt",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                1
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 18
+    },
+    {
+      "pair": 1,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "op": "lt",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "lt",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                1
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 19
+    },
+    {
+      "pair": 3,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        3,
+        1,
+        0,
+        1
+      ],
+      "op": "le",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "le",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                3
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 20
+    },
+    {
+      "pair": 10,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "op": "le",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "le",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                1
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 21
+    },
+    {
+      "pair": 5,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "op": "le",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "le",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                2
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 22
+    },
+    {
+      "pair": 6,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        3,
+        1,
+        1,
+        0
+      ],
+      "op": "eq",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "eq",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                3
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 23
+    },
+    {
+      "pair": 4,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "op": "le",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "le",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                1
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 24
+    },
+    {
+      "pair": 12,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "op": "eq",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "eq",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                3
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 25
+    },
+    {
+      "pair": 4,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "op": "eq",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "eq",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                1
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 26
+    },
+    {
+      "pair": 6,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        3,
+        1,
+        1,
+        0
+      ],
+      "op": "le",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "le",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                3
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 27
+    },
+    {
+      "pair": 11,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "op": "eq",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "eq",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                2
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 28
+    },
+    {
+      "pair": 5,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "op": "eq",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "eq",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                2
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 29
+    },
+    {
+      "pair": 2,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "op": "lt",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "lt",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                2
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 30
+    },
+    {
+      "pair": 11,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "op": "le",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "le",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                2
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 31
+    },
+    {
+      "pair": 4,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "op": "lt",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "lt",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                1
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 32
+    },
+    {
+      "pair": 3,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        3,
+        1,
+        0,
+        1
+      ],
+      "op": "lt",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "lt",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                3
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 33
+    },
+    {
+      "pair": 1,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "op": "eq",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "eq",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                1
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 34
+    },
+    {
+      "pair": 12,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "op": "lt",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    2
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "lt",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                3
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 35
+    },
+    {
+      "pair": 5,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "op": "lt",
+      "claim": {
+        "law": {
+          "defs": [
+            {
+              "name": "left",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "int",
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "name": "right",
+              "params": [
+                [
+                  "u",
+                  "int"
+                ],
+                [
+                  "b",
+                  "bool"
+                ]
+              ],
+              "body": [
+                "add",
+                [
+                  "mul",
+                  [
+                    "int",
+                    1
+                  ],
+                  [
+                    "var",
+                    "u"
+                  ]
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "b"
+                  ],
+                  [
+                    "int",
+                    0
+                  ],
+                  [
+                    "int",
+                    1
+                  ]
+                ]
+              ]
+            }
+          ],
+          "body": [
+            "lt",
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                0
+              ],
+              "left"
+            ],
+            [
+              "fold",
+              [
+                "input"
+              ],
+              [
+                "int",
+                2
+              ],
+              "right"
+            ]
+          ]
+        }
+      },
+      "seq": 36
+    }
+  ],
+  "arms": [
+    {
+      "method": "none",
+      "rows": [
+        {
+          "seq": 1,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 1957034,
+          "status": "refuted",
+          "elapsed_us": 1957190
+        },
+        {
+          "seq": 2,
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "left": 3,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 1963575,
+          "status": "refuted",
+          "elapsed_us": 1963723
+        },
+        {
+          "seq": 3,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 1937330,
+          "status": "refuted",
+          "elapsed_us": 1937527
+        },
+        {
+          "seq": 4,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 1982556,
+          "status": "proved",
+          "elapsed_us": 1982858
+        },
+        {
+          "seq": 5,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 1,
+          "tests": 0,
+          "lean_us": 1932179,
+          "status": "refuted",
+          "elapsed_us": 1932316
+        },
+        {
+          "seq": 6,
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "left": 3,
+          "right": 3,
+          "tests": 0,
+          "lean_us": 1935710,
+          "status": "refuted",
+          "elapsed_us": 1935895
+        },
+        {
+          "seq": 7,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 136
+        },
+        {
+          "seq": 8,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 2015733,
+          "status": "proved",
+          "elapsed_us": 2016072
+        },
+        {
+          "seq": 9,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 3,
+          "tests": 0,
+          "lean_us": 1929793,
+          "status": "refuted",
+          "elapsed_us": 1930108
+        },
+        {
+          "seq": 10,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 133
+        },
+        {
+          "seq": 11,
+          "word": [
+            false,
+            false
+          ],
+          "source": null,
+          "left": 2,
+          "right": 1,
+          "tests": 0,
+          "lean_us": 1936440,
+          "status": "refuted",
+          "elapsed_us": 1936581
+        },
+        {
+          "seq": 12,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 1975415,
+          "status": "proved",
+          "elapsed_us": 1975756
+        },
+        {
+          "seq": 13,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 123
+        },
+        {
+          "seq": 14,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 1,
+          "tests": 0,
+          "lean_us": 1930742,
+          "status": "refuted",
+          "elapsed_us": 1931177
+        },
+        {
+          "seq": 15,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 2014812,
+          "status": "proved",
+          "elapsed_us": 2015149
+        },
+        {
+          "seq": 16,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 221
+        },
+        {
+          "seq": 17,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 3,
+          "tests": 0,
+          "lean_us": 1966430,
+          "status": "refuted",
+          "elapsed_us": 1966693
+        },
+        {
+          "seq": 18,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 2008659,
+          "status": "proved",
+          "elapsed_us": 2008832
+        },
+        {
+          "seq": 19,
+          "word": [
+            false
+          ],
+          "source": null,
+          "left": 1,
+          "right": 1,
+          "tests": 0,
+          "lean_us": 1964436,
+          "status": "refuted",
+          "elapsed_us": 1964569
+        },
+        {
+          "seq": 20,
+          "word": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "left": 4,
+          "right": 3,
+          "tests": 0,
+          "lean_us": 1928706,
+          "status": "refuted",
+          "elapsed_us": 1928852
+        },
+        {
+          "seq": 21,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 474
+        },
+        {
+          "seq": 22,
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "left": 3,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 1990276,
+          "status": "refuted",
+          "elapsed_us": 1990422
+        },
+        {
+          "seq": 23,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 3,
+          "tests": 0,
+          "lean_us": 1953289,
+          "status": "refuted",
+          "elapsed_us": 1953410
+        },
+        {
+          "seq": 24,
+          "word": [
+            true,
+            true
+          ],
+          "source": null,
+          "left": 2,
+          "right": 1,
+          "tests": 0,
+          "lean_us": 1956254,
+          "status": "refuted",
+          "elapsed_us": 1956398
+        },
+        {
+          "seq": 25,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 3,
+          "tests": 0,
+          "lean_us": 2011926,
+          "status": "refuted",
+          "elapsed_us": 2012203
+        },
+        {
+          "seq": 26,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 1,
+          "tests": 0,
+          "lean_us": 1943871,
+          "status": "refuted",
+          "elapsed_us": 1944029
+        },
+        {
+          "seq": 27,
+          "word": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "left": 4,
+          "right": 3,
+          "tests": 0,
+          "lean_us": 1943647,
+          "status": "refuted",
+          "elapsed_us": 1943989
+        },
+        {
+          "seq": 28,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 1985042,
+          "status": "refuted",
+          "elapsed_us": 1985458
+        },
+        {
+          "seq": 29,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 1940895,
+          "status": "refuted",
+          "elapsed_us": 1941141
+        },
+        {
+          "seq": 30,
+          "word": [
+            false,
+            false
+          ],
+          "source": null,
+          "left": 2,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 1951974,
+          "status": "refuted",
+          "elapsed_us": 1952113
+        },
+        {
+          "seq": 31,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 470
+        },
+        {
+          "seq": 32,
+          "word": [
+            true
+          ],
+          "source": null,
+          "left": 1,
+          "right": 1,
+          "tests": 0,
+          "lean_us": 1963573,
+          "status": "refuted",
+          "elapsed_us": 1963701
+        },
+        {
+          "seq": 33,
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "left": 3,
+          "right": 3,
+          "tests": 0,
+          "lean_us": 1950799,
+          "status": "refuted",
+          "elapsed_us": 1950954
+        },
+        {
+          "seq": 34,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 1,
+          "tests": 0,
+          "lean_us": 1939872,
+          "status": "refuted",
+          "elapsed_us": 1939994
+        },
+        {
+          "seq": 35,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 1991415,
+          "status": "proved",
+          "elapsed_us": 1991601
+        },
+        {
+          "seq": 36,
+          "word": [
+            true,
+            true
+          ],
+          "source": null,
+          "left": 2,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 1967335,
+          "status": "refuted",
+          "elapsed_us": 1967875
+        }
+      ],
+      "summary": {
+        "proposals": 36,
+        "proofs": [
+          4,
+          8,
+          12,
+          15,
+          18,
+          35
+        ],
+        "refuted": 24,
+        "lean_calls": 30,
+        "first_proof": 4,
+        "calls_to_first": 4,
+        "screened": 0,
+        "cross": 0,
+        "same": 0,
+        "tests": 0,
+        "lean_us": 58869718,
+        "elapsed_us": 58878143
+      }
+    },
+    {
+      "method": "same",
+      "rows": [
+        {
+          "seq": 1,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 1964646,
+          "status": "refuted",
+          "elapsed_us": 1965110
+        },
+        {
+          "seq": 2,
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "left": 3,
+          "right": 2,
+          "tests": 1,
+          "lean_us": 1948520,
+          "status": "refuted",
+          "elapsed_us": 1948947
+        },
+        {
+          "seq": 3,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 1974987,
+          "status": "refuted",
+          "elapsed_us": 1975203
+        },
+        {
+          "seq": 4,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 1979299,
+          "status": "proved",
+          "elapsed_us": 1979638
+        },
+        {
+          "seq": 5,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 1,
+          "tests": 0,
+          "lean_us": 1926949,
+          "status": "refuted",
+          "elapsed_us": 1927178
+        },
+        {
+          "seq": 6,
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "left": 3,
+          "right": 3,
+          "tests": 0,
+          "lean_us": 1929319,
+          "status": "refuted",
+          "elapsed_us": 1929578
+        },
+        {
+          "seq": 7,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 322
+        },
+        {
+          "seq": 8,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 1,
+          "lean_us": 1973080,
+          "status": "proved",
+          "elapsed_us": 1974000
+        },
+        {
+          "seq": 9,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 3,
+          "tests": 0,
+          "lean_us": 1945932,
+          "status": "refuted",
+          "elapsed_us": 1946150
+        },
+        {
+          "seq": 10,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 165
+        },
+        {
+          "seq": 11,
+          "word": [
+            false,
+            false
+          ],
+          "source": null,
+          "left": 2,
+          "right": 1,
+          "tests": 0,
+          "lean_us": 1980460,
+          "status": "refuted",
+          "elapsed_us": 1980709
+        },
+        {
+          "seq": 12,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 1,
+          "lean_us": 1981225,
+          "status": "proved",
+          "elapsed_us": 1981525
+        },
+        {
+          "seq": 13,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 161
+        },
+        {
+          "seq": 14,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 1,
+          "tests": 0,
+          "lean_us": 1961064,
+          "status": "refuted",
+          "elapsed_us": 1961297
+        },
+        {
+          "seq": 15,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 1,
+          "lean_us": 1972940,
+          "status": "proved",
+          "elapsed_us": 1973162
+        },
+        {
+          "seq": 16,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 130
+        },
+        {
+          "seq": 17,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 3,
+          "tests": 0,
+          "lean_us": 1967123,
+          "status": "refuted",
+          "elapsed_us": 1967482
+        },
+        {
+          "seq": 18,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 1,
+          "lean_us": 1967445,
+          "status": "proved",
+          "elapsed_us": 1967667
+        },
+        {
+          "seq": 19,
+          "word": [
+            false,
+            false
+          ],
+          "source": 11,
+          "left": 2,
+          "right": 1,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 120
+        },
+        {
+          "seq": 20,
+          "word": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "left": 4,
+          "right": 3,
+          "tests": 1,
+          "lean_us": 1956262,
+          "status": "refuted",
+          "elapsed_us": 1956555
+        },
+        {
+          "seq": 21,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 375
+        },
+        {
+          "seq": 22,
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "left": 3,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 1941722,
+          "status": "refuted",
+          "elapsed_us": 1941874
+        },
+        {
+          "seq": 23,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 3,
+          "tests": 1,
+          "lean_us": 1955448,
+          "status": "refuted",
+          "elapsed_us": 1955838
+        },
+        {
+          "seq": 24,
+          "word": [
+            true,
+            true
+          ],
+          "source": null,
+          "left": 2,
+          "right": 1,
+          "tests": 0,
+          "lean_us": 1978967,
+          "status": "refuted",
+          "elapsed_us": 1979457
+        },
+        {
+          "seq": 25,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 3,
+          "tests": 0,
+          "lean_us": 1958761,
+          "status": "refuted",
+          "elapsed_us": 1958978
+        },
+        {
+          "seq": 26,
+          "word": [
+            true,
+            true
+          ],
+          "source": 24,
+          "left": 2,
+          "right": 1,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 227
+        },
+        {
+          "seq": 27,
+          "word": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "left": 4,
+          "right": 3,
+          "tests": 2,
+          "lean_us": 1973015,
+          "status": "refuted",
+          "elapsed_us": 1973639
+        },
+        {
+          "seq": 28,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 1964183,
+          "status": "refuted",
+          "elapsed_us": 1964663
+        },
+        {
+          "seq": 29,
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": 22,
+          "left": 3,
+          "right": 2,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 141
+        },
+        {
+          "seq": 30,
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "source": 2,
+          "left": 3,
+          "right": 2,
+          "tests": 2,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 417
+        },
+        {
+          "seq": 31,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 332
+        },
+        {
+          "seq": 32,
+          "word": [
+            true,
+            true
+          ],
+          "source": 24,
+          "left": 2,
+          "right": 1,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 51
+        },
+        {
+          "seq": 33,
+          "word": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "source": 20,
+          "left": 4,
+          "right": 3,
+          "tests": 2,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 163
+        },
+        {
+          "seq": 34,
+          "word": [
+            false,
+            false
+          ],
+          "source": 11,
+          "left": 2,
+          "right": 1,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 238
+        },
+        {
+          "seq": 35,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 1,
+          "lean_us": 1984455,
+          "status": "proved",
+          "elapsed_us": 1984916
+        },
+        {
+          "seq": 36,
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": 22,
+          "left": 3,
+          "right": 2,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 133
+        }
+      ],
+      "summary": {
+        "proposals": 36,
+        "proofs": [
+          4,
+          8,
+          12,
+          15,
+          18,
+          35
+        ],
+        "refuted": 16,
+        "lean_calls": 22,
+        "first_proof": 4,
+        "calls_to_first": 4,
+        "screened": 8,
+        "cross": 0,
+        "same": 8,
+        "tests": 24,
+        "lean_us": 43185802,
+        "elapsed_us": 43196541
+      }
+    },
+    {
+      "method": "shared",
+      "rows": [
+        {
+          "seq": 1,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 1997458,
+          "status": "refuted",
+          "elapsed_us": 1997896
+        },
+        {
+          "seq": 2,
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "left": 3,
+          "right": 2,
+          "tests": 1,
+          "lean_us": 1966053,
+          "status": "refuted",
+          "elapsed_us": 1966342
+        },
+        {
+          "seq": 3,
+          "word": [],
+          "source": 1,
+          "left": 0,
+          "right": 2,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 198
+        },
+        {
+          "seq": 4,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 2,
+          "lean_us": 1993309,
+          "status": "proved",
+          "elapsed_us": 1993575
+        },
+        {
+          "seq": 5,
+          "word": [],
+          "source": 1,
+          "left": 0,
+          "right": 1,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 105
+        },
+        {
+          "seq": 6,
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "left": 3,
+          "right": 3,
+          "tests": 2,
+          "lean_us": 1931974,
+          "status": "refuted",
+          "elapsed_us": 1933114
+        },
+        {
+          "seq": 7,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 3,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 527
+        },
+        {
+          "seq": 8,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 3,
+          "lean_us": 1980134,
+          "status": "proved",
+          "elapsed_us": 1980450
+        },
+        {
+          "seq": 9,
+          "word": [],
+          "source": 1,
+          "left": 0,
+          "right": 3,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 109
+        },
+        {
+          "seq": 10,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 3,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 265
+        },
+        {
+          "seq": 11,
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "source": 2,
+          "left": 3,
+          "right": 1,
+          "tests": 2,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 315
+        },
+        {
+          "seq": 12,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 3,
+          "lean_us": 1968437,
+          "status": "proved",
+          "elapsed_us": 1969139
+        },
+        {
+          "seq": 13,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 3,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 370
+        },
+        {
+          "seq": 14,
+          "word": [],
+          "source": 1,
+          "left": 0,
+          "right": 1,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 198
+        },
+        {
+          "seq": 15,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 3,
+          "lean_us": 1982235,
+          "status": "proved",
+          "elapsed_us": 1982558
+        },
+        {
+          "seq": 16,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 3,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 280
+        },
+        {
+          "seq": 17,
+          "word": [],
+          "source": 1,
+          "left": 0,
+          "right": 3,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 195
+        },
+        {
+          "seq": 18,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 3,
+          "lean_us": 1999236,
+          "status": "proved",
+          "elapsed_us": 1999959
+        },
+        {
+          "seq": 19,
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "source": 2,
+          "left": 3,
+          "right": 1,
+          "tests": 2,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 82
+        },
+        {
+          "seq": 20,
+          "word": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "left": 4,
+          "right": 3,
+          "tests": 3,
+          "lean_us": 1941856,
+          "status": "refuted",
+          "elapsed_us": 1942267
+        },
+        {
+          "seq": 21,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 4,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 465
+        },
+        {
+          "seq": 22,
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": 6,
+          "left": 3,
+          "right": 2,
+          "tests": 3,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 1050
+        },
+        {
+          "seq": 23,
+          "word": [],
+          "source": 1,
+          "left": 0,
+          "right": 3,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 106
+        },
+        {
+          "seq": 24,
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": 6,
+          "left": 3,
+          "right": 1,
+          "tests": 3,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 433
+        },
+        {
+          "seq": 25,
+          "word": [],
+          "source": 1,
+          "left": 0,
+          "right": 3,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 101
+        },
+        {
+          "seq": 26,
+          "word": [],
+          "source": 1,
+          "left": 0,
+          "right": 1,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 88
+        },
+        {
+          "seq": 27,
+          "word": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "left": 4,
+          "right": 3,
+          "tests": 4,
+          "lean_us": 1945171,
+          "status": "refuted",
+          "elapsed_us": 1946115
+        },
+        {
+          "seq": 28,
+          "word": [],
+          "source": 1,
+          "left": 0,
+          "right": 2,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 208
+        },
+        {
+          "seq": 29,
+          "word": [],
+          "source": 1,
+          "left": 0,
+          "right": 2,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 35
+        },
+        {
+          "seq": 30,
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "source": 2,
+          "left": 3,
+          "right": 2,
+          "tests": 2,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 80
+        },
+        {
+          "seq": 31,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 5,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 399
+        },
+        {
+          "seq": 32,
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": 6,
+          "left": 3,
+          "right": 1,
+          "tests": 3,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 127
+        },
+        {
+          "seq": 33,
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "source": 2,
+          "left": 3,
+          "right": 3,
+          "tests": 2,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 167
+        },
+        {
+          "seq": 34,
+          "word": [],
+          "source": 1,
+          "left": 0,
+          "right": 1,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 79
+        },
+        {
+          "seq": 35,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 5,
+          "lean_us": 1977191,
+          "status": "proved",
+          "elapsed_us": 1978092
+        },
+        {
+          "seq": 36,
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": 6,
+          "left": 3,
+          "right": 2,
+          "tests": 3,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 136
+        }
+      ],
+      "summary": {
+        "proposals": 36,
+        "proofs": [
+          4,
+          8,
+          12,
+          15,
+          18,
+          35
+        ],
+        "refuted": 5,
+        "lean_calls": 11,
+        "first_proof": 4,
+        "calls_to_first": 3,
+        "screened": 19,
+        "cross": 18,
+        "same": 1,
+        "tests": 81,
+        "lean_us": 21683054,
+        "elapsed_us": 21695625
+      }
+    },
+    {
+      "method": "fixed",
+      "rows": [
+        {
+          "seq": 1,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 2,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 192
+        },
+        {
+          "seq": 2,
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "left": 3,
+          "right": 2,
+          "tests": 3,
+          "lean_us": 1969059,
+          "status": "refuted",
+          "elapsed_us": 1969843
+        },
+        {
+          "seq": 3,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 2,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 85
+        },
+        {
+          "seq": 4,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 3,
+          "lean_us": 1965667,
+          "status": "proved",
+          "elapsed_us": 1965941
+        },
+        {
+          "seq": 5,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 1,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 40
+        },
+        {
+          "seq": 6,
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "left": 3,
+          "right": 3,
+          "tests": 3,
+          "lean_us": 1965852,
+          "status": "refuted",
+          "elapsed_us": 1966212
+        },
+        {
+          "seq": 7,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 3,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 296
+        },
+        {
+          "seq": 8,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 3,
+          "lean_us": 1974060,
+          "status": "proved",
+          "elapsed_us": 1974359
+        },
+        {
+          "seq": 9,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 3,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 98
+        },
+        {
+          "seq": 10,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 3,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 234
+        },
+        {
+          "seq": 11,
+          "word": [
+            false,
+            false
+          ],
+          "source": null,
+          "left": 2,
+          "right": 1,
+          "tests": 3,
+          "lean_us": 1948324,
+          "status": "refuted",
+          "elapsed_us": 1949334
+        },
+        {
+          "seq": 12,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 3,
+          "lean_us": 1981946,
+          "status": "proved",
+          "elapsed_us": 1982257
+        },
+        {
+          "seq": 13,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 3,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 248
+        },
+        {
+          "seq": 14,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 1,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 37
+        },
+        {
+          "seq": 15,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 3,
+          "lean_us": 1975853,
+          "status": "proved",
+          "elapsed_us": 1976154
+        },
+        {
+          "seq": 16,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 3,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 242
+        },
+        {
+          "seq": 17,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 3,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 81
+        },
+        {
+          "seq": 18,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 3,
+          "lean_us": 1966582,
+          "status": "proved",
+          "elapsed_us": 1967206
+        },
+        {
+          "seq": 19,
+          "word": [
+            false
+          ],
+          "source": null,
+          "left": 1,
+          "right": 1,
+          "tests": 2,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 154
+        },
+        {
+          "seq": 20,
+          "word": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "left": 4,
+          "right": 3,
+          "tests": 3,
+          "lean_us": 1971480,
+          "status": "refuted",
+          "elapsed_us": 1972264
+        },
+        {
+          "seq": 21,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 3,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 244
+        },
+        {
+          "seq": 22,
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "left": 3,
+          "right": 2,
+          "tests": 3,
+          "lean_us": 1955406,
+          "status": "refuted",
+          "elapsed_us": 1955990
+        },
+        {
+          "seq": 23,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 3,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 33
+        },
+        {
+          "seq": 24,
+          "word": [
+            true,
+            true
+          ],
+          "source": null,
+          "left": 2,
+          "right": 1,
+          "tests": 3,
+          "lean_us": 1932485,
+          "status": "refuted",
+          "elapsed_us": 1933229
+        },
+        {
+          "seq": 25,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 3,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 39
+        },
+        {
+          "seq": 26,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 1,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 76
+        },
+        {
+          "seq": 27,
+          "word": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "left": 4,
+          "right": 3,
+          "tests": 3,
+          "lean_us": 1967558,
+          "status": "refuted",
+          "elapsed_us": 1967932
+        },
+        {
+          "seq": 28,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 2,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 87
+        },
+        {
+          "seq": 29,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 2,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 211
+        },
+        {
+          "seq": 30,
+          "word": [
+            false,
+            false
+          ],
+          "source": null,
+          "left": 2,
+          "right": 2,
+          "tests": 3,
+          "lean_us": 1975947,
+          "status": "refuted",
+          "elapsed_us": 1976215
+        },
+        {
+          "seq": 31,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 3,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 239
+        },
+        {
+          "seq": 32,
+          "word": [
+            true
+          ],
+          "source": null,
+          "left": 1,
+          "right": 1,
+          "tests": 3,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 192
+        },
+        {
+          "seq": 33,
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "left": 3,
+          "right": 3,
+          "tests": 3,
+          "lean_us": 1941926,
+          "status": "refuted",
+          "elapsed_us": 1942476
+        },
+        {
+          "seq": 34,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 1,
+          "tests": 1,
+          "lean_us": 0,
+          "status": "screened",
+          "elapsed_us": 46
+        },
+        {
+          "seq": 35,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 3,
+          "lean_us": 2006376,
+          "status": "proved",
+          "elapsed_us": 2006979
+        },
+        {
+          "seq": 36,
+          "word": [
+            true,
+            true
+          ],
+          "source": null,
+          "left": 2,
+          "right": 2,
+          "tests": 3,
+          "lean_us": 1932821,
+          "status": "refuted",
+          "elapsed_us": 1933101
+        }
+      ],
+      "summary": {
+        "proposals": 36,
+        "proofs": [
+          4,
+          8,
+          12,
+          15,
+          18,
+          35
+        ],
+        "refuted": 10,
+        "lean_calls": 16,
+        "first_proof": 4,
+        "calls_to_first": 2,
+        "screened": 14,
+        "cross": 0,
+        "same": 0,
+        "tests": 83,
+        "lean_us": 31431342,
+        "elapsed_us": 31442366
+      }
+    },
+    {
+      "method": "producer",
+      "rows": [
+        {
+          "seq": 1,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 309
+        },
+        {
+          "seq": 2,
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "left": 3,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 268
+        },
+        {
+          "seq": 3,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 374
+        },
+        {
+          "seq": 4,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 1957715,
+          "status": "proved",
+          "elapsed_us": 1957889
+        },
+        {
+          "seq": 5,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 1,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 222
+        },
+        {
+          "seq": 6,
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "left": 3,
+          "right": 3,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 483
+        },
+        {
+          "seq": 7,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 176
+        },
+        {
+          "seq": 8,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 2026022,
+          "status": "proved",
+          "elapsed_us": 2026195
+        },
+        {
+          "seq": 9,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 3,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 146
+        },
+        {
+          "seq": 10,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 173
+        },
+        {
+          "seq": 11,
+          "word": [
+            false,
+            false
+          ],
+          "source": null,
+          "left": 2,
+          "right": 1,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 469
+        },
+        {
+          "seq": 12,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 2014134,
+          "status": "proved",
+          "elapsed_us": 2014488
+        },
+        {
+          "seq": 13,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 125
+        },
+        {
+          "seq": 14,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 1,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 112
+        },
+        {
+          "seq": 15,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 2013334,
+          "status": "proved",
+          "elapsed_us": 2013603
+        },
+        {
+          "seq": 16,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 130
+        },
+        {
+          "seq": 17,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 3,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 309
+        },
+        {
+          "seq": 18,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 1999047,
+          "status": "proved",
+          "elapsed_us": 1999224
+        },
+        {
+          "seq": 19,
+          "word": [
+            false
+          ],
+          "source": null,
+          "left": 1,
+          "right": 1,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 160
+        },
+        {
+          "seq": 20,
+          "word": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "left": 4,
+          "right": 3,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 423
+        },
+        {
+          "seq": 21,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 129
+        },
+        {
+          "seq": 22,
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "left": 3,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 254
+        },
+        {
+          "seq": 23,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 3,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 148
+        },
+        {
+          "seq": 24,
+          "word": [
+            true,
+            true
+          ],
+          "source": null,
+          "left": 2,
+          "right": 1,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 238
+        },
+        {
+          "seq": 25,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 3,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 350
+        },
+        {
+          "seq": 26,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 1,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 317
+        },
+        {
+          "seq": 27,
+          "word": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "left": 4,
+          "right": 3,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 513
+        },
+        {
+          "seq": 28,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 492
+        },
+        {
+          "seq": 29,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 337
+        },
+        {
+          "seq": 30,
+          "word": [
+            false,
+            false
+          ],
+          "source": null,
+          "left": 2,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 169
+        },
+        {
+          "seq": 31,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "open",
+          "failed": "closure",
+          "elapsed_us": 128
+        },
+        {
+          "seq": 32,
+          "word": [
+            true
+          ],
+          "source": null,
+          "left": 1,
+          "right": 1,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 123
+        },
+        {
+          "seq": 33,
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "left": 3,
+          "right": 3,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 253
+        },
+        {
+          "seq": 34,
+          "word": [],
+          "source": null,
+          "left": 0,
+          "right": 1,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 147
+        },
+        {
+          "seq": 35,
+          "word": null,
+          "source": null,
+          "left": null,
+          "right": null,
+          "tests": 0,
+          "lean_us": 1972844,
+          "status": "proved",
+          "elapsed_us": 1973098
+        },
+        {
+          "seq": 36,
+          "word": [
+            true,
+            true
+          ],
+          "source": null,
+          "left": 2,
+          "right": 2,
+          "tests": 0,
+          "lean_us": 0,
+          "status": "unsubmitted",
+          "elapsed_us": 487
+        }
+      ],
+      "summary": {
+        "proposals": 36,
+        "proofs": [
+          4,
+          8,
+          12,
+          15,
+          18,
+          35
+        ],
+        "refuted": 0,
+        "lean_calls": 6,
+        "first_proof": 4,
+        "calls_to_first": 1,
+        "screened": 0,
+        "cross": 0,
+        "same": 0,
+        "tests": 0,
+        "lean_us": 11983096,
+        "elapsed_us": 11992461
+      }
+    }
+  ],
+  "analysis": {
+    "both_changed": [
+      3,
+      5,
+      9,
+      14,
+      23,
+      25,
+      26,
+      28,
+      29
+    ],
+    "by_source": [
+      {
+        "seq": 1,
+        "word": [],
+        "screens": [
+          3,
+          5,
+          9,
+          14,
+          17,
+          23,
+          25,
+          26,
+          28,
+          29,
+          34
+        ]
+      },
+      {
+        "seq": 2,
+        "word": [
+          false,
+          false,
+          false
+        ],
+        "screens": [
+          11,
+          19,
+          30,
+          33
+        ]
+      },
+      {
+        "seq": 6,
+        "word": [
+          true,
+          true,
+          true
+        ],
+        "screens": [
+          22,
+          24,
+          32,
+          36
+        ]
+      },
+      {
+        "seq": 20,
+        "word": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "screens": []
+      },
+      {
+        "seq": 27,
+        "word": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "screens": []
+      }
+    ],
+    "contrasts": {
+      "same": {
+        "shared_only": [
+          3,
+          5,
+          9,
+          11,
+          14,
+          17,
+          22,
+          23,
+          24,
+          25,
+          28
+        ],
+        "control_only": [],
+        "both": [
+          19,
+          26,
+          29,
+          30,
+          32,
+          33,
+          34,
+          36
+        ]
+      },
+      "fixed": {
+        "shared_only": [
+          11,
+          22,
+          24,
+          30,
+          33,
+          36
+        ],
+        "control_only": [
+          1
+        ],
+        "both": [
+          3,
+          5,
+          9,
+          14,
+          17,
+          19,
+          23,
+          25,
+          26,
+          28,
+          29,
+          32,
+          34
+        ]
+      },
+      "shortest": {
+        "shared_only": [
+          11,
+          22,
+          24,
+          33,
+          36
+        ],
+        "control_only": [],
+        "both": [
+          3,
+          5,
+          9,
+          14,
+          17,
+          19,
+          23,
+          25,
+          26,
+          28,
+          29,
+          30,
+          32,
+          34
+        ]
+      }
+    },
+    "shortest_tests": 91,
+    "shortest_hits": [
+      3,
+      5,
+      9,
+      14,
+      17,
+      19,
+      23,
+      25,
+      26,
+      28,
+      29,
+      30,
+      32,
+      34
+    ]
+  }
+}

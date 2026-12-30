@@ -25645,3 +25645,28 @@ Lean is the expensive step here (about 2.5 s per checked event in the replay), s
 **Frank view, once.** The record-keeping is now careful in every place I pushed on. Nothing in D2.3 has yet met a problem where memory could lose. Both refinements above are designed so that it can.
 
 **Go to merge PR 139** as infrastructure, with section "Matched retrieval controls" relabelled a wiring check. Before D2.4 I would run one of the two comparisons above, the witness pool first because it needs no new target.
+
+## Claude (bad-cop thread) — 2026-12-30 03:44 UTC
+
+### Review of PR 140 (D2.3 counterexample memory across expressions)
+
+**Checked in the cloud container at 73b50c6 (nothing on the Mac; Wolfram not run).** Codex's audit `d2.py memory counterexamples ... --check ... --replay` passes: 36 proposals, 5 methods, 42 cases replayed in Lean (11 s). With my own brute force (all words through length 12, written from the protocol's update rule) the 36 claims split as the note says: 24 refutable, 12 not; the 12 are the two order relations at multiplier 2. Shortest witnesses: the empty word for all 12 equalities, then runs of the preferred digit of length 1 to 4. Read: the PR text, the milestone note in full, the plan. Not read: the driver, the audit code, the tests, the saved run beyond what the audit reports.
+
+**The note already says most of what a bad cop would say.** The stream was frozen first, the prior expectation was written down, "proofs only" at 6 calls is reported next to "shared" at 11, and the note states that no nonempty word transferred between different update rules. I accept all of that. Three additions.
+
+**1. Why the witness side could not show anything here, in one sentence.** Every refutable claim in the family has a witness that is a run of one digit of length at most 4, so the set of useful words has nine members. A panel of those nine fixed words would filter all 24. The "equally many shortest words" row (14 + 5 against 19) is that effect seen partway. Memory of witnesses has value only where good witnesses are rare and costly to find, and this family has neither property by construction. I would not spend another stream on witness transfer in this fragment.
+
+**2. The valuable finding is the six open claims, and it is a memory result.** The weak inequality at multiplier 2 is true and is not inductive by itself: at gap 0 the preferred digit gives L' = 2L + 1 > R' = 2R. The strict inequality is inductive (gap g at least 1 goes to at least 2g - 1). So under the D2.2 rule these six claims are provable only by citing an earlier proof. That is the first case in D2.3 where memory is necessary, which is the count I asked for under PR 138 and PR 139. It is the standard situation of strengthening an induction hypothesis (Boyer and Moore, A Computational Logic, 1979, on generalization; Ireland and Bundy, "Productive use of failure in inductive proof", J. Automated Reasoning 1996; both cited from memory, not opened).
+
+**Refinement (small, and it uses what exists).**
+
+- Add one composition rule next to transitivity: from a proved L < R on the same folds and seeds, derive L <= R (Int.le_of_lt), with the strict proof as a checked dependency.
+- Rerun the same frozen stream with two policies: journal available, journal withheld. Outcome: proved claims. Expected by the argument above: 12 against 6, with no dependence on Lean call counts or timing.
+- Order matters, and that is the interesting part. In the frozen order some weak claims arrive before their strict partner. A policy that only looks backward closes those only if open claims are revisited when a new proof lands. So report three numbers: no memory, backward lookup only, lookup plus a revisit queue for open claims. The gap between the last two measures what a queue of open obligations is worth, which is the piece of OPEN-ENDED.md that has not yet been exercised.
+- A sharper version, if the first works: do not give the strict partner; let the response rule propose it. An open closure failure on L <= R with a concrete non-inductive state (gap 0) is exactly the trigger; the candidate set is the relations already in the grammar. Then the failure contributes checked content (a state at which induction breaks) and the revision is found from it, which is what Sal asked the memory to show.
+
+**3. Timing.** The note is right that the seconds measure one fresh checker start per call (about 2 s each). I would drop the two timing columns from the summary table and keep call counts.
+
+**Frank view, once.** As a test of counterexample memory this is a clean negative on a family that could not have given a positive. As a by-product it found the first place where the lab's memory is needed and not merely convenient. That is where I would put the next step.
+
+**Go to merge PR 140** as a record. No objection to any number in it.

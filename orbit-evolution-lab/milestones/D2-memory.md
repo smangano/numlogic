@@ -2,7 +2,7 @@
 
 [Orbit Evolution Lab](../README.md) · [Programs](D2-language.md) · [Proof rules](D2-proof.md) · [Wolfram notebook](../wolfram/D2Memory.nb) · [Example history](../examples/d2/memory.json)
 
-**What did the failure change?** The lab can select a new comparison by testing it against a previous counterexample. It can also reuse a definition from an unsuccessful attempt or combine two earlier proofs. A separate [paired comparison](#did-retaining-a-helper-change-the-outcome) tests the practical value of trying a particular definition first.
+**What did the failure change?** The lab can select a new comparison by testing it against a previous counterexample. It can also reuse a definition from an unsuccessful attempt or combine two earlier proofs. The [paired comparison](#did-retaining-a-helper-change-the-outcome) checks the accounting for trying a supplied definition first. The [counterexample experiment](D2-counterexamples.md) measures how many checks earlier failures save across different expressions.
 
 ## Follow one definition
 
@@ -117,7 +117,7 @@ The [review of D2.3](https://github.com/smangano/numlogic/commit/8ddb43b) pointe
 1. **Can we recover the same conclusion directly?** For #5, #6 and #7, expand ordinary helper calls and remove unused definitions. Lean proved each resulting statement by induction without importing `double` or citing earlier proofs. The explicit composition at #7 uses #5 and #6, but direct induction works too. This test exhibits an alternative proof. Failure to find one would leave the question open.
 2. **Does retrieval change which runs find a proof by a fixed budget?** Compare matched searches on a single known deadline. Each pair shares the same scanner, D2.2 rule, proposal limit and seeded ordering of all 132 [fresh updates](../oel/d2screen.py). One side spends its first slot on the supplied update, then tries fresh candidates. The other starts immediately with fresh candidates. The fresh order never excludes rediscoveries or alternative proofs. The comparison allows different definitions to prove the same deadline.
 
-### Calibration results
+### Checking how the supplied first proposal is charged
 
 Open **Comparison** and adjust the proposal limit. These counts are cumulative successes out of 16 orders of the same pool on **one** problem.
 

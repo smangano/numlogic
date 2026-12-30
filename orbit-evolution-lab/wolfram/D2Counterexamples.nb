@@ -1,0 +1,17 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.3     Can one counterexample rule out a different claim?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation > Evaluate Notebook. Compare the same proposals with different ways of reusing earlier failures. The viewer reads a local experiment report and does not run Lean.", "Text"],
+ Cell[BoxData[RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory","[","]"}], ",", "\"D2Counterexamples.wl\""}], "}"}], "]"}], "]"}]], "Input", InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D2Counterexamples`D2CounterexamplesView", "[", "]"}]], "Input"],
+ Cell["Explore the run", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["1. Under Overview, move the slider from the first proposal to the full run. Compare Lean calls, total time and the number of checked refutations. Proofs only withholds counterexamples from Lean, so it returns less evidence.", "Text"],
+ Cell["The Filters tab compares shared words with three alternatives. Expand an alternative to inspect disagreements. Shortest first tries the same number of available words at each step. Its counts are calculated separately from the five timed runs.", "Text"],
+ Cell["2. Choose First transfer across pairs. In the Shared words row, follow the source number. The empty word breaks both claims before either update runs. All nine transfers where both expressions changed worked this way.", "Text"],
+ Cell["In Filters, open #11 and follow its source #2. The word 000 gives 3 ≤ 1 on #11 and 3 ≤ 2 on #2, both false. The two claims use the same updates but start the right side at different values. Try #22 and its source #6 with 111.", "Text"],
+ Cell["3. Open Word ledger. Compare Same expressions with Shared words. Follow a later claim, then type a different word. The trace shows both values after each bit. A new word changes only the trace, leaving the recorded run untouched.", "Text"],
+ Cell["What counts as evidence?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["A word is a finite sequence of bits, shown in the order the program reads them. The empty word ε is different from the one-bit word 0. Both can matter.", "Text"],
+ Cell["When an earlier input falsifies a new comparison, that one input is enough to rule it out. Passing every saved test still leaves all other words to check. Only a separate proof establishes the comparison for every word.", "Text"]
+}, WindowTitle -> "Orbit Evolution Lab   |   Counterexample memory", WindowSize -> {970, 950},
+ CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]

@@ -2,8 +2,10 @@
 
 import json
 from pathlib import Path
+import sys
 
-from . import d2audit, d2demo, d2journal, d2memory, d2pairs, d2receipt, d2response
+from . import (d2audit, d2counteraudit, d2counterexamples, d2demo, d2journal, d2memory,
+               d2pairs, d2receipt, d2response)
 from .__main__ import _bad_number, _unique, read
 
 
@@ -76,6 +78,10 @@ def parser(commands):
     compare.add_argument("snapshot")
     compare.add_argument("plan", help="frozen scanner, helpers, seeds and proposal budget")
     compare.add_argument("--check", help="recompute and compare with this saved report")
+    words = sub.add_parser("counterexamples", help="run or audit matched word filters")
+    words.add_argument("plan", help="D2 word comparison plan")
+    words.add_argument("--check", help="audit a saved report instead of timing the experiment")
+    words.add_argument("--replay", action="store_true", help="with --check, replay every distinct proof and witness in Lean")
 
 
 def summary(e):
@@ -101,6 +107,18 @@ def library(events):
 
 def run(args, examples, fixtures):
     op = args.operation
+    if op == "counterexamples":
+        plan = read(args.plan)
+        if args.check:
+            return d2counteraudit.verify(plan, read(args.check), replay=args.replay)
+        if args.replay:
+            raise ValueError("--replay needs a saved report via --check")
+
+        def progress(i, n):
+            print(f"Completed {i}/{n} proposals across all methods", file=sys.stderr, flush=True)
+        report = d2counterexamples.run(plan, progress)
+        report["analysis"] = d2counteraudit.analyze(report)
+        return report
     if op in ("verify", "restore", "compare"):
         with Path(args.snapshot).open("rb") as stream:
             data = stream.read(32*1024**2 + 1)

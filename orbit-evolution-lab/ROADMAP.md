@@ -1,6 +1,8 @@
 # Orbit Evolution Lab roadmap
 
-**Current work · [D2.3 persistent mathematical memory](milestones/D2-memory.md)** · [Wolfram workbench](wolfram/D2Memory.nb). Run `python3 -B d2.py memory verify examples/d2/memory.json --replay` from this directory. The [paired controls](milestones/D2-memory.md#did-retaining-a-helper-change-the-outcome) compare access to a supplied update at equal proposal budgets. D2.4 will ask whether evolution can choose useful definitions to recombine.
+**Current work · [D2.3 counterexample memory](milestones/D2-counterexamples.md)** · [Wolfram comparison](wolfram/D2Counterexamples.nb). Shared words saved calls when checking negative results. Submitting only proposed proofs needed the fewest calls for all six proofs. Keep screening optional. D2.4 remains on hold.
+
+**[D2.3 persistent mathematical memory](milestones/D2-memory.md)** · [Wolfram workbench](wolfram/D2Memory.nb). Run `python3 -B d2.py memory verify examples/d2/memory.json --replay` from this directory. The [paired controls](milestones/D2-memory.md#did-retaining-a-helper-change-the-outcome) check the cost of trying a supplied update first. D2.4 will ask whether evolution can choose useful definitions to recombine.
 
 | Stage | Deliverable | Status |
 |---|---|---|
