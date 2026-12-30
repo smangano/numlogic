@@ -1,6 +1,8 @@
 # Orbit Evolution Lab roadmap
 
-**Current work · [D2.8 finite-state clocks](milestones/D28-clocks.md)** · [Wolfram notebook](wolfram/D28Clocks.nb). Both benchmark clocks were recovered. Six of 100 cases have readers, 89 are impossible by cycles and five need at least five states if a clock exists. The [protocol](milestones/D28-protocol.md) stops at four.
+**Current work · [D2.9 memory on 14031](milestones/D29-routes.md)** · [Wolfram notebook](wolfram/D29Routes.nb). The [width-16 pilot](milestones/D29-protocol.md) establishes lower bounds of 84 states for separating the two routes into zero and 99 for any Positive clock. Both leave existence open.
+
+**Previous work · [D2.8 finite-state clocks](milestones/D28-clocks.md)** · [Wolfram notebook](wolfram/D28Clocks.nb). Both benchmark clocks were recovered. Six of 100 cases have readers, 89 are impossible by cycles and five need at least five states if a clock exists. The [protocol](milestones/D28-protocol.md) stops at four.
 
 **Previous work · [D2.7 rediscovering a proof on 315](milestones/D27-discovery.md)** · [Wolfram notebook](wolfram/D27Discovery.nb). All three searches passed on the real scanner. Lean verifies that both archived prices give the same two-tick change. One run leaves the value of evolutionary guidance undecided. The [frozen protocol](milestones/D27-protocol.md) stops here.
 
@@ -32,6 +34,7 @@
 | D2.6 | [Transfer of learned measurements](milestones/D26-invention.md) | Implemented. The first four rules reproduce the direct gap directions. The learner beat random additions and size order but gained no coverage over the direct method. No scanner trial. |
 | D2.7 | [Proof discovery on scanner 315](milestones/D27-discovery.md) | Implemented. Three verified readers, two archived prices and one proof up to a phase. Two [history-counter regressions](milestones/D27-history.md) also admit wider visible proofs. |
 | D2.8 | [Clock discovery on the scanner census](milestones/D28-clocks.md) | Implemented. Lean checks the functions and cycle obstructions. Python and Wolfram check minimum state counts and bounded exclusions. No inference of convergence. |
+| D2.9 | [Separating routes into zero on 14031](milestones/D29-routes.md) | Implemented. Common high bits force different states after 23 equal-length prefixes or 84 and 99 prefixes of mixed lengths. |
 
 **Earlier design · [D2 concept invention](D2-CONCEPT-INVENTION.md)** · [Benchmarks](D2-BENCHMARKS.md) · [Prior art](D2-PRIOR-ART.md). [D1](experiments/open-ended-diagnostic/README.md) finished. Four arguments supplied afterwards explained all 355 bindings left by the extended deductions.
 

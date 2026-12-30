@@ -4,6 +4,14 @@
 
 ## Available now
 
+Open [D29Routes.nb](D29Routes.nb) here and choose **Evaluation → Evaluate Notebook**. The [14031 comparison](../milestones/D29-routes.md) asks how many states a reader needs to recognize the last step before the first zero, or to advance a three-phase clock on every step from a positive input.
+
+1. Choose **Work through 6 and 7**. With low bits first, append 1 to the prefixes 01 and 11. The paths $6 \to 14 \to 2 \to 0$ and $7 \to 1 \to 0$ force different routes and different phases. Enter 2 for the high part $h$ to see the same prefixes give matching answers on 10 and 11. Click a starting number for its full **Orbit**.
+2. In **Bounds** select width **16**. The saved sets require at least **84 states for Route** and **99 for Clock**. Click **23** in either row to see the best single cut at eight bits. The graph coloring limits the size of a pairwise conflicting set. It supplies no reader construction.
+3. In **Pair** choose **Route → All cuts**. Prefixes 1 and 2 give the empty word and a single zero. With $h=1$ the inputs 1 and 2 take different routes but have the same phase. Select **Clock**, then prefixes 1 and 3. Inputs 1 and 3 reach zero via the same entrance with different phases.
+
+Keep [D29Routes.wl](D29Routes.wl), D28Clocks.wl and D24Evolution.wl beside the notebook. The viewer checks the [published report](../examples/d2/d29-routes.json) and recomputes the selected witnesses. Run `WolframKernel -noinit -noprompt -script D29RoutesTest.wls` here. Append `--full` to check all 65,535 starts and 26,590 prefix pairs, including repeats across widths and cuts. From the lab directory, run `python3 -B -S d2.py routes --check examples/d2/d29-routes.json --replay` to reconstruct the search, verify graph colorings and replay the Lean checks.
+
 Open [D28Clocks.nb](D28Clocks.nb) here and choose **Evaluation → Evaluate Notebook**. The [clock search](../milestones/D28-protocol.md) asks whether a reader can label every integer so that each eligible step advances the label by one modulo $g$. Click any cell in **Results** to inspect its evidence. A clock restricts the lengths of cycles whose steps are all eligible. It leaves eventual repetition open.
 
 1. On **315** select **Positive** at $g=2$ and choose **Follow the clock**. The four-state reader tracks the parity of the trailing zero count. Click a tick in **Orbit** to see how **Bit scan** discards the first emission and trims high zeros.

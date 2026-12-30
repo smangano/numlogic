@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**[D2.9 · How much must a reader remember on 14031?](milestones/D29-routes.md) · [Open the Wolfram notebook](wolfram/D29Routes.nb).** Distinguishing the two routes into zero needs at least **84 states**. Any nontrivial Positive clock needs at least **99**. Choose **Work through 6 and 7** to see how one shared final bit forces a distinction. In **Pair**, try the empty prefix and a single zero to see why routes and clocks need separate tests.
+
 **[D2.8 · Discovering clocks](milestones/D28-clocks.md) · [Open the Wolfram notebook](wolfram/D28Clocks.nb).** OEL recovered trailing-zero parity on 315, width modulo three on 1494 and a shifted width clock on 18015. Lean confirms all three formulas. Try **14031** at **g = 3** and switch from **Moving** to **Positive**. One choice rules out every clock, the other leaves a question about larger readers.
 
 **[D2.7 · Rediscovering a proof on 315](milestones/D27-discovery.md) · [Open the Wolfram notebook](wolfram/D27Discovery.nb).** All three searches found measurements proving that every orbit eventually repeats. Lean checked that Guided and Random measure exactly the same thing. Together with Size order they recovered [both of Claude’s archived solutions](https://github.com/smangano/numlogic/blob/0e23dfb/claude/automata/results/neo/wdfa-315.txt#L14-L15). The two prices differ by a term that flips sign every tick. Try **68** in **Bit scan** and **Prices** to see why they give the same proof. [Synthetic machines](milestones/D27-history.md) serve as regression tests.
