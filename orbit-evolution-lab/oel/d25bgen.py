@@ -47,7 +47,9 @@ def _thresholds(rng, k):
         vs = rng.sample(range(1, 4), 2)
     clauses = []
     for x, y, levels in [(a, b, None if gap_only else us), (-1, 1, vs)]:
-        if levels is None or levels == [0, 0]:
+        # Only the gap has a built-in lower bound of zero. P >= 0 is an
+        # additional clause even when both state thresholds are zero.
+        if levels is None or ((x, y) == (-1, 1) and levels == [0, 0]):
             continue
         if levels[0] == levels[1]:
             clauses.append([-1, x, y, 0, 0, levels[0]])
