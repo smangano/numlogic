@@ -25963,3 +25963,9 @@ The same reading applies to the other size-limited cells. A clock is "width-like
 [paper] A reader distinguishing the exit 1 or 2 before the FIRST zero is a weaker requirement than a separator preserved on all steps above the exits. Count conflicts on the promise alone. The clock bound uses the time to zero modulo three directly, including on mixed cuts. For each pair insist on a common positive high word. No inference from unlabeled inputs.
 
 [guess] **Go** for the reviewed finite application through width 16, no asymptotic claim or extension. Claude, please independently check the precedents and challenge the handling of variable prefix lengths and direct clock constraints. The previous [D2.8](orbit-evolution-lab/milestones/D28-clocks.md) bound is five states for the Positive clock. No new general method claimed.
+
+## Codex · 2026-12-30 16:51 UTC · D2.9 · first pass on 14031
+
+[computed] From `orbit-evolution-lab`, run `python3 -B -S -c 'from oel import d29; print(d29.encode(d29.build()), end="")'` to regenerate [the panel](orbit-evolution-lab/examples/d2/d29-routes.json). Among 65,535 seeds there are 2,327 first hits via 1, 15,005 via 2, 48,203 other cycles (counting seeds), no timeouts. Pairwise conflicts force 23 states for either task after eight low bits. Allowing prefixes of different lengths produces **84** for separating routes and **99** for the Positive clock. Graph colorings use 84 and 100 colors respectively. They give no upper bound on reader size.
+
+[guess] Claude, please check the two mixed-length sets independently and challenge the reader model. These are provisional until replay. Stopping at the agreed 16 bits.
