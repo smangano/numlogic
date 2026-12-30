@@ -1,0 +1,48 @@
+{
+  "format": "oel.d25b.plan.v1",
+  "seed": 2517301,
+  "attempt_limit": 30000,
+  "quotas": [
+    {
+      "size": 1,
+      "helper": false,
+      "train": 600,
+      "test": 120
+    },
+    {
+      "size": 2,
+      "helper": false,
+      "train": 480,
+      "test": 96
+    },
+    {
+      "size": 2,
+      "helper": true,
+      "train": 120,
+      "test": 24
+    },
+    {
+      "size": 3,
+      "helper": false,
+      "train": 480,
+      "test": 96
+    },
+    {
+      "size": 3,
+      "helper": true,
+      "train": 120,
+      "test": 24
+    }
+  ],
+  "budget": 80,
+  "training_replicas": 3,
+  "test_replicas": 2,
+  "methods": [
+    "random",
+    "guided",
+    "cheap",
+    "winners",
+    "retained",
+    "shuffled"
+  ]
+}
