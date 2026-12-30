@@ -1,0 +1,57 @@
+"""D2.3 reuse of two D2.2 induction proofs on the same finite word.
+
+Only weak inequalities with identical ordered definitions and a syntactically
+identical middle fold (including its seed) are accepted. No renaming, domain
+conversion, or appeal to sampled equality is implicit in this rule.
+"""
+from copy import deepcopy
+
+from . import d2lean, d2proof
+
+
+def _premise(packet):
+    if type(packet) is not dict or packet.get("kind") != "induction":
+        raise ValueError("expected a D2.2 induction packet")
+    claim = packet.get("claim")
+    d2proof.submission(claim, packet)
+    law = claim["law"]
+    if law["body"][0] != "le":
+        raise ValueError("transitivity requires weak word inequalities")
+    return law
+
+
+def conclusion(left_packet, right_packet):
+    """Preview the derived claim. Valid packet shapes are no proof of truth."""
+    left, right = _premise(left_packet), _premise(right_packet)
+    if left["defs"] != right["defs"]:
+        raise ValueError("transitivity requires identical ordered definitions")
+    if left["body"][2] != right["body"][1]:
+        raise ValueError("the middle folds must match exactly")
+    return deepcopy({"law": {"defs": left["defs"],
+                             "body": ["le", left["body"][1], right["body"][2]]}})
+
+
+def render(left_packet, right_packet):
+    """Generate source for comparison with a saved record. No verdict here."""
+    claim = conclusion(left_packet, right_packet)
+    source, targets, _ = d2lean.render([(p["claim"], p) for p in (left_packet, right_packet)])
+    # Both definitions of the middle update must agree definitionally in Lean.
+    _, left, right = claim["law"]["body"]
+    source += f"""
+namespace D2Composition
+
+theorem result (x : Bits) :
+    x.foldl D2Trial0.left ({left[2][1]}) ≤ x.foldl D2Trial1.right ({right[2][1]}) :=
+  Int.le_trans (D2Trial0.result x) (D2Trial1.result x)
+
+end D2Composition
+"""
+    targets.append("D2Composition.result")
+    return claim, source, targets
+
+
+def compose(left_packet, right_packet):
+    """Replay both premises and prove their transitive consequence in Lean."""
+    claim, source, targets = render(left_packet, right_packet)
+    d2lean._check_generated(source, targets)
+    return claim, source

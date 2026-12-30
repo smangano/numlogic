@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""D2.1 programs and D2.2 submissions. All inputs are JSON, never Python or Lean."""
+"""D2 programs, proof submissions and persistent mathematical memory."""
 
 import argparse
 import json
+import sqlite3
 from pathlib import Path
 
-from oel import d2lang, d2lean, d2proof, d2screen
+from oel import d2lang, d2lean, d2memory_cli, d2proof, d2screen
 from oel.__main__ import read
 
 HERE = Path(__file__).resolve().parent
@@ -61,6 +62,7 @@ def regression():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
+    d2memory_cli.parser(commands)
     run = commands.add_parser("eval", help="evaluate a program or the program in a claim")
     run.add_argument("program")
     run.add_argument("seed", help="natural number or a low-first bit string with --word")
@@ -74,6 +76,12 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "memory":
+            result = d2memory_cli.run(args, EXAMPLES, fixtures)
+            print(encode(result), end="")
+            if isinstance(result, dict) and result.get("status") in ("error", "rejected"):
+                raise SystemExit(1)
+            return
         if args.action == "regress":
             files = regression()
             if args.write:
@@ -117,7 +125,7 @@ def main():
             result = {"verdict": verdicts[0], "goal": "law_on_all_words"
                       if "law" in claim else "zero_at_input_width"}
         print(encode(result), end="")
-    except (ValueError, OSError, RuntimeError, RecursionError) as err:
+    except (ValueError, OSError, RuntimeError, RecursionError, sqlite3.Error) as err:
         parser.error(str(err))
 
 
