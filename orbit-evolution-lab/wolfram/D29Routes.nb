@@ -1,0 +1,18 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.9     How much must a reader remember on 14031?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. Start with Work through 6 and 7. The notebook reads the published results offline and reconstructs the selected inputs and their paths.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D29Routes.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D29Routes`D29RoutesView","[","]"}]],"Input"],
+ Cell["Two questions about the first zero", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Route asks which value, 1 or 2, occurs immediately before the first zero. Stop there. A further step would reach 1 and could hide the original entrance. A route reader may answer either way on inputs that never reach zero.", "Text"],
+ Cell["Clock asks for a phase that advances by one modulo three whenever the current value is positive. Give zero phase 0. If an orbit first reaches zero at tick t, the starting phase must be −t modulo three. We use only these forced labels, so the test captures part of what a clock must do.", "Text"],
+ Cell["Why do two prefixes need different states?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["A deterministic reader sees the low bits first. Its final state determines its answer. Read 01 or 11 and append the same bit 1. These completed words represent 6 and 7. The paths 6 → 14 → 2 → 0 and 7 → 1 → 0 force different answers to both questions. If the two prefixes left the reader in the same state, it would have to answer both alike.", "Text"],
+ Cell["In Pair choose Route, All cuts and width 16. The first two prefixes are empty and a single zero. Append 1 to get 1 and 2. Their routes differ, but each reaches zero in one tick. Now choose Clock and prefixes 1 and 3. The completed values 1 and 3 take the same route with different starting phases.", "Text"],
+ Cell["What do the bounds establish?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["A clique is a set of prefixes in which every pair can be separated. Different pairs can use different completions. The same reader must work at all lengths, so sets may mix prefix lengths. The reader has no extra input telling it the position or the length.", "Text"],
+ Cell["At width 16 the best single cut is after eight bits, giving 23 states for each question. Across cuts the saved sets give at least 84 states for Route and 99 for Clock. A coloring limits how large the clique can be within the finite sample. Colors do not supply the transitions of a reader.", "Text"],
+ Cell["The sample covers positive starts below 65,536. Paths ending in a different cycle or reaching the 1,024-tick cap without a decision impose no labels here. These finite results leave open whether a finite reader exists at all widths and whether every orbit eventually repeats.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.9   •   First zero on 14031",WindowSize -> {1000,975},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]

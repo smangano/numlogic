@@ -9,7 +9,7 @@ from pathlib import Path
 
 from oel import d2lang, d2lean, d2memory_cli, d2proof, d2proofmemory, d2screen, d2strengthen
 from oel import d24, d24lang, d24lean, d25, d25b, d25bgen, d25c, d26
-from oel import d27, d27history, d27lean, d27search, d28
+from oel import d27, d27history, d27lean, d27search, d28, d29
 from oel.__main__ import read
 
 HERE = Path(__file__).resolve().parent
@@ -66,10 +66,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
-    clocks = commands.add_parser("clocks", help="D2.8 exhaustive clock search on the scanner census")
-    clocks.add_argument("--check", help="rebuild and verify the entire comparison")
-    clocks.add_argument("--replay", action="store_true", help="with --check, replay the Lean certificates")
-    clocks.add_argument("--lean", action="store_true", help="with --check, replay and export the Lean certificates")
+    for name, description in (("clocks", "D2.8 exhaustive clock search on the scanner census"),
+                              ("routes", "D2.9 memory bounds for the two exits on 14031")):
+        panel = commands.add_parser(name, help=description)
+        panel.add_argument("--check", help="rebuild and verify the entire comparison")
+        panel.add_argument("--replay", action="store_true", help="with --check, replay the Lean certificates")
+        panel.add_argument("--lean", action="store_true", help="with --check, replay and export the Lean certificates")
     discover = commands.add_parser("discover-315", help="D2.7 finite-memory measurement search")
     discover.add_argument("--repeat", action="store_true", help="with --check, rerun search with SciPy")
     discover.add_argument("--lean", choices=d27search.POLICIES, help="with --check, export one Lean proof")
@@ -155,14 +157,15 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
-        if args.action == "clocks":
+        if args.action in ("clocks", "routes"):
+            experiment = d28 if args.action == "clocks" else d29
             if args.check:
-                result = d28.verify(read(args.check), replay=args.replay, export=args.lean)
+                result = experiment.verify(read(args.check), replay=args.replay, export=args.lean)
                 print(result if args.lean else encode(result), end="")
             elif args.replay or args.lean:
                 raise ValueError("--replay and --lean require --check")
             else:
-                print(d28.encode(d28.build()), end="")
+                print(experiment.encode(experiment.build()), end="")
             return
         if args.action == "discover-315":
             progress = lambda *xs: print(*xs, file=sys.stderr, flush=True)

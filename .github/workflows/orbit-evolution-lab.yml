@@ -50,6 +50,11 @@ jobs:
         run: |
           python3 -B -S d2.py clocks --check examples/d2/d28-clocks.json --lean > "$RUNNER_TEMP/D28Clocks.lean"
           cmp "$RUNNER_TEMP/D28Clocks.lean" examples/d2/D28Clocks.lean
+      - name: Recheck every 14031 conflict graph and replay the memory bounds
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py routes --check examples/d2/d29-routes.json --lean > "$RUNNER_TEMP/D29Routes.lean"
+          cmp "$RUNNER_TEMP/D29Routes.lean" examples/d2/D29Routes.lean
 
   measurement-transfer:
     runs-on: ubuntu-24.04
