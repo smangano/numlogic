@@ -3,7 +3,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from random import Random
 
-from . import d2journal, d24, d24lang, d24search, d25, d25bmin
+from . import d2journal, d24lang, d24lean, d24search, d25, d25bmin
 
 # All of these give an integer change of coordinates with g = R-L.
 NORMALS = [(1, 0), (0, 1), (-1, 0), (0, -1), (-1, 2), (2, -1), (1, -2), (-2, 1)]
@@ -194,7 +194,9 @@ def prove(jobs, workers=1, progress=None):
     batches = [jobs[j:j+8] for j in range(0, len(jobs), 8)]
     def checked(part):
         try:
-            return d24._batch(part)
+            if d24lean.replay(part, with_grind=True)[1] != ["proved"]*len(part):
+                raise ValueError("expected positive D2.5b proof certificates")
+            return len(part)
         except (ValueError, RuntimeError) as err:
             raise RuntimeError(f"failed batch starting {part[0][0]['name']}: {err}") from err
     n = 0

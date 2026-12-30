@@ -158,6 +158,8 @@ def _train(plan, tasks, saved, progress):
                 _submit(jobs, task, r["winner"])
         name = task["name"]
         old = None if answers is None else answers.get(name, [])
+        if answers is not None and type(old) is not list:
+            raise ValueError("expected a list of recorded deletions")
         rows, edges, tests = _training_examples(task, runs, old, jobs)
         if tests:
             audit[name] = tests

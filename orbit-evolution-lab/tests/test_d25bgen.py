@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 import d2
-from oel import d2journal, d24check, d25b, d25bgen as gen, d25labels, d25model
+from oel import d2journal, d24check, d24lean, d25b, d25bgen as gen, d25labels, d25model
 from oel.__main__ import read
 
 
@@ -83,7 +83,7 @@ class Generator(unittest.TestCase):
             bad["cases"][0][field] = None
             with self.assertRaisesRegex(ValueError, "evidence changed"):
                 gen.verify(little, bad)
-        with patch.object(gen.d24, "_batch", side_effect=ValueError("bad proof")):
+        with patch.object(gen.d24lean, "replay", side_effect=ValueError("bad proof")):
             with self.assertRaisesRegex(RuntimeError, "failed batch"):
                 gen.verify(little, data, replay=True)
 
@@ -104,5 +104,11 @@ class Generator(unittest.TestCase):
         for c in self.corpus["cases"]:
             chosen.setdefault((c["size"], any(c["reference"]["aux"])), c)
         self.assertEqual(len(chosen), 5)
+        sample = chosen[3, False]
+        self.assertEqual(sample["task"]["name"], "M1441")
+        self.assertEqual(sample["lower"]["closest"], 4)
+        jobs = gen.references({"cases": [sample]})
+        self.assertEqual(d24lean.render(jobs)[0],
+                         (d2.EXAMPLES / "GeneratedM1441.lean").read_text())
         with patch.object(d24check, "_z3", side_effect=AssertionError):
             self.assertEqual(gen.prove(gen.references({"cases": chosen.values()})),5)

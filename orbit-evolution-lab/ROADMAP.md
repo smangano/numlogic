@@ -1,6 +1,8 @@
 # Orbit Evolution Lab roadmap
 
-**Current work · [D2.5 learning from proof histories](milestones/D25-learning.md)** · [Wolfram comparison](wolfram/D25Learning.nb). Crediting useful clauses from failed attempts added one win over learning from winners alone. Preferring cheaper parents matched the best learned score and proved the one task every other method missed.
+**Current work · [D2.5b generated machines and minimum proof size](milestones/D25b-generated.md)** · [Wolfram notebook](wolfram/D25Generated.nb). Explore 2,160 machines with known solutions. Compare six policies on 360 held-out machines, grouped by the minimum number of extra conditions a proof needs in the D2.4 search grammar.
+
+**[D2.5 learning from proof histories](milestones/D25-learning.md)** · [Wolfram comparison](wolfram/D25Learning.nb). Crediting useful clauses from failed attempts added one win over learning from winners alone. Preferring cheaper parents matched the best learned score and proved the one task every other method missed.
 
 **[D2.4 evolving induction hypotheses](milestones/D24-evolution.md)** · [Wolfram comparison](wolfram/D24Evolution.nb). Follow a failed proposal through repair, then check which of its clauses matter. Guided evolution proved 12 of 24 cases. Random search and guided evolution covered four distinct tasks each, with one different success apiece.
 
@@ -17,6 +19,7 @@
 | D2.3 | [Persistent mathematical memory](milestones/D2-memory.md) | Implemented. The journal supports checked responses, transitivity and weakening. [Two comparisons](milestones/D2-proof-memory.md) test when proof storage helps and when the lab can regenerate a missing premise. |
 | D2.4 | [Evolution and preserved diversity](milestones/D24-evolution.md) | Implemented for word invariants. Compare four policies, preserve independent draws and replay successful hypotheses in Lean. |
 | D2.5 | [Learning from proof histories](milestones/D25-learning.md) | Implemented on D2.4 histories. Train excluding the target, inspect the learned weights and replay the choices and proofs. Only six failed examples met the credit rule. Generalization remains open. |
+| D2.5b | [Generated training problems](milestones/D25b-generated.md) | Implemented for one to three extra clauses. Lean checks the supplied proof. Python and Wolfram independently rule out every shorter candidate in the declared grammar. |
 | D2.6 | Autonomous discovery | Planned. Measure new proofs, transferred ideas and retrospective value to later work. |
 
 **Earlier design · [D2 concept invention](D2-CONCEPT-INVENTION.md)** · [Benchmarks](D2-BENCHMARKS.md) · [Prior art](D2-PRIOR-ART.md). [D1](experiments/open-ended-diagnostic/README.md) finished. Four arguments supplied afterwards explained all 355 bindings left by the extended deductions.

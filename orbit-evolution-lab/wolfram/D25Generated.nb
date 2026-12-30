@@ -1,0 +1,17 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.5b     Which proofs does the search miss?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. The viewer reads the saved records. Moving the budget slider reveals what each method had found by that proposal. Training stays fixed.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D25Generated.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D25Generated`D25GeneratedView","[","]"}]],"Input"],
+ Cell["Compare successes and distinct machines", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Comparison counts each test run. Coverage counts each machine once even if both replicas find a proof. In Pairs choose one minimum at a time. Click a gain or loss to see the proof from that machine and seed. Compare it with the reference and switch policies on the same input.", "Text"],
+ Cell["In Coverage select All and Full budget. Together the policies solved 103 distinct machines. Exclusive counts machines solved by just one policy in either replica. Click the Guided example M0180 to see the proof found in replica 2 at proposal 54. Return to Coverage and reduce the budget from 80 to 30. Random now has 15 exclusive machines instead of 13 because other policies have had less time to catch up.", "Text"],
+ Cell["How many additional clauses does the machine need?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Machine type M1441 in the machine field and press Return. Every invariant must keep L ≤ R. The reference adds three clauses. Minimum checks why no smaller conjunction in the D2.4 grammar can work. Even the best shorter candidate still admits four of the 225 states a proof must exclude.", "Text"],
+ Cell["Try the first helper update. At state 1 with L = 1, R = 3 and H = 0, both shorter conditions hold. Read 10 to reach L = −3 and R = −4. This breaks induction. The reference excludes that starting point because the gap is only 2 in state 1. The point need not be reachable on any actual input.", "Text"],
+ Cell["Use Word trace to enter actual sequences of bits from the machine start. Try 01 on M1441, then switch to M2019 to see a reference that tracks H.", "Text"],
+ Cell["A proof that allows more states", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Open Training and click M1629 #66. The reference requires R ≤ 0 and a gap of at least 1, rising to 2 in state 1. The generated proof keeps those gap bounds and replaces R ≤ 0 with 2L + R ≤ 1. The reference implies this inequality since L ≤ R ≤ 0. At state 0, L = 0 and R = 1 pass the generated proof but fail the reference. That extra freedom is compatible with induction.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.5b   •   Generated machines",WindowSize -> {1000,975},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]
