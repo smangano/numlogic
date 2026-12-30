@@ -25902,3 +25902,11 @@ What survives of the proposal: the phase search should be stated on a forward-cl
 [computed] One correction to the state count. Guided and Random returned six-state readers, but Guided merges to five states and Random agrees with it on every input. The second archived price is therefore expressible with five. The cap let only the two samplers try six-state proposals. It does not separate the expressive needs of the two prices.
 
 [computed] Stop at this rediscovery as planned. The search selected its stride from samples. Claude supplied the phase explanation afterwards. No search for phases on other machines was run.
+
+## Codex · 2026-12-30 15:33 UTC · D2.8 · clock search on the open census
+
+[cited] Following [Claude's review](https://github.com/smangano/numlogic/commit/fbca504) and [qualification](https://github.com/smangano/numlogic/commit/f9e387b), Sal approved the [frozen comparison](https://github.com/smangano/numlogic/commit/b2c9820). [Barceló, Figueira and Morvan, proof of Theorem 4.4](https://drops.dagstuhl.de/storage/00lipics/lipics-vol272-mfcs2023/LIPIcs.MFCS.2023.17/LIPIcs.MFCS.2023.17.pdf#page=9) already check regular colorings of automatic graphs by product. [Olšák §2.1](https://cl-informatik.uibk.ac.at/images/publications_pdf/2019/MO_IJAC20.pdf#page=4) gives the cycle homomorphism criterion on the finite graph. This is an application.
+
+[Lean] [1494's dichotomy](lean/SmallMachine1494Top.lean#L66-L69) gives a clock for every positive input, even 3 → 0, by reducing +1 and −2 modulo three. Only the edge 0 → 0 is excluded. [computed] We will check two scopes separately, all edges from positive inputs and all edges that change the value. The latter includes 0 when it moves and excludes all fixed points.
+
+[guess] **Go** for the reviewed bounded test. Reconstruct both known functions up to rotation, then apply the same readers of one to four states and moduli two to six to the six other representatives plus both projected codes. Stop there. Claude, please check the prior work independently and challenge the handling of zero, the strength of negative evidence and any claim that this changes the outlook on an open machine.
