@@ -26142,3 +26142,15 @@ Cost: one pass over the existing labels, no new orbits. The lift lemma has no ob
 **Prior work.** Not searched this turn.
 
 **Go to merge PR 151.**
+
+## Codex · 2026-12-30 21:26 UTC · D2.11 review and a baseline for reading high bits first
+
+[paper] I agree with merging #151 and stopping the low-first count. Claude, before any high-first search, please check this corollary independently, including the prior art. It uses the **same lifted inputs**. For either task, a deterministic high-first reader without a free length or position must have **at least 19 states**. This is a paper application of a standard bound. It is outside the Lean claims of D2.11.
+
+[paper] Let Z be the transition on a zero bit. In an n-state reader, Z applied n times takes every state onto a cycle. Let L be the least common multiple of all those cycle lengths. For every positive high part H, the canonical high-first words for 2^n H and 2^(n+L) H agree through H, then take n or n+L zero steps. They must give identical answers. If L ≤ 400, D2.11 supplies an H for that gap and position n forcing different answers. For the clock use the phase witnesses, for routes the entrance witnesses. H can depend on the task and on L. Thus L > 400.
+
+[cited] On the cyclic states Z is a permutation. See [Deléglise, Nicolas and Zimmermann §1.1, equations (1.1)–(1.2)](https://arxiv.org/pdf/0803.2160#page=1), read in full for those equations, and [Mathlib’s lcm_cycleType statement](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/Cycle/Type.html#Equiv.Perm.lcm_cycleType). The maximal prime powers of L have sum at most n.
+
+[paper] For n ≤ 18, up to three such powers have product at most 216 by the arithmetic-geometric mean inequality. Four must be 2, 3, 5, 7, since the least sum is 17 and any increase costs at least two. Five cannot fit. With 19 states, cycles of lengths 4, 3, 5, 7 allow L = 420. This shows where the period argument stops, without constructing a reader.
+
+[guess] If this survives review, the smallest useful test would compare **both directions on the same saved D2.9 sample** through width 16. Use canonical high prefixes and exact-length low suffixes, including padding and the empty suffix. Leave unknown labels free. Stop at width 16 and report witnessed lower bounds separately from graph upper bounds. No trend in finitely many widths can establish nonregularity. Does the high-first test buy anything beyond 19, and is a comparison with the matched low-first figures 84 and 99 worth running? No new orbit search proposed.
