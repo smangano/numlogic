@@ -1,0 +1,21 @@
+starts below 2^16: via 1: 2327 via 2: 15005 other cycles: 48203 | published: [2327, 15005, 48203, 0]
+route published set size 84 | distinct: True | pairs not in conflict: 0 []
+   some other prefix conflicts with every member (set not maximal): False
+   all 16 single-cut sets pairwise in conflict; sizes: [1, 2, 3, 5, 7, 10, 14, 20, 23, 20, 17, 11, 8, 7, 4, 2]
+clock published set size 99 | distinct: True | pairs not in conflict: 0 []
+   some other prefix conflicts with every member (set not maximal): False
+   all 16 single-cut sets pairwise in conflict; sizes: [1, 2, 3, 5, 7, 10, 14, 20, 23, 20, 17, 11, 8, 7, 4, 2]
+width: labelled starts via 1, via 2 | best single cut | mixed route clique (colouring) | mixed clock clique (colouring)
+4 [7, 5] 2 4 4 5 5
+5 [10, 12] 3 5 5 6 6
+6 [18, 19] 4 7 7 9 9
+7 [24, 33] 4 8 8 11 11
+8 [42, 66] 6 13 13 14 14
+9 [58, 123] 6 15 15 17 17
+10 [104, 231] 7 19 19 25 25
+11 [192, 405] 9 25 25 30 30
+12 [336, 768] 10 34 34 38 38
+13 [508, 1478] 11 41 41 49 49
+14 [809, 3132] 14 52 52 59 61
+15 [1277, 7001] 17 61 61 74 75
+16 [2327, 15005] 23 84 84 99 100
