@@ -56,3 +56,28 @@ Rule for tools that run on the Mac with many threads: nothing in the
 per-item loop may call into the C library (formatting, allocation, locale,
 time). Look at `sys` time against `user` time in a one-minute test before a
 long run.
+
+## 1611 and 20358 (mode 2, 30 December)
+
+These two maps are not one-to-one, so two things change.
+
+- A cycling orbit need not return to its seed. Cycles are found with one saved
+  row (Brent's method), so memory stays constant.
+- Orbits merge. Below 2^20, 710,383 seeds of 1611 survive the two skips but
+  they lie on only 3,155 orbits (20358: 714,521 seeds, 2,228 orbits). Mode 2
+  hashes the first row of width at least 64 of each orbit into a shared
+  fixed-size table and measures an orbit once. The count does not depend on
+  that width (48, 64, 96, 128 all give 3,155), and it grows by 1.66 per bit of
+  range (23,932 below 2^24), the known merging rate.
+
+Sound because a seed is skipped only when its row equals a row already
+measured, up to a 64-bit hash collision (about 10^-5 chance over a run of
+10^7 keys). If the table reaches 3/4 full, later seeds are all measured.
+
+Ordinary orbits on these two machines score lower than on the permutations:
+whole run 215 to 228, last 1,000 symbols 253 to 279 (1.4 million seeds). Cuts
+for these machines: 190 and 225. Control growers: 36 to 140, as before.
+
+Cloud pilot (4 cores): all seeds below 2^24 in 57 CPU seconds per machine,
+3.4 microseconds per seed, kernel time 0.04 s. Run with
+`./run-merging.sh THREADS 36`.
