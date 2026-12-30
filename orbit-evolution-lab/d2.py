@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from oel import d2lang, d2lean, d2memory_cli, d2proof, d2proofmemory, d2screen, d2strengthen
-from oel import d24, d24lang, d24lean, d25, d25b, d25bgen, d25c
+from oel import d24, d24lang, d24lean, d25, d25b, d25bgen, d25c, d26
 from oel.__main__ import read
 
 HERE = Path(__file__).resolve().parent
@@ -65,6 +65,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
+    fit = commands.add_parser("invent-train", help="D2.6 freeze measurement rules on A")
+    test = commands.add_parser("invent-test", help="D2.6 compare the frozen rules on B")
+    test.add_argument("training")
+    test.add_argument("--z3", action="store_true", help="with --check, retest every UNSAT answer")
+    for cmd in (fit, test):
+        cmd.add_argument("--check", help="reconstruct this saved report")
+        cmd.add_argument("--replay", action="store_true", help="also replay proofs when checking")
+        cmd.add_argument("--workers", type=int, choices=range(1, 5), default=1)
     houdini = commands.add_parser("houdini", help="D2.5c fixed vocabulary and short proofs")
     houdini.add_argument("corpus")
     houdini.add_argument("--check", help="reconstruct recorded elimination and reduction steps")
@@ -135,6 +143,26 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action in ("invent-train", "invent-test"):
+            if getattr(args, "z3", False) and not args.check:
+                raise ValueError("--z3 requires --check")
+            options = dict(workers=args.workers, replay=not args.check or args.replay,
+                           progress=lambda *xs: print(*xs, file=sys.stderr, flush=True))
+            saved = read(args.check) if args.check else None
+            if args.check and type(saved) is not dict:
+                raise ValueError("expected a D2.6 report")
+            if args.action == "invent-train":
+                result = d26.train(**options)
+                if args.check:
+                    d26._same(result, saved, "training ledger")
+            else:
+                result = d26.evaluate(read(args.training), saved=saved, recheck=args.z3, **options)
+            if args.check:
+                print(encode(dict(replay=args.replay, rechecked_z3=getattr(args, "z3", False),
+                                  summary=result["summary"])), end="")
+            else:
+                print(d25b.encode(result), end="")
+            return
         if args.action == "houdini":
             if args.alternative and not args.lean:
                 raise ValueError("--alternative requires --lean")

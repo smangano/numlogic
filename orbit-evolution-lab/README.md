@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**[D2.6 · Learning what to measure](milestones/D26-invention.md) · [Open the Wolfram notebook](wolfram/D26Invention.nb).** OEL learned to subtract the two register updates. It found 99 short proofs on 100 new tables beyond the old language. The direct version with the same fallback found 100. Inspect **B007** to see why a proof can be available even when the search misses it, and **B036** to compare two different proofs.
+
 **[D2.5c · Houdini and short proofs](milestones/D25c-houdini.md) · [Open the Wolfram notebook](wolfram/D25Houdini.nb).** A deterministic method proved all 360 held-out machines within the original three-clause limit. Lean also rules out every conjunction of the 528 conditions available without a helper on three machines. [One extra inequality](milestones/D25c-houdini.md#a-hand-supplied-check-on-the-interpretation) lets all three dispense with the helper. Inspect **M1360** under **Elimination** to see where the original language fails.
 
 **[D2.5b · Generated machines and minimum proof size](milestones/D25b-generated.md) · [Open the Wolfram notebook](wolfram/D25Generated.nb).** We trained on 1,800 machines and compared six policies on 360 more. Giving credit to useful failures won 76 of 720 trials against 75 for Guided. Random search alone solved 13 machines the other methods missed. Every method missed all 120 three-clause test machines. See how Guided found [a parity proof on M0993](milestones/D25b-generated.md#a-bound-becomes-a-parity-condition) and [a different three-clause proof during training](milestones/D25b-generated.md#a-different-three-clause-proof).
