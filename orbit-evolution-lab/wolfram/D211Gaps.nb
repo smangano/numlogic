@@ -1,0 +1,17 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.11     Why both readers need at least 401 states", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. Keep this file beside D211Gaps.wl. The viewer reads the 400 saved gaps offline and recomputes the two paths you select on scanner 14031.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D211Gaps.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D211Gaps`D211GapsView","[","]"}]],"Input"],
+ Cell["Try three comparisons", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Choose 0 and 1. The empty prefix and a single zero can both end in 1, giving 1 and 2. Their entrances differ but each reaches zero in one tick. Select Clock. The ending 5 gives 5 and 10. They reach zero after 3 and 7 ticks, forcing phases 0 and 2 when zero has phase 0.", "Text"],
+ Cell["Choose 6 and 12 and open Lift. Six inverse steps from 9 give 85. In Paths, 5,440 and 348,160 become 9 and 576 at tick 6. Select 5 and 11. The common ending doubles to 170, giving the same inputs. The extra low zero fills the missing position.", "Text"],
+ Cell["Choose 0 and 400. In Evidence click the clock witness 5 for gap 400. Both paths enter through 2. Their first hits take 3 and 2,558 ticks, so their forced phases differ. Gap 400 at 400 moves the same comparison to prefixes of 400 and 800 zeros.", "Text"],
+ Cell["Why does the distinction survive a change of position?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Let F be a tick on 14031 and A the unshifted scanner of 1494. The identities F(4x) = 1 + 2A(x), F(2x + 1) = A(x) and A(2x) = 2A(x) give Fᵐ(2ᵐ x) = Aᵐ(x) for even m. All intermediate values remain positive when x is positive.", "Text"],
+ Cell["For a gap d, the saved base pair is h and 2ᵈ h. Round the shorter length k up to an even m. Undo A exactly m times on h, then double the result if k is odd. Append this H to the two runs of zeros. After m ticks both paths reach their base inputs. The common delay preserves the entrances and the difference of first hitting times modulo three.", "Text"],
+ Cell["A finite lower bound", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["A deterministic low-first reader that reaches the same state on two prefixes must answer alike on any common ending. Each pair among the 401 prefixes of lengths 0 through 400 has a witnessed gap. This forces 401 distinct states for Route and also for a Positive three-phase clock. The archive does not decide whether finite readers suffice at all widths.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.11   •   401 states",WindowSize -> {1000,975},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]

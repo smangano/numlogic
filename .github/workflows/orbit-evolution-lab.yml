@@ -60,6 +60,13 @@ jobs:
         run: |
           python3 -B -S d2.py continuations --check examples/d2/d210-continuations.json
           python3 -B -S d2.py continuations --lift 6 6
+      - name: Replay the D2.11 lifting theorem and both 401-state bounds
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py gaps --check examples/d2/d211-gaps.csv --lean "$RUNNER_TEMP/d211"
+          for source in "$RUNNER_TEMP"/d211/*.lean; do
+            cmp "$source" "examples/d2/$(basename "$source")"
+          done
 
   measurement-transfer:
     runs-on: ubuntu-24.04

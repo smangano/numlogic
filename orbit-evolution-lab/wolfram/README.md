@@ -4,6 +4,14 @@
 
 ## Available now
 
+Open [D211Gaps.nb](D211Gaps.nb) and choose **Evaluation → Evaluate Notebook**. On 14031 a low-first reader needs **at least 401 states** to distinguish the two entrances to the first zero. A Positive three-phase clock needs **at least 401 states** too. The gap between any two distinct lengths from 0 through 400 appears in the [witness table](../examples/d2/d211-gaps.csv). Appending the same ending to both runs of zeros can force different answers, so the reader must remember which prefix it saw. The bound leaves open whether a finite reader works at every width.
+
+1. In **Compare** choose **0 and 1**. For **Route** the ending 1 gives 1 and 2. Both hit zero in one tick. Switch to **Clock**. The ending 5 gives 5 and 10, with first hits after 3 and 7 ticks and forced phases 0 and 2.
+2. Choose **6 and 12**. In **Lift** follow six inverse scans from 9 to 85. In **Paths** the two inputs 5,440 and 348,160 arrive at 9 and 576 together at tick 6. Click **Shorter hits** or **Longer hits** and step back once to inspect the entrance. Choose **5 and 11** to see why an odd position doubles the ending.
+3. In **Lengths** enter any two lengths $0 \le k < j \le 400$. In **Gap** choose $0 \le k \le 400$ and $1 \le d \le 400$ to compare $k$ and $k+d$. Press Return after entering each number. Try **Gap 400 at 400**. **Evidence** lists the base inputs before the delay. Click an ending to replay that witness at the selected position.
+
+The [viewer](D211Gaps.wl) uses D28Clocks.wl and D24Evolution.wl locally. It reads the published CSV, reconstructs exact integers and verifies the selected paths through their first zeros. Run `WolframKernel -noinit -noprompt -script D211GapsTest.wls --full` here to replay all 800 base pairs in 1,023,461 ticks. Omit `--full` for the interface, byte scanner and selected lift tests.
+
 Open [D210Continuations.nb](D210Continuations.nb) and choose **Evaluation → Evaluate Notebook**. The [D2.10 audit](../milestones/D210-continuations.md) revisits the D2.9 sets that mix prefix lengths. It asks which positive high parts $h$ distinguish two prefixes when appended to both. **Route** compares the entrances to the first zero. **Clock** compares the forced starting phases $-t \bmod 3$ from the first hitting times $t$.
 
 1. In **Recurrence** at 16 bits, **First 1** gives 600 route pairs. Click **600**. The empty prefix and a single zero produce 1 and 2. Enter 3 for $h$ to see another distinction. Click either number for its **Orbit**. Choose **Only choice** to browse the seven pairs for which 1 is the only separating ending at this width. **Endings** shows where each $h$ recurs and which values differ only by a binary shift.
