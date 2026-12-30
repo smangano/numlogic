@@ -1,0 +1,16 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.3     Can an earlier proof settle a different claim?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation > Evaluate Notebook. In each claim, two registers read the same finite bit string. We ask whether their values always satisfy the given comparison. The viewer reads saved results and does not run Lean.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D2ProofMemory.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D2ProofMemory`D2ProofMemoryView","[","]"}]],"Input"],
+ Cell["A proof that arrives late", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["1. Under Queue, find goal #7 and choose At arrival. The lab could neither prove L ≤ R by induction nor find a word that breaks it. All three policies leave it open.", "Text"],
+ Cell["2. Keep #7 selected and advance to step 12 with the + button. The lab has now proved L < R for exactly these registers. Only the policy that kept a queue goes back to #7. Click source #12 to see its proof link.", "Text"],
+ Cell["3. With the slider at 13, inspect #13. Its stronger result was available at #8, so both policies with memory can use it immediately. Move to Full run and compare all three policies.", "Text"],
+ Cell["What if the stronger claim never arrives?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Strengthening, each goal starts from scratch. Choose #7. Take the gap R − L from 0 to 1 and watch the effect of each bit. Starting at a positive gap keeps it positive. The zero-gap state that breaks the induction step cannot occur on any input from the actual start.", "Text"],
+ Cell["Compare why the two searches reject equality. One uses the failed induction step. The other needs only the initial values. Both can find a stronger claim in this small menu.", "Text"],
+ Cell["Now choose #2. Here 000 is an actual input that breaks L ≤ R. The lab can stop before trying to strengthen the hypothesis.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   Proof memory",WindowSize -> {970,950},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]

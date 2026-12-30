@@ -34,6 +34,12 @@ responseQ[e_,a_,i_] := Module[{r = e["response"],j,source},
         relation[r["to"],r["left"],r["right"]] === r["passed"],
       "closure",source["status"] === "open" && source["failed"] === "closure",_,False]
   ];
+weakeningQ[e_,source_] := With[{law = source["program"],out = e["program"]},
+  source["kind"] === "attempt" && source["goal"] === "word" &&
+  source["packet"]["kind"] === "induction" && source["claim"]["law"] === law &&
+  MatchQ[law["body"],{"lt"|"eq",{"fold",{"input"},{"int",_Integer},_String},
+    {"fold",{"input"},{"int",_Integer},_String}}] &&
+  e["claim"]["law"] === out && out === ReplacePart[law,{Key["body"],1} -> "le"]];
 eventQ[e_, i_, all_] := With[{before = Function[j,IntegerQ[j] && 1 <= j < i], t = e["target"]},
   e["seq"] === i && hashQ[e["id"]] && hashQ[e["artifact"]] &&
   e["previous"] === If[i === 1,StringRepeat["0",64],all[[i-1]]["id"]] &&
@@ -45,6 +51,9 @@ eventQ[e_, i_, all_] := With[{before = Function[j,IntegerQ[j] && 1 <= j < i], t 
     MemberQ[{"proved","refuted","open","rejected","error"},e["status"]],
     "composition",MemberQ[{"proved","rejected","error"},e["status"]] &&
       MatchQ[e["requested"],{_Integer,_Integer}] && AllTrue[e["requested"],before],
+    "weakening",e["goal"] === "word" && e["packet"] === Null &&
+      MemberQ[{"proved","rejected","error"},e["status"]] &&
+      MatchQ[e["requested"],{_Integer}] && before[First[e["requested"]]],
     "import",MemberQ[{"rejected","error"},e["status"]] &&
       MatchQ[e["requested"],{_Integer}] && before[First[e["requested"]]],
     "protect",e["status"] === "protected","release",e["status"] === "released",
@@ -57,9 +66,9 @@ eventQ[e_, i_, all_] := With[{before = Function[j,IntegerQ[j] && 1 <= j < i], t 
   AllTrue[e["uses"], Function[j,
     AnyTrue[all[[j]]["helpers"],#["name"] === e["name"] && #["id"] === e["helper_id"] &] &&
     AnyTrue[e["helpers"],#["name"] === e["alias"] && #["id"] === e["helper_id"] && #["used"] &]]] &&
-  If[e["kind"] === "composition" && e["status"] === "proved",
-    Length[e["premises"]] === 2 && e["requested"] === e["premises"] &&
-      AllTrue[e["premises"], all[[#]]["status"] === "proved" &],
+  If[MemberQ[{"composition","weakening"},e["kind"]] && e["status"] === "proved",
+    e["requested"] === e["premises"] && AllTrue[e["premises"], all[[#]]["status"] === "proved" &] &&
+      (e["kind"] === "composition" || weakeningQ[e,all[[First[e["premises"]]]]]),
     e["premises"] === {}] &&
   If[MemberQ[{"protect","release"},e["kind"]],
     before[t] && all[[t]]["kind"] === "program" && hashQ[e["helper_id"]] && StringQ[e["name"]] &&
@@ -172,7 +181,8 @@ evidence[e_] := Column[{
   witnessView[e["witness"]],
   If[KeyExistsQ[e,"potential"],line[Row[{hint["Inferred state prices   "],mono[e["potential"]]}]],Nothing],
   If[e["partner"] === "",Nothing,line[Row[{hint["Suggested partner    "],e["partner"]}]]],
-  If[e["kind"] === "composition" && e["premises"] === {},line[Row[{hint["Requested records   "],e["requested"]}]],Nothing],
+  If[MemberQ[{"composition","weakening"},e["kind"]] && e["premises"] === {},
+    line[Row[{hint["Requested records   "],e["requested"]}]],Nothing],
   If[e["claim"] === Null,Nothing,OpenerView[{"Submitted claim",jsonPane[e["claim"]]}]],
   If[e["packet"] === Null,Nothing,OpenerView[{"Evidence packet",jsonPane[e["packet"]]}]],
   If[e["source"] === Null,Nothing,OpenerView[{"Lean source",textPane[e["source"]]}]],
@@ -214,7 +224,7 @@ connections[a_,e_,go_] := With[{i = e["seq"]},
       {hint["Responds to"],links[a,If[KeyExistsQ[e,"response"],{e["response"]["seq"]},{}],go]},
       {hint["Later responses"],links[a,Cases[Drop[a,i],r_ /; KeyExistsQ[r,"response"] &&
         r["response"]["seq"] === i :> r["seq"]],go]},
-      {hint["Unsuccessful requests"],links[a,If[MemberQ[{"import","composition"},e["kind"]] &&
+      {hint["Unsuccessful requests"],links[a,If[MemberQ[{"import","composition","weakening"},e["kind"]] &&
         e["status"] =!= "proved", e["requested"], {}],go]},
       {hint["Proof premises"],links[a,e["premises"],go]},
       {hint["Later helper imports"],links[a,later[a,i,"uses"],go]},

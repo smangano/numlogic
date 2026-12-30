@@ -1,6 +1,8 @@
 # Orbit Evolution Lab roadmap
 
-**Current work · [D2.3 counterexample memory](milestones/D2-counterexamples.md)** · [Wolfram comparison](wolfram/D2Counterexamples.nb). Shared words saved calls when checking negative results. Submitting only proposed proofs needed the fewest calls for all six proofs. Keep screening optional. D2.4 remains on hold.
+**Current work · [D2.3 proof memory and automatic strengthening](milestones/D2-proof-memory.md)** · [Wolfram experiments](wolfram/D2ProofMemory.nb). The three policies proved 6, 9 and 12 claims. On isolated goals the initial registers already identify the only possible stronger comparison. Using a failed step saved no induction attempts. D2.4 remains on hold.
+
+**[D2.3 counterexample memory](milestones/D2-counterexamples.md)** · [Wolfram comparison](wolfram/D2Counterexamples.nb). Shared words saved calls when checking negative results. Submitting only proposed proofs needed the fewest calls for all six proofs. Keep screening optional.
 
 **[D2.3 persistent mathematical memory](milestones/D2-memory.md)** · [Wolfram workbench](wolfram/D2Memory.nb). Run `python3 -B d2.py memory verify examples/d2/memory.json --replay` from this directory. The [paired controls](milestones/D2-memory.md#did-retaining-a-helper-change-the-outcome) check the cost of trying a supplied update first. D2.4 will ask whether evolution can choose useful definitions to recombine.
 
@@ -8,7 +10,7 @@
 |---|---|---|
 | D2.1 | [Typed programs](milestones/D2-language.md) with auxiliary functions, words, state and bounded recursion | Implemented |
 | D2.2 | [Symbolic fold comparisons, induction, witnesses and independent Lean submissions](milestones/D2-proof.md) | Implemented for two proof rules. Richer programs can remain open. |
-| D2.3 | [Persistent mathematical memory](milestones/D2-memory.md) | Implemented. Replay reports, checked responses to failures and matched retrieval controls are available alongside the journal and proof composer. |
+| D2.3 | [Persistent mathematical memory](milestones/D2-memory.md) | Implemented. The journal supports checked responses, transitivity and weakening. [Two comparisons](milestones/D2-proof-memory.md) test when proof storage helps and when the lab can regenerate a missing premise. |
 | D2.4 | Evolution and preserved diversity | Planned. Recombine programs and reserve opportunities for independent samples. |
 | D2.5 | Learning from proof histories | Planned after there are comparable histories. |
 | D2.6 | Autonomous discovery | Planned. Measure new proofs, transferred ideas and retrospective value to later work. |

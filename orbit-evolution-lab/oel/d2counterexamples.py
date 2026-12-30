@@ -16,7 +16,7 @@ def _fold(name, spec):
     return fn, ["fold", ["input"], ["int", seed], name]
 
 
-def stream(plan):
+def stream(plan, *, only=None):
     """Reject unrecognized domains and plans before generating any proposals."""
     if (type(plan) is not dict or set(plan) != {"format", "domain", "slopes", "left_digits",
             "right_seeds", "relations", "order_seed", "fixed", "methods"}
@@ -31,18 +31,24 @@ def stream(plan):
         if (type(xs) is not list or not xs or any(type(x) is not int or x not in allowed for x in xs)
                 or len(set(xs)) != len(xs)):
             raise ValueError("invalid or duplicate " + key)
-    proposals = []
+    if only is not None and only not in plan["relations"]:
+        raise ValueError("expected a comparison from the grammar")
+    # Rank the slots first. The isolation experiment can retain the original
+    # proposal numbers without ever constructing the other claims.
     grid = product(plan["slopes"], plan["left_digits"], plan["right_seeds"])
-    for pair, (a, digit, k) in enumerate(grid, 1):
+    slots = [(pair, spec, op) for pair, spec in enumerate(grid, 1) for op in plan["relations"]]
+    slots.sort(key=lambda s: d2journal.digest([plan["order_seed"], s[0], s[2]]))
+    proposals = []
+    for i, (pair, (a, digit, k), op) in enumerate(slots, 1):
+        if only is not None and op != only:
+            continue
         left, right = [0, a, 1-digit, digit], [k, a, digit, 1-digit]
-        for op in plan["relations"]:
-            f, x = _fold("left", left)
-            g, y = _fold("right", right)
-            claim = {"law": {"defs": [f, g], "body": [op, x, y]}}
-            d2proof.validate_claim(claim)
-            proposals.append(dict(pair=pair, left=left, right=right, op=op, claim=claim))
-    proposals.sort(key=lambda p: d2journal.digest([plan["order_seed"], p["pair"], p["op"]]))
-    return [dict(p, seq=i) for i, p in enumerate(proposals, 1)]
+        f, x = _fold("left", left)
+        g, y = _fold("right", right)
+        claim = {"law": {"defs": [f, g], "body": [op, x, y]}}
+        d2proof.validate_claim(claim)
+        proposals.append(dict(pair=pair, left=left, right=right, op=op, claim=claim, seq=i))
+    return proposals
 
 
 def values(claim, word):

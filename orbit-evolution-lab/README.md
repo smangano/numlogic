@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**[D2.3 · Proof memory and automatic strengthening](milestones/D2-proof-memory.md) · [Explore both experiments in Wolfram](wolfram/D2ProofMemory.nb).** Direct induction proved 6 of 36 claims. Reusing earlier proofs raised the count to 9. Retrying open questions raised it to 12. Lean refuted the remaining 24. Without a history, OEL also generated a stronger hypothesis for all six missing proofs. Simple enumeration matched the guided search. [Inspect one Lean proof](examples/d2/Strengthen07.lean).
+
 **[D2.3 · Can a counterexample rule out a different claim?](milestones/D2-counterexamples.md) · [Explore the run in Wolfram](wolfram/D2Counterexamples.nb).** Across 36 comparisons, shared inputs cut Lean submissions from 30 to 11. Every method proved the same six claims. The notebook traces which inputs helped and why all nine transfers that changed both update rules used the empty word.
 
 **[D2.3 · Persistent mathematical memory](milestones/D2-memory.md) · [Open the Wolfram notebook](wolfram/D2Memory.nb).** Compare two responses to the same counterexample in the [14-event history](examples/d2/memory.json). Only one survives Lean. In the [paired controls](milestones/D2-memory.md#did-retaining-a-helper-change-the-outcome), vary the search budget to see when a supplied helper changes which runs succeed. D2.4 remains pending.

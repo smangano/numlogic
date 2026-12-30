@@ -1,0 +1,1686 @@
+{
+  "format": "oel.d2.proof-memory.v1",
+  "plan_id": "52bcd443f58e71e772dea9fe113fa589549c2647f2db8cefdd27e9897aaacf74",
+  "claims": [
+    {
+      "seq": 1,
+      "pair": 2,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "op": "eq"
+    },
+    {
+      "seq": 2,
+      "pair": 2,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 3,
+      "pair": 8,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        2,
+        2,
+        0,
+        1
+      ],
+      "op": "eq"
+    },
+    {
+      "seq": 4,
+      "pair": 11,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "op": "lt"
+    },
+    {
+      "seq": 5,
+      "pair": 7,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "op": "eq"
+    },
+    {
+      "seq": 6,
+      "pair": 6,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        3,
+        1,
+        1,
+        0
+      ],
+      "op": "lt"
+    },
+    {
+      "seq": 7,
+      "pair": 9,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 8,
+      "pair": 7,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "op": "lt"
+    },
+    {
+      "seq": 9,
+      "pair": 9,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "op": "eq"
+    },
+    {
+      "seq": 10,
+      "pair": 8,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        2,
+        2,
+        0,
+        1
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 11,
+      "pair": 1,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 12,
+      "pair": 9,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "op": "lt"
+    },
+    {
+      "seq": 13,
+      "pair": 7,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 14,
+      "pair": 10,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "op": "eq"
+    },
+    {
+      "seq": 15,
+      "pair": 8,
+      "left": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "right": [
+        2,
+        2,
+        0,
+        1
+      ],
+      "op": "lt"
+    },
+    {
+      "seq": 16,
+      "pair": 12,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 17,
+      "pair": 3,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        3,
+        1,
+        0,
+        1
+      ],
+      "op": "eq"
+    },
+    {
+      "seq": 18,
+      "pair": 10,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "op": "lt"
+    },
+    {
+      "seq": 19,
+      "pair": 1,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "op": "lt"
+    },
+    {
+      "seq": 20,
+      "pair": 3,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        3,
+        1,
+        0,
+        1
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 21,
+      "pair": 10,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 22,
+      "pair": 5,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 23,
+      "pair": 6,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        3,
+        1,
+        1,
+        0
+      ],
+      "op": "eq"
+    },
+    {
+      "seq": 24,
+      "pair": 4,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 25,
+      "pair": 12,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "op": "eq"
+    },
+    {
+      "seq": 26,
+      "pair": 4,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "op": "eq"
+    },
+    {
+      "seq": 27,
+      "pair": 6,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        3,
+        1,
+        1,
+        0
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 28,
+      "pair": 11,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "op": "eq"
+    },
+    {
+      "seq": 29,
+      "pair": 5,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "op": "eq"
+    },
+    {
+      "seq": 30,
+      "pair": 2,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "op": "lt"
+    },
+    {
+      "seq": 31,
+      "pair": 11,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "op": "le"
+    },
+    {
+      "seq": 32,
+      "pair": 4,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "op": "lt"
+    },
+    {
+      "seq": 33,
+      "pair": 3,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        3,
+        1,
+        0,
+        1
+      ],
+      "op": "lt"
+    },
+    {
+      "seq": 34,
+      "pair": 1,
+      "left": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "right": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "op": "eq"
+    },
+    {
+      "seq": 35,
+      "pair": 12,
+      "left": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "right": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "op": "lt"
+    },
+    {
+      "seq": 36,
+      "pair": 5,
+      "left": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "right": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "op": "lt"
+    }
+  ],
+  "arms": [
+    {
+      "method": "direct",
+      "rows": [
+        {
+          "seq": 1,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 2,
+          "initial": "refuted",
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 3,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 4,
+          "initial": "proved",
+          "word": null,
+          "source": null,
+          "closed": 4
+        },
+        {
+          "seq": 5,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 6,
+          "initial": "refuted",
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 7,
+          "initial": "open",
+          "word": null,
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 8,
+          "initial": "proved",
+          "word": null,
+          "source": null,
+          "closed": 8
+        },
+        {
+          "seq": 9,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 10,
+          "initial": "open",
+          "word": null,
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 11,
+          "initial": "refuted",
+          "word": [
+            false,
+            false
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 12,
+          "initial": "proved",
+          "word": null,
+          "source": null,
+          "closed": 12
+        },
+        {
+          "seq": 13,
+          "initial": "open",
+          "word": null,
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 14,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 15,
+          "initial": "proved",
+          "word": null,
+          "source": null,
+          "closed": 15
+        },
+        {
+          "seq": 16,
+          "initial": "open",
+          "word": null,
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 17,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 18,
+          "initial": "proved",
+          "word": null,
+          "source": null,
+          "closed": 18
+        },
+        {
+          "seq": 19,
+          "initial": "refuted",
+          "word": [
+            false
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 20,
+          "initial": "refuted",
+          "word": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 21,
+          "initial": "open",
+          "word": null,
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 22,
+          "initial": "refuted",
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 23,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 24,
+          "initial": "refuted",
+          "word": [
+            true,
+            true
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 25,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 26,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 27,
+          "initial": "refuted",
+          "word": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 28,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 29,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 30,
+          "initial": "refuted",
+          "word": [
+            false,
+            false
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 31,
+          "initial": "open",
+          "word": null,
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 32,
+          "initial": "refuted",
+          "word": [
+            true
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 33,
+          "initial": "refuted",
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 34,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 35,
+          "initial": "proved",
+          "word": null,
+          "source": null,
+          "closed": 35
+        },
+        {
+          "seq": 36,
+          "initial": "refuted",
+          "word": [
+            true,
+            true
+          ],
+          "source": null,
+          "closed": null
+        }
+      ],
+      "summary": {
+        "direct": [
+          4,
+          8,
+          12,
+          15,
+          18,
+          35
+        ],
+        "derived": [],
+        "proved": [
+          4,
+          8,
+          12,
+          15,
+          18,
+          35
+        ],
+        "refuted": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          9,
+          11,
+          14,
+          17,
+          19,
+          20,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          32,
+          33,
+          34,
+          36
+        ],
+        "open": [
+          7,
+          10,
+          13,
+          16,
+          21,
+          31
+        ]
+      }
+    },
+    {
+      "method": "lookup",
+      "rows": [
+        {
+          "seq": 1,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 2,
+          "initial": "refuted",
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 3,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 4,
+          "initial": "proved",
+          "word": null,
+          "source": null,
+          "closed": 4
+        },
+        {
+          "seq": 5,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 6,
+          "initial": "refuted",
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 7,
+          "initial": "open",
+          "word": null,
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 8,
+          "initial": "proved",
+          "word": null,
+          "source": null,
+          "closed": 8
+        },
+        {
+          "seq": 9,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 10,
+          "initial": "open",
+          "word": null,
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 11,
+          "initial": "refuted",
+          "word": [
+            false,
+            false
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 12,
+          "initial": "proved",
+          "word": null,
+          "source": null,
+          "closed": 12
+        },
+        {
+          "seq": 13,
+          "initial": "open",
+          "word": null,
+          "source": 8,
+          "closed": 13
+        },
+        {
+          "seq": 14,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 15,
+          "initial": "proved",
+          "word": null,
+          "source": null,
+          "closed": 15
+        },
+        {
+          "seq": 16,
+          "initial": "open",
+          "word": null,
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 17,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 18,
+          "initial": "proved",
+          "word": null,
+          "source": null,
+          "closed": 18
+        },
+        {
+          "seq": 19,
+          "initial": "refuted",
+          "word": [
+            false
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 20,
+          "initial": "refuted",
+          "word": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 21,
+          "initial": "open",
+          "word": null,
+          "source": 18,
+          "closed": 21
+        },
+        {
+          "seq": 22,
+          "initial": "refuted",
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 23,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 24,
+          "initial": "refuted",
+          "word": [
+            true,
+            true
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 25,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 26,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 27,
+          "initial": "refuted",
+          "word": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 28,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 29,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 30,
+          "initial": "refuted",
+          "word": [
+            false,
+            false
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 31,
+          "initial": "open",
+          "word": null,
+          "source": 4,
+          "closed": 31
+        },
+        {
+          "seq": 32,
+          "initial": "refuted",
+          "word": [
+            true
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 33,
+          "initial": "refuted",
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 34,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 35,
+          "initial": "proved",
+          "word": null,
+          "source": null,
+          "closed": 35
+        },
+        {
+          "seq": 36,
+          "initial": "refuted",
+          "word": [
+            true,
+            true
+          ],
+          "source": null,
+          "closed": null
+        }
+      ],
+      "summary": {
+        "direct": [
+          4,
+          8,
+          12,
+          15,
+          18,
+          35
+        ],
+        "derived": [
+          13,
+          21,
+          31
+        ],
+        "proved": [
+          4,
+          8,
+          12,
+          13,
+          15,
+          18,
+          21,
+          31,
+          35
+        ],
+        "refuted": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          9,
+          11,
+          14,
+          17,
+          19,
+          20,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          32,
+          33,
+          34,
+          36
+        ],
+        "open": [
+          7,
+          10,
+          16
+        ]
+      }
+    },
+    {
+      "method": "revisit",
+      "rows": [
+        {
+          "seq": 1,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 2,
+          "initial": "refuted",
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 3,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 4,
+          "initial": "proved",
+          "word": null,
+          "source": null,
+          "closed": 4
+        },
+        {
+          "seq": 5,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 6,
+          "initial": "refuted",
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 7,
+          "initial": "open",
+          "word": null,
+          "source": 12,
+          "closed": 12
+        },
+        {
+          "seq": 8,
+          "initial": "proved",
+          "word": null,
+          "source": null,
+          "closed": 8
+        },
+        {
+          "seq": 9,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 10,
+          "initial": "open",
+          "word": null,
+          "source": 15,
+          "closed": 15
+        },
+        {
+          "seq": 11,
+          "initial": "refuted",
+          "word": [
+            false,
+            false
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 12,
+          "initial": "proved",
+          "word": null,
+          "source": null,
+          "closed": 12
+        },
+        {
+          "seq": 13,
+          "initial": "open",
+          "word": null,
+          "source": 8,
+          "closed": 13
+        },
+        {
+          "seq": 14,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 15,
+          "initial": "proved",
+          "word": null,
+          "source": null,
+          "closed": 15
+        },
+        {
+          "seq": 16,
+          "initial": "open",
+          "word": null,
+          "source": 35,
+          "closed": 35
+        },
+        {
+          "seq": 17,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 18,
+          "initial": "proved",
+          "word": null,
+          "source": null,
+          "closed": 18
+        },
+        {
+          "seq": 19,
+          "initial": "refuted",
+          "word": [
+            false
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 20,
+          "initial": "refuted",
+          "word": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 21,
+          "initial": "open",
+          "word": null,
+          "source": 18,
+          "closed": 21
+        },
+        {
+          "seq": 22,
+          "initial": "refuted",
+          "word": [
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 23,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 24,
+          "initial": "refuted",
+          "word": [
+            true,
+            true
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 25,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 26,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 27,
+          "initial": "refuted",
+          "word": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 28,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 29,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 30,
+          "initial": "refuted",
+          "word": [
+            false,
+            false
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 31,
+          "initial": "open",
+          "word": null,
+          "source": 4,
+          "closed": 31
+        },
+        {
+          "seq": 32,
+          "initial": "refuted",
+          "word": [
+            true
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 33,
+          "initial": "refuted",
+          "word": [
+            false,
+            false,
+            false
+          ],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 34,
+          "initial": "refuted",
+          "word": [],
+          "source": null,
+          "closed": null
+        },
+        {
+          "seq": 35,
+          "initial": "proved",
+          "word": null,
+          "source": null,
+          "closed": 35
+        },
+        {
+          "seq": 36,
+          "initial": "refuted",
+          "word": [
+            true,
+            true
+          ],
+          "source": null,
+          "closed": null
+        }
+      ],
+      "summary": {
+        "direct": [
+          4,
+          8,
+          12,
+          15,
+          18,
+          35
+        ],
+        "derived": [
+          7,
+          10,
+          13,
+          16,
+          21,
+          31
+        ],
+        "proved": [
+          4,
+          7,
+          8,
+          10,
+          12,
+          13,
+          15,
+          16,
+          18,
+          21,
+          31,
+          35
+        ],
+        "refuted": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          9,
+          11,
+          14,
+          17,
+          19,
+          20,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          32,
+          33,
+          34,
+          36
+        ],
+        "open": []
+      }
+    }
+  ]
+}

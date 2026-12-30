@@ -30,13 +30,14 @@ def parser(commands):
     note.add_argument("--parent", type=int, action="append", default=[])
     note.add_argument("--title", required=True)
     note.add_argument("--origin", required=True)
-    for op in ("save", "attempt", "compose", "respond"):
+    for op in ("save", "attempt", "compose", "weaken", "respond"):
         p = command(op, {"save": "save a typed program", "attempt": "try a claim in Lean",
                          "respond": "select a new comparison using an earlier failure",
+                         "weaken": "derive ≤ from a direct proof of < or = on the same word folds",
                          "compose": "derive a word inequality from two earlier proofs"}[op])
         p.add_argument("--title", required=True)
         p.add_argument("--origin", required=True, help="person, generator or run identifier")
-        if op == "respond":
+        if op in ("respond", "weaken"):
             p.add_argument("event", type=int)
         elif op == "compose":
             p.add_argument("left", type=int)
@@ -173,6 +174,8 @@ def run(args, examples, fixtures):
             return summary(mem.note(args.text, parents=args.parent, **opts))
         if op == "compose":
             return summary(mem.compose(args.left, args.right, **opts))
+        if op == "weaken":
+            return summary(mem.weaken(args.event, **opts))
         if op == "respond":
             new = d2response.suggest(mem.get(args.event))
             return summary(mem.attempt(new, parents=[args.event], responds_to=args.event, **opts))
