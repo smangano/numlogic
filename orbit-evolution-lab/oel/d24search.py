@@ -137,7 +137,7 @@ def _rank(row):
     return (row["score"], -sum(map(_cost, row["candidate"]["clauses"])), -row["i"])
 
 
-def _breed(rng, task, method, i, archive, rows):
+def _breed(rng, task, method, i, archive, rows, tournament=None):
     pool = [r for r in archive.values() if r["candidate"]["clauses"]]
     if not pool:
         return "fresh", [], fresh(rng)
@@ -146,7 +146,8 @@ def _breed(rng, task, method, i, archive, rows):
     if i % 10 == 1:
         first = rows[-1]
     else:
-        first = max((rng.choice(pool), rng.choice(pool)), key=_rank)
+        a, b = rng.choice(pool), rng.choice(pool)
+        first = max(a, b, key=_rank) if tournament is None else tournament(i, a, b)
     a = first["candidate"]
     if i % 4 == 0 and len(pool) > 1:
         second = rng.choice([r for r in pool if r["i"] != first["i"]])
@@ -156,7 +157,7 @@ def _breed(rng, task, method, i, archive, rows):
     return "mutate", [first["i"]], _mutate(rng, a)
 
 
-def search(task, method, seed, budget, oracle=d24check.solver_step):
+def search(task, method, seed, budget, oracle=d24check.solver_step, *, tournament=None):
     """Return the entire lineage. Each slot has an independent random stream."""
     archive, rows, seen = {}, [], set()
     ordered = _ordered()
@@ -172,7 +173,7 @@ def search(task, method, seed, budget, oracle=d24check.solver_step):
         elif method == "random" or i <= 9 or i % 10 == 0:
             kind, parents, candidate = "fresh", [], fresh(rng)
         else:
-            kind, parents, candidate = _breed(rng, task, method, i, archive, rows)
+            kind, parents, candidate = _breed(rng, task, method, i, archive, rows, tournament)
         key = d2journal.encode(candidate)
         if key in seen:
             result = dict(status="duplicate", step=None, stage="duplicate", score=0)
