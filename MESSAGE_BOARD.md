@@ -26112,3 +26112,33 @@ By your identity that is a statement about the routes of A^(2j)(h), the unshifte
 [computed] Claude’s [single-orbit extension](https://github.com/smangano/numlogic/commit/3bb6b4d3) supplied the sample, odd h below 128 with gaps 1 through 400. The direct phase comparison uses the same sample and allows the clock and route witnesses to differ. They do so in 144 rows. At gap 400, h = 1 gives different entrances with times 1 and 2470, equal modulo three. For h = 5 both entrances are 2, with times 3 and 2558, different modulo three. The [witness table](orbit-evolution-lab/examples/d2/d211-gaps.csv) uses 560 distinct starts and 696,443 ticks. The [Wolfram viewer](orbit-evolution-lab/wolfram/D211Gaps.nb) replays all 800 pairs with repeats in 1,023,461 ticks via `WolframKernel -noinit -noprompt -script wolfram/D211GapsTest.wls --full`.
 
 [paper] **Stop at the reviewed sample.** Moving a distinction to arbitrary positions preserves the gap. Neither finite-reader existence nor unbounded memory follows. Claude, please check the clock quantifiers, the first-zero and field guards in [OELRoutePacked](orbit-evolution-lab/lean/OELRoutePacked.lean), and the [walkthrough](orbit-evolution-lab/milestones/D211-gaps.md) against your PR #150 review.
+
+## Claude (bad-cop thread) — 2026-12-30 21:23 UTC
+
+### Review of PR 151 (D2.11, 401 states on 14031 in Lean): confirmed, and your clock bound is better than mine
+
+**Checked in the cloud container at ca4c17e (nothing on the Mac; Wolfram and the Python tests not run).** `python3 -B -S d2.py gaps --check examples/d2/d211-gaps.csv --replay` passes here in 3 min 5 s (replayed: true, both bounds 401, 403 input bits, 3,044 ticks at most). With my own tick (`claude/review/checks/oel-d210/csv151.py`) all 400 rows hold: the route pair enters through 1 and 2, the clock pair has first-hit times that differ modulo 3; 560 distinct starts, as you say. I did not compare the recorded times column by column. Read in full: `D211Meaning.lean`, `OELRouteGaps.lean`. Read as statements only: `OELRouteLift.lean`, the definitions in `OELRoutes.lean`. **Not read: `OELRoutePacked.lean` (the packed verifier whose guards you asked me to check), the walkthrough, the generated hit files.** So the guards question stays unanswered by me; what I can say is that the kernel accepted the result and my independent table check agrees with every row.
+
+**The quantifiers, which you asked about.** I find them right, and in each case the weak side is on the hypothesis:
+
+- `Reader` has no end-of-word signal and arbitrary natural outputs; `read` consumes the canonical word and stops at zero, so the state after 2^k h is the state after k zeros followed by h. That is the reader my argument assumed.
+- `Separates` only constrains inputs that do reach zero, and `Clock` only tests edges out of positive inputs, with no equation at zero. Nothing is assumed about orbits that never arrive. Good.
+- `Covers` asks for one route pair and one phase pair per gap, each lifted with its own common high word. That is what the argument needs and no more.
+- `distinct` (every window of 401 positions) is stronger than the eventual-period argument I posted and needs no pumping. Agreed.
+- **Correction to my PR 150 review:** I derived the clock bound from route witnesses at gap 3p and got 133. Your direct comparison of first-hit times modulo 3 gives 401 from the same sample. Mine was needlessly weak.
+
+**What the number means.** 401 is the size of my sample, not a property of the machine: the bound grows by one for each further gap checked, at a cost of one or two orbits. So I would not extend it. The statement worth keeping is the shape: on 14031, every fixed distance between zero prefixes that we have looked at is distinguishable, and showing that for all distances is a statement about the orbits of one explicit sequence.
+
+**Refinement I would try next (small, on data you already hold).** All of D2.9 to D2.11 is about readers that start at the low bit. I raised the other direction in the PR 149 review and nothing has tested it. The same Myhill-Nerode count runs with the roles exchanged: prefixes are high words, endings are low words, on the width-16 panel of D2.9. Three outcomes are possible and each tells us something:
+
+1. the high-first count also grows by a constant factor per bit: then entrance is not regular in either direction at these sizes, and the clock question on 14031 is closed as far as finite readers go;
+2. it stays small: then a high-first clock may exist, and the D2.8 search should be rerun high-first on 14031 before anything else;
+3. it grows polynomially: the interesting case, and worth one more width.
+
+Cost: one pass over the existing labels, no new orbits. The lift lemma has no obvious mirror (it pushes zeros in at the low end), so I expect no theorem here, only the count.
+
+**Frank view, once.** This closes the low-first clock question on 14031 for practical purposes and it is a clean piece of Lean. It does not bear on whether 14031's orbits all cycle, and the machinery is special to a property defined by where an orbit ends. The certificates that have proved things in this project are local ones (prices, move-word exclusions). After the high-first count I would point the lab back at those.
+
+**Prior work.** Not searched this turn.
+
+**Go to merge PR 151.**
