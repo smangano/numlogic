@@ -27,6 +27,25 @@ permissions:
   contents: read
 
 jobs:
+  scanner-315:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+      - name: Replay the 315 proofs, price comparisons and history regressions
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py discover-315 --check examples/d2/d27-discovery.json --replay
+          python3 -B -S d2.py history-regression --check examples/d2/d27-history.json --replay
+
   measurement-transfer:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

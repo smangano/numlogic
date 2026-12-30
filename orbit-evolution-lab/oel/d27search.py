@@ -29,11 +29,16 @@ def _fresh(rng):
             return f
 
 
-def _breed(rng, parents):
-    f = list(rng.choice(parents))
+def _breed(rng, parents, lineage=None):
+    parent = rng.choice(parents)
+    f = list(parent)
+    if lineage is not None:
+        lineage.append(parent)
     n = len(f)//2
     if rng.randrange(2):
         mate = rng.choice(parents)
+        if lineage is not None:
+            lineage.append(mate)
         for i in range(min(len(f), len(mate))):
             if mate[i] < n and rng.randrange(4) == 0:
                 f[i] = mate[i]
@@ -47,7 +52,7 @@ def _breed(rng, parents):
     return lang.canonical(f)
 
 
-def _population(method):
+def _population(method, observe=None):
     """Send back integer fitness tuples. One proposal per distinct memory."""
     if method == "ordered":
         for f in chain.from_iterable(shapes(n) for n in range(1, lang.MEMORY+1)):
@@ -60,17 +65,20 @@ def _population(method):
         parents = [f for score, f in elite]
         for i in range(BATCH):
             for trial in range(16):
+                lineage = [] if observe else None
                 # Keep a quarter of each generation for fresh draws. Also
                 # replenish if a local neighbourhood is already exhausted.
                 if not parents or i % 4 == 0 or trial >= 8:
                     f = _fresh(rng)
                 else:
-                    f = _breed(rng, parents)
+                    f = _breed(rng, parents, lineage)
                 if f not in seen:
                     break
             else:
                 continue
             seen.add(f)
+            if observe:
+                observe(f, lineage)
             score = yield f
             group.append((score, f))
         if method == "guided":
@@ -154,7 +162,7 @@ def _program(f, columns, fit):
     return dict(next=list(f), width=width, terms=terms)
 
 
-def search(rows, method, *, progress=None, budget=BUDGET):
+def search(rows, method, *, progress=None, budget=BUDGET, observe=None):
     if method not in POLICIES or type(budget) is not int or not 1 <= budget <= BUDGET:
         raise ValueError("invalid policy or budget")
     table = scanner.table(rows)
@@ -166,7 +174,7 @@ def search(rows, method, *, progress=None, budget=BUDGET):
     small = [(x, y) for x, y in train if x < 64]
     if not small:
         raise ValueError("empty calibration sample")
-    stream = _population(method)
+    stream = _population(method, observe)
     digest = sha256()
     stats = dict(screened=0, fit_calls=0, no_fit=0, unsupported=0)
     submitted, score, winner = 0, None, None

@@ -9,6 +9,7 @@ from pathlib import Path
 
 from oel import d2lang, d2lean, d2memory_cli, d2proof, d2proofmemory, d2screen, d2strengthen
 from oel import d24, d24lang, d24lean, d25, d25b, d25bgen, d25c, d26
+from oel import d27, d27history, d27lean, d27search
 from oel.__main__ import read
 
 HERE = Path(__file__).resolve().parent
@@ -65,6 +66,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
+    discover = commands.add_parser("discover-315", help="D2.7 finite-memory measurement search")
+    discover.add_argument("--repeat", action="store_true", help="with --check, rerun search with SciPy")
+    discover.add_argument("--lean", choices=d27search.POLICIES, help="with --check, export one Lean proof")
+    history = commands.add_parser("history-regression", help="D2.7 synthetic history controls")
+    for cmd in (discover, history):
+        cmd.add_argument("--check", help="validate a saved report")
+        cmd.add_argument("--replay", action="store_true", help="with --check, also replay proofs in Lean")
     fit = commands.add_parser("invent-train", help="D2.6 freeze measurement rules on A")
     test = commands.add_parser("invent-test", help="D2.6 compare the frozen rules on B")
     test.add_argument("training")
@@ -143,6 +151,31 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "discover-315":
+            progress = lambda *xs: print(*xs, file=sys.stderr, flush=True)
+            if not args.check:
+                if args.lean or args.repeat:
+                    raise ValueError("--lean and --repeat require --check")
+                print(d25b.encode(d27.discover(progress=progress)), end="")
+                return
+            report = read(args.check)
+            result = d27.verify(report, read(HERE / "examples/m14/315.json"),
+                                replay=args.replay, repeat=args.repeat, progress=progress)
+            if args.lean:
+                winner = next(r["winner"] for r in report["runs"] if r["method"] == args.lean)
+                if winner is None:
+                    raise ValueError("no proof for selected method")
+                emit = d27lean.render if result["replayed"] else d27lean.replay
+                print(emit(winner["args"]), end="")
+            else:
+                print(encode(result), end="")
+            return
+        if args.action == "history-regression":
+            if args.check:
+                print(encode(d27history.verify(read(args.check), args.replay)), end="")
+            else:
+                print(d25b.encode(d27history.build(replay=True)), end="")
+            return
         if args.action in ("invent-train", "invent-test"):
             if getattr(args, "z3", False) and not args.check:
                 raise ValueError("--z3 requires --check")

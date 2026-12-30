@@ -130,13 +130,67 @@ theorem cycles : Cycles {_CODE} := checked.cycles
 def replay(args):
     """Rebuild from sources, replay all modules and audit exported theorems."""
     source = render(args)
+    _replay(source, ("checked", "nonincrease", "tick_price", "width_bound", "cycles"))
+    return source
+
+
+def agreement(readers, *, replay=False):
+    """Post-run verification only. Compare prices on the canonical domain."""
+    parts = ["import OELPriceAgreement\n\nopen OELPrice SmallMachineSlow"]
+    for name in ("guided", "random", "ordered", "M14"):
+        a = readers[name]
+        priced.validate(a, max_states=24)
+        parts.append(f"def {name} : Reader := ⟨{a['next']}, {a['pay']}, {a['end']}⟩")
+    a = readers["guided"]
+    # The last state duplicates the start. Verify the resulting quotient
+    # for every word rather than relying on syntactic inspection alone.
+    compact = dict(next=[0 if i == 5 else i for i in a["next"][:-2]], pay=a["pay"][:-2],
+                   end=a["end"][:-1], gap=a["gap"])
+    priced.validate(compact)
+    parts.append(f"def compact : Reader := ⟨{compact['next']}, {compact['pay']}, {compact['end']}⟩")
+    pairs = [(0, 0)]
+    for s, t in pairs:
+        for digit in (0, 1):
+            p = (readers["guided"]["next"][2*s+digit], readers["random"]["next"][2*t+digit])
+            if p not in pairs:
+                pairs.append(p)
+    parts.append(f"def pairs : List (Nat × Nat) := {pairs}")
+    parts.append("""
+theorem guided_random (x : Nat) : price guided 0 x = price random 0 x :=
+  Matching.equal (show Matching guided random pairs by decide +kernel) x
+
+theorem guided_compact (x : Nat) : price guided 0 x = price compact 0 x :=
+  Matching.equal (show Matching guided compact
+    [(0,0), (1,1), (2,2), (3,3), (4,4), (5,0)] by decide +kernel) x
+
+theorem ordered_old : ordered = M14 := rfl
+
+theorem reversed :
+    price guided 0 1 = 4 ∧ price guided 0 2 = 2 ∧
+    price M14 0 1 = 2 ∧ price M14 0 2 = 4 := by decide +kernel
+
+theorem shift_test :
+    tick 315 68 = 102 ∧ price guided 0 68 = 14 ∧
+    price M14 0 (tick 315 68) = 10 := by decide +kernel
+""")
+    source = "\n".join(parts)
+    if replay:
+        _replay(source, ("guided_random", "guided_compact", "ordered_old", "reversed", "shift_test"),
+                agreement=True)
+    return source
+
+
+def _replay(source, targets, *, agreement=False):
     with weighted_kernel._workspace() as (_, compile_module, check_modules):
         for name in _MODULES:
             compile_module(name, weighted_kernel._core(name))
         compile_module("OELPrice", _SUPPORT.read_bytes())
+        modules = [*_MODULES, "OELPrice"]
+        if agreement:
+            compile_module("OELPriceAgreement", _SUPPORT.with_name("OELPriceAgreement.lean").read_bytes())
+            modules.append("OELPriceAgreement")
         compile_module("D27Trial", source.encode(), candidate=True)
-        check_modules([*_MODULES, "OELPrice", "D27Trial"])
-        targets = ("checked", "nonincrease", "tick_price", "width_bound", "cycles")
+        check_modules([*modules, "D27Trial"])
         audit = "import D27Trial\n" + "".join(f"#print axioms {t}\n" for t in targets)
         lines = compile_module("D27Audit", audit.encode()).splitlines()
         if len(lines) != len(targets):
@@ -149,4 +203,3 @@ def replay(args):
                 raise RuntimeError(f"unexpected Lean report: {line}")
             if not set(line[len(prefix):-1].split(", ")) <= weighted_kernel._AXIOMS:
                 raise RuntimeError(f"unexpected axioms: {line}")
-    return source

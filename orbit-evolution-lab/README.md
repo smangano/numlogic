@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**[D2.7 · Rediscovering a proof on 315](milestones/D27-discovery.md) · [Open the Wolfram notebook](wolfram/D27Discovery.nb).** All three searches found measurements proving that every orbit eventually repeats. Lean checked that Guided and Random measure exactly the same thing. Together with Size order they recovered [both of Claude’s archived solutions](https://github.com/smangano/numlogic/blob/0e23dfb/claude/automata/results/neo/wdfa-315.txt#L14-L15). Try **68** in **Bit scan** and **Prices** to see how a price can rise on one tick and still bound the orbit. [Synthetic machines](milestones/D27-history.md) serve as regression tests.
+
 **[D2.6 · Learning what to measure](milestones/D26-invention.md) · [Open the Wolfram notebook](wolfram/D26Invention.nb).** OEL learned to subtract the two register updates. It found 99 short proofs on 100 new tables beyond the old language. The direct version with the same fallback found 100. Inspect **B007** to see why a proof can be available even when the search misses it, and **B036** to compare two different proofs.
 
 **[D2.5c · Houdini and short proofs](milestones/D25c-houdini.md) · [Open the Wolfram notebook](wolfram/D25Houdini.nb).** A deterministic method proved all 360 held-out machines within the original three-clause limit. Lean also rules out every conjunction of the 528 conditions available without a helper on three machines. [One extra inequality](milestones/D25c-houdini.md#a-hand-supplied-check-on-the-interpretation) lets all three dispense with the helper. Inspect **M1360** under **Elimination** to see where the original language fails.
