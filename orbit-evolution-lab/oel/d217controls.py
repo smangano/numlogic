@@ -13,11 +13,18 @@ def lemma(name, params, claim, proof):
     return dict(name=name, params=params, type=claim, proof=proof)
 
 
-def clock():
+def clock(*, expose_step=False):
     # Adapted from D215Direct.lean. The key lemma is stated for *any*
     # sequence of labels. The run and labeling function only enter at use.
     reading = definition("reading", [["p", "fn(Nat,Nat)"], ["s", "fn(Nat,Nat)"],
                                      ["j", "Nat"]], "p(s(j))")
+    # D2.18 attribution control: name an arithmetic step otherwise left to omega.
+    extras = []
+    previous = "ih(auto)"
+    if expose_step:
+        extras.append(lemma("weaken", [["i", "Nat"], ["m", "Nat"], ["h", "i+1<=m"]],
+                            "i<=m", [["exact", "Nat.le_trans(Nat.le_succ(i),h)"]]))
+        previous = "ih(weaken(k,n,hi))"
     phase = lemma("phase", [
         ["u", "fn(Nat,Nat)"], ["g", "Nat"], ["n", "Nat"],
         ["start", "u(0) < g"],
@@ -26,13 +33,13 @@ def clock():
             ["intro", "i", "hi"],
             ["induct", "i", "k", "ih",
              [["exact", "Eq.symm(Nat.mod_eq_of_lt(start))"]],
-             [["rw", "step(k,hi)", "ih(auto)", "Nat.mod_add_mod", "Nat.add_assoc"]]]])
+             [["rw", "step(k,hi)", previous, "Nat.mod_add_mod", "Nat.add_assoc"]]]])
     cancel = lemma("cancel", [["a", "Nat"], ["n", "Nat"], ["g", "Nat"],
                               ["same", "a == (a+n)%g"]], "divides(g,n)", [
         ["have", "total", "Nat.mod_add_div(a+n,g)"],
         ["rw_at", "total", "-same"],
         ["exact", "pair(infer,Eq.symm(Nat.add_left_cancel(total)))"]])
-    return dict(kind="proof", defs=[reading], lemmas=[phase, cancel], proof=[
+    return dict(kind="proof", defs=[reading], lemmas=[*extras, phase, cancel], proof=[
         ["intro", "p", "s", "g", "n", "start", "step", "ret"],
         ["have", "last", "phase(reading(p,s),g,n,start,step,n,Nat.le_refl(n))"],
         ["unfold_at", "last", "reading"],

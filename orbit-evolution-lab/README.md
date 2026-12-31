@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**[D2.18 · Which ideas did a proof use?](milestones/D218-credit.md) · [Open the Wolfram notebook](wolfram/D218Credit.nb).** The new language can define measurements by folding over bits. In **Blocks** try V and W on 65 to see how two nested inductions work on 40338. Lean checks the hand translation conditional on two claims. A separate replay supplies both from the existing library. In **Results**, see why the solver alone suffices on 315 and how the audit spots a lemma the proof never uses.
+
 **[D2.17 · Supplying the missing lemmas](milestones/D217-proofs.md) · [Open the Wolfram notebook](wolfram/D217Proofs.nb).** A submission can define a measurement, state and prove lemmas, and use a solver for part of an argument. In **Bridge**, start at 4 on 315. The prices go 4, 6, 4, 6. The larger of each adjacent pair stays at 6. The same induction lemma bounds this new measurement and the simpler price on halving. We wrote the example proofs. OEL checked them without a model or reserve data.
 
 **[D2.16 · What did the submission prove?](milestones/D216-gate.md) · [Open the Wolfram notebook](wolfram/D216Gate.nb).** OEL can take a proposed measurement, fit its missing numbers and check a proof against a specific scanner and goal. It also accepts a direct proof as structured data. In **Controls** compare **direct**, **swap** and **opposite**. The proof stays the same while the task changes. Only one pairing passes. All 13 cases are public controls. We ran no model trial and kept the reserve sealed.

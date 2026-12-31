@@ -4,6 +4,15 @@
 
 ## Available now
 
+Open [D218Credit.nb](D218Credit.nb) and choose **Evaluation → Evaluate Notebook**. D2.18 asks whether a checked argument contributed anything beyond its attached solver plan. The examples are hand translations. The full [40338 proof](../../notes/40338-termination.md) is the reference for the partial translation.
+
+1. In **Results**, compare **bridge** and **unused** on 315. The extra lemma, **discovery**, passes Lean but the final theorem has no dependency on it. The plan alone also settles 315. In **Proof**, follow **Goal** back to its direct references. **Used** tracks transitive dependencies in Lean. **Reproof** tests each used lemma separately with the arithmetic tactic `omega`. Choose **clock** to inspect **weaken**, which Lean uses and the tactic can reprove. A miss leaves other arguments open.
+2. Choose **phase** and read **pending**. The 40338 argument assumes two claims. Every orbit in the two phases eventually encounters a short ending or a permanent block, and its height stays bounded. Click the references to see the precise premises. In **Entry**, watch 64 lose one trailing zero per tick until it reaches 250. Choose **See entryEven** to follow the induction.
+3. In **40338**, choose 65. At ticks 2 and 3 the defect count stays at zero while the value grows from 213 to 238 and the height rises from 6 to 7. Choose **Bit fold** to compare direct counting from the low end with building a function from the high end. Try start 1 at tick 0 for an empty upper word.
+4. In **Blocks** compare a short start with the value obtained by adding a permanent three-bit block. Select **V** and then **W**. Removing V lowers the defect count. Removing W preserves that count but lowers every later height by three. Click **shorter** or **close** to see the corresponding proof step.
+
+Keep [D218Credit.wl](D218Credit.wl), D28Clocks.wl and D24Evolution.wl beside the notebook. It reads the [saved public report](../examples/d2/d218.json) and recomputes examples locally. Run `WolframKernel -noinit -noprompt -script D218CreditTest.wls` here to exercise the notebook. From the lab directory run `python3 -B -S d2.py credit --check examples/d2/d218.json` to repeat the separate Lean and solver checks. Run `python3 -B -S -m oel.d218replay` there to [complete the conditional proof](../lean/D218Correspondence.lean) with the two premises supplied by the existing library. The lab keeps its partial verdict on the original submission.
+
 Open [D217Proofs.nb](D217Proofs.nb) and choose **Evaluation → Evaluate Notebook**. D2.17 lets a submission introduce a measurement, state intermediate lemmas and give an argument for each. These public examples were written by hand.
 
 1. In **Overview** select **clock**. Choose **Goal**, follow **phase** in the **Uses** column and switch between **Proposal** and **Lean**. In **Compare**, choose **clock / broken**. Click **broken** to find where adding one to the clock formula fails. In **Clock** compare ticks 5 and 6 on the three-position dial.

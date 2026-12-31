@@ -41,7 +41,7 @@ def _fit(task, plan):
     return result
 
 
-def _check(task, proposal):
+def _check(task, proposal, *, credit=False):
     d217lean.target(task)
     scanner = task["goal"] != "clock"
     if scanner and d216lean.number(task["rows"]) not in d216.PRACTICE | {d216.SUCCESSOR}:
@@ -74,7 +74,7 @@ def _check(task, proposal):
         return _result("unsupported", "Unsupported proposal for this task.")
 
     try:
-        trace = d217lang.compile_proof(proposal, scanner=scanner)
+        trace = d217lang.compile_proof(proposal, scanner=scanner, credit=credit)
     except ValueError as exc:
         return _result("rejected", str(exc))
     args = None
@@ -84,13 +84,19 @@ def _check(task, proposal):
             return fit
         args = fit["args"]
     try:
-        d217lean.verify(task, proposal, args)
+        audit = d217lean.verify(task, proposal, args, credit=credit)
     except d216gate.ResourceLimit as exc:
         return _result("resource", str(exc), trace, args)
     except ValueError as exc:
         return _result("rejected", str(exc), trace, args)
-    return _result("proved", "All declarations and the requested theorem passed Lean replay and audit.",
-                   trace, args)
+    if "assuming" in proposal:
+        result = _result("partial", "Conditional proof only. The stated premise remains open.", trace, args)
+    else:
+        result = _result("proved", "All declarations and the requested theorem passed Lean replay and audit.",
+                         trace, args)
+    if credit:
+        result["audit"] = audit
+    return result
 
 
 def submit(task, proposal):
