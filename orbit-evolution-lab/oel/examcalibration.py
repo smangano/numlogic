@@ -5,17 +5,26 @@ from . import d222d, d222tasks, examiner as gate, examsearch
 from .examsandbox import ExamError
 
 
-BUDGET = dict(model="gpt-6.2-sol", inputRate=2, outputRate=10, calls=2, inputTokens=20000,
+BUDGET = dict(model="gpt-6.2-sol", inputRate=2, outputRate=10, calls=5, ruleTurns=4, inputTokens=56000,
               outputTokens=28000, pilot=4, full=32, arms=2, spent=0, ruleOutput=24000,
               searchOutput=4000, intermediate=8, ruleInput=12000, searchInput=8000)
 
 
-def estimate(attempts):
+def estimate(attempts, turns=BUDGET['ruleTurns']):
     """Microdollars at the proposed uncached rates, all arms together."""
     if type(attempts) is not int or not 1 <= attempts <= BUDGET["full"]:
         raise ValueError("expected 1 to 32 pairs")
-    return attempts * BUDGET["arms"] * (BUDGET["inputTokens"] * BUDGET["inputRate"]
+    if type(turns) is not int or not 1 <= turns <= BUDGET["ruleTurns"]:
+        raise ValueError("expected 1 to 4 rule turns")
+    inputs = BUDGET["ruleInput"] * turns + BUDGET["searchInput"]
+    return attempts * BUDGET["arms"] * (inputs * BUDGET["inputRate"]
                                         + BUDGET["outputTokens"] * BUDGET["outputRate"])
+
+
+def ceiling(micros):
+    """Round a spending ceiling up to cents, never down."""
+    cents = (micros + 9999) // 10000
+    return f"${cents // 100}.{cents % 100:02d}"
 
 
 def plan():
@@ -130,5 +139,6 @@ def run():
         refused.append(_negative("always-false", "evidence",
                         "This implication is valid, but its test cannot pass on any table.",
                         lambda: gate.apply(vacuous, [dict(code=0, data=[])])))
-    return dict(version=2, rules=rules, controls=refused, public=public(rules), budget=BUDGET,
-                search=examsearch.calibrate())
+    from . import examattempt
+    return dict(version=3, rules=rules, controls=refused, public=public(rules), budget=BUDGET,
+                search=examsearch.calibrate(), practice=examattempt.practice())

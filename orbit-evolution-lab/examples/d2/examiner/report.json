@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "rules": [
     {
       "id": "price",
@@ -415,8 +415,9 @@
     "model": "gpt-6.2-sol",
     "inputRate": 2,
     "outputRate": 10,
-    "calls": 2,
-    "inputTokens": 20000,
+    "calls": 5,
+    "ruleTurns": 4,
+    "inputTokens": 56000,
     "outputTokens": 28000,
     "pilot": 4,
     "full": 32,
@@ -1162,5 +1163,132 @@
       }
     ],
     "negative": "rejected"
-  }
+  },
+  "practice": [
+    {
+      "id": "repair",
+      "pair": 1,
+      "arm": "feedback",
+      "turns": [
+        {
+          "inputTokens": 950,
+          "outputTokens": 500,
+          "sourceDigest": "9e53b15b5ef578f23a269479d21f3f5c712416643b6fd724e8a02a069c678988",
+          "reason": "The supplied proof has the wrong type.",
+          "status": "rejected"
+        },
+        {
+          "inputTokens": 1540,
+          "outputTokens": 1600,
+          "sourceDigest": "8a6f70921e302c483bfbf9d6832cd958712d7d97845cc2440135a70d8113b5dc",
+          "reason": "",
+          "status": "accepted"
+        }
+      ],
+      "credit": true,
+      "cases": [
+        {
+          "code": 0,
+          "data": [],
+          "status": "proved",
+          "growing": false,
+          "result": "true"
+        }
+      ],
+      "remainingOutput": 21900,
+      "calls": 3,
+      "estimatedMicros": 28380,
+      "spent": 0,
+      "ruleDigest": "416bb9632be54fa1ba4fd9270f1d35dc6953f94ed463e8b839996ede5a5be490",
+      "status": "proved",
+      "programDigest": "49de43b36c04decd6ef9e34463fd85ddd3e8a4db7579ab82e184125ec22be882"
+    },
+    {
+      "id": "lead",
+      "pair": 9,
+      "arm": "feedback",
+      "turns": [
+        {
+          "inputTokens": 950,
+          "outputTokens": 500,
+          "sourceDigest": "45ea64559c256d199f90bf5748eaea254fdeb79154bf6865a4ba3b2f4f3cc914",
+          "reason": "The all-input implication remains unproved.",
+          "status": "debt",
+          "obligations": [
+            "Show why a repeated value at seed 2 would bound every orbit."
+          ]
+        }
+      ],
+      "credit": false,
+      "cases": [
+        {
+          "code": 5022,
+          "growing": false,
+          "data": [],
+          "result": "true"
+        },
+        {
+          "code": 21566,
+          "growing": true,
+          "data": [],
+          "result": "false"
+        },
+        {
+          "code": 42390,
+          "growing": true,
+          "data": [],
+          "result": "false"
+        }
+      ],
+      "remainingOutput": 23500,
+      "calls": 2,
+      "estimatedMicros": 9300,
+      "spent": 0,
+      "status": "review",
+      "programDigest": "2df587d7181411a8915cdab6cf9337b250c0947bd234dd754437b7ba0e6da518",
+      "checkDigest": "772b3941463900c85f8a3aa147b1b625ccfc2bb82d896bb7bcb64943e5878c62"
+    },
+    {
+      "id": "refuted",
+      "pair": 9,
+      "arm": "retry",
+      "turns": [
+        {
+          "inputTokens": 950,
+          "outputTokens": 500,
+          "sourceDigest": "d6857a8f9e993346fc85c4a9b8e1925993ffef258315144bb4084083063d7eaf",
+          "reason": "The supplied proof has the wrong type.",
+          "status": "rejected"
+        }
+      ],
+      "credit": false,
+      "cases": [
+        {
+          "code": 5022,
+          "growing": false,
+          "data": [],
+          "result": "true"
+        },
+        {
+          "code": 21566,
+          "growing": true,
+          "data": [],
+          "result": "false"
+        },
+        {
+          "code": 42390,
+          "growing": true,
+          "data": [],
+          "result": "true"
+        }
+      ],
+      "remainingOutput": 23500,
+      "calls": 2,
+      "estimatedMicros": 9300,
+      "spent": 0,
+      "status": "refuted",
+      "programDigest": "2df587d7181411a8915cdab6cf9337b250c0947bd234dd754437b7ba0e6da518",
+      "checkDigest": "fb5f6bd4e0e3f00e63253e335ec348e5603e5811ad1797c9bbd96e5b8fb9ef97"
+    }
+  ]
 }

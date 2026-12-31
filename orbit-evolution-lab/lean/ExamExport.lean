@@ -11,9 +11,14 @@ elab "submitted% " key:str : term <= expected => do
   let raw ← IO.FS.readFile "input.terms"
   let .ok doc := Json.parse raw | throwError "bad proposal"
   let .ok text := doc.getObjValAs? String key.getString | throwError "missing term"
-  let .ok stx := Parser.runParserCategory (← getEnv) `term text "submission"
-    | throwError "expected one Lean term"
-  Elab.Term.elabTermEnsuringType stx expected
+  let fileName := s!"submission.{key.getString}"
+  let stx ← match Parser.runParserCategory (← getEnv) `term text fileName with
+    | .ok stx => pure stx
+    | .error reason => throwError "expected one Lean term in {key.getString}: {reason}"
+  -- Synthesize tactics with the field's line map still in scope, so e.g.
+  -- a failed exact on line 2 points to submission.proof:2, not the wrapper.
+  mapCoreM (withReader (fun (ctx : Core.Context) => { ctx with fileName, fileMap := FileMap.ofString text })) do
+    withRef stx <| Elab.Term.withSynthesize <| Elab.Term.elabTermEnsuringType stx expected
 
 private structure Graph where
   ids : Std.HashMap Expr Nat := {}
@@ -58,6 +63,10 @@ private def term (n : Name) : CoreM Json := do
   match (pack (← getEnv) e).run {} with
   | .ok (root, g) => return Json.arr #[toJson root, .arr g.nodes]
   | .error why => throwError "{why}"
+
+/-- The diagnostic path has no proof declaration, even as a placeholder. -/
+def writeCheck : CoreM Unit := do
+  IO.FS.writeFile "export.terms" (← term `Submitted.check).compress
 
 def write : CoreM Unit := do
   let values := Json.arr #[← term `Submitted.check, ← term `Submitted.sound]

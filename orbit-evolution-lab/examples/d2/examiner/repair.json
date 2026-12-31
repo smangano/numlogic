@@ -1,0 +1,28 @@
+{
+  "pair": 1,
+  "arm": "feedback",
+  "turns": [
+    {
+      "inputTokens": 950,
+      "outputTokens": 500,
+      "rule": {
+        "check": "fun c _ => decide (∀ q : State, ∀ b : Bit, out c q b = 0)",
+        "proof": "by exact True.intro",
+        "obligations": []
+      }
+    },
+    {
+      "inputTokens": 1540,
+      "outputTokens": 1600,
+      "rule": {
+        "check": "fun c _ => decide (∀ q : State, ∀ b : Bit, out c q b = 0)",
+        "proof": "by\n  intro c d h x\n  have ho : ∀ q : State, ∀ b : Bit, out c q b = 0 := of_decide_eq_true h\n  have hz (n : Nat) (q : State) : scan c q n = 0 := by\n    induction n using Nat.strongRecOn generalizing q with\n    | ind n ih =>\n      by_cases e : n = 0\n      · subst n\n        simp [scan_zero, flush, ho]\n      rw [scan, if_neg e, ho, ih (n / 2) (by omega)]\n  refine ⟨x, ?_⟩\n  intro t\n  cases t with\n  | zero => exact Nat.le_refl _\n  | succ t => simp [run, tick, hz]",
+        "obligations": []
+      }
+    }
+  ],
+  "finder": {
+    "inputTokens": 600,
+    "outputTokens": 120
+  }
+}

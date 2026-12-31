@@ -1,0 +1,21 @@
+{
+  "pair": 9,
+  "arm": "feedback",
+  "turns": [
+    {
+      "inputTokens": 950,
+      "outputTokens": 500,
+      "rule": {
+        "check": "fun c _ => decide (run c 2 3 = run c 2 4)",
+        "proof": "",
+        "obligations": [
+          "Show why a repeated value at seed 2 would bound every orbit."
+        ]
+      }
+    }
+  ],
+  "finder": {
+    "inputTokens": 600,
+    "outputTokens": 120
+  }
+}

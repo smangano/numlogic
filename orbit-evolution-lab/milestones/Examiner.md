@@ -28,6 +28,66 @@ python3 -B -S d2.py examine --rule "$p/combined.json" --evidence "$p/27736.json"
 
 The first command returns an accepted rule with zero table credit. Copy its `ruleDigest` into `--expect-digest` on a later call to require identical elaborated terms. The examiner rechecks the rule and compares the digest before opening the evidence file. Only a successful application returns `proved` with `credit: true`. Credit means a verified bound on that instance. The examiner never awards originality.
 
+## Practicing a repair
+
+Both trial arms can use Lean feedback within one attempt. Only the feedback arm in the [proposed experiment](Examiner-plan.md) may use information from earlier attempts. The offline tool replays supplied drafts. It never chooses a revision, sends a prompt or starts the model trial.
+
+Use a fresh local journal for each rehearsal series. From `orbit-evolution-lab` run
+
+```sh
+p=examples/d2/examiner
+mkdir -p runs
+python3 -B -S d2.py examine --attempt "$p/repair.json" --journal runs/practice.sqlite --search "$p/EraseSearch.lean"
+python3 -B -S d2.py examine --attempt "$p/lead.json" --journal runs/practice.sqlite --search "$p/EmptySearch.lean"
+python3 -B -S d2.py examine --attempt "$p/refuted.json" --journal runs/practice.sqlite --search "$p/EmptySearch.lean"
+python3 -B -S d2.py examine --history runs/practice.sqlite
+```
+
+The first example has a bad proof followed by a successful induction. The second and third commands **intentionally exit 1** because an unproved rule gets zero credit. The journal retains both outcomes. To view these examples without running Lean, choose **Practice** in the [notebook](../wolfram/RuleExaminer.nb). The viewer reads the three pinned examples and the calibration report. It does not evaluate proposal text or read your private journal.
+
+### Writing your own transcript
+
+Start with a JSON file like this one.
+
+```json
+{
+  "pair": 1,
+  "arm": "feedback",
+  "turns": [{
+    "inputTokens": 950,
+    "outputTokens": 500,
+    "rule": {
+      "check": "fun c _ => decide (∀ q : State, ∀ b : Bit, out c q b = 0)",
+      "proof": "by exact True.intro",
+      "obligations": []
+    }
+  }]
+}
+```
+
+1. Use `--attempt draft.json --journal runs/my.sqlite` without a finder. The pair selects a target from `--plan`. Both `feedback` and `retry` have the same allowance. Inspect the outcome before appending another turn. For example, a failed tactic identifies the corresponding line in `submission.proof`. The CLI returns 1 on a partial attempt, including an accepted rule awaiting evidence.
+2. For `repair`, append a complete replacement rule to `turns` and submit the enlarged file. Keep the earlier entries unchanged. Each turn permits at most 12,000 input tokens. The four turns **share** 24,000 output tokens, including reasoning. Stop on acceptance, exhaustion, or the fourth turn. The tool checks the token counts you provide. The examples use illustrative counts. A paid client would need its own usage meter.
+3. To finish, include a top-level `"finder": {"inputTokens": 600, "outputTokens": 120}` with the actual declared usage and add `--search path/to/Finder.lean`. This closes the rule turns, even if the proof failed. The one finder submission permits up to 8,000 input and 4,000 output tokens. A complete transcript like [repair.json](../examples/d2/examiner/repair.json) can also be submitted at once.
+4. Use `--history runs/my.sqlite` to inspect the latest transcript, finder source, diagnostics, witnesses and outcome of each pair and arm. SQLite retains previous revisions. The journal is local, outside the proof library and the repository’s tracked files when stored in `runs/`. Keep it private if it contains experimental proposals.
+
+The [attempt driver](../oel/examattempt.py) always uses the basic library. It rechecks earlier turns and any accepted rule digest before reading a finder. Replaying a prefix adds no new drafts. A closed slot cannot be reused within the same journal. An unavailable sandbox aborts the transaction. A journal is a record of work, never proof evidence or a billing mechanism.
+
+### Retaining failed proofs
+
+When the last proof fails, the [diagnostic path](../oel/examprobe.py) independently elaborates **only the check**. A separate kernel replay reconstructs one expression of the required Boolean type. This path has no declaration of soundness and cannot award credit. Earlier drafts remain in the journal. The single finder belongs to the final draft. It runs separately on the assigned targets and two [explicit growing machines](../lean/ExamGrowing.lean). A diagnostic equality is checked by the kernel. If the test returns true on a growing control, Lean also proves the **negation** of the proposed universal implication for that check.
+
+| Outcome | Interpretation | Proof credit |
+|---|---|---|
+| `proved` | A verified implication was applied to at least one verified witness | Yes, for that table |
+| `refuted` | An explicit witness on a growing control contradicts the implication | None |
+| `review` | A main target passed and both growing controls returned false on the tested witnesses | None |
+| `qualification` | The same pattern occurred on a pilot or intermediate control | None |
+| `inconclusive` | No such result, including missing control witnesses and checks that fail to elaborate | None |
+
+A finder returning `none`, a timeout or an error is never treated as a false evaluation. Even two genuine false evaluations concern only those two witnesses. Other data on the same growing machines could still refute the rule. The stricter direct `--rule` command continues to stop before any evidence if the generic proof fails.
+
+**Why keep the failures?** The two teaching examples ask whether a single seed has equal values at ticks 3 and 4. On 5022, seed 1 stays at 1 and seed 2 follows 2, 3, 7, 1, 1. Both tests pass. Machine 21566 adds one to every input, so both tests fail. Machine 42390 sends x to the integer part of 3x/2. Its orbit from 1 is constant but its orbit from 2 grows strictly. Lean therefore refutes the [seed-1 test](../examples/d2/examiner/refuted.json). The [seed-2 test](../examples/d2/examiner/lead.json) survives these two controls and stays available for inspection. It is deliberately weak. The rehearsal shows what the filter keeps, without suggesting that a short observation establishes an all-input result.
+
 ## Search programs
 
 The second submission can be a small program. The model would have to explain how to search for a certificate, which can be much easier than predicting the exact numbers in it. The examiner accepts the rule and checks its digest first. It then reads the entire program once, records its SHA-256 digest and runs those same bytes separately on each assigned table. This path always uses the basic proof library. For the same restriction on a standalone rule check, use `--bare`.
@@ -74,7 +134,7 @@ The [driver](../oel/examiner.py) accepts one UTF-8 JSON object with exactly thre
 
 Every table and every possible witness must satisfy the implication. Each starting value gets its own finite bound, uniform in time. A check that needs a well-behaved zero tail must verify that condition itself. The conclusion cannot be weakened to one seed, finitely many ticks, or a disjunction. For a direct witness, the second file has exactly `code` and `data`. The code packs the six rows in base six as in [SmallMachineSlow](../../lean/SmallMachineSlow.lean#L16-L29). Data is an array of integer arrays. A table proof contains no new tactics or theorem text from the proposer.
 
-Only the [30 published codes](../examples/d2/d222/tasks.json) and synthetic controls 0 and 27736 are eligible. The program never constructs a population split. General submissions see the pinned generic scanner prefix, bound, pump and growth modules. The three exact supplied calibration fixtures additionally see the [generic control library](../lean/ExamControls.lean). A future blind trial must use the basic library only. There is no interface for adding an import or changing the host theorem.
+Only the [30 published codes](../examples/d2/d222/tasks.json) and synthetic controls 0 and 27736 are eligible for proof credit. The diagnostic path alone adds 21566 and 42390 as counterexample tests. The program never constructs a population split. General submissions see the pinned generic scanner prefix, bound, pump and growth modules. The three exact supplied calibration fixtures additionally see the [generic control library](../lean/ExamControls.lean). A future blind trial must use the basic library only. There is no interface for adding an import or changing the host theorem.
 
 ### Why a check cannot simply assume the answer
 
@@ -85,6 +145,10 @@ Only the [30 published codes](../examples/d2/d222/tasks.json) and synthetic cont
 These steps test the particular application. They cannot recognize every equivalent reformulation, expensive decision procedure or table lookup. Review the computation and its mathematical contribution separately. The digest identifies a proof graph, not a mathematical equivalence class. The same rule may have many graphs.
 
 The two-term format admits definitions through lambda terms, local bindings and the library's recursors. Auxiliary proofs generated by tactics are inlined. Monomorphic terms with no remaining local references are required. The interface does not admit arbitrary new module declarations, plugins or standalone recursive definitions. A failure to express a candidate here is a limitation of this interface.
+
+### Warnings and errors
+
+The search process may return integers even when a local variable is unused. The term elaborator suppresses style linters while retaining errors and substantive warnings. Syntax and tactic errors identify the submitted field. The host still rejects placeholders, forbidden dependencies and extra axioms. Kernel replay and evidence modules retain strict warning handling. [Regression tests](../tests/test_examwarnings.py) reproduce [Claude’s unused-variable example](../../claude/review/checks/oel-examiner-search/README.md) and check that invalid proofs still fail.
 
 ## Calibration results
 
@@ -120,6 +184,7 @@ The [runner](../oel/examsandbox.py) requires a single-threaded host and a privat
 
 | Resource | Limit |
 |---|---|
+| Complete transcript, rule per turn | 1 MiB, 64 KiB of compact UTF-8 JSON respectively |
 | Generic JSON, evidence JSON, exported graph | 64 KiB, 1 MiB, 8 MiB respectively |
 | Graph per term | 65,536 nodes, depth 1,024 |
 | Data | At most 4,096 rows, 4,096 integers per row, 16,384 total, absolute value below 2^63 |

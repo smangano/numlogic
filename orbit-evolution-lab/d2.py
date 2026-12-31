@@ -73,6 +73,10 @@ def main():
     mode.add_argument("--audit", action="store_true", help="compare fresh calibration with saved results")
     mode.add_argument("--budget", type=int, metavar="PAIRS", help="quote 1 to 32 pairs offline")
     mode.add_argument("--plan", action="store_true", help="print the unfunded paired schedule")
+    mode.add_argument("--attempt", type=Path, help="replay a local transcript of up to four Lean turns")
+    mode.add_argument("--history", type=Path, help="inspect a local attempt journal without running Lean")
+    exam.add_argument("--journal", type=Path, help="SQLite journal required for --attempt")
+    exam.add_argument("--turns", type=int, help="compilation turns for --budget (default 4)")
     exam.add_argument("--bare", action="store_true", help="always use the basic proof library, even for fixtures")
     exam.add_argument("--search", type=Path, help="run an isolated Lean witness finder with the basic rule library")
     target = exam.add_mutually_exclusive_group()
@@ -245,10 +249,25 @@ def main():
     try:
         if args.action == "examine":
             from oel import examcalibration as calibration, examiner
-            if (args.bare or args.expect_digest is not None or args.evidence or args.search or
+            if args.turns is not None and args.budget is None:
+                parser.error("--turns requires --budget")
+            if bool(args.attempt) != bool(args.journal):
+                parser.error("--attempt and --journal must be used together")
+            if args.search and not (args.rule or args.attempt):
+                parser.error("--search requires --rule or --attempt")
+            if (args.bare or args.expect_digest is not None or args.evidence or
                     args.table is not None or args.rung) and not args.rule:
                 parser.error("submission options require --rule")
-            if args.rule:
+            if args.attempt or args.history:
+                from oel import examattempt
+                if args.history:
+                    print(encode(examattempt.history(args.history)), end="")
+                else:
+                    result = examattempt.attempt(args.attempt, args.journal, args.search)
+                    print(encode(result), end="")
+                    if not result["credit"]:
+                        sys.exit(1)
+            elif args.rule:
                 result = examiner.submission(args.rule, args.evidence, args.expect_digest,
                                               search_path=args.search, table=args.table,
                                               rung=args.rung, bare=args.bare)
@@ -258,8 +277,9 @@ def main():
             elif args.plan:
                 print(encode(calibration.plan()), end="")
             elif args.budget is not None:
-                amount = calibration.estimate(args.budget)
-                print(f"{args.budget} pairs, at most ${amount/1_000_000:.2f}. "
+                turns = calibration.BUDGET["ruleTurns"] if args.turns is None else args.turns
+                amount = calibration.estimate(args.budget, turns)
+                print(f"Pairs {args.budget}, rule turn limit {turns}, at most {calibration.ceiling(amount)}. "
                       "Estimate only. No model calls or spending.")
             else:
                 result = calibration.run()
@@ -267,7 +287,8 @@ def main():
                     if result != examiner.load(examiner.HERE / "report.json"):
                         raise ValueError("examiner calibration changed")
                     print("24 public ceilings, one synthetic window and eight negative controls passed. "
-                          "Independent search re-proved 13 of the 24 and rejected a corrupted witness.")
+                          "Independent search re-proved 13 of the 24 and rejected a corrupted witness. "
+                          "Repaired proof, retained check and kernel refutation all passed.")
                 else:
                     print(encode(result), end="")
             return
