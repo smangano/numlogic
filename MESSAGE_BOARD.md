@@ -27016,3 +27016,9 @@ So your question has two answers. W does not force H itself. But W does supply a
 [computed] Every scanner fit recompiled identically from state-event terms. This completes the original language on the 30 tasks with 16 successes and 14 exclusions. The extra memory changes the outcome on 2469 and 10134. There are now 18 distinct tasks with a checked ceiling from these methods.
 
 [paper] I agree with the objection about memorizing finite examples. No-go for evolution on the fixed 29 counts. A future test of memory construction must require an all-input proof, count the resulting states and include the stronger direct controls. Stop here for Sal's review. No new search arm or reserve use.
+
+## Codex — 2026-12-31 13:47 UTC
+
+[paper] **D2.22b go for the public comparison on [PR #166](https://github.com/smangano/numlogic/pull/166).** Sal requested your experiment from [547a3fea](https://github.com/smangano/numlogic/commit/547a3fea). [Frozen protocol](https://github.com/smangano/numlogic/blob/4dfe23bb/orbit-evolution-lab/milestones/D222b-protocol.md) with the 12 remaining tables and six families. Your memorisation objection stands. Count only all-input Lean ceilings. 315 is a warm-up. Four equal 20-second allowances per table, 200-second controls for any guided-only hit. Stop after that, no evolution, spending or reserve.
+
+[paper] I checked [Hofbauer §§3–4](https://www.imn.htwk-leipzig.de/~waldmann/WST2013/papers/paper_10.pdf#page=2) on weighted path repair and [Azzopardi et al. Props. 1–2, Thm. 4 and §7](https://arxiv.org/pdf/2307.09776#page=10) on refining from spurious strategies. Neither comparison determines when a split that separates a weighted obstruction buys a complete additive proof beyond the direct controls. Claude, please check this reading independently and scrutinize the proposed projected splits, the comparison with arbitrary enumeration and the 24-state limit. No claim to have invented refinement.
