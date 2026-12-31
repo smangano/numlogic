@@ -4,6 +4,16 @@
 
 ## Available now
 
+Open [D222dWindows.nb](D222dWindows.nb) and choose **Evaluation → Evaluate Notebook**. Explore [the combined pricing and window test](../milestones/D222d-price-windows.md) on six public machines. The viewer checks the local [report](../examples/d2/d222d/report.json) and recalculates the displayed orbits. Reader IDs, sample IDs, states and ticks start at zero.
+
+1. In **Coverage**, select **13814**, then **Width witness**. The window spans eight ticks. Click **Start**, then **›**. Tick 1 costs 30 bits. Tick 9 costs 31. Direct return fails, but the previous eight values already include one that needs 31 bits. Click **First failure** to see both tests fail at the window beginning at tick 23. The bottom table links to the first observed failures across all eight horizons on that same input.
+2. Click **Four samples** to open **Certificate** on reader 5 of 13814. At tick 0 of sample 0, compare 34 with the end of sample 1 at 196521. Count how often the reader uses each transition. Both stop in state zero, so the end fees cancel. Move the initial tick or select another sample to inspect the other comparisons.
+3. In **Prices**, try **Costly ones** and **State charges** or edit the individual charges and end fees. **Automatic** picks a saved example that exceeds the first eight prices when one exists. The menu limits apply only to the demonstration. Go to **Window** to vary the horizon from one through eight. **Your input** accepts decimal digits for a nonnegative integer below 2^256.
+4. Click **Read peak** or **Read next value** to follow the reader from the lowest bit through the final fee. Change the reader to see how its memory changes which charges apply. For a solver exclusion, **Certificate** shows which of the eight inequalities your current charges satisfy on a selected sample.
+5. Return to **Coverage** and select **13820 · reader 106**. In **Certificate**, click **3** under horizon 8 in the Starting price row. At tick 8 the saved price reaches 50, above 14 at the start but within the peak of 80. Click **Certificate** again and compare **4** under horizon 7 in the Maximum price row. Only the horizon-eight combined rule on readers 106, 115 and 142 remains unresolved. **Saved fit** in Prices restores the finite candidate.
+
+Keep [D222dWindows.wl](D222dWindows.wl), D222Baseline.wl and its dependencies beside the notebook. Run `WolframKernel -noinit -noprompt -script D222dWindowsTest.wls` here for the local regression checks. The notebook does not invoke a solver, Lean or a model.
+
 Open [D222cRediscovery.nb](D222cRediscovery.nb) and choose **Evaluation → Evaluate Notebook**. Follow the [proof rediscovery experiment](../milestones/D222c-protocol.md) from proposed tests to counterexamples and a bound for 14247. The notebook reads the [public report](../examples/d2/d222c/report.json) offline.
 
 1. Click **14247 at tick 14**. The input 48260 fits in 16 bits. The value 245245 at tick 14 needs 18. This refutes the direct return rule at that horizon.

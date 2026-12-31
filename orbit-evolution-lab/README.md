@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**[D2.22d · Can prices and windows prove more together?](milestones/D222d-price-windows.md) · [Interactive notebook](wolfram/D222dWindows.nb).** We excluded 1,371 of 1,374 machine–reader pairs at every tested horizon. The only open cases are three prices on 13820 at eight ticks. In **Coverage**, choose **13820 · reader 106**. Compare input 3 at eight ticks with input 4 at seven. Replay the solver evidence with `python3 -B -S d2.py price-window --audit` and the Lean portion with `python3 -B -S d2.py price-window --lean`.
+
 **[D2.22c · Can OEL recover a withheld proof?](milestones/D222c-rediscovery.md) · [Open the Wolfram notebook](wolfram/D222cRediscovery.nb).** For 14247, OEL found that if fourteen consecutive values all fit in a fixed capacity of at least fourteen bits, the next fits too. The old starting-value-only rule first succeeds after eighteen ticks. In **14247 at tick 14** try 48260 to compare the two premises. Lean checked both proofs and 30 counterexamples. The language made ordinary k-induction sufficient. Run `python3 -B -S d2.py rediscover --lean`.
 
 **[D2.22b · Can a failed proof tell us what to remember?](milestones/D222b-splits.md) · [Open the Wolfram notebook](wolfram/D222bSplits.nb).** Guided splits reached 315 and 28706 with fewer states than random splits. Both methods covered the same family. In **Split** choose 40338 and see how two more inputs defeat a promising repair. Run `python3 -B -S d2.py splits --lean` for all five proofs.
