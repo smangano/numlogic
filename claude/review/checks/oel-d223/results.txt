@@ -1,0 +1,7 @@
+B, note's invariant goal+P+Q: True
+B, without P: False  without Q: False
+B, no congruence at all (L >= 0, L != 1, R-L >= 0, R-L != 1): True  implies the goal: True
+B, Q without P but with L >= 0, L != 1: True
+C, entry time equals y-x for 0 <= x <= y < 40: True
+A, g >= 1 kept by a*g-1, a*g+1 for a = 2..9: True
+sign test, 7 of 8, no ties: chance under the null 0.035; power if memory truly wins 70% / 80% / 90% of families: 0.26 / 0.50 / 0.81
