@@ -1,0 +1,14 @@
+2469 reader, states, stride: (2534, 4, 1) 11.8s
+5022 reader, states, stride: None 57.9s
+9450 reader, states, stride: (839, 4, 2) 5.3s
+10134 reader, states, stride: (2998, 4, 1) 27.7s
+13815 reader, states, stride: None 53.6s
+13820 reader, states, stride: None 58.8s
+14235 reader, states, stride: (902, 4, 1) 6.9s
+14252 reader, states, stride: (2535, 4, 1) 22.8s
+17169 reader, states, stride: None 56.1s
+28706 reader, states, stride: None 75.8s
+28935 reader, states, stride: None 47.4s
+40374 reader, states, stride: None 45.3s
+40554 reader, states, stride: None 48.8s
+done

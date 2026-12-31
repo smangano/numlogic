@@ -1,0 +1,30 @@
+315 bound | report: excluded 1,2 | {('A', 1): 'no', ('B', 1): 'no', ('A', 2): 'no', ('B', 2): 'no'} 0.1s
+321 whole goal | report: solved | direct {('A', 1): 'yes', ('B', 1): 'yes', ('A', 2): 'yes', ('B', 2): 'yes'} 0.3s
+2469 whole goal | report: excluded 1,2 | {('A', 1): 'no', ('B', 1): 'yes', ('A', 2): 'no', ('B', 2): 'yes'} 0.2s
+5022 whole goal | report: excluded 1,2 | {('A', 1): 'no', ('B', 1): 'no', ('A', 2): 'no', ('B', 2): 'no'} 0.1s
+9450 whole goal | report: excluded 1 | {('A', 1): 'no', ('B', 1): 'no', ('A', 2): 'yes', ('B', 2): 'yes'} 0.1s
+10134 bound | report: excluded 1,2 | {('A', 1): 'no', ('B', 1): 'no', ('A', 2): 'no', ('B', 2): 'yes'} 0.1s
+10257 whole goal | report: solved | direct {('A', 1): 'yes', ('B', 1): 'yes', ('A', 2): 'yes', ('B', 2): 'yes'} 0.3s
+11502 certificate | report: undecided | direct {('A', 1): 'yes', ('B', 1): 'yes', ('A', 2): 'yes', ('B', 2): 'yes'} 0.3s
+13173 whole goal | report: solved | direct {('A', 1): 'yes', ('B', 1): 'yes', ('A', 2): 'yes', ('B', 2): 'yes'} 0.3s
+13377 whole goal | report: solved | direct {('A', 1): 'yes', ('B', 1): 'yes', ('A', 2): 'yes', ('B', 2): 'yes'} 0.3s
+13814 whole goal | report: excluded 1,2 | {('A', 1): 'no', ('B', 1): 'no', ('A', 2): 'no', ('B', 2): 'no'} 0.0s
+13815 bound | report: excluded 1,2 | {('A', 1): 'no', ('B', 1): 'no', ('A', 2): 'no', ('B', 2): 'no'} 0.0s
+13820 whole goal | report: excluded 1,2 | {('A', 1): 'no', ('B', 1): 'no', ('A', 2): 'no', ('B', 2): 'no'} 0.0s
+14235 whole goal | report: undecided | {('A', 1): 'yes', ('B', 1): 'yes', ('A', 2): 'yes', ('B', 2): 'yes'} 0.3s
+14247 whole goal | report: excluded 1,2 | {('A', 1): 'no', ('B', 1): 'no', ('A', 2): 'no', ('B', 2): 'no'} 0.0s
+14252 whole goal | report: excluded 1 | {('A', 1): 'no', ('B', 1): 'yes', ('A', 2): 'yes', ('B', 2): 'yes'} 0.3s
+17169 certificate | report: excluded 1,2 | {('A', 1): 'no', ('B', 1): 'no', ('A', 2): 'no', ('B', 2): 'no'} 0.0s
+17262 whole goal | report: solved | direct {('A', 1): 'yes', ('B', 1): 'yes', ('A', 2): 'yes', ('B', 2): 'yes'} 0.3s
+19278 whole goal | report: solved | direct {('A', 1): 'yes', ('B', 1): 'yes', ('A', 2): 'yes', ('B', 2): 'yes'} 0.3s
+23649 bound | report: undecided | direct {('A', 1): 'yes', ('B', 1): 'yes', ('A', 2): 'yes', ('B', 2): 'yes'} 0.5s
+25803 whole goal | report: solved | direct {('A', 1): 'yes', ('B', 1): 'yes', ('A', 2): 'yes', ('B', 2): 'yes'} 0.3s
+25902 certificate | report: solved | direct {('A', 1): 'yes', ('B', 1): 'yes', ('A', 2): 'yes', ('B', 2): 'yes'} 0.3s
+28350 certificate | report: solved | direct {('A', 1): 'yes', ('B', 1): 'yes', ('A', 2): 'yes', ('B', 2): 'yes'} 0.3s
+28706 whole goal | report: excluded 1,2 | {('A', 1): 'no', ('B', 1): 'no', ('A', 2): 'no', ('B', 2): 'no'} 0.0s
+28922 whole goal | report: solved | direct {('A', 1): 'yes', ('B', 1): 'yes', ('A', 2): 'yes', ('B', 2): 'yes'} 0.5s
+28935 whole goal | report: excluded 1,2 | {('A', 1): 'no', ('B', 1): 'no', ('A', 2): 'no', ('B', 2): 'no'} 0.1s
+28940 whole goal | report: undecided | direct {('A', 1): 'yes', ('B', 1): 'yes', ('A', 2): 'yes', ('B', 2): 'yes'} 0.3s
+40338 whole goal | report: excluded 1,2 | {('A', 1): 'no', ('B', 1): 'no', ('A', 2): 'no', ('B', 2): 'no'} 0.1s
+40374 bound | report: excluded 1,2 | {('A', 1): 'no', ('B', 1): 'no', ('A', 2): 'no', ('B', 2): 'no'} 0.1s
+40554 whole goal | report: excluded 1,2 | {('A', 1): 'no', ('B', 1): 'no', ('A', 2): 'no', ('B', 2): 'no'} 0.1s

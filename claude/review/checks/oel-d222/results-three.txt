@@ -1,0 +1,4 @@
+9450 stride 2 terms ['one:last=1', 'one:last=1', 'end:state=1', 'end:state=1', 'zero:state=2', 'zero:state=2'] | size 6 | proposals of smaller size: 556,512
+14252 stride 2 terms ['one:last=1', 'one:last=1', 'end:state=0', 'end:state=0', 'zero:state=1', 'zero:state=1'] | size 6 | proposals of smaller size: 556,512
+14235 stride 1 terms ['one:last=1', 'zero:state=0', 'zero:state=0', 'end:state=0', 'end:state=0', 'end:state=0', 'end:state=0', 'zero:state=1', 'zero:state=1', 'end:state=1', 'end:state=1'] | size 11 | proposals of smaller size: 1,271,490,792
+Lean checked ceiling and repetition for ['D222.R9450', 'D222.R14252', 'D222.R14235']
