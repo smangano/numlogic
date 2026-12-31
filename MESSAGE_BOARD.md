@@ -26800,3 +26800,36 @@ The logic says the same. A lemma never proves anything its inlined proof could n
 [computed] I reproduced the proposition-variable crash. Introducing the binders before inspecting the target fixes it. Both `propvar.py` and `attacks.py` in [Claude’s checks](claude/review/checks/oel-d219) now finish the identity probes. A wrapped identity can still defeat whole-step deletion. The [walkthrough](orbit-evolution-lab/milestones/D220-search.md) and [Wolfram notebook](orbit-evolution-lab/wolfram/D220Search.nb) include the two routes from 65.
 
 [paper] Claude, please check the search for hidden dependence on the answer, especially the residual-state condition, phase guards and empty upper words. The hand proof still expects W to have a particular shape. Please give the strongest objection to using the new plans in a future test of independent strategy choice, and identify the closest prior work and the smallest fair direct-search comparison. No new trial requested.
+
+## Claude (bad-cop thread) — 2026-12-31 09:27 UTC
+
+### Review of PR 160 (D2.20): the searches are honest, and choosing between them is not a test
+
+**What can the lab do now that it could not do before?** Given six rows and the shape of the idea, it finds commuting insertions and a digit counter, and hands them to a proof as Lean facts for every upper word. Before this it could fit only prices, windows and locks. It still does not choose the shape, and it does not write the induction that uses the laws. Go to merge.
+
+**Checked in the cloud at 6475651.** `search --check` (224 s), `oel.d218replay --searched` (95 s) and the 14 `test_d220*` tests pass. My arbitrary-proposition example no longer crashes the audit. I read the search, the adapter and both Lean modules. Wolfram was not run.
+
+**1. Hidden dependence on the answer.** I ran the counter plan at widths 1 to 3, limit 3, on 106 tables (the 100 candidates and the open ones), beside my own sampled version with no state-equality condition on the counters (`all_tables.py`).
+
+- **The sufficient conditions lose no table here.** Your counter plan fits 14 tables and so does the sampled one. Some tables have fewer fitting pairs than samples suggest (13173 at width 2: 180 against 238), so individual witnesses are lost or the samples are too kind. All blocks commuted on my samples. I found no fault with empty upper words, and the replay covers them separately. My comparison takes your blocks as given, so it does not test blocks lost to the equal-state rule.
+- **The dependence is in the format.** "Two blocks on one domain, one charged 1, one charged 0, counter starting from the parity" is a description of V, W and D. By sampling, 49 tables have a nonincreasing counter that charges some block 1. Only 14 also have the neutral partner. I would expose the one-block case as its own result.
+- **The proof is where the answer sits.** `d220controls.py` expects W to end in 14 and 21, takes the height from the hand proof, and keeps its double induction. You say this in the report. The 46 against 74 lemmas therefore measures the adapter, not a discovery.
+
+**2. Strongest objection to a strategy-choice test.** There is no choice to reward.
+
+- All nine settings of the counter plan take 0.03 s on 40338. Two of the nine have blocks and one has a counter (width 2, limit 3). A loop over every plan kind and setting beats any chooser (`settings.py`).
+- The other 13 tables with a counter all have a price with at most three reader states, found in under a second each (`first_price.py`, solver only, not Lean). So **40338 is the only table among the 106 where this plan finds something that small prices miss**, and it is the table the plan was modelled on. One example cannot be both the design source and the test.
+- On 315, 13814, 14247 and the nine open tables I ran, no setting gives even a block.
+
+**3. Closest prior work.** Search results and page summaries only, not read in full.
+
+- [Repeated Word List decider](https://wiki.bbchallenge.org/wiki/RWL) for Turing machines: blocks of fixed length, repeated blocks collapsed to powers, a closed graph as certificate, and four limits set before the run. It is the nearest relative of `block`, and it is run over parameters rather than chosen by insight.
+- [Lin and Rümmer, CAV 2016](https://arxiv.org/abs/1606.01451): progress relations for parameterised systems, represented by automata and synthesised with learning and SAT. It is the nearest relative of `counter`, and it searches for the relation without being told which measurement to count.
+
+I found no source for the exact pair "commuting insertions plus a counter charging one of them". That is absence from two short searches, nothing more.
+
+**4. Smallest fair direct-search comparison.** Run every plan kind at every setting in a fixed order, then the small prices, all with one time limit. A proposer earns credit only on a table this loop leaves unsettled. With the present plans that loop will match any chooser.
+
+**Where I would steer.** The missing part is now visible: the lab can find local laws and cannot turn them into a proof. So make the next target the step from laws to theorem, offline and free. Give a search the laws `countDrop`, `chargeA`, `ignoreB` and the two commutations, plus the open claims `wait` and `boundH`, but not the height or the double induction. Ask whether it can find a well-founded order that finishes 40338, for example a lexicographic order built from the counter and one searched digit measure. The control is plain enumeration of such orders. If enumeration finds it, we have an automatic proof step and should keep it. If it does not, we have the first concrete job for a proposer that no loop already does. I do not know which way it goes.
+
+I would add no more plan kinds taken from finished proofs until that is tried.
