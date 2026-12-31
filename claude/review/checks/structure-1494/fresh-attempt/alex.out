@@ -1,0 +1,103 @@
+[gray] T=0 J=0: 1*(s*t + s + 1)^1; 2*
+    Q: trivial
+    F2: S + t + 1, T*s + T + s, T*t + 1, s*t + s + 1
+    F3: trivial
+    F5: trivial
+    F7: trivial
+[gray] T=1 J=1: 2*; 1*(s**3 - s*t - t)^1
+    Q: trivial
+    F2: S + T*s**2 + 1, T*t + 1, s**3 + s*t + t
+    F3: trivial
+    F5: trivial
+    F7: trivial
+[collatz3] T=1 J=1: 1*(s - t**2 - t)^1; -1*(s - t**2 - t)^1; -1*(s - t**3 + t)^1
+    Q: S - 1/6, T - 1/2, s - 6, t - 2
+    F2: trivial
+    F3: trivial
+    F5: S - 1, T + 2, s - 1, t - 2
+    F7: S + 1, T + 3, s + 1, t - 2
+[collatz3] T=0 J=0: -1*(s*t + t - 1)^1; -1*(s*t - s + t + 1)^1; 1*(s**2*t - t - 1)^1
+    Q: S - 1/2, T - 3, s - 2, t - 1/3
+    F2: trivial
+    F3: trivial
+    F5: S + 2, T + 2, s - 2, t - 2
+    F7: S + 3, T - 3, s - 2, t + 2
+[29132] T=0 J=0: 2*; -1*(s*t + t + 1)^1; -1*(t**2 + 1)^1
+    Q: trivial
+    F2: trivial
+    F3: trivial
+    F5: trivial
+    F7: trivial
+[11286] T=0 J=0: 1*(s*t + s + t**2 + t + 1)^1; 1*(s*t + s - 1)^1; -1*(s*t**2 - s - 1)^1
+    Q: trivial
+    F2: trivial
+    F3: trivial
+    F5: trivial
+    F7: trivial
+[11286] T=1 J=1: 1*
+    Q: trivial
+    F2: trivial
+    F3: trivial
+    F5: trivial
+    F7: trivial
+[29132] T=1 J=1: -1*
+    Q: trivial
+    F2: trivial
+    F3: trivial
+    F5: trivial
+    F7: trivial
+[23643] T=0 J=0: 1*(t - 1)^1*(t + 1)^1; 1*(s + 2)^1; -1*(2*s + t + 1)^1
+    Q: trivial
+    F2: trivial
+    F3: trivial
+    F5: trivial
+    F7: trivial
+[28724] T=0 J=0: -1*(s + 2)^1; 1*(s**2 - t - 1)^1; -1*(2*s*t + t + 1)^1
+    Q: trivial
+    F2: trivial
+    F3: trivial
+    F5: trivial
+    F7: trivial
+[23643] T=1 J=1: -1*(s - t + 1)^1; 1*(s + t - 1)^1; -1*(s**2*t + s*t + s + t**3 + t**2)^1
+    Q: trivial
+    F2: trivial
+    F3: trivial
+    F5: trivial
+    F7: trivial
+[28724] T=1 J=1: -1*
+    Q: trivial
+    F2: trivial
+    F3: trivial
+    F5: trivial
+    F7: trivial
+[1611] T=0 J=0: -1*
+    Q: trivial
+    F2: trivial
+    F3: trivial
+    F5: trivial
+    F7: trivial
+[20358] T=0 J=0: -1*
+    Q: trivial
+    F2: trivial
+    F3: trivial
+    F5: trivial
+    F7: trivial
+[20358] T=1 J=1: 3 generators, 5 relators: skipped
+[1611] T=1 J=1: 1*(s + t**3 + t**2)^1; -1*(s + t - 1)^1; -1*(s**2*t + s**2 + s*t**2 + s*t + s + t**2 + t)^1; -1*(s*t**2 + s*t - s + t**3 + t**2)^1
+    Q: trivial
+    F2: trivial
+    F3: trivial
+    F5: trivial
+    F7: trivial
+[1494] T=0 J=0: -1*
+    Q: trivial
+    F2: trivial
+    F3: trivial
+    F5: trivial
+    F7: trivial
+[1494] T=1 J=1: 1*
+    Q: trivial
+    F2: trivial
+    F3: trivial
+    F5: trivial
+    F7: trivial

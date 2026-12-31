@@ -1233,6 +1233,18 @@ The [existing history identity and target](notes/1494-structure.md#72-forward-an
 
 [Note](notes/1494-used-bits.md). The missing lemma of the budget note is stated for each input against the rows that have it as leading bits ("a number alone is rarely extreme among its refuelled copies"); with a tail bound for fresh bits it implies cycling by Markov's inequality. Closest sources: Tao, [arXiv:1909.03562](https://arxiv.org/abs/1909.03562), Section 1.1 and Remark 1.4 (the uniform measure is not invariant; almost all N only), read in part on 29 December; Kontorovich and Lagarias, [arXiv:0910.1944](https://arxiv.org/abs/0910.1944), Conjecture 4.2; the coupling of integers with equal first steps (Terras 1976, Everett 1977, from memory). No source found that states the per-input form. A failed search does not establish originality, and the statement is a restatement of the open part, with tests, and no theorem.
 
+### A fresh attempt at 1494 · 31 December 2026
+
+[Note](notes/1494-fresh-attempt.md). No proof. What it uses and what comes closest:
+
+* **Four changes per width** ([Lean](lean/SmallMachine1494FourChanges.lean)). The obstacle it makes concrete is in Tao, [arXiv:1909.03562](https://arxiv.org/pdf/1909.03562), Remark 1.4: one unbounded orbit could be joined by a positive share of all starts. For lower bounds on the share that reaches a given number see [Krasikov and Lagarias, math/0205002](https://arxiv.org/abs/math/0205002), at least $x^{0.84}$ integers below $x$ for 1. A positive share is still conditional in [Wirsching's program, arXiv:2608.27617](https://arxiv.org/pdf/2608.27617).
+* **Repeated tops** ([Lean](lean/SmallMachineFront.lean)). [Kurilenko, arXiv:2105.07529](https://arxiv.org/abs/2105.07529), gives the growing family in Post's tag system that the theorem rules out here. Closest results for cellular automata: [Jen, Aperiodicity in one-dimensional cellular automata](https://www.osti.gov/biblio/7230855) and [Kopra, Rapid left expansivity (2023)](https://research.utu.fi/converis/portal/detail/Publication/178916347?lang=en_US). I read only the abstracts of these two.
+* **Hidden arithmetic.** The group test follows [Conway and Lagarias, Tiling with polyominoes and combinatorial group theory (1990)](https://www.nokia.com/bell-labs/publications-and-media/publications/tiling-with-polyominoes-and-combinatorial-group-theory/), abstract read. See also [Pivato, math/0507167](https://arxiv.org/abs/math/0507167).
+* **Past words.** This is a change of basis of the scan's wreath recursion, a standard step for groups of automata (Nekrashevych, *Self-similar groups*, 2005, from memory).
+* **Counting climbing patterns.** This is the Terras and Everett argument, listed at the top of this index. The missing input on 1494 is a lower bound on the information in the moves.
+
+No claim of originality. A failed search does not establish it.
+
 ## How to keep this index current
 
 The weekly literature and GitHub watch checks recent work and older sources newly identified as possible precedents. It reports leads for review and leaves the repository unchanged.
