@@ -18,6 +18,7 @@ To cite the project as a whole, select **Cite this repository** on GitHub or use
 
 Archived on [Zenodo](https://zenodo.org) with permanent DOIs:
 
+- **[Scanning machines: a class of infinite Boolean circuits that contains the Collatz map](https://doi.org/10.5281/zenodo.25793070)**. Working paper, 30 December 2026. DOI [10.5281/zenodo.25793070](https://doi.org/10.5281/zenodo.25793070) · [all versions](https://doi.org/10.5281/zenodo.25793069) · [LaTeX source](paper/scanning-machines.tex) · [PDF in this repository](output/pdf/scanning-machines.pdf)
 - **[Cycles of the lattice Collatz map in every dimension: answers to two open problems of Albertin, Bradshaw and Nguyen](https://doi.org/10.5281/zenodo.25399583)**. Preprint, 18 December 2026. DOI [10.5281/zenodo.25399583](https://doi.org/10.5281/zenodo.25399583) · [all versions](https://doi.org/10.5281/zenodo.25399582) · [LaTeX source](paper/lattice-cycles.tex) · [Plain-English annotated copy (PDF)](output/pdf/lattice-cycles-annotated.pdf)
 - **[Numlogic v0.1](https://doi.org/10.5281/zenodo.25330078)**. Software archive of this repository, 17 December 2026, accompanying [A limit on finite-state ranking proofs for Collatz](output/pdf/synchronous-rankings.pdf). DOI [10.5281/zenodo.25330078](https://doi.org/10.5281/zenodo.25330078) · [all versions](https://doi.org/10.5281/zenodo.25330077)
 
