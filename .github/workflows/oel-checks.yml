@@ -166,6 +166,13 @@ jobs:
         working-directory: orbit-evolution-lab
         run: python3 -B -S d2.py rediscover --lean
 
+      - name: Verify D2.22d covers, replay Z3 exclusions and check the finite fits
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S -m unittest discover -s tests -p 'test_d222d*.py'
+          python3 -B -S d2.py price-window --audit
+          python3 -B -S d2.py price-window --lean
+
   houdini-proofs:
     if: inputs.mode == 'full'
     runs-on: ubuntu-24.04

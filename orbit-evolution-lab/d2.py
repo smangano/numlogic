@@ -66,6 +66,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
+    window = commands.add_parser("price-window", help="D2.22d compare prices over sliding windows")
+    mode = window.add_mutually_exclusive_group()
+    mode.add_argument("--audit", action="store_true", help="replay all exclusions with Z3 and test the finite fits")
+    mode.add_argument("--lean", action="store_true", help="check the general theorem, width and count witnesses")
+    mode.add_argument("--run", action="store_true", help="fresh offline search to stdout, needs Z3 Python bindings")
     rediscover = commands.add_parser("rediscover", help="D2.22c reproduce the withheld-rule experiment")
     mode = rediscover.add_mutually_exclusive_group()
     mode.add_argument("--json", action="store_true", help="generate fresh offline search evidence")
@@ -224,6 +229,23 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "price-window":
+            from oel import d222d
+            if args.run:
+                from oel import d222dfind
+                print(json.dumps(d222dfind.run(), sort_keys=True, separators=(",", ":")))
+                return
+            report = d222d.check()
+            print(*d222d.summary(report), sep="\n")
+            if args.audit:
+                exclusions, controls, windows = d222d.audit(report)
+                print(f"Z3 checked {exclusions} reader exclusions and {controls} controls. "
+                      f"Replayed {windows} finite window comparisons.")
+            if args.lean:
+                from oel import d222d_lean
+                print(f"Lean checked the generic theorems and {d222d_lean.replay(report)} concrete "
+                      "claims (width, count and singleton direct witnesses).")
+            return
         if args.action == "rediscover":
             from oel import d222c
             if args.json:

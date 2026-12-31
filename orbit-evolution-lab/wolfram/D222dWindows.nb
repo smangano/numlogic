@@ -1,0 +1,22 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.22d     How much can the last eight prices tell us?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. In Coverage select 13814 and click Width witness. The display opens at the first failing window. Then choose a reader, set your own bit charges in Prices and try again.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D222dWindows.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D222dWindows`D222dWindowsView","[","]"}]],"Input"],
+ Cell["Two rules on the same orbit", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["On machine 13814 the width witness starts at 3 × 2³⁰. Use a horizon of eight. Click Start and then › once to begin at tick 1. The price here is the bit width. It rises from 30 to 31 by tick 9. Direct return fails. The window rule passes because ticks 1 through 8 already include a 31.", "Text"],
+ Cell["Now click First failure. Ticks 23 through 30 all have width 31. The next value needs 32 bits, so it breaks both rules. At tick 32 the width reaches 33, more than any of the initial eight widths.", "Text"],
+ Cell["Three readers still in play", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Coverage, click 13820 · reader 106. The notebook loads the saved prices. In the Starting price row of Certificate, click the input 3 under horizon 8. The nine prices from tick 0 through tick 8 are", "Text"],
+ Cell["14    26    80    56    74    80    80    21    →    50", "Text", FontFamily -> "Menlo", FontColor -> RGBColor["#006F6D"]],
+ Cell["The endpoint costs more than the starting price of 14 but stays below the earlier peak of 80. Return to Certificate and click 4 in the Maximum price row at horizon 7. The first seven prices peak at 62 and the next reaches 80. Each numbered cell links to a failure under the displayed charges. Separate checks exclude every choice of charges in those cells.", "Text"],
+ Cell["Only the eight-price window remains undecided on readers 106, 115 and 142 of machine 13820. Their saved prices satisfy a finite set of inequalities. They still need a proof for every input. The reader numbers describe small machines that measure an orbit, separate from the machine generating it.", "Text"],
+ Cell["Why compare with an entire window?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["A reader starts at state zero and adds a positive charge at every digit, then a nonnegative fee when it stops. A value with price 40 therefore uses at most 40 bits. The combined rule permits the next price to be as high as the largest price in the preceding window. Sliding that window one tick can never increase its maximum if the rule holds everywhere. A finite price ceiling then forces eventual repetition.", "Text"],
+ Cell["What defeats every choice of charges?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Click Four samples. This opens Certificate on reader 5 of 13814. It has two states. Compare the starting value 34 in sample 0 with 196521, the endpoint of sample 1, which began at 994. Their final fees match. The four transition counts rise by 1, 10, 0 and 1 respectively. Move Initial tick to see which endpoints give the remaining comparisons.", "Text"],
+ Cell["Certificate explains how the same digit counts can defeat all positive charges on a reader at once. For every one of the first eight values in each sample, a cover points to one or more later values with the same final state. On average these later values use every charged transition at least as often, with a strict increase somewhere.", "Text"],
+ Cell["Take the most expensive endpoint among the samples. Every initial value in its own sample must be strictly cheaper. This violates the ceiling imposed by any horizon from one through eight. The examples explain why a proposed method fails. They say nothing against eventual repetition itself.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.22d   •   Prices and windows",WindowSize -> {1020,980},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]
