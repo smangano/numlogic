@@ -1,0 +1,6 @@
+{
+  "kind": "counter",
+  "limit": 3,
+  "pick": 0,
+  "width": 2
+}

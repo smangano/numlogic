@@ -16,7 +16,11 @@ open Lean Meta
 the arithmetic core of `omega`. The resulting proof never enters the proposal. -/
 private def replaceBody (info : ConstantInfo) : MetaM String := do
   let goal ← mkFreshExprMVar info.type
-  if let some g ← goal.mvarId!.falseOrByContra then
+  -- Lean 4.29's falseOrByContra inspects the target in the caller's local
+  -- context. Introduce the binders first so even a target like p in
+  -- (p : Prop) → p → p can be inspected in the context that owns it.
+  let (_, body) ← goal.mvarId!.intros
+  if let some g ← body.withContext body.falseOrByContra then
     g.withContext do
       Elab.Tactic.Omega.omega (← getLocalHyps).toList g
   let value ← instantiateMVars goal

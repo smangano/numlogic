@@ -1,0 +1,13 @@
+1710 reader, states, stride: (1, 1, 2) 0.0s
+5817 reader, states, stride: (35, 3, 1) 0.5s
+10011 reader, states, stride: (68, 3, 1) 0.4s
+13173 reader, states, stride: (10, 2, 1) 0.1s
+14037 reader, states, stride: (1, 1, 2) 0.0s
+17262 reader, states, stride: (2, 2, 1) 0.0s
+25791 reader, states, stride: (1, 1, 2) 0.0s
+25803 reader, states, stride: (2, 2, 1) 0.0s
+32808 reader, states, stride: (51, 3, 1) 0.7s
+33672 reader, states, stride: (23, 3, 1) 0.2s
+38985 reader, states, stride: (6, 2, 1) 0.0s
+40584 reader, states, stride: (2, 2, 1) 0.0s
+42600 reader, states, stride: (2, 2, 2) 0.0s
