@@ -26,9 +26,10 @@ FACTS = {n: n for n in (
     "Nat.mul_le_mul_left", "Nat.add_le_add_left", "Nat.lt_succ_self",
     "Nat.mul_add", "Nat.succ_eq_add_one", "Nat.pow_succ", "Nat.pow_zero", "Nat.pow_le_pow_right",
     "Eq.refl", "Eq.symm", "Eq.trans", "congrArg", "And.intro", "And.left",
-    "And.right", "Exists.intro", "Or.inl", "Or.inr", "False.elim", "Fin.val",
+    "And.right", "Exists.intro", "Or.inl", "Or.inr", "False.elim", "Fin.val", "Fin.ext", "Nat.le_succ",
     "max", "min", "rfl", "trivial",
 )}
+FOLDS = {name: "D218." + name for name in ("fold", "foldZero", "foldStep")}
 SCANNER = {n: "SmallMachineSlow." + n for n in (
     "State", "Bit", "row", "next", "out", "low", "flush", "Flushes", "scan",
     "tick", "run", "scan_zero", "scan_step", "tick_step", "NoRepeat",
@@ -104,6 +105,9 @@ class _Compiler:
             if t.id in ("infer", "auto"):
                 return "_" if t.id == "infer" else "(by omega)"
             return self.ref(env, t.id)
+        if (isinstance(t, ast.Attribute) and isinstance(t.value, ast.Constant)
+                and t.value.value is False and t.attr == "elim"):
+            return self.ref(env, "False.elim")
         if isinstance(t, ast.Attribute) and isinstance(t.value, ast.Name):
             return self.ref(env, t.value.id + "." + t.attr)
         if isinstance(t, ast.BinOp) and type(t.op) in _OP:
@@ -160,6 +164,19 @@ class _Compiler:
             return [pad + op + " " + expr(args[0])]
         if op == "intro" and args:
             return [pad + "intro " + " ".join(_bind(env, x) for x in args)]
+        if op == "split" and len(args) == 4:
+            term, name, left, right = args
+            local = dict(env)
+            hyp = _bind(local, name)
+            return [pad + "rcases " + expr(term) + " with " + hyp + " | " + hyp,
+                    pad + "·", *self.block(dict(local), left, indent + 2),
+                    pad + "·", *self.block(local, right, indent + 2)]
+        if op == "obtain" and len(args) == 2:
+            names, term = args
+            if type(names) is not list or not 2 <= len(names) <= 16:
+                raise ValueError("expected a list of names to unpack")
+            value = expr(term)
+            return [pad + "obtain ⟨" + ", ".join(_bind(env, x) for x in names) + "⟩ := " + value]
         if op == "have" and len(args) == 2:
             value = expr(args[1])
             return [pad + "have " + _bind(env, args[0]) + " := " + value]
@@ -230,15 +247,18 @@ class _Compiler:
                                uses=sorted(self.uses)))
 
 
-def compile_proof(proposal, *, scanner):
+def compile_proof(proposal, *, scanner, credit=False):
     """Return the rendered declarations and syntactic references in order."""
     required = {"kind", "defs", "lemmas", "proof"}
-    if (type(proposal) is not dict or set(proposal) not in (required, required | {"using"})
+    optional = {"using", "assuming"} if credit else {"using"}
+    if (type(proposal) is not dict or not required <= set(proposal) <= required | optional
             or proposal["kind"] != "proof"):
         raise ValueError("proof requires definitions, lemmas and a final proof")
     if len(d216._encode(proposal)) > 65536:
         raise ValueError("proof exceeds 64 KiB")
     comp = _Compiler(scanner)
+    if credit:
+        comp.env.update(FOLDS)
     if "using" in proposal:
         if not scanner:
             raise ValueError("a clock cannot request scanner evidence")
@@ -252,15 +272,25 @@ def compile_proof(proposal, *, scanner):
         else:
             comp.env.update(cost="D217.cost", dropCost="D217.dropCost", fitsCost="D217.fitsCost")
     for key, kind in (("defs", "def"), ("lemmas", "lemma")):
-        if type(proposal[key]) is not list or len(proposal[key]) > 24:
-            raise ValueError("expected at most 24 declarations per group")
+        if type(proposal[key]) is not list or (not credit and len(proposal[key]) > 24):
+            raise ValueError("expected a declaration list" if credit else "expected at most 24 declarations per group")
         for i, entry in enumerate(proposal[key], 1):
             try:
+                if credit and type(entry) is dict and entry.get("name") == "pending":
+                    raise ValueError("reserved declaration name")
                 comp.declaration(kind, entry)
             except ValueError as exc:
                 raise ValueError(f"{kind} {i}: {exc}") from exc
+    if "assuming" in proposal:
+        # A named open proposition is checked as a premise, never asserted.
+        comp.uses = set()
+        term = comp.expr(comp.env, proposal["assuming"])
+        comp.trace.append(dict(kind="premise", name="pending", statement="def pending : Prop :=",
+                               lines=["  " + term], uses=sorted(comp.uses)))
     try:
         comp.declaration("goal", proposal["proof"])
+        if "assuming" in proposal:
+            comp.trace[-1]["statement"] = "theorem accepted : pending → D216.Target := by"
     except ValueError as exc:
         raise ValueError(f"goal: {exc}") from exc
     return comp.trace

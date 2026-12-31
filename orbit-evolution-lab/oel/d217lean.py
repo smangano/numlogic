@@ -24,9 +24,12 @@ def target(task):
     return d216lean.task_source(task)
 
 
-def render(trace, *, supported=False):
+def render(trace, *, supported=False, credit=False):
     """Only compiler output can reach this trusted renderer."""
-    source = ["import D217Facts" if supported else "import D216Task", "", "namespace Proposal"]
+    source = ["import D217Facts" if supported else "import D216Task"]
+    if credit:
+        source.append("import D218Fold")
+    source += ["", "namespace Proposal"]
     mapping = {}
     for decl in trace:
         source += ["", decl["statement"], *decl["lines"]]
@@ -98,22 +101,25 @@ def _local_facts(task, kind, evidence, compile_module, replay):
     d214apply._audit(compile_module, "D217Facts", ["checked", "D217.dropCost", "D217.fitsCost"])
 
 
-def verify(task, proposal, evidence=None):
+def verify(task, proposal, evidence=None, *, credit=False):
     """Recompile the packet here. No caller-supplied trace or text is trusted."""
     from . import d217lang
     challenge = target(task)
     scanner = task["goal"] != "clock"
-    trace = d217lang.compile_proof(proposal, scanner=scanner)
+    trace = d217lang.compile_proof(proposal, scanner=scanner, credit=credit)
     if (evidence is not None) != ("using" in proposal):
         raise RuntimeError("missing or unexpected evidence")
-    source, mapping = render(trace, supported=evidence is not None)
+    source, mapping = render(trace, supported=evidence is not None, credit=credit)
     with weighted_kernel._workspace() as (_, compile_module, replay):
         modules = []
+        if credit:
+            compile_module("D218Fold", (d216lean._LEAN / "D218Fold.lean").read_bytes())
+            modules.append("D218Fold")
         if scanner:
             compile_module("SmallMachineSlow", d216lean._slow())
             compile_module("SmallMachineBound", weighted_kernel._core("SmallMachineBound"))
             compile_module("D216Bank", (d216lean._LEAN / "D216Bank.lean").read_bytes())
-            modules = ["SmallMachineSlow", "SmallMachineBound", "D216Bank"]
+            modules += ["SmallMachineSlow", "SmallMachineBound", "D216Bank"]
         compile_module("D216Task", challenge.encode())
         replay([*modules, "D216Task"])
         if scanner:
@@ -127,9 +133,15 @@ def verify(task, proposal, evidence=None):
             compile_module("D217Proof", source.encode())
         except RuntimeError as exc:
             _diagnose(exc, mapping)
-        compile_module("D217Checked", b"import D217Proof\n"
-                       b"theorem D217.checked : D216.Target := Proposal.accepted\n")
+        premise = "Proposal.pending → " if "assuming" in proposal else ""
+        check = f"theorem D217.checked : {premise}D216.Target := Proposal.accepted"
+        compile_module("D217Checked", f"import D217Proof\n{check}\n".encode())
         replay(["D217Proof", "D217Checked"])
-        names = ["Proposal.u_" + d["name"] for d in trace[:-1]]
+        names = ["Proposal.u_" + d["name"] for d in trace[:-1] if d["kind"] != "premise"]
+        if premise:
+            names.append("Proposal.pending")
         d214apply._audit(compile_module, "D217Checked",
                          [*names, "Proposal.accepted", "D217.checked"])
+        if credit:
+            from . import d218audit
+            return d218audit.audit(compile_module, trace)

@@ -67,12 +67,14 @@ def main():
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
     for name, description in (("gate", "D2.16 check a proposal against a host-owned task"),
-                              ("proofs", "D2.17 check definitions, lemmas and partial plans")):
+                              ("proofs", "D2.17 check definitions, lemmas and partial plans"),
+                              ("credit", "D2.18 audit checked proof programs and compare plans")):
         gate = commands.add_parser(name, help=description)
         selection = gate.add_mutually_exclusive_group()
         selection.add_argument("--task", type=Path, help="public task with one fixed goal")
-        selection.add_argument("--write", type=Path, metavar="DIR", help="save offline controls in a new directory")
-        selection.add_argument("--check", type=Path, metavar="DIR", help="repeat and compare the offline controls")
+        path_kind = "FILE" if name == "credit" else "DIR"
+        selection.add_argument("--write", type=Path, metavar=path_kind, help="save new offline controls")
+        selection.add_argument("--check", type=Path, metavar=path_kind, help="repeat and compare the offline controls")
         gate.add_argument("--proposal", type=Path, help="one submission, with --task")
     local = commands.add_parser("proof-facts", help="D2.17 replay the window and lock controls")
     output = local.add_mutually_exclusive_group()
@@ -202,9 +204,9 @@ def main():
             from oel import d217
             print(encode(d217.run(write=args.write, check=args.check, local=True)), end="")
             return
-        if args.action in ("gate", "proofs"):
-            from oel import d216, d217
-            driver = d216 if args.action == "gate" else d217
+        if args.action in ("gate", "proofs", "credit"):
+            from oel import d216, d217, d218
+            driver = {"gate": d216, "proofs": d217, "credit": d218}[args.action]
             if (args.task is None) != (args.proposal is None):
                 parser.error("supply --task and --proposal together")
             result = (driver.submit(read(args.task), read(args.proposal)) if args.task

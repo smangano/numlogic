@@ -1,0 +1,21 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.18     Which ideas did the proof use?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. In Results compare bridge and unused on 315, then try the two ways of counting defects on 40338.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D218Credit.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D218Credit`D218CreditView","[","]"}]],"Input"],
+ Cell["What would the solver have done on its own?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Results, compare Proof with Plan alone. Click unused and inspect discovery. The new lemma is true. Lean checked it, yet the final theorem does not depend on it. Click Goal to follow the argument that Lean actually checked.", "Text"],
+ Cell["Could a simpler argument prove this lemma?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Results choose clock. Lean uses the lemma weaken. The arithmetic tactic omega can prove it directly. In Proof, compare another lemma marked Yes. A miss leaves the possibility of a different shortcut open. Switch between Lean and Proposal to see what the author supplied.", "Text"],
+ Cell["Where do the alternating bits come from?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Entry, start at 64 and watch one trailing zero disappear at each tick. Click See entryEven to inspect the induction. You can also select 3 and 0 to follow the exceptional cases.", "Text"],
+ Cell["Why is counting defects only part of the argument?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In 40338 start at 65. The values 65, 162 and 213 have defect counts 4, 2 and 0. At tick 2, open Bit fold to inspect both counts. Move to tick 3. The count stays at zero as the value grows to 238 and the height rises from 6 to 7. With start 9 the count is constant on a four-cycle.", "Text"],
+ Cell["Why use two measures?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Blocks keep the short start at 65. Removing V reduces the defect count by one. Switch to W. Now removing the block leaves the defect count alone but reduces every later height by three. Follow shorter and close to inspect the induction.", "Text"],
+ Cell["What remains outside this submission?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Results click phase. Inspect pending, then follow wait and boundH. A separate Lean replay uses earlier results from the library to prove both. The submission itself keeps its partial verdict.", "Text"],
+ Cell["The lab tests hand translations of known results. The viewer reads a public report and computes short examples locally. It never executes submitted text or launches a solver.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.18   •   Proof contributions",WindowSize -> {1010,975},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]

@@ -87,14 +87,15 @@ def submit(task, proposal):
     return _submit(task, proposal, d216lean.task_source(task), extended=False)
 
 
-def _submit(task, proposal, challenge, *, extended):
-    """Host selects either of the two fixed workers. No packet controls the command."""
+def _submit(task, proposal, challenge, *, extended, credit=False):
+    """The host selects a fixed worker. No packet controls the command."""
     data = _encode([task, proposal])
     if len(data) > 131072:
         raise ValueError("task and submission exceed 128 KiB")
     env = {k: os.environ[k] for k in ("PATH", "HOME", "ELAN_HOME", "TMPDIR") if k in os.environ}
+    worker_module = "oel.d218" if credit else ("oel.d217" if extended else "oel.d216")
     with subprocess.Popen(
-        [sys.executable, "-E", "-B", "-S", "-m", "oel.d217" if extended else "oel.d216"],
+        [sys.executable, "-E", "-B", "-S", "-m", worker_module],
         cwd=_LAB, env=env,
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         start_new_session=True,
