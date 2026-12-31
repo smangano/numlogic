@@ -69,6 +69,8 @@ If the search misses, report the first failure. Could it express the reference m
 
 ### Can evolution invent what to measure?
 
+**First checkpoint complete · [D2.22a results](milestones/D222-baseline.md)** · [Notebook](wolfram/D222Baseline.nb). On the 30 public tasks, enumeration and the two direct controls together established 13 ceilings. Lean excludes the supplied price language on 14 more tables. Among the five literal missing-bound problems, one direct proof and four exclusions leave no coverage gain available from merely changing search order. The [review](https://github.com/smangano/numlogic/commit/547a3fea) closed the three remaining tasks in that language. Four-state memories reach two more outside it. A useful next comparison needs all-input proofs that go beyond these direct controls. The evolutionary comparison below remains proposed.
+
 **Decision for Sal before implementation.** My proposed first comparison uses locally generated programs. We supply the language and search operators. The programs choose what to construct. A language model proposing new definitions would be a different experiment, with a different attribution of credit and its own authorization. Nothing in this plan enables paid calls.
 
 Let individuals propose definitions, conjectures, partial arguments and proof procedures. Start with arithmetic and Boolean operations, folds that read digits while updating a state, comparisons, composition, conditions, ordered pairs and bounded observations of a trajectory. Record the semantics and limits of each primitive. Exclude shortcuts that return a named machine’s solution.

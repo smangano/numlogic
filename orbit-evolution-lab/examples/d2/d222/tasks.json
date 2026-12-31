@@ -1,0 +1,1265 @@
+{
+  "base": "ced47bcbaf4e7de4fe73699a724632f9b828bb08",
+  "tasks": [
+    {
+      "code": 315,
+      "family": "031422",
+      "kind": "bound",
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "bound",
+          "line": 243,
+          "path": "lean/SmallMachine315Price.lean"
+        },
+        {
+          "kind": "certificate",
+          "line": 64,
+          "path": "orbit-evolution-lab/examples/d2/D27Guided.lean"
+        },
+        {
+          "kind": "certificate",
+          "line": 62,
+          "path": "orbit-evolution-lab/examples/d2/D27Ordered.lean"
+        },
+        {
+          "kind": "certificate",
+          "line": 66,
+          "path": "orbit-evolution-lab/examples/d2/D27Random.lean"
+        },
+        {
+          "kind": "certificate",
+          "line": 71,
+          "path": "orbit-evolution-lab/examples/d2/d214/D214Examples.lean"
+        }
+      ]
+    },
+    {
+      "code": 321,
+      "family": "031522",
+      "kind": "whole goal",
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 25,
+          "path": "lean/SmallMachine321.lean"
+        }
+      ]
+    },
+    {
+      "code": 2469,
+      "family": "035411",
+      "kind": "whole goal",
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 40,
+          "path": "lean/SmallMachineTableCensus.lean"
+        },
+        {
+          "kind": "whole goal",
+          "line": 46,
+          "path": "lean/SmallMachineTableCensus.lean"
+        }
+      ]
+    },
+    {
+      "code": 5022,
+      "family": "031530",
+      "kind": "whole goal",
+      "rows": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 108,
+          "path": "lean/SmallMachine17169.lean"
+        }
+      ]
+    },
+    {
+      "code": 9450,
+      "family": "034111",
+      "kind": "whole goal",
+      "rows": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 177,
+          "path": "lean/SmallMachineAlternatingTail.lean"
+        },
+        {
+          "kind": "whole goal",
+          "line": 46,
+          "path": "lean/SmallMachineTableCensus.lean"
+        }
+      ]
+    },
+    {
+      "code": 10134,
+      "family": "035411",
+      "kind": "bound",
+      "rows": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "bound",
+          "line": 348,
+          "path": "lean/SmallMachine10134.lean"
+        },
+        {
+          "kind": "whole goal",
+          "line": 46,
+          "path": "lean/SmallMachineTableCensus.lean"
+        }
+      ]
+    },
+    {
+      "code": 10257,
+      "family": "035513",
+      "kind": "whole goal",
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 13,
+          "path": "lean/SmallMachineZeroRuns.lean"
+        }
+      ]
+    },
+    {
+      "code": 11502,
+      "family": "031521",
+      "kind": "certificate",
+      "rows": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 21,
+          "path": "lean/SmallMachine23649Family.lean"
+        },
+        {
+          "kind": "certificate",
+          "line": 33,
+          "path": "orbit-evolution-lab/examples/d2/d213-proofs/Scanner11502_0c7eabb85d124c34.lean"
+        },
+        {
+          "kind": "certificate",
+          "line": 43,
+          "path": "orbit-evolution-lab/examples/d2/d213-proofs/Scanner11502_248bf9cf69de0eef.lean"
+        }
+      ]
+    },
+    {
+      "code": 13173,
+      "family": "035112",
+      "kind": "whole goal",
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 48,
+          "path": "lean/SmallMachine17262.lean"
+        }
+      ]
+    },
+    {
+      "code": 13377,
+      "family": "035513",
+      "kind": "whole goal",
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 13,
+          "path": "lean/SmallMachineZeroRuns.lean"
+        }
+      ]
+    },
+    {
+      "code": 13814,
+      "family": "034015",
+      "kind": "whole goal",
+      "rows": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 116,
+          "path": "lean/SmallMachine13814Termination.lean"
+        }
+      ]
+    },
+    {
+      "code": 13815,
+      "family": "035015",
+      "kind": "bound",
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "bound",
+          "line": 813,
+          "path": "lean/SmallMachine13815Price.lean"
+        },
+        {
+          "kind": "whole goal",
+          "line": 111,
+          "path": "lean/SmallMachineDiagonalPrice.lean"
+        }
+      ]
+    },
+    {
+      "code": 13820,
+      "family": "034115",
+      "kind": "whole goal",
+      "rows": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 48,
+          "path": "lean/SmallMachine13820Cycles.lean"
+        }
+      ]
+    },
+    {
+      "code": 14235,
+      "family": "035411",
+      "kind": "whole goal",
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 43,
+          "path": "lean/SmallMachineTableCensus.lean"
+        },
+        {
+          "kind": "whole goal",
+          "line": 46,
+          "path": "lean/SmallMachineTableCensus.lean"
+        }
+      ]
+    },
+    {
+      "code": 14247,
+      "family": "035011",
+      "kind": "whole goal",
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 85,
+          "path": "lean/SmallMachine14247Termination.lean"
+        }
+      ]
+    },
+    {
+      "code": 14252,
+      "family": "034111",
+      "kind": "whole goal",
+      "rows": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 177,
+          "path": "lean/SmallMachineAlternatingTail.lean"
+        },
+        {
+          "kind": "whole goal",
+          "line": 46,
+          "path": "lean/SmallMachineTableCensus.lean"
+        }
+      ]
+    },
+    {
+      "code": 17169,
+      "family": "031530",
+      "kind": "certificate",
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 108,
+          "path": "lean/SmallMachine17169.lean"
+        },
+        {
+          "kind": "certificate",
+          "line": 141,
+          "path": "lean/SmallMachine17169Cert.lean"
+        }
+      ]
+    },
+    {
+      "code": 17262,
+      "family": "035112",
+      "kind": "whole goal",
+      "rows": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 48,
+          "path": "lean/SmallMachine17262.lean"
+        }
+      ]
+    },
+    {
+      "code": 19278,
+      "family": "031522",
+      "kind": "whole goal",
+      "rows": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 25,
+          "path": "lean/SmallMachine321.lean"
+        }
+      ]
+    },
+    {
+      "code": 23649,
+      "family": "031521",
+      "kind": "bound",
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "bound",
+          "line": 141,
+          "path": "lean/SmallMachine23649.lean"
+        },
+        {
+          "kind": "whole goal",
+          "line": 21,
+          "path": "lean/SmallMachine23649Family.lean"
+        },
+        {
+          "kind": "certificate",
+          "line": 33,
+          "path": "orbit-evolution-lab/examples/d2/d213-proofs/Scanner23649_c65999cfafb5b5cc.lean"
+        },
+        {
+          "kind": "certificate",
+          "line": 41,
+          "path": "orbit-evolution-lab/examples/d2/d213-proofs/Scanner23649_cba4bc02be21c57c.lean"
+        },
+        {
+          "kind": "certificate",
+          "line": 23,
+          "path": "orbit-evolution-lab/examples/d2/d214/D214Examples.lean"
+        }
+      ]
+    },
+    {
+      "code": 25803,
+      "family": "035112",
+      "kind": "whole goal",
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 48,
+          "path": "lean/SmallMachine17262.lean"
+        }
+      ]
+    },
+    {
+      "code": 25902,
+      "family": "035513",
+      "kind": "certificate",
+      "rows": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 13,
+          "path": "lean/SmallMachineZeroRuns.lean"
+        },
+        {
+          "kind": "certificate",
+          "line": 32,
+          "path": "orbit-evolution-lab/examples/d2/d213-proofs/Scanner25902_3b0a22b872ed1cc6.lean"
+        },
+        {
+          "kind": "certificate",
+          "line": 30,
+          "path": "orbit-evolution-lab/examples/d2/d213-proofs/Scanner25902_b49cf9b71ca1c0d4.lean"
+        },
+        {
+          "kind": "certificate",
+          "line": 36,
+          "path": "orbit-evolution-lab/examples/d2/d213-proofs/Scanner25902_c99eefd86e0419de.lean"
+        }
+      ]
+    },
+    {
+      "code": 28350,
+      "family": "031533",
+      "kind": "certificate",
+      "rows": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 13,
+          "path": "lean/SmallMachineZeroRuns.lean"
+        },
+        {
+          "kind": "certificate",
+          "line": 36,
+          "path": "orbit-evolution-lab/examples/d2/d213-proofs/Scanner28350_6eea077b8c2709f7.lean"
+        },
+        {
+          "kind": "certificate",
+          "line": 34,
+          "path": "orbit-evolution-lab/examples/d2/d213-proofs/Scanner28350_a9a0918e0ed97f30.lean"
+        },
+        {
+          "kind": "certificate",
+          "line": 32,
+          "path": "orbit-evolution-lab/examples/d2/d213-proofs/Scanner28350_d86a38ad6c22fec6.lean"
+        }
+      ]
+    },
+    {
+      "code": 28706,
+      "family": "031422",
+      "kind": "whole goal",
+      "rows": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 31,
+          "path": "lean/SmallMachineReturnCensus.lean"
+        }
+      ]
+    },
+    {
+      "code": 28922,
+      "family": "031522",
+      "kind": "whole goal",
+      "rows": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 25,
+          "path": "lean/SmallMachine321.lean"
+        }
+      ]
+    },
+    {
+      "code": 28935,
+      "family": "031530",
+      "kind": "whole goal",
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 108,
+          "path": "lean/SmallMachine17169.lean"
+        }
+      ]
+    },
+    {
+      "code": 28940,
+      "family": "031521",
+      "kind": "whole goal",
+      "rows": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 21,
+          "path": "lean/SmallMachine23649Family.lean"
+        }
+      ]
+    },
+    {
+      "code": 40338,
+      "family": "034015",
+      "kind": "whole goal",
+      "rows": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 107,
+          "path": "lean/SmallMachine40338Termination.lean"
+        }
+      ]
+    },
+    {
+      "code": 40374,
+      "family": "035015",
+      "kind": "bound",
+      "rows": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "bound",
+          "line": 448,
+          "path": "lean/SmallMachine40374Price.lean"
+        },
+        {
+          "kind": "whole goal",
+          "line": 68,
+          "path": "lean/SmallMachineDiagonalPrice.lean"
+        }
+      ]
+    },
+    {
+      "code": 40554,
+      "family": "034115",
+      "kind": "whole goal",
+      "rows": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "sites": [
+        {
+          "kind": "whole goal",
+          "line": 44,
+          "path": "lean/SmallMachine40554Cycles.lean"
+        }
+      ]
+    }
+  ]
+}

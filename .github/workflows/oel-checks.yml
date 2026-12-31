@@ -154,6 +154,10 @@ jobs:
           python3 -B -S d2.py invent-test examples/d2/d26-train.json \
             --check examples/d2/d26-test.json --z3 --replay --workers 3
 
+      - name: Reproduce D2.22 and check all ceilings and exclusions
+        working-directory: orbit-evolution-lab
+        run: python3 -B -S d2.py baseline --lean
+
   houdini-proofs:
     if: inputs.mode == 'full'
     runs-on: ubuntu-24.04
