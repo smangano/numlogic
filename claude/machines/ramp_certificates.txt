@@ -1,51 +1,62 @@
-321 r=- g=0 a=1 v=10 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-1617 r=- g=0 a=1 v=1110 c=111 p=2 mu=2 m=1 J0=8 t0=4 gain=2 per 2 filler wires
-1710 r=- g=0 a=- v=11 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-8097 r=- g=0 a=1 v=10 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-9387 r=- g=0 a=- v=10111011 c=1011 p=4 mu=4 m=1 J0=8 t0=1 gain=4 per 4 filler wires
-9393 r=- g=0 a=- v=111111 c=1111 p=3 mu=3 m=1 J0=8 t0=2 gain=3 per 3 filler wires
-9450 r=- g=11 a=- v=0101 c=01 p=2 mu=1 m=1 J0=8 t0=4 gain=2 per 2 filler wires
-9486 r=- g=0 a=- v=11 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-10134 r=- g=011 a=0 v=1010111 c=1 p=6 mu=2 m=1 J0=7 t0=1 gain=1 per 6 filler wires
-10257 r=- g=0 a=- v=11 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-11502 r=- g=0 a=1 v=10 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-12798 r=- g=0 a=- v=111 c=1 p=2 mu=2 m=1 J0=8 t0=4 gain=1 per 2 filler wires
-13173 r=- g=0 a=- v=11 c=1 p=2 mu=2 m=2 J0=8 t0=4 gain=2 per 2 filler wires
-13377 r=1 g=0 a=- v=11 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-13389 r=- g=0 a=- v=11 c=1 p=2 mu=2 m=2 J0=8 t0=4 gain=2 per 2 filler wires
-13814 r=- g=0 a=10 v=1 c=01 p=2 mu=2 m=4 J0=8 t0=4 gain=2 per 2 filler wires
-13820 r=- g=0 a=10 v=1 c=01 p=2 mu=2 m=4 J0=8 t0=4 gain=2 per 2 filler wires
-13821 r=- g=0 a=- v=11 c=1 p=2 mu=2 m=2 J0=8 t0=4 gain=2 per 2 filler wires
-14037 r=- g=0 a=- v=11 c=1 p=2 mu=2 m=2 J0=8 t0=4 gain=2 per 2 filler wires
-14252 r=- g=11 a=- v=01010101 c=0101 p=4 mu=2 m=1 J0=8 t0=1 gain=4 per 4 filler wires
-14253 r=- g=0 a=- v=11 c=1 p=2 mu=2 m=2 J0=8 t0=4 gain=2 per 2 filler wires
-17262 r=- g=0 a=- v=11 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-19278 r=- g=0 a=1 v=10 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-20574 r=- g=0 a=1 v=1110 c=111 p=2 mu=2 m=1 J0=8 t0=4 gain=2 per 2 filler wires
-23649 r=- g=0 a=1 v=10 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-24501 r=- g=11 a=- v=01010101 c=0101 p=4 mu=2 m=1 J0=8 t0=1 gain=4 per 4 filler wires
-24945 r=- g=0 a=- v=111 c=1 p=2 mu=2 m=1 J0=8 t0=4 gain=1 per 2 filler wires
-25038 r=- g=0 a=- v=11 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-25785 r=- g=0 a=- v=11 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-25791 r=- g=0 a=- v=11 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-25797 r=- g=0 a=- v=11 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-25803 r=- g=0 a=- v=11 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-25809 r=- g=0 a=- v=11 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-25902 r=- g=0 a=- v=11 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-27054 r=- g=0 a=1 v=10 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-28350 r=- g=0 a=- v=111111 c=1111 p=3 mu=3 m=1 J0=8 t0=2 gain=3 per 3 filler wires
-28713 r=1 g=0 a=- v=10111011 c=1011 p=4 mu=4 m=1 J0=8 t0=1 gain=4 per 4 filler wires
-28922 r=1 g=0 a=1 v=10 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-28923 r=1 g=0 a=1 v=1110 c=111 p=2 mu=2 m=1 J0=8 t0=4 gain=2 per 2 filler wires
-28928 r=1 g=0 a=1 v=10 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-28929 r=1 g=0 a=- v=111111 c=1111 p=3 mu=3 m=1 J0=8 t0=2 gain=3 per 3 filler wires
-28940 r=- g=0 a=1 v=10 c=1 p=2 mu=2 m=2 J0=8 t0=4 gain=2 per 2 filler wires
-28941 r=- g=0 a=- v=111 c=1 p=2 mu=2 m=1 J0=8 t0=4 gain=1 per 2 filler wires
-38985 r=- g=1 a=- v=010101 c=0101 p=3 mu=3 m=1 J0=8 t0=2 gain=3 per 3 filler wires
-39417 r=- g=1 a=- v=010101 c=0101 p=3 mu=3 m=1 J0=8 t0=2 gain=3 per 3 filler wires
-39633 r=- g=1 a=- v=010101 c=0101 p=3 mu=3 m=1 J0=8 t0=2 gain=3 per 3 filler wires
-40338 r=- g=0 a=10 v=1 c=01 p=1 mu=1 m=2 J0=8 t0=4 gain=1 per 1 filler wires
-40554 r=- g=0 a=10 v=1 c=01 p=1 mu=1 m=2 J0=8 t0=4 gain=1 per 1 filler wires
-40590 r=- g=0 a=- v=11 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-41337 r=- g=0 a=- v=11 c=1 p=1 mu=1 m=1 J0=8 t0=4 gain=1 per 1 filler wires
-42600 r=- g=1 a=- v=010101 c=0101 p=3 mu=3 m=1 J0=8 t0=2 gain=3 per 3 filler wires
+321 r=- A=0 a=1 B=10 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+1617 r=- A=0 a=1 B=1110 c=111 p=2 dj=-2 dt=1 J0=8 t0=4
+1710 r=- A=0 a=- B=11 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+2457 r=- A=1 a=- B=011 c=1 p=4 dj=4 dt=-1 J0=4 t0=5
+2469 r=- A=111 a=- B=1010111 c=101 p=6 dj=-2 dt=1 J0=4 t0=2
+5817 r=- A=101 a=- B=00101101 c=1 p=3 dj=3 dt=-1 J0=2 t0=3
+8097 r=- A=0 a=1 B=10 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+9387 r=- A=0 a=- B=10111011 c=1011 p=4 dj=-4 dt=1 J0=8 t0=1
+9393 r=- A=0 a=- B=111111 c=1111 p=3 dj=-3 dt=1 J0=8 t0=2
+9450 r=- A=11 a=- B=0101 c=01 p=2 dj=-1 dt=1 J0=8 t0=4
+9486 r=- A=0 a=- B=11 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+10011 r=0 A=011 a=- B=01001011 c=01001 p=3 dj=3 dt=-1 J0=2 t0=3
+10134 r=- A=011 a=0 B=1010111 c=1 p=6 dj=-2 dt=1 J0=7 t0=1
+10251 r=- A=10 a=- B=11110 c=1011 p=3 dj=3 dt=-1 J0=2 t0=3
+10257 r=- A=0 a=- B=11 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+11502 r=- A=0 a=1 B=10 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+12798 r=- A=0 a=- B=111 c=1 p=2 dj=-2 dt=1 J0=8 t0=4
+13161 r=- A=01 a=- B=11101 c=1111 p=3 dj=3 dt=-1 J0=2 t0=3
+13173 r=- A=0 a=- B=11 c=1 p=2 dj=-2 dt=2 J0=8 t0=4
+13377 r=1 A=0 a=- B=11 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+13389 r=- A=0 a=- B=11 c=1 p=2 dj=-2 dt=2 J0=8 t0=4
+13803 r=- A=1 a=- B=011 c=1 p=4 dj=4 dt=-1 J0=4 t0=5
+13814 r=- A=0 a=10 B=1 c=01 p=2 dj=-2 dt=4 J0=8 t0=4
+13820 r=- A=0 a=10 B=1 c=01 p=2 dj=-2 dt=4 J0=8 t0=4
+13821 r=- A=0 a=- B=11 c=1 p=2 dj=-2 dt=2 J0=8 t0=4
+14037 r=- A=0 a=- B=11 c=1 p=2 dj=-2 dt=2 J0=8 t0=4
+14235 r=- A=111 a=- B=1101011 c=1101 p=6 dj=-2 dt=1 J0=4 t0=2
+14252 r=- A=11 a=- B=01010101 c=0101 p=4 dj=-2 dt=1 J0=8 t0=1
+14253 r=- A=0 a=- B=11 c=1 p=2 dj=-2 dt=2 J0=8 t0=4
+17262 r=- A=0 a=- B=11 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+18126 r=- A=10 a=- B=11110 c=1011 p=3 dj=3 dt=-1 J0=2 t0=3
+19278 r=- A=0 a=1 B=10 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+20574 r=- A=0 a=1 B=1110 c=111 p=2 dj=-2 dt=1 J0=8 t0=4
+23649 r=- A=0 a=1 B=10 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+24501 r=- A=11 a=- B=01010101 c=0101 p=4 dj=-2 dt=1 J0=8 t0=1
+24945 r=- A=0 a=- B=111 c=1 p=2 dj=-2 dt=1 J0=8 t0=4
+25038 r=- A=0 a=- B=11 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+25785 r=- A=0 a=- B=11 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+25791 r=- A=0 a=- B=11 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+25797 r=- A=0 a=- B=11 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+25803 r=- A=0 a=- B=11 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+25809 r=- A=0 a=- B=11 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+25902 r=- A=0 a=- B=11 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+27054 r=- A=0 a=1 B=10 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+28350 r=- A=0 a=- B=111111 c=1111 p=3 dj=-3 dt=1 J0=8 t0=2
+28713 r=1 A=0 a=- B=10111011 c=1011 p=4 dj=-4 dt=1 J0=8 t0=1
+28922 r=1 A=0 a=1 B=10 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+28923 r=1 A=0 a=1 B=1110 c=111 p=2 dj=-2 dt=1 J0=8 t0=4
+28928 r=1 A=0 a=1 B=10 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+28929 r=1 A=0 a=- B=111111 c=1111 p=3 dj=-3 dt=1 J0=8 t0=2
+28940 r=- A=0 a=1 B=10 c=1 p=2 dj=-2 dt=2 J0=8 t0=4
+28941 r=- A=0 a=- B=111 c=1 p=2 dj=-2 dt=1 J0=8 t0=4
+33672 r=0 A=011 a=0 B=10010110 c=1001011 p=3 dj=3 dt=-1 J0=2 t0=3
+38985 r=- A=1 a=- B=010101 c=0101 p=3 dj=-3 dt=1 J0=8 t0=2
+39417 r=- A=1 a=- B=010101 c=0101 p=3 dj=-3 dt=1 J0=8 t0=2
+39633 r=- A=1 a=- B=010101 c=0101 p=3 dj=-3 dt=1 J0=8 t0=2
+40338 r=- A=0 a=10 B=1 c=01 p=1 dj=-1 dt=2 J0=8 t0=4
+40554 r=- A=0 a=10 B=1 c=01 p=1 dj=-1 dt=2 J0=8 t0=4
+40590 r=- A=0 a=- B=11 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+41238 r=- A=11 a=- B=011011011 c=011 p=12 dj=6 dt=-1 J0=8 t0=9
+41337 r=- A=0 a=- B=11 c=1 p=1 dj=-1 dt=1 J0=8 t0=4
+42600 r=- A=1 a=- B=010101 c=0101 p=3 dj=-3 dt=1 J0=8 t0=2

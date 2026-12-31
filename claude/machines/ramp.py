@@ -1,17 +1,19 @@
 """ramp.py - climbing certificates for three-state scanning machines.
 
-A certificate is (r, g, a, v, c, p, mu, m, J0, t0), words written low wire first, with
-    F^p( r g^j a v^t c ) = r g^(j-mu) a v^(t+m) c      for all j >= J0, t >= t0,
-and m|v| > mu|g|.  Starting from j = J0 + mu*N the width rises by (m|v| - mu|g|) * N.
+A certificate is (r, A, a, B, c, p, dj, dt, J0, t0), words written low wire first, with
+    F^p( r A^j a B^t c ) = r A^(j+dj) a B^(t+dt) c      for all j >= J0, t >= t0,
+where one of dj, dt is negative (that block is used up) and dj|A| + dt|B| > 0 (the width gain of
+one round).  Starting with N rounds' worth of the block that is used up, the width rises by
+N * (dj|A| + dt|B|), which is proportional to the starting width.
 
-Usage: python3 ramp.py CODE ...            search for a certificate
+Usage: python3 ramp.py CODE ...            search for a certificate from simple seeds
        python3 ramp.py --check FILE        recheck a list of certificates (ramp_certificates.txt)
 
 Proof of the identity from finitely many checks.  Stack p copies of the scan.  (1) The stack
-state after r g^(J0-mu)... is checked to repeat after one more g, and after a v^t0 to repeat after
-one more v; so for j >= J0, t >= t0 the image has the form X u^(j-J0) Y w^(t-t0) Z with fixed words
-and |u| = |g|, |w| = |v|.  (2) The identity is checked at the four corners (J0 or J0+1, t0 or t0+1).
-If P u^k S = P' g^k S' for k = 0, 1 with |u| = |g| then it holds for every k, which gives all j at
+state after r A^J0 is checked to repeat after one more A, and after a B^t0 to repeat after one
+more B; so for j >= J0, t >= t0 the image has the form X u^(j-J0) Y w^(t-t0) Z with fixed words
+and |u| = |A|, |w| = |B|.  (2) The identity is checked at the four corners (J0 or J0+1, t0 or t0+1).
+If P u^k S = P' A^k S' for k = 0, 1 with |u| = |A| then it holds for every k, which gives all j at
 t0 and t0+1, and then all t at each j.
 """
 import sys
@@ -51,8 +53,9 @@ def stack_state(T, p, w):
     return tuple(st), tuple(started)
 
 def check(T, cert):
-    r, g, a, v, c, p, mu, m, J0, t0 = cert
-    if not (m*len(v) > mu*len(g)) or c[-1] != 1 or J0 < mu: return False
+    r, g, a, v, c, p, dj, dt, J0, t0 = cert
+    gain = dj*len(g) + dt*len(v)
+    if gain <= 0 or not (dj < 0 or dt < 0) or c[-1] != 1 or J0+dj < 0 or t0+dt < 0: return False
     # (1) loops of the stack state; all p scans must have started
     s1 = stack_state(T, p, r + g*J0); s2 = stack_state(T, p, r + g*(J0+1))
     if s1 != s2 or not all(s1[1]): return False
@@ -62,7 +65,7 @@ def check(T, cert):
     # (2) four corners
     for j in (J0, J0+1):
         for t in (t0, t0+1):
-            if power(T, val(r + g*j + a + v*t + c), p) != val(r + g*(j-mu) + a + v*(t+m) + c): return False
+            if power(T, val(r + g*j + a + v*t + c), p) != val(r + g*(j+dj) + a + v*(t+dt) + c): return False
     return True
 
 def factor(w, maxpre=6, maxper=4):
@@ -108,31 +111,37 @@ def find(T, n=48, ticks=(14, 15, 16, 17, 18, 19)):
                                 if not (p < m*len(v) <= 2*p): continue
                                 if j-1-mu < 2: continue
                                 for J0, t0 in ((min(j-2, 8), max(0,min(t-2, 4))), (min(j-2,12), max(0,min(t-2,6)))):
-                                    cert = (r, g, a, v, c, p, mu, m, J0, t0)
+                                    cert = (r, g, a, v, c, p, -mu, m, J0, t0)
                                     if J0 >= mu and check(T, cert): return cert
     return None
 
 def show(cert):
-    r, g, a, v, c, p, mu, m, J0, t0 = cert
+    r, g, a, v, c, p, dj, dt, J0, t0 = cert
     s = lambda w: ''.join(map(str, w)) or '-'
-    return f"r={s(r)} g={s(g)} a={s(a)} v={s(v)} c={s(c)} p={p} mu={mu} m={m} J0={J0} t0={t0} gain={m*len(v)-mu*len(g)} per {mu*len(g)} filler wires"
+    used = -dj*len(g) if dj < 0 else -dt*len(v)
+    return f"r={s(r)} A={s(g)} a={s(a)} B={s(v)} c={s(c)} p={p} dj={dj} dt={dt} J0={J0} t0={t0} gain={dj*len(g)+dt*len(v)} per {used} wires used"
+
+def parse(line):
+    d = dict(kv.split('=') for kv in line.split()[1:11])
+    w = lambda s: [] if s == '-' else bits(s)
+    return int(line.split()[0]), (w(d['r']), w(d['A']), w(d['a']), w(d['B']), w(d['c'])) + tuple(int(d[k]) for k in ('p', 'dj', 'dt', 'J0', 't0'))
 
 def recheck(path):
-    """Check each listed certificate, then confirm the identity on a 10 by 6 grid and the climb over 25 rounds."""
+    """Check each listed certificate, then confirm the identity on a grid and the climb over 25 rounds."""
     done = 0
     for line in open(path):
-        code = int(line.split()[0])
-        d = dict(kv.split('=') for kv in line.split()[1:11])
-        w = lambda s: [] if s == '-' else bits(s)
-        cert = (w(d['r']), w(d['g']), w(d['a']), w(d['v']), w(d['c'])) + tuple(int(d[k]) for k in ('p', 'mu', 'm', 'J0', 't0'))
-        r, g, a, v, c, p, mu, m, J0, t0 = cert
+        code, cert = parse(line)
+        r, g, a, v, c, p, dj, dt, J0, t0 = cert
         T = dec(code)
         assert roles(T) is not None and check(T, cert), code
-        for j in range(J0, J0+10):
-            for t in range(t0, t0+6):
-                assert power(T, val(r+g*j+a+v*t+c), p) == val(r+g*(j-mu)+a+v*(t+m)+c), (code, j, t)
-        N = 25; x = val(r+g*(J0+mu*N)+a+v*t0+c)
-        assert power(T, x, p*N).bit_length() - x.bit_length() == (m*len(v)-mu*len(g))*N, code
+        for j in range(J0, J0+8):
+            for t in range(t0, t0+8):
+                assert power(T, val(r+g*j+a+v*t+c), p) == val(r+g*(j+dj)+a+v*(t+dt)+c), (code, j, t)
+        N = 25
+        j, t = (J0 - dj*N, t0) if dj < 0 else (J0, t0 - dt*N)
+        if dj < 0 and dt < 0: j, t = J0 - dj*N, t0 - dt*N
+        x = val(r+g*j+a+v*t+c)
+        assert power(T, x, p*N).bit_length() - x.bit_length() == (dj*len(g)+dt*len(v))*N, code
         done += 1
     print(done, "certificates verified")
 
