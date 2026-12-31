@@ -1,0 +1,17 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.20     Which blocks and counters can the lab recover?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. The saved report summarizes the public checks. Use the controls to compute your own examples for machine 40338.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D220Search.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D220Search`D220SearchView","[","]"}]],"Input"],
+ Cell["Does insertion commute with a tick?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Blocks, use y = 16 and the low pair 01. They form x = 4y + 1 = 65. Follow the arrows from 65 to the common value. Switch between V and W. The second map changes the low pair as well as inserting the block.", "Text"],
+ Cell["What does the lab find to count?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Counters, select x. Read from the low end of the upper word. Starting in state 1, each of the first four zeros costs one. Compare F(x), V(x) and W(x), then select 908 to see how the terminal charge changes the score. Choose Empty to see what happens when there are no upper bits.", "Text"],
+ Cell["How easy is it to break a rule?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Try a rule, choose 905 and change the last bit. Inspect the first failure. Change the other terminal bit as well to obtain 908. The small test can expose a failure. Only the saved Lean checks establish the local claims for every input in the two phases.", "Text"],
+ Cell["Why does a finite check apply to arbitrarily long words?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Tail checks, choose a row. The scanner reads a bit and emits a bit. Each counter charges for its own bit. Select the other input bit to see the second possible step. Both lead to a row that satisfies the same inequality.", "Text"],
+ Cell["The lab receives the forms of the searches and finds parameters for known results. The local laws alone leave the global repetition question open within this experiment. This notebook runs offline and never launches a solver.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.20   •   Blocks and counters",WindowSize -> {1020,980},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]

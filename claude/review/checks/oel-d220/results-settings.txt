@@ -1,0 +1,13 @@
+40338 {(2, 3): (2, 2), (3, 3): (10, 0)} 0.03s all nine
+13814 nothing at any setting 0.01s all nine
+14247 nothing at any setting 0.01s all nine
+315 nothing at any setting 0.01s all nine
+1494 nothing at any setting 0.01s all nine
+14031 nothing at any setting 0.01s all nine
+18015 nothing at any setting 0.02s all nine
+1611 nothing at any setting 0.01s all nine
+11286 nothing at any setting 0.01s all nine
+20358 nothing at any setting 0.01s all nine
+23643 nothing at any setting 0.01s all nine
+28707 nothing at any setting 0.02s all nine
+28724 nothing at any setting 0.02s all nine

@@ -31,7 +31,13 @@ private theorem packed (p : Pair) :
   · change ((1+4*u)%4 = 1 ∨ (1+4*u)%4 = 2) ∧ (1+4*u)%2 = 1 ∧ (1+4*u)/4 = u
     omega
 
-private theorem event_packed (p : Pair) (h : Event p) : u_event (pack p) := by
+/-- The old formulas and the new searched maps need agree only on their domain. -/
+def BlocksAgree : Prop :=
+  ∀ x, u_good x →
+    u_V x = 8*x+5*(x%4)-4 ∧ u_W x = 8*x+7-x%4
+
+private theorem event_packed (blocks : BlocksAgree) (p : Pair) (h : Event p) :
+    u_event (pack p) := by
   rcases h with small|block
   · left
     have := (packed p).2.2
@@ -39,6 +45,7 @@ private theorem event_packed (p : Pair) (h : Event p) : u_event (pack p) := by
     omega
   · obtain ⟨a,r,rfl⟩ := (extension_iff p).mp block
     refine Or.inr ⟨pack r,(packed r).1,?_⟩
+    rw [(blocks _ (packed r).1).1, (blocks _ (packed r).1).2]
     obtain ⟨i,u⟩ := r
     cases a
     · left
@@ -102,14 +109,14 @@ private theorem height_packed (p : Pair) : u_H (pack p) = height p := by
   exact height_at p.1 p.2 (height p) (height_spec p)
 
 /-- The exact remaining premises follow from the public library. -/
-theorem correspondence : Proposal.pending := by
+theorem correspondence_of_blocks (blocks : BlocksAgree) : Proposal.pending := by
   constructor
   · intro x hx
     obtain ⟨p,rfl⟩ := unpack hx
     obtain ⟨t,_,hit,_⟩ := first_event p
     refine ⟨t,?_⟩
     rw [D216.code, run_pack]
-    exact event_packed _ hit
+    exact event_packed blocks _ hit
   · intro x hx
     obtain ⟨p,rfl⟩ := unpack hx
     obtain ⟨m,bound⟩ := height_bounded p
@@ -118,5 +125,5 @@ theorem correspondence : Proposal.pending := by
     rw [D216.code, run_pack, height_packed]
     exact bound t
 
-/-- External composition only. The offline worker still records a conditional proof. -/
-theorem completed40338 : D216.Target := Proposal.accepted correspondence
+theorem complete_of_blocks (blocks : BlocksAgree) : D216.Target :=
+  Proposal.accepted (correspondence_of_blocks blocks)

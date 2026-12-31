@@ -127,7 +127,11 @@ def prepare(task, evidence, plan, compile_module, replay, *, credit):
         d214apply._audit(compile_module, "D216Task", ["D216.rows", "D216.valid"])
     if evidence is not None:
         try:
-            _local_facts(task, plan["kind"], evidence, compile_module, replay)
+            if plan["kind"] in ("block", "counter"):
+                from . import d220lean
+                d220lean.compile_support(task, plan, evidence, compile_module, replay, fold_ready=credit)
+            else:
+                _local_facts(task, plan["kind"], evidence, compile_module, replay)
         except ValueError as exc:
             raise RuntimeError("solver premise failed independent replay") from exc
 

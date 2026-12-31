@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**[D2.20 · Search for commuting blocks and digit counters](milestones/D220-search.md) · [Open the Wolfram notebook](wolfram/D220Search.nb).** On 40338, OEL recovered the two maps and the defect counter from six scanner rows using supplied search families. Lean verified the laws for all inputs ending in 01 or 10. Try the two routes from 65, edit a counter, and explore the six states that certify the tail inequality. The supplied proof still needs two external results.
+
 **[D2.19 · What breaks when a lemma disappears?](milestones/D219-obligations.md) · [Open the Wolfram notebook](wolfram/D219Obligations.nb).** Try deleting the idle lemma on 315. Then compare two versions of 40338. Both fail every single deletion, yet one assumes enough to bypass the central argument. In **Obligations**, follow two proofs on 7998 that close an initially conditional result.
 
 **[D2.18 · Which ideas did a proof use?](milestones/D218-credit.md) · [Open the Wolfram notebook](wolfram/D218Credit.nb).** The new language can define measurements by folding over bits. In **Blocks** try V and W on 65 to see how two nested inductions work on 40338. Lean checks the hand translation conditional on two claims. A separate replay supplies both from the existing library. In **Results**, see why the solver alone suffices on 315 and how the audit spots a lemma the proof never uses.
