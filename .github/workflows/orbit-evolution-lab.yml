@@ -65,6 +65,9 @@ jobs:
         run: |
           python3 -B -S d2.py credit --check examples/d2/d218.json
           python3 -B -S -m oel.d218replay
+      - name: Recheck D2.19 deletions, obligations and the separate width control
+        working-directory: orbit-evolution-lab
+        run: python3 -B -S d2.py obligations --check examples/d2/d219.json
 
   scanner-315:
     runs-on: ubuntu-24.04

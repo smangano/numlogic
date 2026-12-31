@@ -2,6 +2,7 @@
 
 import re
 from hashlib import sha256
+from subprocess import TimeoutExpired
 
 from . import d214apply, d216gate, d216lean, d27lean, weighted_kernel
 
@@ -29,23 +30,29 @@ def render(trace, *, supported=False, credit=False):
     source = ["import D217Facts" if supported else "import D216Task"]
     if credit:
         source.append("import D218Fold")
-    source += ["", "namespace Proposal"]
+    return _module(trace, source, "Proposal")
+
+
+def _module(trace, imports, namespace):
+    source = [*imports, "", "namespace " + namespace]
     mapping = {}
     for decl in trace:
         source += ["", decl["statement"], *decl["lines"]]
         for i in range(len(decl["lines"]) + 1):
             mapping[len(source) - len(decl["lines"]) + i] = (decl["name"], i)
-    return "\n".join([*source, "", "end Proposal", ""]), mapping
+    return "\n".join([*source, "", "end " + namespace, ""]), mapping
 
 
-def _diagnose(exc, mapping):
+def _diagnose(exc, mapping, module="D217Proof"):
     # Do not mistake a missing tool, import failure or broken replay for a
     # refuted submission. Accept diagnostics only from generated declarations.
-    error = re.search(r"D217Proof\.lean:(\d+):\d+: error: (.*)", str(exc), re.S)
+    if isinstance(exc.__cause__, TimeoutExpired):
+        raise d216gate.ResourceLimit("Lean compilation timed out") from exc
+    error = re.search(re.escape(module) + r"\.lean:(\d+):\d+: error: (.*)", str(exc), re.S)
     if not error or int(error[1]) not in mapping:
         raise exc
     name, line = mapping[int(error[1])]
-    message = error[2].split("D217Proof.lean:", 1)[0].strip()
+    message = error[2].split(module + ".lean:", 1)[0].strip()
     where = f"{name}, " + (f"proof line {line}" if line else "declaration")
     if any(s in message for s in ("maximum number of heartbeats", "deterministic timeout",
                                   "deep recursion detected", "maximum recursion depth",
@@ -101,47 +108,60 @@ def _local_facts(task, kind, evidence, compile_module, replay):
     d214apply._audit(compile_module, "D217Facts", ["checked", "D217.dropCost", "D217.fitsCost"])
 
 
+def prepare(task, evidence, plan, compile_module, replay, *, credit):
+    """Compile fixed imports once. Each proof gets a distinct module."""
+    scanner = task["goal"] != "clock"
+    challenge = target(task)
+    modules = []
+    if credit:
+        compile_module("D218Fold", (d216lean._LEAN / "D218Fold.lean").read_bytes())
+        modules.append("D218Fold")
+    if scanner:
+        compile_module("SmallMachineSlow", d216lean._slow())
+        compile_module("SmallMachineBound", weighted_kernel._core("SmallMachineBound"))
+        compile_module("D216Bank", (d216lean._LEAN / "D216Bank.lean").read_bytes())
+        modules += ["SmallMachineSlow", "SmallMachineBound", "D216Bank"]
+    compile_module("D216Task", challenge.encode())
+    replay([*modules, "D216Task"])
+    if scanner:
+        d214apply._audit(compile_module, "D216Task", ["D216.rows", "D216.valid"])
+    if evidence is not None:
+        try:
+            _local_facts(task, plan["kind"], evidence, compile_module, replay)
+        except ValueError as exc:
+            raise RuntimeError("solver premise failed independent replay") from exc
+
+
+def replay_program(trace, compile_module, replay, *, supported, conditional, credit,
+                   module="D217Proof", checked="D217Checked"):
+    """Only a trace freshly compiled by the host may enter this function."""
+    source, mapping = render(trace, supported=supported, credit=credit)
+    try:
+        compile_module(module, source.encode())
+    except RuntimeError as exc:
+        _diagnose(exc, mapping, module)
+    premise = "Proposal.pending → " if conditional else ""
+    check = f"theorem D217.checked : {premise}D216.Target := Proposal.accepted"
+    compile_module(checked, f"import {module}\n{check}\n".encode())
+    replay([module, checked])
+    names = ["Proposal.u_" + d["name"] for d in trace[:-1] if d["kind"] != "premise"]
+    if premise:
+        names.append("Proposal.pending")
+    d214apply._audit(compile_module, checked,
+                     [*names, "Proposal.accepted", "D217.checked"])
+
+
 def verify(task, proposal, evidence=None, *, credit=False):
     """Recompile the packet here. No caller-supplied trace or text is trusted."""
     from . import d217lang
-    challenge = target(task)
     scanner = task["goal"] != "clock"
     trace = d217lang.compile_proof(proposal, scanner=scanner, credit=credit)
     if (evidence is not None) != ("using" in proposal):
         raise RuntimeError("missing or unexpected evidence")
-    source, mapping = render(trace, supported=evidence is not None, credit=credit)
     with weighted_kernel._workspace() as (_, compile_module, replay):
-        modules = []
-        if credit:
-            compile_module("D218Fold", (d216lean._LEAN / "D218Fold.lean").read_bytes())
-            modules.append("D218Fold")
-        if scanner:
-            compile_module("SmallMachineSlow", d216lean._slow())
-            compile_module("SmallMachineBound", weighted_kernel._core("SmallMachineBound"))
-            compile_module("D216Bank", (d216lean._LEAN / "D216Bank.lean").read_bytes())
-            modules += ["SmallMachineSlow", "SmallMachineBound", "D216Bank"]
-        compile_module("D216Task", challenge.encode())
-        replay([*modules, "D216Task"])
-        if scanner:
-            d214apply._audit(compile_module, "D216Task", ["D216.rows", "D216.valid"])
-        if evidence is not None:
-            try:
-                _local_facts(task, proposal["using"]["kind"], evidence, compile_module, replay)
-            except ValueError as exc:
-                raise RuntimeError("solver premise failed independent replay") from exc
-        try:
-            compile_module("D217Proof", source.encode())
-        except RuntimeError as exc:
-            _diagnose(exc, mapping)
-        premise = "Proposal.pending → " if "assuming" in proposal else ""
-        check = f"theorem D217.checked : {premise}D216.Target := Proposal.accepted"
-        compile_module("D217Checked", f"import D217Proof\n{check}\n".encode())
-        replay(["D217Proof", "D217Checked"])
-        names = ["Proposal.u_" + d["name"] for d in trace[:-1] if d["kind"] != "premise"]
-        if premise:
-            names.append("Proposal.pending")
-        d214apply._audit(compile_module, "D217Checked",
-                         [*names, "Proposal.accepted", "D217.checked"])
+        prepare(task, evidence, proposal.get("using"), compile_module, replay, credit=credit)
+        replay_program(trace, compile_module, replay, supported=evidence is not None,
+                       conditional="assuming" in proposal, credit=credit)
         if credit:
             from . import d218audit
             return d218audit.audit(compile_module, trace)

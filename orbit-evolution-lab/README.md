@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**[D2.19 · What breaks when a lemma disappears?](milestones/D219-obligations.md) · [Open the Wolfram notebook](wolfram/D219Obligations.nb).** Try deleting the idle lemma on 315. Then compare two versions of 40338. Both fail every single deletion, yet one assumes enough to bypass the central argument. In **Obligations**, follow two proofs on 7998 that close an initially conditional result.
+
 **[D2.18 · Which ideas did a proof use?](milestones/D218-credit.md) · [Open the Wolfram notebook](wolfram/D218Credit.nb).** The new language can define measurements by folding over bits. In **Blocks** try V and W on 65 to see how two nested inductions work on 40338. Lean checks the hand translation conditional on two claims. A separate replay supplies both from the existing library. In **Results**, see why the solver alone suffices on 315 and how the audit spots a lemma the proof never uses.
 
 **[D2.17 · Supplying the missing lemmas](milestones/D217-proofs.md) · [Open the Wolfram notebook](wolfram/D217Proofs.nb).** A submission can define a measurement, state and prove lemmas, and use a solver for part of an argument. In **Bridge**, start at 4 on 315. The prices go 4, 6, 4, 6. The larger of each adjacent pair stays at 6. The same induction lemma bounds this new measurement and the simpler price on halving. We wrote the example proofs. OEL checked them without a model or reserve data.

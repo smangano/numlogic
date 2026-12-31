@@ -1,0 +1,103 @@
+{
+  "assuming": "allN(lambda y: size(tick(code,y))<=size(y)) & allN(lambda y: allN(lambda z: implies(size(z)<=size(y),z<=y)))",
+  "defs": [
+    {
+      "name": "size",
+      "params": [
+        [
+          "x",
+          "Nat"
+        ]
+      ],
+      "type": "Nat",
+      "value": "2*x+1"
+    }
+  ],
+  "kind": "proof",
+  "lemmas": [
+    {
+      "name": "cap",
+      "params": [
+        [
+          "f",
+          "fn(Nat,Nat)"
+        ],
+        [
+          "h",
+          "allN(lambda j: f(j+1)<=f(j))"
+        ]
+      ],
+      "proof": [
+        [
+          "intro",
+          "t"
+        ],
+        [
+          "induct",
+          "t",
+          "k",
+          "ih",
+          [
+            [
+              "exact",
+              "Nat.le_refl(f(0))"
+            ]
+          ],
+          [
+            [
+              "exact",
+              "Nat.le_trans(h(k),ih)"
+            ]
+          ]
+        ]
+      ],
+      "type": "allN(lambda t: f(t)<=f(0))"
+    }
+  ],
+  "proof": [
+    [
+      "intro",
+      "both"
+    ],
+    [
+      "obtain",
+      [
+        "step",
+        "order"
+      ],
+      "both"
+    ],
+    [
+      "constructor"
+    ],
+    [
+      "exact",
+      "valid"
+    ],
+    [
+      "intro",
+      "x"
+    ],
+    [
+      "apply",
+      "repeat_of_bounded"
+    ],
+    [
+      "apply",
+      "Exists.intro(x)"
+    ],
+    [
+      "intro",
+      "i"
+    ],
+    [
+      "have",
+      "top",
+      "cap(funN(lambda j: size(run(code,x,j))),funN(lambda j: step(run(code,x,j))),i)"
+    ],
+    [
+      "exact",
+      "order(x,run(code,x,i),top)"
+    ]
+  ]
+}

@@ -247,15 +247,7 @@ class _Compiler:
                                uses=sorted(self.uses)))
 
 
-def compile_proof(proposal, *, scanner, credit=False):
-    """Return the rendered declarations and syntactic references in order."""
-    required = {"kind", "defs", "lemmas", "proof"}
-    optional = {"using", "assuming"} if credit else {"using"}
-    if (type(proposal) is not dict or not required <= set(proposal) <= required | optional
-            or proposal["kind"] != "proof"):
-        raise ValueError("proof requires definitions, lemmas and a final proof")
-    if len(d216._encode(proposal)) > 65536:
-        raise ValueError("proof exceeds 64 KiB")
+def _environment(proposal, scanner, credit):
     comp = _Compiler(scanner)
     if credit:
         comp.env.update(FOLDS)
@@ -271,6 +263,21 @@ def compile_proof(proposal, *, scanner, credit=False):
             comp.env.update(locked="D217.locked")
         else:
             comp.env.update(cost="D217.cost", dropCost="D217.dropCost", fitsCost="D217.fitsCost")
+    return comp
+
+
+def compile_proof(proposal, *, scanner, credit=False, inherited=()):
+    """Return the rendered declarations and syntactic references in order."""
+    required = {"kind", "defs", "lemmas", "proof"}
+    optional = {"using", "assuming"} if credit else {"using"}
+    if (type(proposal) is not dict or not required <= set(proposal) <= required | optional
+            or proposal["kind"] != "proof"):
+        raise ValueError("proof requires definitions, lemmas and a final proof")
+    if len(d216._encode(proposal)) > 65536:
+        raise ValueError("proof exceeds 64 KiB")
+    comp = _environment(proposal, scanner, credit)
+    for name in inherited:
+        comp.env[name] = "Proposal." + _name(name, comp.env)
     for key, kind in (("defs", "def"), ("lemmas", "lemma")):
         if type(proposal[key]) is not list or (not credit and len(proposal[key]) > 24):
             raise ValueError("expected a declaration list" if credit else "expected at most 24 declarations per group")
