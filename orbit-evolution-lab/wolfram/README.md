@@ -4,6 +4,16 @@
 
 ## Available now
 
+Open [D220Search.nb](D220Search.nb) and choose **Evaluation → Evaluate Notebook**. Explore how two searches recover known local laws for machine 40338 from the six scanner rows. The lab receives the forms of the searches. It has to find the bit maps and the counter rules.
+
+1. In **Results**, compare **block** with **no-block** and **counter** with **no-counter**. The search finds nine maps for 25902 but no matching counter under the current conditions. Select **proof** to see the inductions in the supplied argument and the two claims it still assumes.
+2. In **Blocks**, use the upper word $y=16$ and the low pair 01. They give $x=65$. Inserting V gives 521, then one tick gives 1302. The other route ticks first, giving 162, then inserts V and also reaches 1302. Switch to W to see the low pair change.
+3. In **Counters**, select the row for $x$. Rule 905 assigns scores 4, 2, 5 and 4 to $x$, $F(x)$, $V(x)$ and $W(x)$ respectively. Rule 908 adds one to each score at the end. Choose **Empty** to see how the terminal charge works when no upper digits remain.
+4. In **Try a rule**, select **905** and toggle the rightmost bit. Rule 906 already fails at $x=1$. Toggle the other end charge to get 908. The notebook checks only the 32 inputs below 64 ending in 01 or 10. A failing input rules out that assignment. Passing the sample leaves the general claim open.
+5. In **Tail checks**, select a row and change the input bit. Follow the link to the next row and inspect the inequality for the two charges and credits. The six rows in the [public report](../examples/d2/d220.json) describe how the [Lean proof](../lean/D220Counter.lean) handles tails of every length.
+
+Keep [D220Search.wl](D220Search.wl), D28Clocks.wl and D24Evolution.wl beside the notebook. Run `WolframKernel -noinit -noprompt -script D220SearchTest.wls` here to check the notebook inputs, navigation, arithmetic and credit transitions. From the lab directory run `python3 -B -S d2.py search --check examples/d2/d220.json` for the separate full replay. The viewer runs offline and never invokes Lean or a solver.
+
 Open [D219Obligations.nb](D219Obligations.nb) and choose **Evaluation → Evaluate Notebook**. The viewer uses the [public report](../examples/d2/d219.json) to show what survives a deletion and what a conditional argument still owes.
 
 1. In **Results** select **Remove discovery**. The 315 proof mentions this lemma and the arithmetic tactic misses it. Read **Mentions** to locate the unused line. The argument still checks when the lab deletes the lemma and that line. Each deletion starts afresh. A failed deletion leaves open other ways to prove the same result.

@@ -29,7 +29,7 @@ permissions:
 jobs:
   proof-ingredients:
     runs-on: ubuntu-24.04
-    # The 154 D2.19 deletions run after the D2.13–18 replays.
+    # D2.19 and D2.20 run the single-lemma deletions after the earlier controls.
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -69,6 +69,11 @@ jobs:
       - name: Recheck D2.19 deletions, obligations and the separate width control
         working-directory: orbit-evolution-lab
         run: python3 -B -S d2.py obligations --check examples/d2/d219.json
+      - name: Rebuild D2.20 block and counter plans and separately check the two remaining premises
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py search --check examples/d2/d220.json
+          python3 -B -S -m oel.d218replay --searched
 
   scanner-315:
     runs-on: ubuntu-24.04

@@ -255,9 +255,12 @@ def _environment(proposal, scanner, credit):
         if not scanner:
             raise ValueError("a clock cannot request scanner evidence")
         plan = proposal["using"]
-        if type(plan) is not dict or plan.get("kind") not in ("sketch", "lock", "window"):
-            raise ValueError("proof support requires a sketch, window or lock plan")
-        if plan["kind"] == "window":
+        if type(plan) is not dict or plan.get("kind") not in ("sketch", "lock", "window", "block", "counter"):
+            raise ValueError("proof support requires a sketch, window, lock, block or counter plan")
+        if plan["kind"] in ("block", "counter"):
+            from . import d220lean
+            comp.env.update({n: "D220." + n for n in d220lean.names(plan["kind"])})
+        elif plan["kind"] == "window":
             comp.env.update(windowBound="D217.windowBound")
         elif plan["kind"] == "lock":
             comp.env.update(locked="D217.locked")

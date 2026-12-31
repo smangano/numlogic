@@ -1,0 +1,5137 @@
+{
+  "cases": [
+    {
+      "id": "block",
+      "label": "40338 \u00b7 Commuting insertion",
+      "proposal": {
+        "kind": "block",
+        "limit": 3,
+        "pick": 0,
+        "width": 2
+      },
+      "result": {
+        "args": {
+          "blocks": [
+            {
+              "length": 3,
+              "map": [
+                [
+                  1,
+                  9
+                ],
+                [
+                  2,
+                  22
+                ]
+              ]
+            }
+          ],
+          "width": 2
+        },
+        "coverage": false,
+        "obligations": [],
+        "proposal_sha256": "94d0c4cac331c197f24fac674fee297ed2be87a7d9b105ebc1f3c67b0651370a",
+        "reason": "Lean verified local laws. This plan does not prove repetition.",
+        "status": "partial",
+        "target_sha256": "a62173497705e70d28697cf0b4b6b38f1323241c4a678d82fe9515d896a19e2d",
+        "trace": [
+          {
+            "blocks": [
+              {
+                "length": 3,
+                "map": [
+                  [
+                    1,
+                    9
+                  ],
+                  [
+                    2,
+                    22
+                  ]
+                ]
+              },
+              {
+                "length": 3,
+                "map": [
+                  [
+                    1,
+                    14
+                  ],
+                  [
+                    2,
+                    21
+                  ]
+                ]
+              }
+            ],
+            "fits": 2,
+            "limit": 3,
+            "roots": 224,
+            "tested": 0,
+            "width": 2
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "counter",
+      "label": "40338 \u00b7 Charging and neutral blocks",
+      "proposal": {
+        "kind": "counter",
+        "limit": 3,
+        "pick": 0,
+        "width": 2
+      },
+      "result": {
+        "args": {
+          "blocks": [
+            {
+              "length": 3,
+              "map": [
+                [
+                  1,
+                  9
+                ],
+                [
+                  2,
+                  22
+                ]
+              ]
+            },
+            {
+              "length": 3,
+              "map": [
+                [
+                  1,
+                  14
+                ],
+                [
+                  2,
+                  21
+                ]
+              ]
+            }
+          ],
+          "counter": {
+            "credits": [
+              [
+                0,
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                1,
+                1,
+                0
+              ]
+            ],
+            "index": 905,
+            "pay": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "step": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "stop": [
+              0,
+              0
+            ]
+          },
+          "width": 2
+        },
+        "coverage": false,
+        "obligations": [],
+        "proposal_sha256": "0f11db0e602a0a556f7c43576387fc5a2556ce3e259bf532a88c5713b6c87713",
+        "reason": "Lean verified local laws. This plan does not prove repetition.",
+        "status": "partial",
+        "target_sha256": "a62173497705e70d28697cf0b4b6b38f1323241c4a678d82fe9515d896a19e2d",
+        "trace": [
+          {
+            "blocks": [
+              {
+                "length": 3,
+                "map": [
+                  [
+                    1,
+                    9
+                  ],
+                  [
+                    2,
+                    22
+                  ]
+                ]
+              },
+              {
+                "length": 3,
+                "map": [
+                  [
+                    1,
+                    14
+                  ],
+                  [
+                    2,
+                    21
+                  ]
+                ]
+              }
+            ],
+            "fits": 2,
+            "limit": 3,
+            "roots": 224,
+            "tested": 1024,
+            "width": 2
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "offset",
+      "label": "40338 \u00b7 A different terminal charge",
+      "proposal": {
+        "kind": "counter",
+        "limit": 3,
+        "pick": 1,
+        "width": 2
+      },
+      "result": {
+        "args": {
+          "blocks": [
+            {
+              "length": 3,
+              "map": [
+                [
+                  1,
+                  9
+                ],
+                [
+                  2,
+                  22
+                ]
+              ]
+            },
+            {
+              "length": 3,
+              "map": [
+                [
+                  1,
+                  14
+                ],
+                [
+                  2,
+                  21
+                ]
+              ]
+            }
+          ],
+          "counter": {
+            "credits": [
+              [
+                0,
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                1,
+                1,
+                0
+              ]
+            ],
+            "index": 908,
+            "pay": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "step": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "stop": [
+              1,
+              1
+            ]
+          },
+          "width": 2
+        },
+        "coverage": false,
+        "obligations": [],
+        "proposal_sha256": "3927c263e3c315029b2d0f64da39a82912c39a03a65845ecdd31ed5e1bb8d1d8",
+        "reason": "Lean verified local laws. This plan does not prove repetition.",
+        "status": "partial",
+        "target_sha256": "a62173497705e70d28697cf0b4b6b38f1323241c4a678d82fe9515d896a19e2d",
+        "trace": [
+          {
+            "blocks": [
+              {
+                "length": 3,
+                "map": [
+                  [
+                    1,
+                    9
+                  ],
+                  [
+                    2,
+                    22
+                  ]
+                ]
+              },
+              {
+                "length": 3,
+                "map": [
+                  [
+                    1,
+                    14
+                  ],
+                  [
+                    2,
+                    21
+                  ]
+                ]
+              }
+            ],
+            "fits": 2,
+            "limit": 3,
+            "roots": 224,
+            "tested": 1024,
+            "width": 2
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "proof",
+      "label": "40338 \u00b7 Use the local laws",
+      "proposal": {
+        "assuming": "wait & boundH",
+        "defs": [
+          {
+            "name": "C",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "type": "Nat",
+            "value": "scan(code,0,x)"
+          },
+          {
+            "name": "A",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "type": "Nat",
+            "value": "scan(code,1,x)"
+          },
+          {
+            "name": "B",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "type": "Nat",
+            "value": "scan(code,2,x)"
+          },
+          {
+            "name": "F",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "type": "Nat",
+            "value": "tick(code,x)"
+          },
+          {
+            "name": "good",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "type": "Prop",
+            "value": "(x%4==1)|(x%4==2)"
+          },
+          {
+            "name": "entered",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "type": "Prop",
+            "value": "someN(lambda n: (run(code,x,n)==0)|good(run(code,x,n)))"
+          },
+          {
+            "name": "zStep",
+            "params": [
+              [
+                "b",
+                "Nat"
+              ],
+              [
+                "a",
+                "Nat"
+              ]
+            ],
+            "type": "Nat",
+            "value": "1+(1-b)*a"
+          },
+          {
+            "name": "zCount",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "type": "Nat",
+            "value": "fold(zStep,0,x)"
+          },
+          {
+            "name": "D",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "type": "Nat",
+            "value": "countBits(x)"
+          },
+          {
+            "name": "heightInit",
+            "params": [
+              [
+                "k",
+                "Nat"
+              ]
+            ],
+            "type": "Nat",
+            "value": "1-k"
+          },
+          {
+            "name": "heightRead",
+            "params": [
+              [
+                "b",
+                "Nat"
+              ],
+              [
+                "tail",
+                "fn(Nat,Nat)"
+              ],
+              [
+                "k",
+                "Nat"
+              ]
+            ],
+            "type": "Nat",
+            "value": "(1-k*(1-b))*(1+tail(1-k))"
+          },
+          {
+            "name": "height",
+            "params": [
+              [
+                "k",
+                "Nat"
+              ],
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "type": "Nat",
+            "value": "fold(heightRead,heightInit,x,k)"
+          },
+          {
+            "name": "H",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "type": "Nat",
+            "value": "height(x%2,x//4)"
+          },
+          {
+            "name": "V",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "type": "Nat",
+            "value": "insertA(x)"
+          },
+          {
+            "name": "W",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "type": "Nat",
+            "value": "insertB(x)"
+          },
+          {
+            "name": "event",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "type": "Prop",
+            "value": "(x<8)|someN(lambda y: good(y)&((x==V(y))|(x==W(y))))"
+          },
+          {
+            "name": "wait",
+            "params": [],
+            "type": "Prop",
+            "value": "allN(lambda x: implies(good(x),someN(lambda t: event(run(code,x,t)))))"
+          },
+          {
+            "name": "boundH",
+            "params": [],
+            "type": "Prop",
+            "value": "allN(lambda x: implies(good(x),someN(lambda m: allN(lambda t: H(run(code,x,t))<=m))))"
+          },
+          {
+            "name": "returns",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "type": "Prop",
+            "value": "someN(lambda t: run(code,run(code,x,t),4)==run(code,x,t))"
+          },
+          {
+            "name": "under",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ],
+              [
+                "m",
+                "Nat"
+              ]
+            ],
+            "type": "Prop",
+            "value": "allN(lambda t: H(run(code,x,t))<=m)"
+          },
+          {
+            "name": "closed",
+            "params": [
+              [
+                "a",
+                "Nat"
+              ]
+            ],
+            "type": "Prop",
+            "value": "allN(lambda x: implies(good(x),implies(D(x)<=a,returns(x))))"
+          },
+          {
+            "name": "inner",
+            "params": [
+              [
+                "a",
+                "Nat"
+              ],
+              [
+                "m",
+                "Nat"
+              ]
+            ],
+            "type": "Prop",
+            "value": "allN(lambda x: implies(good(x),implies(D(x)<=a,implies(under(x,m),returns(x)))))"
+          }
+        ],
+        "kind": "proof",
+        "lemmas": [
+          {
+            "name": "entryLow0",
+            "params": [
+              [
+                "y",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "apply",
+                "Fin.ext"
+              ],
+              [
+                "change",
+                "(2*y)%2==0"
+              ],
+              [
+                "omega"
+              ]
+            ],
+            "type": "low(2*y)==0"
+          },
+          {
+            "name": "C0",
+            "params": [
+              [
+                "y",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "hf",
+                "Flushes(code)",
+                [
+                  [
+                    "exact",
+                    "valid"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "div",
+                "(2*y)//2==y",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "digit",
+                "out(code,0,0)==0",
+                [
+                  [
+                    "decide"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "go",
+                "next(code,0,0)==0",
+                [
+                  [
+                    "decide"
+                  ]
+                ]
+              ],
+              [
+                "unfold",
+                "C"
+              ],
+              [
+                "rw",
+                "scan_step(hf)",
+                "entryLow0",
+                "div",
+                "digit",
+                "go",
+                "Nat.zero_add"
+              ]
+            ],
+            "type": "C(2*y)==2*C(y)"
+          },
+          {
+            "name": "A0",
+            "params": [
+              [
+                "y",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "hf",
+                "Flushes(code)",
+                [
+                  [
+                    "exact",
+                    "valid"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "div",
+                "(2*y)//2==y",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "digit",
+                "out(code,1,0)==0",
+                [
+                  [
+                    "decide"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "go",
+                "next(code,1,0)==2",
+                [
+                  [
+                    "decide"
+                  ]
+                ]
+              ],
+              [
+                "unfold",
+                "A",
+                "B"
+              ],
+              [
+                "rw",
+                "scan_step(hf)",
+                "entryLow0",
+                "div",
+                "digit",
+                "go",
+                "Nat.zero_add"
+              ]
+            ],
+            "type": "A(2*y)==2*B(y)"
+          },
+          {
+            "name": "entryTick0",
+            "params": [
+              [
+                "y",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "hf",
+                "Flushes(code)",
+                [
+                  [
+                    "exact",
+                    "valid"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "div",
+                "(2*y)//2==y",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "go",
+                "next(code,0,0)==0",
+                [
+                  [
+                    "decide"
+                  ]
+                ]
+              ],
+              [
+                "unfold",
+                "F"
+              ],
+              [
+                "rw",
+                "tick_step(hf)",
+                "entryLow0",
+                "div",
+                "go"
+              ],
+              [
+                "rfl"
+              ]
+            ],
+            "type": "F(2*y)==C(y)"
+          },
+          {
+            "name": "entryLow1",
+            "params": [
+              [
+                "y",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "apply",
+                "Fin.ext"
+              ],
+              [
+                "change",
+                "(2*y+1)%2==1"
+              ],
+              [
+                "omega"
+              ]
+            ],
+            "type": "low(2*y+1)==1"
+          },
+          {
+            "name": "C1",
+            "params": [
+              [
+                "y",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "hf",
+                "Flushes(code)",
+                [
+                  [
+                    "exact",
+                    "valid"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "div",
+                "(2*y+1)//2==y",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "digit",
+                "out(code,0,1)==1",
+                [
+                  [
+                    "decide"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "go",
+                "next(code,0,1)==1",
+                [
+                  [
+                    "decide"
+                  ]
+                ]
+              ],
+              [
+                "unfold",
+                "C",
+                "A"
+              ],
+              [
+                "rw",
+                "scan_step(hf)",
+                "entryLow1",
+                "div",
+                "digit",
+                "go"
+              ]
+            ],
+            "type": "C(2*y+1)==1+2*A(y)"
+          },
+          {
+            "name": "A1",
+            "params": [
+              [
+                "y",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "hf",
+                "Flushes(code)",
+                [
+                  [
+                    "exact",
+                    "valid"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "div",
+                "(2*y+1)//2==y",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "digit",
+                "out(code,1,1)==0",
+                [
+                  [
+                    "decide"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "go",
+                "next(code,1,1)==0",
+                [
+                  [
+                    "decide"
+                  ]
+                ]
+              ],
+              [
+                "unfold",
+                "A",
+                "C"
+              ],
+              [
+                "rw",
+                "scan_step(hf)",
+                "entryLow1",
+                "div",
+                "digit",
+                "go",
+                "Nat.zero_add"
+              ]
+            ],
+            "type": "A(2*y+1)==2*C(y)"
+          },
+          {
+            "name": "entryTick1",
+            "params": [
+              [
+                "y",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "hf",
+                "Flushes(code)",
+                [
+                  [
+                    "exact",
+                    "valid"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "div",
+                "(2*y+1)//2==y",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "go",
+                "next(code,0,1)==1",
+                [
+                  [
+                    "decide"
+                  ]
+                ]
+              ],
+              [
+                "unfold",
+                "F"
+              ],
+              [
+                "rw",
+                "tick_step(hf)",
+                "entryLow1",
+                "div",
+                "go"
+              ],
+              [
+                "rfl"
+              ]
+            ],
+            "type": "F(2*y+1)==A(y)"
+          },
+          {
+            "name": "evenA",
+            "params": [
+              [
+                "y",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "cases",
+                "even",
+                "y%2==0",
+                [
+                  [
+                    "have",
+                    "eq",
+                    "y==2*(y//2)",
+                    [
+                      [
+                        "omega"
+                      ]
+                    ]
+                  ],
+                  [
+                    "rw",
+                    "eq",
+                    "A0"
+                  ],
+                  [
+                    "omega"
+                  ]
+                ],
+                [
+                  [
+                    "have",
+                    "eq",
+                    "y==2*(y//2)+1",
+                    [
+                      [
+                        "omega"
+                      ]
+                    ]
+                  ],
+                  [
+                    "rw",
+                    "eq",
+                    "A1"
+                  ],
+                  [
+                    "omega"
+                  ]
+                ]
+              ]
+            ],
+            "type": "A(y)%2==0"
+          },
+          {
+            "name": "runAdd",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ],
+              [
+                "m",
+                "Nat"
+              ],
+              [
+                "n",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "induct",
+                "n",
+                "k",
+                "ih",
+                [
+                  [
+                    "rfl"
+                  ]
+                ],
+                [
+                  [
+                    "change",
+                    "tick(code,run(code,x,m+k))==tick(code,run(code,run(code,x,m),k))"
+                  ],
+                  [
+                    "rw",
+                    "ih"
+                  ]
+                ]
+              ]
+            ],
+            "type": "run(code,x,m+n)==run(code,run(code,x,m),n)"
+          },
+          {
+            "name": "zZero",
+            "params": [],
+            "proof": [
+              [
+                "exact",
+                "foldZero(zStep,0)"
+              ]
+            ],
+            "type": "zCount(0)==0"
+          },
+          {
+            "name": "zPos",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ],
+              [
+                "pos",
+                "x>0"
+              ]
+            ],
+            "proof": [
+              [
+                "unfold",
+                "zCount"
+              ],
+              [
+                "rw",
+                "foldStep(zStep,0,x,pos)"
+              ],
+              [
+                "unfold",
+                "zStep"
+              ],
+              [
+                "omega"
+              ]
+            ],
+            "type": "zCount(x)>0"
+          },
+          {
+            "name": "zEven",
+            "params": [
+              [
+                "y",
+                "Nat"
+              ],
+              [
+                "pos",
+                "0<y"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "lo",
+                "(2*y)%2==0",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "div",
+                "(2*y)//2==y",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "unfold",
+                "zCount"
+              ],
+              [
+                "rw",
+                "foldStep(zStep,0,2*y,auto)",
+                "lo",
+                "div"
+              ],
+              [
+                "change",
+                "1+1*zCount(y)==zCount(y)+1"
+              ],
+              [
+                "omega"
+              ]
+            ],
+            "type": "zCount(2*y)==zCount(y)+1"
+          },
+          {
+            "name": "zOdd",
+            "params": [
+              [
+                "y",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "lo",
+                "(2*y+1)%2==1",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "div",
+                "(2*y+1)//2==y",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "unfold",
+                "zCount"
+              ],
+              [
+                "rw",
+                "foldStep(zStep,0,2*y+1,auto)",
+                "lo",
+                "div"
+              ],
+              [
+                "change",
+                "1+0*zCount(y)==1"
+              ],
+              [
+                "omega"
+              ]
+            ],
+            "type": "zCount(2*y+1)==1"
+          },
+          {
+            "name": "zCopy",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "strong",
+                "x",
+                "u",
+                "ih",
+                null,
+                [
+                  [
+                    "cases",
+                    "zero",
+                    "u==0",
+                    [
+                      [
+                        "have",
+                        "base",
+                        "C(0)==0",
+                        [
+                          [
+                            "decide"
+                          ]
+                        ]
+                      ],
+                      [
+                        "rw",
+                        "zero",
+                        "base"
+                      ]
+                    ],
+                    [
+                      [
+                        "cases",
+                        "even",
+                        "u%2==0",
+                        [
+                          [
+                            "have",
+                            "tail",
+                            "ih(u//2,auto)"
+                          ],
+                          [
+                            "have",
+                            "pos",
+                            "zPos(u//2,auto)"
+                          ],
+                          [
+                            "have",
+                            "nonzero",
+                            "0<C(u//2)",
+                            [
+                              [
+                                "cases",
+                                "z",
+                                "C(u//2)==0",
+                                [
+                                  [
+                                    "rw_at",
+                                    "tail",
+                                    "z",
+                                    "zZero"
+                                  ],
+                                  [
+                                    "omega"
+                                  ]
+                                ],
+                                [
+                                  [
+                                    "omega"
+                                  ]
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "have",
+                            "eq",
+                            "u==2*(u//2)",
+                            [
+                              [
+                                "omega"
+                              ]
+                            ]
+                          ],
+                          [
+                            "rw",
+                            "eq",
+                            "C0",
+                            "zEven(C(u//2),nonzero)",
+                            "zEven(u//2,auto)",
+                            "tail"
+                          ]
+                        ],
+                        [
+                          [
+                            "have",
+                            "eq",
+                            "u==2*(u//2)+1",
+                            [
+                              [
+                                "omega"
+                              ]
+                            ]
+                          ],
+                          [
+                            "rw",
+                            "eq",
+                            "C1"
+                          ],
+                          [
+                            "have",
+                            "comm",
+                            "1+2*A(u//2)==2*A(u//2)+1",
+                            [
+                              [
+                                "omega"
+                              ]
+                            ]
+                          ],
+                          [
+                            "rw",
+                            "comm",
+                            "zOdd",
+                            "zOdd"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "type": "zCount(C(x))==zCount(x)"
+          },
+          {
+            "name": "entryNow",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ],
+              [
+                "h",
+                "(x==0)|good(x)"
+              ]
+            ],
+            "proof": [
+              [
+                "exact",
+                "pair(0,h)"
+              ]
+            ],
+            "type": "entered(x)"
+          },
+          {
+            "name": "entryLater",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ],
+              [
+                "h",
+                "entered(F(x))"
+              ]
+            ],
+            "proof": [
+              [
+                "obtain",
+                [
+                  "s",
+                  "hs"
+                ],
+                "h"
+              ],
+              [
+                "have",
+                "eq",
+                "run(code,x,1+s)==run(code,F(x),s)",
+                [
+                  [
+                    "exact",
+                    "runAdd(x,1,s)"
+                  ]
+                ]
+              ],
+              [
+                "rw_at",
+                "hs",
+                "-eq"
+              ],
+              [
+                "exact",
+                "pair(1+s,hs)"
+              ]
+            ],
+            "type": "entered(x)"
+          },
+          {
+            "name": "entryEven",
+            "params": [
+              [
+                "t",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "induct",
+                "t",
+                "k",
+                "ih",
+                [
+                  [
+                    "intro",
+                    "u",
+                    "even",
+                    "bound"
+                  ],
+                  [
+                    "cases",
+                    "zero",
+                    "u==0",
+                    [
+                      [
+                        "exact",
+                        "entryNow(u,Or.inl(zero))"
+                      ]
+                    ],
+                    [
+                      [
+                        "have",
+                        "pos",
+                        "zPos(u,auto)"
+                      ],
+                      [
+                        "omega"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    "intro",
+                    "u",
+                    "even",
+                    "bound"
+                  ],
+                  [
+                    "cases",
+                    "zero",
+                    "u==0",
+                    [
+                      [
+                        "exact",
+                        "entryNow(u,Or.inl(zero))"
+                      ]
+                    ],
+                    [
+                      [
+                        "cases",
+                        "two",
+                        "u%4==2",
+                        [
+                          [
+                            "exact",
+                            "entryNow(u,Or.inr(Or.inr(two)))"
+                          ]
+                        ],
+                        [
+                          [
+                            "have",
+                            "eq",
+                            "u==2*(u//2)",
+                            [
+                              [
+                                "omega"
+                              ]
+                            ]
+                          ],
+                          [
+                            "have",
+                            "half",
+                            "u//2==2*(u//4)",
+                            [
+                              [
+                                "omega"
+                              ]
+                            ]
+                          ],
+                          [
+                            "have",
+                            "go",
+                            "F(u)==C(u//2)",
+                            [
+                              [
+                                "have",
+                                "e",
+                                "entryTick0(u//2)"
+                              ],
+                              [
+                                "rw_at",
+                                "e",
+                                "-eq"
+                              ],
+                              [
+                                "exact",
+                                "e"
+                              ]
+                            ]
+                          ],
+                          [
+                            "have",
+                            "par",
+                            "F(u)%2==0",
+                            [
+                              [
+                                "rw",
+                                "go",
+                                "half",
+                                "C0"
+                              ],
+                              [
+                                "omega"
+                              ]
+                            ]
+                          ],
+                          [
+                            "have",
+                            "drop",
+                            "zEven(u//2,auto)"
+                          ],
+                          [
+                            "rw_at",
+                            "drop",
+                            "-eq"
+                          ],
+                          [
+                            "have",
+                            "size",
+                            "zCount(F(u))<=k",
+                            [
+                              [
+                                "rw",
+                                "go",
+                                "zCopy"
+                              ],
+                              [
+                                "omega"
+                              ]
+                            ]
+                          ],
+                          [
+                            "exact",
+                            "entryLater(u,ih(F(u),par,size))"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "type": "allN(lambda u: implies(u%2==0,implies(zCount(u)<=t,entered(u))))"
+          },
+          {
+            "name": "entry",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "cases",
+                "even",
+                "x%2==0",
+                [
+                  [
+                    "exact",
+                    "entryEven(zCount(x),x,even,Nat.le_refl(zCount(x)))"
+                  ]
+                ],
+                [
+                  [
+                    "have",
+                    "eq",
+                    "x==2*(x//2)+1",
+                    [
+                      [
+                        "omega"
+                      ]
+                    ]
+                  ],
+                  [
+                    "have",
+                    "par",
+                    "F(x)%2==0",
+                    [
+                      [
+                        "rw",
+                        "eq",
+                        "entryTick1",
+                        "evenA"
+                      ]
+                    ]
+                  ],
+                  [
+                    "exact",
+                    "entryLater(x,entryEven(zCount(F(x)),F(x),par,Nat.le_refl(zCount(F(x)))))"
+                  ]
+                ]
+              ]
+            ],
+            "type": "someN(lambda n: (run(code,x,n)==0)|good(run(code,x,n)))"
+          },
+          {
+            "name": "height00",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "cases",
+                "empty",
+                "x==0",
+                [
+                  [
+                    "rw",
+                    "empty"
+                  ],
+                  [
+                    "decide"
+                  ]
+                ],
+                [
+                  [
+                    "have",
+                    "lo",
+                    "(2*x)%2==0",
+                    [
+                      [
+                        "omega"
+                      ]
+                    ]
+                  ],
+                  [
+                    "have",
+                    "hi",
+                    "(2*x)//2==x",
+                    [
+                      [
+                        "omega"
+                      ]
+                    ]
+                  ],
+                  [
+                    "unfold",
+                    "height"
+                  ],
+                  [
+                    "rw",
+                    "foldStep(heightRead,heightInit,2*x,auto)",
+                    "lo",
+                    "hi"
+                  ],
+                  [
+                    "change",
+                    "1*(1+height(1,x))==1+height(1,x)"
+                  ],
+                  [
+                    "omega"
+                  ]
+                ]
+              ]
+            ],
+            "type": "height(0,2*x)==1+height(1,x)"
+          },
+          {
+            "name": "height01",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "lo",
+                "(2*x+1)%2==1",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "hi",
+                "(2*x+1)//2==x",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "unfold",
+                "height"
+              ],
+              [
+                "rw",
+                "foldStep(heightRead,heightInit,2*x+1,auto)",
+                "lo",
+                "hi"
+              ],
+              [
+                "change",
+                "1*(1+height(1,x))==1+height(1,x)"
+              ],
+              [
+                "omega"
+              ]
+            ],
+            "type": "height(0,2*x+1)==1+height(1,x)"
+          },
+          {
+            "name": "height11",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "lo",
+                "(2*x+1)%2==1",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "hi",
+                "(2*x+1)//2==x",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "unfold",
+                "height"
+              ],
+              [
+                "rw",
+                "foldStep(heightRead,heightInit,2*x+1,auto)",
+                "lo",
+                "hi"
+              ],
+              [
+                "change",
+                "1*(1+height(0,x))==1+height(0,x)"
+              ],
+              [
+                "omega"
+              ]
+            ],
+            "type": "height(1,2*x+1)==1+height(0,x)"
+          },
+          {
+            "name": "level1",
+            "params": [
+              [
+                "y",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "par",
+                "(4*y+1)%2==1",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "div",
+                "(4*y+1)//4==y",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "unfold",
+                "H"
+              ],
+              [
+                "rw",
+                "par",
+                "div"
+              ]
+            ],
+            "type": "H(4*y+1)==height(1,y)"
+          },
+          {
+            "name": "level2",
+            "params": [
+              [
+                "y",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "par",
+                "(4*y+2)%2==0",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "div",
+                "(4*y+2)//4==y",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "unfold",
+                "H"
+              ],
+              [
+                "rw",
+                "par",
+                "div"
+              ]
+            ],
+            "type": "H(4*y+2)==height(0,y)"
+          },
+          {
+            "name": "nextGood",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ],
+              [
+                "ok",
+                "good(x)"
+              ]
+            ],
+            "proof": [
+              [
+                "exact",
+                "stepClosed(x,ok)"
+              ]
+            ],
+            "type": "good(F(x))"
+          },
+          {
+            "name": "drop",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ],
+              [
+                "ok",
+                "good(x)"
+              ]
+            ],
+            "proof": [
+              [
+                "exact",
+                "countDrop(x,ok)"
+              ]
+            ],
+            "type": "D(F(x))<=D(x)"
+          },
+          {
+            "name": "stays",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ],
+              [
+                "t",
+                "Nat"
+              ],
+              [
+                "ok",
+                "good(x)"
+              ]
+            ],
+            "proof": [
+              [
+                "induct",
+                "t",
+                "j",
+                "ih",
+                [
+                  [
+                    "exact",
+                    "pair(ok,Nat.le_refl(D(x)))"
+                  ]
+                ],
+                [
+                  [
+                    "obtain",
+                    [
+                      "prev",
+                      "le"
+                    ],
+                    "ih"
+                  ],
+                  [
+                    "exact",
+                    "pair(nextGood(infer,prev),Nat.le_trans(drop(infer,prev),le))"
+                  ]
+                ]
+              ]
+            ],
+            "type": "good(run(code,x,t))&(D(run(code,x,t))<=D(x))"
+          },
+          {
+            "name": "shapeW1",
+            "params": [
+              [
+                "y",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "lowPair",
+                "(4*y+1)%4==1",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "high",
+                "(4*y+1)//4==y",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "unfold",
+                "W",
+                "insertB"
+              ],
+              [
+                "rw",
+                "lowPair",
+                "high"
+              ],
+              [
+                "change",
+                "32*y+14==4*(2*(2*(2*y)+1)+1)+2"
+              ],
+              [
+                "omega"
+              ]
+            ],
+            "type": "W(4*y+1)==4*(2*(2*(2*y)+1)+1)+2"
+          },
+          {
+            "name": "HW1",
+            "params": [
+              [
+                "y",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "rw",
+                "shapeW1",
+                "level2",
+                "level1",
+                "height01",
+                "height11",
+                "height00"
+              ],
+              [
+                "omega"
+              ]
+            ],
+            "type": "H(W(4*y+1))==H(4*y+1)+3"
+          },
+          {
+            "name": "shapeW2",
+            "params": [
+              [
+                "y",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "lowPair",
+                "(4*y+2)%4==2",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "have",
+                "high",
+                "(4*y+2)//4==y",
+                [
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "unfold",
+                "W",
+                "insertB"
+              ],
+              [
+                "rw",
+                "lowPair",
+                "high"
+              ],
+              [
+                "change",
+                "32*y+21==4*(2*(2*(2*y+1))+1)+1"
+              ],
+              [
+                "omega"
+              ]
+            ],
+            "type": "W(4*y+2)==4*(2*(2*(2*y+1))+1)+1"
+          },
+          {
+            "name": "HW2",
+            "params": [
+              [
+                "y",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "rw",
+                "shapeW2",
+                "level1",
+                "level2",
+                "height11",
+                "height00",
+                "height11"
+              ],
+              [
+                "omega"
+              ]
+            ],
+            "type": "H(W(4*y+2))==H(4*y+2)+3"
+          },
+          {
+            "name": "pushV",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ],
+              [
+                "ok",
+                "good(x)"
+              ]
+            ],
+            "proof": [
+              [
+                "exact",
+                "commuteA(x,ok)"
+              ]
+            ],
+            "type": "F(V(x))==V(F(x))"
+          },
+          {
+            "name": "DV",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ],
+              [
+                "ok",
+                "good(x)"
+              ]
+            ],
+            "proof": [
+              [
+                "exact",
+                "chargeA(x,ok)"
+              ]
+            ],
+            "type": "D(V(x))==D(x)+1"
+          },
+          {
+            "name": "runV",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ],
+              [
+                "t",
+                "Nat"
+              ],
+              [
+                "ok",
+                "good(x)"
+              ]
+            ],
+            "proof": [
+              [
+                "induct",
+                "t",
+                "j",
+                "ih",
+                [
+                  [
+                    "rfl"
+                  ]
+                ],
+                [
+                  [
+                    "change",
+                    "F(run(code,V(x),j))==V(F(run(code,x,j)))"
+                  ],
+                  [
+                    "rw",
+                    "ih",
+                    "pushV(infer,And.left(stays(x,j,ok)))"
+                  ]
+                ]
+              ]
+            ],
+            "type": "run(code,V(x),t)==V(run(code,x,t))"
+          },
+          {
+            "name": "pushW",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ],
+              [
+                "ok",
+                "good(x)"
+              ]
+            ],
+            "proof": [
+              [
+                "exact",
+                "commuteB(x,ok)"
+              ]
+            ],
+            "type": "F(W(x))==W(F(x))"
+          },
+          {
+            "name": "DW",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ],
+              [
+                "ok",
+                "good(x)"
+              ]
+            ],
+            "proof": [
+              [
+                "exact",
+                "ignoreB(x,ok)"
+              ]
+            ],
+            "type": "D(W(x))==D(x)+0"
+          },
+          {
+            "name": "HW",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ],
+              [
+                "ok",
+                "good(x)"
+              ]
+            ],
+            "proof": [
+              [
+                "unfold_at",
+                "ok",
+                "good"
+              ],
+              [
+                "split",
+                "ok",
+                "res",
+                [
+                  [
+                    "have",
+                    "eqn",
+                    "x==4*(x//4)+1",
+                    [
+                      [
+                        "omega"
+                      ]
+                    ]
+                  ],
+                  [
+                    "rw",
+                    "eqn"
+                  ],
+                  [
+                    "apply",
+                    "HW1"
+                  ]
+                ],
+                [
+                  [
+                    "have",
+                    "eqn",
+                    "x==4*(x//4)+2",
+                    [
+                      [
+                        "omega"
+                      ]
+                    ]
+                  ],
+                  [
+                    "rw",
+                    "eqn"
+                  ],
+                  [
+                    "apply",
+                    "HW2"
+                  ]
+                ]
+              ]
+            ],
+            "type": "H(W(x))==H(x)+3"
+          },
+          {
+            "name": "runW",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ],
+              [
+                "t",
+                "Nat"
+              ],
+              [
+                "ok",
+                "good(x)"
+              ]
+            ],
+            "proof": [
+              [
+                "induct",
+                "t",
+                "j",
+                "ih",
+                [
+                  [
+                    "rfl"
+                  ]
+                ],
+                [
+                  [
+                    "change",
+                    "F(run(code,W(x),j))==W(F(run(code,x,j)))"
+                  ],
+                  [
+                    "rw",
+                    "ih",
+                    "pushW(infer,And.left(stays(x,j,ok)))"
+                  ]
+                ]
+              ]
+            ],
+            "type": "run(code,W(x),t)==W(run(code,x,t))"
+          },
+          {
+            "name": "later",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ],
+              [
+                "t",
+                "Nat"
+              ],
+              [
+                "hit",
+                "returns(run(code,x,t))"
+              ]
+            ],
+            "proof": [
+              [
+                "obtain",
+                [
+                  "j",
+                  "ret"
+                ],
+                "hit"
+              ],
+              [
+                "unfold",
+                "returns"
+              ],
+              [
+                "apply",
+                "Exists.intro(t+j)"
+              ],
+              [
+                "rw",
+                "runAdd"
+              ],
+              [
+                "exact",
+                "ret"
+              ]
+            ],
+            "type": "returns(x)"
+          },
+          {
+            "name": "endings",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ],
+              [
+                "ok",
+                "good(x)"
+              ],
+              [
+                "small",
+                "x<8"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "table",
+                "allN(lambda y: implies((y==1)|(y==2)|(y==5)|(y==6),run(code,y,4)==y))",
+                [
+                  [
+                    "intro",
+                    "y",
+                    "hy"
+                  ],
+                  [
+                    "cases",
+                    "at1",
+                    "y==1",
+                    [
+                      [
+                        "rw",
+                        "at1"
+                      ],
+                      [
+                        "decide"
+                      ]
+                    ],
+                    [
+                      [
+                        "cases",
+                        "at2",
+                        "y==2",
+                        [
+                          [
+                            "rw",
+                            "at2"
+                          ],
+                          [
+                            "decide"
+                          ]
+                        ],
+                        [
+                          [
+                            "cases",
+                            "at5",
+                            "y==5",
+                            [
+                              [
+                                "rw",
+                                "at5"
+                              ],
+                              [
+                                "decide"
+                              ]
+                            ],
+                            [
+                              [
+                                "have",
+                                "eqn",
+                                "y==6",
+                                [
+                                  [
+                                    "omega"
+                                  ]
+                                ]
+                              ],
+                              [
+                                "rw",
+                                "eqn"
+                              ],
+                              [
+                                "decide"
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "unfold_at",
+                "ok",
+                "good"
+              ],
+              [
+                "exact",
+                "pair(0,table(x,auto))"
+              ]
+            ],
+            "type": "returns(x)"
+          },
+          {
+            "name": "liftV",
+            "params": [
+              [
+                "y",
+                "Nat"
+              ],
+              [
+                "ok",
+                "good(y)"
+              ],
+              [
+                "ret",
+                "returns(y)"
+              ]
+            ],
+            "proof": [
+              [
+                "obtain",
+                [
+                  "j",
+                  "hit"
+                ],
+                "ret"
+              ],
+              [
+                "unfold",
+                "returns"
+              ],
+              [
+                "apply",
+                "Exists.intro(j)"
+              ],
+              [
+                "rw",
+                "runV(y,j,ok)",
+                "runV(infer,4,And.left(stays(y,j,ok)))",
+                "hit"
+              ]
+            ],
+            "type": "returns(V(y))"
+          },
+          {
+            "name": "liftW",
+            "params": [
+              [
+                "y",
+                "Nat"
+              ],
+              [
+                "ok",
+                "good(y)"
+              ],
+              [
+                "ret",
+                "returns(y)"
+              ]
+            ],
+            "proof": [
+              [
+                "obtain",
+                [
+                  "j",
+                  "hit"
+                ],
+                "ret"
+              ],
+              [
+                "unfold",
+                "returns"
+              ],
+              [
+                "apply",
+                "Exists.intro(j)"
+              ],
+              [
+                "rw",
+                "runW(y,j,ok)",
+                "runW(infer,4,And.left(stays(y,j,ok)))",
+                "hit"
+              ]
+            ],
+            "type": "returns(W(y))"
+          },
+          {
+            "name": "shorter",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ],
+              [
+                "t",
+                "Nat"
+              ],
+              [
+                "y",
+                "Nat"
+              ],
+              [
+                "m",
+                "Nat"
+              ],
+              [
+                "ok",
+                "good(y)"
+              ],
+              [
+                "hit",
+                "run(code,x,t)==W(y)"
+              ],
+              [
+                "cap",
+                "under(x,m)"
+              ]
+            ],
+            "proof": [
+              [
+                "intro",
+                "j"
+              ],
+              [
+                "have",
+                "le",
+                "cap(t+j)"
+              ],
+              [
+                "rw_at",
+                "le",
+                "runAdd",
+                "hit",
+                "runW(y,j,ok)",
+                "HW(infer,And.left(stays(y,j,ok)))"
+              ],
+              [
+                "exact",
+                "le"
+              ]
+            ],
+            "type": "allN(lambda j: H(run(code,y,j))+3<=m)"
+          },
+          {
+            "name": "shrink",
+            "params": [
+              [
+                "waits",
+                "wait"
+              ],
+              [
+                "a",
+                "Nat"
+              ],
+              [
+                "m",
+                "Nat"
+              ],
+              [
+                "fewer",
+                "allN(lambda i: implies(i<a,closed(i)))"
+              ],
+              [
+                "lower",
+                "allN(lambda j: implies(j<m,inner(a,j)))"
+              ]
+            ],
+            "proof": [
+              [
+                "intro",
+                "x",
+                "ok",
+                "cost",
+                "cap"
+              ],
+              [
+                "obtain",
+                [
+                  "t",
+                  "ev"
+                ],
+                "waits(x,ok)"
+              ],
+              [
+                "obtain",
+                [
+                  "now",
+                  "le"
+                ],
+                "stays(x,t,ok)"
+              ],
+              [
+                "apply",
+                "later(x,t)"
+              ],
+              [
+                "split",
+                "ev",
+                "caseOf",
+                [
+                  [
+                    "exact",
+                    "endings(infer,now,caseOf)"
+                  ]
+                ],
+                [
+                  [
+                    "obtain",
+                    [
+                      "y",
+                      "pos",
+                      "block"
+                    ],
+                    "caseOf"
+                  ],
+                  [
+                    "split",
+                    "block",
+                    "hit",
+                    [
+                      [
+                        "rw_at",
+                        "le",
+                        "hit",
+                        "DV(y,pos)"
+                      ],
+                      [
+                        "rw",
+                        "hit"
+                      ],
+                      [
+                        "exact",
+                        "liftV(y,pos,fewer(D(y),auto,y,pos,Nat.le_refl(D(y))))"
+                      ]
+                    ],
+                    [
+                      [
+                        "have",
+                        "strict",
+                        "shorter(x,t,y,m,pos,hit,cap)"
+                      ],
+                      [
+                        "have",
+                        "room",
+                        "strict(0)"
+                      ],
+                      [
+                        "have",
+                        "short",
+                        "under(y,m-3)",
+                        [
+                          [
+                            "intro",
+                            "j"
+                          ],
+                          [
+                            "have",
+                            "v",
+                            "strict(j)"
+                          ],
+                          [
+                            "omega"
+                          ]
+                        ]
+                      ],
+                      [
+                        "rw_at",
+                        "le",
+                        "hit",
+                        "DW(y,pos)"
+                      ],
+                      [
+                        "rw",
+                        "hit"
+                      ],
+                      [
+                        "exact",
+                        "liftW(y,pos,lower(m-3,auto,y,pos,auto,short))"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "type": "inner(a,m)"
+          },
+          {
+            "name": "close",
+            "params": [
+              [
+                "waits",
+                "wait"
+              ],
+              [
+                "bounded",
+                "boundH"
+              ],
+              [
+                "a",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "strong",
+                "a",
+                "i",
+                "fewer",
+                null,
+                [
+                  [
+                    "have",
+                    "within",
+                    "allN(lambda m: inner(i,m))",
+                    [
+                      [
+                        "intro",
+                        "m"
+                      ],
+                      [
+                        "strong",
+                        "m",
+                        "j",
+                        "lower",
+                        null,
+                        [
+                          [
+                            "exact",
+                            "shrink(waits,i,j,fewer,lower)"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "intro",
+                    "x",
+                    "ok",
+                    "cost"
+                  ],
+                  [
+                    "obtain",
+                    [
+                      "m",
+                      "cap"
+                    ],
+                    "bounded(x,ok)"
+                  ],
+                  [
+                    "exact",
+                    "within(m,x,ok,cost,cap)"
+                  ]
+                ]
+              ]
+            ],
+            "type": "closed(a)"
+          },
+          {
+            "name": "allFour",
+            "params": [
+              [
+                "waits",
+                "wait"
+              ],
+              [
+                "bounded",
+                "boundH"
+              ],
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "obtain",
+                [
+                  "t",
+                  "hit"
+                ],
+                "entry(x)"
+              ],
+              [
+                "apply",
+                "later(x,t)"
+              ],
+              [
+                "split",
+                "hit",
+                "caseOf",
+                [
+                  [
+                    "rw",
+                    "caseOf"
+                  ],
+                  [
+                    "have",
+                    "fixed",
+                    "run(code,0,4)==0",
+                    [
+                      [
+                        "decide"
+                      ]
+                    ]
+                  ],
+                  [
+                    "exact",
+                    "pair(0,fixed)"
+                  ]
+                ],
+                [
+                  [
+                    "exact",
+                    "close(waits,bounded,D(run(code,x,t)),infer,caseOf,Nat.le_refl(infer))"
+                  ]
+                ]
+              ]
+            ],
+            "type": "returns(x)"
+          }
+        ],
+        "proof": [
+          [
+            "intro",
+            "premises"
+          ],
+          [
+            "obtain",
+            [
+              "waits",
+              "bounded"
+            ],
+            "premises"
+          ],
+          [
+            "constructor"
+          ],
+          [
+            "exact",
+            "valid"
+          ],
+          [
+            "intro",
+            "x"
+          ],
+          [
+            "obtain",
+            [
+              "t",
+              "ret"
+            ],
+            "allFour(waits,bounded,x)"
+          ],
+          [
+            "have",
+            "hit",
+            "run(code,x,t+4)==run(code,x,t)",
+            [
+              [
+                "rw",
+                "runAdd"
+              ],
+              [
+                "exact",
+                "ret"
+              ]
+            ]
+          ],
+          [
+            "exact",
+            "pair(t,t+4,auto,Eq.symm(hit))"
+          ]
+        ],
+        "using": {
+          "kind": "counter",
+          "limit": 3,
+          "pick": 0,
+          "width": 2
+        }
+      },
+      "result": {
+        "args": {
+          "blocks": [
+            {
+              "length": 3,
+              "map": [
+                [
+                  1,
+                  9
+                ],
+                [
+                  2,
+                  22
+                ]
+              ]
+            },
+            {
+              "length": 3,
+              "map": [
+                [
+                  1,
+                  14
+                ],
+                [
+                  2,
+                  21
+                ]
+              ]
+            }
+          ],
+          "counter": {
+            "credits": [
+              [
+                0,
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                1,
+                1,
+                0
+              ]
+            ],
+            "index": 905,
+            "pay": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "step": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "stop": [
+              0,
+              0
+            ]
+          },
+          "width": 2
+        },
+        "audit": {
+          "dependencies": [
+            "C",
+            "A",
+            "B",
+            "F",
+            "good",
+            "entered",
+            "zStep",
+            "zCount",
+            "D",
+            "heightInit",
+            "heightRead",
+            "height",
+            "H",
+            "V",
+            "W",
+            "event",
+            "wait",
+            "boundH",
+            "returns",
+            "under",
+            "closed",
+            "inner",
+            "entryLow0",
+            "C0",
+            "A0",
+            "entryTick0",
+            "entryLow1",
+            "C1",
+            "A1",
+            "entryTick1",
+            "evenA",
+            "runAdd",
+            "zZero",
+            "zPos",
+            "zEven",
+            "zOdd",
+            "zCopy",
+            "entryNow",
+            "entryLater",
+            "entryEven",
+            "entry",
+            "height00",
+            "height01",
+            "height11",
+            "level1",
+            "level2",
+            "nextGood",
+            "drop",
+            "stays",
+            "shapeW1",
+            "HW1",
+            "shapeW2",
+            "HW2",
+            "pushV",
+            "DV",
+            "runV",
+            "pushW",
+            "DW",
+            "HW",
+            "runW",
+            "later",
+            "endings",
+            "liftV",
+            "liftW",
+            "shorter",
+            "shrink",
+            "close",
+            "allFour"
+          ],
+          "plan": "partial",
+          "replacements": {
+            "A0": "miss",
+            "A1": "miss",
+            "C0": "miss",
+            "C1": "miss",
+            "DV": "miss",
+            "DW": "miss",
+            "HW": "miss",
+            "HW1": "miss",
+            "HW2": "miss",
+            "allFour": "miss",
+            "close": "miss",
+            "drop": "miss",
+            "endings": "miss",
+            "entry": "miss",
+            "entryEven": "miss",
+            "entryLater": "miss",
+            "entryLow0": "miss",
+            "entryLow1": "miss",
+            "entryNow": "miss",
+            "entryTick0": "miss",
+            "entryTick1": "miss",
+            "evenA": "miss",
+            "height00": "miss",
+            "height01": "miss",
+            "height11": "miss",
+            "later": "miss",
+            "level1": "miss",
+            "level2": "miss",
+            "liftV": "miss",
+            "liftW": "miss",
+            "nextGood": "miss",
+            "pushV": "miss",
+            "pushW": "miss",
+            "runAdd": "miss",
+            "runV": "miss",
+            "runW": "miss",
+            "shapeW1": "miss",
+            "shapeW2": "miss",
+            "shorter": "miss",
+            "shrink": "miss",
+            "stays": "miss",
+            "zCopy": "miss",
+            "zEven": "miss",
+            "zOdd": "miss",
+            "zPos": "miss",
+            "zZero": "miss"
+          }
+        },
+        "coverage": false,
+        "deletions": [
+          {
+            "name": "entryLow0",
+            "removed": 0,
+            "sha256": "ebf33d66ad7d3e17ddbb77dc6b88981c522be6e943deea521d2d49b2ead12d2e",
+            "status": "breaks"
+          },
+          {
+            "name": "C0",
+            "removed": 0,
+            "sha256": "59d395aeeaed304129060fa548fc7efb0ad8c53e7b857d582a2d834fbe2e1e9c",
+            "status": "breaks"
+          },
+          {
+            "name": "A0",
+            "removed": 0,
+            "sha256": "5e7c82366884d16f909e87ccace1fc832504f3442db2ccee8a93dc2af0d76442",
+            "status": "breaks"
+          },
+          {
+            "name": "entryTick0",
+            "removed": 4,
+            "sha256": "f9122172688ce2db0a64739a694c0126e1e16bab1f677d8a8c29f9e2e8029416",
+            "status": "breaks"
+          },
+          {
+            "name": "entryLow1",
+            "removed": 0,
+            "sha256": "eec571ee3e440714e20e829376ee169120166d40d045da6d97a03ff382feaa3a",
+            "status": "breaks"
+          },
+          {
+            "name": "C1",
+            "removed": 0,
+            "sha256": "71a5df3980ec715e7710bb04aa8571079b5ad1307ca56c5332692ebad2ae6ea0",
+            "status": "breaks"
+          },
+          {
+            "name": "A1",
+            "removed": 0,
+            "sha256": "31824352118fe564e50fd09931c80ee5dff6af758f014b628931d7c74d653243",
+            "status": "breaks"
+          },
+          {
+            "name": "entryTick1",
+            "removed": 0,
+            "sha256": "cfd73214c17810ab2f3a46807d2c15e251dbacd6ca11d90e68274142be8c1a37",
+            "status": "breaks"
+          },
+          {
+            "name": "evenA",
+            "removed": 0,
+            "sha256": "7634674802967a23dbf0bfa3e367b5a84caac0a6b16ec2e5e058412946efa5a2",
+            "status": "breaks"
+          },
+          {
+            "name": "runAdd",
+            "removed": 5,
+            "sha256": "55cb8545bd1b8d0d2a810cdd63d414cebeb8c397e960f0091d92f2e8c863951f",
+            "status": "breaks"
+          },
+          {
+            "name": "zZero",
+            "removed": 0,
+            "sha256": "92ed08673f3330c1e8558cce6d78b4b33321b23a937bd6ac03117d09deceda0d",
+            "status": "breaks"
+          },
+          {
+            "name": "zPos",
+            "removed": 2,
+            "sha256": "2867d1e2b5d52a8ab2205b12e5d56ac22a4e0325bd5b2e19b67b1de4bceaaf85",
+            "status": "breaks"
+          },
+          {
+            "name": "zEven",
+            "removed": 2,
+            "sha256": "5c6892df9a6f7abf77aadbb8caf7488f267492bf2123961f5e7411d0bb3fea45",
+            "status": "breaks"
+          },
+          {
+            "name": "zOdd",
+            "removed": 0,
+            "sha256": "e89e4ec6ba6e589a0d5f0dfae6582cbe1e0074e9089d1f94725e920279d1c071",
+            "status": "breaks"
+          },
+          {
+            "name": "zCopy",
+            "removed": 0,
+            "sha256": "cb4781a2dbe17e4a3ce610ed842b5b7b2739a3af436bd733984869736a817f99",
+            "status": "breaks"
+          },
+          {
+            "name": "entryNow",
+            "removed": 3,
+            "sha256": "2b123336dea55095961ca66a2168450a55029ac6b67c83f93ac47d649881084c",
+            "status": "breaks"
+          },
+          {
+            "name": "entryLater",
+            "removed": 2,
+            "sha256": "3ebb557a92b386f73f72a84960a854a9b2b3b55aecfe1f338db12409e6f2736f",
+            "status": "breaks"
+          },
+          {
+            "name": "entryEven",
+            "removed": 2,
+            "sha256": "6d8103f5451759899317f1be3dfece9082eb330353fdeec71d63538d3d077e30",
+            "status": "breaks"
+          },
+          {
+            "name": "entry",
+            "removed": 8,
+            "sha256": "a9c49fd1ee1601be3302c12504692dcfbd1f11a38bd9eb62b9159a96707458c7",
+            "status": "breaks"
+          },
+          {
+            "name": "height00",
+            "removed": 0,
+            "sha256": "6aa0d16d7e403417c41158aac8dcb762930e2cf92660c01dba821cd6356d336a",
+            "status": "breaks"
+          },
+          {
+            "name": "height01",
+            "removed": 0,
+            "sha256": "36f365c1487786f4d773d3da026286e030819dd57c4b0c2d72096ef17ea8fae1",
+            "status": "breaks"
+          },
+          {
+            "name": "height11",
+            "removed": 0,
+            "sha256": "e85e5b77f63b8d137f030d2f710699ee0784ea5582375192ee14b7c8c073aecb",
+            "status": "breaks"
+          },
+          {
+            "name": "level1",
+            "removed": 0,
+            "sha256": "04d619863423b51ae18bb6169fda6842886fdf7e662203107a7eb02bcde2358e",
+            "status": "breaks"
+          },
+          {
+            "name": "level2",
+            "removed": 0,
+            "sha256": "15bc4018ee847658686cfcba0d16d47831259c3913cd018c897c4d4cfc48f7be",
+            "status": "breaks"
+          },
+          {
+            "name": "nextGood",
+            "removed": 1,
+            "sha256": "713ac86f7f8717fe1bd5f8ea9dbf37ccace8b10e4386129af0fa3c732cddf308",
+            "status": "breaks"
+          },
+          {
+            "name": "drop",
+            "removed": 1,
+            "sha256": "2b4c32341993d9c613dc5571ab4be30690dceddf3bb2072fbde34a1edda57af9",
+            "status": "breaks"
+          },
+          {
+            "name": "stays",
+            "removed": 4,
+            "sha256": "8189c468f61cacbd441fd09a2960bc41ba55603047673c099c972742249164bb",
+            "status": "breaks"
+          },
+          {
+            "name": "shapeW1",
+            "removed": 0,
+            "sha256": "b5a773b99c67e5d418574bd9def5bc61cc2a3f83f2a135f15cf87514e5b34106",
+            "status": "breaks"
+          },
+          {
+            "name": "HW1",
+            "removed": 1,
+            "sha256": "721ad8f391c3b3ae8ddb2c8e5c41d85f725af05117454ca5811aacde7b09e100",
+            "status": "breaks"
+          },
+          {
+            "name": "shapeW2",
+            "removed": 0,
+            "sha256": "3473eae15f6cc7ead9ffe78a4d18973e48d954a526415be47536abbff4890cfa",
+            "status": "breaks"
+          },
+          {
+            "name": "HW2",
+            "removed": 1,
+            "sha256": "a0d89e0b58ae441cd2c42d5f937e04eb964564fd3ec6d84e66e0c3d1f317f07e",
+            "status": "breaks"
+          },
+          {
+            "name": "pushV",
+            "removed": 0,
+            "sha256": "65723a95db23d7d066d3fe8664ed274ff0a4db0357b3be20ad92639e17f99c78",
+            "status": "breaks"
+          },
+          {
+            "name": "DV",
+            "removed": 0,
+            "sha256": "1bff77e1a8b275f2288ae066353bbe4ff1f17a447c229e90771d7e0aa446bb63",
+            "status": "breaks"
+          },
+          {
+            "name": "runV",
+            "removed": 0,
+            "sha256": "8bf115ffff16da41a67a5d33901cf059d9d6f48e5a62289716f37c65e85c8994",
+            "status": "breaks"
+          },
+          {
+            "name": "pushW",
+            "removed": 0,
+            "sha256": "cbf13f063eb701149b4a0bfba6598abf362e69ad1b567f96b51cd4539a434e11",
+            "status": "breaks"
+          },
+          {
+            "name": "DW",
+            "removed": 0,
+            "sha256": "e43445236c4204b34d1dc1ca6c6a5ab26079c30346484ea41a88c0c916b2eb1c",
+            "status": "breaks"
+          },
+          {
+            "name": "HW",
+            "removed": 0,
+            "sha256": "add64d90902459f68cd01419cdd3feb144d8a00b9f091d4309957412a95e744d",
+            "status": "breaks"
+          },
+          {
+            "name": "runW",
+            "removed": 0,
+            "sha256": "a7837aafcb7b65ec74db30355cfcb5f40b0c369467535902e714a34153ad2aa6",
+            "status": "breaks"
+          },
+          {
+            "name": "later",
+            "removed": 2,
+            "sha256": "4909ca308248c2542b30c526ca2c34a674eeb3e6a9029da0dd51540432e14984",
+            "status": "breaks"
+          },
+          {
+            "name": "endings",
+            "removed": 1,
+            "sha256": "144927d0a2d36296da86177f3d0ed456da1a7d977c0b85e23bb217f04a33f33b",
+            "status": "breaks"
+          },
+          {
+            "name": "liftV",
+            "removed": 1,
+            "sha256": "d8743ac388566390e016ddf96db380b0c3222ef8445595a3032d3265f8b5a297",
+            "status": "breaks"
+          },
+          {
+            "name": "liftW",
+            "removed": 1,
+            "sha256": "76c4ab29f2dc6be50fb9d62561a67c0dce8edc9654309f9215b2fb5817a819ea",
+            "status": "breaks"
+          },
+          {
+            "name": "shorter",
+            "removed": 3,
+            "sha256": "dbbb25a85f557f0592d1e7b78bf5a227ed9fa3eef4361752e50a823c1f692bc8",
+            "status": "breaks"
+          },
+          {
+            "name": "shrink",
+            "removed": 1,
+            "sha256": "06617ec268f4c43712e346cd218b10c7004f8b7dba2f4700fee945cf63fd6080",
+            "status": "breaks"
+          },
+          {
+            "name": "close",
+            "removed": 1,
+            "sha256": "3d1a4633e2879a214a94ced5c0aaded7f4dd569d30198d43400edb5c1038d7eb",
+            "status": "breaks"
+          },
+          {
+            "name": "allFour",
+            "removed": 5,
+            "sha256": "69b05ac652f54b3c2807d7b3b5bfde7ea8f01a7a5982dd03b32226a10bf33fb4",
+            "status": "breaks"
+          }
+        ],
+        "inductions": [
+          "runAdd",
+          "zCopy",
+          "entryEven",
+          "stays",
+          "runV",
+          "runW",
+          "close"
+        ],
+        "obligations": [
+          {
+            "claim": "wait",
+            "id": "1eb5f30582453c850d556146c30d85eee70ba85d314c950c0f125a3c43e9e04b",
+            "path": "L",
+            "status": "open",
+            "term": "u_wait"
+          },
+          {
+            "claim": "boundH",
+            "id": "0946b0741d0563028275ee23d98d4cdfab46adaedf8ce0cd535c3b62142629f6",
+            "path": "R",
+            "status": "open",
+            "term": "u_boundH"
+          }
+        ],
+        "proposal_sha256": "42539bb5c37ecee3343a91b79d467136f7edaaa3daa8cd33388246ff04eca5b0",
+        "reason": "Conditional proof only. The stated premise remains open.",
+        "shortcut": "miss",
+        "status": "partial",
+        "target_sha256": "a62173497705e70d28697cf0b4b6b38f1323241c4a678d82fe9515d896a19e2d",
+        "trace": [
+          {
+            "kind": "def",
+            "lines": [
+              "  (SmallMachineSlow.scan D216.code 0 u_x)"
+            ],
+            "name": "C",
+            "statement": "def u_C (u_x : Nat) : Nat :=",
+            "uses": []
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  (SmallMachineSlow.scan D216.code 1 u_x)"
+            ],
+            "name": "A",
+            "statement": "def u_A (u_x : Nat) : Nat :=",
+            "uses": []
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  (SmallMachineSlow.scan D216.code 2 u_x)"
+            ],
+            "name": "B",
+            "statement": "def u_B (u_x : Nat) : Nat :=",
+            "uses": []
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  (SmallMachineSlow.tick D216.code u_x)"
+            ],
+            "name": "F",
+            "statement": "def u_F (u_x : Nat) : Nat :=",
+            "uses": []
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  (((u_x % 4) = 1) \u2228 ((u_x % 4) = 2))"
+            ],
+            "name": "good",
+            "statement": "def u_good (u_x : Nat) : Prop :=",
+            "uses": []
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  (\u2203 (u_n : Nat), (((SmallMachineSlow.run D216.code u_x u_n) = 0) \u2228 (u_good (SmallMachineSlow.run D216.code u_x u_n))))"
+            ],
+            "name": "entered",
+            "statement": "def u_entered (u_x : Nat) : Prop :=",
+            "uses": [
+              "good"
+            ]
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  (1 + ((1 - u_b) * u_a))"
+            ],
+            "name": "zStep",
+            "statement": "def u_zStep (u_b : Nat) (u_a : Nat) : Nat :=",
+            "uses": []
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  (D218.fold u_zStep 0 u_x)"
+            ],
+            "name": "zCount",
+            "statement": "def u_zCount (u_x : Nat) : Nat :=",
+            "uses": [
+              "zStep"
+            ]
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  (D220.countBits u_x)"
+            ],
+            "name": "D",
+            "statement": "def u_D (u_x : Nat) : Nat :=",
+            "uses": []
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  (1 - u_k)"
+            ],
+            "name": "heightInit",
+            "statement": "def u_heightInit (u_k : Nat) : Nat :=",
+            "uses": []
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  ((1 - (u_k * (1 - u_b))) * (1 + (u_tail (1 - u_k))))"
+            ],
+            "name": "heightRead",
+            "statement": "def u_heightRead (u_b : Nat) (u_tail : (Nat \u2192 Nat)) (u_k : Nat) : Nat :=",
+            "uses": []
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  (D218.fold u_heightRead u_heightInit u_x u_k)"
+            ],
+            "name": "height",
+            "statement": "def u_height (u_k : Nat) (u_x : Nat) : Nat :=",
+            "uses": [
+              "heightInit",
+              "heightRead"
+            ]
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  (u_height (u_x % 2) (u_x / 4))"
+            ],
+            "name": "H",
+            "statement": "def u_H (u_x : Nat) : Nat :=",
+            "uses": [
+              "height"
+            ]
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  (D220.insertA u_x)"
+            ],
+            "name": "V",
+            "statement": "def u_V (u_x : Nat) : Nat :=",
+            "uses": []
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  (D220.insertB u_x)"
+            ],
+            "name": "W",
+            "statement": "def u_W (u_x : Nat) : Nat :=",
+            "uses": []
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  ((u_x < 8) \u2228 (\u2203 (u_y : Nat), ((u_good u_y) \u2227 ((u_x = (u_V u_y)) \u2228 (u_x = (u_W u_y))))))"
+            ],
+            "name": "event",
+            "statement": "def u_event (u_x : Nat) : Prop :=",
+            "uses": [
+              "V",
+              "W",
+              "good"
+            ]
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  (\u2200 (u_x : Nat), ((u_good u_x) \u2192 (\u2203 (u_t : Nat), (u_event (SmallMachineSlow.run D216.code u_x u_t)))))"
+            ],
+            "name": "wait",
+            "statement": "def u_wait : Prop :=",
+            "uses": [
+              "event",
+              "good"
+            ]
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  (\u2200 (u_x : Nat), ((u_good u_x) \u2192 (\u2203 (u_m : Nat), (\u2200 (u_t : Nat), ((u_H (SmallMachineSlow.run D216.code u_x u_t)) \u2264 u_m)))))"
+            ],
+            "name": "boundH",
+            "statement": "def u_boundH : Prop :=",
+            "uses": [
+              "H",
+              "good"
+            ]
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  (\u2203 (u_t : Nat), ((SmallMachineSlow.run D216.code (SmallMachineSlow.run D216.code u_x u_t) 4) = (SmallMachineSlow.run D216.code u_x u_t)))"
+            ],
+            "name": "returns",
+            "statement": "def u_returns (u_x : Nat) : Prop :=",
+            "uses": []
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  (\u2200 (u_t : Nat), ((u_H (SmallMachineSlow.run D216.code u_x u_t)) \u2264 u_m))"
+            ],
+            "name": "under",
+            "statement": "def u_under (u_x : Nat) (u_m : Nat) : Prop :=",
+            "uses": [
+              "H"
+            ]
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  (\u2200 (u_x : Nat), ((u_good u_x) \u2192 (((u_D u_x) \u2264 u_a) \u2192 (u_returns u_x))))"
+            ],
+            "name": "closed",
+            "statement": "def u_closed (u_a : Nat) : Prop :=",
+            "uses": [
+              "D",
+              "good",
+              "returns"
+            ]
+          },
+          {
+            "kind": "def",
+            "lines": [
+              "  (\u2200 (u_x : Nat), ((u_good u_x) \u2192 (((u_D u_x) \u2264 u_a) \u2192 ((u_under u_x u_m) \u2192 (u_returns u_x)))))"
+            ],
+            "name": "inner",
+            "statement": "def u_inner (u_a : Nat) (u_m : Nat) : Prop :=",
+            "uses": [
+              "D",
+              "good",
+              "returns",
+              "under"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  apply Fin.ext",
+              "  change (((2 * u_y) % 2) = 0)",
+              "  omega"
+            ],
+            "name": "entryLow0",
+            "statement": "theorem u_entryLow0 (u_y : Nat) : ((SmallMachineSlow.low (2 * u_y)) = 0) := by",
+            "uses": []
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_hf : (SmallMachineSlow.Flushes D216.code) := by",
+              "    exact D216.valid",
+              "  have u_div : (((2 * u_y) / 2) = u_y) := by",
+              "    omega",
+              "  have u_digit : ((SmallMachineSlow.out D216.code 0 0) = 0) := by",
+              "    decide +kernel",
+              "  have u_go : ((SmallMachineSlow.next D216.code 0 0) = 0) := by",
+              "    decide +kernel",
+              "  unfold u_C",
+              "  rw [(SmallMachineSlow.scan_step u_hf), u_entryLow0, u_div, u_digit, u_go, Nat.zero_add]"
+            ],
+            "name": "C0",
+            "statement": "theorem u_C0 (u_y : Nat) : ((u_C (2 * u_y)) = (2 * (u_C u_y))) := by",
+            "uses": [
+              "C",
+              "entryLow0"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_hf : (SmallMachineSlow.Flushes D216.code) := by",
+              "    exact D216.valid",
+              "  have u_div : (((2 * u_y) / 2) = u_y) := by",
+              "    omega",
+              "  have u_digit : ((SmallMachineSlow.out D216.code 1 0) = 0) := by",
+              "    decide +kernel",
+              "  have u_go : ((SmallMachineSlow.next D216.code 1 0) = 2) := by",
+              "    decide +kernel",
+              "  unfold u_A u_B",
+              "  rw [(SmallMachineSlow.scan_step u_hf), u_entryLow0, u_div, u_digit, u_go, Nat.zero_add]"
+            ],
+            "name": "A0",
+            "statement": "theorem u_A0 (u_y : Nat) : ((u_A (2 * u_y)) = (2 * (u_B u_y))) := by",
+            "uses": [
+              "A",
+              "B",
+              "entryLow0"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_hf : (SmallMachineSlow.Flushes D216.code) := by",
+              "    exact D216.valid",
+              "  have u_div : (((2 * u_y) / 2) = u_y) := by",
+              "    omega",
+              "  have u_go : ((SmallMachineSlow.next D216.code 0 0) = 0) := by",
+              "    decide +kernel",
+              "  unfold u_F",
+              "  rw [(SmallMachineSlow.tick_step u_hf), u_entryLow0, u_div, u_go]",
+              "  rfl"
+            ],
+            "name": "entryTick0",
+            "statement": "theorem u_entryTick0 (u_y : Nat) : ((u_F (2 * u_y)) = (u_C u_y)) := by",
+            "uses": [
+              "C",
+              "F",
+              "entryLow0"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  apply Fin.ext",
+              "  change ((((2 * u_y) + 1) % 2) = 1)",
+              "  omega"
+            ],
+            "name": "entryLow1",
+            "statement": "theorem u_entryLow1 (u_y : Nat) : ((SmallMachineSlow.low ((2 * u_y) + 1)) = 1) := by",
+            "uses": []
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_hf : (SmallMachineSlow.Flushes D216.code) := by",
+              "    exact D216.valid",
+              "  have u_div : ((((2 * u_y) + 1) / 2) = u_y) := by",
+              "    omega",
+              "  have u_digit : ((SmallMachineSlow.out D216.code 0 1) = 1) := by",
+              "    decide +kernel",
+              "  have u_go : ((SmallMachineSlow.next D216.code 0 1) = 1) := by",
+              "    decide +kernel",
+              "  unfold u_C u_A",
+              "  rw [(SmallMachineSlow.scan_step u_hf), u_entryLow1, u_div, u_digit, u_go]"
+            ],
+            "name": "C1",
+            "statement": "theorem u_C1 (u_y : Nat) : ((u_C ((2 * u_y) + 1)) = (1 + (2 * (u_A u_y)))) := by",
+            "uses": [
+              "A",
+              "C",
+              "entryLow1"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_hf : (SmallMachineSlow.Flushes D216.code) := by",
+              "    exact D216.valid",
+              "  have u_div : ((((2 * u_y) + 1) / 2) = u_y) := by",
+              "    omega",
+              "  have u_digit : ((SmallMachineSlow.out D216.code 1 1) = 0) := by",
+              "    decide +kernel",
+              "  have u_go : ((SmallMachineSlow.next D216.code 1 1) = 0) := by",
+              "    decide +kernel",
+              "  unfold u_A u_C",
+              "  rw [(SmallMachineSlow.scan_step u_hf), u_entryLow1, u_div, u_digit, u_go, Nat.zero_add]"
+            ],
+            "name": "A1",
+            "statement": "theorem u_A1 (u_y : Nat) : ((u_A ((2 * u_y) + 1)) = (2 * (u_C u_y))) := by",
+            "uses": [
+              "A",
+              "C",
+              "entryLow1"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_hf : (SmallMachineSlow.Flushes D216.code) := by",
+              "    exact D216.valid",
+              "  have u_div : ((((2 * u_y) + 1) / 2) = u_y) := by",
+              "    omega",
+              "  have u_go : ((SmallMachineSlow.next D216.code 0 1) = 1) := by",
+              "    decide +kernel",
+              "  unfold u_F",
+              "  rw [(SmallMachineSlow.tick_step u_hf), u_entryLow1, u_div, u_go]",
+              "  rfl"
+            ],
+            "name": "entryTick1",
+            "statement": "theorem u_entryTick1 (u_y : Nat) : ((u_F ((2 * u_y) + 1)) = (u_A u_y)) := by",
+            "uses": [
+              "A",
+              "F",
+              "entryLow1"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  by_cases u_even : ((u_y % 2) = 0)",
+              "  \u00b7",
+              "    have u_eq : (u_y = (2 * (u_y / 2))) := by",
+              "      omega",
+              "    rw [u_eq, u_A0]",
+              "    omega",
+              "  \u00b7",
+              "    have u_eq : (u_y = ((2 * (u_y / 2)) + 1)) := by",
+              "      omega",
+              "    rw [u_eq, u_A1]",
+              "    omega"
+            ],
+            "name": "evenA",
+            "statement": "theorem u_evenA (u_y : Nat) : (((u_A u_y) % 2) = 0) := by",
+            "uses": [
+              "A",
+              "A0",
+              "A1"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  induction u_n with",
+              "  | zero =>",
+              "    rfl",
+              "  | succ u_k u_ih =>",
+              "    change ((SmallMachineSlow.tick D216.code (SmallMachineSlow.run D216.code u_x (u_m + u_k))) = (SmallMachineSlow.tick D216.code (SmallMachineSlow.run D216.code (SmallMachineSlow.run D216.code u_x u_m) u_k)))",
+              "    rw [u_ih]"
+            ],
+            "name": "runAdd",
+            "statement": "theorem u_runAdd (u_x : Nat) (u_m : Nat) (u_n : Nat) : ((SmallMachineSlow.run D216.code u_x (u_m + u_n)) = (SmallMachineSlow.run D216.code (SmallMachineSlow.run D216.code u_x u_m) u_n)) := by",
+            "uses": []
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  exact (D218.foldZero u_zStep 0)"
+            ],
+            "name": "zZero",
+            "statement": "theorem u_zZero : ((u_zCount 0) = 0) := by",
+            "uses": [
+              "zCount",
+              "zStep"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  unfold u_zCount",
+              "  rw [(D218.foldStep u_zStep 0 u_x u_pos)]",
+              "  unfold u_zStep",
+              "  omega"
+            ],
+            "name": "zPos",
+            "statement": "theorem u_zPos (u_x : Nat) (u_pos : (u_x > 0)) : ((u_zCount u_x) > 0) := by",
+            "uses": [
+              "zCount",
+              "zStep"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_lo : (((2 * u_y) % 2) = 0) := by",
+              "    omega",
+              "  have u_div : (((2 * u_y) / 2) = u_y) := by",
+              "    omega",
+              "  unfold u_zCount",
+              "  rw [(D218.foldStep u_zStep 0 (2 * u_y) (by omega)), u_lo, u_div]",
+              "  change ((1 + (1 * (u_zCount u_y))) = ((u_zCount u_y) + 1))",
+              "  omega"
+            ],
+            "name": "zEven",
+            "statement": "theorem u_zEven (u_y : Nat) (u_pos : (0 < u_y)) : ((u_zCount (2 * u_y)) = ((u_zCount u_y) + 1)) := by",
+            "uses": [
+              "zCount",
+              "zStep"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_lo : ((((2 * u_y) + 1) % 2) = 1) := by",
+              "    omega",
+              "  have u_div : ((((2 * u_y) + 1) / 2) = u_y) := by",
+              "    omega",
+              "  unfold u_zCount",
+              "  rw [(D218.foldStep u_zStep 0 ((2 * u_y) + 1) (by omega)), u_lo, u_div]",
+              "  change ((1 + (0 * (u_zCount u_y))) = 1)",
+              "  omega"
+            ],
+            "name": "zOdd",
+            "statement": "theorem u_zOdd (u_y : Nat) : ((u_zCount ((2 * u_y) + 1)) = 1) := by",
+            "uses": [
+              "zCount",
+              "zStep"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  induction u_x using Nat.strongRecOn with",
+              "  | ind u_u u_ih =>",
+              "    by_cases u_zero : (u_u = 0)",
+              "    \u00b7",
+              "      have u_base : ((u_C 0) = 0) := by",
+              "        decide +kernel",
+              "      rw [u_zero, u_base]",
+              "    \u00b7",
+              "      by_cases u_even : ((u_u % 2) = 0)",
+              "      \u00b7",
+              "        have u_tail := (u_ih (u_u / 2) (by omega))",
+              "        have u_pos := (u_zPos (u_u / 2) (by omega))",
+              "        have u_nonzero : (0 < (u_C (u_u / 2))) := by",
+              "          by_cases u_z : ((u_C (u_u / 2)) = 0)",
+              "          \u00b7",
+              "            rw [u_z, u_zZero] at u_tail",
+              "            omega",
+              "          \u00b7",
+              "            omega",
+              "        have u_eq : (u_u = (2 * (u_u / 2))) := by",
+              "          omega",
+              "        rw [u_eq, u_C0, (u_zEven (u_C (u_u / 2)) u_nonzero), (u_zEven (u_u / 2) (by omega)), u_tail]",
+              "      \u00b7",
+              "        have u_eq : (u_u = ((2 * (u_u / 2)) + 1)) := by",
+              "          omega",
+              "        rw [u_eq, u_C1]",
+              "        have u_comm : ((1 + (2 * (u_A (u_u / 2)))) = ((2 * (u_A (u_u / 2))) + 1)) := by",
+              "          omega",
+              "        rw [u_comm, u_zOdd, u_zOdd]"
+            ],
+            "name": "zCopy",
+            "statement": "theorem u_zCopy (u_x : Nat) : ((u_zCount (u_C u_x)) = (u_zCount u_x)) := by",
+            "uses": [
+              "A",
+              "C",
+              "C0",
+              "C1",
+              "zCount",
+              "zEven",
+              "zOdd",
+              "zPos",
+              "zZero"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  exact \u27e80, u_h\u27e9"
+            ],
+            "name": "entryNow",
+            "statement": "theorem u_entryNow (u_x : Nat) (u_h : ((u_x = 0) \u2228 (u_good u_x))) : (u_entered u_x) := by",
+            "uses": [
+              "entered",
+              "good"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  obtain \u27e8u_s, u_hs\u27e9 := u_h",
+              "  have u_eq : ((SmallMachineSlow.run D216.code u_x (1 + u_s)) = (SmallMachineSlow.run D216.code (u_F u_x) u_s)) := by",
+              "    exact (u_runAdd u_x 1 u_s)",
+              "  rw [\u2190 u_eq] at u_hs",
+              "  exact \u27e8(1 + u_s), u_hs\u27e9"
+            ],
+            "name": "entryLater",
+            "statement": "theorem u_entryLater (u_x : Nat) (u_h : (u_entered (u_F u_x))) : (u_entered u_x) := by",
+            "uses": [
+              "F",
+              "entered",
+              "runAdd"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  induction u_t with",
+              "  | zero =>",
+              "    intro u_u u_even u_bound",
+              "    by_cases u_zero : (u_u = 0)",
+              "    \u00b7",
+              "      exact (u_entryNow u_u (Or.inl u_zero))",
+              "    \u00b7",
+              "      have u_pos := (u_zPos u_u (by omega))",
+              "      omega",
+              "  | succ u_k u_ih =>",
+              "    intro u_u u_even u_bound",
+              "    by_cases u_zero : (u_u = 0)",
+              "    \u00b7",
+              "      exact (u_entryNow u_u (Or.inl u_zero))",
+              "    \u00b7",
+              "      by_cases u_two : ((u_u % 4) = 2)",
+              "      \u00b7",
+              "        exact (u_entryNow u_u (Or.inr (Or.inr u_two)))",
+              "      \u00b7",
+              "        have u_eq : (u_u = (2 * (u_u / 2))) := by",
+              "          omega",
+              "        have u_half : ((u_u / 2) = (2 * (u_u / 4))) := by",
+              "          omega",
+              "        have u_go : ((u_F u_u) = (u_C (u_u / 2))) := by",
+              "          have u_e := (u_entryTick0 (u_u / 2))",
+              "          rw [\u2190 u_eq] at u_e",
+              "          exact u_e",
+              "        have u_par : (((u_F u_u) % 2) = 0) := by",
+              "          rw [u_go, u_half, u_C0]",
+              "          omega",
+              "        have u_drop := (u_zEven (u_u / 2) (by omega))",
+              "        rw [\u2190 u_eq] at u_drop",
+              "        have u_size : ((u_zCount (u_F u_u)) \u2264 u_k) := by",
+              "          rw [u_go, u_zCopy]",
+              "          omega",
+              "        exact (u_entryLater u_u (u_ih (u_F u_u) u_par u_size))"
+            ],
+            "name": "entryEven",
+            "statement": "theorem u_entryEven (u_t : Nat) : (\u2200 (u_u : Nat), (((u_u % 2) = 0) \u2192 (((u_zCount u_u) \u2264 u_t) \u2192 (u_entered u_u)))) := by",
+            "uses": [
+              "C",
+              "C0",
+              "F",
+              "entered",
+              "entryLater",
+              "entryNow",
+              "entryTick0",
+              "zCopy",
+              "zCount",
+              "zEven",
+              "zPos"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  by_cases u_even : ((u_x % 2) = 0)",
+              "  \u00b7",
+              "    exact (u_entryEven (u_zCount u_x) u_x u_even (Nat.le_refl (u_zCount u_x)))",
+              "  \u00b7",
+              "    have u_eq : (u_x = ((2 * (u_x / 2)) + 1)) := by",
+              "      omega",
+              "    have u_par : (((u_F u_x) % 2) = 0) := by",
+              "      rw [u_eq, u_entryTick1, u_evenA]",
+              "    exact (u_entryLater u_x (u_entryEven (u_zCount (u_F u_x)) (u_F u_x) u_par (Nat.le_refl (u_zCount (u_F u_x)))))"
+            ],
+            "name": "entry",
+            "statement": "theorem u_entry (u_x : Nat) : (\u2203 (u_n : Nat), (((SmallMachineSlow.run D216.code u_x u_n) = 0) \u2228 (u_good (SmallMachineSlow.run D216.code u_x u_n)))) := by",
+            "uses": [
+              "F",
+              "entryEven",
+              "entryLater",
+              "entryTick1",
+              "evenA",
+              "good",
+              "zCount"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  by_cases u_empty : (u_x = 0)",
+              "  \u00b7",
+              "    rw [u_empty]",
+              "    decide +kernel",
+              "  \u00b7",
+              "    have u_lo : (((2 * u_x) % 2) = 0) := by",
+              "      omega",
+              "    have u_hi : (((2 * u_x) / 2) = u_x) := by",
+              "      omega",
+              "    unfold u_height",
+              "    rw [(D218.foldStep u_heightRead u_heightInit (2 * u_x) (by omega)), u_lo, u_hi]",
+              "    change ((1 * (1 + (u_height 1 u_x))) = (1 + (u_height 1 u_x)))",
+              "    omega"
+            ],
+            "name": "height00",
+            "statement": "theorem u_height00 (u_x : Nat) : ((u_height 0 (2 * u_x)) = (1 + (u_height 1 u_x))) := by",
+            "uses": [
+              "height",
+              "heightInit",
+              "heightRead"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_lo : ((((2 * u_x) + 1) % 2) = 1) := by",
+              "    omega",
+              "  have u_hi : ((((2 * u_x) + 1) / 2) = u_x) := by",
+              "    omega",
+              "  unfold u_height",
+              "  rw [(D218.foldStep u_heightRead u_heightInit ((2 * u_x) + 1) (by omega)), u_lo, u_hi]",
+              "  change ((1 * (1 + (u_height 1 u_x))) = (1 + (u_height 1 u_x)))",
+              "  omega"
+            ],
+            "name": "height01",
+            "statement": "theorem u_height01 (u_x : Nat) : ((u_height 0 ((2 * u_x) + 1)) = (1 + (u_height 1 u_x))) := by",
+            "uses": [
+              "height",
+              "heightInit",
+              "heightRead"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_lo : ((((2 * u_x) + 1) % 2) = 1) := by",
+              "    omega",
+              "  have u_hi : ((((2 * u_x) + 1) / 2) = u_x) := by",
+              "    omega",
+              "  unfold u_height",
+              "  rw [(D218.foldStep u_heightRead u_heightInit ((2 * u_x) + 1) (by omega)), u_lo, u_hi]",
+              "  change ((1 * (1 + (u_height 0 u_x))) = (1 + (u_height 0 u_x)))",
+              "  omega"
+            ],
+            "name": "height11",
+            "statement": "theorem u_height11 (u_x : Nat) : ((u_height 1 ((2 * u_x) + 1)) = (1 + (u_height 0 u_x))) := by",
+            "uses": [
+              "height",
+              "heightInit",
+              "heightRead"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_par : ((((4 * u_y) + 1) % 2) = 1) := by",
+              "    omega",
+              "  have u_div : ((((4 * u_y) + 1) / 4) = u_y) := by",
+              "    omega",
+              "  unfold u_H",
+              "  rw [u_par, u_div]"
+            ],
+            "name": "level1",
+            "statement": "theorem u_level1 (u_y : Nat) : ((u_H ((4 * u_y) + 1)) = (u_height 1 u_y)) := by",
+            "uses": [
+              "H",
+              "height"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_par : ((((4 * u_y) + 2) % 2) = 0) := by",
+              "    omega",
+              "  have u_div : ((((4 * u_y) + 2) / 4) = u_y) := by",
+              "    omega",
+              "  unfold u_H",
+              "  rw [u_par, u_div]"
+            ],
+            "name": "level2",
+            "statement": "theorem u_level2 (u_y : Nat) : ((u_H ((4 * u_y) + 2)) = (u_height 0 u_y)) := by",
+            "uses": [
+              "H",
+              "height"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  exact (D220.stepClosed u_x u_ok)"
+            ],
+            "name": "nextGood",
+            "statement": "theorem u_nextGood (u_x : Nat) (u_ok : (u_good u_x)) : (u_good (u_F u_x)) := by",
+            "uses": [
+              "F",
+              "good"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  exact (D220.countDrop u_x u_ok)"
+            ],
+            "name": "drop",
+            "statement": "theorem u_drop (u_x : Nat) (u_ok : (u_good u_x)) : ((u_D (u_F u_x)) \u2264 (u_D u_x)) := by",
+            "uses": [
+              "D",
+              "F",
+              "good"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  induction u_t with",
+              "  | zero =>",
+              "    exact \u27e8u_ok, (Nat.le_refl (u_D u_x))\u27e9",
+              "  | succ u_j u_ih =>",
+              "    obtain \u27e8u_prev, u_le\u27e9 := u_ih",
+              "    exact \u27e8(u_nextGood _ u_prev), (Nat.le_trans (u_drop _ u_prev) u_le)\u27e9"
+            ],
+            "name": "stays",
+            "statement": "theorem u_stays (u_x : Nat) (u_t : Nat) (u_ok : (u_good u_x)) : ((u_good (SmallMachineSlow.run D216.code u_x u_t)) \u2227 ((u_D (SmallMachineSlow.run D216.code u_x u_t)) \u2264 (u_D u_x))) := by",
+            "uses": [
+              "D",
+              "drop",
+              "good",
+              "nextGood"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_lowPair : ((((4 * u_y) + 1) % 4) = 1) := by",
+              "    omega",
+              "  have u_high : ((((4 * u_y) + 1) / 4) = u_y) := by",
+              "    omega",
+              "  unfold u_W D220.insertB",
+              "  rw [u_lowPair, u_high]",
+              "  change (((32 * u_y) + 14) = ((4 * ((2 * ((2 * (2 * u_y)) + 1)) + 1)) + 2))",
+              "  omega"
+            ],
+            "name": "shapeW1",
+            "statement": "theorem u_shapeW1 (u_y : Nat) : ((u_W ((4 * u_y) + 1)) = ((4 * ((2 * ((2 * (2 * u_y)) + 1)) + 1)) + 2)) := by",
+            "uses": [
+              "W"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  rw [u_shapeW1, u_level2, u_level1, u_height01, u_height11, u_height00]",
+              "  omega"
+            ],
+            "name": "HW1",
+            "statement": "theorem u_HW1 (u_y : Nat) : ((u_H (u_W ((4 * u_y) + 1))) = ((u_H ((4 * u_y) + 1)) + 3)) := by",
+            "uses": [
+              "H",
+              "W",
+              "height00",
+              "height01",
+              "height11",
+              "level1",
+              "level2",
+              "shapeW1"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_lowPair : ((((4 * u_y) + 2) % 4) = 2) := by",
+              "    omega",
+              "  have u_high : ((((4 * u_y) + 2) / 4) = u_y) := by",
+              "    omega",
+              "  unfold u_W D220.insertB",
+              "  rw [u_lowPair, u_high]",
+              "  change (((32 * u_y) + 21) = ((4 * ((2 * (2 * ((2 * u_y) + 1))) + 1)) + 1))",
+              "  omega"
+            ],
+            "name": "shapeW2",
+            "statement": "theorem u_shapeW2 (u_y : Nat) : ((u_W ((4 * u_y) + 2)) = ((4 * ((2 * (2 * ((2 * u_y) + 1))) + 1)) + 1)) := by",
+            "uses": [
+              "W"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  rw [u_shapeW2, u_level1, u_level2, u_height11, u_height00, u_height11]",
+              "  omega"
+            ],
+            "name": "HW2",
+            "statement": "theorem u_HW2 (u_y : Nat) : ((u_H (u_W ((4 * u_y) + 2))) = ((u_H ((4 * u_y) + 2)) + 3)) := by",
+            "uses": [
+              "H",
+              "W",
+              "height00",
+              "height11",
+              "level1",
+              "level2",
+              "shapeW2"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  exact (D220.commuteA u_x u_ok)"
+            ],
+            "name": "pushV",
+            "statement": "theorem u_pushV (u_x : Nat) (u_ok : (u_good u_x)) : ((u_F (u_V u_x)) = (u_V (u_F u_x))) := by",
+            "uses": [
+              "F",
+              "V",
+              "good"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  exact (D220.chargeA u_x u_ok)"
+            ],
+            "name": "DV",
+            "statement": "theorem u_DV (u_x : Nat) (u_ok : (u_good u_x)) : ((u_D (u_V u_x)) = ((u_D u_x) + 1)) := by",
+            "uses": [
+              "D",
+              "V",
+              "good"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  induction u_t with",
+              "  | zero =>",
+              "    rfl",
+              "  | succ u_j u_ih =>",
+              "    change ((u_F (SmallMachineSlow.run D216.code (u_V u_x) u_j)) = (u_V (u_F (SmallMachineSlow.run D216.code u_x u_j))))",
+              "    rw [u_ih, (u_pushV _ (And.left (u_stays u_x u_j u_ok)))]"
+            ],
+            "name": "runV",
+            "statement": "theorem u_runV (u_x : Nat) (u_t : Nat) (u_ok : (u_good u_x)) : ((SmallMachineSlow.run D216.code (u_V u_x) u_t) = (u_V (SmallMachineSlow.run D216.code u_x u_t))) := by",
+            "uses": [
+              "F",
+              "V",
+              "good",
+              "pushV",
+              "stays"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  exact (D220.commuteB u_x u_ok)"
+            ],
+            "name": "pushW",
+            "statement": "theorem u_pushW (u_x : Nat) (u_ok : (u_good u_x)) : ((u_F (u_W u_x)) = (u_W (u_F u_x))) := by",
+            "uses": [
+              "F",
+              "W",
+              "good"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  exact (D220.ignoreB u_x u_ok)"
+            ],
+            "name": "DW",
+            "statement": "theorem u_DW (u_x : Nat) (u_ok : (u_good u_x)) : ((u_D (u_W u_x)) = ((u_D u_x) + 0)) := by",
+            "uses": [
+              "D",
+              "W",
+              "good"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  unfold u_good at u_ok",
+              "  rcases u_ok with u_res | u_res",
+              "  \u00b7",
+              "    have u_eqn : (u_x = ((4 * (u_x / 4)) + 1)) := by",
+              "      omega",
+              "    rw [u_eqn]",
+              "    apply u_HW1",
+              "  \u00b7",
+              "    have u_eqn : (u_x = ((4 * (u_x / 4)) + 2)) := by",
+              "      omega",
+              "    rw [u_eqn]",
+              "    apply u_HW2"
+            ],
+            "name": "HW",
+            "statement": "theorem u_HW (u_x : Nat) (u_ok : (u_good u_x)) : ((u_H (u_W u_x)) = ((u_H u_x) + 3)) := by",
+            "uses": [
+              "H",
+              "HW1",
+              "HW2",
+              "W",
+              "good"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  induction u_t with",
+              "  | zero =>",
+              "    rfl",
+              "  | succ u_j u_ih =>",
+              "    change ((u_F (SmallMachineSlow.run D216.code (u_W u_x) u_j)) = (u_W (u_F (SmallMachineSlow.run D216.code u_x u_j))))",
+              "    rw [u_ih, (u_pushW _ (And.left (u_stays u_x u_j u_ok)))]"
+            ],
+            "name": "runW",
+            "statement": "theorem u_runW (u_x : Nat) (u_t : Nat) (u_ok : (u_good u_x)) : ((SmallMachineSlow.run D216.code (u_W u_x) u_t) = (u_W (SmallMachineSlow.run D216.code u_x u_t))) := by",
+            "uses": [
+              "F",
+              "W",
+              "good",
+              "pushW",
+              "stays"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  obtain \u27e8u_j, u_ret\u27e9 := u_hit",
+              "  unfold u_returns",
+              "  apply (Exists.intro (u_t + u_j))",
+              "  rw [u_runAdd]",
+              "  exact u_ret"
+            ],
+            "name": "later",
+            "statement": "theorem u_later (u_x : Nat) (u_t : Nat) (u_hit : (u_returns (SmallMachineSlow.run D216.code u_x u_t))) : (u_returns u_x) := by",
+            "uses": [
+              "returns",
+              "runAdd"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_table : (\u2200 (u_y : Nat), (((((u_y = 1) \u2228 (u_y = 2)) \u2228 (u_y = 5)) \u2228 (u_y = 6)) \u2192 ((SmallMachineSlow.run D216.code u_y 4) = u_y))) := by",
+              "    intro u_y u_hy",
+              "    by_cases u_at1 : (u_y = 1)",
+              "    \u00b7",
+              "      rw [u_at1]",
+              "      decide +kernel",
+              "    \u00b7",
+              "      by_cases u_at2 : (u_y = 2)",
+              "      \u00b7",
+              "        rw [u_at2]",
+              "        decide +kernel",
+              "      \u00b7",
+              "        by_cases u_at5 : (u_y = 5)",
+              "        \u00b7",
+              "          rw [u_at5]",
+              "          decide +kernel",
+              "        \u00b7",
+              "          have u_eqn : (u_y = 6) := by",
+              "            omega",
+              "          rw [u_eqn]",
+              "          decide +kernel",
+              "  unfold u_good at u_ok",
+              "  exact \u27e80, (u_table u_x (by omega))\u27e9"
+            ],
+            "name": "endings",
+            "statement": "theorem u_endings (u_x : Nat) (u_ok : (u_good u_x)) (u_small : (u_x < 8)) : (u_returns u_x) := by",
+            "uses": [
+              "good",
+              "returns"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  obtain \u27e8u_j, u_hit\u27e9 := u_ret",
+              "  unfold u_returns",
+              "  apply (Exists.intro u_j)",
+              "  rw [(u_runV u_y u_j u_ok), (u_runV _ 4 (And.left (u_stays u_y u_j u_ok))), u_hit]"
+            ],
+            "name": "liftV",
+            "statement": "theorem u_liftV (u_y : Nat) (u_ok : (u_good u_y)) (u_ret : (u_returns u_y)) : (u_returns (u_V u_y)) := by",
+            "uses": [
+              "V",
+              "good",
+              "returns",
+              "runV",
+              "stays"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  obtain \u27e8u_j, u_hit\u27e9 := u_ret",
+              "  unfold u_returns",
+              "  apply (Exists.intro u_j)",
+              "  rw [(u_runW u_y u_j u_ok), (u_runW _ 4 (And.left (u_stays u_y u_j u_ok))), u_hit]"
+            ],
+            "name": "liftW",
+            "statement": "theorem u_liftW (u_y : Nat) (u_ok : (u_good u_y)) (u_ret : (u_returns u_y)) : (u_returns (u_W u_y)) := by",
+            "uses": [
+              "W",
+              "good",
+              "returns",
+              "runW",
+              "stays"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  intro u_j",
+              "  have u_le := (u_cap (u_t + u_j))",
+              "  rw [u_runAdd, u_hit, (u_runW u_y u_j u_ok), (u_HW _ (And.left (u_stays u_y u_j u_ok)))] at u_le",
+              "  exact u_le"
+            ],
+            "name": "shorter",
+            "statement": "theorem u_shorter (u_x : Nat) (u_t : Nat) (u_y : Nat) (u_m : Nat) (u_ok : (u_good u_y)) (u_hit : ((SmallMachineSlow.run D216.code u_x u_t) = (u_W u_y))) (u_cap : (u_under u_x u_m)) : (\u2200 (u_j : Nat), (((u_H (SmallMachineSlow.run D216.code u_y u_j)) + 3) \u2264 u_m)) := by",
+            "uses": [
+              "H",
+              "HW",
+              "W",
+              "good",
+              "runAdd",
+              "runW",
+              "stays",
+              "under"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  intro u_x u_ok u_cost u_cap",
+              "  obtain \u27e8u_t, u_ev\u27e9 := (u_waits u_x u_ok)",
+              "  obtain \u27e8u_now, u_le\u27e9 := (u_stays u_x u_t u_ok)",
+              "  apply (u_later u_x u_t)",
+              "  rcases u_ev with u_caseOf | u_caseOf",
+              "  \u00b7",
+              "    exact (u_endings _ u_now u_caseOf)",
+              "  \u00b7",
+              "    obtain \u27e8u_y, u_pos, u_block\u27e9 := u_caseOf",
+              "    rcases u_block with u_hit | u_hit",
+              "    \u00b7",
+              "      rw [u_hit, (u_DV u_y u_pos)] at u_le",
+              "      rw [u_hit]",
+              "      exact (u_liftV u_y u_pos (u_fewer (u_D u_y) (by omega) u_y u_pos (Nat.le_refl (u_D u_y))))",
+              "    \u00b7",
+              "      have u_strict := (u_shorter u_x u_t u_y u_m u_pos u_hit u_cap)",
+              "      have u_room := (u_strict 0)",
+              "      have u_short : (u_under u_y (u_m - 3)) := by",
+              "        intro u_j",
+              "        have u_v := (u_strict u_j)",
+              "        omega",
+              "      rw [u_hit, (u_DW u_y u_pos)] at u_le",
+              "      rw [u_hit]",
+              "      exact (u_liftW u_y u_pos (u_lower (u_m - 3) (by omega) u_y u_pos (by omega) u_short))"
+            ],
+            "name": "shrink",
+            "statement": "theorem u_shrink (u_waits : u_wait) (u_a : Nat) (u_m : Nat) (u_fewer : (\u2200 (u_i : Nat), ((u_i < u_a) \u2192 (u_closed u_i)))) (u_lower : (\u2200 (u_j : Nat), ((u_j < u_m) \u2192 (u_inner u_a u_j)))) : (u_inner u_a u_m) := by",
+            "uses": [
+              "D",
+              "DV",
+              "DW",
+              "closed",
+              "endings",
+              "inner",
+              "later",
+              "liftV",
+              "liftW",
+              "shorter",
+              "stays",
+              "under",
+              "wait"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  induction u_a using Nat.strongRecOn with",
+              "  | ind u_i u_fewer =>",
+              "    have u_within : (\u2200 (u_m : Nat), (u_inner u_i u_m)) := by",
+              "      intro u_m",
+              "      induction u_m using Nat.strongRecOn with",
+              "      | ind u_j u_lower =>",
+              "        exact (u_shrink u_waits u_i u_j u_fewer u_lower)",
+              "    intro u_x u_ok u_cost",
+              "    obtain \u27e8u_m, u_cap\u27e9 := (u_bounded u_x u_ok)",
+              "    exact (u_within u_m u_x u_ok u_cost u_cap)"
+            ],
+            "name": "close",
+            "statement": "theorem u_close (u_waits : u_wait) (u_bounded : u_boundH) (u_a : Nat) : (u_closed u_a) := by",
+            "uses": [
+              "boundH",
+              "closed",
+              "inner",
+              "shrink",
+              "wait"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  obtain \u27e8u_t, u_hit\u27e9 := (u_entry u_x)",
+              "  apply (u_later u_x u_t)",
+              "  rcases u_hit with u_caseOf | u_caseOf",
+              "  \u00b7",
+              "    rw [u_caseOf]",
+              "    have u_fixed : ((SmallMachineSlow.run D216.code 0 4) = 0) := by",
+              "      decide +kernel",
+              "    exact \u27e80, u_fixed\u27e9",
+              "  \u00b7",
+              "    exact (u_close u_waits u_bounded (u_D (SmallMachineSlow.run D216.code u_x u_t)) _ u_caseOf (Nat.le_refl _))"
+            ],
+            "name": "allFour",
+            "statement": "theorem u_allFour (u_waits : u_wait) (u_bounded : u_boundH) (u_x : Nat) : (u_returns u_x) := by",
+            "uses": [
+              "D",
+              "boundH",
+              "close",
+              "entry",
+              "later",
+              "returns",
+              "wait"
+            ]
+          },
+          {
+            "kind": "premise",
+            "lines": [
+              "  (u_wait \u2227 u_boundH)"
+            ],
+            "name": "pending",
+            "statement": "def pending : Prop :=",
+            "uses": [
+              "boundH",
+              "wait"
+            ]
+          },
+          {
+            "kind": "goal",
+            "lines": [
+              "  intro u_premises",
+              "  obtain \u27e8u_waits, u_bounded\u27e9 := u_premises",
+              "  constructor",
+              "  exact D216.valid",
+              "  intro u_x",
+              "  obtain \u27e8u_t, u_ret\u27e9 := (u_allFour u_waits u_bounded u_x)",
+              "  have u_hit : ((SmallMachineSlow.run D216.code u_x (u_t + 4)) = (SmallMachineSlow.run D216.code u_x u_t)) := by",
+              "    rw [u_runAdd]",
+              "    exact u_ret",
+              "  exact \u27e8u_t, (u_t + 4), (by omega), (Eq.symm u_hit)\u27e9"
+            ],
+            "name": "accepted",
+            "statement": "theorem accepted : pending \u2192 D216.Target := by",
+            "uses": [
+              "allFour",
+              "runAdd"
+            ]
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "no-block",
+      "label": "13814 \u00b7 No block fit",
+      "proposal": {
+        "kind": "block",
+        "limit": 3,
+        "pick": 0,
+        "width": 2
+      },
+      "result": {
+        "args": null,
+        "coverage": false,
+        "obligations": [],
+        "proposal_sha256": "94d0c4cac331c197f24fac674fee297ed2be87a7d9b105ebc1f3c67b0651370a",
+        "reason": "No fit under these local certificate conditions.",
+        "status": "miss",
+        "target_sha256": "42a2064b2046374e2186bbbde82cf65f3290d64c9ceaaf32daa2e1c35944f44d",
+        "trace": [
+          {
+            "blocks": [],
+            "fits": 0,
+            "limit": 3,
+            "roots": 224,
+            "tested": 0,
+            "width": 2
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "no-counter",
+      "label": "25902 \u00b7 Blocks alone",
+      "proposal": {
+        "kind": "counter",
+        "limit": 3,
+        "pick": 0,
+        "width": 2
+      },
+      "result": {
+        "args": null,
+        "coverage": false,
+        "obligations": [],
+        "proposal_sha256": "0f11db0e602a0a556f7c43576387fc5a2556ce3e259bf532a88c5713b6c87713",
+        "reason": "No fit under these local certificate conditions.",
+        "status": "miss",
+        "target_sha256": "833160142c4f21530276143271c4e6797aca5b5aaa0d17d78b537c50cd9d04c6",
+        "trace": [
+          {
+            "blocks": [
+              {
+                "length": 2,
+                "map": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    11
+                  ],
+                  [
+                    3,
+                    15
+                  ]
+                ]
+              },
+              {
+                "length": 2,
+                "map": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    3,
+                    15
+                  ]
+                ]
+              },
+              {
+                "length": 2,
+                "map": [
+                  [
+                    1,
+                    7
+                  ],
+                  [
+                    3,
+                    15
+                  ]
+                ]
+              },
+              {
+                "length": 2,
+                "map": [
+                  [
+                    1,
+                    13
+                  ],
+                  [
+                    3,
+                    15
+                  ]
+                ]
+              },
+              {
+                "length": 2,
+                "map": [
+                  [
+                    1,
+                    15
+                  ],
+                  [
+                    3,
+                    15
+                  ]
+                ]
+              },
+              {
+                "length": 2,
+                "map": [
+                  [
+                    2,
+                    10
+                  ],
+                  [
+                    3,
+                    15
+                  ]
+                ]
+              },
+              {
+                "length": 2,
+                "map": [
+                  [
+                    2,
+                    11
+                  ],
+                  [
+                    3,
+                    15
+                  ]
+                ]
+              },
+              {
+                "length": 2,
+                "map": [
+                  [
+                    2,
+                    14
+                  ],
+                  [
+                    3,
+                    15
+                  ]
+                ]
+              },
+              {
+                "length": 2,
+                "map": [
+                  [
+                    3,
+                    15
+                  ]
+                ]
+              }
+            ],
+            "fits": 0,
+            "limit": 3,
+            "roots": 224,
+            "tested": 1024,
+            "width": 2
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "format": "oel.d220.search.v1"
+}

@@ -12,9 +12,10 @@ def _fit(task, plan):
     """Only a checked positive answer will receive credit from the caller."""
     if task["goal"] != "cycles" or d216lean.number(task["rows"]) not in d216.PRACTICE:
         return _result("unsupported", "This search requires a practice repetition task.")
-    from . import d217lock, d217window
+    from . import d217lock, d217window, d220search
     kind = plan["kind"]
-    method = {"sketch": d217sketch, "window": d217window, "lock": d217lock}[kind]
+    method = {"sketch": d217sketch, "window": d217window, "lock": d217lock,
+              "block": d220search, "counter": d220search}[kind]
     try:
         method.validate(plan)
     except ValueError as exc:
@@ -24,7 +25,10 @@ def _fit(task, plan):
     except d216gate.ResourceLimit as exc:
         return _result("resource", str(exc))
     if result["status"] == "miss":
-        if kind == "window":
+        if kind in ("block", "counter"):
+            why = ("No such index among the fits." if result["trace"][0]["fits"]
+                   else "No fit under these local certificate conditions.")
+        elif kind == "window":
             why = "The recorded input exceeds this width window."
         elif kind == "lock":
             why = "No independent low prefix with this width and first return."
@@ -35,7 +39,8 @@ def _fit(task, plan):
         return _result("miss", why, result["trace"])
     if result["status"] != "candidate" or result["args"] is None:
         raise RuntimeError("inconsistent search response")
-    for key in (("width", "period") if kind == "lock" else ("gap",)):
+    keys = {"lock": ("width", "period"), "block": ("width",), "counter": ("width",)}
+    for key in keys.get(kind, ("gap",)):
         if result["args"][key] != plan[key]:
             raise RuntimeError("evidence belongs to another search")
     return result
@@ -49,12 +54,17 @@ def _check(task, proposal, *, credit=False):
     if type(proposal) is not dict or type(proposal.get("kind")) is not str:
         return _result("rejected", "Expected one proposal kind.")
     kind = proposal["kind"]
-    if kind in ("sketch", "window", "lock"):
+    if kind in ("sketch", "window", "lock", "block", "counter"):
         from . import d217lock, d217window
         fit = _fit(task, proposal)
         if fit["status"] != "candidate":
             return fit
         try:
+            if kind in ("block", "counter"):
+                from . import d220lean
+                d220lean.verify(task, proposal, fit["args"])
+                return _result("partial", "Lean verified local laws. This plan does not prove repetition.",
+                               fit["trace"], fit["args"])
             if kind == "lock":
                 d217lock.verify(task, fit["args"])
                 return _result("partial", "Lean verified a low-prefix return. The upper bits remain open.",
