@@ -2,7 +2,7 @@
 
 [Wolfram notebook](../wolfram/RuleExaminer.nb) · [Experiment and costs](Examiner-plan.md) · [Calibration report](../examples/d2/examiner/report.json) · [Claude's design request](https://github.com/smangano/numlogic/blob/541970dd/MESSAGE_BOARD.md#L27248-L27272)
 
-**The examiner reproduced 21 of 30 public bounds using the evidence we already had.** It also verified a synthetic example and gave zero credit to eight misleading or incomplete submissions. We are testing whether we can examine a proposed idea without choosing its mathematical content in advance. No model has tried to invent a rule here.
+**The examiner reproduced 24 of 30 public bounds.** A second check started from the six transition rows of each of 13 of those machines and found certificates for all 13 with a single search program. The other controls include a synthetic example and eight misleading or incomplete submissions that earned zero credit. We are testing whether we can examine a proposed idea without choosing its mathematical content in advance. No model has tried to invent a rule here.
 
 ## A worked example
 
@@ -28,6 +28,35 @@ python3 -B -S d2.py examine --rule "$p/combined.json" --evidence "$p/27736.json"
 
 The first command returns an accepted rule with zero table credit. Copy its `ruleDigest` into `--expect-digest` on a later call to require identical elaborated terms. The examiner rechecks the rule and compares the digest before opening the evidence file. Only a successful application returns `proved` with `credit: true`. Credit means a verified bound on that instance. The examiner never awards originality.
 
+## Search programs
+
+The second submission can be a small program. The model would have to explain how to search for a certificate, which can be much easier than predicting the exact numbers in it. The examiner accepts the rule and checks its digest first. It then reads the entire program once, records its SHA-256 digest and runs those same bytes separately on each assigned table. This path always uses the basic proof library. For the same restriction on a standalone rule check, use `--bare`.
+
+```sh
+p=examples/d2/examiner
+r=../claude/review/checks/oel-examiner/rule.json
+python3 -B -S d2.py examine --rule "$p/erase.json" --search "$p/EraseSearch.lean" --rung pilot
+python3 -B -S d2.py examine --bare --rule "$r"
+python3 -B -S d2.py examine --rule "$r" --search "$p/PriceSearch.lean" --table 11502
+python3 -B -S d2.py examine --rule "$r" --search "$p/PriceSearch.lean" --rung intermediate
+python3 -B -S d2.py examine --plan
+```
+
+Provide a UTF-8 Lean file defining a function like the [pilot finder](../examples/d2/examiner/EraseSearch.lean).
+
+```lean
+def search (rows : List (List Nat)) : Option (List (List Int)) :=
+  if rows.all (fun row => row[1]? == some 0) then some [] else none
+```
+
+The six rows are ordered by `2*q + b` and each contains `[nextState, outputBit]`. The host supplies no code number, proof, other table or archived certificate. Of course the rows identify the table. A human must still check for disguised lookups. The wrapper imports `ExamLP` and `Lean.Data.Json`. It serializes the result to a private file. `none` records a miss. `some []` asks Lean to check the empty witness. The host accepts only bounded integer rows and supplies the table number itself. No finder code, imports or claimed verdict enters the evidence proof. Even if the program fabricates its output the original theorem must apply.
+
+The optional [linear solver](../lean/ExamLP.lean) takes `ExamLP.solve n constraints`. Each constraint is a pair of a list of `(variable index, coefficient)` terms and an integer upper bound on their sum. Variables are nonnegative integers indexed from zero. The helper uses exact pivots, tries clearing denominators and rounding, and checks candidates against the input inequalities. It stops at 256 variables, 1,024 constraints or 4,096 pivots. A miss is inconclusive. The examiner never relies on the solver's correctness.
+
+[Claude’s one-tick rule](../../claude/review/checks/oel-examiner/README.md) serves as the intermediate control. Our [Lean finder](../examples/d2/examiner/PriceSearch.lean) implements the idea of [his Python search](../../claude/review/checks/oel-examiner/find.py). Enumerate 229 possible readers with up to three states, build price inequalities for reachable triples and return the first solution. The program recomputed all 13 certificates from the rows. On 10257 and 25902 the integer answers differ from the archived ones. Lean accepted them all. Removing a required credit on 11502 failed in the kernel. In the notebook, **Search → 11502 → First input 0 → Lower by one** shows a smaller edit that breaks one inequality.
+
+`--rung pilot` tests only synthetic 0. `--rung intermediate` retains individual outcomes for all 13 assignments and reports credit for at least one verified instance. An unavailable sandbox aborts. A timeout or failed check stays visible alongside any successes. These are offline checks. The [experiment plan](Examiner-plan.md) requires separate review and authorization between stages.
+
 ## What is submitted?
 
 The [driver](../oel/examiner.py) accepts one UTF-8 JSON object with exactly three fields.
@@ -43,7 +72,7 @@ The [driver](../oel/examiner.py) accepts one UTF-8 JSON object with exactly thre
   ∀ x : Nat, ∃ b : Nat, ∀ t : Nat, SmallMachineSlow.run c x t ≤ b
 ```
 
-Every table and every possible witness must satisfy the implication. Each starting value gets its own finite bound, uniform in time. A check that needs a well-behaved zero tail must verify that condition itself. The conclusion cannot be weakened to one seed, finitely many ticks, or a disjunction. The second file has exactly `code` and `data`. The code packs the six rows in base six as in [SmallMachineSlow](../../lean/SmallMachineSlow.lean#L16-L29). Data is an array of integer arrays. A table proof contains no new tactics or theorem text from the proposer.
+Every table and every possible witness must satisfy the implication. Each starting value gets its own finite bound, uniform in time. A check that needs a well-behaved zero tail must verify that condition itself. The conclusion cannot be weakened to one seed, finitely many ticks, or a disjunction. For a direct witness, the second file has exactly `code` and `data`. The code packs the six rows in base six as in [SmallMachineSlow](../../lean/SmallMachineSlow.lean#L16-L29). Data is an array of integer arrays. A table proof contains no new tactics or theorem text from the proposer.
 
 Only the [30 published codes](../examples/d2/d222/tasks.json) and synthetic controls 0 and 27736 are eligible. The program never constructs a population split. General submissions see the pinned generic scanner prefix, bound, pump and growth modules. The three exact supplied calibration fixtures additionally see the [generic control library](../lean/ExamControls.lean). A future blind trial must use the basic library only. There is no interface for adding an import or changing the host theorem.
 
@@ -61,11 +90,13 @@ The two-term format admits definitions through lambda terms, local bindings and 
 
 | Rule | What the finite data establish | New replay |
 |---|---|---:|
-| Price | A positive digit cost with a fixed return time and a closed set of bounds for unread suffixes | 20 public tables |
+| Price | A positive digit cost with a fixed return time and a closed set of bounds for unread suffixes | 23 public tables |
 | Width block | A finite tree of column states preserves a common capacity for fourteen consecutive values | 14247 |
 | Price window | Each low-bit residue can choose an earlier price to bound the last one | Synthetic 27736 only |
 
-The [translator](../oel/examcontrols.py) reuses 13 initial prices, five additional review certificates and two guided splits. It regenerates the fourteen layers of the 14247 certificate and packs the repeated subtrees as integer indices. Every implication and table witness is checked again. In the combined certificate, for a given residue modulo 2^m one earlier tick must work for every higher continuation. This is a **sufficient condition** for the full price maximum. The full test could use different ticks for different continuations. Failure to find this finite certificate does not disprove the full rule.
+The [translator](../oel/examcontrols.py) reuses 13 initial prices, five additional review certificates, two guided splits and three further readers identified in [Claude’s review](https://github.com/smangano/numlogic/blob/4485c6d7/MESSAGE_BOARD.md#L27283-L27306). From [Exact.lean](../../claude/review/checks/oel-d222b/Exact.lean) it extracts the numeric readers for 17169 and 40374. For 13815 it uses the [204-state reader](../experiments/priced-readers/results/c13815-241.json). These three larger certificates store 32 positions per page and supply successor indices. Lean checks both edges at each position and proves that the indexed check implies the original price condition. This saves repeated searches through long lists without trusting the supplied links.
+
+The translator regenerates the fourteen layers of the 14247 certificate and packs the repeated subtrees as integer indices. Every implication and table witness is checked again. In the combined certificate, for a given residue modulo 2^m one earlier tick must work for every higher continuation. This is a **sufficient condition** for the full price maximum. The full test could use different ticks for different continuations. Failure to find this finite certificate does not disprove the full rule.
 
 On 27736 the next value is one minus the low bit. With the [example price](../examples/d2/examiner/27736.json), starting at 0 gives prices 4, 3, 4. Only the first price is high enough to cover the last. Starting at 3 gives 2, 4, 3. Here only the second price works. This guards against a checker that always chooses the first or the last earlier tick.
 
@@ -93,6 +124,7 @@ The [runner](../oel/examsandbox.py) requires a single-threaded host and a privat
 | Graph per term | 65,536 nodes, depth 1,024 |
 | Data | At most 4,096 rows, 4,096 integers per row, 16,384 total, absolute value below 2^63 |
 | Each generic process | 60 seconds CPU and wall, 4 GiB |
+| Search source and each search process | 32 KiB, 30 seconds CPU and wall, 2 GiB |
 | Each evidence process | 180 seconds CPU and wall, 6 GiB |
 | Diagnostics | 256 KiB per process |
 

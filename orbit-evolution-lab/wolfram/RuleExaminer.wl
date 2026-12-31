@@ -2,14 +2,14 @@
    Neither submission text nor commands from the report are evaluated. *)
 BeginPackage["OrbitEvolutionLab`RuleExaminer`"];
 RuleExaminerData::usage="RuleExaminerData[] checks the local examiner report and its table outcomes.";
-RuleExaminerView::usage="RuleExaminerView[] explores the two Lean checks, public controls and hypothetical model costs.";
+RuleExaminerView::usage="RuleExaminerView[] explores the general rule, search, certificate check, public controls and hypothetical costs.";
 Begin["`Private`"];
 here=DirectoryName[ExpandFileName[$InputFileName]];
 report=ExpandFileName[FileNameJoin[{here,"..","examples","d2","examiner","report.json"}]];
-reportDigest="6c5b2bf000f95ef5fd9ce58859a427345ef4a14a97582538b9805c355aee436e";
+reportDigest="a3ab2b2e21d4f5a2777518a269386a25eb1ecbac41a4b60fb5da5d3e2bbb8650";
 rules={"price","block","combined"};
 names=<|"price"->"Price","block"->"Width block","combined"->"Price window"|>;
-tabs={"Examiner","Coverage","Orbit examples","Rejections","Cost plan"};
+tabs={"Examiner","Search","Coverage","Orbit examples","Rejections","Cost plan"};
 meaning=<|
   "price"->"Read the digits from right to left, charging at least one unit per bit. If the price never rises after a fixed number of ticks, the first few prices bound every later width.",
   "block"->"Choose a capacity large enough for the initial block of widths and at least as large as the block length. If one shift always preserves that capacity, every later value fits too.",
@@ -35,39 +35,63 @@ caseQ[z_] := AssociationQ[z] && machineQ[z["code"]] && BooleanQ[z["synthetic"]] 
 ruleQ[r_] := AssociationQ[r] && MemberQ[rules,r["id"]] && r["status"]==="accepted" &&
   StringQ[r["check"]] && StringQ[r["proof"]] && ListQ[r["cases"]] && AllTrue[r["cases"],caseQ];
 controlQ[c_] := AssociationQ[c] && StringQ[c["id"]] && StringQ[c["reason"]] &&
-  MemberQ[{"rule","evidence"},c["stage"]] && MemberQ[{"rejected","debt","resource"},c["status"]];
+  MemberQ[{"rule","search","evidence"},c["stage"]] && MemberQ[{"rejected","debt","resource"},c["status"]];
 budgetQ[b_] := AssociationQ[b] && StringQ[b["model"]] && b["spent"]==0 && b["arms"]===2 &&
-  AllTrue[Lookup[b,{"inputTokens","outputTokens","pilot","full"}],positiveQ] &&
+  AllTrue[Lookup[b,{"inputTokens","outputTokens","ruleInput","searchInput","ruleOutput","searchOutput",
+    "pilot","intermediate","full"}],positiveQ] &&
   AllTrue[Lookup[b,{"inputRate","outputRate"}],NumberQ[#] && #>0&] &&
-  b["pilot"]<=b["full"] && b["calls"]===2;
-validQ[d_] := AssociationQ[d] && d["version"]===1 && budgetQ[d["budget"]] &&
+  b["pilot"]<b["intermediate"]<b["full"] && b["calls"]===2 &&
+  b["outputTokens"]===b["ruleOutput"]+b["searchOutput"] && b["inputTokens"]===b["ruleInput"]+b["searchInput"];
+searchQ[s_] := AssociationQ[s] && StringQ[s["ruleDigest"]] && StringQ[s["programDigest"]] &&
+  s["negative"]==="rejected" && MatchQ[s["cases"],{__Association}] &&
+  DuplicateFreeQ[Lookup[s["cases"],"code"]] &&
+  AllTrue[s["cases"],Function[z,machineQ[z["code"]] && z["status"]==="proved" &&
+    MatchQ[z["data"],{{___Integer},{___Integer},{___Integer},{___Integer}}] &&
+    Length /@ z["data"]==={6,6,3,27}]];
+validQ[d_] := AssociationQ[d] && d["version"]===2 && budgetQ[d["budget"]] && searchQ[d["search"]] &&
   MatchQ[d["rules"],{__Association}] && AllTrue[d["rules"],ruleQ] &&
   Sort[Lookup[d["rules"],"id"]]===Sort[rules] && MatchQ[d["controls"],{__Association}] &&
   AllTrue[d["controls"],controlQ] && DuplicateFreeQ[Lookup[d["controls"],"id"]] &&
   MatchQ[d["public"],{__Association}] && DuplicateFreeQ[Lookup[d["public"],"code"]] &&
   AllTrue[d["public"],machineQ[#["code"]] && AllTrue[Lookup[#,rules],KeyExistsQ[verdicts,#]&]&] &&
+  ContainsAll[Lookup[Select[d["public"],#["price"]==="proved"&],"code"],Lookup[d["search"]["cases"],"code"]] &&
   AllTrue[d["rules"],Function[r,
     Union[Lookup[Select[r["cases"],!#["synthetic"]&],"code"]]===
       Union[Lookup[Select[d["public"],#[r["id"]]==="proved"&],"code"]]]];
 read[path_,digest_] := If[FileType[path]===File && FileByteCount[path]<=2^22 &&
   FileHash[path,"SHA256","HexString"]===digest,Import[path,"RawJSON"],$Failed];
-(* Match the three sources in examcontrols._prices. Loading these local
-   records does not cause the viewer to regenerate any certificates. *)
-priceReaders[] := Module[{dir=DirectoryName[report,2],base,review,splits},
+(* Read only three numeric lists from each of two pinned declarations.
+   No Lean code or expression text is evaluated. *)
+extraReaders[] := Module[{lab=DirectoryName[here],file,raw,rows,z},
+  file=FileNameJoin[{DirectoryName[lab],"claude","review","checks","oel-d222b","Exact.lean"}];
+  If[FileType[file]=!=File || FileHash[file,"SHA256","HexString"]=!=
+    "c2265d0d4a0c486f10d1fab1075ad7f9e91800ac14ba384c4a73de4c6078ed88",Return[$Failed]];
+  raw=StringCases[Import[file,"Text",CharacterEncoding->"UTF-8"],
+    "def reader : Reader := ⟨"~~v:Shortest[__]~~"⟩":>("["<>v<>"]")];
+  rows=ImportString[#,"RawJSON"]& /@ raw;
+  z=read[FileNameJoin[{lab,"experiments","priced-readers","results","c13815-241.json"}],
+    "ed4d3b86c70e2e6b94ecf9fde329dd65e9b28ed1a321642a433545a47eaca035"];
+  If[Length[rows]=!=2 || !AssociationQ[z],Return[$Failed]];
+  Join[AssociationThread[{17169,40374},
+    (<|"gap"->2,"next"->#[[1]],"pay"->#[[2]],"end"->#[[3]]|>& /@ rows)],
+    <|13815-><|"gap"->z["g"],"next"->z["dfa"],"pay"->Take[z["sol"],2 z["n"]],
+      "end"->Drop[z["sol"],2 z["n"]]|>|>]];
+priceReaders[] := Module[{dir=DirectoryName[report,2],base,review,splits,extra=extraReaders[]},
   base=read[FileNameJoin[{dir,"d222","report.json"}],"256bad6e55f55b92194bd2286ddbce045bdc000fdf986c1c9dc471f1cd0ed729"];
   review=read[FileNameJoin[{dir,"d222","review.json"}],"3a6f1895983cfcc2bef7265df48c6e51891ccf4b59e2548136d592c107d164b7"];
   splits=read[FileNameJoin[{dir,"d222b","report.json"}],"3bf679a7f50f0b4b50351671c8d059d77c89a8729be3993f53b375e4a50ba62d"];
-  If[MemberQ[{base,review,splits},$Failed],Return[$Failed]];
-  Association[Join[
+  If[MemberQ[{base,review,splits,extra},$Failed],Return[$Failed]];
+  Join[extra,Association[Join[
     Cases[base["results"],r_/;AssociationQ[r["direct"]]:>(r["code"]->r["direct"])],
     (#["code"]->#["memory"])& /@ review,
     Flatten[Table[Cases[c["runs"],r_/;r["method"]==="guided" && AssociationQ[r["price"]]:>(c["code"]->r["price"])],
-      {c,splits["cases"]}]]]]];
+      {c,splits["cases"]}]]]]]];
 RuleExaminerData[path_String:report] := Quiet[Check[Module[{d=read[path,reportDigest],rs},
   If[!TrueQ[validQ[d]],Return[$Failed]];
   rs=priceReaders[];
   If[AssociationQ[rs] && Sort[Keys[rs]]===Sort[Lookup[Select[d["public"],#["price"]==="proved"&],"code"]],
-    Append[d,"readers"->rs],$Failed]],$Failed]];
+    Append[Append[d,"readers"->rs],"examples"->Association[
+      (#["code"]->#["data"]& /@ d["search"]["cases"])]],$Failed]],$Failed]];
 
 (* The rule is proved before a particular table and its finite data arrive. *)
 sourceLine[caption_,s_] := Column[{hint[caption],Pane[mono[s],ImageSize->{724,UpTo[62]},Scrollbars->Automatic]},Spacings->.2];
@@ -92,16 +116,97 @@ examiner[d_,method_,i_,choose_,visit_] := Module[{r,cs,z,evidence},
     note[Row[{Style["Accepted",Bold,teal],"     Whenever this test returns true, each input has an all-time bound."}],mint],
     title["2     Check a certificate for one table"],evidence,
     line["A certificate supplies finite data for the test. A failed test only disqualifies the proposed certificate. The price, width and combined rules were supplied to the examiner, so their successful replays earn zero discovery credit."],
-    Row[{Button["Follow an orbit",visit["Orbit examples",method]],Button["Inspect rejections",visit["Rejections",method]],
+    Row[{Button["Follow an orbit",visit["Orbit examples",method]],Button["Explore search",visit["Search",method]],
+      Button["Inspect rejections",visit["Rejections",method]],
       Button["Compare public results",visit["Coverage",method]]},Spacer[10]]
   },Spacings->.75]];
 
+(* Follow an integer certificate from the bare, one-tick rule. This mirrors
+   the finite comparisons in claude/review/checks/oel-examiner/rule.json.
+   q is the scanner state. a and t index the input and output readers.
+   The table stores a missing credit as zero and a present credit as k+1. *)
+scanRows[c_] := {Quotient[#,2],Mod[#,2]}& /@ Reverse[IntegerDigits[c,6,6]];
+slot[q_,a_,t_] := q+3 a+9 t;
+triple[i_] := Reverse[IntegerDigits[i,3,3]];
+firstSlot[d_,c_] := slot[scanRows[c][[1,1]],Mod[Max[0,d["examples"][c][[1,1]]],3],0];
+checkCredits[d_,c_,pos_,edit_] := Module[
+  {dest,pay,fee,k,rows=scanRows[c],index,charge,step,close,edge,root,compare,
+   before,after,emit,tests,bad,local,q,a,t,i},
+  {dest,pay,fee,k}=Map[Max[0,#]&,d["examples"][c],{2}];
+  before=k[[pos+1]];
+  after=Switch[edit,"lower",Max[0,before-1],"erase",0,_,before];
+  k[[pos+1]]=after;
+  index[r_,bit_] := Mod[dest[[1+2 r+bit]],3];
+  charge[r_,bit_] := 1+pay[[1+2 r+bit]];
+  step[q0_,bit_] := rows[[1+2 q0+bit,1]];
+  emit[q0_,bit_] := rows[[1+2 q0+bit,2]];
+  (* At the end there can still be up to two significant output bits. *)
+  close[q0_,r_] := cost[emit[q0,0]+2 emit[step[q0,0],0],Mod[dest,3],pay+1,fee,r];
+  compare[label_,j_,u_,v_] := <|"label"->label,"slot"->j,"lhs"->u,"rhs"->v,"ok"->(u<=v)|>;
+  root[bit_] := Module[{j=slot[step[0,bit],index[0,bit],0]},
+    {compare["Start on "<>ToString[bit]<>" · present",j,1,k[[1+j]]],
+     compare["Start on "<>ToString[bit]<>" · cost",j,k[[1+j]],1+charge[0,bit]]}];
+  edge[bit_] := Module[{o=emit[q,bit],j,tag="Digit "<>ToString[bit]},
+    j=slot[step[q,bit],index[a,bit],index[t,o]];
+    {compare[tag<>" · next present",i,1,k[[1+j]]],
+     compare[tag<>" · cost",i,k[[1+j]]+charge[t,o],k[[1+i]]+charge[a,bit]]}];
+  tests=Flatten[{
+    Table[compare["End fee at state "<>ToString[t],-1,fee[[t+1]],charge[t,0]+fee[[1+index[t,0]]]],{t,0,2}],
+    root[0],root[1],
+    Table[If[k[[1+i]]==0,{}, {q,a,t}=triple[i];
+      {compare["End of input",i,1+close[q,t],k[[i+1]]+fee[[a+1]]],edge[0],edge[1]}],{i,0,26}]}];
+  bad=Select[tests,!#["ok"]&];
+  local=Select[tests,#["slot"]==pos&];
+  <|"saved"->before,"now"->after,"entries"->k,"all"->tests,"failed"->bad,
+    "local"->local,"pass"->(bad==={})|>];
+
+creditMap[check_,pos_,choose_] := With[{values=check["entries"],bad=Lookup[check["failed"],"slot",{}]},
+  Row[Table[Column[{hint["Output reader t="<>ToString[t]],
+    Grid[Prepend[Table[Prepend[Table[With[{j=slot[q,a,t]},With[{v=values[[1+j]]},
+      Button[Framed[Pane[Style[If[v==0,"·",ToString[v]],Bold,Which[
+        j==pos,White,MemberQ[bad,j],rust,v==0,muted,True,teal]],ImageSize->30,Alignment->Center],
+        Background->Which[j==pos,violet,MemberQ[bad,j],apricot,v==0,sky,True,mint],
+        FrameStyle->None,FrameMargins->{{6,6},{3,3}}],choose[j],Appearance->"Frameless"]]],
+      {q,0,2}],hint["a="<>ToString[a]]],{a,0,2}],
+      hint /@ {"","q=0","q=1","q=2"}],Spacings->{.3,.2}]},Alignment->Center],{t,0,2}],Spacer[26]]];
+
+search[d_,c_,pos_,edit_,choose_] := Module[{v=checkCredits[d,c,pos,edit],bad,y},
+  bad=v["failed"];
+  Column[{
+    title[Row[{"Search for a certificate     ·     Machine ",c}]],
+    Row[{Style["1   Lean accepts a rule",Bold,teal],hint["→"],Style["2   A program finds integers",Bold,violet],
+         hint["→"],Style["3   Lean checks those integers",Bold,teal]},Spacer[9]],
+    line[Row[{"The intermediate benchmark has ",Length[d["examples"]],
+      " public machines with known short proofs. These recorded applications use Claude’s one-tick rule. The same machines already have pricing proofs, so they add no new coverage."}]],
+    line["Click a cell. Its credit limits how much more the remaining output can cost than the remaining input. A number stores the credit plus one. A dot means the combination is absent."],
+    hint["Rows a = input reader state     ·     Columns q = machine state     ·     Grids t = output reader state"],
+    creditMap[v,pos,choose],
+    Row[{mono[Row[{"{q, a, t} = ",ToString[triple[pos]]}]],hint["Stored entry"],Style[v["saved"],Bold,navy],
+      hint["→"],Style[v["now"],Bold,violet],hint["Comparisons passed"],Style[Length[v["all"]]-Length[bad],Bold,teal],
+      hint["of "<>ToString[Length[v["all"]]]]},Spacer[10]],
+    If[bad==={},
+      note[If[v["saved"]===v["now"],"The recorded certificate passed Lean. The local comparisons agree.",
+        "This edit still passes the local comparisons. It has not been submitted to Lean."],mint],
+      y=First[bad];
+      note[Row[{"First failed check     ",Style[y["label"],Bold,rust],
+        If[y["slot"]<0,"","     at "<>ToString[triple[y["slot"]]]],
+        "     requires ",y["lhs"]," ≤ ",y["rhs"],".  This certificate fails."}],apricot]],
+    If[v["local"]==={},hint["No local comparison applies here. A neighboring entry may still require this one."],
+      Pane[table[{"Selected entry","Required comparison","Result"},
+        ({#["label"],mono[Row[{#["lhs"]," ≤ ",#["rhs"]}]],
+          If[#["ok"],Style["Pass",teal],Style["Fail",Bold,rust]]}& /@ v["local"])],
+        ImageSize->{Automatic,UpTo[145]},Scrollbars->Automatic]],
+    line[hint["Lean also rejected the saved control with the first entry for input bit 0 removed on 11502. Interactive edits run only local arithmetic."]]
+  },Spacings->.66]];
+
 caseIndex[d_,method_,code_] := First@FirstPosition[Lookup[SelectFirst[d["rules"],#["id"]===method&]["cases"],"code"],code];
 coverage[d_,go_] := With[{rows=d["public"]},Column[{
-  title[Row[{"Public calibration     ·     ",Length[rows]," tables"}]],
+  title[Row[{"Public calibration     ·     ",Length[rows]," tables     ·     ",
+    Count[rows,r_/;MemberQ[Lookup[r,rules],"proved"]]," covered"}]],
   table[Prepend[Values[verdicts],"Rule"],Table[Prepend[
     Table[statusCount[d,m,s],{s,Keys[verdicts]}],names[m]],{m,rules}]],
-  line["Select a proved cell to view its certificate. Each column counts a machine once, even if several certificates work."],
+  line["Select a proved cell to view its certificate. The revised price baseline includes 13815, 17169 and 40374. The six remaining targets form three families."],
+  mono["5022 and 28935       13814 and 40338       13820 and 40554"],
   Pane[table[Prepend[Values[names],"Machine"],
     Table[Prepend[Table[With[{status=row[m],method=m,c=row["code"]},
         If[status==="proved",Button[badge[status],go[method,c],Appearance->"Frameless"],badge[status]]],
@@ -124,7 +229,7 @@ bits[x_Integer?Positive] := Reverse[IntegerDigits[x,2]];
 tick[rows_,x_] := Module[{q=0,out},
   out=Table[With[{i=1+2 q+b},q=rows[[i,1]];rows[[i,2]]],{b,Join[bits[x],{0,0}]}];
   FromDigits[Reverse[Rest[out]],2]];
-cost[x_,dest_,pay_,fees_] := Module[{q=0,total=0},
+cost[x_,dest_,pay_,fees_,start_:0] := Module[{q=start,total=0},
   Do[With[{i=1+2 q+b},q=dest[[i]];total+=pay[[i]]],{b,bits[x]}];total+fees[[1+q]]];
 measure[None,x_] := Length[bits[x]];
 measure[r_Association,x_] := cost[x,r["next"],r["pay"],r["end"]];
@@ -133,7 +238,7 @@ number[_] := $Failed;
 trace[d_,method_,code_,x_,offset_] := Module[{r,gap,rows,vs,ps,top},
   r=Switch[method,"price",d["readers"][code],"block",None,"combined",combinedReaders[code]];
   gap=If[method==="block",14,r["gap"]];
-  rows={Quotient[#,2],Mod[#,2]}& /@ Reverse[IntegerDigits[code,6,6]];
+  rows=scanRows[code];
   vs=Drop[NestList[tick[rows,#]&,x,gap+offset],offset];
   ps=measure[r,#]& /@ vs;
   top=Switch[method,"price",First[ps],"block",Max[gap,Most[ps]],"combined",Max[Most[ps]]];
@@ -188,38 +293,43 @@ reject[d_,j_] := With[{r=d["controls"][[j]]},Column[{
   note["These are the recorded control outcomes. Selecting a control displays its reason without executing any submission."]
 },Spacings->.95]];
 
-(* Rates are USD per million tokens. The two calls in an attempt share one
-   input allowance and one output allowance. The pilot is part of the total. *)
+(* Rates are USD per million tokens. Each attempt can use a rule call
+   followed by a search call. Earlier stages count toward the total. *)
 usd[v_] := With[{m=Round[1000 v]},"$"<>ToString[Quotient[m,1000]]<>"."<>
   If[Mod[m,10]===0,IntegerString[Quotient[Mod[m,1000],10],10,2],IntegerString[Mod[m,1000],10,3]]];
 estimate[b_,pairs_,in_,out_] := With[{cost=(in b["inputRate"]+out b["outputRate"])/10^6},
   <|"attempts"->(pairs b["arms"]),"calls"->(pairs b["arms"] b["calls"]),
     "perAttempt"->cost,"oneArm"->(cost pairs),"total"->(cost pairs b["arms"])|>];
-budget[b_,pairs_,in_,out_] := With[{e=estimate[b,pairs,in,out],
+budget[b_,pairs_,ruleOut_,searchOut_] := With[{e=estimate[b,pairs,b["inputTokens"],ruleOut+searchOut],
     ref=estimate[b,b["full"],b["inputTokens"],b["outputTokens"]],
+    mid=estimate[b,b["intermediate"],b["inputTokens"],b["outputTokens"]],
     pilot=estimate[b,b["pilot"],b["inputTokens"],b["outputTokens"]]},
   Column[{
     title[Row[{"Hypothetical cost     ·     ",b["model"],"     ·     Recorded spend ",usd[b["spent"]]}]],
-    line["Each pair gives the same model one attempt with examiner feedback and one without it. Each attempt can use a rule call and an evidence call. Both calls share the token allowances."],
-    table[{"Per attempt","Tokens","USD per million","Maximum"},
-      {{"Input",in,usd[b["inputRate"]],usd[in b["inputRate"]/10^6]},
-       {"Output",out,usd[b["outputRate"]],usd[out b["outputRate"]/10^6]}}],
+    line["Each pair gives the same model one attempt with examiner feedback and one without it. A second call can propose a program to search for evidence only after a rule passes."],
+    hint[Row[{"Per million tokens     Input ",usd[b["inputRate"]],"     Output ",usd[b["outputRate"]],
+      "     Generated tokens include reasoning."}]],
+    table[{"One attempt","Input tokens","Output limit","Maximum"},
+      {{"Propose and prove a rule",b["ruleInput"],ruleOut,usd[estimate[b,1,b["ruleInput"],ruleOut]["perAttempt"]]},
+       {"Propose a search program",b["searchInput"],searchOut,usd[estimate[b,1,b["searchInput"],searchOut]["perAttempt"]]}}],
     line[Row[{"One attempt   ",Style[usd[e["perAttempt"]],Bold,navy],
       "      ·      One arm   ",usd[e["oneArm"]],"      ·      Both arms   ",Style[usd[e["total"]],Bold,violet]}]],
-    table[{"Scenario","Pairs","Attempts","Up to this many calls","Both arms"},
-      {{"Planned pilot",b["pilot"],pilot["attempts"],pilot["calls"],usd[pilot["total"]]},
-       {"Planned total",b["full"],ref["attempts"],ref["calls"],usd[ref["total"]]},
+    table[{"Cumulative plan","Pairs","Attempts","Call limit","Both arms"},
+      {{"Pilot · all-zero output",b["pilot"],pilot["attempts"],pilot["calls"],usd[pilot["total"]]},
+       {"Intermediate · known answers",b["intermediate"],mid["attempts"],mid["calls"],usd[mid["total"]]},
+       {"Full plan · three families",b["full"],ref["attempts"],ref["calls"],usd[ref["total"]]},
        {Style["Your scenario",violet,Bold],pairs,e["attempts"],e["calls"],Style[usd[e["total"]],Bold,violet]}}],
-    note[Row[{"The pilot is included in the planned total. After a full pilot allowance, ",
-      usd[ref["total"]-pilot["total"]]," would remain. The fixed mathematical controls make no model calls."}]],
+    note[Row[{"Stop after the pilot. The intermediate test adds ",usd[mid["total"]-pilot["total"]],
+      ". It asks whether either approach can prove a bound on at least one of thirteen known cases. The final comparison adds ",usd[ref["total"]-mid["total"]],"."}]],
     line["The calculator uses the reported token rates. Actual usage may be lower. Changing the controls only changes this example. No model access, spending or reserve access is enabled."]
   },Spacings->.78]];
 
 panel[$Failed,path_] := Column[{Style["Could not verify the local examiner report.",Bold,rust],
-  line["Restore the examiner, d222 and d222b public reports in examples/d2 from the same checkout as the Wolfram package."],mono[path]}];
+  line["Use the notebook from a complete checkout with the matching public reports, priced-reader archive and Claude’s Exact.lean file."],mono[path]}];
 panel[data_,path_] := With[{b=data["budget"]},
   DynamicModule[{d=data,tab="Examiner",method="price",idx=1,control=1,code=315,text="7",offset=0,
-    pairs=b["pilot"],in=b["inputTokens"],out=b["outputTokens"]},
+    probe=11502,pos=firstSlot[data,11502],edit="saved",
+    pairs=b["pilot"],ruleOut=b["ruleOutput"],searchOut=b["searchOutput"]},
   Column[{
     SetterBar[Dynamic[tab],tabs],
     Dynamic[Switch[tab,
@@ -227,15 +337,19 @@ panel[data_,path_] := With[{b=data["budget"]},
         (method=#;idx=1;code=defaults[method];text=initial[code];offset=0)&],Normal[names]],
         If[tab==="Orbit examples",Row[{PopupMenu[Dynamic[code,(code=#;text=initial[code];offset=0)&],machines[d,method]],
           Button["Reset input",text=initial[code];offset=0]},Spacer[8]],""]},Spacer[12]],
+      "Search",Row[{hint["Machine"],
+          PopupMenu[Dynamic[probe,(probe=#;pos=firstSlot[d,probe];edit="saved")&],Sort[Keys[d["examples"]]]],
+          Button["First input 0",pos=firstSlot[d,probe];edit="saved"],
+          SetterBar[Dynamic[edit],{"saved"->"Saved","lower"->"Lower by one","erase"->"Remove entry"}]},Spacer[10]],
       "Rejections",Row[{hint["Control"],PopupMenu[Dynamic[control],
         MapIndexed[First[#2]->#1["id"]&,d["controls"]]]},Spacer[10]],
       "Cost plan",Column[{
-        Row[{hint["Pairs"],Slider[Dynamic[pairs],{1,b["full"],1},ImageSize->225,ContinuousAction->False],Dynamic[pairs],
-          Button["Pilot",pairs=b["pilot"];in=b["inputTokens"];out=b["outputTokens"]],
-          Button["Full plan",pairs=b["full"];in=b["inputTokens"];out=b["outputTokens"]]},Spacer[10]],
-        Row[{hint["Input tokens"],PopupMenu[Dynamic[in],Range[1000,b["inputTokens"],1000]],
-          hint["Output tokens"],PopupMenu[Dynamic[out],Range[1000,b["outputTokens"],1000]],
-          hint["Total across both calls"]},Spacer[10]]
+        Row[{hint["Pairs"],Slider[Dynamic[pairs],{1,b["full"],1},ImageSize->188,ContinuousAction->False],Dynamic[pairs],
+          Button["Pilot",pairs=b["pilot"];ruleOut=b["ruleOutput"];searchOut=b["searchOutput"]],
+          Button["Intermediate",pairs=b["intermediate"];ruleOut=b["ruleOutput"];searchOut=b["searchOutput"]],
+          Button["Full plan",pairs=b["full"];ruleOut=b["ruleOutput"];searchOut=b["searchOutput"]]},Spacer[10]],
+        Row[{hint["Rule output limit"],PopupMenu[Dynamic[ruleOut],Range[1000,b["ruleOutput"],1000]],
+          hint["Search output limit"],PopupMenu[Dynamic[searchOut],Range[1000,b["searchOutput"],1000]]},Spacer[10]]
       },Spacings->.48],
       _,""],TrackedSymbols:>{tab,method}],
     Dynamic[If[tab==="Orbit examples",
@@ -244,12 +358,13 @@ panel[data_,path_] := With[{b=data["budget"]},
         Button["›",offset=Min[32,offset+1]],Dynamic[offset]} ,Spacer[10]],""],TrackedSymbols:>{tab}],
     Dynamic[Switch[tab,
       "Examiner",examiner[d,method,idx,(idx=#)&,(tab=#1;code=SelectFirst[d["rules"],Function[r,r["id"]===method]]["cases"][[idx]]["code"];text=initial[code];offset=0)&],
+      "Search",search[d,probe,pos,edit,(pos=#;edit="saved")&],
       "Coverage",coverage[d,(method=#1;idx=caseIndex[d,#1,#2];
           tab="Examiner")&],
       "Orbit examples",example[d,method,code,text,offset],
       "Rejections",reject[d,control],
-      "Cost plan",budget[b,pairs,in,out]],
-      TrackedSymbols:>{tab,method,idx,code,text,offset,control,pairs,in,out}],
+      "Cost plan",budget[b,pairs,ruleOut,searchOut]],
+      TrackedSymbols:>{tab,method,idx,code,text,offset,control,pairs,ruleOut,searchOut,probe,pos,edit}],
     Tooltip[hint["Offline replay    •    Local arithmetic only    •    No discovery credit for known rules"],path]
   },Spacings->.7],UnsavedVariables:>{d}]];
 RuleExaminerView[path_String:report] := panel[RuleExaminerData[path],path];

@@ -1,7 +1,8 @@
 """Offline rule examiner. Neither a prover client nor a search procedure.
 
 Phase 1 has no table inputs. Only two closed terms cross from an isolated
-elaborator to the fresh kernel environment. Phase 2 can supply only integers.
+elaborator to the fresh kernel environment. Phase 2 supplies only integers,
+either directly or from a separate search process.
 """
 from contextlib import contextmanager
 from hashlib import sha256
@@ -221,7 +222,7 @@ def evidence(case):
 
 
 def apply(session, cases):
-    """Replay a batch atomically. The public CLI submits exactly one instance."""
+    """Replay a batch atomically. Search panels call this once per table."""
     folder, _ = session
     if not 1 <= len(cases) <= 32:
         raise ExamError("rejected", "expected one to 32 applications")
@@ -244,18 +245,43 @@ theorem bounded{i} : ∀ x : Nat, ∃ b : Nat, ∀ t : Nat, SmallMachineSlow.run
         _replay(runner, ["Evidence"])
 
 
-def submission(rule_path, data_path=None, expected=None):
+def submission(rule_path, data_path=None, expected=None, *, search_path=None,
+               table=None, rung=None, bare=False):
+    if search_path is None:
+        if table is not None or rung is not None:
+            raise ValueError("select --search before choosing a table or rung")
+    elif (data_path is not None or (table is None) == (rung is None) or
+          rung not in (None, "pilot", "intermediate")):
+        raise ValueError("search needs exactly one of --table and --rung, without --evidence")
     stage = "rule"
     result = {"credit": False}
     try:
         obj = load(rule_path)
         proposal(obj)
         # Only exact, public calibration submissions see the control library.
-        controls = any(obj == load(HERE / (key+".json")) for key in RULES)
+        # Search submissions always get the basic library, even if the source
+        # matches a special calibration fixture exactly.
+        controls = not bare and search_path is None and any(
+            obj == load(HERE / (key+".json")) for key in RULES)
         with library(controls) as bank, admit(bank, obj) as session:
             result["ruleDigest"] = session[1]
             if expected is not None and expected != session[1]:
                 raise ExamError("rejected", "rule differs from its frozen expression digest")
+            if search_path is not None:
+                from . import examsearch
+                stage = "search"
+                source = examsearch.read_program(search_path)
+                result["programDigest"] = sha256(source).hexdigest()
+                targets = (examsearch.INTERMEDIATE if rung == "intermediate" else
+                           (0,) if rung == "pilot" else (table,))
+                cases = examsearch.run(session, source, targets)
+                result["cases"] = cases
+                result["proved"] = sum(c["status"] == "proved" for c in cases)
+                if result["proved"]:
+                    return dict(result, stage="evidence", status="proved", credit=True)
+                # Preserve individual failures (including timeouts) on a panel.
+                return dict(result, stage=cases[0].get("stage", stage) if len(cases) == 1 else "panel",
+                            status=cases[0]["status"] if len(cases) == 1 else "miss")
             if data_path is None:
                 return dict(result, stage=stage, status="accepted")
             stage = "evidence"

@@ -1,12 +1,13 @@
 """Known controls only. These measurements never award discovery credit."""
 from contextlib import ExitStack
 
-from . import d222d, d222tasks, examiner as gate
+from . import d222d, d222tasks, examiner as gate, examsearch
 from .examsandbox import ExamError
 
 
 BUDGET = dict(model="gpt-6.2-sol", inputRate=2, outputRate=10, calls=2, inputTokens=20000,
-              outputTokens=12000, pilot=4, full=32, arms=2, spent=0)
+              outputTokens=28000, pilot=4, full=32, arms=2, spent=0, ruleOutput=24000,
+              searchOutput=4000, intermediate=8, ruleInput=12000, searchInput=8000)
 
 
 def estimate(attempts):
@@ -15,6 +16,25 @@ def estimate(attempts):
         raise ValueError("expected 1 to 32 pairs")
     return attempts * BUDGET["arms"] * (BUDGET["inputTokens"] * BUDGET["inputRate"]
                                         + BUDGET["outputTokens"] * BUDGET["outputRate"])
+
+
+def plan():
+    """Static paired schedule, no API or authorization mechanism."""
+    slots = []
+    for i in range(BUDGET["full"]):
+        if i < BUDGET["pilot"]:
+            stage, codes = "pilot", [0]
+        elif i < BUDGET["intermediate"]:
+            stage, codes = "intermediate", list(examsearch.INTERMEDIATE)
+        else:
+            j = i - BUDGET["intermediate"]
+            stage, codes = "main", [examsearch.FAMILIES[j//8][j%2]]
+        # Switch the starting arm *within each table* as well as each family.
+        turn = i if stage != "main" else (i//2 + i%2)
+        slots.append(dict(pair=i+1, stage=stage, tables=codes,
+                          first="retry" if turn % 2 else "feedback",
+                          cumulativeMicros=estimate(i+1)))
+    return dict(budget=BUDGET, approvedPairs=0, pairs=slots)
 
 
 def _rule(check, proof, *debt):
@@ -68,8 +88,11 @@ def public(rules):
     archived = d222d.check()
     combined = {c["code"]: ("open" if any(r["candidate"] for r in c["readers"])
                             else "excluded") for c in archived["cases"]}
-    if (len(wins["price"]) != 20 or wins["block"] != {14247} or wins["combined"] or
+    remaining = {c for family in examsearch.FAMILIES for c in family}
+    if (len(wins["price"]) != 23 or wins["block"] != {14247} or wins["combined"] or
             wins["price"] & wins["block"] or set(combined) != set(d222d.CODES) or
+            not set(examsearch.INTERMEDIATE).issubset(wins["price"]) or
+            {t["code"] for t in d222tasks.check()["tasks"]} - wins["price"] - wins["block"] != remaining or
             {k for k, v in combined.items() if v == "open"} != {13820}):
         raise RuntimeError("public calibration changed")
     out = []
@@ -107,4 +130,5 @@ def run():
         refused.append(_negative("always-false", "evidence",
                         "This implication is valid, but its test cannot pass on any table.",
                         lambda: gate.apply(vacuous, [dict(code=0, data=[])])))
-    return dict(version=1, rules=rules, controls=refused, public=public(rules), budget=BUDGET)
+    return dict(version=2, rules=rules, controls=refused, public=public(rules), budget=BUDGET,
+                search=examsearch.calibrate())

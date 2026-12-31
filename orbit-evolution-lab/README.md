@@ -2,7 +2,7 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
-**[Offline rule examiner](milestones/Examiner.md)** · [Interactive notebook](wolfram/RuleExaminer.nb) · [Proposed model experiment and cost](milestones/Examiner-plan.md). Lean checked three general rules, then reproduced 20 public price bounds and the fourteen-tick block proof for 14247. A synthetic two-tick example requires comparing different earlier prices. Eight negative controls earned zero credit. Start in **Coverage → 315**. Replay with `python3 -B -S d2.py examine --audit`. No paid trial or reserve access.
+**[Offline rule examiner](milestones/Examiner.md)** · [Interactive notebook](wolfram/RuleExaminer.nb) · [Proposed model experiment and cost](milestones/Examiner-plan.md). Lean verified 23 price bounds and the fourteen-tick block proof for 14247. A single search program independently supplied data for 13 of the 23 price proofs. Start in **Search → 11502** and change one credit to see why the proof fails. Replay with `python3 -B -S d2.py examine --audit`. No paid trial or reserve access.
 
 **[D2.22d · Can prices and windows prove more together?](milestones/D222d-price-windows.md) · [Interactive notebook](wolfram/D222dWindows.nb).** We excluded 1,371 of 1,374 machine–reader pairs at every tested horizon. Three readers survived the original test on 13820. [Claude’s follow-up](../claude/review/checks/oel-d222d/reader142.py) eliminated 142, leaving 106 and 115. In **Coverage**, choose **13820 · reader 106**. Compare input 3 at eight ticks with input 4 at seven. Replay the solver evidence with `python3 -B -S d2.py price-window --audit` and the Lean portion with `python3 -B -S d2.py price-window --lean`.
 

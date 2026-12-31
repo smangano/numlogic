@@ -5,14 +5,20 @@ exercises both earlier indices of a two-step price maximum.
 """
 from hashlib import sha256
 import json
+import re
 
-from . import d27lean, d222ccolumns, d222tasks, scanner
+from . import d27lean, d222ccolumns, d222tasks, scanner, weighted
+
+
+def _pinned(path, digest):
+    raw = path.read_bytes()
+    if sha256(raw).hexdigest() != digest:
+        raise ValueError(f"public calibration archive changed: {path.name}")
+    return raw
 
 
 def _archive(name, digest):
-    raw = (d222tasks.D2 / name).read_bytes()
-    if sha256(raw).hexdigest() != digest:
-        raise ValueError(f"public calibration archive changed: {name}")
+    raw = _pinned(d222tasks.D2 / name, digest)
     return json.loads(raw)
 
 
@@ -20,6 +26,57 @@ def _credit(wires, a, t, zero, pos):
     if len(zero) > 1 or len(pos) > 1:
         raise ValueError("expected at most one cap per suffix class")
     return [a, t, len(zero), *(zero or [0]), len(pos), *(pos or [0]), *wires]
+
+
+def _large_prices():
+    """Recover only the numerical readers, never code from the review files."""
+    exact = _pinned(d222tasks.ROOT / "claude/review/checks/oel-d222b/Exact.lean",
+                    "c2265d0d4a0c486f10d1fab1075ad7f9e91800ac14ba384c4a73de4c6078ed88")
+    found = re.findall(r"namespace D222\.R(\d+)\s+def reader : Reader := ⟨(.+)⟩",
+                       exact.decode("utf-8"))
+    args = {}
+    for code, lists in found:
+        dest, pay, end = json.loads("[" + lists + "]")
+        args[int(code)] = dict(gap=2, next=dest, pay=pay, end=end)
+    path = d222tasks.ROOT / "orbit-evolution-lab/experiments/priced-readers/results/c13815-241.json"
+    archived = json.loads(_pinned(
+        path, "ed4d3b86c70e2e6b94ecf9fde329dd65e9b28ed1a321642a433545a47eaca035"))
+    n = archived["n"]
+    args[archived["code"]] = dict(gap=archived["g"], next=archived["dfa"],
+                                  pay=archived["sol"][:2*n], end=archived["sol"][2*n:])
+    if {c: len(d["end"]) for c, d in args.items()} != {13815: 204, 17169: 39, 40374: 38}:
+        raise ValueError("unexpected large-reader archive")
+    return args
+
+
+def _pages(rows, price, credits):
+    """One slot per cut. Low to high, pack two 11-bit edge witnesses, two
+    8-bit reader states, two 7-bit credit codes and the ternary wire list.
+    Lean checks the indices against the decoded graph and the original rows.
+    """
+    dest = price["next"]
+    if price["gap"] not in (1, 2) or len(credits) > 2048 or len(dest) > 512:
+        raise ValueError("reader too large for the indexed calibration format")
+    index = {(tuple(w), a, t): i for i, (w, a, t, _, _) in enumerate(credits)}
+
+    def cap(values):
+        if not values:
+            return 0
+        if len(values) != 1 or not -63 <= values[0] <= 63:
+            raise ValueError("credit too large for the indexed calibration format")
+        return values[0] + 64
+
+    slots = []
+    for wires, a, t, zero, pos in credits:
+        value = sum(q * 3**i for i, q in enumerate(wires))
+        for bits, field in ((7, cap(pos)), (7, cap(zero)), (8, t), (8, a)):
+            value = (value << bits) | field
+        for bit in (1, 0):
+            after, out = weighted._feed(rows, tuple(wires), bit)
+            target = index[after, dest[2*a+bit], dest[2*t+out]]
+            value = (value << 11) | target
+        slots.append(value)
+    return [slots[i:i+32] for i in range(0, len(slots), 32)]
 
 
 def _prices():
@@ -41,10 +98,19 @@ def _prices():
     public = {t["code"]: t["rows"] for t in d222tasks.check()["tasks"]}
     if len(args) != 20:
         raise ValueError("expected twenty public pricing controls")
-    for code, price in sorted(args.items()):
-        credits = d27lean._credits(scanner.table(public[code]), price)
+    large = _large_prices()
+    if args.keys() & large.keys():
+        raise ValueError("duplicate pricing control")
+    for code, price in sorted((args | large).items()):
+        rows = scanner.table(public[code])
+        credits = d27lean._credits(rows, price)
         data = [[price["gap"]], price["next"], price["pay"], price["end"]]
-        yield dict(code=code, data=data+[_credit(*node) for node in credits])
+        if code in large:
+            data[0].append(1)
+            data.extend(_pages(rows, price, credits))
+        else:
+            data.extend(_credit(*node) for node in credits)
+        yield dict(code=code, data=data)
 
 
 def _layers(table, depth):

@@ -1,0 +1,131 @@
+"""Regression tests for the offline finder and the proposed paired trial."""
+from collections import Counter
+from hashlib import sha256
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from oel import examcalibration as cal, examiner as exam, examsearch as search
+
+
+class Protocol(unittest.TestCase):
+    def test_schedule(self):
+        plan = cal.plan()
+        b = plan["budget"]
+        self.assertEqual((b["spent"], plan["approvedPairs"]), (0, 0))
+        for prefix in ("input", "output"):
+            self.assertEqual(b[prefix+"Tokens"], b["rule"+prefix.title()] + b["search"+prefix.title()])
+        self.assertEqual(b["ruleOutput"], 24000)
+        pairs = plan["pairs"]
+        self.assertEqual([p["pair"] for p in pairs], list(range(1, 33)))
+        self.assertEqual([p["stage"] for p in pairs],
+                         ["pilot"]*4 + ["intermediate"]*4 + ["main"]*24)
+        for p in pairs:
+            self.assertEqual(p["cumulativeMicros"], 640000*p["pair"])
+        for group, panel in ((pairs[:4], [0]), (pairs[4:8], list(search.INTERMEDIATE))):
+            self.assertEqual([p["tables"] for p in group], [panel]*4)
+            self.assertEqual(Counter(p["first"] for p in group), dict(feedback=2, retry=2))
+        for i, family in enumerate(search.FAMILIES, 1):
+            group = pairs[8*i:8*i+8]
+            self.assertEqual([p["tables"][0] for p in group], list(family)*4)
+            for code in family:
+                self.assertEqual(Counter(p["first"] for p in group if p["tables"] == [code]),
+                                 dict(feedback=2, retry=2))
+
+    def test_panel_is_covered(self):
+        report = exam.load(exam.HERE/"report.json")
+        self.assertEqual(report["version"], 2)
+        missing = {r["code"] for r in report["public"] if "proved" not in r.values()}
+        self.assertEqual(missing, {5022, 28935, 13814, 40338, 13820, 40554})
+        self.assertEqual(missing, {c for f in search.FAMILIES for c in f})
+        found = report["search"]
+        self.assertEqual(found["negative"], "rejected")
+        self.assertEqual(found["ruleDigest"], search.CLAUDE_DIGEST)
+        self.assertEqual(found["programDigest"],
+                         sha256((exam.HERE/"PriceSearch.lean").read_bytes()).hexdigest())
+        self.assertEqual([r["code"] for r in found["cases"]], list(search.INTERMEDIATE))
+        self.assertEqual(len(set(search.INTERMEDIATE)), 13)
+        for r in found["cases"]:
+            self.assertEqual(r["status"], "proved")
+            exam.evidence(dict(code=r["code"], data=r["data"]))
+            self.assertEqual(list(map(len, r["data"])), [6, 6, 3, 27])
+            self.assertNotIn(r["code"], missing)
+
+    def test_bare_screen_has_no_fixture_exception(self):
+        with (patch.object(exam, "library") as lib, patch.object(exam, "admit") as admit):
+            admit.return_value.__enter__.return_value = (None, 'a'*64)
+            result = exam.submission(exam.HERE/"price.json", bare=True)
+            self.assertEqual(result["status"], "accepted")  # simulated prover
+            lib.assert_called_once_with(False)
+
+    def test_freeze_before_finder(self):
+        with (patch.object(exam, "library") as lib, patch.object(exam, "admit") as admit,
+              patch.object(search, "read_program") as read, patch.object(search, "run") as run):
+            admit.return_value.__enter__.return_value = (None, 'a'*64)
+            result = exam.submission(exam.HERE/"price.json", expected='b'*64,
+                                     search_path="missing", rung="intermediate")
+            self.assertEqual((result["stage"], result["status"], result["credit"]),
+                             ("rule", "rejected", False))
+            lib.assert_called_once_with(False)
+            read.assert_not_called()
+            run.assert_not_called()
+
+    def test_invalid_requests(self):
+        for opts in (dict(table=0), dict(rung="pilot"), dict(search_path="file"),
+                     dict(search_path="file", table=0, rung="pilot"),
+                     dict(search_path="file", table=315, data_path="file"),
+                     dict(search_path="file", rung="other")):
+            with self.assertRaises(ValueError):
+                exam.submission("unread", **opts)
+        with self.assertRaises(exam.ExamError):
+            search.find(None, b"", 999999)
+        with TemporaryDirectory() as tmp:
+            file = Path(tmp)/"find"
+            for src in (b"", b"\xff", b"\0", b"x"*(search.MAX_SOURCE+1)):
+                file.write_bytes(src)
+                with self.assertRaises(exam.ExamError):
+                    search.read_program(file)
+
+    def test_panel_keeps_failures_and_stops_on_unavailable(self):
+        cases = [exam.ExamError("resource", "limit"), dict(code=321, data=[]),
+                 dict(code=11502, data=[])]
+        with (patch.object(search, "engine"), patch.object(search, "find", side_effect=cases),
+              patch.object(exam, "apply", side_effect=[exam.ExamError("rejected", "bad"), None])):
+            results = search.run(None, b"", (0, 321, 11502))
+            self.assertEqual([r["status"] for r in results], ["resource", "rejected", "proved"])
+            self.assertEqual([r["stage"] for r in results[:2]], ["search", "evidence"])
+        with (patch.object(search, "engine"),
+              patch.object(search, "find", side_effect=exam.ExamError("unavailable", "sandbox"))):
+            with self.assertRaisesRegex(exam.ExamError, "sandbox"):
+                search.run(None, b"", (0, 321))
+
+
+@unittest.skipUnless(os.environ.get("OEL_EXAM_NATIVE") == "1", "requires OS sandbox and Lean")
+class Native(unittest.TestCase):
+    def test_empty_witness(self):
+        result = exam.submission(exam.HERE/"erase.json", search_path=exam.HERE/"EraseSearch.lean",
+                                 rung="pilot")
+        self.assertTrue(result["credit"], result)
+        self.assertEqual(result["cases"], [dict(code=0, data=[], status="proved")])
+
+    def test_search_boundary_and_helpers(self):
+        with search.engine() as runner:
+            self.assertFalse((runner.cwd/"ExamControls.olean").exists())
+            self.assertFalse((runner.cwd/"ExamBank.olean").exists())
+            with self.assertRaises(exam.ExamError) as err:
+                search.find(runner, (exam.HERE/"EraseSearch.lean").read_bytes(), 315)
+            self.assertEqual(err.exception.status, "miss")
+            bad = b'def search (_ : List (List Nat)) : Option (List (List Int)) := some [[2^63]]'
+            with self.assertRaisesRegex(exam.ExamError, "signed integers"):
+                search.find(runner, bad, 0)
+            self.assertFalse((runner.cwd/"export.terms").exists())
+            source = (exam.HERE/"PriceSearch.lean").read_bytes()
+            (runner.cwd/"Examples.lean").write_bytes(b"import ExamLP\n" + source + b"""
+#guard readers.length == 229
+#guard (ExamLP.solve 1 [([(0,-1), (0,-1)], -1)]) == some [1]
+#guard (ExamLP.solve 1 [([(0,1)], 0), ([(0,-1)], -1)]) == none
+#guard (ExamLP.solve 1 [([(1,1)], -1)]) == none
+""")
+            runner.run([*exam.FLAGS, "Examples.lean"])
