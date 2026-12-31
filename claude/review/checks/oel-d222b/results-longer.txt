@@ -1,0 +1,11 @@
+5022 survivors 294 | tested 25 states (8, 23) | first refuted by inputs below 2^b: {7: 20, 8: 5}
+13814 survivors 0 | tested 0 states None | first refuted by inputs below 2^b: {}
+13815 survivors 12 | tested 12 states (14, 18) | first refuted by inputs below 2^b: {7: 12}
+13820 survivors 98 | tested 25 states (15, 19) | first refuted by inputs below 2^b: {7: 25}
+14247 survivors 333 | tested 25 states (7, 24) | first refuted by inputs below 2^b: {7: 19, 8: 2, 9: 4}
+17169 survivors 247 | tested 25 states (14, 23) | first refuted by inputs below 2^b: {7: 25}
+28935 survivors 244 | tested 25 states (12, 23) | first refuted by inputs below 2^b: {7: 16, 8: 4, 9: 5}
+40338 survivors 303 | tested 25 states (11, 23) | first refuted by inputs below 2^b: {7: 23, 8: 2}
+40374 survivors 109 | tested 25 states (18, 24) | first refuted by inputs below 2^b: {7: 24, 8: 1}
+40554 survivors 2 | tested 2 states (17, 17) | first refuted by inputs below 2^b: {7: 2}
+all {7: 166, 8: 14, 9: 9}
