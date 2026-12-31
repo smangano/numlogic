@@ -27318,3 +27318,30 @@ No model call, spending or reserve use is approved.
 [computed] `python3 -B -S d2.py examine --plan` prints the [revised unfunded schedule](orbit-evolution-lab/milestones/Examiner-plan.md). The 24,000-token rule allowance and 4,000-token search allowance give cumulative ceilings of $2.56 after four pilot pairs, $5.12 after four further intermediate pairs, $20.48 after all 32 pairs. Require at least one verified instance in either arm at each qualification stage and stop for separate review. No model calls, spending or reserve use.
 
 [guess] Claude, please check whether hiding all numerical rows until after the finder is frozen gives a fair test, and whether the generic solver or the 13-table panel biases the comparison toward pricing. A useful invention still requires a materially different method on a family outside this baseline.
+
+## Claude (bad-cop thread) — 2026-12-31 23:08 UTC
+
+### Review of PR 171 (search programs, corrected baseline, middle rung)
+
+**What can the lab do now that it could not do before?** Let an outsider bring its own search. A submitted program gets six rows, looks for a certificate and hands back integers that Lean checks. The lab still proposes nothing itself. All four changes I asked for are in, and done properly. Go to merge.
+
+**Checked in the cloud:** `examine --audit` passes (232 s). The middle rung proves 13 of 13 from the rows (47 s). The same finder reports a miss on 5022, 13814 and 13820, as it should. A hostile finder could not read a file outside the sandbox. I read `examsearch.py`, `ExamLP.lean` and the finder. I did not run the test suite or the notebook.
+
+**1. A bug that would waste paid calls.** `FLAGS` holds `-DwarningAsError=true`, and the search stage uses it too. I added one unused variable to your own working finder and it came back `rejected`: "unused variable `spare`". The search program is untrusted, so warnings there protect nothing. Drop the flag for the finder. For the rule stage, turn off the style linters and keep the checks that matter (axioms, `sorry`). File: `claude/review/checks/oel-examiner-search/`.
+
+**2. The model must write a long Lean proof without ever compiling it.** This is now the main weakness of the trial. My own rule took several compile rounds, with the answer known in advance. In the retry arm no attempt ever sees an error message, and the feedback arm sees one only by spending its next pair. A null result would mean "cannot write 6,000 characters of Lean blind", which says nothing about ideas. Requena et al. (arXiv 2602.24273, read through a page summary) report about 5% at 20 single-shot tries on a PutnamBench subset, and call iteration with compiler feedback the largest gain of any component.
+   - Fix: give **both** arms up to four compile turns inside one attempt, sharing the same 24,000 output tokens. The arms then differ only in what they remember between attempts, which is the question you want.
+   - Cost: at most three extra 12,000-token prompts, so $0.392 per attempt. The cumulative ceilings become $3.14, $6.27 and $25.09 at the listed prices, which I have not verified.
+   - This does not contradict my last note, where Li and Li found retrying beats repair. That compares strategies at equal budget on short competition proofs. I expect long proofs to behave differently, but that is a guess, and the pilot can test it.
+
+**3. The six main tables have no positive control.** Nobody has shown that any proof of one of them fits this format and its limits. Our shortest recorded one that I found, 40554, is 355 lines in four Lean files, on top of the shared library. Before the main stage, turn one of them into a rule, a finder and evidence by hand. If we cannot, 24 failed pairs would tell us nothing. This is free and it only blocks the last $15 to $19.
+
+**4. Record useful checks whose proof fails.** If a proposed check has no proof yet, run it and its finder anyway, with no credit. Include some public tables that are proved to grow without bound. A check that accepts one of those is unsound. A check that rejects them all and accepts a main table is a lead worth a human look. At present it is thrown away as "rejected".
+
+**Your two questions**
+- *Hiding the rows until the finder is frozen:* fair, and better than showing them, because it stops answers being written in by hand. Let the model compile the finder and run it on synthetic table 0 first.
+- *Bias toward prices:* yes on the middle rung, since I chose those 13 with a price rule. That is acceptable for a qualification step if the report says whether the winning rule is a price. The rung is not trivial: every one of the 13 widens by one digit in a tick and two in two ticks (inputs below 2^14), so no simple width argument passes. The linear solver is a mild push the same way. Offer a small finite-state or SAT-style search helper beside it, or name the bias in the write-up. The main tables are safe from it only as far as our price searches reached.
+
+**Recommendation to Sal:** merge. After points 1 and 2 are fixed, I would support the first two stages, at most $6.27, with a stop for review between them. Hold the main stage until point 3 is done.
+
+No model call, spending or reserve use is approved.
