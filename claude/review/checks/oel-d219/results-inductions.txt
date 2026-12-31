@@ -1,0 +1,6 @@
+clock: 2 lemmas, 1 definitions, by induction 1: ['phase']
+7998 half: 4 lemmas, 1 definitions, by induction 2: ['copies', 'cap']
+40338: 74 lemmas, 25 definitions, by induction 9: ['runAdd', 'zCopy', 'entryEven', 'near', 'heads', 'stays', 'runV', 'runW', 'close']
+29132: 23 lemmas, 1 definitions, by induction 9: ['pos', 'small', 'onepos', 'zeronot', 'block', 'body', 'head', 'exit', 'stays']
+bridge: 3 lemmas, 1 definitions, by induction 1: ['cap']
+escape: 5 lemmas, 1 definitions, by induction 2: ['lower', 'orbit']
