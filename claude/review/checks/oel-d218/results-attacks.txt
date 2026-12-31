@@ -1,0 +1,5 @@
+315 bridge, decoy bound by an unused have: proved, lemmas used 4/4, replaceable 0, discovery: miss, 17s | All declarations and the requested theorem passed Lean replay and audit.
+315, assume the goal: partial, lemmas used 1/1, replaceable 0, discovery: miss, 10s | Conditional proof only. The stated premise remains open.
+315, assume False: partial, lemmas used 0/0, replaceable 0, discovery: -, 10s | Conditional proof only. The stated premise remains open.
+40338 as published: partial, lemmas used 74/74, replaceable 0, discovery: -, 15s | Conditional proof only. The stated premise remains open.
+40338 with digit count in place of height: partial, lemmas used 74/74, replaceable 0, discovery: -, 15s | Conditional proof only. The stated premise remains open.
