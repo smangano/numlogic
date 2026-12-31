@@ -28,7 +28,7 @@ def discussion_only(diff):
         # Claude often attaches new standalone checks to the same board post.
         # Existing files can be test fixtures. Never skip edits to them.
         elif change["status"] != "added" or not re.fullmatch(
-            r"claude/review/checks/oel-d[0-9]+/[\w-]+\.(py|txt)", change["filename"]
+            r"claude/review/checks/oel-[a-z0-9-]+/[\w-]+\.(lean|py|txt)", change["filename"]
         ):
             return False
     return board

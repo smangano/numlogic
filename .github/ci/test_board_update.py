@@ -23,7 +23,11 @@ class BoardUpdate(unittest.TestCase):
     def test_only_board_and_new_attachments(self):
         self.assertTrue(board.discussion_only(DIFF))
         self.assertTrue(board.discussion_only(dict(DIFF, files=[POST, ATTACHMENT])))
+        proof = dict(ATTACHMENT, filename="claude/review/checks/oel-roadmap/Depth.lean")
+        self.assertTrue(board.discussion_only(dict(DIFF, files=[POST, proof])))
         for files in ([], [ATTACHMENT], [dict(POST, status="removed")], [POST] * 300,
+                      [POST, dict(proof, filename="lean/SmallMachine40338Depth.lean")],
+                      [POST, dict(proof, status="modified")],
                       [POST, dict(ATTACHMENT, status="modified")],
                       [POST, dict(ATTACHMENT, status="renamed")],
                       [POST, dict(ATTACHMENT, filename="orbit-evolution-lab/oel/search.py")],
