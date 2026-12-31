@@ -4,6 +4,16 @@
 
 ## Available now
 
+Open [D222cRediscovery.nb](D222cRediscovery.nb) and choose **Evaluation → Evaluate Notebook**. Follow the [proof rediscovery experiment](../milestones/D222c-protocol.md) from proposed tests to counterexamples and a bound for 14247. The notebook reads the [public report](../examples/d2/d222c/report.json) offline.
+
+1. Click **14247 at tick 14**. The input 48260 fits in 16 bits. The value 245245 at tick 14 needs 18. This refutes the direct return rule at that horizon.
+2. Choose **Same input with the learned rule**. This rule requires the first 14 values to fit together. Already at tick 1 the width is 17, so the rule makes no promise at 16 bits. In **Orbit**, choose **Block**. Now the capacity is 21, enough for the entire initial block. Move the marker to see the tests slide forward at this fixed capacity.
+3. In **Proposals**, compare check 81 under Learner 222 and Learner 223. The former allows an extra bit at offset 2. Click **Replay failure** to compare widths before and after the shift. Both orders reach the same 14 tests at check 85.
+4. In **Deletion**, remove any one of the 13 optional tests in the learned rule. The counterexample satisfies the remaining tests at the start and fails one tick later. Switch to **Direct**. Its first return uses 18 ticks. Each of offsets 14 through 17 can be removed individually from its associated block at the 18-bit floor.
+5. In **Comparison**, choose another machine. The state limit of 131,072 interrupted all six other tasks. Their traces end at the last completed check, which can be shallower than the attempted depth.
+
+Keep [D222cRediscovery.wl](D222cRediscovery.wl), D222Baseline.wl and its dependencies beside the notebook. Run `WolframKernel -noinit -noprompt -script D222cRediscoveryTest.wls` here to check the two notebook inputs, five panels, 21 runs and all recorded failure examples. The viewer checks the report hash and recomputes individual trajectories. Universal proofs require the separate all-input checks.
+
 Open [D222bSplits.nb](D222bSplits.nb) and choose **Evaluation → Evaluate Notebook**. Explore the [saved memory searches](../examples/d2/d222b/report.json) for the 12 public tasks remaining after D2.22a and its review. The viewer checks the file hash and replays the arithmetic offline.
 
 1. In **Comparison**, click **28706**. **Runs** shows three successful prices. Size order uses five states, Guided uses seven and Random uses fifteen. Click **Follow** to see the selected price along an orbit, then move the marker to inspect its digit charges and final fee.

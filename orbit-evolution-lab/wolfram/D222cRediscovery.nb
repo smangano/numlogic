@@ -1,0 +1,17 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.22c     What can fourteen consecutive widths prove?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. Try 14247 at tick 14, then Same input with the learned rule. Watch the premises change when you switch from Start to Block. The viewer reads a local report and recalculates the displayed orbits.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D222cRediscovery.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D222cRediscovery`D222cRediscoveryView","[","]"}]],"Input"],
+ Cell["One input separates the two claims", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Machine 14247 starts at 48260, which fits in 16 bits. Fourteen ticks later it reaches 245245, which needs 18 bits. This refutes the direct claim that fitting at the start guarantees fitting at tick 14.", "Text"],
+ Cell["The learned rule asks for more at the start. For any n ≥ 14, if the values at ticks 0 through 13 all fit in n bits, then the values at ticks 1 through 14 fit too. Tick 1 here already needs 17 bits. At n = 16 the rule makes no promise. At n = 21 the first block fits, with its widest value at tick 8.", "Text"],
+ Cell["Why one step suffices", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Choose n large enough for the first block and the floor of 14. Keep n fixed. The rule slides the block forward forever, so the whole orbit stays below 2^n. Only finitely many integers fit. Eventually some value repeats, after which the same ticks recur.", "Text"],
+ Cell["How did the learner get there?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Open Proposals for 14247 and select Learner 222. At check 81 it tests just offsets 0 and 2, with one additional bit allowed at offset 2. Replay the failure. Check 84 uses five consecutive tests. Check 85 uses all fourteen. Use Deletion to see why each of the thirteen optional tests matters at this floor.", "Text"],
+ Cell["What the comparison establishes", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["The problem and vocabulary came from a known proof. OEL received width tests on repeated ticks and the goal of preserving a conjunction. Two orderings rediscovered the same conditional bound. Direct received the return rule and first succeeded at 18 ticks. The six other machines reached the checker’s state limit. The plots illustrate finite examples. The general conclusions rely on the separate all-input checks.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.22c   •   Proof rediscovery",WindowSize -> {1020,980},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]

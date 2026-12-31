@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**[D2.22c · Can OEL recover a withheld proof?](milestones/D222c-rediscovery.md) · [Open the Wolfram notebook](wolfram/D222cRediscovery.nb).** For 14247, OEL found that if fourteen consecutive values all fit in a fixed capacity of at least fourteen bits, the next fits too. The old starting-value-only rule first succeeds after eighteen ticks. In **14247 at tick 14** try 48260 to compare the two premises. Lean checked both proofs and 30 counterexamples. The language made ordinary k-induction sufficient. Run `python3 -B -S d2.py rediscover --lean`.
+
 **[D2.22b · Can a failed proof tell us what to remember?](milestones/D222b-splits.md) · [Open the Wolfram notebook](wolfram/D222bSplits.nb).** Guided splits reached 315 and 28706 with fewer states than random splits. Both methods covered the same family. In **Split** choose 40338 and see how two more inputs defeat a promising repair. Run `python3 -B -S d2.py splits --lean` for all five proofs.
 
 **[D2.22a · What does enumeration leave for evolution?](milestones/D222-baseline.md) · [Open the Wolfram notebook](wolfram/D222Baseline.nb).** Enumeration recovered 10 of 30 all-time bounds. Direct fitting recovered those ten plus three. Lean rules out every nonnegative combination of the 29 extra counts on 14 more tables at both tested strides. Claude’s review closed the three gaps, then a change of memory gave proofs on two excluded tables. Compare these under **Coverage → Review**. In **Exclusions** choose 40338 and stride 2 to see why two comparisons suffice. Run `python3 -B -S d2.py baseline --lean` to reproduce the experiment and check the proofs.
