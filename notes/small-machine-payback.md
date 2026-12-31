@@ -127,6 +127,41 @@ Each row is one rule from its different start states. For the first two rows the
 
 So every open table is on the far side of the line as far as it can be measured: a payback proof of any of them would need a correction with a range of at least 24 wires on 1494 and more than 10,000 on the six growers. Two cautions. For the six growers a bounded rise is the same statement as "every input cycles", so the line adds nothing there. For the copy-flip tables an unbounded rise is believed and was already listed as open on 24 December; the ceiling $w_t\le\max(w_0,143)+11+t/6$ from the [speed note](1494-speed.md) bounds how fast a climb can go, not how far.
 
+## 5b. Four states
+
+`[computed]` The same two tests run unchanged on the 341,120 four-state tables ([scripts and commands](../claude/machines/four-state/README.md)). A four-state scan can widen by two wires per tick.
+
+| Class | Tables |
+|---|---:|
+| Cannot widen (no one-edge enters a state that writes late) | 216,864 |
+| Can widen, passes the payback test with 1, 2, 3, 4 ticks of memory | 23,229 + 9,930 + 3,745 + 1,365 = 38,269 |
+| Can widen, fails the test | 85,987 |
+
+So 255,133 tables cycle for one of the two width reasons, against 236,057 with the first census's weakest certificate.
+
+Of the 85,987 that fail, runs of every input below 1024:
+
+| Behaviour in the runs | Tables |
+|---|---:|
+| Some input passes 100 wires | 61,826 (35,559 with 60 widening ticks in a row) |
+| Some input unresolved after 3,000 ticks | 1,184 |
+| Every input cycles | 22,977 |
+
+Of the 22,977, on periodic inputs of 21 and 45 wires: 9,382 rise at least 6 wires more on the longer input, 1,327 pass 124 wires, 2,651 gain 2 to 5 wires and 9,617 gain nothing. **5,586 of the 9,382 have a climbing certificate** of Section 5, found within six seconds each and all rechecked ([list](../claude/machines/four-state/ramp4_certificates.txt)). A certificate rules out a width proof whether or not the table cycles. The gain per wire of fuel is 1 for 3,426 tables, 1/2 for 1,225, 1/3 for 788, and 3/2 for 7 (these reach two and a half times the starting width, which no three-state table does).
+
+Comparison with three states:
+
+| | Three states | Four states |
+|---|---:|---:|
+| Tables | 4,176 | 341,120 |
+| Can widen | 736 (18%) | 124,256 (36%) |
+| Of those, pass the payback test (up to 4 ticks) | 240 (33%) | 38,269 (31%) |
+| Certified linear climb | 62 | 5,586 so far |
+
+The share that the payback test explains is the same at both sizes. What changes is the size of the part that neither test reaches: 13 tables at three states, and at four states about 12,000 tables that cycle in the runs with little or no measured climb, plus the 3,796 measured climbers without a certificate.
+
+Not done at four states: the tables that fail are sorted by runs, not by proof, so "cycles" and "escapes" in this section are observations. The payback results are from `pay.py`, not Lean.
+
 ## 6. What is new and what is not
 
 The 280 were already known to cycle: 360 of the 457 have width certificates from the first census, and Codex's [credit certificates](small-machine-cycling.md) are the general form of Section 3 with a searched reader. What is added here is one fixed reader (the machine reading its own output), a test with a closed form, the exact list of what the one-edges decide, the matching count on the escape side, and the overshoot as the line beyond which width-based proofs stop.
