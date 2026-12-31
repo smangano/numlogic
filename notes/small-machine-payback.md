@@ -72,6 +72,20 @@ For the 280, exhaustive runs of all inputs to 16 bits show a rise of at most one
 
 All 280 tables of Section 3 are among them. Eight of the 280 need `depth2` here, because the Lean criterion also has to hold for inputs written with extra zeros on top. Fifteen of the 375 were already in Codex's Lean list. The other 360 had only the computed width certificates of the first census.
 
+## 4a. The escape side and the climbs in Lean
+
+`[Lean-checked]` **271 of the 398 escaping tables have a start that widens on every tick.** [SmallMachineEveryTick.lean](../lean/SmallMachineEveryTick.lean) takes Codex's pump certificates ([SmallMachinePump.lean](../lean/SmallMachinePump.lean)): a start with a repeating block, and a round of $L$ ticks that returns the same shape with one more copy of the block. When the block has exactly $L$ wires, the theorem `widens` gives
+
+$$2^{K+mL}\le F^{mL}(x_0)<2^{K+mL+1}\qquad\text{for every } m,$$
+
+so the width after $mL$ ticks is the starting width plus $mL$. A tick adds at most one wire (Section 1), so every single tick adds exactly one. [SmallMachineEveryTickCases.lean](../lean/SmallMachineEveryTickCases.lean) lists the 271 witnesses (`every_code`, 6 seconds). 265 of them are the existing pump witnesses whose block already has the length of the round, and 6 are new. The other 18 existing pump witnesses add one wire in two ticks. [every_tick.py](../claude/machines/every_tick.py) generates the file.
+
+This is the mirror of the payback test. A table passes the payback test only if no widening tick is followed by a widening tick; these 271 have a start on which every widening tick is followed by a widening tick, for ever. The measured count is 313 (Section 3); the 42 tables between the two counts widen on every tick in runs, but not along a single repeating block that the search found.
+
+`[Lean-checked]` **All 62 climbing certificates of Section 5 are checked in Lean.** [SmallMachineClimb.lean](../lean/SmallMachineClimb.lean) defines a family $\mathit{low}\,A^{j}\,\mathit{mid}\,B^{t}\,\mathit{high}$, computes its image under one tick letter by letter (valid when each block returns the scan to its state), and compares the image after $p$ ticks with the target family by moving one word down past each block ($u\,s=s\,v$ gives $u^{m}s=s\,v^{m}$). The theorem `Cert.round` is the identity of Section 5 for all $j$ and $t$, and `Climbs` is the consequence: there is $w_0$ such that for every $n$ some start below $2^{w_0+nf+1}$ reaches at least $2^{w_0+n(f+g)}$ after $np$ ticks, with $g>0$ wires gained per round. [SmallMachineClimbCases.lean](../lean/SmallMachineClimbCases.lean) lists 53 certificates with the lower block as fuel and 9 with the upper block (`every_code`, `census`, 2 seconds). [climb_lean.py](../claude/machines/climb_lean.py) generates it from the certificate list. The Lean proof does not use the four-corner argument; it checks one round with enough copies of the blocks written out.
+
+Both files use the axioms `propext` and `Quot.sound` only.
+
 ## 5. Where width-based proofs stop
 
 `[paper]` Any proof of the form "width plus a bounded finite-state correction never increases" shows that orbits rise by at most a constant above their starting width. Call the largest rise over inputs of width $n$ the **overshoot**.
@@ -170,7 +184,8 @@ I found no earlier statement of this test. Two searches turned up work on iterat
 
 ## 7. Not done
 
-- The climbing certificates of Section 5 are checked by script and by the hand argument, not in Lean.
+- The escape side is in Lean for 271 of the 398 tables. The other 127 include 42 that widen on every tick in runs and 79 whose runs never shrink; no statement about those is proved here beyond their existing escape proofs.
+- That a linear climb rules out a width proof (first paragraph of Section 5) is a hand argument; Lean has the climbs, not the barrier.
 - The escape-side counts and the figures for $m=2,3,4$ in Section 3 come from enumeration. The Lean counts of Section 4 are exact and use a slightly different memory, so the two sets of figures differ.
 - The 13 tables of the last table are not classified. The next tools to try are a wire-by-wire invariant as in the proofs of 6045 (for the two rows that look constant) and a nested climbing family (for 315 and 13815).
 - A complete test for all 864 would settle the nine open tables.
