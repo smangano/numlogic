@@ -72,6 +72,12 @@ def main():
     mode.add_argument("--calibrate", action="store_true", help="rebuild controls and print the report")
     mode.add_argument("--audit", action="store_true", help="compare fresh calibration with saved results")
     mode.add_argument("--budget", type=int, metavar="PAIRS", help="quote 1 to 32 pairs offline")
+    mode.add_argument("--plan", action="store_true", help="print the unfunded paired schedule")
+    exam.add_argument("--bare", action="store_true", help="always use the basic proof library, even for fixtures")
+    exam.add_argument("--search", type=Path, help="run an isolated Lean witness finder with the basic rule library")
+    target = exam.add_mutually_exclusive_group()
+    target.add_argument("--table", type=int, help="one public or synthetic target for --search")
+    target.add_argument("--rung", choices=("pilot", "intermediate"), help="offline search panel")
     exam.add_argument("--expect-digest", help="require the SHA-256 from the previously accepted rule")
     exam.add_argument("--evidence", type=Path, help="finite data to open after the rule passes")
     window = commands.add_parser("price-window", help="D2.22d compare prices over sliding windows")
@@ -239,13 +245,18 @@ def main():
     try:
         if args.action == "examine":
             from oel import examcalibration as calibration, examiner
-            if (args.expect_digest or args.evidence) and not args.rule:
-                parser.error("--evidence and --expect-digest require --rule")
+            if (args.bare or args.expect_digest is not None or args.evidence or args.search or
+                    args.table is not None or args.rung) and not args.rule:
+                parser.error("submission options require --rule")
             if args.rule:
-                result = examiner.submission(args.rule, args.evidence, args.expect_digest)
+                result = examiner.submission(args.rule, args.evidence, args.expect_digest,
+                                              search_path=args.search, table=args.table,
+                                              rung=args.rung, bare=args.bare)
                 print(encode(result), end="")
                 if result["status"] not in ("accepted", "proved"):
                     sys.exit(1)
+            elif args.plan:
+                print(encode(calibration.plan()), end="")
             elif args.budget is not None:
                 amount = calibration.estimate(args.budget)
                 print(f"{args.budget} pairs, at most ${amount/1_000_000:.2f}. "
@@ -255,7 +266,8 @@ def main():
                 if args.audit:
                     if result != examiner.load(examiner.HERE / "report.json"):
                         raise ValueError("examiner calibration changed")
-                    print("Three generic rules, 21 public ceilings, one synthetic and eight negative controls passed.")
+                    print("24 public ceilings, one synthetic window and eight negative controls passed. "
+                          "Independent search re-proved 13 of the 24 and rejected a corrupted witness.")
                 else:
                     print(encode(result), end="")
             return

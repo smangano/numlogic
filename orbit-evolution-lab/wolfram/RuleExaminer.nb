@@ -1,12 +1,16 @@
 Notebook[{
  Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
  Cell["The offline examiner     •     What does a proof rule guarantee?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
- Cell["Choose Evaluation → Evaluate Notebook. Start in Examiner and select Price. The first check asks a question about every machine. The second asks whether a particular machine meets the rule’s conditions.", "Text"],
+ Cell["Choose Evaluation → Evaluate Notebook. Start in Search to change a certificate and see which comparison breaks. In Examiner, follow the two Lean checks. First prove a rule about every machine, then verify its application to one machine.", "Text"],
  Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"RuleExaminer.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
  Cell[BoxData[RowBox[{"OrbitEvolutionLab`RuleExaminer`RuleExaminerView","[","]"}]],"Input"],
+ Cell["What can a search program contribute?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["A useful rule may need dozens of integers. In this example the program tries readers with one to three states. For each reader, it turns the machine’s six transitions into inequalities and solves for prices and credits. Lean then checks the proposed numbers independently. This viewer uses saved results and never executes a submitted program.", "Text"],
+ Cell["In Search select 11502, then First input 0. The three grids display credits assigned to combinations of internal states. Each number stores one plus the credit so zero can denote an absent entry. Choose Remove entry. Reading an initial zero bit requires this entry, so the first requirement fails. Choose Saved, then Lower by one. Changing the stored 4 to 3 leaves the entry present, but the next input bit 1 now requires 5 ≤ 4.", "Text"],
+ Cell["The thirteen examples use an independently written version of a known pricing rule. They give us a benchmark between testing an all-zero machine and trying methods on harder cases. The exercise changes proof data without changing any machine or its orbits.", "Text"],
  Cell["One guarantee, many applications", "Section", FontColor -> RGBColor["#19364B"]],
  Cell["For every starting value x there must be some bound B that every later value stays below or equals. B may depend on x. Only finitely many integers fit below that ceiling, so an indefinitely running orbit eventually repeats.", "Text"],
- Cell["In Coverage, find 315 and click Proved in the Price column. The examiner first checks that the proposed finite test implies the requested conclusion. Next it applies the test to the certificate. This viewer reads those recorded outcomes. It never executes the submitted proof text.", "Text"],
+ Cell["The revised baseline includes three pricing proofs on 13815, 17169 and 40374 missed in the earlier tally. Twenty-three price proofs and one width block cover 24 of the 30 tables. Six remain outside this portfolio. In Coverage, find 315 and click Proved in the Price column.", "Text"],
  Cell["Click Follow an orbit. With initial value 7, the guided price reader from D2.22b gives", "Text"],
  Cell["Value     7   →   8   →   12   →   18   →   27\nPrice     8   →   6   →    8   →    6   →    8", "Text", FontFamily -> "Menlo", FontColor -> RGBColor["#006F6D"]],
  Cell["Each digit costs at least one unit, so a price ceiling also limits the number of bits. Move the starting tick forward. The price can rise from 6 to 8 in a single tick while still respecting the comparison two ticks apart.", "Text"],
@@ -16,7 +20,7 @@ Notebook[{
  Cell["Which part failed?", "Section", FontColor -> RGBColor["#19364B"]],
  Cell["In Rejections, compare changed-conclusion with corrupt-data. The first fails before any table is needed. The second reaches the evidence check. Passing the first stage is never enough to earn credit for a particular table.", "Text"],
  Cell["A proposed experiment", "Section", FontColor -> RGBColor["#19364B"]],
- Cell["Cost plan compares a model receiving feedback with the same model working without it. Each pair contains one attempt in each group. Try Full plan, then reduce the output allowance. The pilot is included in the total. The calculator works offline and authorizes no spending.", "Text"],
+ Cell["Cost plan compares a model receiving feedback with the same model making fresh attempts. Each pair gives each group one turn. Try Pilot, Intermediate and Full plan. Compare the cumulative ceilings of $2.56, $5.12 and $20.48. Reduce the rule output allowance from 24,000 to 8,000 tokens to see the earlier estimate. The calculator works offline and authorizes no spending.", "Text"],
  Cell["All three calibration rules came from earlier work. Replaying them tests the examiner. A claim of discovery would require an independently reviewed idea beyond the supplied methods and a proof on a case those methods missed.", "Text"]
 },WindowTitle -> "Orbit Evolution Lab   |   Offline rule examiner", WindowSize -> {1020,980},
  CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]

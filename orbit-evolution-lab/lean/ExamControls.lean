@@ -31,15 +31,90 @@ private def node : List Int → Node
 
 private def credits (d : Data) := (d.drop 4).map node
 
+/- Larger archived readers come with explicit witness edges. A 32-slot
+page makes both levels of a lookup short. Invalid indices fail and every
+edge, including both end cases, is still checked against OELPrice.Edge. -/
+private structure Slot where
+  value : Node
+  targets : Nat
+
+private abbrev Pages := List (List Slot)
+
+private def cap (n : Nat) : List Int :=
+  if n == 0 then [] else [(n : Int) - 64]
+
+private def unpack (g : Nat) (n : Int) : Slot :=
+  let k := n.toNat
+  let p := k / 4194304
+  let v := p / 65536
+  let w := v / 16384
+  let wires : List State := if g == 1 then [Fin.ofNat 3 w]
+    else [Fin.ofNat 3 w, Fin.ofNat 3 (w / 3)]
+  ⟨⟨wires, p%256, p/256%256, cap (v%128), cap (v/128%128)⟩, k%4194304⟩
+
+private def choose (p : Slot) (b : Nat) : Nat :=
+  if b == 0 then p.targets%2048 else p.targets/2048
+
+private def atIndex (pages : Pages) (i : Nat) : Option Slot := do
+  let page ← pages[i/32]?
+  page[i%32]?
+
+private theorem slot_mem {pages : Pages} {i : Nat} {s : Slot}
+    (h : s ∈ (atIndex pages i).toList) : s ∈ pages.flatten := by
+  unfold atIndex at h
+  cases he : pages[i/32]? with
+  | none => simp [he] at h
+  | some row =>
+    simp [he] at h
+    exact List.mem_flatten.mpr ⟨row, List.mem_of_getElem? he, List.mem_of_getElem? h⟩
+
+private def Indexed (c g : Nat) (r : Reader) (pages : Pages) : Prop :=
+  Flushes c ∧ 0 < g ∧ (∀ k ∈ r.charges, 0 < k) ∧
+  (∀ page ∈ pages, ∀ p ∈ page,
+    Bound r p.value 1 (stack c p.value.wires 1) ∧
+    ∀ b ∈ [0,1], ∃ q ∈ (atIndex pages (choose p b)).toList, Edge c r p.value b q.value) ∧
+  ∀ p ∈ List.range (2^g),
+    price r 0 (run c p g) ≤ price r 0 p ∧
+    ∃ q ∈ pages.flatten.map Slot.value, q.wires = start c p g ∧
+      q.a = (takePrice r g 0 p).1 ∧ q.t = 0 ∧
+      ∀ w ∈ q.zero ++ q.pos, w ≤ ((takePrice r g 0 p).2 : Int)
+
+private instance (c g : Nat) (r : Reader) (pages : Pages) : Decidable (Indexed c g r pages) := by
+  unfold Indexed
+  infer_instance
+
+private theorem valid_indexed {c g : Nat} {r : Reader} {pages : Pages}
+    (h : Indexed c g r pages) : OELPrice.Valid c g r (pages.flatten.map Slot.value) := by
+  obtain ⟨hf, hg, hp, step, roots⟩ := h
+  refine ⟨hf, hg, hp, ?_, roots⟩
+  intro p hmem
+  obtain ⟨s, hs, rfl⟩ := List.mem_map.mp hmem
+  obtain ⟨page, hpage, hrow⟩ := List.mem_flatten.mp hs
+  obtain ⟨base, next⟩ := step page hpage s hrow
+  refine ⟨base, ?_⟩
+  intro b hb
+  obtain ⟨q, hq, edge⟩ := next b hb
+  exact ⟨q.value, List.mem_map.mpr ⟨q,slot_mem hq,rfl⟩, edge⟩
+
+private def pages (d : Data) : Pages := (d.drop 4).map (List.map (unpack (stride d)))
+
+private def useIndex (d : Data) := (d.headD []).length == 2
+
 def priceCheck (c : Nat) (d : List (List Int)) : Bool :=
-  decide (OELPrice.Valid c (stride d) (reader d) (credits d))
+  if useIndex d then decide (Indexed c (stride d) (reader d) (pages d))
+  else decide (OELPrice.Valid c (stride d) (reader d) (credits d))
 
 theorem priceSound : ∀ c d, priceCheck c d = true →
     ∀ x : Nat, ∃ b : Nat, ∀ t : Nat, run c x t ≤ b := by
   intro c d h
-  have ok : OELPrice.Valid c (stride d) (reader d) (credits d) := of_decide_eq_true h
-  exact D222d.Window.ceiling
-    (D222d.Direct.window ⟨ok.2.1, ok.nonincrease⟩) ok.2.2.1
+  suffices ∃ tab, OELPrice.Valid c (stride d) (reader d) tab by
+    obtain ⟨_, ok⟩ := this
+    exact D222d.Window.ceiling
+      (D222d.Direct.window ⟨ok.2.1, ok.nonincrease⟩) ok.2.2.1
+  unfold priceCheck at h
+  split at h
+  · exact ⟨_, valid_indexed (of_decide_eq_true (p := Indexed c (stride d) (reader d) (pages d)) h)⟩
+  · exact ⟨credits d, of_decide_eq_true h⟩
 
 /- The first row gives one header per level (root index + 1024 times the
    number of following 32-node chunks). Each node packs three ten-bit child

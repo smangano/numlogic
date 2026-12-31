@@ -63,4 +63,5 @@ if __name__ == "__main__":
             "test_d222search", "test_d222.Archive.test_pinned_evidence", "test_d222b",
             "test_d222c", "test_d222c_archive.Archive.test_frozen_inputs",
             "test_d222c_archive.Archive.test_lean_sources", "test_d222d",
-            "test_examiner.Boundary", "test_examsandbox.Policy")
+            "test_examiner.Boundary", "test_examsandbox.Policy",
+            "test_examprices", "test_examsearch.Protocol")

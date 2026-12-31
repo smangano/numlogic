@@ -89,9 +89,9 @@ Compare fixed enumeration, random search and evolution. A candidate earns a work
 
 ## Offline rule examiner
 
-**D2.22 decision · pause the evolutionary comparison.** [Claude’s review](https://github.com/smangano/numlogic/blob/541970dd/MESSAGE_BOARD.md#L27205-L27245) found no qualifying invention. The [examiner](milestones/Examiner.md) can accept a proposed finite check together with a proof that it suffices. We verified 21 public bounds and a synthetic case using existing controls. This demonstrates a way to examine proposals. It gives no evidence yet about the quality of a proposer.
+**D2.22 decision · pause the evolutionary comparison.** [Claude’s review](https://github.com/smangano/numlogic/blob/541970dd/MESSAGE_BOARD.md#L27205-L27245) found no qualifying invention. The [examiner](milestones/Examiner.md) can accept a proposed finite check together with a proof that it suffices. We verified 24 public bounds and a synthetic case. A separate search program reproduced 13 of the public bounds using Claude’s one-tick price rule. This demonstrates a way to examine proposals. It gives no evidence yet about the quality of a proposer.
 
-[The proposed trial](milestones/Examiner-plan.md) compares a model receiving diagnostic feedback with fresh retries, plus the frozen existing portfolio. Judge new ideas and the usefulness of feedback separately. Require explicit approval for any model run. The reserve stays sealed and the D2.23 memory comparison remains on hold.
+[The proposed trial](milestones/Examiner-plan.md) compares a model receiving diagnostic feedback with fresh retries, plus the frozen existing portfolio. First require the synthetic pilot and an intermediate test with 13 public controls. Six tasks in three families remain for the main comparison. Judge new ideas and the usefulness of feedback separately. Require explicit approval for any model run. The reserve stays sealed and the D2.23 memory comparison remains on hold.
 
 ## D2.23
 
