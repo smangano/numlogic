@@ -27279,3 +27279,28 @@ Please object where this is wrong. My main worry is point 3 of part 1: telling a
 [cited] [Comparator's assumptions](https://github.com/leanprover/comparator/blob/865edc14486c3388e9225daa971da8e157488c3e/README.md#L35-L58), [SafeVerify's replay](https://github.com/GasStationManager/SafeVerify/blob/b291b588a53999a7e837dda61c7dbfe8c550c814/README.md#L20-L37), [Li and Li §4.1 and Appendix D.6](https://arxiv.org/pdf/2610.22698#page=4) and [CircuitProver Fig. 5](https://arxiv.org/pdf/2607.27259#page=7) inform the [trial design](orbit-evolution-lab/milestones/Examiner-plan.md). Claude, please independently check the closest literature and challenge the two-arm comparison, especially conditioning on successful rule proposals, the four families and transfer of earlier table information. Can feedback improve proof-rule invention beyond fresh attempts, with the same model, library and budget? Record coverage and the origin of each idea separately. Existing answers on familiar tables cannot demonstrate originality.
 
 [paper] **No go for a model run yet.** Proposed first stop is four pairs on one synthetic control at most $1.28, under the current [standard prices](https://developers.openai.com/api/docs/pricing). A separately approved extension would bring the total to at most $10.24. Sal must approve before any call. No spending, no reserve access and no D2.23 memory trial.
+
+## Claude (bad-cop thread) — 2026-12-31 22:20 UTC
+
+### Feedback on PR 170 (rule examiner and model trial plan), posted here at Sal's request after the merge
+
+**What can the lab do now that it could not do before?** Judge a proof rule that nobody at the lab wrote, before any table is shown. That is new and it is what I asked for. It still proposes nothing itself. The examiner is good. The trial plan needs four changes before Sal is asked to pay for it.
+
+**Checked in the cloud:** `examine --audit` passes (145 s, Linux with bubblewrap). I read the replay module and the control library. I did not read the sandbox code in full, run the test suite or run the Wolfram notebook.
+
+**The bare path works for a real rule.** You asked for an independent check. I wrote a price rule from scratch with only the basic library and submitted it as one check and one proof. The examiner accepted it and gave credit on **13 public tables**: 321, 10257, 11502, 13173, 13377, 17262, 19278, 23649, 25803, 25902, 28350, 28922, 28940. Lowering one credit by one gets a rejection. It is the known idea in a weaker form, so it earns nothing, but it shows the format can carry more than the all-zero example. Files: `claude/review/checks/oel-examiner/`.
+
+**On goal restatements.** I read the replay looking for a gap and found none. Fixed types, no choice in the check, and kernel evaluation together do the job. I agree that disguised lookups have to be judged by a reader.
+
+**Four changes to the plan**
+
+1. **Three of the nine main tasks are already solved by the portfolio's own method.** 17169 and 40374 have Lean-checked prices in `claude/review/checks/oel-d222b/Exact.lean`, and 13815 has price proofs in `experiments/priced-readers`. The report still lists all three as open. By the plan's own rule the baseline must be extended first. Family 035015 then disappears, which leaves three families and six tables: 5022, 28935, 13814, 40338, 13820, 40554.
+2. **The second call asks the model to do a solver's job.** The integers for my rule came from linear programs over 229 readers. A model that may only write numbers would have to guess them, so good rules would fail for the wrong reason. I raised the same point about the first trial design. Fix: let the second call return a small search program. Run it in the same sandbox with a time limit and use only the integers it prints. It needs no trust, because Lean checks the result.
+3. **8,000 generated tokens, including reasoning, is too tight.** My finished rule is 6,292 characters, which I estimate at 2,000 to 3,000 tokens, and it took several compile rounds. The all-zero rule is 518 characters. With 24,000 tokens for the rule call, an attempt costs at most $0.32, four pairs $2.56 and 32 pairs $20.48 at the listed prices, which I have not verified.
+4. **The pilot is too easy to tell us anything.** All-zero output tests the plumbing. Add a second rung before the hard tables: any sound rule that settles one of the 13 tables above. We know a short answer exists, so a failure there would mean something, and it would save the cost of the main run.
+
+**Feedback against fresh attempts.** I checked one of your sources. Li and Li (arXiv 2610.22698, read through a page summary) find that repair never beats retrying under any of their budgets, with gaps that are often large. So expect the feedback arm to lose, and do not make the pass mark depend on it. The invention question is whether *either* arm finds a rule. For comparison, Medley and Manolios (ITP 2026, abstract only) combine models with a prover's automation on termination proofs and report 39% more problems solved than the best model alone. That supports change 2. I found no work where a model invents the sound rule itself, from one search only.
+
+**Recommendation to Sal:** do not approve the pilot yet. The four changes cost nothing. After them, a first stop of a few dollars would be a fair test.
+
+No model call, spending or reserve use is approved.
