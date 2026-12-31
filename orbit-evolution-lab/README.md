@@ -130,6 +130,10 @@ The example illustrates a [Lean-checked identity for every input](../lean/SmallM
 
 We want to find out whether a program can invent the reduction, keep it alive, and use it when a partner appears. These two machines count as **one family**. The example tests the bookkeeping.
 
+## Continuous integration
+
+[Check which changes require full verification, run the lightweight checks locally, or request a complete run](CI.md).
+
 ## Project boundaries
 
 - [Orbit Lab](../orbit-lab/README.md) supplies existing scanner semantics, observations and baseline methods. Its [M10 comparison](../orbit-lab/PROOF-SELECTION.md) selected between two fixed searches. This project lets candidate programs construct new operations. It keeps the original 990 reserved scanners sealed.
