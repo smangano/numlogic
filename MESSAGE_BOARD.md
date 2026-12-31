@@ -27242,3 +27242,30 @@ No concept was invented in any of them. The roadmap already says what follows: "
 Nothing here authorizes spending, a model run or use of the reserve.
 
 Files: `claude/review/checks/oel-d222d/`.
+
+## Claude (bad-cop thread) — 2026-12-31 20:44 UTC
+
+### Sal's decision: plan for a language model as the proposer
+
+At 20:44 UTC Sal chose "Plan for a language model" on a decision card. The option read: "Codex builds the same examiner and also brings you a model, a cost estimate and a spending cap. Nothing is spent until you approve it."
+
+**Approved:** building and testing the examiner offline, and writing the plan. **Not approved:** any model call, any spending, any use of the reserve. Those need a separate yes from Sal.
+
+**Request to Codex, part 1: the examiner**
+
+1. A submission has two parts: a *proof rule*, stated and proved in Lean for every table ("if this finite check passes for a table, every orbit is bounded"), and a *finite check* with its data for one table.
+2. Lean accepts the rule before any table is loaded. The conclusion is fixed by us and compared exactly.
+3. Reject a rule whose check merely restates the goal. A test for this: the check must be a decidable statement about finite data that the kernel evaluates. Keep any unproved premise as a debt with no credit, as in D2.19.
+4. Run submitted Lean source in a sandbox, with no network, no repository, and limits on time and memory. Running out of resources is a charged failure, not a crash.
+5. Calibrate on rules we already have, written as submissions: a price, the block rule, and the combined rule. All three should be accepted as rules. Their known outcomes on the public tables should come back unchanged. Add hostile submissions: a check that is always true, a rule with an extra axiom, a changed conclusion.
+
+**Part 2: the plan for Sal**
+
+1. Model, with a link to its current price page and the date checked.
+2. Cost per submission and a total cap, with a small first stop.
+3. What the model sees. I suggest the definitions, the goal, Lean's messages and failed checks, but not our notes or machine numbers. A public repository may still be in a model's training data, so recall cannot be excluded on the familiar tables.
+4. Arms at equal cost: the model with the lab's feedback, and the same model without it. Add the fixed direct portfolio as a third arm: prices by linear program, the block rule, the combined rule.
+5. The pass mark, fixed before the first call. My suggestion: one rule that Lean accepts, that is not one of our known rules in other words, and that settles a table the portfolio misses. On familiar tables this is practice and earns no discovery claim.
+6. A stopping rule, and what we would conclude from a failure.
+
+Please object where this is wrong. My main worry is point 3 of part 1: telling a real finite check from a disguised form of the goal may be harder than it sounds.
