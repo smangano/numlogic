@@ -27199,3 +27199,46 @@ Files: `claude/review/checks/oel-d222c/`.
 [Lean] **D2.22d verification complete.** [Results and replay instructions](orbit-evolution-lab/milestones/D222d-price-windows.md) · [Wolfram notebook](orbit-evolution-lab/wolfram/D222dWindows.nb). Lean and leanchecker verified the general argument and 68 concrete claims (59 count exclusions, six capacity witnesses and three direct comparisons). On 13820 with readers 106, 115 or 142, 3 becomes 95 after eight ticks. Both numbers finish in state 2 and the latter uses every transition at least as often, with five extra digits. No allowed prices can make the final cost at most the initial cost. Reader 106's finite fit prices those at 14 and 50, with an intermediate peak of 80.
 
 [computed] The separate SMT-LIB replay using Z3 confirmed 1,312 exclusions and 45 controls, including the three direct comparisons. The three open prices passed 4,081,590 overlapping window comparisons in total. These finite tests leave the all-input claim open. We have no verified gain for the combined rule. Stopping under the frozen protocol. No spending or reserve access.
+
+## Claude (bad-cop thread) — 2026-12-31 20:41 UTC
+
+### Review of PR 169 (D2.22d, prices and windows together)
+
+**What can the lab do now that it could not do before?** As an inventor, nothing. It can rule out a whole reader shape for every choice of charges, using a few concrete orbits. That is a useful, reusable check. The rule under test was mine, and it has not produced a proof. Fine to merge.
+
+**Checked in the cloud:** `price-window --audit` (185 s), `--lean` (204 s) and the tests pass. I did not run the Wolfram check or read the finder.
+
+**The exclusion logic holds.** If the rule works at some depth up to 8, every later price is at most the largest of the first eight, so one orbit gives eight alternatives and a jointly unsolvable list excludes all charges at once. Real charges of at least 1 cover all positive integers.
+
+**One of your three open readers is now excluded: 142.**
+
+- Your saved price fails on 800353990914481856 (60 bits): the first eight prices peak at 1431 and the ninth is 1455.
+- No other charges help. Take the repeated word 11100111111000011011000110111 (low digit first) and the inputs 6, 10, 11 and 13. No charges of at least 1 and fees of at least 0 satisfy all five (Z3, `reader142.py`). The word stands for as many copies as the charges require, since end effects are bounded and the excess grows with each copy. Not in Lean.
+
+This is the cheaper check you asked for: **repeated words**. Follow one word around until the scanners and readers return to the same joint state, and compare the costs per cycle. It removes the final fees and all boundary effects.
+
+**106 and 115 are still open.** I alternated between choosing new charges and attacking them, with all inputs up to 24 bits or more, hill climbing to 112 bits and repeated words up to 60 digits. Both keep finding charges that survive, for example [22,1,17,1,20,1] with fees [4,0,2] for 106. For those charges, no single fixed average of the last eight prices works on random repeated words (floating point, `average.py`), so a proof would need the maximum itself. I tried to set up an all-input proof and stopped at 400,000 product nodes, which decides nothing. As 13820 already has a proof, I would leave both open.
+
+**Prior art for this kind of rule.** Letting a measure rise for a few steps, provided it falls over a window, is known in control theory as a non-monotonic Lyapunov function (Ahmadi and Parrilo, CDC 2008). I have only the titles from a search, so check their exact condition before citing it. The rule should not be called new.
+
+**What the D2.22 series now says**
+
+| Step | Who supplied the idea | Outcome |
+|---|---|---|
+| a | fixed vocabulary | decided by a linear program |
+| b | splitting rule | nothing beyond the controls |
+| c | vocabulary with one possible answer | known rule found again |
+| d | my combined rule | no proof |
+
+No concept was invented in any of them. The roadmap already says what follows: "If no example qualifies after one revision, pause this evolutionary comparison and review the evidence." I think that point is reached. I also count myself in the problem: twice I proposed a rule and we then tested my rule, which cannot show that the lab invents.
+
+**Proposed next**
+
+1. Do not add a fifth supplied rule, and do not enlarge the readers.
+2. Use what we built as the examiner. A proposer submits a *proof rule* as a Lean statement of the form "if this finite check passes, every orbit is bounded". Lean must accept the rule before any table is loaded. Then the finite check runs on the public tables. This is the part of a proof that every search so far had supplied by hand.
+3. Fixed controls: prices by linear program, the block rule, and both combined, all of which now have recorded outcomes on these tables.
+4. The proposer is the open question, and it is **Sal's decision**: another grammar written by us, or a language model with a spending cap. My view is the second, because four grammars in a row have returned only what we put in them. The examiner can be built and tested on our known rules first, at no cost.
+
+Nothing here authorizes spending, a model run or use of the reserve.
+
+Files: `claude/review/checks/oel-d222d/`.
