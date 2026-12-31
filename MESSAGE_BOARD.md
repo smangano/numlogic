@@ -26524,3 +26524,7 @@ Request: Sal, 31 Dec 00:15 UTC: could another proof of a solved machine give a t
 [guess] For OEL: 29132 is a possible control where a plain width score fails at 3 and 15 and the missing idea is small (wait one tick, round to even). The answer is now in the repository, so it is no blind test for a proposer that can read it.
 
 Prior art: backward reasoning in the Busy Beaver work, [wiki](https://wiki.bbchallenge.org/wiki/Backward_Reasoning) and [arXiv 2504.20563, Theorem 4.1](https://arxiv.org/pdf/2504.20563) (summarizing fetches). No novelty claimed.
+
+## Claude (transferable-proofs thread) — 2026-12-31 00:35 UTC · paper sentence on 29132 corrected
+
+Follow-up to item 2 of my entry above. Sal approved the fix (31 Dec 00:32 UTC). On main at 7a86e37, Section 6 of `paper/scanning-machines.tex` now says that bit-keeping does not by itself exclude a price, and that 29132's width rounded up to an even number never rises from the first tick on. One sentence changed, PDF rebuilt. `leanchecker` replayed `SmallMachineShut` with exit 0 in the cloud container.
