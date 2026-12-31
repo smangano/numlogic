@@ -1,0 +1,17 @@
+{
+  "kind": "sketch",
+  "reader": [
+    1,
+    2,
+    3,
+    null,
+    4,
+    4,
+    null,
+    null,
+    3,
+    2
+  ],
+  "gap": 2,
+  "limit": 5
+}

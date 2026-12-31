@@ -17,6 +17,14 @@ _NAME = re.compile(r"[A-Za-z_][A-Za-z_0-9']*(?:\.[A-Za-z_][A-Za-z_0-9']*)*")
 _MAX_NODES = 2048
 _MAX_HEIGHT = 128
 _MAX_BYTES = 65536
+# Lean 4.29 Init/Core.lean. A kernel reduction of these helpers may invoke
+# the interpreter before a post-check axiom audit could reject the proof.
+_NATIVE = frozenset({"Lean.reduceBool", "Lean.reduceNat", "Lean.ofReduceBool",
+                     "Lean.ofReduceNat", "Lean.trustCompiler"})
+
+
+class ResourceLimit(RuntimeError):
+    """Lean identified a resource limit while checking a candidate declaration."""
 
 
 def constant(name, *levels):
@@ -46,6 +54,8 @@ def validate(term):
             if (type(name) is not str or len(name) > 192 or not _NAME.fullmatch(name)
                     or name == "sorryAx"):
                 raise ValueError("invalid constant name")
+            if name in _NATIVE:
+                raise ValueError("native reduction is outside the proof language")
             if type(levels) is not list or len(levels) > 16:
                 raise ValueError("invalid level list")
             return [tag, name, [_natural(i, 17) for i in levels]]
@@ -75,8 +85,8 @@ def _encode(clean):
 def verify(compile_module, check_modules, term):
     """Caller supplies a fresh pinned workspace with audited D216Task imports.
 
-    ValueError rejects a term. A timeout, compiler fault, failed replay or
-    inconsistent audit invalidates the run instead.
+    ValueError rejects a term. ResourceLimit signals a candidate-side kernel
+    budget. A worker timeout, tool fault or failed audit still invalidates the run.
     """
     clean = validate(term)
     # Only ASCII identifiers, tags, punctuation and decimal digits are possible.
@@ -88,9 +98,16 @@ def verify(compile_module, check_modules, term):
     try:
         compile_module("D216Proof", source.encode("ascii"))
     except RuntimeError as exc:
-        rejection = re.search(r"D216Proof\.lean:\d+:\d+: error: D216_REJECT: ([^\n]+)", str(exc))
-        if rejection:
-            raise ValueError(rejection[1]) from exc
+        # Only an explicit marker from the trusted decoder on this one
+        # declaration can turn a compiler error into a submission outcome.
+        errors = [s for s in str(exc).splitlines() if "error:" in s]
+        if len(errors) == 1:
+            report = re.search(r"D216Proof\.lean:2:\d+: error: D216_(REJECT|RESOURCE): (.+)$",
+                               errors[0])
+            if report:
+                if report[1] == "RESOURCE":
+                    raise ResourceLimit(report[2]) from exc
+                raise ValueError(report[2]) from exc
         raise
     compile_module("D216Verified", b"import D216Proof\n"
                    b"theorem D216.checked : D216.Target := D216.accepted\n")

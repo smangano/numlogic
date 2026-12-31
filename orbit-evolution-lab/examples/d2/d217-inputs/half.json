@@ -1,0 +1,212 @@
+{
+  "kind": "proof",
+  "defs": [
+    {
+      "name": "size",
+      "params": [
+        [
+          "x",
+          "Nat"
+        ]
+      ],
+      "type": "Nat",
+      "value": "2*x+1"
+    }
+  ],
+  "lemmas": [
+    {
+      "name": "copies",
+      "params": [
+        [
+          "x",
+          "Nat"
+        ]
+      ],
+      "type": "scan(code,0,x) == x",
+      "proof": [
+        [
+          "strong",
+          "x",
+          "z",
+          "ih",
+          null,
+          [
+            [
+              "cases",
+              "zero",
+              "z == 0",
+              [
+                [
+                  "rw",
+                  "zero",
+                  "scan_zero"
+                ],
+                [
+                  "decide"
+                ]
+              ],
+              [
+                [
+                  "have",
+                  "digit",
+                  "allBit(lambda b: out(code,0,b) == Fin.val(b))",
+                  [
+                    [
+                      "decide"
+                    ]
+                  ]
+                ],
+                [
+                  "have",
+                  "stay",
+                  "allBit(lambda b: next(code,0,b) == 0)",
+                  [
+                    [
+                      "decide"
+                    ]
+                  ]
+                ],
+                [
+                  "have",
+                  "hf",
+                  "Flushes(code)",
+                  [
+                    [
+                      "exact",
+                      "valid"
+                    ]
+                  ]
+                ],
+                [
+                  "rw",
+                  "scan_step(hf)",
+                  "digit",
+                  "stay",
+                  "ih(z//2,auto)"
+                ],
+                [
+                  "unfold",
+                  "low"
+                ],
+                [
+                  "change",
+                  "z%2+2*(z//2)==z"
+                ],
+                [
+                  "omega"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "drop",
+      "params": [
+        [
+          "x",
+          "Nat"
+        ]
+      ],
+      "type": "size(tick(code,x)) <= size(x)",
+      "proof": [
+        [
+          "unfold",
+          "size",
+          "tick"
+        ],
+        [
+          "rw",
+          "copies"
+        ],
+        [
+          "omega"
+        ]
+      ]
+    },
+    {
+      "name": "cap",
+      "params": [
+        [
+          "f",
+          "fn(Nat,Nat)"
+        ],
+        [
+          "h",
+          "allN(lambda j: f(j+1)<=f(j))"
+        ]
+      ],
+      "type": "allN(lambda t: f(t)<=f(0))",
+      "proof": [
+        [
+          "intro",
+          "t"
+        ],
+        [
+          "induct",
+          "t",
+          "k",
+          "ih",
+          [
+            [
+              "exact",
+              "Nat.le_refl(f(0))"
+            ]
+          ],
+          [
+            [
+              "exact",
+              "Nat.le_trans(h(k),ih)"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "bounded",
+      "params": [
+        [
+          "x",
+          "Nat"
+        ]
+      ],
+      "type": "allN(lambda i: run(code,x,i)<=x)",
+      "proof": [
+        [
+          "intro",
+          "i"
+        ],
+        [
+          "have",
+          "top",
+          "cap(funN(lambda j: size(run(code,x,j))),funN(lambda j: drop(run(code,x,j))),i)"
+        ],
+        [
+          "have",
+          "base",
+          "run(code,x,0)==x",
+          [
+            [
+              "rfl"
+            ]
+          ]
+        ],
+        [
+          "unfold_at",
+          "top",
+          "size"
+        ],
+        [
+          "omega"
+        ]
+      ]
+    }
+  ],
+  "proof": [
+    [
+      "exact",
+      "pair(valid,funN(lambda x: repeat_of_bounded(pair(x,bounded(x)))))"
+    ]
+  ]
+}

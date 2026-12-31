@@ -1,0 +1,268 @@
+{
+  "cases": [
+    {
+      "id": "window",
+      "label": "Halving over four ticks",
+      "proposal": {
+        "gap": 4,
+        "kind": "window"
+      },
+      "result": {
+        "args": {
+          "cap": 0,
+          "gap": 4,
+          "stacks": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "proposal_sha256": "897a2f8ca5086bd26bd65133c8a54ca5d5a009b66297516daff000375a05f6ec",
+        "reason": "Window bound passed the exact repetition check.",
+        "status": "proved",
+        "target_sha256": "e2ddbd36fd443c456d85bbe6c8a02faa3019db70bf1392f01e1f0d3e3738d3c6",
+        "trace": [
+          {
+            "cap": 0,
+            "gap": 4,
+            "outcome": "candidate",
+            "stacks": 1,
+            "witness": null
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "wide",
+      "label": "Four ticks can cross the ceiling",
+      "proposal": {
+        "gap": 4,
+        "kind": "window"
+      },
+      "result": {
+        "args": null,
+        "proposal_sha256": "897a2f8ca5086bd26bd65133c8a54ca5d5a009b66297516daff000375a05f6ec",
+        "reason": "The recorded input exceeds this width window.",
+        "status": "miss",
+        "target_sha256": "1bbeab20fd30fcfec72cd8a12ebe04bff894bdffc3d0e032552f360cb96f53b9",
+        "trace": [
+          {
+            "cap": 8,
+            "gap": 4,
+            "outcome": "miss",
+            "stacks": 35,
+            "witness": {
+              "width": 8,
+              "x": 153,
+              "y": 3770
+            }
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "low",
+      "label": "Five low bits return after six ticks",
+      "proposal": {
+        "kind": "lock",
+        "period": 6,
+        "width": 5
+      },
+      "result": {
+        "args": {
+          "path": [
+            9,
+            20,
+            27,
+            29,
+            10,
+            23,
+            9
+          ],
+          "period": 6,
+          "prefix": 9,
+          "width": 5
+        },
+        "proposal_sha256": "2600ff1f1075e3b660cf0ab0980fbed52132024bc67ceeafb213da04ed3b0ff4",
+        "reason": "Lean verified a low-prefix return. The upper bits remain open.",
+        "status": "partial",
+        "target_sha256": "42a2064b2046374e2186bbbde82cf65f3290d64c9ceaaf32daa2e1c35944f44d",
+        "trace": [
+          {
+            "path": [
+              9,
+              20,
+              27,
+              29,
+              10,
+              23,
+              9
+            ],
+            "period": 6,
+            "prefix": 9,
+            "tested": 10,
+            "width": 5
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "low2",
+      "label": "Two low bits return after two ticks",
+      "proposal": {
+        "kind": "lock",
+        "period": 2,
+        "width": 2
+      },
+      "result": {
+        "args": {
+          "path": [
+            1,
+            2,
+            1
+          ],
+          "period": 2,
+          "prefix": 1,
+          "width": 2
+        },
+        "proposal_sha256": "b1c6cf2313ed8f6cfe43d3c0916de5c1e7b35b7957f5d47aae87390aca51e856",
+        "reason": "Lean verified a low-prefix return. The upper bits remain open.",
+        "status": "partial",
+        "target_sha256": "a62173497705e70d28697cf0b4b6b38f1323241c4a678d82fe9515d896a19e2d",
+        "trace": [
+          {
+            "path": [
+              1,
+              2,
+              1
+            ],
+            "period": 2,
+            "prefix": 1,
+            "tested": 2,
+            "width": 2
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "format": "oel.d217.local.v1"
+}

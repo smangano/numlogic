@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**[D2.17 · Supplying the missing lemmas](milestones/D217-proofs.md) · [Open the Wolfram notebook](wolfram/D217Proofs.nb).** A submission can define a measurement, state and prove lemmas, and use a solver for part of an argument. In **Bridge**, start at 4 on 315. The prices go 4, 6, 4, 6. The larger of each adjacent pair stays at 6. The same induction lemma bounds this new measurement and the simpler price on halving. We wrote the example proofs. OEL checked them without a model or reserve data.
+
 **[D2.16 · What did the submission prove?](milestones/D216-gate.md) · [Open the Wolfram notebook](wolfram/D216Gate.nb).** OEL can take a proposed measurement, fit its missing numbers and check a proof against a specific scanner and goal. It also accepts a direct proof as structured data. In **Controls** compare **direct**, **swap** and **opposite**. The proof stays the same while the task changes. Only one pairing passes. All 13 cases are public controls. We ran no model trial and kept the reserve sealed.
 
 **[D2.15 · What transferred to a second theorem?](milestones/D215-transfer.md) · [Open the Wolfram notebook](wolfram/D215Transfer.nb).** D2.14 can conclude that two values repeat. It cannot ask which numbers divide a return time. Supporting that clock theorem required three new proof steps, all supplied by us. The 39-line extension reuses the code for connecting steps. A direct Lean proof took 15 lines. Try return times 5 and 6 on the notebook's three-position clock.

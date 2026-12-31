@@ -1,0 +1,111 @@
+{
+  "kind": "proof",
+  "defs": [
+    {
+      "name": "reading",
+      "params": [
+        [
+          "p",
+          "fn(Nat,Nat)"
+        ],
+        [
+          "s",
+          "fn(Nat,Nat)"
+        ],
+        [
+          "j",
+          "Nat"
+        ]
+      ],
+      "type": "Nat",
+      "value": "p(s(j))"
+    }
+  ],
+  "lemmas": [
+    {
+      "name": "phase",
+      "params": [
+        [
+          "u",
+          "fn(Nat,Nat)"
+        ],
+        [
+          "g",
+          "Nat"
+        ],
+        [
+          "n",
+          "Nat"
+        ],
+        [
+          "start",
+          "u(0) < g"
+        ],
+        [
+          "step",
+          "allN(lambda t: implies(t<n, u(t+1) == (u(t)+1)%g))"
+        ]
+      ],
+      "type": "allN(lambda i: implies(i<=n, u(i) == (u(0)+i)%g))",
+      "proof": [
+        [
+          "intro",
+          "i",
+          "hi"
+        ],
+        [
+          "induct",
+          "i",
+          "k",
+          "ih",
+          [
+            [
+              "exact",
+              "Eq.symm(Nat.mod_eq_of_lt(start))"
+            ]
+          ],
+          [
+            [
+              "rw",
+              "step(k,hi)",
+              "ih(auto)",
+              "Nat.mod_add_mod",
+              "Nat.add_assoc"
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "proof": [
+    [
+      "intro",
+      "p",
+      "s",
+      "g",
+      "n",
+      "start",
+      "step",
+      "ret"
+    ],
+    [
+      "have",
+      "last",
+      "phase(reading(p,s),g,n,start,step,n,Nat.le_refl(n))"
+    ],
+    [
+      "unfold_at",
+      "last",
+      "reading"
+    ],
+    [
+      "rw_at",
+      "last",
+      "ret"
+    ],
+    [
+      "exact",
+      "cancel(p(s(0)),n,g,last)"
+    ]
+  ]
+}

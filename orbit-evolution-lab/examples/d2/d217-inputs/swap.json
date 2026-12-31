@@ -1,0 +1,235 @@
+{
+  "kind": "proof",
+  "defs": [
+    {
+      "name": "credit",
+      "params": [
+        [
+          "q",
+          "State"
+        ]
+      ],
+      "type": "Nat",
+      "value": "2-Fin.val(q)"
+    }
+  ],
+  "lemmas": [
+    {
+      "name": "initial",
+      "params": [],
+      "type": "allState(lambda q: credit(q)<=flush(code,q))",
+      "proof": [
+        [
+          "decide"
+        ]
+      ]
+    },
+    {
+      "name": "edge",
+      "params": [],
+      "type": "allState(lambda q: allBit(lambda b: 2*Fin.val(b)+credit(q)<=out(code,q,b)+2*credit(next(code,q,b))))",
+      "proof": [
+        [
+          "decide"
+        ]
+      ]
+    },
+    {
+      "name": "lower",
+      "params": [
+        [
+          "x",
+          "Nat"
+        ]
+      ],
+      "type": "allState(lambda q: 2*x+credit(q)<=scan(code,q,x))",
+      "proof": [
+        [
+          "strong",
+          "x",
+          "z",
+          "ih",
+          null,
+          [
+            [
+              "intro",
+              "q"
+            ],
+            [
+              "cases",
+              "zero",
+              "z==0",
+              [
+                [
+                  "rw",
+                  "zero",
+                  "scan_zero"
+                ],
+                [
+                  "have",
+                  "start",
+                  "initial(q)"
+                ],
+                [
+                  "omega"
+                ]
+              ],
+              [
+                [
+                  "have",
+                  "hf",
+                  "Flushes(code)",
+                  [
+                    [
+                      "exact",
+                      "valid"
+                    ]
+                  ]
+                ],
+                [
+                  "rw",
+                  "scan_step(hf)"
+                ],
+                [
+                  "have",
+                  "tail",
+                  "ih(z//2,auto,next(code,q,low(z)))"
+                ],
+                [
+                  "have",
+                  "here",
+                  "edge(q,low(z))"
+                ],
+                [
+                  "have",
+                  "bitval",
+                  "Fin.val(low(z))==z%2",
+                  [
+                    [
+                      "rfl"
+                    ]
+                  ]
+                ],
+                [
+                  "omega"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "growth",
+      "params": [
+        [
+          "x",
+          "Nat"
+        ]
+      ],
+      "type": "x<tick(code,x)",
+      "proof": [
+        [
+          "have",
+          "bound",
+          "lower(x,0)"
+        ],
+        [
+          "have",
+          "first",
+          "credit(0)==2",
+          [
+            [
+              "decide"
+            ]
+          ]
+        ],
+        [
+          "unfold",
+          "tick"
+        ],
+        [
+          "omega"
+        ]
+      ]
+    },
+    {
+      "name": "orbit",
+      "params": [
+        [
+          "t",
+          "Nat"
+        ]
+      ],
+      "type": "t<=run(code,0,t)",
+      "proof": [
+        [
+          "induct",
+          "t",
+          "k",
+          "ih",
+          [
+            [
+              "omega"
+            ]
+          ],
+          [
+            [
+              "rw",
+              "run"
+            ],
+            [
+              "have",
+              "rise",
+              "growth(run(code,0,k))"
+            ],
+            [
+              "omega"
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "proof": [
+    [
+      "have",
+      "esc",
+      "Escapes(code,0)",
+      [
+        [
+          "intro",
+          "b"
+        ],
+        [
+          "have",
+          "later",
+          "allN(lambda t: implies(b+1<=t,b<run(code,0,t)))",
+          [
+            [
+              "intro",
+              "t",
+              "ht"
+            ],
+            [
+              "have",
+              "floor",
+              "orbit(t)"
+            ],
+            [
+              "omega"
+            ]
+          ]
+        ],
+        [
+          "exact",
+          "pair(b+1,later)"
+        ]
+      ]
+    ],
+    [
+      "exact",
+      "pair(0,esc)"
+    ]
+  ]
+}
