@@ -1,0 +1,288 @@
+name: OEL checks
+
+on:
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
+      tests:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  lightweight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Check documentation, notebook links and public controls
+        run: python3 -B -S .github/ci/oel_quick.py
+      - name: Install the pinned Lean toolchain and Z3 for focused tests
+        if: inputs.mode == 'quick'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan z3
+          elan toolchain install "$(cat lean-toolchain)"
+      - name: Run affected tests and a kernel rejection control
+        if: inputs.mode == 'quick'
+        env:
+          OEL_TESTS: ${{ inputs.tests }}
+        run: python3 -B -S .github/ci/oel_quick.py --focused
+
+  proof-ingredients:
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    # D2.19 and D2.20 run the single-lemma deletions after the earlier controls.
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain and Z3
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan z3
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+          z3 --version
+      - name: Rebuild D2.13 from six-row tables and audit the distinct price proofs
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py ingredients --check examples/d2/d213-ingredients.json --lean "$RUNNER_TEMP/d213"
+          diff -r examples/d2/d213-proofs "$RUNNER_TEMP/d213"
+      - name: Regenerate D2.14 and replay the pricing argument and both applications
+        working-directory: orbit-evolution-lab
+        run: python3 -B -S d2.py schema --check examples/d2/d214
+      - name: Repeat D2.15 stock Lean controls and audit the frozen and extended engines
+        working-directory: orbit-evolution-lab
+        run: python3 -B -S d2.py transfer --check examples/d2/d215
+      - name: Rebuild D2.16 with offline solver plans and independent proof terms
+        working-directory: orbit-evolution-lab
+        run: python3 -B -S d2.py gate --check examples/d2/d216
+      - name: Replay D2.17 proof programs, incomplete readers and local facts
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py proofs --check examples/d2/d217
+          python3 -B -S d2.py proof-facts --check examples/d2/d217-local.json
+      - name: Replay D2.18 contributions and separately supply the 40338 premises
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py credit --check examples/d2/d218.json
+          python3 -B -S -m oel.d218replay
+      - name: Recheck D2.19 deletions, obligations and the separate width control
+        working-directory: orbit-evolution-lab
+        run: python3 -B -S d2.py obligations --check examples/d2/d219.json
+      - name: Rebuild D2.20 block and counter plans and separately check the two remaining premises
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py search --check examples/d2/d220.json
+          python3 -B -S -m oel.d218replay --searched
+
+  scanner-315:
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+      - name: Replay the 315 proofs, price comparisons and history regressions
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py discover-315 --check examples/d2/d27-discovery.json --replay
+          python3 -B -S d2.py history-regression --check examples/d2/d27-history.json --replay
+      - name: Repeat the clock comparison and replay the reader and cycle proofs
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py clocks --check examples/d2/d28-clocks.json --lean > "$RUNNER_TEMP/D28Clocks.lean"
+          cmp "$RUNNER_TEMP/D28Clocks.lean" examples/d2/D28Clocks.lean
+      - name: Recheck every 14031 conflict graph and replay the memory bounds
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py routes --check examples/d2/d29-routes.json --lean > "$RUNNER_TEMP/D29Routes.lean"
+          cmp "$RUNNER_TEMP/D29Routes.lean" examples/d2/D29Routes.lean
+      - name: Reproduce the D2.10 witness audit and lift a six-bit gap
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py continuations --check examples/d2/d210-continuations.json
+          python3 -B -S d2.py continuations --lift 6 6
+      - name: Replay the D2.11 lifting theorem and both 401-state bounds
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py gaps --check examples/d2/d211-gaps.csv --lean "$RUNNER_TEMP/d211"
+          for source in "$RUNNER_TEMP"/d211/*.lean; do
+            cmp "$source" "examples/d2/$(basename "$source")"
+          done
+      - name: Replay the D2.12 reader comparison and check every clique and coloring
+        working-directory: orbit-evolution-lab
+        run: python3 -B -S d2.py directions --check examples/d2/d212-directions.json
+
+  measurement-transfer:
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain and Z3
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan z3
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+          z3 --version
+      - name: Reconstruct D2.6, check base witnesses and replay all references and wins
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py invent-train --check examples/d2/d26-train.json --replay --workers 3
+          python3 -B -S d2.py invent-test examples/d2/d26-train.json \
+            --check examples/d2/d26-test.json --z3 --replay --workers 3
+
+  houdini-proofs:
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain and Z3
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan z3
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+          z3 --version
+      - name: Check Houdini eliminations, recheck closed sets and replay all short proofs
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py houdini examples/d2/generated.json \
+            --check examples/d2/houdini.json --z3 --replay --workers 3
+
+  generated-histories:
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Rebuild minimum bounds, training statistics and every D2.5b trial
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py generated-learning examples/d2/generated-plan.json \
+            examples/d2/generated.json --check examples/d2/generated-learning.json
+
+  scanner-diagnostic-controls:
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - name: Test the scanner diagnostic on controls only
+        working-directory: orbit-evolution-lab/experiments/open-ended-diagnostic
+        run: python3 -B -m unittest discover -v
+
+  referee:
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    # D2.17 also replays deliberately corrupted Lean submissions in fresh workspaces.
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan z3
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+      - name: Independently replay the unrelated grouping controls
+        run: python3 -B orbit-evolution-lab/experiments/groupings-1494/validate.py
+      - name: Verify the locked 1494 grouping pilot and replay the seven finalists
+        run: python3 -B -S orbit-evolution-lab/experiments/groupings-1494/recheck.py
+      - name: Check the expanded 1494 controls and replay the six-move exclusion
+        run: |
+          python3 -B -S -m unittest discover -s orbit-evolution-lab/experiments/groupings-expanded -p 'test_*.py'
+          lake build --wfail OELGroupingMoves OELCoverageIndex
+          lake env lean -j1 -s65536 -T10000000 -DwarningAsError=true orbit-evolution-lab/experiments/groupings-expanded/verified/Proof013.lean
+      - name: Validate the matched ledgers and replay all three public-word certificates
+        run: |
+          python3 -B -S -m unittest discover -s orbit-evolution-lab/experiments/groupings-matched -p 'test_*.py'
+          for module in orbit-evolution-lab/experiments/groupings-matched/verified/Proof*.lean; do
+            lake env lean -j1 -s65536 -T10000000 -DwarningAsError=true "$module"
+          done
+      - name: Replay direct reader reductions and check both GSSGGG certificates
+        run: |
+          experiment=orbit-evolution-lab/experiments/groupings-reduction
+          python3 -B -S -m unittest discover -s "$experiment" -p 'test_*.py'
+          python3 -B -S "$experiment/check_strict.py" > "$RUNNER_TEMP/strict.json"
+          cmp "$RUNNER_TEMP/strict.json" "$experiment/verified/strict.json"
+          for module in "$experiment"/verified/Proof*.lean; do
+            lake env lean -j1 -s65536 -T10000000 -DwarningAsError=true "$module"
+          done
+      - name: Replay composed exclusions and the public 1494 control
+        run: bash orbit-evolution-lab/experiments/groupings-composition/replay.sh
+      - name: Verify the joint transition cycle in the four public readers
+        run: bash orbit-evolution-lab/experiments/groupings-joint/replay.sh
+      - name: Verify the released 1494 audit and kernel-check its width example
+        run: bash orbit-evolution-lab/experiments/groupings-audit/replay.sh
+      - name: Check the directed slope witnesses, controls and beam decisions
+        working-directory: orbit-evolution-lab/experiments/groupings-slope
+        run: |
+          python3 -B -S -m unittest discover -s . -p 'test_*.py'
+          python3 -B -S witnesses.py locked
+          python3 -B -S summarize.py verify > "$RUNNER_TEMP/decisions.json"
+          cmp "$RUNNER_TEMP/decisions.json" verified/decisions.json
+      - name: Verify generic one-tick coverage and signed controls
+        run: |
+          set -o pipefail
+          lake build --wfail OELCoverage1494
+          (cd orbit-evolution-lab && python3 -B -m oel.coverage_lean --signed) | lake env lean -DwarningAsError=true --stdin
+      - name: Check the referee and replay all public controls
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -m unittest discover -s tests -v
+          python3 -B run_controls.py --out "$RUNNER_TEMP/m11" --compare examples/review.json
+      - name: Audit M12 grammar, edits, costs and accepted proofs
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B protocol/freeze.py
+          python3 -B audit_calibration.py --proofs
+          python3 -B audit_calibration.py --directory examples/timing-repeat --proofs
+      - name: Check the M13 schedule, coverage witnesses and a complete fixed grid
+        working-directory: orbit-evolution-lab
+        run: python3 -B discovery_report.py --replay 01-Fixed
+
+  guarded-composition:
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+      - name: Replay 3/13 for 1494 and the shared 1/6 bound for 1494, 14031 and 18015
+        env:
+          OEL_JOBS: 3
+        run: bash orbit-evolution-lab/experiments/groupings-sixth/replay.sh
