@@ -46,7 +46,16 @@ jobs:
       - name: Install the pinned compiler and process isolation tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y elan bubblewrap libseccomp2
+          sudo apt-get install -y elan bubblewrap libseccomp2 apparmor
+          # Noble requires an explicit userns grant for the launcher to set
+          # up a private network. Only for bwrap on this disposable runner.
+          sudo apparmor_parser -r <<'PROFILE'
+          abi <abi/4.0>,
+          profile bwrap /usr/bin/bwrap flags=(unconfined) {
+            userns,
+          }
+          PROFILE
+          bwrap --unshare-user --unshare-net --ro-bind / / -- /usr/bin/true
           elan toolchain install "$(cat lean-toolchain)"
           lean --version
       - name: Check isolation, rejection controls and every public certificate
