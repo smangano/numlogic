@@ -1,4 +1,5 @@
 # Orbit Evolution Lab roadmap
+> **For review · [D2.21–D2.24 · Can OEL invent a useful proof idea?](D2-DISCOVERY-ROADMAP.md)** The proposal moves from checking supplied arguments to constructing them. First ask OEL to prove a bound on repeated blocks on 40338, then let evolution propose measurements, reuse earlier discoveries and choose a strategy. Compare mathematical value, search performance and cumulative learning separately. No experiment is authorized. The reserve stays sealed.
 
 **Current work · [D2.20 local search plans](milestones/D220-search.md)** · [Wolfram notebook](wolfram/D220Search.nb). The public 40338 control uses two new searches, `block` and `counter`. They provide verified local identities to a supplied proof. The external completion stays separate. Stop here for review. An eventual discovery test must ask a proposer to choose a useful strategy independently. Defer the lemma-library comparison until the proposer can select its own lemmas. No paid trial or reserve release.
 
@@ -95,7 +96,11 @@ Numbers continue after [Orbit Lab M10](../orbit-lab/PROOF-SELECTION.md) so each 
 | [M14 · Recover four known proofs](milestones/M14-regeneration.md) | Can the same search recover all four proofs from scanner rows alone? | M13 diagnostic | [Four verified](milestones/M14-regeneration.md#what-happened) |
 | [M15 · Finish a known proof](milestones/M15-results.md) | Does evolutionary selection help complete a signed price certificate? | M14, [known proof](../notes/13814-termination.md) | [Complete](protocol/m15.json) · [Wolfram inspector](wolfram/M15Procedures.nb) |
 | [After M15 · Evolve groupings on 1494](experiments/groupings-1494/PROTOCOL.md) | Can a small reader prove a restriction missed by comparable direct methods? | Generic coverage and a fixed interpretation | [Pilot](experiments/groupings-1494/RESULTS.md) · [Expanded](experiments/groupings-expanded/RESULTS.md) · [Matched](experiments/groupings-matched/RESULTS.md) · [Reduction](experiments/groupings-reduction/RESULTS.md) · [Directed slope](experiments/groupings-slope/RESULTS.md) · [Audit](experiments/groupings-audit/RESULTS.md) · [All 91 verified](experiments/groupings-sixth/Complete.lean) |
-| [M16 · Fresh families](milestones/M16-transfer.md) | Does the method transfer to previously unseen groups of machines? | M15 review | Conditional |
+| [D2.21 · Bound repeated blocks](D2-DISCOVERY-ROADMAP.md#d221) | Can OEL prove the missing bound without being given the measurement? | D2.20 review | Proposed public rediscovery |
+| [D2.22 · Evolve concepts](D2-DISCOVERY-ROADMAP.md#d222) | Can a program construct a useful measurement from elementary operations? | D2.21 diagnosis | Proposed |
+| [D2.23 · Accumulate knowledge](D2-DISCOVERY-ROADMAP.md#d223) | Can a discovery in an unsuccessful attempt enable a later proof? | D2.22 concept surviving direct comparison | Proposed |
+| [D2.24 · Form a strategy](D2-DISCOVERY-ROADMAP.md#d224) | Can OEL produce a checked contribution outside the strategies we supplied? | Reviewed language and comparisons | Proposed |
+| [M16 · Fresh families](milestones/M16-transfer.md) | Does the method transfer to previously unseen groups of machines? | [Discovery review](D2-DISCOVERY-ROADMAP.md#decisions-before-scaling) | Conditional |
 | [M17 · Evolving fitness](milestones/M17-feedback.md) | Can new training problems, learned features and evolved scoring programs improve verified yield? | M16 evaluation protocol | Conditional |
 | [M18 · Long runs](milestones/M18-campaign.md) | Can larger populations accumulate useful methods reliably without continuous AI assistance? | Reviewed evidence and measured costs | Conditional |
 
