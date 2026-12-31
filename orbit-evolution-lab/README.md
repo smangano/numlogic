@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**[D2.22b · Can a failed proof tell us what to remember?](milestones/D222b-splits.md) · [Open the Wolfram notebook](wolfram/D222bSplits.nb).** Guided splits reached 315 and 28706 with fewer states than random splits. Both methods covered the same family. In **Split** choose 40338 and see how two more inputs defeat a promising repair. Run `python3 -B -S d2.py splits --lean` for all five proofs.
+
 **[D2.22a · What does enumeration leave for evolution?](milestones/D222-baseline.md) · [Open the Wolfram notebook](wolfram/D222Baseline.nb).** Enumeration recovered 10 of 30 all-time bounds. Direct fitting recovered those ten plus three. Lean rules out every nonnegative combination of the 29 extra counts on 14 more tables at both tested strides. Claude’s review closed the three gaps, then a change of memory gave proofs on two excluded tables. Compare these under **Coverage → Review**. In **Exclusions** choose 40338 and stride 2 to see why two comparisons suffice. Run `python3 -B -S d2.py baseline --lean` to reproduce the experiment and check the proofs.
 
 **[D2.21 · How many W blocks can one orbit accumulate?](milestones/D221-depth.md) · [Open the Wolfram notebook](wolfram/D221Depth.nb).** On 40338 the search recovered the known height and a second count of ones. Both give W-depth bounds using the earlier all-time height theorem. Every short comparison failed. In **Orbit** follow 1037 for eight ticks, then try **Challenges** on 349. Run `python3 -B -S d2.py depth --external` to check the separate library completion.

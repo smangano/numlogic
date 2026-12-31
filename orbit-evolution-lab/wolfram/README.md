@@ -4,6 +4,15 @@
 
 ## Available now
 
+Open [D222bSplits.nb](D222bSplits.nb) and choose **Evaluation → Evaluate Notebook**. Explore the [saved memory searches](../examples/d2/d222b/report.json) for the 12 public tasks remaining after D2.22a and its review. The viewer checks the file hash and replays the arithmetic offline.
+
+1. In **Comparison**, click **28706**. **Runs** shows three successful prices. Size order uses five states, Guided uses seven and Random uses fifteen. Click **Follow** to see the selected price along an orbit, then move the marker to inspect its digit charges and final fee.
+2. In **By size**, switch between the four searches. The Tables column counts completed readers. The other columns count checks at individual strides. A reader can face two checks.
+3. In **Split**, select **40338**. The comparisons 7 → 13 and 10 → 14 rule out the old reader at stride two. State 2 splits into two copies with opposite changes in stopping counts. Click an input to open **Trace split**, then try 1 → 5 and 13 → 21. Adding these two comparisons cancels all stop changes on the new reader. The four images together gain four bits and lose no visits to any digit in any state. This rules out the new reader at stride two as well.
+4. Switch to **315**. The comparison starting at 4 has weight two. The other two have weight one. The largest decrease in a count is two, giving a drop of 2/4 per unit of weight. This guides the search. An all-input check still has to establish the price.
+
+Keep [D222bSplits.wl](D222bSplits.wl), D222Baseline.wl and its dependencies beside the notebook. Run `WolframKernel -noinit -noprompt -script D222bSplitsTest.wls` here to test both notebook cells, all six panels, twelve splits and five prices. The illustration for each machine is a selected split from the guided search. It need not be an ancestor of a successful price. No solver or model runs in Mathematica.
+
 Open [D222Baseline.nb](D222Baseline.nb) and choose **Evaluation → Evaluate Notebook**. Compare size-ordered enumeration with two direct ways of proving a ceiling for every future tick. The [public task list](../examples/d2/d222/tasks.json) was frozen before the [baseline run](../examples/d2/d222/report.json). The notebook reads those files offline. Only the optional GitHub links need a connection.
 
 1. In **Coverage**, compare 2,048 attempts with 20,480. The larger budget continues the same order. Choose **Bound** to restrict the comparison to the five actual missing bound premises. **Gaps** shows the three tasks left undecided by the frozen run. **Review** shows the later results separately.

@@ -49,17 +49,19 @@ def _dominated(shape, x, y):
     return ends[0] == ends[1] and min(delta) >= 0
 
 
-def _constraints(table, args, names):
+def _constraints(table, args, names, *, rational=False):
     roots, edges, ends, nodes = priced._graph(table, args)
     # Signed prefix potentials need no box. Existence suffices here.
     # The checker will reconstruct tight, attained bounds from the prices.
     potential = {u: f"h{i}" for i, u in enumerate(nodes)}
-    yield "(set-logic QF_LIA)"
+    sort = "Real" if rational else "Int"
+    yield "(set-logic QF_LRA)" if rational else "(set-logic QF_LIA)"
     for name in [*names, *potential.values()]:
-        yield f"(declare-const {name} Int)"
+        yield f"(declare-const {name} {sort})"
     for i, name in enumerate(names):
         lo = 1 if i < len(args["pay"]) else 0
-        yield f"(assert (<= {lo} {name} 8))"
+        high = "" if rational else " 8"
+        yield f"(assert (<= {lo} {name}{high}))"
     for u, c in roots.items():
         yield f"(assert (= {potential[u]} {c}))"
     for u, v, w in edges:

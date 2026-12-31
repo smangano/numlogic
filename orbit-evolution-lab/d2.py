@@ -66,6 +66,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
+    splits = commands.add_parser("splits", help="D2.22b check the guided memory comparison")
+    mode = splits.add_mutually_exclusive_group()
+    mode.add_argument("--audit", action="store_true", help="reconstruct the selected splits offline")
+    mode.add_argument("--run", action="store_true", help="fresh timed local experiment to stdout")
+    mode.add_argument("--lean", action="store_true", help="also replay all winning ceilings")
     baseline = commands.add_parser("baseline", help="D2.22 reproduce the public ceiling benchmark")
     mode = baseline.add_mutually_exclusive_group()
     mode.add_argument("--tasks", action="store_true", help="check and show the frozen list without running a method")
@@ -215,6 +220,20 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "splits":
+            if args.run:
+                from oel import d222brun, d222tasks
+                print(d222tasks.render(d222brun.experiment()), end="")
+                return
+            from oel import d222b
+            report = d222b.check()
+            print(*d222b.summary(report), sep="\n")
+            if args.audit:
+                d222b.audit(report)
+                print("Split witnesses, selected readers and control sizes verified.")
+            if args.lean:
+                print(f"Lean checked {d222b.replay(report)} ceilings with repetition.")
+            return
         if args.action == "baseline":
             from oel import d222, d222tasks
             if args.audit_sites:
