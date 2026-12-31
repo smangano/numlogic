@@ -1,0 +1,13 @@
+315 nothing (894 fits) all tried  [] 0
+5022 nothing (786 fits) all tried  [] 0
+13814 nothing (780 fits) all tried unresolved: [(231, 2, 'unresolved')] 1
+13815 {'states': 171, 'digits': 0, 'scanners': 4, 'counter': 'run1 mod 4', 'stride': 1, 'recheck': True, 'seconds': 71.9} (667 fits)   [] 0
+13820 nothing (748 fits) all tried unresolved: [(253, 2, 'big'), (253, 2, 'big'), (263, 2, 'big'), (263, 2, 'big')] 4
+14247 nothing (856 fits) all tried unresolved: [(155, 2, 'unresolved'), (216, 2, 'unresolved')] 2
+17169 {'states': 39, 'digits': 3, 'scanners': 0, 'counter': 'ones mod 4', 'stride': 2, 'recheck': True, 'seconds': 2.3} (320 fits)   [] 0
+28706 nothing (888 fits) all tried unresolved: [(194, 2, 'unresolved')] 1
+28935 nothing (768 fits) all tried  [] 0
+40338 nothing (784 fits) all tried  [] 0
+40374 {'states': 38, 'digits': 2, 'scanners': 2, 'counter': 'run1 mod 4', 'stride': 2, 'recheck': True, 'seconds': 3.7} (314 fits)   [] 0
+40554 nothing (748 fits) all tried unresolved: [(251, 2, 'big'), (251, 2, 'big'), (263, 2, 'big'), (263, 2, 'big')] 4
+done

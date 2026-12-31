@@ -1,0 +1,7 @@
+17169 states 39 stride 2 digit charges 1 to 8 end charges up to 4
+40374 states 38 stride 2 digit charges 1 to 14 end charges up to 7
+wrote Exact.lean - compile it with plain lean against D222Ceiling; the lab's -j1 flags stop inside `decide` on 40374
+'D222.R17169.cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D222.R40374.cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean exit 0
+leanchecker exit 0

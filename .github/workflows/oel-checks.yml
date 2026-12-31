@@ -157,6 +157,11 @@ jobs:
       - name: Reproduce D2.22 and check all ceilings and exclusions
         working-directory: orbit-evolution-lab
         run: python3 -B -S d2.py baseline --lean
+      - name: Verify D2.22b split evidence and replay every winning ceiling
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py splits --audit
+          python3 -B -S d2.py splits --lean
 
   houdini-proofs:
     if: inputs.mode == 'full'

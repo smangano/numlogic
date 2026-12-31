@@ -1,0 +1,22 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.22b     Can a failed proof tell us what to remember?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. Select a machine and follow the same inputs before and after a split. All tables and calculations are local.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D222bSplits.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D222bSplits`D222bSplitsView","[","]"}]],"Input"],
+ Cell["A split you can check by hand", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Open Split for 40338. At stride two, 7 becomes 13 and 10 becomes 14. Together the two inputs gain one digit. They also gain one visit to digit 1 in state 2 and lose no visits anywhere. Every possible price on the old reader must rise on at least one input.", "Text"],
+ Cell["Old state 2 splits into states 2 and 3. The weighted change in stops becomes +1 at state 2 and −1 at state 3. Charging more to stop at state 3 could offset the gain in this sum. Select 7 or 10 to see exactly where each stops.", "Text"],
+ Cell["Now enter 1 and 13 in Trace split. The search found a second obstruction on this four-state reader. Count each comparison once at stride two.", "Text"],
+ Cell["1 → 5       7 → 13       10 → 14       13 → 21", "Text", FontFamily -> "Menlo", FontColor -> RGBColor["#006F6D"]],
+ Cell["Every state now has as many stops in the images as in the inputs. All end fees cancel. The changes in digit visits are (0, 1), (1, 0), (0, 1), (1, 0) for states 0 through 3, listing digit 0 first. Together the images gain four bits. Every price on this reader rises by at least four in the sum, so the split still fails at stride two.", "Text"],
+ Cell["Which machine changes?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["The scanner stays fixed. It takes one integer to the next. A separate reader inspects the digits of an integer, starting at the low end. It charges at least one per digit and a nonnegative fee when it stops. Its total price therefore bounds the number of digits.", "Text"],
+ Cell["Why split a state?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Two different histories can lead to the same reader state. The next zero then costs the same after either history. A split gives the old state two copies. They can charge different prices. If you erase the distinction, you recover the old reader’s transitions.", "Text"],
+ Cell["When is this a proof?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["The price must never rise over the chosen stride, for every input. At stride two, the initial price bounds every even tick. The price at tick one bounds every odd tick. Only finitely many integers fit below these width limits, so each orbit must eventually repeat. Escaping a particular objection leaves the all-input proof to do.", "Text"],
+ Cell["What counts as discovery?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["All twelve tasks already have proofs. This test asked whether guided splits could recover a bound that all three controls missed. Guided and Random both reached 315 and 28706. These two machines are in the same family. Size order also reached 28706 using five states. No machine triggered a longer comparison.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.22b   •   Memory splits",WindowSize -> {1020,980},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]
