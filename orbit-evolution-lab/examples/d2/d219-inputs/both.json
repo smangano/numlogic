@@ -1,0 +1,152 @@
+[
+  {
+    "id": "f6ce43e7162446c636a7600c53080b33fd050161f394f558fd74841ab7ef2c4e",
+    "proposal": {
+      "defs": [],
+      "kind": "proof",
+      "lemmas": [
+        {
+          "name": "copies",
+          "params": [
+            [
+              "x",
+              "Nat"
+            ]
+          ],
+          "proof": [
+            [
+              "strong",
+              "x",
+              "z",
+              "ih",
+              null,
+              [
+                [
+                  "cases",
+                  "zero",
+                  "z == 0",
+                  [
+                    [
+                      "rw",
+                      "zero",
+                      "scan_zero"
+                    ],
+                    [
+                      "decide"
+                    ]
+                  ],
+                  [
+                    [
+                      "have",
+                      "digit",
+                      "allBit(lambda b: out(code,0,b) == Fin.val(b))",
+                      [
+                        [
+                          "decide"
+                        ]
+                      ]
+                    ],
+                    [
+                      "have",
+                      "stay",
+                      "allBit(lambda b: next(code,0,b) == 0)",
+                      [
+                        [
+                          "decide"
+                        ]
+                      ]
+                    ],
+                    [
+                      "have",
+                      "hf",
+                      "Flushes(code)",
+                      [
+                        [
+                          "exact",
+                          "valid"
+                        ]
+                      ]
+                    ],
+                    [
+                      "rw",
+                      "scan_step(hf)",
+                      "digit",
+                      "stay",
+                      "ih(z//2,auto)"
+                    ],
+                    [
+                      "unfold",
+                      "low"
+                    ],
+                    [
+                      "change",
+                      "z%2+2*(z//2)==z"
+                    ],
+                    [
+                      "omega"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "type": "scan(code,0,x) == x"
+        },
+        {
+          "name": "drop",
+          "params": [
+            [
+              "x",
+              "Nat"
+            ]
+          ],
+          "proof": [
+            [
+              "unfold",
+              "size",
+              "tick"
+            ],
+            [
+              "rw",
+              "copies"
+            ],
+            [
+              "omega"
+            ]
+          ],
+          "type": "size(tick(code,x)) <= size(x)"
+        }
+      ],
+      "proof": [
+        [
+          "exact",
+          "drop"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "090cc0b5419d7645c48813dd27b80a308d431342437f52971a69add8416a0be9",
+    "proposal": {
+      "defs": [],
+      "kind": "proof",
+      "lemmas": [],
+      "proof": [
+        [
+          "intro",
+          "y",
+          "z",
+          "le"
+        ],
+        [
+          "unfold_at",
+          "le",
+          "size"
+        ],
+        [
+          "omega"
+        ]
+      ]
+    }
+  }
+]

@@ -1,0 +1,3 @@
+{'clock': 2, 'half': 4, 'phase40338': 74, 'shut29132': 23, 'bridge': 3, 'escape': 5} distinct statements: 110
+in two or more programs: [[('bridge', 'cap'), ('half', 'cap')]]
+statements that never mention the task's code: 75

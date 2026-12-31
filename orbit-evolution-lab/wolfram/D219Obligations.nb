@@ -1,0 +1,17 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.19     What happens when we remove a lemma?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. Start in Results and select Remove discovery. All examples run locally from the bundled public report.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D219Obligations.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D219Obligations`D219ObligationsView","[","]"}]],"Input"],
+ Cell["Does mentioning a lemma make it useful?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["On 315, discovery states that zero ticks leave a number unchanged. Mentions shows the line that saves this fact. Switch to Lemma to read the proof, then choose a different row to compare its deletion. Each trial starts again from the original submission.", "Text"],
+ Cell["What does a conditional proof leave to do?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["From Results choose Follow the answers. On 7998, one claim says that one tick cannot raise the score 2x + 1. The other lets us turn a comparison of scores back into a comparison of numbers. Select either claim, then switch from Before answers to With answers.", "Text"],
+ Cell["Could an assumption do all the work?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Obligations choose Assume the goal, then Assume False. Both arguments prove an implication. Each still needs a proof of its premise. For a subtler example choose Original height and click boundH. Compare the altered counting rule under Changed height.", "Text"],
+ Cell["How much does a height bound tell us?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Two heights, keep the low pair 01 and move the highest 1 to the left. The first zero remains at position 0. The changed measure keeps increasing in steps as the word grows. Switch to 10 and repeat. The examples vary the input, so they make no claim about growth on an individual orbit.", "Text"],
+ Cell["The notebook reads saved Lean checks and computes the bit examples. It never runs a model, evaluates a submitted proof as code or starts a solver.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.19   •   Proof obligations",WindowSize -> {1010,975},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]

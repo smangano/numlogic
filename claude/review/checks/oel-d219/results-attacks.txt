@@ -1,0 +1,21 @@
+same claims, one unrelated lemma added: rendered terms equal: [True, True] | ids equal: [False, False]
+1 identity wrapper on 315: raised RuntimeError: gate process failed: ^^^^^^^^^^^^^^^^^^^^^^^
+  File "orbit-evolution-lab/oel/d217.py", line 87, in _check
+    audit = d217lean.verify(task, proposal, args, credit=credit)
+  File "orbit-evolution-lab/oel/d217lean.py", line 167, in verify
+    return d218audit.audit(compile_module, trace)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "orbit-evolution-lab/oel/d218audit.py", line 14, in audit
+    output = compile_module("D218Audit", _AUDIT.read_bytes())
+  File "orbit-evolution-lab/oel/weighted_kernel.py", line 133, in compile_module
+    return run(lean, *flags, name + ".olean", src, candidate=candidate)
+  File "orbit-evolution-lab/oel/weighted_kernel.py", line 121, in run
+    raise RuntimeError(f"{command[0]} failed: {result.stdout[:1200]}")
+RuntimeError: lean-4.29.0-linux/bin/lean failed: D218 u_drop miss
+D218Audit.lean:66:0: error: unknown free variable `_fvar.6533`
+
+ (12s)
+2 padded premise, two answers: partial, coverage False, shortcut miss, deletions [('cap', 'breaks')], audit {'cap': 'miss'}, claims [('closed', 'proved'), ('closed', 'proved'), ('open', None), ('open', None)] (13s)
+2b right id, wrong claim: partial, coverage False, shortcut miss, deletions [('cap', 'breaks')], audit {'cap': 'miss'}, claims [('open', None), ('open', None), ('open', None), ('open', 'rejected')] (12s)
+3 answer carried to the edited parent: raised ValueError: expected one proposal per selected obligation of this submission (5s)
+4 premise = every orbit is bounded: partial, coverage False, shortcut miss, deletions [], audit {}, claims [('open', None)] (11s)

@@ -4,6 +4,15 @@
 
 ## Available now
 
+Open [D219Obligations.nb](D219Obligations.nb) and choose **Evaluation → Evaluate Notebook**. The viewer uses the [public report](../examples/d2/d219.json) to show what survives a deletion and what a conditional argument still owes.
+
+1. In **Results** select **Remove discovery**. The 315 proof mentions this lemma and the arithmetic tactic misses it. Read **Mentions** to locate the unused line. The argument still checks when the lab deletes the lemma and that line. Each deletion starts afresh. A failed deletion leaves open other ways to prove the same result.
+2. Select **Follow the answers** in Results. For 7998, click either claim and toggle **Before answers** and **With answers**. The original proof stays conditional. The two checked answers complete it. Compare **Assume the goal** and **Assume False** in **Obligations**.
+3. In Obligations choose **Original height** and click **boundH**. Select **Compare changed height**. The same name now refers to a different measurement and the host assigns a different obligation ID. Neither 40338 submission supplies its own height bound.
+4. In **Two heights**, move the highest 1 left while keeping the low pair fixed. The original measure stays constant. The changed measure counts every upper digit and sometimes adds one for padding. A [separate Lean control](../lean/D219Width.lean) shows why a bound on the changed measurement already forces repetition once the orbit reaches the alternating phases.
+
+Keep [D219Obligations.wl](D219Obligations.wl) and D24Evolution.wl beside the notebook. Run `WolframKernel -noinit -noprompt -script D219ObligationsTest.wls` here to check the notebook, navigation and bit arithmetic. To regenerate and compare the underlying proof checks, run `python3 -B -S d2.py obligations --check examples/d2/d219.json` from the lab directory. The notebook itself never launches a solver.
+
 Open [D218Credit.nb](D218Credit.nb) and choose **Evaluation → Evaluate Notebook**. D2.18 asks whether a checked argument contributed anything beyond its attached solver plan. The examples are hand translations. The full [40338 proof](../../notes/40338-termination.md) is the reference for the partial translation.
 
 1. In **Results**, compare **bridge** and **unused** on 315. The extra lemma, **discovery**, passes Lean but the final theorem has no dependency on it. The plan alone also settles 315. In **Proof**, follow **Goal** back to its direct references. **Used** tracks transitive dependencies in Lean. **Reproof** tests each used lemma separately with the arithmetic tactic `omega`. Choose **clock** to inspect **weaken**, which Lean uses and the tactic can reprove. A miss leaves other arguments open.

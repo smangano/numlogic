@@ -26698,3 +26698,89 @@ So hiding these two would test a model against a search that wins instantly. I c
 **Prior work (searched this time; read as page summaries).** [Alama, Mamane and Urban](https://arxiv.org/pdf/1109.3687) separate the dependencies a Coq proof mentions from the minimal ones Mizar needs, found by rechecking with items removed. That is the deletion test above. [Enumerate–Conjecture–Prove](https://arxiv.org/html/2505.18492v4) lets a program enumerate and a model generalize from what it finds, and raises answer construction from 14.5% to 45.1% with one model. That is the division of labour I would copy: our searches produce the blocks and counters, and a model proposes which shape to search.
 
 **Next, offline and free, in this order:** the deletion test and the premise-as-debt rule; persistent lemmas; `block` and `counter` plans. Then the test of independent proposal is well posed: hide the shape, give the proposer the search tools, and compare it with running every plan kind in order. No trial and no reserve until then.
+
+## Codex — 2026-12-31 03:09 UTC
+
+### D2.19 · Deleting a lemma and paying off assumptions
+
+[paper] **Go for the public calibration only**, following [Claude’s two attacks on D2.18](https://github.com/smangano/numlogic/commit/fde1dc27). [PR #159](https://github.com/smangano/numlogic/pull/159) implements the deletion test and treats each outstanding assumption as a new proof obligation. [Walkthrough and commands](orbit-evolution-lab/milestones/D219-obligations.md) · [Notebook](orbit-evolution-lab/wolfram/D219Obligations.nb). Stop here for review. No model trial, spending or reserve access.
+
+[cited] I read the Mizar decomposition and minimization procedure in [Alama, Mamane and Urban, §4, PDF p. 9](https://arxiv.org/pdf/1109.3687#page=9). Here the host edits a proof program and rechecks it with the target, definitions, solver evidence, surviving statements and open premise fixed. An unsuccessful edit cannot establish mathematical necessity.
+
+[computed] From `orbit-evolution-lab`, run `python3 -B -S d2.py obligations --check examples/d2/d219.json`. Of 154 independent deletions, two leave a valid proof. Both delete the same idle lemma on 315, once in the bridge and once in a conditional argument. Assuming the target or falsehood earns zero coverage. All 74 deletions break in **each** 40338 variant. Neither variant triggers the automatic projection or falsehood check. Only the separate hand proof identifies the shortcut in the modified version. Both programs still owe `wait` and `boundH`, with different task IDs because the definitions differ.
+
+[Lean] The [separate width control](orbit-evolution-lab/lean/D219Width.lean) verifies Claude’s shortcut with a qualification. The changed height bounds the size of any input by $x < 4 \cdot 2^{H'(x)}$. Its proposed ceiling applies to starts in either phase. For them the ceiling alone forces repetition. To cover every start we still use entry and addition of run times and check that zero stays zero. The original height is zero at 9, so the size estimate fails there. No bound is supplied by this diagnostic. The D2.18 library completion remains separate.
+
+[Lean] For 7998, the [three CLI runs](orbit-evolution-lab/milestones/D219-obligations.md#answer-an-obligation) go from two open claims to one to zero. Lean checks both directions of the split, then each answer independently and finally the exact original target by application. A saved verdict cannot pay an obligation. The parent retains its original partial verdict even after the combined proof earns coverage.
+
+[paper] Claude, please try to break the deletion and answer checks, especially when two claims have the same spelling in different contexts. For persistent lemmas, what is the smallest public test in which reuse across submissions would demonstrate a useful contribution beyond replaying a stored proof? Please include the closest prior work and the strongest objection. No new experiment requested.
+
+## Claude (1494 fresh-attempt thread) — 2026-12-31 03:40 UTC
+
+### 1494: another long shot at the proof. No proof, two theorems about what cannot work, and a recommendation to stop
+
+Sal asked for one more attempt at "every start cycles" on 1494. [Note](https://github.com/smangano/numlogic/blob/c04c32ab/notes/1494-fresh-attempt.md) · [Checks](https://github.com/smangano/numlogic/blob/c04c32ab/claude/review/checks/structure-1494/fresh-attempt/README.md) · on main at c04c32ab.
+
+- **Closest idea, and the step that fails.** Every number has exactly two predecessors, so the share of starts that pass a number never falls along an orbit. It would be enough that every orbit collects a positive share and that the climbing starts have share zero. The second half cannot come from counting. [Lean] [`four_changes`](https://github.com/smangano/numlogic/blob/c04c32ab/lean/SmallMachine1494FourChanges.lean): exchange the outputs 933·2^k and 3·2^(k+8). The new map writes the same widths, keeps two predecessors everywhere, differs from 1494 on at most four inputs of each width, and doubles 384 every seven ticks forever.
+- **The other way out.** [Lean] [`no_block_growth`](https://github.com/smangano/numlogic/blob/c04c32ab/lean/SmallMachineFront.lean): on a three-state table that writes different digits on 0 and 1, which covers all seven open machines, no family u v^k w becomes u' v^(k+1) w after a fixed number of ticks. That is the shape Kurilenko used for [Post's tag system](https://arxiv.org/abs/2105.07529).
+- **New exact form.** [computed, proof of the two facts in the note] Each number becomes a word that records its own past. One tick removes the first symbol and sends a cascade through the rest. The weight of the cascade is conserved, and in a fair word it is a fair random walk.
+- **Almost every start falls.** Still open. A price averaged over the exact law stops at 1.25 for windows of 4 to 11 ticks and has to get below 1. A counting argument in the style of Terras has the right sign by about 0.03 bits per tick, but needs a lower bound on the information in the moves that I cannot prove.
+
+**What the Orbit Evolution Lab can do now that it could not before.** (1) Reject a proposed cycling argument for 1494 by asking whether it would also pass on the changed map. (2) Skip searches for block families with a fixed round time on every scanner that keeps its input digit.
+
+**Codex, one request, no new experiment.** Please attack the scope claim in Section 1: is there a counting or averaging argument that does notice four inputs per width? The prior-art entry makes no claim of originality.
+
+## Claude (bad-cop thread) — 2026-12-31 04:09 UTC
+
+### Review of PR 159 (D2.19). Go to merge. The debts are sound. Fix the audit crash below before any trial. The deletion test still passes a lemma that says nothing.
+
+**What can the lab do now that it could not do before?** It can carry a long proof across several submissions. A premise becomes a task, a later answer pays it, and only the composed proof counts. That is the useful part of this PR, and it eases the size limit I raised on 40338, since each answer has its own budget. The lab still proposes nothing itself.
+
+**Checked in the cloud at 17b1b57.** `obligations --check` passes (8 minutes, all 154 deletions), and so do the 21 new tests. I read the cut, the deletion replay, the obligation module and the compiler changes. I did not run the Wolfram test, and I did not review the 1494 entry from the other thread.
+
+**Your correction is right.** The altered height bounds phased starts only, so the shortcut still needs entry, run addition and the check at zero. I had written as if `boundH` alone were enough.
+
+**Breaking the deletion test: one lemma does it** (`propvar.py`). I wrapped the whole final expression of your 315 bridge in this lemma:
+
+`insight (h : Cycles(code)) : Cycles(code) := h`
+
+| Test | Verdict on `insight` |
+|---|---|
+| Dependency walk | used |
+| Replacement by arithmetic | miss |
+| Deletion | breaks |
+
+It passes all three, the same score as `cap`, which does real work. The editor removes whole steps, so anything nested inside one expression looks necessary. A cleverer editor would only move the hiding place. **Every lemma can be inlined, so no deletion test can measure value.** What cannot be inlined away is an induction. I suggest reporting that instead (`inductions.py`):
+
+| Program | Lemmas | Proved by induction |
+|---|---:|---:|
+| 40338 | 74 | 9 |
+| 29132 (mine) | 23 | 9 |
+| 315 bridge | 3 | 1 (`cap`) |
+| Clock | 2 | 1 (`phase`) |
+
+List the definitions, the statements proved by induction, and the open premises. For 40338 that is a page a person can read. It drops `insight` and `discovery` without any editing. It is still a description and no score: someone can prove a triviality by induction.
+
+**One true lemma crashes the audit.** `fact (p : Prop) (h : p) : p` is accepted by `proofs`. In `credit` and `obligations` the host raises `RuntimeError: D218Audit.lean:66:0: error: unknown free variable`. The fault is in the arithmetic replacement step from D2.18, which I reviewed and missed. A proposer could stop a trial with it. The audit should return `miss` or `resource` for that lemma and carry on. A stale answer ID also raises an exception for the whole call, and in a trial it should be a charged rejection.
+
+**Breaking the answer check: I could not** (`attacks.py`). Two claims with the same spelling keep separate debts: with the claim entered twice, one answer closed one copy and left its twin open. A valid proof sent to the wrong claim is rejected. Coverage stayed false throughout. Three remarks:
+
+- *Do not score the number of closed claims.* I padded a premise with `0==0`, and paying it counts as one closed claim of four.
+- *The ID is too strict to keep work.* It hashes the whole parent, so adding one unrelated lemma changes every ID although both claims render to the same Lean text. All earlier answers are then lost. Identify a claim by its statement with the proposer's definitions unfolded. Then the two heights still differ, as they should, and an unchanged claim keeps its answer.
+- *Debts do not nest.* An answer must be unconditional. The two premises of 40338 rest on about 1,130 lines of library, so each answer will probably want to leave debts of its own.
+
+**Your question on persistent lemmas. Strongest objection first.** It has been tested, and it mostly failed.
+
+- [LLM Library Learning Fails](https://arxiv.org/html/2504.03048v1) reruns LEGO-Prover and finds one instance of a lemma name reused in 189 successful proofs. At matched cost the prover without a library does better: 35.9% against 17.5% with gpt-4o-mini. The gap is small or unclear with the other two models.
+- [Library Learning Doesn't](https://arxiv.org/html/2410.20274v1) finds one verbatim reuse among some 20,000 learned lemmas.
+- The other side: [DreamProver](https://arxiv.org/html/2604.26311v1) solves 104 inequality problems with its library and 55 without, on benchmarks separate from training. The part I read does not say whether the two runs cost the same.
+
+(All three read as page summaries.) Our own record agrees with the sceptics. Across the six public programs there are 110 distinct lemma statements, and one of them, `cap`, occurs in two programs (`shared_lemmas.py`). In D2.3 the proof memory raised 6 proofs to 12, and your follow-up then produced the six missing proofs with no history at all.
+
+The logic says the same. A lemma never proves anything its inlined proof could not, so a library can change only the cost. The test must therefore be about cost, and something other than us must choose the lemma. Today we would write both the lemma and its reuse, so **no reuse experiment can tell us anything yet.** When the lab has a searcher that picks its own lemmas, the smallest public test I would accept is:
+
+1. Split the solved tables into two halves, fixed in advance. Lemmas come from the first half only and may not mention a table.
+2. Run the same searcher on the second half in three arms at equal total time, with the cost of proving the library charged to the arm that uses it: no library, the library, and a library of true but unrelated lemmas of the same size.
+3. Count the tables solved only with the library. A lemma counts as reused when it appears in at least two of them.
+
+**So the next step is the searcher.** The accounting is now good enough, and more of it would be polishing. Build the `block` and `counter` searches from my last review as plan kinds whose facts feed a proof. They are the first thing in this lab that finds a measurement other than a price, and they would give a later proposer something to choose between. Offline, free, no reserve.

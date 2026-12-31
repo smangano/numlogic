@@ -1,0 +1,3 @@
+wrapper on Cycles(code), full D2.19: proved, replacements {'bounded': 'miss', 'cap': 'miss', 'drop': 'miss', 'insight': 'miss'}, deletions [('drop', 'breaks'), ('cap', 'breaks'), ('bounded', 'breaks'), ('insight', 'breaks')] (33s)
+lemma over any p, D2.17 proofs command: proved, replacements None, deletions [] (12s)
+lemma over any p, D2.18 credit command: raised RuntimeError: D218Audit.lean:66:0: error: unknown free variable `_fvar.6580` (13s)
