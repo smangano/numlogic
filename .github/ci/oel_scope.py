@@ -21,7 +21,7 @@ SEARCH_TESTS = {
 SHARED = (
     ".github/ci/", ".github/workflows/oel-", ".github/workflows/orbit-evolution-lab",
     "lean/", "mathlib/", "lean-toolchain", "lakefile.", "lake-manifest.json", "orbit-lab/orbitlab/",
-    "claude/review/checks/oel-d25b/results-test.txt",
+    "claude/review/checks/oel-d25b/results-test.txt", "claude/review/checks/oel-roadmap/Depth.lean",
     "claude/review/checks/structure-1494/", "claude/review/checks/ghost-colours/",
 )
 

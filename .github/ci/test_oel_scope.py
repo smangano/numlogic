@@ -24,7 +24,7 @@ PR = {"action": "synchronize", "number": 42, "before": "previous", "after": "hea
 class Changes(unittest.TestCase):
     def test_roadmap_and_standalone_attachments(self):
         files = [DOC, change("MESSAGE_BOARD.md"),
-                 change("claude/review/checks/oel-roadmap/Depth.lean", "added")]
+                 change("claude/review/checks/oel-roadmap/Standalone.lean", "added")]
         self.assertEqual(scope.classify(files), ("docs", set()))
         for file in ("milestones/D220-search.md", "wolfram/D220Search.nb", "wolfram/D218Credit.wl"):
             self.assertEqual(scope.classify([change(scope.LAB + file)])[0], "docs")
@@ -42,7 +42,7 @@ class Changes(unittest.TestCase):
             "mathlib/Proof.lean", "lakefile.toml", "lakefile.lean", "lake-manifest.json", "lean-toolchain",
             ".github/ci/oel_scope.py", ".github/workflows/orbit-evolution-lab.yml",
             ".github/workflows/oel-checks.yml", "orbit-lab/orbitlab/scan.py",
-            "claude/review/checks/oel-d25b/results-test.txt",
+            "claude/review/checks/oel-d25b/results-test.txt", "claude/review/checks/oel-roadmap/Depth.lean",
             *(scope.LAB + name for name in (
                 "oel/driver.py", "oel/d2proof.py", "oel/weighted_kernel.py", "oel/d214search.py",
                 "oel/d217lean.py", "oel/d219.py", "oel/d220lean.py", "oel/new.py", "d2.py",
