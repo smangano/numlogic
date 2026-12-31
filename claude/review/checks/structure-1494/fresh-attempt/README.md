@@ -28,8 +28,10 @@ The theorem is `lean/SmallMachineFront.lean`.
 | `rule.py` | The scan and the tick written on lists | Agrees for x < 60,000 and 300 random rows of 200 bits |
 | `rec.py` | The three-state form P, Q, R on past words | Agrees for x < 30,000 and 300 random rows of 160 bits |
 | `walk.py` | The weight rule of a cascade | Every word up to 9 letters, 20,000 random longer ones |
+| `balance.py` | Ones after a tick = ones before − 2 + number of P that run off the end | All words up to 14 symbols and 300 of 200 symbols. Average escapes 1.972 per tick on 8 random words of 300 symbols, 400 ticks |
 | `tail.cpp` | `./tail part samples`: how deep one tick reaches in a fair word | 0.0535 at depth 1,024 and 0.0130 at 16,384, from 120,000 samples |
 | `late.py` | Late rows against fair words | Symbols per digit 0.711 at tick 800 from random 400-bit starts, 0.705 for fair words. Share of ones 0.507 and 0.501 |
+| `order.py` | Does a tick preserve one of nine simple orderings of past words (sites, ones in every prefix or suffix, length, and so on)? | No. The best, twice the length minus the ones, is kept for 85% of comparable pairs |
 | `ordinary.py` | How often a tick leaves the total weight unchanged | 88.6% of 6,000 ticks |
 
 ## Section 4: almost every start

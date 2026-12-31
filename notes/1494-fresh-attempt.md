@@ -125,11 +125,22 @@ and 0 weigh 1 and 2, and let P, Q, R weigh 1, 1, 2.
   symbol, so they read alternating values. Each gains 1 on a 0 and loses 1 on a
   1, and the gains and losses cancel in pairs.
 
-So one symbol leaves at the front on every tick, and the few cascades that reach
-the end add new ones. In a fair word a cascade reaches depth $d$ with chance
-about $1.7/\sqrt d$ `[measured]`. Late rows of random orbits have past words that
-match fair ones in length and in the share of ones `[measured]`. I found no
-invariant in this form that bounds the word.
+Counting the endless zeros as weight 2 each turns conservation into an exact
+balance `[proof here]`:
+
+> In one tick the number of ones in the past word changes by $-2$ plus the number
+> of P that run off the end.
+
+So after $T$ ticks the escapes number $2T$ plus the gain in ones. On a cycle the
+average is exactly 2 per tick. On random words of 300 symbols it was 1.97 over
+400 ticks `[measured]`. This restates the problem and does not bound anything.
+
+One symbol leaves at the front on every tick, and the few cascades that reach the
+end add new ones. In a fair word a cascade reaches depth $d$ with chance about
+$1.7/\sqrt d$ `[measured]`. Late rows of random orbits have past words that match
+fair ones in length and in the share of ones `[measured]`. I found no invariant
+in this form that bounds the word, and no simple ordering of past words that a
+tick preserves.
 
 ## 4. A weaker goal: almost every start falls below where it began
 
