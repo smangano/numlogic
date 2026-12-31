@@ -66,6 +66,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
+    depth = commands.add_parser("depth", help="D2.21 check the frozen 40338 depth search")
+    mode = depth.add_mutually_exclusive_group()
+    mode.add_argument("--lean", action="store_true", help="verify local laws and comparison failures")
+    mode.add_argument("--external", action="store_true", help="also replay the independent library completion")
+    mode.add_argument("--json", action="store_true", help="emit the regenerated evidence")
     for name, description in (("gate", "D2.16 check a proposal against a host-owned task"),
                               ("proofs", "D2.17 check definitions, lemmas and partial plans"),
                               ("credit", "D2.18 audit checked proof programs and compare plans"),
@@ -204,6 +209,24 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "depth":
+            from oel import d221
+            if args.json:
+                print(d221.render(d221.generate()), end="")
+                return
+            result = d221.check()
+            for name, arm in result["arms"].items():
+                print(f"{name}: {len(arm['fits'])} fits among {arm['tested']} encodings, "
+                      f"gain {arm['fits'][0]['gain']}, "
+                      f"{sum(c['x'] is not None for c in arm['challenges'])} comparisons refuted")
+            print("Search verdict: partial. Both global score bounds need independent proof.")
+            if args.lean or args.external:
+                from oel import d221lean
+                d221lean.replay(external=args.external)
+                print("Lean checked both gains, the conditional reductions and the counterexamples.")
+                if args.external:
+                    print("Separate library replay verified both bounds, waiting and four-tick return.")
+            return
         if args.action == "proof-facts":
             from oel import d217
             print(encode(d217.run(write=args.write, check=args.check, local=True)), end="")

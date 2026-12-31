@@ -83,6 +83,9 @@ jobs:
         run: |
           python3 -B -S d2.py search --check examples/d2/d220.json
           python3 -B -S -m oel.d218replay --searched
+      - name: Replay the frozen D2.21 readers, depth bounds and external completion
+        working-directory: orbit-evolution-lab
+        run: python3 -B -S d2.py depth --external
 
   scanner-315:
     if: inputs.mode == 'full'

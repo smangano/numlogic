@@ -24,7 +24,9 @@ class BoardUpdate(unittest.TestCase):
         self.assertTrue(board.discussion_only(DIFF))
         self.assertTrue(board.discussion_only(dict(DIFF, files=[POST, ATTACHMENT])))
         proof = dict(ATTACHMENT, filename="claude/review/checks/oel-roadmap/Depth.lean")
-        self.assertTrue(board.discussion_only(dict(DIFF, files=[POST, proof])))
+        self.assertFalse(board.discussion_only(dict(DIFF, files=[POST, proof])))
+        standalone = dict(proof, filename="claude/review/checks/oel-roadmap/Standalone.lean")
+        self.assertTrue(board.discussion_only(dict(DIFF, files=[POST, standalone])))
         for files in ([], [ATTACHMENT], [dict(POST, status="removed")], [POST] * 300,
                       [POST, dict(proof, filename="lean/SmallMachine40338Depth.lean")],
                       [POST, dict(proof, status="modified")],

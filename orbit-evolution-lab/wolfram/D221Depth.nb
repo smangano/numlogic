@@ -1,0 +1,19 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.21     Can a digit reader bound W depth?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. Explore machine 40338 using the frozen readers. The panels compute examples locally. No solver or external service is invoked.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D221Depth.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D221Depth`D221DepthView","[","]"}]],"Input"],
+ Cell["What did OEL recover?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Remove the last two bits and number the remaining positions from zero on the right. If the low pair was 01, inspect even positions. If it was 10, inspect odd positions. The first inspected zero gives the padded score. The finite score counts the ones strictly below that position. Both scores came from the search.", "Text"],
+ Cell["Lean verified that these measurements bound the number of removable W blocks. The padded score is exactly the height in the existing proof of 40338. That proof supplies the ceiling along a fixed orbit. The short comparisons attempted by OEL all failed.", "Text"],
+ Cell["How does depth grow on a single orbit?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Open Orbit and use 1037. Move the tick marker between 0 and 8. Compare the four new removable W blocks with the change in D. Try 16 or 32 ticks and inspect the bit reader on a value of your choice.", "Text"],
+ Cell["What changes if we insert W ourselves?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Insert W choose 65, then add two blocks. This gives 526 and then 4213. The two measurements rise by different amounts. The insertion creates new starting values, so we cannot use this sequence to infer that one orbit has unbounded depth.", "Text"],
+ Cell["What does an unwritten zero cost?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Open Bit reader and choose 2. There are no upper digits. Switch between Padded and Finite. Inspect the same input with both conventions to see how the readings can differ.", "Text"],
+ Cell["Can a simple rule bound every future reading?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Challenges set a and j to 8 and select Previous maximum. The saved witness defeats this particular rule. Open its orbit and compare the depth with both scores. A failed rule does not rule out a different proof.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.21   •   W depth",WindowSize -> {1020,980},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]

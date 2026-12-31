@@ -4,6 +4,16 @@
 
 ## Available now
 
+Open [D221Depth.nb](D221Depth.nb) and choose **Evaluation → Evaluate Notebook**. Machine 40338 admits a three-bit insertion called W. Its depth is the number of consecutive W blocks you can remove from a value. Explore the [frozen search](../milestones/D221-protocol.md) and [recorded measurements](../examples/d2/d221.json) offline.
+
+1. In **Search**, compare the two ways to read the high end of a word. Each search tests 2,509 encodings. The selected padded reader gains three units for every W. The finite reader gains two.
+2. In **Orbit**, use 1037 and move the marker from tick 0 to 8. Depth rises from 0 to 4 while the old counter D falls from 6 to 0. **Read this value** opens the selected tick in the bit reader.
+3. In **Insert W**, choose 65 and add two copies. The resulting values are 526 and 4213. These are new inputs. The preceding orbit example follows one input through time.
+4. In **Bit reader**, click **2**. There are no written digits above the low pair. **Padded** charges one for the first implicit zero and stops at the second. **Finite** charges nothing.
+5. In **Challenges**, select **Padded**, set both menus to 8 and choose **Previous maximum**. For start 349 the proposed score reaches 10 after eight ticks, exceeding the previous maximum of 9. This refutes that inequality. Establishing a bound for all future ticks requires a separate argument.
+
+Keep [D221Depth.wl](D221Depth.wl), D220Search.wl, D28Clocks.wl and D24Evolution.wl beside the notebook. Run `WolframKernel -noinit -noprompt -script D221DepthTest.wls` here to check both input cells, all five tabs, 256 insertions and the 288 reader counterexamples.
+
 Open [D220Search.nb](D220Search.nb) and choose **Evaluation → Evaluate Notebook**. Explore how two searches recover known local laws for machine 40338 from the six scanner rows. The lab receives the forms of the searches. It has to find the bit maps and the counter rules.
 
 1. In **Results**, compare **block** with **no-block** and **counter** with **no-counter**. The search finds nine maps for 25902 but no matching counter under the current conditions. Select **proof** to see the inductions in the supplied argument and the two claims it still assumes.

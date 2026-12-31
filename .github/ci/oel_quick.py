@@ -59,4 +59,4 @@ if __name__ == "__main__":
         run("-m", "unittest", "-v", "test_discovery.DiscoveryTests.test_protocol",
             "test_d25c.Houdini.test_coverage_and_first_closed_set",
             "test_d218.Credit.test_public_archive_and_types",
-            "test_d220.Archive.test_saved_results", "test_d220search")
+            "test_d220.Archive.test_saved_results", "test_d220search", "test_d221search")

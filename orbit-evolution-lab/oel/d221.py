@@ -9,10 +9,14 @@ PUBLIC = ROOT / "examples" / "d2"
 REPORT = PUBLIC / "d221.json"
 
 
-def generate():
+def inputs():
     data = PUBLIC / "d220-inputs"
     task, plan = (json.loads((data / name).read_text()) for name in ("task.json", "counter.json"))
-    return d221search.search(task, plan)
+    return task, plan
+
+
+def generate():
+    return d221search.search(*inputs())
 
 
 def render(result):
