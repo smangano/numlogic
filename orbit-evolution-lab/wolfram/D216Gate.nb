@@ -1,0 +1,16 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.16     What exactly did the submission prove?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. In Controls, click the verdict beside A proof term with a local fact. Compare the same submission under swap and opposite. Click Why choose one goal? in Controls to see why accepting either side without a choice would break the test.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D216Gate.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D216Gate`D216GateView","[","]"}]],"Input"],
+ Cell["One proof, three tasks", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["The host fixes the six scanner rows and one target. For direct, the proof uses a local credit check to show that the orbit from zero escapes on the known successor 21566. In swap the host asks for escape on the halving scanner 7998. In opposite it keeps 21566 and asks for repetition on every orbit. The proof data stay identical.", "Text"],
+ Cell["Select weak. It proves that the scanner flushes correctly. This fact is true, but it leaves the requested orbit claim unproved. A rejected submission may address a true goal.", "Text"],
+ Cell["What did the solver try?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Submission choose conflict on 315. The one-state reader must charge more for 2 than for 1. Click Trace 1 to see the step. Now choose memory. The proposer gives a five-state table and a two-tick stride. The solver fits the charges. See orbit compares the prices on the path from 4.", "Text"],
+ Cell["Choose strict and inspect the credits for 21566. The starting credit of two guarantees an increase of at least one after the scanner drops its low bit. Choose See orbit and change B. From 0 the value first exceeds B at tick B + 1. A short trace illustrates the claim. The Lean proof covers every bound and all later times.", "Text"],
+ Cell["Why separate the claims?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Select either in Submission. This proof wraps the accepted escape proof in a disjunction. Choose Why reject Either? to see why every valid scanner satisfies that disjunction by a general argument. The checker requires a proof of the requested side. This offline notebook reads only the saved comparison and computes examples. The separate driver runs the solvers and Lean.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.16   •   The challenge gate",WindowSize -> {1000,975},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]

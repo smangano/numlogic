@@ -1,6 +1,8 @@
 # Orbit Evolution Lab roadmap
 
-**Current work · [D2.15 transfer between two theorems](milestones/D215-transfer.md)** · [Wolfram notebook](wolfram/D215Transfer.nb). The engine could not express the second goal. All three clock steps came from a hand-written extension. Stop counting additional proof templates as discovery. The next capability to test is proposing intermediate statements in a common language with the proof strategy withheld.
+**Current work · [D2.16 checking a proposal against a fixed task](milestones/D216-gate.md)** · [Wolfram notebook](wolfram/D216Gate.nb). Implemented the offline interface. Price fitting, strict growth and direct proof terms all face the same exact theorem check. Thirteen controls exercise acceptance, search failure, rejection and unsupported requests. Stop here. The model comparison needs separate approval, and opening the reserve requires a later freeze and release.
+
+**Previous work · [D2.15 transfer between two theorems](milestones/D215-transfer.md)** · [Wolfram notebook](wolfram/D215Transfer.nb). The engine could not express the second goal. All three clock steps came from a hand-written extension. Stop counting additional proof templates as discovery. The next capability to test is proposing intermediate statements in a common language with the proof strategy withheld.
 
 **Previous work · [D2.14 checking a proof template](milestones/D214-rediscovery.md)** · [Wolfram notebook](wolfram/D214Rediscovery.nb). The lab can fill a template and check a general implication before seeing the examples. Lean verified it on 23649 and 315. The human designers still chose the intermediate goals of nonincrease and a finite range of values. The next gap is learning which intermediate goals to pursue.
 
