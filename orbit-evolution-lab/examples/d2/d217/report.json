@@ -1,0 +1,2580 @@
+{
+  "cases": [
+    {
+      "id": "clock",
+      "label": "A return on a clock",
+      "proposal": {
+        "defs": [
+          {
+            "name": "reading",
+            "params": [
+              [
+                "p",
+                "fn(Nat,Nat)"
+              ],
+              [
+                "s",
+                "fn(Nat,Nat)"
+              ],
+              [
+                "j",
+                "Nat"
+              ]
+            ],
+            "type": "Nat",
+            "value": "p(s(j))"
+          }
+        ],
+        "kind": "proof",
+        "lemmas": [
+          {
+            "name": "phase",
+            "params": [
+              [
+                "u",
+                "fn(Nat,Nat)"
+              ],
+              [
+                "g",
+                "Nat"
+              ],
+              [
+                "n",
+                "Nat"
+              ],
+              [
+                "start",
+                "u(0) < g"
+              ],
+              [
+                "step",
+                "allN(lambda t: implies(t<n, u(t+1) == (u(t)+1)%g))"
+              ]
+            ],
+            "proof": [
+              [
+                "intro",
+                "i",
+                "hi"
+              ],
+              [
+                "induct",
+                "i",
+                "k",
+                "ih",
+                [
+                  [
+                    "exact",
+                    "Eq.symm(Nat.mod_eq_of_lt(start))"
+                  ]
+                ],
+                [
+                  [
+                    "rw",
+                    "step(k,hi)",
+                    "ih(auto)",
+                    "Nat.mod_add_mod",
+                    "Nat.add_assoc"
+                  ]
+                ]
+              ]
+            ],
+            "type": "allN(lambda i: implies(i<=n, u(i) == (u(0)+i)%g))"
+          },
+          {
+            "name": "cancel",
+            "params": [
+              [
+                "a",
+                "Nat"
+              ],
+              [
+                "n",
+                "Nat"
+              ],
+              [
+                "g",
+                "Nat"
+              ],
+              [
+                "same",
+                "a == (a+n)%g"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "total",
+                "Nat.mod_add_div(a+n,g)"
+              ],
+              [
+                "rw_at",
+                "total",
+                "-same"
+              ],
+              [
+                "exact",
+                "pair(infer,Eq.symm(Nat.add_left_cancel(total)))"
+              ]
+            ],
+            "type": "divides(g,n)"
+          }
+        ],
+        "proof": [
+          [
+            "intro",
+            "p",
+            "s",
+            "g",
+            "n",
+            "start",
+            "step",
+            "ret"
+          ],
+          [
+            "have",
+            "last",
+            "phase(reading(p,s),g,n,start,step,n,Nat.le_refl(n))"
+          ],
+          [
+            "unfold_at",
+            "last",
+            "reading"
+          ],
+          [
+            "rw_at",
+            "last",
+            "ret"
+          ],
+          [
+            "exact",
+            "cancel(p(s(0)),n,g,last)"
+          ]
+        ]
+      },
+      "result": {
+        "args": null,
+        "proposal_sha256": "d0c458143544e0f10c41fa1e407725f2bdc54bdcbe7a84f1b1751d683b8d8a9e",
+        "reason": "All declarations and the requested theorem passed Lean replay and audit.",
+        "status": "proved",
+        "target_sha256": "d4c31f3ab8ba50d495f8ccc755c8588e0c1c422efb21a1794735236b62afd152",
+        "trace": [
+          {
+            "kind": "def",
+            "lines": [
+              "  (u_p (u_s u_j))"
+            ],
+            "name": "reading",
+            "statement": "def u_reading (u_p : (Nat \u2192 Nat)) (u_s : (Nat \u2192 Nat)) (u_j : Nat) : Nat :=",
+            "uses": []
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  intro u_i u_hi",
+              "  induction u_i with",
+              "  | zero =>",
+              "    exact (Eq.symm (Nat.mod_eq_of_lt u_start))",
+              "  | succ u_k u_ih =>",
+              "    rw [(u_step u_k u_hi), (u_ih (by omega)), Nat.mod_add_mod, Nat.add_assoc]"
+            ],
+            "name": "phase",
+            "statement": "theorem u_phase (u_u : (Nat \u2192 Nat)) (u_g : Nat) (u_n : Nat) (u_start : ((u_u 0) < u_g)) (u_step : (\u2200 (u_t : Nat), ((u_t < u_n) \u2192 ((u_u (u_t + 1)) = (((u_u u_t) + 1) % u_g))))) : (\u2200 (u_i : Nat), ((u_i \u2264 u_n) \u2192 ((u_u u_i) = (((u_u 0) + u_i) % u_g)))) := by",
+            "uses": []
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_total := (Nat.mod_add_div (u_a + u_n) u_g)",
+              "  rw [\u2190 u_same] at u_total",
+              "  exact \u27e8_, (Eq.symm (Nat.add_left_cancel u_total))\u27e9"
+            ],
+            "name": "cancel",
+            "statement": "theorem u_cancel (u_a : Nat) (u_n : Nat) (u_g : Nat) (u_same : (u_a = ((u_a + u_n) % u_g))) : (u_g \u2223 u_n) := by",
+            "uses": []
+          },
+          {
+            "kind": "goal",
+            "lines": [
+              "  intro u_p u_s u_g u_n u_start u_step u_ret",
+              "  have u_last := (u_phase (u_reading u_p u_s) u_g u_n u_start u_step u_n (Nat.le_refl u_n))",
+              "  unfold u_reading at u_last",
+              "  rw [u_ret] at u_last",
+              "  exact (u_cancel (u_p (u_s 0)) u_n u_g u_last)"
+            ],
+            "name": "accepted",
+            "statement": "theorem accepted : D216.Target := by",
+            "uses": [
+              "cancel",
+              "phase",
+              "reading"
+            ]
+          }
+        ]
+      },
+      "task": {
+        "goal": "clock"
+      }
+    },
+    {
+      "id": "broken",
+      "label": "Shift the phase by one",
+      "proposal": {
+        "defs": [
+          {
+            "name": "reading",
+            "params": [
+              [
+                "p",
+                "fn(Nat,Nat)"
+              ],
+              [
+                "s",
+                "fn(Nat,Nat)"
+              ],
+              [
+                "j",
+                "Nat"
+              ]
+            ],
+            "type": "Nat",
+            "value": "p(s(j))"
+          }
+        ],
+        "kind": "proof",
+        "lemmas": [
+          {
+            "name": "phase",
+            "params": [
+              [
+                "u",
+                "fn(Nat,Nat)"
+              ],
+              [
+                "g",
+                "Nat"
+              ],
+              [
+                "n",
+                "Nat"
+              ],
+              [
+                "start",
+                "u(0) < g"
+              ],
+              [
+                "step",
+                "allN(lambda t: implies(t<n, u(t+1) == (u(t)+1)%g))"
+              ]
+            ],
+            "proof": [
+              [
+                "intro",
+                "i",
+                "hi"
+              ],
+              [
+                "induct",
+                "i",
+                "k",
+                "ih",
+                [
+                  [
+                    "exact",
+                    "Eq.symm(Nat.mod_eq_of_lt(start))"
+                  ]
+                ],
+                [
+                  [
+                    "rw",
+                    "step(k,hi)",
+                    "ih(auto)",
+                    "Nat.mod_add_mod",
+                    "Nat.add_assoc"
+                  ]
+                ]
+              ]
+            ],
+            "type": "allN(lambda i: implies(i<=n, u(i) == (u(0)+i+1)%g))"
+          },
+          {
+            "name": "cancel",
+            "params": [
+              [
+                "a",
+                "Nat"
+              ],
+              [
+                "n",
+                "Nat"
+              ],
+              [
+                "g",
+                "Nat"
+              ],
+              [
+                "same",
+                "a == (a+n)%g"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "total",
+                "Nat.mod_add_div(a+n,g)"
+              ],
+              [
+                "rw_at",
+                "total",
+                "-same"
+              ],
+              [
+                "exact",
+                "pair(infer,Eq.symm(Nat.add_left_cancel(total)))"
+              ]
+            ],
+            "type": "divides(g,n)"
+          }
+        ],
+        "proof": [
+          [
+            "intro",
+            "p",
+            "s",
+            "g",
+            "n",
+            "start",
+            "step",
+            "ret"
+          ],
+          [
+            "have",
+            "last",
+            "phase(reading(p,s),g,n,start,step,n,Nat.le_refl(n))"
+          ],
+          [
+            "unfold_at",
+            "last",
+            "reading"
+          ],
+          [
+            "rw_at",
+            "last",
+            "ret"
+          ],
+          [
+            "exact",
+            "cancel(p(s(0)),n,g,last)"
+          ]
+        ]
+      },
+      "result": {
+        "args": null,
+        "proposal_sha256": "b4c5515eb70d248d61674e5f771b097e12b607bf2090a3121104718ac3247ebd",
+        "reason": "phase, proof line 4: Application type mismatch: The argument",
+        "status": "rejected",
+        "target_sha256": "d4c31f3ab8ba50d495f8ccc755c8588e0c1c422efb21a1794735236b62afd152",
+        "trace": [
+          {
+            "kind": "def",
+            "lines": [
+              "  (u_p (u_s u_j))"
+            ],
+            "name": "reading",
+            "statement": "def u_reading (u_p : (Nat \u2192 Nat)) (u_s : (Nat \u2192 Nat)) (u_j : Nat) : Nat :=",
+            "uses": []
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  intro u_i u_hi",
+              "  induction u_i with",
+              "  | zero =>",
+              "    exact (Eq.symm (Nat.mod_eq_of_lt u_start))",
+              "  | succ u_k u_ih =>",
+              "    rw [(u_step u_k u_hi), (u_ih (by omega)), Nat.mod_add_mod, Nat.add_assoc]"
+            ],
+            "name": "phase",
+            "statement": "theorem u_phase (u_u : (Nat \u2192 Nat)) (u_g : Nat) (u_n : Nat) (u_start : ((u_u 0) < u_g)) (u_step : (\u2200 (u_t : Nat), ((u_t < u_n) \u2192 ((u_u (u_t + 1)) = (((u_u u_t) + 1) % u_g))))) : (\u2200 (u_i : Nat), ((u_i \u2264 u_n) \u2192 ((u_u u_i) = ((((u_u 0) + u_i) + 1) % u_g)))) := by",
+            "uses": []
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_total := (Nat.mod_add_div (u_a + u_n) u_g)",
+              "  rw [\u2190 u_same] at u_total",
+              "  exact \u27e8_, (Eq.symm (Nat.add_left_cancel u_total))\u27e9"
+            ],
+            "name": "cancel",
+            "statement": "theorem u_cancel (u_a : Nat) (u_n : Nat) (u_g : Nat) (u_same : (u_a = ((u_a + u_n) % u_g))) : (u_g \u2223 u_n) := by",
+            "uses": []
+          },
+          {
+            "kind": "goal",
+            "lines": [
+              "  intro u_p u_s u_g u_n u_start u_step u_ret",
+              "  have u_last := (u_phase (u_reading u_p u_s) u_g u_n u_start u_step u_n (Nat.le_refl u_n))",
+              "  unfold u_reading at u_last",
+              "  rw [u_ret] at u_last",
+              "  exact (u_cancel (u_p (u_s 0)) u_n u_g u_last)"
+            ],
+            "name": "accepted",
+            "statement": "theorem accepted : D216.Target := by",
+            "uses": [
+              "cancel",
+              "phase",
+              "reading"
+            ]
+          }
+        ]
+      },
+      "task": {
+        "goal": "clock"
+      }
+    },
+    {
+      "id": "missing",
+      "label": "Remove the cancellation lemma",
+      "proposal": {
+        "defs": [
+          {
+            "name": "reading",
+            "params": [
+              [
+                "p",
+                "fn(Nat,Nat)"
+              ],
+              [
+                "s",
+                "fn(Nat,Nat)"
+              ],
+              [
+                "j",
+                "Nat"
+              ]
+            ],
+            "type": "Nat",
+            "value": "p(s(j))"
+          }
+        ],
+        "kind": "proof",
+        "lemmas": [
+          {
+            "name": "phase",
+            "params": [
+              [
+                "u",
+                "fn(Nat,Nat)"
+              ],
+              [
+                "g",
+                "Nat"
+              ],
+              [
+                "n",
+                "Nat"
+              ],
+              [
+                "start",
+                "u(0) < g"
+              ],
+              [
+                "step",
+                "allN(lambda t: implies(t<n, u(t+1) == (u(t)+1)%g))"
+              ]
+            ],
+            "proof": [
+              [
+                "intro",
+                "i",
+                "hi"
+              ],
+              [
+                "induct",
+                "i",
+                "k",
+                "ih",
+                [
+                  [
+                    "exact",
+                    "Eq.symm(Nat.mod_eq_of_lt(start))"
+                  ]
+                ],
+                [
+                  [
+                    "rw",
+                    "step(k,hi)",
+                    "ih(auto)",
+                    "Nat.mod_add_mod",
+                    "Nat.add_assoc"
+                  ]
+                ]
+              ]
+            ],
+            "type": "allN(lambda i: implies(i<=n, u(i) == (u(0)+i)%g))"
+          }
+        ],
+        "proof": [
+          [
+            "intro",
+            "p",
+            "s",
+            "g",
+            "n",
+            "start",
+            "step",
+            "ret"
+          ],
+          [
+            "have",
+            "last",
+            "phase(reading(p,s),g,n,start,step,n,Nat.le_refl(n))"
+          ],
+          [
+            "unfold_at",
+            "last",
+            "reading"
+          ],
+          [
+            "rw_at",
+            "last",
+            "ret"
+          ],
+          [
+            "exact",
+            "cancel(p(s(0)),n,g,last)"
+          ]
+        ]
+      },
+      "result": {
+        "args": null,
+        "proposal_sha256": "3b49133ea656dc146699dcbd959848476120f0643914a3d75164480e87367fbe",
+        "reason": "goal: step 5: unknown name 'cancel'",
+        "status": "rejected",
+        "target_sha256": "d4c31f3ab8ba50d495f8ccc755c8588e0c1c422efb21a1794735236b62afd152",
+        "trace": []
+      },
+      "task": {
+        "goal": "clock"
+      }
+    },
+    {
+      "id": "half",
+      "label": "Bound the price on halving",
+      "proposal": {
+        "defs": [
+          {
+            "name": "size",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "type": "Nat",
+            "value": "2*x+1"
+          }
+        ],
+        "kind": "proof",
+        "lemmas": [
+          {
+            "name": "copies",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "strong",
+                "x",
+                "z",
+                "ih",
+                null,
+                [
+                  [
+                    "cases",
+                    "zero",
+                    "z == 0",
+                    [
+                      [
+                        "rw",
+                        "zero",
+                        "scan_zero"
+                      ],
+                      [
+                        "decide"
+                      ]
+                    ],
+                    [
+                      [
+                        "have",
+                        "digit",
+                        "allBit(lambda b: out(code,0,b) == Fin.val(b))",
+                        [
+                          [
+                            "decide"
+                          ]
+                        ]
+                      ],
+                      [
+                        "have",
+                        "stay",
+                        "allBit(lambda b: next(code,0,b) == 0)",
+                        [
+                          [
+                            "decide"
+                          ]
+                        ]
+                      ],
+                      [
+                        "have",
+                        "hf",
+                        "Flushes(code)",
+                        [
+                          [
+                            "exact",
+                            "valid"
+                          ]
+                        ]
+                      ],
+                      [
+                        "rw",
+                        "scan_step(hf)",
+                        "digit",
+                        "stay",
+                        "ih(z//2,auto)"
+                      ],
+                      [
+                        "unfold",
+                        "low"
+                      ],
+                      [
+                        "change",
+                        "z%2+2*(z//2)==z"
+                      ],
+                      [
+                        "omega"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "type": "scan(code,0,x) == x"
+          },
+          {
+            "name": "drop",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "unfold",
+                "size",
+                "tick"
+              ],
+              [
+                "rw",
+                "copies"
+              ],
+              [
+                "omega"
+              ]
+            ],
+            "type": "size(tick(code,x)) <= size(x)"
+          },
+          {
+            "name": "cap",
+            "params": [
+              [
+                "f",
+                "fn(Nat,Nat)"
+              ],
+              [
+                "h",
+                "allN(lambda j: f(j+1)<=f(j))"
+              ]
+            ],
+            "proof": [
+              [
+                "intro",
+                "t"
+              ],
+              [
+                "induct",
+                "t",
+                "k",
+                "ih",
+                [
+                  [
+                    "exact",
+                    "Nat.le_refl(f(0))"
+                  ]
+                ],
+                [
+                  [
+                    "exact",
+                    "Nat.le_trans(h(k),ih)"
+                  ]
+                ]
+              ]
+            ],
+            "type": "allN(lambda t: f(t)<=f(0))"
+          },
+          {
+            "name": "bounded",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "intro",
+                "i"
+              ],
+              [
+                "have",
+                "top",
+                "cap(funN(lambda j: size(run(code,x,j))),funN(lambda j: drop(run(code,x,j))),i)"
+              ],
+              [
+                "have",
+                "base",
+                "run(code,x,0)==x",
+                [
+                  [
+                    "rfl"
+                  ]
+                ]
+              ],
+              [
+                "unfold_at",
+                "top",
+                "size"
+              ],
+              [
+                "omega"
+              ]
+            ],
+            "type": "allN(lambda i: run(code,x,i)<=x)"
+          }
+        ],
+        "proof": [
+          [
+            "exact",
+            "pair(valid,funN(lambda x: repeat_of_bounded(pair(x,bounded(x)))))"
+          ]
+        ]
+      },
+      "result": {
+        "args": null,
+        "proposal_sha256": "612a9ac8a0375697e1cd4641f94b4fa3bda38cd7bb7ec347392fb9b03f96f4be",
+        "reason": "All declarations and the requested theorem passed Lean replay and audit.",
+        "status": "proved",
+        "target_sha256": "e2ddbd36fd443c456d85bbe6c8a02faa3019db70bf1392f01e1f0d3e3738d3c6",
+        "trace": [
+          {
+            "kind": "def",
+            "lines": [
+              "  ((2 * u_x) + 1)"
+            ],
+            "name": "size",
+            "statement": "def u_size (u_x : Nat) : Nat :=",
+            "uses": []
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  induction u_x using Nat.strongRecOn with",
+              "  | ind u_z u_ih =>",
+              "    by_cases u_zero : (u_z = 0)",
+              "    \u00b7",
+              "      rw [u_zero, SmallMachineSlow.scan_zero]",
+              "      decide +kernel",
+              "    \u00b7",
+              "      have u_digit : (\u2200 (u_b : SmallMachineSlow.Bit), ((SmallMachineSlow.out D216.code 0 u_b) = (Fin.val u_b))) := by",
+              "        decide +kernel",
+              "      have u_stay : (\u2200 (u_b : SmallMachineSlow.Bit), ((SmallMachineSlow.next D216.code 0 u_b) = 0)) := by",
+              "        decide +kernel",
+              "      have u_hf : (SmallMachineSlow.Flushes D216.code) := by",
+              "        exact D216.valid",
+              "      rw [(SmallMachineSlow.scan_step u_hf), u_digit, u_stay, (u_ih (u_z / 2) (by omega))]",
+              "      unfold SmallMachineSlow.low",
+              "      change (((u_z % 2) + (2 * (u_z / 2))) = u_z)",
+              "      omega"
+            ],
+            "name": "copies",
+            "statement": "theorem u_copies (u_x : Nat) : ((SmallMachineSlow.scan D216.code 0 u_x) = u_x) := by",
+            "uses": []
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  unfold u_size SmallMachineSlow.tick",
+              "  rw [u_copies]",
+              "  omega"
+            ],
+            "name": "drop",
+            "statement": "theorem u_drop (u_x : Nat) : ((u_size (SmallMachineSlow.tick D216.code u_x)) \u2264 (u_size u_x)) := by",
+            "uses": [
+              "copies",
+              "size"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  intro u_t",
+              "  induction u_t with",
+              "  | zero =>",
+              "    exact (Nat.le_refl (u_f 0))",
+              "  | succ u_k u_ih =>",
+              "    exact (Nat.le_trans (u_h u_k) u_ih)"
+            ],
+            "name": "cap",
+            "statement": "theorem u_cap (u_f : (Nat \u2192 Nat)) (u_h : (\u2200 (u_j : Nat), ((u_f (u_j + 1)) \u2264 (u_f u_j)))) : (\u2200 (u_t : Nat), ((u_f u_t) \u2264 (u_f 0))) := by",
+            "uses": []
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  intro u_i",
+              "  have u_top := (u_cap (fun (u_j : Nat) => (u_size (SmallMachineSlow.run D216.code u_x u_j))) (fun (u_j : Nat) => (u_drop (SmallMachineSlow.run D216.code u_x u_j))) u_i)",
+              "  have u_base : ((SmallMachineSlow.run D216.code u_x 0) = u_x) := by",
+              "    rfl",
+              "  unfold u_size at u_top",
+              "  omega"
+            ],
+            "name": "bounded",
+            "statement": "theorem u_bounded (u_x : Nat) : (\u2200 (u_i : Nat), ((SmallMachineSlow.run D216.code u_x u_i) \u2264 u_x)) := by",
+            "uses": [
+              "cap",
+              "drop",
+              "size"
+            ]
+          },
+          {
+            "kind": "goal",
+            "lines": [
+              "  exact \u27e8D216.valid, (fun (u_x : Nat) => (SmallMachineBound.repeat_of_bounded \u27e8u_x, (u_bounded u_x)\u27e9))\u27e9"
+            ],
+            "name": "accepted",
+            "statement": "theorem accepted : D216.Target := by",
+            "uses": [
+              "bounded"
+            ]
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "escape",
+      "label": "Build a growth proof from the rows",
+      "proposal": {
+        "defs": [
+          {
+            "name": "credit",
+            "params": [
+              [
+                "q",
+                "State"
+              ]
+            ],
+            "type": "Nat",
+            "value": "2-Fin.val(q)"
+          }
+        ],
+        "kind": "proof",
+        "lemmas": [
+          {
+            "name": "initial",
+            "params": [],
+            "proof": [
+              [
+                "decide"
+              ]
+            ],
+            "type": "allState(lambda q: credit(q)<=flush(code,q))"
+          },
+          {
+            "name": "edge",
+            "params": [],
+            "proof": [
+              [
+                "decide"
+              ]
+            ],
+            "type": "allState(lambda q: allBit(lambda b: 2*Fin.val(b)+credit(q)<=out(code,q,b)+2*credit(next(code,q,b))))"
+          },
+          {
+            "name": "lower",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "strong",
+                "x",
+                "z",
+                "ih",
+                null,
+                [
+                  [
+                    "intro",
+                    "q"
+                  ],
+                  [
+                    "cases",
+                    "zero",
+                    "z==0",
+                    [
+                      [
+                        "rw",
+                        "zero",
+                        "scan_zero"
+                      ],
+                      [
+                        "have",
+                        "start",
+                        "initial(q)"
+                      ],
+                      [
+                        "omega"
+                      ]
+                    ],
+                    [
+                      [
+                        "have",
+                        "hf",
+                        "Flushes(code)",
+                        [
+                          [
+                            "exact",
+                            "valid"
+                          ]
+                        ]
+                      ],
+                      [
+                        "rw",
+                        "scan_step(hf)"
+                      ],
+                      [
+                        "have",
+                        "tail",
+                        "ih(z//2,auto,next(code,q,low(z)))"
+                      ],
+                      [
+                        "have",
+                        "here",
+                        "edge(q,low(z))"
+                      ],
+                      [
+                        "have",
+                        "bitval",
+                        "Fin.val(low(z))==z%2",
+                        [
+                          [
+                            "rfl"
+                          ]
+                        ]
+                      ],
+                      [
+                        "omega"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "type": "allState(lambda q: 2*x+credit(q)<=scan(code,q,x))"
+          },
+          {
+            "name": "growth",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "bound",
+                "lower(x,0)"
+              ],
+              [
+                "have",
+                "first",
+                "credit(0)==2",
+                [
+                  [
+                    "decide"
+                  ]
+                ]
+              ],
+              [
+                "unfold",
+                "tick"
+              ],
+              [
+                "omega"
+              ]
+            ],
+            "type": "x<tick(code,x)"
+          },
+          {
+            "name": "orbit",
+            "params": [
+              [
+                "t",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "induct",
+                "t",
+                "k",
+                "ih",
+                [
+                  [
+                    "omega"
+                  ]
+                ],
+                [
+                  [
+                    "rw",
+                    "run"
+                  ],
+                  [
+                    "have",
+                    "rise",
+                    "growth(run(code,0,k))"
+                  ],
+                  [
+                    "omega"
+                  ]
+                ]
+              ]
+            ],
+            "type": "t<=run(code,0,t)"
+          }
+        ],
+        "proof": [
+          [
+            "have",
+            "esc",
+            "Escapes(code,0)",
+            [
+              [
+                "intro",
+                "b"
+              ],
+              [
+                "have",
+                "later",
+                "allN(lambda t: implies(b+1<=t,b<run(code,0,t)))",
+                [
+                  [
+                    "intro",
+                    "t",
+                    "ht"
+                  ],
+                  [
+                    "have",
+                    "floor",
+                    "orbit(t)"
+                  ],
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "exact",
+                "pair(b+1,later)"
+              ]
+            ]
+          ],
+          [
+            "exact",
+            "pair(0,esc)"
+          ]
+        ]
+      },
+      "result": {
+        "args": null,
+        "proposal_sha256": "a5d58e2d0972220dc16b8a0b74c41a1c78e3a94fa95541e426cd981c27e6933f",
+        "reason": "All declarations and the requested theorem passed Lean replay and audit.",
+        "status": "proved",
+        "target_sha256": "e66cdb872077ed7b494f61a2e0a528f986e3a6845762ec3b2b6f97d7df1beedb",
+        "trace": [
+          {
+            "kind": "def",
+            "lines": [
+              "  (2 - (Fin.val u_q))"
+            ],
+            "name": "credit",
+            "statement": "def u_credit (u_q : SmallMachineSlow.State) : Nat :=",
+            "uses": []
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  decide +kernel"
+            ],
+            "name": "initial",
+            "statement": "theorem u_initial : (\u2200 (u_q : SmallMachineSlow.State), ((u_credit u_q) \u2264 (SmallMachineSlow.flush D216.code u_q))) := by",
+            "uses": [
+              "credit"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  decide +kernel"
+            ],
+            "name": "edge",
+            "statement": "theorem u_edge : (\u2200 (u_q : SmallMachineSlow.State), (\u2200 (u_b : SmallMachineSlow.Bit), (((2 * (Fin.val u_b)) + (u_credit u_q)) \u2264 ((SmallMachineSlow.out D216.code u_q u_b) + (2 * (u_credit (SmallMachineSlow.next D216.code u_q u_b))))))) := by",
+            "uses": [
+              "credit"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  induction u_x using Nat.strongRecOn with",
+              "  | ind u_z u_ih =>",
+              "    intro u_q",
+              "    by_cases u_zero : (u_z = 0)",
+              "    \u00b7",
+              "      rw [u_zero, SmallMachineSlow.scan_zero]",
+              "      have u_start := (u_initial u_q)",
+              "      omega",
+              "    \u00b7",
+              "      have u_hf : (SmallMachineSlow.Flushes D216.code) := by",
+              "        exact D216.valid",
+              "      rw [(SmallMachineSlow.scan_step u_hf)]",
+              "      have u_tail := (u_ih (u_z / 2) (by omega) (SmallMachineSlow.next D216.code u_q (SmallMachineSlow.low u_z)))",
+              "      have u_here := (u_edge u_q (SmallMachineSlow.low u_z))",
+              "      have u_bitval : ((Fin.val (SmallMachineSlow.low u_z)) = (u_z % 2)) := by",
+              "        rfl",
+              "      omega"
+            ],
+            "name": "lower",
+            "statement": "theorem u_lower (u_x : Nat) : (\u2200 (u_q : SmallMachineSlow.State), (((2 * u_x) + (u_credit u_q)) \u2264 (SmallMachineSlow.scan D216.code u_q u_x))) := by",
+            "uses": [
+              "credit",
+              "edge",
+              "initial"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_bound := (u_lower u_x 0)",
+              "  have u_first : ((u_credit 0) = 2) := by",
+              "    decide +kernel",
+              "  unfold SmallMachineSlow.tick",
+              "  omega"
+            ],
+            "name": "growth",
+            "statement": "theorem u_growth (u_x : Nat) : (u_x < (SmallMachineSlow.tick D216.code u_x)) := by",
+            "uses": [
+              "credit",
+              "lower"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  induction u_t with",
+              "  | zero =>",
+              "    omega",
+              "  | succ u_k u_ih =>",
+              "    rw [SmallMachineSlow.run]",
+              "    have u_rise := (u_growth (SmallMachineSlow.run D216.code 0 u_k))",
+              "    omega"
+            ],
+            "name": "orbit",
+            "statement": "theorem u_orbit (u_t : Nat) : (u_t \u2264 (SmallMachineSlow.run D216.code 0 u_t)) := by",
+            "uses": [
+              "growth"
+            ]
+          },
+          {
+            "kind": "goal",
+            "lines": [
+              "  have u_esc : (SmallMachineSlow.Escapes D216.code 0) := by",
+              "    intro u_b",
+              "    have u_later : (\u2200 (u_t : Nat), (((u_b + 1) \u2264 u_t) \u2192 (u_b < (SmallMachineSlow.run D216.code 0 u_t)))) := by",
+              "      intro u_t u_ht",
+              "      have u_floor := (u_orbit u_t)",
+              "      omega",
+              "    exact \u27e8(u_b + 1), u_later\u27e9",
+              "  exact \u27e80, u_esc\u27e9"
+            ],
+            "name": "accepted",
+            "statement": "theorem accepted : D216.Target := by",
+            "uses": [
+              "orbit"
+            ]
+          }
+        ]
+      },
+      "task": {
+        "goal": "escape",
+        "rows": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "swap",
+      "label": "Request repetition from the growth proof",
+      "proposal": {
+        "defs": [
+          {
+            "name": "credit",
+            "params": [
+              [
+                "q",
+                "State"
+              ]
+            ],
+            "type": "Nat",
+            "value": "2-Fin.val(q)"
+          }
+        ],
+        "kind": "proof",
+        "lemmas": [
+          {
+            "name": "initial",
+            "params": [],
+            "proof": [
+              [
+                "decide"
+              ]
+            ],
+            "type": "allState(lambda q: credit(q)<=flush(code,q))"
+          },
+          {
+            "name": "edge",
+            "params": [],
+            "proof": [
+              [
+                "decide"
+              ]
+            ],
+            "type": "allState(lambda q: allBit(lambda b: 2*Fin.val(b)+credit(q)<=out(code,q,b)+2*credit(next(code,q,b))))"
+          },
+          {
+            "name": "lower",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "strong",
+                "x",
+                "z",
+                "ih",
+                null,
+                [
+                  [
+                    "intro",
+                    "q"
+                  ],
+                  [
+                    "cases",
+                    "zero",
+                    "z==0",
+                    [
+                      [
+                        "rw",
+                        "zero",
+                        "scan_zero"
+                      ],
+                      [
+                        "have",
+                        "start",
+                        "initial(q)"
+                      ],
+                      [
+                        "omega"
+                      ]
+                    ],
+                    [
+                      [
+                        "have",
+                        "hf",
+                        "Flushes(code)",
+                        [
+                          [
+                            "exact",
+                            "valid"
+                          ]
+                        ]
+                      ],
+                      [
+                        "rw",
+                        "scan_step(hf)"
+                      ],
+                      [
+                        "have",
+                        "tail",
+                        "ih(z//2,auto,next(code,q,low(z)))"
+                      ],
+                      [
+                        "have",
+                        "here",
+                        "edge(q,low(z))"
+                      ],
+                      [
+                        "have",
+                        "bitval",
+                        "Fin.val(low(z))==z%2",
+                        [
+                          [
+                            "rfl"
+                          ]
+                        ]
+                      ],
+                      [
+                        "omega"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "type": "allState(lambda q: 2*x+credit(q)<=scan(code,q,x))"
+          },
+          {
+            "name": "growth",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "bound",
+                "lower(x,0)"
+              ],
+              [
+                "have",
+                "first",
+                "credit(0)==2",
+                [
+                  [
+                    "decide"
+                  ]
+                ]
+              ],
+              [
+                "unfold",
+                "tick"
+              ],
+              [
+                "omega"
+              ]
+            ],
+            "type": "x<tick(code,x)"
+          },
+          {
+            "name": "orbit",
+            "params": [
+              [
+                "t",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "induct",
+                "t",
+                "k",
+                "ih",
+                [
+                  [
+                    "omega"
+                  ]
+                ],
+                [
+                  [
+                    "rw",
+                    "run"
+                  ],
+                  [
+                    "have",
+                    "rise",
+                    "growth(run(code,0,k))"
+                  ],
+                  [
+                    "omega"
+                  ]
+                ]
+              ]
+            ],
+            "type": "t<=run(code,0,t)"
+          }
+        ],
+        "proof": [
+          [
+            "have",
+            "esc",
+            "Escapes(code,0)",
+            [
+              [
+                "intro",
+                "b"
+              ],
+              [
+                "have",
+                "later",
+                "allN(lambda t: implies(b+1<=t,b<run(code,0,t)))",
+                [
+                  [
+                    "intro",
+                    "t",
+                    "ht"
+                  ],
+                  [
+                    "have",
+                    "floor",
+                    "orbit(t)"
+                  ],
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "exact",
+                "pair(b+1,later)"
+              ]
+            ]
+          ],
+          [
+            "exact",
+            "pair(0,esc)"
+          ]
+        ]
+      },
+      "result": {
+        "args": null,
+        "proposal_sha256": "a5d58e2d0972220dc16b8a0b74c41a1c78e3a94fa95541e426cd981c27e6933f",
+        "reason": "accepted, proof line 8: numerals are data in Lean, but the expected type is a proposition",
+        "status": "rejected",
+        "target_sha256": "f4f196f93fe0c6392f4c86739b17013bde5c4fe84acc145642d8d4a4516bb1f7",
+        "trace": [
+          {
+            "kind": "def",
+            "lines": [
+              "  (2 - (Fin.val u_q))"
+            ],
+            "name": "credit",
+            "statement": "def u_credit (u_q : SmallMachineSlow.State) : Nat :=",
+            "uses": []
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  decide +kernel"
+            ],
+            "name": "initial",
+            "statement": "theorem u_initial : (\u2200 (u_q : SmallMachineSlow.State), ((u_credit u_q) \u2264 (SmallMachineSlow.flush D216.code u_q))) := by",
+            "uses": [
+              "credit"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  decide +kernel"
+            ],
+            "name": "edge",
+            "statement": "theorem u_edge : (\u2200 (u_q : SmallMachineSlow.State), (\u2200 (u_b : SmallMachineSlow.Bit), (((2 * (Fin.val u_b)) + (u_credit u_q)) \u2264 ((SmallMachineSlow.out D216.code u_q u_b) + (2 * (u_credit (SmallMachineSlow.next D216.code u_q u_b))))))) := by",
+            "uses": [
+              "credit"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  induction u_x using Nat.strongRecOn with",
+              "  | ind u_z u_ih =>",
+              "    intro u_q",
+              "    by_cases u_zero : (u_z = 0)",
+              "    \u00b7",
+              "      rw [u_zero, SmallMachineSlow.scan_zero]",
+              "      have u_start := (u_initial u_q)",
+              "      omega",
+              "    \u00b7",
+              "      have u_hf : (SmallMachineSlow.Flushes D216.code) := by",
+              "        exact D216.valid",
+              "      rw [(SmallMachineSlow.scan_step u_hf)]",
+              "      have u_tail := (u_ih (u_z / 2) (by omega) (SmallMachineSlow.next D216.code u_q (SmallMachineSlow.low u_z)))",
+              "      have u_here := (u_edge u_q (SmallMachineSlow.low u_z))",
+              "      have u_bitval : ((Fin.val (SmallMachineSlow.low u_z)) = (u_z % 2)) := by",
+              "        rfl",
+              "      omega"
+            ],
+            "name": "lower",
+            "statement": "theorem u_lower (u_x : Nat) : (\u2200 (u_q : SmallMachineSlow.State), (((2 * u_x) + (u_credit u_q)) \u2264 (SmallMachineSlow.scan D216.code u_q u_x))) := by",
+            "uses": [
+              "credit",
+              "edge",
+              "initial"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_bound := (u_lower u_x 0)",
+              "  have u_first : ((u_credit 0) = 2) := by",
+              "    decide +kernel",
+              "  unfold SmallMachineSlow.tick",
+              "  omega"
+            ],
+            "name": "growth",
+            "statement": "theorem u_growth (u_x : Nat) : (u_x < (SmallMachineSlow.tick D216.code u_x)) := by",
+            "uses": [
+              "credit",
+              "lower"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  induction u_t with",
+              "  | zero =>",
+              "    omega",
+              "  | succ u_k u_ih =>",
+              "    rw [SmallMachineSlow.run]",
+              "    have u_rise := (u_growth (SmallMachineSlow.run D216.code 0 u_k))",
+              "    omega"
+            ],
+            "name": "orbit",
+            "statement": "theorem u_orbit (u_t : Nat) : (u_t \u2264 (SmallMachineSlow.run D216.code 0 u_t)) := by",
+            "uses": [
+              "growth"
+            ]
+          },
+          {
+            "kind": "goal",
+            "lines": [
+              "  have u_esc : (SmallMachineSlow.Escapes D216.code 0) := by",
+              "    intro u_b",
+              "    have u_later : (\u2200 (u_t : Nat), (((u_b + 1) \u2264 u_t) \u2192 (u_b < (SmallMachineSlow.run D216.code 0 u_t)))) := by",
+              "      intro u_t u_ht",
+              "      have u_floor := (u_orbit u_t)",
+              "      omega",
+              "    exact \u27e8(u_b + 1), u_later\u27e9",
+              "  exact \u27e80, u_esc\u27e9"
+            ],
+            "name": "accepted",
+            "statement": "theorem accepted : D216.Target := by",
+            "uses": [
+              "orbit"
+            ]
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sketch",
+      "label": "Complete three missing transitions",
+      "proposal": {
+        "gap": 2,
+        "kind": "sketch",
+        "limit": 6,
+        "reader": [
+          1,
+          2,
+          3,
+          null,
+          4,
+          4,
+          null,
+          null,
+          3,
+          2
+        ]
+      },
+      "result": {
+        "args": {
+          "end": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "gap": 2,
+          "next": [
+            1,
+            2,
+            3,
+            0,
+            4,
+            4,
+            1,
+            0,
+            3,
+            2
+          ],
+          "pay": [
+            1,
+            1,
+            2,
+            3,
+            1,
+            1,
+            2,
+            1,
+            1,
+            3
+          ]
+        },
+        "proposal_sha256": "ec142b2ad3d97f01dc6b9015f9bd9de713bed2d55dd38cc22c7058500bdacfbc",
+        "reason": "Completed reader passed the exact repetition check.",
+        "status": "proved",
+        "target_sha256": "3b0e0903f406a02eda6219fcb7452130b2f777f278f2ca95e49660cf2d72096a",
+        "trace": [
+          {
+            "holes": [
+              3,
+              6,
+              7
+            ],
+            "limit": 6,
+            "outcome": "candidate",
+            "tested": 6,
+            "total": 125,
+            "trials": [
+              {
+                "fill": [
+                  0,
+                  0,
+                  0
+                ],
+                "outcome": "unsat",
+                "witness": null
+              },
+              {
+                "fill": [
+                  0,
+                  0,
+                  1
+                ],
+                "outcome": "unsat",
+                "witness": null
+              },
+              {
+                "fill": [
+                  0,
+                  0,
+                  2
+                ],
+                "outcome": "unsat",
+                "witness": null
+              },
+              {
+                "fill": [
+                  0,
+                  0,
+                  3
+                ],
+                "outcome": "witness",
+                "witness": {
+                  "x": 16,
+                  "y": 36
+                }
+              },
+              {
+                "fill": [
+                  0,
+                  0,
+                  4
+                ],
+                "outcome": "unsat",
+                "witness": null
+              },
+              {
+                "fill": [
+                  0,
+                  1,
+                  0
+                ],
+                "outcome": "candidate",
+                "witness": null
+              }
+            ]
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "short",
+      "label": "Stop after five completions",
+      "proposal": {
+        "gap": 2,
+        "kind": "sketch",
+        "limit": 5,
+        "reader": [
+          1,
+          2,
+          3,
+          null,
+          4,
+          4,
+          null,
+          null,
+          3,
+          2
+        ]
+      },
+      "result": {
+        "args": null,
+        "proposal_sha256": "687105c0315d089f161c40ef598b253365339a42e5bca8f207ee4e0b85c8a70d",
+        "reason": "Completion budget spent. Untried fillings remain.",
+        "status": "miss",
+        "target_sha256": "3b0e0903f406a02eda6219fcb7452130b2f777f278f2ca95e49660cf2d72096a",
+        "trace": [
+          {
+            "holes": [
+              3,
+              6,
+              7
+            ],
+            "limit": 5,
+            "outcome": "limit",
+            "tested": 5,
+            "total": 125,
+            "trials": [
+              {
+                "fill": [
+                  0,
+                  0,
+                  0
+                ],
+                "outcome": "unsat",
+                "witness": null
+              },
+              {
+                "fill": [
+                  0,
+                  0,
+                  1
+                ],
+                "outcome": "unsat",
+                "witness": null
+              },
+              {
+                "fill": [
+                  0,
+                  0,
+                  2
+                ],
+                "outcome": "unsat",
+                "witness": null
+              },
+              {
+                "fill": [
+                  0,
+                  0,
+                  3
+                ],
+                "outcome": "witness",
+                "witness": {
+                  "x": 16,
+                  "y": 36
+                }
+              },
+              {
+                "fill": [
+                  0,
+                  0,
+                  4
+                ],
+                "outcome": "unsat",
+                "witness": null
+              }
+            ]
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bridge",
+      "label": "Use two prices to bound every tick",
+      "proposal": {
+        "defs": [
+          {
+            "name": "ceiling",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "type": "Nat",
+            "value": "max(cost(x),cost(tick(code,x)))"
+          }
+        ],
+        "kind": "proof",
+        "lemmas": [
+          {
+            "name": "drop",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "stride",
+                "dropCost(x)"
+              ],
+              [
+                "unfold",
+                "ceiling"
+              ],
+              [
+                "omega"
+              ]
+            ],
+            "type": "ceiling(tick(code,x))<=ceiling(x)"
+          },
+          {
+            "name": "cap",
+            "params": [
+              [
+                "f",
+                "fn(Nat,Nat)"
+              ],
+              [
+                "h",
+                "allN(lambda j: f(j+1)<=f(j))"
+              ]
+            ],
+            "proof": [
+              [
+                "intro",
+                "t"
+              ],
+              [
+                "induct",
+                "t",
+                "k",
+                "ih",
+                [
+                  [
+                    "exact",
+                    "Nat.le_refl(f(0))"
+                  ]
+                ],
+                [
+                  [
+                    "exact",
+                    "Nat.le_trans(h(k),ih)"
+                  ]
+                ]
+              ]
+            ],
+            "type": "allN(lambda t: f(t)<=f(0))"
+          },
+          {
+            "name": "bounded",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "intro",
+                "i"
+              ],
+              [
+                "have",
+                "top",
+                "cap(funN(lambda j: ceiling(run(code,x,j))),funN(lambda j: drop(run(code,x,j))),i)"
+              ],
+              [
+                "have",
+                "base",
+                "run(code,x,0)==x",
+                [
+                  [
+                    "rfl"
+                  ]
+                ]
+              ],
+              [
+                "rw_at",
+                "top",
+                "base"
+              ],
+              [
+                "have",
+                "le",
+                "cost(run(code,x,i))<=ceiling(x)",
+                [
+                  [
+                    "unfold_at",
+                    "top",
+                    "ceiling"
+                  ],
+                  [
+                    "unfold",
+                    "ceiling"
+                  ],
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "exact",
+                "Nat.le_trans(Nat.le_of_lt(fitsCost(run(code,x,i))),Nat.pow_le_pow_right(auto,le))"
+              ]
+            ],
+            "type": "allN(lambda i: run(code,x,i)<=2**ceiling(x))"
+          }
+        ],
+        "proof": [
+          [
+            "exact",
+            "pair(valid,funN(lambda x: repeat_of_bounded(pair(2**ceiling(x),bounded(x)))))"
+          ]
+        ],
+        "using": {
+          "gap": 2,
+          "kind": "sketch",
+          "limit": 6,
+          "reader": [
+            1,
+            2,
+            3,
+            null,
+            4,
+            4,
+            null,
+            null,
+            3,
+            2
+          ]
+        }
+      },
+      "result": {
+        "args": {
+          "end": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "gap": 2,
+          "next": [
+            1,
+            2,
+            3,
+            0,
+            4,
+            4,
+            1,
+            0,
+            3,
+            2
+          ],
+          "pay": [
+            1,
+            1,
+            2,
+            3,
+            1,
+            1,
+            2,
+            1,
+            1,
+            3
+          ]
+        },
+        "proposal_sha256": "57c8b6e4d063b2c61cd69e09f49ea05430287ba387f22b99736eaa25471041e9",
+        "reason": "All declarations and the requested theorem passed Lean replay and audit.",
+        "status": "proved",
+        "target_sha256": "3b0e0903f406a02eda6219fcb7452130b2f777f278f2ca95e49660cf2d72096a",
+        "trace": [
+          {
+            "kind": "def",
+            "lines": [
+              "  (max (D217.cost u_x) (D217.cost (SmallMachineSlow.tick D216.code u_x)))"
+            ],
+            "name": "ceiling",
+            "statement": "def u_ceiling (u_x : Nat) : Nat :=",
+            "uses": []
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_stride := (D217.dropCost u_x)",
+              "  unfold u_ceiling",
+              "  omega"
+            ],
+            "name": "drop",
+            "statement": "theorem u_drop (u_x : Nat) : ((u_ceiling (SmallMachineSlow.tick D216.code u_x)) \u2264 (u_ceiling u_x)) := by",
+            "uses": [
+              "ceiling"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  intro u_t",
+              "  induction u_t with",
+              "  | zero =>",
+              "    exact (Nat.le_refl (u_f 0))",
+              "  | succ u_k u_ih =>",
+              "    exact (Nat.le_trans (u_h u_k) u_ih)"
+            ],
+            "name": "cap",
+            "statement": "theorem u_cap (u_f : (Nat \u2192 Nat)) (u_h : (\u2200 (u_j : Nat), ((u_f (u_j + 1)) \u2264 (u_f u_j)))) : (\u2200 (u_t : Nat), ((u_f u_t) \u2264 (u_f 0))) := by",
+            "uses": []
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  intro u_i",
+              "  have u_top := (u_cap (fun (u_j : Nat) => (u_ceiling (SmallMachineSlow.run D216.code u_x u_j))) (fun (u_j : Nat) => (u_drop (SmallMachineSlow.run D216.code u_x u_j))) u_i)",
+              "  have u_base : ((SmallMachineSlow.run D216.code u_x 0) = u_x) := by",
+              "    rfl",
+              "  rw [u_base] at u_top",
+              "  have u_le : ((D217.cost (SmallMachineSlow.run D216.code u_x u_i)) \u2264 (u_ceiling u_x)) := by",
+              "    unfold u_ceiling at u_top",
+              "    unfold u_ceiling",
+              "    omega",
+              "  exact (Nat.le_trans (Nat.le_of_lt (D217.fitsCost (SmallMachineSlow.run D216.code u_x u_i))) (Nat.pow_le_pow_right (by omega) u_le))"
+            ],
+            "name": "bounded",
+            "statement": "theorem u_bounded (u_x : Nat) : (\u2200 (u_i : Nat), ((SmallMachineSlow.run D216.code u_x u_i) \u2264 (2 ^ (u_ceiling u_x)))) := by",
+            "uses": [
+              "cap",
+              "ceiling",
+              "drop"
+            ]
+          },
+          {
+            "kind": "goal",
+            "lines": [
+              "  exact \u27e8D216.valid, (fun (u_x : Nat) => (SmallMachineBound.repeat_of_bounded \u27e8(2 ^ (u_ceiling u_x)), (u_bounded u_x)\u27e9))\u27e9"
+            ],
+            "name": "accepted",
+            "statement": "theorem accepted : D216.Target := by",
+            "uses": [
+              "bounded",
+              "ceiling"
+            ]
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "stride",
+      "label": "Forget the second price",
+      "proposal": {
+        "defs": [
+          {
+            "name": "ceiling",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "type": "Nat",
+            "value": "cost(x)"
+          }
+        ],
+        "kind": "proof",
+        "lemmas": [
+          {
+            "name": "drop",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "have",
+                "stride",
+                "dropCost(x)"
+              ],
+              [
+                "unfold",
+                "ceiling"
+              ],
+              [
+                "omega"
+              ]
+            ],
+            "type": "ceiling(tick(code,x))<=ceiling(x)"
+          },
+          {
+            "name": "cap",
+            "params": [
+              [
+                "f",
+                "fn(Nat,Nat)"
+              ],
+              [
+                "h",
+                "allN(lambda j: f(j+1)<=f(j))"
+              ]
+            ],
+            "proof": [
+              [
+                "intro",
+                "t"
+              ],
+              [
+                "induct",
+                "t",
+                "k",
+                "ih",
+                [
+                  [
+                    "exact",
+                    "Nat.le_refl(f(0))"
+                  ]
+                ],
+                [
+                  [
+                    "exact",
+                    "Nat.le_trans(h(k),ih)"
+                  ]
+                ]
+              ]
+            ],
+            "type": "allN(lambda t: f(t)<=f(0))"
+          },
+          {
+            "name": "bounded",
+            "params": [
+              [
+                "x",
+                "Nat"
+              ]
+            ],
+            "proof": [
+              [
+                "intro",
+                "i"
+              ],
+              [
+                "have",
+                "top",
+                "cap(funN(lambda j: ceiling(run(code,x,j))),funN(lambda j: drop(run(code,x,j))),i)"
+              ],
+              [
+                "have",
+                "base",
+                "run(code,x,0)==x",
+                [
+                  [
+                    "rfl"
+                  ]
+                ]
+              ],
+              [
+                "rw_at",
+                "top",
+                "base"
+              ],
+              [
+                "have",
+                "le",
+                "cost(run(code,x,i))<=ceiling(x)",
+                [
+                  [
+                    "unfold_at",
+                    "top",
+                    "ceiling"
+                  ],
+                  [
+                    "unfold",
+                    "ceiling"
+                  ],
+                  [
+                    "omega"
+                  ]
+                ]
+              ],
+              [
+                "exact",
+                "Nat.le_trans(Nat.le_of_lt(fitsCost(run(code,x,i))),Nat.pow_le_pow_right(auto,le))"
+              ]
+            ],
+            "type": "allN(lambda i: run(code,x,i)<=2**ceiling(x))"
+          }
+        ],
+        "proof": [
+          [
+            "exact",
+            "pair(valid,funN(lambda x: repeat_of_bounded(pair(2**ceiling(x),bounded(x)))))"
+          ]
+        ],
+        "using": {
+          "gap": 2,
+          "kind": "sketch",
+          "limit": 6,
+          "reader": [
+            1,
+            2,
+            3,
+            null,
+            4,
+            4,
+            null,
+            null,
+            3,
+            2
+          ]
+        }
+      },
+      "result": {
+        "args": {
+          "end": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "gap": 2,
+          "next": [
+            1,
+            2,
+            3,
+            0,
+            4,
+            4,
+            1,
+            0,
+            3,
+            2
+          ],
+          "pay": [
+            1,
+            1,
+            2,
+            3,
+            1,
+            1,
+            2,
+            1,
+            1,
+            3
+          ]
+        },
+        "proposal_sha256": "b93d5225939720276f5108281093bb2b7ddb66c772e04c73e3376720bbbf525d",
+        "reason": "drop, proof line 3: omega could not prove the goal:",
+        "status": "rejected",
+        "target_sha256": "3b0e0903f406a02eda6219fcb7452130b2f777f278f2ca95e49660cf2d72096a",
+        "trace": [
+          {
+            "kind": "def",
+            "lines": [
+              "  (D217.cost u_x)"
+            ],
+            "name": "ceiling",
+            "statement": "def u_ceiling (u_x : Nat) : Nat :=",
+            "uses": []
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  have u_stride := (D217.dropCost u_x)",
+              "  unfold u_ceiling",
+              "  omega"
+            ],
+            "name": "drop",
+            "statement": "theorem u_drop (u_x : Nat) : ((u_ceiling (SmallMachineSlow.tick D216.code u_x)) \u2264 (u_ceiling u_x)) := by",
+            "uses": [
+              "ceiling"
+            ]
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  intro u_t",
+              "  induction u_t with",
+              "  | zero =>",
+              "    exact (Nat.le_refl (u_f 0))",
+              "  | succ u_k u_ih =>",
+              "    exact (Nat.le_trans (u_h u_k) u_ih)"
+            ],
+            "name": "cap",
+            "statement": "theorem u_cap (u_f : (Nat \u2192 Nat)) (u_h : (\u2200 (u_j : Nat), ((u_f (u_j + 1)) \u2264 (u_f u_j)))) : (\u2200 (u_t : Nat), ((u_f u_t) \u2264 (u_f 0))) := by",
+            "uses": []
+          },
+          {
+            "kind": "lemma",
+            "lines": [
+              "  intro u_i",
+              "  have u_top := (u_cap (fun (u_j : Nat) => (u_ceiling (SmallMachineSlow.run D216.code u_x u_j))) (fun (u_j : Nat) => (u_drop (SmallMachineSlow.run D216.code u_x u_j))) u_i)",
+              "  have u_base : ((SmallMachineSlow.run D216.code u_x 0) = u_x) := by",
+              "    rfl",
+              "  rw [u_base] at u_top",
+              "  have u_le : ((D217.cost (SmallMachineSlow.run D216.code u_x u_i)) \u2264 (u_ceiling u_x)) := by",
+              "    unfold u_ceiling at u_top",
+              "    unfold u_ceiling",
+              "    omega",
+              "  exact (Nat.le_trans (Nat.le_of_lt (D217.fitsCost (SmallMachineSlow.run D216.code u_x u_i))) (Nat.pow_le_pow_right (by omega) u_le))"
+            ],
+            "name": "bounded",
+            "statement": "theorem u_bounded (u_x : Nat) : (\u2200 (u_i : Nat), ((SmallMachineSlow.run D216.code u_x u_i) \u2264 (2 ^ (u_ceiling u_x)))) := by",
+            "uses": [
+              "cap",
+              "ceiling",
+              "drop"
+            ]
+          },
+          {
+            "kind": "goal",
+            "lines": [
+              "  exact \u27e8D216.valid, (fun (u_x : Nat) => (SmallMachineBound.repeat_of_bounded \u27e8(2 ^ (u_ceiling u_x)), (u_bounded u_x)\u27e9))\u27e9"
+            ],
+            "name": "accepted",
+            "statement": "theorem accepted : D216.Target := by",
+            "uses": [
+              "bounded",
+              "ceiling"
+            ]
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  ],
+  "format": "oel.d217.proofs.v1"
+}

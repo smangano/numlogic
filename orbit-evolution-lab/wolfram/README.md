@@ -4,6 +4,15 @@
 
 ## Available now
 
+Open [D217Proofs.nb](D217Proofs.nb) and choose **Evaluation → Evaluate Notebook**. D2.17 lets a submission introduce a measurement, state intermediate lemmas and give an argument for each. These public examples were written by hand.
+
+1. In **Overview** select **clock**. Choose **Goal**, follow **phase** in the **Uses** column and switch between **Proposal** and **Lean**. In **Compare**, choose **clock / broken**. Click **broken** to find where adding one to the clock formula fails. In **Clock** compare ticks 5 and 6 on the three-position dial.
+2. In **Reader**, the proposer supplies seven of ten destinations on 315. Select **4** to see why that completion must fail. The price must rise from input 16 to image 36. Select **6** to see the fitted charges. Choose **short** to see what a smaller budget misses.
+3. In **Bridge**, keep start 4 and tick 0. The price rises from 4 to 6, then falls to 4. The larger of consecutive prices stays at 6. Select **cap on halving** and **cap on 315** to see the same lemma used twice. Compare **bridge / stride** to see why the single price fails.
+4. In **Windows & locks** choose **Lock 13814** and change the upper part H. With H = 2 the right orbit starts at 73 and reaches 1865 after six ticks. Its five low bits return even though the full value changes. **Partial** counts only this conditional low-bit result. Compare both window controls from 153 to see why a four-tick width bound fails on 14247.
+
+Keep [D217Proofs.wl](D217Proofs.wl), D213Ingredients.wl, D28Clocks.wl and D24Evolution.wl together. The notebook reads the [public report](../examples/d2/d217/report.json) and [window and lock controls](../examples/d2/d217-local.json). It displays the submitted text as data, recomputes examples and checks the reachable stacks and low-bit transitions. Run `WolframKernel -noinit -noprompt -script D217ProofsTest.wls` here to check the notebook. From the lab directory run `python3 -B -S d2.py proofs --check examples/d2/d217` and `python3 -B -S d2.py proof-facts --check examples/d2/d217-local.json` to repeat the separate verification in Lean.
+
 Open [D216Gate.nb](D216Gate.nb) and choose **Evaluation → Evaluate Notebook**. The [D2.16 gate](../lean/D216Gate.lean) checks a submission against a scanner and a single goal fixed by the host. The 13 controls produced five proofs, five rejections, two unsupported submissions and one search miss.
 
 1. In **Controls** click **Proved** beside **A proof term with a local fact**. The term proves escape from zero on the known successor 21566. Click **swap** and **opposite** to see the same term rejected when the host changes the scanner or the claim.

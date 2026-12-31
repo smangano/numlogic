@@ -1,0 +1,8 @@
+program: 23 lemmas of 24, 1490 of 4096 budget, 8732 bytes, 305 proof lines
+named price plans: 135 memories x 2 strides, 0 fit
+every reader up to four states: 5477 x 2 strides, 6246 solver calls, 2 fit
+windows 1..4: ['miss', 'miss', 'miss', 'miss']
+locks: []
+door stated for the wrong parity: rejected, door, proof line 11: Type mismatch
+lemma block removed: rejected, lemma 17: step 3: step 4: unknown name 'block'
+same program on 7998: rejected, s00, proof line 4: Tactic `decide` proved that the proposition

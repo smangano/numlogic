@@ -69,6 +69,10 @@ def _check(task, proposal):
 
     try:
         d216lean.verify(task, kind, evidence)
+    except d216gate.ResourceLimit as exc:
+        if kind != "term":
+            raise
+        return _result("resource", str(exc))
     except ValueError as exc:
         if kind != "term":
             # A solver's positive result failing its independent check is a
@@ -80,13 +84,18 @@ def _check(task, proposal):
 
 def submit(task, proposal):
     """One proposal per disposable process. A timeout never counts as a miss."""
-    challenge = d216lean.task_source(task)
+    return _submit(task, proposal, d216lean.task_source(task), extended=False)
+
+
+def _submit(task, proposal, challenge, *, extended):
+    """Host selects either of the two fixed workers. No packet controls the command."""
     data = _encode([task, proposal])
     if len(data) > 131072:
         raise ValueError("task and submission exceed 128 KiB")
     env = {k: os.environ[k] for k in ("PATH", "HOME", "ELAN_HOME", "TMPDIR") if k in os.environ}
     with subprocess.Popen(
-        [sys.executable, "-E", "-B", "-S", "-m", "oel.d216"], cwd=_LAB, env=env,
+        [sys.executable, "-E", "-B", "-S", "-m", "oel.d217" if extended else "oel.d216"],
+        cwd=_LAB, env=env,
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         start_new_session=True,
     ) as worker:
@@ -98,12 +107,15 @@ def submit(task, proposal):
             except ProcessLookupError:
                 pass
             worker.communicate()
-            if isinstance(exc, subprocess.TimeoutExpired):
+            if not isinstance(exc, subprocess.TimeoutExpired):
+                raise
+            if not extended:
                 raise RuntimeError("proposal exceeded its wall limit") from exc
-            raise
-        if worker.returncode or err:
-            raise RuntimeError(f"gate process failed: {err.decode(errors='replace')[-1000:]}")
-    result = json.loads(out)
+            result = _result("resource", "Proposal exceeded its wall limit.")
+        else:
+            if worker.returncode or err:
+                raise RuntimeError(f"gate process failed: {err.decode(errors='replace')[-1000:]}")
+            result = json.loads(out)
     result["target_sha256"] = sha256(challenge.encode()).hexdigest()
     result["proposal_sha256"] = sha256(_encode(proposal)).hexdigest()
     return result

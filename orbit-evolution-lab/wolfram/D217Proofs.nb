@@ -1,0 +1,19 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.17     From a definition to a proof", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. Start with clock in Overview. Follow a dependency back from the goal, then compare the accepted proof with the broken one.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D217Proofs.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D217Proofs`D217ProofsView","[","]"}]],"Input"],
+ Cell["What does the proposer supply?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Proof, select a definition or lemma and switch between Proposal and Lean. Follow the links in Uses to inspect earlier facts. The host fixes the final goal. The examples are hand-written tests of what the language can express.", "Text"],
+ Cell["Why does a return take a multiple of the clock size?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Clock, start at label 2 on a three-position dial. Try a return at tick 5 and then tick 6. A return restores the original label. The converse need not hold. A different value can have the original label too.", "Text"],
+ Cell["Which transitions did the solver choose?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Reader, three of the ten destinations are blank. Click try 4 to see why that reader cannot work. Click try 6 to see what succeeds. Choose short to stop after five tries. The solver can only test the reader family the proposer gave it.", "Text"],
+ Cell["How can two ticks tell us something about one?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Bridge, start at 4 and tick 0. The next three prices are 4, 6 and 4. The price goes up but the larger of neighboring prices holds at 6. Click cap on 315 and cap on halving to see the same induction work with two different measurements.", "Text"],
+ Cell["How much does a local return tell us?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Windows & locks, choose Lock 13814 with H = 2. The starts 9 and 73 agree on their five lowest bits. Six ticks later one returns to 9 and the other reaches 1865. Both still end in 01001. Change H to vary the upper bits. Compare Window 7998 and Window 14247 to see when a four-tick bound on the entire width holds.", "Text"],
+ Cell["The viewer reads the saved public controls. It recomputes examples locally and displays the recorded proof checks. It never runs submitted text, Lean or a model.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.17   •   From a definition to a proof",WindowSize -> {1010,975},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]

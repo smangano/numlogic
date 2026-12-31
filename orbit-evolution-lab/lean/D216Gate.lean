@@ -28,6 +28,19 @@ private def readLevel (j : Json) : Except String Level := do
   if n > 16 then throw "invalid universe"
   return Level.ofNat n
 
+private def permittedAxiom (ax : Name) : Bool :=
+  #[`propext, `Classical.choice, `Quot.sound].contains ax
+
+/-- Inspect dependencies before reduction. An imported helper may itself
+refer to interpreter-backed reduction. In Lean 4.29 such a helper depends
+on Lean.trustCompiler or a native reflection axiom. Share the visited set
+across references and keep the independent audit of the final theorem. -/
+private def preflight (env : Environment) (e : Expr) : CoreM Unit := do
+  let visit : CollectAxioms.M Unit := e.getUsedConstants.forM CollectAxioms.collect
+  let (_, deps) := (visit.run env).run {}
+  for ax in deps.axioms do
+    unless permittedAxiom ax do throwError "D216_REJECT: disallowed axiom {ax}"
+
 /-- Decode only explicit, closed terms. Binder indices count from the inside. -/
 private partial def decode (env : Environment) (allowed : NameSet)
     (j : Json) (depth : Nat) : Except String Expr := do
@@ -44,6 +57,8 @@ private partial def decode (env : Environment) (allowed : NameSet)
     return mkBVar n
   | "const", 3 =>
     let name := (← (← arg 1).getStr?).toName
+    if #[`Lean.reduceBool, `Lean.reduceNat, `Lean.ofReduceBool, `Lean.ofReduceNat,
+         `Lean.trustCompiler].contains name then throw "native reduction is outside the proof language"
     let some idx := env.getModuleIdxFor? name | throw "unknown constant"
     unless allowed.contains env.header.modules[idx]!.module do
       throw "constant outside the challenge"
@@ -70,17 +85,25 @@ def check (payload : String) : CoreM Unit := do
   let value ← match decode env (allowedModules env) data 0 with
     | .ok e => pure e
     | .error msg => throwError "D216_REJECT: {msg}"
+  preflight env value
   let decl := Declaration.thmDecl {
     name := `D216.accepted, levelParams := [], type := mkConst `D216.Target, value }
   match env.addDeclCore (Core.getMaxHeartbeats (← getOptions)).toUSize decl none true with
   | .ok checked => setEnv checked
-  | .error (.declTypeMismatch ..) | .error (.exprTypeMismatch ..)
-  | .error (.appTypeMismatch ..) | .error (.letTypeMismatch ..)
-  | .error (.funExpected ..) | .error (.typeExpected ..) =>
-    throwError "D216_REJECT: ill-typed term or wrong target"
+  | .error (.declTypeMismatch ..) => throwError "D216_REJECT: ill-typed term or wrong target"
+  | .error (.appTypeMismatch _ _ app _ _) =>
+    let head := app.getAppFn.constName?.getD `function
+    throwError "D216_REJECT: argument {app.getAppNumArgs} of {head} has the wrong type"
+  | .error (.exprTypeMismatch ..) => throwError "D216_REJECT: expression type mismatch"
+  | .error (.letTypeMismatch ..) => throwError "D216_REJECT: let value does not match its declared type"
+  | .error (.funExpected ..) => throwError "D216_REJECT: application needs a function"
+  | .error (.typeExpected ..) => throwError "D216_REJECT: expected a type in the binder"
+  | .error .deepRecursion => throwError "D216_RESOURCE: kernel recursion limit"
+  | .error .deterministicTimeout => throwError "D216_RESOURCE: kernel heartbeat limit"
+  | .error .excessiveMemory => throwError "D216_RESOURCE: kernel memory limit"
   | .error err => throwKernelException err
   for ax in ← collectAxioms `D216.accepted do
-    unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
+    unless permittedAxiom ax do
       throwError "D216_REJECT: disallowed axiom"
 
 end D216Gate

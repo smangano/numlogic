@@ -1,0 +1,162 @@
+{
+  "kind": "proof",
+  "using": {
+    "kind": "sketch",
+    "reader": [
+      1,
+      2,
+      3,
+      null,
+      4,
+      4,
+      null,
+      null,
+      3,
+      2
+    ],
+    "gap": 2,
+    "limit": 6
+  },
+  "defs": [
+    {
+      "name": "ceiling",
+      "params": [
+        [
+          "x",
+          "Nat"
+        ]
+      ],
+      "type": "Nat",
+      "value": "max(cost(x),cost(tick(code,x)))"
+    }
+  ],
+  "lemmas": [
+    {
+      "name": "drop",
+      "params": [
+        [
+          "x",
+          "Nat"
+        ]
+      ],
+      "type": "ceiling(tick(code,x))<=ceiling(x)",
+      "proof": [
+        [
+          "have",
+          "stride",
+          "dropCost(x)"
+        ],
+        [
+          "unfold",
+          "ceiling"
+        ],
+        [
+          "omega"
+        ]
+      ]
+    },
+    {
+      "name": "cap",
+      "params": [
+        [
+          "f",
+          "fn(Nat,Nat)"
+        ],
+        [
+          "h",
+          "allN(lambda j: f(j+1)<=f(j))"
+        ]
+      ],
+      "type": "allN(lambda t: f(t)<=f(0))",
+      "proof": [
+        [
+          "intro",
+          "t"
+        ],
+        [
+          "induct",
+          "t",
+          "k",
+          "ih",
+          [
+            [
+              "exact",
+              "Nat.le_refl(f(0))"
+            ]
+          ],
+          [
+            [
+              "exact",
+              "Nat.le_trans(h(k),ih)"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "bounded",
+      "params": [
+        [
+          "x",
+          "Nat"
+        ]
+      ],
+      "type": "allN(lambda i: run(code,x,i)<=2**ceiling(x))",
+      "proof": [
+        [
+          "intro",
+          "i"
+        ],
+        [
+          "have",
+          "top",
+          "cap(funN(lambda j: ceiling(run(code,x,j))),funN(lambda j: drop(run(code,x,j))),i)"
+        ],
+        [
+          "have",
+          "base",
+          "run(code,x,0)==x",
+          [
+            [
+              "rfl"
+            ]
+          ]
+        ],
+        [
+          "rw_at",
+          "top",
+          "base"
+        ],
+        [
+          "have",
+          "le",
+          "cost(run(code,x,i))<=ceiling(x)",
+          [
+            [
+              "unfold_at",
+              "top",
+              "ceiling"
+            ],
+            [
+              "unfold",
+              "ceiling"
+            ],
+            [
+              "omega"
+            ]
+          ]
+        ],
+        [
+          "exact",
+          "Nat.le_trans(Nat.le_of_lt(fitsCost(run(code,x,i))),Nat.pow_le_pow_right(auto,le))"
+        ]
+      ]
+    }
+  ],
+  "proof": [
+    [
+      "exact",
+      "pair(valid,funN(lambda x: repeat_of_bounded(pair(2**ceiling(x),bounded(x)))))"
+    ]
+  ]
+}

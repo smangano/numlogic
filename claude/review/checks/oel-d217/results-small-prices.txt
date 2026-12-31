@@ -1,0 +1,4 @@
+7998: 5477 readers x 2 strides, 10954 solver calls, 10954 fit, first [(1, 1, 1)], 74s
+14247: 5477 readers x 2 strides, 2474 solver calls, 0 fit, first [], 9s
+13814: 5477 readers x 2 strides, 3751 solver calls, 0 fit, first [], 15s
+40338: 5477 readers x 2 strides, 2521 solver calls, 0 fit, first [], 9s

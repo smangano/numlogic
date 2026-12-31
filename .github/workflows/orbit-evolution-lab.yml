@@ -55,6 +55,11 @@ jobs:
       - name: Rebuild D2.16 with offline solver plans and independent proof terms
         working-directory: orbit-evolution-lab
         run: python3 -B -S d2.py gate --check examples/d2/d216
+      - name: Replay D2.17 proof programs, incomplete readers and local facts
+        working-directory: orbit-evolution-lab
+        run: |
+          python3 -B -S d2.py proofs --check examples/d2/d217
+          python3 -B -S d2.py proof-facts --check examples/d2/d217-local.json
 
   scanner-315:
     runs-on: ubuntu-24.04
@@ -165,8 +170,8 @@ jobs:
 
   referee:
     runs-on: ubuntu-24.04
-    # Both M12 proof replays run sequentially and can take over six minutes together.
-    timeout-minutes: 20
+    # D2.17 also replays deliberately corrupted Lean submissions in fresh workspaces.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:

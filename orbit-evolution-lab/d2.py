@@ -66,12 +66,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
-    gate = commands.add_parser("gate", help="D2.16 check a proposal against a host-owned task")
-    selection = gate.add_mutually_exclusive_group()
-    selection.add_argument("--task", type=Path, help="public scanner task with one fixed goal")
-    selection.add_argument("--write", type=Path, metavar="DIR", help="save offline controls in a new directory")
-    selection.add_argument("--check", type=Path, metavar="DIR", help="repeat and compare the offline controls")
-    gate.add_argument("--proposal", type=Path, help="one bounded plan or a direct proof term, with --task")
+    for name, description in (("gate", "D2.16 check a proposal against a host-owned task"),
+                              ("proofs", "D2.17 check definitions, lemmas and partial plans")):
+        gate = commands.add_parser(name, help=description)
+        selection = gate.add_mutually_exclusive_group()
+        selection.add_argument("--task", type=Path, help="public task with one fixed goal")
+        selection.add_argument("--write", type=Path, metavar="DIR", help="save offline controls in a new directory")
+        selection.add_argument("--check", type=Path, metavar="DIR", help="repeat and compare the offline controls")
+        gate.add_argument("--proposal", type=Path, help="one submission, with --task")
+    local = commands.add_parser("proof-facts", help="D2.17 replay the window and lock controls")
+    output = local.add_mutually_exclusive_group()
+    output.add_argument("--write", type=Path, metavar="FILE", help="save the report to a new file")
+    output.add_argument("--check", type=Path, metavar="FILE", help="rebuild and compare the report")
     transfer = commands.add_parser("transfer", help="D2.15 audit stock automation and proof transfer")
     output = transfer.add_mutually_exclusive_group()
     output.add_argument("--write", type=Path, metavar="DIR", help="save checked sources in a new directory")
@@ -192,12 +198,17 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
-        if args.action == "gate":
-            from oel import d216
+        if args.action == "proof-facts":
+            from oel import d217
+            print(encode(d217.run(write=args.write, check=args.check, local=True)), end="")
+            return
+        if args.action in ("gate", "proofs"):
+            from oel import d216, d217
+            driver = d216 if args.action == "gate" else d217
             if (args.task is None) != (args.proposal is None):
                 parser.error("supply --task and --proposal together")
-            result = (d216.submit(read(args.task), read(args.proposal)) if args.task
-                      else d216.run(write=args.write, check=args.check))
+            result = (driver.submit(read(args.task), read(args.proposal)) if args.task
+                      else driver.run(write=args.write, check=args.check))
             print(encode(result), end="")
             return
         if args.action == "transfer":
