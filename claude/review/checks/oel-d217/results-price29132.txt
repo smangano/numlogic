@@ -1,0 +1,6 @@
+10954 solver questions, 2 fit, 22s
+reader number 5419, 4 states, stride 1: {'next': [1, 2, 3, 3, 3, 0, 1, 1], 'pay': [1, 1, 1, 1, 1, 1, 1, 1], 'end': [2, 1, 1, 0], 'gap': 1}
+  sweep below 2^14, violations: [] | P(0..8): [2, 2, 2, 4, 4, 4, 4, 4, 4]
+reader number 5419, 4 states, stride 2: {'next': [1, 2, 3, 3, 3, 0, 1, 1], 'pay': [1, 1, 1, 1, 1, 1, 1, 1], 'end': [2, 1, 1, 0], 'gap': 2}
+  sweep below 2^14, violations: [] | P(0..8): [2, 2, 2, 4, 4, 4, 4, 4, 4]
+gate on the first: proved Exact target passed Lean, replay and axiom checks. 37s

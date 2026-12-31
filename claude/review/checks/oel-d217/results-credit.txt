@@ -1,0 +1,3 @@
+bridge as published: proved | All declarations and the requested theorem passed Lean replay and audit. | keys ['args', 'reason', 'status', 'trace']
+bridge with an unused lemma: proved | All declarations and the requested theorem passed Lean replay and audit. | keys ['args', 'reason', 'status', 'trace']
+the sketch alone, no lemmas: proved | Completed reader passed the exact repetition check. | keys ['args', 'reason', 'status', 'trace']
