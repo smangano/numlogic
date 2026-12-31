@@ -4,6 +4,14 @@
 
 ## Available now
 
+Open [D216Gate.nb](D216Gate.nb) and choose **Evaluation → Evaluate Notebook**. The [D2.16 gate](../lean/D216Gate.lean) checks a submission against a scanner and a single goal fixed by the host. The 13 controls produced five proofs, five rejections, two unsupported submissions and one search miss.
+
+1. In **Controls** click **Proved** beside **A proof term with a local fact**. The term proves escape from zero on the known successor 21566. Click **swap** and **opposite** to see the same term rejected when the host changes the scanner or the claim.
+2. In **Submission** choose **either** and click **Why reject Either?** A general argument proves the disjunction on any valid scanner without classifying it. In **Claims** compare the quantifiers. Cycles requires repetition on every orbit. Escape needs one fixed start whose orbit eventually stays above each bound.
+3. In **Submission** choose **conflict** and click **Trace 1**. The one-state reader must charge more for 2 than for 1. Choose **memory** on the same scanner 315 to see the fitted price at a stride of two. Choose **strict** to inspect the six credit inequalities for 21566, then **See orbit** to vary the bound.
+
+Keep [D216Gate.wl](D216Gate.wl), D213Ingredients.wl, D28Clocks.wl and D24Evolution.wl together. The viewer reads the [saved report](../examples/d2/d216/report.json) and displays submissions as data. It recomputes price obstructions, credit checks and short traces locally. Run `WolframKernel -noinit -noprompt -script D216GateTest.wls` here to check the 13 verdicts and notebook controls. From the lab directory run `python3 -B -S d2.py gate --check examples/d2/d216` to replay the solver and Lean checks.
+
 Open [D215Transfer.nb](D215Transfer.nb) and choose **Evaluation → Evaluate Notebook**. [D2.15](../milestones/D215-protocol.md) checks whether the unchanged D2.14 generator can handle a second statement. The price theorem concludes that a value repeats. The clock theorem assumes a return and asks what divides its time.
 
 1. In **Transfer**, **Unsupported** means that the frozen generator cannot state the clock goal. Compare the [clock extension](../oel/d215clock.py) with the [direct Lean proof](../lean/D215Direct.lean) in **Physical lines** and **UTF-8 bytes**. The extension adds three proof steps. It reuses the code that connects rules and none of the mathematical steps in the price argument.

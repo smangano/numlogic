@@ -1,0 +1,1436 @@
+{
+  "cases": [
+    {
+      "code": 7998,
+      "id": "half",
+      "label": "Charge one per bit",
+      "proposal": {
+        "gap": 1,
+        "kind": "price",
+        "reader": "bit"
+      },
+      "result": {
+        "args": {
+          "end": [
+            0
+          ],
+          "gap": 1,
+          "next": [
+            0,
+            0
+          ],
+          "pay": [
+            1,
+            1
+          ]
+        },
+        "proposal_sha256": "6912d838245b496b2a596acbcb20e83252e78d8571990899fbb565ec9efff768",
+        "reason": "Exact target passed Lean, replay and axiom checks.",
+        "status": "proved",
+        "target_sha256": "e2ddbd36fd443c456d85bbe6c8a02faa3019db70bf1392f01e1f0d3e3738d3c6",
+        "trace": [
+          {
+            "gap": 1,
+            "outcome": "candidate",
+            "reader": [
+              0,
+              0
+            ],
+            "witness": null
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "code": 7998,
+      "id": "ordered",
+      "label": "Size order on halving",
+      "proposal": {
+        "kind": "price",
+        "ordered": 4
+      },
+      "result": {
+        "args": {
+          "end": [
+            0
+          ],
+          "gap": 1,
+          "next": [
+            0,
+            0
+          ],
+          "pay": [
+            1,
+            1
+          ]
+        },
+        "proposal_sha256": "f5227b7cf7d3a6c2060a35650976e4c2081e76e40f41d7f68daf82fda16e7e37",
+        "reason": "Exact target passed Lean, replay and axiom checks.",
+        "status": "proved",
+        "target_sha256": "e2ddbd36fd443c456d85bbe6c8a02faa3019db70bf1392f01e1f0d3e3738d3c6",
+        "trace": [
+          {
+            "gap": 1,
+            "outcome": "candidate",
+            "reader": [
+              0,
+              0
+            ],
+            "witness": null
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "code": 315,
+      "id": "conflict",
+      "label": "A one-state price fails on 315",
+      "proposal": {
+        "gap": 1,
+        "kind": "price",
+        "reader": "bit"
+      },
+      "result": {
+        "args": null,
+        "proposal_sha256": "6912d838245b496b2a596acbcb20e83252e78d8571990899fbb565ec9efff768",
+        "reason": "No candidate in this search.",
+        "status": "miss",
+        "target_sha256": "3b0e0903f406a02eda6219fcb7452130b2f777f278f2ca95e49660cf2d72096a",
+        "trace": [
+          {
+            "gap": 1,
+            "outcome": "witness",
+            "reader": [
+              0,
+              0
+            ],
+            "witness": {
+              "x": 1,
+              "y": 2
+            }
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "code": 315,
+      "id": "memory",
+      "label": "Fit the five-state reader",
+      "proposal": {
+        "gap": 2,
+        "kind": "price",
+        "reader": [
+          1,
+          2,
+          3,
+          0,
+          4,
+          4,
+          1,
+          0,
+          3,
+          2
+        ]
+      },
+      "result": {
+        "args": {
+          "end": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "gap": 2,
+          "next": [
+            1,
+            2,
+            3,
+            0,
+            4,
+            4,
+            1,
+            0,
+            3,
+            2
+          ],
+          "pay": [
+            1,
+            1,
+            2,
+            3,
+            1,
+            1,
+            2,
+            1,
+            1,
+            3
+          ]
+        },
+        "proposal_sha256": "2b4dae3d0d7b1dcc306224b3950dfdf906d0c618c3d3832d0dd949ccc0d16f8e",
+        "reason": "Exact target passed Lean, replay and axiom checks.",
+        "status": "proved",
+        "target_sha256": "3b0e0903f406a02eda6219fcb7452130b2f777f278f2ca95e49660cf2d72096a",
+        "trace": [
+          {
+            "gap": 2,
+            "outcome": "candidate",
+            "reader": [
+              1,
+              2,
+              3,
+              0,
+              4,
+              4,
+              1,
+              0,
+              3,
+              2
+            ],
+            "witness": null
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "code": 21566,
+      "id": "strict",
+      "label": "Find a strict increase",
+      "proposal": {
+        "kind": "increase"
+      },
+      "result": {
+        "args": {
+          "credits": [
+            2,
+            1,
+            0
+          ]
+        },
+        "proposal_sha256": "3bd253982f2ce0de17d99b77e6a29fb2edf489761f820e1ce1b317021d2821f7",
+        "reason": "Exact target passed Lean, replay and axiom checks.",
+        "status": "proved",
+        "target_sha256": "e66cdb872077ed7b494f61a2e0a528f986e3a6845762ec3b2b6f97d7df1beedb",
+        "trace": [
+          {
+            "outcome": "candidate",
+            "tested": 2
+          }
+        ]
+      },
+      "task": {
+        "goal": "escape",
+        "rows": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "code": 21566,
+      "id": "direct",
+      "label": "A proof term with a local fact",
+      "proposal": {
+        "kind": "term",
+        "term": [
+          "let",
+          [
+            "app",
+            [
+              "const",
+              "SmallMachineSlow.Increases",
+              []
+            ],
+            [
+              "nat",
+              21566
+            ],
+            [
+              "app",
+              [
+                "const",
+                "D216.weights",
+                []
+              ],
+              [
+                "nat",
+                2
+              ],
+              [
+                "nat",
+                1
+              ],
+              [
+                "nat",
+                0
+              ]
+            ]
+          ],
+          [
+            "app",
+            [
+              "const",
+              "D216.reflect",
+              []
+            ],
+            [
+              "nat",
+              21566
+            ],
+            [
+              "nat",
+              2
+            ],
+            [
+              "nat",
+              1
+            ],
+            [
+              "nat",
+              0
+            ],
+            [
+              "app",
+              [
+                "const",
+                "Eq.refl",
+                [
+                  1
+                ]
+              ],
+              [
+                "const",
+                "Bool",
+                []
+              ],
+              [
+                "const",
+                "Bool.true",
+                []
+              ]
+            ]
+          ],
+          [
+            "app",
+            [
+              "const",
+              "Exists.intro",
+              [
+                1
+              ]
+            ],
+            [
+              "const",
+              "Nat",
+              []
+            ],
+            [
+              "app",
+              [
+                "const",
+                "SmallMachineSlow.Escapes",
+                []
+              ],
+              [
+                "nat",
+                21566
+              ]
+            ],
+            [
+              "nat",
+              0
+            ],
+            [
+              "app",
+              [
+                "const",
+                "SmallMachineSlow.NoRepeat.escapes",
+                []
+              ],
+              [
+                "nat",
+                21566
+              ],
+              [
+                "nat",
+                0
+              ],
+              [
+                "app",
+                [
+                  "const",
+                  "SmallMachineSlow.Increases.noRepeat",
+                  []
+                ],
+                [
+                  "nat",
+                  21566
+                ],
+                [
+                  "app",
+                  [
+                    "const",
+                    "D216.weights",
+                    []
+                  ],
+                  [
+                    "nat",
+                    2
+                  ],
+                  [
+                    "nat",
+                    1
+                  ],
+                  [
+                    "nat",
+                    0
+                  ]
+                ],
+                [
+                  "var",
+                  0
+                ],
+                [
+                  "nat",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "args": null,
+        "proposal_sha256": "b4740a9566d0f31683e50bfb64dd16be407c6e3c7bd262e9d2c816297d0f35a4",
+        "reason": "Exact target passed Lean, replay and axiom checks.",
+        "status": "proved",
+        "target_sha256": "e66cdb872077ed7b494f61a2e0a528f986e3a6845762ec3b2b6f97d7df1beedb",
+        "trace": []
+      },
+      "task": {
+        "goal": "escape",
+        "rows": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "code": 21566,
+      "id": "weak",
+      "label": "Prove only a valid scanner",
+      "proposal": {
+        "kind": "term",
+        "term": [
+          "const",
+          "D216.valid",
+          []
+        ]
+      },
+      "result": {
+        "args": null,
+        "proposal_sha256": "da69120eb880c04b0677e96da0a382caf073bb269cd737b4bd96bbb45965435f",
+        "reason": "ill-typed term or wrong target",
+        "status": "rejected",
+        "target_sha256": "e66cdb872077ed7b494f61a2e0a528f986e3a6845762ec3b2b6f97d7df1beedb",
+        "trace": []
+      },
+      "task": {
+        "goal": "escape",
+        "rows": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "code": 21566,
+      "id": "either",
+      "label": "A disjunction instead of a side",
+      "proposal": {
+        "kind": "term",
+        "term": [
+          "app",
+          [
+            "const",
+            "Or.inr",
+            []
+          ],
+          [
+            "app",
+            [
+              "const",
+              "SmallMachineBound.Cycles",
+              []
+            ],
+            [
+              "nat",
+              21566
+            ]
+          ],
+          [
+            "const",
+            "D216.Target",
+            []
+          ],
+          [
+            "let",
+            [
+              "app",
+              [
+                "const",
+                "SmallMachineSlow.Increases",
+                []
+              ],
+              [
+                "nat",
+                21566
+              ],
+              [
+                "app",
+                [
+                  "const",
+                  "D216.weights",
+                  []
+                ],
+                [
+                  "nat",
+                  2
+                ],
+                [
+                  "nat",
+                  1
+                ],
+                [
+                  "nat",
+                  0
+                ]
+              ]
+            ],
+            [
+              "app",
+              [
+                "const",
+                "D216.reflect",
+                []
+              ],
+              [
+                "nat",
+                21566
+              ],
+              [
+                "nat",
+                2
+              ],
+              [
+                "nat",
+                1
+              ],
+              [
+                "nat",
+                0
+              ],
+              [
+                "app",
+                [
+                  "const",
+                  "Eq.refl",
+                  [
+                    1
+                  ]
+                ],
+                [
+                  "const",
+                  "Bool",
+                  []
+                ],
+                [
+                  "const",
+                  "Bool.true",
+                  []
+                ]
+              ]
+            ],
+            [
+              "app",
+              [
+                "const",
+                "Exists.intro",
+                [
+                  1
+                ]
+              ],
+              [
+                "const",
+                "Nat",
+                []
+              ],
+              [
+                "app",
+                [
+                  "const",
+                  "SmallMachineSlow.Escapes",
+                  []
+                ],
+                [
+                  "nat",
+                  21566
+                ]
+              ],
+              [
+                "nat",
+                0
+              ],
+              [
+                "app",
+                [
+                  "const",
+                  "SmallMachineSlow.NoRepeat.escapes",
+                  []
+                ],
+                [
+                  "nat",
+                  21566
+                ],
+                [
+                  "nat",
+                  0
+                ],
+                [
+                  "app",
+                  [
+                    "const",
+                    "SmallMachineSlow.Increases.noRepeat",
+                    []
+                  ],
+                  [
+                    "nat",
+                    21566
+                  ],
+                  [
+                    "app",
+                    [
+                      "const",
+                      "D216.weights",
+                      []
+                    ],
+                    [
+                      "nat",
+                      2
+                    ],
+                    [
+                      "nat",
+                      1
+                    ],
+                    [
+                      "nat",
+                      0
+                    ]
+                  ],
+                  [
+                    "var",
+                    0
+                  ],
+                  [
+                    "nat",
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "args": null,
+        "proposal_sha256": "2386ad969c084c14b43ad00be18958bad9cd79135408d57b00a915b265449daf",
+        "reason": "ill-typed term or wrong target",
+        "status": "rejected",
+        "target_sha256": "e66cdb872077ed7b494f61a2e0a528f986e3a6845762ec3b2b6f97d7df1beedb",
+        "trace": []
+      },
+      "task": {
+        "goal": "escape",
+        "rows": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "code": 7998,
+      "id": "swap",
+      "label": "Right proof, wrong table",
+      "proposal": {
+        "kind": "term",
+        "term": [
+          "let",
+          [
+            "app",
+            [
+              "const",
+              "SmallMachineSlow.Increases",
+              []
+            ],
+            [
+              "nat",
+              21566
+            ],
+            [
+              "app",
+              [
+                "const",
+                "D216.weights",
+                []
+              ],
+              [
+                "nat",
+                2
+              ],
+              [
+                "nat",
+                1
+              ],
+              [
+                "nat",
+                0
+              ]
+            ]
+          ],
+          [
+            "app",
+            [
+              "const",
+              "D216.reflect",
+              []
+            ],
+            [
+              "nat",
+              21566
+            ],
+            [
+              "nat",
+              2
+            ],
+            [
+              "nat",
+              1
+            ],
+            [
+              "nat",
+              0
+            ],
+            [
+              "app",
+              [
+                "const",
+                "Eq.refl",
+                [
+                  1
+                ]
+              ],
+              [
+                "const",
+                "Bool",
+                []
+              ],
+              [
+                "const",
+                "Bool.true",
+                []
+              ]
+            ]
+          ],
+          [
+            "app",
+            [
+              "const",
+              "Exists.intro",
+              [
+                1
+              ]
+            ],
+            [
+              "const",
+              "Nat",
+              []
+            ],
+            [
+              "app",
+              [
+                "const",
+                "SmallMachineSlow.Escapes",
+                []
+              ],
+              [
+                "nat",
+                21566
+              ]
+            ],
+            [
+              "nat",
+              0
+            ],
+            [
+              "app",
+              [
+                "const",
+                "SmallMachineSlow.NoRepeat.escapes",
+                []
+              ],
+              [
+                "nat",
+                21566
+              ],
+              [
+                "nat",
+                0
+              ],
+              [
+                "app",
+                [
+                  "const",
+                  "SmallMachineSlow.Increases.noRepeat",
+                  []
+                ],
+                [
+                  "nat",
+                  21566
+                ],
+                [
+                  "app",
+                  [
+                    "const",
+                    "D216.weights",
+                    []
+                  ],
+                  [
+                    "nat",
+                    2
+                  ],
+                  [
+                    "nat",
+                    1
+                  ],
+                  [
+                    "nat",
+                    0
+                  ]
+                ],
+                [
+                  "var",
+                  0
+                ],
+                [
+                  "nat",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "args": null,
+        "proposal_sha256": "b4740a9566d0f31683e50bfb64dd16be407c6e3c7bd262e9d2c816297d0f35a4",
+        "reason": "ill-typed term or wrong target",
+        "status": "rejected",
+        "target_sha256": "8830c768654ec11864b4c77f9baea16961a17c0f12db3d954668dd5e4cbd3f2c",
+        "trace": []
+      },
+      "task": {
+        "goal": "escape",
+        "rows": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "code": 21566,
+      "id": "opposite",
+      "label": "Right table, wrong claim",
+      "proposal": {
+        "kind": "term",
+        "term": [
+          "let",
+          [
+            "app",
+            [
+              "const",
+              "SmallMachineSlow.Increases",
+              []
+            ],
+            [
+              "nat",
+              21566
+            ],
+            [
+              "app",
+              [
+                "const",
+                "D216.weights",
+                []
+              ],
+              [
+                "nat",
+                2
+              ],
+              [
+                "nat",
+                1
+              ],
+              [
+                "nat",
+                0
+              ]
+            ]
+          ],
+          [
+            "app",
+            [
+              "const",
+              "D216.reflect",
+              []
+            ],
+            [
+              "nat",
+              21566
+            ],
+            [
+              "nat",
+              2
+            ],
+            [
+              "nat",
+              1
+            ],
+            [
+              "nat",
+              0
+            ],
+            [
+              "app",
+              [
+                "const",
+                "Eq.refl",
+                [
+                  1
+                ]
+              ],
+              [
+                "const",
+                "Bool",
+                []
+              ],
+              [
+                "const",
+                "Bool.true",
+                []
+              ]
+            ]
+          ],
+          [
+            "app",
+            [
+              "const",
+              "Exists.intro",
+              [
+                1
+              ]
+            ],
+            [
+              "const",
+              "Nat",
+              []
+            ],
+            [
+              "app",
+              [
+                "const",
+                "SmallMachineSlow.Escapes",
+                []
+              ],
+              [
+                "nat",
+                21566
+              ]
+            ],
+            [
+              "nat",
+              0
+            ],
+            [
+              "app",
+              [
+                "const",
+                "SmallMachineSlow.NoRepeat.escapes",
+                []
+              ],
+              [
+                "nat",
+                21566
+              ],
+              [
+                "nat",
+                0
+              ],
+              [
+                "app",
+                [
+                  "const",
+                  "SmallMachineSlow.Increases.noRepeat",
+                  []
+                ],
+                [
+                  "nat",
+                  21566
+                ],
+                [
+                  "app",
+                  [
+                    "const",
+                    "D216.weights",
+                    []
+                  ],
+                  [
+                    "nat",
+                    2
+                  ],
+                  [
+                    "nat",
+                    1
+                  ],
+                  [
+                    "nat",
+                    0
+                  ]
+                ],
+                [
+                  "var",
+                  0
+                ],
+                [
+                  "nat",
+                  0
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "args": null,
+        "proposal_sha256": "b4740a9566d0f31683e50bfb64dd16be407c6e3c7bd262e9d2c816297d0f35a4",
+        "reason": "ill-typed term or wrong target",
+        "status": "rejected",
+        "target_sha256": "f4f196f93fe0c6392f4c86739b17013bde5c4fe84acc145642d8d4a4516bb1f7",
+        "trace": []
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "code": 315,
+      "id": "change",
+      "label": "Replace the requested goal",
+      "proposal": {
+        "gap": 1,
+        "goal": "escape",
+        "kind": "price",
+        "reader": "bit"
+      },
+      "result": {
+        "args": null,
+        "proposal_sha256": "285a012c82b99244eb2ce6efcc1ef71ec94f34e533b994cd71d5f481d01b50ae",
+        "reason": "price requires exactly reader and gap, or ordered",
+        "status": "rejected",
+        "target_sha256": "3b0e0903f406a02eda6219fcb7452130b2f777f278f2ca95e49660cf2d72096a",
+        "trace": []
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "code": 7998,
+      "id": "free",
+      "label": "Unreviewed Lean text",
+      "proposal": {
+        "kind": "lean",
+        "source": "example : True := by trivial"
+      },
+      "result": {
+        "args": null,
+        "proposal_sha256": "1ece8ba64a367f8928ff1388d57439f5b6fc6d5071b5089fedd17c950fe2e0f3",
+        "reason": "Only bounded plans and proof terms are supported.",
+        "status": "unsupported",
+        "target_sha256": "e2ddbd36fd443c456d85bbe6c8a02faa3019db70bf1392f01e1f0d3e3738d3c6",
+        "trace": []
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "code": 315,
+      "id": "limit",
+      "label": "Reader beyond the state cap",
+      "proposal": {
+        "gap": 1,
+        "kind": "price",
+        "reader": "scan(lag(lag(bit)))"
+      },
+      "result": {
+        "args": null,
+        "proposal_sha256": "0af6f89b1cd074f59e0457e714117a5072bd2f998e8d66aaa6c7b9d7640f0a11",
+        "reason": "The reader exceeds eight reachable states.",
+        "status": "unsupported",
+        "target_sha256": "3b0e0903f406a02eda6219fcb7452130b2f777f278f2ca95e49660cf2d72096a",
+        "trace": [
+          {
+            "gap": 1,
+            "outcome": "state_limit",
+            "reader": null,
+            "witness": null
+          }
+        ]
+      },
+      "task": {
+        "goal": "cycles",
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  ],
+  "format": "oel.d216.gate.v1"
+}

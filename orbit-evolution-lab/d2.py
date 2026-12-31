@@ -66,6 +66,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
+    gate = commands.add_parser("gate", help="D2.16 check a proposal against a host-owned task")
+    selection = gate.add_mutually_exclusive_group()
+    selection.add_argument("--task", type=Path, help="public scanner task with one fixed goal")
+    selection.add_argument("--write", type=Path, metavar="DIR", help="save offline controls in a new directory")
+    selection.add_argument("--check", type=Path, metavar="DIR", help="repeat and compare the offline controls")
+    gate.add_argument("--proposal", type=Path, help="one bounded plan or a direct proof term, with --task")
     transfer = commands.add_parser("transfer", help="D2.15 audit stock automation and proof transfer")
     output = transfer.add_mutually_exclusive_group()
     output.add_argument("--write", type=Path, metavar="DIR", help="save checked sources in a new directory")
@@ -186,6 +192,14 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "gate":
+            from oel import d216
+            if (args.task is None) != (args.proposal is None):
+                parser.error("supply --task and --proposal together")
+            result = (d216.submit(read(args.task), read(args.proposal)) if args.task
+                      else d216.run(write=args.write, check=args.check))
+            print(encode(result), end="")
+            return
         if args.action == "transfer":
             from oel import d215
             print(encode(d215.run(write=args.write, check=args.check)), end="")
