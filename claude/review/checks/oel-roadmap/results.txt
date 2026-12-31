@@ -1,0 +1,2 @@
+eligible starts below 16384: all repeat; longest orbit 35; times the depth fell along a tick: 0
+largest depth on the orbit: number of starts {0: 3536, 1: 1144, 2: 1155, 3: 1096, 4: 898, 5: 256, 6: 41, 7: 61, 8: 5}
