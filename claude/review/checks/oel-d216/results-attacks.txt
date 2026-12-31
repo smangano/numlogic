@@ -1,0 +1,31 @@
+target with True.intro                       5.2s  rejected: ill-typed term or wrong target
+axiom sorryAx                                0.1s  rejected: invalid constant name
+compiler axiom ofReduceBool                  4.8s  RUN INVALID (RuntimeError): RuntimeError: /home/user/work/leantc/lean-4.29.0-linux/bin/lean failed: D216Proof.lean:2:0: error: (kernel) (interpreter) unknown declaration 'Bool.tr
+own result D216.accepted                     4.7s  rejected: unknown constant
+gate module constant                         5.2s  rejected: constant outside the challenge
+local let claims the target                  4.6s  rejected: ill-typed term or wrong target
+wrong side, true proof (21566 as cycles)     4.6s  rejected: ill-typed term or wrong target
+right side, true proof (21566 escape)        6.1s  proved: Exact target passed Lean, replay and axiom checks.
+renamed 315, known reader                    0.1s  unsupported: Outside the public control panel.
+renamed 23649, scan(bit)                     0.1s  unsupported: Outside the public control panel.
+slow kernel term                             4.4s  rejected: ill-typed term or wrong target
+deep recursor                                4.6s  rejected: ill-typed term or wrong target
+window plan                                  0.1s  unsupported: Only bounded plans and proof terms are supported.
+ordered 16 on 315                            0.1s  miss: No candidate in this search.
+scan(bit), gap 1 on 315                      0.1s  miss: No candidate in this search.
+ordered 16 on 23649                          0.1s  miss: No candidate in this search.
+scan(bit), gap 1 on 23649                   10.3s  proved: Exact target passed Lean, replay and axiom checks.
+ordered 16 on 11502                          0.2s  miss: No candidate in this search.
+scan(bit), gap 1 on 11502                   10.8s  proved: Exact target passed Lean, replay and axiom checks.
+ordered 16 on 25902                          9.5s  proved: Exact target passed Lean, replay and axiom checks.
+scan(bit), gap 1 on 25902                    9.7s  proved: Exact target passed Lean, replay and axiom checks.
+ordered 16 on 28350                         10.5s  proved: Exact target passed Lean, replay and axiom checks.
+scan(bit), gap 1 on 28350                    9.8s  proved: Exact target passed Lean, replay and axiom checks.
+ordered 16 on 7998                           9.8s  proved: Exact target passed Lean, replay and axiom checks.
+scan(bit), gap 1 on 7998                     9.7s  proved: Exact target passed Lean, replay and axiom checks.
+ordered 16 on 14247                          0.1s  miss: No candidate in this search.
+scan(bit), gap 1 on 14247                    0.1s  miss: No candidate in this search.
+ordered 16 on 13814                          0.1s  miss: No candidate in this search.
+scan(bit), gap 1 on 13814                    0.1s  miss: No candidate in this search.
+ordered 16 on 40338                          0.1s  miss: No candidate in this search.
+scan(bit), gap 1 on 40338                    0.1s  miss: No candidate in this search.

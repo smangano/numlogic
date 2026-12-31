@@ -1,0 +1,6 @@
+Size.lean: kernel-term tree size, the unit the D2.16 format charges (limit 2,048). Init, Std, SmallMachineSlow and SmallMachineBound counted as free.
+clock (orbit-evolution-lab/lean/D215Direct.lean, 15 lines): own term 5001 nodes; with the 2 constants the gate does not offer: 16056
+D214.recovered: own term 6436; with 22 constants: 311184
+SmallMachine23649.cycles: own term 656; with 49 constants: 546378
+SmallMachine315Price.cycles: own term 966; with 75 constants: 2949598
+SmallMachineGray.cycles (29132): own term 1435; with 84 constants: 7638814

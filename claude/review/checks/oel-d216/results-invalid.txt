@@ -1,0 +1,5 @@
+ofReduceBool on a constructor          4.7s  RUN INVALID: 1, in run raise RuntimeError(f"{command[0]} failed: {result.stdout[:1200]}") RuntimeError: /home/user/work/leantc/lean-4.29.0-linux/bin/lean failed: D216Proof.lean:2:0: error: (kernel) (interpreter) unknown declaration 'Bool.true'
+reduceBool on a compiled constant      4.5s  rejected: ill-typed term or wrong target
+recursion, 10^4 steps                  4.5s  rejected: ill-typed term or wrong target
+recursion, 10^6 steps                  4.8s  RUN INVALID: ed_kernel.py", line 121, in run raise RuntimeError(f"{command[0]} failed: {result.stdout[:1200]}") RuntimeError: /home/user/work/leantc/lean-4.29.0-linux/bin/lean failed: D216Proof.lean:2:0: error: (kernel) deep recursion detected
+separate run: the valid 21566 proof with an extra local fact `Lean.reduceBool System.Platform.isWindows = false`: rejected, disallowed axiom

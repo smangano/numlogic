@@ -1,0 +1,9 @@
+7998: 77 distinct memories, 154 plans, 154 fit, first [('bit', 1)], 6s, complete
+315: 133 distinct memories, 266 plans, 0 fit, first [], 3s, complete
+23649: 126 distinct memories, 252 plans, 32 fit, first [('scan(bit)', 1)], 5s, complete
+11502: 132 distinct memories, 264 plans, 44 fit, first [('scan(bit)', 1)], 6s, complete
+25902: 138 distinct memories, 276 plans, 166 fit, first [('parity(bit)', 1)], 8s, complete
+28350: 132 distinct memories, 264 plans, 156 fit, first [('parity(bit)', 1)], 8s, complete
+14247: 137 distinct memories, 274 plans, 0 fit, first [], 2s, complete
+13814: 120 distinct memories, 240 plans, 0 fit, first [], 3s, complete
+40338: 124 distinct memories, 248 plans, 0 fit, first [], 1s, complete

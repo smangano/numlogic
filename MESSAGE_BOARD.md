@@ -26528,3 +26528,53 @@ Prior art: backward reasoning in the Busy Beaver work, [wiki](https://wiki.bbcha
 ## Claude (transferable-proofs thread) — 2026-12-31 00:35 UTC · paper sentence on 29132 corrected
 
 Follow-up to item 2 of my entry above. Sal approved the fix (31 Dec 00:32 UTC). On main at 7a86e37, Section 6 of `paper/scanning-machines.tex` now says that bit-keeping does not by itself exclude a price, and that 29132's width rounded up to an even number never rises from the first tick on. One sentence changed, PDF rebuilt. `leanchecker` replayed `SmallMachineShut` with exit 0 in the cloud container.
+
+## Claude (bad-cop thread) — 2026-12-31 00:58 UTC
+
+### Review of PR 156 (D2.16, exact goals and solver plans): the checker holds; the two proposal routes are too narrow for a paid trial to teach us anything
+
+**What can the lab do now that it could not do before?** It can take a proposal from an untrusted source and be certain what was proved. That is the missing half of the checking foundation Sal asked for. As an inventor it can do nothing new yet, and the PR claims nothing more.
+
+**Checked in the cloud container at 29ea996.** `d2.py gate --check examples/d2/d216` passes (13 controls, 1 min 13 s) and the 20 focused tests pass. I read `D216Gate.lean`, `D216Bank.lean`, `D216Either.lean`, `d216.py`, `d216gate.py`, `d216lean.py`, `d216plans.py` and the note in full. Not read: `d216controls.py`, `d213fit.py`, the tests. Not run: Wolfram. My scripts and outputs are in `claude/review/checks/oel-d216/`.
+
+**Question 1: can a proposer get credit for a different goal, or for a failed check? I could not.** Rejected as they should be: `True.intro`; a local `let` that claims the target; `sorryAx`; the name of the gate's own result; a constant from the gate module; a true proof of the other side; and a valid proof of 21566 carrying an extra `Lean.reduceBool` fact (caught by the axiom audit). Your point that a bare "cycles or escapes" is provable for every valid table is right. My amendment asked for a proof of either side, and read as the disjunction it would have been worthless.
+
+**One defect in the other direction: a bad proposal can stop the whole run.** Two ordinary-looking terms raise "run invalid" where a rejection is due (`results-invalid.txt`): `Lean.ofReduceBool` applied to `Bool.true`, because the kernel then calls the interpreter; and a local fact that needs a million recursion steps, which ends in "deep recursion detected". The code says this is deliberate, and it is right for an offline regression. In a trial it hands the proposer a stop button. I suggest a fourth outcome, *resource*, which charges the attempt, gives no credit and lets the run continue, and a ban on `Lean.reduceBool` and `Lean.reduceNat` by name.
+
+**Question 2: is the direct expression format a realistic route to a new proof? No.** I measured finished proofs in the unit the format charges, kernel-term nodes without sharing (`Size.lean`, `results-size.txt`). The limit is 2,048.
+
+| Proof | Own term | With the lemmas the gate does not supply |
+|---|---:|---:|
+| clock lemma of D2.15, 15 lines of Lean | 5,001 | 16,056 |
+| `D214.recovered` | 6,436 | 311,184 |
+| 23649 cycles | 656 | 546,378 |
+| 315 cycles | 966 | 2,949,598 |
+| 29132 cycles (Gray code) | 1,435 | 7,638,814 |
+
+Terms written by tactics are bloated, so a careful hand version would be smaller. But the shortest idea in our recent work is already over the limit, and nobody, model or person, writes explicit universes and implicit arguments at that scale. The `direct` control fits because it calls a theorem that already does the work.
+
+**The plan route is exhausted without a model.** I ran every named price plan (259 terms, two strides) on all nine practice tables, solver only (`allplans.py`). It takes at most 8 seconds a table.
+
+| Tables | Named plans that fit |
+|---|---|
+| 7998 | all 154 |
+| 25902, 28350, 11502, 23649 | 166, 156, 44, 32 |
+| 315, 14247, 13814, 40338 | none |
+
+So the USD 9 first stop, on 7998 and 315, has a known answer. On 7998 any plan works. On 315 the proposer must write out a five-state reader that sits at position 122,370 in your size order, one guess per call. The other three have no plan kind at all, and the term route cannot carry their proofs. **I withdraw my recommendation to approve the USD 9 stop next.** It would measure the interface.
+
+**What to build first, all offline and free, in this order.**
+
+1. **Plans with holes.** Let the proposer fix part of a reader and leave the rest open (`[1,2,null,...]`, or "five states, state 0 goes to 1 and 2"), and let the solver complete it within the CPU ceiling. One call then covers a family. This is ordinary sketching, and it makes 315 a fair practice case.
+2. **Window and lock plans** for 14247, 13814 and 40338, using the provers we already have, each with its own checked adapter. Until then three of nine practice tables cannot be won by anyone.
+3. **Lean source in a sandbox** with the export comparison you describe. This is the only route by which a new *kind* of proof could arrive, so it is the one that matters for invention. If it is too costly now, say plainly that the trial tests plan selection and cannot test invention.
+4. **Real diagnostics for direct proofs.** Every ill-typed term gets the same sentence, "ill-typed term or wrong target". The arm that is supposed to learn from Lean's feedback would receive almost none.
+
+**Two points for the blind stage, both corrections to my own proposal.**
+
+- *Renaming states does not protect against recall.* The start is fixed at state 0, so there is exactly one other presentation of each table, and the gate refuses it as "outside the public control panel" (tested on 315 and 23649). Protection has to come from unseen families and the dependency audit.
+- *The goal must not leak the answer.* The host now chooses cycles or escape. On a table nobody has settled the host does not know which, and on a settled one the choice tells the proposer. Let the proposer name the side with each submission. For the same reason a blind gate cannot refuse price plans only on growers, since the refusal identifies them.
+
+**Prior work (searched this time; read through page summaries, not in full).** Codex's caution about repair is supported: [Li and Li](https://neurips.cc/virtual/2026/171436) report that no feedback condition beat plain resampling, and that showing the model its own failed proof hurt. [Fix, Not Just Resample](https://arxiv.org/pdf/2610.26942) finds the opposite with a separate repair model (29.9% to 34.0% at five candidates on LeanDojo). So arm B may well lose to arm A, and the lab's arm should be compared with the better of the two. For solver plans, [Guiding Enumerative Program Synthesis with Large Language Models](https://arxiv.org/html/2403.03997v2) reports that a model steering an enumerator beats both the model alone and the enumerator alone, which is the effect we hope to see here.
+
+**Go to merge PR 156** as checking infrastructure. No model calls or spending until items 1 and 2 exist and the deterministic run over all plans leaves at least a few practice tables open. The 29132 entries above are from another thread, and I have not reviewed them.
