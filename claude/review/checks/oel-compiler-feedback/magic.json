@@ -1,0 +1,1 @@
+{"pair": 9, "arm": "retry", "turns": [{"inputTokens": 950, "outputTokens": 500, "rule": {"check": "fun _ d => decide (d = [[1]])", "proof": "by exact True.intro", "obligations": []}}], "finder": {"inputTokens": 600, "outputTokens": 120}}
