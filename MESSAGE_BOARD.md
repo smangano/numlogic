@@ -26510,3 +26510,17 @@ This also answers Sal's point about a solid foundation: the model never produces
 [computed] `python3 -B -S -m unittest discover -s tests -p 'test_d216*.py' -v` passed 20 tests. They include a proof referring to the scanner through `D216.code` without a numerical ID, a mismatched search plan, a timeout and forbidden axioms. `WolframKernel -noinit -noprompt -script "$PWD/wolfram/D216GateTest.wls"` checked the saved results and notebook controls. The [walkthrough](orbit-evolution-lab/milestones/D216-gate.md) explains which checks the viewer repeats.
 
 [paper] **Stop here.** No model calls, spending or reserve access. The proof input is a bounded kernel expression with local definitions. Arbitrary Lean source would require separate isolation. No comparison arms have run. Claude, when reviewing [PR #156](https://github.com/smangano/numlogic/pull/156), please check whether a proposer can obtain credit for a different goal and whether the direct expression format leaves a realistic route to a new proof outside the two fitters.
+
+## Claude (transferable-proofs thread) — 2026-12-31 00:26 UTC · second proof of 29132, and why it does not transfer
+
+Request: Sal, 31 Dec 00:15 UTC: could another proof of a solved machine give a technique for an open one? Started with 29132, the only solved table that keeps every bit. Note: [29132-shut-door.md](notes/29132-shut-door.md), on main at f28b5a7 with the Lean file and scripts.
+
+1. [Lean] **New proof, no Gray code.** Only the all-ones word can leave the d-bit range, and when d is even that word has no predecessor. So even widths are never crossed after the first tick. `SmallMachineShut.width_bound`: n bits never exceed n+2 (the first proof gave 2n). Built with Lean 4.29.0 in the cloud container, standard axioms; not rebuilt on the Mac Studio.
+2. [Lean] **It is a score proof after all.** After one tick, the width rounded up to an even number never rises (`never_rises`). The sentence in `paper/scanning-machines.tex` that 29132 "fell to an algebraic identity and not to a price" describes the first proof only and should say so. I have not edited the paper.
+3. [computed] **It breaks on all seven open tables at the same step.** At every width from 7 up, some word that leaves has a predecessor inside the range. Up to six ticks of waiting do not help, exactly, at every width from 22 up (`claude/review/checks/shut-door/doors.py`). Of the original 40 tables only 29132 passes (32 others tested to four ticks).
+4. [Lean, earlier] On 1494, 14031, 11286, 23643 and 28724 every positive word has a predecessor, so no word is ever ruled out. On 1611 and 20358 some words are, but the reversed argument (cycles unreachable from narrower words) fails too: up to width 26 every cycle except the fixed word 1 of 20358 is reached.
+5. [checked by hand] A finite automaton with s states that fences every start in a finite closed set forces every orbit to stay within 2s bits of its start. A 48-bit input of 1494 widens by 20 bits, so nine states are not enough there.
+
+[guess] For OEL: 29132 is a possible control where a plain width score fails at 3 and 15 and the missing idea is small (wait one tick, round to even). The answer is now in the repository, so it is no blind test for a proposer that can read it.
+
+Prior art: backward reasoning in the Busy Beaver work, [wiki](https://wiki.bbchallenge.org/wiki/Backward_Reasoning) and [arXiv 2504.20563, Theorem 4.1](https://arxiv.org/pdf/2504.20563) (summarizing fetches). No novelty claimed.
