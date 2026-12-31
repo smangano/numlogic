@@ -3,11 +3,13 @@ name: Orbit Lab
 on:
   pull_request:
     paths:
+      - '.github/ci/**'
       - 'orbit-lab/**'
       - '.github/workflows/orbit-lab.yml'
   push:
     branches: [main]
     paths:
+      - '.github/ci/**'
       - 'orbit-lab/**'
       - '.github/workflows/orbit-lab.yml'
 
@@ -15,7 +17,30 @@ permissions:
   contents: read
 
 jobs:
+  board:
+    name: Check update against ${{ github.event.pull_request.base.sha || github.sha }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      skip: ${{ steps.update.outputs.skip }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/ci
+          sparse-checkout-cone-mode: false
+      - run: python3 -B -m unittest discover -s .github/ci
+      - id: update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/ci/board_update.py
+
   python:
+    needs: board
+    if: ${{ !cancelled() && needs.board.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -29,6 +54,8 @@ jobs:
           python3 -B -m unittest discover -s tests -v
 
   analysis-validator:
+    needs: board
+    if: ${{ !cancelled() && needs.board.outputs.skip != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
