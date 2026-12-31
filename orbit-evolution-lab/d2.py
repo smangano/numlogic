@@ -66,6 +66,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
+    rediscover = commands.add_parser("rediscover", help="D2.22c reproduce the withheld-rule experiment")
+    mode = rediscover.add_mutually_exclusive_group()
+    mode.add_argument("--json", action="store_true", help="generate fresh offline search evidence")
+    mode.add_argument("--lean", action="store_true", help="also check the learned and direct proofs")
     splits = commands.add_parser("splits", help="D2.22b check the guided memory comparison")
     mode = splits.add_mutually_exclusive_group()
     mode.add_argument("--audit", action="store_true", help="reconstruct the selected splits offline")
@@ -220,6 +224,17 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "rediscover":
+            from oel import d222c
+            if args.json:
+                print(d222c.encode(d222c.generate()), end="")
+                return
+            report = d222c.check()
+            print(*d222c.summary(report), sep="\n")
+            if args.lean:
+                from oel import d222c_lean
+                print(f"Lean replayed {d222c_lean.replay(report)} distinct certificates.")
+            return
         if args.action == "splits":
             if args.run:
                 from oel import d222brun, d222tasks

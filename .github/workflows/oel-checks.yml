@@ -162,6 +162,9 @@ jobs:
         run: |
           python3 -B -S d2.py splits --audit
           python3 -B -S d2.py splits --lean
+      - name: Rebuild D2.22c proposals and check both proof methods and their counterexamples
+        working-directory: orbit-evolution-lab
+        run: python3 -B -S d2.py rediscover --lean
 
   houdini-proofs:
     if: inputs.mode == 'full'
