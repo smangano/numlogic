@@ -176,6 +176,16 @@ The share that the payback test explains is the same at both sizes. What changes
 
 Not done at four states: the tables that fail are sorted by runs, not by proof, so "cycles" and "escapes" in this section are observations. The payback results are from `pay.py`, not Lean.
 
+## 5c. A further attempt on the 13 unclassified tables
+
+`[computed, no proof]` None of the 13 was settled. What the attempt found:
+
+- **315 and 28706** almost certainly climb in proportion to the width. The start $0^{n}\,11001$ gains exactly 7 wires every 6 ticks while zeros remain (measured to 240 ticks), and the rise from a start of width 389 is 283 on 315 and 282 on 28706. The start $1^{n}\,01111$ does about as well on 315. The widths are regular but the bits between the bottom and the top are not periodic, so there is no climbing family of the kind checked in Section 4a, and a search over all heads below $2^{14}$ above a run of zeros found no periodic one.
+- **13815 and 40374**: $k$ widening ticks in a row need an input about $3k$ wires long (exact search to $k=11$). Repeating any block of up to 6 wires inside such inputs does not lengthen the run, so the inputs are not periodic.
+- **The nine others** (rise 2, 3 or slowly growing): a top-window bound with the entering state left free fails at every window size tried (to 11 wires). The wire-by-wire method that proves 6045 was automated in [wire-history](../claude/machines/wire-history/): each wire gets a language for its whole history of (entering state, bit) pairs, computed from the wire below, restricted by the wire above, split into cases by its first letter and widened to factors of length $r$. With $r=2$ it reproduces the proofs of 6045, 25569 and 40584 without any hand input. It fails on all nine, and on 29132, for $r\le 4$.
+
+So the count stays at 444 classified and 13 open. The evidence still points the same way for each group as in the table above.
+
 ## 6. What is new and what is not
 
 The 280 were already known to cycle: 360 of the 457 have width certificates from the first census, and Codex's [credit certificates](small-machine-cycling.md) are the general form of Section 3 with a searched reader. What is added here is one fixed reader (the machine reading its own output), a test with a closed form, the exact list of what the one-edges decide, the matching count on the escape side, and the overshoot as the line beyond which width-based proofs stop.
