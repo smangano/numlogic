@@ -1,0 +1,5 @@
+{
+  "check": "ExamControls.combinedCheck",
+  "proof": "ExamControls.combinedSound",
+  "obligations": []
+}

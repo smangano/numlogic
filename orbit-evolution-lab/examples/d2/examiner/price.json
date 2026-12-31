@@ -1,0 +1,5 @@
+{
+  "check": "ExamControls.priceCheck",
+  "proof": "ExamControls.priceSound",
+  "obligations": []
+}

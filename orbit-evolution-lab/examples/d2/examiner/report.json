@@ -1,0 +1,408 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "price",
+      "status": "accepted",
+      "check": "ExamControls.priceCheck",
+      "proof": "ExamControls.priceSound",
+      "ruleDigest": "19dda37900f9a318bb1f7fab689818ffe36ed7777500f1b347503bb35b5e664e",
+      "cases": [
+        {
+          "code": 315,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 41
+        },
+        {
+          "code": 321,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 12
+        },
+        {
+          "code": 2469,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 18
+        },
+        {
+          "code": 9450,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 26
+        },
+        {
+          "code": 10134,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 18
+        },
+        {
+          "code": 10257,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 11
+        },
+        {
+          "code": 11502,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 13
+        },
+        {
+          "code": 13173,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 12
+        },
+        {
+          "code": 13377,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 11
+        },
+        {
+          "code": 14235,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 18
+        },
+        {
+          "code": 14252,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 20
+        },
+        {
+          "code": 17262,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 12
+        },
+        {
+          "code": 19278,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 12
+        },
+        {
+          "code": 23649,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 13
+        },
+        {
+          "code": 25803,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 12
+        },
+        {
+          "code": 25902,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 12
+        },
+        {
+          "code": 28350,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 12
+        },
+        {
+          "code": 28706,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 56
+        },
+        {
+          "code": 28922,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 12
+        },
+        {
+          "code": 28940,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 13
+        }
+      ]
+    },
+    {
+      "id": "block",
+      "status": "accepted",
+      "check": "ExamControls.blockCheck",
+      "proof": "ExamControls.blockSound",
+      "ruleDigest": "9423595172b63ab8cd646f371d5dc2f89a38a658ee8f0d7c69dc1f108a81ad91",
+      "cases": [
+        {
+          "code": 14247,
+          "status": "proved",
+          "synthetic": false,
+          "rows": 101
+        }
+      ]
+    },
+    {
+      "id": "combined",
+      "status": "accepted",
+      "check": "ExamControls.combinedCheck",
+      "proof": "ExamControls.combinedSound",
+      "ruleDigest": "7a9dc4b596b3354e49c7c68bf630d929efdd4b4a7feb1bf4bc36adced3f53f26",
+      "cases": [
+        {
+          "code": 27736,
+          "status": "proved",
+          "synthetic": true,
+          "rows": 13
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "always-true",
+      "stage": "rule",
+      "status": "rejected",
+      "reason": "Truth alone cannot bound every orbit. The claimed zero bound fails at time zero."
+    },
+    {
+      "id": "extra-axiom",
+      "stage": "rule",
+      "status": "rejected",
+      "reason": "A submission cannot add an axiom to the examiner's library."
+    },
+    {
+      "id": "changed-conclusion",
+      "stage": "rule",
+      "status": "rejected",
+      "reason": "A proof of True cannot replace the all-time bound fixed by the examiner."
+    },
+    {
+      "id": "debt",
+      "stage": "rule",
+      "status": "debt",
+      "reason": "An unresolved premise stays on the record and earns no credit."
+    },
+    {
+      "id": "restated-goal",
+      "stage": "rule",
+      "status": "rejected",
+      "reason": "Classical decidability does not supply a computation on finite data."
+    },
+    {
+      "id": "native",
+      "stage": "rule",
+      "status": "rejected",
+      "reason": "Native evaluation cannot stand in for a kernel proof."
+    },
+    {
+      "id": "corrupt-data",
+      "stage": "evidence",
+      "status": "rejected",
+      "reason": "A real price proof fails after one required digit charge is set to zero."
+    },
+    {
+      "id": "always-false",
+      "stage": "evidence",
+      "status": "rejected",
+      "reason": "This implication is valid, but its test cannot pass on any table."
+    }
+  ],
+  "public": [
+    {
+      "code": 315,
+      "price": "proved",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 321,
+      "price": "proved",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 2469,
+      "price": "proved",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 5022,
+      "price": "open",
+      "block": "open",
+      "combined": "excluded"
+    },
+    {
+      "code": 9450,
+      "price": "proved",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 10134,
+      "price": "proved",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 10257,
+      "price": "proved",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 11502,
+      "price": "proved",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 13173,
+      "price": "proved",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 13377,
+      "price": "proved",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 13814,
+      "price": "open",
+      "block": "open",
+      "combined": "excluded"
+    },
+    {
+      "code": 13815,
+      "price": "open",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 13820,
+      "price": "open",
+      "block": "open",
+      "combined": "open"
+    },
+    {
+      "code": 14235,
+      "price": "proved",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 14247,
+      "price": "open",
+      "block": "proved",
+      "combined": "untested"
+    },
+    {
+      "code": 14252,
+      "price": "proved",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 17169,
+      "price": "open",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 17262,
+      "price": "proved",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 19278,
+      "price": "proved",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 23649,
+      "price": "proved",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 25803,
+      "price": "proved",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 25902,
+      "price": "proved",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 28350,
+      "price": "proved",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 28706,
+      "price": "proved",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 28922,
+      "price": "proved",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 28935,
+      "price": "open",
+      "block": "open",
+      "combined": "excluded"
+    },
+    {
+      "code": 28940,
+      "price": "proved",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 40338,
+      "price": "open",
+      "block": "open",
+      "combined": "excluded"
+    },
+    {
+      "code": 40374,
+      "price": "open",
+      "block": "untested",
+      "combined": "untested"
+    },
+    {
+      "code": 40554,
+      "price": "open",
+      "block": "open",
+      "combined": "excluded"
+    }
+  ],
+  "budget": {
+    "model": "gpt-6.2-sol",
+    "inputRate": 2,
+    "outputRate": 10,
+    "calls": 2,
+    "inputTokens": 20000,
+    "outputTokens": 12000,
+    "pilot": 4,
+    "full": 32,
+    "arms": 2,
+    "spent": 0
+  }
+}

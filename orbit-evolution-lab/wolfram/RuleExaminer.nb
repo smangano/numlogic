@@ -1,0 +1,22 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["The offline examiner     •     What does a proof rule guarantee?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. Start in Examiner and select Price. The first check asks a question about every machine. The second asks whether a particular machine meets the rule’s conditions.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"RuleExaminer.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`RuleExaminer`RuleExaminerView","[","]"}]],"Input"],
+ Cell["One guarantee, many applications", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["For every starting value x there must be some bound B that every later value stays below or equals. B may depend on x. Only finitely many integers fit below that ceiling, so an indefinitely running orbit eventually repeats.", "Text"],
+ Cell["In Coverage, find 315 and click Proved in the Price column. The examiner first checks that the proposed finite test implies the requested conclusion. Next it applies the test to the certificate. This viewer reads those recorded outcomes. It never executes the submitted proof text.", "Text"],
+ Cell["Click Follow an orbit. With initial value 7, the guided price reader from D2.22b gives", "Text"],
+ Cell["Value     7   →   8   →   12   →   18   →   27\nPrice     8   →   6   →    8   →    6   →    8", "Text", FontFamily -> "Menlo", FontColor -> RGBColor["#006F6D"]],
+ Cell["Each digit costs at least one unit, so a price ceiling also limits the number of bits. Move the starting tick forward. The price can rise from 6 to 8 in a single tick while still respecting the comparison two ticks apart.", "Text"],
+ Cell["What changes with a window?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Select Width block in Orbit examples. On 14247, starting at 48260, the initial width is 16 bits. Tick 14 needs 18 bits. But the first fourteen widths already reached 21, so the block comparison passes.", "Text"],
+ Cell["Switch to Price window. On the synthetic machine 27736, input 3 gives prices 2, 4, 3. Input 0 gives 4, 3, 4. The first comparison needs the second earlier price and the other needs the first. Then select 13820 from the machine menu. With reader 106, the price rises from 14 to 50 in eight ticks. The previous maximum was 80, so this example passes. The five exclusions in Coverage come from D2.22d. Claude later excluded reader 142 on 13820 using a repeated word and four small inputs. Readers 106 and 115 remain open. The combined method can be sound even when we lack a certificate for a particular machine.", "Text"],
+ Cell["Which part failed?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Rejections, compare changed-conclusion with corrupt-data. The first fails before any table is needed. The second reaches the evidence check. Passing the first stage is never enough to earn credit for a particular table.", "Text"],
+ Cell["A proposed experiment", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Cost plan compares a model receiving feedback with the same model working without it. Each pair contains one attempt in each group. Try Full plan, then reduce the output allowance. The pilot is included in the total. The calculator works offline and authorizes no spending.", "Text"],
+ Cell["All three calibration rules came from earlier work. Replaying them tests the examiner. A claim of discovery would require an independently reviewed idea beyond the supplied methods and a proof on a case those methods missed.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   Offline rule examiner", WindowSize -> {1020,980},
+ CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]
